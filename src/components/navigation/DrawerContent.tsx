@@ -60,7 +60,11 @@ export const DrawerContent = ({ state, navigation }: Props) => {
                   strokeWidth={1.75}
                   color={active ? theme.primary : theme.mutedForeground}
                 />
-                <Text className={active ? 'text-primary' : undefined}>
+                <Text
+                  className="flex-1"
+                  numberOfLines={1}
+                  tone={active ? 'primary' : 'default'}
+                >
                   {t(entry.labelKey)}
                 </Text>
               </Pressable>

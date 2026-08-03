@@ -15,16 +15,16 @@
 
 ## Naming
 
-| Thing | Convention | Example |
-|---|---|---|
-| Components | `PascalCase`, file kebab-case | `empty-state.tsx` → `EmptyState` |
-| Screens (expo-router) | file = route segment | `app/(tabs)/budgets.tsx` |
-| Hooks | `use<Thing>` | `useTheme`, `useThemeColor` |
-| Stores | `store/<domain>.ts` → `use<Domain>Store` | `store/filters.ts` → `useFiltersStore` |
-| Providers | `providers/<bank>.ts` | `providers/monobank.ts` |
-| Utils | `camelCase` | `cn`, `toMicros`, `formatMoney` |
-| Types / interfaces | `PascalCase`, no `I` prefix | `Transaction`, `ExternalTx` |
-| Database columns | `snake_case` in SQL, `camelCase` in TS | `opening_balance` ↔ `openingBalance` |
+| Thing                 | Convention                               | Example                                |
+| --------------------- | ---------------------------------------- | -------------------------------------- |
+| Components            | `PascalCase`, file kebab-case            | `empty-state.tsx` → `EmptyState`       |
+| Screens (expo-router) | file = route segment                     | `app/(tabs)/budgets.tsx`               |
+| Hooks                 | `use<Thing>`                             | `useTheme`, `useThemeColor`            |
+| Stores                | `store/<domain>.ts` → `use<Domain>Store` | `store/filters.ts` → `useFiltersStore` |
+| Providers             | `providers/<bank>.ts`                    | `providers/monobank.ts`                |
+| Utils                 | `camelCase`                              | `cn`, `toMicros`, `formatMoney`        |
+| Types / interfaces    | `PascalCase`, no `I` prefix              | `Transaction`, `ExternalTx`            |
+| Database columns      | `snake_case` in SQL, `camelCase` in TS   | `opening_balance` ↔ `openingBalance`   |
 
 ---
 
@@ -66,6 +66,18 @@ Rules of thumb:
   `sections/` only once a second caller appears.
 
 ---
+
+## Safe areas
+
+Insets are applied in exactly three places, and nowhere else:
+
+- `components/layout/Screen` — top and bottom of a page
+- the tab bar, in `app/(drawer)/(tabs)/_layout.tsx`
+- `components/customs/CustomOverlay` — the bottom of every sheet
+
+A screen inside the tabs must not add the bottom inset itself: the tab bar
+already carries it, and adding it twice leaves a visible gap. A sheet must not
+add it either — the overlay does it for every sheet at once.
 
 ## Layering
 

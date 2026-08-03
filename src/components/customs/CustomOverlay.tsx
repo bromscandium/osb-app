@@ -9,6 +9,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { cn } from '@/lib/utils';
 
@@ -26,11 +27,16 @@ interface Props {
 const FADE_IN = 220;
 const FADE_OUT = 160;
 
+const SHEET_BOTTOM_PADDING = 16;
+
 /**
  * The single dimmed-backdrop presentation in the app. A sheet rises from the
  * bottom and a dialog scales in, but both share one backdrop that fades rather
  * than appearing instantly — the abrupt cut was what made the old sheets feel
  * cheap next to the calendar.
+ *
+ * Safe-area padding for sheets is applied here, once, so no caller has to
+ * remember it and no sheet ends up flush against the system navigation bar.
  */
 export const CustomOverlay = ({
   visible,
@@ -46,9 +52,15 @@ export const CustomOverlay = ({
   // Percentage heights need a parent with a resolved height, which an
   // absolutely sized animated wrapper does not have. Pixels always resolve.
   const { height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+
   const sheetBounds =
     variant === 'sheet'
-      ? { minHeight: height * 0.55, maxHeight: height * 0.88 }
+      ? {
+          minHeight: height * 0.55,
+          maxHeight: height * 0.88,
+          paddingBottom: insets.bottom + SHEET_BOTTOM_PADDING,
+        }
       : undefined;
 
   useEffect(() => {
@@ -123,7 +135,7 @@ export const CustomOverlay = ({
                 className={cn(
                   'border-border bg-card',
                   variant === 'sheet'
-                    ? 'rounded-t-xl border-t px-4 pb-8 pt-5'
+                    ? 'rounded-t-xl border-t px-4 pt-5'
                     : 'rounded-xl border p-4',
                   className,
                 )}
