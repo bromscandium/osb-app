@@ -2,6 +2,35 @@
   "name": "osbapp",
   "version": "1.0.0",
   "private": true,
+  "description": "Open source personal finance tracker for Android. Local-first SQLite, real bank APIs instead of notification parsing, voice entry and bring-your-own-key AI.",
+  "keywords": [
+    "budget",
+    "personal-finance",
+    "expense-tracker",
+    "money",
+    "react-native",
+    "expo",
+    "android",
+    "sqlite",
+    "local-first",
+    "open-banking",
+    "monobank",
+    "privacy",
+    "offline-first"
+  ],
+  "homepage": "https://github.com/bromscandium/osb-app#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bromscandium/osb-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bromscandium/osb-app/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "bromscandium",
+    "url": "https://github.com/bromscandium"
+  },
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
@@ -19,6 +48,15 @@
     "db:seed": "bun scripts/seed.ts",
     "db:import": "bun scripts/import-fydb.ts",
     "db:push": "bash scripts/push-to-device.sh"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{js,json,md}": [
+      "prettier --write"
+    ]
   },
   "dependencies": {
     "@tanstack/react-form": "^1.33.3",
@@ -74,14 +112,5 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.66.0"
-  },
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "prettier --write",
-      "eslint --fix"
-    ],
-    "*.{js,json,md}": [
-      "prettier --write"
-    ]
   }
 }

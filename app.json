@@ -26,7 +26,17 @@
         "backgroundColor": "#0A0A0A"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_SMS",
+        "android.permission.RECEIVE_SMS",
+        "android.permission.READ_CONTACTS"
+      ]
     },
     "ios": {
       "bundleIdentifier": "com.bromscandium.osbapp",
@@ -34,7 +44,8 @@
       "infoPlist": {
         "NSMicrophoneUsageDescription": "OSB uses the microphone to let you add transactions by voice. Audio is transcribed on device and never uploaded.",
         "NSSpeechRecognitionUsageDescription": "OSB transcribes your speech on device so you can add transactions without typing."
-      }
+      },
+      "buildNumber": "1"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -55,6 +66,16 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "description": "Open source personal finance tracker. Local-first SQLite, real bank APIs instead of notification parsing, voice entry and bring-your-own-key AI.",
+    "primaryColor": "#0A0A0A",
+    "githubUrl": "https://github.com/bromscandium/osb-app",
+    "privacy": "public",
+    "platforms": ["android", "ios"],
+    "extra": {
+      "author": "bromscandium",
+      "license": "MIT",
+      "repository": "https://github.com/bromscandium/osb-app"
     }
   }
 }

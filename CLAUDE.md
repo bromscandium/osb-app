@@ -80,6 +80,8 @@ TanStack Form + zod, zustand, lucide-react-native, i18next.
 - **Testing:** [docs/testing.md](docs/testing.md)
 - **AI and voice:** [docs/ai.md](docs/ai.md)
 - **File formats:** [docs/file-formats.md](docs/file-formats.md)
+- **Privacy policy:** [docs/privacy-policy.md](docs/privacy-policy.md)
+- **Store metadata:** [fastlane/README.md](fastlane/README.md)
 - **Boundary contracts:** [specs/](specs/) (template: [specs/_template.md](specs/_template.md))
 
 `docs/` is reference reading. `specs/` is binding — check it before touching a
