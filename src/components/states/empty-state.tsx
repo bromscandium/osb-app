@@ -16,11 +16,11 @@ export const EmptyState = ({ icon: Icon, title, hint }: Props) => {
   return (
     <View className="flex-1 items-center justify-center gap-3 px-8">
       <Icon size={40} color={mutedColor} strokeWidth={1.5} />
-      <Text variant="heading" className="text-center">
+      <Text variant="heading" className="w-full text-center">
         {title}
       </Text>
       {hint ? (
-        <Text variant="caption" className="text-center">
+        <Text variant="caption" className="w-full text-center">
           {hint}
         </Text>
       ) : null}
