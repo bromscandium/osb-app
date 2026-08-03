@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- Adaptive icon foreground: mark scaled into the ~66% safe zone -->
   <g fill="#FFFFFF" transform="translate(512 512) scale(0.62) translate(-512 -512)">
-    <rect x="270" y="560" width="112" height="216" rx="56" opacity="0.55"/>
-    <rect x="456" y="440" width="112" height="336" rx="56" opacity="0.78"/>
+    <rect x="270" y="560" width="112" height="216" rx="56"/>
+    <rect x="456" y="440" width="112" height="336" rx="56"/>
     <rect x="642" y="290" width="112" height="486" rx="56"/>
   </g>
 </svg>

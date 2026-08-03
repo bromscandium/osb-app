@@ -29,11 +29,6 @@ export const CustomFab = ({ icon, label, onPress }: Props) => {
         width: SIZE,
         height: SIZE,
         backgroundColor: theme.primary,
-        elevation: 4,
-        shadowColor: '#000',
-        shadowOpacity: 0.18,
-        shadowRadius: 6,
-        shadowOffset: { width: 0, height: 3 },
       }}
     >
       <Icon name={icon} size={30} color={theme.background} strokeWidth={2.2} />
