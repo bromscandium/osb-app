@@ -42,12 +42,17 @@ Planned for the first release:
 - Voice is transcribed on-device. **Audio is never transmitted.**
 
 See [SECURITY.md](SECURITY.md) for the full threat model, including what OSB
-does *not* protect against.
+does _not_ protect against.
 
 ## Documentation
 
 - [Architecture](docs/architecture.md) — data model, provider interface, layout
+- [Conventions](docs/conventions.md) — naming, layering, component taxonomy
+- [Design system](docs/design.md) — colour, typography, spacing, motion
+- [Packages](docs/packages.md) — every dependency and why it is here
 - [AI and voice](docs/ai.md) — the three tiers, scopes, BYOK
+- [File formats](docs/file-formats.md) — `.osb`, JSON, CSV, Bluecoins import
+- [Boundary contracts](specs/) — binding cross-layer shapes
 - [Contributing](CONTRIBUTING.md) — branching model and setup
 
 ## Development

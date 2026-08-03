@@ -16,8 +16,15 @@ main                 ← protected, release-only
   from any other branch fails automatically.
 - **`develop`** is the default branch and the integration target. Open your
   pull requests here.
-- Feature branches are cut from `develop` and named `feature/<short-topic>`,
-  `fix/<short-topic>` or `chore/<short-topic>`.
+- Working branches are cut from `develop` and named by prefix:
+
+| Prefix            | Use for                                         |
+| ----------------- | ----------------------------------------------- |
+| `update/<topic>`  | large, long-running changes spanning many areas |
+| `feature/<topic>` | a single new capability                         |
+| `fix/<topic>`     | a bug fix                                       |
+| `chore/<topic>`   | tooling, dependencies, housekeeping             |
+| `docs/<topic>`    | documentation only                              |
 
 Direct pushes to `main` are rejected by a repository ruleset. Force pushes and
 branch deletion are disabled on `main`.
@@ -69,7 +76,7 @@ written in **English**.
 ## Pull requests
 
 - Keep pull requests focused on one change.
-- Explain *why* the change is needed, not only what it does.
+- Explain _why_ the change is needed, not only what it does.
 - Make sure `bunx tsc --noEmit` passes before requesting review.
 - Update documentation in `docs/` when behaviour changes.
 

@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "OSB",
+    "slug": "osbapp",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "osb",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF",
+      "dark": {
+        "image": "./assets/splash-icon.png",
+        "backgroundColor": "#0B1F1D"
+      }
+    },
+    "android": {
+      "package": "com.bromscandium.osbapp",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundColor": "#0F766E"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "ios": {
+      "bundleIdentifier": "com.bromscandium.osbapp",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "OSB uses the microphone to let you add transactions by voice. Audio is transcribed on device and never uploaded.",
+        "NSSpeechRecognitionUsageDescription": "OSB transcribes your speech on device so you can add transactions without typing."
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "OSB uses the microphone to let you add transactions by voice.",
+          "speechRecognitionPermission": "OSB transcribes your speech on device so you can add transactions without typing."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

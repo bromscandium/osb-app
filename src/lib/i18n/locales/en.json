@@ -1,0 +1,80 @@
+{
+  "common": {
+    "appName": "OSB",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "done": "Done",
+    "search": "Search",
+    "today": "Today",
+    "thisMonth": "This month",
+    "loading": "Loading…",
+    "retry": "Try again"
+  },
+  "tabs": {
+    "transactions": "Transactions",
+    "accounts": "Accounts",
+    "budgets": "Budgets",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "transactions": {
+    "title": "Transactions",
+    "new": "New transaction",
+    "edit": "Edit transaction",
+    "empty": "No transactions yet",
+    "emptyHint": "Add your first one to get started.",
+    "amount": "Amount",
+    "account": "Account",
+    "category": "Category",
+    "payee": "Payee",
+    "date": "Date",
+    "note": "Note",
+    "type": {
+      "expense": "Expense",
+      "income": "Income",
+      "transfer": "Transfer",
+      "opening": "Opening balance"
+    }
+  },
+  "accounts": {
+    "title": "Accounts",
+    "empty": "No accounts yet",
+    "emptyHint": "Create an account to start tracking.",
+    "netWorth": "Net worth",
+    "assets": "Assets",
+    "liabilities": "Liabilities"
+  },
+  "budgets": {
+    "title": "Budgets",
+    "empty": "No budgets yet",
+    "emptyHint": "Set a limit on a category to see it here.",
+    "remaining": "{{amount}} left",
+    "overspent": "{{amount}} over"
+  },
+  "reports": {
+    "title": "Reports",
+    "empty": "Nothing to report yet",
+    "emptyHint": "Reports appear once you have transactions.",
+    "spendingByCategory": "Spending by category",
+    "cashFlow": "Cash flow",
+    "netWorthOverTime": "Net worth over time"
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "language": "Language",
+    "theme": "Theme",
+    "data": "Data",
+    "backup": "Backup and restore",
+    "importExport": "Import and export",
+    "connections": "Bank connections",
+    "ai": "AI assistant",
+    "aiKey": "Gemini API key",
+    "aiKeyHint": "Stored in the device keystore. No key ships with the app.",
+    "about": "About",
+    "version": "Version"
+  }
+}

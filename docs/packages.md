@@ -1,0 +1,133 @@
+# Packages
+
+Runtime and package manager: **Bun**. Lock file: `bun.lock`.
+
+```bash
+bun install            # from lockfile
+bun start              # dev server
+bun run typecheck      # tsc --noEmit
+bun run db:generate    # regenerate Drizzle migration
+```
+
+Anything with native code is installed with `bunx expo install`, which resolves
+the version compatible with the current SDK. Plain JavaScript dependencies use
+`bun add`. Pinning an Expo-managed package by hand is how SDK upgrades break.
+
+---
+
+## Framework
+
+### expo `~57.0.9`, react-native `0.86.2`, react `19.2.3`
+
+New Architecture enabled.
+
+### expo-router `~57.0.9`
+
+File-based routing over React Navigation. `main` in `package.json` is
+`expo-router/entry` — there is no `App.tsx`. Typed routes are on
+(`experiments.typedRoutes`), so route strings are checked.
+
+---
+
+## Styling
+
+### nativewind `4.2.6` + tailwindcss `3.4.19`
+
+Tailwind for React Native. **Pinned to Tailwind 3.4 on purpose** — NativeWind 4
+targets v3, and Tailwind 4's `@theme` configuration model is not compatible.
+Do not upgrade Tailwind independently.
+
+Wiring: `jsxImportSource: 'nativewind'` in `babel.config.js`, `withNativeWind`
+in `metro.config.js` with `./global.css` as input, and
+`/// <reference types="nativewind/types" />` in `nativewind-env.d.ts` so
+`className` typechecks on RN components.
+
+### class-variance-authority, clsx, tailwind-merge
+
+Variants and class merging. `cn()` in `src/lib/utils.ts`.
+
+---
+
+## Database
+
+### drizzle-orm `0.45.2` + expo-sqlite `~57.0.1`
+
+Schema in `src/lib/db/schema.ts` is the source of truth; entity types come from
+`$inferSelect`. The database is opened with `enableChangeListener: true`, which
+is what makes live queries re-render on write.
+
+`PRAGMA foreign_keys = ON` is executed explicitly — SQLite defaults it **off**,
+so cascades would silently not fire without it.
+
+### drizzle-kit `0.31.10` (dev)
+
+`bun run db:generate` emits SQL plus `drizzle/migrations.js`, which is imported
+by the app and applied at startup via `useMigrations`. Generated migrations are
+committed and never hand-edited.
+
+---
+
+## Data and state
+
+### @tanstack/react-query `5.101.4`
+
+Owns network state only — bank provider calls. Local data does not go through
+Query; Drizzle live queries handle it.
+
+### zustand `5.0.14`
+
+UI state only: filters, selected period, sheet visibility. Deliberately not
+used as a server-state store, unlike the sibling projects — see
+`docs/architecture.md`.
+
+### @tanstack/react-form `1.33.3` + zod `4.4.3`
+
+Form state and validation. zod is also the validator for AI tool inputs, so one
+schema library covers both boundaries.
+
+---
+
+## UI
+
+### lucide-react-native `1.28.0`
+
+Icon set. Requires `react-native-svg` as a peer — icons *are* SVG.
+
+### react-native-svg `15.15.4`
+
+Rendering engine for lucide and for custom icons.
+
+### react-native-safe-area-context, react-native-screens, react-native-gesture-handler, react-native-reanimated
+
+Navigation and gesture substrate. Reanimated 4 requires
+`react-native-worklets/plugin` in `babel.config.js` — it is listed last, as the
+plugin requires.
+
+---
+
+## Platform
+
+### expo-secure-store
+
+Android Keystore. Holds the optional Gemini key and bank tokens. Nothing
+sensitive goes to `AsyncStorage`.
+
+### expo-localization + i18next `26.3.6` + react-i18next `17.0.11`
+
+Device locale detection and translation. Locales: `en`, `uk`.
+`src/lib/i18n/types.d.ts` types the resource tree so a missing key fails `tsc`.
+
+### expo-speech-recognition `56.0.1`
+
+Wraps Android `SpeechRecognizer` / iOS `SFSpeechRecognizer`, New Architecture
+compatible. Chosen over `@react-native-voice/voice`, which depends on the old
+bridge and fails silently on RN 0.73+.
+
+---
+
+## Not yet installed
+
+Added when the work that needs them starts, to keep the install surface honest:
+
+- `victory-native`, `react-native-gifted-charts` — reports
+- `@react-native-reusables` components — copied in per shadcn's model, as needed
