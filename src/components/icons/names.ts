@@ -1,5 +1,6 @@
 export const ICON_NAMES = [
   'Bot',
+  'CalendarDays',
   'ChartPie',
   'DatabaseBackup',
   'FileUp',

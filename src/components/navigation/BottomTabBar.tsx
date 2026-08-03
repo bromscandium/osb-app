@@ -4,8 +4,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons/icon';
 import { Text } from '@/components/ui/text';
-import { TAB_ENTRIES } from '@/features/navigation/tab-items';
+import { definitionFor } from '@/features/navigation/tab-config';
 import { useTheme } from '@/lib/theme';
+import { usePreferencesStore } from '@/store/preferences';
 
 interface Props {
   state: { routeNames: string[]; index: number };
@@ -16,6 +17,8 @@ export const BottomTabBar = ({ state, navigation }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const visibleTabs = usePreferencesStore((store) => store.visibleTabs);
+
   const activeName = state.routeNames[state.index];
 
   return (
@@ -23,17 +26,20 @@ export const BottomTabBar = ({ state, navigation }: Props) => {
       className="flex-row border-t border-border bg-card"
       style={{ paddingBottom: insets.bottom }}
     >
-      {TAB_ENTRIES.map((entry) => {
-        const active = entry.name === activeName;
+      {visibleTabs.map((name) => {
+        const definition = definitionFor(name);
+        if (!definition) return null;
+
+        const active = name === activeName;
         const color = active ? theme.primary : theme.mutedForeground;
 
         return (
           <Pressable
-            key={entry.name}
+            key={name}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
-            accessibilityLabel={t(entry.labelKey)}
-            onPress={() => navigation.jumpTo(entry.name)}
+            accessibilityLabel={t(definition.labelKey)}
+            onPress={() => navigation.jumpTo(name)}
             android_ripple={{
               color: `${theme.primary}22`,
               borderless: true,
@@ -41,9 +47,14 @@ export const BottomTabBar = ({ state, navigation }: Props) => {
             }}
             className="flex-1 items-center gap-1 py-2"
           >
-            <Icon name={entry.icon} size={22} color={color} strokeWidth={1.9} />
+            <Icon
+              name={definition.icon}
+              size={22}
+              color={color}
+              strokeWidth={1.9}
+            />
             <Text variant="caption" style={{ color }}>
-              {t(entry.labelKey)}
+              {t(definition.labelKey)}
             </Text>
           </Pressable>
         );

@@ -1,12 +1,21 @@
-import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { TopTabs } from 'expo-router/js-top-tabs';
+import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 
 import { BottomTabBar } from '@/components/navigation/BottomTabBar';
-import { TAB_ENTRIES } from '@/features/navigation/tab-items';
+import { ALL_TAB_NAMES } from '@/features/navigation/tab-config';
 import { useTheme } from '@/lib/theme';
+import { usePreferencesStore } from '@/store/preferences';
 
 const TabsLayout = () => {
   const theme = useTheme();
+  const visibleTabs = usePreferencesStore((state) => state.visibleTabs);
+
+  // Every route is registered so it stays navigable; hidden ones simply have
+  // no button in the bar.
+  const ordered = [
+    ...visibleTabs,
+    ...ALL_TAB_NAMES.filter((name) => !visibleTabs.includes(name)),
+  ];
 
   return (
     <TopTabs
@@ -17,8 +26,8 @@ const TabsLayout = () => {
         swipeEnabled: true,
       }}
     >
-      {TAB_ENTRIES.map((entry) => (
-        <TopTabs.Screen key={entry.name} name={entry.name} />
+      {ordered.map((name) => (
+        <TopTabs.Screen key={name} name={name} />
       ))}
     </TopTabs>
   );

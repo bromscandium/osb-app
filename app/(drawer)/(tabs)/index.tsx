@@ -14,23 +14,25 @@ import { Text } from '@/components/ui/text';
 import {
   activeFilterCount,
   applyFilter,
-  emptyFilter,
   isFilterActive,
   type SearchableRow,
 } from '@/features/transactions/filter';
+import { useFilterStore } from '@/store/filters';
 import { TransactionFilterSheet } from '@/features/transactions/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/grouping';
 import { transactionListQuery } from '@/features/transactions/queries';
 import { formatMoney } from '@/lib/money';
 
-const SEARCH_BAR_HEIGHT = 68;
+const SEARCH_BAR_HEIGHT = 60;
 
 const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const locale = i18n.language;
 
-  const [filter, setFilter] = useState(emptyFilter);
+  const filter = useFilterStore((state) => state.filter);
+  const setFilter = useFilterStore((state) => state.setFilter);
+  const patchFilter = useFilterStore((state) => state.patch);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const { data } = useLiveQuery(transactionListQuery);
@@ -113,7 +115,7 @@ const TransactionsScreen = () => {
         filterCount={filterCount}
         filterLabel={t('transactions.filters')}
         clearLabel={t('common.close')}
-        onChange={(query) => setFilter((current) => ({ ...current, query }))}
+        onChange={(query) => patchFilter({ query })}
         onOpenFilters={() => setFiltersOpen(true)}
       />
 

@@ -24,7 +24,8 @@
     "accounts": "Accounts",
     "budgets": "Budgets",
     "reports": "Reports",
-    "settings": "Settings"
+    "settings": "Settings",
+    "calendar": "Calendar"
   },
   "transactions": {
     "title": "Transactions",
@@ -74,7 +75,19 @@
     "noMatchesHint": "Try a different word, or clear the filters.",
     "filterTypes": "Type",
     "filterAccounts": "Accounts",
-    "filterCategories": "Categories"
+    "filterCategories": "Categories",
+    "period": "Period",
+    "periods": {
+      "all": "Any time",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "last30": "Last 30 days",
+      "thisYear": "This year",
+      "custom": "Custom"
+    },
+    "amountRange": "Amount",
+    "minAmount": "From",
+    "maxAmount": "To"
   },
   "accounts": {
     "title": "Accounts",
@@ -203,7 +216,11 @@
     },
     "customHue": "Custom colour",
     "customHueHint": "Pick any hue from the wheel.",
-    "preview2": "Preview"
+    "preview2": "Preview",
+    "tabs": "Bottom tabs",
+    "tabsHint": "Choose which tabs appear and in what order. Hidden ones stay reachable from the menu.",
+    "moveUp": "Move earlier",
+    "moveDown": "Move later"
   },
   "ai": {
     "empty": "AI features are off",
@@ -289,5 +306,11 @@
     "importSkipped": "{{count}} rows skipped.",
     "importFailed": "That file could not be read as a supported backup.",
     "exported": "Export ready."
+  },
+  "calendar": {
+    "title": "Calendar",
+    "empty": "Nothing on this day",
+    "emptyHint": "Pick another day, or add a transaction.",
+    "monthTotal": "Month total"
   }
 }

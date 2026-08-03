@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
 import { CustomChipGroup } from '@/components/customs/CustomChipGroup';
+import { CustomField } from '@/components/customs/CustomField';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { Button } from '@/components/ui/button';
@@ -19,6 +20,8 @@ import {
   toggle,
   type TransactionFilter,
 } from './filter';
+import { datePeriods } from './period';
+import { parseAmountInput } from '@/lib/money';
 
 interface Props {
   visible: boolean;
@@ -97,6 +100,52 @@ export const TransactionFilterSheet = ({
                 label: t(`transactions.sortDirection.${direction}`),
               }))}
             />
+          </View>
+
+          <CustomChipGroup
+            title={t('transactions.period')}
+            options={datePeriods
+              .filter((period) => period !== 'custom')
+              .map((period) => ({
+                value: period,
+                label: t(`transactions.periods.${period}`),
+              }))}
+            selected={[filter.period]}
+            onToggle={(period) => onChange({ ...filter, period })}
+          />
+
+          <View className="gap-2">
+            <Text variant="label" tone="muted">
+              {t('transactions.amountRange')}
+            </Text>
+            <View className="flex-row gap-2">
+              <View className="flex-1">
+                <CustomField
+                  label={t('transactions.minAmount')}
+                  keyboardType="decimal-pad"
+                  placeholder="0"
+                  value={
+                    filter.minAmount === null ? '' : String(filter.minAmount)
+                  }
+                  onChangeText={(value) =>
+                    onChange({ ...filter, minAmount: parseAmountInput(value) })
+                  }
+                />
+              </View>
+              <View className="flex-1">
+                <CustomField
+                  label={t('transactions.maxAmount')}
+                  keyboardType="decimal-pad"
+                  placeholder="∞"
+                  value={
+                    filter.maxAmount === null ? '' : String(filter.maxAmount)
+                  }
+                  onChangeText={(value) =>
+                    onChange({ ...filter, maxAmount: parseAmountInput(value) })
+                  }
+                />
+              </View>
+            </View>
           </View>
 
           <CustomChipGroup

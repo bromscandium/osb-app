@@ -14,6 +14,10 @@ import {
   type SurfaceMode,
 } from '@/lib/theme/palettes';
 import { clampFontScale } from '@/lib/theme/typography';
+import {
+  DEFAULT_VISIBLE_TABS,
+  normaliseTabConfig,
+} from '@/features/navigation/tab-config';
 
 export const themeModes = ['system', 'light', 'dark'] as const;
 export type ThemeMode = (typeof themeModes)[number];
@@ -27,6 +31,7 @@ const KEYS = {
   colorVision: 'preferences.colorVision',
   surfaceMode: 'preferences.surfaceMode',
   customHue: 'preferences.customHue',
+  visibleTabs: 'preferences.visibleTabs',
 } as const;
 
 interface PreferencesState {
@@ -39,6 +44,7 @@ interface PreferencesState {
   colorVision: ColorVisionMode;
   surfaceMode: SurfaceMode;
   customHue: number;
+  visibleTabs: string[];
   hydrate: () => Promise<void>;
   setThemeMode: (mode: ThemeMode) => Promise<void>;
   setFontScale: (scale: number) => Promise<void>;
@@ -48,6 +54,7 @@ interface PreferencesState {
   setColorVision: (mode: ColorVisionMode) => Promise<void>;
   setSurfaceMode: (mode: SurfaceMode) => Promise<void>;
   setCustomHue: (hue: number) => Promise<void>;
+  setVisibleTabs: (tabs: readonly string[]) => Promise<void>;
 }
 
 const oneOf = <T extends string>(
@@ -69,6 +76,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   colorVision: 'default',
   surfaceMode: 'tinted',
   customHue: DEFAULT_CUSTOM_HUE,
+  visibleTabs: DEFAULT_VISIBLE_TABS,
 
   hydrate: async () => {
     const [
@@ -80,6 +88,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       colorVision,
       surfaceMode,
       customHue,
+      visibleTabs,
     ] = await Promise.all([
       readSetting(KEYS.themeMode),
       readSetting(KEYS.fontScale),
@@ -89,6 +98,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       readSetting(KEYS.colorVision),
       readSetting(KEYS.surfaceMode),
       readSetting(KEYS.customHue),
+      readSetting(KEYS.visibleTabs),
     ]);
 
     set({
@@ -103,6 +113,9 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       customHue: customHue
         ? normaliseHue(Number(customHue))
         : DEFAULT_CUSTOM_HUE,
+      visibleTabs: normaliseTabConfig(
+        visibleTabs ? visibleTabs.split(',') : DEFAULT_VISIBLE_TABS,
+      ),
     });
   },
 
@@ -146,5 +159,11 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
     const customHue = normaliseHue(hue);
     set({ customHue });
     await writeSetting(KEYS.customHue, String(customHue));
+  },
+
+  setVisibleTabs: async (tabs) => {
+    const visibleTabs = normaliseTabConfig(tabs);
+    set({ visibleTabs });
+    await writeSetting(KEYS.visibleTabs, visibleTabs.join(','));
   },
 }));

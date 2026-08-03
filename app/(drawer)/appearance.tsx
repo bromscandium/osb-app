@@ -15,6 +15,7 @@ import {
   surfaceModes,
 } from '@/lib/theme/palettes';
 import { AccentGrid } from '@/features/appearance/AccentGrid';
+import { TabSettings } from '@/features/appearance/TabSettings';
 import { ThemePreview } from '@/features/appearance/ThemePreview';
 import {
   FONT_SCALE_MAX,
@@ -36,6 +37,7 @@ const AppearanceScreen = () => {
     colorVision,
     surfaceMode,
     customHue,
+    visibleTabs,
     setThemeMode,
     setFontScale,
     setUseSystemFontScale,
@@ -44,6 +46,7 @@ const AppearanceScreen = () => {
     setColorVision,
     setSurfaceMode,
     setCustomHue,
+    setVisibleTabs,
   } = usePreferencesStore();
 
   return (
@@ -72,6 +75,18 @@ const AppearanceScreen = () => {
               label={(name) => t(`appearance.accents.${name}`)}
               onSelectAccent={(value) => void setAccent(value)}
               onSelectHue={(hue) => void setCustomHue(hue)}
+            />
+          </View>
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.tabs')}
+          hint={t('appearance.tabsHint')}
+        >
+          <View className="pt-1">
+            <TabSettings
+              visible={visibleTabs}
+              onChange={(tabs) => void setVisibleTabs(tabs)}
             />
           </View>
         </CustomSection>

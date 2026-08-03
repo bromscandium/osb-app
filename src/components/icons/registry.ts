@@ -1,5 +1,6 @@
 import {
   Bot,
+  CalendarDays,
   ChartPie,
   DatabaseBackup,
   FileUp,
@@ -22,6 +23,7 @@ import type { IconName } from './names';
 
 export const ICONS = {
   Bot,
+  CalendarDays,
   ChartPie,
   DatabaseBackup,
   FileUp,

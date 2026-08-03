@@ -105,16 +105,20 @@ describe('matchesFilter', () => {
     expect(matchesFilter(row(), { ...base, tagIds: ['work'] })).toBe(false);
   });
 
-  it('filters by date range, inclusive of the bounds', () => {
-    const from = '2026-08-03T00:00:00.000Z';
-    const to = '2026-08-03T23:59:59.999Z';
+  it('filters by a custom date range, inclusive of the bounds', () => {
+    const custom = {
+      from: '2026-08-03T00:00:00.000Z',
+      to: '2026-08-03T23:59:59.999Z',
+    };
 
-    expect(matchesFilter(row(), { ...base, from, to })).toBe(true);
+    expect(matchesFilter(row(), { ...base, period: 'custom', custom })).toBe(
+      true,
+    );
     expect(
       matchesFilter(row({ occurredAt: '2026-08-04T10:00:00.000Z' }), {
         ...base,
-        from,
-        to,
+        period: 'custom',
+        custom,
       }),
     ).toBe(false);
   });
@@ -203,7 +207,7 @@ describe('filter state helpers', () => {
         ...emptyFilter(),
         types: ['expense'],
         accountIds: ['a'],
-        from: '2026-01-01T00:00:00.000Z',
+        period: 'thisMonth',
       }),
     ).toBe(3);
   });

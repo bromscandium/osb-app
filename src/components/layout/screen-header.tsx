@@ -22,7 +22,7 @@ export const ScreenHeader = ({
   action,
   below,
 }: Props) => (
-  <View className="border-b border-border bg-background px-4 pb-3 pt-2">
+  <View className="mb-2 border-b border-border bg-background px-4 pb-3 pt-2">
     <View className="flex-row items-center gap-2">
       {leading}
       <View className="flex-1">
