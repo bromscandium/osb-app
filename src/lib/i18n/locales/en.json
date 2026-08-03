@@ -197,7 +197,13 @@
   },
   "ai": {
     "empty": "AI features are off",
-    "emptyHint": "Add your own key to enable them."
+    "emptyHint": "Add your own key to enable them.",
+    "planned": "What it will do",
+    "plannedEntry": "Enter a cash transaction by typing or saying it in plain language.",
+    "plannedQuestions": "Ask questions about your spending, like how much went on coffee this month.",
+    "plannedOffline": "Optionally run a small model on the device, with no network at all.",
+    "privacy": "Privacy",
+    "privacyHint": "Nothing is sent anywhere until you add a key. Voice is transcribed on the device and audio is never uploaded."
   },
   "security": {
     "appLock": "App lock",

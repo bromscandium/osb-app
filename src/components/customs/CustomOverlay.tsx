@@ -6,6 +6,7 @@ import {
   Modal,
   Platform,
   Pressable,
+  useWindowDimensions,
   View,
 } from 'react-native';
 
@@ -41,6 +42,14 @@ export const CustomOverlay = ({
   // useState, not useRef: the value is read during render to build the
   // interpolations, which reading a ref there is not allowed to do.
   const [progress] = useState(() => new Animated.Value(0));
+
+  // Percentage heights need a parent with a resolved height, which an
+  // absolutely sized animated wrapper does not have. Pixels always resolve.
+  const { height } = useWindowDimensions();
+  const sheetBounds =
+    variant === 'sheet'
+      ? { minHeight: height * 0.55, maxHeight: height * 0.88 }
+      : undefined;
 
   useEffect(() => {
     Animated.timing(progress, {
@@ -110,10 +119,11 @@ export const CustomOverlay = ({
             <Animated.View style={contentStyle} className="w-full">
               <Pressable
                 onPress={(event) => event.stopPropagation()}
+                style={sheetBounds}
                 className={cn(
                   'border-border bg-card',
                   variant === 'sheet'
-                    ? 'max-h-[80%] rounded-t-xl border-t px-4 pb-8 pt-4'
+                    ? 'rounded-t-xl border-t px-4 pb-8 pt-5'
                     : 'rounded-xl border p-4',
                   className,
                 )}

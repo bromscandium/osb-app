@@ -69,7 +69,7 @@ export const TransactionFilterSheet = ({
       </View>
 
       <ScrollView
-        className="flex-1"
+        style={{ flexShrink: 1 }}
         contentContainerStyle={{ paddingBottom: 12 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
