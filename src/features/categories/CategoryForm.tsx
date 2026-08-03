@@ -1,0 +1,123 @@
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { CustomField } from '@/components/customs/CustomField';
+import { CustomOptionList } from '@/components/customs/CustomOptionList';
+import { CustomPickerField } from '@/components/customs/CustomPickerField';
+import { CustomSection } from '@/components/customs/CustomSection';
+import { Button } from '@/components/ui/button';
+import { categoryKinds, type CategoryKind } from '@/lib/db';
+import { categoryListQuery, type CategoryValues } from './queries';
+
+export interface CategoryFormState {
+  name: string;
+  kind: CategoryKind;
+  parentId: string | null;
+}
+
+interface Props {
+  initial: CategoryFormState;
+  submitLabel: string;
+  excludeId?: string;
+  onSubmit: (values: CategoryValues) => Promise<void>;
+  onArchive?: () => Promise<void>;
+}
+
+const NO_PARENT = '__none__';
+
+export const CategoryForm = ({
+  initial,
+  submitLabel,
+  excludeId,
+  onSubmit,
+  onArchive,
+}: Props) => {
+  const { t } = useTranslation();
+  const [form, setForm] = useState<CategoryFormState>(initial);
+  const [error, setError] = useState('');
+
+  const { data } = useLiveQuery(categoryListQuery);
+
+  const parentOptions = useMemo(
+    () => [
+      { value: NO_PARENT, label: t('categories.noParent') },
+      ...(data ?? [])
+        .filter(
+          (category) =>
+            category.parentId === null &&
+            !category.archived &&
+            category.id !== excludeId,
+        )
+        .map((category) => ({ value: category.id, label: category.name })),
+    ],
+    [data, excludeId, t],
+  );
+
+  const submit = async () => {
+    if (!form.name.trim()) {
+      setError(t('categories.errors.name'));
+      return;
+    }
+
+    await onSubmit({
+      name: form.name,
+      kind: form.kind,
+      parentId: form.parentId,
+    });
+  };
+
+  return (
+    <View className="gap-4">
+      <CustomSection title={t('categories.kind')}>
+        <CustomOptionList
+          selected={form.kind}
+          onSelect={(kind) => setForm((current) => ({ ...current, kind }))}
+          options={categoryKinds.map((kind) => ({
+            value: kind,
+            label: t(`categories.kinds.${kind}`),
+          }))}
+        />
+      </CustomSection>
+
+      <CustomSection>
+        <View className="gap-3">
+          <CustomField
+            label={t('categories.name')}
+            value={form.name}
+            onChangeText={(name) => {
+              setForm((current) => ({ ...current, name }));
+              setError('');
+            }}
+            error={error}
+          />
+
+          <CustomPickerField
+            label={t('categories.parent')}
+            placeholder={t('categories.noParent')}
+            options={parentOptions}
+            value={form.parentId ?? NO_PARENT}
+            onChange={(value) =>
+              setForm((current) => ({
+                ...current,
+                parentId: value === NO_PARENT ? null : value,
+              }))
+            }
+          />
+        </View>
+      </CustomSection>
+
+      <View className="gap-2">
+        <Button label={submitLabel} onPress={() => void submit()} />
+        {onArchive ? (
+          <Button
+            variant="destructive"
+            label={t('categories.archive')}
+            onPress={() => void onArchive()}
+          />
+        ) : null}
+      </View>
+    </View>
+  );
+};

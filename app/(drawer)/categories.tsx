@@ -1,17 +1,20 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SectionList, View } from 'react-native';
+import { Pressable, SectionList, View } from 'react-native';
 
+import { CustomFab } from '@/components/customs/CustomFab';
 import { Screen } from '@/components/layout/screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Text } from '@/components/ui/text';
 import { toCategorySections } from '@/features/categories/tree';
-import { categories, db } from '@/lib/db';
+import { categoryListQuery } from '@/features/categories/queries';
 
 const CategoriesScreen = () => {
   const { t } = useTranslation();
-  const { data } = useLiveQuery(db.select().from(categories));
+  const router = useRouter();
+  const { data } = useLiveQuery(categoryListQuery);
   const sections = useMemo(() => toCategorySections(data ?? []), [data]);
 
   return (
@@ -26,22 +29,41 @@ const CategoriesScreen = () => {
         <SectionList
           sections={sections}
           keyExtractor={(item) => item.id}
-          contentContainerClassName="px-4 pb-8"
+          contentContainerClassName="px-4 pb-28"
           stickySectionHeadersEnabled={false}
           renderSectionHeader={({ section }) => (
-            <View className="bg-background pb-1 pt-4">
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push(`/category/${section.key}`)}
+              className="bg-background pb-1 pt-4 active:opacity-70"
+            >
               <Text variant="label" tone="muted">
                 {section.title}
               </Text>
-            </View>
+            </Pressable>
           )}
           renderItem={({ item }) => (
-            <View className="border-b border-border py-3">
-              <Text>{item.name}</Text>
-            </View>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push(`/category/${item.id}`)}
+              className="border-b border-border py-3 active:opacity-70"
+            >
+              <View className="flex-row items-center">
+                <Text className="flex-1">{item.name}</Text>
+                <Text variant="caption">
+                  {t(`categories.kinds.${item.kind}`)}
+                </Text>
+              </View>
+            </Pressable>
           )}
         />
       )}
+
+      <CustomFab
+        icon="Plus"
+        label={t('categories.new')}
+        onPress={() => router.push('/category/new')}
+      />
     </Screen>
   );
 };

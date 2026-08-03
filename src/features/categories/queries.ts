@@ -1,0 +1,55 @@
+import { eq } from 'drizzle-orm';
+
+import { categories, db, type CategoryKind } from '@/lib/db';
+
+export const categoryListQuery = db.select().from(categories);
+
+export interface CategoryValues {
+  name: string;
+  kind: CategoryKind;
+  parentId: string | null;
+}
+
+export const createCategory = async (
+  values: CategoryValues,
+): Promise<string> => {
+  const id = crypto.randomUUID();
+
+  await db.insert(categories).values({
+    id,
+    name: values.name.trim(),
+    kind: values.kind,
+    parentId: values.parentId,
+  });
+
+  return id;
+};
+
+export const updateCategory = (
+  id: string,
+  values: CategoryValues,
+): Promise<unknown> =>
+  db
+    .update(categories)
+    .set({
+      name: values.name.trim(),
+      kind: values.kind,
+      parentId: values.parentId,
+    })
+    .where(eq(categories.id, id));
+
+export const archiveCategory = (id: string): Promise<unknown> =>
+  db.update(categories).set({ archived: true }).where(eq(categories.id, id));
+
+export const restoreCategory = (id: string): Promise<unknown> =>
+  db.update(categories).set({ archived: false }).where(eq(categories.id, id));
+
+export const findCategory = async (id: string) => {
+  const rows = await db
+    .select()
+    .from(categories)
+    .where(eq(categories.id, id))
+    .limit(1);
+
+  return rows[0] ?? null;
+};

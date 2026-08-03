@@ -1,0 +1,246 @@
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useMemo, useState } from 'react';
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { CustomAmountField } from '@/components/customs/CustomAmountField';
+import { CustomCalendarField } from '@/components/customs/CustomCalendarField';
+import { CustomField } from '@/components/customs/CustomField';
+import { CustomOptionList } from '@/components/customs/CustomOptionList';
+import { CustomPickerField } from '@/components/customs/CustomPickerField';
+import { CustomSection } from '@/components/customs/CustomSection';
+import { Button } from '@/components/ui/button';
+import { Text } from '@/components/ui/text';
+import { accountListQuery } from '@/features/accounts/queries';
+import { categoryListQuery } from '@/features/categories/queries';
+import {
+  draftSchema,
+  requiresCategory,
+  requiresCounterAccount,
+  toTransactionValues,
+  type TransactionDraft,
+} from './draft';
+import { parseAmountInput } from '@/lib/money';
+import { transactionTypes, type TransactionType } from '@/lib/db';
+
+export interface FormState {
+  type: TransactionType;
+  amount: string;
+  currency: string;
+  occurredAt: string;
+  accountId: string | null;
+  counterAccountId: string | null;
+  categoryId: string | null;
+  payeeName: string;
+  note: string;
+}
+
+interface Props {
+  initial: FormState;
+  submitLabel: string;
+  onSubmit: (
+    values: ReturnType<typeof toTransactionValues>,
+    payeeName: string | null,
+  ) => Promise<void>;
+  onDelete?: () => Promise<void>;
+}
+
+const EDITABLE_TYPES = transactionTypes.filter((type) => type !== 'opening');
+
+// Zod issue messages are mapped explicitly rather than interpolated into a key,
+// so a renamed message fails the build instead of rendering a raw key.
+const ISSUE_KEYS = {
+  transferNeedsCounterAccount:
+    'transactions.errors.transferNeedsCounterAccount',
+  transferNeedsTwoAccounts: 'transactions.errors.transferNeedsTwoAccounts',
+} as const;
+
+export const TransactionForm = ({
+  initial,
+  submitLabel,
+  onSubmit,
+  onDelete,
+}: Props) => {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const [form, setForm] = useState<FormState>(initial);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const { data: accountRows } = useLiveQuery(accountListQuery);
+  const { data: categoryRows } = useLiveQuery(categoryListQuery);
+
+  const accountOptions = useMemo(
+    () =>
+      (accountRows ?? [])
+        .filter((account) => !account.archived)
+        .map((account) => ({
+          value: account.id,
+          label: account.name,
+          hint: account.currency,
+        })),
+    [accountRows],
+  );
+
+  const categoryOptions = useMemo(
+    () =>
+      (categoryRows ?? [])
+        .filter((category) => !category.archived && category.parentId !== null)
+        .map((category) => ({ value: category.id, label: category.name })),
+    [categoryRows],
+  );
+
+  const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
+    setForm((current) => ({ ...current, [key]: value }));
+    setErrors((current) => ({ ...current, [key]: '' }));
+  };
+
+  const submit = async () => {
+    const amount = parseAmountInput(form.amount);
+
+    if (amount === null || amount <= 0) {
+      setErrors({ amount: t('transactions.errors.amount') });
+      return;
+    }
+
+    if (!form.accountId) {
+      setErrors({ accountId: t('transactions.errors.account') });
+      return;
+    }
+
+    const draft: TransactionDraft = {
+      type: form.type,
+      amount,
+      currency: form.currency,
+      occurredAt: form.occurredAt,
+      accountId: form.accountId,
+      counterAccountId: form.counterAccountId,
+      categoryId: form.categoryId,
+      payeeName: form.payeeName || null,
+      note: form.note || null,
+    };
+
+    const parsed = draftSchema.safeParse(draft);
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0];
+      const key = ISSUE_KEYS[issue?.message as keyof typeof ISSUE_KEYS];
+
+      setErrors({
+        [String(issue?.path[0] ?? 'amount')]: key
+          ? t(key)
+          : t('transactions.errors.amount'),
+      });
+      return;
+    }
+
+    await onSubmit(toTransactionValues(parsed.data), form.payeeName || null);
+  };
+
+  return (
+    <View className="gap-4">
+      <CustomSection title={t('transactions.type.label')}>
+        <CustomOptionList
+          selected={form.type}
+          onSelect={(value) => update('type', value)}
+          options={EDITABLE_TYPES.map((type) => ({
+            value: type,
+            label: t(`transactions.type.${type}`),
+          }))}
+        />
+      </CustomSection>
+
+      <CustomSection>
+        <View className="gap-3">
+          <CustomAmountField
+            label={t('transactions.amount')}
+            value={form.amount}
+            currency={form.currency}
+            doneLabel={t('common.done')}
+            error={errors.amount}
+            onChange={(value) => update('amount', value)}
+          />
+
+          <CustomCalendarField
+            label={t('transactions.date')}
+            value={form.occurredAt}
+            locale={i18n.language}
+            todayLabel={t('common.today')}
+            closeLabel={t('common.close')}
+            onChange={(value) => update('occurredAt', value)}
+          />
+
+          <CustomPickerField
+            label={t('transactions.account')}
+            placeholder={t('transactions.selectAccount')}
+            options={accountOptions}
+            value={form.accountId}
+            onChange={(value) => {
+              update('accountId', value);
+              const account = (accountRows ?? []).find((a) => a.id === value);
+              if (account) update('currency', account.currency);
+            }}
+            error={errors.accountId}
+            createLabel={t('accounts.new')}
+            onCreate={() => router.push('/account/new')}
+          />
+
+          {requiresCounterAccount(form.type) ? (
+            <CustomPickerField
+              label={t('transactions.counterAccount')}
+              placeholder={t('transactions.selectAccount')}
+              options={accountOptions.filter(
+                (option) => option.value !== form.accountId,
+              )}
+              value={form.counterAccountId}
+              onChange={(value) => update('counterAccountId', value)}
+              error={errors.counterAccountId}
+              createLabel={t('accounts.new')}
+              onCreate={() => router.push('/account/new')}
+            />
+          ) : null}
+
+          {requiresCategory(form.type) ? (
+            <CustomPickerField
+              label={t('transactions.category')}
+              placeholder={t('transactions.selectCategory')}
+              options={categoryOptions}
+              value={form.categoryId}
+              onChange={(value) => update('categoryId', value)}
+              createLabel={t('categories.new')}
+              onCreate={() => router.push('/category/new')}
+            />
+          ) : null}
+
+          {form.type !== 'transfer' ? (
+            <CustomField
+              label={t('transactions.payee')}
+              value={form.payeeName}
+              onChangeText={(value) => update('payeeName', value)}
+            />
+          ) : null}
+
+          <CustomField
+            label={t('transactions.note')}
+            value={form.note}
+            onChangeText={(value) => update('note', value)}
+          />
+        </View>
+      </CustomSection>
+
+      <View className="gap-2">
+        <Button label={submitLabel} onPress={() => void submit()} />
+        {onDelete ? (
+          <Button
+            variant="destructive"
+            label={t('common.delete')}
+            onPress={() => void onDelete()}
+          />
+        ) : (
+          <Text variant="caption" className="w-full text-center">
+            {t('transactions.formHint')}
+          </Text>
+        )}
+      </View>
+    </View>
+  );
+};

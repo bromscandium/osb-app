@@ -62,7 +62,8 @@
           "microphonePermission": "OSB uses the microphone to let you add transactions by voice.",
           "speechRecognitionPermission": "OSB transcribes your speech on device so you can add transactions without typing."
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true

@@ -12,7 +12,11 @@
     "thisMonth": "This month",
     "loading": "Loading…",
     "retry": "Try again",
-    "tagline": "Open source budget app"
+    "tagline": "Open source budget app",
+    "confirm": "Confirm",
+    "close": "Close",
+    "none": "None",
+    "all": "All"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -37,7 +41,19 @@
       "expense": "Expense",
       "income": "Income",
       "transfer": "Transfer",
-      "opening": "Opening balance"
+      "opening": "Opening balance",
+      "label": "Type"
+    },
+    "selectAccount": "Select an account",
+    "selectCategory": "Select a category",
+    "counterAccount": "To account",
+    "notFound": "This transaction no longer exists",
+    "formHint": "Amounts are always entered as a positive number. The type decides the direction.",
+    "errors": {
+      "amount": "Enter an amount greater than zero.",
+      "account": "Choose an account.",
+      "transferNeedsCounterAccount": "Choose the account to transfer to.",
+      "transferNeedsTwoAccounts": "A transfer needs two different accounts."
     }
   },
   "accounts": {
@@ -46,7 +62,23 @@
     "emptyHint": "Create an account to start tracking.",
     "netWorth": "Net worth",
     "assets": "Assets",
-    "liabilities": "Liabilities"
+    "liabilities": "Liabilities",
+    "new": "New account",
+    "edit": "Edit account",
+    "name": "Name",
+    "type": "Type",
+    "currency": "Currency",
+    "openingBalance": "Opening balance",
+    "hidden": "Hide from lists",
+    "hiddenHint": "Still counted in totals, just not shown by default.",
+    "notFound": "This account no longer exists",
+    "archive": "Archive account",
+    "errors": {
+      "name": "Enter a name.",
+      "type": "Choose a type.",
+      "currency": "Choose a currency."
+    },
+    "unaccounted": "Unaccounted"
   },
   "budgets": {
     "title": "Budgets",
@@ -65,7 +97,22 @@
   },
   "categories": {
     "empty": "No categories yet",
-    "emptyHint": "Add categories or import them from a backup."
+    "emptyHint": "Add categories or import them from a backup.",
+    "title": "Categories",
+    "new": "New category",
+    "edit": "Edit category",
+    "name": "Name",
+    "kind": "Kind",
+    "parent": "Parent category",
+    "noParent": "Top level",
+    "archive": "Archive",
+    "kinds": {
+      "expense": "Expense",
+      "income": "Income"
+    },
+    "errors": {
+      "name": "Enter a name."
+    }
   },
   "tags": {
     "empty": "No tags yet",
@@ -189,5 +236,22 @@
   },
   "about": {
     "attribution": "Inspired by Bluecoins. No code was copied, and this project is not affiliated with its developers."
+  },
+  "data": {
+    "importTitle": "Import",
+    "exportTitle": "Export",
+    "importBluecoins": "Import a Bluecoins backup",
+    "importBluecoinsHint": "Reads a .fydb file and adds its accounts, categories and transactions.",
+    "exportBackup": "Backup (.osb)",
+    "exportBackupHint": "A complete copy. Technically a SQLite database.",
+    "exportJson": "Export JSON",
+    "exportJsonHint": "Lossless, and the format to target when writing a converter.",
+    "exportCsv": "Export CSV",
+    "exportCsvHint": "Opens anywhere, but drops tags, attachments and relations.",
+    "working": "Working…",
+    "imported": "Imported {{transactions}} transactions, {{accounts}} accounts, {{categories}} categories.",
+    "importSkipped": "{{count}} rows skipped.",
+    "importFailed": "That file could not be read as a supported backup.",
+    "exported": "Export ready."
   }
 }
