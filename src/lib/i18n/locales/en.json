@@ -86,9 +86,6 @@
   "appearance": {
     "empty": "Follows the system theme",
     "emptyHint": "Light and dark are both fully supported.",
-    "themeSystem": "Follow system",
-    "themeLight": "Light",
-    "themeDark": "Dark",
     "textSize": "Text size",
     "useSystemTextSize": "Use system text size",
     "useSystemTextSizeHint": "Follow the size set in Android accessibility settings.",
@@ -96,7 +93,34 @@
     "increase": "Increase text size",
     "preview": "Preview",
     "previewHeading": "Groceries",
-    "previewBody": "Silpo — 342.60 UAH"
+    "previewBody": "Silpo — 342.60 UAH",
+    "theme": {
+      "system": "Follow system",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "accent": "Accent colour",
+    "accents": {
+      "teal": "Teal",
+      "indigo": "Indigo",
+      "amber": "Amber",
+      "rose": "Rose",
+      "forest": "Forest"
+    },
+    "saturation": "Saturation",
+    "saturations": {
+      "vivid": "Vivid",
+      "normal": "Normal",
+      "muted": "Muted"
+    },
+    "colorVision": "Colour vision",
+    "colorVisionHint": "Replaces the income, expense and transfer colours with a palette that stays distinguishable.",
+    "colorVisions": {
+      "default": "Default",
+      "deuteranopia": "Deuteranopia (green-weak)",
+      "protanopia": "Protanopia (red-weak)",
+      "tritanopia": "Tritanopia (blue-weak)"
+    }
   },
   "ai": {
     "empty": "AI features are off",
@@ -110,7 +134,31 @@
     "useBiometricsHint": "Unlock with your fingerprint instead of typing the PIN.",
     "biometricsNotEnrolled": "No fingerprint is enrolled on this device.",
     "backupEncryption": "Backup encryption",
-    "backupEncryptionHint": "Backups can be encrypted with a passphrase. A backup file leaves the app sandbox, so encrypting it is the only thing that protects it once it reaches cloud storage."
+    "backupEncryptionHint": "Backups can be encrypted with a passphrase. A backup file leaves the app sandbox, so encrypting it is the only thing that protects it once it reaches cloud storage.",
+    "setUpTitle": "Set up app lock",
+    "method": "Method",
+    "methods": {
+      "pin": "PIN",
+      "password": "Password"
+    },
+    "methodHints": {
+      "pin": "Digits only, at least {{count}}.",
+      "password": "Any characters, at least {{count}}."
+    },
+    "currentMethod": {
+      "pin": "A PIN is set.",
+      "password": "A password is set."
+    },
+    "enterNew": "New code",
+    "confirmNew": "Confirm",
+    "changeSecret": "Change PIN or password",
+    "biometrics": "Biometrics",
+    "biometricsNeedsLock": "Turn on the app lock first.",
+    "errors": {
+      "tooShort": "Use at least {{count}} characters.",
+      "notNumeric": "A PIN can contain digits only.",
+      "mismatch": "The two entries do not match."
+    }
   },
   "settings": {
     "title": "Settings",
@@ -132,5 +180,8 @@
     "aiKeyHint": "Stored in the device keystore. No key ships with the app.",
     "about": "About",
     "version": "Version"
+  },
+  "about": {
+    "attribution": "Inspired by Bluecoins. No code was copied, and this project is not affiliated with its developers."
   }
 }

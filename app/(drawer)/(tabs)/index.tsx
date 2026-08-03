@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Plus, Receipt } from 'lucide-react-native';
+import { Plus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/screen';
@@ -14,6 +14,7 @@ const TransactionsScreen = () => {
 
   return (
     <Screen
+      edges={{ top: true, bottom: false }}
       title={t('transactions.title')}
       action={
         <Button
@@ -26,7 +27,7 @@ const TransactionsScreen = () => {
       }
     >
       <EmptyState
-        icon={Receipt}
+        icon="Receipt"
         title={t('transactions.empty')}
         hint={t('transactions.emptyHint')}
       />

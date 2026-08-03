@@ -1,4 +1,3 @@
-import { Landmark } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
 import { PlaceholderScreen } from '@/components/states/placeholder-screen';
@@ -8,8 +7,7 @@ const ConnectionsScreen = () => {
 
   return (
     <PlaceholderScreen
-      title={t('settings.connections')}
-      icon={Landmark}
+      icon="Landmark"
       message={t('connections.empty')}
       hint={t('connections.emptyHint')}
     />

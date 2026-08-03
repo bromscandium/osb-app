@@ -6,7 +6,8 @@ import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
-import { useEffect } from 'react';
+import { vars } from 'nativewind';
+import { useEffect, useMemo } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -14,10 +15,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Text } from '@/components/ui/text';
 import { db } from '@/lib/db';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
-import {
-  navigationDarkTheme,
-  navigationLightTheme,
-} from '@/lib/theme/navigation';
+import { buildNavigationTheme } from '@/lib/theme/navigation';
+import { paletteToVars } from '@/lib/theme/vars';
 import { usePreferencesStore } from '@/store/preferences';
 import migrations from '../drizzle/migrations';
 
@@ -27,10 +26,16 @@ const queryClient = new QueryClient({
 
 const RootLayout = () => {
   const scheme = useResolvedScheme();
-  const theme = useTheme();
+  const palette = useTheme();
   const isDark = scheme === 'dark';
   const { success, error } = useMigrations(db, migrations);
   const hydrate = usePreferencesStore((state) => state.hydrate);
+
+  const themeVars = useMemo(() => vars(paletteToVars(palette)), [palette]);
+  const navigationTheme = useMemo(
+    () => buildNavigationTheme(scheme, palette),
+    [scheme, palette],
+  );
 
   useEffect(() => {
     if (!success) return;
@@ -38,51 +43,54 @@ const RootLayout = () => {
   }, [success, hydrate]);
 
   useEffect(() => {
-    void SystemUI.setBackgroundColorAsync(theme.background);
-  }, [theme.background]);
+    void SystemUI.setBackgroundColorAsync(palette.background);
+  }, [palette.background]);
 
   return (
-    <GestureHandlerRootView
-      style={{ flex: 1, backgroundColor: theme.background }}
-      className={isDark ? 'dark' : ''}
-    >
-      <SafeAreaProvider>
-        <ThemeProvider
-          value={isDark ? navigationDarkTheme : navigationLightTheme}
-        >
-          <QueryClientProvider client={queryClient}>
-            <StatusBar style={isDark ? 'light' : 'dark'} />
-            {error ? (
-              <View className="flex-1 items-center justify-center bg-background px-8">
-                <Text variant="heading" tone="destructive">
-                  Database migration failed
-                </Text>
-                <Text variant="caption" className="mt-2 w-full text-center">
-                  {error.message}
-                </Text>
-              </View>
-            ) : !success ? (
-              <View className="flex-1 items-center justify-center bg-background">
-                <ActivityIndicator color={theme.primary} />
-              </View>
-            ) : (
-              <Stack
-                screenOptions={{
-                  headerShown: false,
-                  contentStyle: { backgroundColor: theme.background },
-                  animation: 'fade',
-                }}
-              >
-                <Stack.Screen name="(drawer)" />
-                <Stack.Screen
-                  name="transaction/new"
-                  options={{ presentation: 'modal' }}
-                />
-              </Stack>
-            )}
-          </QueryClientProvider>
-        </ThemeProvider>
-      </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <View
+        style={[{ flex: 1, backgroundColor: palette.background }, themeVars]}
+        className={isDark ? 'dark' : ''}
+      >
+        <SafeAreaProvider>
+          <ThemeProvider value={navigationTheme}>
+            <QueryClientProvider client={queryClient}>
+              <StatusBar style={isDark ? 'light' : 'dark'} />
+              {error ? (
+                <View className="flex-1 items-center justify-center bg-background px-8">
+                  <Text variant="heading" tone="destructive">
+                    Database migration failed
+                  </Text>
+                  <Text variant="caption" className="mt-2 w-full text-center">
+                    {error.message}
+                  </Text>
+                </View>
+              ) : !success ? (
+                <View className="flex-1 items-center justify-center bg-background">
+                  <ActivityIndicator color={palette.primary} />
+                </View>
+              ) : (
+                <Stack
+                  screenOptions={{
+                    headerShown: false,
+                    contentStyle: { backgroundColor: palette.background },
+                  }}
+                >
+                  <Stack.Screen name="(drawer)" />
+                  <Stack.Screen
+                    name="transaction/new"
+                    options={{ presentation: 'modal' }}
+                  />
+                  <Stack.Screen
+                    name="pin"
+                    options={{ presentation: 'modal' }}
+                  />
+                </Stack>
+              )}
+            </QueryClientProvider>
+          </ThemeProvider>
+        </SafeAreaProvider>
+      </View>
     </GestureHandlerRootView>
   );
 };

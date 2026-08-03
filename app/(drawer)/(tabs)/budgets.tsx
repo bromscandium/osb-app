@@ -1,4 +1,3 @@
-import { Target } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/screen';
@@ -8,9 +7,9 @@ const BudgetsScreen = () => {
   const { t } = useTranslation();
 
   return (
-    <Screen title={t('budgets.title')}>
+    <Screen edges={{ top: true, bottom: false }} title={t('budgets.title')}>
       <EmptyState
-        icon={Target}
+        icon="Target"
         title={t('budgets.empty')}
         hint={t('budgets.emptyHint')}
       />

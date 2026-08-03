@@ -1,9 +1,8 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
-import { Stack } from 'expo-router';
-import { Tags } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
 
+import { Screen } from '@/components/layout/screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Text } from '@/components/ui/text';
 import { db, tags } from '@/lib/db';
@@ -11,19 +10,19 @@ import { db, tags } from '@/lib/db';
 const TagsScreen = () => {
   const { t } = useTranslation();
   const { data } = useLiveQuery(db.select().from(tags));
+  const rows = data ?? [];
 
   return (
-    <>
-      <Stack.Screen options={{ title: t('settings.tags') }} />
-      {(data ?? []).length === 0 ? (
+    <Screen>
+      {rows.length === 0 ? (
         <EmptyState
-          icon={Tags}
+          icon="Tags"
           title={t('tags.empty')}
           hint={t('tags.emptyHint')}
         />
       ) : (
         <FlatList
-          data={data ?? []}
+          data={rows}
           keyExtractor={(item) => item.id}
           contentContainerClassName="px-4 pb-8"
           renderItem={({ item }) => (
@@ -33,7 +32,7 @@ const TagsScreen = () => {
           )}
         />
       )}
-    </>
+    </Screen>
   );
 };
 

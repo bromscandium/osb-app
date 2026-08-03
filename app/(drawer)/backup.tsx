@@ -1,4 +1,3 @@
-import { DatabaseBackup } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
 import { PlaceholderScreen } from '@/components/states/placeholder-screen';
@@ -8,8 +7,7 @@ const BackupScreen = () => {
 
   return (
     <PlaceholderScreen
-      title={t('settings.backup')}
-      icon={DatabaseBackup}
+      icon="DatabaseBackup"
       message={t('backup.empty')}
       hint={t('backup.emptyHint')}
     />

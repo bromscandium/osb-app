@@ -1,18 +1,15 @@
-import { Stack } from 'expo-router';
-import type { LucideIcon } from 'lucide-react-native';
-
+import type { IconName } from '@/components/icons/names';
+import { Screen } from '@/components/layout/screen';
 import { EmptyState } from '@/components/states/empty-state';
 
 interface Props {
-  title: string;
-  icon: LucideIcon;
+  icon: IconName;
   message: string;
   hint?: string;
 }
 
-export const PlaceholderScreen = ({ title, icon, message, hint }: Props) => (
-  <>
-    <Stack.Screen options={{ title }} />
+export const PlaceholderScreen = ({ icon, message, hint }: Props) => (
+  <Screen>
     <EmptyState icon={icon} title={message} hint={hint} />
-  </>
+  </Screen>
 );

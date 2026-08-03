@@ -1,14 +1,24 @@
+import * as Crypto from 'expo-crypto';
 import * as LocalAuthentication from 'expo-local-authentication';
 import * as SecureStore from 'expo-secure-store';
 
-const PIN_KEY = 'security.pin';
-const LOCK_ENABLED_KEY = 'security.lockEnabled';
-const BIOMETRICS_KEY = 'security.biometricsEnabled';
+import type { SecretKind } from './policy';
+
+export * from './policy';
+
+const KEYS = {
+  secret: 'security.secretHash',
+  salt: 'security.secretSalt',
+  kind: 'security.secretKind',
+  lockEnabled: 'security.lockEnabled',
+  biometrics: 'security.biometricsEnabled',
+} as const;
 
 export interface LockSettings {
   lockEnabled: boolean;
   biometricsEnabled: boolean;
-  hasPin: boolean;
+  hasSecret: boolean;
+  kind: SecretKind | null;
 }
 
 export interface BiometricSupport {
@@ -16,11 +26,21 @@ export interface BiometricSupport {
   enrolled: boolean;
 }
 
+const STORE_OPTIONS: SecureStore.SecureStoreOptions = {
+  keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
+};
+
 const readFlag = async (key: string): Promise<boolean> =>
   (await SecureStore.getItemAsync(key)) === 'true';
 
 const writeFlag = (key: string, value: boolean): Promise<void> =>
-  SecureStore.setItemAsync(key, String(value));
+  SecureStore.setItemAsync(key, String(value), STORE_OPTIONS);
+
+const hash = (secret: string, salt: string): Promise<string> =>
+  Crypto.digestStringAsync(
+    Crypto.CryptoDigestAlgorithm.SHA256,
+    `${salt}:${secret}`,
+  );
 
 export const getBiometricSupport = async (): Promise<BiometricSupport> => {
   const [available, enrolled] = await Promise.all([
@@ -32,36 +52,59 @@ export const getBiometricSupport = async (): Promise<BiometricSupport> => {
 };
 
 export const getLockSettings = async (): Promise<LockSettings> => {
-  const [lockEnabled, biometricsEnabled, pin] = await Promise.all([
-    readFlag(LOCK_ENABLED_KEY),
-    readFlag(BIOMETRICS_KEY),
-    SecureStore.getItemAsync(PIN_KEY),
+  const [lockEnabled, biometricsEnabled, secret, kind] = await Promise.all([
+    readFlag(KEYS.lockEnabled),
+    readFlag(KEYS.biometrics),
+    SecureStore.getItemAsync(KEYS.secret),
+    SecureStore.getItemAsync(KEYS.kind),
   ]);
 
-  return { lockEnabled, biometricsEnabled, hasPin: pin !== null };
+  return {
+    lockEnabled,
+    biometricsEnabled,
+    hasSecret: secret !== null,
+    kind: kind === 'pin' || kind === 'password' ? kind : null,
+  };
 };
 
-export const setPin = (pin: string): Promise<void> =>
-  SecureStore.setItemAsync(PIN_KEY, pin, {
-    keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
-  });
+export const setSecret = async (
+  kind: SecretKind,
+  secret: string,
+): Promise<void> => {
+  const salt = Crypto.randomUUID();
 
-export const clearPin = async (): Promise<void> => {
-  await SecureStore.deleteItemAsync(PIN_KEY);
-  await writeFlag(LOCK_ENABLED_KEY, false);
-  await writeFlag(BIOMETRICS_KEY, false);
+  await SecureStore.setItemAsync(KEYS.salt, salt, STORE_OPTIONS);
+  await SecureStore.setItemAsync(
+    KEYS.secret,
+    await hash(secret, salt),
+    STORE_OPTIONS,
+  );
+  await SecureStore.setItemAsync(KEYS.kind, kind, STORE_OPTIONS);
+  await writeFlag(KEYS.lockEnabled, true);
 };
 
-export const verifyPin = async (candidate: string): Promise<boolean> => {
-  const stored = await SecureStore.getItemAsync(PIN_KEY);
-  return stored !== null && stored === candidate;
+export const verifySecret = async (candidate: string): Promise<boolean> => {
+  const [stored, salt] = await Promise.all([
+    SecureStore.getItemAsync(KEYS.secret),
+    SecureStore.getItemAsync(KEYS.salt),
+  ]);
+
+  if (stored === null || salt === null) return false;
+  return (await hash(candidate, salt)) === stored;
 };
 
-export const setLockEnabled = (value: boolean): Promise<void> =>
-  writeFlag(LOCK_ENABLED_KEY, value);
+export const clearSecret = async (): Promise<void> => {
+  await Promise.all([
+    SecureStore.deleteItemAsync(KEYS.secret),
+    SecureStore.deleteItemAsync(KEYS.salt),
+    SecureStore.deleteItemAsync(KEYS.kind),
+  ]);
+  await writeFlag(KEYS.lockEnabled, false);
+  await writeFlag(KEYS.biometrics, false);
+};
 
 export const setBiometricsEnabled = (value: boolean): Promise<void> =>
-  writeFlag(BIOMETRICS_KEY, value);
+  writeFlag(KEYS.biometrics, value);
 
 export const authenticate = async (reason: string): Promise<boolean> => {
   const { available, enrolled } = await getBiometricSupport();

@@ -50,13 +50,10 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     titleKey: 'settings.general',
     entries: [
       { name: 'ai', labelKey: 'settings.ai', icon: 'Bot' },
-      { name: 'security', labelKey: 'settings.appLock', icon: 'ShieldCheck' },
+      { name: 'security', labelKey: 'settings.security', icon: 'ShieldCheck' },
       { name: 'appearance', labelKey: 'settings.appearance', icon: 'Palette' },
       { name: 'language', labelKey: 'settings.language', icon: 'Globe' },
+      { name: 'about', labelKey: 'settings.about', icon: 'Info' },
     ],
   },
 ];
-
-export const DRAWER_ROUTE_NAMES = DRAWER_GROUPS.flatMap((group) =>
-  group.entries.map((entry) => entry.name),
-);

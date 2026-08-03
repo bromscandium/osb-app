@@ -12,5 +12,4 @@ export const TAB_ENTRIES: TabEntry[] = [
   { name: 'accounts', labelKey: 'tabs.accounts', icon: 'Wallet' },
   { name: 'budgets', labelKey: 'tabs.budgets', icon: 'Target' },
   { name: 'reports', labelKey: 'tabs.reports', icon: 'ChartPie' },
-  { name: 'settings', labelKey: 'tabs.settings', icon: 'Settings' },
 ];
