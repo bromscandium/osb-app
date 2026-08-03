@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'bun:test';
+
+import {
+  countCategories,
+  toCategorySections,
+} from '@/features/categories/tree';
+import type { Category } from '@/lib/db';
+
+const category = (overrides: Partial<Category> & { id: string }): Category => ({
+  name: overrides.id,
+  kind: 'expense',
+  parentId: null,
+  icon: null,
+  color: null,
+  archived: false,
+  sortOrder: 0,
+  ...overrides,
+});
+
+describe('toCategorySections', () => {
+  it('returns nothing for an empty list', () => {
+    expect(toCategorySections([])).toEqual([]);
+  });
+
+  it('groups children under their parent', () => {
+    const sections = toCategorySections([
+      category({ id: 'food', name: 'Food' }),
+      category({ id: 'coffee', name: 'Coffee', parentId: 'food' }),
+      category({ id: 'lunch', name: 'Lunch', parentId: 'food' }),
+    ]);
+
+    expect(sections).toHaveLength(1);
+    expect(sections[0]?.title).toBe('Food');
+    expect(sections[0]?.data.map((c) => c.name)).toEqual(['Coffee', 'Lunch']);
+  });
+
+  it('keeps a root with no children as an empty section', () => {
+    const sections = toCategorySections([
+      category({ id: 'rent', name: 'Rent' }),
+    ]);
+    expect(sections[0]?.data).toEqual([]);
+  });
+
+  it('orders by sortOrder, then by name', () => {
+    const sections = toCategorySections([
+      category({ id: 'b', name: 'Bravo', sortOrder: 1 }),
+      category({ id: 'a', name: 'Alpha', sortOrder: 0 }),
+      category({ id: 'c', name: 'Charlie', sortOrder: 0 }),
+    ]);
+
+    expect(sections.map((s) => s.title)).toEqual(['Alpha', 'Charlie', 'Bravo']);
+  });
+
+  it('hides archived categories, parents and children alike', () => {
+    const sections = toCategorySections([
+      category({ id: 'food', name: 'Food' }),
+      category({ id: 'coffee', name: 'Coffee', parentId: 'food' }),
+      category({ id: 'old', name: 'Old', parentId: 'food', archived: true }),
+      category({ id: 'gone', name: 'Gone', archived: true }),
+    ]);
+
+    expect(sections).toHaveLength(1);
+    expect(sections[0]?.data.map((c) => c.name)).toEqual(['Coffee']);
+  });
+
+  it('drops children whose parent is archived rather than promoting them', () => {
+    const sections = toCategorySections([
+      category({ id: 'food', name: 'Food', archived: true }),
+      category({ id: 'coffee', name: 'Coffee', parentId: 'food' }),
+    ]);
+
+    expect(sections).toEqual([]);
+  });
+});
+
+describe('countCategories', () => {
+  it('counts only what is not archived', () => {
+    expect(
+      countCategories([
+        category({ id: 'a' }),
+        category({ id: 'b' }),
+        category({ id: 'c', archived: true }),
+      ]),
+    ).toBe(2);
+  });
+});

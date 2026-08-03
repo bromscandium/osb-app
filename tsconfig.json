@@ -6,7 +6,8 @@
     "noImplicitOverride": true,
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "types": ["bun"]
   },
   "include": [
     "**/*.ts",

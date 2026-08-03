@@ -1,23 +1,11 @@
 import type { Href } from 'expo-router';
-import {
-  Bot,
-  DatabaseBackup,
-  FileUp,
-  Globe,
-  Info,
-  Landmark,
-  type LucideIcon,
-  Palette,
-  ShieldCheck,
-  Shapes,
-  Tags,
-} from 'lucide-react-native';
 
+import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
 
 export interface SettingsRow {
   key: string;
-  icon: LucideIcon;
+  icon: IconName;
   labelKey: TranslationKey;
   href?: Href;
   value?: string;
@@ -43,13 +31,13 @@ export const buildSettingsSections = ({
     rows: [
       {
         key: 'language',
-        icon: Globe,
+        icon: 'Globe',
         labelKey: 'settings.language',
         href: '/settings/language',
       },
       {
         key: 'appearance',
-        icon: Palette,
+        icon: 'Palette',
         labelKey: 'settings.appearance',
         href: '/settings/appearance',
       },
@@ -61,13 +49,13 @@ export const buildSettingsSections = ({
     rows: [
       {
         key: 'categories',
-        icon: Shapes,
+        icon: 'Shapes',
         labelKey: 'settings.categories',
         href: '/settings/categories',
       },
       {
         key: 'tags',
-        icon: Tags,
+        icon: 'Tags',
         labelKey: 'settings.tags',
         href: '/settings/tags',
       },
@@ -79,7 +67,7 @@ export const buildSettingsSections = ({
     rows: [
       {
         key: 'lock',
-        icon: ShieldCheck,
+        icon: 'ShieldCheck',
         labelKey: 'settings.appLock',
         href: '/settings/security',
       },
@@ -91,19 +79,19 @@ export const buildSettingsSections = ({
     rows: [
       {
         key: 'backup',
-        icon: DatabaseBackup,
+        icon: 'DatabaseBackup',
         labelKey: 'settings.backup',
         href: '/settings/backup',
       },
       {
         key: 'importExport',
-        icon: FileUp,
+        icon: 'FileUp',
         labelKey: 'settings.importExport',
         href: '/settings/import-export',
       },
       {
         key: 'connections',
-        icon: Landmark,
+        icon: 'Landmark',
         labelKey: 'settings.connections',
         href: '/settings/connections',
       },
@@ -116,7 +104,7 @@ export const buildSettingsSections = ({
     rows: [
       {
         key: 'aiKey',
-        icon: Bot,
+        icon: 'Bot',
         labelKey: 'settings.aiKey',
         href: '/settings/ai',
       },
@@ -128,7 +116,7 @@ export const buildSettingsSections = ({
     rows: [
       {
         key: 'version',
-        icon: Info,
+        icon: 'Info',
         labelKey: 'settings.version',
         value: version,
       },

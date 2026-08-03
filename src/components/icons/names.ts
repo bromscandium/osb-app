@@ -1,0 +1,19 @@
+export const ICON_NAMES = [
+  'Bot',
+  'ChartPie',
+  'DatabaseBackup',
+  'FileUp',
+  'Globe',
+  'Info',
+  'Landmark',
+  'Palette',
+  'Receipt',
+  'Settings',
+  'Shapes',
+  'ShieldCheck',
+  'Tags',
+  'Target',
+  'Wallet',
+] as const;
+
+export type IconName = (typeof ICON_NAMES)[number];

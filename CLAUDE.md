@@ -10,6 +10,7 @@ SQLite, no backend.
 - **Android:** `bun run android`
 - **Type check:** `bun run typecheck`
 - **Lint:** `bun run lint` (type-aware; `@typescript-eslint/no-deprecated` is an error)
+- **Test:** `bun test` (or `bun run test:unit` / `bun run test:db`)
 - **Dead code:** `bun run knip`
 - **Format:** `bun run format`
 - **Generate migration:** `bun run db:generate` (after editing `src/lib/db/schema/`)
@@ -36,7 +37,8 @@ TanStack Form + zod, zustand, lucide-react-native, i18next.
   type makes that a compile error. Expenses are negative, income positive.
 - **Timestamps are ISO-8601 UTC strings.** Anything entering the app from an
   import or a provider goes through `src/lib/time/normaliseToIso` first, which
-  accepts both Bluecoins shapes (`…HH:mm:ss.SSS` and `…HH:mm:ss`).
+  accepts zoneless timestamps with and without milliseconds and treats them as
+  device-local.
 - **Three data owners, no overlap.** TanStack Query owns network state, Drizzle
   live queries own local database reads, zustand owns UI state only (filters,
   selected period). Never mirror database rows into a zustand store.
@@ -60,6 +62,10 @@ TanStack Form + zod, zustand, lucide-react-native, i18next.
   hooks. SOLID here means module boundaries and interfaces, not hierarchies.
 - **DRY after the third repetition**, not the first. Premature abstraction costs
   more than duplication.
+- **Data modules never import React Native.** A module holding data (lists,
+  config, mappings) carries an `IconName` string, not a component, so it stays
+  testable without the RN transform. `components/icons/registry` resolves names
+  to components.
 - **Providers are open for extension.** Adding a bank means adding a file that
   implements `AccountProvider` — never editing the ones that exist.
 
@@ -69,6 +75,7 @@ TanStack Form + zod, zustand, lucide-react-native, i18next.
 - **Conventions:** [docs/conventions.md](docs/conventions.md)
 - **Design system:** [docs/design.md](docs/design.md)
 - **Packages:** [docs/packages.md](docs/packages.md)
+- **Testing:** [docs/testing.md](docs/testing.md)
 - **AI and voice:** [docs/ai.md](docs/ai.md)
 - **File formats:** [docs/file-formats.md](docs/file-formats.md)
 - **Boundary contracts:** [specs/](specs/) (template: [specs/_template.md](specs/_template.md))

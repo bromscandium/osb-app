@@ -50,6 +50,7 @@ does _not_ protect against.
 - [Conventions](docs/conventions.md) — naming, layering, component taxonomy
 - [Design system](docs/design.md) — colour, typography, spacing, motion
 - [Packages](docs/packages.md) — every dependency and why it is here
+- [Testing](docs/testing.md) — what is covered and why
 - [AI and voice](docs/ai.md) — the three tiers, scopes, BYOK
 - [File formats](docs/file-formats.md) — `.osb`, JSON, CSV, Bluecoins import
 - [Boundary contracts](specs/) — binding cross-layer shapes
@@ -62,6 +63,7 @@ Requires [Bun](https://bun.sh).
 ```bash
 bun install
 bunx expo start
+bun test
 ```
 
 ## Acknowledgements

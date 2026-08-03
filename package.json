@@ -11,7 +11,11 @@
     "format": "prettier --write \"{app,src}/**/*.{ts,tsx}\" \"*.{js,json,md}\"",
     "db:generate": "drizzle-kit generate",
     "lint": "eslint .",
-    "knip": "knip"
+    "knip": "knip",
+    "test": "bun test",
+    "test:unit": "bun test tests/unit",
+    "test:db": "bun test tests/db",
+    "prepare": "husky"
   },
   "dependencies": {
     "@tanstack/react-form": "^1.33.3",
@@ -48,16 +52,28 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@types/bun": "^1.3.14",
     "@types/react": "~19.2.2",
     "babel-plugin-inline-import": "^3.0.0",
     "babel-plugin-module-resolver": "^5.0.3",
     "drizzle-kit": "^0.31.10",
     "eslint": "^9.39.0",
     "eslint-config-expo": "^57.0.1",
+    "husky": "^9.1.7",
     "knip": "^6.31.0",
+    "lint-staged": "^17.3.0",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.66.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{js,json,md}": [
+      "prettier --write"
+    ]
   }
 }
