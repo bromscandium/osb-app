@@ -1,0 +1,30 @@
+# --- reverse engineering workspace (NEVER commit) ---
+init-app/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# --- node / bun ---
+node_modules/
+.expo/
+dist/
+web-build/
+*.tsbuildinfo
+
+# --- env & secrets ---
+.env
+.env*.local
+google-services.json
+GoogleService-Info.plist
+
+# --- native builds ---
+android/
+ios/
+*.log
+
+# --- os / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
