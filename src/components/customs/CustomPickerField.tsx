@@ -1,11 +1,12 @@
 import { ChevronDown, Plus } from 'lucide-react-native';
 import { useState } from 'react';
-import { Modal, Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import {
   CustomOptionList,
   type Option,
 } from '@/components/customs/CustomOptionList';
+import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { Text } from '@/components/ui/text';
 import { useTheme } from '@/lib/theme';
 
@@ -56,50 +57,35 @@ export const CustomPickerField = <T extends string>({
         </Text>
       ) : null}
 
-      <Modal
-        visible={open}
-        animationType="slide"
-        transparent
-        onRequestClose={() => setOpen(false)}
-      >
-        <Pressable
-          className="flex-1 justify-end bg-black/50"
-          onPress={() => setOpen(false)}
-        >
+      <CustomOverlay visible={open} onClose={() => setOpen(false)}>
+        <Text variant="heading" className="mb-2">
+          {label}
+        </Text>
+        {onCreate && createLabel ? (
           <Pressable
-            className="max-h-[70%] rounded-t-xl border-t border-border bg-card px-4 pb-8 pt-4"
-            onPress={(event) => event.stopPropagation()}
+            accessibilityRole="button"
+            onPress={() => {
+              setOpen(false);
+              onCreate();
+            }}
+            className="mb-2 flex-row items-center gap-3 rounded-lg border border-border px-3 py-3 active:opacity-70"
           >
-            <Text variant="heading" className="mb-2">
-              {label}
-            </Text>
-            {onCreate && createLabel ? (
-              <Pressable
-                accessibilityRole="button"
-                onPress={() => {
-                  setOpen(false);
-                  onCreate();
-                }}
-                className="mb-2 flex-row items-center gap-3 rounded-lg border border-border px-3 py-3 active:opacity-70"
-              >
-                <Plus color={theme.primary} size={18} />
-                <Text className="text-primary">{createLabel}</Text>
-              </Pressable>
-            ) : null}
-
-            <ScrollView>
-              <CustomOptionList
-                options={options}
-                selected={value ?? ('' as T)}
-                onSelect={(next) => {
-                  onChange(next);
-                  setOpen(false);
-                }}
-              />
-            </ScrollView>
+            <Plus color={theme.primary} size={18} />
+            <Text className="text-primary">{createLabel}</Text>
           </Pressable>
-        </Pressable>
-      </Modal>
+        ) : null}
+
+        <ScrollView>
+          <CustomOptionList
+            options={options}
+            selected={value ?? ('' as T)}
+            onSelect={(next) => {
+              onChange(next);
+              setOpen(false);
+            }}
+          />
+        </ScrollView>
+      </CustomOverlay>
     </View>
   );
 };

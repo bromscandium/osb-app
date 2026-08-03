@@ -22,6 +22,8 @@ export const transactionListQuery = db
     accountName: accounts.name,
     categoryName: categories.name,
     payeeName: payees.name,
+    accountId: transactions.accountId,
+    categoryId: transactions.categoryId,
   })
   .from(transactions)
   .leftJoin(accounts, eq(transactions.accountId, accounts.id))

@@ -54,7 +54,26 @@
       "account": "Choose an account.",
       "transferNeedsCounterAccount": "Choose the account to transfer to.",
       "transferNeedsTwoAccounts": "A transfer needs two different accounts."
-    }
+    },
+    "currency": "Currency",
+    "search": "Search transactions",
+    "filters": "Filters",
+    "sort": "Sort",
+    "sortBy": {
+      "date": "Date",
+      "amount": "Amount"
+    },
+    "sortDirection": {
+      "asc": "Ascending",
+      "desc": "Descending"
+    },
+    "reset": "Reset",
+    "apply": "Apply",
+    "noMatches": "Nothing matches",
+    "noMatchesHint": "Try a different word, or clear the filters.",
+    "filterTypes": "Type",
+    "filterAccounts": "Accounts",
+    "filterCategories": "Categories"
   },
   "accounts": {
     "title": "Accounts",

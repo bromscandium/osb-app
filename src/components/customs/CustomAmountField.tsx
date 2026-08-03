@@ -1,7 +1,8 @@
 import { Delete } from 'lucide-react-native';
 import { useState } from 'react';
-import { Modal, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
+import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import {
@@ -80,72 +81,53 @@ export const CustomAmountField = ({
         </Text>
       ) : null}
 
-      <Modal
-        visible={open}
-        animationType="slide"
-        transparent
-        onRequestClose={() => setOpen(false)}
-      >
-        <Pressable
-          className="flex-1 justify-end bg-black/50"
-          onPress={() => setOpen(false)}
-        >
-          <Pressable
-            className="rounded-t-xl border-t border-border bg-card px-4 pb-8 pt-4"
-            onPress={(event) => event.stopPropagation()}
-          >
-            <View className="mb-3 items-end">
-              <Text variant="title">{expression || '0'}</Text>
-              <Text variant="caption">
-                {showsPreview
-                  ? `= ${preview.toFixed(2)} ${currency}`
-                  : currency}
-              </Text>
-            </View>
+      <CustomOverlay visible={open} onClose={() => setOpen(false)}>
+        <View className="mb-3 items-end">
+          <Text variant="title">{expression || '0'}</Text>
+          <Text variant="caption">
+            {showsPreview ? `= ${preview.toFixed(2)} ${currency}` : currency}
+          </Text>
+        </View>
 
-            {KEYS.map((row) => (
-              <View key={row.join()} className="flex-row">
-                {row.map((key) => (
-                  <Pressable
-                    key={key}
-                    accessibilityRole="button"
-                    accessibilityLabel={key}
-                    onPress={() =>
-                      setExpression((current) =>
-                        appendToExpression(current, key),
-                      )
-                    }
-                    android_ripple={{ color: `${theme.primary}22` }}
-                    className={cn(
-                      'm-1 h-14 flex-1 items-center justify-center rounded-lg',
-                      isOperatorKey(key) ? 'bg-secondary' : 'bg-muted',
-                    )}
-                  >
-                    {key === 'backspace' ? (
-                      <Delete color={theme.foreground} size={20} />
-                    ) : (
-                      <Text variant="heading">{key}</Text>
-                    )}
-                  </Pressable>
-                ))}
-              </View>
+        {KEYS.map((row) => (
+          <View key={row.join()} className="flex-row">
+            {row.map((key) => (
+              <Pressable
+                key={key}
+                accessibilityRole="button"
+                accessibilityLabel={key}
+                onPress={() =>
+                  setExpression((current) => appendToExpression(current, key))
+                }
+                android_ripple={{ color: `${theme.primary}22` }}
+                className={cn(
+                  'm-1 h-14 flex-1 items-center justify-center rounded-lg',
+                  isOperatorKey(key) ? 'bg-secondary' : 'bg-muted',
+                )}
+              >
+                {key === 'backspace' ? (
+                  <Delete color={theme.foreground} size={20} />
+                ) : (
+                  <Text variant="heading">{key}</Text>
+                )}
+              </Pressable>
             ))}
+          </View>
+        ))}
 
-            <View className="mt-3 flex-row gap-2">
-              <View className="flex-1">
-                <Button
-                  variant="outline"
-                  label="C"
-                  onPress={() => setExpression('')}
-                />
-              </View>
-              <View className="flex-[2]">
-                <Button label={doneLabel} onPress={commit} />
-              </View>
-            </View>
-          </Pressable>
-        </Pressable>
-      </Modal>
+        <View className="mt-3 flex-row gap-2">
+          <View className="flex-1">
+            <Button
+              variant="outline"
+              label="C"
+              onPress={() => setExpression('')}
+            />
+          </View>
+          <View className="flex-[2]">
+            <Button label={doneLabel} onPress={commit} />
+          </View>
+        </View>
+      </CustomOverlay>
     </View>
   );
 };

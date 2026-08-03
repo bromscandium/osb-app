@@ -13,6 +13,7 @@ import { CustomSection } from '@/components/customs/CustomSection';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
+import { currencies, db } from '@/lib/db';
 import { categoryListQuery } from '@/features/categories/queries';
 import {
   draftSchema,
@@ -66,9 +67,11 @@ export const TransactionForm = ({
   const router = useRouter();
   const [form, setForm] = useState<FormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [touchedCurrency, setTouchedCurrency] = useState(false);
 
   const { data: accountRows } = useLiveQuery(accountListQuery);
   const { data: categoryRows } = useLiveQuery(categoryListQuery);
+  const { data: currencyRows } = useLiveQuery(db.select().from(currencies));
 
   const accountOptions = useMemo(
     () =>
@@ -88,6 +91,16 @@ export const TransactionForm = ({
         .filter((category) => !category.archived && category.parentId !== null)
         .map((category) => ({ value: category.id, label: category.name })),
     [categoryRows],
+  );
+
+  const currencyOptions = useMemo(
+    () =>
+      (currencyRows ?? []).map((currency) => ({
+        value: currency.code,
+        label: currency.code,
+        hint: currency.name,
+      })),
+    [currencyRows],
   );
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -176,12 +189,28 @@ export const TransactionForm = ({
             value={form.accountId}
             onChange={(value) => {
               update('accountId', value);
+
+              // Adopt the account's currency only while the user has not
+              // deliberately chosen a different one, so a foreign-currency
+              // purchase is not silently reset.
+              if (touchedCurrency) return;
               const account = (accountRows ?? []).find((a) => a.id === value);
               if (account) update('currency', account.currency);
             }}
             error={errors.accountId}
             createLabel={t('accounts.new')}
             onCreate={() => router.push('/account/new')}
+          />
+
+          <CustomPickerField
+            label={t('transactions.currency')}
+            placeholder={t('transactions.currency')}
+            options={currencyOptions}
+            value={form.currency}
+            onChange={(value) => {
+              setTouchedCurrency(true);
+              update('currency', value);
+            }}
           />
 
           {requiresCounterAccount(form.type) ? (

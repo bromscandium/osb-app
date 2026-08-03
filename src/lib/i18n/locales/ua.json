@@ -54,7 +54,26 @@
       "account": "Оберіть рахунок.",
       "transferNeedsCounterAccount": "Оберіть рахунок, на який переказуєте.",
       "transferNeedsTwoAccounts": "Для переказу потрібні два різні рахунки."
-    }
+    },
+    "currency": "Валюта",
+    "search": "Пошук транзакцій",
+    "filters": "Фільтри",
+    "sort": "Сортування",
+    "sortBy": {
+      "date": "Дата",
+      "amount": "Сума"
+    },
+    "sortDirection": {
+      "asc": "Зростання",
+      "desc": "Спадання"
+    },
+    "reset": "Скинути",
+    "apply": "Застосувати",
+    "noMatches": "Нічого не знайдено",
+    "noMatchesHint": "Спробуйте інше слово або скиньте фільтри.",
+    "filterTypes": "Тип",
+    "filterAccounts": "Рахунки",
+    "filterCategories": "Категорії"
   },
   "accounts": {
     "title": "Рахунки",

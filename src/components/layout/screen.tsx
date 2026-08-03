@@ -1,12 +1,13 @@
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Text } from '@/components/ui/text';
+import { ScreenHeader } from '@/components/layout/screen-header';
 import { cn } from '@/lib/utils';
 
 interface Props {
   title?: string;
   action?: React.ReactNode;
+  headerBelow?: React.ReactNode;
   scroll?: boolean;
   edges?: { top?: boolean; bottom?: boolean };
   className?: string;
@@ -23,6 +24,7 @@ const DEFAULT_EDGES = { top: false, bottom: true };
 export const Screen = ({
   title,
   action,
+  headerBelow,
   scroll = false,
   edges,
   className,
@@ -44,12 +46,7 @@ export const Screen = ({
       style={{ paddingTop: padding.paddingTop }}
     >
       {title ? (
-        <View className="flex-row items-center justify-between px-4 pb-2 pt-2">
-          <Text variant="title" className="flex-1">
-            {title}
-          </Text>
-          {action}
-        </View>
+        <ScreenHeader title={title} action={action} below={headerBelow} />
       ) : null}
 
       <Body
