@@ -114,8 +114,17 @@ sensitive goes to `AsyncStorage`.
 
 ### expo-localization + i18next `26.3.6` + react-i18next `17.0.11`
 
-Device locale detection and translation. Locales: `en`, `uk`.
+Device locale detection and translation. Locales: `en`, `ua`.
 `src/lib/i18n/types.d.ts` types the resource tree so a missing key fails `tsc`.
+
+The device reports Ukrainian as ISO 639-1 `uk`; the app names the locale `ua`,
+so `src/lib/i18n/index.ts` maps between them. Renaming one without the other
+silently falls back to English.
+
+### expo-local-authentication
+
+Biometric prompt for app lock. Availability and enrolment are separate checks —
+hardware can exist with no fingerprint enrolled, and the UI has to say which.
 
 ### expo-speech-recognition `56.0.1`
 
@@ -124,6 +133,27 @@ compatible. Chosen over `@react-native-voice/voice`, which depends on the old
 bridge and fails silently on RN 0.73+.
 
 ---
+
+## Tooling
+
+### eslint `9.39` + eslint-config-expo + typescript-eslint
+
+Type-aware linting. **Pinned to ESLint 9** — ESLint 10 breaks
+`eslint-plugin-react`, which `eslint-config-expo` depends on.
+
+`@typescript-eslint/no-deprecated` is an **error**, not a warning. It is the
+reason this is set up at all: it caught `z.number().finite()`, deprecated in
+zod 4, on the first run.
+
+Typed rules apply to `.ts`/`.tsx` only — applying them to the `.js` config
+files fails, since those are outside the TS project.
+
+### knip `6.31`
+
+Unused files, exports and dependencies. Currently reports scaffold-stage noise:
+`zod`, `zustand`, `date-fns` and `@tanstack/react-form` are installed ahead of
+the features that use them. Informational for now, meaningful once features
+land.
 
 ## Not yet installed
 

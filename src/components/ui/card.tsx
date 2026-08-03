@@ -2,7 +2,7 @@ import { View } from 'react-native';
 
 import { cn } from '@/lib/utils';
 
-interface Props extends React.ComponentProps<typeof View> {}
+type Props = React.ComponentProps<typeof View>;
 
 export const Card = ({ className, ...props }: Props) => (
   <View

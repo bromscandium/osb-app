@@ -1,19 +1,18 @@
-const LEGACY_DATETIME =
+const ZONELESS_DATETIME =
   /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?$/;
 
 export const toIsoUtc = (date: Date): string => date.toISOString();
 
 export const nowIso = (): string => new Date().toISOString();
 
-// Bluecoins writes local time without a zone, in two shapes:
-// 'yyyy-MM-dd HH:mm:ss.SSS' and 'yyyy-MM-dd HH:mm:ss'. Both appear in real
-// exports, so both are accepted and interpreted as device-local.
+// Zoneless timestamps are interpreted as device-local, not UTC. Treating them
+// as UTC would shift every imported transaction by the offset.
 export const parseFlexibleDate = (input: string): Date | null => {
   const trimmed = input.trim();
 
-  const legacy = LEGACY_DATETIME.exec(trimmed);
-  if (legacy) {
-    const [, year, month, day, hour, minute, second, millis] = legacy;
+  const zoneless = ZONELESS_DATETIME.exec(trimmed);
+  if (zoneless) {
+    const [, year, month, day, hour, minute, second, millis] = zoneless;
     return new Date(
       Number(year),
       Number(month) - 1,

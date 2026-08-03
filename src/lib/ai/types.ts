@@ -20,7 +20,7 @@ export const defaultAiScopes: AiScopes = {
 
 export const createTransactionInput = z.object({
   type: z.enum(['expense', 'income', 'transfer']),
-  amount: z.number().finite(),
+  amount: z.number(),
   currency: z.string().length(3),
   accountId: z.string(),
   counterAccountId: z.string().optional(),

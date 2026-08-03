@@ -62,10 +62,54 @@
     "cashFlow": "Cash flow",
     "netWorthOverTime": "Net worth over time"
   },
+  "categories": {
+    "empty": "No categories yet",
+    "emptyHint": "Add categories or import them from a backup."
+  },
+  "tags": {
+    "empty": "No tags yet",
+    "emptyHint": "Tags let you group transactions across categories."
+  },
+  "backup": {
+    "empty": "No backups yet",
+    "emptyHint": "A backup is a plain SQLite database saved as an .osb file."
+  },
+  "importExport": {
+    "empty": "Nothing imported yet",
+    "emptyHint": "JSON keeps everything; CSV opens anywhere but loses relations."
+  },
+  "connections": {
+    "empty": "No bank connections",
+    "emptyHint": "Connect a bank that offers an API to sync transactions automatically."
+  },
+  "appearance": {
+    "empty": "Follows the system theme",
+    "emptyHint": "Light and dark are both fully supported."
+  },
+  "ai": {
+    "empty": "AI features are off",
+    "emptyHint": "Add your own key to enable them."
+  },
+  "security": {
+    "appLock": "App lock",
+    "requirePin": "Require a PIN",
+    "requirePinHint": "Ask for a PIN every time the app opens.",
+    "useBiometrics": "Use fingerprint",
+    "useBiometricsHint": "Unlock with your fingerprint instead of typing the PIN.",
+    "biometricsNotEnrolled": "No fingerprint is enrolled on this device.",
+    "backupEncryption": "Backup encryption",
+    "backupEncryptionHint": "Backups can be encrypted with a passphrase. A backup file leaves the app sandbox, so encrypting it is the only thing that protects it once it reaches cloud storage."
+  },
   "settings": {
     "title": "Settings",
     "general": "General",
     "language": "Language",
+    "appearance": "Appearance",
+    "organisation": "Organisation",
+    "categories": "Categories",
+    "tags": "Tags",
+    "security": "Security",
+    "appLock": "App lock",
     "theme": "Theme",
     "data": "Data",
     "backup": "Backup and restore",

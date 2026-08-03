@@ -9,7 +9,10 @@ SQLite, no backend.
 - **Dev:** `bun start` (then open in Expo Go)
 - **Android:** `bun run android`
 - **Type check:** `bun run typecheck`
-- **Generate migration:** `bun run db:generate` (after editing `src/lib/db/schema.ts`)
+- **Lint:** `bun run lint` (type-aware; `@typescript-eslint/no-deprecated` is an error)
+- **Dead code:** `bun run knip`
+- **Format:** `bun run format`
+- **Generate migration:** `bun run db:generate` (after editing `src/lib/db/schema/`)
 - **Add package:** `bunx expo install <name>` for anything with native code,
   `bun add <name>` otherwise
 
@@ -41,8 +44,12 @@ TanStack Form + zod, zustand, lucide-react-native, i18next.
   `expo-secure-store` at runtime. Never commit a key, never embed one — an APK
   is a zip and `strings.xml` is one `grep` away.
 - **Every user-facing string goes through `t()`.** Add each key to **both**
-  `en.json` and `uk.json`; `src/lib/i18n/types.d.ts` makes a missing key a
-  compile error.
+  `en.json` and `ua.json`; `src/lib/i18n/types.d.ts` makes a missing key a
+  compile error, and `TranslationKey` from `src/lib/i18n/keys` types any key
+  held in data rather than written inline.
+- **Repeated UI is data-driven.** A screen that renders the same block more
+  than twice builds it from a list, and that list lives in a helper module
+  under `features/`, not inside the component.
 - **Semantic colour tokens only.** No hardcoded hex in components. Tailwind
   classes come from `tailwind.config.js`; imperative colours (chart props, icon
   `color`) come from `useTheme()`.

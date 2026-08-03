@@ -1,6 +1,6 @@
 {
   "name": "osbapp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
@@ -9,7 +9,9 @@
     "ios": "expo start --ios",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"{app,src}/**/*.{ts,tsx}\" \"*.{js,json,md}\"",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "lint": "eslint .",
+    "knip": "knip"
   },
   "dependencies": {
     "@tanstack/react-form": "^1.33.3",
@@ -21,6 +23,7 @@
     "expo": "~57.0.9",
     "expo-constants": "~57.0.8",
     "expo-linking": "~57.0.4",
+    "expo-local-authentication": "~57.0.2",
     "expo-localization": "~57.0.1",
     "expo-router": "~57.0.9",
     "expo-secure-store": "~57.0.1",
@@ -49,8 +52,12 @@
     "babel-plugin-inline-import": "^3.0.0",
     "babel-plugin-module-resolver": "^5.0.3",
     "drizzle-kit": "^0.31.10",
+    "eslint": "^9.39.0",
+    "eslint-config-expo": "^57.0.1",
+    "knip": "^6.31.0",
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.66.0"
   }
 }

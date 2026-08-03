@@ -2,7 +2,7 @@ import { TextInput } from 'react-native';
 
 import { cn } from '@/lib/utils';
 
-interface Props extends React.ComponentProps<typeof TextInput> {}
+type Props = React.ComponentProps<typeof TextInput>;
 
 export const Input = ({ className, ...props }: Props) => (
   <TextInput

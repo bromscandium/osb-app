@@ -13,7 +13,8 @@ export const microsFromRaw = (value: number): Micros => value as Micros;
 
 export const addMicros = (a: Micros, b: Micros): Micros => (a + b) as Micros;
 
-export const negateMicros = (value: Micros): Micros => -value as Micros;
+export const negateMicros = (value: Micros): Micros =>
+  (0 - (value as number)) as Micros;
 
 export const sumMicros = (values: readonly Micros[]): Micros =>
   values.reduce<Micros>(addMicros, 0 as Micros);

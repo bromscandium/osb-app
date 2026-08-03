@@ -143,8 +143,12 @@ formatMoney(amount, 'UAH', { locale });
 
 ## Database
 
-- Schema lives in `src/lib/db/schema.ts` and is the single source of truth for
+- Schema lives in `src/lib/db/schema/`, **one file per entity**, re-exported
+  through `schema/index.ts`. Shared column builders are in `schema/shared.ts`
+  and relations in `schema/relations.ts`. It is the single source of truth for
   entity types — export `$inferSelect` types, never hand-write a row interface.
+- **There is no seed data.** The app starts empty; data arrives by manual
+  entry, import or provider sync.
 - After editing the schema, run `bun run db:generate` and commit the generated
   migration. Never edit a generated migration by hand.
 - Migrations run on app start via `useMigrations`; seeding is idempotent and

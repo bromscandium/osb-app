@@ -1,30 +1,37 @@
 import { getLocales } from 'expo-localization';
-import i18n from 'i18next';
+import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import en from './locales/en.json';
-import uk from './locales/uk.json';
+import ua from './locales/ua.json';
 
 export const resources = {
   en: { translation: en },
-  uk: { translation: uk },
+  ua: { translation: ua },
 } as const;
 
-export const supportedLanguages = ['en', 'uk'] as const;
+export const supportedLanguages = ['en', 'ua'] as const;
 export type SupportedLanguage = (typeof supportedLanguages)[number];
 
-const isSupported = (value: string): value is SupportedLanguage =>
-  (supportedLanguages as readonly string[]).includes(value);
+// The device reports Ukrainian as ISO 639-1 'uk'; the app names it 'ua'.
+const LANGUAGE_ALIASES: Record<string, SupportedLanguage> = { uk: 'ua' };
+
+const resolve = (code: string): SupportedLanguage | null => {
+  if ((supportedLanguages as readonly string[]).includes(code)) {
+    return code as SupportedLanguage;
+  }
+  return LANGUAGE_ALIASES[code] ?? null;
+};
 
 const detectLanguage = (): SupportedLanguage => {
   for (const locale of getLocales()) {
-    const code = locale.languageCode ?? '';
-    if (isSupported(code)) return code;
+    const resolved = resolve(locale.languageCode ?? '');
+    if (resolved) return resolved;
   }
   return 'en';
 };
 
-void i18n.use(initReactI18next).init({
+void i18next.use(initReactI18next).init({
   resources,
   lng: detectLanguage(),
   fallbackLng: 'en',
@@ -32,4 +39,4 @@ void i18n.use(initReactI18next).init({
   returnNull: false,
 });
 
-export default i18n;
+export default i18next;
