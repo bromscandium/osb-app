@@ -19,10 +19,11 @@ export const useTheme = (): Palette => {
   const accent = usePreferencesStore((state) => state.accent);
   const saturation = usePreferencesStore((state) => state.saturation);
   const colorVision = usePreferencesStore((state) => state.colorVision);
+  const surfaceMode = usePreferencesStore((state) => state.surfaceMode);
 
   return useMemo(
-    () => buildPalette(scheme, accent, saturation, colorVision),
-    [scheme, accent, saturation, colorVision],
+    () => buildPalette(scheme, accent, saturation, colorVision, surfaceMode),
+    [scheme, accent, saturation, colorVision, surfaceMode],
   );
 };
 

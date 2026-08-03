@@ -10,6 +10,9 @@ export type AccentName = (typeof accentNames)[number];
 export const saturationLevels = ['vivid', 'normal', 'muted'] as const;
 export type SaturationLevel = (typeof saturationLevels)[number];
 
+export const surfaceModes = ['tinted', 'monochrome'] as const;
+export type SurfaceMode = (typeof surfaceModes)[number];
+
 export const colorVisionModes = [
   'default',
   'deuteranopia',

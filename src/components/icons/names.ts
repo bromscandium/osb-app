@@ -7,6 +7,7 @@ export const ICON_NAMES = [
   'Info',
   'Landmark',
   'Palette',
+  'Plus',
   'Receipt',
   'Settings',
   'Shapes',

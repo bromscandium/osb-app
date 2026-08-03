@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
+import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
 import { Screen } from '@/components/layout/screen';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Text } from '@/components/ui/text';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import {
@@ -14,6 +14,7 @@ import {
   accentNames,
   colorVisionModes,
   saturationLevels,
+  surfaceModes,
 } from '@/lib/theme/palettes';
 import {
   FONT_SCALE_MAX,
@@ -33,21 +34,20 @@ const AppearanceScreen = () => {
     accent,
     saturation,
     colorVision,
+    surfaceMode,
     setThemeMode,
     setFontScale,
     setUseSystemFontScale,
     setAccent,
     setSaturation,
     setColorVision,
+    setSurfaceMode,
   } = usePreferencesStore();
 
   return (
     <Screen scroll className="px-4 py-4">
       <View className="gap-4">
-        <Card>
-          <Text variant="label" tone="muted">
-            {t('settings.theme')}
-          </Text>
+        <CustomSection title={t('settings.theme')}>
           <CustomOptionList
             selected={themeMode}
             onSelect={(value) => void setThemeMode(value)}
@@ -56,12 +56,9 @@ const AppearanceScreen = () => {
               label: t(`appearance.theme.${mode}`),
             }))}
           />
-        </Card>
+        </CustomSection>
 
-        <Card>
-          <Text variant="label" tone="muted">
-            {t('appearance.accent')}
-          </Text>
+        <CustomSection title={t('appearance.accent')}>
           <CustomOptionList
             selected={accent}
             onSelect={(value) => void setAccent(value)}
@@ -71,12 +68,23 @@ const AppearanceScreen = () => {
               swatch: ACCENTS[name][scheme].primary,
             }))}
           />
-        </Card>
+        </CustomSection>
 
-        <Card>
-          <Text variant="label" tone="muted">
-            {t('appearance.saturation')}
-          </Text>
+        <CustomSection
+          title={t('appearance.surface')}
+          hint={t('appearance.surfaceHint')}
+        >
+          <CustomOptionList
+            selected={surfaceMode}
+            onSelect={(value) => void setSurfaceMode(value)}
+            options={surfaceModes.map((mode) => ({
+              value: mode,
+              label: t(`appearance.surfaces.${mode}`),
+            }))}
+          />
+        </CustomSection>
+
+        <CustomSection title={t('appearance.saturation')}>
           <CustomOptionList
             selected={saturation}
             onSelect={(value) => void setSaturation(value)}
@@ -85,13 +93,12 @@ const AppearanceScreen = () => {
               label: t(`appearance.saturations.${level}`),
             }))}
           />
-        </Card>
+        </CustomSection>
 
-        <Card>
-          <Text variant="label" tone="muted">
-            {t('appearance.colorVision')}
-          </Text>
-          <Text variant="caption">{t('appearance.colorVisionHint')}</Text>
+        <CustomSection
+          title={t('appearance.colorVision')}
+          hint={t('appearance.colorVisionHint')}
+        >
           <CustomOptionList
             selected={colorVision}
             onSelect={(value) => void setColorVision(value)}
@@ -105,13 +112,9 @@ const AppearanceScreen = () => {
             <Text tone="expense">- 342.60</Text>
             <Text tone="transfer">→ 500.00</Text>
           </View>
-        </Card>
+        </CustomSection>
 
-        <Card>
-          <Text variant="label" tone="muted">
-            {t('appearance.textSize')}
-          </Text>
-
+        <CustomSection title={t('appearance.textSize')}>
           <CustomToggleRow
             label={t('appearance.useSystemTextSize')}
             hint={t('appearance.useSystemTextSizeHint')}
@@ -152,7 +155,7 @@ const AppearanceScreen = () => {
             <Text variant="heading">{t('appearance.previewHeading')}</Text>
             <Text>{t('appearance.previewBody')}</Text>
           </View>
-        </Card>
+        </CustomSection>
       </View>
     </Screen>
   );

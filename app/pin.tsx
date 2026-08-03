@@ -7,7 +7,7 @@ import { View } from 'react-native';
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
 import { Screen } from '@/components/layout/screen';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { CustomSection } from '@/components/customs/CustomSection';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import {
@@ -52,10 +52,7 @@ const PinSetupScreen = () => {
   return (
     <Screen title={t('security.setUpTitle')} edges={{ top: true }}>
       <View className="gap-4 px-4">
-        <Card>
-          <Text variant="label" tone="muted">
-            {t('security.method')}
-          </Text>
+        <CustomSection title={t('security.method')}>
           <CustomOptionList
             selected={kind}
             onSelect={(value) => {
@@ -72,9 +69,9 @@ const PinSetupScreen = () => {
               }),
             }))}
           />
-        </Card>
+        </CustomSection>
 
-        <Card>
+        <CustomSection>
           <View className="gap-3">
             <View className="gap-1">
               <Text variant="label">{t('security.enterNew')}</Text>
@@ -111,7 +108,7 @@ const PinSetupScreen = () => {
               </Text>
             ) : null}
           </View>
-        </Card>
+        </CustomSection>
 
         <View className="gap-2">
           <Button

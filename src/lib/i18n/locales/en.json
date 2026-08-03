@@ -120,6 +120,12 @@
       "deuteranopia": "Deuteranopia (green-weak)",
       "protanopia": "Protanopia (red-weak)",
       "tritanopia": "Tritanopia (blue-weak)"
+    },
+    "surface": "Surface",
+    "surfaceHint": "Tinted follows the accent hue. Monochrome uses black and grey, with colour kept only for amounts and controls.",
+    "surfaces": {
+      "tinted": "Tinted",
+      "monochrome": "Monochrome"
     }
   },
   "ai": {

@@ -5,9 +5,11 @@ import {
   accentNames,
   colorVisionModes,
   saturationLevels,
+  surfaceModes,
   type AccentName,
   type ColorVisionMode,
   type SaturationLevel,
+  type SurfaceMode,
 } from '@/lib/theme/palettes';
 import { clampFontScale } from '@/lib/theme/typography';
 
@@ -21,6 +23,7 @@ const KEYS = {
   accent: 'preferences.accent',
   saturation: 'preferences.saturation',
   colorVision: 'preferences.colorVision',
+  surfaceMode: 'preferences.surfaceMode',
 } as const;
 
 interface PreferencesState {
@@ -31,6 +34,7 @@ interface PreferencesState {
   accent: AccentName;
   saturation: SaturationLevel;
   colorVision: ColorVisionMode;
+  surfaceMode: SurfaceMode;
   hydrate: () => Promise<void>;
   setThemeMode: (mode: ThemeMode) => Promise<void>;
   setFontScale: (scale: number) => Promise<void>;
@@ -38,6 +42,7 @@ interface PreferencesState {
   setAccent: (accent: AccentName) => Promise<void>;
   setSaturation: (level: SaturationLevel) => Promise<void>;
   setColorVision: (mode: ColorVisionMode) => Promise<void>;
+  setSurfaceMode: (mode: SurfaceMode) => Promise<void>;
 }
 
 const oneOf = <T extends string>(
@@ -57,17 +62,26 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   accent: 'teal',
   saturation: 'normal',
   colorVision: 'default',
+  surfaceMode: 'tinted',
 
   hydrate: async () => {
-    const [mode, scale, systemScale, accent, saturation, colorVision] =
-      await Promise.all([
-        readSetting(KEYS.themeMode),
-        readSetting(KEYS.fontScale),
-        readSetting(KEYS.useSystemFontScale),
-        readSetting(KEYS.accent),
-        readSetting(KEYS.saturation),
-        readSetting(KEYS.colorVision),
-      ]);
+    const [
+      mode,
+      scale,
+      systemScale,
+      accent,
+      saturation,
+      colorVision,
+      surfaceMode,
+    ] = await Promise.all([
+      readSetting(KEYS.themeMode),
+      readSetting(KEYS.fontScale),
+      readSetting(KEYS.useSystemFontScale),
+      readSetting(KEYS.accent),
+      readSetting(KEYS.saturation),
+      readSetting(KEYS.colorVision),
+      readSetting(KEYS.surfaceMode),
+    ]);
 
     set({
       hydrated: true,
@@ -77,6 +91,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       accent: oneOf(accentNames, accent, 'teal'),
       saturation: oneOf(saturationLevels, saturation, 'normal'),
       colorVision: oneOf(colorVisionModes, colorVision, 'default'),
+      surfaceMode: oneOf(surfaceModes, surfaceMode, 'tinted'),
     });
   },
 
@@ -109,5 +124,10 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   setColorVision: async (colorVision) => {
     set({ colorVision });
     await writeSetting(KEYS.colorVision, colorVision);
+  },
+
+  setSurfaceMode: async (surfaceMode) => {
+    set({ surfaceMode });
+    await writeSetting(KEYS.surfaceMode, surfaceMode);
   },
 }));

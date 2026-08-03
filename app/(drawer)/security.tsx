@@ -3,11 +3,10 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
 import { Screen } from '@/components/layout/screen';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Text } from '@/components/ui/text';
 import {
   clearSecret,
   getBiometricSupport,
@@ -41,11 +40,7 @@ const SecurityScreen = () => {
   return (
     <Screen scroll className="px-4 py-4">
       <View className="gap-4">
-        <Card>
-          <Text variant="label" tone="muted">
-            {t('security.appLock')}
-          </Text>
-
+        <CustomSection title={t('security.appLock')}>
           <CustomToggleRow
             label={t('security.requirePin')}
             hint={
@@ -70,12 +65,9 @@ const SecurityScreen = () => {
               onPress={() => router.push('/pin')}
             />
           ) : null}
-        </Card>
+        </CustomSection>
 
-        <Card>
-          <Text variant="label" tone="muted">
-            {t('security.biometrics')}
-          </Text>
+        <CustomSection title={t('security.biometrics')}>
           <CustomToggleRow
             label={t('security.useBiometrics')}
             hint={
@@ -91,14 +83,14 @@ const SecurityScreen = () => {
               void setBiometricsEnabled(value).then(invalidate);
             }}
           />
-        </Card>
+        </CustomSection>
 
-        <Card>
-          <Text variant="label" tone="muted">
-            {t('security.backupEncryption')}
-          </Text>
-          <Text variant="caption">{t('security.backupEncryptionHint')}</Text>
-        </Card>
+        <CustomSection
+          title={t('security.backupEncryption')}
+          hint={t('security.backupEncryptionHint')}
+        >
+          <></>
+        </CustomSection>
       </View>
     </Screen>
   );

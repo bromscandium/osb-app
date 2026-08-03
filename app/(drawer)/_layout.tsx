@@ -18,7 +18,10 @@ const DrawerLayout = () => {
         headerShadowVisible: false,
         sceneStyle: { backgroundColor: theme.background },
         drawerStyle: { backgroundColor: theme.card },
-        drawerType: 'front',
+        drawerType: 'slide',
+        swipeEdgeWidth: 80,
+        swipeMinDistance: 20,
+        drawerStatusBarAnimation: 'fade',
       }}
     >
       <Drawer.Screen name="(tabs)" options={{ headerShown: false }} />
