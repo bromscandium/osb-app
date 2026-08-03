@@ -6,6 +6,7 @@ import { Pressable, SectionList, View } from 'react-native';
 
 import { CustomFab } from '@/components/customs/CustomFab';
 import { Screen } from '@/components/layout/screen';
+import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/empty-state';
 import { Card } from '@/components/ui/card';
 import { Text } from '@/components/ui/text';
@@ -67,7 +68,11 @@ const AccountsScreen = () => {
   }, [rows, t]);
 
   return (
-    <Screen edges={{ top: true, bottom: false }} title={t('accounts.title')}>
+    <Screen
+      edges={{ top: true, bottom: false }}
+      leading={<DrawerButton label={t('common.menu')} />}
+      title={t('accounts.title')}
+    >
       {rows.length === 0 ? (
         <EmptyState
           icon="Wallet"

@@ -1,13 +1,18 @@
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/screen';
+import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/empty-state';
 
 const BudgetsScreen = () => {
   const { t } = useTranslation();
 
   return (
-    <Screen edges={{ top: true, bottom: false }} title={t('budgets.title')}>
+    <Screen
+      edges={{ top: true, bottom: false }}
+      leading={<DrawerButton label={t('common.menu')} />}
+      title={t('budgets.title')}
+    >
       <EmptyState
         icon="Target"
         title={t('budgets.empty')}

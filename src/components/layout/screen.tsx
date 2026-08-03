@@ -5,6 +5,7 @@ import { ScreenHeader } from '@/components/layout/screen-header';
 import { cn } from '@/lib/utils';
 
 interface Props {
+  leading?: React.ReactNode;
   title?: string;
   action?: React.ReactNode;
   headerBelow?: React.ReactNode;
@@ -22,6 +23,7 @@ const DEFAULT_EDGES = { top: false, bottom: true };
  * doubling it here would leave a visible gap.
  */
 export const Screen = ({
+  leading,
   title,
   action,
   headerBelow,
@@ -46,7 +48,12 @@ export const Screen = ({
       style={{ paddingTop: padding.paddingTop }}
     >
       {title ? (
-        <ScreenHeader title={title} action={action} below={headerBelow} />
+        <ScreenHeader
+          leading={leading}
+          title={title}
+          action={action}
+          below={headerBelow}
+        />
       ) : null}
 
       <Body

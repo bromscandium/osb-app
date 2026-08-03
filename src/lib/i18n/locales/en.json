@@ -16,7 +16,8 @@
     "confirm": "Confirm",
     "close": "Close",
     "none": "None",
-    "all": "All"
+    "all": "All",
+    "menu": "Menu"
   },
   "tabs": {
     "transactions": "Transactions",

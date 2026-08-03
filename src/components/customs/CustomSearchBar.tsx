@@ -1,5 +1,6 @@
 import { Search, SlidersHorizontal, X } from 'lucide-react-native';
-import { Pressable, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Keyboard, Platform, Pressable, View } from 'react-native';
 
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
@@ -16,9 +17,9 @@ interface Props {
 }
 
 /**
- * Sits at the bottom, where the thumb is, and rides above the keyboard when it
- * opens. Android does not resize the window under edge-to-edge, so the height
- * is taken from the keyboard events rather than left to the platform.
+ * Sits at the bottom, where the thumb already is, and rides above the keyboard.
+ * Under edge-to-edge Android does not resize the window, so the offset has to
+ * come from the keyboard events rather than from the platform.
  */
 export const CustomSearchBar = ({
   value,
@@ -30,13 +31,29 @@ export const CustomSearchBar = ({
   onOpenFilters,
 }: Props) => {
   const theme = useTheme();
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+
+  useEffect(() => {
+    const showEvent =
+      Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
+    const hideEvent =
+      Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+
+    const show = Keyboard.addListener(showEvent, (event) =>
+      setKeyboardHeight(event.endCoordinates.height),
+    );
+    const hide = Keyboard.addListener(hideEvent, () => setKeyboardHeight(0));
+
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
 
   return (
     <View
-      // Android resizes the window when the keyboard opens, so anchoring to
-      // the bottom is enough. Offsetting by the keyboard height as well is
-      // what left a gap.
-      className="absolute inset-x-0 bottom-0 border-t border-border bg-card px-4 py-2"
+      className="absolute inset-x-0 border-t border-border bg-card px-4 py-2"
+      style={{ bottom: keyboardHeight }}
     >
       <View className="flex-row items-center gap-2">
         <View className="h-11 flex-1 flex-row items-center gap-2 rounded-lg border border-input bg-background px-3">

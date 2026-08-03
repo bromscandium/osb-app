@@ -8,6 +8,7 @@ import { CustomFab } from '@/components/customs/CustomFab';
 import { CustomSearchBar } from '@/components/customs/CustomSearchBar';
 import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
 import { Screen } from '@/components/layout/screen';
+import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/empty-state';
 import { Text } from '@/components/ui/text';
 import {
@@ -55,6 +56,7 @@ const TransactionsScreen = () => {
   return (
     <Screen
       edges={{ top: true, bottom: false }}
+      leading={<DrawerButton label={t('common.menu')} />}
       title={t('transactions.title')}
     >
       {sections.length === 0 ? (

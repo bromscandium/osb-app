@@ -57,7 +57,7 @@ export const TransactionFilterSheet = ({
 
   return (
     <CustomOverlay visible={visible} onClose={onClose}>
-      <View className="mb-3 flex-row items-center">
+      <View className="mb-4 flex-row items-center">
         <Text variant="heading" className="flex-1">
           {t('transactions.filters')}
         </Text>
@@ -69,11 +69,12 @@ export const TransactionFilterSheet = ({
       </View>
 
       <ScrollView
-        style={{ flexGrow: 0, flexShrink: 1 }}
+        className="flex-1"
+        contentContainerStyle={{ paddingBottom: 12 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <View className="gap-5 pb-2">
+        <View className="gap-6">
           <View className="gap-2">
             <Text variant="label" tone="muted">
               {t('transactions.sort')}
@@ -140,7 +141,7 @@ export const TransactionFilterSheet = ({
         </View>
       </ScrollView>
 
-      <View className="mt-4 flex-row gap-2">
+      <View className="mt-5 flex-row gap-2">
         <View className="flex-1">
           <Button
             variant="outline"
