@@ -1,0 +1,114 @@
+import {
+  index,
+  integer,
+  real,
+  sqliteTable,
+  text,
+  uniqueIndex,
+} from 'drizzle-orm/sqlite-core';
+
+import { accounts } from './accounts';
+import { categories } from './categories';
+import { connections } from './connections';
+import { currencies } from './currencies';
+import { payees } from './payees';
+import { recurrences } from './recurrences';
+import { createdAt, primaryId } from './shared';
+import { tags } from './tags';
+
+export const transactionTypes = [
+  'expense',
+  'income',
+  'transfer',
+  'opening',
+] as const;
+export type TransactionType = (typeof transactionTypes)[number];
+
+export const transactionStatuses = [
+  'cleared',
+  'pending',
+  'reconciled',
+] as const;
+export type TransactionStatus = (typeof transactionStatuses)[number];
+
+export const transactionSources = [
+  'manual',
+  'voice',
+  'ai',
+  'import',
+  'provider',
+] as const;
+export type TransactionSource = (typeof transactionSources)[number];
+
+export const transactions = sqliteTable(
+  'transactions',
+  {
+    id: primaryId(),
+    type: text('type').$type<TransactionType>().notNull(),
+    amount: integer('amount').notNull(),
+    currency: text('currency')
+      .notNull()
+      .references(() => currencies.code),
+    fxRate: real('fx_rate').notNull().default(1),
+    occurredAt: text('occurred_at').notNull(),
+    accountId: text('account_id')
+      .notNull()
+      .references(() => accounts.id, { onDelete: 'cascade' }),
+    counterAccountId: text('counter_account_id').references(() => accounts.id, {
+      onDelete: 'set null',
+    }),
+    transferGroupId: text('transfer_group_id'),
+    categoryId: text('category_id').references(() => categories.id, {
+      onDelete: 'set null',
+    }),
+    payeeId: text('payee_id').references(() => payees.id, {
+      onDelete: 'set null',
+    }),
+    note: text('note'),
+    status: text('status')
+      .$type<TransactionStatus>()
+      .notNull()
+      .default('cleared'),
+    source: text('source')
+      .$type<TransactionSource>()
+      .notNull()
+      .default('manual'),
+    externalId: text('external_id'),
+    connectionId: text('connection_id').references(() => connections.id, {
+      onDelete: 'set null',
+    }),
+    recurrenceId: text('recurrence_id').references(() => recurrences.id, {
+      onDelete: 'set null',
+    }),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    index('transactions_occurred_idx').on(table.occurredAt),
+    index('transactions_account_idx').on(table.accountId),
+    index('transactions_category_idx').on(table.categoryId),
+    index('transactions_transfer_group_idx').on(table.transferGroupId),
+    uniqueIndex('transactions_external_unique').on(
+      table.connectionId,
+      table.externalId,
+    ),
+  ],
+);
+
+export const transactionTags = sqliteTable(
+  'transaction_tags',
+  {
+    transactionId: text('transaction_id')
+      .notNull()
+      .references(() => transactions.id, { onDelete: 'cascade' }),
+    tagId: text('tag_id')
+      .notNull()
+      .references(() => tags.id, { onDelete: 'cascade' }),
+  },
+  (table) => [
+    uniqueIndex('transaction_tags_unique').on(table.transactionId, table.tagId),
+  ],
+);
+
+export type Transaction = typeof transactions.$inferSelect;
+export type NewTransaction = typeof transactions.$inferInsert;
+export type TransactionTag = typeof transactionTags.$inferSelect;

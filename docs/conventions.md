@@ -1,0 +1,155 @@
+# Code Conventions
+
+## General
+
+- **TypeScript strict.** No `any`, no `@ts-ignore`. `noUncheckedIndexedAccess`
+  is on — index access is `T | undefined` and must be narrowed.
+- **No code comments.** Code is self-documenting. The single exception is a
+  short note explaining a genuinely non-obvious constraint. Delete
+  commented-out code rather than keeping it.
+- **Absolute imports** with `@/` (mapped to `src/`). Route files import the
+  generated migrations with a relative path, since `drizzle/` sits outside `src/`.
+- **Import order:** third-party first, then internal `@/`.
+
+---
+
+## Naming
+
+| Thing | Convention | Example |
+|---|---|---|
+| Components | `PascalCase`, file kebab-case | `empty-state.tsx` → `EmptyState` |
+| Screens (expo-router) | file = route segment | `app/(tabs)/budgets.tsx` |
+| Hooks | `use<Thing>` | `useTheme`, `useThemeColor` |
+| Stores | `store/<domain>.ts` → `use<Domain>Store` | `store/filters.ts` → `useFiltersStore` |
+| Providers | `providers/<bank>.ts` | `providers/monobank.ts` |
+| Utils | `camelCase` | `cn`, `toMicros`, `formatMoney` |
+| Types / interfaces | `PascalCase`, no `I` prefix | `Transaction`, `ExternalTx` |
+| Database columns | `snake_case` in SQL, `camelCase` in TS | `opening_balance` ↔ `openingBalance` |
+
+---
+
+## Components
+
+- **One component per file**, filename matches the component.
+- **Definition:** always `export const ComponentName = …`. The one exception is
+  expo-router route files, which must `export default`.
+- **Props interface named `Props`, declared inline** in the same file.
+- **No inline styles.** Use NativeWind classes with semantic tokens. The only
+  permitted `style` prop is where a native component requires it and no class
+  equivalent exists (`GestureHandlerRootView`, tab bar options).
+- **Async states:** use `EmptyState` from `@/components/states` rather than
+  ad-hoc placeholder markup.
+
+---
+
+## Component taxonomy — where a file goes
+
+Every component lives in exactly one folder under `src/components/`. Pick by
+**role**, not by which screen happens to use it. Decision order:
+
+1. **A styled primitive** (Text, Button, Card, Input)? → `ui/`. Never add app
+   logic to these; wrap instead.
+2. **A reusable wrapper over a primitive**, used across features? → `customs/`,
+   with the `Custom` prefix. The prefix is reserved for this folder.
+3. **A dialog, sheet or overlay?** → `modals/`. Not `Custom`-prefixed.
+4. **An async placeholder** (loading / empty / error)? → `states/`.
+5. **A composite section reused across screens?** → `sections/`.
+6. **Tied to one screen and not reused?** → `features/<feature>/`.
+7. Cross-cutting: `layout/` (Screen, headers), `navigation/`, `brand/`,
+   `icons/` (custom SVG icons only — prefer lucide).
+
+Rules of thumb:
+
+- **No single-file junk-drawer folders.** If a component would be alone in a new
+  folder, it belongs in one of the homes above.
+- **Screen-specific starts next to its screen**; promote it to `customs/` or
+  `sections/` only once a second caller appears.
+
+---
+
+## Layering
+
+```
+lib/db          schema, client, migrations, seed   — the source of truth
+lib/money       Micros type and conversions
+lib/time        date parsing and normalisation
+lib/providers   AccountProvider interface + implementations
+lib/ai          tool schemas, scopes, tiers
+lib/i18n        i18next setup and locale resources
+lib/theme       imperative colour palette
+store/          zustand, UI state only
+components/     presentation
+app/            expo-router routes
+```
+
+Rules:
+
+- A component never talks to a provider directly — it goes through a query.
+- A provider never touches the database — it returns `ExternalTx` and the sync
+  layer persists.
+- `lib/db` never imports from `components/` or `app/`.
+
+---
+
+## Data flow
+
+**Local data** — Drizzle live queries. The component re-renders when the table
+changes; there is no store to keep in sync.
+
+**Network data** — TanStack Query. Retries, deduplication, background refresh
+and staleness are configuration, not hand-written code.
+
+**UI state** — zustand, and only genuinely UI-level state: active filters,
+selected period, sheet open/closed. Never mirror database rows into a store.
+
+---
+
+## Money
+
+Every monetary value is `Micros` — a branded signed integer, real value
+`amount / 1_000_000`. The brand exists so that passing a plain number where an
+amount is expected fails to compile.
+
+Conversion happens **once, at the edge**: import, provider response, AI tool
+input, manual entry. Nothing in the middle of the app converts.
+
+```ts
+const amount = toMicros(12.5);
+formatMoney(amount, 'UAH', { locale });
+```
+
+---
+
+## Internationalization
+
+- Every user-facing string goes through `t()`. No literal text in JSX.
+- Add each key to **both** `en.json` and `uk.json`. `src/lib/i18n/types.d.ts`
+  types the resource tree, so a missing key fails `tsc`.
+- Dynamic keys are not statically checked — verify those by hand.
+
+---
+
+## Styling
+
+- Semantic tokens only: `bg-background`, `text-foreground`, `border-border`,
+  `text-muted-foreground`, `text-income` / `text-expense` / `text-transfer`.
+- **No hardcoded hex** in components. Imperative colours (lucide `color`, chart
+  props, tab bar) come from `useTheme()`.
+- Numeric spacing scale (`gap-3`, `px-4`). No arbitrary `[...]` values.
+- Merge classes with `cn()`.
+- Variants via `class-variance-authority`, not conditional string concatenation.
+
+---
+
+## Database
+
+- Schema lives in `src/lib/db/schema/`, **one file per entity**, re-exported
+  through `schema/index.ts`. Shared column builders are in `schema/shared.ts`
+  and relations in `schema/relations.ts`. It is the single source of truth for
+  entity types — export `$inferSelect` types, never hand-write a row interface.
+- **There is no seed data.** The app starts empty; data arrives by manual
+  entry, import or provider sync.
+- After editing the schema, run `bun run db:generate` and commit the generated
+  migration. Never edit a generated migration by hand.
+- Migrations run on app start via `useMigrations`; seeding is idempotent and
+  guarded by a `settings` row.

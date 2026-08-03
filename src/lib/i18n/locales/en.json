@@ -1,0 +1,193 @@
+{
+  "common": {
+    "appName": "OSB",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "done": "Done",
+    "search": "Search",
+    "today": "Today",
+    "thisMonth": "This month",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "tagline": "Open source budget app"
+  },
+  "tabs": {
+    "transactions": "Transactions",
+    "accounts": "Accounts",
+    "budgets": "Budgets",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "transactions": {
+    "title": "Transactions",
+    "new": "New transaction",
+    "edit": "Edit transaction",
+    "empty": "No transactions yet",
+    "emptyHint": "Add your first one to get started.",
+    "amount": "Amount",
+    "account": "Account",
+    "category": "Category",
+    "payee": "Payee",
+    "date": "Date",
+    "note": "Note",
+    "type": {
+      "expense": "Expense",
+      "income": "Income",
+      "transfer": "Transfer",
+      "opening": "Opening balance"
+    }
+  },
+  "accounts": {
+    "title": "Accounts",
+    "empty": "No accounts yet",
+    "emptyHint": "Create an account to start tracking.",
+    "netWorth": "Net worth",
+    "assets": "Assets",
+    "liabilities": "Liabilities"
+  },
+  "budgets": {
+    "title": "Budgets",
+    "empty": "No budgets yet",
+    "emptyHint": "Set a limit on a category to see it here.",
+    "remaining": "{{amount}} left",
+    "overspent": "{{amount}} over"
+  },
+  "reports": {
+    "title": "Reports",
+    "empty": "Nothing to report yet",
+    "emptyHint": "Reports appear once you have transactions.",
+    "spendingByCategory": "Spending by category",
+    "cashFlow": "Cash flow",
+    "netWorthOverTime": "Net worth over time"
+  },
+  "categories": {
+    "empty": "No categories yet",
+    "emptyHint": "Add categories or import them from a backup."
+  },
+  "tags": {
+    "empty": "No tags yet",
+    "emptyHint": "Tags let you group transactions across categories."
+  },
+  "backup": {
+    "empty": "No backups yet",
+    "emptyHint": "A backup is a plain SQLite database saved as an .osb file."
+  },
+  "importExport": {
+    "empty": "Nothing imported yet",
+    "emptyHint": "JSON keeps everything; CSV opens anywhere but loses relations."
+  },
+  "connections": {
+    "empty": "No bank connections",
+    "emptyHint": "Connect a bank that offers an API to sync transactions automatically."
+  },
+  "appearance": {
+    "empty": "Follows the system theme",
+    "emptyHint": "Light and dark are both fully supported.",
+    "textSize": "Text size",
+    "useSystemTextSize": "Use system text size",
+    "useSystemTextSizeHint": "Follow the size set in Android accessibility settings.",
+    "decrease": "Decrease text size",
+    "increase": "Increase text size",
+    "preview": "Preview",
+    "previewHeading": "Groceries",
+    "previewBody": "Silpo — 342.60 UAH",
+    "theme": {
+      "system": "Follow system",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "accent": "Accent colour",
+    "accents": {
+      "teal": "Teal",
+      "indigo": "Indigo",
+      "amber": "Amber",
+      "rose": "Rose",
+      "forest": "Forest"
+    },
+    "saturation": "Saturation",
+    "saturations": {
+      "vivid": "Vivid",
+      "normal": "Normal",
+      "muted": "Muted"
+    },
+    "colorVision": "Colour vision",
+    "colorVisionHint": "Replaces the income, expense and transfer colours with a palette that stays distinguishable.",
+    "colorVisions": {
+      "default": "Default",
+      "deuteranopia": "Deuteranopia (green-weak)",
+      "protanopia": "Protanopia (red-weak)",
+      "tritanopia": "Tritanopia (blue-weak)"
+    },
+    "surface": "Surface",
+    "surfaceHint": "Tinted follows the accent hue. Monochrome uses black and grey, with colour kept only for amounts and controls.",
+    "surfaces": {
+      "tinted": "Tinted",
+      "monochrome": "Monochrome"
+    }
+  },
+  "ai": {
+    "empty": "AI features are off",
+    "emptyHint": "Add your own key to enable them."
+  },
+  "security": {
+    "appLock": "App lock",
+    "requirePin": "Require a PIN",
+    "requirePinHint": "Ask for a PIN every time the app opens.",
+    "useBiometrics": "Use fingerprint",
+    "useBiometricsHint": "Unlock with your fingerprint instead of typing the PIN.",
+    "biometricsNotEnrolled": "No fingerprint is enrolled on this device.",
+    "backupEncryption": "Backup encryption",
+    "backupEncryptionHint": "Backups can be encrypted with a passphrase. A backup file leaves the app sandbox, so encrypting it is the only thing that protects it once it reaches cloud storage.",
+    "setUpTitle": "Set up app lock",
+    "method": "Method",
+    "methods": {
+      "pin": "PIN",
+      "password": "Password"
+    },
+    "methodHints": {
+      "pin": "Digits only, at least {{count}}.",
+      "password": "Any characters, at least {{count}}."
+    },
+    "currentMethod": {
+      "pin": "A PIN is set.",
+      "password": "A password is set."
+    },
+    "enterNew": "New code",
+    "confirmNew": "Confirm",
+    "changeSecret": "Change PIN or password",
+    "biometrics": "Biometrics",
+    "biometricsNeedsLock": "Turn on the app lock first.",
+    "errors": {
+      "tooShort": "Use at least {{count}} characters.",
+      "notNumeric": "A PIN can contain digits only.",
+      "mismatch": "The two entries do not match."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "general": "General",
+    "language": "Language",
+    "appearance": "Appearance",
+    "organisation": "Organisation",
+    "categories": "Categories",
+    "tags": "Tags",
+    "security": "Security",
+    "appLock": "App lock",
+    "theme": "Theme",
+    "data": "Data",
+    "backup": "Backup and restore",
+    "importExport": "Import and export",
+    "connections": "Bank connections",
+    "ai": "AI assistant",
+    "aiKey": "Gemini API key",
+    "aiKeyHint": "Stored in the device keystore. No key ships with the app.",
+    "about": "About",
+    "version": "Version"
+  },
+  "about": {
+    "attribution": "Inspired by Bluecoins. No code was copied, and this project is not affiliated with its developers."
+  }
+}

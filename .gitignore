@@ -28,3 +28,12 @@ ios/
 Thumbs.db
 .idea/
 .vscode/
+
+# --- expo generated ---
+expo-env.d.ts
+.expo-shared/
+
+# --- local working data for scripts (never commit) ---
+scripts/data/
+*.fydb
+*.osb

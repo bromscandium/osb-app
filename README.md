@@ -1,6 +1,11 @@
 # OSB — Open Source Budget App
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-14B8A6.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Android-3DDC84.svg)](https://github.com/bromscandium/osb-app)
+[![Expo SDK](https://img.shields.io/badge/Expo-SDK%2057-000020.svg)](https://expo.dev)
+
 A personal finance tracker for Android, built with React Native and Expo.
+Maintained by [bromscandium](https://github.com/bromscandium).
 
 > **Status: early development.** The app is being built in the open and is not
 > yet usable. Follow `develop` for progress.
@@ -42,12 +47,20 @@ Planned for the first release:
 - Voice is transcribed on-device. **Audio is never transmitted.**
 
 See [SECURITY.md](SECURITY.md) for the full threat model, including what OSB
-does *not* protect against.
+does _not_ protect against.
 
 ## Documentation
 
 - [Architecture](docs/architecture.md) — data model, provider interface, layout
+- [Conventions](docs/conventions.md) — naming, layering, component taxonomy
+- [Design system](docs/design.md) — colour, typography, spacing, motion
+- [Packages](docs/packages.md) — every dependency and why it is here
+- [Testing](docs/testing.md) — what is covered and why
 - [AI and voice](docs/ai.md) — the three tiers, scopes, BYOK
+- [File formats](docs/file-formats.md) — `.osb`, JSON, CSV, Bluecoins import
+- [Boundary contracts](specs/) — binding cross-layer shapes
+- [Privacy policy](docs/privacy-policy.md) — what leaves the device, and when
+- [Store metadata](fastlane/README.md) — Play listing text, reviewed in pull requests
 - [Contributing](CONTRIBUTING.md) — branching model and setup
 
 ## Development
@@ -57,6 +70,7 @@ Requires [Bun](https://bun.sh).
 ```bash
 bun install
 bunx expo start
+bun test
 ```
 
 ## Acknowledgements
