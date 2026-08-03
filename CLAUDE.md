@@ -13,6 +13,8 @@ SQLite, no backend.
 - **Test:** `bun test` (or `bun run test:unit` / `bun run test:db`)
 - **Dead code:** `bun run knip`
 - **Format:** `bun run format`
+- **Seed a local database:** `bun run db:seed`
+- **Import a Bluecoins backup:** `bun run db:import`
 - **Generate migration:** `bun run db:generate` (after editing `src/lib/db/schema/`)
 - **Add package:** `bunx expo install <name>` for anything with native code,
   `bun add <name>` otherwise

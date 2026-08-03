@@ -1,5 +1,7 @@
 import { useColorScheme } from 'react-native';
 
+import { usePreferencesStore } from '@/store/preferences';
+
 const palette = {
   light: {
     background: '#FFFFFF',
@@ -30,11 +32,17 @@ const palette = {
 } as const;
 
 export type ThemeColor = keyof typeof palette.light;
+export type ResolvedScheme = keyof typeof palette;
 
-export const useTheme = () => {
-  const scheme = useColorScheme();
-  return scheme === 'dark' ? palette.dark : palette.light;
+export const useResolvedScheme = (): ResolvedScheme => {
+  const systemScheme = useColorScheme();
+  const themeMode = usePreferencesStore((state) => state.themeMode);
+
+  if (themeMode === 'system') return systemScheme === 'dark' ? 'dark' : 'light';
+  return themeMode;
 };
+
+export const useTheme = () => palette[useResolvedScheme()];
 
 export const useThemeColor = (color: ThemeColor): string => useTheme()[color];
 

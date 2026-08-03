@@ -1,17 +1,19 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Text as RNText } from 'react-native';
 
+import { usePreferencesStore } from '@/store/preferences';
+import { scaledFont } from '@/lib/theme/typography';
 import { cn } from '@/lib/utils';
 
 const textVariants = cva('text-foreground', {
   variants: {
     variant: {
-      title: 'text-3xl font-bold tracking-tight',
-      heading: 'text-xl font-semibold',
-      subheading: 'text-base font-medium',
-      body: 'text-base',
-      label: 'text-sm font-medium',
-      caption: 'text-xs text-muted-foreground',
+      title: 'font-bold tracking-tight',
+      heading: 'font-semibold',
+      subheading: 'font-medium',
+      body: '',
+      label: 'font-medium',
+      caption: 'text-muted-foreground',
     },
     tone: {
       default: '',
@@ -30,9 +32,18 @@ interface Props
     React.ComponentProps<typeof RNText>,
     VariantProps<typeof textVariants> {}
 
-export const Text = ({ className, variant, tone, ...props }: Props) => (
-  <RNText
-    className={cn(textVariants({ variant, tone }), className)}
-    {...props}
-  />
-);
+export const Text = ({ className, variant, tone, style, ...props }: Props) => {
+  const fontScale = usePreferencesStore((state) => state.fontScale);
+  const useSystemFontScale = usePreferencesStore(
+    (state) => state.useSystemFontScale,
+  );
+
+  return (
+    <RNText
+      allowFontScaling={useSystemFontScale}
+      style={[scaledFont(variant ?? 'body', fontScale), style]}
+      className={cn(textVariants({ variant, tone }), className)}
+      {...props}
+    />
+  );
+};

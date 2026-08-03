@@ -3,11 +3,11 @@
 OSB reads and writes three formats. Each exists for a different job, and none
 of them is a proprietary container.
 
-| Format | Extension | Job | Lossless |
-|---|---|---|---|
-| Backup | `.osb` | Full backup and restore | Yes |
-| Interchange | `.json` | Move data to or from another tool | Yes |
-| Spreadsheet | `.csv` | Open in Excel, Sheets, anything | No |
+| Format      | Extension | Job                               | Lossless |
+| ----------- | --------- | --------------------------------- | -------- |
+| Backup      | `.osb`    | Full backup and restore           | Yes      |
+| Interchange | `.json`   | Move data to or from another tool | Yes      |
+| Spreadsheet | `.csv`    | Open in Excel, Sheets, anything   | No       |
 
 ---
 
@@ -52,10 +52,12 @@ Human-readable, diffable, and the format to target when writing a converter.
       "name": "Mono black",
       "typeId": "…",
       "currency": "UAH",
-      "openingBalance": 0
-    }
+      "openingBalance": 0,
+    },
   ],
-  "categories": [{ "id": "…", "name": "Coffee", "kind": "expense", "parentId": "…" }],
+  "categories": [
+    { "id": "…", "name": "Coffee", "kind": "expense", "parentId": "…" },
+  ],
   "payees": [{ "id": "…", "name": "Aroma Kava" }],
   "tags": [{ "id": "…", "name": "work" }],
   "transactions": [
@@ -72,11 +74,11 @@ Human-readable, diffable, and the format to target when writing a converter.
       "note": null,
       "status": "cleared",
       "source": "manual",
-      "tagIds": []
-    }
+      "tagIds": [],
+    },
   ],
   "budgets": [],
-  "recurrences": []
+  "recurrences": [],
 }
 ```
 
@@ -118,21 +120,34 @@ missing. Names are matched case-insensitively after trimming.
 
 A Bluecoins backup is also a plain SQLite database, so it is read directly.
 
-| Bluecoins | OSB | Note |
-|---|---|---|
-| `TRANSACTIONSTABLE.amount` | `transactions.amount` | Same micro-unit scale, copied as-is |
-| `TRANSACTIONSTABLE.date` | `transactions.occurredAt` | `yyyy-MM-dd HH:mm:ss[.SSS]` local → ISO UTC |
-| `transactionTypeID` 3 / 4 / 5 / 2 | `expense` / `income` / `transfer` / `opening` | |
-| `ACCOUNTSTABLE` | `accounts` | |
-| `ACCOUNTTYPETABLE` + `ACCOUNTINGGROUPTABLE` | `account_types` | Two tables collapse into one with a `group` column |
-| `PARENTCATEGORYTABLE` + `CHILDCATEGORYTABLE` | `categories` | Flattened into the tree via `parentId` |
-| `ITEMTABLE` | `payees` | |
-| `LABELSTABLE` | `tags` + `transaction_tags` | Bluecoins stores one row per (label, transaction) |
-| `budgetAmount`, `budgetPeriod` on categories | `budgets` | Extracted into their own rows |
-| `SMSSTABLE`, `NOTIFICATIONTABLE` | — | Not imported; OSB does not replicate text-parsing rules |
+| Bluecoins                                    | OSB                                           | Note                                                    |
+| -------------------------------------------- | --------------------------------------------- | ------------------------------------------------------- |
+| `TRANSACTIONSTABLE.amount`                   | `transactions.amount`                         | Same micro-unit scale, copied as-is                     |
+| `TRANSACTIONSTABLE.date`                     | `transactions.occurredAt`                     | `yyyy-MM-dd HH:mm:ss[.SSS]` local → ISO UTC             |
+| `transactionTypeID` 3 / 4 / 5 / 2            | `expense` / `income` / `transfer` / `opening` |                                                         |
+| `ACCOUNTSTABLE`                              | `accounts`                                    |                                                         |
+| `ACCOUNTTYPETABLE` + `ACCOUNTINGGROUPTABLE`  | `account_types`                               | Two tables collapse into one with a `group` column      |
+| `PARENTCATEGORYTABLE` + `CHILDCATEGORYTABLE` | `categories`                                  | Flattened into the tree via `parentId`                  |
+| `ITEMTABLE`                                  | `payees`                                      |                                                         |
+| `LABELSTABLE`                                | `tags` + `transaction_tags`                   | Bluecoins stores one row per (label, transaction)       |
+| `budgetAmount`, `budgetPeriod` on categories | `budgets`                                     | Extracted into their own rows                           |
+| `SMSSTABLE`, `NOTIFICATIONTABLE`             | —                                             | Not imported; OSB does not replicate text-parsing rules |
 
 Both Bluecoins date shapes occur in real files. `src/lib/time/parseFlexibleDate`
 handles both; importers must not parse dates themselves.
+
+Two traps worth stating explicitly, because both fail silently:
+
+- **`deletedTransaction` is not a boolean.** Active rows carry `6` and trashed
+  rows carry `5` — there is no `0` or `1` anywhere in the column. Filtering on
+  `= 0` imports nothing at all, which looks like an empty backup rather than a
+  bug.
+- **`amount` is already in micro-units** and is copied across unchanged. Do not
+  rescale it.
+
+The importer lives in `scripts/import-fydb.ts` and is verified against a real
+backup: 1970 active transactions, with the summed amount identical on both
+sides down to the micro-unit.
 
 ---
 

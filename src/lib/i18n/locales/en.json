@@ -11,7 +11,8 @@
     "today": "Today",
     "thisMonth": "This month",
     "loading": "Loading…",
-    "retry": "Try again"
+    "retry": "Try again",
+    "tagline": "Open source budget app"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -84,7 +85,18 @@
   },
   "appearance": {
     "empty": "Follows the system theme",
-    "emptyHint": "Light and dark are both fully supported."
+    "emptyHint": "Light and dark are both fully supported.",
+    "themeSystem": "Follow system",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "textSize": "Text size",
+    "useSystemTextSize": "Use system text size",
+    "useSystemTextSizeHint": "Follow the size set in Android accessibility settings.",
+    "decrease": "Decrease text size",
+    "increase": "Increase text size",
+    "preview": "Preview",
+    "previewHeading": "Groceries",
+    "previewBody": "Silpo — 342.60 UAH"
   },
   "ai": {
     "empty": "AI features are off",
