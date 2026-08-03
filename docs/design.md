@@ -6,7 +6,7 @@ Calm, dense, legible. A finance app is read far more often than it is
 interacted with, so the priorities are scanability and trustworthy typography
 over decoration.
 
-- **Colour is used sparingly** — teal for identity and primary actions, and the
+- **Colour is used sparingly** — the chosen accent for primary actions, and the
   three semantic transaction colours. Everything else is neutral.
 - **Amounts are the loudest element on any row.** Nothing competes with them.
 - **Both themes are first-class.** Dark mode is not an afterthought; the app is
@@ -16,25 +16,25 @@ over decoration.
 
 ## Colour
 
-Tokens are HSL triples in `global.css` and mapped in `tailwind.config.js`. An
-imperative copy lives in `src/lib/theme` for props that cannot take a class
-(lucide `color`, chart series, tab bar).
+There is **one** source of colour: `buildPalette` in `src/lib/theme/build.ts`.
+It produces the palette used both imperatively (lucide `color`, chart series,
+tab bar) and as the CSS variables the Tailwind tokens resolve against, applied
+once at the root. Classes and props therefore cannot disagree.
 
-### Brand
+### Accent
 
-| Token                                                                         | Light | Dark | Role |
-| ----------------------------------------------------------------------------- | ----- | ---- | ---- |
-| The accent is user-selectable: teal, indigo, amber, rose or forest. Whichever |
-| is chosen, **the surfaces are derived from its hue**, so the whole interface  |
-| moves together rather than leaving a green shell behind a blue button.        |
+User-selectable: teal, indigo, amber, rose or forest.
 
-A monochrome surface mode drops the hue entirely — black and grey chrome, with
-colour kept only for amounts and controls.
+**Surfaces are derived from the chosen accent's hue.** Picking indigo moves the
+whole interface cool; picking amber moves it warm. Hardcoding a single surface
+hue was the earlier mistake — it left a green-tinted shell sitting behind a
+blue button.
 
-The app icon is deliberately **not** accent-coloured. It is flat monochrome,
-white bars on near-black, with no gradient, no partial opacity and no shadow,
-so it stays legible at any launcher size and does not contradict whichever
-accent the user picks.
+A **monochrome** surface mode drops the hue entirely: black and grey chrome,
+with colour kept only for amounts and controls.
+
+`saturation` scales the chroma of every accent and semantic colour in one step
+(vivid / normal / muted).
 
 ### Semantic — transactions
 
@@ -47,6 +47,17 @@ accent the user picks.
 These three are **never** used for anything other than transaction direction.
 Reusing them for status or category would break the one association the user
 learns immediately.
+
+`colorVision` replaces this triad for deuteranopia, protanopia and tritanopia
+using Okabe-Ito colours. It swaps red and green out rather than darkening them,
+because darkening does not make them distinguishable.
+
+### Icon
+
+The app icon is deliberately **not** accent-coloured: flat monochrome, white
+bars on near-black, with no gradient, no partial opacity and no shadow. It stays
+legible at small launcher sizes and never contradicts whichever accent the user
+has chosen.
 
 ### Surface
 
@@ -138,12 +149,21 @@ cannot express — chiefly bank logos, which arrive with the provider work.
 
 ## Navigation
 
-Five tabs, matching the five things the app is for:
+Two levels, and each has one job.
+
+**Four bottom tabs** are the things looked at daily:
 
 ```
-Transactions · Accounts · Budgets · Reports · Settings
+Transactions · Accounts · Budgets · Reports
 ```
 
-Transactions is first and is the default route — it is the screen opened many
-times a day. Adding a transaction is a primary action in its header, not a
-floating button that covers list content.
+They are **swipeable as well as tappable**, so the common move between
+neighbouring screens costs a thumb flick rather than a reach. Transactions is
+first and is the default route.
+
+**A drawer** holds everything else — categories, tags, backup, import/export,
+connections, AI, app lock, appearance, language, about. There is deliberately no
+settings tab: it would be a second door into the same room.
+
+Adding a transaction is a rounded square button at the bottom right, sized for a
+thumb and placed where the hand already is.
