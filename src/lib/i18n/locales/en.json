@@ -169,10 +169,17 @@
     "accent": "Accent colour",
     "accents": {
       "teal": "Teal",
+      "emerald": "Emerald",
+      "forest": "Forest",
+      "sky": "Sky",
       "indigo": "Indigo",
-      "amber": "Amber",
+      "violet": "Violet",
       "rose": "Rose",
-      "forest": "Forest"
+      "crimson": "Crimson",
+      "amber": "Amber",
+      "orange": "Orange",
+      "slate": "Slate",
+      "custom": "Custom"
     },
     "saturation": "Saturation",
     "saturations": {
@@ -193,7 +200,10 @@
     "surfaces": {
       "tinted": "Tinted",
       "monochrome": "Monochrome"
-    }
+    },
+    "customHue": "Custom colour",
+    "customHueHint": "Pick any hue from the wheel.",
+    "preview2": "Preview"
   },
   "ai": {
     "empty": "AI features are off",

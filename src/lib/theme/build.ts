@@ -1,15 +1,45 @@
 import { adjustSaturation, hexToHsl, hslToHex } from './color';
 import {
   ACCENTS,
+  DEFAULT_CUSTOM_HUE,
+  normaliseHue,
   SATURATION_FACTOR,
   SEMANTIC_TRIADS,
   type AccentName,
+  type AccentPair,
   type ColorVisionMode,
   type SaturationLevel,
   type SurfaceMode,
 } from './palettes';
 
 export type ResolvedScheme = 'light' | 'dark';
+
+/** A custom accent is generated from a hue, so any colour wheel value works. */
+export const customAccentPair = (
+  hue: number,
+  scheme: ResolvedScheme,
+): AccentPair => {
+  const h = normaliseHue(hue);
+
+  return scheme === 'light'
+    ? {
+        primary: hslToHex({ h, s: 72, l: 32 }),
+        accent: hslToHex({ h, s: 70, l: 45 }),
+      }
+    : {
+        primary: hslToHex({ h, s: 68, l: 52 }),
+        accent: hslToHex({ h, s: 66, l: 62 }),
+      };
+};
+
+export const accentPairFor = (
+  accent: AccentName,
+  scheme: ResolvedScheme,
+  customHue = DEFAULT_CUSTOM_HUE,
+): AccentPair =>
+  accent === 'custom'
+    ? customAccentPair(customHue, scheme)
+    : ACCENTS[accent][scheme];
 
 export interface Palette {
   background: string;
@@ -99,9 +129,10 @@ export const buildPalette = (
   saturation: SaturationLevel,
   colorVision: ColorVisionMode,
   surfaceMode: SurfaceMode = 'tinted',
+  customHue = DEFAULT_CUSTOM_HUE,
 ): Palette => {
   const factor = SATURATION_FACTOR[saturation];
-  const accentPair = ACCENTS[accent][scheme];
+  const accentPair = accentPairFor(accent, scheme, customHue);
   const triad = SEMANTIC_TRIADS[colorVision][scheme];
   const hue = hexToHsl(accentPair.accent).h;
 

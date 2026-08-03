@@ -20,10 +20,19 @@ export const useTheme = (): Palette => {
   const saturation = usePreferencesStore((state) => state.saturation);
   const colorVision = usePreferencesStore((state) => state.colorVision);
   const surfaceMode = usePreferencesStore((state) => state.surfaceMode);
+  const customHue = usePreferencesStore((state) => state.customHue);
 
   return useMemo(
-    () => buildPalette(scheme, accent, saturation, colorVision, surfaceMode),
-    [scheme, accent, saturation, colorVision, surfaceMode],
+    () =>
+      buildPalette(
+        scheme,
+        accent,
+        saturation,
+        colorVision,
+        surfaceMode,
+        customHue,
+      ),
+    [scheme, accent, saturation, colorVision, surfaceMode, customHue],
   );
 };
 

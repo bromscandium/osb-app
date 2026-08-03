@@ -10,12 +10,12 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import {
-  ACCENTS,
-  accentNames,
   colorVisionModes,
   saturationLevels,
   surfaceModes,
 } from '@/lib/theme/palettes';
+import { AccentGrid } from '@/features/appearance/AccentGrid';
+import { ThemePreview } from '@/features/appearance/ThemePreview';
 import {
   FONT_SCALE_MAX,
   FONT_SCALE_MIN,
@@ -35,6 +35,7 @@ const AppearanceScreen = () => {
     saturation,
     colorVision,
     surfaceMode,
+    customHue,
     setThemeMode,
     setFontScale,
     setUseSystemFontScale,
@@ -42,6 +43,7 @@ const AppearanceScreen = () => {
     setSaturation,
     setColorVision,
     setSurfaceMode,
+    setCustomHue,
   } = usePreferencesStore();
 
   return (
@@ -58,16 +60,26 @@ const AppearanceScreen = () => {
           />
         </CustomSection>
 
-        <CustomSection title={t('appearance.accent')}>
-          <CustomOptionList
-            selected={accent}
-            onSelect={(value) => void setAccent(value)}
-            options={accentNames.map((name) => ({
-              value: name,
-              label: t(`appearance.accents.${name}`),
-              swatch: ACCENTS[name][scheme].primary,
-            }))}
-          />
+        <CustomSection
+          title={t('appearance.accent')}
+          hint={accent === 'custom' ? t('appearance.customHueHint') : undefined}
+        >
+          <View className="pt-2">
+            <AccentGrid
+              scheme={scheme}
+              accent={accent}
+              customHue={customHue}
+              label={(name) => t(`appearance.accents.${name}`)}
+              onSelectAccent={(value) => void setAccent(value)}
+              onSelectHue={(hue) => void setCustomHue(hue)}
+            />
+          </View>
+        </CustomSection>
+
+        <CustomSection title={t('appearance.preview')}>
+          <View className="pt-2">
+            <ThemePreview />
+          </View>
         </CustomSection>
 
         <CustomSection
