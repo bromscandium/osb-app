@@ -1,0 +1,214 @@
+# Architecture
+
+Status: draft. Decisions recorded here were made during the initial design
+phase and are expected to be refined during implementation.
+
+## Goals
+
+OSB is a personal finance tracker for Android, written in React Native with
+Expo. It is designed around three requirements that shaped every decision
+below:
+
+1. **Multi-currency is baseline, not a feature.** The reference dataset holds
+   transactions in UAH, EUR, USD, CZK and INR simultaneously.
+2. **Bank connectivity must tolerate wildly different capabilities.** Some
+   institutions expose a documented API; most expose nothing at all.
+3. **Optional AI must never be a precondition.** The app is fully functional
+   with no keys, no network and no model.
+
+## Stack
+
+| Concern | Choice | Rationale |
+|---|---|---|
+| Framework | React Native + Expo (SDK managed) | Native feel, one codebase, cloud APK builds without Android Studio |
+| Language | TypeScript, strict | |
+| Package manager | Bun | |
+| Navigation | expo-router | File-based routing, deep links for widgets and notifications |
+| Local database | SQLite via `expo-sqlite` | Same engine as the reference app, enables direct import |
+| Secrets | `expo-secure-store` | Android Keystore-backed |
+| Speech | `expo-speech-recognition` | New Architecture compatible; wraps the platform recognizer |
+
+iOS compatibility is written for but **not claimed**: the code avoids
+Android-only APIs and uses `Platform.select` where behaviour diverges, but no
+iOS build has been tested. See "Platform support" below.
+
+## Data model
+
+The schema is our own. It is informed by the reference app's structure but
+deliberately drops its accumulated legacy (`accountsExtraColumnInt1`,
+duplicated budget fields on both category levels, a `smsTableID` primary key
+inside the notification table).
+
+### Money representation
+
+**All monetary amounts are stored as signed integers in micro-units.**
+The real value is `amount / 1_000_000`.
+
+This matches the reference app and is not an arbitrary choice: micro-units
+survive currency conversion without accumulating float error, and integers
+compare and sum exactly. Cents would be insufficient — FX conversion of a
+small amount rounds visibly at two decimal places.
+
+Expenses are negative, income positive.
+
+```ts
+type Micros = number & { readonly __brand: 'Micros' };
+
+const toMicros = (v: number): Micros => Math.round(v * 1_000_000) as Micros;
+const fromMicros = (v: Micros): number => v / 1_000_000;
+```
+
+The branded type exists to make `amount: 25` fail to compile where
+`amount: toMicros(25)` is meant. Every boundary — import, provider, AI tool,
+manual entry — converts once, at the edge.
+
+### Timestamps
+
+Stored as ISO-8601 UTC strings. The importer accepts the reference app's
+`yyyy-MM-dd HH:mm:ss.SSS` and `yyyy-MM-dd HH:mm:ss` (both occur in real data)
+and normalises on the way in.
+
+### Entities
+
+```
+Currency       code, decimals
+Account        id, name, type, currency, openingBalance, creditLimit?,
+               hidden, archived, externalRef?
+AccountType    id, name, group (asset | liability | unaccounted)
+Category       id, name, parentId?, icon, color
+Budget         id, categoryId, amount, period, startsOn, rollover
+Payee          id, name
+Tag            id, name
+Transaction    id, type, amount, currency, fxRate, occurredAt,
+               accountId, counterAccountId?, categoryId?, payeeId?,
+               note?, status, externalId?, source, transferGroupId?
+Attachment     id, transactionId, uri, kind
+Recurrence     id, transactionTemplate, frequency, interval, endsOn?, ...
+Connection     id, providerId, label, createdAt   (credentials in keystore)
+```
+
+Differences from the reference schema worth noting:
+
+- **Categories are self-referencing** (`parentId`) rather than three separate
+  tables. The reference app hardcodes exactly three levels; a tree costs
+  nothing and removes that ceiling.
+- **Budgets are their own entity**, not columns duplicated on both the parent
+  and child category tables.
+- **`externalId` + `source`** on transactions exists so bank sync is
+  idempotent — re-running a sync cannot duplicate rows.
+- **Attachments are generic**, not photo-specific.
+
+### Import
+
+A one-time importer reads a Bluecoins `.fydb` backup — an ordinary SQLite
+database — and maps it onto the schema above. It is the migration path for
+existing users and the reason the schema is documented in this detail.
+
+## Bank connectivity
+
+Institutions differ fundamentally in what they expose, so the app talks to all
+of them through one interface and lets capabilities vary.
+
+```ts
+type Capability =
+  | 'balances'        // can read current balances
+  | 'transactions'    // can read a statement for a date range
+  | 'webhook'         // can push updates to us
+  | 'notifications';  // we derive data by parsing OS notifications
+
+interface AccountProvider {
+  readonly id: string;              // 'monobank' | 'okx' | 'notification'
+  readonly displayName: string;
+  readonly capabilities: readonly Capability[];
+
+  connect(config: unknown): Promise<Connection>;
+  fetchAccounts(c: Connection): Promise<ExternalAccount[]>;
+  fetchTransactions(c: Connection, range: DateRange): Promise<ExternalTx[]>;
+}
+
+interface ExternalTx {
+  externalId: string;      // stable per provider; drives deduplication
+  amount: Micros;
+  currency: string;
+  occurredAt: string;      // ISO-8601 UTC
+  description: string;
+  merchant?: string;
+  raw: unknown;            // kept for debugging and reparsing
+}
+```
+
+Every provider normalises to `ExternalTx`; nothing downstream knows which bank
+a transaction came from. `capabilities` drives the UI — a provider without
+`'transactions'` does not offer a "sync history" button.
+
+Providers fall into two families:
+
+**Pull** — poll a documented API. Exact data, pure JavaScript, works in Expo
+Go. Monobank (free personal token), Coinbase, OKX.
+
+**Push** — derive transactions by parsing OS notifications. Required for
+institutions with no public API for individuals: Privat24, A-Bank, Revolut
+personal.
+
+### Why notification parsing, and what it costs
+
+Push requires a `NotificationListenerService`, which is a native Android
+service. In this project it is a small Expo native module:
+
+```
+modules/bank-notifications/
+├─ android/…/BankNotificationsModule.kt   ← bridge surface
+├─ android/…/NotificationListener.kt      ← the service
+└─ index.ts                               ← typed facade
+```
+
+The Kotlin side is deliberately minimal: it emits the raw notification
+(`packageName`, `title`, `text`, `postedAt`) and does nothing else. All
+parsing, per-bank rules and categorisation live in TypeScript, where they are
+easy to change. Native code that never changes is native code that never
+breaks the build.
+
+Cost: `NotificationListenerService` does not run under Expo Go. Enabling push
+providers requires a development build (`eas build --profile development`),
+installed once.
+
+**SMS parsing is not implemented and will not be.** Expo exposes no SMS
+reading API, and Google Play restricts SMS permissions to apps registered as
+the default SMS handler. The path is closed regardless of effort.
+
+### Sequencing
+
+Pull providers ship first, under Expo Go. Push providers follow, together with
+the move to a development build. The interface above is designed so that this
+is an addition, not a refactor.
+
+## Platform support
+
+The codebase targets Android. iOS compatibility is maintained defensively —
+Expo SDK modules over Android-only libraries, `SafeAreaView` from the start,
+`Platform.select` at every divergence, a populated `ios` section in
+`app.json` — but **no iOS build has ever been produced or tested**, because
+doing so requires hardware not available to the project. iOS support is
+therefore not advertised. Should a Mac or iPhone become available, the
+groundwork is in place.
+
+## Repository layout
+
+```
+app/                 expo-router routes
+components/          presentational components
+features/            feature modules (transactions, budgets, reports, ai)
+lib/
+  db/                schema, migrations, queries
+  money/             Micros type and conversion
+  providers/         AccountProvider implementations
+  ai/                intent parsing, tools, scopes
+modules/             Expo native modules (Kotlin)
+docs/                this documentation
+```
+
+## Attribution
+
+OSB's data model was informed by studying Bluecoins, a closed-source Android
+budget app, in order to build an importer and to learn from its structure. No
+code was copied. See the README for the full statement.
