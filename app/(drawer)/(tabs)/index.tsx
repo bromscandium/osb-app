@@ -1,15 +1,14 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
-import { ListFilter, Search, X } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, SectionList, View } from 'react-native';
+import { SectionList, View } from 'react-native';
 
 import { CustomFab } from '@/components/customs/CustomFab';
+import { CustomSearchBar } from '@/components/customs/CustomSearchBar';
 import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
 import { Screen } from '@/components/layout/screen';
 import { EmptyState } from '@/components/states/empty-state';
-import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import {
   activeFilterCount,
@@ -22,12 +21,12 @@ import { TransactionFilterSheet } from '@/features/transactions/TransactionFilte
 import { groupByDay } from '@/features/transactions/grouping';
 import { transactionListQuery } from '@/features/transactions/queries';
 import { formatMoney } from '@/lib/money';
-import { useTheme } from '@/lib/theme';
+
+const SEARCH_BAR_HEIGHT = 68;
 
 const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
   const router = useRouter();
-  const theme = useTheme();
   const locale = i18n.language;
 
   const [filter, setFilter] = useState(emptyFilter);
@@ -57,48 +56,6 @@ const TransactionsScreen = () => {
     <Screen
       edges={{ top: true, bottom: false }}
       title={t('transactions.title')}
-      action={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('transactions.filters')}
-          onPress={() => setFiltersOpen(true)}
-          className="h-11 flex-row items-center gap-1 rounded-lg border border-border px-3 active:opacity-70"
-        >
-          <ListFilter
-            color={filterCount > 0 ? theme.primary : theme.foreground}
-            size={18}
-          />
-          {filterCount > 0 ? (
-            <Text variant="label" className="text-primary">
-              {filterCount}
-            </Text>
-          ) : null}
-        </Pressable>
-      }
-      headerBelow={
-        <View className="flex-row items-center gap-2 rounded-lg border border-input bg-background px-3">
-          <Search color={theme.mutedForeground} size={18} />
-          <Input
-            className="h-10 flex-1 border-0 px-0"
-            placeholder={t('transactions.search')}
-            value={filter.query}
-            onChangeText={(query) =>
-              setFilter((current) => ({ ...current, query }))
-            }
-          />
-          {filter.query ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('common.cancel')}
-              onPress={() =>
-                setFilter((current) => ({ ...current, query: '' }))
-              }
-            >
-              <X color={theme.mutedForeground} size={18} />
-            </Pressable>
-          ) : null}
-        </View>
-      }
     >
       {sections.length === 0 ? (
         <EmptyState
@@ -116,9 +73,11 @@ const TransactionsScreen = () => {
         <SectionList
           sections={sections}
           keyExtractor={(item) => item.id}
-          contentContainerClassName="px-4 pb-28"
+          contentContainerStyle={{ paddingBottom: SEARCH_BAR_HEIGHT + 96 }}
+          contentContainerClassName="px-4"
           stickySectionHeadersEnabled={false}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
           renderSectionHeader={({ section }) => (
             <View className="flex-row items-center justify-between bg-background pb-1 pt-4">
               <Text variant="label" tone="muted">
@@ -142,7 +101,18 @@ const TransactionsScreen = () => {
       <CustomFab
         icon="Plus"
         label={t('transactions.new')}
+        bottomOffset={SEARCH_BAR_HEIGHT}
         onPress={() => router.push('/transaction/new')}
+      />
+
+      <CustomSearchBar
+        value={filter.query}
+        placeholder={t('transactions.search')}
+        filterCount={filterCount}
+        filterLabel={t('transactions.filters')}
+        clearLabel={t('common.close')}
+        onChange={(query) => setFilter((current) => ({ ...current, query }))}
+        onOpenFilters={() => setFiltersOpen(true)}
       />
 
       <TransactionFilterSheet

@@ -1,5 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Modal, Pressable, View } from 'react-native';
+import {
+  Animated,
+  Easing,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  View,
+} from 'react-native';
 
 import { cn } from '@/lib/utils';
 
@@ -86,30 +94,35 @@ export const CustomOverlay = ({
           className="bg-black/60"
         />
 
-        <Pressable
-          className={cn(
-            'flex-1',
-            variant === 'sheet'
-              ? 'justify-end'
-              : 'items-center justify-center px-6',
-          )}
-          onPress={onClose}
+        <KeyboardAvoidingView
+          className="flex-1"
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
-          <Animated.View style={contentStyle} className="w-full">
-            <Pressable
-              onPress={(event) => event.stopPropagation()}
-              className={cn(
-                'border-border bg-card',
-                variant === 'sheet'
-                  ? 'max-h-[75%] rounded-t-xl border-t px-4 pb-8 pt-4'
-                  : 'rounded-xl border p-4',
-                className,
-              )}
-            >
-              {children}
-            </Pressable>
-          </Animated.View>
-        </Pressable>
+          <Pressable
+            className={cn(
+              'flex-1',
+              variant === 'sheet'
+                ? 'justify-end'
+                : 'items-center justify-center px-6',
+            )}
+            onPress={onClose}
+          >
+            <Animated.View style={contentStyle} className="w-full">
+              <Pressable
+                onPress={(event) => event.stopPropagation()}
+                className={cn(
+                  'border-border bg-card',
+                  variant === 'sheet'
+                    ? 'max-h-[80%] rounded-t-xl border-t px-4 pb-8 pt-4'
+                    : 'rounded-xl border p-4',
+                  className,
+                )}
+              >
+                {children}
+              </Pressable>
+            </Animated.View>
+          </Pressable>
+        </KeyboardAvoidingView>
       </View>
     </Modal>
   );
