@@ -60,7 +60,8 @@
       "amount": "Enter an amount greater than zero.",
       "account": "Choose an account.",
       "transferNeedsCounterAccount": "Choose the account to transfer to.",
-      "transferNeedsTwoAccounts": "A transfer needs two different accounts."
+      "transferNeedsTwoAccounts": "A transfer needs two different accounts.",
+      "split": "The parts must add up to the amount."
     },
     "currency": "Currency",
     "search": "Search transactions",
@@ -92,7 +93,14 @@
     },
     "amountRange": "Amount",
     "minAmount": "From",
-    "maxAmount": "To"
+    "maxAmount": "To",
+    "split": "Split",
+    "splitHint": "Divide one payment between several categories.",
+    "splitEnable": "Split this transaction",
+    "splitAdd": "Add a part",
+    "splitPart": "Part {{index}}",
+    "splitBalanced": "The parts add up.",
+    "splitRemaining": "{{amount}} left to assign"
   },
   "accounts": {
     "title": "Accounts",

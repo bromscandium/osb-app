@@ -60,7 +60,8 @@
       "amount": "Введіть суму більшу за нуль.",
       "account": "Оберіть рахунок.",
       "transferNeedsCounterAccount": "Оберіть рахунок, на який переказуєте.",
-      "transferNeedsTwoAccounts": "Для переказу потрібні два різні рахунки."
+      "transferNeedsTwoAccounts": "Для переказу потрібні два різні рахунки.",
+      "split": "Сума частин має дорівнювати сумі транзакції."
     },
     "currency": "Валюта",
     "search": "Пошук транзакцій",
@@ -92,7 +93,14 @@
     },
     "amountRange": "Сума",
     "minAmount": "Від",
-    "maxAmount": "До"
+    "maxAmount": "До",
+    "split": "Розділення",
+    "splitHint": "Розділіть один платіж між кількома категоріями.",
+    "splitEnable": "Розділити транзакцію",
+    "splitAdd": "Додати частину",
+    "splitPart": "Частина {{index}}",
+    "splitBalanced": "Частини сходяться.",
+    "splitRemaining": "Залишилося розподілити {{amount}}"
   },
   "accounts": {
     "title": "Рахунки",

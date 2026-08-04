@@ -10,6 +10,7 @@ import {
 } from '@/lib/db';
 import { nowIso } from '@/lib/time';
 import type { TransactionValues } from './draft';
+import { microsFromRaw, type Micros } from '@/lib/money';
 import { newId } from '@/lib/id';
 
 export const transactionListQuery = db
@@ -81,6 +82,35 @@ export const createTransaction = async (
 
   await db.insert(transactions).values(row);
   return id;
+};
+
+export const createSplitTransaction = async (
+  values: TransactionValues,
+  payeeName: string | null,
+  parts: readonly { categoryId: string | null; amount: Micros; note: string }[],
+): Promise<string> => {
+  const splitGroupId = newId();
+  const payeeId = await resolvePayee(payeeName);
+  const sign = Number(values.amount) < 0 ? -1 : 1;
+
+  const rows: NewTransaction[] = parts.map((part) => ({
+    id: newId(),
+    type: values.type,
+    amount: microsFromRaw(sign * Math.abs(Number(part.amount))),
+    currency: values.currency,
+    occurredAt: values.occurredAt,
+    accountId: values.accountId,
+    counterAccountId: values.counterAccountId,
+    categoryId: part.categoryId,
+    payeeId,
+    note: part.note || values.note,
+    source: 'manual',
+    splitGroupId,
+  }));
+
+  await db.insert(transactions).values(rows);
+
+  return splitGroupId;
 };
 
 export const updateTransaction = async (

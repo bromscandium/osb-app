@@ -58,6 +58,7 @@ export const transactions = sqliteTable(
       onDelete: 'set null',
     }),
     transferGroupId: text('transfer_group_id'),
+    splitGroupId: text('split_group_id'),
     categoryId: text('category_id').references(() => categories.id, {
       onDelete: 'set null',
     }),
@@ -87,6 +88,7 @@ export const transactions = sqliteTable(
     index('transactions_account_idx').on(table.accountId),
     index('transactions_category_idx').on(table.categoryId),
     index('transactions_transfer_group_idx').on(table.transferGroupId),
+    index('transactions_split_group_idx').on(table.splitGroupId),
     uniqueIndex('transactions_external_unique').on(
       table.connectionId,
       table.externalId,

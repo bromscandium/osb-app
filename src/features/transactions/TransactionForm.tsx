@@ -8,6 +8,11 @@ import { CustomAmountField } from '@/components/customs/CustomAmountField';
 import { CustomCalendarField } from '@/components/customs/CustomCalendarField';
 import { CustomField } from '@/components/customs/CustomField';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
+import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
+import { SplitEditor } from './SplitEditor';
+import { emptyPart, isBalanced, usableParts, type SplitPart } from './split';
+import { newId } from '@/lib/id';
+import { toMicros, parseAmountInput } from '@/lib/money';
 import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { Button } from '@/components/ui/button';
@@ -23,7 +28,6 @@ import {
   toTransactionValues,
   type TransactionDraft,
 } from './draft';
-import { parseAmountInput } from '@/lib/money';
 import { transactionTypes, type TransactionType } from '@/lib/db';
 
 export interface FormState {
@@ -46,6 +50,11 @@ interface Props {
     payeeName: string | null,
   ) => Promise<void>;
   onDelete?: () => Promise<void>;
+  onSubmitSplit?: (
+    values: ReturnType<typeof toTransactionValues>,
+    payeeName: string | null,
+    parts: readonly SplitPart[],
+  ) => Promise<void>;
 }
 
 const EDITABLE_TYPES = transactionTypes.filter((type) => type !== 'opening');
@@ -61,12 +70,20 @@ export const TransactionForm = ({
   submitLabel,
   onSubmit,
   onDelete,
+  onSubmitSplit,
 }: Props) => {
   const { t, i18n } = useTranslation();
+
+  const [split, setSplit] = useState(false);
+  const [parts, setParts] = useState<SplitPart[]>(() => [emptyPart(newId())]);
   const router = useRouter();
   const [form, setForm] = useState<FormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touchedCurrency, setTouchedCurrency] = useState(false);
+
+  const parsedAmount = toMicros(
+    Math.abs(Number(form.amount.replace(',', '.'))) || 0,
+  );
 
   const { data: accountRows } = useLiveQuery(accountListQuery);
   const { data: categoryRows } = useLiveQuery(categoryListQuery);
@@ -149,7 +166,21 @@ export const TransactionForm = ({
       return;
     }
 
-    await onSubmit(toTransactionValues(parsed.data), form.payeeName || null);
+    const values = toTransactionValues(parsed.data);
+
+    if (split && onSubmitSplit) {
+      const chosen = usableParts(parts);
+
+      if (chosen.length === 0 || !isBalanced(parsedAmount, chosen)) {
+        setErrors({ amount: t('transactions.errors.split') });
+        return;
+      }
+
+      await onSubmitSplit(values, form.payeeName || null, chosen);
+      return;
+    }
+
+    await onSubmit(values, form.payeeName || null);
   };
 
   return (
@@ -227,10 +258,11 @@ export const TransactionForm = ({
             />
           ) : null}
 
-          {requiresCategory(form.type) ? (
+          {requiresCategory(form.type) && !split ? (
             <CustomPickerField
               label={t('transactions.category')}
               placeholder={t('transactions.selectCategory')}
+              searchPlaceholder={t('common.search')}
               options={categoryOptions}
               value={form.categoryId}
               onChange={(value) => update('categoryId', value)}
@@ -254,6 +286,31 @@ export const TransactionForm = ({
           />
         </View>
       </CustomSection>
+
+      {onSubmitSplit && requiresCategory(form.type) ? (
+        <CustomSection
+          title={t('transactions.split')}
+          hint={t('transactions.splitHint')}
+        >
+          <CustomToggleRow
+            label={t('transactions.splitEnable')}
+            value={split}
+            onValueChange={setSplit}
+          />
+
+          {split ? (
+            <SplitEditor
+              parts={parts}
+              total={parsedAmount}
+              currency={form.currency}
+              locale={i18n.language}
+              categoryOptions={categoryOptions}
+              onChange={setParts}
+              onAdd={() => setParts([...parts, emptyPart(newId())])}
+            />
+          ) : null}
+        </CustomSection>
+      ) : null}
 
       <View className="gap-2">
         <Button label={submitLabel} onPress={() => void submit()} />
