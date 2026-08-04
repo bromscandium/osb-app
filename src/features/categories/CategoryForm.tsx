@@ -22,7 +22,8 @@ import {
   isEntityColor,
 } from '@/features/appearance/entity-colors';
 import { categoryListQuery, type CategoryValues } from './queries';
-import { isSystemCategory } from './system';
+import { categoryLabel, isSystemCategory } from './system';
+import { parentChoices } from './tree';
 
 export interface CategoryFormState {
   name: string;
@@ -60,17 +61,14 @@ export const CategoryForm = ({
 
   const parentOptions = useMemo(
     () => [
-      { value: NO_PARENT, label: t('categories.noParent') },
-      ...(data ?? [])
-        .filter(
-          (category) =>
-            category.parentId === null &&
-            !category.archived &&
-            category.id !== excludeId,
-        )
-        .map((category) => ({ value: category.id, label: category.name })),
+      { value: NO_PARENT, label: t('categories.topLevel') },
+      ...parentChoices(data ?? [], form.kind, excludeId).map((choice) => ({
+        value: choice.id,
+        label: `${'\u2007'.repeat((choice.depth - 1) * 2)}${categoryLabel(choice.id, choice.name, t)}`,
+        hint: t('categories.levelHint', { level: choice.depth + 1 }),
+      })),
     ],
-    [data, excludeId, t],
+    [data, excludeId, form.kind, t],
   );
 
   const color = isEntityColor(form.color)

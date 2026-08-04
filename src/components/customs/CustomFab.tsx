@@ -27,7 +27,7 @@ export const CustomFab = ({ icon, label, onPress }: Props) => {
       android_ripple={{ color: '#00000022' }}
       className="absolute right-4 items-center justify-center rounded-xl active:opacity-90"
       style={{
-        bottom: (chrome ?? insets.bottom) + 12,
+        bottom: (chrome ?? insets.bottom) + 12 + SIZE / 2,
         width: SIZE,
         height: SIZE,
         backgroundColor: theme.primary,

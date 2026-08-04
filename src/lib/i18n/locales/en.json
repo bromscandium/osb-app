@@ -166,7 +166,8 @@
     "childCount": "{{count}} inside",
     "description": "Description",
     "topLevel": "Top level",
-    "inside": "In {{parent}}"
+    "inside": "In {{parent}}",
+    "levelHint": "Adds a level {{level}} category"
   },
   "tags": {
     "empty": "No tags yet",

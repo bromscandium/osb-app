@@ -62,3 +62,48 @@ export const toCategorySections = (
 
 export const countCategories = (all: readonly Category[]): number =>
   all.filter((category) => !category.archived).length;
+
+export interface ParentChoice {
+  id: string;
+  name: string;
+  depth: number;
+}
+
+export const parentChoices = (
+  all: readonly Category[],
+  kind: CategoryKind,
+  excludeId?: string,
+): ParentChoice[] => {
+  const visible = all
+    .filter((category) => !category.archived)
+    .filter((category) => category.kind === kind);
+
+  const childrenByParent = new Map<string, Category[]>();
+  for (const category of visible) {
+    if (!category.parentId) continue;
+    const siblings = childrenByParent.get(category.parentId) ?? [];
+    siblings.push(category);
+    childrenByParent.set(category.parentId, siblings);
+  }
+
+  const walk = (parent: Category | null, depth: number): ParentChoice[] => {
+    if (depth > MAX_CATEGORY_DEPTH) return [];
+
+    const level = parent
+      ? (childrenByParent.get(parent.id) ?? [])
+      : visible.filter((category) => !category.parentId);
+
+    return level
+      .sort(bySortOrder)
+      .flatMap((category) =>
+        category.id === excludeId
+          ? []
+          : [
+              { id: category.id, name: category.name, depth },
+              ...walk(category, depth + 1),
+            ],
+      );
+  };
+
+  return walk(null, 1);
+};

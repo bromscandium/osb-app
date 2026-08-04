@@ -166,7 +166,8 @@
     "childCount": "{{count}} усередині",
     "description": "Опис",
     "topLevel": "Верхній рівень",
-    "inside": "У «{{parent}}»"
+    "inside": "У «{{parent}}»",
+    "levelHint": "Створить категорію рівня {{level}}"
   },
   "tags": {
     "empty": "Тегів ще немає",
