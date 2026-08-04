@@ -9,6 +9,7 @@ import { EmptyState } from '@/components/states/empty-state';
 import { CategoryForm } from '@/features/categories/CategoryForm';
 import {
   archiveCategory,
+  restoreCategory,
   findCategory,
   updateCategory,
 } from '@/features/categories/queries';
@@ -49,6 +50,7 @@ const CategoryDetailScreen = () => {
         submitLabel={t('common.save')}
         excludeId={data.id}
         initial={{
+          archived: Boolean(data.archived),
           name: data.name,
           description: data.description ?? '',
           kind: data.kind,
@@ -58,6 +60,10 @@ const CategoryDetailScreen = () => {
         }}
         onSubmit={async (values) => {
           await updateCategory(data.id, values);
+          router.back();
+        }}
+        onRestore={async () => {
+          await restoreCategory(data.id);
           router.back();
         }}
         onArchive={async () => {

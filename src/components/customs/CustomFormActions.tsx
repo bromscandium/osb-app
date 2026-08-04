@@ -6,25 +6,31 @@ import { LAYOUT } from '@/lib/spacing';
 interface Props {
   submitLabel: string;
   onSubmit: () => void;
-  destructiveLabel?: string;
-  onDestructive?: () => void;
+  archived?: boolean;
+  archiveLabel?: string;
+  restoreLabel?: string;
+  onArchive?: () => void;
+  onRestore?: () => void;
 }
 
 export const CustomFormActions = ({
   submitLabel,
   onSubmit,
-  destructiveLabel,
-  onDestructive,
+  archived = false,
+  archiveLabel,
+  restoreLabel,
+  onArchive,
+  onRestore,
 }: Props) => (
   <View className={LAYOUT.fieldGap}>
     <Button label={submitLabel} onPress={onSubmit} />
 
-    {destructiveLabel && onDestructive ? (
-      <Button
-        variant="destructive"
-        label={destructiveLabel}
-        onPress={onDestructive}
-      />
+    {archived && restoreLabel && onRestore ? (
+      <Button variant="outline" label={restoreLabel} onPress={onRestore} />
+    ) : null}
+
+    {!archived && archiveLabel && onArchive ? (
+      <Button variant="destructive" label={archiveLabel} onPress={onArchive} />
     ) : null}
   </View>
 );

@@ -22,7 +22,8 @@
     "color": "Колір",
     "back": "Назад",
     "noResults": "Нічого не знайдено",
-    "archived": "Архівовані"
+    "archived": "Архівовані",
+    "restore": "Відновити"
   },
   "tabs": {
     "transactions": "Транзакції",

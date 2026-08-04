@@ -26,6 +26,7 @@ import { categoryLabel, isSystemCategory } from './system';
 import { parentChoices } from './tree';
 
 export interface CategoryFormState {
+  archived: boolean;
   name: string;
   description: string;
   kind: CategoryKind;
@@ -40,6 +41,7 @@ interface Props {
   excludeId?: string;
   onSubmit: (values: CategoryValues) => Promise<void>;
   onArchive?: () => Promise<void>;
+  onRestore?: () => Promise<void>;
 }
 
 const NO_PARENT = '__none__';
@@ -50,6 +52,7 @@ export const CategoryForm = ({
   excludeId,
   onSubmit,
   onArchive,
+  onRestore,
 }: Props) => {
   const { t } = useTranslation();
   const router = useRouter();
@@ -165,12 +168,11 @@ export const CategoryForm = ({
       <CustomFormActions
         submitLabel={submitLabel}
         onSubmit={() => void submit()}
-        destructiveLabel={
-          onArchive && !system ? t('categories.archive') : undefined
-        }
-        onDestructive={
-          onArchive && !system ? () => void onArchive() : undefined
-        }
+        archived={initial.archived}
+        archiveLabel={system ? undefined : t('categories.archive')}
+        restoreLabel={t('common.restore')}
+        onArchive={onArchive ? () => void onArchive() : undefined}
+        onRestore={onRestore ? () => void onRestore() : undefined}
       />
     </View>
   );

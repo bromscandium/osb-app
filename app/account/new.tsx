@@ -22,6 +22,7 @@ const NewAccountScreen = () => {
       <AccountForm
         submitLabel={t('common.save')}
         initial={{
+          archived: false,
           name: '',
           typeId: null,
           currency: 'UAH',

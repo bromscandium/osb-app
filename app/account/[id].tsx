@@ -9,6 +9,7 @@ import { EmptyState } from '@/components/states/empty-state';
 import { AccountForm } from '@/features/accounts/AccountForm';
 import {
   archiveAccount,
+  restoreAccount,
   findAccount,
   updateAccount,
 } from '@/features/accounts/queries';
@@ -49,6 +50,7 @@ const AccountDetailScreen = () => {
       <AccountForm
         submitLabel={t('common.save')}
         initial={{
+          archived: Boolean(data.archived),
           name: data.name,
           typeId: data.typeId,
           currency: data.currency,
@@ -61,6 +63,10 @@ const AccountDetailScreen = () => {
         }}
         onSubmit={async (values) => {
           await updateAccount(data.id, values);
+          router.back();
+        }}
+        onRestore={async () => {
+          await restoreAccount(data.id);
           router.back();
         }}
         onArchive={async () => {

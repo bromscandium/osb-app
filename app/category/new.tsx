@@ -14,6 +14,7 @@ const NewCategoryScreen = () => {
       <CategoryForm
         submitLabel={t('common.save')}
         initial={{
+          archived: false,
           name: '',
           description: '',
           kind: 'expense',

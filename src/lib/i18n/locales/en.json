@@ -22,7 +22,8 @@
     "color": "Colour",
     "back": "Back",
     "noResults": "Nothing found",
-    "archived": "Archived"
+    "archived": "Archived",
+    "restore": "Restore"
   },
   "tabs": {
     "transactions": "Transactions",

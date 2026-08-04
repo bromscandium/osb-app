@@ -25,6 +25,7 @@ import {
 import { accountTypeListQuery, type AccountValues } from './queries';
 
 export interface AccountFormState {
+  archived: boolean;
   name: string;
   typeId: string | null;
   currency: string | null;
@@ -39,6 +40,7 @@ interface Props {
   submitLabel: string;
   onSubmit: (values: AccountValues) => Promise<void>;
   onArchive?: () => Promise<void>;
+  onRestore?: () => Promise<void>;
 }
 
 export const AccountForm = ({
@@ -46,6 +48,7 @@ export const AccountForm = ({
   submitLabel,
   onSubmit,
   onArchive,
+  onRestore,
 }: Props) => {
   const { t, i18n } = useTranslation();
   const [form, setForm] = useState<AccountFormState>(initial);
@@ -183,8 +186,11 @@ export const AccountForm = ({
       <CustomFormActions
         submitLabel={submitLabel}
         onSubmit={() => void submit()}
-        destructiveLabel={onArchive ? t('accounts.archive') : undefined}
-        onDestructive={onArchive ? () => void onArchive() : undefined}
+        archived={initial.archived}
+        archiveLabel={t('accounts.archive')}
+        restoreLabel={t('common.restore')}
+        onArchive={onArchive ? () => void onArchive() : undefined}
+        onRestore={onRestore ? () => void onRestore() : undefined}
       />
     </View>
   );

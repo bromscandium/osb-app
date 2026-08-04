@@ -77,6 +77,9 @@ export const updateAccount = async (
 export const archiveAccount = (id: string): Promise<unknown> =>
   db.update(accounts).set({ archived: true }).where(eq(accounts.id, id));
 
+export const restoreAccount = (id: string): Promise<unknown> =>
+  db.update(accounts).set({ archived: false }).where(eq(accounts.id, id));
+
 export const deleteAccount = (id: string): Promise<unknown> =>
   db.delete(accounts).where(eq(accounts.id, id));
 
