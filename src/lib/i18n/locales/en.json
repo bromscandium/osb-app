@@ -165,7 +165,8 @@
     "otherHint": "Where anything uncategorised goes. It cannot be removed.",
     "childCount": "{{count}} inside",
     "description": "Description",
-    "level": "Level {{level}}"
+    "topLevel": "Top level",
+    "inside": "In {{parent}}"
   },
   "tags": {
     "empty": "No tags yet",
@@ -216,7 +217,8 @@
       "orange": "Orange",
       "slate": "Slate",
       "custom": "Custom",
-      "graphite": "Graphite"
+      "graphite": "Graphite",
+      "system": "System default"
     },
     "saturation": "Saturation",
     "saturations": {
@@ -231,7 +233,7 @@
       "deuteranopia": "Deuteranopia (green-weak)",
       "protanopia": "Protanopia (red-weak)",
       "tritanopia": "Tritanopia (blue-weak)",
-      "achromatopsia": "Black and white"
+      "achromatopsia": "Achromatopsia"
     },
     "surface": "Surface",
     "surfaceHint": "Tinted follows the accent hue. Monochrome uses black and grey, with colour kept only for amounts and controls.",

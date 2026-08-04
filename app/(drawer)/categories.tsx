@@ -78,9 +78,7 @@ const CategoriesScreen = () => {
                     t('categories.childCount', { count: section.data.length })}
                 </Text>
               </View>
-              <Text variant="caption">
-                {t('categories.level', { level: 1 })}
-              </Text>
+              <Text variant="caption">{t('categories.topLevel')}</Text>
             </Pressable>
           )}
           renderItem={({ item }) => (
@@ -109,7 +107,15 @@ const CategoriesScreen = () => {
                   ) : null}
                 </View>
                 <Text variant="caption">
-                  {t('categories.level', { level: item.depth })}
+                  {item.parentName
+                    ? t('categories.inside', {
+                        parent: categoryLabel(
+                          item.category.parentId ?? '',
+                          item.parentName,
+                          t,
+                        ),
+                      })
+                    : t('categories.topLevel')}
                 </Text>
               </View>
             </Pressable>

@@ -11,6 +11,7 @@ export const accentNames = [
   'orange',
   'slate',
   'graphite',
+  'system',
   'custom',
 ] as const;
 export type AccentName = (typeof accentNames)[number];
@@ -94,6 +95,10 @@ export const ACCENTS: Record<
   graphite: {
     light: { primary: '#2B2B2B', accent: '#6E6E6E' },
     dark: { primary: '#E4E4E4', accent: '#A8A8A8' },
+  },
+  system: {
+    light: { primary: '#00668B', accent: '#4C9EC4' },
+    dark: { primary: '#7FD0F5', accent: '#A8E0FA' },
   },
 };
 

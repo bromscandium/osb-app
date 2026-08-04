@@ -6,7 +6,13 @@ import {
 } from '@/features/categories/system';
 import { newId } from '@/lib/id';
 import { db } from './client';
-import { accounts, accountTypes, currencies, categories } from './schema';
+import {
+  accounts,
+  accountTypes,
+  categories,
+  currencies,
+  transactions,
+} from './schema';
 import type { AccountGroup } from './schema/account-types';
 
 export const DEFAULT_CURRENCIES = [
@@ -58,7 +64,32 @@ export const ensureLookupData = async (): Promise<void> => {
   await ensureOtherCategory();
 };
 
+const LEGACY_OTHER_ID = 'system-other';
+
 const ensureOtherCategory = async (): Promise<void> => {
+  const legacy = await db
+    .select({ id: categories.id })
+    .from(categories)
+    .where(eq(categories.id, LEGACY_OTHER_ID))
+    .limit(1);
+
+  if (legacy.length > 0) {
+    const used = await db
+      .select({ id: transactions.id })
+      .from(transactions)
+      .where(eq(transactions.categoryId, LEGACY_OTHER_ID))
+      .limit(1);
+
+    if (used.length === 0) {
+      await db.delete(categories).where(eq(categories.id, LEGACY_OTHER_ID));
+    } else {
+      await db
+        .update(categories)
+        .set({ kind: 'expense' })
+        .where(eq(categories.id, LEGACY_OTHER_ID));
+    }
+  }
+
   for (const [kind, id] of Object.entries(OTHER_CATEGORY_IDS)) {
     const existing = await db
       .select({ id: categories.id })

@@ -3,6 +3,7 @@ import type { Category, CategoryKind } from '@/lib/db';
 export interface CategoryRow {
   category: Category;
   depth: number;
+  parentName: string | null;
 }
 
 export interface CategorySection {
@@ -41,7 +42,7 @@ export const toCategorySections = (
     return (childrenByParent.get(parent.id) ?? [])
       .sort(bySortOrder)
       .flatMap((child) => [
-        { category: child, depth },
+        { category: child, depth, parentName: parent.name },
         ...descendants(child, depth + 1),
       ]);
   };
