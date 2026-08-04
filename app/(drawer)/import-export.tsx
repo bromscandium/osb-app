@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { CustomConfirm } from '@/components/customs/CustomConfirm';
+import { CustomGuard } from '@/features/security/CustomGuard';
 import { CustomLoader } from '@/components/customs/CustomLoader';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { useToast } from '@/components/customs/CustomToast';
@@ -18,7 +18,6 @@ import {
   restoreBackup,
 } from '@/features/data/restore';
 import { getLockSettings } from '@/features/security/lock';
-import { SecretPrompt } from '@/features/security/SecretPrompt';
 import { usePreferencesStore } from '@/store/preferences';
 
 const ImportExportScreen = () => {
@@ -26,6 +25,7 @@ const ImportExportScreen = () => {
   const setBaseCurrency = usePreferencesStore((state) => state.setBaseCurrency);
   const [busy, setBusy] = useState(false);
   const [erasing, setErasing] = useState(false);
+  const [restoring, setRestoring] = useState(false);
   const [locked, setLocked] = useState(false);
 
   useEffect(() => {
@@ -34,8 +34,20 @@ const ImportExportScreen = () => {
     );
   }, []);
 
-  const erase = () => {
-    eraseEverything();
+  const restore = () =>
+    run('restore', async () => {
+      setRestoring(false);
+
+      const picked = await pickDatabase();
+      if (!picked) return null;
+
+      await restoreBackup(picked);
+
+      return reloadAfterRestore() ? null : t('data.restoreRestart');
+    });
+
+  const erase = async () => {
+    await eraseEverything();
     setErasing(false);
 
     if (!reloadAfterRestore()) toast(t('data.erased'), 'success');
@@ -69,28 +81,26 @@ const ImportExportScreen = () => {
       className={LAYOUT.screen}
       title={t('settings.importExport')}
     >
-      {locked ? (
-        <SecretPrompt
-          visible={erasing}
-          title={t('data.eraseConfirm')}
-          hint={t('data.eraseConfirmHint')}
-          confirmLabel={t('data.erase')}
-          destructive
-          onCancel={() => setErasing(false)}
-          onConfirm={erase}
-        />
-      ) : (
-        <CustomConfirm
-          visible={erasing}
-          title={t('data.eraseConfirm')}
-          hint={t('data.eraseConfirmHint')}
-          confirmLabel={t('data.erase')}
-          cancelLabel={t('common.cancel')}
-          destructive
-          onCancel={() => setErasing(false)}
-          onConfirm={erase}
-        />
-      )}
+      <CustomGuard
+        visible={erasing}
+        locked={locked}
+        destructive
+        title={t('data.eraseConfirm')}
+        hint={t('data.eraseConfirmHint')}
+        confirmLabel={t('data.erase')}
+        onCancel={() => setErasing(false)}
+        onConfirm={erase}
+      />
+
+      <CustomGuard
+        visible={restoring}
+        locked={locked}
+        title={t('data.restoreConfirm')}
+        hint={t('data.restoreConfirmHint')}
+        confirmLabel={t('data.restore')}
+        onCancel={() => setRestoring(false)}
+        onConfirm={restore}
+      />
 
       <View className="gap-4">
         <CustomSection
@@ -133,16 +143,7 @@ const ImportExportScreen = () => {
             variant="outline"
             disabled={busy}
             label={t('data.restore')}
-            onPress={() =>
-              void run('restore', async () => {
-                const picked = await pickDatabase();
-                console.log('[data] picked', picked?.uri);
-                if (!picked) return null;
-
-                await restoreBackup(picked);
-                return reloadAfterRestore() ? null : t('data.restoreRestart');
-              })
-            }
+            onPress={() => setRestoring(true)}
           />
         </CustomSection>
 

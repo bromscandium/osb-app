@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { NotImplementedBanner } from '@/components/states/NotImplementedBanner';
 import { SecretPrompt } from '@/features/security/SecretPrompt';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
@@ -108,11 +109,8 @@ const SecurityScreen = () => {
           />
         </CustomSection>
 
-        <CustomSection
-          title={t('security.backupEncryption')}
-          hint={t('security.backupEncryptionHint')}
-        >
-          <></>
+        <CustomSection title={t('security.backupEncryption')}>
+          <NotImplementedBanner hint={t('security.backupEncryptionHint')} />
         </CustomSection>
       </View>
     </DrawerScreen>

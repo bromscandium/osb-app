@@ -346,7 +346,7 @@
     "useBiometricsHint": "Unlock with your fingerprint instead of typing the PIN.",
     "biometricsNotEnrolled": "No fingerprint is enrolled on this device.",
     "backupEncryption": "Backup encryption",
-    "backupEncryptionHint": "Backups can be encrypted with a passphrase. A backup file leaves the app sandbox, so encrypting it is the only thing that protects it once it reaches cloud storage.",
+    "backupEncryptionHint": "Exports and backups are written unencrypted. Passphrase protection is not built yet — treat an .osb file as the whole ledger in plain sight.",
     "setUpTitle": "Set up app lock",
     "method": "Method",
     "methods": {
@@ -380,7 +380,8 @@
     "unlockReason": "Unlock OSB",
     "removeTitle": "Remove the lock",
     "removeHint": "Enter your PIN or password. Biometrics are not accepted here.",
-    "remove": "Remove"
+    "remove": "Remove",
+    "lockedOut": "Too many attempts. Try again in {{seconds}}s."
   },
   "settings": {
     "title": "Settings",
@@ -450,7 +451,9 @@
     "erase": "Erase all data",
     "eraseConfirm": "Erase everything?",
     "eraseConfirmHint": "This cannot be undone.",
-    "erased": "Everything was erased."
+    "erased": "Everything was erased.",
+    "restoreConfirm": "Replace everything with this backup?",
+    "restoreConfirmHint": "The data on this device is discarded. This cannot be undone."
   },
   "calendar": {
     "title": "Calendar",

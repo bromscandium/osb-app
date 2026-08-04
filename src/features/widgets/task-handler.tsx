@@ -7,6 +7,8 @@ import { accountBalance } from '@/features/accounts/balance';
 import { accountListQuery } from '@/features/accounts/queries';
 import { transactionListQuery } from '@/features/transactions/queries';
 import { DEFAULT_BASE_CURRENCY, formatMoney, microsFromRaw } from '@/lib/money';
+import { getLockSettings } from '@/features/security/lock';
+import { LockedWidget } from './LockedWidget';
 import { SummaryWidget } from './SummaryWidget';
 import { buildSnapshot } from './snapshot';
 
@@ -21,6 +23,16 @@ const PALETTE: {
 };
 
 export const widgetTaskHandler = async (props: WidgetTaskHandlerProps) => {
+  const lock = await getLockSettings();
+
+  if (lock.lockEnabled && lock.hasSecret) {
+    props.renderWidget(
+      <LockedWidget label="OSB" hint="Locked" colors={PALETTE} />,
+    );
+
+    return;
+  }
+
   const accounts = await accountListQuery;
   const rows = await transactionListQuery;
 

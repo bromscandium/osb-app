@@ -1,8 +1,9 @@
-import { File } from 'expo-file-system';
-import type { Directory } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 import { DevSettings } from 'react-native';
 
+import { writeMetalsKey } from '@/features/rates/metals';
+import { clearAttempts, clearSecret } from '@/features/security/lock';
 import { DATABASE_NAME, sqlite } from '@/lib/db/client';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 
@@ -104,12 +105,32 @@ export const reloadAfterRestore = (): boolean => {
   return true;
 };
 
-export const eraseEverything = (): void => {
+/**
+ * Removes every copy, not only the live one. An export in the cache, a staged
+ * restore left behind by a failure, or the secret in the keystore all outlive
+ * a database file, and a user who was told their data is gone would be wrong.
+ */
+export const eraseEverything = async (): Promise<void> => {
   const directory = sqliteDirectory();
 
   sqlite.closeSync();
 
-  for (const file of databaseFiles(directory, DATABASE_NAME)) {
-    if (file.exists) file.delete();
+  for (const name of [DATABASE_NAME, STAGED, PREVIOUS]) {
+    for (const file of databaseFiles(directory, name)) {
+      if (file.exists) file.delete();
+    }
   }
+
+  const cache = new Directory(Paths.cache);
+  if (cache.exists) {
+    for (const entry of cache.list()) {
+      if (entry instanceof File && entry.name.startsWith('osb-')) {
+        entry.delete();
+      }
+    }
+  }
+
+  await clearSecret();
+  await clearAttempts();
+  await writeMetalsKey('');
 };

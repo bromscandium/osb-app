@@ -16,9 +16,11 @@ import { LAYOUT } from '@/lib/spacing';
 import {
   authenticate,
   getLockSettings,
+  readAttempts,
   verifySecret,
   type LockSettings,
 } from './lock';
+import { remainingLockout } from './policy';
 
 interface Props {
   children: React.ReactNode;
@@ -33,6 +35,7 @@ export const LockGate = ({ children }: Props) => {
   const [locked, setLocked] = useState(true);
   const [secret, setSecret] = useState('');
   const [error, setError] = useState(false);
+  const [wait, setWait] = useState(0);
 
   const backgroundedAt = useRef<number | null>(null);
   const [reveal] = useState(() => new Animated.Value(0));
@@ -78,14 +81,34 @@ export const LockGate = ({ children }: Props) => {
   }, [settings?.lockEnabled, settings?.hasSecret]);
 
   const unlock = async () => {
+    const attempts = await readAttempts();
+    const waitMs = remainingLockout(
+      attempts.failures,
+      attempts.lastFailureAt,
+      Date.now(),
+    );
+
+    if (waitMs > 0) {
+      setWait(Math.ceil(waitMs / 1000));
+      return;
+    }
+
     if (await verifySecret(secret)) {
       setSecret('');
       setError(false);
+      setWait(0);
       setLocked(false);
       return;
     }
 
+    const next = await readAttempts();
+
     setError(true);
+    setWait(
+      Math.ceil(
+        remainingLockout(next.failures, next.lastFailureAt, Date.now()) / 1000,
+      ),
+    );
   };
 
   if (settings === null) return null;
@@ -135,13 +158,21 @@ export const LockGate = ({ children }: Props) => {
             autoFocus
           />
 
-          {error ? (
+          {wait > 0 ? (
+            <Text variant="caption" tone="destructive">
+              {t('security.lockedOut', { seconds: wait })}
+            </Text>
+          ) : error ? (
             <Text variant="caption" tone="destructive">
               {t('security.wrongSecret')}
             </Text>
           ) : null}
 
-          <Button label={t('security.unlock')} onPress={() => void unlock()} />
+          <Button
+            label={t('security.unlock')}
+            disabled={wait > 0}
+            onPress={() => void unlock()}
+          />
 
           {settings.biometricsEnabled ? (
             <Button

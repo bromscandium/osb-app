@@ -2,7 +2,7 @@ import * as Crypto from 'expo-crypto';
 import * as LocalAuthentication from 'expo-local-authentication';
 import * as SecureStore from 'expo-secure-store';
 
-import type { SecretKind } from './policy';
+import { remainingLockout, type SecretKind } from './policy';
 
 export * from './policy';
 
@@ -12,6 +12,8 @@ const KEYS = {
   kind: 'security.secretKind',
   lockEnabled: 'security.lockEnabled',
   biometrics: 'security.biometricsEnabled',
+  failures: 'security.failedAttempts',
+  lastFailureAt: 'security.lastFailureAt',
 } as const;
 
 export interface LockSettings {
@@ -83,6 +85,43 @@ export const setSecret = async (
   await writeFlag(KEYS.lockEnabled, true);
 };
 
+export interface AttemptState {
+  failures: number;
+  lastFailureAt: number | null;
+}
+
+export const readAttempts = async (): Promise<AttemptState> => {
+  const [failures, lastFailureAt] = await Promise.all([
+    SecureStore.getItemAsync(KEYS.failures),
+    SecureStore.getItemAsync(KEYS.lastFailureAt),
+  ]);
+
+  return {
+    failures: Number(failures ?? 0),
+    lastFailureAt: lastFailureAt === null ? null : Number(lastFailureAt),
+  };
+};
+
+const writeAttempts = async (state: AttemptState): Promise<void> => {
+  await SecureStore.setItemAsync(
+    KEYS.failures,
+    String(state.failures),
+    STORE_OPTIONS,
+  );
+  await SecureStore.setItemAsync(
+    KEYS.lastFailureAt,
+    String(state.lastFailureAt ?? 0),
+    STORE_OPTIONS,
+  );
+};
+
+export const clearAttempts = async (): Promise<void> => {
+  await Promise.all([
+    SecureStore.deleteItemAsync(KEYS.failures),
+    SecureStore.deleteItemAsync(KEYS.lastFailureAt),
+  ]);
+};
+
 export const verifySecret = async (candidate: string): Promise<boolean> => {
   const [stored, salt] = await Promise.all([
     SecureStore.getItemAsync(KEYS.secret),
@@ -90,7 +129,23 @@ export const verifySecret = async (candidate: string): Promise<boolean> => {
   ]);
 
   if (stored === null || salt === null) return false;
-  return (await hash(candidate, salt)) === stored;
+
+  const attempts = await readAttempts();
+  if (remainingLockout(attempts.failures, attempts.lastFailureAt, Date.now())) {
+    return false;
+  }
+
+  const matches = (await hash(candidate, salt)) === stored;
+
+  if (matches) await clearAttempts();
+  else {
+    await writeAttempts({
+      failures: attempts.failures + 1,
+      lastFailureAt: Date.now(),
+    });
+  }
+
+  return matches;
 };
 
 export const clearSecret = async (): Promise<void> => {
@@ -112,7 +167,9 @@ export const authenticate = async (reason: string): Promise<boolean> => {
 
   const result = await LocalAuthentication.authenticateAsync({
     promptMessage: reason,
-    disableDeviceFallback: false,
+    // The device passcode is not the app's secret. Allowing it as a fallback
+    // hands the ledger to anyone who watched the phone being unlocked.
+    disableDeviceFallback: true,
   });
 
   return result.success;
