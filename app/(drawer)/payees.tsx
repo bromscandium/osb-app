@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
@@ -12,6 +11,7 @@ import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { categoryListQuery } from '@/features/categories/queries';
 import { categoryLabel } from '@/features/categories/system';
@@ -25,6 +25,7 @@ import {
   updatePayee,
 } from '@/features/payees/queries';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
+import { useLiveData } from '@/lib/db/live';
 import { LAYOUT } from '@/lib/spacing';
 
 const NO_CATEGORY = '__none__';
@@ -40,10 +41,28 @@ interface Draft {
 const PayeesScreen = () => {
   const { t } = useTranslation();
 
-  const { data } = useLiveQuery(payeeListQuery);
-  const { data: categoryRows } = useLiveQuery(categoryListQuery);
+  const { data } = useLiveData(
+    () => payeeListQuery,
+    ['payees', 'transactions', 'categories'],
+  );
+  const { data: categoryRows } = useLiveData(
+    () => categoryListQuery,
+    ['categories'],
+  );
 
-  const rows = data ?? [];
+  const [query, setQuery] = useState('');
+
+  const rows = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+
+    return (data ?? []).filter((row) =>
+      needle
+        ? `${row.name} ${row.defaultCategoryName ?? ''}`
+            .toLowerCase()
+            .includes(needle)
+        : true,
+    );
+  }, [data, query]);
 
   const [draft, setDraft] = useState<Draft | null>(null);
   const [error, setError] = useState('');
@@ -81,7 +100,17 @@ const PayeesScreen = () => {
   };
 
   return (
-    <DrawerScreen title={t('settings.payees')}>
+    <DrawerScreen
+      title={t('settings.payees')}
+      headerBelow={
+        <Input
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t('common.search')}
+          autoCorrect={false}
+        />
+      }
+    >
       {rows.length === 0 ? (
         <EmptyState
           icon="Users"

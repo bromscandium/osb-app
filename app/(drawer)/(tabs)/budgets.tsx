@@ -25,7 +25,7 @@ import {
 } from '@/features/budgets/queries';
 import { categoryLabel } from '@/features/categories/system';
 import { tabTitleKey } from '@/features/navigation/tab-config';
-import { transactionListQuery } from '@/features/transactions/queries';
+import { transactionSummaryQuery } from '@/features/transactions/queries';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { usePreferencesStore } from '@/store/preferences';
 
@@ -45,7 +45,7 @@ const BudgetsScreen = () => {
   const [draft, setDraft] = useState<BudgetDraft | null>(null);
 
   const { data: budgets } = useLiveQuery(budgetListQuery);
-  const { data: transactions } = useLiveQuery(transactionListQuery);
+  const { data: transactions } = useLiveQuery(transactionSummaryQuery);
 
   const rows = useMemo(() => {
     const today = new Date();

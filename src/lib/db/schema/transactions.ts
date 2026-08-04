@@ -88,6 +88,8 @@ export const transactions = sqliteTable(
     index('transactions_occurred_idx').on(table.occurredAt),
     index('transactions_account_idx').on(table.accountId),
     index('transactions_category_idx').on(table.categoryId),
+    index('transactions_payee_idx').on(table.payeeId),
+    index('transactions_counter_account_idx').on(table.counterAccountId),
     index('transactions_transfer_group_idx').on(table.transferGroupId),
     index('transactions_split_group_idx').on(table.splitGroupId),
     uniqueIndex('transactions_external_unique').on(
@@ -109,6 +111,7 @@ export const transactionTags = sqliteTable(
   },
   (table) => [
     uniqueIndex('transaction_tags_unique').on(table.transactionId, table.tagId),
+    index('transaction_tags_tag_idx').on(table.tagId),
   ],
 );
 

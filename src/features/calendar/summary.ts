@@ -5,6 +5,7 @@ import { isoDay } from './month';
 export interface DaySummary {
   total: Micros;
   count: number;
+  kinds: Set<string>;
 }
 
 export const summariseByDay = (
@@ -16,11 +17,18 @@ export const summariseByDay = (
     if (row.type === 'opening') continue;
 
     const key = row.occurredAt.slice(0, 10);
-    const current = byDay.get(key) ?? { total: microsFromRaw(0), count: 0 };
+    const current = byDay.get(key) ?? {
+      total: microsFromRaw(0),
+      count: 0,
+      kinds: new Set<string>(),
+    };
+
+    current.kinds.add(row.type);
 
     byDay.set(key, {
       total: microsFromRaw(current.total + row.amount),
       count: current.count + 1,
+      kinds: current.kinds,
     });
   }
 

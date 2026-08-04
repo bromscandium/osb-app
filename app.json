@@ -6,17 +6,7 @@
     "orientation": "portrait",
     "scheme": "osb",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0A0A0A",
-      "dark": {
-        "image": "./assets/splash-icon.png",
-        "backgroundColor": "#0A0A0A"
-      }
-    },
     "android": {
       "package": "com.bromscandium.osbapp",
       "adaptiveIcon": {
@@ -25,7 +15,6 @@
         "monochromeImage": "./assets/android-icon-monochrome.png",
         "backgroundColor": "#0A0A0A"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "versionCode": 1,
       "permissions": [
@@ -36,13 +25,14 @@
         "android.permission.READ_SMS",
         "android.permission.RECEIVE_SMS",
         "android.permission.READ_CONTACTS"
-      ]
+      ],
+      "allowBackup": false
     },
     "ios": {
       "bundleIdentifier": "com.bromscandium.osbapp",
       "supportsTablet": true,
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "OSB uses the microphone to let you add transactions by voice. Audio is transcribed on device and never uploaded.",
+        "NSMicrophoneUsageDescription": "OSB uses the microphone to let you add transactions by voice.",
         "NSSpeechRecognitionUsageDescription": "OSB transcribes your speech on device so you can add transactions without typing."
       },
       "buildNumber": "1"
@@ -64,25 +54,78 @@
         }
       ],
       "expo-sharing",
-      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#0A0A0A",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#0A0A0A"
+          }
+        }
+      ],
       [
         "expo-alternate-app-icons",
-        {
-          "icon-inverted": {
-            "image": "./assets/icons/icon-inverted.png"
+        [
+          {
+            "name": "IconInverted",
+            "ios": "./assets/icons/foreground-inverted.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-inverted.png",
+              "backgroundColor": "#FFFFFF"
+            }
           },
-          "icon-accent-on-dark": {
-            "image": "./assets/icons/icon-accent-on-dark.png"
+          {
+            "name": "IconTeal",
+            "ios": "./assets/icons/foreground-teal.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-teal.png",
+              "backgroundColor": "#0A0A0A"
+            }
           },
-          "icon-accent-on-light": {
-            "image": "./assets/icons/icon-accent-on-light.png"
+          {
+            "name": "IconAmber",
+            "ios": "./assets/icons/foreground-amber.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-amber.png",
+              "backgroundColor": "#0A0A0A"
+            }
           },
-          "icon-accent-fill-dark": {
-            "image": "./assets/icons/icon-accent-fill-dark.png"
+          {
+            "name": "IconIndigo",
+            "ios": "./assets/icons/foreground-indigo.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-indigo.png",
+              "backgroundColor": "#0A0A0A"
+            }
           },
-          "icon-accent-fill-light": {
-            "image": "./assets/icons/icon-accent-fill-light.png"
+          {
+            "name": "IconRose",
+            "ios": "./assets/icons/foreground-rose.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-rose.png",
+              "backgroundColor": "#0A0A0A"
+            }
           }
+        ]
+      ],
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "Summary",
+              "label": "OSB balance",
+              "minWidth": "180dp",
+              "minHeight": "110dp",
+              "description": "Balance and what you have spent",
+              "previewImage": "./assets/icon.png",
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 1800000
+            }
+          ]
         }
       ]
     ],
@@ -92,12 +135,15 @@
     "description": "Open source personal finance tracker. Local-first SQLite, real bank APIs instead of notification parsing, voice entry and bring-your-own-key AI.",
     "primaryColor": "#0A0A0A",
     "githubUrl": "https://github.com/bromscandium/osb-app",
-    "privacy": "public",
     "platforms": ["android", "ios"],
     "extra": {
       "author": "bromscandium",
       "license": "MIT",
-      "repository": "https://github.com/bromscandium/osb-app"
+      "repository": "https://github.com/bromscandium/osb-app",
+      "router": {},
+      "eas": {
+        "projectId": "05962034-c6e6-4376-928a-7dc8afc9829c"
+      }
     }
   }
 }

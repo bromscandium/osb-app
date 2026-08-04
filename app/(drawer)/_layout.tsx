@@ -1,4 +1,5 @@
 import Drawer from 'expo-router/drawer';
+import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useDailyRates } from '@/features/rates/useDailyRates';
@@ -14,19 +15,28 @@ const DrawerLayout = () => {
   useDailyRates(true);
   useDueRecurrences();
 
+  const renderContent = useCallback(
+    (props: React.ComponentProps<typeof DrawerContent>) => (
+      <DrawerContent {...props} />
+    ),
+    [],
+  );
+
+  const screenOptions = useMemo(
+    () => ({
+      headerShown: false,
+      sceneStyle: { backgroundColor: theme.background },
+      drawerStyle: { backgroundColor: theme.card },
+      drawerType: 'slide' as const,
+      swipeEdgeWidth: 80,
+      swipeMinDistance: 20,
+      drawerStatusBarAnimation: 'fade' as const,
+    }),
+    [theme.background, theme.card],
+  );
+
   return (
-    <Drawer
-      drawerContent={(props) => <DrawerContent {...props} />}
-      screenOptions={{
-        headerShown: false,
-        sceneStyle: { backgroundColor: theme.background },
-        drawerStyle: { backgroundColor: theme.card },
-        drawerType: 'slide',
-        swipeEdgeWidth: 80,
-        swipeMinDistance: 20,
-        drawerStatusBarAnimation: 'fade',
-      }}
-    >
+    <Drawer drawerContent={renderContent} screenOptions={screenOptions}>
       <Drawer.Screen name="(tabs)" options={{ headerShown: false }} />
       {DRAWER_GROUPS.flatMap((group) => group.entries)
         .filter((entry) => entry.name !== '(tabs)' && !entry.href)

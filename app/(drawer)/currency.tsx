@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
+import { Input } from '@/components/ui/input';
 import { CustomSecretField } from '@/components/customs/CustomSecretField';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomSegmented } from '@/components/customs/CustomSegmented';
@@ -46,6 +47,7 @@ const CurrencyScreen = () => {
 
   const [kind, setKind] = useState<AssetKind>('fiat');
   const [metalsKey, setMetalsKey] = useState('');
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     void readMetalsKey().then((stored) => setMetalsKey(stored ?? ''));
@@ -68,10 +70,19 @@ const CurrencyScreen = () => {
   const listed = useMemo(() => {
     if (!table) return [];
 
+    const needle = query.trim().toLowerCase();
+
     return Object.entries(table.rates)
       .filter(([code]) => code !== table.base && kindOf(code) === kind)
+      .filter(([code]) =>
+        needle
+          ? `${code} ${currencyName(code, i18n.language) ?? ''}`
+              .toLowerCase()
+              .includes(needle)
+          : true,
+      )
       .sort(([a], [b]) => a.localeCompare(b));
-  }, [table, kind]);
+  }, [table, kind, query, i18n.language]);
 
   return (
     <DrawerScreen scroll className={LAYOUT.screen} title={t('currency.title')}>
@@ -143,6 +154,13 @@ const CurrencyScreen = () => {
               />
             </View>
           ) : null}
+
+          <Input
+            value={query}
+            onChangeText={setQuery}
+            placeholder={t('common.search')}
+            autoCorrect={false}
+          />
 
           {listed.length === 0 ? (
             <Text variant="caption">

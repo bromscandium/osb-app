@@ -91,7 +91,7 @@ schema library covers both boundaries.
 
 ### lucide-react-native `1.28.0`
 
-Icon set. Requires `react-native-svg` as a peer — icons *are* SVG.
+Icon set. Requires `react-native-svg` as a peer — icons _are_ SVG.
 
 ### react-native-svg `15.15.4`
 

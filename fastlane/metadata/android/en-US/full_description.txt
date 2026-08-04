@@ -1,0 +1,44 @@
+OSB is a personal finance tracker that keeps your money data on your phone.
+
+It is fully open source. You can read every line of it, build it yourself, and
+verify exactly what it does with your data — which, by default, is nothing but
+store it locally.
+
+WHAT IT DOES
+
+• Accounts, categories, budgets and reports
+• Full multi-currency support, with per-transaction exchange rates
+• Amounts stored as exact integers, so totals never drift
+• Transfers between your own accounts
+• Recurring transactions and reminders
+• Tags and payees
+• Light and dark themes that follow your system, or don't
+
+BUILT FOR PRIVACY
+
+• Your financial data lives in a local database inside the app sandbox
+• With no keys configured, the app makes no network requests with your data
+• No advertising, no analytics, no tracking, no account required
+• Voice input is transcribed by your device — audio is never uploaded
+
+BANK CONNECTIONS, DONE PROPERLY
+
+Most budget apps read your bank's push notifications and guess at the numbers.
+Where a bank publishes a real API, OSB uses it and gets exact data instead.
+
+OPTIONAL AI, YOUR KEY
+
+Natural-language questions about your spending are optional and off by default.
+If you want them, you add your own API key, stored in the Android keystore. No
+key ships inside the app, and nobody else spends your quota.
+
+YOUR DATA IS YOURS
+
+• Backups are ordinary SQLite files — documented, not a locked-in format
+• Export to JSON for a lossless move, or CSV for a spreadsheet
+• Import an existing Bluecoins backup so switching costs nothing
+
+OSB is inspired by Bluecoins but is an independent implementation. No code was
+copied, and this project is not affiliated with its developers.
+
+Source code: https://github.com/bromscandium/osb-app

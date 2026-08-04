@@ -5,6 +5,8 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
 import { Screen } from '@/components/layout/screen';
+import { Button } from '@/components/ui/button';
+import { useFilterStore } from '@/store/filters';
 import { EmptyState } from '@/components/states/empty-state';
 import { CategoryForm } from '@/features/categories/CategoryForm';
 import {
@@ -18,6 +20,7 @@ import { useTheme } from '@/lib/theme';
 const CategoryDetailScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const patchFilter = useFilterStore((state) => state.patch);
   const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
 
@@ -46,6 +49,15 @@ const CategoryDetailScreen = () => {
 
   return (
     <Screen scroll back title={t('categories.edit')} className="px-4">
+      <Button
+        variant="outline"
+        label={t('common.viewTransactions')}
+        onPress={() => {
+          patchFilter({ categoryIds: [data.id] });
+          router.push('/');
+        }}
+      />
+
       <CategoryForm
         submitLabel={t('common.save')}
         excludeId={data.id}

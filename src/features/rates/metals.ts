@@ -27,6 +27,12 @@ interface Payload {
   rates?: Record<string, number>;
 }
 
+/**
+ * metals-api authenticates by query parameter only — its documentation offers
+ * no header form — so the key reaches their access logs by design. Nothing
+ * here logs the URL, and the error is deliberately generic so the key cannot
+ * leak through a message.
+ */
 export const fetchMetalRates = async (
   base: string,
 ): Promise<Record<string, number>> => {

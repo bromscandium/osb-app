@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +19,8 @@ import {
   applyFilter,
   type SearchableRow,
 } from '@/features/transactions/filter';
-import { transactionListQuery } from '@/features/transactions/queries';
+import { transactionSummaryQuery } from '@/features/transactions/queries';
+import { useLiveData } from '@/lib/db/live';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';
@@ -33,7 +33,10 @@ const CalendarScreen = () => {
   const locale = i18n.language;
 
   const filter = useFilterStore((state) => state.filter);
-  const { data } = useLiveQuery(transactionListQuery);
+  const { data } = useLiveData(
+    () => transactionSummaryQuery,
+    ['transactions', 'accounts', 'categories', 'payees'],
+  );
 
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   const [selected, setSelected] = useState(() => isoDay(new Date()));
@@ -53,10 +56,7 @@ const CalendarScreen = () => {
   const rows = useMemo<SearchableRow[]>(
     () =>
       applyFilter(
-        (data ?? []).map((row) => ({
-          ...row,
-          tagNames: row.tagNames ? row.tagNames.split(',') : [],
-        })),
+        (data ?? []).map((row) => ({ ...row, tagNames: [] })),
         filter,
       ),
     [data, filter],
@@ -89,8 +89,17 @@ const CalendarScreen = () => {
           )}`}
           markFor={(key) => {
             const summary = summaries.get(key);
-            if (!summary) return null;
-            return summary.total < 0 ? theme.expense : theme.income;
+            if (!summary) return [];
+
+            const colours: Record<string, string> = {
+              expense: theme.expense,
+              income: theme.income,
+              transfer: theme.transfer,
+            };
+
+            return [...summary.kinds]
+              .map((kind) => colours[kind])
+              .filter((colour): colour is string => Boolean(colour));
           }}
         />
       </View>

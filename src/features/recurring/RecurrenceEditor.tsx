@@ -1,9 +1,10 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
 import { CustomField } from '@/components/customs/CustomField';
+import { CustomOverlayBody } from '@/components/customs/CustomOverlayBody';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSegmented } from '@/components/customs/CustomSegmented';
@@ -134,7 +135,7 @@ export const RecurrenceEditor = ({
         {form.id ? t('recurring.edit') : t('recurring.new')}
       </Text>
 
-      <ScrollView className="max-h-96">
+      <CustomOverlayBody>
         <View className={LAYOUT.fieldGap}>
           <CustomSegmented
             value={form.type}
@@ -231,7 +232,7 @@ export const RecurrenceEditor = ({
             />
           ) : null}
         </View>
-      </ScrollView>
+      </CustomOverlayBody>
     </CustomOverlay>
   );
 };

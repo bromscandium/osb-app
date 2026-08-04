@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-
+import { CustomGuard } from '@/features/security/CustomGuard';
+import { CustomLoader } from '@/components/customs/CustomLoader';
 import { CustomSection } from '@/components/customs/CustomSection';
+import { useToast } from '@/components/customs/CustomToast';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
@@ -10,31 +12,63 @@ import { Text } from '@/components/ui/text';
 import { exportBackup, exportCsv, exportJson } from '@/features/data/exporter';
 import { importBluecoins } from '@/features/data/importer';
 import { pickDatabase } from '@/features/data/staging';
-import { reloadAfterRestore, restoreBackup } from '@/features/data/restore';
+import {
+  eraseEverything,
+  reloadAfterRestore,
+  restoreBackup,
+} from '@/features/data/restore';
+import { getLockSettings } from '@/features/security/lock';
+import { usePreferencesStore } from '@/store/preferences';
 
 const ImportExportScreen = () => {
   const { t } = useTranslation();
+  const setBaseCurrency = usePreferencesStore((state) => state.setBaseCurrency);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [erasing, setErasing] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  const [locked, setLocked] = useState(false);
+
+  useEffect(() => {
+    void getLockSettings().then((value) =>
+      setLocked(value.lockEnabled && value.hasSecret),
+    );
+  }, []);
+
+  const restore = () =>
+    run('restore', async () => {
+      setRestoring(false);
+
+      const picked = await pickDatabase();
+      if (!picked) return null;
+
+      await restoreBackup(picked);
+
+      return reloadAfterRestore() ? null : t('data.restoreRestart');
+    });
+
+  const erase = async () => {
+    await eraseEverything();
+    setErasing(false);
+
+    if (!reloadAfterRestore()) toast(t('data.erased'), 'success');
+  };
+  const toast = useToast();
 
   const run = async (name: string, task: () => Promise<string | null>) => {
     console.log('[data] start', name);
     setBusy(true);
-    setFailed(false);
-    setMessage(null);
 
     try {
       const result = await task();
       console.log('[data] done', name, result);
-      setMessage(result);
+      if (result) toast(result, 'success');
     } catch (error) {
       console.error('[data] failed', name, error);
-      setFailed(true);
-      setMessage(
+      toast(
         error instanceof Error
           ? `${t('data.importFailed')} ${error.message}`
           : t('data.importFailed'),
+        'error',
       );
     } finally {
       setBusy(false);
@@ -47,6 +81,27 @@ const ImportExportScreen = () => {
       className={LAYOUT.screen}
       title={t('settings.importExport')}
     >
+      <CustomGuard
+        visible={erasing}
+        locked={locked}
+        destructive
+        title={t('data.eraseConfirm')}
+        hint={t('data.eraseConfirmHint')}
+        confirmLabel={t('data.erase')}
+        onCancel={() => setErasing(false)}
+        onConfirm={erase}
+      />
+
+      <CustomGuard
+        visible={restoring}
+        locked={locked}
+        title={t('data.restoreConfirm')}
+        hint={t('data.restoreConfirmHint')}
+        confirmLabel={t('data.restore')}
+        onCancel={() => setRestoring(false)}
+        onConfirm={restore}
+      />
+
       <View className="gap-4">
         <CustomSection
           title={t('data.importTitle')}
@@ -63,6 +118,9 @@ const ImportExportScreen = () => {
                 if (!picked) return null;
 
                 const summary = await importBluecoins(picked);
+                if (summary.baseCurrency) {
+                  await setBaseCurrency(summary.baseCurrency);
+                }
                 const base = t('data.imported', {
                   transactions: summary.transactions,
                   accounts: summary.accounts,
@@ -85,16 +143,7 @@ const ImportExportScreen = () => {
             variant="outline"
             disabled={busy}
             label={t('data.restore')}
-            onPress={() =>
-              void run('restore', async () => {
-                const picked = await pickDatabase();
-                console.log('[data] picked', picked?.uri);
-                if (!picked) return null;
-
-                await restoreBackup(picked);
-                return reloadAfterRestore() ? null : t('data.restoreRestart');
-              })
-            }
+            onPress={() => setRestoring(true)}
           />
         </CustomSection>
 
@@ -124,12 +173,16 @@ const ImportExportScreen = () => {
           </View>
         </CustomSection>
 
-        {busy ? <Text variant="caption">{t('data.working')}</Text> : null}
-        {message ? (
-          <Text variant="caption" tone={failed ? 'destructive' : 'default'}>
-            {message}
-          </Text>
-        ) : null}
+        <CustomSection title={t('data.eraseTitle')} hint={t('data.eraseHint')}>
+          <Button
+            variant="destructive"
+            disabled={busy}
+            label={t('data.erase')}
+            onPress={() => setErasing(true)}
+          />
+        </CustomSection>
+
+        {busy ? <CustomLoader size={32} /> : null}
       </View>
     </DrawerScreen>
   );

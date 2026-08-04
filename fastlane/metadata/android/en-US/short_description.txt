@@ -1,0 +1,1 @@
+Private, offline budget tracker. Your data stays on your device.

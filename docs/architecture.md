@@ -18,15 +18,15 @@ below:
 
 ## Stack
 
-| Concern | Choice | Rationale |
-|---|---|---|
-| Framework | React Native + Expo (SDK managed) | Native feel, one codebase, cloud APK builds without Android Studio |
-| Language | TypeScript, strict | |
-| Package manager | Bun | |
-| Navigation | expo-router | File-based routing, deep links for widgets and notifications |
-| Local database | SQLite via `expo-sqlite` | Same engine as the reference app, enables direct import |
-| Secrets | `expo-secure-store` | Android Keystore-backed |
-| Speech | `expo-speech-recognition` | New Architecture compatible; wraps the platform recognizer |
+| Concern         | Choice                            | Rationale                                                          |
+| --------------- | --------------------------------- | ------------------------------------------------------------------ |
+| Framework       | React Native + Expo (SDK managed) | Native feel, one codebase, cloud APK builds without Android Studio |
+| Language        | TypeScript, strict                |                                                                    |
+| Package manager | Bun                               |                                                                    |
+| Navigation      | expo-router                       | File-based routing, deep links for widgets and notifications       |
+| Local database  | SQLite via `expo-sqlite`          | Same engine as the reference app, enables direct import            |
+| Secrets         | `expo-secure-store`               | Android Keystore-backed                                            |
+| Speech          | `expo-speech-recognition`         | New Architecture compatible; wraps the platform recognizer         |
 
 iOS compatibility is written for but **not claimed**: the code avoids
 Android-only APIs and uses `Platform.select` where behaviour diverges, but no
@@ -111,13 +111,13 @@ of them through one interface and lets capabilities vary.
 
 ```ts
 type Capability =
-  | 'balances'        // can read current balances
-  | 'transactions'    // can read a statement for a date range
-  | 'webhook'         // can push updates to us
-  | 'notifications';  // we derive data by parsing OS notifications
+  | 'balances' // can read current balances
+  | 'transactions' // can read a statement for a date range
+  | 'webhook' // can push updates to us
+  | 'notifications'; // we derive data by parsing OS notifications
 
 interface AccountProvider {
-  readonly id: string;              // 'monobank' | 'okx' | 'notification'
+  readonly id: string; // 'monobank' | 'okx' | 'notification'
   readonly displayName: string;
   readonly capabilities: readonly Capability[];
 
@@ -127,13 +127,13 @@ interface AccountProvider {
 }
 
 interface ExternalTx {
-  externalId: string;      // stable per provider; drives deduplication
+  externalId: string; // stable per provider; drives deduplication
   amount: Micros;
   currency: string;
-  occurredAt: string;      // ISO-8601 UTC
+  occurredAt: string; // ISO-8601 UTC
   description: string;
   merchant?: string;
-  raw: unknown;            // kept for debugging and reparsing
+  raw: unknown; // kept for debugging and reparsing
 }
 ```
 

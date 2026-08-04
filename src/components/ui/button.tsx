@@ -61,7 +61,12 @@ export const Button = ({
     {...props}
   >
     {label ? (
-      <Text variant="label" tone={LABEL_TONES[variant ?? 'primary']}>
+      <Text
+        variant="label"
+        numberOfLines={1}
+        className="text-center"
+        tone={LABEL_TONES[variant ?? 'primary']}
+      >
         {label}
       </Text>
     ) : (

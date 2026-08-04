@@ -25,7 +25,9 @@
     "archived": "Archived",
     "restore": "Restore",
     "now": "Now",
-    "archive": "Archive"
+    "archive": "Archive",
+    "notImplemented": "Not built yet",
+    "viewTransactions": "View its transactions"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -46,7 +48,7 @@
     "amount": "Amount",
     "account": "Account",
     "category": "Category",
-    "payee": "Payee",
+    "payee": "Item or payee",
     "date": "Date",
     "note": "Note",
     "type": {
@@ -299,14 +301,14 @@
     "keepDrawerOpen": "Keep the menu open",
     "keepDrawerOpenHint": "The page changes behind it instead of the menu closing.",
     "appIcon": "App icon",
-    "appIconHint": "Android only, and it may take a moment to change on the home screen.",
+    "appIconHint": "A launcher icon is fixed when the app is built, so it cannot follow the accent.",
     "icons": {
       "default": "Default",
       "inverted": "Inverted",
-      "accentOnDark": "Accent on dark",
-      "accentOnLight": "Accent on light",
-      "accentFillDark": "Filled, dark chart",
-      "accentFillLight": "Filled, light chart"
+      "teal": "Teal",
+      "amber": "Amber",
+      "indigo": "Indigo",
+      "rose": "Rose"
     },
     "clock": "Time",
     "clockHint": "How times are shown, and which zone they are shown in.",
@@ -316,7 +318,15 @@
       "h24": "24-hour"
     },
     "timeZone": "Time zone",
-    "systemTimeZone": "From the device"
+    "systemTimeZone": "From the device",
+    "dateFormat": "Date format",
+    "dateFormats": {
+      "system": "From the device",
+      "dmy": "Day first",
+      "mdy": "Month first",
+      "ymd": "Year first",
+      "long": "Written out"
+    }
   },
   "ai": {
     "empty": "AI features are off",
@@ -336,7 +346,7 @@
     "useBiometricsHint": "Unlock with your fingerprint instead of typing the PIN.",
     "biometricsNotEnrolled": "No fingerprint is enrolled on this device.",
     "backupEncryption": "Backup encryption",
-    "backupEncryptionHint": "Backups can be encrypted with a passphrase. A backup file leaves the app sandbox, so encrypting it is the only thing that protects it once it reaches cloud storage.",
+    "backupEncryptionHint": "Exports and backups are written unencrypted. Passphrase protection is not built yet — treat an .osb file as the whole ledger in plain sight.",
     "setUpTitle": "Set up app lock",
     "method": "Method",
     "methods": {
@@ -367,7 +377,11 @@
     "enterSecret": "PIN or password",
     "wrongSecret": "That is not right.",
     "unlock": "Unlock",
-    "unlockReason": "Unlock OSB"
+    "unlockReason": "Unlock OSB",
+    "removeTitle": "Remove the lock",
+    "removeHint": "Enter your PIN or password. Biometrics are not accepted here.",
+    "remove": "Remove",
+    "lockedOut": "Too many attempts. Try again in {{seconds}}s."
   },
   "settings": {
     "title": "Settings",
@@ -390,8 +404,9 @@
     "about": "About",
     "version": "Version",
     "faq": "FAQ",
-    "payees": "Payees",
-    "recurring": "Recurring"
+    "payees": "Items",
+    "recurring": "Recurring",
+    "cloud": "Cloud"
   },
   "about": {
     "author": "Author",
@@ -430,7 +445,15 @@
     "restoreHint": "Replaces everything currently in the app with the contents of an .osb backup. Nothing is merged.",
     "restoreRestart": "Restored. Close and reopen the app to see it.",
     "exportHint": "Take your data out in whichever shape you need.",
-    "exportWarning": "An export is a plain, unencrypted copy of everything. Keep it somewhere you trust."
+    "exportWarning": "An export is a plain, unencrypted copy of everything. Keep it somewhere you trust.",
+    "eraseTitle": "Erase everything",
+    "eraseHint": "Deletes every account, transaction, category and setting on this device. There is no undo — export first if you might want it back.",
+    "erase": "Erase all data",
+    "eraseConfirm": "Erase everything?",
+    "eraseConfirmHint": "This cannot be undone.",
+    "erased": "Everything was erased.",
+    "restoreConfirm": "Replace everything with this backup?",
+    "restoreConfirmHint": "The data on this device is discarded. This cannot be undone."
   },
   "calendar": {
     "title": "Calendar",
@@ -465,7 +488,7 @@
     },
     "noMetals": "Add a key to see metal prices.",
     "metalsKey": "metals-api.com key",
-    "metalsKeyHint": "Gold and silver need a paid source. The key stays on this device and is never sent anywhere else.",
+    "metalsKeyHint": "Gold and silver need a paid source. The key is kept in this device’s keystore, but metals-api accepts it only in the request URL, so it reaches their logs. Use a key you can revoke.",
     "currentHint": "Everything is totalled in this currency."
   },
   "errors": {
@@ -476,16 +499,16 @@
     "emptyHint": "Answers to common questions will live here."
   },
   "payees": {
-    "new": "New payee",
-    "edit": "Edit payee",
+    "new": "New item",
+    "edit": "Edit item",
     "name": "Name",
-    "empty": "No payees yet",
-    "emptyHint": "A payee is who you paid, or who paid you.",
-    "usage": "{{count}} transactions",
+    "empty": "Nothing here yet",
+    "emptyHint": "What you bought, or who you paid — whichever names the transaction better.",
+    "usage": "in {{count}} transactions",
     "defaultCategory": "Usual category",
     "noCategory": "None",
     "errors": {
-      "name": "A payee needs a name."
+      "name": "It needs a name."
     },
     "kind": "Category kind"
   },
@@ -512,5 +535,18 @@
       "account": "Choose the account it is paid from.",
       "amount": "The amount must be above zero."
     }
+  },
+  "cloud": {
+    "plannedHint": "The screen is here so the shape is settled; nothing syncs yet.",
+    "account": "Account",
+    "accountHint": "Sign in to keep a copy off this device.",
+    "connect": "Connect",
+    "backup": "Backup",
+    "backupHint": "A copy of the database, not a live sync.",
+    "autoBackup": "Back up automatically",
+    "autoBackupHint": "Once a day, over Wi-Fi, when the app is open.",
+    "neverBackedUp": "Never backed up.",
+    "privacy": "What would be sent",
+    "privacyHint": "The whole database, encrypted before it leaves the device. Nothing is read on the way, and no key ships in any build."
   }
 }

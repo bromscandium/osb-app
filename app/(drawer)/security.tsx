@@ -1,8 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { NotImplementedBanner } from '@/components/states/NotImplementedBanner';
+import { SecretPrompt } from '@/features/security/SecretPrompt';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
@@ -18,6 +21,7 @@ import {
 const SecurityScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const [removing, setRemoving] = useState(false);
   const queryClient = useQueryClient();
 
   const { data: settings } = useQuery({
@@ -44,6 +48,21 @@ const SecurityScreen = () => {
       className={LAYOUT.screen}
       title={t('settings.security')}
     >
+      <SecretPrompt
+        visible={removing}
+        title={t('security.removeTitle')}
+        hint={t('security.removeHint')}
+        confirmLabel={t('security.remove')}
+        destructive
+        onCancel={() => setRemoving(false)}
+        onConfirm={async () => {
+          await clearSecret();
+          await invalidate();
+
+          setRemoving(false);
+        }}
+      />
+
       <View className="gap-4">
         <CustomSection title={t('security.appLock')}>
           <CustomToggleRow
@@ -59,7 +78,7 @@ const SecurityScreen = () => {
                 router.push('/pin');
                 return;
               }
-              void clearSecret().then(invalidate);
+              setRemoving(true);
             }}
           />
 
@@ -90,11 +109,8 @@ const SecurityScreen = () => {
           />
         </CustomSection>
 
-        <CustomSection
-          title={t('security.backupEncryption')}
-          hint={t('security.backupEncryptionHint')}
-        >
-          <></>
+        <CustomSection title={t('security.backupEncryption')}>
+          <NotImplementedBanner hint={t('security.backupEncryptionHint')} />
         </CustomSection>
       </View>
     </DrawerScreen>

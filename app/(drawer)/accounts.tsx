@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +13,7 @@ import { Card } from '@/components/ui/card';
 import { Text } from '@/components/ui/text';
 import { accountBalance, netWorth } from '@/features/accounts/balance';
 import { accountListQuery } from '@/features/accounts/queries';
+import { useLiveData } from '@/lib/db/live';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import type { AccountGroup } from '@/lib/db';
@@ -30,7 +30,10 @@ const AccountsScreen = () => {
   const [showArchived, setShowArchived] = useState(false);
   const router = useRouter();
   const locale = i18n.language;
-  const { data } = useLiveQuery(accountListQuery);
+  const { data } = useLiveData(
+    () => accountListQuery,
+    ['accounts', 'account_types', 'transactions'],
+  );
 
   const rows = useMemo(
     () =>
@@ -62,14 +65,23 @@ const AccountsScreen = () => {
 
   const sections = useMemo(() => {
     const groups: AccountGroup[] = ['asset', 'liability', 'unaccounted'];
+    const byType = new Map<string, typeof rows>();
 
-    return groups
-      .map((group) => ({
-        key: group,
-        title: t(GROUP_LABELS[group]),
-        data: rows.filter((row) => (row.group ?? 'unaccounted') === group),
-      }))
-      .filter((section) => section.data.length > 0);
+    for (const group of groups) {
+      for (const row of rows) {
+        if ((row.group ?? 'unaccounted') !== group) continue;
+
+        const key = `${group}:${row.typeName ?? t(GROUP_LABELS[group])}`;
+        byType.set(key, [...(byType.get(key) ?? []), row]);
+      }
+    }
+
+    return [...byType.entries()].map(([key, data]) => ({
+      key,
+      title: key.slice(key.indexOf(':') + 1),
+      group: key.slice(0, key.indexOf(':')) as AccountGroup,
+      data,
+    }));
   }, [rows, t]);
 
   return (
@@ -125,13 +137,10 @@ const AccountsScreen = () => {
             </Card>
           }
           renderSectionHeader={({ section }) => (
-            <Text
-              variant="label"
-              tone="muted"
-              className="bg-background pb-1 pt-4"
-            >
-              {String(section.title)}
-            </Text>
+            <View className="flex-row items-baseline gap-2 bg-background pb-1 pt-5">
+              <Text variant="label">{String(section.title)}</Text>
+              <Text variant="caption">{t(GROUP_LABELS[section.group])}</Text>
+            </View>
           )}
           renderItem={({ item }) => (
             <Pressable

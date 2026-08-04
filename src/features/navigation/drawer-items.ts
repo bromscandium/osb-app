@@ -1,9 +1,11 @@
+import type { Href } from 'expo-router';
+
 import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
 
 export interface DrawerEntry {
   name: string;
-  href?: string;
+  href?: Href;
   labelKey: TranslationKey;
   icon: IconName;
 }
@@ -21,6 +23,7 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     entries: [
       { name: '(tabs)', labelKey: 'tabs.dashboard', icon: 'LayoutDashboard' },
       { name: 'ai', labelKey: 'settings.ai', icon: 'Bot' },
+      { name: 'cloud', labelKey: 'settings.cloud', icon: 'DatabaseBackup' },
     ],
   },
   {

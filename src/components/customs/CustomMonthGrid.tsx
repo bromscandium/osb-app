@@ -28,7 +28,7 @@ interface Props {
 
   subtitle?: string;
 
-  markFor?: (key: string) => string | null;
+  markFor?: (key: string) => string[];
 }
 
 export const CustomMonthGrid = ({
@@ -127,7 +127,7 @@ export const CustomMonthGrid = ({
                 rangeEndKey !== undefined &&
                 day.key > selectedKey &&
                 day.key < rangeEndKey;
-              const mark = markFor?.(day.key) ?? null;
+              const marks = markFor?.(day.key) ?? [];
 
               return (
                 <Pressable
@@ -161,13 +161,14 @@ export const CustomMonthGrid = ({
                     </Text>
                   </View>
 
-                  <View className="h-1.5 pt-0.5">
-                    {mark ? (
+                  <View className="h-2 flex-row items-center gap-0.5 pt-0.5">
+                    {marks.map((mark) => (
                       <View
+                        key={mark}
                         className="h-1 w-1 rounded-full"
                         style={{ backgroundColor: mark }}
                       />
-                    ) : null}
+                    ))}
                   </View>
                 </Pressable>
               );
