@@ -69,9 +69,7 @@ export const DrawerContent = ({ state, navigation }: Props) => {
                 accessibilityState={{ selected: active }}
                 onPress={() => {
                   if (entry.href) {
-                    router.push(
-                      entry.href as Parameters<typeof router.push>[0],
-                    );
+                    router.push(entry.href);
                   } else {
                     navigation.navigate(entry.name);
                   }
