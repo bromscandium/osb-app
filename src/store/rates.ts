@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 
 import { fetchRates, type RateTable } from '@/features/rates/api';
+import { fetchCryptoRates } from '@/features/rates/assets';
+import { syncCurrencies } from '@/features/rates/sync-currencies';
 import { readSetting, writeSetting } from '@/lib/db/settings-repo';
 
 const KEYS = {
@@ -50,9 +52,17 @@ export const useRatesStore = create<RatesState>((set, get) => ({
     set({ refreshing: true });
 
     try {
-      const table = await fetchRates(base);
+      const fiat = await fetchRates(base);
+
+      const crypto = await fetchCryptoRates(base).catch(() => ({}));
+      const table: RateTable = {
+        ...fiat,
+        rates: { ...fiat.rates, ...crypto },
+      };
+
       set({ table });
       await writeSetting(KEYS.table, JSON.stringify(table));
+      await syncCurrencies(Object.keys(table.rates));
 
       return table;
     } finally {

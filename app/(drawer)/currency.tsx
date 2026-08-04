@@ -1,18 +1,35 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSection } from '@/components/customs/CustomSection';
+import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { useToast } from '@/components/customs/CustomToast';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { currencyListQuery } from '@/features/data/queries';
+import {
+  assetKinds,
+  METALS,
+  TRACKED_CRYPTO,
+  type AssetKind,
+} from '@/features/rates/assets';
 import { LAYOUT } from '@/lib/spacing';
 import { usePreferencesStore } from '@/store/preferences';
 import { useRatesStore } from '@/store/rates';
+
+const CRYPTO_CODES = new Set(TRACKED_CRYPTO.map((asset) => asset.code));
+const METAL_CODES = new Set(METALS.map((metal) => metal.code));
+
+const kindOf = (code: string): AssetKind => {
+  if (CRYPTO_CODES.has(code)) return 'crypto';
+  if (METAL_CODES.has(code)) return 'metal';
+
+  return 'fiat';
+};
 
 const CurrencyScreen = () => {
   const { t, i18n } = useTranslation();
@@ -23,6 +40,8 @@ const CurrencyScreen = () => {
 
   const { table, refreshing, refresh } = useRatesStore();
   const { data: currencyRows } = useLiveQuery(currencyListQuery);
+
+  const [kind, setKind] = useState<AssetKind>('fiat');
 
   const options = useMemo(
     () =>
@@ -40,9 +59,9 @@ const CurrencyScreen = () => {
     if (!table) return [];
 
     return Object.entries(table.rates)
-      .filter(([code]) => code !== table.base)
+      .filter(([code]) => code !== table.base && kindOf(code) === kind)
       .sort(([a], [b]) => a.localeCompare(b));
-  }, [table]);
+  }, [table, kind]);
 
   return (
     <DrawerScreen scroll className={LAYOUT.screen} title={t('currency.title')}>
@@ -50,14 +69,16 @@ const CurrencyScreen = () => {
         <CustomSection title={t('currency.current')}>
           <Text variant="title">{baseCurrency}</Text>
 
-          <CustomPickerField
-            label={t('currency.choose')}
-            placeholder={t('currency.choose')}
-            searchPlaceholder={t('common.search')}
-            options={options}
-            value={baseCurrency}
-            onChange={(value) => void setBaseCurrency(value)}
-          />
+          <View className="pt-3">
+            <CustomPickerField
+              label={t('currency.choose')}
+              placeholder={t('currency.choose')}
+              searchPlaceholder={t('common.search')}
+              options={options}
+              value={baseCurrency}
+              onChange={(value) => void setBaseCurrency(value)}
+            />
+          </View>
         </CustomSection>
 
         <CustomSection
@@ -73,6 +94,37 @@ const CurrencyScreen = () => {
               : t('rates.never')
           }
         >
+          <CustomSegmented
+            value={kind}
+            onChange={setKind}
+            options={assetKinds.map((value) => ({
+              value,
+              label: t(`currency.kinds.${value}`),
+            }))}
+          />
+
+          {listed.length === 0 ? (
+            <Text variant="caption">
+              {kind === 'metal'
+                ? t('currency.noMetals')
+                : t('currency.noRates')}
+            </Text>
+          ) : (
+            <View>
+              {listed.map(([code, rate]) => (
+                <View
+                  key={code}
+                  className={`flex-row items-center ${LAYOUT.rowY}`}
+                >
+                  <Text className="flex-1">{code}</Text>
+                  <Text variant="caption">
+                    {rate < 0.01 ? rate.toPrecision(4) : rate.toFixed(4)}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          )}
+
           <Button
             variant="outline"
             disabled={refreshing}
@@ -83,22 +135,6 @@ const CurrencyScreen = () => {
                 .catch(() => toast(t('rates.unavailable'), 'destructive'));
             }}
           />
-
-          {listed.length === 0 ? (
-            <Text variant="caption">{t('currency.noRates')}</Text>
-          ) : (
-            <View className="pt-1">
-              {listed.map(([code, rate]) => (
-                <View
-                  key={code}
-                  className={`flex-row items-center ${LAYOUT.rowY}`}
-                >
-                  <Text className="flex-1">{code}</Text>
-                  <Text variant="caption">{rate.toFixed(4)}</Text>
-                </View>
-              ))}
-            </View>
-          )}
         </CustomSection>
       </View>
     </DrawerScreen>

@@ -33,7 +33,6 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         labelKey: 'settings.connections',
         icon: 'Landmark',
       },
-      { name: 'currency', labelKey: 'currency.title', icon: 'Coins' },
     ],
   },
   {
@@ -52,6 +51,7 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     key: 'preferences',
     titleKey: 'settings.title',
     entries: [
+      { name: 'currency', labelKey: 'currency.title', icon: 'Coins' },
       { name: 'security', labelKey: 'settings.security', icon: 'ShieldCheck' },
       { name: 'appearance', labelKey: 'settings.appearance', icon: 'Palette' },
       { name: 'language', labelKey: 'settings.language', icon: 'Globe' },

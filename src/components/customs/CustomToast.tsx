@@ -9,7 +9,7 @@ import { Animated, Easing, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/text';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT, SPACE } from '@/lib/spacing';
 import { cn } from '@/lib/utils';
 
 export type ToastTone = 'default' | 'destructive';
@@ -65,18 +65,18 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
             position: 'absolute',
             left: 0,
             right: 0,
-            bottom: insets.bottom + 24,
+            top: insets.top + SPACE.screenY,
             opacity: progress,
             transform: [
               {
-                translateY: progress.interpolate({
+                translateX: progress.interpolate({
                   inputRange: [0, 1],
-                  outputRange: [12, 0],
+                  outputRange: [48, 0],
                 }),
               },
             ],
           }}
-          className={cn('items-center', LAYOUT.screenX)}
+          className={cn('items-end', LAYOUT.screenX)}
         >
           <View className="rounded-full border border-border bg-card px-4 py-2">
             <Text

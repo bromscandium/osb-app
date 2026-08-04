@@ -361,6 +361,12 @@
     "current": "Current currency",
     "choose": "Choose currency",
     "ratesTitle": "Rates against {{code}}",
-    "noRates": "No rates yet. Update them to see conversions."
+    "noRates": "No rates yet. Update them to see conversions.",
+    "kinds": {
+      "fiat": "Currencies",
+      "crypto": "Crypto",
+      "metal": "Metals"
+    },
+    "noMetals": "Metals need a paid source, so none are connected yet."
   }
 }
