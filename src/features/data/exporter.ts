@@ -21,6 +21,7 @@ import {
   type ExportBundle,
 } from './export-format';
 import { nowIso } from '@/lib/time';
+import { sqliteDirectory } from './staging';
 
 const stamp = (): string => nowIso().slice(0, 19).replace(/[:T]/g, '-');
 
@@ -144,7 +145,7 @@ export const exportCsv = async (): Promise<string> => {
 };
 
 export const exportBackup = async (): Promise<string> => {
-  const source = new File(Paths.join(Paths.document, 'SQLite', DATABASE_NAME));
+  const source = new File(sqliteDirectory(), DATABASE_NAME);
   const target = new File(Paths.cache, `osb-${stamp()}.osb`);
 
   if (target.exists) target.delete();

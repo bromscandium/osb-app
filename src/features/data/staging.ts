@@ -1,7 +1,7 @@
 import { Directory, File, Paths } from 'expo-file-system';
 
 export const sqliteDirectory = (): Directory => {
-  const directory = new Directory(Paths.join(Paths.document, 'SQLite'));
+  const directory = new Directory(Paths.document, 'SQLite');
   if (!directory.exists) directory.create({ intermediates: true });
 
   return directory;

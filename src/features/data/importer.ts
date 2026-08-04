@@ -1,5 +1,5 @@
 import { eq } from 'drizzle-orm';
-import { File, Paths } from 'expo-file-system';
+import { File } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 
 import {
@@ -13,7 +13,7 @@ import {
   transactions,
 } from '@/lib/db';
 import { normaliseToIso } from '@/lib/time';
-import { stageFile } from './staging';
+import { sqliteDirectory, stageFile } from './staging';
 import {
   emptySummary,
   isActive,
@@ -58,7 +58,7 @@ const stageDatabase = async (source: File) => {
 };
 
 const discardStagedDatabase = () => {
-  const target = new File(Paths.join(Paths.document, 'SQLite', IMPORT_FILE));
+  const target = new File(sqliteDirectory(), IMPORT_FILE);
   if (target.exists) target.delete();
 };
 
