@@ -42,7 +42,7 @@ const step = async <T>(name: string, run: () => T | Promise<T>): Promise<T> => {
   }
 };
 
-export const restoreBackup = async (uri: string): Promise<void> => {
+export const restoreBackup = async (picked: File): Promise<void> => {
   const directory = await step('open', sqliteDirectory);
 
   await step('clear staged', () => {
@@ -51,7 +51,7 @@ export const restoreBackup = async (uri: string): Promise<void> => {
     }
   });
 
-  await step('copy', () => stageFile(uri, STAGED));
+  await step('copy', () => stageFile(picked, STAGED));
   await step('verify', assertLooksLikeOsb);
   await step('close', () => sqlite.closeSync());
 

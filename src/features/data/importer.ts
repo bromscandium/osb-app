@@ -1,5 +1,4 @@
 import { eq } from 'drizzle-orm';
-import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 
@@ -52,8 +51,8 @@ interface Row {
   [column: string]: string | number | null;
 }
 
-const stageDatabase = async (uri: string) => {
-  await stageFile(uri, IMPORT_FILE);
+const stageDatabase = async (source: File) => {
+  await stageFile(source, IMPORT_FILE);
 
   return openDatabaseSync(IMPORT_FILE);
 };
@@ -63,18 +62,8 @@ const discardStagedDatabase = () => {
   if (target.exists) target.delete();
 };
 
-export const pickDatabase = async (): Promise<string | null> => {
-  const result = await DocumentPicker.getDocumentAsync({
-    copyToCacheDirectory: true,
-    type: '*/*',
-  });
-
-  if (result.canceled) return null;
-  return result.assets[0]?.uri ?? null;
-};
-
-export const importBluecoins = async (uri: string): Promise<ImportSummary> => {
-  const source = await stageDatabase(uri);
+export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
+  const source = await stageDatabase(picked);
   const summary = emptySummary();
 
   try {

@@ -8,7 +8,8 @@ import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { exportBackup, exportCsv, exportJson } from '@/features/data/exporter';
-import { importBluecoins, pickDatabase } from '@/features/data/importer';
+import { importBluecoins } from '@/features/data/importer';
+import { pickDatabase } from '@/features/data/staging';
 import { reloadAfterRestore, restoreBackup } from '@/features/data/restore';
 
 const ImportExportScreen = () => {
@@ -57,11 +58,11 @@ const ImportExportScreen = () => {
             label={t('data.importBluecoins')}
             onPress={() =>
               void run('import', async () => {
-                const uri = await pickDatabase();
-                console.log('[data] picked', uri);
-                if (!uri) return null;
+                const picked = await pickDatabase();
+                console.log('[data] picked', picked?.uri);
+                if (!picked) return null;
 
-                const summary = await importBluecoins(uri);
+                const summary = await importBluecoins(picked);
                 const base = t('data.imported', {
                   transactions: summary.transactions,
                   accounts: summary.accounts,
@@ -86,11 +87,11 @@ const ImportExportScreen = () => {
             label={t('data.restore')}
             onPress={() =>
               void run('restore', async () => {
-                const uri = await pickDatabase();
-                console.log('[data] picked', uri);
-                if (!uri) return null;
+                const picked = await pickDatabase();
+                console.log('[data] picked', picked?.uri);
+                if (!picked) return null;
 
-                await restoreBackup(uri);
+                await restoreBackup(picked);
                 return reloadAfterRestore() ? null : t('data.restoreRestart');
               })
             }
