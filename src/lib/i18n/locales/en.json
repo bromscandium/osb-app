@@ -270,9 +270,7 @@
     "appIcon": "App icon",
     "appIconHint": "Android only, and it may take a moment to change on the home screen.",
     "icons": {
-      "default": "Default",
-      "light": "Light",
-      "dark": "Dark",
+      "default": "Black and white",
       "accentOnLight": "Accent on light",
       "accentOnDark": "Accent on dark",
       "accentFillLight": "Filled, light chart",

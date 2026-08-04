@@ -1,9 +1,10 @@
 import { Check } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { Text } from '@/components/ui/text';
+import { LAYOUT } from '@/lib/spacing';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 import { APP_ICONS, type AppIconName } from './app-icons';
@@ -13,12 +14,18 @@ interface Props {
   onChange: (name: AppIconName) => void;
 }
 
+const TILE = 92;
+
 export const AppIconField = ({ value, onChange }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
 
   return (
-    <View className="flex-row flex-wrap gap-3">
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerClassName={LAYOUT.sectionGap}
+    >
       {APP_ICONS.map((option) => {
         const active = option.name === value;
         const background = option.background ?? theme.primary;
@@ -31,35 +38,39 @@ export const AppIconField = ({ value, onChange }: Props) => {
             accessibilityLabel={t(option.labelKey)}
             accessibilityState={{ selected: active }}
             onPress={() => onChange(option.name)}
-            className="w-20 items-center gap-1"
+            style={{ width: TILE }}
+            className="items-center gap-2 active:opacity-70"
           >
             <View
+              style={{ width: TILE, height: TILE, backgroundColor: background }}
               className={cn(
-                'h-16 w-16 items-center justify-center rounded-2xl border',
+                'items-center justify-center rounded-3xl border-2',
                 active ? 'border-primary' : 'border-border',
               )}
-              style={{
-                backgroundColor:
-                  option.name === 'default' ? theme.card : background,
-              }}
             >
-              {option.name === 'default' ? (
-                <BrandMark size={32} />
-              ) : (
-                <BrandMark size={32} color={chart} />
-              )}
+              <BrandMark size={TILE * 0.5} color={chart} />
+
+              {active ? (
+                <View
+                  className="absolute right-1 top-1 h-6 w-6 items-center justify-center rounded-full bg-primary"
+                  accessibilityElementsHidden
+                >
+                  <Check color={theme.background} size={14} strokeWidth={3} />
+                </View>
+              ) : null}
             </View>
 
-            <Text variant="caption" numberOfLines={2} className="text-center">
+            <Text
+              variant="caption"
+              numberOfLines={2}
+              className="w-full text-center"
+              tone={active ? 'primary' : 'muted'}
+            >
               {t(option.labelKey)}
             </Text>
-
-            {active ? (
-              <Check color={theme.primary} size={14} strokeWidth={3} />
-            ) : null}
           </Pressable>
         );
       })}
-    </View>
+    </ScrollView>
   );
 };

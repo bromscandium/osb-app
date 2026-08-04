@@ -68,12 +68,6 @@
       [
         "expo-alternate-app-icons",
         {
-          "icon-light": {
-            "image": "./assets/icons/icon-light.png"
-          },
-          "icon-dark": {
-            "image": "./assets/icons/icon-dark.png"
-          },
           "icon-accent-on-light": {
             "image": "./assets/icons/icon-accent-on-light.png"
           },

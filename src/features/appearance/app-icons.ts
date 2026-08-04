@@ -2,8 +2,6 @@ import type { TranslationKey } from '@/lib/i18n/keys';
 
 export const appIconNames = [
   'default',
-  'light',
-  'dark',
   'accentOnLight',
   'accentOnDark',
   'accentFillLight',
@@ -26,22 +24,8 @@ export const APP_ICONS: AppIconOption[] = [
     name: 'default',
     labelKey: 'appearance.icons.default',
     alternate: null,
-    background: null,
-    chart: null,
-  },
-  {
-    name: 'light',
-    labelKey: 'appearance.icons.light',
-    alternate: 'icon-light',
     background: '#FFFFFF',
     chart: '#101010',
-  },
-  {
-    name: 'dark',
-    labelKey: 'appearance.icons.dark',
-    alternate: 'icon-dark',
-    background: '#101010',
-    chart: '#FFFFFF',
   },
   {
     name: 'accentOnLight',
