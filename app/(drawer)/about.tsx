@@ -4,16 +4,22 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomSection } from '@/components/customs/CustomSection';
-import { Screen } from '@/components/layout/screen';
+import { DrawerScreen } from '@/components/layout/drawer-screen';
+import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { REPOSITORY_URL, AUTHOR, AUTHOR_URL } from '@/lib/project';
+import {
+  REPOSITORY_URL,
+  AUTHOR,
+  AUTHOR_URL,
+  AUTHOR_SITE_URL,
+} from '@/lib/project';
 
 const AboutScreen = () => {
   const { t } = useTranslation();
 
   return (
-    <Screen scroll className="px-4 py-4">
+    <DrawerScreen scroll className={LAYOUT.screen} title={t('settings.about')}>
       <View className="gap-4">
         <CustomSection>
           <Text variant="heading">{t('common.appName')}</Text>
@@ -46,6 +52,11 @@ const AboutScreen = () => {
               label={t('about.openProfile')}
               onPress={() => void Linking.openURL(AUTHOR_URL)}
             />
+            <Button
+              variant="ghost"
+              label={t('about.openSite')}
+              onPress={() => void Linking.openURL(AUTHOR_SITE_URL)}
+            />
           </View>
         </CustomSection>
 
@@ -53,7 +64,7 @@ const AboutScreen = () => {
           <Text variant="caption">{t('about.licenceHint')}</Text>
         </CustomSection>
       </View>
-    </Screen>
+    </DrawerScreen>
   );
 };
 

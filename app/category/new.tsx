@@ -10,12 +10,7 @@ const NewCategoryScreen = () => {
   const router = useRouter();
 
   return (
-    <Screen
-      scroll
-      title={t('categories.new')}
-      edges={{ top: true }}
-      className="px-4"
-    >
+    <Screen scroll title={t('categories.new')} className="px-4">
       <CategoryForm
         submitLabel={t('common.save')}
         initial={{

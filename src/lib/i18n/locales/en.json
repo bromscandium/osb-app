@@ -299,7 +299,9 @@
     "openProfile": "Open the author profile",
     "licence": "Licence",
     "licenceHint": "Released under the MIT licence.",
-    "madeBy": "Made by {{author}}"
+    "madeBy": "Made by {{author}}",
+    "madeByPrefix": "Made by ",
+    "openSite": "Portfolio"
   },
   "data": {
     "importTitle": "Import",
@@ -316,7 +318,11 @@
     "imported": "Imported {{transactions}} transactions, {{accounts}} accounts, {{categories}} categories.",
     "importSkipped": "{{count}} rows skipped.",
     "importFailed": "That file could not be read as a supported backup.",
-    "exported": "Export ready."
+    "exported": "Export ready.",
+    "restoreTitle": "Restore",
+    "restore": "Restore from a backup",
+    "restoreHint": "Replaces everything currently in the app with the contents of an .osb backup. Nothing is merged.",
+    "restoreRestart": "Restored. Close and reopen the app to see it."
   },
   "calendar": {
     "title": "Calendar",

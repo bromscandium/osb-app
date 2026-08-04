@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
-import { Screen } from '@/components/layout/screen';
+import { DrawerScreen } from '@/components/layout/drawer-screen';
+import { LAYOUT } from '@/lib/spacing';
 import { Card } from '@/components/ui/card';
 import { supportedLanguages } from '@/lib/i18n';
 
@@ -12,10 +13,14 @@ const LANGUAGE_LABELS: Record<string, string> = {
 };
 
 const LanguageScreen = () => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   return (
-    <Screen scroll className="px-4 py-4">
+    <DrawerScreen
+      scroll
+      className={LAYOUT.screen}
+      title={t('settings.language')}
+    >
       <View className="gap-4">
         <Card>
           <CustomOptionList
@@ -28,7 +33,7 @@ const LanguageScreen = () => {
           />
         </Card>
       </View>
-    </Screen>
+    </DrawerScreen>
   );
 };
 

@@ -299,7 +299,9 @@
     "openProfile": "Відкрити профіль автора",
     "licence": "Ліцензія",
     "licenceHint": "Випущено за ліцензією MIT.",
-    "madeBy": "Зроблено {{author}}"
+    "madeBy": "Зроблено {{author}}",
+    "madeByPrefix": "Зроблено ",
+    "openSite": "Портфоліо"
   },
   "data": {
     "importTitle": "Імпорт",
@@ -316,7 +318,11 @@
     "imported": "Імпортовано {{transactions}} транзакцій, {{accounts}} рахунків, {{categories}} категорій.",
     "importSkipped": "Пропущено рядків: {{count}}.",
     "importFailed": "Не вдалося прочитати цей файл як підтримувану копію.",
-    "exported": "Експорт готовий."
+    "exported": "Експорт готовий.",
+    "restoreTitle": "Відновлення",
+    "restore": "Відновити з копії",
+    "restoreHint": "Замінює все, що зараз є в застосунку, вмістом копії .osb. Нічого не об’єднується.",
+    "restoreRestart": "Відновлено. Закрийте та відкрийте застосунок."
   },
   "calendar": {
     "title": "Календар",

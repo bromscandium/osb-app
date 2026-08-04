@@ -27,7 +27,7 @@ const TransactionDetailScreen = () => {
 
   if (isPending) {
     return (
-      <Screen edges={{ top: true }}>
+      <Screen>
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator color={theme.primary} />
         </View>
@@ -37,19 +37,14 @@ const TransactionDetailScreen = () => {
 
   if (!data) {
     return (
-      <Screen edges={{ top: true }} title={t('transactions.edit')}>
+      <Screen title={t('transactions.edit')}>
         <EmptyState icon="Receipt" title={t('transactions.notFound')} />
       </Screen>
     );
   }
 
   return (
-    <Screen
-      scroll
-      title={t('transactions.edit')}
-      edges={{ top: true }}
-      className="px-4"
-    >
+    <Screen scroll title={t('transactions.edit')} className="px-4">
       <TransactionForm
         submitLabel={t('common.save')}
         initial={{

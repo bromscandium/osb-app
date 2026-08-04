@@ -28,7 +28,7 @@ const AccountDetailScreen = () => {
 
   if (isPending) {
     return (
-      <Screen edges={{ top: true }}>
+      <Screen>
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator color={theme.primary} />
         </View>
@@ -38,19 +38,14 @@ const AccountDetailScreen = () => {
 
   if (!data) {
     return (
-      <Screen edges={{ top: true }} title={t('accounts.edit')}>
+      <Screen title={t('accounts.edit')}>
         <EmptyState icon="Wallet" title={t('accounts.notFound')} />
       </Screen>
     );
   }
 
   return (
-    <Screen
-      scroll
-      title={t('accounts.edit')}
-      edges={{ top: true }}
-      className="px-4"
-    >
+    <Screen scroll title={t('accounts.edit')} className="px-4">
       <AccountForm
         submitLabel={t('common.save')}
         initial={{

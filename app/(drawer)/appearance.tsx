@@ -5,7 +5,8 @@ import { View } from 'react-native';
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
-import { Screen } from '@/components/layout/screen';
+import { DrawerScreen } from '@/components/layout/drawer-screen';
+import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
@@ -50,7 +51,11 @@ const AppearanceScreen = () => {
   } = usePreferencesStore();
 
   return (
-    <Screen scroll className="px-4 py-4">
+    <DrawerScreen
+      scroll
+      className={LAYOUT.screen}
+      title={t('settings.appearance')}
+    >
       <View className="gap-4">
         <CustomSection title={t('settings.theme')}>
           <CustomOptionList
@@ -184,7 +189,7 @@ const AppearanceScreen = () => {
           </View>
         </CustomSection>
       </View>
-    </Screen>
+    </DrawerScreen>
   );
 };
 

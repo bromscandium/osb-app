@@ -26,7 +26,9 @@ export const EmptyState = ({ icon, title, hint, children }: Props) => {
         />
       </View>
 
-      <View className="max-w-sm gap-2">
+      {/* The width is set, not merely capped: centring text inside a box that
+          sizes itself to its content has nothing to centre against. */}
+      <View className="w-full max-w-sm gap-2">
         <Text variant="heading" className="w-full text-center">
           {title}
         </Text>

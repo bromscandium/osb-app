@@ -18,12 +18,7 @@ const NewAccountScreen = () => {
   }, []);
 
   return (
-    <Screen
-      scroll
-      title={t('accounts.new')}
-      edges={{ top: true }}
-      className="px-4"
-    >
+    <Screen scroll title={t('accounts.new')} className="px-4">
       <AccountForm
         submitLabel={t('common.save')}
         initial={{

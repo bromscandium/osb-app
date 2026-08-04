@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomSection } from '@/components/customs/CustomSection';
-import { Screen } from '@/components/layout/screen';
+import { DrawerScreen } from '@/components/layout/drawer-screen';
+import { LAYOUT } from '@/lib/spacing';
 import { Text } from '@/components/ui/text';
 
 const PLANNED_KEYS = [
@@ -15,7 +16,7 @@ const AiScreen = () => {
   const { t } = useTranslation();
 
   return (
-    <Screen scroll className="px-4 py-4">
+    <DrawerScreen scroll className={LAYOUT.screen} title={t('settings.ai')}>
       <View className="gap-4">
         <CustomSection title={t('settings.ai')} hint={t('ai.empty')}>
           <Text variant="caption">{t('ai.emptyHint')}</Text>
@@ -39,7 +40,7 @@ const AiScreen = () => {
           </Text>
         </CustomSection>
       </View>
-    </Screen>
+    </DrawerScreen>
   );
 };
 

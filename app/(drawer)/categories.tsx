@@ -6,7 +6,7 @@ import { Pressable, SectionList, View } from 'react-native';
 
 import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
 import { CustomFab } from '@/components/customs/CustomFab';
-import { Screen } from '@/components/layout/screen';
+import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Text } from '@/components/ui/text';
 import { toCategorySections } from '@/features/categories/tree';
@@ -19,7 +19,7 @@ const CategoriesScreen = () => {
   const sections = useMemo(() => toCategorySections(data ?? []), [data]);
 
   return (
-    <Screen>
+    <DrawerScreen title={t('settings.categories')}>
       {sections.length === 0 ? (
         <EmptyState
           icon="Shapes"
@@ -72,7 +72,7 @@ const CategoriesScreen = () => {
         label={t('categories.new')}
         onPress={() => router.push('/category/new')}
       />
-    </Screen>
+    </DrawerScreen>
   );
 };
 

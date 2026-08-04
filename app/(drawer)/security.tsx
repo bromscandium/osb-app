@@ -5,7 +5,8 @@ import { View } from 'react-native';
 
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
-import { Screen } from '@/components/layout/screen';
+import { DrawerScreen } from '@/components/layout/drawer-screen';
+import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
 import {
   clearSecret,
@@ -38,7 +39,11 @@ const SecurityScreen = () => {
   );
 
   return (
-    <Screen scroll className="px-4 py-4">
+    <DrawerScreen
+      scroll
+      className={LAYOUT.screen}
+      title={t('settings.security')}
+    >
       <View className="gap-4">
         <CustomSection title={t('security.appLock')}>
           <CustomToggleRow
@@ -92,7 +97,7 @@ const SecurityScreen = () => {
           <></>
         </CustomSection>
       </View>
-    </Screen>
+    </DrawerScreen>
   );
 };
 

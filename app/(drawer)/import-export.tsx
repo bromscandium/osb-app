@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomSection } from '@/components/customs/CustomSection';
-import { Screen } from '@/components/layout/screen';
+import { DrawerScreen } from '@/components/layout/drawer-screen';
+import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { exportBackup, exportCsv, exportJson } from '@/features/data/exporter';
 import { importBluecoins, pickDatabase } from '@/features/data/importer';
+import { reloadAfterRestore, restoreBackup } from '@/features/data/restore';
 
 const ImportExportScreen = () => {
   const { t } = useTranslation();
@@ -31,7 +33,11 @@ const ImportExportScreen = () => {
   };
 
   return (
-    <Screen scroll className="px-4 py-4">
+    <DrawerScreen
+      scroll
+      className={LAYOUT.screen}
+      title={t('settings.importExport')}
+    >
       <View className="gap-4">
         <CustomSection
           title={t('data.importTitle')}
@@ -56,6 +62,26 @@ const ImportExportScreen = () => {
                 return summary.skipped > 0
                   ? `${base} ${t('data.importSkipped', { count: summary.skipped })}`
                   : base;
+              })
+            }
+          />
+        </CustomSection>
+
+        <CustomSection
+          title={t('data.restoreTitle')}
+          hint={t('data.restoreHint')}
+        >
+          <Button
+            variant="outline"
+            disabled={busy}
+            label={t('data.restore')}
+            onPress={() =>
+              void run(async () => {
+                const uri = await pickDatabase();
+                if (!uri) return null;
+
+                await restoreBackup(uri);
+                return reloadAfterRestore() ? null : t('data.restoreRestart');
               })
             }
           />
@@ -96,7 +122,7 @@ const ImportExportScreen = () => {
           </Text>
         ) : null}
       </View>
-    </Screen>
+    </DrawerScreen>
   );
 };
 

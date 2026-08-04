@@ -50,7 +50,7 @@ const PinSetupScreen = () => {
   };
 
   return (
-    <Screen title={t('security.setUpTitle')} edges={{ top: true }}>
+    <Screen title={t('security.setUpTitle')}>
       <View className="gap-4 px-4">
         <CustomSection title={t('security.method')}>
           <CustomOptionList

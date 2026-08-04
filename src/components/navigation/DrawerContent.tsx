@@ -4,10 +4,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import * as Linking from 'expo-linking';
 
+import { BrandMark } from '@/components/navigation/BrandMark';
 import { Icon } from '@/components/icons/icon';
 import { Text } from '@/components/ui/text';
 import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
-import { AUTHOR, REPOSITORY_BRANCH_URL } from '@/lib/project';
+import { AUTHOR, AUTHOR_URL } from '@/lib/project';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
@@ -31,7 +32,10 @@ export const DrawerContent = ({ state, navigation }: Props) => {
       }}
     >
       <View className="mb-4 gap-1 px-4">
-        <Text variant="title">{t('common.appName')}</Text>
+        <View className="flex-row items-center gap-2">
+          <BrandMark />
+          <Text variant="title">{t('common.appName')}</Text>
+        </View>
         <Text variant="caption">{t('common.tagline')}</Text>
       </View>
 
@@ -78,13 +82,15 @@ export const DrawerContent = ({ state, navigation }: Props) => {
 
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel={REPOSITORY_BRANCH_URL}
-        onPress={() => void Linking.openURL(REPOSITORY_BRANCH_URL)}
+        accessibilityLabel={AUTHOR_URL}
+        onPress={() => void Linking.openURL(AUTHOR_URL)}
         className="mx-2 mt-4 border-t border-border px-3 pt-4 active:opacity-70"
       >
-        <Text variant="caption">{t('about.madeBy', { author: AUTHOR })}</Text>
-        <Text variant="caption" tone="primary">
-          {REPOSITORY_BRANCH_URL.replace('https://', '')}
+        <Text variant="caption">
+          {t('about.madeByPrefix')}
+          <Text variant="caption" tone="primary">
+            {AUTHOR}
+          </Text>
         </Text>
       </Pressable>
     </ScrollView>

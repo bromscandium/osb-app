@@ -27,7 +27,7 @@ const CategoryDetailScreen = () => {
 
   if (isPending) {
     return (
-      <Screen edges={{ top: true }}>
+      <Screen>
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator color={theme.primary} />
         </View>
@@ -37,19 +37,14 @@ const CategoryDetailScreen = () => {
 
   if (!data) {
     return (
-      <Screen edges={{ top: true }} title={t('categories.edit')}>
+      <Screen title={t('categories.edit')}>
         <EmptyState icon="Shapes" title={t('categories.empty')} />
       </Screen>
     );
   }
 
   return (
-    <Screen
-      scroll
-      title={t('categories.edit')}
-      edges={{ top: true }}
-      className="px-4"
-    >
+    <Screen scroll title={t('categories.edit')} className="px-4">
       <CategoryForm
         submitLabel={t('common.save')}
         excludeId={data.id}

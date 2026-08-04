@@ -13,12 +13,7 @@ const NewTransactionScreen = () => {
   const router = useRouter();
 
   return (
-    <Screen
-      scroll
-      title={t('transactions.new')}
-      edges={{ top: true }}
-      className="px-4"
-    >
+    <Screen scroll title={t('transactions.new')} className="px-4">
       <TransactionForm
         submitLabel={t('common.save')}
         initial={{

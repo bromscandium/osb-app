@@ -2,7 +2,7 @@ import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
 
-import { Screen } from '@/components/layout/screen';
+import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Text } from '@/components/ui/text';
 import { db, tags } from '@/lib/db';
@@ -13,7 +13,7 @@ const TagsScreen = () => {
   const rows = data ?? [];
 
   return (
-    <Screen>
+    <DrawerScreen title={t('settings.tags')}>
       {rows.length === 0 ? (
         <EmptyState
           icon="Tags"
@@ -32,7 +32,7 @@ const TagsScreen = () => {
           )}
         />
       )}
-    </Screen>
+    </DrawerScreen>
   );
 };
 

@@ -57,7 +57,7 @@ const TransactionsScreen = () => {
 
   return (
     <Screen
-      edges={{ top: true, bottom: false }}
+      edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t('transactions.title')}
     >

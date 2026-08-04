@@ -7,6 +7,7 @@ const ConnectionsScreen = () => {
 
   return (
     <PlaceholderScreen
+      title={t('settings.connections')}
       icon="Landmark"
       message={t('connections.empty')}
       hint={t('connections.emptyHint')}

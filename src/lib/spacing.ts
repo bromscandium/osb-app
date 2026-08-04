@@ -19,6 +19,8 @@ export const LAYOUT = {
   inlineGap: 'gap-2',
   /** Vertical padding of a list row. 12px */
   rowY: 'py-3',
+  /** Padding for a page body, both axes. */
+  screen: 'px-4 py-4',
 } as const;
 
 export const SPACE = {
