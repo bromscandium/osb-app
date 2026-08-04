@@ -148,7 +148,7 @@ export const exportBackup = async (): Promise<string> => {
   const target = new File(Paths.cache, `osb-${stamp()}.osb`);
 
   if (target.exists) target.delete();
-  void source.copy(target);
+  await source.copy(target);
   await share(target, 'application/octet-stream');
 
   return target.uri;

@@ -1,12 +1,17 @@
 import { View } from 'react-native';
 
+import { LAYOUT } from '@/lib/spacing';
 import { cn } from '@/lib/utils';
 
 type Props = React.ComponentProps<typeof View>;
 
 export const Card = ({ className, ...props }: Props) => (
   <View
-    className={cn('rounded-xl border border-border bg-card p-4', className)}
+    className={cn(
+      'rounded-xl border border-border bg-card',
+      LAYOUT.card,
+      className,
+    )}
     {...props}
   />
 );

@@ -92,7 +92,7 @@ const ImportExportScreen = () => {
         </CustomSection>
 
         <CustomSection title={t('data.exportTitle')}>
-          <View className="gap-2 pt-2">
+          <View className="gap-3 pt-3">
             <Button
               variant="outline"
               disabled={busy}
