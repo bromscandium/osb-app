@@ -24,9 +24,16 @@ const ImportExportScreen = () => {
 
     try {
       setMessage(await task());
-    } catch {
+    } catch (error) {
       setFailed(true);
-      setMessage(t('data.importFailed'));
+      setMessage(
+        // The cause is shown rather than swallowed: "that file could not be
+        // read" is the same message whether the file is the wrong format or
+        // the copy failed, and those need different fixes.
+        error instanceof Error
+          ? `${t('data.importFailed')} ${error.message}`
+          : t('data.importFailed'),
+      );
     } finally {
       setBusy(false);
     }

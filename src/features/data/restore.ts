@@ -1,4 +1,4 @@
-import { File, Paths } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 import { DevSettings } from 'react-native';
 
@@ -6,30 +6,39 @@ import { DATABASE_NAME, sqlite } from '@/lib/db/client';
 
 const STAGED = `restore-${DATABASE_NAME}`;
 
-const sqliteDirectory = () => new File(Paths.join(Paths.document, 'SQLite'));
+const REQUIRED_TABLES = ['accounts', 'transactions', 'categories'];
 
-const databaseFiles = (name: string): File[] =>
-  ['', '-wal', '-shm'].map(
-    (suffix) =>
-      new File(Paths.join(Paths.document, 'SQLite', `${name}${suffix}`)),
-  );
+const sqliteDirectory = (): Directory => {
+  const directory = new Directory(Paths.join(Paths.document, 'SQLite'));
+  if (!directory.exists) directory.create({ intermediates: true });
+
+  return directory;
+};
+
+const databaseFiles = (directory: Directory, name: string): File[] =>
+  ['', '-wal', '-shm'].map((suffix) => new File(directory, `${name}${suffix}`));
 
 /**
  * A backup is a plain SQLite file, so anything can hand us one. Before it is
  * allowed to replace the live database it has to prove it is ours: the tables
  * the app cannot run without must be readable.
  */
-const assertLooksLikeOsb = (path: string) => {
+const assertLooksLikeOsb = () => {
   const candidate = openDatabaseSync(STAGED);
 
-  try {
-    for (const table of ['accounts', 'transactions', 'categories']) {
-      candidate.getAllSync(`SELECT 1 FROM ${table} LIMIT 1`);
+  const missing = REQUIRED_TABLES.filter((table) => {
+    try {
+      candidate.getAllSync(`SELECT 1 FROM "${table}" LIMIT 1`);
+      return false;
+    } catch {
+      return true;
     }
-  } catch {
-    throw new Error(`Not an OSB backup: ${path}`);
-  } finally {
-    candidate.closeSync();
+  });
+
+  candidate.closeSync();
+
+  if (missing.length > 0) {
+    throw new Error(`Not an OSB backup: no ${missing.join(', ')}`);
   }
 };
 
@@ -44,24 +53,23 @@ const assertLooksLikeOsb = (path: string) => {
  */
 export const restoreBackup = async (uri: string): Promise<void> => {
   const directory = sqliteDirectory();
-  if (!directory.exists) directory.create({ intermediates: true });
 
-  const [staged] = databaseFiles(STAGED);
-  if (staged?.exists) staged.delete();
+  for (const file of databaseFiles(directory, STAGED)) {
+    if (file.exists) file.delete();
+  }
 
-  await new File(uri).copy(new File(Paths.join(directory.uri, STAGED)));
-  assertLooksLikeOsb(uri);
+  await new File(uri).copy(new File(directory, STAGED));
+  assertLooksLikeOsb();
 
   // The live handle has to go before the file underneath it does, or SQLite
   // keeps serving the old pages from its own cache.
   sqlite.closeSync();
 
-  for (const file of databaseFiles(DATABASE_NAME)) {
+  for (const file of databaseFiles(directory, DATABASE_NAME)) {
     if (file.exists) file.delete();
   }
 
-  const restored = new File(Paths.join(directory.uri, STAGED));
-  await restored.move(new File(Paths.join(directory.uri, DATABASE_NAME)));
+  await new File(directory, STAGED).move(new File(directory, DATABASE_NAME));
 };
 
 /**
