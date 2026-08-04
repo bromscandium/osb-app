@@ -52,9 +52,9 @@ interface Row {
 }
 
 const stageDatabase = async (source: File) => {
-  await stageFile(source, IMPORT_FILE);
+  const staged = await stageFile(source, IMPORT_FILE);
 
-  return openDatabaseSync(IMPORT_FILE);
+  return openDatabaseSync(IMPORT_FILE, {}, staged.parentDirectory.uri);
 };
 
 const discardStagedDatabase = () => {

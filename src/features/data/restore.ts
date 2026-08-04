@@ -15,7 +15,7 @@ const databaseFiles = (directory: Directory, name: string): File[] =>
   ['', '-wal', '-shm'].map((suffix) => new File(directory, `${name}${suffix}`));
 
 const assertLooksLikeOsb = (staged: File) => {
-  const candidate = openDatabaseSync(STAGED);
+  const candidate = openDatabaseSync(STAGED, {}, staged.parentDirectory.uri);
 
   const present = candidate
     .getAllSync<{ name: string }>(
@@ -23,7 +23,12 @@ const assertLooksLikeOsb = (staged: File) => {
     )
     .map((row) => row.name);
 
-  console.log('[restore] staged', staged.uri, staged.size, present.join(','));
+  console.log(
+    '[restore]',
+    staged.parentDirectory.uri,
+    staged.size,
+    present.join(','),
+  );
 
   const missing = REQUIRED_TABLES.filter((table) => {
     try {
