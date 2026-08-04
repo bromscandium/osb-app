@@ -2,6 +2,9 @@ import { Minus, Plus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
 
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+
+import { currencyListQuery } from '@/features/data/queries';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
 import { CustomSection } from '@/components/customs/CustomSection';
@@ -26,7 +29,6 @@ import {
   FONT_SCALE_STEP,
 } from '@/lib/theme/typography';
 import { themeModes, usePreferencesStore } from '@/store/preferences';
-import { cn } from '@/lib/utils';
 
 const AppearanceScreen = () => {
   const { t } = useTranslation();
@@ -50,11 +52,14 @@ const AppearanceScreen = () => {
     setColorVision,
     setSurfaceMode,
     setCustomHue,
+    baseCurrency,
+    setBaseCurrency,
     setVisibleTabs,
   } = usePreferencesStore();
 
   const [previewOpen, setPreviewOpen] = useState(false);
   const previewHeight = useWindowDimensions().height * 0.62;
+  const { data: currencyRows } = useLiveQuery(currencyListQuery);
 
   return (
     <DrawerScreen
@@ -63,6 +68,21 @@ const AppearanceScreen = () => {
       title={t('settings.appearance')}
     >
       <View className="gap-4">
+        <CustomSection
+          title={t('appearance.baseCurrency')}
+          hint={t('appearance.baseCurrencyHint')}
+        >
+          <CustomOptionList
+            selected={baseCurrency}
+            onSelect={(value) => void setBaseCurrency(value)}
+            options={(currencyRows ?? []).map((row) => ({
+              value: row.code,
+              label:
+                row.name === row.code ? row.code : `${row.code} · ${row.name}`,
+            }))}
+          />
+        </CustomSection>
+
         <CustomSection
           title={t('settings.theme')}
           hint={t('appearance.themeHint')}
@@ -92,6 +112,20 @@ const AppearanceScreen = () => {
         </CustomSection>
 
         <CustomSection
+          title={t('appearance.saturation')}
+          hint={t('appearance.saturationHint')}
+        >
+          <CustomOptionList
+            selected={saturation}
+            onSelect={(value) => void setSaturation(value)}
+            options={saturationLevels.map((level) => ({
+              value: level,
+              label: t(`appearance.saturations.${level}`),
+            }))}
+          />
+        </CustomSection>
+
+        <CustomSection
           title={t('appearance.accent')}
           hint={
             accent === 'custom'
@@ -107,12 +141,6 @@ const AppearanceScreen = () => {
             onSelectAccent={(value) => void setAccent(value)}
             onSelectHue={(hue) => void setCustomHue(hue)}
           />
-
-          <View className={cn('flex-row pt-1', LAYOUT.sectionGap)}>
-            <Text tone="income">+ 1 250.00</Text>
-            <Text tone="expense">- 342.60</Text>
-            <Text tone="transfer">→ 500.00</Text>
-          </View>
         </CustomSection>
 
         <CustomSection
@@ -139,20 +167,6 @@ const AppearanceScreen = () => {
               onChange={(tabs) => void setVisibleTabs(tabs)}
             />
           </View>
-        </CustomSection>
-
-        <CustomSection
-          title={t('appearance.saturation')}
-          hint={t('appearance.saturationHint')}
-        >
-          <CustomOptionList
-            selected={saturation}
-            onSelect={(value) => void setSaturation(value)}
-            options={saturationLevels.map((level) => ({
-              value: level,
-              label: t(`appearance.saturations.${level}`),
-            }))}
-          />
         </CustomSection>
 
         <CustomSection
@@ -193,13 +207,8 @@ const AppearanceScreen = () => {
               <Plus color={theme.foreground} size={18} />
             </Button>
           </View>
-
-          <View className="rounded-lg border border-border p-3">
-            <Text variant="caption">{t('appearance.preview')}</Text>
-            <Text variant="heading">{t('appearance.previewHeading')}</Text>
-            <Text>{t('appearance.previewBody')}</Text>
-          </View>
         </CustomSection>
+
         <CustomSection
           title={t('appearance.preview')}
           hint={t('appearance.previewHint')}
@@ -215,7 +224,6 @@ const AppearanceScreen = () => {
       <CustomOverlay
         visible={previewOpen}
         onClose={() => setPreviewOpen(false)}
-        className="flex-1"
       >
         <ScrollView style={{ height: previewHeight }}>
           <ThemePreview />

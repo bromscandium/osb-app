@@ -13,7 +13,7 @@ import { EmptyState } from '@/components/states/empty-state';
 import { isoDay, startOfMonth } from '@/features/calendar/month';
 import {
   monthTotal,
-  rowsForDay,
+  rowsInRange,
   summariseByDay,
 } from '@/features/calendar/summary';
 import {
@@ -24,6 +24,7 @@ import { transactionListQuery } from '@/features/transactions/queries';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';
+import { usePreferencesStore } from '@/store/preferences';
 
 const CalendarScreen = () => {
   const { t, i18n } = useTranslation();
@@ -36,6 +37,18 @@ const CalendarScreen = () => {
 
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   const [selected, setSelected] = useState(() => isoDay(new Date()));
+  const [rangeEnd, setRangeEnd] = useState<string | null>(null);
+  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
+
+  const pickDay = (key: string) => {
+    if (rangeEnd !== null || key <= selected) {
+      setSelected(key);
+      setRangeEnd(null);
+      return;
+    }
+
+    setRangeEnd(key);
+  };
 
   const rows = useMemo<SearchableRow[]>(
     () =>
@@ -47,7 +60,10 @@ const CalendarScreen = () => {
   );
 
   const summaries = useMemo(() => summariseByDay(rows), [rows]);
-  const dayRows = useMemo(() => rowsForDay(rows, selected), [rows, selected]);
+  const dayRows = useMemo(
+    () => rowsInRange(rows, selected, rangeEnd ?? selected),
+    [rows, selected, rangeEnd],
+  );
 
   return (
     <Screen
@@ -60,11 +76,12 @@ const CalendarScreen = () => {
           month={month}
           locale={locale}
           selectedKey={selected}
+          rangeEndKey={rangeEnd ?? undefined}
           onMonthChange={setMonth}
-          onSelect={(day) => setSelected(day.key)}
+          onSelect={(day) => pickDay(day.key)}
           subtitle={`${t('calendar.monthTotal')}: ${formatMoney(
             monthTotal(summaries, month),
-            'UAH',
+            baseCurrency,
             { locale },
           )}`}
           markFor={(key) => {

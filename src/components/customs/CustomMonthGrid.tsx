@@ -16,6 +16,7 @@ interface Props {
   month: Date;
   locale: string;
   selectedKey: string;
+  rangeEndKey?: string;
   onMonthChange: (month: Date) => void;
   onSelect: (day: CalendarDay) => void;
 
@@ -28,6 +29,7 @@ export const CustomMonthGrid = ({
   month,
   locale,
   selectedKey,
+  rangeEndKey,
   onMonthChange,
   onSelect,
   subtitle,
@@ -81,7 +83,12 @@ export const CustomMonthGrid = ({
       {weeks.map((week) => (
         <View key={week[0]?.key} className="flex-row">
           {week.map((day) => {
-            const isSelected = day.key === selectedKey;
+            const isSelected =
+              day.key === selectedKey || day.key === rangeEndKey;
+            const inRange =
+              rangeEndKey !== undefined &&
+              day.key > selectedKey &&
+              day.key < rangeEndKey;
             const mark = markFor?.(day.key) ?? null;
 
             return (
@@ -94,10 +101,15 @@ export const CustomMonthGrid = ({
                 className="flex-1 items-center py-1"
               >
                 <View
+                  style={{ borderRadius: 999 }}
                   className={cn(
-                    'h-10 w-10 items-center justify-center rounded-full',
+                    'h-10 w-10 items-center justify-center',
                     isSelected && 'bg-primary',
-                    !isSelected && day.isToday && 'border border-border',
+                    !isSelected && inRange && 'bg-secondary',
+                    !isSelected &&
+                      !inRange &&
+                      day.isToday &&
+                      'border border-border',
                   )}
                 >
                   <Text
@@ -105,9 +117,11 @@ export const CustomMonthGrid = ({
                     tone={
                       isSelected
                         ? 'onPrimary'
-                        : day.inCurrentMonth
-                          ? 'default'
-                          : 'muted'
+                        : inRange
+                          ? 'primary'
+                          : day.inCurrentMonth
+                            ? 'default'
+                            : 'muted'
                     }
                   >
                     {day.dayOfMonth}

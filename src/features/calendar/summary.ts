@@ -48,3 +48,16 @@ export const rowsForDay = (
   rows
     .filter((row) => row.occurredAt.slice(0, 10) === day)
     .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
+
+export const rowsInRange = (
+  rows: readonly SearchableRow[],
+  fromKey: string,
+  toKey: string,
+): SearchableRow[] =>
+  rows
+    .filter((row) => row.type !== 'opening')
+    .filter((row) => {
+      const key = isoDay(new Date(row.occurredAt));
+      return key >= fromKey && key <= toKey;
+    })
+    .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));

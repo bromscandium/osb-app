@@ -228,7 +228,9 @@
     "accentHint": "The colour used for highlights and actions.",
     "saturationHint": "How strong colours appear throughout the app.",
     "textSizeHint": "The size of every label and amount.",
-    "previewHint": "See the current theme applied to real components."
+    "previewHint": "See the current theme applied to real components.",
+    "baseCurrency": "Base currency",
+    "baseCurrencyHint": "Totals and reports are shown in this currency."
   },
   "ai": {
     "empty": "AI features are off",
