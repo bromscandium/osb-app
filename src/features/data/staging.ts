@@ -1,21 +1,13 @@
 import { Directory, File, Paths } from 'expo-file-system';
-import { defaultDatabaseDirectory } from 'expo-sqlite';
 
 export const sqliteDirectory = (): Directory => {
-  const configured: unknown = defaultDatabaseDirectory;
-
-  const directory =
-    typeof configured === 'string' && configured.length > 0
-      ? new Directory(
-          configured.includes('://') ? configured : `file://${configured}`,
-        )
-      : new Directory(Paths.document, 'SQLite');
-
-  console.log('[staging] dir', String(configured), directory.uri);
+  const directory = new Directory(Paths.document, 'SQLite');
   if (!directory.exists) directory.create({ intermediates: true });
 
   return directory;
 };
+
+export const DATABASE_DIRECTORY = sqliteDirectory().uri;
 
 export const pickDatabase = async (): Promise<File | null> => {
   const picked = await File.pickFileAsync({ mimeTypes: '*/*' });

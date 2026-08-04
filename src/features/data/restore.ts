@@ -4,7 +4,7 @@ import { openDatabaseSync } from 'expo-sqlite';
 import { DevSettings } from 'react-native';
 
 import { DATABASE_NAME, sqlite } from '@/lib/db/client';
-import { sqliteDirectory, stageFile } from './staging';
+import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 
 const STAGED = `restore-${DATABASE_NAME}`;
 const PREVIOUS = `previous-${DATABASE_NAME}`;
@@ -15,7 +15,7 @@ const databaseFiles = (directory: Directory, name: string): File[] =>
   ['', '-wal', '-shm'].map((suffix) => new File(directory, `${name}${suffix}`));
 
 const assertLooksLikeOsb = (staged: File) => {
-  const candidate = openDatabaseSync(STAGED, {}, staged.parentDirectory.uri);
+  const candidate = openDatabaseSync(STAGED, {}, DATABASE_DIRECTORY);
 
   const present = candidate
     .getAllSync<{ name: string }>(

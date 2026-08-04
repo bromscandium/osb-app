@@ -13,7 +13,7 @@ import {
   transactions,
 } from '@/lib/db';
 import { normaliseToIso } from '@/lib/time';
-import { sqliteDirectory, stageFile } from './staging';
+import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 import {
   emptySummary,
   isActive,
@@ -52,9 +52,9 @@ interface Row {
 }
 
 const stageDatabase = async (source: File) => {
-  const staged = await stageFile(source, IMPORT_FILE);
+  await stageFile(source, IMPORT_FILE);
 
-  return openDatabaseSync(IMPORT_FILE, {}, staged.parentDirectory.uri);
+  return openDatabaseSync(IMPORT_FILE, {}, DATABASE_DIRECTORY);
 };
 
 const discardStagedDatabase = () => {
