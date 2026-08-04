@@ -27,8 +27,12 @@ export const DrawerContent = ({ state, navigation }: Props) => {
     <ScrollView
       className="flex-1 bg-card"
       contentContainerStyle={{
+        // The container grows to the full height so the footer's auto margin
+        // has somewhere to push against; without it the credit would sit
+        // directly under the last item on a short list.
+        flexGrow: 1,
         paddingTop: insets.top + 8,
-        paddingBottom: insets.bottom + 24,
+        paddingBottom: insets.bottom + 16,
       }}
     >
       <View className="mb-4 gap-1 px-4">
@@ -84,7 +88,7 @@ export const DrawerContent = ({ state, navigation }: Props) => {
         accessibilityRole="link"
         accessibilityLabel={AUTHOR_URL}
         onPress={() => void Linking.openURL(AUTHOR_URL)}
-        className="mx-2 mt-4 border-t border-border px-3 pt-4 active:opacity-70"
+        className="mx-2 mt-auto border-t border-border px-3 pt-4 active:opacity-70"
       >
         <Text variant="caption">
           {t('about.madeByPrefix')}

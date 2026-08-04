@@ -48,12 +48,12 @@ const AboutScreen = () => {
               onPress={() => void Linking.openURL(REPOSITORY_URL)}
             />
             <Button
-              variant="ghost"
+              variant="outline"
               label={t('about.openProfile')}
               onPress={() => void Linking.openURL(AUTHOR_URL)}
             />
             <Button
-              variant="ghost"
+              variant="outline"
               label={t('about.openSite')}
               onPress={() => void Linking.openURL(AUTHOR_SITE_URL)}
             />
