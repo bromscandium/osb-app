@@ -17,14 +17,18 @@ const ImportExportScreen = () => {
   const [message, setMessage] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
 
-  const run = async (task: () => Promise<string | null>) => {
+  const run = async (name: string, task: () => Promise<string | null>) => {
+    console.log('[data] start', name);
     setBusy(true);
     setFailed(false);
     setMessage(null);
 
     try {
-      setMessage(await task());
+      const result = await task();
+      console.log('[data] done', name, result);
+      setMessage(result);
     } catch (error) {
+      console.error('[data] failed', name, error);
       setFailed(true);
       setMessage(
         error instanceof Error
@@ -52,8 +56,9 @@ const ImportExportScreen = () => {
             disabled={busy}
             label={t('data.importBluecoins')}
             onPress={() =>
-              void run(async () => {
+              void run('import', async () => {
                 const uri = await pickDatabase();
+                console.log('[data] picked', uri);
                 if (!uri) return null;
 
                 const summary = await importBluecoins(uri);
@@ -80,8 +85,9 @@ const ImportExportScreen = () => {
             disabled={busy}
             label={t('data.restore')}
             onPress={() =>
-              void run(async () => {
+              void run('restore', async () => {
                 const uri = await pickDatabase();
+                console.log('[data] picked', uri);
                 if (!uri) return null;
 
                 await restoreBackup(uri);
@@ -97,7 +103,7 @@ const ImportExportScreen = () => {
               variant="outline"
               disabled={busy}
               label={t('data.exportBackup')}
-              onPress={() => void run(exportBackup)}
+              onPress={() => void run('export backup', exportBackup)}
             />
             <Text variant="caption">{t('data.exportBackupHint')}</Text>
 
@@ -105,7 +111,7 @@ const ImportExportScreen = () => {
               variant="outline"
               disabled={busy}
               label={t('data.exportJson')}
-              onPress={() => void run(exportJson)}
+              onPress={() => void run('export json', exportJson)}
             />
             <Text variant="caption">{t('data.exportJsonHint')}</Text>
 
@@ -113,7 +119,7 @@ const ImportExportScreen = () => {
               variant="outline"
               disabled={busy}
               label={t('data.exportCsv')}
-              onPress={() => void run(exportCsv)}
+              onPress={() => void run('export csv', exportCsv)}
             />
             <Text variant="caption">{t('data.exportCsvHint')}</Text>
           </View>
