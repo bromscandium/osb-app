@@ -12,6 +12,7 @@ import {
   Clapperboard,
   Coins,
   Archive,
+  Users,
   LayoutDashboard,
   CreditCard,
   Cross,
@@ -117,4 +118,5 @@ export const ICONS = {
   Zap,
   BookOpen,
   Archive,
+  Users,
 } satisfies Record<IconName, LucideIcon>;

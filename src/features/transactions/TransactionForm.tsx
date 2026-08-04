@@ -7,6 +7,7 @@ import { View } from 'react-native';
 import { CustomAmountField } from '@/components/customs/CustomAmountField';
 import { CustomCalendarField } from '@/components/customs/CustomCalendarField';
 import { CustomField } from '@/components/customs/CustomField';
+import { CustomTagField } from '@/components/customs/CustomTagField';
 import { CustomTimeField } from '@/components/customs/CustomTimeField';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
@@ -17,6 +18,8 @@ import { cn } from '@/lib/utils';
 import { LAYOUT } from '@/lib/spacing';
 import { toMicros, parseAmountInput } from '@/lib/money';
 import { categoryLabel } from '@/features/categories/system';
+import { payeeListQuery } from '@/features/payees/queries';
+import { createTag, tagListQuery } from '@/features/tags/queries';
 import { parentChoices } from '@/features/categories/tree';
 import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { CustomSection } from '@/components/customs/CustomSection';
@@ -55,6 +58,8 @@ interface Props {
     payeeName: string | null,
   ) => Promise<void>;
   onDelete?: () => Promise<void>;
+  tagIds?: readonly string[];
+  onTagsChange?: (ids: string[]) => void;
   onSubmitSplit?: (
     values: ReturnType<typeof toTransactionValues>,
     payeeName: string | null,
@@ -76,6 +81,8 @@ export const TransactionForm = ({
   onSubmit,
   onDelete,
   onSubmitSplit,
+  tagIds = [],
+  onTagsChange,
 }: Props) => {
   const { t, i18n } = useTranslation();
 
@@ -93,6 +100,18 @@ export const TransactionForm = ({
   const { data: accountRows } = useLiveQuery(accountListQuery);
   const { data: categoryRows } = useLiveQuery(categoryListQuery);
   const { data: currencyRows } = useLiveQuery(db.select().from(currencies));
+  const { data: tagRows } = useLiveQuery(tagListQuery);
+  const { data: payeeRows } = useLiveQuery(payeeListQuery);
+
+  const tagOptions = useMemo(
+    () =>
+      (tagRows ?? []).map((tag) => ({
+        id: tag.id,
+        name: tag.name,
+        color: tag.color,
+      })),
+    [tagRows],
+  );
 
   const accountOptions = useMemo(
     () =>
@@ -135,6 +154,16 @@ export const TransactionForm = ({
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: '' }));
+  };
+
+  const applyPayeeDefault = (name: string) => {
+    if (form.categoryId) return;
+
+    const match = (payeeRows ?? []).find(
+      (payee) => payee.name.toLowerCase() === name.trim().toLowerCase(),
+    );
+
+    if (match?.defaultCategoryId) update('categoryId', match.defaultCategoryId);
   };
 
   const submit = async () => {
@@ -300,6 +329,20 @@ export const TransactionForm = ({
               label={t('transactions.payee')}
               value={form.payeeName}
               onChangeText={(value) => update('payeeName', value)}
+              onBlur={() => applyPayeeDefault(form.payeeName)}
+            />
+          ) : null}
+
+          {onTagsChange ? (
+            <CustomTagField
+              label={t('transactions.tags')}
+              placeholder={t('transactions.tagsPlaceholder')}
+              createLabel={t('tags.new')}
+              doneLabel={t('common.done')}
+              options={tagOptions}
+              selected={tagIds}
+              onChange={onTagsChange}
+              onCreate={(name) => createTag({ name, color: null })}
             />
           ) : null}
 

@@ -53,7 +53,10 @@ const CalendarScreen = () => {
   const rows = useMemo<SearchableRow[]>(
     () =>
       applyFilter(
-        (data ?? []).map((row) => ({ ...row, tagNames: [] })),
+        (data ?? []).map((row) => ({
+          ...row,
+          tagNames: row.tagNames ? row.tagNames.split(',') : [],
+        })),
         filter,
       ),
     [data, filter],

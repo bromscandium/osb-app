@@ -30,3 +30,5 @@ export const normaliseToIso = (input: string): string | null => {
   const parsed = parseFlexibleDate(input);
   return parsed ? toIsoUtc(parsed) : null;
 };
+
+export const todayIso = (): string => nowIso().slice(0, 10);
