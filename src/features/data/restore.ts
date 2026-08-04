@@ -5,6 +5,7 @@ import { DevSettings } from 'react-native';
 import { DATABASE_NAME, sqlite } from '@/lib/db/client';
 
 const STAGED = `restore-${DATABASE_NAME}`;
+const PREVIOUS = `previous-${DATABASE_NAME}`;
 
 const REQUIRED_TABLES = ['accounts', 'transactions', 'categories'];
 
@@ -59,15 +60,33 @@ export const restoreBackup = async (uri: string): Promise<void> => {
   await step('verify', assertLooksLikeOsb);
   await step('close', () => sqlite.closeSync());
 
-  await step('clear live', () => {
-    for (const file of databaseFiles(directory, DATABASE_NAME)) {
-      if (file.exists) file.delete();
-    }
+  const previous = new File(directory, PREVIOUS);
+
+  await step('set aside', async () => {
+    if (previous.exists) previous.delete();
+
+    const live = new File(directory, DATABASE_NAME);
+    if (live.exists) await live.move(previous);
   });
 
-  await step('install', () =>
-    new File(directory, STAGED).move(new File(directory, DATABASE_NAME)),
-  );
+  try {
+    await step('install', () =>
+      new File(directory, STAGED).move(new File(directory, DATABASE_NAME)),
+    );
+  } catch (error) {
+    if (previous.exists)
+      await previous.move(new File(directory, DATABASE_NAME));
+    throw error;
+  }
+
+  await step('tidy', () => {
+    if (previous.exists) previous.delete();
+
+    for (const suffix of ['-wal', '-shm']) {
+      const sidecar = new File(directory, `${DATABASE_NAME}${suffix}`);
+      if (sidecar.exists) sidecar.delete();
+    }
+  });
 };
 
 export const reloadAfterRestore = (): boolean => {
