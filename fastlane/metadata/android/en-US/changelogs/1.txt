@@ -1,0 +1,8 @@
+First release.
+
+• Accounts, categories, budgets and reports
+• Multi-currency with exact integer amounts
+• Local-first: no account, no tracking, no network by default
+• Import from a Bluecoins backup
+• Light and dark themes, selectable accent, colour vision modes
+• App lock with a PIN or password, and biometrics

@@ -19,8 +19,8 @@ google-services.json
 GoogleService-Info.plist
 
 # --- native builds ---
-android/
-ios/
+/android/
+/ios/
 *.log
 
 # --- os / editor ---
