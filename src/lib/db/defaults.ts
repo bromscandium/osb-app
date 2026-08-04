@@ -36,6 +36,7 @@ export const DEFAULT_ACCOUNT_TYPES: {
   { name: 'Cryptocurrency', group: 'asset', icon: 'Wallet' },
   { name: 'Credit card', group: 'liability', icon: 'Wallet' },
   { name: 'Loan', group: 'liability', icon: 'Wallet' },
+  { name: 'Other', group: 'asset', icon: 'Shapes' },
 ];
 
 export const ensureLookupData = async (): Promise<void> => {
@@ -47,16 +48,19 @@ export const ensureLookupData = async (): Promise<void> => {
     await db.insert(currencies).values(DEFAULT_CURRENCIES);
   }
 
-  const [typeCount] = await db
-    .select({ total: sql<number>`count(*)` })
+  const existingTypes = await db
+    .select({ name: accountTypes.name })
     .from(accountTypes);
 
-  if ((typeCount?.total ?? 0) === 0) {
+  const known = new Set(existingTypes.map((type) => type.name));
+  const missing = DEFAULT_ACCOUNT_TYPES.filter((type) => !known.has(type.name));
+
+  if (missing.length > 0) {
     await db.insert(accountTypes).values(
-      DEFAULT_ACCOUNT_TYPES.map((type, index) => ({
+      missing.map((type, index) => ({
         id: newId(),
         ...type,
-        sortOrder: index,
+        sortOrder: existingTypes.length + index,
       })),
     );
   }

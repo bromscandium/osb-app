@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, SectionList, View } from 'react-native';
 
+import { Icon } from '@/components/icons/icon';
 import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
 import { CustomFab } from '@/components/customs/CustomFab';
 import { CustomSegmented } from '@/components/customs/CustomSegmented';
@@ -15,24 +16,42 @@ import { categoryLabel } from '@/features/categories/system';
 import { toCategorySections } from '@/features/categories/tree';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { LAYOUT } from '@/lib/spacing';
+import { useTheme } from '@/lib/theme';
 
 const INDENT_PER_LEVEL = 18;
 
 const CategoriesScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
 
   const [kind, setKind] = useState<CategoryKind>('expense');
+  const [showArchived, setShowArchived] = useState(false);
 
   const { data } = useLiveQuery(categoryListQuery);
   const sections = useMemo(
-    () => toCategorySections(data ?? [], kind),
-    [data, kind],
+    () => toCategorySections(data ?? [], kind, showArchived),
+    [data, kind, showArchived],
   );
 
   return (
     <DrawerScreen
       title={t('settings.categories')}
+      action={
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('common.archived')}
+          accessibilityState={{ selected: showArchived }}
+          onPress={() => setShowArchived((current) => !current)}
+          className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+        >
+          <Icon
+            name="Archive"
+            size={20}
+            color={showArchived ? theme.primary : theme.mutedForeground}
+          />
+        </Pressable>
+      }
       headerBelow={
         <CustomSegmented
           value={kind}

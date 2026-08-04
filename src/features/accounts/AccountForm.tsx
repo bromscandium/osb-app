@@ -4,12 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomColorField } from '@/components/customs/CustomColorField';
+import { CustomFormActions } from '@/components/customs/CustomFormActions';
 import { CustomField } from '@/components/customs/CustomField';
 import { CustomIconField } from '@/components/customs/CustomIconField';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
-import { Button } from '@/components/ui/button';
 import { currencyName } from '@/features/data/currency-names';
 import { currencies, db } from '@/lib/db';
 import { parseAmountInput } from '@/lib/money';
@@ -180,16 +180,12 @@ export const AccountForm = ({
         </View>
       </CustomSection>
 
-      <View className="gap-2">
-        <Button label={submitLabel} onPress={() => void submit()} />
-        {onArchive ? (
-          <Button
-            variant="destructive"
-            label={t('accounts.archive')}
-            onPress={() => void onArchive()}
-          />
-        ) : null}
-      </View>
+      <CustomFormActions
+        submitLabel={submitLabel}
+        onSubmit={() => void submit()}
+        destructiveLabel={onArchive ? t('accounts.archive') : undefined}
+        onDestructive={onArchive ? () => void onArchive() : undefined}
+      />
     </View>
   );
 };

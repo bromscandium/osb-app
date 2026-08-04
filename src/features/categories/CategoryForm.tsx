@@ -5,12 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomColorField } from '@/components/customs/CustomColorField';
+import { CustomFormActions } from '@/components/customs/CustomFormActions';
 import { CustomField } from '@/components/customs/CustomField';
 import { CustomIconField } from '@/components/customs/CustomIconField';
-import { CustomOptionList } from '@/components/customs/CustomOptionList';
+import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSection } from '@/components/customs/CustomSection';
-import { Button } from '@/components/ui/button';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import {
   iconChoices,
@@ -94,16 +94,16 @@ export const CategoryForm = ({
 
   return (
     <View className="gap-4">
-      <CustomSection title={t('categories.kind')}>
-        <CustomOptionList
-          selected={form.kind}
-          onSelect={(kind) => setForm((current) => ({ ...current, kind }))}
-          options={categoryKinds.map((kind) => ({
-            value: kind,
-            label: t(`categories.kinds.${kind}`),
-          }))}
-        />
-      </CustomSection>
+      <CustomSegmented
+        value={form.kind}
+        onChange={(kind) =>
+          setForm((current) => ({ ...current, kind, parentId: null }))
+        }
+        options={categoryKinds.map((kind) => ({
+          value: kind,
+          label: t(`categories.kinds.${kind}`),
+        }))}
+      />
 
       <CustomSection>
         <View className="gap-3">
@@ -162,16 +162,16 @@ export const CategoryForm = ({
         </View>
       </CustomSection>
 
-      <View className="gap-2">
-        <Button label={submitLabel} onPress={() => void submit()} />
-        {onArchive && !system ? (
-          <Button
-            variant="destructive"
-            label={t('categories.archive')}
-            onPress={() => void onArchive()}
-          />
-        ) : null}
-      </View>
+      <CustomFormActions
+        submitLabel={submitLabel}
+        onSubmit={() => void submit()}
+        destructiveLabel={
+          onArchive && !system ? t('categories.archive') : undefined
+        }
+        onDestructive={
+          onArchive && !system ? () => void onArchive() : undefined
+        }
+      />
     </View>
   );
 };

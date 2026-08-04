@@ -1,9 +1,10 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, SectionList, View } from 'react-native';
 
+import { Icon } from '@/components/icons/icon';
 import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
 import { CustomFab } from '@/components/customs/CustomFab';
 import { Screen } from '@/components/layout/screen';
@@ -14,6 +15,7 @@ import { Text } from '@/components/ui/text';
 import { accountBalance, netWorth } from '@/features/accounts/balance';
 import { accountListQuery } from '@/features/accounts/queries';
 import { formatMoney } from '@/lib/money';
+import { useTheme } from '@/lib/theme';
 import type { AccountGroup } from '@/lib/db';
 
 const GROUP_LABELS = {
@@ -24,6 +26,8 @@ const GROUP_LABELS = {
 
 const AccountsScreen = () => {
   const { t, i18n } = useTranslation();
+  const theme = useTheme();
+  const [showArchived, setShowArchived] = useState(false);
   const router = useRouter();
   const locale = i18n.language;
   const { data } = useLiveQuery(accountListQuery);
@@ -31,7 +35,7 @@ const AccountsScreen = () => {
   const rows = useMemo(
     () =>
       (data ?? [])
-        .filter((account) => !account.archived)
+        .filter((account) => Boolean(account.archived) === showArchived)
         .map((account) => ({
           ...account,
           balance: accountBalance({
@@ -41,7 +45,7 @@ const AccountsScreen = () => {
             incoming: account.incoming,
           }),
         })),
-    [data],
+    [data, showArchived],
   );
 
   const totals = useMemo(
@@ -72,6 +76,21 @@ const AccountsScreen = () => {
     <Screen
       leading={<DrawerButton label={t('common.menu')} />}
       title={t('tabs.accounts')}
+      action={
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('common.archived')}
+          accessibilityState={{ selected: showArchived }}
+          onPress={() => setShowArchived((current) => !current)}
+          className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+        >
+          <Icon
+            name="Archive"
+            size={20}
+            color={showArchived ? theme.primary : theme.mutedForeground}
+          />
+        </Pressable>
+      }
     >
       {rows.length === 0 ? (
         <EmptyState

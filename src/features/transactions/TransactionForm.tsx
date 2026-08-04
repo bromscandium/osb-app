@@ -13,6 +13,8 @@ import { SplitEditor } from './SplitEditor';
 import { emptyPart, isBalanced, usableParts, type SplitPart } from './split';
 import { newId } from '@/lib/id';
 import { toMicros, parseAmountInput } from '@/lib/money';
+import { categoryLabel } from '@/features/categories/system';
+import { parentChoices } from '@/features/categories/tree';
 import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { Button } from '@/components/ui/button';
@@ -103,10 +105,14 @@ export const TransactionForm = ({
 
   const categoryOptions = useMemo(
     () =>
-      (categoryRows ?? [])
-        .filter((category) => !category.archived && category.parentId !== null)
-        .map((category) => ({ value: category.id, label: category.name })),
-    [categoryRows],
+      parentChoices(
+        categoryRows ?? [],
+        form.type === 'income' ? 'income' : 'expense',
+      ).map((choice) => ({
+        value: choice.id,
+        label: `${'\u2007'.repeat((choice.depth - 1) * 2)}${categoryLabel(choice.id, choice.name, t)}`,
+      })),
+    [categoryRows, form.type, t],
   );
 
   const currencyOptions = useMemo(

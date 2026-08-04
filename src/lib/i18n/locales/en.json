@@ -21,7 +21,8 @@
     "icon": "Icon",
     "color": "Colour",
     "back": "Back",
-    "noResults": "Nothing found"
+    "noResults": "Nothing found",
+    "archived": "Archived"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -327,7 +328,8 @@
     "aiKey": "Gemini API key",
     "aiKeyHint": "Stored in the device keystore. No key ships with the app.",
     "about": "About",
-    "version": "Version"
+    "version": "Version",
+    "faq": "FAQ"
   },
   "about": {
     "author": "Author",
@@ -405,5 +407,9 @@
   },
   "errors": {
     "migrationFailed": "Database migration failed"
+  },
+  "faq": {
+    "empty": "Nothing here yet.",
+    "emptyHint": "Answers to common questions will live here."
   }
 }

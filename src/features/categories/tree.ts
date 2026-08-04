@@ -23,9 +23,10 @@ export const MAX_CATEGORY_DEPTH = 4;
 export const toCategorySections = (
   all: readonly Category[],
   kind?: CategoryKind,
+  archived = false,
 ): CategorySection[] => {
   const visible = all
-    .filter((category) => !category.archived)
+    .filter((category) => Boolean(category.archived) === archived)
     .filter((category) => (kind ? category.kind === kind : true));
 
   const childrenByParent = new Map<string, Category[]>();

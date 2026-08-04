@@ -21,6 +21,8 @@ export const ICON_NAMES = [
   'Bitcoin',
   'Coins',
   'LayoutDashboard',
+  'CircleHelp',
+  'Archive',
   'CreditCard',
   'HandCoins',
   'PiggyBank',
