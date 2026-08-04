@@ -15,6 +15,7 @@ import {
   AUTHOR,
   AUTHOR_URL,
   AUTHOR_SITE_URL,
+  CONTACT_EMAIL,
 } from '@/lib/project';
 
 const AboutScreen = () => {
@@ -44,6 +45,14 @@ const AboutScreen = () => {
             <Text variant="caption">{t('about.maintainer')}</Text>
           </View>
           <Text variant="caption">{t('about.authorHint')}</Text>
+        </CustomSection>
+
+        <CustomSection title={t('about.contact')} hint={CONTACT_EMAIL}>
+          <Button
+            variant="outline"
+            label={t('about.writeToAuthor')}
+            onPress={() => void Linking.openURL(`mailto:${CONTACT_EMAIL}`)}
+          />
         </CustomSection>
 
         <CustomSection title={t('about.source')} hint={t('about.sourceHint')}>

@@ -20,6 +20,7 @@ export const categories = sqliteTable(
       (): AnySQLiteColumn => categories.id,
       { onDelete: 'set null' },
     ),
+    description: text('description'),
     icon: text('icon'),
     color: text('color'),
     archived: boolean('archived'),

@@ -37,6 +37,10 @@ export const DEFAULT_VISIBLE_TABS = [
 export const MAX_VISIBLE_TABS = 5;
 export const MIN_VISIBLE_TABS = 2;
 
+export const tabTitleKey = (name: string): TranslationKey =>
+  TAB_DEFINITIONS.find((tab) => tab.name === name)?.labelKey ??
+  DASHBOARD_TITLE_KEY;
+
 export const definitionFor = (name: string): TabDefinition | undefined =>
   TAB_DEFINITIONS.find((tab) => tab.name === name);
 

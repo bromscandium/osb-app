@@ -24,9 +24,9 @@ export const useDailyRates = (enabled: boolean): void => {
 
       try {
         const table = await refreshIfStale(baseCurrency);
-        if (table) toast(t('rates.updated'));
+        if (table) toast(t('rates.updated'), 'success');
       } catch {
-        toast(t('rates.unavailable'), 'destructive');
+        toast(t('rates.unavailable'), 'error');
       }
     };
 

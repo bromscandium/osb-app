@@ -7,8 +7,8 @@ import { View } from 'react-native';
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
 import { Screen } from '@/components/layout/screen';
 import { Button } from '@/components/ui/button';
+import { CustomSecretField } from '@/components/customs/CustomSecretField';
 import { CustomSection } from '@/components/customs/CustomSection';
-import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import {
   minimumLength,
@@ -50,7 +50,7 @@ const PinSetupScreen = () => {
   };
 
   return (
-    <Screen title={t('security.setUpTitle')}>
+    <Screen back title={t('security.setUpTitle')}>
       <View className="gap-4 px-4">
         <CustomSection title={t('security.method')}>
           <CustomOptionList
@@ -73,34 +73,32 @@ const PinSetupScreen = () => {
 
         <CustomSection>
           <View className="gap-3">
-            <View className="gap-1">
-              <Text variant="label">{t('security.enterNew')}</Text>
-              <Input
-                value={secret}
-                onChangeText={(value) => {
-                  setSecretValue(value);
-                  setError(null);
-                }}
-                secureTextEntry
-                autoFocus
-                keyboardType={kind === 'pin' ? 'number-pad' : 'default'}
-                maxLength={kind === 'pin' ? 12 : 64}
-              />
-            </View>
+            <CustomSecretField
+              label={t('security.enterNew')}
+              revealLabel={t('security.reveal')}
+              hideLabel={t('security.hide')}
+              value={secret}
+              onChangeText={(value) => {
+                setSecretValue(value);
+                setError(null);
+              }}
+              autoFocus
+              keyboardType={kind === 'pin' ? 'number-pad' : 'default'}
+              maxLength={kind === 'pin' ? 12 : 64}
+            />
 
-            <View className="gap-1">
-              <Text variant="label">{t('security.confirmNew')}</Text>
-              <Input
-                value={confirmation}
-                onChangeText={(value) => {
-                  setConfirmation(value);
-                  setError(null);
-                }}
-                secureTextEntry
-                keyboardType={kind === 'pin' ? 'number-pad' : 'default'}
-                maxLength={kind === 'pin' ? 12 : 64}
-              />
-            </View>
+            <CustomSecretField
+              label={t('security.confirmNew')}
+              revealLabel={t('security.reveal')}
+              hideLabel={t('security.hide')}
+              value={confirmation}
+              onChangeText={(value) => {
+                setConfirmation(value);
+                setError(null);
+              }}
+              keyboardType={kind === 'pin' ? 'number-pad' : 'default'}
+              maxLength={kind === 'pin' ? 12 : 64}
+            />
 
             {error ? (
               <Text variant="caption" tone="destructive">

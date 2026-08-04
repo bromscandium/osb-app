@@ -13,11 +13,15 @@ import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
 import { AUTHOR, AUTHOR_URL } from '@/lib/project';
 import { SPACE } from '@/lib/spacing';
 import { useTheme } from '@/lib/theme';
+import { usePreferencesStore } from '@/store/preferences';
 import { cn } from '@/lib/utils';
 
 interface Props {
   state: { routeNames: string[]; index: number };
-  navigation: { navigate: (name: string) => void };
+  navigation: {
+    navigate: (name: string) => void;
+    closeDrawer?: () => void;
+  };
 }
 
 export const DrawerContent = ({ state, navigation }: Props) => {
@@ -25,6 +29,7 @@ export const DrawerContent = ({ state, navigation }: Props) => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const keepDrawerOpen = usePreferencesStore((state) => state.keepDrawerOpen);
   const activeName = state.routeNames[state.index];
 
   return (
@@ -60,13 +65,17 @@ export const DrawerContent = ({ state, navigation }: Props) => {
                 key={entry.name}
                 accessibilityRole="button"
                 accessibilityState={{ selected: active }}
-                onPress={() =>
-                  entry.href
-                    ? router.push(
-                        entry.href as Parameters<typeof router.push>[0],
-                      )
-                    : navigation.navigate(entry.name)
-                }
+                onPress={() => {
+                  if (entry.href) {
+                    router.push(
+                      entry.href as Parameters<typeof router.push>[0],
+                    );
+                  } else {
+                    navigation.navigate(entry.name);
+                  }
+
+                  if (!keepDrawerOpen) navigation.closeDrawer?.();
+                }}
                 className={cn(
                   'mx-2 flex-row items-center gap-3 rounded-lg px-3 py-3 active:opacity-70',
                   active && 'bg-secondary',

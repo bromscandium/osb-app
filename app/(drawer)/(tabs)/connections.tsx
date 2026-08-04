@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { Screen } from '@/components/layout/screen';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
-import { DASHBOARD_TITLE_KEY } from '@/features/navigation/tab-config';
+import { tabTitleKey } from '@/features/navigation/tab-config';
 import { Text } from '@/components/ui/text';
 import { LAYOUT } from '@/lib/spacing';
 
@@ -17,7 +17,7 @@ const ConnectionsScreen = () => {
       edges={{ bottom: false }}
       className={LAYOUT.screen}
       leading={<DrawerButton label={t('common.menu')} />}
-      title={t(DASHBOARD_TITLE_KEY)}
+      title={t(tabTitleKey('connections'))}
     >
       <View className="gap-4">
         <CustomSection

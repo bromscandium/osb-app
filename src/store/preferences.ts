@@ -32,6 +32,7 @@ const KEYS = {
   colorVision: 'preferences.colorVision',
   surfaceMode: 'preferences.surfaceMode',
   baseCurrency: 'preferences.baseCurrency',
+  keepDrawerOpen: 'preferences.keepDrawerOpen',
   customHue: 'preferences.customHue',
   visibleTabs: 'preferences.visibleTabs',
 } as const;
@@ -46,6 +47,7 @@ interface PreferencesState {
   colorVision: ColorVisionMode;
   surfaceMode: SurfaceMode;
   baseCurrency: string;
+  keepDrawerOpen: boolean;
   customHue: number;
   visibleTabs: string[];
   hydrate: () => Promise<void>;
@@ -57,6 +59,7 @@ interface PreferencesState {
   setColorVision: (mode: ColorVisionMode) => Promise<void>;
   setSurfaceMode: (mode: SurfaceMode) => Promise<void>;
   setBaseCurrency: (code: string) => Promise<void>;
+  setKeepDrawerOpen: (value: boolean) => Promise<void>;
   setCustomHue: (hue: number) => Promise<void>;
   setVisibleTabs: (tabs: readonly string[]) => Promise<void>;
 }
@@ -80,6 +83,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   colorVision: 'default',
   surfaceMode: 'tinted',
   baseCurrency: DEFAULT_BASE_CURRENCY,
+  keepDrawerOpen: false,
   customHue: DEFAULT_CUSTOM_HUE,
   visibleTabs: DEFAULT_VISIBLE_TABS,
 
@@ -93,6 +97,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       colorVision,
       surfaceMode,
       baseCurrency,
+      keepDrawerOpen,
       customHue,
       visibleTabs,
     ] = await Promise.all([
@@ -104,6 +109,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       readSetting(KEYS.colorVision),
       readSetting(KEYS.surfaceMode),
       readSetting(KEYS.baseCurrency),
+      readSetting(KEYS.keepDrawerOpen),
       readSetting(KEYS.customHue),
       readSetting(KEYS.visibleTabs),
     ]);
@@ -118,6 +124,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       colorVision: oneOf(colorVisionModes, colorVision, 'default'),
       surfaceMode: oneOf(surfaceModes, surfaceMode, 'tinted'),
       baseCurrency: baseCurrency ?? DEFAULT_BASE_CURRENCY,
+      keepDrawerOpen: keepDrawerOpen === 'true',
       customHue: customHue
         ? normaliseHue(Number(customHue))
         : DEFAULT_CUSTOM_HUE,
@@ -161,6 +168,11 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   setSurfaceMode: async (surfaceMode) => {
     set({ surfaceMode });
     await writeSetting(KEYS.surfaceMode, surfaceMode);
+  },
+
+  setKeepDrawerOpen: async (keepDrawerOpen) => {
+    set({ keepDrawerOpen });
+    await writeSetting(KEYS.keepDrawerOpen, String(keepDrawerOpen));
   },
 
   setBaseCurrency: async (baseCurrency) => {

@@ -37,11 +37,24 @@ const CategoriesScreen = () => {
             <Pressable
               accessibilityRole="button"
               onPress={() => router.push(`/category/${section.key}`)}
-              className="bg-background pb-1 pt-4 active:opacity-70"
+              className="flex-row items-center gap-3 bg-background pb-2 pt-5 active:opacity-70"
             >
-              <Text variant="label" tone="muted">
-                {section.title}
-              </Text>
+              <CustomEntityBadge
+                name={categoryLabel(section.key, section.title, t)}
+                icon={section.icon}
+                color={section.color}
+                fallback="Shapes"
+                size={34}
+              />
+              <View className="flex-1">
+                <Text variant="label">
+                  {categoryLabel(section.key, section.title, t)}
+                </Text>
+                <Text variant="caption">
+                  {section.description ??
+                    t('categories.childCount', { count: section.data.length })}
+                </Text>
+              </View>
             </Pressable>
           )}
           renderItem={({ item }) => (
@@ -50,17 +63,20 @@ const CategoriesScreen = () => {
               onPress={() => router.push(`/category/${item.id}`)}
               className="border-b border-border py-3 active:opacity-70"
             >
-              <View className="flex-row items-center gap-3">
+              <View className="flex-row items-center gap-3 pl-6">
                 <CustomEntityBadge
                   name={categoryLabel(item.id, item.name, t)}
                   icon={item.icon}
                   color={item.color}
                   fallback="Shapes"
-                  size={30}
+                  size={28}
                 />
-                <Text className="flex-1">
-                  {categoryLabel(item.id, item.name, t)}
-                </Text>
+                <View className="flex-1">
+                  <Text>{categoryLabel(item.id, item.name, t)}</Text>
+                  {item.description ? (
+                    <Text variant="caption">{item.description}</Text>
+                  ) : null}
+                </View>
                 <Text variant="caption">
                   {t(`categories.kinds.${item.kind}`)}
                 </Text>

@@ -4,12 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
+import { CustomSecretField } from '@/components/customs/CustomSecretField';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { useToast } from '@/components/customs/CustomToast';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { currencyName } from '@/features/data/currency-names';
 import { currencyListQuery } from '@/features/data/queries';
@@ -110,8 +110,8 @@ const CurrencyScreen = () => {
             label={t('rates.refresh')}
             onPress={() => {
               void refresh(baseCurrency)
-                .then(() => toast(t('rates.updated')))
-                .catch(() => toast(t('rates.unavailable'), 'destructive'));
+                .then(() => toast(t('rates.updated'), 'success'))
+                .catch(() => toast(t('rates.unavailable'), 'error'));
             }}
           />
 
@@ -127,14 +127,13 @@ const CurrencyScreen = () => {
           {kind === 'metal' ? (
             <View className="gap-2">
               <Text variant="caption">{t('currency.metalsKeyHint')}</Text>
-              <Input
+              <CustomSecretField
+                revealLabel={t('security.reveal')}
+                hideLabel={t('security.hide')}
                 value={metalsKey}
                 onChangeText={setMetalsKey}
                 onBlur={() => void writeMetalsKey(metalsKey)}
                 placeholder={t('currency.metalsKey')}
-                autoCapitalize="none"
-                autoCorrect={false}
-                secureTextEntry
               />
             </View>
           ) : null}

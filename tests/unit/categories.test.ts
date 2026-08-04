@@ -12,6 +12,7 @@ const category = (overrides: Partial<Category> & { id: string }): Category => ({
   parentId: null,
   icon: null,
   color: null,
+  description: null,
   archived: false,
   sortOrder: 0,
   ...overrides,

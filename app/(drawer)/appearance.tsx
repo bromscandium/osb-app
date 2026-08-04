@@ -50,6 +50,8 @@ const AppearanceScreen = () => {
     setSurfaceMode,
     setCustomHue,
     setVisibleTabs,
+    keepDrawerOpen,
+    setKeepDrawerOpen,
   } = usePreferencesStore();
 
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -133,6 +135,18 @@ const AppearanceScreen = () => {
               value: mode,
               label: t(`appearance.colorVisions.${mode}`),
             }))}
+          />
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.drawer')}
+          hint={t('appearance.drawerHint')}
+        >
+          <CustomToggleRow
+            label={t('appearance.keepDrawerOpen')}
+            hint={t('appearance.keepDrawerOpenHint')}
+            value={keepDrawerOpen}
+            onValueChange={(value) => void setKeepDrawerOpen(value)}
           />
         </CustomSection>
 

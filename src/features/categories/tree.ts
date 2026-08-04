@@ -1,6 +1,9 @@
 import type { Category } from '@/lib/db';
 
 export interface CategorySection {
+  icon: string | null;
+  color: string | null;
+  description: string | null;
   key: string;
   title: string;
   data: Category[];
@@ -28,6 +31,9 @@ export const toCategorySections = (
   return roots.map((root) => ({
     key: root.id,
     title: root.name,
+    icon: root.icon,
+    color: root.color,
+    description: root.description,
     data: (childrenByParent.get(root.id) ?? []).sort(bySortOrder),
   }));
 };

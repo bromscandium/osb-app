@@ -26,6 +26,7 @@ import { isSystemCategory } from './system';
 
 export interface CategoryFormState {
   name: string;
+  description: string;
   kind: CategoryKind;
   parentId: string | null;
   icon: IconName | null;
@@ -85,6 +86,7 @@ export const CategoryForm = ({
 
     await onSubmit({
       name: form.name,
+      description: form.description.trim() || null,
       kind: form.kind,
       parentId: form.parentId,
       icon,
@@ -115,6 +117,14 @@ export const CategoryForm = ({
               setError('');
             }}
             error={error}
+          />
+
+          <CustomField
+            label={t('categories.description')}
+            value={form.description}
+            onChangeText={(value) =>
+              setForm((current) => ({ ...current, description: value }))
+            }
           />
 
           <CustomIconField

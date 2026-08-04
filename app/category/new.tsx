@@ -15,6 +15,7 @@ const NewCategoryScreen = () => {
         submitLabel={t('common.save')}
         initial={{
           name: '',
+          description: '',
           kind: 'expense',
           parentId: null,
           icon: null,

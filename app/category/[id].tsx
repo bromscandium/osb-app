@@ -50,6 +50,7 @@ const CategoryDetailScreen = () => {
         excludeId={data.id}
         initial={{
           name: data.name,
+          description: data.description ?? '',
           kind: data.kind,
           parentId: data.parentId,
           icon: asIconName(data.icon),

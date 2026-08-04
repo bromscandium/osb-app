@@ -7,6 +7,7 @@ export const categoryListQuery = db.select().from(categories);
 
 export interface CategoryValues {
   name: string;
+  description: string | null;
   kind: CategoryKind;
   parentId: string | null;
   icon: string | null;
@@ -21,6 +22,7 @@ export const createCategory = async (
   await db.insert(categories).values({
     id,
     name: values.name.trim(),
+    description: values.description?.trim() || null,
     kind: values.kind,
     parentId: values.parentId,
     icon: values.icon,
@@ -38,6 +40,7 @@ export const updateCategory = (
     .update(categories)
     .set({
       name: values.name.trim(),
+      description: values.description?.trim() || null,
       kind: values.kind,
       parentId: values.parentId,
       icon: values.icon,

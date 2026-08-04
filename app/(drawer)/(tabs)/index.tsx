@@ -8,7 +8,7 @@ import { CustomFab } from '@/components/customs/CustomFab';
 import { CustomSearchBar } from '@/components/customs/CustomSearchBar';
 import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
 import { Screen } from '@/components/layout/screen';
-import { DASHBOARD_TITLE_KEY } from '@/features/navigation/tab-config';
+import { tabTitleKey } from '@/features/navigation/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/empty-state';
 import { Text } from '@/components/ui/text';
@@ -60,7 +60,7 @@ const TransactionsScreen = () => {
     <Screen
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
-      title={t(DASHBOARD_TITLE_KEY)}
+      title={t(tabTitleKey('index'))}
     >
       {sections.length === 0 ? (
         <EmptyState

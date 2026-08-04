@@ -9,10 +9,11 @@ import { Animated, Easing, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/text';
+import { useTheme, type Palette } from '@/lib/theme';
 import { LAYOUT } from '@/lib/spacing';
 import { cn } from '@/lib/utils';
 
-export type ToastTone = 'default' | 'destructive';
+export type ToastTone = 'success' | 'error' | 'info';
 
 interface Toast {
   message: string;
@@ -28,14 +29,21 @@ const HEADER_CENTRE = 38;
 const TOAST_HEIGHT = 38;
 const LEAVE_IN = 200;
 
+const TONE_COLOURS: Record<ToastTone, (palette: Palette) => string> = {
+  success: (palette) => palette.income,
+  error: (palette) => palette.destructive,
+  info: (palette) => palette.warning,
+};
+
 export const useToast = (): Show => useContext(ToastContext);
 
 export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
   const insets = useSafeAreaInsets();
+  const theme = useTheme();
   const [toast, setToast] = useState<Toast | null>(null);
   const [progress] = useState(() => new Animated.Value(0));
 
-  const show = useCallback<Show>((message, tone = 'default') => {
+  const show = useCallback<Show>((message, tone = 'info') => {
     setToast({ message, tone });
   }, []);
 
@@ -87,10 +95,13 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
           }}
           className={cn('items-end', LAYOUT.screenX)}
         >
-          <View className="rounded-full border border-border bg-card px-4 py-2.5">
+          <View
+            className="rounded-full border bg-card px-4 py-2.5"
+            style={{ borderColor: TONE_COLOURS[toast.tone](theme) }}
+          >
             <Text
               variant="caption"
-              tone={toast.tone === 'destructive' ? 'destructive' : 'default'}
+              style={{ color: TONE_COLOURS[toast.tone](theme) }}
             >
               {toast.message}
             </Text>

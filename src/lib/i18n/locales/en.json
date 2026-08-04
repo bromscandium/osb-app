@@ -162,7 +162,9 @@
     },
     "newParent": "New parent category",
     "other": "Other",
-    "otherHint": "Where anything uncategorised goes. It cannot be removed."
+    "otherHint": "Where anything uncategorised goes. It cannot be removed.",
+    "childCount": "{{count}} inside",
+    "description": "Description"
   },
   "tags": {
     "empty": "No tags yet",
@@ -212,7 +214,8 @@
       "amber": "Amber",
       "orange": "Orange",
       "slate": "Slate",
-      "custom": "Custom"
+      "custom": "Custom",
+      "graphite": "Graphite"
     },
     "saturation": "Saturation",
     "saturations": {
@@ -248,7 +251,11 @@
     "textSizeHint": "The size of every label and amount.",
     "previewHint": "See the current theme applied to real components.",
     "baseCurrency": "Base currency",
-    "baseCurrencyHint": "Totals and reports are shown in this currency."
+    "baseCurrencyHint": "Totals and reports are shown in this currency.",
+    "drawer": "Menu",
+    "drawerHint": "How the side menu behaves when you open a page.",
+    "keepDrawerOpen": "Keep the menu open",
+    "keepDrawerOpenHint": "The page changes behind it instead of the menu closing."
   },
   "ai": {
     "empty": "AI features are off",
@@ -292,7 +299,9 @@
       "tooShort": "Use at least {{count}} characters.",
       "notNumeric": "A PIN can contain digits only.",
       "mismatch": "The two entries do not match."
-    }
+    },
+    "reveal": "Show",
+    "hide": "Hide"
   },
   "settings": {
     "title": "Settings",
@@ -327,7 +336,9 @@
     "licenceHint": "Released under the MIT licence.",
     "madeBy": "Made by {{author}}",
     "madeByPrefix": "Made by ",
-    "openSite": "Portfolio"
+    "openSite": "Portfolio",
+    "contact": "Contact",
+    "writeToAuthor": "Write to the author"
   },
   "data": {
     "importTitle": "Import",

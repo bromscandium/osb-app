@@ -49,6 +49,7 @@ export interface Palette {
   muted: string;
   mutedForeground: string;
   destructive: string;
+  warning: string;
   primary: string;
   accent: string;
   income: string;
@@ -70,13 +71,13 @@ interface SurfaceRecipe {
 
 const RECIPES: Record<ResolvedScheme, SurfaceRecipe> = {
   light: {
-    background: { s: 20, l: 99 },
-    card: { s: 25, l: 100 },
-    cardElevated: { s: 22, l: 97 },
-    border: { s: 14, l: 89 },
-    muted: { s: 18, l: 96 },
-    mutedForeground: { s: 8, l: 43 },
-    foreground: { s: 22, l: 10 },
+    background: { s: 44, l: 97 },
+    card: { s: 38, l: 100 },
+    cardElevated: { s: 40, l: 94 },
+    border: { s: 28, l: 86 },
+    muted: { s: 34, l: 93 },
+    mutedForeground: { s: 14, l: 42 },
+    foreground: { s: 30, l: 10 },
   },
   dark: {
     background: { s: 14, l: 7 },
@@ -93,7 +94,13 @@ const MONOCHROME: Record<
   ResolvedScheme,
   Omit<
     Palette,
-    'primary' | 'accent' | 'income' | 'expense' | 'transfer' | 'destructive'
+    | 'primary'
+    | 'accent'
+    | 'income'
+    | 'expense'
+    | 'transfer'
+    | 'destructive'
+    | 'warning'
   >
 > = {
   light: {
@@ -150,6 +157,10 @@ export const buildPalette = (
     ...surfaces,
     destructive: adjustSaturation(
       scheme === 'dark' ? '#D45151' : '#C63333',
+      factor,
+    ),
+    warning: adjustSaturation(
+      scheme === 'dark' ? '#FBBF24' : '#B45309',
       factor,
     ),
     primary: adjustSaturation(accentPair.primary, factor),
