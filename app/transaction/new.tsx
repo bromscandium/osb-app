@@ -1,9 +1,11 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/screen';
 import { TransactionForm } from '@/features/transactions/TransactionForm';
 import { partAmount } from '@/features/transactions/split';
+import { setTransactionTags } from '@/features/tags/queries';
 import {
   createSplitTransaction,
   createTransaction,
@@ -13,6 +15,7 @@ import {
 const NewTransactionScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const [tagIds, setTagIds] = useState<string[]>([]);
 
   return (
     <Screen scroll back title={t('transactions.new')} className="px-4">
@@ -41,8 +44,11 @@ const NewTransactionScreen = () => {
           );
           router.back();
         }}
+        tagIds={tagIds}
+        onTagsChange={setTagIds}
         onSubmit={async (values, payeeName) => {
-          await createTransaction(values, payeeName);
+          const id = await createTransaction(values, payeeName);
+          await setTransactionTags(id, tagIds);
           router.back();
         }}
       />

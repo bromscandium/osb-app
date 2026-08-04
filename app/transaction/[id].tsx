@@ -1,9 +1,15 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { View } from 'react-native';
 
+import { CustomLoader } from '@/components/customs/CustomLoader';
 import { Screen } from '@/components/layout/screen';
+import {
+  setTransactionTags,
+  tagIdsForTransaction,
+} from '@/features/tags/queries';
 import { EmptyState } from '@/components/states/empty-state';
 import { TransactionForm } from '@/features/transactions/TransactionForm';
 import {
@@ -12,24 +18,28 @@ import {
   updateTransaction,
 } from '@/features/transactions/queries';
 import { fromMicros, microsFromRaw } from '@/lib/money';
-import { useTheme } from '@/lib/theme';
 
 const TransactionDetailScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
+
+  const [tagIds, setTagIds] = useState<string[]>([]);
 
   const { data, isPending } = useQuery({
     queryKey: ['transaction', id],
     queryFn: () => findTransaction(id),
   });
 
+  useEffect(() => {
+    void tagIdsForTransaction(id).then(setTagIds);
+  }, [id]);
+
   if (isPending) {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={theme.primary} />
+          <CustomLoader />
         </View>
       </Screen>
     );
@@ -58,8 +68,11 @@ const TransactionDetailScreen = () => {
           payeeName: '',
           note: data.note ?? '',
         }}
+        tagIds={tagIds}
+        onTagsChange={setTagIds}
         onSubmit={async (values, payeeName) => {
           await updateTransaction(data.id, values, payeeName);
+          await setTransactionTags(data.id, tagIds);
           router.back();
         }}
         onDelete={async () => {

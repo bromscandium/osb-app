@@ -24,7 +24,8 @@
     "noResults": "Nothing found",
     "archived": "Archived",
     "restore": "Restore",
-    "now": "Now"
+    "now": "Now",
+    "archive": "Archive"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -109,7 +110,9 @@
     "splitBalanced": "The parts add up.",
     "splitRemaining": "{{amount}} left to assign",
     "filterTransfers": "Transferred to",
-    "time": "Time"
+    "time": "Time",
+    "tags": "Tags",
+    "tagsPlaceholder": "No tags"
   },
   "accounts": {
     "title": "Accounts",
@@ -140,7 +143,24 @@
     "empty": "No budgets yet",
     "emptyHint": "Set a limit on a category to see it here.",
     "remaining": "{{amount}} left",
-    "overspent": "{{amount}} over"
+    "overspent": "{{amount}} over",
+    "new": "New budget",
+    "edit": "Edit budget",
+    "category": "Category",
+    "amount": "Amount",
+    "daysLeft": "{{count}} days left",
+    "periods": {
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "quarterly": "Quarterly",
+      "yearly": "Yearly"
+    },
+    "errors": {
+      "category": "Choose a category to budget.",
+      "amount": "The amount must be above zero."
+    },
+    "account": "Account",
+    "allAccounts": "All accounts"
   },
   "reports": {
     "title": "Reports",
@@ -179,7 +199,16 @@
   },
   "tags": {
     "empty": "No tags yet",
-    "emptyHint": "Tags let you group transactions across categories."
+    "emptyHint": "Tags let you group transactions across categories.",
+    "new": "New tag",
+    "edit": "Edit tag",
+    "name": "Name",
+    "usage": "{{count}} transactions",
+    "errors": {
+      "name": "A tag needs a name."
+    },
+    "linked": "Linked transactions",
+    "noLinked": "Nothing tagged with this yet."
   },
   "backup": {
     "empty": "No backups yet",
@@ -355,7 +384,8 @@
     "aiKeyHint": "Stored in the device keystore. No key ships with the app.",
     "about": "About",
     "version": "Version",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "payees": "Payees"
   },
   "about": {
     "author": "Author",
@@ -437,5 +467,19 @@
   "faq": {
     "empty": "Nothing here yet.",
     "emptyHint": "Answers to common questions will live here."
+  },
+  "payees": {
+    "new": "New payee",
+    "edit": "Edit payee",
+    "name": "Name",
+    "empty": "No payees yet",
+    "emptyHint": "A payee is who you paid, or who paid you.",
+    "usage": "{{count}} transactions",
+    "defaultCategory": "Usual category",
+    "noCategory": "None",
+    "errors": {
+      "name": "A payee needs a name."
+    },
+    "kind": "Category kind"
   }
 }

@@ -27,6 +27,11 @@ export const transactionListQuery = db
     accountId: transactions.accountId,
     counterAccountId: transactions.counterAccountId,
     categoryId: transactions.categoryId,
+    tagNames: sql<string>`coalesce((
+      select group_concat(tg.name, ',') from transaction_tags tt
+      join tags tg on tg.id = tt.tag_id
+      where tt.transaction_id = ${transactions.id}
+    ), '')`,
   })
   .from(transactions)
   .leftJoin(accounts, eq(transactions.accountId, accounts.id))
@@ -79,6 +84,7 @@ export const createTransaction = async (
     payeeId: await resolvePayee(payeeName),
     note: values.note,
     source: 'manual',
+    transferGroupId: values.type === 'transfer' ? newId() : null,
   };
 
   await db.insert(transactions).values(row);

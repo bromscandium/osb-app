@@ -21,6 +21,7 @@ import {
 import { useFilterStore } from '@/store/filters';
 import { TransactionFilterSheet } from '@/features/transactions/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/grouping';
+import { accountListQuery } from '@/features/accounts/queries';
 import { transactionListQuery } from '@/features/transactions/queries';
 import { formatMoney } from '@/lib/money';
 
@@ -37,10 +38,36 @@ const TransactionsScreen = () => {
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const { data } = useLiveQuery(transactionListQuery);
+  const { data: accountRows } = useLiveQuery(accountListQuery);
+
+  const accountNames = useMemo(
+    () => new Map((accountRows ?? []).map((row) => [row.id, row.name])),
+    [accountRows],
+  );
 
   const rows = useMemo<SearchableRow[]>(
-    () => (data ?? []).map((row) => ({ ...row, tagNames: [] })),
+    () =>
+      (data ?? []).map((row) => ({
+        ...row,
+        tagNames: row.tagNames ? row.tagNames.split(',') : [],
+      })),
     [data],
+  );
+
+  const tagsById = useMemo(
+    () => new Map(rows.map((row) => [row.id, row.tagNames])),
+    [rows],
+  );
+
+  const counterById = useMemo(
+    () =>
+      new Map(
+        rows.map((row) => [
+          row.id,
+          accountNames.get(row.counterAccountId ?? '') ?? null,
+        ]),
+      ),
+    [rows, accountNames],
   );
 
   const filtered = useMemo(() => applyFilter(rows, filter), [rows, filter]);
@@ -97,6 +124,8 @@ const TransactionsScreen = () => {
             <CustomTransactionRow
               row={item}
               locale={locale}
+              tagNames={tagsById.get(item.id)}
+              counterAccountName={counterById.get(item.id)}
               onPress={() => router.push(`/transaction/${item.id}`)}
             />
           )}

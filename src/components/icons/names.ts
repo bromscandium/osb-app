@@ -23,6 +23,7 @@ export const ICON_NAMES = [
   'LayoutDashboard',
   'BookOpen',
   'Archive',
+  'Users',
   'CreditCard',
   'HandCoins',
   'PiggyBank',
