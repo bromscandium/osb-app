@@ -367,6 +367,8 @@
       "crypto": "Crypto",
       "metal": "Metals"
     },
-    "noMetals": "Metals need a paid source, so none are connected yet."
+    "noMetals": "Add a key to see metal prices.",
+    "metalsKey": "metals-api.com key",
+    "metalsKeyHint": "Gold and silver need a paid source. The key stays on this device and is never sent anywhere else."
   }
 }

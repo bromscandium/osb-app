@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -9,6 +9,7 @@ import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { useToast } from '@/components/customs/CustomToast';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { currencyListQuery } from '@/features/data/queries';
 import {
@@ -17,6 +18,7 @@ import {
   TRACKED_CRYPTO,
   type AssetKind,
 } from '@/features/rates/assets';
+import { readMetalsKey, writeMetalsKey } from '@/features/rates/metals';
 import { LAYOUT } from '@/lib/spacing';
 import { usePreferencesStore } from '@/store/preferences';
 import { useRatesStore } from '@/store/rates';
@@ -42,6 +44,11 @@ const CurrencyScreen = () => {
   const { data: currencyRows } = useLiveQuery(currencyListQuery);
 
   const [kind, setKind] = useState<AssetKind>('fiat');
+  const [metalsKey, setMetalsKey] = useState('');
+
+  useEffect(() => {
+    void readMetalsKey().then((stored) => setMetalsKey(stored ?? ''));
+  }, []);
 
   const options = useMemo(
     () =>
@@ -102,6 +109,21 @@ const CurrencyScreen = () => {
               label: t(`currency.kinds.${value}`),
             }))}
           />
+
+          {kind === 'metal' ? (
+            <View className="gap-2">
+              <Text variant="caption">{t('currency.metalsKeyHint')}</Text>
+              <Input
+                value={metalsKey}
+                onChangeText={setMetalsKey}
+                onBlur={() => void writeMetalsKey(metalsKey)}
+                placeholder={t('currency.metalsKey')}
+                autoCapitalize="none"
+                autoCorrect={false}
+                secureTextEntry
+              />
+            </View>
+          ) : null}
 
           {listed.length === 0 ? (
             <Text variant="caption">
