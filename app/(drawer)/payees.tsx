@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
@@ -26,6 +25,7 @@ import {
   updatePayee,
 } from '@/features/payees/queries';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
+import { useLiveData } from '@/lib/db/live';
 import { LAYOUT } from '@/lib/spacing';
 
 const NO_CATEGORY = '__none__';
@@ -41,8 +41,14 @@ interface Draft {
 const PayeesScreen = () => {
   const { t } = useTranslation();
 
-  const { data } = useLiveQuery(payeeListQuery);
-  const { data: categoryRows } = useLiveQuery(categoryListQuery);
+  const { data } = useLiveData(
+    () => payeeListQuery,
+    ['payees', 'transactions', 'categories'],
+  );
+  const { data: categoryRows } = useLiveData(
+    () => categoryListQuery,
+    ['categories'],
+  );
 
   const [query, setQuery] = useState('');
 

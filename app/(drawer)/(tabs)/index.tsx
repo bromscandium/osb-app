@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +22,7 @@ import { useFilterStore } from '@/store/filters';
 import { TransactionFilterSheet } from '@/features/transactions/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/grouping';
 import { accountListQuery } from '@/features/accounts/queries';
+import { useLiveData } from '@/lib/db/live';
 import { transactionListQuery } from '@/features/transactions/queries';
 import { formatMoney } from '@/lib/money';
 
@@ -40,8 +40,15 @@ const TransactionsScreen = () => {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [limit, setLimit] = useState(PAGE_SIZE);
 
-  const { data } = useLiveQuery(transactionListQuery);
-  const { data: accountRows } = useLiveQuery(accountListQuery);
+  const { data } = useLiveData(
+    () => transactionListQuery,
+    ['transactions', 'transaction_tags', 'accounts', 'categories', 'payees'],
+  );
+
+  const { data: accountRows } = useLiveData(
+    () => accountListQuery,
+    ['accounts'],
+  );
 
   const accountNames = useMemo(
     () => new Map((accountRows ?? []).map((row) => [row.id, row.name])),

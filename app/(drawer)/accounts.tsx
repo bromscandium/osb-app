@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +13,7 @@ import { Card } from '@/components/ui/card';
 import { Text } from '@/components/ui/text';
 import { accountBalance, netWorth } from '@/features/accounts/balance';
 import { accountListQuery } from '@/features/accounts/queries';
+import { useLiveData } from '@/lib/db/live';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import type { AccountGroup } from '@/lib/db';
@@ -30,7 +30,10 @@ const AccountsScreen = () => {
   const [showArchived, setShowArchived] = useState(false);
   const router = useRouter();
   const locale = i18n.language;
-  const { data } = useLiveQuery(accountListQuery);
+  const { data } = useLiveData(
+    () => accountListQuery,
+    ['accounts', 'account_types', 'transactions'],
+  );
 
   const rows = useMemo(
     () =>

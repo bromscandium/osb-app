@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, ScrollView, View } from 'react-native';
@@ -31,6 +30,7 @@ import {
   type IconName,
 } from '@/components/icons/names';
 import { formatMoney, microsFromRaw } from '@/lib/money';
+import { useLiveData } from '@/lib/db/live';
 import { LAYOUT } from '@/lib/spacing';
 
 interface Draft {
@@ -45,9 +45,14 @@ const TagsScreen = () => {
   const [draft, setDraft] = useState<Draft | null>(null);
   const draftId = draft?.id ?? null;
 
-  const { data } = useLiveQuery(tagListQuery);
-  const { data: linkedRows } = useLiveQuery(
-    transactionsForTagQuery(draftId ?? ''),
+  const { data } = useLiveData(
+    () => tagListQuery,
+    ['tags', 'transaction_tags'],
+  );
+  const { data: linkedRows } = useLiveData(
+    () => transactionsForTagQuery(draftId ?? ''),
+    ['transaction_tags', 'transactions'],
+    [draftId],
   );
 
   const rows = data ?? [];

@@ -1,4 +1,3 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +20,7 @@ import {
   type SearchableRow,
 } from '@/features/transactions/filter';
 import { transactionSummaryQuery } from '@/features/transactions/queries';
+import { useLiveData } from '@/lib/db/live';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';
@@ -33,7 +33,10 @@ const CalendarScreen = () => {
   const locale = i18n.language;
 
   const filter = useFilterStore((state) => state.filter);
-  const { data } = useLiveQuery(transactionSummaryQuery);
+  const { data } = useLiveData(
+    () => transactionSummaryQuery,
+    ['transactions', 'accounts', 'categories', 'payees'],
+  );
 
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   const [selected, setSelected] = useState(() => isoDay(new Date()));

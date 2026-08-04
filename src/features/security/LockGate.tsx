@@ -21,6 +21,7 @@ import {
   type LockSettings,
 } from './lock';
 import { remainingLockout } from './policy';
+import { useScreenPrivacy } from './useScreenPrivacy';
 
 interface Props {
   children: React.ReactNode;
@@ -38,6 +39,8 @@ export const LockGate = ({ children }: Props) => {
   const [wait, setWait] = useState(0);
 
   const backgroundedAt = useRef<number | null>(null);
+
+  useScreenPrivacy();
   const [reveal] = useState(() => new Animated.Value(0));
 
   useEffect(() => {

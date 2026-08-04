@@ -488,7 +488,7 @@
     },
     "noMetals": "Add a key to see metal prices.",
     "metalsKey": "metals-api.com key",
-    "metalsKeyHint": "Gold and silver need a paid source. The key stays on this device and is never sent anywhere else.",
+    "metalsKeyHint": "Gold and silver need a paid source. The key is kept in this device’s keystore, but metals-api accepts it only in the request URL, so it reaches their logs. Use a key you can revoke.",
     "currentHint": "Everything is totalled in this currency."
   },
   "errors": {
