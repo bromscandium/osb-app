@@ -1,23 +1,16 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
-import { ChevronLeft, ChevronRight } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
+import { CustomMonthGrid } from '@/components/customs/CustomMonthGrid';
 import { CustomFab } from '@/components/customs/CustomFab';
 import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
 import { Screen } from '@/components/layout/screen';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/empty-state';
-import { Text } from '@/components/ui/text';
-import {
-  addMonths,
-  buildMonth,
-  isoDay,
-  startOfMonth,
-  weekdayLabels,
-} from '@/features/calendar/month';
+import { isoDay, startOfMonth } from '@/features/calendar/month';
 import {
   monthTotal,
   rowsForDay,
@@ -31,7 +24,6 @@ import { transactionListQuery } from '@/features/transactions/queries';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';
-import { cn } from '@/lib/utils';
 
 const CalendarScreen = () => {
   const { t, i18n } = useTranslation();
@@ -55,8 +47,6 @@ const CalendarScreen = () => {
   );
 
   const summaries = useMemo(() => summariseByDay(rows), [rows]);
-  const weeks = useMemo(() => buildMonth(month), [month]);
-  const labels = useMemo(() => weekdayLabels(locale), [locale]);
   const dayRows = useMemo(() => rowsForDay(rows, selected), [rows, selected]);
 
   return (
@@ -66,96 +56,23 @@ const CalendarScreen = () => {
       title={t('calendar.title')}
     >
       <View className="border-b border-border px-4 pb-3">
-        <View className="flex-row items-center">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="<"
-            onPress={() => setMonth((current) => addMonths(current, -1))}
-            className="h-10 w-10 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <ChevronLeft color={theme.foreground} size={20} />
-          </Pressable>
-
-          <View className="flex-1 items-center">
-            <Text variant="subheading">
-              {new Intl.DateTimeFormat(locale, {
-                month: 'long',
-                year: 'numeric',
-              }).format(month)}
-            </Text>
-            <Text variant="caption">
-              {t('calendar.monthTotal')}:{' '}
-              {formatMoney(monthTotal(summaries, month), 'UAH', { locale })}
-            </Text>
-          </View>
-
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel=">"
-            onPress={() => setMonth((current) => addMonths(current, 1))}
-            className="h-10 w-10 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <ChevronRight color={theme.foreground} size={20} />
-          </Pressable>
-        </View>
-
-        <View className="flex-row pt-1">
-          {labels.map((weekday) => (
-            <View key={weekday} className="flex-1 items-center">
-              <Text variant="caption">{weekday}</Text>
-            </View>
-          ))}
-        </View>
-
-        {weeks.map((week) => (
-          <View key={week[0]?.key} className="flex-row">
-            {week.map((day) => {
-              const summary = summaries.get(day.key);
-              const isSelected = day.key === selected;
-
-              return (
-                <Pressable
-                  key={day.key}
-                  accessibilityRole="button"
-                  accessibilityLabel={day.key}
-                  accessibilityState={{ selected: isSelected }}
-                  onPress={() => setSelected(day.key)}
-                  className="flex-1 items-center py-1"
-                >
-                  <View
-                    className={cn(
-                      'h-9 w-9 items-center justify-center rounded-lg',
-                      isSelected && 'bg-primary',
-                      !isSelected && day.isToday && 'border border-border',
-                    )}
-                  >
-                    <Text
-                      variant="label"
-                      tone={day.inCurrentMonth ? 'default' : 'muted'}
-                      style={
-                        isSelected ? { color: theme.background } : undefined
-                      }
-                    >
-                      {day.dayOfMonth}
-                    </Text>
-                  </View>
-
-                  <View className="h-1.5 pt-0.5">
-                    {summary ? (
-                      <View
-                        className="h-1 w-1 rounded-full"
-                        style={{
-                          backgroundColor:
-                            summary.total < 0 ? theme.expense : theme.income,
-                        }}
-                      />
-                    ) : null}
-                  </View>
-                </Pressable>
-              );
-            })}
-          </View>
-        ))}
+        <CustomMonthGrid
+          month={month}
+          locale={locale}
+          selectedKey={selected}
+          onMonthChange={setMonth}
+          onSelect={(day) => setSelected(day.key)}
+          subtitle={`${t('calendar.monthTotal')}: ${formatMoney(
+            monthTotal(summaries, month),
+            'UAH',
+            { locale },
+          )}`}
+          markFor={(key) => {
+            const summary = summaries.get(key);
+            if (!summary) return null;
+            return summary.total < 0 ? theme.expense : theme.income;
+          }}
+        />
       </View>
 
       {dayRows.length === 0 ? (
