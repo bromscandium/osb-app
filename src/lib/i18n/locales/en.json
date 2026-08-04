@@ -164,7 +164,8 @@
     "other": "Other",
     "otherHint": "Where anything uncategorised goes. It cannot be removed.",
     "childCount": "{{count}} inside",
-    "description": "Description"
+    "description": "Description",
+    "level": "Level {{level}}"
   },
   "tags": {
     "empty": "No tags yet",

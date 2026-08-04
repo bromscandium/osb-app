@@ -2,7 +2,7 @@ import { eq, sql } from 'drizzle-orm';
 
 import {
   OTHER_CATEGORY_ICON,
-  OTHER_CATEGORY_ID,
+  OTHER_CATEGORY_IDS,
 } from '@/features/categories/system';
 import { newId } from '@/lib/id';
 import { db } from './client';
@@ -59,21 +59,23 @@ export const ensureLookupData = async (): Promise<void> => {
 };
 
 const ensureOtherCategory = async (): Promise<void> => {
-  const existing = await db
-    .select({ id: categories.id })
-    .from(categories)
-    .where(eq(categories.id, OTHER_CATEGORY_ID))
-    .limit(1);
+  for (const [kind, id] of Object.entries(OTHER_CATEGORY_IDS)) {
+    const existing = await db
+      .select({ id: categories.id })
+      .from(categories)
+      .where(eq(categories.id, id))
+      .limit(1);
 
-  if (existing.length > 0) return;
+    if (existing.length > 0) continue;
 
-  await db.insert(categories).values({
-    id: OTHER_CATEGORY_ID,
-    name: 'Other',
-    kind: 'expense',
-    icon: OTHER_CATEGORY_ICON,
-    sortOrder: 9999,
-  });
+    await db.insert(categories).values({
+      id,
+      name: 'Other',
+      kind: kind as 'expense' | 'income',
+      icon: OTHER_CATEGORY_ICON,
+      sortOrder: 9999,
+    });
+  }
 };
 
 export const hasAnyAccount = async (): Promise<boolean> => {

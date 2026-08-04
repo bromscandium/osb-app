@@ -1,4 +1,9 @@
-import type { Category } from '@/lib/db';
+import type { Category, CategoryKind } from '@/lib/db';
+
+export interface CategoryRow {
+  category: Category;
+  depth: number;
+}
 
 export interface CategorySection {
   icon: string | null;
@@ -6,19 +11,21 @@ export interface CategorySection {
   description: string | null;
   key: string;
   title: string;
-  data: Category[];
+  data: CategoryRow[];
 }
 
 const bySortOrder = (a: Category, b: Category): number =>
   a.sortOrder - b.sortOrder || a.name.localeCompare(b.name);
 
+export const MAX_CATEGORY_DEPTH = 4;
+
 export const toCategorySections = (
   all: readonly Category[],
+  kind?: CategoryKind,
 ): CategorySection[] => {
-  const visible = all.filter((category) => !category.archived);
-  const roots = visible
-    .filter((category) => !category.parentId)
-    .sort(bySortOrder);
+  const visible = all
+    .filter((category) => !category.archived)
+    .filter((category) => (kind ? category.kind === kind : true));
 
   const childrenByParent = new Map<string, Category[]>();
   for (const category of visible) {
@@ -28,14 +35,28 @@ export const toCategorySections = (
     childrenByParent.set(category.parentId, siblings);
   }
 
-  return roots.map((root) => ({
-    key: root.id,
-    title: root.name,
-    icon: root.icon,
-    color: root.color,
-    description: root.description,
-    data: (childrenByParent.get(root.id) ?? []).sort(bySortOrder),
-  }));
+  const descendants = (parent: Category, depth: number): CategoryRow[] => {
+    if (depth > MAX_CATEGORY_DEPTH) return [];
+
+    return (childrenByParent.get(parent.id) ?? [])
+      .sort(bySortOrder)
+      .flatMap((child) => [
+        { category: child, depth },
+        ...descendants(child, depth + 1),
+      ]);
+  };
+
+  return visible
+    .filter((category) => !category.parentId)
+    .sort(bySortOrder)
+    .map((root) => ({
+      key: root.id,
+      title: root.name,
+      icon: root.icon,
+      color: root.color,
+      description: root.description,
+      data: descendants(root, 2),
+    }));
 };
 
 export const countCategories = (all: readonly Category[]): number =>

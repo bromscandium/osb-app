@@ -40,7 +40,7 @@ export const DrawerContent = ({ state, navigation }: Props) => {
       contentContainerStyle={{
         flexGrow: 1,
         paddingTop: insets.top + SPACE.screenY,
-        paddingBottom: insets.bottom + 16,
+        paddingBottom: insets.bottom,
       }}
     >
       <View className="mb-4 gap-1 px-4">
@@ -76,9 +76,7 @@ export const DrawerContent = ({ state, navigation }: Props) => {
                     navigation.navigate(entry.name);
                   }
 
-                  if (keepDrawerOpen) {
-                    requestAnimationFrame(() => navigation.openDrawer?.());
-                  }
+                  if (keepDrawerOpen) navigation.openDrawer?.();
                 }}
                 className={cn(
                   'mx-2 flex-row items-center gap-3 rounded-lg px-3 py-3 active:opacity-70',

@@ -1,26 +1,49 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, SectionList, View } from 'react-native';
 
 import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
 import { CustomFab } from '@/components/customs/CustomFab';
+import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Text } from '@/components/ui/text';
+import { categoryListQuery } from '@/features/categories/queries';
 import { categoryLabel } from '@/features/categories/system';
 import { toCategorySections } from '@/features/categories/tree';
-import { categoryListQuery } from '@/features/categories/queries';
+import { categoryKinds, type CategoryKind } from '@/lib/db';
+import { LAYOUT } from '@/lib/spacing';
+
+const INDENT_PER_LEVEL = 18;
 
 const CategoriesScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
+
+  const [kind, setKind] = useState<CategoryKind>('expense');
+
   const { data } = useLiveQuery(categoryListQuery);
-  const sections = useMemo(() => toCategorySections(data ?? []), [data]);
+  const sections = useMemo(
+    () => toCategorySections(data ?? [], kind),
+    [data, kind],
+  );
 
   return (
-    <DrawerScreen title={t('settings.categories')}>
+    <DrawerScreen
+      title={t('settings.categories')}
+      headerBelow={
+        <CustomSegmented
+          value={kind}
+          onChange={setKind}
+          options={categoryKinds.map((value) => ({
+            value,
+            label: t(`categories.kinds.${value}`),
+          }))}
+        />
+      }
+    >
       {sections.length === 0 ? (
         <EmptyState
           icon="Shapes"
@@ -30,14 +53,14 @@ const CategoriesScreen = () => {
       ) : (
         <SectionList
           sections={sections}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item) => item.category.id}
           contentContainerClassName="px-4 pb-28"
           stickySectionHeadersEnabled={false}
           renderSectionHeader={({ section }) => (
             <Pressable
               accessibilityRole="button"
               onPress={() => router.push(`/category/${section.key}`)}
-              className="flex-row items-center gap-3 bg-background pb-2 pt-5 active:opacity-70"
+              className={`flex-row items-center bg-background pb-2 pt-5 active:opacity-70 ${LAYOUT.inlineGap}`}
             >
               <CustomEntityBadge
                 name={categoryLabel(section.key, section.title, t)}
@@ -55,30 +78,38 @@ const CategoriesScreen = () => {
                     t('categories.childCount', { count: section.data.length })}
                 </Text>
               </View>
+              <Text variant="caption">
+                {t('categories.level', { level: 1 })}
+              </Text>
             </Pressable>
           )}
           renderItem={({ item }) => (
             <Pressable
               accessibilityRole="button"
-              onPress={() => router.push(`/category/${item.id}`)}
+              onPress={() => router.push(`/category/${item.category.id}`)}
               className="border-b border-border py-3 active:opacity-70"
             >
-              <View className="flex-row items-center gap-3 pl-6">
+              <View
+                className={`flex-row items-center ${LAYOUT.inlineGap}`}
+                style={{ paddingLeft: (item.depth - 1) * INDENT_PER_LEVEL }}
+              >
                 <CustomEntityBadge
-                  name={categoryLabel(item.id, item.name, t)}
-                  icon={item.icon}
-                  color={item.color}
+                  name={categoryLabel(item.category.id, item.category.name, t)}
+                  icon={item.category.icon}
+                  color={item.category.color}
                   fallback="Shapes"
                   size={28}
                 />
                 <View className="flex-1">
-                  <Text>{categoryLabel(item.id, item.name, t)}</Text>
-                  {item.description ? (
-                    <Text variant="caption">{item.description}</Text>
+                  <Text>
+                    {categoryLabel(item.category.id, item.category.name, t)}
+                  </Text>
+                  {item.category.description ? (
+                    <Text variant="caption">{item.category.description}</Text>
                   ) : null}
                 </View>
                 <Text variant="caption">
-                  {t(`categories.kinds.${item.kind}`)}
+                  {t('categories.level', { level: item.depth })}
                 </Text>
               </View>
             </Pressable>

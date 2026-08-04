@@ -164,7 +164,8 @@
     "other": "Інше",
     "otherHint": "Сюди потрапляє все без категорії. Її не можна видалити.",
     "childCount": "{{count}} усередині",
-    "description": "Опис"
+    "description": "Опис",
+    "level": "Рівень {{level}}"
   },
   "tags": {
     "empty": "Тегів ще немає",
