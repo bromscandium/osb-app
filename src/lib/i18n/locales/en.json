@@ -332,7 +332,7 @@
     "appLock": "App lock",
     "requirePin": "Require a PIN",
     "requirePinHint": "Ask for a PIN every time the app opens.",
-    "useBiometrics": "Use fingerprint",
+    "useBiometrics": "Use biometrics",
     "useBiometricsHint": "Unlock with your fingerprint instead of typing the PIN.",
     "biometricsNotEnrolled": "No fingerprint is enrolled on this device.",
     "backupEncryption": "Backup encryption",
@@ -362,7 +362,12 @@
       "mismatch": "The two entries do not match."
     },
     "reveal": "Show",
-    "hide": "Hide"
+    "hide": "Hide",
+    "locked": "OSB is locked",
+    "enterSecret": "PIN or password",
+    "wrongSecret": "That is not right.",
+    "unlock": "Unlock",
+    "unlockReason": "Unlock OSB"
   },
   "settings": {
     "title": "Settings",
@@ -385,7 +390,8 @@
     "about": "About",
     "version": "Version",
     "faq": "FAQ",
-    "payees": "Payees"
+    "payees": "Payees",
+    "recurring": "Recurring"
   },
   "about": {
     "author": "Author",
@@ -423,7 +429,8 @@
     "restore": "Restore from a backup",
     "restoreHint": "Replaces everything currently in the app with the contents of an .osb backup. Nothing is merged.",
     "restoreRestart": "Restored. Close and reopen the app to see it.",
-    "exportHint": "Take your data out in whichever shape you need."
+    "exportHint": "Take your data out in whichever shape you need.",
+    "exportWarning": "An export is a plain, unencrypted copy of everything. Keep it somewhere you trust."
   },
   "calendar": {
     "title": "Calendar",
@@ -481,5 +488,29 @@
       "name": "A payee needs a name."
     },
     "kind": "Category kind"
+  },
+  "recurring": {
+    "new": "New schedule",
+    "edit": "Edit schedule",
+    "empty": "Nothing recurring yet",
+    "emptyHint": "A schedule writes a transaction for you on the day it is due.",
+    "untitled": "Recurring payment",
+    "interval": "Every",
+    "autoPost": "Post automatically",
+    "autoPostHint": "Write the transaction on the due day without asking.",
+    "skip": "Skip next",
+    "runNow": "Run due now",
+    "posted": "{{count}} transactions written",
+    "finished": "Finished",
+    "frequencies": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "errors": {
+      "account": "Choose the account it is paid from.",
+      "amount": "The amount must be above zero."
+    }
   }
 }

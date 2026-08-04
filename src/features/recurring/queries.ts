@@ -1,0 +1,164 @@
+import { asc, eq } from 'drizzle-orm';
+
+import {
+  db,
+  recurrences,
+  transactions,
+  type RecurrenceFrequency,
+  type TransactionType,
+} from '@/lib/db';
+import { newId } from '@/lib/id';
+import { toMicros } from '@/lib/money';
+import { todayIso } from '@/lib/time';
+import { dueRuns, nextRunAfter, type Schedule } from './schedule';
+
+export interface RecurrenceTemplate {
+  type: TransactionType;
+  amount: number;
+  currency: string;
+  accountId: string;
+  counterAccountId: string | null;
+  categoryId: string | null;
+  payeeId: string | null;
+  note: string | null;
+}
+
+export const recurrenceListQuery = db
+  .select()
+  .from(recurrences)
+  .orderBy(asc(recurrences.nextRunAt));
+
+export interface RecurrenceValues {
+  frequency: RecurrenceFrequency;
+  interval: number;
+  autoPost: boolean;
+  startsOn: string;
+  template: RecurrenceTemplate;
+}
+
+export const createRecurrence = async (
+  values: RecurrenceValues,
+): Promise<string> => {
+  const id = newId();
+
+  await db.insert(recurrences).values({
+    id,
+    frequency: values.frequency,
+    interval: values.interval,
+    startsOn: values.startsOn,
+    nextRunAt: values.startsOn,
+    autoPost: values.autoPost,
+    template: values.template,
+  });
+
+  return id;
+};
+
+export const updateRecurrence = (
+  id: string,
+  values: RecurrenceValues,
+): Promise<unknown> =>
+  db
+    .update(recurrences)
+    .set({
+      frequency: values.frequency,
+      interval: values.interval,
+      autoPost: values.autoPost,
+      template: values.template,
+    })
+    .where(eq(recurrences.id, id));
+
+export const deleteRecurrence = (id: string): Promise<unknown> =>
+  db.delete(recurrences).where(eq(recurrences.id, id));
+
+const asSchedule = (row: typeof recurrences.$inferSelect): Schedule => ({
+  frequency: row.frequency,
+  interval: row.interval,
+  startsOn: row.startsOn,
+  endsOn: row.endsOn,
+  nextRunAt: row.nextRunAt,
+  occurrenceLimit: row.occurrenceLimit,
+});
+
+export interface PostedSummary {
+  posted: number;
+  schedules: number;
+}
+
+/**
+ * Writes every payment that came due while the app was closed. Only schedules
+ * marked to post automatically are written; the rest keep their due date so
+ * the screen can offer them.
+ */
+export const postDueRecurrences = async (
+  now = new Date(),
+): Promise<PostedSummary> => {
+  const rows = await db.select().from(recurrences);
+
+  let posted = 0;
+  let schedules = 0;
+
+  for (const row of rows) {
+    if (!row.autoPost) continue;
+
+    const runs = dueRuns(asSchedule(row), now);
+    if (runs.length === 0) continue;
+
+    const template = row.template as RecurrenceTemplate;
+
+    await db.insert(transactions).values(
+      runs.map((run) => ({
+        id: newId(),
+        type: template.type,
+        amount: template.amount,
+        currency: template.currency,
+        occurredAt: run.toISOString(),
+        accountId: template.accountId,
+        counterAccountId: template.counterAccountId,
+        categoryId: template.categoryId,
+        payeeId: template.payeeId,
+        note: template.note,
+        source: 'recurring' as const,
+        recurrenceId: row.id,
+      })),
+    );
+
+    const next = nextRunAfter(asSchedule(row), now);
+
+    await db
+      .update(recurrences)
+      .set({ nextRunAt: next ? next.toISOString() : null })
+      .where(eq(recurrences.id, row.id));
+
+    posted += runs.length;
+    schedules += 1;
+  }
+
+  return { posted, schedules };
+};
+
+export const skipNextRun = async (id: string): Promise<void> => {
+  const rows = await db
+    .select()
+    .from(recurrences)
+    .where(eq(recurrences.id, id))
+    .limit(1);
+
+  const row = rows[0];
+  if (!row) return;
+
+  const next = nextRunAfter(asSchedule(row), new Date());
+
+  await db
+    .update(recurrences)
+    .set({ nextRunAt: next ? next.toISOString() : null })
+    .where(eq(recurrences.id, id));
+};
+
+export const defaultStart = (): string => todayIso();
+
+export const templateAmount = (
+  amount: number,
+  type: TransactionType,
+): number =>
+  type === 'income' ? toMicros(Math.abs(amount)) : toMicros(-Math.abs(amount));
