@@ -122,13 +122,10 @@ export const CustomMonthGrid = ({
                   <View
                     style={{ width: 40, height: 40, borderRadius: 20 }}
                     className={cn(
-                      'items-center justify-center overflow-hidden',
+                      'items-center justify-center',
                       isSelected && 'bg-primary',
                       !isSelected && inRange && 'bg-secondary',
-                      !isSelected &&
-                        !inRange &&
-                        day.isToday &&
-                        'border border-border',
+                      day.isToday && !isSelected && 'border border-primary',
                     )}
                   >
                     <Text
@@ -136,11 +133,9 @@ export const CustomMonthGrid = ({
                       tone={
                         isSelected
                           ? 'onPrimary'
-                          : inRange
-                            ? 'primary'
-                            : day.inCurrentMonth
-                              ? 'default'
-                              : 'muted'
+                          : day.inCurrentMonth || inRange
+                            ? 'default'
+                            : 'muted'
                       }
                     >
                       {day.dayOfMonth}

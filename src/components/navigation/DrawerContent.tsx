@@ -9,6 +9,7 @@ import { Icon } from '@/components/icons/icon';
 import { Text } from '@/components/ui/text';
 import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
 import { AUTHOR, AUTHOR_URL } from '@/lib/project';
+import { SPACE } from '@/lib/spacing';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
@@ -28,7 +29,7 @@ export const DrawerContent = ({ state, navigation }: Props) => {
       className="flex-1 bg-card"
       contentContainerStyle={{
         flexGrow: 1,
-        paddingTop: insets.top + 8,
+        paddingTop: insets.top + SPACE.screenY,
         paddingBottom: insets.bottom + 16,
       }}
     >

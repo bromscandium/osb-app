@@ -12,8 +12,8 @@ export interface TabDefinition {
 export const TAB_DEFINITIONS: TabDefinition[] = [
   {
     name: 'index',
-    labelKey: 'tabs.transactions',
-    icon: 'Receipt',
+    labelKey: 'tabs.dashboard',
+    icon: 'LayoutDashboard',
     required: true,
   },
   { name: 'accounts', labelKey: 'tabs.accounts', icon: 'Wallet' },

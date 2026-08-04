@@ -27,7 +27,8 @@
     "budgets": "Budgets",
     "reports": "Reports",
     "settings": "Settings",
-    "calendar": "Calendar"
+    "calendar": "Calendar",
+    "dashboard": "Dashboard"
   },
   "transactions": {
     "title": "Transactions",
@@ -163,7 +164,10 @@
   },
   "connections": {
     "empty": "No bank connections",
-    "emptyHint": "Connect a bank that offers an API to sync transactions automatically."
+    "emptyHint": "Connect a bank that offers an API to sync transactions automatically.",
+    "manualTitle": "Accounts you keep yourself",
+    "manualHint": "Cash, a card, anything no bank will send us.",
+    "banksTitle": "Bank connections"
   },
   "appearance": {
     "empty": "Follows the system theme",
@@ -351,5 +355,12 @@
     "unavailable": "Could not update exchange rates",
     "never": "Never updated",
     "lastUpdated": "Updated {{when}}"
+  },
+  "currency": {
+    "title": "Currency",
+    "current": "Current currency",
+    "choose": "Choose currency",
+    "ratesTitle": "Rates against {{code}}",
+    "noRates": "No rates yet. Update them to see conversions."
   }
 }

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { SectionList, View } from 'react-native';
 
 import { CustomFab } from '@/components/customs/CustomFab';
+import { BottomChromeProvider } from '@/components/navigation/bottom-chrome';
 import { CustomSearchBar } from '@/components/customs/CustomSearchBar';
 import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
 import { Screen } from '@/components/layout/screen';
@@ -59,7 +60,7 @@ const TransactionsScreen = () => {
     <Screen
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
-      title={t('transactions.title')}
+      title={t('tabs.dashboard')}
     >
       {sections.length === 0 ? (
         <EmptyState
@@ -102,12 +103,13 @@ const TransactionsScreen = () => {
         />
       )}
 
-      <CustomFab
-        icon="Plus"
-        label={t('transactions.new')}
-        bottomOffset={SEARCH_BAR_HEIGHT}
-        onPress={() => router.push('/transaction/new')}
-      />
+      <BottomChromeProvider extra={SEARCH_BAR_HEIGHT}>
+        <CustomFab
+          icon="Plus"
+          label={t('transactions.new')}
+          onPress={() => router.push('/transaction/new')}
+        />
+      </BottomChromeProvider>
 
       <CustomSearchBar
         value={filter.query}

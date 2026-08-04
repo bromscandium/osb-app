@@ -20,6 +20,7 @@ export const ICON_NAMES = [
   'Banknote',
   'Bitcoin',
   'Coins',
+  'LayoutDashboard',
   'CreditCard',
   'HandCoins',
   'PiggyBank',

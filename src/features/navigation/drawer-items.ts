@@ -18,7 +18,7 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     key: 'main',
     titleKey: 'settings.general',
     entries: [
-      { name: '(tabs)', labelKey: 'tabs.transactions', icon: 'Receipt' },
+      { name: '(tabs)', labelKey: 'tabs.dashboard', icon: 'LayoutDashboard' },
       { name: 'ai', labelKey: 'settings.ai', icon: 'Bot' },
     ],
   },
@@ -28,6 +28,12 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     entries: [
       { name: 'categories', labelKey: 'settings.categories', icon: 'Shapes' },
       { name: 'tags', labelKey: 'settings.tags', icon: 'Tags' },
+      {
+        name: 'connections',
+        labelKey: 'settings.connections',
+        icon: 'Landmark',
+      },
+      { name: 'currency', labelKey: 'currency.title', icon: 'Coins' },
     ],
   },
   {
@@ -39,11 +45,6 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         name: 'import-export',
         labelKey: 'settings.importExport',
         icon: 'FileUp',
-      },
-      {
-        name: 'connections',
-        labelKey: 'settings.connections',
-        icon: 'Landmark',
       },
     ],
   },
