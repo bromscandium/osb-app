@@ -16,8 +16,10 @@ export interface DrawerGroup {
 export const DRAWER_GROUPS: DrawerGroup[] = [
   {
     key: 'main',
+    titleKey: 'settings.general',
     entries: [
       { name: '(tabs)', labelKey: 'tabs.transactions', icon: 'Receipt' },
+      { name: 'ai', labelKey: 'settings.ai', icon: 'Bot' },
     ],
   },
   {
@@ -47,9 +49,8 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
   },
   {
     key: 'preferences',
-    titleKey: 'settings.general',
+    titleKey: 'settings.title',
     entries: [
-      { name: 'ai', labelKey: 'settings.ai', icon: 'Bot' },
       { name: 'security', labelKey: 'settings.security', icon: 'ShieldCheck' },
       { name: 'appearance', labelKey: 'settings.appearance', icon: 'Palette' },
       { name: 'language', labelKey: 'settings.language', icon: 'Globe' },

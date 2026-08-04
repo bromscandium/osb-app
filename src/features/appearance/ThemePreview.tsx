@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Icon } from '@/components/icons/icon';
 import { Button } from '@/components/ui/button';
@@ -28,7 +28,7 @@ export const ThemePreview = () => {
   const theme = useTheme();
 
   return (
-    <ScrollView contentContainerClassName="gap-4 pb-2">
+    <View className="gap-4">
       <Card>
         <View className="flex-row items-center justify-between">
           <Text variant="subheading">{t('appearance.previewHeading')}</Text>
@@ -96,6 +96,6 @@ export const ThemePreview = () => {
           ))}
         </View>
       </Card>
-    </ScrollView>
+    </View>
   );
 };

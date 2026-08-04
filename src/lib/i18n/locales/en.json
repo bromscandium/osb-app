@@ -223,7 +223,12 @@
     "tabsHint": "Choose which tabs appear and in what order. Hidden ones stay reachable from the menu.",
     "moveUp": "Move earlier",
     "moveDown": "Move later",
-    "openPreview": "Open preview"
+    "openPreview": "Open preview",
+    "themeHint": "How the app follows light and dark.",
+    "accentHint": "The colour used for highlights and actions.",
+    "saturationHint": "How strong colours appear throughout the app.",
+    "textSizeHint": "The size of every label and amount.",
+    "previewHint": "See the current theme applied to real components."
   },
   "ai": {
     "empty": "AI features are off",

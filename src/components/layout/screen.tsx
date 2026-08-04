@@ -2,6 +2,7 @@ import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenHeader } from '@/components/layout/screen-header';
+import { SPACE } from '@/lib/spacing';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -52,9 +53,12 @@ export const Screen = ({
       ) : null}
 
       <Body
-        className={cn('flex-1', className)}
+        className={cn('flex-1', scroll ? undefined : className)}
+        contentContainerClassName={scroll ? className : undefined}
         contentContainerStyle={
-          scroll ? { paddingBottom: padding.paddingBottom } : undefined
+          scroll
+            ? { paddingBottom: padding.paddingBottom + SPACE.screenY }
+            : undefined
         }
         style={scroll ? undefined : { paddingBottom: padding.paddingBottom }}
       >

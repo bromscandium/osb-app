@@ -1,6 +1,6 @@
 import { Minus, Plus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
@@ -54,6 +54,7 @@ const AppearanceScreen = () => {
   } = usePreferencesStore();
 
   const [previewOpen, setPreviewOpen] = useState(false);
+  const previewHeight = useWindowDimensions().height * 0.62;
 
   return (
     <DrawerScreen
@@ -62,77 +63,71 @@ const AppearanceScreen = () => {
       title={t('settings.appearance')}
     >
       <View className="gap-4">
-        <View className={cn('flex-row items-start', LAYOUT.sectionGap)}>
-          <View className="flex-1">
-            <CustomSection title={t('settings.theme')}>
-              <CustomOptionList
-                selected={themeMode}
-                onSelect={(value) => void setThemeMode(value)}
-                options={themeModes.map((mode) => ({
-                  value: mode,
-                  label: t(`appearance.theme.${mode}`),
-                }))}
-              />
-            </CustomSection>
-          </View>
-          <View className="flex-1">
-            <CustomSection
-              title={t('appearance.surface')}
-              hint={t('appearance.surfaceHint')}
-            >
-              <CustomOptionList
-                selected={surfaceMode}
-                onSelect={(value) => void setSurfaceMode(value)}
-                options={surfaceModes.map((mode) => ({
-                  value: mode,
-                  label: t(`appearance.surfaces.${mode}`),
-                }))}
-              />
-            </CustomSection>
-          </View>
-        </View>
+        <CustomSection
+          title={t('settings.theme')}
+          hint={t('appearance.themeHint')}
+        >
+          <CustomOptionList
+            selected={themeMode}
+            onSelect={(value) => void setThemeMode(value)}
+            options={themeModes.map((mode) => ({
+              value: mode,
+              label: t(`appearance.theme.${mode}`),
+            }))}
+          />
+        </CustomSection>
 
-        <View className={cn('flex-row items-start', LAYOUT.sectionGap)}>
-          <View className="flex-1">
-            <CustomSection
-              title={t('appearance.accent')}
-              hint={
-                accent === 'custom' ? t('appearance.customHueHint') : undefined
-              }
-            >
-              <View className="pt-2">
-                <AccentGrid
-                  scheme={scheme}
-                  accent={accent}
-                  customHue={customHue}
-                  label={(name) => t(`appearance.accents.${name}`)}
-                  onSelectAccent={(value) => void setAccent(value)}
-                  onSelectHue={(hue) => void setCustomHue(hue)}
-                />
-              </View>
-            </CustomSection>
+        <CustomSection
+          title={t('appearance.surface')}
+          hint={t('appearance.surfaceHint')}
+        >
+          <CustomOptionList
+            selected={surfaceMode}
+            onSelect={(value) => void setSurfaceMode(value)}
+            options={surfaceModes.map((mode) => ({
+              value: mode,
+              label: t(`appearance.surfaces.${mode}`),
+            }))}
+          />
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.accent')}
+          hint={
+            accent === 'custom'
+              ? t('appearance.customHueHint')
+              : t('appearance.accentHint')
+          }
+        >
+          <AccentGrid
+            scheme={scheme}
+            accent={accent}
+            customHue={customHue}
+            label={(name) => t(`appearance.accents.${name}`)}
+            onSelectAccent={(value) => void setAccent(value)}
+            onSelectHue={(hue) => void setCustomHue(hue)}
+          />
+
+          <View className={cn('flex-row pt-1', LAYOUT.sectionGap)}>
+            <Text tone="income">+ 1 250.00</Text>
+            <Text tone="expense">- 342.60</Text>
+            <Text tone="transfer">→ 500.00</Text>
           </View>
-          <View className="flex-1">
-            <CustomSection
-              title={t('appearance.colorVision')}
-              hint={t('appearance.colorVisionHint')}
-            >
-              <CustomOptionList
-                selected={colorVision}
-                onSelect={(value) => void setColorVision(value)}
-                options={colorVisionModes.map((mode) => ({
-                  value: mode,
-                  label: t(`appearance.colorVisions.${mode}`),
-                }))}
-              />
-              <View className="mt-2 flex-row gap-4">
-                <Text tone="income">+ 1 250.00</Text>
-                <Text tone="expense">- 342.60</Text>
-                <Text tone="transfer">→ 500.00</Text>
-              </View>
-            </CustomSection>
-          </View>
-        </View>
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.colorVision')}
+          hint={t('appearance.colorVisionHint')}
+        >
+          <CustomOptionList
+            selected={colorVision}
+            onSelect={(value) => void setColorVision(value)}
+            options={colorVisionModes.map((mode) => ({
+              value: mode,
+              label: t(`appearance.colorVisions.${mode}`),
+            }))}
+          />
+        </CustomSection>
 
         <CustomSection
           title={t('appearance.tabs')}
@@ -146,15 +141,10 @@ const AppearanceScreen = () => {
           </View>
         </CustomSection>
 
-        <CustomSection title={t('appearance.preview')}>
-          <Button
-            variant="outline"
-            label={t('appearance.openPreview')}
-            onPress={() => setPreviewOpen(true)}
-          />
-        </CustomSection>
-
-        <CustomSection title={t('appearance.saturation')}>
+        <CustomSection
+          title={t('appearance.saturation')}
+          hint={t('appearance.saturationHint')}
+        >
           <CustomOptionList
             selected={saturation}
             onSelect={(value) => void setSaturation(value)}
@@ -165,7 +155,10 @@ const AppearanceScreen = () => {
           />
         </CustomSection>
 
-        <CustomSection title={t('appearance.textSize')}>
+        <CustomSection
+          title={t('appearance.textSize')}
+          hint={t('appearance.textSizeHint')}
+        >
           <CustomToggleRow
             label={t('appearance.useSystemTextSize')}
             hint={t('appearance.useSystemTextSizeHint')}
@@ -207,6 +200,16 @@ const AppearanceScreen = () => {
             <Text>{t('appearance.previewBody')}</Text>
           </View>
         </CustomSection>
+        <CustomSection
+          title={t('appearance.preview')}
+          hint={t('appearance.previewHint')}
+        >
+          <Button
+            variant="outline"
+            label={t('appearance.openPreview')}
+            onPress={() => setPreviewOpen(true)}
+          />
+        </CustomSection>
       </View>
 
       <CustomOverlay
@@ -214,7 +217,9 @@ const AppearanceScreen = () => {
         onClose={() => setPreviewOpen(false)}
         className="flex-1"
       >
-        <ThemePreview />
+        <ScrollView style={{ height: previewHeight }}>
+          <ThemePreview />
+        </ScrollView>
         <View className="pt-3">
           <Button
             variant="outline"
