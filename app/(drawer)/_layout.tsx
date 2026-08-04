@@ -13,9 +13,6 @@ const DrawerLayout = () => {
     <Drawer
       drawerContent={(props) => <DrawerContent {...props} />}
       screenOptions={{
-        // Drawer screens draw the app's own ScreenHeader, as tab and stack
-        // screens do. Leaving the native header on gave those pages a second,
-        // differently styled one.
         headerShown: false,
         sceneStyle: { backgroundColor: theme.background },
         drawerStyle: { backgroundColor: theme.card },

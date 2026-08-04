@@ -38,8 +38,7 @@ export const CustomChipGroup = <T extends string>({
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
             onPress={() => onToggle(option.value)}
-            // The chip sizes to its label and wraps between chips, never
-            // inside one: a two-line chip reads as two controls.
+
             className={cn(
               'h-10 flex-row items-center justify-center rounded-full border px-4',
               'active:opacity-70',

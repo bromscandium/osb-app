@@ -26,11 +26,6 @@ export const dayKey = (isoTimestamp: string): string =>
 const byNewestFirst = (a: TransactionRow, b: TransactionRow): number =>
   b.occurredAt.localeCompare(a.occurredAt);
 
-/**
- * Opening balances are excluded from the daily total: they are not spending,
- * and including them makes the first day of an imported history look like an
- * enormous windfall.
- */
 export const groupByDay = (rows: readonly TransactionRow[]): DaySection[] => {
   const byDay = new Map<string, TransactionRow[]>();
 

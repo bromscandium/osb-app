@@ -33,12 +33,6 @@ export const textTones = [
 
 export type TextTone = (typeof textTones)[number];
 
-/**
- * Colour is resolved here, from the palette, for every piece of text in the
- * app. Relying on utility classes alone left text taking a platform default in
- * places NativeWind could not reach — which is how a dark theme ended up with
- * black text in an input.
- */
 const toneColor = (palette: Palette, tone: TextTone): string => {
   switch (tone) {
     case 'muted':

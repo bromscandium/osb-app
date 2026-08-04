@@ -16,7 +16,7 @@ export interface TransactionFilter {
   tagIds: string[];
   period: DatePeriod;
   custom: DateRange;
-  /** Absolute magnitudes, in whole currency units, ignoring sign. */
+
   minAmount: number | null;
   maxAmount: number | null;
   sortField: SortField;
@@ -46,16 +46,10 @@ export interface SearchableRow extends TransactionRow {
 const normalise = (value: string): string =>
   value.toLocaleLowerCase().normalize('NFKD').trim();
 
-/**
- * Every word in the query must appear somewhere in the row, in any field. That
- * makes "coffee mono" find a coffee bought on the Mono account without needing
- * to know which field holds which.
- */
 export const matchesQuery = (row: SearchableRow, query: string): boolean => {
   const words = normalise(query).split(/\s+/).filter(Boolean);
   if (words.length === 0) return true;
 
-  // The amount is searchable too, so typing 342 finds a 342.60 purchase.
   const amount = Math.abs(row.amount / 1_000_000).toFixed(2);
 
   const haystack = normalise(

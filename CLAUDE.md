@@ -30,8 +30,10 @@ TanStack Form + zod, zustand, lucide-react-native, i18next.
 ## Core Mandates
 
 - **TypeScript strict. No `any`, no `@ts-ignore`.**
-- **No code comments.** Code is self-documenting. The only exception is a short
-  note for a genuinely non-obvious constraint (e.g. why amounts are micro-units).
+- **No code comments. None.** Not a doc block, not a note on a constraint, not
+  a `{/* */}` in JSX. Code is self-documenting; anything that needs explaining
+  belongs in `docs/` or in a name. The only text permitted in a comment is a
+  tool directive that changes behaviour (`eslint-disable`, `@ts-expect-error`).
   Delete commented-out code.
 - **Money is `Micros`.** All monetary values are signed integers in micro-units;
   the real value is `amount / 1_000_000`. `src/lib/money` owns the branded type

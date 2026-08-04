@@ -27,8 +27,6 @@ import type { SearchableRow } from '@/features/transactions/filter';
 
 const TODAY = new Date(2026, 7, 15, 12, 0, 0);
 
-// Asserting on the ISO day would depend on the runner's timezone, so the
-// local components are checked instead — they round-trip either way.
 const local = (iso: string | null) => new Date(iso ?? '');
 
 describe('resolvePeriod', () => {

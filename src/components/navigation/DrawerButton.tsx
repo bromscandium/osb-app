@@ -17,11 +17,6 @@ interface Props {
   label: string;
 }
 
-/**
- * Android reserves the outer edge of the screen for its own back gesture, so a
- * swipe that starts right at the edge never reaches the drawer. This button is
- * the reliable way in; the swipe remains as a shortcut.
- */
 export const DrawerButton = ({ label }: Props) => {
   const theme = useTheme();
   const navigation = useNavigation();

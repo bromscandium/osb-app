@@ -5,7 +5,7 @@ export interface TabDefinition {
   name: string;
   labelKey: TranslationKey;
   icon: IconName;
-  /** The transactions tab is the app's home and cannot be hidden. */
+
   required?: boolean;
 }
 
@@ -41,11 +41,6 @@ const requiredNames = TAB_DEFINITIONS.filter((tab) => tab.required).map(
   (tab) => tab.name,
 );
 
-/**
- * A stored configuration is repaired rather than trusted: unknown names are
- * dropped, required tabs are reinstated, and the list is capped. A bad value in
- * the database must not be able to leave the app with no way to navigate.
- */
 export const normaliseTabConfig = (stored: readonly string[]): string[] => {
   const known = stored.filter(
     (name, index) =>

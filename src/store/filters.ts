@@ -12,11 +12,6 @@ interface FilterState {
   reset: () => void;
 }
 
-/**
- * One filter for the whole app. Narrowing to an account or a month on the
- * transactions list should mean the calendar and the reports agree with it,
- * rather than making the user set the same thing again on each screen.
- */
 export const useFilterStore = create<FilterState>((set) => ({
   filter: emptyFilter(),
   setFilter: (filter) => set({ filter }),

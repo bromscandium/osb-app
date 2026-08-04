@@ -4,17 +4,12 @@ import type { AccountGroup } from '@/lib/db/schema/account-types';
 export interface BalanceInput {
   accountId: string;
   openingBalance: number;
-  /** Sum of `amount` for transactions whose `accountId` is this account. */
+
   outgoing: number;
-  /** Sum of `amount` for transfers whose `counterAccountId` is this account. */
+
   incoming: number;
 }
 
-/**
- * A transfer is stored once, on the source account, with a negative amount.
- * The destination account therefore has to add the same amount back with the
- * sign flipped, or money vanishes from the totals.
- */
 export const accountBalance = (input: BalanceInput): Micros =>
   microsFromRaw(input.openingBalance + input.outgoing - input.incoming);
 

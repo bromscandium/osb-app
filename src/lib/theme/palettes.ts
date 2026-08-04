@@ -97,9 +97,6 @@ interface SemanticTriad {
   transfer: string;
 }
 
-// Non-default modes use the Okabe-Ito palette, which stays distinguishable
-// under the common forms of colour vision deficiency. Red and green are
-// replaced rather than merely darkened, because darkening does not help.
 export const SEMANTIC_TRIADS: Record<
   ColorVisionMode,
   { light: SemanticTriad; dark: SemanticTriad }

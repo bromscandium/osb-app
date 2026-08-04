@@ -25,8 +25,6 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 2, staleTime: 60_000 } },
 });
 
-// Held until migrations have run and preferences have loaded, so the first
-// frame the user sees is already in their theme rather than in the defaults.
 void SplashScreen.preventAutoHideAsync();
 
 const RootLayout = () => {
@@ -37,9 +35,6 @@ const RootLayout = () => {
   const hydrate = usePreferencesStore((state) => state.hydrate);
   const hydrated = usePreferencesStore((state) => state.hydrated);
 
-  // Preferences live in SQLite and arrive asynchronously. Rendering before
-  // they land shows one frame of defaults and then snaps to the real theme,
-  // which reads as a flash of the wrong colours on every reload.
   const ready = success && hydrated;
 
   const themeVars = useMemo(() => vars(paletteToVars(palette)), [palette]);

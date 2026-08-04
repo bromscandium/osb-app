@@ -5,8 +5,6 @@ export const toIsoUtc = (date: Date): string => date.toISOString();
 
 export const nowIso = (): string => new Date().toISOString();
 
-// Zoneless timestamps are interpreted as device-local, not UTC. Treating them
-// as UTC would shift every imported transaction by the offset.
 export const parseFlexibleDate = (input: string): Date | null => {
   const trimmed = input.trim();
 

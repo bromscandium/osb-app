@@ -12,11 +12,6 @@ interface Props {
   below?: React.ReactNode;
 }
 
-/**
- * The one page header. It carries its own padding and a bottom border so a
- * screen's title is visibly separated from its content instead of floating
- * above it.
- */
 export const ScreenHeader = ({
   leading,
   title,

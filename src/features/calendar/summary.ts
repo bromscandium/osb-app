@@ -7,10 +7,6 @@ export interface DaySummary {
   count: number;
 }
 
-/**
- * Opening balances are excluded, for the same reason the daily total on the
- * list excludes them: they are not activity, and they dwarf everything else.
- */
 export const summariseByDay = (
   rows: readonly SearchableRow[],
 ): Map<string, DaySummary> => {

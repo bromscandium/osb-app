@@ -28,11 +28,6 @@ export const DEFAULT_ACCOUNT_TYPES: {
   { name: 'Loan', group: 'liability', icon: 'Wallet' },
 ];
 
-/**
- * Without a currency and an account type there is nothing to pick in the
- * account form, which left the app in a state where no account — and therefore
- * no transaction — could be created at all. These are inserted on first run.
- */
 export const ensureLookupData = async (): Promise<void> => {
   const [currencyCount] = await db
     .select({ total: sql<number>`count(*)` })

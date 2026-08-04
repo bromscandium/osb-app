@@ -77,9 +77,6 @@ export const AccountForm = ({
     setErrors((current) => ({ ...current, [key]: '' }));
   };
 
-  // Derived rather than synced into state: the first option stands in until
-  // something is chosen, so the form is never stuck with nothing selectable,
-  // which is what an empty lookup table used to produce.
   const typeId = form.typeId ?? typeOptions[0]?.value ?? null;
   const currency = form.currency ?? currencyOptions[0]?.value ?? null;
   const color = isEntityColor(form.color)

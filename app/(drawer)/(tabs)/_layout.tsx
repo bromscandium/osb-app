@@ -10,8 +10,6 @@ const TabsLayout = () => {
   const theme = useTheme();
   const visibleTabs = usePreferencesStore((state) => state.visibleTabs);
 
-  // Every route is registered so it stays navigable; hidden ones simply have
-  // no button in the bar.
   const ordered = [
     ...visibleTabs,
     ...ALL_TAB_NAMES.filter((name) => !visibleTabs.includes(name)),

@@ -58,9 +58,6 @@ describe('colorForName', () => {
   });
 });
 
-// The registry imports lucide, and therefore React Native, so it is not
-// imported here. That names and components stay in step is enforced at compile
-// time by `satisfies Record<IconName, LucideIcon>` on the registry itself.
 describe('icon catalogue', () => {
   it('contains no duplicate names', () => {
     expect(new Set(ICON_NAMES).size).toBe(ICON_NAMES.length);

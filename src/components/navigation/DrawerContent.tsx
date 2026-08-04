@@ -27,9 +27,6 @@ export const DrawerContent = ({ state, navigation }: Props) => {
     <ScrollView
       className="flex-1 bg-card"
       contentContainerStyle={{
-        // The container grows to the full height so the footer's auto margin
-        // has somewhere to push against; without it the credit would sit
-        // directly under the last item on a short list.
         flexGrow: 1,
         paddingTop: insets.top + 8,
         paddingBottom: insets.bottom + 16,

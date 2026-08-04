@@ -13,7 +13,6 @@ export const resources = {
 export const supportedLanguages = ['en', 'ua'] as const;
 export type SupportedLanguage = (typeof supportedLanguages)[number];
 
-// The device reports Ukrainian as ISO 639-1 'uk'; the app names it 'ua'.
 const LANGUAGE_ALIASES: Record<string, SupportedLanguage> = { uk: 'ua' };
 
 const resolve = (code: string): SupportedLanguage | null => {

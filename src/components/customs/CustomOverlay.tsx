@@ -23,26 +23,14 @@ interface Props {
 const FADE_IN = 200;
 const FADE_OUT = 140;
 
-/**
- * The one modal presentation in the app: a centred dialog that grows with its
- * content up to a cap, over a backdrop that fades rather than cutting.
- *
- * There is deliberately no bottom sheet variant any more. A half-height panel
- * holding a four-item list was mostly empty space, and maintaining two
- * presentations meant two sets of sizing and keyboard edge cases.
- */
 export const CustomOverlay = ({
   visible,
   onClose,
   children,
   className,
 }: Props) => {
-  // useState, not useRef: the value is read during render to build the
-  // interpolations, and reading a ref there is not allowed.
   const [progress] = useState(() => new Animated.Value(0));
 
-  // Percentage heights need a parent with a resolved height, which the
-  // animated wrapper does not have. Pixels always resolve.
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
 

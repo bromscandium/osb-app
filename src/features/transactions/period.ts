@@ -28,11 +28,6 @@ const endOfDay = (date: Date): Date =>
     999,
   );
 
-/**
- * Periods are stored as an identifier, not as the dates they currently mean.
- * Storing the dates would freeze "this month" to whichever month it was chosen
- * in, which is exactly the bug a relative period exists to avoid.
- */
 export const resolvePeriod = (
   period: DatePeriod,
   today = new Date(),

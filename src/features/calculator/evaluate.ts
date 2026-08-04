@@ -22,7 +22,6 @@ export const tokenize = (input: string): string[] => {
     }
 
     if (isOperator(char)) {
-      // A leading or post-operator minus is a sign, not a subtraction.
       if (
         char === '-' &&
         number === '' &&
@@ -62,11 +61,6 @@ const applyOperator = (
   }
 };
 
-/**
- * Deliberately small: numbers and the four operators, with normal precedence
- * and no parentheses. An amount field does not need an expression language,
- * and every construct that is not supported is one that cannot go wrong.
- */
 export const evaluate = (input: string): number | null => {
   const tokens = tokenize(input);
   if (tokens.length === 0) return null;

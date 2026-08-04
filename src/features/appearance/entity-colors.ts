@@ -1,8 +1,3 @@
-/**
- * A fixed set for accounts, categories and tags. Deliberately independent of
- * the accent: these are labels the user assigns to their own things, and they
- * should not all shift when the theme accent changes.
- */
 export const ENTITY_COLORS = [
   '#EF4444',
   '#F97316',
@@ -29,7 +24,6 @@ export type EntityColor = (typeof ENTITY_COLORS)[number];
 export const isEntityColor = (value: string | null): value is EntityColor =>
   value !== null && (ENTITY_COLORS as readonly string[]).includes(value);
 
-/** Stable pick, so an entity without a chosen colour still looks deliberate. */
 export const colorForName = (name: string): EntityColor => {
   let hash = 0;
   for (let index = 0; index < name.length; index += 1) {

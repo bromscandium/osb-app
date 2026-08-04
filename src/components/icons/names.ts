@@ -1,5 +1,4 @@
 export const ICON_NAMES = [
-  // navigation and chrome
   'Bot',
   'CalendarDays',
   'ChartPie',
@@ -17,7 +16,7 @@ export const ICON_NAMES = [
   'Tags',
   'Target',
   'Wallet',
-  // accounts
+
   'Banknote',
   'Bitcoin',
   'Coins',
@@ -26,7 +25,7 @@ export const ICON_NAMES = [
   'PiggyBank',
   'TrendingUp',
   'Vault',
-  // categories
+
   'Baby',
   'BookOpen',
   'Briefcase',
@@ -60,7 +59,6 @@ export const ICON_NAMES = [
 
 export type IconName = (typeof ICON_NAMES)[number];
 
-/** Offered when choosing an icon for an account. */
 export const ACCOUNT_ICON_NAMES: IconName[] = [
   'Wallet',
   'Landmark',
@@ -76,7 +74,6 @@ export const ACCOUNT_ICON_NAMES: IconName[] = [
   'Briefcase',
 ];
 
-/** Offered when choosing an icon for a category. */
 export const CATEGORY_ICON_NAMES: IconName[] = [
   'UtensilsCrossed',
   'ShoppingCart',
@@ -111,6 +108,5 @@ export const CATEGORY_ICON_NAMES: IconName[] = [
 export const isIconName = (value: string | null): value is IconName =>
   value !== null && (ICON_NAMES as readonly string[]).includes(value);
 
-/** A stored icon may predate the catalogue, so it is narrowed, not trusted. */
 export const asIconName = (value: string | null): IconName | null =>
   isIconName(value) ? value : null;

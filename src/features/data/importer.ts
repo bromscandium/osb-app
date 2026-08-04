@@ -51,10 +51,6 @@ interface Row {
   [column: string]: string | number | null;
 }
 
-/**
- * expo-sqlite can only open databases inside its own SQLite directory, so a
- * picked file is copied there first. The copy is removed afterwards.
- */
 const stageDatabase = (uri: string) => {
   const directory = new Directory(Paths.join(Paths.document, 'SQLite'));
   if (!directory.exists) directory.create({ intermediates: true });
@@ -171,9 +167,6 @@ export const importBluecoins = async (uri: string): Promise<ImportSummary> => {
       summary.categories += 1;
     }
 
-    // A name that already exists is skipped by the insert, so the id has to
-    // come back from the returning clause rather than being assumed. Trusting
-    // the generated id here is what produced foreign key failures later.
     const payeeIds = new Map<number, string>();
     for (const row of query<{ itemTableID: number; itemName: string }>(
       'SELECT * FROM ITEMTABLE WHERE itemName IS NOT NULL AND itemName <> ""',

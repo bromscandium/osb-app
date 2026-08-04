@@ -31,7 +31,6 @@ export const CustomFab = ({
       android_ripple={{ color: '#00000022' }}
       className="absolute right-4 items-center justify-center rounded-xl active:opacity-90"
       style={{
-        // Sits directly on top of whatever is anchored below it.
         bottom: insets.bottom + 12 + bottomOffset,
         width: SIZE,
         height: SIZE,

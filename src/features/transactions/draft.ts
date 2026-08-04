@@ -38,11 +38,6 @@ export interface TransactionValues {
   note: string | null;
 }
 
-/**
- * The form always collects a positive number; direction comes from the type.
- * A transfer is stored once, on the source account, as a negative amount with
- * the destination in `counterAccountId`.
- */
 export const signedAmount = (type: TransactionType, amount: number): Micros => {
   const magnitude = Math.abs(amount);
   const negative = type === 'expense' || type === 'transfer';

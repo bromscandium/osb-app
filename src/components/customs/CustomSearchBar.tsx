@@ -32,16 +32,10 @@ export const CustomSearchBar = ({
 }: Props) => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  // Reanimated marks this deprecated in favour of react-native-keyboard-
-  // controller, which ships native code and is therefore not in Expo Go.
-  // Switching would force a development build for a single hook; revisit when
-  // the notification module makes a development build necessary anyway.
+
   // eslint-disable-next-line @typescript-eslint/no-deprecated
   const keyboard = useAnimatedKeyboard();
 
-  // The bar is anchored to the bottom of the tab screen, which already ends
-  // above the tab bar. Lifting it by the full keyboard height therefore
-  // overshoots by exactly the tab bar — which is the gap that kept appearing.
   const tabBarHeight = TAB_BAR_CONTENT_HEIGHT + insets.bottom;
 
   const style = useAnimatedStyle(() => ({

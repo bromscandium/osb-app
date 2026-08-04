@@ -49,8 +49,6 @@ interface Props {
 
 const EDITABLE_TYPES = transactionTypes.filter((type) => type !== 'opening');
 
-// Zod issue messages are mapped explicitly rather than interpolated into a key,
-// so a renamed message fails the build instead of rendering a raw key.
 const ISSUE_KEYS = {
   transferNeedsCounterAccount:
     'transactions.errors.transferNeedsCounterAccount',
@@ -190,9 +188,6 @@ export const TransactionForm = ({
             onChange={(value) => {
               update('accountId', value);
 
-              // Adopt the account's currency only while the user has not
-              // deliberately chosen a different one, so a foreign-currency
-              // purchase is not silently reset.
               if (touchedCurrency) return;
               const account = (accountRows ?? []).find((a) => a.id === value);
               if (account) update('currency', account.currency);

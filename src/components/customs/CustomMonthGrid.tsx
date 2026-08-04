@@ -18,18 +18,12 @@ interface Props {
   selectedKey: string;
   onMonthChange: (month: Date) => void;
   onSelect: (day: CalendarDay) => void;
-  /** Caption under the month name, such as its total. */
+
   subtitle?: string;
-  /** A colour marks a day that has activity; null leaves it unmarked. */
+
   markFor?: (key: string) => string | null;
 }
 
-/**
- * The one month grid. The calendar tab and the date field render the same
- * component so a day cell cannot mean one thing in one place and another
- * somewhere else — they previously shared only the month arithmetic and had
- * already drifted apart in size and shape.
- */
 export const CustomMonthGrid = ({
   month,
   locale,
@@ -99,8 +93,6 @@ export const CustomMonthGrid = ({
                 onPress={() => onSelect(day)}
                 className="flex-1 items-center py-1"
               >
-                {/* A day is a circle, selected or not, so the highlight only
-                    fills a shape the grid already implies. */}
                 <View
                   className={cn(
                     'h-10 w-10 items-center justify-center rounded-full',

@@ -12,11 +12,6 @@ interface Props {
   size?: number;
 }
 
-/**
- * The chart from the app icon, without its tile. The viewBox is cropped to the
- * bars themselves so the mark sits flush against the wordmark rather than
- * carrying the icon's padding into the layout.
- */
 export const BrandMark = ({ size = 28 }: Props) => {
   const theme = useTheme();
 

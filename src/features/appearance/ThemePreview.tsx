@@ -5,10 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 
-/**
- * A live sample of the components a colour choice actually affects, so a
- * palette is judged on buttons, chips and amounts rather than on a swatch.
- */
 export const ThemePreview = () => {
   const { t } = useTranslation();
 

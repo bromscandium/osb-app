@@ -18,11 +18,6 @@ const sqliteDirectory = (): Directory => {
 const databaseFiles = (directory: Directory, name: string): File[] =>
   ['', '-wal', '-shm'].map((suffix) => new File(directory, `${name}${suffix}`));
 
-/**
- * A backup is a plain SQLite file, so anything can hand us one. Before it is
- * allowed to replace the live database it has to prove it is ours: the tables
- * the app cannot run without must be readable.
- */
 const assertLooksLikeOsb = () => {
   const candidate = openDatabaseSync(STAGED);
 
@@ -42,41 +37,39 @@ const assertLooksLikeOsb = () => {
   }
 };
 
-/**
- * Replaces the whole database with the contents of a backup.
- *
- * Restoring is a replacement, not a merge — importing the same file twice
- * would otherwise double every row. The write-ahead log and shared-memory
- * sidecars are deleted along with the old file: leaving a stale `-wal` beside
- * a new database is how a restore appears to succeed and then reads back the
- * data it just replaced.
- */
-export const restoreBackup = async (uri: string): Promise<void> => {
-  const directory = sqliteDirectory();
-
-  for (const file of databaseFiles(directory, STAGED)) {
-    if (file.exists) file.delete();
+const step = async <T>(name: string, run: () => T | Promise<T>): Promise<T> => {
+  try {
+    return await run();
+  } catch (error) {
+    const cause = error instanceof Error ? error.message : String(error);
+    throw new Error(`[${name}] ${cause}`);
   }
-
-  await new File(uri).copy(new File(directory, STAGED));
-  assertLooksLikeOsb();
-
-  // The live handle has to go before the file underneath it does, or SQLite
-  // keeps serving the old pages from its own cache.
-  sqlite.closeSync();
-
-  for (const file of databaseFiles(directory, DATABASE_NAME)) {
-    if (file.exists) file.delete();
-  }
-
-  await new File(directory, STAGED).move(new File(directory, DATABASE_NAME));
 };
 
-/**
- * The app holds the database open from module scope, so a restore only takes
- * effect once the bundle is re-evaluated. In development that is a reload; a
- * release build has no such hook and asks the user to reopen the app.
- */
+export const restoreBackup = async (uri: string): Promise<void> => {
+  const directory = await step('open', sqliteDirectory);
+
+  await step('clear staged', () => {
+    for (const file of databaseFiles(directory, STAGED)) {
+      if (file.exists) file.delete();
+    }
+  });
+
+  await step('copy', () => new File(uri).copy(new File(directory, STAGED)));
+  await step('verify', assertLooksLikeOsb);
+  await step('close', () => sqlite.closeSync());
+
+  await step('clear live', () => {
+    for (const file of databaseFiles(directory, DATABASE_NAME)) {
+      if (file.exists) file.delete();
+    }
+  });
+
+  await step('install', () =>
+    new File(directory, STAGED).move(new File(directory, DATABASE_NAME)),
+  );
+};
+
 export const reloadAfterRestore = (): boolean => {
   if (!__DEV__) return false;
 

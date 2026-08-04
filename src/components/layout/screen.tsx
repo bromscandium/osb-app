@@ -15,17 +15,8 @@ interface Props {
   children?: React.ReactNode;
 }
 
-/**
- * Every screen draws its own header, so every screen owns the top inset. Tab
- * screens opt out of the bottom one because the tab bar already covers it.
- */
 const DEFAULT_EDGES = { top: true, bottom: true };
 
-/**
- * The single place safe-area padding is applied. Screens never add their own
- * insets: the tab bar already covers the bottom inset for tab screens, so
- * doubling it here would leave a visible gap.
- */
 export const Screen = ({
   leading,
   title,

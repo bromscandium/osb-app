@@ -14,7 +14,6 @@ import {
 
 export type ResolvedScheme = 'light' | 'dark';
 
-/** A custom accent is generated from a hue, so any colour wheel value works. */
 export const customAccentPair = (
   hue: number,
   scheme: ResolvedScheme,
@@ -69,9 +68,6 @@ interface SurfaceRecipe {
   foreground: { s: number; l: number };
 }
 
-// Surfaces are derived from the accent hue so that changing the accent moves
-// the whole interface, rather than leaving a green-tinted shell behind a blue
-// button. Monochrome drops the hue entirely and goes to true black.
 const RECIPES: Record<ResolvedScheme, SurfaceRecipe> = {
   light: {
     background: { s: 20, l: 99 },

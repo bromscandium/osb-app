@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils';
 
 type Props = React.ComponentProps<typeof TextInput>;
 
-/** Text and placeholder colours come from the palette, never from a default. */
 export const Input = ({ className, style, ...props }: Props) => {
   const palette = useTheme();
   const fontScale = usePreferencesStore((state) => state.fontScale);

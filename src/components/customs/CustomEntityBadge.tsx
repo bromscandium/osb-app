@@ -15,10 +15,6 @@ interface Props {
   size?: number;
 }
 
-/**
- * One rendering for the icon-and-colour pair an account, category or tag
- * carries, so a row never has to decide what to do about a missing value.
- */
 export const CustomEntityBadge = ({
   name,
   icon,

@@ -18,13 +18,6 @@ const randomBytes = (length: number): Uint8Array => {
   return bytes;
 };
 
-/**
- * Hermes provides neither `crypto.randomUUID` nor, on some versions,
- * `getRandomValues`, so calling the global directly crashes on device while
- * working in Node and in tests. This builds a v4 id from whatever entropy is
- * available, with no native dependency — which matters because the CLI scripts
- * import the schema and must not pull React Native in with it.
- */
 export const newId = (): string => {
   const bytes = randomBytes(16);
 

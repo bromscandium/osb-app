@@ -1,10 +1,6 @@
 import type { AccountGroup } from '@/lib/db/schema/account-types';
 import type { TransactionType } from '@/lib/db/schema/transactions';
 
-/**
- * Bluecoins does not use 0/1 here: an active row carries 6 and a trashed row
- * carries 5. Filtering on 0 imports nothing and looks like an empty backup.
- */
 export const ACTIVE_TRANSACTION = 6;
 export const TRASHED_TRANSACTION = 5;
 

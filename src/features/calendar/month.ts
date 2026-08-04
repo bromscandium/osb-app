@@ -19,11 +19,6 @@ export const startOfMonth = (date: Date): Date =>
 export const addMonths = (date: Date, delta: number): Date =>
   new Date(date.getFullYear(), date.getMonth() + delta, 1);
 
-/**
- * Weeks start on Monday, which is what both locales the app ships with use.
- * A full six-week grid is always returned so the calendar does not change
- * height as the user pages through months.
- */
 export const WEEK_STARTS_ON = 1;
 const WEEKS = 6;
 const DAYS_IN_WEEK = 7;
@@ -64,7 +59,7 @@ export const buildMonth = (
 
 export const weekdayLabels = (locale: string): string[] => {
   const formatter = new Intl.DateTimeFormat(locale, { weekday: 'short' });
-  // 2026-01-05 is a Monday, so this walks Monday to Sunday.
+
   const monday = new Date(2026, 0, 5);
 
   return Array.from({ length: DAYS_IN_WEEK }, (_, index) => {
@@ -74,7 +69,6 @@ export const weekdayLabels = (locale: string): string[] => {
   });
 };
 
-/** Keeps the time of `original` while moving it to the calendar day picked. */
 export const withDayOf = (original: Date, day: Date): Date => {
   const next = new Date(original);
   next.setFullYear(day.getFullYear(), day.getMonth(), day.getDate());
