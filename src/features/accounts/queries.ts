@@ -13,6 +13,8 @@ export const accountListQuery = db
     hidden: accounts.hidden,
     archived: accounts.archived,
     typeId: accounts.typeId,
+    icon: accounts.icon,
+    color: accounts.color,
     typeName: accountTypes.name,
     group: accountTypes.group,
     outgoing: sql<number>`coalesce((
@@ -33,6 +35,8 @@ export interface AccountValues {
   currency: string;
   openingBalance: number;
   hidden: boolean;
+  icon: string | null;
+  color: string | null;
 }
 
 export const createAccount = async (values: AccountValues): Promise<string> => {
@@ -45,6 +49,8 @@ export const createAccount = async (values: AccountValues): Promise<string> => {
     currency: values.currency,
     openingBalance: toMicros(values.openingBalance),
     hidden: values.hidden,
+    icon: values.icon,
+    color: values.color,
   });
 
   return id;
@@ -62,6 +68,8 @@ export const updateAccount = async (
       currency: values.currency,
       openingBalance: toMicros(values.openingBalance),
       hidden: values.hidden,
+      icon: values.icon,
+      color: values.color,
     })
     .where(eq(accounts.id, id));
 };

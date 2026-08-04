@@ -3,18 +3,27 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { CustomColorField } from '@/components/customs/CustomColorField';
 import { CustomField } from '@/components/customs/CustomField';
+import { CustomIconField } from '@/components/customs/CustomIconField';
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { Button } from '@/components/ui/button';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
+import { CATEGORY_ICON_NAMES, type IconName } from '@/components/icons/names';
+import {
+  colorForName,
+  isEntityColor,
+} from '@/features/appearance/entity-colors';
 import { categoryListQuery, type CategoryValues } from './queries';
 
 export interface CategoryFormState {
   name: string;
   kind: CategoryKind;
   parentId: string | null;
+  icon: IconName | null;
+  color: string | null;
 }
 
 interface Props {
@@ -55,6 +64,11 @@ export const CategoryForm = ({
     [data, excludeId, t],
   );
 
+  const color = isEntityColor(form.color)
+    ? form.color
+    : colorForName(form.name || 'category');
+  const icon = form.icon ?? CATEGORY_ICON_NAMES[0] ?? 'Shapes';
+
   const submit = async () => {
     if (!form.name.trim()) {
       setError(t('categories.errors.name'));
@@ -65,6 +79,8 @@ export const CategoryForm = ({
       name: form.name,
       kind: form.kind,
       parentId: form.parentId,
+      icon,
+      color,
     });
   };
 
@@ -91,6 +107,24 @@ export const CategoryForm = ({
               setError('');
             }}
             error={error}
+          />
+
+          <CustomIconField
+            label={t('common.icon')}
+            options={CATEGORY_ICON_NAMES}
+            value={icon}
+            color={color}
+            onChange={(value) =>
+              setForm((current) => ({ ...current, icon: value }))
+            }
+          />
+
+          <CustomColorField
+            label={t('common.color')}
+            value={color}
+            onChange={(value) =>
+              setForm((current) => ({ ...current, color: value }))
+            }
           />
 
           <CustomPickerField

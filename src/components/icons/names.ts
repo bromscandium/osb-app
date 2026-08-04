@@ -1,4 +1,5 @@
 export const ICON_NAMES = [
+  // navigation and chrome
   'Bot',
   'CalendarDays',
   'ChartPie',
@@ -16,6 +17,100 @@ export const ICON_NAMES = [
   'Tags',
   'Target',
   'Wallet',
+  // accounts
+  'Banknote',
+  'Bitcoin',
+  'Coins',
+  'CreditCard',
+  'HandCoins',
+  'PiggyBank',
+  'TrendingUp',
+  'Vault',
+  // categories
+  'Baby',
+  'BookOpen',
+  'Briefcase',
+  'Bus',
+  'Car',
+  'Clapperboard',
+  'Cross',
+  'Dumbbell',
+  'Fuel',
+  'Gamepad2',
+  'Gift',
+  'GraduationCap',
+  'HeartPulse',
+  'House',
+  'Music',
+  'PawPrint',
+  'Phone',
+  'Pill',
+  'Plane',
+  'Shirt',
+  'ShoppingBag',
+  'ShoppingCart',
+  'Smartphone',
+  'Sparkles',
+  'Train',
+  'UtensilsCrossed',
+  'Wifi',
+  'Wrench',
+  'Zap',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
+
+/** Offered when choosing an icon for an account. */
+export const ACCOUNT_ICON_NAMES: IconName[] = [
+  'Wallet',
+  'Landmark',
+  'CreditCard',
+  'PiggyBank',
+  'Banknote',
+  'Coins',
+  'HandCoins',
+  'Vault',
+  'TrendingUp',
+  'Bitcoin',
+  'Smartphone',
+  'Briefcase',
+];
+
+/** Offered when choosing an icon for a category. */
+export const CATEGORY_ICON_NAMES: IconName[] = [
+  'UtensilsCrossed',
+  'ShoppingCart',
+  'ShoppingBag',
+  'House',
+  'Car',
+  'Fuel',
+  'Bus',
+  'Train',
+  'Plane',
+  'HeartPulse',
+  'Pill',
+  'Dumbbell',
+  'Shirt',
+  'Gift',
+  'Clapperboard',
+  'Music',
+  'Gamepad2',
+  'BookOpen',
+  'GraduationCap',
+  'Baby',
+  'PawPrint',
+  'Phone',
+  'Wifi',
+  'Zap',
+  'Wrench',
+  'Sparkles',
+  'Briefcase',
+  'Coins',
+];
+
+export const isIconName = (value: string | null): value is IconName =>
+  value !== null && (ICON_NAMES as readonly string[]).includes(value);
+
+/** A stored icon may predate the catalogue, so it is narrowed, not trusted. */
+export const asIconName = (value: string | null): IconName | null =>
+  isIconName(value) ? value : null;

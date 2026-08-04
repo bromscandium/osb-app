@@ -17,7 +17,9 @@
     "close": "Close",
     "none": "None",
     "all": "All",
-    "menu": "Menu"
+    "menu": "Menu",
+    "icon": "Icon",
+    "color": "Colour"
   },
   "tabs": {
     "transactions": "Transactions",

@@ -9,6 +9,8 @@ export interface CategoryValues {
   name: string;
   kind: CategoryKind;
   parentId: string | null;
+  icon: string | null;
+  color: string | null;
 }
 
 export const createCategory = async (
@@ -21,6 +23,8 @@ export const createCategory = async (
     name: values.name.trim(),
     kind: values.kind,
     parentId: values.parentId,
+    icon: values.icon,
+    color: values.color,
   });
 
   return id;
@@ -36,6 +40,8 @@ export const updateCategory = (
       name: values.name.trim(),
       kind: values.kind,
       parentId: values.parentId,
+      icon: values.icon,
+      color: values.color,
     })
     .where(eq(categories.id, id));
 

@@ -18,7 +18,13 @@ const NewCategoryScreen = () => {
     >
       <CategoryForm
         submitLabel={t('common.save')}
-        initial={{ name: '', kind: 'expense', parentId: null }}
+        initial={{
+          name: '',
+          kind: 'expense',
+          parentId: null,
+          icon: null,
+          color: null,
+        }}
         onSubmit={async (values) => {
           await createCategory(values);
           router.back();

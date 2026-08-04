@@ -32,6 +32,8 @@ const NewAccountScreen = () => {
           currency: 'UAH',
           openingBalance: '',
           hidden: false,
+          icon: null,
+          color: null,
         }}
         onSubmit={async (values) => {
           await createAccount(values);

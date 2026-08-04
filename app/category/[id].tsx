@@ -3,6 +3,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
 
+import { asIconName } from '@/components/icons/names';
 import { Screen } from '@/components/layout/screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { CategoryForm } from '@/features/categories/CategoryForm';
@@ -56,6 +57,8 @@ const CategoryDetailScreen = () => {
           name: data.name,
           kind: data.kind,
           parentId: data.parentId,
+          icon: asIconName(data.icon),
+          color: data.color,
         }}
         onSubmit={async (values) => {
           await updateCategory(data.id, values);

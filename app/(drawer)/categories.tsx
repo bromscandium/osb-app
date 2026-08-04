@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, SectionList, View } from 'react-native';
 
+import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
 import { CustomFab } from '@/components/customs/CustomFab';
 import { Screen } from '@/components/layout/screen';
 import { EmptyState } from '@/components/states/empty-state';
@@ -48,7 +49,14 @@ const CategoriesScreen = () => {
               onPress={() => router.push(`/category/${item.id}`)}
               className="border-b border-border py-3 active:opacity-70"
             >
-              <View className="flex-row items-center">
+              <View className="flex-row items-center gap-3">
+                <CustomEntityBadge
+                  name={item.name}
+                  icon={item.icon}
+                  color={item.color}
+                  fallback="Shapes"
+                  size={30}
+                />
                 <Text className="flex-1">{item.name}</Text>
                 <Text variant="caption">
                   {t(`categories.kinds.${item.kind}`)}

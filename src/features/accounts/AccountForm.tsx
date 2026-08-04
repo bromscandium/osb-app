@@ -3,13 +3,20 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { CustomColorField } from '@/components/customs/CustomColorField';
 import { CustomField } from '@/components/customs/CustomField';
+import { CustomIconField } from '@/components/customs/CustomIconField';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
 import { Button } from '@/components/ui/button';
 import { currencies, db } from '@/lib/db';
 import { parseAmountInput } from '@/lib/money';
+import { ACCOUNT_ICON_NAMES, type IconName } from '@/components/icons/names';
+import {
+  colorForName,
+  isEntityColor,
+} from '@/features/appearance/entity-colors';
 import { accountTypeListQuery, type AccountValues } from './queries';
 
 export interface AccountFormState {
@@ -18,6 +25,8 @@ export interface AccountFormState {
   currency: string | null;
   openingBalance: string;
   hidden: boolean;
+  icon: IconName | null;
+  color: string | null;
 }
 
 interface Props {
@@ -73,6 +82,10 @@ export const AccountForm = ({
   // which is what an empty lookup table used to produce.
   const typeId = form.typeId ?? typeOptions[0]?.value ?? null;
   const currency = form.currency ?? currencyOptions[0]?.value ?? null;
+  const color = isEntityColor(form.color)
+    ? form.color
+    : colorForName(form.name || 'account');
+  const icon = form.icon ?? ACCOUNT_ICON_NAMES[0] ?? 'Wallet';
 
   const submit = async () => {
     if (!form.name.trim()) {
@@ -94,6 +107,8 @@ export const AccountForm = ({
       currency,
       openingBalance: parseAmountInput(form.openingBalance) ?? 0,
       hidden: form.hidden,
+      icon,
+      color,
     });
   };
 
@@ -124,6 +139,20 @@ export const AccountForm = ({
             value={currency}
             onChange={(value) => update('currency', value)}
             error={errors.currency}
+          />
+
+          <CustomIconField
+            label={t('common.icon')}
+            options={ACCOUNT_ICON_NAMES}
+            value={icon}
+            color={color}
+            onChange={(value) => update('icon', value)}
+          />
+
+          <CustomColorField
+            label={t('common.color')}
+            value={color}
+            onChange={(value) => update('color', value)}
           />
 
           <CustomField

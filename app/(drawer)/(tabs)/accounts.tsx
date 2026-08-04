@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, SectionList, View } from 'react-native';
 
+import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
 import { CustomFab } from '@/components/customs/CustomFab';
 import { Screen } from '@/components/layout/screen';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
@@ -120,6 +121,12 @@ const AccountsScreen = () => {
               onPress={() => router.push(`/account/${item.id}`)}
               className="flex-row items-center gap-3 border-b border-border py-3 active:opacity-70"
             >
+              <CustomEntityBadge
+                name={item.name}
+                icon={item.icon}
+                color={item.color}
+                fallback="Wallet"
+              />
               <View className="flex-1">
                 <Text numberOfLines={1}>{item.name}</Text>
                 <Text variant="caption">{item.typeName ?? ''}</Text>
