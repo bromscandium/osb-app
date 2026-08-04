@@ -8,8 +8,10 @@ import { applyAppIcon } from '@/features/appearance/apply-app-icon';
 import { readSetting, writeSetting } from '@/lib/db/settings-repo';
 import {
   clockFormats,
+  dateFormats,
   SYSTEM_TIME_ZONE,
   type ClockFormat,
+  type DateFormat,
 } from '@/lib/time/display';
 import { DEFAULT_BASE_CURRENCY } from '@/lib/money';
 import {
@@ -48,6 +50,7 @@ const KEYS = {
   appIcon: 'preferences.appIcon',
   clock: 'preferences.clock',
   timeZone: 'preferences.timeZone',
+  dateFormat: 'preferences.dateFormat',
   customHue: 'preferences.customHue',
   visibleTabs: 'preferences.visibleTabs',
 } as const;
@@ -69,6 +72,7 @@ interface PreferencesState {
   appIcon: AppIconName;
   clock: ClockFormat;
   timeZone: string;
+  dateFormat: DateFormat;
   visibleTabs: string[];
   hydrate: () => Promise<void>;
   setThemeMode: (mode: ThemeMode) => Promise<void>;
@@ -85,6 +89,7 @@ interface PreferencesState {
   setAppIcon: (name: AppIconName) => Promise<void>;
   setClock: (format: ClockFormat) => Promise<void>;
   setTimeZone: (zone: string) => Promise<void>;
+  setDateFormat: (format: DateFormat) => Promise<void>;
   setVisibleTabs: (tabs: readonly string[]) => Promise<void>;
 }
 
@@ -114,6 +119,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   appIcon: 'default',
   clock: 'system',
   timeZone: SYSTEM_TIME_ZONE,
+  dateFormat: 'system',
   visibleTabs: DEFAULT_VISIBLE_TABS,
 
   hydrate: async () => {
@@ -132,6 +138,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       appIcon,
       clock,
       timeZone,
+      dateFormat,
       customHue,
       visibleTabs,
     ] = await Promise.all([
@@ -149,6 +156,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       readSetting(KEYS.appIcon),
       readSetting(KEYS.clock),
       readSetting(KEYS.timeZone),
+      readSetting(KEYS.dateFormat),
       readSetting(KEYS.customHue),
       readSetting(KEYS.visibleTabs),
     ]);
@@ -169,6 +177,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       appIcon: oneOf(appIconNames, appIcon, 'default'),
       clock: oneOf(clockFormats, clock, 'system'),
       timeZone: timeZone ?? SYSTEM_TIME_ZONE,
+      dateFormat: oneOf(dateFormats, dateFormat, 'system'),
       customHue: customHue
         ? normaliseHue(Number(customHue))
         : DEFAULT_CUSTOM_HUE,
@@ -227,6 +236,11 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   setClock: async (clock) => {
     set({ clock });
     await writeSetting(KEYS.clock, clock);
+  },
+
+  setDateFormat: async (dateFormat) => {
+    set({ dateFormat });
+    await writeSetting(KEYS.dateFormat, dateFormat);
   },
 
   setTimeZone: async (timeZone) => {

@@ -318,7 +318,15 @@
       "h24": "24-hour"
     },
     "timeZone": "Time zone",
-    "systemTimeZone": "From the device"
+    "systemTimeZone": "From the device",
+    "dateFormat": "Date format",
+    "dateFormats": {
+      "system": "From the device",
+      "dmy": "Day first",
+      "mdy": "Month first",
+      "ymd": "Year first",
+      "long": "Written out"
+    }
   },
   "ai": {
     "empty": "AI features are off",
@@ -369,7 +377,10 @@
     "enterSecret": "PIN or password",
     "wrongSecret": "That is not right.",
     "unlock": "Unlock",
-    "unlockReason": "Unlock OSB"
+    "unlockReason": "Unlock OSB",
+    "removeTitle": "Remove the lock",
+    "removeHint": "Enter your PIN or password. Biometrics are not accepted here.",
+    "remove": "Remove"
   },
   "settings": {
     "title": "Settings",
@@ -433,7 +444,13 @@
     "restoreHint": "Replaces everything currently in the app with the contents of an .osb backup. Nothing is merged.",
     "restoreRestart": "Restored. Close and reopen the app to see it.",
     "exportHint": "Take your data out in whichever shape you need.",
-    "exportWarning": "An export is a plain, unencrypted copy of everything. Keep it somewhere you trust."
+    "exportWarning": "An export is a plain, unencrypted copy of everything. Keep it somewhere you trust.",
+    "eraseTitle": "Erase everything",
+    "eraseHint": "Deletes every account, transaction, category and setting on this device. There is no undo — export first if you might want it back.",
+    "erase": "Erase all data",
+    "eraseConfirm": "Erase everything?",
+    "eraseConfirmHint": "This cannot be undone.",
+    "erased": "Everything was erased."
   },
   "calendar": {
     "title": "Calendar",

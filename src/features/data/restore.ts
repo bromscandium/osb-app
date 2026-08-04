@@ -103,3 +103,13 @@ export const reloadAfterRestore = (): boolean => {
   DevSettings.reload();
   return true;
 };
+
+export const eraseEverything = (): void => {
+  const directory = sqliteDirectory();
+
+  sqlite.closeSync();
+
+  for (const file of databaseFiles(directory, DATABASE_NAME)) {
+    if (file.exists) file.delete();
+  }
+};

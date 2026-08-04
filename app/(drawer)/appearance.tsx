@@ -13,7 +13,9 @@ import { LAYOUT } from '@/lib/spacing';
 import {
   availableTimeZones,
   clockFormats,
+  dateFormats,
   deviceTimeZone,
+  formatDate,
   SYSTEM_TIME_ZONE,
 } from '@/lib/time/display';
 import { Button } from '@/components/ui/button';
@@ -36,8 +38,10 @@ import {
 } from '@/lib/theme/typography';
 import { themeModes, usePreferencesStore } from '@/store/preferences';
 
+const SAMPLE_DATE = new Date(2026, 2, 9);
+
 const AppearanceScreen = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
   const scheme = useResolvedScheme();
   const {
@@ -70,9 +74,25 @@ const AppearanceScreen = () => {
     setClock,
     timeZone,
     setTimeZone,
+    dateFormat,
+    setDateFormat,
   } = usePreferencesStore();
 
   const [previewOpen, setPreviewOpen] = useState(false);
+
+  const dateFormatOptions = useMemo(
+    () =>
+      dateFormats.map((value) => ({
+        value,
+        label: t(`appearance.dateFormats.${value}`),
+        hint: formatDate(SAMPLE_DATE, i18n.language, {
+          clock: 'system',
+          timeZone: SYSTEM_TIME_ZONE,
+          dateFormat: value,
+        }),
+      })),
+    [i18n.language, t],
+  );
 
   const timeZoneOptions = useMemo(
     () => [
@@ -183,6 +203,17 @@ const AppearanceScreen = () => {
               label: t(`appearance.clocks.${value}`),
             }))}
           />
+
+          <View className="pt-3">
+            <CustomPickerField
+              label={t('appearance.dateFormat')}
+              placeholder={t('appearance.dateFormat')}
+              searchPlaceholder={t('common.search')}
+              options={dateFormatOptions}
+              value={dateFormat}
+              onChange={(value) => void setDateFormat(value)}
+            />
+          </View>
 
           <View className="pt-3">
             <CustomPickerField

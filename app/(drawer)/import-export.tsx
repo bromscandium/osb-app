@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-
+import { CustomConfirm } from '@/components/customs/CustomConfirm';
 import { CustomLoader } from '@/components/customs/CustomLoader';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { useToast } from '@/components/customs/CustomToast';
@@ -12,13 +12,34 @@ import { Text } from '@/components/ui/text';
 import { exportBackup, exportCsv, exportJson } from '@/features/data/exporter';
 import { importBluecoins } from '@/features/data/importer';
 import { pickDatabase } from '@/features/data/staging';
-import { reloadAfterRestore, restoreBackup } from '@/features/data/restore';
+import {
+  eraseEverything,
+  reloadAfterRestore,
+  restoreBackup,
+} from '@/features/data/restore';
+import { getLockSettings } from '@/features/security/lock';
+import { SecretPrompt } from '@/features/security/SecretPrompt';
 import { usePreferencesStore } from '@/store/preferences';
 
 const ImportExportScreen = () => {
   const { t } = useTranslation();
   const setBaseCurrency = usePreferencesStore((state) => state.setBaseCurrency);
   const [busy, setBusy] = useState(false);
+  const [erasing, setErasing] = useState(false);
+  const [locked, setLocked] = useState(false);
+
+  useEffect(() => {
+    void getLockSettings().then((value) =>
+      setLocked(value.lockEnabled && value.hasSecret),
+    );
+  }, []);
+
+  const erase = () => {
+    eraseEverything();
+    setErasing(false);
+
+    if (!reloadAfterRestore()) toast(t('data.erased'), 'success');
+  };
   const toast = useToast();
 
   const run = async (name: string, task: () => Promise<string | null>) => {
@@ -48,6 +69,29 @@ const ImportExportScreen = () => {
       className={LAYOUT.screen}
       title={t('settings.importExport')}
     >
+      {locked ? (
+        <SecretPrompt
+          visible={erasing}
+          title={t('data.eraseConfirm')}
+          hint={t('data.eraseConfirmHint')}
+          confirmLabel={t('data.erase')}
+          destructive
+          onCancel={() => setErasing(false)}
+          onConfirm={erase}
+        />
+      ) : (
+        <CustomConfirm
+          visible={erasing}
+          title={t('data.eraseConfirm')}
+          hint={t('data.eraseConfirmHint')}
+          confirmLabel={t('data.erase')}
+          cancelLabel={t('common.cancel')}
+          destructive
+          onCancel={() => setErasing(false)}
+          onConfirm={erase}
+        />
+      )}
+
       <View className="gap-4">
         <CustomSection
           title={t('data.importTitle')}
@@ -126,6 +170,15 @@ const ImportExportScreen = () => {
               </View>
             ))}
           </View>
+        </CustomSection>
+
+        <CustomSection title={t('data.eraseTitle')} hint={t('data.eraseHint')}>
+          <Button
+            variant="destructive"
+            disabled={busy}
+            label={t('data.erase')}
+            onPress={() => setErasing(true)}
+          />
         </CustomSection>
 
         {busy ? <CustomLoader size={32} /> : null}

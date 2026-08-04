@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { SectionList, View } from 'react-native';
 
 import { CustomFab } from '@/components/customs/CustomFab';
+import { CustomLoader } from '@/components/customs/CustomLoader';
 import { CustomSearchBar } from '@/components/customs/CustomSearchBar';
 import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
 import { Screen } from '@/components/layout/screen';
@@ -26,6 +27,7 @@ import { transactionListQuery } from '@/features/transactions/queries';
 import { formatMoney } from '@/lib/money';
 
 const SEARCH_BAR_HEIGHT = 60;
+const PAGE_SIZE = 100;
 
 const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
@@ -36,6 +38,7 @@ const TransactionsScreen = () => {
   const setFilter = useFilterStore((state) => state.setFilter);
   const patchFilter = useFilterStore((state) => state.patch);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [limit, setLimit] = useState(PAGE_SIZE);
 
   const { data } = useLiveQuery(transactionListQuery);
   const { data: accountRows } = useLiveQuery(accountListQuery);
@@ -71,7 +74,16 @@ const TransactionsScreen = () => {
   );
 
   const filtered = useMemo(() => applyFilter(rows, filter), [rows, filter]);
-  const sections = useMemo(() => groupByDay(filtered), [filtered]);
+
+  const visible = useMemo(() => filtered.slice(0, limit), [filtered, limit]);
+
+  const sections = useMemo(() => groupByDay(visible), [visible]);
+
+  const [seenFilter, setSeenFilter] = useState(filter);
+  if (seenFilter !== filter) {
+    setSeenFilter(filter);
+    setLimit(PAGE_SIZE);
+  }
 
   const filterCount = activeFilterCount(filter);
   const searching = isFilterActive(filter);
@@ -108,6 +120,19 @@ const TransactionsScreen = () => {
           contentContainerStyle={{ paddingBottom: SEARCH_BAR_HEIGHT + 96 }}
           contentContainerClassName="px-4"
           stickySectionHeadersEnabled={false}
+          onEndReachedThreshold={0.4}
+          onEndReached={() =>
+            setLimit((current) =>
+              current < filtered.length ? current + PAGE_SIZE : current,
+            )
+          }
+          ListFooterComponent={
+            filtered.length > visible.length ? (
+              <View className="items-center py-4">
+                <CustomLoader size={28} />
+              </View>
+            ) : null
+          }
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           renderSectionHeader={({ section }) => (
