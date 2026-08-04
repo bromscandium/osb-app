@@ -63,7 +63,8 @@
           "speechRecognitionPermission": "OSB transcribes your speech on device so you can add transactions without typing."
         }
       ],
-      "expo-sharing"
+      "expo-sharing",
+      "expo-splash-screen"
     ],
     "experiments": {
       "typedRoutes": true

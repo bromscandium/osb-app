@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { vars } from 'nativewind';
 import { useEffect, useMemo } from 'react';
@@ -24,12 +25,22 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 2, staleTime: 60_000 } },
 });
 
+// Held until migrations have run and preferences have loaded, so the first
+// frame the user sees is already in their theme rather than in the defaults.
+void SplashScreen.preventAutoHideAsync();
+
 const RootLayout = () => {
   const scheme = useResolvedScheme();
   const palette = useTheme();
   const isDark = scheme === 'dark';
   const { success, error } = useMigrations(db, migrations);
   const hydrate = usePreferencesStore((state) => state.hydrate);
+  const hydrated = usePreferencesStore((state) => state.hydrated);
+
+  // Preferences live in SQLite and arrive asynchronously. Rendering before
+  // they land shows one frame of defaults and then snaps to the real theme,
+  // which reads as a flash of the wrong colours on every reload.
+  const ready = success && hydrated;
 
   const themeVars = useMemo(() => vars(paletteToVars(palette)), [palette]);
   const navigationTheme = useMemo(
@@ -45,6 +56,11 @@ const RootLayout = () => {
   useEffect(() => {
     void SystemUI.setBackgroundColorAsync(palette.background);
   }, [palette.background]);
+
+  useEffect(() => {
+    if (!ready && !error) return;
+    void SplashScreen.hideAsync();
+  }, [ready, error]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
