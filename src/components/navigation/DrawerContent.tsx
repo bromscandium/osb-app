@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import * as Linking from 'expo-linking';
 
+import { AuthorMark } from '@/components/navigation/AuthorMark';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { Icon } from '@/components/icons/icon';
 import { Text } from '@/components/ui/text';
@@ -88,12 +89,15 @@ export const DrawerContent = ({ state, navigation }: Props) => {
         onPress={() => void Linking.openURL(AUTHOR_URL)}
         className="mx-2 mt-auto border-t border-border px-3 pt-4 active:opacity-70"
       >
-        <Text variant="caption">
-          {t('about.madeByPrefix')}
-          <Text variant="caption" tone="primary">
-            {AUTHOR}
+        <View className="flex-row items-center gap-2">
+          <AuthorMark size={22} />
+          <Text variant="caption">
+            {t('about.madeByPrefix')}
+            <Text variant="caption" tone="primary">
+              {AUTHOR}
+            </Text>
           </Text>
-        </Text>
+        </View>
       </Pressable>
     </ScrollView>
   );

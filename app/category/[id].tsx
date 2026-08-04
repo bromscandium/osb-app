@@ -5,6 +5,7 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
 import { Screen } from '@/components/layout/screen';
+import { BackButton } from '@/components/navigation/BackButton';
 import { EmptyState } from '@/components/states/empty-state';
 import { CategoryForm } from '@/features/categories/CategoryForm';
 import {
@@ -37,14 +38,22 @@ const CategoryDetailScreen = () => {
 
   if (!data) {
     return (
-      <Screen title={t('categories.edit')}>
+      <Screen
+        leading={<BackButton label={t('common.back')} />}
+        title={t('categories.edit')}
+      >
         <EmptyState icon="Shapes" title={t('categories.empty')} />
       </Screen>
     );
   }
 
   return (
-    <Screen scroll title={t('categories.edit')} className="px-4">
+    <Screen
+      scroll
+      leading={<BackButton label={t('common.back')} />}
+      title={t('categories.edit')}
+      className="px-4"
+    >
       <CategoryForm
         submitLabel={t('common.save')}
         excludeId={data.id}

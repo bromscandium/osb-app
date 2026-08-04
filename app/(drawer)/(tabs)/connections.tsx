@@ -2,7 +2,9 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomSection } from '@/components/customs/CustomSection';
-import { DrawerScreen } from '@/components/layout/drawer-screen';
+import { Screen } from '@/components/layout/screen';
+import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { DASHBOARD_TITLE_KEY } from '@/features/navigation/tab-config';
 import { Text } from '@/components/ui/text';
 import { LAYOUT } from '@/lib/spacing';
 
@@ -10,10 +12,12 @@ const ConnectionsScreen = () => {
   const { t } = useTranslation();
 
   return (
-    <DrawerScreen
+    <Screen
       scroll
+      edges={{ bottom: false }}
       className={LAYOUT.screen}
-      title={t('settings.connections')}
+      leading={<DrawerButton label={t('common.menu')} />}
+      title={t(DASHBOARD_TITLE_KEY)}
     >
       <View className="gap-4">
         <CustomSection
@@ -23,7 +27,7 @@ const ConnectionsScreen = () => {
           <Text variant="caption">{t('connections.empty')}</Text>
         </CustomSection>
       </View>
-    </DrawerScreen>
+    </Screen>
   );
 };
 

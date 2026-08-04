@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/screen';
+import { BackButton } from '@/components/navigation/BackButton';
 import { CategoryForm } from '@/features/categories/CategoryForm';
 import { createCategory } from '@/features/categories/queries';
 
@@ -10,7 +11,12 @@ const NewCategoryScreen = () => {
   const router = useRouter();
 
   return (
-    <Screen scroll title={t('categories.new')} className="px-4">
+    <Screen
+      scroll
+      leading={<BackButton label={t('common.back')} />}
+      title={t('categories.new')}
+      className="px-4"
+    >
       <CategoryForm
         submitLabel={t('common.save')}
         initial={{

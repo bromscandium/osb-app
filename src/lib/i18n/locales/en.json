@@ -19,7 +19,8 @@
     "all": "All",
     "menu": "Menu",
     "icon": "Icon",
-    "color": "Colour"
+    "color": "Colour",
+    "back": "Back"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -28,7 +29,8 @@
     "reports": "Reports",
     "settings": "Settings",
     "calendar": "Calendar",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "banks": "Banks"
   },
   "transactions": {
     "title": "Transactions",

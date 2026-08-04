@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomSection } from '@/components/customs/CustomSection';
+import { AuthorMark } from '@/components/navigation/AuthorMark';
+import { BrandMark } from '@/components/navigation/BrandMark';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
@@ -22,7 +24,10 @@ const AboutScreen = () => {
     <DrawerScreen scroll className={LAYOUT.screen} title={t('settings.about')}>
       <View className="gap-4">
         <CustomSection>
-          <Text variant="heading">{t('common.appName')}</Text>
+          <View className="flex-row items-center gap-2">
+            <BrandMark size={24} />
+            <Text variant="heading">{t('common.appName')}</Text>
+          </View>
           <Text variant="caption">{t('common.tagline')}</Text>
           <View className="flex-row items-center pt-3">
             <Text className="flex-1">{t('settings.version')}</Text>
@@ -33,7 +38,8 @@ const AboutScreen = () => {
         </CustomSection>
 
         <CustomSection title={t('about.author')}>
-          <View className="flex-row items-center py-2">
+          <View className="flex-row items-center gap-2 py-2">
+            <AuthorMark size={28} />
             <Text className="flex-1">{AUTHOR}</Text>
             <Text variant="caption">{t('about.maintainer')}</Text>
           </View>

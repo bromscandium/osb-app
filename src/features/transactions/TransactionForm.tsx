@@ -7,8 +7,8 @@ import { View } from 'react-native';
 import { CustomAmountField } from '@/components/customs/CustomAmountField';
 import { CustomCalendarField } from '@/components/customs/CustomCalendarField';
 import { CustomField } from '@/components/customs/CustomField';
-import { CustomOptionList } from '@/components/customs/CustomOptionList';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
+import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
@@ -154,16 +154,14 @@ export const TransactionForm = ({
 
   return (
     <View className="gap-4">
-      <CustomSection title={t('transactions.type.label')}>
-        <CustomOptionList
-          selected={form.type}
-          onSelect={(value) => update('type', value)}
-          options={EDITABLE_TYPES.map((type) => ({
-            value: type,
-            label: t(`transactions.type.${type}`),
-          }))}
-        />
-      </CustomSection>
+      <CustomSegmented
+        value={form.type}
+        onChange={(value) => update('type', value)}
+        options={EDITABLE_TYPES.map((type) => ({
+          value: type,
+          label: t(`transactions.type.${type}`),
+        }))}
+      />
 
       <CustomSection>
         <View className="gap-3">

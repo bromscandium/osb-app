@@ -19,7 +19,8 @@
     "all": "Усі",
     "menu": "Меню",
     "icon": "Іконка",
-    "color": "Колір"
+    "color": "Колір",
+    "back": "Назад"
   },
   "tabs": {
     "transactions": "Транзакції",
@@ -28,7 +29,8 @@
     "reports": "Звіти",
     "settings": "Налаштування",
     "calendar": "Календар",
-    "dashboard": "Дашборд"
+    "dashboard": "Дашборд",
+    "banks": "Банки"
   },
   "transactions": {
     "title": "Транзакції",

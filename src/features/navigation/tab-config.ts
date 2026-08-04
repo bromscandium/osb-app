@@ -12,15 +12,18 @@ export interface TabDefinition {
 export const TAB_DEFINITIONS: TabDefinition[] = [
   {
     name: 'index',
-    labelKey: 'tabs.dashboard',
-    icon: 'LayoutDashboard',
+    labelKey: 'tabs.transactions',
+    icon: 'Receipt',
     required: true,
   },
   { name: 'accounts', labelKey: 'tabs.accounts', icon: 'Wallet' },
   { name: 'calendar', labelKey: 'tabs.calendar', icon: 'CalendarDays' },
   { name: 'budgets', labelKey: 'tabs.budgets', icon: 'Target' },
   { name: 'reports', labelKey: 'tabs.reports', icon: 'ChartPie' },
+  { name: 'connections', labelKey: 'tabs.banks', icon: 'Landmark' },
 ];
+
+export const DASHBOARD_TITLE_KEY: TranslationKey = 'tabs.dashboard';
 
 export const ALL_TAB_NAMES = TAB_DEFINITIONS.map((tab) => tab.name);
 

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
 
 import { Screen } from '@/components/layout/screen';
+import { BackButton } from '@/components/navigation/BackButton';
 import { EmptyState } from '@/components/states/empty-state';
 import { TransactionForm } from '@/features/transactions/TransactionForm';
 import {
@@ -37,14 +38,22 @@ const TransactionDetailScreen = () => {
 
   if (!data) {
     return (
-      <Screen title={t('transactions.edit')}>
+      <Screen
+        leading={<BackButton label={t('common.back')} />}
+        title={t('transactions.edit')}
+      >
         <EmptyState icon="Receipt" title={t('transactions.notFound')} />
       </Screen>
     );
   }
 
   return (
-    <Screen scroll title={t('transactions.edit')} className="px-4">
+    <Screen
+      scroll
+      leading={<BackButton label={t('common.back')} />}
+      title={t('transactions.edit')}
+      className="px-4"
+    >
       <TransactionForm
         submitLabel={t('common.save')}
         initial={{

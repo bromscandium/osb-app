@@ -28,11 +28,6 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     entries: [
       { name: 'categories', labelKey: 'settings.categories', icon: 'Shapes' },
       { name: 'tags', labelKey: 'settings.tags', icon: 'Tags' },
-      {
-        name: 'connections',
-        labelKey: 'settings.connections',
-        icon: 'Landmark',
-      },
     ],
   },
   {

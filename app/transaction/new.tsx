@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/screen';
+import { BackButton } from '@/components/navigation/BackButton';
 import { TransactionForm } from '@/features/transactions/TransactionForm';
 import {
   createTransaction,
@@ -13,7 +14,12 @@ const NewTransactionScreen = () => {
   const router = useRouter();
 
   return (
-    <Screen scroll title={t('transactions.new')} className="px-4">
+    <Screen
+      scroll
+      leading={<BackButton label={t('common.back')} />}
+      title={t('transactions.new')}
+      className="px-4"
+    >
       <TransactionForm
         submitLabel={t('common.save')}
         initial={{

@@ -8,6 +8,7 @@ import { CustomMonthGrid } from '@/components/customs/CustomMonthGrid';
 import { CustomFab } from '@/components/customs/CustomFab';
 import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
 import { Screen } from '@/components/layout/screen';
+import { DASHBOARD_TITLE_KEY } from '@/features/navigation/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/empty-state';
 import { isoDay, startOfMonth } from '@/features/calendar/month';
@@ -69,7 +70,7 @@ const CalendarScreen = () => {
     <Screen
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
-      title={t('tabs.dashboard')}
+      title={t(DASHBOARD_TITLE_KEY)}
     >
       <View className="border-b border-border px-4 pb-3">
         <CustomMonthGrid
