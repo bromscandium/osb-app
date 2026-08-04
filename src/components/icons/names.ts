@@ -111,3 +111,8 @@ export const isIconName = (value: string | null): value is IconName =>
 
 export const asIconName = (value: string | null): IconName | null =>
   isIconName(value) ? value : null;
+
+export const iconChoices = (preferred: readonly IconName[]): IconName[] => [
+  ...preferred,
+  ...ICON_NAMES.filter((name) => !preferred.includes(name)),
+];

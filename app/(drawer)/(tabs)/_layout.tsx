@@ -11,10 +11,7 @@ const TabsLayout = () => {
   const theme = useTheme();
   const visibleTabs = usePreferencesStore((state) => state.visibleTabs);
 
-  const ordered = [
-    ...visibleTabs,
-    ...ALL_TAB_NAMES.filter((name) => !visibleTabs.includes(name)),
-  ];
+  const ordered = visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name));
 
   return (
     <BottomChromeProvider>

@@ -11,7 +11,11 @@ import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { Button } from '@/components/ui/button';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
-import { CATEGORY_ICON_NAMES, type IconName } from '@/components/icons/names';
+import {
+  iconChoices,
+  CATEGORY_ICON_NAMES,
+  type IconName,
+} from '@/components/icons/names';
 import {
   colorForName,
   isEntityColor,
@@ -110,8 +114,9 @@ export const CategoryForm = ({
           />
 
           <CustomIconField
+            searchPlaceholder={t('common.search')}
             label={t('common.icon')}
-            options={CATEGORY_ICON_NAMES}
+            options={iconChoices(CATEGORY_ICON_NAMES)}
             value={icon}
             color={color}
             onChange={(value) =>

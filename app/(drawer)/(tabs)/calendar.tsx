@@ -69,7 +69,7 @@ const CalendarScreen = () => {
     <Screen
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
-      title={t('calendar.title')}
+      title={t('tabs.dashboard')}
     >
       <View className="border-b border-border px-4 pb-3">
         <CustomMonthGrid

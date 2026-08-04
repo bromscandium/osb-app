@@ -10,9 +10,14 @@ import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
 import { Button } from '@/components/ui/button';
+import { currencyName } from '@/features/data/currency-names';
 import { currencies, db } from '@/lib/db';
 import { parseAmountInput } from '@/lib/money';
-import { ACCOUNT_ICON_NAMES, type IconName } from '@/components/icons/names';
+import {
+  iconChoices,
+  ACCOUNT_ICON_NAMES,
+  type IconName,
+} from '@/components/icons/names';
 import {
   colorForName,
   isEntityColor,
@@ -42,7 +47,7 @@ export const AccountForm = ({
   onSubmit,
   onArchive,
 }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [form, setForm] = useState<AccountFormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -61,12 +66,16 @@ export const AccountForm = ({
 
   const currencyOptions = useMemo(
     () =>
-      (currencyRows ?? []).map((currency) => ({
-        value: currency.code,
-        label: currency.code,
-        hint: currency.name,
-      })),
-    [currencyRows],
+      [...(currencyRows ?? [])]
+        .sort((a, b) => a.code.localeCompare(b.code))
+        .map((currency) => ({
+          value: currency.code,
+          label: currency.code,
+          hint:
+            currencyName(currency.code, i18n.language) ??
+            (currency.name === currency.code ? undefined : currency.name),
+        })),
+    [currencyRows, i18n.language],
   );
 
   const update = <K extends keyof AccountFormState>(
@@ -132,6 +141,7 @@ export const AccountForm = ({
           <CustomPickerField
             label={t('accounts.currency')}
             placeholder={t('accounts.currency')}
+            searchPlaceholder={t('common.search')}
             options={currencyOptions}
             value={currency}
             onChange={(value) => update('currency', value)}
@@ -139,8 +149,9 @@ export const AccountForm = ({
           />
 
           <CustomIconField
+            searchPlaceholder={t('common.search')}
             label={t('common.icon')}
-            options={ACCOUNT_ICON_NAMES}
+            options={iconChoices(ACCOUNT_ICON_NAMES)}
             value={icon}
             color={color}
             onChange={(value) => update('icon', value)}

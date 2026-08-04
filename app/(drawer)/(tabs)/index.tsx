@@ -59,7 +59,7 @@ const TransactionsScreen = () => {
     <Screen
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
-      title={t('transactions.title')}
+      title={t('tabs.dashboard')}
     >
       {sections.length === 0 ? (
         <EmptyState

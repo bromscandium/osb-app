@@ -13,6 +13,7 @@ import { CustomSection } from '@/components/customs/CustomSection';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
+import { currencyName } from '@/features/data/currency-names';
 import { currencies, db } from '@/lib/db';
 import { categoryListQuery } from '@/features/categories/queries';
 import {
@@ -93,12 +94,16 @@ export const TransactionForm = ({
 
   const currencyOptions = useMemo(
     () =>
-      (currencyRows ?? []).map((currency) => ({
-        value: currency.code,
-        label: currency.code,
-        hint: currency.name,
-      })),
-    [currencyRows],
+      [...(currencyRows ?? [])]
+        .sort((a, b) => a.code.localeCompare(b.code))
+        .map((currency) => ({
+          value: currency.code,
+          label: currency.code,
+          hint:
+            currencyName(currency.code, i18n.language) ??
+            (currency.name === currency.code ? undefined : currency.name),
+        })),
+    [currencyRows, i18n.language],
   );
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {

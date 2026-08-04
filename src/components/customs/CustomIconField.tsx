@@ -1,14 +1,16 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/icons/icon';
 import type { IconName } from '@/components/icons/names';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
+import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 
 interface Props {
   label: string;
+  searchPlaceholder: string;
   options: readonly IconName[];
   value: IconName | null;
   color: string;
@@ -17,12 +19,23 @@ interface Props {
 
 export const CustomIconField = ({
   label,
+  searchPlaceholder,
   options,
   value,
   color,
   onChange,
 }: Props) => {
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+
+  const matching = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return options;
+
+    return options.filter((name) => name.toLowerCase().includes(needle));
+  }, [options, query]);
+
+  const readable = (name: string) => name.replace(/([a-z])([A-Z])/g, '$1 $2');
 
   return (
     <View className="gap-1">
@@ -31,7 +44,10 @@ export const CustomIconField = ({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
-        onPress={() => setOpen(true)}
+        onPress={() => {
+          setQuery('');
+          setOpen(true);
+        }}
         className="h-11 flex-row items-center gap-3 rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <View
@@ -45,7 +61,7 @@ export const CustomIconField = ({
           />
         </View>
         <Text className="flex-1" tone={value ? 'default' : 'muted'}>
-          {value ?? label}
+          {value ? readable(value) : label}
         </Text>
       </Pressable>
 
@@ -54,9 +70,18 @@ export const CustomIconField = ({
           {label}
         </Text>
 
+        <View className="pb-3">
+          <Input
+            value={query}
+            onChangeText={setQuery}
+            placeholder={searchPlaceholder}
+            autoCorrect={false}
+          />
+        </View>
+
         <ScrollView style={{ flexShrink: 1 }}>
-          <View className="flex-row flex-wrap gap-2">
-            {options.map((name) => {
+          <View className="flex-row flex-wrap gap-3">
+            {matching.map((name) => {
               const active = name === value;
 
               return (
@@ -70,11 +95,11 @@ export const CustomIconField = ({
                     setOpen(false);
                   }}
                   className={cn(
-                    'h-12 w-12 items-center justify-center rounded-xl border active:opacity-70',
+                    'h-16 w-16 items-center justify-center gap-1 rounded-xl border active:opacity-70',
                     active ? 'border-primary bg-secondary' : 'border-border',
                   )}
                 >
-                  <Icon name={name} size={20} color={color} />
+                  <Icon name={name} size={26} color={color} />
                 </Pressable>
               );
             })}

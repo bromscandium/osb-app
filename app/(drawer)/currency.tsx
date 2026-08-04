@@ -11,6 +11,7 @@ import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
+import { currencyName } from '@/features/data/currency-names';
 import { currencyListQuery } from '@/features/data/queries';
 import {
   assetKinds,
@@ -57,9 +58,11 @@ const CurrencyScreen = () => {
         .map((row) => ({
           value: row.code,
           label: row.code,
-          hint: row.name === row.code ? undefined : row.name,
+          hint:
+            currencyName(row.code, i18n.language) ??
+            (row.name === row.code ? undefined : row.name),
         })),
-    [currencyRows],
+    [currencyRows, i18n.language],
   );
 
   const listed = useMemo(() => {
@@ -101,6 +104,17 @@ const CurrencyScreen = () => {
               : t('rates.never')
           }
         >
+          <Button
+            variant="outline"
+            disabled={refreshing}
+            label={t('rates.refresh')}
+            onPress={() => {
+              void refresh(baseCurrency)
+                .then(() => toast(t('rates.updated')))
+                .catch(() => toast(t('rates.unavailable'), 'destructive'));
+            }}
+          />
+
           <CustomSegmented
             value={kind}
             onChange={setKind}
@@ -146,17 +160,6 @@ const CurrencyScreen = () => {
               ))}
             </View>
           )}
-
-          <Button
-            variant="outline"
-            disabled={refreshing}
-            label={t('rates.refresh')}
-            onPress={() => {
-              void refresh(baseCurrency)
-                .then(() => toast(t('rates.updated')))
-                .catch(() => toast(t('rates.unavailable'), 'destructive'));
-            }}
-          />
         </CustomSection>
       </View>
     </DrawerScreen>

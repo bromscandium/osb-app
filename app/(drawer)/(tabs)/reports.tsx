@@ -11,7 +11,7 @@ const ReportsScreen = () => {
     <Screen
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
-      title={t('reports.title')}
+      title={t('tabs.dashboard')}
     >
       <EmptyState
         icon="ChartPie"

@@ -11,7 +11,7 @@ const BudgetsScreen = () => {
     <Screen
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
-      title={t('budgets.title')}
+      title={t('tabs.dashboard')}
     >
       <EmptyState
         icon="Target"

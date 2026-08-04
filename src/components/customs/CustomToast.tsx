@@ -9,7 +9,7 @@ import { Animated, Easing, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/text';
-import { LAYOUT, SPACE } from '@/lib/spacing';
+import { LAYOUT } from '@/lib/spacing';
 import { cn } from '@/lib/utils';
 
 export type ToastTone = 'default' | 'destructive';
@@ -24,6 +24,8 @@ type Show = (message: string, tone?: ToastTone) => void;
 const ToastContext = createContext<Show>(() => undefined);
 
 const VISIBLE_FOR = 2600;
+const HEADER_CENTRE = 38;
+const TOAST_HEIGHT = 34;
 
 export const useToast = (): Show => useContext(ToastContext);
 
@@ -65,7 +67,7 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
             position: 'absolute',
             left: 0,
             right: 0,
-            top: insets.top + SPACE.screenY,
+            top: insets.top + HEADER_CENTRE - TOAST_HEIGHT / 2,
             opacity: progress,
             transform: [
               {

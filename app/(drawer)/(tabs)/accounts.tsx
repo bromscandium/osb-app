@@ -72,7 +72,7 @@ const AccountsScreen = () => {
     <Screen
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
-      title={t('accounts.title')}
+      title={t('tabs.dashboard')}
     >
       {rows.length === 0 ? (
         <EmptyState
