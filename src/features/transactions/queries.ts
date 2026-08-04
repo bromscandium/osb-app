@@ -10,6 +10,7 @@ import {
 } from '@/lib/db';
 import { nowIso } from '@/lib/time';
 import type { TransactionValues } from './draft';
+import { newId } from '@/lib/id';
 
 export const transactionListQuery = db
   .select({
@@ -53,7 +54,7 @@ const resolvePayee = async (name: string | null): Promise<string | null> => {
 
   if (existing[0]) return existing[0].id;
 
-  const id = crypto.randomUUID();
+  const id = newId();
   await db.insert(payees).values({ id, name: trimmed });
   return id;
 };
@@ -62,7 +63,7 @@ export const createTransaction = async (
   values: TransactionValues,
   payeeName: string | null,
 ): Promise<string> => {
-  const id = crypto.randomUUID();
+  const id = newId();
 
   const row: NewTransaction = {
     id,

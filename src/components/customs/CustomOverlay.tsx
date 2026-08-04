@@ -13,55 +13,38 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { cn } from '@/lib/utils';
 
-export const overlayVariants = ['sheet', 'dialog'] as const;
-export type OverlayVariant = (typeof overlayVariants)[number];
-
 interface Props {
   visible: boolean;
-  variant?: OverlayVariant;
   onClose: () => void;
   children: React.ReactNode;
   className?: string;
 }
 
-const FADE_IN = 220;
-const FADE_OUT = 160;
-
-const SHEET_BOTTOM_PADDING = 16;
+const FADE_IN = 200;
+const FADE_OUT = 140;
 
 /**
- * The single dimmed-backdrop presentation in the app. A sheet rises from the
- * bottom and a dialog scales in, but both share one backdrop that fades rather
- * than appearing instantly — the abrupt cut was what made the old sheets feel
- * cheap next to the calendar.
+ * The one modal presentation in the app: a centred dialog that grows with its
+ * content up to a cap, over a backdrop that fades rather than cutting.
  *
- * Safe-area padding for sheets is applied here, once, so no caller has to
- * remember it and no sheet ends up flush against the system navigation bar.
+ * There is deliberately no bottom sheet variant any more. A half-height panel
+ * holding a four-item list was mostly empty space, and maintaining two
+ * presentations meant two sets of sizing and keyboard edge cases.
  */
 export const CustomOverlay = ({
   visible,
-  variant = 'sheet',
   onClose,
   children,
   className,
 }: Props) => {
   // useState, not useRef: the value is read during render to build the
-  // interpolations, which reading a ref there is not allowed to do.
+  // interpolations, and reading a ref there is not allowed.
   const [progress] = useState(() => new Animated.Value(0));
 
-  // Percentage heights need a parent with a resolved height, which an
-  // absolutely sized animated wrapper does not have. Pixels always resolve.
+  // Percentage heights need a parent with a resolved height, which the
+  // animated wrapper does not have. Pixels always resolve.
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-
-  const sheetBounds =
-    variant === 'sheet'
-      ? {
-          minHeight: height * 0.55,
-          maxHeight: height * 0.88,
-          paddingBottom: insets.bottom + SHEET_BOTTOM_PADDING,
-        }
-      : undefined;
 
   useEffect(() => {
     Animated.timing(progress, {
@@ -72,34 +55,17 @@ export const CustomOverlay = ({
     }).start();
   }, [visible, progress]);
 
-  const backdropStyle = {
-    opacity: progress.interpolate({ inputRange: [0, 1], outputRange: [0, 1] }),
+  const contentStyle = {
+    opacity: progress,
+    transform: [
+      {
+        scale: progress.interpolate({
+          inputRange: [0, 1],
+          outputRange: [0.96, 1],
+        }),
+      },
+    ],
   };
-
-  const contentStyle =
-    variant === 'sheet'
-      ? {
-          opacity: progress,
-          transform: [
-            {
-              translateY: progress.interpolate({
-                inputRange: [0, 1],
-                outputRange: [48, 0],
-              }),
-            },
-          ],
-        }
-      : {
-          opacity: progress,
-          transform: [
-            {
-              scale: progress.interpolate({
-                inputRange: [0, 1],
-                outputRange: [0.96, 1],
-              }),
-            },
-          ],
-        };
 
   return (
     <Modal
@@ -111,7 +77,7 @@ export const CustomOverlay = ({
     >
       <View className="flex-1">
         <Animated.View
-          style={[{ position: 'absolute', inset: 0 }, backdropStyle]}
+          style={[{ position: 'absolute', inset: 0 }, { opacity: progress }]}
           className="bg-black/60"
         />
 
@@ -120,23 +86,15 @@ export const CustomOverlay = ({
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
           <Pressable
-            className={cn(
-              'flex-1',
-              variant === 'sheet'
-                ? 'justify-end'
-                : 'items-center justify-center px-6',
-            )}
+            className="flex-1 items-center justify-center px-5"
             onPress={onClose}
           >
             <Animated.View style={contentStyle} className="w-full">
               <Pressable
                 onPress={(event) => event.stopPropagation()}
-                style={sheetBounds}
+                style={{ maxHeight: height * 0.8 - insets.top - insets.bottom }}
                 className={cn(
-                  'border-border bg-card',
-                  variant === 'sheet'
-                    ? 'rounded-t-xl border-t px-4 pt-5'
-                    : 'rounded-xl border p-4',
+                  'w-full rounded-xl border border-border bg-card p-4',
                   className,
                 )}
               >

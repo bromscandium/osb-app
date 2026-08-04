@@ -68,24 +68,30 @@ export const AccountForm = ({
     setErrors((current) => ({ ...current, [key]: '' }));
   };
 
+  // Derived rather than synced into state: the first option stands in until
+  // something is chosen, so the form is never stuck with nothing selectable,
+  // which is what an empty lookup table used to produce.
+  const typeId = form.typeId ?? typeOptions[0]?.value ?? null;
+  const currency = form.currency ?? currencyOptions[0]?.value ?? null;
+
   const submit = async () => {
     if (!form.name.trim()) {
       setErrors({ name: t('accounts.errors.name') });
       return;
     }
-    if (!form.typeId) {
+    if (!typeId) {
       setErrors({ typeId: t('accounts.errors.type') });
       return;
     }
-    if (!form.currency) {
+    if (!currency) {
       setErrors({ currency: t('accounts.errors.currency') });
       return;
     }
 
     await onSubmit({
       name: form.name,
-      typeId: form.typeId,
-      currency: form.currency,
+      typeId,
+      currency,
       openingBalance: parseAmountInput(form.openingBalance) ?? 0,
       hidden: form.hidden,
     });
@@ -106,7 +112,7 @@ export const AccountForm = ({
             label={t('accounts.type')}
             placeholder={t('accounts.type')}
             options={typeOptions}
-            value={form.typeId}
+            value={typeId}
             onChange={(value) => update('typeId', value)}
             error={errors.typeId}
           />
@@ -115,7 +121,7 @@ export const AccountForm = ({
             label={t('accounts.currency')}
             placeholder={t('accounts.currency')}
             options={currencyOptions}
-            value={form.currency}
+            value={currency}
             onChange={(value) => update('currency', value)}
             error={errors.currency}
           />

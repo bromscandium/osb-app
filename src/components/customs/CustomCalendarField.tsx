@@ -67,11 +67,7 @@ export const CustomCalendarField = ({
         </Text>
       </Pressable>
 
-      <CustomOverlay
-        visible={open}
-        variant="dialog"
-        onClose={() => setOpen(false)}
-      >
+      <CustomOverlay visible={open} onClose={() => setOpen(false)}>
         <View className="mb-3 flex-row items-center">
           <Pressable
             accessibilityRole="button"

@@ -13,7 +13,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/text';
-import { db } from '@/lib/db';
+import { db, ensureLookupData } from '@/lib/db';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { buildNavigationTheme } from '@/lib/theme/navigation';
 import { paletteToVars } from '@/lib/theme/vars';
@@ -39,7 +39,7 @@ const RootLayout = () => {
 
   useEffect(() => {
     if (!success) return;
-    void hydrate();
+    void ensureLookupData().then(hydrate);
   }, [success, hydrate]);
 
   useEffect(() => {

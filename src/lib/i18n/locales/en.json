@@ -288,7 +288,16 @@
     "version": "Version"
   },
   "about": {
-    "attribution": "Inspired by Bluecoins. No code was copied, and this project is not affiliated with its developers."
+    "author": "Author",
+    "maintainer": "Maintainer",
+    "authorHint": "Built and maintained as an open source project.",
+    "source": "Source code",
+    "sourceHint": "Every line is public. Read it, build it, or send a change.",
+    "openRepository": "Open the repository",
+    "openProfile": "Open the author profile",
+    "licence": "Licence",
+    "licenceHint": "Released under the MIT licence.",
+    "madeBy": "Made by {{author}}"
   },
   "data": {
     "importTitle": "Import",

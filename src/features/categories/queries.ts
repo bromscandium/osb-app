@@ -1,6 +1,7 @@
 import { eq } from 'drizzle-orm';
 
 import { categories, db, type CategoryKind } from '@/lib/db';
+import { newId } from '@/lib/id';
 
 export const categoryListQuery = db.select().from(categories);
 
@@ -13,7 +14,7 @@ export interface CategoryValues {
 export const createCategory = async (
   values: CategoryValues,
 ): Promise<string> => {
-  const id = crypto.randomUUID();
+  const id = newId();
 
   await db.insert(categories).values({
     id,

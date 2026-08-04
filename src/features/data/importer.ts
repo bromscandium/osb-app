@@ -1,3 +1,4 @@
+import { eq } from 'drizzle-orm';
 import * as DocumentPicker from 'expo-document-picker';
 import { Directory, File, Paths } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
@@ -20,8 +21,31 @@ import {
   mapTransactionType,
   type ImportSummary,
 } from './fydb-mapping';
+import { newId } from '@/lib/id';
 
 const IMPORT_FILE = 'osb-import.db';
+
+type NamedTable = typeof payees | typeof tags;
+
+const upsertNamed = async (
+  table: NamedTable,
+  rawName: string,
+): Promise<string | null> => {
+  const name = rawName.trim();
+  if (!name) return null;
+
+  const existing = await db
+    .select({ id: table.id })
+    .from(table)
+    .where(eq(table.name, name))
+    .limit(1);
+
+  if (existing[0]) return existing[0].id;
+
+  const id = newId();
+  await db.insert(table).values({ id, name });
+  return id;
+};
 
 interface Row {
   [column: string]: string | number | null;
@@ -85,7 +109,7 @@ export const importBluecoins = async (uri: string): Promise<ImportSummary> => {
       accountTypeName: string;
       accountingGroupID: number;
     }>('SELECT * FROM ACCOUNTTYPETABLE')) {
-      const id = crypto.randomUUID();
+      const id = newId();
       typeIds.set(row.accountTypeTableID, id);
       await db.insert(accountTypes).values({
         id,
@@ -105,7 +129,7 @@ export const importBluecoins = async (uri: string): Promise<ImportSummary> => {
       const typeId = typeIds.get(row.accountTypeID);
       if (!typeId) continue;
 
-      const id = crypto.randomUUID();
+      const id = newId();
       accountIds.set(row.accountsTableID, id);
       await db.insert(accounts).values({
         id,
@@ -122,7 +146,7 @@ export const importBluecoins = async (uri: string): Promise<ImportSummary> => {
       parentCategoryTableID: number;
       parentCategoryName: string;
     }>('SELECT * FROM PARENTCATEGORYTABLE')) {
-      const id = crypto.randomUUID();
+      const id = newId();
       parentIds.set(row.parentCategoryTableID, id);
       await db
         .insert(categories)
@@ -136,7 +160,7 @@ export const importBluecoins = async (uri: string): Promise<ImportSummary> => {
       childCategoryName: string;
       parentCategoryID: number;
     }>('SELECT * FROM CHILDCATEGORYTABLE')) {
-      const id = crypto.randomUUID();
+      const id = newId();
       categoryIds.set(row.categoryTableID, id);
       await db.insert(categories).values({
         id,
@@ -147,16 +171,17 @@ export const importBluecoins = async (uri: string): Promise<ImportSummary> => {
       summary.categories += 1;
     }
 
+    // A name that already exists is skipped by the insert, so the id has to
+    // come back from the returning clause rather than being assumed. Trusting
+    // the generated id here is what produced foreign key failures later.
     const payeeIds = new Map<number, string>();
     for (const row of query<{ itemTableID: number; itemName: string }>(
       'SELECT * FROM ITEMTABLE WHERE itemName IS NOT NULL AND itemName <> ""',
     )) {
-      const id = crypto.randomUUID();
+      const id = await upsertNamed(payees, row.itemName);
+      if (!id) continue;
+
       payeeIds.set(row.itemTableID, id);
-      await db
-        .insert(payees)
-        .values({ id, name: row.itemName })
-        .onConflictDoNothing();
       summary.payees += 1;
     }
 
@@ -164,12 +189,10 @@ export const importBluecoins = async (uri: string): Promise<ImportSummary> => {
     for (const row of query<{ labelName: string }>(
       'SELECT DISTINCT labelName FROM LABELSTABLE WHERE labelName IS NOT NULL',
     )) {
-      const id = crypto.randomUUID();
+      const id = await upsertNamed(tags, row.labelName);
+      if (!id) continue;
+
       tagIds.set(row.labelName, id);
-      await db
-        .insert(tags)
-        .values({ id, name: row.labelName })
-        .onConflictDoNothing();
       summary.tags += 1;
     }
 

@@ -2,6 +2,7 @@ import { eq, sql } from 'drizzle-orm';
 
 import { accountTypes, accounts, db, type AccountGroup } from '@/lib/db';
 import { toMicros } from '@/lib/money';
+import { newId } from '@/lib/id';
 
 export const accountListQuery = db
   .select({
@@ -35,7 +36,7 @@ export interface AccountValues {
 }
 
 export const createAccount = async (values: AccountValues): Promise<string> => {
-  const id = crypto.randomUUID();
+  const id = newId();
 
   await db.insert(accounts).values({
     id,

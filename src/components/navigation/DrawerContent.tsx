@@ -2,9 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import * as Linking from 'expo-linking';
+
 import { Icon } from '@/components/icons/icon';
 import { Text } from '@/components/ui/text';
 import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
+import { AUTHOR, REPOSITORY_BRANCH_URL } from '@/lib/project';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
@@ -72,6 +75,18 @@ export const DrawerContent = ({ state, navigation }: Props) => {
           })}
         </View>
       ))}
+
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={REPOSITORY_BRANCH_URL}
+        onPress={() => void Linking.openURL(REPOSITORY_BRANCH_URL)}
+        className="mx-2 mt-4 border-t border-border px-3 pt-4 active:opacity-70"
+      >
+        <Text variant="caption">{t('about.madeBy', { author: AUTHOR })}</Text>
+        <Text variant="caption" tone="primary">
+          {REPOSITORY_BRANCH_URL.replace('https://', '')}
+        </Text>
+      </Pressable>
     </ScrollView>
   );
 };
