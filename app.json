@@ -84,6 +84,23 @@
             "image": "./assets/icons/icon-accent-fill-light.png"
           }
         }
+      ],
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "Summary",
+              "label": "OSB balance",
+              "minWidth": "180dp",
+              "minHeight": "110dp",
+              "description": "Balance and what you have spent",
+              "previewImage": "./assets/icon.png",
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 1800000
+            }
+          ]
+        }
       ]
     ],
     "experiments": {

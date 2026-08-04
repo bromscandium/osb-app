@@ -25,7 +25,8 @@
     "archived": "Archived",
     "restore": "Restore",
     "now": "Now",
-    "archive": "Archive"
+    "archive": "Archive",
+    "notImplemented": "Not built yet"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -391,7 +392,8 @@
     "version": "Version",
     "faq": "FAQ",
     "payees": "Payees",
-    "recurring": "Recurring"
+    "recurring": "Recurring",
+    "cloud": "Cloud"
   },
   "about": {
     "author": "Author",
@@ -512,5 +514,18 @@
       "account": "Choose the account it is paid from.",
       "amount": "The amount must be above zero."
     }
+  },
+  "cloud": {
+    "plannedHint": "The screen is here so the shape is settled; nothing syncs yet.",
+    "account": "Account",
+    "accountHint": "Sign in to keep a copy off this device.",
+    "connect": "Connect",
+    "backup": "Backup",
+    "backupHint": "A copy of the database, not a live sync.",
+    "autoBackup": "Back up automatically",
+    "autoBackupHint": "Once a day, over Wi-Fi, when the app is open.",
+    "neverBackedUp": "Never backed up.",
+    "privacy": "What would be sent",
+    "privacyHint": "The whole database, encrypted before it leaves the device. Nothing is read on the way, and no key ships in any build."
   }
 }

@@ -49,7 +49,7 @@ Most transactions never reach tier 2.
 ### Tier 2 — cloud model (optional, BYOK)
 
 Used for input the parser could not resolve, and for analytical questions:
-*"how much did I spend on coffee this month compared to last?"*
+_"how much did I spend on coffee this month compared to last?"_
 
 **Model: Gemini Flash-Lite.** At $0.10 / $1M input and $0.40 / $1M output it is
 roughly an order of magnitude cheaper than comparable tiers from other
@@ -115,13 +115,13 @@ to the user for confirmation before it is applied.
 
 Access is further constrained by user-configurable scopes:
 
-| Scope | Default |
-|---|---|
-| Visible accounts | all |
-| Read transactions | on |
-| Create transactions | on, with confirmation |
-| Modify existing transactions | off |
-| Modify categories and budgets | off |
+| Scope                         | Default               |
+| ----------------------------- | --------------------- |
+| Visible accounts              | all                   |
+| Read transactions             | on                    |
+| Create transactions           | on, with confirmation |
+| Modify existing transactions  | off                   |
+| Modify categories and budgets | off                   |
 
 The rationale is simple: this is the user's financial record. A model that can
 issue arbitrary SQL against it is an unacceptable design, however convenient.

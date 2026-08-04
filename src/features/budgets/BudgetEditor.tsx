@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { CustomField } from '@/components/customs/CustomField';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
@@ -46,6 +46,7 @@ export const BudgetEditor = ({
   onDelete,
 }: Props) => {
   const { t } = useTranslation();
+  const { height } = useWindowDimensions();
   const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
 
   const [form, setForm] = useState<BudgetDraft>(draft);
@@ -121,83 +122,87 @@ export const BudgetEditor = ({
         {form.id ? t('budgets.edit') : t('budgets.new')}
       </Text>
 
-      <View className={LAYOUT.fieldGap}>
-        <CustomSegmented
-          value={form.period}
-          onChange={(period) => setForm((current) => ({ ...current, period }))}
-          options={budgetPeriods.map((period) => ({
-            value: period,
-            label: t(`budgets.periods.${period}`),
-          }))}
-        />
-
-        <CustomPickerField
-          label={t('budgets.category')}
-          placeholder={t('transactions.selectCategory')}
-          searchPlaceholder={t('common.search')}
-          options={categoryOptions}
-          value={form.categoryId}
-          onChange={(categoryId) =>
-            setForm((current) => ({ ...current, categoryId }))
-          }
-        />
-
-        <CustomPickerField
-          label={t('budgets.account')}
-          placeholder={t('budgets.allAccounts')}
-          searchPlaceholder={t('common.search')}
-          options={accountOptions}
-          value={form.accountId ?? ALL_ACCOUNTS}
-          onChange={(value) => {
-            const accountId = value === ALL_ACCOUNTS ? null : value;
-            const account = (accountRows ?? []).find(
-              (row) => row.id === accountId,
-            );
-
-            setForm((current) => ({
-              ...current,
-              accountId,
-              currency: account?.currency ?? current.currency,
-            }));
-          }}
-        />
-
-        <CustomField
-          label={t('budgets.amount')}
-          value={form.amount}
-          keyboardType="decimal-pad"
-          onChangeText={(amount) =>
-            setForm((current) => ({ ...current, amount }))
-          }
-        />
-
-        <CustomPickerField
-          label={t('transactions.currency')}
-          placeholder={t('transactions.currency')}
-          searchPlaceholder={t('common.search')}
-          options={currencyOptions}
-          value={form.currency}
-          onChange={(currency) =>
-            setForm((current) => ({ ...current, currency }))
-          }
-        />
-
-        {error ? (
-          <Text variant="caption" tone="destructive">
-            {error}
-          </Text>
-        ) : null}
-
-        <Button label={t('common.save')} onPress={() => void submit()} />
-
-        {onDelete ? (
-          <Button
-            variant="destructive"
-            label={t('common.delete')}
-            onPress={() => void onDelete().then(onClose)}
+      <ScrollView style={{ height: height * 0.45 }}>
+        <View className={LAYOUT.fieldGap}>
+          <CustomSegmented
+            value={form.period}
+            onChange={(period) =>
+              setForm((current) => ({ ...current, period }))
+            }
+            options={budgetPeriods.map((period) => ({
+              value: period,
+              label: t(`budgets.periods.${period}`),
+            }))}
           />
-        ) : null}
-      </View>
+
+          <CustomPickerField
+            label={t('budgets.category')}
+            placeholder={t('transactions.selectCategory')}
+            searchPlaceholder={t('common.search')}
+            options={categoryOptions}
+            value={form.categoryId}
+            onChange={(categoryId) =>
+              setForm((current) => ({ ...current, categoryId }))
+            }
+          />
+
+          <CustomPickerField
+            label={t('budgets.account')}
+            placeholder={t('budgets.allAccounts')}
+            searchPlaceholder={t('common.search')}
+            options={accountOptions}
+            value={form.accountId ?? ALL_ACCOUNTS}
+            onChange={(value) => {
+              const accountId = value === ALL_ACCOUNTS ? null : value;
+              const account = (accountRows ?? []).find(
+                (row) => row.id === accountId,
+              );
+
+              setForm((current) => ({
+                ...current,
+                accountId,
+                currency: account?.currency ?? current.currency,
+              }));
+            }}
+          />
+
+          <CustomField
+            label={t('budgets.amount')}
+            value={form.amount}
+            keyboardType="decimal-pad"
+            onChangeText={(amount) =>
+              setForm((current) => ({ ...current, amount }))
+            }
+          />
+
+          <CustomPickerField
+            label={t('transactions.currency')}
+            placeholder={t('transactions.currency')}
+            searchPlaceholder={t('common.search')}
+            options={currencyOptions}
+            value={form.currency}
+            onChange={(currency) =>
+              setForm((current) => ({ ...current, currency }))
+            }
+          />
+
+          {error ? (
+            <Text variant="caption" tone="destructive">
+              {error}
+            </Text>
+          ) : null}
+
+          <Button label={t('common.save')} onPress={() => void submit()} />
+
+          {onDelete ? (
+            <Button
+              variant="destructive"
+              label={t('common.delete')}
+              onPress={() => void onDelete().then(onClose)}
+            />
+          ) : null}
+        </View>
+      </ScrollView>
     </CustomOverlay>
   );
 };

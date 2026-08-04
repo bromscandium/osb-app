@@ -10,6 +10,7 @@ import {
   db,
   payees,
   tags,
+  transactionTags,
   transactions,
 } from '@/lib/db';
 import { normaliseToIso } from '@/lib/time';
@@ -174,7 +175,10 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
       summary.tags += 1;
     }
 
+    const transactionIds = new Map<number, string>();
+
     for (const row of query<{
+      transactionsTableID: number;
       amount: number;
       transactionCurrency: string | null;
       conversionRateNew: number | null;
@@ -198,7 +202,11 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
         continue;
       }
 
+      const id = newId();
+      transactionIds.set(row.transactionsTableID, id);
+
       await db.insert(transactions).values({
+        id,
         type,
         amount: row.amount,
         currency: row.transactionCurrency ?? 'UAH',
@@ -217,6 +225,24 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
       });
 
       summary.transactions += 1;
+    }
+
+    for (const row of query<{
+      labelName: string | null;
+      transactionIDLabels: number | null;
+    }>('SELECT labelName, transactionIDLabels FROM LABELSTABLE')) {
+      if (!row.labelName || !row.transactionIDLabels) continue;
+
+      const tagId = tagIds.get(row.labelName);
+      const transactionId = transactionIds.get(row.transactionIDLabels);
+      if (!tagId || !transactionId) continue;
+
+      await db
+        .insert(transactionTags)
+        .values({ transactionId, tagId })
+        .onConflictDoNothing();
+
+      summary.tagLinks += 1;
     }
   } finally {
     source.closeSync();

@@ -31,13 +31,13 @@
     "name": "bromscandium",
     "url": "https://github.com/bromscandium"
   },
-  "main": "expo-router/entry",
+  "main": "./entry.ts",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write \"{app,src}/**/*.{ts,tsx}\" \"*.{js,json,md}\"",
+    "format": "prettier --write .",
     "db:generate": "drizzle-kit generate",
     "lint": "eslint .",
     "knip": "knip",
@@ -48,7 +48,10 @@
     "db:seed": "bun scripts/seed.ts",
     "db:import": "bun scripts/import-fydb.ts",
     "db:push": "bash scripts/push-to-device.sh",
-    "icons:generate": "bun scripts/make-icons.ts"
+    "icons:generate": "bun scripts/make-icons.ts",
+    "build:dev": "eas build --profile development --platform android",
+    "build:preview": "eas build --profile preview --platform android",
+    "format:check": "prettier --check ."
   },
   "lint-staged": {
     "*.{ts,tsx}": [
@@ -88,6 +91,7 @@
     "react": "19.2.3",
     "react-i18next": "^17.0.11",
     "react-native": "0.86.2",
+    "react-native-android-widget": "^0.21.0",
     "react-native-gesture-handler": "~2.32.0",
     "react-native-pager-view": "8.0.2",
     "react-native-reanimated": "4.5.1",
@@ -108,6 +112,7 @@
     "babel-plugin-inline-import": "^3.0.0",
     "babel-plugin-module-resolver": "^5.0.3",
     "drizzle-kit": "^0.31.10",
+    "eas-cli": "^21.5.0",
     "eslint": "^9.39.0",
     "eslint-config-expo": "^57.0.1",
     "eslint-plugin-i18next": "^6.1.5",

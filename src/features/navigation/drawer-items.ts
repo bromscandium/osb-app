@@ -21,6 +21,7 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     entries: [
       { name: '(tabs)', labelKey: 'tabs.dashboard', icon: 'LayoutDashboard' },
       { name: 'ai', labelKey: 'settings.ai', icon: 'Bot' },
+      { name: 'cloud', labelKey: 'settings.cloud', icon: 'DatabaseBackup' },
     ],
   },
   {

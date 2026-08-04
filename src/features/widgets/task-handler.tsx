@@ -1,0 +1,56 @@
+import type {
+  ColorProp,
+  WidgetTaskHandlerProps,
+} from 'react-native-android-widget';
+
+import { accountBalance } from '@/features/accounts/balance';
+import { accountListQuery } from '@/features/accounts/queries';
+import { transactionListQuery } from '@/features/transactions/queries';
+import { DEFAULT_BASE_CURRENCY, formatMoney, microsFromRaw } from '@/lib/money';
+import { SummaryWidget } from './SummaryWidget';
+import { buildSnapshot } from './snapshot';
+
+const PALETTE: {
+  background: ColorProp;
+  foreground: ColorProp;
+  muted: ColorProp;
+} = {
+  background: '#0A0A0A',
+  foreground: '#FFFFFF',
+  muted: '#9A9A9A',
+};
+
+export const widgetTaskHandler = async (props: WidgetTaskHandlerProps) => {
+  const accounts = await accountListQuery;
+  const rows = await transactionListQuery;
+
+  const balance = accounts
+    .filter((account) => !account.archived)
+    .reduce(
+      (total, account) =>
+        total +
+        Number(
+          accountBalance({
+            accountId: account.id,
+            openingBalance: account.openingBalance,
+            outgoing: account.outgoing,
+            incoming: account.incoming,
+          }),
+        ),
+      0,
+    );
+
+  const currency = accounts[0]?.currency ?? DEFAULT_BASE_CURRENCY;
+  const snapshot = buildSnapshot(balance, rows, currency);
+
+  props.renderWidget(
+    <SummaryWidget
+      snapshot={snapshot}
+      labels={{ balance: 'Balance', today: 'Today', month: 'This month' }}
+      format={(value) =>
+        formatMoney(microsFromRaw(value), currency, { locale: 'en' })
+      }
+      colors={PALETTE}
+    />,
+  );
+};

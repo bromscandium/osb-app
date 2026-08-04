@@ -31,6 +31,7 @@ export interface ImportSummary {
   categories: number;
   payees: number;
   tags: number;
+  tagLinks: number;
   transactions: number;
   skipped: number;
 }
@@ -40,6 +41,7 @@ export const emptySummary = (): ImportSummary => ({
   categories: 0,
   payees: 0,
   tags: 0,
+  tagLinks: 0,
   transactions: 0,
   skipped: 0,
 });

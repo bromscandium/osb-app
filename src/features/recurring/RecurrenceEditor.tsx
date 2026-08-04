@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { CustomField } from '@/components/customs/CustomField';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
@@ -54,6 +54,7 @@ export const RecurrenceEditor = ({
   onDelete,
 }: Props) => {
   const { t } = useTranslation();
+  const { height } = useWindowDimensions();
 
   const [form, setForm] = useState<RecurrenceDraft>(draft);
   const [error, setError] = useState('');
@@ -134,7 +135,7 @@ export const RecurrenceEditor = ({
         {form.id ? t('recurring.edit') : t('recurring.new')}
       </Text>
 
-      <ScrollView className="max-h-96">
+      <ScrollView style={{ height: height * 0.5 }}>
         <View className={LAYOUT.fieldGap}>
           <CustomSegmented
             value={form.type}
