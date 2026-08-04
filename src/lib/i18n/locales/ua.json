@@ -270,11 +270,12 @@
     "appIcon": "Іконка застосунку",
     "appIconHint": "Лише Android; на робочому столі може змінитися не одразу.",
     "icons": {
-      "default": "Чорно-біла",
-      "accentOnLight": "Акцент на світлому",
+      "default": "Стандартна",
+      "inverted": "Інвертована",
       "accentOnDark": "Акцент на темному",
-      "accentFillLight": "Заливка, світлий чарт",
-      "accentFillDark": "Заливка, темний чарт"
+      "accentOnLight": "Акцент на світлому",
+      "accentFillDark": "Заливка, темний чарт",
+      "accentFillLight": "Заливка, світлий чарт"
     }
   },
   "ai": {

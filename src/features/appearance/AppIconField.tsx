@@ -42,9 +42,14 @@ export const AppIconField = ({ value, onChange }: Props) => {
             className="items-center gap-2 active:opacity-70"
           >
             <View
-              style={{ width: TILE, height: TILE, backgroundColor: background }}
+              style={{
+                width: TILE,
+                height: TILE,
+                backgroundColor: background,
+                borderRadius: TILE * 0.225,
+              }}
               className={cn(
-                'items-center justify-center rounded-3xl border-2',
+                'items-center justify-center border-2',
                 active ? 'border-primary' : 'border-border',
               )}
             >

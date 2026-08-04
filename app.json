@@ -68,17 +68,20 @@
       [
         "expo-alternate-app-icons",
         {
-          "icon-accent-on-light": {
-            "image": "./assets/icons/icon-accent-on-light.png"
+          "icon-inverted": {
+            "image": "./assets/icons/icon-inverted.png"
           },
           "icon-accent-on-dark": {
             "image": "./assets/icons/icon-accent-on-dark.png"
           },
-          "icon-accent-fill-light": {
-            "image": "./assets/icons/icon-accent-fill-light.png"
+          "icon-accent-on-light": {
+            "image": "./assets/icons/icon-accent-on-light.png"
           },
           "icon-accent-fill-dark": {
             "image": "./assets/icons/icon-accent-fill-dark.png"
+          },
+          "icon-accent-fill-light": {
+            "image": "./assets/icons/icon-accent-fill-light.png"
           }
         }
       ]
