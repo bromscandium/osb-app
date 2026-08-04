@@ -222,7 +222,8 @@
     "tabs": "Bottom tabs",
     "tabsHint": "Choose which tabs appear and in what order. Hidden ones stay reachable from the menu.",
     "moveUp": "Move earlier",
-    "moveDown": "Move later"
+    "moveDown": "Move later",
+    "openPreview": "Open preview"
   },
   "ai": {
     "empty": "AI features are off",
