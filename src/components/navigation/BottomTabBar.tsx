@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/icons/icon';
 import { Text } from '@/components/ui/text';
 import { definitionFor } from '@/features/navigation/tab-config';
+import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';
 import { useTheme } from '@/lib/theme';
 import { usePreferencesStore } from '@/store/preferences';
 
@@ -24,7 +25,10 @@ export const BottomTabBar = ({ state, navigation }: Props) => {
   return (
     <View
       className="flex-row border-t border-border bg-card"
-      style={{ paddingBottom: insets.bottom }}
+      style={{
+        height: TAB_BAR_CONTENT_HEIGHT + insets.bottom,
+        paddingBottom: insets.bottom,
+      }}
     >
       {visibleTabs.map((name) => {
         const definition = definitionFor(name);
