@@ -1,12 +1,16 @@
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useTranslation } from 'react-i18next';
+
 import { ScreenHeader } from '@/components/layout/screen-header';
+import { BackButton } from '@/components/navigation/BackButton';
 import { SPACE } from '@/lib/spacing';
 import { cn } from '@/lib/utils';
 
 interface Props {
   leading?: React.ReactNode;
+  back?: boolean;
   title?: string;
   action?: React.ReactNode;
   headerBelow?: React.ReactNode;
@@ -20,6 +24,7 @@ const DEFAULT_EDGES = { top: true, bottom: true };
 
 export const Screen = ({
   leading,
+  back = false,
   title,
   action,
   headerBelow,
@@ -28,6 +33,7 @@ export const Screen = ({
   className,
   children,
 }: Props) => {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const resolved = { ...DEFAULT_EDGES, ...edges };
 
@@ -45,7 +51,7 @@ export const Screen = ({
     >
       {title ? (
         <ScreenHeader
-          leading={leading}
+          leading={back ? <BackButton label={t('common.back')} /> : leading}
           title={title}
           action={action}
           below={headerBelow}

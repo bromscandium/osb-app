@@ -3,6 +3,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import * as Linking from 'expo-linking';
+import { useRouter } from 'expo-router';
 
 import { AuthorMark } from '@/components/navigation/AuthorMark';
 import { BrandMark } from '@/components/navigation/BrandMark';
@@ -23,6 +24,7 @@ export const DrawerContent = ({ state, navigation }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const activeName = state.routeNames[state.index];
 
   return (
@@ -58,7 +60,13 @@ export const DrawerContent = ({ state, navigation }: Props) => {
                 key={entry.name}
                 accessibilityRole="button"
                 accessibilityState={{ selected: active }}
-                onPress={() => navigation.navigate(entry.name)}
+                onPress={() =>
+                  entry.href
+                    ? router.push(
+                        entry.href as Parameters<typeof router.push>[0],
+                      )
+                    : navigation.navigate(entry.name)
+                }
                 className={cn(
                   'mx-2 flex-row items-center gap-3 rounded-lg px-3 py-3 active:opacity-70',
                   active && 'bg-secondary',

@@ -5,7 +5,6 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
 import { Screen } from '@/components/layout/screen';
-import { BackButton } from '@/components/navigation/BackButton';
 import { EmptyState } from '@/components/states/empty-state';
 import { AccountForm } from '@/features/accounts/AccountForm';
 import {
@@ -39,22 +38,14 @@ const AccountDetailScreen = () => {
 
   if (!data) {
     return (
-      <Screen
-        leading={<BackButton label={t('common.back')} />}
-        title={t('accounts.edit')}
-      >
+      <Screen back title={t('accounts.edit')}>
         <EmptyState icon="Wallet" title={t('accounts.notFound')} />
       </Screen>
     );
   }
 
   return (
-    <Screen
-      scroll
-      leading={<BackButton label={t('common.back')} />}
-      title={t('accounts.edit')}
-      className="px-4"
-    >
+    <Screen scroll back title={t('accounts.edit')} className="px-4">
       <AccountForm
         submitLabel={t('common.save')}
         initial={{

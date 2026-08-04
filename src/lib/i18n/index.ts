@@ -13,6 +13,14 @@ export const resources = {
 export const supportedLanguages = ['en', 'ua'] as const;
 export type SupportedLanguage = (typeof supportedLanguages)[number];
 
+const LANGUAGE_LABELS: Record<string, string> = {
+  en: 'English',
+  ua: 'Українська',
+};
+
+export const languageLabel = (code: string): string =>
+  LANGUAGE_LABELS[code] ?? code;
+
 const LANGUAGE_ALIASES: Record<string, SupportedLanguage> = { uk: 'ua' };
 
 const resolve = (code: string): SupportedLanguage | null => {

@@ -98,31 +98,28 @@ const ImportExportScreen = () => {
           />
         </CustomSection>
 
-        <CustomSection title={t('data.exportTitle')}>
-          <View className="gap-3">
-            <Button
-              variant="outline"
-              disabled={busy}
-              label={t('data.exportBackup')}
-              onPress={() => void run('export backup', exportBackup)}
-            />
-            <Text variant="caption">{t('data.exportBackupHint')}</Text>
-
-            <Button
-              variant="outline"
-              disabled={busy}
-              label={t('data.exportJson')}
-              onPress={() => void run('export json', exportJson)}
-            />
-            <Text variant="caption">{t('data.exportJsonHint')}</Text>
-
-            <Button
-              variant="outline"
-              disabled={busy}
-              label={t('data.exportCsv')}
-              onPress={() => void run('export csv', exportCsv)}
-            />
-            <Text variant="caption">{t('data.exportCsvHint')}</Text>
+        <CustomSection
+          title={t('data.exportTitle')}
+          hint={t('data.exportHint')}
+        >
+          <View className="gap-5">
+            {(
+              [
+                ['export backup', 'exportBackup', exportBackup],
+                ['export json', 'exportJson', exportJson],
+                ['export csv', 'exportCsv', exportCsv],
+              ] as const
+            ).map(([name, key, task]) => (
+              <View key={key} className="gap-2">
+                <Text variant="caption">{t(`data.${key}Hint`)}</Text>
+                <Button
+                  variant="outline"
+                  disabled={busy}
+                  label={t(`data.${key}`)}
+                  onPress={() => void run(name, task)}
+                />
+              </View>
+            ))}
           </View>
         </CustomSection>
 

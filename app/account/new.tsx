@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/screen';
-import { BackButton } from '@/components/navigation/BackButton';
 import { AccountForm } from '@/features/accounts/AccountForm';
 import {
   createAccount,
@@ -19,12 +18,7 @@ const NewAccountScreen = () => {
   }, []);
 
   return (
-    <Screen
-      scroll
-      leading={<BackButton label={t('common.back')} />}
-      title={t('accounts.new')}
-      className="px-4"
-    >
+    <Screen scroll back title={t('accounts.new')} className="px-4">
       <AccountForm
         submitLabel={t('common.save')}
         initial={{

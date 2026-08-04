@@ -109,6 +109,7 @@
     "drizzle-kit": "^0.31.10",
     "eslint": "^9.39.0",
     "eslint-config-expo": "^57.0.1",
+    "eslint-plugin-i18next": "^6.1.5",
     "husky": "^9.1.7",
     "knip": "^6.31.0",
     "lint-staged": "^17.3.0",

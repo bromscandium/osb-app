@@ -9,6 +9,7 @@ import { CustomFab } from '@/components/customs/CustomFab';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Text } from '@/components/ui/text';
+import { categoryLabel } from '@/features/categories/system';
 import { toCategorySections } from '@/features/categories/tree';
 import { categoryListQuery } from '@/features/categories/queries';
 
@@ -51,13 +52,15 @@ const CategoriesScreen = () => {
             >
               <View className="flex-row items-center gap-3">
                 <CustomEntityBadge
-                  name={item.name}
+                  name={categoryLabel(item.id, item.name, t)}
                   icon={item.icon}
                   color={item.color}
                   fallback="Shapes"
                   size={30}
                 />
-                <Text className="flex-1">{item.name}</Text>
+                <Text className="flex-1">
+                  {categoryLabel(item.id, item.name, t)}
+                </Text>
                 <Text variant="caption">
                   {t(`categories.kinds.${item.kind}`)}
                 </Text>

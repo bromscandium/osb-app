@@ -1,8 +1,12 @@
-import { sql } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 
+import {
+  OTHER_CATEGORY_ICON,
+  OTHER_CATEGORY_ID,
+} from '@/features/categories/system';
 import { newId } from '@/lib/id';
 import { db } from './client';
-import { accounts, accountTypes, currencies } from './schema';
+import { accounts, accountTypes, currencies, categories } from './schema';
 import type { AccountGroup } from './schema/account-types';
 
 export const DEFAULT_CURRENCIES = [
@@ -50,6 +54,26 @@ export const ensureLookupData = async (): Promise<void> => {
       })),
     );
   }
+
+  await ensureOtherCategory();
+};
+
+const ensureOtherCategory = async (): Promise<void> => {
+  const existing = await db
+    .select({ id: categories.id })
+    .from(categories)
+    .where(eq(categories.id, OTHER_CATEGORY_ID))
+    .limit(1);
+
+  if (existing.length > 0) return;
+
+  await db.insert(categories).values({
+    id: OTHER_CATEGORY_ID,
+    name: 'Other',
+    kind: 'expense',
+    icon: OTHER_CATEGORY_ICON,
+    sortOrder: 9999,
+  });
 };
 
 export const hasAnyAccount = async (): Promise<boolean> => {

@@ -20,7 +20,8 @@
     "menu": "Menu",
     "icon": "Icon",
     "color": "Colour",
-    "back": "Back"
+    "back": "Back",
+    "noResults": "Nothing found"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -158,7 +159,10 @@
     },
     "errors": {
       "name": "Enter a name."
-    }
+    },
+    "newParent": "New parent category",
+    "other": "Other",
+    "otherHint": "Where anything uncategorised goes. It cannot be removed."
   },
   "tags": {
     "empty": "No tags yet",
@@ -344,7 +348,8 @@
     "restoreTitle": "Restore",
     "restore": "Restore from a backup",
     "restoreHint": "Replaces everything currently in the app with the contents of an .osb backup. Nothing is merged.",
-    "restoreRestart": "Restored. Close and reopen the app to see it."
+    "restoreRestart": "Restored. Close and reopen the app to see it.",
+    "exportHint": "Take your data out in whichever shape you need."
   },
   "calendar": {
     "title": "Calendar",
@@ -380,5 +385,8 @@
     "noMetals": "Add a key to see metal prices.",
     "metalsKey": "metals-api.com key",
     "metalsKeyHint": "Gold and silver need a paid source. The key stays on this device and is never sent anywhere else."
+  },
+  "errors": {
+    "migrationFailed": "Database migration failed"
   }
 }

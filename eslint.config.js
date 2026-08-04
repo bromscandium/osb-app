@@ -1,6 +1,7 @@
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const tseslint = require('typescript-eslint');
+const i18next = require('eslint-plugin-i18next');
 
 module.exports = defineConfig([
   {
@@ -23,6 +24,19 @@ module.exports = defineConfig([
         module: 'writable',
         require: 'readonly',
       },
+    },
+  },
+  {
+    files: ['**/*.tsx'],
+    plugins: { i18next },
+    rules: {
+      'i18next/no-literal-string': [
+        'error',
+        {
+          mode: 'jsx-text-only',
+          'should-validate-template': true,
+        },
+      ],
     },
   },
   {

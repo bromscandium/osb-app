@@ -25,7 +25,8 @@ const ToastContext = createContext<Show>(() => undefined);
 
 const VISIBLE_FOR = 2600;
 const HEADER_CENTRE = 38;
-const TOAST_HEIGHT = 34;
+const TOAST_HEIGHT = 38;
+const LEAVE_IN = 200;
 
 export const useToast = (): Show => useContext(ToastContext);
 
@@ -41,8 +42,6 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     if (!toast) return;
 
-    const timer = setTimeout(() => setToast(null), VISIBLE_FOR);
-
     Animated.timing(progress, {
       toValue: 1,
       duration: 180,
@@ -50,10 +49,18 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
       useNativeDriver: true,
     }).start();
 
-    return () => {
-      clearTimeout(timer);
-      progress.setValue(0);
-    };
+    const timer = setTimeout(() => {
+      Animated.timing(progress, {
+        toValue: 0,
+        duration: LEAVE_IN,
+        easing: Easing.in(Easing.cubic),
+        useNativeDriver: true,
+      }).start(({ finished }) => {
+        if (finished) setToast(null);
+      });
+    }, VISIBLE_FOR);
+
+    return () => clearTimeout(timer);
   }, [toast, progress]);
 
   return (
@@ -80,7 +87,7 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
           }}
           className={cn('items-end', LAYOUT.screenX)}
         >
-          <View className="rounded-full border border-border bg-card px-4 py-2">
+          <View className="rounded-full border border-border bg-card px-4 py-2.5">
             <Text
               variant="caption"
               tone={toast.tone === 'destructive' ? 'destructive' : 'default'}

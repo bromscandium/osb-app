@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -21,6 +22,7 @@ import {
   isEntityColor,
 } from '@/features/appearance/entity-colors';
 import { categoryListQuery, type CategoryValues } from './queries';
+import { isSystemCategory } from './system';
 
 export interface CategoryFormState {
   name: string;
@@ -48,6 +50,8 @@ export const CategoryForm = ({
   onArchive,
 }: Props) => {
   const { t } = useTranslation();
+  const router = useRouter();
+  const system = isSystemCategory(excludeId);
   const [form, setForm] = useState<CategoryFormState>(initial);
   const [error, setError] = useState('');
 
@@ -135,6 +139,9 @@ export const CategoryForm = ({
           <CustomPickerField
             label={t('categories.parent')}
             placeholder={t('categories.noParent')}
+            searchPlaceholder={t('common.search')}
+            createLabel={t('categories.newParent')}
+            onCreate={() => router.push('/category/new')}
             options={parentOptions}
             value={form.parentId ?? NO_PARENT}
             onChange={(value) =>
@@ -149,7 +156,7 @@ export const CategoryForm = ({
 
       <View className="gap-2">
         <Button label={submitLabel} onPress={() => void submit()} />
-        {onArchive ? (
+        {onArchive && !system ? (
           <Button
             variant="destructive"
             label={t('categories.archive')}

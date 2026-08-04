@@ -1,8 +1,6 @@
 import { createContext, useContext } from 'react';
 
-import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';
-
-const BottomChromeContext = createContext(0);
+const BottomChromeContext = createContext<number | null>(null);
 
 export const BottomChromeProvider = ({
   extra = 0,
@@ -12,14 +10,13 @@ export const BottomChromeProvider = ({
   children: React.ReactNode;
 }) => {
   const inherited = useContext(BottomChromeContext);
-  const height =
-    inherited === 0 ? TAB_BAR_CONTENT_HEIGHT + extra : inherited + extra;
 
   return (
-    <BottomChromeContext.Provider value={height}>
+    <BottomChromeContext.Provider value={(inherited ?? 0) + extra}>
       {children}
     </BottomChromeContext.Provider>
   );
 };
 
-export const useBottomChrome = (): number => useContext(BottomChromeContext);
+export const useBottomChrome = (): number | null =>
+  useContext(BottomChromeContext);

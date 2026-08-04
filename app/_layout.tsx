@@ -4,6 +4,7 @@ import '../global.css';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { Stack, ThemeProvider } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
@@ -29,6 +30,7 @@ const queryClient = new QueryClient({
 void SplashScreen.preventAutoHideAsync();
 
 const RootLayout = () => {
+  const { t } = useTranslation();
   const scheme = useResolvedScheme();
   const palette = useTheme();
   const isDark = scheme === 'dark';
@@ -72,7 +74,7 @@ const RootLayout = () => {
                 {error ? (
                   <View className="flex-1 items-center justify-center bg-background px-8">
                     <Text variant="heading" tone="destructive">
-                      Database migration failed
+                      {t('errors.migrationFailed')}
                     </Text>
                     <Text variant="caption" className="mt-2 w-full text-center">
                       {error.message}

@@ -80,7 +80,7 @@ export const CustomIconField = ({
         </View>
 
         <ScrollView style={{ flexShrink: 1 }}>
-          <View className="flex-row flex-wrap gap-3">
+          <View className="flex-row flex-wrap justify-center gap-3">
             {matching.map((name) => {
               const active = name === value;
 
