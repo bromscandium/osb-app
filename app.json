@@ -6,17 +6,7 @@
     "orientation": "portrait",
     "scheme": "osb",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "icon": "./assets/icon.png",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#0A0A0A",
-      "dark": {
-        "image": "./assets/splash-icon.png",
-        "backgroundColor": "#0A0A0A"
-      }
-    },
     "android": {
       "package": "com.bromscandium.osbapp",
       "adaptiveIcon": {
@@ -41,7 +31,7 @@
       "bundleIdentifier": "com.bromscandium.osbapp",
       "supportsTablet": true,
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "OSB uses the microphone to let you add transactions by voice. Audio is transcribed on device and never uploaded.",
+        "NSMicrophoneUsageDescription": "OSB uses the microphone to let you add transactions by voice.",
         "NSSpeechRecognitionUsageDescription": "OSB transcribes your speech on device so you can add transactions without typing."
       },
       "buildNumber": "1"
@@ -63,40 +53,51 @@
         }
       ],
       "expo-sharing",
-      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#0A0A0A",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#0A0A0A"
+          }
+        }
+      ],
       [
         "expo-alternate-app-icons",
         [
           {
-            "name": "icon-inverted",
+            "name": "IconInverted",
             "ios": "./assets/icons/icon-inverted.png",
             "android": {
               "foregroundImage": "./assets/icons/icon-inverted.png"
             }
           },
           {
-            "name": "icon-accent-on-dark",
+            "name": "IconAccentOnDark",
             "ios": "./assets/icons/icon-accent-on-dark.png",
             "android": {
               "foregroundImage": "./assets/icons/icon-accent-on-dark.png"
             }
           },
           {
-            "name": "icon-accent-on-light",
+            "name": "IconAccentOnLight",
             "ios": "./assets/icons/icon-accent-on-light.png",
             "android": {
               "foregroundImage": "./assets/icons/icon-accent-on-light.png"
             }
           },
           {
-            "name": "icon-accent-fill-dark",
+            "name": "IconAccentFillDark",
             "ios": "./assets/icons/icon-accent-fill-dark.png",
             "android": {
               "foregroundImage": "./assets/icons/icon-accent-fill-dark.png"
             }
           },
           {
-            "name": "icon-accent-fill-light",
+            "name": "IconAccentFillLight",
             "ios": "./assets/icons/icon-accent-fill-light.png",
             "android": {
               "foregroundImage": "./assets/icons/icon-accent-fill-light.png"
@@ -128,12 +129,15 @@
     "description": "Open source personal finance tracker. Local-first SQLite, real bank APIs instead of notification parsing, voice entry and bring-your-own-key AI.",
     "primaryColor": "#0A0A0A",
     "githubUrl": "https://github.com/bromscandium/osb-app",
-    "privacy": "public",
     "platforms": ["android", "ios"],
     "extra": {
       "author": "bromscandium",
       "license": "MIT",
-      "repository": "https://github.com/bromscandium/osb-app"
+      "repository": "https://github.com/bromscandium/osb-app",
+      "router": {},
+      "eas": {
+        "projectId": "05962034-c6e6-4376-928a-7dc8afc9829c"
+      }
     }
   }
 }

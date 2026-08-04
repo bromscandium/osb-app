@@ -37,5 +37,5 @@ jobs:
         run: bun test
 
       - name: Dead code
-        run: bun run knip
+        run: bun run deadcode
         continue-on-error: true
