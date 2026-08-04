@@ -1,6 +1,8 @@
 import { View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
+import { LAYOUT } from '@/lib/spacing';
+import { cn } from '@/lib/utils';
 
 interface Props {
   leading?: React.ReactNode;
@@ -22,8 +24,13 @@ export const ScreenHeader = ({
   action,
   below,
 }: Props) => (
-  <View className="mb-2 border-b border-border bg-background px-4 pb-3 pt-4">
-    <View className="flex-row items-center gap-2">
+  <View
+    className={cn(
+      LAYOUT.screenX,
+      'mb-4 border-b border-border bg-background pb-5 pt-4',
+    )}
+  >
+    <View className={cn('flex-row items-center', LAYOUT.inlineGap)}>
       {leading}
       <View className="flex-1">
         <Text variant="title" numberOfLines={1}>
@@ -34,6 +41,6 @@ export const ScreenHeader = ({
       {action}
     </View>
 
-    {below ? <View className="pt-3">{below}</View> : null}
+    {below ? <View className="pt-4">{below}</View> : null}
   </View>
 );

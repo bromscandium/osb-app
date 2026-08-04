@@ -2,6 +2,7 @@ import { View } from 'react-native';
 
 import { Card } from '@/components/ui/card';
 import { Text } from '@/components/ui/text';
+import { LAYOUT } from '@/lib/spacing';
 
 interface Props {
   title?: string;
@@ -18,7 +19,7 @@ export const CustomSection = ({ title, hint, footer, children }: Props) => (
       </Text>
     ) : null}
     {hint ? <Text variant="caption">{hint}</Text> : null}
-    <View>{children}</View>
+    <View className={LAYOUT.fieldGap}>{children}</View>
     {footer ? <Text variant="caption">{footer}</Text> : null}
   </Card>
 );

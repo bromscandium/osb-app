@@ -67,6 +67,23 @@ Rules of thumb:
 
 ---
 
+## Spacing
+
+The scale lives in `src/lib/spacing.ts` and screens compose it rather than
+picking their own padding. Changing the app's rhythm should be a change to that
+file, not a sweep through every screen.
+
+| Token                 | Use                              |
+| --------------------- | -------------------------------- |
+| `screenX` / `screenY` | Page content padding             |
+| `sectionGap`          | Between cards and major sections |
+| `fieldGap`            | Between fields inside a card     |
+| `inlineGap`           | Between an icon and its label    |
+| `rowY`                | Vertical padding of a list row   |
+
+Ad-hoc values are acceptable only where a component genuinely needs a size the
+scale does not describe, and then only inside that component.
+
 ## Safe areas
 
 Insets are applied in exactly three places, and nowhere else:
