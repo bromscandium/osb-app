@@ -12,6 +12,7 @@ const category = (overrides: Partial<Category> & { id: string }): Category => ({
   parentId: null,
   icon: null,
   color: null,
+  description: null,
   archived: false,
   sortOrder: 0,
   ...overrides,
@@ -31,7 +32,10 @@ describe('toCategorySections', () => {
 
     expect(sections).toHaveLength(1);
     expect(sections[0]?.title).toBe('Food');
-    expect(sections[0]?.data.map((c) => c.name)).toEqual(['Coffee', 'Lunch']);
+    expect(sections[0]?.data.map((row) => row.category.name)).toEqual([
+      'Coffee',
+      'Lunch',
+    ]);
   });
 
   it('keeps a root with no children as an empty section', () => {
@@ -60,7 +64,9 @@ describe('toCategorySections', () => {
     ]);
 
     expect(sections).toHaveLength(1);
-    expect(sections[0]?.data.map((c) => c.name)).toEqual(['Coffee']);
+    expect(sections[0]?.data.map((row) => row.category.name)).toEqual([
+      'Coffee',
+    ]);
   });
 
   it('drops children whose parent is archived rather than promoting them', () => {

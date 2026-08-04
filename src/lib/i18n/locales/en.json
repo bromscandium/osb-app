@@ -12,14 +12,29 @@
     "thisMonth": "This month",
     "loading": "Loading…",
     "retry": "Try again",
-    "tagline": "Open source budget app"
+    "tagline": "Open source budget app",
+    "confirm": "Confirm",
+    "close": "Close",
+    "none": "None",
+    "all": "All",
+    "menu": "Menu",
+    "icon": "Icon",
+    "color": "Colour",
+    "back": "Back",
+    "noResults": "Nothing found",
+    "archived": "Archived",
+    "restore": "Restore",
+    "now": "Now"
   },
   "tabs": {
     "transactions": "Transactions",
     "accounts": "Accounts",
     "budgets": "Budgets",
     "reports": "Reports",
-    "settings": "Settings"
+    "settings": "Settings",
+    "calendar": "Calendar",
+    "dashboard": "Dashboard",
+    "banks": "Banks"
   },
   "transactions": {
     "title": "Transactions",
@@ -37,8 +52,64 @@
       "expense": "Expense",
       "income": "Income",
       "transfer": "Transfer",
-      "opening": "Opening balance"
-    }
+      "opening": "Opening balance",
+      "label": "Type"
+    },
+    "selectAccount": "Select an account",
+    "selectCategory": "Select a category",
+    "counterAccount": "To account",
+    "notFound": "This transaction no longer exists",
+    "formHint": "Amounts are always entered as a positive number. The type decides the direction.",
+    "errors": {
+      "amount": "Enter an amount greater than zero.",
+      "account": "Choose an account.",
+      "transferNeedsCounterAccount": "Choose the account to transfer to.",
+      "transferNeedsTwoAccounts": "A transfer needs two different accounts.",
+      "split": "The parts must add up to the amount."
+    },
+    "currency": "Currency",
+    "search": "Search transactions",
+    "filters": "Filters",
+    "sort": "Sort",
+    "sortBy": {
+      "date": "Date",
+      "amount": "Amount"
+    },
+    "sortDirection": {
+      "asc": "Ascending",
+      "desc": "Descending"
+    },
+    "reset": "Reset",
+    "apply": "Apply",
+    "noMatches": "Nothing matches",
+    "noMatchesHint": "Try a different word, or clear the filters.",
+    "filterTypes": "Type",
+    "filterAccounts": "Accounts",
+    "filterCategories": {
+      "expense": "Expense categories",
+      "income": "Income categories"
+    },
+    "period": "Period",
+    "periods": {
+      "all": "Any time",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "last30": "Last 30 days",
+      "thisYear": "This year",
+      "custom": "Custom"
+    },
+    "amountRange": "Amount",
+    "minAmount": "From",
+    "maxAmount": "To",
+    "split": "Split",
+    "splitHint": "Divide one payment between several categories.",
+    "splitEnable": "Split this transaction",
+    "splitAdd": "Add a part",
+    "splitPart": "Part {{index}}",
+    "splitBalanced": "The parts add up.",
+    "splitRemaining": "{{amount}} left to assign",
+    "filterTransfers": "Transferred to",
+    "time": "Time"
   },
   "accounts": {
     "title": "Accounts",
@@ -46,7 +117,23 @@
     "emptyHint": "Create an account to start tracking.",
     "netWorth": "Net worth",
     "assets": "Assets",
-    "liabilities": "Liabilities"
+    "liabilities": "Liabilities",
+    "new": "New account",
+    "edit": "Edit account",
+    "name": "Name",
+    "type": "Type",
+    "currency": "Currency",
+    "openingBalance": "Opening balance",
+    "hidden": "Hide from lists",
+    "hiddenHint": "Still counted in totals, just not shown by default.",
+    "notFound": "This account no longer exists",
+    "archive": "Archive account",
+    "errors": {
+      "name": "Enter a name.",
+      "type": "Choose a type.",
+      "currency": "Choose a currency."
+    },
+    "unaccounted": "Unaccounted"
   },
   "budgets": {
     "title": "Budgets",
@@ -65,7 +152,30 @@
   },
   "categories": {
     "empty": "No categories yet",
-    "emptyHint": "Add categories or import them from a backup."
+    "emptyHint": "Add categories or import them from a backup.",
+    "title": "Categories",
+    "new": "New category",
+    "edit": "Edit category",
+    "name": "Name",
+    "kind": "Kind",
+    "parent": "Parent category",
+    "noParent": "Top level",
+    "archive": "Archive",
+    "kinds": {
+      "expense": "Expense",
+      "income": "Income"
+    },
+    "errors": {
+      "name": "Enter a name."
+    },
+    "newParent": "New parent category",
+    "other": "Other",
+    "otherHint": "Where anything uncategorised goes. It cannot be removed.",
+    "childCount": "{{count}} inside",
+    "description": "Description",
+    "topLevel": "Top level",
+    "inside": "In {{parent}}",
+    "levelHint": "Adds a level {{level}} category"
   },
   "tags": {
     "empty": "No tags yet",
@@ -81,7 +191,10 @@
   },
   "connections": {
     "empty": "No bank connections",
-    "emptyHint": "Connect a bank that offers an API to sync transactions automatically."
+    "emptyHint": "Connect a bank that offers an API to sync transactions automatically.",
+    "manualTitle": "Accounts you keep yourself",
+    "manualHint": "Cash, a card, anything no bank will send us.",
+    "banksTitle": "Bank connections"
   },
   "appearance": {
     "empty": "Follows the system theme",
@@ -102,10 +215,19 @@
     "accent": "Accent colour",
     "accents": {
       "teal": "Teal",
+      "emerald": "Emerald",
+      "forest": "Forest",
+      "sky": "Sky",
       "indigo": "Indigo",
-      "amber": "Amber",
+      "violet": "Violet",
       "rose": "Rose",
-      "forest": "Forest"
+      "crimson": "Crimson",
+      "amber": "Amber",
+      "orange": "Orange",
+      "slate": "Slate",
+      "custom": "Custom",
+      "graphite": "Graphite",
+      "system": "System default"
     },
     "saturation": "Saturation",
     "saturations": {
@@ -119,18 +241,63 @@
       "default": "Default",
       "deuteranopia": "Deuteranopia (green-weak)",
       "protanopia": "Protanopia (red-weak)",
-      "tritanopia": "Tritanopia (blue-weak)"
+      "tritanopia": "Tritanopia (blue-weak)",
+      "achromatopsia": "Achromatopsia"
     },
     "surface": "Surface",
     "surfaceHint": "Tinted follows the accent hue. Monochrome uses black and grey, with colour kept only for amounts and controls.",
     "surfaces": {
       "tinted": "Tinted",
       "monochrome": "Monochrome"
-    }
+    },
+    "customHue": "Custom colour",
+    "customHueHint": "Pick any hue from the wheel.",
+    "preview2": "Preview",
+    "tabs": "Bottom tabs",
+    "tabsHint": "Choose which tabs appear and in what order. Hidden ones stay reachable from the menu.",
+    "moveUp": "Move earlier",
+    "moveDown": "Move later",
+    "openPreview": "Open preview",
+    "themeHint": "How the app follows light and dark.",
+    "accentHint": "The colour used for highlights and actions.",
+    "saturationHint": "How strong colours appear throughout the app.",
+    "textSizeHint": "The size of every label and amount.",
+    "previewHint": "See the current theme applied to real components.",
+    "baseCurrency": "Base currency",
+    "baseCurrencyHint": "Totals and reports are shown in this currency.",
+    "drawer": "Menu",
+    "drawerHint": "How the side menu behaves when you open a page.",
+    "keepDrawerOpen": "Keep the menu open",
+    "keepDrawerOpenHint": "The page changes behind it instead of the menu closing.",
+    "appIcon": "App icon",
+    "appIconHint": "Android only, and it may take a moment to change on the home screen.",
+    "icons": {
+      "default": "Default",
+      "inverted": "Inverted",
+      "accentOnDark": "Accent on dark",
+      "accentOnLight": "Accent on light",
+      "accentFillDark": "Filled, dark chart",
+      "accentFillLight": "Filled, light chart"
+    },
+    "clock": "Time",
+    "clockHint": "How times are shown, and which zone they are shown in.",
+    "clocks": {
+      "system": "System",
+      "h12": "12-hour",
+      "h24": "24-hour"
+    },
+    "timeZone": "Time zone",
+    "systemTimeZone": "From the device"
   },
   "ai": {
     "empty": "AI features are off",
-    "emptyHint": "Add your own key to enable them."
+    "emptyHint": "Add your own key to enable them.",
+    "planned": "What it will do",
+    "plannedEntry": "Enter a cash transaction by typing or saying it in plain language.",
+    "plannedQuestions": "Ask questions about your spending, like how much went on coffee this month.",
+    "plannedOffline": "Optionally run a small model on the device, with no network at all.",
+    "privacy": "Privacy",
+    "privacyHint": "Nothing is sent anywhere until you add a key. Voice is transcribed on the device and audio is never uploaded."
   },
   "security": {
     "appLock": "App lock",
@@ -164,7 +331,9 @@
       "tooShort": "Use at least {{count}} characters.",
       "notNumeric": "A PIN can contain digits only.",
       "mismatch": "The two entries do not match."
-    }
+    },
+    "reveal": "Show",
+    "hide": "Hide"
   },
   "settings": {
     "title": "Settings",
@@ -185,9 +354,88 @@
     "aiKey": "Gemini API key",
     "aiKeyHint": "Stored in the device keystore. No key ships with the app.",
     "about": "About",
-    "version": "Version"
+    "version": "Version",
+    "faq": "FAQ"
   },
   "about": {
-    "attribution": "Inspired by Bluecoins. No code was copied, and this project is not affiliated with its developers."
+    "author": "Author",
+    "maintainer": "Maintainer",
+    "authorHint": "Built and maintained as an open source project.",
+    "source": "Source code",
+    "sourceHint": "Every line is public. Read it, build it, or send a change.",
+    "openRepository": "Open the repository",
+    "openProfile": "Open the author profile",
+    "licence": "Licence",
+    "licenceHint": "Released under the MIT licence.",
+    "madeBy": "Made by {{author}}",
+    "madeByPrefix": "Made by ",
+    "openSite": "Portfolio",
+    "contact": "Contact",
+    "writeToAuthor": "Write to the author"
+  },
+  "data": {
+    "importTitle": "Import",
+    "exportTitle": "Export",
+    "importBluecoins": "Import a Bluecoins backup",
+    "importBluecoinsHint": "Reads a .fydb file and adds its accounts, categories and transactions.",
+    "exportBackup": "Backup (.osb)",
+    "exportBackupHint": "A complete copy. Technically a SQLite database.",
+    "exportJson": "Export JSON",
+    "exportJsonHint": "Lossless, and the format to target when writing a converter.",
+    "exportCsv": "Export CSV",
+    "exportCsvHint": "Opens anywhere, but drops tags, attachments and relations.",
+    "working": "Working…",
+    "imported": "Imported {{transactions}} transactions, {{accounts}} accounts, {{categories}} categories.",
+    "importSkipped": "{{count}} rows skipped.",
+    "importFailed": "That file could not be read as a supported backup.",
+    "exported": "Export ready.",
+    "restoreTitle": "Restore",
+    "restore": "Restore from a backup",
+    "restoreHint": "Replaces everything currently in the app with the contents of an .osb backup. Nothing is merged.",
+    "restoreRestart": "Restored. Close and reopen the app to see it.",
+    "exportHint": "Take your data out in whichever shape you need."
+  },
+  "calendar": {
+    "title": "Calendar",
+    "empty": "Nothing on this day",
+    "emptyHint": "Pick another day, or add a transaction.",
+    "monthTotal": "Month total"
+  },
+  "rates": {
+    "title": "Exchange rates",
+    "hint": "Amounts in other currencies are converted with these.",
+    "mode": "Updates",
+    "modes": {
+      "manual": "Only when I ask",
+      "daily": "Once a day"
+    },
+    "refresh": "Update now",
+    "updated": "Exchange rates updated",
+    "unavailable": "Could not update exchange rates",
+    "never": "Never updated",
+    "lastUpdated": "Updated {{when}}"
+  },
+  "currency": {
+    "title": "Currency",
+    "current": "Current currency",
+    "choose": "Choose currency",
+    "ratesTitle": "Rates against {{code}}",
+    "noRates": "No rates yet. Update them to see conversions.",
+    "kinds": {
+      "fiat": "Currencies",
+      "crypto": "Crypto",
+      "metal": "Metals"
+    },
+    "noMetals": "Add a key to see metal prices.",
+    "metalsKey": "metals-api.com key",
+    "metalsKeyHint": "Gold and silver need a paid source. The key stays on this device and is never sent anywhere else.",
+    "currentHint": "Everything is totalled in this currency."
+  },
+  "errors": {
+    "migrationFailed": "Database migration failed"
+  },
+  "faq": {
+    "empty": "Nothing here yet.",
+    "emptyHint": "Answers to common questions will live here."
   }
 }

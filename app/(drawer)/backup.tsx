@@ -7,6 +7,7 @@ const BackupScreen = () => {
 
   return (
     <PlaceholderScreen
+      title={t('settings.backup')}
       icon="DatabaseBackup"
       message={t('backup.empty')}
       hint={t('backup.emptyHint')}

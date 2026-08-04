@@ -1,21 +1,34 @@
 import { Minus, Plus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 
+import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
+import { CustomPickerField } from '@/components/customs/CustomPickerField';
+import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
-import { Screen } from '@/components/layout/screen';
+import { DrawerScreen } from '@/components/layout/drawer-screen';
+import { LAYOUT } from '@/lib/spacing';
+import {
+  availableTimeZones,
+  clockFormats,
+  deviceTimeZone,
+  SYSTEM_TIME_ZONE,
+} from '@/lib/time/display';
 import { Button } from '@/components/ui/button';
+import { useMemo, useState } from 'react';
 import { Text } from '@/components/ui/text';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import {
-  ACCENTS,
-  accentNames,
   colorVisionModes,
   saturationLevels,
   surfaceModes,
 } from '@/lib/theme/palettes';
+import { AccentGrid } from '@/features/appearance/AccentGrid';
+import { AppIconField } from '@/features/appearance/AppIconField';
+import { TabSettings } from '@/features/appearance/TabSettings';
+import { ThemePreview } from '@/features/appearance/ThemePreview';
 import {
   FONT_SCALE_MAX,
   FONT_SCALE_MIN,
@@ -35,6 +48,8 @@ const AppearanceScreen = () => {
     saturation,
     colorVision,
     surfaceMode,
+    customHue,
+    visibleTabs,
     setThemeMode,
     setFontScale,
     setUseSystemFontScale,
@@ -42,30 +57,53 @@ const AppearanceScreen = () => {
     setSaturation,
     setColorVision,
     setSurfaceMode,
+    setCustomHue,
+    customSaturation,
+    customLightness,
+    setCustomShade,
+    setVisibleTabs,
+    keepDrawerOpen,
+    setKeepDrawerOpen,
+    appIcon,
+    setAppIcon,
+    clock,
+    setClock,
+    timeZone,
+    setTimeZone,
   } = usePreferencesStore();
 
+  const [previewOpen, setPreviewOpen] = useState(false);
+
+  const timeZoneOptions = useMemo(
+    () => [
+      {
+        value: SYSTEM_TIME_ZONE,
+        label: t('appearance.systemTimeZone'),
+        hint: deviceTimeZone(),
+      },
+      ...availableTimeZones().map((zone) => ({ value: zone, label: zone })),
+    ],
+    [t],
+  );
+  const previewHeight = useWindowDimensions().height * 0.62;
+
   return (
-    <Screen scroll className="px-4 py-4">
+    <DrawerScreen
+      scroll
+      className={LAYOUT.screen}
+      title={t('settings.appearance')}
+    >
       <View className="gap-4">
-        <CustomSection title={t('settings.theme')}>
+        <CustomSection
+          title={t('settings.theme')}
+          hint={t('appearance.themeHint')}
+        >
           <CustomOptionList
             selected={themeMode}
             onSelect={(value) => void setThemeMode(value)}
             options={themeModes.map((mode) => ({
               value: mode,
               label: t(`appearance.theme.${mode}`),
-            }))}
-          />
-        </CustomSection>
-
-        <CustomSection title={t('appearance.accent')}>
-          <CustomOptionList
-            selected={accent}
-            onSelect={(value) => void setAccent(value)}
-            options={accentNames.map((name) => ({
-              value: name,
-              label: t(`appearance.accents.${name}`),
-              swatch: ACCENTS[name][scheme].primary,
             }))}
           />
         </CustomSection>
@@ -84,7 +122,10 @@ const AppearanceScreen = () => {
           />
         </CustomSection>
 
-        <CustomSection title={t('appearance.saturation')}>
+        <CustomSection
+          title={t('appearance.saturation')}
+          hint={t('appearance.saturationHint')}
+        >
           <CustomOptionList
             selected={saturation}
             onSelect={(value) => void setSaturation(value)}
@@ -92,6 +133,27 @@ const AppearanceScreen = () => {
               value: level,
               label: t(`appearance.saturations.${level}`),
             }))}
+          />
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.accent')}
+          hint={
+            accent === 'custom'
+              ? t('appearance.customHueHint')
+              : t('appearance.accentHint')
+          }
+        >
+          <AccentGrid
+            scheme={scheme}
+            accent={accent}
+            customHue={customHue}
+            customSaturation={customSaturation}
+            customLightness={customLightness}
+            label={(name) => t(`appearance.accents.${name}`)}
+            onSelectAccent={(value) => void setAccent(value)}
+            onSelectHue={(hue) => void setCustomHue(hue)}
+            onSelectShade={(s, l) => void setCustomShade(s, l)}
           />
         </CustomSection>
 
@@ -107,14 +169,71 @@ const AppearanceScreen = () => {
               label: t(`appearance.colorVisions.${mode}`),
             }))}
           />
-          <View className="mt-2 flex-row gap-4">
-            <Text tone="income">+ 1 250.00</Text>
-            <Text tone="expense">- 342.60</Text>
-            <Text tone="transfer">→ 500.00</Text>
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.clock')}
+          hint={t('appearance.clockHint')}
+        >
+          <CustomSegmented
+            value={clock}
+            onChange={(value) => void setClock(value)}
+            options={clockFormats.map((value) => ({
+              value,
+              label: t(`appearance.clocks.${value}`),
+            }))}
+          />
+
+          <View className="pt-3">
+            <CustomPickerField
+              label={t('appearance.timeZone')}
+              placeholder={t('appearance.timeZone')}
+              searchPlaceholder={t('common.search')}
+              options={timeZoneOptions}
+              value={timeZone}
+              onChange={(value) => void setTimeZone(value)}
+            />
           </View>
         </CustomSection>
 
-        <CustomSection title={t('appearance.textSize')}>
+        <CustomSection
+          title={t('appearance.appIcon')}
+          hint={t('appearance.appIconHint')}
+        >
+          <AppIconField
+            value={appIcon}
+            onChange={(name) => void setAppIcon(name)}
+          />
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.drawer')}
+          hint={t('appearance.drawerHint')}
+        >
+          <CustomToggleRow
+            label={t('appearance.keepDrawerOpen')}
+            hint={t('appearance.keepDrawerOpenHint')}
+            value={keepDrawerOpen}
+            onValueChange={(value) => void setKeepDrawerOpen(value)}
+          />
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.tabs')}
+          hint={t('appearance.tabsHint')}
+        >
+          <View className="pt-1">
+            <TabSettings
+              visible={visibleTabs}
+              onChange={(tabs) => void setVisibleTabs(tabs)}
+            />
+          </View>
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.textSize')}
+          hint={t('appearance.textSizeHint')}
+        >
           <CustomToggleRow
             label={t('appearance.useSystemTextSize')}
             hint={t('appearance.useSystemTextSizeHint')}
@@ -149,15 +268,36 @@ const AppearanceScreen = () => {
               <Plus color={theme.foreground} size={18} />
             </Button>
           </View>
+        </CustomSection>
 
-          <View className="rounded-lg border border-border p-3">
-            <Text variant="caption">{t('appearance.preview')}</Text>
-            <Text variant="heading">{t('appearance.previewHeading')}</Text>
-            <Text>{t('appearance.previewBody')}</Text>
-          </View>
+        <CustomSection
+          title={t('appearance.preview')}
+          hint={t('appearance.previewHint')}
+        >
+          <Button
+            variant="outline"
+            label={t('appearance.openPreview')}
+            onPress={() => setPreviewOpen(true)}
+          />
         </CustomSection>
       </View>
-    </Screen>
+
+      <CustomOverlay
+        visible={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+      >
+        <ScrollView style={{ height: previewHeight }}>
+          <ThemePreview />
+        </ScrollView>
+        <View className="pt-3">
+          <Button
+            variant="outline"
+            label={t('common.close')}
+            onPress={() => setPreviewOpen(false)}
+          />
+        </View>
+      </CustomOverlay>
+    </DrawerScreen>
   );
 };
 

@@ -1,6 +1,7 @@
 import Drawer from 'expo-router/drawer';
 import { useTranslation } from 'react-i18next';
 
+import { useDailyRates } from '@/features/rates/useDailyRates';
 import { DrawerContent } from '@/components/navigation/DrawerContent';
 import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
 import { useTheme } from '@/lib/theme';
@@ -9,13 +10,13 @@ const DrawerLayout = () => {
   const { t } = useTranslation();
   const theme = useTheme();
 
+  useDailyRates(true);
+
   return (
     <Drawer
       drawerContent={(props) => <DrawerContent {...props} />}
       screenOptions={{
-        headerStyle: { backgroundColor: theme.background },
-        headerTintColor: theme.foreground,
-        headerShadowVisible: false,
+        headerShown: false,
         sceneStyle: { backgroundColor: theme.background },
         drawerStyle: { backgroundColor: theme.card },
         drawerType: 'slide',
@@ -26,7 +27,7 @@ const DrawerLayout = () => {
     >
       <Drawer.Screen name="(tabs)" options={{ headerShown: false }} />
       {DRAWER_GROUPS.flatMap((group) => group.entries)
-        .filter((entry) => entry.name !== '(tabs)')
+        .filter((entry) => entry.name !== '(tabs)' && !entry.href)
         .map((entry) => (
           <Drawer.Screen
             key={entry.name}

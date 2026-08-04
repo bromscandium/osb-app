@@ -1,26 +1,37 @@
-import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { TopTabs } from 'expo-router/js-top-tabs';
+import { useMemo } from 'react';
+import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 
 import { BottomTabBar } from '@/components/navigation/BottomTabBar';
-import { TAB_ENTRIES } from '@/features/navigation/tab-items';
+import { BottomChromeProvider } from '@/components/navigation/bottom-chrome';
+import { ALL_TAB_NAMES } from '@/features/navigation/tab-config';
 import { useTheme } from '@/lib/theme';
+import { usePreferencesStore } from '@/store/preferences';
 
 const TabsLayout = () => {
   const theme = useTheme();
+  const visibleTabs = usePreferencesStore((state) => state.visibleTabs);
+
+  const ordered = useMemo(
+    () => visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name)),
+    [visibleTabs],
+  );
 
   return (
-    <TopTabs
-      tabBarPosition="bottom"
-      tabBar={(props: MaterialTopTabBarProps) => <BottomTabBar {...props} />}
-      screenOptions={{
-        sceneStyle: { backgroundColor: theme.background },
-        swipeEnabled: true,
-      }}
-    >
-      {TAB_ENTRIES.map((entry) => (
-        <TopTabs.Screen key={entry.name} name={entry.name} />
-      ))}
-    </TopTabs>
+    <BottomChromeProvider>
+      <TopTabs
+        tabBarPosition="bottom"
+        tabBar={(props: MaterialTopTabBarProps) => <BottomTabBar {...props} />}
+        screenOptions={{
+          sceneStyle: { backgroundColor: theme.background },
+          swipeEnabled: true,
+        }}
+      >
+        {ordered.map((name) => (
+          <TopTabs.Screen key={name} name={name} />
+        ))}
+      </TopTabs>
+    </BottomChromeProvider>
   );
 };
 

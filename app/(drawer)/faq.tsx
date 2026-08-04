@@ -2,16 +2,17 @@ import { useTranslation } from 'react-i18next';
 
 import { PlaceholderScreen } from '@/components/states/placeholder-screen';
 
-const ConnectionsScreen = () => {
+const FaqScreen = () => {
   const { t } = useTranslation();
 
   return (
     <PlaceholderScreen
-      icon="Landmark"
-      message={t('connections.empty')}
-      hint={t('connections.emptyHint')}
+      title={t('settings.faq')}
+      icon="Info"
+      message={t('faq.empty')}
+      hint={t('faq.emptyHint')}
     />
   );
 };
 
-export default ConnectionsScreen;
+export default FaqScreen;

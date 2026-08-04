@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Pressable } from 'react-native';
 
-import { Text } from '@/components/ui/text';
+import { Text, type TextTone } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
@@ -26,18 +26,13 @@ const buttonVariants = cva(
   },
 );
 
-const labelVariants = cva('text-base font-medium', {
-  variants: {
-    variant: {
-      primary: 'text-primary-foreground',
-      secondary: 'text-secondary-foreground',
-      outline: 'text-foreground',
-      ghost: 'text-foreground',
-      destructive: 'text-destructive-foreground',
-    },
-  },
-  defaultVariants: { variant: 'primary' },
-});
+const LABEL_TONES: Record<string, TextTone> = {
+  primary: 'onPrimary',
+  secondary: 'default',
+  outline: 'default',
+  ghost: 'default',
+  destructive: 'onPrimary',
+};
 
 interface Props
   extends
@@ -66,7 +61,9 @@ export const Button = ({
     {...props}
   >
     {label ? (
-      <Text className={labelVariants({ variant })}>{label}</Text>
+      <Text variant="label" tone={LABEL_TONES[variant ?? 'primary']}>
+        {label}
+      </Text>
     ) : (
       children
     )}

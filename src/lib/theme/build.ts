@@ -1,15 +1,45 @@
 import { adjustSaturation, hexToHsl, hslToHex } from './color';
 import {
   ACCENTS,
+  DEFAULT_CUSTOM_HUE,
+  normaliseHue,
   SATURATION_FACTOR,
   SEMANTIC_TRIADS,
   type AccentName,
+  type AccentPair,
   type ColorVisionMode,
   type SaturationLevel,
   type SurfaceMode,
 } from './palettes';
 
 export type ResolvedScheme = 'light' | 'dark';
+
+export const customAccentPair = (
+  hue: number,
+  scheme: ResolvedScheme,
+  saturation = 70,
+  lightness = scheme === 'light' ? 32 : 52,
+): AccentPair => {
+  const h = normaliseHue(hue);
+  const s = Math.min(100, Math.max(0, saturation));
+  const l = Math.min(92, Math.max(8, lightness));
+
+  return {
+    primary: hslToHex({ h, s, l }),
+    accent: hslToHex({ h, s: Math.max(0, s - 4), l: Math.min(92, l + 13) }),
+  };
+};
+
+export const accentPairFor = (
+  accent: AccentName,
+  scheme: ResolvedScheme,
+  customHue = DEFAULT_CUSTOM_HUE,
+  customSaturation?: number,
+  customLightness?: number,
+): AccentPair =>
+  accent === 'custom'
+    ? customAccentPair(customHue, scheme, customSaturation, customLightness)
+    : ACCENTS[accent][scheme];
 
 export interface Palette {
   background: string;
@@ -20,6 +50,7 @@ export interface Palette {
   muted: string;
   mutedForeground: string;
   destructive: string;
+  warning: string;
   primary: string;
   accent: string;
   income: string;
@@ -39,18 +70,15 @@ interface SurfaceRecipe {
   foreground: { s: number; l: number };
 }
 
-// Surfaces are derived from the accent hue so that changing the accent moves
-// the whole interface, rather than leaving a green-tinted shell behind a blue
-// button. Monochrome drops the hue entirely and goes to true black.
 const RECIPES: Record<ResolvedScheme, SurfaceRecipe> = {
   light: {
-    background: { s: 20, l: 99 },
-    card: { s: 25, l: 100 },
-    cardElevated: { s: 22, l: 97 },
-    border: { s: 14, l: 89 },
-    muted: { s: 18, l: 96 },
-    mutedForeground: { s: 8, l: 43 },
-    foreground: { s: 22, l: 10 },
+    background: { s: 44, l: 97 },
+    card: { s: 38, l: 100 },
+    cardElevated: { s: 40, l: 94 },
+    border: { s: 28, l: 86 },
+    muted: { s: 34, l: 93 },
+    mutedForeground: { s: 14, l: 42 },
+    foreground: { s: 30, l: 10 },
   },
   dark: {
     background: { s: 14, l: 7 },
@@ -67,7 +95,13 @@ const MONOCHROME: Record<
   ResolvedScheme,
   Omit<
     Palette,
-    'primary' | 'accent' | 'income' | 'expense' | 'transfer' | 'destructive'
+    | 'primary'
+    | 'accent'
+    | 'income'
+    | 'expense'
+    | 'transfer'
+    | 'destructive'
+    | 'warning'
   >
 > = {
   light: {
@@ -99,9 +133,18 @@ export const buildPalette = (
   saturation: SaturationLevel,
   colorVision: ColorVisionMode,
   surfaceMode: SurfaceMode = 'tinted',
+  customHue = DEFAULT_CUSTOM_HUE,
+  customSaturation?: number,
+  customLightness?: number,
 ): Palette => {
   const factor = SATURATION_FACTOR[saturation];
-  const accentPair = ACCENTS[accent][scheme];
+  const accentPair = accentPairFor(
+    accent,
+    scheme,
+    customHue,
+    customSaturation,
+    customLightness,
+  );
   const triad = SEMANTIC_TRIADS[colorVision][scheme];
   const hue = hexToHsl(accentPair.accent).h;
 
@@ -119,16 +162,19 @@ export const buildPalette = (
           mutedForeground: tinted(hue, recipe.mutedForeground),
         };
 
+  const achromatic = colorVision === 'achromatopsia';
+
+  const shade = (color: string): string =>
+    adjustSaturation(color, achromatic ? 0 : factor);
+
   return {
-    ...surfaces,
-    destructive: adjustSaturation(
-      scheme === 'dark' ? '#D45151' : '#C63333',
-      factor,
-    ),
-    primary: adjustSaturation(accentPair.primary, factor),
-    accent: adjustSaturation(accentPair.accent, factor),
-    income: adjustSaturation(triad.income, factor),
-    expense: adjustSaturation(triad.expense, factor),
-    transfer: adjustSaturation(triad.transfer, factor),
+    ...(achromatic ? MONOCHROME[scheme] : surfaces),
+    destructive: shade(scheme === 'dark' ? '#D45151' : '#C63333'),
+    warning: shade(scheme === 'dark' ? '#FBBF24' : '#B45309'),
+    primary: shade(accentPair.primary),
+    accent: shade(accentPair.accent),
+    income: shade(triad.income),
+    expense: shade(triad.expense),
+    transfer: shade(triad.transfer),
   };
 };

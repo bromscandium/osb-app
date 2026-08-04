@@ -1,0 +1,76 @@
+export interface CalendarDay {
+  key: string;
+  date: Date;
+  dayOfMonth: number;
+  inCurrentMonth: boolean;
+  isToday: boolean;
+}
+
+export const isoDay = (date: Date): string =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(
+    date.getDate(),
+  ).padStart(2, '0')}`;
+
+export const sameDay = (a: Date, b: Date): boolean => isoDay(a) === isoDay(b);
+
+export const startOfMonth = (date: Date): Date =>
+  new Date(date.getFullYear(), date.getMonth(), 1);
+
+export const addMonths = (date: Date, delta: number): Date =>
+  new Date(date.getFullYear(), date.getMonth() + delta, 1);
+
+export const WEEK_STARTS_ON = 1;
+const WEEKS = 6;
+const DAYS_IN_WEEK = 7;
+
+export const buildMonth = (
+  month: Date,
+  today = new Date(),
+): CalendarDay[][] => {
+  const first = startOfMonth(month);
+  const offset = (first.getDay() - WEEK_STARTS_ON + 7) % 7;
+
+  const start = new Date(first);
+  start.setDate(first.getDate() - offset);
+
+  const weeks: CalendarDay[][] = [];
+
+  for (let week = 0; week < WEEKS; week += 1) {
+    const days: CalendarDay[] = [];
+
+    for (let day = 0; day < DAYS_IN_WEEK; day += 1) {
+      const date = new Date(start);
+      date.setDate(start.getDate() + week * DAYS_IN_WEEK + day);
+
+      days.push({
+        key: isoDay(date),
+        date,
+        dayOfMonth: date.getDate(),
+        inCurrentMonth: date.getMonth() === first.getMonth(),
+        isToday: sameDay(date, today),
+      });
+    }
+
+    weeks.push(days);
+  }
+
+  return weeks;
+};
+
+export const weekdayLabels = (locale: string): string[] => {
+  const formatter = new Intl.DateTimeFormat(locale, { weekday: 'short' });
+
+  const monday = new Date(2026, 0, 5);
+
+  return Array.from({ length: DAYS_IN_WEEK }, (_, index) => {
+    const date = new Date(monday);
+    date.setDate(monday.getDate() + index);
+    return formatter.format(date);
+  });
+};
+
+export const withDayOf = (original: Date, day: Date): Date => {
+  const next = new Date(original);
+  next.setFullYear(day.getFullYear(), day.getMonth(), day.getDate());
+  return next;
+};

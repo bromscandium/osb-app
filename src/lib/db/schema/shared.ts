@@ -1,10 +1,11 @@
 import { sql } from 'drizzle-orm';
 import { integer, text } from 'drizzle-orm/sqlite-core';
+import { newId } from '../../id';
 
 export const primaryId = () =>
   text('id')
     .primaryKey()
-    .$defaultFn(() => crypto.randomUUID());
+    .$defaultFn(() => newId());
 
 export const createdAt = () =>
   text('created_at')

@@ -93,7 +93,7 @@ export const buildSettingsSections = ({
         key: 'connections',
         icon: 'Landmark',
         labelKey: 'settings.connections',
-        href: '/connections',
+        href: '/banks',
       },
     ],
   },

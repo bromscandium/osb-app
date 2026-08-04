@@ -47,7 +47,8 @@
     "prepare": "husky",
     "db:seed": "bun scripts/seed.ts",
     "db:import": "bun scripts/import-fydb.ts",
-    "db:push": "bash scripts/push-to-device.sh"
+    "db:push": "bash scripts/push-to-device.sh",
+    "icons:generate": "bun scripts/make-icons.ts"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
@@ -66,14 +67,19 @@
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.2",
     "expo": "~57.0.9",
+    "expo-alternate-app-icons": "^8.0.0",
     "expo-constants": "~57.0.8",
     "expo-crypto": "~57.0.1",
+    "expo-document-picker": "~57.0.1",
+    "expo-file-system": "~57.0.1",
     "expo-linking": "~57.0.4",
     "expo-local-authentication": "~57.0.2",
     "expo-localization": "~57.0.1",
     "expo-router": "~57.0.9",
     "expo-secure-store": "~57.0.1",
+    "expo-sharing": "~57.0.8",
     "expo-speech-recognition": "^56.0.1",
+    "expo-splash-screen": "~57.0.5",
     "expo-sqlite": "~57.0.1",
     "expo-status-bar": "~57.0.1",
     "expo-system-ui": "~57.0.2",
@@ -105,6 +111,7 @@
     "drizzle-kit": "^0.31.10",
     "eslint": "^9.39.0",
     "eslint-config-expo": "^57.0.1",
+    "eslint-plugin-i18next": "^6.1.5",
     "husky": "^9.1.7",
     "knip": "^6.31.0",
     "lint-staged": "^17.3.0",

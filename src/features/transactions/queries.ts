@@ -1,0 +1,142 @@
+import { desc, eq, sql } from 'drizzle-orm';
+
+import {
+  accounts,
+  categories,
+  db,
+  payees,
+  transactions,
+  type NewTransaction,
+} from '@/lib/db';
+import { nowIso } from '@/lib/time';
+import type { TransactionValues } from './draft';
+import { microsFromRaw, type Micros } from '@/lib/money';
+import { newId } from '@/lib/id';
+
+export const transactionListQuery = db
+  .select({
+    id: transactions.id,
+    type: transactions.type,
+    amount: transactions.amount,
+    currency: transactions.currency,
+    occurredAt: transactions.occurredAt,
+    note: transactions.note,
+    accountName: accounts.name,
+    categoryName: categories.name,
+    payeeName: payees.name,
+    accountId: transactions.accountId,
+    counterAccountId: transactions.counterAccountId,
+    categoryId: transactions.categoryId,
+  })
+  .from(transactions)
+  .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+  .leftJoin(categories, eq(transactions.categoryId, categories.id))
+  .leftJoin(payees, eq(transactions.payeeId, payees.id))
+  .orderBy(desc(transactions.occurredAt));
+
+export const findTransaction = async (id: string) => {
+  const rows = await db
+    .select()
+    .from(transactions)
+    .where(eq(transactions.id, id))
+    .limit(1);
+
+  return rows[0] ?? null;
+};
+
+const resolvePayee = async (name: string | null): Promise<string | null> => {
+  const trimmed = name?.trim();
+  if (!trimmed) return null;
+
+  const existing = await db
+    .select()
+    .from(payees)
+    .where(sql`lower(${payees.name}) = lower(${trimmed})`)
+    .limit(1);
+
+  if (existing[0]) return existing[0].id;
+
+  const id = newId();
+  await db.insert(payees).values({ id, name: trimmed });
+  return id;
+};
+
+export const createTransaction = async (
+  values: TransactionValues,
+  payeeName: string | null,
+): Promise<string> => {
+  const id = newId();
+
+  const row: NewTransaction = {
+    id,
+    type: values.type,
+    amount: values.amount,
+    currency: values.currency,
+    occurredAt: values.occurredAt,
+    accountId: values.accountId,
+    counterAccountId: values.counterAccountId,
+    categoryId: values.categoryId,
+    payeeId: await resolvePayee(payeeName),
+    note: values.note,
+    source: 'manual',
+  };
+
+  await db.insert(transactions).values(row);
+  return id;
+};
+
+export const createSplitTransaction = async (
+  values: TransactionValues,
+  payeeName: string | null,
+  parts: readonly { categoryId: string | null; amount: Micros; note: string }[],
+): Promise<string> => {
+  const splitGroupId = newId();
+  const payeeId = await resolvePayee(payeeName);
+  const sign = Number(values.amount) < 0 ? -1 : 1;
+
+  const rows: NewTransaction[] = parts.map((part) => ({
+    id: newId(),
+    type: values.type,
+    amount: microsFromRaw(sign * Math.abs(Number(part.amount))),
+    currency: values.currency,
+    occurredAt: values.occurredAt,
+    accountId: values.accountId,
+    counterAccountId: values.counterAccountId,
+    categoryId: part.categoryId,
+    payeeId,
+    note: part.note || values.note,
+    source: 'manual',
+    splitGroupId,
+  }));
+
+  await db.insert(transactions).values(rows);
+
+  return splitGroupId;
+};
+
+export const updateTransaction = async (
+  id: string,
+  values: TransactionValues,
+  payeeName: string | null,
+): Promise<void> => {
+  await db
+    .update(transactions)
+    .set({
+      type: values.type,
+      amount: values.amount,
+      currency: values.currency,
+      occurredAt: values.occurredAt,
+      accountId: values.accountId,
+      counterAccountId: values.counterAccountId,
+      categoryId: values.categoryId,
+      payeeId: await resolvePayee(payeeName),
+      note: values.note,
+    })
+    .where(eq(transactions.id, id));
+};
+
+export const deleteTransaction = async (id: string): Promise<void> => {
+  await db.delete(transactions).where(eq(transactions.id, id));
+};
+
+export const defaultOccurredAt = (): string => nowIso();

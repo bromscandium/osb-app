@@ -11,8 +11,6 @@ import {
 import { toMicros } from '@/lib/money';
 import { createTestDb, seedMinimal } from './helpers';
 
-// Drizzle query builders are thenables rather than promises, so bun's
-// expect(...).rejects does not recognise them.
 const expectRejection = async (run: () => PromiseLike<unknown>) => {
   let threw = false;
   try {

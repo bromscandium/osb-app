@@ -1,0 +1,139 @@
+import { describe, expect, it } from 'bun:test';
+
+import {
+  draftSchema,
+  requiresCategory,
+  requiresCounterAccount,
+  signedAmount,
+  toTransactionValues,
+  type TransactionDraft,
+} from '@/features/transactions/draft';
+import { fromMicros, toMicros } from '@/lib/money';
+
+const draft = (
+  overrides: Partial<TransactionDraft> = {},
+): TransactionDraft => ({
+  type: 'expense',
+  amount: 25,
+  currency: 'UAH',
+  occurredAt: '2026-08-03T09:12:44.000Z',
+  accountId: 'account-1',
+  counterAccountId: null,
+  categoryId: 'category-1',
+  payeeName: null,
+  note: null,
+  ...overrides,
+});
+
+describe('signedAmount', () => {
+  it('makes an expense negative', () => {
+    expect(fromMicros(signedAmount('expense', 25))).toBe(-25);
+  });
+
+  it('makes income positive', () => {
+    expect(fromMicros(signedAmount('income', 25))).toBe(25);
+  });
+
+  it('makes a transfer negative, since it is stored on the source', () => {
+    expect(fromMicros(signedAmount('transfer', 25))).toBe(-25);
+  });
+
+  it('ignores a sign the user typed, because the type decides direction', () => {
+    expect(signedAmount('expense', -25)).toBe(signedAmount('expense', 25));
+    expect(signedAmount('income', -25)).toBe(signedAmount('income', 25));
+  });
+});
+
+describe('draftSchema', () => {
+  it('accepts a valid expense', () => {
+    expect(draftSchema.safeParse(draft()).success).toBe(true);
+  });
+
+  it('rejects a zero or negative amount', () => {
+    expect(draftSchema.safeParse(draft({ amount: 0 })).success).toBe(false);
+    expect(draftSchema.safeParse(draft({ amount: -5 })).success).toBe(false);
+  });
+
+  it('rejects a transfer with no destination', () => {
+    const result = draftSchema.safeParse(
+      draft({ type: 'transfer', counterAccountId: null }),
+    );
+
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues[0]?.message).toBe(
+        'transferNeedsCounterAccount',
+      );
+    }
+  });
+
+  it('rejects a transfer to the same account', () => {
+    const result = draftSchema.safeParse(
+      draft({
+        type: 'transfer',
+        accountId: 'account-1',
+        counterAccountId: 'account-1',
+      }),
+    );
+
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues[0]?.message).toBe('transferNeedsTwoAccounts');
+    }
+  });
+
+  it('rejects a timestamp that is not ISO', () => {
+    expect(
+      draftSchema.safeParse(draft({ occurredAt: '2026-08-03 09:12:44' }))
+        .success,
+    ).toBe(false);
+  });
+});
+
+describe('toTransactionValues', () => {
+  it('converts the amount to signed micro-units', () => {
+    expect(toTransactionValues(draft()).amount).toBe(toMicros(-25));
+  });
+
+  it('drops the category on a transfer, which has no category', () => {
+    const values = toTransactionValues(
+      draft({
+        type: 'transfer',
+        counterAccountId: 'account-2',
+        categoryId: 'category-1',
+      }),
+    );
+
+    expect(values.categoryId).toBeNull();
+    expect(values.counterAccountId).toBe('account-2');
+  });
+
+  it('drops the counter account on anything that is not a transfer', () => {
+    const values = toTransactionValues(
+      draft({ type: 'income', counterAccountId: 'account-2' }),
+    );
+
+    expect(values.counterAccountId).toBeNull();
+  });
+
+  it('trims a note and treats whitespace as empty', () => {
+    expect(toTransactionValues(draft({ note: '  lunch  ' })).note).toBe(
+      'lunch',
+    );
+    expect(toTransactionValues(draft({ note: '   ' })).note).toBeNull();
+  });
+});
+
+describe('field requirements', () => {
+  it('asks for a category only on expense and income', () => {
+    expect(requiresCategory('expense')).toBe(true);
+    expect(requiresCategory('income')).toBe(true);
+    expect(requiresCategory('transfer')).toBe(false);
+    expect(requiresCategory('opening')).toBe(false);
+  });
+
+  it('asks for a counter account only on a transfer', () => {
+    expect(requiresCounterAccount('transfer')).toBe(true);
+    expect(requiresCounterAccount('expense')).toBe(false);
+  });
+});

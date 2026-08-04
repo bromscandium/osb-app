@@ -1,0 +1,120 @@
+import { eq, sql } from 'drizzle-orm';
+
+import {
+  OTHER_CATEGORY_ICON,
+  OTHER_CATEGORY_IDS,
+} from '@/features/categories/system';
+import { newId } from '@/lib/id';
+import { db } from './client';
+import {
+  accounts,
+  accountTypes,
+  categories,
+  currencies,
+  transactions,
+} from './schema';
+import type { AccountGroup } from './schema/account-types';
+
+export const DEFAULT_CURRENCIES = [
+  { code: 'UAH', name: 'Ukrainian hryvnia' },
+  { code: 'EUR', name: 'Euro' },
+  { code: 'USD', name: 'US dollar' },
+  { code: 'GBP', name: 'Pound sterling' },
+  { code: 'PLN', name: 'Polish złoty' },
+  { code: 'CZK', name: 'Czech koruna' },
+];
+
+export const DEFAULT_ACCOUNT_TYPES: {
+  name: string;
+  group: AccountGroup;
+  icon: string;
+}[] = [
+  { name: 'Cash', group: 'asset', icon: 'Wallet' },
+  { name: 'Bank', group: 'asset', icon: 'Landmark' },
+  { name: 'Savings', group: 'asset', icon: 'Wallet' },
+  { name: 'Investments', group: 'asset', icon: 'Wallet' },
+  { name: 'Cryptocurrency', group: 'asset', icon: 'Wallet' },
+  { name: 'Credit card', group: 'liability', icon: 'Wallet' },
+  { name: 'Loan', group: 'liability', icon: 'Wallet' },
+  { name: 'Other', group: 'asset', icon: 'Shapes' },
+];
+
+export const ensureLookupData = async (): Promise<void> => {
+  const [currencyCount] = await db
+    .select({ total: sql<number>`count(*)` })
+    .from(currencies);
+
+  if ((currencyCount?.total ?? 0) === 0) {
+    await db.insert(currencies).values(DEFAULT_CURRENCIES);
+  }
+
+  const existingTypes = await db
+    .select({ name: accountTypes.name })
+    .from(accountTypes);
+
+  const known = new Set(existingTypes.map((type) => type.name));
+  const missing = DEFAULT_ACCOUNT_TYPES.filter((type) => !known.has(type.name));
+
+  if (missing.length > 0) {
+    await db.insert(accountTypes).values(
+      missing.map((type, index) => ({
+        id: newId(),
+        ...type,
+        sortOrder: existingTypes.length + index,
+      })),
+    );
+  }
+
+  await ensureOtherCategory();
+};
+
+const LEGACY_OTHER_ID = 'system-other';
+
+const ensureOtherCategory = async (): Promise<void> => {
+  const legacy = await db
+    .select({ id: categories.id })
+    .from(categories)
+    .where(eq(categories.id, LEGACY_OTHER_ID))
+    .limit(1);
+
+  if (legacy.length > 0) {
+    const used = await db
+      .select({ id: transactions.id })
+      .from(transactions)
+      .where(eq(transactions.categoryId, LEGACY_OTHER_ID))
+      .limit(1);
+
+    if (used.length === 0) {
+      await db.delete(categories).where(eq(categories.id, LEGACY_OTHER_ID));
+    } else {
+      await db
+        .update(categories)
+        .set({ kind: 'expense' })
+        .where(eq(categories.id, LEGACY_OTHER_ID));
+    }
+  }
+
+  for (const [kind, id] of Object.entries(OTHER_CATEGORY_IDS)) {
+    const existing = await db
+      .select({ id: categories.id })
+      .from(categories)
+      .where(eq(categories.id, id))
+      .limit(1);
+
+    if (existing.length > 0) continue;
+
+    await db.insert(categories).values({
+      id,
+      name: 'Other',
+      kind: kind as 'expense' | 'income',
+      icon: OTHER_CATEGORY_ICON,
+      sortOrder: 9999,
+    });
+  }
+};
+
+export const hasAnyAccount = async (): Promise<boolean> => {
+  const rows = await db.select({ total: sql<number>`count(*)` }).from(accounts);
+
+  return (rows[0]?.total ?? 0) > 0;
+};

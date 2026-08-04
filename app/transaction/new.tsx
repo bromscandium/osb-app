@@ -1,25 +1,51 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 
 import { Screen } from '@/components/layout/screen';
-import { Button } from '@/components/ui/button';
-import { Text } from '@/components/ui/text';
+import { TransactionForm } from '@/features/transactions/TransactionForm';
+import { partAmount } from '@/features/transactions/split';
+import {
+  createSplitTransaction,
+  createTransaction,
+  defaultOccurredAt,
+} from '@/features/transactions/queries';
 
 const NewTransactionScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
 
   return (
-    <Screen title={t('transactions.new')}>
-      <View className="flex-1 justify-end gap-3 px-4 pb-8">
-        <Text variant="caption">{t('transactions.emptyHint')}</Text>
-        <Button
-          variant="outline"
-          label={t('common.cancel')}
-          onPress={() => router.back()}
-        />
-      </View>
+    <Screen scroll back title={t('transactions.new')} className="px-4">
+      <TransactionForm
+        submitLabel={t('common.save')}
+        initial={{
+          type: 'expense',
+          amount: '',
+          currency: 'UAH',
+          occurredAt: defaultOccurredAt(),
+          accountId: null,
+          counterAccountId: null,
+          categoryId: null,
+          payeeName: '',
+          note: '',
+        }}
+        onSubmitSplit={async (values, payeeName, parts) => {
+          await createSplitTransaction(
+            values,
+            payeeName,
+            parts.map((part) => ({
+              categoryId: part.categoryId,
+              amount: partAmount(part),
+              note: part.note,
+            })),
+          );
+          router.back();
+        }}
+        onSubmit={async (values, payeeName) => {
+          await createTransaction(values, payeeName);
+          router.back();
+        }}
+      />
     </Screen>
   );
 };

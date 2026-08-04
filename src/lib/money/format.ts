@@ -1,5 +1,7 @@
 import { fromMicros, type Micros } from './micros';
 
+export const DEFAULT_BASE_CURRENCY = 'UAH';
+
 interface FormatOptions {
   locale?: string;
   signDisplay?: Intl.NumberFormatOptions['signDisplay'];
