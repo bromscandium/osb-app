@@ -25,7 +25,6 @@
         "monochromeImage": "./assets/android-icon-monochrome.png",
         "backgroundColor": "#0A0A0A"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "versionCode": 1,
       "permissions": [
@@ -67,23 +66,43 @@
       "expo-splash-screen",
       [
         "expo-alternate-app-icons",
-        {
-          "icon-inverted": {
-            "image": "./assets/icons/icon-inverted.png"
+        [
+          {
+            "name": "icon-inverted",
+            "ios": "./assets/icons/icon-inverted.png",
+            "android": {
+              "foregroundImage": "./assets/icons/icon-inverted.png"
+            }
           },
-          "icon-accent-on-dark": {
-            "image": "./assets/icons/icon-accent-on-dark.png"
+          {
+            "name": "icon-accent-on-dark",
+            "ios": "./assets/icons/icon-accent-on-dark.png",
+            "android": {
+              "foregroundImage": "./assets/icons/icon-accent-on-dark.png"
+            }
           },
-          "icon-accent-on-light": {
-            "image": "./assets/icons/icon-accent-on-light.png"
+          {
+            "name": "icon-accent-on-light",
+            "ios": "./assets/icons/icon-accent-on-light.png",
+            "android": {
+              "foregroundImage": "./assets/icons/icon-accent-on-light.png"
+            }
           },
-          "icon-accent-fill-dark": {
-            "image": "./assets/icons/icon-accent-fill-dark.png"
+          {
+            "name": "icon-accent-fill-dark",
+            "ios": "./assets/icons/icon-accent-fill-dark.png",
+            "android": {
+              "foregroundImage": "./assets/icons/icon-accent-fill-dark.png"
+            }
           },
-          "icon-accent-fill-light": {
-            "image": "./assets/icons/icon-accent-fill-light.png"
+          {
+            "name": "icon-accent-fill-light",
+            "ios": "./assets/icons/icon-accent-fill-light.png",
+            "android": {
+              "foregroundImage": "./assets/icons/icon-accent-fill-light.png"
+            }
           }
-        }
+        ]
       ],
       [
         "react-native-android-widget",
