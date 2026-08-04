@@ -200,6 +200,7 @@ export const TransactionForm = ({
           <CustomPickerField
             label={t('transactions.currency')}
             placeholder={t('transactions.currency')}
+            searchPlaceholder={t('common.search')}
             options={currencyOptions}
             value={form.currency}
             onChange={(value) => {

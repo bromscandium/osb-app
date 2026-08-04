@@ -30,17 +30,26 @@ export const CustomOverlay = ({
   className,
 }: Props) => {
   const [progress] = useState(() => new Animated.Value(0));
+  const [mounted, setMounted] = useState(visible);
+
+  if (visible && !mounted) setMounted(true);
 
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
 
   useEffect(() => {
-    Animated.timing(progress, {
+    const animation = Animated.timing(progress, {
       toValue: visible ? 1 : 0,
       duration: visible ? FADE_IN : FADE_OUT,
       easing: visible ? Easing.out(Easing.cubic) : Easing.in(Easing.cubic),
       useNativeDriver: true,
-    }).start();
+    });
+
+    animation.start(({ finished }) => {
+      if (finished && !visible) setMounted(false);
+    });
+
+    return () => animation.stop();
   }, [visible, progress]);
 
   const contentStyle = {
@@ -57,7 +66,7 @@ export const CustomOverlay = ({
 
   return (
     <Modal
-      visible={visible}
+      visible={mounted}
       animationType="none"
       transparent
       statusBarTranslucent

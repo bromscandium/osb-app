@@ -5,6 +5,8 @@ import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 
 import { currencyListQuery } from '@/features/data/queries';
+import { useToast } from '@/components/customs/CustomToast';
+import { rateModes, useRatesStore } from '@/store/rates';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
 import { CustomSection } from '@/components/customs/CustomSection';
@@ -31,7 +33,16 @@ import {
 import { themeModes, usePreferencesStore } from '@/store/preferences';
 
 const AppearanceScreen = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const toast = useToast();
+
+  const {
+    mode: rateMode,
+    table,
+    refreshing,
+    setMode: setRateMode,
+    refresh,
+  } = useRatesStore();
   const theme = useTheme();
   const scheme = useResolvedScheme();
   const {
@@ -207,6 +218,39 @@ const AppearanceScreen = () => {
               <Plus color={theme.foreground} size={18} />
             </Button>
           </View>
+        </CustomSection>
+
+        <CustomSection title={t('rates.title')} hint={t('rates.hint')}>
+          <CustomOptionList
+            selected={rateMode}
+            onSelect={(value) => void setRateMode(value)}
+            options={rateModes.map((mode) => ({
+              value: mode,
+              label: t(`rates.modes.${mode}`),
+            }))}
+          />
+
+          <Button
+            variant="outline"
+            disabled={refreshing}
+            label={t('rates.refresh')}
+            onPress={() => {
+              void refresh(baseCurrency)
+                .then(() => toast(t('rates.updated')))
+                .catch(() => toast(t('rates.unavailable'), 'destructive'));
+            }}
+          />
+
+          <Text variant="caption">
+            {table
+              ? t('rates.lastUpdated', {
+                  when: new Intl.DateTimeFormat(i18n.language, {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                  }).format(new Date(table.fetchedAt)),
+                })
+              : t('rates.never')}
+          </Text>
         </CustomSection>
 
         <CustomSection

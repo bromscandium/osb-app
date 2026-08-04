@@ -3,6 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons/icon';
 import type { IconName } from '@/components/icons/names';
+import { useBottomChrome } from '@/components/navigation/bottom-chrome';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -22,6 +23,7 @@ export const CustomFab = ({
 }: Props) => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const chrome = useBottomChrome();
 
   return (
     <Pressable
@@ -31,7 +33,7 @@ export const CustomFab = ({
       android_ripple={{ color: '#00000022' }}
       className="absolute right-4 items-center justify-center rounded-xl active:opacity-90"
       style={{
-        bottom: insets.bottom + 12 + bottomOffset,
+        bottom: insets.bottom + chrome + 12 + bottomOffset,
         width: SIZE,
         height: SIZE,
         backgroundColor: theme.primary,

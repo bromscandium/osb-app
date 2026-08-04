@@ -18,6 +18,7 @@ import { db, ensureLookupData } from '@/lib/db';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { buildNavigationTheme } from '@/lib/theme/navigation';
 import { paletteToVars } from '@/lib/theme/vars';
+import { ToastProvider } from '@/components/customs/CustomToast';
 import { usePreferencesStore } from '@/store/preferences';
 import migrations from '../drizzle/migrations';
 
@@ -66,38 +67,40 @@ const RootLayout = () => {
         <SafeAreaProvider>
           <ThemeProvider value={navigationTheme}>
             <QueryClientProvider client={queryClient}>
-              <StatusBar style={isDark ? 'light' : 'dark'} />
-              {error ? (
-                <View className="flex-1 items-center justify-center bg-background px-8">
-                  <Text variant="heading" tone="destructive">
-                    Database migration failed
-                  </Text>
-                  <Text variant="caption" className="mt-2 w-full text-center">
-                    {error.message}
-                  </Text>
-                </View>
-              ) : !success ? (
-                <View className="flex-1 items-center justify-center bg-background">
-                  <ActivityIndicator color={palette.primary} />
-                </View>
-              ) : (
-                <Stack
-                  screenOptions={{
-                    headerShown: false,
-                    contentStyle: { backgroundColor: palette.background },
-                  }}
-                >
-                  <Stack.Screen name="(drawer)" />
-                  <Stack.Screen
-                    name="transaction/new"
-                    options={{ presentation: 'modal' }}
-                  />
-                  <Stack.Screen
-                    name="pin"
-                    options={{ presentation: 'modal' }}
-                  />
-                </Stack>
-              )}
+              <ToastProvider>
+                <StatusBar style={isDark ? 'light' : 'dark'} />
+                {error ? (
+                  <View className="flex-1 items-center justify-center bg-background px-8">
+                    <Text variant="heading" tone="destructive">
+                      Database migration failed
+                    </Text>
+                    <Text variant="caption" className="mt-2 w-full text-center">
+                      {error.message}
+                    </Text>
+                  </View>
+                ) : !success ? (
+                  <View className="flex-1 items-center justify-center bg-background">
+                    <ActivityIndicator color={palette.primary} />
+                  </View>
+                ) : (
+                  <Stack
+                    screenOptions={{
+                      headerShown: false,
+                      contentStyle: { backgroundColor: palette.background },
+                    }}
+                  >
+                    <Stack.Screen name="(drawer)" />
+                    <Stack.Screen
+                      name="transaction/new"
+                      options={{ presentation: 'modal' }}
+                    />
+                    <Stack.Screen
+                      name="pin"
+                      options={{ presentation: 'modal' }}
+                    />
+                  </Stack>
+                )}
+              </ToastProvider>
             </QueryClientProvider>
           </ThemeProvider>
         </SafeAreaProvider>

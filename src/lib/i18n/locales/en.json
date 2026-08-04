@@ -337,5 +337,19 @@
     "empty": "Nothing on this day",
     "emptyHint": "Pick another day, or add a transaction.",
     "monthTotal": "Month total"
+  },
+  "rates": {
+    "title": "Exchange rates",
+    "hint": "Amounts in other currencies are converted with these.",
+    "mode": "Updates",
+    "modes": {
+      "manual": "Only when I ask",
+      "daily": "Once a day"
+    },
+    "refresh": "Update now",
+    "updated": "Exchange rates updated",
+    "unavailable": "Could not update exchange rates",
+    "never": "Never updated",
+    "lastUpdated": "Updated {{when}}"
   }
 }

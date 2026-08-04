@@ -1,0 +1,93 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
+import { Animated, Easing, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Text } from '@/components/ui/text';
+import { LAYOUT } from '@/lib/spacing';
+import { cn } from '@/lib/utils';
+
+export type ToastTone = 'default' | 'destructive';
+
+interface Toast {
+  message: string;
+  tone: ToastTone;
+}
+
+type Show = (message: string, tone?: ToastTone) => void;
+
+const ToastContext = createContext<Show>(() => undefined);
+
+const VISIBLE_FOR = 2600;
+
+export const useToast = (): Show => useContext(ToastContext);
+
+export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
+  const insets = useSafeAreaInsets();
+  const [toast, setToast] = useState<Toast | null>(null);
+  const [progress] = useState(() => new Animated.Value(0));
+
+  const show = useCallback<Show>((message, tone = 'default') => {
+    setToast({ message, tone });
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+
+    const timer = setTimeout(() => setToast(null), VISIBLE_FOR);
+
+    Animated.timing(progress, {
+      toValue: 1,
+      duration: 180,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    }).start();
+
+    return () => {
+      clearTimeout(timer);
+      progress.setValue(0);
+    };
+  }, [toast, progress]);
+
+  return (
+    <ToastContext.Provider value={show}>
+      {children}
+
+      {toast ? (
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            bottom: insets.bottom + 24,
+            opacity: progress,
+            transform: [
+              {
+                translateY: progress.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [12, 0],
+                }),
+              },
+            ],
+          }}
+          className={cn('items-center', LAYOUT.screenX)}
+        >
+          <View className="rounded-full border border-border bg-card px-4 py-2">
+            <Text
+              variant="caption"
+              tone={toast.tone === 'destructive' ? 'destructive' : 'default'}
+            >
+              {toast.message}
+            </Text>
+          </View>
+        </Animated.View>
+      ) : null}
+    </ToastContext.Provider>
+  );
+};

@@ -1,5 +1,5 @@
 import { ChevronDown, Plus } from 'lucide-react-native';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import {
@@ -7,6 +7,7 @@ import {
   type Option,
 } from '@/components/customs/CustomOptionList';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
+import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { useTheme } from '@/lib/theme';
 
@@ -17,6 +18,7 @@ interface Props<T extends string> {
   value: T | null;
   onChange: (value: T) => void;
   error?: string;
+  searchPlaceholder?: string;
   createLabel?: string;
   onCreate?: () => void;
 }
@@ -28,11 +30,22 @@ export const CustomPickerField = <T extends string>({
   value,
   onChange,
   error,
+  searchPlaceholder,
   createLabel,
   onCreate,
 }: Props<T>) => {
   const theme = useTheme();
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+
+  const matching = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return options;
+
+    return options.filter((option) =>
+      `${option.label} ${option.hint ?? ''}`.toLowerCase().includes(needle),
+    );
+  }, [options, query]);
   const selected = options.find((option) => option.value === value);
 
   return (
@@ -42,7 +55,10 @@ export const CustomPickerField = <T extends string>({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
-        onPress={() => setOpen(true)}
+        onPress={() => {
+          setQuery('');
+          setOpen(true);
+        }}
         className="h-11 flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <Text className="flex-1" tone={selected ? 'default' : 'muted'}>
@@ -75,9 +91,20 @@ export const CustomPickerField = <T extends string>({
           </Pressable>
         ) : null}
 
+        {searchPlaceholder ? (
+          <View className="pb-2">
+            <Input
+              value={query}
+              onChangeText={setQuery}
+              placeholder={searchPlaceholder}
+              autoCorrect={false}
+            />
+          </View>
+        ) : null}
+
         <ScrollView>
           <CustomOptionList
-            options={options}
+            options={matching}
             selected={value ?? ('' as T)}
             onSelect={(next) => {
               onChange(next);

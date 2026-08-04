@@ -1,6 +1,7 @@
 import Drawer from 'expo-router/drawer';
 import { useTranslation } from 'react-i18next';
 
+import { useDailyRates } from '@/features/rates/useDailyRates';
 import { DrawerContent } from '@/components/navigation/DrawerContent';
 import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
 import { useTheme } from '@/lib/theme';
@@ -8,6 +9,8 @@ import { useTheme } from '@/lib/theme';
 const DrawerLayout = () => {
   const { t } = useTranslation();
   const theme = useTheme();
+
+  useDailyRates(true);
 
   return (
     <Drawer
