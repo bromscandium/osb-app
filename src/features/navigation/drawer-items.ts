@@ -32,6 +32,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
       { name: 'categories', labelKey: 'settings.categories', icon: 'Shapes' },
       { name: 'tags', labelKey: 'settings.tags', icon: 'Tags' },
       { name: 'payees', labelKey: 'settings.payees', icon: 'Users' },
+      {
+        name: 'recurring',
+        labelKey: 'settings.recurring',
+        icon: 'Repeat',
+      },
     ],
   },
   {

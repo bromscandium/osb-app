@@ -101,6 +101,7 @@ const ImportExportScreen = () => {
         <CustomSection
           title={t('data.exportTitle')}
           hint={t('data.exportHint')}
+          footer={t('data.exportWarning')}
         >
           <View className="gap-5">
             {(

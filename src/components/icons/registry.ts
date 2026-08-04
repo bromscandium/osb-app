@@ -13,6 +13,7 @@ import {
   Coins,
   Archive,
   Users,
+  Repeat,
   LayoutDashboard,
   CreditCard,
   Cross,
@@ -119,4 +120,5 @@ export const ICONS = {
   BookOpen,
   Archive,
   Users,
+  Repeat,
 } satisfies Record<IconName, LucideIcon>;

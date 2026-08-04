@@ -24,6 +24,7 @@ export const ICON_NAMES = [
   'BookOpen',
   'Archive',
   'Users',
+  'Repeat',
   'CreditCard',
   'HandCoins',
   'PiggyBank',
