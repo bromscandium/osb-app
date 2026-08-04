@@ -10,8 +10,10 @@ import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
+import { categoryLabel } from '@/features/categories/system';
+import { parentChoices } from '@/features/categories/tree';
+import { categoryKinds, transactionTypes } from '@/lib/db';
 import { categoryListQuery } from '@/features/categories/queries';
-import { transactionTypes } from '@/lib/db';
 import {
   activeFilterCount,
   emptyFilter,
@@ -50,10 +52,13 @@ export const TransactionFilterSheet = ({
 
   const categories = useMemo(
     () =>
-      (categoryRows ?? [])
-        .filter((category) => !category.archived && category.parentId !== null)
-        .map((category) => ({ value: category.id, label: category.name })),
-    [categoryRows],
+      categoryKinds
+        .flatMap((kind) => parentChoices(categoryRows ?? [], kind))
+        .map((choice) => ({
+          value: choice.id,
+          label: categoryLabel(choice.id, choice.name, t),
+        })),
+    [categoryRows, t],
   );
 
   const count = activeFilterCount(filter);

@@ -10,7 +10,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { vars } from 'nativewind';
 import { useEffect, useMemo } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -19,6 +19,7 @@ import { db, ensureLookupData } from '@/lib/db';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { buildNavigationTheme } from '@/lib/theme/navigation';
 import { paletteToVars } from '@/lib/theme/vars';
+import { CustomLoader } from '@/components/customs/CustomLoader';
 import { ToastProvider } from '@/components/customs/CustomToast';
 import { usePreferencesStore } from '@/store/preferences';
 import migrations from '../drizzle/migrations';
@@ -82,7 +83,7 @@ const RootLayout = () => {
                   </View>
                 ) : !success ? (
                   <View className="flex-1 items-center justify-center bg-background">
-                    <ActivityIndicator color={palette.primary} />
+                    <CustomLoader size={56} />
                   </View>
                 ) : (
                   <Stack
