@@ -1,20 +1,15 @@
-import { Directory, File, Paths } from 'expo-file-system';
+import { File } from 'expo-file-system';
+import type { Directory } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 import { DevSettings } from 'react-native';
 
 import { DATABASE_NAME, sqlite } from '@/lib/db/client';
+import { sqliteDirectory, stageFile } from './staging';
 
 const STAGED = `restore-${DATABASE_NAME}`;
 const PREVIOUS = `previous-${DATABASE_NAME}`;
 
 const REQUIRED_TABLES = ['accounts', 'transactions', 'categories'];
-
-const sqliteDirectory = (): Directory => {
-  const directory = new Directory(Paths.join(Paths.document, 'SQLite'));
-  if (!directory.exists) directory.create({ intermediates: true });
-
-  return directory;
-};
 
 const databaseFiles = (directory: Directory, name: string): File[] =>
   ['', '-wal', '-shm'].map((suffix) => new File(directory, `${name}${suffix}`));
@@ -56,7 +51,7 @@ export const restoreBackup = async (uri: string): Promise<void> => {
     }
   });
 
-  await step('copy', () => new File(uri).copy(new File(directory, STAGED)));
+  await step('copy', () => stageFile(uri, STAGED));
   await step('verify', assertLooksLikeOsb);
   await step('close', () => sqlite.closeSync());
 

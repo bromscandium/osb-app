@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import * as DocumentPicker from 'expo-document-picker';
-import { Directory, File, Paths } from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 
 import {
@@ -14,6 +14,7 @@ import {
   transactions,
 } from '@/lib/db';
 import { normaliseToIso } from '@/lib/time';
+import { stageFile } from './staging';
 import {
   emptySummary,
   isActive,
@@ -51,14 +52,9 @@ interface Row {
   [column: string]: string | number | null;
 }
 
-const stageDatabase = (uri: string) => {
-  const directory = new Directory(Paths.join(Paths.document, 'SQLite'));
-  if (!directory.exists) directory.create({ intermediates: true });
+const stageDatabase = async (uri: string) => {
+  await stageFile(uri, IMPORT_FILE);
 
-  const target = new File(directory, IMPORT_FILE);
-  if (target.exists) target.delete();
-
-  void new File(uri).copy(target);
   return openDatabaseSync(IMPORT_FILE);
 };
 
@@ -78,7 +74,7 @@ export const pickDatabase = async (): Promise<string | null> => {
 };
 
 export const importBluecoins = async (uri: string): Promise<ImportSummary> => {
-  const source = stageDatabase(uri);
+  const source = await stageDatabase(uri);
   const summary = emptySummary();
 
   try {
