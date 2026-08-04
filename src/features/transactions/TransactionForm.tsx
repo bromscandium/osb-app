@@ -7,11 +7,14 @@ import { View } from 'react-native';
 import { CustomAmountField } from '@/components/customs/CustomAmountField';
 import { CustomCalendarField } from '@/components/customs/CustomCalendarField';
 import { CustomField } from '@/components/customs/CustomField';
+import { CustomTimeField } from '@/components/customs/CustomTimeField';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
 import { SplitEditor } from './SplitEditor';
 import { emptyPart, isBalanced, usableParts, type SplitPart } from './split';
 import { newId } from '@/lib/id';
+import { cn } from '@/lib/utils';
+import { LAYOUT } from '@/lib/spacing';
 import { toMicros, parseAmountInput } from '@/lib/money';
 import { categoryLabel } from '@/features/categories/system';
 import { parentChoices } from '@/features/categories/tree';
@@ -211,14 +214,29 @@ export const TransactionForm = ({
             onChange={(value) => update('amount', value)}
           />
 
-          <CustomCalendarField
-            label={t('transactions.date')}
-            value={form.occurredAt}
-            locale={i18n.language}
-            todayLabel={t('common.today')}
-            closeLabel={t('common.close')}
-            onChange={(value) => update('occurredAt', value)}
-          />
+          <View className={cn('flex-row', LAYOUT.inlineGap)}>
+            <View className="flex-1">
+              <CustomCalendarField
+                label={t('transactions.date')}
+                value={form.occurredAt}
+                locale={i18n.language}
+                todayLabel={t('common.today')}
+                closeLabel={t('common.close')}
+                onChange={(value) => update('occurredAt', value)}
+              />
+            </View>
+
+            <View className="flex-1">
+              <CustomTimeField
+                label={t('transactions.time')}
+                value={form.occurredAt}
+                locale={i18n.language}
+                nowLabel={t('common.now')}
+                closeLabel={t('common.close')}
+                onChange={(value) => update('occurredAt', value)}
+              />
+            </View>
+          </View>
 
           <CustomPickerField
             label={t('transactions.account')}

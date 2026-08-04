@@ -1,7 +1,8 @@
-import { Pressable, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Animated, Easing, Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
-import { cn } from '@/lib/utils';
+import { useTheme } from '@/lib/theme';
 
 interface Option<T extends string> {
   value: T;
@@ -14,31 +15,84 @@ interface Props<T extends string> {
   onChange: (value: T) => void;
 }
 
+const PADDING = 4;
+
 export const CustomSegmented = <T extends string>({
   options,
   value,
   onChange,
-}: Props<T>) => (
-  <View className="flex-row rounded-lg border border-border p-1">
-    {options.map((option) => {
-      const active = option.value === value;
+}: Props<T>) => {
+  const theme = useTheme();
 
-      return (
-        <Pressable
-          key={option.value}
-          accessibilityRole="button"
-          accessibilityState={{ selected: active }}
-          onPress={() => onChange(option.value)}
-          className={cn(
-            'flex-1 items-center rounded-md py-2 active:opacity-70',
-            active && 'bg-secondary',
-          )}
-        >
-          <Text variant="label" tone={active ? 'primary' : 'muted'}>
-            {option.label}
-          </Text>
-        </Pressable>
-      );
-    })}
-  </View>
-);
+  const [width, setWidth] = useState(0);
+  const [position] = useState(() => new Animated.Value(0));
+
+  const index = Math.max(
+    0,
+    options.findIndex((option) => option.value === value),
+  );
+
+  useEffect(() => {
+    const animation = Animated.timing(position, {
+      toValue: index,
+      duration: 220,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    });
+
+    animation.start();
+
+    return () => animation.stop();
+  }, [index, position]);
+
+  const step = options.length > 0 ? (width - PADDING * 2) / options.length : 0;
+
+  return (
+    <View
+      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+      style={{ padding: PADDING }}
+      className="flex-row rounded-lg border border-border"
+    >
+      {step > 0 ? (
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            left: PADDING,
+            top: PADDING,
+            bottom: PADDING,
+            width: step,
+            borderRadius: 6,
+            backgroundColor: theme.cardElevated,
+            transform: [
+              {
+                translateX: position.interpolate({
+                  inputRange: options.map((_, at) => at),
+                  outputRange: options.map((_, at) => at * step),
+                }),
+              },
+            ],
+          }}
+        />
+      ) : null}
+
+      {options.map((option) => {
+        const active = option.value === value;
+
+        return (
+          <Pressable
+            key={option.value}
+            accessibilityRole="button"
+            accessibilityState={{ selected: active }}
+            onPress={() => onChange(option.value)}
+            className="flex-1 items-center rounded-md py-2 active:opacity-70"
+          >
+            <Text variant="label" tone={active ? 'primary' : 'muted'}>
+              {option.label}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+};

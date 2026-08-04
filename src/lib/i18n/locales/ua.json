@@ -23,7 +23,8 @@
     "back": "Назад",
     "noResults": "Нічого не знайдено",
     "archived": "Архівовані",
-    "restore": "Відновити"
+    "restore": "Відновити",
+    "now": "Зараз"
   },
   "tabs": {
     "transactions": "Транзакції",
@@ -107,7 +108,8 @@
     "splitPart": "Частина {{index}}",
     "splitBalanced": "Частини сходяться.",
     "splitRemaining": "Залишилося розподілити {{amount}}",
-    "filterTransfers": "Переказ на"
+    "filterTransfers": "Переказ на",
+    "time": "Час"
   },
   "accounts": {
     "title": "Рахунки",

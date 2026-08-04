@@ -1,6 +1,12 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react-native';
-import { useEffect, useMemo, useState } from 'react';
-import { Animated, Easing, Pressable, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Animated,
+  Easing,
+  Pressable,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 
 import { Text } from '@/components/ui/text';
 import {
@@ -36,16 +42,21 @@ export const CustomMonthGrid = ({
   markFor,
 }: Props) => {
   const theme = useTheme();
-  const [fade] = useState(() => new Animated.Value(1));
+  const { width } = useWindowDimensions();
 
-  const monthKey = `${month.getFullYear()}-${month.getMonth()}`;
+  const [slide] = useState(() => new Animated.Value(0));
+  const ordinal = month.getFullYear() * 12 + month.getMonth();
+  const previous = useRef(ordinal);
 
   useEffect(() => {
-    fade.setValue(0);
+    const direction = ordinal >= previous.current ? 1 : -1;
+    previous.current = ordinal;
 
-    const animation = Animated.timing(fade, {
-      toValue: 1,
-      duration: 180,
+    slide.setValue(direction * width * 0.25);
+
+    const animation = Animated.timing(slide, {
+      toValue: 0,
+      duration: 220,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: true,
     });
@@ -53,7 +64,7 @@ export const CustomMonthGrid = ({
     animation.start();
 
     return () => animation.stop();
-  }, [monthKey, fade]);
+  }, [ordinal, slide, width]);
 
   const weeks = useMemo(() => buildMonth(month), [month]);
   const labels = useMemo(() => weekdayLabels(locale), [locale]);
@@ -98,7 +109,15 @@ export const CustomMonthGrid = ({
         ))}
       </View>
 
-      <Animated.View style={{ opacity: fade }}>
+      <Animated.View
+        style={{
+          transform: [{ translateX: slide }],
+          opacity: slide.interpolate({
+            inputRange: [-width * 0.25, 0, width * 0.25],
+            outputRange: [0, 1, 0],
+          }),
+        }}
+      >
         {weeks.map((week) => (
           <View key={week[0]?.key} className="flex-row">
             {week.map((day) => {

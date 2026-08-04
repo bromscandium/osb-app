@@ -23,7 +23,8 @@
     "back": "Back",
     "noResults": "Nothing found",
     "archived": "Archived",
-    "restore": "Restore"
+    "restore": "Restore",
+    "now": "Now"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -107,7 +108,8 @@
     "splitPart": "Part {{index}}",
     "splitBalanced": "The parts add up.",
     "splitRemaining": "{{amount}} left to assign",
-    "filterTransfers": "Transferred to"
+    "filterTransfers": "Transferred to",
+    "time": "Time"
   },
   "accounts": {
     "title": "Accounts",
