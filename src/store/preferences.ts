@@ -6,6 +6,11 @@ import {
 } from '@/features/appearance/app-icons';
 import { applyAppIcon } from '@/features/appearance/apply-app-icon';
 import { readSetting, writeSetting } from '@/lib/db/settings-repo';
+import {
+  clockFormats,
+  SYSTEM_TIME_ZONE,
+  type ClockFormat,
+} from '@/lib/time/display';
 import { DEFAULT_BASE_CURRENCY } from '@/lib/money';
 import {
   accentNames,
@@ -41,6 +46,8 @@ const KEYS = {
   customSaturation: 'preferences.customSaturation',
   customLightness: 'preferences.customLightness',
   appIcon: 'preferences.appIcon',
+  clock: 'preferences.clock',
+  timeZone: 'preferences.timeZone',
   customHue: 'preferences.customHue',
   visibleTabs: 'preferences.visibleTabs',
 } as const;
@@ -60,6 +67,8 @@ interface PreferencesState {
   customSaturation: number;
   customLightness: number;
   appIcon: AppIconName;
+  clock: ClockFormat;
+  timeZone: string;
   visibleTabs: string[];
   hydrate: () => Promise<void>;
   setThemeMode: (mode: ThemeMode) => Promise<void>;
@@ -74,6 +83,8 @@ interface PreferencesState {
   setCustomHue: (hue: number) => Promise<void>;
   setCustomShade: (saturation: number, lightness: number) => Promise<void>;
   setAppIcon: (name: AppIconName) => Promise<void>;
+  setClock: (format: ClockFormat) => Promise<void>;
+  setTimeZone: (zone: string) => Promise<void>;
   setVisibleTabs: (tabs: readonly string[]) => Promise<void>;
 }
 
@@ -101,6 +112,8 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   customSaturation: 70,
   customLightness: 40,
   appIcon: 'default',
+  clock: 'system',
+  timeZone: SYSTEM_TIME_ZONE,
   visibleTabs: DEFAULT_VISIBLE_TABS,
 
   hydrate: async () => {
@@ -117,6 +130,8 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       customSaturation,
       customLightness,
       appIcon,
+      clock,
+      timeZone,
       customHue,
       visibleTabs,
     ] = await Promise.all([
@@ -132,6 +147,8 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       readSetting(KEYS.customSaturation),
       readSetting(KEYS.customLightness),
       readSetting(KEYS.appIcon),
+      readSetting(KEYS.clock),
+      readSetting(KEYS.timeZone),
       readSetting(KEYS.customHue),
       readSetting(KEYS.visibleTabs),
     ]);
@@ -150,6 +167,8 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       customSaturation: Number(customSaturation ?? 70),
       customLightness: Number(customLightness ?? 40),
       appIcon: oneOf(appIconNames, appIcon, 'default'),
+      clock: oneOf(clockFormats, clock, 'system'),
+      timeZone: timeZone ?? SYSTEM_TIME_ZONE,
       customHue: customHue
         ? normaliseHue(Number(customHue))
         : DEFAULT_CUSTOM_HUE,
@@ -203,6 +222,16 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   setBaseCurrency: async (baseCurrency) => {
     set({ baseCurrency });
     await writeSetting(KEYS.baseCurrency, baseCurrency);
+  },
+
+  setClock: async (clock) => {
+    set({ clock });
+    await writeSetting(KEYS.clock, clock);
+  },
+
+  setTimeZone: async (timeZone) => {
+    set({ timeZone });
+    await writeSetting(KEYS.timeZone, timeZone);
   },
 
   setAppIcon: async (appIcon) => {

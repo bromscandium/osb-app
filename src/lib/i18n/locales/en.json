@@ -278,7 +278,16 @@
       "accentOnLight": "Accent on light",
       "accentFillDark": "Filled, dark chart",
       "accentFillLight": "Filled, light chart"
-    }
+    },
+    "clock": "Time",
+    "clockHint": "How times are shown, and which zone they are shown in.",
+    "clocks": {
+      "system": "System",
+      "h12": "12-hour",
+      "h24": "24-hour"
+    },
+    "timeZone": "Time zone",
+    "systemTimeZone": "From the device"
   },
   "ai": {
     "empty": "AI features are off",

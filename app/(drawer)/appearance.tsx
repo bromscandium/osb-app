@@ -4,12 +4,20 @@ import { ScrollView, useWindowDimensions, View } from 'react-native';
 
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { CustomOptionList } from '@/components/customs/CustomOptionList';
+import { CustomPickerField } from '@/components/customs/CustomPickerField';
+import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { LAYOUT } from '@/lib/spacing';
+import {
+  availableTimeZones,
+  clockFormats,
+  deviceTimeZone,
+  SYSTEM_TIME_ZONE,
+} from '@/lib/time/display';
 import { Button } from '@/components/ui/button';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Text } from '@/components/ui/text';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import {
@@ -58,9 +66,25 @@ const AppearanceScreen = () => {
     setKeepDrawerOpen,
     appIcon,
     setAppIcon,
+    clock,
+    setClock,
+    timeZone,
+    setTimeZone,
   } = usePreferencesStore();
 
   const [previewOpen, setPreviewOpen] = useState(false);
+
+  const timeZoneOptions = useMemo(
+    () => [
+      {
+        value: SYSTEM_TIME_ZONE,
+        label: t('appearance.systemTimeZone'),
+        hint: deviceTimeZone(),
+      },
+      ...availableTimeZones().map((zone) => ({ value: zone, label: zone })),
+    ],
+    [t],
+  );
   const previewHeight = useWindowDimensions().height * 0.62;
 
   return (
@@ -145,6 +169,31 @@ const AppearanceScreen = () => {
               label: t(`appearance.colorVisions.${mode}`),
             }))}
           />
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.clock')}
+          hint={t('appearance.clockHint')}
+        >
+          <CustomSegmented
+            value={clock}
+            onChange={(value) => void setClock(value)}
+            options={clockFormats.map((value) => ({
+              value,
+              label: t(`appearance.clocks.${value}`),
+            }))}
+          />
+
+          <View className="pt-3">
+            <CustomPickerField
+              label={t('appearance.timeZone')}
+              placeholder={t('appearance.timeZone')}
+              searchPlaceholder={t('common.search')}
+              options={timeZoneOptions}
+              value={timeZone}
+              onChange={(value) => void setTimeZone(value)}
+            />
+          </View>
         </CustomSection>
 
         <CustomSection

@@ -5,6 +5,8 @@ import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { LAYOUT } from '@/lib/spacing';
+import { formatTime } from '@/lib/time/display';
+import { usePreferencesStore } from '@/store/preferences';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -30,6 +32,8 @@ export const CustomTimeField = ({
   onChange,
 }: Props) => {
   const selected = useMemo(() => new Date(value), [value]);
+  const clock = usePreferencesStore((state) => state.clock);
+  const timeZone = usePreferencesStore((state) => state.timeZone);
   const [open, setOpen] = useState(false);
 
   const apply = (hours: number, minutes: number) => {
@@ -79,10 +83,7 @@ export const CustomTimeField = ({
         className="h-11 flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <Text className="flex-1">
-          {new Intl.DateTimeFormat(locale, {
-            hour: '2-digit',
-            minute: '2-digit',
-          }).format(selected)}
+          {formatTime(selected, locale, { clock, timeZone })}
         </Text>
       </Pressable>
 
