@@ -229,7 +229,8 @@
       "default": "Default",
       "deuteranopia": "Deuteranopia (green-weak)",
       "protanopia": "Protanopia (red-weak)",
-      "tritanopia": "Tritanopia (blue-weak)"
+      "tritanopia": "Tritanopia (blue-weak)",
+      "achromatopsia": "Black and white"
     },
     "surface": "Surface",
     "surfaceHint": "Tinted follows the accent hue. Monochrome uses black and grey, with colour kept only for amounts and controls.",
@@ -395,7 +396,8 @@
     },
     "noMetals": "Add a key to see metal prices.",
     "metalsKey": "metals-api.com key",
-    "metalsKeyHint": "Gold and silver need a paid source. The key stays on this device and is never sent anywhere else."
+    "metalsKeyHint": "Gold and silver need a paid source. The key stays on this device and is never sent anywhere else.",
+    "currentHint": "Everything is totalled in this currency."
   },
   "errors": {
     "migrationFailed": "Database migration failed"

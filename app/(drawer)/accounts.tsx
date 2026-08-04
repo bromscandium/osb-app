@@ -7,7 +7,6 @@ import { Pressable, SectionList, View } from 'react-native';
 import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
 import { CustomFab } from '@/components/customs/CustomFab';
 import { Screen } from '@/components/layout/screen';
-import { tabTitleKey } from '@/features/navigation/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/empty-state';
 import { Card } from '@/components/ui/card';
@@ -71,9 +70,8 @@ const AccountsScreen = () => {
 
   return (
     <Screen
-      edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
-      title={t(tabTitleKey('accounts'))}
+      title={t('tabs.accounts')}
     >
       {rows.length === 0 ? (
         <EmptyState

@@ -16,23 +16,16 @@ export const TAB_DEFINITIONS: TabDefinition[] = [
     icon: 'Receipt',
     required: true,
   },
-  { name: 'accounts', labelKey: 'tabs.accounts', icon: 'Wallet' },
   { name: 'calendar', labelKey: 'tabs.calendar', icon: 'CalendarDays' },
   { name: 'budgets', labelKey: 'tabs.budgets', icon: 'Target' },
   { name: 'reports', labelKey: 'tabs.reports', icon: 'ChartPie' },
-  { name: 'connections', labelKey: 'tabs.banks', icon: 'Landmark' },
 ];
 
 export const DASHBOARD_TITLE_KEY: TranslationKey = 'tabs.dashboard';
 
 export const ALL_TAB_NAMES = TAB_DEFINITIONS.map((tab) => tab.name);
 
-export const DEFAULT_VISIBLE_TABS = [
-  'index',
-  'accounts',
-  'calendar',
-  'budgets',
-];
+export const DEFAULT_VISIBLE_TABS = ['index', 'calendar', 'budgets', 'reports'];
 
 export const MAX_VISIBLE_TABS = 5;
 export const MIN_VISIBLE_TABS = 2;

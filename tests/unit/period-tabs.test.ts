@@ -101,20 +101,20 @@ describe('tab configuration', () => {
   });
 
   it('repairs a stored list rather than trusting it', () => {
-    expect(normaliseTabConfig(['nonsense', 'accounts'])).toEqual([
+    expect(normaliseTabConfig(['nonsense', 'calendar'])).toEqual([
       'index',
-      'accounts',
+      'calendar',
     ]);
   });
 
   it('reinstates the required tab even if it was removed', () => {
-    expect(normaliseTabConfig(['accounts'])).toContain('index');
+    expect(normaliseTabConfig(['calendar'])).toContain('index');
   });
 
   it('drops duplicates and caps the length', () => {
-    expect(normaliseTabConfig(['index', 'index', 'accounts'])).toEqual([
+    expect(normaliseTabConfig(['index', 'index', 'calendar'])).toEqual([
       'index',
-      'accounts',
+      'calendar',
     ]);
     expect(
       normaliseTabConfig([...ALL_TAB_NAMES, ...ALL_TAB_NAMES]).length,
@@ -127,37 +127,39 @@ describe('tab configuration', () => {
 
   it('refuses to hide the required tab', () => {
     const required = TAB_DEFINITIONS.find((tab) => tab.required)?.name ?? '';
-    const visible = ['index', 'accounts', 'calendar'];
+    const visible = ['index', 'calendar', 'budgets'];
 
     expect(canHide(required, visible)).toBe(false);
     expect(toggleTab(visible, required)).toEqual(visible);
   });
 
   it('refuses to drop below the minimum', () => {
-    const visible = ['index', 'accounts'];
+    const visible = ['index', 'calendar'];
 
-    expect(canHide('accounts', visible)).toBe(false);
-    expect(toggleTab(visible, 'accounts')).toEqual(visible);
+    expect(canHide('calendar', visible)).toBe(false);
+    expect(toggleTab(visible, 'calendar')).toEqual(visible);
   });
 
   it('refuses to exceed the maximum', () => {
-    const full = ALL_TAB_NAMES.slice(0, MAX_VISIBLE_TABS);
-    const extra = ALL_TAB_NAMES[MAX_VISIBLE_TABS];
+    const full = Array.from(
+      { length: MAX_VISIBLE_TABS },
+      (_, index) => ALL_TAB_NAMES[index] ?? `filler-${index}`,
+    );
 
     expect(canShow(full)).toBe(false);
-    if (extra) expect(toggleTab(full, extra)).toEqual(full);
+    expect(toggleTab(full, 'anything')).toEqual(full);
   });
 
   it('moves a tab within the list and stops at the ends', () => {
-    const visible = ['index', 'accounts', 'calendar'];
+    const visible = ['index', 'calendar', 'budgets'];
 
-    expect(moveTab(visible, 'accounts', -1)).toEqual([
-      'accounts',
-      'index',
+    expect(moveTab(visible, 'calendar', -1)).toEqual([
       'calendar',
+      'index',
+      'budgets',
     ]);
     expect(moveTab(visible, 'index', -1)).toEqual(visible);
-    expect(moveTab(visible, 'calendar', 1)).toEqual(visible);
+    expect(moveTab(visible, 'budgets', 1)).toEqual(visible);
   });
 
   it('ignores a move for a tab that is not shown', () => {

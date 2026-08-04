@@ -76,8 +76,14 @@ const CurrencyScreen = () => {
   return (
     <DrawerScreen scroll className={LAYOUT.screen} title={t('currency.title')}>
       <View className="gap-4">
-        <CustomSection title={t('currency.current')}>
+        <CustomSection
+          title={t('currency.current')}
+          hint={t('currency.currentHint')}
+        >
           <Text variant="title">{baseCurrency}</Text>
+          <Text variant="caption">
+            {currencyName(baseCurrency, i18n.language) ?? baseCurrency}
+          </Text>
 
           <View className="pt-3">
             <CustomPickerField

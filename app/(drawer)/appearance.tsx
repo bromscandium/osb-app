@@ -49,6 +49,9 @@ const AppearanceScreen = () => {
     setColorVision,
     setSurfaceMode,
     setCustomHue,
+    customSaturation,
+    customLightness,
+    setCustomShade,
     setVisibleTabs,
     keepDrawerOpen,
     setKeepDrawerOpen,
@@ -118,9 +121,12 @@ const AppearanceScreen = () => {
             scheme={scheme}
             accent={accent}
             customHue={customHue}
+            customSaturation={customSaturation}
+            customLightness={customLightness}
             label={(name) => t(`appearance.accents.${name}`)}
             onSelectAccent={(value) => void setAccent(value)}
             onSelectHue={(hue) => void setCustomHue(hue)}
+            onSelectShade={(s, l) => void setCustomShade(s, l)}
           />
         </CustomSection>
 

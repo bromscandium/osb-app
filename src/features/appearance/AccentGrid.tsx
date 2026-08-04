@@ -3,26 +3,39 @@ import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
 import { useTheme } from '@/lib/theme';
-import { accentPairFor, type ResolvedScheme } from '@/lib/theme/build';
+import {
+  customAccentPair,
+  accentPairFor,
+  type ResolvedScheme,
+} from '@/lib/theme/build';
 import { accentNames, customHues, type AccentName } from '@/lib/theme/palettes';
 import { cn } from '@/lib/utils';
+
+const SATURATION_STEPS = [10, 25, 40, 55, 70, 85, 100];
+const LIGHTNESS_STEPS = [22, 32, 42, 52, 62, 72];
 
 interface Props {
   scheme: ResolvedScheme;
   accent: AccentName;
   customHue: number;
+  customSaturation: number;
+  customLightness: number;
   label: (accent: AccentName) => string;
   onSelectAccent: (accent: AccentName) => void;
   onSelectHue: (hue: number) => void;
+  onSelectShade: (saturation: number, lightness: number) => void;
 }
 
 export const AccentGrid = ({
   scheme,
   accent,
   customHue,
+  customSaturation,
+  customLightness,
   label,
   onSelectAccent,
   onSelectHue,
+  onSelectShade,
 }: Props) => {
   const theme = useTheme();
 
@@ -58,28 +71,70 @@ export const AccentGrid = ({
       </View>
 
       {accent === 'custom' ? (
-        <View className="flex-row flex-wrap gap-2">
-          {customHues().map((hue) => {
-            const active = Math.round(hue) === Math.round(customHue);
+        <View className="gap-3">
+          <View className="flex-row flex-wrap gap-2">
+            {customHues().map((hue) => {
+              const active = Math.round(hue) === Math.round(customHue);
 
-            return (
-              <Pressable
-                key={hue}
-                accessibilityRole="button"
-                accessibilityLabel={String(Math.round(hue))}
-                accessibilityState={{ selected: active }}
-                onPress={() => onSelectHue(hue)}
-                className="h-9 w-9 items-center justify-center rounded-full active:opacity-70"
-                style={{
-                  backgroundColor: accentPairFor('custom', scheme, hue).accent,
-                }}
-              >
-                {active ? (
-                  <Check color={theme.background} size={16} strokeWidth={3} />
-                ) : null}
-              </Pressable>
-            );
-          })}
+              return (
+                <Pressable
+                  key={hue}
+                  accessibilityRole="button"
+                  accessibilityLabel={String(Math.round(hue))}
+                  accessibilityState={{ selected: active }}
+                  onPress={() => onSelectHue(hue)}
+                  className="h-9 w-9 items-center justify-center rounded-full active:opacity-70"
+                  style={{
+                    backgroundColor: accentPairFor('custom', scheme, hue)
+                      .accent,
+                  }}
+                >
+                  {active ? (
+                    <Check color={theme.background} size={16} strokeWidth={3} />
+                  ) : null}
+                </Pressable>
+              );
+            })}
+          </View>
+
+          <View className="gap-1">
+            {LIGHTNESS_STEPS.map((lightness) => (
+              <View key={lightness} className="flex-row gap-1">
+                {SATURATION_STEPS.map((saturation) => {
+                  const swatch = customAccentPair(
+                    customHue,
+                    scheme,
+                    saturation,
+                    lightness,
+                  ).primary;
+
+                  const active =
+                    saturation === customSaturation &&
+                    lightness === customLightness;
+
+                  return (
+                    <Pressable
+                      key={`${saturation}-${lightness}`}
+                      accessibilityRole="button"
+                      accessibilityLabel={swatch}
+                      accessibilityState={{ selected: active }}
+                      onPress={() => onSelectShade(saturation, lightness)}
+                      className="h-8 flex-1 items-center justify-center rounded-md active:opacity-70"
+                      style={{ backgroundColor: swatch }}
+                    >
+                      {active ? (
+                        <Check
+                          color={theme.background}
+                          size={14}
+                          strokeWidth={3}
+                        />
+                      ) : null}
+                    </Pressable>
+                  );
+                })}
+              </View>
+            ))}
+          </View>
         </View>
       ) : null}
     </View>

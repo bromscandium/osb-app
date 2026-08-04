@@ -27,18 +27,8 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     key: 'organisation',
     titleKey: 'settings.organisation',
     entries: [
-      {
-        name: 'accounts',
-        href: '/accounts',
-        labelKey: 'tabs.accounts',
-        icon: 'Wallet',
-      },
-      {
-        name: 'banks',
-        href: '/connections',
-        labelKey: 'tabs.banks',
-        icon: 'Landmark',
-      },
+      { name: 'accounts', labelKey: 'tabs.accounts', icon: 'Wallet' },
+      { name: 'banks', labelKey: 'tabs.banks', icon: 'Landmark' },
       { name: 'categories', labelKey: 'settings.categories', icon: 'Shapes' },
       { name: 'tags', labelKey: 'settings.tags', icon: 'Tags' },
     ],

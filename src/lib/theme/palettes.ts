@@ -28,6 +28,7 @@ export const colorVisionModes = [
   'deuteranopia',
   'protanopia',
   'tritanopia',
+  'achromatopsia',
 ] as const;
 export type ColorVisionMode = (typeof colorVisionModes)[number];
 
@@ -121,6 +122,10 @@ export const SEMANTIC_TRIADS: Record<
   tritanopia: {
     light: { income: '#009E73', expense: '#CC79A7', transfer: '#0072B2' },
     dark: { income: '#3DBF9B', expense: '#E39BC4', transfer: '#56B4E9' },
+  },
+  achromatopsia: {
+    light: { income: '#1F1F1F', expense: '#707070', transfer: '#454545' },
+    dark: { income: '#F2F2F2', expense: '#9A9A9A', transfer: '#C9C9C9' },
   },
 };
 

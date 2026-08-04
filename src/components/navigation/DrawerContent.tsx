@@ -12,6 +12,7 @@ import { Text } from '@/components/ui/text';
 import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
 import { AUTHOR, AUTHOR_URL } from '@/lib/project';
 import { SPACE } from '@/lib/spacing';
+import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';
 import { useTheme } from '@/lib/theme';
 import { usePreferencesStore } from '@/store/preferences';
 import { cn } from '@/lib/utils';
@@ -21,6 +22,7 @@ interface Props {
   navigation: {
     navigate: (name: string) => void;
     closeDrawer?: () => void;
+    openDrawer?: () => void;
   };
 }
 
@@ -74,7 +76,9 @@ export const DrawerContent = ({ state, navigation }: Props) => {
                     navigation.navigate(entry.name);
                   }
 
-                  if (!keepDrawerOpen) navigation.closeDrawer?.();
+                  if (keepDrawerOpen) {
+                    requestAnimationFrame(() => navigation.openDrawer?.());
+                  }
                 }}
                 className={cn(
                   'mx-2 flex-row items-center gap-3 rounded-lg px-3 py-3 active:opacity-70',
@@ -104,7 +108,8 @@ export const DrawerContent = ({ state, navigation }: Props) => {
         accessibilityRole="link"
         accessibilityLabel={AUTHOR_URL}
         onPress={() => void Linking.openURL(AUTHOR_URL)}
-        className="mx-2 mt-auto border-t border-border px-3 pt-4 active:opacity-70"
+        style={{ height: TAB_BAR_CONTENT_HEIGHT }}
+        className="mx-2 mt-auto flex-row items-center border-t border-border px-3 active:opacity-70"
       >
         <View className="flex-row items-center gap-2">
           <AuthorMark size={22} />

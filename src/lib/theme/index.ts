@@ -21,6 +21,10 @@ export const useTheme = (): Palette => {
   const colorVision = usePreferencesStore((state) => state.colorVision);
   const surfaceMode = usePreferencesStore((state) => state.surfaceMode);
   const customHue = usePreferencesStore((state) => state.customHue);
+  const customSaturation = usePreferencesStore(
+    (state) => state.customSaturation,
+  );
+  const customLightness = usePreferencesStore((state) => state.customLightness);
 
   return useMemo(
     () =>
@@ -31,8 +35,19 @@ export const useTheme = (): Palette => {
         colorVision,
         surfaceMode,
         customHue,
+        customSaturation,
+        customLightness,
       ),
-    [scheme, accent, saturation, colorVision, surfaceMode, customHue],
+    [
+      scheme,
+      accent,
+      saturation,
+      colorVision,
+      surfaceMode,
+      customHue,
+      customSaturation,
+      customLightness,
+    ],
   );
 };
 

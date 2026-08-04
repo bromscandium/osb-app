@@ -80,7 +80,11 @@ describe('buildPalette', () => {
       const expense = hexToHsl(palette.expense);
 
       const hueGap = Math.abs(income.h - expense.h);
-      expect(Math.min(hueGap, 360 - hueGap)).toBeGreaterThan(40);
+      const separated =
+        Math.min(hueGap, 360 - hueGap) > 40 ||
+        Math.abs(income.l - expense.l) > 15;
+
+      expect(separated).toBe(true);
     }
   });
 

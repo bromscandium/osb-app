@@ -17,27 +17,28 @@ export type ResolvedScheme = 'light' | 'dark';
 export const customAccentPair = (
   hue: number,
   scheme: ResolvedScheme,
+  saturation = 70,
+  lightness = scheme === 'light' ? 32 : 52,
 ): AccentPair => {
   const h = normaliseHue(hue);
+  const s = Math.min(100, Math.max(0, saturation));
+  const l = Math.min(92, Math.max(8, lightness));
 
-  return scheme === 'light'
-    ? {
-        primary: hslToHex({ h, s: 72, l: 32 }),
-        accent: hslToHex({ h, s: 70, l: 45 }),
-      }
-    : {
-        primary: hslToHex({ h, s: 68, l: 52 }),
-        accent: hslToHex({ h, s: 66, l: 62 }),
-      };
+  return {
+    primary: hslToHex({ h, s, l }),
+    accent: hslToHex({ h, s: Math.max(0, s - 4), l: Math.min(92, l + 13) }),
+  };
 };
 
 export const accentPairFor = (
   accent: AccentName,
   scheme: ResolvedScheme,
   customHue = DEFAULT_CUSTOM_HUE,
+  customSaturation?: number,
+  customLightness?: number,
 ): AccentPair =>
   accent === 'custom'
-    ? customAccentPair(customHue, scheme)
+    ? customAccentPair(customHue, scheme, customSaturation, customLightness)
     : ACCENTS[accent][scheme];
 
 export interface Palette {
@@ -133,9 +134,17 @@ export const buildPalette = (
   colorVision: ColorVisionMode,
   surfaceMode: SurfaceMode = 'tinted',
   customHue = DEFAULT_CUSTOM_HUE,
+  customSaturation?: number,
+  customLightness?: number,
 ): Palette => {
   const factor = SATURATION_FACTOR[saturation];
-  const accentPair = accentPairFor(accent, scheme, customHue);
+  const accentPair = accentPairFor(
+    accent,
+    scheme,
+    customHue,
+    customSaturation,
+    customLightness,
+  );
   const triad = SEMANTIC_TRIADS[colorVision][scheme];
   const hue = hexToHsl(accentPair.accent).h;
 
@@ -153,20 +162,19 @@ export const buildPalette = (
           mutedForeground: tinted(hue, recipe.mutedForeground),
         };
 
+  const achromatic = colorVision === 'achromatopsia';
+
+  const shade = (color: string): string =>
+    adjustSaturation(color, achromatic ? 0 : factor);
+
   return {
-    ...surfaces,
-    destructive: adjustSaturation(
-      scheme === 'dark' ? '#D45151' : '#C63333',
-      factor,
-    ),
-    warning: adjustSaturation(
-      scheme === 'dark' ? '#FBBF24' : '#B45309',
-      factor,
-    ),
-    primary: adjustSaturation(accentPair.primary, factor),
-    accent: adjustSaturation(accentPair.accent, factor),
-    income: adjustSaturation(triad.income, factor),
-    expense: adjustSaturation(triad.expense, factor),
-    transfer: adjustSaturation(triad.transfer, factor),
+    ...(achromatic ? MONOCHROME[scheme] : surfaces),
+    destructive: shade(scheme === 'dark' ? '#D45151' : '#C63333'),
+    warning: shade(scheme === 'dark' ? '#FBBF24' : '#B45309'),
+    primary: shade(accentPair.primary),
+    accent: shade(accentPair.accent),
+    income: shade(triad.income),
+    expense: shade(triad.expense),
+    transfer: shade(triad.transfer),
   };
 };
