@@ -9,6 +9,7 @@ import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
+import { accountListQuery } from '@/features/accounts/queries';
 import { categoryListQuery } from '@/features/categories/queries';
 import { categoryLabel } from '@/features/categories/system';
 import { parentChoices } from '@/features/categories/tree';
@@ -18,9 +19,12 @@ import { LAYOUT } from '@/lib/spacing';
 import { usePreferencesStore } from '@/store/preferences';
 import type { BudgetValues } from './queries';
 
+const ALL_ACCOUNTS = '__all__';
+
 export interface BudgetDraft {
   id: string | null;
   categoryId: string | null;
+  accountId: string | null;
   amount: string;
   currency: string;
   period: BudgetPeriod;
@@ -56,6 +60,21 @@ export const BudgetEditor = ({
 
   const { data: categoryRows } = useLiveQuery(categoryListQuery);
   const { data: currencyRows } = useLiveQuery(currencyListQuery);
+  const { data: accountRows } = useLiveQuery(accountListQuery);
+
+  const accountOptions = useMemo(
+    () => [
+      { value: ALL_ACCOUNTS, label: t('budgets.allAccounts'), hint: undefined },
+      ...(accountRows ?? [])
+        .filter((account) => !account.archived)
+        .map((account) => ({
+          value: account.id,
+          label: account.name,
+          hint: account.currency,
+        })),
+    ],
+    [accountRows, t],
+  );
 
   const categoryOptions = useMemo(
     () =>
@@ -87,6 +106,7 @@ export const BudgetEditor = ({
 
     await onSubmit({
       categoryId: form.categoryId,
+      accountId: form.accountId,
       amount,
       currency: form.currency || baseCurrency,
       period: form.period,
@@ -120,6 +140,26 @@ export const BudgetEditor = ({
           onChange={(categoryId) =>
             setForm((current) => ({ ...current, categoryId }))
           }
+        />
+
+        <CustomPickerField
+          label={t('budgets.account')}
+          placeholder={t('budgets.allAccounts')}
+          searchPlaceholder={t('common.search')}
+          options={accountOptions}
+          value={form.accountId ?? ALL_ACCOUNTS}
+          onChange={(value) => {
+            const accountId = value === ALL_ACCOUNTS ? null : value;
+            const account = (accountRows ?? []).find(
+              (row) => row.id === accountId,
+            );
+
+            setForm((current) => ({
+              ...current,
+              accountId,
+              currency: account?.currency ?? current.currency,
+            }));
+          }}
         />
 
         <CustomField

@@ -158,7 +158,9 @@
     "errors": {
       "category": "Choose a category to budget.",
       "amount": "The amount must be above zero."
-    }
+    },
+    "account": "Account",
+    "allAccounts": "All accounts"
   },
   "reports": {
     "title": "Reports",
@@ -204,7 +206,9 @@
     "usage": "{{count}} transactions",
     "errors": {
       "name": "A tag needs a name."
-    }
+    },
+    "linked": "Linked transactions",
+    "noLinked": "Nothing tagged with this yet."
   },
   "backup": {
     "empty": "No backups yet",
@@ -475,6 +479,7 @@
     "noCategory": "None",
     "errors": {
       "name": "A payee needs a name."
-    }
+    },
+    "kind": "Category kind"
   }
 }

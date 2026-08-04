@@ -1,5 +1,6 @@
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
+import { accounts } from './accounts';
 import { categories } from './categories';
 import { currencies } from './currencies';
 import { boolean, createdAt, primaryId } from './shared';
@@ -19,6 +20,9 @@ export const budgets = sqliteTable(
     categoryId: text('category_id')
       .notNull()
       .references(() => categories.id, { onDelete: 'cascade' }),
+    accountId: text('account_id').references(() => accounts.id, {
+      onDelete: 'set null',
+    }),
     amount: integer('amount').notNull(),
     currency: text('currency')
       .notNull()

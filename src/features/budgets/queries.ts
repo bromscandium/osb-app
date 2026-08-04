@@ -1,6 +1,6 @@
 import { asc, eq } from 'drizzle-orm';
 
-import { budgets, categories, db, type BudgetPeriod } from '@/lib/db';
+import { accounts, budgets, categories, db, type BudgetPeriod } from '@/lib/db';
 import { newId } from '@/lib/id';
 import { toMicros } from '@/lib/money';
 import { todayIso } from '@/lib/time';
@@ -12,6 +12,8 @@ export const budgetListQuery = db
     categoryName: categories.name,
     categoryIcon: categories.icon,
     categoryColor: categories.color,
+    accountId: budgets.accountId,
+    accountName: accounts.name,
     amount: budgets.amount,
     currency: budgets.currency,
     period: budgets.period,
@@ -20,10 +22,12 @@ export const budgetListQuery = db
   })
   .from(budgets)
   .leftJoin(categories, eq(budgets.categoryId, categories.id))
+  .leftJoin(accounts, eq(budgets.accountId, accounts.id))
   .orderBy(asc(categories.name));
 
 export interface BudgetValues {
   categoryId: string;
+  accountId: string | null;
   amount: number;
   currency: string;
   period: BudgetPeriod;
@@ -35,6 +39,7 @@ export const createBudget = async (values: BudgetValues): Promise<string> => {
   await db.insert(budgets).values({
     id,
     categoryId: values.categoryId,
+    accountId: values.accountId,
     amount: toMicros(Math.abs(values.amount)),
     currency: values.currency,
     period: values.period,
@@ -52,6 +57,7 @@ export const updateBudget = (
     .update(budgets)
     .set({
       categoryId: values.categoryId,
+      accountId: values.accountId,
       amount: toMicros(Math.abs(values.amount)),
       currency: values.currency,
       period: values.period,

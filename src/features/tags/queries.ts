@@ -1,6 +1,13 @@
-import { asc, eq, sql } from 'drizzle-orm';
+import { asc, desc, eq, sql } from 'drizzle-orm';
 
-import { db, tags, transactionTags } from '@/lib/db';
+import {
+  accounts,
+  categories,
+  db,
+  tags,
+  transactionTags,
+  transactions,
+} from '@/lib/db';
 import { newId } from '@/lib/id';
 
 export const tagListQuery = db
@@ -8,6 +15,7 @@ export const tagListQuery = db
     id: tags.id,
     name: tags.name,
     color: tags.color,
+    icon: tags.icon,
     usage: sql<number>`coalesce((
       select count(*) from transaction_tags tt where tt.tag_id = ${tags.id}
     ), 0)`,
@@ -18,6 +26,7 @@ export const tagListQuery = db
 export interface TagValues {
   name: string;
   color: string | null;
+  icon: string | null;
 }
 
 export const createTag = async (values: TagValues): Promise<string> => {
@@ -27,6 +36,7 @@ export const createTag = async (values: TagValues): Promise<string> => {
     id,
     name: values.name.trim(),
     color: values.color,
+    icon: values.icon,
   });
 
   return id;
@@ -35,11 +45,33 @@ export const createTag = async (values: TagValues): Promise<string> => {
 export const updateTag = (id: string, values: TagValues): Promise<unknown> =>
   db
     .update(tags)
-    .set({ name: values.name.trim(), color: values.color })
+    .set({
+      name: values.name.trim(),
+      color: values.color,
+      icon: values.icon,
+    })
     .where(eq(tags.id, id));
 
 export const deleteTag = (id: string): Promise<unknown> =>
   db.delete(tags).where(eq(tags.id, id));
+
+export const transactionsForTagQuery = (tagId: string) =>
+  db
+    .select({
+      id: transactions.id,
+      amount: transactions.amount,
+      currency: transactions.currency,
+      occurredAt: transactions.occurredAt,
+      note: transactions.note,
+      accountName: accounts.name,
+      categoryName: categories.name,
+    })
+    .from(transactionTags)
+    .innerJoin(transactions, eq(transactions.id, transactionTags.transactionId))
+    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .where(eq(transactionTags.tagId, tagId))
+    .orderBy(desc(transactions.occurredAt));
 
 export const tagIdsForTransaction = async (
   transactionId: string,

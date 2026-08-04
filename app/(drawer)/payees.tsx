@@ -8,6 +8,7 @@ import { CustomFab } from '@/components/customs/CustomFab';
 import { CustomField } from '@/components/customs/CustomField';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
+import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Button } from '@/components/ui/button';
@@ -23,6 +24,7 @@ import {
   restorePayee,
   updatePayee,
 } from '@/features/payees/queries';
+import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { LAYOUT } from '@/lib/spacing';
 
 const NO_CATEGORY = '__none__';
@@ -46,17 +48,17 @@ const PayeesScreen = () => {
   const [draft, setDraft] = useState<Draft | null>(null);
   const [error, setError] = useState('');
 
+  const [kind, setKind] = useState<CategoryKind>('expense');
+
   const categoryOptions = useMemo(
     () => [
       { value: NO_CATEGORY, label: t('payees.noCategory') },
-      ...(['expense', 'income'] as const).flatMap((kind) =>
-        parentChoices(categoryRows ?? [], kind).map((choice) => ({
-          value: choice.id,
-          label: categoryLabel(choice.id, choice.name, t),
-        })),
-      ),
+      ...parentChoices(categoryRows ?? [], kind).map((choice) => ({
+        value: choice.id,
+        label: `${'\u2007'.repeat((choice.depth - 1) * 2)}${categoryLabel(choice.id, choice.name, t)}`,
+      })),
     ],
-    [categoryRows, t],
+    [categoryRows, kind, t],
   );
 
   const submit = async () => {
@@ -160,6 +162,15 @@ const PayeesScreen = () => {
                   current ? { ...current, name } : current,
                 )
               }
+            />
+
+            <CustomSegmented
+              value={kind}
+              onChange={setKind}
+              options={categoryKinds.map((value) => ({
+                value,
+                label: t(`categories.kinds.${value}`),
+              }))}
             />
 
             <CustomPickerField

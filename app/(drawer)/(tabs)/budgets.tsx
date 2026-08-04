@@ -32,6 +32,7 @@ import { usePreferencesStore } from '@/store/preferences';
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
   categoryId: null,
+  accountId: null,
   amount: '',
   currency,
   period: 'monthly',
@@ -54,6 +55,9 @@ const BudgetsScreen = () => {
 
       const spent = (transactions ?? [])
         .filter((row) => row.categoryId === budget.categoryId)
+        .filter((row) =>
+          budget.accountId ? row.accountId === budget.accountId : true,
+        )
         .filter((row) => row.type === 'expense')
         .filter((row) => windowContains(window, row.occurredAt))
         .reduce((total, row) => total + Number(row.amount), 0);
@@ -93,10 +97,12 @@ const BudgetsScreen = () => {
               currency={item.currency}
               locale={i18n.language}
               daysLeft={item.left}
+              accountName={item.accountName}
               onPress={() =>
                 setDraft({
                   id: item.id,
                   categoryId: item.categoryId,
+                  accountId: item.accountId,
                   amount: String(fromMicros(microsFromRaw(item.amount))),
                   currency: item.currency,
                   period: item.period,

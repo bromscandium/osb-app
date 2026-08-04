@@ -8,6 +8,7 @@ export const tags = sqliteTable(
     id: primaryId(),
     name: text('name').notNull(),
     color: text('color'),
+    icon: text('icon'),
   },
   (table) => [uniqueIndex('tags_name_unique').on(table.name)],
 );

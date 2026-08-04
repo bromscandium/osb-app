@@ -342,7 +342,7 @@ export const TransactionForm = ({
               options={tagOptions}
               selected={tagIds}
               onChange={onTagsChange}
-              onCreate={(name) => createTag({ name, color: null })}
+              onCreate={(name) => createTag({ name, color: null, icon: null })}
             />
           ) : null}
 

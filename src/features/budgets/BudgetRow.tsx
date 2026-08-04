@@ -17,6 +17,7 @@ interface Props {
   currency: string;
   locale: string;
   daysLeft: number;
+  accountName?: string | null;
   onPress: () => void;
 }
 
@@ -29,6 +30,7 @@ export const BudgetRow = ({
   currency,
   locale,
   daysLeft,
+  accountName,
   onPress,
 }: Props) => {
   const { t } = useTranslation();
@@ -57,7 +59,9 @@ export const BudgetRow = ({
         <View className="flex-1">
           <Text variant="label">{name}</Text>
           <Text variant="caption">
-            {t('budgets.daysLeft', { count: daysLeft })}
+            {[accountName, t('budgets.daysLeft', { count: daysLeft })]
+              .filter(Boolean)
+              .join(' · ')}
           </Text>
         </View>
 
