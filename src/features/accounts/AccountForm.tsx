@@ -10,7 +10,7 @@ import { CustomIconField } from '@/components/customs/CustomIconField';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
-import { currencyName } from '@/features/data/currency-names';
+import { currencyOptions as toCurrencyOptions } from '@/features/data/currency-options';
 import { currencies, db } from '@/lib/db';
 import { parseAmountInput } from '@/lib/money';
 import {
@@ -68,16 +68,7 @@ export const AccountForm = ({
   );
 
   const currencyOptions = useMemo(
-    () =>
-      [...(currencyRows ?? [])]
-        .sort((a, b) => a.code.localeCompare(b.code))
-        .map((currency) => ({
-          value: currency.code,
-          label: currency.code,
-          hint:
-            currencyName(currency.code, i18n.language) ??
-            (currency.name === currency.code ? undefined : currency.name),
-        })),
+    () => toCurrencyOptions(currencyRows ?? [], i18n.language),
     [currencyRows, i18n.language],
   );
 

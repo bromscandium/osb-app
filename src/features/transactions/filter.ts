@@ -49,8 +49,18 @@ export interface SearchableRow extends TransactionRow {
 const normalise = (value: string): string =>
   value.toLocaleLowerCase().normalize('NFKD').trim();
 
-export const matchesQuery = (row: SearchableRow, query: string): boolean => {
-  const words = normalise(query).split(/\s+/).filter(Boolean);
+/**
+ * The words a query is looking for, normalised once. Doing this per row meant
+ * a two-thousand-row NFKD pass on every keystroke.
+ */
+export const queryWords = (query: string): string[] =>
+  normalise(query).split(/\s+/).filter(Boolean);
+
+export const matchesQuery = (
+  row: SearchableRow,
+  query: string,
+  words = queryWords(query),
+): boolean => {
   if (words.length === 0) return true;
 
   const amount = Math.abs(row.amount / 1_000_000).toFixed(2);
@@ -101,10 +111,16 @@ const includesAny = (
   return value !== null && selected.includes(value);
 };
 
+export interface PreparedFilter {
+  words: string[];
+  range: { from: string | null; to: string | null };
+}
+
 export const matchesFilter = (
   row: SearchableRow,
   filter: TransactionFilter,
   today = new Date(),
+  prepared?: PreparedFilter,
 ): boolean => {
   if (filter.types.length > 0 && !filter.types.includes(row.type)) return false;
   if (!includesAny(filter.accountIds, row.accountId)) return false;
@@ -119,14 +135,16 @@ export const matchesFilter = (
     return false;
   }
 
-  const range = resolvePeriod(filter.period, today, filter.custom);
+  const range =
+    prepared?.range ?? resolvePeriod(filter.period, today, filter.custom);
+
   if (!withinRange(row.occurredAt, range.from, range.to)) return false;
 
   if (!withinAmount(row.amount, filter.minAmount, filter.maxAmount)) {
     return false;
   }
 
-  return matchesQuery(row, filter.query);
+  return matchesQuery(row, filter.query, prepared?.words);
 };
 
 const compare = (
@@ -143,7 +161,12 @@ export const applyFilter = (
   filter: TransactionFilter,
   today = new Date(),
 ): SearchableRow[] => {
-  const matched = rows.filter((row) => matchesFilter(row, filter, today));
+  const words = queryWords(filter.query);
+  const range = resolvePeriod(filter.period, today, filter.custom);
+
+  const matched = rows.filter((row) =>
+    matchesFilter(row, filter, today, { words, range }),
+  );
   const direction = filter.sortDirection === 'asc' ? 1 : -1;
 
   return matched.sort((a, b) => compare(a, b, filter.sortField) * direction);

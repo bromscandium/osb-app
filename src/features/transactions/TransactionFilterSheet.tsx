@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
 import { categoryLabel } from '@/features/categories/system';
-import { parentChoices } from '@/features/categories/tree';
+import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
 import { categoryKinds, transactionTypes } from '@/lib/db';
 import { categoryListQuery } from '@/features/categories/queries';
 import {
@@ -54,10 +54,9 @@ export const TransactionFilterSheet = ({
     () =>
       categoryKinds.map((kind) => ({
         kind,
-        options: parentChoices(categoryRows ?? [], kind).map((choice) => ({
-          value: choice.id,
-          label: categoryLabel(choice.id, choice.name, t),
-        })),
+        options: toCategoryOptions(categoryRows ?? [], kind, (id, name) =>
+          categoryLabel(id, name, t),
+        ),
       })),
     [categoryRows, t],
   );

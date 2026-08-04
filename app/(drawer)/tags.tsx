@@ -10,15 +10,16 @@ import { CustomField } from '@/components/customs/CustomField';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
-import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import {
   colorForName,
   isEntityColor,
 } from '@/features/appearance/entity-colors';
 import {
+  archiveTag,
   createTag,
   deleteTag,
+  restoreTag,
   tagListQuery,
   transactionsForTagQuery,
   updateTag,
@@ -31,6 +32,8 @@ import {
 } from '@/components/icons/names';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { useLiveData } from '@/lib/db/live';
+import { CustomFormActions } from '@/components/customs/CustomFormActions';
+import { canDelete } from '@/lib/db/retire';
 import { LAYOUT } from '@/lib/spacing';
 
 interface Draft {
@@ -38,6 +41,8 @@ interface Draft {
   name: string;
   color: string | null;
   icon: IconName | null;
+  archived: boolean;
+  usage: number;
 }
 
 const TagsScreen = () => {
@@ -59,6 +64,13 @@ const TagsScreen = () => {
   const [error, setError] = useState('');
 
   const linked = draftId ? (linkedRows ?? []) : [];
+
+  const retire = (action: (id: string) => Promise<unknown>) => {
+    const id = draft?.id;
+    if (!id) return;
+
+    void action(id).then(() => setDraft(null));
+  };
 
   const submit = async () => {
     if (!draft) return;
@@ -103,6 +115,8 @@ const TagsScreen = () => {
                   name: item.name,
                   color: item.color,
                   icon: asIconName(item.icon),
+                  archived: Boolean(item.archived),
+                  usage: item.usage,
                 })
               }
               className={`flex-row items-center border-b border-border py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
@@ -128,7 +142,14 @@ const TagsScreen = () => {
         label={t('tags.new')}
         onPress={() => {
           setError('');
-          setDraft({ id: null, name: '', color: null, icon: null });
+          setDraft({
+            id: null,
+            name: '',
+            color: null,
+            icon: null,
+            archived: false,
+            usage: 0,
+          });
         }}
       />
 
@@ -181,12 +202,6 @@ const TagsScreen = () => {
               }
             />
 
-            {error ? (
-              <Text variant="caption" tone="destructive">
-                {error}
-              </Text>
-            ) : null}
-
             {draft.id ? (
               <View className="gap-2">
                 <Text variant="label" tone="muted">
@@ -227,20 +242,28 @@ const TagsScreen = () => {
               </View>
             ) : null}
 
-            <Button label={t('common.save')} onPress={() => void submit()} />
-
-            {draft.id ? (
-              <Button
-                variant="destructive"
-                label={t('common.delete')}
-                onPress={() => {
-                  const id = draft.id;
-                  if (!id) return;
-
-                  void deleteTag(id).then(() => setDraft(null));
-                }}
-              />
-            ) : null}
+            <CustomFormActions
+              submitLabel={t('common.save')}
+              onSubmit={() => void submit()}
+              error={error}
+              archived={draft.archived}
+              archiveLabel={t('common.archive')}
+              restoreLabel={t('common.restore')}
+              deleteLabel={
+                canDelete(draft.usage) ? t('common.delete') : undefined
+              }
+              onArchive={
+                draft.id && !canDelete(draft.usage)
+                  ? () => retire(archiveTag)
+                  : undefined
+              }
+              onRestore={draft.id ? () => retire(restoreTag) : undefined}
+              onDelete={
+                draft.id && canDelete(draft.usage)
+                  ? () => retire(deleteTag)
+                  : undefined
+              }
+            />
           </View>
         ) : null}
       </CustomOverlay>

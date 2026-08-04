@@ -13,8 +13,9 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
 import { categoryListQuery } from '@/features/categories/queries';
+import { accountOptions as toAccountOptions } from '@/features/accounts/options';
 import { categoryLabel } from '@/features/categories/system';
-import { parentChoices } from '@/features/categories/tree';
+import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
 import {
   recurrenceFrequencies,
   type RecurrenceFrequency,
@@ -70,26 +71,17 @@ export const RecurrenceEditor = ({
   const { data: categoryRows } = useLiveQuery(categoryListQuery);
 
   const accountOptions = useMemo(
-    () =>
-      (accountRows ?? [])
-        .filter((account) => !account.archived)
-        .map((account) => ({
-          value: account.id,
-          label: account.name,
-          hint: account.currency,
-        })),
+    () => toAccountOptions(accountRows ?? []),
     [accountRows],
   );
 
   const categoryOptions = useMemo(
     () =>
-      parentChoices(
+      toCategoryOptions(
         categoryRows ?? [],
         form.type === 'income' ? 'income' : 'expense',
-      ).map((choice) => ({
-        value: choice.id,
-        label: categoryLabel(choice.id, choice.name, t),
-      })),
+        (id, name) => categoryLabel(id, name, t),
+      ),
     [categoryRows, form.type, t],
   );
 

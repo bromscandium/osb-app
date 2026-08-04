@@ -12,8 +12,10 @@ import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
 import { categoryListQuery } from '@/features/categories/queries';
+import { accountOptions as toAccountOptions } from '@/features/accounts/options';
+import { currencyOptions as toCurrencyOptions } from '@/features/data/currency-options';
 import { categoryLabel } from '@/features/categories/system';
-import { parentChoices } from '@/features/categories/tree';
+import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
 import { currencyListQuery } from '@/features/data/queries';
 import { budgetPeriods, type BudgetPeriod } from '@/lib/db';
 import { LAYOUT } from '@/lib/spacing';
@@ -46,7 +48,7 @@ export const BudgetEditor = ({
   onSubmit,
   onDelete,
 }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
 
   const [form, setForm] = useState<BudgetDraft>(draft);
@@ -64,32 +66,25 @@ export const BudgetEditor = ({
   const { data: accountRows } = useLiveQuery(accountListQuery);
 
   const accountOptions = useMemo(
-    () => [
-      { value: ALL_ACCOUNTS, label: t('budgets.allAccounts'), hint: undefined },
-      ...(accountRows ?? [])
-        .filter((account) => !account.archived)
-        .map((account) => ({
-          value: account.id,
-          label: account.name,
-          hint: account.currency,
-        })),
-    ],
+    () =>
+      toAccountOptions(accountRows ?? [], {
+        anyValue: ALL_ACCOUNTS,
+        anyLabel: t('budgets.allAccounts'),
+      }),
     [accountRows, t],
   );
 
   const categoryOptions = useMemo(
     () =>
-      parentChoices(categoryRows ?? [], 'expense').map((choice) => ({
-        value: choice.id,
-        label: `${' '.repeat((choice.depth - 1) * 2)}${categoryLabel(choice.id, choice.name, t)}`,
-      })),
+      toCategoryOptions(categoryRows ?? [], 'expense', (id, name) =>
+        categoryLabel(id, name, t),
+      ),
     [categoryRows, t],
   );
 
   const currencyOptions = useMemo(
-    () =>
-      (currencyRows ?? []).map((row) => ({ value: row.code, label: row.code })),
-    [currencyRows],
+    () => toCurrencyOptions(currencyRows ?? [], i18n.language),
+    [currencyRows, i18n.language],
   );
 
   const submit = async () => {

@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
+import { CustomLoader } from '@/components/customs/CustomLoader';
 import { Screen } from '@/components/layout/screen';
 import { Button } from '@/components/ui/button';
 import { useFilterStore } from '@/store/filters';
@@ -16,13 +17,11 @@ import {
   updateAccount,
 } from '@/features/accounts/queries';
 import { fromMicros, microsFromRaw } from '@/lib/money';
-import { useTheme } from '@/lib/theme';
 
 const AccountDetailScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const patchFilter = useFilterStore((state) => state.patch);
-  const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const { data, isPending } = useQuery({
@@ -34,7 +33,7 @@ const AccountDetailScreen = () => {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={theme.primary} />
+          <CustomLoader />
         </View>
       </Screen>
     );

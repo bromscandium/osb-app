@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { categoryListQuery } from '@/features/categories/queries';
 import { categoryLabel } from '@/features/categories/system';
-import { parentChoices } from '@/features/categories/tree';
+import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
 import {
   archivePayee,
   createPayee,
@@ -26,6 +26,8 @@ import {
 } from '@/features/payees/queries';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { useLiveData } from '@/lib/db/live';
+import { CustomFormActions } from '@/components/customs/CustomFormActions';
+import { canDelete } from '@/lib/db/retire';
 import { LAYOUT } from '@/lib/spacing';
 
 const NO_CATEGORY = '__none__';
@@ -70,15 +72,22 @@ const PayeesScreen = () => {
   const [kind, setKind] = useState<CategoryKind>('expense');
 
   const categoryOptions = useMemo(
-    () => [
-      { value: NO_CATEGORY, label: t('payees.noCategory') },
-      ...parentChoices(categoryRows ?? [], kind).map((choice) => ({
-        value: choice.id,
-        label: `${'\u2007'.repeat((choice.depth - 1) * 2)}${categoryLabel(choice.id, choice.name, t)}`,
-      })),
-    ],
+    () =>
+      toCategoryOptions(
+        categoryRows ?? [],
+        kind,
+        (id, name) => categoryLabel(id, name, t),
+        { noneValue: NO_CATEGORY, noneLabel: t('payees.noCategory') },
+      ),
     [categoryRows, kind, t],
   );
+
+  const retire = (action: (id: string) => Promise<unknown>) => {
+    const id = draft?.id;
+    if (!id) return;
+
+    void action(id).then(() => setDraft(null));
+  };
 
   const submit = async () => {
     if (!draft) return;
@@ -220,26 +229,28 @@ const PayeesScreen = () => {
               }
             />
 
-            {error ? (
-              <Text variant="caption" tone="destructive">
-                {error}
-              </Text>
-            ) : null}
-
-            <Button label={t('common.save')} onPress={() => void submit()} />
-
-            {draft.id && draft.archived ? (
-              <Button
-                variant="outline"
-                label={t('common.restore')}
-                onPress={() => {
-                  const id = draft.id;
-                  if (!id) return;
-
-                  void restorePayee(id).then(() => setDraft(null));
-                }}
-              />
-            ) : null}
+            <CustomFormActions
+              submitLabel={t('common.save')}
+              onSubmit={() => void submit()}
+              error={error}
+              archived={draft.archived}
+              archiveLabel={t('common.archive')}
+              restoreLabel={t('common.restore')}
+              deleteLabel={
+                canDelete(draft.usage) ? t('common.delete') : undefined
+              }
+              onArchive={
+                draft.id && !canDelete(draft.usage)
+                  ? () => retire(archivePayee)
+                  : undefined
+              }
+              onRestore={draft.id ? () => retire(restorePayee) : undefined}
+              onDelete={
+                draft.id && canDelete(draft.usage)
+                  ? () => retire(deletePayee)
+                  : undefined
+              }
+            />
 
             {draft.id && !draft.archived ? (
               <Button

@@ -16,6 +16,7 @@ export const tagListQuery = db
     name: tags.name,
     color: tags.color,
     icon: tags.icon,
+    archived: tags.archived,
     usage: sql<number>`coalesce((
       select count(*) from transaction_tags tt where tt.tag_id = ${tags.id}
     ), 0)`,
@@ -127,3 +128,9 @@ export const resolveTagNames = async (
 
   return ids;
 };
+
+export const archiveTag = (id: string): Promise<unknown> =>
+  db.update(tags).set({ archived: true }).where(eq(tags.id, id));
+
+export const restoreTag = (id: string): Promise<unknown> =>
+  db.update(tags).set({ archived: false }).where(eq(tags.id, id));

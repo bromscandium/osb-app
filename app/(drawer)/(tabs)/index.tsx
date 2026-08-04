@@ -23,6 +23,7 @@ import { TransactionFilterSheet } from '@/features/transactions/TransactionFilte
 import { groupByDay } from '@/features/transactions/grouping';
 import { accountListQuery } from '@/features/accounts/queries';
 import { useLiveData } from '@/lib/db/live';
+import { useDebounced } from '@/lib/use-debounced';
 import { transactionListQuery } from '@/features/transactions/queries';
 import { formatMoney } from '@/lib/money';
 
@@ -80,15 +81,20 @@ const TransactionsScreen = () => {
     [rows, accountNames],
   );
 
-  const filtered = useMemo(() => applyFilter(rows, filter), [rows, filter]);
+  const settledFilter = useDebounced(filter);
+
+  const filtered = useMemo(
+    () => applyFilter(rows, settledFilter),
+    [rows, settledFilter],
+  );
 
   const visible = useMemo(() => filtered.slice(0, limit), [filtered, limit]);
 
   const sections = useMemo(() => groupByDay(visible), [visible]);
 
-  const [seenFilter, setSeenFilter] = useState(filter);
-  if (seenFilter !== filter) {
-    setSeenFilter(filter);
+  const [seenFilter, setSeenFilter] = useState(settledFilter);
+  if (seenFilter !== settledFilter) {
+    setSeenFilter(settledFilter);
     setLimit(PAGE_SIZE);
   }
 

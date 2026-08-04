@@ -6,6 +6,7 @@ import m0001 from './0001_robust_wallow.sql';
 import m0002 from './0002_exotic_luminals.sql';
 import m0003 from './0003_worthless_robbie_robertson.sql';
 import m0004 from './0004_hot_gwen_stacy.sql';
+import m0005 from './0005_bizarre_clea.sql';
 
   export default {
     journal,
@@ -14,7 +15,8 @@ import m0004 from './0004_hot_gwen_stacy.sql';
 m0001,
 m0002,
 m0003,
-m0004
+m0004,
+m0005
     }
   }
   

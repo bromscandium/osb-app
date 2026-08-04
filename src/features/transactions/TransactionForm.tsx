@@ -17,16 +17,17 @@ import { newId } from '@/lib/id';
 import { cn } from '@/lib/utils';
 import { LAYOUT } from '@/lib/spacing';
 import { toMicros, parseAmountInput } from '@/lib/money';
+import { accountOptions as toAccountOptions } from '@/features/accounts/options';
+import { currencyOptions as toCurrencyOptions } from '@/features/data/currency-options';
 import { categoryLabel } from '@/features/categories/system';
 import { payeeListQuery } from '@/features/payees/queries';
 import { createTag, tagListQuery } from '@/features/tags/queries';
-import { parentChoices } from '@/features/categories/tree';
+import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
 import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
-import { currencyName } from '@/features/data/currency-names';
 import { currencies, db } from '@/lib/db';
 import { categoryListQuery } from '@/features/categories/queries';
 import {
@@ -114,40 +115,22 @@ export const TransactionForm = ({
   );
 
   const accountOptions = useMemo(
-    () =>
-      (accountRows ?? [])
-        .filter((account) => !account.archived)
-        .map((account) => ({
-          value: account.id,
-          label: account.name,
-          hint: account.currency,
-        })),
+    () => toAccountOptions(accountRows ?? []),
     [accountRows],
   );
 
   const categoryOptions = useMemo(
     () =>
-      parentChoices(
+      toCategoryOptions(
         categoryRows ?? [],
         form.type === 'income' ? 'income' : 'expense',
-      ).map((choice) => ({
-        value: choice.id,
-        label: `${'\u2007'.repeat((choice.depth - 1) * 2)}${categoryLabel(choice.id, choice.name, t)}`,
-      })),
+        (id, name) => categoryLabel(id, name, t),
+      ),
     [categoryRows, form.type, t],
   );
 
   const currencyOptions = useMemo(
-    () =>
-      [...(currencyRows ?? [])]
-        .sort((a, b) => a.code.localeCompare(b.code))
-        .map((currency) => ({
-          value: currency.code,
-          label: currency.code,
-          hint:
-            currencyName(currency.code, i18n.language) ??
-            (currency.name === currency.code ? undefined : currency.name),
-        })),
+    () => toCurrencyOptions(currencyRows ?? [], i18n.language),
     [currencyRows, i18n.language],
   );
 

@@ -12,6 +12,7 @@ import { useToast } from '@/components/customs/CustomToast';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
+import { currencyOptions as toCurrencyOptions } from '@/features/data/currency-options';
 import { currencyName } from '@/features/data/currency-names';
 import { currencyListQuery } from '@/features/data/queries';
 import {
@@ -54,16 +55,7 @@ const CurrencyScreen = () => {
   }, []);
 
   const options = useMemo(
-    () =>
-      [...(currencyRows ?? [])]
-        .sort((a, b) => a.code.localeCompare(b.code))
-        .map((row) => ({
-          value: row.code,
-          label: row.code,
-          hint:
-            currencyName(row.code, i18n.language) ??
-            (row.name === row.code ? undefined : row.name),
-        })),
+    () => toCurrencyOptions(currencyRows ?? [], i18n.language),
     [currencyRows, i18n.language],
   );
 

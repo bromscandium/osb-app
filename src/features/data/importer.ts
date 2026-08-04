@@ -13,6 +13,7 @@ import {
   transactionTags,
   transactions,
   type CategoryKind,
+  type NewTransaction,
 } from '@/lib/db';
 import { normaliseToIso } from '@/lib/time';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
@@ -71,6 +72,22 @@ const upsertCategory = async (
   await db.insert(categories).values({ id, name, kind, parentId });
 
   return id;
+};
+
+const BATCH = 300;
+
+/**
+ * SQLite commits each statement on its own, so two thousand awaited inserts
+ * are two thousand fsyncs — and every one of them wakes every live query.
+ */
+const chunked = <T>(rows: readonly T[]): T[][] => {
+  const batches: T[][] = [];
+
+  for (let at = 0; at < rows.length; at += BATCH) {
+    batches.push(rows.slice(at, at + BATCH));
+  }
+
+  return batches;
 };
 
 interface Row {
@@ -208,6 +225,7 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
     }
 
     const transactionIds = new Map<number, string>();
+    const pending: NewTransaction[] = [];
 
     for (const row of query<{
       transactionsTableID: number;
@@ -237,7 +255,7 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
       const id = newId();
       transactionIds.set(row.transactionsTableID, id);
 
-      await db.insert(transactions).values({
+      pending.push({
         id,
         type,
         amount: row.amount,
@@ -253,11 +271,17 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
           : null,
         payeeId: row.itemID ? (payeeIds.get(row.itemID) ?? null) : null,
         note: row.notes,
-        source: 'import',
+        source: 'import' as const,
       });
 
       summary.transactions += 1;
     }
+
+    for (const batch of chunked(pending)) {
+      await db.insert(transactions).values(batch);
+    }
+
+    const links: { transactionId: string; tagId: string }[] = [];
 
     for (const row of query<{
       labelName: string | null;
@@ -269,12 +293,12 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
       const transactionId = transactionIds.get(row.transactionIDLabels);
       if (!tagId || !transactionId) continue;
 
-      await db
-        .insert(transactionTags)
-        .values({ transactionId, tagId })
-        .onConflictDoNothing();
-
+      links.push({ transactionId, tagId });
       summary.tagLinks += 1;
+    }
+
+    for (const batch of chunked(links)) {
+      await db.insert(transactionTags).values(batch).onConflictDoNothing();
     }
 
     const [dominant] = query<{ code: string; total: number }>(

@@ -108,3 +108,49 @@ export const parentChoices = (
 
   return walk(null, 1);
 };
+
+export interface CategoryOption {
+  value: string;
+  label: string;
+  hint?: string;
+}
+
+export interface CategoryOptionSettings {
+  excludeId?: string;
+  /** Adds a leading entry standing for "no category", carrying this value. */
+  noneValue?: string;
+  noneLabel?: string;
+  hintFor?: (choice: ParentChoice) => string | undefined;
+}
+
+/** A figure space: as wide as a digit, and it survives text layout. */
+const INDENT = ' ';
+
+/**
+ * The one place a category list becomes pickable options. Six screens built
+ * this by hand and three of them had already drifted apart on the indent
+ * alone, so the tree looked different depending on where you opened it.
+ */
+export const categoryOptions = (
+  all: readonly Category[],
+  kind: CategoryKind,
+  label: (id: string, name: string) => string,
+  settings: CategoryOptionSettings = {},
+): CategoryOption[] => {
+  const choices: CategoryOption[] = parentChoices(
+    all,
+    kind,
+    settings.excludeId,
+  ).map((choice) => ({
+    value: choice.id,
+    label: `${INDENT.repeat((choice.depth - 1) * 2)}${label(choice.id, choice.name)}`,
+    hint: settings.hintFor?.(choice),
+  }));
+
+  if (settings.noneValue === undefined) return choices;
+
+  return [
+    { value: settings.noneValue, label: settings.noneLabel ?? '' },
+    ...choices,
+  ];
+};
