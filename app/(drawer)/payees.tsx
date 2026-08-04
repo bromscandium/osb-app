@@ -12,6 +12,7 @@ import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { categoryListQuery } from '@/features/categories/queries';
 import { categoryLabel } from '@/features/categories/system';
@@ -43,7 +44,19 @@ const PayeesScreen = () => {
   const { data } = useLiveQuery(payeeListQuery);
   const { data: categoryRows } = useLiveQuery(categoryListQuery);
 
-  const rows = data ?? [];
+  const [query, setQuery] = useState('');
+
+  const rows = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+
+    return (data ?? []).filter((row) =>
+      needle
+        ? `${row.name} ${row.defaultCategoryName ?? ''}`
+            .toLowerCase()
+            .includes(needle)
+        : true,
+    );
+  }, [data, query]);
 
   const [draft, setDraft] = useState<Draft | null>(null);
   const [error, setError] = useState('');
@@ -81,7 +94,17 @@ const PayeesScreen = () => {
   };
 
   return (
-    <DrawerScreen title={t('settings.payees')}>
+    <DrawerScreen
+      title={t('settings.payees')}
+      headerBelow={
+        <Input
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t('common.search')}
+          autoCorrect={false}
+        />
+      }
+    >
       {rows.length === 0 ? (
         <EmptyState
           icon="Users"

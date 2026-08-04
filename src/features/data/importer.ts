@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { File } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 
@@ -12,11 +12,14 @@ import {
   tags,
   transactionTags,
   transactions,
+  type CategoryKind,
 } from '@/lib/db';
 import { normaliseToIso } from '@/lib/time';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 import {
   emptySummary,
+  isRealCategory,
+  mapCategoryKind,
   isActive,
   mapAccountGroup,
   mapTransactionType,
@@ -45,6 +48,28 @@ const upsertNamed = async (
 
   const id = newId();
   await db.insert(table).values({ id, name });
+  return id;
+};
+
+const upsertCategory = async (
+  rawName: string,
+  kind: CategoryKind,
+  parentId: string | null,
+): Promise<string | null> => {
+  const name = rawName.trim();
+  if (!name) return null;
+
+  const existing = await db
+    .select({ id: categories.id })
+    .from(categories)
+    .where(and(eq(categories.name, name), eq(categories.kind, kind)))
+    .limit(1);
+
+  if (existing[0]) return existing[0].id;
+
+  const id = newId();
+  await db.insert(categories).values({ id, name, kind, parentId });
+
   return id;
 };
 
@@ -124,15 +149,22 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
     }
 
     const parentIds = new Map<number, string>();
+    const parentKinds = new Map<number, CategoryKind>();
+
     for (const row of query<{
       parentCategoryTableID: number;
       parentCategoryName: string;
+      categoryGroupID: number | null;
     }>('SELECT * FROM PARENTCATEGORYTABLE')) {
-      const id = newId();
+      if (!isRealCategory(row.categoryGroupID)) continue;
+
+      const kind = mapCategoryKind(row.categoryGroupID);
+      parentKinds.set(row.parentCategoryTableID, kind);
+
+      const id = await upsertCategory(row.parentCategoryName, kind, null);
+      if (!id) continue;
+
       parentIds.set(row.parentCategoryTableID, id);
-      await db
-        .insert(categories)
-        .values({ id, name: row.parentCategoryName, kind: 'expense' });
       summary.categories += 1;
     }
 
@@ -142,14 +174,14 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
       childCategoryName: string;
       parentCategoryID: number;
     }>('SELECT * FROM CHILDCATEGORYTABLE')) {
-      const id = newId();
+      const parentId = parentIds.get(row.parentCategoryID) ?? null;
+      if (!parentId) continue;
+
+      const kind = parentKinds.get(row.parentCategoryID) ?? 'expense';
+      const id = await upsertCategory(row.childCategoryName, kind, parentId);
+      if (!id) continue;
+
       categoryIds.set(row.categoryTableID, id);
-      await db.insert(categories).values({
-        id,
-        name: row.childCategoryName,
-        kind: 'expense',
-        parentId: parentIds.get(row.parentCategoryID) ?? null,
-      });
       summary.categories += 1;
     }
 
@@ -244,6 +276,17 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
 
       summary.tagLinks += 1;
     }
+
+    const [dominant] = query<{ code: string; total: number }>(
+      `SELECT accountCurrency AS code, count(*) AS total
+       FROM ACCOUNTSTABLE
+       WHERE accountCurrency IS NOT NULL
+       GROUP BY accountCurrency
+       ORDER BY total DESC
+       LIMIT 1`,
+    );
+
+    if (dominant?.code) summary.baseCurrency = dominant.code;
   } finally {
     source.closeSync();
     discardStagedDatabase();

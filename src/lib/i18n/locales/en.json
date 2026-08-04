@@ -26,7 +26,8 @@
     "restore": "Restore",
     "now": "Now",
     "archive": "Archive",
-    "notImplemented": "Not built yet"
+    "notImplemented": "Not built yet",
+    "viewTransactions": "View its transactions"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -47,7 +48,7 @@
     "amount": "Amount",
     "account": "Account",
     "category": "Category",
-    "payee": "Payee",
+    "payee": "Item or payee",
     "date": "Date",
     "note": "Note",
     "type": {
@@ -300,14 +301,14 @@
     "keepDrawerOpen": "Keep the menu open",
     "keepDrawerOpenHint": "The page changes behind it instead of the menu closing.",
     "appIcon": "App icon",
-    "appIconHint": "Android only, and it may take a moment to change on the home screen.",
+    "appIconHint": "A launcher icon is fixed when the app is built, so it cannot follow the accent.",
     "icons": {
       "default": "Default",
       "inverted": "Inverted",
-      "accentOnDark": "Accent on dark",
-      "accentOnLight": "Accent on light",
-      "accentFillDark": "Filled, dark chart",
-      "accentFillLight": "Filled, light chart"
+      "teal": "Teal",
+      "amber": "Amber",
+      "indigo": "Indigo",
+      "rose": "Rose"
     },
     "clock": "Time",
     "clockHint": "How times are shown, and which zone they are shown in.",
@@ -391,7 +392,7 @@
     "about": "About",
     "version": "Version",
     "faq": "FAQ",
-    "payees": "Payees",
+    "payees": "Items",
     "recurring": "Recurring",
     "cloud": "Cloud"
   },
@@ -478,16 +479,16 @@
     "emptyHint": "Answers to common questions will live here."
   },
   "payees": {
-    "new": "New payee",
-    "edit": "Edit payee",
+    "new": "New item",
+    "edit": "Edit item",
     "name": "Name",
-    "empty": "No payees yet",
-    "emptyHint": "A payee is who you paid, or who paid you.",
-    "usage": "{{count}} transactions",
+    "empty": "Nothing here yet",
+    "emptyHint": "What you bought, or who you paid — whichever names the transaction better.",
+    "usage": "in {{count}} transactions",
     "defaultCategory": "Usual category",
     "noCategory": "None",
     "errors": {
-      "name": "A payee needs a name."
+      "name": "It needs a name."
     },
     "kind": "Category kind"
   },

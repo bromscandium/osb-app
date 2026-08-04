@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, View, type AppStateStatus } from 'react-native';
+import {
+  Animated,
+  AppState,
+  Easing,
+  View,
+  type AppStateStatus,
+} from 'react-native';
 
 import { CustomSecretField } from '@/components/customs/CustomSecretField';
 import { BrandMark } from '@/components/navigation/BrandMark';
@@ -29,6 +35,7 @@ export const LockGate = ({ children }: Props) => {
   const [error, setError] = useState(false);
 
   const backgroundedAt = useRef<number | null>(null);
+  const [reveal] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     void getLockSettings().then((value) => {
@@ -88,7 +95,28 @@ export const LockGate = ({ children }: Props) => {
     <View
       className={`flex-1 items-center justify-center bg-background ${LAYOUT.screenX}`}
     >
-      <View className={`w-full max-w-sm items-center ${LAYOUT.sectionGap}`}>
+      <Animated.View
+        onLayout={() =>
+          Animated.timing(reveal, {
+            toValue: 1,
+            duration: 260,
+            easing: Easing.out(Easing.cubic),
+            useNativeDriver: true,
+          }).start()
+        }
+        style={{
+          opacity: reveal,
+          transform: [
+            {
+              translateY: reveal.interpolate({
+                inputRange: [0, 1],
+                outputRange: [16, 0],
+              }),
+            },
+          ],
+        }}
+        className={`w-full max-w-sm items-center ${LAYOUT.sectionGap}`}
+      >
         <BrandMark size={56} />
 
         <Text variant="heading">{t('security.locked')}</Text>
@@ -123,7 +151,7 @@ export const LockGate = ({ children }: Props) => {
             />
           ) : null}
         </View>
-      </View>
+      </Animated.View>
     </View>
   );
 };

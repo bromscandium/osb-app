@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -26,7 +27,7 @@ interface Props {
   };
 }
 
-export const DrawerContent = ({ state, navigation }: Props) => {
+const DrawerContentView = ({ state, navigation }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -120,3 +121,5 @@ export const DrawerContent = ({ state, navigation }: Props) => {
     </ScrollView>
   );
 };
+
+export const DrawerContent = memo(DrawerContentView);

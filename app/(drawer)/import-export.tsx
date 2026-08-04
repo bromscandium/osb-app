@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { CustomLoader } from '@/components/customs/CustomLoader';
 import { CustomSection } from '@/components/customs/CustomSection';
+import { useToast } from '@/components/customs/CustomToast';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
@@ -11,30 +13,29 @@ import { exportBackup, exportCsv, exportJson } from '@/features/data/exporter';
 import { importBluecoins } from '@/features/data/importer';
 import { pickDatabase } from '@/features/data/staging';
 import { reloadAfterRestore, restoreBackup } from '@/features/data/restore';
+import { usePreferencesStore } from '@/store/preferences';
 
 const ImportExportScreen = () => {
   const { t } = useTranslation();
+  const setBaseCurrency = usePreferencesStore((state) => state.setBaseCurrency);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
-  const [failed, setFailed] = useState(false);
+  const toast = useToast();
 
   const run = async (name: string, task: () => Promise<string | null>) => {
     console.log('[data] start', name);
     setBusy(true);
-    setFailed(false);
-    setMessage(null);
 
     try {
       const result = await task();
       console.log('[data] done', name, result);
-      setMessage(result);
+      if (result) toast(result, 'success');
     } catch (error) {
       console.error('[data] failed', name, error);
-      setFailed(true);
-      setMessage(
+      toast(
         error instanceof Error
           ? `${t('data.importFailed')} ${error.message}`
           : t('data.importFailed'),
+        'error',
       );
     } finally {
       setBusy(false);
@@ -63,6 +64,9 @@ const ImportExportScreen = () => {
                 if (!picked) return null;
 
                 const summary = await importBluecoins(picked);
+                if (summary.baseCurrency) {
+                  await setBaseCurrency(summary.baseCurrency);
+                }
                 const base = t('data.imported', {
                   transactions: summary.transactions,
                   accounts: summary.accounts,
@@ -124,12 +128,7 @@ const ImportExportScreen = () => {
           </View>
         </CustomSection>
 
-        {busy ? <Text variant="caption">{t('data.working')}</Text> : null}
-        {message ? (
-          <Text variant="caption" tone={failed ? 'destructive' : 'default'}>
-            {message}
-          </Text>
-        ) : null}
+        {busy ? <CustomLoader size={32} /> : null}
       </View>
     </DrawerScreen>
   );

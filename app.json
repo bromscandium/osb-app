@@ -70,37 +70,42 @@
         [
           {
             "name": "IconInverted",
-            "ios": "./assets/icons/icon-inverted.png",
+            "ios": "./assets/icons/foreground-inverted.png",
             "android": {
-              "foregroundImage": "./assets/icons/icon-inverted.png"
+              "foregroundImage": "./assets/icons/foreground-inverted.png",
+              "backgroundColor": "#FFFFFF"
             }
           },
           {
-            "name": "IconAccentOnDark",
-            "ios": "./assets/icons/icon-accent-on-dark.png",
+            "name": "IconTeal",
+            "ios": "./assets/icons/foreground-teal.png",
             "android": {
-              "foregroundImage": "./assets/icons/icon-accent-on-dark.png"
+              "foregroundImage": "./assets/icons/foreground-teal.png",
+              "backgroundColor": "#0A0A0A"
             }
           },
           {
-            "name": "IconAccentOnLight",
-            "ios": "./assets/icons/icon-accent-on-light.png",
+            "name": "IconAmber",
+            "ios": "./assets/icons/foreground-amber.png",
             "android": {
-              "foregroundImage": "./assets/icons/icon-accent-on-light.png"
+              "foregroundImage": "./assets/icons/foreground-amber.png",
+              "backgroundColor": "#0A0A0A"
             }
           },
           {
-            "name": "IconAccentFillDark",
-            "ios": "./assets/icons/icon-accent-fill-dark.png",
+            "name": "IconIndigo",
+            "ios": "./assets/icons/foreground-indigo.png",
             "android": {
-              "foregroundImage": "./assets/icons/icon-accent-fill-dark.png"
+              "foregroundImage": "./assets/icons/foreground-indigo.png",
+              "backgroundColor": "#0A0A0A"
             }
           },
           {
-            "name": "IconAccentFillLight",
-            "ios": "./assets/icons/icon-accent-fill-light.png",
+            "name": "IconRose",
+            "ios": "./assets/icons/foreground-rose.png",
             "android": {
-              "foregroundImage": "./assets/icons/icon-accent-fill-light.png"
+              "foregroundImage": "./assets/icons/foreground-rose.png",
+              "backgroundColor": "#0A0A0A"
             }
           }
         ]
