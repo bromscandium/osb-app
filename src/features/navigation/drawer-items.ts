@@ -53,7 +53,7 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
       { name: 'security', labelKey: 'settings.security', icon: 'ShieldCheck' },
       { name: 'appearance', labelKey: 'settings.appearance', icon: 'Palette' },
       { name: 'language', labelKey: 'settings.language', icon: 'Globe' },
-      { name: 'faq', labelKey: 'settings.faq', icon: 'CircleHelp' },
+      { name: 'faq', labelKey: 'settings.faq', icon: 'BookOpen' },
       { name: 'about', labelKey: 'settings.about', icon: 'Info' },
     ],
   },

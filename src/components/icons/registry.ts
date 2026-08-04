@@ -11,7 +11,6 @@ import {
   ChartPie,
   Clapperboard,
   Coins,
-  CircleHelp,
   Archive,
   LayoutDashboard,
   CreditCard,
@@ -65,7 +64,6 @@ export const ICONS = {
   Baby,
   Banknote,
   Bitcoin,
-  BookOpen,
   Bot,
   Briefcase,
   Bus,
@@ -117,6 +115,6 @@ export const ICONS = {
   Wifi,
   Wrench,
   Zap,
-  CircleHelp,
+  BookOpen,
   Archive,
 } satisfies Record<IconName, LucideIcon>;

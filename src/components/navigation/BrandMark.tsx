@@ -10,9 +10,10 @@ const BARS = [
 
 interface Props {
   size?: number;
+  color?: string;
 }
 
-export const BrandMark = ({ size = 28 }: Props) => {
+export const BrandMark = ({ size = 28, color }: Props) => {
   const theme = useTheme();
 
   return (
@@ -27,7 +28,7 @@ export const BrandMark = ({ size = 28 }: Props) => {
           width={112}
           height={bar.height}
           rx={56}
-          fill={theme.primary}
+          fill={color ?? theme.primary}
         />
       ))}
     </Svg>

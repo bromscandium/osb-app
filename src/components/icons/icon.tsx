@@ -8,5 +8,7 @@ interface Props extends LucideProps {
   name: IconName;
 }
 
+const FALLBACK: IconName = 'Shapes';
+
 export const Icon = ({ name, ...props }: Props) =>
-  createElement(ICONS[name], props);
+  createElement(ICONS[name] ?? ICONS[FALLBACK], props);

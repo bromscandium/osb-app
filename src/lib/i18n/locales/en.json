@@ -83,7 +83,10 @@
     "noMatchesHint": "Try a different word, or clear the filters.",
     "filterTypes": "Type",
     "filterAccounts": "Accounts",
-    "filterCategories": "Categories",
+    "filterCategories": {
+      "expense": "Expense categories",
+      "income": "Income categories"
+    },
     "period": "Period",
     "periods": {
       "all": "Any time",
@@ -102,7 +105,8 @@
     "splitAdd": "Add a part",
     "splitPart": "Part {{index}}",
     "splitBalanced": "The parts add up.",
-    "splitRemaining": "{{amount}} left to assign"
+    "splitRemaining": "{{amount}} left to assign",
+    "filterTransfers": "Transferred to"
   },
   "accounts": {
     "title": "Accounts",
@@ -261,7 +265,18 @@
     "drawer": "Menu",
     "drawerHint": "How the side menu behaves when you open a page.",
     "keepDrawerOpen": "Keep the menu open",
-    "keepDrawerOpenHint": "The page changes behind it instead of the menu closing."
+    "keepDrawerOpenHint": "The page changes behind it instead of the menu closing.",
+    "appIcon": "App icon",
+    "appIconHint": "Android only, and it may take a moment to change on the home screen.",
+    "icons": {
+      "default": "Default",
+      "light": "Light",
+      "dark": "Dark",
+      "accentOnLight": "Accent on light",
+      "accentOnDark": "Accent on dark",
+      "accentFillLight": "Filled, light chart",
+      "accentFillDark": "Filled, dark chart"
+    }
   },
   "ai": {
     "empty": "AI features are off",

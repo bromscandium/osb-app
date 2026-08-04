@@ -18,6 +18,7 @@ import {
   surfaceModes,
 } from '@/lib/theme/palettes';
 import { AccentGrid } from '@/features/appearance/AccentGrid';
+import { AppIconField } from '@/features/appearance/AppIconField';
 import { TabSettings } from '@/features/appearance/TabSettings';
 import { ThemePreview } from '@/features/appearance/ThemePreview';
 import {
@@ -55,6 +56,8 @@ const AppearanceScreen = () => {
     setVisibleTabs,
     keepDrawerOpen,
     setKeepDrawerOpen,
+    appIcon,
+    setAppIcon,
   } = usePreferencesStore();
 
   const [previewOpen, setPreviewOpen] = useState(false);
@@ -141,6 +144,16 @@ const AppearanceScreen = () => {
               value: mode,
               label: t(`appearance.colorVisions.${mode}`),
             }))}
+          />
+        </CustomSection>
+
+        <CustomSection
+          title={t('appearance.appIcon')}
+          hint={t('appearance.appIconHint')}
+        >
+          <AppIconField
+            value={appIcon}
+            onChange={(name) => void setAppIcon(name)}
           />
         </CustomSection>
 

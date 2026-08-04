@@ -178,6 +178,7 @@ const row = (overrides: Partial<SearchableRow>): SearchableRow => ({
   categoryName: null,
   payeeName: null,
   accountId: 'a',
+  counterAccountId: null,
   categoryId: null,
   tagNames: [],
   ...overrides,

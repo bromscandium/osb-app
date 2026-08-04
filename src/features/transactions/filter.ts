@@ -13,6 +13,7 @@ export interface TransactionFilter {
   types: TransactionType[];
   accountIds: string[];
   categoryIds: string[];
+  counterAccountIds: string[];
   tagIds: string[];
   period: DatePeriod;
   custom: DateRange;
@@ -28,6 +29,7 @@ export const emptyFilter = (): TransactionFilter => ({
   types: [],
   accountIds: [],
   categoryIds: [],
+  counterAccountIds: [],
   tagIds: [],
   period: 'all',
   custom: { from: null, to: null },
@@ -39,6 +41,7 @@ export const emptyFilter = (): TransactionFilter => ({
 
 export interface SearchableRow extends TransactionRow {
   accountId: string;
+  counterAccountId: string | null;
   categoryId: string | null;
   tagNames: string[];
 }
@@ -106,6 +109,8 @@ export const matchesFilter = (
   if (filter.types.length > 0 && !filter.types.includes(row.type)) return false;
   if (!includesAny(filter.accountIds, row.accountId)) return false;
   if (!includesAny(filter.categoryIds, row.categoryId)) return false;
+  if (!includesAny(filter.counterAccountIds, row.counterAccountId))
+    return false;
 
   if (
     filter.tagIds.length > 0 &&
@@ -149,6 +154,7 @@ export const activeFilterCount = (filter: TransactionFilter): number =>
     filter.types.length > 0,
     filter.accountIds.length > 0,
     filter.categoryIds.length > 0,
+    filter.counterAccountIds.length > 0,
     filter.tagIds.length > 0,
     filter.period !== 'all',
     filter.minAmount !== null || filter.maxAmount !== null,

@@ -83,7 +83,10 @@
     "noMatchesHint": "Спробуйте інше слово або скиньте фільтри.",
     "filterTypes": "Тип",
     "filterAccounts": "Рахунки",
-    "filterCategories": "Категорії",
+    "filterCategories": {
+      "expense": "Категорії витрат",
+      "income": "Категорії доходів"
+    },
     "period": "Період",
     "periods": {
       "all": "Будь-коли",
@@ -102,7 +105,8 @@
     "splitAdd": "Додати частину",
     "splitPart": "Частина {{index}}",
     "splitBalanced": "Частини сходяться.",
-    "splitRemaining": "Залишилося розподілити {{amount}}"
+    "splitRemaining": "Залишилося розподілити {{amount}}",
+    "filterTransfers": "Переказ на"
   },
   "accounts": {
     "title": "Рахунки",
@@ -261,7 +265,18 @@
     "drawer": "Меню",
     "drawerHint": "Як поводиться бічне меню, коли ви відкриваєте сторінку.",
     "keepDrawerOpen": "Не закривати меню",
-    "keepDrawerOpenHint": "Сторінка змінюється позаду нього, а меню лишається."
+    "keepDrawerOpenHint": "Сторінка змінюється позаду нього, а меню лишається.",
+    "appIcon": "Іконка застосунку",
+    "appIconHint": "Лише Android; на робочому столі може змінитися не одразу.",
+    "icons": {
+      "default": "Стандартна",
+      "light": "Світла",
+      "dark": "Темна",
+      "accentOnLight": "Акцент на світлому",
+      "accentOnDark": "Акцент на темному",
+      "accentFillLight": "Заливка, світлий чарт",
+      "accentFillDark": "Заливка, темний чарт"
+    }
   },
   "ai": {
     "empty": "AI-функції вимкнені",

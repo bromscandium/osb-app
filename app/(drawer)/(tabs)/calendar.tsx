@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
 
 import { CustomMonthGrid } from '@/components/customs/CustomMonthGrid';
-import { CustomFab } from '@/components/customs/CustomFab';
 import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
 import { Screen } from '@/components/layout/screen';
 import { tabTitleKey } from '@/features/navigation/tab-config';
@@ -113,12 +112,6 @@ const CalendarScreen = () => {
           )}
         />
       )}
-
-      <CustomFab
-        icon="Plus"
-        label={t('transactions.new')}
-        onPress={() => router.push('/transaction/new')}
-      />
     </Screen>
   );
 };

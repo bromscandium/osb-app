@@ -50,15 +50,24 @@ export const TransactionFilterSheet = ({
     [accountRows],
   );
 
-  const categories = useMemo(
+  const categoriesByKind = useMemo(
     () =>
-      categoryKinds
-        .flatMap((kind) => parentChoices(categoryRows ?? [], kind))
-        .map((choice) => ({
+      categoryKinds.map((kind) => ({
+        kind,
+        options: parentChoices(categoryRows ?? [], kind).map((choice) => ({
           value: choice.id,
           label: categoryLabel(choice.id, choice.name, t),
         })),
+      })),
     [categoryRows, t],
+  );
+
+  const transfers = useMemo(
+    () =>
+      (accountRows ?? [])
+        .filter((account) => !account.archived)
+        .map((account) => ({ value: account.id, label: account.name })),
+    [accountRows],
   );
 
   const count = activeFilterCount(filter);
@@ -179,15 +188,32 @@ export const TransactionFilterSheet = ({
             />
           ) : null}
 
-          {categories.length > 0 ? (
+          {categoriesByKind.map((group) =>
+            group.options.length > 0 ? (
+              <CustomChipGroup
+                key={group.kind}
+                title={t(`transactions.filterCategories.${group.kind}`)}
+                options={group.options}
+                selected={filter.categoryIds}
+                onToggle={(id) =>
+                  onChange({
+                    ...filter,
+                    categoryIds: toggle(filter.categoryIds, id),
+                  })
+                }
+              />
+            ) : null,
+          )}
+
+          {transfers.length > 0 ? (
             <CustomChipGroup
-              title={t('transactions.filterCategories')}
-              options={categories}
-              selected={filter.categoryIds}
+              title={t('transactions.filterTransfers')}
+              options={transfers}
+              selected={filter.counterAccountIds}
               onToggle={(id) =>
                 onChange({
                   ...filter,
-                  categoryIds: toggle(filter.categoryIds, id),
+                  counterAccountIds: toggle(filter.counterAccountIds, id),
                 })
               }
             />

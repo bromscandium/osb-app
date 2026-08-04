@@ -81,7 +81,7 @@ const RootLayout = () => {
                       {error.message}
                     </Text>
                   </View>
-                ) : !success ? (
+                ) : !ready ? (
                   <View className="flex-1 items-center justify-center bg-background">
                     <CustomLoader size={56} />
                   </View>

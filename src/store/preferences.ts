@@ -1,7 +1,12 @@
-import { DEFAULT_BASE_CURRENCY } from '@/lib/money';
 import { create } from 'zustand';
 
+import {
+  appIconNames,
+  type AppIconName,
+} from '@/features/appearance/app-icons';
+import { applyAppIcon } from '@/features/appearance/apply-app-icon';
 import { readSetting, writeSetting } from '@/lib/db/settings-repo';
+import { DEFAULT_BASE_CURRENCY } from '@/lib/money';
 import {
   accentNames,
   colorVisionModes,
@@ -35,6 +40,7 @@ const KEYS = {
   keepDrawerOpen: 'preferences.keepDrawerOpen',
   customSaturation: 'preferences.customSaturation',
   customLightness: 'preferences.customLightness',
+  appIcon: 'preferences.appIcon',
   customHue: 'preferences.customHue',
   visibleTabs: 'preferences.visibleTabs',
 } as const;
@@ -53,6 +59,7 @@ interface PreferencesState {
   customHue: number;
   customSaturation: number;
   customLightness: number;
+  appIcon: AppIconName;
   visibleTabs: string[];
   hydrate: () => Promise<void>;
   setThemeMode: (mode: ThemeMode) => Promise<void>;
@@ -66,6 +73,7 @@ interface PreferencesState {
   setKeepDrawerOpen: (value: boolean) => Promise<void>;
   setCustomHue: (hue: number) => Promise<void>;
   setCustomShade: (saturation: number, lightness: number) => Promise<void>;
+  setAppIcon: (name: AppIconName) => Promise<void>;
   setVisibleTabs: (tabs: readonly string[]) => Promise<void>;
 }
 
@@ -92,6 +100,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   customHue: DEFAULT_CUSTOM_HUE,
   customSaturation: 70,
   customLightness: 40,
+  appIcon: 'default',
   visibleTabs: DEFAULT_VISIBLE_TABS,
 
   hydrate: async () => {
@@ -107,6 +116,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       keepDrawerOpen,
       customSaturation,
       customLightness,
+      appIcon,
       customHue,
       visibleTabs,
     ] = await Promise.all([
@@ -121,6 +131,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       readSetting(KEYS.keepDrawerOpen),
       readSetting(KEYS.customSaturation),
       readSetting(KEYS.customLightness),
+      readSetting(KEYS.appIcon),
       readSetting(KEYS.customHue),
       readSetting(KEYS.visibleTabs),
     ]);
@@ -138,6 +149,7 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
       keepDrawerOpen: keepDrawerOpen === 'true',
       customSaturation: Number(customSaturation ?? 70),
       customLightness: Number(customLightness ?? 40),
+      appIcon: oneOf(appIconNames, appIcon, 'default'),
       customHue: customHue
         ? normaliseHue(Number(customHue))
         : DEFAULT_CUSTOM_HUE,
@@ -191,6 +203,12 @@ export const usePreferencesStore = create<PreferencesState>((set) => ({
   setBaseCurrency: async (baseCurrency) => {
     set({ baseCurrency });
     await writeSetting(KEYS.baseCurrency, baseCurrency);
+  },
+
+  setAppIcon: async (appIcon) => {
+    set({ appIcon });
+    await writeSetting(KEYS.appIcon, appIcon);
+    await applyAppIcon(appIcon);
   },
 
   setCustomShade: async (customSaturation, customLightness) => {

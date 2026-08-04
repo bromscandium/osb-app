@@ -21,7 +21,7 @@ export const ICON_NAMES = [
   'Bitcoin',
   'Coins',
   'LayoutDashboard',
-  'CircleHelp',
+  'BookOpen',
   'Archive',
   'CreditCard',
   'HandCoins',
@@ -30,7 +30,6 @@ export const ICON_NAMES = [
   'Vault',
 
   'Baby',
-  'BookOpen',
   'Briefcase',
   'Bus',
   'Car',

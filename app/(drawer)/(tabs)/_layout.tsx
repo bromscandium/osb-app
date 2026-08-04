@@ -1,4 +1,5 @@
 import { TopTabs } from 'expo-router/js-top-tabs';
+import { useMemo } from 'react';
 import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 
 import { BottomTabBar } from '@/components/navigation/BottomTabBar';
@@ -11,7 +12,10 @@ const TabsLayout = () => {
   const theme = useTheme();
   const visibleTabs = usePreferencesStore((state) => state.visibleTabs);
 
-  const ordered = visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name));
+  const ordered = useMemo(
+    () => visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name)),
+    [visibleTabs],
+  );
 
   return (
     <BottomChromeProvider>

@@ -47,7 +47,8 @@
     "prepare": "husky",
     "db:seed": "bun scripts/seed.ts",
     "db:import": "bun scripts/import-fydb.ts",
-    "db:push": "bash scripts/push-to-device.sh"
+    "db:push": "bash scripts/push-to-device.sh",
+    "icons:generate": "bun scripts/make-icons.ts"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
@@ -66,6 +67,7 @@
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.2",
     "expo": "~57.0.9",
+    "expo-alternate-app-icons": "^8.0.0",
     "expo-constants": "~57.0.8",
     "expo-crypto": "~57.0.1",
     "expo-document-picker": "~57.0.1",

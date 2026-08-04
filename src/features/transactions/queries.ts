@@ -25,6 +25,7 @@ export const transactionListQuery = db
     categoryName: categories.name,
     payeeName: payees.name,
     accountId: transactions.accountId,
+    counterAccountId: transactions.counterAccountId,
     categoryId: transactions.categoryId,
   })
   .from(transactions)

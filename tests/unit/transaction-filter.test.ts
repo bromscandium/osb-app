@@ -14,6 +14,7 @@ import { toMicros } from '@/lib/money';
 
 const row = (overrides: Partial<SearchableRow> = {}): SearchableRow => ({
   id: 'tx-1',
+  counterAccountId: null,
   type: 'expense',
   amount: toMicros(-85),
   currency: 'UAH',
