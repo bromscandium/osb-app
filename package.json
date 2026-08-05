@@ -43,15 +43,16 @@
     "test": "bun test",
     "test:unit": "bun test tests/unit",
     "test:db": "bun test tests/db",
+    "test:load": "bun test tests/load",
     "prepare": "husky",
     "db:seed": "bun scripts/seed.ts",
     "db:import": "bun scripts/import-fydb.ts",
     "db:push": "bash scripts/push-to-device.sh",
     "icons:generate": "bun scripts/make-icons.ts",
-    "build:dev": "eas build --profile development --platform android",
-    "build:preview": "eas build --profile preview --platform android",
     "format:check": "prettier --check .",
-    "deadcode": "knip"
+    "deadcode": "knip",
+    "build:apk": "./android/gradlew -p android assembleRelease -PreactNativeArchitectures=arm64-v8a",
+    "build:release": "./android/gradlew -p android assembleRelease"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
@@ -118,6 +119,7 @@
     "eslint": "^9.39.0",
     "eslint-config-expo": "^57.0.1",
     "eslint-plugin-i18next": "^6.1.5",
+    "fishery": "^2.4.0",
     "husky": "^9.1.7",
     "knip": "^6.31.0",
     "lint-staged": "^17.3.0",

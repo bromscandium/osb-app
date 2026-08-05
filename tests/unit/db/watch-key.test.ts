@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { watchKey, watchedTables } from '../../src/lib/db/watch-key';
+import { watchKey, watchedTables } from '../../../src/lib/db/watch-key';
 
 describe('watchKey', () => {
   it('is equal for equal but distinct arrays', () => {

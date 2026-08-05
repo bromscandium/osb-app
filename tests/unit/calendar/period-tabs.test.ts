@@ -24,6 +24,7 @@ import {
 } from '@/features/calendar/summary';
 import { fromMicros, toMicros } from '@/lib/money';
 import type { SearchableRow } from '@/features/transactions/filter';
+import { searchableRow } from '../../fixtures/transactions';
 
 const TODAY = new Date(2026, 7, 15, 12, 0, 0);
 
@@ -167,22 +168,19 @@ describe('tab configuration', () => {
   });
 });
 
-const row = (overrides: Partial<SearchableRow>): SearchableRow => ({
+const base = searchableRow.params({
   id: 'tx',
-  type: 'expense',
   amount: toMicros(-10),
-  currency: 'UAH',
   occurredAt: '2026-08-03T10:00:00.000Z',
-  note: null,
   accountName: 'Cash',
   categoryName: null,
   payeeName: null,
   accountId: 'a',
-  counterAccountId: null,
   categoryId: null,
-  tagNames: [],
-  ...overrides,
 });
+
+const row = (overrides: Partial<SearchableRow>): SearchableRow =>
+  base.build(overrides);
 
 describe('calendar summaries', () => {
   const rows = [

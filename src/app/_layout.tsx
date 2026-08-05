@@ -1,5 +1,5 @@
 import '@/lib/i18n';
-import '../global.css';
+import '../../global.css';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
@@ -23,7 +23,7 @@ import { CustomLoader } from '@/components/customs/CustomLoader';
 import { ToastProvider } from '@/components/customs/CustomToast';
 import { LockGate } from '@/features/security/LockGate';
 import { usePreferencesStore } from '@/store/preferences';
-import migrations from '../drizzle/migrations';
+import migrations from '../../drizzle/migrations';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 2, staleTime: 60_000 } },

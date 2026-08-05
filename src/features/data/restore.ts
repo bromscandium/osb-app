@@ -1,4 +1,3 @@
-import { getTableName, isTable, type Table } from 'drizzle-orm';
 import { Directory, File, Paths } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 import { DevSettings } from 'react-native';
@@ -7,7 +6,7 @@ import { writeMetalsKey } from '@/features/rates/metals';
 import { clearAttempts, clearSecret } from '@/features/security/lock';
 import { DATABASE_NAME, sqlite } from '@/lib/db/client';
 import { ensureLookupData } from '@/lib/db/defaults';
-import * as schema from '@/lib/db/schema';
+import { erasableTables } from '@/lib/db/tables';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 
 const STAGED = `restore-${DATABASE_NAME}`;
@@ -106,14 +105,6 @@ export const reloadAfterRestore = (): boolean => {
 
   DevSettings.reload();
   return true;
-};
-
-export const erasableTables = (): string[] => {
-  const exported: unknown[] = Object.values(schema);
-
-  return exported
-    .filter((value): value is Table => isTable(value))
-    .map((table) => getTableName(table));
 };
 
 export const eraseEverything = async (): Promise<void> => {

@@ -4,6 +4,7 @@
 bun test              # everything
 bun run test:unit     # pure functions only
 bun run test:db       # schema, migrations, constraints
+bun run test:load     # hot paths against twenty thousand transactions
 ```
 
 Tests live under `tests/`, mirroring the shape of the code they cover. They are
@@ -11,9 +12,31 @@ never placed beside sources.
 
 ```
 tests/
-  unit/    pure functions — money, time, category tree, settings data, locales
+  unit/    pure functions, one folder per domain
+    appearance/ budgets/ calendar/ categories/ data/ db/ i18n/ money/
+    navigation/ recurring/ release/ security/ time/ transactions/ widgets/
   db/      migrations, foreign keys, indexes, defaults
+  load/    the hot paths, against a ledger the size of a real one
+  fixtures/ typed factories shared across the suites
 ```
+
+`load/` exists because the app was killed by the heap twice: once on import
+and once on opening the transaction list. Those failures were invisible to a
+suite whose largest input was four rows. The tests build twenty thousand
+transactions and hold each hot path to a time budget — filtering, day
+summaries, the widget snapshot and money formatting. They are deliberately
+generous: they catch an accidental quadratic or an `Intl` constructed per
+row, not a ten-percent regression.
+
+Fixtures are `fishery` factories under `tests/fixtures/`, never random.
+A test that fails once in a hundred runs is worse than no test, so nothing
+draws from a random source; volume comes from the factory's sequence, which
+is deterministic.
+
+A folder under `unit/` names the domain it covers, not the file. `money/`
+holds the branded type, balances and the calculator together, because a
+change to one of them is a change to all three. A flat `unit/` was the
+earlier shape and it stopped saying anything once it passed a dozen files.
 
 ## Runner
 

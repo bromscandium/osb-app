@@ -7,24 +7,20 @@ import {
   queryWords,
   type SearchableRow,
 } from '@/features/transactions/filter';
-import { toMicros } from '@/lib/money';
+import { searchableRow } from '../../fixtures/transactions';
 
-const row = (overrides: Partial<SearchableRow> = {}): SearchableRow => ({
+const base = searchableRow.params({
   id: 'tx',
-  type: 'expense',
-  amount: Number(toMicros(-85)),
-  currency: 'UAH',
   occurredAt: '2026-08-03T10:00:00.000Z',
-  note: null,
   accountName: 'Cash',
   categoryName: 'Groceries',
   payeeName: 'Silpo',
   accountId: 'a',
-  counterAccountId: null,
   categoryId: 'c',
-  tagNames: [],
-  ...overrides,
 });
+
+const row = (overrides: Partial<SearchableRow> = {}): SearchableRow =>
+  base.build(overrides);
 
 describe('query preparation', () => {
   it('splits a query into the words it is looking for', () => {

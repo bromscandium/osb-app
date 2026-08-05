@@ -18,15 +18,15 @@ below:
 
 ## Stack
 
-| Concern         | Choice                            | Rationale                                                          |
-| --------------- | --------------------------------- | ------------------------------------------------------------------ |
-| Framework       | React Native + Expo (SDK managed) | Native feel, one codebase, cloud APK builds without Android Studio |
-| Language        | TypeScript, strict                |                                                                    |
-| Package manager | Bun                               |                                                                    |
-| Navigation      | expo-router                       | File-based routing, deep links for widgets and notifications       |
-| Local database  | SQLite via `expo-sqlite`          | Same engine as the reference app, enables direct import            |
-| Secrets         | `expo-secure-store`               | Android Keystore-backed                                            |
-| Speech          | `expo-speech-recognition`         | New Architecture compatible; wraps the platform recognizer         |
+| Concern         | Choice                            | Rationale                                                    |
+| --------------- | --------------------------------- | ------------------------------------------------------------ |
+| Framework       | React Native + Expo (SDK managed) | Native feel, one codebase, no Android Studio required        |
+| Language        | TypeScript, strict                |                                                              |
+| Package manager | Bun                               |                                                              |
+| Navigation      | expo-router                       | File-based routing, deep links for widgets and notifications |
+| Local database  | SQLite via `expo-sqlite`          | Same engine as the reference app, enables direct import      |
+| Secrets         | `expo-secure-store`               | Android Keystore-backed                                      |
+| Speech          | `expo-speech-recognition`         | New Architecture compatible; wraps the platform recognizer   |
 
 iOS compatibility is written for but **not claimed**: the code avoids
 Android-only APIs and uses `Platform.select` where behaviour diverges, but no
@@ -169,8 +169,7 @@ easy to change. Native code that never changes is native code that never
 breaks the build.
 
 Cost: `NotificationListenerService` does not run under Expo Go. Enabling push
-providers requires a development build (`eas build --profile development`),
-installed once.
+providers requires a real build (`bun run build:apk`), installed once.
 
 **SMS parsing is not implemented and will not be.** Expo exposes no SMS
 reading API, and Google Play restricts SMS permissions to apps registered as

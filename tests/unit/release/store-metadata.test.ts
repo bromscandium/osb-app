@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOT = join(import.meta.dir, '../../fastlane/metadata/android');
+const ROOT = join(import.meta.dir, '../../../fastlane/metadata/android');
 const LOCALES = readdirSync(ROOT);
 
 const LIMITS = {
@@ -47,7 +47,7 @@ describe('Play Store metadata', () => {
 
   it('has a changelog for the current versionCode in every locale', () => {
     const appConfig = JSON.parse(
-      readFileSync(join(import.meta.dir, '../../app.json'), 'utf8'),
+      readFileSync(join(import.meta.dir, '../../../app.json'), 'utf8'),
     ) as { expo: { android: { versionCode: number } } };
 
     const expected = `${appConfig.expo.android.versionCode}.txt`;
@@ -68,7 +68,7 @@ describe('Play Store metadata', () => {
 
 describe('app config', () => {
   const appConfig = JSON.parse(
-    readFileSync(join(import.meta.dir, '../../app.json'), 'utf8'),
+    readFileSync(join(import.meta.dir, '../../../app.json'), 'utf8'),
   ) as {
     expo: {
       version: string;
@@ -77,7 +77,7 @@ describe('app config', () => {
   };
 
   const pkg = JSON.parse(
-    readFileSync(join(import.meta.dir, '../../package.json'), 'utf8'),
+    readFileSync(join(import.meta.dir, '../../../package.json'), 'utf8'),
   ) as { version: string; author: { name: string }; license: string };
 
   it('keeps app.json and package.json versions in step', () => {

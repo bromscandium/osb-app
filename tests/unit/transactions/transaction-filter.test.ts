@@ -11,23 +11,12 @@ import {
   type SearchableRow,
 } from '@/features/transactions/filter';
 import { toMicros } from '@/lib/money';
+import { searchableRow } from '../../fixtures/transactions';
 
-const row = (overrides: Partial<SearchableRow> = {}): SearchableRow => ({
-  id: 'tx-1',
-  counterAccountId: null,
-  type: 'expense',
-  amount: toMicros(-85),
-  currency: 'UAH',
-  occurredAt: '2026-08-03T09:12:44.000Z',
-  note: null,
-  accountName: 'Mono black',
-  categoryName: 'Coffee',
-  payeeName: 'Aroma Kava',
-  accountId: 'account-1',
-  categoryId: 'category-1',
-  tagNames: [],
-  ...overrides,
-});
+const base = searchableRow.params({ id: 'tx-1' });
+
+const row = (overrides: Partial<SearchableRow> = {}): SearchableRow =>
+  base.build(overrides);
 
 describe('matchesQuery', () => {
   it('matches everything when the query is empty', () => {
