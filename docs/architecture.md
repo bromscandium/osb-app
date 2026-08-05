@@ -182,6 +182,29 @@ Pull providers ship first, under Expo Go. Push providers follow, together with
 the move to a development build. The interface above is designed so that this
 is an addition, not a refactor.
 
+## Home-screen widgets
+
+Widgets are rendered by `react-native-android-widget` from React components in
+`src/features/widgets/`, driven by a single `widgetTaskHandler` that branches on
+`props.widgetInfo.widgetName`. Each widget is declared once in the plugin block
+in `app.json`; `expo prebuild` generates the receiver, the provider XML and the
+manifest entry from it, so nothing under `android/` is edited by hand.
+
+Two ship:
+
+- **Summary** — balance, today and this month. It reads the ledger, so when an
+  app lock is set it renders a name and nothing else. This is not configurable:
+  a widget sits outside the lock, and a phone face-up on a table would
+  otherwise show its owner's balance to the room.
+- **QuickAdd** — a "+" that opens `osb://transaction/new`. It reads nothing, so
+  there is no figure to protect and demanding the lock is a preference rather
+  than a rule. `security.widgetLock` decides whether the tap lands on the
+  new-transaction screen or the lock screen first.
+
+The handler runs headless, without the React tree, so it cannot reach zustand
+or a live query. Anything it needs comes from SecureStore or a direct database
+read.
+
 ## Platform support
 
 The codebase targets Android. iOS compatibility is maintained defensively —
