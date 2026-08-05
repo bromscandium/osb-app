@@ -1,4 +1,3 @@
-import { and, eq } from 'drizzle-orm';
 import { File } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 
@@ -27,68 +26,38 @@ import {
   type ImportSummary,
 } from './fydb-mapping';
 import { newId } from '@/lib/id';
+import { batchSize, chunk } from './batching';
 
 const IMPORT_FILE = 'osb-import.db';
 
 type NamedTable = typeof payees | typeof tags;
 
-const upsertNamed = async (
-  table: NamedTable,
-  rawName: string,
-): Promise<string | null> => {
-  const name = rawName.trim();
-  if (!name) return null;
-
-  const existing = await db
-    .select({ id: table.id })
-    .from(table)
-    .where(eq(table.name, name))
-    .limit(1);
-
-  if (existing[0]) return existing[0].id;
-
-  const id = newId();
-  await db.insert(table).values({ id, name });
-  return id;
-};
-
-const upsertCategory = async (
-  rawName: string,
-  kind: CategoryKind,
-  parentId: string | null,
-): Promise<string | null> => {
-  const name = rawName.trim();
-  if (!name) return null;
-
-  const existing = await db
-    .select({ id: categories.id })
-    .from(categories)
-    .where(and(eq(categories.name, name), eq(categories.kind, kind)))
-    .limit(1);
-
-  if (existing[0]) return existing[0].id;
-
-  const id = newId();
-  await db.insert(categories).values({ id, name, kind, parentId });
-
-  return id;
-};
-
-const BATCH = 300;
-
 /**
- * SQLite commits each statement on its own, so two thousand awaited inserts
- * are two thousand fsyncs — and every one of them wakes every live query.
+ * What already exists, read once. Asking the database per row turned a
+ * thousand items into a thousand round trips.
  */
-const chunked = <T>(rows: readonly T[]): T[][] => {
-  const batches: T[][] = [];
+const existingNames = async (table: NamedTable): Promise<Map<string, string>> =>
+  new Map(
+    (await db.select({ id: table.id, name: table.name }).from(table)).map(
+      (row) => [row.name.trim().toLowerCase(), row.id],
+    ),
+  );
 
-  for (let at = 0; at < rows.length; at += BATCH) {
-    batches.push(rows.slice(at, at + BATCH));
-  }
+const existingCategories = async (): Promise<Map<string, string>> =>
+  new Map(
+    (
+      await db
+        .select({
+          id: categories.id,
+          name: categories.name,
+          kind: categories.kind,
+        })
+        .from(categories)
+    ).map((row) => [`${row.kind}:${row.name.trim().toLowerCase()}`, row.id]),
+  );
 
-  return batches;
-};
+const TRANSACTION_BATCH = batchSize(24);
+const NARROW_BATCH = batchSize(4);
 
 interface Row {
   [column: string]: string | number | null;
@@ -165,6 +134,57 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
       summary.accounts += 1;
     }
 
+    const knownPayees = await existingNames(payees);
+    const knownTags = await existingNames(tags);
+    const knownCategories = await existingCategories();
+
+    const newPayees: { id: string; name: string }[] = [];
+    const newTags: { id: string; name: string }[] = [];
+    const newCategories: {
+      id: string;
+      name: string;
+      kind: CategoryKind;
+      parentId: string | null;
+    }[] = [];
+
+    const takeNamed = (
+      known: Map<string, string>,
+      queue: { id: string; name: string }[],
+      rawName: string,
+    ): string | null => {
+      const name = rawName.trim();
+      if (!name) return null;
+
+      const key = name.toLowerCase();
+      const found = known.get(key);
+      if (found) return found;
+
+      const id = newId();
+      known.set(key, id);
+      queue.push({ id, name });
+
+      return id;
+    };
+
+    const takeCategory = (
+      rawName: string,
+      kind: CategoryKind,
+      parentId: string | null,
+    ): string | null => {
+      const name = rawName.trim();
+      if (!name) return null;
+
+      const key = `${kind}:${name.toLowerCase()}`;
+      const found = knownCategories.get(key);
+      if (found) return found;
+
+      const id = newId();
+      knownCategories.set(key, id);
+      newCategories.push({ id, name, kind, parentId });
+
+      return id;
+    };
+
     const parentIds = new Map<number, string>();
     const parentKinds = new Map<number, CategoryKind>();
 
@@ -178,7 +198,7 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
       const kind = mapCategoryKind(row.categoryGroupID);
       parentKinds.set(row.parentCategoryTableID, kind);
 
-      const id = await upsertCategory(row.parentCategoryName, kind, null);
+      const id = takeCategory(row.parentCategoryName, kind, null);
       if (!id) continue;
 
       parentIds.set(row.parentCategoryTableID, id);
@@ -195,7 +215,7 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
       if (!parentId) continue;
 
       const kind = parentKinds.get(row.parentCategoryID) ?? 'expense';
-      const id = await upsertCategory(row.childCategoryName, kind, parentId);
+      const id = takeCategory(row.childCategoryName, kind, parentId);
       if (!id) continue;
 
       categoryIds.set(row.categoryTableID, id);
@@ -206,7 +226,7 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
     for (const row of query<{ itemTableID: number; itemName: string }>(
       'SELECT * FROM ITEMTABLE WHERE itemName IS NOT NULL AND itemName <> ""',
     )) {
-      const id = await upsertNamed(payees, row.itemName);
+      const id = takeNamed(knownPayees, newPayees, row.itemName);
       if (!id) continue;
 
       payeeIds.set(row.itemTableID, id);
@@ -217,11 +237,23 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
     for (const row of query<{ labelName: string }>(
       'SELECT DISTINCT labelName FROM LABELSTABLE WHERE labelName IS NOT NULL',
     )) {
-      const id = await upsertNamed(tags, row.labelName);
+      const id = takeNamed(knownTags, newTags, row.labelName);
       if (!id) continue;
 
       tagIds.set(row.labelName, id);
       summary.tags += 1;
+    }
+
+    for (const batch of chunk(newCategories, NARROW_BATCH)) {
+      await db.insert(categories).values(batch);
+    }
+
+    for (const batch of chunk(newPayees, NARROW_BATCH)) {
+      await db.insert(payees).values(batch);
+    }
+
+    for (const batch of chunk(newTags, NARROW_BATCH)) {
+      await db.insert(tags).values(batch);
     }
 
     const transactionIds = new Map<number, string>();
@@ -277,7 +309,7 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
       summary.transactions += 1;
     }
 
-    for (const batch of chunked(pending)) {
+    for (const batch of chunk(pending, TRANSACTION_BATCH)) {
       await db.insert(transactions).values(batch);
     }
 
@@ -297,7 +329,7 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
       summary.tagLinks += 1;
     }
 
-    for (const batch of chunked(links)) {
+    for (const batch of chunk(links, NARROW_BATCH)) {
       await db.insert(transactionTags).values(batch).onConflictDoNothing();
     }
 

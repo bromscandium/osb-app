@@ -11,10 +11,17 @@ export interface LiveResult<T> {
 }
 
 /**
+ * A burst of writes is one change, not a thousand. An import writes every row
+ * it reads, and re-running a two-thousand-row query per row starves the thread
+ * that has to finish the import.
+ */
+const COALESCE_MS = 150;
+
+/**
  * Drizzle's own live query listens to the table a query selects FROM and no
  * other, so a balance derived from transactions never moved when one was
- * written. This takes the tables a query actually depends on and re-runs when
- * any of them changes.
+ * written. This takes the tables a query actually depends on, and settles
+ * before re-reading.
  */
 export const useLiveData = <T>(
   build: () => Runnable<T>,
@@ -28,6 +35,7 @@ export const useLiveData = <T>(
 
   useEffect(() => {
     let live = true;
+    let timer: ReturnType<typeof setTimeout> | null = null;
 
     const run = () => {
       build().then((rows) => {
@@ -35,14 +43,25 @@ export const useLiveData = <T>(
       });
     };
 
+    const schedule = () => {
+      if (timer !== null) clearTimeout(timer);
+
+      timer = setTimeout(() => {
+        timer = null;
+        if (live) run();
+      }, COALESCE_MS);
+    };
+
     run();
 
     const listener = addDatabaseChangeListener(({ tableName }) => {
-      if (watched.has(tableName)) run();
+      if (watched.has(tableName)) schedule();
     });
 
     return () => {
       live = false;
+      if (timer !== null) clearTimeout(timer);
+
       listener.remove();
       setError(undefined);
     };
