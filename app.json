@@ -2,7 +2,7 @@
   "expo": {
     "name": "OSB",
     "slug": "osbapp",
-    "version": "1.0.1",
+    "version": "1.1.0-dev.1",
     "orientation": "portrait",
     "scheme": "osb",
     "userInterfaceStyle": "automatic",
@@ -16,7 +16,7 @@
         "backgroundColor": "#0A0A0A"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 2,
+      "versionCode": 3,
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.USE_BIOMETRIC"
@@ -124,6 +124,16 @@
               "previewImage": "./assets/icon.png",
               "resizeMode": "horizontal|vertical",
               "updatePeriodMillis": 1800000
+            },
+            {
+              "name": "QuickAdd",
+              "label": "OSB add",
+              "minWidth": "56dp",
+              "minHeight": "56dp",
+              "description": "Add a transaction",
+              "previewImage": "./assets/icon.png",
+              "resizeMode": "none",
+              "updatePeriodMillis": 0
             }
           ]
         }

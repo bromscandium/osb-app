@@ -52,11 +52,11 @@ export const CustomMonthGrid = ({
     const direction = ordinal >= previous.current ? 1 : -1;
     previous.current = ordinal;
 
-    slide.setValue(direction * width * 0.25);
+    slide.setValue(direction * width);
 
     const animation = Animated.timing(slide, {
       toValue: 0,
-      duration: 220,
+      duration: 260,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: true,
     });
@@ -69,33 +69,40 @@ export const CustomMonthGrid = ({
   const weeks = useMemo(() => buildMonth(month), [month]);
   const labels = useMemo(() => weekdayLabels(locale), [locale]);
 
+  const title = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        month: 'long',
+        year: 'numeric',
+      }).format(month),
+    [locale, month],
+  );
+
   return (
-    <View>
+    <View className="overflow-hidden">
       <View className="flex-row items-center">
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="<"
           onPress={() => onMonthChange(addMonths(month, -1))}
-          className="h-10 w-10 items-center justify-center rounded-lg active:opacity-70"
+          className="h-10 w-10 items-center justify-center rounded-full active:opacity-70"
         >
           <ChevronLeft color={theme.foreground} size={20} />
         </Pressable>
 
-        <View className="flex-1 items-center">
-          <Text variant="subheading">
-            {new Intl.DateTimeFormat(locale, {
-              month: 'long',
-              year: 'numeric',
-            }).format(month)}
-          </Text>
+        <Animated.View
+          className="flex-1 items-center overflow-hidden"
+          style={{ transform: [{ translateX: slide }] }}
+        >
+          <Text variant="subheading">{title}</Text>
           {subtitle ? <Text variant="caption">{subtitle}</Text> : null}
-        </View>
+        </Animated.View>
 
         <Pressable
           accessibilityRole="button"
           accessibilityLabel=">"
           onPress={() => onMonthChange(addMonths(month, 1))}
-          className="h-10 w-10 items-center justify-center rounded-lg active:opacity-70"
+          className="h-10 w-10 items-center justify-center rounded-full active:opacity-70"
         >
           <ChevronRight color={theme.foreground} size={20} />
         </Pressable>
@@ -109,15 +116,7 @@ export const CustomMonthGrid = ({
         ))}
       </View>
 
-      <Animated.View
-        style={{
-          transform: [{ translateX: slide }],
-          opacity: slide.interpolate({
-            inputRange: [-width * 0.25, 0, width * 0.25],
-            outputRange: [0, 1, 0],
-          }),
-        }}
-      >
+      <Animated.View style={{ transform: [{ translateX: slide }] }}>
         {weeks.map((week) => (
           <View key={week[0]?.key} className="flex-row">
             {week.map((day) => {

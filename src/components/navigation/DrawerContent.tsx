@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 
-import { AuthorMark } from '@/components/navigation/AuthorMark';
+import { OsbLogo } from '@/components/brand/OsbLogo';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { Icon } from '@/components/icons/icon';
 import { Text } from '@/components/ui/text';
@@ -109,7 +109,7 @@ const DrawerContentView = ({ state, navigation }: Props) => {
         className="mx-2 mt-auto flex-row items-center border-t border-border px-3 active:opacity-70"
       >
         <View className="flex-row items-center gap-2">
-          <AuthorMark size={22} />
+          <OsbLogo width={34} />
           <Text variant="caption">
             {t('about.madeByPrefix')}
             <Text variant="caption" tone="primary">

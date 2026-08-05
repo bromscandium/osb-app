@@ -9,6 +9,7 @@ import { transactionListQuery } from '@/features/transactions/queries';
 import { DEFAULT_BASE_CURRENCY, formatMoney, microsFromRaw } from '@/lib/money';
 import { getLockSettings } from '@/features/security/lock';
 import { LockedWidget } from './LockedWidget';
+import { QuickAddWidget } from './QuickAddWidget';
 import { SummaryWidget } from './SummaryWidget';
 import { buildSnapshot } from './snapshot';
 
@@ -22,10 +23,27 @@ const PALETTE: {
   muted: '#9A9A9A',
 };
 
+const ACCENT: ColorProp = '#14B8A6';
+const ON_ACCENT: ColorProp = '#04201C';
+const QUICK_ADD_URI = 'osb://transaction/new';
+
 export const widgetTaskHandler = async (props: WidgetTaskHandlerProps) => {
   const lock = await getLockSettings();
+  const locked = lock.lockEnabled && lock.hasSecret;
 
-  if (lock.lockEnabled && lock.hasSecret) {
+  if (props.widgetInfo.widgetName === 'QuickAdd') {
+    props.renderWidget(
+      <QuickAddWidget
+        accent={ACCENT}
+        onAccent={ON_ACCENT}
+        uri={locked && lock.widgetLock ? 'osb://' : QUICK_ADD_URI}
+      />,
+    );
+
+    return;
+  }
+
+  if (locked) {
     props.renderWidget(
       <LockedWidget label="OSB" hint="Locked" colors={PALETTE} />,
     );

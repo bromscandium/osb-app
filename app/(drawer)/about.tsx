@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CustomSection } from '@/components/customs/CustomSection';
-import { AuthorMark } from '@/components/navigation/AuthorMark';
+import { OsbLogo } from '@/components/brand/OsbLogo';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { LAYOUT } from '@/lib/spacing';
@@ -40,7 +40,7 @@ const AboutScreen = () => {
 
         <CustomSection title={t('about.author')}>
           <View className="flex-row items-center gap-2 py-2">
-            <AuthorMark size={28} />
+            <OsbLogo width={44} />
             <Text className="flex-1">{AUTHOR}</Text>
             <Text variant="caption">{t('about.maintainer')}</Text>
           </View>

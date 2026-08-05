@@ -21,7 +21,11 @@ import {
   TRACKED_CRYPTO,
   type AssetKind,
 } from '@/features/rates/assets';
-import { readMetalsKey, writeMetalsKey } from '@/features/rates/metals';
+import {
+  fetchMetalRates,
+  readMetalsKey,
+  writeMetalsKey,
+} from '@/features/rates/metals';
 import { LAYOUT } from '@/lib/spacing';
 import { usePreferencesStore } from '@/store/preferences';
 import { useRatesStore } from '@/store/rates';
@@ -48,7 +52,28 @@ const CurrencyScreen = () => {
 
   const [kind, setKind] = useState<AssetKind>('fiat');
   const [metalsKey, setMetalsKey] = useState('');
+  const [checking, setChecking] = useState(false);
   const [query, setQuery] = useState('');
+
+  const checkMetalsKey = async () => {
+    setChecking(true);
+    await writeMetalsKey(metalsKey);
+
+    try {
+      const rates = await fetchMetalRates(baseCurrency);
+
+      toast(
+        Object.keys(rates).length > 0
+          ? t('currency.metalsKeyValid')
+          : t('currency.metalsKeyInvalid'),
+        Object.keys(rates).length > 0 ? 'success' : 'error',
+      );
+    } catch {
+      toast(t('currency.metalsKeyInvalid'), 'error');
+    } finally {
+      setChecking(false);
+    }
+  };
 
   useEffect(() => {
     void readMetalsKey().then((stored) => setMetalsKey(stored ?? ''));
@@ -143,6 +168,12 @@ const CurrencyScreen = () => {
                 onChangeText={setMetalsKey}
                 onBlur={() => void writeMetalsKey(metalsKey)}
                 placeholder={t('currency.metalsKey')}
+              />
+              <Button
+                variant="outline"
+                disabled={checking || metalsKey.trim().length === 0}
+                label={t('currency.metalsCheck')}
+                onPress={() => void checkMetalsKey()}
               />
             </View>
           ) : null}

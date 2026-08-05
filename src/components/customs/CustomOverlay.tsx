@@ -20,8 +20,9 @@ interface Props {
   className?: string;
 }
 
-const FADE_IN = 200;
-const FADE_OUT = 140;
+const FADE_IN = 280;
+const FADE_OUT = 180;
+const RISE = 28;
 
 export const CustomOverlay = ({
   visible,
@@ -56,9 +57,15 @@ export const CustomOverlay = ({
     opacity: progress,
     transform: [
       {
+        translateY: progress.interpolate({
+          inputRange: [0, 1],
+          outputRange: [RISE, 0],
+        }),
+      },
+      {
         scale: progress.interpolate({
           inputRange: [0, 1],
-          outputRange: [0.96, 1],
+          outputRange: [0.98, 1],
         }),
       },
     ],

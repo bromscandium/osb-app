@@ -12,6 +12,7 @@ const KEYS = {
   kind: 'security.secretKind',
   lockEnabled: 'security.lockEnabled',
   biometrics: 'security.biometricsEnabled',
+  widgetLock: 'security.widgetLock',
   failures: 'security.failedAttempts',
   lastFailureAt: 'security.lastFailureAt',
 } as const;
@@ -19,6 +20,7 @@ const KEYS = {
 export interface LockSettings {
   lockEnabled: boolean;
   biometricsEnabled: boolean;
+  widgetLock: boolean;
   hasSecret: boolean;
   kind: SecretKind | null;
 }
@@ -54,16 +56,19 @@ export const getBiometricSupport = async (): Promise<BiometricSupport> => {
 };
 
 export const getLockSettings = async (): Promise<LockSettings> => {
-  const [lockEnabled, biometricsEnabled, secret, kind] = await Promise.all([
-    readFlag(KEYS.lockEnabled),
-    readFlag(KEYS.biometrics),
-    SecureStore.getItemAsync(KEYS.secret),
-    SecureStore.getItemAsync(KEYS.kind),
-  ]);
+  const [lockEnabled, biometricsEnabled, widgetLock, secret, kind] =
+    await Promise.all([
+      readFlag(KEYS.lockEnabled),
+      readFlag(KEYS.biometrics),
+      readFlag(KEYS.widgetLock),
+      SecureStore.getItemAsync(KEYS.secret),
+      SecureStore.getItemAsync(KEYS.kind),
+    ]);
 
   return {
     lockEnabled,
     biometricsEnabled,
+    widgetLock,
     hasSecret: secret !== null,
     kind: kind === 'pin' || kind === 'password' ? kind : null,
   };
@@ -160,6 +165,9 @@ export const clearSecret = async (): Promise<void> => {
 
 export const setBiometricsEnabled = (value: boolean): Promise<void> =>
   writeFlag(KEYS.biometrics, value);
+
+export const setWidgetLock = (value: boolean): Promise<void> =>
+  writeFlag(KEYS.widgetLock, value);
 
 export const authenticate = async (reason: string): Promise<boolean> => {
   const { available, enrolled } = await getBiometricSupport();

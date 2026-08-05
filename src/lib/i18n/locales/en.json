@@ -381,7 +381,11 @@
     "removeTitle": "Remove the lock",
     "removeHint": "Enter your PIN or password. Biometrics are not accepted here.",
     "remove": "Remove",
-    "lockedOut": "Too many attempts. Try again in {{seconds}}s."
+    "lockedOut": "Too many attempts. Try again in {{seconds}}s.",
+    "widgets": "Widgets",
+    "widgetLock": "Lock widgets",
+    "widgetLockHint": "The quick-add widget opens the lock screen first instead of going straight to a new transaction.",
+    "widgetLockNeedsLock": "Set an app lock first."
   },
   "settings": {
     "title": "Settings",
@@ -489,7 +493,10 @@
     "noMetals": "Add a key to see metal prices.",
     "metalsKey": "metals-api.com key",
     "metalsKeyHint": "Gold and silver need a paid source. The key is kept in this device’s keystore, but metals-api accepts it only in the request URL, so it reaches their logs. Use a key you can revoke.",
-    "currentHint": "Everything is totalled in this currency."
+    "currentHint": "Everything is totalled in this currency.",
+    "metalsCheck": "Check key",
+    "metalsKeyValid": "Key works — metal prices are available.",
+    "metalsKeyInvalid": "metals-api rejected this key."
   },
   "errors": {
     "migrationFailed": "Database migration failed"

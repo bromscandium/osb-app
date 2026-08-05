@@ -16,6 +16,7 @@ import {
   getBiometricSupport,
   getLockSettings,
   setBiometricsEnabled,
+  setWidgetLock,
 } from '@/features/security/lock';
 
 const SecurityScreen = () => {
@@ -105,6 +106,22 @@ const SecurityScreen = () => {
             disabled={!biometricsUsable}
             onValueChange={(value) => {
               void setBiometricsEnabled(value).then(invalidate);
+            }}
+          />
+        </CustomSection>
+
+        <CustomSection title={t('security.widgets')}>
+          <CustomToggleRow
+            label={t('security.widgetLock')}
+            hint={
+              lockEnabled
+                ? t('security.widgetLockHint')
+                : t('security.widgetLockNeedsLock')
+            }
+            value={settings?.widgetLock ?? false}
+            disabled={!lockEnabled}
+            onValueChange={(value) => {
+              void setWidgetLock(value).then(invalidate);
             }}
           />
         </CustomSection>
