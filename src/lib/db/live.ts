@@ -1,6 +1,8 @@
 import { addDatabaseChangeListener } from 'expo-sqlite';
 import { useEffect, useMemo, useState } from 'react';
 
+import { watchKey, watchedTables } from './watch-key';
+
 interface Runnable<T> {
   then: (resolve: (rows: T) => void) => unknown;
 }
@@ -10,19 +12,8 @@ export interface LiveResult<T> {
   error: Error | undefined;
 }
 
-/**
- * A burst of writes is one change, not a thousand. An import writes every row
- * it reads, and re-running a two-thousand-row query per row starves the thread
- * that has to finish the import.
- */
 const COALESCE_MS = 150;
 
-/**
- * Drizzle's own live query listens to the table a query selects FROM and no
- * other, so a balance derived from transactions never moved when one was
- * written. This takes the tables a query actually depends on, and settles
- * before re-reading.
- */
 export const useLiveData = <T>(
   build: () => Runnable<T>,
   tables: readonly string[],
@@ -31,7 +22,8 @@ export const useLiveData = <T>(
   const [data, setData] = useState<T>();
   const [error, setError] = useState<Error>();
 
-  const watched = useMemo(() => new Set(tables), [tables]);
+  const key = watchKey(tables);
+  const watched = useMemo(() => watchedTables(key), [key]);
 
   useEffect(() => {
     let live = true;
