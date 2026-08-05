@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { CustomGuard } from '@/features/security/CustomGuard';
-import { CustomLoader } from '@/components/customs/CustomLoader';
+import { CustomBusyOverlay } from '@/components/customs/CustomBusyOverlay';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { useToast } from '@/components/customs/CustomToast';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
@@ -182,7 +182,7 @@ const ImportExportScreen = () => {
           />
         </CustomSection>
 
-        {busy ? <CustomLoader size={32} /> : null}
+        <CustomBusyOverlay visible={busy} />
       </View>
     </DrawerScreen>
   );

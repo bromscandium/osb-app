@@ -1,16 +1,21 @@
 import Drawer from 'expo-router/drawer';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useWindowDimensions } from 'react-native';
 
 import { useDailyRates } from '@/features/rates/useDailyRates';
 import { useDueRecurrences } from '@/features/recurring/useDueRecurrences';
 import { DrawerContent } from '@/components/navigation/DrawerContent';
 import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
+import { EDGE_SWIPE_WIDTH } from '@/features/navigation/drawer-swipe';
+import { useNavigationStore } from '@/store/navigation';
 import { useTheme } from '@/lib/theme';
 
 const DrawerLayout = () => {
   const { t } = useTranslation();
   const theme = useTheme();
+  const { width } = useWindowDimensions();
+  const atFirstTab = useNavigationStore((store) => store.atFirstTab);
 
   useDailyRates(true);
   useDueRecurrences();
@@ -28,16 +33,24 @@ const DrawerLayout = () => {
       sceneStyle: { backgroundColor: theme.background },
       drawerStyle: { backgroundColor: theme.card },
       drawerType: 'slide' as const,
-      swipeEdgeWidth: 80,
+      swipeEdgeWidth: width,
       swipeMinDistance: 20,
       drawerStatusBarAnimation: 'fade' as const,
     }),
-    [theme.background, theme.card],
+    [theme.background, theme.card, width],
+  );
+
+  const tabsOptions = useMemo(
+    () => ({
+      headerShown: false,
+      swipeEdgeWidth: atFirstTab ? width : EDGE_SWIPE_WIDTH,
+    }),
+    [atFirstTab, width],
   );
 
   return (
     <Drawer drawerContent={renderContent} screenOptions={screenOptions}>
-      <Drawer.Screen name="(tabs)" options={{ headerShown: false }} />
+      <Drawer.Screen name="(tabs)" options={tabsOptions} />
       {DRAWER_GROUPS.flatMap((group) => group.entries)
         .filter((entry) => entry.name !== '(tabs)' && !entry.href)
         .map((entry) => (

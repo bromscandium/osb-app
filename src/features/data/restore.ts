@@ -1,3 +1,4 @@
+import { getTableName, isTable, type Table } from 'drizzle-orm';
 import { Directory, File, Paths } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 import { DevSettings } from 'react-native';
@@ -5,6 +6,8 @@ import { DevSettings } from 'react-native';
 import { writeMetalsKey } from '@/features/rates/metals';
 import { clearAttempts, clearSecret } from '@/features/security/lock';
 import { DATABASE_NAME, sqlite } from '@/lib/db/client';
+import { ensureLookupData } from '@/lib/db/defaults';
+import * as schema from '@/lib/db/schema';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 
 const STAGED = `restore-${DATABASE_NAME}`;
@@ -105,17 +108,27 @@ export const reloadAfterRestore = (): boolean => {
   return true;
 };
 
-/**
- * Removes every copy, not only the live one. An export in the cache, a staged
- * restore left behind by a failure, or the secret in the keystore all outlive
- * a database file, and a user who was told their data is gone would be wrong.
- */
+export const erasableTables = (): string[] => {
+  const exported: unknown[] = Object.values(schema);
+
+  return exported
+    .filter((value): value is Table => isTable(value))
+    .map((table) => getTableName(table));
+};
+
 export const eraseEverything = async (): Promise<void> => {
   const directory = sqliteDirectory();
 
-  sqlite.closeSync();
+  const statements = erasableTables()
+    .map((table) => `DELETE FROM "${table}";`)
+    .join(' ');
 
-  for (const name of [DATABASE_NAME, STAGED, PREVIOUS]) {
+  sqlite.execSync('PRAGMA foreign_keys = OFF;');
+  sqlite.execSync(`BEGIN; ${statements} COMMIT;`);
+  sqlite.execSync('PRAGMA foreign_keys = ON;');
+  sqlite.execSync('VACUUM;');
+
+  for (const name of [STAGED, PREVIOUS]) {
     for (const file of databaseFiles(directory, name)) {
       if (file.exists) file.delete();
     }
@@ -133,4 +146,5 @@ export const eraseEverything = async (): Promise<void> => {
   await clearSecret();
   await clearAttempts();
   await writeMetalsKey('');
+  await ensureLookupData();
 };

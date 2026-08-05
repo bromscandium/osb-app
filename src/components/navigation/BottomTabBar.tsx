@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons/icon';
 import { Text } from '@/components/ui/text';
+import { useReportTabIndex } from '@/features/navigation/drawer-swipe';
 import { definitionFor } from '@/features/navigation/tab-config';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';
 import { useTheme } from '@/lib/theme';
@@ -21,6 +22,8 @@ export const BottomTabBar = ({ state, navigation }: Props) => {
   const visibleTabs = usePreferencesStore((store) => store.visibleTabs);
 
   const activeName = state.routeNames[state.index];
+
+  useReportTabIndex(state.index);
 
   return (
     <View
