@@ -13,11 +13,11 @@ export interface TransactionRow {
   payeeName: string | null;
 }
 
-export interface DaySection {
+export interface DaySection<Row extends TransactionRow = TransactionRow> {
   key: string;
   date: string;
   total: Micros;
-  data: TransactionRow[];
+  data: Row[];
 }
 
 export const dayKey = (isoTimestamp: string): string =>
@@ -26,8 +26,10 @@ export const dayKey = (isoTimestamp: string): string =>
 const byNewestFirst = (a: TransactionRow, b: TransactionRow): number =>
   b.occurredAt.localeCompare(a.occurredAt);
 
-export const groupByDay = (rows: readonly TransactionRow[]): DaySection[] => {
-  const byDay = new Map<string, TransactionRow[]>();
+export const groupByDay = <Row extends TransactionRow>(
+  rows: readonly Row[],
+): DaySection<Row>[] => {
+  const byDay = new Map<string, Row[]>();
 
   for (const row of rows) {
     const key = dayKey(row.occurredAt);

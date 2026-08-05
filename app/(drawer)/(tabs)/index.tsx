@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SectionList, View } from 'react-native';
 
@@ -40,6 +40,7 @@ const TransactionsScreen = () => {
   const patchFilter = useFilterStore((state) => state.patch);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [limit, setLimit] = useState(PAGE_SIZE);
+  const canLoadMore = useRef(false);
 
   const { data } = useLiveData(
     () => transactionListQuery,
@@ -65,22 +66,6 @@ const TransactionsScreen = () => {
     [data],
   );
 
-  const tagsById = useMemo(
-    () => new Map(rows.map((row) => [row.id, row.tagNames])),
-    [rows],
-  );
-
-  const counterById = useMemo(
-    () =>
-      new Map(
-        rows.map((row) => [
-          row.id,
-          accountNames.get(row.counterAccountId ?? '') ?? null,
-        ]),
-      ),
-    [rows, accountNames],
-  );
-
   const settledFilter = useDebounced(filter);
 
   const filtered = useMemo(
@@ -101,12 +86,18 @@ const TransactionsScreen = () => {
   const filterCount = activeFilterCount(filter);
   const searching = isFilterActive(filter);
 
+  const dayFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'long',
+      }),
+    [locale],
+  );
+
   const formatDay = (day: string) =>
-    new Intl.DateTimeFormat(locale, {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'long',
-    }).format(new Date(`${day}T00:00:00`));
+    dayFormatter.format(new Date(`${day}T00:00:00`));
 
   return (
     <Screen
@@ -133,12 +124,23 @@ const TransactionsScreen = () => {
           contentContainerStyle={{ paddingBottom: SEARCH_BAR_HEIGHT + 96 }}
           contentContainerClassName="px-4"
           stickySectionHeadersEnabled={false}
+          initialNumToRender={12}
+          maxToRenderPerBatch={12}
+          windowSize={7}
+          removeClippedSubviews
           onEndReachedThreshold={0.4}
-          onEndReached={() =>
-            setLimit((current) =>
-              current < filtered.length ? current + PAGE_SIZE : current,
-            )
-          }
+          onMomentumScrollBegin={() => {
+            canLoadMore.current = true;
+          }}
+          onEndReached={() => {
+            // Without this gate the list keeps calling back while it settles,
+            // growing the window until the app runs out of memory.
+            if (!canLoadMore.current) return;
+            if (visible.length >= filtered.length) return;
+
+            canLoadMore.current = false;
+            setLimit((current) => current + PAGE_SIZE);
+          }}
           ListFooterComponent={
             filtered.length > visible.length ? (
               <View className="items-center py-4">
@@ -162,8 +164,8 @@ const TransactionsScreen = () => {
             <CustomTransactionRow
               row={item}
               locale={locale}
-              tagNames={tagsById.get(item.id)}
-              counterAccountName={counterById.get(item.id)}
+              tagNames={item.tagNames}
+              counterAccountName={accountNames.get(item.counterAccountId ?? '')}
               onPress={() => router.push(`/transaction/${item.id}`)}
             />
           )}

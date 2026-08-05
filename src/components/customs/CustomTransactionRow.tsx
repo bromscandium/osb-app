@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
@@ -16,7 +17,7 @@ interface Props {
   onPress: () => void;
 }
 
-export const CustomTransactionRow = ({
+const TransactionRowView = ({
   row,
   locale,
   counterAccountName,
@@ -51,3 +52,5 @@ export const CustomTransactionRow = ({
     </Text>
   </Pressable>
 );
+
+export const CustomTransactionRow = memo(TransactionRowView);

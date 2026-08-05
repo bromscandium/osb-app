@@ -8,6 +8,36 @@ interface FormatOptions {
   maximumFractionDigits?: number;
 }
 
+/**
+ * Building an Intl.NumberFormat costs far more than using one, and a list of
+ * two thousand rows builds one per row per render. They are kept by the shape
+ * that defines them.
+ */
+const formatters = new Map<string, Intl.NumberFormat>();
+
+const formatterFor = (
+  locale: string,
+  currency: string,
+  signDisplay: Intl.NumberFormatOptions['signDisplay'],
+  maximumFractionDigits: number,
+): Intl.NumberFormat => {
+  const key = `${locale}|${currency}|${signDisplay}|${maximumFractionDigits}`;
+  const known = formatters.get(key);
+  if (known) return known;
+
+  const made = new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    signDisplay,
+    minimumFractionDigits: 0,
+    maximumFractionDigits,
+  });
+
+  formatters.set(key, made);
+
+  return made;
+};
+
 export const formatMoney = (
   amount: Micros,
   currency: string,
@@ -19,13 +49,12 @@ export const formatMoney = (
     maximumFractionDigits = 2,
   } = options;
 
-  return new Intl.NumberFormat(locale, {
-    style: 'currency',
+  return formatterFor(
+    locale,
     currency,
     signDisplay,
-    minimumFractionDigits: 0,
     maximumFractionDigits,
-  }).format(fromMicros(amount));
+  ).format(fromMicros(amount));
 };
 
 export const formatAmountInput = (amount: Micros): string =>
