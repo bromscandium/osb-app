@@ -9,6 +9,7 @@ export const searchableRow = Factory.define<SearchableRow>(({ sequence }) => ({
   type: 'expense',
   amount: toMicros(-85),
   currency: 'UAH',
+  fxRate: 1,
   occurredAt: '2026-08-03T09:12:44.000Z',
   note: null,
   accountName: 'Mono black',

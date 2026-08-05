@@ -1,10 +1,11 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, View } from 'react-native';
+import { View } from 'react-native';
 
 import { CustomMonthGrid } from '@/components/customs/CustomMonthGrid';
 import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
+import { ListArea } from '@/components/layout/scroll-area';
 import { Screen } from '@/components/layout/screen';
 import { tabTitleKey } from '@/features/navigation/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
@@ -111,7 +112,7 @@ const CalendarScreen = () => {
           hint={t('calendar.emptyHint')}
         />
       ) : (
-        <FlatList
+        <ListArea
           data={dayRows}
           keyExtractor={(item) => item.id}
           contentContainerClassName="px-4 pb-28"
@@ -119,6 +120,7 @@ const CalendarScreen = () => {
             <CustomTransactionRow
               row={item}
               locale={locale}
+              baseCurrency={baseCurrency}
               onPress={() => router.push(`/transaction/${item.id}`)}
             />
           )}

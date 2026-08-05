@@ -6,6 +6,7 @@ export interface TransactionRow {
   type: TransactionType;
   amount: number;
   currency: string;
+  fxRate: number;
   occurredAt: string;
   note: string | null;
   accountName: string | null;

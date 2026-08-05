@@ -22,6 +22,7 @@ import { usePreferencesStore } from '@/store/preferences';
 
 const ImportExportScreen = () => {
   const { t } = useTranslation();
+  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
   const setBaseCurrency = usePreferencesStore((state) => state.setBaseCurrency);
   const [busy, setBusy] = useState(false);
   const [erasing, setErasing] = useState(false);
@@ -117,7 +118,7 @@ const ImportExportScreen = () => {
                 console.log('[data] picked', picked?.uri);
                 if (!picked) return null;
 
-                const summary = await importBluecoins(picked);
+                const summary = await importBluecoins(picked, baseCurrency);
                 if (summary.baseCurrency) {
                   await setBaseCurrency(summary.baseCurrency);
                 }

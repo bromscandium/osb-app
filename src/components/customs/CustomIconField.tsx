@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/icon';
+import { ScrollArea } from '@/components/layout/scroll-area';
 import type { IconName } from '@/components/icons/names';
 import { CustomOverlay } from '@/components/customs/CustomOverlay';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
+
+const ICON_LIST_HEIGHT = 380;
 
 interface Props {
   label: string;
@@ -79,7 +82,7 @@ export const CustomIconField = ({
           />
         </View>
 
-        <ScrollView style={{ flexShrink: 1 }}>
+        <ScrollArea style={{ maxHeight: ICON_LIST_HEIGHT }}>
           <View className="flex-row flex-wrap justify-center gap-3">
             {matching.map((name) => {
               const active = name === value;
@@ -104,7 +107,7 @@ export const CustomIconField = ({
               );
             })}
           </View>
-        </ScrollView>
+        </ScrollArea>
       </CustomOverlay>
     </View>
   );

@@ -224,8 +224,8 @@
             {
               "name": "QuickAdd",
               "label": "OSB add",
-              "minWidth": "56dp",
-              "minHeight": "56dp",
+              "minWidth": "72dp",
+              "minHeight": "72dp",
               "description": "Add a transaction",
               "previewImage": "./assets/icon.png",
               "resizeMode": "none",

@@ -7,6 +7,8 @@ interface Props {
   uri: string;
 }
 
+const DIAMETER = 56;
+
 export const QuickAddWidget = ({ accent, onAccent, uri }: Props) => (
   <FlexWidget
     style={{
@@ -15,15 +17,26 @@ export const QuickAddWidget = ({ accent, onAccent, uri }: Props) => (
       flexDirection: 'column',
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: accent,
-      borderRadius: 28,
+      backgroundColor: '#00000000',
     }}
     clickAction="OPEN_URI"
     clickActionData={{ uri }}
   >
-    <TextWidget
-      text="+"
-      style={{ fontSize: 34, fontWeight: 'bold', color: onAccent }}
-    />
+    <FlexWidget
+      style={{
+        height: DIAMETER,
+        width: DIAMETER,
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: accent,
+        borderRadius: DIAMETER / 2,
+      }}
+    >
+      <TextWidget
+        text="+"
+        style={{ fontSize: 34, fontWeight: 'bold', color: onAccent }}
+      />
+    </FlexWidget>
   </FlexWidget>
 );

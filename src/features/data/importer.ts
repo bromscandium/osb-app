@@ -74,7 +74,10 @@ const discardStagedDatabase = () => {
   if (target.exists) target.delete();
 };
 
-export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
+export const importBluecoins = async (
+  picked: File,
+  fallbackCurrency: string,
+): Promise<ImportSummary> => {
   const source = await stageDatabase(picked);
   const summary = emptySummary();
 
@@ -128,7 +131,7 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
         id,
         name: row.accountName,
         typeId,
-        currency: row.accountCurrency ?? 'UAH',
+        currency: row.accountCurrency ?? fallbackCurrency,
         hidden: Boolean(row.accountHidden),
       });
       summary.accounts += 1;
@@ -291,7 +294,7 @@ export const importBluecoins = async (picked: File): Promise<ImportSummary> => {
         id,
         type,
         amount: row.amount,
-        currency: row.transactionCurrency ?? 'UAH',
+        currency: row.transactionCurrency ?? fallbackCurrency,
         fxRate: row.conversionRateNew ?? 1,
         occurredAt,
         accountId,

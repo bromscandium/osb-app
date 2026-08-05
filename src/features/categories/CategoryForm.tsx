@@ -12,6 +12,7 @@ import { CustomSegmented } from '@/components/customs/CustomSegmented';
 import { CustomPickerField } from '@/components/customs/CustomPickerField';
 import { CustomSection } from '@/components/customs/CustomSection';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
+import { newId } from '@/lib/id';
 import {
   iconChoices,
   CATEGORY_ICON_NAMES,
@@ -79,9 +80,12 @@ export const CategoryForm = ({
     [data, excludeId, form.kind, t],
   );
 
-  const color = isEntityColor(form.color)
-    ? form.color
-    : colorForName(form.name || 'category');
+  const suggested = useMemo(
+    () => colorForName(initial.name || newId()),
+    [initial.name],
+  );
+
+  const color = isEntityColor(form.color) ? form.color : suggested;
   const icon = form.icon ?? CATEGORY_ICON_NAMES[0] ?? 'Shapes';
 
   const submit = async () => {

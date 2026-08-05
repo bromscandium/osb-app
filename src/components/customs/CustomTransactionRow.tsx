@@ -6,12 +6,14 @@ import {
   signedAmountTone,
   type TransactionRow,
 } from '@/features/transactions/grouping';
+import { baseAmount, isBaseCurrency } from '@/features/money/base-amount';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/lib/spacing';
 
 interface Props {
   row: TransactionRow;
   locale: string;
+  baseCurrency: string;
   counterAccountName?: string | null;
   tagNames?: readonly string[];
   onPress: () => void;
@@ -20,6 +22,7 @@ interface Props {
 const TransactionRowView = ({
   row,
   locale,
+  baseCurrency,
   counterAccountName,
   tagNames = [],
   onPress,
@@ -47,9 +50,17 @@ const TransactionRowView = ({
       ) : null}
     </View>
 
-    <Text tone={signedAmountTone(row.type)}>
-      {formatMoney(microsFromRaw(row.amount), row.currency, { locale })}
-    </Text>
+    <View className="items-end">
+      <Text tone={signedAmountTone(row.type)}>
+        {formatMoney(baseAmount(row, baseCurrency), baseCurrency, { locale })}
+      </Text>
+
+      {isBaseCurrency(row, baseCurrency) ? null : (
+        <Text variant="caption" numberOfLines={1}>
+          {formatMoney(microsFromRaw(row.amount), row.currency, { locale })}
+        </Text>
+      )}
+    </View>
   </Pressable>
 );
 

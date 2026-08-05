@@ -19,6 +19,7 @@ import {
   type SearchableRow,
 } from '@/features/transactions/filter';
 import { useFilterStore } from '@/store/filters';
+import { usePreferencesStore } from '@/store/preferences';
 import { TransactionFilterSheet } from '@/features/transactions/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/grouping';
 import { accountListQuery } from '@/features/accounts/queries';
@@ -34,6 +35,7 @@ const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const locale = i18n.language;
+  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
 
   const filter = useFilterStore((state) => state.filter);
   const setFilter = useFilterStore((state) => state.setFilter);
@@ -164,6 +166,7 @@ const TransactionsScreen = () => {
             <CustomTransactionRow
               row={item}
               locale={locale}
+              baseCurrency={baseCurrency}
               tagNames={item.tagNames}
               counterAccountName={accountNames.get(item.counterAccountId ?? '')}
               onPress={() => router.push(`/transaction/${item.id}`)}
