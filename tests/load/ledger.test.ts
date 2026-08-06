@@ -6,7 +6,6 @@ import {
   emptyFilter,
   type SearchableRow,
 } from '@/features/transactions/domain/filter';
-import { buildSnapshot } from '@/features/widgets/domain/snapshot';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { searchableRow } from '../fixtures/transactions';
 
@@ -58,12 +57,6 @@ describe('a ledger the size of a real one', () => {
 
   it('summarises by day in one pass', () => {
     expect(elapsed(() => summariseByDay(rows))).toBeLessThan(BUDGET_MS);
-  });
-
-  it('builds a widget snapshot without reading the whole ledger twice', () => {
-    expect(elapsed(() => buildSnapshot(0, rows, 'UAH'))).toBeLessThan(
-      BUDGET_MS,
-    );
   });
 
   it('formats a column of amounts from a cached formatter', () => {

@@ -212,16 +212,6 @@
         {
           "widgets": [
             {
-              "name": "Summary",
-              "label": "OSB balance",
-              "minWidth": "180dp",
-              "minHeight": "110dp",
-              "description": "Balance and what you have spent",
-              "previewImage": "./assets/icon.png",
-              "resizeMode": "horizontal|vertical",
-              "updatePeriodMillis": 1800000
-            },
-            {
               "name": "QuickAdd",
               "label": "OSB add",
               "minWidth": "72dp",
