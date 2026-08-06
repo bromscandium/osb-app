@@ -1,14 +1,14 @@
 import { useMemo } from 'react';
 import { useColorScheme } from 'react-native';
 
-import { usePreferencesStore } from '@/store/preferences';
+import { useAppearanceStore } from '@/store/appearance';
 import { buildPalette, type Palette, type ResolvedScheme } from './build';
 
 export * from './build';
 
 export const useResolvedScheme = (): ResolvedScheme => {
   const systemScheme = useColorScheme();
-  const themeMode = usePreferencesStore((state) => state.themeMode);
+  const themeMode = useAppearanceStore((state) => state.themeMode);
 
   if (themeMode === 'system') return systemScheme === 'dark' ? 'dark' : 'light';
   return themeMode;
@@ -16,15 +16,15 @@ export const useResolvedScheme = (): ResolvedScheme => {
 
 export const useTheme = (): Palette => {
   const scheme = useResolvedScheme();
-  const accent = usePreferencesStore((state) => state.accent);
-  const saturation = usePreferencesStore((state) => state.saturation);
-  const colorVision = usePreferencesStore((state) => state.colorVision);
-  const surfaceMode = usePreferencesStore((state) => state.surfaceMode);
-  const customHue = usePreferencesStore((state) => state.customHue);
-  const customSaturation = usePreferencesStore(
+  const accent = useAppearanceStore((state) => state.accent);
+  const saturation = useAppearanceStore((state) => state.saturation);
+  const colorVision = useAppearanceStore((state) => state.colorVision);
+  const surfaceMode = useAppearanceStore((state) => state.surfaceMode);
+  const customHue = useAppearanceStore((state) => state.customHue);
+  const customSaturation = useAppearanceStore(
     (state) => state.customSaturation,
   );
-  const customLightness = usePreferencesStore((state) => state.customLightness);
+  const customLightness = useAppearanceStore((state) => state.customLightness);
 
   return useMemo(
     () =>

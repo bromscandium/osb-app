@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/Screen';
-import { usePreferencesStore } from '@/store/preferences';
+import { useFormattingStore } from '@/store/formatting';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import { partAmount } from '@/features/transactions/domain/split';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
@@ -16,7 +16,7 @@ import {
 const NewTransactionScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const [tagIds, setTagIds] = useState<string[]>([]);
 
   return (

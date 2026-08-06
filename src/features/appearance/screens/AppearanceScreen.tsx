@@ -35,7 +35,9 @@ import {
   FONT_SCALE_MIN,
   FONT_SCALE_STEP,
 } from '@/lib/theme/typography';
-import { themeModes, usePreferencesStore } from '@/store/preferences';
+import { themeModes, useAppearanceStore } from '@/store/appearance';
+import { useFormattingStore } from '@/store/formatting';
+import { useNavigationStore } from '@/store/navigation';
 
 const SAMPLE_DATE = new Date(2026, 2, 9);
 
@@ -52,7 +54,9 @@ const AppearanceScreen = () => {
     colorVision,
     surfaceMode,
     customHue,
-    visibleTabs,
+    customSaturation,
+    customLightness,
+    appIcon,
     setThemeMode,
     setFontScale,
     setUseSystemFontScale,
@@ -61,21 +65,15 @@ const AppearanceScreen = () => {
     setColorVision,
     setSurfaceMode,
     setCustomHue,
-    customSaturation,
-    customLightness,
     setCustomShade,
-    setVisibleTabs,
-    keepDrawerOpen,
-    setKeepDrawerOpen,
-    appIcon,
     setAppIcon,
-    clock,
-    setClock,
-    timeZone,
-    setTimeZone,
-    dateFormat,
-    setDateFormat,
-  } = usePreferencesStore();
+  } = useAppearanceStore();
+
+  const { clock, setClock, timeZone, setTimeZone, dateFormat, setDateFormat } =
+    useFormattingStore();
+
+  const { visibleTabs, setVisibleTabs, keepDrawerOpen, setKeepDrawerOpen } =
+    useNavigationStore();
 
   const [previewOpen, setPreviewOpen] = useState(false);
 

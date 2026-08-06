@@ -15,7 +15,7 @@ import { AUTHOR, AUTHOR_URL } from '@/config/project';
 import { SPACE } from '@/config/spacing';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { useTheme } from '@/lib/theme';
-import { usePreferencesStore } from '@/store/preferences';
+import { useNavigationStore } from '@/store/navigation';
 import { cn } from '@/lib/cn';
 
 interface Props {
@@ -32,7 +32,7 @@ const DrawerContentView = ({ state, navigation }: Props) => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const keepDrawerOpen = usePreferencesStore((state) => state.keepDrawerOpen);
+  const keepDrawerOpen = useNavigationStore((state) => state.keepDrawerOpen);
   const activeName = state.routeNames[state.index];
 
   return (

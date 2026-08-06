@@ -50,9 +50,9 @@ const DrawerLayout = () => {
 
   return (
     <Drawer drawerContent={renderContent} screenOptions={screenOptions}>
-      <Drawer.Screen name="(tabs)" options={tabsOptions} />
+      <Drawer.Screen name="(dashboard)" options={tabsOptions} />
       {DRAWER_GROUPS.flatMap((group) => group.entries)
-        .filter((entry) => entry.name !== '(tabs)' && !entry.href)
+        .filter((entry) => entry.name !== '(dashboard)' && !entry.href)
         .map((entry) => (
           <Drawer.Screen
             key={entry.name}

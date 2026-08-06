@@ -6,11 +6,11 @@ import { BottomTabBar } from '@/components/navigation/BottomTabBar';
 import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
 import { ALL_TAB_NAMES } from '@/config/tab-config';
 import { useTheme } from '@/lib/theme';
-import { usePreferencesStore } from '@/store/preferences';
+import { useNavigationStore } from '@/store/navigation';
 
 const TabsLayout = () => {
   const theme = useTheme();
-  const visibleTabs = usePreferencesStore((state) => state.visibleTabs);
+  const visibleTabs = useNavigationStore((state) => state.visibleTabs);
 
   const ordered = useMemo(
     () => visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name)),

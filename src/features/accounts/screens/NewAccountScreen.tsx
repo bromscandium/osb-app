@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/Screen';
-import { usePreferencesStore } from '@/store/preferences';
+import { useFormattingStore } from '@/store/formatting';
 import { AccountForm } from '@/features/accounts/components/AccountForm';
 import {
   createAccount,
@@ -13,7 +13,7 @@ import {
 const NewAccountScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   useEffect(() => {
     void ensureDefaultAccountTypes();

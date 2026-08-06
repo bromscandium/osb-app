@@ -27,7 +27,7 @@ import {
   writeMetalsKey,
 } from '@/features/rates/domain/metals';
 import { LAYOUT } from '@/config/spacing';
-import { usePreferencesStore } from '@/store/preferences';
+import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 
 const CRYPTO_CODES = new Set(TRACKED_CRYPTO.map((asset) => asset.code));
@@ -44,8 +44,8 @@ const CurrencyScreen = () => {
   const { t, i18n } = useTranslation();
   const toast = useToast();
 
-  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
-  const setBaseCurrency = usePreferencesStore((state) => state.setBaseCurrency);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const setBaseCurrency = useFormattingStore((state) => state.setBaseCurrency);
 
   const { table, refreshing, refresh } = useRatesStore();
   const { data: currencyRows } = useLiveQuery(currencyListQuery);

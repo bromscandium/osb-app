@@ -3,7 +3,7 @@ import { Text as RNText } from 'react-native';
 
 import { useTheme, type Palette } from '@/lib/theme';
 import { scaledFont } from '@/lib/theme/typography';
-import { usePreferencesStore } from '@/store/preferences';
+import { useAppearanceStore } from '@/store/appearance';
 import { cn } from '@/lib/cn';
 
 const textVariants = cva('', {
@@ -69,8 +69,8 @@ export const Text = ({
   ...props
 }: Props) => {
   const palette = useTheme();
-  const fontScale = usePreferencesStore((state) => state.fontScale);
-  const useSystemFontScale = usePreferencesStore(
+  const fontScale = useAppearanceStore((state) => state.fontScale);
+  const useSystemFontScale = useAppearanceStore(
     (state) => state.useSystemFontScale,
   );
 

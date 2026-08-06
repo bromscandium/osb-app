@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { formatTime } from '@/lib/time/display';
-import { usePreferencesStore } from '@/store/preferences';
+import { useFormattingStore } from '@/store/formatting';
 import { cn } from '@/lib/cn';
 
 interface Props {
@@ -32,8 +32,8 @@ export const TimeField = ({
   onChange,
 }: Props) => {
   const selected = useMemo(() => new Date(value), [value]);
-  const clock = usePreferencesStore((state) => state.clock);
-  const timeZone = usePreferencesStore((state) => state.timeZone);
+  const clock = useFormattingStore((state) => state.clock);
+  const timeZone = useFormattingStore((state) => state.timeZone);
   const [open, setOpen] = useState(false);
 
   const apply = (hours: number, minutes: number) => {

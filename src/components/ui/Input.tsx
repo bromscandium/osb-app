@@ -2,14 +2,14 @@ import { TextInput } from 'react-native';
 
 import { useTheme } from '@/lib/theme';
 import { scaledFont } from '@/lib/theme/typography';
-import { usePreferencesStore } from '@/store/preferences';
+import { useAppearanceStore } from '@/store/appearance';
 import { cn } from '@/lib/cn';
 
 type Props = React.ComponentProps<typeof TextInput>;
 
 export const Input = ({ className, style, ...props }: Props) => {
   const palette = useTheme();
-  const fontScale = usePreferencesStore((state) => state.fontScale);
+  const fontScale = useAppearanceStore((state) => state.fontScale);
 
   return (
     <TextInput

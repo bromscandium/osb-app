@@ -2,14 +2,14 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useToast } from '@/components/overlays/Toast';
-import { usePreferencesStore } from '@/store/preferences';
+import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 
 export const useDailyRates = (enabled: boolean): void => {
   const { t } = useTranslation();
   const toast = useToast();
 
-  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const hydrateRates = useRatesStore((state) => state.hydrate);
   const refreshIfStale = useRatesStore((state) => state.refreshIfStale);
 

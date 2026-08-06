@@ -21,12 +21,12 @@ import {
   restoreBackup,
 } from '@/features/data/domain/restore';
 import { getLockSettings } from '@/features/security/domain/lock';
-import { usePreferencesStore } from '@/store/preferences';
+import { useFormattingStore } from '@/store/formatting';
 
 const ImportExportScreen = () => {
   const { t } = useTranslation();
-  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
-  const setBaseCurrency = usePreferencesStore((state) => state.setBaseCurrency);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const setBaseCurrency = useFormattingStore((state) => state.setBaseCurrency);
   const [busy, setBusy] = useState(false);
   const [erasing, setErasing] = useState(false);
   const [restoring, setRestoring] = useState(false);

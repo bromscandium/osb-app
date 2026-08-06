@@ -5,7 +5,9 @@ import { useEffect } from 'react';
 
 import { db, ensureLookupData } from '@/lib/db';
 import { useTheme } from '@/lib/theme';
-import { usePreferencesStore } from '@/store/preferences';
+import { useAppearanceStore } from '@/store/appearance';
+import { useFormattingStore } from '@/store/formatting';
+import { useNavigationStore } from '@/store/navigation';
 import migrations from '../../drizzle/migrations';
 
 export interface AppBootstrap {
@@ -16,15 +18,28 @@ export interface AppBootstrap {
 export const useAppBootstrap = (): AppBootstrap => {
   const palette = useTheme();
   const { success, error } = useMigrations(db, migrations);
-  const hydrate = usePreferencesStore((state) => state.hydrate);
-  const hydrated = usePreferencesStore((state) => state.hydrated);
+  const hydrateAppearance = useAppearanceStore((state) => state.hydrate);
+  const hydrateFormatting = useFormattingStore((state) => state.hydrate);
+  const hydrateNavigation = useNavigationStore((state) => state.hydrate);
+
+  const appearanceReady = useAppearanceStore((state) => state.hydrated);
+  const formattingReady = useFormattingStore((state) => state.hydrated);
+  const navigationReady = useNavigationStore((state) => state.hydrated);
+
+  const hydrated = appearanceReady && formattingReady && navigationReady;
 
   const ready = success && hydrated;
 
   useEffect(() => {
     if (!success) return;
-    void ensureLookupData().then(hydrate);
-  }, [success, hydrate]);
+    void ensureLookupData().then(() =>
+      Promise.all([
+        hydrateAppearance(),
+        hydrateFormatting(),
+        hydrateNavigation(),
+      ]),
+    );
+  }, [success, hydrateAppearance, hydrateFormatting, hydrateNavigation]);
 
   useEffect(() => {
     void SystemUI.setBackgroundColorAsync(palette.background);

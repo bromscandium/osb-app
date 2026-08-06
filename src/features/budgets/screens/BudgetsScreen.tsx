@@ -27,7 +27,7 @@ import { categoryLabel } from '@/features/categories/domain/system';
 import { tabTitleKey } from '@/config/tab-config';
 import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
-import { usePreferencesStore } from '@/store/preferences';
+import { useFormattingStore } from '@/store/formatting';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
@@ -40,7 +40,7 @@ const emptyDraft = (currency: string): BudgetDraft => ({
 
 const BudgetsScreen = () => {
   const { t, i18n } = useTranslation();
-  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const [draft, setDraft] = useState<BudgetDraft | null>(null);
 

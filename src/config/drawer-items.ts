@@ -21,7 +21,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     key: 'main',
     titleKey: 'settings.general',
     entries: [
-      { name: '(tabs)', labelKey: 'tabs.dashboard', icon: 'LayoutDashboard' },
+      {
+        name: '(dashboard)',
+        labelKey: 'tabs.dashboard',
+        icon: 'LayoutDashboard',
+      },
       { name: '(connect)/ai', labelKey: 'settings.ai', icon: 'Bot' },
       {
         name: '(connect)/cloud',

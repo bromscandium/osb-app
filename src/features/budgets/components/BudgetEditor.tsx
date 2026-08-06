@@ -19,7 +19,7 @@ import { categoryOptions as toCategoryOptions } from '@/features/categories/doma
 import { currencyListQuery } from '@/lib/db/repositories/currencies';
 import { budgetPeriods, type BudgetPeriod } from '@/lib/db';
 import { LAYOUT } from '@/config/spacing';
-import { usePreferencesStore } from '@/store/preferences';
+import { useFormattingStore } from '@/store/formatting';
 import type { BudgetValues } from '@/lib/db/repositories/budgets';
 
 const ALL_ACCOUNTS = '__all__';
@@ -49,7 +49,7 @@ export const BudgetEditor = ({
   onDelete,
 }: Props) => {
   const { t, i18n } = useTranslation();
-  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const [form, setForm] = useState<BudgetDraft>(draft);
   const [error, setError] = useState('');

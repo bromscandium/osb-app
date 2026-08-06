@@ -25,7 +25,7 @@ import { useLiveData } from '@/hooks/useLiveData';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';
-import { usePreferencesStore } from '@/store/preferences';
+import { useFormattingStore } from '@/store/formatting';
 
 const CalendarScreen = () => {
   const { t, i18n } = useTranslation();
@@ -42,7 +42,7 @@ const CalendarScreen = () => {
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   const [selected, setSelected] = useState(() => isoDay(new Date()));
   const [rangeEnd, setRangeEnd] = useState<string | null>(null);
-  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const pickDay = (key: string) => {
     if (rangeEnd !== null || key <= selected) {

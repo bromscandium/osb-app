@@ -18,7 +18,7 @@ import {
   type SearchableRow,
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
-import { usePreferencesStore } from '@/store/preferences';
+import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/domain/grouping';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
@@ -38,7 +38,7 @@ const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const locale = i18n.language;
-  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const filter = useFilterStore((state) => state.filter);
   const setFilter = useFilterStore((state) => state.setFilter);
