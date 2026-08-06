@@ -20,7 +20,7 @@ import {
   applyFilter,
   type SearchableRow,
 } from '@/features/transactions/filter';
-import { transactionSummaryQuery } from '@/features/transactions/queries';
+import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { useLiveData } from '@/lib/db/live';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';

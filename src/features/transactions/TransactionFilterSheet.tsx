@@ -9,11 +9,11 @@ import { Overlay } from '@/components/overlays/Overlay';
 import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { accountListQuery } from '@/features/accounts/queries';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryLabel } from '@/features/categories/system';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
 import { categoryKinds, transactionTypes } from '@/lib/db';
-import { categoryListQuery } from '@/features/categories/queries';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
   activeFilterCount,
   emptyFilter,

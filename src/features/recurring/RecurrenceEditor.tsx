@@ -11,8 +11,8 @@ import { Segmented } from '@/components/choice/Segmented';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { accountListQuery } from '@/features/accounts/queries';
-import { categoryListQuery } from '@/features/categories/queries';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { accountOptions as toAccountOptions } from '@/features/accounts/options';
 import { categoryLabel } from '@/features/categories/system';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
@@ -22,8 +22,8 @@ import {
   type TransactionType,
 } from '@/lib/db';
 import { LAYOUT } from '@/config/spacing';
-import type { RecurrenceValues } from './queries';
-import { templateAmount } from './queries';
+import type { RecurrenceValues } from '@/lib/db/repositories/recurrences';
+import { templateAmount } from '@/lib/db/repositories/recurrences';
 
 export interface RecurrenceDraft {
   id: string | null;

@@ -15,7 +15,7 @@ import {
   restoreAccount,
   findAccount,
   updateAccount,
-} from '@/features/accounts/queries';
+} from '@/lib/db/repositories/accounts';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 
 const EditAccountScreen = () => {

@@ -9,14 +9,14 @@ import { Screen } from '@/components/layout/Screen';
 import {
   setTransactionTags,
   tagIdsForTransaction,
-} from '@/features/tags/queries';
+} from '@/lib/db/repositories/tags';
 import { EmptyState } from '@/components/states/EmptyState';
 import { TransactionForm } from '@/features/transactions/TransactionForm';
 import {
   deleteTransaction,
   findTransaction,
   updateTransaction,
-} from '@/features/transactions/queries';
+} from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 
 const EditTransactionScreen = () => {

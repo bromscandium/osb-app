@@ -22,7 +22,10 @@ import {
   colorForName,
   isEntityColor,
 } from '@/features/appearance/entity-colors';
-import { categoryListQuery, type CategoryValues } from './queries';
+import {
+  categoryListQuery,
+  type CategoryValues,
+} from '@/lib/db/repositories/categories';
 import { categoryLabel, isSystemCategory } from './system';
 import { categoryOptions as toCategoryOptions } from './tree';
 

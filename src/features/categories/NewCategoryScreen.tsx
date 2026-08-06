@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/Screen';
 import { CategoryForm } from '@/features/categories/CategoryForm';
-import { createCategory } from '@/features/categories/queries';
+import { createCategory } from '@/lib/db/repositories/categories';
 
 const NewCategoryScreen = () => {
   const { t } = useTranslation();

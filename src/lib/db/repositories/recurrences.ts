@@ -10,7 +10,11 @@ import {
 import { newId } from '@/lib/id';
 import { toMicros } from '@/lib/money';
 import { todayIso } from '@/lib/time';
-import { dueRuns, nextRunAfter, type Schedule } from './schedule';
+import {
+  dueRuns,
+  nextRunAfter,
+  type Schedule,
+} from '@/features/recurring/schedule';
 
 export interface RecurrenceTemplate {
   type: TransactionType;

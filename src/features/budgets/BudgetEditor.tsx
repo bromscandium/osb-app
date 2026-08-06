@@ -10,17 +10,17 @@ import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { accountListQuery } from '@/features/accounts/queries';
-import { categoryListQuery } from '@/features/categories/queries';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { accountOptions as toAccountOptions } from '@/features/accounts/options';
 import { currencyOptions as toCurrencyOptions } from '@/features/rates/currency-options';
 import { categoryLabel } from '@/features/categories/system';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
-import { currencyListQuery } from '@/features/data/queries';
+import { currencyListQuery } from '@/lib/db/repositories/currencies';
 import { budgetPeriods, type BudgetPeriod } from '@/lib/db';
 import { LAYOUT } from '@/config/spacing';
 import { usePreferencesStore } from '@/store/preferences';
-import type { BudgetValues } from './queries';
+import type { BudgetValues } from '@/lib/db/repositories/budgets';
 
 const ALL_ACCOUNTS = '__all__';
 

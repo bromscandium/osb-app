@@ -22,7 +22,7 @@ import {
   skipNextRun,
   updateRecurrence,
   type RecurrenceTemplate,
-} from '@/features/recurring/queries';
+} from '@/lib/db/repositories/recurrences';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
 

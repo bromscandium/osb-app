@@ -15,7 +15,7 @@ import {
   restoreCategory,
   findCategory,
   updateCategory,
-} from '@/features/categories/queries';
+} from '@/lib/db/repositories/categories';
 
 const EditCategoryScreen = () => {
   const { t } = useTranslation();

@@ -20,16 +20,16 @@ import { toMicros, parseAmountInput } from '@/lib/money';
 import { accountOptions as toAccountOptions } from '@/features/accounts/options';
 import { currencyOptions as toCurrencyOptions } from '@/features/rates/currency-options';
 import { categoryLabel } from '@/features/categories/system';
-import { payeeListQuery } from '@/features/payees/queries';
-import { createTag, tagListQuery } from '@/features/tags/queries';
+import { payeeListQuery } from '@/lib/db/repositories/payees';
+import { createTag, tagListQuery } from '@/lib/db/repositories/tags';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
 import { Segmented } from '@/components/choice/Segmented';
 import { Section } from '@/components/rows/Section';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { accountListQuery } from '@/features/accounts/queries';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { currencies, db } from '@/lib/db';
-import { categoryListQuery } from '@/features/categories/queries';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
   draftSchema,
   requiresCategory,

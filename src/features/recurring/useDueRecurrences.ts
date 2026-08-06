@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useToast } from '@/components/overlays/Toast';
-import { postDueRecurrences } from './queries';
+import { postDueRecurrences } from '@/lib/db/repositories/recurrences';
 
 export const useDueRecurrences = (): void => {
   const { t } = useTranslation();

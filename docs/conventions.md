@@ -68,7 +68,19 @@ ending up there and each has its own home:
 | `lib/`    | mechanism — database, money, time, i18n, theme            | would work unchanged in another app                |
 | `config/` | constants describing this app — spacing, menu, tabs, URLs | changing it changes the product, not the behaviour |
 
-Repositories stay in their feature as `queries.ts`, never in `lib/`. A file
+Every table has one repository beside the schema it reads:
+`lib/db/schema/transactions.ts` and `lib/db/repositories/transactions.ts`.
+All SQL lives there and nowhere else, so a query is found by the table it
+touches rather than by guessing which feature happens to own it — eight
+features were already importing each other's queries, which means the
+boundary was never real.
+
+A repository takes SQL and primitives, never a feature's own types, or
+`lib/` would depend on `features/`. Translating a domain filter into
+conditions stays in the feature: `features/transactions/where.ts` turns a
+`TransactionFilter` into the generic builders from `lib/db/filters` —
+`oneOf`, `search`, `withinRange`, `magnitudeBetween` — which know about
+columns and nothing else, and work for any table. A file
 called `utils` is banned: it names no role, so whatever fits nowhere else ends
 up inside it. `cn` lives in `lib/cn.ts` because that is what it is.
 

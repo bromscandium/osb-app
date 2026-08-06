@@ -6,12 +6,12 @@ import { Screen } from '@/components/layout/Screen';
 import { usePreferencesStore } from '@/store/preferences';
 import { TransactionForm } from '@/features/transactions/TransactionForm';
 import { partAmount } from '@/features/transactions/split';
-import { setTransactionTags } from '@/features/tags/queries';
+import { setTransactionTags } from '@/lib/db/repositories/tags';
 import {
   createSplitTransaction,
   createTransaction,
   defaultOccurredAt,
-} from '@/features/transactions/queries';
+} from '@/lib/db/repositories/transactions';
 
 const NewTransactionScreen = () => {
   const { t } = useTranslation();

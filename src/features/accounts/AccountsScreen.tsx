@@ -12,7 +12,7 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
 import { accountBalance, netWorth } from '@/features/accounts/balance';
-import { accountListQuery } from '@/features/accounts/queries';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/lib/db/live';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';

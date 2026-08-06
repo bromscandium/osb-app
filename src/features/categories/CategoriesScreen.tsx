@@ -12,7 +12,7 @@ import { Segmented } from '@/components/choice/Segmented';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
-import { categoryListQuery } from '@/features/categories/queries';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { categoryLabel } from '@/features/categories/system';
 import { toCategorySections } from '@/features/categories/tree';
 import { categoryKinds, type CategoryKind } from '@/lib/db';

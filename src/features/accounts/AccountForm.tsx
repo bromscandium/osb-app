@@ -22,7 +22,10 @@ import {
   colorForName,
   isEntityColor,
 } from '@/features/appearance/entity-colors';
-import { accountTypeListQuery, type AccountValues } from './queries';
+import {
+  accountTypeListQuery,
+  type AccountValues,
+} from '@/lib/db/repositories/accounts';
 
 export interface AccountFormState {
   archived: boolean;

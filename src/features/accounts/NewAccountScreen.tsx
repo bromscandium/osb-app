@@ -8,7 +8,7 @@ import { AccountForm } from '@/features/accounts/AccountForm';
 import {
   createAccount,
   ensureDefaultAccountTypes,
-} from '@/features/accounts/queries';
+} from '@/lib/db/repositories/accounts';
 
 const NewAccountScreen = () => {
   const { t } = useTranslation();

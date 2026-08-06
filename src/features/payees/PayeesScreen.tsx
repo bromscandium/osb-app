@@ -13,7 +13,7 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
-import { categoryListQuery } from '@/features/categories/queries';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { categoryLabel } from '@/features/categories/system';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
 import {
@@ -23,7 +23,7 @@ import {
   payeeListQuery,
   restorePayee,
   updatePayee,
-} from '@/features/payees/queries';
+} from '@/lib/db/repositories/payees';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { useLiveData } from '@/lib/db/live';
 import { FormActions } from '@/components/rows/FormActions';

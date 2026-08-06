@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { currencyOptions as toCurrencyOptions } from '@/features/rates/currency-options';
 import { currencyName } from '@/features/rates/currency-names';
-import { currencyListQuery } from '@/features/data/queries';
+import { currencyListQuery } from '@/lib/db/repositories/currencies';
 import {
   assetKinds,
   METALS,

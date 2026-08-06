@@ -22,10 +22,10 @@ import {
   createBudget,
   deleteBudget,
   updateBudget,
-} from '@/features/budgets/queries';
+} from '@/lib/db/repositories/budgets';
 import { categoryLabel } from '@/features/categories/system';
 import { tabTitleKey } from '@/config/tab-config';
-import { transactionSummaryQuery } from '@/features/transactions/queries';
+import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { usePreferencesStore } from '@/store/preferences';
 

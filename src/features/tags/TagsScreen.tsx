@@ -23,7 +23,7 @@ import {
   tagListQuery,
   transactionsForTagQuery,
   updateTag,
-} from '@/features/tags/queries';
+} from '@/lib/db/repositories/tags';
 import {
   asIconName,
   CATEGORY_ICON_NAMES,

@@ -21,14 +21,14 @@ import { useFilterStore } from '@/store/filters';
 import { usePreferencesStore } from '@/store/preferences';
 import { TransactionFilterSheet } from '@/features/transactions/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/grouping';
-import { accountListQuery } from '@/features/accounts/queries';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/lib/db/live';
 import { useDebounced } from '@/hooks/useDebounced';
 import {
   tagNamesForQuery,
   transactionCountQuery,
   transactionPageQuery,
-} from '@/features/transactions/queries';
+} from '@/lib/db/repositories/transactions';
 import { formatMoney } from '@/lib/money';
 
 const SEARCH_BAR_HEIGHT = 60;

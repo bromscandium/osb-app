@@ -4,8 +4,8 @@ import type {
 } from 'react-native-android-widget';
 
 import { accountBalance } from '@/features/accounts/balance';
-import { accountListQuery } from '@/features/accounts/queries';
-import { transactionListQuery } from '@/features/transactions/queries';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { transactionListQuery } from '@/lib/db/repositories/transactions';
 import { DEFAULT_BASE_CURRENCY, formatMoney, microsFromRaw } from '@/lib/money';
 import { getLockSettings } from '@/features/security/lock';
 import { LockedWidget } from './LockedWidget';
