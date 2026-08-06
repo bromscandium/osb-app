@@ -63,11 +63,10 @@ lives with that feature.
 `lib/` is not a place for everything that is not a feature. Three roles kept
 ending up there and each has its own home:
 
-| Folder       | Holds                                                     | Test                                               |
-| ------------ | --------------------------------------------------------- | -------------------------------------------------- |
-| `lib/`       | mechanism — database, money, time, i18n, theme            | would work unchanged in another app                |
-| `config/`    | constants describing this app — spacing, menu, tabs, URLs | changing it changes the product, not the behaviour |
-| `contracts/` | interfaces others implement — providers, AI tools         | no runtime code at all                             |
+| Folder    | Holds                                                     | Test                                               |
+| --------- | --------------------------------------------------------- | -------------------------------------------------- |
+| `lib/`    | mechanism — database, money, time, i18n, theme            | would work unchanged in another app                |
+| `config/` | constants describing this app — spacing, menu, tabs, URLs | changing it changes the product, not the behaviour |
 
 Repositories stay in their feature as `queries.ts`, never in `lib/`. A file
 called `utils` is banned: it names no role, so whatever fits nowhere else ends
@@ -140,8 +139,8 @@ add it either — the overlay does it for every sheet at once.
 lib/db          schema, client, migrations, seed   — the source of truth
 lib/money       Micros type and conversions
 lib/time        date parsing and normalisation
-lib/providers   AccountProvider interface + implementations
-lib/ai          tool schemas, scopes, tiers
+features/banks  AccountProvider interface + implementations
+features/ai     tool schemas, scopes, tiers
 lib/i18n        i18next setup and locale resources
 lib/theme       imperative colour palette
 store/          zustand, UI state only
