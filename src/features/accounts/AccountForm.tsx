@@ -10,7 +10,7 @@ import { IconField } from '@/components/fields/IconField';
 import { PickerField } from '@/components/fields/PickerField';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
-import { currencyOptions as toCurrencyOptions } from '@/features/data/currency-options';
+import { currencyOptions as toCurrencyOptions } from '@/features/rates/currency-options';
 import { currencies, db } from '@/lib/db';
 import { parseAmountInput } from '@/lib/money';
 import {

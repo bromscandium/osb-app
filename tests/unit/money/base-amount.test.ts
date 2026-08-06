@@ -4,7 +4,7 @@ import {
   baseAmount,
   isBaseCurrency,
   totalInBase,
-} from '@/features/money/base-amount';
+} from '@/lib/money/base-amount';
 
 const row = (amount: number, currency: string, fxRate: number) => ({
   amount,

@@ -30,7 +30,7 @@ import { clampFontScale } from '@/lib/theme/typography';
 import {
   DEFAULT_VISIBLE_TABS,
   normaliseTabConfig,
-} from '@/features/navigation/tab-config';
+} from '@/lib/navigation/tab-config';
 
 export const themeModes = ['system', 'light', 'dark'] as const;
 export type ThemeMode = (typeof themeModes)[number];

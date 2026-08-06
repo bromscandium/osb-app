@@ -9,7 +9,7 @@ import {
   appendToExpression,
   evaluate,
   isExpression,
-} from '@/features/calculator/evaluate';
+} from '@/lib/calculator/evaluate';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 

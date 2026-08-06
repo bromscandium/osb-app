@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
 import { LAYOUT } from '@/lib/spacing';
 import { toMicros, parseAmountInput } from '@/lib/money';
 import { accountOptions as toAccountOptions } from '@/features/accounts/options';
-import { currencyOptions as toCurrencyOptions } from '@/features/data/currency-options';
+import { currencyOptions as toCurrencyOptions } from '@/features/rates/currency-options';
 import { categoryLabel } from '@/features/categories/system';
 import { payeeListQuery } from '@/features/payees/queries';
 import { createTag, tagListQuery } from '@/features/tags/queries';

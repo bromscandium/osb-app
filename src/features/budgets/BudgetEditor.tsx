@@ -13,7 +13,7 @@ import { Text } from '@/components/ui/Text';
 import { accountListQuery } from '@/features/accounts/queries';
 import { categoryListQuery } from '@/features/categories/queries';
 import { accountOptions as toAccountOptions } from '@/features/accounts/options';
-import { currencyOptions as toCurrencyOptions } from '@/features/data/currency-options';
+import { currencyOptions as toCurrencyOptions } from '@/features/rates/currency-options';
 import { categoryLabel } from '@/features/categories/system';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
 import { currencyListQuery } from '@/features/data/queries';

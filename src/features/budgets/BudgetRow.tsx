@@ -6,7 +6,7 @@ import { Text } from '@/components/ui/Text';
 import { formatMoney, microsFromRaw, type Micros } from '@/lib/money';
 import { LAYOUT } from '@/lib/spacing';
 import { useTheme } from '@/lib/theme';
-import { budgetProgress, remainingAmount } from './period';
+import { budgetProgress, remainingAmount } from './window';
 
 interface Props {
   name: string;

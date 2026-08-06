@@ -1,5 +1,5 @@
 import type { Option } from '@/components/choice/OptionList';
-import { currencyName } from './currency-names';
+import { currencyName } from '@/features/rates/currency-names';
 
 export interface CurrencyRow {
   code: string;

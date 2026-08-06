@@ -11,7 +11,7 @@ import {
   moveTab,
   TAB_DEFINITIONS,
   toggleTab,
-} from '@/features/navigation/tab-config';
+} from '@/lib/navigation/tab-config';
 import { useTheme } from '@/lib/theme';
 
 interface Props {

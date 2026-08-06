@@ -6,7 +6,7 @@ import {
   daysLeft,
   remainingAmount,
   windowContains,
-} from '@/features/budgets/period';
+} from '@/features/budgets/window';
 
 const AUGUST = new Date(2026, 7, 12, 12, 0, 0);
 

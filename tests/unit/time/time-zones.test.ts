@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { IANA_TIME_ZONES } from '@/features/appearance/time-zones';
+import { IANA_TIME_ZONES } from '@/lib/time/zones';
 import { availableTimeZones, deviceTimeZone } from '@/lib/time/display';
 
 describe('time zones', () => {

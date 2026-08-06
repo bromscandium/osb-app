@@ -4,8 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
-import { useReportTabIndex } from '@/features/navigation/drawer-swipe';
-import { definitionFor } from '@/features/navigation/tab-config';
+import { useReportTabIndex } from '@/lib/navigation/drawer-swipe';
+import { definitionFor } from '@/lib/navigation/tab-config';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';
 import { useTheme } from '@/lib/theme';
 import { usePreferencesStore } from '@/store/preferences';

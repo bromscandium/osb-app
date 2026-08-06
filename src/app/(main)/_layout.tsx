@@ -6,8 +6,8 @@ import { useWindowDimensions } from 'react-native';
 import { useDailyRates } from '@/features/rates/useDailyRates';
 import { useDueRecurrences } from '@/features/recurring/useDueRecurrences';
 import { DrawerContent } from '@/components/navigation/DrawerContent';
-import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
-import { EDGE_SWIPE_WIDTH } from '@/features/navigation/drawer-swipe';
+import { DRAWER_GROUPS } from '@/lib/navigation/drawer-items';
+import { EDGE_SWIPE_WIDTH } from '@/lib/navigation/drawer-swipe';
 import { useNavigationStore } from '@/store/navigation';
 import { useTheme } from '@/lib/theme';
 

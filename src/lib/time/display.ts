@@ -1,4 +1,4 @@
-import { IANA_TIME_ZONES } from '@/features/appearance/time-zones';
+import { IANA_TIME_ZONES } from '@/lib/time/zones';
 
 export const clockFormats = ['system', 'h12', 'h24'] as const;
 export type ClockFormat = (typeof clockFormats)[number];

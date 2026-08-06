@@ -10,7 +10,7 @@ import { OsbLogo } from '@/components/brand/OsbLogo';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
-import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
+import { DRAWER_GROUPS } from '@/lib/navigation/drawer-items';
 import { AUTHOR, AUTHOR_URL } from '@/lib/project';
 import { SPACE } from '@/lib/spacing';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';

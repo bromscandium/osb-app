@@ -16,7 +16,7 @@ import {
   normaliseTabConfig,
   TAB_DEFINITIONS,
   toggleTab,
-} from '@/features/navigation/tab-config';
+} from '@/lib/navigation/tab-config';
 import {
   summariseByDay,
   monthTotal,

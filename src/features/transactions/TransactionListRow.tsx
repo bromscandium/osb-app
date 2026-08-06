@@ -6,7 +6,7 @@ import {
   signedAmountTone,
   type TransactionRow,
 } from '@/features/transactions/grouping';
-import { baseAmount, isBaseCurrency } from '@/features/money/base-amount';
+import { baseAmount, isBaseCurrency } from '@/lib/money/base-amount';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/lib/spacing';
 

@@ -5,7 +5,7 @@ import {
   evaluate,
   isExpression,
   tokenize,
-} from '@/features/calculator/evaluate';
+} from '@/lib/calculator/evaluate';
 
 describe('tokenize', () => {
   it('splits numbers and operators', () => {
