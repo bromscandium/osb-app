@@ -57,8 +57,8 @@ export const BudgetEditor = ({
   const { accountOptions, categoryOptions, currencyOptions } = useLedgerOptions(
     {
       kind: 'expense',
-      anyAccountValue: ALL_ACCOUNTS,
-      anyAccountLabel: t('budgets.allAccounts'),
+      anyValue: ALL_ACCOUNTS,
+      anyLabel: t('budgets.allAccounts'),
     },
   );
 

@@ -1,5 +1,6 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
+
+import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 import { useTranslation } from 'react-i18next';
 
 import { Segmented } from '@/components/choice/Segmented';
@@ -16,8 +17,6 @@ import {
   TRACKED_CRYPTO,
 } from '@/features/rates/domain/assets';
 import type { AssetKind } from '@/features/rates/domain/assets';
-import { currencyOptions as toCurrencyOptions } from '@/features/rates/domain/currency-options';
-import { currencyListQuery } from '@/lib/db/repositories/currencies';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import { MetalsKeyField } from '../components/MetalsKeyField';
@@ -41,15 +40,11 @@ const CurrencyScreen = () => {
   const setBaseCurrency = useFormattingStore((state) => state.setBaseCurrency);
 
   const { table, refreshing, refresh } = useRatesStore();
-  const { data: currencyRows } = useLiveQuery(currencyListQuery);
+
+  const options = useCurrencyOptions();
 
   const [kind, setKind] = useState<AssetKind>('fiat');
   const [query, setQuery] = useState('');
-
-  const options = useMemo(
-    () => toCurrencyOptions(currencyRows ?? [], i18n.language),
-    [currencyRows, i18n.language],
-  );
 
   const listed = useMemo(() => {
     const entries = Object.entries(table?.rates ?? {});

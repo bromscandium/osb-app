@@ -1,5 +1,6 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
+
+import { useCategoryOptions } from '@/hooks/useLedgerOptions';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
@@ -22,12 +23,8 @@ import {
   colorForName,
   isEntityColor,
 } from '@/features/appearance/domain/entity-colors';
-import {
-  categoryListQuery,
-  type CategoryValues,
-} from '@/lib/db/repositories/categories';
-import { categoryLabel, isSystemCategory } from '../domain/system';
-import { categoryOptions as toCategoryOptions } from '../domain/tree';
+import { isSystemCategory } from '../domain/system';
+import type { CategoryValues } from '@/lib/db/repositories/categories';
 
 export interface CategoryFormState {
   archived: boolean;
@@ -64,24 +61,12 @@ export const CategoryForm = ({
   const [form, setForm] = useState<CategoryFormState>(initial);
   const [error, setError] = useState('');
 
-  const { data } = useLiveQuery(categoryListQuery);
-
-  const parentOptions = useMemo(
-    () =>
-      toCategoryOptions(
-        data ?? [],
-        form.kind,
-        (id, name) => categoryLabel(id, name, t),
-        {
-          excludeId,
-          noneValue: NO_PARENT,
-          noneLabel: t('categories.topLevel'),
-          hintFor: (choice) =>
-            t('categories.levelHint', { level: choice.depth + 1 }),
-        },
-      ),
-    [data, excludeId, form.kind, t],
-  );
+  const parentOptions = useCategoryOptions(form.kind, {
+    excludeId,
+    noneValue: NO_PARENT,
+    noneLabel: t('categories.topLevel'),
+    hintFor: (choice) => t('categories.levelHint', { level: choice.depth + 1 }),
+  });
 
   const suggested = useMemo(
     () => colorForName(initial.name || newId()),

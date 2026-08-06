@@ -1,4 +1,6 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+
+import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
@@ -10,8 +12,6 @@ import { IconField } from '@/components/fields/IconField';
 import { PickerField } from '@/components/fields/PickerField';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
-import { currencyOptions as toCurrencyOptions } from '@/features/rates/domain/currency-options';
-import { currencies, db } from '@/lib/db';
 import { parseAmountInput } from '@/lib/money';
 import {
   iconChoices,
@@ -53,12 +53,12 @@ export const AccountForm = ({
   onArchive,
   onRestore,
 }: Props) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [form, setForm] = useState<AccountFormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const { data: typeRows } = useLiveQuery(accountTypeListQuery);
-  const { data: currencyRows } = useLiveQuery(db.select().from(currencies));
+  const currencyOptions = useCurrencyOptions();
 
   const typeOptions = useMemo(
     () =>
@@ -68,11 +68,6 @@ export const AccountForm = ({
         hint: type.group,
       })),
     [typeRows],
-  );
-
-  const currencyOptions = useMemo(
-    () => toCurrencyOptions(currencyRows ?? [], i18n.language),
-    [currencyRows, i18n.language],
   );
 
   const update = <K extends keyof AccountFormState>(
