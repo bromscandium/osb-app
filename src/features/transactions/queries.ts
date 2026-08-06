@@ -1,4 +1,4 @@
-import { desc, eq, sql } from 'drizzle-orm';
+import { asc, desc, eq, inArray, sql } from 'drizzle-orm';
 
 import {
   accounts,
@@ -9,9 +9,71 @@ import {
   type NewTransaction,
 } from '@/lib/db';
 import { nowIso } from '@/lib/time';
+import { transactionTags, tags } from '@/lib/db';
+import type { TransactionFilter } from './filter';
+import { filterWhere } from './where';
 import type { TransactionValues } from './draft';
 import { microsFromRaw, type Micros } from '@/lib/money';
 import { newId } from '@/lib/id';
+
+const LIST_COLUMNS = {
+  id: transactions.id,
+  type: transactions.type,
+  amount: transactions.amount,
+  currency: transactions.currency,
+  fxRate: transactions.fxRate,
+  occurredAt: transactions.occurredAt,
+  note: transactions.note,
+  accountName: accounts.name,
+  categoryName: categories.name,
+  payeeName: payees.name,
+  accountId: transactions.accountId,
+  counterAccountId: transactions.counterAccountId,
+  categoryId: transactions.categoryId,
+};
+
+export interface Page {
+  filter: TransactionFilter;
+  limit: number;
+  offset?: number;
+}
+
+const orderFor = (filter: TransactionFilter) => {
+  const column =
+    filter.sortField === 'amount'
+      ? transactions.amount
+      : transactions.occurredAt;
+
+  return filter.sortDirection === 'asc' ? asc(column) : desc(column);
+};
+
+export const transactionPageQuery = ({ filter, limit, offset = 0 }: Page) =>
+  db
+    .select(LIST_COLUMNS)
+    .from(transactions)
+    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .where(filterWhere(filter))
+    .orderBy(orderFor(filter))
+    .limit(limit)
+    .offset(offset);
+
+export const transactionCountQuery = (filter: TransactionFilter) =>
+  db
+    .select({ total: sql<number>`count(*)` })
+    .from(transactions)
+    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .where(filterWhere(filter));
+
+export const tagNamesForQuery = (ids: readonly string[]) =>
+  db
+    .select({ transactionId: transactionTags.transactionId, name: tags.name })
+    .from(transactionTags)
+    .innerJoin(tags, eq(tags.id, transactionTags.tagId))
+    .where(inArray(transactionTags.transactionId, [...ids]));
 
 export const transactionListQuery = db
   .select({

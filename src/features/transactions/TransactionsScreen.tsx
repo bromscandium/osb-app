@@ -14,7 +14,6 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import {
   activeFilterCount,
-  applyFilter,
   isFilterActive,
   type SearchableRow,
 } from '@/features/transactions/filter';
@@ -25,7 +24,11 @@ import { groupByDay } from '@/features/transactions/grouping';
 import { accountListQuery } from '@/features/accounts/queries';
 import { useLiveData } from '@/lib/db/live';
 import { useDebounced } from '@/hooks/useDebounced';
-import { transactionListQuery } from '@/features/transactions/queries';
+import {
+  tagNamesForQuery,
+  transactionCountQuery,
+  transactionPageQuery,
+} from '@/features/transactions/queries';
 import { formatMoney } from '@/lib/money';
 
 const SEARCH_BAR_HEIGHT = 60;
@@ -44,10 +47,41 @@ const TransactionsScreen = () => {
   const [limit, setLimit] = useState(PAGE_SIZE);
   const canLoadMore = useRef(false);
 
+  const settledFilter = useDebounced(filter);
+  const filterKey = JSON.stringify(settledFilter);
+
   const { data } = useLiveData(
-    () => transactionListQuery,
-    ['transactions', 'transaction_tags', 'accounts', 'categories', 'payees'],
+    () => transactionPageQuery({ filter: settledFilter, limit }),
+    ['transactions', 'accounts', 'categories', 'payees'],
+    [filterKey, limit],
   );
+
+  const { data: totals } = useLiveData(
+    () => transactionCountQuery(settledFilter),
+    ['transactions', 'accounts', 'categories', 'payees'],
+    [filterKey],
+  );
+
+  const pageIds = useMemo(() => (data ?? []).map((row) => row.id), [data]);
+  const idsKey = pageIds.join(',');
+
+  const { data: tagRows } = useLiveData(
+    () => tagNamesForQuery(pageIds),
+    ['transaction_tags', 'tags'],
+    [idsKey],
+  );
+
+  const tagsByTransaction = useMemo(() => {
+    const grouped = new Map<string, string[]>();
+
+    for (const row of tagRows ?? []) {
+      const names = grouped.get(row.transactionId) ?? [];
+      names.push(row.name);
+      grouped.set(row.transactionId, names);
+    }
+
+    return grouped;
+  }, [tagRows]);
 
   const { data: accountRows } = useLiveData(
     () => accountListQuery,
@@ -59,23 +93,16 @@ const TransactionsScreen = () => {
     [accountRows],
   );
 
-  const rows = useMemo<SearchableRow[]>(
+  const visible = useMemo<SearchableRow[]>(
     () =>
       (data ?? []).map((row) => ({
         ...row,
-        tagNames: row.tagNames ? row.tagNames.split(',') : [],
+        tagNames: tagsByTransaction.get(row.id) ?? [],
       })),
-    [data],
+    [data, tagsByTransaction],
   );
 
-  const settledFilter = useDebounced(filter);
-
-  const filtered = useMemo(
-    () => applyFilter(rows, settledFilter),
-    [rows, settledFilter],
-  );
-
-  const visible = useMemo(() => filtered.slice(0, limit), [filtered, limit]);
+  const total = totals?.[0]?.total ?? 0;
 
   const sections = useMemo(() => groupByDay(visible), [visible]);
 
@@ -138,13 +165,13 @@ const TransactionsScreen = () => {
             // Without this gate the list keeps calling back while it settles,
             // growing the window until the app runs out of memory.
             if (!canLoadMore.current) return;
-            if (visible.length >= filtered.length) return;
+            if (visible.length >= total) return;
 
             canLoadMore.current = false;
             setLimit((current) => current + PAGE_SIZE);
           }}
           ListFooterComponent={
-            filtered.length > visible.length ? (
+            total > visible.length ? (
               <View className="items-center py-4">
                 <Loader size={28} />
               </View>
