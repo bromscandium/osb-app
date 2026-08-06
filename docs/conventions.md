@@ -93,8 +93,16 @@ all of them:
 features/<name>/
   screens/     what a route renders — one per route, nothing else
   components/  pieces used only by this feature
+  hooks/       hooks belonging to this feature
   domain/      rules and types, pure, no React
 ```
+
+A hook is never `domain/`: it calls React, and `domain/` is what a test can
+import without the React Native transform.
+
+Files under `components/` and `screens/` are PascalCase, named after what they
+export. Files under `domain/` are kebab-case, hooks are camelCase after the
+hook itself.
 
 `domain/` rather than `model/`, because `lib/db/schema` already holds the
 models. Schema is the shape a row has in the database; domain is what the app

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { getLockSettings } from './lock';
+import { getLockSettings } from '../domain/lock';
 
 /**
  * Stops Android from keeping a screenshot of the app for the task switcher,

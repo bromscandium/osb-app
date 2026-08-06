@@ -3,8 +3,8 @@ import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions } from 'react-native';
 
-import { useDailyRates } from '@/features/rates/domain/useDailyRates';
-import { useDueRecurrences } from '@/features/recurring/domain/useDueRecurrences';
+import { useDailyRates } from '@/features/rates/hooks/useDailyRates';
+import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences';
 import { DrawerContent } from '@/components/navigation/DrawerContent';
 import { DRAWER_GROUPS } from '@/config/drawer-items';
 import { EDGE_SWIPE_WIDTH } from '@/hooks/useDrawerSwipe';

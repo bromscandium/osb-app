@@ -21,7 +21,7 @@ import {
   type LockSettings,
 } from '../domain/lock';
 import { remainingLockout } from '../domain/policy';
-import { useScreenPrivacy } from '../domain/useScreenPrivacy';
+import { useScreenPrivacy } from '../hooks/useScreenPrivacy';
 
 interface Props {
   children: React.ReactNode;
