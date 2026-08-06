@@ -1,6 +1,7 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'expo-router';
+
+import { useTransactionOptions } from '../hooks/useTransactionOptions';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -22,19 +23,12 @@ import { newId } from '@/lib/id';
 import { cn } from '@/lib/cn';
 import { LAYOUT } from '@/config/spacing';
 import { toMicros, parseAmountInput } from '@/lib/money';
-import { accountOptions as toAccountOptions } from '@/features/accounts/domain/options';
-import { currencyOptions as toCurrencyOptions } from '@/features/rates/domain/currency-options';
-import { categoryLabel } from '@/features/categories/domain/system';
-import { payeeListQuery } from '@/lib/db/repositories/payees';
-import { createTag, tagListQuery } from '@/lib/db/repositories/tags';
-import { categoryOptions as toCategoryOptions } from '@/features/categories/domain/tree';
+import { createTag } from '@/lib/db/repositories/tags';
+
 import { Segmented } from '@/components/choice/Segmented';
 import { Section } from '@/components/rows/Section';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { accountListQuery } from '@/lib/db/repositories/accounts';
-import { currencies, db } from '@/lib/db';
-import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
   draftSchema,
   requiresCategory,
@@ -103,41 +97,13 @@ export const TransactionForm = ({
     Math.abs(Number(form.amount.replace(',', '.'))) || 0,
   );
 
-  const { data: accountRows } = useLiveQuery(accountListQuery);
-  const { data: categoryRows } = useLiveQuery(categoryListQuery);
-  const { data: currencyRows } = useLiveQuery(db.select().from(currencies));
-  const { data: tagRows } = useLiveQuery(tagListQuery);
-  const { data: payeeRows } = useLiveQuery(payeeListQuery);
-
-  const tagOptions = useMemo(
-    () =>
-      (tagRows ?? []).map((tag) => ({
-        id: tag.id,
-        name: tag.name,
-        color: tag.color,
-      })),
-    [tagRows],
-  );
-
-  const accountOptions = useMemo(
-    () => toAccountOptions(accountRows ?? []),
-    [accountRows],
-  );
-
-  const categoryOptions = useMemo(
-    () =>
-      toCategoryOptions(
-        categoryRows ?? [],
-        form.type === 'income' ? 'income' : 'expense',
-        (id, name) => categoryLabel(id, name, t),
-      ),
-    [categoryRows, form.type, t],
-  );
-
-  const currencyOptions = useMemo(
-    () => toCurrencyOptions(currencyRows ?? [], i18n.language),
-    [currencyRows, i18n.language],
-  );
+  const {
+    accountOptions,
+    categoryOptions,
+    currencyOptions,
+    tagOptions,
+    payees,
+  } = useTransactionOptions(form.type);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -147,7 +113,7 @@ export const TransactionForm = ({
   const applyPayeeDefault = (name: string) => {
     if (form.categoryId) return;
 
-    const match = (payeeRows ?? []).find(
+    const match = payees.find(
       (payee) => payee.name.toLowerCase() === name.trim().toLowerCase(),
     );
 
@@ -264,8 +230,10 @@ export const TransactionForm = ({
               update('accountId', value);
 
               if (touchedCurrency) return;
-              const account = (accountRows ?? []).find((a) => a.id === value);
-              if (account) update('currency', account.currency);
+              const account = accountOptions.find(
+                (option) => option.value === value,
+              );
+              if (account?.hint) update('currency', account.hint);
             }}
             error={errors.accountId}
             createLabel={t('accounts.new')}
