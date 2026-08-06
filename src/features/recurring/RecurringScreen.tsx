@@ -24,7 +24,7 @@ import {
   type RecurrenceTemplate,
 } from '@/features/recurring/queries';
 import { formatMoney, microsFromRaw } from '@/lib/money';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 
 const emptyDraft = (): RecurrenceDraft => ({
   id: null,

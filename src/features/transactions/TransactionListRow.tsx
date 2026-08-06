@@ -8,7 +8,7 @@ import {
 } from '@/features/transactions/grouping';
 import { baseAmount, isBaseCurrency } from '@/lib/money/base-amount';
 import { formatMoney, microsFromRaw } from '@/lib/money';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 
 interface Props {
   row: TransactionRow;

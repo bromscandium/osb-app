@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 
 interface Props {
   visible: boolean;

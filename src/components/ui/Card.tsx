@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
-import { LAYOUT } from '@/lib/spacing';
-import { cn } from '@/lib/utils';
+import { LAYOUT } from '@/config/spacing';
+import { cn } from '@/lib/cn';
 
 type Props = React.ComponentProps<typeof View>;
 

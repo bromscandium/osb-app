@@ -21,7 +21,7 @@ import {
   type RecurrenceFrequency,
   type TransactionType,
 } from '@/lib/db';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import type { RecurrenceValues } from './queries';
 import { templateAmount } from './queries';
 

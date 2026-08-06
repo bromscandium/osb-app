@@ -4,10 +4,10 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import { formatTime } from '@/lib/time/display';
 import { usePreferencesStore } from '@/store/preferences';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 interface Props {
   label: string;

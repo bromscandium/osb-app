@@ -12,7 +12,7 @@ import { SecretField } from '@/components/fields/SecretField';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import {
   authenticate,
   getLockSettings,

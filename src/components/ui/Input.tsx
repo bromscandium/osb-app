@@ -3,7 +3,7 @@ import { TextInput } from 'react-native';
 import { useTheme } from '@/lib/theme';
 import { scaledFont } from '@/lib/theme/typography';
 import { usePreferencesStore } from '@/store/preferences';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 type Props = React.ComponentProps<typeof TextInput>;
 

@@ -6,7 +6,7 @@ import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { isoDay, startOfMonth, withDayOf } from '@/features/calendar/month';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 
 interface Props {
   label: string;

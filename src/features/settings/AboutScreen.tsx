@@ -15,7 +15,7 @@ import {
   AUTHOR_URL,
   AUTHOR_SITE_URL,
   CONTACT_EMAIL,
-} from '@/lib/project';
+} from '@/config/project';
 
 const AboutScreen = () => {
   const { t } = useTranslation();

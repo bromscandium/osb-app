@@ -34,7 +34,7 @@ import { formatMoney, microsFromRaw } from '@/lib/money';
 import { useLiveData } from '@/lib/db/live';
 import { FormActions } from '@/components/rows/FormActions';
 import { canDelete } from '@/lib/db/retire';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 
 interface Draft {
   id: string | null;

@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
-import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';
+import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { useTheme } from '@/lib/theme';
 
 interface Props {

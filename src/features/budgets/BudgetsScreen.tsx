@@ -24,7 +24,7 @@ import {
   updateBudget,
 } from '@/features/budgets/queries';
 import { categoryLabel } from '@/features/categories/system';
-import { tabTitleKey } from '@/lib/navigation/tab-config';
+import { tabTitleKey } from '@/config/tab-config';
 import { transactionSummaryQuery } from '@/features/transactions/queries';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { usePreferencesStore } from '@/store/preferences';

@@ -26,7 +26,7 @@ import {
   readMetalsKey,
   writeMetalsKey,
 } from '@/features/rates/metals';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import { usePreferencesStore } from '@/store/preferences';
 import { useRatesStore } from '@/store/rates';
 

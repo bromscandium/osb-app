@@ -4,7 +4,7 @@ import { Text as RNText } from 'react-native';
 import { useTheme, type Palette } from '@/lib/theme';
 import { scaledFont } from '@/lib/theme/typography';
 import { usePreferencesStore } from '@/store/preferences';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 const textVariants = cva('', {
   variants: {

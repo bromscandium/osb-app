@@ -10,7 +10,7 @@ import {
   type CalendarDay,
 } from '@/features/calendar/month';
 import { useTheme } from '@/lib/theme';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 interface Props {
   month: Date;

@@ -7,7 +7,7 @@ import type { IconName } from '@/components/icons/names';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 const ICON_LIST_HEIGHT = 380;
 

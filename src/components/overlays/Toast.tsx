@@ -10,8 +10,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/Text';
 import { useTheme, type Palette } from '@/lib/theme';
-import { LAYOUT } from '@/lib/spacing';
-import { cn } from '@/lib/utils';
+import { LAYOUT } from '@/config/spacing';
+import { cn } from '@/lib/cn';
 
 export type ToastTone = 'success' | 'error' | 'info';
 

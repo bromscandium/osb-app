@@ -8,7 +8,7 @@ import type { Option } from '@/components/choice/OptionList';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { formatMoney, type Micros } from '@/lib/money';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import { useTheme } from '@/lib/theme';
 import { remainder, type SplitPart } from './split';
 

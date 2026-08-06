@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/lib/spacing';
-import { cn } from '@/lib/utils';
+import { LAYOUT } from '@/config/spacing';
+import { cn } from '@/lib/cn';
 
 interface Props {
   leading?: React.ReactNode;

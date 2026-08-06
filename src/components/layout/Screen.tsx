@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next';
 
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { BackButton } from '@/components/navigation/BackButton';
-import { LAYOUT, SPACE } from '@/lib/spacing';
-import { cn } from '@/lib/utils';
+import { LAYOUT, SPACE } from '@/config/spacing';
+import { cn } from '@/lib/cn';
 
 interface Props {
   leading?: React.ReactNode;

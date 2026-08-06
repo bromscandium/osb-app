@@ -10,13 +10,13 @@ import { OsbLogo } from '@/components/brand/OsbLogo';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
-import { DRAWER_GROUPS } from '@/lib/navigation/drawer-items';
-import { AUTHOR, AUTHOR_URL } from '@/lib/project';
-import { SPACE } from '@/lib/spacing';
-import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';
+import { DRAWER_GROUPS } from '@/config/drawer-items';
+import { AUTHOR, AUTHOR_URL } from '@/config/project';
+import { SPACE } from '@/config/spacing';
+import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { useTheme } from '@/lib/theme';
 import { usePreferencesStore } from '@/store/preferences';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 interface Props {
   state: { routeNames: string[]; index: number };

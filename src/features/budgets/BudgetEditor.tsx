@@ -18,7 +18,7 @@ import { categoryLabel } from '@/features/categories/system';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
 import { currencyListQuery } from '@/features/data/queries';
 import { budgetPeriods, type BudgetPeriod } from '@/lib/db';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import { usePreferencesStore } from '@/store/preferences';
 import type { BudgetValues } from './queries';
 

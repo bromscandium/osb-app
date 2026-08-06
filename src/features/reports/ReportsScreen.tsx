@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/Screen';
-import { tabTitleKey } from '@/lib/navigation/tab-config';
+import { tabTitleKey } from '@/config/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/EmptyState';
 

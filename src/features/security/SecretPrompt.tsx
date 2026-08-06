@@ -6,7 +6,7 @@ import { Overlay } from '@/components/overlays/Overlay';
 import { SecretField } from '@/components/fields/SecretField';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import { verifySecret } from './lock';
 
 interface Props {

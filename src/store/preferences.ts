@@ -27,10 +27,7 @@ import {
   type SurfaceMode,
 } from '@/lib/theme/palettes';
 import { clampFontScale } from '@/lib/theme/typography';
-import {
-  DEFAULT_VISIBLE_TABS,
-  normaliseTabConfig,
-} from '@/lib/navigation/tab-config';
+import { DEFAULT_VISIBLE_TABS, normaliseTabConfig } from '@/config/tab-config';
 
 export const themeModes = ['system', 'light', 'dark'] as const;
 export type ThemeMode = (typeof themeModes)[number];

@@ -4,9 +4,9 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import { useTheme } from '@/lib/theme';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 import { APP_ICONS, type AppIconName } from './app-icons';
 
 interface Props {

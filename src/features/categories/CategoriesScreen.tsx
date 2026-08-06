@@ -16,7 +16,7 @@ import { categoryListQuery } from '@/features/categories/queries';
 import { categoryLabel } from '@/features/categories/system';
 import { toCategorySections } from '@/features/categories/tree';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import { useTheme } from '@/lib/theme';
 
 const INDENT_PER_LEVEL = 18;

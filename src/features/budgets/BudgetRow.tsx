@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { formatMoney, microsFromRaw, type Micros } from '@/lib/money';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import { useTheme } from '@/lib/theme';
 import { budgetProgress, remainingAmount } from './window';
 

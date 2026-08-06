@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Pressable } from 'react-native';
 
 import { Text, type TextTone } from '@/components/ui/Text';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 const buttonVariants = cva(
   'flex-row items-center justify-center gap-2 rounded-lg active:opacity-80',

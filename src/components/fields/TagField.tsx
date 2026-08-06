@@ -5,8 +5,8 @@ import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/lib/spacing';
-import { cn } from '@/lib/utils';
+import { LAYOUT } from '@/config/spacing';
+import { cn } from '@/lib/cn';
 
 export interface TagOption {
   id: string;

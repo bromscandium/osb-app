@@ -7,7 +7,7 @@ import { MonthGrid } from '@/features/calendar/MonthGrid';
 import { TransactionListRow } from '@/features/transactions/TransactionListRow';
 import { ListArea } from '@/components/layout/ScrollArea';
 import { Screen } from '@/components/layout/Screen';
-import { tabTitleKey } from '@/lib/navigation/tab-config';
+import { tabTitleKey } from '@/config/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/EmptyState';
 import { isoDay, startOfMonth } from '@/features/calendar/month';

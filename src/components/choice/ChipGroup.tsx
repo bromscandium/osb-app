@@ -1,7 +1,7 @@
 import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 interface Option<T extends string> {
   value: T;

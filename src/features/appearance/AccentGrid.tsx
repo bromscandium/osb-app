@@ -9,7 +9,7 @@ import {
   type ResolvedScheme,
 } from '@/lib/theme/build';
 import { accentNames, customHues, type AccentName } from '@/lib/theme/palettes';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 const SATURATION_STEPS = [10, 25, 40, 55, 70, 85, 100];
 const LIGHTNESS_STEPS = [22, 32, 42, 52, 62, 72];

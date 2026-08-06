@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/lib/spacing';
+import { LAYOUT } from '@/config/spacing';
 import { useTheme } from '@/lib/theme';
 
 interface Props {

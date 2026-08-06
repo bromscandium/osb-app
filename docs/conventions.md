@@ -60,6 +60,19 @@ query client, toasts, the lock gate — so the root layout stays a layout.
 `hooks/` holds hooks used across features; a hook belonging to one feature
 lives with that feature.
 
+`lib/` is not a place for everything that is not a feature. Three roles kept
+ending up there and each has its own home:
+
+| Folder       | Holds                                                     | Test                                               |
+| ------------ | --------------------------------------------------------- | -------------------------------------------------- |
+| `lib/`       | mechanism — database, money, time, i18n, theme            | would work unchanged in another app                |
+| `config/`    | constants describing this app — spacing, menu, tabs, URLs | changing it changes the product, not the behaviour |
+| `contracts/` | interfaces others implement — providers, AI tools         | no runtime code at all                             |
+
+Repositories stay in their feature as `queries.ts`, never in `lib/`. A file
+called `utils` is banned: it names no role, so whatever fits nowhere else ends
+up inside it. `cn` lives in `lib/cn.ts` because that is what it is.
+
 ## Component taxonomy — where a file goes
 
 Every component lives in exactly one folder under `src/components/`. Pick by

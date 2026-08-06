@@ -4,7 +4,7 @@ import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 
 import { BottomTabBar } from '@/components/navigation/BottomTabBar';
 import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
-import { ALL_TAB_NAMES } from '@/lib/navigation/tab-config';
+import { ALL_TAB_NAMES } from '@/config/tab-config';
 import { useTheme } from '@/lib/theme';
 import { usePreferencesStore } from '@/store/preferences';
 

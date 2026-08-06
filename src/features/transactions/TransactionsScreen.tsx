@@ -8,7 +8,7 @@ import { Loader } from '@/components/feedback/Loader';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionListRow } from '@/features/transactions/TransactionListRow';
 import { Screen } from '@/components/layout/Screen';
-import { tabTitleKey } from '@/lib/navigation/tab-config';
+import { tabTitleKey } from '@/config/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';

@@ -9,9 +9,9 @@ import {
   appendToExpression,
   evaluate,
   isExpression,
-} from '@/lib/calculator/evaluate';
+} from '@/lib/money/evaluate';
 import { useTheme } from '@/lib/theme';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 interface Props {
   label: string;
