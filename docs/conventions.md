@@ -42,6 +42,24 @@
 
 ---
 
+## `lib/` or `features/`
+
+`lib/` holds mechanism and knows nothing about money as a subject: the branded
+`Micros` type, time parsing, the database client, theming, i18n, utilities.
+Lift any of it into another app and it still works.
+
+`features/` holds the domain: it knows what a transaction, a budget, a payee
+is. If a module's name contains a business concept, it belongs here.
+
+One deliberate exception: `lib/db/schema` declares the entities, because
+Drizzle's schema is the source of truth for their types. Moving it under
+`features/` would make the database client depend on a feature.
+
+`providers/` composes what wraps the whole app — gestures, safe areas, theme,
+query client, toasts, the lock gate — so the root layout stays a layout.
+`hooks/` holds hooks used across features; a hook belonging to one feature
+lives with that feature.
+
 ## Component taxonomy — where a file goes
 
 Every component lives in exactly one folder under `src/components/`. Pick by

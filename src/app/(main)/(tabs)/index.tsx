@@ -24,7 +24,7 @@ import { TransactionFilterSheet } from '@/features/transactions/TransactionFilte
 import { groupByDay } from '@/features/transactions/grouping';
 import { accountListQuery } from '@/features/accounts/queries';
 import { useLiveData } from '@/lib/db/live';
-import { useDebounced } from '@/lib/use-debounced';
+import { useDebounced } from '@/hooks/useDebounced';
 import { transactionListQuery } from '@/features/transactions/queries';
 import { formatMoney } from '@/lib/money';
 

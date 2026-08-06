@@ -1,0 +1,51 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ThemeProvider } from 'expo-router';
+import { useMemo } from 'react';
+import { View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { vars } from 'nativewind';
+
+import { ToastProvider } from '@/components/overlays/Toast';
+import { LockGate } from '@/features/security/LockGate';
+import { useResolvedScheme, useTheme } from '@/lib/theme';
+import { buildNavigationTheme } from '@/lib/theme/navigation';
+import { paletteToVars } from '@/lib/theme/vars';
+
+interface Props {
+  children: React.ReactNode;
+}
+
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: 2, staleTime: 60_000 } },
+});
+
+export const AppProviders = ({ children }: Props) => {
+  const scheme = useResolvedScheme();
+  const palette = useTheme();
+
+  const themeVars = useMemo(() => vars(paletteToVars(palette)), [palette]);
+  const navigationTheme = useMemo(
+    () => buildNavigationTheme(scheme, palette),
+    [scheme, palette],
+  );
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <View
+        style={[{ flex: 1, backgroundColor: palette.background }, themeVars]}
+        className={scheme === 'dark' ? 'dark' : ''}
+      >
+        <SafeAreaProvider>
+          <ThemeProvider value={navigationTheme}>
+            <QueryClientProvider client={queryClient}>
+              <ToastProvider>
+                <LockGate>{children}</LockGate>
+              </ToastProvider>
+            </QueryClientProvider>
+          </ThemeProvider>
+        </SafeAreaProvider>
+      </View>
+    </GestureHandlerRootView>
+  );
+};
