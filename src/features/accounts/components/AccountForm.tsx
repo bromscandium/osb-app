@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { ColorField } from '@/components/fields/ColorField';
 import { FormActions } from '@/components/rows/FormActions';
@@ -116,9 +116,9 @@ export const AccountForm = ({
   };
 
   return (
-    <View className="gap-4">
+    <Stack>
       <Section>
-        <View className="gap-3">
+        <Stack gap="field">
           <Field
             label={t('accounts.name')}
             value={form.name}
@@ -174,7 +174,7 @@ export const AccountForm = ({
             value={form.hidden}
             onValueChange={(value) => update('hidden', value)}
           />
-        </View>
+        </Stack>
       </Section>
 
       <FormActions
@@ -186,6 +186,6 @@ export const AccountForm = ({
         onArchive={onArchive ? () => void onArchive() : undefined}
         onRestore={onRestore ? () => void onRestore() : undefined}
       />
-    </View>
+    </Stack>
   );
 };

@@ -147,6 +147,11 @@ Rules of thumb:
 
 ## Spacing
 
+Gaps come from `components/layout/Stack`, never from a `View` with a gap class.
+Thirty-eight places wrote `<View className="gap-4">` by hand, which is how two
+screens end up a pixel apart for no reason. `Stack` takes `section`, `field` or
+`inline` and reads the token itself.
+
 The scale lives in `src/lib/spacing.ts` and screens compose it rather than
 picking their own padding. Changing the app's rhythm should be a change to that
 file, not a sweep through every screen.

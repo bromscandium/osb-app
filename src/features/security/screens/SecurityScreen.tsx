@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { NotImplementedBanner } from '@/components/states/NotImplementedBanner';
 import { SecretPrompt } from '@/features/security/components/SecretPrompt';
@@ -17,6 +17,12 @@ import {
   setBiometricsEnabled,
   setWidgetLock,
 } from '@/features/security/domain/lock';
+import { securityToggles } from '@/features/security/domain/toggles';
+
+const SETTERS = {
+  biometrics: setBiometricsEnabled,
+  widgetLock: setWidgetLock,
+} as const;
 
 const SecurityScreen = () => {
   const { t } = useTranslation();
@@ -38,9 +44,7 @@ const SecurityScreen = () => {
     queryClient.invalidateQueries({ queryKey: ['security'] });
 
   const lockEnabled = settings?.lockEnabled ?? false;
-  const biometricsUsable = Boolean(
-    biometrics?.available && biometrics.enrolled && lockEnabled,
-  );
+  const toggles = securityToggles(settings, biometrics);
 
   return (
     <DrawerScreen scroll title={t('settings.security')}>
@@ -59,7 +63,7 @@ const SecurityScreen = () => {
         }}
       />
 
-      <View className="gap-4">
+      <Stack>
         <Section title={t('security.appLock')}>
           <ToggleRow
             label={t('security.requirePin')}
@@ -87,44 +91,24 @@ const SecurityScreen = () => {
           ) : null}
         </Section>
 
-        <Section title={t('security.biometrics')}>
-          <ToggleRow
-            label={t('security.useBiometrics')}
-            hint={
-              biometrics?.available && !biometrics.enrolled
-                ? t('security.biometricsNotEnrolled')
-                : lockEnabled
-                  ? t('security.useBiometricsHint')
-                  : t('security.biometricsNeedsLock')
-            }
-            value={settings?.biometricsEnabled ?? false}
-            disabled={!biometricsUsable}
-            onValueChange={(value) => {
-              void setBiometricsEnabled(value).then(invalidate);
-            }}
-          />
-        </Section>
-
-        <Section title={t('security.widgets')}>
-          <ToggleRow
-            label={t('security.widgetLock')}
-            hint={
-              lockEnabled
-                ? t('security.widgetLockHint')
-                : t('security.widgetLockNeedsLock')
-            }
-            value={settings?.widgetLock ?? false}
-            disabled={!lockEnabled}
-            onValueChange={(value) => {
-              void setWidgetLock(value).then(invalidate);
-            }}
-          />
-        </Section>
+        {toggles.map((toggle) => (
+          <Section key={toggle.key} title={t(toggle.sectionKey)}>
+            <ToggleRow
+              label={t(toggle.labelKey)}
+              hint={t(toggle.hintKey)}
+              value={toggle.value}
+              disabled={toggle.disabled}
+              onValueChange={(value) => {
+                void SETTERS[toggle.key](value).then(invalidate);
+              }}
+            />
+          </Section>
+        ))}
 
         <Section title={t('security.backupEncryption')}>
           <NotImplementedBanner hint={t('security.backupEncryptionHint')} />
         </Section>
-      </View>
+      </Stack>
     </DrawerScreen>
   );
 };

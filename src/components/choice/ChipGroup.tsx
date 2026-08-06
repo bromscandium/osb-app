@@ -1,4 +1,5 @@
 import { Pressable, View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
@@ -21,7 +22,7 @@ export const ChipGroup = <T extends string>({
   selected,
   onToggle,
 }: Props<T>) => (
-  <View className="gap-2">
+  <Stack gap="inline">
     {title ? (
       <Text variant="label" tone="muted">
         {title}
@@ -56,5 +57,5 @@ export const ChipGroup = <T extends string>({
         );
       })}
     </View>
-  </View>
+  </Stack>
 );

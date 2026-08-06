@@ -1,9 +1,8 @@
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/config/spacing';
 
 interface Props {
   visible: boolean;
@@ -27,7 +26,7 @@ export const Confirm = ({
   onConfirm,
 }: Props) => (
   <Overlay visible={visible} onClose={onCancel}>
-    <View className={LAYOUT.fieldGap}>
+    <Stack gap="field">
       <Text variant="heading">{title}</Text>
       {hint ? <Text variant="caption">{hint}</Text> : null}
 
@@ -37,6 +36,6 @@ export const Confirm = ({
         onPress={() => void onConfirm()}
       />
       <Button variant="ghost" label={cancelLabel} onPress={onCancel} />
-    </View>
+    </Stack>
   </Overlay>
 );

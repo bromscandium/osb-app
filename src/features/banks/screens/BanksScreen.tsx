@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Section } from '@/components/rows/Section';
 import { Screen } from '@/components/layout/Screen';
@@ -15,14 +15,14 @@ const BanksScreen = () => {
       leading={<DrawerButton label={t('common.menu')} />}
       title={t('tabs.banks')}
     >
-      <View className="gap-4">
+      <Stack>
         <Section
           title={t('connections.banksTitle')}
           hint={t('connections.emptyHint')}
         >
           <Text variant="caption">{t('connections.empty')}</Text>
         </Section>
-      </View>
+      </Stack>
     </Screen>
   );
 };

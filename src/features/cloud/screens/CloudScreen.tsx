@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
@@ -13,7 +13,7 @@ const CloudScreen = () => {
 
   return (
     <DrawerScreen scroll title={t('settings.cloud')}>
-      <View className="gap-4">
+      <Stack>
         <NotImplementedBanner hint={t('cloud.plannedHint')} />
 
         <Section title={t('cloud.account')} hint={t('cloud.accountHint')}>
@@ -35,7 +35,7 @@ const CloudScreen = () => {
         <Section title={t('cloud.privacy')}>
           <Text variant="caption">{t('cloud.privacyHint')}</Text>
         </Section>
-      </View>
+      </Stack>
     </DrawerScreen>
   );
 };

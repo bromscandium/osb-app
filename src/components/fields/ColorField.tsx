@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Text } from '@/components/ui/Text';
 import { ENTITY_COLORS } from '@/features/appearance/domain/entity-colors';
@@ -11,7 +12,7 @@ interface Props {
 }
 
 export const ColorField = ({ label, value, onChange }: Props) => (
-  <View className="gap-2">
+  <Stack gap="inline">
     <Text variant="label">{label}</Text>
 
     <View className="flex-row flex-wrap gap-2">
@@ -35,5 +36,5 @@ export const ColorField = ({ label, value, onChange }: Props) => (
         );
       })}
     </View>
-  </View>
+  </Stack>
 );

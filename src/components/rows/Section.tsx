@@ -1,4 +1,5 @@
 import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
@@ -25,7 +26,7 @@ export const Section = ({ title, hint, footer, children }: Props) => (
       </View>
     ) : null}
 
-    <View className={LAYOUT.fieldGap}>{children}</View>
+    <Stack gap="field">{children}</Stack>
 
     {footer ? (
       <View className="pt-4">

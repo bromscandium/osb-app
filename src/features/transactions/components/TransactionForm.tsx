@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { useTransactionOptions } from '../hooks/useTransactionOptions';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { AmountField } from '@/components/fields/AmountField';
 import { CalendarField } from '@/components/fields/CalendarField';
@@ -176,7 +177,7 @@ export const TransactionForm = ({
   };
 
   return (
-    <View className="gap-4">
+    <Stack>
       <Segmented
         value={form.type}
         onChange={(value) => update('type', value)}
@@ -187,7 +188,7 @@ export const TransactionForm = ({
       />
 
       <Section>
-        <View className="gap-3">
+        <Stack gap="field">
           <AmountField
             label={t('transactions.amount')}
             value={form.amount}
@@ -307,7 +308,7 @@ export const TransactionForm = ({
             value={form.note}
             onChangeText={(value) => update('note', value)}
           />
-        </View>
+        </Stack>
       </Section>
 
       {onSubmitSplit && requiresCategory(form.type) ? (
@@ -335,7 +336,7 @@ export const TransactionForm = ({
         </Section>
       ) : null}
 
-      <View className="gap-2">
+      <Stack gap="inline">
         <Button label={submitLabel} onPress={() => void submit()} />
         {onDelete ? (
           <Button
@@ -348,7 +349,7 @@ export const TransactionForm = ({
             {t('transactions.formHint')}
           </Text>
         )}
-      </View>
-    </View>
+      </Stack>
+    </Stack>
   );
 };

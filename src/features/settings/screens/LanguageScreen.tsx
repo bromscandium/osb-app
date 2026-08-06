@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { OptionList } from '@/components/choice/OptionList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
@@ -30,7 +30,7 @@ const LanguageScreen = () => {
 
   return (
     <DrawerScreen scroll title={t('settings.language')}>
-      <View className="gap-4">
+      <Stack>
         <Input
           value={query}
           onChangeText={setQuery}
@@ -49,7 +49,7 @@ const LanguageScreen = () => {
             />
           </Card>
         )}
-      </View>
+      </Stack>
     </DrawerScreen>
   );
 };

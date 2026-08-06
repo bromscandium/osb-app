@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import * as Linking from 'expo-linking';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Section } from '@/components/rows/Section';
 import { OsbLogo } from '@/components/brand/OsbLogo';
@@ -22,7 +23,7 @@ const AboutScreen = () => {
 
   return (
     <DrawerScreen scroll title={t('settings.about')}>
-      <View className="gap-4">
+      <Stack>
         <Section>
           <View className="flex-row items-center gap-2">
             <BrandMark size={24} />
@@ -77,7 +78,7 @@ const AboutScreen = () => {
         <Section title={t('about.licence')}>
           <Text variant="caption">{t('about.licenceHint')}</Text>
         </Section>
-      </View>
+      </Stack>
     </DrawerScreen>
   );
 };

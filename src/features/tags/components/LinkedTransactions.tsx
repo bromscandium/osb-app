@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Text } from '@/components/ui/Text';
@@ -27,7 +28,7 @@ export const LinkedTransactions = ({ rows, locale }: Props) => {
   const when = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
 
   return (
-    <View className="gap-2">
+    <Stack gap="inline">
       <Text variant="label" tone="muted">
         {t('tags.linked')}
       </Text>
@@ -59,6 +60,6 @@ export const LinkedTransactions = ({ rows, locale }: Props) => {
           ))}
         </ScrollArea>
       )}
-    </View>
+    </Stack>
   );
 };

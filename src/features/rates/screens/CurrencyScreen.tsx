@@ -2,6 +2,7 @@ import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { PickerField } from '@/components/fields/PickerField';
 import { Input } from '@/components/ui/Input';
@@ -103,7 +104,7 @@ const CurrencyScreen = () => {
 
   return (
     <DrawerScreen scroll title={t('currency.title')}>
-      <View className="gap-4">
+      <Stack>
         <Section title={t('currency.current')} hint={t('currency.currentHint')}>
           <Text variant="title">{baseCurrency}</Text>
           <Text variant="caption">
@@ -156,7 +157,7 @@ const CurrencyScreen = () => {
           />
 
           {kind === 'metal' ? (
-            <View className="gap-2">
+            <Stack gap="inline">
               <Text variant="caption">{t('currency.metalsKeyHint')}</Text>
               <SecretField
                 revealLabel={t('security.reveal')}
@@ -172,7 +173,7 @@ const CurrencyScreen = () => {
                 label={t('currency.metalsCheck')}
                 onPress={() => void checkMetalsKey()}
               />
-            </View>
+            </Stack>
           ) : null}
 
           <Input
@@ -204,7 +205,7 @@ const CurrencyScreen = () => {
             </View>
           )}
         </Section>
-      </View>
+      </Stack>
     </DrawerScreen>
   );
 };

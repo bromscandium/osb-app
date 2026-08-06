@@ -2,6 +2,7 @@ import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { ChipGroup } from '@/components/choice/ChipGroup';
 import { Field } from '@/components/fields/Field';
@@ -91,7 +92,7 @@ export const TransactionFilterSheet = ({
         keyboardShouldPersistTaps="handled"
       >
         <View className="gap-6">
-          <View className="gap-2">
+          <Stack gap="inline">
             <Text variant="label" tone="muted">
               {t('transactions.sort')}
             </Text>
@@ -113,7 +114,7 @@ export const TransactionFilterSheet = ({
                 label: t(`transactions.sortDirection.${direction}`),
               }))}
             />
-          </View>
+          </Stack>
 
           <ChipGroup
             title={t('transactions.period')}
@@ -127,7 +128,7 @@ export const TransactionFilterSheet = ({
             onToggle={(period) => onChange({ ...filter, period })}
           />
 
-          <View className="gap-2">
+          <Stack gap="inline">
             <Text variant="label" tone="muted">
               {t('transactions.amountRange')}
             </Text>
@@ -159,7 +160,7 @@ export const TransactionFilterSheet = ({
                 />
               </View>
             </View>
-          </View>
+          </Stack>
 
           <ChipGroup
             title={t('transactions.filterTypes')}

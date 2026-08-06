@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { Field } from '@/components/fields/Field';
@@ -7,7 +7,6 @@ import { PickerField } from '@/components/fields/PickerField';
 import { Overlay } from '@/components/overlays/Overlay';
 import { EntityFormActions } from '@/components/rows/EntityFormActions';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/config/spacing';
 import type { CategoryOption } from '@/features/categories/domain/tree';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { NO_CATEGORY, type PayeeDraft } from '../domain/draft';
@@ -44,7 +43,7 @@ export const PayeeEditor = ({
   return (
     <Overlay visible={draft !== null} onClose={onClose}>
       {draft ? (
-        <View className={LAYOUT.fieldGap}>
+        <Stack gap="field">
           <Text variant="heading">
             {draft.id ? t('payees.edit') : t('payees.new')}
           </Text>
@@ -88,7 +87,7 @@ export const PayeeEditor = ({
             onRestore={onRestore}
             onDelete={onDelete}
           />
-        </View>
+        </Stack>
       ) : null}
     </Overlay>
   );

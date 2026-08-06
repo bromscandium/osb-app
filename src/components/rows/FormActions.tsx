@@ -1,8 +1,7 @@
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/config/spacing';
 
 interface Props {
   submitLabel: string;
@@ -34,7 +33,7 @@ export const FormActions = ({
   onRestore,
   onDelete,
 }: Props) => (
-  <View className={LAYOUT.fieldGap}>
+  <Stack gap="field">
     {error ? (
       <Text variant="caption" tone="destructive">
         {error}
@@ -54,5 +53,5 @@ export const FormActions = ({
     {!archived && deleteLabel && onDelete ? (
       <Button variant="destructive" label={deleteLabel} onPress={onDelete} />
     ) : null}
-  </View>
+  </Stack>
 );

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 import { CustomGuard } from '@/features/security/components/CustomGuard';
 import { BusyOverlay } from '@/components/overlays/BusyOverlay';
 import { Section } from '@/components/rows/Section';
@@ -102,7 +103,7 @@ const ImportExportScreen = () => {
         onConfirm={restore}
       />
 
-      <View className="gap-4">
+      <Stack>
         <Section
           title={t('data.importTitle')}
           hint={t('data.importBluecoinsHint')}
@@ -180,7 +181,7 @@ const ImportExportScreen = () => {
         </Section>
 
         <BusyOverlay visible={busy} />
-      </View>
+      </Stack>
     </DrawerScreen>
   );
 };

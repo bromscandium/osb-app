@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Section } from '@/components/rows/Section';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
@@ -16,7 +17,7 @@ const AiScreen = () => {
 
   return (
     <DrawerScreen scroll title={t('settings.ai')}>
-      <View className="gap-4">
+      <Stack>
         <Section title={t('settings.ai')} hint={t('ai.empty')}>
           <Text variant="caption">{t('ai.emptyHint')}</Text>
         </Section>
@@ -38,7 +39,7 @@ const AiScreen = () => {
             {t('ai.privacyHint')}
           </Text>
         </Section>
-      </View>
+      </Stack>
     </DrawerScreen>
   );
 };

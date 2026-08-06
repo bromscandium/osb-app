@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Field } from '@/components/fields/Field';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
@@ -21,7 +21,6 @@ import {
   type RecurrenceFrequency,
   type TransactionType,
 } from '@/lib/db';
-import { LAYOUT } from '@/config/spacing';
 import type { RecurrenceValues } from '@/lib/db/repositories/recurrences';
 import { templateAmount } from '@/lib/db/repositories/recurrences';
 
@@ -128,7 +127,7 @@ export const RecurrenceEditor = ({
       </Text>
 
       <OverlayBody>
-        <View className={LAYOUT.fieldGap}>
+        <Stack gap="field">
           <Segmented
             value={form.type}
             onChange={(type) =>
@@ -223,7 +222,7 @@ export const RecurrenceEditor = ({
               onPress={() => void onDelete().then(onClose)}
             />
           ) : null}
-        </View>
+        </Stack>
       </OverlayBody>
     </Overlay>
   );

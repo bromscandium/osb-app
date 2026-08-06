@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { OptionList } from '@/components/choice/OptionList';
 import { Screen } from '@/components/layout/Screen';
@@ -72,7 +73,7 @@ const LockScreen = () => {
         </Section>
 
         <Section>
-          <View className="gap-3">
+          <Stack gap="field">
             <SecretField
               label={t('security.enterNew')}
               revealLabel={t('security.reveal')}
@@ -105,10 +106,10 @@ const LockScreen = () => {
                 {error}
               </Text>
             ) : null}
-          </View>
+          </Stack>
         </Section>
 
-        <View className="gap-2">
+        <Stack gap="inline">
           <Button
             label={t('common.save')}
             disabled={secret.length === 0 || confirmation.length === 0}
@@ -119,7 +120,7 @@ const LockScreen = () => {
             label={t('common.cancel')}
             onPress={() => router.back()}
           />
-        </View>
+        </Stack>
       </View>
     </Screen>
   );

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { ColorField } from '@/components/fields/ColorField';
 import { Field } from '@/components/fields/Field';
@@ -12,7 +12,6 @@ import {
 import { Overlay } from '@/components/overlays/Overlay';
 import { EntityFormActions } from '@/components/rows/EntityFormActions';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/config/spacing';
 import {
   colorForName,
   isEntityColor,
@@ -55,7 +54,7 @@ export const TagEditor = ({
   return (
     <Overlay visible={draft !== null} onClose={onClose}>
       {draft ? (
-        <View className={LAYOUT.fieldGap}>
+        <Stack gap="field">
           <Text variant="heading">
             {draft.id ? t('tags.edit') : t('tags.new')}
           </Text>
@@ -96,7 +95,7 @@ export const TagEditor = ({
             onRestore={onRestore}
             onDelete={onDelete}
           />
-        </View>
+        </Stack>
       ) : null}
     </Overlay>
   );

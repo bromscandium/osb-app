@@ -2,7 +2,7 @@ import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { ColorField } from '@/components/fields/ColorField';
 import { FormActions } from '@/components/rows/FormActions';
@@ -108,7 +108,7 @@ export const CategoryForm = ({
   };
 
   return (
-    <View className="gap-4">
+    <Stack>
       <Segmented
         value={form.kind}
         onChange={(kind) =>
@@ -121,7 +121,7 @@ export const CategoryForm = ({
       />
 
       <Section>
-        <View className="gap-3">
+        <Stack gap="field">
           <Field
             label={t('categories.name')}
             value={form.name}
@@ -174,7 +174,7 @@ export const CategoryForm = ({
               }))
             }
           />
-        </View>
+        </Stack>
       </Section>
 
       <FormActions
@@ -186,6 +186,6 @@ export const CategoryForm = ({
         onArchive={onArchive ? () => void onArchive() : undefined}
         onRestore={onRestore ? () => void onRestore() : undefined}
       />
-    </View>
+    </Stack>
   );
 };

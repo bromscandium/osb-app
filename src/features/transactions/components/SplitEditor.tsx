@@ -1,6 +1,7 @@
 import { Trash2 } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Field } from '@/components/fields/Field';
 import { PickerField } from '@/components/fields/PickerField';
@@ -43,7 +44,7 @@ export const SplitEditor = ({
     );
 
   return (
-    <View className={LAYOUT.fieldGap}>
+    <Stack gap="field">
       {parts.map((part, index) => (
         <View key={part.key} className={LAYOUT.fieldGap}>
           <View className="flex-row items-center justify-between">
@@ -102,6 +103,6 @@ export const SplitEditor = ({
               amount: formatMoney(left, currency, { locale }),
             })}
       </Text>
-    </View>
+    </Stack>
   );
 };

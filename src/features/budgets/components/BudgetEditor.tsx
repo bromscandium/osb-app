@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Field } from '@/components/fields/Field';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
@@ -18,7 +18,6 @@ import { categoryLabel } from '@/features/categories/domain/system';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/domain/tree';
 import { currencyListQuery } from '@/lib/db/repositories/currencies';
 import { budgetPeriods, type BudgetPeriod } from '@/lib/db';
-import { LAYOUT } from '@/config/spacing';
 import { useFormattingStore } from '@/store/formatting';
 import type { BudgetValues } from '@/lib/db/repositories/budgets';
 
@@ -118,7 +117,7 @@ export const BudgetEditor = ({
       </Text>
 
       <OverlayBody>
-        <View className={LAYOUT.fieldGap}>
+        <Stack gap="field">
           <Segmented
             value={form.period}
             onChange={(period) =>
@@ -196,7 +195,7 @@ export const BudgetEditor = ({
               onPress={() => void onDelete().then(onClose)}
             />
           ) : null}
-        </View>
+        </Stack>
       </OverlayBody>
     </Overlay>
   );

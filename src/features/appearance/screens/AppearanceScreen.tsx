@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { AppIconSection } from '../components/AppIconSection';
@@ -14,14 +14,14 @@ const AppearanceScreen = () => {
 
   return (
     <DrawerScreen scroll title={t('settings.appearance')}>
-      <View className="gap-4">
+      <Stack>
         <ThemeSections />
         <FormatSections />
         <AppIconSection />
         <NavigationSections />
         <TextSizeSection />
         <PreviewSection />
-      </View>
+      </Stack>
     </DrawerScreen>
   );
 };

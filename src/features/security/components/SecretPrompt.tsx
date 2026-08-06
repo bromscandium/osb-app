@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Stack } from '@/components/layout/Stack';
 
 import { Overlay } from '@/components/overlays/Overlay';
 import { SecretField } from '@/components/fields/SecretField';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/config/spacing';
 import { verifySecret } from '../domain/lock';
 
 interface Props {
@@ -57,7 +56,7 @@ export const SecretPrompt = ({
         onCancel();
       }}
     >
-      <View className={LAYOUT.fieldGap}>
+      <Stack gap="field">
         <Text variant="heading">{title}</Text>
         {hint ? <Text variant="caption">{hint}</Text> : null}
 
@@ -84,7 +83,7 @@ export const SecretPrompt = ({
           label={confirmLabel}
           onPress={() => void submit()}
         />
-      </View>
+      </Stack>
     </Overlay>
   );
 };
