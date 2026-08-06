@@ -10,14 +10,13 @@ import {
   type IconName,
 } from '@/components/icons/names';
 import { Overlay } from '@/components/overlays/Overlay';
-import { FormActions } from '@/components/rows/FormActions';
+import { EntityFormActions } from '@/components/rows/EntityFormActions';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import {
   colorForName,
   isEntityColor,
 } from '@/features/appearance/domain/entity-colors';
-import { canDelete } from '@/lib/db/retire';
 import { LinkedTransactions, type LinkedRow } from './LinkedTransactions';
 import type { TagDraft } from '../domain/draft';
 
@@ -87,21 +86,15 @@ export const TagEditor = ({
             <LinkedTransactions rows={linked} locale={locale} />
           ) : null}
 
-          <FormActions
-            submitLabel={t('common.save')}
-            onSubmit={onSubmit}
-            error={error}
+          <EntityFormActions
+            id={draft.id}
             archived={draft.archived}
-            archiveLabel={t('common.archive')}
-            restoreLabel={t('common.restore')}
-            deleteLabel={
-              canDelete(draft.usage) ? t('common.delete') : undefined
-            }
-            onArchive={
-              draft.id && !canDelete(draft.usage) ? onArchive : undefined
-            }
-            onRestore={draft.id ? onRestore : undefined}
-            onDelete={draft.id && canDelete(draft.usage) ? onDelete : undefined}
+            usage={draft.usage}
+            error={error}
+            onSubmit={onSubmit}
+            onArchive={onArchive}
+            onRestore={onRestore}
+            onDelete={onDelete}
           />
         </View>
       ) : null}

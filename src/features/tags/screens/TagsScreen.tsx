@@ -17,7 +17,7 @@ import {
   updateTag,
 } from '@/lib/db/repositories/tags';
 import { TagEditor } from '../components/TagEditor';
-import { TagRow } from '../components/TagRow';
+import { EntityRow } from '@/components/rows/EntityRow';
 import { emptyTagDraft, type TagDraft } from '../domain/draft';
 
 const TagsScreen = () => {
@@ -83,11 +83,12 @@ const TagsScreen = () => {
           keyExtractor={(item) => item.id}
           contentContainerClassName="px-4 pb-32"
           renderItem={({ item }) => (
-            <TagRow
+            <EntityRow
               name={item.name}
               icon={item.icon}
               color={item.color}
-              usage={item.usage}
+              fallback="Tags"
+              trailing={t('tags.usage', { count: item.usage })}
               onPress={() =>
                 setDraft({
                   id: item.id,

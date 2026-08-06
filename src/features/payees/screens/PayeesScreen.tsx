@@ -1,21 +1,17 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, View } from 'react-native';
+import { FlatList } from 'react-native';
 
-import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Fab } from '@/components/feedback/Fab';
-import { Field } from '@/components/fields/Field';
-import { Overlay } from '@/components/overlays/Overlay';
-import { PickerField } from '@/components/fields/PickerField';
-import { Segmented } from '@/components/choice/Segmented';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { EntityRow } from '@/components/rows/EntityRow';
 import { EmptyState } from '@/components/states/EmptyState';
-import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { Text } from '@/components/ui/Text';
-import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { categoryLabel } from '@/features/categories/domain/system';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/domain/tree';
+import { useLiveData } from '@/hooks/useLiveData';
+import { type CategoryKind } from '@/lib/db';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
   archivePayee,
   createPayee,
@@ -24,21 +20,8 @@ import {
   restorePayee,
   updatePayee,
 } from '@/lib/db/repositories/payees';
-import { categoryKinds, type CategoryKind } from '@/lib/db';
-import { useLiveData } from '@/hooks/useLiveData';
-import { FormActions } from '@/components/rows/FormActions';
-import { canDelete } from '@/lib/db/retire';
-import { LAYOUT } from '@/config/spacing';
-
-const NO_CATEGORY = '__none__';
-
-interface Draft {
-  id: string | null;
-  name: string;
-  defaultCategoryId: string | null;
-  archived: boolean;
-  usage: number;
-}
+import { PayeeEditor } from '../components/PayeeEditor';
+import { emptyPayeeDraft, NO_CATEGORY, type PayeeDraft } from '../domain/draft';
 
 const PayeesScreen = () => {
   const { t } = useTranslation();
@@ -47,29 +30,27 @@ const PayeesScreen = () => {
     () => payeeListQuery,
     ['payees', 'transactions', 'categories'],
   );
+
   const { data: categoryRows } = useLiveData(
     () => categoryListQuery,
     ['categories'],
   );
 
   const [query, setQuery] = useState('');
+  const [draft, setDraft] = useState<PayeeDraft | null>(null);
+  const [error, setError] = useState('');
+  const [kind, setKind] = useState<CategoryKind>('expense');
 
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
+    if (!needle) return data ?? [];
 
     return (data ?? []).filter((row) =>
-      needle
-        ? `${row.name} ${row.defaultCategoryName ?? ''}`
-            .toLowerCase()
-            .includes(needle)
-        : true,
+      `${row.name} ${row.defaultCategoryName ?? ''}`
+        .toLowerCase()
+        .includes(needle),
     );
   }, [data, query]);
-
-  const [draft, setDraft] = useState<Draft | null>(null);
-  const [error, setError] = useState('');
-
-  const [kind, setKind] = useState<CategoryKind>('expense');
 
   const categoryOptions = useMemo(
     () =>
@@ -81,6 +62,9 @@ const PayeesScreen = () => {
       ),
     [categoryRows, kind, t],
   );
+
+  const patch = (values: Partial<PayeeDraft>) =>
+    setDraft((current) => (current ? { ...current, ...values } : current));
 
   const retire = (action: (id: string) => Promise<unknown>) => {
     const id = draft?.id;
@@ -102,9 +86,7 @@ const PayeesScreen = () => {
       defaultCategoryId: draft.defaultCategoryId,
     };
 
-    if (draft.id) await updatePayee(draft.id, values);
-    else await createPayee(values);
-
+    await (draft.id ? updatePayee(draft.id, values) : createPayee(values));
     setDraft(null);
   };
 
@@ -132,9 +114,11 @@ const PayeesScreen = () => {
           keyExtractor={(item) => item.id}
           contentContainerClassName="px-4 pb-32"
           renderItem={({ item }) => (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={item.name}
+            <EntityRow
+              name={item.name}
+              subtitle={item.defaultCategoryName}
+              trailing={t('payees.usage', { count: item.usage })}
+              fallback="Users"
               onPress={() =>
                 setDraft({
                   id: item.id,
@@ -144,27 +128,7 @@ const PayeesScreen = () => {
                   usage: item.usage,
                 })
               }
-              className={`flex-row items-center border-b border-border py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
-            >
-              <EntityBadge
-                name={item.name}
-                icon="Users"
-                color={null}
-                fallback="Users"
-                size={30}
-              />
-
-              <View className="flex-1">
-                <Text>{item.name}</Text>
-                {item.defaultCategoryName ? (
-                  <Text variant="caption">{item.defaultCategoryName}</Text>
-                ) : null}
-              </View>
-
-              <Text variant="caption">
-                {t('payees.usage', { count: item.usage })}
-              </Text>
-            </Pressable>
+            />
           )}
         />
       )}
@@ -174,104 +138,23 @@ const PayeesScreen = () => {
         label={t('payees.new')}
         onPress={() => {
           setError('');
-          setDraft({
-            id: null,
-            name: '',
-            defaultCategoryId: null,
-            archived: false,
-            usage: 0,
-          });
+          setDraft(emptyPayeeDraft());
         }}
       />
 
-      <Overlay visible={draft !== null} onClose={() => setDraft(null)}>
-        {draft ? (
-          <View className={LAYOUT.fieldGap}>
-            <Text variant="heading">
-              {draft.id ? t('payees.edit') : t('payees.new')}
-            </Text>
-
-            <Field
-              label={t('payees.name')}
-              value={draft.name}
-              autoFocus
-              onChangeText={(name) =>
-                setDraft((current) =>
-                  current ? { ...current, name } : current,
-                )
-              }
-            />
-
-            <Segmented
-              value={kind}
-              onChange={setKind}
-              options={categoryKinds.map((value) => ({
-                value,
-                label: t(`categories.kinds.${value}`),
-              }))}
-            />
-
-            <PickerField
-              label={t('payees.defaultCategory')}
-              placeholder={t('payees.noCategory')}
-              searchPlaceholder={t('common.search')}
-              options={categoryOptions}
-              value={draft.defaultCategoryId ?? NO_CATEGORY}
-              onChange={(value) =>
-                setDraft((current) =>
-                  current
-                    ? {
-                        ...current,
-                        defaultCategoryId: value === NO_CATEGORY ? null : value,
-                      }
-                    : current,
-                )
-              }
-            />
-
-            <FormActions
-              submitLabel={t('common.save')}
-              onSubmit={() => void submit()}
-              error={error}
-              archived={draft.archived}
-              archiveLabel={t('common.archive')}
-              restoreLabel={t('common.restore')}
-              deleteLabel={
-                canDelete(draft.usage) ? t('common.delete') : undefined
-              }
-              onArchive={
-                draft.id && !canDelete(draft.usage)
-                  ? () => retire(archivePayee)
-                  : undefined
-              }
-              onRestore={draft.id ? () => retire(restorePayee) : undefined}
-              onDelete={
-                draft.id && canDelete(draft.usage)
-                  ? () => retire(deletePayee)
-                  : undefined
-              }
-            />
-
-            {draft.id && !draft.archived ? (
-              <Button
-                variant="destructive"
-                label={
-                  draft.usage > 0 ? t('common.archive') : t('common.delete')
-                }
-                onPress={() => {
-                  const id = draft.id;
-                  if (!id) return;
-
-                  const remove =
-                    draft.usage > 0 ? archivePayee(id) : deletePayee(id);
-
-                  void remove.then(() => setDraft(null));
-                }}
-              />
-            ) : null}
-          </View>
-        ) : null}
-      </Overlay>
+      <PayeeEditor
+        draft={draft}
+        kind={kind}
+        categoryOptions={categoryOptions}
+        error={error}
+        onKindChange={setKind}
+        onChange={patch}
+        onClose={() => setDraft(null)}
+        onSubmit={() => void submit()}
+        onArchive={() => retire(archivePayee)}
+        onRestore={() => retire(restorePayee)}
+        onDelete={() => retire(deletePayee)}
+      />
     </DrawerScreen>
   );
 };
