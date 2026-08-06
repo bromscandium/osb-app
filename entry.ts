@@ -2,6 +2,6 @@ import 'expo-router/entry';
 
 import { registerWidgetTaskHandler } from 'react-native-android-widget';
 
-import { widgetTaskHandler } from './src/features/widgets/task-handler';
+import { widgetTaskHandler } from './src/features/widgets/components/task-handler';
 
 registerWidgetTaskHandler(widgetTaskHandler);

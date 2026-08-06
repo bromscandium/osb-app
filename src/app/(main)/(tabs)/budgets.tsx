@@ -1,1 +1,1 @@
-export { default } from '@/features/budgets/BudgetsScreen';
+export { default } from '@/features/budgets/screens/BudgetsScreen';

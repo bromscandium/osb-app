@@ -1,1 +1,1 @@
-export { default } from '@/features/accounts/NewAccountScreen';
+export { default } from '@/features/accounts/screens/NewAccountScreen';

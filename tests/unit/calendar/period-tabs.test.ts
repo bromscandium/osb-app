@@ -4,7 +4,7 @@ import {
   datePeriods,
   isPeriodActive,
   resolvePeriod,
-} from '@/features/transactions/period';
+} from '@/features/transactions/domain/period';
 import {
   ALL_TAB_NAMES,
   canHide,
@@ -21,9 +21,9 @@ import {
   summariseByDay,
   monthTotal,
   rowsForDay,
-} from '@/features/calendar/summary';
+} from '@/features/calendar/domain/summary';
 import { fromMicros, toMicros } from '@/lib/money';
-import type { SearchableRow } from '@/features/transactions/filter';
+import type { SearchableRow } from '@/features/transactions/domain/filter';
 import { searchableRow } from '../../fixtures/transactions';
 
 const TODAY = new Date(2026, 7, 15, 12, 0, 0);

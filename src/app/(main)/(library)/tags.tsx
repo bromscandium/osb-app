@@ -1,1 +1,1 @@
-export { default } from '@/features/tags/TagsScreen';
+export { default } from '@/features/tags/screens/TagsScreen';

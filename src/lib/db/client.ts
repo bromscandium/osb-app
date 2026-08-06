@@ -1,7 +1,7 @@
 import { drizzle } from 'drizzle-orm/expo-sqlite';
 import { openDatabaseSync } from 'expo-sqlite';
 
-import { DATABASE_DIRECTORY } from '@/features/data/staging';
+import { DATABASE_DIRECTORY } from '@/features/data/domain/staging';
 import * as schema from './schema';
 
 export const DATABASE_NAME = 'osb.db';

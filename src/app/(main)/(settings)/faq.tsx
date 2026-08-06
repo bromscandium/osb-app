@@ -1,1 +1,1 @@
-export { default } from '@/features/settings/FaqScreen';
+export { default } from '@/features/settings/screens/FaqScreen';

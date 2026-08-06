@@ -7,7 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { vars } from 'nativewind';
 
 import { ToastProvider } from '@/components/overlays/Toast';
-import { LockGate } from '@/features/security/LockGate';
+import { LockGate } from '@/features/security/components/LockGate';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { buildNavigationTheme } from '@/lib/theme/navigation';
 import { paletteToVars } from '@/lib/theme/vars';

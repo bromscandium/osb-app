@@ -1,0 +1,191 @@
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { ColorField } from '@/components/fields/ColorField';
+import { FormActions } from '@/components/rows/FormActions';
+import { Field } from '@/components/fields/Field';
+import { IconField } from '@/components/fields/IconField';
+import { PickerField } from '@/components/fields/PickerField';
+import { Section } from '@/components/rows/Section';
+import { ToggleRow } from '@/components/rows/ToggleRow';
+import { currencyOptions as toCurrencyOptions } from '@/features/rates/domain/currency-options';
+import { currencies, db } from '@/lib/db';
+import { parseAmountInput } from '@/lib/money';
+import {
+  iconChoices,
+  ACCOUNT_ICON_NAMES,
+  type IconName,
+} from '@/components/icons/names';
+import {
+  colorForName,
+  isEntityColor,
+} from '@/features/appearance/domain/entity-colors';
+import {
+  accountTypeListQuery,
+  type AccountValues,
+} from '@/lib/db/repositories/accounts';
+
+export interface AccountFormState {
+  archived: boolean;
+  name: string;
+  typeId: string | null;
+  currency: string | null;
+  openingBalance: string;
+  hidden: boolean;
+  icon: IconName | null;
+  color: string | null;
+}
+
+interface Props {
+  initial: AccountFormState;
+  submitLabel: string;
+  onSubmit: (values: AccountValues) => Promise<void>;
+  onArchive?: () => Promise<void>;
+  onRestore?: () => Promise<void>;
+}
+
+export const AccountForm = ({
+  initial,
+  submitLabel,
+  onSubmit,
+  onArchive,
+  onRestore,
+}: Props) => {
+  const { t, i18n } = useTranslation();
+  const [form, setForm] = useState<AccountFormState>(initial);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const { data: typeRows } = useLiveQuery(accountTypeListQuery);
+  const { data: currencyRows } = useLiveQuery(db.select().from(currencies));
+
+  const typeOptions = useMemo(
+    () =>
+      (typeRows ?? []).map((type) => ({
+        value: type.id,
+        label: type.name,
+        hint: type.group,
+      })),
+    [typeRows],
+  );
+
+  const currencyOptions = useMemo(
+    () => toCurrencyOptions(currencyRows ?? [], i18n.language),
+    [currencyRows, i18n.language],
+  );
+
+  const update = <K extends keyof AccountFormState>(
+    key: K,
+    value: AccountFormState[K],
+  ) => {
+    setForm((current) => ({ ...current, [key]: value }));
+    setErrors((current) => ({ ...current, [key]: '' }));
+  };
+
+  const typeId = form.typeId ?? typeOptions[0]?.value ?? null;
+  const currency = form.currency ?? currencyOptions[0]?.value ?? null;
+  const color = isEntityColor(form.color)
+    ? form.color
+    : colorForName(form.name || 'account');
+  const icon = form.icon ?? ACCOUNT_ICON_NAMES[0] ?? 'Wallet';
+
+  const submit = async () => {
+    if (!form.name.trim()) {
+      setErrors({ name: t('accounts.errors.name') });
+      return;
+    }
+    if (!typeId) {
+      setErrors({ typeId: t('accounts.errors.type') });
+      return;
+    }
+    if (!currency) {
+      setErrors({ currency: t('accounts.errors.currency') });
+      return;
+    }
+
+    await onSubmit({
+      name: form.name,
+      typeId,
+      currency,
+      openingBalance: parseAmountInput(form.openingBalance) ?? 0,
+      hidden: form.hidden,
+      icon,
+      color,
+    });
+  };
+
+  return (
+    <View className="gap-4">
+      <Section>
+        <View className="gap-3">
+          <Field
+            label={t('accounts.name')}
+            value={form.name}
+            onChangeText={(value) => update('name', value)}
+            error={errors.name}
+          />
+
+          <PickerField
+            label={t('accounts.type')}
+            placeholder={t('accounts.type')}
+            options={typeOptions}
+            value={typeId}
+            onChange={(value) => update('typeId', value)}
+            error={errors.typeId}
+          />
+
+          <PickerField
+            label={t('accounts.currency')}
+            placeholder={t('accounts.currency')}
+            searchPlaceholder={t('common.search')}
+            options={currencyOptions}
+            value={currency}
+            onChange={(value) => update('currency', value)}
+            error={errors.currency}
+          />
+
+          <IconField
+            searchPlaceholder={t('common.search')}
+            label={t('common.icon')}
+            options={iconChoices(ACCOUNT_ICON_NAMES)}
+            value={icon}
+            color={color}
+            onChange={(value) => update('icon', value)}
+          />
+
+          <ColorField
+            label={t('common.color')}
+            value={color}
+            onChange={(value) => update('color', value)}
+          />
+
+          <Field
+            label={t('accounts.openingBalance')}
+            value={form.openingBalance}
+            onChangeText={(value) => update('openingBalance', value)}
+            keyboardType="numbers-and-punctuation"
+            placeholder="0.00"
+          />
+
+          <ToggleRow
+            label={t('accounts.hidden')}
+            hint={t('accounts.hiddenHint')}
+            value={form.hidden}
+            onValueChange={(value) => update('hidden', value)}
+          />
+        </View>
+      </Section>
+
+      <FormActions
+        submitLabel={submitLabel}
+        onSubmit={() => void submit()}
+        archived={initial.archived}
+        archiveLabel={t('accounts.archive')}
+        restoreLabel={t('common.restore')}
+        onArchive={onArchive ? () => void onArchive() : undefined}
+        onRestore={onRestore ? () => void onRestore() : undefined}
+      />
+    </View>
+  );
+};

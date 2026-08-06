@@ -1,1 +1,1 @@
-export { default } from '@/features/settings/AboutScreen';
+export { default } from '@/features/settings/screens/AboutScreen';

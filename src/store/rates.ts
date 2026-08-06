@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 
-import { fetchRates, type RateTable } from '@/features/rates/api';
-import { fetchCryptoRates } from '@/features/rates/assets';
-import { fetchMetalRates } from '@/features/rates/metals';
-import { syncCurrencies } from '@/features/rates/sync-currencies';
+import { fetchRates, type RateTable } from '@/features/rates/domain/api';
+import { fetchCryptoRates } from '@/features/rates/domain/assets';
+import { fetchMetalRates } from '@/features/rates/domain/metals';
+import { syncCurrencies } from '@/features/rates/domain/sync-currencies';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 
 const KEYS = {

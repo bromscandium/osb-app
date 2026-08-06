@@ -5,7 +5,7 @@ import {
   dueRuns,
   nextRunAfter,
   type Schedule,
-} from '@/features/recurring/schedule';
+} from '@/features/recurring/domain/schedule';
 
 const schedule = (overrides: Partial<Schedule> = {}): Schedule => ({
   frequency: 'monthly',

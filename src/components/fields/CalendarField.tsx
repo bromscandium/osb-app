@@ -1,11 +1,15 @@
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { MonthGrid } from '@/features/calendar/MonthGrid';
+import { MonthGrid } from '@/features/calendar/components/MonthGrid';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { isoDay, startOfMonth, withDayOf } from '@/features/calendar/month';
+import {
+  isoDay,
+  startOfMonth,
+  withDayOf,
+} from '@/features/calendar/domain/month';
 import { LAYOUT } from '@/config/spacing';
 
 interface Props {

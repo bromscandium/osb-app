@@ -1,1 +1,1 @@
-export { default } from '@/features/banks/BanksScreen';
+export { default } from '@/features/banks/screens/BanksScreen';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { accountBalance, netWorth } from '@/features/accounts/balance';
+import { accountBalance, netWorth } from '@/features/accounts/domain/balance';
 import { fromMicros, microsFromRaw, toMicros } from '@/lib/money';
 
 const balanceOf = (input: Parameters<typeof accountBalance>[0]) =>

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 
-import { summariseByDay } from '@/features/calendar/summary';
+import { summariseByDay } from '@/features/calendar/domain/summary';
 import {
   applyFilter,
   emptyFilter,
   type SearchableRow,
-} from '@/features/transactions/filter';
-import { buildSnapshot } from '@/features/widgets/snapshot';
+} from '@/features/transactions/domain/filter';
+import { buildSnapshot } from '@/features/widgets/domain/snapshot';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { searchableRow } from '../fixtures/transactions';
 

@@ -6,7 +6,7 @@ import {
   APP_ICONS,
   appIconFor,
   appIconNames,
-} from '@/features/appearance/app-icons';
+} from '@/features/appearance/domain/app-icons';
 import en from '@/lib/i18n/locales/en.json';
 import ua from '@/lib/i18n/locales/ua.json';
 

@@ -6,7 +6,7 @@ import {
   matchesQuery,
   queryWords,
   type SearchableRow,
-} from '@/features/transactions/filter';
+} from '@/features/transactions/domain/filter';
 import { searchableRow } from '../../fixtures/transactions';
 
 const base = searchableRow.params({

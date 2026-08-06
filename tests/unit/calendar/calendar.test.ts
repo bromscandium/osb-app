@@ -9,7 +9,7 @@ import {
   weekdayLabels,
   WEEK_STARTS_ON,
   withDayOf,
-} from '@/features/calendar/month';
+} from '@/features/calendar/domain/month';
 
 describe('isoDay', () => {
   it('pads month and day', () => {

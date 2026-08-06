@@ -1,1 +1,1 @@
-export { default } from '@/features/settings/LanguageScreen';
+export { default } from '@/features/settings/screens/LanguageScreen';

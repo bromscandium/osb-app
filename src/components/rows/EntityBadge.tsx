@@ -5,7 +5,7 @@ import { asIconName, type IconName } from '@/components/icons/names';
 import {
   colorForName,
   isEntityColor,
-} from '@/features/appearance/entity-colors';
+} from '@/features/appearance/domain/entity-colors';
 
 interface Props {
   name: string;

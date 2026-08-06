@@ -1,1 +1,1 @@
-export { default } from '@/features/categories/NewCategoryScreen';
+export { default } from '@/features/categories/screens/NewCategoryScreen';

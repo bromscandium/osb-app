@@ -84,6 +84,27 @@ columns and nothing else, and work for any table. A file
 called `utils` is banned: it names no role, so whatever fits nowhere else ends
 up inside it. `cn` lives in `lib/cn.ts` because that is what it is.
 
+## Inside a feature
+
+Every feature has the same three folders, so a file is found the same way in
+all of them:
+
+```
+features/<name>/
+  screens/     what a route renders — one per route, nothing else
+  components/  pieces used only by this feature
+  domain/      rules and types, pure, no React
+```
+
+`domain/` rather than `model/`, because `lib/db/schema` already holds the
+models. Schema is the shape a row has in the database; domain is what the app
+knows about that row.
+
+A screen composes and nothing more. When one grows past roughly a hundred
+lines it is holding pieces that want their own file: the tags screen was a
+single 274-line file containing a list row, an editor dialog and a linked
+transaction list, none of which the screen needed to know how to draw.
+
 ## Component taxonomy — where a file goes
 
 Every component lives in exactly one folder under `src/components/`. Pick by

@@ -7,7 +7,7 @@ import {
   signedAmount,
   toTransactionValues,
   type TransactionDraft,
-} from '@/features/transactions/draft';
+} from '@/features/transactions/domain/draft';
 import { fromMicros, toMicros } from '@/lib/money';
 
 const draft = (

@@ -14,7 +14,7 @@ import {
   dueRuns,
   nextRunAfter,
   type Schedule,
-} from '@/features/recurring/schedule';
+} from '@/features/recurring/domain/schedule';
 
 export interface RecurrenceTemplate {
   type: TransactionType;

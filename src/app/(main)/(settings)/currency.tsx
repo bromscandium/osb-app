@@ -1,1 +1,1 @@
-export { default } from '@/features/rates/CurrencyScreen';
+export { default } from '@/features/rates/screens/CurrencyScreen';

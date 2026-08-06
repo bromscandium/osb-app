@@ -10,7 +10,7 @@ import {
   MAX_FREE_ATTEMPTS,
   MAX_BACKOFF_MS,
   BACKOFF_STEP_MS,
-} from '@/features/security/policy';
+} from '@/features/security/domain/policy';
 
 describe('minimumLength', () => {
   it('requires fewer characters for a PIN than for a password', () => {

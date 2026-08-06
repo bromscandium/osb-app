@@ -4,7 +4,7 @@ import {
   batchSize,
   chunk,
   MAX_BOUND_PARAMETERS,
-} from '@/features/data/batching';
+} from '@/features/data/domain/batching';
 
 describe('batchSize', () => {
   it('keeps a statement under the parameter ceiling', () => {

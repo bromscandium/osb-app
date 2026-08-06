@@ -4,7 +4,7 @@ import {
   colorForName,
   ENTITY_COLORS,
   isEntityColor,
-} from '@/features/appearance/entity-colors';
+} from '@/features/appearance/domain/entity-colors';
 import {
   ACCOUNT_ICON_NAMES,
   asIconName,

@@ -3,7 +3,7 @@ import { eq, sql } from 'drizzle-orm';
 import {
   OTHER_CATEGORY_ICON,
   OTHER_CATEGORY_IDS,
-} from '@/features/categories/system';
+} from '@/features/categories/domain/system';
 import { newId } from '@/lib/id';
 import { db } from '../client';
 import {

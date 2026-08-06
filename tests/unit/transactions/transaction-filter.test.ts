@@ -9,7 +9,7 @@ import {
   matchesQuery,
   toggle,
   type SearchableRow,
-} from '@/features/transactions/filter';
+} from '@/features/transactions/domain/filter';
 import { toMicros } from '@/lib/money';
 import { searchableRow } from '../../fixtures/transactions';
 

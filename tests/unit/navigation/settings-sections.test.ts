@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { buildSettingsSections } from '@/features/settings/sections';
+import { buildSettingsSections } from '@/features/settings/domain/sections';
 import en from '@/lib/i18n/locales/en.json';
 import ua from '@/lib/i18n/locales/ua.json';
 

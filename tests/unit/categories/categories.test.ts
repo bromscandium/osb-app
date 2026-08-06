@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import {
   countCategories,
   toCategorySections,
-} from '@/features/categories/tree';
+} from '@/features/categories/domain/tree';
 import type { Category } from '@/lib/db';
 
 const category = (overrides: Partial<Category> & { id: string }): Category => ({

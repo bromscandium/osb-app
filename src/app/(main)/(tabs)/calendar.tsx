@@ -1,1 +1,1 @@
-export { default } from '@/features/calendar/CalendarScreen';
+export { default } from '@/features/calendar/screens/CalendarScreen';

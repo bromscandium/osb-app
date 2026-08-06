@@ -3,8 +3,8 @@ import { create } from 'zustand';
 import {
   appIconNames,
   type AppIconName,
-} from '@/features/appearance/app-icons';
-import { applyAppIcon } from '@/features/appearance/apply-app-icon';
+} from '@/features/appearance/domain/app-icons';
+import { applyAppIcon } from '@/features/appearance/domain/apply-app-icon';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import {
   clockFormats,

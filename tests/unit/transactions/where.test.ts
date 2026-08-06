@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
-import { emptyFilter } from '@/features/transactions/filter';
-import { filterConditions } from '@/features/transactions/where';
+import { emptyFilter } from '@/features/transactions/domain/filter';
+import { filterConditions } from '@/features/transactions/domain/where';
 
 describe('filterConditions', () => {
   it('asks for nothing when the filter is empty', () => {

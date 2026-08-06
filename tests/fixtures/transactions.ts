@@ -1,6 +1,6 @@
 import { Factory } from 'fishery';
 
-import type { SearchableRow } from '@/features/transactions/filter';
+import type { SearchableRow } from '@/features/transactions/domain/filter';
 import { toMicros } from '@/lib/money';
 
 export const searchableRow = Factory.define<SearchableRow>(({ sequence }) => ({

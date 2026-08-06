@@ -1,1 +1,1 @@
-export { default } from '@/features/data/BackupScreen';
+export { default } from '@/features/data/screens/BackupScreen';

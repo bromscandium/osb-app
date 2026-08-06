@@ -8,15 +8,18 @@ import {
   parseCsvLine,
   toCsv,
   type CsvRow,
-} from '@/features/data/export-format';
+} from '@/features/data/domain/export-format';
 import {
   ACTIVE_TRANSACTION,
   TRASHED_TRANSACTION,
   isActive,
   mapAccountGroup,
   mapTransactionType,
-} from '@/features/data/fydb-mapping';
-import { groupByDay, signedAmountTone } from '@/features/transactions/grouping';
+} from '@/features/data/domain/fydb-mapping';
+import {
+  groupByDay,
+  signedAmountTone,
+} from '@/features/transactions/domain/grouping';
 import { fromMicros, toMicros } from '@/lib/money';
 
 const csvRow = (overrides: Partial<CsvRow> = {}): CsvRow => ({

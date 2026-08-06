@@ -1,1 +1,1 @@
-export { default } from '@/features/cloud/CloudScreen';
+export { default } from '@/features/cloud/screens/CloudScreen';

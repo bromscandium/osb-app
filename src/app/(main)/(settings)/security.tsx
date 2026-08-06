@@ -1,1 +1,1 @@
-export { default } from '@/features/security/SecurityScreen';
+export { default } from '@/features/security/screens/SecurityScreen';

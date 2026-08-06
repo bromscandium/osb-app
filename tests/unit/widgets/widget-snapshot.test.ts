@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { buildSnapshot, type SnapshotRow } from '@/features/widgets/snapshot';
+import {
+  buildSnapshot,
+  type SnapshotRow,
+} from '@/features/widgets/domain/snapshot';
 import { fromMicros, toMicros } from '@/lib/money';
 
 const TODAY = new Date(2026, 7, 12, 12, 0, 0);

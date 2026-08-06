@@ -2,7 +2,7 @@ import { Check } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
-import { ENTITY_COLORS } from '@/features/appearance/entity-colors';
+import { ENTITY_COLORS } from '@/features/appearance/domain/entity-colors';
 
 interface Props {
   label: string;

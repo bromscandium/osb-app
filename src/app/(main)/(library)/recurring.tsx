@@ -1,1 +1,1 @@
-export { default } from '@/features/recurring/RecurringScreen';
+export { default } from '@/features/recurring/screens/RecurringScreen';

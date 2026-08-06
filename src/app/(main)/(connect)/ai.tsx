@@ -1,1 +1,1 @@
-export { default } from '@/features/ai/AiScreen';
+export { default } from '@/features/ai/screens/AiScreen';
