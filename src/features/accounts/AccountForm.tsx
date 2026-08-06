@@ -3,13 +3,13 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomColorField } from '@/components/customs/CustomColorField';
-import { CustomFormActions } from '@/components/customs/CustomFormActions';
-import { CustomField } from '@/components/customs/CustomField';
-import { CustomIconField } from '@/components/customs/CustomIconField';
-import { CustomPickerField } from '@/components/customs/CustomPickerField';
-import { CustomSection } from '@/components/customs/CustomSection';
-import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
+import { ColorField } from '@/components/fields/ColorField';
+import { FormActions } from '@/components/rows/FormActions';
+import { Field } from '@/components/fields/Field';
+import { IconField } from '@/components/fields/IconField';
+import { PickerField } from '@/components/fields/PickerField';
+import { Section } from '@/components/rows/Section';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { currencyOptions as toCurrencyOptions } from '@/features/data/currency-options';
 import { currencies, db } from '@/lib/db';
 import { parseAmountInput } from '@/lib/money';
@@ -114,16 +114,16 @@ export const AccountForm = ({
 
   return (
     <View className="gap-4">
-      <CustomSection>
+      <Section>
         <View className="gap-3">
-          <CustomField
+          <Field
             label={t('accounts.name')}
             value={form.name}
             onChangeText={(value) => update('name', value)}
             error={errors.name}
           />
 
-          <CustomPickerField
+          <PickerField
             label={t('accounts.type')}
             placeholder={t('accounts.type')}
             options={typeOptions}
@@ -132,7 +132,7 @@ export const AccountForm = ({
             error={errors.typeId}
           />
 
-          <CustomPickerField
+          <PickerField
             label={t('accounts.currency')}
             placeholder={t('accounts.currency')}
             searchPlaceholder={t('common.search')}
@@ -142,7 +142,7 @@ export const AccountForm = ({
             error={errors.currency}
           />
 
-          <CustomIconField
+          <IconField
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}
             options={iconChoices(ACCOUNT_ICON_NAMES)}
@@ -151,13 +151,13 @@ export const AccountForm = ({
             onChange={(value) => update('icon', value)}
           />
 
-          <CustomColorField
+          <ColorField
             label={t('common.color')}
             value={color}
             onChange={(value) => update('color', value)}
           />
 
-          <CustomField
+          <Field
             label={t('accounts.openingBalance')}
             value={form.openingBalance}
             onChangeText={(value) => update('openingBalance', value)}
@@ -165,16 +165,16 @@ export const AccountForm = ({
             placeholder="0.00"
           />
 
-          <CustomToggleRow
+          <ToggleRow
             label={t('accounts.hidden')}
             hint={t('accounts.hiddenHint')}
             value={form.hidden}
             onValueChange={(value) => update('hidden', value)}
           />
         </View>
-      </CustomSection>
+      </Section>
 
-      <CustomFormActions
+      <FormActions
         submitLabel={submitLabel}
         onSubmit={() => void submit()}
         archived={initial.archived}

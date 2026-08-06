@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, ScrollView, View } from 'react-native';
 
-import { CustomColorField } from '@/components/customs/CustomColorField';
-import { CustomIconField } from '@/components/customs/CustomIconField';
-import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
-import { CustomFab } from '@/components/customs/CustomFab';
-import { CustomField } from '@/components/customs/CustomField';
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
+import { ColorField } from '@/components/fields/ColorField';
+import { IconField } from '@/components/fields/IconField';
+import { EntityBadge } from '@/components/rows/EntityBadge';
+import { Fab } from '@/components/feedback/Fab';
+import { Field } from '@/components/fields/Field';
+import { Overlay } from '@/components/overlays/Overlay';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Text } from '@/components/ui/text';
@@ -32,7 +32,7 @@ import {
 } from '@/components/icons/names';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { useLiveData } from '@/lib/db/live';
-import { CustomFormActions } from '@/components/customs/CustomFormActions';
+import { FormActions } from '@/components/rows/FormActions';
 import { canDelete } from '@/lib/db/retire';
 import { LAYOUT } from '@/lib/spacing';
 
@@ -121,7 +121,7 @@ const TagsScreen = () => {
               }
               className={`flex-row items-center border-b border-border py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
             >
-              <CustomEntityBadge
+              <EntityBadge
                 name={item.name}
                 icon={item.icon}
                 color={item.color}
@@ -137,7 +137,7 @@ const TagsScreen = () => {
         />
       )}
 
-      <CustomFab
+      <Fab
         icon="Plus"
         label={t('tags.new')}
         onPress={() => {
@@ -153,14 +153,14 @@ const TagsScreen = () => {
         }}
       />
 
-      <CustomOverlay visible={draft !== null} onClose={() => setDraft(null)}>
+      <Overlay visible={draft !== null} onClose={() => setDraft(null)}>
         {draft ? (
           <View className={LAYOUT.fieldGap}>
             <Text variant="heading">
               {draft.id ? t('tags.edit') : t('tags.new')}
             </Text>
 
-            <CustomField
+            <Field
               label={t('tags.name')}
               value={draft.name}
               autoFocus
@@ -171,7 +171,7 @@ const TagsScreen = () => {
               }
             />
 
-            <CustomIconField
+            <IconField
               label={t('common.icon')}
               searchPlaceholder={t('common.search')}
               options={iconChoices(CATEGORY_ICON_NAMES)}
@@ -188,7 +188,7 @@ const TagsScreen = () => {
               }
             />
 
-            <CustomColorField
+            <ColorField
               label={t('common.color')}
               value={
                 isEntityColor(draft.color)
@@ -242,7 +242,7 @@ const TagsScreen = () => {
               </View>
             ) : null}
 
-            <CustomFormActions
+            <FormActions
               submitLabel={t('common.save')}
               onSubmit={() => void submit()}
               error={error}
@@ -266,7 +266,7 @@ const TagsScreen = () => {
             />
           </View>
         ) : null}
-      </CustomOverlay>
+      </Overlay>
     </DrawerScreen>
   );
 };

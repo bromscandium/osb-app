@@ -19,8 +19,8 @@ import { db, ensureLookupData } from '@/lib/db';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { buildNavigationTheme } from '@/lib/theme/navigation';
 import { paletteToVars } from '@/lib/theme/vars';
-import { CustomLoader } from '@/components/customs/CustomLoader';
-import { ToastProvider } from '@/components/customs/CustomToast';
+import { Loader } from '@/components/feedback/Loader';
+import { ToastProvider } from '@/components/overlays/Toast';
 import { LockGate } from '@/features/security/LockGate';
 import { usePreferencesStore } from '@/store/preferences';
 import migrations from '../../drizzle/migrations';
@@ -88,7 +88,7 @@ const RootLayout = () => {
                     </View>
                   ) : !ready ? (
                     <View className="flex-1 items-center justify-center bg-background">
-                      <CustomLoader size={56} />
+                      <Loader size={56} />
                     </View>
                   ) : (
                     <Stack

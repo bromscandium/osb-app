@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/screen';
+import { usePreferencesStore } from '@/store/preferences';
 import { TransactionForm } from '@/features/transactions/TransactionForm';
 import { partAmount } from '@/features/transactions/split';
 import { setTransactionTags } from '@/features/tags/queries';
@@ -15,16 +16,17 @@ import {
 const NewTransactionScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const baseCurrency = usePreferencesStore((state) => state.baseCurrency);
   const [tagIds, setTagIds] = useState<string[]>([]);
 
   return (
-    <Screen scroll back title={t('transactions.new')} className="px-4">
+    <Screen scroll back title={t('transactions.new')}>
       <TransactionForm
         submitLabel={t('common.save')}
         initial={{
           type: 'expense',
           amount: '',
-          currency: 'UAH',
+          currency: baseCurrency,
           occurredAt: defaultOccurredAt(),
           accountId: null,
           counterAccountId: null,

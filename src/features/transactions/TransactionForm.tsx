@@ -4,13 +4,13 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomAmountField } from '@/components/customs/CustomAmountField';
-import { CustomCalendarField } from '@/components/customs/CustomCalendarField';
-import { CustomField } from '@/components/customs/CustomField';
-import { CustomTagField } from '@/components/customs/CustomTagField';
-import { CustomTimeField } from '@/components/customs/CustomTimeField';
-import { CustomPickerField } from '@/components/customs/CustomPickerField';
-import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
+import { AmountField } from '@/components/fields/AmountField';
+import { CalendarField } from '@/components/fields/CalendarField';
+import { Field } from '@/components/fields/Field';
+import { TagField } from '@/components/fields/TagField';
+import { TimeField } from '@/components/fields/TimeField';
+import { PickerField } from '@/components/fields/PickerField';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { SplitEditor } from './SplitEditor';
 import { emptyPart, isBalanced, usableParts, type SplitPart } from './split';
 import { newId } from '@/lib/id';
@@ -23,8 +23,8 @@ import { categoryLabel } from '@/features/categories/system';
 import { payeeListQuery } from '@/features/payees/queries';
 import { createTag, tagListQuery } from '@/features/tags/queries';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/tree';
-import { CustomSegmented } from '@/components/customs/CustomSegmented';
-import { CustomSection } from '@/components/customs/CustomSection';
+import { Segmented } from '@/components/choice/Segmented';
+import { Section } from '@/components/rows/Section';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
@@ -206,7 +206,7 @@ export const TransactionForm = ({
 
   return (
     <View className="gap-4">
-      <CustomSegmented
+      <Segmented
         value={form.type}
         onChange={(value) => update('type', value)}
         options={EDITABLE_TYPES.map((type) => ({
@@ -215,9 +215,9 @@ export const TransactionForm = ({
         }))}
       />
 
-      <CustomSection>
+      <Section>
         <View className="gap-3">
-          <CustomAmountField
+          <AmountField
             label={t('transactions.amount')}
             value={form.amount}
             currency={form.currency}
@@ -228,7 +228,7 @@ export const TransactionForm = ({
 
           <View className={cn('flex-row', LAYOUT.inlineGap)}>
             <View className="flex-1">
-              <CustomCalendarField
+              <CalendarField
                 label={t('transactions.date')}
                 value={form.occurredAt}
                 locale={i18n.language}
@@ -239,7 +239,7 @@ export const TransactionForm = ({
             </View>
 
             <View className="flex-1">
-              <CustomTimeField
+              <TimeField
                 label={t('transactions.time')}
                 value={form.occurredAt}
                 locale={i18n.language}
@@ -250,7 +250,7 @@ export const TransactionForm = ({
             </View>
           </View>
 
-          <CustomPickerField
+          <PickerField
             label={t('transactions.account')}
             placeholder={t('transactions.selectAccount')}
             options={accountOptions}
@@ -267,7 +267,7 @@ export const TransactionForm = ({
             onCreate={() => router.push('/account/new')}
           />
 
-          <CustomPickerField
+          <PickerField
             label={t('transactions.currency')}
             placeholder={t('transactions.currency')}
             searchPlaceholder={t('common.search')}
@@ -280,7 +280,7 @@ export const TransactionForm = ({
           />
 
           {requiresCounterAccount(form.type) ? (
-            <CustomPickerField
+            <PickerField
               label={t('transactions.counterAccount')}
               placeholder={t('transactions.selectAccount')}
               options={accountOptions.filter(
@@ -295,7 +295,7 @@ export const TransactionForm = ({
           ) : null}
 
           {requiresCategory(form.type) && !split ? (
-            <CustomPickerField
+            <PickerField
               label={t('transactions.category')}
               placeholder={t('transactions.selectCategory')}
               searchPlaceholder={t('common.search')}
@@ -308,7 +308,7 @@ export const TransactionForm = ({
           ) : null}
 
           {form.type !== 'transfer' ? (
-            <CustomField
+            <Field
               label={t('transactions.payee')}
               value={form.payeeName}
               onChangeText={(value) => update('payeeName', value)}
@@ -317,7 +317,7 @@ export const TransactionForm = ({
           ) : null}
 
           {onTagsChange ? (
-            <CustomTagField
+            <TagField
               label={t('transactions.tags')}
               placeholder={t('transactions.tagsPlaceholder')}
               createLabel={t('tags.new')}
@@ -329,20 +329,20 @@ export const TransactionForm = ({
             />
           ) : null}
 
-          <CustomField
+          <Field
             label={t('transactions.note')}
             value={form.note}
             onChangeText={(value) => update('note', value)}
           />
         </View>
-      </CustomSection>
+      </Section>
 
       {onSubmitSplit && requiresCategory(form.type) ? (
-        <CustomSection
+        <Section
           title={t('transactions.split')}
           hint={t('transactions.splitHint')}
         >
-          <CustomToggleRow
+          <ToggleRow
             label={t('transactions.splitEnable')}
             value={split}
             onValueChange={setSplit}
@@ -359,7 +359,7 @@ export const TransactionForm = ({
               onAdd={() => setParts([...parts, emptyPart(newId())])}
             />
           ) : null}
-        </CustomSection>
+        </Section>
       ) : null}
 
       <View className="gap-2">

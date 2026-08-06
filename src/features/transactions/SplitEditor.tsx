@@ -2,9 +2,9 @@ import { Trash2 } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { CustomField } from '@/components/customs/CustomField';
-import { CustomPickerField } from '@/components/customs/CustomPickerField';
-import type { Option } from '@/components/customs/CustomOptionList';
+import { Field } from '@/components/fields/Field';
+import { PickerField } from '@/components/fields/PickerField';
+import type { Option } from '@/components/choice/OptionList';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { formatMoney, type Micros } from '@/lib/money';
@@ -65,7 +65,7 @@ export const SplitEditor = ({
             ) : null}
           </View>
 
-          <CustomPickerField
+          <PickerField
             label={t('transactions.category')}
             placeholder={t('transactions.selectCategory')}
             searchPlaceholder={t('common.search')}
@@ -74,14 +74,14 @@ export const SplitEditor = ({
             onChange={(value) => patch(part.key, { categoryId: value })}
           />
 
-          <CustomField
+          <Field
             label={t('transactions.amount')}
             value={part.amount}
             keyboardType="decimal-pad"
             onChangeText={(value) => patch(part.key, { amount: value })}
           />
 
-          <CustomField
+          <Field
             label={t('transactions.note')}
             value={part.note}
             onChangeText={(value) => patch(part.key, { note: value })}

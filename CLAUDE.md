@@ -6,7 +6,7 @@ SQLite, no backend.
 ## Commands
 
 - **Install:** `bun install`
-- **Dev:** `bun start` (then open in Expo Go)
+- **Dev:** `bun run dev` (forwards port 8090 to the device, then starts Metro)
 - **Android:** `bun run android`
 - **Type check:** `bun run typecheck`
 - **Lint:** `bun run lint` (type-aware; `@typescript-eslint/no-deprecated` is an error)

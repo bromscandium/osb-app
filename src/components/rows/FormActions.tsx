@@ -22,7 +22,7 @@ interface Props {
  * whichever of archive, restore or delete the thing supports. Four dialogs
  * hand-rolled this because it had no delete case, and they drifted.
  */
-export const CustomFormActions = ({
+export const FormActions = ({
   submitLabel,
   onSubmit,
   error,

@@ -8,7 +8,7 @@ interface Props extends React.ComponentProps<typeof Input> {
   error?: string;
 }
 
-export const CustomField = ({ label, error, ...props }: Props) => (
+export const Field = ({ label, error, ...props }: Props) => (
   <View className="gap-1">
     <Text variant="label">{label}</Text>
     <Input {...props} />

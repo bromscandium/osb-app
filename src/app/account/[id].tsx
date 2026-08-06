@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
-import { CustomLoader } from '@/components/customs/CustomLoader';
+import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/screen';
 import { Button } from '@/components/ui/button';
 import { useFilterStore } from '@/store/filters';
@@ -33,7 +33,7 @@ const AccountDetailScreen = () => {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">
-          <CustomLoader />
+          <Loader />
         </View>
       </Screen>
     );
@@ -48,7 +48,7 @@ const AccountDetailScreen = () => {
   }
 
   return (
-    <Screen scroll back title={t('accounts.edit')} className="px-4">
+    <Screen scroll back title={t('accounts.edit')}>
       <Button
         variant="outline"
         label={t('common.viewTransactions')}

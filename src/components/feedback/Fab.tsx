@@ -14,7 +14,7 @@ interface Props {
 
 const SIZE = 60;
 
-export const CustomFab = ({ icon, label, onPress }: Props) => {
+export const Fab = ({ icon, label, onPress }: Props) => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const chrome = useBottomChrome();

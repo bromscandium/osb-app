@@ -49,21 +49,28 @@ Every component lives in exactly one folder under `src/components/`. Pick by
 
 1. **A styled primitive** (Text, Button, Card, Input)? → `ui/`. Never add app
    logic to these; wrap instead.
-2. **A reusable wrapper over a primitive**, used across features? → `customs/`,
-   with the `Custom` prefix. The prefix is reserved for this folder.
-3. **A dialog, sheet or overlay?** → `modals/`. Not `Custom`-prefixed.
-4. **An async placeholder** (loading / empty / error)? → `states/`.
-5. **A composite section reused across screens?** → `sections/`.
-6. **Tied to one screen and not reused?** → `features/<feature>/`.
-7. Cross-cutting: `layout/` (Screen, headers), `navigation/`, `brand/`,
+2. **Something the user types or picks a value into?** → `fields/`
+   (`Field`, `AmountField`, `PickerField`, `IconField`…).
+3. **A dialog, sheet or overlay?** → `overlays/`.
+4. **A choice between options** (tabs, chips, a searchable list)? → `choice/`.
+5. **A row or container inside a form or settings list?** → `rows/`.
+6. **An async placeholder** (loading / empty / error)? → `states/`, and
+   anything that reports progress → `feedback/`.
+7. **Does it know about a domain entity?** → `features/<feature>/`. A component
+   naming transactions or budgets is not generic, however reusable it looks.
+8. Cross-cutting: `layout/` (Screen, headers), `navigation/`, `brand/`,
    `icons/` (custom SVG icons only — prefer lucide).
+
+**No `Custom` prefix.** It was on twenty-seven files at once, which made it
+carry no information: the folder already says what a thing is, and a name
+repeated everywhere distinguishes nothing.
 
 Rules of thumb:
 
 - **No single-file junk-drawer folders.** If a component would be alone in a new
   folder, it belongs in one of the homes above.
-- **Screen-specific starts next to its screen**; promote it to `customs/` or
-  `sections/` only once a second caller appears.
+- **Screen-specific starts next to its screen**; promote it to a shared folder
+  only once a second caller appears.
 
 ---
 
@@ -90,7 +97,7 @@ Insets are applied in exactly three places, and nowhere else:
 
 - `components/layout/Screen` — top and bottom of a page
 - the tab bar, in `app/(drawer)/(tabs)/_layout.tsx`
-- `components/customs/CustomOverlay` — the bottom of every sheet
+- `components/overlays/Overlay` — the bottom of every sheet
 
 A screen inside the tabs must not add the bottom inset itself: the tab bar
 already carries it, and adding it twice leaves a visible gap. A sheet must not

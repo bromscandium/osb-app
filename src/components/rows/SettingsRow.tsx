@@ -5,14 +5,14 @@ import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/icon';
 import { Text } from '@/components/ui/text';
-import type { SettingsRow } from '@/features/settings/sections';
+import type { SettingsRow as SettingsEntry } from '@/features/settings/sections';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
-  row: SettingsRow;
+  row: SettingsEntry;
 }
 
-export const CustomSettingsRow = ({ row }: Props) => {
+export const SettingsRow = ({ row }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
 

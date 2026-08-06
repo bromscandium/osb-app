@@ -17,7 +17,7 @@ interface Props<T extends string> {
   onSelect: (value: T) => void;
 }
 
-export const CustomOptionList = <T extends string>({
+export const OptionList = <T extends string>({
   options,
   selected,
   onSelect,

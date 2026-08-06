@@ -3,11 +3,10 @@ import * as Linking from 'expo-linking';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomSection } from '@/components/customs/CustomSection';
+import { Section } from '@/components/rows/Section';
 import { OsbLogo } from '@/components/brand/OsbLogo';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
-import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import {
@@ -22,9 +21,9 @@ const AboutScreen = () => {
   const { t } = useTranslation();
 
   return (
-    <DrawerScreen scroll className={LAYOUT.screen} title={t('settings.about')}>
+    <DrawerScreen scroll title={t('settings.about')}>
       <View className="gap-4">
-        <CustomSection>
+        <Section>
           <View className="flex-row items-center gap-2">
             <BrandMark size={24} />
             <Text variant="heading">{t('common.appName')}</Text>
@@ -36,26 +35,26 @@ const AboutScreen = () => {
               {Constants.expoConfig?.version ?? '1.0.0'}
             </Text>
           </View>
-        </CustomSection>
+        </Section>
 
-        <CustomSection title={t('about.author')}>
+        <Section title={t('about.author')}>
           <View className="flex-row items-center gap-2 py-2">
             <OsbLogo width={44} />
             <Text className="flex-1">{AUTHOR}</Text>
             <Text variant="caption">{t('about.maintainer')}</Text>
           </View>
           <Text variant="caption">{t('about.authorHint')}</Text>
-        </CustomSection>
+        </Section>
 
-        <CustomSection title={t('about.contact')} hint={CONTACT_EMAIL}>
+        <Section title={t('about.contact')} hint={CONTACT_EMAIL}>
           <Button
             variant="outline"
             label={t('about.writeToAuthor')}
             onPress={() => void Linking.openURL(`mailto:${CONTACT_EMAIL}`)}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection title={t('about.source')} hint={t('about.sourceHint')}>
+        <Section title={t('about.source')} hint={t('about.sourceHint')}>
           <View className="gap-2 pt-2">
             <Button
               variant="outline"
@@ -73,11 +72,11 @@ const AboutScreen = () => {
               onPress={() => void Linking.openURL(AUTHOR_SITE_URL)}
             />
           </View>
-        </CustomSection>
+        </Section>
 
-        <CustomSection title={t('about.licence')}>
+        <Section title={t('about.licence')}>
           <Text variant="caption">{t('about.licenceHint')}</Text>
-        </CustomSection>
+        </Section>
       </View>
     </DrawerScreen>
   );

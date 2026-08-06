@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
+import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { LAYOUT } from '@/lib/spacing';
@@ -16,7 +16,7 @@ interface Props {
   onConfirm: () => void | Promise<void>;
 }
 
-export const CustomConfirm = ({
+export const Confirm = ({
   visible,
   title,
   hint,
@@ -26,7 +26,7 @@ export const CustomConfirm = ({
   onCancel,
   onConfirm,
 }: Props) => (
-  <CustomOverlay visible={visible} onClose={onCancel}>
+  <Overlay visible={visible} onClose={onCancel}>
     <View className={LAYOUT.fieldGap}>
       <Text variant="heading">{title}</Text>
       {hint ? <Text variant="caption">{hint}</Text> : null}
@@ -38,5 +38,5 @@ export const CustomConfirm = ({
       />
       <Button variant="ghost" label={cancelLabel} onPress={onCancel} />
     </View>
-  </CustomOverlay>
+  </Overlay>
 );

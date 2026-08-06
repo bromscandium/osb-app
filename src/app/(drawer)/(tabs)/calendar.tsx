@@ -3,8 +3,8 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomMonthGrid } from '@/components/customs/CustomMonthGrid';
-import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
+import { MonthGrid } from '@/features/calendar/MonthGrid';
+import { TransactionListRow } from '@/features/transactions/TransactionListRow';
 import { ListArea } from '@/components/layout/scroll-area';
 import { Screen } from '@/components/layout/screen';
 import { tabTitleKey } from '@/features/navigation/tab-config';
@@ -76,7 +76,7 @@ const CalendarScreen = () => {
       title={t(tabTitleKey('calendar'))}
     >
       <View className="border-b border-border px-4 pb-3">
-        <CustomMonthGrid
+        <MonthGrid
           month={month}
           locale={locale}
           selectedKey={selected}
@@ -117,7 +117,7 @@ const CalendarScreen = () => {
           keyExtractor={(item) => item.id}
           contentContainerClassName="px-4 pb-28"
           renderItem={({ item }) => (
-            <CustomTransactionRow
+            <TransactionListRow
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}

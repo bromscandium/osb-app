@@ -6,10 +6,9 @@ import { View } from 'react-native';
 
 import { NotImplementedBanner } from '@/components/states/NotImplementedBanner';
 import { SecretPrompt } from '@/features/security/SecretPrompt';
-import { CustomSection } from '@/components/customs/CustomSection';
-import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
+import { Section } from '@/components/rows/Section';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
-import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
 import {
   clearSecret,
@@ -44,11 +43,7 @@ const SecurityScreen = () => {
   );
 
   return (
-    <DrawerScreen
-      scroll
-      className={LAYOUT.screen}
-      title={t('settings.security')}
-    >
+    <DrawerScreen scroll title={t('settings.security')}>
       <SecretPrompt
         visible={removing}
         title={t('security.removeTitle')}
@@ -65,8 +60,8 @@ const SecurityScreen = () => {
       />
 
       <View className="gap-4">
-        <CustomSection title={t('security.appLock')}>
-          <CustomToggleRow
+        <Section title={t('security.appLock')}>
+          <ToggleRow
             label={t('security.requirePin')}
             hint={
               settings?.kind
@@ -90,10 +85,10 @@ const SecurityScreen = () => {
               onPress={() => router.push('/pin')}
             />
           ) : null}
-        </CustomSection>
+        </Section>
 
-        <CustomSection title={t('security.biometrics')}>
-          <CustomToggleRow
+        <Section title={t('security.biometrics')}>
+          <ToggleRow
             label={t('security.useBiometrics')}
             hint={
               biometrics?.available && !biometrics.enrolled
@@ -108,10 +103,10 @@ const SecurityScreen = () => {
               void setBiometricsEnabled(value).then(invalidate);
             }}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection title={t('security.widgets')}>
-          <CustomToggleRow
+        <Section title={t('security.widgets')}>
+          <ToggleRow
             label={t('security.widgetLock')}
             hint={
               lockEnabled
@@ -124,11 +119,11 @@ const SecurityScreen = () => {
               void setWidgetLock(value).then(invalidate);
             }}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection title={t('security.backupEncryption')}>
+        <Section title={t('security.backupEncryption')}>
           <NotImplementedBanner hint={t('security.backupEncryptionHint')} />
-        </CustomSection>
+        </Section>
       </View>
     </DrawerScreen>
   );

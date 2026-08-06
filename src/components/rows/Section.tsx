@@ -12,7 +12,7 @@ interface Props {
   children: React.ReactNode;
 }
 
-export const CustomSection = ({ title, hint, footer, children }: Props) => (
+export const Section = ({ title, hint, footer, children }: Props) => (
   <Card>
     {title || hint ? (
       <View className={cn('pb-4', LAYOUT.inlineGap)}>

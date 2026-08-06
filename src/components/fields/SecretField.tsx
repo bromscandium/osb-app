@@ -14,7 +14,7 @@ interface Props extends Omit<InputProps, 'secureTextEntry'> {
   hideLabel: string;
 }
 
-export const CustomSecretField = ({
+export const SecretField = ({
   label,
   revealLabel,
   hideLabel,

@@ -3,12 +3,12 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomField } from '@/components/customs/CustomField';
-import { CustomOverlayBody } from '@/components/customs/CustomOverlayBody';
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
-import { CustomPickerField } from '@/components/customs/CustomPickerField';
-import { CustomSegmented } from '@/components/customs/CustomSegmented';
-import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
+import { Field } from '@/components/fields/Field';
+import { OverlayBody } from '@/components/overlays/OverlayBody';
+import { Overlay } from '@/components/overlays/Overlay';
+import { PickerField } from '@/components/fields/PickerField';
+import { Segmented } from '@/components/choice/Segmented';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
@@ -122,14 +122,14 @@ export const RecurrenceEditor = ({
   };
 
   return (
-    <CustomOverlay visible={visible} onClose={onClose}>
+    <Overlay visible={visible} onClose={onClose}>
       <Text variant="heading" className="pb-3">
         {form.id ? t('recurring.edit') : t('recurring.new')}
       </Text>
 
-      <CustomOverlayBody>
+      <OverlayBody>
         <View className={LAYOUT.fieldGap}>
-          <CustomSegmented
+          <Segmented
             value={form.type}
             onChange={(type) =>
               setForm((current) => ({ ...current, type, categoryId: null }))
@@ -140,7 +140,7 @@ export const RecurrenceEditor = ({
             }))}
           />
 
-          <CustomField
+          <Field
             label={t('transactions.amount')}
             value={form.amount}
             keyboardType="decimal-pad"
@@ -149,7 +149,7 @@ export const RecurrenceEditor = ({
             }
           />
 
-          <CustomPickerField
+          <PickerField
             label={t('transactions.account')}
             placeholder={t('transactions.selectAccount')}
             searchPlaceholder={t('common.search')}
@@ -160,7 +160,7 @@ export const RecurrenceEditor = ({
             }
           />
 
-          <CustomPickerField
+          <PickerField
             label={t('transactions.category')}
             placeholder={t('transactions.selectCategory')}
             searchPlaceholder={t('common.search')}
@@ -171,7 +171,7 @@ export const RecurrenceEditor = ({
             }
           />
 
-          <CustomSegmented
+          <Segmented
             value={form.frequency}
             onChange={(frequency) =>
               setForm((current) => ({ ...current, frequency }))
@@ -182,7 +182,7 @@ export const RecurrenceEditor = ({
             }))}
           />
 
-          <CustomField
+          <Field
             label={t('recurring.interval')}
             value={form.interval}
             keyboardType="number-pad"
@@ -191,7 +191,7 @@ export const RecurrenceEditor = ({
             }
           />
 
-          <CustomField
+          <Field
             label={t('transactions.note')}
             value={form.note}
             onChangeText={(note) =>
@@ -199,7 +199,7 @@ export const RecurrenceEditor = ({
             }
           />
 
-          <CustomToggleRow
+          <ToggleRow
             label={t('recurring.autoPost')}
             hint={t('recurring.autoPostHint')}
             value={form.autoPost}
@@ -224,7 +224,7 @@ export const RecurrenceEditor = ({
             />
           ) : null}
         </View>
-      </CustomOverlayBody>
-    </CustomOverlay>
+      </OverlayBody>
+    </Overlay>
   );
 };

@@ -1,28 +1,27 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomSection } from '@/components/customs/CustomSection';
-import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
+import { Section } from '@/components/rows/Section';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { NotImplementedBanner } from '@/components/states/NotImplementedBanner';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { LAYOUT } from '@/lib/spacing';
 
 const CloudScreen = () => {
   const { t } = useTranslation();
 
   return (
-    <DrawerScreen scroll className={LAYOUT.screen} title={t('settings.cloud')}>
+    <DrawerScreen scroll title={t('settings.cloud')}>
       <View className="gap-4">
         <NotImplementedBanner hint={t('cloud.plannedHint')} />
 
-        <CustomSection title={t('cloud.account')} hint={t('cloud.accountHint')}>
+        <Section title={t('cloud.account')} hint={t('cloud.accountHint')}>
           <Button variant="outline" disabled label={t('cloud.connect')} />
-        </CustomSection>
+        </Section>
 
-        <CustomSection title={t('cloud.backup')} hint={t('cloud.backupHint')}>
-          <CustomToggleRow
+        <Section title={t('cloud.backup')} hint={t('cloud.backupHint')}>
+          <ToggleRow
             label={t('cloud.autoBackup')}
             hint={t('cloud.autoBackupHint')}
             value={false}
@@ -31,11 +30,11 @@ const CloudScreen = () => {
           />
 
           <Text variant="caption">{t('cloud.neverBackedUp')}</Text>
-        </CustomSection>
+        </Section>
 
-        <CustomSection title={t('cloud.privacy')}>
+        <Section title={t('cloud.privacy')}>
           <Text variant="caption">{t('cloud.privacyHint')}</Text>
-        </CustomSection>
+        </Section>
       </View>
     </DrawerScreen>
   );

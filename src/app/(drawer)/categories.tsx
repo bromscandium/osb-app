@@ -6,9 +6,9 @@ import { Pressable, SectionList, View } from 'react-native';
 import PagerView from 'react-native-pager-view';
 
 import { Icon } from '@/components/icons/icon';
-import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
-import { CustomFab } from '@/components/customs/CustomFab';
-import { CustomSegmented } from '@/components/customs/CustomSegmented';
+import { EntityBadge } from '@/components/rows/EntityBadge';
+import { Fab } from '@/components/feedback/Fab';
+import { Segmented } from '@/components/choice/Segmented';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Text } from '@/components/ui/text';
@@ -59,7 +59,7 @@ const CategoriesScreen = () => {
         </Pressable>
       }
       headerBelow={
-        <CustomSegmented
+        <Segmented
           value={kind}
           onChange={(value) => {
             setKind(value);
@@ -101,7 +101,7 @@ const CategoriesScreen = () => {
                     onPress={() => router.push(`/category/${section.key}`)}
                     className={`flex-row items-center bg-background pb-2 pt-5 active:opacity-70 ${LAYOUT.inlineGap}`}
                   >
-                    <CustomEntityBadge
+                    <EntityBadge
                       name={categoryLabel(section.key, section.title, t)}
                       icon={section.icon}
                       color={section.color}
@@ -134,7 +134,7 @@ const CategoriesScreen = () => {
                         paddingLeft: (item.depth - 1) * INDENT_PER_LEVEL,
                       }}
                     >
-                      <CustomEntityBadge
+                      <EntityBadge
                         name={categoryLabel(
                           item.category.id,
                           item.category.name,
@@ -179,7 +179,7 @@ const CategoriesScreen = () => {
         ))}
       </PagerView>
 
-      <CustomFab
+      <Fab
         icon="Plus"
         label={t('categories.new')}
         onPress={() => router.push('/category/new')}

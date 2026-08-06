@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 import { Icon } from '@/components/icons/icon';
 import { ScrollArea } from '@/components/layout/scroll-area';
 import type { IconName } from '@/components/icons/names';
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
+import { Overlay } from '@/components/overlays/Overlay';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
@@ -20,7 +20,7 @@ interface Props {
   onChange: (icon: IconName) => void;
 }
 
-export const CustomIconField = ({
+export const IconField = ({
   label,
   searchPlaceholder,
   options,
@@ -68,7 +68,7 @@ export const CustomIconField = ({
         </Text>
       </Pressable>
 
-      <CustomOverlay visible={open} onClose={() => setOpen(false)}>
+      <Overlay visible={open} onClose={() => setOpen(false)}>
         <Text variant="heading" className="mb-3">
           {label}
         </Text>
@@ -108,7 +108,7 @@ export const CustomIconField = ({
             })}
           </View>
         </ScrollArea>
-      </CustomOverlay>
+      </Overlay>
     </View>
   );
 };

@@ -15,7 +15,7 @@ interface Props<T extends string> {
   onToggle: (value: T) => void;
 }
 
-export const CustomChipGroup = <T extends string>({
+export const ChipGroup = <T extends string>({
   title,
   options,
   selected,

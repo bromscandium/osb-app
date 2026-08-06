@@ -15,7 +15,7 @@ interface Props {
   size?: number;
 }
 
-export const CustomEntityBadge = ({
+export const EntityBadge = ({
   name,
   icon,
   color,

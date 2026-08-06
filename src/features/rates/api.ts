@@ -22,7 +22,7 @@ export const fetchRates = async (base: string): Promise<RateTable> => {
   }
 
   return {
-    base: payload.base_code ?? base,
+    base: base.trim().toUpperCase(),
     fetchedAt: new Date().toISOString(),
     rates: payload.rates,
   };

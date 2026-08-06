@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { CustomMonthGrid } from '@/components/customs/CustomMonthGrid';
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
+import { MonthGrid } from '@/features/calendar/MonthGrid';
+import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { isoDay, startOfMonth, withDayOf } from '@/features/calendar/month';
@@ -17,7 +17,7 @@ interface Props {
   onChange: (isoTimestamp: string) => void;
 }
 
-export const CustomCalendarField = ({
+export const CalendarField = ({
   label,
   value,
   locale,
@@ -55,8 +55,8 @@ export const CustomCalendarField = ({
         </Text>
       </Pressable>
 
-      <CustomOverlay visible={open} onClose={() => setOpen(false)}>
-        <CustomMonthGrid
+      <Overlay visible={open} onClose={() => setOpen(false)}>
+        <MonthGrid
           month={month}
           locale={locale}
           selectedKey={isoDay(selected)}
@@ -80,7 +80,7 @@ export const CustomCalendarField = ({
             />
           </View>
         </View>
-      </CustomOverlay>
+      </Overlay>
     </View>
   );
 };

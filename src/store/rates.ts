@@ -17,6 +17,9 @@ export type RateMode = (typeof rateModes)[number];
 const isSameDay = (iso: string, now: Date): boolean =>
   iso.slice(0, 10) === now.toISOString().slice(0, 10);
 
+const sameCurrency = (left: string, right: string): boolean =>
+  left.trim().toUpperCase() === right.trim().toUpperCase();
+
 interface RatesState {
   mode: RateMode;
   table: RateTable | null;
@@ -81,7 +84,7 @@ export const useRatesStore = create<RatesState>((set, get) => ({
 
     const fresh =
       table !== null &&
-      table.base === base &&
+      sameCurrency(table.base, base) &&
       isSameDay(table.fetchedAt, new Date());
 
     return fresh ? null : refresh(base);

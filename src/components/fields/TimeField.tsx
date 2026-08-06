@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
+import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { LAYOUT } from '@/lib/spacing';
@@ -23,7 +23,7 @@ const MINUTES = Array.from({ length: 12 }, (_, step) => step * 5);
 
 const pad = (value: number): string => String(value).padStart(2, '0');
 
-export const CustomTimeField = ({
+export const TimeField = ({
   label,
   value,
   locale,
@@ -87,7 +87,7 @@ export const CustomTimeField = ({
         </Text>
       </Pressable>
 
-      <CustomOverlay visible={open} onClose={() => setOpen(false)}>
+      <Overlay visible={open} onClose={() => setOpen(false)}>
         <Text variant="heading" className="pb-3">
           {label}
         </Text>
@@ -123,7 +123,7 @@ export const CustomTimeField = ({
             />
           </View>
         </View>
-      </CustomOverlay>
+      </Overlay>
     </View>
   );
 };

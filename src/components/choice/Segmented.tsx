@@ -17,7 +17,7 @@ interface Props<T extends string> {
 
 const PADDING = 4;
 
-export const CustomSegmented = <T extends string>({
+export const Segmented = <T extends string>({
   options,
   value,
   onChange,

@@ -2,7 +2,7 @@ import { Delete } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
+import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import {
@@ -31,7 +31,7 @@ const KEYS = [
 
 const isOperatorKey = (key: string) => ['+', '-', '*', '/'].includes(key);
 
-export const CustomAmountField = ({
+export const AmountField = ({
   label,
   value,
   currency,
@@ -81,7 +81,7 @@ export const CustomAmountField = ({
         </Text>
       ) : null}
 
-      <CustomOverlay visible={open} onClose={() => setOpen(false)}>
+      <Overlay visible={open} onClose={() => setOpen(false)}>
         <View className="mb-3 items-end">
           <Text variant="title">{expression || '0'}</Text>
           <Text variant="caption">
@@ -127,7 +127,7 @@ export const CustomAmountField = ({
             <Button label={doneLabel} onPress={commit} />
           </View>
         </View>
-      </CustomOverlay>
+      </Overlay>
     </View>
   );
 };

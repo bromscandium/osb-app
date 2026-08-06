@@ -1,12 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react-native';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Animated,
-  Easing,
-  Pressable,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { useMemo } from 'react';
+import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
 import {
@@ -31,7 +25,7 @@ interface Props {
   markFor?: (key: string) => string[];
 }
 
-export const CustomMonthGrid = ({
+export const MonthGrid = ({
   month,
   locale,
   selectedKey,
@@ -42,29 +36,6 @@ export const CustomMonthGrid = ({
   markFor,
 }: Props) => {
   const theme = useTheme();
-  const { width } = useWindowDimensions();
-
-  const [slide] = useState(() => new Animated.Value(0));
-  const ordinal = month.getFullYear() * 12 + month.getMonth();
-  const previous = useRef(ordinal);
-
-  useEffect(() => {
-    const direction = ordinal >= previous.current ? 1 : -1;
-    previous.current = ordinal;
-
-    slide.setValue(direction * width);
-
-    const animation = Animated.timing(slide, {
-      toValue: 0,
-      duration: 260,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
-    });
-
-    animation.start();
-
-    return () => animation.stop();
-  }, [ordinal, slide, width]);
 
   const weeks = useMemo(() => buildMonth(month), [month]);
   const labels = useMemo(() => weekdayLabels(locale), [locale]);
@@ -79,7 +50,7 @@ export const CustomMonthGrid = ({
   );
 
   return (
-    <View className="overflow-hidden">
+    <View>
       <View className="flex-row items-center">
         <Pressable
           accessibilityRole="button"
@@ -90,13 +61,10 @@ export const CustomMonthGrid = ({
           <ChevronLeft color={theme.foreground} size={20} />
         </Pressable>
 
-        <Animated.View
-          className="flex-1 items-center overflow-hidden"
-          style={{ transform: [{ translateX: slide }] }}
-        >
+        <View className="flex-1 items-center">
           <Text variant="subheading">{title}</Text>
           {subtitle ? <Text variant="caption">{subtitle}</Text> : null}
-        </Animated.View>
+        </View>
 
         <Pressable
           accessibilityRole="button"
@@ -116,7 +84,7 @@ export const CustomMonthGrid = ({
         ))}
       </View>
 
-      <Animated.View style={{ transform: [{ translateX: slide }] }}>
+      <View>
         {weeks.map((week) => (
           <View key={week[0]?.key} className="flex-row">
             {week.map((day) => {
@@ -174,7 +142,7 @@ export const CustomMonthGrid = ({
             })}
           </View>
         ))}
-      </Animated.View>
+      </View>
     </View>
   );
 };

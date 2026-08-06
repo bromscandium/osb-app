@@ -2,13 +2,12 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomOptionList } from '@/components/customs/CustomOptionList';
+import { OptionList } from '@/components/choice/OptionList';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { languageLabel, supportedLanguages } from '@/lib/i18n';
-import { LAYOUT } from '@/lib/spacing';
 
 const LanguageScreen = () => {
   const { t, i18n } = useTranslation();
@@ -30,11 +29,7 @@ const LanguageScreen = () => {
   }, [query]);
 
   return (
-    <DrawerScreen
-      scroll
-      className={LAYOUT.screen}
-      title={t('settings.language')}
-    >
+    <DrawerScreen scroll title={t('settings.language')}>
       <View className="gap-4">
         <Input
           value={query}
@@ -47,7 +42,7 @@ const LanguageScreen = () => {
           <Text variant="caption">{t('common.noResults')}</Text>
         ) : (
           <Card>
-            <CustomOptionList
+            <OptionList
               selected={i18n.language}
               onSelect={(value) => void i18n.changeLanguage(value)}
               options={options}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
+import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
@@ -25,7 +25,7 @@ interface Props {
   onCreate: (name: string) => Promise<string>;
 }
 
-export const CustomTagField = ({
+export const TagField = ({
   label,
   placeholder,
   createLabel,
@@ -83,7 +83,7 @@ export const CustomTagField = ({
         )}
       </Pressable>
 
-      <CustomOverlay visible={open} onClose={() => setOpen(false)}>
+      <Overlay visible={open} onClose={() => setOpen(false)}>
         <Text variant="heading" className="pb-3">
           {label}
         </Text>
@@ -136,7 +136,7 @@ export const CustomTagField = ({
 
           <Button label={doneLabel} onPress={() => setOpen(false)} />
         </View>
-      </CustomOverlay>
+      </Overlay>
     </View>
   );
 };

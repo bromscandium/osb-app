@@ -3,10 +3,10 @@ import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SectionList, View } from 'react-native';
 
-import { CustomFab } from '@/components/customs/CustomFab';
-import { CustomLoader } from '@/components/customs/CustomLoader';
-import { CustomSearchBar } from '@/components/customs/CustomSearchBar';
-import { CustomTransactionRow } from '@/components/customs/CustomTransactionRow';
+import { Fab } from '@/components/feedback/Fab';
+import { Loader } from '@/components/feedback/Loader';
+import { SearchBar } from '@/components/choice/SearchBar';
+import { TransactionListRow } from '@/features/transactions/TransactionListRow';
 import { Screen } from '@/components/layout/screen';
 import { tabTitleKey } from '@/features/navigation/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
@@ -146,7 +146,7 @@ const TransactionsScreen = () => {
           ListFooterComponent={
             filtered.length > visible.length ? (
               <View className="items-center py-4">
-                <CustomLoader size={28} />
+                <Loader size={28} />
               </View>
             ) : null
           }
@@ -163,7 +163,7 @@ const TransactionsScreen = () => {
             </View>
           )}
           renderItem={({ item }) => (
-            <CustomTransactionRow
+            <TransactionListRow
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}
@@ -175,13 +175,13 @@ const TransactionsScreen = () => {
         />
       )}
 
-      <CustomFab
+      <Fab
         icon="Plus"
         label={t('transactions.new')}
         onPress={() => router.push('/transaction/new')}
       />
 
-      <CustomSearchBar
+      <SearchBar
         value={filter.query}
         placeholder={t('transactions.search')}
         filterCount={filterCount}

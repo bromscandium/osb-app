@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
+import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/text';
 import { formatMoney, microsFromRaw, type Micros } from '@/lib/money';
 import { LAYOUT } from '@/lib/spacing';
@@ -48,7 +48,7 @@ export const BudgetRow = ({
       className="border-b border-border py-3 active:opacity-70"
     >
       <View className={`flex-row items-center ${LAYOUT.inlineGap}`}>
-        <CustomEntityBadge
+        <EntityBadge
           name={name}
           icon={icon}
           color={color}

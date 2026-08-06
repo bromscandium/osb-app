@@ -64,4 +64,4 @@ const TransactionRowView = ({
   </Pressable>
 );
 
-export const CustomTransactionRow = memo(TransactionRowView);
+export const TransactionListRow = memo(TransactionRowView);

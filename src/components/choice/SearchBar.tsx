@@ -21,7 +21,7 @@ interface Props {
   onOpenFilters: () => void;
 }
 
-export const CustomSearchBar = ({
+export const SearchBar = ({
   value,
   placeholder,
   filterCount,

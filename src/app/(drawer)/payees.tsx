@@ -2,12 +2,12 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
 
-import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
-import { CustomFab } from '@/components/customs/CustomFab';
-import { CustomField } from '@/components/customs/CustomField';
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
-import { CustomPickerField } from '@/components/customs/CustomPickerField';
-import { CustomSegmented } from '@/components/customs/CustomSegmented';
+import { EntityBadge } from '@/components/rows/EntityBadge';
+import { Fab } from '@/components/feedback/Fab';
+import { Field } from '@/components/fields/Field';
+import { Overlay } from '@/components/overlays/Overlay';
+import { PickerField } from '@/components/fields/PickerField';
+import { Segmented } from '@/components/choice/Segmented';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Button } from '@/components/ui/button';
@@ -26,7 +26,7 @@ import {
 } from '@/features/payees/queries';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { useLiveData } from '@/lib/db/live';
-import { CustomFormActions } from '@/components/customs/CustomFormActions';
+import { FormActions } from '@/components/rows/FormActions';
 import { canDelete } from '@/lib/db/retire';
 import { LAYOUT } from '@/lib/spacing';
 
@@ -146,7 +146,7 @@ const PayeesScreen = () => {
               }
               className={`flex-row items-center border-b border-border py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
             >
-              <CustomEntityBadge
+              <EntityBadge
                 name={item.name}
                 icon="Users"
                 color={null}
@@ -169,7 +169,7 @@ const PayeesScreen = () => {
         />
       )}
 
-      <CustomFab
+      <Fab
         icon="Plus"
         label={t('payees.new')}
         onPress={() => {
@@ -184,14 +184,14 @@ const PayeesScreen = () => {
         }}
       />
 
-      <CustomOverlay visible={draft !== null} onClose={() => setDraft(null)}>
+      <Overlay visible={draft !== null} onClose={() => setDraft(null)}>
         {draft ? (
           <View className={LAYOUT.fieldGap}>
             <Text variant="heading">
               {draft.id ? t('payees.edit') : t('payees.new')}
             </Text>
 
-            <CustomField
+            <Field
               label={t('payees.name')}
               value={draft.name}
               autoFocus
@@ -202,7 +202,7 @@ const PayeesScreen = () => {
               }
             />
 
-            <CustomSegmented
+            <Segmented
               value={kind}
               onChange={setKind}
               options={categoryKinds.map((value) => ({
@@ -211,7 +211,7 @@ const PayeesScreen = () => {
               }))}
             />
 
-            <CustomPickerField
+            <PickerField
               label={t('payees.defaultCategory')}
               placeholder={t('payees.noCategory')}
               searchPlaceholder={t('common.search')}
@@ -229,7 +229,7 @@ const PayeesScreen = () => {
               }
             />
 
-            <CustomFormActions
+            <FormActions
               submitLabel={t('common.save')}
               onSubmit={() => void submit()}
               error={error}
@@ -271,7 +271,7 @@ const PayeesScreen = () => {
             ) : null}
           </View>
         ) : null}
-      </CustomOverlay>
+      </Overlay>
     </DrawerScreen>
   );
 };

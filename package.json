@@ -33,8 +33,9 @@
   },
   "main": "./entry.ts",
   "scripts": {
-    "start": "expo start",
-    "android": "expo run:android",
+    "start": "expo start --port 8090",
+    "android": "expo run:android --port 8090",
+    "prebuild": "expo prebuild --platform android && bun scripts/patch-alias-deep-links.ts",
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
@@ -52,7 +53,8 @@
     "format:check": "prettier --check .",
     "deadcode": "knip",
     "build:apk": "./android/gradlew -p android assembleRelease -PreactNativeArchitectures=arm64-v8a",
-    "build:release": "./android/gradlew -p android assembleRelease"
+    "build:release": "./android/gradlew -p android assembleRelease",
+    "dev": "adb reverse tcp:8090 tcp:8090 && expo start --port 8090"
   },
   "lint-staged": {
     "*.{ts,tsx}": [

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ScreenHeader } from '@/components/layout/screen-header';
 import { BackButton } from '@/components/navigation/BackButton';
-import { SPACE } from '@/lib/spacing';
+import { LAYOUT, SPACE } from '@/lib/spacing';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -30,7 +30,7 @@ export const Screen = ({
   headerBelow,
   scroll = false,
   edges,
-  className,
+  className = LAYOUT.screen,
   children,
 }: Props) => {
   const { t } = useTranslation();

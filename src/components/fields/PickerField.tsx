@@ -2,11 +2,8 @@ import { ChevronDown, Plus } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import {
-  CustomOptionList,
-  type Option,
-} from '@/components/customs/CustomOptionList';
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
+import { OptionList, type Option } from '@/components/choice/OptionList';
+import { Overlay } from '@/components/overlays/Overlay';
 import { Input } from '@/components/ui/input';
 import { Text } from '@/components/ui/text';
 import { useTheme } from '@/lib/theme';
@@ -23,7 +20,7 @@ interface Props<T extends string> {
   onCreate?: () => void;
 }
 
-export const CustomPickerField = <T extends string>({
+export const PickerField = <T extends string>({
   label,
   placeholder,
   options,
@@ -73,7 +70,7 @@ export const CustomPickerField = <T extends string>({
         </Text>
       ) : null}
 
-      <CustomOverlay visible={open} onClose={() => setOpen(false)}>
+      <Overlay visible={open} onClose={() => setOpen(false)}>
         <Text variant="heading" className="mb-2">
           {label}
         </Text>
@@ -103,7 +100,7 @@ export const CustomPickerField = <T extends string>({
         ) : null}
 
         <ScrollView>
-          <CustomOptionList
+          <OptionList
             options={matching}
             selected={value ?? ('' as T)}
             onSelect={(next) => {
@@ -112,7 +109,7 @@ export const CustomPickerField = <T extends string>({
             }}
           />
         </ScrollView>
-      </CustomOverlay>
+      </Overlay>
     </View>
   );
 };

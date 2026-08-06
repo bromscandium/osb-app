@@ -1,12 +1,12 @@
 import { Modal, View } from 'react-native';
 
-import { CustomLoader } from './CustomLoader';
+import { Loader } from '@/components/feedback/Loader';
 
 interface Props {
   visible: boolean;
 }
 
-export const CustomBusyOverlay = ({ visible }: Props) => (
+export const BusyOverlay = ({ visible }: Props) => (
   <Modal
     visible={visible}
     transparent
@@ -14,7 +14,7 @@ export const CustomBusyOverlay = ({ visible }: Props) => (
     animationType="fade"
   >
     <View className="flex-1 items-center justify-center bg-background/80">
-      <CustomLoader size={56} />
+      <Loader size={56} />
     </View>
   </Modal>
 );

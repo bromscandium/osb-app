@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomOptionList } from '@/components/customs/CustomOptionList';
+import { OptionList } from '@/components/choice/OptionList';
 import { Screen } from '@/components/layout/screen';
 import { Button } from '@/components/ui/button';
-import { CustomSecretField } from '@/components/customs/CustomSecretField';
-import { CustomSection } from '@/components/customs/CustomSection';
+import { SecretField } from '@/components/fields/SecretField';
+import { Section } from '@/components/rows/Section';
 import { Text } from '@/components/ui/text';
 import {
   minimumLength,
@@ -52,8 +52,8 @@ const PinSetupScreen = () => {
   return (
     <Screen back title={t('security.setUpTitle')}>
       <View className="gap-4 px-4">
-        <CustomSection title={t('security.method')}>
-          <CustomOptionList
+        <Section title={t('security.method')}>
+          <OptionList
             selected={kind}
             onSelect={(value) => {
               setKind(value);
@@ -69,11 +69,11 @@ const PinSetupScreen = () => {
               }),
             }))}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection>
+        <Section>
           <View className="gap-3">
-            <CustomSecretField
+            <SecretField
               label={t('security.enterNew')}
               revealLabel={t('security.reveal')}
               hideLabel={t('security.hide')}
@@ -87,7 +87,7 @@ const PinSetupScreen = () => {
               maxLength={kind === 'pin' ? 12 : 64}
             />
 
-            <CustomSecretField
+            <SecretField
               label={t('security.confirmNew')}
               revealLabel={t('security.reveal')}
               hideLabel={t('security.hide')}
@@ -106,7 +106,7 @@ const PinSetupScreen = () => {
               </Text>
             ) : null}
           </View>
-        </CustomSection>
+        </Section>
 
         <View className="gap-2">
           <Button

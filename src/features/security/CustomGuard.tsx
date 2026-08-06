@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { CustomConfirm } from '@/components/customs/CustomConfirm';
+import { Confirm } from '@/components/overlays/Confirm';
 import { SecretPrompt } from './SecretPrompt';
 
 interface Props {
@@ -45,7 +45,7 @@ export const CustomGuard = ({
   }
 
   return (
-    <CustomConfirm
+    <Confirm
       visible={visible}
       title={title}
       hint={hint}

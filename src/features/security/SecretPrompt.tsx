@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
-import { CustomSecretField } from '@/components/customs/CustomSecretField';
+import { Overlay } from '@/components/overlays/Overlay';
+import { SecretField } from '@/components/fields/SecretField';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { LAYOUT } from '@/lib/spacing';
@@ -49,7 +49,7 @@ export const SecretPrompt = ({
   };
 
   return (
-    <CustomOverlay
+    <Overlay
       visible={visible}
       onClose={() => {
         setSecret('');
@@ -61,7 +61,7 @@ export const SecretPrompt = ({
         <Text variant="heading">{title}</Text>
         {hint ? <Text variant="caption">{hint}</Text> : null}
 
-        <CustomSecretField
+        <SecretField
           revealLabel={t('security.reveal')}
           hideLabel={t('security.hide')}
           value={secret}
@@ -85,6 +85,6 @@ export const SecretPrompt = ({
           onPress={() => void submit()}
         />
       </View>
-    </CustomOverlay>
+    </Overlay>
   );
 };

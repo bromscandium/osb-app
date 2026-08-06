@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
 
-import { CustomFab } from '@/components/customs/CustomFab';
+import { Fab } from '@/components/feedback/Fab';
 import { Screen } from '@/components/layout/screen';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/empty-state';
@@ -113,7 +113,7 @@ const BudgetsScreen = () => {
         />
       )}
 
-      <CustomFab
+      <Fab
         icon="Plus"
         label={t('budgets.new')}
         onPress={() => setDraft(emptyDraft(baseCurrency))}

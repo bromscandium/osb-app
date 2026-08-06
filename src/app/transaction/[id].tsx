@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
-import { CustomLoader } from '@/components/customs/CustomLoader';
+import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/screen';
 import {
   setTransactionTags,
@@ -39,7 +39,7 @@ const TransactionDetailScreen = () => {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">
-          <CustomLoader />
+          <Loader />
         </View>
       </Screen>
     );
@@ -54,7 +54,7 @@ const TransactionDetailScreen = () => {
   }
 
   return (
-    <Screen scroll back title={t('transactions.edit')} className="px-4">
+    <Screen scroll back title={t('transactions.edit')}>
       <TransactionForm
         submitLabel={t('common.save')}
         initial={{

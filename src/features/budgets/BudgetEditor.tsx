@@ -3,11 +3,11 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomField } from '@/components/customs/CustomField';
-import { CustomOverlayBody } from '@/components/customs/CustomOverlayBody';
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
-import { CustomPickerField } from '@/components/customs/CustomPickerField';
-import { CustomSegmented } from '@/components/customs/CustomSegmented';
+import { Field } from '@/components/fields/Field';
+import { OverlayBody } from '@/components/overlays/OverlayBody';
+import { Overlay } from '@/components/overlays/Overlay';
+import { PickerField } from '@/components/fields/PickerField';
+import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
@@ -112,14 +112,14 @@ export const BudgetEditor = ({
   };
 
   return (
-    <CustomOverlay visible={visible} onClose={onClose}>
+    <Overlay visible={visible} onClose={onClose}>
       <Text variant="heading" className="pb-3">
         {form.id ? t('budgets.edit') : t('budgets.new')}
       </Text>
 
-      <CustomOverlayBody>
+      <OverlayBody>
         <View className={LAYOUT.fieldGap}>
-          <CustomSegmented
+          <Segmented
             value={form.period}
             onChange={(period) =>
               setForm((current) => ({ ...current, period }))
@@ -130,7 +130,7 @@ export const BudgetEditor = ({
             }))}
           />
 
-          <CustomPickerField
+          <PickerField
             label={t('budgets.category')}
             placeholder={t('transactions.selectCategory')}
             searchPlaceholder={t('common.search')}
@@ -141,7 +141,7 @@ export const BudgetEditor = ({
             }
           />
 
-          <CustomPickerField
+          <PickerField
             label={t('budgets.account')}
             placeholder={t('budgets.allAccounts')}
             searchPlaceholder={t('common.search')}
@@ -161,7 +161,7 @@ export const BudgetEditor = ({
             }}
           />
 
-          <CustomField
+          <Field
             label={t('budgets.amount')}
             value={form.amount}
             keyboardType="decimal-pad"
@@ -170,7 +170,7 @@ export const BudgetEditor = ({
             }
           />
 
-          <CustomPickerField
+          <PickerField
             label={t('transactions.currency')}
             placeholder={t('transactions.currency')}
             searchPlaceholder={t('common.search')}
@@ -197,7 +197,7 @@ export const BudgetEditor = ({
             />
           ) : null}
         </View>
-      </CustomOverlayBody>
-    </CustomOverlay>
+      </OverlayBody>
+    </Overlay>
   );
 };

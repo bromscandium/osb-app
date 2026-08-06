@@ -2,11 +2,10 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { CustomGuard } from '@/features/security/CustomGuard';
-import { CustomBusyOverlay } from '@/components/customs/CustomBusyOverlay';
-import { CustomSection } from '@/components/customs/CustomSection';
-import { useToast } from '@/components/customs/CustomToast';
+import { BusyOverlay } from '@/components/overlays/BusyOverlay';
+import { Section } from '@/components/rows/Section';
+import { useToast } from '@/components/overlays/Toast';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
-import { LAYOUT } from '@/lib/spacing';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { exportBackup, exportCsv, exportJson } from '@/features/data/exporter';
@@ -77,11 +76,7 @@ const ImportExportScreen = () => {
   };
 
   return (
-    <DrawerScreen
-      scroll
-      className={LAYOUT.screen}
-      title={t('settings.importExport')}
-    >
+    <DrawerScreen scroll title={t('settings.importExport')}>
       <CustomGuard
         visible={erasing}
         locked={locked}
@@ -104,7 +99,7 @@ const ImportExportScreen = () => {
       />
 
       <View className="gap-4">
-        <CustomSection
+        <Section
           title={t('data.importTitle')}
           hint={t('data.importBluecoinsHint')}
         >
@@ -134,21 +129,18 @@ const ImportExportScreen = () => {
               })
             }
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection
-          title={t('data.restoreTitle')}
-          hint={t('data.restoreHint')}
-        >
+        <Section title={t('data.restoreTitle')} hint={t('data.restoreHint')}>
           <Button
             variant="outline"
             disabled={busy}
             label={t('data.restore')}
             onPress={() => setRestoring(true)}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection
+        <Section
           title={t('data.exportTitle')}
           hint={t('data.exportHint')}
           footer={t('data.exportWarning')}
@@ -172,18 +164,18 @@ const ImportExportScreen = () => {
               </View>
             ))}
           </View>
-        </CustomSection>
+        </Section>
 
-        <CustomSection title={t('data.eraseTitle')} hint={t('data.eraseHint')}>
+        <Section title={t('data.eraseTitle')} hint={t('data.eraseHint')}>
           <Button
             variant="destructive"
             disabled={busy}
             label={t('data.erase')}
             onPress={() => setErasing(true)}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomBusyOverlay visible={busy} />
+        <BusyOverlay visible={busy} />
       </View>
     </DrawerScreen>
   );

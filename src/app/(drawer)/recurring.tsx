@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
 
-import { CustomFab } from '@/components/customs/CustomFab';
-import { useToast } from '@/components/customs/CustomToast';
+import { Fab } from '@/components/feedback/Fab';
+import { useToast } from '@/components/overlays/Toast';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { EmptyState } from '@/components/states/empty-state';
 import { Button } from '@/components/ui/button';
@@ -135,7 +135,7 @@ const RecurringScreen = () => {
         />
       )}
 
-      <CustomFab
+      <Fab
         icon="Plus"
         label={t('recurring.new')}
         onPress={() => setDraft(emptyDraft())}

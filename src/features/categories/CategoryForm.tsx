@@ -4,13 +4,13 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomColorField } from '@/components/customs/CustomColorField';
-import { CustomFormActions } from '@/components/customs/CustomFormActions';
-import { CustomField } from '@/components/customs/CustomField';
-import { CustomIconField } from '@/components/customs/CustomIconField';
-import { CustomSegmented } from '@/components/customs/CustomSegmented';
-import { CustomPickerField } from '@/components/customs/CustomPickerField';
-import { CustomSection } from '@/components/customs/CustomSection';
+import { ColorField } from '@/components/fields/ColorField';
+import { FormActions } from '@/components/rows/FormActions';
+import { Field } from '@/components/fields/Field';
+import { IconField } from '@/components/fields/IconField';
+import { Segmented } from '@/components/choice/Segmented';
+import { PickerField } from '@/components/fields/PickerField';
+import { Section } from '@/components/rows/Section';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { newId } from '@/lib/id';
 import {
@@ -106,7 +106,7 @@ export const CategoryForm = ({
 
   return (
     <View className="gap-4">
-      <CustomSegmented
+      <Segmented
         value={form.kind}
         onChange={(kind) =>
           setForm((current) => ({ ...current, kind, parentId: null }))
@@ -117,9 +117,9 @@ export const CategoryForm = ({
         }))}
       />
 
-      <CustomSection>
+      <Section>
         <View className="gap-3">
-          <CustomField
+          <Field
             label={t('categories.name')}
             value={form.name}
             onChangeText={(name) => {
@@ -129,7 +129,7 @@ export const CategoryForm = ({
             error={error}
           />
 
-          <CustomField
+          <Field
             label={t('categories.description')}
             value={form.description}
             onChangeText={(value) =>
@@ -137,7 +137,7 @@ export const CategoryForm = ({
             }
           />
 
-          <CustomIconField
+          <IconField
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}
             options={iconChoices(CATEGORY_ICON_NAMES)}
@@ -148,7 +148,7 @@ export const CategoryForm = ({
             }
           />
 
-          <CustomColorField
+          <ColorField
             label={t('common.color')}
             value={color}
             onChange={(value) =>
@@ -156,7 +156,7 @@ export const CategoryForm = ({
             }
           />
 
-          <CustomPickerField
+          <PickerField
             label={t('categories.parent')}
             placeholder={t('categories.noParent')}
             searchPlaceholder={t('common.search')}
@@ -172,9 +172,9 @@ export const CategoryForm = ({
             }
           />
         </View>
-      </CustomSection>
+      </Section>
 
-      <CustomFormActions
+      <FormActions
         submitLabel={submitLabel}
         onSubmit={() => void submit()}
         archived={initial.archived}

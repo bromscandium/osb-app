@@ -1,4 +1,4 @@
-import type { Option } from '@/components/customs/CustomOptionList';
+import type { Option } from '@/components/choice/OptionList';
 
 export interface AccountRow {
   id: string;

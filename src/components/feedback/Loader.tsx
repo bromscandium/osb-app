@@ -20,7 +20,7 @@ const BARS = 3;
 const STEP = 260;
 const MIN_SCALE = 0.35;
 
-export const CustomLoader = ({ size = 44 }: Props) => {
+export const Loader = ({ size = 44 }: Props) => {
   const theme = useTheme();
 
   const progress = [useSharedValue(0), useSharedValue(0), useSharedValue(0)];

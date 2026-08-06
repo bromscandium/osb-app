@@ -3,10 +3,10 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
-import { CustomChipGroup } from '@/components/customs/CustomChipGroup';
-import { CustomField } from '@/components/customs/CustomField';
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
-import { CustomSegmented } from '@/components/customs/CustomSegmented';
+import { ChipGroup } from '@/components/choice/ChipGroup';
+import { Field } from '@/components/fields/Field';
+import { Overlay } from '@/components/overlays/Overlay';
+import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { accountListQuery } from '@/features/accounts/queries';
@@ -72,7 +72,7 @@ export const TransactionFilterSheet = ({
   const count = activeFilterCount(filter);
 
   return (
-    <CustomOverlay visible={visible} onClose={onClose}>
+    <Overlay visible={visible} onClose={onClose}>
       <View className="mb-4 flex-row items-center">
         <Text variant="heading" className="flex-1">
           {t('transactions.filters')}
@@ -95,7 +95,7 @@ export const TransactionFilterSheet = ({
             <Text variant="label" tone="muted">
               {t('transactions.sort')}
             </Text>
-            <CustomSegmented
+            <Segmented
               value={filter.sortField}
               onChange={(sortField) => onChange({ ...filter, sortField })}
               options={sortFields.map((field) => ({
@@ -103,7 +103,7 @@ export const TransactionFilterSheet = ({
                 label: t(`transactions.sortBy.${field}`),
               }))}
             />
-            <CustomSegmented
+            <Segmented
               value={filter.sortDirection}
               onChange={(sortDirection) =>
                 onChange({ ...filter, sortDirection })
@@ -115,7 +115,7 @@ export const TransactionFilterSheet = ({
             />
           </View>
 
-          <CustomChipGroup
+          <ChipGroup
             title={t('transactions.period')}
             options={datePeriods
               .filter((period) => period !== 'custom')
@@ -133,7 +133,7 @@ export const TransactionFilterSheet = ({
             </Text>
             <View className="flex-row gap-2">
               <View className="flex-1">
-                <CustomField
+                <Field
                   label={t('transactions.minAmount')}
                   keyboardType="decimal-pad"
                   placeholder="0"
@@ -146,7 +146,7 @@ export const TransactionFilterSheet = ({
                 />
               </View>
               <View className="flex-1">
-                <CustomField
+                <Field
                   label={t('transactions.maxAmount')}
                   keyboardType="decimal-pad"
                   placeholder="∞"
@@ -161,7 +161,7 @@ export const TransactionFilterSheet = ({
             </View>
           </View>
 
-          <CustomChipGroup
+          <ChipGroup
             title={t('transactions.filterTypes')}
             options={transactionTypes.map((type) => ({
               value: type,
@@ -174,7 +174,7 @@ export const TransactionFilterSheet = ({
           />
 
           {accounts.length > 0 ? (
-            <CustomChipGroup
+            <ChipGroup
               title={t('transactions.filterAccounts')}
               options={accounts}
               selected={filter.accountIds}
@@ -189,7 +189,7 @@ export const TransactionFilterSheet = ({
 
           {categoriesByKind.map((group) =>
             group.options.length > 0 ? (
-              <CustomChipGroup
+              <ChipGroup
                 key={group.kind}
                 title={t(`transactions.filterCategories.${group.kind}`)}
                 options={group.options}
@@ -205,7 +205,7 @@ export const TransactionFilterSheet = ({
           )}
 
           {transfers.length > 0 ? (
-            <CustomChipGroup
+            <ChipGroup
               title={t('transactions.filterTransfers')}
               options={transfers}
               selected={filter.counterAccountIds}
@@ -233,6 +233,6 @@ export const TransactionFilterSheet = ({
           <Button label={t('transactions.apply')} onPress={onClose} />
         </View>
       </View>
-    </CustomOverlay>
+    </Overlay>
   );
 };

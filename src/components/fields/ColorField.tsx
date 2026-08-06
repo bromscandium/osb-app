@@ -10,7 +10,7 @@ interface Props {
   onChange: (color: string) => void;
 }
 
-export const CustomColorField = ({ label, value, onChange }: Props) => (
+export const ColorField = ({ label, value, onChange }: Props) => (
   <View className="gap-2">
     <Text variant="label">{label}</Text>
 

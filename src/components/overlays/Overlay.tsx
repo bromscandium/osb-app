@@ -24,12 +24,7 @@ const FADE_IN = 280;
 const FADE_OUT = 180;
 const RISE = 28;
 
-export const CustomOverlay = ({
-  visible,
-  onClose,
-  children,
-  className,
-}: Props) => {
+export const Overlay = ({ visible, onClose, children, className }: Props) => {
   const [progress] = useState(() => new Animated.Value(0));
   const [mounted, setMounted] = useState(visible);
 

@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, SectionList, View } from 'react-native';
 
 import { Icon } from '@/components/icons/icon';
-import { CustomEntityBadge } from '@/components/customs/CustomEntityBadge';
-import { CustomFab } from '@/components/customs/CustomFab';
+import { EntityBadge } from '@/components/rows/EntityBadge';
+import { Fab } from '@/components/feedback/Fab';
 import { Screen } from '@/components/layout/screen';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/empty-state';
@@ -148,7 +148,7 @@ const AccountsScreen = () => {
               onPress={() => router.push(`/account/${item.id}`)}
               className="flex-row items-center gap-3 border-b border-border py-3 active:opacity-70"
             >
-              <CustomEntityBadge
+              <EntityBadge
                 name={item.name}
                 icon={item.icon}
                 color={item.color}
@@ -166,7 +166,7 @@ const AccountsScreen = () => {
         />
       )}
 
-      <CustomFab
+      <Fab
         icon="Plus"
         label={t('accounts.new')}
         onPress={() => router.push('/account/new')}

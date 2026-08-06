@@ -8,7 +8,7 @@ import {
   type AppStateStatus,
 } from 'react-native';
 
-import { CustomSecretField } from '@/components/customs/CustomSecretField';
+import { SecretField } from '@/components/fields/SecretField';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
@@ -148,7 +148,7 @@ export const LockGate = ({ children }: Props) => {
         <Text variant="heading">{t('security.locked')}</Text>
 
         <View className={`w-full ${LAYOUT.fieldGap}`}>
-          <CustomSecretField
+          <SecretField
             revealLabel={t('security.reveal')}
             hideLabel={t('security.hide')}
             value={secret}

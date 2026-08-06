@@ -11,7 +11,7 @@ interface Props {
   onValueChange: (value: boolean) => void;
 }
 
-export const CustomToggleRow = ({
+export const ToggleRow = ({
   label,
   hint,
   value,

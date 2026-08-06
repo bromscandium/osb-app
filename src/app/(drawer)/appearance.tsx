@@ -2,14 +2,13 @@ import { Minus, Plus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
 
-import { CustomOverlay } from '@/components/customs/CustomOverlay';
-import { CustomOptionList } from '@/components/customs/CustomOptionList';
-import { CustomPickerField } from '@/components/customs/CustomPickerField';
-import { CustomSegmented } from '@/components/customs/CustomSegmented';
-import { CustomSection } from '@/components/customs/CustomSection';
-import { CustomToggleRow } from '@/components/customs/CustomToggleRow';
+import { Overlay } from '@/components/overlays/Overlay';
+import { OptionList } from '@/components/choice/OptionList';
+import { PickerField } from '@/components/fields/PickerField';
+import { Segmented } from '@/components/choice/Segmented';
+import { Section } from '@/components/rows/Section';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
-import { LAYOUT } from '@/lib/spacing';
 import {
   availableTimeZones,
   clockFormats,
@@ -108,17 +107,10 @@ const AppearanceScreen = () => {
   const previewHeight = useWindowDimensions().height * 0.62;
 
   return (
-    <DrawerScreen
-      scroll
-      className={LAYOUT.screen}
-      title={t('settings.appearance')}
-    >
+    <DrawerScreen scroll title={t('settings.appearance')}>
       <View className="gap-4">
-        <CustomSection
-          title={t('settings.theme')}
-          hint={t('appearance.themeHint')}
-        >
-          <CustomOptionList
+        <Section title={t('settings.theme')} hint={t('appearance.themeHint')}>
+          <OptionList
             selected={themeMode}
             onSelect={(value) => void setThemeMode(value)}
             options={themeModes.map((mode) => ({
@@ -126,13 +118,13 @@ const AppearanceScreen = () => {
               label: t(`appearance.theme.${mode}`),
             }))}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection
+        <Section
           title={t('appearance.surface')}
           hint={t('appearance.surfaceHint')}
         >
-          <CustomOptionList
+          <OptionList
             selected={surfaceMode}
             onSelect={(value) => void setSurfaceMode(value)}
             options={surfaceModes.map((mode) => ({
@@ -140,13 +132,13 @@ const AppearanceScreen = () => {
               label: t(`appearance.surfaces.${mode}`),
             }))}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection
+        <Section
           title={t('appearance.saturation')}
           hint={t('appearance.saturationHint')}
         >
-          <CustomOptionList
+          <OptionList
             selected={saturation}
             onSelect={(value) => void setSaturation(value)}
             options={saturationLevels.map((level) => ({
@@ -154,9 +146,9 @@ const AppearanceScreen = () => {
               label: t(`appearance.saturations.${level}`),
             }))}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection
+        <Section
           title={t('appearance.accent')}
           hint={
             accent === 'custom'
@@ -175,13 +167,13 @@ const AppearanceScreen = () => {
             onSelectHue={(hue) => void setCustomHue(hue)}
             onSelectShade={(s, l) => void setCustomShade(s, l)}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection
+        <Section
           title={t('appearance.colorVision')}
           hint={t('appearance.colorVisionHint')}
         >
-          <CustomOptionList
+          <OptionList
             selected={colorVision}
             onSelect={(value) => void setColorVision(value)}
             options={colorVisionModes.map((mode) => ({
@@ -189,13 +181,10 @@ const AppearanceScreen = () => {
               label: t(`appearance.colorVisions.${mode}`),
             }))}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection
-          title={t('appearance.clock')}
-          hint={t('appearance.clockHint')}
-        >
-          <CustomSegmented
+        <Section title={t('appearance.clock')} hint={t('appearance.clockHint')}>
+          <Segmented
             value={clock}
             onChange={(value) => void setClock(value)}
             options={clockFormats.map((value) => ({
@@ -205,7 +194,7 @@ const AppearanceScreen = () => {
           />
 
           <View className="pt-3">
-            <CustomPickerField
+            <PickerField
               label={t('appearance.dateFormat')}
               placeholder={t('appearance.dateFormat')}
               searchPlaceholder={t('common.search')}
@@ -216,7 +205,7 @@ const AppearanceScreen = () => {
           </View>
 
           <View className="pt-3">
-            <CustomPickerField
+            <PickerField
               label={t('appearance.timeZone')}
               placeholder={t('appearance.timeZone')}
               searchPlaceholder={t('common.search')}
@@ -225,9 +214,9 @@ const AppearanceScreen = () => {
               onChange={(value) => void setTimeZone(value)}
             />
           </View>
-        </CustomSection>
+        </Section>
 
-        <CustomSection
+        <Section
           title={t('appearance.appIcon')}
           hint={t('appearance.appIconHint')}
         >
@@ -235,37 +224,34 @@ const AppearanceScreen = () => {
             value={appIcon}
             onChange={(name) => void setAppIcon(name)}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection
+        <Section
           title={t('appearance.drawer')}
           hint={t('appearance.drawerHint')}
         >
-          <CustomToggleRow
+          <ToggleRow
             label={t('appearance.keepDrawerOpen')}
             hint={t('appearance.keepDrawerOpenHint')}
             value={keepDrawerOpen}
             onValueChange={(value) => void setKeepDrawerOpen(value)}
           />
-        </CustomSection>
+        </Section>
 
-        <CustomSection
-          title={t('appearance.tabs')}
-          hint={t('appearance.tabsHint')}
-        >
+        <Section title={t('appearance.tabs')} hint={t('appearance.tabsHint')}>
           <View className="pt-1">
             <TabSettings
               visible={visibleTabs}
               onChange={(tabs) => void setVisibleTabs(tabs)}
             />
           </View>
-        </CustomSection>
+        </Section>
 
-        <CustomSection
+        <Section
           title={t('appearance.textSize')}
           hint={t('appearance.textSizeHint')}
         >
-          <CustomToggleRow
+          <ToggleRow
             label={t('appearance.useSystemTextSize')}
             hint={t('appearance.useSystemTextSizeHint')}
             value={useSystemFontScale}
@@ -299,9 +285,9 @@ const AppearanceScreen = () => {
               <Plus color={theme.foreground} size={18} />
             </Button>
           </View>
-        </CustomSection>
+        </Section>
 
-        <CustomSection
+        <Section
           title={t('appearance.preview')}
           hint={t('appearance.previewHint')}
         >
@@ -310,13 +296,10 @@ const AppearanceScreen = () => {
             label={t('appearance.openPreview')}
             onPress={() => setPreviewOpen(true)}
           />
-        </CustomSection>
+        </Section>
       </View>
 
-      <CustomOverlay
-        visible={previewOpen}
-        onClose={() => setPreviewOpen(false)}
-      >
+      <Overlay visible={previewOpen} onClose={() => setPreviewOpen(false)}>
         <ScrollView style={{ height: previewHeight }}>
           <ThemePreview />
         </ScrollView>
@@ -327,7 +310,7 @@ const AppearanceScreen = () => {
             onPress={() => setPreviewOpen(false)}
           />
         </View>
-      </CustomOverlay>
+      </Overlay>
     </DrawerScreen>
   );
 };

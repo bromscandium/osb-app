@@ -3,12 +3,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CustomPickerField } from '@/components/customs/CustomPickerField';
+import { PickerField } from '@/components/fields/PickerField';
 import { Input } from '@/components/ui/input';
-import { CustomSecretField } from '@/components/customs/CustomSecretField';
-import { CustomSection } from '@/components/customs/CustomSection';
-import { CustomSegmented } from '@/components/customs/CustomSegmented';
-import { useToast } from '@/components/customs/CustomToast';
+import { SecretField } from '@/components/fields/SecretField';
+import { Section } from '@/components/rows/Section';
+import { Segmented } from '@/components/choice/Segmented';
+import { useToast } from '@/components/overlays/Toast';
 import { DrawerScreen } from '@/components/layout/drawer-screen';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
@@ -102,19 +102,16 @@ const CurrencyScreen = () => {
   }, [table, kind, query, i18n.language]);
 
   return (
-    <DrawerScreen scroll className={LAYOUT.screen} title={t('currency.title')}>
+    <DrawerScreen scroll title={t('currency.title')}>
       <View className="gap-4">
-        <CustomSection
-          title={t('currency.current')}
-          hint={t('currency.currentHint')}
-        >
+        <Section title={t('currency.current')} hint={t('currency.currentHint')}>
           <Text variant="title">{baseCurrency}</Text>
           <Text variant="caption">
             {currencyName(baseCurrency, i18n.language) ?? baseCurrency}
           </Text>
 
           <View className="pt-3">
-            <CustomPickerField
+            <PickerField
               label={t('currency.choose')}
               placeholder={t('currency.choose')}
               searchPlaceholder={t('common.search')}
@@ -123,9 +120,9 @@ const CurrencyScreen = () => {
               onChange={(value) => void setBaseCurrency(value)}
             />
           </View>
-        </CustomSection>
+        </Section>
 
-        <CustomSection
+        <Section
           title={t('currency.ratesTitle', { code: baseCurrency })}
           hint={
             table
@@ -149,7 +146,7 @@ const CurrencyScreen = () => {
             }}
           />
 
-          <CustomSegmented
+          <Segmented
             value={kind}
             onChange={setKind}
             options={assetKinds.map((value) => ({
@@ -161,7 +158,7 @@ const CurrencyScreen = () => {
           {kind === 'metal' ? (
             <View className="gap-2">
               <Text variant="caption">{t('currency.metalsKeyHint')}</Text>
-              <CustomSecretField
+              <SecretField
                 revealLabel={t('security.reveal')}
                 hideLabel={t('security.hide')}
                 value={metalsKey}
@@ -206,7 +203,7 @@ const CurrencyScreen = () => {
               ))}
             </View>
           )}
-        </CustomSection>
+        </Section>
       </View>
     </DrawerScreen>
   );
