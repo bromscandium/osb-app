@@ -13,7 +13,7 @@ import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
 import { accountBalance, netWorth } from '@/features/accounts/balance';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
-import { useLiveData } from '@/lib/db/live';
+import { useLiveData } from '@/hooks/useLiveData';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import type { AccountGroup } from '@/lib/db';

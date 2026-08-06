@@ -1,7 +1,7 @@
 import { addDatabaseChangeListener } from 'expo-sqlite';
 import { useEffect, useMemo, useState } from 'react';
 
-import { watchKey, watchedTables } from './watch-key';
+import { watchKey, watchedTables } from '@/lib/db/watch-key';
 
 interface Runnable<T> {
   then: (resolve: (rows: T) => void) => unknown;

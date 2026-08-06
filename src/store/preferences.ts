@@ -5,7 +5,7 @@ import {
   type AppIconName,
 } from '@/features/appearance/app-icons';
 import { applyAppIcon } from '@/features/appearance/apply-app-icon';
-import { readSetting, writeSetting } from '@/lib/db/settings-repo';
+import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import {
   clockFormats,
   dateFormats,

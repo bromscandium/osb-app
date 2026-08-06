@@ -5,7 +5,7 @@ import { DevSettings } from 'react-native';
 import { writeMetalsKey } from '@/features/rates/metals';
 import { clearAttempts, clearSecret } from '@/features/security/lock';
 import { DATABASE_NAME, sqlite } from '@/lib/db/client';
-import { ensureLookupData } from '@/lib/db/defaults';
+import { ensureLookupData } from '@/lib/db/repositories/defaults';
 import { erasableTables } from '@/lib/db/tables';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 

@@ -4,7 +4,7 @@ import { fetchRates, type RateTable } from '@/features/rates/api';
 import { fetchCryptoRates } from '@/features/rates/assets';
 import { fetchMetalRates } from '@/features/rates/metals';
 import { syncCurrencies } from '@/features/rates/sync-currencies';
-import { readSetting, writeSetting } from '@/lib/db/settings-repo';
+import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 
 const KEYS = {
   table: 'rates.table',

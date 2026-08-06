@@ -25,7 +25,7 @@ import {
   updatePayee,
 } from '@/lib/db/repositories/payees';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
-import { useLiveData } from '@/lib/db/live';
+import { useLiveData } from '@/hooks/useLiveData';
 import { FormActions } from '@/components/rows/FormActions';
 import { canDelete } from '@/lib/db/retire';
 import { LAYOUT } from '@/config/spacing';

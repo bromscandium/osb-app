@@ -22,7 +22,7 @@ import { usePreferencesStore } from '@/store/preferences';
 import { TransactionFilterSheet } from '@/features/transactions/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/grouping';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
-import { useLiveData } from '@/lib/db/live';
+import { useLiveData } from '@/hooks/useLiveData';
 import { useDebounced } from '@/hooks/useDebounced';
 import {
   tagNamesForQuery,

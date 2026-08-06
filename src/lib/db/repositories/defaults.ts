@@ -5,15 +5,15 @@ import {
   OTHER_CATEGORY_IDS,
 } from '@/features/categories/system';
 import { newId } from '@/lib/id';
-import { db } from './client';
+import { db } from '../client';
 import {
   accounts,
   accountTypes,
   categories,
   currencies,
   transactions,
-} from './schema';
-import type { AccountGroup } from './schema/account-types';
+} from '../schema';
+import type { AccountGroup } from '../schema/account-types';
 
 export const DEFAULT_CURRENCIES = [
   { code: 'UAH', name: 'Ukrainian hryvnia' },

@@ -21,7 +21,7 @@ import {
   type SearchableRow,
 } from '@/features/transactions/filter';
 import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
-import { useLiveData } from '@/lib/db/live';
+import { useLiveData } from '@/hooks/useLiveData';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';

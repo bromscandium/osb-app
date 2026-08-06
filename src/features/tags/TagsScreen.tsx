@@ -31,7 +31,7 @@ import {
   type IconName,
 } from '@/components/icons/names';
 import { formatMoney, microsFromRaw } from '@/lib/money';
-import { useLiveData } from '@/lib/db/live';
+import { useLiveData } from '@/hooks/useLiveData';
 import { FormActions } from '@/components/rows/FormActions';
 import { canDelete } from '@/lib/db/retire';
 import { LAYOUT } from '@/config/spacing';

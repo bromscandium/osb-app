@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 
-import { db } from './client';
-import { settings } from './schema';
+import { db } from '../client';
+import { settings } from '../schema';
 
 export const readSetting = async (key: string): Promise<string | null> => {
   const rows = await db
