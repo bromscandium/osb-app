@@ -4,8 +4,8 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { OptionList, type Option } from '@/components/choice/OptionList';
 import { Overlay } from '@/components/overlays/Overlay';
-import { Input } from '@/components/ui/input';
-import { Text } from '@/components/ui/text';
+import { Input } from '@/components/ui/Input';
+import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
 interface Props<T extends string> {

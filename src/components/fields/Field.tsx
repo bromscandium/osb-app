@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
-import { Input } from '@/components/ui/input';
-import { Text } from '@/components/ui/text';
+import { Input } from '@/components/ui/Input';
+import { Text } from '@/components/ui/Text';
 
 interface Props extends React.ComponentProps<typeof Input> {
   label: string;

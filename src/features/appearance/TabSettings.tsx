@@ -2,9 +2,9 @@ import { ChevronDown, ChevronUp } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { Icon } from '@/components/icons/icon';
-import { Switch } from '@/components/ui/switch';
-import { Text } from '@/components/ui/text';
+import { Icon } from '@/components/icons/Icon';
+import { Switch } from '@/components/ui/Switch';
+import { Text } from '@/components/ui/Text';
 import {
   canHide,
   canShow,

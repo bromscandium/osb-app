@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/icon';
+import { Icon } from '@/components/icons/Icon';
 import { asIconName, type IconName } from '@/components/icons/names';
 import {
   colorForName,

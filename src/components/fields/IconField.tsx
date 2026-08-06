@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Icon } from '@/components/icons/icon';
-import { ScrollArea } from '@/components/layout/scroll-area';
+import { Icon } from '@/components/icons/Icon';
+import { ScrollArea } from '@/components/layout/ScrollArea';
 import type { IconName } from '@/components/icons/names';
 import { Overlay } from '@/components/overlays/Overlay';
-import { Input } from '@/components/ui/input';
-import { Text } from '@/components/ui/text';
+import { Input } from '@/components/ui/Input';
+import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/utils';
 
 const ICON_LIST_HEIGHT = 380;

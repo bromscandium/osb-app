@@ -3,8 +3,8 @@ import { Pressable, View } from 'react-native';
 
 import { MonthGrid } from '@/features/calendar/MonthGrid';
 import { Overlay } from '@/components/overlays/Overlay';
-import { Button } from '@/components/ui/button';
-import { Text } from '@/components/ui/text';
+import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
 import { isoDay, startOfMonth, withDayOf } from '@/features/calendar/month';
 import { LAYOUT } from '@/lib/spacing';
 

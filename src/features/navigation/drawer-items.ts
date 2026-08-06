@@ -22,21 +22,29 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     titleKey: 'settings.general',
     entries: [
       { name: '(tabs)', labelKey: 'tabs.dashboard', icon: 'LayoutDashboard' },
-      { name: 'ai', labelKey: 'settings.ai', icon: 'Bot' },
-      { name: 'cloud', labelKey: 'settings.cloud', icon: 'DatabaseBackup' },
+      { name: '(connect)/ai', labelKey: 'settings.ai', icon: 'Bot' },
+      {
+        name: '(connect)/cloud',
+        labelKey: 'settings.cloud',
+        icon: 'DatabaseBackup',
+      },
     ],
   },
   {
     key: 'organisation',
     titleKey: 'settings.organisation',
     entries: [
-      { name: 'accounts', labelKey: 'tabs.accounts', icon: 'Wallet' },
-      { name: 'banks', labelKey: 'tabs.banks', icon: 'Landmark' },
-      { name: 'categories', labelKey: 'settings.categories', icon: 'Shapes' },
-      { name: 'tags', labelKey: 'settings.tags', icon: 'Tags' },
-      { name: 'payees', labelKey: 'settings.payees', icon: 'Users' },
+      { name: '(library)/accounts', labelKey: 'tabs.accounts', icon: 'Wallet' },
+      { name: '(connect)/banks', labelKey: 'tabs.banks', icon: 'Landmark' },
       {
-        name: 'recurring',
+        name: '(library)/categories',
+        labelKey: 'settings.categories',
+        icon: 'Shapes',
+      },
+      { name: '(library)/tags', labelKey: 'settings.tags', icon: 'Tags' },
+      { name: '(library)/payees', labelKey: 'settings.payees', icon: 'Users' },
+      {
+        name: '(library)/recurring',
         labelKey: 'settings.recurring',
         icon: 'Repeat',
       },
@@ -46,9 +54,13 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     key: 'data',
     titleKey: 'settings.data',
     entries: [
-      { name: 'backup', labelKey: 'settings.backup', icon: 'DatabaseBackup' },
       {
-        name: 'import-export',
+        name: '(data)/backup',
+        labelKey: 'settings.backup',
+        icon: 'DatabaseBackup',
+      },
+      {
+        name: '(data)/import-export',
         labelKey: 'settings.importExport',
         icon: 'FileUp',
       },
@@ -58,12 +70,28 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     key: 'preferences',
     titleKey: 'settings.title',
     entries: [
-      { name: 'currency', labelKey: 'currency.title', icon: 'Coins' },
-      { name: 'security', labelKey: 'settings.security', icon: 'ShieldCheck' },
-      { name: 'appearance', labelKey: 'settings.appearance', icon: 'Palette' },
-      { name: 'language', labelKey: 'settings.language', icon: 'Globe' },
-      { name: 'faq', labelKey: 'settings.faq', icon: 'BookOpen' },
-      { name: 'about', labelKey: 'settings.about', icon: 'Info' },
+      {
+        name: '(settings)/currency',
+        labelKey: 'currency.title',
+        icon: 'Coins',
+      },
+      {
+        name: '(settings)/security',
+        labelKey: 'settings.security',
+        icon: 'ShieldCheck',
+      },
+      {
+        name: '(settings)/appearance',
+        labelKey: 'settings.appearance',
+        icon: 'Palette',
+      },
+      {
+        name: '(settings)/language',
+        labelKey: 'settings.language',
+        icon: 'Globe',
+      },
+      { name: '(settings)/faq', labelKey: 'settings.faq', icon: 'BookOpen' },
+      { name: '(settings)/about', labelKey: 'settings.about', icon: 'Info' },
     ],
   },
 ];

@@ -2,11 +2,11 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/icon';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Text } from '@/components/ui/text';
+import { Icon } from '@/components/icons/Icon';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Input } from '@/components/ui/Input';
+import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/lib/spacing';
 import { useTheme, type ThemeColor } from '@/lib/theme';
 

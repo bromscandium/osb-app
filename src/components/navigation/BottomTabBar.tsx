@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon } from '@/components/icons/icon';
-import { Text } from '@/components/ui/text';
+import { Icon } from '@/components/icons/Icon';
+import { Text } from '@/components/ui/Text';
 import { useReportTabIndex } from '@/features/navigation/drawer-swipe';
 import { definitionFor } from '@/features/navigation/tab-config';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';

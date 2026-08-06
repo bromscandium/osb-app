@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
-import { Switch } from '@/components/ui/switch';
-import { Text } from '@/components/ui/text';
+import { Switch } from '@/components/ui/Switch';
+import { Text } from '@/components/ui/Text';
 
 interface Props {
   label: string;

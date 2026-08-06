@@ -2,8 +2,8 @@ import { Eye, EyeOff } from 'lucide-react-native';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Input } from '@/components/ui/input';
-import { Text } from '@/components/ui/text';
+import { Input } from '@/components/ui/Input';
+import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
 type InputProps = React.ComponentProps<typeof Input>;

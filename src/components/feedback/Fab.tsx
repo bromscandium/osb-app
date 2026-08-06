@@ -1,9 +1,9 @@
 import { Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon } from '@/components/icons/icon';
+import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
-import { useBottomChrome } from '@/components/navigation/bottom-chrome';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -17,7 +17,7 @@ const SIZE = 60;
 export const Fab = ({ icon, label, onPress }: Props) => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const chrome = useBottomChrome();
+  const chrome = useBottomSpace();
 
   return (
     <Pressable

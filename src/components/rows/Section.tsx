@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
-import { Card } from '@/components/ui/card';
-import { Text } from '@/components/ui/text';
+import { Card } from '@/components/ui/Card';
+import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/lib/spacing';
 import { cn } from '@/lib/utils';
 

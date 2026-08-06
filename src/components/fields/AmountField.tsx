@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
-import { Button } from '@/components/ui/button';
-import { Text } from '@/components/ui/text';
+import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
 import {
   appendToExpression,
   evaluate,

@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
-import { Button } from '@/components/ui/button';
-import { Text } from '@/components/ui/text';
+import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/lib/spacing';
 import { formatTime } from '@/lib/time/display';
 import { usePreferencesStore } from '@/store/preferences';

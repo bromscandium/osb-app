@@ -8,8 +8,8 @@ import { useRouter } from 'expo-router';
 
 import { OsbLogo } from '@/components/brand/OsbLogo';
 import { BrandMark } from '@/components/navigation/BrandMark';
-import { Icon } from '@/components/icons/icon';
-import { Text } from '@/components/ui/text';
+import { Icon } from '@/components/icons/Icon';
+import { Text } from '@/components/ui/Text';
 import { DRAWER_GROUPS } from '@/features/navigation/drawer-items';
 import { AUTHOR, AUTHOR_URL } from '@/lib/project';
 import { SPACE } from '@/lib/spacing';

@@ -6,8 +6,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Input } from '@/components/ui/input';
-import { Text } from '@/components/ui/text';
+import { Input } from '@/components/ui/Input';
+import { Text } from '@/components/ui/Text';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';
 import { useTheme } from '@/lib/theme';
 

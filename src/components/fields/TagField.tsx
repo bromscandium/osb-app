@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Text } from '@/components/ui/text';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/lib/spacing';
 import { cn } from '@/lib/utils';
 

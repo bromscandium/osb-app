@@ -14,7 +14,7 @@ import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { Text } from '@/components/ui/text';
+import { Text } from '@/components/ui/Text';
 import { db, ensureLookupData } from '@/lib/db';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { buildNavigationTheme } from '@/lib/theme/navigation';

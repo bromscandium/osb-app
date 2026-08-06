@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
-import { Text } from '@/components/ui/text';
+import { Text } from '@/components/ui/Text';
 import { ENTITY_COLORS } from '@/features/appearance/entity-colors';
 
 interface Props {

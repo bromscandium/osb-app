@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/icon';
-import { Text } from '@/components/ui/text';
+import { Icon } from '@/components/icons/Icon';
+import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/lib/spacing';
 import { useTheme } from '@/lib/theme';
 

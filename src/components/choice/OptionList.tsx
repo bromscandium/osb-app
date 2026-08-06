@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
-import { Text } from '@/components/ui/text';
+import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
 export interface Option<T extends string> {

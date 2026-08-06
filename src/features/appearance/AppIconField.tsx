@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { BrandMark } from '@/components/navigation/BrandMark';
-import { Text } from '@/components/ui/text';
+import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/lib/spacing';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';

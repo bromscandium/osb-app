@@ -1,0 +1,57 @@
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { OptionList } from '@/components/choice/OptionList';
+import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { Card } from '@/components/ui/Card';
+import { Input } from '@/components/ui/Input';
+import { Text } from '@/components/ui/Text';
+import { languageLabel, supportedLanguages } from '@/lib/i18n';
+
+const LanguageScreen = () => {
+  const { t, i18n } = useTranslation();
+  const [query, setQuery] = useState('');
+
+  const options = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+
+    return supportedLanguages
+      .map((language) => ({
+        value: language,
+        label: languageLabel(language),
+        hint: language.toUpperCase(),
+      }))
+      .filter((option) =>
+        needle ? option.label.toLowerCase().includes(needle) : true,
+      )
+      .sort((a, b) => a.label.localeCompare(b.label));
+  }, [query]);
+
+  return (
+    <DrawerScreen scroll title={t('settings.language')}>
+      <View className="gap-4">
+        <Input
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t('common.search')}
+          autoCorrect={false}
+        />
+
+        {options.length === 0 ? (
+          <Text variant="caption">{t('common.noResults')}</Text>
+        ) : (
+          <Card>
+            <OptionList
+              selected={i18n.language}
+              onSelect={(value) => void i18n.changeLanguage(value)}
+              options={options}
+            />
+          </Card>
+        )}
+      </View>
+    </DrawerScreen>
+  );
+};
+
+export default LanguageScreen;

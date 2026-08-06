@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { EntityBadge } from '@/components/rows/EntityBadge';
-import { Text } from '@/components/ui/text';
+import { Text } from '@/components/ui/Text';
 import { formatMoney, microsFromRaw, type Micros } from '@/lib/money';
 import { LAYOUT } from '@/lib/spacing';
 import { useTheme } from '@/lib/theme';

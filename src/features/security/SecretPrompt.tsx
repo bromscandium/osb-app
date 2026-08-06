@@ -4,8 +4,8 @@ import { View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
 import { SecretField } from '@/components/fields/SecretField';
-import { Button } from '@/components/ui/button';
-import { Text } from '@/components/ui/text';
+import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/lib/spacing';
 import { verifySecret } from './lock';
 
