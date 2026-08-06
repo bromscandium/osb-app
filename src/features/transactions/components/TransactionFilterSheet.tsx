@@ -1,6 +1,6 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { useFilterOptions } from '../hooks/useFilterOptions';
 import { ScrollView, View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 
@@ -10,11 +10,7 @@ import { Overlay } from '@/components/overlays/Overlay';
 import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { accountListQuery } from '@/lib/db/repositories/accounts';
-import { categoryLabel } from '@/features/categories/domain/system';
-import { categoryOptions as toCategoryOptions } from '@/features/categories/domain/tree';
-import { categoryKinds, transactionTypes } from '@/lib/db';
-import { categoryListQuery } from '@/lib/db/repositories/categories';
+import { transactionTypes } from '@/lib/db';
 import {
   activeFilterCount,
   emptyFilter,
@@ -40,35 +36,7 @@ export const TransactionFilterSheet = ({
   onClose,
 }: Props) => {
   const { t } = useTranslation();
-  const { data: accountRows } = useLiveQuery(accountListQuery);
-  const { data: categoryRows } = useLiveQuery(categoryListQuery);
-
-  const accounts = useMemo(
-    () =>
-      (accountRows ?? [])
-        .filter((account) => !account.archived)
-        .map((account) => ({ value: account.id, label: account.name })),
-    [accountRows],
-  );
-
-  const categoriesByKind = useMemo(
-    () =>
-      categoryKinds.map((kind) => ({
-        kind,
-        options: toCategoryOptions(categoryRows ?? [], kind, (id, name) =>
-          categoryLabel(id, name, t),
-        ),
-      })),
-    [categoryRows, t],
-  );
-
-  const transfers = useMemo(
-    () =>
-      (accountRows ?? [])
-        .filter((account) => !account.archived)
-        .map((account) => ({ value: account.id, label: account.name })),
-    [accountRows],
-  );
+  const { accounts, categoriesByKind } = useFilterOptions();
 
   const count = activeFilterCount(filter);
 
@@ -205,10 +173,10 @@ export const TransactionFilterSheet = ({
             ) : null,
           )}
 
-          {transfers.length > 0 ? (
+          {accounts.length > 0 ? (
             <ChipGroup
               title={t('transactions.filterTransfers')}
-              options={transfers}
+              options={accounts}
               selected={filter.counterAccountIds}
               onToggle={(id) =>
                 onChange({
