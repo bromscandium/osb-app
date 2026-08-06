@@ -1,5 +1,6 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+
+import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
@@ -10,13 +11,6 @@ import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { accountListQuery } from '@/lib/db/repositories/accounts';
-import { categoryListQuery } from '@/lib/db/repositories/categories';
-import { accountOptions as toAccountOptions } from '@/features/accounts/domain/options';
-import { currencyOptions as toCurrencyOptions } from '@/features/rates/domain/currency-options';
-import { categoryLabel } from '@/features/categories/domain/system';
-import { categoryOptions as toCategoryOptions } from '@/features/categories/domain/tree';
-import { currencyListQuery } from '@/lib/db/repositories/currencies';
 import { budgetPeriods, type BudgetPeriod } from '@/lib/db';
 import { useFormattingStore } from '@/store/formatting';
 import type { BudgetValues } from '@/lib/db/repositories/budgets';
@@ -47,7 +41,7 @@ export const BudgetEditor = ({
   onSubmit,
   onDelete,
 }: Props) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const [form, setForm] = useState<BudgetDraft>(draft);
@@ -60,30 +54,12 @@ export const BudgetEditor = ({
     setError('');
   }
 
-  const { data: categoryRows } = useLiveQuery(categoryListQuery);
-  const { data: currencyRows } = useLiveQuery(currencyListQuery);
-  const { data: accountRows } = useLiveQuery(accountListQuery);
-
-  const accountOptions = useMemo(
-    () =>
-      toAccountOptions(accountRows ?? [], {
-        anyValue: ALL_ACCOUNTS,
-        anyLabel: t('budgets.allAccounts'),
-      }),
-    [accountRows, t],
-  );
-
-  const categoryOptions = useMemo(
-    () =>
-      toCategoryOptions(categoryRows ?? [], 'expense', (id, name) =>
-        categoryLabel(id, name, t),
-      ),
-    [categoryRows, t],
-  );
-
-  const currencyOptions = useMemo(
-    () => toCurrencyOptions(currencyRows ?? [], i18n.language),
-    [currencyRows, i18n.language],
+  const { accountOptions, categoryOptions, currencyOptions } = useLedgerOptions(
+    {
+      kind: 'expense',
+      anyAccountValue: ALL_ACCOUNTS,
+      anyAccountLabel: t('budgets.allAccounts'),
+    },
   );
 
   const submit = async () => {
@@ -148,14 +124,14 @@ export const BudgetEditor = ({
             value={form.accountId ?? ALL_ACCOUNTS}
             onChange={(value) => {
               const accountId = value === ALL_ACCOUNTS ? null : value;
-              const account = (accountRows ?? []).find(
-                (row) => row.id === accountId,
+              const account = accountOptions.find(
+                (option) => option.value === accountId,
               );
 
               setForm((current) => ({
                 ...current,
                 accountId,
-                currency: account?.currency ?? current.currency,
+                currency: account?.hint ?? current.currency,
               }));
             }}
           />

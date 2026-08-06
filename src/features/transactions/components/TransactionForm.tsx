@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
 
-import { useTransactionOptions } from '../hooks/useTransactionOptions';
+import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
@@ -104,7 +104,9 @@ export const TransactionForm = ({
     currencyOptions,
     tagOptions,
     payees,
-  } = useTransactionOptions(form.type);
+  } = useLedgerOptions({
+    kind: form.type === 'income' ? 'income' : 'expense',
+  });
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));

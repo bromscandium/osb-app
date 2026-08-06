@@ -1,5 +1,6 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+
+import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
@@ -11,11 +12,6 @@ import { Segmented } from '@/components/choice/Segmented';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { accountListQuery } from '@/lib/db/repositories/accounts';
-import { categoryListQuery } from '@/lib/db/repositories/categories';
-import { accountOptions as toAccountOptions } from '@/features/accounts/domain/options';
-import { categoryLabel } from '@/features/categories/domain/system';
-import { categoryOptions as toCategoryOptions } from '@/features/categories/domain/tree';
 import {
   recurrenceFrequencies,
   type RecurrenceFrequency,
@@ -66,28 +62,14 @@ export const RecurrenceEditor = ({
     setError('');
   }
 
-  const { data: accountRows } = useLiveQuery(accountListQuery);
-  const { data: categoryRows } = useLiveQuery(categoryListQuery);
-
-  const accountOptions = useMemo(
-    () => toAccountOptions(accountRows ?? []),
-    [accountRows],
-  );
-
-  const categoryOptions = useMemo(
-    () =>
-      toCategoryOptions(
-        categoryRows ?? [],
-        form.type === 'income' ? 'income' : 'expense',
-        (id, name) => categoryLabel(id, name, t),
-      ),
-    [categoryRows, form.type, t],
-  );
+  const { accountOptions, categoryOptions } = useLedgerOptions({
+    kind: form.type === 'income' ? 'income' : 'expense',
+  });
 
   const submit = async () => {
     const amount = Number(form.amount.replace(',', '.'));
-    const account = (accountRows ?? []).find(
-      (row) => row.id === form.accountId,
+    const account = accountOptions.find(
+      (option) => option.value === form.accountId,
     );
 
     if (!account) {
@@ -108,8 +90,8 @@ export const RecurrenceEditor = ({
       template: {
         type: form.type,
         amount: templateAmount(amount, form.type),
-        currency: account.currency,
-        accountId: account.id,
+        currency: account.hint ?? '',
+        accountId: account.value,
         counterAccountId: null,
         categoryId: form.categoryId,
         payeeId: null,

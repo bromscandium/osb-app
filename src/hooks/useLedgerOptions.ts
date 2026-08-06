@@ -11,7 +11,7 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { payeeListQuery } from '@/lib/db/repositories/payees';
 import { tagListQuery } from '@/lib/db/repositories/tags';
-import type { TransactionType } from '@/lib/db/schema/transactions';
+import type { CategoryKind } from '@/lib/db';
 
 export interface TagOption {
   id: string;
@@ -19,7 +19,13 @@ export interface TagOption {
   color: string | null;
 }
 
-export const useTransactionOptions = (type: TransactionType) => {
+export interface LedgerOptionSettings {
+  kind?: CategoryKind;
+  anyAccountValue?: string;
+  anyAccountLabel?: string;
+}
+
+export const useLedgerOptions = (settings: LedgerOptionSettings = {}) => {
   const { t, i18n } = useTranslation();
 
   const { data: accountRows } = useLiveQuery(accountListQuery);
@@ -38,19 +44,23 @@ export const useTransactionOptions = (type: TransactionType) => {
     [tagRows],
   );
 
+  const { kind = 'expense', anyAccountValue, anyAccountLabel } = settings;
+
   const accountOptions = useMemo(
-    () => toAccountOptions(accountRows ?? []),
-    [accountRows],
+    () =>
+      toAccountOptions(accountRows ?? [], {
+        anyValue: anyAccountValue,
+        anyLabel: anyAccountLabel,
+      }),
+    [accountRows, anyAccountValue, anyAccountLabel],
   );
 
   const categoryOptions = useMemo(
     () =>
-      toCategoryOptions(
-        categoryRows ?? [],
-        type === 'income' ? 'income' : 'expense',
-        (id, name) => categoryLabel(id, name, t),
+      toCategoryOptions(categoryRows ?? [], kind, (id, name) =>
+        categoryLabel(id, name, t),
       ),
-    [categoryRows, type, t],
+    [categoryRows, kind, t],
   );
 
   const currencyOptions = useMemo(
