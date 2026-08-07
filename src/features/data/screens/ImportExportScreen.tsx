@@ -77,15 +77,12 @@ const ImportExportScreen = () => {
   };
 
   const run = async (name: string, task: () => Promise<string | null>) => {
-    console.log('[data] start', name);
     setBusy(true);
 
     try {
       const result = await task();
-      console.log('[data] done', name, result);
       if (result) toast(result, 'success');
     } catch (error) {
-      console.error('[data] failed', name, error);
       toast(
         error instanceof Error
           ? `${t('data.importFailed')} ${error.message}`

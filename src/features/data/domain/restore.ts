@@ -17,21 +17,8 @@ const REQUIRED_TABLES = ['accounts', 'transactions', 'categories'];
 const databaseFiles = (directory: Directory, name: string): File[] =>
   ['', '-wal', '-shm'].map((suffix) => new File(directory, `${name}${suffix}`));
 
-const assertLooksLikeOsb = (staged: File) => {
+const assertLooksLikeOsb = () => {
   const candidate = openDatabaseSync(STAGED, {}, DATABASE_DIRECTORY);
-
-  const present = candidate
-    .getAllSync<{ name: string }>(
-      "SELECT name FROM sqlite_master WHERE type = 'table' ORDER BY name",
-    )
-    .map((row) => row.name);
-
-  console.log(
-    '[restore]',
-    staged.parentDirectory.uri,
-    staged.size,
-    present.join(','),
-  );
 
   const missing = REQUIRED_TABLES.filter((table) => {
     try {
@@ -67,8 +54,8 @@ export const restoreBackup = async (picked: File): Promise<void> => {
     }
   });
 
-  const staged = await step('copy', () => stageFile(picked, STAGED));
-  await step('verify', () => assertLooksLikeOsb(staged));
+  await step('copy', () => stageFile(picked, STAGED));
+  await step('verify', assertLooksLikeOsb);
   await step('close', () => sqlite.closeSync());
 
   const previous = new File(directory, PREVIOUS);

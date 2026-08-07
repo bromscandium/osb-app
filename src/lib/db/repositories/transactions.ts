@@ -1,4 +1,4 @@
-import { asc, desc, eq, inArray, sql } from 'drizzle-orm';
+import { asc, between, desc, eq, inArray, sql } from 'drizzle-orm';
 
 import {
   accounts,
@@ -128,6 +128,30 @@ export const transactionSummaryQuery = db
   .leftJoin(categories, eq(transactions.categoryId, categories.id))
   .leftJoin(payees, eq(transactions.payeeId, payees.id))
   .orderBy(desc(transactions.occurredAt));
+
+export const transactionsBetweenQuery = (from: string, to: string) =>
+  db
+    .select({
+      id: transactions.id,
+      type: transactions.type,
+      amount: transactions.amount,
+      currency: transactions.currency,
+      fxRate: transactions.fxRate,
+      occurredAt: transactions.occurredAt,
+      note: transactions.note,
+      accountId: transactions.accountId,
+      counterAccountId: transactions.counterAccountId,
+      categoryId: transactions.categoryId,
+      accountName: accounts.name,
+      categoryName: categories.name,
+      payeeName: payees.name,
+    })
+    .from(transactions)
+    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .where(between(transactions.occurredAt, from, to))
+    .orderBy(desc(transactions.occurredAt));
 
 export const findTransaction = async (id: string) => {
   const rows = await db

@@ -80,3 +80,14 @@ export const monthTitle = (month: Date, locale: string): string => {
 
   return `${name} ${month.getFullYear()}`;
 };
+
+export const monthBounds = (month: Date): { from: string; to: string } => {
+  const first = startOfMonth(month);
+  const start = new Date(first);
+  start.setDate(first.getDate() - 7);
+
+  const end = addMonths(first, 1);
+  end.setDate(end.getDate() + 7);
+
+  return { from: isoDay(start), to: `${isoDay(end)}T23:59:59.999Z` };
+};

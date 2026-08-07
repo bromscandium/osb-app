@@ -10,7 +10,11 @@ import { Screen } from '@/components/layout/Screen';
 import { tabTitleKey } from '@/config/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/EmptyState';
-import { isoDay, startOfMonth } from '@/features/calendar/domain/month';
+import {
+  isoDay,
+  monthBounds,
+  startOfMonth,
+} from '@/features/calendar/domain/month';
 import {
   monthTotal,
   rowsInRange,
@@ -20,7 +24,7 @@ import {
   applyFilter,
   type SearchableRow,
 } from '@/features/transactions/domain/filter';
-import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
+import { transactionsBetweenQuery } from '@/lib/db/repositories/transactions';
 import { useLiveData } from '@/hooks/useLiveData';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
@@ -34,14 +38,17 @@ const CalendarScreen = () => {
   const locale = i18n.language;
 
   const filter = useFilterStore((state) => state.filter);
-  const { data } = useLiveData(
-    () => transactionSummaryQuery,
-    ['transactions', 'accounts', 'categories', 'payees'],
-  );
-
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   const [selected, setSelected] = useState(() => isoDay(new Date()));
   const [rangeEnd, setRangeEnd] = useState<string | null>(null);
+
+  const bounds = useMemo(() => monthBounds(month), [month]);
+
+  const { data } = useLiveData(
+    () => transactionsBetweenQuery(bounds.from, bounds.to),
+    ['transactions', 'accounts', 'categories', 'payees'],
+    [bounds.from, bounds.to],
+  );
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const pickDay = (key: string) => {
