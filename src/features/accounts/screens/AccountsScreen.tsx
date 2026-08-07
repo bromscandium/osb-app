@@ -1,6 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { groupByType } from '../domain/grouping';
 import { Pressable, SectionList, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
@@ -16,7 +18,6 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/hooks/useLiveData';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
-import type { AccountGroup } from '@/lib/db';
 
 const GROUP_LABELS = {
   asset: 'accounts.assets',
@@ -63,26 +64,10 @@ const AccountsScreen = () => {
     [rows],
   );
 
-  const sections = useMemo(() => {
-    const groups: AccountGroup[] = ['asset', 'liability', 'unaccounted'];
-    const byType = new Map<string, typeof rows>();
-
-    for (const group of groups) {
-      for (const row of rows) {
-        if ((row.group ?? 'unaccounted') !== group) continue;
-
-        const key = `${group}:${row.typeName ?? t(GROUP_LABELS[group])}`;
-        byType.set(key, [...(byType.get(key) ?? []), row]);
-      }
-    }
-
-    return [...byType.entries()].map(([key, data]) => ({
-      key,
-      title: key.slice(key.indexOf(':') + 1),
-      group: key.slice(0, key.indexOf(':')) as AccountGroup,
-      data,
-    }));
-  }, [rows, t]);
+  const sections = useMemo(
+    () => groupByType(rows, (group) => t(GROUP_LABELS[group])),
+    [rows, t],
+  );
 
   return (
     <Screen

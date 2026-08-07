@@ -1,0 +1,42 @@
+import type { AccountGroup } from '@/lib/db/schema/account-types';
+
+export const ACCOUNT_GROUPS: AccountGroup[] = [
+  'asset',
+  'liability',
+  'unaccounted',
+];
+
+export interface GroupableAccount {
+  group: AccountGroup | null;
+  typeName: string | null;
+}
+
+export interface AccountSection<Row extends GroupableAccount> {
+  key: string;
+  title: string;
+  group: AccountGroup;
+  data: Row[];
+}
+
+export const groupByType = <Row extends GroupableAccount>(
+  rows: readonly Row[],
+  fallbackTitle: (group: AccountGroup) => string,
+): AccountSection<Row>[] => {
+  const byType = new Map<string, Row[]>();
+
+  for (const group of ACCOUNT_GROUPS) {
+    for (const row of rows) {
+      if ((row.group ?? 'unaccounted') !== group) continue;
+
+      const key = `${group}:${row.typeName ?? fallbackTitle(group)}`;
+      byType.set(key, [...(byType.get(key) ?? []), row]);
+    }
+  }
+
+  return [...byType.entries()].map(([key, data]) => ({
+    key,
+    title: key.slice(key.indexOf(':') + 1),
+    group: key.slice(0, key.indexOf(':')) as AccountGroup,
+    data,
+  }));
+};
