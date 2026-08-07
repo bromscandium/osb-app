@@ -1,14 +1,12 @@
 import { Search, SlidersHorizontal, X } from 'lucide-react-native';
-import { Pressable, View } from 'react-native';
-import Animated, {
-  useAnimatedKeyboard,
-  useAnimatedStyle,
-} from 'react-native-reanimated';
+import { Animated, Pressable, View } from 'react-native';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
+import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -33,16 +31,20 @@ export const SearchBar = ({
   const theme = useTheme();
   const insets = useSafeAreaInsets();
 
-  // eslint-disable-next-line @typescript-eslint/no-deprecated
-  const keyboard = useAnimatedKeyboard();
-
+  const keyboardHeight = useKeyboardHeight();
   const tabBarHeight = TAB_BAR_CONTENT_HEIGHT + insets.bottom;
 
-  const style = useAnimatedStyle(() => ({
+  const style = {
     transform: [
-      { translateY: -Math.max(0, keyboard.height.value - tabBarHeight) },
+      {
+        translateY: keyboardHeight.interpolate({
+          inputRange: [0, tabBarHeight, tabBarHeight + 1],
+          outputRange: [0, 0, -1],
+          extrapolate: 'clamp' as const,
+        }),
+      },
     ],
-  }));
+  };
 
   return (
     <Animated.View
