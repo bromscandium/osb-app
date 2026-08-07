@@ -55,9 +55,15 @@ export const MonthGrid = ({
           <ChevronLeft color={theme.foreground} size={20} />
         </Pressable>
 
-        <View className="flex-1 items-center">
-          <Text variant="subheading">{title}</Text>
-          {subtitle ? <Text variant="caption">{subtitle}</Text> : null}
+        <View className="flex-1 items-center px-1">
+          <Text variant="subheading" numberOfLines={1} adjustsFontSizeToFit>
+            {title}
+          </Text>
+          {subtitle ? (
+            <Text variant="caption" numberOfLines={1}>
+              {subtitle}
+            </Text>
+          ) : null}
         </View>
 
         <Pressable
