@@ -15,6 +15,7 @@ import {
   type NewTransaction,
 } from '@/lib/db';
 import { normaliseToIso } from '@/lib/time';
+import { importedAmount } from './fydb-amounts';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 import {
   emptySummary,
@@ -123,7 +124,7 @@ export const importBluecoins = async (
       accountHidden: number | null;
     }>('SELECT * FROM ACCOUNTSTABLE')) {
       const typeId = typeIds.get(row.accountTypeID);
-      if (!typeId) continue;
+      if (!typeId || row.accountsTableID <= 0) continue;
 
       const id = newId();
       accountIds.set(row.accountsTableID, id);
@@ -293,9 +294,14 @@ export const importBluecoins = async (
       pending.push({
         id,
         type,
-        amount: row.amount,
-        currency: row.transactionCurrency ?? fallbackCurrency,
-        fxRate: row.conversionRateNew ?? 1,
+        ...importedAmount(
+          {
+            amount: row.amount,
+            currency: row.transactionCurrency,
+            conversionRate: row.conversionRateNew,
+          },
+          fallbackCurrency,
+        ),
         occurredAt,
         accountId,
         counterAccountId: row.accountPairID
