@@ -43,3 +43,13 @@ export const convert = (
 
   return (amount / fromRate) * toRate;
 };
+
+export const rateBetween = (
+  from: string,
+  to: string,
+  table: RateTable | null,
+): number => {
+  const converted = convert(1, from, to, table);
+
+  return converted !== null && converted > 0 ? converted : 1;
+};

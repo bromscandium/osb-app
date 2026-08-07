@@ -3,6 +3,9 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { groupByType } from '../domain/grouping';
+import { rateBetween } from '@/features/rates/domain/api';
+import { useRatesStore } from '@/store/rates';
+import { useFormattingStore } from '@/store/formatting';
 import { Pressable, SectionList, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
@@ -29,6 +32,8 @@ const AccountsScreen = () => {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const [showArchived, setShowArchived] = useState(false);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const table = useRatesStore((state) => state.table);
   const router = useRouter();
   const locale = i18n.language;
   const { data } = useLiveData(
@@ -58,10 +63,10 @@ const AccountsScreen = () => {
         rows.map((row) => ({
           group: row.group ?? 'unaccounted',
           balance: row.balance,
-          fxRate: 1,
+          fxRate: rateBetween(row.currency, baseCurrency, table),
         })),
       ),
-    [rows],
+    [rows, baseCurrency, table],
   );
 
   const sections = useMemo(
@@ -107,16 +112,16 @@ const AccountsScreen = () => {
                 {t('accounts.netWorth')}
               </Text>
               <Text variant="title">
-                {formatMoney(totals.total, 'UAH', { locale })}
+                {formatMoney(totals.total, baseCurrency, { locale })}
               </Text>
               <View className="mt-1 flex-row gap-4">
                 <Text variant="caption">
                   {t('accounts.assets')}:{' '}
-                  {formatMoney(totals.assets, 'UAH', { locale })}
+                  {formatMoney(totals.assets, baseCurrency, { locale })}
                 </Text>
                 <Text variant="caption">
                   {t('accounts.liabilities')}:{' '}
-                  {formatMoney(totals.liabilities, 'UAH', { locale })}
+                  {formatMoney(totals.liabilities, baseCurrency, { locale })}
                 </Text>
               </View>
             </Card>

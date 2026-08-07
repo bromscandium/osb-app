@@ -30,7 +30,7 @@ const TransactionRowView = ({
   <Pressable
     accessibilityRole="button"
     onPress={onPress}
-    className={`flex-row items-center border-b border-border py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
+    className={`flex-row items-center py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
   >
     <View className="flex-1 gap-0.5">
       <Text numberOfLines={1}>

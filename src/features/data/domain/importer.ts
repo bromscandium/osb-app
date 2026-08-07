@@ -16,6 +16,7 @@ import {
 } from '@/lib/db';
 import { normaliseToIso } from '@/lib/time';
 import { importedAmount } from './fydb-amounts';
+import { fydbBaseCurrency } from './fydb-base-currency';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 import {
   emptySummary,
@@ -342,16 +343,20 @@ export const importBluecoins = async (
       await db.insert(transactionTags).values(batch).onConflictDoNothing();
     }
 
-    const [dominant] = query<{ code: string; total: number }>(
+    const [declared] = query<{ defaultSettings: string | null }>(
+      'SELECT defaultSettings FROM SETTINGSTABLE WHERE settingsTableID = 1',
+    );
+
+    const tallies = query<{ code: string | null; total: number }>(
       `SELECT accountCurrency AS code, count(*) AS total
        FROM ACCOUNTSTABLE
        WHERE accountCurrency IS NOT NULL
        GROUP BY accountCurrency
-       ORDER BY total DESC
-       LIMIT 1`,
+       ORDER BY total DESC`,
     );
 
-    if (dominant?.code) summary.baseCurrency = dominant.code;
+    const base = fydbBaseCurrency(declared?.defaultSettings ?? null, tallies);
+    if (base) summary.baseCurrency = base;
   } finally {
     source.closeSync();
     discardStagedDatabase();

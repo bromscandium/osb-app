@@ -115,12 +115,10 @@ const TransactionsScreen = () => {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           renderSectionHeader={({ section }) => (
-            <View className="flex-row items-center justify-between bg-background pb-1 pt-4">
+            <View className="flex-row items-center justify-between border-b border-border bg-background pb-2 pt-5">
+              <Text variant="label">{formatDay(section.date)}</Text>
               <Text variant="label" tone="muted">
-                {formatDay(section.date)}
-              </Text>
-              <Text variant="caption">
-                {formatMoney(section.total, 'UAH', { locale })}
+                {formatMoney(section.total, baseCurrency, { locale })}
               </Text>
             </View>
           )}
