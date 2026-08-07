@@ -6,7 +6,12 @@ import { Fab } from '@/components/feedback/Fab';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EntityRow } from '@/components/rows/EntityRow';
 import { EmptyState } from '@/components/states/EmptyState';
-import { Input } from '@/components/ui/Input';
+import { SearchBar } from '@/components/choice/SearchBar';
+import { Segmented } from '@/components/choice/Segmented';
+import {
+  SECTION_KINDS,
+  type SectionKind,
+} from '@/features/transactions/domain/kind-sections';
 import { categoryLabel } from '@/features/categories/domain/system';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/domain/tree';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -37,20 +42,35 @@ const PayeesScreen = () => {
   );
 
   const [query, setQuery] = useState('');
+  const [seen, setSeen] = useState<SectionKind>('expense');
   const [draft, setDraft] = useState<PayeeDraft | null>(null);
   const [error, setError] = useState('');
   const [kind, setKind] = useState<CategoryKind>('expense');
 
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return data ?? [];
 
-    return (data ?? []).filter((row) =>
-      `${row.name} ${row.defaultCategoryName ?? ''}`
-        .toLowerCase()
-        .includes(needle),
-    );
-  }, [data, query]);
+    const used = (row: {
+      expenseUsage: number;
+      incomeUsage: number;
+      transferUsage: number;
+    }) =>
+      seen === 'income'
+        ? row.incomeUsage > 0
+        : seen === 'transfer'
+          ? row.transferUsage > 0
+          : row.expenseUsage > 0;
+
+    return (data ?? [])
+      .filter((row) => row.usage === 0 || used(row))
+      .filter((row) =>
+        needle
+          ? `${row.name} ${row.defaultCategoryName ?? ''}`
+              .toLowerCase()
+              .includes(needle)
+          : true,
+      );
+  }, [data, query, seen]);
 
   const categoryOptions = useMemo(
     () =>
@@ -94,11 +114,13 @@ const PayeesScreen = () => {
     <DrawerScreen
       title={t('settings.payees')}
       headerBelow={
-        <Input
-          value={query}
-          onChangeText={setQuery}
-          placeholder={t('common.search')}
-          autoCorrect={false}
+        <Segmented
+          value={seen}
+          onChange={setSeen}
+          options={SECTION_KINDS.map((kind) => ({
+            value: kind,
+            label: t(`transactions.type.${kind}`),
+          }))}
         />
       }
     >
@@ -132,6 +154,16 @@ const PayeesScreen = () => {
           )}
         />
       )}
+
+      <SearchBar
+        value={query}
+        placeholder={t('common.search')}
+        filterCount={0}
+        filterLabel={t('common.search')}
+        clearLabel={t('common.close')}
+        onChange={setQuery}
+        onOpenFilters={() => setQuery('')}
+      />
 
       <Fab
         icon="Plus"

@@ -13,6 +13,18 @@ export const payeeListQuery = db
     usage: sql<number>`coalesce((
       select count(*) from transactions t where t.payee_id = ${payees.id}
     ), 0)`,
+    expenseUsage: sql<number>`coalesce((
+      select count(*) from transactions t
+      where t.payee_id = ${payees.id} and t.type = 'expense'
+    ), 0)`,
+    incomeUsage: sql<number>`coalesce((
+      select count(*) from transactions t
+      where t.payee_id = ${payees.id} and t.type = 'income'
+    ), 0)`,
+    transferUsage: sql<number>`coalesce((
+      select count(*) from transactions t
+      where t.payee_id = ${payees.id} and t.type = 'transfer'
+    ), 0)`,
   })
   .from(payees)
   .leftJoin(categories, eq(payees.defaultCategoryId, categories.id))
