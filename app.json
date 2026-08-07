@@ -224,7 +224,8 @@
           ]
         }
       ],
-      "./plugins/with-release-signing"
+      "./plugins/with-release-signing",
+      "./plugins/with-build-memory"
     ],
     "experiments": {
       "typedRoutes": true
