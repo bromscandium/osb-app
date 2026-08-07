@@ -6,6 +6,7 @@ import { Text } from '@/components/ui/Text';
 import {
   addMonths,
   buildMonth,
+  monthTitle,
   weekdayLabels,
   type CalendarDay,
 } from '@/features/calendar/domain/month';
@@ -40,14 +41,7 @@ export const MonthGrid = ({
   const weeks = useMemo(() => buildMonth(month), [month]);
   const labels = useMemo(() => weekdayLabels(locale), [locale]);
 
-  const title = useMemo(
-    () =>
-      new Intl.DateTimeFormat(locale, {
-        month: 'long',
-        year: 'numeric',
-      }).format(month),
-    [locale, month],
-  );
+  const title = useMemo(() => monthTitle(month, locale), [month, locale]);
 
   return (
     <View>
@@ -106,9 +100,8 @@ export const MonthGrid = ({
                   className="flex-1 items-center py-1"
                 >
                   <View
-                    style={{ width: 40, height: 40, borderRadius: 20 }}
                     className={cn(
-                      'items-center justify-center',
+                      'h-10 w-10 items-center justify-center rounded-full',
                       isSelected && 'bg-primary',
                       !isSelected && inRange && 'bg-secondary',
                       day.isToday && !isSelected && 'border border-primary',

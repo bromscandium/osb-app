@@ -4,6 +4,7 @@ import {
   addMonths,
   buildMonth,
   isoDay,
+  monthTitle,
   sameDay,
   startOfMonth,
   weekdayLabels,
@@ -115,5 +116,22 @@ describe('weekdayLabels', () => {
 
   it('localises', () => {
     expect(weekdayLabels('uk')[0]).not.toBe(weekdayLabels('en')[0]);
+  });
+});
+
+describe('monthTitle', () => {
+  it('always carries the year, whatever the month', () => {
+    for (const index of [0, 6, 7, 11]) {
+      expect(monthTitle(new Date(2026, index, 1), 'en')).toMatch(/2026$/);
+    }
+  });
+
+  it('names the month in the given language', () => {
+    expect(monthTitle(new Date(2026, 7, 1), 'en')).toBe('August 2026');
+  });
+
+  it('does not shift a month at the turn of the year', () => {
+    expect(monthTitle(new Date(2026, 0, 1), 'en')).toBe('January 2026');
+    expect(monthTitle(new Date(2026, 11, 31), 'en')).toBe('December 2026');
   });
 });

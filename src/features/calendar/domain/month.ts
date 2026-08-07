@@ -74,3 +74,9 @@ export const withDayOf = (original: Date, day: Date): Date => {
   next.setFullYear(day.getFullYear(), day.getMonth(), day.getDate());
   return next;
 };
+
+export const monthTitle = (month: Date, locale: string): string => {
+  const name = new Intl.DateTimeFormat(locale, { month: 'long' }).format(month);
+
+  return `${name} ${month.getFullYear()}`;
+};
