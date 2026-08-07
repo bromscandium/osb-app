@@ -15,20 +15,12 @@ import { Text } from '@/components/ui/Text';
 import {
   activeFilterCount,
   isFilterActive,
-  type SearchableRow,
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
+import { useTransactionPage } from '../hooks/useTransactionPage';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/domain/grouping';
-import { accountListQuery } from '@/lib/db/repositories/accounts';
-import { useLiveData } from '@/hooks/useLiveData';
-import { useDebounced } from '@/hooks/useDebounced';
-import {
-  tagNamesForQuery,
-  transactionCountQuery,
-  transactionPageQuery,
-} from '@/lib/db/repositories/transactions';
 import { formatMoney } from '@/lib/money';
 
 const SEARCH_BAR_HEIGHT = 60;
@@ -44,73 +36,16 @@ const TransactionsScreen = () => {
   const setFilter = useFilterStore((state) => state.setFilter);
   const patchFilter = useFilterStore((state) => state.patch);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [limit, setLimit] = useState(PAGE_SIZE);
   const canLoadMore = useRef(false);
 
-  const settledFilter = useDebounced(filter);
-  const filterKey = JSON.stringify(settledFilter);
-
-  const { data } = useLiveData(
-    () => transactionPageQuery({ filter: settledFilter, limit }),
-    ['transactions', 'accounts', 'categories', 'payees'],
-    [filterKey, limit],
-  );
-
-  const { data: totals } = useLiveData(
-    () => transactionCountQuery(settledFilter),
-    ['transactions', 'accounts', 'categories', 'payees'],
-    [filterKey],
-  );
-
-  const pageIds = useMemo(() => (data ?? []).map((row) => row.id), [data]);
-  const idsKey = pageIds.join(',');
-
-  const { data: tagRows } = useLiveData(
-    () => tagNamesForQuery(pageIds),
-    ['transaction_tags', 'tags'],
-    [idsKey],
-  );
-
-  const tagsByTransaction = useMemo(() => {
-    const grouped = new Map<string, string[]>();
-
-    for (const row of tagRows ?? []) {
-      const names = grouped.get(row.transactionId) ?? [];
-      names.push(row.name);
-      grouped.set(row.transactionId, names);
-    }
-
-    return grouped;
-  }, [tagRows]);
-
-  const { data: accountRows } = useLiveData(
-    () => accountListQuery,
-    ['accounts'],
-  );
-
-  const accountNames = useMemo(
-    () => new Map((accountRows ?? []).map((row) => [row.id, row.name])),
-    [accountRows],
-  );
-
-  const visible = useMemo<SearchableRow[]>(
-    () =>
-      (data ?? []).map((row) => ({
-        ...row,
-        tagNames: tagsByTransaction.get(row.id) ?? [],
-      })),
-    [data, tagsByTransaction],
-  );
-
-  const total = totals?.[0]?.total ?? 0;
+  const {
+    rows: visible,
+    total,
+    accountNames,
+    showMore,
+  } = useTransactionPage(filter, PAGE_SIZE);
 
   const sections = useMemo(() => groupByDay(visible), [visible]);
-
-  const [seenFilter, setSeenFilter] = useState(settledFilter);
-  if (seenFilter !== settledFilter) {
-    setSeenFilter(settledFilter);
-    setLimit(PAGE_SIZE);
-  }
 
   const filterCount = activeFilterCount(filter);
   const searching = isFilterActive(filter);
@@ -168,7 +103,7 @@ const TransactionsScreen = () => {
             if (visible.length >= total) return;
 
             canLoadMore.current = false;
-            setLimit((current) => current + PAGE_SIZE);
+            showMore();
           }}
           ListFooterComponent={
             total > visible.length ? (
