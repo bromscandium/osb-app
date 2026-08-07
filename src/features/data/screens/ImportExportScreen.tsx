@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { importMessage } from '../domain/import-summary';
 import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 import { CustomGuard } from '@/features/security/components/CustomGuard';
@@ -59,6 +61,21 @@ const ImportExportScreen = () => {
   };
   const toast = useToast();
 
+  const importFromBluecoins = async () => {
+    const picked = await pickDatabase();
+    if (!picked) return null;
+
+    const summary = await importBluecoins(picked, baseCurrency);
+    if (summary.baseCurrency) await setBaseCurrency(summary.baseCurrency);
+
+    const message = importMessage(summary);
+    const base = t(message.key, message.values);
+
+    return message.skippedKey
+      ? `${base} ${t(message.skippedKey, { count: message.skipped })}`
+      : base;
+  };
+
   const run = async (name: string, task: () => Promise<string | null>) => {
     console.log('[data] start', name);
     setBusy(true);
@@ -112,27 +129,7 @@ const ImportExportScreen = () => {
             variant="outline"
             disabled={busy}
             label={t('data.importBluecoins')}
-            onPress={() =>
-              void run('import', async () => {
-                const picked = await pickDatabase();
-                console.log('[data] picked', picked?.uri);
-                if (!picked) return null;
-
-                const summary = await importBluecoins(picked, baseCurrency);
-                if (summary.baseCurrency) {
-                  await setBaseCurrency(summary.baseCurrency);
-                }
-                const base = t('data.imported', {
-                  transactions: summary.transactions,
-                  accounts: summary.accounts,
-                  categories: summary.categories,
-                });
-
-                return summary.skipped > 0
-                  ? `${base} ${t('data.importSkipped', { count: summary.skipped })}`
-                  : base;
-              })
-            }
+            onPress={() => void run('import', importFromBluecoins)}
           />
         </Section>
 
