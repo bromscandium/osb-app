@@ -8,6 +8,7 @@ import { useTheme } from '@/lib/theme';
 import { useAppearanceStore } from '@/store/appearance';
 import { useFormattingStore } from '@/store/formatting';
 import { useNavigationStore } from '@/store/navigation';
+import { useWidgetAccent } from './useWidgetAccent';
 import migrations from '../../drizzle/migrations';
 
 export interface AppBootstrap {
@@ -17,6 +18,8 @@ export interface AppBootstrap {
 
 export const useAppBootstrap = (): AppBootstrap => {
   const palette = useTheme();
+
+  useWidgetAccent();
   const { success, error } = useMigrations(db, migrations);
   const hydrateAppearance = useAppearanceStore((state) => state.hydrate);
   const hydrateFormatting = useFormattingStore((state) => state.hydrate);

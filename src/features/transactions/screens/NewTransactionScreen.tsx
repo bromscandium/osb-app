@@ -1,8 +1,11 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { BackHandler } from 'react-native';
+
 import { Screen } from '@/components/layout/Screen';
+import { FROM_WIDGET } from '@/config/links';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import { partAmount } from '@/features/transactions/domain/split';
@@ -18,6 +21,14 @@ const NewTransactionScreen = () => {
   const router = useRouter();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const [tagIds, setTagIds] = useState<string[]>([]);
+
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const cameFromWidget = from === FROM_WIDGET;
+
+  const leave = () => {
+    if (cameFromWidget) BackHandler.exitApp();
+    else router.back();
+  };
 
   return (
     <Screen scroll back title={t('transactions.new')}>
@@ -44,14 +55,14 @@ const NewTransactionScreen = () => {
               note: part.note,
             })),
           );
-          router.back();
+          leave();
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}
         onSubmit={async (values, payeeName) => {
           const id = await createTransaction(values, payeeName);
           await setTransactionTags(id, tagIds);
-          router.back();
+          leave();
         }}
       />
     </Screen>
