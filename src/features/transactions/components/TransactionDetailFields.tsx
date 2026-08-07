@@ -1,0 +1,126 @@
+import { useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+
+import type { Option } from '@/components/choice/OptionList';
+import { Field } from '@/components/fields/Field';
+import { PickerField } from '@/components/fields/PickerField';
+import { TagField } from '@/components/fields/TagField';
+import type { TagOption } from '@/hooks/useLedgerOptions';
+import { createTag } from '@/lib/db/repositories/tags';
+import { requiresCategory, requiresCounterAccount } from '../domain/draft';
+import type { FormState } from './TransactionForm';
+
+interface Props {
+  form: FormState;
+  errors: Record<string, string>;
+  split: boolean;
+  accountOptions: Option<string>[];
+  categoryOptions: Option<string>[];
+  currencyOptions: Option<string>[];
+  tagOptions: TagOption[];
+  tagIds?: readonly string[];
+  onTagsChange?: (ids: string[]) => void;
+  onChange: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
+  onAccountChange: (id: string) => void;
+  onCurrencyChange: (code: string) => void;
+  onPayeeBlur: () => void;
+}
+
+export const TransactionDetailFields = ({
+  form,
+  errors,
+  split,
+  accountOptions,
+  categoryOptions,
+  currencyOptions,
+  tagOptions,
+  tagIds = [],
+  onTagsChange,
+  onChange,
+  onAccountChange,
+  onCurrencyChange,
+  onPayeeBlur,
+}: Props) => {
+  const { t } = useTranslation();
+  const router = useRouter();
+
+  return (
+    <>
+      <PickerField
+        label={t('transactions.account')}
+        placeholder={t('transactions.selectAccount')}
+        options={accountOptions}
+        value={form.accountId}
+        onChange={onAccountChange}
+        error={errors.accountId}
+        createLabel={t('accounts.new')}
+        onCreate={() => router.push('/account/new')}
+      />
+
+      <PickerField
+        label={t('transactions.currency')}
+        placeholder={t('transactions.currency')}
+        searchPlaceholder={t('common.search')}
+        options={currencyOptions}
+        value={form.currency}
+        onChange={onCurrencyChange}
+      />
+
+      {requiresCounterAccount(form.type) ? (
+        <PickerField
+          label={t('transactions.counterAccount')}
+          placeholder={t('transactions.selectAccount')}
+          options={accountOptions.filter(
+            (option) => option.value !== form.accountId,
+          )}
+          value={form.counterAccountId}
+          onChange={(value) => onChange('counterAccountId', value)}
+          error={errors.counterAccountId}
+          createLabel={t('accounts.new')}
+          onCreate={() => router.push('/account/new')}
+        />
+      ) : null}
+
+      {requiresCategory(form.type) && !split ? (
+        <PickerField
+          label={t('transactions.category')}
+          placeholder={t('transactions.selectCategory')}
+          searchPlaceholder={t('common.search')}
+          options={categoryOptions}
+          value={form.categoryId}
+          onChange={(value) => onChange('categoryId', value)}
+          createLabel={t('categories.new')}
+          onCreate={() => router.push('/category/new')}
+        />
+      ) : null}
+
+      {form.type !== 'transfer' ? (
+        <Field
+          label={t('transactions.payee')}
+          value={form.payeeName}
+          onChangeText={(value) => onChange('payeeName', value)}
+          onBlur={onPayeeBlur}
+        />
+      ) : null}
+
+      {onTagsChange ? (
+        <TagField
+          label={t('transactions.tags')}
+          placeholder={t('transactions.tagsPlaceholder')}
+          createLabel={t('tags.new')}
+          doneLabel={t('common.done')}
+          options={tagOptions}
+          selected={tagIds}
+          onChange={onTagsChange}
+          onCreate={(name) => createTag({ name, color: null, icon: null })}
+        />
+      ) : null}
+
+      <Field
+        label={t('transactions.note')}
+        value={form.note}
+        onChangeText={(value) => onChange('note', value)}
+      />
+    </>
+  );
+};

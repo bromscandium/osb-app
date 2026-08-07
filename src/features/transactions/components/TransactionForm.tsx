@@ -1,17 +1,11 @@
 import { useState } from 'react';
-import { useRouter } from 'expo-router';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
+import { TransactionAmountFields } from './TransactionAmountFields';
+import { TransactionDetailFields } from './TransactionDetailFields';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 
-import { AmountField } from '@/components/fields/AmountField';
-import { CalendarField } from '@/components/fields/CalendarField';
-import { Field } from '@/components/fields/Field';
-import { TagField } from '@/components/fields/TagField';
-import { TimeField } from '@/components/fields/TimeField';
-import { PickerField } from '@/components/fields/PickerField';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { SplitEditor } from './SplitEditor';
 import {
@@ -21,10 +15,7 @@ import {
   type SplitPart,
 } from '../domain/split';
 import { newId } from '@/lib/id';
-import { cn } from '@/lib/cn';
-import { LAYOUT } from '@/config/spacing';
 import { toMicros, parseAmountInput } from '@/lib/money';
-import { createTag } from '@/lib/db/repositories/tags';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { Section } from '@/components/rows/Section';
@@ -33,7 +24,6 @@ import { Text } from '@/components/ui/Text';
 import {
   draftSchema,
   requiresCategory,
-  requiresCounterAccount,
   toTransactionValues,
   type TransactionDraft,
 } from '../domain/draft';
@@ -89,7 +79,6 @@ export const TransactionForm = ({
 
   const [split, setSplit] = useState(false);
   const [parts, setParts] = useState<SplitPart[]>(() => [emptyPart(newId())]);
-  const router = useRouter();
   const [form, setForm] = useState<FormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touchedCurrency, setTouchedCurrency] = useState(false);
@@ -191,45 +180,24 @@ export const TransactionForm = ({
 
       <Section>
         <Stack gap="field">
-          <AmountField
-            label={t('transactions.amount')}
-            value={form.amount}
-            currency={form.currency}
-            doneLabel={t('common.done')}
+          <TransactionAmountFields
+            form={form}
             error={errors.amount}
-            onChange={(value) => update('amount', value)}
+            onChange={update}
           />
 
-          <View className={cn('flex-row', LAYOUT.inlineGap)}>
-            <View className="flex-1">
-              <CalendarField
-                label={t('transactions.date')}
-                value={form.occurredAt}
-                locale={i18n.language}
-                todayLabel={t('common.today')}
-                closeLabel={t('common.close')}
-                onChange={(value) => update('occurredAt', value)}
-              />
-            </View>
-
-            <View className="flex-1">
-              <TimeField
-                label={t('transactions.time')}
-                value={form.occurredAt}
-                locale={i18n.language}
-                nowLabel={t('common.now')}
-                closeLabel={t('common.close')}
-                onChange={(value) => update('occurredAt', value)}
-              />
-            </View>
-          </View>
-
-          <PickerField
-            label={t('transactions.account')}
-            placeholder={t('transactions.selectAccount')}
-            options={accountOptions}
-            value={form.accountId}
-            onChange={(value) => {
+          <TransactionDetailFields
+            form={form}
+            errors={errors}
+            split={split}
+            accountOptions={accountOptions}
+            categoryOptions={categoryOptions}
+            currencyOptions={currencyOptions}
+            tagOptions={tagOptions}
+            tagIds={tagIds}
+            onTagsChange={onTagsChange}
+            onChange={update}
+            onAccountChange={(value) => {
               update('accountId', value);
 
               if (touchedCurrency) return;
@@ -238,77 +206,11 @@ export const TransactionForm = ({
               );
               if (account?.hint) update('currency', account.hint);
             }}
-            error={errors.accountId}
-            createLabel={t('accounts.new')}
-            onCreate={() => router.push('/account/new')}
-          />
-
-          <PickerField
-            label={t('transactions.currency')}
-            placeholder={t('transactions.currency')}
-            searchPlaceholder={t('common.search')}
-            options={currencyOptions}
-            value={form.currency}
-            onChange={(value) => {
+            onCurrencyChange={(value) => {
               setTouchedCurrency(true);
               update('currency', value);
             }}
-          />
-
-          {requiresCounterAccount(form.type) ? (
-            <PickerField
-              label={t('transactions.counterAccount')}
-              placeholder={t('transactions.selectAccount')}
-              options={accountOptions.filter(
-                (option) => option.value !== form.accountId,
-              )}
-              value={form.counterAccountId}
-              onChange={(value) => update('counterAccountId', value)}
-              error={errors.counterAccountId}
-              createLabel={t('accounts.new')}
-              onCreate={() => router.push('/account/new')}
-            />
-          ) : null}
-
-          {requiresCategory(form.type) && !split ? (
-            <PickerField
-              label={t('transactions.category')}
-              placeholder={t('transactions.selectCategory')}
-              searchPlaceholder={t('common.search')}
-              options={categoryOptions}
-              value={form.categoryId}
-              onChange={(value) => update('categoryId', value)}
-              createLabel={t('categories.new')}
-              onCreate={() => router.push('/category/new')}
-            />
-          ) : null}
-
-          {form.type !== 'transfer' ? (
-            <Field
-              label={t('transactions.payee')}
-              value={form.payeeName}
-              onChangeText={(value) => update('payeeName', value)}
-              onBlur={() => applyPayeeDefault(form.payeeName)}
-            />
-          ) : null}
-
-          {onTagsChange ? (
-            <TagField
-              label={t('transactions.tags')}
-              placeholder={t('transactions.tagsPlaceholder')}
-              createLabel={t('tags.new')}
-              doneLabel={t('common.done')}
-              options={tagOptions}
-              selected={tagIds}
-              onChange={onTagsChange}
-              onCreate={(name) => createTag({ name, color: null, icon: null })}
-            />
-          ) : null}
-
-          <Field
-            label={t('transactions.note')}
-            value={form.note}
-            onChangeText={(value) => update('note', value)}
+            onPayeeBlur={() => applyPayeeDefault(form.payeeName)}
           />
         </Stack>
       </Section>
