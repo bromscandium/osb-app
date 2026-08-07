@@ -11,7 +11,6 @@ import {
   type CalendarDay,
 } from '@/features/calendar/domain/month';
 import { useTheme } from '@/lib/theme';
-import { cn } from '@/lib/cn';
 
 interface Props {
   month: Date;
@@ -25,6 +24,8 @@ interface Props {
 
   markFor?: (key: string) => string[];
 }
+
+const CELL = 40;
 
 export const MonthGrid = ({
   month,
@@ -56,7 +57,7 @@ export const MonthGrid = ({
         </Pressable>
 
         <View className="flex-1 items-center px-1">
-          <Text variant="subheading" numberOfLines={1} adjustsFontSizeToFit>
+          <Text variant="subheading" numberOfLines={1}>
             {title}
           </Text>
           {subtitle ? (
@@ -106,12 +107,19 @@ export const MonthGrid = ({
                   className="flex-1 items-center py-1"
                 >
                   <View
-                    className={cn(
-                      'h-10 w-10 items-center justify-center rounded-full',
-                      isSelected && 'bg-primary',
-                      !isSelected && inRange && 'bg-secondary',
-                      day.isToday && !isSelected && 'border border-primary',
-                    )}
+                    className="items-center justify-center"
+                    style={{
+                      width: CELL,
+                      height: CELL,
+                      borderRadius: CELL / 2,
+                      backgroundColor: isSelected
+                        ? theme.primary
+                        : inRange
+                          ? theme.muted
+                          : 'transparent',
+                      borderWidth: day.isToday && !isSelected ? 1 : 0,
+                      borderColor: theme.primary,
+                    }}
                   >
                     <Text
                       variant="label"
