@@ -1,0 +1,14 @@
+appId: com.bromscandium.osbapp
+name: The widget link opens a new transaction and leaves where it found you
+---
+- launchApp:
+    clearState: false
+    stopApp: true
+- stopApp
+
+- openLink: 'osb://transaction/new?from=widget'
+- assertVisible: 'New transaction'
+- assertVisible: 'Expense'
+
+- back
+- assertNotVisible: 'New transaction'

@@ -1,0 +1,7 @@
+appId: com.bromscandium.osbapp
+---
+- runFlow: flows/smoke.yaml
+- runFlow: flows/add-transaction.yaml
+- runFlow: flows/filter-transactions.yaml
+- runFlow: flows/switch-language.yaml
+- runFlow: flows/widget-deep-link.yaml

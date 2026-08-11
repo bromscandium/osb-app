@@ -1,0 +1,27 @@
+appId: com.bromscandium.osbapp
+name: Every destination opens
+---
+- runFlow: launch.yaml
+
+- tapOn: 'Transactions'
+- assertVisible:
+    id: 'screen-transactions'
+    optional: true
+- assertVisible: 'Transactions'
+
+- tapOn: 'Accounts'
+- assertVisible: 'Accounts'
+
+- tapOn: 'Budgets'
+- assertVisible: 'Budgets'
+
+- tapOn: 'Reports'
+- assertVisible: 'Reports'
+
+- tapOn: 'Menu'
+- assertVisible: 'Settings'
+- tapOn: 'Settings'
+- assertVisible: 'Language'
+- assertVisible: 'Appearance'
+- assertVisible: 'Security'
+- back

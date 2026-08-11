@@ -1,0 +1,30 @@
+appId: com.bromscandium.osbapp
+name: An expense is recorded and shows up in the list
+---
+- runFlow: launch.yaml
+
+- tapOn: 'Transactions'
+- tapOn: 'New transaction'
+- assertVisible: 'Expense'
+
+- tapOn: 'Amount'
+- tapOn: '1'
+- tapOn: '2'
+- tapOn: '.'
+- tapOn: '5'
+- tapOn: '0'
+- tapOn: 'Done'
+- assertVisible: '12.50'
+
+- tapOn: 'Account'
+- tapOn:
+    index: 0
+    text: '.*'
+
+- tapOn: 'Item or payee'
+- inputText: 'Maestro coffee'
+- hideKeyboard
+
+- tapOn: 'Save'
+
+- assertVisible: 'Maestro coffee'
