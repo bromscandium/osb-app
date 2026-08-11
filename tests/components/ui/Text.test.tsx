@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react-native';
+import { render, screen } from '../render';
 
 import { Text } from '@/components/ui/Text';
 
