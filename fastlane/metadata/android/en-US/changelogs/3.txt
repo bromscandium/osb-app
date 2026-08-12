@@ -1,0 +1,9 @@
+A "+" widget puts a new transaction one tap from the home screen, and you can
+make it ask for the app lock first.
+
+Erasing your data now clears everything it promised to instead of leaving
+accounts and categories on screen until the next restart.
+
+The drawer opens with a swipe from anywhere rather than the screen edge, the
+month slides instead of jumping, and every time zone is selectable rather than
+only the one your phone reports.

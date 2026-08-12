@@ -1,0 +1,104 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, type AppStateStatus } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import {
+  authenticate,
+  getLockSettings,
+  readAttempts,
+  verifySecret,
+  type LockSettings,
+} from '../domain/lock';
+import { remainingLockout } from '../domain/policy';
+
+const GRACE_MS = 30_000;
+
+export interface LockState {
+  settings: LockSettings | null;
+  locked: boolean;
+  error: boolean;
+  wait: number;
+  tryBiometrics: () => Promise<void>;
+  unlock: (secret: string) => Promise<boolean>;
+}
+
+const secondsLeft = (failures: number, lastFailureAt: number | null): number =>
+  Math.ceil(remainingLockout(failures, lastFailureAt, Date.now()) / 1000);
+
+export const useLockState = (): LockState => {
+  const { t } = useTranslation();
+
+  const [settings, setSettings] = useState<LockSettings | null>(null);
+  const [locked, setLocked] = useState(true);
+  const [error, setError] = useState(false);
+  const [wait, setWait] = useState(0);
+
+  const backgroundedAt = useRef<number | null>(null);
+
+  useEffect(() => {
+    void getLockSettings().then((value) => {
+      const guarded = value.lockEnabled && value.hasSecret;
+
+      setSettings(value);
+      setLocked(guarded);
+
+      if (guarded && value.biometricsEnabled) {
+        void authenticate(t('security.unlockReason')).then((passed) => {
+          if (passed) setLocked(false);
+        });
+      }
+    });
+  }, [t]);
+
+  const tryBiometrics = useCallback(async () => {
+    if (!settings?.biometricsEnabled) return;
+
+    if (await authenticate(t('security.unlockReason'))) setLocked(false);
+  }, [settings?.biometricsEnabled, t]);
+
+  useEffect(() => {
+    const onChange = (state: AppStateStatus) => {
+      if (state === 'background') {
+        backgroundedAt.current = Date.now();
+        return;
+      }
+
+      if (state !== 'active' || !settings?.lockEnabled || !settings.hasSecret) {
+        return;
+      }
+
+      const since = backgroundedAt.current;
+      if (since !== null && Date.now() - since > GRACE_MS) setLocked(true);
+    };
+
+    const subscription = AppState.addEventListener('change', onChange);
+
+    return () => subscription.remove();
+  }, [settings?.lockEnabled, settings?.hasSecret]);
+
+  const unlock = useCallback(async (secret: string) => {
+    const attempts = await readAttempts();
+    const waiting = secondsLeft(attempts.failures, attempts.lastFailureAt);
+
+    if (waiting > 0) {
+      setWait(waiting);
+      return false;
+    }
+
+    if (await verifySecret(secret)) {
+      setError(false);
+      setWait(0);
+      setLocked(false);
+      return true;
+    }
+
+    const next = await readAttempts();
+
+    setError(true);
+    setWait(secondsLeft(next.failures, next.lastFailureAt));
+
+    return false;
+  }, []);
+
+  return { settings, locked, error, wait, tryBiometrics, unlock };
+};

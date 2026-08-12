@@ -1,0 +1,1 @@
+CREATE INDEX `transactions_account_occurred_idx` ON `transactions` (`account_id`,`occurred_at`);

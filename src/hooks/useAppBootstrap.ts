@@ -1,0 +1,57 @@
+import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
+import * as SplashScreen from 'expo-splash-screen';
+import * as SystemUI from 'expo-system-ui';
+import { useEffect } from 'react';
+
+import { db, ensureLookupData } from '@/lib/db';
+import { useTheme } from '@/lib/theme';
+import { useAppearanceStore } from '@/store/appearance';
+import { useFormattingStore } from '@/store/formatting';
+import { useNavigationStore } from '@/store/navigation';
+import { useWidgetAccent } from './useWidgetAccent';
+import migrations from '../../drizzle/migrations';
+
+export interface AppBootstrap {
+  ready: boolean;
+  error: Error | undefined;
+}
+
+export const useAppBootstrap = (): AppBootstrap => {
+  const palette = useTheme();
+
+  useWidgetAccent();
+  const { success, error } = useMigrations(db, migrations);
+  const hydrateAppearance = useAppearanceStore((state) => state.hydrate);
+  const hydrateFormatting = useFormattingStore((state) => state.hydrate);
+  const hydrateNavigation = useNavigationStore((state) => state.hydrate);
+
+  const appearanceReady = useAppearanceStore((state) => state.hydrated);
+  const formattingReady = useFormattingStore((state) => state.hydrated);
+  const navigationReady = useNavigationStore((state) => state.hydrated);
+
+  const hydrated = appearanceReady && formattingReady && navigationReady;
+
+  const ready = success && hydrated;
+
+  useEffect(() => {
+    if (!success) return;
+    void ensureLookupData().then(() =>
+      Promise.all([
+        hydrateAppearance(),
+        hydrateFormatting(),
+        hydrateNavigation(),
+      ]),
+    );
+  }, [success, hydrateAppearance, hydrateFormatting, hydrateNavigation]);
+
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(palette.background);
+  }, [palette.background]);
+
+  useEffect(() => {
+    if (!ready && !error) return;
+    void SplashScreen.hideAsync();
+  }, [ready, error]);
+
+  return { ready, error };
+};

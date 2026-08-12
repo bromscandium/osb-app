@@ -1,0 +1,73 @@
+import { z } from 'zod';
+
+import { toMicros, type Micros } from '@/lib/money';
+import type { TransactionType } from '@/lib/db/schema/transactions';
+
+export const draftSchema = z
+  .object({
+    type: z.enum(['expense', 'income', 'transfer', 'opening']),
+    amount: z.number().positive(),
+    currency: z.string().length(3),
+    occurredAt: z.iso.datetime(),
+    accountId: z.string().min(1),
+    counterAccountId: z.string().nullable(),
+    categoryId: z.string().nullable(),
+    payeeName: z.string().nullable(),
+    note: z.string().nullable(),
+    rate: z.number().positive().nullable(),
+  })
+  .refine(
+    (draft) => draft.type !== 'transfer' || draft.counterAccountId !== null,
+    { path: ['counterAccountId'], message: 'transferNeedsCounterAccount' },
+  )
+  .refine(
+    (draft) =>
+      draft.type !== 'transfer' || draft.counterAccountId !== draft.accountId,
+    { path: ['counterAccountId'], message: 'transferNeedsTwoAccounts' },
+  );
+
+export type TransactionDraft = z.infer<typeof draftSchema>;
+
+export interface TransactionValues {
+  type: TransactionType;
+  amount: Micros;
+  currency: string;
+  occurredAt: string;
+  accountId: string;
+  counterAccountId: string | null;
+  categoryId: string | null;
+  note: string | null;
+  rate: number | null;
+}
+
+export const signedAmount = (type: TransactionType, amount: number): Micros => {
+  const magnitude = Math.abs(amount);
+  const negative = type === 'expense' || type === 'transfer';
+  return toMicros(negative ? -magnitude : magnitude);
+};
+
+export const toTransactionValues = (
+  draft: TransactionDraft,
+): TransactionValues => ({
+  type: draft.type,
+  amount: signedAmount(draft.type, draft.amount),
+  currency: draft.currency,
+  occurredAt: draft.occurredAt,
+  accountId: draft.accountId,
+  counterAccountId: draft.type === 'transfer' ? draft.counterAccountId : null,
+  categoryId: draft.type === 'transfer' ? null : draft.categoryId,
+  note: draft.note?.trim() ? draft.note.trim() : null,
+  rate: draft.rate,
+});
+
+export const requiresCategory = (type: TransactionType): boolean =>
+  type === 'expense' || type === 'income';
+
+export const requiresCounterAccount = (type: TransactionType): boolean =>
+  type === 'transfer';
+
+export const parsedRate = (input: string): number | null => {
+  const value = Number(input.replace(',', '.'));
+
+  return Number.isFinite(value) && value > 0 ? value : null;
+};

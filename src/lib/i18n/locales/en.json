@@ -114,7 +114,12 @@
     "filterTransfers": "Transferred to",
     "time": "Time",
     "tags": "Tags",
-    "tagsPlaceholder": "No tags"
+    "tagsPlaceholder": "No tags",
+    "created": "Transaction added",
+    "updated": "Transaction updated",
+    "deleted": "Transaction deleted",
+    "rate": "Exchange rate",
+    "rateHint": "1 {{from}} in {{to}}"
   },
   "accounts": {
     "title": "Accounts",
@@ -150,7 +155,6 @@
     "edit": "Edit budget",
     "category": "Category",
     "amount": "Amount",
-    "daysLeft": "{{count}} days left",
     "periods": {
       "weekly": "Weekly",
       "monthly": "Monthly",
@@ -162,7 +166,9 @@
       "amount": "The amount must be above zero."
     },
     "account": "Account",
-    "allAccounts": "All accounts"
+    "allAccounts": "All accounts",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left"
   },
   "reports": {
     "title": "Reports",
@@ -193,11 +199,13 @@
     "newParent": "New parent category",
     "other": "Other",
     "otherHint": "Where anything uncategorised goes. It cannot be removed.",
-    "childCount": "{{count}} inside",
     "description": "Description",
     "topLevel": "Top level",
     "inside": "In {{parent}}",
-    "levelHint": "Adds a level {{level}} category"
+    "levelHint": "Adds a level {{level}} category",
+    "childCount_one": "{{count}} inside",
+    "childCount_other": "{{count}} inside",
+    "level": "Level {{level}}"
   },
   "tags": {
     "empty": "No tags yet",
@@ -205,16 +213,23 @@
     "new": "New tag",
     "edit": "Edit tag",
     "name": "Name",
-    "usage": "{{count}} transactions",
     "errors": {
       "name": "A tag needs a name."
     },
     "linked": "Linked transactions",
-    "noLinked": "Nothing tagged with this yet."
+    "noLinked": "Nothing tagged with this yet.",
+    "usage_one": "{{count}} transaction",
+    "usage_other": "{{count}} transactions"
   },
   "backup": {
     "empty": "No backups yet",
-    "emptyHint": "A backup is a plain SQLite database saved as an .osb file."
+    "emptyHint": "A backup is a plain SQLite database saved as an .osb file.",
+    "now": "Back up now",
+    "created": "Backup created",
+    "deleted": "Backup deleted",
+    "restoreThis": "Restore from this",
+    "saveCopy": "Save a copy",
+    "folderHint": "Every backup sits in one folder inside the app. Uninstalling takes them with it, so keep an important copy elsewhere."
   },
   "importExport": {
     "empty": "Nothing imported yet",
@@ -303,12 +318,24 @@
     "appIcon": "App icon",
     "appIconHint": "A launcher icon is fixed when the app is built, so it cannot follow the accent.",
     "icons": {
-      "default": "Default",
-      "inverted": "Inverted",
-      "teal": "Teal",
-      "amber": "Amber",
-      "indigo": "Indigo",
-      "rose": "Rose"
+      "default": "Black and white",
+      "inverted": "White and black",
+      "blueBarsDark": "Blue on black",
+      "blueBarsLight": "Blue on white",
+      "blueFillDark": "Black on blue",
+      "blueFillLight": "White on blue",
+      "yellowBarsDark": "Yellow on black",
+      "yellowBarsLight": "Yellow on white",
+      "yellowFillDark": "Black on yellow",
+      "yellowFillLight": "White on yellow",
+      "greenBarsDark": "Green on black",
+      "greenBarsLight": "Green on white",
+      "greenFillDark": "Black on green",
+      "greenFillLight": "White on green",
+      "redBarsDark": "Red on black",
+      "redBarsLight": "Red on white",
+      "redFillDark": "Black on red",
+      "redFillLight": "White on red"
     },
     "clock": "Time",
     "clockHint": "How times are shown, and which zone they are shown in.",
@@ -354,8 +381,10 @@
       "password": "Password"
     },
     "methodHints": {
-      "pin": "Digits only, at least {{count}}.",
-      "password": "Any characters, at least {{count}}."
+      "pin_one": "Digits only, at least {{count}}.",
+      "pin_other": "Digits only, at least {{count}}.",
+      "password_one": "Any characters, at least {{count}}.",
+      "password_other": "Any characters, at least {{count}}."
     },
     "currentMethod": {
       "pin": "A PIN is set.",
@@ -367,9 +396,10 @@
     "biometrics": "Biometrics",
     "biometricsNeedsLock": "Turn on the app lock first.",
     "errors": {
-      "tooShort": "Use at least {{count}} characters.",
       "notNumeric": "A PIN can contain digits only.",
-      "mismatch": "The two entries do not match."
+      "mismatch": "The two entries do not match.",
+      "tooShort_one": "Use at least {{count}} character.",
+      "tooShort_other": "Use at least {{count}} characters."
     },
     "reveal": "Show",
     "hide": "Hide",
@@ -381,7 +411,11 @@
     "removeTitle": "Remove the lock",
     "removeHint": "Enter your PIN or password. Biometrics are not accepted here.",
     "remove": "Remove",
-    "lockedOut": "Too many attempts. Try again in {{seconds}}s."
+    "lockedOut": "Too many attempts. Try again in {{seconds}}s.",
+    "widgets": "Widgets",
+    "widgetLock": "Lock widgets",
+    "widgetLockHint": "The quick-add widget opens the lock screen first instead of going straight to a new transaction.",
+    "widgetLockNeedsLock": "Set an app lock first."
   },
   "settings": {
     "title": "Settings",
@@ -406,7 +440,11 @@
     "faq": "FAQ",
     "payees": "Items",
     "recurring": "Recurring",
-    "cloud": "Cloud"
+    "cloud": "Cloud",
+    "translationNotice": "These translations were made with the help of AI. If you spot a mistake, please write to us.",
+    "apiKeys": "API keys",
+    "apiKeysHint": "Every key the app can use lives here, in the device keystore. None ships with the app.",
+    "help": "Help"
   },
   "about": {
     "author": "Author",
@@ -437,7 +475,6 @@
     "exportCsvHint": "Opens anywhere, but drops tags, attachments and relations.",
     "working": "Working…",
     "imported": "Imported {{transactions}} transactions, {{accounts}} accounts, {{categories}} categories.",
-    "importSkipped": "{{count}} rows skipped.",
     "importFailed": "That file could not be read as a supported backup.",
     "exported": "Export ready.",
     "restoreTitle": "Restore",
@@ -453,7 +490,14 @@
     "eraseConfirmHint": "This cannot be undone.",
     "erased": "Everything was erased.",
     "restoreConfirm": "Replace everything with this backup?",
-    "restoreConfirmHint": "The data on this device is discarded. This cannot be undone."
+    "restoreConfirmHint": "The data on this device is discarded. This cannot be undone.",
+    "importSkipped_one": "{{count}} row skipped.",
+    "importSkipped_other": "{{count}} rows skipped.",
+    "exportDestination": "Where should it go?",
+    "saveToFolder": "Save to a folder",
+    "shareFile": "Share",
+    "savedTo": "Saved to {{where}}",
+    "exportShared": "File is ready"
   },
   "calendar": {
     "title": "Calendar",
@@ -489,7 +533,10 @@
     "noMetals": "Add a key to see metal prices.",
     "metalsKey": "metals-api.com key",
     "metalsKeyHint": "Gold and silver need a paid source. The key is kept in this device’s keystore, but metals-api accepts it only in the request URL, so it reaches their logs. Use a key you can revoke.",
-    "currentHint": "Everything is totalled in this currency."
+    "currentHint": "Everything is totalled in this currency.",
+    "metalsCheck": "Check key",
+    "metalsKeyValid": "Key works — metal prices are available.",
+    "metalsKeyInvalid": "metals-api rejected this key."
   },
   "errors": {
     "migrationFailed": "Database migration failed"
@@ -504,13 +551,14 @@
     "name": "Name",
     "empty": "Nothing here yet",
     "emptyHint": "What you bought, or who you paid — whichever names the transaction better.",
-    "usage": "in {{count}} transactions",
     "defaultCategory": "Usual category",
     "noCategory": "None",
     "errors": {
       "name": "It needs a name."
     },
-    "kind": "Category kind"
+    "kind": "Category kind",
+    "usage_one": "in {{count}} transaction",
+    "usage_other": "in {{count}} transactions"
   },
   "recurring": {
     "new": "New schedule",
@@ -523,7 +571,6 @@
     "autoPostHint": "Write the transaction on the due day without asking.",
     "skip": "Skip next",
     "runNow": "Run due now",
-    "posted": "{{count}} transactions written",
     "finished": "Finished",
     "frequencies": {
       "daily": "Daily",
@@ -534,7 +581,9 @@
     "errors": {
       "account": "Choose the account it is paid from.",
       "amount": "The amount must be above zero."
-    }
+    },
+    "posted_one": "{{count}} transaction written",
+    "posted_other": "{{count}} transactions written"
   },
   "cloud": {
     "plannedHint": "The screen is here so the shape is settled; nothing syncs yet.",

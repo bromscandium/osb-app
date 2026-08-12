@@ -1,0 +1,68 @@
+import { memo } from 'react';
+import { Pressable, View } from 'react-native';
+
+import { Text } from '@/components/ui/Text';
+import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
+import { type TransactionRow } from '@/features/transactions/domain/grouping';
+import { baseAmount, isBaseCurrency } from '@/lib/money/base-amount';
+import { formatUnsigned, microsFromRaw } from '@/lib/money';
+import { LAYOUT } from '@/config/spacing';
+
+interface Props {
+  row: TransactionRow;
+  locale: string;
+  baseCurrency: string;
+  counterAccountName?: string | null;
+  tagNames?: readonly string[];
+  onPress: () => void;
+}
+
+const TransactionRowView = ({
+  row,
+  locale,
+  baseCurrency,
+  counterAccountName,
+  tagNames = [],
+  onPress,
+}: Props) => (
+  <Pressable
+    accessibilityRole="button"
+    onPress={onPress}
+    className={`flex-row items-center py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
+  >
+    <View className="flex-1 gap-0.5">
+      <Text numberOfLines={1}>
+        {row.payeeName ?? row.categoryName ?? row.note ?? '—'}
+      </Text>
+
+      <Text variant="caption" numberOfLines={1}>
+        {row.type === 'transfer' && counterAccountName
+          ? `${row.accountName ?? ''} → ${counterAccountName}`
+          : [row.accountName, row.categoryName].filter(Boolean).join(' · ')}
+      </Text>
+
+      {tagNames.length > 0 ? (
+        <Text variant="caption" numberOfLines={1} tone="primary">
+          {tagNames.join(' · ')}
+        </Text>
+      ) : null}
+    </View>
+
+    <View className="items-end">
+      <TransactionAmount
+        type={row.type}
+        amount={baseAmount(row, baseCurrency)}
+        currency={baseCurrency}
+        locale={locale}
+      />
+
+      {isBaseCurrency(row, baseCurrency) ? null : (
+        <Text variant="caption" numberOfLines={1}>
+          {formatUnsigned(microsFromRaw(row.amount), row.currency, { locale })}
+        </Text>
+      )}
+    </View>
+  </Pressable>
+);
+
+export const TransactionListRow = memo(TransactionRowView);

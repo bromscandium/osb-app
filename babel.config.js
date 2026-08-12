@@ -1,7 +1,10 @@
 module.exports = function (api) {
   api.cache(true);
 
-  const production = process.env.NODE_ENV === 'production';
+  // Diagnostics can be kept in a release build when one is being debugged;
+  // console output is stripped otherwise, where it leaked sandbox paths.
+  const production =
+    process.env.NODE_ENV === 'production' && !process.env.OSB_KEEP_LOGS;
 
   return {
     presets: [

@@ -1,0 +1,28 @@
+appId: com.bromscandium.osbapp
+name: A chosen language survives a restart
+---
+- runFlow: launch.yaml
+
+- tapOn: 'Menu'
+- tapOn: 'Language'
+- assertVisible: 'English'
+
+- scrollUntilVisible:
+    element: 'Українська'
+    direction: DOWN
+- tapOn: 'Українська'
+
+- assertVisible: 'Мова'
+
+- launchApp:
+    clearState: false
+    stopApp: true
+- tapOn: 'Меню'
+- assertVisible: 'Мова'
+
+- tapOn: 'Мова'
+- scrollUntilVisible:
+    element: 'English'
+    direction: UP
+- tapOn: 'English'
+- assertVisible: 'Language'

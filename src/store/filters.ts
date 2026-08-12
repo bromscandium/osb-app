@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import {
   emptyFilter,
   type TransactionFilter,
-} from '@/features/transactions/filter';
+} from '@/features/transactions/domain/filter';
 
 interface FilterState {
   filter: TransactionFilter;

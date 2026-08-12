@@ -1,0 +1,100 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { useEffect, useState } from 'react';
+import { View } from 'react-native';
+
+import { Loader } from '@/components/feedback/Loader';
+import { Screen } from '@/components/layout/Screen';
+import { useToast } from '@/components/overlays/Toast';
+import {
+  setTransactionTags,
+  tagIdsForTransaction,
+} from '@/lib/db/repositories/tags';
+import { EmptyState } from '@/components/states/EmptyState';
+import { TransactionForm } from '@/features/transactions/components/TransactionForm';
+import {
+  deleteTransaction,
+  transactionQuery,
+  updateTransaction,
+} from '@/lib/db/repositories/transactions';
+import { fromMicros, microsFromRaw } from '@/lib/money';
+import { useRatesStore } from '@/store/rates';
+import { useLiveData } from '@/hooks/useLiveData';
+
+const EditTransactionScreen = () => {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const toast = useToast();
+  const { id } = useLocalSearchParams<{ id: string }>();
+
+  const [tagIds, setTagIds] = useState<string[]>([]);
+
+  const { data: rows } = useLiveData(
+    () => transactionQuery(id),
+    ['transactions'],
+    [id],
+  );
+  const data = rows?.[0] ?? null;
+
+  useEffect(() => {
+    void tagIdsForTransaction(id).then(setTagIds);
+  }, [id]);
+
+  if (rows === undefined) {
+    return (
+      <Screen>
+        <View className="flex-1 items-center justify-center">
+          <Loader />
+        </View>
+      </Screen>
+    );
+  }
+
+  if (!data) {
+    return (
+      <Screen back title={t('transactions.edit')}>
+        <EmptyState icon="Receipt" title={t('transactions.notFound')} />
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen scroll back title={t('transactions.edit')}>
+      <TransactionForm
+        submitLabel={t('common.save')}
+        initial={{
+          type: data.type,
+          amount: Math.abs(fromMicros(microsFromRaw(data.amount))).toFixed(2),
+          currency: data.currency,
+          occurredAt: data.occurredAt,
+          accountId: data.accountId,
+          counterAccountId: data.counterAccountId,
+          categoryId: data.categoryId,
+          payeeName: '',
+          note: data.note ?? '',
+          rate: '',
+        }}
+        tagIds={tagIds}
+        onTagsChange={setTagIds}
+        onSubmit={async (values, payeeName) => {
+          await updateTransaction(
+            data.id,
+            values,
+            payeeName,
+            useRatesStore.getState().table,
+          );
+          await setTransactionTags(data.id, tagIds);
+          toast(t('transactions.updated'), 'success');
+          router.back();
+        }}
+        onDelete={async () => {
+          await deleteTransaction(data.id);
+          toast(t('transactions.deleted'), 'success');
+          router.back();
+        }}
+      />
+    </Screen>
+  );
+};
+
+export default EditTransactionScreen;

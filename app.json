@@ -2,7 +2,7 @@
   "expo": {
     "name": "OSB",
     "slug": "osbapp",
-    "version": "1.0.0",
+    "version": "1.1.0-dev.1",
     "orientation": "portrait",
     "scheme": "osb",
     "userInterfaceStyle": "automatic",
@@ -16,7 +16,7 @@
         "backgroundColor": "#0A0A0A"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 1,
+      "versionCode": 3,
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.USE_BIOMETRIC"
@@ -71,42 +71,138 @@
         [
           {
             "name": "IconInverted",
-            "ios": "./assets/icons/foreground-inverted.png",
+            "ios": "./assets/icons/foreground-dark.png",
             "android": {
-              "foregroundImage": "./assets/icons/foreground-inverted.png",
+              "foregroundImage": "./assets/icons/foreground-dark.png",
               "backgroundColor": "#FFFFFF"
             }
           },
           {
-            "name": "IconTeal",
-            "ios": "./assets/icons/foreground-teal.png",
+            "name": "IconBlueBarsDark",
+            "ios": "./assets/icons/foreground-blue.png",
             "android": {
-              "foregroundImage": "./assets/icons/foreground-teal.png",
+              "foregroundImage": "./assets/icons/foreground-blue.png",
               "backgroundColor": "#0A0A0A"
             }
           },
           {
-            "name": "IconAmber",
-            "ios": "./assets/icons/foreground-amber.png",
+            "name": "IconBlueBarsLight",
+            "ios": "./assets/icons/foreground-blue.png",
             "android": {
-              "foregroundImage": "./assets/icons/foreground-amber.png",
+              "foregroundImage": "./assets/icons/foreground-blue.png",
+              "backgroundColor": "#FFFFFF"
+            }
+          },
+          {
+            "name": "IconBlueFillDark",
+            "ios": "./assets/icons/foreground-dark.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-dark.png",
+              "backgroundColor": "#3B82F6"
+            }
+          },
+          {
+            "name": "IconBlueFillLight",
+            "ios": "./assets/icons/foreground-light.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-light.png",
+              "backgroundColor": "#3B82F6"
+            }
+          },
+          {
+            "name": "IconYellowBarsDark",
+            "ios": "./assets/icons/foreground-yellow.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-yellow.png",
               "backgroundColor": "#0A0A0A"
             }
           },
           {
-            "name": "IconIndigo",
-            "ios": "./assets/icons/foreground-indigo.png",
+            "name": "IconYellowBarsLight",
+            "ios": "./assets/icons/foreground-yellow.png",
             "android": {
-              "foregroundImage": "./assets/icons/foreground-indigo.png",
+              "foregroundImage": "./assets/icons/foreground-yellow.png",
+              "backgroundColor": "#FFFFFF"
+            }
+          },
+          {
+            "name": "IconYellowFillDark",
+            "ios": "./assets/icons/foreground-dark.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-dark.png",
+              "backgroundColor": "#FACC15"
+            }
+          },
+          {
+            "name": "IconYellowFillLight",
+            "ios": "./assets/icons/foreground-light.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-light.png",
+              "backgroundColor": "#FACC15"
+            }
+          },
+          {
+            "name": "IconGreenBarsDark",
+            "ios": "./assets/icons/foreground-green.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-green.png",
               "backgroundColor": "#0A0A0A"
             }
           },
           {
-            "name": "IconRose",
-            "ios": "./assets/icons/foreground-rose.png",
+            "name": "IconGreenBarsLight",
+            "ios": "./assets/icons/foreground-green.png",
             "android": {
-              "foregroundImage": "./assets/icons/foreground-rose.png",
+              "foregroundImage": "./assets/icons/foreground-green.png",
+              "backgroundColor": "#FFFFFF"
+            }
+          },
+          {
+            "name": "IconGreenFillDark",
+            "ios": "./assets/icons/foreground-dark.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-dark.png",
+              "backgroundColor": "#22C55E"
+            }
+          },
+          {
+            "name": "IconGreenFillLight",
+            "ios": "./assets/icons/foreground-light.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-light.png",
+              "backgroundColor": "#22C55E"
+            }
+          },
+          {
+            "name": "IconRedBarsDark",
+            "ios": "./assets/icons/foreground-red.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-red.png",
               "backgroundColor": "#0A0A0A"
+            }
+          },
+          {
+            "name": "IconRedBarsLight",
+            "ios": "./assets/icons/foreground-red.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-red.png",
+              "backgroundColor": "#FFFFFF"
+            }
+          },
+          {
+            "name": "IconRedFillDark",
+            "ios": "./assets/icons/foreground-dark.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-dark.png",
+              "backgroundColor": "#EF4444"
+            }
+          },
+          {
+            "name": "IconRedFillLight",
+            "ios": "./assets/icons/foreground-light.png",
+            "android": {
+              "foregroundImage": "./assets/icons/foreground-light.png",
+              "backgroundColor": "#EF4444"
             }
           }
         ]
@@ -116,18 +212,20 @@
         {
           "widgets": [
             {
-              "name": "Summary",
-              "label": "OSB balance",
-              "minWidth": "180dp",
-              "minHeight": "110dp",
-              "description": "Balance and what you have spent",
+              "name": "QuickAdd",
+              "label": "OSB add",
+              "minWidth": "72dp",
+              "minHeight": "72dp",
+              "description": "Add a transaction",
               "previewImage": "./assets/icon.png",
-              "resizeMode": "horizontal|vertical",
-              "updatePeriodMillis": 1800000
+              "resizeMode": "none",
+              "updatePeriodMillis": 0
             }
           ]
         }
-      ]
+      ],
+      "./plugins/with-release-signing",
+      "./plugins/with-build-memory"
     ],
     "experiments": {
       "typedRoutes": true

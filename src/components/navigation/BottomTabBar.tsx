@@ -2,12 +2,13 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon } from '@/components/icons/icon';
-import { Text } from '@/components/ui/text';
-import { definitionFor } from '@/features/navigation/tab-config';
-import { TAB_BAR_CONTENT_HEIGHT } from '@/lib/layout';
+import { Icon } from '@/components/icons/Icon';
+import { Text } from '@/components/ui/Text';
+import { useReportTabIndex } from '@/hooks/useDrawerSwipe';
+import { definitionFor } from '@/config/tab-config';
+import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { useTheme } from '@/lib/theme';
-import { usePreferencesStore } from '@/store/preferences';
+import { useNavigationStore } from '@/store/navigation';
 
 interface Props {
   state: { routeNames: string[]; index: number };
@@ -18,9 +19,11 @@ export const BottomTabBar = ({ state, navigation }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const visibleTabs = usePreferencesStore((store) => store.visibleTabs);
+  const visibleTabs = useNavigationStore((store) => store.visibleTabs);
 
   const activeName = state.routeNames[state.index];
+
+  useReportTabIndex(state.index);
 
   return (
     <View

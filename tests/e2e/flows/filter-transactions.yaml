@@ -1,0 +1,18 @@
+appId: com.bromscandium.osbapp
+name: Searching narrows the ledger and clearing restores it
+---
+- runFlow: launch.yaml
+
+- repeat:
+    while:
+      notVisible: 'Dashboard'
+    commands:
+      - tapOn: 'Menu'
+- tapOn: 'Dashboard'
+
+- tapOn: 'Search transactions'
+- inputText: 'nothing matches this at all'
+- assertVisible: 'Nothing matches'
+
+- eraseText
+- assertNotVisible: 'Nothing matches'

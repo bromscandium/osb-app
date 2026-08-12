@@ -1,0 +1,52 @@
+import { Stack } from '@/components/layout/Stack';
+
+import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
+
+interface Props {
+  submitLabel: string;
+  onSubmit: () => void;
+  error?: string;
+  archived?: boolean;
+  archiveLabel?: string;
+  restoreLabel?: string;
+  deleteLabel?: string;
+  onArchive?: () => void;
+  onRestore?: () => void;
+  onDelete?: () => void;
+}
+
+export const FormActions = ({
+  submitLabel,
+  onSubmit,
+  error,
+  archived = false,
+  archiveLabel,
+  restoreLabel,
+  deleteLabel,
+  onArchive,
+  onRestore,
+  onDelete,
+}: Props) => (
+  <Stack gap="field">
+    {error ? (
+      <Text variant="caption" tone="destructive">
+        {error}
+      </Text>
+    ) : null}
+
+    <Button label={submitLabel} onPress={onSubmit} />
+
+    {archived && restoreLabel && onRestore ? (
+      <Button variant="outline" label={restoreLabel} onPress={onRestore} />
+    ) : null}
+
+    {!archived && archiveLabel && onArchive ? (
+      <Button variant="destructive" label={archiveLabel} onPress={onArchive} />
+    ) : null}
+
+    {!archived && deleteLabel && onDelete ? (
+      <Button variant="destructive" label={deleteLabel} onPress={onDelete} />
+    ) : null}
+  </Stack>
+);

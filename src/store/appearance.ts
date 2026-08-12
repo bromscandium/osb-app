@@ -1,0 +1,179 @@
+import { create } from 'zustand';
+
+import {
+  appIconNames,
+  type AppIconName,
+} from '@/features/appearance/domain/app-icons';
+import { applyAppIcon } from '@/features/appearance/domain/apply-app-icon';
+import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
+import {
+  accentNames,
+  colorVisionModes,
+  saturationLevels,
+  surfaceModes,
+  DEFAULT_CUSTOM_HUE,
+  normaliseHue,
+  type AccentName,
+  type ColorVisionMode,
+  type SaturationLevel,
+  type SurfaceMode,
+} from '@/lib/theme/palettes';
+import { clampFontScale } from '@/lib/theme/typography';
+import { oneOf } from './persisted';
+
+export const themeModes = ['system', 'light', 'dark'] as const;
+export type ThemeMode = (typeof themeModes)[number];
+
+const KEYS = {
+  themeMode: 'preferences.themeMode',
+  fontScale: 'preferences.fontScale',
+  useSystemFontScale: 'preferences.useSystemFontScale',
+  accent: 'preferences.accent',
+  saturation: 'preferences.saturation',
+  colorVision: 'preferences.colorVision',
+  surfaceMode: 'preferences.surfaceMode',
+  customSaturation: 'preferences.customSaturation',
+  customLightness: 'preferences.customLightness',
+  customHue: 'preferences.customHue',
+  appIcon: 'preferences.appIcon',
+} as const;
+
+interface AppearanceState {
+  hydrated: boolean;
+  themeMode: ThemeMode;
+  fontScale: number;
+  useSystemFontScale: boolean;
+  accent: AccentName;
+  saturation: SaturationLevel;
+  colorVision: ColorVisionMode;
+  surfaceMode: SurfaceMode;
+  customHue: number;
+  customSaturation: number;
+  customLightness: number;
+  appIcon: AppIconName;
+  hydrate: () => Promise<void>;
+  setThemeMode: (mode: ThemeMode) => Promise<void>;
+  setFontScale: (scale: number) => Promise<void>;
+  setUseSystemFontScale: (value: boolean) => Promise<void>;
+  setAccent: (accent: AccentName) => Promise<void>;
+  setSaturation: (level: SaturationLevel) => Promise<void>;
+  setColorVision: (mode: ColorVisionMode) => Promise<void>;
+  setSurfaceMode: (mode: SurfaceMode) => Promise<void>;
+  setCustomShade: (saturation: number, lightness: number) => Promise<void>;
+  setCustomHue: (hue: number) => Promise<void>;
+  setAppIcon: (icon: AppIconName) => Promise<void>;
+}
+
+export const useAppearanceStore = create<AppearanceState>((set) => ({
+  hydrated: false,
+  themeMode: 'system',
+  fontScale: 1,
+  useSystemFontScale: true,
+  accent: 'teal',
+  saturation: 'normal',
+  colorVision: 'default',
+  surfaceMode: 'tinted',
+  customHue: DEFAULT_CUSTOM_HUE,
+  customSaturation: 70,
+  customLightness: 40,
+  appIcon: 'default',
+
+  hydrate: async () => {
+    const [
+      mode,
+      scale,
+      systemScale,
+      accent,
+      saturation,
+      colorVision,
+      surfaceMode,
+      customSaturation,
+      customLightness,
+      customHue,
+      appIcon,
+    ] = await Promise.all([
+      readSetting(KEYS.themeMode),
+      readSetting(KEYS.fontScale),
+      readSetting(KEYS.useSystemFontScale),
+      readSetting(KEYS.accent),
+      readSetting(KEYS.saturation),
+      readSetting(KEYS.colorVision),
+      readSetting(KEYS.surfaceMode),
+      readSetting(KEYS.customSaturation),
+      readSetting(KEYS.customLightness),
+      readSetting(KEYS.customHue),
+      readSetting(KEYS.appIcon),
+    ]);
+
+    set({
+      hydrated: true,
+      themeMode: oneOf(themeModes, mode, 'system'),
+      fontScale: scale ? clampFontScale(Number(scale)) : 1,
+      useSystemFontScale: systemScale !== 'false',
+      accent: oneOf(accentNames, accent, 'teal'),
+      saturation: oneOf(saturationLevels, saturation, 'normal'),
+      colorVision: oneOf(colorVisionModes, colorVision, 'default'),
+      surfaceMode: oneOf(surfaceModes, surfaceMode, 'tinted'),
+      customSaturation: Number(customSaturation ?? 70),
+      customLightness: Number(customLightness ?? 40),
+      customHue: customHue
+        ? normaliseHue(Number(customHue))
+        : DEFAULT_CUSTOM_HUE,
+      appIcon: oneOf(appIconNames, appIcon, 'default'),
+    });
+  },
+
+  setThemeMode: async (themeMode) => {
+    set({ themeMode });
+    await writeSetting(KEYS.themeMode, themeMode);
+  },
+
+  setFontScale: async (scale) => {
+    const fontScale = clampFontScale(scale);
+    set({ fontScale });
+    await writeSetting(KEYS.fontScale, String(fontScale));
+  },
+
+  setUseSystemFontScale: async (useSystemFontScale) => {
+    set({ useSystemFontScale });
+    await writeSetting(KEYS.useSystemFontScale, String(useSystemFontScale));
+  },
+
+  setAccent: async (accent) => {
+    set({ accent });
+    await writeSetting(KEYS.accent, accent);
+  },
+
+  setSaturation: async (saturation) => {
+    set({ saturation });
+    await writeSetting(KEYS.saturation, saturation);
+  },
+
+  setColorVision: async (colorVision) => {
+    set({ colorVision });
+    await writeSetting(KEYS.colorVision, colorVision);
+  },
+
+  setSurfaceMode: async (surfaceMode) => {
+    set({ surfaceMode });
+    await writeSetting(KEYS.surfaceMode, surfaceMode);
+  },
+
+  setCustomShade: async (customSaturation, customLightness) => {
+    set({ customSaturation, customLightness });
+    await writeSetting(KEYS.customSaturation, String(customSaturation));
+    await writeSetting(KEYS.customLightness, String(customLightness));
+  },
+
+  setCustomHue: async (hue) => {
+    const customHue = normaliseHue(hue);
+    set({ customHue });
+    await writeSetting(KEYS.customHue, String(customHue));
+  },
+
+  setAppIcon: async (appIcon) => {
+    set({ appIcon });
+    await writeSetting(KEYS.appIcon, appIcon);
+    await applyAppIcon(appIcon);
+  },
+}));

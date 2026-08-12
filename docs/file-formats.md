@@ -136,7 +136,7 @@ A Bluecoins backup is also a plain SQLite database, so it is read directly.
 Both Bluecoins date shapes occur in real files. `src/lib/time/parseFlexibleDate`
 handles both; importers must not parse dates themselves.
 
-Two traps worth stating explicitly, because both fail silently:
+Four traps worth stating explicitly, because all of them fail silently:
 
 - **`deletedTransaction` is not a boolean.** Active rows carry `6` and trashed
   rows carry `5` — there is no `0` or `1` anywhere in the column. Filtering on
@@ -144,10 +144,54 @@ Two traps worth stating explicitly, because both fail silently:
   bug.
 - **`amount` is already in micro-units** and is copied across unchanged. Do not
   rescale it.
+- **`status` 3 is a voided row.** It sits in the table looking ordinary and
+  Bluecoins counts it towards nothing. Three such rows in a real backup put one
+  account 98.62 out, which is small enough to read as a rounding fault.
+- **A transfer is two rows, not one.** Bluecoins writes the outgoing side with
+  `accountReference` 1 and the incoming side with 2, each carrying the amount
+  in its own account's currency. Dropping the second side loses the sum that
+  actually arrived, so both are imported and neither is given a
+  `counterAccountId` — they are linked by `transferGroupId` instead.
 
 The importer lives in `scripts/import-fydb.ts` and is verified against a real
-backup: 1970 active transactions, with the summed amount identical on both
-sides down to the micro-unit.
+backup: every one of thirteen accounts reproduces the balance Bluecoins shows
+for it, to the cent.
+
+---
+
+## Where backups live
+
+Every backup is one file in `<app documents>/backups/`, named for the moment it
+was taken — `osb-2026-08-12-21-30-05.osb`. Restoring reads that folder and
+offers what it finds, newest first, so nothing has to be hunted for. The twenty
+most recent are kept and older ones fall away.
+
+The folder is the app's own storage: it survives updates and needs no
+permission, and **uninstalling the app takes it with it**. That is precisely
+why exporting a copy elsewhere is a separate action, and why the backup screen
+offers to save any single backup out to a folder or share sheet.
+
+The date lives in the filename rather than in file metadata, because the name
+is the only thing that survives being copied off the device.
+
+---
+
+## Where an export lands
+
+Building a file and deciding what happens to it are separate steps.
+`exporter.ts` writes the JSON, CSV or `.osb` into the cache directory and hands
+it to `deliver()`, which takes one of two destinations:
+
+- **`folder`** — a Storage Access Framework directory picker. The file is
+  written into whatever folder the person chose, and the toast names that
+  folder rather than a `content://` tree.
+- **`share`** — the system share sheet, as before.
+
+Adding a third destination means adding a branch in `destination.ts` and a
+member to `exportDestinations`; the three export functions do not change.
+
+An export that was cancelled says nothing. It used to report the cache path it
+had written to whether or not anything left the app.
 
 ---
 

@@ -1,3 +1,5 @@
+import { IANA_TIME_ZONES } from '@/lib/time/zones';
+
 export const clockFormats = ['system', 'h12', 'h24'] as const;
 export type ClockFormat = (typeof clockFormats)[number];
 
@@ -23,15 +25,12 @@ export const deviceTimeZone = (): string => {
 };
 
 export const availableTimeZones = (): string[] => {
-  const supported = (
-    Intl as unknown as { supportedValuesOf?: (key: string) => string[] }
-  ).supportedValuesOf;
+  const device = deviceTimeZone();
+  const known = IANA_TIME_ZONES.includes(device)
+    ? IANA_TIME_ZONES
+    : [device, ...IANA_TIME_ZONES];
 
-  try {
-    return supported ? supported('timeZone') : [deviceTimeZone()];
-  } catch {
-    return [deviceTimeZone()];
-  }
+  return [...known];
 };
 
 export interface TimePreferences {

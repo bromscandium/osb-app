@@ -36,6 +36,20 @@ with colour kept only for amounts and controls.
 `saturation` scales the chroma of every accent and semantic colour in one step
 (vivid / normal / muted).
 
+### Launcher icon
+
+The launcher icon is **not** part of the theme and cannot follow it. Android
+reads it from the package's resources, so every variant is baked into the APK
+at build time as an `activity-alias`, and switching one on is all the app can
+do. A user-supplied image is impossible without a third-party launcher.
+
+Eighteen variants ship: black on white, white on black, and blue, yellow,
+green and red each applied two ways — as the bars over a black or white
+background, or as the background behind black or white bars.
+`src/features/appearance/app-icons.ts` lists them, and the aliases it names
+come from the `expo-alternate-app-icons` block in `app.json`. A variant added
+in one and not the other resolves to nothing at runtime.
+
 ### Semantic — transactions
 
 | Token      | Role                                   |

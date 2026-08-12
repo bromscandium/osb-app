@@ -18,15 +18,15 @@ below:
 
 ## Stack
 
-| Concern         | Choice                            | Rationale                                                          |
-| --------------- | --------------------------------- | ------------------------------------------------------------------ |
-| Framework       | React Native + Expo (SDK managed) | Native feel, one codebase, cloud APK builds without Android Studio |
-| Language        | TypeScript, strict                |                                                                    |
-| Package manager | Bun                               |                                                                    |
-| Navigation      | expo-router                       | File-based routing, deep links for widgets and notifications       |
-| Local database  | SQLite via `expo-sqlite`          | Same engine as the reference app, enables direct import            |
-| Secrets         | `expo-secure-store`               | Android Keystore-backed                                            |
-| Speech          | `expo-speech-recognition`         | New Architecture compatible; wraps the platform recognizer         |
+| Concern         | Choice                            | Rationale                                                    |
+| --------------- | --------------------------------- | ------------------------------------------------------------ |
+| Framework       | React Native + Expo (SDK managed) | Native feel, one codebase, no Android Studio required        |
+| Language        | TypeScript, strict                |                                                              |
+| Package manager | Bun                               |                                                              |
+| Navigation      | expo-router                       | File-based routing, deep links for widgets and notifications |
+| Local database  | SQLite via `expo-sqlite`          | Same engine as the reference app, enables direct import      |
+| Secrets         | `expo-secure-store`               | Android Keystore-backed                                      |
+| Speech          | `expo-speech-recognition`         | New Architecture compatible; wraps the platform recognizer   |
 
 iOS compatibility is written for but **not claimed**: the code avoids
 Android-only APIs and uses `Platform.select` where behaviour diverges, but no
@@ -169,8 +169,7 @@ easy to change. Native code that never changes is native code that never
 breaks the build.
 
 Cost: `NotificationListenerService` does not run under Expo Go. Enabling push
-providers requires a development build (`eas build --profile development`),
-installed once.
+providers requires a real build (`bun run build:apk`), installed once.
 
 **SMS parsing is not implemented and will not be.** Expo exposes no SMS
 reading API, and Google Play restricts SMS permissions to apps registered as
@@ -181,6 +180,29 @@ the default SMS handler. The path is closed regardless of effort.
 Pull providers ship first, under Expo Go. Push providers follow, together with
 the move to a development build. The interface above is designed so that this
 is an addition, not a refactor.
+
+## Home-screen widgets
+
+Widgets are rendered by `react-native-android-widget` from React components in
+`src/features/widgets/`, driven by a single `widgetTaskHandler` that branches on
+`props.widgetInfo.widgetName`. Each widget is declared once in the plugin block
+in `app.json`; `expo prebuild` generates the receiver, the provider XML and the
+manifest entry from it, so nothing under `android/` is edited by hand.
+
+Two ship:
+
+- **Summary** — balance, today and this month. It reads the ledger, so when an
+  app lock is set it renders a name and nothing else. This is not configurable:
+  a widget sits outside the lock, and a phone face-up on a table would
+  otherwise show its owner's balance to the room.
+- **QuickAdd** — a "+" that opens `osb://transaction/new`. It reads nothing, so
+  there is no figure to protect and demanding the lock is a preference rather
+  than a rule. `security.widgetLock` decides whether the tap lands on the
+  new-transaction screen or the lock screen first.
+
+The handler runs headless, without the React tree, so it cannot reach zustand
+or a live query. Anything it needs comes from SecureStore or a direct database
+read.
 
 ## Platform support
 

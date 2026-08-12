@@ -1,4 +1,4 @@
-import { fromMicros, type Micros } from './micros';
+import { fromMicros, microsFromRaw, type Micros } from './micros';
 
 export const DEFAULT_BASE_CURRENCY = 'UAH';
 
@@ -7,6 +7,30 @@ interface FormatOptions {
   signDisplay?: Intl.NumberFormatOptions['signDisplay'];
   maximumFractionDigits?: number;
 }
+
+const formatters = new Map<string, Intl.NumberFormat>();
+
+const formatterFor = (
+  locale: string,
+  currency: string,
+  signDisplay: Intl.NumberFormatOptions['signDisplay'],
+  maximumFractionDigits: number,
+): Intl.NumberFormat => {
+  const key = `${locale}|${currency}|${signDisplay}|${maximumFractionDigits}`;
+  const known = formatters.get(key);
+  if (known) return known;
+
+  const made = new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    signDisplay,
+    maximumFractionDigits,
+  });
+
+  formatters.set(key, made);
+
+  return made;
+};
 
 export const formatMoney = (
   amount: Micros,
@@ -19,14 +43,19 @@ export const formatMoney = (
     maximumFractionDigits = 2,
   } = options;
 
-  return new Intl.NumberFormat(locale, {
-    style: 'currency',
+  return formatterFor(
+    locale,
     currency,
     signDisplay,
-    minimumFractionDigits: 0,
     maximumFractionDigits,
-  }).format(fromMicros(amount));
+  ).format(fromMicros(amount));
 };
+
+export const formatUnsigned = (
+  amount: Micros,
+  currency: string,
+  options: FormatOptions = {},
+): string => formatMoney(microsFromRaw(Math.abs(amount)), currency, options);
 
 export const formatAmountInput = (amount: Micros): string =>
   fromMicros(amount).toFixed(2);

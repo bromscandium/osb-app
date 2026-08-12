@@ -1,0 +1,26 @@
+import { useTranslation } from 'react-i18next';
+
+import { Screen } from '@/components/layout/Screen';
+import { tabTitleKey } from '@/config/tab-config';
+import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { EmptyState } from '@/components/states/EmptyState';
+
+const ReportsScreen = () => {
+  const { t } = useTranslation();
+
+  return (
+    <Screen
+      edges={{ bottom: false }}
+      leading={<DrawerButton label={t('common.menu')} />}
+      title={t(tabTitleKey('reports'))}
+    >
+      <EmptyState
+        icon="ChartPie"
+        title={t('reports.empty')}
+        hint={t('reports.emptyHint')}
+      />
+    </Screen>
+  );
+};
+
+export default ReportsScreen;

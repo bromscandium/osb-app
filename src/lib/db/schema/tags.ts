@@ -1,6 +1,6 @@
 import { sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 
-import { primaryId } from './shared';
+import { boolean, primaryId } from './shared';
 
 export const tags = sqliteTable(
   'tags',
@@ -9,6 +9,7 @@ export const tags = sqliteTable(
     name: text('name').notNull(),
     color: text('color'),
     icon: text('icon'),
+    archived: boolean('archived'),
   },
   (table) => [uniqueIndex('tags_name_unique').on(table.name)],
 );

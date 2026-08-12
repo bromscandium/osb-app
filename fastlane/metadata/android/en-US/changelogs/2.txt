@@ -1,0 +1,9 @@
+The app lock now actually locks: biometrics no longer accept the device
+passcode, PINs are six digits, and wrong guesses back off. Erasing your data
+also removes exports, not only the database.
+
+Import reads whether a category is income or expense instead of making
+everything an expense, and importing twice no longer duplicates them.
+
+Search no longer freezes while you type, and balances update as soon as a
+transaction is saved.

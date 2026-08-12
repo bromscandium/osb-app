@@ -1,4 +1,4 @@
-# Store metadata
+/# Store metadata
 
 Google Play listing text, in the layout `fastlane supply` expects, so the
 listing is reviewed in pull requests rather than edited by hand in the console.
