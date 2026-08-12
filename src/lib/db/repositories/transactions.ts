@@ -23,10 +23,6 @@ interface Held {
   counterAmount: Micros | null;
 }
 
-/**
- * The rate is spent once, here, and kept with the row. Reading it again when a
- * balance is drawn made yesterday's spending move overnight.
- */
 const heldAmounts = async (
   values: TransactionValues,
   table: RateTable | null,
@@ -154,11 +150,6 @@ export const transactionListQuery = db
   .leftJoin(payees, eq(transactions.payeeId, payees.id))
   .orderBy(desc(transactions.occurredAt));
 
-/**
- * The columns a summary needs, without the per-row tag lookup. The calendar
- * and budgets read thousands of rows and never show a tag, and paying for that
- * subquery three times over is what made the app crawl.
- */
 export const transactionSummaryQuery = db
   .select({
     id: transactions.id,

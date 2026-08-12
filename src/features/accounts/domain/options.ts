@@ -12,17 +12,11 @@ export interface AccountRow {
 }
 
 export interface AccountOptionSettings {
-  /** Adds a leading entry standing for "any account", carrying this value. */
   anyValue?: string;
   anyLabel?: string;
   includeArchived?: boolean;
 }
 
-/**
- * Every picker that offers an account has to hide archived ones and show which
- * currency it holds. Five of them decided that separately, and two forgot the
- * currency.
- */
 export const accountOptions = (
   rows: readonly AccountRow[],
   settings: AccountOptionSettings = {},
@@ -45,10 +39,6 @@ export const accountOptions = (
   ];
 };
 
-/**
- * The same accounts, gathered under the type that holds them, so a picker can
- * show cash apart from bank rather than one long column of names.
- */
 export const accountSections = (
   rows: readonly AccountRow[],
   fallbackTitle: string,

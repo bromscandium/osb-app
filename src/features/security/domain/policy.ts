@@ -10,11 +10,6 @@ export const MAX_FREE_ATTEMPTS = 5;
 export const BACKOFF_STEP_MS = 30_000;
 export const MAX_BACKOFF_MS = 15 * 60_000;
 
-/**
- * How long the next attempt has to wait. A four-digit secret hashed once is
- * exhausted in microseconds offline, so the only thing standing between a
- * guesser and the ledger is how fast they may try.
- */
 export const backoffFor = (failures: number): number => {
   if (failures <= MAX_FREE_ATTEMPTS) return 0;
 

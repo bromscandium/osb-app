@@ -175,8 +175,6 @@ export const authenticate = async (reason: string): Promise<boolean> => {
 
   const result = await LocalAuthentication.authenticateAsync({
     promptMessage: reason,
-    // The device passcode is not the app's secret. Allowing it as a fallback
-    // hands the ledger to anyone who watched the phone being unlocked.
     disableDeviceFallback: true,
   });
 

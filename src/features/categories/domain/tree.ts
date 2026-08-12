@@ -118,20 +118,13 @@ export interface CategoryOption {
 
 export interface CategoryOptionSettings {
   excludeId?: string;
-  /** Adds a leading entry standing for "no category", carrying this value. */
   noneValue?: string;
   noneLabel?: string;
   hintFor?: (choice: ParentChoice) => string | undefined;
 }
 
-/** A figure space: as wide as a digit, and it survives text layout. */
 const INDENT = ' ';
 
-/**
- * The one place a category list becomes pickable options. Six screens built
- * this by hand and three of them had already drifted apart on the indent
- * alone, so the tree looked different depending on where you opened it.
- */
 export const categoryOptions = (
   all: readonly Category[],
   kind: CategoryKind,
@@ -156,11 +149,6 @@ export const categoryOptions = (
   ];
 };
 
-/**
- * A picker's worth of categories: one section per top-level parent, the parent
- * itself pickable at the head of its own section. A flat column of indented
- * names told you nothing about which branch you were in.
- */
 export const categoryPickerSections = (
   all: readonly Category[],
   kind: CategoryKind,

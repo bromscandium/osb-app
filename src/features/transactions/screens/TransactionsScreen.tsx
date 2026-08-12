@@ -99,8 +99,6 @@ const TransactionsScreen = () => {
             canLoadMore.current = true;
           }}
           onEndReached={() => {
-            // Without this gate the list keeps calling back while it settles,
-            // growing the window until the app runs out of memory.
             if (!canLoadMore.current) return;
             if (visible.length >= total) return;
 

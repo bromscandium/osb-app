@@ -20,7 +20,6 @@ export const CATEGORY_GROUP_EXPENSE = 3;
 export const mapCategoryKind = (groupId: number | null): CategoryKind =>
   groupId === CATEGORY_GROUP_INCOME ? 'income' : 'expense';
 
-/** Bluecoins keeps transfers and uncategorised as categories; we do not. */
 export const isRealCategory = (groupId: number | null): boolean =>
   groupId === CATEGORY_GROUP_INCOME || groupId === CATEGORY_GROUP_EXPENSE;
 

@@ -18,10 +18,6 @@ interface Props {
   onConfirm: () => void | Promise<void>;
 }
 
-/**
- * Asks for the secret itself, never biometrics: a face unlocked by anyone
- * standing over you is not a confirmation that you meant to do this.
- */
 export const SecretPrompt = ({
   visible,
   title,

@@ -14,10 +14,6 @@ interface Props {
   onConfirm: () => void | Promise<void>;
 }
 
-/**
- * Asks the secret when the app has one and merely confirms when it does not,
- * so every irreversible action is guarded the same way.
- */
 export const CustomGuard = ({
   visible,
   locked,

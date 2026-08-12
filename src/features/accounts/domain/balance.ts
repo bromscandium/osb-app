@@ -7,12 +7,6 @@ export interface BalanceInput {
   counterMovement: number;
 }
 
-/**
- * Every row already carries what it did to this account, in the money this
- * account holds, frozen at the rate of the day it was written. A balance is
- * therefore addition and nothing else. Reaching for today's rate here made
- * yesterday's spending drift overnight.
- */
 export const accountBalance = (input: BalanceInput): Micros =>
   microsFromRaw(
     Math.round(input.openingBalance + input.movement + input.counterMovement),

@@ -66,10 +66,6 @@ export const requiresCategory = (type: TransactionType): boolean =>
 export const requiresCounterAccount = (type: TransactionType): boolean =>
   type === 'transfer';
 
-/**
- * The rate a person typed, if they typed one that means anything. An empty box
- * means "use what the table says", not "one to one".
- */
 export const parsedRate = (input: string): number | null => {
   const value = Number(input.replace(',', '.'));
 

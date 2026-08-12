@@ -49,10 +49,6 @@ export interface SearchableRow extends TransactionRow {
 const normalise = (value: string): string =>
   value.toLocaleLowerCase().normalize('NFKD').trim();
 
-/**
- * The words a query is looking for, normalised once. Doing this per row meant
- * a two-thousand-row NFKD pass on every keystroke.
- */
 export const queryWords = (query: string): string[] =>
   normalise(query).split(/\s+/).filter(Boolean);
 

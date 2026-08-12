@@ -16,11 +16,6 @@ interface Props {
   onDelete?: () => void;
 }
 
-/**
- * The footer of every form and every editor dialog: the error, the save, and
- * whichever of archive, restore or delete the thing supports. Four dialogs
- * hand-rolled this because it had no delete case, and they drifted.
- */
 export const FormActions = ({
   submitLabel,
   onSubmit,

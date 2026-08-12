@@ -8,11 +8,6 @@ interface FormatOptions {
   maximumFractionDigits?: number;
 }
 
-/**
- * Building an Intl.NumberFormat costs far more than using one, and a list of
- * two thousand rows builds one per row per render. They are kept by the shape
- * that defines them.
- */
 const formatters = new Map<string, Intl.NumberFormat>();
 
 const formatterFor = (

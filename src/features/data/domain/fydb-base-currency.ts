@@ -5,11 +5,6 @@ export interface CurrencyTally {
 
 const CODE = /^[A-Za-z]{3}$/;
 
-/**
- * Bluecoins records the base currency in the first row of its settings table.
- * Counting which currency appears on the most accounts only guesses, and
- * guessed wrong for a ledger kept in euro but spent mostly in hryvnia.
- */
 export const fydbBaseCurrency = (
   declared: string | null,
   accounts: readonly CurrencyTally[],

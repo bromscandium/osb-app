@@ -179,6 +179,12 @@ A screen inside the tabs must not add the bottom inset itself: the tab bar
 already carries it, and adding it twice leaves a visible gap. A sheet must not
 add it either — the overlay does it for every sheet at once.
 
+**The keyboard is not an inset.** Edge to edge is on, so `adjustResize` in the
+manifest no longer shrinks the window when the keyboard opens — anything
+pinned to the bottom stays underneath it until it lifts itself. Chrome that
+floats at the foot of a screen watches the keyboard and translates up by
+whatever it covers beyond the room already left below.
+
 ## Layering
 
 ```
@@ -214,6 +220,12 @@ and staleness are configuration, not hand-written code.
 **UI state** — zustand, and only genuinely UI-level state: active filters,
 selected period, sheet open/closed. Never mirror database rows into a store.
 
+A local row read through TanStack Query is the same mistake as mirroring it
+into a store, and it fails the same way: three editors read an account, a
+category and a transaction that way, and each showed the row as it had been
+when it was last opened. Archiving an account and reopening it offered to
+archive it again. Local reads take `useLiveData` or `useLiveQuery`, always.
+
 ---
 
 ## Money
@@ -224,6 +236,14 @@ amount is expected fails to compile.
 
 Conversion happens **once, at the edge**: import, provider response, AI tool
 input, manual entry. Nothing in the middle of the app converts.
+
+**A rate is spent once and kept.** Every transaction stores `accountAmount` —
+what it did to its account, in the money that account holds, at the rate of the
+day it was written. A balance is therefore addition and reads no rate at all.
+Today's rate reaches net worth and nothing else, because a hryvnia account does
+not grow on a day nothing was spent. Reading the live rate at balance time is
+what made an account drift overnight and what let a missing rate table quietly
+count 76 koruna as 76 euro.
 
 ```ts
 const amount = toMicros(12.5);

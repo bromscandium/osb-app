@@ -13,7 +13,6 @@ import { SPACE, LAYOUT } from '@/config/spacing';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { useTheme } from '@/lib/theme';
 
-/** Far past any keyboard, so the ramp past it stays one to one. */
 const LIFT_SPAN = 2000;
 
 interface Props {
@@ -45,11 +44,6 @@ export const SearchBar = ({
   const chrome = useBottomSpace();
   const footing = chrome ?? insets.bottom;
 
-  /**
-   * Edge to edge means the window no longer shrinks for the keyboard, so a bar
-   * pinned to the bottom sits underneath it until it is lifted by hand. It
-   * rises by whatever the keyboard covers beyond the room already left below.
-   */
   const style = {
     paddingBottom: SPACE.inline + footing,
     transform: [

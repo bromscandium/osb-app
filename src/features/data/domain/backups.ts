@@ -12,7 +12,6 @@ import { sqliteDirectory } from './staging';
 
 export const BACKUP_FOLDER = 'backups';
 
-/** Enough history to undo a bad week, without the folder growing forever. */
 const KEEP = 20;
 
 export interface BackupEntry {
@@ -22,12 +21,6 @@ export interface BackupEntry {
   file: File;
 }
 
-/**
- * One folder inside the app's own storage holds every backup, so restoring is
- * a matter of picking from a list rather than hunting for a file. It survives
- * updates and is gone on uninstall, which is exactly why exporting a copy
- * elsewhere stays a separate thing.
- */
 export const backupDirectory = (): Directory => {
   const directory = new Directory(Paths.document, BACKUP_FOLDER);
   if (!directory.exists) directory.create({ intermediates: true });

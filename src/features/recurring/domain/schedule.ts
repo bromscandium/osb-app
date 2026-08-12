@@ -47,11 +47,6 @@ export interface Schedule {
 
 const MAX_CATCH_UP = 60;
 
-/**
- * Every run that is due up to now, oldest first. A schedule that was not
- * opened for months still owes each of its payments, so the run has to catch
- * up rather than only post the latest one.
- */
 export const dueRuns = (schedule: Schedule, now: Date): Date[] => {
   const runs: Date[] = [];
 

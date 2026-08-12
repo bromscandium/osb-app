@@ -1,10 +1,3 @@
-/**
- * Every currency the app will offer, with an English name to fall back on.
- * The picker used to list only what a rate fetch or an import had put in the
- * ledger, so a device that had never reached the network offered five codes
- * and no way to choose a sixth. Hermes ships no table of display names, so the
- * name here is the primary path, not the spare.
- */
 export const FIAT_CURRENCIES: readonly (readonly [string, string])[] = [
   ['AED', 'United Arab Emirates Dirham'],
   ['AFN', 'Afghan Afghani'],

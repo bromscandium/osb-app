@@ -89,11 +89,6 @@ export interface PostedSummary {
   schedules: number;
 }
 
-/**
- * Writes every payment that came due while the app was closed. Only schedules
- * marked to post automatically are written; the rest keep their due date so
- * the screen can offer them.
- */
 export const postDueRecurrences = async (
   now = new Date(),
 ): Promise<PostedSummary> => {

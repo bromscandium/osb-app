@@ -1,8 +1,3 @@
-/**
- * SQLite commits every statement on its own and each commit wakes every live
- * query, so an import is written in batches rather than row by row. The size
- * is capped by how many parameters one statement may bind.
- */
 export const MAX_BOUND_PARAMETERS = 2400;
 
 export const batchSize = (columns: number, ceiling = 100): number =>

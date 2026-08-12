@@ -65,7 +65,6 @@ export const windowContains = (window: Window, iso: string): boolean => {
   return at >= window.from.getTime() && at <= window.to.getTime();
 };
 
-/** 0 when nothing is spent, 1 when the budget is exactly used up, above 1 over. */
 export const budgetProgress = (spent: number, amount: number): number =>
   amount === 0 ? 0 : Math.abs(spent) / Math.abs(amount);
 

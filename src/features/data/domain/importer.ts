@@ -36,10 +36,6 @@ const IMPORT_FILE = 'osb-import.db';
 
 type NamedTable = typeof payees | typeof tags;
 
-/**
- * What already exists, read once. Asking the database per row turned a
- * thousand items into a thousand round trips.
- */
 const existingNames = async (table: NamedTable): Promise<Map<string, string>> =>
   new Map(
     (await db.select({ id: table.id, name: table.name }).from(table)).map(
