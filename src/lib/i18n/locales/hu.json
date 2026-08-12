@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Nincs címke",
     "created": "Tétel hozzáadva",
     "updated": "Tétel frissítve",
-    "deleted": "Tétel törölve"
+    "deleted": "Tétel törölve",
+    "rate": "Árfolyam",
+    "rateHint": "1 {{from}} ennyi {{to}}"
   },
   "accounts": {
     "title": "Számlák",

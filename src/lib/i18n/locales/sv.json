@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Inga etiketter",
     "created": "Transaktion tillagd",
     "updated": "Transaktion uppdaterad",
-    "deleted": "Transaktion borttagen"
+    "deleted": "Transaktion borttagen",
+    "rate": "Växelkurs",
+    "rateHint": "1 {{from}} i {{to}}"
   },
   "accounts": {
     "title": "Konton",

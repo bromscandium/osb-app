@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Sin etiquetas",
     "created": "Movimiento añadido",
     "updated": "Movimiento actualizado",
-    "deleted": "Movimiento eliminado"
+    "deleted": "Movimiento eliminado",
+    "rate": "Tipo de cambio",
+    "rateHint": "1 {{from}} en {{to}}"
   },
   "accounts": {
     "title": "Cuentas",

@@ -117,7 +117,9 @@
     "tagsPlaceholder": "No tags",
     "created": "Transaction added",
     "updated": "Transaction updated",
-    "deleted": "Transaction deleted"
+    "deleted": "Transaction deleted",
+    "rate": "Exchange rate",
+    "rateHint": "1 {{from}} in {{to}}"
   },
   "accounts": {
     "title": "Accounts",

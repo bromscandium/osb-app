@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Etiket yok",
     "created": "İşlem eklendi",
     "updated": "İşlem güncellendi",
-    "deleted": "İşlem silindi"
+    "deleted": "İşlem silindi",
+    "rate": "Döviz kuru",
+    "rateHint": "{{to}} cinsinden 1 {{from}}"
   },
   "accounts": {
     "title": "Hesaplar",

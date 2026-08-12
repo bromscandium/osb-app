@@ -70,6 +70,7 @@ const EditTransactionScreen = () => {
           categoryId: data.categoryId,
           payeeName: '',
           note: data.note ?? '',
+          rate: '',
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}

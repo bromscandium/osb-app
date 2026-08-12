@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Aucune étiquette",
     "created": "Opération ajoutée",
     "updated": "Opération mise à jour",
-    "deleted": "Opération supprimée"
+    "deleted": "Opération supprimée",
+    "rate": "Taux de change",
+    "rateHint": "1 {{from}} en {{to}}"
   },
   "accounts": {
     "title": "Comptes",

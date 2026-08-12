@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Keine Schlagwörter",
     "created": "Buchung hinzugefügt",
     "updated": "Buchung aktualisiert",
-    "deleted": "Buchung gelöscht"
+    "deleted": "Buchung gelöscht",
+    "rate": "Wechselkurs",
+    "rateHint": "1 {{from}} in {{to}}"
   },
   "accounts": {
     "title": "Konten",

@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Bez štítkov",
     "created": "Transakcia pridaná",
     "updated": "Transakcia upravená",
-    "deleted": "Transakcia odstránená"
+    "deleted": "Transakcia odstránená",
+    "rate": "Výmenný kurz",
+    "rateHint": "1 {{from}} v {{to}}"
   },
   "accounts": {
     "title": "Účty",

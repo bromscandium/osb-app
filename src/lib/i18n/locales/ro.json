@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Fără etichete",
     "created": "Tranzacție adăugată",
     "updated": "Tranzacție actualizată",
-    "deleted": "Tranzacție ștearsă"
+    "deleted": "Tranzacție ștearsă",
+    "rate": "Curs valutar",
+    "rateHint": "1 {{from}} în {{to}}"
   },
   "accounts": {
     "title": "Conturi",

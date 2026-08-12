@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Không có thẻ",
     "created": "Đã thêm giao dịch",
     "updated": "Đã cập nhật giao dịch",
-    "deleted": "Đã xoá giao dịch"
+    "deleted": "Đã xoá giao dịch",
+    "rate": "Tỷ giá",
+    "rateHint": "1 {{from}} theo {{to}}"
   },
   "accounts": {
     "title": "Tài khoản",

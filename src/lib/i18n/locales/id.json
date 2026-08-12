@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Tanpa tag",
     "created": "Transaksi ditambahkan",
     "updated": "Transaksi diperbarui",
-    "deleted": "Transaksi dihapus"
+    "deleted": "Transaksi dihapus",
+    "rate": "Nilai tukar",
+    "rateHint": "1 {{from}} dalam {{to}}"
   },
   "accounts": {
     "title": "Akun",

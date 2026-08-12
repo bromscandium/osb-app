@@ -46,12 +46,15 @@ const heldAmounts = async (
     ? (currencyOf.get(values.counterAccountId) ?? values.currency)
     : null;
 
+  const rateTo = (currency: string) =>
+    values.rate ?? rateBetween(values.currency, currency, table);
+
   return {
     accountAmount: inAccountCurrency({
       amount: values.amount,
       currency: values.currency,
       accountCurrency: own,
-      rate: rateBetween(values.currency, own, table),
+      rate: rateTo(own),
     }),
     counterAmount:
       counter === null
@@ -60,7 +63,7 @@ const heldAmounts = async (
             amount: -Number(values.amount),
             currency: values.currency,
             accountCurrency: counter,
-            rate: rateBetween(values.currency, counter, table),
+            rate: rateTo(counter),
           }),
   };
 };

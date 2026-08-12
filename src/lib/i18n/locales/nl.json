@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Geen labels",
     "created": "Boeking toegevoegd",
     "updated": "Boeking bijgewerkt",
-    "deleted": "Boeking verwijderd"
+    "deleted": "Boeking verwijderd",
+    "rate": "Wisselkoers",
+    "rateHint": "1 {{from}} in {{to}}"
   },
   "accounts": {
     "title": "Rekeningen",

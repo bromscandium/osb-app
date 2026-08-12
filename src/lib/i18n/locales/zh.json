@@ -117,7 +117,9 @@
     "tagsPlaceholder": "没有标签",
     "created": "已添加交易",
     "updated": "已更新交易",
-    "deleted": "已删除交易"
+    "deleted": "已删除交易",
+    "rate": "汇率",
+    "rateHint": "1 {{from}} 兑 {{to}}"
   },
   "accounts": {
     "title": "账户",

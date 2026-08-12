@@ -14,6 +14,7 @@ export const draftSchema = z
     categoryId: z.string().nullable(),
     payeeName: z.string().nullable(),
     note: z.string().nullable(),
+    rate: z.number().positive().nullable(),
   })
   .refine(
     (draft) => draft.type !== 'transfer' || draft.counterAccountId !== null,
@@ -36,6 +37,7 @@ export interface TransactionValues {
   counterAccountId: string | null;
   categoryId: string | null;
   note: string | null;
+  rate: number | null;
 }
 
 export const signedAmount = (type: TransactionType, amount: number): Micros => {
@@ -55,6 +57,7 @@ export const toTransactionValues = (
   counterAccountId: draft.type === 'transfer' ? draft.counterAccountId : null,
   categoryId: draft.type === 'transfer' ? null : draft.categoryId,
   note: draft.note?.trim() ? draft.note.trim() : null,
+  rate: draft.rate,
 });
 
 export const requiresCategory = (type: TransactionType): boolean =>
@@ -62,3 +65,13 @@ export const requiresCategory = (type: TransactionType): boolean =>
 
 export const requiresCounterAccount = (type: TransactionType): boolean =>
   type === 'transfer';
+
+/**
+ * The rate a person typed, if they typed one that means anything. An empty box
+ * means "use what the table says", not "one to one".
+ */
+export const parsedRate = (input: string): number | null => {
+  const value = Number(input.replace(',', '.'));
+
+  return Number.isFinite(value) && value > 0 ? value : null;
+};

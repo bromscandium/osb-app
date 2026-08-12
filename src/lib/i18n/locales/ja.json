@@ -117,7 +117,9 @@
     "tagsPlaceholder": "タグなし",
     "created": "取引を追加しました",
     "updated": "取引を更新しました",
-    "deleted": "取引を削除しました"
+    "deleted": "取引を削除しました",
+    "rate": "為替レート",
+    "rateHint": "1 {{from}} = {{to}}"
   },
   "accounts": {
     "title": "口座",

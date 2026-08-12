@@ -7,6 +7,7 @@ import {
   signedAmount,
   toTransactionValues,
   type TransactionDraft,
+  parsedRate,
 } from '@/features/transactions/domain/draft';
 import { fromMicros, toMicros } from '@/lib/money';
 
@@ -19,6 +20,7 @@ const draft = (
   occurredAt: '2026-08-03T09:12:44.000Z',
   accountId: 'account-1',
   counterAccountId: null,
+  rate: null,
   categoryId: 'category-1',
   payeeName: null,
   note: null,
@@ -135,5 +137,26 @@ describe('field requirements', () => {
   it('asks for a counter account only on a transfer', () => {
     expect(requiresCounterAccount('transfer')).toBe(true);
     expect(requiresCounterAccount('expense')).toBe(false);
+  });
+});
+
+describe('parsedRate', () => {
+  it('reads a rate someone typed', () => {
+    expect(parsedRate('48.5')).toBe(48.5);
+  });
+
+  it('accepts the comma a European keyboard gives', () => {
+    expect(parsedRate('48,5')).toBe(48.5);
+  });
+
+  it('treats an empty box as no opinion, not as one to one', () => {
+    expect(parsedRate('')).toBeNull();
+    expect(parsedRate('   ')).toBeNull();
+  });
+
+  it('refuses a rate that would erase the amount', () => {
+    for (const input of ['0', '-3', 'abc']) {
+      expect(parsedRate(input)).toBeNull();
+    }
   });
 });

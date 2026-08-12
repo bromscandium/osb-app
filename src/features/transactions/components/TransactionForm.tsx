@@ -24,10 +24,13 @@ import { Text } from '@/components/ui/Text';
 import {
   draftSchema,
   requiresCategory,
+  parsedRate,
   toTransactionValues,
   type TransactionDraft,
 } from '../domain/draft';
 import { transactionTypes, type TransactionType } from '@/lib/db';
+import { rateBetween } from '@/features/rates/domain/api';
+import { useRatesStore } from '@/store/rates';
 
 export interface FormState {
   type: TransactionType;
@@ -39,6 +42,7 @@ export interface FormState {
   categoryId: string | null;
   payeeName: string;
   note: string;
+  rate: string;
 }
 
 interface Props {
@@ -99,6 +103,16 @@ export const TransactionForm = ({
     kind: form.type === 'income' ? 'income' : 'expense',
   });
 
+  const accountCurrency =
+    accountOptions.find((option) => option.value === form.accountId)?.hint ??
+    null;
+
+  const suggestedRate = rateBetween(
+    form.currency,
+    accountCurrency ?? form.currency,
+    useRatesStore((state) => state.table),
+  );
+
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: '' }));
@@ -137,6 +151,7 @@ export const TransactionForm = ({
       categoryId: form.categoryId,
       payeeName: form.payeeName || null,
       note: form.note || null,
+      rate: parsedRate(form.rate),
     };
 
     const parsed = draftSchema.safeParse(draft);
@@ -195,6 +210,8 @@ export const TransactionForm = ({
             accountSections={accountSections}
             categorySections={categorySections}
             currencyOptions={currencyOptions}
+            accountCurrency={accountCurrency}
+            suggestedRate={suggestedRate}
             tagOptions={tagOptions}
             tagIds={tagIds}
             onTagsChange={onTagsChange}

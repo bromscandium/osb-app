@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { Option, OptionSection } from '@/components/choice/OptionList';
 import { Field } from '@/components/fields/Field';
 import { GridPickerField } from '@/components/fields/GridPickerField';
+import { RateField } from '@/components/fields/RateField';
 import { PickerField } from '@/components/fields/PickerField';
 import { TagField } from '@/components/fields/TagField';
 import type { TagOption } from '@/hooks/useLedgerOptions';
@@ -18,6 +19,8 @@ interface Props {
   accountSections: OptionSection<string>[];
   categorySections: OptionSection<string>[];
   currencyOptions: Option<string>[];
+  accountCurrency: string | null;
+  suggestedRate: number;
   tagOptions: TagOption[];
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
@@ -34,6 +37,8 @@ export const TransactionDetailFields = ({
   accountSections,
   categorySections,
   currencyOptions,
+  accountCurrency,
+  suggestedRate,
   tagOptions,
   tagIds = [],
   onTagsChange,
@@ -68,6 +73,21 @@ export const TransactionDetailFields = ({
         value={form.currency}
         onChange={onCurrencyChange}
       />
+
+      {accountCurrency && accountCurrency !== form.currency ? (
+        <RateField
+          label={t('transactions.rate')}
+          hint={t('transactions.rateHint', {
+            from: form.currency,
+            to: accountCurrency,
+          })}
+          value={form.rate}
+          placeholder={String(suggestedRate)}
+          fetchLabel={t('rates.refresh')}
+          onChange={(value) => onChange('rate', value)}
+          onFetch={() => onChange('rate', String(suggestedRate))}
+        />
+      ) : null}
 
       {requiresCounterAccount(form.type) ? (
         <GridPickerField

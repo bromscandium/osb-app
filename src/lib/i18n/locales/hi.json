@@ -117,7 +117,9 @@
     "tagsPlaceholder": "कोई टैग नहीं",
     "created": "लेन-देन जोड़ा गया",
     "updated": "लेन-देन बदला गया",
-    "deleted": "लेन-देन हटाया गया"
+    "deleted": "लेन-देन हटाया गया",
+    "rate": "विनिमय दर",
+    "rateHint": "1 {{from}} में {{to}}"
   },
   "accounts": {
     "title": "खाते",

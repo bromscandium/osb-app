@@ -117,7 +117,9 @@
     "tagsPlaceholder": "Bez tagów",
     "created": "Dodano transakcję",
     "updated": "Zaktualizowano transakcję",
-    "deleted": "Usunięto transakcję"
+    "deleted": "Usunięto transakcję",
+    "rate": "Kurs wymiany",
+    "rateHint": "1 {{from}} w {{to}}"
   },
   "accounts": {
     "title": "Konta",
