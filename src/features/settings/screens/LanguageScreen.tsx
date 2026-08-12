@@ -54,6 +54,7 @@ const LanguageScreen = () => {
             paddingHorizontal: SPACE.screenX,
             paddingBottom: bottomSpace,
           }}
+          scrollIndicatorInsets={{ bottom: bottomSpace }}
           renderItem={({ item }) => (
             <SelectRow
               name={item.label}

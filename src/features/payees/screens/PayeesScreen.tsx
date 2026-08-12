@@ -30,6 +30,8 @@ import {
 import { PayeeEditor } from '../components/PayeeEditor';
 import { emptyPayeeDraft, NO_CATEGORY, type PayeeDraft } from '../domain/draft';
 
+const PAGE_SIZE = 40;
+
 const PayeesScreen = () => {
   const { t } = useTranslation();
   const bottomSpace = useListBottomSpace();
@@ -45,10 +47,19 @@ const PayeesScreen = () => {
   );
 
   const [query, setQuery] = useState('');
+  const [shown, setShown] = useState(PAGE_SIZE);
   const [seen, setSeen] = useState<SectionKind>('expense');
   const [draft, setDraft] = useState<PayeeDraft | null>(null);
   const [error, setError] = useState('');
   const [kind, setKind] = useState<CategoryKind>('expense');
+
+  const narrowing = `${query}|${seen}`;
+  const [narrowed, setNarrowed] = useState(narrowing);
+
+  if (narrowed !== narrowing) {
+    setNarrowed(narrowing);
+    setShown(PAGE_SIZE);
+  }
 
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -136,12 +147,19 @@ const PayeesScreen = () => {
         />
       ) : (
         <FlatList
-          data={rows}
+          data={rows.slice(0, shown)}
           keyExtractor={(item) => item.id}
+          initialNumToRender={12}
+          maxToRenderPerBatch={12}
+          windowSize={7}
+          removeClippedSubviews
+          onEndReachedThreshold={0.4}
+          onEndReached={() => setShown((current) => current + PAGE_SIZE)}
           contentContainerStyle={{
             paddingHorizontal: SPACE.screenX,
             paddingBottom: bottomSpace,
           }}
+          scrollIndicatorInsets={{ bottom: bottomSpace }}
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}

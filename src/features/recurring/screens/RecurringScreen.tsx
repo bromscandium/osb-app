@@ -66,6 +66,7 @@ const RecurringScreen = () => {
             paddingHorizontal: SPACE.screenX,
             paddingBottom: bottomSpace,
           }}
+          scrollIndicatorInsets={{ bottom: bottomSpace }}
           renderItem={({ item }) => {
             const template = item.template as RecurrenceTemplate;
 

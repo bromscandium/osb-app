@@ -446,7 +446,8 @@
     "cloud": "Cloud",
     "translationNotice": "Tieto preklady vznikli s pomocou umelej inteligencie. Ak si všimnete chybu, napíšte nám.",
     "apiKeys": "Kľúče API",
-    "apiKeysHint": "Všetky kľúče, ktoré aplikácia môže použiť, ležia tu, v úložisku kľúčov zariadenia. Žiadny sa s ňou nedodáva."
+    "apiKeysHint": "Všetky kľúče, ktoré aplikácia môže použiť, ležia tu, v úložisku kľúčov zariadenia. Žiadny sa s ňou nedodáva.",
+    "help": "Pomocník"
   },
   "about": {
     "author": "Autor",

@@ -94,6 +94,7 @@ const BudgetsScreen = () => {
             paddingHorizontal: SPACE.screenX,
             paddingBottom: bottomSpace,
           }}
+          scrollIndicatorInsets={{ bottom: bottomSpace }}
           renderItem={({ item }) => (
             <BudgetRow
               name={categoryLabel(item.categoryId, item.categoryName ?? '', t)}

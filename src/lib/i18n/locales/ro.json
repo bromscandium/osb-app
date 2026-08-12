@@ -440,7 +440,8 @@
     "cloud": "Cloud",
     "translationNotice": "Aceste traduceri au fost făcute cu ajutorul inteligenței artificiale. Dacă observi o greșeală, scrie-ne.",
     "apiKeys": "Chei API",
-    "apiKeysHint": "Toate cheile pe care aplicația le poate folosi stau aici, în depozitul de chei al dispozitivului. Niciuna nu pleacă odată cu ea."
+    "apiKeysHint": "Toate cheile pe care aplicația le poate folosi stau aici, în depozitul de chei al dispozitivului. Niciuna nu pleacă odată cu ea.",
+    "help": "Ajutor"
   },
   "about": {
     "author": "Autor",

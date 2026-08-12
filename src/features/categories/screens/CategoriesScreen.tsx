@@ -98,7 +98,8 @@ const CategoriesScreen = () => {
                   paddingHorizontal: SPACE.screenX,
                   paddingBottom: bottomSpace,
                 }}
-                stickySectionHeadersEnabled={false}
+                scrollIndicatorInsets={{ bottom: bottomSpace }}
+                stickySectionHeadersEnabled
                 renderSectionHeader={({ section }) => (
                   <CategoryTreeRow
                     heading

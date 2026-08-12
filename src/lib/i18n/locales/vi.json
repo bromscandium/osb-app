@@ -428,7 +428,8 @@
     "cloud": "Đám mây",
     "translationNotice": "Bản dịch này được làm với sự trợ giúp của AI. Nếu bạn thấy chỗ nào chưa đúng, xin hãy viết cho chúng tôi.",
     "apiKeys": "Khoá API",
-    "apiKeysHint": "Mọi khoá mà ứng dụng có thể dùng đều ở đây, trong kho khoá của máy. Không khoá nào đi kèm ứng dụng."
+    "apiKeysHint": "Mọi khoá mà ứng dụng có thể dùng đều ở đây, trong kho khoá của máy. Không khoá nào đi kèm ứng dụng.",
+    "help": "Trợ giúp"
   },
   "about": {
     "author": "Tác giả",

@@ -446,7 +446,8 @@
     "cloud": "Chmura",
     "translationNotice": "Te tłumaczenia powstały z pomocą sztucznej inteligencji. Jeśli zauważysz błąd, napisz do nas.",
     "apiKeys": "Klucze API",
-    "apiKeysHint": "Wszystkie klucze, z których aplikacja może korzystać, leżą tutaj, w magazynie kluczy urządzenia. Żaden nie jedzie razem z nią."
+    "apiKeysHint": "Wszystkie klucze, z których aplikacja może korzystać, leżą tutaj, w magazynie kluczy urządzenia. Żaden nie jedzie razem z nią.",
+    "help": "Pomoc"
   },
   "about": {
     "author": "Autor",

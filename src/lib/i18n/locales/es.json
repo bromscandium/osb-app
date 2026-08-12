@@ -440,7 +440,8 @@
     "cloud": "Nube",
     "translationNotice": "Estas traducciones se hicieron con ayuda de IA. Si detectas un error, escríbenos.",
     "apiKeys": "Claves de API",
-    "apiKeysHint": "Todas las claves que la aplicación puede usar están aquí, en el almacén del dispositivo. Ninguna viaja con la aplicación."
+    "apiKeysHint": "Todas las claves que la aplicación puede usar están aquí, en el almacén del dispositivo. Ninguna viaja con la aplicación.",
+    "help": "Ayuda"
   },
   "about": {
     "author": "Autor",

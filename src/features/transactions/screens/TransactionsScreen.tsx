@@ -95,6 +95,7 @@ const TransactionsScreen = () => {
             paddingHorizontal: SPACE.screenX,
             paddingBottom: bottomSpace,
           }}
+          scrollIndicatorInsets={{ bottom: bottomSpace }}
           stickySectionHeadersEnabled={false}
           initialNumToRender={12}
           maxToRenderPerBatch={12}

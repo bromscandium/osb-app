@@ -115,7 +115,8 @@ const AccountsScreen = () => {
             paddingHorizontal: SPACE.screenX,
             paddingBottom: bottomSpace,
           }}
-          stickySectionHeadersEnabled={false}
+          scrollIndicatorInsets={{ bottom: bottomSpace }}
+          stickySectionHeadersEnabled
           ListHeaderComponent={
             <Card className="mb-2 mt-2">
               <Text variant="label" tone="muted">

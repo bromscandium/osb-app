@@ -133,6 +133,7 @@ const CalendarScreen = () => {
             paddingHorizontal: SPACE.screenX,
             paddingBottom: bottomSpace,
           }}
+          scrollIndicatorInsets={{ bottom: bottomSpace }}
           renderItem={({ item }) => (
             <TransactionListRow
               row={item}

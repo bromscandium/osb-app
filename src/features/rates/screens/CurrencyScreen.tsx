@@ -117,6 +117,7 @@ const CurrencyScreen = () => {
             paddingHorizontal: SPACE.screenX,
             paddingBottom: bottomSpace,
           }}
+          scrollIndicatorInsets={{ bottom: bottomSpace }}
           ListHeaderComponent={
             <Text variant="caption" className="pb-2 pt-3">
               {updated}

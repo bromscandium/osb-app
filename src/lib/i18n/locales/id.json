@@ -428,7 +428,8 @@
     "cloud": "Awan",
     "translationNotice": "Terjemahan ini dibuat dengan bantuan AI. Jika Anda menemukan kekeliruan, silakan tulis kepada kami.",
     "apiKeys": "Kunci API",
-    "apiKeysHint": "Setiap kunci yang bisa dipakai aplikasi ada di sini, di brankas kunci perangkat. Tidak ada yang ikut dalam aplikasi."
+    "apiKeysHint": "Setiap kunci yang bisa dipakai aplikasi ada di sini, di brankas kunci perangkat. Tidak ada yang ikut dalam aplikasi.",
+    "help": "Bantuan"
   },
   "about": {
     "author": "Penulis",

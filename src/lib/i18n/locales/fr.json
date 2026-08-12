@@ -440,7 +440,8 @@
     "cloud": "Nuage",
     "translationNotice": "Ces traductions ont été faites avec l’aide de l’IA. Si vous repérez une erreur, écrivez-nous.",
     "apiKeys": "Clés d’API",
-    "apiKeysHint": "Toutes les clés que l’application peut utiliser sont ici, dans le magasin de clés de l’appareil. Aucune n’est livrée avec elle."
+    "apiKeysHint": "Toutes les clés que l’application peut utiliser sont ici, dans le magasin de clés de l’appareil. Aucune n’est livrée avec elle.",
+    "help": "Aide"
   },
   "about": {
     "author": "Auteur",

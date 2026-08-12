@@ -88,6 +88,7 @@ const TagsScreen = () => {
             paddingHorizontal: SPACE.screenX,
             paddingBottom: bottomSpace,
           }}
+          scrollIndicatorInsets={{ bottom: bottomSpace }}
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}

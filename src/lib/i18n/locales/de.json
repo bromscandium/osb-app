@@ -434,7 +434,8 @@
     "cloud": "Cloud",
     "translationNotice": "Diese Übersetzungen sind mit Hilfe von KI entstanden. Wenn dir ein Fehler auffällt, schreib uns bitte.",
     "apiKeys": "API-Schlüssel",
-    "apiKeysHint": "Jeder Schlüssel, den die App nutzen kann, liegt hier im Schlüsselspeicher des Geräts. Keiner wird mitgeliefert."
+    "apiKeysHint": "Jeder Schlüssel, den die App nutzen kann, liegt hier im Schlüsselspeicher des Geräts. Keiner wird mitgeliefert.",
+    "help": "Hilfe"
   },
   "about": {
     "author": "Autor",

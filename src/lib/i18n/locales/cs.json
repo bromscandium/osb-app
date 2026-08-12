@@ -446,7 +446,8 @@
     "cloud": "Cloud",
     "translationNotice": "Tyto překlady vznikly s pomocí umělé inteligence. Když si všimnete chyby, napište nám.",
     "apiKeys": "Klíče API",
-    "apiKeysHint": "Všechny klíče, které aplikace může použít, leží tady, v úložišti klíčů zařízení. Žádný se s ní nedodává."
+    "apiKeysHint": "Všechny klíče, které aplikace může použít, leží tady, v úložišti klíčů zařízení. Žádný se s ní nedodává.",
+    "help": "Nápověda"
   },
   "about": {
     "author": "Autor",

@@ -27,11 +27,7 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         icon: 'LayoutDashboard',
       },
       { name: '(connect)/ai', labelKey: 'settings.ai', icon: 'Bot' },
-      {
-        name: '(connect)/cloud',
-        labelKey: 'settings.cloud',
-        icon: 'DatabaseBackup',
-      },
+      { name: '(connect)/banks', labelKey: 'tabs.banks', icon: 'Landmark' },
     ],
   },
   {
@@ -39,7 +35,6 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     titleKey: 'settings.organisation',
     entries: [
       { name: '(library)/accounts', labelKey: 'tabs.accounts', icon: 'Wallet' },
-      { name: '(connect)/banks', labelKey: 'tabs.banks', icon: 'Landmark' },
       {
         name: '(library)/categories',
         labelKey: 'settings.categories',
@@ -68,6 +63,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         labelKey: 'settings.importExport',
         icon: 'FileUp',
       },
+      {
+        name: '(connect)/cloud',
+        labelKey: 'settings.cloud',
+        icon: 'Cloud',
+      },
     ],
   },
   {
@@ -94,6 +94,12 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         labelKey: 'settings.language',
         icon: 'Globe',
       },
+    ],
+  },
+  {
+    key: 'help',
+    titleKey: 'settings.help',
+    entries: [
       { name: '(settings)/faq', labelKey: 'settings.faq', icon: 'BookOpen' },
       { name: '(settings)/about', labelKey: 'settings.about', icon: 'Info' },
     ],
