@@ -1,5 +1,6 @@
 module.exports = {
   preset: 'jest-expo',
+  resolver: 'react-native-worklets/jest/resolver',
   roots: ['<rootDir>/tests/components'],
   setupFilesAfterEnv: ['<rootDir>/tests/components/setup.ts'],
   testMatch: ['<rootDir>/tests/components/**/*.test.tsx'],

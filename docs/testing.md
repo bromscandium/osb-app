@@ -205,3 +205,18 @@ as committed.**
 - **The importer against a real `.fydb`.** Verified by hand against a real
   backup, not by a test — the file is personal and cannot go in the repository.
   A synthesised one would only test the synthesiser.
+
+## Reanimated under Jest
+
+Component tests resolve `react-native-worklets` through the resolver the
+package ships:
+
+```js
+resolver: 'react-native-worklets/jest/resolver';
+```
+
+Without it, importing anything that reaches Reanimated fails at collection with
+`Cannot read properties of undefined (reading 'loadUnpackers')` — the native
+worklets module is pulled in instead of its web implementation, and no amount
+of `jest.mock('react-native-reanimated')` helps, because the mock itself
+imports worklets.

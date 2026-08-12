@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EntityRow } from '@/components/rows/EntityRow';
@@ -151,6 +152,9 @@ const PayeesScreen = () => {
           removeClippedSubviews
           onEndReachedThreshold={0.4}
           onEndReached={() => setShown((current) => current + PAGE_SIZE)}
+          ListFooterComponent={
+            <ListFooterLoader visible={rows.length > shown} />
+          }
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}

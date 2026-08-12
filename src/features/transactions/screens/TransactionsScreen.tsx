@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Loader } from '@/components/feedback/Loader';
+import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
@@ -105,11 +105,7 @@ const TransactionsScreen = () => {
             showMore();
           }}
           ListFooterComponent={
-            total > visible.length ? (
-              <View className="items-center py-4">
-                <Loader size={28} />
-              </View>
-            ) : null
+            <ListFooterLoader visible={total > visible.length} />
           }
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"

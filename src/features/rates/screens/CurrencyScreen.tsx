@@ -5,6 +5,7 @@ import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { SearchBar } from '@/components/choice/SearchBar';
+import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { useToast } from '@/components/overlays/Toast';
@@ -132,6 +133,9 @@ const CurrencyScreen = () => {
           removeClippedSubviews
           onEndReachedThreshold={0.4}
           onEndReached={() => setShown((current) => current + PAGE_SIZE)}
+          ListFooterComponent={
+            <ListFooterLoader visible={listed.length > shown} />
+          }
           ListHeaderComponent={
             <Text variant="caption" className="pb-2 pt-3">
               {updated}
