@@ -25,6 +25,7 @@ import {
 } from '@/lib/db/repositories/recurrences';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
+import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
 const emptyDraft = (): RecurrenceDraft => ({
   id: null,
@@ -41,6 +42,7 @@ const emptyDraft = (): RecurrenceDraft => ({
 
 const RecurringScreen = () => {
   const { t, i18n } = useTranslation();
+  const bottomSpace = useListBottomSpace();
   const toast = useToast();
 
   const { data } = useLiveQuery(recurrenceListQuery);
@@ -61,6 +63,7 @@ const RecurringScreen = () => {
           data={rows}
           keyExtractor={(item) => item.id}
           contentContainerClassName={LAYOUT.listContent}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           renderItem={({ item }) => {
             const template = item.template as RecurrenceTemplate;
 

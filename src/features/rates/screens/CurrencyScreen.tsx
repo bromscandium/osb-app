@@ -12,6 +12,7 @@ import { SelectRow } from '@/components/rows/SelectRow';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
+import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 import {
   assetKinds,
   METALS,
@@ -37,6 +38,7 @@ const readable = (rate: number): string =>
 
 const CurrencyScreen = () => {
   const { t, i18n } = useTranslation();
+  const bottomSpace = useListBottomSpace();
   const toast = useToast();
 
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
@@ -112,6 +114,7 @@ const CurrencyScreen = () => {
           data={listed}
           keyExtractor={(item) => item.code}
           contentContainerClassName={LAYOUT.listContent}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           ListHeaderComponent={
             <Text variant="caption" className="pb-2 pt-3">
               {updated}

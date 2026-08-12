@@ -11,6 +11,7 @@ import { Icon } from '@/components/icons/Icon';
 import { Fab } from '@/components/feedback/Fab';
 import { Segmented } from '@/components/choice/Segmented';
 import { LAYOUT } from '@/config/spacing';
+import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
@@ -21,6 +22,7 @@ import { useTheme } from '@/lib/theme';
 
 const CategoriesScreen = () => {
   const { t } = useTranslation();
+  const bottomSpace = useListBottomSpace();
   const router = useRouter();
   const theme = useTheme();
 
@@ -93,6 +95,7 @@ const CategoriesScreen = () => {
                 sections={sections}
                 keyExtractor={(item) => item.category.id}
                 contentContainerClassName={LAYOUT.listContent}
+                contentContainerStyle={{ paddingBottom: bottomSpace }}
                 stickySectionHeadersEnabled={false}
                 renderSectionHeader={({ section }) => (
                   <CategoryTreeRow

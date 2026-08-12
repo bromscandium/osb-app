@@ -4,6 +4,7 @@ import { FlatList } from 'react-native';
 
 import { Fab } from '@/components/feedback/Fab';
 import { LAYOUT } from '@/config/spacing';
+import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EntityRow } from '@/components/rows/EntityRow';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -31,6 +32,7 @@ import { emptyPayeeDraft, NO_CATEGORY, type PayeeDraft } from '../domain/draft';
 
 const PayeesScreen = () => {
   const { t } = useTranslation();
+  const bottomSpace = useListBottomSpace();
 
   const { data } = useLiveData(
     () => payeeListQuery,
@@ -137,6 +139,7 @@ const PayeesScreen = () => {
           data={rows}
           keyExtractor={(item) => item.id}
           contentContainerClassName={LAYOUT.listContent}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}

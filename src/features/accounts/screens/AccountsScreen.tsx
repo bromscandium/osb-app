@@ -22,6 +22,7 @@ import { useLiveData } from '@/hooks/useLiveData';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { LAYOUT } from '@/config/spacing';
+import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
 const GROUP_LABELS = {
   asset: 'accounts.assets',
@@ -31,6 +32,7 @@ const GROUP_LABELS = {
 
 const AccountsScreen = () => {
   const { t, i18n } = useTranslation();
+  const bottomSpace = useListBottomSpace();
   const theme = useTheme();
   const [showArchived, setShowArchived] = useState(false);
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
@@ -107,6 +109,7 @@ const AccountsScreen = () => {
           sections={sections}
           keyExtractor={(item) => item.id}
           contentContainerClassName={LAYOUT.listContent}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           stickySectionHeadersEnabled={false}
           ListHeaderComponent={
             <Card className="mb-2 mt-2">

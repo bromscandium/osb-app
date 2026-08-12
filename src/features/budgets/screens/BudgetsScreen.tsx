@@ -29,6 +29,7 @@ import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
 import { LAYOUT } from '@/config/spacing';
+import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
@@ -41,6 +42,7 @@ const emptyDraft = (currency: string): BudgetDraft => ({
 
 const BudgetsScreen = () => {
   const { t, i18n } = useTranslation();
+  const bottomSpace = useListBottomSpace();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const [draft, setDraft] = useState<BudgetDraft | null>(null);
@@ -89,6 +91,7 @@ const BudgetsScreen = () => {
           data={rows}
           keyExtractor={(item) => item.id}
           contentContainerClassName={LAYOUT.listContent}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           renderItem={({ item }) => (
             <BudgetRow
               name={categoryLabel(item.categoryId, item.categoryName ?? '', t)}

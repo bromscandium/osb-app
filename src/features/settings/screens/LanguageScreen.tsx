@@ -10,11 +10,13 @@ import { SelectRow } from '@/components/rows/SelectRow';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
+import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 import { languageLabel, supportedLanguages } from '@/lib/i18n';
 import { useFormattingStore } from '@/store/formatting';
 
 const LanguageScreen = () => {
   const { t } = useTranslation();
+  const bottomSpace = useListBottomSpace();
   const router = useRouter();
   const [query, setQuery] = useState('');
 
@@ -49,6 +51,7 @@ const LanguageScreen = () => {
           data={options}
           keyExtractor={(item) => item.code}
           contentContainerClassName={LAYOUT.listContent}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           renderItem={({ item }) => (
             <SelectRow
               name={item.label}

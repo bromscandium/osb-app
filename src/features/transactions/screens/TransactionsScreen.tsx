@@ -23,12 +23,13 @@ import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/domain/grouping';
 import { LAYOUT } from '@/config/spacing';
+import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
-const SEARCH_BAR_HEIGHT = 60;
 const PAGE_SIZE = 100;
 
 const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
+  const bottomSpace = useListBottomSpace();
   const router = useRouter();
   const locale = i18n.language;
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
@@ -90,8 +91,8 @@ const TransactionsScreen = () => {
         <SectionList
           sections={sections}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{ paddingBottom: SEARCH_BAR_HEIGHT + 96 }}
           contentContainerClassName={LAYOUT.listContent}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           stickySectionHeadersEnabled={false}
           initialNumToRender={12}
           maxToRenderPerBatch={12}

@@ -31,9 +31,11 @@ import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';
 import { useFormattingStore } from '@/store/formatting';
 import { LAYOUT } from '@/config/spacing';
+import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
 const CalendarScreen = () => {
   const { t, i18n } = useTranslation();
+  const bottomSpace = useListBottomSpace();
   const router = useRouter();
   const theme = useTheme();
   const locale = i18n.language;
@@ -128,6 +130,7 @@ const CalendarScreen = () => {
           data={dayRows}
           keyExtractor={(item) => item.id}
           contentContainerClassName={LAYOUT.listContent}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           renderItem={({ item }) => (
             <TransactionListRow
               row={item}

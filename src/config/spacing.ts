@@ -1,8 +1,6 @@
 const SCREEN_X = 'px-4';
 const SCREEN_Y = 'py-4';
 
-const CLEARS_FLOATING_CHROME = 'pb-32';
-
 export const LAYOUT = {
   screenX: SCREEN_X,
 
@@ -18,7 +16,7 @@ export const LAYOUT = {
 
   screen: `${SCREEN_X} ${SCREEN_Y}`,
 
-  listContent: `${SCREEN_X} ${CLEARS_FLOATING_CHROME}`,
+  listContent: SCREEN_X,
 
   card: 'px-5 py-5',
 } as const;
