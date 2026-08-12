@@ -7,7 +7,6 @@ import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
-import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useReportFloatingChrome } from '@/components/layout/FloatingChrome';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { SPACE, LAYOUT } from '@/config/spacing';
@@ -40,11 +39,10 @@ export const SearchBar = ({
 
   const keyboardHeight = useKeyboardHeight();
   const tabBarHeight = TAB_BAR_CONTENT_HEIGHT + insets.bottom;
-  const chrome = useBottomSpace();
   const report = useReportFloatingChrome();
 
   const style = {
-    paddingBottom: SPACE.inline + (chrome ?? insets.bottom),
+    paddingBottom: SPACE.inline,
     transform: [
       {
         translateY: keyboardHeight.interpolate({
