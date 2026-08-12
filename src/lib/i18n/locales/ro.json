@@ -510,7 +510,9 @@
     "title": "Calendar",
     "empty": "Nimic în această zi",
     "emptyHint": "Alege altă zi sau adaugă o tranzacție.",
-    "monthTotal": "Totalul lunii"
+    "monthTotal": "Totalul lunii",
+    "byTime": "După oră",
+    "byCategory": "După categorie"
   },
   "rates": {
     "title": "Cursuri valutare",

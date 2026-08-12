@@ -496,7 +496,9 @@
     "title": "Kalender",
     "empty": "Tidak ada apa-apa pada hari ini",
     "emptyHint": "Pilih hari lain, atau tambahkan transaksi.",
-    "monthTotal": "Total bulan"
+    "monthTotal": "Total bulan",
+    "byTime": "Menurut waktu",
+    "byCategory": "Menurut kategori"
   },
   "rates": {
     "title": "Kurs",

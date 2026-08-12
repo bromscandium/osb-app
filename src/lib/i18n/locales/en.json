@@ -503,7 +503,9 @@
     "title": "Calendar",
     "empty": "Nothing on this day",
     "emptyHint": "Pick another day, or add a transaction.",
-    "monthTotal": "Month total"
+    "monthTotal": "Month total",
+    "byTime": "By time",
+    "byCategory": "By category"
   },
   "rates": {
     "title": "Exchange rates",

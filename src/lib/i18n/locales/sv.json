@@ -503,7 +503,9 @@
     "title": "Kalender",
     "empty": "Inget den här dagen",
     "emptyHint": "Välj en annan dag, eller lägg till en transaktion.",
-    "monthTotal": "Månadens summa"
+    "monthTotal": "Månadens summa",
+    "byTime": "Efter tid",
+    "byCategory": "Efter kategori"
   },
   "rates": {
     "title": "Växelkurser",

@@ -503,7 +503,9 @@
     "title": "Kalender",
     "empty": "An diesem Tag nichts",
     "emptyHint": "Wähle einen anderen Tag oder lege eine Buchung an.",
-    "monthTotal": "Monatssumme"
+    "monthTotal": "Monatssumme",
+    "byTime": "Nach Zeit",
+    "byCategory": "Nach Kategorien"
   },
   "rates": {
     "title": "Wechselkurse",

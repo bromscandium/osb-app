@@ -517,7 +517,9 @@
     "title": "Kalendář",
     "empty": "Tento den nic",
     "emptyHint": "Vyberte jiný den nebo přidejte transakci.",
-    "monthTotal": "Součet měsíce"
+    "monthTotal": "Součet měsíce",
+    "byTime": "Podle času",
+    "byCategory": "Podle kategorií"
   },
   "rates": {
     "title": "Kurzy měn",

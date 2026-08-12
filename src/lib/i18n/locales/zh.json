@@ -496,7 +496,9 @@
     "title": "日历",
     "empty": "这天没有内容",
     "emptyHint": "换一天，或者添加一笔交易。",
-    "monthTotal": "本月合计"
+    "monthTotal": "本月合计",
+    "byTime": "按时间",
+    "byCategory": "按类别"
   },
   "rates": {
     "title": "汇率",

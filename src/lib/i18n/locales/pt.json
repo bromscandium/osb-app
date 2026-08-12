@@ -510,7 +510,9 @@
     "title": "Calendário",
     "empty": "Nada neste dia",
     "emptyHint": "Escolha outro dia, ou adicione um movimento.",
-    "monthTotal": "Total do mês"
+    "monthTotal": "Total do mês",
+    "byTime": "Por hora",
+    "byCategory": "Por categoria"
   },
   "rates": {
     "title": "Taxas de câmbio",

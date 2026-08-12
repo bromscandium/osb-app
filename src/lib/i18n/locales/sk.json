@@ -517,7 +517,9 @@
     "title": "Kalendár",
     "empty": "V tento deň nič",
     "emptyHint": "Vyberte iný deň alebo pridajte transakciu.",
-    "monthTotal": "Súčet mesiaca"
+    "monthTotal": "Súčet mesiaca",
+    "byTime": "Podľa času",
+    "byCategory": "Podľa kategórií"
   },
   "rates": {
     "title": "Kurzy mien",

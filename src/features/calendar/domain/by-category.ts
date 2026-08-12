@@ -1,0 +1,66 @@
+import { microsFromRaw, type Micros } from '@/lib/money';
+import { baseAmount } from '@/lib/money/base-amount';
+import type { SearchableRow } from '@/features/transactions/domain/filter';
+
+export const calendarViews = ['time', 'category'] as const;
+export type CalendarView = (typeof calendarViews)[number];
+
+export interface CategoryTotal {
+  key: string;
+  name: string;
+  total: Micros;
+  count: number;
+}
+
+export interface CategorySection {
+  key: 'expense' | 'income';
+  data: CategoryTotal[];
+}
+
+const gather = (
+  rows: readonly SearchableRow[],
+  baseCurrency: string,
+  uncategorised: string,
+): Map<string, CategoryTotal> => {
+  const byCategory = new Map<string, CategoryTotal>();
+
+  for (const row of rows) {
+    const key = row.categoryId ?? 'uncategorised';
+    const current = byCategory.get(key) ?? {
+      key,
+      name: row.categoryName ?? uncategorised,
+      total: microsFromRaw(0),
+      count: 0,
+    };
+
+    byCategory.set(key, {
+      ...current,
+      total: microsFromRaw(current.total + baseAmount(row, baseCurrency)),
+      count: current.count + 1,
+    });
+  }
+
+  return byCategory;
+};
+
+export const summariseByCategory = (
+  rows: readonly SearchableRow[],
+  baseCurrency: string,
+  uncategorised: string,
+): CategorySection[] => {
+  const spent = rows.filter((row) => row.type === 'expense');
+  const earned = rows.filter((row) => row.type === 'income');
+
+  const expenses = [
+    ...gather(spent, baseCurrency, uncategorised).values(),
+  ].sort((a, b) => a.total - b.total || a.name.localeCompare(b.name));
+
+  const income = [...gather(earned, baseCurrency, uncategorised).values()].sort(
+    (a, b) => b.total - a.total || a.name.localeCompare(b.name),
+  );
+
+  return [
+    { key: 'expense', data: expenses },
+    { key: 'income', data: income },
+  ].filter((section) => section.data.length > 0) as CategorySection[];
+};

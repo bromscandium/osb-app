@@ -503,7 +503,9 @@
     "title": "Takvim",
     "empty": "Bu günde bir şey yok",
     "emptyHint": "Başka bir gün seçin ya da bir işlem ekleyin.",
-    "monthTotal": "Ay toplamı"
+    "monthTotal": "Ay toplamı",
+    "byTime": "Saate göre",
+    "byCategory": "Kategoriye göre"
   },
   "rates": {
     "title": "Döviz kurları",

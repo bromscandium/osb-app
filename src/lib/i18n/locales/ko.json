@@ -496,7 +496,9 @@
     "title": "달력",
     "empty": "이 날에는 아무것도 없습니다",
     "emptyHint": "다른 날을 고르거나 거래를 추가하세요.",
-    "monthTotal": "월 합계"
+    "monthTotal": "월 합계",
+    "byTime": "시간순",
+    "byCategory": "분류별"
   },
   "rates": {
     "title": "환율",

@@ -503,7 +503,9 @@
     "title": "Naptár",
     "empty": "Ezen a napon nincs semmi",
     "emptyHint": "Válassz másik napot, vagy vegyél fel egy tételt.",
-    "monthTotal": "Havi összesen"
+    "monthTotal": "Havi összesen",
+    "byTime": "Idő szerint",
+    "byCategory": "Kategória szerint"
   },
   "rates": {
     "title": "Árfolyamok",
