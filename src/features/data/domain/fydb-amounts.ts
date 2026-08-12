@@ -40,3 +40,11 @@ export const importedAmount = (
     fxRate: 1 / rate,
   };
 };
+
+/**
+ * Bluecoins writes a transfer twice, once on each side, and each row names the
+ * other account. Keeping both counts the movement twice on both accounts. The
+ * side the money left is the one worth keeping — it already says where it went.
+ */
+export const isMirroredTransfer = (type: string, amount: number): boolean =>
+  type === 'transfer' && amount > 0;

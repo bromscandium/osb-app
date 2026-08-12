@@ -14,8 +14,9 @@ import {
   type CategoryKind,
   type NewTransaction,
 } from '@/lib/db';
+import { accountTypeIcon } from '@/features/accounts/domain/type-icon';
 import { normaliseToIso } from '@/lib/time';
-import { importedAmount } from './fydb-amounts';
+import { importedAmount, isMirroredTransfer } from './fydb-amounts';
 import { fydbBaseCurrency } from './fydb-base-currency';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 import {
@@ -109,10 +110,13 @@ export const importBluecoins = async (
     }>('SELECT * FROM ACCOUNTTYPETABLE')) {
       const id = newId();
       typeIds.set(row.accountTypeTableID, id);
+      const group = mapAccountGroup(row.accountingGroupID);
+
       await db.insert(accountTypes).values({
         id,
         name: row.accountTypeName,
-        group: mapAccountGroup(row.accountingGroupID),
+        group,
+        icon: accountTypeIcon(row.accountTypeName, group),
       });
     }
 
@@ -288,6 +292,8 @@ export const importBluecoins = async (
         summary.skipped += 1;
         continue;
       }
+
+      if (isMirroredTransfer(type, row.amount)) continue;
 
       const id = newId();
       transactionIds.set(row.transactionsTableID, id);

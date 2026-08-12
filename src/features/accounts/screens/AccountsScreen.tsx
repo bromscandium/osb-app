@@ -18,11 +18,11 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
 import { accountBalance, netWorth } from '@/features/accounts/domain/balance';
+import { balanceTone } from '@/features/accounts/domain/balance-tone';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/hooks/useLiveData';
-import { formatMoney } from '@/lib/money';
+import { formatMoney, formatUnsigned } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
-import { LAYOUT } from '@/config/spacing';
 
 const GROUP_LABELS = {
   asset: 'accounts.assets',
@@ -132,15 +132,12 @@ const AccountsScreen = () => {
             </Card>
           }
           renderSectionHeader={({ section }) => (
-            <View
-              className={`flex-row items-center bg-background pb-2 pt-5 ${LAYOUT.inlineGap}`}
-            >
+            <View className="flex-row items-center gap-3 bg-background pb-2 pt-5">
               <EntityBadge
                 name={String(section.title)}
                 icon={section.icon}
                 color={null}
                 fallback="Wallet"
-                size={34}
               />
               <View className="flex-1">
                 <Text variant="label">{String(section.title)}</Text>
@@ -164,8 +161,8 @@ const AccountsScreen = () => {
                 <Text numberOfLines={1}>{item.name}</Text>
                 <Text variant="caption">{item.typeName ?? ''}</Text>
               </View>
-              <Text>
-                {formatMoney(item.balance, item.currency, { locale })}
+              <Text tone={balanceTone(item.balance)}>
+                {formatUnsigned(item.balance, item.currency, { locale })}
               </Text>
             </Pressable>
           )}

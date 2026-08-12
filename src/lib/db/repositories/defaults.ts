@@ -13,6 +13,7 @@ import {
   currencies,
   transactions,
 } from '../schema';
+import type { IconName } from '@/components/icons/names';
 import type { AccountGroup } from '../schema/account-types';
 
 export const DEFAULT_CURRENCIES = [
@@ -27,15 +28,15 @@ export const DEFAULT_CURRENCIES = [
 export const DEFAULT_ACCOUNT_TYPES: {
   name: string;
   group: AccountGroup;
-  icon: string;
+  icon: IconName;
 }[] = [
-  { name: 'Cash', group: 'asset', icon: 'Wallet' },
+  { name: 'Cash', group: 'asset', icon: 'Banknote' },
   { name: 'Bank', group: 'asset', icon: 'Landmark' },
-  { name: 'Savings', group: 'asset', icon: 'Wallet' },
-  { name: 'Investments', group: 'asset', icon: 'Wallet' },
-  { name: 'Cryptocurrency', group: 'asset', icon: 'Wallet' },
-  { name: 'Credit card', group: 'liability', icon: 'Wallet' },
-  { name: 'Loan', group: 'liability', icon: 'Wallet' },
+  { name: 'Savings', group: 'asset', icon: 'PiggyBank' },
+  { name: 'Investments', group: 'asset', icon: 'TrendingUp' },
+  { name: 'Cryptocurrency', group: 'asset', icon: 'Bitcoin' },
+  { name: 'Credit card', group: 'liability', icon: 'CreditCard' },
+  { name: 'Loan', group: 'liability', icon: 'HandCoins' },
   { name: 'Other', group: 'asset', icon: 'Shapes' },
 ];
 
