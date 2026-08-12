@@ -28,8 +28,10 @@ const RISE = 28;
 export const Overlay = ({ visible, onClose, children, className }: Props) => {
   const [progress] = useState(() => new Animated.Value(0));
   const [mounted, setMounted] = useState(visible);
+  const [shown, setShown] = useState(children);
 
   if (visible && !mounted) setMounted(true);
+  if (visible && children !== shown) setShown(children);
 
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -98,7 +100,7 @@ export const Overlay = ({ visible, onClose, children, className }: Props) => {
                   className,
                 )}
               >
-                {children}
+                {shown}
               </Pressable>
             </Animated.View>
           </Pressable>

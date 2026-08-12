@@ -82,6 +82,7 @@ const CalendarScreen = () => {
 
   return (
     <Screen
+      padded={false}
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('calendar'))}

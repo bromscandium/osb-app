@@ -17,3 +17,8 @@ const DIRECTIONS: Record<TransactionType, Direction> = {
 
 export const directionOf = (type: TransactionType): Direction =>
   DIRECTIONS[type];
+
+export const directionOfTotal = (total: number): Direction =>
+  total === 0
+    ? DIRECTIONS.opening
+    : DIRECTIONS[total > 0 ? 'income' : 'expense'];

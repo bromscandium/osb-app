@@ -49,7 +49,7 @@ const RecurringScreen = () => {
   const [draft, setDraft] = useState<RecurrenceDraft | null>(null);
 
   return (
-    <DrawerScreen title={t('settings.recurring')}>
+    <DrawerScreen padded={false} title={t('settings.recurring')}>
       {rows.length === 0 ? (
         <EmptyState
           icon="Repeat"

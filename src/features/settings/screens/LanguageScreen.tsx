@@ -36,6 +36,7 @@ const LanguageScreen = () => {
 
   return (
     <DrawerScreen
+      padded={false}
       title={t('settings.language')}
       headerBelow={
         <Text variant="caption">{t('settings.translationNotice')}</Text>
@@ -51,7 +52,6 @@ const LanguageScreen = () => {
           renderItem={({ item }) => (
             <SelectRow
               name={item.label}
-              trailing={item.code.toUpperCase()}
               leading={<Flag language={item.code} />}
               selected={item.code === language}
               onPress={() => void setLanguage(item.code)}

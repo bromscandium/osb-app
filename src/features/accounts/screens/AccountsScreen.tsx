@@ -77,6 +77,7 @@ const AccountsScreen = () => {
 
   return (
     <Screen
+      padded={false}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t('tabs.accounts')}
       action={

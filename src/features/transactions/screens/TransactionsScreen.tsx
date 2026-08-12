@@ -6,6 +6,7 @@ import { SectionList, View } from 'react-native';
 import { Fab } from '@/components/feedback/Fab';
 import { Loader } from '@/components/feedback/Loader';
 import { SearchBar } from '@/components/choice/SearchBar';
+import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
 import { Screen } from '@/components/layout/Screen';
 import { tabTitleKey } from '@/config/tab-config';
@@ -21,7 +22,6 @@ import { useTransactionPage } from '../hooks/useTransactionPage';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/domain/grouping';
-import { formatMoney } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
 
 const SEARCH_BAR_HEIGHT = 60;
@@ -69,6 +69,7 @@ const TransactionsScreen = () => {
 
   return (
     <Screen
+      padded={false}
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('index'))}
@@ -121,9 +122,12 @@ const TransactionsScreen = () => {
           renderSectionHeader={({ section }) => (
             <View className="flex-row items-center justify-between border-b border-border bg-background pb-2 pt-5">
               <Text variant="label">{formatDay(section.date)}</Text>
-              <Text variant="label" tone="muted">
-                {formatMoney(section.total, baseCurrency, { locale })}
-              </Text>
+              <TransactionAmount
+                amount={section.total}
+                currency={baseCurrency}
+                locale={locale}
+                size={13}
+              />
             </View>
           )}
           renderItem={({ item }) => (

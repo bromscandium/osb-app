@@ -4,6 +4,7 @@ import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import {
   directionOf,
+  directionOfTotal,
   type DirectionTone,
 } from '@/features/transactions/domain/direction';
 import type { TransactionType } from '@/lib/db/schema/transactions';
@@ -11,7 +12,7 @@ import { formatUnsigned, type Micros } from '@/lib/money';
 import { useTheme, type Palette } from '@/lib/theme';
 
 interface Props {
-  type: TransactionType;
+  type?: TransactionType;
   amount: Micros;
   currency: string;
   locale: string;
@@ -33,7 +34,7 @@ export const TransactionAmount = ({
   size = 14,
 }: Props) => {
   const palette = useTheme();
-  const { icon, tone } = directionOf(type);
+  const { icon, tone } = type ? directionOf(type) : directionOfTotal(amount);
 
   return (
     <View className="flex-row items-center gap-1">

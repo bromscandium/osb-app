@@ -89,6 +89,7 @@ const CurrencyScreen = () => {
 
   return (
     <DrawerScreen
+      padded={false}
       title={t('currency.title')}
       headerBelow={
         <Segmented

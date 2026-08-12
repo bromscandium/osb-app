@@ -71,7 +71,7 @@ const TagsScreen = () => {
   };
 
   return (
-    <DrawerScreen title={t('settings.tags')}>
+    <DrawerScreen padded={false} title={t('settings.tags')}>
       {rows.length === 0 ? (
         <EmptyState
           icon="Tags"

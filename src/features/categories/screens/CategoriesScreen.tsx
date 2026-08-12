@@ -40,6 +40,7 @@ const CategoriesScreen = () => {
 
   return (
     <DrawerScreen
+      padded={false}
       title={t('settings.categories')}
       action={
         <Pressable

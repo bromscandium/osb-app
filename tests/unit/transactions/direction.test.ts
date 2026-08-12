@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { directionOf } from '@/features/transactions/domain/direction';
+import {
+  directionOf,
+  directionOfTotal,
+} from '@/features/transactions/domain/direction';
 import { transactionTypes } from '@/lib/db/schema/transactions';
 
 describe('directionOf', () => {
@@ -37,5 +40,19 @@ describe('directionOf', () => {
 
   it('tells an expense apart from income without using colour', () => {
     expect(directionOf('expense').icon).not.toBe(directionOf('income').icon);
+  });
+});
+
+describe('directionOfTotal', () => {
+  it('points a day that spent more than it took in downwards', () => {
+    expect(directionOfTotal(-2105).icon).toBe('ArrowDownLeft');
+  });
+
+  it('points a day that came out ahead upwards', () => {
+    expect(directionOfTotal(3000).icon).toBe('ArrowUpRight');
+  });
+
+  it('gives a day that broke even no direction', () => {
+    expect(directionOfTotal(0).tone).toBe('muted');
   });
 });

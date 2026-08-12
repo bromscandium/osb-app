@@ -113,6 +113,7 @@ const PayeesScreen = () => {
 
   return (
     <DrawerScreen
+      padded={false}
       title={t('settings.payees')}
       headerBelow={
         <Segmented
@@ -139,8 +140,12 @@ const PayeesScreen = () => {
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}
-              subtitle={item.defaultCategoryName}
-              trailing={t('payees.usage', { count: item.usage })}
+              subtitle={[
+                item.defaultCategoryName,
+                t('payees.usage', { count: item.usage }),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
               fallback="Users"
               onPress={() =>
                 setDraft({

@@ -15,6 +15,7 @@ interface Props {
   action?: React.ReactNode;
   headerBelow?: React.ReactNode;
   scroll?: boolean;
+  padded?: boolean;
   edges?: { top?: boolean; bottom?: boolean };
   className?: string;
   children?: React.ReactNode;
@@ -29,6 +30,7 @@ export const Screen = ({
   action,
   headerBelow,
   scroll = false,
+  padded = true,
   edges,
   className = LAYOUT.screen,
   children,
@@ -43,6 +45,7 @@ export const Screen = ({
   };
 
   const Body = scroll ? ScrollView : View;
+  const inset = padded ? className : undefined;
 
   return (
     <View
@@ -59,8 +62,8 @@ export const Screen = ({
       ) : null}
 
       <Body
-        className={cn('flex-1', scroll ? undefined : className)}
-        contentContainerClassName={scroll ? className : undefined}
+        className={cn('flex-1', scroll ? undefined : inset)}
+        contentContainerClassName={scroll ? inset : undefined}
         contentContainerStyle={
           scroll
             ? { paddingBottom: padding.paddingBottom + SPACE.screenY }
