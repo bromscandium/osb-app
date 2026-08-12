@@ -39,6 +39,7 @@ const DrawerContentView = ({ state, navigation }: Props) => {
 
   return (
     <ScrollView
+      showsVerticalScrollIndicator={false}
       className="flex-1 bg-card"
       contentContainerStyle={{
         flexGrow: 1,

@@ -99,7 +99,7 @@ export const PickerField = <T extends string>({
           </View>
         ) : null}
 
-        <ScrollView>
+        <ScrollView showsVerticalScrollIndicator={false}>
           <OptionList
             options={matching}
             selected={value ?? ('' as T)}

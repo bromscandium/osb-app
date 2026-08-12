@@ -32,6 +32,8 @@ const kindOf = (code: string): AssetKind => {
   return 'fiat';
 };
 
+const PAGE_SIZE = 40;
+
 const readable = (rate: number): string =>
   rate < 0.01 ? rate.toPrecision(4) : rate.toFixed(4);
 
@@ -47,6 +49,15 @@ const CurrencyScreen = () => {
 
   const [kind, setKind] = useState<AssetKind>('fiat');
   const [query, setQuery] = useState('');
+  const [shown, setShown] = useState(PAGE_SIZE);
+
+  const narrowing = `${query}|${kind}`;
+  const [narrowed, setNarrowed] = useState(narrowing);
+
+  if (narrowed !== narrowing) {
+    setNarrowed(narrowing);
+    setShown(PAGE_SIZE);
+  }
 
   const named = useMemo(
     () => new Map(options.map((option) => [option.value, option.hint])),
@@ -113,8 +124,14 @@ const CurrencyScreen = () => {
         />
       ) : (
         <ScreenList
-          data={listed}
+          data={listed.slice(0, shown)}
           keyExtractor={(item) => item.code}
+          initialNumToRender={12}
+          maxToRenderPerBatch={12}
+          windowSize={7}
+          removeClippedSubviews
+          onEndReachedThreshold={0.4}
+          onEndReached={() => setShown((current) => current + PAGE_SIZE)}
           ListHeaderComponent={
             <Text variant="caption" className="pb-2 pt-3">
               {updated}

@@ -95,7 +95,10 @@ export const TagField = ({
           autoCorrect={false}
         />
 
-        <ScrollView className="mt-3 max-h-72">
+        <ScrollView
+          className="mt-3 max-h-72"
+          showsVerticalScrollIndicator={false}
+        >
           <View className="flex-row flex-wrap gap-2">
             {matching.map((option) => {
               const active = selected.includes(option.id);

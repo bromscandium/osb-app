@@ -22,6 +22,7 @@ export const AppIconField = ({ value, onChange }: Props) => {
 
   return (
     <ScrollView
+      showsVerticalScrollIndicator={false}
       horizontal
       showsHorizontalScrollIndicator={false}
       contentContainerClassName={LAYOUT.sectionGap}

@@ -102,7 +102,7 @@ export const GridPickerField = <T extends string>({
           </Pressable>
         ) : null}
 
-        <ScrollView>
+        <ScrollView showsVerticalScrollIndicator={false}>
           {matching.map((section) => (
             <View key={section.key} className="pb-3">
               <View className="flex-row items-center gap-2 pb-2">

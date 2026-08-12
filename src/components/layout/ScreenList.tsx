@@ -15,6 +15,7 @@ export const ScreenList = <Item,>(props: FlatProps<Item>) => {
 
   return (
     <FlatList
+      showsVerticalScrollIndicator={false}
       {...props}
       style={[{ marginBottom: chrome }, props.style]}
       contentContainerStyle={[inset, props.contentContainerStyle]}
@@ -29,6 +30,7 @@ export const ScreenSectionList = <Item, Section>(
 
   return (
     <SectionList
+      showsVerticalScrollIndicator={false}
       {...props}
       style={[{ marginBottom: chrome }, props.style]}
       contentContainerStyle={[inset, props.contentContainerStyle]}
