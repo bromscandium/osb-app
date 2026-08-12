@@ -31,11 +31,16 @@ maestro studio          # record and inspect selectors against the live app
 Selectors are the visible English strings, so the app must be on English when
 a flow starts — `switch-language.yaml` restores it as its last step. Anything
 that cannot be addressed by its visible text is addressed by its accessibility
-label, which is why `EntityRow` and the amount keys carry one.
+label, which is why `EntityRow`, the drawer button and the amount keys carry
+one.
 
-`add-transaction.yaml` and `filter-transactions.yaml` write a row named
-"Maestro coffee" and leave it behind. They are written to be re-runnable
-against a database that already contains it.
+Navigation goes through the drawer, never the bottom tabs. Which tabs appear is
+a user preference, so a flow that taps one is a flow that fails on somebody
+else's phone.
+
+`launch.yaml` does not assert which screen it lands on. Android restores the
+last route, so the app may open anywhere; every flow navigates from wherever it
+finds itself.
 
 None of these run in CI. They need a device or an emulator, and the release
 APK is signed with a keystore that is not in the repository.

@@ -3,4 +3,4 @@ appId: com.bromscandium.osbapp
 - launchApp:
     clearState: false
     stopApp: true
-- assertVisible: 'Dashboard'
+- assertVisible: 'Menu'

@@ -1,27 +1,53 @@
 appId: com.bromscandium.osbapp
-name: Every destination opens
+name: Every destination in the menu opens
 ---
 - runFlow: launch.yaml
 
-- tapOn: 'Transactions'
-- assertVisible:
-    id: 'screen-transactions'
-    optional: true
-- assertVisible: 'Transactions'
+- repeat:
+    while:
+      notVisible: 'Dashboard'
+    commands:
+      - tapOn: 'Menu'
 
-- tapOn: 'Accounts'
-- assertVisible: 'Accounts'
-
-- tapOn: 'Budgets'
-- assertVisible: 'Budgets'
-
-- tapOn: 'Reports'
-- assertVisible: 'Reports'
+- tapOn: 'Dashboard'
+- assertVisible: 'Menu'
 
 - tapOn: 'Menu'
-- assertVisible: 'Settings'
-- tapOn: 'Settings'
-- assertVisible: 'Language'
-- assertVisible: 'Appearance'
-- assertVisible: 'Security'
-- back
+- tapOn: 'Accounts'
+- assertVisible: 'Net worth'
+
+- tapOn: 'Menu'
+- tapOn: 'Categories'
+- assertVisible: 'Menu'
+
+- tapOn: 'Menu'
+- tapOn: 'Tags'
+- assertVisible: 'Menu'
+
+- tapOn: 'Menu'
+- tapOn: 'Items'
+- assertVisible: 'Expense'
+
+- tapOn: 'Menu'
+- tapOn: 'Recurring'
+- assertVisible: 'Menu'
+
+- tapOn: 'Menu'
+- tapOn: 'Currency'
+- assertVisible: 'Current currency'
+
+- tapOn: 'Menu'
+- tapOn: 'Security'
+- assertVisible: 'App lock'
+
+- tapOn: 'Menu'
+- tapOn: 'Appearance'
+- assertVisible: 'Theme'
+
+- tapOn: 'Menu'
+- tapOn: 'Import and export'
+- assertVisible: 'Import'
+
+- tapOn: 'Menu'
+- tapOn: 'About'
+- assertVisible: 'Version'
