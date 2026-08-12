@@ -3,10 +3,14 @@ import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import en from './locales/en.json';
+import de from './locales/de.json';
+import es from './locales/es.json';
 import uk from './locales/uk.json';
 
 export const resources = {
   en: { translation: en },
+  de: { translation: de },
+  es: { translation: es },
   uk: { translation: uk },
 } as const;
 
@@ -18,6 +22,8 @@ export type SupportedLanguage = (typeof supportedLanguages)[number];
 
 const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   en: 'English',
+  de: 'Deutsch',
+  es: 'Español',
   uk: 'Українська',
 };
 
