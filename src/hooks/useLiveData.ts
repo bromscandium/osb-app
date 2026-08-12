@@ -18,6 +18,7 @@ export const useLiveData = <T>(
   build: () => Runnable<T>,
   tables: readonly string[],
   deps: readonly unknown[] = [],
+  enabled = true,
 ): LiveResult<T> => {
   const [data, setData] = useState<T>();
   const [error, setError] = useState<Error>();
@@ -26,6 +27,8 @@ export const useLiveData = <T>(
   const watched = useMemo(() => watchedTables(key), [key]);
 
   useEffect(() => {
+    if (!enabled) return;
+
     let live = true;
     let timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -58,7 +61,7 @@ export const useLiveData = <T>(
       setError(undefined);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [watched, ...deps]);
+  }, [watched, enabled, ...deps]);
 
   return { data, error };
 };

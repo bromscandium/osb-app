@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 
+import { useAfterInteractions } from '@/hooks/useAfterInteractions';
 import { useDebounced } from '@/hooks/useDebounced';
 import { useLiveData } from '@/hooks/useLiveData';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
@@ -25,6 +26,7 @@ export const useTransactionPage = (
   pageSize: number,
 ): TransactionPage => {
   const [limit, setLimit] = useState(pageSize);
+  const settledIn = useAfterInteractions();
 
   const settled = useDebounced(filter);
   const filterKey = JSON.stringify(settled);
@@ -45,6 +47,7 @@ export const useTransactionPage = (
     () => transactionCountQuery(settled),
     LEDGER_TABLES,
     [filterKey],
+    settledIn,
   );
 
   const pageIds = useMemo(() => (data ?? []).map((row) => row.id), [data]);
@@ -54,6 +57,7 @@ export const useTransactionPage = (
     () => tagNamesForQuery(pageIds),
     ['transaction_tags', 'tags'],
     [idsKey],
+    settledIn,
   );
 
   const { data: accountRows } = useLiveData(
