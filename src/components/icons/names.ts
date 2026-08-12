@@ -1,5 +1,6 @@
 export const ICON_NAMES = [
   'ArrowDownLeft',
+  'RefreshCw',
   'SlidersHorizontal',
   'ArrowUpRight',
   'ArrowLeftRight',

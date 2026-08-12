@@ -11,7 +11,6 @@ import { Stack } from '@/components/layout/Stack';
 import { useToast } from '@/components/overlays/Toast';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { EmptyState } from '@/components/states/EmptyState';
-import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import {
@@ -51,6 +50,11 @@ const CurrencyScreen = () => {
   const [kind, setKind] = useState<AssetKind>('fiat');
   const [query, setQuery] = useState('');
 
+  const named = useMemo(
+    () => new Map(options.map((option) => [option.value, option.hint])),
+    [options],
+  );
+
   const listed = useMemo(() => {
     const rates = table?.rates ?? {};
     const needle = query.trim().toLowerCase();
@@ -65,14 +69,14 @@ const CurrencyScreen = () => {
       .filter((code) => kindOf(code) === kind)
       .map((code) => ({
         code,
-        name: currencyName(code, i18n.language),
+        name: named.get(code) ?? currencyName(code, i18n.language),
         rate: rates[code],
       }))
       .filter(({ code, name }) =>
         needle ? `${code} ${name ?? ''}`.toLowerCase().includes(needle) : true,
       )
       .sort((a, b) => a.code.localeCompare(b.code));
-  }, [table, options, baseCurrency, kind, query, i18n.language]);
+  }, [table, options, named, baseCurrency, kind, query, i18n.language]);
 
   const updated = table
     ? t('rates.lastUpdated', {
@@ -87,34 +91,14 @@ const CurrencyScreen = () => {
     <DrawerScreen
       title={t('currency.title')}
       headerBelow={
-        <Stack gap="field">
-          <Segmented
-            value={kind}
-            onChange={setKind}
-            options={assetKinds.map((value) => ({
-              value,
-              label: t(`currency.kinds.${value}`),
-            }))}
-          />
-
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={refreshing}
-            label={t('rates.refresh')}
-            onPress={() => {
-              void refresh(baseCurrency)
-                .then(() => toast(t('rates.updated'), 'success'))
-                .catch(() => toast(t('rates.unavailable'), 'error'));
-            }}
-          />
-
-          <Text variant="caption">{updated}</Text>
-
-          {kind === 'metal' ? (
-            <MetalsKeyField baseCurrency={baseCurrency} />
-          ) : null}
-        </Stack>
+        <Segmented
+          value={kind}
+          onChange={setKind}
+          options={assetKinds.map((value) => ({
+            value,
+            label: t(`currency.kinds.${value}`),
+          }))}
+        />
       }
     >
       {listed.length === 0 ? (
@@ -129,6 +113,14 @@ const CurrencyScreen = () => {
           data={listed}
           keyExtractor={(item) => item.code}
           contentContainerClassName={LAYOUT.listContent}
+          ListHeaderComponent={
+            <Stack gap="field" className="pb-2 pt-3">
+              <Text variant="caption">{updated}</Text>
+              {kind === 'metal' ? (
+                <MetalsKeyField baseCurrency={baseCurrency} />
+              ) : null}
+            </Stack>
+          }
           renderItem={({ item }) => (
             <SelectRow
               name={item.code}
@@ -145,10 +137,17 @@ const CurrencyScreen = () => {
         value={query}
         placeholder={t('common.search')}
         filterCount={0}
-        filterLabel={t('common.search')}
+        filterLabel={t('rates.refresh')}
+        filterIcon="RefreshCw"
         clearLabel={t('common.close')}
         onChange={setQuery}
-        onOpenFilters={() => setQuery('')}
+        onOpenFilters={() => {
+          if (refreshing) return;
+
+          void refresh(baseCurrency)
+            .then(() => toast(t('rates.updated'), 'success'))
+            .catch(() => toast(t('rates.unavailable'), 'error'));
+        }}
       />
     </DrawerScreen>
   );
