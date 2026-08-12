@@ -220,7 +220,13 @@
   },
   "backup": {
     "empty": "Belum ada cadangan",
-    "emptyHint": "Cadangan adalah basis data SQLite biasa yang disimpan sebagai berkas .osb."
+    "emptyHint": "Cadangan adalah basis data SQLite biasa yang disimpan sebagai berkas .osb.",
+    "now": "Cadangkan sekarang",
+    "created": "Cadangan dibuat",
+    "deleted": "Cadangan dihapus",
+    "restoreThis": "Pulihkan dari ini",
+    "saveCopy": "Simpan salinan",
+    "folderHint": "Semua cadangan ada di satu folder di dalam aplikasi. Menghapus aplikasi menghapusnya juga, jadi simpan salinan penting di tempat lain."
   },
   "importExport": {
     "empty": "Belum ada yang diimpor",

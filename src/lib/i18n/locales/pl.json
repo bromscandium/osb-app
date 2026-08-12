@@ -229,7 +229,13 @@
   },
   "backup": {
     "empty": "Nie ma jeszcze kopii zapasowych",
-    "emptyHint": "Kopia to zwykła baza SQLite zapisana jako plik .osb."
+    "emptyHint": "Kopia to zwykła baza SQLite zapisana jako plik .osb.",
+    "now": "Utwórz kopię",
+    "created": "Kopia utworzona",
+    "deleted": "Kopia usunięta",
+    "restoreThis": "Przywróć z tej kopii",
+    "saveCopy": "Zapisz kopię",
+    "folderHint": "Wszystkie kopie leżą w jednym folderze w aplikacji. Odinstalowanie je zabiera, więc ważną kopię trzymaj gdzie indziej."
   },
   "importExport": {
     "empty": "Nic jeszcze nie zaimportowano",

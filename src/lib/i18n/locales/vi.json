@@ -220,7 +220,13 @@
   },
   "backup": {
     "empty": "Chưa có bản sao lưu nào",
-    "emptyHint": "Bản sao lưu là một cơ sở dữ liệu SQLite thường, lưu thành tệp .osb."
+    "emptyHint": "Bản sao lưu là một cơ sở dữ liệu SQLite thường, lưu thành tệp .osb.",
+    "now": "Sao lưu ngay",
+    "created": "Đã tạo bản sao lưu",
+    "deleted": "Đã xóa bản sao lưu",
+    "restoreThis": "Khôi phục từ bản này",
+    "saveCopy": "Lưu một bản sao",
+    "folderHint": "Mọi bản sao lưu nằm trong một thư mục bên trong ứng dụng. Gỡ ứng dụng sẽ xóa chúng, nên hãy giữ một bản quan trọng ở nơi khác."
   },
   "importExport": {
     "empty": "Chưa nhập gì cả",

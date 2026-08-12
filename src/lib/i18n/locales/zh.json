@@ -220,7 +220,13 @@
   },
   "backup": {
     "empty": "还没有备份",
-    "emptyHint": "备份就是一个普通的 SQLite 数据库，存成 .osb 文件。"
+    "emptyHint": "备份就是一个普通的 SQLite 数据库，存成 .osb 文件。",
+    "now": "立即备份",
+    "created": "已创建备份",
+    "deleted": "已删除备份",
+    "restoreThis": "从此备份恢复",
+    "saveCopy": "保存副本",
+    "folderHint": "所有备份都放在应用内的一个文件夹里。卸载应用会一并删除，重要的副本请另存他处。"
   },
   "importExport": {
     "empty": "还没导入任何东西",

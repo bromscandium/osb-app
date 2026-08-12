@@ -223,7 +223,13 @@
   },
   "backup": {
     "empty": "Nog geen reservekopieën",
-    "emptyHint": "Een reservekopie is een gewone SQLite-database, opgeslagen als .osb-bestand."
+    "emptyHint": "Een reservekopie is een gewone SQLite-database, opgeslagen als .osb-bestand.",
+    "now": "Nu back-uppen",
+    "created": "Back-up gemaakt",
+    "deleted": "Back-up verwijderd",
+    "restoreThis": "Hiervan herstellen",
+    "saveCopy": "Kopie opslaan",
+    "folderHint": "Alle back-ups staan in één map in de app. Bij verwijderen gaan ze mee, dus bewaar een belangrijke kopie elders."
   },
   "importExport": {
     "empty": "Nog niets geïmporteerd",

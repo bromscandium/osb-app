@@ -226,7 +226,13 @@
   },
   "backup": {
     "empty": "Încă nu există copii de siguranță",
-    "emptyHint": "O copie este o bază SQLite obișnuită salvată ca fișier .osb."
+    "emptyHint": "O copie este o bază SQLite obișnuită salvată ca fișier .osb.",
+    "now": "Creează o copie",
+    "created": "Copia a fost creată",
+    "deleted": "Copia a fost ștearsă",
+    "restoreThis": "Restaurează din aceasta",
+    "saveCopy": "Salvează o copie",
+    "folderHint": "Toate copiile stau într-un dosar din aplicație. Dezinstalarea le ia cu ea, așa că păstrează o copie importantă în altă parte."
   },
   "importExport": {
     "empty": "Încă nu s-a importat nimic",

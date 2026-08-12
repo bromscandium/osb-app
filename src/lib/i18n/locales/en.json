@@ -223,7 +223,13 @@
   },
   "backup": {
     "empty": "No backups yet",
-    "emptyHint": "A backup is a plain SQLite database saved as an .osb file."
+    "emptyHint": "A backup is a plain SQLite database saved as an .osb file.",
+    "now": "Back up now",
+    "created": "Backup created",
+    "deleted": "Backup deleted",
+    "restoreThis": "Restore from this",
+    "saveCopy": "Save a copy",
+    "folderHint": "Every backup sits in one folder inside the app. Uninstalling takes them with it, so keep an important copy elsewhere."
   },
   "importExport": {
     "empty": "Nothing imported yet",

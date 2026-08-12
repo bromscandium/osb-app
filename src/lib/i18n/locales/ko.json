@@ -220,7 +220,13 @@
   },
   "backup": {
     "empty": "아직 백업이 없습니다",
-    "emptyHint": "백업은 .osb 파일로 저장한 보통의 SQLite 데이터베이스입니다."
+    "emptyHint": "백업은 .osb 파일로 저장한 보통의 SQLite 데이터베이스입니다.",
+    "now": "지금 백업",
+    "created": "백업을 만들었습니다",
+    "deleted": "백업을 삭제했습니다",
+    "restoreThis": "이 백업에서 복원",
+    "saveCopy": "사본 저장",
+    "folderHint": "모든 백업은 앱 안의 한 폴더에 있습니다. 앱을 지우면 함께 사라지니 중요한 사본은 다른 곳에 두세요."
   },
   "importExport": {
     "empty": "아직 가져온 것이 없습니다",

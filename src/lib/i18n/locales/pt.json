@@ -226,7 +226,13 @@
   },
   "backup": {
     "empty": "Ainda não há cópias de segurança",
-    "emptyHint": "Uma cópia é uma base SQLite simples guardada como ficheiro .osb."
+    "emptyHint": "Uma cópia é uma base SQLite simples guardada como ficheiro .osb.",
+    "now": "Fazer cópia agora",
+    "created": "Cópia criada",
+    "deleted": "Cópia eliminada",
+    "restoreThis": "Restaurar a partir desta",
+    "saveCopy": "Guardar uma cópia",
+    "folderHint": "Todas as cópias ficam numa pasta dentro da aplicação. Desinstalar leva-as consigo, por isso guarde uma cópia importante noutro sítio."
   },
   "importExport": {
     "empty": "Ainda não foi importado nada",

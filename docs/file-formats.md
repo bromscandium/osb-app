@@ -159,6 +159,23 @@ for it, to the cent.
 
 ---
 
+## Where backups live
+
+Every backup is one file in `<app documents>/backups/`, named for the moment it
+was taken — `osb-2026-08-12-21-30-05.osb`. Restoring reads that folder and
+offers what it finds, newest first, so nothing has to be hunted for. The twenty
+most recent are kept and older ones fall away.
+
+The folder is the app's own storage: it survives updates and needs no
+permission, and **uninstalling the app takes it with it**. That is precisely
+why exporting a copy elsewhere is a separate action, and why the backup screen
+offers to save any single backup out to a folder or share sheet.
+
+The date lives in the filename rather than in file metadata, because the name
+is the only thing that survives being copied off the device.
+
+---
+
 ## Where an export lands
 
 Building a file and deciding what happens to it are separate steps.

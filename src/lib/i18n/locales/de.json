@@ -223,7 +223,13 @@
   },
   "backup": {
     "empty": "Noch keine Sicherungen",
-    "emptyHint": "Eine Sicherung ist eine einfache SQLite-Datenbank als .osb-Datei."
+    "emptyHint": "Eine Sicherung ist eine einfache SQLite-Datenbank als .osb-Datei.",
+    "now": "Jetzt sichern",
+    "created": "Sicherung erstellt",
+    "deleted": "Sicherung gelöscht",
+    "restoreThis": "Hieraus wiederherstellen",
+    "saveCopy": "Kopie speichern",
+    "folderHint": "Alle Sicherungen liegen in einem Ordner in der App. Beim Deinstallieren verschwinden sie, also lege eine wichtige Kopie außerhalb ab."
   },
   "importExport": {
     "empty": "Noch nichts importiert",

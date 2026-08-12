@@ -226,7 +226,13 @@
   },
   "backup": {
     "empty": "Aucune sauvegarde pour l’instant",
-    "emptyHint": "Une sauvegarde est une base SQLite ordinaire enregistrée en fichier .osb."
+    "emptyHint": "Une sauvegarde est une base SQLite ordinaire enregistrée en fichier .osb.",
+    "now": "Sauvegarder maintenant",
+    "created": "Sauvegarde créée",
+    "deleted": "Sauvegarde supprimée",
+    "restoreThis": "Restaurer depuis celle-ci",
+    "saveCopy": "Enregistrer une copie",
+    "folderHint": "Toutes les sauvegardes tiennent dans un dossier de l’application. Une désinstallation les emporte : gardez une copie ailleurs."
   },
   "importExport": {
     "empty": "Rien d’importé pour l’instant",

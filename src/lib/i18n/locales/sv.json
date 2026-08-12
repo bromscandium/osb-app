@@ -223,7 +223,13 @@
   },
   "backup": {
     "empty": "Inga säkerhetskopior ännu",
-    "emptyHint": "En säkerhetskopia är en vanlig SQLite-databas sparad som en .osb-fil."
+    "emptyHint": "En säkerhetskopia är en vanlig SQLite-databas sparad som en .osb-fil.",
+    "now": "Säkerhetskopiera nu",
+    "created": "Säkerhetskopia skapad",
+    "deleted": "Säkerhetskopia raderad",
+    "restoreThis": "Återställ från denna",
+    "saveCopy": "Spara en kopia",
+    "folderHint": "Alla säkerhetskopior ligger i en mapp inuti appen. Avinstallation tar dem med sig, så spara en viktig kopia någon annanstans."
   },
   "importExport": {
     "empty": "Inget importerat ännu",

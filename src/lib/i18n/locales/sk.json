@@ -229,7 +229,13 @@
   },
   "backup": {
     "empty": "Zatiaľ žiadne zálohy",
-    "emptyHint": "Záloha je bežná databáza SQLite uložená ako súbor .osb."
+    "emptyHint": "Záloha je bežná databáza SQLite uložená ako súbor .osb.",
+    "now": "Zálohovať teraz",
+    "created": "Záloha bola vytvorená",
+    "deleted": "Záloha bola zmazaná",
+    "restoreThis": "Obnoviť z tejto",
+    "saveCopy": "Uložiť kópiu",
+    "folderHint": "Všetky zálohy sú v jednom priečinku v aplikácii. Odinštalovanie ich vezme so sebou, dôležitú kópiu si nechaj inde."
   },
   "importExport": {
     "empty": "Zatiaľ nič naimportované",

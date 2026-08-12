@@ -223,7 +223,13 @@
   },
   "backup": {
     "empty": "Még nincsenek mentések",
-    "emptyHint": "A mentés egy sima SQLite-adatbázis, .osb fájlként elmentve."
+    "emptyHint": "A mentés egy sima SQLite-adatbázis, .osb fájlként elmentve.",
+    "now": "Mentés most",
+    "created": "A mentés elkészült",
+    "deleted": "A mentés törölve",
+    "restoreThis": "Visszaállítás ebből",
+    "saveCopy": "Másolat mentése",
+    "folderHint": "Minden mentés az alkalmazás egyetlen mappájában van. Eltávolításkor elvesznek, ezért a fontos másolatot tartsd máshol."
   },
   "importExport": {
     "empty": "Még nincs behozott adat",

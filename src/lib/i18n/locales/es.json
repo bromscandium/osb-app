@@ -226,7 +226,13 @@
   },
   "backup": {
     "empty": "Todavía no hay copias",
-    "emptyHint": "Una copia es una base SQLite normal guardada como archivo .osb."
+    "emptyHint": "Una copia es una base SQLite normal guardada como archivo .osb.",
+    "now": "Copiar ahora",
+    "created": "Copia creada",
+    "deleted": "Copia eliminada",
+    "restoreThis": "Restaurar desde esta",
+    "saveCopy": "Guardar una copia",
+    "folderHint": "Todas las copias están en una carpeta dentro de la app. Se pierden al desinstalar, así que guarda una copia importante fuera."
   },
   "importExport": {
     "empty": "Todavía no se ha importado nada",

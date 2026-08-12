@@ -223,7 +223,13 @@
   },
   "backup": {
     "empty": "Henüz yedek yok",
-    "emptyHint": "Yedek, .osb dosyası olarak kaydedilmiş sıradan bir SQLite veritabanıdır."
+    "emptyHint": "Yedek, .osb dosyası olarak kaydedilmiş sıradan bir SQLite veritabanıdır.",
+    "now": "Şimdi yedekle",
+    "created": "Yedek oluşturuldu",
+    "deleted": "Yedek silindi",
+    "restoreThis": "Bundan geri yükle",
+    "saveCopy": "Bir kopya kaydet",
+    "folderHint": "Tüm yedekler uygulamanın içindeki tek bir klasörde durur. Uygulamayı kaldırmak onları da siler, önemli bir kopyayı başka yerde tut."
   },
   "importExport": {
     "empty": "Henüz bir şey alınmadı",
