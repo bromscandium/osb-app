@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { useReportFloatingChrome } from '@/components/layout/FloatingChrome';
@@ -40,9 +41,10 @@ export const SearchBar = ({
   const keyboardHeight = useKeyboardHeight();
   const tabBarHeight = TAB_BAR_CONTENT_HEIGHT + insets.bottom;
   const report = useReportFloatingChrome();
+  const chrome = useBottomSpace();
 
   const style = {
-    paddingBottom: SPACE.inline,
+    paddingBottom: SPACE.inline + (chrome ?? insets.bottom),
     transform: [
       {
         translateY: keyboardHeight.interpolate({

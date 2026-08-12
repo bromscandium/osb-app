@@ -3,7 +3,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTranslation } from 'react-i18next';
 
-import { FloatingChromeProvider } from '@/components/layout/FloatingChrome';
+import {
+  FloatingChromeProvider,
+  useFloatingChrome,
+} from '@/components/layout/FloatingChrome';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { BackButton } from '@/components/navigation/BackButton';
 import { LAYOUT, SPACE } from '@/config/spacing';
@@ -24,7 +27,7 @@ interface Props {
 
 const DEFAULT_EDGES = { top: true, bottom: true };
 
-export const Screen = ({
+const ScreenBody = ({
   leading,
   back = false,
   title,
@@ -38,44 +41,49 @@ export const Screen = ({
 }: Props) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const floating = useFloatingChrome();
   const resolved = { ...DEFAULT_EDGES, ...edges };
 
   const padding = {
     paddingTop: resolved.top ? insets.top : 0,
-    paddingBottom: resolved.bottom ? insets.bottom : 0,
+    paddingBottom: floating > 0 || !resolved.bottom ? 0 : insets.bottom,
   };
 
   const Body = scroll ? ScrollView : View;
   const inset = padded ? className : undefined;
 
   return (
-    <FloatingChromeProvider>
-      <View
-        className="flex-1 bg-background"
-        style={{ paddingTop: padding.paddingTop }}
-      >
-        {title ? (
-          <ScreenHeader
-            leading={back ? <BackButton label={t('common.back')} /> : leading}
-            title={title}
-            action={action}
-            below={headerBelow}
-          />
-        ) : null}
+    <View
+      className="flex-1 bg-background"
+      style={{ paddingTop: padding.paddingTop }}
+    >
+      {title ? (
+        <ScreenHeader
+          leading={back ? <BackButton label={t('common.back')} /> : leading}
+          title={title}
+          action={action}
+          below={headerBelow}
+        />
+      ) : null}
 
-        <Body
-          className={cn('flex-1', scroll ? undefined : inset)}
-          contentContainerClassName={scroll ? inset : undefined}
-          contentContainerStyle={
-            scroll
-              ? { paddingBottom: padding.paddingBottom + SPACE.screenY }
-              : undefined
-          }
-          style={scroll ? undefined : { paddingBottom: padding.paddingBottom }}
-        >
-          {children}
-        </Body>
-      </View>
-    </FloatingChromeProvider>
+      <Body
+        className={cn('flex-1', scroll ? undefined : inset)}
+        contentContainerClassName={scroll ? inset : undefined}
+        contentContainerStyle={
+          scroll
+            ? { paddingBottom: padding.paddingBottom + SPACE.screenY }
+            : undefined
+        }
+        style={scroll ? undefined : { paddingBottom: padding.paddingBottom }}
+      >
+        {children}
+      </Body>
+    </View>
   );
 };
+
+export const Screen = (props: Props) => (
+  <FloatingChromeProvider>
+    <ScreenBody {...props} />
+  </FloatingChromeProvider>
+);
