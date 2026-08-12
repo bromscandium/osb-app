@@ -5,12 +5,16 @@ import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
 import de from './locales/de.json';
 import es from './locales/es.json';
+import fr from './locales/fr.json';
+import it from './locales/it.json';
 import uk from './locales/uk.json';
 
 export const resources = {
   en: { translation: en },
   de: { translation: de },
   es: { translation: es },
+  fr: { translation: fr },
+  it: { translation: it },
   uk: { translation: uk },
 } as const;
 
@@ -24,6 +28,8 @@ const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   en: 'English',
   de: 'Deutsch',
   es: 'Español',
+  fr: 'Français',
+  it: 'Italiano',
   uk: 'Українська',
 };
 
