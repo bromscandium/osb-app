@@ -113,11 +113,8 @@ const CurrencyScreen = () => {
         <FlatList
           data={listed}
           keyExtractor={(item) => item.code}
-          contentContainerStyle={{
-            paddingHorizontal: SPACE.screenX,
-            paddingBottom: bottomSpace,
-          }}
-          scrollIndicatorInsets={{ bottom: bottomSpace }}
+          style={{ marginBottom: bottomSpace }}
+          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           ListHeaderComponent={
             <Text variant="caption" className="pb-2 pt-3">
               {updated}

@@ -202,7 +202,8 @@
     "inside": "Στο {{parent}}",
     "levelHint": "Προσθέτει κατηγορία επιπέδου {{level}}",
     "childCount_one": "{{count}} μέσα",
-    "childCount_other": "{{count}} μέσα"
+    "childCount_other": "{{count}} μέσα",
+    "level": "Επίπεδο {{level}}"
   },
   "tags": {
     "empty": "Δεν υπάρχουν ακόμη ετικέτες",

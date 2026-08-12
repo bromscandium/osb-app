@@ -9,11 +9,13 @@ export const ACCOUNT_GROUPS: AccountGroup[] = [
 export interface GroupableAccount {
   group: AccountGroup | null;
   typeName: string | null;
+  typeIcon?: string | null;
 }
 
 export interface AccountSection<Row extends GroupableAccount> {
   key: string;
   title: string;
+  icon: string | null;
   group: AccountGroup;
   data: Row[];
 }
@@ -36,6 +38,7 @@ export const groupByType = <Row extends GroupableAccount>(
   return [...byType.entries()].map(([key, data]) => ({
     key,
     title: key.slice(key.indexOf(':') + 1),
+    icon: data[0]?.typeIcon ?? null,
     group: key.slice(0, key.indexOf(':')) as AccountGroup,
     data,
   }));

@@ -200,7 +200,8 @@
     "topLevel": "Tingkat teratas",
     "inside": "Di {{parent}}",
     "levelHint": "Menambahkan kategori tingkat {{level}}",
-    "childCount_other": "{{count}} di dalam"
+    "childCount_other": "{{count}} di dalam",
+    "level": "Tingkat {{level}}"
   },
   "tags": {
     "empty": "Belum ada tag",

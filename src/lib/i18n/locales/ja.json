@@ -200,7 +200,8 @@
     "topLevel": "最上位",
     "inside": "{{parent}} の中",
     "levelHint": "第 {{level}} 階層のカテゴリを追加します",
-    "childCount_other": "中に {{count}}"
+    "childCount_other": "中に {{count}}",
+    "level": "第 {{level}} 階層"
   },
   "tags": {
     "empty": "まだタグがありません",

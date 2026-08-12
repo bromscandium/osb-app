@@ -129,11 +129,8 @@ const CalendarScreen = () => {
         <ListArea
           data={dayRows}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{
-            paddingHorizontal: SPACE.screenX,
-            paddingBottom: bottomSpace,
-          }}
-          scrollIndicatorInsets={{ bottom: bottomSpace }}
+          style={{ marginBottom: bottomSpace }}
+          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => (
             <TransactionListRow
               row={item}

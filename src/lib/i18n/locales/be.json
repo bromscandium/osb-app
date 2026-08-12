@@ -206,7 +206,8 @@
     "childCount_one": "{{count}} унутры",
     "childCount_few": "{{count}} унутры",
     "childCount_many": "{{count}} унутры",
-    "childCount_other": "{{count}} унутры"
+    "childCount_other": "{{count}} унутры",
+    "level": "{{level}} узровень"
   },
   "tags": {
     "empty": "Метак пакуль няма",

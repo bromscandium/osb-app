@@ -16,6 +16,7 @@ export const accountListQuery = db
     icon: accounts.icon,
     color: accounts.color,
     typeName: accountTypes.name,
+    typeIcon: accountTypes.icon,
     group: accountTypes.group,
     outgoing: sql<number>`coalesce((
       select sum(t.amount) from transactions t

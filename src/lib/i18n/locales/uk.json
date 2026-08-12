@@ -206,7 +206,8 @@
     "childCount_one": "{{count}} усередині",
     "childCount_few": "{{count}} усередині",
     "childCount_many": "{{count}} усередині",
-    "childCount_other": "{{count}} усередині"
+    "childCount_other": "{{count}} усередині",
+    "level": "{{level}} рівень"
   },
   "tags": {
     "empty": "Тегів ще немає",

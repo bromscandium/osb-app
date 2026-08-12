@@ -21,7 +21,7 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/hooks/useLiveData';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
-import { SPACE } from '@/config/spacing';
+import { LAYOUT, SPACE } from '@/config/spacing';
 import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
 const GROUP_LABELS = {
@@ -111,11 +111,8 @@ const AccountsScreen = () => {
         <SectionList
           sections={sections}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{
-            paddingHorizontal: SPACE.screenX,
-            paddingBottom: bottomSpace,
-          }}
-          scrollIndicatorInsets={{ bottom: bottomSpace }}
+          style={{ marginBottom: bottomSpace }}
+          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           stickySectionHeadersEnabled
           ListHeaderComponent={
             <Card className="mb-2 mt-2">
@@ -138,9 +135,20 @@ const AccountsScreen = () => {
             </Card>
           }
           renderSectionHeader={({ section }) => (
-            <View className="flex-row items-baseline gap-2 bg-background pb-1 pt-5">
-              <Text variant="label">{String(section.title)}</Text>
-              <Text variant="caption">{t(GROUP_LABELS[section.group])}</Text>
+            <View
+              className={`flex-row items-center bg-background pb-2 pt-5 ${LAYOUT.inlineGap}`}
+            >
+              <EntityBadge
+                name={String(section.title)}
+                icon={section.icon}
+                color={null}
+                fallback="Wallet"
+                size={34}
+              />
+              <View className="flex-1">
+                <Text variant="label">{String(section.title)}</Text>
+                <Text variant="caption">{t(GROUP_LABELS[section.group])}</Text>
+              </View>
             </View>
           )}
           renderItem={({ item }) => (

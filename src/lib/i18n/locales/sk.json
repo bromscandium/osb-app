@@ -206,7 +206,8 @@
     "childCount_one": "{{count}} vnútri",
     "childCount_few": "{{count}} vnútri",
     "childCount_many": "{{count}} vnútri",
-    "childCount_other": "{{count}} vnútri"
+    "childCount_other": "{{count}} vnútri",
+    "level": "Úroveň {{level}}"
   },
   "tags": {
     "empty": "Zatiaľ žiadne štítky",

@@ -204,7 +204,8 @@
     "levelHint": "Adaugă o categorie de nivel {{level}}",
     "childCount_one": "{{count}} înăuntru",
     "childCount_few": "{{count}} înăuntru",
-    "childCount_other": "{{count}} înăuntru"
+    "childCount_other": "{{count}} înăuntru",
+    "level": "Nivelul {{level}}"
   },
   "tags": {
     "empty": "Încă nu există etichete",

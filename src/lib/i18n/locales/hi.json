@@ -202,7 +202,8 @@
     "inside": "{{parent}} में",
     "levelHint": "स्तर {{level}} की श्रेणी जोड़ता है",
     "childCount_one": "अंदर {{count}}",
-    "childCount_other": "अंदर {{count}}"
+    "childCount_other": "अंदर {{count}}",
+    "level": "स्तर {{level}}"
   },
   "tags": {
     "empty": "अभी कोई टैग नहीं",

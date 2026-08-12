@@ -84,11 +84,8 @@ const TagsScreen = () => {
         <FlatList
           data={rows}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{
-            paddingHorizontal: SPACE.screenX,
-            paddingBottom: bottomSpace,
-          }}
-          scrollIndicatorInsets={{ bottom: bottomSpace }}
+          style={{ marginBottom: bottomSpace }}
+          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}

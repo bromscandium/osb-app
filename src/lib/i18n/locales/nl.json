@@ -202,7 +202,8 @@
     "inside": "In {{parent}}",
     "levelHint": "Voegt een categorie op niveau {{level}} toe",
     "childCount_one": "{{count}} erin",
-    "childCount_other": "{{count}} erin"
+    "childCount_other": "{{count}} erin",
+    "level": "Niveau {{level}}"
   },
   "tags": {
     "empty": "Nog geen labels",

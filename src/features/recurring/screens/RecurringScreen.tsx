@@ -62,11 +62,8 @@ const RecurringScreen = () => {
         <FlatList
           data={rows}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={{
-            paddingHorizontal: SPACE.screenX,
-            paddingBottom: bottomSpace,
-          }}
-          scrollIndicatorInsets={{ bottom: bottomSpace }}
+          style={{ marginBottom: bottomSpace }}
+          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => {
             const template = item.template as RecurrenceTemplate;
 

@@ -200,7 +200,8 @@
     "topLevel": "顶层",
     "inside": "在 {{parent}} 里",
     "levelHint": "添加第 {{level}} 层分类",
-    "childCount_other": "里面有 {{count}} 个"
+    "childCount_other": "里面有 {{count}} 个",
+    "level": "第 {{level}} 层"
   },
   "tags": {
     "empty": "还没有标签",

@@ -200,7 +200,8 @@
     "topLevel": "Cấp cao nhất",
     "inside": "Trong {{parent}}",
     "levelHint": "Thêm hạng mục cấp {{level}}",
-    "childCount_other": "{{count}} bên trong"
+    "childCount_other": "{{count}} bên trong",
+    "level": "Cấp {{level}}"
   },
   "tags": {
     "empty": "Chưa có thẻ nào",

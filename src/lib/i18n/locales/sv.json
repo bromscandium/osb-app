@@ -202,7 +202,8 @@
     "inside": "I {{parent}}",
     "levelHint": "Lägger till en kategori på nivå {{level}}",
     "childCount_one": "{{count}} inuti",
-    "childCount_other": "{{count}} inuti"
+    "childCount_other": "{{count}} inuti",
+    "level": "Nivå {{level}}"
   },
   "tags": {
     "empty": "Inga etiketter ännu",

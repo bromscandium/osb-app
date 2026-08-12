@@ -202,7 +202,8 @@
     "inside": "In {{parent}}",
     "levelHint": "Legt eine Kategorie der Ebene {{level}} an",
     "childCount_one": "{{count}} darin",
-    "childCount_other": "{{count}} darin"
+    "childCount_other": "{{count}} darin",
+    "level": "Ebene {{level}}"
   },
   "tags": {
     "empty": "Noch keine Schlagwörter",

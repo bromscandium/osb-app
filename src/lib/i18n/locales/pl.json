@@ -206,7 +206,8 @@
     "childCount_one": "{{count}} w środku",
     "childCount_few": "{{count}} w środku",
     "childCount_many": "{{count}} w środku",
-    "childCount_other": "{{count}} w środku"
+    "childCount_other": "{{count}} w środku",
+    "level": "Poziom {{level}}"
   },
   "tags": {
     "empty": "Nie ma jeszcze tagów",

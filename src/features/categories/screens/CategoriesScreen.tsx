@@ -94,11 +94,8 @@ const CategoriesScreen = () => {
               <SectionList
                 sections={sections}
                 keyExtractor={(item) => item.category.id}
-                contentContainerStyle={{
-                  paddingHorizontal: SPACE.screenX,
-                  paddingBottom: bottomSpace,
-                }}
-                scrollIndicatorInsets={{ bottom: bottomSpace }}
+                style={{ marginBottom: bottomSpace }}
+                contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
                 stickySectionHeadersEnabled
                 renderSectionHeader={({ section }) => (
                   <CategoryTreeRow
@@ -122,17 +119,7 @@ const CategoriesScreen = () => {
                       t,
                     )}
                     subtitle={item.category.description}
-                    trailing={
-                      item.parentName
-                        ? t('categories.inside', {
-                            parent: categoryLabel(
-                              item.category.parentId ?? '',
-                              item.parentName,
-                              t,
-                            ),
-                          })
-                        : t('categories.topLevel')
-                    }
+                    trailing={t('categories.level', { level: item.depth })}
                     icon={item.category.icon}
                     color={item.category.color}
                     depth={item.depth - 1}

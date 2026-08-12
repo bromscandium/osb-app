@@ -202,7 +202,8 @@
     "inside": "In {{parent}}",
     "levelHint": "Adds a level {{level}} category",
     "childCount_one": "{{count}} inside",
-    "childCount_other": "{{count}} inside"
+    "childCount_other": "{{count}} inside",
+    "level": "Level {{level}}"
   },
   "tags": {
     "empty": "No tags yet",

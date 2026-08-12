@@ -50,11 +50,8 @@ const LanguageScreen = () => {
         <FlatList
           data={options}
           keyExtractor={(item) => item.code}
-          contentContainerStyle={{
-            paddingHorizontal: SPACE.screenX,
-            paddingBottom: bottomSpace,
-          }}
-          scrollIndicatorInsets={{ bottom: bottomSpace }}
+          style={{ marginBottom: bottomSpace }}
+          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => (
             <SelectRow
               name={item.label}

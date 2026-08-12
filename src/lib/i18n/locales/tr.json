@@ -202,7 +202,8 @@
     "inside": "{{parent}} içinde",
     "levelHint": "{{level}}. düzey bir kategori ekler",
     "childCount_one": "içinde {{count}}",
-    "childCount_other": "içinde {{count}}"
+    "childCount_other": "içinde {{count}}",
+    "level": "{{level}}. düzey"
   },
   "tags": {
     "empty": "Henüz etiket yok",

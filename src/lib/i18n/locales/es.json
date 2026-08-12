@@ -204,7 +204,8 @@
     "levelHint": "Añade una categoría de nivel {{level}}",
     "childCount_one": "{{count}} dentro",
     "childCount_many": "{{count}} dentro",
-    "childCount_other": "{{count}} dentro"
+    "childCount_other": "{{count}} dentro",
+    "level": "Nivel {{level}}"
   },
   "tags": {
     "empty": "Todavía no hay etiquetas",

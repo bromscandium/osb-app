@@ -155,11 +155,8 @@ const PayeesScreen = () => {
           removeClippedSubviews
           onEndReachedThreshold={0.4}
           onEndReached={() => setShown((current) => current + PAGE_SIZE)}
-          contentContainerStyle={{
-            paddingHorizontal: SPACE.screenX,
-            paddingBottom: bottomSpace,
-          }}
-          scrollIndicatorInsets={{ bottom: bottomSpace }}
+          style={{ marginBottom: bottomSpace }}
+          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}
