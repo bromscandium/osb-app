@@ -114,7 +114,10 @@
     "filterTransfers": "转入到",
     "time": "时间",
     "tags": "标签",
-    "tagsPlaceholder": "没有标签"
+    "tagsPlaceholder": "没有标签",
+    "created": "已添加交易",
+    "updated": "已更新交易",
+    "deleted": "已删除交易"
   },
   "accounts": {
     "title": "账户",

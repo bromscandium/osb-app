@@ -114,7 +114,10 @@
     "filterTransfers": "Przelane na",
     "time": "Godzina",
     "tags": "Tagi",
-    "tagsPlaceholder": "Bez tagów"
+    "tagsPlaceholder": "Bez tagów",
+    "created": "Dodano transakcję",
+    "updated": "Zaktualizowano transakcję",
+    "deleted": "Usunięto transakcję"
   },
   "accounts": {
     "title": "Konta",

@@ -1,0 +1,19 @@
+import type { IconName } from '@/components/icons/names';
+import type { TransactionType } from '@/lib/db/schema/transactions';
+
+export type DirectionTone = 'expense' | 'income' | 'transfer' | 'muted';
+
+export interface Direction {
+  icon: IconName;
+  tone: DirectionTone;
+}
+
+const DIRECTIONS: Record<TransactionType, Direction> = {
+  expense: { icon: 'ArrowDownLeft', tone: 'expense' },
+  income: { icon: 'ArrowUpRight', tone: 'income' },
+  transfer: { icon: 'ArrowLeftRight', tone: 'transfer' },
+  opening: { icon: 'ArrowLeftRight', tone: 'muted' },
+};
+
+export const directionOf = (type: TransactionType): Direction =>
+  DIRECTIONS[type];

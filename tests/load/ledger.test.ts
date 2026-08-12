@@ -56,7 +56,7 @@ describe('a ledger the size of a real one', () => {
   });
 
   it('summarises by day in one pass', () => {
-    expect(elapsed(() => summariseByDay(rows))).toBeLessThan(BUDGET_MS);
+    expect(elapsed(() => summariseByDay(rows, 'UAH'))).toBeLessThan(BUDGET_MS);
   });
 
   it('formats a column of amounts from a cached formatter', () => {

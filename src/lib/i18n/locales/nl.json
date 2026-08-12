@@ -114,7 +114,10 @@
     "filterTransfers": "Overgeboekt naar",
     "time": "Tijd",
     "tags": "Labels",
-    "tagsPlaceholder": "Geen labels"
+    "tagsPlaceholder": "Geen labels",
+    "created": "Boeking toegevoegd",
+    "updated": "Boeking bijgewerkt",
+    "deleted": "Boeking verwijderd"
   },
   "accounts": {
     "title": "Rekeningen",

@@ -114,7 +114,10 @@
     "filterTransfers": "Transferat către",
     "time": "Oră",
     "tags": "Etichete",
-    "tagsPlaceholder": "Fără etichete"
+    "tagsPlaceholder": "Fără etichete",
+    "created": "Tranzacție adăugată",
+    "updated": "Tranzacție actualizată",
+    "deleted": "Tranzacție ștearsă"
   },
   "accounts": {
     "title": "Conturi",

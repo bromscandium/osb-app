@@ -114,7 +114,10 @@
     "filterTransfers": "Ditransfer ke",
     "time": "Waktu",
     "tags": "Tag",
-    "tagsPlaceholder": "Tanpa tag"
+    "tagsPlaceholder": "Tanpa tag",
+    "created": "Transaksi ditambahkan",
+    "updated": "Transaksi diperbarui",
+    "deleted": "Transaksi dihapus"
   },
   "accounts": {
     "title": "Akun",

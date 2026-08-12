@@ -114,7 +114,10 @@
     "filterTransfers": "Átvezetve ide",
     "time": "Idő",
     "tags": "Címkék",
-    "tagsPlaceholder": "Nincs címke"
+    "tagsPlaceholder": "Nincs címke",
+    "created": "Tétel hozzáadva",
+    "updated": "Tétel frissítve",
+    "deleted": "Tétel törölve"
   },
   "accounts": {
     "title": "Számlák",

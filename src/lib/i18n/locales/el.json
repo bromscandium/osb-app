@@ -114,7 +114,10 @@
     "filterTransfers": "Μεταφέρθηκε σε",
     "time": "Ώρα",
     "tags": "Ετικέτες",
-    "tagsPlaceholder": "Χωρίς ετικέτες"
+    "tagsPlaceholder": "Χωρίς ετικέτες",
+    "created": "Η κίνηση προστέθηκε",
+    "updated": "Η κίνηση ενημερώθηκε",
+    "deleted": "Η κίνηση διαγράφηκε"
   },
   "accounts": {
     "title": "Λογαριασμοί",

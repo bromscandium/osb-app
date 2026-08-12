@@ -70,7 +70,10 @@ const CalendarScreen = () => {
     [data, filter],
   );
 
-  const summaries = useMemo(() => summariseByDay(rows), [rows]);
+  const summaries = useMemo(
+    () => summariseByDay(rows, baseCurrency),
+    [rows, baseCurrency],
+  );
   const dayRows = useMemo(
     () => rowsInRange(rows, selected, rangeEnd ?? selected),
     [rows, selected, rangeEnd],

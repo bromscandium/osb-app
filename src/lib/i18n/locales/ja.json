@@ -114,7 +114,10 @@
     "filterTransfers": "振替先",
     "time": "時刻",
     "tags": "タグ",
-    "tagsPlaceholder": "タグなし"
+    "tagsPlaceholder": "タグなし",
+    "created": "取引を追加しました",
+    "updated": "取引を更新しました",
+    "deleted": "取引を削除しました"
   },
   "accounts": {
     "title": "口座",

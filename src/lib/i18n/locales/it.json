@@ -114,7 +114,10 @@
     "filterTransfers": "Girato su",
     "time": "Ora",
     "tags": "Etichette",
-    "tagsPlaceholder": "Nessuna etichetta"
+    "tagsPlaceholder": "Nessuna etichetta",
+    "created": "Movimento aggiunto",
+    "updated": "Movimento aggiornato",
+    "deleted": "Movimento eliminato"
   },
   "accounts": {
     "title": "Conti",

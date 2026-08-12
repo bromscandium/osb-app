@@ -114,7 +114,10 @@
     "filterTransfers": "Şuraya aktarıldı",
     "time": "Saat",
     "tags": "Etiketler",
-    "tagsPlaceholder": "Etiket yok"
+    "tagsPlaceholder": "Etiket yok",
+    "created": "İşlem eklendi",
+    "updated": "İşlem güncellendi",
+    "deleted": "İşlem silindi"
   },
   "accounts": {
     "title": "Hesaplar",

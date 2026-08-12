@@ -114,7 +114,10 @@
     "filterTransfers": "Chuyển sang",
     "time": "Giờ",
     "tags": "Thẻ",
-    "tagsPlaceholder": "Không có thẻ"
+    "tagsPlaceholder": "Không có thẻ",
+    "created": "Đã thêm giao dịch",
+    "updated": "Đã cập nhật giao dịch",
+    "deleted": "Đã xoá giao dịch"
   },
   "accounts": {
     "title": "Tài khoản",

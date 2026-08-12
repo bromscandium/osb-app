@@ -114,7 +114,10 @@
     "filterTransfers": "Viré vers",
     "time": "Heure",
     "tags": "Étiquettes",
-    "tagsPlaceholder": "Aucune étiquette"
+    "tagsPlaceholder": "Aucune étiquette",
+    "created": "Opération ajoutée",
+    "updated": "Opération mise à jour",
+    "deleted": "Opération supprimée"
   },
   "accounts": {
     "title": "Comptes",

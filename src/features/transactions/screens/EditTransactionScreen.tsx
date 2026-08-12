@@ -6,6 +6,7 @@ import { View } from 'react-native';
 
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
+import { useToast } from '@/components/overlays/Toast';
 import {
   setTransactionTags,
   tagIdsForTransaction,
@@ -22,6 +23,7 @@ import { fromMicros, microsFromRaw } from '@/lib/money';
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const [tagIds, setTagIds] = useState<string[]>([]);
@@ -73,10 +75,12 @@ const EditTransactionScreen = () => {
         onSubmit={async (values, payeeName) => {
           await updateTransaction(data.id, values, payeeName);
           await setTransactionTags(data.id, tagIds);
+          toast(t('transactions.updated'), 'success');
           router.back();
         }}
         onDelete={async () => {
           await deleteTransaction(data.id);
+          toast(t('transactions.deleted'), 'success');
           router.back();
         }}
       />

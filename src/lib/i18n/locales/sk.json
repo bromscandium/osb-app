@@ -114,7 +114,10 @@
     "filterTransfers": "Prevedené na",
     "time": "Čas",
     "tags": "Štítky",
-    "tagsPlaceholder": "Bez štítkov"
+    "tagsPlaceholder": "Bez štítkov",
+    "created": "Transakcia pridaná",
+    "updated": "Transakcia upravená",
+    "deleted": "Transakcia odstránená"
   },
   "accounts": {
     "title": "Účty",

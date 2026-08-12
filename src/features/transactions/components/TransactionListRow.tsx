@@ -2,10 +2,8 @@ import { memo } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
-import {
-  signedAmountTone,
-  type TransactionRow,
-} from '@/features/transactions/domain/grouping';
+import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
+import { type TransactionRow } from '@/features/transactions/domain/grouping';
 import { baseAmount, isBaseCurrency } from '@/lib/money/base-amount';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
@@ -51,13 +49,19 @@ const TransactionRowView = ({
     </View>
 
     <View className="items-end">
-      <Text tone={signedAmountTone(row.type)}>
-        {formatMoney(baseAmount(row, baseCurrency), baseCurrency, { locale })}
-      </Text>
+      <TransactionAmount
+        type={row.type}
+        amount={baseAmount(row, baseCurrency)}
+        currency={baseCurrency}
+        locale={locale}
+      />
 
       {isBaseCurrency(row, baseCurrency) ? null : (
         <Text variant="caption" numberOfLines={1}>
-          {formatMoney(microsFromRaw(row.amount), row.currency, { locale })}
+          {formatMoney(microsFromRaw(row.amount), row.currency, {
+            locale,
+            signDisplay: 'never',
+          })}
         </Text>
       )}
     </View>

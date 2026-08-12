@@ -114,7 +114,10 @@
     "filterTransfers": "यहाँ भेजा गया",
     "time": "समय",
     "tags": "टैग",
-    "tagsPlaceholder": "कोई टैग नहीं"
+    "tagsPlaceholder": "कोई टैग नहीं",
+    "created": "लेन-देन जोड़ा गया",
+    "updated": "लेन-देन बदला गया",
+    "deleted": "लेन-देन हटाया गया"
   },
   "accounts": {
     "title": "खाते",

@@ -1,4 +1,7 @@
 import {
+  ArrowDownLeft,
+  ArrowLeftRight,
+  ArrowUpRight,
   Baby,
   Banknote,
   Bitcoin,
@@ -63,6 +66,9 @@ import {
 import type { IconName } from './names';
 
 export const ICONS = {
+  ArrowDownLeft,
+  ArrowLeftRight,
+  ArrowUpRight,
   Baby,
   Banknote,
   Bitcoin,

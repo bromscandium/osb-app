@@ -1,4 +1,5 @@
-import { microsFromRaw, type Micros } from '@/lib/money';
+import { type Micros } from '@/lib/money';
+import { totalInBase } from '@/lib/money/base-amount';
 import type { TransactionType } from '@/lib/db/schema/transactions';
 
 export interface TransactionRow {
@@ -29,6 +30,7 @@ const byNewestFirst = (a: TransactionRow, b: TransactionRow): number =>
 
 export const groupByDay = <Row extends TransactionRow>(
   rows: readonly Row[],
+  baseCurrency: string,
 ): DaySection<Row>[] => {
   const byDay = new Map<string, Row[]>();
 
@@ -44,27 +46,10 @@ export const groupByDay = <Row extends TransactionRow>(
     .map(([key, data]) => ({
       key,
       date: key,
-      total: microsFromRaw(
-        data.reduce(
-          (sum, row) => (row.type === 'opening' ? sum : sum + row.amount),
-          0,
-        ),
+      total: totalInBase(
+        data.filter((row) => row.type !== 'opening'),
+        baseCurrency,
       ),
       data: [...data].sort(byNewestFirst),
     }));
-};
-
-export const signedAmountTone = (
-  type: TransactionType,
-): 'income' | 'expense' | 'transfer' | 'muted' => {
-  switch (type) {
-    case 'income':
-      return 'income';
-    case 'expense':
-      return 'expense';
-    case 'transfer':
-      return 'transfer';
-    default:
-      return 'muted';
-  }
 };

@@ -114,7 +114,10 @@
     "filterTransfers": "Переказ на",
     "time": "Час",
     "tags": "Теги",
-    "tagsPlaceholder": "Без тегів"
+    "tagsPlaceholder": "Без тегів",
+    "created": "Транзакцію додано",
+    "updated": "Транзакцію оновлено",
+    "deleted": "Транзакцію видалено"
   },
   "accounts": {
     "title": "Рахунки",

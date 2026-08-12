@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { BackHandler } from 'react-native';
 
 import { Screen } from '@/components/layout/Screen';
+import { useToast } from '@/components/overlays/Toast';
 import { FROM_WIDGET } from '@/config/links';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
@@ -19,6 +20,7 @@ import {
 const NewTransactionScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const toast = useToast();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const [tagIds, setTagIds] = useState<string[]>([]);
 
@@ -26,6 +28,7 @@ const NewTransactionScreen = () => {
   const cameFromWidget = from === FROM_WIDGET;
 
   const leave = () => {
+    toast(t('transactions.created'), 'success');
     if (cameFromWidget) BackHandler.exitApp();
     else router.back();
   };

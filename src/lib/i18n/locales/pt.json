@@ -114,7 +114,10 @@
     "filterTransfers": "Transferido para",
     "time": "Hora",
     "tags": "Etiquetas",
-    "tagsPlaceholder": "Sem etiquetas"
+    "tagsPlaceholder": "Sem etiquetas",
+    "created": "Movimento adicionado",
+    "updated": "Movimento atualizado",
+    "deleted": "Movimento eliminado"
   },
   "accounts": {
     "title": "Contas",

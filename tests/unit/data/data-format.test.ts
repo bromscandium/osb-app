@@ -16,10 +16,7 @@ import {
   mapAccountGroup,
   mapTransactionType,
 } from '@/features/data/domain/fydb-mapping';
-import {
-  groupByDay,
-  signedAmountTone,
-} from '@/features/transactions/domain/grouping';
+import { groupByDay } from '@/features/transactions/domain/grouping';
 import { fromMicros, toMicros } from '@/lib/money';
 
 const csvRow = (overrides: Partial<CsvRow> = {}): CsvRow => ({
@@ -142,44 +139,70 @@ describe('groupByDay', () => {
     }) as Parameters<typeof groupByDay>[0][number];
 
   it('returns nothing for an empty list', () => {
-    expect(groupByDay([])).toEqual([]);
+    expect(groupByDay([], 'UAH')).toEqual([]);
   });
 
   it('groups by calendar day and orders newest first', () => {
-    const sections = groupByDay([
-      row('a', '2026-08-01T10:00:00.000Z', toMicros(-10)),
-      row('b', '2026-08-03T10:00:00.000Z', toMicros(-20)),
-      row('c', '2026-08-03T18:00:00.000Z', toMicros(-5)),
-    ]);
+    const sections = groupByDay(
+      [
+        row('a', '2026-08-01T10:00:00.000Z', toMicros(-10)),
+        row('b', '2026-08-03T10:00:00.000Z', toMicros(-20)),
+        row('c', '2026-08-03T18:00:00.000Z', toMicros(-5)),
+      ],
+      'UAH',
+    );
 
     expect(sections.map((s) => s.date)).toEqual(['2026-08-03', '2026-08-01']);
     expect(sections[0]?.data.map((r) => r.id)).toEqual(['c', 'b']);
   });
 
   it('totals the day', () => {
-    const sections = groupByDay([
-      row('a', '2026-08-03T10:00:00.000Z', toMicros(-20)),
-      row('b', '2026-08-03T11:00:00.000Z', toMicros(50), 'income'),
-    ]);
+    const sections = groupByDay(
+      [
+        row('a', '2026-08-03T10:00:00.000Z', toMicros(-20)),
+        row('b', '2026-08-03T11:00:00.000Z', toMicros(50), 'income'),
+      ],
+      'UAH',
+    );
 
     expect(fromMicros(sections[0]?.total ?? toMicros(0))).toBe(30);
   });
 
   it('excludes opening balances from the daily total', () => {
-    const sections = groupByDay([
-      row('a', '2026-08-03T10:00:00.000Z', toMicros(-20)),
-      row('b', '2026-08-03T09:00:00.000Z', toMicros(100000), 'opening'),
-    ]);
+    const sections = groupByDay(
+      [
+        row('a', '2026-08-03T10:00:00.000Z', toMicros(-20)),
+        row('b', '2026-08-03T09:00:00.000Z', toMicros(100000), 'opening'),
+      ],
+      'UAH',
+    );
 
     expect(fromMicros(sections[0]?.total ?? toMicros(0))).toBe(-20);
   });
-});
 
-describe('signedAmountTone', () => {
-  it('maps each type to its semantic colour', () => {
-    expect(signedAmountTone('income')).toBe('income');
-    expect(signedAmountTone('expense')).toBe('expense');
-    expect(signedAmountTone('transfer')).toBe('transfer');
-    expect(signedAmountTone('opening')).toBe('muted');
+  it('totals a mixed-currency day in the base currency', () => {
+    const inCurrency = (
+      base: Parameters<typeof groupByDay>[0][number],
+      currency: string,
+      fxRate: number,
+    ) => ({ ...base, currency, fxRate });
+
+    const sections = groupByDay(
+      [
+        inCurrency(
+          row('a', '2026-08-03T10:00:00.000Z', toMicros(-10)),
+          'EUR',
+          1,
+        ),
+        inCurrency(
+          row('b', '2026-08-03T11:00:00.000Z', toMicros(-500)),
+          'UAH',
+          0.02,
+        ),
+      ],
+      'EUR',
+    );
+
+    expect(fromMicros(sections[0]?.total ?? toMicros(0))).toBe(-20);
   });
 });

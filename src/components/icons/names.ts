@@ -1,4 +1,7 @@
 export const ICON_NAMES = [
+  'ArrowDownLeft',
+  'ArrowUpRight',
+  'ArrowLeftRight',
   'Bot',
   'CalendarDays',
   'ChartPie',

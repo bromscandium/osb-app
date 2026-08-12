@@ -114,7 +114,10 @@
     "filterTransfers": "Överfört till",
     "time": "Tid",
     "tags": "Etiketter",
-    "tagsPlaceholder": "Inga etiketter"
+    "tagsPlaceholder": "Inga etiketter",
+    "created": "Transaktion tillagd",
+    "updated": "Transaktion uppdaterad",
+    "deleted": "Transaktion borttagen"
   },
   "accounts": {
     "title": "Konton",

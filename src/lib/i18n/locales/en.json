@@ -114,7 +114,10 @@
     "filterTransfers": "Transferred to",
     "time": "Time",
     "tags": "Tags",
-    "tagsPlaceholder": "No tags"
+    "tagsPlaceholder": "No tags",
+    "created": "Transaction added",
+    "updated": "Transaction updated",
+    "deleted": "Transaction deleted"
   },
   "accounts": {
     "title": "Accounts",

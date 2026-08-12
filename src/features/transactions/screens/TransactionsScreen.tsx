@@ -45,7 +45,10 @@ const TransactionsScreen = () => {
     showMore,
   } = useTransactionPage(filter, PAGE_SIZE);
 
-  const sections = useMemo(() => groupByDay(visible), [visible]);
+  const sections = useMemo(
+    () => groupByDay(visible, baseCurrency),
+    [visible, baseCurrency],
+  );
 
   const filterCount = activeFilterCount(filter);
   const searching = isFilterActive(filter);

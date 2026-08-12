@@ -1,4 +1,5 @@
 import { microsFromRaw, type Micros } from '@/lib/money';
+import { baseAmount } from '@/lib/money/base-amount';
 import type { SearchableRow } from '@/features/transactions/domain/filter';
 import { isoDay } from './month';
 
@@ -10,6 +11,7 @@ export interface DaySummary {
 
 export const summariseByDay = (
   rows: readonly SearchableRow[],
+  baseCurrency: string,
 ): Map<string, DaySummary> => {
   const byDay = new Map<string, DaySummary>();
 
@@ -26,7 +28,7 @@ export const summariseByDay = (
     current.kinds.add(row.type);
 
     byDay.set(key, {
-      total: microsFromRaw(current.total + row.amount),
+      total: microsFromRaw(current.total + baseAmount(row, baseCurrency)),
       count: current.count + 1,
       kinds: current.kinds,
     });

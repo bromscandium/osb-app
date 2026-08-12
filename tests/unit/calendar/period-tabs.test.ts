@@ -207,7 +207,7 @@ describe('calendar summaries', () => {
     }),
   ];
 
-  const summaries = summariseByDay(rows);
+  const summaries = summariseByDay(rows, 'UAH');
 
   it('totals and counts each day', () => {
     expect(summaries.get('2026-08-03')?.count).toBe(2);

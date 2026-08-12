@@ -29,7 +29,6 @@ const formatterFor = (
     style: 'currency',
     currency,
     signDisplay,
-    minimumFractionDigits: 0,
     maximumFractionDigits,
   });
 

@@ -114,7 +114,10 @@
     "filterTransfers": "Umgebucht auf",
     "time": "Uhrzeit",
     "tags": "Schlagwörter",
-    "tagsPlaceholder": "Keine Schlagwörter"
+    "tagsPlaceholder": "Keine Schlagwörter",
+    "created": "Buchung hinzugefügt",
+    "updated": "Buchung aktualisiert",
+    "deleted": "Buchung gelöscht"
   },
   "accounts": {
     "title": "Konten",
