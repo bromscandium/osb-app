@@ -49,7 +49,7 @@ const EditAccountScreen = () => {
 
   return (
     <Screen scroll back title={t('accounts.edit')}>
-      <View className="pb-1 pt-3">
+      <View className="pb-3 pt-3">
         <Button
           variant="outline"
           label={t('common.viewTransactions')}

@@ -89,7 +89,9 @@ export const TransactionForm = ({
 
   const {
     accountOptions,
+    accountSections,
     categoryOptions,
+    categorySections,
     currencyOptions,
     tagOptions,
     payees,
@@ -190,8 +192,8 @@ export const TransactionForm = ({
             form={form}
             errors={errors}
             split={split}
-            accountOptions={accountOptions}
-            categoryOptions={categoryOptions}
+            accountSections={accountSections}
+            categorySections={categorySections}
             currencyOptions={currencyOptions}
             tagOptions={tagOptions}
             tagIds={tagIds}

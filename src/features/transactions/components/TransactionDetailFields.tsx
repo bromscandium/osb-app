@@ -1,8 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import type { Option } from '@/components/choice/OptionList';
+import type { Option, OptionSection } from '@/components/choice/OptionList';
 import { Field } from '@/components/fields/Field';
+import { GridPickerField } from '@/components/fields/GridPickerField';
 import { PickerField } from '@/components/fields/PickerField';
 import { TagField } from '@/components/fields/TagField';
 import type { TagOption } from '@/hooks/useLedgerOptions';
@@ -14,8 +15,8 @@ interface Props {
   form: FormState;
   errors: Record<string, string>;
   split: boolean;
-  accountOptions: Option<string>[];
-  categoryOptions: Option<string>[];
+  accountSections: OptionSection<string>[];
+  categorySections: OptionSection<string>[];
   currencyOptions: Option<string>[];
   tagOptions: TagOption[];
   tagIds?: readonly string[];
@@ -30,8 +31,8 @@ export const TransactionDetailFields = ({
   form,
   errors,
   split,
-  accountOptions,
-  categoryOptions,
+  accountSections,
+  categorySections,
   currencyOptions,
   tagOptions,
   tagIds = [],
@@ -46,13 +47,15 @@ export const TransactionDetailFields = ({
 
   return (
     <>
-      <PickerField
+      <GridPickerField
         label={t('transactions.account')}
         placeholder={t('transactions.selectAccount')}
-        options={accountOptions}
+        searchPlaceholder={t('common.search')}
+        sections={accountSections}
         value={form.accountId}
         onChange={onAccountChange}
         error={errors.accountId}
+        fallbackIcon="Wallet"
         createLabel={t('accounts.new')}
         onCreate={() => router.push('/account/new')}
       />
@@ -67,28 +70,34 @@ export const TransactionDetailFields = ({
       />
 
       {requiresCounterAccount(form.type) ? (
-        <PickerField
+        <GridPickerField
           label={t('transactions.counterAccount')}
           placeholder={t('transactions.selectAccount')}
-          options={accountOptions.filter(
-            (option) => option.value !== form.accountId,
-          )}
+          searchPlaceholder={t('common.search')}
+          sections={accountSections.map((section) => ({
+            ...section,
+            data: section.data.filter(
+              (option) => option.value !== form.accountId,
+            ),
+          }))}
           value={form.counterAccountId}
           onChange={(value) => onChange('counterAccountId', value)}
           error={errors.counterAccountId}
+          fallbackIcon="Wallet"
           createLabel={t('accounts.new')}
           onCreate={() => router.push('/account/new')}
         />
       ) : null}
 
       {requiresCategory(form.type) && !split ? (
-        <PickerField
+        <GridPickerField
           label={t('transactions.category')}
           placeholder={t('transactions.selectCategory')}
           searchPlaceholder={t('common.search')}
-          options={categoryOptions}
+          sections={categorySections}
           value={form.categoryId}
           onChange={(value) => onChange('categoryId', value)}
+          fallbackIcon="Shapes"
           createLabel={t('categories.new')}
           onCreate={() => router.push('/category/new')}
         />

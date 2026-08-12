@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,7 +13,6 @@ import { useFormattingStore } from '@/store/formatting';
 
 const LanguageScreen = () => {
   const { t } = useTranslation();
-  const router = useRouter();
   const [query, setQuery] = useState('');
 
   const language = useFormattingStore((state) => state.language);
@@ -61,12 +59,8 @@ const LanguageScreen = () => {
       <SearchBar
         value={query}
         placeholder={t('common.search')}
-        filterCount={0}
-        filterLabel={t('settings.about')}
-        filterIcon="Info"
         clearLabel={t('common.close')}
         onChange={setQuery}
-        onOpenFilters={() => router.push('/about')}
       />
     </DrawerScreen>
   );

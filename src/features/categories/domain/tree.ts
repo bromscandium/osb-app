@@ -1,3 +1,4 @@
+import type { OptionSection } from '@/components/choice/OptionList';
 import type { Category, CategoryKind } from '@/lib/db';
 
 export interface CategoryRow {
@@ -154,3 +155,33 @@ export const categoryOptions = (
     ...choices,
   ];
 };
+
+/**
+ * A picker's worth of categories: one section per top-level parent, the parent
+ * itself pickable at the head of its own section. A flat column of indented
+ * names told you nothing about which branch you were in.
+ */
+export const categoryPickerSections = (
+  all: readonly Category[],
+  kind: CategoryKind,
+  label: (id: string, name: string) => string,
+): OptionSection<string>[] =>
+  toCategorySections(all, kind).map((section) => ({
+    key: section.key,
+    title: label(section.key, section.title),
+    icon: section.icon,
+    data: [
+      {
+        value: section.key,
+        label: label(section.key, section.title),
+        icon: section.icon,
+        color: section.color,
+      },
+      ...section.data.map((row) => ({
+        value: row.category.id,
+        label: label(row.category.id, row.category.name),
+        icon: row.category.icon,
+        color: row.category.color,
+      })),
+    ],
+  }));

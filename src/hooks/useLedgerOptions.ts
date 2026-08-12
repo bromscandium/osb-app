@@ -4,11 +4,13 @@ import { useTranslation } from 'react-i18next';
 
 import {
   accountOptions as toAccountOptions,
+  accountSections as toAccountSections,
   type AccountOptionSettings,
 } from '@/features/accounts/domain/options';
 import { categoryLabel } from '@/features/categories/domain/system';
 import {
   categoryOptions as toCategoryOptions,
+  categoryPickerSections as toCategorySections,
   type CategoryOptionSettings,
 } from '@/features/categories/domain/tree';
 import { currencyOptions as toCurrencyOptions } from '@/features/rates/domain/currency-options';
@@ -41,6 +43,33 @@ export const useAccountOptions = (settings: AccountOptionSettings = {}) => {
   return useMemo(
     () => toAccountOptions(data ?? [], { anyValue, anyLabel, includeArchived }),
     [data, anyValue, anyLabel, includeArchived],
+  );
+};
+
+export const useAccountSections = (settings: AccountOptionSettings = {}) => {
+  const { t } = useTranslation();
+  const { data } = useLiveQuery(accountListQuery);
+  const { includeArchived } = settings;
+
+  return useMemo(
+    () =>
+      toAccountSections(data ?? [], t('accounts.unaccounted'), {
+        includeArchived,
+      }),
+    [data, t, includeArchived],
+  );
+};
+
+export const useCategorySections = (kind: CategoryKind) => {
+  const { t } = useTranslation();
+  const { data } = useLiveQuery(categoryListQuery);
+
+  return useMemo(
+    () =>
+      toCategorySections(data ?? [], kind, (id, name) =>
+        categoryLabel(id, name, t),
+      ),
+    [data, kind, t],
   );
 };
 
@@ -93,7 +122,9 @@ export const useLedgerOptions = ({
   ...account
 }: LedgerOptionSettings = {}) => ({
   accountOptions: useAccountOptions(account),
+  accountSections: useAccountSections(account),
   categoryOptions: useCategoryOptions(kind),
+  categorySections: useCategorySections(kind),
   currencyOptions: useCurrencyOptions(),
   tagOptions: useTagOptions(),
   payees: usePayees(),

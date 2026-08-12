@@ -10,6 +10,7 @@ import PagerView from 'react-native-pager-view';
 import { Icon } from '@/components/icons/Icon';
 import { Fab } from '@/components/feedback/Fab';
 import { Segmented } from '@/components/choice/Segmented';
+import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -26,17 +27,32 @@ const CategoriesScreen = () => {
 
   const [kind, setKind] = useState<CategoryKind>('expense');
   const [showArchived, setShowArchived] = useState(false);
+  const [query, setQuery] = useState('');
 
   const pager = useRef<PagerView>(null);
   const { data } = useLiveQuery(categoryListQuery);
 
-  const byKind = useMemo(
-    () =>
-      categoryKinds.map((value) =>
-        toCategorySections(data ?? [], value, showArchived),
-      ),
-    [data, showArchived],
-  );
+  const byKind = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+
+    return categoryKinds.map((value) => {
+      const sections = toCategorySections(data ?? [], value, showArchived);
+      if (!needle) return sections;
+
+      return sections
+        .map((section) => ({
+          ...section,
+          data: section.data.filter((row) =>
+            row.category.name.toLowerCase().includes(needle),
+          ),
+        }))
+        .filter(
+          (section) =>
+            section.data.length > 0 ||
+            section.title.toLowerCase().includes(needle),
+        );
+    });
+  }, [data, showArchived, query]);
 
   return (
     <DrawerScreen
@@ -127,6 +143,13 @@ const CategoriesScreen = () => {
           </View>
         ))}
       </PagerView>
+
+      <SearchBar
+        value={query}
+        placeholder={t('common.search')}
+        clearLabel={t('common.close')}
+        onChange={setQuery}
+      />
 
       <Fab
         icon="Plus"

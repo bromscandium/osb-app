@@ -17,18 +17,18 @@ import { useTheme } from '@/lib/theme';
 interface Props {
   value: string;
   placeholder: string;
-  filterCount: number;
-  filterLabel: string;
+  filterCount?: number;
+  filterLabel?: string;
   filterIcon?: IconName;
   clearLabel: string;
   onChange: (value: string) => void;
-  onOpenFilters: () => void;
+  onOpenFilters?: () => void;
 }
 
 export const SearchBar = ({
   value,
   placeholder,
-  filterCount,
+  filterCount = 0,
   filterLabel,
   filterIcon = 'SlidersHorizontal',
   clearLabel,
@@ -84,25 +84,27 @@ export const SearchBar = ({
           ) : null}
         </View>
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={filterLabel}
-          onPress={onOpenFilters}
-          className="h-11 w-11 items-center justify-center rounded-lg border border-border active:opacity-70"
-        >
-          <Icon
-            name={filterIcon}
-            color={filterCount > 0 ? theme.primary : theme.foreground}
-            size={18}
-          />
-          {filterCount > 0 ? (
-            <View className="absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1">
-              <Text variant="caption" tone="onPrimary">
-                {filterCount}
-              </Text>
-            </View>
-          ) : null}
-        </Pressable>
+        {onOpenFilters ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={filterLabel ?? ''}
+            onPress={onOpenFilters}
+            className="h-11 w-11 items-center justify-center rounded-lg border border-border active:opacity-70"
+          >
+            <Icon
+              name={filterIcon}
+              color={filterCount > 0 ? theme.primary : theme.foreground}
+              size={18}
+            />
+            {filterCount > 0 ? (
+              <View className="absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1">
+                <Text variant="caption" tone="onPrimary">
+                  {filterCount}
+                </Text>
+              </View>
+            ) : null}
+          </Pressable>
+        ) : null}
       </View>
     </Animated.View>
   );

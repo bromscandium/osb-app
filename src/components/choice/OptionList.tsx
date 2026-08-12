@@ -9,6 +9,15 @@ export interface Option<T extends string> {
   label: string;
   hint?: string;
   swatch?: string;
+  icon?: string | null;
+  color?: string | null;
+}
+
+export interface OptionSection<T extends string> {
+  key: string;
+  title: string;
+  icon?: string | null;
+  data: Option<T>[];
 }
 
 interface Props<T extends string> {

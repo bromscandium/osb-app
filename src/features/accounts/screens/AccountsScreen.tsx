@@ -12,6 +12,7 @@ import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Fab } from '@/components/feedback/Fab';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
+import { SearchBar } from '@/components/choice/SearchBar';
 import { Screen } from '@/components/layout/Screen';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -34,6 +35,7 @@ const AccountsScreen = () => {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const [showArchived, setShowArchived] = useState(false);
+  const [query, setQuery] = useState('');
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const table = useRatesStore((state) => state.table);
   const router = useRouter();
@@ -47,6 +49,14 @@ const AccountsScreen = () => {
     () =>
       (data ?? [])
         .filter((account) => Boolean(account.archived) === showArchived)
+        .filter((account) => {
+          const needle = query.trim().toLowerCase();
+          if (!needle) return true;
+
+          return `${account.name} ${account.typeName ?? ''} ${account.currency}`
+            .toLowerCase()
+            .includes(needle);
+        })
         .map((account) => ({
           ...account,
           balance: accountBalance({
@@ -55,7 +65,7 @@ const AccountsScreen = () => {
             counterMovement: account.counterMovement,
           }),
         })),
-    [data, showArchived],
+    [data, showArchived, query],
   );
 
   const totals = useMemo(
@@ -128,14 +138,16 @@ const AccountsScreen = () => {
                 {formatMoney(totals.total, baseCurrency, { locale })}
               </Text>
               <View className="mt-1 flex-row flex-wrap gap-x-4 gap-y-1">
-                <Text variant="caption" className="shrink">
-                  {t('accounts.assets')}:{' '}
-                  {formatMoney(totals.assets, baseCurrency, { locale })}
-                </Text>
-                <Text variant="caption" className="shrink">
-                  {t('accounts.liabilities')}:{' '}
-                  {formatMoney(totals.liabilities, baseCurrency, { locale })}
-                </Text>
+                {sections.map((section) => (
+                  <Text key={section.key} variant="caption" className="shrink">
+                    {String(section.title)}:{' '}
+                    {formatMoney(
+                      microsFromRaw(groupTotals.get(section.key) ?? 0),
+                      baseCurrency,
+                      { locale },
+                    )}
+                  </Text>
+                ))}
               </View>
             </Card>
           }
@@ -187,6 +199,13 @@ const AccountsScreen = () => {
           )}
         />
       )}
+
+      <SearchBar
+        value={query}
+        placeholder={t('common.search')}
+        clearLabel={t('common.close')}
+        onChange={setQuery}
+      />
 
       <Fab
         icon="Plus"
