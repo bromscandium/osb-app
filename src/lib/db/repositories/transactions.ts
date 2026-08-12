@@ -187,6 +187,8 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
       categoryId: transactions.categoryId,
       accountName: accounts.name,
       categoryName: categories.name,
+      categoryIcon: categories.icon,
+      categoryColor: categories.color,
       payeeName: payees.name,
     })
     .from(transactions)

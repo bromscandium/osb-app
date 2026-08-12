@@ -5,9 +5,16 @@ import type { SearchableRow } from '@/features/transactions/domain/filter';
 export const calendarViews = ['time', 'category'] as const;
 export type CalendarView = (typeof calendarViews)[number];
 
+export interface CategoryRow extends SearchableRow {
+  categoryIcon?: string | null;
+  categoryColor?: string | null;
+}
+
 export interface CategoryTotal {
   key: string;
   name: string;
+  icon: string | null;
+  color: string | null;
   total: Micros;
   count: number;
 }
@@ -18,7 +25,7 @@ export interface CategorySection {
 }
 
 const gather = (
-  rows: readonly SearchableRow[],
+  rows: readonly CategoryRow[],
   baseCurrency: string,
   uncategorised: string,
 ): Map<string, CategoryTotal> => {
@@ -29,6 +36,8 @@ const gather = (
     const current = byCategory.get(key) ?? {
       key,
       name: row.categoryName ?? uncategorised,
+      icon: row.categoryIcon ?? null,
+      color: row.categoryColor ?? null,
       total: microsFromRaw(0),
       count: 0,
     };
@@ -44,7 +53,7 @@ const gather = (
 };
 
 export const summariseByCategory = (
-  rows: readonly SearchableRow[],
+  rows: readonly CategoryRow[],
   baseCurrency: string,
   uncategorised: string,
 ): CategorySection[] => {

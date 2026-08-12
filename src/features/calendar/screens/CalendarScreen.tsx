@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { MonthGrid } from '@/features/calendar/components/MonthGrid';
+import { asIconName } from '@/components/icons/names';
 import { Segmented } from '@/components/choice/Segmented';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
@@ -178,8 +179,8 @@ const CalendarScreen = () => {
             <View className="flex-row items-center gap-3 border-b border-border py-3">
               <EntityBadge
                 name={item.name}
-                icon={null}
-                color={null}
+                icon={asIconName(item.icon)}
+                color={item.color}
                 fallback="Shapes"
               />
               <View className="flex-1">

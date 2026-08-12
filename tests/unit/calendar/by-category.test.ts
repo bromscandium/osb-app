@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'bun:test';
 
-import { summariseByCategory } from '@/features/calendar/domain/by-category';
-import type { SearchableRow } from '@/features/transactions/domain/filter';
+import {
+  summariseByCategory,
+  type CategoryRow,
+} from '@/features/calendar/domain/by-category';
 import { fromMicros, toMicros } from '@/lib/money';
 
-const row = (overrides: Partial<SearchableRow>): SearchableRow => ({
+const row = (overrides: Partial<CategoryRow>): CategoryRow => ({
   id: Math.random().toString(36),
   type: 'expense',
   amount: toMicros(-10),
@@ -15,6 +17,8 @@ const row = (overrides: Partial<SearchableRow>): SearchableRow => ({
   counterAccountId: null,
   categoryId: 'groceries',
   categoryName: 'Groceries',
+  categoryIcon: 'ShoppingCart',
+  categoryColor: '#ff0000',
   accountName: 'Cash',
   payeeName: null,
   note: null,
@@ -22,7 +26,7 @@ const row = (overrides: Partial<SearchableRow>): SearchableRow => ({
   ...overrides,
 });
 
-const summarise = (rows: SearchableRow[]) =>
+const summarise = (rows: CategoryRow[]) =>
   summariseByCategory(rows, 'EUR', 'Other');
 
 describe('summariseByCategory', () => {
@@ -76,10 +80,24 @@ describe('summariseByCategory', () => {
 
   it('names what has no category rather than dropping it', () => {
     const sections = summarise([
-      row({ categoryId: null, categoryName: null, amount: toMicros(-7) }),
+      row({
+        categoryId: null,
+        categoryName: null,
+        categoryIcon: null,
+        categoryColor: null,
+        amount: toMicros(-7),
+      }),
     ]);
 
     expect(sections[0]?.data[0]?.name).toBe('Other');
+    expect(sections[0]?.data[0]?.icon).toBeNull();
+  });
+
+  it('carries the icon and colour the category was given', () => {
+    const sections = summarise([row({ amount: toMicros(-7) })]);
+
+    expect(sections[0]?.data[0]?.icon).toBe('ShoppingCart');
+    expect(sections[0]?.data[0]?.color).toBe('#ff0000');
   });
 
   it('leaves out transfers and opening balances, which belong to no category', () => {
