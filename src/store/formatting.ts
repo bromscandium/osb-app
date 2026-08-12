@@ -54,7 +54,6 @@ export const useFormattingStore = create<FormattingState>((set) => ({
       ]);
 
     const language = resolveLanguage(stored) ?? detectLanguage();
-    await applyLanguage(language);
 
     set({
       hydrated: true,
@@ -64,6 +63,8 @@ export const useFormattingStore = create<FormattingState>((set) => ({
       dateFormat: oneOf(dateFormats, dateFormat, 'system'),
       language,
     });
+
+    await applyLanguage(language).catch(() => undefined);
   },
 
   setBaseCurrency: async (baseCurrency) => {
@@ -91,7 +92,7 @@ export const useFormattingStore = create<FormattingState>((set) => ({
     if (!language) return;
 
     set({ language });
-    await applyLanguage(language);
     await writeSetting(KEYS.language, language);
+    await applyLanguage(language);
   },
 }));
