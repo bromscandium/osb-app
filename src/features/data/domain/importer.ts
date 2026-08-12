@@ -16,14 +16,14 @@ import {
 } from '@/lib/db';
 import { accountTypeIcon } from '@/features/accounts/domain/type-icon';
 import { normaliseToIso } from '@/lib/time';
-import { importedAmount, isMirroredTransfer } from './fydb-amounts';
+import { importedAmount } from './fydb-amounts';
+import { isImportable } from './fydb-rows';
 import { fydbBaseCurrency } from './fydb-base-currency';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 import {
   emptySummary,
   isRealCategory,
   mapCategoryKind,
-  isActive,
   mapAccountGroup,
   mapTransactionType,
   type ImportSummary,
@@ -281,8 +281,10 @@ export const importBluecoins = async (
       itemID: number | null;
       notes: string | null;
       deletedTransaction: number | null;
+      status: number | null;
+      transferGroupID: number | null;
     }>('SELECT * FROM TRANSACTIONSTABLE')) {
-      if (!isActive(row.deletedTransaction)) continue;
+      if (!isImportable(row)) continue;
 
       const accountId = accountIds.get(row.accountID);
       const occurredAt = normaliseToIso(row.date);
@@ -292,8 +294,6 @@ export const importBluecoins = async (
         summary.skipped += 1;
         continue;
       }
-
-      if (isMirroredTransfer(type, row.amount)) continue;
 
       const id = newId();
       transactionIds.set(row.transactionsTableID, id);
@@ -311,8 +311,12 @@ export const importBluecoins = async (
         ),
         occurredAt,
         accountId,
-        counterAccountId: row.accountPairID
-          ? (accountIds.get(row.accountPairID) ?? null)
+        counterAccountId:
+          type === 'transfer' || !row.accountPairID
+            ? null
+            : (accountIds.get(row.accountPairID) ?? null),
+        transferGroupId: row.transferGroupID
+          ? String(row.transferGroupID)
           : null,
         categoryId: row.categoryID
           ? (categoryIds.get(row.categoryID) ?? null)

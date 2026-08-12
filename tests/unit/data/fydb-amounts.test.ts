@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import {
-  importedAmount,
-  isMirroredTransfer,
-} from '@/features/data/domain/fydb-amounts';
+import { importedAmount } from '@/features/data/domain/fydb-amounts';
 
 describe('importedAmount', () => {
   it('reads a foreign purchase as the money that was actually spent', () => {
@@ -84,23 +81,5 @@ describe('importedAmount', () => {
     );
 
     expect(Number.isInteger(result.amount)).toBe(true);
-  });
-});
-
-describe('isMirroredTransfer', () => {
-  it('keeps the side the money left', () => {
-    expect(isMirroredTransfer('transfer', -5000)).toBe(false);
-  });
-
-  it('drops the side the money arrived on, which says the same thing twice', () => {
-    expect(isMirroredTransfer('transfer', 5000)).toBe(true);
-  });
-
-  it('leaves income alone, which is also positive', () => {
-    expect(isMirroredTransfer('income', 5000)).toBe(false);
-  });
-
-  it('leaves an opening balance alone', () => {
-    expect(isMirroredTransfer('opening', 100000)).toBe(false);
   });
 });
