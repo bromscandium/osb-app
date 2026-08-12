@@ -438,7 +438,9 @@
     "payees": "Articoli",
     "recurring": "Ricorrenti",
     "cloud": "Cloud",
-    "translationNotice": "Queste traduzioni sono state fatte con l’aiuto dell’IA. Se noti un errore, scrivici."
+    "translationNotice": "Queste traduzioni sono state fatte con l’aiuto dell’IA. Se noti un errore, scrivici.",
+    "apiKeys": "Chiavi API",
+    "apiKeysHint": "Tutte le chiavi che l’app può usare stanno qui, nel portachiavi del dispositivo. Nessuna viaggia con l’app."
   },
   "about": {
     "author": "Autore",

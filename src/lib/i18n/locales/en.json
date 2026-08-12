@@ -432,7 +432,9 @@
     "payees": "Items",
     "recurring": "Recurring",
     "cloud": "Cloud",
-    "translationNotice": "These translations were made with the help of AI. If you spot a mistake, please write to us."
+    "translationNotice": "These translations were made with the help of AI. If you spot a mistake, please write to us.",
+    "apiKeys": "API keys",
+    "apiKeysHint": "Every key the app can use lives here, in the device keystore. None ships with the app."
   },
   "about": {
     "author": "Author",

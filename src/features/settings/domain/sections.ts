@@ -100,13 +100,19 @@ export const buildSettingsSections = ({
   {
     key: 'ai',
     titleKey: 'settings.ai',
-    hintKey: 'settings.aiKeyHint',
+    hintKey: 'settings.apiKeysHint',
     rows: [
       {
         key: 'aiKey',
         icon: 'Bot',
-        labelKey: 'settings.aiKey',
+        labelKey: 'settings.ai',
         href: '/ai',
+      },
+      {
+        key: 'apiKeys',
+        icon: 'KeyRound',
+        labelKey: 'settings.apiKeys',
+        href: '/api-keys',
       },
     ],
   },

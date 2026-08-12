@@ -426,7 +426,9 @@
     "payees": "Barang",
     "recurring": "Berulang",
     "cloud": "Awan",
-    "translationNotice": "Terjemahan ini dibuat dengan bantuan AI. Jika Anda menemukan kekeliruan, silakan tulis kepada kami."
+    "translationNotice": "Terjemahan ini dibuat dengan bantuan AI. Jika Anda menemukan kekeliruan, silakan tulis kepada kami.",
+    "apiKeys": "Kunci API",
+    "apiKeysHint": "Setiap kunci yang bisa dipakai aplikasi ada di sini, di brankas kunci perangkat. Tidak ada yang ikut dalam aplikasi."
   },
   "about": {
     "author": "Penulis",

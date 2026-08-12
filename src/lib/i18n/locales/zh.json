@@ -426,7 +426,9 @@
     "payees": "物品",
     "recurring": "周期",
     "cloud": "云",
-    "translationNotice": "本翻译由人工智能协助完成。若发现不妥之处，请写信告诉我们。"
+    "translationNotice": "本翻译由人工智能协助完成。若发现不妥之处，请写信告诉我们。",
+    "apiKeys": "API 密钥",
+    "apiKeysHint": "应用能用到的每个密钥都在这里，存在设备的密钥库中。没有任何密钥随应用一起发布。"
   },
   "about": {
     "author": "作者",

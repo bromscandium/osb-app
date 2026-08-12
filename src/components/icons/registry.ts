@@ -1,5 +1,6 @@
 import {
   ArrowDownLeft,
+  KeyRound,
   RefreshCw,
   SlidersHorizontal,
   ArrowLeftRight,
@@ -69,6 +70,7 @@ import type { IconName } from './names';
 
 export const ICONS = {
   ArrowDownLeft,
+  KeyRound,
   RefreshCw,
   SlidersHorizontal,
   ArrowLeftRight,

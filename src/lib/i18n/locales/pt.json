@@ -438,7 +438,9 @@
     "payees": "Artigos",
     "recurring": "Recorrentes",
     "cloud": "Nuvem",
-    "translationNotice": "Estas traduções foram feitas com a ajuda de IA. Se notar um erro, escreva-nos."
+    "translationNotice": "Estas traduções foram feitas com a ajuda de IA. Se notar um erro, escreva-nos.",
+    "apiKeys": "Chaves de API",
+    "apiKeysHint": "Todas as chaves que a aplicação pode usar estão aqui, no armazém de chaves do dispositivo. Nenhuma viaja com ela."
   },
   "about": {
     "author": "Autor",

@@ -432,7 +432,9 @@
     "payees": "Artikelen",
     "recurring": "Terugkerend",
     "cloud": "Cloud",
-    "translationNotice": "Deze vertalingen zijn met hulp van AI gemaakt. Zie je een fout, schrijf ons dan."
+    "translationNotice": "Deze vertalingen zijn met hulp van AI gemaakt. Zie je een fout, schrijf ons dan.",
+    "apiKeys": "API-sleutels",
+    "apiKeysHint": "Elke sleutel die de app kan gebruiken staat hier, in de sleutelopslag van het toestel. Geen enkele gaat mee met de app."
   },
   "about": {
     "author": "Auteur",

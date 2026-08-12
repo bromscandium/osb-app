@@ -432,7 +432,9 @@
     "payees": "Varor",
     "recurring": "Återkommande",
     "cloud": "Moln",
-    "translationNotice": "Översättningen är gjord med hjälp av AI. Om du hittar ett fel, skriv gärna till oss."
+    "translationNotice": "Översättningen är gjord med hjälp av AI. Om du hittar ett fel, skriv gärna till oss.",
+    "apiKeys": "API-nycklar",
+    "apiKeysHint": "Varje nyckel appen kan använda ligger här, i enhetens nyckelförvar. Ingen följer med appen."
   },
   "about": {
     "author": "Upphovsperson",

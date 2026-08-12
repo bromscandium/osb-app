@@ -432,7 +432,9 @@
     "payees": "Tárgyak",
     "recurring": "Ismétlődő",
     "cloud": "Felhő",
-    "translationNotice": "A fordítás mesterséges intelligencia segítségével készült. Ha hibát találsz, kérjük, írj nekünk."
+    "translationNotice": "A fordítás mesterséges intelligencia segítségével készült. Ha hibát találsz, kérjük, írj nekünk.",
+    "apiKeys": "API-kulcsok",
+    "apiKeysHint": "Minden kulcs, amit az alkalmazás használhat, itt van, az eszköz kulcstárolójában. Egyik sem utazik vele."
   },
   "about": {
     "author": "Szerző",

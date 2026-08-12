@@ -7,7 +7,6 @@ import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 import { Segmented } from '@/components/choice/Segmented';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
-import { Stack } from '@/components/layout/Stack';
 import { useToast } from '@/components/overlays/Toast';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -22,7 +21,6 @@ import type { AssetKind } from '@/features/rates/domain/assets';
 import { currencyName } from '@/features/rates/domain/currency-names';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
-import { MetalsKeyField } from '../components/MetalsKeyField';
 
 const CRYPTO_CODES = new Set(TRACKED_CRYPTO.map((asset) => asset.code));
 const METAL_CODES = new Set(METALS.map((metal) => metal.code));
@@ -115,12 +113,9 @@ const CurrencyScreen = () => {
           keyExtractor={(item) => item.code}
           contentContainerClassName={LAYOUT.listContent}
           ListHeaderComponent={
-            <Stack gap="field" className="pb-2 pt-3">
-              <Text variant="caption">{updated}</Text>
-              {kind === 'metal' ? (
-                <MetalsKeyField baseCurrency={baseCurrency} />
-              ) : null}
-            </Stack>
+            <Text variant="caption" className="pb-2 pt-3">
+              {updated}
+            </Text>
           }
           renderItem={({ item }) => (
             <SelectRow

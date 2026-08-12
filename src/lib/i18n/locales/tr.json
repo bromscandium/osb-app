@@ -432,7 +432,9 @@
     "payees": "Ürünler",
     "recurring": "Yinelenen",
     "cloud": "Bulut",
-    "translationNotice": "Çeviri yapay zekâ yardımıyla yapıldı. Bir hata görürseniz lütfen bize yazın."
+    "translationNotice": "Çeviri yapay zekâ yardımıyla yapıldı. Bir hata görürseniz lütfen bize yazın.",
+    "apiKeys": "API anahtarları",
+    "apiKeysHint": "Uygulamanın kullanabileceği her anahtar burada, cihazın anahtar deposunda. Hiçbiri uygulamayla gelmez."
   },
   "about": {
     "author": "Yazar",
