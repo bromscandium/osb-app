@@ -2,11 +2,13 @@ import { getLocales } from 'expo-localization';
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import el from './locales/el.json';
 import en from './locales/en.json';
 import cs from './locales/cs.json';
 import de from './locales/de.json';
 import es from './locales/es.json';
 import fr from './locales/fr.json';
+import hu from './locales/hu.json';
 import it from './locales/it.json';
 import nl from './locales/nl.json';
 import pl from './locales/pl.json';
@@ -16,11 +18,13 @@ import sk from './locales/sk.json';
 import uk from './locales/uk.json';
 
 export const resources = {
+  el: { translation: el },
   en: { translation: en },
   cs: { translation: cs },
   de: { translation: de },
   es: { translation: es },
   fr: { translation: fr },
+  hu: { translation: hu },
   it: { translation: it },
   nl: { translation: nl },
   pl: { translation: pl },
@@ -37,11 +41,13 @@ export const supportedLanguages = Object.keys(
 export type SupportedLanguage = (typeof supportedLanguages)[number];
 
 const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
+  el: 'Ελληνικά',
   en: 'English',
   cs: 'Čeština',
   de: 'Deutsch',
   es: 'Español',
   fr: 'Français',
+  hu: 'Magyar',
   it: 'Italiano',
   nl: 'Nederlands',
   pl: 'Polski',
