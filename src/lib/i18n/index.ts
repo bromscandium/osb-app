@@ -3,21 +3,25 @@ import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import en from './locales/en.json';
+import cs from './locales/cs.json';
 import de from './locales/de.json';
 import es from './locales/es.json';
 import fr from './locales/fr.json';
 import it from './locales/it.json';
 import nl from './locales/nl.json';
+import pl from './locales/pl.json';
 import pt from './locales/pt.json';
 import uk from './locales/uk.json';
 
 export const resources = {
   en: { translation: en },
+  cs: { translation: cs },
   de: { translation: de },
   es: { translation: es },
   fr: { translation: fr },
   it: { translation: it },
   nl: { translation: nl },
+  pl: { translation: pl },
   pt: { translation: pt },
   uk: { translation: uk },
 } as const;
@@ -30,11 +34,13 @@ export type SupportedLanguage = (typeof supportedLanguages)[number];
 
 const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   en: 'English',
+  cs: 'Čeština',
   de: 'Deutsch',
   es: 'Español',
   fr: 'Français',
   it: 'Italiano',
   nl: 'Nederlands',
+  pl: 'Polski',
   pt: 'Português',
   uk: 'Українська',
 };
