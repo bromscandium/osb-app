@@ -125,12 +125,12 @@ const AccountsScreen = () => {
               <Text variant="title">
                 {formatMoney(totals.total, baseCurrency, { locale })}
               </Text>
-              <View className="mt-1 flex-row gap-4">
-                <Text variant="caption">
+              <View className="mt-1 flex-row flex-wrap gap-x-4 gap-y-1">
+                <Text variant="caption" className="shrink">
                   {t('accounts.assets')}:{' '}
                   {formatMoney(totals.assets, baseCurrency, { locale })}
                 </Text>
-                <Text variant="caption">
+                <Text variant="caption" className="shrink">
                   {t('accounts.liabilities')}:{' '}
                   {formatMoney(totals.liabilities, baseCurrency, { locale })}
                 </Text>
