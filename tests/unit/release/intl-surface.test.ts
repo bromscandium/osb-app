@@ -45,6 +45,15 @@ describe('the Intl surface', () => {
     expect(unverified).toEqual([]);
   });
 
+  it('polyfills the plural rules Hermes does not carry', () => {
+    const entry = readFileSync(join(SRC, 'lib/i18n/index.ts'), 'utf8');
+
+    expect(entry).toContain("import 'intl-pluralrules'");
+    expect(entry.indexOf('intl-pluralrules')).toBeLessThan(
+      entry.indexOf("from 'i18next'"),
+    );
+  });
+
   it('never asks a formatter to hide a sign, because Hermes ignores that', () => {
     const asking = sources(SRC)
       .filter((path) => readFileSync(path, 'utf8').includes('signDisplay:'))
