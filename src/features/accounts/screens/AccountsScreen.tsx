@@ -50,16 +50,12 @@ const AccountsScreen = () => {
         .map((account) => ({
           ...account,
           balance: accountBalance({
-            accountId: account.id,
             openingBalance: account.openingBalance,
-            outgoing: account.outgoing,
-            outgoingInBase: account.outgoingInBase,
-            incoming: account.incoming,
-            incomingInBase: account.incomingInBase,
-            baseToAccount: rateBetween(baseCurrency, account.currency, table),
+            movement: account.movement,
+            counterMovement: account.counterMovement,
           }),
         })),
-    [data, showArchived, baseCurrency, table],
+    [data, showArchived],
   );
 
   const totals = useMemo(

@@ -7,155 +7,65 @@ const balanceOf = (input: Parameters<typeof accountBalance>[0]) =>
   fromMicros(accountBalance(input));
 
 describe('accountBalance', () => {
-  it('is the opening balance when nothing has happened', () => {
+  it('is the opening balance when nothing has moved', () => {
     expect(
       balanceOf({
-        accountId: 'a',
-        openingBalance: toMicros(100),
-        outgoing: 0,
-        incoming: 0,
-        outgoingInBase: 0,
-        incomingInBase: 0,
-        baseToAccount: 1,
+        openingBalance: toMicros(500),
+        movement: 0,
+        counterMovement: 0,
       }),
-    ).toBe(100);
+    ).toBe(500);
   });
 
-  it('subtracts expenses, which are stored negative', () => {
+  it('adds what the account itself spent and earned', () => {
     expect(
       balanceOf({
-        accountId: 'a',
-        openingBalance: toMicros(100),
-        outgoing: toMicros(-30),
-        incoming: 0,
-        outgoingInBase: 0,
-        incomingInBase: 0,
-        baseToAccount: 1,
+        openingBalance: toMicros(500),
+        movement: toMicros(-120),
+        counterMovement: 0,
       }),
-    ).toBe(70);
+    ).toBe(380);
   });
 
-  it('adds income', () => {
+  it('credits what a transfer brought in', () => {
     expect(
       balanceOf({
-        accountId: 'a',
-        openingBalance: toMicros(100),
-        outgoing: toMicros(45.5),
-        incoming: 0,
-        outgoingInBase: 0,
-        incomingInBase: 0,
-        baseToAccount: 1,
+        openingBalance: 0,
+        movement: 0,
+        counterMovement: toMicros(42.6),
       }),
-    ).toBe(145.5);
+    ).toBe(42.6);
   });
 
-  it('moves a transfer out of the source and into the destination', () => {
-    const amount = toMicros(-40);
-
-    const source = balanceOf({
-      accountId: 'source',
+  it('does not move when a rate does, because no rate is read', () => {
+    const input = {
       openingBalance: toMicros(100),
-      outgoing: amount,
-      incoming: 0,
-      outgoingInBase: 0,
-      incomingInBase: 0,
-      baseToAccount: 1,
-    });
+      movement: toMicros(-30),
+      counterMovement: toMicros(5),
+    };
 
-    const destination = balanceOf({
-      accountId: 'destination',
-      openingBalance: toMicros(0),
-      outgoing: 0,
-      incoming: amount,
-      outgoingInBase: 0,
-      incomingInBase: 0,
-      baseToAccount: 1,
-    });
-
-    expect(source).toBe(60);
-    expect(destination).toBe(40);
+    expect(balanceOf(input)).toBe(75);
+    expect(balanceOf(input)).toBe(75);
   });
 
-  it('conserves money across a transfer', () => {
-    const amount = toMicros(-40);
-
-    const before = 100 + 0;
-    const after =
-      balanceOf({
-        accountId: 'source',
-        openingBalance: toMicros(100),
-        outgoing: amount,
-        incoming: 0,
-        outgoingInBase: 0,
-        incomingInBase: 0,
-        baseToAccount: 1,
-      }) +
-      balanceOf({
-        accountId: 'destination',
-        openingBalance: toMicros(0),
-        outgoing: 0,
-        incoming: amount,
-        outgoingInBase: 0,
-        incomingInBase: 0,
-        baseToAccount: 1,
-      });
-
-    expect(after).toBe(before);
-  });
-
-  it('allows a negative balance, as a credit card has', () => {
+  it('goes below zero, which a credit card does', () => {
     expect(
       balanceOf({
-        accountId: 'card',
         openingBalance: 0,
-        outgoing: toMicros(-250),
-        incoming: 0,
-        outgoingInBase: 0,
-        incomingInBase: 0,
-        baseToAccount: 1,
+        movement: toMicros(-3432.34),
+        counterMovement: 0,
       }),
-    ).toBe(-250);
-  });
-  it('credits a hryvnia account with hryvnia, not with the euro figure', () => {
-    expect(
-      balanceOf({
-        accountId: 'hryvnia',
-        openingBalance: 0,
-        outgoing: 0,
-        outgoingInBase: 0,
-        incoming: 0,
-        incomingInBase: toMicros(-10),
-        baseToAccount: 43,
-      }),
-    ).toBe(430);
+    ).toBe(-3432.34);
   });
 
-  it('leaves a same-currency transfer exactly as written', () => {
+  it('keeps whole micros rather than drifting through floats', () => {
     expect(
       balanceOf({
-        accountId: 'euro',
-        openingBalance: 0,
-        outgoing: 0,
-        outgoingInBase: 0,
-        incoming: toMicros(-10),
-        incomingInBase: 0,
-        baseToAccount: 43,
+        openingBalance: toMicros(0.1),
+        movement: toMicros(0.2),
+        counterMovement: 0,
       }),
-    ).toBe(10);
-  });
-
-  it("spends from a foreign account in that account's own money", () => {
-    expect(
-      balanceOf({
-        accountId: 'hryvnia',
-        openingBalance: toMicros(1000),
-        outgoing: 0,
-        outgoingInBase: toMicros(-10),
-        incoming: 0,
-        incomingInBase: 0,
-        baseToAccount: 43,
-      }),
-    ).toBe(570);
+    ).toBe(0.3);
   });
 });
 

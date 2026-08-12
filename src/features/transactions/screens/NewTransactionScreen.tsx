@@ -11,6 +11,7 @@ import { useFormattingStore } from '@/store/formatting';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import { partAmount } from '@/features/transactions/domain/split';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
+import { useRatesStore } from '@/store/rates';
 import {
   createSplitTransaction,
   createTransaction,
@@ -57,13 +58,18 @@ const NewTransactionScreen = () => {
               amount: partAmount(part),
               note: part.note,
             })),
+            useRatesStore.getState().table,
           );
           leave();
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}
         onSubmit={async (values, payeeName) => {
-          const id = await createTransaction(values, payeeName);
+          const id = await createTransaction(
+            values,
+            payeeName,
+            useRatesStore.getState().table,
+          );
           await setTransactionTags(id, tagIds);
           leave();
         }}

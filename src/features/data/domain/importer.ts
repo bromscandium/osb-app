@@ -16,6 +16,7 @@ import {
 } from '@/lib/db';
 import { accountTypeIcon } from '@/features/accounts/domain/type-icon';
 import { normaliseToIso } from '@/lib/time';
+import { inAccountCurrency } from '@/features/transactions/domain/account-amount';
 import { importedAmount } from './fydb-amounts';
 import { isImportable } from './fydb-rows';
 import { fydbBaseCurrency } from './fydb-base-currency';
@@ -121,11 +122,13 @@ export const importBluecoins = async (
     }
 
     const accountIds = new Map<number, string>();
+    const accountMoney = new Map<number, { currency: string; rate: number }>();
     for (const row of query<{
       accountsTableID: number;
       accountName: string;
       accountTypeID: number;
       accountCurrency: string | null;
+      accountConversionRateNew: number | null;
       accountHidden: number | null;
     }>('SELECT * FROM ACCOUNTSTABLE')) {
       const typeId = typeIds.get(row.accountTypeID);
@@ -133,6 +136,10 @@ export const importBluecoins = async (
 
       const id = newId();
       accountIds.set(row.accountsTableID, id);
+      accountMoney.set(row.accountsTableID, {
+        currency: row.accountCurrency ?? fallbackCurrency,
+        rate: row.accountConversionRateNew ?? 1,
+      });
       await db.insert(accounts).values({
         id,
         name: row.accountName,
@@ -298,17 +305,27 @@ export const importBluecoins = async (
       const id = newId();
       transactionIds.set(row.transactionsTableID, id);
 
+      const money = importedAmount(
+        {
+          amount: row.amount,
+          currency: row.transactionCurrency,
+          conversionRate: row.conversionRateNew,
+        },
+        fallbackCurrency,
+      );
+      const holder = accountMoney.get(row.accountID);
+
       pending.push({
         id,
         type,
-        ...importedAmount(
-          {
-            amount: row.amount,
-            currency: row.transactionCurrency,
-            conversionRate: row.conversionRateNew,
-          },
-          fallbackCurrency,
-        ),
+        ...money,
+        accountAmount: inAccountCurrency({
+          amount: money.amount,
+          currency: money.currency,
+          accountCurrency: holder?.currency ?? money.currency,
+          rate: (holder?.rate ?? 1) * money.fxRate,
+        }),
+        counterAmount: null,
         occurredAt,
         accountId,
         counterAccountId:

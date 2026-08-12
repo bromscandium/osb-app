@@ -19,6 +19,7 @@ import {
   updateTransaction,
 } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
+import { useRatesStore } from '@/store/rates';
 
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
@@ -73,7 +74,12 @@ const EditTransactionScreen = () => {
         tagIds={tagIds}
         onTagsChange={setTagIds}
         onSubmit={async (values, payeeName) => {
-          await updateTransaction(data.id, values, payeeName);
+          await updateTransaction(
+            data.id,
+            values,
+            payeeName,
+            useRatesStore.getState().table,
+          );
           await setTransactionTags(data.id, tagIds);
           toast(t('transactions.updated'), 'success');
           router.back();

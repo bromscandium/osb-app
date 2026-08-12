@@ -18,21 +18,13 @@ export const accountListQuery = db
     typeName: accountTypes.name,
     typeIcon: accountTypes.icon,
     group: accountTypes.group,
-    outgoing: sql<number>`coalesce((
-      select sum(t.amount) from transactions t
-      where t.account_id = ${accounts.id} and t.currency = ${accounts.currency}
+    movement: sql<number>`coalesce((
+      select sum(t.account_amount) from transactions t
+      where t.account_id = ${accounts.id}
     ), 0)`,
-    outgoingInBase: sql<number>`coalesce((
-      select sum(t.amount * t.fx_rate) from transactions t
-      where t.account_id = ${accounts.id} and t.currency <> ${accounts.currency}
-    ), 0)`,
-    incoming: sql<number>`coalesce((
-      select sum(t.amount) from transactions t
-      where t.counter_account_id = ${accounts.id} and t.currency = ${accounts.currency}
-    ), 0)`,
-    incomingInBase: sql<number>`coalesce((
-      select sum(t.amount * t.fx_rate) from transactions t
-      where t.counter_account_id = ${accounts.id} and t.currency <> ${accounts.currency}
+    counterMovement: sql<number>`coalesce((
+      select sum(t.counter_amount) from transactions t
+      where t.counter_account_id = ${accounts.id}
     ), 0)`,
   })
   .from(accounts)

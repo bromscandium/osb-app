@@ -2,35 +2,21 @@ import { microsFromRaw, type Micros } from '@/lib/money';
 import type { AccountGroup } from '@/lib/db/schema/account-types';
 
 export interface BalanceInput {
-  accountId: string;
   openingBalance: number;
-
-  outgoing: number;
-  outgoingInBase: number;
-
-  incoming: number;
-  incomingInBase: number;
-
-  baseToAccount: number;
+  movement: number;
+  counterMovement: number;
 }
 
 /**
- * A row kept in the account's own currency is counted as written. A row in any
- * other currency is stored with the rate that turns it into the base currency,
- * so it comes back through the rate from the base into this account's.
- * Crediting a hryvnia account with the euro figure of a transfer was the whole
- * of the bug this exists to prevent.
+ * Every row already carries what it did to this account, in the money this
+ * account holds, frozen at the rate of the day it was written. A balance is
+ * therefore addition and nothing else. Reaching for today's rate here made
+ * yesterday's spending drift overnight.
  */
-export const accountBalance = (input: BalanceInput): Micros => {
-  const foreign =
-    (input.outgoingInBase - input.incomingInBase) * input.baseToAccount;
-
-  return microsFromRaw(
-    Math.round(
-      input.openingBalance + input.outgoing - input.incoming + foreign,
-    ),
+export const accountBalance = (input: BalanceInput): Micros =>
+  microsFromRaw(
+    Math.round(input.openingBalance + input.movement + input.counterMovement),
   );
-};
 
 export interface NetWorthRow {
   group: AccountGroup;

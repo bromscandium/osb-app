@@ -15,6 +15,55 @@ import { filterWhere } from '@/features/transactions/domain/where';
 import type { TransactionValues } from '@/features/transactions/domain/draft';
 import { microsFromRaw, type Micros } from '@/lib/money';
 import { newId } from '@/lib/id';
+import { inAccountCurrency } from '@/features/transactions/domain/account-amount';
+import { rateBetween, type RateTable } from '@/features/rates/domain/api';
+
+interface Held {
+  accountAmount: Micros;
+  counterAmount: Micros | null;
+}
+
+/**
+ * The rate is spent once, here, and kept with the row. Reading it again when a
+ * balance is drawn made yesterday's spending move overnight.
+ */
+const heldAmounts = async (
+  values: TransactionValues,
+  table: RateTable | null,
+): Promise<Held> => {
+  const ids = [values.accountId, values.counterAccountId].filter(
+    (id): id is string => Boolean(id),
+  );
+
+  const held = await db
+    .select({ id: accounts.id, currency: accounts.currency })
+    .from(accounts)
+    .where(inArray(accounts.id, ids));
+
+  const currencyOf = new Map(held.map((row) => [row.id, row.currency]));
+  const own = currencyOf.get(values.accountId) ?? values.currency;
+  const counter = values.counterAccountId
+    ? (currencyOf.get(values.counterAccountId) ?? values.currency)
+    : null;
+
+  return {
+    accountAmount: inAccountCurrency({
+      amount: values.amount,
+      currency: values.currency,
+      accountCurrency: own,
+      rate: rateBetween(values.currency, own, table),
+    }),
+    counterAmount:
+      counter === null
+        ? null
+        : inAccountCurrency({
+            amount: -Number(values.amount),
+            currency: values.currency,
+            accountCurrency: counter,
+            rate: rateBetween(values.currency, counter, table),
+          }),
+  };
+};
 
 const LIST_COLUMNS = {
   id: transactions.id,
@@ -183,6 +232,7 @@ const resolvePayee = async (name: string | null): Promise<string | null> => {
 export const createTransaction = async (
   values: TransactionValues,
   payeeName: string | null,
+  table: RateTable | null = null,
 ): Promise<string> => {
   const id = newId();
 
@@ -190,6 +240,7 @@ export const createTransaction = async (
     id,
     type: values.type,
     amount: values.amount,
+    ...(await heldAmounts(values, table)),
     currency: values.currency,
     occurredAt: values.occurredAt,
     accountId: values.accountId,
@@ -209,25 +260,31 @@ export const createSplitTransaction = async (
   values: TransactionValues,
   payeeName: string | null,
   parts: readonly { categoryId: string | null; amount: Micros; note: string }[],
+  table: RateTable | null = null,
 ): Promise<string> => {
   const splitGroupId = newId();
   const payeeId = await resolvePayee(payeeName);
   const sign = Number(values.amount) < 0 ? -1 : 1;
 
-  const rows: NewTransaction[] = parts.map((part) => ({
-    id: newId(),
-    type: values.type,
-    amount: microsFromRaw(sign * Math.abs(Number(part.amount))),
-    currency: values.currency,
-    occurredAt: values.occurredAt,
-    accountId: values.accountId,
-    counterAccountId: values.counterAccountId,
-    categoryId: part.categoryId,
-    payeeId,
-    note: part.note || values.note,
-    source: 'manual',
-    splitGroupId,
-  }));
+  const rows: NewTransaction[] = [];
+  for (const part of parts) {
+    const amount = microsFromRaw(sign * Math.abs(Number(part.amount)));
+    rows.push({
+      id: newId(),
+      type: values.type,
+      amount,
+      ...(await heldAmounts({ ...values, amount }, table)),
+      currency: values.currency,
+      occurredAt: values.occurredAt,
+      accountId: values.accountId,
+      counterAccountId: values.counterAccountId,
+      categoryId: part.categoryId,
+      payeeId,
+      note: part.note || values.note,
+      source: 'manual',
+      splitGroupId,
+    });
+  }
 
   await db.insert(transactions).values(rows);
 
@@ -238,12 +295,14 @@ export const updateTransaction = async (
   id: string,
   values: TransactionValues,
   payeeName: string | null,
+  table: RateTable | null = null,
 ): Promise<void> => {
   await db
     .update(transactions)
     .set({
       type: values.type,
       amount: values.amount,
+      ...(await heldAmounts(values, table)),
       currency: values.currency,
       occurredAt: values.occurredAt,
       accountId: values.accountId,
