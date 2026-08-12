@@ -5,7 +5,7 @@ import { Text } from '@/components/ui/Text';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { type TransactionRow } from '@/features/transactions/domain/grouping';
 import { baseAmount, isBaseCurrency } from '@/lib/money/base-amount';
-import { formatMoney, microsFromRaw } from '@/lib/money';
+import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
 
 interface Props {
@@ -58,10 +58,7 @@ const TransactionRowView = ({
 
       {isBaseCurrency(row, baseCurrency) ? null : (
         <Text variant="caption" numberOfLines={1}>
-          {formatMoney(microsFromRaw(row.amount), row.currency, {
-            locale,
-            signDisplay: 'never',
-          })}
+          {formatUnsigned(microsFromRaw(row.amount), row.currency, { locale })}
         </Text>
       )}
     </View>

@@ -7,7 +7,7 @@ import {
   type DirectionTone,
 } from '@/features/transactions/domain/direction';
 import type { TransactionType } from '@/lib/db/schema/transactions';
-import { formatMoney, type Micros } from '@/lib/money';
+import { formatUnsigned, type Micros } from '@/lib/money';
 import { useTheme, type Palette } from '@/lib/theme';
 
 interface Props {
@@ -43,9 +43,7 @@ export const TransactionAmount = ({
         color={palette[TONE_COLORS[tone]]}
         strokeWidth={2.4}
       />
-      <Text tone={tone}>
-        {formatMoney(amount, currency, { locale, signDisplay: 'never' })}
-      </Text>
+      <Text tone={tone}>{formatUnsigned(amount, currency, { locale })}</Text>
     </View>
   );
 };

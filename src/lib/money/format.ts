@@ -1,4 +1,4 @@
-import { fromMicros, type Micros } from './micros';
+import { fromMicros, microsFromRaw, type Micros } from './micros';
 
 export const DEFAULT_BASE_CURRENCY = 'UAH';
 
@@ -55,6 +55,12 @@ export const formatMoney = (
     maximumFractionDigits,
   ).format(fromMicros(amount));
 };
+
+export const formatUnsigned = (
+  amount: Micros,
+  currency: string,
+  options: FormatOptions = {},
+): string => formatMoney(microsFromRaw(Math.abs(amount)), currency, options);
 
 export const formatAmountInput = (amount: Micros): string =>
   fromMicros(amount).toFixed(2);
