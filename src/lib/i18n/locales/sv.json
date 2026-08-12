@@ -438,7 +438,7 @@
   },
   "about": {
     "author": "Upphovsperson",
-    "maintainer": "Underhållare",
+    "maintainer": "Utvecklare",
     "authorHint": "Byggd och underhållen som ett projekt med öppen källkod.",
     "source": "Källkod",
     "sourceHint": "Varje rad är offentlig. Läs den, bygg den, eller skicka en ändring.",

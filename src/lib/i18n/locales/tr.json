@@ -438,7 +438,7 @@
   },
   "about": {
     "author": "Yazar",
-    "maintainer": "Bakımcı",
+    "maintainer": "Geliştirici",
     "authorHint": "Açık kaynaklı bir proje olarak yapıldı ve sürdürülüyor.",
     "source": "Kaynak kod",
     "sourceHint": "Her satır açık. Okuyun, derleyin ya da bir değişiklik gönderin.",

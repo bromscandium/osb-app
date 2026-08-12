@@ -11,7 +11,7 @@ import { useToast } from '@/components/overlays/Toast';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/config/spacing';
+import { SPACE } from '@/config/spacing';
 import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 import {
   assetKinds,
@@ -113,8 +113,10 @@ const CurrencyScreen = () => {
         <FlatList
           data={listed}
           keyExtractor={(item) => item.code}
-          contentContainerClassName={LAYOUT.listContent}
-          contentContainerStyle={{ paddingBottom: bottomSpace }}
+          contentContainerStyle={{
+            paddingHorizontal: SPACE.screenX,
+            paddingBottom: bottomSpace,
+          }}
           ListHeaderComponent={
             <Text variant="caption" className="pb-2 pt-3">
               {updated}

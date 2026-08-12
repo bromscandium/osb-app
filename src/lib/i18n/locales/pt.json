@@ -444,7 +444,7 @@
   },
   "about": {
     "author": "Autor",
-    "maintainer": "Responsável",
+    "maintainer": "Responsável pelo projeto",
     "authorHint": "Feita e mantida como projeto de código aberto.",
     "source": "Código-fonte",
     "sourceHint": "Cada linha é pública. Leia-a, compile-a, ou mande uma alteração.",

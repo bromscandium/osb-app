@@ -16,8 +16,6 @@ export const LAYOUT = {
 
   screen: `${SCREEN_X} ${SCREEN_Y}`,
 
-  listContent: SCREEN_X,
-
   card: 'px-5 py-5',
 } as const;
 

@@ -22,7 +22,7 @@ import { useTransactionPage } from '../hooks/useTransactionPage';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/domain/grouping';
-import { LAYOUT } from '@/config/spacing';
+import { SPACE } from '@/config/spacing';
 import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
 const PAGE_SIZE = 100;
@@ -91,8 +91,10 @@ const TransactionsScreen = () => {
         <SectionList
           sections={sections}
           keyExtractor={(item) => item.id}
-          contentContainerClassName={LAYOUT.listContent}
-          contentContainerStyle={{ paddingBottom: bottomSpace }}
+          contentContainerStyle={{
+            paddingHorizontal: SPACE.screenX,
+            paddingBottom: bottomSpace,
+          }}
           stickySectionHeadersEnabled={false}
           initialNumToRender={12}
           maxToRenderPerBatch={12}
@@ -121,7 +123,7 @@ const TransactionsScreen = () => {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           renderSectionHeader={({ section }) => (
-            <View className="flex-row items-center justify-between border-b border-border bg-background pb-2 pt-5">
+            <View className="flex-row items-center justify-between border-b border-t border-border bg-background pb-2 pt-5">
               <Text variant="label">{formatDay(section.date)}</Text>
               <TransactionAmount
                 amount={section.total}

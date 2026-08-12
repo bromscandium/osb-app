@@ -9,7 +9,7 @@ import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/config/spacing';
+import { SPACE } from '@/config/spacing';
 import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 import { languageLabel, supportedLanguages } from '@/lib/i18n';
 import { useFormattingStore } from '@/store/formatting';
@@ -50,8 +50,10 @@ const LanguageScreen = () => {
         <FlatList
           data={options}
           keyExtractor={(item) => item.code}
-          contentContainerClassName={LAYOUT.listContent}
-          contentContainerStyle={{ paddingBottom: bottomSpace }}
+          contentContainerStyle={{
+            paddingHorizontal: SPACE.screenX,
+            paddingBottom: bottomSpace,
+          }}
           renderItem={({ item }) => (
             <SelectRow
               name={item.label}

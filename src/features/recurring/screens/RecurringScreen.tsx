@@ -24,7 +24,7 @@ import {
   type RecurrenceTemplate,
 } from '@/lib/db/repositories/recurrences';
 import { formatMoney, microsFromRaw } from '@/lib/money';
-import { LAYOUT } from '@/config/spacing';
+import { LAYOUT, SPACE } from '@/config/spacing';
 import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
 const emptyDraft = (): RecurrenceDraft => ({
@@ -62,8 +62,10 @@ const RecurringScreen = () => {
         <FlatList
           data={rows}
           keyExtractor={(item) => item.id}
-          contentContainerClassName={LAYOUT.listContent}
-          contentContainerStyle={{ paddingBottom: bottomSpace }}
+          contentContainerStyle={{
+            paddingHorizontal: SPACE.screenX,
+            paddingBottom: bottomSpace,
+          }}
           renderItem={({ item }) => {
             const template = item.template as RecurrenceTemplate;
 

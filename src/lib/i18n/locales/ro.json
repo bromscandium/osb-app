@@ -444,7 +444,7 @@
   },
   "about": {
     "author": "Autor",
-    "maintainer": "Întreținător",
+    "maintainer": "Dezvoltator",
     "authorHint": "Construită și întreținută ca proiect cu sursă deschisă.",
     "source": "Cod sursă",
     "sourceHint": "Fiecare rând este public. Citește-l, compilează-l sau trimite o modificare.",

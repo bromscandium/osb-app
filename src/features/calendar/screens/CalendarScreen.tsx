@@ -30,7 +30,7 @@ import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';
 import { useFormattingStore } from '@/store/formatting';
-import { LAYOUT } from '@/config/spacing';
+import { LAYOUT, SPACE } from '@/config/spacing';
 import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
 const CalendarScreen = () => {
@@ -129,8 +129,10 @@ const CalendarScreen = () => {
         <ListArea
           data={dayRows}
           keyExtractor={(item) => item.id}
-          contentContainerClassName={LAYOUT.listContent}
-          contentContainerStyle={{ paddingBottom: bottomSpace }}
+          contentContainerStyle={{
+            paddingHorizontal: SPACE.screenX,
+            paddingBottom: bottomSpace,
+          }}
           renderItem={({ item }) => (
             <TransactionListRow
               row={item}

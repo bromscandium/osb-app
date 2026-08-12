@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
 
 import { Fab } from '@/components/feedback/Fab';
-import { LAYOUT } from '@/config/spacing';
+import { SPACE } from '@/config/spacing';
 import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -84,8 +84,10 @@ const TagsScreen = () => {
         <FlatList
           data={rows}
           keyExtractor={(item) => item.id}
-          contentContainerClassName={LAYOUT.listContent}
-          contentContainerStyle={{ paddingBottom: bottomSpace }}
+          contentContainerStyle={{
+            paddingHorizontal: SPACE.screenX,
+            paddingBottom: bottomSpace,
+          }}
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}
