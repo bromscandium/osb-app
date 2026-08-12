@@ -1,10 +1,11 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Fab } from '@/components/feedback/Fab';
 import { useToast } from '@/components/overlays/Toast';
+import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
@@ -24,8 +25,7 @@ import {
   type RecurrenceTemplate,
 } from '@/lib/db/repositories/recurrences';
 import { formatMoney, microsFromRaw } from '@/lib/money';
-import { LAYOUT, SPACE } from '@/config/spacing';
-import { useListBottomSpace } from '@/hooks/useListBottomSpace';
+import { LAYOUT } from '@/config/spacing';
 
 const emptyDraft = (): RecurrenceDraft => ({
   id: null,
@@ -42,7 +42,6 @@ const emptyDraft = (): RecurrenceDraft => ({
 
 const RecurringScreen = () => {
   const { t, i18n } = useTranslation();
-  const bottomSpace = useListBottomSpace();
   const toast = useToast();
 
   const { data } = useLiveQuery(recurrenceListQuery);
@@ -59,11 +58,9 @@ const RecurringScreen = () => {
           hint={t('recurring.emptyHint')}
         />
       ) : (
-        <FlatList
+        <ScreenList
           data={rows}
           keyExtractor={(item) => item.id}
-          style={{ marginBottom: bottomSpace }}
-          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => {
             const template = item.template as RecurrenceTemplate;
 

@@ -5,7 +5,7 @@ import { View } from 'react-native';
 
 import { MonthGrid } from '@/features/calendar/components/MonthGrid';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
-import { ListArea } from '@/components/layout/ScrollArea';
+import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { tabTitleKey } from '@/config/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
@@ -30,12 +30,10 @@ import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';
 import { useFormattingStore } from '@/store/formatting';
-import { LAYOUT, SPACE } from '@/config/spacing';
-import { useListBottomSpace } from '@/hooks/useListBottomSpace';
+import { LAYOUT } from '@/config/spacing';
 
 const CalendarScreen = () => {
   const { t, i18n } = useTranslation();
-  const bottomSpace = useListBottomSpace();
   const router = useRouter();
   const theme = useTheme();
   const locale = i18n.language;
@@ -126,11 +124,9 @@ const CalendarScreen = () => {
           hint={t('calendar.emptyHint')}
         />
       ) : (
-        <ListArea
+        <ScreenList
           data={dayRows}
           keyExtractor={(item) => item.id}
-          style={{ marginBottom: bottomSpace }}
-          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => (
             <TransactionListRow
               row={item}

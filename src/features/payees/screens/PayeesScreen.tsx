@@ -1,10 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList } from 'react-native';
 
 import { Fab } from '@/components/feedback/Fab';
-import { SPACE } from '@/config/spacing';
-import { useListBottomSpace } from '@/hooks/useListBottomSpace';
+import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EntityRow } from '@/components/rows/EntityRow';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -34,7 +32,6 @@ const PAGE_SIZE = 40;
 
 const PayeesScreen = () => {
   const { t } = useTranslation();
-  const bottomSpace = useListBottomSpace();
 
   const { data } = useLiveData(
     () => payeeListQuery,
@@ -146,7 +143,7 @@ const PayeesScreen = () => {
           hint={t('payees.emptyHint')}
         />
       ) : (
-        <FlatList
+        <ScreenList
           data={rows.slice(0, shown)}
           keyExtractor={(item) => item.id}
           initialNumToRender={12}
@@ -155,8 +152,6 @@ const PayeesScreen = () => {
           removeClippedSubviews
           onEndReachedThreshold={0.4}
           onEndReached={() => setShown((current) => current + PAGE_SIZE)}
-          style={{ marginBottom: bottomSpace }}
-          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}

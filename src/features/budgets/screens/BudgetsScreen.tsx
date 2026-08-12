@@ -1,9 +1,9 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList } from 'react-native';
 
 import { Fab } from '@/components/feedback/Fab';
+import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -28,8 +28,6 @@ import { tabTitleKey } from '@/config/tab-config';
 import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
-import { SPACE } from '@/config/spacing';
-import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
@@ -42,7 +40,6 @@ const emptyDraft = (currency: string): BudgetDraft => ({
 
 const BudgetsScreen = () => {
   const { t, i18n } = useTranslation();
-  const bottomSpace = useListBottomSpace();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const [draft, setDraft] = useState<BudgetDraft | null>(null);
@@ -87,11 +84,9 @@ const BudgetsScreen = () => {
           hint={t('budgets.emptyHint')}
         />
       ) : (
-        <FlatList
+        <ScreenList
           data={rows}
           keyExtractor={(item) => item.id}
-          style={{ marginBottom: bottomSpace }}
-          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => (
             <BudgetRow
               name={categoryLabel(item.categoryId, item.categoryName ?? '', t)}

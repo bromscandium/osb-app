@@ -1,22 +1,19 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList } from 'react-native';
 
 import { SearchBar } from '@/components/choice/SearchBar';
 import { Flag } from '@/components/flags/Flag';
+import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
-import { SPACE } from '@/config/spacing';
-import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 import { languageLabel, supportedLanguages } from '@/lib/i18n';
 import { useFormattingStore } from '@/store/formatting';
 
 const LanguageScreen = () => {
   const { t } = useTranslation();
-  const bottomSpace = useListBottomSpace();
   const router = useRouter();
   const [query, setQuery] = useState('');
 
@@ -47,11 +44,9 @@ const LanguageScreen = () => {
       {options.length === 0 ? (
         <EmptyState icon="Globe" title={t('common.noResults')} />
       ) : (
-        <FlatList
+        <ScreenList
           data={options}
           keyExtractor={(item) => item.code}
-          style={{ marginBottom: bottomSpace }}
-          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => (
             <SelectRow
               name={item.label}

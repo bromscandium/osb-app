@@ -1,18 +1,16 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList } from 'react-native';
 
 import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { SearchBar } from '@/components/choice/SearchBar';
+import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { useToast } from '@/components/overlays/Toast';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
-import { SPACE } from '@/config/spacing';
-import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 import {
   assetKinds,
   METALS,
@@ -38,7 +36,6 @@ const readable = (rate: number): string =>
 
 const CurrencyScreen = () => {
   const { t, i18n } = useTranslation();
-  const bottomSpace = useListBottomSpace();
   const toast = useToast();
 
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
@@ -110,11 +107,9 @@ const CurrencyScreen = () => {
           }
         />
       ) : (
-        <FlatList
+        <ScreenList
           data={listed}
           keyExtractor={(item) => item.code}
-          style={{ marginBottom: bottomSpace }}
-          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           ListHeaderComponent={
             <Text variant="caption" className="pb-2 pt-3">
               {updated}

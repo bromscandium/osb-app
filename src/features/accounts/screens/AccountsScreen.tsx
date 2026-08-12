@@ -6,11 +6,12 @@ import { groupByType } from '../domain/grouping';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
-import { Pressable, SectionList, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Fab } from '@/components/feedback/Fab';
+import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -21,8 +22,7 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/hooks/useLiveData';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
-import { LAYOUT, SPACE } from '@/config/spacing';
-import { useListBottomSpace } from '@/hooks/useListBottomSpace';
+import { LAYOUT } from '@/config/spacing';
 
 const GROUP_LABELS = {
   asset: 'accounts.assets',
@@ -32,7 +32,6 @@ const GROUP_LABELS = {
 
 const AccountsScreen = () => {
   const { t, i18n } = useTranslation();
-  const bottomSpace = useListBottomSpace();
   const theme = useTheme();
   const [showArchived, setShowArchived] = useState(false);
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
@@ -108,11 +107,9 @@ const AccountsScreen = () => {
           hint={t('accounts.emptyHint')}
         />
       ) : (
-        <SectionList
+        <ScreenSectionList
           sections={sections}
           keyExtractor={(item) => item.id}
-          style={{ marginBottom: bottomSpace }}
-          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           stickySectionHeadersEnabled
           ListHeaderComponent={
             <Card className="mb-2 mt-2">

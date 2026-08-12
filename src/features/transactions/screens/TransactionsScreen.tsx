@@ -1,13 +1,14 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SectionList, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Fab } from '@/components/feedback/Fab';
 import { Loader } from '@/components/feedback/Loader';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
+import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { tabTitleKey } from '@/config/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
@@ -22,14 +23,11 @@ import { useTransactionPage } from '../hooks/useTransactionPage';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/domain/grouping';
-import { SPACE } from '@/config/spacing';
-import { useListBottomSpace } from '@/hooks/useListBottomSpace';
 
 const PAGE_SIZE = 100;
 
 const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
-  const bottomSpace = useListBottomSpace();
   const router = useRouter();
   const locale = i18n.language;
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
@@ -88,11 +86,9 @@ const TransactionsScreen = () => {
           }
         />
       ) : (
-        <SectionList
+        <ScreenSectionList
           sections={sections}
           keyExtractor={(item) => item.id}
-          style={{ marginBottom: bottomSpace }}
-          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           stickySectionHeadersEnabled={false}
           initialNumToRender={12}
           maxToRenderPerBatch={12}

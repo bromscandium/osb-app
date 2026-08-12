@@ -8,6 +8,7 @@ import { Text } from '@/components/ui/Text';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { useBottomSpace } from '@/components/navigation/BottomSpace';
+import { useReportFloatingChrome } from '@/components/layout/FloatingChrome';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { SPACE, LAYOUT } from '@/config/spacing';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
@@ -40,6 +41,7 @@ export const SearchBar = ({
   const keyboardHeight = useKeyboardHeight();
   const tabBarHeight = TAB_BAR_CONTENT_HEIGHT + insets.bottom;
   const chrome = useBottomSpace();
+  const report = useReportFloatingChrome();
 
   const style = {
     paddingBottom: SPACE.inline + (chrome ?? insets.bottom),
@@ -56,6 +58,7 @@ export const SearchBar = ({
 
   return (
     <Animated.View
+      onLayout={(event) => report(event.nativeEvent.layout.height)}
       style={style}
       className={`absolute inset-x-0 bottom-0 border-t border-border bg-card pt-2 ${LAYOUT.screenX}`}
     >

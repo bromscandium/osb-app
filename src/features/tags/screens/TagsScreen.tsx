@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList } from 'react-native';
 
 import { Fab } from '@/components/feedback/Fab';
-import { SPACE } from '@/config/spacing';
-import { useListBottomSpace } from '@/hooks/useListBottomSpace';
+import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { asIconName } from '@/components/icons/names';
@@ -24,7 +22,6 @@ import { emptyTagDraft, type TagDraft } from '../domain/draft';
 
 const TagsScreen = () => {
   const { t, i18n } = useTranslation();
-  const bottomSpace = useListBottomSpace();
   const [draft, setDraft] = useState<TagDraft | null>(null);
   const [error, setError] = useState('');
 
@@ -81,11 +78,9 @@ const TagsScreen = () => {
           hint={t('tags.emptyHint')}
         />
       ) : (
-        <FlatList
+        <ScreenList
           data={rows}
           keyExtractor={(item) => item.id}
-          style={{ marginBottom: bottomSpace }}
-          contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}

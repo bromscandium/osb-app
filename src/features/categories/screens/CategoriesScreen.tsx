@@ -4,14 +4,13 @@ import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CategoryTreeRow } from '../components/CategoryTreeRow';
-import { Pressable, SectionList, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import PagerView from 'react-native-pager-view';
 
 import { Icon } from '@/components/icons/Icon';
 import { Fab } from '@/components/feedback/Fab';
 import { Segmented } from '@/components/choice/Segmented';
-import { SPACE } from '@/config/spacing';
-import { useListBottomSpace } from '@/hooks/useListBottomSpace';
+import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
@@ -22,7 +21,6 @@ import { useTheme } from '@/lib/theme';
 
 const CategoriesScreen = () => {
   const { t } = useTranslation();
-  const bottomSpace = useListBottomSpace();
   const router = useRouter();
   const theme = useTheme();
 
@@ -91,11 +89,9 @@ const CategoriesScreen = () => {
                 hint={t('categories.emptyHint')}
               />
             ) : (
-              <SectionList
+              <ScreenSectionList
                 sections={sections}
                 keyExtractor={(item) => item.category.id}
-                style={{ marginBottom: bottomSpace }}
-                contentContainerStyle={{ paddingHorizontal: SPACE.screenX }}
                 stickySectionHeadersEnabled
                 renderSectionHeader={({ section }) => (
                   <CategoryTreeRow

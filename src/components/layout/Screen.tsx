@@ -3,6 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTranslation } from 'react-i18next';
 
+import { FloatingChromeProvider } from '@/components/layout/FloatingChrome';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { BackButton } from '@/components/navigation/BackButton';
 import { LAYOUT, SPACE } from '@/config/spacing';
@@ -48,31 +49,33 @@ export const Screen = ({
   const inset = padded ? className : undefined;
 
   return (
-    <View
-      className="flex-1 bg-background"
-      style={{ paddingTop: padding.paddingTop }}
-    >
-      {title ? (
-        <ScreenHeader
-          leading={back ? <BackButton label={t('common.back')} /> : leading}
-          title={title}
-          action={action}
-          below={headerBelow}
-        />
-      ) : null}
-
-      <Body
-        className={cn('flex-1', scroll ? undefined : inset)}
-        contentContainerClassName={scroll ? inset : undefined}
-        contentContainerStyle={
-          scroll
-            ? { paddingBottom: padding.paddingBottom + SPACE.screenY }
-            : undefined
-        }
-        style={scroll ? undefined : { paddingBottom: padding.paddingBottom }}
+    <FloatingChromeProvider>
+      <View
+        className="flex-1 bg-background"
+        style={{ paddingTop: padding.paddingTop }}
       >
-        {children}
-      </Body>
-    </View>
+        {title ? (
+          <ScreenHeader
+            leading={back ? <BackButton label={t('common.back')} /> : leading}
+            title={title}
+            action={action}
+            below={headerBelow}
+          />
+        ) : null}
+
+        <Body
+          className={cn('flex-1', scroll ? undefined : inset)}
+          contentContainerClassName={scroll ? inset : undefined}
+          contentContainerStyle={
+            scroll
+              ? { paddingBottom: padding.paddingBottom + SPACE.screenY }
+              : undefined
+          }
+          style={scroll ? undefined : { paddingBottom: padding.paddingBottom }}
+        >
+          {children}
+        </Body>
+      </View>
+    </FloatingChromeProvider>
   );
 };
