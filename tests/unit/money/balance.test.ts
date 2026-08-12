@@ -14,6 +14,9 @@ describe('accountBalance', () => {
         openingBalance: toMicros(100),
         outgoing: 0,
         incoming: 0,
+        outgoingInBase: 0,
+        incomingInBase: 0,
+        baseToAccount: 1,
       }),
     ).toBe(100);
   });
@@ -25,6 +28,9 @@ describe('accountBalance', () => {
         openingBalance: toMicros(100),
         outgoing: toMicros(-30),
         incoming: 0,
+        outgoingInBase: 0,
+        incomingInBase: 0,
+        baseToAccount: 1,
       }),
     ).toBe(70);
   });
@@ -36,6 +42,9 @@ describe('accountBalance', () => {
         openingBalance: toMicros(100),
         outgoing: toMicros(45.5),
         incoming: 0,
+        outgoingInBase: 0,
+        incomingInBase: 0,
+        baseToAccount: 1,
       }),
     ).toBe(145.5);
   });
@@ -48,6 +57,9 @@ describe('accountBalance', () => {
       openingBalance: toMicros(100),
       outgoing: amount,
       incoming: 0,
+      outgoingInBase: 0,
+      incomingInBase: 0,
+      baseToAccount: 1,
     });
 
     const destination = balanceOf({
@@ -55,6 +67,9 @@ describe('accountBalance', () => {
       openingBalance: toMicros(0),
       outgoing: 0,
       incoming: amount,
+      outgoingInBase: 0,
+      incomingInBase: 0,
+      baseToAccount: 1,
     });
 
     expect(source).toBe(60);
@@ -71,12 +86,18 @@ describe('accountBalance', () => {
         openingBalance: toMicros(100),
         outgoing: amount,
         incoming: 0,
+        outgoingInBase: 0,
+        incomingInBase: 0,
+        baseToAccount: 1,
       }) +
       balanceOf({
         accountId: 'destination',
         openingBalance: toMicros(0),
         outgoing: 0,
         incoming: amount,
+        outgoingInBase: 0,
+        incomingInBase: 0,
+        baseToAccount: 1,
       });
 
     expect(after).toBe(before);
@@ -89,8 +110,52 @@ describe('accountBalance', () => {
         openingBalance: 0,
         outgoing: toMicros(-250),
         incoming: 0,
+        outgoingInBase: 0,
+        incomingInBase: 0,
+        baseToAccount: 1,
       }),
     ).toBe(-250);
+  });
+  it('credits a hryvnia account with hryvnia, not with the euro figure', () => {
+    expect(
+      balanceOf({
+        accountId: 'hryvnia',
+        openingBalance: 0,
+        outgoing: 0,
+        outgoingInBase: 0,
+        incoming: 0,
+        incomingInBase: toMicros(-10),
+        baseToAccount: 43,
+      }),
+    ).toBe(430);
+  });
+
+  it('leaves a same-currency transfer exactly as written', () => {
+    expect(
+      balanceOf({
+        accountId: 'euro',
+        openingBalance: 0,
+        outgoing: 0,
+        outgoingInBase: 0,
+        incoming: toMicros(-10),
+        incomingInBase: 0,
+        baseToAccount: 43,
+      }),
+    ).toBe(10);
+  });
+
+  it("spends from a foreign account in that account's own money", () => {
+    expect(
+      balanceOf({
+        accountId: 'hryvnia',
+        openingBalance: toMicros(1000),
+        outgoing: 0,
+        outgoingInBase: toMicros(-10),
+        incoming: 0,
+        incomingInBase: 0,
+        baseToAccount: 43,
+      }),
+    ).toBe(570);
   });
 });
 

@@ -54,10 +54,13 @@ const AccountsScreen = () => {
             accountId: account.id,
             openingBalance: account.openingBalance,
             outgoing: account.outgoing,
+            outgoingInBase: account.outgoingInBase,
             incoming: account.incoming,
+            incomingInBase: account.incomingInBase,
+            baseToAccount: rateBetween(baseCurrency, account.currency, table),
           }),
         })),
-    [data, showArchived],
+    [data, showArchived, baseCurrency, table],
   );
 
   const totals = useMemo(
