@@ -4,6 +4,7 @@ import { initReactI18next } from 'react-i18next';
 
 import el from './locales/el.json';
 import en from './locales/en.json';
+import be from './locales/be.json';
 import cs from './locales/cs.json';
 import de from './locales/de.json';
 import es from './locales/es.json';
@@ -29,6 +30,7 @@ import zh from './locales/zh.json';
 export const resources = {
   el: { translation: el },
   en: { translation: en },
+  be: { translation: be },
   cs: { translation: cs },
   de: { translation: de },
   es: { translation: es },
@@ -60,6 +62,7 @@ export type SupportedLanguage = (typeof supportedLanguages)[number];
 const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   el: 'Ελληνικά',
   en: 'English',
+  be: 'Беларуская',
   cs: 'Čeština',
   de: 'Deutsch',
   es: 'Español',
