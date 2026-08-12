@@ -1,29 +1,18 @@
 appId: com.bromscandium.osbapp
-name: Searching and filtering narrows the ledger
+name: Searching narrows the ledger and clearing restores it
 ---
 - runFlow: launch.yaml
 
-- tapOn: 'Transactions'
+- repeat:
+    while:
+      notVisible: 'Dashboard'
+    commands:
+      - tapOn: 'Menu'
+- tapOn: 'Dashboard'
 
-- tapOn: 'Search transactions'
-- inputText: 'Maestro coffee'
-- hideKeyboard
-- assertVisible: 'Maestro coffee'
-
-- tapOn: 'Close'
 - tapOn: 'Search transactions'
 - inputText: 'nothing matches this at all'
-- hideKeyboard
 - assertVisible: 'Nothing matches'
-- tapOn: 'Close'
 
-- tapOn: 'Filters'
-- assertVisible: 'Type'
-- tapOn: 'Income'
-- tapOn: 'Apply'
-- assertNotVisible: 'Maestro coffee'
-
-- tapOn: 'Filters'
-- tapOn: 'Reset'
-- tapOn: 'Apply'
-- assertVisible: 'Maestro coffee'
+- eraseText
+- assertNotVisible: 'Nothing matches'

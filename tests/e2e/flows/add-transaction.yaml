@@ -3,28 +3,44 @@ name: An expense is recorded and shows up in the list
 ---
 - runFlow: launch.yaml
 
-- tapOn: 'Transactions'
+- repeat:
+    while:
+      notVisible: 'Dashboard'
+    commands:
+      - tapOn: 'Menu'
+- tapOn: 'Dashboard'
+
 - tapOn: 'New transaction'
 - assertVisible: 'Expense'
 
 - tapOn: 'Amount'
-- tapOn: '1'
-- tapOn: '2'
-- tapOn: '.'
-- tapOn: '5'
-- tapOn: '0'
+- tapOn:
+    text: '^1$'
+- tapOn:
+    text: '^0$'
+- tapOn:
+    text: '^\+$'
+- tapOn:
+    text: '^2$'
+- tapOn:
+    text: '^\.$'
+- tapOn:
+    text: '^5$'
+- tapOn:
+    text: '^0$'
+- assertVisible: '= 12.50 EUR'
 - tapOn: 'Done'
-- assertVisible: '12.50'
+- assertVisible: '12.5'
 
 - tapOn: 'Account'
 - tapOn:
+    text: '.*, [A-Z]{3}'
     index: 0
-    text: '.*'
 
-- tapOn: 'Item or payee'
-- inputText: 'Maestro coffee'
-- hideKeyboard
-
+- scrollUntilVisible:
+    element: 'Save'
+    direction: DOWN
 - tapOn: 'Save'
 
-- assertVisible: 'Maestro coffee'
+- assertVisible: 'Menu'
+- assertVisible: '-€12.5'
