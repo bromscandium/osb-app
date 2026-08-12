@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -10,10 +9,11 @@ import { Button } from '@/components/ui/Button';
 import { useFilterStore } from '@/store/filters';
 import { EmptyState } from '@/components/states/EmptyState';
 import { CategoryForm } from '@/features/categories/components/CategoryForm';
+import { useLiveData } from '@/hooks/useLiveData';
 import {
   archiveCategory,
   restoreCategory,
-  findCategory,
+  categoryQuery,
   updateCategory,
 } from '@/lib/db/repositories/categories';
 
@@ -23,12 +23,14 @@ const EditCategoryScreen = () => {
   const patchFilter = useFilterStore((state) => state.patch);
   const { id } = useLocalSearchParams<{ id: string }>();
 
-  const { data, isPending } = useQuery({
-    queryKey: ['category', id],
-    queryFn: () => findCategory(id),
-  });
+  const { data: rows } = useLiveData(
+    () => categoryQuery(id),
+    ['categories'],
+    [id],
+  );
+  const data = rows?.[0] ?? null;
 
-  if (isPending) {
+  if (rows === undefined) {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">

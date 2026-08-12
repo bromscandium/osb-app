@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
@@ -15,11 +14,12 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import {
   deleteTransaction,
-  findTransaction,
+  transactionQuery,
   updateTransaction,
 } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useRatesStore } from '@/store/rates';
+import { useLiveData } from '@/hooks/useLiveData';
 
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
@@ -29,16 +29,18 @@ const EditTransactionScreen = () => {
 
   const [tagIds, setTagIds] = useState<string[]>([]);
 
-  const { data, isPending } = useQuery({
-    queryKey: ['transaction', id],
-    queryFn: () => findTransaction(id),
-  });
+  const { data: rows } = useLiveData(
+    () => transactionQuery(id),
+    ['transactions'],
+    [id],
+  );
+  const data = rows?.[0] ?? null;
 
   useEffect(() => {
     void tagIdsForTransaction(id).then(setTagIds);
   }, [id]);
 
-  if (isPending) {
+  if (rows === undefined) {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">

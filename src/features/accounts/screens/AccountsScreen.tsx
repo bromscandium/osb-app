@@ -20,7 +20,10 @@ import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
 import { accountBalance, netWorth } from '@/features/accounts/domain/balance';
 import { balanceTone } from '@/features/accounts/domain/balance-tone';
-import { accountListQuery } from '@/lib/db/repositories/accounts';
+import {
+  accountListQuery,
+  restoreAccount,
+} from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/hooks/useLiveData';
 import { formatMoney, formatUnsigned, microsFromRaw } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
@@ -195,6 +198,17 @@ const AccountsScreen = () => {
               <Text tone={balanceTone(item.balance)}>
                 {formatUnsigned(item.balance, item.currency, { locale })}
               </Text>
+
+              {showArchived ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('common.restore')}
+                  onPress={() => void restoreAccount(item.id)}
+                  className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+                >
+                  <Icon name="ArchiveRestore" size={20} color={theme.primary} />
+                </Pressable>
+              ) : null}
             </Pressable>
           )}
         />

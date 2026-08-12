@@ -21,6 +21,7 @@ import {
   Clapperboard,
   Coins,
   Archive,
+  ArchiveRestore,
   Users,
   Repeat,
   LayoutDashboard,
@@ -137,6 +138,7 @@ export const ICONS = {
   Zap,
   BookOpen,
   Archive,
+  ArchiveRestore,
   Users,
   Repeat,
 } satisfies Record<IconName, LucideIcon>;

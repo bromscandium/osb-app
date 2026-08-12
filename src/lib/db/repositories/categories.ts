@@ -54,12 +54,5 @@ export const archiveCategory = (id: string): Promise<unknown> =>
 export const restoreCategory = (id: string): Promise<unknown> =>
   db.update(categories).set({ archived: false }).where(eq(categories.id, id));
 
-export const findCategory = async (id: string) => {
-  const rows = await db
-    .select()
-    .from(categories)
-    .where(eq(categories.id, id))
-    .limit(1);
-
-  return rows[0] ?? null;
-};
+export const categoryQuery = (id: string) =>
+  db.select().from(categories).where(eq(categories.id, id)).limit(1);

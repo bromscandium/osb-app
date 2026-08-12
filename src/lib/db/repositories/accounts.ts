@@ -86,15 +86,8 @@ export const restoreAccount = (id: string): Promise<unknown> =>
 export const deleteAccount = (id: string): Promise<unknown> =>
   db.delete(accounts).where(eq(accounts.id, id));
 
-export const findAccount = async (id: string) => {
-  const rows = await db
-    .select()
-    .from(accounts)
-    .where(eq(accounts.id, id))
-    .limit(1);
-
-  return rows[0] ?? null;
-};
+export const accountQuery = (id: string) =>
+  db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
 
 export const ensureDefaultAccountTypes = async (): Promise<void> => {
   const existing = await db.select().from(accountTypes).limit(1);

@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -11,11 +10,12 @@ import { useFilterStore } from '@/store/filters';
 import { EmptyState } from '@/components/states/EmptyState';
 import { AccountForm } from '@/features/accounts/components/AccountForm';
 import {
+  accountQuery,
   archiveAccount,
   restoreAccount,
-  findAccount,
   updateAccount,
 } from '@/lib/db/repositories/accounts';
+import { useLiveData } from '@/hooks/useLiveData';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 
 const EditAccountScreen = () => {
@@ -24,12 +24,14 @@ const EditAccountScreen = () => {
   const patchFilter = useFilterStore((state) => state.patch);
   const { id } = useLocalSearchParams<{ id: string }>();
 
-  const { data, isPending } = useQuery({
-    queryKey: ['account', id],
-    queryFn: () => findAccount(id),
-  });
+  const { data: rows } = useLiveData(
+    () => accountQuery(id),
+    ['accounts'],
+    [id],
+  );
+  const data = rows?.[0] ?? null;
 
-  if (isPending) {
+  if (rows === undefined) {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">

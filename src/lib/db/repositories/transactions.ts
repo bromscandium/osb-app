@@ -205,15 +205,8 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
     .where(between(transactions.occurredAt, from, to))
     .orderBy(desc(transactions.occurredAt));
 
-export const findTransaction = async (id: string) => {
-  const rows = await db
-    .select()
-    .from(transactions)
-    .where(eq(transactions.id, id))
-    .limit(1);
-
-  return rows[0] ?? null;
-};
+export const transactionQuery = (id: string) =>
+  db.select().from(transactions).where(eq(transactions.id, id)).limit(1);
 
 const resolvePayee = async (name: string | null): Promise<string | null> => {
   const trimmed = name?.trim();
