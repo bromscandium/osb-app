@@ -7,6 +7,8 @@ import de from './locales/de.json';
 import es from './locales/es.json';
 import fr from './locales/fr.json';
 import it from './locales/it.json';
+import nl from './locales/nl.json';
+import pt from './locales/pt.json';
 import uk from './locales/uk.json';
 
 export const resources = {
@@ -15,6 +17,8 @@ export const resources = {
   es: { translation: es },
   fr: { translation: fr },
   it: { translation: it },
+  nl: { translation: nl },
+  pt: { translation: pt },
   uk: { translation: uk },
 } as const;
 
@@ -30,6 +34,8 @@ const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   es: 'Español',
   fr: 'Français',
   it: 'Italiano',
+  nl: 'Nederlands',
+  pt: 'Português',
   uk: 'Українська',
 };
 
