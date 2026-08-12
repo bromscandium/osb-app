@@ -156,6 +156,32 @@ describe('groupByDay', () => {
     expect(sections[0]?.data.map((r) => r.id)).toEqual(['c', 'b']);
   });
 
+  it('counts what the day holds', () => {
+    const sections = groupByDay(
+      [
+        row('a', '2026-08-03T10:00:00.000Z', toMicros(-20)),
+        row('b', '2026-08-03T11:00:00.000Z', toMicros(-5)),
+        row('c', '2026-08-01T11:00:00.000Z', toMicros(-5)),
+      ],
+      'UAH',
+    );
+
+    expect(sections.map((section) => section.count)).toEqual([2, 1]);
+  });
+
+  it('counts an opening balance it does not total', () => {
+    const sections = groupByDay(
+      [
+        row('a', '2026-08-03T10:00:00.000Z', toMicros(-20)),
+        row('b', '2026-08-03T09:00:00.000Z', toMicros(100000), 'opening'),
+      ],
+      'UAH',
+    );
+
+    expect(sections[0]?.count).toBe(2);
+    expect(fromMicros(sections[0]?.total ?? toMicros(0))).toBe(-20);
+  });
+
   it('totals the day', () => {
     const sections = groupByDay(
       [

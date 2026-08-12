@@ -74,6 +74,8 @@ const LIST_COLUMNS = {
   note: transactions.note,
   accountName: accounts.name,
   categoryName: categories.name,
+  categoryIcon: categories.icon,
+  categoryColor: categories.color,
   payeeName: payees.name,
   accountId: transactions.accountId,
   counterAccountId: transactions.counterAccountId,
@@ -134,6 +136,8 @@ export const transactionListQuery = db
     note: transactions.note,
     accountName: accounts.name,
     categoryName: categories.name,
+    categoryIcon: categories.icon,
+    categoryColor: categories.color,
     payeeName: payees.name,
     accountId: transactions.accountId,
     counterAccountId: transactions.counterAccountId,
@@ -164,6 +168,8 @@ export const transactionSummaryQuery = db
     categoryId: transactions.categoryId,
     accountName: accounts.name,
     categoryName: categories.name,
+    categoryIcon: categories.icon,
+    categoryColor: categories.color,
     payeeName: payees.name,
   })
   .from(transactions)

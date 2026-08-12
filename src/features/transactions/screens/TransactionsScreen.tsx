@@ -111,7 +111,12 @@ const TransactionsScreen = () => {
           keyboardDismissMode="on-drag"
           renderSectionHeader={({ section }) => (
             <View className="flex-row items-center justify-between border-b border-t border-border bg-background py-3">
-              <Text variant="label">{formatDay(section.date)}</Text>
+              <View>
+                <Text variant="heading">{formatDay(section.date)}</Text>
+                <Text variant="caption">
+                  {t('tags.usage', { count: section.count })}
+                </Text>
+              </View>
               <TransactionAmount
                 amount={section.total}
                 currency={baseCurrency}

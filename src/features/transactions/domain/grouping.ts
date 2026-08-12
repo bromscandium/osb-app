@@ -12,6 +12,8 @@ export interface TransactionRow {
   note: string | null;
   accountName: string | null;
   categoryName: string | null;
+  categoryIcon?: string | null;
+  categoryColor?: string | null;
   payeeName: string | null;
 }
 
@@ -19,6 +21,7 @@ export interface DaySection<Row extends TransactionRow = TransactionRow> {
   key: string;
   date: string;
   total: Micros;
+  count: number;
   data: Row[];
 }
 
@@ -50,6 +53,7 @@ export const groupByDay = <Row extends TransactionRow>(
         data.filter((row) => row.type !== 'opening'),
         baseCurrency,
       ),
+      count: data.length,
       data: [...data].sort(byNewestFirst),
     }));
 };
