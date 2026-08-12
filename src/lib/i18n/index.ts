@@ -12,6 +12,8 @@ import hi from './locales/hi.json';
 import hu from './locales/hu.json';
 import id from './locales/id.json';
 import it from './locales/it.json';
+import ja from './locales/ja.json';
+import ko from './locales/ko.json';
 import nl from './locales/nl.json';
 import pl from './locales/pl.json';
 import pt from './locales/pt.json';
@@ -32,6 +34,8 @@ export const resources = {
   hu: { translation: hu },
   id: { translation: id },
   it: { translation: it },
+  ja: { translation: ja },
+  ko: { translation: ko },
   nl: { translation: nl },
   pl: { translation: pl },
   pt: { translation: pt },
@@ -59,6 +63,8 @@ const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   hu: 'Magyar',
   id: 'Bahasa Indonesia',
   it: 'Italiano',
+  ja: '日本語',
+  ko: '한국어',
   nl: 'Nederlands',
   pl: 'Polski',
   pt: 'Português',
