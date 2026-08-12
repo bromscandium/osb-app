@@ -10,6 +10,7 @@ import PagerView from 'react-native-pager-view';
 import { Icon } from '@/components/icons/Icon';
 import { Fab } from '@/components/feedback/Fab';
 import { Segmented } from '@/components/choice/Segmented';
+import { LAYOUT } from '@/config/spacing';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
@@ -90,7 +91,7 @@ const CategoriesScreen = () => {
               <SectionList
                 sections={sections}
                 keyExtractor={(item) => item.category.id}
-                contentContainerClassName="px-4 pb-28"
+                contentContainerClassName={LAYOUT.listContent}
                 stickySectionHeadersEnabled={false}
                 renderSectionHeader={({ section }) => (
                   <CategoryTreeRow

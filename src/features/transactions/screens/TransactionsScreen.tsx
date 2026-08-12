@@ -22,6 +22,7 @@ import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/domain/grouping';
 import { formatMoney } from '@/lib/money';
+import { LAYOUT } from '@/config/spacing';
 
 const SEARCH_BAR_HEIGHT = 60;
 const PAGE_SIZE = 100;
@@ -89,7 +90,7 @@ const TransactionsScreen = () => {
           sections={sections}
           keyExtractor={(item) => item.id}
           contentContainerStyle={{ paddingBottom: SEARCH_BAR_HEIGHT + 96 }}
-          contentContainerClassName="px-4"
+          contentContainerClassName={LAYOUT.listContent}
           stickySectionHeadersEnabled={false}
           initialNumToRender={12}
           maxToRenderPerBatch={12}

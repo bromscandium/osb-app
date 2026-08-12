@@ -12,6 +12,7 @@ import { Text } from '@/components/ui/Text';
 import { useAppBootstrap } from '@/hooks/useAppBootstrap';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { AppProviders } from '@/providers/AppProviders';
+import { LAYOUT } from '@/config/spacing';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -19,7 +20,9 @@ const MigrationFailed = ({ message }: { message: string }) => {
   const { t } = useTranslation();
 
   return (
-    <View className="flex-1 items-center justify-center bg-background px-8">
+    <View
+      className={`flex-1 items-center justify-center bg-background ${LAYOUT.screenX}`}
+    >
       <Text variant="heading" tone="destructive">
         {t('errors.migrationFailed')}
       </Text>

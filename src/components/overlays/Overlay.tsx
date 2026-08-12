@@ -12,6 +12,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { cn } from '@/lib/cn';
+import { LAYOUT } from '@/config/spacing';
 
 interface Props {
   visible: boolean;
@@ -85,7 +86,7 @@ export const Overlay = ({ visible, onClose, children, className }: Props) => {
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
           <Pressable
-            className="flex-1 items-center justify-center px-5"
+            className={`flex-1 items-center justify-center ${LAYOUT.screenX}`}
             onPress={onClose}
           >
             <Animated.View style={contentStyle} className="w-full">

@@ -30,6 +30,7 @@ import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';
 import { useFormattingStore } from '@/store/formatting';
+import { LAYOUT } from '@/config/spacing';
 
 const CalendarScreen = () => {
   const { t, i18n } = useTranslation();
@@ -85,7 +86,7 @@ const CalendarScreen = () => {
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('calendar'))}
     >
-      <View className="border-b border-border px-4 pb-3">
+      <View className={`border-b border-border pb-3 ${LAYOUT.screenX}`}>
         <MonthGrid
           month={month}
           locale={locale}
@@ -125,7 +126,7 @@ const CalendarScreen = () => {
         <ListArea
           data={dayRows}
           keyExtractor={(item) => item.id}
-          contentContainerClassName="px-4 pb-28"
+          contentContainerClassName={LAYOUT.listContent}
           renderItem={({ item }) => (
             <TransactionListRow
               row={item}

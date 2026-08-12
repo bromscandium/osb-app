@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/Button';
 import { SecretField } from '@/components/fields/SecretField';
 import { Section } from '@/components/rows/Section';
 import { Text } from '@/components/ui/Text';
+import { LAYOUT } from '@/config/spacing';
 import {
   minimumLength,
   secretKinds,
@@ -52,7 +53,7 @@ const LockScreen = () => {
 
   return (
     <Screen back title={t('security.setUpTitle')}>
-      <View className="gap-4 px-4">
+      <View className={`${LAYOUT.sectionGap} ${LAYOUT.screenX}`}>
         <Section title={t('security.method')}>
           <OptionList
             selected={kind}

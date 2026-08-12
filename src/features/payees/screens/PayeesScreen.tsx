@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native';
 
 import { Fab } from '@/components/feedback/Fab';
+import { LAYOUT } from '@/config/spacing';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EntityRow } from '@/components/rows/EntityRow';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -134,7 +135,7 @@ const PayeesScreen = () => {
         <FlatList
           data={rows}
           keyExtractor={(item) => item.id}
-          contentContainerClassName="px-4 pb-32"
+          contentContainerClassName={LAYOUT.listContent}
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}

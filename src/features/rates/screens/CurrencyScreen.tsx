@@ -128,7 +128,7 @@ const CurrencyScreen = () => {
         <FlatList
           data={listed}
           keyExtractor={(item) => item.code}
-          contentContainerClassName={`${LAYOUT.screenX} pb-32`}
+          contentContainerClassName={LAYOUT.listContent}
           renderItem={({ item }) => (
             <SelectRow
               name={item.code}

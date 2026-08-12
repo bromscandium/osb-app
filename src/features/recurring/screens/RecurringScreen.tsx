@@ -60,7 +60,7 @@ const RecurringScreen = () => {
         <FlatList
           data={rows}
           keyExtractor={(item) => item.id}
-          contentContainerClassName="px-4 pb-32"
+          contentContainerClassName={LAYOUT.listContent}
           renderItem={({ item }) => {
             const template = item.template as RecurrenceTemplate;
 

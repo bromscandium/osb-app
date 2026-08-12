@@ -28,6 +28,7 @@ import { tabTitleKey } from '@/config/tab-config';
 import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
+import { LAYOUT } from '@/config/spacing';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
@@ -86,7 +87,7 @@ const BudgetsScreen = () => {
         <FlatList
           data={rows}
           keyExtractor={(item) => item.id}
-          contentContainerClassName="px-4 pb-32"
+          contentContainerClassName={LAYOUT.listContent}
           renderItem={({ item }) => (
             <BudgetRow
               name={categoryLabel(item.categoryId, item.categoryName ?? '', t)}

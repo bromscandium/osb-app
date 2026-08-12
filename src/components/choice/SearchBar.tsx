@@ -9,7 +9,7 @@ import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
-import { SPACE } from '@/config/spacing';
+import { SPACE, LAYOUT } from '@/config/spacing';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { useTheme } from '@/lib/theme';
 
@@ -57,7 +57,7 @@ export const SearchBar = ({
   return (
     <Animated.View
       style={style}
-      className="absolute inset-x-0 bottom-0 border-t border-border bg-card px-4 pt-2"
+      className={`absolute inset-x-0 bottom-0 border-t border-border bg-card pt-2 ${LAYOUT.screenX}`}
     >
       <View className="flex-row items-center gap-2">
         <View className="h-11 flex-1 flex-row items-center gap-2 rounded-lg border border-input bg-background px-3">

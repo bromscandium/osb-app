@@ -4,6 +4,7 @@ import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
+import { LAYOUT } from '@/config/spacing';
 
 interface Props {
   icon: IconName;
@@ -16,7 +17,9 @@ export const EmptyState = ({ icon, title, hint, children }: Props) => {
   const theme = useTheme();
 
   return (
-    <View className="flex-1 items-center justify-center gap-4 px-6">
+    <View
+      className={`flex-1 items-center justify-center ${LAYOUT.sectionGap} ${LAYOUT.screenX}`}
+    >
       <View className="h-20 w-20 items-center justify-center rounded-full bg-muted">
         <Icon
           name={icon}

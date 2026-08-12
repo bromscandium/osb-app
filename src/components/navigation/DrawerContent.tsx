@@ -12,7 +12,7 @@ import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import { DRAWER_GROUPS } from '@/config/drawer-items';
 import { AUTHOR, AUTHOR_URL } from '@/config/project';
-import { SPACE } from '@/config/spacing';
+import { SPACE, LAYOUT } from '@/config/spacing';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { useTheme } from '@/lib/theme';
 import { useNavigationStore } from '@/store/navigation';
@@ -44,7 +44,7 @@ const DrawerContentView = ({ state, navigation }: Props) => {
         paddingBottom: insets.bottom,
       }}
     >
-      <View className="mb-4 gap-1 px-4">
+      <View className={`mb-4 gap-1 ${LAYOUT.screenX}`}>
         <View className="flex-row items-center gap-2">
           <BrandMark />
           <Text variant="title">{t('common.appName')}</Text>
@@ -55,7 +55,7 @@ const DrawerContentView = ({ state, navigation }: Props) => {
       {DRAWER_GROUPS.map((group) => (
         <View key={group.key} className="mb-2">
           {group.titleKey ? (
-            <Text variant="caption" className="px-4 pb-1 pt-3">
+            <Text variant="caption" className={`pb-1 pt-3 ${LAYOUT.screenX}`}>
               {t(group.titleKey)}
             </Text>
           ) : null}

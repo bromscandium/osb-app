@@ -21,6 +21,7 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/hooks/useLiveData';
 import { formatMoney } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
+import { LAYOUT } from '@/config/spacing';
 
 const GROUP_LABELS = {
   asset: 'accounts.assets',
@@ -104,7 +105,7 @@ const AccountsScreen = () => {
         <SectionList
           sections={sections}
           keyExtractor={(item) => item.id}
-          contentContainerClassName="px-4 pb-28"
+          contentContainerClassName={LAYOUT.listContent}
           stickySectionHeadersEnabled={false}
           ListHeaderComponent={
             <Card className="mb-2 mt-2">
