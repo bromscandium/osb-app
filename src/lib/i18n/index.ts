@@ -15,6 +15,8 @@ import pl from './locales/pl.json';
 import pt from './locales/pt.json';
 import ro from './locales/ro.json';
 import sk from './locales/sk.json';
+import sv from './locales/sv.json';
+import tr from './locales/tr.json';
 import uk from './locales/uk.json';
 
 export const resources = {
@@ -31,6 +33,8 @@ export const resources = {
   pt: { translation: pt },
   ro: { translation: ro },
   sk: { translation: sk },
+  sv: { translation: sv },
+  tr: { translation: tr },
   uk: { translation: uk },
 } as const;
 
@@ -54,6 +58,8 @@ const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   pt: 'Português',
   ro: 'Română',
   sk: 'Slovenčina',
+  sv: 'Svenska',
+  tr: 'Türkçe',
   uk: 'Українська',
 };
 
