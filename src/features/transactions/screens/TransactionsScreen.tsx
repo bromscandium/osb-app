@@ -3,7 +3,6 @@ import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Fab } from '@/components/feedback/Fab';
 import { Loader } from '@/components/feedback/Loader';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
@@ -138,20 +137,16 @@ const TransactionsScreen = () => {
         />
       )}
 
-      <Fab
-        icon="Plus"
-        label={t('transactions.new')}
-        onPress={() => router.push('/transaction/new')}
-      />
-
       <SearchBar
         value={filter.query}
         placeholder={t('transactions.search')}
         filterCount={filterCount}
         filterLabel={t('transactions.filters')}
         clearLabel={t('common.close')}
+        createLabel={t('transactions.new')}
         onChange={(query) => patchFilter({ query })}
         onOpenFilters={() => setFiltersOpen(true)}
+        onCreate={() => router.push('/transaction/new')}
       />
 
       <TransactionFilterSheet

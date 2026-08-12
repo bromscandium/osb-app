@@ -11,6 +11,7 @@ import type { IconName } from '@/components/icons/names';
 import { useReportFloatingChrome } from '@/components/layout/FloatingChrome';
 import { SPACE, LAYOUT } from '@/config/spacing';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
+import { useOnce } from '@/hooks/useOnce';
 import { useTheme } from '@/lib/theme';
 
 const LIFT_SPAN = 2000;
@@ -22,8 +23,10 @@ interface Props {
   filterLabel?: string;
   filterIcon?: IconName;
   clearLabel: string;
+  createLabel?: string;
   onChange: (value: string) => void;
   onOpenFilters?: () => void;
+  onCreate?: () => void;
 }
 
 export const SearchBar = ({
@@ -33,8 +36,10 @@ export const SearchBar = ({
   filterLabel,
   filterIcon = 'SlidersHorizontal',
   clearLabel,
+  createLabel,
   onChange,
   onOpenFilters,
+  onCreate,
 }: Props) => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -43,6 +48,7 @@ export const SearchBar = ({
   const report = useReportFloatingChrome();
   const chrome = useBottomSpace();
   const footing = chrome ?? insets.bottom;
+  const create = useOnce(onCreate ?? (() => undefined));
 
   const style = {
     paddingBottom: SPACE.inline + footing,
@@ -64,6 +70,27 @@ export const SearchBar = ({
       className={`absolute inset-x-0 bottom-0 border-t border-border bg-card pt-2 ${LAYOUT.screenX}`}
     >
       <View className="flex-row items-center gap-2">
+        {onOpenFilters ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={filterLabel ?? ''}
+            onPress={onOpenFilters}
+            className="h-11 w-11 items-center justify-center rounded-lg border border-border active:opacity-70"
+          >
+            <Icon
+              name={filterIcon}
+              color={filterCount > 0 ? theme.primary : theme.foreground}
+              size={18}
+            />
+            {filterCount > 0 ? (
+              <View className="absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1">
+                <Text variant="caption" tone="onPrimary">
+                  {filterCount}
+                </Text>
+              </View>
+            ) : null}
+          </Pressable>
+        ) : null}
         <View className="h-11 flex-1 flex-row items-center gap-2 rounded-lg border border-input bg-background px-3">
           <Search color={theme.mutedForeground} size={18} />
           <Input
@@ -85,25 +112,21 @@ export const SearchBar = ({
           ) : null}
         </View>
 
-        {onOpenFilters ? (
+        {onCreate ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={filterLabel ?? ''}
-            onPress={onOpenFilters}
-            className="h-11 w-11 items-center justify-center rounded-lg border border-border active:opacity-70"
+            accessibilityLabel={createLabel ?? ''}
+            onPress={create}
+            android_ripple={{ color: '#00000022' }}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-90"
+            style={{ backgroundColor: theme.primary }}
           >
             <Icon
-              name={filterIcon}
-              color={filterCount > 0 ? theme.primary : theme.foreground}
-              size={18}
+              name="Plus"
+              size={22}
+              color={theme.background}
+              strokeWidth={2.2}
             />
-            {filterCount > 0 ? (
-              <View className="absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1">
-                <Text variant="caption" tone="onPrimary">
-                  {filterCount}
-                </Text>
-              </View>
-            ) : null}
           </Pressable>
         ) : null}
       </View>

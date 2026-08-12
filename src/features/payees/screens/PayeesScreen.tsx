@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Fab } from '@/components/feedback/Fab';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EntityRow } from '@/components/rows/EntityRow';
@@ -179,17 +178,10 @@ const PayeesScreen = () => {
       <SearchBar
         value={query}
         placeholder={t('common.search')}
-        filterCount={0}
-        filterLabel={t('common.search')}
         clearLabel={t('common.close')}
+        createLabel={t('payees.new')}
         onChange={setQuery}
-        onOpenFilters={() => setQuery('')}
-      />
-
-      <Fab
-        icon="Plus"
-        label={t('payees.new')}
-        onPress={() => {
+        onCreate={() => {
           setError('');
           setDraft(emptyPayeeDraft());
         }}

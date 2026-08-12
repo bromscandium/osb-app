@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Fab } from '@/components/feedback/Fab';
+import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -24,6 +24,7 @@ const TagsScreen = () => {
   const { t, i18n } = useTranslation();
   const [draft, setDraft] = useState<TagDraft | null>(null);
   const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
 
   const draftId = draft?.id ?? null;
 
@@ -38,7 +39,10 @@ const TagsScreen = () => {
     [draftId],
   );
 
-  const rows = data ?? [];
+  const needle = query.trim().toLowerCase();
+  const rows = (data ?? []).filter((row) =>
+    needle ? row.name.toLowerCase().includes(needle) : true,
+  );
   const linked = draftId ? (linkedRows ?? []) : [];
 
   const patch = (values: Partial<TagDraft>) =>
@@ -103,10 +107,13 @@ const TagsScreen = () => {
         />
       )}
 
-      <Fab
-        icon="Plus"
-        label={t('tags.new')}
-        onPress={() => {
+      <SearchBar
+        value={query}
+        placeholder={t('common.search')}
+        clearLabel={t('common.close')}
+        createLabel={t('tags.new')}
+        onChange={setQuery}
+        onCreate={() => {
           setError('');
           setDraft(emptyTagDraft());
         }}

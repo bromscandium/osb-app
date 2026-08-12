@@ -36,43 +36,6 @@ export const useCurrencyOptions = () => {
   );
 };
 
-export const useAccountOptions = (settings: AccountOptionSettings = {}) => {
-  const { data } = useLiveQuery(accountListQuery);
-  const { anyValue, anyLabel, includeArchived } = settings;
-
-  return useMemo(
-    () => toAccountOptions(data ?? [], { anyValue, anyLabel, includeArchived }),
-    [data, anyValue, anyLabel, includeArchived],
-  );
-};
-
-export const useAccountSections = (settings: AccountOptionSettings = {}) => {
-  const { t } = useTranslation();
-  const { data } = useLiveQuery(accountListQuery);
-  const { includeArchived } = settings;
-
-  return useMemo(
-    () =>
-      toAccountSections(data ?? [], t('accounts.unaccounted'), {
-        includeArchived,
-      }),
-    [data, t, includeArchived],
-  );
-};
-
-export const useCategorySections = (kind: CategoryKind) => {
-  const { t } = useTranslation();
-  const { data } = useLiveQuery(categoryListQuery);
-
-  return useMemo(
-    () =>
-      toCategorySections(data ?? [], kind, (id, name) =>
-        categoryLabel(id, name, t),
-      ),
-    [data, kind, t],
-  );
-};
-
 export const useCategoryOptions = (
   kind: CategoryKind,
   settings: CategoryOptionSettings = {},
@@ -120,12 +83,54 @@ export interface LedgerOptionSettings extends AccountOptionSettings {
 export const useLedgerOptions = ({
   kind = 'expense',
   ...account
-}: LedgerOptionSettings = {}) => ({
-  accountOptions: useAccountOptions(account),
-  accountSections: useAccountSections(account),
-  categoryOptions: useCategoryOptions(kind),
-  categorySections: useCategorySections(kind),
-  currencyOptions: useCurrencyOptions(),
-  tagOptions: useTagOptions(),
-  payees: usePayees(),
-});
+}: LedgerOptionSettings = {}) => {
+  const { t } = useTranslation();
+  const { anyValue, anyLabel, includeArchived } = account;
+
+  const { data: accountRows } = useLiveQuery(accountListQuery);
+  const { data: categoryRows } = useLiveQuery(categoryListQuery);
+
+  const accountOptions = useMemo(
+    () =>
+      toAccountOptions(accountRows ?? [], {
+        anyValue,
+        anyLabel,
+        includeArchived,
+      }),
+    [accountRows, anyValue, anyLabel, includeArchived],
+  );
+
+  const accountSections = useMemo(
+    () =>
+      toAccountSections(accountRows ?? [], t('accounts.unaccounted'), {
+        includeArchived,
+      }),
+    [accountRows, t, includeArchived],
+  );
+
+  const categoryOptions = useMemo(
+    () =>
+      toCategoryOptions(categoryRows ?? [], kind, (id, name) =>
+        categoryLabel(id, name, t),
+      ),
+    [categoryRows, kind, t],
+  );
+
+  const categorySections = useMemo(
+    () =>
+      toCategorySections(categoryRows ?? [], kind, (id, name) =>
+        categoryLabel(id, name, t),
+      ),
+    [categoryRows, kind, t],
+  );
+
+  return {
+    accountOptions,
+    accountSections,
+    categoryOptions,
+    categorySections,
+    currencyOptions: useCurrencyOptions(),
+    tagOptions: useTagOptions(),
+    payees: usePayees(),
+  };
+};

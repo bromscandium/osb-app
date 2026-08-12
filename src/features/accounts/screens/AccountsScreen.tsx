@@ -10,7 +10,6 @@ import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
-import { Fab } from '@/components/feedback/Fab';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { Screen } from '@/components/layout/Screen';
@@ -218,13 +217,9 @@ const AccountsScreen = () => {
         value={query}
         placeholder={t('common.search')}
         clearLabel={t('common.close')}
+        createLabel={t('accounts.new')}
         onChange={setQuery}
-      />
-
-      <Fab
-        icon="Plus"
-        label={t('accounts.new')}
-        onPress={() => router.push('/account/new')}
+        onCreate={() => router.push('/account/new')}
       />
     </Screen>
   );

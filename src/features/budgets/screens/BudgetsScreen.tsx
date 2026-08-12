@@ -2,7 +2,7 @@ import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Fab } from '@/components/feedback/Fab';
+import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
@@ -43,6 +43,7 @@ const BudgetsScreen = () => {
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const [draft, setDraft] = useState<BudgetDraft | null>(null);
+  const [query, setQuery] = useState('');
 
   const { data: budgets } = useLiveQuery(budgetListQuery);
   const { data: transactions } = useLiveQuery(transactionSummaryQuery);
@@ -70,6 +71,17 @@ const BudgetsScreen = () => {
     });
   }, [budgets, transactions]);
 
+  const shown = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return rows;
+
+    return rows.filter((row) =>
+      `${row.categoryName ?? ''} ${row.accountName ?? ''}`
+        .toLowerCase()
+        .includes(needle),
+    );
+  }, [rows, query]);
+
   return (
     <Screen
       padded={false}
@@ -77,7 +89,7 @@ const BudgetsScreen = () => {
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('budgets'))}
     >
-      {rows.length === 0 ? (
+      {shown.length === 0 ? (
         <EmptyState
           icon="Target"
           title={t('budgets.empty')}
@@ -85,7 +97,7 @@ const BudgetsScreen = () => {
         />
       ) : (
         <ScreenList
-          data={rows}
+          data={shown}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <BudgetRow
@@ -113,10 +125,13 @@ const BudgetsScreen = () => {
         />
       )}
 
-      <Fab
-        icon="Plus"
-        label={t('budgets.new')}
-        onPress={() => setDraft(emptyDraft(baseCurrency))}
+      <SearchBar
+        value={query}
+        placeholder={t('common.search')}
+        clearLabel={t('common.close')}
+        createLabel={t('budgets.new')}
+        onChange={setQuery}
+        onCreate={() => setDraft(emptyDraft(baseCurrency))}
       />
 
       {draft ? (

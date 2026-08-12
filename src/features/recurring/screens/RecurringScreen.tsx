@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { Fab } from '@/components/feedback/Fab';
+import { SearchBar } from '@/components/choice/SearchBar';
 import { useToast } from '@/components/overlays/Toast';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
@@ -45,7 +45,18 @@ const RecurringScreen = () => {
   const toast = useToast();
 
   const { data } = useLiveQuery(recurrenceListQuery);
-  const rows = data ?? [];
+  const [query, setQuery] = useState('');
+
+  const needle = query.trim().toLowerCase();
+  const rows = (data ?? []).filter((row) => {
+    if (!needle) return true;
+
+    const template = row.template as RecurrenceTemplate;
+
+    return `${template.note ?? ''} ${row.frequency}`
+      .toLowerCase()
+      .includes(needle);
+  });
 
   const [draft, setDraft] = useState<RecurrenceDraft | null>(null);
 
@@ -135,10 +146,13 @@ const RecurringScreen = () => {
         />
       )}
 
-      <Fab
-        icon="Plus"
-        label={t('recurring.new')}
-        onPress={() => setDraft(emptyDraft())}
+      <SearchBar
+        value={query}
+        placeholder={t('common.search')}
+        clearLabel={t('common.close')}
+        createLabel={t('recurring.new')}
+        onChange={setQuery}
+        onCreate={() => setDraft(emptyDraft())}
       />
 
       {draft ? (

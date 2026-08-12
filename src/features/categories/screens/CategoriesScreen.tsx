@@ -8,7 +8,6 @@ import { Pressable, View } from 'react-native';
 import PagerView from 'react-native-pager-view';
 
 import { Icon } from '@/components/icons/Icon';
-import { Fab } from '@/components/feedback/Fab';
 import { Segmented } from '@/components/choice/Segmented';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
@@ -148,13 +147,9 @@ const CategoriesScreen = () => {
         value={query}
         placeholder={t('common.search')}
         clearLabel={t('common.close')}
+        createLabel={t('categories.new')}
         onChange={setQuery}
-      />
-
-      <Fab
-        icon="Plus"
-        label={t('categories.new')}
-        onPress={() => router.push('/category/new')}
+        onCreate={() => router.push('/category/new')}
       />
     </DrawerScreen>
   );
