@@ -53,8 +53,8 @@ describe('importedAmount', () => {
     ).toBe('EUR');
   });
 
-  it('refuses a rate that would erase the amount', () => {
-    for (const rate of [0, -3, Number.NaN, Number.POSITIVE_INFINITY]) {
+  it('refuses only a rate that would erase the amount', () => {
+    for (const rate of [0, Number.NaN, Number.POSITIVE_INFINITY]) {
       const result = importedAmount(
         { amount: -1_000_000, currency: 'UAH', conversionRate: rate },
         'EUR',
@@ -63,6 +63,20 @@ describe('importedAmount', () => {
       expect(result.amount).toBe(-1_000_000);
       expect(result.fxRate).toBe(1);
     }
+  });
+
+  it('takes a rate below zero, which Bluecoins writes and counts', () => {
+    const result = importedAmount(
+      {
+        amount: -1_569_826,
+        currency: 'UAH',
+        conversionRate: -9.55523032488951,
+      },
+      'EUR',
+    );
+
+    expect(Math.round(result.amount / 10_000) / 100).toBeCloseTo(15, 2);
+    expect(Math.round(result.amount * result.fxRate)).toBe(-1_569_826);
   });
 
   it('keeps the sign, so an expense stays an expense', () => {

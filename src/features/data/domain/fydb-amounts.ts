@@ -13,8 +13,14 @@ export interface ImportedAmount {
   fxRate: number;
 }
 
+/**
+ * A rate below zero is not corruption. Bluecoins writes one where a row was
+ * entered against its own direction, and counts it as it stands; refusing it
+ * turned a fifteen hryvnia expense into fifteen hryvnia of income. Only a rate
+ * that would erase the amount is refused.
+ */
 const usable = (rate: number | null): number =>
-  rate !== null && Number.isFinite(rate) && rate > 0 ? rate : 1;
+  rate !== null && Number.isFinite(rate) && rate !== 0 ? rate : 1;
 
 /**
  * Bluecoins keeps every amount in the base currency and remembers the rate to
