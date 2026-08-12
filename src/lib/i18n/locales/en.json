@@ -428,7 +428,8 @@
     "faq": "FAQ",
     "payees": "Items",
     "recurring": "Recurring",
-    "cloud": "Cloud"
+    "cloud": "Cloud",
+    "translationNotice": "These translations were made with the help of AI. If you spot a mistake, please write to us."
   },
   "about": {
     "author": "Author",

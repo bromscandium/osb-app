@@ -440,7 +440,8 @@
     "faq": "Časté dotazy",
     "payees": "Položky",
     "recurring": "Opakované",
-    "cloud": "Cloud"
+    "cloud": "Cloud",
+    "translationNotice": "Tyto překlady vznikly s pomocí umělé inteligence. Když si všimnete chyby, napište nám."
   },
   "about": {
     "author": "Autor",

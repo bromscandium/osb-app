@@ -434,7 +434,8 @@
     "faq": "FAQ",
     "payees": "Articles",
     "recurring": "Récurrents",
-    "cloud": "Nuage"
+    "cloud": "Nuage",
+    "translationNotice": "Ces traductions ont été faites avec l’aide de l’IA. Si vous repérez une erreur, écrivez-nous."
   },
   "about": {
     "author": "Auteur",

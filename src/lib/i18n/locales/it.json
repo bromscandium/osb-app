@@ -434,7 +434,8 @@
     "faq": "Domande frequenti",
     "payees": "Articoli",
     "recurring": "Ricorrenti",
-    "cloud": "Cloud"
+    "cloud": "Cloud",
+    "translationNotice": "Queste traduzioni sono state fatte con l’aiuto dell’IA. Se noti un errore, scrivici."
   },
   "about": {
     "author": "Autore",

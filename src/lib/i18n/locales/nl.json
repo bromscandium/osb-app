@@ -428,7 +428,8 @@
     "faq": "Veelgestelde vragen",
     "payees": "Artikelen",
     "recurring": "Terugkerend",
-    "cloud": "Cloud"
+    "cloud": "Cloud",
+    "translationNotice": "Deze vertalingen zijn met hulp van AI gemaakt. Zie je een fout, schrijf ons dan."
   },
   "about": {
     "author": "Auteur",

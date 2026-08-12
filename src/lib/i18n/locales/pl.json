@@ -440,7 +440,8 @@
     "faq": "Częste pytania",
     "payees": "Rzeczy",
     "recurring": "Cykliczne",
-    "cloud": "Chmura"
+    "cloud": "Chmura",
+    "translationNotice": "Te tłumaczenia powstały z pomocą sztucznej inteligencji. Jeśli zauważysz błąd, napisz do nas."
   },
   "about": {
     "author": "Autor",

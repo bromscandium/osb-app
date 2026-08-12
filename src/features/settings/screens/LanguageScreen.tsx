@@ -1,12 +1,16 @@
+import * as Linking from 'expo-linking';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
 import { OptionList } from '@/components/choice/OptionList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { Section } from '@/components/rows/Section';
+import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
+import { CONTACT_EMAIL } from '@/config/project';
 import { languageLabel, supportedLanguages } from '@/lib/i18n';
 import { useFormattingStore } from '@/store/formatting';
 
@@ -53,6 +57,14 @@ const LanguageScreen = () => {
             />
           </Card>
         )}
+
+        <Section hint={t('settings.translationNotice')}>
+          <Button
+            variant="outline"
+            label={t('about.writeToAuthor')}
+            onPress={() => void Linking.openURL(`mailto:${CONTACT_EMAIL}`)}
+          />
+        </Section>
       </Stack>
     </DrawerScreen>
   );
