@@ -235,9 +235,48 @@ formatMoney(amount, 'UAH', { locale });
 ## Internationalization
 
 - Every user-facing string goes through `t()`. No literal text in JSX.
-- Add each key to **both** `en.json` and `uk.json`. `src/lib/i18n/types.d.ts`
-  types the resource tree, so a missing key fails `tsc`.
+- Add each key to **every** file in `src/lib/i18n/locales/`.
+  `src/lib/i18n/types.d.ts` types the resource tree, so a missing key fails
+  `tsc`, and `tests/unit/i18n` fails on one that exists in English and was
+  never translated.
+- A string interpolating `{{count}}` carries the plural forms its language
+  needs, which is not always the two English has. The suite reads them from
+  `Intl.PluralRules` rather than trusting the author.
+- A locale is named by its language tag, not by a country. Ukrainian is `uk`;
+  it shipped as `ua` for months and every Ukrainian plural was wrong, because
+  `ua` is not a tag and `Intl` fell back to English rules.
 - Dynamic keys are not statically checked — verify those by hand.
+
+---
+
+## Intl on the device
+
+Bun has a complete ICU. Hermes does not, and the gap is silent: the call
+returns, the value is merely wrong. It cost us three separate bugs, each of
+which had a passing unit test.
+
+| What                             | What Hermes does                                |
+| -------------------------------- | ----------------------------------------------- |
+| `NumberFormat`, `DateTimeFormat` | work                                            |
+| `signDisplay: 'never'`           | **ignored** — the minus stayed on every expense |
+| `Intl.DisplayNames`              | **missing** — every currency showed a bare code |
+
+The rules that follow from it:
+
+- **A formatted string must not depend on an option the platform may ignore.**
+  Format the value you want. `formatUnsigned` takes the magnitude rather than
+  asking `NumberFormat` to hide a sign.
+- **Anything past `NumberFormat` and `DateTimeFormat` needs a fallback that
+  works without it**, and the fallback is the primary path. Currency names come
+  from the ledger; `Intl.DisplayNames` fills the gaps when it happens to exist.
+- **A green unit test is not evidence.** `tests/unit/release/intl-surface.test.ts`
+  pins which APIs the app is allowed to reach for, so a new one is a deliberate
+  act and not an accident — but only the phone can say whether it works.
+
+The same shape of bug lives outside `Intl`: NativeWind's `rounded-full` becomes
+a `borderRadius` Android will not draw, and `adjustsFontSizeToFit` with
+`numberOfLines` truncates text there and nowhere else. When a rendering bug
+reproduces only on the device, suspect the platform before the logic.
 
 ---
 

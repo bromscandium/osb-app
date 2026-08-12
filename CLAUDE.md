@@ -57,6 +57,13 @@ TanStack Form + zod, zustand, lucide-react-native, i18next.
   one a test failure, and `TranslationKey` from `src/lib/i18n/keys` types any
   key held in data rather than written inline. A string interpolating
   `{{count}}` carries the CLDR plural forms of its language, not one form.
+- **The device is the only witness.** Bun has a full ICU and Hermes does not,
+  so `signDisplay` is ignored and `Intl.DisplayNames` is absent — both with a
+  green unit test. Never let a formatted string depend on an option the
+  platform may quietly drop, give anything past `NumberFormat` and
+  `DateTimeFormat` a fallback that is the primary path, and see a rendering
+  change on the phone before calling it done. See
+  [docs/conventions.md](docs/conventions.md#intl-on-the-device).
 - **Repeated UI is data-driven.** A screen that renders the same block more
   than twice builds it from a list, and that list lives in a helper module
   under `features/`, not inside the component.
