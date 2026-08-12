@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { buildSettingsSections } from '@/features/settings/domain/sections';
 import en from '@/lib/i18n/locales/en.json';
-import ua from '@/lib/i18n/locales/ua.json';
+import uk from '@/lib/i18n/locales/uk.json';
 
 const lookup = (source: unknown, key: string): unknown =>
   key
@@ -50,7 +50,7 @@ describe('buildSettingsSections', () => {
 
     for (const key of keys) {
       expect(lookup(en, key)).toBeTypeOf('string');
-      expect(lookup(ua, key)).toBeTypeOf('string');
+      expect(lookup(uk, key)).toBeTypeOf('string');
     }
   });
 });

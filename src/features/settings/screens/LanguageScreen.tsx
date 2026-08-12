@@ -8,10 +8,14 @@ import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { languageLabel, supportedLanguages } from '@/lib/i18n';
+import { useFormattingStore } from '@/store/formatting';
 
 const LanguageScreen = () => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const [query, setQuery] = useState('');
+
+  const language = useFormattingStore((state) => state.language);
+  const setLanguage = useFormattingStore((state) => state.setLanguage);
 
   const options = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -43,8 +47,8 @@ const LanguageScreen = () => {
         ) : (
           <Card>
             <OptionList
-              selected={i18n.language}
-              onSelect={(value) => void i18n.changeLanguage(value)}
+              selected={language}
+              onSelect={(value) => void setLanguage(value)}
               options={options}
             />
           </Card>

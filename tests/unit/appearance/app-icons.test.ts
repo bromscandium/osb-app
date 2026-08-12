@@ -8,7 +8,7 @@ import {
   appIconNames,
 } from '@/features/appearance/domain/app-icons';
 import en from '@/lib/i18n/locales/en.json';
-import ua from '@/lib/i18n/locales/ua.json';
+import uk from '@/lib/i18n/locales/uk.json';
 
 interface AlternateIcon {
   name: string;
@@ -83,7 +83,7 @@ describe('launcher icons', () => {
       const key = icon.labelKey.replace('appearance.icons.', '');
 
       expect(en.appearance.icons).toHaveProperty(key);
-      expect(ua.appearance.icons).toHaveProperty(key);
+      expect(uk.appearance.icons).toHaveProperty(key);
     }
   });
 

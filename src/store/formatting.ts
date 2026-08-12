@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
+import { applyLanguage, detectLanguage, resolveLanguage } from '@/lib/i18n';
 import { DEFAULT_BASE_CURRENCY } from '@/lib/money';
 import {
   clockFormats,
@@ -16,6 +17,7 @@ const KEYS = {
   clock: 'preferences.clock',
   timeZone: 'preferences.timeZone',
   dateFormat: 'preferences.dateFormat',
+  language: 'preferences.language',
 } as const;
 
 interface FormattingState {
@@ -24,11 +26,13 @@ interface FormattingState {
   clock: ClockFormat;
   timeZone: string;
   dateFormat: DateFormat;
+  language: string;
   hydrate: () => Promise<void>;
   setBaseCurrency: (code: string) => Promise<void>;
   setClock: (format: ClockFormat) => Promise<void>;
   setTimeZone: (zone: string) => Promise<void>;
   setDateFormat: (format: DateFormat) => Promise<void>;
+  setLanguage: (code: string) => Promise<void>;
 }
 
 export const useFormattingStore = create<FormattingState>((set) => ({
@@ -37,14 +41,20 @@ export const useFormattingStore = create<FormattingState>((set) => ({
   clock: 'system',
   timeZone: SYSTEM_TIME_ZONE,
   dateFormat: 'system',
+  language: detectLanguage(),
 
   hydrate: async () => {
-    const [baseCurrency, clock, timeZone, dateFormat] = await Promise.all([
-      readSetting(KEYS.baseCurrency),
-      readSetting(KEYS.clock),
-      readSetting(KEYS.timeZone),
-      readSetting(KEYS.dateFormat),
-    ]);
+    const [baseCurrency, clock, timeZone, dateFormat, stored] =
+      await Promise.all([
+        readSetting(KEYS.baseCurrency),
+        readSetting(KEYS.clock),
+        readSetting(KEYS.timeZone),
+        readSetting(KEYS.dateFormat),
+        readSetting(KEYS.language),
+      ]);
+
+    const language = resolveLanguage(stored) ?? detectLanguage();
+    await applyLanguage(language);
 
     set({
       hydrated: true,
@@ -52,6 +62,7 @@ export const useFormattingStore = create<FormattingState>((set) => ({
       clock: oneOf(clockFormats, clock, 'system'),
       timeZone: timeZone ?? SYSTEM_TIME_ZONE,
       dateFormat: oneOf(dateFormats, dateFormat, 'system'),
+      language,
     });
   },
 
@@ -73,5 +84,14 @@ export const useFormattingStore = create<FormattingState>((set) => ({
   setDateFormat: async (dateFormat) => {
     set({ dateFormat });
     await writeSetting(KEYS.dateFormat, dateFormat);
+  },
+
+  setLanguage: async (code) => {
+    const language = resolveLanguage(code);
+    if (!language) return;
+
+    set({ language });
+    await applyLanguage(language);
+    await writeSetting(KEYS.language, language);
   },
 }));

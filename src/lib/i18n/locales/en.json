@@ -150,7 +150,6 @@
     "edit": "Edit budget",
     "category": "Category",
     "amount": "Amount",
-    "daysLeft": "{{count}} days left",
     "periods": {
       "weekly": "Weekly",
       "monthly": "Monthly",
@@ -162,7 +161,9 @@
       "amount": "The amount must be above zero."
     },
     "account": "Account",
-    "allAccounts": "All accounts"
+    "allAccounts": "All accounts",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left"
   },
   "reports": {
     "title": "Reports",
@@ -193,11 +194,12 @@
     "newParent": "New parent category",
     "other": "Other",
     "otherHint": "Where anything uncategorised goes. It cannot be removed.",
-    "childCount": "{{count}} inside",
     "description": "Description",
     "topLevel": "Top level",
     "inside": "In {{parent}}",
-    "levelHint": "Adds a level {{level}} category"
+    "levelHint": "Adds a level {{level}} category",
+    "childCount_one": "{{count}} inside",
+    "childCount_other": "{{count}} inside"
   },
   "tags": {
     "empty": "No tags yet",
@@ -205,12 +207,13 @@
     "new": "New tag",
     "edit": "Edit tag",
     "name": "Name",
-    "usage": "{{count}} transactions",
     "errors": {
       "name": "A tag needs a name."
     },
     "linked": "Linked transactions",
-    "noLinked": "Nothing tagged with this yet."
+    "noLinked": "Nothing tagged with this yet.",
+    "usage_one": "{{count}} transaction",
+    "usage_other": "{{count}} transactions"
   },
   "backup": {
     "empty": "No backups yet",
@@ -366,8 +369,10 @@
       "password": "Password"
     },
     "methodHints": {
-      "pin": "Digits only, at least {{count}}.",
-      "password": "Any characters, at least {{count}}."
+      "pin_one": "Digits only, at least {{count}}.",
+      "pin_other": "Digits only, at least {{count}}.",
+      "password_one": "Any characters, at least {{count}}.",
+      "password_other": "Any characters, at least {{count}}."
     },
     "currentMethod": {
       "pin": "A PIN is set.",
@@ -379,9 +384,10 @@
     "biometrics": "Biometrics",
     "biometricsNeedsLock": "Turn on the app lock first.",
     "errors": {
-      "tooShort": "Use at least {{count}} characters.",
       "notNumeric": "A PIN can contain digits only.",
-      "mismatch": "The two entries do not match."
+      "mismatch": "The two entries do not match.",
+      "tooShort_one": "Use at least {{count}} character.",
+      "tooShort_other": "Use at least {{count}} characters."
     },
     "reveal": "Show",
     "hide": "Hide",
@@ -453,7 +459,6 @@
     "exportCsvHint": "Opens anywhere, but drops tags, attachments and relations.",
     "working": "Working…",
     "imported": "Imported {{transactions}} transactions, {{accounts}} accounts, {{categories}} categories.",
-    "importSkipped": "{{count}} rows skipped.",
     "importFailed": "That file could not be read as a supported backup.",
     "exported": "Export ready.",
     "restoreTitle": "Restore",
@@ -469,7 +474,9 @@
     "eraseConfirmHint": "This cannot be undone.",
     "erased": "Everything was erased.",
     "restoreConfirm": "Replace everything with this backup?",
-    "restoreConfirmHint": "The data on this device is discarded. This cannot be undone."
+    "restoreConfirmHint": "The data on this device is discarded. This cannot be undone.",
+    "importSkipped_one": "{{count}} row skipped.",
+    "importSkipped_other": "{{count}} rows skipped."
   },
   "calendar": {
     "title": "Calendar",
@@ -523,13 +530,14 @@
     "name": "Name",
     "empty": "Nothing here yet",
     "emptyHint": "What you bought, or who you paid — whichever names the transaction better.",
-    "usage": "in {{count}} transactions",
     "defaultCategory": "Usual category",
     "noCategory": "None",
     "errors": {
       "name": "It needs a name."
     },
-    "kind": "Category kind"
+    "kind": "Category kind",
+    "usage_one": "in {{count}} transaction",
+    "usage_other": "in {{count}} transactions"
   },
   "recurring": {
     "new": "New schedule",
@@ -542,7 +550,6 @@
     "autoPostHint": "Write the transaction on the due day without asking.",
     "skip": "Skip next",
     "runNow": "Run due now",
-    "posted": "{{count}} transactions written",
     "finished": "Finished",
     "frequencies": {
       "daily": "Daily",
@@ -553,7 +560,9 @@
     "errors": {
       "account": "Choose the account it is paid from.",
       "amount": "The amount must be above zero."
-    }
+    },
+    "posted_one": "{{count}} transaction written",
+    "posted_other": "{{count}} transactions written"
   },
   "cloud": {
     "plannedHint": "The screen is here so the shape is settled; nothing syncs yet.",
