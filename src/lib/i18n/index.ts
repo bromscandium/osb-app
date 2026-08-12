@@ -23,6 +23,9 @@ import sv from './locales/sv.json';
 import tr from './locales/tr.json';
 import uk from './locales/uk.json';
 
+import vi from './locales/vi.json';
+import zh from './locales/zh.json';
+
 export const resources = {
   el: { translation: el },
   en: { translation: en },
@@ -44,6 +47,8 @@ export const resources = {
   sv: { translation: sv },
   tr: { translation: tr },
   uk: { translation: uk },
+  vi: { translation: vi },
+  zh: { translation: zh },
 } as const;
 
 export const supportedLanguages = Object.keys(
@@ -73,6 +78,8 @@ const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   sv: 'Svenska',
   tr: 'Türkçe',
   uk: 'Українська',
+  vi: 'Tiếng Việt',
+  zh: '中文',
 };
 
 export const languageLabel = (code: string): string =>
