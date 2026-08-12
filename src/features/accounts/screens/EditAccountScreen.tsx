@@ -49,14 +49,16 @@ const EditAccountScreen = () => {
 
   return (
     <Screen scroll back title={t('accounts.edit')}>
-      <Button
-        variant="outline"
-        label={t('common.viewTransactions')}
-        onPress={() => {
-          patchFilter({ accountIds: [data.id] });
-          router.push('/');
-        }}
-      />
+      <View className="pb-1 pt-3">
+        <Button
+          variant="outline"
+          label={t('common.viewTransactions')}
+          onPress={() => {
+            patchFilter({ accountIds: [data.id] });
+            router.push('/');
+          }}
+        />
+      </View>
 
       <AccountForm
         submitLabel={t('common.save')}

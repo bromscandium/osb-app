@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { groupByType } from '../domain/grouping';
+import { groupByType, withTotals } from '../domain/grouping';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
@@ -21,7 +21,7 @@ import { accountBalance, netWorth } from '@/features/accounts/domain/balance';
 import { balanceTone } from '@/features/accounts/domain/balance-tone';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/hooks/useLiveData';
-import { formatMoney, formatUnsigned } from '@/lib/money';
+import { formatMoney, formatUnsigned, microsFromRaw } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 
 const GROUP_LABELS = {
@@ -73,6 +73,18 @@ const AccountsScreen = () => {
   const sections = useMemo(
     () => groupByType(rows, (group) => t(GROUP_LABELS[group])),
     [rows, t],
+  );
+
+  const groupTotals = useMemo(
+    () =>
+      new Map(
+        withTotals(sections, (row) =>
+          Math.round(
+            row.balance * rateBetween(row.currency, baseCurrency, table),
+          ),
+        ).map((entry) => [entry.section.key, entry.total]),
+      ),
+    [sections, baseCurrency, table],
   );
 
   return (
@@ -139,13 +151,25 @@ const AccountsScreen = () => {
                 <Text variant="label">{String(section.title)}</Text>
                 <Text variant="caption">{t(GROUP_LABELS[section.group])}</Text>
               </View>
+              <Text
+                variant="label"
+                tone={balanceTone(
+                  microsFromRaw(groupTotals.get(section.key) ?? 0),
+                )}
+              >
+                {formatUnsigned(
+                  microsFromRaw(groupTotals.get(section.key) ?? 0),
+                  baseCurrency,
+                  { locale },
+                )}
+              </Text>
             </View>
           )}
           renderItem={({ item }) => (
             <Pressable
               accessibilityRole="button"
               onPress={() => router.push(`/account/${item.id}`)}
-              className="flex-row items-center gap-3 border-b border-border py-3 active:opacity-70"
+              className="flex-row items-center gap-3 border-b border-border py-3 pl-4 active:opacity-70"
             >
               <EntityBadge
                 name={item.name}
@@ -155,7 +179,6 @@ const AccountsScreen = () => {
               />
               <View className="flex-1">
                 <Text numberOfLines={1}>{item.name}</Text>
-                <Text variant="caption">{item.typeName ?? ''}</Text>
               </View>
               <Text tone={balanceTone(item.balance)}>
                 {formatUnsigned(item.balance, item.currency, { locale })}

@@ -43,3 +43,22 @@ export const groupByType = <Row extends GroupableAccount>(
     data,
   }));
 };
+
+export interface SectionTotal<Row extends GroupableAccount> {
+  section: AccountSection<Row>;
+  total: number;
+}
+
+/**
+ * What a whole group of accounts is worth, in one currency. A section holding
+ * hryvnia beside euro cannot be added up as written, so each balance goes
+ * through its own rate first.
+ */
+export const withTotals = <Row extends GroupableAccount>(
+  sections: readonly AccountSection<Row>[],
+  valueOf: (row: Row) => number,
+): SectionTotal<Row>[] =>
+  sections.map((section) => ({
+    section,
+    total: section.data.reduce((sum, row) => sum + valueOf(row), 0),
+  }));

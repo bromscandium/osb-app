@@ -18,6 +18,7 @@ import {
 } from '@/features/rates/domain/assets';
 import type { AssetKind } from '@/features/rates/domain/assets';
 import { currencyName } from '@/features/rates/domain/currency-names';
+import { FIAT_CODES, fiatName } from '@/features/rates/domain/fiat';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 
@@ -57,6 +58,7 @@ const CurrencyScreen = () => {
     const needle = query.trim().toLowerCase();
 
     const codes = new Set([
+      ...FIAT_CODES,
       ...Object.keys(rates),
       ...options.map((option) => option.value),
       baseCurrency,
@@ -66,7 +68,10 @@ const CurrencyScreen = () => {
       .filter((code) => kindOf(code) === kind)
       .map((code) => ({
         code,
-        name: named.get(code) ?? currencyName(code, i18n.language),
+        name:
+          currencyName(code, i18n.language) ??
+          named.get(code) ??
+          fiatName(code),
         rate: rates[code],
       }))
       .filter(({ code, name }) =>

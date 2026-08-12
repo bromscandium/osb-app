@@ -33,6 +33,8 @@ const DrawerContentView = ({ state, navigation }: Props) => {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const keepDrawerOpen = useNavigationStore((state) => state.keepDrawerOpen);
+  const collapsedGroups = useNavigationStore((state) => state.collapsedGroups);
+  const toggleGroup = useNavigationStore((state) => state.toggleGroup);
   const activeName = state.routeNames[state.index];
 
   return (
@@ -52,54 +54,72 @@ const DrawerContentView = ({ state, navigation }: Props) => {
         <Text variant="caption">{t('common.tagline')}</Text>
       </View>
 
-      {DRAWER_GROUPS.map((group) => (
-        <View key={group.key} className="mb-2">
-          {group.titleKey ? (
-            <Text variant="caption" className={`pb-1 pt-3 ${LAYOUT.screenX}`}>
-              {t(group.titleKey)}
-            </Text>
-          ) : null}
+      {DRAWER_GROUPS.map((group) => {
+        const collapsed = collapsedGroups.includes(group.key);
 
-          {group.entries.map((entry) => {
-            const active = entry.name === activeName;
-
-            return (
+        return (
+          <View key={group.key} className="mb-2">
+            {group.titleKey ? (
               <Pressable
-                key={entry.name}
                 accessibilityRole="button"
-                accessibilityState={{ selected: active }}
-                onPress={() => {
-                  if (entry.href) {
-                    router.push(entry.href);
-                  } else {
-                    navigation.navigate(entry.name);
-                  }
-
-                  if (keepDrawerOpen) navigation.openDrawer?.();
-                }}
-                className={cn(
-                  'mx-2 flex-row items-center gap-3 rounded-lg px-3 py-3 active:opacity-70',
-                  active && 'bg-secondary',
-                )}
+                accessibilityLabel={t(group.titleKey)}
+                accessibilityState={{ expanded: !collapsed }}
+                onPress={() => void toggleGroup(group.key)}
+                className={`flex-row items-center gap-1 pb-1 pt-3 active:opacity-70 ${LAYOUT.screenX}`}
               >
-                <Icon
-                  name={entry.icon}
-                  size={20}
-                  strokeWidth={1.75}
-                  color={active ? theme.primary : theme.mutedForeground}
-                />
-                <Text
-                  className="flex-1"
-                  numberOfLines={1}
-                  tone={active ? 'primary' : 'default'}
-                >
-                  {t(entry.labelKey)}
+                <Text variant="caption" className="flex-1">
+                  {t(group.titleKey)}
                 </Text>
+                <Icon
+                  name={collapsed ? 'ChevronDown' : 'ChevronUp'}
+                  size={16}
+                  strokeWidth={1.75}
+                  color={theme.mutedForeground}
+                />
               </Pressable>
-            );
-          })}
-        </View>
-      ))}
+            ) : null}
+
+            {(collapsed ? [] : group.entries).map((entry) => {
+              const active = entry.name === activeName;
+
+              return (
+                <Pressable
+                  key={entry.name}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: active }}
+                  onPress={() => {
+                    if (entry.href) {
+                      router.push(entry.href);
+                    } else {
+                      navigation.navigate(entry.name);
+                    }
+
+                    if (keepDrawerOpen) navigation.openDrawer?.();
+                  }}
+                  className={cn(
+                    'mx-2 flex-row items-center gap-3 rounded-lg px-3 py-3 active:opacity-70',
+                    active && 'bg-secondary',
+                  )}
+                >
+                  <Icon
+                    name={entry.icon}
+                    size={20}
+                    strokeWidth={1.75}
+                    color={active ? theme.primary : theme.mutedForeground}
+                  />
+                  <Text
+                    className="flex-1"
+                    numberOfLines={1}
+                    tone={active ? 'primary' : 'default'}
+                  >
+                    {t(entry.labelKey)}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        );
+      })}
 
       <Pressable
         accessibilityRole="link"

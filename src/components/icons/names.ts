@@ -9,6 +9,8 @@ export const ICON_NAMES = [
   'Bot',
   'CalendarDays',
   'ChartPie',
+  'ChevronDown',
+  'ChevronUp',
   'DatabaseBackup',
   'FileUp',
   'Globe',
