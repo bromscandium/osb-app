@@ -1,10 +1,13 @@
 # Testing
 
 ```bash
-bun test              # everything
-bun run test:unit     # pure functions only
-bun run test:db       # schema, migrations, constraints
-bun run test:load     # hot paths against twenty thousand transactions
+bun run test             # pure functions, database, load
+bun run test:components  # rendering and interaction, under Jest
+bun run test:all         # both runners
+bun run test:unit        # pure functions only
+bun run test:db          # schema, migrations, constraints
+bun run test:load        # hot paths against twenty thousand transactions
+maestro test tests/e2e/config.yaml   # a device or emulator, see tests/e2e/README.md
 ```
 
 Tests live under `tests/`, mirroring the shape of the code they cover. They are
@@ -12,12 +15,14 @@ never placed beside sources.
 
 ```
 tests/
-  unit/    pure functions, one folder per domain
+  unit/       pure functions, one folder per domain
     appearance/ budgets/ calendar/ categories/ data/ db/ i18n/ money/
     navigation/ recurring/ release/ security/ time/ transactions/ widgets/
-  db/      migrations, foreign keys, indexes, defaults
-  load/    the hot paths, against a ledger the size of a real one
-  fixtures/ typed factories shared across the suites
+  db/         migrations, foreign keys, indexes, defaults
+  load/       the hot paths, against a ledger the size of a real one
+  components/ rendering and interaction, the only folder Jest reads
+  e2e/        Maestro flows against an installed build
+  fixtures/   typed factories shared across the suites
 ```
 
 `load/` exists because the app was killed by the heap twice: once on import
@@ -38,16 +43,43 @@ holds the branded type, balances and the calculator together, because a
 change to one of them is a change to all three. A flat `unit/` was the
 earlier shape and it stopped saying anything once it passed a dozen files.
 
-## Runner
+## Runners
 
-**`bun test`**, the runtime's built-in runner. No test framework is installed.
+Two, because the split is real.
 
-This is not a shortcut. The alternative, vitest with `better-sqlite3`, requires
-a native build through `node-gyp`, which fails on this machine and would make
-the suite unrunnable for anyone without a working toolchain. Bun ships
-`bun:sqlite`, Drizzle ships a `bun-sqlite` driver, and the pairing runs the
-**real generated migrations** against a real in-memory SQLite database with no
-native compilation at all.
+**`bun test`** covers `unit/`, `db/` and `load/`. The alternative, vitest with
+`better-sqlite3`, requires a native build through `node-gyp`, which fails on
+this machine and would make the suite unrunnable for anyone without a working
+toolchain. Bun ships `bun:sqlite`, Drizzle ships a `bun-sqlite` driver, and the
+pairing runs the **real generated migrations** against a real in-memory SQLite
+database with no native compilation at all.
+
+**`jest` with the `jest-expo` preset** covers `components/`. Bun cannot load
+React Native — `index.js` opens with Flow syntax — so components were the one
+layer with no coverage at all. Jest is pinned to the 29 line because jest-expo
+57 is built against it; jest 30 pairs a 30 runtime with a 29 mocker and dies on
+`clearMocksOnScope`.
+
+The pure and database suites must not pay for the RN transform, and component
+tests cannot run without it. Hence two, and `bun run test` is scoped by path so
+the two never read each other's folders.
+
+### What Jest cannot see
+
+**Tailwind classes do not resolve.** NativeWind compiles `className` through
+Metro, and there is no CSS pipeline under Jest, so a class produces no style.
+`nativewind/test` has its own `render` that compiles the config, but adopting it
+means giving up React Native Testing Library.
+
+This costs less than it sounds. Anything the app depends on visually is already
+an inline style or an imperative colour from `useTheme()` — that was forced by
+the Android bug where a compiled class replaced an inline `style` object. Those
+are exactly what these tests assert. Class-only styling is left to the eye and
+to `e2e/`.
+
+**RTL 14 is asynchronous.** `render` and `fireEvent` both return promises. An
+un-awaited interaction leaves the tree un-rerendered and the failure reads as a
+missing element, not a missing `await`.
 
 ## What is covered, and why
 
@@ -95,12 +127,37 @@ These exist because the failures they catch are silent:
   splitting the schema into per-entity files replaced an explicit
   `.default(true)` with a shared helper that defaults to `false`.
 
+### Components
+
+The primitives in `components/ui/`, the choosers, the rows, the empty state, the
+confirmation and the amount pad. The pad gets the most, because it is the one
+component that computes rather than displays: an expression is evaluated, not
+stored, and backspace and clear behave.
+
+Everything is asserted through what a user can reach — role, label, text — never
+through a component's internals.
+
 ### Locales
 
-`en.json` and `ua.json` must define the same key set, contain no empty strings,
-and use identical interpolation placeholders. `tsc` catches a key that is
-missing from the type, but not one that exists in English and was never
-translated.
+The parity suite reads the locale directory rather than a hardcoded pair, so a
+new file is covered the moment it lands. Every locale must:
+
+- define the same base keys as `en.json`, no more and no fewer
+- carry exactly the plural categories `Intl.PluralRules` requires for its
+  language — Polish needs `one/few/many/other`, Japanese only `other`
+- pluralise the same keys English pluralises
+- use identical interpolation placeholders
+- contain no empty strings
+- be registered in the resource bundle, and use a language code the platform
+  recognises
+
+That last one exists because Ukrainian shipped as `ua` for months. `ua` is not a
+language tag, so `Intl` fell back to English plural rules and Ukrainian counts
+were wrong for every value except one. It is `uk` now, with `ua` kept as an
+alias for devices that report it.
+
+`tsc` still catches a key that is missing from the type; the suite catches one
+that exists in English and was never translated.
 
 ## Design constraint this imposes
 
@@ -122,17 +179,29 @@ Managed by husky, installed by `bun install` via the `prepare` script.
 | Hook         | Runs                                                           |
 | ------------ | -------------------------------------------------------------- |
 | `pre-commit` | lint-staged (prettier + eslint --fix), `typecheck`, unit tests |
-| `pre-push`   | `typecheck`, full `lint`, full test suite                      |
+| `pre-push`   | `typecheck`, full `lint`, both test runners                    |
 
 Database tests are excluded from `pre-commit` and run on push — they are fast,
-but the commit hook should stay under a second.
+but the commit hook should stay under a second. Component tests are on push for
+the same reason: the RN transform costs seconds, not milliseconds.
+
+End-to-end flows are in neither. They need a device and a signed build.
+
+## End-to-end
+
+`tests/e2e/` holds Maestro flows: navigation, the amount pad through to a saved
+row, search and filters, the language round trip, and the widget deep link.
+See [tests/e2e/README.md](../tests/e2e/README.md) for how to run them.
+
+They drive an installed APK, so they run on a device and not in CI — the release
+build is signed with a keystore that is not in the repository. **They are unrun
+as committed.**
 
 ## Not covered yet
 
-- **Component rendering.** Requires `jest-expo` plus
-  `@testing-library/react-native`, a second runner with the RN transform. Worth
-  adding when screens hold real logic; today they are stubs.
-- **End-to-end.** Maestro, once flows exist to drive.
-
-Neither belongs in a git hook when it lands — a hook slow enough to provoke
-`--no-verify` protects nothing. Both belong in CI.
+- **Screens.** The component suite stops at reusable pieces. A screen pulls in
+  live queries and the router, which needs more mocking than it is currently
+  worth.
+- **The importer against a real `.fydb`.** Verified by hand against a real
+  backup, not by a test — the file is personal and cannot go in the repository.
+  A synthesised one would only test the synthesiser.

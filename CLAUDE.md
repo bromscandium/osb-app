@@ -10,7 +10,9 @@ SQLite, no backend.
 - **Android:** `bun run android`
 - **Type check:** `bun run typecheck`
 - **Lint:** `bun run lint` (type-aware; `@typescript-eslint/no-deprecated` is an error)
-- **Test:** `bun test` (or `bun run test:unit` / `bun run test:db`)
+- **Test:** `bun run test` (pure, database, load) —
+  `bun run test:components` renders components under Jest, `bun run test:all`
+  runs both. End-to-end is Maestro against a device; see `tests/e2e/README.md`.
 - **Dead code:** `bun run knip`
 - **Format:** `bun run format`
 - **Seed a local database:** `bun run db:seed`
@@ -49,10 +51,12 @@ TanStack Form + zod, zustand, lucide-react-native, i18next.
 - **No key ships in any build.** Cloud AI is bring-your-own-key, read from
   `expo-secure-store` at runtime. Never commit a key, never embed one — an APK
   is a zip and `strings.xml` is one `grep` away.
-- **Every user-facing string goes through `t()`.** Add each key to **both**
-  `en.json` and `ua.json`; `src/lib/i18n/types.d.ts` makes a missing key a
-  compile error, and `TranslationKey` from `src/lib/i18n/keys` types any key
-  held in data rather than written inline.
+- **Every user-facing string goes through `t()`.** Add each key to **every**
+  locale under `src/lib/i18n/locales/`; `src/lib/i18n/types.d.ts`
+  makes a missing key a compile error, `tests/unit/i18n` makes an untranslated
+  one a test failure, and `TranslationKey` from `src/lib/i18n/keys` types any
+  key held in data rather than written inline. A string interpolating
+  `{{count}}` carries the CLDR plural forms of its language, not one form.
 - **Repeated UI is data-driven.** A screen that renders the same block more
   than twice builds it from a list, and that list lives in a helper module
   under `features/`, not inside the component.
