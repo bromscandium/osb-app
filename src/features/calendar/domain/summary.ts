@@ -18,7 +18,7 @@ export const summariseByDay = (
   for (const row of rows) {
     if (row.type === 'opening') continue;
 
-    const key = row.occurredAt.slice(0, 10);
+    const key = isoDay(new Date(row.occurredAt));
     const current = byDay.get(key) ?? {
       total: microsFromRaw(0),
       count: 0,
@@ -50,14 +50,6 @@ export const monthTotal = (
 
   return microsFromRaw(total);
 };
-
-export const rowsForDay = (
-  rows: readonly SearchableRow[],
-  day: string,
-): SearchableRow[] =>
-  rows
-    .filter((row) => row.occurredAt.slice(0, 10) === day)
-    .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
 
 export const rowsInRange = (
   rows: readonly SearchableRow[],

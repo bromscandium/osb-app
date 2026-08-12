@@ -37,7 +37,7 @@ describe('baseAmount', () => {
   });
 
   it('falls back to one rather than zeroing an amount', () => {
-    for (const rate of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+    for (const rate of [0, Number.NaN, Number.POSITIVE_INFINITY]) {
       expect(Number(baseAmount(row(-1000000, 'USD', rate), 'EUR'))).toBe(
         -1000000,
       );
@@ -58,5 +58,21 @@ describe('baseAmount', () => {
     ];
 
     expect(Number(totalInBase(rows, 'EUR'))).toBe(977000);
+  });
+});
+
+describe('a rate below zero', () => {
+  it('is honoured, because Bluecoins writes and counts one', () => {
+    expect(
+      Number(baseAmount(row(-1_569_826, 'UAH', -9.55523032488951), 'EUR')),
+    ).toBeCloseTo(15_000_000, -4);
+  });
+
+  it('is still refused when it would erase the amount', () => {
+    for (const rate of [0, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(Number(baseAmount(row(7_000_000, 'UAH', rate), 'EUR'))).toBe(
+        7_000_000,
+      );
+    }
   });
 });

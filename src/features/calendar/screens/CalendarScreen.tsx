@@ -1,9 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { MonthGrid } from '@/features/calendar/components/MonthGrid';
+import { Icon } from '@/components/icons/Icon';
 import { asIconName } from '@/components/icons/names';
 import { Segmented } from '@/components/choice/Segmented';
 import { EntityBadge } from '@/components/rows/EntityBadge';
@@ -53,6 +54,7 @@ const CalendarScreen = () => {
   const [selected, setSelected] = useState(() => isoDay(new Date()));
   const [rangeEnd, setRangeEnd] = useState<string | null>(null);
   const [view, setView] = useState<CalendarView>('time');
+  const [openCategory, setOpenCategory] = useState<string | null>(null);
 
   const bounds = useMemo(() => monthBounds(month), [month]);
 
@@ -176,22 +178,53 @@ const CalendarScreen = () => {
             </Text>
           )}
           renderItem={({ item }) => (
-            <View className="flex-row items-center gap-3 border-b border-border py-3">
-              <EntityBadge
-                name={item.name}
-                icon={asIconName(item.icon)}
-                color={item.color}
-                fallback="Shapes"
-              />
-              <View className="flex-1">
-                <Text numberOfLines={1}>{item.name}</Text>
-                <Text variant="caption">
-                  {t('tags.usage', { count: item.count })}
+            <View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={item.name}
+                accessibilityState={{ expanded: openCategory === item.key }}
+                onPress={() =>
+                  setOpenCategory((current) =>
+                    current === item.key ? null : item.key,
+                  )
+                }
+                className="flex-row items-center gap-3 border-b border-border py-3 active:opacity-70"
+              >
+                <EntityBadge
+                  name={item.name}
+                  icon={asIconName(item.icon)}
+                  color={item.color}
+                  fallback="Shapes"
+                />
+                <View className="flex-1">
+                  <Text numberOfLines={1}>{item.name}</Text>
+                  <Text variant="caption">
+                    {t('tags.usage', { count: item.count })}
+                  </Text>
+                </View>
+                <Text tone={balanceTone(item.total)}>
+                  {formatMoney(item.total, baseCurrency, { locale })}
                 </Text>
-              </View>
-              <Text tone={balanceTone(item.total)}>
-                {formatMoney(item.total, baseCurrency, { locale })}
-              </Text>
+                <Icon
+                  name={openCategory === item.key ? 'ChevronUp' : 'ChevronDown'}
+                  size={16}
+                  color={theme.mutedForeground}
+                />
+              </Pressable>
+
+              {openCategory === item.key ? (
+                <View className="pl-4">
+                  {item.rows.map((row) => (
+                    <TransactionListRow
+                      key={row.id}
+                      row={row}
+                      locale={locale}
+                      baseCurrency={baseCurrency}
+                      onPress={() => router.push(`/transaction/${row.id}`)}
+                    />
+                  ))}
+                </View>
+              ) : null}
             </View>
           )}
         />

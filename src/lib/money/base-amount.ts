@@ -14,7 +14,7 @@ export const isBaseCurrency = (
 export const baseAmount = (row: ConvertibleAmount, base: string): Micros => {
   if (isBaseCurrency(row, base)) return microsFromRaw(row.amount);
 
-  const rate = Number.isFinite(row.fxRate) && row.fxRate > 0 ? row.fxRate : 1;
+  const rate = Number.isFinite(row.fxRate) && row.fxRate !== 0 ? row.fxRate : 1;
 
   return microsFromRaw(Math.round(row.amount * rate));
 };

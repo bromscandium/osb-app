@@ -17,6 +17,7 @@ export interface CategoryTotal {
   color: string | null;
   total: Micros;
   count: number;
+  rows: CategoryRow[];
 }
 
 export interface CategorySection {
@@ -40,12 +41,14 @@ const gather = (
       color: row.categoryColor ?? null,
       total: microsFromRaw(0),
       count: 0,
+      rows: [],
     };
 
     byCategory.set(key, {
       ...current,
       total: microsFromRaw(current.total + baseAmount(row, baseCurrency)),
       count: current.count + 1,
+      rows: [...current.rows, row],
     });
   }
 
