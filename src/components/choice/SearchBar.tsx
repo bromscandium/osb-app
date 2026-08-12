@@ -1,11 +1,15 @@
-import { Search, SlidersHorizontal, X } from 'lucide-react-native';
+import { Search, X } from 'lucide-react-native';
 import { Animated, Pressable, View } from 'react-native';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
+import { Icon } from '@/components/icons/Icon';
+import type { IconName } from '@/components/icons/names';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
+import { SPACE } from '@/config/spacing';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { useTheme } from '@/lib/theme';
 
@@ -14,6 +18,7 @@ interface Props {
   placeholder: string;
   filterCount: number;
   filterLabel: string;
+  filterIcon?: IconName;
   clearLabel: string;
   onChange: (value: string) => void;
   onOpenFilters: () => void;
@@ -24,6 +29,7 @@ export const SearchBar = ({
   placeholder,
   filterCount,
   filterLabel,
+  filterIcon = 'SlidersHorizontal',
   clearLabel,
   onChange,
   onOpenFilters,
@@ -33,8 +39,10 @@ export const SearchBar = ({
 
   const keyboardHeight = useKeyboardHeight();
   const tabBarHeight = TAB_BAR_CONTENT_HEIGHT + insets.bottom;
+  const chrome = useBottomSpace();
 
   const style = {
+    paddingBottom: SPACE.inline + (chrome ?? insets.bottom),
     transform: [
       {
         translateY: keyboardHeight.interpolate({
@@ -49,7 +57,7 @@ export const SearchBar = ({
   return (
     <Animated.View
       style={style}
-      className="absolute inset-x-0 bottom-0 border-t border-border bg-card px-4 py-2"
+      className="absolute inset-x-0 bottom-0 border-t border-border bg-card px-4 pt-2"
     >
       <View className="flex-row items-center gap-2">
         <View className="h-11 flex-1 flex-row items-center gap-2 rounded-lg border border-input bg-background px-3">
@@ -79,7 +87,8 @@ export const SearchBar = ({
           onPress={onOpenFilters}
           className="h-11 w-11 items-center justify-center rounded-lg border border-border active:opacity-70"
         >
-          <SlidersHorizontal
+          <Icon
+            name={filterIcon}
             color={filterCount > 0 ? theme.primary : theme.foreground}
             size={18}
           />

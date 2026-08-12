@@ -1,21 +1,21 @@
-import * as Linking from 'expo-linking';
+import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Stack } from '@/components/layout/Stack';
+import { FlatList } from 'react-native';
 
-import { OptionList } from '@/components/choice/OptionList';
+import { SearchBar } from '@/components/choice/SearchBar';
+import { Flag } from '@/components/flags/Flag';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
-import { Section } from '@/components/rows/Section';
-import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
-import { Input } from '@/components/ui/Input';
+import { SelectRow } from '@/components/rows/SelectRow';
+import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
-import { CONTACT_EMAIL } from '@/config/project';
+import { LAYOUT } from '@/config/spacing';
 import { languageLabel, supportedLanguages } from '@/lib/i18n';
 import { useFormattingStore } from '@/store/formatting';
 
 const LanguageScreen = () => {
   const { t } = useTranslation();
+  const router = useRouter();
   const [query, setQuery] = useState('');
 
   const language = useFormattingStore((state) => state.language);
@@ -25,47 +25,51 @@ const LanguageScreen = () => {
     const needle = query.trim().toLowerCase();
 
     return supportedLanguages
-      .map((language) => ({
-        value: language,
-        label: languageLabel(language),
-        hint: language.toUpperCase(),
-      }))
+      .map((code) => ({ code, label: languageLabel(code) }))
       .filter((option) =>
-        needle ? option.label.toLowerCase().includes(needle) : true,
+        needle
+          ? `${option.label} ${option.code}`.toLowerCase().includes(needle)
+          : true,
       )
       .sort((a, b) => a.label.localeCompare(b.label));
   }, [query]);
 
   return (
-    <DrawerScreen scroll title={t('settings.language')}>
-      <Stack>
-        <Input
-          value={query}
-          onChangeText={setQuery}
-          placeholder={t('common.search')}
-          autoCorrect={false}
-        />
-
-        {options.length === 0 ? (
-          <Text variant="caption">{t('common.noResults')}</Text>
-        ) : (
-          <Card>
-            <OptionList
-              selected={language}
-              onSelect={(value) => void setLanguage(value)}
-              options={options}
+    <DrawerScreen
+      title={t('settings.language')}
+      headerBelow={
+        <Text variant="caption">{t('settings.translationNotice')}</Text>
+      }
+    >
+      {options.length === 0 ? (
+        <EmptyState icon="Globe" title={t('common.noResults')} />
+      ) : (
+        <FlatList
+          data={options}
+          keyExtractor={(item) => item.code}
+          contentContainerClassName={`${LAYOUT.screenX} pb-32`}
+          renderItem={({ item }) => (
+            <SelectRow
+              name={item.label}
+              trailing={item.code.toUpperCase()}
+              leading={<Flag language={item.code} />}
+              selected={item.code === language}
+              onPress={() => void setLanguage(item.code)}
             />
-          </Card>
-        )}
+          )}
+        />
+      )}
 
-        <Section hint={t('settings.translationNotice')}>
-          <Button
-            variant="outline"
-            label={t('about.writeToAuthor')}
-            onPress={() => void Linking.openURL(`mailto:${CONTACT_EMAIL}`)}
-          />
-        </Section>
-      </Stack>
+      <SearchBar
+        value={query}
+        placeholder={t('common.search')}
+        filterCount={0}
+        filterLabel={t('settings.about')}
+        filterIcon="Info"
+        clearLabel={t('common.close')}
+        onChange={setQuery}
+        onOpenFilters={() => router.push('/about')}
+      />
     </DrawerScreen>
   );
 };

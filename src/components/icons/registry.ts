@@ -1,5 +1,6 @@
 import {
   ArrowDownLeft,
+  SlidersHorizontal,
   ArrowLeftRight,
   ArrowUpRight,
   Baby,
@@ -67,6 +68,7 @@ import type { IconName } from './names';
 
 export const ICONS = {
   ArrowDownLeft,
+  SlidersHorizontal,
   ArrowLeftRight,
   ArrowUpRight,
   Baby,
