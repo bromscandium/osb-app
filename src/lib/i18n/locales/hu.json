@@ -486,7 +486,12 @@
     "restoreConfirm": "Mindent lecserélünk erre a mentésre?",
     "restoreConfirmHint": "Az eszközön lévő adatok elvesznek. Ezt nem lehet visszavonni.",
     "importSkipped_one": "{{count}} sor kimaradt.",
-    "importSkipped_other": "{{count}} sor kimaradt."
+    "importSkipped_other": "{{count}} sor kimaradt.",
+    "exportDestination": "Hová kerüljön?",
+    "saveToFolder": "Mentés mappába",
+    "shareFile": "Megosztás",
+    "savedTo": "Mentve ide: {{where}}",
+    "exportShared": "A fájl kész"
   },
   "calendar": {
     "title": "Naptár",

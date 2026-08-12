@@ -500,7 +500,12 @@
     "importSkipped_one": "Пропущено {{count}} рядок.",
     "importSkipped_few": "Пропущено {{count}} рядки.",
     "importSkipped_many": "Пропущено {{count}} рядків.",
-    "importSkipped_other": "Пропущено {{count}} рядка."
+    "importSkipped_other": "Пропущено {{count}} рядка.",
+    "exportDestination": "Куди зберегти?",
+    "saveToFolder": "Зберегти в теку",
+    "shareFile": "Поділитися",
+    "savedTo": "Збережено в {{where}}",
+    "exportShared": "Файл готовий"
   },
   "calendar": {
     "title": "Календар",

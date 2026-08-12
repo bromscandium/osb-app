@@ -500,7 +500,12 @@
     "importSkipped_one": "Přeskočen {{count}} řádek.",
     "importSkipped_few": "Přeskočeny {{count}} řádky.",
     "importSkipped_many": "Přeskočeno {{count}} řádku.",
-    "importSkipped_other": "Přeskočeno {{count}} řádků."
+    "importSkipped_other": "Přeskočeno {{count}} řádků.",
+    "exportDestination": "Kam to uložit?",
+    "saveToFolder": "Uložit do složky",
+    "shareFile": "Sdílet",
+    "savedTo": "Uloženo do {{where}}",
+    "exportShared": "Soubor je připraven"
   },
   "calendar": {
     "title": "Kalendář",

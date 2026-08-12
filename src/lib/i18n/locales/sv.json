@@ -486,7 +486,12 @@
     "restoreConfirm": "Ersätta allt med den här kopian?",
     "restoreConfirmHint": "Data på den här enheten kastas. Det här går inte att ångra.",
     "importSkipped_one": "{{count}} rad hoppades över.",
-    "importSkipped_other": "{{count}} rader hoppades över."
+    "importSkipped_other": "{{count}} rader hoppades över.",
+    "exportDestination": "Var ska den sparas?",
+    "saveToFolder": "Spara i en mapp",
+    "shareFile": "Dela",
+    "savedTo": "Sparad i {{where}}",
+    "exportShared": "Filen är klar"
   },
   "calendar": {
     "title": "Kalender",

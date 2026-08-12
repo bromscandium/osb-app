@@ -493,7 +493,12 @@
     "restoreConfirmHint": "Les données de cet appareil sont abandonnées. C’est irréversible.",
     "importSkipped_one": "{{count}} ligne ignorée.",
     "importSkipped_many": "{{count}} lignes ignorées.",
-    "importSkipped_other": "{{count}} lignes ignorées."
+    "importSkipped_other": "{{count}} lignes ignorées.",
+    "exportDestination": "Où l’enregistrer ?",
+    "saveToFolder": "Enregistrer dans un dossier",
+    "shareFile": "Partager",
+    "savedTo": "Enregistré dans {{where}}",
+    "exportShared": "Le fichier est prêt"
   },
   "calendar": {
     "title": "Calendrier",

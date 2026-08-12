@@ -486,7 +486,12 @@
     "restoreConfirm": "Her şey bu yedekle değiştirilsin mi?",
     "restoreConfirmHint": "Bu cihazdaki veriler atılır. Bu geri alınamaz.",
     "importSkipped_one": "{{count}} satır atlandı.",
-    "importSkipped_other": "{{count}} satır atlandı."
+    "importSkipped_other": "{{count}} satır atlandı.",
+    "exportDestination": "Nereye kaydedilsin?",
+    "saveToFolder": "Bir klasöre kaydet",
+    "shareFile": "Paylaş",
+    "savedTo": "{{where}} klasörüne kaydedildi",
+    "exportShared": "Dosya hazır"
   },
   "calendar": {
     "title": "Takvim",

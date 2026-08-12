@@ -500,7 +500,12 @@
     "importSkipped_one": "Pominięto {{count}} wiersz.",
     "importSkipped_few": "Pominięto {{count}} wiersze.",
     "importSkipped_many": "Pominięto {{count}} wierszy.",
-    "importSkipped_other": "Pominięto {{count}} wiersza."
+    "importSkipped_other": "Pominięto {{count}} wiersza.",
+    "exportDestination": "Gdzie to zapisać?",
+    "saveToFolder": "Zapisz w folderze",
+    "shareFile": "Udostępnij",
+    "savedTo": "Zapisano w {{where}}",
+    "exportShared": "Plik jest gotowy"
   },
   "calendar": {
     "title": "Kalendarz",

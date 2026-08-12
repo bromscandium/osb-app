@@ -486,7 +486,12 @@
     "restoreConfirm": "Να αντικατασταθούν όλα με αυτό το αντίγραφο;",
     "restoreConfirmHint": "Τα δεδομένα σε αυτή τη συσκευή απορρίπτονται. Αυτό δεν αναιρείται.",
     "importSkipped_one": "Παραλείφθηκε {{count}} γραμμή.",
-    "importSkipped_other": "Παραλείφθηκαν {{count}} γραμμές."
+    "importSkipped_other": "Παραλείφθηκαν {{count}} γραμμές.",
+    "exportDestination": "Πού να αποθηκευτεί;",
+    "saveToFolder": "Αποθήκευση σε φάκελο",
+    "shareFile": "Κοινοποίηση",
+    "savedTo": "Αποθηκεύτηκε στο {{where}}",
+    "exportShared": "Το αρχείο είναι έτοιμο"
   },
   "calendar": {
     "title": "Ημερολόγιο",

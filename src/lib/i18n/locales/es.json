@@ -493,7 +493,12 @@
     "restoreConfirmHint": "Los datos de este dispositivo se descartan. Esto no se puede deshacer.",
     "importSkipped_one": "{{count}} fila omitida.",
     "importSkipped_many": "{{count}} filas omitidas.",
-    "importSkipped_other": "{{count}} filas omitidas."
+    "importSkipped_other": "{{count}} filas omitidas.",
+    "exportDestination": "¿Dónde guardarlo?",
+    "saveToFolder": "Guardar en una carpeta",
+    "shareFile": "Compartir",
+    "savedTo": "Guardado en {{where}}",
+    "exportShared": "El archivo está listo"
   },
   "calendar": {
     "title": "Calendario",

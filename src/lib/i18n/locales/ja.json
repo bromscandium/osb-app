@@ -479,7 +479,12 @@
     "erased": "すべて消しました。",
     "restoreConfirm": "すべてをこのバックアップで置き換えますか？",
     "restoreConfirmHint": "この端末のデータは破棄されます。これは取り消せません。",
-    "importSkipped_other": "{{count}} 行を飛ばしました。"
+    "importSkipped_other": "{{count}} 行を飛ばしました。",
+    "exportDestination": "保存先を選んでください",
+    "saveToFolder": "フォルダに保存",
+    "shareFile": "共有",
+    "savedTo": "{{where}} に保存しました",
+    "exportShared": "ファイルを書き出しました"
   },
   "calendar": {
     "title": "カレンダー",

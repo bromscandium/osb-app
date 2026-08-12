@@ -479,7 +479,12 @@
     "erased": "全部已清除。",
     "restoreConfirm": "用这个备份替换全部内容？",
     "restoreConfirmHint": "这台设备上的数据会被丢弃。此操作无法撤销。",
-    "importSkipped_other": "跳过了 {{count}} 行。"
+    "importSkipped_other": "跳过了 {{count}} 行。",
+    "exportDestination": "保存到哪里？",
+    "saveToFolder": "保存到文件夹",
+    "shareFile": "分享",
+    "savedTo": "已保存到 {{where}}",
+    "exportShared": "文件已就绪"
   },
   "calendar": {
     "title": "日历",

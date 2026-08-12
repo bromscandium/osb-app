@@ -16,6 +16,12 @@ import {
   exportCsv,
   exportJson,
 } from '@/features/data/domain/exporter';
+import {
+  exportDestinations,
+  type ExportDestination,
+  type ExportOutcome,
+} from '@/features/data/domain/destination';
+import { Overlay } from '@/components/overlays/Overlay';
 import { importBluecoins } from '@/features/data/domain/importer';
 import { pickDatabase } from '@/features/data/domain/staging';
 import {
@@ -34,6 +40,9 @@ const ImportExportScreen = () => {
   const [erasing, setErasing] = useState(false);
   const [restoring, setRestoring] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [pending, setPending] = useState<
+    ((destination: ExportDestination) => Promise<ExportOutcome>) | null
+  >(null);
 
   useEffect(() => {
     void getLockSettings().then((value) =>
@@ -76,6 +85,22 @@ const ImportExportScreen = () => {
       : base;
   };
 
+  const reported = (outcome: ExportOutcome): string | null => {
+    if (outcome.kind === 'saved') {
+      return t('data.savedTo', { where: outcome.where });
+    }
+
+    return outcome.kind === 'shared' ? t('data.exportShared') : null;
+  };
+
+  const exportTo = (destination: ExportDestination) => {
+    const task = pending;
+    setPending(null);
+    if (!task) return;
+
+    void run('export', async () => reported(await task(destination)));
+  };
+
   const run = async (name: string, task: () => Promise<string | null>) => {
     setBusy(true);
 
@@ -96,6 +121,27 @@ const ImportExportScreen = () => {
 
   return (
     <DrawerScreen scroll title={t('settings.importExport')}>
+      <Overlay visible={pending !== null} onClose={() => setPending(null)}>
+        <Text variant="heading" className="mb-3">
+          {t('data.exportDestination')}
+        </Text>
+
+        <Stack gap="field">
+          {exportDestinations.map((destination) => (
+            <Button
+              key={destination}
+              variant={destination === 'folder' ? 'primary' : 'outline'}
+              label={t(
+                destination === 'folder'
+                  ? 'data.saveToFolder'
+                  : 'data.shareFile',
+              )}
+              onPress={() => exportTo(destination)}
+            />
+          ))}
+        </Stack>
+      </Overlay>
+
       <CustomGuard
         visible={erasing}
         locked={locked}
@@ -147,18 +193,18 @@ const ImportExportScreen = () => {
           <View className="gap-5">
             {(
               [
-                ['export backup', 'exportBackup', exportBackup],
-                ['export json', 'exportJson', exportJson],
-                ['export csv', 'exportCsv', exportCsv],
+                ['exportBackup', exportBackup],
+                ['exportJson', exportJson],
+                ['exportCsv', exportCsv],
               ] as const
-            ).map(([name, key, task]) => (
+            ).map(([key, task]) => (
               <View key={key} className="gap-2">
                 <Text variant="caption">{t(`data.${key}Hint`)}</Text>
                 <Button
                   variant="outline"
                   disabled={busy}
                   label={t(`data.${key}`)}
-                  onPress={() => void run(name, task)}
+                  onPress={() => setPending(() => task)}
                 />
               </View>
             ))}

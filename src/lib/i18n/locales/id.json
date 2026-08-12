@@ -479,7 +479,12 @@
     "erased": "Semuanya sudah dihapus.",
     "restoreConfirm": "Ganti semuanya dengan cadangan ini?",
     "restoreConfirmHint": "Data di perangkat ini dibuang. Ini tidak bisa dibatalkan.",
-    "importSkipped_other": "{{count}} baris dilewati."
+    "importSkipped_other": "{{count}} baris dilewati.",
+    "exportDestination": "Simpan ke mana?",
+    "saveToFolder": "Simpan ke folder",
+    "shareFile": "Bagikan",
+    "savedTo": "Disimpan ke {{where}}",
+    "exportShared": "Berkas siap"
   },
   "calendar": {
     "title": "Kalender",

@@ -1,6 +1,5 @@
 import { eq } from 'drizzle-orm';
 import { File, Paths } from 'expo-file-system';
-import * as Sharing from 'expo-sharing';
 
 import {
   accountTypes,
@@ -20,6 +19,11 @@ import {
   type CsvRow,
   type ExportBundle,
 } from './export-format';
+import {
+  deliver,
+  type ExportDestination,
+  type ExportOutcome,
+} from './destination';
 import { nowIso } from '@/lib/time';
 import { sqliteDirectory } from './staging';
 
@@ -91,23 +95,21 @@ export const buildBundle = async (): Promise<ExportBundle> => {
   };
 };
 
-const share = async (file: File, mimeType: string): Promise<void> => {
-  if (!(await Sharing.isAvailableAsync())) return;
-  await Sharing.shareAsync(file.uri, { mimeType });
-};
-
-export const exportJson = async (): Promise<string> => {
+export const exportJson = async (
+  destination: ExportDestination,
+): Promise<ExportOutcome> => {
   const bundle = await buildBundle();
   const file = new File(Paths.cache, `osb-${stamp()}.json`);
 
   file.create({ overwrite: true });
   file.write(JSON.stringify(bundle, null, 2));
-  await share(file, 'application/json');
 
-  return file.uri;
+  return deliver(file, 'application/json', destination);
 };
 
-export const exportCsv = async (): Promise<string> => {
+export const exportCsv = async (
+  destination: ExportDestination,
+): Promise<ExportOutcome> => {
   const rows = await db
     .select({
       occurredAt: transactions.occurredAt,
@@ -139,18 +141,18 @@ export const exportCsv = async (): Promise<string> => {
   const file = new File(Paths.cache, `osb-${stamp()}.csv`);
   file.create({ overwrite: true });
   file.write(toCsv(csvRows));
-  await share(file, 'text/csv');
 
-  return file.uri;
+  return deliver(file, 'text/csv', destination);
 };
 
-export const exportBackup = async (): Promise<string> => {
+export const exportBackup = async (
+  destination: ExportDestination,
+): Promise<ExportOutcome> => {
   const source = new File(sqliteDirectory(), DATABASE_NAME);
   const target = new File(Paths.cache, `osb-${stamp()}.osb`);
 
   if (target.exists) target.delete();
   await source.copy(target);
-  await share(target, 'application/octet-stream');
 
-  return target.uri;
+  return deliver(target, 'application/octet-stream', destination);
 };

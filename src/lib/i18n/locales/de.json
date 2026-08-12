@@ -486,7 +486,12 @@
     "restoreConfirm": "Alles durch diese Sicherung ersetzen?",
     "restoreConfirmHint": "Die Daten auf diesem Gerät werden verworfen. Das lässt sich nicht rückgängig machen.",
     "importSkipped_one": "{{count}} Zeile übersprungen.",
-    "importSkipped_other": "{{count}} Zeilen übersprungen."
+    "importSkipped_other": "{{count}} Zeilen übersprungen.",
+    "exportDestination": "Wohin damit?",
+    "saveToFolder": "In einen Ordner speichern",
+    "shareFile": "Teilen",
+    "savedTo": "In {{where}} gespeichert",
+    "exportShared": "Datei ist bereit"
   },
   "calendar": {
     "title": "Kalender",

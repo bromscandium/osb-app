@@ -479,7 +479,12 @@
     "erased": "전부 지웠습니다.",
     "restoreConfirm": "전부 이 백업으로 바꿀까요?",
     "restoreConfirmHint": "이 기기의 데이터는 버려집니다. 되돌릴 수 없습니다.",
-    "importSkipped_other": "{{count}}줄을 건너뛰었습니다."
+    "importSkipped_other": "{{count}}줄을 건너뛰었습니다.",
+    "exportDestination": "어디에 저장할까요?",
+    "saveToFolder": "폴더에 저장",
+    "shareFile": "공유",
+    "savedTo": "{{where}}에 저장했습니다",
+    "exportShared": "파일이 준비되었습니다"
   },
   "calendar": {
     "title": "달력",

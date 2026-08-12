@@ -486,7 +486,12 @@
     "restoreConfirm": "सब कुछ इस बैकअप से बदल दें?",
     "restoreConfirmHint": "इस उपकरण का डेटा हटा दिया जाएगा। यह वापस नहीं हो सकता।",
     "importSkipped_one": "{{count}} पंक्ति छोड़ी गई।",
-    "importSkipped_other": "{{count}} पंक्तियाँ छोड़ी गईं।"
+    "importSkipped_other": "{{count}} पंक्तियाँ छोड़ी गईं।",
+    "exportDestination": "इसे कहाँ रखें?",
+    "saveToFolder": "फ़ोल्डर में सहेजें",
+    "shareFile": "साझा करें",
+    "savedTo": "{{where}} में सहेजा गया",
+    "exportShared": "फ़ाइल तैयार है"
   },
   "calendar": {
     "title": "कैलेंडर",

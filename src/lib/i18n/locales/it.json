@@ -493,7 +493,12 @@
     "restoreConfirmHint": "I dati su questo dispositivo vengono scartati. Non si può annullare.",
     "importSkipped_one": "{{count}} riga saltata.",
     "importSkipped_many": "{{count}} righe saltate.",
-    "importSkipped_other": "{{count}} righe saltate."
+    "importSkipped_other": "{{count}} righe saltate.",
+    "exportDestination": "Dove salvarlo?",
+    "saveToFolder": "Salva in una cartella",
+    "shareFile": "Condividi",
+    "savedTo": "Salvato in {{where}}",
+    "exportShared": "Il file è pronto"
   },
   "calendar": {
     "title": "Calendario",

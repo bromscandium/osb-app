@@ -493,7 +493,12 @@
     "restoreConfirmHint": "Datele de pe acest dispozitiv se aruncă. Asta nu se poate anula.",
     "importSkipped_one": "S-a sărit {{count}} rând.",
     "importSkipped_few": "S-au sărit {{count}} rânduri.",
-    "importSkipped_other": "S-au sărit {{count}} de rânduri."
+    "importSkipped_other": "S-au sărit {{count}} de rânduri.",
+    "exportDestination": "Unde să fie salvat?",
+    "saveToFolder": "Salvează într-un dosar",
+    "shareFile": "Distribuie",
+    "savedTo": "Salvat în {{where}}",
+    "exportShared": "Fișierul este gata"
   },
   "calendar": {
     "title": "Calendar",

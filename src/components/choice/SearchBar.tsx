@@ -9,10 +9,12 @@ import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { useReportFloatingChrome } from '@/components/layout/FloatingChrome';
-import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { SPACE, LAYOUT } from '@/config/spacing';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { useTheme } from '@/lib/theme';
+
+/** Far past any keyboard, so the ramp past it stays one to one. */
+const LIFT_SPAN = 2000;
 
 interface Props {
   value: string;
@@ -39,17 +41,22 @@ export const SearchBar = ({
   const insets = useSafeAreaInsets();
 
   const keyboardHeight = useKeyboardHeight();
-  const tabBarHeight = TAB_BAR_CONTENT_HEIGHT + insets.bottom;
   const report = useReportFloatingChrome();
   const chrome = useBottomSpace();
+  const footing = chrome ?? insets.bottom;
 
+  /**
+   * Edge to edge means the window no longer shrinks for the keyboard, so a bar
+   * pinned to the bottom sits underneath it until it is lifted by hand. It
+   * rises by whatever the keyboard covers beyond the room already left below.
+   */
   const style = {
-    paddingBottom: SPACE.inline + (chrome ?? insets.bottom),
+    paddingBottom: SPACE.inline + footing,
     transform: [
       {
         translateY: keyboardHeight.interpolate({
-          inputRange: [0, tabBarHeight, tabBarHeight + 1],
-          outputRange: [0, 0, -1],
+          inputRange: [0, footing, footing + LIFT_SPAN],
+          outputRange: [0, 0, -LIFT_SPAN],
           extrapolate: 'clamp' as const,
         }),
       },

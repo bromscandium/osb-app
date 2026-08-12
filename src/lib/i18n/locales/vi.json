@@ -479,7 +479,12 @@
     "erased": "Đã xoá tất cả.",
     "restoreConfirm": "Thay tất cả bằng bản sao lưu này?",
     "restoreConfirmHint": "Dữ liệu trên máy này sẽ bị bỏ đi. Việc này không hoàn tác được.",
-    "importSkipped_other": "Đã bỏ qua {{count}} dòng."
+    "importSkipped_other": "Đã bỏ qua {{count}} dòng.",
+    "exportDestination": "Lưu vào đâu?",
+    "saveToFolder": "Lưu vào thư mục",
+    "shareFile": "Chia sẻ",
+    "savedTo": "Đã lưu vào {{where}}",
+    "exportShared": "Tệp đã sẵn sàng"
   },
   "calendar": {
     "title": "Lịch",

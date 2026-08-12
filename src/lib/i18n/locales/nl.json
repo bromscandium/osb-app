@@ -486,7 +486,12 @@
     "restoreConfirm": "Alles door deze reservekopie vervangen?",
     "restoreConfirmHint": "De gegevens op dit toestel worden weggegooid. Dit kan niet ongedaan worden gemaakt.",
     "importSkipped_one": "{{count}} rij overgeslagen.",
-    "importSkipped_other": "{{count}} rijen overgeslagen."
+    "importSkipped_other": "{{count}} rijen overgeslagen.",
+    "exportDestination": "Waar opslaan?",
+    "saveToFolder": "Opslaan in een map",
+    "shareFile": "Delen",
+    "savedTo": "Opgeslagen in {{where}}",
+    "exportShared": "Bestand is klaar"
   },
   "calendar": {
     "title": "Agenda",

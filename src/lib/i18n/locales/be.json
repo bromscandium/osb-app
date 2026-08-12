@@ -500,7 +500,12 @@
     "importSkipped_one": "Прапушчаны {{count}} радок.",
     "importSkipped_few": "Прапушчана {{count}} радкі.",
     "importSkipped_many": "Прапушчана {{count}} радкоў.",
-    "importSkipped_other": "Прапушчана {{count}} радка."
+    "importSkipped_other": "Прапушчана {{count}} радка.",
+    "exportDestination": "Куды захаваць?",
+    "saveToFolder": "Захаваць у папку",
+    "shareFile": "Падзяліцца",
+    "savedTo": "Захавана ў {{where}}",
+    "exportShared": "Файл гатовы"
   },
   "calendar": {
     "title": "Каляндар",

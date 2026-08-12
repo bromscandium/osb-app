@@ -159,6 +159,25 @@ for it, to the cent.
 
 ---
 
+## Where an export lands
+
+Building a file and deciding what happens to it are separate steps.
+`exporter.ts` writes the JSON, CSV or `.osb` into the cache directory and hands
+it to `deliver()`, which takes one of two destinations:
+
+- **`folder`** — a Storage Access Framework directory picker. The file is
+  written into whatever folder the person chose, and the toast names that
+  folder rather than a `content://` tree.
+- **`share`** — the system share sheet, as before.
+
+Adding a third destination means adding a branch in `destination.ts` and a
+member to `exportDestinations`; the three export functions do not change.
+
+An export that was cancelled says nothing. It used to report the cache path it
+had written to whether or not anything left the app.
+
+---
+
 ## Writing your own converter
 
 Target JSON. It is the only format that is both lossless and stable.

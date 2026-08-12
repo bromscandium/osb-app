@@ -500,7 +500,12 @@
     "importSkipped_one": "Preskočený {{count}} riadok.",
     "importSkipped_few": "Preskočené {{count}} riadky.",
     "importSkipped_many": "Preskočené {{count}} riadku.",
-    "importSkipped_other": "Preskočených {{count}} riadkov."
+    "importSkipped_other": "Preskočených {{count}} riadkov.",
+    "exportDestination": "Kam to uložiť?",
+    "saveToFolder": "Uložiť do priečinka",
+    "shareFile": "Zdieľať",
+    "savedTo": "Uložené do {{where}}",
+    "exportShared": "Súbor je pripravený"
   },
   "calendar": {
     "title": "Kalendár",

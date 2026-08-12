@@ -486,7 +486,12 @@
     "restoreConfirm": "Replace everything with this backup?",
     "restoreConfirmHint": "The data on this device is discarded. This cannot be undone.",
     "importSkipped_one": "{{count}} row skipped.",
-    "importSkipped_other": "{{count}} rows skipped."
+    "importSkipped_other": "{{count}} rows skipped.",
+    "exportDestination": "Where should it go?",
+    "saveToFolder": "Save to a folder",
+    "shareFile": "Share",
+    "savedTo": "Saved to {{where}}",
+    "exportShared": "File is ready"
   },
   "calendar": {
     "title": "Calendar",
