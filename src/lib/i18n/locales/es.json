@@ -450,7 +450,8 @@
     "translationNotice": "Estas traducciones se hicieron con ayuda de IA. Si detectas un error, escríbenos.",
     "apiKeys": "Claves de API",
     "apiKeysHint": "Todas las claves que la aplicación puede usar están aquí, en el almacén del dispositivo. Ninguna viaja con la aplicación.",
-    "help": "Ayuda"
+    "help": "Ayuda",
+    "apiKeysGet": "Obtener una clave"
   },
   "about": {
     "author": "Autor",
@@ -608,5 +609,19 @@
     "neverBackedUp": "Nunca se ha copiado.",
     "privacy": "Qué se enviaría",
     "privacyHint": "Toda la base de datos, cifrada antes de salir del dispositivo. Nadie la lee por el camino y ninguna clave viaja en ninguna compilación."
+  },
+  "apiKeys": {
+    "banking": "Banca",
+    "ai": "Proveedores de IA",
+    "rates": "Tipos y cripto",
+    "metals": "Metales",
+    "bankingHint": "Un token bancario personal. Solo lee movimientos.",
+    "aiHint": "Añade la clave del proveedor que uses. El modelo se elige en el asistente.",
+    "ratesHint": "Los tipos funcionan sin clave. La tuya sube los límites.",
+    "metalsHint": "Sin clave no se muestran metales.",
+    "monobankHint": "El único banco abierto a un particular.",
+    "providerHint": "La clave permanece en el almacén del dispositivo.",
+    "fiatHint": "Tipos de cambio.",
+    "cryptoHint": "Tipos de criptomonedas."
   }
 }

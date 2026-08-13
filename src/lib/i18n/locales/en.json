@@ -444,7 +444,8 @@
     "translationNotice": "These translations were made with the help of AI. If you spot a mistake, please write to us.",
     "apiKeys": "API keys",
     "apiKeysHint": "Every key the app can use lives here, in the device keystore. None ships with the app.",
-    "help": "Help"
+    "help": "Help",
+    "apiKeysGet": "Get a key"
   },
   "about": {
     "author": "Author",
@@ -599,5 +600,19 @@
     "neverBackedUp": "Never backed up.",
     "privacy": "What would be sent",
     "privacyHint": "The whole database, encrypted before it leaves the device. Nothing is read on the way, and no key ships in any build."
+  },
+  "apiKeys": {
+    "banking": "Banking",
+    "ai": "AI providers",
+    "rates": "Rates and crypto",
+    "metals": "Metals",
+    "bankingHint": "A personal bank token. It only reads statements.",
+    "aiHint": "Add a key for whichever provider you use. The assistant is where you pick the model.",
+    "ratesHint": "Rates work without a key. Your own raises the limits.",
+    "metalsHint": "Without a key no metals are shown.",
+    "monobankHint": "The only bank open to a private individual.",
+    "providerHint": "The key stays in the device keystore.",
+    "fiatHint": "Currency rates.",
+    "cryptoHint": "Cryptocurrency rates."
   }
 }

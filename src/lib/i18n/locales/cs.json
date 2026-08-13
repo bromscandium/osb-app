@@ -456,7 +456,8 @@
     "translationNotice": "Tyto překlady vznikly s pomocí umělé inteligence. Když si všimnete chyby, napište nám.",
     "apiKeys": "Klíče API",
     "apiKeysHint": "Všechny klíče, které aplikace může použít, leží tady, v úložišti klíčů zařízení. Žádný se s ní nedodává.",
-    "help": "Nápověda"
+    "help": "Nápověda",
+    "apiKeysGet": "Získat klíč"
   },
   "about": {
     "author": "Autor",
@@ -617,5 +618,19 @@
     "neverBackedUp": "Nikdy nezálohováno.",
     "privacy": "Co by se odeslalo",
     "privacyHint": "Celá databáze, zašifrovaná dřív, než opustí zařízení. Cestou ji nikdo nečte a žádný klíč se v žádném sestavení nedodává."
+  },
+  "apiKeys": {
+    "banking": "Bankovnictví",
+    "ai": "Poskytovatelé AI",
+    "rates": "Kurzy a krypto",
+    "metals": "Kovy",
+    "bankingHint": "Osobní token banky. Slouží jen ke čtení výpisů.",
+    "aiHint": "Přidej klíč poskytovatele, kterého používáš. Model si vybereš v asistentovi.",
+    "ratesHint": "Kurzy fungují i bez klíče. Vlastní klíč zvyšuje limity.",
+    "metalsHint": "Bez klíče se kovy nezobrazí.",
+    "monobankHint": "Jediná banka dostupná soukromé osobě.",
+    "providerHint": "Klíč zůstává v úložišti zařízení.",
+    "fiatHint": "Kurzy měn.",
+    "cryptoHint": "Kurzy kryptoměn."
   }
 }

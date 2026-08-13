@@ -450,7 +450,8 @@
     "translationNotice": "Estas traduções foram feitas com a ajuda de IA. Se notar um erro, escreva-nos.",
     "apiKeys": "Chaves de API",
     "apiKeysHint": "Todas as chaves que a aplicação pode usar estão aqui, no armazém de chaves do dispositivo. Nenhuma viaja com ela.",
-    "help": "Ajuda"
+    "help": "Ajuda",
+    "apiKeysGet": "Obter uma chave"
   },
   "about": {
     "author": "Autor",
@@ -608,5 +609,19 @@
     "neverBackedUp": "Nunca foi copiada.",
     "privacy": "O que seria enviado",
     "privacyHint": "A base de dados inteira, cifrada antes de sair do dispositivo. Ninguém a lê pelo caminho, e nenhuma chave viaja em nenhuma compilação."
+  },
+  "apiKeys": {
+    "banking": "Banca",
+    "ai": "Fornecedores de IA",
+    "rates": "Taxas e cripto",
+    "metals": "Metais",
+    "bankingHint": "Um token bancário pessoal. Apenas lê movimentos.",
+    "aiHint": "Adicione a chave do fornecedor que usa. O modelo escolhe-se no assistente.",
+    "ratesHint": "As taxas funcionam sem chave. A sua aumenta os limites.",
+    "metalsHint": "Sem chave não se mostram metais.",
+    "monobankHint": "O único banco aberto a um particular.",
+    "providerHint": "A chave fica no cofre do dispositivo.",
+    "fiatHint": "Taxas de câmbio.",
+    "cryptoHint": "Cotações de cripto."
   }
 }

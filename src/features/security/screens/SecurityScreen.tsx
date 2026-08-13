@@ -105,6 +105,14 @@ const SecurityScreen = () => {
           </Section>
         ))}
 
+        <Section title={t('settings.apiKeys')} hint={t('settings.apiKeysHint')}>
+          <Button
+            variant="outline"
+            label={t('settings.apiKeys')}
+            onPress={() => router.push('/api-keys')}
+          />
+        </Section>
+
         <Section title={t('security.backupEncryption')}>
           <NotImplementedBanner hint={t('security.backupEncryptionHint')} />
         </Section>

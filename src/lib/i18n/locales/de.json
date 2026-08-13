@@ -444,7 +444,8 @@
     "translationNotice": "Diese Übersetzungen sind mit Hilfe von KI entstanden. Wenn dir ein Fehler auffällt, schreib uns bitte.",
     "apiKeys": "API-Schlüssel",
     "apiKeysHint": "Jeder Schlüssel, den die App nutzen kann, liegt hier im Schlüsselspeicher des Geräts. Keiner wird mitgeliefert.",
-    "help": "Hilfe"
+    "help": "Hilfe",
+    "apiKeysGet": "Schlüssel holen"
   },
   "about": {
     "author": "Autor",
@@ -599,5 +600,19 @@
     "neverBackedUp": "Nie gesichert.",
     "privacy": "Was gesendet würde",
     "privacyHint": "Die ganze Datenbank, verschlüsselt bevor sie das Gerät verlässt. Unterwegs liest sie niemand, und kein Schlüssel wird mitgeliefert."
+  },
+  "apiKeys": {
+    "banking": "Banking",
+    "ai": "KI-Anbieter",
+    "rates": "Kurse und Krypto",
+    "metals": "Metalle",
+    "bankingHint": "Persönliches Bank-Token. Liest nur Umsätze.",
+    "aiHint": "Füge den Schlüssel des Anbieters hinzu, den du nutzt. Das Modell wählst du im Assistenten.",
+    "ratesHint": "Kurse funktionieren auch ohne Schlüssel. Ein eigener Schlüssel hebt die Limits.",
+    "metalsHint": "Ohne Schlüssel werden keine Metalle angezeigt.",
+    "monobankHint": "Die einzige Bank, die Privatpersonen offensteht.",
+    "providerHint": "Der Schlüssel bleibt im Gerätespeicher.",
+    "fiatHint": "Währungskurse.",
+    "cryptoHint": "Kryptokurse."
   }
 }

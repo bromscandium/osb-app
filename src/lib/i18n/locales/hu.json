@@ -444,7 +444,8 @@
     "translationNotice": "A fordítás mesterséges intelligencia segítségével készült. Ha hibát találsz, kérjük, írj nekünk.",
     "apiKeys": "API-kulcsok",
     "apiKeysHint": "Minden kulcs, amit az alkalmazás használhat, itt van, az eszköz kulcstárolójában. Egyik sem utazik vele.",
-    "help": "Súgó"
+    "help": "Súgó",
+    "apiKeysGet": "Kulcs beszerzése"
   },
   "about": {
     "author": "Szerző",
@@ -599,5 +600,19 @@
     "neverBackedUp": "Még sosem készült mentés.",
     "privacy": "Mi menne el",
     "privacyHint": "A teljes adatbázis, titkosítva, még mielőtt elhagyná az eszközt. Útközben senki nem olvassa, és semmilyen kulcs nem utazik egyetlen build-del sem."
+  },
+  "apiKeys": {
+    "banking": "Bank",
+    "ai": "AI-szolgáltatók",
+    "rates": "Árfolyamok és kripto",
+    "metals": "Fémek",
+    "bankingHint": "Személyes banki token. Csak kivonatot olvas.",
+    "aiHint": "Add meg annak a szolgáltatónak a kulcsát, amelyiket használod. A modellt az asszisztensben választod.",
+    "ratesHint": "Az árfolyamok kulcs nélkül is működnek. A sajátod megemeli a korlátokat.",
+    "metalsHint": "Kulcs nélkül nem jelennek meg fémek.",
+    "monobankHint": "Az egyetlen bank, amely magánszemély előtt nyitva áll.",
+    "providerHint": "A kulcs az eszköz tárolójában marad.",
+    "fiatHint": "Devizaárfolyamok.",
+    "cryptoHint": "Kriptoárfolyamok."
   }
 }

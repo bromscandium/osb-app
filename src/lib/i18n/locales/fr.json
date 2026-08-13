@@ -450,7 +450,8 @@
     "translationNotice": "Ces traductions ont été faites avec l’aide de l’IA. Si vous repérez une erreur, écrivez-nous.",
     "apiKeys": "Clés d’API",
     "apiKeysHint": "Toutes les clés que l’application peut utiliser sont ici, dans le magasin de clés de l’appareil. Aucune n’est livrée avec elle.",
-    "help": "Aide"
+    "help": "Aide",
+    "apiKeysGet": "Obtenir une clé"
   },
   "about": {
     "author": "Auteur",
@@ -608,5 +609,19 @@
     "neverBackedUp": "Jamais sauvegardé.",
     "privacy": "Ce qui serait envoyé",
     "privacyHint": "Toute la base, chiffrée avant de quitter l’appareil. Rien n’est lu en chemin, et aucune clé n’est livrée dans une compilation."
+  },
+  "apiKeys": {
+    "banking": "Banque",
+    "ai": "Fournisseurs d’IA",
+    "rates": "Taux et crypto",
+    "metals": "Métaux",
+    "bankingHint": "Un jeton bancaire personnel. Il ne fait que lire les opérations.",
+    "aiHint": "Ajoutez la clé du fournisseur que vous utilisez. Le modèle se choisit dans l’assistant.",
+    "ratesHint": "Les taux fonctionnent sans clé. La vôtre relève les limites.",
+    "metalsHint": "Sans clé, aucun métal n’est affiché.",
+    "monobankHint": "La seule banque accessible à un particulier.",
+    "providerHint": "La clé reste dans le magasin du téléphone.",
+    "fiatHint": "Taux de change.",
+    "cryptoHint": "Cours des cryptomonnaies."
   }
 }

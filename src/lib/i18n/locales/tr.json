@@ -444,7 +444,8 @@
     "translationNotice": "Çeviri yapay zekâ yardımıyla yapıldı. Bir hata görürseniz lütfen bize yazın.",
     "apiKeys": "API anahtarları",
     "apiKeysHint": "Uygulamanın kullanabileceği her anahtar burada, cihazın anahtar deposunda. Hiçbiri uygulamayla gelmez.",
-    "help": "Yardım"
+    "help": "Yardım",
+    "apiKeysGet": "Anahtar al"
   },
   "about": {
     "author": "Yazar",
@@ -599,5 +600,19 @@
     "neverBackedUp": "Hiç yedeklenmedi.",
     "privacy": "Ne gönderilirdi",
     "privacyHint": "Veritabanının tamamı, cihazdan çıkmadan önce şifrelenmiş olarak. Yolda kimse okumaz ve hiçbir derlemede anahtar taşınmaz."
+  },
+  "apiKeys": {
+    "banking": "Bankacılık",
+    "ai": "Yapay zekâ sağlayıcıları",
+    "rates": "Kurlar ve kripto",
+    "metals": "Metaller",
+    "bankingHint": "Kişisel banka anahtarı. Yalnızca hesap hareketlerini okur.",
+    "aiHint": "Kullandığın sağlayıcının anahtarını ekle. Modeli asistanda seçersin.",
+    "ratesHint": "Kurlar anahtarsız da çalışır. Kendi anahtarın limitleri yükseltir.",
+    "metalsHint": "Anahtar olmadan metaller gösterilmez.",
+    "monobankHint": "Bireysel kullanıcıya açık tek banka.",
+    "providerHint": "Anahtar cihazın anahtar deposunda kalır.",
+    "fiatHint": "Döviz kurları.",
+    "cryptoHint": "Kripto kurları."
   }
 }

@@ -444,7 +444,8 @@
     "translationNotice": "Översättningen är gjord med hjälp av AI. Om du hittar ett fel, skriv gärna till oss.",
     "apiKeys": "API-nycklar",
     "apiKeysHint": "Varje nyckel appen kan använda ligger här, i enhetens nyckelförvar. Ingen följer med appen.",
-    "help": "Hjälp"
+    "help": "Hjälp",
+    "apiKeysGet": "Hämta en nyckel"
   },
   "about": {
     "author": "Upphovsperson",
@@ -599,5 +600,19 @@
     "neverBackedUp": "Aldrig säkerhetskopierad.",
     "privacy": "Vad som skulle skickas",
     "privacyHint": "Hela databasen, krypterad innan den lämnar enheten. Ingen läser den på vägen, och ingen nyckel följer med något bygge."
+  },
+  "apiKeys": {
+    "banking": "Bank",
+    "ai": "AI-leverantörer",
+    "rates": "Kurser och krypto",
+    "metals": "Metaller",
+    "bankingHint": "En personlig banktoken. Den läser bara kontoutdrag.",
+    "aiHint": "Lägg till nyckeln för den leverantör du använder. Modellen väljer du i assistenten.",
+    "ratesHint": "Kurser fungerar utan nyckel. Din egen höjer gränserna.",
+    "metalsHint": "Utan nyckel visas inga metaller.",
+    "monobankHint": "Den enda bank som är öppen för privatpersoner.",
+    "providerHint": "Nyckeln stannar i enhetens nyckellager.",
+    "fiatHint": "Valutakurser.",
+    "cryptoHint": "Kryptokurser."
   }
 }

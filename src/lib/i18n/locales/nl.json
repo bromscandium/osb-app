@@ -444,7 +444,8 @@
     "translationNotice": "Deze vertalingen zijn met hulp van AI gemaakt. Zie je een fout, schrijf ons dan.",
     "apiKeys": "API-sleutels",
     "apiKeysHint": "Elke sleutel die de app kan gebruiken staat hier, in de sleutelopslag van het toestel. Geen enkele gaat mee met de app.",
-    "help": "Help"
+    "help": "Help",
+    "apiKeysGet": "Sleutel halen"
   },
   "about": {
     "author": "Auteur",
@@ -599,5 +600,19 @@
     "neverBackedUp": "Nooit een reservekopie gemaakt.",
     "privacy": "Wat er verstuurd zou worden",
     "privacyHint": "De hele database, versleuteld voordat die het toestel verlaat. Onderweg leest niemand mee, en er gaat geen sleutel mee in welke build dan ook."
+  },
+  "apiKeys": {
+    "banking": "Bankieren",
+    "ai": "AI-aanbieders",
+    "rates": "Koersen en crypto",
+    "metals": "Metalen",
+    "bankingHint": "Een persoonlijk banktoken. Het leest alleen afschriften.",
+    "aiHint": "Voeg de sleutel toe van de aanbieder die je gebruikt. Het model kies je in de assistent.",
+    "ratesHint": "Koersen werken zonder sleutel. Je eigen sleutel verhoogt de limieten.",
+    "metalsHint": "Zonder sleutel worden geen metalen getoond.",
+    "monobankHint": "De enige bank die voor een particulier openstaat.",
+    "providerHint": "De sleutel blijft in de sleutelopslag van het toestel.",
+    "fiatHint": "Valutakoersen.",
+    "cryptoHint": "Cryptokoersen."
   }
 }

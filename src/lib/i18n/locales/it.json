@@ -450,7 +450,8 @@
     "translationNotice": "Queste traduzioni sono state fatte con l’aiuto dell’IA. Se noti un errore, scrivici.",
     "apiKeys": "Chiavi API",
     "apiKeysHint": "Tutte le chiavi che l’app può usare stanno qui, nel portachiavi del dispositivo. Nessuna viaggia con l’app.",
-    "help": "Aiuto"
+    "help": "Aiuto",
+    "apiKeysGet": "Ottieni una chiave"
   },
   "about": {
     "author": "Autore",
@@ -608,5 +609,19 @@
     "neverBackedUp": "Mai eseguito.",
     "privacy": "Che cosa verrebbe inviato",
     "privacyHint": "L’intero database, cifrato prima di lasciare il dispositivo. Nessuno lo legge per strada e nessuna chiave viaggia in alcuna build."
+  },
+  "apiKeys": {
+    "banking": "Banca",
+    "ai": "Fornitori di IA",
+    "rates": "Cambi e cripto",
+    "metals": "Metalli",
+    "bankingHint": "Un token bancario personale. Legge soltanto i movimenti.",
+    "aiHint": "Aggiungi la chiave del fornitore che usi. Il modello si sceglie nell’assistente.",
+    "ratesHint": "I cambi funzionano senza chiave. La tua alza i limiti.",
+    "metalsHint": "Senza chiave non si vedono metalli.",
+    "monobankHint": "L’unica banca aperta a un privato.",
+    "providerHint": "La chiave resta nel portachiavi del dispositivo.",
+    "fiatHint": "Cambi valutari.",
+    "cryptoHint": "Quotazioni cripto."
   }
 }

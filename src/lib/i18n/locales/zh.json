@@ -438,7 +438,8 @@
     "translationNotice": "本翻译由人工智能协助完成。若发现不妥之处，请写信告诉我们。",
     "apiKeys": "API 密钥",
     "apiKeysHint": "应用能用到的每个密钥都在这里，存在设备的密钥库中。没有任何密钥随应用一起发布。",
-    "help": "帮助"
+    "help": "帮助",
+    "apiKeysGet": "获取密钥"
   },
   "about": {
     "author": "作者",
@@ -590,5 +591,19 @@
     "neverBackedUp": "从未备份。",
     "privacy": "会发送什么",
     "privacyHint": "整个数据库，在离开设备之前先加密。途中没人能读，任何构建里也都不带密钥。"
+  },
+  "apiKeys": {
+    "banking": "银行",
+    "ai": "AI 提供方",
+    "rates": "汇率与加密货币",
+    "metals": "贵金属",
+    "bankingHint": "个人银行令牌，仅用于读取账单。",
+    "aiHint": "添加你所用提供方的密钥。模型在助手中选择。",
+    "ratesHint": "没有密钥也能取汇率，自有密钥可提高额度。",
+    "metalsHint": "没有密钥则不显示贵金属。",
+    "monobankHint": "唯一面向个人开放的银行。",
+    "providerHint": "密钥保存在设备的密钥库中。",
+    "fiatHint": "货币汇率。",
+    "cryptoHint": "加密货币行情。"
   }
 }

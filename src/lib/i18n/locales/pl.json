@@ -456,7 +456,8 @@
     "translationNotice": "Te tłumaczenia powstały z pomocą sztucznej inteligencji. Jeśli zauważysz błąd, napisz do nas.",
     "apiKeys": "Klucze API",
     "apiKeysHint": "Wszystkie klucze, z których aplikacja może korzystać, leżą tutaj, w magazynie kluczy urządzenia. Żaden nie jedzie razem z nią.",
-    "help": "Pomoc"
+    "help": "Pomoc",
+    "apiKeysGet": "Uzyskaj klucz"
   },
   "about": {
     "author": "Autor",
@@ -617,5 +618,19 @@
     "neverBackedUp": "Nigdy nie utworzono kopii.",
     "privacy": "Co zostałoby wysłane",
     "privacyHint": "Cała baza danych, zaszyfrowana zanim opuści urządzenie. Nikt jej po drodze nie czyta i żaden klucz nie jedzie w żadnej wersji."
+  },
+  "apiKeys": {
+    "banking": "Bankowość",
+    "ai": "Dostawcy AI",
+    "rates": "Kursy i krypto",
+    "metals": "Metale",
+    "bankingHint": "Osobisty token banku. Tylko odczytuje wyciągi.",
+    "aiHint": "Dodaj klucz dostawcy, którego używasz. Model wybierasz w asystencie.",
+    "ratesHint": "Kursy działają bez klucza. Własny podnosi limity.",
+    "metalsHint": "Bez klucza metale się nie pokażą.",
+    "monobankHint": "Jedyny bank dostępny osobie prywatnej.",
+    "providerHint": "Klucz zostaje w magazynie urządzenia.",
+    "fiatHint": "Kursy walut.",
+    "cryptoHint": "Kursy kryptowalut."
   }
 }
