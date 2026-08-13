@@ -119,7 +119,11 @@
     "updated": "Buchung aktualisiert",
     "deleted": "Buchung gelöscht",
     "rate": "Wechselkurs",
-    "rateHint": "1 {{from}} in {{to}}"
+    "rateHint": "1 {{from}} in {{to}}",
+    "attachments": "Belege",
+    "addPhoto": "Foto hinzufügen",
+    "removePhoto": "Foto entfernen",
+    "noPhotoAccess": "Kein Zugriff auf die Galerie"
   },
   "accounts": {
     "title": "Konten",
@@ -251,7 +255,11 @@
     "deleted": "Sicherung gelöscht",
     "restoreThis": "Hieraus wiederherstellen",
     "saveCopy": "Kopie speichern",
-    "folderHint": "Alle Sicherungen liegen in einem Ordner in der App. Beim Deinstallieren verschwinden sie, also lege eine wichtige Kopie außerhalb ab."
+    "folderHint": "Alle Sicherungen liegen in einem Ordner in der App. Beim Deinstallieren verschwinden sie, also lege eine wichtige Kopie außerhalb ab.",
+    "encrypt": "Mit Passwort",
+    "encryptHint": "Ohne Passwort lässt sich die Kopie nicht öffnen. Vergessen heißt verloren.",
+    "sealed": "Mit Passwort",
+    "wrongPassword": "Falsches Passwort"
   },
   "importExport": {
     "empty": "Noch nichts importiert",

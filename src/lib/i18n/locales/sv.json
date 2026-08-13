@@ -119,7 +119,11 @@
     "updated": "Transaktion uppdaterad",
     "deleted": "Transaktion borttagen",
     "rate": "Växelkurs",
-    "rateHint": "1 {{from}} i {{to}}"
+    "rateHint": "1 {{from}} i {{to}}",
+    "attachments": "Kvitton",
+    "addPhoto": "Lägg till ett foto",
+    "removePhoto": "Ta bort fotot",
+    "noPhotoAccess": "Ingen åtkomst till galleriet"
   },
   "accounts": {
     "title": "Konton",
@@ -251,7 +255,11 @@
     "deleted": "Säkerhetskopia raderad",
     "restoreThis": "Återställ från denna",
     "saveCopy": "Spara en kopia",
-    "folderHint": "Alla säkerhetskopior ligger i en mapp inuti appen. Avinstallation tar dem med sig, så spara en viktig kopia någon annanstans."
+    "folderHint": "Alla säkerhetskopior ligger i en mapp inuti appen. Avinstallation tar dem med sig, så spara en viktig kopia någon annanstans.",
+    "encrypt": "Under lösenord",
+    "encryptHint": "Kopian öppnas inte utan det. Glömmer du det är den borta.",
+    "sealed": "Lösenordsskyddad",
+    "wrongPassword": "Fel lösenord"
   },
   "importExport": {
     "empty": "Inget importerat ännu",

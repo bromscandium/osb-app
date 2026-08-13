@@ -166,8 +166,21 @@ for it, to the cent.
 
 ## Where backups live
 
-Every backup is one file in `<app documents>/backups/`, named for the moment it
-was taken — `osb-2026-08-12-21-30-05.osb`. Restoring reads that folder and
+Every backup is a folder in `<app documents>/backups/`, named for the moment it
+was taken — `osb-2026-08-12-21-30-05`. Inside it:
+
+- `ledger.osb` — the database, as before
+- `photos.zip` — every receipt, in a plain ZIP any tool can open
+
+With a password, both become `.enc`: the file carries its own scrypt salt in
+front of the sealed bytes, so any installation can open it given the password
+— nothing is tied to the device that wrote it. Photographs are already
+compressed, so the ZIP is a container for them rather than a compressor; it
+earns its keep on everything else.
+
+Saving a copy zips the whole folder into one archive.
+
+Older single-file backups are still listed and restored. Restoring reads that folder and
 offers what it finds, newest first, so nothing has to be hunted for. The twenty
 most recent are kept and older ones fall away.
 

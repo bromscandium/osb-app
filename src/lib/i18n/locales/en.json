@@ -119,7 +119,11 @@
     "updated": "Transaction updated",
     "deleted": "Transaction deleted",
     "rate": "Exchange rate",
-    "rateHint": "1 {{from}} in {{to}}"
+    "rateHint": "1 {{from}} in {{to}}",
+    "attachments": "Receipts",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Remove the photo",
+    "noPhotoAccess": "No access to the gallery"
   },
   "accounts": {
     "title": "Accounts",
@@ -251,7 +255,11 @@
     "deleted": "Backup deleted",
     "restoreThis": "Restore from this",
     "saveCopy": "Save a copy",
-    "folderHint": "Every backup sits in one folder inside the app. Uninstalling takes them with it, so keep an important copy elsewhere."
+    "folderHint": "Every backup sits in one folder inside the app. Uninstalling takes them with it, so keep an important copy elsewhere.",
+    "encrypt": "Under a password",
+    "encryptHint": "The copy will not open without it. Forget it and it is gone.",
+    "sealed": "Password protected",
+    "wrongPassword": "Wrong password"
   },
   "importExport": {
     "empty": "Nothing imported yet",

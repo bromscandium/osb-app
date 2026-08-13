@@ -119,7 +119,11 @@
     "updated": "已更新交易",
     "deleted": "已删除交易",
     "rate": "汇率",
-    "rateHint": "1 {{from}} 兑 {{to}}"
+    "rateHint": "1 {{from}} 兑 {{to}}",
+    "attachments": "票据",
+    "addPhoto": "添加照片",
+    "removePhoto": "移除照片",
+    "noPhotoAccess": "无法访问相册"
   },
   "accounts": {
     "title": "账户",
@@ -248,7 +252,11 @@
     "deleted": "已删除备份",
     "restoreThis": "从此备份恢复",
     "saveCopy": "保存副本",
-    "folderHint": "所有备份都放在应用内的一个文件夹里。卸载应用会一并删除，重要的副本请另存他处。"
+    "folderHint": "所有备份都放在应用内的一个文件夹里。卸载应用会一并删除，重要的副本请另存他处。",
+    "encrypt": "用密码保护",
+    "encryptHint": "没有密码就打不开副本。忘了就没了。",
+    "sealed": "已加密",
+    "wrongPassword": "密码不正确"
   },
   "importExport": {
     "empty": "还没导入任何东西",

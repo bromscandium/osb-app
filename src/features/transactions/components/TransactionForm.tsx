@@ -55,6 +55,7 @@ interface Props {
   onDelete?: () => Promise<void>;
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
+  below?: React.ReactNode;
   onSubmitSplit?: (
     values: ReturnType<typeof toTransactionValues>,
     payeeName: string | null,
@@ -75,6 +76,7 @@ export const TransactionForm = ({
   submitLabel,
   onSubmit,
   onDelete,
+  below,
   onSubmitSplit,
   tagIds = [],
   onTagsChange,
@@ -258,6 +260,8 @@ export const TransactionForm = ({
           ) : null}
         </Section>
       ) : null}
+
+      {below ? <Section>{below}</Section> : null}
 
       <Stack gap="inline">
         <Button label={submitLabel} onPress={() => void submit()} />

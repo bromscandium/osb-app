@@ -119,7 +119,11 @@
     "updated": "Movimento atualizado",
     "deleted": "Movimento eliminado",
     "rate": "Taxa de câmbio",
-    "rateHint": "1 {{from}} em {{to}}"
+    "rateHint": "1 {{from}} em {{to}}",
+    "attachments": "Recibos",
+    "addPhoto": "Adicionar uma foto",
+    "removePhoto": "Remover a foto",
+    "noPhotoAccess": "Sem acesso à galeria"
   },
   "accounts": {
     "title": "Contas",
@@ -254,7 +258,11 @@
     "deleted": "Cópia eliminada",
     "restoreThis": "Restaurar a partir desta",
     "saveCopy": "Guardar uma cópia",
-    "folderHint": "Todas as cópias ficam numa pasta dentro da aplicação. Desinstalar leva-as consigo, por isso guarde uma cópia importante noutro sítio."
+    "folderHint": "Todas as cópias ficam numa pasta dentro da aplicação. Desinstalar leva-as consigo, por isso guarde uma cópia importante noutro sítio.",
+    "encrypt": "Sob palavra-passe",
+    "encryptHint": "A cópia não abrirá sem ela. Esquecê-la é perdê-la.",
+    "sealed": "Protegida",
+    "wrongPassword": "Palavra-passe errada"
   },
   "importExport": {
     "empty": "Ainda não foi importado nada",

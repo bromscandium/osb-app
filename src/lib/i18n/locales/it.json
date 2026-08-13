@@ -119,7 +119,11 @@
     "updated": "Movimento aggiornato",
     "deleted": "Movimento eliminato",
     "rate": "Tasso di cambio",
-    "rateHint": "1 {{from}} in {{to}}"
+    "rateHint": "1 {{from}} in {{to}}",
+    "attachments": "Ricevute",
+    "addPhoto": "Aggiungi una foto",
+    "removePhoto": "Rimuovi la foto",
+    "noPhotoAccess": "Nessun accesso alla galleria"
   },
   "accounts": {
     "title": "Conti",
@@ -254,7 +258,11 @@
     "deleted": "Backup eliminato",
     "restoreThis": "Ripristina da questo",
     "saveCopy": "Salva una copia",
-    "folderHint": "Tutti i backup stanno in una cartella dentro l’app. Disinstallando spariscono, quindi tieni altrove una copia importante."
+    "folderHint": "Tutti i backup stanno in una cartella dentro l’app. Disinstallando spariscono, quindi tieni altrove una copia importante.",
+    "encrypt": "Sotto password",
+    "encryptHint": "La copia non si aprirà senza. Dimenticarla è perderla.",
+    "sealed": "Protetto",
+    "wrongPassword": "Password errata"
   },
   "importExport": {
     "empty": "Ancora nulla importato",

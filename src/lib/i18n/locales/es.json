@@ -119,7 +119,11 @@
     "updated": "Movimiento actualizado",
     "deleted": "Movimiento eliminado",
     "rate": "Tipo de cambio",
-    "rateHint": "1 {{from}} en {{to}}"
+    "rateHint": "1 {{from}} en {{to}}",
+    "attachments": "Recibos",
+    "addPhoto": "Añadir una foto",
+    "removePhoto": "Quitar la foto",
+    "noPhotoAccess": "Sin acceso a la galería"
   },
   "accounts": {
     "title": "Cuentas",
@@ -254,7 +258,11 @@
     "deleted": "Copia eliminada",
     "restoreThis": "Restaurar desde esta",
     "saveCopy": "Guardar una copia",
-    "folderHint": "Todas las copias están en una carpeta dentro de la app. Se pierden al desinstalar, así que guarda una copia importante fuera."
+    "folderHint": "Todas las copias están en una carpeta dentro de la app. Se pierden al desinstalar, así que guarda una copia importante fuera.",
+    "encrypt": "Con contraseña",
+    "encryptHint": "La copia no se abrirá sin ella. Si la olvidas, se pierde.",
+    "sealed": "Con contraseña",
+    "wrongPassword": "Contraseña incorrecta"
   },
   "importExport": {
     "empty": "Todavía no se ha importado nada",

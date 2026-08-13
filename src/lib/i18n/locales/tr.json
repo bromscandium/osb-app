@@ -119,7 +119,11 @@
     "updated": "İşlem güncellendi",
     "deleted": "İşlem silindi",
     "rate": "Döviz kuru",
-    "rateHint": "{{to}} cinsinden 1 {{from}}"
+    "rateHint": "{{to}} cinsinden 1 {{from}}",
+    "attachments": "Fişler",
+    "addPhoto": "Fotoğraf ekle",
+    "removePhoto": "Fotoğrafı kaldır",
+    "noPhotoAccess": "Galeriye erişim yok"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -251,7 +255,11 @@
     "deleted": "Yedek silindi",
     "restoreThis": "Bundan geri yükle",
     "saveCopy": "Bir kopya kaydet",
-    "folderHint": "Tüm yedekler uygulamanın içindeki tek bir klasörde durur. Uygulamayı kaldırmak onları da siler, önemli bir kopyayı başka yerde tut."
+    "folderHint": "Tüm yedekler uygulamanın içindeki tek bir klasörde durur. Uygulamayı kaldırmak onları da siler, önemli bir kopyayı başka yerde tut.",
+    "encrypt": "Parola altında",
+    "encryptHint": "Parola olmadan kopya açılmaz. Unutursan gider.",
+    "sealed": "Parola korumalı",
+    "wrongPassword": "Parola yanlış"
   },
   "importExport": {
     "empty": "Henüz bir şey alınmadı",

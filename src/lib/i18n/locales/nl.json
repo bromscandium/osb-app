@@ -119,7 +119,11 @@
     "updated": "Boeking bijgewerkt",
     "deleted": "Boeking verwijderd",
     "rate": "Wisselkoers",
-    "rateHint": "1 {{from}} in {{to}}"
+    "rateHint": "1 {{from}} in {{to}}",
+    "attachments": "Bonnen",
+    "addPhoto": "Foto toevoegen",
+    "removePhoto": "Foto verwijderen",
+    "noPhotoAccess": "Geen toegang tot de galerij"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -251,7 +255,11 @@
     "deleted": "Back-up verwijderd",
     "restoreThis": "Hiervan herstellen",
     "saveCopy": "Kopie opslaan",
-    "folderHint": "Alle back-ups staan in één map in de app. Bij verwijderen gaan ze mee, dus bewaar een belangrijke kopie elders."
+    "folderHint": "Alle back-ups staan in één map in de app. Bij verwijderen gaan ze mee, dus bewaar een belangrijke kopie elders.",
+    "encrypt": "Met wachtwoord",
+    "encryptHint": "Zonder wachtwoord gaat de kopie niet open. Vergeten is kwijt.",
+    "sealed": "Beveiligd",
+    "wrongPassword": "Verkeerd wachtwoord"
   },
   "importExport": {
     "empty": "Nog niets geïmporteerd",

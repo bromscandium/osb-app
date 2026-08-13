@@ -119,7 +119,11 @@
     "updated": "거래를 수정했습니다",
     "deleted": "거래를 삭제했습니다",
     "rate": "환율",
-    "rateHint": "1 {{from}} = {{to}}"
+    "rateHint": "1 {{from}} = {{to}}",
+    "attachments": "영수증",
+    "addPhoto": "사진 추가",
+    "removePhoto": "사진 삭제",
+    "noPhotoAccess": "갤러리에 접근할 수 없습니다"
   },
   "accounts": {
     "title": "계정",
@@ -248,7 +252,11 @@
     "deleted": "백업을 삭제했습니다",
     "restoreThis": "이 백업에서 복원",
     "saveCopy": "사본 저장",
-    "folderHint": "모든 백업은 앱 안의 한 폴더에 있습니다. 앱을 지우면 함께 사라지니 중요한 사본은 다른 곳에 두세요."
+    "folderHint": "모든 백업은 앱 안의 한 폴더에 있습니다. 앱을 지우면 함께 사라지니 중요한 사본은 다른 곳에 두세요.",
+    "encrypt": "비밀번호로 보호",
+    "encryptHint": "비밀번호 없이는 사본을 열 수 없습니다. 잊으면 잃습니다.",
+    "sealed": "비밀번호 보호됨",
+    "wrongPassword": "비밀번호가 틀립니다"
   },
   "importExport": {
     "empty": "아직 가져온 것이 없습니다",

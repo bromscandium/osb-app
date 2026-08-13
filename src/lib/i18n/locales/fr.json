@@ -119,7 +119,11 @@
     "updated": "Opération mise à jour",
     "deleted": "Opération supprimée",
     "rate": "Taux de change",
-    "rateHint": "1 {{from}} en {{to}}"
+    "rateHint": "1 {{from}} en {{to}}",
+    "attachments": "Justificatifs",
+    "addPhoto": "Ajouter une photo",
+    "removePhoto": "Retirer la photo",
+    "noPhotoAccess": "Pas d’accès à la galerie"
   },
   "accounts": {
     "title": "Comptes",
@@ -254,7 +258,11 @@
     "deleted": "Sauvegarde supprimée",
     "restoreThis": "Restaurer depuis celle-ci",
     "saveCopy": "Enregistrer une copie",
-    "folderHint": "Toutes les sauvegardes tiennent dans un dossier de l’application. Une désinstallation les emporte : gardez une copie ailleurs."
+    "folderHint": "Toutes les sauvegardes tiennent dans un dossier de l’application. Une désinstallation les emporte : gardez une copie ailleurs.",
+    "encrypt": "Sous mot de passe",
+    "encryptHint": "La copie ne s’ouvrira pas sans lui. L’oublier, c’est la perdre.",
+    "sealed": "Protégée",
+    "wrongPassword": "Mot de passe incorrect"
   },
   "importExport": {
     "empty": "Rien d’importé pour l’instant",

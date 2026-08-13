@@ -119,7 +119,11 @@
     "updated": "Tétel frissítve",
     "deleted": "Tétel törölve",
     "rate": "Árfolyam",
-    "rateHint": "1 {{from}} ennyi {{to}}"
+    "rateHint": "1 {{from}} ennyi {{to}}",
+    "attachments": "Bizonylatok",
+    "addPhoto": "Fotó hozzáadása",
+    "removePhoto": "Fotó eltávolítása",
+    "noPhotoAccess": "Nincs hozzáférés a galériához"
   },
   "accounts": {
     "title": "Számlák",
@@ -251,7 +255,11 @@
     "deleted": "A mentés törölve",
     "restoreThis": "Visszaállítás ebből",
     "saveCopy": "Másolat mentése",
-    "folderHint": "Minden mentés az alkalmazás egyetlen mappájában van. Eltávolításkor elvesznek, ezért a fontos másolatot tartsd máshol."
+    "folderHint": "Minden mentés az alkalmazás egyetlen mappájában van. Eltávolításkor elvesznek, ezért a fontos másolatot tartsd máshol.",
+    "encrypt": "Jelszóval",
+    "encryptHint": "A másolat enélkül nem nyílik meg. Elfelejted, elveszett.",
+    "sealed": "Jelszóval védett",
+    "wrongPassword": "Hibás jelszó"
   },
   "importExport": {
     "empty": "Még nincs behozott adat",

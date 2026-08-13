@@ -119,7 +119,11 @@
     "updated": "Tranzacție actualizată",
     "deleted": "Tranzacție ștearsă",
     "rate": "Curs valutar",
-    "rateHint": "1 {{from}} în {{to}}"
+    "rateHint": "1 {{from}} în {{to}}",
+    "attachments": "Chitanțe",
+    "addPhoto": "Adaugă o poză",
+    "removePhoto": "Elimină poza",
+    "noPhotoAccess": "Fără acces la galerie"
   },
   "accounts": {
     "title": "Conturi",
@@ -254,7 +258,11 @@
     "deleted": "Copia a fost ștearsă",
     "restoreThis": "Restaurează din aceasta",
     "saveCopy": "Salvează o copie",
-    "folderHint": "Toate copiile stau într-un dosar din aplicație. Dezinstalarea le ia cu ea, așa că păstrează o copie importantă în altă parte."
+    "folderHint": "Toate copiile stau într-un dosar din aplicație. Dezinstalarea le ia cu ea, așa că păstrează o copie importantă în altă parte.",
+    "encrypt": "Sub parolă",
+    "encryptHint": "Copia nu se va deschide fără ea. O uiți, o pierzi.",
+    "sealed": "Protejată",
+    "wrongPassword": "Parolă greșită"
   },
   "importExport": {
     "empty": "Încă nu s-a importat nimic",

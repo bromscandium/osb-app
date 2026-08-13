@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -8,14 +8,18 @@ import { useToast } from '@/components/overlays/Toast';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { CustomGuard } from '@/features/security/components/CustomGuard';
+import { SecretPrompt } from '@/features/security/components/SecretPrompt';
 import {
+  backupBundle,
   createBackup,
   deleteBackup,
+  ledgerOf,
   listBackups,
+  restorePhotos,
   type BackupEntry,
 } from '@/features/data/domain/backups';
 import {
@@ -30,6 +34,8 @@ import {
 import { getLockSettings } from '@/features/security/domain/lock';
 import { formatBytes } from '@/lib/format/bytes';
 
+type Asking = { entry: BackupEntry | null } | null;
+
 const BackupScreen = () => {
   const { t, i18n } = useTranslation();
   const toast = useToast();
@@ -37,10 +43,9 @@ const BackupScreen = () => {
   const [entries, setEntries] = useState<BackupEntry[]>([]);
   const [busy, setBusy] = useState(false);
   const [locked, setLocked] = useState(false);
-  const [restoring, setRestoring] = useState<BackupEntry | null>(null);
+  const [sealing, setSealing] = useState(false);
+  const [asking, setAsking] = useState<Asking>(null);
   const [sharing, setSharing] = useState<BackupEntry | null>(null);
-
-  const refresh = useCallback(() => setEntries(listBackups()), []);
 
   useEffect(() => {
     const load = async () => {
@@ -65,9 +70,31 @@ const BackupScreen = () => {
         'error',
       );
     } finally {
-      refresh();
+      setEntries(listBackups());
       setBusy(false);
     }
+  };
+
+  const bringBack = async (entry: BackupEntry, password: string | null) => {
+    const ledger = await ledgerOf(entry, password);
+    if (!ledger) return t('backup.wrongPassword');
+
+    await restorePhotos(entry, password);
+    await restoreBackup(ledger);
+
+    return reloadAfterRestore() ? null : t('data.restoreRestart');
+  };
+
+  const answered = (secret: string) => {
+    const pending = asking;
+    setAsking(null);
+    if (!pending) return;
+
+    void run(() =>
+      pending.entry === null
+        ? createBackup(secret).then(() => t('backup.created'))
+        : bringBack(pending.entry, secret),
+    );
   };
 
   const saveCopy = (destination: ExportDestination) => {
@@ -76,11 +103,10 @@ const BackupScreen = () => {
     if (!entry) return;
 
     void run(async () => {
-      const outcome = await deliver(
-        entry.file,
-        'application/octet-stream',
-        destination,
-      );
+      const bundle = await backupBundle(entry);
+      if (!bundle) return null;
+
+      const outcome = await deliver(bundle, 'application/zip', destination);
 
       if (outcome.kind === 'saved') {
         return t('data.savedTo', { where: outcome.where });
@@ -100,24 +126,13 @@ const BackupScreen = () => {
     <DrawerScreen scroll title={t('settings.backup')}>
       <BusyOverlay visible={busy} />
 
-      <CustomGuard
-        visible={restoring !== null}
-        locked={locked}
-        title={t('data.restoreConfirm')}
-        hint={t('data.restoreConfirmHint')}
-        confirmLabel={t('data.restore')}
-        onCancel={() => setRestoring(null)}
-        onConfirm={() => {
-          const entry = restoring;
-          setRestoring(null);
-          if (!entry) return;
-
-          void run(async () => {
-            await restoreBackup(entry.file);
-
-            return reloadAfterRestore() ? null : t('data.restoreRestart');
-          });
-        }}
+      <SecretPrompt
+        visible={asking !== null}
+        title={t('backup.encrypt')}
+        hint={t('backup.encryptHint')}
+        confirmLabel={t('common.confirm')}
+        onCancel={() => setAsking(null)}
+        onConfirm={answered}
       />
 
       <Overlay visible={sharing !== null} onClose={() => setSharing(null)}>
@@ -143,17 +158,31 @@ const BackupScreen = () => {
 
       <Stack>
         <Section title={t('settings.backup')} hint={t('backup.folderHint')}>
-          <Button
-            disabled={busy}
-            label={t('backup.now')}
-            onPress={() =>
-              void run(async () => {
-                await createBackup();
+          <Stack gap="field">
+            <ToggleRow
+              label={t('backup.encrypt')}
+              hint={t('backup.encryptHint')}
+              value={sealing}
+              onValueChange={setSealing}
+            />
 
-                return t('backup.created');
-              })
-            }
-          />
+            <Button
+              disabled={busy || (sealing && !locked)}
+              label={t('backup.now')}
+              onPress={() => {
+                if (sealing) {
+                  setAsking({ entry: null });
+                  return;
+                }
+
+                void run(async () => {
+                  await createBackup(null);
+
+                  return t('backup.created');
+                });
+              }}
+            />
+          </Stack>
         </Section>
 
         {entries.length === 0 ? (
@@ -169,13 +198,21 @@ const BackupScreen = () => {
                 <Text variant="label">{when(entry)}</Text>
                 <Text variant="caption">
                   {formatBytes(entry.size, i18n.language)}
+                  {entry.sealed ? ` · ${t('backup.sealed')}` : ''}
                 </Text>
 
                 <Button
                   variant="outline"
                   disabled={busy}
                   label={t('backup.restoreThis')}
-                  onPress={() => setRestoring(entry)}
+                  onPress={() => {
+                    if (entry.sealed) {
+                      setAsking({ entry });
+                      return;
+                    }
+
+                    void run(() => bringBack(entry, null));
+                  }}
                 />
 
                 <Button

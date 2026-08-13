@@ -119,7 +119,11 @@
     "updated": "Đã cập nhật giao dịch",
     "deleted": "Đã xoá giao dịch",
     "rate": "Tỷ giá",
-    "rateHint": "1 {{from}} theo {{to}}"
+    "rateHint": "1 {{from}} theo {{to}}",
+    "attachments": "Hóa đơn",
+    "addPhoto": "Thêm ảnh",
+    "removePhoto": "Xóa ảnh",
+    "noPhotoAccess": "Không truy cập được thư viện"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -248,7 +252,11 @@
     "deleted": "Đã xóa bản sao lưu",
     "restoreThis": "Khôi phục từ bản này",
     "saveCopy": "Lưu một bản sao",
-    "folderHint": "Mọi bản sao lưu nằm trong một thư mục bên trong ứng dụng. Gỡ ứng dụng sẽ xóa chúng, nên hãy giữ một bản quan trọng ở nơi khác."
+    "folderHint": "Mọi bản sao lưu nằm trong một thư mục bên trong ứng dụng. Gỡ ứng dụng sẽ xóa chúng, nên hãy giữ một bản quan trọng ở nơi khác.",
+    "encrypt": "Có mật khẩu",
+    "encryptHint": "Không có mật khẩu thì không mở được bản sao. Quên là mất.",
+    "sealed": "Được bảo vệ",
+    "wrongPassword": "Sai mật khẩu"
   },
   "importExport": {
     "empty": "Chưa nhập gì cả",

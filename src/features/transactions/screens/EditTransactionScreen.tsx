@@ -22,6 +22,8 @@ import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
 import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
+import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
+import { useAttachments } from '@/features/attachments/hooks/useAttachments';
 
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
@@ -30,6 +32,7 @@ const EditTransactionScreen = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const watchBudgets = useBudgetWatch();
+  const photos = useAttachments(id);
 
   const [tagIds, setTagIds] = useState<string[]>([]);
 
@@ -80,6 +83,13 @@ const EditTransactionScreen = () => {
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}
+        below={
+          <AttachmentStrip
+            photos={photos.photos}
+            onAdd={photos.add}
+            onRemove={photos.remove}
+          />
+        }
         onSubmit={async (values, payeeName) => {
           await updateTransaction(
             data.id,

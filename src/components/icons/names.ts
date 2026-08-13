@@ -32,6 +32,7 @@ export const ICON_NAMES = [
   'LayoutDashboard',
   'BookOpen',
   'Archive',
+  'Trash2',
   'ArchiveRestore',
   'Users',
   'Repeat',

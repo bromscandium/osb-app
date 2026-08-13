@@ -119,7 +119,11 @@
     "updated": "Transakce upravena",
     "deleted": "Transakce smazána",
     "rate": "Směnný kurz",
-    "rateHint": "1 {{from}} v {{to}}"
+    "rateHint": "1 {{from}} v {{to}}",
+    "attachments": "Přílohy",
+    "addPhoto": "Přidat fotku",
+    "removePhoto": "Odebrat fotku",
+    "noPhotoAccess": "Bez přístupu do galerie"
   },
   "accounts": {
     "title": "Účty",
@@ -257,7 +261,11 @@
     "deleted": "Záloha smazána",
     "restoreThis": "Obnovit z této",
     "saveCopy": "Uložit kopii",
-    "folderHint": "Všechny zálohy leží v jedné složce uvnitř aplikace. Odinstalací zmizí, takže důležitou kopii ulož mimo."
+    "folderHint": "Všechny zálohy leží v jedné složce uvnitř aplikace. Odinstalací zmizí, takže důležitou kopii ulož mimo.",
+    "encrypt": "Pod heslem",
+    "encryptHint": "Bez hesla se kopie neotevře. Zapomeneš — ztratíš.",
+    "sealed": "Pod heslem",
+    "wrongPassword": "Špatné heslo"
   },
   "importExport": {
     "empty": "Zatím nic naimportováno",
