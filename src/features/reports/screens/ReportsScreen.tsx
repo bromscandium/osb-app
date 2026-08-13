@@ -19,10 +19,19 @@ import { CategoryRing } from '@/features/reports/components/CategoryRing';
 import { MonthBars } from '@/features/reports/components/MonthBars';
 import { WorthLine } from '@/features/reports/components/WorthLine';
 import { useReportData } from '@/features/reports/hooks/useReportData';
+import { CalendarField } from '@/components/fields/CalendarField';
+import type { TranslationKey } from '@/lib/i18n/keys';
+import { grains, type Grain } from '@/features/reports/domain/cash-flow';
 import type { DatePeriod } from '@/features/transactions/domain/period';
 import { formatMoney, formatUnsigned, microsFromRaw } from '@/lib/money';
 
-const PERIODS: DatePeriod[] = ['thisMonth', 'lastMonth', 'thisYear'];
+const PERIODS: DatePeriod[] = ['thisMonth', 'lastMonth', 'thisYear', 'custom'];
+const GRAIN_LABELS: Record<Grain, TranslationKey> = {
+  day: 'reports.grainDay',
+  week: 'reports.grainWeek',
+  month: 'reports.grainMonth',
+  year: 'reports.grainYear',
+};
 const CARD_PADDING = 16;
 
 const ReportsScreen = () => {
@@ -33,8 +42,16 @@ const ReportsScreen = () => {
   const chartWidth = width - SPACE.screenX * 2 - CARD_PADDING * 2;
 
   const [period, setPeriod] = useState<DatePeriod>('thisMonth');
+  const [grain, setGrain] = useState<Grain>('month');
+  const [custom, setCustom] = useState<{ from: string; to: string }>(() => {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth() - 2, 1);
+
+    return { from: start.toISOString(), to: now.toISOString() };
+  });
+
   const { loading, baseCurrency, highlights, categories, flow, worth } =
-    useReportData(period);
+    useReportData(period, grain, custom);
 
   const money = (amount: number) =>
     formatMoney(microsFromRaw(amount), baseCurrency, { locale });
@@ -50,14 +67,55 @@ const ReportsScreen = () => {
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('reports'))}
       headerBelow={
-        <Segmented
-          value={period}
-          onChange={setPeriod}
-          options={PERIODS.map((value) => ({
-            value,
-            label: t(`transactions.periods.${value}`),
-          }))}
-        />
+        <Stack gap="inline">
+          <Segmented
+            value={period}
+            onChange={setPeriod}
+            options={PERIODS.map((value) => ({
+              value,
+              label: t(`transactions.periods.${value}`),
+            }))}
+          />
+
+          <Segmented
+            value={grain}
+            onChange={setGrain}
+            options={grains.map((value) => ({
+              value,
+              label: t(GRAIN_LABELS[value]),
+            }))}
+          />
+
+          {period === 'custom' ? (
+            <View className="flex-row gap-2">
+              <View className="flex-1">
+                <CalendarField
+                  label={t('transactions.minAmount')}
+                  value={custom.from}
+                  locale={locale}
+                  todayLabel={t('common.today')}
+                  closeLabel={t('common.close')}
+                  onChange={(from) =>
+                    setCustom((current) => ({ ...current, from }))
+                  }
+                />
+              </View>
+
+              <View className="flex-1">
+                <CalendarField
+                  label={t('transactions.maxAmount')}
+                  value={custom.to}
+                  locale={locale}
+                  todayLabel={t('common.today')}
+                  closeLabel={t('common.close')}
+                  onChange={(to) =>
+                    setCustom((current) => ({ ...current, to }))
+                  }
+                />
+              </View>
+            </View>
+          ) : null}
+        </Stack>
       }
     >
       {loading ? (

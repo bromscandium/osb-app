@@ -188,7 +188,12 @@
     "topExpenses": "Các khoản chi lớn nhất",
     "unnamed": "Khoản chi",
     "earned": "Vào",
-    "net": "Ròng"
+    "net": "Ròng",
+    "grainDay": "Ngày",
+    "grainWeek": "Tuần",
+    "grainMonth": "Tháng",
+    "grainYear": "Năm",
+    "step": "Bước"
   },
   "categories": {
     "empty": "Chưa có hạng mục nào",

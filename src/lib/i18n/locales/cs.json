@@ -191,7 +191,12 @@
     "topExpenses": "Největší výdaje",
     "unnamed": "Platba",
     "earned": "Příjem",
-    "net": "Zůstatek"
+    "net": "Zůstatek",
+    "grainDay": "Den",
+    "grainWeek": "Týden",
+    "grainMonth": "Měsíc",
+    "grainYear": "Rok",
+    "step": "Krok"
   },
   "categories": {
     "empty": "Zatím žádné kategorie",

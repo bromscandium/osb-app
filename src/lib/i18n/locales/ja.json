@@ -188,7 +188,12 @@
     "topExpenses": "最も大きな支払い",
     "unnamed": "支払い",
     "earned": "収入",
-    "net": "差引"
+    "net": "差引",
+    "grainDay": "日",
+    "grainWeek": "週",
+    "grainMonth": "月",
+    "grainYear": "年",
+    "step": "刻み"
   },
   "categories": {
     "empty": "まだカテゴリがありません",

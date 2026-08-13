@@ -190,7 +190,12 @@
     "topExpenses": "Os maiores pagamentos",
     "unnamed": "Pagamento",
     "earned": "Entradas",
-    "net": "Líquido"
+    "net": "Líquido",
+    "grainDay": "Dia",
+    "grainWeek": "Semana",
+    "grainMonth": "Mês",
+    "grainYear": "Ano",
+    "step": "Passo"
   },
   "categories": {
     "empty": "Ainda não há categorias",

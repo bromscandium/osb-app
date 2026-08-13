@@ -108,7 +108,6 @@ export const BudgetEditor = ({
           <GridPickerField
             label={t('budgets.category')}
             placeholder={t('transactions.selectCategory')}
-            searchPlaceholder={t('common.search')}
             fallbackIcon="Shapes"
             sections={categorySections}
             value={form.categoryId}
@@ -120,7 +119,6 @@ export const BudgetEditor = ({
           <GridPickerField
             label={t('budgets.account')}
             placeholder={t('budgets.allAccounts')}
-            searchPlaceholder={t('common.search')}
             fallbackIcon="Wallet"
             sections={accountSections}
             value={form.accountId ?? ALL_ACCOUNTS}
@@ -150,7 +148,6 @@ export const BudgetEditor = ({
           <PickerField
             label={t('transactions.currency')}
             placeholder={t('transactions.currency')}
-            searchPlaceholder={t('common.search')}
             options={currencyOptions}
             value={form.currency}
             onChange={(currency) =>

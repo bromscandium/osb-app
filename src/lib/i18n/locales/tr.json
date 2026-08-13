@@ -189,7 +189,12 @@
     "topExpenses": "En büyük ödemeler",
     "unnamed": "Ödeme",
     "earned": "Gelen",
-    "net": "Net"
+    "net": "Net",
+    "grainDay": "Gün",
+    "grainWeek": "Hafta",
+    "grainMonth": "Ay",
+    "grainYear": "Yıl",
+    "step": "Adım"
   },
   "categories": {
     "empty": "Henüz kategori yok",

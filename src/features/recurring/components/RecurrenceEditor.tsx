@@ -134,7 +134,6 @@ export const RecurrenceEditor = ({
           <GridPickerField
             label={t('transactions.account')}
             placeholder={t('transactions.selectAccount')}
-            searchPlaceholder={t('common.search')}
             fallbackIcon="Wallet"
             sections={accountSections}
             value={form.accountId}
@@ -146,7 +145,6 @@ export const RecurrenceEditor = ({
           <GridPickerField
             label={t('transactions.category')}
             placeholder={t('transactions.selectCategory')}
-            searchPlaceholder={t('common.search')}
             fallbackIcon="Shapes"
             sections={categorySections}
             value={form.categoryId}

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
 import {
+  bucketOf,
   cashFlow,
   monthOf,
   netWorthOverTime,
@@ -142,5 +143,52 @@ describe('net worth over time', () => {
 
   it('has no line to draw without transactions', () => {
     expect(netWorthOverTime([], 'EUR')).toEqual([]);
+  });
+});
+
+describe('a bucket', () => {
+  const at = new Date(2026, 7, 12, 10).toISOString();
+
+  it('is the day itself, by the day', () => {
+    expect(bucketOf(at, 'day')).toBe('2026-08-12');
+  });
+
+  it('is the Monday that opens the week', () => {
+    expect(bucketOf(at, 'week')).toBe('2026-08-10');
+  });
+
+  it('carries a week back across the turn of a month', () => {
+    expect(bucketOf(new Date(2026, 7, 2, 10).toISOString(), 'week')).toBe(
+      '2026-07-27',
+    );
+  });
+
+  it('is the month, and the year', () => {
+    expect(bucketOf(at, 'month')).toBe('2026-08');
+    expect(bucketOf(at, 'year')).toBe('2026');
+  });
+
+  it('sorts as text however it was made', () => {
+    const days = ['2026-08-10', '2026-07-27', '2026-08-03'];
+
+    expect([...days].sort()).toEqual([
+      '2026-07-27',
+      '2026-08-03',
+      '2026-08-10',
+    ]);
+  });
+
+  it('groups a week of spending into one column', () => {
+    const flow = cashFlow(
+      [
+        row({ occurredAt: on(2026, 8, 10), amount: toMicros(-10) }),
+        row({ occurredAt: on(2026, 8, 12), amount: toMicros(-20) }),
+      ],
+      'EUR',
+      'week',
+    );
+
+    expect(flow).toHaveLength(1);
+    expect(fromMicros(flow[0]?.spent ?? toMicros(0))).toBe(-30);
   });
 });

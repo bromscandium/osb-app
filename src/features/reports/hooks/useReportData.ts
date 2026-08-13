@@ -6,6 +6,7 @@ import { summariseByCategory } from '@/features/calendar/domain/by-category';
 import {
   cashFlow,
   netWorthOverTime,
+  type Grain,
 } from '@/features/reports/domain/cash-flow';
 import { highlightsOf } from '@/features/reports/domain/highlights';
 import {
@@ -31,11 +32,21 @@ const shifted = (from: string, to: string): { from: string; to: string } => {
   };
 };
 
-export const useReportData = (period: DatePeriod) => {
+export const useReportData = (
+  period: DatePeriod,
+  grain: Grain,
+  custom: { from: string | null; to: string | null } = {
+    from: null,
+    to: null,
+  },
+) => {
   const { t } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
-  const range = useMemo(() => resolvePeriod(period), [period]);
+  const range = useMemo(
+    () => resolvePeriod(period, new Date(), custom),
+    [period, custom],
+  );
   const from = range.from ?? FAR_PAST;
   const to = range.to ?? FAR_FUTURE;
   const previous = useMemo(() => shifted(from, to), [from, to]);
@@ -70,10 +81,13 @@ export const useReportData = (period: DatePeriod) => {
       () => summariseByCategory(rows, baseCurrency, t('categories.other')),
       [rows, baseCurrency, t],
     ),
-    flow: useMemo(() => cashFlow(rows, baseCurrency), [rows, baseCurrency]),
+    flow: useMemo(
+      () => cashFlow(rows, baseCurrency, grain),
+      [rows, baseCurrency, grain],
+    ),
     worth: useMemo(
-      () => netWorthOverTime(rows, baseCurrency),
-      [rows, baseCurrency],
+      () => netWorthOverTime(rows, baseCurrency, grain),
+      [rows, baseCurrency, grain],
     ),
   };
 };

@@ -191,7 +191,12 @@
     "topExpenses": "Найбільші витрати",
     "unnamed": "Платіж",
     "earned": "Надходження",
-    "net": "Різниця"
+    "net": "Різниця",
+    "grainDay": "День",
+    "grainWeek": "Тиждень",
+    "grainMonth": "Місяць",
+    "grainYear": "Рік",
+    "step": "Крок"
   },
   "categories": {
     "empty": "Категорій ще немає",

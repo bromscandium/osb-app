@@ -188,7 +188,12 @@
     "topExpenses": "Pembayaran terbesar",
     "unnamed": "Pembayaran",
     "earned": "Masuk",
-    "net": "Bersih"
+    "net": "Bersih",
+    "grainDay": "Hari",
+    "grainWeek": "Minggu",
+    "grainMonth": "Bulan",
+    "grainYear": "Tahun",
+    "step": "Langkah"
   },
   "categories": {
     "empty": "Belum ada kategori",

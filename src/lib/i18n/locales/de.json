@@ -189,7 +189,12 @@
     "topExpenses": "Größte Ausgaben",
     "unnamed": "Zahlung",
     "earned": "Einnahmen",
-    "net": "Saldo"
+    "net": "Saldo",
+    "grainDay": "Tag",
+    "grainWeek": "Woche",
+    "grainMonth": "Monat",
+    "grainYear": "Jahr",
+    "step": "Schritt"
   },
   "categories": {
     "empty": "Noch keine Kategorien",

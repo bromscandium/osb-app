@@ -189,7 +189,12 @@
     "topExpenses": "Μεγαλύτερες δαπάνες",
     "unnamed": "Πληρωμή",
     "earned": "Έσοδα",
-    "net": "Υπόλοιπο"
+    "net": "Υπόλοιπο",
+    "grainDay": "Ημέρα",
+    "grainWeek": "Εβδομάδα",
+    "grainMonth": "Μήνας",
+    "grainYear": "Έτος",
+    "step": "Βήμα"
   },
   "categories": {
     "empty": "Δεν υπάρχουν ακόμη κατηγορίες",

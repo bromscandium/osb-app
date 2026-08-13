@@ -190,7 +190,12 @@
     "topExpenses": "Cele mai mari plăți",
     "unnamed": "Plată",
     "earned": "Intrări",
-    "net": "Net"
+    "net": "Net",
+    "grainDay": "Zi",
+    "grainWeek": "Săptămână",
+    "grainMonth": "Lună",
+    "grainYear": "An",
+    "step": "Pas"
   },
   "categories": {
     "empty": "Încă nu există categorii",

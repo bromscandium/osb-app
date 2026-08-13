@@ -190,7 +190,12 @@
     "topExpenses": "Les plus gros paiements",
     "unnamed": "Paiement",
     "earned": "Entrées",
-    "net": "Net"
+    "net": "Net",
+    "grainDay": "Jour",
+    "grainWeek": "Semaine",
+    "grainMonth": "Mois",
+    "grainYear": "Année",
+    "step": "Pas"
   },
   "categories": {
     "empty": "Aucune catégorie pour l’instant",

@@ -188,7 +188,12 @@
     "topExpenses": "最大的几笔支出",
     "unnamed": "支出",
     "earned": "收入",
-    "net": "净额"
+    "net": "净额",
+    "grainDay": "日",
+    "grainWeek": "周",
+    "grainMonth": "月",
+    "grainYear": "年",
+    "step": "步长"
   },
   "categories": {
     "empty": "还没有分类",

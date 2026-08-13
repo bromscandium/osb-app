@@ -189,7 +189,12 @@
     "topExpenses": "The largest payments",
     "unnamed": "Payment",
     "earned": "In",
-    "net": "Net"
+    "net": "Net",
+    "grainDay": "Day",
+    "grainWeek": "Week",
+    "grainMonth": "Month",
+    "grainYear": "Year",
+    "step": "Step"
   },
   "categories": {
     "empty": "No categories yet",

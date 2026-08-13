@@ -189,7 +189,12 @@
     "topExpenses": "De största betalningarna",
     "unnamed": "Betalning",
     "earned": "In",
-    "net": "Netto"
+    "net": "Netto",
+    "grainDay": "Dag",
+    "grainWeek": "Vecka",
+    "grainMonth": "Månad",
+    "grainYear": "År",
+    "step": "Steg"
   },
   "categories": {
     "empty": "Inga kategorier ännu",

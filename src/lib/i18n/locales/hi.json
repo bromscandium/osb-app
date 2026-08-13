@@ -189,7 +189,12 @@
     "topExpenses": "सबसे बड़े भुगतान",
     "unnamed": "भुगतान",
     "earned": "आय",
-    "net": "शुद्ध"
+    "net": "शुद्ध",
+    "grainDay": "दिन",
+    "grainWeek": "सप्ताह",
+    "grainMonth": "माह",
+    "grainYear": "वर्ष",
+    "step": "चरण"
   },
   "categories": {
     "empty": "अभी कोई श्रेणी नहीं",

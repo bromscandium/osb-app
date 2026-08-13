@@ -189,7 +189,12 @@
     "topExpenses": "A legnagyobb kiadások",
     "unnamed": "Fizetés",
     "earned": "Bevétel",
-    "net": "Egyenleg"
+    "net": "Egyenleg",
+    "grainDay": "Nap",
+    "grainWeek": "Hét",
+    "grainMonth": "Hónap",
+    "grainYear": "Év",
+    "step": "Lépés"
   },
   "categories": {
     "empty": "Még nincsenek kategóriák",

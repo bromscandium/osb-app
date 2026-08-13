@@ -191,7 +191,12 @@
     "topExpenses": "Najväčšie platby",
     "unnamed": "Platba",
     "earned": "Príjem",
-    "net": "Zostatok"
+    "net": "Zostatok",
+    "grainDay": "Deň",
+    "grainWeek": "Týždeň",
+    "grainMonth": "Mesiac",
+    "grainYear": "Rok",
+    "step": "Krok"
   },
   "categories": {
     "empty": "Zatiaľ žiadne kategórie",

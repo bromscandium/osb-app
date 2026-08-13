@@ -191,7 +191,12 @@
     "topExpenses": "Найбуйнейшыя выдаткі",
     "unnamed": "Плацёж",
     "earned": "Прыход",
-    "net": "Рэшта"
+    "net": "Рэшта",
+    "grainDay": "Дзень",
+    "grainWeek": "Тыдзень",
+    "grainMonth": "Месяц",
+    "grainYear": "Год",
+    "step": "Крок"
   },
   "categories": {
     "empty": "Катэгорый пакуль няма",

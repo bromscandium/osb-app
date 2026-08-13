@@ -189,7 +189,12 @@
     "topExpenses": "De grootste betalingen",
     "unnamed": "Betaling",
     "earned": "In",
-    "net": "Netto"
+    "net": "Netto",
+    "grainDay": "Dag",
+    "grainWeek": "Week",
+    "grainMonth": "Maand",
+    "grainYear": "Jaar",
+    "step": "Stap"
   },
   "categories": {
     "empty": "Nog geen categorieën",

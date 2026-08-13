@@ -191,7 +191,12 @@
     "topExpenses": "Największe płatności",
     "unnamed": "Płatność",
     "earned": "Wpływy",
-    "net": "Saldo"
+    "net": "Saldo",
+    "grainDay": "Dzień",
+    "grainWeek": "Tydzień",
+    "grainMonth": "Miesiąc",
+    "grainYear": "Rok",
+    "step": "Krok"
   },
   "categories": {
     "empty": "Nie ma jeszcze kategorii",

@@ -188,7 +188,12 @@
     "topExpenses": "가장 큰 결제",
     "unnamed": "결제",
     "earned": "수입",
-    "net": "순액"
+    "net": "순액",
+    "grainDay": "일",
+    "grainWeek": "주",
+    "grainMonth": "월",
+    "grainYear": "연",
+    "step": "단위"
   },
   "categories": {
     "empty": "아직 분류가 없습니다",
