@@ -171,7 +171,11 @@
     "overTitle": "Vượt ngân sách",
     "nearTitle": "Ngân sách sắp hết",
     "overBody": "{{name}}: chi tiêu đã vượt hạn mức",
-    "nearBody": "{{name}}: còn chưa tới một phần mười"
+    "nearBody": "{{name}}: còn chưa tới một phần mười",
+    "runsBetween": "Giữa hai ngày",
+    "runsBetweenHint": "Không lặp lại — chỉ tồn tại trong khoảng đó.",
+    "startsOn": "Từ",
+    "endsOn": "Đến"
   },
   "reports": {
     "title": "Báo cáo",

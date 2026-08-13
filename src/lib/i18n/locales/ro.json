@@ -173,7 +173,11 @@
     "overTitle": "Buget depășit",
     "nearTitle": "Bugetul aproape epuizat",
     "overBody": "{{name}}: cheltuielile au depășit limita",
-    "nearBody": "{{name}}: a rămas mai puțin de o zecime"
+    "nearBody": "{{name}}: a rămas mai puțin de o zecime",
+    "runsBetween": "Între două date",
+    "runsBetweenHint": "Nu se repetă — trăiește doar acel interval.",
+    "startsOn": "De la",
+    "endsOn": "Până la"
   },
   "reports": {
     "title": "Rapoarte",

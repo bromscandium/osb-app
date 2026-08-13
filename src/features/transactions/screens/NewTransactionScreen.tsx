@@ -12,6 +12,7 @@ import { TransactionForm } from '@/features/transactions/components/TransactionF
 import { partAmount } from '@/features/transactions/domain/split';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
 import { useRatesStore } from '@/store/rates';
+import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 import {
   createSplitTransaction,
   createTransaction,
@@ -23,6 +24,7 @@ const NewTransactionScreen = () => {
   const router = useRouter();
   const toast = useToast();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const watchBudgets = useBudgetWatch();
   const [tagIds, setTagIds] = useState<string[]>([]);
 
   const { from } = useLocalSearchParams<{ from?: string }>();
@@ -62,6 +64,7 @@ const NewTransactionScreen = () => {
             useRatesStore.getState().table,
             baseCurrency,
           );
+          await watchBudgets();
           leave();
         }}
         tagIds={tagIds}
@@ -74,6 +77,7 @@ const NewTransactionScreen = () => {
             baseCurrency,
           );
           await setTransactionTags(id, tagIds);
+          await watchBudgets();
           leave();
         }}
       />

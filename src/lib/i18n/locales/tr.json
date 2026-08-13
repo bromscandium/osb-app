@@ -172,7 +172,11 @@
     "overTitle": "Bütçe aşıldı",
     "nearTitle": "Bütçe bitmek üzere",
     "overBody": "{{name}}: harcama sınırı aştı",
-    "nearBody": "{{name}}: onda birinden azı kaldı"
+    "nearBody": "{{name}}: onda birinden azı kaldı",
+    "runsBetween": "İki tarih arasında",
+    "runsBetweenHint": "Tekrarlamaz — yalnızca o aralıkta yaşar.",
+    "startsOn": "Başlangıç",
+    "endsOn": "Bitiş"
   },
   "reports": {
     "title": "Raporlar",

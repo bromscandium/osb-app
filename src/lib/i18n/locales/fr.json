@@ -173,7 +173,11 @@
     "overTitle": "Budget dépassé",
     "nearTitle": "Budget presque épuisé",
     "overBody": "{{name}} : les dépenses dépassent la limite",
-    "nearBody": "{{name}} : il reste moins d’un dixième"
+    "nearBody": "{{name}} : il reste moins d’un dixième",
+    "runsBetween": "Entre deux dates",
+    "runsBetweenHint": "Il ne se répète pas — il ne vit que cet intervalle.",
+    "startsOn": "Du",
+    "endsOn": "Au"
   },
   "reports": {
     "title": "Rapports",

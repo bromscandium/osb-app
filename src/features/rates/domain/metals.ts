@@ -1,14 +1,10 @@
-import { readApiKey, writeApiKey } from '@/features/settings/domain/key-store';
+import { readApiKey } from '@/features/settings/domain/key-store';
 
 import { METALS } from './assets';
 
 const KEY = 'rates.metalsApiKey';
 
 export const readMetalsKey = (): Promise<string | null> => readApiKey(KEY);
-
-export const writeMetalsKey = async (value: string): Promise<void> => {
-  await writeApiKey(KEY, value);
-};
 
 interface Payload {
   success?: boolean;

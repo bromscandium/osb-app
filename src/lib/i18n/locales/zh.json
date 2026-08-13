@@ -171,7 +171,11 @@
     "overTitle": "预算已超支",
     "nearTitle": "预算快用完了",
     "overBody": "{{name}}：支出已超出限额",
-    "nearBody": "{{name}}：剩余不到十分之一"
+    "nearBody": "{{name}}：剩余不到十分之一",
+    "runsBetween": "在两个日期之间",
+    "runsBetweenHint": "不会重复，只在这段时间内有效。",
+    "startsOn": "从",
+    "endsOn": "到"
   },
   "reports": {
     "title": "报表",

@@ -173,7 +173,11 @@
     "overTitle": "Presupuesto agotado",
     "nearTitle": "Presupuesto casi agotado",
     "overBody": "{{name}}: el gasto superó el límite",
-    "nearBody": "{{name}}: queda menos de una décima"
+    "nearBody": "{{name}}: queda menos de una décima",
+    "runsBetween": "Entre dos fechas",
+    "runsBetweenHint": "No se repite: vive solo ese tramo.",
+    "startsOn": "Desde",
+    "endsOn": "Hasta"
   },
   "reports": {
     "title": "Informes",

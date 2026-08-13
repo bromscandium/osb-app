@@ -1,5 +1,5 @@
 import type { BudgetPeriod } from '@/lib/db';
-import { startOfWeek } from '@/lib/time';
+import { startOfDay, startOfWeek } from '@/lib/time';
 
 export interface Window {
   from: Date;
@@ -84,3 +84,21 @@ export const availableLimit = (input: RolloverInput): number => {
 
   return input.limit + (input.limit - Math.abs(input.spentBefore));
 };
+
+export interface BudgetSpan {
+  period: BudgetPeriod;
+  startsOn: string;
+  endsOn: string | null;
+}
+
+export const windowFor = (span: BudgetSpan, today: Date): Window => {
+  if (!span.endsOn) return budgetWindow(span.period, today);
+
+  const from = new Date(`${span.startsOn.slice(0, 10)}T00:00:00`);
+  const to = new Date(`${span.endsOn.slice(0, 10)}T00:00:00`);
+
+  return { from: startOfDay(from), to: endOfDay(to) };
+};
+
+export const previousWindowFor = (span: BudgetSpan, today: Date): Window =>
+  span.endsOn ? windowFor(span, today) : previousWindow(span.period, today);

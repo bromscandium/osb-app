@@ -172,7 +172,11 @@
     "overTitle": "Budgeten överskriden",
     "nearTitle": "Budgeten nästan slut",
     "overBody": "{{name}}: utgifterna är över gränsen",
-    "nearBody": "{{name}}: mindre än en tiondel kvar"
+    "nearBody": "{{name}}: mindre än en tiondel kvar",
+    "runsBetween": "Mellan två datum",
+    "runsBetweenHint": "Den upprepas inte — den lever bara den sträckan.",
+    "startsOn": "Från",
+    "endsOn": "Till"
   },
   "reports": {
     "title": "Rapporter",

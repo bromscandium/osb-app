@@ -15,6 +15,10 @@ import { Text } from '@/components/ui/Text';
 import { budgetPeriods, type BudgetPeriod } from '@/lib/db';
 import { useFormattingStore } from '@/store/formatting';
 import type { BudgetValues } from '@/lib/db/repositories/budgets';
+import { View } from 'react-native';
+import { CalendarField } from '@/components/fields/CalendarField';
+import { ToggleRow } from '@/components/rows/ToggleRow';
+import { todayIso } from '@/lib/time';
 
 const ALL_ACCOUNTS = '__all__';
 
@@ -25,6 +29,8 @@ export interface BudgetDraft {
   amount: string;
   currency: string;
   period: BudgetPeriod;
+  startsOn: string;
+  endsOn: string | null;
 }
 
 interface Props {
@@ -42,7 +48,7 @@ export const BudgetEditor = ({
   onSubmit,
   onDelete,
 }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const [form, setForm] = useState<BudgetDraft>(draft);
@@ -81,6 +87,8 @@ export const BudgetEditor = ({
       amount,
       currency: form.currency || baseCurrency,
       period: form.period,
+      startsOn: form.startsOn,
+      endsOn: form.endsOn,
     });
 
     onClose();
@@ -104,6 +112,48 @@ export const BudgetEditor = ({
               label: t(`budgets.periods.${period}`),
             }))}
           />
+
+          <ToggleRow
+            label={t('budgets.runsBetween')}
+            hint={t('budgets.runsBetweenHint')}
+            value={form.endsOn !== null}
+            onValueChange={(value) =>
+              setForm((current) => ({
+                ...current,
+                endsOn: value ? todayIso() : null,
+              }))
+            }
+          />
+
+          {form.endsOn !== null ? (
+            <View className="flex-row gap-2">
+              <View className="flex-1">
+                <CalendarField
+                  label={t('budgets.startsOn')}
+                  value={form.startsOn}
+                  locale={i18n.language}
+                  todayLabel={t('common.today')}
+                  closeLabel={t('common.close')}
+                  onChange={(startsOn) =>
+                    setForm((current) => ({ ...current, startsOn }))
+                  }
+                />
+              </View>
+
+              <View className="flex-1">
+                <CalendarField
+                  label={t('budgets.endsOn')}
+                  value={form.endsOn}
+                  locale={i18n.language}
+                  todayLabel={t('common.today')}
+                  closeLabel={t('common.close')}
+                  onChange={(endsOn) =>
+                    setForm((current) => ({ ...current, endsOn }))
+                  }
+                />
+              </View>
+            </View>
+          ) : null}
 
           <GridPickerField
             label={t('budgets.category')}

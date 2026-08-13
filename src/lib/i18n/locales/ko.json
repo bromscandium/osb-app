@@ -171,7 +171,11 @@
     "overTitle": "예산 초과",
     "nearTitle": "예산이 거의 소진됨",
     "overBody": "{{name}}: 지출이 한도를 넘었습니다",
-    "nearBody": "{{name}}: 10분의 1도 남지 않았습니다"
+    "nearBody": "{{name}}: 10분의 1도 남지 않았습니다",
+    "runsBetween": "두 날짜 사이",
+    "runsBetweenHint": "반복되지 않고 그 기간에만 유효합니다.",
+    "startsOn": "시작",
+    "endsOn": "종료"
   },
   "reports": {
     "title": "보고서",

@@ -13,13 +13,6 @@ import {
 } from '@/features/budgets/components/BudgetEditor';
 import { BudgetRow } from '@/features/budgets/components/BudgetRow';
 import {
-  availableLimit,
-  budgetWindow,
-  previousWindow,
-  daysLeft,
-  windowContains,
-} from '@/features/budgets/domain/window';
-import {
   budgetListQuery,
   createBudget,
   deleteBudget,
@@ -32,9 +25,10 @@ import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
 import { useClosable } from '@/hooks/useClosable';
 import { useBudgetAlerts } from '@/features/budgets/hooks/useBudgetAlerts';
-import { baseAmount } from '@/lib/money/base-amount';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
+import { todayIso } from '@/lib/time';
+import { readBudgets } from '@/features/budgets/domain/state';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
@@ -43,6 +37,8 @@ const emptyDraft = (currency: string): BudgetDraft => ({
   amount: '',
   currency,
   period: 'monthly',
+  startsOn: todayIso(),
+  endsOn: null,
 });
 
 const BudgetsScreen = () => {
@@ -58,57 +54,33 @@ const BudgetsScreen = () => {
   const { data: transactions } = useLiveQuery(transactionSummaryQuery);
 
   const rows = useMemo(() => {
-    const today = new Date();
+    const list = budgets ?? [];
+    const readings = new Map(
+      readBudgets(
+        list,
+        transactions ?? [],
+        (budget) =>
+          categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
+        baseCurrency,
+        (currency) => rateBetween(currency, baseCurrency, table),
+        new Date(),
+      ).map((reading) => [reading.id, reading]),
+    );
 
-    return (budgets ?? []).map((budget) => {
-      const window = budgetWindow(budget.period, today);
-      const before = previousWindow(budget.period, today);
-
-      const mine = (transactions ?? [])
-        .filter((row) => row.categoryId === budget.categoryId)
-        .filter((row) =>
-          budget.accountId ? row.accountId === budget.accountId : true,
-        )
-        .filter((row) => row.type === 'expense');
-
-      const within = (frame: typeof window) =>
-        mine
-          .filter((row) => windowContains(frame, row.occurredAt))
-          .reduce(
-            (total, row) => total + Number(baseAmount(row, baseCurrency)),
-            0,
-          );
-
-      const limitInBase =
-        budget.amount * rateBetween(budget.currency, baseCurrency, table);
-
-      const spent = within(window);
+    return list.map((budget) => {
+      const reading = readings.get(budget.id);
 
       return {
         ...budget,
-        spent: microsFromRaw(spent),
-        amount: availableLimit({
-          limit: limitInBase,
-          spentBefore: within(before),
-          rollover: Boolean(budget.rollover),
-        }),
-        left: daysLeft(window, today),
+        name: reading?.name ?? '',
+        spent: reading?.spent ?? microsFromRaw(0),
+        limit: reading?.limit ?? budget.amount,
+        left: reading?.daysLeft ?? 0,
       };
     });
-  }, [budgets, transactions, baseCurrency, table]);
+  }, [budgets, transactions, baseCurrency, table, t]);
 
-  useBudgetAlerts(
-    useMemo(
-      () =>
-        rows.map((row) => ({
-          id: row.id,
-          name: categoryLabel(row.categoryId, row.categoryName ?? '', t),
-          limit: Number(row.amount),
-          spent: row.spent,
-        })),
-      [rows, t],
-    ),
-  );
+  useBudgetAlerts(rows);
 
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -140,10 +112,10 @@ const BudgetsScreen = () => {
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <BudgetRow
-              name={categoryLabel(item.categoryId, item.categoryName ?? '', t)}
-              icon={item.categoryIcon}
-              color={item.categoryColor}
-              amount={microsFromRaw(item.amount)}
+              name={item.name}
+              icon={item.categoryIcon ?? null}
+              color={item.categoryColor ?? null}
+              amount={microsFromRaw(item.limit)}
               spent={item.spent}
               currency={baseCurrency}
               locale={i18n.language}
@@ -157,6 +129,8 @@ const BudgetsScreen = () => {
                   amount: String(fromMicros(microsFromRaw(item.amount))),
                   currency: item.currency,
                   period: item.period,
+                  startsOn: item.startsOn,
+                  endsOn: item.endsOn,
                 })
               }
             />

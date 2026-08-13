@@ -171,7 +171,11 @@
     "overTitle": "Anggaran terlampaui",
     "nearTitle": "Anggaran hampir habis",
     "overBody": "{{name}}: pengeluaran melewati batas",
-    "nearBody": "{{name}}: tersisa kurang dari sepersepuluh"
+    "nearBody": "{{name}}: tersisa kurang dari sepersepuluh",
+    "runsBetween": "Di antara dua tanggal",
+    "runsBetweenHint": "Tidak berulang — hanya berlaku untuk rentang itu.",
+    "startsOn": "Dari",
+    "endsOn": "Sampai"
   },
   "reports": {
     "title": "Laporan",

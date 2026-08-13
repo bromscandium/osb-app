@@ -171,7 +171,11 @@
     "overTitle": "予算超過",
     "nearTitle": "予算がもうすぐ尽きます",
     "overBody": "{{name}}: 支出が上限を超えました",
-    "nearBody": "{{name}}: 残りは一割未満です"
+    "nearBody": "{{name}}: 残りは一割未満です",
+    "runsBetween": "期間を指定",
+    "runsBetweenHint": "繰り返しません。その期間だけ有効です。",
+    "startsOn": "開始",
+    "endsOn": "終了"
   },
   "reports": {
     "title": "レポート",

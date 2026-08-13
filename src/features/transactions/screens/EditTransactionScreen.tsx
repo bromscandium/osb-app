@@ -21,6 +21,7 @@ import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
 import { useFormattingStore } from '@/store/formatting';
+import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
@@ -28,6 +29,7 @@ const EditTransactionScreen = () => {
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const watchBudgets = useBudgetWatch();
 
   const [tagIds, setTagIds] = useState<string[]>([]);
 
@@ -86,6 +88,7 @@ const EditTransactionScreen = () => {
             useRatesStore.getState().table,
             baseCurrency,
           );
+          await watchBudgets();
           await setTransactionTags(data.id, tagIds);
           toast(t('transactions.updated'), 'success');
           router.back();

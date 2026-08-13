@@ -174,7 +174,11 @@
     "overTitle": "Rozpočet prekročený",
     "nearTitle": "Rozpočet takmer minutý",
     "overBody": "{{name}}: výdavky prekročili limit",
-    "nearBody": "{{name}}: zostáva menej než desatina"
+    "nearBody": "{{name}}: zostáva menej než desatina",
+    "runsBetween": "Medzi dvoma dátumami",
+    "runsBetweenHint": "Neopakuje sa — žije len ten úsek.",
+    "startsOn": "Od",
+    "endsOn": "Do"
   },
   "reports": {
     "title": "Prehľady",

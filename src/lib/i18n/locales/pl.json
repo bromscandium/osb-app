@@ -174,7 +174,11 @@
     "overTitle": "Budżet przekroczony",
     "nearTitle": "Budżet prawie wyczerpany",
     "overBody": "{{name}}: wydatki przekroczyły limit",
-    "nearBody": "{{name}}: zostało mniej niż dziesiąta część"
+    "nearBody": "{{name}}: zostało mniej niż dziesiąta część",
+    "runsBetween": "Między dwiema datami",
+    "runsBetweenHint": "Nie powtarza się — żyje tylko ten odcinek.",
+    "startsOn": "Od",
+    "endsOn": "Do"
   },
   "reports": {
     "title": "Raporty",

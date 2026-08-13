@@ -172,7 +172,11 @@
     "overTitle": "Budget overschreden",
     "nearTitle": "Budget bijna op",
     "overBody": "{{name}}: uitgaven boven de grens",
-    "nearBody": "{{name}}: minder dan een tiende over"
+    "nearBody": "{{name}}: minder dan een tiende over",
+    "runsBetween": "Tussen twee datums",
+    "runsBetweenHint": "Het herhaalt niet — het leeft alleen die periode.",
+    "startsOn": "Van",
+    "endsOn": "Tot"
   },
   "reports": {
     "title": "Rapporten",

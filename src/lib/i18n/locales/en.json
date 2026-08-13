@@ -172,7 +172,11 @@
     "overTitle": "Budget spent",
     "nearTitle": "Budget nearly gone",
     "overBody": "{{name}}: spending is past the limit",
-    "nearBody": "{{name}}: less than a tenth is left"
+    "nearBody": "{{name}}: less than a tenth is left",
+    "runsBetween": "Between two dates",
+    "runsBetweenHint": "It does not repeat — it lives only for that stretch.",
+    "startsOn": "From",
+    "endsOn": "To"
   },
   "reports": {
     "title": "Reports",

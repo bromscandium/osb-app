@@ -172,7 +172,11 @@
     "overTitle": "Budget überschritten",
     "nearTitle": "Budget fast aufgebraucht",
     "overBody": "{{name}}: Die Ausgaben liegen über der Grenze",
-    "nearBody": "{{name}}: Weniger als ein Zehntel übrig"
+    "nearBody": "{{name}}: Weniger als ein Zehntel übrig",
+    "runsBetween": "Zwischen zwei Daten",
+    "runsBetweenHint": "Wiederholt sich nicht — gilt nur für diesen Abschnitt.",
+    "startsOn": "Von",
+    "endsOn": "Bis"
   },
   "reports": {
     "title": "Berichte",
