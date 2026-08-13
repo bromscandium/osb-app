@@ -16,8 +16,6 @@ export const accentNames = [
 ] as const;
 export type AccentName = (typeof accentNames)[number];
 
-export const CUSTOM_ACCENT: AccentName = 'custom';
-
 export const surfaceModes = ['tinted', 'monochrome'] as const;
 export type SurfaceMode = (typeof surfaceModes)[number];
 

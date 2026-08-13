@@ -6,13 +6,7 @@ import {
 } from '@/features/categories/domain/system';
 import { newId } from '@/lib/id';
 import { db } from '../client';
-import {
-  accounts,
-  accountTypes,
-  categories,
-  currencies,
-  transactions,
-} from '../schema';
+import { accountTypes, categories, currencies, transactions } from '../schema';
 import type { IconName } from '@/components/icons/names';
 import type { AccountGroup } from '../schema/account-types';
 
@@ -112,10 +106,4 @@ const ensureOtherCategory = async (): Promise<void> => {
       sortOrder: 9999,
     });
   }
-};
-
-export const hasAnyAccount = async (): Promise<boolean> => {
-  const rows = await db.select({ total: sql<number>`count(*)` }).from(accounts);
-
-  return (rows[0]?.total ?? 0) > 0;
 };

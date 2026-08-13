@@ -83,9 +83,6 @@ export const archiveAccount = (id: string): Promise<unknown> =>
 export const restoreAccount = (id: string): Promise<unknown> =>
   db.update(accounts).set({ archived: false }).where(eq(accounts.id, id));
 
-export const deleteAccount = (id: string): Promise<unknown> =>
-  db.delete(accounts).where(eq(accounts.id, id));
-
 export const accountQuery = (id: string) =>
   db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
 

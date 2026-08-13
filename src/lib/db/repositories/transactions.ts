@@ -111,35 +111,6 @@ export const tagNamesForQuery = (ids: readonly string[]) =>
     .innerJoin(tags, eq(tags.id, transactionTags.tagId))
     .where(inArray(transactionTags.transactionId, [...ids]));
 
-export const transactionListQuery = db
-  .select({
-    id: transactions.id,
-    type: transactions.type,
-    amount: transactions.amount,
-    currency: transactions.currency,
-    fxRate: transactions.fxRate,
-    occurredAt: transactions.occurredAt,
-    note: transactions.note,
-    accountName: accounts.name,
-    categoryName: categories.name,
-    categoryIcon: categories.icon,
-    categoryColor: categories.color,
-    payeeName: payees.name,
-    accountId: transactions.accountId,
-    counterAccountId: transactions.counterAccountId,
-    categoryId: transactions.categoryId,
-    tagNames: sql<string>`coalesce((
-      select group_concat(tg.name, ',') from transaction_tags tt
-      join tags tg on tg.id = tt.tag_id
-      where tt.transaction_id = ${transactions.id}
-    ), '')`,
-  })
-  .from(transactions)
-  .leftJoin(accounts, eq(transactions.accountId, accounts.id))
-  .leftJoin(categories, eq(transactions.categoryId, categories.id))
-  .leftJoin(payees, eq(transactions.payeeId, payees.id))
-  .orderBy(desc(transactions.occurredAt));
-
 export const transactionSummaryQuery = db
   .select({
     id: transactions.id,

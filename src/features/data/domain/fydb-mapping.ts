@@ -12,8 +12,6 @@ export const TYPE_BY_ID: Record<number, TransactionType> = {
   5: 'transfer',
 };
 
-export const CATEGORY_GROUP_UNCATEGORISED = 0;
-export const CATEGORY_GROUP_TRANSFER = 1;
 export const CATEGORY_GROUP_INCOME = 2;
 export const CATEGORY_GROUP_EXPENSE = 3;
 

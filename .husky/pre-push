@@ -2,3 +2,4 @@ bun run typecheck
 bun run lint
 bun run test
 bun run test:components
+bun run knip:deps

@@ -60,6 +60,17 @@ module.exports = defineConfig([
         { argsIgnorePattern: '^_' },
       ],
       'import/no-named-as-default-member': 'off',
+      'import/no-extraneous-dependencies': [
+        'error',
+        {
+          devDependencies: [
+            'tests/**',
+            'scripts/**',
+            '*.config.js',
+            '*.config.ts',
+          ],
+        },
+      ],
     },
   },
   {

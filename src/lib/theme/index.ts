@@ -50,6 +50,3 @@ export const useTheme = (): Palette => {
     ],
   );
 };
-
-export const useThemeColor = (color: keyof Palette): string =>
-  useTheme()[color];

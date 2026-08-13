@@ -55,9 +55,6 @@ export const vaultKey = (): Promise<Uint8Array | null> => cachedKey();
 export const vaultExpiresAt = (): Promise<string | null> =>
   readSecret(KEYS.expiresAt);
 
-export const vaultOpen = async (): Promise<boolean> =>
-  (await cachedKey()) !== null;
-
 const hold = async (key: Uint8Array, days: number): Promise<void> => {
   session = key;
 
@@ -99,18 +96,6 @@ export const createVault = async (
   await putSecret(KEYS.salt, toBase64(salt));
   await putSecret(KEYS.wrapped, seal(keyFromPassword(password, salt), key));
   await hold(key, days);
-};
-
-export const rewrapVault = async (password: string): Promise<boolean> => {
-  const key = await cachedKey();
-  if (!key) return false;
-
-  const salt = newSalt();
-
-  await putSecret(KEYS.salt, toBase64(salt));
-  await putSecret(KEYS.wrapped, seal(keyFromPassword(password, salt), key));
-
-  return true;
 };
 
 /**
