@@ -9,10 +9,7 @@ import {
   type Grain,
 } from '@/features/reports/domain/cash-flow';
 import { highlightsOf } from '@/features/reports/domain/highlights';
-import {
-  resolvePeriod,
-  type DatePeriod,
-} from '@/features/transactions/domain/period';
+import type { DayRange } from '@/features/reports/domain/report-period';
 import { useLiveData } from '@/hooks/useLiveData';
 import { baseAmount } from '@/lib/money/base-amount';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
@@ -23,7 +20,6 @@ import { useFormattingStore } from '@/store/formatting';
 
 const LEDGER = ['transactions', 'accounts', 'categories', 'payees'];
 const FAR_PAST = '1970-01-01';
-const FAR_FUTURE = '9999-12-31T23:59:59.999Z';
 
 const shifted = (from: string, to: string): { from: string; to: string } => {
   const start = Date.parse(from);
@@ -36,23 +32,20 @@ const shifted = (from: string, to: string): { from: string; to: string } => {
   };
 };
 
+const touches = (row: CategoryRow, accountId: string | null): boolean =>
+  accountId === null ||
+  row.accountId === accountId ||
+  row.counterAccountId === accountId;
+
 export const useReportData = (
-  period: DatePeriod,
+  range: DayRange,
   grain: Grain,
-  custom: { from: string | null; to: string | null } = {
-    from: null,
-    to: null,
-  },
+  accountId: string | null = null,
 ) => {
   const { t } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
-  const range = useMemo(
-    () => resolvePeriod(period, new Date(), custom),
-    [period, custom],
-  );
-  const from = range.from ?? FAR_PAST;
-  const to = range.to ?? FAR_FUTURE;
+  const { from, to } = range;
   const previous = useMemo(() => shifted(from, to), [from, to]);
 
   const { data } = useLiveData(
@@ -66,14 +59,16 @@ export const useReportData = (
 
   const openingTotal = useMemo(
     () =>
-      (accounts ?? []).reduce(
-        (total, account) =>
-          total +
-          account.openingBalance *
-            rateBetween(account.currency, baseCurrency, table),
-        0,
-      ),
-    [accounts, baseCurrency, table],
+      (accounts ?? [])
+        .filter((account) => accountId === null || account.id === accountId)
+        .reduce(
+          (total, account) =>
+            total +
+            account.openingBalance *
+              rateBetween(account.currency, baseCurrency, table),
+          0,
+        ),
+    [accounts, accountId, baseCurrency, table],
   );
 
   const { data: carried } = useLiveData(
@@ -88,8 +83,19 @@ export const useReportData = (
     [previous.from, previous.to],
   );
 
-  const rows = useMemo(() => (data ?? []) as CategoryRow[], [data]);
-  const before = useMemo(() => (earlier ?? []) as CategoryRow[], [earlier]);
+  const rows = useMemo(
+    () =>
+      ((data ?? []) as CategoryRow[]).filter((row) => touches(row, accountId)),
+    [data, accountId],
+  );
+
+  const before = useMemo(
+    () =>
+      ((earlier ?? []) as CategoryRow[]).filter((row) =>
+        touches(row, accountId),
+      ),
+    [earlier, accountId],
+  );
 
   return {
     loading: data === undefined,
@@ -117,13 +123,13 @@ export const useReportData = (
           baseCurrency,
           grain,
           ((carried ?? []) as CategoryRow[])
-            .filter((row) => row.type !== 'transfer')
+            .filter((row) => row.type !== 'transfer' && touches(row, accountId))
             .reduce(
               (total, row) => total + Number(baseAmount(row, baseCurrency)),
               openingTotal,
             ),
         ),
-      [rows, carried, baseCurrency, grain, openingTotal],
+      [rows, carried, accountId, baseCurrency, grain, openingTotal],
     ),
   };
 };

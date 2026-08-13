@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
@@ -7,32 +7,32 @@ import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
-import { Section } from '@/components/rows/Section';
-import { EmptyState } from '@/components/states/EmptyState';
-import { Card } from '@/components/ui/Card';
-import { Text } from '@/components/ui/Text';
 import { SPACE } from '@/config/spacing';
 import { tabTitleKey } from '@/config/tab-config';
-import { balanceTone } from '@/features/accounts/domain/balance-tone';
-import { AmountBar } from '@/features/reports/components/AmountBar';
-import { barPanels } from '@/features/reports/domain/panels';
-import { CategoryRing } from '@/features/reports/components/CategoryRing';
-import { MonthBars } from '@/features/reports/components/MonthBars';
-import { WorthLine } from '@/features/reports/components/WorthLine';
+import { CategoriesPanel } from '@/features/reports/components/CategoriesPanel';
+import type { CategoryKind } from '@/features/reports/components/CategoriesPanel';
+import { FlowPanel } from '@/features/reports/components/FlowPanel';
+import { OverviewPanel } from '@/features/reports/components/OverviewPanel';
+import { PeriodBar } from '@/features/reports/components/PeriodBar';
+import { ReportSettingsSheet } from '@/features/reports/components/ReportSettingsSheet';
+import { WorthPanel } from '@/features/reports/components/WorthPanel';
+import { reportTabList, showsGrain } from '@/features/reports/domain/tabs';
+import type { ReportTab } from '@/features/reports/domain/tabs';
+import type { Grain } from '@/features/reports/domain/cash-flow';
+import {
+  bucketRange,
+  grainOf,
+  labelOf,
+  newCursor,
+  rangeOf,
+  stepBy,
+  type PeriodCursor,
+  type Span,
+} from '@/features/reports/domain/report-period';
+import { useDrillDown } from '@/features/reports/hooks/useDrillDown';
 import { useReportData } from '@/features/reports/hooks/useReportData';
-import { CalendarField } from '@/components/fields/CalendarField';
-import type { TranslationKey } from '@/lib/i18n/keys';
-import { grains, type Grain } from '@/features/reports/domain/cash-flow';
-import type { DatePeriod } from '@/features/transactions/domain/period';
-import { formatMoney, formatUnsigned, microsFromRaw } from '@/lib/money';
+import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 
-const PERIODS: DatePeriod[] = ['thisMonth', 'lastMonth', 'thisYear', 'custom'];
-const GRAIN_LABELS: Record<Grain, TranslationKey> = {
-  day: 'reports.grainDay',
-  week: 'reports.grainWeek',
-  month: 'reports.grainMonth',
-  year: 'reports.grainYear',
-};
 const CARD_PADDING = 16;
 
 const ReportsScreen = () => {
@@ -42,22 +42,23 @@ const ReportsScreen = () => {
   const { width } = useWindowDimensions();
   const chartWidth = width - SPACE.screenX * 2 - CARD_PADDING * 2;
 
-  const [period, setPeriod] = useState<DatePeriod>('thisMonth');
-  const [grain, setGrain] = useState<Grain>('month');
-  const [custom, setCustom] = useState<{ from: string; to: string }>(() => {
-    const now = new Date();
-    const start = new Date(now.getFullYear(), now.getMonth() - 2, 1);
+  const [tab, setTab] = useState<ReportTab>('overview');
+  const [cursor, setCursor] = useState<PeriodCursor>(() => newCursor('month'));
+  const [accountId, setAccountId] = useState<string | null>(null);
+  const [kind, setKind] = useState<CategoryKind>('expense');
+  const [chosenGrain, setChosenGrain] = useState<Grain | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
-    return { from: start.toISOString(), to: now.toISOString() };
-  });
+  const range = useMemo(() => rangeOf(cursor), [cursor]);
+  const grain = chosenGrain ?? grainOf(cursor);
+
+  const { accountOptions } = useLedgerOptions({ kind: 'expense' });
+  const drillDown = useDrillDown();
 
   const { loading, baseCurrency, highlights, categories, flow, worth } =
-    useReportData(period, grain, custom);
+    useReportData(range, grain, accountId);
 
-  const money = (amount: number) =>
-    formatMoney(microsFromRaw(amount), baseCurrency, { locale });
-
-  const change = Number(highlights.change);
+  const accountIds = accountId ? [accountId] : undefined;
 
   return (
     <Screen
@@ -68,52 +69,21 @@ const ReportsScreen = () => {
       headerBelow={
         <Stack gap="inline">
           <Segmented
-            value={period}
-            onChange={setPeriod}
-            options={PERIODS.map((value) => ({
-              value,
-              label: t(`transactions.periods.${value}`),
+            value={tab}
+            onChange={setTab}
+            options={reportTabList.map((entry) => ({
+              value: entry.key,
+              label: t(entry.titleKey),
             }))}
           />
 
-          <Segmented
-            value={grain}
-            onChange={setGrain}
-            options={grains.map((value) => ({
-              value,
-              label: t(GRAIN_LABELS[value]),
-            }))}
+          <PeriodBar
+            label={labelOf(cursor, locale)}
+            previousLabel={t('reports.previousPeriod')}
+            nextLabel={t('reports.nextPeriod')}
+            onStep={(delta) => setCursor((current) => stepBy(current, delta))}
+            onPress={() => setSettingsOpen(true)}
           />
-
-          {period === 'custom' ? (
-            <View className="flex-row gap-2">
-              <View className="flex-1">
-                <CalendarField
-                  label={t('transactions.minAmount')}
-                  value={custom.from}
-                  locale={locale}
-                  todayLabel={t('common.today')}
-                  closeLabel={t('common.close')}
-                  onChange={(from) =>
-                    setCustom((current) => ({ ...current, from }))
-                  }
-                />
-              </View>
-
-              <View className="flex-1">
-                <CalendarField
-                  label={t('transactions.maxAmount')}
-                  value={custom.to}
-                  locale={locale}
-                  todayLabel={t('common.today')}
-                  closeLabel={t('common.close')}
-                  onChange={(to) =>
-                    setCustom((current) => ({ ...current, to }))
-                  }
-                />
-              </View>
-            </View>
-          ) : null}
         </Stack>
       }
     >
@@ -121,119 +91,91 @@ const ReportsScreen = () => {
         <View className="flex-1 items-center justify-center py-10">
           <Loader />
         </View>
-      ) : Number(highlights.spent) === 0 && flow.length === 0 ? (
-        <EmptyState
-          icon="ChartPie"
-          title={t('reports.empty')}
-          hint={t('reports.emptyHint')}
-        />
       ) : (
-        <Stack>
-          <Card>
-            <Text variant="label" tone="muted">
-              {t('reports.spentThisPeriod')}
-            </Text>
-            <Text variant="title">
-              {formatUnsigned(highlights.spent, baseCurrency, { locale })}
-            </Text>
-            <Text variant="caption">
-              {highlights.ratio === null
-                ? t('reports.nothingBefore')
-                : t(
-                    change < 0
-                      ? 'reports.moreThanBefore'
-                      : 'reports.lessThanBefore',
-                    {
-                      amount: formatUnsigned(
-                        microsFromRaw(Math.abs(change)),
-                        baseCurrency,
-                        { locale },
-                      ),
-                    },
-                  )}
-            </Text>
-          </Card>
-
-          {barPanels(highlights, categories).map((panel) => (
-            <Section key={panel.key} title={t(panel.titleKey)}>
-              {panel.key === 'spendingByCategory' ? (
-                <View className="items-center py-2">
-                  <CategoryRing
-                    data={panel.entries.slice(0, 8).map((entry) => ({
-                      name: entry.name,
-                      color: entry.color,
-                      total: Number(entry.total),
-                    }))}
-                  />
-                </View>
-              ) : null}
-
-              {panel.entries.map((entry) => (
-                <AmountBar
-                  key={entry.key}
-                  name={entry.name}
-                  icon={entry.icon}
-                  color={entry.color}
-                  amount={entry.total}
-                  share={Math.abs(Number(entry.total)) / panel.divisor}
-                  currency={baseCurrency}
-                  locale={locale}
-                />
-              ))}
-            </Section>
-          ))}
-
-          {flow.length > 0 ? (
-            <Section title={t('reports.cashFlow')}>
-              <MonthBars
-                width={chartWidth}
-                labels={flow.map((month) => month.month.slice(5))}
-                earned={flow.map((month) => Number(month.earned))}
-                spent={flow.map((month) => Number(month.spent))}
-              />
-
-              {flow.map((month) => (
-                <View
-                  key={month.month}
-                  className="flex-row items-center gap-3 border-b border-border py-2"
-                >
-                  <Text className="flex-1">{month.month}</Text>
-                  <Text variant="caption" tone="income">
-                    {money(Number(month.earned))}
-                  </Text>
-                  <Text variant="caption" tone="expense">
-                    {money(Number(month.spent))}
-                  </Text>
-                  <Text tone={balanceTone(month.net)}>
-                    {money(Number(month.net))}
-                  </Text>
-                </View>
-              ))}
-            </Section>
+        <>
+          {tab === 'overview' ? (
+            <OverviewPanel
+              highlights={highlights}
+              baseCurrency={baseCurrency}
+              locale={locale}
+              onCategory={(entry) =>
+                drillDown({
+                  range,
+                  accountIds,
+                  categoryIds: [entry.key],
+                  types: ['expense'],
+                })
+              }
+              onExpense={() =>
+                drillDown({ range, accountIds, types: ['expense'] })
+              }
+              onSeeAll={() => setTab('categories')}
+            />
           ) : null}
 
-          {worth.length > 0 ? (
-            <Section title={t('reports.netWorthOverTime')}>
-              <WorthLine
-                width={chartWidth}
-                values={worth.map((point) => Number(point.total))}
-              />
-
-              {worth.map((point) => (
-                <View
-                  key={point.month}
-                  className="flex-row items-center justify-between border-b border-border py-2"
-                >
-                  <Text>{point.month}</Text>
-                  <Text tone={balanceTone(point.total)}>
-                    {money(Number(point.total))}
-                  </Text>
-                </View>
-              ))}
-            </Section>
+          {tab === 'categories' ? (
+            <CategoriesPanel
+              sections={categories}
+              kind={kind}
+              onKindChange={setKind}
+              baseCurrency={baseCurrency}
+              locale={locale}
+              onCategory={(categoryId, chosen) =>
+                drillDown({
+                  range,
+                  accountIds,
+                  categoryIds: [categoryId],
+                  types: [chosen],
+                })
+              }
+            />
           ) : null}
-        </Stack>
+
+          {tab === 'flow' ? (
+            <FlowPanel
+              flow={flow}
+              width={chartWidth}
+              baseCurrency={baseCurrency}
+              locale={locale}
+              onBucket={(bucket) =>
+                drillDown({ range: bucketRange(bucket, grain), accountIds })
+              }
+            />
+          ) : null}
+
+          {tab === 'worth' ? (
+            <WorthPanel
+              worth={worth}
+              width={chartWidth}
+              baseCurrency={baseCurrency}
+              locale={locale}
+              onBucket={(bucket) =>
+                drillDown({ range: bucketRange(bucket, grain), accountIds })
+              }
+            />
+          ) : null}
+        </>
       )}
+
+      <ReportSettingsSheet
+        visible={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        span={cursor.span}
+        onSpanChange={(span: Span) =>
+          setCursor((current) => ({ ...current, span }))
+        }
+        custom={cursor.custom}
+        onCustomChange={(custom) =>
+          setCursor((current) => ({ ...current, custom }))
+        }
+        accountOptions={accountOptions}
+        accountId={accountId}
+        onAccountChange={setAccountId}
+        grain={grain}
+        onGrainChange={setChosenGrain}
+        showGrain={showsGrain(tab)}
+        locale={locale}
+      />
     </Screen>
   );
 };
