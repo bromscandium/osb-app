@@ -28,6 +28,7 @@ import { tabTitleKey } from '@/config/tab-config';
 import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
+import { useClosable } from '@/hooks/useClosable';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
@@ -42,7 +43,8 @@ const BudgetsScreen = () => {
   const { t, i18n } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
-  const [draft, setDraft] = useState<BudgetDraft | null>(null);
+  const editor = useClosable<BudgetDraft>();
+  const draft = editor.shown;
   const [query, setQuery] = useState('');
 
   const { data: budgets } = useLiveQuery(budgetListQuery);
@@ -111,7 +113,7 @@ const BudgetsScreen = () => {
               daysLeft={item.left}
               accountName={item.accountName}
               onPress={() =>
-                setDraft({
+                editor.open({
                   id: item.id,
                   categoryId: item.categoryId,
                   accountId: item.accountId,
@@ -131,14 +133,14 @@ const BudgetsScreen = () => {
         clearLabel={t('common.close')}
         createLabel={t('budgets.new')}
         onChange={setQuery}
-        onCreate={() => setDraft(emptyDraft(baseCurrency))}
+        onCreate={() => editor.open(emptyDraft(baseCurrency))}
       />
 
       {draft ? (
         <BudgetEditor
-          visible
+          visible={editor.visible}
           draft={draft}
-          onClose={() => setDraft(null)}
+          onClose={() => editor.close()}
           onSubmit={async (values) => {
             if (draft.id) await updateBudget(draft.id, values);
             else await createBudget(values);

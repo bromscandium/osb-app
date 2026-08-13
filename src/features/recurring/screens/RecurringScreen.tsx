@@ -28,6 +28,7 @@ import {
 } from '@/lib/db/repositories/recurrences';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
+import { useClosable } from '@/hooks/useClosable';
 
 const emptyDraft = (): RecurrenceDraft => ({
   id: null,
@@ -60,7 +61,8 @@ const RecurringScreen = () => {
       .includes(needle);
   });
 
-  const [draft, setDraft] = useState<RecurrenceDraft | null>(null);
+  const editor = useClosable<RecurrenceDraft>();
+  const draft = editor.shown;
 
   return (
     <Screen
@@ -87,7 +89,7 @@ const RecurringScreen = () => {
                 accessibilityRole="button"
                 accessibilityLabel={template.note ?? item.frequency}
                 onPress={() =>
-                  setDraft({
+                  editor.open({
                     id: item.id,
                     type: template.type,
                     amount: String(Math.abs(template.amount) / 1_000_000),
@@ -159,14 +161,14 @@ const RecurringScreen = () => {
         clearLabel={t('common.close')}
         createLabel={t('recurring.new')}
         onChange={setQuery}
-        onCreate={() => setDraft(emptyDraft())}
+        onCreate={() => editor.open(emptyDraft())}
       />
 
       {draft ? (
         <RecurrenceEditor
-          visible
+          visible={editor.visible}
           draft={draft}
-          onClose={() => setDraft(null)}
+          onClose={() => editor.close()}
           onSubmit={async (values) => {
             if (draft.id) await updateRecurrence(draft.id, values);
             else await createRecurrence(values);

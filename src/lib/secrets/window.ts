@@ -25,13 +25,26 @@ export const hoursLeft = (expiresAt: string | null, now: Date): number => {
   return Math.max(0, Math.ceil((at - now.getTime()) / HOUR));
 };
 
-export const warnAt = (expiresAt: string | null): string | null => {
+const SOONEST_WARNING_MS = 60_000;
+
+/**
+ * A day before the window shuts, unless the window is shorter than that: then
+ * the warning is due the moment it is set, and a warning nobody schedules is
+ * the same as no warning at all.
+ */
+export const warnAt = (
+  expiresAt: string | null,
+  now: Date = new Date(),
+): string | null => {
   if (!expiresAt) return null;
 
   const at = Date.parse(expiresAt);
   if (!Number.isFinite(at)) return null;
 
-  return new Date(at - WARN_HOURS * HOUR).toISOString();
+  const soonest = now.getTime() + SOONEST_WARNING_MS;
+  const when = Math.max(at - WARN_HOURS * HOUR, soonest);
+
+  return when < at ? new Date(when).toISOString() : null;
 };
 
 export const clampWindow = (value: number): number => {

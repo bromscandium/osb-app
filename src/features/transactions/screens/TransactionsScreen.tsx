@@ -11,6 +11,7 @@ import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { tabTitleKey } from '@/config/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { Loader } from '@/components/feedback/Loader';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import {
@@ -39,6 +40,7 @@ const TransactionsScreen = () => {
 
   const {
     rows: visible,
+    loading,
     total,
     accountNames,
     showMore,
@@ -72,7 +74,11 @@ const TransactionsScreen = () => {
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('index'))}
     >
-      {sections.length === 0 ? (
+      {loading ? (
+        <View className="flex-1 items-center justify-center">
+          <Loader />
+        </View>
+      ) : sections.length === 0 ? (
         <EmptyState
           icon="Receipt"
           title={

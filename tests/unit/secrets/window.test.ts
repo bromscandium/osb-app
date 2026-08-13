@@ -42,12 +42,26 @@ describe('the window a password buys', () => {
   });
 
   it('warns a day before it shuts', () => {
-    expect(warnAt('2026-08-20T12:00:00.000Z')).toBe('2026-08-19T12:00:00.000Z');
+    expect(warnAt('2026-08-20T12:00:00.000Z', now)).toBe(
+      '2026-08-19T12:00:00.000Z',
+    );
+  });
+
+  it('still warns when the window is shorter than a day', () => {
+    const at = warnAt(expiryFrom(now, 1), now);
+
+    expect(at).toBe('2026-08-13T12:01:00.000Z');
+  });
+
+  it('says nothing when the window shuts before a warning could land', () => {
+    expect(
+      warnAt(new Date(now.getTime() + 30_000).toISOString(), now),
+    ).toBeNull();
   });
 
   it('has nothing to warn about with no window', () => {
-    expect(warnAt(null)).toBeNull();
-    expect(warnAt('rubbish')).toBeNull();
+    expect(warnAt(null, now)).toBeNull();
+    expect(warnAt('rubbish', now)).toBeNull();
   });
 
   it('takes any whole number of days a person types', () => {
