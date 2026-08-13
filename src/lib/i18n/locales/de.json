@@ -283,7 +283,11 @@
     "encrypt": "Mit Passwort",
     "encryptHint": "Ohne Passwort lässt sich die Kopie nicht öffnen. Vergessen heißt verloren.",
     "sealed": "Mit Passwort",
-    "wrongPassword": "Falsches Passwort"
+    "wrongPassword": "Falsches Passwort",
+    "passphrase": "Passwort der Sicherung",
+    "passphraseHint": "Mindestens {{count}} Zeichen. Nicht die App-Sperre — eine PIN wäre an einer kopierten Datei in Minuten geraten.",
+    "passphraseAgain": "Passwort wiederholen",
+    "passphraseWarning": "Es lässt sich nicht wiederherstellen. Verloren heißt Kopie verloren."
   },
   "importExport": {
     "empty": "Noch nichts importiert",

@@ -283,7 +283,11 @@
     "encrypt": "Parola altında",
     "encryptHint": "Parola olmadan kopya açılmaz. Unutursan gider.",
     "sealed": "Parola korumalı",
-    "wrongPassword": "Parola yanlış"
+    "wrongPassword": "Parola yanlış",
+    "passphrase": "Yedek parolası",
+    "passphraseHint": "En az {{count}} karakter. Bu uygulama kilidi değil — kopyalanmış bir dosyada PIN dakikalar içinde tahmin edilir.",
+    "passphraseAgain": "Parolayı tekrarla",
+    "passphraseWarning": "Geri getirilemez. Kaybedersen kopya da gider."
   },
   "importExport": {
     "empty": "Henüz bir şey alınmadı",

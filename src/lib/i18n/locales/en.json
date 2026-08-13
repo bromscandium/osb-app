@@ -283,7 +283,11 @@
     "encrypt": "Under a password",
     "encryptHint": "The copy will not open without it. Forget it and it is gone.",
     "sealed": "Password protected",
-    "wrongPassword": "Wrong password"
+    "wrongPassword": "Wrong password",
+    "passphrase": "Backup password",
+    "passphraseHint": "At least {{count}} characters. This is separate from the app lock — a PIN would be guessed in minutes on a file someone can copy.",
+    "passphraseAgain": "Repeat the password",
+    "passphraseWarning": "Nobody can recover this. Lose it and the copy is gone."
   },
   "importExport": {
     "empty": "Nothing imported yet",

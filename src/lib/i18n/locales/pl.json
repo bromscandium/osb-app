@@ -289,7 +289,11 @@
     "encrypt": "Pod hasłem",
     "encryptHint": "Bez hasła kopia się nie otworzy. Zapomnisz — przepadła.",
     "sealed": "Chronione hasłem",
-    "wrongPassword": "Błędne hasło"
+    "wrongPassword": "Błędne hasło",
+    "passphrase": "Hasło kopii",
+    "passphraseHint": "Co najmniej {{count}} znaków. To nie blokada aplikacji — PIN na skopiowanym pliku zgadnie się w minuty.",
+    "passphraseAgain": "Powtórz hasło",
+    "passphraseWarning": "Nie da się go odzyskać. Stracisz je — stracisz kopię."
   },
   "importExport": {
     "empty": "Nic jeszcze nie zaimportowano",

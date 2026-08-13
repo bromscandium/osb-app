@@ -289,7 +289,11 @@
     "encrypt": "Pod heslom",
     "encryptHint": "Bez hesla sa kópia neotvorí. Zabudneš — stratíš.",
     "sealed": "Chránené heslom",
-    "wrongPassword": "Nesprávne heslo"
+    "wrongPassword": "Nesprávne heslo",
+    "passphrase": "Heslo zálohy",
+    "passphraseHint": "Aspoň {{count}} znakov. Nie je to zámok aplikácie — PIN by sa na skopírovanom súbore uhádol za minúty.",
+    "passphraseAgain": "Zopakuj heslo",
+    "passphraseWarning": "Nedá sa obnoviť. Ak ho stratíš, stratíš aj kópiu."
   },
   "importExport": {
     "empty": "Zatiaľ nič naimportované",

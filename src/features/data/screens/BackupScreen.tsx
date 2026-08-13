@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -12,7 +12,7 @@ import { ToggleRow } from '@/components/rows/ToggleRow';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { SecretPrompt } from '@/features/security/components/SecretPrompt';
+import { PassphrasePrompt } from '@/features/data/components/PassphrasePrompt';
 import {
   backupBundle,
   createBackup,
@@ -31,7 +31,6 @@ import {
   reloadAfterRestore,
   restoreBackup,
 } from '@/features/data/domain/restore';
-import { getLockSettings } from '@/features/security/domain/lock';
 import { formatBytes } from '@/lib/format/bytes';
 
 type Asking = { entry: BackupEntry | null } | null;
@@ -40,23 +39,11 @@ const BackupScreen = () => {
   const { t, i18n } = useTranslation();
   const toast = useToast();
 
-  const [entries, setEntries] = useState<BackupEntry[]>([]);
+  const [entries, setEntries] = useState<BackupEntry[]>(() => listBackups());
   const [busy, setBusy] = useState(false);
-  const [locked, setLocked] = useState(false);
   const [sealing, setSealing] = useState(false);
   const [asking, setAsking] = useState<Asking>(null);
   const [sharing, setSharing] = useState<BackupEntry | null>(null);
-
-  useEffect(() => {
-    const load = async () => {
-      setEntries(listBackups());
-
-      const settings = await getLockSettings();
-      setLocked(settings.lockEnabled && settings.hasSecret);
-    };
-
-    void load();
-  }, []);
 
   const run = async (task: () => Promise<string | null>) => {
     setBusy(true);
@@ -126,11 +113,9 @@ const BackupScreen = () => {
     <DrawerScreen scroll title={t('settings.backup')}>
       <BusyOverlay visible={busy} />
 
-      <SecretPrompt
+      <PassphrasePrompt
         visible={asking !== null}
-        title={t('backup.encrypt')}
-        hint={t('backup.encryptHint')}
-        confirmLabel={t('common.confirm')}
+        confirming={asking?.entry === null}
         onCancel={() => setAsking(null)}
         onConfirm={answered}
       />
@@ -167,7 +152,7 @@ const BackupScreen = () => {
             />
 
             <Button
-              disabled={busy || (sealing && !locked)}
+              disabled={busy}
               label={t('backup.now')}
               onPress={() => {
                 if (sealing) {

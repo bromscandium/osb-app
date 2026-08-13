@@ -283,7 +283,11 @@
     "encrypt": "Jelszóval",
     "encryptHint": "A másolat enélkül nem nyílik meg. Elfelejted, elveszett.",
     "sealed": "Jelszóval védett",
-    "wrongPassword": "Hibás jelszó"
+    "wrongPassword": "Hibás jelszó",
+    "passphrase": "A mentés jelszava",
+    "passphraseHint": "Legalább {{count}} karakter. Ez nem az alkalmazás zárja — egy PIN percek alatt kitalálható egy lemásolt fájlon.",
+    "passphraseAgain": "Ismételd meg a jelszót",
+    "passphraseWarning": "Nem állítható vissza. Ha elveszik, a mentés is elveszik."
   },
   "importExport": {
     "empty": "Még nincs behozott adat",

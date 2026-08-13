@@ -283,7 +283,11 @@
     "encrypt": "Under lösenord",
     "encryptHint": "Kopian öppnas inte utan det. Glömmer du det är den borta.",
     "sealed": "Lösenordsskyddad",
-    "wrongPassword": "Fel lösenord"
+    "wrongPassword": "Fel lösenord",
+    "passphrase": "Lösenord för kopian",
+    "passphraseHint": "Minst {{count}} tecken. Detta är inte applåset — en pinkod skulle gissas på minuter i en kopierad fil.",
+    "passphraseAgain": "Upprepa lösenordet",
+    "passphraseWarning": "Det går inte att återskapa. Förlorat lösenord, förlorad kopia."
   },
   "importExport": {
     "empty": "Inget importerat ännu",

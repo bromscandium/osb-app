@@ -286,7 +286,11 @@
     "encrypt": "Sous mot de passe",
     "encryptHint": "La copie ne s’ouvrira pas sans lui. L’oublier, c’est la perdre.",
     "sealed": "Protégée",
-    "wrongPassword": "Mot de passe incorrect"
+    "wrongPassword": "Mot de passe incorrect",
+    "passphrase": "Mot de passe de la sauvegarde",
+    "passphraseHint": "Au moins {{count}} caractères. Ce n'est pas le verrou de l'app : un code PIN serait deviné en minutes sur un fichier copié.",
+    "passphraseAgain": "Répète le mot de passe",
+    "passphraseWarning": "Il est irrécupérable. Perdu, la copie est perdue."
   },
   "importExport": {
     "empty": "Rien d’importé pour l’instant",

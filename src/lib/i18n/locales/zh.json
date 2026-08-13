@@ -280,7 +280,11 @@
     "encrypt": "用密码保护",
     "encryptHint": "没有密码就打不开副本。忘了就没了。",
     "sealed": "已加密",
-    "wrongPassword": "密码不正确"
+    "wrongPassword": "密码不正确",
+    "passphrase": "备份密码",
+    "passphraseHint": "至少 {{count}} 个字符。这与应用锁无关——文件一旦被复制，PIN 几分钟就能被猜出。",
+    "passphraseAgain": "再输入一次密码",
+    "passphraseWarning": "无法找回。密码丢了，备份就没了。"
   },
   "importExport": {
     "empty": "还没导入任何东西",

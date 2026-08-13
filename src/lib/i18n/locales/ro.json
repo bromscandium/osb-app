@@ -286,7 +286,11 @@
     "encrypt": "Sub parolă",
     "encryptHint": "Copia nu se va deschide fără ea. O uiți, o pierzi.",
     "sealed": "Protejată",
-    "wrongPassword": "Parolă greșită"
+    "wrongPassword": "Parolă greșită",
+    "passphrase": "Parola copiei",
+    "passphraseHint": "Cel puțin {{count}} caractere. Nu e blocarea aplicației — un PIN ar fi ghicit în minute pe un fișier copiat.",
+    "passphraseAgain": "Repetă parola",
+    "passphraseWarning": "Nu poate fi recuperată. Dacă o pierzi, pierzi copia."
   },
   "importExport": {
     "empty": "Încă nu s-a importat nimic",

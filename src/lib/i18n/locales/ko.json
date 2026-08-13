@@ -280,7 +280,11 @@
     "encrypt": "비밀번호로 보호",
     "encryptHint": "비밀번호 없이는 사본을 열 수 없습니다. 잊으면 잃습니다.",
     "sealed": "비밀번호 보호됨",
-    "wrongPassword": "비밀번호가 틀립니다"
+    "wrongPassword": "비밀번호가 틀립니다",
+    "passphrase": "백업 비밀번호",
+    "passphraseHint": "{{count}}자 이상. 앱 잠금과는 별개입니다. 복사된 파일에서 PIN은 몇 분이면 뚫립니다.",
+    "passphraseAgain": "비밀번호 다시 입력",
+    "passphraseWarning": "복구할 수 없습니다. 잃어버리면 백업도 사라집니다."
   },
   "importExport": {
     "empty": "아직 가져온 것이 없습니다",

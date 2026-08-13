@@ -280,7 +280,11 @@
     "encrypt": "パスワードで保護",
     "encryptHint": "これがないとコピーは開けません。忘れれば失われます。",
     "sealed": "パスワード保護あり",
-    "wrongPassword": "パスワードが違います"
+    "wrongPassword": "パスワードが違います",
+    "passphrase": "バックアップのパスワード",
+    "passphraseHint": "{{count}} 文字以上。アプリのロックとは別です。コピーされたファイル上では PIN は数分で破られます。",
+    "passphraseAgain": "パスワードをもう一度",
+    "passphraseWarning": "復元できません。失えばコピーも失われます。"
   },
   "importExport": {
     "empty": "まだ何も取り込んでいません",

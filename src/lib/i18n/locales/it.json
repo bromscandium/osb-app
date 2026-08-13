@@ -286,7 +286,11 @@
     "encrypt": "Sotto password",
     "encryptHint": "La copia non si aprirà senza. Dimenticarla è perderla.",
     "sealed": "Protetto",
-    "wrongPassword": "Password errata"
+    "wrongPassword": "Password errata",
+    "passphrase": "Password del backup",
+    "passphraseHint": "Almeno {{count}} caratteri. Non è il blocco dell'app: un PIN verrebbe indovinato in minuti su un file copiato.",
+    "passphraseAgain": "Ripeti la password",
+    "passphraseWarning": "Non è recuperabile. Se la perdi, perdi la copia."
   },
   "importExport": {
     "empty": "Ancora nulla importato",

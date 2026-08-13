@@ -283,7 +283,11 @@
     "encrypt": "Met wachtwoord",
     "encryptHint": "Zonder wachtwoord gaat de kopie niet open. Vergeten is kwijt.",
     "sealed": "Beveiligd",
-    "wrongPassword": "Verkeerd wachtwoord"
+    "wrongPassword": "Verkeerd wachtwoord",
+    "passphrase": "Wachtwoord van de back-up",
+    "passphraseHint": "Minstens {{count}} tekens. Dit is niet de app-vergrendeling — een pincode wordt op een gekopieerd bestand in minuten geraden.",
+    "passphraseAgain": "Herhaal het wachtwoord",
+    "passphraseWarning": "Het is niet te herstellen. Kwijt is de kopie kwijt."
   },
   "importExport": {
     "empty": "Nog niets geïmporteerd",

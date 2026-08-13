@@ -6,7 +6,15 @@ export const KEY_BYTES = 32;
 export const NONCE_BYTES = 24;
 const SALT_BYTES = 16;
 
-const SCRYPT = { N: 2 ** 15, r: 8, p: 1, dkLen: KEY_BYTES };
+export interface ScryptParams {
+  N: number;
+  r: number;
+  p: number;
+}
+
+export const SCRYPT_DEFAULTS: ScryptParams = { N: 2 ** 15, r: 8, p: 1 };
+
+const SCRYPT = { ...SCRYPT_DEFAULTS, dkLen: KEY_BYTES };
 
 const toBytes = (text: string): Uint8Array =>
   Uint8Array.from(text, (character) => character.charCodeAt(0));
@@ -32,8 +40,12 @@ export const newKey = (): Uint8Array => randomBytes(KEY_BYTES);
 export const keyFromPassword = (
   password: string,
   salt: Uint8Array,
+  params: ScryptParams = SCRYPT_DEFAULTS,
 ): Uint8Array =>
-  scrypt(new TextEncoder().encode(password.normalize('NFKC')), salt, SCRYPT);
+  scrypt(new TextEncoder().encode(password.normalize('NFKC')), salt, {
+    ...params,
+    dkLen: KEY_BYTES,
+  });
 
 export const keyFromPasswordSlowly = (
   password: string,

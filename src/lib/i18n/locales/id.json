@@ -280,7 +280,11 @@
     "encrypt": "Dengan kata sandi",
     "encryptHint": "Salinan tak akan terbuka tanpanya. Lupa berarti hilang.",
     "sealed": "Dilindungi sandi",
-    "wrongPassword": "Kata sandi salah"
+    "wrongPassword": "Kata sandi salah",
+    "passphrase": "Kata sandi cadangan",
+    "passphraseHint": "Minimal {{count}} karakter. Ini bukan kunci aplikasi — PIN pada berkas yang bisa disalin akan tertebak dalam hitungan menit.",
+    "passphraseAgain": "Ulangi kata sandi",
+    "passphraseWarning": "Tidak bisa dipulihkan. Hilang berarti cadangan hilang."
   },
   "importExport": {
     "empty": "Belum ada yang diimpor",

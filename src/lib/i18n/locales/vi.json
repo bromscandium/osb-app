@@ -280,7 +280,11 @@
     "encrypt": "Có mật khẩu",
     "encryptHint": "Không có mật khẩu thì không mở được bản sao. Quên là mất.",
     "sealed": "Được bảo vệ",
-    "wrongPassword": "Sai mật khẩu"
+    "wrongPassword": "Sai mật khẩu",
+    "passphrase": "Mật khẩu bản sao lưu",
+    "passphraseHint": "Ít nhất {{count}} ký tự. Đây không phải khoá ứng dụng — mã PIN trên tệp đã sao chép sẽ bị dò ra trong vài phút.",
+    "passphraseAgain": "Nhập lại mật khẩu",
+    "passphraseWarning": "Không thể khôi phục. Mất mật khẩu là mất bản sao."
   },
   "importExport": {
     "empty": "Chưa nhập gì cả",

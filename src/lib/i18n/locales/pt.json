@@ -286,7 +286,11 @@
     "encrypt": "Sob palavra-passe",
     "encryptHint": "A cópia não abrirá sem ela. Esquecê-la é perdê-la.",
     "sealed": "Protegida",
-    "wrongPassword": "Palavra-passe errada"
+    "wrongPassword": "Palavra-passe errada",
+    "passphrase": "Palavra-passe da cópia",
+    "passphraseHint": "Pelo menos {{count}} caracteres. Não é o bloqueio da app — um PIN seria adivinhado em minutos num ficheiro copiado.",
+    "passphraseAgain": "Repete a palavra-passe",
+    "passphraseWarning": "Não pode ser recuperada. Se a perderes, perdes a cópia."
   },
   "importExport": {
     "empty": "Ainda não foi importado nada",
