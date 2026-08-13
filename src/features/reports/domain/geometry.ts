@@ -92,29 +92,49 @@ export const slicesOf = (values: readonly number[]): Slice[] => {
   });
 };
 
+const FULL = Math.PI * 2;
+
+const at = (angle: number, distance: number, centre: number): Point => ({
+  x: centre + Math.cos(angle) * distance,
+  y: centre + Math.sin(angle) * distance,
+});
+
+const place = (point: Point): string =>
+  `${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
+
+/**
+ * A sweep of a full turn ends where it began, and SVG draws nothing at all for
+ * such an arc. A ring of one category is exactly that, so a whole circle is
+ * drawn as two half turns instead.
+ */
 export const arcPath = (
   slice: Slice,
   radius: number,
   thickness: number,
 ): string => {
   const inner = radius - thickness;
-  const sweep = slice.end - slice.start >= Math.PI ? 1 : 0;
+  const swept = slice.end - slice.start;
+  const half = slice.start + Math.PI;
 
-  const at = (angle: number, distance: number): Point => ({
-    x: radius + Math.cos(angle) * distance,
-    y: radius + Math.sin(angle) * distance,
-  });
+  if (swept >= FULL - 0.0001) {
+    return [
+      `M${place(at(slice.start, radius, radius))}`,
+      `A${radius} ${radius} 0 1 1 ${place(at(half, radius, radius))}`,
+      `A${radius} ${radius} 0 1 1 ${place(at(slice.start, radius, radius))}`,
+      `M${place(at(slice.start, inner, radius))}`,
+      `A${inner} ${inner} 0 1 0 ${place(at(half, inner, radius))}`,
+      `A${inner} ${inner} 0 1 0 ${place(at(slice.start, inner, radius))}`,
+      'Z',
+    ].join(' ');
+  }
 
-  const outerStart = at(slice.start, radius);
-  const outerEnd = at(slice.end, radius);
-  const innerEnd = at(slice.end, inner);
-  const innerStart = at(slice.start, inner);
+  const large = swept >= Math.PI ? 1 : 0;
 
   return [
-    `M${outerStart.x.toFixed(2)} ${outerStart.y.toFixed(2)}`,
-    `A${radius} ${radius} 0 ${sweep} 1 ${outerEnd.x.toFixed(2)} ${outerEnd.y.toFixed(2)}`,
-    `L${innerEnd.x.toFixed(2)} ${innerEnd.y.toFixed(2)}`,
-    `A${inner} ${inner} 0 ${sweep} 0 ${innerStart.x.toFixed(2)} ${innerStart.y.toFixed(2)}`,
+    `M${place(at(slice.start, radius, radius))}`,
+    `A${radius} ${radius} 0 ${large} 1 ${place(at(slice.end, radius, radius))}`,
+    `L${place(at(slice.end, inner, radius))}`,
+    `A${inner} ${inner} 0 ${large} 0 ${place(at(slice.start, inner, radius))}`,
     'Z',
   ].join(' ');
 };

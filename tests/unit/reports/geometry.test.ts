@@ -132,3 +132,19 @@ describe('a ring', () => {
     expect(path).toContain('A38 38');
   });
 });
+
+describe('a ring of one', () => {
+  it('draws a whole circle as two half turns, which SVG will render', () => {
+    const [slice] = slicesOf([-50]);
+    const path = arcPath(slice!, 50, 12);
+
+    expect(path.split('A50 50')).toHaveLength(3);
+    expect(path.split('A38 38')).toHaveLength(3);
+  });
+
+  it('still draws a partial slice as one arc', () => {
+    const [slice] = slicesOf([-25, -75]);
+
+    expect(arcPath(slice!, 50, 12).split('A50 50')).toHaveLength(2);
+  });
+});
