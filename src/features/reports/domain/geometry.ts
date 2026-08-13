@@ -16,11 +16,6 @@ export interface Slice {
 
 const TAU = Math.PI * 2;
 
-/**
- * Where a value sits between the smallest and the largest, from zero at the
- * bottom to one at the top. A row of equal values sits at the top rather than
- * collapsing to nothing, which is what a bare division by the range would do.
- */
 export const scaleOf = (values: readonly number[]) => {
   const low = Math.min(0, ...values);
   const high = Math.max(0, ...values);
@@ -92,8 +87,6 @@ export const slicesOf = (values: readonly number[]): Slice[] => {
   });
 };
 
-const FULL = Math.PI * 2;
-
 const at = (angle: number, distance: number, centre: number): Point => ({
   x: centre + Math.cos(angle) * distance,
   y: centre + Math.sin(angle) * distance,
@@ -102,11 +95,6 @@ const at = (angle: number, distance: number, centre: number): Point => ({
 const place = (point: Point): string =>
   `${point.x.toFixed(2)} ${point.y.toFixed(2)}`;
 
-/**
- * A sweep of a full turn ends where it began, and SVG draws nothing at all for
- * such an arc. A ring of one category is exactly that, so a whole circle is
- * drawn as two half turns instead.
- */
 export const arcPath = (
   slice: Slice,
   radius: number,
@@ -116,7 +104,7 @@ export const arcPath = (
   const swept = slice.end - slice.start;
   const half = slice.start + Math.PI;
 
-  if (swept >= FULL - 0.0001) {
+  if (swept >= TAU - 0.0001) {
     return [
       `M${place(at(slice.start, radius, radius))}`,
       `A${radius} ${radius} 0 1 1 ${place(at(half, radius, radius))}`,

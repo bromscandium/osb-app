@@ -1,6 +1,7 @@
 import * as Crypto from 'expo-crypto';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { dropSecret, putSecret, readSecret, wipeKeys } from '@/lib/secrets';
+import { keyFromPassword, toBase64 } from '@/lib/secrets/cipher';
 
 import {
   clampWipeAfter,
@@ -43,11 +44,25 @@ const readFlag = async (key: string): Promise<boolean> =>
 const writeFlag = (key: string, value: boolean): Promise<void> =>
   putSecret(key, String(value));
 
-const hash = (secret: string, salt: string): Promise<string> =>
+const SLOW = 'scrypt:';
+
+const legacyHash = (secret: string, salt: string): Promise<string> =>
   Crypto.digestStringAsync(
     Crypto.CryptoDigestAlgorithm.SHA256,
     `${salt}:${secret}`,
   );
+
+const hash = (secret: string, salt: string): string =>
+  `${SLOW}${toBase64(keyFromPassword(secret, new TextEncoder().encode(salt)))}`;
+
+const matches = async (
+  candidate: string,
+  salt: string,
+  stored: string,
+): Promise<boolean> =>
+  stored.startsWith(SLOW)
+    ? hash(candidate, salt) === stored
+    : (await legacyHash(candidate, salt)) === stored;
 
 export const getBiometricSupport = async (): Promise<BiometricSupport> => {
   const [available, enrolled] = await Promise.all([
@@ -84,7 +99,7 @@ export const setSecret = async (
   const salt = Crypto.randomUUID();
 
   await putSecret(KEYS.salt, salt);
-  await putSecret(KEYS.secret, await hash(secret, salt));
+  await putSecret(KEYS.secret, hash(secret, salt));
   await putSecret(KEYS.kind, kind);
   await writeFlag(KEYS.lockEnabled, true);
 };
@@ -131,10 +146,15 @@ export const verifySecret = async (candidate: string): Promise<boolean> => {
     return false;
   }
 
-  const matches = (await hash(candidate, salt)) === stored;
+  const accepted = await matches(candidate, salt, stored);
 
-  if (matches) await clearAttempts();
-  else {
+  if (accepted) {
+    await clearAttempts();
+    if (!stored.startsWith(SLOW)) {
+      await putSecret(KEYS.secret, hash(candidate, salt));
+    }
+  }
+  if (!accepted) {
     const failures = attempts.failures + 1;
     await writeAttempts({ failures, lastFailureAt: Date.now() });
 
@@ -143,7 +163,7 @@ export const verifySecret = async (candidate: string): Promise<boolean> => {
     }
   }
 
-  return matches;
+  return accepted;
 };
 
 export const clearSecret = async (): Promise<void> => {

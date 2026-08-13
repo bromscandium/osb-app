@@ -1,6 +1,6 @@
 export const DEFAULT_WINDOW = 7;
 export const MAX_WINDOW = 365;
-export const WARN_HOURS = 24;
+const WARN_HOURS = 24;
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -27,11 +27,6 @@ export const hoursLeft = (expiresAt: string | null, now: Date): number => {
 
 const SOONEST_WARNING_MS = 60_000;
 
-/**
- * A day before the window shuts, unless the window is shorter than that: then
- * the warning is due the moment it is set, and a warning nobody schedules is
- * the same as no warning at all.
- */
 export const warnAt = (
   expiresAt: string | null,
   now: Date = new Date(),

@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { SearchBar } from '@/components/choice/SearchBar';
+import { useRatesStore } from '@/store/rates';
+import { useFormattingStore } from '@/store/formatting';
 import { useToast } from '@/components/overlays/Toast';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
@@ -139,7 +141,11 @@ const RecurringScreen = () => {
                       variant="ghost"
                       label={t('recurring.runNow')}
                       onPress={() => {
-                        void postDueRecurrences().then((summary) =>
+                        void postDueRecurrences(
+                          new Date(),
+                          useRatesStore.getState().table,
+                          useFormattingStore.getState().baseCurrency,
+                        ).then((summary) =>
                           toast(
                             t('recurring.posted', { count: summary.posted }),
                             'success',

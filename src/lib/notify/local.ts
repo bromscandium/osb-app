@@ -1,7 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-export const CHANNEL = 'osb';
+const CHANNEL = 'osb';
 
 let asked: boolean | null = null;
 

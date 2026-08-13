@@ -89,13 +89,8 @@ export interface RolloverInput {
   rollover: boolean;
 }
 
-/**
- * What is actually available this period. An unspent remainder carries forward
- * when the budget says so; an overspend carries forward too, because a limit
- * that forgives itself every month is not a limit.
- */
 export const availableLimit = (input: RolloverInput): number => {
   if (!input.rollover) return input.limit;
 
-  return Math.max(0, input.limit + (input.limit - Math.abs(input.spentBefore)));
+  return input.limit + (input.limit - Math.abs(input.spentBefore));
 };

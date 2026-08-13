@@ -22,6 +22,7 @@ const KEYS = {
 } as const;
 
 let session: Uint8Array | null = null;
+let sessionUntil: string | null = null;
 
 export const vaultExists = async (): Promise<boolean> =>
   (await readSecret(KEYS.wrapped)) !== null;
@@ -34,7 +35,10 @@ export const vaultWindow = async (): Promise<number> => {
 };
 
 const cachedKey = async (): Promise<Uint8Array | null> => {
-  if (session) return session;
+  if (session && isOpen(sessionUntil, new Date())) return session;
+
+  session = null;
+  sessionUntil = null;
 
   const expiresAt = await readSecret(KEYS.expiresAt);
   if (!isOpen(expiresAt, new Date())) {
@@ -46,6 +50,7 @@ const cachedKey = async (): Promise<Uint8Array | null> => {
   if (!stored) return null;
 
   session = fromBase64(stored);
+  sessionUntil = expiresAt;
 
   return session;
 };
@@ -56,15 +61,19 @@ export const vaultExpiresAt = (): Promise<string | null> =>
   readSecret(KEYS.expiresAt);
 
 const hold = async (key: Uint8Array, days: number): Promise<void> => {
+  const until = expiryFrom(new Date(), days);
+
   session = key;
+  sessionUntil = until;
 
   await putSecret(KEYS.cached, toBase64(key));
-  await putSecret(KEYS.expiresAt, expiryFrom(new Date(), days));
+  await putSecret(KEYS.expiresAt, until);
   await putSecret(KEYS.days, String(days));
 };
 
 export const lockVault = async (): Promise<void> => {
   session = null;
+  sessionUntil = null;
 
   await dropSecret(KEYS.cached);
   await dropSecret(KEYS.expiresAt);
@@ -98,12 +107,9 @@ export const createVault = async (
   await hold(key, days);
 };
 
-/**
- * Destroying is deliberately easier than reading. A person who fears their
- * phone is gone should not have to remember a password to burn what is on it.
- */
 export const wipeKeys = async (): Promise<void> => {
   session = null;
+  sessionUntil = null;
 
   await Promise.all([
     ...KEY_SLOTS.map((slot) => dropSecret(slot.id)),

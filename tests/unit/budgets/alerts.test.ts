@@ -33,8 +33,14 @@ describe('a budget stage', () => {
     expect(stageOf(budget({ spent: toMicros(-600) }))).toBe('over');
   });
 
-  it('says nothing about a budget of nothing', () => {
-    expect(stageOf(budget({ limit: 0 }))).toBe('none');
+  it('says nothing about a budget of nothing that nothing was spent on', () => {
+    expect(stageOf(budget({ limit: 0, spent: toMicros(0) }))).toBe('none');
+  });
+
+  it('calls a budget swallowed by last period over, not quiet', () => {
+    expect(stageOf(budget({ limit: -4000, spent: toMicros(-10) }))).toBe(
+      'over',
+    );
   });
 });
 

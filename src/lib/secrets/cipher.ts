@@ -4,7 +4,7 @@ import { randomBytes } from '@noble/ciphers/utils.js';
 
 export const KEY_BYTES = 32;
 export const NONCE_BYTES = 24;
-export const SALT_BYTES = 16;
+const SALT_BYTES = 16;
 
 const SCRYPT = { N: 2 ** 15, r: 8, p: 1, dkLen: KEY_BYTES };
 

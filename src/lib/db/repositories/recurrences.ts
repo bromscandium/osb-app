@@ -8,8 +8,10 @@ import {
   type TransactionType,
 } from '@/lib/db';
 import { newId } from '@/lib/id';
-import { toMicros } from '@/lib/money';
+import { microsFromRaw, toMicros } from '@/lib/money';
 import { todayIso } from '@/lib/time';
+import type { RateTable } from '@/features/rates/domain/api';
+import { heldAmounts } from '@/lib/db/repositories/transactions';
 import {
   dueRuns,
   nextRunAfter,
@@ -91,6 +93,8 @@ export interface PostedSummary {
 
 export const postDueRecurrences = async (
   now = new Date(),
+  table: RateTable | null = null,
+  baseCurrency = 'EUR',
 ): Promise<PostedSummary> => {
   const rows = await db.select().from(recurrences);
 
@@ -105,12 +109,29 @@ export const postDueRecurrences = async (
 
     const template = row.template as RecurrenceTemplate;
 
+    const held = await heldAmounts(
+      {
+        type: template.type,
+        amount: microsFromRaw(Number(template.amount)),
+        currency: template.currency,
+        occurredAt: now.toISOString(),
+        accountId: template.accountId,
+        counterAccountId: template.counterAccountId,
+        categoryId: template.categoryId,
+        note: template.note,
+        rate: null,
+      },
+      table,
+      baseCurrency,
+    );
+
     await db.insert(transactions).values(
       runs.map((run) => ({
         id: newId(),
         type: template.type,
         amount: template.amount,
         currency: template.currency,
+        ...held,
         occurredAt: run.toISOString(),
         accountId: template.accountId,
         counterAccountId: template.counterAccountId,

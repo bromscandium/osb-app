@@ -6,8 +6,9 @@ const KEY = 'rates.metalsApiKey';
 
 export const readMetalsKey = (): Promise<string | null> => readApiKey(KEY);
 
-export const writeMetalsKey = (value: string): Promise<void> =>
-  writeApiKey(KEY, value);
+export const writeMetalsKey = async (value: string): Promise<void> => {
+  await writeApiKey(KEY, value);
+};
 
 interface Payload {
   success?: boolean;

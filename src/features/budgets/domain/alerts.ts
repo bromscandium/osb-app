@@ -1,6 +1,6 @@
 import type { Micros } from '@/lib/money';
 
-export const NEAR_LIMIT = 0.9;
+const NEAR_LIMIT = 0.9;
 
 export interface BudgetState {
   id: string;
@@ -20,7 +20,7 @@ export interface BudgetAlert {
 }
 
 export const stageOf = (state: BudgetState): BudgetStage => {
-  if (state.limit <= 0) return 'none';
+  if (state.limit <= 0) return Number(state.spent) === 0 ? 'none' : 'over';
 
   const share = Math.abs(Number(state.spent)) / state.limit;
 
@@ -29,11 +29,6 @@ export const stageOf = (state: BudgetState): BudgetStage => {
   return share >= NEAR_LIMIT ? 'near' : 'none';
 };
 
-/**
- * Only what has just changed is worth saying. A budget that was already over
- * yesterday should not announce itself on every transaction, and one that fell
- * back under should be allowed to cross again later.
- */
 export const freshAlerts = (
   states: readonly BudgetState[],
   seen: Readonly<Record<string, BudgetStage>>,

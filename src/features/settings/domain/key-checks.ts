@@ -1,5 +1,4 @@
-export const keyVerdicts = ['valid', 'invalid', 'unknown'] as const;
-export type KeyVerdict = (typeof keyVerdicts)[number];
+export type KeyVerdict = 'valid' | 'invalid' | 'unknown';
 
 const TIMEOUT_MS = 10_000;
 

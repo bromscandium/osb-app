@@ -19,6 +19,7 @@ export const summariseByDay = (
     if (row.type === 'opening') continue;
 
     const key = dayOf(row.occurredAt);
+    const counts = row.type !== 'transfer';
     const current = byDay.get(key) ?? {
       total: microsFromRaw(0),
       count: 0,
@@ -28,7 +29,9 @@ export const summariseByDay = (
     current.kinds.add(row.type);
 
     byDay.set(key, {
-      total: microsFromRaw(current.total + baseAmount(row, baseCurrency)),
+      total: microsFromRaw(
+        current.total + (counts ? Number(baseAmount(row, baseCurrency)) : 0),
+      ),
       count: current.count + 1,
       kinds: current.kinds,
     });

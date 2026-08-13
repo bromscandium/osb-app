@@ -22,10 +22,6 @@ const mondayOf = (day: string): string => {
   return localDay(date);
 };
 
-/**
- * The label a transaction is filed under. A week is named by the Monday that
- * opens it, so weeks sort the same way days and months do — as text.
- */
 export const bucketOf = (isoTimestamp: string, grain: Grain): string => {
   const day = dayOf(isoTimestamp);
 
@@ -35,14 +31,6 @@ export const bucketOf = (isoTimestamp: string, grain: Grain): string => {
   return grain === 'month' ? day.slice(0, 7) : day.slice(0, 4);
 };
 
-export const monthOf = (isoTimestamp: string): string =>
-  bucketOf(isoTimestamp, 'month');
-
-/**
- * Income against spending, month by month, in the money the ledger is kept in.
- * Transfers move money without earning or spending it, and an opening balance
- * is not a month's doing, so neither counts.
- */
 export const cashFlow = (
   rows: readonly CategoryRow[],
   baseCurrency: string,
@@ -78,11 +66,6 @@ export interface NetWorthPoint {
   total: Micros;
 }
 
-/**
- * What everything was worth at the end of each month, carried forward. An
- * opening balance counts here — it is where an account started, and leaving it
- * out draws a line that begins at zero and lies about every point after it.
- */
 export const netWorthOverTime = (
   rows: readonly CategoryRow[],
   baseCurrency: string,

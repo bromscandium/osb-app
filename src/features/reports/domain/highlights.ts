@@ -2,8 +2,8 @@ import { microsFromRaw, type Micros } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
 
-export const TOP_CATEGORIES = 3;
-export const TOP_EXPENSES = 3;
+const TOP_CATEGORIES = 3;
+const TOP_EXPENSES = 3;
 
 export interface NamedTotal {
   key: string;
@@ -74,11 +74,6 @@ const largest = (
     .sort((a, b) => a.total - b.total)
     .slice(0, TOP_EXPENSES);
 
-/**
- * What the month is worth saying out loud: how much left, whether that is more
- * than last time, where most of it went, and the few payments that dwarf the
- * rest.
- */
 export const highlightsOf = (
   rows: readonly CategoryRow[],
   before: readonly CategoryRow[],

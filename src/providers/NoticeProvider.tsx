@@ -20,11 +20,6 @@ interface Props {
   children: React.ReactNode;
 }
 
-/**
- * One way to tell a person something, which picks its own channel: a toast
- * while they are looking at the app, a notification when they are not. Two
- * separate paths drifted apart, and a warning nobody sees is not a warning.
- */
 export const NoticeProvider = ({ children }: Props) => {
   const toast = useToast();
   const state = useRef<AppStateStatus>(AppState.currentState);

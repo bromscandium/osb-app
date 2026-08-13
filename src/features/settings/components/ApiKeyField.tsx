@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import type { KeySlot } from '@/features/settings/domain/api-keys';
 import { canCheck, checkKey } from '@/features/settings/domain/key-checks';
-import { readApiKey, writeApiKey } from '@/features/settings/domain/key-store';
+import { readKey, writeApiKey } from '@/features/settings/domain/key-store';
 
 interface Props {
   slot: KeySlot;
@@ -31,15 +31,28 @@ export const ApiKeyField = ({ slot }: Props) => {
   const toast = useToast();
 
   const [value, setValue] = useState('');
+  const [locked, setLocked] = useState(false);
   const [checking, setChecking] = useState(false);
 
   useEffect(() => {
-    void readApiKey(slot.id).then((stored) => setValue(stored ?? ''));
+    const load = async () => {
+      const state = await readKey(slot.id);
+
+      setLocked(state.kind === 'locked');
+      setValue(state.kind === 'open' ? state.value : '');
+    };
+
+    void load();
   }, [slot.id]);
+
+  const store = async () => {
+    if (locked) return;
+    if ((await writeApiKey(slot.id, value)) === 'locked') setLocked(true);
+  };
 
   const verify = async () => {
     setChecking(true);
-    await writeApiKey(slot.id, value);
+    await store();
 
     try {
       const verdict = await checkKey(slot.id, value);
@@ -54,20 +67,23 @@ export const ApiKeyField = ({ slot }: Props) => {
       <Text variant="label">{slot.name}</Text>
 
       <SecretField
+        editable={!locked}
         revealLabel={t('security.reveal')}
         hideLabel={t('security.hide')}
         value={value}
         onChangeText={setValue}
-        onBlur={() => void writeApiKey(slot.id, value)}
+        onBlur={() => void store()}
         placeholder={slot.name}
       />
 
-      <Text variant="caption">{t(slot.hintKey)}</Text>
+      <Text variant="caption">
+        {locked ? t('security.keysLocked') : t(slot.hintKey)}
+      </Text>
 
       {canCheck(slot.id) ? (
         <Button
           variant="outline"
-          disabled={checking || value.trim().length === 0}
+          disabled={locked || checking || value.trim().length === 0}
           label={t('apiKeys.check')}
           onPress={() => void verify()}
         />

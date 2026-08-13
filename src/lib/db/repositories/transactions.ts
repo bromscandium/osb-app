@@ -21,7 +21,7 @@ import {
 } from '@/features/transactions/domain/account-amount';
 import { rateBetween, type RateTable } from '@/features/rates/domain/api';
 
-const heldAmounts = async (
+export const heldAmounts = async (
   values: TransactionValues,
   table: RateTable | null,
   baseCurrency: string,

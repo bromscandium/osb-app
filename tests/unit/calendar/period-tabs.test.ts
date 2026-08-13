@@ -235,3 +235,29 @@ describe('calendar summaries', () => {
     expect(rowsInRange(rows, '2026-01-01', '2026-01-01')).toEqual([]);
   });
 });
+
+describe('a day total', () => {
+  it('leaves a transfer out, which moves money without spending it', () => {
+    const summaries = summariseByDay(
+      [
+        row({
+          id: 'a',
+          occurredAt: new Date(2026, 7, 3, 12).toISOString(),
+          amount: toMicros(-20),
+        }),
+        row({
+          id: 'b',
+          occurredAt: new Date(2026, 7, 3, 13).toISOString(),
+          amount: toMicros(-1000),
+          type: 'transfer',
+        }),
+      ],
+      'UAH',
+    );
+
+    const day = summaries.get('2026-08-03');
+
+    expect(fromMicros(day?.total ?? toMicros(0))).toBe(-20);
+    expect(day?.count).toBe(2);
+  });
+});

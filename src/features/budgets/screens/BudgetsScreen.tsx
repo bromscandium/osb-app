@@ -32,6 +32,9 @@ import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
 import { useClosable } from '@/hooks/useClosable';
 import { useBudgetAlerts } from '@/features/budgets/hooks/useBudgetAlerts';
+import { baseAmount } from '@/lib/money/base-amount';
+import { rateBetween } from '@/features/rates/domain/api';
+import { useRatesStore } from '@/store/rates';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
@@ -50,6 +53,7 @@ const BudgetsScreen = () => {
   const draft = editor.shown;
   const [query, setQuery] = useState('');
 
+  const table = useRatesStore((state) => state.table);
   const { data: budgets } = useLiveQuery(budgetListQuery);
   const { data: transactions } = useLiveQuery(transactionSummaryQuery);
 
@@ -70,7 +74,13 @@ const BudgetsScreen = () => {
       const within = (frame: typeof window) =>
         mine
           .filter((row) => windowContains(frame, row.occurredAt))
-          .reduce((total, row) => total + Number(row.amount), 0);
+          .reduce(
+            (total, row) => total + Number(baseAmount(row, baseCurrency)),
+            0,
+          );
+
+      const limitInBase =
+        budget.amount * rateBetween(budget.currency, baseCurrency, table);
 
       const spent = within(window);
 
@@ -78,14 +88,14 @@ const BudgetsScreen = () => {
         ...budget,
         spent: microsFromRaw(spent),
         amount: availableLimit({
-          limit: budget.amount,
+          limit: limitInBase,
           spentBefore: within(before),
           rollover: Boolean(budget.rollover),
         }),
         left: daysLeft(window, today),
       };
     });
-  }, [budgets, transactions]);
+  }, [budgets, transactions, baseCurrency, table]);
 
   useBudgetAlerts(
     useMemo(
@@ -135,7 +145,7 @@ const BudgetsScreen = () => {
               color={item.categoryColor}
               amount={microsFromRaw(item.amount)}
               spent={item.spent}
-              currency={item.currency}
+              currency={baseCurrency}
               locale={i18n.language}
               daysLeft={item.left}
               accountName={item.accountName}

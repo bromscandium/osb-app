@@ -4,7 +4,6 @@ import type { CategoryRow } from '@/features/calendar/domain/by-category';
 import {
   bucketOf,
   cashFlow,
-  monthOf,
   netWorthOverTime,
 } from '@/features/reports/domain/cash-flow';
 import { fromMicros, toMicros } from '@/lib/money';
@@ -79,7 +78,9 @@ describe('cash flow', () => {
   });
 
   it('reads the month a transaction shows, not the month it is in UTC', () => {
-    expect(monthOf(new Date(2026, 7, 1, 0, 30).toISOString())).toBe('2026-08');
+    expect(bucketOf(new Date(2026, 7, 1, 0, 30).toISOString(), 'month')).toBe(
+      '2026-08',
+    );
   });
 });
 

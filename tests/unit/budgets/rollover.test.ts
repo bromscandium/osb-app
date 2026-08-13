@@ -52,10 +52,10 @@ describe('what is available to spend', () => {
     ).toBe(300);
   });
 
-  it('never falls below nothing', () => {
+  it('stays negative when the overspend swallowed the whole limit', () => {
     expect(
       availableLimit({ limit: 500, spentBefore: -5000, rollover: true }),
-    ).toBe(0);
+    ).toBe(-4000);
   });
 
   it('doubles an untouched budget', () => {

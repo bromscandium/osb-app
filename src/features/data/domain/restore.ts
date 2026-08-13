@@ -2,7 +2,8 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 import { DevSettings } from 'react-native';
 
-import { writeMetalsKey } from '@/features/rates/domain/metals';
+import { backupDirectory } from '@/features/data/domain/backups';
+import { wipeKeys } from '@/lib/secrets';
 import { clearAttempts, clearSecret } from '@/features/security/domain/lock';
 import { DATABASE_NAME, sqlite } from '@/lib/db/client';
 import { ensureLookupData } from '@/lib/db/repositories/defaults';
@@ -121,8 +122,12 @@ export const eraseEverything = async (): Promise<void> => {
     }
   }
 
+  for (const entry of backupDirectory().list()) {
+    if (entry instanceof File) entry.delete();
+  }
+
   await clearSecret();
   await clearAttempts();
-  await writeMetalsKey('');
+  await wipeKeys();
   await ensureLookupData();
 };
