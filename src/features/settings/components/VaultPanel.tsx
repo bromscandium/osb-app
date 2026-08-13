@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { Confirm } from '@/components/overlays/Confirm';
 import { useToast } from '@/components/overlays/Toast';
+import { useNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
 import { Field } from '@/components/fields/Field';
 import { Stack } from '@/components/layout/Stack';
 import { ToggleRow } from '@/components/rows/ToggleRow';
@@ -37,6 +38,7 @@ import { clampWipeAfter } from '@/features/security/domain/policy';
 export const VaultPanel = () => {
   const { t } = useTranslation();
   const toast = useToast();
+  const { prefs } = useNoticePrefs();
 
   const [exists, setExists] = useState(false);
   const [hours, setHours] = useState(0);
@@ -82,11 +84,16 @@ export const VaultPanel = () => {
     }
 
     await sealEveryKey();
-    await scheduleReminder(
-      await vaultExpiresAt(),
-      t('security.reminderTitle'),
-      t('security.reminderBody'),
-    );
+
+    if (prefs.vaultExpiry.system) {
+      await scheduleReminder(
+        await vaultExpiresAt(),
+        t('security.reminderTitle'),
+        t('security.reminderBody'),
+      );
+    } else {
+      await cancelReminder();
+    }
     await load();
   };
 

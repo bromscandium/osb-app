@@ -9,8 +9,10 @@ import { AppState, type AppStateStatus } from 'react-native';
 
 import { useToast } from '@/components/overlays/Toast';
 import { presentNotice, type Notice } from '@/lib/notify/local';
+import { useNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
+import type { NoticeKind } from '@/features/notifications/domain/kinds';
 
-type Notify = (notice: Notice) => void;
+type Notify = (kind: NoticeKind, notice: Notice) => void;
 
 const NoticeContext = createContext<Notify>(() => undefined);
 
@@ -22,6 +24,7 @@ interface Props {
 
 export const NoticeProvider = ({ children }: Props) => {
   const toast = useToast();
+  const { prefs } = useNoticePrefs();
   const state = useRef<AppStateStatus>(AppState.currentState);
 
   useEffect(() => {
@@ -33,15 +36,15 @@ export const NoticeProvider = ({ children }: Props) => {
   }, []);
 
   const notify = useCallback<Notify>(
-    (notice) => {
+    (kind, notice) => {
       if (state.current === 'active') {
-        toast(notice.body, 'info');
+        if (prefs[kind].inApp) toast(notice.body, 'info');
         return;
       }
 
-      void presentNotice(notice);
+      if (prefs[kind].system) void presentNotice(notice);
     },
-    [toast],
+    [toast, prefs],
   );
 
   return (

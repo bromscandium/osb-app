@@ -18,7 +18,7 @@ export const useBudgetAlerts = (states: readonly BudgetState[]): void => {
     if (states.length === 0) return;
 
     for (const alert of freshAlerts(states, seen.current)) {
-      notify({
+      notify(alert.stage === 'over' ? 'budgetOver' : 'budgetNear', {
         title: t(
           alert.stage === 'over' ? 'budgets.overTitle' : 'budgets.nearTitle',
         ),

@@ -54,7 +54,7 @@ export const useBudgetWatch = (): (() => Promise<void>) => {
     );
 
     for (const alert of freshAlerts(states, seen)) {
-      notify({
+      notify(alert.stage === 'over' ? 'budgetOver' : 'budgetNear', {
         title: t(
           alert.stage === 'over' ? 'budgets.overTitle' : 'budgets.nearTitle',
         ),

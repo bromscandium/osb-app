@@ -80,6 +80,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         icon: 'ShieldCheck',
       },
       {
+        name: '(settings)/notifications',
+        labelKey: 'notifications.title',
+        icon: 'Bell',
+      },
+      {
         name: '(settings)/appearance',
         labelKey: 'settings.appearance',
         icon: 'Palette',
