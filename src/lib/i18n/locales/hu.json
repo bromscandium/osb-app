@@ -426,7 +426,9 @@
     "wipeKeysHint": "Szándékosan nem kér jelszót: ha a telefon oda, gyorsan kell égetni.",
     "wipeKeysConfirm": "Töröljük az összes API-kulcsot?",
     "wipeOnFailures": "Törlés tíz hibás kísérlet után",
-    "keyWindow": "Jelszó kérése ennyi naponta"
+    "keyWindow": "Jelszó kérése ennyi naponta",
+    "reminderTitle": "OSB: a kulcsok hamarosan zárnak",
+    "reminderBody": "Add meg a jelszót, hogy a szinkron ne álljon le."
   },
   "settings": {
     "title": "Beállítások",

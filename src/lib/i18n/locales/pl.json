@@ -438,7 +438,9 @@
     "wipeKeysHint": "Celowo nie pyta o hasło: jeśli telefon przepadł, palić trzeba szybko.",
     "wipeKeysConfirm": "Skasować wszystkie klucze API?",
     "wipeOnFailures": "Skasuj po dziesięciu błędach",
-    "keyWindow": "Pytaj o hasło co"
+    "keyWindow": "Pytaj o hasło co",
+    "reminderTitle": "OSB: klucze wkrótce się zamkną",
+    "reminderBody": "Wpisz hasło, żeby synchronizacja się nie zatrzymała."
   },
   "settings": {
     "title": "Ustawienia",

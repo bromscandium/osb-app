@@ -420,7 +420,9 @@
     "wipeKeysHint": "故意不要求密码：手机不在手上时，销毁必须快。",
     "wipeKeysConfirm": "清除全部 API 密钥？",
     "wipeOnFailures": "输错十次后清除",
-    "keyWindow": "多久要求一次密码"
+    "keyWindow": "多久要求一次密码",
+    "reminderTitle": "OSB：密钥即将锁定",
+    "reminderBody": "输入密码，同步才不会中断。"
   },
   "settings": {
     "title": "设置",

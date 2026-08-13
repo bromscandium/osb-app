@@ -426,7 +426,9 @@
     "wipeKeysHint": "Inget lösenord krävs, med flit. Är telefonen borta måste det gå fort.",
     "wipeKeysConfirm": "Radera alla API-nycklar?",
     "wipeOnFailures": "Radera efter tio felförsök",
-    "keyWindow": "Fråga efter lösenordet var"
+    "keyWindow": "Fråga efter lösenordet var",
+    "reminderTitle": "OSB: nycklarna låses snart",
+    "reminderBody": "Ange lösenordet så att synkningen inte stannar."
   },
   "settings": {
     "title": "Inställningar",

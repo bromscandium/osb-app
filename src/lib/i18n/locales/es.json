@@ -432,7 +432,9 @@
     "wipeKeysHint": "No se pide contraseña a propósito: si el teléfono se perdió, quemar debe ser rápido.",
     "wipeKeysConfirm": "¿Borrar todas las claves de API?",
     "wipeOnFailures": "Borrar tras diez intentos fallidos",
-    "keyWindow": "Pedir la contraseña cada"
+    "keyWindow": "Pedir la contraseña cada",
+    "reminderTitle": "OSB: las claves se cerrarán pronto",
+    "reminderBody": "Introduce la contraseña para que la sincronización no se detenga."
   },
   "settings": {
     "title": "Ajustes",

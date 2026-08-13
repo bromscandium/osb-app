@@ -420,7 +420,9 @@
     "wipeKeysHint": "Cố ý không hỏi mật khẩu: nếu mất điện thoại thì phải xóa thật nhanh.",
     "wipeKeysConfirm": "Xóa mọi khóa API?",
     "wipeOnFailures": "Xóa sau mười lần sai",
-    "keyWindow": "Hỏi mật khẩu mỗi"
+    "keyWindow": "Hỏi mật khẩu mỗi",
+    "reminderTitle": "OSB: các khóa sắp bị khóa",
+    "reminderBody": "Nhập mật khẩu để việc đồng bộ không dừng."
   },
   "settings": {
     "title": "Cài đặt",

@@ -16,6 +16,10 @@ import {
 } from '@/features/security/domain/lock';
 import { sealEveryKey } from '@/features/settings/domain/key-store';
 import {
+  cancelReminder,
+  scheduleReminder,
+} from '@/features/security/domain/vault-reminder';
+import {
   createVault,
   hoursLeft,
   lockVault,
@@ -90,6 +94,11 @@ export const KeyVaultSection = () => {
     }
 
     await sealEveryKey();
+    await scheduleReminder(
+      await vaultExpiresAt(),
+      t('security.reminderTitle'),
+      t('security.reminderBody'),
+    );
     await refresh();
   };
 
@@ -115,6 +124,7 @@ export const KeyVaultSection = () => {
         onConfirm={() => {
           setWiping(false);
           void wipeKeys()
+            .then(cancelReminder)
             .then(refresh)
             .then(() => toast(t('security.wipeKeys'), 'success'));
         }}
@@ -151,7 +161,7 @@ export const KeyVaultSection = () => {
           <Button
             variant="outline"
             label={t('security.lockKeys')}
-            onPress={() => void lockVault().then(refresh)}
+            onPress={() => void lockVault().then(cancelReminder).then(refresh)}
           />
         ) : null}
 

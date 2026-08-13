@@ -420,7 +420,9 @@
     "wipeKeysHint": "일부러 비밀번호를 묻지 않습니다. 기기를 잃었다면 지우는 일은 빨라야 합니다.",
     "wipeKeysConfirm": "모든 API 키를 지울까요?",
     "wipeOnFailures": "열 번 틀리면 지우기",
-    "keyWindow": "비밀번호를 묻는 주기"
+    "keyWindow": "비밀번호를 묻는 주기",
+    "reminderTitle": "OSB: 곧 키가 잠깁니다",
+    "reminderBody": "동기화가 멈추지 않도록 비밀번호를 입력하세요."
   },
   "settings": {
     "title": "설정",

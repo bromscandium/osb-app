@@ -432,7 +432,9 @@
     "wipeKeysHint": "Não pede palavra-passe de propósito: se o telefone se foi, queimar tem de ser rápido.",
     "wipeKeysConfirm": "Apagar todas as chaves de API?",
     "wipeOnFailures": "Apagar após dez tentativas erradas",
-    "keyWindow": "Pedir a palavra-passe a cada"
+    "keyWindow": "Pedir a palavra-passe a cada",
+    "reminderTitle": "OSB: as chaves fecham em breve",
+    "reminderBody": "Introduza a palavra-passe para a sincronização não parar."
   },
   "settings": {
     "title": "Definições",

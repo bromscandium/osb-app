@@ -432,7 +432,9 @@
     "wipeKeysHint": "Aucun mot de passe n’est demandé, volontairement : si le téléphone a disparu, il faut faire vite.",
     "wipeKeysConfirm": "Effacer toutes les clés d’API ?",
     "wipeOnFailures": "Effacer après dix erreurs",
-    "keyWindow": "Redemander le mot de passe tous les"
+    "keyWindow": "Redemander le mot de passe tous les",
+    "reminderTitle": "OSB : les clés vont se verrouiller",
+    "reminderBody": "Saisissez le mot de passe pour que la synchronisation continue."
   },
   "settings": {
     "title": "Réglages",

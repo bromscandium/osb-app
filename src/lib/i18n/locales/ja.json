@@ -420,7 +420,9 @@
     "wipeKeysHint": "あえてパスワードを求めません。端末を失ったなら、消すのは速くあるべきです。",
     "wipeKeysConfirm": "すべての API 鍵を消去しますか？",
     "wipeOnFailures": "十回間違えたら消去",
-    "keyWindow": "パスワードを尋ねる間隔"
+    "keyWindow": "パスワードを尋ねる間隔",
+    "reminderTitle": "OSB: まもなく鍵が施錠されます",
+    "reminderBody": "同期が止まらないようにパスワードを入力してください。"
   },
   "settings": {
     "title": "設定",

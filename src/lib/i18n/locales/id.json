@@ -420,7 +420,9 @@
     "wipeKeysHint": "Sengaja tidak meminta kata sandi: kalau ponsel hilang, membakar harus cepat.",
     "wipeKeysConfirm": "Hapus semua kunci API?",
     "wipeOnFailures": "Hapus setelah sepuluh percobaan salah",
-    "keyWindow": "Minta kata sandi setiap"
+    "keyWindow": "Minta kata sandi setiap",
+    "reminderTitle": "OSB: kunci segera terkunci",
+    "reminderBody": "Masukkan kata sandi agar sinkronisasi tidak berhenti."
   },
   "settings": {
     "title": "Pengaturan",

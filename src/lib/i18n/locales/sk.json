@@ -438,7 +438,9 @@
     "wipeKeysHint": "Zámerne nepýta heslo: ak je telefón preč, páliť treba rýchlo.",
     "wipeKeysConfirm": "Zmazať všetky API kľúče?",
     "wipeOnFailures": "Zmazať po desiatich chybách",
-    "keyWindow": "Pýtať heslo raz za"
+    "keyWindow": "Pýtať heslo raz za",
+    "reminderTitle": "OSB: kľúče sa čoskoro zamknú",
+    "reminderBody": "Zadaj heslo, aby sa synchronizácia nezastavila."
   },
   "settings": {
     "title": "Nastavenia",

@@ -426,7 +426,9 @@
     "wipeKeysHint": "No password is asked, deliberately. If the phone is gone, burning must be quick.",
     "wipeKeysConfirm": "Erase every API key?",
     "wipeOnFailures": "Erase after ten wrong attempts",
-    "keyWindow": "Ask for the password every"
+    "keyWindow": "Ask for the password every",
+    "reminderTitle": "OSB: the keys lock soon",
+    "reminderBody": "Enter the password so syncing does not stop."
   },
   "settings": {
     "title": "Settings",

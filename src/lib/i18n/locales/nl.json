@@ -426,7 +426,9 @@
     "wipeKeysHint": "Bewust geen wachtwoord: is de telefoon weg, dan moet wissen snel gaan.",
     "wipeKeysConfirm": "Alle API-sleutels wissen?",
     "wipeOnFailures": "Wissen na tien foute pogingen",
-    "keyWindow": "Wachtwoord vragen elke"
+    "keyWindow": "Wachtwoord vragen elke",
+    "reminderTitle": "OSB: de sleutels sluiten binnenkort",
+    "reminderBody": "Voer het wachtwoord in zodat het synchroniseren doorgaat."
   },
   "settings": {
     "title": "Instellingen",

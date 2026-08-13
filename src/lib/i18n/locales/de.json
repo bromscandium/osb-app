@@ -426,7 +426,9 @@
     "wipeKeysHint": "Es wird bewusst kein Passwort verlangt: Ist das Telefon weg, muss es schnell gehen.",
     "wipeKeysConfirm": "Alle API-Schlüssel löschen?",
     "wipeOnFailures": "Nach zehn Fehlversuchen löschen",
-    "keyWindow": "Passwort erneut fragen alle"
+    "keyWindow": "Passwort erneut fragen alle",
+    "reminderTitle": "OSB: Die Schlüssel schließen bald",
+    "reminderBody": "Gib das Passwort ein, damit die Synchronisierung weiterläuft."
   },
   "settings": {
     "title": "Einstellungen",

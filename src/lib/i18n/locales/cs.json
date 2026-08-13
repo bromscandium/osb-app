@@ -438,7 +438,9 @@
     "wipeKeysHint": "Heslo se schválně nežádá: když je telefon pryč, pálit se musí rychle.",
     "wipeKeysConfirm": "Smazat všechny API klíče?",
     "wipeOnFailures": "Smazat po deseti chybách",
-    "keyWindow": "Ptát se na heslo jednou za"
+    "keyWindow": "Ptát se na heslo jednou za",
+    "reminderTitle": "OSB: klíče se brzy zamknou",
+    "reminderBody": "Zadej heslo, aby se synchronizace nezastavila."
   },
   "settings": {
     "title": "Nastavení",
