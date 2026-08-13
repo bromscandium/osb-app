@@ -73,3 +73,29 @@ export const remainingAmount = (spent: number, amount: number): number =>
 
 export const daysLeft = (window: Window, today: Date): number =>
   Math.max(0, Math.ceil((window.to.getTime() - today.getTime()) / 86_400_000));
+
+export const previousWindow = (period: BudgetPeriod, today: Date): Window => {
+  const current = budgetWindow(period, today);
+  const before = new Date(current.from);
+
+  before.setDate(before.getDate() - 1);
+
+  return budgetWindow(period, before);
+};
+
+export interface RolloverInput {
+  limit: number;
+  spentBefore: number;
+  rollover: boolean;
+}
+
+/**
+ * What is actually available this period. An unspent remainder carries forward
+ * when the budget says so; an overspend carries forward too, because a limit
+ * that forgives itself every month is not a limit.
+ */
+export const availableLimit = (input: RolloverInput): number => {
+  if (!input.rollover) return input.limit;
+
+  return Math.max(0, input.limit + (input.limit - Math.abs(input.spentBefore)));
+};

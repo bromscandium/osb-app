@@ -13,7 +13,9 @@ import {
 } from '@/features/budgets/components/BudgetEditor';
 import { BudgetRow } from '@/features/budgets/components/BudgetRow';
 import {
+  availableLimit,
   budgetWindow,
+  previousWindow,
   daysLeft,
   windowContains,
 } from '@/features/budgets/domain/window';
@@ -56,19 +58,30 @@ const BudgetsScreen = () => {
 
     return (budgets ?? []).map((budget) => {
       const window = budgetWindow(budget.period, today);
+      const before = previousWindow(budget.period, today);
 
-      const spent = (transactions ?? [])
+      const mine = (transactions ?? [])
         .filter((row) => row.categoryId === budget.categoryId)
         .filter((row) =>
           budget.accountId ? row.accountId === budget.accountId : true,
         )
-        .filter((row) => row.type === 'expense')
-        .filter((row) => windowContains(window, row.occurredAt))
-        .reduce((total, row) => total + Number(row.amount), 0);
+        .filter((row) => row.type === 'expense');
+
+      const within = (frame: typeof window) =>
+        mine
+          .filter((row) => windowContains(frame, row.occurredAt))
+          .reduce((total, row) => total + Number(row.amount), 0);
+
+      const spent = within(window);
 
       return {
         ...budget,
         spent: microsFromRaw(spent),
+        amount: availableLimit({
+          limit: budget.amount,
+          spentBefore: within(before),
+          rollover: Boolean(budget.rollover),
+        }),
         left: daysLeft(window, today),
       };
     });
