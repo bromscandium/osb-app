@@ -275,3 +275,16 @@ resources at build time; nothing here can follow a colour picked at runtime.
 calls the one registered before it, so a plugin listed later in `app.json` runs
 _earlier_. `with-splash-variants` must therefore be listed **before**
 `expo-alternate-app-icons`, or it looks for aliases that do not exist yet.
+
+## Alternate icons disable MainActivity
+
+Choosing another app icon enables an `activity-alias` and **disables
+`.MainActivity`**. The alias the icon plugin writes carries only
+`MAIN`/`LAUNCHER`, so every other intent filter goes with it: after an icon
+change no `osb://` link resolved at all, and the home-screen widget pressed
+into nothing.
+
+`plugins/with-alias-deep-links.js` copies `MainActivity`'s `VIEW` filters onto
+every alias, so whichever one is enabled still answers a deep link. It must run
+after the icon plugin — which, mods being last-registered-first, means it is
+listed **before** it in `app.json`.

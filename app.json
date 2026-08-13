@@ -67,6 +67,7 @@
         }
       ],
       "./plugins/with-splash-variants",
+      "./plugins/with-alias-deep-links",
       [
         "expo-alternate-app-icons",
         [
