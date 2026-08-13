@@ -409,7 +409,18 @@
     "widgets": "Widget",
     "widgetLock": "Kunci widget",
     "widgetLockHint": "Widget tambah cepat membuka layar kunci dulu alih-alih langsung ke transaksi baru.",
-    "widgetLockNeedsLock": "Siapkan dulu kunci aplikasi."
+    "widgetLockNeedsLock": "Siapkan dulu kunci aplikasi.",
+    "keyVault": "Enkripsi kunci",
+    "keyVaultHint": "Kata sandimu mengunci kunci API. Setelah jendela habis, ia diperlukan lagi.",
+    "keysUnlocked": "Terbuka {{hours}} jam",
+    "keysLocked": "Terkunci",
+    "unlockKeys": "Buka",
+    "lockKeys": "Kunci sekarang",
+    "wipeKeys": "Hapus kunci",
+    "wipeKeysHint": "Sengaja tidak meminta kata sandi: kalau ponsel hilang, membakar harus cepat.",
+    "wipeKeysConfirm": "Hapus semua kunci API?",
+    "wipeOnFailures": "Hapus setelah sepuluh percobaan salah",
+    "keyWindow": "Minta kata sandi setiap"
   },
   "settings": {
     "title": "Pengaturan",

@@ -415,7 +415,18 @@
     "widgets": "Widgets",
     "widgetLock": "Widgets vergrendelen",
     "widgetLockHint": "De widget voor snel toevoegen opent eerst het vergrendelscherm in plaats van meteen naar een nieuwe boeking te gaan.",
-    "widgetLockNeedsLock": "Stel eerst een appvergrendeling in."
+    "widgetLockNeedsLock": "Stel eerst een appvergrendeling in.",
+    "keyVault": "Sleutelversleuteling",
+    "keyVaultHint": "Je wachtwoord sluit de API-sleutels af. Na afloop is het weer nodig.",
+    "keysUnlocked": "Nog {{hours}} u open",
+    "keysLocked": "Vergrendeld",
+    "unlockKeys": "Ontgrendelen",
+    "lockKeys": "Nu vergrendelen",
+    "wipeKeys": "Sleutels wissen",
+    "wipeKeysHint": "Bewust geen wachtwoord: is de telefoon weg, dan moet wissen snel gaan.",
+    "wipeKeysConfirm": "Alle API-sleutels wissen?",
+    "wipeOnFailures": "Wissen na tien foute pogingen",
+    "keyWindow": "Wachtwoord vragen elke"
   },
   "settings": {
     "title": "Instellingen",

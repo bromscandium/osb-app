@@ -421,7 +421,18 @@
     "widgets": "Widget",
     "widgetLock": "Blocca i widget",
     "widgetLockHint": "Il widget di aggiunta rapida apre prima la schermata di blocco invece di andare dritto a un nuovo movimento.",
-    "widgetLockNeedsLock": "Imposta prima un blocco dell’app."
+    "widgetLockNeedsLock": "Imposta prima un blocco dell’app.",
+    "keyVault": "Cifratura delle chiavi",
+    "keyVaultHint": "La tua password chiude le chiavi API. Alla scadenza serve di nuovo.",
+    "keysUnlocked": "Aperto per {{hours}} h",
+    "keysLocked": "Chiuso",
+    "unlockKeys": "Sblocca",
+    "lockKeys": "Chiudi ora",
+    "wipeKeys": "Cancella le chiavi",
+    "wipeKeysHint": "Non chiede password di proposito: se il telefono è perso, bruciare dev’essere rapido.",
+    "wipeKeysConfirm": "Cancellare tutte le chiavi API?",
+    "wipeOnFailures": "Cancella dopo dieci tentativi errati",
+    "keyWindow": "Richiedere la password ogni"
   },
   "settings": {
     "title": "Impostazioni",

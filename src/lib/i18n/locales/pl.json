@@ -427,7 +427,18 @@
     "widgets": "Widżety",
     "widgetLock": "Zablokuj widżety",
     "widgetLockHint": "Widżet szybkiego dodawania otwiera najpierw ekran blokady, zamiast iść wprost do nowej transakcji.",
-    "widgetLockNeedsLock": "Najpierw ustaw blokadę aplikacji."
+    "widgetLockNeedsLock": "Najpierw ustaw blokadę aplikacji.",
+    "keyVault": "Szyfrowanie kluczy",
+    "keyVaultHint": "Twoje hasło zamyka klucze API. Po upływie okna będzie potrzebne znowu.",
+    "keysUnlocked": "Otwarte jeszcze {{hours}} h",
+    "keysLocked": "Zamknięte",
+    "unlockKeys": "Odblokuj",
+    "lockKeys": "Zamknij teraz",
+    "wipeKeys": "Skasuj klucze",
+    "wipeKeysHint": "Celowo nie pyta o hasło: jeśli telefon przepadł, palić trzeba szybko.",
+    "wipeKeysConfirm": "Skasować wszystkie klucze API?",
+    "wipeOnFailures": "Skasuj po dziesięciu błędach",
+    "keyWindow": "Pytaj o hasło co"
   },
   "settings": {
     "title": "Ustawienia",

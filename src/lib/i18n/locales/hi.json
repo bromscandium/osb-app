@@ -415,7 +415,18 @@
     "widgets": "विजेट",
     "widgetLock": "विजेट बंद रखें",
     "widgetLockHint": "झटपट जोड़ने वाला विजेट सीधे नए लेन-देन पर जाने के बजाय पहले लॉक स्क्रीन खोलता है।",
-    "widgetLockNeedsLock": "पहले ऐप लॉक लगाएँ।"
+    "widgetLockNeedsLock": "पहले ऐप लॉक लगाएँ।",
+    "keyVault": "कुंजी एन्क्रिप्शन",
+    "keyVaultHint": "आपका पासवर्ड API कुंजियों को बंद करता है। अवधि समाप्त होने पर फिर चाहिए।",
+    "keysUnlocked": "{{hours}} घंटे खुला",
+    "keysLocked": "बंद",
+    "unlockKeys": "खोलें",
+    "lockKeys": "अभी बंद करें",
+    "wipeKeys": "कुंजियाँ मिटाएँ",
+    "wipeKeysHint": "जानबूझकर पासवर्ड नहीं माँगा जाता: फ़ोन गया तो मिटाना तेज़ होना चाहिए।",
+    "wipeKeysConfirm": "सभी API कुंजियाँ मिटाएँ?",
+    "wipeOnFailures": "दस गलत प्रयासों के बाद मिटाएँ",
+    "keyWindow": "पासवर्ड हर बार पूछें"
   },
   "settings": {
     "title": "सेटिंग",

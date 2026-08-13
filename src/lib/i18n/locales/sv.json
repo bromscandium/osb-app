@@ -415,7 +415,18 @@
     "widgets": "Widgetar",
     "widgetLock": "Lås widgetarna",
     "widgetLockHint": "Snabbwidgeten öppnar låsskärmen först i stället för att gå rakt till en ny transaktion.",
-    "widgetLockNeedsLock": "Ställ in ett applås först."
+    "widgetLockNeedsLock": "Ställ in ett applås först.",
+    "keyVault": "Nyckelkryptering",
+    "keyVaultHint": "Ditt lösenord låser API-nycklarna. När fönstret tar slut behövs det igen.",
+    "keysUnlocked": "Öppet {{hours}} h till",
+    "keysLocked": "Låst",
+    "unlockKeys": "Lås upp",
+    "lockKeys": "Lås nu",
+    "wipeKeys": "Radera nycklarna",
+    "wipeKeysHint": "Inget lösenord krävs, med flit. Är telefonen borta måste det gå fort.",
+    "wipeKeysConfirm": "Radera alla API-nycklar?",
+    "wipeOnFailures": "Radera efter tio felförsök",
+    "keyWindow": "Fråga efter lösenordet var"
   },
   "settings": {
     "title": "Inställningar",

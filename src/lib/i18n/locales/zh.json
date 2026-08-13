@@ -409,7 +409,18 @@
     "widgets": "小组件",
     "widgetLock": "锁定小组件",
     "widgetLockHint": "快速添加小组件会先打开锁屏，而不是直接进入新交易。",
-    "widgetLockNeedsLock": "请先设置应用锁。"
+    "widgetLockNeedsLock": "请先设置应用锁。",
+    "keyVault": "密钥加密",
+    "keyVaultHint": "你的密码锁住 API 密钥，窗口到期后需要再次输入。",
+    "keysUnlocked": "还可用 {{hours}} 小时",
+    "keysLocked": "已锁定",
+    "unlockKeys": "解锁",
+    "lockKeys": "立即锁定",
+    "wipeKeys": "清除密钥",
+    "wipeKeysHint": "故意不要求密码：手机不在手上时，销毁必须快。",
+    "wipeKeysConfirm": "清除全部 API 密钥？",
+    "wipeOnFailures": "输错十次后清除",
+    "keyWindow": "多久要求一次密码"
   },
   "settings": {
     "title": "设置",

@@ -7,6 +7,7 @@ export const MIN_PASSWORD_LENGTH = 8;
 export type SecretProblem = 'tooShort' | 'notNumeric';
 
 export const MAX_FREE_ATTEMPTS = 5;
+export const WIPE_AFTER_FAILURES = 10;
 export const BACKOFF_STEP_MS = 30_000;
 export const MAX_BACKOFF_MS = 15 * 60_000;
 

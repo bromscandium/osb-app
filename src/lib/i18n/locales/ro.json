@@ -421,7 +421,18 @@
     "widgets": "Widgeturi",
     "widgetLock": "Blochează widgeturile",
     "widgetLockHint": "Widgetul de adăugare rapidă deschide întâi ecranul de blocare în loc să meargă direct la o tranzacție nouă.",
-    "widgetLockNeedsLock": "Configurează mai întâi o blocare a aplicației."
+    "widgetLockNeedsLock": "Configurează mai întâi o blocare a aplicației.",
+    "keyVault": "Criptarea cheilor",
+    "keyVaultHint": "Parola ta închide cheile API. La expirare e nevoie de ea din nou.",
+    "keysUnlocked": "Deschis încă {{hours}} h",
+    "keysLocked": "Blocat",
+    "unlockKeys": "Deblochează",
+    "lockKeys": "Blochează acum",
+    "wipeKeys": "Șterge cheile",
+    "wipeKeysHint": "Nu cere parolă intenționat: dacă telefonul s-a dus, arderea trebuie să fie rapidă.",
+    "wipeKeysConfirm": "Ștergem toate cheile API?",
+    "wipeOnFailures": "Șterge după zece încercări greșite",
+    "keyWindow": "Cere parola la fiecare"
   },
   "settings": {
     "title": "Setări",

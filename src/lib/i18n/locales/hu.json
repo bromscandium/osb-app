@@ -415,7 +415,18 @@
     "widgets": "Modulok",
     "widgetLock": "Modulok zárolása",
     "widgetLockHint": "A gyors felvitel modulja előbb a zárképernyőt nyitja meg, ahelyett hogy egyenest az új tételhez menne.",
-    "widgetLockNeedsLock": "Előbb állíts be alkalmazászárat."
+    "widgetLockNeedsLock": "Előbb állíts be alkalmazászárat.",
+    "keyVault": "Kulcsok titkosítása",
+    "keyVaultHint": "A jelszavad zárja az API-kulcsokat. Az időszak végén újra kell.",
+    "keysUnlocked": "Még {{hours}} óráig nyitva",
+    "keysLocked": "Zárva",
+    "unlockKeys": "Feloldás",
+    "lockKeys": "Zárás most",
+    "wipeKeys": "Kulcsok törlése",
+    "wipeKeysHint": "Szándékosan nem kér jelszót: ha a telefon oda, gyorsan kell égetni.",
+    "wipeKeysConfirm": "Töröljük az összes API-kulcsot?",
+    "wipeOnFailures": "Törlés tíz hibás kísérlet után",
+    "keyWindow": "Jelszó kérése ennyi naponta"
   },
   "settings": {
     "title": "Beállítások",

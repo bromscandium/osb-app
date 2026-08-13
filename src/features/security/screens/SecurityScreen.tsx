@@ -6,6 +6,7 @@ import { Stack } from '@/components/layout/Stack';
 
 import { NotImplementedBanner } from '@/components/states/NotImplementedBanner';
 import { SecretPrompt } from '@/features/security/components/SecretPrompt';
+import { KeyVaultSection } from '@/features/security/components/KeyVaultSection';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
@@ -104,6 +105,8 @@ const SecurityScreen = () => {
             />
           </Section>
         ))}
+
+        <KeyVaultSection />
 
         <Section title={t('settings.apiKeys')} hint={t('settings.apiKeysHint')}>
           <Button

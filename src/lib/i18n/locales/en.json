@@ -415,7 +415,18 @@
     "widgets": "Widgets",
     "widgetLock": "Lock widgets",
     "widgetLockHint": "The quick-add widget opens the lock screen first instead of going straight to a new transaction.",
-    "widgetLockNeedsLock": "Set an app lock first."
+    "widgetLockNeedsLock": "Set an app lock first.",
+    "keyVault": "Key encryption",
+    "keyVaultHint": "Your password locks the API keys. When the window ends it is needed again.",
+    "keysUnlocked": "Open for {{hours}} h",
+    "keysLocked": "Locked",
+    "unlockKeys": "Unlock",
+    "lockKeys": "Lock now",
+    "wipeKeys": "Erase the keys",
+    "wipeKeysHint": "No password is asked, deliberately. If the phone is gone, burning must be quick.",
+    "wipeKeysConfirm": "Erase every API key?",
+    "wipeOnFailures": "Erase after ten wrong attempts",
+    "keyWindow": "Ask for the password every"
   },
   "settings": {
     "title": "Settings",

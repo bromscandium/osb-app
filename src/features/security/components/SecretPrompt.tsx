@@ -15,7 +15,7 @@ interface Props {
   confirmLabel: string;
   destructive?: boolean;
   onCancel: () => void;
-  onConfirm: () => void | Promise<void>;
+  onConfirm: (secret: string) => void | Promise<void>;
 }
 
 export const SecretPrompt = ({
@@ -40,7 +40,7 @@ export const SecretPrompt = ({
 
     setSecret('');
     setError(false);
-    await onConfirm();
+    await onConfirm(secret);
   };
 
   return (

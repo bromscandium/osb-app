@@ -427,7 +427,18 @@
     "widgets": "Widgety",
     "widgetLock": "Zamknout widgety",
     "widgetLockHint": "Widget rychlého přidání otevře nejdřív zamykací obrazovku místo toho, aby šel rovnou na novou transakci.",
-    "widgetLockNeedsLock": "Nejdřív nastavte zámek aplikace."
+    "widgetLockNeedsLock": "Nejdřív nastavte zámek aplikace.",
+    "keyVault": "Šifrování klíčů",
+    "keyVaultHint": "API klíče zamyká tvé heslo. Po vypršení ho bude potřeba znovu.",
+    "keysUnlocked": "Otevřeno ještě {{hours}} h",
+    "keysLocked": "Zamčeno",
+    "unlockKeys": "Odemknout",
+    "lockKeys": "Zamknout hned",
+    "wipeKeys": "Smazat klíče",
+    "wipeKeysHint": "Heslo se schválně nežádá: když je telefon pryč, pálit se musí rychle.",
+    "wipeKeysConfirm": "Smazat všechny API klíče?",
+    "wipeOnFailures": "Smazat po deseti chybách",
+    "keyWindow": "Ptát se na heslo jednou za"
   },
   "settings": {
     "title": "Nastavení",

@@ -421,7 +421,18 @@
     "widgets": "Widgets",
     "widgetLock": "Verrouiller les widgets",
     "widgetLockHint": "Le widget d’ajout rapide ouvre d’abord l’écran de verrouillage au lieu d’aller droit à une nouvelle opération.",
-    "widgetLockNeedsLock": "Configurez d’abord un verrouillage."
+    "widgetLockNeedsLock": "Configurez d’abord un verrouillage.",
+    "keyVault": "Chiffrement des clés",
+    "keyVaultHint": "Votre mot de passe verrouille les clés d’API. À l’échéance, il faut le ressaisir.",
+    "keysUnlocked": "Ouvert encore {{hours}} h",
+    "keysLocked": "Verrouillé",
+    "unlockKeys": "Déverrouiller",
+    "lockKeys": "Verrouiller maintenant",
+    "wipeKeys": "Effacer les clés",
+    "wipeKeysHint": "Aucun mot de passe n’est demandé, volontairement : si le téléphone a disparu, il faut faire vite.",
+    "wipeKeysConfirm": "Effacer toutes les clés d’API ?",
+    "wipeOnFailures": "Effacer après dix erreurs",
+    "keyWindow": "Redemander le mot de passe tous les"
   },
   "settings": {
     "title": "Réglages",

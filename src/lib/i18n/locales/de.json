@@ -415,7 +415,18 @@
     "widgets": "Widgets",
     "widgetLock": "Widgets sperren",
     "widgetLockHint": "Das Schnellerfassungs-Widget öffnet erst den Sperrbildschirm, statt direkt zu einer neuen Buchung zu gehen.",
-    "widgetLockNeedsLock": "Richte zuerst eine App-Sperre ein."
+    "widgetLockNeedsLock": "Richte zuerst eine App-Sperre ein.",
+    "keyVault": "Schlüssel verschlüsseln",
+    "keyVaultHint": "Dein Passwort verschließt die API-Schlüssel. Nach Ablauf wird es erneut gebraucht.",
+    "keysUnlocked": "Noch {{hours}} h offen",
+    "keysLocked": "Verschlossen",
+    "unlockKeys": "Aufschließen",
+    "lockKeys": "Jetzt verschließen",
+    "wipeKeys": "Schlüssel löschen",
+    "wipeKeysHint": "Es wird bewusst kein Passwort verlangt: Ist das Telefon weg, muss es schnell gehen.",
+    "wipeKeysConfirm": "Alle API-Schlüssel löschen?",
+    "wipeOnFailures": "Nach zehn Fehlversuchen löschen",
+    "keyWindow": "Passwort erneut fragen alle"
   },
   "settings": {
     "title": "Einstellungen",

@@ -409,7 +409,18 @@
     "widgets": "위젯",
     "widgetLock": "위젯 잠그기",
     "widgetLockHint": "빠른 추가 위젯이 새 거래로 곧장 가지 않고 먼저 잠금 화면을 엽니다.",
-    "widgetLockNeedsLock": "앱 잠금을 먼저 설정하세요."
+    "widgetLockNeedsLock": "앱 잠금을 먼저 설정하세요.",
+    "keyVault": "키 암호화",
+    "keyVaultHint": "비밀번호가 API 키를 잠급니다. 기간이 끝나면 다시 필요합니다.",
+    "keysUnlocked": "{{hours}}시간 남음",
+    "keysLocked": "잠김",
+    "unlockKeys": "잠금 해제",
+    "lockKeys": "지금 잠그기",
+    "wipeKeys": "키 지우기",
+    "wipeKeysHint": "일부러 비밀번호를 묻지 않습니다. 기기를 잃었다면 지우는 일은 빨라야 합니다.",
+    "wipeKeysConfirm": "모든 API 키를 지울까요?",
+    "wipeOnFailures": "열 번 틀리면 지우기",
+    "keyWindow": "비밀번호를 묻는 주기"
   },
   "settings": {
     "title": "설정",

@@ -409,7 +409,18 @@
     "widgets": "ウィジェット",
     "widgetLock": "ウィジェットをロック",
     "widgetLockHint": "クイック追加ウィジェットは、新しい取引に直行せず、まずロック画面を開きます。",
-    "widgetLockNeedsLock": "先にアプリのロックを設定してください。"
+    "widgetLockNeedsLock": "先にアプリのロックを設定してください。",
+    "keyVault": "鍵の暗号化",
+    "keyVaultHint": "パスワードが API 鍵を施錠します。期限が切れると再入力が必要です。",
+    "keysUnlocked": "あと {{hours}} 時間有効",
+    "keysLocked": "施錠中",
+    "unlockKeys": "解錠",
+    "lockKeys": "今すぐ施錠",
+    "wipeKeys": "鍵を消去",
+    "wipeKeysHint": "あえてパスワードを求めません。端末を失ったなら、消すのは速くあるべきです。",
+    "wipeKeysConfirm": "すべての API 鍵を消去しますか？",
+    "wipeOnFailures": "十回間違えたら消去",
+    "keyWindow": "パスワードを尋ねる間隔"
   },
   "settings": {
     "title": "設定",

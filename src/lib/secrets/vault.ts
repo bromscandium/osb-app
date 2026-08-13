@@ -52,6 +52,9 @@ const cachedKey = async (): Promise<Uint8Array | null> => {
 
 export const vaultKey = (): Promise<Uint8Array | null> => cachedKey();
 
+export const vaultExpiresAt = (): Promise<string | null> =>
+  readSecret(KEYS.expiresAt);
+
 export const vaultOpen = async (): Promise<boolean> =>
   (await cachedKey()) !== null;
 

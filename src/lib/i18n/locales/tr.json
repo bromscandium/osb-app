@@ -415,7 +415,18 @@
     "widgets": "Widget'lar",
     "widgetLock": "Widget'ları kilitle",
     "widgetLockHint": "Hızlı ekleme widget'ı doğrudan yeni işleme gitmek yerine önce kilit ekranını açar.",
-    "widgetLockNeedsLock": "Önce bir uygulama kilidi kurun."
+    "widgetLockNeedsLock": "Önce bir uygulama kilidi kurun.",
+    "keyVault": "Anahtar şifreleme",
+    "keyVaultHint": "Parolan API anahtarlarını kilitler. Süre dolunca yeniden gerekir.",
+    "keysUnlocked": "{{hours}} saat açık",
+    "keysLocked": "Kilitli",
+    "unlockKeys": "Kilidi aç",
+    "lockKeys": "Şimdi kilitle",
+    "wipeKeys": "Anahtarları sil",
+    "wipeKeysHint": "Bilerek parola sormuyor: telefon gittiyse yakmak hızlı olmalı.",
+    "wipeKeysConfirm": "Tüm API anahtarları silinsin mi?",
+    "wipeOnFailures": "On yanlış denemeden sonra sil",
+    "keyWindow": "Parolayı şu sıklıkla sor"
   },
   "settings": {
     "title": "Ayarlar",

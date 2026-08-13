@@ -427,7 +427,18 @@
     "widgets": "Widgety",
     "widgetLock": "Zamknúť widgety",
     "widgetLockHint": "Widget rýchleho pridania otvorí najprv zamykaciu obrazovku namiesto toho, aby šiel rovno na novú transakciu.",
-    "widgetLockNeedsLock": "Najprv nastavte zámok aplikácie."
+    "widgetLockNeedsLock": "Najprv nastavte zámok aplikácie.",
+    "keyVault": "Šifrovanie kľúčov",
+    "keyVaultHint": "Tvoje heslo zamyká API kľúče. Po uplynutí bude treba znova.",
+    "keysUnlocked": "Otvorené ešte {{hours}} h",
+    "keysLocked": "Zamknuté",
+    "unlockKeys": "Odomknúť",
+    "lockKeys": "Zamknúť teraz",
+    "wipeKeys": "Zmazať kľúče",
+    "wipeKeysHint": "Zámerne nepýta heslo: ak je telefón preč, páliť treba rýchlo.",
+    "wipeKeysConfirm": "Zmazať všetky API kľúče?",
+    "wipeOnFailures": "Zmazať po desiatich chybách",
+    "keyWindow": "Pýtať heslo raz za"
   },
   "settings": {
     "title": "Nastavenia",

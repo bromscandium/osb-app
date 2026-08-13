@@ -1,8 +1,12 @@
 import * as Crypto from 'expo-crypto';
 import * as LocalAuthentication from 'expo-local-authentication';
-import { dropSecret, putSecret, readSecret } from '@/lib/secrets';
+import { dropSecret, putSecret, readSecret, wipeKeys } from '@/lib/secrets';
 
-import { remainingLockout, type SecretKind } from './policy';
+import {
+  remainingLockout,
+  WIPE_AFTER_FAILURES,
+  type SecretKind,
+} from './policy';
 
 export * from './policy';
 
@@ -13,6 +17,7 @@ const KEYS = {
   lockEnabled: 'security.lockEnabled',
   biometrics: 'security.biometricsEnabled',
   widgetLock: 'security.widgetLock',
+  wipeOnFailures: 'security.wipeOnFailures',
   failures: 'security.failedAttempts',
   lastFailureAt: 'security.lastFailureAt',
 } as const;
@@ -128,10 +133,12 @@ export const verifySecret = async (candidate: string): Promise<boolean> => {
 
   if (matches) await clearAttempts();
   else {
-    await writeAttempts({
-      failures: attempts.failures + 1,
-      lastFailureAt: Date.now(),
-    });
+    const failures = attempts.failures + 1;
+    await writeAttempts({ failures, lastFailureAt: Date.now() });
+
+    if (failures >= WIPE_AFTER_FAILURES && (await getWipeOnFailures())) {
+      await wipeKeys();
+    }
   }
 
   return matches;
@@ -164,3 +171,9 @@ export const authenticate = async (reason: string): Promise<boolean> => {
 
   return result.success;
 };
+
+export const getWipeOnFailures = (): Promise<boolean> =>
+  readFlag(KEYS.wipeOnFailures);
+
+export const setWipeOnFailures = (value: boolean): Promise<void> =>
+  writeFlag(KEYS.wipeOnFailures, value);

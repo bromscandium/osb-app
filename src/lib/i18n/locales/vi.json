@@ -409,7 +409,18 @@
     "widgets": "Tiện ích",
     "widgetLock": "Khoá tiện ích",
     "widgetLockHint": "Tiện ích thêm nhanh sẽ mở màn hình khoá trước, thay vì vào thẳng giao dịch mới.",
-    "widgetLockNeedsLock": "Hãy đặt khoá ứng dụng trước."
+    "widgetLockNeedsLock": "Hãy đặt khoá ứng dụng trước.",
+    "keyVault": "Mã hóa khóa",
+    "keyVaultHint": "Mật khẩu của bạn khóa các khóa API. Hết hạn thì cần nhập lại.",
+    "keysUnlocked": "Còn mở {{hours}} giờ",
+    "keysLocked": "Đã khóa",
+    "unlockKeys": "Mở khóa",
+    "lockKeys": "Khóa ngay",
+    "wipeKeys": "Xóa các khóa",
+    "wipeKeysHint": "Cố ý không hỏi mật khẩu: nếu mất điện thoại thì phải xóa thật nhanh.",
+    "wipeKeysConfirm": "Xóa mọi khóa API?",
+    "wipeOnFailures": "Xóa sau mười lần sai",
+    "keyWindow": "Hỏi mật khẩu mỗi"
   },
   "settings": {
     "title": "Cài đặt",
