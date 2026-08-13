@@ -409,7 +409,10 @@
       "mdy": "Mês primeiro",
       "ymd": "Ano primeiro",
       "long": "Por extenso"
-    }
+    },
+    "moneyColors": "Cores dos valores",
+    "moneyColorsHint": "Receitas, despesas e transferências. Qualquer uma pode ficar na cor da paleta.",
+    "moneyColorDefault": "Cor da paleta"
   },
   "ai": {
     "empty": "As funções de IA estão desligadas",

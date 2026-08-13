@@ -409,7 +409,10 @@
       "mdy": "Prima il mese",
       "ymd": "Prima l’anno",
       "long": "Per esteso"
-    }
+    },
+    "moneyColors": "Colori degli importi",
+    "moneyColorsHint": "Entrate, uscite e trasferimenti. Ognuno può restare sul colore della palette.",
+    "moneyColorDefault": "Colore della palette"
   },
   "ai": {
     "empty": "Le funzioni di IA sono spente",

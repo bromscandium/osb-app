@@ -403,7 +403,10 @@
       "mdy": "Tháng trước",
       "ymd": "Năm trước",
       "long": "Viết đầy đủ"
-    }
+    },
+    "moneyColors": "Màu số tiền",
+    "moneyColorsHint": "Thu, chi và chuyển khoản. Mỗi loại có thể giữ màu của bảng màu.",
+    "moneyColorDefault": "Màu bảng màu"
   },
   "ai": {
     "empty": "Các tính năng AI đang tắt",

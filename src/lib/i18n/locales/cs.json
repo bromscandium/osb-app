@@ -412,7 +412,10 @@
       "mdy": "Nejdřív měsíc",
       "ymd": "Nejdřív rok",
       "long": "Slovy"
-    }
+    },
+    "moneyColors": "Barvy částek",
+    "moneyColorsHint": "Příjmy, výdaje a převody. Kteroukoli lze nechat na barvě palety.",
+    "moneyColorDefault": "Barva palety"
   },
   "ai": {
     "empty": "Funkce AI jsou vypnuté",

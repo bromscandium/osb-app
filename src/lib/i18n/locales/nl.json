@@ -406,7 +406,10 @@
       "mdy": "Maand eerst",
       "ymd": "Jaar eerst",
       "long": "Voluit"
-    }
+    },
+    "moneyColors": "Kleuren van bedragen",
+    "moneyColorsHint": "Inkomsten, uitgaven en overboekingen. Elk mag de paletkleur houden.",
+    "moneyColorDefault": "Paletkleur"
   },
   "ai": {
     "empty": "AI-functies staan uit",

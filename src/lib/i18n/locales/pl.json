@@ -412,7 +412,10 @@
       "mdy": "Najpierw miesiąc",
       "ymd": "Najpierw rok",
       "long": "Słownie"
-    }
+    },
+    "moneyColors": "Kolory kwot",
+    "moneyColorsHint": "Przychody, wydatki i przelewy. Każdy może zostać w kolorze palety.",
+    "moneyColorDefault": "Kolor palety"
   },
   "ai": {
     "empty": "Funkcje AI są wyłączone",

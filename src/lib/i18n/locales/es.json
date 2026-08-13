@@ -409,7 +409,10 @@
       "mdy": "Mes primero",
       "ymd": "Año primero",
       "long": "Escrita"
-    }
+    },
+    "moneyColors": "Colores de importes",
+    "moneyColorsHint": "Ingresos, gastos y transferencias. Cualquiera puede quedarse con el color de la paleta.",
+    "moneyColorDefault": "Color de la paleta"
   },
   "ai": {
     "empty": "Las funciones de IA están apagadas",

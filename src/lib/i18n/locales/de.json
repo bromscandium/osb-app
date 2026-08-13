@@ -406,7 +406,10 @@
       "mdy": "Monat zuerst",
       "ymd": "Jahr zuerst",
       "long": "Ausgeschrieben"
-    }
+    },
+    "moneyColors": "Farben der Beträge",
+    "moneyColorsHint": "Einnahmen, Ausgaben und Umbuchungen. Jede kann auf der Palettenfarbe bleiben.",
+    "moneyColorDefault": "Palettenfarbe"
   },
   "ai": {
     "empty": "KI-Funktionen sind aus",

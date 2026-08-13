@@ -406,7 +406,10 @@
       "mdy": "Månad först",
       "ymd": "År först",
       "long": "Utskrivet"
-    }
+    },
+    "moneyColors": "Färger på belopp",
+    "moneyColorsHint": "Inkomster, utgifter och överföringar. Var och en kan behålla palettens färg.",
+    "moneyColorDefault": "Palettens färg"
   },
   "ai": {
     "empty": "AI-funktionerna är av",

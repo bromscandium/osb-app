@@ -412,7 +412,10 @@
       "mdy": "Najprv mesiac",
       "ymd": "Najprv rok",
       "long": "Slovami"
-    }
+    },
+    "moneyColors": "Farby súm",
+    "moneyColorsHint": "Príjmy, výdavky a prevody. Ktorúkoľvek možno nechať na farbe palety.",
+    "moneyColorDefault": "Farba palety"
   },
   "ai": {
     "empty": "Funkcie AI sú vypnuté",

@@ -406,7 +406,10 @@
       "mdy": "Month first",
       "ymd": "Year first",
       "long": "Written out"
-    }
+    },
+    "moneyColors": "Amount colours",
+    "moneyColorsHint": "Income, expenses and transfers. Leave any of them on the palette's own colour.",
+    "moneyColorDefault": "Palette colour"
   },
   "ai": {
     "empty": "AI features are off",

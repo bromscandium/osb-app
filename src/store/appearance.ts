@@ -5,6 +5,13 @@ import {
   type AppIconName,
 } from '@/features/appearance/domain/app-icons';
 import { applyAppIcon } from '@/features/appearance/domain/apply-app-icon';
+import {
+  asMoneyColor,
+  emptyMoneyColors,
+  moneyRoles,
+  type MoneyColors,
+  type MoneyRole,
+} from '@/features/appearance/domain/money-colors';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import {
   accentNames,
@@ -36,6 +43,7 @@ const KEYS = {
   customLightness: 'preferences.customLightness',
   customHue: 'preferences.customHue',
   appIcon: 'preferences.appIcon',
+  moneyColor: 'preferences.moneyColor',
 } as const;
 
 interface AppearanceState {
@@ -51,6 +59,7 @@ interface AppearanceState {
   customSaturation: number;
   customLightness: number;
   appIcon: AppIconName;
+  moneyColors: MoneyColors;
   hydrate: () => Promise<void>;
   setThemeMode: (mode: ThemeMode) => Promise<void>;
   setFontScale: (scale: number) => Promise<void>;
@@ -62,6 +71,7 @@ interface AppearanceState {
   setCustomShade: (saturation: number, lightness: number) => Promise<void>;
   setCustomHue: (hue: number) => Promise<void>;
   setAppIcon: (icon: AppIconName) => Promise<void>;
+  setMoneyColor: (role: MoneyRole, color: string | null) => Promise<void>;
 }
 
 export const useAppearanceStore = create<AppearanceState>((set) => ({
@@ -77,6 +87,7 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
   customSaturation: 70,
   customLightness: 40,
   appIcon: 'default',
+  moneyColors: emptyMoneyColors(),
 
   hydrate: async () => {
     const [
@@ -91,6 +102,7 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
       customLightness,
       customHue,
       appIcon,
+      ...money
     ] = await Promise.all([
       readSetting(KEYS.themeMode),
       readSetting(KEYS.fontScale),
@@ -103,6 +115,7 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
       readSetting(KEYS.customLightness),
       readSetting(KEYS.customHue),
       readSetting(KEYS.appIcon),
+      ...moneyRoles.map((role) => readSetting(`${KEYS.moneyColor}.${role}`)),
     ]);
 
     set({
@@ -120,6 +133,9 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
         ? normaliseHue(Number(customHue))
         : DEFAULT_CUSTOM_HUE,
       appIcon: oneOf(appIconNames, appIcon, 'default'),
+      moneyColors: Object.fromEntries(
+        moneyRoles.map((role, index) => [role, asMoneyColor(money[index])]),
+      ) as MoneyColors,
     });
   },
 
@@ -169,6 +185,13 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
     const customHue = normaliseHue(hue);
     set({ customHue });
     await writeSetting(KEYS.customHue, String(customHue));
+  },
+
+  setMoneyColor: async (role, color) => {
+    const chosen = asMoneyColor(color);
+
+    set((state) => ({ moneyColors: { ...state.moneyColors, [role]: chosen } }));
+    await writeSetting(`${KEYS.moneyColor}.${role}`, chosen ?? '');
   },
 
   setAppIcon: async (appIcon) => {

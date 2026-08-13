@@ -403,7 +403,10 @@
       "mdy": "月から",
       "ymd": "年から",
       "long": "書き下し"
-    }
+    },
+    "moneyColors": "金額の色",
+    "moneyColorsHint": "収入・支出・振替。それぞれパレットの色のままにもできます。",
+    "moneyColorDefault": "パレットの色"
   },
   "ai": {
     "empty": "AI 機能はオフです",

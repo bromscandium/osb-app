@@ -409,7 +409,10 @@
       "mdy": "Mois en premier",
       "ymd": "Année en premier",
       "long": "En toutes lettres"
-    }
+    },
+    "moneyColors": "Couleurs des montants",
+    "moneyColorsHint": "Revenus, dépenses et virements. Chacun peut garder la couleur de la palette.",
+    "moneyColorDefault": "Couleur de la palette"
   },
   "ai": {
     "empty": "Les fonctions d’IA sont désactivées",

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { useAppearanceStore } from '@/store/appearance';
+import { chosenColors } from '@/features/appearance/domain/money-colors';
 import { buildPalette, type Palette, type ResolvedScheme } from './build';
 
 export * from './build';
@@ -25,6 +26,7 @@ export const useTheme = (): Palette => {
     (state) => state.customSaturation,
   );
   const customLightness = useAppearanceStore((state) => state.customLightness);
+  const moneyColors = useAppearanceStore((state) => state.moneyColors);
 
   return useMemo(
     () =>
@@ -37,6 +39,7 @@ export const useTheme = (): Palette => {
         customHue,
         customSaturation,
         customLightness,
+        chosenColors(moneyColors),
       ),
     [
       scheme,
@@ -47,6 +50,7 @@ export const useTheme = (): Palette => {
       customHue,
       customSaturation,
       customLightness,
+      moneyColors,
     ],
   );
 };

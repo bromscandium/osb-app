@@ -406,7 +406,10 @@
       "mdy": "Először a hónap",
       "ymd": "Először az év",
       "long": "Kiírva"
-    }
+    },
+    "moneyColors": "Összegek színei",
+    "moneyColorsHint": "Bevételek, kiadások és átvezetések. Bármelyik maradhat a paletta színén.",
+    "moneyColorDefault": "Paletta színe"
   },
   "ai": {
     "empty": "Az MI-funkciók ki vannak kapcsolva",

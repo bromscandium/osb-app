@@ -409,7 +409,10 @@
       "mdy": "Luna întâi",
       "ymd": "Anul întâi",
       "long": "În litere"
-    }
+    },
+    "moneyColors": "Culorile sumelor",
+    "moneyColorsHint": "Venituri, cheltuieli și transferuri. Oricare poate rămâne pe culoarea paletei.",
+    "moneyColorDefault": "Culoarea paletei"
   },
   "ai": {
     "empty": "Funcțiile de IA sunt oprite",

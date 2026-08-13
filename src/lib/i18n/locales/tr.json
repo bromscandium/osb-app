@@ -406,7 +406,10 @@
       "mdy": "Önce ay",
       "ymd": "Önce yıl",
       "long": "Yazıyla"
-    }
+    },
+    "moneyColors": "Tutar renkleri",
+    "moneyColorsHint": "Gelir, gider ve transferler. Herhangi biri palet renginde kalabilir.",
+    "moneyColorDefault": "Palet rengi"
   },
   "ai": {
     "empty": "Yapay zekâ özellikleri kapalı",

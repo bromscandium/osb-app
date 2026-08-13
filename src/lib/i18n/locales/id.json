@@ -403,7 +403,10 @@
       "mdy": "Bulan dulu",
       "ymd": "Tahun dulu",
       "long": "Ditulis lengkap"
-    }
+    },
+    "moneyColors": "Warna jumlah",
+    "moneyColorsHint": "Pemasukan, pengeluaran, dan transfer. Salah satunya bisa tetap warna palet.",
+    "moneyColorDefault": "Warna palet"
   },
   "ai": {
     "empty": "Fitur AI sedang mati",
