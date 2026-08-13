@@ -740,5 +740,21 @@
     "systemHint": "Sent by Android, arrives with the app closed.",
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it feels like it: no more than once every 15 minutes, and only with charge and network. There is no exact time.",
+    "enable": "Allow background work",
+    "enableHint": "Without this, everything is counted only while the app is open.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}"
   }
 }

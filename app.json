@@ -228,7 +228,8 @@
       ],
       "./plugins/with-release-signing",
       "./plugins/with-build-memory",
-      "./plugins/with-release-size"
+      "./plugins/with-release-size",
+      "expo-background-task"
     ],
     "experiments": {
       "typedRoutes": true

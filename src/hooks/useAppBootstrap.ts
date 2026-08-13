@@ -4,6 +4,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import { db, ensureLookupData } from '@/lib/db';
+import { syncBackgroundTask } from '@/features/background/register';
 import { useTheme } from '@/lib/theme';
 import { useAppearanceStore } from '@/store/appearance';
 import { useFormattingStore } from '@/store/formatting';
@@ -35,13 +36,15 @@ export const useAppBootstrap = (): AppBootstrap => {
 
   useEffect(() => {
     if (!success) return;
-    void ensureLookupData().then(() =>
-      Promise.all([
-        hydrateAppearance(),
-        hydrateFormatting(),
-        hydrateNavigation(),
-      ]),
-    );
+    void ensureLookupData()
+      .then(() =>
+        Promise.all([
+          hydrateAppearance(),
+          hydrateFormatting(),
+          hydrateNavigation(),
+        ]),
+      )
+      .then(() => syncBackgroundTask());
   }, [success, hydrateAppearance, hydrateFormatting, hydrateNavigation]);
 
   useEffect(() => {
