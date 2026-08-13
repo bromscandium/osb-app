@@ -67,6 +67,7 @@ const ScreenBody = ({
       ) : null}
 
       <Body
+        showsVerticalScrollIndicator={false}
         className={cn('flex-1', scroll ? undefined : inset)}
         contentContainerClassName={scroll ? inset : undefined}
         contentContainerStyle={

@@ -1,0 +1,12 @@
+Imported balances were tens of thousands out. Four faults did it: deleted rows
+counted, one side of every transfer dropped, and two kinds of rate misread.
+
+A transaction keeps the rate it happened at, so balances no longer drift with
+the market overnight.
+
+Backups live in one folder and restoring picks from a list. Exports ask where
+to put the file.
+
+API keys can be sealed behind your app password and erased without one.
+
+The calendar reads a day by category, and the app is a third of its size.
