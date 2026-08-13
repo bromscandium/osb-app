@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import type { KeySlot } from '@/features/settings/domain/api-keys';
 import { canCheck, checkKey } from '@/features/settings/domain/key-checks';
-import { readSecret, writeSecret } from '@/lib/secrets';
+import { readApiKey, writeApiKey } from '@/features/settings/domain/key-store';
 
 interface Props {
   slot: KeySlot;
@@ -34,12 +34,12 @@ export const ApiKeyField = ({ slot }: Props) => {
   const [checking, setChecking] = useState(false);
 
   useEffect(() => {
-    void readSecret(slot.id).then((stored) => setValue(stored ?? ''));
+    void readApiKey(slot.id).then((stored) => setValue(stored ?? ''));
   }, [slot.id]);
 
   const verify = async () => {
     setChecking(true);
-    await writeSecret(slot.id, value);
+    await writeApiKey(slot.id, value);
 
     try {
       const verdict = await checkKey(slot.id, value);
@@ -58,7 +58,7 @@ export const ApiKeyField = ({ slot }: Props) => {
         hideLabel={t('security.hide')}
         value={value}
         onChangeText={setValue}
-        onBlur={() => void writeSecret(slot.id, value)}
+        onBlur={() => void writeApiKey(slot.id, value)}
         placeholder={slot.name}
       />
 

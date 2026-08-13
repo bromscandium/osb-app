@@ -1,13 +1,13 @@
-import { readSecret, writeSecret } from '@/lib/secrets';
+import { readApiKey, writeApiKey } from '@/features/settings/domain/key-store';
 
 import { METALS } from './assets';
 
 const KEY = 'rates.metalsApiKey';
 
-export const readMetalsKey = (): Promise<string | null> => readSecret(KEY);
+export const readMetalsKey = (): Promise<string | null> => readApiKey(KEY);
 
 export const writeMetalsKey = (value: string): Promise<void> =>
-  writeSecret(KEY, value);
+  writeApiKey(KEY, value);
 
 interface Payload {
   success?: boolean;
