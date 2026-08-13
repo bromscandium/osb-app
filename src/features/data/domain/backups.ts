@@ -61,7 +61,8 @@ export const listBackups = (): BackupEntry[] =>
     .filter((entry): entry is Directory => entry instanceof Directory)
     .filter((entry) => isBackupName(entry.name))
     .sort((a, b) => newestFirst(a.name, b.name))
-    .map(entryFor);
+    .map(entryFor)
+    .filter((entry) => entry.size > 0);
 
 export const pruneBackups = (keep: number): void => {
   for (const entry of listBackups().slice(keep)) entry.folder.delete();
@@ -98,16 +99,23 @@ export const createBackup = async (
       return;
     }
 
+    const sealed = sealWithPassword(bytes, password);
     const file = new File(folder, sealedName(name));
+
     file.create({ overwrite: true });
-    file.write(sealWithPassword(bytes, password));
+    file.write(sealed);
   };
 
-  const ledger = new File(sqliteDirectory(), DATABASE_NAME);
-  write(LEDGER_FILE, fromBase64(await ledger.base64()));
+  try {
+    const ledger = new File(sqliteDirectory(), DATABASE_NAME);
+    write(LEDGER_FILE, fromBase64(await ledger.base64()));
 
-  const photos = await photoArchive();
-  if (photos) write(PHOTOS_FILE, photos);
+    const photos = await photoArchive();
+    if (photos) write(PHOTOS_FILE, photos);
+  } catch (failure) {
+    folder.delete();
+    throw failure;
+  }
 
   pruneBackups(KEEP);
 
