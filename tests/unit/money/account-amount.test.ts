@@ -127,3 +127,23 @@ describe('frozenMoney', () => {
     expect(fromMicros(money.accountAmount)).toBeCloseTo(-100 / 48.5, 4);
   });
 });
+
+describe('a rate typed by hand', () => {
+  it('belongs to the account it was typed for, not to every conversion', () => {
+    const typed = 48.5;
+    const table: Record<string, number> = { EUR: 1, USD: 1.1, UAH: 48.5 };
+
+    const money = frozenMoney({
+      amount: toMicros(-100),
+      currency: 'UAH',
+      baseCurrency: 'USD',
+      accountCurrency: 'UAH',
+      counterCurrency: null,
+      rateTo: (currency) =>
+        currency === 'UAH' ? typed : (table[currency] ?? 1) / table.UAH!,
+    });
+
+    expect(fromMicros(money.accountAmount)).toBe(-100);
+    expect(money.fxRate).toBeCloseTo(1.1 / 48.5, 6);
+  });
+});

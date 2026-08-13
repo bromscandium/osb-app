@@ -36,17 +36,20 @@ const heldAmounts = async (
     .where(inArray(accounts.id, ids));
 
   const currencyOf = new Map(held.map((row) => [row.id, row.currency]));
+  const own = currencyOf.get(values.accountId) ?? values.currency;
 
   return frozenMoney({
     amount: Number(values.amount),
     currency: values.currency,
     baseCurrency,
-    accountCurrency: currencyOf.get(values.accountId) ?? values.currency,
+    accountCurrency: own,
     counterCurrency: values.counterAccountId
       ? (currencyOf.get(values.counterAccountId) ?? values.currency)
       : null,
     rateTo: (currency) =>
-      values.rate ?? rateBetween(values.currency, currency, table),
+      values.rate !== null && currency.toUpperCase() === own.toUpperCase()
+        ? values.rate
+        : rateBetween(values.currency, currency, table),
   });
 };
 
