@@ -177,7 +177,16 @@
     "emptyHint": "Rapoartele apar de îndată ce există tranzacții.",
     "spendingByCategory": "Cheltuieli pe categorii",
     "cashFlow": "Flux de numerar",
-    "netWorthOverTime": "Averea netă în timp"
+    "netWorthOverTime": "Averea netă în timp",
+    "spentThisPeriod": "Cheltuit în perioadă",
+    "moreThanBefore": "Cu {{amount}} mai mult decât înainte",
+    "lessThanBefore": "Cu {{amount}} mai puțin decât înainte",
+    "nothingBefore": "Nimic de comparat",
+    "topCategories": "Unde a mers cel mai mult",
+    "topExpenses": "Cele mai mari plăți",
+    "unnamed": "Plată",
+    "earned": "Intrări",
+    "net": "Net"
   },
   "categories": {
     "empty": "Încă nu există categorii",

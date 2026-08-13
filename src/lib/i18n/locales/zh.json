@@ -175,7 +175,16 @@
     "emptyHint": "有了交易，报表就会出现。",
     "spendingByCategory": "按分类的支出",
     "cashFlow": "现金流",
-    "netWorthOverTime": "净资产变化"
+    "netWorthOverTime": "净资产变化",
+    "spentThisPeriod": "本期支出",
+    "moreThanBefore": "比上次多 {{amount}}",
+    "lessThanBefore": "比上次少 {{amount}}",
+    "nothingBefore": "没有可比较的数据",
+    "topCategories": "钱主要去了哪里",
+    "topExpenses": "最大的几笔支出",
+    "unnamed": "支出",
+    "earned": "收入",
+    "net": "净额"
   },
   "categories": {
     "empty": "还没有分类",

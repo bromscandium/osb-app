@@ -176,7 +176,16 @@
     "emptyHint": "Οι αναφορές εμφανίζονται μόλις υπάρξουν κινήσεις.",
     "spendingByCategory": "Δαπάνες ανά κατηγορία",
     "cashFlow": "Ταμειακή ροή",
-    "netWorthOverTime": "Καθαρή θέση στον χρόνο"
+    "netWorthOverTime": "Καθαρή θέση στον χρόνο",
+    "spentThisPeriod": "Δαπάνες περιόδου",
+    "moreThanBefore": "{{amount}} περισσότερα από πριν",
+    "lessThanBefore": "{{amount}} λιγότερα από πριν",
+    "nothingBefore": "Δεν υπάρχει σύγκριση",
+    "topCategories": "Μεγαλύτερες κατηγορίες",
+    "topExpenses": "Μεγαλύτερες δαπάνες",
+    "unnamed": "Πληρωμή",
+    "earned": "Έσοδα",
+    "net": "Υπόλοιπο"
   },
   "categories": {
     "empty": "Δεν υπάρχουν ακόμη κατηγορίες",

@@ -177,7 +177,16 @@
     "emptyHint": "Los informes aparecen cuando haya movimientos.",
     "spendingByCategory": "Gasto por categoría",
     "cashFlow": "Flujo de caja",
-    "netWorthOverTime": "Patrimonio neto en el tiempo"
+    "netWorthOverTime": "Patrimonio neto en el tiempo",
+    "spentThisPeriod": "Gastado en el periodo",
+    "moreThanBefore": "{{amount}} más que antes",
+    "lessThanBefore": "{{amount}} menos que antes",
+    "nothingBefore": "Nada con que comparar",
+    "topCategories": "Adónde fue la mayor parte",
+    "topExpenses": "Los pagos más grandes",
+    "unnamed": "Pago",
+    "earned": "Entradas",
+    "net": "Neto"
   },
   "categories": {
     "empty": "Todavía no hay categorías",

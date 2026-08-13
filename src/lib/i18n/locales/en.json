@@ -176,7 +176,16 @@
     "emptyHint": "Reports appear once you have transactions.",
     "spendingByCategory": "Spending by category",
     "cashFlow": "Cash flow",
-    "netWorthOverTime": "Net worth over time"
+    "netWorthOverTime": "Net worth over time",
+    "spentThisPeriod": "Spent this period",
+    "moreThanBefore": "{{amount}} more than before",
+    "lessThanBefore": "{{amount}} less than before",
+    "nothingBefore": "Nothing to compare with",
+    "topCategories": "Where most of it went",
+    "topExpenses": "The largest payments",
+    "unnamed": "Payment",
+    "earned": "In",
+    "net": "Net"
   },
   "categories": {
     "empty": "No categories yet",

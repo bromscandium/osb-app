@@ -176,7 +176,16 @@
     "emptyHint": "Rapporter dyker upp så snart det finns transaktioner.",
     "spendingByCategory": "Utgifter per kategori",
     "cashFlow": "Kassaflöde",
-    "netWorthOverTime": "Nettoförmögenhet över tid"
+    "netWorthOverTime": "Nettoförmögenhet över tid",
+    "spentThisPeriod": "Spenderat denna period",
+    "moreThanBefore": "{{amount}} mer än förra gången",
+    "lessThanBefore": "{{amount}} mindre än förra gången",
+    "nothingBefore": "Inget att jämföra med",
+    "topCategories": "Dit mest gick",
+    "topExpenses": "De största betalningarna",
+    "unnamed": "Betalning",
+    "earned": "In",
+    "net": "Netto"
   },
   "categories": {
     "empty": "Inga kategorier ännu",

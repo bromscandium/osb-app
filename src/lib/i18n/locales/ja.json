@@ -175,7 +175,16 @@
     "emptyHint": "取引ができるとレポートが出ます。",
     "spendingByCategory": "カテゴリ別の支出",
     "cashFlow": "資金の流れ",
-    "netWorthOverTime": "純資産の推移"
+    "netWorthOverTime": "純資産の推移",
+    "spentThisPeriod": "この期間の支出",
+    "moreThanBefore": "前回より {{amount}} 多い",
+    "lessThanBefore": "前回より {{amount}} 少ない",
+    "nothingBefore": "比較対象がありません",
+    "topCategories": "最も使った分類",
+    "topExpenses": "最も大きな支払い",
+    "unnamed": "支払い",
+    "earned": "収入",
+    "net": "差引"
   },
   "categories": {
     "empty": "まだカテゴリがありません",

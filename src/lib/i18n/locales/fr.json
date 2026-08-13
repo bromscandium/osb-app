@@ -177,7 +177,16 @@
     "emptyHint": "Les rapports apparaissent dès qu’il y a des opérations.",
     "spendingByCategory": "Dépenses par catégorie",
     "cashFlow": "Flux de trésorerie",
-    "netWorthOverTime": "Patrimoine net dans le temps"
+    "netWorthOverTime": "Patrimoine net dans le temps",
+    "spentThisPeriod": "Dépensé sur la période",
+    "moreThanBefore": "{{amount}} de plus qu’avant",
+    "lessThanBefore": "{{amount}} de moins qu’avant",
+    "nothingBefore": "Rien à comparer",
+    "topCategories": "Où est passé le plus",
+    "topExpenses": "Les plus gros paiements",
+    "unnamed": "Paiement",
+    "earned": "Entrées",
+    "net": "Net"
   },
   "categories": {
     "empty": "Aucune catégorie pour l’instant",

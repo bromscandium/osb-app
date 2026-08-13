@@ -176,7 +176,16 @@
     "emptyHint": "İşlemler oldukça raporlar belirir.",
     "spendingByCategory": "Kategoriye göre harcama",
     "cashFlow": "Nakit akışı",
-    "netWorthOverTime": "Zaman içinde net varlık"
+    "netWorthOverTime": "Zaman içinde net varlık",
+    "spentThisPeriod": "Bu dönemde harcanan",
+    "moreThanBefore": "Öncekinden {{amount}} fazla",
+    "lessThanBefore": "Öncekinden {{amount}} az",
+    "nothingBefore": "Karşılaştıracak bir şey yok",
+    "topCategories": "En çok nereye gitti",
+    "topExpenses": "En büyük ödemeler",
+    "unnamed": "Ödeme",
+    "earned": "Gelen",
+    "net": "Net"
   },
   "categories": {
     "empty": "Henüz kategori yok",

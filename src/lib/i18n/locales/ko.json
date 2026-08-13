@@ -175,7 +175,16 @@
     "emptyHint": "거래가 생기면 보고서가 나타납니다.",
     "spendingByCategory": "분류별 지출",
     "cashFlow": "현금 흐름",
-    "netWorthOverTime": "기간별 순자산"
+    "netWorthOverTime": "기간별 순자산",
+    "spentThisPeriod": "이 기간 지출",
+    "moreThanBefore": "지난번보다 {{amount}} 더",
+    "lessThanBefore": "지난번보다 {{amount}} 적게",
+    "nothingBefore": "비교할 대상이 없습니다",
+    "topCategories": "가장 많이 쓴 분류",
+    "topExpenses": "가장 큰 결제",
+    "unnamed": "결제",
+    "earned": "수입",
+    "net": "순액"
   },
   "categories": {
     "empty": "아직 분류가 없습니다",

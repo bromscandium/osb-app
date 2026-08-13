@@ -178,7 +178,16 @@
     "emptyHint": "Prehľady sa objavia, len čo budú transakcie.",
     "spendingByCategory": "Výdavky podľa kategórie",
     "cashFlow": "Tok peňazí",
-    "netWorthOverTime": "Čisté imanie v čase"
+    "netWorthOverTime": "Čisté imanie v čase",
+    "spentThisPeriod": "Výdavky za obdobie",
+    "moreThanBefore": "O {{amount}} viac než predtým",
+    "lessThanBefore": "O {{amount}} menej než predtým",
+    "nothingBefore": "Nie je s čím porovnať",
+    "topCategories": "Kam išlo najviac",
+    "topExpenses": "Najväčšie platby",
+    "unnamed": "Platba",
+    "earned": "Príjem",
+    "net": "Zostatok"
   },
   "categories": {
     "empty": "Zatiaľ žiadne kategórie",

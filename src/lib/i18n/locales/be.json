@@ -178,7 +178,16 @@
     "emptyHint": "Справаздачы з'явяцца, калі будуць транзакцыі.",
     "spendingByCategory": "Выдаткі паводле катэгорый",
     "cashFlow": "Рух грошай",
-    "netWorthOverTime": "Чыстыя актывы ў часе"
+    "netWorthOverTime": "Чыстыя актывы ў часе",
+    "spentThisPeriod": "Выдаткі за перыяд",
+    "moreThanBefore": "На {{amount}} больш, чым раней",
+    "lessThanBefore": "На {{amount}} менш, чым раней",
+    "nothingBefore": "Няма з чым параўнаць",
+    "topCategories": "Найбольшыя катэгорыі",
+    "topExpenses": "Найбуйнейшыя выдаткі",
+    "unnamed": "Плацёж",
+    "earned": "Прыход",
+    "net": "Рэшта"
   },
   "categories": {
     "empty": "Катэгорый пакуль няма",

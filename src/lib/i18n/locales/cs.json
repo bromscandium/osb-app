@@ -178,7 +178,16 @@
     "emptyHint": "Přehledy se objeví, jakmile budou transakce.",
     "spendingByCategory": "Výdaje podle kategorie",
     "cashFlow": "Tok peněz",
-    "netWorthOverTime": "Čisté jmění v čase"
+    "netWorthOverTime": "Čisté jmění v čase",
+    "spentThisPeriod": "Výdaje za období",
+    "moreThanBefore": "O {{amount}} více než předtím",
+    "lessThanBefore": "O {{amount}} méně než předtím",
+    "nothingBefore": "Není s čím porovnat",
+    "topCategories": "Největší kategorie",
+    "topExpenses": "Největší výdaje",
+    "unnamed": "Platba",
+    "earned": "Příjem",
+    "net": "Zůstatek"
   },
   "categories": {
     "empty": "Zatím žádné kategorie",

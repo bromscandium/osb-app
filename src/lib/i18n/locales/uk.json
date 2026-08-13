@@ -178,7 +178,16 @@
     "emptyHint": "Звіти з'являться, коли будуть транзакції.",
     "spendingByCategory": "Витрати за категоріями",
     "cashFlow": "Грошовий потік",
-    "netWorthOverTime": "Чисті активи в часі"
+    "netWorthOverTime": "Чисті активи в часі",
+    "spentThisPeriod": "Витрачено за період",
+    "moreThanBefore": "На {{amount}} більше, ніж торік",
+    "lessThanBefore": "На {{amount}} менше, ніж торік",
+    "nothingBefore": "Немає з чим порівняти",
+    "topCategories": "Куди пішло найбільше",
+    "topExpenses": "Найбільші витрати",
+    "unnamed": "Платіж",
+    "earned": "Надходження",
+    "net": "Різниця"
   },
   "categories": {
     "empty": "Категорій ще немає",

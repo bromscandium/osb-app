@@ -176,7 +176,16 @@
     "emptyHint": "Rapporten verschijnen zodra er boekingen zijn.",
     "spendingByCategory": "Uitgaven per categorie",
     "cashFlow": "Geldstroom",
-    "netWorthOverTime": "Nettovermogen in de tijd"
+    "netWorthOverTime": "Nettovermogen in de tijd",
+    "spentThisPeriod": "Uitgegeven deze periode",
+    "moreThanBefore": "{{amount}} meer dan eerder",
+    "lessThanBefore": "{{amount}} minder dan eerder",
+    "nothingBefore": "Niets om mee te vergelijken",
+    "topCategories": "Waar het meeste heen ging",
+    "topExpenses": "De grootste betalingen",
+    "unnamed": "Betaling",
+    "earned": "In",
+    "net": "Netto"
   },
   "categories": {
     "empty": "Nog geen categorieën",

@@ -51,7 +51,11 @@ export const SearchBar = ({
   const create = useOnce(onCreate ?? (() => undefined));
 
   const style = {
-    paddingBottom: SPACE.inline + footing,
+    paddingBottom: keyboardHeight.interpolate({
+      inputRange: [0, Math.max(1, footing)],
+      outputRange: [SPACE.inline + footing, SPACE.inline],
+      extrapolate: 'clamp' as const,
+    }),
     transform: [
       {
         translateY: keyboardHeight.interpolate({

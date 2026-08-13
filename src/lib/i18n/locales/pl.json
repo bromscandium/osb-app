@@ -178,7 +178,16 @@
     "emptyHint": "Raporty pojawią się, gdy będą transakcje.",
     "spendingByCategory": "Wydatki według kategorii",
     "cashFlow": "Przepływ gotówki",
-    "netWorthOverTime": "Wartość netto w czasie"
+    "netWorthOverTime": "Wartość netto w czasie",
+    "spentThisPeriod": "Wydano w okresie",
+    "moreThanBefore": "O {{amount}} więcej niż poprzednio",
+    "lessThanBefore": "O {{amount}} mniej niż poprzednio",
+    "nothingBefore": "Nie ma z czym porównać",
+    "topCategories": "Gdzie poszło najwięcej",
+    "topExpenses": "Największe płatności",
+    "unnamed": "Płatność",
+    "earned": "Wpływy",
+    "net": "Saldo"
   },
   "categories": {
     "empty": "Nie ma jeszcze kategorii",

@@ -176,7 +176,16 @@
     "emptyHint": "लेन-देन होते ही रिपोर्ट दिखने लगेंगी।",
     "spendingByCategory": "श्रेणी के हिसाब से खर्च",
     "cashFlow": "नकदी का प्रवाह",
-    "netWorthOverTime": "समय के साथ कुल संपत्ति"
+    "netWorthOverTime": "समय के साथ कुल संपत्ति",
+    "spentThisPeriod": "इस अवधि में खर्च",
+    "moreThanBefore": "पहले से {{amount}} अधिक",
+    "lessThanBefore": "पहले से {{amount}} कम",
+    "nothingBefore": "तुलना के लिए कुछ नहीं",
+    "topCategories": "सबसे ज़्यादा कहाँ गया",
+    "topExpenses": "सबसे बड़े भुगतान",
+    "unnamed": "भुगतान",
+    "earned": "आय",
+    "net": "शुद्ध"
   },
   "categories": {
     "empty": "अभी कोई श्रेणी नहीं",

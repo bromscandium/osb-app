@@ -175,7 +175,16 @@
     "emptyHint": "Báo cáo sẽ hiện ra khi đã có giao dịch.",
     "spendingByCategory": "Chi tiêu theo hạng mục",
     "cashFlow": "Dòng tiền",
-    "netWorthOverTime": "Giá trị ròng theo thời gian"
+    "netWorthOverTime": "Giá trị ròng theo thời gian",
+    "spentThisPeriod": "Chi trong kỳ này",
+    "moreThanBefore": "Nhiều hơn trước {{amount}}",
+    "lessThanBefore": "Ít hơn trước {{amount}}",
+    "nothingBefore": "Không có gì để so sánh",
+    "topCategories": "Phần lớn đi đâu",
+    "topExpenses": "Các khoản chi lớn nhất",
+    "unnamed": "Khoản chi",
+    "earned": "Vào",
+    "net": "Ròng"
   },
   "categories": {
     "empty": "Chưa có hạng mục nào",

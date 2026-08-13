@@ -176,7 +176,16 @@
     "emptyHint": "A jelentések akkor jelennek meg, ha vannak tételek.",
     "spendingByCategory": "Kiadás kategóriánként",
     "cashFlow": "Pénzáramlás",
-    "netWorthOverTime": "Nettó vagyon az időben"
+    "netWorthOverTime": "Nettó vagyon az időben",
+    "spentThisPeriod": "Az időszak kiadásai",
+    "moreThanBefore": "{{amount}}-val több, mint korábban",
+    "lessThanBefore": "{{amount}}-val kevesebb, mint korábban",
+    "nothingBefore": "Nincs mihez hasonlítani",
+    "topCategories": "Hová ment a legtöbb",
+    "topExpenses": "A legnagyobb kiadások",
+    "unnamed": "Fizetés",
+    "earned": "Bevétel",
+    "net": "Egyenleg"
   },
   "categories": {
     "empty": "Még nincsenek kategóriák",

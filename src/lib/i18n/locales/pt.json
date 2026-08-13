@@ -177,7 +177,16 @@
     "emptyHint": "Os relatórios aparecem assim que houver movimentos.",
     "spendingByCategory": "Despesa por categoria",
     "cashFlow": "Fluxo de caixa",
-    "netWorthOverTime": "Património líquido ao longo do tempo"
+    "netWorthOverTime": "Património líquido ao longo do tempo",
+    "spentThisPeriod": "Gasto no período",
+    "moreThanBefore": "{{amount}} mais do que antes",
+    "lessThanBefore": "{{amount}} menos do que antes",
+    "nothingBefore": "Nada com que comparar",
+    "topCategories": "Para onde foi a maior parte",
+    "topExpenses": "Os maiores pagamentos",
+    "unnamed": "Pagamento",
+    "earned": "Entradas",
+    "net": "Líquido"
   },
   "categories": {
     "empty": "Ainda não há categorias",

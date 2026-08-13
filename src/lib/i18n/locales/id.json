@@ -175,7 +175,16 @@
     "emptyHint": "Laporan muncul begitu ada transaksi.",
     "spendingByCategory": "Pengeluaran per kategori",
     "cashFlow": "Arus kas",
-    "netWorthOverTime": "Kekayaan bersih dari waktu ke waktu"
+    "netWorthOverTime": "Kekayaan bersih dari waktu ke waktu",
+    "spentThisPeriod": "Pengeluaran periode ini",
+    "moreThanBefore": "{{amount}} lebih banyak dari sebelumnya",
+    "lessThanBefore": "{{amount}} lebih sedikit dari sebelumnya",
+    "nothingBefore": "Tidak ada pembanding",
+    "topCategories": "Ke mana paling banyak",
+    "topExpenses": "Pembayaran terbesar",
+    "unnamed": "Pembayaran",
+    "earned": "Masuk",
+    "net": "Bersih"
   },
   "categories": {
     "empty": "Belum ada kategori",

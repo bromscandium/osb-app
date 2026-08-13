@@ -1,0 +1,79 @@
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import type { CategoryRow } from '@/features/calendar/domain/by-category';
+import { summariseByCategory } from '@/features/calendar/domain/by-category';
+import {
+  cashFlow,
+  netWorthOverTime,
+} from '@/features/reports/domain/cash-flow';
+import { highlightsOf } from '@/features/reports/domain/highlights';
+import {
+  resolvePeriod,
+  type DatePeriod,
+} from '@/features/transactions/domain/period';
+import { useLiveData } from '@/hooks/useLiveData';
+import { transactionsBetweenQuery } from '@/lib/db/repositories/transactions';
+import { useFormattingStore } from '@/store/formatting';
+
+const LEDGER = ['transactions', 'accounts', 'categories', 'payees'];
+const FAR_PAST = '1970-01-01';
+const FAR_FUTURE = '9999-12-31T23:59:59.999Z';
+
+const shifted = (from: string, to: string): { from: string; to: string } => {
+  const start = Date.parse(from);
+  const end = Date.parse(to);
+  const span = Number.isFinite(start) && Number.isFinite(end) ? end - start : 0;
+
+  return {
+    from: new Date(start - span).toISOString(),
+    to: from,
+  };
+};
+
+export const useReportData = (period: DatePeriod) => {
+  const { t } = useTranslation();
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+
+  const range = useMemo(() => resolvePeriod(period), [period]);
+  const from = range.from ?? FAR_PAST;
+  const to = range.to ?? FAR_FUTURE;
+  const previous = useMemo(() => shifted(from, to), [from, to]);
+
+  const { data } = useLiveData(
+    () => transactionsBetweenQuery(from, to),
+    LEDGER,
+    [from, to],
+  );
+
+  const { data: earlier } = useLiveData(
+    () => transactionsBetweenQuery(previous.from, previous.to),
+    LEDGER,
+    [previous.from, previous.to],
+  );
+
+  const rows = useMemo(() => (data ?? []) as CategoryRow[], [data]);
+  const before = useMemo(() => (earlier ?? []) as CategoryRow[], [earlier]);
+
+  return {
+    loading: data === undefined,
+    baseCurrency,
+    highlights: useMemo(
+      () =>
+        highlightsOf(rows, before, baseCurrency, {
+          uncategorised: t('categories.other'),
+          unnamed: t('reports.unnamed'),
+        }),
+      [rows, before, baseCurrency, t],
+    ),
+    categories: useMemo(
+      () => summariseByCategory(rows, baseCurrency, t('categories.other')),
+      [rows, baseCurrency, t],
+    ),
+    flow: useMemo(() => cashFlow(rows, baseCurrency), [rows, baseCurrency]),
+    worth: useMemo(
+      () => netWorthOverTime(rows, baseCurrency),
+      [rows, baseCurrency],
+    ),
+  };
+};

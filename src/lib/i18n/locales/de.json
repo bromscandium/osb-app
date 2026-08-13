@@ -176,7 +176,16 @@
     "emptyHint": "Berichte erscheinen, sobald es Buchungen gibt.",
     "spendingByCategory": "Ausgaben nach Kategorie",
     "cashFlow": "Geldfluss",
-    "netWorthOverTime": "Reinvermögen im Zeitverlauf"
+    "netWorthOverTime": "Reinvermögen im Zeitverlauf",
+    "spentThisPeriod": "Ausgaben im Zeitraum",
+    "moreThanBefore": "{{amount}} mehr als zuvor",
+    "lessThanBefore": "{{amount}} weniger als zuvor",
+    "nothingBefore": "Nichts zum Vergleichen",
+    "topCategories": "Größte Kategorien",
+    "topExpenses": "Größte Ausgaben",
+    "unnamed": "Zahlung",
+    "earned": "Einnahmen",
+    "net": "Saldo"
   },
   "categories": {
     "empty": "Noch keine Kategorien",
