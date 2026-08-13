@@ -88,6 +88,46 @@ describe('importedAmount', () => {
     ).toBeLessThan(0);
   });
 
+  it('falls back to the account rate when the row records none', () => {
+    const result = importedAmount(
+      {
+        amount: -282_310_000,
+        currency: 'UAH',
+        conversionRate: 1,
+        accountRate: 51.15,
+      },
+      'EUR',
+    );
+
+    expect(result.currency).toBe('UAH');
+    expect(result.amount).toBe(-282_310_000);
+    expect(result.amount * result.fxRate).toBeCloseTo(-5_519_000, -4);
+  });
+
+  it('leaves an unconverted amount alone when it has no account to ask', () => {
+    const result = importedAmount(
+      { amount: -282_310_000, currency: 'UAH', conversionRate: 1 },
+      'EUR',
+    );
+
+    expect(result.fxRate).toBe(1);
+  });
+
+  it('does not reach for an account rate when none is needed', () => {
+    const result = importedAmount(
+      {
+        amount: -100_000_000,
+        currency: 'EUR',
+        conversionRate: 1,
+        accountRate: 51.15,
+      },
+      'EUR',
+    );
+
+    expect(result.fxRate).toBe(1);
+    expect(result.amount).toBe(-100_000_000);
+  });
+
   it('rounds to whole micros so nothing drifts', () => {
     const result = importedAmount(
       { amount: -333_333, currency: 'INR', conversionRate: 106.35190160988 },

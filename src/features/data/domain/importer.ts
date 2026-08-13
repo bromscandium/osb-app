@@ -306,6 +306,7 @@ export const importBluecoins = async (
           amount: row.amount,
           currency: row.transactionCurrency,
           conversionRate: row.conversionRateNew,
+          accountRate: accountMoney.get(row.accountID)?.rate ?? null,
         },
         fallbackCurrency,
       );

@@ -147,6 +147,11 @@ Four traps worth stating explicitly, because all of them fail silently:
 - **`status` 3 is a voided row.** It sits in the table looking ordinary and
   Bluecoins counts it towards nothing. Three such rows in a real backup put one
   account 98.62 out, which is small enough to read as a rounding fault.
+- **A row can record no conversion at all.** `conversionRateNew` is sometimes
+  `1` on a row whose currency is not the base one. The amount is then already
+  in that currency, and the rate the backup does hold — the account's
+  `accountConversionRateNew` — is what turns it back into the base. Reading the
+  missing rate as one counted 282 hryvnia as 282 euro.
 - **A transfer is two rows, not one.** Bluecoins writes the outgoing side with
   `accountReference` 1 and the incoming side with 2, each carrying the amount
   in its own account's currency. Dropping the second side loses the sum that
