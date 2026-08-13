@@ -15,15 +15,20 @@ export const clampWipeAfter = (value: number): number => {
 
   return Math.min(MAX_WIPE_AFTER, Math.max(3, Math.floor(value)));
 };
-export const BACKOFF_STEP_MS = 30_000;
-export const MAX_BACKOFF_MS = 15 * 60_000;
+const MINUTE_MS = 60_000;
+
+export const BACKOFF_MINUTES = [1, 2, 5, 10, 15, 30] as const;
+export const MAX_BACKOFF_MS = Math.max(...BACKOFF_MINUTES) * MINUTE_MS;
 
 export const backoffFor = (failures: number): number => {
   if (failures <= MAX_FREE_ATTEMPTS) return 0;
 
-  const over = failures - MAX_FREE_ATTEMPTS;
+  const step = failures - MAX_FREE_ATTEMPTS - 1;
+  const minutes =
+    BACKOFF_MINUTES[Math.min(step, BACKOFF_MINUTES.length - 1)] ??
+    BACKOFF_MINUTES[0];
 
-  return Math.min(MAX_BACKOFF_MS, BACKOFF_STEP_MS * 2 ** (over - 1));
+  return minutes * MINUTE_MS;
 };
 
 export const remainingLockout = (

@@ -488,7 +488,8 @@
     "allowScreenshots": "允许屏幕截图",
     "allowScreenshotsHint": "开启锁定后，应用会从截图和最近任务中隐藏。打开此项仍然允许截图。",
     "enterCurrent": "当前密码",
-    "slowHint": "这几秒是故意的：密码经过 scrypt 拉伸，别人猜起来同样慢。"
+    "slowHint": "这几秒是故意的：密码经过 scrypt 拉伸，别人猜起来同样慢。",
+    "erase": "删除"
   },
   "settings": {
     "title": "设置",

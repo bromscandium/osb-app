@@ -500,7 +500,8 @@
     "allowScreenshots": "Autoriser les captures",
     "allowScreenshotsHint": "Avec un verrou, l'app se cache des captures et des applis récentes. Active ceci pour les autoriser quand même.",
     "enterCurrent": "Mot de passe actuel",
-    "slowHint": "Cela prend quelques secondes exprès : le mot de passe est étiré avec scrypt, donc le deviner est lent aussi."
+    "slowHint": "Cela prend quelques secondes exprès : le mot de passe est étiré avec scrypt, donc le deviner est lent aussi.",
+    "erase": "Effacer"
   },
   "settings": {
     "title": "Réglages",

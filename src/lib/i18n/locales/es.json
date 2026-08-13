@@ -500,7 +500,8 @@
     "allowScreenshots": "Permitir capturas",
     "allowScreenshotsHint": "Con bloqueo, la app se oculta de las capturas y de las apps recientes. Actívalo para permitirlas igualmente.",
     "enterCurrent": "Contraseña actual",
-    "slowHint": "Tarda unos segundos a propósito: la contraseña se estira con scrypt, así que adivinarla también es lento."
+    "slowHint": "Tarda unos segundos a propósito: la contraseña se estira con scrypt, así que adivinarla también es lento.",
+    "erase": "Borrar"
   },
   "settings": {
     "title": "Ajustes",

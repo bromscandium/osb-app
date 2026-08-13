@@ -506,7 +506,8 @@
     "allowScreenshots": "Zezwalaj na zrzuty ekranu",
     "allowScreenshotsHint": "Z blokadą aplikacja ukrywa się przed zrzutami i na liście ostatnich. Włącz, aby mimo to je dopuścić.",
     "enterCurrent": "Obecne hasło",
-    "slowHint": "To celowo trwa kilka sekund: hasło jest rozciągane przez scrypt, więc zgadywanie też jest wolne."
+    "slowHint": "To celowo trwa kilka sekund: hasło jest rozciągane przez scrypt, więc zgadywanie też jest wolne.",
+    "erase": "Skasuj"
   },
   "settings": {
     "title": "Ustawienia",

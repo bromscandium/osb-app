@@ -8,6 +8,7 @@ const settings = (patch = {}) => ({
   widgetLock: false,
   hasSecret: false,
   kind: null,
+  length: null,
   screenshots: 'auto' as const,
   screenshotsAllowed: true,
   ...patch,

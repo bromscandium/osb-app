@@ -1,15 +1,19 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Easing, View } from 'react-native';
+import { Animated, Easing, Keyboard, View } from 'react-native';
 
 import { SecretField } from '@/components/fields/SecretField';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
+import { minimumLength } from '../domain/policy';
+import { pressed, readyToSubmit, type PadKey } from '../domain/keypad';
 import { useLockState } from '../hooks/useLockState';
-import { SlowWork } from './SlowWork';
 import { useScreenPrivacy } from '../hooks/useScreenPrivacy';
+import { PinDots } from './PinDots';
+import { PinPad } from './PinPad';
+import { SlowWork } from './SlowWork';
 
 interface Props {
   children: React.ReactNode;
@@ -29,8 +33,29 @@ export const LockGate = ({ children }: Props) => {
   if (settings === null) return null;
   if (!locked) return <>{children}</>;
 
-  const submit = async () => {
-    if (await unlock(secret)) setSecret('');
+  const numeric = settings.kind === 'pin';
+  const busy = share !== null;
+
+  const submit = async (candidate: string) => {
+    Keyboard.dismiss();
+    if (await unlock(candidate)) setSecret('');
+    else setSecret('');
+  };
+
+  const press = (key: PadKey) => {
+    if (busy || wait > 0) return;
+
+    if (key === 'biometrics') {
+      void tryBiometrics();
+      return;
+    }
+
+    const next = pressed(secret, key);
+    setSecret(next);
+
+    if (readyToSubmit(next, settings.length, minimumLength('pin'))) {
+      void submit(next);
+    }
   };
 
   return (
@@ -63,16 +88,19 @@ export const LockGate = ({ children }: Props) => {
 
         <Text variant="heading">{t('security.locked')}</Text>
 
-        <View className={`w-full ${LAYOUT.fieldGap}`}>
-          <SecretField
-            revealLabel={t('security.reveal')}
-            hideLabel={t('security.hide')}
-            value={secret}
-            onChangeText={setSecret}
-            placeholder={t('security.enterSecret')}
-            keyboardType={settings.kind === 'pin' ? 'number-pad' : 'default'}
-            autoFocus
-          />
+        <View className={`w-full items-center ${LAYOUT.fieldGap}`}>
+          {numeric ? (
+            <PinDots entered={secret.length} expected={settings.length} />
+          ) : (
+            <SecretField
+              revealLabel={t('security.reveal')}
+              hideLabel={t('security.hide')}
+              value={secret}
+              onChangeText={setSecret}
+              placeholder={t('security.enterSecret')}
+              autoFocus={!settings.biometricsEnabled}
+            />
+          )}
 
           {wait > 0 ? (
             <Text variant="caption" tone="destructive">
@@ -86,19 +114,31 @@ export const LockGate = ({ children }: Props) => {
 
           <SlowWork share={share} />
 
-          <Button
-            label={t('security.unlock')}
-            disabled={wait > 0 || share !== null}
-            onPress={() => void submit()}
-          />
-
-          {settings.biometricsEnabled ? (
-            <Button
-              variant="outline"
-              label={t('security.useBiometrics')}
-              onPress={() => void tryBiometrics()}
+          {numeric ? (
+            <PinPad
+              biometrics={settings.biometricsEnabled}
+              disabled={busy || wait > 0}
+              eraseLabel={t('security.erase')}
+              biometricsLabel={t('security.useBiometrics')}
+              onKey={press}
             />
-          ) : null}
+          ) : (
+            <>
+              <Button
+                label={t('security.unlock')}
+                disabled={wait > 0 || busy}
+                onPress={() => void submit(secret)}
+              />
+
+              {settings.biometricsEnabled ? (
+                <Button
+                  variant="outline"
+                  label={t('security.useBiometrics')}
+                  onPress={() => void tryBiometrics()}
+                />
+              ) : null}
+            </>
+          )}
         </View>
       </Animated.View>
     </View>

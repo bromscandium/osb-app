@@ -494,7 +494,8 @@
     "allowScreenshots": "Képernyőképek engedélyezése",
     "allowScreenshotsHint": "Zárral az alkalmazás elrejtőzik a képernyőképek és a legutóbbiak elől. Kapcsold be, ha mégis engedélyezed.",
     "enterCurrent": "Jelenlegi jelszó",
-    "slowHint": "Szándékosan tart pár másodpercig: a jelszót a scrypt nyújtja meg, így a találgatás is lassú."
+    "slowHint": "Szándékosan tart pár másodpercig: a jelszót a scrypt nyújtja meg, így a találgatás is lassú.",
+    "erase": "Törlés"
   },
   "settings": {
     "title": "Beállítások",

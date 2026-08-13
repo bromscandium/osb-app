@@ -494,7 +494,8 @@
     "allowScreenshots": "Ekran görüntülerine izin ver",
     "allowScreenshotsHint": "Kilit açıkken uygulama ekran görüntülerinden ve son uygulamalardan gizlenir. Yine de izin vermek için aç.",
     "enterCurrent": "Mevcut parola",
-    "slowHint": "Bu birkaç saniye bilerek sürer: parola scrypt ile uzatılır, yani tahmin etmek de yavaştır."
+    "slowHint": "Bu birkaç saniye bilerek sürer: parola scrypt ile uzatılır, yani tahmin etmek de yavaştır.",
+    "erase": "Sil"
   },
   "settings": {
     "title": "Ayarlar",

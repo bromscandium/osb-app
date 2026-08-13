@@ -31,6 +31,7 @@ const KEYS = {
   failures: 'security.failedAttempts',
   lastFailureAt: 'security.lastFailureAt',
   screenshots: 'security.screenshots',
+  length: 'security.secretLength',
 } as const;
 
 export interface LockSettings {
@@ -39,6 +40,7 @@ export interface LockSettings {
   widgetLock: boolean;
   hasSecret: boolean;
   kind: SecretKind | null;
+  length: number | null;
   screenshots: ScreenshotPolicy;
   screenshotsAllowed: boolean;
 }
@@ -114,15 +116,23 @@ export const getBiometricSupport = async (): Promise<BiometricSupport> => {
 };
 
 export const getLockSettings = async (): Promise<LockSettings> => {
-  const [lockEnabled, biometricsEnabled, widgetLock, secret, kind, shots] =
-    await Promise.all([
-      readFlag(KEYS.lockEnabled),
-      readFlag(KEYS.biometrics),
-      readFlag(KEYS.widgetLock),
-      readSecret(KEYS.secret),
-      readSecret(KEYS.kind),
-      readSecret(KEYS.screenshots),
-    ]);
+  const [
+    lockEnabled,
+    biometricsEnabled,
+    widgetLock,
+    secret,
+    kind,
+    shots,
+    length,
+  ] = await Promise.all([
+    readFlag(KEYS.lockEnabled),
+    readFlag(KEYS.biometrics),
+    readFlag(KEYS.widgetLock),
+    readSecret(KEYS.secret),
+    readSecret(KEYS.kind),
+    readSecret(KEYS.screenshots),
+    readSecret(KEYS.length),
+  ]);
 
   const screenshots = asScreenshotPolicy(shots);
   const hasSecret = secret !== null;
@@ -133,6 +143,7 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     widgetLock,
     hasSecret,
     kind: kind === 'pin' || kind === 'password' ? kind : null,
+    length: Number.isFinite(Number(length)) && length ? Number(length) : null,
     screenshots,
     screenshotsAllowed: capturesAllowed(screenshots, lockEnabled && hasSecret),
   };
@@ -149,6 +160,7 @@ export const setSecret = async (
   await putSecret(KEYS.salt, salt);
   await putSecret(KEYS.secret, hashed);
   await putSecret(KEYS.kind, kind);
+  await putSecret(KEYS.length, String(secret.length));
   await writeFlag(KEYS.lockEnabled, true);
 };
 
@@ -225,6 +237,7 @@ export const clearSecret = async (): Promise<void> => {
     dropSecret(KEYS.secret),
     dropSecret(KEYS.salt),
     dropSecret(KEYS.kind),
+    dropSecret(KEYS.length),
   ]);
   await writeFlag(KEYS.lockEnabled, false);
   await writeFlag(KEYS.biometrics, false);

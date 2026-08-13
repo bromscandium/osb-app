@@ -488,7 +488,8 @@
     "allowScreenshots": "Izinkan tangkapan layar",
     "allowScreenshotsHint": "Dengan kunci aktif, aplikasi bersembunyi dari tangkapan layar dan daftar aplikasi terbaru. Nyalakan untuk tetap mengizinkan.",
     "enterCurrent": "Kata sandi saat ini",
-    "slowHint": "Ini sengaja butuh beberapa detik: kata sandi diregangkan dengan scrypt, jadi menebaknya juga lambat."
+    "slowHint": "Ini sengaja butuh beberapa detik: kata sandi diregangkan dengan scrypt, jadi menebaknya juga lambat.",
+    "erase": "Hapus"
   },
   "settings": {
     "title": "Pengaturan",

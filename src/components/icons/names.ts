@@ -12,6 +12,8 @@ export const ICON_NAMES = [
   'ChevronDown',
   'ChevronLeft',
   'ChevronRight',
+  'Delete',
+  'Fingerprint',
   'ChevronUp',
   'DatabaseBackup',
   'FileUp',

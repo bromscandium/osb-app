@@ -494,7 +494,8 @@
     "allowScreenshots": "Bildschirmfotos erlauben",
     "allowScreenshotsHint": "Mit Sperre verbirgt sich die App vor Screenshots und der App-Übersicht. Einschalten, um sie trotzdem zu erlauben.",
     "enterCurrent": "Aktuelles Passwort",
-    "slowHint": "Das dauert absichtlich ein paar Sekunden: Das Passwort wird mit scrypt gestreckt, also ist Raten auch langsam."
+    "slowHint": "Das dauert absichtlich ein paar Sekunden: Das Passwort wird mit scrypt gestreckt, also ist Raten auch langsam.",
+    "erase": "Löschen"
   },
   "settings": {
     "title": "Einstellungen",

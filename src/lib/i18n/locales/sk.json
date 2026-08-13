@@ -506,7 +506,8 @@
     "allowScreenshots": "Povoliť snímky obrazovky",
     "allowScreenshotsHint": "So zámkom sa aplikácia skrýva pred snímkami aj v zozname spustených. Zapni, ak ich chceš povoliť.",
     "enterCurrent": "Aktuálne heslo",
-    "slowHint": "Trvá to niekoľko sekúnd zámerne: heslo sa naťahuje cez scrypt, takže aj hádanie je pomalé."
+    "slowHint": "Trvá to niekoľko sekúnd zámerne: heslo sa naťahuje cez scrypt, takže aj hádanie je pomalé.",
+    "erase": "Zmazať"
   },
   "settings": {
     "title": "Nastavenia",

@@ -500,7 +500,8 @@
     "allowScreenshots": "Permite capturile de ecran",
     "allowScreenshotsHint": "Cu blocare, aplicația se ascunde de capturi și din lista recentelor. Activează pentru a le permite totuși.",
     "enterCurrent": "Parola actuală",
-    "slowHint": "Durează câteva secunde intenționat: parola este întinsă cu scrypt, deci și ghicirea e lentă."
+    "slowHint": "Durează câteva secunde intenționat: parola este întinsă cu scrypt, deci și ghicirea e lentă.",
+    "erase": "Șterge"
   },
   "settings": {
     "title": "Setări",

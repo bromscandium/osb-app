@@ -500,7 +500,8 @@
     "allowScreenshots": "Permitir capturas de ecrã",
     "allowScreenshotsHint": "Com bloqueio, a app esconde-se das capturas e das apps recentes. Ativa para as permitir mesmo assim.",
     "enterCurrent": "Palavra-passe atual",
-    "slowHint": "Demora alguns segundos de propósito: a palavra-passe é esticada com scrypt, por isso adivinhá-la também é lento."
+    "slowHint": "Demora alguns segundos de propósito: a palavra-passe é esticada com scrypt, por isso adivinhá-la também é lento.",
+    "erase": "Apagar"
   },
   "settings": {
     "title": "Definições",

@@ -500,7 +500,8 @@
     "allowScreenshots": "Consenti gli screenshot",
     "allowScreenshotsHint": "Con il blocco attivo l'app si nasconde da screenshot e app recenti. Attiva per consentirli comunque.",
     "enterCurrent": "Password attuale",
-    "slowHint": "Ci mette qualche secondo di proposito: la password è allungata con scrypt, quindi indovinarla è lento."
+    "slowHint": "Ci mette qualche secondo di proposito: la password è allungata con scrypt, quindi indovinarla è lento.",
+    "erase": "Cancella"
   },
   "settings": {
     "title": "Impostazioni",

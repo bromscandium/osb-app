@@ -494,7 +494,8 @@
     "allowScreenshots": "Tillåt skärmbilder",
     "allowScreenshotsHint": "Med lås döljer sig appen för skärmbilder och i listan över senaste appar. Slå på för att tillåta dem ändå.",
     "enterCurrent": "Nuvarande lösenord",
-    "slowHint": "Det tar några sekunder med flit: lösenordet sträcks med scrypt, så att gissa är också långsamt."
+    "slowHint": "Det tar några sekunder med flit: lösenordet sträcks med scrypt, så att gissa är också långsamt.",
+    "erase": "Radera"
   },
   "settings": {
     "title": "Inställningar",

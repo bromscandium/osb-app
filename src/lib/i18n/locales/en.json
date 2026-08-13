@@ -494,7 +494,8 @@
     "allowScreenshots": "Allow screenshots",
     "allowScreenshotsHint": "On with a lock set, the app hides itself from screenshots and the recent apps list. Turn this on to allow them anyway.",
     "enterCurrent": "Current password",
-    "slowHint": "This takes a few seconds on purpose: the password is stretched with scrypt so guessing it is slow for anyone else too."
+    "slowHint": "This takes a few seconds on purpose: the password is stretched with scrypt so guessing it is slow for anyone else too.",
+    "erase": "Erase"
   },
   "settings": {
     "title": "Settings",
