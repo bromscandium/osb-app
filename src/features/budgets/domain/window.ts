@@ -1,12 +1,10 @@
 import type { BudgetPeriod } from '@/lib/db';
+import { startOfWeek } from '@/lib/time';
 
 export interface Window {
   from: Date;
   to: Date;
 }
-
-const startOfDay = (date: Date): Date =>
-  new Date(date.getFullYear(), date.getMonth(), date.getDate());
 
 const endOfDay = (date: Date): Date =>
   new Date(
@@ -18,14 +16,6 @@ const endOfDay = (date: Date): Date =>
     59,
     999,
   );
-
-const startOfWeek = (date: Date): Date => {
-  const start = startOfDay(date);
-  const weekday = (start.getDay() + 6) % 7;
-  start.setDate(start.getDate() - weekday);
-
-  return start;
-};
 
 export const budgetWindow = (period: BudgetPeriod, today: Date): Window => {
   switch (period) {

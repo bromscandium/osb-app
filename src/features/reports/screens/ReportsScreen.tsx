@@ -15,6 +15,7 @@ import { SPACE } from '@/config/spacing';
 import { tabTitleKey } from '@/config/tab-config';
 import { balanceTone } from '@/features/accounts/domain/balance-tone';
 import { AmountBar } from '@/features/reports/components/AmountBar';
+import { barPanels } from '@/features/reports/domain/panels';
 import { CategoryRing } from '@/features/reports/components/CategoryRing';
 import { MonthBars } from '@/features/reports/components/MonthBars';
 import { WorthLine } from '@/features/reports/components/WorthLine';
@@ -55,8 +56,6 @@ const ReportsScreen = () => {
 
   const money = (amount: number) =>
     formatMoney(microsFromRaw(amount), baseCurrency, { locale });
-
-  const biggest = Math.abs(Number(highlights.categories[0]?.total ?? 0) || 1);
 
   const change = Number(highlights.change);
 
@@ -155,76 +154,34 @@ const ReportsScreen = () => {
             </Text>
           </Card>
 
-          {highlights.categories.length > 0 ? (
-            <Section title={t('reports.topCategories')}>
-              {highlights.categories.map((entry) => (
-                <AmountBar
-                  key={entry.key}
-                  name={entry.name}
-                  icon={entry.icon}
-                  color={entry.color}
-                  amount={entry.total}
-                  share={Math.abs(Number(entry.total)) / biggest}
-                  currency={baseCurrency}
-                  locale={locale}
-                />
-              ))}
-            </Section>
-          ) : null}
-
-          {highlights.expenses.length > 0 ? (
-            <Section title={t('reports.topExpenses')}>
-              {highlights.expenses.map((entry) => (
-                <AmountBar
-                  key={entry.key}
-                  name={entry.name}
-                  icon={entry.icon}
-                  color={entry.color}
-                  amount={entry.total}
-                  share={
-                    Math.abs(Number(entry.total)) /
-                    Math.abs(Number(highlights.expenses[0]?.total ?? 1) || 1)
-                  }
-                  currency={baseCurrency}
-                  locale={locale}
-                />
-              ))}
-            </Section>
-          ) : null}
-
-          {categories.length > 0 ? (
-            <Section title={t('reports.spendingByCategory')}>
-              <View className="items-center py-2">
-                <CategoryRing
-                  data={(
-                    categories.find((section) => section.key === 'expense')
-                      ?.data ?? []
-                  )
-                    .slice(0, 8)
-                    .map((entry) => ({
+          {barPanels(highlights, categories).map((panel) => (
+            <Section key={panel.key} title={t(panel.titleKey)}>
+              {panel.key === 'spendingByCategory' ? (
+                <View className="items-center py-2">
+                  <CategoryRing
+                    data={panel.entries.slice(0, 8).map((entry) => ({
                       name: entry.name,
                       color: entry.color,
                       total: Number(entry.total),
                     }))}
-                />
-              </View>
-
-              {categories
-                .find((section) => section.key === 'expense')
-                ?.data.map((entry) => (
-                  <AmountBar
-                    key={entry.key}
-                    name={entry.name}
-                    icon={entry.icon}
-                    color={entry.color}
-                    amount={entry.total}
-                    share={Math.abs(Number(entry.total)) / biggest}
-                    currency={baseCurrency}
-                    locale={locale}
                   />
-                ))}
+                </View>
+              ) : null}
+
+              {panel.entries.map((entry) => (
+                <AmountBar
+                  key={entry.key}
+                  name={entry.name}
+                  icon={entry.icon}
+                  color={entry.color}
+                  amount={entry.total}
+                  share={Math.abs(Number(entry.total)) / panel.divisor}
+                  currency={baseCurrency}
+                  locale={locale}
+                />
+              ))}
             </Section>
-          ) : null}
+          ))}
 
           {flow.length > 0 ? (
             <Section title={t('reports.cashFlow')}>

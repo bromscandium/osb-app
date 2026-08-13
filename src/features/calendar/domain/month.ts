@@ -1,4 +1,4 @@
-import { localDay } from '@/lib/time';
+import { addMonths, localDay, startOfMonth } from '@/lib/time';
 
 export interface CalendarDay {
   key: string;
@@ -13,11 +13,7 @@ export { localDay as isoDay } from '@/lib/time';
 export const sameDay = (a: Date, b: Date): boolean =>
   localDay(a) === localDay(b);
 
-export const startOfMonth = (date: Date): Date =>
-  new Date(date.getFullYear(), date.getMonth(), 1);
-
-export const addMonths = (date: Date, delta: number): Date =>
-  new Date(date.getFullYear(), date.getMonth() + delta, 1);
+export { addMonths, startOfMonth } from '@/lib/time';
 
 export const WEEK_STARTS_ON = 1;
 const WEEKS = 6;

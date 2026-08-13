@@ -1,6 +1,6 @@
 import { microsFromRaw, type Micros } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
-import { dayOf, localDay } from '@/lib/time';
+import { dayOf, localDay, startOfWeek } from '@/lib/time';
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
 
 export interface MonthFlow {
@@ -13,20 +13,12 @@ export interface MonthFlow {
 export const grains = ['day', 'week', 'month', 'year'] as const;
 export type Grain = (typeof grains)[number];
 
-const mondayOf = (day: string): string => {
-  const date = new Date(`${day}T00:00:00`);
-  const weekday = (date.getDay() + 6) % 7;
-
-  date.setDate(date.getDate() - weekday);
-
-  return localDay(date);
-};
-
 export const bucketOf = (isoTimestamp: string, grain: Grain): string => {
   const day = dayOf(isoTimestamp);
 
   if (grain === 'day') return day;
-  if (grain === 'week') return mondayOf(day);
+  if (grain === 'week')
+    return localDay(startOfWeek(new Date(`${day}T00:00:00`)));
 
   return grain === 'month' ? day.slice(0, 7) : day.slice(0, 4);
 };
