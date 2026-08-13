@@ -102,7 +102,7 @@ const ApiKeysScreen = () => {
         ))}
       </PagerView>
 
-      <View className={LAYOUT.screenX}>
+      <View className={`pb-3 ${LAYOUT.screenX}`}>
         <VaultPanel />
       </View>
     </Screen>
