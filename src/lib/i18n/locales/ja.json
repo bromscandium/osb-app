@@ -121,6 +121,8 @@
     "rate": "為替レート",
     "rateHint": "1 {{from}} = {{to}}",
     "baseRate": "基準通貨への為替レート",
+    "currencyChanged": "通貨は {{currency}} になりました",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "レシート",
     "addPhoto": "写真を追加",
     "removePhoto": "写真を削除",

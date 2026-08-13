@@ -121,6 +121,8 @@
     "rate": "Kurs wymiany",
     "rateHint": "1 {{from}} w {{to}}",
     "baseRate": "Kurs do waluty bazowej",
+    "currencyChanged": "Waluta to teraz {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Paragony",
     "addPhoto": "Dodaj zdjęcie",
     "removePhoto": "Usuń zdjęcie",

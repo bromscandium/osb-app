@@ -121,6 +121,8 @@
     "rate": "Курс обміну",
     "rateHint": "1 {{from}} у {{to}}",
     "baseRate": "Курс до базової валюти",
+    "currencyChanged": "Валюта тепер {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Чеки",
     "addPhoto": "Додати знімок",
     "removePhoto": "Прибрати знімок",

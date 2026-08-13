@@ -170,7 +170,26 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
     .orderBy(desc(transactions.occurredAt));
 
 export const transactionQuery = (id: string) =>
-  db.select().from(transactions).where(eq(transactions.id, id)).limit(1);
+  db
+    .select({
+      id: transactions.id,
+      type: transactions.type,
+      amount: transactions.amount,
+      currency: transactions.currency,
+      fxRate: transactions.fxRate,
+      accountAmount: transactions.accountAmount,
+      counterAmount: transactions.counterAmount,
+      occurredAt: transactions.occurredAt,
+      note: transactions.note,
+      accountId: transactions.accountId,
+      counterAccountId: transactions.counterAccountId,
+      categoryId: transactions.categoryId,
+      payeeName: payees.name,
+    })
+    .from(transactions)
+    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .where(eq(transactions.id, id))
+    .limit(1);
 
 const resolvePayee = async (name: string | null): Promise<string | null> => {
   const trimmed = name?.trim();

@@ -121,6 +121,8 @@
     "rate": "Wisselkoers",
     "rateHint": "1 {{from}} in {{to}}",
     "baseRate": "Koers naar basisvaluta",
+    "currencyChanged": "Valuta is nu {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Bonnen",
     "addPhoto": "Foto toevoegen",
     "removePhoto": "Foto verwijderen",

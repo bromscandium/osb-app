@@ -121,6 +121,8 @@
     "rate": "Směnný kurz",
     "rateHint": "1 {{from}} v {{to}}",
     "baseRate": "Kurz k základní měně",
+    "currencyChanged": "Měna je nyní {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Přílohy",
     "addPhoto": "Přidat fotku",
     "removePhoto": "Odebrat fotku",

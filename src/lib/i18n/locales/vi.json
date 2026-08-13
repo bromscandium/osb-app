@@ -121,6 +121,8 @@
     "rate": "Tỷ giá",
     "rateHint": "1 {{from}} theo {{to}}",
     "baseRate": "Tỷ giá sang tiền tệ cơ sở",
+    "currencyChanged": "Tiền tệ hiện là {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Hóa đơn",
     "addPhoto": "Thêm ảnh",
     "removePhoto": "Xóa ảnh",

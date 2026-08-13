@@ -121,6 +121,8 @@
     "rate": "Συναλλαγματική ισοτιμία",
     "rateHint": "1 {{from}} σε {{to}}",
     "baseRate": "Ισοτιμία προς το βασικό νόμισμα",
+    "currencyChanged": "Το νόμισμα είναι τώρα {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Συνημμένα",
     "addPhoto": "Προσθήκη φωτογραφίας",
     "removePhoto": "Αφαίρεση φωτογραφίας",

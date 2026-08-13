@@ -121,6 +121,8 @@
     "rate": "환율",
     "rateHint": "1 {{from}} = {{to}}",
     "baseRate": "기준 통화 환율",
+    "currencyChanged": "통화가 {{currency}}(으)로 바뀌었습니다",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "영수증",
     "addPhoto": "사진 추가",
     "removePhoto": "사진 삭제",

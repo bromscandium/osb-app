@@ -121,6 +121,8 @@
     "rate": "Curs valutar",
     "rateHint": "1 {{from}} în {{to}}",
     "baseRate": "Curs către moneda de bază",
+    "currencyChanged": "Moneda este acum {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Chitanțe",
     "addPhoto": "Adaugă o poză",
     "removePhoto": "Elimină poza",

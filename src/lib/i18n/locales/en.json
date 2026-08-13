@@ -121,6 +121,8 @@
     "rate": "Exchange rate",
     "rateHint": "1 {{from}} in {{to}}",
     "baseRate": "Rate to base currency",
+    "currencyChanged": "Currency is now {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Receipts",
     "addPhoto": "Add a photo",
     "removePhoto": "Remove the photo",

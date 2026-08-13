@@ -81,7 +81,7 @@ const EditTransactionScreen = () => {
           accountId: data.accountId,
           counterAccountId: data.counterAccountId,
           categoryId: data.categoryId,
-          payeeName: '',
+          payeeName: data.payeeName ?? '',
           note: data.note ?? '',
           rate:
             data.accountAmount === null || data.accountAmount === data.amount

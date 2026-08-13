@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useToast } from '@/components/overlays/Toast';
 import { useTranslation } from 'react-i18next';
 
 import type { Option, OptionSection } from '@/components/choice/OptionList';
@@ -25,6 +26,7 @@ interface Props {
   baseCurrency: string;
   suggestedRate: number;
   suggestedBaseRate: number;
+  suggestedCounterRate: number;
   tagOptions: TagOption[];
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
@@ -46,6 +48,7 @@ export const TransactionDetailFields = ({
   baseCurrency,
   suggestedRate,
   suggestedBaseRate,
+  suggestedCounterRate,
   tagOptions,
   tagIds = [],
   onTagsChange,
@@ -56,6 +59,17 @@ export const TransactionDetailFields = ({
 }: Props) => {
   const { t } = useTranslation();
   const router = useRouter();
+  const toast = useToast();
+
+  const announceRate = (rate: number, to: string) =>
+    toast(
+      t('transactions.rateApplied', {
+        from: form.currency,
+        to,
+        rate: rateText(rate),
+      }),
+      'info',
+    );
 
   const targets = rateTargets({
     currency: form.currency,
@@ -84,7 +98,10 @@ export const TransactionDetailFields = ({
         searchPlaceholder={t('common.search')}
         options={currencyOptions}
         value={form.currency}
-        onChange={onCurrencyChange}
+        onChange={(value) => {
+          onCurrencyChange(value);
+          toast(t('transactions.currencyChanged', { currency: value }), 'info');
+        }}
       />
 
       {targets.account ? (
@@ -98,7 +115,10 @@ export const TransactionDetailFields = ({
           placeholder={rateText(suggestedRate)}
           fetchLabel={t('rates.refresh')}
           onChange={(value) => onChange('rate', value)}
-          onFetch={() => onChange('rate', rateText(suggestedRate))}
+          onFetch={() => {
+            onChange('rate', rateText(suggestedRate));
+            announceRate(suggestedRate, targets.account ?? form.currency);
+          }}
         />
       ) : null}
 
@@ -113,7 +133,10 @@ export const TransactionDetailFields = ({
           placeholder={rateText(suggestedBaseRate)}
           fetchLabel={t('rates.refresh')}
           onChange={(value) => onChange('baseRate', value)}
-          onFetch={() => onChange('baseRate', rateText(suggestedBaseRate))}
+          onFetch={() => {
+            onChange('baseRate', rateText(suggestedBaseRate));
+            announceRate(suggestedBaseRate, targets.base ?? form.currency);
+          }}
         />
       ) : null}
 
@@ -127,14 +150,12 @@ export const TransactionDetailFields = ({
           placeholder={counterCurrency}
           fetchLabel={t('rates.refresh')}
           onChange={(value) => onChange('received', value)}
-          onFetch={() =>
-            onChange(
-              'received',
-              String(
-                (Number(form.amount.replace(',', '.')) || 0) * suggestedRate,
-              ),
-            )
-          }
+          onFetch={() => {
+            const sent = Number(form.amount.replace(',', '.')) || 0;
+
+            onChange('received', rateText(sent * suggestedCounterRate));
+            announceRate(suggestedCounterRate, counterCurrency);
+          }}
         />
       ) : null}
 

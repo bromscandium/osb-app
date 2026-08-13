@@ -121,6 +121,8 @@
     "rate": "Tipo de cambio",
     "rateHint": "1 {{from}} en {{to}}",
     "baseRate": "Tasa a la moneda base",
+    "currencyChanged": "La moneda ahora es {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Recibos",
     "addPhoto": "Añadir una foto",
     "removePhoto": "Quitar la foto",

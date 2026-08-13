@@ -121,6 +121,8 @@
     "rate": "Nilai tukar",
     "rateHint": "1 {{from}} dalam {{to}}",
     "baseRate": "Kurs ke mata uang dasar",
+    "currencyChanged": "Mata uang sekarang {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Struk",
     "addPhoto": "Tambah foto",
     "removePhoto": "Hapus foto",

@@ -121,6 +121,8 @@
     "rate": "Výmenný kurz",
     "rateHint": "1 {{from}} v {{to}}",
     "baseRate": "Kurz k základnej mene",
+    "currencyChanged": "Mena je teraz {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Účtenky",
     "addPhoto": "Pridať fotku",
     "removePhoto": "Odstrániť fotku",

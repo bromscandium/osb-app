@@ -121,6 +121,8 @@
     "rate": "Döviz kuru",
     "rateHint": "{{to}} cinsinden 1 {{from}}",
     "baseRate": "Ana para birimine kur",
+    "currencyChanged": "Para birimi artık {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "attachments": "Fişler",
     "addPhoto": "Fotoğraf ekle",
     "removePhoto": "Fotoğrafı kaldır",

@@ -127,6 +127,12 @@ export const TransactionForm = ({
 
   const suggestedBaseRate = rateBetween(form.currency, baseCurrency, table);
 
+  const suggestedCounterRate = rateBetween(
+    form.currency,
+    counterCurrency ?? form.currency,
+    table,
+  );
+
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: '' }));
@@ -231,6 +237,7 @@ export const TransactionForm = ({
             baseCurrency={baseCurrency}
             suggestedRate={suggestedRate}
             suggestedBaseRate={suggestedBaseRate}
+            suggestedCounterRate={suggestedCounterRate}
             tagOptions={tagOptions}
             tagIds={tagIds}
             onTagsChange={onTagsChange}
