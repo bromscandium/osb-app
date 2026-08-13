@@ -234,3 +234,21 @@ docs/                this documentation
 OSB's data model was informed by studying Bluecoins, a closed-source Android
 budget app, in order to build an importer and to learn from its structure. No
 code was copied. See the README for the full statement.
+
+## Release build size
+
+A debug-shaped release APK was 111 MB. Two settings bring it to 38.7 MB:
+
+- `reactNativeArchitectures=arm64-v8a` — the four-architecture default ships
+  `x86` and `x86_64`, which only emulators run. That is 47 MB of the 85 MB of
+  native libraries, dead weight on every phone.
+- `android.enableMinifyInReleaseBuilds` and `enableShrinkResourcesInReleaseBuilds`
+  — both default to false. R8 cuts the dex from 42 MB to 15.8 MB.
+
+R8 renames classes and drops what it believes unreachable, so a build that
+succeeds proves nothing; the app has to be launched and its native surfaces
+exercised. Verified on a device: it starts and runs clean.
+
+A store release needs an AAB rather than an APK. Play then delivers each device
+only its own architecture, and 32-bit phones stay supported without the app
+carrying every architecture at once.
