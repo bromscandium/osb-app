@@ -42,11 +42,6 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
       },
       { name: '(library)/tags', labelKey: 'settings.tags', icon: 'Tags' },
       { name: '(library)/payees', labelKey: 'settings.payees', icon: 'Users' },
-      {
-        name: '(library)/recurring',
-        labelKey: 'settings.recurring',
-        icon: 'Repeat',
-      },
     ],
   },
   {

@@ -6,7 +6,9 @@ import { Pressable, View } from 'react-native';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { useToast } from '@/components/overlays/Toast';
 import { ScreenList } from '@/components/layout/ScreenList';
-import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { Screen } from '@/components/layout/Screen';
+import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { tabTitleKey } from '@/config/tab-config';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -61,7 +63,12 @@ const RecurringScreen = () => {
   const [draft, setDraft] = useState<RecurrenceDraft | null>(null);
 
   return (
-    <DrawerScreen padded={false} title={t('settings.recurring')}>
+    <Screen
+      padded={false}
+      edges={{ bottom: false }}
+      leading={<DrawerButton label={t('common.menu')} />}
+      title={t(tabTitleKey('recurring'))}
+    >
       {rows.length === 0 ? (
         <EmptyState
           icon="Repeat"
@@ -173,7 +180,7 @@ const RecurringScreen = () => {
           }
         />
       ) : null}
-    </DrawerScreen>
+    </Screen>
   );
 };
 
