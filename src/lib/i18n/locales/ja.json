@@ -419,7 +419,6 @@
     "wipeKeys": "鍵を消去",
     "wipeKeysHint": "あえてパスワードを求めません。端末を失ったなら、消すのは速くあるべきです。",
     "wipeKeysConfirm": "すべての API 鍵を消去しますか？",
-    "wipeOnFailures": "十回間違えたら消去",
     "keyWindow": "パスワードを尋ねる間隔",
     "reminderTitle": "OSB: まもなく鍵が施錠されます",
     "reminderBody": "同期が止まらないようにパスワードを入力してください。"
@@ -622,6 +621,11 @@
     "keyInvalid": "鍵は拒否されました",
     "keyUnknown": "確認できませんでした",
     "currencies": "通貨",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "仕組み",
+    "aboutBody": "鍵は暗号化されています。パスワードで選んだ日数だけ開き、その後は自動で施錠します。消去にパスワードは不要です。端末を失ったなら、消すのは速くあるべきだからです。",
+    "days": "日数",
+    "attempts": "回数",
+    "eraseAfter": "間違えたら消去"
   }
 }

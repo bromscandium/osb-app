@@ -419,7 +419,6 @@
     "wipeKeys": "키 지우기",
     "wipeKeysHint": "일부러 비밀번호를 묻지 않습니다. 기기를 잃었다면 지우는 일은 빨라야 합니다.",
     "wipeKeysConfirm": "모든 API 키를 지울까요?",
-    "wipeOnFailures": "열 번 틀리면 지우기",
     "keyWindow": "비밀번호를 묻는 주기",
     "reminderTitle": "OSB: 곧 키가 잠깁니다",
     "reminderBody": "동기화가 멈추지 않도록 비밀번호를 입력하세요."
@@ -622,6 +621,11 @@
     "keyInvalid": "키가 거부되었습니다",
     "keyUnknown": "확인하지 못했습니다",
     "currencies": "통화",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "작동 방식",
+    "aboutBody": "키는 암호화되어 있습니다. 비밀번호로 원하는 일수만큼 열리고, 그 뒤에는 스스로 잠깁니다. 지우는 데는 비밀번호가 필요 없습니다. 기기를 잃었다면 지우는 일은 빨라야 하니까요.",
+    "days": "일수",
+    "attempts": "횟수",
+    "eraseAfter": "틀리면 지우기"
   }
 }

@@ -419,7 +419,6 @@
     "wipeKeys": "Hapus kunci",
     "wipeKeysHint": "Sengaja tidak meminta kata sandi: kalau ponsel hilang, membakar harus cepat.",
     "wipeKeysConfirm": "Hapus semua kunci API?",
-    "wipeOnFailures": "Hapus setelah sepuluh percobaan salah",
     "keyWindow": "Minta kata sandi setiap",
     "reminderTitle": "OSB: kunci segera terkunci",
     "reminderBody": "Masukkan kata sandi agar sinkronisasi tidak berhenti."
@@ -622,6 +621,11 @@
     "keyInvalid": "Kunci ditolak",
     "keyUnknown": "Tidak bisa diperiksa",
     "currencies": "Mata uang",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "Cara kerjanya",
+    "aboutBody": "Kunci tersimpan terenkripsi. Kata sandimu membukanya selama hari yang kamu pilih, lalu terkunci sendiri. Menghapusnya tak perlu kata sandi — sengaja, sebab kalau ponsel hilang, membakar harus cepat.",
+    "days": "Hari",
+    "attempts": "Percobaan",
+    "eraseAfter": "Hapus setelah percobaan salah"
   }
 }

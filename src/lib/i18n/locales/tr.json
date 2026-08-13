@@ -425,7 +425,6 @@
     "wipeKeys": "Anahtarları sil",
     "wipeKeysHint": "Bilerek parola sormuyor: telefon gittiyse yakmak hızlı olmalı.",
     "wipeKeysConfirm": "Tüm API anahtarları silinsin mi?",
-    "wipeOnFailures": "On yanlış denemeden sonra sil",
     "keyWindow": "Parolayı şu sıklıkla sor",
     "reminderTitle": "OSB: anahtarlar yakında kilitlenecek",
     "reminderBody": "Eşitleme durmasın diye parolayı gir."
@@ -631,6 +630,11 @@
     "keyInvalid": "Anahtar reddedildi",
     "keyUnknown": "Denetlenemedi",
     "currencies": "Para birimleri",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "Nasıl çalışır",
+    "aboutBody": "Anahtarlar şifreli durur. Parolan onları seçtiğin gün sayısı kadar açar, sonra kendiliğinden kilitlenir. Silmek parola istemez — bilerek, çünkü telefon gittiyse yakmak hızlı olmalı.",
+    "days": "Gün",
+    "attempts": "Deneme",
+    "eraseAfter": "Yanlış denemelerden sonra sil"
   }
 }

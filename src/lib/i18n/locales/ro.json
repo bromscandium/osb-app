@@ -431,7 +431,6 @@
     "wipeKeys": "Șterge cheile",
     "wipeKeysHint": "Nu cere parolă intenționat: dacă telefonul s-a dus, arderea trebuie să fie rapidă.",
     "wipeKeysConfirm": "Ștergem toate cheile API?",
-    "wipeOnFailures": "Șterge după zece încercări greșite",
     "keyWindow": "Cere parola la fiecare",
     "reminderTitle": "OSB: cheile se blochează curând",
     "reminderBody": "Introdu parola ca sincronizarea să nu se oprească."
@@ -640,6 +639,11 @@
     "keyInvalid": "Cheia a fost refuzată",
     "keyUnknown": "Nu s-a putut verifica",
     "currencies": "Valute",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "Cum funcționează",
+    "aboutBody": "Cheile stau criptate. Parola ta le deschide pentru câte zile alegi, apoi se închid singure. Ștergerea nu cere parolă — intenționat, fiindcă dacă telefonul s-a dus, arderea trebuie să fie rapidă.",
+    "days": "Zile",
+    "attempts": "Încercări",
+    "eraseAfter": "Șterge după încercări greșite"
   }
 }

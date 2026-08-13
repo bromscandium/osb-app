@@ -419,7 +419,6 @@
     "wipeKeys": "清除密钥",
     "wipeKeysHint": "故意不要求密码：手机不在手上时，销毁必须快。",
     "wipeKeysConfirm": "清除全部 API 密钥？",
-    "wipeOnFailures": "输错十次后清除",
     "keyWindow": "多久要求一次密码",
     "reminderTitle": "OSB：密钥即将锁定",
     "reminderBody": "输入密码，同步才不会中断。"
@@ -622,6 +621,11 @@
     "keyInvalid": "密钥被拒绝",
     "keyUnknown": "无法检查",
     "currencies": "货币",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "工作原理",
+    "aboutBody": "密钥以加密形式存放。你的密码按你选择的天数打开它们，之后自动锁上。清除不需要密码——这是故意的：手机不在手上时，销毁必须快。",
+    "days": "天数",
+    "attempts": "次数",
+    "eraseAfter": "输错后清除"
   }
 }

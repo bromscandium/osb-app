@@ -431,7 +431,6 @@
     "wipeKeys": "Borrar las claves",
     "wipeKeysHint": "No se pide contraseña a propósito: si el teléfono se perdió, quemar debe ser rápido.",
     "wipeKeysConfirm": "¿Borrar todas las claves de API?",
-    "wipeOnFailures": "Borrar tras diez intentos fallidos",
     "keyWindow": "Pedir la contraseña cada",
     "reminderTitle": "OSB: las claves se cerrarán pronto",
     "reminderBody": "Introduce la contraseña para que la sincronización no se detenga."
@@ -640,6 +639,11 @@
     "keyInvalid": "La clave fue rechazada",
     "keyUnknown": "No se pudo comprobar",
     "currencies": "Monedas",
-    "aiShort": "IA"
+    "aiShort": "IA",
+    "about": "Cómo funciona",
+    "aboutBody": "Las claves están cifradas. Tu contraseña las abre los días que elijas y luego se cierran solas. Borrarlas no pide contraseña, a propósito: si el teléfono se perdió, quemar debe ser rápido.",
+    "days": "Días",
+    "attempts": "Intentos",
+    "eraseAfter": "Borrar tras intentos fallidos"
   }
 }

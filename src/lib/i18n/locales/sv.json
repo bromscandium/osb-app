@@ -425,7 +425,6 @@
     "wipeKeys": "Radera nycklarna",
     "wipeKeysHint": "Inget lösenord krävs, med flit. Är telefonen borta måste det gå fort.",
     "wipeKeysConfirm": "Radera alla API-nycklar?",
-    "wipeOnFailures": "Radera efter tio felförsök",
     "keyWindow": "Fråga efter lösenordet var",
     "reminderTitle": "OSB: nycklarna låses snart",
     "reminderBody": "Ange lösenordet så att synkningen inte stannar."
@@ -631,6 +630,11 @@
     "keyInvalid": "Nyckeln avvisades",
     "keyUnknown": "Kunde inte kontrollera",
     "currencies": "Valutor",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "Så fungerar det",
+    "aboutBody": "Nycklarna ligger krypterade. Ditt lösenord öppnar dem så många dagar du väljer, sedan låses de av sig själva. Att radera dem kräver inget lösenord — med flit, för är telefonen borta måste det gå fort.",
+    "days": "Dagar",
+    "attempts": "Försök",
+    "eraseAfter": "Radera efter felförsök"
   }
 }

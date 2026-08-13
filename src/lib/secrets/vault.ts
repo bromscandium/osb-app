@@ -11,7 +11,7 @@ import {
   toBase64,
 } from './cipher';
 import { dropSecret, putSecret, readSecret } from './store';
-import { expiryFrom, isOpen, DEFAULT_WINDOW } from './window';
+import { clampWindow, expiryFrom, isOpen, DEFAULT_WINDOW } from './window';
 
 const KEYS = {
   salt: 'vault.salt',
@@ -30,7 +30,7 @@ export const vaultWindow = async (): Promise<number> => {
   const stored = await readSecret(KEYS.days);
   const days = Number(stored);
 
-  return Number.isFinite(days) && days > 0 ? days : DEFAULT_WINDOW;
+  return Number.isFinite(days) && days > 0 ? clampWindow(days) : DEFAULT_WINDOW;
 };
 
 const cachedKey = async (): Promise<Uint8Array | null> => {

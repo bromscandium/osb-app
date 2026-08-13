@@ -425,7 +425,6 @@
     "wipeKeys": "Kulcsok törlése",
     "wipeKeysHint": "Szándékosan nem kér jelszót: ha a telefon oda, gyorsan kell égetni.",
     "wipeKeysConfirm": "Töröljük az összes API-kulcsot?",
-    "wipeOnFailures": "Törlés tíz hibás kísérlet után",
     "keyWindow": "Jelszó kérése ennyi naponta",
     "reminderTitle": "OSB: a kulcsok hamarosan zárnak",
     "reminderBody": "Add meg a jelszót, hogy a szinkron ne álljon le."
@@ -631,6 +630,11 @@
     "keyInvalid": "A kulcsot elutasították",
     "keyUnknown": "Nem sikerült ellenőrizni",
     "currencies": "Pénznemek",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "Hogyan működik",
+    "aboutBody": "A kulcsok titkosítva vannak. A jelszavad a választott napokra nyitja őket, aztán maguktól zárnak. A törléshez nem kell jelszó — szándékosan, mert ha a telefon oda, gyorsan kell égetni.",
+    "days": "Nap",
+    "attempts": "Kísérlet",
+    "eraseAfter": "Törlés hibás kísérletek után"
   }
 }

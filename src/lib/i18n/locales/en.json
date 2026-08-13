@@ -425,7 +425,6 @@
     "wipeKeys": "Erase the keys",
     "wipeKeysHint": "No password is asked, deliberately. If the phone is gone, burning must be quick.",
     "wipeKeysConfirm": "Erase every API key?",
-    "wipeOnFailures": "Erase after ten wrong attempts",
     "keyWindow": "Ask for the password every",
     "reminderTitle": "OSB: the keys lock soon",
     "reminderBody": "Enter the password so syncing does not stop."
@@ -631,6 +630,11 @@
     "keyInvalid": "The key was refused",
     "keyUnknown": "Could not check",
     "currencies": "Currencies",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "How this works",
+    "aboutBody": "The keys sit encrypted. Your password opens them for as many days as you choose, then they shut on their own. Erasing them takes no password, deliberately: if the phone is gone, burning must be quick.",
+    "days": "Days",
+    "attempts": "Attempts",
+    "eraseAfter": "Erase after wrong attempts"
   }
 }

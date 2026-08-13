@@ -437,7 +437,6 @@
     "wipeKeys": "Zmazať kľúče",
     "wipeKeysHint": "Zámerne nepýta heslo: ak je telefón preč, páliť treba rýchlo.",
     "wipeKeysConfirm": "Zmazať všetky API kľúče?",
-    "wipeOnFailures": "Zmazať po desiatich chybách",
     "keyWindow": "Pýtať heslo raz za",
     "reminderTitle": "OSB: kľúče sa čoskoro zamknú",
     "reminderBody": "Zadaj heslo, aby sa synchronizácia nezastavila."
@@ -649,6 +648,11 @@
     "keyInvalid": "Kľúč bol odmietnutý",
     "keyUnknown": "Nepodarilo sa overiť",
     "currencies": "Meny",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "Ako to funguje",
+    "aboutBody": "Kľúče ležia zašifrované. Tvoje heslo ich otvorí na zvolený počet dní, potom sa samy zamknú. Zmazanie nepýta heslo — zámerne, lebo ak je telefón preč, páliť treba rýchlo.",
+    "days": "Dní",
+    "attempts": "Pokusov",
+    "eraseAfter": "Zmazať po chybách"
   }
 }

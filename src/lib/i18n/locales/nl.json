@@ -425,7 +425,6 @@
     "wipeKeys": "Sleutels wissen",
     "wipeKeysHint": "Bewust geen wachtwoord: is de telefoon weg, dan moet wissen snel gaan.",
     "wipeKeysConfirm": "Alle API-sleutels wissen?",
-    "wipeOnFailures": "Wissen na tien foute pogingen",
     "keyWindow": "Wachtwoord vragen elke",
     "reminderTitle": "OSB: de sleutels sluiten binnenkort",
     "reminderBody": "Voer het wachtwoord in zodat het synchroniseren doorgaat."
@@ -631,6 +630,11 @@
     "keyInvalid": "De sleutel werd geweigerd",
     "keyUnknown": "Kon niet controleren",
     "currencies": "Valuta",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "Hoe dit werkt",
+    "aboutBody": "De sleutels liggen versleuteld. Je wachtwoord opent ze voor het aantal dagen dat je kiest, daarna sluiten ze vanzelf. Wissen vraagt geen wachtwoord — bewust, want is de telefoon weg, dan moet het snel.",
+    "days": "Dagen",
+    "attempts": "Pogingen",
+    "eraseAfter": "Wissen na foute pogingen"
   }
 }

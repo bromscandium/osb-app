@@ -425,7 +425,6 @@
     "wipeKeys": "Schlüssel löschen",
     "wipeKeysHint": "Es wird bewusst kein Passwort verlangt: Ist das Telefon weg, muss es schnell gehen.",
     "wipeKeysConfirm": "Alle API-Schlüssel löschen?",
-    "wipeOnFailures": "Nach zehn Fehlversuchen löschen",
     "keyWindow": "Passwort erneut fragen alle",
     "reminderTitle": "OSB: Die Schlüssel schließen bald",
     "reminderBody": "Gib das Passwort ein, damit die Synchronisierung weiterläuft."
@@ -631,6 +630,11 @@
     "keyInvalid": "Der Schlüssel wurde abgelehnt",
     "keyUnknown": "Konnte nicht geprüft werden",
     "currencies": "Währungen",
-    "aiShort": "KI"
+    "aiShort": "KI",
+    "about": "Wie das funktioniert",
+    "aboutBody": "Die Schlüssel liegen verschlüsselt. Dein Passwort öffnet sie für die gewählte Zahl an Tagen, danach schließen sie sich von selbst. Löschen geht ohne Passwort — mit Absicht, denn ist das Telefon weg, muss es schnell gehen.",
+    "days": "Tage",
+    "attempts": "Versuche",
+    "eraseAfter": "Nach Fehlversuchen löschen"
   }
 }

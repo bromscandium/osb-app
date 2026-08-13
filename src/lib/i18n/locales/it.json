@@ -431,7 +431,6 @@
     "wipeKeys": "Cancella le chiavi",
     "wipeKeysHint": "Non chiede password di proposito: se il telefono è perso, bruciare dev’essere rapido.",
     "wipeKeysConfirm": "Cancellare tutte le chiavi API?",
-    "wipeOnFailures": "Cancella dopo dieci tentativi errati",
     "keyWindow": "Richiedere la password ogni",
     "reminderTitle": "OSB: le chiavi si chiuderanno presto",
     "reminderBody": "Inserisci la password perché la sincronizzazione non si fermi."
@@ -640,6 +639,11 @@
     "keyInvalid": "La chiave è stata rifiutata",
     "keyUnknown": "Non è stato possibile verificare",
     "currencies": "Valute",
-    "aiShort": "IA"
+    "aiShort": "IA",
+    "about": "Come funziona",
+    "aboutBody": "Le chiavi stanno cifrate. La tua password le apre per i giorni che scegli, poi si chiudono da sole. Cancellarle non chiede password, di proposito: se il telefono è perso, bruciare dev’essere rapido.",
+    "days": "Giorni",
+    "attempts": "Tentativi",
+    "eraseAfter": "Cancella dopo tentativi errati"
   }
 }

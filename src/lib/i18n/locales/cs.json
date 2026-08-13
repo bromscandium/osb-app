@@ -437,7 +437,6 @@
     "wipeKeys": "Smazat klíče",
     "wipeKeysHint": "Heslo se schválně nežádá: když je telefon pryč, pálit se musí rychle.",
     "wipeKeysConfirm": "Smazat všechny API klíče?",
-    "wipeOnFailures": "Smazat po deseti chybách",
     "keyWindow": "Ptát se na heslo jednou za",
     "reminderTitle": "OSB: klíče se brzy zamknou",
     "reminderBody": "Zadej heslo, aby se synchronizace nezastavila."
@@ -649,6 +648,11 @@
     "keyInvalid": "Klíč nebyl přijat",
     "keyUnknown": "Nepodařilo se ověřit",
     "currencies": "Měny",
-    "aiShort": "AI"
+    "aiShort": "AI",
+    "about": "Jak to funguje",
+    "aboutBody": "Klíče leží zašifrované. Tvé heslo je odemkne na zvolený počet dní, pak se samy zamknou. Smazat je lze bez hesla — schválně, protože když je telefon pryč, pálit se musí rychle.",
+    "days": "Dní",
+    "attempts": "Pokusů",
+    "eraseAfter": "Smazat po chybách"
   }
 }

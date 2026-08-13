@@ -1,17 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
-import { Segmented } from '@/components/choice/Segmented';
 import { Confirm } from '@/components/overlays/Confirm';
 import { useToast } from '@/components/overlays/Toast';
+import { Field } from '@/components/fields/Field';
 import { Stack } from '@/components/layout/Stack';
-import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { SecretPrompt } from '@/features/security/components/SecretPrompt';
 import {
+  getWipeAfter,
   getWipeOnFailures,
+  setWipeAfter,
   setWipeOnFailures,
 } from '@/features/security/domain/lock';
 import { sealEveryKey } from '@/features/settings/domain/key-store';
@@ -20,6 +22,7 @@ import {
   scheduleReminder,
 } from '@/features/security/domain/vault-reminder';
 import {
+  clampWindow,
   createVault,
   hoursLeft,
   lockVault,
@@ -28,55 +31,39 @@ import {
   vaultExpiresAt,
   vaultWindow,
   wipeKeys,
-  VAULT_WINDOWS,
-  type VaultWindow,
 } from '@/lib/secrets';
+import { clampWipeAfter } from '@/features/security/domain/policy';
 
-interface State {
-  exists: boolean;
-  hours: number;
-  days: VaultWindow;
-  wipeOnFailures: boolean;
-}
-
-const EMPTY: State = {
-  exists: false,
-  hours: 0,
-  days: 7,
-  wipeOnFailures: false,
-};
-
-export const KeyVaultSection = () => {
+export const VaultPanel = () => {
   const { t } = useTranslation();
   const toast = useToast();
 
-  const [state, setState] = useState<State>(EMPTY);
+  const [exists, setExists] = useState(false);
+  const [hours, setHours] = useState(0);
+  const [days, setDays] = useState('7');
+  const [attempts, setAttempts] = useState('10');
+  const [wipeOn, setWipeOn] = useState(false);
   const [asking, setAsking] = useState(false);
   const [wiping, setWiping] = useState(false);
 
-  const load = async (): Promise<State> => {
-    const [exists, days, wipe] = await Promise.all([
+  const load = async () => {
+    const [has, window, after, on, expiresAt] = await Promise.all([
       vaultExists(),
       vaultWindow(),
+      getWipeAfter(),
       getWipeOnFailures(),
+      vaultExpiresAt(),
     ]);
 
-    const expiresAt = await vaultExpiresAt();
-
-    return {
-      exists,
-      days: VAULT_WINDOWS.find((value) => value === days) ?? EMPTY.days,
-      hours: hoursLeft(expiresAt, new Date()),
-      wipeOnFailures: wipe,
-    };
+    setExists(has);
+    setDays(String(window));
+    setAttempts(String(after));
+    setWipeOn(on);
+    setHours(hoursLeft(expiresAt, new Date()));
   };
 
-  const refresh = useCallback(async () => {
-    setState(await load());
-  }, []);
-
   useEffect(() => {
-    const settle = async () => setState(await load());
+    const settle = async () => load();
 
     void settle();
   }, []);
@@ -84,9 +71,10 @@ export const KeyVaultSection = () => {
   const open = async (secret: string) => {
     setAsking(false);
 
-    const done = state.exists
+    const chosen = clampWindow(Number(days));
+    const done = exists
       ? await unlockVault(secret)
-      : (await createVault(secret, state.days), true);
+      : (await createVault(secret, chosen), true);
 
     if (!done) {
       toast(t('security.keysLocked'), 'error');
@@ -99,11 +87,11 @@ export const KeyVaultSection = () => {
       t('security.reminderTitle'),
       t('security.reminderBody'),
     );
-    await refresh();
+    await load();
   };
 
   return (
-    <Section title={t('security.keyVault')} hint={t('security.keyVaultHint')}>
+    <View className="gap-3 border-t border-border pt-3">
       <SecretPrompt
         visible={asking}
         title={t('security.keyVault')}
@@ -125,54 +113,68 @@ export const KeyVaultSection = () => {
           setWiping(false);
           void wipeKeys()
             .then(cancelReminder)
-            .then(refresh)
+            .then(load)
             .then(() => toast(t('security.wipeKeys'), 'success'));
         }}
       />
 
-      <Stack gap="field">
+      <View className="flex-row items-center justify-between">
+        <Text variant="label">{t('security.keyVault')}</Text>
         <Text variant="caption">
-          {state.hours > 0
-            ? t('security.keysUnlocked', { hours: state.hours })
+          {hours > 0
+            ? t('security.keysUnlocked', { hours })
             : t('security.keysLocked')}
         </Text>
+      </View>
 
-        <Text variant="label">{t('security.keyWindow')}</Text>
-        <Segmented
-          value={String(state.days)}
-          onChange={(value) =>
-            setState((current) => ({
-              ...current,
-              days: Number(value) as VaultWindow,
-            }))
-          }
-          options={VAULT_WINDOWS.map((value) => ({
-            value: String(value),
-            label: String(value),
-          }))}
-        />
+      <View className="flex-row gap-2">
+        <View className="flex-1">
+          <Field
+            label={t('apiKeys.days')}
+            value={days}
+            keyboardType="number-pad"
+            onChangeText={setDays}
+            onBlur={() => setDays(String(clampWindow(Number(days))))}
+          />
+        </View>
 
+        <View className="flex-1">
+          <Field
+            label={t('apiKeys.attempts')}
+            value={attempts}
+            keyboardType="number-pad"
+            onChangeText={setAttempts}
+            onBlur={() => {
+              const value = clampWipeAfter(Number(attempts));
+              setAttempts(String(value));
+              void setWipeAfter(value);
+            }}
+          />
+        </View>
+      </View>
+
+      <ToggleRow
+        label={t('apiKeys.eraseAfter')}
+        value={wipeOn}
+        onValueChange={(value) => {
+          setWipeOn(value);
+          void setWipeOnFailures(value);
+        }}
+      />
+
+      <Stack gap="inline">
         <Button
           label={t('security.unlockKeys')}
           onPress={() => setAsking(true)}
         />
 
-        {state.hours > 0 ? (
+        {hours > 0 ? (
           <Button
             variant="outline"
             label={t('security.lockKeys')}
-            onPress={() => void lockVault().then(cancelReminder).then(refresh)}
+            onPress={() => void lockVault().then(cancelReminder).then(load)}
           />
         ) : null}
-
-        <ToggleRow
-          label={t('security.wipeOnFailures')}
-          value={state.wipeOnFailures}
-          onValueChange={(value) => {
-            setState((current) => ({ ...current, wipeOnFailures: value }));
-            void setWipeOnFailures(value);
-          }}
-        />
 
         <Button
           variant="destructive"
@@ -180,6 +182,6 @@ export const KeyVaultSection = () => {
           onPress={() => setWiping(true)}
         />
       </Stack>
-    </Section>
+    </View>
   );
 };

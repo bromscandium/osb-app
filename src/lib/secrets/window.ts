@@ -1,7 +1,5 @@
-export const VAULT_WINDOWS = [1, 7, 14, 30] as const;
-export type VaultWindow = (typeof VAULT_WINDOWS)[number];
-
-export const DEFAULT_WINDOW: VaultWindow = 7;
+export const DEFAULT_WINDOW = 7;
+export const MAX_WINDOW = 365;
 export const WARN_HOURS = 24;
 
 const HOUR = 60 * 60 * 1000;
@@ -36,5 +34,8 @@ export const warnAt = (expiresAt: string | null): string | null => {
   return new Date(at - WARN_HOURS * HOUR).toISOString();
 };
 
-export const isWindow = (value: number): value is VaultWindow =>
-  (VAULT_WINDOWS as readonly number[]).includes(value);
+export const clampWindow = (value: number): number => {
+  if (!Number.isFinite(value)) return DEFAULT_WINDOW;
+
+  return Math.min(MAX_WINDOW, Math.max(1, Math.floor(value)));
+};

@@ -431,7 +431,6 @@
     "wipeKeys": "Apagar as chaves",
     "wipeKeysHint": "Não pede palavra-passe de propósito: se o telefone se foi, queimar tem de ser rápido.",
     "wipeKeysConfirm": "Apagar todas as chaves de API?",
-    "wipeOnFailures": "Apagar após dez tentativas erradas",
     "keyWindow": "Pedir a palavra-passe a cada",
     "reminderTitle": "OSB: as chaves fecham em breve",
     "reminderBody": "Introduza a palavra-passe para a sincronização não parar."
@@ -640,6 +639,11 @@
     "keyInvalid": "A chave foi recusada",
     "keyUnknown": "Não foi possível verificar",
     "currencies": "Moedas",
-    "aiShort": "IA"
+    "aiShort": "IA",
+    "about": "Como funciona",
+    "aboutBody": "As chaves ficam cifradas. A sua palavra-passe abre-as pelos dias que escolher e depois fecham sozinhas. Apagá-las não pede palavra-passe, de propósito: se o telefone se foi, queimar tem de ser rápido.",
+    "days": "Dias",
+    "attempts": "Tentativas",
+    "eraseAfter": "Apagar após tentativas erradas"
   }
 }

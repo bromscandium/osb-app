@@ -3,8 +3,9 @@ import * as LocalAuthentication from 'expo-local-authentication';
 import { dropSecret, putSecret, readSecret, wipeKeys } from '@/lib/secrets';
 
 import {
+  clampWipeAfter,
   remainingLockout,
-  WIPE_AFTER_FAILURES,
+  DEFAULT_WIPE_AFTER,
   type SecretKind,
 } from './policy';
 
@@ -18,6 +19,7 @@ const KEYS = {
   biometrics: 'security.biometricsEnabled',
   widgetLock: 'security.widgetLock',
   wipeOnFailures: 'security.wipeOnFailures',
+  wipeAfter: 'security.wipeAfter',
   failures: 'security.failedAttempts',
   lastFailureAt: 'security.lastFailureAt',
 } as const;
@@ -136,7 +138,7 @@ export const verifySecret = async (candidate: string): Promise<boolean> => {
     const failures = attempts.failures + 1;
     await writeAttempts({ failures, lastFailureAt: Date.now() });
 
-    if (failures >= WIPE_AFTER_FAILURES && (await getWipeOnFailures())) {
+    if (failures >= (await getWipeAfter()) && (await getWipeOnFailures())) {
       await wipeKeys();
     }
   }
@@ -171,6 +173,15 @@ export const authenticate = async (reason: string): Promise<boolean> => {
 
   return result.success;
 };
+
+export const getWipeAfter = async (): Promise<number> => {
+  const stored = await readSecret(KEYS.wipeAfter);
+
+  return stored === null ? DEFAULT_WIPE_AFTER : clampWipeAfter(Number(stored));
+};
+
+export const setWipeAfter = (value: number): Promise<void> =>
+  putSecret(KEYS.wipeAfter, String(clampWipeAfter(value)));
 
 export const getWipeOnFailures = (): Promise<boolean> =>
   readFlag(KEYS.wipeOnFailures);

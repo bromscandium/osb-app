@@ -7,7 +7,14 @@ export const MIN_PASSWORD_LENGTH = 8;
 export type SecretProblem = 'tooShort' | 'notNumeric';
 
 export const MAX_FREE_ATTEMPTS = 5;
-export const WIPE_AFTER_FAILURES = 10;
+export const DEFAULT_WIPE_AFTER = 10;
+export const MAX_WIPE_AFTER = 99;
+
+export const clampWipeAfter = (value: number): number => {
+  if (!Number.isFinite(value)) return DEFAULT_WIPE_AFTER;
+
+  return Math.min(MAX_WIPE_AFTER, Math.max(3, Math.floor(value)));
+};
 export const BACKOFF_STEP_MS = 30_000;
 export const MAX_BACKOFF_MS = 15 * 60_000;
 

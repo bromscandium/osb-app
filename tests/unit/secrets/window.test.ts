@@ -4,10 +4,10 @@ import {
   expiryFrom,
   hoursLeft,
   isOpen,
-  isWindow,
+  clampWindow,
   warnAt,
   DEFAULT_WINDOW,
-  VAULT_WINDOWS,
+  MAX_WINDOW,
 } from '@/lib/secrets/window';
 
 const now = new Date('2026-08-13T12:00:00.000Z');
@@ -50,12 +50,19 @@ describe('the window a password buys', () => {
     expect(warnAt('rubbish')).toBeNull();
   });
 
-  it('offers a default among the lengths it offers', () => {
-    expect(VAULT_WINDOWS).toContain(DEFAULT_WINDOW);
+  it('takes any whole number of days a person types', () => {
+    expect(clampWindow(3)).toBe(3);
+    expect(clampWindow(90)).toBe(90);
   });
 
-  it('recognises only the lengths it offers', () => {
-    expect(isWindow(7)).toBe(true);
-    expect(isWindow(3)).toBe(false);
+  it('never lets the window vanish or run past a year', () => {
+    expect(clampWindow(0)).toBe(1);
+    expect(clampWindow(-4)).toBe(1);
+    expect(clampWindow(10_000)).toBe(MAX_WINDOW);
+  });
+
+  it('rounds a typed fraction down and falls back on nonsense', () => {
+    expect(clampWindow(7.9)).toBe(7);
+    expect(clampWindow(Number.NaN)).toBe(DEFAULT_WINDOW);
   });
 });

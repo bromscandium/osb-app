@@ -431,7 +431,6 @@
     "wipeKeys": "Effacer les clés",
     "wipeKeysHint": "Aucun mot de passe n’est demandé, volontairement : si le téléphone a disparu, il faut faire vite.",
     "wipeKeysConfirm": "Effacer toutes les clés d’API ?",
-    "wipeOnFailures": "Effacer après dix erreurs",
     "keyWindow": "Redemander le mot de passe tous les",
     "reminderTitle": "OSB : les clés vont se verrouiller",
     "reminderBody": "Saisissez le mot de passe pour que la synchronisation continue."
@@ -640,6 +639,11 @@
     "keyInvalid": "La clé a été refusée",
     "keyUnknown": "Vérification impossible",
     "currencies": "Devises",
-    "aiShort": "IA"
+    "aiShort": "IA",
+    "about": "Comment ça marche",
+    "aboutBody": "Les clés sont chiffrées. Votre mot de passe les ouvre pour le nombre de jours choisi, puis elles se referment seules. Les effacer ne demande aucun mot de passe, volontairement : si le téléphone a disparu, il faut faire vite.",
+    "days": "Jours",
+    "attempts": "Essais",
+    "eraseAfter": "Effacer après des erreurs"
   }
 }
