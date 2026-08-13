@@ -65,6 +65,10 @@ const RootLayout = () => {
             options={{ presentation: 'modal' }}
           />
           <Stack.Screen
+            name="(editor)/api-keys"
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen
             name="(auth)/lock"
             options={{ presentation: 'modal' }}
           />

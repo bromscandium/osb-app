@@ -6,7 +6,7 @@ import PagerView from 'react-native-pager-view';
 import { Icon } from '@/components/icons/Icon';
 import { Segmented } from '@/components/choice/Segmented';
 import { ScreenList } from '@/components/layout/ScreenList';
-import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { Screen } from '@/components/layout/Screen';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Stack } from '@/components/layout/Stack';
 import { Card } from '@/components/ui/Card';
@@ -34,7 +34,8 @@ const ApiKeysScreen = () => {
   const [explaining, setExplaining] = useState(false);
 
   return (
-    <DrawerScreen
+    <Screen
+      back
       padded={false}
       title={t('settings.apiKeys')}
       action={
@@ -104,7 +105,7 @@ const ApiKeysScreen = () => {
       <View className={LAYOUT.screenX}>
         <VaultPanel />
       </View>
-    </DrawerScreen>
+    </Screen>
   );
 };
 

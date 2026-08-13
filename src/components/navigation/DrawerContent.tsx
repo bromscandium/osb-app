@@ -125,7 +125,10 @@ const DrawerContentView = ({ state, navigation }: Props) => {
       <Pressable
         accessibilityRole="link"
         accessibilityLabel={AUTHOR_URL}
-        onPress={() => void Linking.openURL(AUTHOR_URL)}
+        onPress={() => {
+          navigation.closeDrawer?.();
+          void Linking.openURL(AUTHOR_URL);
+        }}
         style={{ height: TAB_BAR_CONTENT_HEIGHT }}
         className="mx-2 mt-auto flex-row items-center border-t border-border px-3 active:opacity-70"
       >
