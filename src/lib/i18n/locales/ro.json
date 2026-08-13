@@ -450,8 +450,7 @@
     "translationNotice": "Aceste traduceri au fost făcute cu ajutorul inteligenței artificiale. Dacă observi o greșeală, scrie-ne.",
     "apiKeys": "Chei API",
     "apiKeysHint": "Toate cheile pe care aplicația le poate folosi stau aici, în depozitul de chei al dispozitivului. Niciuna nu pleacă odată cu ea.",
-    "help": "Ajutor",
-    "apiKeysGet": "Obține o cheie"
+    "help": "Ajutor"
   },
   "about": {
     "author": "Autor",
@@ -622,6 +621,10 @@
     "monobankHint": "Singura bancă deschisă unei persoane fizice.",
     "providerHint": "Cheia rămâne în seiful dispozitivului.",
     "fiatHint": "Cursuri valutare.",
-    "cryptoHint": "Cursuri cripto."
+    "cryptoHint": "Cursuri cripto.",
+    "check": "Verifică",
+    "keyValid": "Cheia funcționează",
+    "keyInvalid": "Cheia a fost refuzată",
+    "keyUnknown": "Nu s-a putut verifica"
   }
 }

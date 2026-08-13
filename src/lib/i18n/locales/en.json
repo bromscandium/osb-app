@@ -444,8 +444,7 @@
     "translationNotice": "These translations were made with the help of AI. If you spot a mistake, please write to us.",
     "apiKeys": "API keys",
     "apiKeysHint": "Every key the app can use lives here, in the device keystore. None ships with the app.",
-    "help": "Help",
-    "apiKeysGet": "Get a key"
+    "help": "Help"
   },
   "about": {
     "author": "Author",
@@ -613,6 +612,10 @@
     "monobankHint": "The only bank open to a private individual.",
     "providerHint": "The key stays in the device keystore.",
     "fiatHint": "Currency rates.",
-    "cryptoHint": "Cryptocurrency rates."
+    "cryptoHint": "Cryptocurrency rates.",
+    "check": "Check",
+    "keyValid": "The key works",
+    "keyInvalid": "The key was refused",
+    "keyUnknown": "Could not check"
   }
 }

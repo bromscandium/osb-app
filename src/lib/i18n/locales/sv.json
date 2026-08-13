@@ -444,8 +444,7 @@
     "translationNotice": "Översättningen är gjord med hjälp av AI. Om du hittar ett fel, skriv gärna till oss.",
     "apiKeys": "API-nycklar",
     "apiKeysHint": "Varje nyckel appen kan använda ligger här, i enhetens nyckelförvar. Ingen följer med appen.",
-    "help": "Hjälp",
-    "apiKeysGet": "Hämta en nyckel"
+    "help": "Hjälp"
   },
   "about": {
     "author": "Upphovsperson",
@@ -613,6 +612,10 @@
     "monobankHint": "Den enda bank som är öppen för privatpersoner.",
     "providerHint": "Nyckeln stannar i enhetens nyckellager.",
     "fiatHint": "Valutakurser.",
-    "cryptoHint": "Kryptokurser."
+    "cryptoHint": "Kryptokurser.",
+    "check": "Kontrollera",
+    "keyValid": "Nyckeln fungerar",
+    "keyInvalid": "Nyckeln avvisades",
+    "keyUnknown": "Kunde inte kontrollera"
   }
 }

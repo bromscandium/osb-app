@@ -450,8 +450,7 @@
     "translationNotice": "Queste traduzioni sono state fatte con l’aiuto dell’IA. Se noti un errore, scrivici.",
     "apiKeys": "Chiavi API",
     "apiKeysHint": "Tutte le chiavi che l’app può usare stanno qui, nel portachiavi del dispositivo. Nessuna viaggia con l’app.",
-    "help": "Aiuto",
-    "apiKeysGet": "Ottieni una chiave"
+    "help": "Aiuto"
   },
   "about": {
     "author": "Autore",
@@ -622,6 +621,10 @@
     "monobankHint": "L’unica banca aperta a un privato.",
     "providerHint": "La chiave resta nel portachiavi del dispositivo.",
     "fiatHint": "Cambi valutari.",
-    "cryptoHint": "Quotazioni cripto."
+    "cryptoHint": "Quotazioni cripto.",
+    "check": "Verifica",
+    "keyValid": "La chiave funziona",
+    "keyInvalid": "La chiave è stata rifiutata",
+    "keyUnknown": "Non è stato possibile verificare"
   }
 }

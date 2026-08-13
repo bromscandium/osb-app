@@ -444,8 +444,7 @@
     "translationNotice": "Deze vertalingen zijn met hulp van AI gemaakt. Zie je een fout, schrijf ons dan.",
     "apiKeys": "API-sleutels",
     "apiKeysHint": "Elke sleutel die de app kan gebruiken staat hier, in de sleutelopslag van het toestel. Geen enkele gaat mee met de app.",
-    "help": "Help",
-    "apiKeysGet": "Sleutel halen"
+    "help": "Help"
   },
   "about": {
     "author": "Auteur",
@@ -613,6 +612,10 @@
     "monobankHint": "De enige bank die voor een particulier openstaat.",
     "providerHint": "De sleutel blijft in de sleutelopslag van het toestel.",
     "fiatHint": "Valutakoersen.",
-    "cryptoHint": "Cryptokoersen."
+    "cryptoHint": "Cryptokoersen.",
+    "check": "Controleren",
+    "keyValid": "De sleutel werkt",
+    "keyInvalid": "De sleutel werd geweigerd",
+    "keyUnknown": "Kon niet controleren"
   }
 }

@@ -438,8 +438,7 @@
     "translationNotice": "이 번역은 AI의 도움으로 만들었습니다. 어색한 부분을 보시면 저희에게 알려 주세요.",
     "apiKeys": "API 키",
     "apiKeysHint": "앱이 쓸 수 있는 키는 모두 여기, 기기의 키 저장소에 있습니다. 앱에 함께 들어가는 키는 없습니다.",
-    "help": "도움말",
-    "apiKeysGet": "키 발급"
+    "help": "도움말"
   },
   "about": {
     "author": "만든이",
@@ -604,6 +603,10 @@
     "monobankHint": "개인이 이용할 수 있는 유일한 은행입니다.",
     "providerHint": "키는 기기 키스토어에 남습니다.",
     "fiatHint": "통화 환율.",
-    "cryptoHint": "암호화폐 시세."
+    "cryptoHint": "암호화폐 시세.",
+    "check": "확인",
+    "keyValid": "키가 작동합니다",
+    "keyInvalid": "키가 거부되었습니다",
+    "keyUnknown": "확인하지 못했습니다"
   }
 }

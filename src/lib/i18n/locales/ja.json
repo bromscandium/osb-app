@@ -438,8 +438,7 @@
     "translationNotice": "この翻訳は AI の助けを借りて作られました。おかしな点を見つけたら、ぜひご連絡ください。",
     "apiKeys": "API キー",
     "apiKeysHint": "アプリが使えるキーはすべてここ、端末のキーストアにあります。アプリに同梱されるキーはありません。",
-    "help": "ヘルプ",
-    "apiKeysGet": "鍵を取得"
+    "help": "ヘルプ"
   },
   "about": {
     "author": "作者",
@@ -604,6 +603,10 @@
     "monobankHint": "個人が利用できる唯一の銀行です。",
     "providerHint": "鍵は端末のキーストアに残ります。",
     "fiatHint": "通貨レート。",
-    "cryptoHint": "暗号資産のレート。"
+    "cryptoHint": "暗号資産のレート。",
+    "check": "確認",
+    "keyValid": "鍵は有効です",
+    "keyInvalid": "鍵は拒否されました",
+    "keyUnknown": "確認できませんでした"
   }
 }

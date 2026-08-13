@@ -450,8 +450,7 @@
     "translationNotice": "Ces traductions ont été faites avec l’aide de l’IA. Si vous repérez une erreur, écrivez-nous.",
     "apiKeys": "Clés d’API",
     "apiKeysHint": "Toutes les clés que l’application peut utiliser sont ici, dans le magasin de clés de l’appareil. Aucune n’est livrée avec elle.",
-    "help": "Aide",
-    "apiKeysGet": "Obtenir une clé"
+    "help": "Aide"
   },
   "about": {
     "author": "Auteur",
@@ -622,6 +621,10 @@
     "monobankHint": "La seule banque accessible à un particulier.",
     "providerHint": "La clé reste dans le magasin du téléphone.",
     "fiatHint": "Taux de change.",
-    "cryptoHint": "Cours des cryptomonnaies."
+    "cryptoHint": "Cours des cryptomonnaies.",
+    "check": "Vérifier",
+    "keyValid": "La clé fonctionne",
+    "keyInvalid": "La clé a été refusée",
+    "keyUnknown": "Vérification impossible"
   }
 }

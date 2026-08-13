@@ -1,42 +1,57 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
-
-import * as Linking from 'expo-linking';
 
 import { SecretField } from '@/components/fields/SecretField';
 import { Stack } from '@/components/layout/Stack';
+import { useToast } from '@/components/overlays/Toast';
+import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import type { KeySlot } from '@/features/settings/domain/api-keys';
+import { canCheck, checkKey } from '@/features/settings/domain/key-checks';
 import { readSecret, writeSecret } from '@/features/settings/domain/secrets';
 
 interface Props {
   slot: KeySlot;
 }
 
+const TONE = {
+  valid: 'success',
+  invalid: 'error',
+  unknown: 'info',
+} as const;
+
+const MESSAGE = {
+  valid: 'apiKeys.keyValid',
+  invalid: 'apiKeys.keyInvalid',
+  unknown: 'apiKeys.keyUnknown',
+} as const;
+
 export const ApiKeyField = ({ slot }: Props) => {
   const { t } = useTranslation();
+  const toast = useToast();
+
   const [value, setValue] = useState('');
+  const [checking, setChecking] = useState(false);
 
   useEffect(() => {
     void readSecret(slot.id).then((stored) => setValue(stored ?? ''));
   }, [slot.id]);
 
+  const verify = async () => {
+    setChecking(true);
+    await writeSecret(slot.id, value);
+
+    try {
+      const verdict = await checkKey(slot.id, value);
+      toast(t(MESSAGE[verdict]), TONE[verdict]);
+    } finally {
+      setChecking(false);
+    }
+  };
+
   return (
     <Stack gap="inline">
-      <View className="flex-row items-center justify-between">
-        <Text variant="label">{slot.name}</Text>
-        <Pressable
-          accessibilityRole="link"
-          accessibilityLabel={slot.url}
-          onPress={() => void Linking.openURL(slot.url)}
-          className="active:opacity-70"
-        >
-          <Text variant="caption" tone="primary">
-            {t('settings.apiKeysGet')}
-          </Text>
-        </Pressable>
-      </View>
+      <Text variant="label">{slot.name}</Text>
 
       <SecretField
         revealLabel={t('security.reveal')}
@@ -48,6 +63,15 @@ export const ApiKeyField = ({ slot }: Props) => {
       />
 
       <Text variant="caption">{t(slot.hintKey)}</Text>
+
+      {canCheck(slot.id) ? (
+        <Button
+          variant="outline"
+          disabled={checking || value.trim().length === 0}
+          label={t('apiKeys.check')}
+          onPress={() => void verify()}
+        />
+      ) : null}
     </Stack>
   );
 };

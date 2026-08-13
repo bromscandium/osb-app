@@ -444,8 +444,7 @@
     "translationNotice": "Çeviri yapay zekâ yardımıyla yapıldı. Bir hata görürseniz lütfen bize yazın.",
     "apiKeys": "API anahtarları",
     "apiKeysHint": "Uygulamanın kullanabileceği her anahtar burada, cihazın anahtar deposunda. Hiçbiri uygulamayla gelmez.",
-    "help": "Yardım",
-    "apiKeysGet": "Anahtar al"
+    "help": "Yardım"
   },
   "about": {
     "author": "Yazar",
@@ -613,6 +612,10 @@
     "monobankHint": "Bireysel kullanıcıya açık tek banka.",
     "providerHint": "Anahtar cihazın anahtar deposunda kalır.",
     "fiatHint": "Döviz kurları.",
-    "cryptoHint": "Kripto kurları."
+    "cryptoHint": "Kripto kurları.",
+    "check": "Denetle",
+    "keyValid": "Anahtar çalışıyor",
+    "keyInvalid": "Anahtar reddedildi",
+    "keyUnknown": "Denetlenemedi"
   }
 }

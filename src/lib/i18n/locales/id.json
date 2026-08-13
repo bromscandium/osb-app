@@ -438,8 +438,7 @@
     "translationNotice": "Terjemahan ini dibuat dengan bantuan AI. Jika Anda menemukan kekeliruan, silakan tulis kepada kami.",
     "apiKeys": "Kunci API",
     "apiKeysHint": "Setiap kunci yang bisa dipakai aplikasi ada di sini, di brankas kunci perangkat. Tidak ada yang ikut dalam aplikasi.",
-    "help": "Bantuan",
-    "apiKeysGet": "Dapatkan kunci"
+    "help": "Bantuan"
   },
   "about": {
     "author": "Penulis",
@@ -604,6 +603,10 @@
     "monobankHint": "Satu-satunya bank yang terbuka untuk perorangan.",
     "providerHint": "Kunci tetap di penyimpanan perangkat.",
     "fiatHint": "Kurs mata uang.",
-    "cryptoHint": "Kurs kripto."
+    "cryptoHint": "Kurs kripto.",
+    "check": "Periksa",
+    "keyValid": "Kunci berfungsi",
+    "keyInvalid": "Kunci ditolak",
+    "keyUnknown": "Tidak bisa diperiksa"
   }
 }

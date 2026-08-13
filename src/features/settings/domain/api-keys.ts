@@ -1,5 +1,8 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
 
+export const keyTabs = ['currencies', 'ai', 'banking'] as const;
+export type KeyTab = (typeof keyTabs)[number];
+
 export const keySections = ['banking', 'ai', 'rates', 'metals'] as const;
 export type KeySection = (typeof keySections)[number];
 
@@ -8,8 +11,21 @@ export interface KeySlot {
   section: KeySection;
   name: string;
   hintKey: TranslationKey;
-  url: string;
 }
+
+const TAB_SECTIONS: Record<KeyTab, KeySection[]> = {
+  currencies: ['rates', 'metals'],
+  ai: ['ai'],
+  banking: ['banking'],
+};
+
+export const TAB_TITLES: Record<KeyTab, TranslationKey> = {
+  currencies: 'apiKeys.rates',
+  ai: 'apiKeys.ai',
+  banking: 'apiKeys.banking',
+};
+
+export const sectionsIn = (tab: KeyTab): KeySection[] => TAB_SECTIONS[tab];
 
 export const SECTION_TITLES: Record<KeySection, TranslationKey> = {
   banking: 'apiKeys.banking',
@@ -31,56 +47,48 @@ export const KEY_SLOTS: KeySlot[] = [
     section: 'banking',
     name: 'Monobank',
     hintKey: 'apiKeys.monobankHint',
-    url: 'https://api.monobank.ua/',
   },
   {
     id: 'ai.gemini',
     section: 'ai',
     name: 'Google Gemini',
     hintKey: 'apiKeys.providerHint',
-    url: 'https://aistudio.google.com/apikey',
   },
   {
     id: 'ai.openai',
     section: 'ai',
     name: 'OpenAI',
     hintKey: 'apiKeys.providerHint',
-    url: 'https://platform.openai.com/api-keys',
   },
   {
     id: 'ai.anthropic',
     section: 'ai',
     name: 'Anthropic',
     hintKey: 'apiKeys.providerHint',
-    url: 'https://console.anthropic.com/settings/keys',
   },
   {
     id: 'ai.openrouter',
     section: 'ai',
     name: 'OpenRouter',
     hintKey: 'apiKeys.providerHint',
-    url: 'https://openrouter.ai/keys',
   },
   {
     id: 'rates.fiat',
     section: 'rates',
     name: 'Exchange rates',
     hintKey: 'apiKeys.fiatHint',
-    url: 'https://www.exchangerate-api.com/',
   },
   {
     id: 'rates.crypto',
     section: 'rates',
     name: 'CoinGecko',
     hintKey: 'apiKeys.cryptoHint',
-    url: 'https://www.coingecko.com/en/api',
   },
   {
     id: 'rates.metalsApiKey',
     section: 'metals',
     name: 'Metals-API',
     hintKey: 'apiKeys.metalsHint',
-    url: 'https://metals-api.com/',
   },
 ];
 

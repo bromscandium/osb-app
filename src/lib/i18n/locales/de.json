@@ -444,8 +444,7 @@
     "translationNotice": "Diese Übersetzungen sind mit Hilfe von KI entstanden. Wenn dir ein Fehler auffällt, schreib uns bitte.",
     "apiKeys": "API-Schlüssel",
     "apiKeysHint": "Jeder Schlüssel, den die App nutzen kann, liegt hier im Schlüsselspeicher des Geräts. Keiner wird mitgeliefert.",
-    "help": "Hilfe",
-    "apiKeysGet": "Schlüssel holen"
+    "help": "Hilfe"
   },
   "about": {
     "author": "Autor",
@@ -613,6 +612,10 @@
     "monobankHint": "Die einzige Bank, die Privatpersonen offensteht.",
     "providerHint": "Der Schlüssel bleibt im Gerätespeicher.",
     "fiatHint": "Währungskurse.",
-    "cryptoHint": "Kryptokurse."
+    "cryptoHint": "Kryptokurse.",
+    "check": "Prüfen",
+    "keyValid": "Der Schlüssel funktioniert",
+    "keyInvalid": "Der Schlüssel wurde abgelehnt",
+    "keyUnknown": "Konnte nicht geprüft werden"
   }
 }

@@ -450,8 +450,7 @@
     "translationNotice": "Estas traduções foram feitas com a ajuda de IA. Se notar um erro, escreva-nos.",
     "apiKeys": "Chaves de API",
     "apiKeysHint": "Todas as chaves que a aplicação pode usar estão aqui, no armazém de chaves do dispositivo. Nenhuma viaja com ela.",
-    "help": "Ajuda",
-    "apiKeysGet": "Obter uma chave"
+    "help": "Ajuda"
   },
   "about": {
     "author": "Autor",
@@ -622,6 +621,10 @@
     "monobankHint": "O único banco aberto a um particular.",
     "providerHint": "A chave fica no cofre do dispositivo.",
     "fiatHint": "Taxas de câmbio.",
-    "cryptoHint": "Cotações de cripto."
+    "cryptoHint": "Cotações de cripto.",
+    "check": "Verificar",
+    "keyValid": "A chave funciona",
+    "keyInvalid": "A chave foi recusada",
+    "keyUnknown": "Não foi possível verificar"
   }
 }

@@ -444,8 +444,7 @@
     "translationNotice": "A fordítás mesterséges intelligencia segítségével készült. Ha hibát találsz, kérjük, írj nekünk.",
     "apiKeys": "API-kulcsok",
     "apiKeysHint": "Minden kulcs, amit az alkalmazás használhat, itt van, az eszköz kulcstárolójában. Egyik sem utazik vele.",
-    "help": "Súgó",
-    "apiKeysGet": "Kulcs beszerzése"
+    "help": "Súgó"
   },
   "about": {
     "author": "Szerző",
@@ -613,6 +612,10 @@
     "monobankHint": "Az egyetlen bank, amely magánszemély előtt nyitva áll.",
     "providerHint": "A kulcs az eszköz tárolójában marad.",
     "fiatHint": "Devizaárfolyamok.",
-    "cryptoHint": "Kriptoárfolyamok."
+    "cryptoHint": "Kriptoárfolyamok.",
+    "check": "Ellenőrzés",
+    "keyValid": "A kulcs működik",
+    "keyInvalid": "A kulcsot elutasították",
+    "keyUnknown": "Nem sikerült ellenőrizni"
   }
 }

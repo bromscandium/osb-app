@@ -456,8 +456,7 @@
     "translationNotice": "Tyto překlady vznikly s pomocí umělé inteligence. Když si všimnete chyby, napište nám.",
     "apiKeys": "Klíče API",
     "apiKeysHint": "Všechny klíče, které aplikace může použít, leží tady, v úložišti klíčů zařízení. Žádný se s ní nedodává.",
-    "help": "Nápověda",
-    "apiKeysGet": "Získat klíč"
+    "help": "Nápověda"
   },
   "about": {
     "author": "Autor",
@@ -631,6 +630,10 @@
     "monobankHint": "Jediná banka dostupná soukromé osobě.",
     "providerHint": "Klíč zůstává v úložišti zařízení.",
     "fiatHint": "Kurzy měn.",
-    "cryptoHint": "Kurzy kryptoměn."
+    "cryptoHint": "Kurzy kryptoměn.",
+    "check": "Ověřit",
+    "keyValid": "Klíč funguje",
+    "keyInvalid": "Klíč nebyl přijat",
+    "keyUnknown": "Nepodařilo se ověřit"
   }
 }

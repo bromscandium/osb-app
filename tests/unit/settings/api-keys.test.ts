@@ -6,7 +6,11 @@ import {
   SECTION_HINTS,
   SECTION_TITLES,
   slotsIn,
+  keyTabs,
+  sectionsIn,
+  TAB_TITLES,
 } from '@/features/settings/domain/api-keys';
+import { canCheck, checkKey } from '@/features/settings/domain/key-checks';
 
 describe('the keys a person can hold', () => {
   it('gives every section a title and a hint', () => {
@@ -42,9 +46,25 @@ describe('the keys a person can hold', () => {
     expect(slotsIn('ai').length).toBeGreaterThan(1);
   });
 
-  it('sends every slot somewhere a key can be got', () => {
+  it('can check every key it offers to hold', () => {
     for (const slot of KEY_SLOTS) {
-      expect(slot.url.startsWith('https://')).toBe(true);
+      expect(canCheck(slot.id)).toBe(true);
     }
+  });
+
+  it('shows every section under exactly one tab', () => {
+    const seen = keyTabs.flatMap((tab) => sectionsIn(tab));
+
+    expect([...seen].sort()).toEqual([...keySections].sort());
+    expect(new Set(seen).size).toBe(seen.length);
+  });
+
+  it('names every tab', () => {
+    for (const tab of keyTabs) expect(TAB_TITLES[tab]).toBeTruthy();
+  });
+
+  it('refuses to judge a key it was given nothing for', async () => {
+    expect(await checkKey('ai.gemini', '   ')).toBe('unknown');
+    expect(await checkKey('nonsense', 'abc')).toBe('unknown');
   });
 });

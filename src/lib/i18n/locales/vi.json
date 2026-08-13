@@ -438,8 +438,7 @@
     "translationNotice": "Bản dịch này được làm với sự trợ giúp của AI. Nếu bạn thấy chỗ nào chưa đúng, xin hãy viết cho chúng tôi.",
     "apiKeys": "Khoá API",
     "apiKeysHint": "Mọi khoá mà ứng dụng có thể dùng đều ở đây, trong kho khoá của máy. Không khoá nào đi kèm ứng dụng.",
-    "help": "Trợ giúp",
-    "apiKeysGet": "Lấy khóa"
+    "help": "Trợ giúp"
   },
   "about": {
     "author": "Tác giả",
@@ -604,6 +603,10 @@
     "monobankHint": "Ngân hàng duy nhất mở cho cá nhân.",
     "providerHint": "Khóa nằm trong kho khóa của thiết bị.",
     "fiatHint": "Tỷ giá tiền tệ.",
-    "cryptoHint": "Tỷ giá tiền mã hóa."
+    "cryptoHint": "Tỷ giá tiền mã hóa.",
+    "check": "Kiểm tra",
+    "keyValid": "Khóa hoạt động",
+    "keyInvalid": "Khóa bị từ chối",
+    "keyUnknown": "Không kiểm tra được"
   }
 }

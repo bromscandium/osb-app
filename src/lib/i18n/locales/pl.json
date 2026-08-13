@@ -456,8 +456,7 @@
     "translationNotice": "Te tłumaczenia powstały z pomocą sztucznej inteligencji. Jeśli zauważysz błąd, napisz do nas.",
     "apiKeys": "Klucze API",
     "apiKeysHint": "Wszystkie klucze, z których aplikacja może korzystać, leżą tutaj, w magazynie kluczy urządzenia. Żaden nie jedzie razem z nią.",
-    "help": "Pomoc",
-    "apiKeysGet": "Uzyskaj klucz"
+    "help": "Pomoc"
   },
   "about": {
     "author": "Autor",
@@ -631,6 +630,10 @@
     "monobankHint": "Jedyny bank dostępny osobie prywatnej.",
     "providerHint": "Klucz zostaje w magazynie urządzenia.",
     "fiatHint": "Kursy walut.",
-    "cryptoHint": "Kursy kryptowalut."
+    "cryptoHint": "Kursy kryptowalut.",
+    "check": "Sprawdź",
+    "keyValid": "Klucz działa",
+    "keyInvalid": "Klucz odrzucony",
+    "keyUnknown": "Nie udało się sprawdzić"
   }
 }
