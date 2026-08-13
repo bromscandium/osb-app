@@ -287,7 +287,8 @@
     "passphrase": "Wachtwoord van de back-up",
     "passphraseHint": "Minstens {{count}} tekens. Dit is niet de app-vergrendeling — een pincode wordt op een gekopieerd bestand in minuten geraden.",
     "passphraseAgain": "Herhaal het wachtwoord",
-    "passphraseWarning": "Het is niet te herstellen. Kwijt is de kopie kwijt."
+    "passphraseWarning": "Het is niet te herstellen. Kwijt is de kopie kwijt.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Nog niets geïmporteerd",
@@ -495,7 +496,9 @@
     "allowScreenshotsHint": "Met een vergrendeling verbergt de app zich voor schermafbeeldingen en recente apps. Zet dit aan om ze toch toe te staan.",
     "enterCurrent": "Huidig wachtwoord",
     "slowHint": "Dit duurt met opzet een paar seconden: het wachtwoord wordt met scrypt gerekt, dus raden is ook traag.",
-    "erase": "Wissen"
+    "erase": "Wissen",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Instellingen",

@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -5,9 +6,9 @@ import { View } from 'react-native';
 import { BusyOverlay } from '@/components/overlays/BusyOverlay';
 import { Overlay } from '@/components/overlays/Overlay';
 import { useToast } from '@/components/overlays/Toast';
+import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
-import { Section } from '@/components/rows/Section';
-import { ToggleRow } from '@/components/rows/ToggleRow';
+import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -30,6 +31,7 @@ import {
   reloadAfterRestore,
   restoreBackup,
 } from '@/features/data/domain/restore';
+import { sealsBackups } from '@/features/data/domain/sealing';
 import { formatBytes } from '@/lib/format/bytes';
 
 type Asking = { entry: BackupEntry | null } | null;
@@ -39,8 +41,12 @@ export const BackupsPanel = () => {
   const toast = useToast();
 
   const [entries, setEntries] = useState<BackupEntry[]>(() => listBackups());
+
+  const { data: sealing = false } = useQuery({
+    queryKey: ['backup', 'sealing'],
+    queryFn: sealsBackups,
+  });
   const [busy, setBusy] = useState(false);
-  const [sealing, setSealing] = useState(false);
   const [asking, setAsking] = useState<Asking>(null);
   const [sharing, setSharing] = useState<BackupEntry | null>(null);
 
@@ -140,34 +146,23 @@ export const BackupsPanel = () => {
         </Stack>
       </Overlay>
 
-      <Stack>
-        <Section title={t('data.view.backups')} hint={t('backup.folderHint')}>
-          <Stack gap="field">
-            <ToggleRow
-              label={t('backup.encrypt')}
-              hint={t('backup.encryptHint')}
-              value={sealing}
-              onValueChange={setSealing}
-            />
+      <View className="flex-1 gap-4">
+        <Button
+          disabled={busy}
+          label={sealing ? t('backup.nowSealed') : t('backup.now')}
+          onPress={() => {
+            if (sealing) {
+              setAsking({ entry: null });
+              return;
+            }
 
-            <Button
-              disabled={busy}
-              label={t('backup.now')}
-              onPress={() => {
-                if (sealing) {
-                  setAsking({ entry: null });
-                  return;
-                }
+            void run(async () => {
+              await createBackup(null);
 
-                void run(async () => {
-                  await createBackup(null);
-
-                  return t('backup.created');
-                });
-              }}
-            />
-          </Stack>
-        </Section>
+              return t('backup.created');
+            });
+          }}
+        />
 
         {entries.length === 0 ? (
           <EmptyState
@@ -176,53 +171,61 @@ export const BackupsPanel = () => {
             hint={t('backup.emptyHint')}
           />
         ) : (
-          <View className="gap-5">
-            {entries.map((entry) => (
-              <View key={entry.name} className="gap-2">
-                <Text variant="label">{when(entry)}</Text>
-                <Text variant="caption">
-                  {formatBytes(entry.size, i18n.language)}
-                  {entry.sealed ? ` · ${t('backup.sealed')}` : ''}
-                </Text>
+          <ScrollArea className="flex-1">
+            <Stack gap="field">
+              {entries.map((entry) => (
+                <Card key={entry.name}>
+                  <Text variant="label">{when(entry)}</Text>
+                  <Text variant="caption">
+                    {formatBytes(entry.size, i18n.language)}
+                    {entry.sealed ? ` · ${t('backup.sealed')}` : ''}
+                  </Text>
 
-                <Button
-                  variant="outline"
-                  disabled={busy}
-                  label={t('backup.restoreThis')}
-                  onPress={() => {
-                    if (entry.sealed) {
-                      setAsking({ entry });
-                      return;
-                    }
+                  <View className="flex-row gap-2 pt-3">
+                    <View className="flex-1">
+                      <Button
+                        variant="outline"
+                        disabled={busy}
+                        label={t('backup.restoreThis')}
+                        onPress={() => {
+                          if (entry.sealed) {
+                            setAsking({ entry });
+                            return;
+                          }
 
-                    void run(() => bringBack(entry, null));
-                  }}
-                />
+                          void run(() => bringBack(entry, null));
+                        }}
+                      />
+                    </View>
 
-                <Button
-                  variant="outline"
-                  disabled={busy}
-                  label={t('backup.saveCopy')}
-                  onPress={() => setSharing(entry)}
-                />
+                    <View className="flex-1">
+                      <Button
+                        variant="outline"
+                        disabled={busy}
+                        label={t('backup.saveCopy')}
+                        onPress={() => setSharing(entry)}
+                      />
+                    </View>
 
-                <Button
-                  variant="destructive"
-                  disabled={busy}
-                  label={t('common.delete')}
-                  onPress={() =>
-                    void run(() => {
-                      deleteBackup(entry.name);
+                    <Button
+                      variant="destructive"
+                      disabled={busy}
+                      label={t('common.delete')}
+                      onPress={() =>
+                        void run(() => {
+                          deleteBackup(entry.name);
 
-                      return Promise.resolve(t('backup.deleted'));
-                    })
-                  }
-                />
-              </View>
-            ))}
-          </View>
+                          return Promise.resolve(t('backup.deleted'));
+                        })
+                      }
+                    />
+                  </View>
+                </Card>
+              ))}
+            </Stack>
+          </ScrollArea>
         )}
-      </Stack>
+      </View>
     </>
   );
 };

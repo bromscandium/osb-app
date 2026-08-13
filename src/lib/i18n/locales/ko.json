@@ -284,7 +284,8 @@
     "passphrase": "백업 비밀번호",
     "passphraseHint": "{{count}}자 이상. 앱 잠금과는 별개입니다. 복사된 파일에서 PIN은 몇 분이면 뚫립니다.",
     "passphraseAgain": "비밀번호 다시 입력",
-    "passphraseWarning": "복구할 수 없습니다. 잃어버리면 백업도 사라집니다."
+    "passphraseWarning": "복구할 수 없습니다. 잃어버리면 백업도 사라집니다.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "아직 가져온 것이 없습니다",
@@ -489,7 +490,9 @@
     "allowScreenshotsHint": "잠금이 켜져 있으면 앱이 스크린샷과 최근 앱 목록에서 숨습니다. 그래도 허용하려면 켜세요.",
     "enterCurrent": "현재 비밀번호",
     "slowHint": "몇 초 걸리는 것은 의도적입니다. scrypt로 비밀번호를 늘리므로 추측도 느려집니다.",
-    "erase": "지우기"
+    "erase": "지우기",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "설정",

@@ -18,6 +18,7 @@ import {
   setWidgetLock,
 } from '@/features/security/domain/lock';
 import { securityToggles } from '@/features/security/domain/toggles';
+import { sealsBackups, setSealsBackups } from '@/features/data/domain/sealing';
 
 const SETTERS = {
   biometrics: setBiometricsEnabled,
@@ -34,6 +35,11 @@ const SecurityScreen = () => {
   const { data: settings } = useQuery({
     queryKey: ['security', 'settings'],
     queryFn: getLockSettings,
+  });
+
+  const { data: sealing } = useQuery({
+    queryKey: ['backup', 'sealing'],
+    queryFn: sealsBackups,
   });
 
   const { data: biometrics } = useQuery({
@@ -118,11 +124,24 @@ const SecurityScreen = () => {
           title={t('security.backupEncryption')}
           hint={t('security.backupEncryptionHint')}
         >
-          <Button
-            variant="outline"
-            label={t('data.title')}
-            onPress={() => router.push('/storage')}
-          />
+          <Stack gap="field">
+            <ToggleRow
+              label={t('security.backupSealing')}
+              hint={t('security.backupSealingHint')}
+              value={sealing ?? false}
+              onValueChange={(value) => {
+                void setSealsBackups(value).then(() =>
+                  queryClient.invalidateQueries({ queryKey: ['backup'] }),
+                );
+              }}
+            />
+
+            <Button
+              variant="outline"
+              label={t('data.title')}
+              onPress={() => router.push('/storage')}
+            />
+          </Stack>
         </Section>
       </Stack>
     </DrawerScreen>

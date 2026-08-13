@@ -287,7 +287,8 @@
     "passphrase": "A mentés jelszava",
     "passphraseHint": "Legalább {{count}} karakter. Ez nem az alkalmazás zárja — egy PIN percek alatt kitalálható egy lemásolt fájlon.",
     "passphraseAgain": "Ismételd meg a jelszót",
-    "passphraseWarning": "Nem állítható vissza. Ha elveszik, a mentés is elveszik."
+    "passphraseWarning": "Nem állítható vissza. Ha elveszik, a mentés is elveszik.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Még nincs behozott adat",
@@ -495,7 +496,9 @@
     "allowScreenshotsHint": "Zárral az alkalmazás elrejtőzik a képernyőképek és a legutóbbiak elől. Kapcsold be, ha mégis engedélyezed.",
     "enterCurrent": "Jelenlegi jelszó",
     "slowHint": "Szándékosan tart pár másodpercig: a jelszót a scrypt nyújtja meg, így a találgatás is lassú.",
-    "erase": "Törlés"
+    "erase": "Törlés",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Beállítások",

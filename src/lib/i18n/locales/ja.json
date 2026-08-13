@@ -284,7 +284,8 @@
     "passphrase": "バックアップのパスワード",
     "passphraseHint": "{{count}} 文字以上。アプリのロックとは別です。コピーされたファイル上では PIN は数分で破られます。",
     "passphraseAgain": "パスワードをもう一度",
-    "passphraseWarning": "復元できません。失えばコピーも失われます。"
+    "passphraseWarning": "復元できません。失えばコピーも失われます。",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "まだ何も取り込んでいません",
@@ -489,7 +490,9 @@
     "allowScreenshotsHint": "ロックが有効だと、アプリはスクリーンショットと最近のアプリから隠れます。それでも許可するにはオンにします。",
     "enterCurrent": "現在のパスワード",
     "slowHint": "数秒かかるのは意図的です。scrypt でパスワードを引き伸ばすため、総当たりも遅くなります。",
-    "erase": "消去"
+    "erase": "消去",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "設定",

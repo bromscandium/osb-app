@@ -287,7 +287,8 @@
     "passphrase": "Passwort der Sicherung",
     "passphraseHint": "Mindestens {{count}} Zeichen. Nicht die App-Sperre — eine PIN wäre an einer kopierten Datei in Minuten geraten.",
     "passphraseAgain": "Passwort wiederholen",
-    "passphraseWarning": "Es lässt sich nicht wiederherstellen. Verloren heißt Kopie verloren."
+    "passphraseWarning": "Es lässt sich nicht wiederherstellen. Verloren heißt Kopie verloren.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Noch nichts importiert",
@@ -495,7 +496,9 @@
     "allowScreenshotsHint": "Mit Sperre verbirgt sich die App vor Screenshots und der App-Übersicht. Einschalten, um sie trotzdem zu erlauben.",
     "enterCurrent": "Aktuelles Passwort",
     "slowHint": "Das dauert absichtlich ein paar Sekunden: Das Passwort wird mit scrypt gestreckt, also ist Raten auch langsam.",
-    "erase": "Löschen"
+    "erase": "Löschen",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Einstellungen",

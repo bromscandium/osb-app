@@ -284,7 +284,8 @@
     "passphrase": "备份密码",
     "passphraseHint": "至少 {{count}} 个字符。这与应用锁无关——文件一旦被复制，PIN 几分钟就能被猜出。",
     "passphraseAgain": "再输入一次密码",
-    "passphraseWarning": "无法找回。密码丢了，备份就没了。"
+    "passphraseWarning": "无法找回。密码丢了，备份就没了。",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "还没导入任何东西",
@@ -489,7 +490,9 @@
     "allowScreenshotsHint": "开启锁定后，应用会从截图和最近任务中隐藏。打开此项仍然允许截图。",
     "enterCurrent": "当前密码",
     "slowHint": "这几秒是故意的：密码经过 scrypt 拉伸，别人猜起来同样慢。",
-    "erase": "删除"
+    "erase": "删除",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "设置",

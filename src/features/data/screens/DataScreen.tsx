@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
+import { LAYOUT } from '@/config/spacing';
 import { BackupsPanel } from '@/features/data/components/BackupsPanel';
 import { FolderSection } from '@/features/data/components/FolderSection';
 import { TransferPanel } from '@/features/data/components/TransferPanel';
@@ -19,8 +22,9 @@ const DataScreen = () => {
   const [view, setView] = useState<DataView>('backups');
 
   return (
-    <DrawerScreen scroll title={t('data.title')}>
-      <Stack>
+    <DrawerScreen
+      title={t('data.title')}
+      headerBelow={
         <Segmented
           value={view}
           onChange={setView}
@@ -29,16 +33,20 @@ const DataScreen = () => {
             label: t(`data.view.${value}`),
           }))}
         />
-
-        {view === 'backups' ? (
-          <>
-            <BackupsPanel />
-            <FolderSection />
-          </>
-        ) : (
-          <TransferPanel />
-        )}
-      </Stack>
+      }
+    >
+      {view === 'backups' ? (
+        <View className={`flex-1 ${LAYOUT.sectionGap}`}>
+          <BackupsPanel />
+          <FolderSection />
+        </View>
+      ) : (
+        <ScrollArea>
+          <Stack>
+            <TransferPanel />
+          </Stack>
+        </ScrollArea>
+      )}
     </DrawerScreen>
   );
 };

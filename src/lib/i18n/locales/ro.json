@@ -290,7 +290,8 @@
     "passphrase": "Parola copiei",
     "passphraseHint": "Cel puțin {{count}} caractere. Nu e blocarea aplicației — un PIN ar fi ghicit în minute pe un fișier copiat.",
     "passphraseAgain": "Repetă parola",
-    "passphraseWarning": "Nu poate fi recuperată. Dacă o pierzi, pierzi copia."
+    "passphraseWarning": "Nu poate fi recuperată. Dacă o pierzi, pierzi copia.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Încă nu s-a importat nimic",
@@ -501,7 +502,9 @@
     "allowScreenshotsHint": "Cu blocare, aplicația se ascunde de capturi și din lista recentelor. Activează pentru a le permite totuși.",
     "enterCurrent": "Parola actuală",
     "slowHint": "Durează câteva secunde intenționat: parola este întinsă cu scrypt, deci și ghicirea e lentă.",
-    "erase": "Șterge"
+    "erase": "Șterge",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Setări",

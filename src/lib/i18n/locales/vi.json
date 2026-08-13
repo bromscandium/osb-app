@@ -284,7 +284,8 @@
     "passphrase": "Mật khẩu bản sao lưu",
     "passphraseHint": "Ít nhất {{count}} ký tự. Đây không phải khoá ứng dụng — mã PIN trên tệp đã sao chép sẽ bị dò ra trong vài phút.",
     "passphraseAgain": "Nhập lại mật khẩu",
-    "passphraseWarning": "Không thể khôi phục. Mất mật khẩu là mất bản sao."
+    "passphraseWarning": "Không thể khôi phục. Mất mật khẩu là mất bản sao.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Chưa nhập gì cả",
@@ -489,7 +490,9 @@
     "allowScreenshotsHint": "Khi có khoá, ứng dụng tự ẩn khỏi ảnh chụp và danh sách gần đây. Bật để vẫn cho phép.",
     "enterCurrent": "Mật khẩu hiện tại",
     "slowHint": "Việc này cố ý mất vài giây: mật khẩu được kéo dài bằng scrypt nên dò đoán cũng chậm.",
-    "erase": "Xoá"
+    "erase": "Xoá",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Cài đặt",

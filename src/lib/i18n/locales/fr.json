@@ -290,7 +290,8 @@
     "passphrase": "Mot de passe de la sauvegarde",
     "passphraseHint": "Au moins {{count}} caractères. Ce n'est pas le verrou de l'app : un code PIN serait deviné en minutes sur un fichier copié.",
     "passphraseAgain": "Répète le mot de passe",
-    "passphraseWarning": "Il est irrécupérable. Perdu, la copie est perdue."
+    "passphraseWarning": "Il est irrécupérable. Perdu, la copie est perdue.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Rien d’importé pour l’instant",
@@ -501,7 +502,9 @@
     "allowScreenshotsHint": "Avec un verrou, l'app se cache des captures et des applis récentes. Active ceci pour les autoriser quand même.",
     "enterCurrent": "Mot de passe actuel",
     "slowHint": "Cela prend quelques secondes exprès : le mot de passe est étiré avec scrypt, donc le deviner est lent aussi.",
-    "erase": "Effacer"
+    "erase": "Effacer",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Réglages",

@@ -293,7 +293,8 @@
     "passphrase": "Heslo zálohy",
     "passphraseHint": "Aspoň {{count}} znakov. Nie je to zámok aplikácie — PIN by sa na skopírovanom súbore uhádol za minúty.",
     "passphraseAgain": "Zopakuj heslo",
-    "passphraseWarning": "Nedá sa obnoviť. Ak ho stratíš, stratíš aj kópiu."
+    "passphraseWarning": "Nedá sa obnoviť. Ak ho stratíš, stratíš aj kópiu.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Zatiaľ nič naimportované",
@@ -507,7 +508,9 @@
     "allowScreenshotsHint": "So zámkom sa aplikácia skrýva pred snímkami aj v zozname spustených. Zapni, ak ich chceš povoliť.",
     "enterCurrent": "Aktuálne heslo",
     "slowHint": "Trvá to niekoľko sekúnd zámerne: heslo sa naťahuje cez scrypt, takže aj hádanie je pomalé.",
-    "erase": "Zmazať"
+    "erase": "Zmazať",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Nastavenia",

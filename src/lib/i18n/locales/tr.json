@@ -287,7 +287,8 @@
     "passphrase": "Yedek parolası",
     "passphraseHint": "En az {{count}} karakter. Bu uygulama kilidi değil — kopyalanmış bir dosyada PIN dakikalar içinde tahmin edilir.",
     "passphraseAgain": "Parolayı tekrarla",
-    "passphraseWarning": "Geri getirilemez. Kaybedersen kopya da gider."
+    "passphraseWarning": "Geri getirilemez. Kaybedersen kopya da gider.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Henüz bir şey alınmadı",
@@ -495,7 +496,9 @@
     "allowScreenshotsHint": "Kilit açıkken uygulama ekran görüntülerinden ve son uygulamalardan gizlenir. Yine de izin vermek için aç.",
     "enterCurrent": "Mevcut parola",
     "slowHint": "Bu birkaç saniye bilerek sürer: parola scrypt ile uzatılır, yani tahmin etmek de yavaştır.",
-    "erase": "Sil"
+    "erase": "Sil",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Ayarlar",

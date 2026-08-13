@@ -287,7 +287,8 @@
     "passphrase": "Backup password",
     "passphraseHint": "At least {{count}} characters. This is separate from the app lock — a PIN would be guessed in minutes on a file someone can copy.",
     "passphraseAgain": "Repeat the password",
-    "passphraseWarning": "Nobody can recover this. Lose it and the copy is gone."
+    "passphraseWarning": "Nobody can recover this. Lose it and the copy is gone.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Nothing imported yet",
@@ -495,7 +496,9 @@
     "allowScreenshotsHint": "On with a lock set, the app hides itself from screenshots and the recent apps list. Turn this on to allow them anyway.",
     "enterCurrent": "Current password",
     "slowHint": "This takes a few seconds on purpose: the password is stretched with scrypt so guessing it is slow for anyone else too.",
-    "erase": "Erase"
+    "erase": "Erase",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Settings",

@@ -290,7 +290,8 @@
     "passphrase": "Palavra-passe da cópia",
     "passphraseHint": "Pelo menos {{count}} caracteres. Não é o bloqueio da app — um PIN seria adivinhado em minutos num ficheiro copiado.",
     "passphraseAgain": "Repete a palavra-passe",
-    "passphraseWarning": "Não pode ser recuperada. Se a perderes, perdes a cópia."
+    "passphraseWarning": "Não pode ser recuperada. Se a perderes, perdes a cópia.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Ainda não foi importado nada",
@@ -501,7 +502,9 @@
     "allowScreenshotsHint": "Com bloqueio, a app esconde-se das capturas e das apps recentes. Ativa para as permitir mesmo assim.",
     "enterCurrent": "Palavra-passe atual",
     "slowHint": "Demora alguns segundos de propósito: a palavra-passe é esticada com scrypt, por isso adivinhá-la também é lento.",
-    "erase": "Apagar"
+    "erase": "Apagar",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Definições",

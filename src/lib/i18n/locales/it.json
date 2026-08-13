@@ -290,7 +290,8 @@
     "passphrase": "Password del backup",
     "passphraseHint": "Almeno {{count}} caratteri. Non è il blocco dell'app: un PIN verrebbe indovinato in minuti su un file copiato.",
     "passphraseAgain": "Ripeti la password",
-    "passphraseWarning": "Non è recuperabile. Se la perdi, perdi la copia."
+    "passphraseWarning": "Non è recuperabile. Se la perdi, perdi la copia.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Ancora nulla importato",
@@ -501,7 +502,9 @@
     "allowScreenshotsHint": "Con il blocco attivo l'app si nasconde da screenshot e app recenti. Attiva per consentirli comunque.",
     "enterCurrent": "Password attuale",
     "slowHint": "Ci mette qualche secondo di proposito: la password è allungata con scrypt, quindi indovinarla è lento.",
-    "erase": "Cancella"
+    "erase": "Cancella",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Impostazioni",

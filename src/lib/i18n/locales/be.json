@@ -293,7 +293,8 @@
     "passphrase": "Пароль копіі",
     "passphraseHint": "Не менш за {{count}} сімвалаў. Гэта не пароль застасунка — PIN на файле падбіраецца за хвіліны.",
     "passphraseAgain": "Паўтары пароль",
-    "passphraseWarning": "Аднавіць яго немагчыма. Страціш — копія страчана."
+    "passphraseWarning": "Аднавіць яго немагчыма. Страціш — копія страчана.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "Пакуль нічога не імпартавана",
@@ -507,7 +508,9 @@
     "allowScreenshotsHint": "З уключанай блакіроўкай застасунак хаваецца ад здымкаў і са спіса апошніх. Уключы, каб дазволіць іх.",
     "enterCurrent": "Бягучы пароль",
     "slowHint": "Гэта наўмысна доўжыцца некалькі секунд: пароль расцягваецца праз scrypt.",
-    "erase": "Сцерці"
+    "erase": "Сцерці",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "Налады",

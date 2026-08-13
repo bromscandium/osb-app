@@ -287,7 +287,8 @@
     "passphrase": "बैकअप पासवर्ड",
     "passphraseHint": "कम से कम {{count}} अक्षर. यह ऐप लॉक नहीं है — कॉपी की गई फ़ाइल पर PIN मिनटों में पता चल जाएगा.",
     "passphraseAgain": "पासवर्ड दोहराएँ",
-    "passphraseWarning": "इसे वापस नहीं पाया जा सकता. खो गया तो कॉपी भी गई."
+    "passphraseWarning": "इसे वापस नहीं पाया जा सकता. खो गया तो कॉपी भी गई.",
+    "nowSealed": "Make a sealed copy"
   },
   "importExport": {
     "empty": "अभी कुछ आयात नहीं हुआ",
@@ -495,7 +496,9 @@
     "allowScreenshotsHint": "लॉक चालू होने पर ऐप स्क्रीनशॉट और हाल के ऐप्स से छिप जाता है. फिर भी अनुमति देने के लिए इसे चालू करें.",
     "enterCurrent": "मौजूदा पासवर्ड",
     "slowHint": "इसमें जानबूझकर कुछ सेकंड लगते हैं: पासवर्ड scrypt से खींचा जाता है, इसलिए अनुमान लगाना भी धीमा है.",
-    "erase": "मिटाएँ"
+    "erase": "मिटाएँ",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
   },
   "settings": {
     "title": "सेटिंग",
