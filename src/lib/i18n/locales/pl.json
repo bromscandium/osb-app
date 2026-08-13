@@ -170,7 +170,11 @@
     "daysLeft_one": "Został {{count}} dzień",
     "daysLeft_few": "Zostały {{count}} dni",
     "daysLeft_many": "Zostało {{count}} dni",
-    "daysLeft_other": "Zostało {{count}} dnia"
+    "daysLeft_other": "Zostało {{count}} dnia",
+    "overTitle": "Budżet przekroczony",
+    "nearTitle": "Budżet prawie wyczerpany",
+    "overBody": "{{name}}: wydatki przekroczyły limit",
+    "nearBody": "{{name}}: zostało mniej niż dziesiąta część"
   },
   "reports": {
     "title": "Raporty",

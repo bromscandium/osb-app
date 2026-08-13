@@ -167,7 +167,11 @@
     },
     "account": "계정",
     "allAccounts": "모든 계정",
-    "daysLeft_other": "{{count}}일 남음"
+    "daysLeft_other": "{{count}}일 남음",
+    "overTitle": "예산 초과",
+    "nearTitle": "예산이 거의 소진됨",
+    "overBody": "{{name}}: 지출이 한도를 넘었습니다",
+    "nearBody": "{{name}}: 10분의 1도 남지 않았습니다"
   },
   "reports": {
     "title": "보고서",

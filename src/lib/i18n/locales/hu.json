@@ -168,7 +168,11 @@
     "account": "Számla",
     "allAccounts": "Minden számla",
     "daysLeft_one": "Még {{count}} nap",
-    "daysLeft_other": "Még {{count}} nap"
+    "daysLeft_other": "Még {{count}} nap",
+    "overTitle": "A keret elfogyott",
+    "nearTitle": "A keret majdnem elfogyott",
+    "overBody": "{{name}}: a kiadás átlépte a keretet",
+    "nearBody": "{{name}}: kevesebb mint a tizede maradt"
   },
   "reports": {
     "title": "Jelentések",

@@ -169,7 +169,11 @@
     "allAccounts": "Tutti i conti",
     "daysLeft_one": "Resta {{count}} giorno",
     "daysLeft_many": "Restano {{count}} giorni",
-    "daysLeft_other": "Restano {{count}} giorni"
+    "daysLeft_other": "Restano {{count}} giorni",
+    "overTitle": "Budget superato",
+    "nearTitle": "Budget quasi finito",
+    "overBody": "{{name}}: la spesa ha superato il limite",
+    "nearBody": "{{name}}: resta meno di un decimo"
   },
   "reports": {
     "title": "Rapporti",

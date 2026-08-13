@@ -168,7 +168,11 @@
     "account": "Konto",
     "allAccounts": "Alle Konten",
     "daysLeft_one": "Noch {{count}} Tag",
-    "daysLeft_other": "Noch {{count}} Tage"
+    "daysLeft_other": "Noch {{count}} Tage",
+    "overTitle": "Budget überschritten",
+    "nearTitle": "Budget fast aufgebraucht",
+    "overBody": "{{name}}: Die Ausgaben liegen über der Grenze",
+    "nearBody": "{{name}}: Weniger als ein Zehntel übrig"
   },
   "reports": {
     "title": "Berichte",

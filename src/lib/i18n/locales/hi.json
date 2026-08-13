@@ -168,7 +168,11 @@
     "account": "खाता",
     "allAccounts": "सभी खाते",
     "daysLeft_one": "{{count}} दिन बचा",
-    "daysLeft_other": "{{count}} दिन बचे"
+    "daysLeft_other": "{{count}} दिन बचे",
+    "overTitle": "बजट पार",
+    "nearTitle": "बजट लगभग खत्म",
+    "overBody": "{{name}}: खर्च सीमा से ऊपर",
+    "nearBody": "{{name}}: दसवें हिस्से से भी कम बचा"
   },
   "reports": {
     "title": "रिपोर्ट",

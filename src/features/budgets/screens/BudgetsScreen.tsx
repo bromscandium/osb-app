@@ -29,6 +29,7 @@ import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
 import { useClosable } from '@/hooks/useClosable';
+import { useBudgetAlerts } from '@/features/budgets/hooks/useBudgetAlerts';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
@@ -72,6 +73,19 @@ const BudgetsScreen = () => {
       };
     });
   }, [budgets, transactions]);
+
+  useBudgetAlerts(
+    useMemo(
+      () =>
+        rows.map((row) => ({
+          id: row.id,
+          name: categoryLabel(row.categoryId, row.categoryName ?? '', t),
+          limit: Number(row.amount),
+          spent: row.spent,
+        })),
+      [rows, t],
+    ),
+  );
 
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase();

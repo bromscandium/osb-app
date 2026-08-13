@@ -169,7 +169,11 @@
     "allAccounts": "Todas as contas",
     "daysLeft_one": "Falta {{count}} dia",
     "daysLeft_many": "Faltam {{count}} dias",
-    "daysLeft_other": "Faltam {{count}} dias"
+    "daysLeft_other": "Faltam {{count}} dias",
+    "overTitle": "Orçamento excedido",
+    "nearTitle": "Orçamento quase esgotado",
+    "overBody": "{{name}}: os gastos passaram do limite",
+    "nearBody": "{{name}}: resta menos de um décimo"
   },
   "reports": {
     "title": "Relatórios",

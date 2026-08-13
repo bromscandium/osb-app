@@ -167,7 +167,11 @@
     },
     "account": "Akun",
     "allAccounts": "Semua akun",
-    "daysLeft_other": "Sisa {{count}} hari"
+    "daysLeft_other": "Sisa {{count}} hari",
+    "overTitle": "Anggaran terlampaui",
+    "nearTitle": "Anggaran hampir habis",
+    "overBody": "{{name}}: pengeluaran melewati batas",
+    "nearBody": "{{name}}: tersisa kurang dari sepersepuluh"
   },
   "reports": {
     "title": "Laporan",

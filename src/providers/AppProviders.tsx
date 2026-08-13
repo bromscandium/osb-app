@@ -12,6 +12,7 @@ import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { buildNavigationTheme } from '@/lib/theme/navigation';
 import { paletteToVars } from '@/lib/theme/vars';
 import { useGreyscale } from '@/hooks/useGreyscale';
+import { NoticeProvider } from '@/providers/NoticeProvider';
 
 interface Props {
   children: React.ReactNode;
@@ -46,7 +47,9 @@ export const AppProviders = ({ children }: Props) => {
           <ThemeProvider value={navigationTheme}>
             <QueryClientProvider client={queryClient}>
               <ToastProvider>
-                <LockGate>{children}</LockGate>
+                <NoticeProvider>
+                  <LockGate>{children}</LockGate>
+                </NoticeProvider>
               </ToastProvider>
             </QueryClientProvider>
           </ThemeProvider>

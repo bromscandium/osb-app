@@ -170,7 +170,11 @@
     "daysLeft_one": "Zostáva {{count}} deň",
     "daysLeft_few": "Zostávajú {{count}} dni",
     "daysLeft_many": "Zostáva {{count}} dňa",
-    "daysLeft_other": "Zostáva {{count}} dní"
+    "daysLeft_other": "Zostáva {{count}} dní",
+    "overTitle": "Rozpočet prekročený",
+    "nearTitle": "Rozpočet takmer minutý",
+    "overBody": "{{name}}: výdavky prekročili limit",
+    "nearBody": "{{name}}: zostáva menej než desatina"
   },
   "reports": {
     "title": "Prehľady",

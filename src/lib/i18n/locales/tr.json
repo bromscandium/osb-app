@@ -168,7 +168,11 @@
     "account": "Hesap",
     "allAccounts": "Tüm hesaplar",
     "daysLeft_one": "{{count}} gün kaldı",
-    "daysLeft_other": "{{count}} gün kaldı"
+    "daysLeft_other": "{{count}} gün kaldı",
+    "overTitle": "Bütçe aşıldı",
+    "nearTitle": "Bütçe bitmek üzere",
+    "overBody": "{{name}}: harcama sınırı aştı",
+    "nearBody": "{{name}}: onda birinden azı kaldı"
   },
   "reports": {
     "title": "Raporlar",

@@ -168,7 +168,11 @@
     "account": "Rekening",
     "allAccounts": "Alle rekeningen",
     "daysLeft_one": "Nog {{count}} dag",
-    "daysLeft_other": "Nog {{count}} dagen"
+    "daysLeft_other": "Nog {{count}} dagen",
+    "overTitle": "Budget overschreden",
+    "nearTitle": "Budget bijna op",
+    "overBody": "{{name}}: uitgaven boven de grens",
+    "nearBody": "{{name}}: minder dan een tiende over"
   },
   "reports": {
     "title": "Rapporten",

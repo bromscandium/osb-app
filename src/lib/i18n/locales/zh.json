@@ -167,7 +167,11 @@
     },
     "account": "账户",
     "allAccounts": "所有账户",
-    "daysLeft_other": "还剩 {{count}} 天"
+    "daysLeft_other": "还剩 {{count}} 天",
+    "overTitle": "预算已超支",
+    "nearTitle": "预算快用完了",
+    "overBody": "{{name}}：支出已超出限额",
+    "nearBody": "{{name}}：剩余不到十分之一"
   },
   "reports": {
     "title": "报表",

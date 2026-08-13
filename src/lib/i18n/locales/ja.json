@@ -167,7 +167,11 @@
     },
     "account": "口座",
     "allAccounts": "すべての口座",
-    "daysLeft_other": "残り {{count}} 日"
+    "daysLeft_other": "残り {{count}} 日",
+    "overTitle": "予算超過",
+    "nearTitle": "予算がもうすぐ尽きます",
+    "overBody": "{{name}}: 支出が上限を超えました",
+    "nearBody": "{{name}}: 残りは一割未満です"
   },
   "reports": {
     "title": "レポート",

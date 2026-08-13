@@ -169,7 +169,11 @@
     "allAccounts": "Todas las cuentas",
     "daysLeft_one": "Queda {{count}} día",
     "daysLeft_many": "Quedan {{count}} días",
-    "daysLeft_other": "Quedan {{count}} días"
+    "daysLeft_other": "Quedan {{count}} días",
+    "overTitle": "Presupuesto agotado",
+    "nearTitle": "Presupuesto casi agotado",
+    "overBody": "{{name}}: el gasto superó el límite",
+    "nearBody": "{{name}}: queda menos de una décima"
   },
   "reports": {
     "title": "Informes",

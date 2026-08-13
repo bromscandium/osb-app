@@ -169,7 +169,11 @@
     "allAccounts": "Tous les comptes",
     "daysLeft_one": "Il reste {{count}} jour",
     "daysLeft_many": "Il reste {{count}} jours",
-    "daysLeft_other": "Il reste {{count}} jours"
+    "daysLeft_other": "Il reste {{count}} jours",
+    "overTitle": "Budget dépassé",
+    "nearTitle": "Budget presque épuisé",
+    "overBody": "{{name}} : les dépenses dépassent la limite",
+    "nearBody": "{{name}} : il reste moins d’un dixième"
   },
   "reports": {
     "title": "Rapports",

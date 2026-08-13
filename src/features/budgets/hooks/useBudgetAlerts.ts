@@ -1,0 +1,34 @@
+import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import {
+  freshAlerts,
+  stagesOf,
+  type BudgetStage,
+  type BudgetState,
+} from '@/features/budgets/domain/alerts';
+import { useNotify } from '@/providers/NoticeProvider';
+
+export const useBudgetAlerts = (states: readonly BudgetState[]): void => {
+  const { t } = useTranslation();
+  const notify = useNotify();
+  const seen = useRef<Record<string, BudgetStage>>({});
+
+  useEffect(() => {
+    if (states.length === 0) return;
+
+    for (const alert of freshAlerts(states, seen.current)) {
+      notify({
+        title: t(
+          alert.stage === 'over' ? 'budgets.overTitle' : 'budgets.nearTitle',
+        ),
+        body: t(
+          alert.stage === 'over' ? 'budgets.overBody' : 'budgets.nearBody',
+          { name: alert.name },
+        ),
+      });
+    }
+
+    seen.current = stagesOf(states);
+  }, [states, notify, t]);
+};

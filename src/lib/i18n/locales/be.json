@@ -170,7 +170,11 @@
     "daysLeft_one": "Застаўся {{count}} дзень",
     "daysLeft_few": "Засталося {{count}} дні",
     "daysLeft_many": "Засталося {{count}} дзён",
-    "daysLeft_other": "Засталося {{count}} дня"
+    "daysLeft_other": "Засталося {{count}} дня",
+    "overTitle": "Бюджет перавышаны",
+    "nearTitle": "Бюджет амаль скончыўся",
+    "overBody": "{{name}}: выдаткі перавысілі мяжу",
+    "nearBody": "{{name}}: засталося менш за дзясятую"
   },
   "reports": {
     "title": "Справаздачы",

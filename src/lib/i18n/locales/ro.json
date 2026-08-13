@@ -169,7 +169,11 @@
     "allAccounts": "Toate conturile",
     "daysLeft_one": "A mai rămas {{count}} zi",
     "daysLeft_few": "Au mai rămas {{count}} zile",
-    "daysLeft_other": "Au mai rămas {{count}} de zile"
+    "daysLeft_other": "Au mai rămas {{count}} de zile",
+    "overTitle": "Buget depășit",
+    "nearTitle": "Bugetul aproape epuizat",
+    "overBody": "{{name}}: cheltuielile au depășit limita",
+    "nearBody": "{{name}}: a rămas mai puțin de o zecime"
   },
   "reports": {
     "title": "Rapoarte",

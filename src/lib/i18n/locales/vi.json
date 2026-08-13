@@ -167,7 +167,11 @@
     },
     "account": "Tài khoản",
     "allAccounts": "Mọi tài khoản",
-    "daysLeft_other": "Còn {{count}} ngày"
+    "daysLeft_other": "Còn {{count}} ngày",
+    "overTitle": "Vượt ngân sách",
+    "nearTitle": "Ngân sách sắp hết",
+    "overBody": "{{name}}: chi tiêu đã vượt hạn mức",
+    "nearBody": "{{name}}: còn chưa tới một phần mười"
   },
   "reports": {
     "title": "Báo cáo",

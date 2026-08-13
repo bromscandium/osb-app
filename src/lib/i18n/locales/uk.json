@@ -170,7 +170,11 @@
     "daysLeft_one": "Залишився {{count}} день",
     "daysLeft_few": "Залишилось {{count}} дні",
     "daysLeft_many": "Залишилось {{count}} днів",
-    "daysLeft_other": "Залишилось {{count}} дня"
+    "daysLeft_other": "Залишилось {{count}} дня",
+    "overTitle": "Бюджет перевищено",
+    "nearTitle": "Бюджет майже вичерпано",
+    "overBody": "{{name}}: витрати перевищили межу",
+    "nearBody": "{{name}}: лишилося менше десятої частини"
   },
   "reports": {
     "title": "Звіти",

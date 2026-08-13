@@ -288,3 +288,18 @@ into nothing.
 every alias, so whichever one is enabled still answers a deep link. It must run
 after the icon plugin — which, mods being last-registered-first, means it is
 listed **before** it in `app.json`.
+
+## Telling a person something
+
+`NoticeProvider` is the only way the app speaks. It picks the channel itself: a
+toast while the app is in the foreground, a system notification when it is not.
+Two separate paths existed before it — the toast and the vault reminder — and
+they knew nothing of each other.
+
+`lib/notify/local` holds the mechanism: one permission request, one channel,
+and the two shapes a notification takes — now, or at a date.
+
+A budget speaks when it crosses a line and not again until the line changes.
+`freshAlerts` compares the stage each budget is in against the stage it was
+last seen in, so an already-broken budget stays quiet and one that falls back
+under is free to warn again.

@@ -168,7 +168,11 @@
     "account": "Konto",
     "allAccounts": "Alla konton",
     "daysLeft_one": "{{count}} dag kvar",
-    "daysLeft_other": "{{count}} dagar kvar"
+    "daysLeft_other": "{{count}} dagar kvar",
+    "overTitle": "Budgeten överskriden",
+    "nearTitle": "Budgeten nästan slut",
+    "overBody": "{{name}}: utgifterna är över gränsen",
+    "nearBody": "{{name}}: mindre än en tiondel kvar"
   },
   "reports": {
     "title": "Rapporter",

@@ -168,7 +168,11 @@
     "account": "Account",
     "allAccounts": "All accounts",
     "daysLeft_one": "{{count}} day left",
-    "daysLeft_other": "{{count}} days left"
+    "daysLeft_other": "{{count}} days left",
+    "overTitle": "Budget spent",
+    "nearTitle": "Budget nearly gone",
+    "overBody": "{{name}}: spending is past the limit",
+    "nearBody": "{{name}}: less than a tenth is left"
   },
   "reports": {
     "title": "Reports",
