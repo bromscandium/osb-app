@@ -8,7 +8,6 @@ import { CustomGuard } from '@/features/security/components/CustomGuard';
 import { BusyOverlay } from '@/components/overlays/BusyOverlay';
 import { Section } from '@/components/rows/Section';
 import { useToast } from '@/components/overlays/Toast';
-import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
@@ -32,7 +31,7 @@ import {
 import { getLockSettings } from '@/features/security/domain/lock';
 import { useFormattingStore } from '@/store/formatting';
 
-const ImportExportScreen = () => {
+export const TransferPanel = () => {
   const { t } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const setBaseCurrency = useFormattingStore((state) => state.setBaseCurrency);
@@ -120,7 +119,7 @@ const ImportExportScreen = () => {
   };
 
   return (
-    <DrawerScreen scroll title={t('settings.importExport')}>
+    <>
       <Overlay visible={pending !== null} onClose={() => setPending(null)}>
         <Text variant="heading" className="mb-3">
           {t('data.exportDestination')}
@@ -222,8 +221,6 @@ const ImportExportScreen = () => {
 
         <BusyOverlay visible={busy} />
       </Stack>
-    </DrawerScreen>
+    </>
   );
 };
-
-export default ImportExportScreen;

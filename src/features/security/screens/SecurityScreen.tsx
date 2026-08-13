@@ -120,8 +120,8 @@ const SecurityScreen = () => {
         >
           <Button
             variant="outline"
-            label={t('settings.backup')}
-            onPress={() => router.push('/backup')}
+            label={t('data.title')}
+            onPress={() => router.push('/storage')}
           />
         </Section>
       </Stack>

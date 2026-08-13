@@ -49,14 +49,9 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     titleKey: 'settings.data',
     entries: [
       {
-        name: '(data)/backup',
-        labelKey: 'settings.backup',
+        name: '(data)/storage',
+        labelKey: 'data.title',
         icon: 'DatabaseBackup',
-      },
-      {
-        name: '(data)/import-export',
-        labelKey: 'settings.importExport',
-        icon: 'FileUp',
       },
       {
         name: '(connect)/cloud',

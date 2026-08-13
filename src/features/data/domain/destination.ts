@@ -2,6 +2,7 @@ import type { File } from 'expo-file-system';
 import { StorageAccessFramework } from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 
+import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import { folderName } from './folder-name';
 
 export const exportDestinations = ['folder', 'share'] as const;
@@ -10,17 +11,30 @@ export type ExportDestination = (typeof exportDestinations)[number];
 export type ExportOutcome =
   { kind: 'saved'; where: string } | { kind: 'shared' } | { kind: 'cancelled' };
 
-const saveToFolder = async (
-  file: File,
-  mimeType: string,
-): Promise<ExportOutcome> => {
+const FOLDER = 'data.exportFolder';
+
+export const chosenFolder = (): Promise<string | null> => readSetting(FOLDER);
+
+export const forgetFolder = (): Promise<void> => writeSetting(FOLDER, '');
+
+export const chooseFolder = async (): Promise<string | null> => {
   const permission =
     await StorageAccessFramework.requestDirectoryPermissionsAsync();
 
-  if (!permission.granted) return { kind: 'cancelled' };
+  if (!permission.granted) return null;
 
+  await writeSetting(FOLDER, permission.directoryUri);
+
+  return permission.directoryUri;
+};
+
+const writeInto = async (
+  directoryUri: string,
+  file: File,
+  mimeType: string,
+): Promise<ExportOutcome> => {
   const target = await StorageAccessFramework.createFileAsync(
-    permission.directoryUri,
+    directoryUri,
     file.name,
     mimeType,
   );
@@ -29,7 +43,27 @@ const saveToFolder = async (
     encoding: 'base64',
   });
 
-  return { kind: 'saved', where: folderName(permission.directoryUri) };
+  return { kind: 'saved', where: folderName(directoryUri) };
+};
+
+const saveToFolder = async (
+  file: File,
+  mimeType: string,
+): Promise<ExportOutcome> => {
+  const remembered = await chosenFolder();
+
+  if (remembered) {
+    try {
+      return await writeInto(remembered, file, mimeType);
+    } catch {
+      await forgetFolder();
+    }
+  }
+
+  const chosen = await chooseFolder();
+  if (!chosen) return { kind: 'cancelled' };
+
+  return writeInto(chosen, file, mimeType);
 };
 
 const shareFile = async (

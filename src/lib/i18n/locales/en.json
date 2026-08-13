@@ -577,7 +577,19 @@
     "saveToFolder": "Save to a folder",
     "shareFile": "Share",
     "savedTo": "Saved to {{where}}",
-    "exportShared": "File is ready"
+    "exportShared": "File is ready",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder"
   },
   "calendar": {
     "title": "Calendar",

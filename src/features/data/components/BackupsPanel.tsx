@@ -5,7 +5,6 @@ import { View } from 'react-native';
 import { BusyOverlay } from '@/components/overlays/BusyOverlay';
 import { Overlay } from '@/components/overlays/Overlay';
 import { useToast } from '@/components/overlays/Toast';
-import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
@@ -35,7 +34,7 @@ import { formatBytes } from '@/lib/format/bytes';
 
 type Asking = { entry: BackupEntry | null } | null;
 
-const BackupScreen = () => {
+export const BackupsPanel = () => {
   const { t, i18n } = useTranslation();
   const toast = useToast();
 
@@ -110,7 +109,7 @@ const BackupScreen = () => {
     }).format(new Date(entry.takenAt));
 
   return (
-    <DrawerScreen scroll title={t('settings.backup')}>
+    <>
       <BusyOverlay visible={busy} />
 
       <PassphrasePrompt
@@ -142,7 +141,7 @@ const BackupScreen = () => {
       </Overlay>
 
       <Stack>
-        <Section title={t('settings.backup')} hint={t('backup.folderHint')}>
+        <Section title={t('data.view.backups')} hint={t('backup.folderHint')}>
           <Stack gap="field">
             <ToggleRow
               label={t('backup.encrypt')}
@@ -224,8 +223,6 @@ const BackupScreen = () => {
           </View>
         )}
       </Stack>
-    </DrawerScreen>
+    </>
   );
 };
-
-export default BackupScreen;
