@@ -14,6 +14,10 @@ import {
   type DatePeriod,
 } from '@/features/transactions/domain/period';
 import { useLiveData } from '@/hooks/useLiveData';
+import { baseAmount } from '@/lib/money/base-amount';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { rateBetween } from '@/features/rates/domain/api';
+import { useRatesStore } from '@/store/rates';
 import { transactionsBetweenQuery } from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
 
@@ -57,6 +61,27 @@ export const useReportData = (
     [from, to],
   );
 
+  const table = useRatesStore((state) => state.table);
+  const { data: accounts } = useLiveData(() => accountListQuery, ['accounts']);
+
+  const openingTotal = useMemo(
+    () =>
+      (accounts ?? []).reduce(
+        (total, account) =>
+          total +
+          account.openingBalance *
+            rateBetween(account.currency, baseCurrency, table),
+        0,
+      ),
+    [accounts, baseCurrency, table],
+  );
+
+  const { data: carried } = useLiveData(
+    () => transactionsBetweenQuery(FAR_PAST, from),
+    LEDGER,
+    [from],
+  );
+
   const { data: earlier } = useLiveData(
     () => transactionsBetweenQuery(previous.from, previous.to),
     LEDGER,
@@ -86,8 +111,19 @@ export const useReportData = (
       [rows, baseCurrency, grain],
     ),
     worth: useMemo(
-      () => netWorthOverTime(rows, baseCurrency, grain),
-      [rows, baseCurrency, grain],
+      () =>
+        netWorthOverTime(
+          rows,
+          baseCurrency,
+          grain,
+          ((carried ?? []) as CategoryRow[])
+            .filter((row) => row.type !== 'transfer')
+            .reduce(
+              (total, row) => total + Number(baseAmount(row, baseCurrency)),
+              openingTotal,
+            ),
+        ),
+      [rows, carried, baseCurrency, grain, openingTotal],
     ),
   };
 };

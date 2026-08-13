@@ -123,7 +123,9 @@
     "attachments": "Kvitton",
     "addPhoto": "Lägg till ett foto",
     "removePhoto": "Ta bort fotot",
-    "noPhotoAccess": "Ingen åtkomst till galleriet"
+    "noPhotoAccess": "Ingen åtkomst till galleriet",
+    "received": "Mottaget",
+    "receivedHint": "Hur mycket som kom in på det andra kontot — kursen följer av det."
   },
   "accounts": {
     "title": "Konton",

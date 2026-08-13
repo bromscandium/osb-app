@@ -43,6 +43,7 @@ export interface FormState {
   payeeName: string;
   note: string;
   rate: string;
+  received: string;
 }
 
 interface Props {
@@ -109,6 +110,10 @@ export const TransactionForm = ({
     accountOptions.find((option) => option.value === form.accountId)?.hint ??
     null;
 
+  const counterCurrency =
+    accountOptions.find((option) => option.value === form.counterAccountId)
+      ?.hint ?? null;
+
   const suggestedRate = rateBetween(
     form.currency,
     accountCurrency ?? form.currency,
@@ -154,6 +159,7 @@ export const TransactionForm = ({
       payeeName: form.payeeName || null,
       note: form.note || null,
       rate: parsedRate(form.rate),
+      received: parsedRate(form.received),
     };
 
     const parsed = draftSchema.safeParse(draft);
@@ -213,6 +219,7 @@ export const TransactionForm = ({
             categorySections={categorySections}
             currencyOptions={currencyOptions}
             accountCurrency={accountCurrency}
+            counterCurrency={counterCurrency}
             suggestedRate={suggestedRate}
             tagOptions={tagOptions}
             tagIds={tagIds}

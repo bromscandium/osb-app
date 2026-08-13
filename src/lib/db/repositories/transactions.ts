@@ -39,6 +39,7 @@ export const heldAmounts = async (
   const own = currencyOf.get(values.accountId) ?? values.currency;
 
   return frozenMoney({
+    received: values.received === null ? null : Number(values.received),
     amount: Number(values.amount),
     currency: values.currency,
     baseCurrency,

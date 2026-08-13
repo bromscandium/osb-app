@@ -123,7 +123,9 @@
     "attachments": "Hóa đơn",
     "addPhoto": "Thêm ảnh",
     "removePhoto": "Xóa ảnh",
-    "noPhotoAccess": "Không truy cập được thư viện"
+    "noPhotoAccess": "Không truy cập được thư viện",
+    "received": "Đã nhận",
+    "receivedHint": "Số tiền vào tài khoản kia — tỷ giá suy ra từ đó."
   },
   "accounts": {
     "title": "Tài khoản",

@@ -123,7 +123,9 @@
     "attachments": "票据",
     "addPhoto": "添加照片",
     "removePhoto": "移除照片",
-    "noPhotoAccess": "无法访问相册"
+    "noPhotoAccess": "无法访问相册",
+    "received": "到账金额",
+    "receivedHint": "另一个账户实际到账多少——汇率由此得出。"
   },
   "accounts": {
     "title": "账户",

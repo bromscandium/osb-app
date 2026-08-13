@@ -123,7 +123,9 @@
     "attachments": "Paragony",
     "addPhoto": "Dodaj zdjęcie",
     "removePhoto": "Usuń zdjęcie",
-    "noPhotoAccess": "Brak dostępu do galerii"
+    "noPhotoAccess": "Brak dostępu do galerii",
+    "received": "Wpłynęło",
+    "receivedHint": "Ile wpłynęło na drugie konto — z tego wynika kurs."
   },
   "accounts": {
     "title": "Konta",

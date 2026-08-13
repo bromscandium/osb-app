@@ -80,6 +80,10 @@ const EditTransactionScreen = () => {
           payeeName: '',
           note: data.note ?? '',
           rate: '',
+          received:
+            data.counterAmount === null
+              ? ''
+              : String(fromMicros(microsFromRaw(data.counterAmount))),
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}

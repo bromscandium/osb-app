@@ -123,7 +123,9 @@
     "attachments": "Chitanțe",
     "addPhoto": "Adaugă o poză",
     "removePhoto": "Elimină poza",
-    "noPhotoAccess": "Fără acces la galerie"
+    "noPhotoAccess": "Fără acces la galerie",
+    "received": "Primit",
+    "receivedHint": "Cât a ajuns în celălalt cont — cursul rezultă de acolo."
   },
   "accounts": {
     "title": "Conturi",

@@ -123,7 +123,9 @@
     "attachments": "Justificatifs",
     "addPhoto": "Ajouter une photo",
     "removePhoto": "Retirer la photo",
-    "noPhotoAccess": "Pas d’accès à la galerie"
+    "noPhotoAccess": "Pas d’accès à la galerie",
+    "received": "Reçu",
+    "receivedHint": "Combien est arrivé sur l’autre compte — le taux en découle."
   },
   "accounts": {
     "title": "Comptes",

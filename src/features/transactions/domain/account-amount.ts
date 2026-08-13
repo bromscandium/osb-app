@@ -23,6 +23,7 @@ export interface FrozenMoneyInput {
   baseCurrency: string;
   accountCurrency: string;
   counterCurrency: string | null;
+  received?: number | null;
   rateTo: (currency: string) => number;
 }
 
@@ -42,12 +43,14 @@ export const frozenMoney = (input: FrozenMoneyInput): FrozenMoney => ({
   counterAmount:
     input.counterCurrency === null
       ? null
-      : inAccountCurrency({
-          amount: -input.amount,
-          currency: input.currency,
-          accountCurrency: input.counterCurrency,
-          rate: input.rateTo(input.counterCurrency),
-        }),
+      : input.received != null && input.received !== 0
+        ? microsFromRaw(Math.round(Math.abs(input.received)))
+        : inAccountCurrency({
+            amount: -input.amount,
+            currency: input.currency,
+            accountCurrency: input.counterCurrency,
+            rate: input.rateTo(input.counterCurrency),
+          }),
   fxRate:
     input.currency.toUpperCase() === input.baseCurrency.toUpperCase()
       ? 1

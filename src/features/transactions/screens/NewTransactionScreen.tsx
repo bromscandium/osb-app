@@ -51,6 +51,7 @@ const NewTransactionScreen = () => {
           payeeName: '',
           note: '',
           rate: '',
+          received: '',
         }}
         onSubmitSplit={async (values, payeeName, parts) => {
           await createSplitTransaction(

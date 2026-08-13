@@ -123,7 +123,9 @@
     "attachments": "Recibos",
     "addPhoto": "Adicionar uma foto",
     "removePhoto": "Remover a foto",
-    "noPhotoAccess": "Sem acesso à galeria"
+    "noPhotoAccess": "Sem acesso à galeria",
+    "received": "Recebido",
+    "receivedHint": "Quanto chegou à outra conta — a taxa sai daí."
   },
   "accounts": {
     "title": "Contas",

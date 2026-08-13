@@ -123,7 +123,9 @@
     "attachments": "Receipts",
     "addPhoto": "Add a photo",
     "removePhoto": "Remove the photo",
-    "noPhotoAccess": "No access to the gallery"
+    "noPhotoAccess": "No access to the gallery",
+    "received": "Arrived",
+    "receivedHint": "How much landed on the other account — the rate follows from that."
   },
   "accounts": {
     "title": "Accounts",

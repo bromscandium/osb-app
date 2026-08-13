@@ -123,7 +123,9 @@
     "attachments": "レシート",
     "addPhoto": "写真を追加",
     "removePhoto": "写真を削除",
-    "noPhotoAccess": "ギャラリーにアクセスできません"
+    "noPhotoAccess": "ギャラリーにアクセスできません",
+    "received": "入金額",
+    "receivedHint": "もう一方の口座に入った額です。レートはここから求まります。"
   },
   "accounts": {
     "title": "口座",

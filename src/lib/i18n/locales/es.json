@@ -123,7 +123,9 @@
     "attachments": "Recibos",
     "addPhoto": "Añadir una foto",
     "removePhoto": "Quitar la foto",
-    "noPhotoAccess": "Sin acceso a la galería"
+    "noPhotoAccess": "Sin acceso a la galería",
+    "received": "Recibido",
+    "receivedHint": "Cuánto llegó a la otra cuenta: de ahí sale el tipo de cambio."
   },
   "accounts": {
     "title": "Cuentas",

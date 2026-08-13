@@ -123,7 +123,9 @@
     "attachments": "Fişler",
     "addPhoto": "Fotoğraf ekle",
     "removePhoto": "Fotoğrafı kaldır",
-    "noPhotoAccess": "Galeriye erişim yok"
+    "noPhotoAccess": "Galeriye erişim yok",
+    "received": "Gelen tutar",
+    "receivedHint": "Diğer hesaba ne kadar geçtiği — kur buradan çıkar."
   },
   "accounts": {
     "title": "Hesaplar",

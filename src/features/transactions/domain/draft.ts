@@ -15,6 +15,7 @@ export const draftSchema = z
     payeeName: z.string().nullable(),
     note: z.string().nullable(),
     rate: z.number().positive().nullable(),
+    received: z.number().positive().nullable(),
   })
   .refine(
     (draft) => draft.type !== 'transfer' || draft.counterAccountId !== null,
@@ -38,6 +39,7 @@ export interface TransactionValues {
   categoryId: string | null;
   note: string | null;
   rate: number | null;
+  received: Micros | null;
 }
 
 export const signedAmount = (type: TransactionType, amount: number): Micros => {
@@ -58,6 +60,10 @@ export const toTransactionValues = (
   categoryId: draft.type === 'transfer' ? null : draft.categoryId,
   note: draft.note?.trim() ? draft.note.trim() : null,
   rate: draft.rate,
+  received:
+    draft.type === 'transfer' && draft.received !== null
+      ? toMicros(Math.abs(draft.received))
+      : null,
 });
 
 export const requiresCategory = (type: TransactionType): boolean =>
@@ -71,3 +77,8 @@ export const parsedRate = (input: string): number | null => {
 
   return Number.isFinite(value) && value > 0 ? value : null;
 };
+
+export const rateBetweenSums = (
+  sent: number,
+  received: number,
+): number | null => (sent === 0 ? null : Math.abs(received / sent));

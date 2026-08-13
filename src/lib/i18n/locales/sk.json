@@ -123,7 +123,9 @@
     "attachments": "Účtenky",
     "addPhoto": "Pridať fotku",
     "removePhoto": "Odstrániť fotku",
-    "noPhotoAccess": "Bez prístupu do galérie"
+    "noPhotoAccess": "Bez prístupu do galérie",
+    "received": "Prišlo",
+    "receivedHint": "Koľko prišlo na druhý účet — z toho vyplýva kurz."
   },
   "accounts": {
     "title": "Účty",

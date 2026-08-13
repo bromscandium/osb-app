@@ -123,7 +123,9 @@
     "attachments": "Belege",
     "addPhoto": "Foto hinzufügen",
     "removePhoto": "Foto entfernen",
-    "noPhotoAccess": "Kein Zugriff auf die Galerie"
+    "noPhotoAccess": "Kein Zugriff auf die Galerie",
+    "received": "Angekommen",
+    "receivedHint": "Wie viel auf dem anderen Konto ankam — daraus ergibt sich der Kurs."
   },
   "accounts": {
     "title": "Konten",

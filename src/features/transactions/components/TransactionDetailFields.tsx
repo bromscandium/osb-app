@@ -20,6 +20,7 @@ interface Props {
   categorySections: OptionSection<string>[];
   currencyOptions: Option<string>[];
   accountCurrency: string | null;
+  counterCurrency: string | null;
   suggestedRate: number;
   tagOptions: TagOption[];
   tagIds?: readonly string[];
@@ -38,6 +39,7 @@ export const TransactionDetailFields = ({
   categorySections,
   currencyOptions,
   accountCurrency,
+  counterCurrency,
   suggestedRate,
   tagOptions,
   tagIds = [],
@@ -86,6 +88,27 @@ export const TransactionDetailFields = ({
           fetchLabel={t('rates.refresh')}
           onChange={(value) => onChange('rate', value)}
           onFetch={() => onChange('rate', String(suggestedRate))}
+        />
+      ) : null}
+
+      {requiresCounterAccount(form.type) &&
+      counterCurrency &&
+      counterCurrency !== form.currency ? (
+        <RateField
+          label={t('transactions.received')}
+          hint={t('transactions.receivedHint')}
+          value={form.received}
+          placeholder={counterCurrency}
+          fetchLabel={t('rates.refresh')}
+          onChange={(value) => onChange('received', value)}
+          onFetch={() =>
+            onChange(
+              'received',
+              String(
+                (Number(form.amount.replace(',', '.')) || 0) * suggestedRate,
+              ),
+            )
+          }
         />
       ) : null}
 

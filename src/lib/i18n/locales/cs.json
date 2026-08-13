@@ -123,7 +123,9 @@
     "attachments": "Přílohy",
     "addPhoto": "Přidat fotku",
     "removePhoto": "Odebrat fotku",
-    "noPhotoAccess": "Bez přístupu do galerie"
+    "noPhotoAccess": "Bez přístupu do galerie",
+    "received": "Přišlo",
+    "receivedHint": "Kolik dorazilo na druhý účet — z toho se odvodí kurz."
   },
   "accounts": {
     "title": "Účty",

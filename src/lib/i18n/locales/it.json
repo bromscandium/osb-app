@@ -123,7 +123,9 @@
     "attachments": "Ricevute",
     "addPhoto": "Aggiungi una foto",
     "removePhoto": "Rimuovi la foto",
-    "noPhotoAccess": "Nessun accesso alla galleria"
+    "noPhotoAccess": "Nessun accesso alla galleria",
+    "received": "Arrivato",
+    "receivedHint": "Quanto è arrivato sull’altro conto: da lì esce il cambio."
   },
   "accounts": {
     "title": "Conti",

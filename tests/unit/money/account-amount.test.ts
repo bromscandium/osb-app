@@ -4,6 +4,7 @@ import {
   frozenMoney,
   inAccountCurrency,
 } from '@/features/transactions/domain/account-amount';
+import { rateBetweenSums } from '@/features/transactions/domain/draft';
 import { fromMicros, toMicros } from '@/lib/money';
 
 const held = (input: Parameters<typeof inAccountCurrency>[0]) =>
@@ -145,5 +146,55 @@ describe('a rate typed by hand', () => {
 
     expect(fromMicros(money.accountAmount)).toBe(-100);
     expect(money.fxRate).toBeCloseTo(1.1 / 48.5, 6);
+  });
+});
+
+describe('a transfer between currencies', () => {
+  const legs = {
+    amount: toMicros(-100),
+    currency: 'EUR',
+    baseCurrency: 'EUR',
+    accountCurrency: 'EUR',
+    counterCurrency: 'UAH',
+    rateTo: () => 48.5,
+  };
+
+  it('credits exactly what arrived, not what the table thinks', () => {
+    const money = frozenMoney({ ...legs, received: Number(toMicros(4790)) });
+
+    expect(fromMicros(money.accountAmount)).toBe(-100);
+    expect(fromMicros(money.counterAmount ?? toMicros(0))).toBe(4790);
+  });
+
+  it('falls back to the table when nothing was typed', () => {
+    const money = frozenMoney(legs);
+
+    expect(fromMicros(money.counterAmount ?? toMicros(0))).toBe(4850);
+  });
+
+  it('reads what arrived as a size, whichever sign it was given', () => {
+    const money = frozenMoney({ ...legs, received: Number(toMicros(-4790)) });
+
+    expect(fromMicros(money.counterAmount ?? toMicros(0))).toBe(4790);
+  });
+
+  it('ignores a zero, which says nothing about the rate', () => {
+    const money = frozenMoney({ ...legs, received: 0 });
+
+    expect(fromMicros(money.counterAmount ?? toMicros(0))).toBe(4850);
+  });
+});
+
+describe('a rate read from two sums', () => {
+  it('is what the bank actually gave', () => {
+    expect(rateBetweenSums(100, 4790)).toBeCloseTo(47.9, 5);
+  });
+
+  it('reads a size, not a direction', () => {
+    expect(rateBetweenSums(-100, 4790)).toBeCloseTo(47.9, 5);
+  });
+
+  it('refuses to divide by nothing', () => {
+    expect(rateBetweenSums(0, 4790)).toBeNull();
   });
 });

@@ -123,7 +123,9 @@
     "attachments": "रसीदें",
     "addPhoto": "फ़ोटो जोड़ें",
     "removePhoto": "फ़ोटो हटाएँ",
-    "noPhotoAccess": "गैलरी तक पहुँच नहीं"
+    "noPhotoAccess": "गैलरी तक पहुँच नहीं",
+    "received": "प्राप्त",
+    "receivedHint": "दूसरे खाते में कितना आया — दर इसी से निकलती है।"
   },
   "accounts": {
     "title": "खाते",

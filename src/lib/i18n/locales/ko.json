@@ -123,7 +123,9 @@
     "attachments": "영수증",
     "addPhoto": "사진 추가",
     "removePhoto": "사진 삭제",
-    "noPhotoAccess": "갤러리에 접근할 수 없습니다"
+    "noPhotoAccess": "갤러리에 접근할 수 없습니다",
+    "received": "받은 금액",
+    "receivedHint": "다른 계좌에 들어온 금액입니다. 환율은 여기서 나옵니다."
   },
   "accounts": {
     "title": "계정",

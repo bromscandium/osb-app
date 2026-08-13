@@ -123,7 +123,9 @@
     "attachments": "Struk",
     "addPhoto": "Tambah foto",
     "removePhoto": "Hapus foto",
-    "noPhotoAccess": "Tidak ada akses ke galeri"
+    "noPhotoAccess": "Tidak ada akses ke galeri",
+    "received": "Diterima",
+    "receivedHint": "Berapa yang masuk ke rekening satunya — kursnya mengikuti dari situ."
   },
   "accounts": {
     "title": "Akun",

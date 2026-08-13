@@ -120,6 +120,7 @@ export const postDueRecurrences = async (
         categoryId: template.categoryId,
         note: template.note,
         rate: null,
+        received: null,
       },
       table,
       baseCurrency,

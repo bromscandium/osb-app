@@ -62,6 +62,7 @@ export const netWorthOverTime = (
   rows: readonly CategoryRow[],
   baseCurrency: string,
   grain: Grain = 'month',
+  carriedIn = 0,
 ): NetWorthPoint[] => {
   const months = new Map<string, number>();
 
@@ -74,7 +75,7 @@ export const netWorthOverTime = (
     months.set(month, (months.get(month) ?? 0) + amount);
   }
 
-  let running = 0;
+  let running = carriedIn;
 
   return [...months.entries()]
     .sort(([a], [b]) => a.localeCompare(b))

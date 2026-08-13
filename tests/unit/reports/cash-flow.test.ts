@@ -193,3 +193,58 @@ describe('a bucket', () => {
     expect(fromMicros(flow[0]?.spent ?? toMicros(0))).toBe(-30);
   });
 });
+
+describe('the height the line hangs at', () => {
+  it('starts from what was carried into the period', () => {
+    const points = netWorthOverTime(
+      [row({ amount: toMicros(-300), occurredAt: on(2026, 8, 5) })],
+      'EUR',
+      'month',
+      Number(toMicros(12_000)),
+    );
+
+    expect(fromMicros(points[0]?.total ?? toMicros(0))).toBe(11_700);
+  });
+
+  it('still keeps the shape it had', () => {
+    const rows = [
+      row({
+        type: 'income',
+        amount: toMicros(1000),
+        occurredAt: on(2026, 7, 1),
+      }),
+      row({ amount: toMicros(-300), occurredAt: on(2026, 8, 1) }),
+    ];
+
+    const bare = netWorthOverTime(rows, 'EUR');
+    const seeded = netWorthOverTime(
+      rows,
+      'EUR',
+      'month',
+      Number(toMicros(12_000)),
+    );
+
+    expect(
+      fromMicros(seeded[1]?.total ?? toMicros(0)) -
+        fromMicros(seeded[0]?.total ?? toMicros(0)),
+    ).toBe(
+      fromMicros(bare[1]?.total ?? toMicros(0)) -
+        fromMicros(bare[0]?.total ?? toMicros(0)),
+    );
+  });
+
+  it('starts from nothing when nothing was carried in', () => {
+    const points = netWorthOverTime(
+      [
+        row({
+          type: 'income',
+          amount: toMicros(700),
+          occurredAt: on(2026, 8, 5),
+        }),
+      ],
+      'EUR',
+    );
+
+    expect(fromMicros(points[0]?.total ?? toMicros(0))).toBe(700);
+  });
+});

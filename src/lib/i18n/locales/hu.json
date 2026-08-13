@@ -123,7 +123,9 @@
     "attachments": "Bizonylatok",
     "addPhoto": "Fotó hozzáadása",
     "removePhoto": "Fotó eltávolítása",
-    "noPhotoAccess": "Nincs hozzáférés a galériához"
+    "noPhotoAccess": "Nincs hozzáférés a galériához",
+    "received": "Megérkezett",
+    "receivedHint": "Mennyi érkezett a másik számlára — ebből jön az árfolyam."
   },
   "accounts": {
     "title": "Számlák",
