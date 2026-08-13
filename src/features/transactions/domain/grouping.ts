@@ -1,4 +1,5 @@
 import { type Micros } from '@/lib/money';
+import { dayOf } from '@/lib/time';
 import { totalInBase } from '@/lib/money/base-amount';
 import type { TransactionType } from '@/lib/db/schema/transactions';
 
@@ -25,8 +26,7 @@ export interface DaySection<Row extends TransactionRow = TransactionRow> {
   data: Row[];
 }
 
-export const dayKey = (isoTimestamp: string): string =>
-  isoTimestamp.slice(0, 10);
+export const dayKey = dayOf;
 
 const byNewestFirst = (a: TransactionRow, b: TransactionRow): number =>
   b.occurredAt.localeCompare(a.occurredAt);

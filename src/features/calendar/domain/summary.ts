@@ -1,7 +1,7 @@
 import { microsFromRaw, type Micros } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 import type { SearchableRow } from '@/features/transactions/domain/filter';
-import { isoDay } from './month';
+import { dayOf, localDay } from '@/lib/time';
 
 export interface DaySummary {
   total: Micros;
@@ -18,7 +18,7 @@ export const summariseByDay = (
   for (const row of rows) {
     if (row.type === 'opening') continue;
 
-    const key = isoDay(new Date(row.occurredAt));
+    const key = dayOf(row.occurredAt);
     const current = byDay.get(key) ?? {
       total: microsFromRaw(0),
       count: 0,
@@ -41,7 +41,7 @@ export const monthTotal = (
   summaries: ReadonlyMap<string, DaySummary>,
   month: Date,
 ): Micros => {
-  const prefix = isoDay(month).slice(0, 7);
+  const prefix = localDay(month).slice(0, 7);
   let total = 0;
 
   for (const [day, summary] of summaries) {
@@ -59,7 +59,7 @@ export const rowsInRange = (
   rows
     .filter((row) => row.type !== 'opening')
     .filter((row) => {
-      const key = isoDay(new Date(row.occurredAt));
+      const key = dayOf(row.occurredAt);
       return key >= fromKey && key <= toKey;
     })
     .sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
