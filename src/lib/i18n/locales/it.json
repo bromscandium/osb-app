@@ -120,6 +120,7 @@
     "deleted": "Movimento eliminato",
     "rate": "Tasso di cambio",
     "rateHint": "1 {{from}} in {{to}}",
+    "baseRate": "Tasso verso la valuta base",
     "attachments": "Ricevute",
     "addPhoto": "Aggiungi una foto",
     "removePhoto": "Rimuovi la foto",

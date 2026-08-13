@@ -120,6 +120,7 @@
     "deleted": "Boeking verwijderd",
     "rate": "Wisselkoers",
     "rateHint": "1 {{from}} in {{to}}",
+    "baseRate": "Koers naar basisvaluta",
     "attachments": "Bonnen",
     "addPhoto": "Foto toevoegen",
     "removePhoto": "Foto verwijderen",

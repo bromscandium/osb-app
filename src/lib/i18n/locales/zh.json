@@ -120,6 +120,7 @@
     "deleted": "已删除交易",
     "rate": "汇率",
     "rateHint": "1 {{from}} 兑 {{to}}",
+    "baseRate": "对基准货币的汇率",
     "attachments": "票据",
     "addPhoto": "添加照片",
     "removePhoto": "移除照片",

@@ -120,6 +120,7 @@
     "deleted": "Opération supprimée",
     "rate": "Taux de change",
     "rateHint": "1 {{from}} en {{to}}",
+    "baseRate": "Taux vers la devise de base",
     "attachments": "Justificatifs",
     "addPhoto": "Ajouter une photo",
     "removePhoto": "Retirer la photo",

@@ -120,6 +120,7 @@
     "deleted": "Tranzacție ștearsă",
     "rate": "Curs valutar",
     "rateHint": "1 {{from}} în {{to}}",
+    "baseRate": "Curs către moneda de bază",
     "attachments": "Chitanțe",
     "addPhoto": "Adaugă o poză",
     "removePhoto": "Elimină poza",

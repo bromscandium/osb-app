@@ -120,6 +120,7 @@
     "deleted": "Transaktion borttagen",
     "rate": "Växelkurs",
     "rateHint": "1 {{from}} i {{to}}",
+    "baseRate": "Kurs mot basvalutan",
     "attachments": "Kvitton",
     "addPhoto": "Lägg till ett foto",
     "removePhoto": "Ta bort fotot",

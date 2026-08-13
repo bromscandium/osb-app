@@ -120,6 +120,7 @@
     "deleted": "Buchung gelöscht",
     "rate": "Wechselkurs",
     "rateHint": "1 {{from}} in {{to}}",
+    "baseRate": "Kurs zur Basiswährung",
     "attachments": "Belege",
     "addPhoto": "Foto hinzufügen",
     "removePhoto": "Foto entfernen",

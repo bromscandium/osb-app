@@ -120,6 +120,7 @@
     "deleted": "Tétel törölve",
     "rate": "Árfolyam",
     "rateHint": "1 {{from}} ennyi {{to}}",
+    "baseRate": "Árfolyam az alapdevizához",
     "attachments": "Bizonylatok",
     "addPhoto": "Fotó hozzáadása",
     "removePhoto": "Fotó eltávolítása",

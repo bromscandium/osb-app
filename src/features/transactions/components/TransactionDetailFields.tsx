@@ -10,6 +10,7 @@ import { TagField } from '@/components/fields/TagField';
 import type { TagOption } from '@/hooks/useLedgerOptions';
 import { createTag } from '@/lib/db/repositories/tags';
 import { requiresCategory, requiresCounterAccount } from '../domain/draft';
+import { rateTargets, rateText } from '../domain/rate-fields';
 import type { FormState } from './TransactionForm';
 
 interface Props {
@@ -21,7 +22,9 @@ interface Props {
   currencyOptions: Option<string>[];
   accountCurrency: string | null;
   counterCurrency: string | null;
+  baseCurrency: string;
   suggestedRate: number;
+  suggestedBaseRate: number;
   tagOptions: TagOption[];
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
@@ -40,7 +43,9 @@ export const TransactionDetailFields = ({
   currencyOptions,
   accountCurrency,
   counterCurrency,
+  baseCurrency,
   suggestedRate,
+  suggestedBaseRate,
   tagOptions,
   tagIds = [],
   onTagsChange,
@@ -51,6 +56,12 @@ export const TransactionDetailFields = ({
 }: Props) => {
   const { t } = useTranslation();
   const router = useRouter();
+
+  const targets = rateTargets({
+    currency: form.currency,
+    accountCurrency,
+    baseCurrency,
+  });
 
   return (
     <>
@@ -76,18 +87,33 @@ export const TransactionDetailFields = ({
         onChange={onCurrencyChange}
       />
 
-      {accountCurrency && accountCurrency !== form.currency ? (
+      {targets.account ? (
         <RateField
           label={t('transactions.rate')}
           hint={t('transactions.rateHint', {
             from: form.currency,
-            to: accountCurrency,
+            to: targets.account,
           })}
           value={form.rate}
-          placeholder={String(suggestedRate)}
+          placeholder={rateText(suggestedRate)}
           fetchLabel={t('rates.refresh')}
           onChange={(value) => onChange('rate', value)}
-          onFetch={() => onChange('rate', String(suggestedRate))}
+          onFetch={() => onChange('rate', rateText(suggestedRate))}
+        />
+      ) : null}
+
+      {targets.base ? (
+        <RateField
+          label={t('transactions.baseRate')}
+          hint={t('transactions.rateHint', {
+            from: form.currency,
+            to: targets.base,
+          })}
+          value={form.baseRate}
+          placeholder={rateText(suggestedBaseRate)}
+          fetchLabel={t('rates.refresh')}
+          onChange={(value) => onChange('baseRate', value)}
+          onFetch={() => onChange('baseRate', rateText(suggestedBaseRate))}
         />
       ) : null}
 

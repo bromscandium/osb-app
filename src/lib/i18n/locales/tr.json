@@ -120,6 +120,7 @@
     "deleted": "İşlem silindi",
     "rate": "Döviz kuru",
     "rateHint": "{{to}} cinsinden 1 {{from}}",
+    "baseRate": "Ana para birimine kur",
     "attachments": "Fişler",
     "addPhoto": "Fotoğraf ekle",
     "removePhoto": "Fotoğrafı kaldır",

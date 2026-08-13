@@ -15,6 +15,7 @@ export const draftSchema = z
     payeeName: z.string().nullable(),
     note: z.string().nullable(),
     rate: z.number().positive().nullable(),
+    baseRate: z.number().positive().nullable(),
     received: z.number().positive().nullable(),
   })
   .refine(
@@ -39,6 +40,7 @@ export interface TransactionValues {
   categoryId: string | null;
   note: string | null;
   rate: number | null;
+  baseRate: number | null;
   received: Micros | null;
 }
 
@@ -60,6 +62,7 @@ export const toTransactionValues = (
   categoryId: draft.type === 'transfer' ? null : draft.categoryId,
   note: draft.note?.trim() ? draft.note.trim() : null,
   rate: draft.rate,
+  baseRate: draft.baseRate,
   received:
     draft.type === 'transfer' && draft.received !== null
       ? toMicros(Math.abs(draft.received))

@@ -51,6 +51,7 @@ const NewTransactionScreen = () => {
           payeeName: '',
           note: '',
           rate: '',
+          baseRate: '',
           received: '',
         }}
         onSubmitSplit={async (values, payeeName, parts) => {

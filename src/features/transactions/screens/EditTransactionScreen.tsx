@@ -24,6 +24,10 @@ import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
 import { useAttachments } from '@/features/attachments/hooks/useAttachments';
+import {
+  appliedRate,
+  rateText,
+} from '@/features/transactions/domain/rate-fields';
 
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
@@ -79,7 +83,11 @@ const EditTransactionScreen = () => {
           categoryId: data.categoryId,
           payeeName: '',
           note: data.note ?? '',
-          rate: '',
+          rate:
+            data.accountAmount === null || data.accountAmount === data.amount
+              ? ''
+              : rateText(appliedRate(data.amount, data.accountAmount)),
+          baseRate: data.fxRate === 1 ? '' : rateText(data.fxRate),
           received:
             data.counterAmount === null
               ? ''

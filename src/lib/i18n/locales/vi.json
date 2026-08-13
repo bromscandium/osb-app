@@ -120,6 +120,7 @@
     "deleted": "Đã xoá giao dịch",
     "rate": "Tỷ giá",
     "rateHint": "1 {{from}} theo {{to}}",
+    "baseRate": "Tỷ giá sang tiền tệ cơ sở",
     "attachments": "Hóa đơn",
     "addPhoto": "Thêm ảnh",
     "removePhoto": "Xóa ảnh",

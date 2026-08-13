@@ -20,6 +20,7 @@ import {
   type FrozenMoney,
 } from '@/features/transactions/domain/account-amount';
 import { rateBetween, type RateTable } from '@/features/rates/domain/api';
+import { rateResolver } from '@/features/transactions/domain/rate-fields';
 
 export const heldAmounts = async (
   values: TransactionValues,
@@ -47,10 +48,13 @@ export const heldAmounts = async (
     counterCurrency: values.counterAccountId
       ? (currencyOf.get(values.counterAccountId) ?? values.currency)
       : null,
-    rateTo: (currency) =>
-      values.rate !== null && currency.toUpperCase() === own.toUpperCase()
-        ? values.rate
-        : rateBetween(values.currency, currency, table),
+    rateTo: rateResolver({
+      accountRate: values.rate,
+      baseRate: values.baseRate,
+      accountCurrency: own,
+      baseCurrency,
+      live: (currency) => rateBetween(values.currency, currency, table),
+    }),
   });
 };
 

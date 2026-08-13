@@ -120,6 +120,7 @@
     "deleted": "거래를 삭제했습니다",
     "rate": "환율",
     "rateHint": "1 {{from}} = {{to}}",
+    "baseRate": "기준 통화 환율",
     "attachments": "영수증",
     "addPhoto": "사진 추가",
     "removePhoto": "사진 삭제",

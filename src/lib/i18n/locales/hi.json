@@ -120,6 +120,7 @@
     "deleted": "लेन-देन हटाया गया",
     "rate": "विनिमय दर",
     "rateHint": "1 {{from}} में {{to}}",
+    "baseRate": "आधार मुद्रा के लिए दर",
     "attachments": "रसीदें",
     "addPhoto": "फ़ोटो जोड़ें",
     "removePhoto": "फ़ोटो हटाएँ",

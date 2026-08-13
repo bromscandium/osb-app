@@ -120,6 +120,7 @@
     "deleted": "Usunięto transakcję",
     "rate": "Kurs wymiany",
     "rateHint": "1 {{from}} w {{to}}",
+    "baseRate": "Kurs do waluty bazowej",
     "attachments": "Paragony",
     "addPhoto": "Dodaj zdjęcie",
     "removePhoto": "Usuń zdjęcie",

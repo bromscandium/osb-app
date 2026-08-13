@@ -31,6 +31,7 @@ import {
 import { transactionTypes, type TransactionType } from '@/lib/db';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
+import { useFormattingStore } from '@/store/formatting';
 
 export interface FormState {
   type: TransactionType;
@@ -43,6 +44,7 @@ export interface FormState {
   payeeName: string;
   note: string;
   rate: string;
+  baseRate: string;
   received: string;
 }
 
@@ -114,11 +116,16 @@ export const TransactionForm = ({
     accountOptions.find((option) => option.value === form.counterAccountId)
       ?.hint ?? null;
 
+  const table = useRatesStore((state) => state.table);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+
   const suggestedRate = rateBetween(
     form.currency,
     accountCurrency ?? form.currency,
-    useRatesStore((state) => state.table),
+    table,
   );
+
+  const suggestedBaseRate = rateBetween(form.currency, baseCurrency, table);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -159,6 +166,7 @@ export const TransactionForm = ({
       payeeName: form.payeeName || null,
       note: form.note || null,
       rate: parsedRate(form.rate),
+      baseRate: parsedRate(form.baseRate),
       received: parsedRate(form.received),
     };
 
@@ -220,7 +228,9 @@ export const TransactionForm = ({
             currencyOptions={currencyOptions}
             accountCurrency={accountCurrency}
             counterCurrency={counterCurrency}
+            baseCurrency={baseCurrency}
             suggestedRate={suggestedRate}
+            suggestedBaseRate={suggestedBaseRate}
             tagOptions={tagOptions}
             tagIds={tagIds}
             onTagsChange={onTagsChange}

@@ -120,6 +120,7 @@
     "deleted": "取引を削除しました",
     "rate": "為替レート",
     "rateHint": "1 {{from}} = {{to}}",
+    "baseRate": "基準通貨への為替レート",
     "attachments": "レシート",
     "addPhoto": "写真を追加",
     "removePhoto": "写真を削除",

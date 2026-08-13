@@ -120,6 +120,7 @@
     "deleted": "Transaksi dihapus",
     "rate": "Nilai tukar",
     "rateHint": "1 {{from}} dalam {{to}}",
+    "baseRate": "Kurs ke mata uang dasar",
     "attachments": "Struk",
     "addPhoto": "Tambah foto",
     "removePhoto": "Hapus foto",

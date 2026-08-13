@@ -120,6 +120,7 @@
     "deleted": "Transakce smazána",
     "rate": "Směnný kurz",
     "rateHint": "1 {{from}} v {{to}}",
+    "baseRate": "Kurz k základní měně",
     "attachments": "Přílohy",
     "addPhoto": "Přidat fotku",
     "removePhoto": "Odebrat fotku",
