@@ -7,6 +7,7 @@ import { Stack } from '@/components/layout/Stack';
 import { Field } from '@/components/fields/Field';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Overlay } from '@/components/overlays/Overlay';
+import { GridPickerField } from '@/components/fields/GridPickerField';
 import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
@@ -54,13 +55,12 @@ export const BudgetEditor = ({
     setError('');
   }
 
-  const { accountOptions, categoryOptions, currencyOptions } = useLedgerOptions(
-    {
+  const { accountOptions, accountSections, categorySections, currencyOptions } =
+    useLedgerOptions({
       kind: 'expense',
       anyValue: ALL_ACCOUNTS,
       anyLabel: t('budgets.allAccounts'),
-    },
-  );
+    });
 
   const submit = async () => {
     const amount = Number(form.amount.replace(',', '.'));
@@ -105,22 +105,24 @@ export const BudgetEditor = ({
             }))}
           />
 
-          <PickerField
+          <GridPickerField
             label={t('budgets.category')}
             placeholder={t('transactions.selectCategory')}
             searchPlaceholder={t('common.search')}
-            options={categoryOptions}
+            fallbackIcon="Shapes"
+            sections={categorySections}
             value={form.categoryId}
             onChange={(categoryId) =>
               setForm((current) => ({ ...current, categoryId }))
             }
           />
 
-          <PickerField
+          <GridPickerField
             label={t('budgets.account')}
             placeholder={t('budgets.allAccounts')}
             searchPlaceholder={t('common.search')}
-            options={accountOptions}
+            fallbackIcon="Wallet"
+            sections={accountSections}
             value={form.accountId ?? ALL_ACCOUNTS}
             onChange={(value) => {
               const accountId = value === ALL_ACCOUNTS ? null : value;

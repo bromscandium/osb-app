@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { Loader } from '@/components/feedback/Loader';
@@ -11,18 +11,26 @@ import { Section } from '@/components/rows/Section';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
+import { SPACE } from '@/config/spacing';
 import { tabTitleKey } from '@/config/tab-config';
 import { balanceTone } from '@/features/accounts/domain/balance-tone';
 import { AmountBar } from '@/features/reports/components/AmountBar';
+import { CategoryRing } from '@/features/reports/components/CategoryRing';
+import { MonthBars } from '@/features/reports/components/MonthBars';
+import { WorthLine } from '@/features/reports/components/WorthLine';
 import { useReportData } from '@/features/reports/hooks/useReportData';
 import type { DatePeriod } from '@/features/transactions/domain/period';
 import { formatMoney, formatUnsigned, microsFromRaw } from '@/lib/money';
 
 const PERIODS: DatePeriod[] = ['thisMonth', 'lastMonth', 'thisYear'];
+const CARD_PADDING = 16;
 
 const ReportsScreen = () => {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
+
+  const { width } = useWindowDimensions();
+  const chartWidth = width - SPACE.screenX * 2 - CARD_PADDING * 2;
 
   const [period, setPeriod] = useState<DatePeriod>('thisMonth');
   const { loading, baseCurrency, highlights, categories, flow, worth } =
@@ -128,6 +136,21 @@ const ReportsScreen = () => {
 
           {categories.length > 0 ? (
             <Section title={t('reports.spendingByCategory')}>
+              <View className="items-center py-2">
+                <CategoryRing
+                  data={(
+                    categories.find((section) => section.key === 'expense')
+                      ?.data ?? []
+                  )
+                    .slice(0, 8)
+                    .map((entry) => ({
+                      name: entry.name,
+                      color: entry.color,
+                      total: Number(entry.total),
+                    }))}
+                />
+              </View>
+
               {categories
                 .find((section) => section.key === 'expense')
                 ?.data.map((entry) => (
@@ -147,6 +170,13 @@ const ReportsScreen = () => {
 
           {flow.length > 0 ? (
             <Section title={t('reports.cashFlow')}>
+              <MonthBars
+                width={chartWidth}
+                labels={flow.map((month) => month.month.slice(5))}
+                earned={flow.map((month) => Number(month.earned))}
+                spent={flow.map((month) => Number(month.spent))}
+              />
+
               {flow.map((month) => (
                 <View
                   key={month.month}
@@ -169,6 +199,11 @@ const ReportsScreen = () => {
 
           {worth.length > 0 ? (
             <Section title={t('reports.netWorthOverTime')}>
+              <WorthLine
+                width={chartWidth}
+                values={worth.map((point) => Number(point.total))}
+              />
+
               {worth.map((point) => (
                 <View
                   key={point.month}
