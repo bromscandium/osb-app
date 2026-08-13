@@ -625,6 +625,8 @@
     "check": "Verifică",
     "keyValid": "Cheia funcționează",
     "keyInvalid": "Cheia a fost refuzată",
-    "keyUnknown": "Nu s-a putut verifica"
+    "keyUnknown": "Nu s-a putut verifica",
+    "currencies": "Valute",
+    "aiShort": "AI"
   }
 }

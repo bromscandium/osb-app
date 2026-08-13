@@ -607,6 +607,8 @@
     "check": "Kiểm tra",
     "keyValid": "Khóa hoạt động",
     "keyInvalid": "Khóa bị từ chối",
-    "keyUnknown": "Không kiểm tra được"
+    "keyUnknown": "Không kiểm tra được",
+    "currencies": "Tiền tệ",
+    "aiShort": "AI"
   }
 }

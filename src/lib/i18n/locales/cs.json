@@ -634,6 +634,8 @@
     "check": "Ověřit",
     "keyValid": "Klíč funguje",
     "keyInvalid": "Klíč nebyl přijat",
-    "keyUnknown": "Nepodařilo se ověřit"
+    "keyUnknown": "Nepodařilo se ověřit",
+    "currencies": "Měny",
+    "aiShort": "AI"
   }
 }

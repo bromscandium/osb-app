@@ -324,3 +324,15 @@ reproduces only on the device, suspect the platform before the logic.
   migration. Never edit a generated migration by hand.
 - Migrations run on app start via `useMigrations`; seeding is idempotent and
   guarded by a `settings` row.
+
+## Secrets
+
+`lib/secrets` is the only module that touches `expo-secure-store`. Three did
+once — the app lock, the metals key and the API keys page — each with its own
+copy of the store options, and two of them wrote the same entry.
+
+An identifier is namespaced by what the secret is for: `ai.gemini`,
+`banking.monobank`, `rates.metalsApiKey`, `security.secret`. The API keys page
+is built from that list, so what the app can hold is one file to read.
+
+No key ships in any build. Everything here is entered by the person using it.

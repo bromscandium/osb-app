@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import type { KeySlot } from '@/features/settings/domain/api-keys';
 import { canCheck, checkKey } from '@/features/settings/domain/key-checks';
-import { readSecret, writeSecret } from '@/features/settings/domain/secrets';
+import { readSecret, writeSecret } from '@/lib/secrets';
 
 interface Props {
   slot: KeySlot;

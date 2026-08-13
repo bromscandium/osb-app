@@ -607,6 +607,8 @@
     "check": "Periksa",
     "keyValid": "Kunci berfungsi",
     "keyInvalid": "Kunci ditolak",
-    "keyUnknown": "Tidak bisa diperiksa"
+    "keyUnknown": "Tidak bisa diperiksa",
+    "currencies": "Mata uang",
+    "aiShort": "AI"
   }
 }

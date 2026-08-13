@@ -616,6 +616,8 @@
     "check": "Denetle",
     "keyValid": "Anahtar çalışıyor",
     "keyInvalid": "Anahtar reddedildi",
-    "keyUnknown": "Denetlenemedi"
+    "keyUnknown": "Denetlenemedi",
+    "currencies": "Para birimleri",
+    "aiShort": "AI"
   }
 }

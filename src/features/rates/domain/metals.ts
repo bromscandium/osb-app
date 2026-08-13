@@ -1,26 +1,13 @@
-import * as SecureStore from 'expo-secure-store';
+import { readSecret, writeSecret } from '@/lib/secrets';
 
 import { METALS } from './assets';
 
 const KEY = 'rates.metalsApiKey';
 
-const STORE_OPTIONS: SecureStore.SecureStoreOptions = {
-  keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
-};
+export const readMetalsKey = (): Promise<string | null> => readSecret(KEY);
 
-export const readMetalsKey = (): Promise<string | null> =>
-  SecureStore.getItemAsync(KEY);
-
-export const writeMetalsKey = async (value: string): Promise<void> => {
-  const trimmed = value.trim();
-
-  if (trimmed.length === 0) {
-    await SecureStore.deleteItemAsync(KEY);
-    return;
-  }
-
-  await SecureStore.setItemAsync(KEY, trimmed, STORE_OPTIONS);
-};
+export const writeMetalsKey = (value: string): Promise<void> =>
+  writeSecret(KEY, value);
 
 interface Payload {
   success?: boolean;

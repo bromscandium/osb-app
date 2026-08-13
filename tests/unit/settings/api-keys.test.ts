@@ -68,3 +68,20 @@ describe('the keys a person can hold', () => {
     expect(await checkKey('nonsense', 'abc')).toBe('unknown');
   });
 });
+
+describe('where a key is kept', () => {
+  it('gives every slot an id namespaced by what it is for', () => {
+    for (const slot of KEY_SLOTS) {
+      expect(slot.id).toMatch(/^(banking|ai|rates)\./);
+    }
+  });
+
+  it('files a slot under the section its id names', () => {
+    for (const slot of KEY_SLOTS) {
+      const [namespace] = slot.id.split('.');
+      const expected = slot.section === 'metals' ? 'rates' : slot.section;
+
+      expect(namespace).toBe(expected);
+    }
+  });
+});

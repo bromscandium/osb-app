@@ -20,8 +20,8 @@ const TAB_SECTIONS: Record<KeyTab, KeySection[]> = {
 };
 
 export const TAB_TITLES: Record<KeyTab, TranslationKey> = {
-  currencies: 'apiKeys.rates',
-  ai: 'apiKeys.ai',
+  currencies: 'apiKeys.currencies',
+  ai: 'apiKeys.aiShort',
   banking: 'apiKeys.banking',
 };
 

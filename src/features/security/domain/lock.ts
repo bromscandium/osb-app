@@ -1,6 +1,6 @@
 import * as Crypto from 'expo-crypto';
 import * as LocalAuthentication from 'expo-local-authentication';
-import * as SecureStore from 'expo-secure-store';
+import { dropSecret, putSecret, readSecret } from '@/lib/secrets';
 
 import { remainingLockout, type SecretKind } from './policy';
 
@@ -30,15 +30,11 @@ export interface BiometricSupport {
   enrolled: boolean;
 }
 
-const STORE_OPTIONS: SecureStore.SecureStoreOptions = {
-  keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY,
-};
-
 const readFlag = async (key: string): Promise<boolean> =>
-  (await SecureStore.getItemAsync(key)) === 'true';
+  (await readSecret(key)) === 'true';
 
 const writeFlag = (key: string, value: boolean): Promise<void> =>
-  SecureStore.setItemAsync(key, String(value), STORE_OPTIONS);
+  putSecret(key, String(value));
 
 const hash = (secret: string, salt: string): Promise<string> =>
   Crypto.digestStringAsync(
@@ -61,8 +57,8 @@ export const getLockSettings = async (): Promise<LockSettings> => {
       readFlag(KEYS.lockEnabled),
       readFlag(KEYS.biometrics),
       readFlag(KEYS.widgetLock),
-      SecureStore.getItemAsync(KEYS.secret),
-      SecureStore.getItemAsync(KEYS.kind),
+      readSecret(KEYS.secret),
+      readSecret(KEYS.kind),
     ]);
 
   return {
@@ -80,13 +76,9 @@ export const setSecret = async (
 ): Promise<void> => {
   const salt = Crypto.randomUUID();
 
-  await SecureStore.setItemAsync(KEYS.salt, salt, STORE_OPTIONS);
-  await SecureStore.setItemAsync(
-    KEYS.secret,
-    await hash(secret, salt),
-    STORE_OPTIONS,
-  );
-  await SecureStore.setItemAsync(KEYS.kind, kind, STORE_OPTIONS);
+  await putSecret(KEYS.salt, salt);
+  await putSecret(KEYS.secret, await hash(secret, salt));
+  await putSecret(KEYS.kind, kind);
   await writeFlag(KEYS.lockEnabled, true);
 };
 
@@ -97,8 +89,8 @@ export interface AttemptState {
 
 export const readAttempts = async (): Promise<AttemptState> => {
   const [failures, lastFailureAt] = await Promise.all([
-    SecureStore.getItemAsync(KEYS.failures),
-    SecureStore.getItemAsync(KEYS.lastFailureAt),
+    readSecret(KEYS.failures),
+    readSecret(KEYS.lastFailureAt),
   ]);
 
   return {
@@ -108,29 +100,21 @@ export const readAttempts = async (): Promise<AttemptState> => {
 };
 
 const writeAttempts = async (state: AttemptState): Promise<void> => {
-  await SecureStore.setItemAsync(
-    KEYS.failures,
-    String(state.failures),
-    STORE_OPTIONS,
-  );
-  await SecureStore.setItemAsync(
-    KEYS.lastFailureAt,
-    String(state.lastFailureAt ?? 0),
-    STORE_OPTIONS,
-  );
+  await putSecret(KEYS.failures, String(state.failures));
+  await putSecret(KEYS.lastFailureAt, String(state.lastFailureAt ?? 0));
 };
 
 export const clearAttempts = async (): Promise<void> => {
   await Promise.all([
-    SecureStore.deleteItemAsync(KEYS.failures),
-    SecureStore.deleteItemAsync(KEYS.lastFailureAt),
+    dropSecret(KEYS.failures),
+    dropSecret(KEYS.lastFailureAt),
   ]);
 };
 
 export const verifySecret = async (candidate: string): Promise<boolean> => {
   const [stored, salt] = await Promise.all([
-    SecureStore.getItemAsync(KEYS.secret),
-    SecureStore.getItemAsync(KEYS.salt),
+    readSecret(KEYS.secret),
+    readSecret(KEYS.salt),
   ]);
 
   if (stored === null || salt === null) return false;
@@ -155,9 +139,9 @@ export const verifySecret = async (candidate: string): Promise<boolean> => {
 
 export const clearSecret = async (): Promise<void> => {
   await Promise.all([
-    SecureStore.deleteItemAsync(KEYS.secret),
-    SecureStore.deleteItemAsync(KEYS.salt),
-    SecureStore.deleteItemAsync(KEYS.kind),
+    dropSecret(KEYS.secret),
+    dropSecret(KEYS.salt),
+    dropSecret(KEYS.kind),
   ]);
   await writeFlag(KEYS.lockEnabled, false);
   await writeFlag(KEYS.biometrics, false);

@@ -607,6 +607,8 @@
     "check": "確認",
     "keyValid": "鍵は有効です",
     "keyInvalid": "鍵は拒否されました",
-    "keyUnknown": "確認できませんでした"
+    "keyUnknown": "確認できませんでした",
+    "currencies": "通貨",
+    "aiShort": "AI"
   }
 }

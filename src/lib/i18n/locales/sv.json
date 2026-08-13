@@ -616,6 +616,8 @@
     "check": "Kontrollera",
     "keyValid": "Nyckeln fungerar",
     "keyInvalid": "Nyckeln avvisades",
-    "keyUnknown": "Kunde inte kontrollera"
+    "keyUnknown": "Kunde inte kontrollera",
+    "currencies": "Valutor",
+    "aiShort": "AI"
   }
 }

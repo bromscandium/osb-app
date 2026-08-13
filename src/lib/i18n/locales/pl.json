@@ -634,6 +634,8 @@
     "check": "Sprawdź",
     "keyValid": "Klucz działa",
     "keyInvalid": "Klucz odrzucony",
-    "keyUnknown": "Nie udało się sprawdzić"
+    "keyUnknown": "Nie udało się sprawdzić",
+    "currencies": "Waluty",
+    "aiShort": "AI"
   }
 }

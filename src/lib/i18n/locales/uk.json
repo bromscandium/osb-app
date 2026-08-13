@@ -634,6 +634,8 @@
     "check": "Перевірити",
     "keyValid": "Ключ працює",
     "keyInvalid": "Ключ не прийнято",
-    "keyUnknown": "Не вдалося перевірити"
+    "keyUnknown": "Не вдалося перевірити",
+    "currencies": "Валюти",
+    "aiShort": "AI"
   }
 }

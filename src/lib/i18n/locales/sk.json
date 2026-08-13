@@ -634,6 +634,8 @@
     "check": "Overiť",
     "keyValid": "Kľúč funguje",
     "keyInvalid": "Kľúč bol odmietnutý",
-    "keyUnknown": "Nepodarilo sa overiť"
+    "keyUnknown": "Nepodarilo sa overiť",
+    "currencies": "Meny",
+    "aiShort": "AI"
   }
 }

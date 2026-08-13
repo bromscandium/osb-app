@@ -634,6 +634,8 @@
     "check": "Праверыць",
     "keyValid": "Ключ працуе",
     "keyInvalid": "Ключ не прыняты",
-    "keyUnknown": "Не выйшла праверыць"
+    "keyUnknown": "Не выйшла праверыць",
+    "currencies": "Валюты",
+    "aiShort": "AI"
   }
 }

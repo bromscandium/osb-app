@@ -625,6 +625,8 @@
     "check": "Verificar",
     "keyValid": "A chave funciona",
     "keyInvalid": "A chave foi recusada",
-    "keyUnknown": "Não foi possível verificar"
+    "keyUnknown": "Não foi possível verificar",
+    "currencies": "Moedas",
+    "aiShort": "IA"
   }
 }

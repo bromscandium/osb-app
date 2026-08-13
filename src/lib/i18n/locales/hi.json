@@ -616,6 +616,8 @@
     "check": "जाँचें",
     "keyValid": "कुंजी काम करती है",
     "keyInvalid": "कुंजी अस्वीकृत",
-    "keyUnknown": "जाँच नहीं हो सकी"
+    "keyUnknown": "जाँच नहीं हो सकी",
+    "currencies": "मुद्राएँ",
+    "aiShort": "AI"
   }
 }

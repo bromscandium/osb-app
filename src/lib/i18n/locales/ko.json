@@ -607,6 +607,8 @@
     "check": "확인",
     "keyValid": "키가 작동합니다",
     "keyInvalid": "키가 거부되었습니다",
-    "keyUnknown": "확인하지 못했습니다"
+    "keyUnknown": "확인하지 못했습니다",
+    "currencies": "통화",
+    "aiShort": "AI"
   }
 }

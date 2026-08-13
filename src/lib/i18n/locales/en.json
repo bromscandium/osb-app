@@ -616,6 +616,8 @@
     "check": "Check",
     "keyValid": "The key works",
     "keyInvalid": "The key was refused",
-    "keyUnknown": "Could not check"
+    "keyUnknown": "Could not check",
+    "currencies": "Currencies",
+    "aiShort": "AI"
   }
 }

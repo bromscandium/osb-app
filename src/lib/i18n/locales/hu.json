@@ -616,6 +616,8 @@
     "check": "Ellenőrzés",
     "keyValid": "A kulcs működik",
     "keyInvalid": "A kulcsot elutasították",
-    "keyUnknown": "Nem sikerült ellenőrizni"
+    "keyUnknown": "Nem sikerült ellenőrizni",
+    "currencies": "Pénznemek",
+    "aiShort": "AI"
   }
 }

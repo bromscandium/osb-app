@@ -607,6 +607,8 @@
     "check": "检查",
     "keyValid": "密钥可用",
     "keyInvalid": "密钥被拒绝",
-    "keyUnknown": "无法检查"
+    "keyUnknown": "无法检查",
+    "currencies": "货币",
+    "aiShort": "AI"
   }
 }

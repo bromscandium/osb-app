@@ -616,6 +616,8 @@
     "check": "Controleren",
     "keyValid": "De sleutel werkt",
     "keyInvalid": "De sleutel werd geweigerd",
-    "keyUnknown": "Kon niet controleren"
+    "keyUnknown": "Kon niet controleren",
+    "currencies": "Valuta",
+    "aiShort": "AI"
   }
 }

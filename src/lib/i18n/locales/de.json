@@ -616,6 +616,8 @@
     "check": "Prüfen",
     "keyValid": "Der Schlüssel funktioniert",
     "keyInvalid": "Der Schlüssel wurde abgelehnt",
-    "keyUnknown": "Konnte nicht geprüft werden"
+    "keyUnknown": "Konnte nicht geprüft werden",
+    "currencies": "Währungen",
+    "aiShort": "KI"
   }
 }

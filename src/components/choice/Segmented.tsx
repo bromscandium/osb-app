@@ -87,7 +87,11 @@ export const Segmented = <T extends string>({
             onPress={() => onChange(option.value)}
             className="flex-1 items-center rounded-md py-2 active:opacity-70"
           >
-            <Text variant="label" tone={active ? 'primary' : 'muted'}>
+            <Text
+              variant="label"
+              numberOfLines={1}
+              tone={active ? 'primary' : 'muted'}
+            >
               {option.label}
             </Text>
           </Pressable>
