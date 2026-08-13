@@ -8,6 +8,8 @@ const settings = (patch = {}) => ({
   widgetLock: false,
   hasSecret: false,
   kind: null,
+  screenshots: 'auto' as const,
+  screenshotsAllowed: true,
   ...patch,
 });
 
@@ -18,23 +20,34 @@ const support = (patch = {}) => ({
 });
 
 describe('securityToggles', () => {
-  it('offers the same two switches whatever the state', () => {
-    expect(securityToggles(undefined, undefined)).toHaveLength(2);
+  const lockBound = (toggles: ReturnType<typeof securityToggles>) =>
+    toggles.filter((toggle) => toggle.key !== 'screenshots');
+
+  it('offers the same three switches whatever the state', () => {
+    expect(securityToggles(undefined, undefined)).toHaveLength(3);
     expect(
       securityToggles(settings({ lockEnabled: true }), support()),
-    ).toHaveLength(2);
+    ).toHaveLength(3);
   });
 
-  it('disables everything until a lock exists', () => {
-    for (const toggle of securityToggles(settings(), support())) {
+  it('disables what needs a lock until a lock exists', () => {
+    for (const toggle of lockBound(securityToggles(settings(), support()))) {
       expect(toggle.disabled).toBe(true);
     }
   });
 
+  it('leaves screenshots answerable with no lock at all', () => {
+    const [screenshots] = securityToggles(settings(), support()).filter(
+      (toggle) => toggle.key === 'screenshots',
+    );
+
+    expect(screenshots?.disabled).toBe(false);
+    expect(screenshots?.value).toBe(true);
+  });
+
   it('enables both once the lock is on and biometrics are enrolled', () => {
-    for (const toggle of securityToggles(
-      settings({ lockEnabled: true }),
-      support(),
+    for (const toggle of lockBound(
+      securityToggles(settings({ lockEnabled: true }), support()),
     )) {
       expect(toggle.disabled).toBe(false);
     }

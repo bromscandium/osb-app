@@ -1,12 +1,19 @@
 import * as Crypto from 'expo-crypto';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { dropSecret, putSecret, readSecret, wipeKeys } from '@/lib/secrets';
-import { keyFromPassword, toBase64 } from '@/lib/secrets/cipher';
+import {
+  keyFromPassword,
+  keyFromPasswordSlowly,
+  toBase64,
+} from '@/lib/secrets/cipher';
 
 import {
+  asScreenshotPolicy,
+  capturesAllowed,
   clampWipeAfter,
   remainingLockout,
   DEFAULT_WIPE_AFTER,
+  type ScreenshotPolicy,
   type SecretKind,
 } from './policy';
 
@@ -23,6 +30,7 @@ const KEYS = {
   wipeAfter: 'security.wipeAfter',
   failures: 'security.failedAttempts',
   lastFailureAt: 'security.lastFailureAt',
+  screenshots: 'security.screenshots',
 } as const;
 
 export interface LockSettings {
@@ -31,6 +39,8 @@ export interface LockSettings {
   widgetLock: boolean;
   hasSecret: boolean;
   kind: SecretKind | null;
+  screenshots: ScreenshotPolicy;
+  screenshotsAllowed: boolean;
 }
 
 export interface BiometricSupport {
@@ -55,14 +65,44 @@ const legacyHash = (secret: string, salt: string): Promise<string> =>
 const hash = (secret: string, salt: string): string =>
   `${SLOW}${toBase64(keyFromPassword(secret, new TextEncoder().encode(salt)))}`;
 
+export type Progress = (share: number) => void;
+
+const hashSlowly = async (
+  secret: string,
+  salt: string,
+  onProgress?: Progress,
+): Promise<string> =>
+  `${SLOW}${toBase64(
+    await keyFromPasswordSlowly(
+      secret,
+      new TextEncoder().encode(salt),
+      onProgress,
+    ),
+  )}`;
+
 const matches = async (
   candidate: string,
   salt: string,
   stored: string,
+  onProgress?: Progress,
 ): Promise<boolean> =>
   stored.startsWith(SLOW)
-    ? hash(candidate, salt) === stored
+    ? (await hashSlowly(candidate, salt, onProgress)) === stored
     : (await legacyHash(candidate, salt)) === stored;
+
+export const secretMatches = async (
+  candidate: string,
+  onProgress?: Progress,
+): Promise<boolean> => {
+  const [stored, salt] = await Promise.all([
+    readSecret(KEYS.secret),
+    readSecret(KEYS.salt),
+  ]);
+
+  if (stored === null || salt === null) return false;
+
+  return matches(candidate, salt, stored, onProgress);
+};
 
 export const getBiometricSupport = async (): Promise<BiometricSupport> => {
   const [available, enrolled] = await Promise.all([
@@ -74,32 +114,40 @@ export const getBiometricSupport = async (): Promise<BiometricSupport> => {
 };
 
 export const getLockSettings = async (): Promise<LockSettings> => {
-  const [lockEnabled, biometricsEnabled, widgetLock, secret, kind] =
+  const [lockEnabled, biometricsEnabled, widgetLock, secret, kind, shots] =
     await Promise.all([
       readFlag(KEYS.lockEnabled),
       readFlag(KEYS.biometrics),
       readFlag(KEYS.widgetLock),
       readSecret(KEYS.secret),
       readSecret(KEYS.kind),
+      readSecret(KEYS.screenshots),
     ]);
+
+  const screenshots = asScreenshotPolicy(shots);
+  const hasSecret = secret !== null;
 
   return {
     lockEnabled,
     biometricsEnabled,
     widgetLock,
-    hasSecret: secret !== null,
+    hasSecret,
     kind: kind === 'pin' || kind === 'password' ? kind : null,
+    screenshots,
+    screenshotsAllowed: capturesAllowed(screenshots, lockEnabled && hasSecret),
   };
 };
 
 export const setSecret = async (
   kind: SecretKind,
   secret: string,
+  onProgress?: Progress,
 ): Promise<void> => {
   const salt = Crypto.randomUUID();
+  const hashed = await hashSlowly(secret, salt, onProgress);
 
   await putSecret(KEYS.salt, salt);
-  await putSecret(KEYS.secret, hash(secret, salt));
+  await putSecret(KEYS.secret, hashed);
   await putSecret(KEYS.kind, kind);
   await writeFlag(KEYS.lockEnabled, true);
 };
@@ -133,7 +181,13 @@ export const clearAttempts = async (): Promise<void> => {
   ]);
 };
 
-export const verifySecret = async (candidate: string): Promise<boolean> => {
+export const setScreenshots = (policy: ScreenshotPolicy): Promise<void> =>
+  putSecret(KEYS.screenshots, policy);
+
+export const verifySecret = async (
+  candidate: string,
+  onProgress?: Progress,
+): Promise<boolean> => {
   const [stored, salt] = await Promise.all([
     readSecret(KEYS.secret),
     readSecret(KEYS.salt),
@@ -146,7 +200,7 @@ export const verifySecret = async (candidate: string): Promise<boolean> => {
     return false;
   }
 
-  const accepted = await matches(candidate, salt, stored);
+  const accepted = await matches(candidate, salt, stored, onProgress);
 
   if (accepted) {
     await clearAttempts();

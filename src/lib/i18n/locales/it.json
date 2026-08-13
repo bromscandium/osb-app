@@ -433,7 +433,7 @@
     "useBiometricsHint": "Sblocca con l’impronta invece di digitare il PIN.",
     "biometricsNotEnrolled": "Su questo dispositivo non è registrata alcuna impronta.",
     "backupEncryption": "Cifratura dei backup",
-    "backupEncryptionHint": "Esportazioni e backup sono scritti in chiaro. La protezione con passphrase non è ancora fatta: tratta un file .osb come l’intero registro in bella vista.",
+    "backupEncryptionHint": "I backup possono essere sigillati con una password: scrypt e XChaCha20-Poly1305, con il sale dentro il file.",
     "setUpTitle": "Imposta il blocco dell’app",
     "method": "Metodo",
     "methods": {
@@ -462,7 +462,8 @@
       "mismatch": "Le due voci non coincidono.",
       "tooShort_one": "Usa almeno {{count}} carattere.",
       "tooShort_many": "Usa almeno {{count}} caratteri.",
-      "tooShort_other": "Usa almeno {{count}} caratteri."
+      "tooShort_other": "Usa almeno {{count}} caratteri.",
+      "wrongCurrent": "La password attuale non è corretta"
     },
     "reveal": "Mostra",
     "hide": "Nascondi",
@@ -490,7 +491,12 @@
     "wipeKeysConfirm": "Cancellare tutte le chiavi API?",
     "keyWindow": "Richiedere la password ogni",
     "reminderTitle": "OSB: le chiavi si chiuderanno presto",
-    "reminderBody": "Inserisci la password perché la sincronizzazione non si fermi."
+    "reminderBody": "Inserisci la password perché la sincronizzazione non si fermi.",
+    "screenshots": "Screenshot",
+    "allowScreenshots": "Consenti gli screenshot",
+    "allowScreenshotsHint": "Con il blocco attivo l'app si nasconde da screenshot e app recenti. Attiva per consentirli comunque.",
+    "enterCurrent": "Password attuale",
+    "slowHint": "Ci mette qualche secondo di proposito: la password è allungata con scrypt, quindi indovinarla è lento."
   },
   "settings": {
     "title": "Impostazioni",

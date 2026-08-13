@@ -430,7 +430,7 @@
     "useBiometricsHint": "Unlock with your fingerprint instead of typing the PIN.",
     "biometricsNotEnrolled": "No fingerprint is enrolled on this device.",
     "backupEncryption": "Backup encryption",
-    "backupEncryptionHint": "Exports and backups are written unencrypted. Passphrase protection is not built yet — treat an .osb file as the whole ledger in plain sight.",
+    "backupEncryptionHint": "Backups can be sealed with a password: scrypt and XChaCha20-Poly1305, with the salt inside the file so any install can open it.",
     "setUpTitle": "Set up app lock",
     "method": "Method",
     "methods": {
@@ -456,7 +456,8 @@
       "notNumeric": "A PIN can contain digits only.",
       "mismatch": "The two entries do not match.",
       "tooShort_one": "Use at least {{count}} character.",
-      "tooShort_other": "Use at least {{count}} characters."
+      "tooShort_other": "Use at least {{count}} characters.",
+      "wrongCurrent": "Wrong current password"
     },
     "reveal": "Show",
     "hide": "Hide",
@@ -484,7 +485,12 @@
     "wipeKeysConfirm": "Erase every API key?",
     "keyWindow": "Ask for the password every",
     "reminderTitle": "OSB: the keys lock soon",
-    "reminderBody": "Enter the password so syncing does not stop."
+    "reminderBody": "Enter the password so syncing does not stop.",
+    "screenshots": "Screenshots",
+    "allowScreenshots": "Allow screenshots",
+    "allowScreenshotsHint": "On with a lock set, the app hides itself from screenshots and the recent apps list. Turn this on to allow them anyway.",
+    "enterCurrent": "Current password",
+    "slowHint": "This takes a few seconds on purpose: the password is stretched with scrypt so guessing it is slow for anyone else too."
   },
   "settings": {
     "title": "Settings",

@@ -427,7 +427,7 @@
     "useBiometricsHint": "PIN을 치는 대신 지문으로 엽니다.",
     "biometricsNotEnrolled": "이 기기에 등록된 지문이 없습니다.",
     "backupEncryption": "백업 암호화",
-    "backupEncryptionHint": "내보내기와 백업은 암호화 없이 기록됩니다. 암호문 보호는 아직 없습니다. .osb 파일은 장부 전체가 드러난 것으로 여기세요.",
+    "backupEncryptionHint": "백업은 비밀번호로 봉인할 수 있습니다. scrypt와 XChaCha20-Poly1305, 솔트는 파일 안에 있습니다.",
     "setUpTitle": "앱 잠금 설정",
     "method": "방식",
     "methods": {
@@ -450,7 +450,8 @@
     "errors": {
       "notNumeric": "PIN에는 숫자만 넣을 수 있습니다.",
       "mismatch": "두 입력이 서로 다릅니다.",
-      "tooShort_other": "최소 {{count}}자를 쓰세요."
+      "tooShort_other": "최소 {{count}}자를 쓰세요.",
+      "wrongCurrent": "현재 비밀번호가 틀립니다"
     },
     "reveal": "보이기",
     "hide": "숨기기",
@@ -478,7 +479,12 @@
     "wipeKeysConfirm": "모든 API 키를 지울까요?",
     "keyWindow": "비밀번호를 묻는 주기",
     "reminderTitle": "OSB: 곧 키가 잠깁니다",
-    "reminderBody": "동기화가 멈추지 않도록 비밀번호를 입력하세요."
+    "reminderBody": "동기화가 멈추지 않도록 비밀번호를 입력하세요.",
+    "screenshots": "스크린샷",
+    "allowScreenshots": "스크린샷 허용",
+    "allowScreenshotsHint": "잠금이 켜져 있으면 앱이 스크린샷과 최근 앱 목록에서 숨습니다. 그래도 허용하려면 켜세요.",
+    "enterCurrent": "현재 비밀번호",
+    "slowHint": "몇 초 걸리는 것은 의도적입니다. scrypt로 비밀번호를 늘리므로 추측도 느려집니다."
   },
   "settings": {
     "title": "설정",

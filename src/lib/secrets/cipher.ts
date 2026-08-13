@@ -1,5 +1,5 @@
 import { xchacha20poly1305 } from '@noble/ciphers/chacha.js';
-import { scrypt } from '@noble/hashes/scrypt.js';
+import { scrypt, scryptAsync } from '@noble/hashes/scrypt.js';
 import { randomBytes } from '@noble/ciphers/utils.js';
 
 export const KEY_BYTES = 32;
@@ -25,6 +25,17 @@ export const keyFromPassword = (
   salt: Uint8Array,
 ): Uint8Array =>
   scrypt(new TextEncoder().encode(password.normalize('NFKC')), salt, SCRYPT);
+
+export const keyFromPasswordSlowly = (
+  password: string,
+  salt: Uint8Array,
+  onProgress?: (share: number) => void,
+): Promise<Uint8Array> =>
+  scryptAsync(new TextEncoder().encode(password.normalize('NFKC')), salt, {
+    ...SCRYPT,
+    asyncTick: 16,
+    onProgress,
+  });
 
 export const seal = (key: Uint8Array, plain: Uint8Array): string => {
   const nonce = randomBytes(NONCE_BYTES);

@@ -427,7 +427,7 @@
     "useBiometricsHint": "暗証番号を打つ代わりに指紋で解除します。",
     "biometricsNotEnrolled": "この端末には指紋が登録されていません。",
     "backupEncryption": "バックアップの暗号化",
-    "backupEncryptionHint": "書き出しとバックアップは暗号化されずに保存されます。パスフレーズ保護はまだ未実装です。.osb ファイルは帳簿全部がむき出しだと考えてください。",
+    "backupEncryptionHint": "バックアップはパスワードで封印できます。scrypt と XChaCha20-Poly1305、ソルトはファイル内にあります。",
     "setUpTitle": "アプリのロックを設定",
     "method": "方式",
     "methods": {
@@ -450,7 +450,8 @@
     "errors": {
       "notNumeric": "暗証番号に使えるのは数字だけです。",
       "mismatch": "二つの入力が一致しません。",
-      "tooShort_other": "{{count}} 文字以上にしてください。"
+      "tooShort_other": "{{count}} 文字以上にしてください。",
+      "wrongCurrent": "現在のパスワードが違います"
     },
     "reveal": "表示",
     "hide": "隠す",
@@ -478,7 +479,12 @@
     "wipeKeysConfirm": "すべての API 鍵を消去しますか？",
     "keyWindow": "パスワードを尋ねる間隔",
     "reminderTitle": "OSB: まもなく鍵が施錠されます",
-    "reminderBody": "同期が止まらないようにパスワードを入力してください。"
+    "reminderBody": "同期が止まらないようにパスワードを入力してください。",
+    "screenshots": "スクリーンショット",
+    "allowScreenshots": "スクリーンショットを許可",
+    "allowScreenshotsHint": "ロックが有効だと、アプリはスクリーンショットと最近のアプリから隠れます。それでも許可するにはオンにします。",
+    "enterCurrent": "現在のパスワード",
+    "slowHint": "数秒かかるのは意図的です。scrypt でパスワードを引き伸ばすため、総当たりも遅くなります。"
   },
   "settings": {
     "title": "設定",

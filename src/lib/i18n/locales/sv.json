@@ -430,7 +430,7 @@
     "useBiometricsHint": "Lås upp med fingeravtryck i stället för att skriva pinkoden.",
     "biometricsNotEnrolled": "Inget fingeravtryck är registrerat på den här enheten.",
     "backupEncryption": "Kryptering av säkerhetskopior",
-    "backupEncryptionHint": "Exporter och säkerhetskopior skrivs okrypterade. Skydd med lösenfras är inte byggt ännu — behandla en .osb-fil som hela boken i öppen dager.",
+    "backupEncryptionHint": "Säkerhetskopior kan förseglas med lösenord: scrypt och XChaCha20-Poly1305, med saltet i filen.",
     "setUpTitle": "Ställ in applåset",
     "method": "Metod",
     "methods": {
@@ -456,7 +456,8 @@
       "notNumeric": "En pinkod får bara innehålla siffror.",
       "mismatch": "De två inmatningarna stämmer inte överens.",
       "tooShort_one": "Använd minst {{count}} tecken.",
-      "tooShort_other": "Använd minst {{count}} tecken."
+      "tooShort_other": "Använd minst {{count}} tecken.",
+      "wrongCurrent": "Fel nuvarande lösenord"
     },
     "reveal": "Visa",
     "hide": "Dölj",
@@ -484,7 +485,12 @@
     "wipeKeysConfirm": "Radera alla API-nycklar?",
     "keyWindow": "Fråga efter lösenordet var",
     "reminderTitle": "OSB: nycklarna låses snart",
-    "reminderBody": "Ange lösenordet så att synkningen inte stannar."
+    "reminderBody": "Ange lösenordet så att synkningen inte stannar.",
+    "screenshots": "Skärmbilder",
+    "allowScreenshots": "Tillåt skärmbilder",
+    "allowScreenshotsHint": "Med lås döljer sig appen för skärmbilder och i listan över senaste appar. Slå på för att tillåta dem ändå.",
+    "enterCurrent": "Nuvarande lösenord",
+    "slowHint": "Det tar några sekunder med flit: lösenordet sträcks med scrypt, så att gissa är också långsamt."
   },
   "settings": {
     "title": "Inställningar",

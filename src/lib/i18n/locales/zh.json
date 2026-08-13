@@ -427,7 +427,7 @@
     "useBiometricsHint": "用指纹解锁，不用输 PIN。",
     "biometricsNotEnrolled": "这台设备上没有录入指纹。",
     "backupEncryption": "备份加密",
-    "backupEncryptionHint": "导出和备份都是不加密写入的。口令保护还没做——请把 .osb 文件当成整本账簿摊在明处。",
+    "backupEncryptionHint": "备份可以用密码封存：scrypt 与 XChaCha20-Poly1305，盐值就在文件里。",
     "setUpTitle": "设置应用锁",
     "method": "方式",
     "methods": {
@@ -450,7 +450,8 @@
     "errors": {
       "notNumeric": "PIN 只能包含数字。",
       "mismatch": "两次输入不一致。",
-      "tooShort_other": "请至少用 {{count}} 个字符。"
+      "tooShort_other": "请至少用 {{count}} 个字符。",
+      "wrongCurrent": "当前密码不正确"
     },
     "reveal": "显示",
     "hide": "隐藏",
@@ -478,7 +479,12 @@
     "wipeKeysConfirm": "清除全部 API 密钥？",
     "keyWindow": "多久要求一次密码",
     "reminderTitle": "OSB：密钥即将锁定",
-    "reminderBody": "输入密码，同步才不会中断。"
+    "reminderBody": "输入密码，同步才不会中断。",
+    "screenshots": "屏幕截图",
+    "allowScreenshots": "允许屏幕截图",
+    "allowScreenshotsHint": "开启锁定后，应用会从截图和最近任务中隐藏。打开此项仍然允许截图。",
+    "enterCurrent": "当前密码",
+    "slowHint": "这几秒是故意的：密码经过 scrypt 拉伸，别人猜起来同样慢。"
   },
   "settings": {
     "title": "设置",

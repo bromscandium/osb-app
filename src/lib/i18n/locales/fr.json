@@ -433,7 +433,7 @@
     "useBiometricsHint": "Déverrouiller avec l’empreinte plutôt qu’en tapant le code.",
     "biometricsNotEnrolled": "Aucune empreinte n’est enregistrée sur cet appareil.",
     "backupEncryption": "Chiffrement des sauvegardes",
-    "backupEncryptionHint": "Les exports et sauvegardes sont écrits en clair. La protection par phrase secrète n’est pas encore faite — traitez un fichier .osb comme le livre entier à découvert.",
+    "backupEncryptionHint": "Les sauvegardes peuvent être scellées par mot de passe : scrypt et XChaCha20-Poly1305, le sel étant dans le fichier.",
     "setUpTitle": "Configurer le verrouillage",
     "method": "Méthode",
     "methods": {
@@ -462,7 +462,8 @@
       "mismatch": "Les deux saisies ne correspondent pas.",
       "tooShort_one": "Utilisez au moins {{count}} caractère.",
       "tooShort_many": "Utilisez au moins {{count}} caractères.",
-      "tooShort_other": "Utilisez au moins {{count}} caractères."
+      "tooShort_other": "Utilisez au moins {{count}} caractères.",
+      "wrongCurrent": "Mot de passe actuel incorrect"
     },
     "reveal": "Afficher",
     "hide": "Masquer",
@@ -490,7 +491,12 @@
     "wipeKeysConfirm": "Effacer toutes les clés d’API ?",
     "keyWindow": "Redemander le mot de passe tous les",
     "reminderTitle": "OSB : les clés vont se verrouiller",
-    "reminderBody": "Saisissez le mot de passe pour que la synchronisation continue."
+    "reminderBody": "Saisissez le mot de passe pour que la synchronisation continue.",
+    "screenshots": "Captures d'écran",
+    "allowScreenshots": "Autoriser les captures",
+    "allowScreenshotsHint": "Avec un verrou, l'app se cache des captures et des applis récentes. Active ceci pour les autoriser quand même.",
+    "enterCurrent": "Mot de passe actuel",
+    "slowHint": "Cela prend quelques secondes exprès : le mot de passe est étiré avec scrypt, donc le deviner est lent aussi."
   },
   "settings": {
     "title": "Réglages",

@@ -436,7 +436,7 @@
     "useBiometricsHint": "Odblokowuj odciskiem palca zamiast wpisywać PIN.",
     "biometricsNotEnrolled": "Na tym urządzeniu nie zapisano żadnego odcisku palca.",
     "backupEncryption": "Szyfrowanie kopii",
-    "backupEncryptionHint": "Eksporty i kopie zapisują się bez szyfrowania. Ochrona hasłem jeszcze nie powstała — traktuj plik .osb jak całą księgę na widoku.",
+    "backupEncryptionHint": "Kopie można zapieczętować hasłem: scrypt i XChaCha20-Poly1305, sól leży w samym pliku.",
     "setUpTitle": "Ustaw blokadę aplikacji",
     "method": "Metoda",
     "methods": {
@@ -468,7 +468,8 @@
       "tooShort_one": "Użyj co najmniej {{count}} znaku.",
       "tooShort_few": "Użyj co najmniej {{count}} znaków.",
       "tooShort_many": "Użyj co najmniej {{count}} znaków.",
-      "tooShort_other": "Użyj co najmniej {{count}} znaku."
+      "tooShort_other": "Użyj co najmniej {{count}} znaku.",
+      "wrongCurrent": "Obecne hasło jest błędne"
     },
     "reveal": "Pokaż",
     "hide": "Ukryj",
@@ -496,7 +497,12 @@
     "wipeKeysConfirm": "Skasować wszystkie klucze API?",
     "keyWindow": "Pytaj o hasło co",
     "reminderTitle": "OSB: klucze wkrótce się zamkną",
-    "reminderBody": "Wpisz hasło, żeby synchronizacja się nie zatrzymała."
+    "reminderBody": "Wpisz hasło, żeby synchronizacja się nie zatrzymała.",
+    "screenshots": "Zrzuty ekranu",
+    "allowScreenshots": "Zezwalaj na zrzuty ekranu",
+    "allowScreenshotsHint": "Z blokadą aplikacja ukrywa się przed zrzutami i na liście ostatnich. Włącz, aby mimo to je dopuścić.",
+    "enterCurrent": "Obecne hasło",
+    "slowHint": "To celowo trwa kilka sekund: hasło jest rozciągane przez scrypt, więc zgadywanie też jest wolne."
   },
   "settings": {
     "title": "Ustawienia",

@@ -433,7 +433,7 @@
     "useBiometricsHint": "Desbloquear com a impressão digital em vez de escrever o PIN.",
     "biometricsNotEnrolled": "Não há nenhuma impressão digital registada neste dispositivo.",
     "backupEncryption": "Cifra das cópias",
-    "backupEncryptionHint": "As exportações e cópias são escritas sem cifra. A proteção por frase-passe ainda não está feita — trate um ficheiro .osb como o livro inteiro à vista.",
+    "backupEncryptionHint": "As cópias podem ser seladas com palavra-passe: scrypt e XChaCha20-Poly1305, com o sal dentro do ficheiro.",
     "setUpTitle": "Configurar o bloqueio",
     "method": "Método",
     "methods": {
@@ -462,7 +462,8 @@
       "mismatch": "As duas entradas não coincidem.",
       "tooShort_one": "Use pelo menos {{count}} carater.",
       "tooShort_many": "Use pelo menos {{count}} carateres.",
-      "tooShort_other": "Use pelo menos {{count}} carateres."
+      "tooShort_other": "Use pelo menos {{count}} carateres.",
+      "wrongCurrent": "Palavra-passe atual incorreta"
     },
     "reveal": "Mostrar",
     "hide": "Ocultar",
@@ -490,7 +491,12 @@
     "wipeKeysConfirm": "Apagar todas as chaves de API?",
     "keyWindow": "Pedir a palavra-passe a cada",
     "reminderTitle": "OSB: as chaves fecham em breve",
-    "reminderBody": "Introduza a palavra-passe para a sincronização não parar."
+    "reminderBody": "Introduza a palavra-passe para a sincronização não parar.",
+    "screenshots": "Capturas de ecrã",
+    "allowScreenshots": "Permitir capturas de ecrã",
+    "allowScreenshotsHint": "Com bloqueio, a app esconde-se das capturas e das apps recentes. Ativa para as permitir mesmo assim.",
+    "enterCurrent": "Palavra-passe atual",
+    "slowHint": "Demora alguns segundos de propósito: a palavra-passe é esticada com scrypt, por isso adivinhá-la também é lento."
   },
   "settings": {
     "title": "Definições",

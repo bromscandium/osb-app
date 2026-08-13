@@ -427,7 +427,7 @@
     "useBiometricsHint": "Mở bằng vân tay thay vì gõ mã PIN.",
     "biometricsNotEnrolled": "Máy này chưa đăng ký vân tay nào.",
     "backupEncryption": "Mã hoá bản sao lưu",
-    "backupEncryptionHint": "Bản xuất và bản sao lưu được ghi ra không mã hoá. Bảo vệ bằng mật khẩu chưa làm — hãy coi tệp .osb như cả cuốn sổ để ngỏ.",
+    "backupEncryptionHint": "Bản sao lưu có thể niêm phong bằng mật khẩu: scrypt và XChaCha20-Poly1305, salt nằm trong chính tệp.",
     "setUpTitle": "Đặt khoá ứng dụng",
     "method": "Cách",
     "methods": {
@@ -450,7 +450,8 @@
     "errors": {
       "notNumeric": "Mã PIN chỉ được chứa chữ số.",
       "mismatch": "Hai lần nhập không khớp nhau.",
-      "tooShort_other": "Hãy dùng ít nhất {{count}} ký tự."
+      "tooShort_other": "Hãy dùng ít nhất {{count}} ký tự.",
+      "wrongCurrent": "Mật khẩu hiện tại không đúng"
     },
     "reveal": "Hiện",
     "hide": "Ẩn",
@@ -478,7 +479,12 @@
     "wipeKeysConfirm": "Xóa mọi khóa API?",
     "keyWindow": "Hỏi mật khẩu mỗi",
     "reminderTitle": "OSB: các khóa sắp bị khóa",
-    "reminderBody": "Nhập mật khẩu để việc đồng bộ không dừng."
+    "reminderBody": "Nhập mật khẩu để việc đồng bộ không dừng.",
+    "screenshots": "Ảnh màn hình",
+    "allowScreenshots": "Cho phép chụp màn hình",
+    "allowScreenshotsHint": "Khi có khoá, ứng dụng tự ẩn khỏi ảnh chụp và danh sách gần đây. Bật để vẫn cho phép.",
+    "enterCurrent": "Mật khẩu hiện tại",
+    "slowHint": "Việc này cố ý mất vài giây: mật khẩu được kéo dài bằng scrypt nên dò đoán cũng chậm."
   },
   "settings": {
     "title": "Cài đặt",

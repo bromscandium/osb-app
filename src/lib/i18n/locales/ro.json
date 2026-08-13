@@ -433,7 +433,7 @@
     "useBiometricsHint": "Deblochează cu amprenta în loc să scrii PIN-ul.",
     "biometricsNotEnrolled": "Pe acest dispozitiv nu este înregistrată nicio amprentă.",
     "backupEncryption": "Criptarea copiilor",
-    "backupEncryptionHint": "Exporturile și copiile se scriu necriptate. Protecția cu parolă încă nu e făcută — tratează un fișier .osb ca pe tot registrul la vedere.",
+    "backupEncryptionHint": "Copiile pot fi sigilate cu o parolă: scrypt și XChaCha20-Poly1305, cu sarea în fișier.",
     "setUpTitle": "Configurează blocarea",
     "method": "Metodă",
     "methods": {
@@ -462,7 +462,8 @@
       "mismatch": "Cele două introduceri nu se potrivesc.",
       "tooShort_one": "Folosește cel puțin {{count}} caracter.",
       "tooShort_few": "Folosește cel puțin {{count}} caractere.",
-      "tooShort_other": "Folosește cel puțin {{count}} de caractere."
+      "tooShort_other": "Folosește cel puțin {{count}} de caractere.",
+      "wrongCurrent": "Parola actuală este greșită"
     },
     "reveal": "Arată",
     "hide": "Ascunde",
@@ -490,7 +491,12 @@
     "wipeKeysConfirm": "Ștergem toate cheile API?",
     "keyWindow": "Cere parola la fiecare",
     "reminderTitle": "OSB: cheile se blochează curând",
-    "reminderBody": "Introdu parola ca sincronizarea să nu se oprească."
+    "reminderBody": "Introdu parola ca sincronizarea să nu se oprească.",
+    "screenshots": "Capturi de ecran",
+    "allowScreenshots": "Permite capturile de ecran",
+    "allowScreenshotsHint": "Cu blocare, aplicația se ascunde de capturi și din lista recentelor. Activează pentru a le permite totuși.",
+    "enterCurrent": "Parola actuală",
+    "slowHint": "Durează câteva secunde intenționat: parola este întinsă cu scrypt, deci și ghicirea e lentă."
   },
   "settings": {
     "title": "Setări",

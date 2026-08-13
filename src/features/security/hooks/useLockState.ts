@@ -18,6 +18,7 @@ export interface LockState {
   locked: boolean;
   error: boolean;
   wait: number;
+  share: number | null;
   tryBiometrics: () => Promise<void>;
   unlock: (secret: string) => Promise<boolean>;
 }
@@ -32,6 +33,7 @@ export const useLockState = (): LockState => {
   const [locked, setLocked] = useState(true);
   const [error, setError] = useState(false);
   const [wait, setWait] = useState(0);
+  const [share, setShare] = useState<number | null>(null);
 
   const backgroundedAt = useRef<number | null>(null);
 
@@ -85,7 +87,11 @@ export const useLockState = (): LockState => {
       return false;
     }
 
-    if (await verifySecret(secret)) {
+    setShare(0);
+    const accepted = await verifySecret(secret, setShare);
+    setShare(null);
+
+    if (accepted) {
       setError(false);
       setWait(0);
       setLocked(false);
@@ -100,5 +106,5 @@ export const useLockState = (): LockState => {
     return false;
   }, []);
 
-  return { settings, locked, error, wait, tryBiometrics, unlock };
+  return { settings, locked, error, wait, share, tryBiometrics, unlock };
 };

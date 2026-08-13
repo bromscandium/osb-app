@@ -430,7 +430,7 @@
     "useBiometricsHint": "PIN yazmak yerine parmak iziyle aç.",
     "biometricsNotEnrolled": "Bu cihazda kayıtlı parmak izi yok.",
     "backupEncryption": "Yedek şifrelemesi",
-    "backupEncryptionHint": "Dışa aktarımlar ve yedekler şifresiz yazılır. Parola korumasi henüz yapılmadı — bir .osb dosyasını tüm defterin açıkta durması gibi görün.",
+    "backupEncryptionHint": "Yedekler parolayla mühürlenebilir: scrypt ve XChaCha20-Poly1305, tuz dosyanın içinde.",
     "setUpTitle": "Uygulama kilidini kur",
     "method": "Yöntem",
     "methods": {
@@ -456,7 +456,8 @@
       "notNumeric": "PIN yalnızca rakam içerebilir.",
       "mismatch": "İki giriş birbirini tutmuyor.",
       "tooShort_one": "En az {{count}} karakter kullanın.",
-      "tooShort_other": "En az {{count}} karakter kullanın."
+      "tooShort_other": "En az {{count}} karakter kullanın.",
+      "wrongCurrent": "Mevcut parola yanlış"
     },
     "reveal": "Göster",
     "hide": "Gizle",
@@ -484,7 +485,12 @@
     "wipeKeysConfirm": "Tüm API anahtarları silinsin mi?",
     "keyWindow": "Parolayı şu sıklıkla sor",
     "reminderTitle": "OSB: anahtarlar yakında kilitlenecek",
-    "reminderBody": "Eşitleme durmasın diye parolayı gir."
+    "reminderBody": "Eşitleme durmasın diye parolayı gir.",
+    "screenshots": "Ekran görüntüleri",
+    "allowScreenshots": "Ekran görüntülerine izin ver",
+    "allowScreenshotsHint": "Kilit açıkken uygulama ekran görüntülerinden ve son uygulamalardan gizlenir. Yine de izin vermek için aç.",
+    "enterCurrent": "Mevcut parola",
+    "slowHint": "Bu birkaç saniye bilerek sürer: parola scrypt ile uzatılır, yani tahmin etmek de yavaştır."
   },
   "settings": {
     "title": "Ayarlar",

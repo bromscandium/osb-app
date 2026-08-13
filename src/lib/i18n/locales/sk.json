@@ -436,7 +436,7 @@
     "useBiometricsHint": "Odomykať odtlačkom namiesto písania PIN-u.",
     "biometricsNotEnrolled": "V tomto zariadení nie je uložený žiadny odtlačok.",
     "backupEncryption": "Šifrovanie záloh",
-    "backupEncryptionHint": "Exporty a zálohy sa zapisujú nešifrované. Ochrana heslom zatiaľ nie je hotová — berte súbor .osb ako celú knihu na očiach.",
+    "backupEncryptionHint": "Zálohy možno uzamknúť heslom: scrypt a XChaCha20-Poly1305, soľ je vnútri súboru.",
     "setUpTitle": "Nastaviť zámok aplikácie",
     "method": "Spôsob",
     "methods": {
@@ -468,7 +468,8 @@
       "tooShort_one": "Použite aspoň {{count}} znak.",
       "tooShort_few": "Použite aspoň {{count}} znaky.",
       "tooShort_many": "Použite aspoň {{count}} znaku.",
-      "tooShort_other": "Použite aspoň {{count}} znakov."
+      "tooShort_other": "Použite aspoň {{count}} znakov.",
+      "wrongCurrent": "Aktuálne heslo je nesprávne"
     },
     "reveal": "Zobraziť",
     "hide": "Skryť",
@@ -496,7 +497,12 @@
     "wipeKeysConfirm": "Zmazať všetky API kľúče?",
     "keyWindow": "Pýtať heslo raz za",
     "reminderTitle": "OSB: kľúče sa čoskoro zamknú",
-    "reminderBody": "Zadaj heslo, aby sa synchronizácia nezastavila."
+    "reminderBody": "Zadaj heslo, aby sa synchronizácia nezastavila.",
+    "screenshots": "Snímky obrazovky",
+    "allowScreenshots": "Povoliť snímky obrazovky",
+    "allowScreenshotsHint": "So zámkom sa aplikácia skrýva pred snímkami aj v zozname spustených. Zapni, ak ich chceš povoliť.",
+    "enterCurrent": "Aktuálne heslo",
+    "slowHint": "Trvá to niekoľko sekúnd zámerne: heslo sa naťahuje cez scrypt, takže aj hádanie je pomalé."
   },
   "settings": {
     "title": "Nastavenia",

@@ -47,3 +47,21 @@ export const validateSecret = (
   if (kind === 'pin' && !/^[0-9]+$/.test(secret)) return 'notNumeric';
   return null;
 };
+
+export const screenshotPolicies = ['auto', 'allow', 'block'] as const;
+export type ScreenshotPolicy = (typeof screenshotPolicies)[number];
+
+export const asScreenshotPolicy = (
+  value: string | null | undefined,
+): ScreenshotPolicy =>
+  value === 'allow' || value === 'block' ? value : 'auto';
+
+export const capturesAllowed = (
+  policy: ScreenshotPolicy,
+  guarded: boolean,
+): boolean => {
+  if (policy === 'allow') return true;
+  if (policy === 'block') return false;
+
+  return !guarded;
+};

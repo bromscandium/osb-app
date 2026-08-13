@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
-import { NotImplementedBanner } from '@/components/states/NotImplementedBanner';
 import { SecretPrompt } from '@/features/security/components/SecretPrompt';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
@@ -15,6 +14,7 @@ import {
   getBiometricSupport,
   getLockSettings,
   setBiometricsEnabled,
+  setScreenshots,
   setWidgetLock,
 } from '@/features/security/domain/lock';
 import { securityToggles } from '@/features/security/domain/toggles';
@@ -22,6 +22,7 @@ import { securityToggles } from '@/features/security/domain/toggles';
 const SETTERS = {
   biometrics: setBiometricsEnabled,
   widgetLock: setWidgetLock,
+  screenshots: (value: boolean) => setScreenshots(value ? 'allow' : 'block'),
 } as const;
 
 const SecurityScreen = () => {
@@ -113,8 +114,15 @@ const SecurityScreen = () => {
           />
         </Section>
 
-        <Section title={t('security.backupEncryption')}>
-          <NotImplementedBanner hint={t('security.backupEncryptionHint')} />
+        <Section
+          title={t('security.backupEncryption')}
+          hint={t('security.backupEncryptionHint')}
+        >
+          <Button
+            variant="outline"
+            label={t('settings.backup')}
+            onPress={() => router.push('/backup')}
+          />
         </Section>
       </Stack>
     </DrawerScreen>

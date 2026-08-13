@@ -430,7 +430,7 @@
     "useBiometricsHint": "Mit dem Fingerabdruck entsperren, statt die PIN zu tippen.",
     "biometricsNotEnrolled": "Auf diesem Gerät ist kein Fingerabdruck hinterlegt.",
     "backupEncryption": "Sicherungsverschlüsselung",
-    "backupEncryptionHint": "Exporte und Sicherungen werden unverschlüsselt geschrieben. Ein Passwortschutz ist noch nicht gebaut — behandle eine .osb-Datei als das offen liegende ganze Buch.",
+    "backupEncryptionHint": "Sicherungen lassen sich mit einem Passwort versiegeln: scrypt und XChaCha20-Poly1305, das Salz liegt in der Datei selbst.",
     "setUpTitle": "App-Sperre einrichten",
     "method": "Methode",
     "methods": {
@@ -456,7 +456,8 @@
       "notNumeric": "Eine PIN darf nur Ziffern enthalten.",
       "mismatch": "Die beiden Eingaben stimmen nicht überein.",
       "tooShort_one": "Verwende mindestens {{count}} Zeichen.",
-      "tooShort_other": "Verwende mindestens {{count}} Zeichen."
+      "tooShort_other": "Verwende mindestens {{count}} Zeichen.",
+      "wrongCurrent": "Aktuelles Passwort ist falsch"
     },
     "reveal": "Anzeigen",
     "hide": "Verbergen",
@@ -484,7 +485,12 @@
     "wipeKeysConfirm": "Alle API-Schlüssel löschen?",
     "keyWindow": "Passwort erneut fragen alle",
     "reminderTitle": "OSB: Die Schlüssel schließen bald",
-    "reminderBody": "Gib das Passwort ein, damit die Synchronisierung weiterläuft."
+    "reminderBody": "Gib das Passwort ein, damit die Synchronisierung weiterläuft.",
+    "screenshots": "Bildschirmfotos",
+    "allowScreenshots": "Bildschirmfotos erlauben",
+    "allowScreenshotsHint": "Mit Sperre verbirgt sich die App vor Screenshots und der App-Übersicht. Einschalten, um sie trotzdem zu erlauben.",
+    "enterCurrent": "Aktuelles Passwort",
+    "slowHint": "Das dauert absichtlich ein paar Sekunden: Das Passwort wird mit scrypt gestreckt, also ist Raten auch langsam."
   },
   "settings": {
     "title": "Einstellungen",

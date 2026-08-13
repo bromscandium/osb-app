@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { useLockState } from '../hooks/useLockState';
+import { SlowWork } from './SlowWork';
 import { useScreenPrivacy } from '../hooks/useScreenPrivacy';
 
 interface Props {
@@ -17,7 +18,7 @@ interface Props {
 export const LockGate = ({ children }: Props) => {
   const { t } = useTranslation();
 
-  const { settings, locked, error, wait, tryBiometrics, unlock } =
+  const { settings, locked, error, wait, share, tryBiometrics, unlock } =
     useLockState();
 
   const [secret, setSecret] = useState('');
@@ -83,9 +84,11 @@ export const LockGate = ({ children }: Props) => {
             </Text>
           ) : null}
 
+          <SlowWork share={share} />
+
           <Button
             label={t('security.unlock')}
-            disabled={wait > 0}
+            disabled={wait > 0 || share !== null}
             onPress={() => void submit()}
           />
 

@@ -427,7 +427,7 @@
     "useBiometricsHint": "Buka dengan sidik jari alih-alih mengetik PIN.",
     "biometricsNotEnrolled": "Tidak ada sidik jari yang terdaftar di perangkat ini.",
     "backupEncryption": "Enkripsi cadangan",
-    "backupEncryptionHint": "Ekspor dan cadangan ditulis tanpa enkripsi. Perlindungan frasa sandi belum dibuat — anggap berkas .osb sebagai seluruh buku besar yang terbuka.",
+    "backupEncryptionHint": "Cadangan bisa disegel dengan kata sandi: scrypt dan XChaCha20-Poly1305, dengan salt di dalam berkas.",
     "setUpTitle": "Siapkan kunci aplikasi",
     "method": "Cara",
     "methods": {
@@ -450,7 +450,8 @@
     "errors": {
       "notNumeric": "PIN hanya boleh berisi angka.",
       "mismatch": "Kedua isian tidak sama.",
-      "tooShort_other": "Pakai sedikitnya {{count}} karakter."
+      "tooShort_other": "Pakai sedikitnya {{count}} karakter.",
+      "wrongCurrent": "Kata sandi saat ini salah"
     },
     "reveal": "Tampilkan",
     "hide": "Sembunyikan",
@@ -478,7 +479,12 @@
     "wipeKeysConfirm": "Hapus semua kunci API?",
     "keyWindow": "Minta kata sandi setiap",
     "reminderTitle": "OSB: kunci segera terkunci",
-    "reminderBody": "Masukkan kata sandi agar sinkronisasi tidak berhenti."
+    "reminderBody": "Masukkan kata sandi agar sinkronisasi tidak berhenti.",
+    "screenshots": "Tangkapan layar",
+    "allowScreenshots": "Izinkan tangkapan layar",
+    "allowScreenshotsHint": "Dengan kunci aktif, aplikasi bersembunyi dari tangkapan layar dan daftar aplikasi terbaru. Nyalakan untuk tetap mengizinkan.",
+    "enterCurrent": "Kata sandi saat ini",
+    "slowHint": "Ini sengaja butuh beberapa detik: kata sandi diregangkan dengan scrypt, jadi menebaknya juga lambat."
   },
   "settings": {
     "title": "Pengaturan",

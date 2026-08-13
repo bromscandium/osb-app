@@ -436,7 +436,7 @@
     "useBiometricsHint": "Odemykat otiskem místo psaní PINu.",
     "biometricsNotEnrolled": "V tomto zařízení není uložen žádný otisk.",
     "backupEncryption": "Šifrování záloh",
-    "backupEncryptionHint": "Exporty a zálohy se zapisují nešifrovaně. Ochrana heslem zatím není hotová — berte soubor .osb jako celou knihu na očích.",
+    "backupEncryptionHint": "Zálohy lze uzamknout heslem: scrypt a XChaCha20-Poly1305, sůl je uvnitř souboru.",
     "setUpTitle": "Nastavit zámek aplikace",
     "method": "Způsob",
     "methods": {
@@ -468,7 +468,8 @@
       "tooShort_one": "Použijte nejméně {{count}} znak.",
       "tooShort_few": "Použijte nejméně {{count}} znaky.",
       "tooShort_many": "Použijte nejméně {{count}} znaku.",
-      "tooShort_other": "Použijte nejméně {{count}} znaků."
+      "tooShort_other": "Použijte nejméně {{count}} znaků.",
+      "wrongCurrent": "Současné heslo je špatně"
     },
     "reveal": "Zobrazit",
     "hide": "Skrýt",
@@ -496,7 +497,12 @@
     "wipeKeysConfirm": "Smazat všechny API klíče?",
     "keyWindow": "Ptát se na heslo jednou za",
     "reminderTitle": "OSB: klíče se brzy zamknou",
-    "reminderBody": "Zadej heslo, aby se synchronizace nezastavila."
+    "reminderBody": "Zadej heslo, aby se synchronizace nezastavila.",
+    "screenshots": "Snímky obrazovky",
+    "allowScreenshots": "Povolit snímky obrazovky",
+    "allowScreenshotsHint": "Se zámkem se aplikace skrývá před snímky i v seznamu spuštěných. Zapni, pokud je chceš povolit.",
+    "enterCurrent": "Současné heslo",
+    "slowHint": "Trvá to několik sekund záměrně: heslo se protahuje pomocí scrypt, takže i hádání je pomalé."
   },
   "settings": {
     "title": "Nastavení",

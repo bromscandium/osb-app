@@ -7,7 +7,7 @@ export interface BiometricSupport {
 }
 
 export interface SecurityToggle {
-  key: 'biometrics' | 'widgetLock';
+  key: 'biometrics' | 'widgetLock' | 'screenshots';
   sectionKey: TranslationKey;
   labelKey: TranslationKey;
   hintKey: TranslationKey;
@@ -46,6 +46,14 @@ export const securityToggles = (
         : 'security.widgetLockNeedsLock',
       value: settings?.widgetLock ?? false,
       disabled: !lockEnabled,
+    },
+    {
+      key: 'screenshots',
+      sectionKey: 'security.screenshots',
+      labelKey: 'security.allowScreenshots',
+      hintKey: 'security.allowScreenshotsHint',
+      value: settings?.screenshotsAllowed ?? true,
+      disabled: false,
     },
   ];
 };

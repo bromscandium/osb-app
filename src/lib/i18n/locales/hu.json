@@ -430,7 +430,7 @@
     "useBiometricsHint": "Ujjlenyomattal nyiss, a PIN begépelése helyett.",
     "biometricsNotEnrolled": "Ezen az eszközön nincs rögzítve ujjlenyomat.",
     "backupEncryption": "Mentések titkosítása",
-    "backupEncryptionHint": "Az exportok és mentések titkosítatlanul íródnak. A jelmondatos védelem még nincs kész — egy .osb fájlt úgy kezelj, mint a teljes könyvelést szem előtt.",
+    "backupEncryptionHint": "A mentések jelszóval lezárhatók: scrypt és XChaCha20-Poly1305, a só magában a fájlban.",
     "setUpTitle": "Alkalmazászár beállítása",
     "method": "Mód",
     "methods": {
@@ -456,7 +456,8 @@
       "notNumeric": "A PIN csak számjegyeket tartalmazhat.",
       "mismatch": "A két megadott érték nem egyezik.",
       "tooShort_one": "Használj legalább {{count}} karaktert.",
-      "tooShort_other": "Használj legalább {{count}} karaktert."
+      "tooShort_other": "Használj legalább {{count}} karaktert.",
+      "wrongCurrent": "A jelenlegi jelszó hibás"
     },
     "reveal": "Mutasd",
     "hide": "Rejtsd el",
@@ -484,7 +485,12 @@
     "wipeKeysConfirm": "Töröljük az összes API-kulcsot?",
     "keyWindow": "Jelszó kérése ennyi naponta",
     "reminderTitle": "OSB: a kulcsok hamarosan zárnak",
-    "reminderBody": "Add meg a jelszót, hogy a szinkron ne álljon le."
+    "reminderBody": "Add meg a jelszót, hogy a szinkron ne álljon le.",
+    "screenshots": "Képernyőképek",
+    "allowScreenshots": "Képernyőképek engedélyezése",
+    "allowScreenshotsHint": "Zárral az alkalmazás elrejtőzik a képernyőképek és a legutóbbiak elől. Kapcsold be, ha mégis engedélyezed.",
+    "enterCurrent": "Jelenlegi jelszó",
+    "slowHint": "Szándékosan tart pár másodpercig: a jelszót a scrypt nyújtja meg, így a találgatás is lassú."
   },
   "settings": {
     "title": "Beállítások",

@@ -1,4 +1,4 @@
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,46 +13,70 @@ import { Section } from '@/components/rows/Section';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import {
+  getLockSettings,
   minimumLength,
   secretKinds,
+  secretMatches,
   setSecret,
   validateSecret,
   type SecretKind,
 } from '@/features/security/domain/lock';
+import { SlowWork } from '@/features/security/components/SlowWork';
 
 const LockScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
 
+  const { data: settings } = useQuery({
+    queryKey: ['security', 'settings'],
+    queryFn: getLockSettings,
+  });
+
+  const changing = settings?.hasSecret ?? false;
+
   const [kind, setKind] = useState<SecretKind>('pin');
+  const [current, setCurrent] = useState('');
   const [secret, setSecretValue] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [share, setShare] = useState<number | null>(null);
+
+  const problem = validateSecret(kind, secret);
+  const ready =
+    !problem &&
+    secret === confirmation &&
+    (!changing || current.length > 0) &&
+    share === null;
 
   const submit = async () => {
-    const problem = validateSecret(kind, secret);
-    if (problem) {
-      setError(
-        t(`security.errors.${problem}`, {
-          count: minimumLength(kind),
-        }),
-      );
+    setError(null);
+    setShare(0);
+
+    if (changing && !(await secretMatches(current, setShare))) {
+      setShare(null);
+      setError(t('security.errors.wrongCurrent'));
       return;
     }
 
-    if (secret !== confirmation) {
-      setError(t('security.errors.mismatch'));
-      return;
-    }
-
-    await setSecret(kind, secret);
+    await setSecret(kind, secret, setShare);
     await queryClient.invalidateQueries({ queryKey: ['security'] });
+
+    setShare(null);
     router.back();
   };
 
+  const forKind = (value: SecretKind) => ({
+    keyboardType:
+      value === 'pin' ? ('number-pad' as const) : ('default' as const),
+    maxLength: value === 'pin' ? 12 : 64,
+  });
+
   return (
-    <Screen back title={t('security.setUpTitle')}>
+    <Screen
+      back
+      title={t(changing ? 'security.changeSecret' : 'security.setUpTitle')}
+    >
       <View className={`${LAYOUT.sectionGap} ${LAYOUT.screenX}`}>
         <Section title={t('security.method')}>
           <OptionList
@@ -75,6 +99,24 @@ const LockScreen = () => {
 
         <Section>
           <Stack gap="field">
+            {changing ? (
+              <SecretField
+                label={t('security.enterCurrent')}
+                revealLabel={t('security.reveal')}
+                hideLabel={t('security.hide')}
+                value={current}
+                onChangeText={(value) => {
+                  setCurrent(value);
+                  setError(null);
+                }}
+                autoFocus
+                keyboardType={
+                  settings?.kind === 'pin' ? 'number-pad' : 'default'
+                }
+                maxLength={64}
+              />
+            ) : null}
+
             <SecretField
               label={t('security.enterNew')}
               revealLabel={t('security.reveal')}
@@ -84,9 +126,8 @@ const LockScreen = () => {
                 setSecretValue(value);
                 setError(null);
               }}
-              autoFocus
-              keyboardType={kind === 'pin' ? 'number-pad' : 'default'}
-              maxLength={kind === 'pin' ? 12 : 64}
+              autoFocus={!changing}
+              {...forKind(kind)}
             />
 
             <SecretField
@@ -98,9 +139,14 @@ const LockScreen = () => {
                 setConfirmation(value);
                 setError(null);
               }}
-              keyboardType={kind === 'pin' ? 'number-pad' : 'default'}
-              maxLength={kind === 'pin' ? 12 : 64}
+              {...forKind(kind)}
             />
+
+            {confirmation.length > 0 && secret !== confirmation ? (
+              <Text variant="caption" tone="destructive">
+                {t('security.errors.mismatch')}
+              </Text>
+            ) : null}
 
             {error ? (
               <Text variant="caption" tone="destructive">
@@ -110,15 +156,18 @@ const LockScreen = () => {
           </Stack>
         </Section>
 
+        <SlowWork share={share} />
+
         <Stack gap="inline">
           <Button
             label={t('common.save')}
-            disabled={secret.length === 0 || confirmation.length === 0}
+            disabled={!ready}
             onPress={() => void submit()}
           />
           <Button
             variant="ghost"
             label={t('common.cancel')}
+            disabled={share !== null}
             onPress={() => router.back()}
           />
         </Stack>

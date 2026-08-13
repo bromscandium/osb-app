@@ -433,7 +433,7 @@
     "useBiometricsHint": "Desbloquear con la huella en vez de escribir el PIN.",
     "biometricsNotEnrolled": "No hay ninguna huella registrada en este dispositivo.",
     "backupEncryption": "Cifrado de las copias",
-    "backupEncryptionHint": "Las exportaciones y copias se escriben sin cifrar. La protección con contraseña todavía no está hecha: trata un archivo .osb como todo el libro a la vista.",
+    "backupEncryptionHint": "Las copias pueden sellarse con contraseña: scrypt y XChaCha20-Poly1305, con la sal dentro del archivo.",
     "setUpTitle": "Configurar el bloqueo",
     "method": "Método",
     "methods": {
@@ -462,7 +462,8 @@
       "mismatch": "Las dos entradas no coinciden.",
       "tooShort_one": "Usa al menos {{count}} carácter.",
       "tooShort_many": "Usa al menos {{count}} caracteres.",
-      "tooShort_other": "Usa al menos {{count}} caracteres."
+      "tooShort_other": "Usa al menos {{count}} caracteres.",
+      "wrongCurrent": "La contraseña actual no es correcta"
     },
     "reveal": "Mostrar",
     "hide": "Ocultar",
@@ -490,7 +491,12 @@
     "wipeKeysConfirm": "¿Borrar todas las claves de API?",
     "keyWindow": "Pedir la contraseña cada",
     "reminderTitle": "OSB: las claves se cerrarán pronto",
-    "reminderBody": "Introduce la contraseña para que la sincronización no se detenga."
+    "reminderBody": "Introduce la contraseña para que la sincronización no se detenga.",
+    "screenshots": "Capturas de pantalla",
+    "allowScreenshots": "Permitir capturas",
+    "allowScreenshotsHint": "Con bloqueo, la app se oculta de las capturas y de las apps recientes. Actívalo para permitirlas igualmente.",
+    "enterCurrent": "Contraseña actual",
+    "slowHint": "Tarda unos segundos a propósito: la contraseña se estira con scrypt, así que adivinarla también es lento."
   },
   "settings": {
     "title": "Ajustes",

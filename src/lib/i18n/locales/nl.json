@@ -430,7 +430,7 @@
     "useBiometricsHint": "Ontgrendelen met je vingerafdruk in plaats van de pincode te typen.",
     "biometricsNotEnrolled": "Op dit toestel is geen vingerafdruk vastgelegd.",
     "backupEncryption": "Versleuteling van reservekopieën",
-    "backupEncryptionHint": "Exports en reservekopieën worden onversleuteld weggeschreven. Bescherming met een wachtwoordzin is nog niet gebouwd — behandel een .osb-bestand als het hele boek in het volle zicht.",
+    "backupEncryptionHint": "Back-ups kunnen met een wachtwoord worden verzegeld: scrypt en XChaCha20-Poly1305, met het zout in het bestand.",
     "setUpTitle": "Appvergrendeling instellen",
     "method": "Methode",
     "methods": {
@@ -456,7 +456,8 @@
       "notNumeric": "Een pincode mag alleen cijfers bevatten.",
       "mismatch": "De twee invoeren komen niet overeen.",
       "tooShort_one": "Gebruik minstens {{count}} teken.",
-      "tooShort_other": "Gebruik minstens {{count}} tekens."
+      "tooShort_other": "Gebruik minstens {{count}} tekens.",
+      "wrongCurrent": "Huidig wachtwoord is onjuist"
     },
     "reveal": "Tonen",
     "hide": "Verbergen",
@@ -484,7 +485,12 @@
     "wipeKeysConfirm": "Alle API-sleutels wissen?",
     "keyWindow": "Wachtwoord vragen elke",
     "reminderTitle": "OSB: de sleutels sluiten binnenkort",
-    "reminderBody": "Voer het wachtwoord in zodat het synchroniseren doorgaat."
+    "reminderBody": "Voer het wachtwoord in zodat het synchroniseren doorgaat.",
+    "screenshots": "Schermafbeeldingen",
+    "allowScreenshots": "Schermafbeeldingen toestaan",
+    "allowScreenshotsHint": "Met een vergrendeling verbergt de app zich voor schermafbeeldingen en recente apps. Zet dit aan om ze toch toe te staan.",
+    "enterCurrent": "Huidig wachtwoord",
+    "slowHint": "Dit duurt met opzet een paar seconden: het wachtwoord wordt met scrypt gerekt, dus raden is ook traag."
   },
   "settings": {
     "title": "Instellingen",
