@@ -9,6 +9,7 @@ export const TASK = 'osb-background-work';
 const ENABLED = 'background.enabled';
 const LAST_RUN = 'background.lastRunAt';
 const LAST_WORK = 'background.lastWorkAt';
+const AUTO_BACKUP = 'background.autoBackup';
 
 TaskManager.defineTask(TASK, async () => {
   try {
@@ -37,6 +38,12 @@ export const lastBackgroundRun = (): Promise<string | null> =>
 
 export const lastBackgroundWork = (): Promise<string | null> =>
   readSetting(LAST_WORK);
+
+export const autoBackupEnabled = async (): Promise<boolean> =>
+  (await readSetting(AUTO_BACKUP)) === 'true';
+
+export const setAutoBackup = (value: boolean): Promise<void> =>
+  writeSetting(AUTO_BACKUP, String(value));
 
 const start = async (): Promise<void> => {
   await BackgroundTask.registerTaskAsync(TASK, {

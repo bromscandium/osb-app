@@ -746,6 +746,9 @@
     "unavailable": "Android does not allow this app to work in the background.",
     "never": "Has not woken up yet",
     "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}"
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "enableBackup": "Keep a weekly copy"
   }
 }

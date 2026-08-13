@@ -7,10 +7,12 @@ import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Text } from '@/components/ui/Text';
 import { backgroundJobList } from '../domain/jobs';
 import {
+  autoBackupEnabled,
   backgroundAvailable,
   backgroundEnabled,
   lastBackgroundRun,
   lastBackgroundWork,
+  setAutoBackup,
   setBackgroundEnabled,
 } from '../register';
 
@@ -27,6 +29,7 @@ export const BackgroundSection = () => {
       enabled: await backgroundEnabled(),
       lastRun: await lastBackgroundRun(),
       lastWork: await lastBackgroundWork(),
+      autoBackup: await autoBackupEnabled(),
     }),
   });
 
@@ -55,6 +58,18 @@ export const BackgroundSection = () => {
           disabled={data?.available === false}
           onValueChange={(value) => {
             void setBackgroundEnabled(value).then(() =>
+              queryClient.invalidateQueries({ queryKey: KEY }),
+            );
+          }}
+        />
+
+        <ToggleRow
+          label={t('background.enableBackup')}
+          hint={t('background.backupHint')}
+          value={data?.autoBackup ?? false}
+          disabled={!data?.enabled}
+          onValueChange={(value) => {
+            void setAutoBackup(value).then(() =>
               queryClient.invalidateQueries({ queryKey: KEY }),
             );
           }}

@@ -13,9 +13,12 @@ import { presentNotice } from '@/lib/notify/local';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import type { BudgetStage } from '@/features/budgets/domain/alerts';
-import type { BackgroundReport } from './domain/jobs';
+import { createBackup } from '@/features/data/domain/backups';
+import { dueForBackup, type BackgroundReport } from './domain/jobs';
 
 const SEEN = 'budgets.seenStages';
+const AUTO_BACKUP = 'background.autoBackup';
+const LAST_BACKUP = 'background.lastBackupAt';
 
 const readSeen = async (): Promise<Record<string, BudgetStage>> => {
   const stored = await readSetting(SEEN);
@@ -75,6 +78,16 @@ const checkBudgets = async (now: Date): Promise<number> => {
   return alerted;
 };
 
+const keepACopy = async (now: Date): Promise<boolean> => {
+  if ((await readSetting(AUTO_BACKUP)) !== 'true') return false;
+  if (!dueForBackup(await readSetting(LAST_BACKUP), now)) return false;
+
+  await createBackup(null);
+  await writeSetting(LAST_BACKUP, now.toISOString());
+
+  return true;
+};
+
 export const runBackgroundWork = async (
   now = new Date(),
 ): Promise<BackgroundReport> => {
@@ -91,6 +104,7 @@ export const runBackgroundWork = async (
 
   const summary = await postDueRecurrences(now, table, baseCurrency);
   const alerted = await checkBudgets(now);
+  const backedUp = await keepACopy(now);
 
-  return { posted: summary.posted, alerted, ratesRefreshed };
+  return { posted: summary.posted, alerted, ratesRefreshed, backedUp };
 };
