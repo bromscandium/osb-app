@@ -53,3 +53,27 @@ describe('a backup under a password', () => {
     expect(plainName('ledger.osb')).toBe('ledger.osb');
   });
 });
+
+describe('a backup larger than one chunk of base64', () => {
+  const megabytes = (count: number): Uint8Array => {
+    const bytes = new Uint8Array(count * 1024 * 1024);
+
+    for (let index = 0; index < bytes.length; index += 977) {
+      bytes[index] = index % 251;
+    }
+
+    return bytes;
+  };
+
+  it('survives a round trip at four megabytes', () => {
+    const bytes = megabytes(4);
+    const opened = openWithPassword(
+      sealWithPassword(bytes, 'hunter2'),
+      'hunter2',
+    );
+
+    expect(opened?.length).toBe(bytes.length);
+    expect(opened?.[977]).toBe(bytes[977]);
+    expect(opened?.[bytes.length - 1]).toBe(bytes[bytes.length - 1]);
+  });
+});

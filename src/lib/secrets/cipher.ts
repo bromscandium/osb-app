@@ -11,8 +11,17 @@ const SCRYPT = { N: 2 ** 15, r: 8, p: 1, dkLen: KEY_BYTES };
 const toBytes = (text: string): Uint8Array =>
   Uint8Array.from(text, (character) => character.charCodeAt(0));
 
-export const toBase64 = (bytes: Uint8Array): string =>
-  btoa(String.fromCharCode(...bytes));
+const CHUNK = 32_768;
+
+export const toBase64 = (bytes: Uint8Array): string => {
+  let binary = '';
+
+  for (let start = 0; start < bytes.length; start += CHUNK) {
+    binary += String.fromCharCode(...bytes.subarray(start, start + CHUNK));
+  }
+
+  return btoa(binary);
+};
 
 export const fromBase64 = (text: string): Uint8Array => toBytes(atob(text));
 
