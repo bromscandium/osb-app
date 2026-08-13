@@ -60,6 +60,7 @@ const NewTransactionScreen = () => {
               note: part.note,
             })),
             useRatesStore.getState().table,
+            baseCurrency,
           );
           leave();
         }}
@@ -70,6 +71,7 @@ const NewTransactionScreen = () => {
             values,
             payeeName,
             useRatesStore.getState().table,
+            baseCurrency,
           );
           await setTransactionTags(id, tagIds);
           leave();

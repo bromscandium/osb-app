@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { inAccountCurrency } from '@/features/transactions/domain/account-amount';
+import {
+  frozenMoney,
+  inAccountCurrency,
+} from '@/features/transactions/domain/account-amount';
 import { fromMicros, toMicros } from '@/lib/money';
 
 const held = (input: Parameters<typeof inAccountCurrency>[0]) =>
@@ -75,5 +78,52 @@ describe('inAccountCurrency', () => {
         }),
       ),
     ).toBe(true);
+  });
+});
+
+describe('frozenMoney', () => {
+  const rates: Record<string, number> = { EUR: 1, UAH: 48.5 };
+  const base = {
+    amount: toMicros(-100),
+    currency: 'UAH',
+    baseCurrency: 'EUR',
+    accountCurrency: 'UAH',
+    counterCurrency: null,
+    rateTo: (currency: string) => (rates[currency] ?? 1) / rates.UAH!,
+  };
+
+  it('keeps the rate to the base currency, which nothing used to write', () => {
+    expect(frozenMoney(base).fxRate).toBeCloseTo(1 / 48.5, 6);
+  });
+
+  it('leaves the rate at one when the money is already the base', () => {
+    expect(
+      frozenMoney({ ...base, currency: 'EUR', accountCurrency: 'EUR' }).fxRate,
+    ).toBe(1);
+  });
+
+  it('converts back to the base currency exactly', () => {
+    const money = frozenMoney(base);
+
+    expect(fromMicros(money.accountAmount) * money.fxRate).toBeCloseTo(
+      -100 / 48.5,
+      6,
+    );
+  });
+
+  it('credits the other side of a transfer, sign flipped', () => {
+    const money = frozenMoney({ ...base, counterCurrency: 'UAH' });
+
+    expect(fromMicros(money.counterAmount ?? toMicros(0))).toBe(100);
+  });
+
+  it('leaves no counter amount when there is no other side', () => {
+    expect(frozenMoney(base).counterAmount).toBeNull();
+  });
+
+  it('holds the account amount in the account’s own money', () => {
+    const money = frozenMoney({ ...base, accountCurrency: 'EUR' });
+
+    expect(fromMicros(money.accountAmount)).toBeCloseTo(-100 / 48.5, 4);
   });
 });

@@ -15,18 +15,17 @@ import { filterWhere } from '@/features/transactions/domain/where';
 import type { TransactionValues } from '@/features/transactions/domain/draft';
 import { microsFromRaw, type Micros } from '@/lib/money';
 import { newId } from '@/lib/id';
-import { inAccountCurrency } from '@/features/transactions/domain/account-amount';
+import {
+  frozenMoney,
+  type FrozenMoney,
+} from '@/features/transactions/domain/account-amount';
 import { rateBetween, type RateTable } from '@/features/rates/domain/api';
-
-interface Held {
-  accountAmount: Micros;
-  counterAmount: Micros | null;
-}
 
 const heldAmounts = async (
   values: TransactionValues,
   table: RateTable | null,
-): Promise<Held> => {
+  baseCurrency: string,
+): Promise<FrozenMoney> => {
   const ids = [values.accountId, values.counterAccountId].filter(
     (id): id is string => Boolean(id),
   );
@@ -37,31 +36,18 @@ const heldAmounts = async (
     .where(inArray(accounts.id, ids));
 
   const currencyOf = new Map(held.map((row) => [row.id, row.currency]));
-  const own = currencyOf.get(values.accountId) ?? values.currency;
-  const counter = values.counterAccountId
-    ? (currencyOf.get(values.counterAccountId) ?? values.currency)
-    : null;
 
-  const rateTo = (currency: string) =>
-    values.rate ?? rateBetween(values.currency, currency, table);
-
-  return {
-    accountAmount: inAccountCurrency({
-      amount: values.amount,
-      currency: values.currency,
-      accountCurrency: own,
-      rate: rateTo(own),
-    }),
-    counterAmount:
-      counter === null
-        ? null
-        : inAccountCurrency({
-            amount: -Number(values.amount),
-            currency: values.currency,
-            accountCurrency: counter,
-            rate: rateTo(counter),
-          }),
-  };
+  return frozenMoney({
+    amount: Number(values.amount),
+    currency: values.currency,
+    baseCurrency,
+    accountCurrency: currencyOf.get(values.accountId) ?? values.currency,
+    counterCurrency: values.counterAccountId
+      ? (currencyOf.get(values.counterAccountId) ?? values.currency)
+      : null,
+    rateTo: (currency) =>
+      values.rate ?? rateBetween(values.currency, currency, table),
+  });
 };
 
 const LIST_COLUMNS = {
@@ -227,7 +213,8 @@ const resolvePayee = async (name: string | null): Promise<string | null> => {
 export const createTransaction = async (
   values: TransactionValues,
   payeeName: string | null,
-  table: RateTable | null = null,
+  table: RateTable | null,
+  baseCurrency: string,
 ): Promise<string> => {
   const id = newId();
 
@@ -235,7 +222,7 @@ export const createTransaction = async (
     id,
     type: values.type,
     amount: values.amount,
-    ...(await heldAmounts(values, table)),
+    ...(await heldAmounts(values, table, baseCurrency)),
     currency: values.currency,
     occurredAt: values.occurredAt,
     accountId: values.accountId,
@@ -255,7 +242,8 @@ export const createSplitTransaction = async (
   values: TransactionValues,
   payeeName: string | null,
   parts: readonly { categoryId: string | null; amount: Micros; note: string }[],
-  table: RateTable | null = null,
+  table: RateTable | null,
+  baseCurrency: string,
 ): Promise<string> => {
   const splitGroupId = newId();
   const payeeId = await resolvePayee(payeeName);
@@ -268,7 +256,7 @@ export const createSplitTransaction = async (
       id: newId(),
       type: values.type,
       amount,
-      ...(await heldAmounts({ ...values, amount }, table)),
+      ...(await heldAmounts({ ...values, amount }, table, baseCurrency)),
       currency: values.currency,
       occurredAt: values.occurredAt,
       accountId: values.accountId,
@@ -290,14 +278,15 @@ export const updateTransaction = async (
   id: string,
   values: TransactionValues,
   payeeName: string | null,
-  table: RateTable | null = null,
+  table: RateTable | null,
+  baseCurrency: string,
 ): Promise<void> => {
   await db
     .update(transactions)
     .set({
       type: values.type,
       amount: values.amount,
-      ...(await heldAmounts(values, table)),
+      ...(await heldAmounts(values, table, baseCurrency)),
       currency: values.currency,
       occurredAt: values.occurredAt,
       accountId: values.accountId,

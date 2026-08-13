@@ -16,3 +16,40 @@ export const inAccountCurrency = (input: AccountAmountInput): Micros => {
 
   return microsFromRaw(Math.round(input.amount * rate));
 };
+
+export interface FrozenMoneyInput {
+  amount: number;
+  currency: string;
+  baseCurrency: string;
+  accountCurrency: string;
+  counterCurrency: string | null;
+  rateTo: (currency: string) => number;
+}
+
+export interface FrozenMoney {
+  accountAmount: Micros;
+  counterAmount: Micros | null;
+  fxRate: number;
+}
+
+export const frozenMoney = (input: FrozenMoneyInput): FrozenMoney => ({
+  accountAmount: inAccountCurrency({
+    amount: input.amount,
+    currency: input.currency,
+    accountCurrency: input.accountCurrency,
+    rate: input.rateTo(input.accountCurrency),
+  }),
+  counterAmount:
+    input.counterCurrency === null
+      ? null
+      : inAccountCurrency({
+          amount: -input.amount,
+          currency: input.currency,
+          accountCurrency: input.counterCurrency,
+          rate: input.rateTo(input.counterCurrency),
+        }),
+  fxRate:
+    input.currency.toUpperCase() === input.baseCurrency.toUpperCase()
+      ? 1
+      : input.rateTo(input.baseCurrency),
+});
