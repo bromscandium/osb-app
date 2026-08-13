@@ -56,6 +56,4 @@ export const dotsFor = (entered: number, expected: number | null): Dots => {
 export const readyToSubmit = (
   entered: string,
   expected: number | null,
-  minimum: number,
-): boolean =>
-  expected === null ? entered.length >= minimum : entered.length === expected;
+): boolean => expected !== null && entered.length === expected;

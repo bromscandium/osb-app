@@ -19,7 +19,7 @@ const SCRYPT = { ...SCRYPT_DEFAULTS, dkLen: KEY_BYTES };
 const toBytes = (text: string): Uint8Array =>
   Uint8Array.from(text, (character) => character.charCodeAt(0));
 
-const CHUNK = 32_768;
+const CHUNK = 4_096;
 
 export const toBase64 = (bytes: Uint8Array): string => {
   let binary = '';

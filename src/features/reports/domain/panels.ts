@@ -5,7 +5,10 @@ export interface Weighed {
 }
 
 export const widestOf = (entries: readonly Weighed[]): number =>
-  Math.max(1, ...entries.map((entry) => Math.abs(Number(entry.total))));
+  entries.reduce(
+    (widest, entry) => Math.max(widest, Math.abs(Number(entry.total))),
+    1,
+  );
 
 export const shareOf = (entry: Weighed, widest: number): number =>
   Math.abs(Number(entry.total)) / widest;

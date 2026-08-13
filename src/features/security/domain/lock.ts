@@ -193,6 +193,12 @@ export const clearAttempts = async (): Promise<void> => {
   ]);
 };
 
+export const rememberSecretLength = async (length: number): Promise<void> => {
+  if ((await readSecret(KEYS.length)) === null) {
+    await putSecret(KEYS.length, String(length));
+  }
+};
+
 export const setScreenshots = (policy: ScreenshotPolicy): Promise<void> =>
   putSecret(KEYS.screenshots, policy);
 

@@ -65,13 +65,13 @@ describe('dotsFor', () => {
 
 describe('readyToSubmit', () => {
   it('waits for exactly the stored length', () => {
-    expect(readyToSubmit('12345', 6, 6)).toBe(false);
-    expect(readyToSubmit('123456', 6, 6)).toBe(true);
-    expect(readyToSubmit('1234567', 6, 6)).toBe(false);
+    expect(readyToSubmit('12345', 6)).toBe(false);
+    expect(readyToSubmit('123456', 6)).toBe(true);
+    expect(readyToSubmit('1234567', 6)).toBe(false);
   });
 
-  it('falls back to the minimum when nothing was stored', () => {
-    expect(readyToSubmit('12345', null, 6)).toBe(false);
-    expect(readyToSubmit('123456', null, 6)).toBe(true);
+  it('never guesses when the length was never stored', () => {
+    expect(readyToSubmit('123456', null)).toBe(false);
+    expect(readyToSubmit('12345678', null)).toBe(false);
   });
 });

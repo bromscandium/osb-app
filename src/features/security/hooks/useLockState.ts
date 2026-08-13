@@ -6,6 +6,7 @@ import {
   authenticate,
   getLockSettings,
   readAttempts,
+  rememberSecretLength,
   verifySecret,
   type LockSettings,
 } from '../domain/lock';
@@ -92,6 +93,8 @@ export const useLockState = (): LockState => {
     setShare(null);
 
     if (accepted) {
+      await rememberSecretLength(secret.length);
+
       setError(false);
       setWait(0);
       setLocked(false);

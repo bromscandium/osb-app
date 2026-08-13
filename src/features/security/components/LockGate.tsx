@@ -53,7 +53,7 @@ export const LockGate = ({ children }: Props) => {
     const next = pressed(secret, key);
     setSecret(next);
 
-    if (readyToSubmit(next, settings.length, minimumLength('pin'))) {
+    if (readyToSubmit(next, settings.length)) {
       void submit(next);
     }
   };
@@ -115,13 +115,25 @@ export const LockGate = ({ children }: Props) => {
           <SlowWork share={share} />
 
           {numeric ? (
-            <PinPad
-              biometrics={settings.biometricsEnabled}
-              disabled={busy || wait > 0}
-              eraseLabel={t('security.erase')}
-              biometricsLabel={t('security.useBiometrics')}
-              onKey={press}
-            />
+            <>
+              <PinPad
+                biometrics={settings.biometricsEnabled}
+                disabled={busy || wait > 0}
+                eraseLabel={t('security.erase')}
+                biometricsLabel={t('security.useBiometrics')}
+                onKey={press}
+              />
+
+              {settings.length === null ? (
+                <Button
+                  label={t('security.unlock')}
+                  disabled={
+                    wait > 0 || busy || secret.length < minimumLength('pin')
+                  }
+                  onPress={() => void submit(secret)}
+                />
+              ) : null}
+            </>
           ) : (
             <>
               <Button
