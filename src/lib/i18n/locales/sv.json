@@ -123,6 +123,7 @@
     "baseRate": "Kurs mot basvalutan",
     "currencyChanged": "Valutan är nu {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Byt riktning",
     "attachments": "Kvitton",
     "addPhoto": "Lägg till ett foto",
     "removePhoto": "Ta bort fotot",

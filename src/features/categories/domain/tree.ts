@@ -69,6 +69,8 @@ export interface ParentChoice {
   id: string;
   name: string;
   depth: number;
+  icon: string | null;
+  color: string | null;
 }
 
 export const parentChoices = (
@@ -95,16 +97,20 @@ export const parentChoices = (
       ? (childrenByParent.get(parent.id) ?? [])
       : visible.filter((category) => !category.parentId);
 
-    return level
-      .sort(bySortOrder)
-      .flatMap((category) =>
-        category.id === excludeId
-          ? []
-          : [
-              { id: category.id, name: category.name, depth },
-              ...walk(category, depth + 1),
-            ],
-      );
+    return level.sort(bySortOrder).flatMap((category) =>
+      category.id === excludeId
+        ? []
+        : [
+            {
+              id: category.id,
+              name: category.name,
+              depth,
+              icon: category.icon,
+              color: category.color,
+            },
+            ...walk(category, depth + 1),
+          ],
+    );
   };
 
   return walk(null, 1);
@@ -114,6 +120,8 @@ export interface CategoryOption {
   value: string;
   label: string;
   hint?: string;
+  icon?: string | null;
+  color?: string | null;
 }
 
 export interface CategoryOptionSettings {
@@ -139,6 +147,8 @@ export const categoryOptions = (
     value: choice.id,
     label: `${INDENT.repeat((choice.depth - 1) * 2)}${label(choice.id, choice.name)}`,
     hint: settings.hintFor?.(choice),
+    icon: choice.icon,
+    color: choice.color,
   }));
 
   if (settings.noneValue === undefined) return choices;

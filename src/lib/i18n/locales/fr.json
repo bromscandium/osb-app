@@ -123,6 +123,7 @@
     "baseRate": "Taux vers la devise de base",
     "currencyChanged": "La devise est maintenant {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Inverser le sens",
     "attachments": "Justificatifs",
     "addPhoto": "Ajouter une photo",
     "removePhoto": "Retirer la photo",

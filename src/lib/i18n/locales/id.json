@@ -123,6 +123,7 @@
     "baseRate": "Kurs ke mata uang dasar",
     "currencyChanged": "Mata uang sekarang {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Balik arah",
     "attachments": "Struk",
     "addPhoto": "Tambah foto",
     "removePhoto": "Hapus foto",

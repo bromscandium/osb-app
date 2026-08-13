@@ -123,6 +123,7 @@
     "baseRate": "Kurs zur Basiswährung",
     "currencyChanged": "Währung ist jetzt {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Richtung tauschen",
     "attachments": "Belege",
     "addPhoto": "Foto hinzufügen",
     "removePhoto": "Foto entfernen",

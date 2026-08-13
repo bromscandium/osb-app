@@ -123,6 +123,7 @@
     "baseRate": "Курс да базавай валюты",
     "currencyChanged": "Валюта цяпер {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Змяніць напрамак",
     "attachments": "Здымкі",
     "addPhoto": "Дадаць здымак",
     "removePhoto": "Прыбраць здымак",

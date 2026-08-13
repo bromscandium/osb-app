@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import {
   appliedRate,
+  invertText,
   rateResolver,
   rateTargets,
   rateText,
@@ -150,5 +151,22 @@ describe('rateResolver', () => {
     });
 
     expect(rate('UAH')).toBe(99);
+  });
+});
+
+describe('invertText', () => {
+  it('turns one direction into the other', () => {
+    expect(invertText('0.019231')).toBe('51.999376');
+    expect(invertText('52')).toBe('0.019231');
+  });
+
+  it('reads a comma the way a keyboard writes it', () => {
+    expect(invertText('0,5')).toBe('2');
+  });
+
+  it('has nothing to say about nothing', () => {
+    expect(invertText('')).toBe('');
+    expect(invertText('0')).toBe('');
+    expect(invertText('-2')).toBe('');
   });
 });

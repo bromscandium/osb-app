@@ -123,6 +123,7 @@
     "baseRate": "Árfolyam az alapdevizához",
     "currencyChanged": "A pénznem most {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Irány megfordítása",
     "attachments": "Bizonylatok",
     "addPhoto": "Fotó hozzáadása",
     "removePhoto": "Fotó eltávolítása",

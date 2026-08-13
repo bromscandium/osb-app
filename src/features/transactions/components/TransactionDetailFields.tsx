@@ -107,10 +107,10 @@ export const TransactionDetailFields = ({
       {targets.account ? (
         <RateField
           label={t('transactions.rate')}
-          hint={t('transactions.rateHint', {
-            from: form.currency,
-            to: targets.account,
-          })}
+          from={form.currency}
+          to={targets.account}
+          hintFor={(from, to) => t('transactions.rateHint', { from, to })}
+          swapLabel={t('transactions.swapRate')}
           value={form.rate}
           placeholder={rateText(suggestedRate)}
           fetchLabel={t('rates.refresh')}
@@ -125,10 +125,10 @@ export const TransactionDetailFields = ({
       {targets.base ? (
         <RateField
           label={t('transactions.baseRate')}
-          hint={t('transactions.rateHint', {
-            from: form.currency,
-            to: targets.base,
-          })}
+          from={form.currency}
+          to={targets.base}
+          hintFor={(from, to) => t('transactions.rateHint', { from, to })}
+          swapLabel={t('transactions.swapRate')}
           value={form.baseRate}
           placeholder={rateText(suggestedBaseRate)}
           fetchLabel={t('rates.refresh')}

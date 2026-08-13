@@ -123,6 +123,7 @@
     "baseRate": "Kurz k základní měně",
     "currencyChanged": "Měna je nyní {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Otočit směr",
     "attachments": "Přílohy",
     "addPhoto": "Přidat fotku",
     "removePhoto": "Odebrat fotku",

@@ -123,6 +123,7 @@
     "baseRate": "Tasa a la moneda base",
     "currencyChanged": "La moneda ahora es {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Invertir la dirección",
     "attachments": "Recibos",
     "addPhoto": "Añadir una foto",
     "removePhoto": "Quitar la foto",

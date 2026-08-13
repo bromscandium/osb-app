@@ -123,6 +123,7 @@
     "baseRate": "आधार मुद्रा के लिए दर",
     "currencyChanged": "अब मुद्रा {{currency}} है",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "दिशा बदलें",
     "attachments": "रसीदें",
     "addPhoto": "फ़ोटो जोड़ें",
     "removePhoto": "फ़ोटो हटाएँ",

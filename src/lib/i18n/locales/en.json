@@ -123,6 +123,7 @@
     "baseRate": "Rate to base currency",
     "currencyChanged": "Currency is now {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Swap the direction",
     "attachments": "Receipts",
     "addPhoto": "Add a photo",
     "removePhoto": "Remove the photo",

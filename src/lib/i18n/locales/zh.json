@@ -123,6 +123,7 @@
     "baseRate": "对基准货币的汇率",
     "currencyChanged": "货币现在是 {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "切换方向",
     "attachments": "票据",
     "addPhoto": "添加照片",
     "removePhoto": "移除照片",

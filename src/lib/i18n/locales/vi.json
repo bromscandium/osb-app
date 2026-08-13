@@ -123,6 +123,7 @@
     "baseRate": "Tỷ giá sang tiền tệ cơ sở",
     "currencyChanged": "Tiền tệ hiện là {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Đổi chiều",
     "attachments": "Hóa đơn",
     "addPhoto": "Thêm ảnh",
     "removePhoto": "Xóa ảnh",

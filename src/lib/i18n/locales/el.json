@@ -123,6 +123,7 @@
     "baseRate": "Ισοτιμία προς το βασικό νόμισμα",
     "currencyChanged": "Το νόμισμα είναι τώρα {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Αλλαγή κατεύθυνσης",
     "attachments": "Συνημμένα",
     "addPhoto": "Προσθήκη φωτογραφίας",
     "removePhoto": "Αφαίρεση φωτογραφίας",

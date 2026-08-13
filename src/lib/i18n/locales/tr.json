@@ -123,6 +123,7 @@
     "baseRate": "Ana para birimine kur",
     "currencyChanged": "Para birimi artık {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Yönü değiştir",
     "attachments": "Fişler",
     "addPhoto": "Fotoğraf ekle",
     "removePhoto": "Fotoğrafı kaldır",

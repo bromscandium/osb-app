@@ -123,6 +123,7 @@
     "baseRate": "Курс до базової валюти",
     "currencyChanged": "Валюта тепер {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Змінити напрямок",
     "attachments": "Чеки",
     "addPhoto": "Додати знімок",
     "removePhoto": "Прибрати знімок",

@@ -123,6 +123,7 @@
     "baseRate": "Curs către moneda de bază",
     "currencyChanged": "Moneda este acum {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Schimbă direcția",
     "attachments": "Chitanțe",
     "addPhoto": "Adaugă o poză",
     "removePhoto": "Elimină poza",

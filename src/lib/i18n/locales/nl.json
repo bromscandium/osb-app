@@ -123,6 +123,7 @@
     "baseRate": "Koers naar basisvaluta",
     "currencyChanged": "Valuta is nu {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Richting omdraaien",
     "attachments": "Bonnen",
     "addPhoto": "Foto toevoegen",
     "removePhoto": "Foto verwijderen",

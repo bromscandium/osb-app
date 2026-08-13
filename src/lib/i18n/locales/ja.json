@@ -123,6 +123,7 @@
     "baseRate": "基準通貨への為替レート",
     "currencyChanged": "通貨は {{currency}} になりました",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "向きを入れ替える",
     "attachments": "レシート",
     "addPhoto": "写真を追加",
     "removePhoto": "写真を削除",

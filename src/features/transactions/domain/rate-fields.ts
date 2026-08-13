@@ -60,3 +60,9 @@ export const rateResolver =
 
 export const appliedRate = (amount: number, converted: number): number =>
   amount === 0 ? 0 : Math.abs(converted / amount);
+
+export const invertText = (text: string): string => {
+  const value = Number(text.replace(',', '.'));
+
+  return Number.isFinite(value) && value > 0 ? rateText(1 / value) : '';
+};
