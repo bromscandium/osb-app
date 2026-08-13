@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useNavigation } from 'expo-router';
 
 import { useNavigationStore } from '@/store/navigation';
 
@@ -10,4 +11,14 @@ export const useReportTabIndex = (index: number): void => {
   useEffect(() => {
     setAtFirstTab(index === 0);
   }, [index, setAtFirstTab]);
+};
+
+export const useEdgeSwipeOnly = (): void => {
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    navigation.setOptions({ swipeEdgeWidth: EDGE_SWIPE_WIDTH });
+
+    return () => navigation.setOptions({ swipeEdgeWidth: undefined });
+  }, [navigation]);
 };
