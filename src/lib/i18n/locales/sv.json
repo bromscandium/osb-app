@@ -513,7 +513,7 @@
     "entryPlaceholder": "kaffe 45 på stället i hörnet igår",
     "thinking": "Tänker…",
     "askPlaceholder": "hur mycket gick till mat förra månaden?",
-    "askPrivacy": "Det som lämnar enheten: perioden, dina summor och vad som gick till varje kategori och varje mottagare de senaste {{days}} dagarna. Ingen anteckning, inget konto, ingen enskild transaktion.",
+    "askPrivacy": "Det som lämnar enheten är din fråga och bara det assistenten bad om: summor för perioden du frågade om. Hela boken stannar här.",
     "send": "Skicka",
     "check": "Kolla",
     "chatEmpty": "Säg vad du gjort av med, eller fråga vart det tog vägen.",

@@ -1,4 +1,4 @@
-import { answerPrompt, answerSystem, type LedgerDigest } from './answer';
+import { answerSystem } from './answer';
 import {
   AUTO_RULE,
   sendsDigest,
@@ -12,7 +12,6 @@ import { toolRules } from './tools';
 export interface AskingFor {
   mode: ChatMode;
   context: EntryContext;
-  digest: LedgerDigest;
   question: string;
   history?: readonly Said[];
 }
@@ -32,9 +31,7 @@ export const systemFor = (asking: AskingFor): string => {
 
 export const userFor = (asking: AskingFor): string => {
   const earlier = historyText(asking.history ?? []);
-  const asked = sendsDigest(asking.mode)
-    ? answerPrompt(asking.digest, asking.question)
-    : asking.question;
+  const asked = asking.question;
 
   return earlier ? [earlier, '', asked].join('\n') : asked;
 };

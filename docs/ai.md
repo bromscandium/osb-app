@@ -148,6 +148,11 @@ for what it needs; the query runs on the device and only its answer leaves.
     spendingByCategory {"from": "…", "to": "…"}
     accountBalances    {}
 
+Nothing is attached to the question. A ninety-day summary used to ride along
+with every one, which was two sources for the same figures: the summary always
+covered ninety days while a tool covers the period actually asked about, so the
+two disagreed by design and the model picked whichever sat closer. It is gone.
+
 Sending the whole ledger would be about thirty thousand tokens a question on a
 two-thousand-row file. The cost is small; the objections are not. Every
 question would carry the entire ledger off the device, and a model asked to add

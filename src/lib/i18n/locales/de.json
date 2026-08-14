@@ -513,7 +513,7 @@
     "entryPlaceholder": "kaffee 45 im laden an der ecke gestern",
     "thinking": "Denkt nach …",
     "askPlaceholder": "wie viel ging letzten monat für essen drauf?",
-    "askPrivacy": "Was das Gerät verlässt: der Zeitraum, Ihre Summen und was in den letzten {{days}} Tagen auf jede Kategorie und jeden Empfänger entfiel. Keine Notiz, kein Konto, keine einzelne Buchung.",
+    "askPrivacy": "Das Gerät verlässt deine Frage und nur das, worum der Assistent gebeten hat: Summen für den erfragten Zeitraum. Das ganze Buch bleibt hier.",
     "send": "Senden",
     "check": "Prüfen",
     "chatEmpty": "Sag, was du ausgegeben hast, oder frag, wohin es ging.",

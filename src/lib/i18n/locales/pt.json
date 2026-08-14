@@ -516,7 +516,7 @@
     "entryPlaceholder": "café 45 no sítio da esquina ontem",
     "thinking": "A pensar…",
     "askPlaceholder": "quanto foi para comida no mês passado?",
-    "askPrivacy": "O que sai do dispositivo: o período, os seus totais e quanto foi para cada categoria e cada beneficiário nos últimos {{days}} dias. Sem nota, sem conta, sem nenhuma transação isolada.",
+    "askPrivacy": "Do dispositivo sai a sua pergunta e apenas o que o assistente pediu: totais do período em causa. O livro inteiro fica aqui.",
     "send": "Enviar",
     "check": "Verificar",
     "chatEmpty": "Diga o que gastou, ou pergunte para onde foi.",

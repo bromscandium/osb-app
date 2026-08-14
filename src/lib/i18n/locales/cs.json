@@ -519,7 +519,7 @@
     "entryPlaceholder": "káva 45 v podniku na rohu včera",
     "thinking": "Přemýšlí…",
     "askPlaceholder": "kolik šlo minulý měsíc na jídlo?",
-    "askPrivacy": "Co opouští zařízení: období, vaše součty a kolik připadlo na každou kategorii a každého příjemce za posledních {{days}} dní. Bez poznámky, bez účtu, bez jediné transakce.",
+    "askPrivacy": "Zařízení opouští tvá otázka a jen to, co si asistent vyžádal: součty za období, na které ses ptal. Celá kniha zůstává tady.",
     "send": "Odeslat",
     "check": "Zkontrolovat",
     "chatEmpty": "Řekni, co jsi utratil, nebo se zeptej, kam to šlo.",

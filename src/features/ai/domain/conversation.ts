@@ -2,11 +2,6 @@ import { readReply, type Reply } from './tools';
 
 export const MOST_ROUNDS = 4;
 
-export interface Round {
-  reply: string;
-  answer: string | null;
-}
-
 export interface Asker {
   ask: (user: string) => Promise<string | null>;
   run: (reply: Reply) => string;

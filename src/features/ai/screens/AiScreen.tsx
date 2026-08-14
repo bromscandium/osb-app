@@ -9,7 +9,7 @@ import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
-import { ChatPanel, DIGEST_DAYS } from '@/features/ai/components/ChatPanel';
+import { ChatPanel } from '@/features/ai/components/ChatPanel';
 import { VendorSection } from '@/features/ai/components/VendorSection';
 import { useTabEdgeSwipe } from '@/hooks/useDrawerSwipe';
 
@@ -48,9 +48,7 @@ const AiScreen = () => {
             <VendorSection />
 
             <Section title={t('ai.privacy')}>
-              <Text variant="caption">
-                {t('ai.askPrivacy', { days: DIGEST_DAYS })}
-              </Text>
+              <Text variant="caption">{t('ai.askPrivacy')}</Text>
               <Text variant="caption" className="pt-2">
                 {t('ai.privacyHint')}
               </Text>

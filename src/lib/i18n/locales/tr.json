@@ -513,7 +513,7 @@
     "entryPlaceholder": "kahve 45 köşedeki yerde dün",
     "thinking": "Düşünüyor…",
     "askPlaceholder": "geçen ay yemeğe ne kadar gitti?",
-    "askPrivacy": "Cihazdan çıkan: dönem, toplamlarınız ve son {{days}} günde her kategoriye ve her alıcıya ne kadar gittiği. Not yok, hesap yok, tek bir işlem yok.",
+    "askPrivacy": "Cihazdan çıkan şey sorunuz ve yalnızca asistanın istediğidir: sorduğunuz döneme ait toplamlar. Defterin tamamı burada kalır.",
     "send": "Gönder",
     "check": "Kontrol et",
     "chatEmpty": "Ne harcadığını söyle ya da nereye gittiğini sor.",

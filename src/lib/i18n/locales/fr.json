@@ -516,7 +516,7 @@
     "entryPlaceholder": "café 45 au bar du coin hier",
     "thinking": "Réflexion…",
     "askPlaceholder": "combien est parti en nourriture le mois dernier ?",
-    "askPrivacy": "Ce qui quitte l’appareil : la période, vos totaux et ce qui est allé à chaque catégorie et à chaque bénéficiaire sur les {{days}} derniers jours. Aucune note, aucun compte, aucune transaction isolée.",
+    "askPrivacy": "Ce qui quitte l’appareil, c’est votre question et seulement ce que l’assistant a demandé : des totaux pour la période concernée. Le registre entier reste ici.",
     "send": "Envoyer",
     "check": "Vérifier",
     "chatEmpty": "Dites ce que vous avez dépensé, ou demandez où c’est parti.",

@@ -516,7 +516,7 @@
     "entryPlaceholder": "caffè 45 al bar all’angolo ieri",
     "thinking": "Sta pensando…",
     "askPlaceholder": "quanto è andato in cibo il mese scorso?",
-    "askPrivacy": "Cosa lascia il dispositivo: il periodo, i tuoi totali e quanto è andato a ciascuna categoria e a ciascun beneficiario negli ultimi {{days}} giorni. Nessuna nota, nessun conto, nessuna singola transazione.",
+    "askPrivacy": "Dal dispositivo esce la tua domanda e solo ciò che l’assistente ha chiesto: i totali del periodo richiesto. L’intero registro resta qui.",
     "send": "Invia",
     "check": "Controlla",
     "chatEmpty": "Di’ cos’hai speso, o chiedi dov’è finito.",

@@ -21,7 +21,6 @@ import {
   type ChatMessage,
   type ChatMode,
 } from '@/features/ai/domain/chat';
-import { buildDigest } from '@/features/ai/domain/digest';
 import { readEntryReply } from '@/features/ai/domain/entry';
 import { systemFor, userFor } from '@/features/ai/domain/prompt';
 import { FAILURE_LABELS } from '@/features/banks/domain/sync';
@@ -37,8 +36,6 @@ import { converse } from '../domain/conversation';
 import { runTool } from '../domain/tool-answers';
 
 const MAX_TOKENS = 600;
-export const DIGEST_DAYS = 90;
-const DAY_MS = 86_400_000;
 
 export const ChatPanel = () => {
   const { t, i18n } = useTranslation();
@@ -102,13 +99,6 @@ export const ChatPanel = () => {
           message.from === 'you' ? ('you' as const) : ('assistant' as const),
         text: message.text,
       })),
-      digest: buildDigest(rows ?? [], {
-        from: new Date(now.getTime() - DIGEST_DAYS * DAY_MS).toISOString(),
-        to: now.toISOString(),
-        baseCurrency,
-        unnamed: t('common.none'),
-        question,
-      }),
     };
 
     let failure: string | null = null;

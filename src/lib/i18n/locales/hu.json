@@ -513,7 +513,7 @@
     "entryPlaceholder": "kávé 45 a sarki helyen tegnap",
     "thinking": "Gondolkodik…",
     "askPlaceholder": "mennyi ment ételre múlt hónapban?",
-    "askPrivacy": "Ami elhagyja az eszközt: az időszak, az összegeid, és hogy az elmúlt {{days}} napban mennyi ment az egyes kategóriákra és az egyes kedvezményezettekre. Megjegyzés nélkül, számla nélkül, egyetlen tranzakció nélkül.",
+    "askPrivacy": "Az eszközt a kérdésed hagyja el, és csak az, amit az asszisztens kért: összegek a kérdezett időszakra. A teljes főkönyv itt marad.",
     "send": "Küldés",
     "check": "Ellenőrzés",
     "chatEmpty": "Mondd el, mire költöttél, vagy kérdezd meg, hová ment.",

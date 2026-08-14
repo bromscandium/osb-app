@@ -513,7 +513,7 @@
     "entryPlaceholder": "koffie 45 in de tent op de hoek gisteren",
     "thinking": "Denkt na…",
     "askPlaceholder": "hoeveel ging er vorige maand naar eten?",
-    "askPrivacy": "Wat het toestel verlaat: de periode, je totalen en wat er de laatste {{days}} dagen naar elke categorie en elke begunstigde ging. Geen notitie, geen rekening, geen enkele losse transactie.",
+    "askPrivacy": "Wat het toestel verlaat is je vraag en alleen wat de assistent opvroeg: totalen voor de gevraagde periode. Het hele grootboek blijft hier.",
     "send": "Sturen",
     "check": "Nakijken",
     "chatEmpty": "Zeg wat je hebt uitgegeven, of vraag waar het heen ging.",

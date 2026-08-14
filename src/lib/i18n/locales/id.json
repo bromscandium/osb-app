@@ -510,7 +510,7 @@
     "entryPlaceholder": "kopi 45 di tempat sudut jalan kemarin",
     "thinking": "Sedang berpikir…",
     "askPlaceholder": "berapa yang habis untuk makan bulan lalu?",
-    "askPrivacy": "Yang meninggalkan perangkat: periodenya, total Anda, dan berapa yang masuk ke tiap kategori dan tiap penerima selama {{days}} hari terakhir. Tanpa catatan, tanpa rekening, tanpa satu pun transaksi tersendiri.",
+    "askPrivacy": "Yang meninggalkan perangkat adalah pertanyaanmu dan hanya yang diminta asisten: total untuk periode yang kamu tanyakan. Seluruh buku tetap di sini.",
     "send": "Kirim",
     "check": "Periksa",
     "chatEmpty": "Sebutkan apa yang Anda belanjakan, atau tanyakan ke mana perginya.",

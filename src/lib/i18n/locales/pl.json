@@ -519,7 +519,7 @@
     "entryPlaceholder": "kawa 45 w lokalu na rogu wczoraj",
     "thinking": "Myśli…",
     "askPlaceholder": "ile poszło na jedzenie w zeszłym miesiącu?",
-    "askPrivacy": "Co opuszcza urządzenie: okres, Twoje sumy i ile przypadło na każdą kategorię i każdego odbiorcę przez ostatnie {{days}} dni. Bez notatki, bez konta, bez pojedynczej transakcji.",
+    "askPrivacy": "Urządzenie opuszcza twoje pytanie i tylko to, o co poprosił asystent: sumy za okres, o który pytałeś. Cała księga zostaje tutaj.",
     "send": "Wyślij",
     "check": "Sprawdź",
     "chatEmpty": "Powiedz, co wydałeś, albo zapytaj, dokąd poszło.",
