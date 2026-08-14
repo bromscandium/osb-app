@@ -1,5 +1,5 @@
 import { fromMicros, microsFromRaw } from '@/lib/money';
-import type { LedgerDigest, SpendRow } from './answer';
+import type { LedgerDigest, MatchedRow, SpendRow } from './answer';
 
 export interface DigestRow {
   type: string;
@@ -16,7 +16,26 @@ export interface DigestSettings {
   to: string;
   baseCurrency: string;
   unnamed: string;
+  question?: string;
 }
+
+const SHORTEST_WORD = 3;
+const MOST_EXAMPLES = 12;
+
+export const wordsOf = (question: string): string[] => [
+  ...new Set(
+    question
+      .toLocaleLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter((word) => word.length >= SHORTEST_WORD),
+  ),
+];
+
+const haystack = (row: DigestRow, unnamed: string): string =>
+  [row.payeeName, row.categoryName, row.note, unnamed]
+    .filter(Boolean)
+    .join(' ')
+    .toLocaleLowerCase();
 
 const inBase = (row: DigestRow): number =>
   fromMicros(microsFromRaw(Math.round(row.amount * row.fxRate)));
@@ -30,6 +49,9 @@ export const buildDigest = (
 ): LedgerDigest => {
   const spent = new Map<string, number>();
   const paid = new Map<string, number>();
+  const asked = wordsOf(settings.question ?? '');
+  const matched: MatchedRow[] = [];
+  let matchedTotal = 0;
   let income = 0;
   let expense = 0;
 
@@ -54,6 +76,19 @@ export const buildDigest = (
       const trimmed = who.trim();
       paid.set(trimmed, (paid.get(trimmed) ?? 0) + Math.abs(value));
     }
+
+    if (asked.length > 0) {
+      const text = haystack(row, settings.unnamed);
+
+      if (asked.some((word) => text.includes(word))) {
+        matchedTotal += Math.abs(value);
+        matched.push({
+          name: row.payeeName ?? row.categoryName ?? row.note ?? name,
+          total: Math.abs(value),
+          occurredAt: row.occurredAt.slice(0, 10),
+        });
+      }
+    }
   }
 
   const ranked = (totals: Map<string, number>): SpendRow[] =>
@@ -69,5 +104,11 @@ export const buildDigest = (
     expense,
     byCategory: ranked(spent),
     byPayee: ranked(paid),
+    matched: {
+      words: asked,
+      count: matched.length,
+      total: matchedTotal,
+      rows: matched.sort((a, b) => b.total - a.total).slice(0, MOST_EXAMPLES),
+    },
   };
 };

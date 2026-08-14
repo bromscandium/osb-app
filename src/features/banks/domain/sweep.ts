@@ -23,7 +23,7 @@ export const sweepConnections = async (
   for (const connection of await connectionListQuery) {
     if (!connection.enabled) continue;
 
-    const held = await readCredentials(connection.id);
+    const held = await readCredentials(connection.id, connection.providerId);
 
     if (held.kind !== 'open') {
       if (held.kind === 'locked') report.locked += 1;

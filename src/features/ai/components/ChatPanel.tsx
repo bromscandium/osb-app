@@ -2,7 +2,7 @@ import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
+import { Animated, ScrollView, View } from 'react-native';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { useToast } from '@/components/overlays/Toast';
@@ -31,6 +31,7 @@ import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { newId } from '@/lib/id';
 import { cn } from '@/lib/cn';
 import { useFormattingStore } from '@/store/formatting';
+import { useKeyboardLift } from '@/hooks/useKeyboardLift';
 
 const MAX_TOKENS = 600;
 export const DIGEST_DAYS = 90;
@@ -51,6 +52,7 @@ export const ChatPanel = () => {
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const scroller = useRef<ScrollView>(null);
+  const { lift, room } = useKeyboardLift(0);
 
   const send = async () => {
     const question = said.trim();
@@ -97,6 +99,7 @@ export const ChatPanel = () => {
         to: now.toISOString(),
         baseCurrency,
         unnamed: t('common.none'),
+        question,
       }),
     };
 
@@ -206,7 +209,10 @@ export const ChatPanel = () => {
         ) : null}
       </ScrollView>
 
-      <View className={cn('flex-row items-end gap-2 py-2', LAYOUT.screenX)}>
+      <Animated.View
+        style={{ paddingBottom: room, transform: [{ translateY: lift }] }}
+        className={cn('flex-row items-end gap-2 pt-2', LAYOUT.screenX)}
+      >
         <View className="flex-1">
           <Input
             value={said}
@@ -223,7 +229,7 @@ export const ChatPanel = () => {
           disabled={busy || said.trim().length === 0}
           onPress={() => void send()}
         />
-      </View>
+      </Animated.View>
     </View>
   );
 };

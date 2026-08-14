@@ -67,7 +67,7 @@ export const ConnectionCard = ({ connection }: Props) => {
   const [removing, setRemoving] = useState(false);
 
   const credentials = async (): Promise<Record<string, string> | null> => {
-    const state = await readCredentials(connection.id);
+    const state = await readCredentials(connection.id, connection.providerId);
 
     if (state.kind === 'open') return { ...state.values };
 

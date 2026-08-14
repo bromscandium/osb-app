@@ -30,15 +30,25 @@ const parse = (text: string): Credentials => {
   }
 };
 
+const shared = (providerId: string): string => `banking.${providerId}`;
+
 export const readCredentials = async (
   connectionId: string,
+  providerId?: string,
 ): Promise<CredentialState> => {
   const state: KeyState = await readKey(slot(connectionId));
 
-  if (state.kind === 'empty') return { kind: 'empty' };
   if (state.kind === 'locked') return { kind: 'locked' };
+  if (state.kind !== 'empty')
+    return { kind: 'open', values: parse(state.value) };
+  if (!providerId) return { kind: 'empty' };
 
-  return { kind: 'open', values: parse(state.value) };
+  const fallback: KeyState = await readKey(shared(providerId));
+
+  if (fallback.kind === 'locked') return { kind: 'locked' };
+  if (fallback.kind === 'empty') return { kind: 'empty' };
+
+  return { kind: 'open', values: { token: fallback.value } };
 };
 
 export const writeCredentials = (
