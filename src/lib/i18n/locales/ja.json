@@ -907,6 +907,9 @@
     "whereRecurring": "Off: no recurring payment is set to post itself.",
     "whereBudgets": "Off: budget warnings are switched off in Notifications.",
     "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen."
+    "whereBackups": "Off: no interval is set on the copies screen.",
+    "connections": "銀行の接続",
+    "connectionsHint": "接続した銀行から新しい取引を取得します。",
+    "whereConnections": "「銀行」で銀行を接続してください"
   }
 }

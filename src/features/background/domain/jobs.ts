@@ -5,6 +5,7 @@ export const backgroundJobs = [
   'budgets',
   'rates',
   'backups',
+  'connections',
 ] as const;
 export type BackgroundJob = (typeof backgroundJobs)[number];
 
@@ -39,6 +40,12 @@ export const backgroundJobList: BackgroundJobEntry[] = [
     labelKey: 'background.backup',
     hintKey: 'background.backupHint',
     whereKey: 'background.whereBackups',
+  },
+  {
+    key: 'connections',
+    labelKey: 'background.connections',
+    hintKey: 'background.connectionsHint',
+    whereKey: 'background.whereConnections',
   },
 ];
 
@@ -117,19 +124,22 @@ export interface BackgroundReport {
   alerted: number;
   ratesRefreshed: boolean;
   backedUp: boolean;
+  synced: number;
 }
 
 export const didSomething = (report: BackgroundReport): boolean =>
   report.posted > 0 ||
   report.alerted > 0 ||
   report.ratesRefreshed ||
-  report.backedUp;
+  report.backedUp ||
+  report.synced > 0;
 
 export interface BackgroundDuties {
   backups: boolean;
   recurring: boolean;
   budgets: boolean;
   rates: boolean;
+  connections: boolean;
 }
 
 export const anyDuty = (duties: BackgroundDuties): boolean =>

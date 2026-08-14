@@ -1,6 +1,7 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
 import type {
   ExternalAccount,
+  ExternalTx,
   ProviderFailure,
   ProviderResult,
 } from '@/lib/providers/types';
@@ -63,7 +64,7 @@ export const syncConnection = async (
   const linked = await linkedAccountsQuery(settings.connectionId);
   const range = rangeEnding(settings.now, settings.days);
 
-  const total: RecordOutcome = { written: 0, skipped: 0, unlinked: 0 };
+  const collected = new Map<string, ExternalTx>();
 
   for (const account of linked) {
     if (!account.externalId) continue;
@@ -76,19 +77,17 @@ export const syncConnection = async (
 
     if (!result.ok) return { ok: false, failure: result.error.kind };
 
-    const outcome = await recordExternal(
-      settings.connectionId,
-      result.value,
-      settings.table,
-      settings.baseCurrency,
-    );
-
-    total.written += outcome.written;
-    total.skipped += outcome.skipped;
-    total.unlinked += outcome.unlinked;
+    for (const entry of result.value) collected.set(entry.externalId, entry);
   }
+
+  const outcome = await recordExternal(
+    settings.connectionId,
+    [...collected.values()],
+    settings.table,
+    settings.baseCurrency,
+  );
 
   await markConnectionSynced(settings.connectionId, settings.now.toISOString());
 
-  return { ok: true, outcome: total };
+  return { ok: true, outcome };
 };

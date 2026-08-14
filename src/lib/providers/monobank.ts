@@ -184,7 +184,7 @@ const call = async (
 export const monobank: AccountProvider = {
   id: MONOBANK_ID,
   displayName: 'Monobank',
-  capabilities: ['balances', 'transactions', 'webhook'],
+  capabilities: ['balances', 'transactions'],
   fields: [{ id: 'token', labelKey: 'connections.fieldToken', secret: true }],
 
   fetchAccounts: async (

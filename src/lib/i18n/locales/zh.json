@@ -907,6 +907,9 @@
     "whereRecurring": "Off: no recurring payment is set to post itself.",
     "whereBudgets": "Off: budget warnings are switched off in Notifications.",
     "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen."
+    "whereBackups": "Off: no interval is set on the copies screen.",
+    "connections": "银行连接",
+    "connectionsHint": "从已连接的银行取回新交易。",
+    "whereConnections": "在“银行”中连接一家银行"
   }
 }

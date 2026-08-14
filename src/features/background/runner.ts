@@ -17,6 +17,7 @@ import { createBackup } from '@/features/data/domain/backups';
 import { asRhythm, dueForBackup, type BackgroundReport } from './domain/jobs';
 import { heldPassword } from '@/features/data/domain/backup-password';
 import { uploadIfWanted } from '@/features/cloud/domain/upload';
+import { sweepConnections } from '@/features/banks/domain/sweep';
 
 const SEEN = 'budgets.seenStages';
 const AUTO_BACKUP = 'background.autoBackup';
@@ -106,9 +107,16 @@ export const runBackgroundWork = async (
 
   const table = useRatesStore.getState().table;
 
+  const swept = await sweepConnections(now, table, baseCurrency);
   const summary = await postDueRecurrences(now, table, baseCurrency);
   const alerted = await checkBudgets(now);
   const backedUp = await keepACopy(now);
 
-  return { posted: summary.posted, alerted, ratesRefreshed, backedUp };
+  return {
+    posted: summary.posted,
+    alerted,
+    ratesRefreshed,
+    backedUp,
+    synced: swept.written,
+  };
 };

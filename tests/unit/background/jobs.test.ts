@@ -21,6 +21,7 @@ const report = (over: Partial<BackgroundReport> = {}): BackgroundReport => ({
   alerted: 0,
   ratesRefreshed: false,
   backedUp: false,
+  synced: 0,
   ...over,
 });
 
@@ -29,6 +30,7 @@ const duties = (over: Partial<BackgroundDuties> = {}): BackgroundDuties => ({
   recurring: false,
   budgets: false,
   rates: false,
+  connections: false,
   ...over,
 });
 
@@ -37,11 +39,12 @@ describe('didSomething', () => {
     expect(didSomething(report())).toBe(false);
   });
 
-  it('counts any of the four as work', () => {
+  it('counts any of the five as work', () => {
     expect(didSomething(report({ posted: 1 }))).toBe(true);
     expect(didSomething(report({ alerted: 1 }))).toBe(true);
     expect(didSomething(report({ ratesRefreshed: true }))).toBe(true);
     expect(didSomething(report({ backedUp: true }))).toBe(true);
+    expect(didSomething(report({ synced: 1 }))).toBe(true);
   });
 });
 
@@ -62,6 +65,7 @@ describe('duties', () => {
       'budgets',
       'rates',
       'backups',
+      'connections',
     ]);
   });
 

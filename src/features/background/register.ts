@@ -1,6 +1,7 @@
 import * as BackgroundTask from 'expo-background-task';
 import * as TaskManager from 'expo-task-manager';
 
+import { anythingToSync } from '@/features/banks/domain/sweep';
 import { loadNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
@@ -52,11 +53,12 @@ export const backupRhythm = async (): Promise<Rhythm> =>
   asRhythm(await readSetting(AUTO_BACKUP));
 
 export const backgroundDuties = async (): Promise<BackgroundDuties> => {
-  const [rhythm, mode, prefs, recurrences] = await Promise.all([
+  const [rhythm, mode, prefs, recurrences, connections] = await Promise.all([
     backupRhythm(),
     readSetting(RATES_MODE),
     loadNoticePrefs(),
     recurrenceListQuery,
+    anythingToSync(),
   ]);
 
   return {
@@ -64,6 +66,7 @@ export const backgroundDuties = async (): Promise<BackgroundDuties> => {
     recurring: recurrences.some((row) => row.autoPost),
     budgets: prefs.budgetNear.system || prefs.budgetOver.system,
     rates: mode === 'daily',
+    connections,
   };
 };
 

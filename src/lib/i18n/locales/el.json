@@ -916,6 +916,9 @@
     "whereRecurring": "Off: no recurring payment is set to post itself.",
     "whereBudgets": "Off: budget warnings are switched off in Notifications.",
     "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen."
+    "whereBackups": "Off: no interval is set on the copies screen.",
+    "connections": "Τραπεζικές συνδέσεις",
+    "connectionsHint": "Λήψη νέων συναλλαγών από συνδεδεμένη τράπεζα.",
+    "whereConnections": "Συνδέστε τράπεζα στις Τράπεζες"
   }
 }
