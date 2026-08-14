@@ -14,6 +14,8 @@ import { remainingLockout } from '../domain/policy';
 
 const GRACE_MS = 30_000;
 
+let openedInThisRun = false;
+
 export interface LockState {
   settings: LockSettings | null;
   locked: boolean;
@@ -40,14 +42,17 @@ export const useLockState = (): LockState => {
 
   useEffect(() => {
     void getLockSettings().then((value) => {
-      const guarded = value.lockEnabled && value.hasSecret;
+      const guarded = value.lockEnabled && value.hasSecret && !openedInThisRun;
 
       setSettings(value);
       setLocked(guarded);
 
       if (guarded && value.biometricsEnabled) {
         void authenticate(t('security.unlockReason')).then((passed) => {
-          if (passed) setLocked(false);
+          if (!passed) return;
+
+          openedInThisRun = true;
+          setLocked(false);
         });
       }
     });
@@ -56,7 +61,10 @@ export const useLockState = (): LockState => {
   const tryBiometrics = useCallback(async () => {
     if (!settings?.biometricsEnabled) return;
 
-    if (await authenticate(t('security.unlockReason'))) setLocked(false);
+    if (await authenticate(t('security.unlockReason'))) {
+      openedInThisRun = true;
+      setLocked(false);
+    }
   }, [settings?.biometricsEnabled, t]);
 
   useEffect(() => {
@@ -71,7 +79,10 @@ export const useLockState = (): LockState => {
       }
 
       const since = backgroundedAt.current;
-      if (since !== null && Date.now() - since > GRACE_MS) setLocked(true);
+      if (since === null || Date.now() - since <= GRACE_MS) return;
+
+      openedInThisRun = false;
+      setLocked(true);
     };
 
     const subscription = AppState.addEventListener('change', onChange);
@@ -95,6 +106,7 @@ export const useLockState = (): LockState => {
     if (accepted) {
       await rememberSecretLength(secret.length);
 
+      openedInThisRun = true;
       setError(false);
       setWait(0);
       setLocked(false);

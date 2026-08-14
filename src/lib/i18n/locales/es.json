@@ -523,8 +523,7 @@
     "erase": "Borrar",
     "backupSealing": "Sealed backups",
     "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
-    "checking": "Checking…",
-    "waitHint": "The check takes a few seconds on purpose"
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Ajustes",
