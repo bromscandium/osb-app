@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { SecretField } from '@/components/fields/SecretField';
+import { useToast } from '@/components/overlays/Toast';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { OsbLogo } from '@/components/brand/OsbLogo';
 import { APP_NAME, AUTHOR, AUTHOR_URL } from '@/config/project';
@@ -22,7 +23,6 @@ import { useLockState } from '../hooks/useLockState';
 import { useScreenPrivacy } from '../hooks/useScreenPrivacy';
 import { PinDots } from './PinDots';
 import { PinPad } from './PinPad';
-import { SlowWork } from './SlowWork';
 
 interface Props {
   children: React.ReactNode;
@@ -31,9 +31,10 @@ interface Props {
 export const LockGate = ({ children }: Props) => {
   const { t } = useTranslation();
 
-  const { settings, locked, error, wait, share, tryBiometrics, unlock } =
+  const { settings, locked, wait, share, tryBiometrics, unlock } =
     useLockState();
 
+  const toast = useToast();
   const [secret, setSecret] = useState('');
   const [reveal] = useState(() => new Animated.Value(0));
 
@@ -47,8 +48,12 @@ export const LockGate = ({ children }: Props) => {
 
   const submit = async (candidate: string) => {
     Keyboard.dismiss();
-    if (await unlock(candidate)) setSecret('');
-    else setSecret('');
+    toast(t('security.checking'), 'info');
+
+    const opened = await unlock(candidate);
+    setSecret('');
+
+    if (!opened) toast(t('security.wrongSecret'), 'error');
   };
 
   const press = (key: PadKey) => {
@@ -114,13 +119,7 @@ export const LockGate = ({ children }: Props) => {
               <Text variant="caption" tone="destructive">
                 {t('security.lockedOut', { seconds: wait })}
               </Text>
-            ) : error ? (
-              <Text variant="caption" tone="destructive">
-                {t('security.wrongSecret')}
-              </Text>
             ) : null}
-
-            <SlowWork share={share} />
 
             {numeric ? (
               <>
@@ -163,20 +162,26 @@ export const LockGate = ({ children }: Props) => {
         </Animated.View>
       </View>
 
-      <Pressable
-        accessibilityRole="link"
-        accessibilityLabel={AUTHOR_URL}
-        onPress={() => void Linking.openURL(AUTHOR_URL)}
-        className="flex-row items-center gap-2 self-start py-4 active:opacity-70"
-      >
-        <OsbLogo width={30} />
-        <Text variant="caption">
-          {t('about.madeByPrefix')}
-          <Text variant="caption" tone="primary">
-            {AUTHOR}
+      <View className="flex-row items-center gap-3 py-4">
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={AUTHOR_URL}
+          onPress={() => void Linking.openURL(AUTHOR_URL)}
+          className="flex-row items-center gap-2 active:opacity-70"
+        >
+          <OsbLogo width={30} />
+          <Text variant="caption">
+            {t('about.madeByPrefix')}
+            <Text variant="caption" tone="primary">
+              {AUTHOR}
+            </Text>
           </Text>
+        </Pressable>
+
+        <Text variant="caption" numberOfLines={2} className="flex-1 text-right">
+          {t('security.waitHint')}
         </Text>
-      </Pressable>
+      </View>
     </View>
   );
 };

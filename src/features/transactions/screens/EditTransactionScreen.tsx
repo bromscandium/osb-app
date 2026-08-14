@@ -1,8 +1,9 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
+import { Icon } from '@/components/icons/Icon';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { useToast } from '@/components/overlays/Toast';
@@ -14,12 +15,14 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import {
   deleteTransaction,
+  duplicateTransaction,
   transactionQuery,
   updateTransaction,
 } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
+import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
@@ -33,6 +36,7 @@ const EditTransactionScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const toast = useToast();
+  const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const watchBudgets = useBudgetWatch();
@@ -70,7 +74,26 @@ const EditTransactionScreen = () => {
   }
 
   return (
-    <Screen scroll back title={t('transactions.edit')}>
+    <Screen
+      scroll
+      back
+      title={t('transactions.edit')}
+      action={
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('transactions.duplicate')}
+          onPress={() => {
+            void duplicateTransaction(data.id).then((copy) => {
+              toast(t('transactions.duplicated'), 'success');
+              router.replace(`/transaction/${copy}`);
+            });
+          }}
+          className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+        >
+          <Icon name="Copy" size={20} color={theme.mutedForeground} />
+        </Pressable>
+      }
+    >
       <TransactionForm
         submitLabel={t('common.save')}
         initial={{

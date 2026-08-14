@@ -27,7 +27,8 @@
     "now": "Bây giờ",
     "archive": "Lưu trữ",
     "notImplemented": "Chưa làm",
-    "viewTransactions": "Xem giao dịch của nó"
+    "viewTransactions": "Xem giao dịch của nó",
+    "selectAll": "Chọn tất cả"
   },
   "tabs": {
     "transactions": "Giao dịch",
@@ -129,7 +130,10 @@
     "removePhoto": "Xóa ảnh",
     "noPhotoAccess": "Không truy cập được thư viện",
     "received": "Đã nhận",
-    "receivedHint": "Số tiền vào tài khoản kia — tỷ giá suy ra từ đó."
+    "receivedHint": "Số tiền vào tài khoản kia — tỷ giá suy ra từ đó.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -496,7 +500,9 @@
     "slowHint": "Việc này cố ý mất vài giây: mật khẩu được kéo dài bằng scrypt nên dò đoán cũng chậm.",
     "erase": "Xoá",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Cài đặt",

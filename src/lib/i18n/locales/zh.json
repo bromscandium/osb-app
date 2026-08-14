@@ -27,7 +27,8 @@
     "now": "现在",
     "archive": "归档",
     "notImplemented": "还没做",
-    "viewTransactions": "查看相关交易"
+    "viewTransactions": "查看相关交易",
+    "selectAll": "全选"
   },
   "tabs": {
     "transactions": "交易",
@@ -129,7 +130,10 @@
     "removePhoto": "移除照片",
     "noPhotoAccess": "无法访问相册",
     "received": "到账金额",
-    "receivedHint": "另一个账户实际到账多少——汇率由此得出。"
+    "receivedHint": "另一个账户实际到账多少——汇率由此得出。",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "账户",
@@ -496,7 +500,9 @@
     "slowHint": "这几秒是故意的：密码经过 scrypt 拉伸，别人猜起来同样慢。",
     "erase": "删除",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "设置",

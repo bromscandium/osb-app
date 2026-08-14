@@ -27,7 +27,8 @@
     "now": "Teraz",
     "archive": "Archiwizuj",
     "notImplemented": "Jeszcze niezrobione",
-    "viewTransactions": "Pokaż jego transakcje"
+    "viewTransactions": "Pokaż jego transakcje",
+    "selectAll": "Zaznacz wszystko"
   },
   "tabs": {
     "transactions": "Transakcje",
@@ -129,7 +130,10 @@
     "removePhoto": "Usuń zdjęcie",
     "noPhotoAccess": "Brak dostępu do galerii",
     "received": "Wpłynęło",
-    "receivedHint": "Ile wpłynęło na drugie konto — z tego wynika kurs."
+    "receivedHint": "Ile wpłynęło na drugie konto — z tego wynika kurs.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Konta",
@@ -514,7 +518,9 @@
     "slowHint": "To celowo trwa kilka sekund: hasło jest rozciągane przez scrypt, więc zgadywanie też jest wolne.",
     "erase": "Skasuj",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Ustawienia",

@@ -27,7 +27,8 @@
     "now": "Adesso",
     "archive": "Archivia",
     "notImplemented": "Non ancora realizzato",
-    "viewTransactions": "Vedi i suoi movimenti"
+    "viewTransactions": "Vedi i suoi movimenti",
+    "selectAll": "Seleziona tutto"
   },
   "tabs": {
     "transactions": "Movimenti",
@@ -129,7 +130,10 @@
     "removePhoto": "Rimuovi la foto",
     "noPhotoAccess": "Nessun accesso alla galleria",
     "received": "Arrivato",
-    "receivedHint": "Quanto è arrivato sull’altro conto: da lì esce il cambio."
+    "receivedHint": "Quanto è arrivato sull’altro conto: da lì esce il cambio.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Conti",
@@ -508,7 +512,9 @@
     "slowHint": "Ci mette qualche secondo di proposito: la password è allungata con scrypt, quindi indovinarla è lento.",
     "erase": "Cancella",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Impostazioni",

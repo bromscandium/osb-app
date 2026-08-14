@@ -27,7 +27,8 @@
     "now": "Most",
     "archive": "Archiválás",
     "notImplemented": "Még nincs kész",
-    "viewTransactions": "Tételeinek megtekintése"
+    "viewTransactions": "Tételeinek megtekintése",
+    "selectAll": "Összes kijelölése"
   },
   "tabs": {
     "transactions": "Tételek",
@@ -129,7 +130,10 @@
     "removePhoto": "Fotó eltávolítása",
     "noPhotoAccess": "Nincs hozzáférés a galériához",
     "received": "Megérkezett",
-    "receivedHint": "Mennyi érkezett a másik számlára — ebből jön az árfolyam."
+    "receivedHint": "Mennyi érkezett a másik számlára — ebből jön az árfolyam.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Számlák",
@@ -502,7 +506,9 @@
     "slowHint": "Szándékosan tart pár másodpercig: a jelszót a scrypt nyújtja meg, így a találgatás is lassú.",
     "erase": "Törlés",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Beállítások",

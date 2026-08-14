@@ -236,6 +236,38 @@ export const createTransaction = async (
   return id;
 };
 
+export const duplicateTransaction = async (id: string): Promise<string> => {
+  const [row] = await db
+    .select()
+    .from(transactions)
+    .where(eq(transactions.id, id))
+    .limit(1);
+
+  if (!row) throw new Error('transaction');
+
+  const copy = newId();
+
+  await db.insert(transactions).values({
+    ...row,
+    id: copy,
+    createdAt: nowIso(),
+    transferGroupId: row.transferGroupId === null ? null : newId(),
+  });
+
+  const tags = await db
+    .select({ tagId: transactionTags.tagId })
+    .from(transactionTags)
+    .where(eq(transactionTags.transactionId, id));
+
+  if (tags.length > 0) {
+    await db
+      .insert(transactionTags)
+      .values(tags.map((tag) => ({ transactionId: copy, tagId: tag.tagId })));
+  }
+
+  return copy;
+};
+
 export const createSplitTransaction = async (
   values: TransactionValues,
   payeeName: string | null,

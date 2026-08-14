@@ -27,7 +27,8 @@
     "now": "Agora",
     "archive": "Arquivar",
     "notImplemented": "Ainda por fazer",
-    "viewTransactions": "Ver os seus movimentos"
+    "viewTransactions": "Ver os seus movimentos",
+    "selectAll": "Selecionar tudo"
   },
   "tabs": {
     "transactions": "Movimentos",
@@ -129,7 +130,10 @@
     "removePhoto": "Remover a foto",
     "noPhotoAccess": "Sem acesso à galeria",
     "received": "Recebido",
-    "receivedHint": "Quanto chegou à outra conta — a taxa sai daí."
+    "receivedHint": "Quanto chegou à outra conta — a taxa sai daí.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Contas",
@@ -508,7 +512,9 @@
     "slowHint": "Demora alguns segundos de propósito: a palavra-passe é esticada com scrypt, por isso adivinhá-la também é lento.",
     "erase": "Apagar",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Definições",

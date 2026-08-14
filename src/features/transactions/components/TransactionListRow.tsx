@@ -9,6 +9,7 @@ import { type TransactionRow } from '@/features/transactions/domain/grouping';
 import { baseAmount, isBaseCurrency } from '@/lib/money/base-amount';
 import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
+import { cn } from '@/lib/cn';
 
 interface Props {
   row: TransactionRow;
@@ -16,7 +17,9 @@ interface Props {
   baseCurrency: string;
   counterAccountName?: string | null;
   tagNames?: readonly string[];
+  chosen?: boolean;
   onPress: () => void;
+  onLongPress?: () => void;
 }
 
 const TransactionRowView = ({
@@ -25,12 +28,20 @@ const TransactionRowView = ({
   baseCurrency,
   counterAccountName,
   tagNames = [],
+  chosen = false,
   onPress,
+  onLongPress,
 }: Props) => (
   <Pressable
     accessibilityRole="button"
+    accessibilityState={{ selected: chosen }}
     onPress={onPress}
-    className={`flex-row items-center py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
+    onLongPress={onLongPress}
+    className={cn(
+      'flex-row items-center rounded-lg py-3 active:opacity-70',
+      LAYOUT.inlineGap,
+      chosen && 'bg-secondary',
+    )}
   >
     <EntityBadge
       name={row.categoryName ?? row.payeeName ?? row.accountName ?? '—'}

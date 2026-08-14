@@ -27,7 +27,8 @@
     "now": "Sekarang",
     "archive": "Arsipkan",
     "notImplemented": "Belum dibuat",
-    "viewTransactions": "Lihat transaksinya"
+    "viewTransactions": "Lihat transaksinya",
+    "selectAll": "Pilih semua"
   },
   "tabs": {
     "transactions": "Transaksi",
@@ -129,7 +130,10 @@
     "removePhoto": "Hapus foto",
     "noPhotoAccess": "Tidak ada akses ke galeri",
     "received": "Diterima",
-    "receivedHint": "Berapa yang masuk ke rekening satunya — kursnya mengikuti dari situ."
+    "receivedHint": "Berapa yang masuk ke rekening satunya — kursnya mengikuti dari situ.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Akun",
@@ -496,7 +500,9 @@
     "slowHint": "Ini sengaja butuh beberapa detik: kata sandi diregangkan dengan scrypt, jadi menebaknya juga lambat.",
     "erase": "Hapus",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Pengaturan",

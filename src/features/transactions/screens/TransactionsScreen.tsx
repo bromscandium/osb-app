@@ -20,6 +20,12 @@ import {
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
 import { useTransactionPage } from '../hooks/useTransactionPage';
+import { SelectionBar } from '../components/SelectionBar';
+import { choosing, isChosen, toggled, withAll } from '../domain/selection';
+import {
+  deleteTransaction,
+  duplicateTransaction,
+} from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/domain/grouping';
@@ -36,6 +42,19 @@ const TransactionsScreen = () => {
   const setFilter = useFilterStore((state) => state.setFilter);
   const patchFilter = useFilterStore((state) => state.patch);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [chosen, setChosen] = useState<string[]>([]);
+  const [working, setWorking] = useState(false);
+
+  const act = async (task: (id: string) => Promise<unknown>) => {
+    setWorking(true);
+
+    try {
+      for (const id of chosen) await task(id);
+      setChosen([]);
+    } finally {
+      setWorking(false);
+    }
+  };
   const canLoadMore = useRef(false);
 
   const {
@@ -73,6 +92,25 @@ const TransactionsScreen = () => {
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('index'))}
+      headerBelow={
+        choosing(chosen) ? (
+          <SelectionBar
+            count={chosen.length}
+            busy={working}
+            onSelectAll={() =>
+              setChosen(
+                withAll(
+                  chosen,
+                  visible.map((row) => row.id),
+                ),
+              )
+            }
+            onDuplicate={() => void act(duplicateTransaction)}
+            onDelete={() => void act(deleteTransaction)}
+            onClear={() => setChosen([])}
+          />
+        ) : null
+      }
     >
       {loading ? (
         <View className="flex-1 items-center justify-center">
@@ -137,8 +175,17 @@ const TransactionsScreen = () => {
               locale={locale}
               baseCurrency={baseCurrency}
               tagNames={item.tagNames}
+              chosen={isChosen(chosen, item.id)}
               counterAccountName={accountNames.get(item.counterAccountId ?? '')}
-              onPress={() => router.push(`/transaction/${item.id}`)}
+              onPress={() => {
+                if (choosing(chosen)) {
+                  setChosen(toggled(chosen, item.id));
+                  return;
+                }
+
+                router.push(`/transaction/${item.id}`);
+              }}
+              onLongPress={() => setChosen(toggled(chosen, item.id))}
             />
           )}
         />

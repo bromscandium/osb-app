@@ -27,7 +27,8 @@
     "now": "Зараз",
     "archive": "Заархіваваць",
     "notImplemented": "Яшчэ не зроблена",
-    "viewTransactions": "Паглядзець яго транзакцыі"
+    "viewTransactions": "Паглядзець яго транзакцыі",
+    "selectAll": "Абраць усе"
   },
   "tabs": {
     "transactions": "Транзакцыі",
@@ -129,7 +130,10 @@
     "removePhoto": "Прыбраць здымак",
     "noPhotoAccess": "Няма доступу да галерэі",
     "received": "Прыйшло",
-    "receivedHint": "Колькі трапіла на другі рахунак — з гэтага і выводзіцца курс."
+    "receivedHint": "Колькі трапіла на другі рахунак — з гэтага і выводзіцца курс.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Рахункі",
@@ -514,7 +518,9 @@
     "slowHint": "Гэта наўмысна доўжыцца некалькі секунд: пароль расцягваецца праз scrypt.",
     "erase": "Сцерці",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Налады",

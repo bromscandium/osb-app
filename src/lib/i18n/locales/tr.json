@@ -27,7 +27,8 @@
     "now": "Şimdi",
     "archive": "Arşivle",
     "notImplemented": "Henüz yapılmadı",
-    "viewTransactions": "İşlemlerini gör"
+    "viewTransactions": "İşlemlerini gör",
+    "selectAll": "Tümünü seç"
   },
   "tabs": {
     "transactions": "İşlemler",
@@ -129,7 +130,10 @@
     "removePhoto": "Fotoğrafı kaldır",
     "noPhotoAccess": "Galeriye erişim yok",
     "received": "Gelen tutar",
-    "receivedHint": "Diğer hesaba ne kadar geçtiği — kur buradan çıkar."
+    "receivedHint": "Diğer hesaba ne kadar geçtiği — kur buradan çıkar.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -502,7 +506,9 @@
     "slowHint": "Bu birkaç saniye bilerek sürer: parola scrypt ile uzatılır, yani tahmin etmek de yavaştır.",
     "erase": "Sil",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Ayarlar",

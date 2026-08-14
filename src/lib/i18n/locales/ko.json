@@ -27,7 +27,8 @@
     "now": "지금",
     "archive": "보관",
     "notImplemented": "아직 만들지 않았습니다",
-    "viewTransactions": "관련 거래 보기"
+    "viewTransactions": "관련 거래 보기",
+    "selectAll": "모두 선택"
   },
   "tabs": {
     "transactions": "거래",
@@ -129,7 +130,10 @@
     "removePhoto": "사진 삭제",
     "noPhotoAccess": "갤러리에 접근할 수 없습니다",
     "received": "받은 금액",
-    "receivedHint": "다른 계좌에 들어온 금액입니다. 환율은 여기서 나옵니다."
+    "receivedHint": "다른 계좌에 들어온 금액입니다. 환율은 여기서 나옵니다.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "계정",
@@ -496,7 +500,9 @@
     "slowHint": "몇 초 걸리는 것은 의도적입니다. scrypt로 비밀번호를 늘리므로 추측도 느려집니다.",
     "erase": "지우기",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "설정",

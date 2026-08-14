@@ -27,7 +27,8 @@
     "now": "Teď",
     "archive": "Archivovat",
     "notImplemented": "Zatím neuděláno",
-    "viewTransactions": "Zobrazit jeho transakce"
+    "viewTransactions": "Zobrazit jeho transakce",
+    "selectAll": "Vybrat vše"
   },
   "tabs": {
     "transactions": "Transakce",
@@ -129,7 +130,10 @@
     "removePhoto": "Odebrat fotku",
     "noPhotoAccess": "Bez přístupu do galerie",
     "received": "Přišlo",
-    "receivedHint": "Kolik dorazilo na druhý účet — z toho se odvodí kurz."
+    "receivedHint": "Kolik dorazilo na druhý účet — z toho se odvodí kurz.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Účty",
@@ -514,7 +518,9 @@
     "slowHint": "Trvá to několik sekund záměrně: heslo se protahuje pomocí scrypt, takže i hádání je pomalé.",
     "erase": "Smazat",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Nastavení",

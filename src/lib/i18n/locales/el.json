@@ -27,7 +27,8 @@
     "now": "Τώρα",
     "archive": "Αρχειοθέτηση",
     "notImplemented": "Δεν έχει γίνει ακόμη",
-    "viewTransactions": "Δείτε τις κινήσεις του"
+    "viewTransactions": "Δείτε τις κινήσεις του",
+    "selectAll": "Επιλογή όλων"
   },
   "tabs": {
     "transactions": "Κινήσεις",
@@ -129,7 +130,10 @@
     "removePhoto": "Αφαίρεση φωτογραφίας",
     "noPhotoAccess": "Χωρίς πρόσβαση στη συλλογή",
     "received": "Έφτασε",
-    "receivedHint": "Πόσα έφτασαν στον άλλο λογαριασμό — από εκεί βγαίνει η ισοτιμία."
+    "receivedHint": "Πόσα έφτασαν στον άλλο λογαριασμό — από εκεί βγαίνει η ισοτιμία.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Λογαριασμοί",
@@ -502,7 +506,9 @@
     "slowHint": "Αργεί επίτηδες μερικά δευτερόλεπτα: ο κωδικός τεντώνεται με scrypt, οπότε και η μαντεψιά είναι αργή.",
     "erase": "Διαγραφή",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Ρυθμίσεις",

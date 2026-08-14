@@ -27,7 +27,8 @@
     "now": "Now",
     "archive": "Archive",
     "notImplemented": "Not built yet",
-    "viewTransactions": "View its transactions"
+    "viewTransactions": "View its transactions",
+    "selectAll": "Select all"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -129,7 +130,10 @@
     "removePhoto": "Remove the photo",
     "noPhotoAccess": "No access to the gallery",
     "received": "Arrived",
-    "receivedHint": "How much landed on the other account — the rate follows from that."
+    "receivedHint": "How much landed on the other account — the rate follows from that.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}"
   },
   "accounts": {
     "title": "Accounts",
@@ -502,7 +506,9 @@
     "slowHint": "This takes a few seconds on purpose: the password is stretched with scrypt so guessing it is slow for anyone else too.",
     "erase": "Erase",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open."
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…",
+    "waitHint": "The check takes a few seconds on purpose"
   },
   "settings": {
     "title": "Settings",
