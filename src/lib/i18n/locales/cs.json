@@ -530,7 +530,8 @@
     "modeReadHint": "Jen otázky. Jde ven souhrn výdajů; nic se nezapisuje.",
     "modeWriteHint": "Jen transakce. Jdou ven názvy tvých kategorií a účtů; souhrn výdajů ne.",
     "unknownTool": "Takový nástroj neexistuje",
-    "noAnswer": "Nepodařilo se odpovědět"
+    "noAnswer": "Nepodařilo se odpovědět",
+    "looking": "Dívám se do knihy…"
   },
   "security": {
     "appLock": "Zámek aplikace",

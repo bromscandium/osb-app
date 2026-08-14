@@ -521,7 +521,8 @@
     "modeReadHint": "Hanya pertanyaan. Ringkasan pengeluaran dikirim; tidak ada yang dicatat.",
     "modeWriteHint": "Hanya transaksi. Nama kategori dan rekening Anda dikirim; ringkasan pengeluaran tidak.",
     "unknownTool": "Alat itu tidak ada",
-    "noAnswer": "Tidak ada jawaban"
+    "noAnswer": "Tidak ada jawaban",
+    "looking": "Melihat ke buku…"
   },
   "security": {
     "appLock": "Kunci aplikasi",

@@ -524,7 +524,8 @@
     "modeReadHint": "Csak kérdések. A költési összefoglaló kimegy; semmi nem rögzül.",
     "modeWriteHint": "Csak tranzakciók. A kategóriáid és számláid nevei kimennek; a költési összefoglaló nem.",
     "unknownTool": "Nincs ilyen eszköz",
-    "noAnswer": "Nem született válasz"
+    "noAnswer": "Nem született válasz",
+    "looking": "Megnézem a könyvben…"
   },
   "security": {
     "appLock": "Alkalmazászár",

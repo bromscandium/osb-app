@@ -530,7 +530,8 @@
     "modeReadHint": "Tylko pytania. Wychodzi podsumowanie wydatków; nic nie jest zapisywane.",
     "modeWriteHint": "Tylko transakcje. Wychodzą nazwy Twoich kategorii i kont; podsumowanie wydatków nie.",
     "unknownTool": "Nie ma takiego narzędzia",
-    "noAnswer": "Nie udało się uzyskać odpowiedzi"
+    "noAnswer": "Nie udało się uzyskać odpowiedzi",
+    "looking": "Zaglądam do księgi…"
   },
   "security": {
     "appLock": "Blokada aplikacji",

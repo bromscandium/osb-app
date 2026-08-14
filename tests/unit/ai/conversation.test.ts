@@ -59,3 +59,29 @@ describe('a conversation with tools', () => {
     expect(await converse('hello?', asker([]))).toBeNull();
   });
 });
+
+describe('what it says it is doing', () => {
+  it('reports thinking before every round', async () => {
+    const steps: string[] = [];
+    const spy = {
+      ...asker(['{"answer": "42"}']),
+      onStep: (step: string) => steps.push(step),
+    };
+
+    await converse('how much?', spy);
+
+    expect(steps).toEqual(['thinking']);
+  });
+
+  it('reports looking while a tool runs', async () => {
+    const steps: string[] = [];
+    const spy = {
+      ...asker(['{"tool": "accountBalances"}', '{"answer": "done"}']),
+      onStep: (step: string) => steps.push(step),
+    };
+
+    await converse('what do I have?', spy);
+
+    expect(steps).toEqual(['thinking', 'looking', 'thinking']);
+  });
+});

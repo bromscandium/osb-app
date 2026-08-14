@@ -521,7 +521,8 @@
     "modeReadHint": "Chỉ hỏi. Bản tóm tắt chi tiêu được gửi đi; không ghi lại gì cả.",
     "modeWriteHint": "Chỉ giao dịch. Tên hạng mục và tài khoản của bạn được gửi đi; bản tóm tắt chi tiêu thì không.",
     "unknownTool": "Không có công cụ đó",
-    "noAnswer": "Không có câu trả lời"
+    "noAnswer": "Không có câu trả lời",
+    "looking": "Đang xem sổ…"
   },
   "security": {
     "appLock": "Khoá ứng dụng",

@@ -524,7 +524,8 @@
     "modeReadHint": "Bara frågor. Utgiftssammanfattningen går iväg; inget bokförs någonsin.",
     "modeWriteHint": "Bara transaktioner. Dina kategori- och kontonamn går iväg; utgiftssammanfattningen gör det inte.",
     "unknownTool": "Det finns inget sådant verktyg",
-    "noAnswer": "Det blev inget svar"
+    "noAnswer": "Det blev inget svar",
+    "looking": "Tittar i boken…"
   },
   "security": {
     "appLock": "Applås",

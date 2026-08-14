@@ -524,7 +524,8 @@
     "modeReadHint": "Yalnızca sorular. Harcama özeti çıkar; hiçbir şey kaydedilmez.",
     "modeWriteHint": "Yalnızca işlemler. Kategori ve hesap adların çıkar; harcama özeti çıkmaz.",
     "unknownTool": "Böyle bir araç yok",
-    "noAnswer": "Bir yanıt çıkmadı"
+    "noAnswer": "Bir yanıt çıkmadı",
+    "looking": "Deftere bakıyorum…"
   },
   "security": {
     "appLock": "Uygulama kilidi",

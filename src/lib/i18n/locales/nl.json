@@ -524,7 +524,8 @@
     "modeReadHint": "Alleen vragen. Het uitgavenoverzicht gaat mee; er wordt nooit iets vastgelegd.",
     "modeWriteHint": "Alleen transacties. De namen van je categorieën en rekeningen gaan mee; het uitgavenoverzicht niet.",
     "unknownTool": "Zo’n hulpmiddel bestaat niet",
-    "noAnswer": "Er kwam geen antwoord uit"
+    "noAnswer": "Er kwam geen antwoord uit",
+    "looking": "Ik kijk in het grootboek…"
   },
   "security": {
     "appLock": "Appvergrendeling",

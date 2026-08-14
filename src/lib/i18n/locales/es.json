@@ -527,7 +527,8 @@
     "modeReadHint": "Solo preguntas. Sale el resumen de gastos; nunca se registra nada.",
     "modeWriteHint": "Solo transacciones. Salen los nombres de tus categorías y cuentas; el resumen de gastos no.",
     "unknownTool": "No existe esa herramienta",
-    "noAnswer": "No se obtuvo respuesta"
+    "noAnswer": "No se obtuvo respuesta",
+    "looking": "Miro en el libro…"
   },
   "security": {
     "appLock": "Bloqueo de la aplicación",

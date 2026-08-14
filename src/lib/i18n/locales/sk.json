@@ -530,7 +530,8 @@
     "modeReadHint": "Len otázky. Ide von súhrn výdavkov; nič sa nezapisuje.",
     "modeWriteHint": "Len transakcie. Idú von názvy tvojich kategórií a účtov; súhrn výdavkov nie.",
     "unknownTool": "Taký nástroj neexistuje",
-    "noAnswer": "Nepodarilo sa odpovedať"
+    "noAnswer": "Nepodarilo sa odpovedať",
+    "looking": "Pozerám sa do knihy…"
   },
   "security": {
     "appLock": "Zámok aplikácie",

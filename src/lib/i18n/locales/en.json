@@ -524,7 +524,8 @@
     "modeReadHint": "Questions only. The spending summary goes out; nothing is ever recorded.",
     "modeWriteHint": "Transactions only. Your category and account names go out; the spending summary does not.",
     "unknownTool": "There is no such tool",
-    "noAnswer": "No answer came of it"
+    "noAnswer": "No answer came of it",
+    "looking": "Looking in the ledger…"
   },
   "security": {
     "appLock": "App lock",

@@ -34,6 +34,7 @@ import { useFormattingStore } from '@/store/formatting';
 import { useKeyboardLift } from '@/hooks/useKeyboardLift';
 import { converse } from '../domain/conversation';
 import { runTool } from '../domain/tool-answers';
+import { Loader } from '@/components/feedback/Loader';
 
 const MAX_TOKENS = 600;
 
@@ -51,6 +52,7 @@ export const ChatPanel = () => {
   const [said, setSaid] = useState('');
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollView>(null);
   const { lift, room } = useKeyboardLift(0);
 
@@ -103,7 +105,10 @@ export const ChatPanel = () => {
 
     let failure: string | null = null;
 
+    setStep('thinking');
+
     const spoken = await converse(userFor(asking), {
+      onStep: setStep,
       ask: async (user) => {
         const result = await state.choice.vendor.ask(
           state.key,
@@ -144,6 +149,7 @@ export const ChatPanel = () => {
     });
 
     setBusy(false);
+    setStep(null);
 
     if (spoken === null) {
       toast(failure ?? t('ai.noAnswer'), 'error');
@@ -235,6 +241,19 @@ export const ChatPanel = () => {
             </Card>
           </View>
         ))}
+
+        {step ? (
+          <View className="mb-2 max-w-[85%] self-start">
+            <Card>
+              <View className="flex-row items-center gap-3">
+                <Loader size={22} />
+                <Text variant="caption">
+                  {t(step === 'looking' ? 'ai.looking' : 'ai.thinking')}
+                </Text>
+              </View>
+            </Card>
+          </View>
+        ) : null}
 
         {messages.length === 0 ? (
           <Text variant="caption">{t('ai.chatEmpty')}</Text>
