@@ -1,4 +1,4 @@
-import type { File } from 'expo-file-system';
+import { File as SystemFile, type File } from 'expo-file-system';
 import { StorageAccessFramework } from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 
@@ -42,9 +42,7 @@ const writeInto = async (
     mimeType,
   );
 
-  await StorageAccessFramework.writeAsStringAsync(target, await file.base64(), {
-    encoding: 'base64',
-  });
+  await file.copy(new SystemFile(target));
 
   return { kind: 'saved', where: folderName(directoryUri) };
 };

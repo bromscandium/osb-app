@@ -4,7 +4,6 @@ import { zipSync } from 'fflate';
 import { attachmentDirectory } from '@/features/attachments/domain/store';
 import { isPhoto } from '@/features/attachments/domain/names';
 import { DATABASE_NAME } from '@/lib/db';
-import { fromBase64 } from '@/lib/secrets/cipher';
 import { nowIso } from '@/lib/time';
 import {
   backupFolderName,
@@ -78,7 +77,7 @@ const photoArchive = async (): Promise<Uint8Array | null> => {
   const packed: Record<string, Uint8Array> = {};
 
   for (const photo of photos) {
-    packed[photo.name] = fromBase64(await photo.base64());
+    packed[photo.name] = await photo.bytes();
   }
 
   return zipSync(packed, { level: 6 });
@@ -108,7 +107,7 @@ export const createBackup = async (
 
   try {
     const ledger = new File(sqliteDirectory(), DATABASE_NAME);
-    write(LEDGER_FILE, fromBase64(await ledger.base64()));
+    write(LEDGER_FILE, await ledger.bytes());
 
     const photos = await photoArchive();
     if (photos) write(PHOTOS_FILE, photos);
@@ -165,7 +164,7 @@ export const restorePhotos = async (
       ? null
       : openWithPassword(await sealed.text(), password)
     : plain.exists
-      ? fromBase64(await plain.base64())
+      ? await plain.bytes()
       : null;
 
   if (!archive) return;
@@ -190,7 +189,7 @@ export const backupBundle = async (
   const packed: Record<string, Uint8Array> = {};
 
   for (const file of files) {
-    packed[file.name] = fromBase64(await file.base64());
+    packed[file.name] = await file.bytes();
   }
 
   const bundle = new File(Paths.cache, `${entry.name}.zip`);
