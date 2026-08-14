@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Segmented } from '@/components/choice/Segmented';
+import { TabPager } from '@/components/choice/TabPager';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
@@ -37,19 +38,28 @@ const DataScreen = () => {
         />
       }
     >
-      {view === 'backups' ? (
+      <TabPager
+        index={views.indexOf(view)}
+        onIndexChange={(at) => setView(views[at] ?? 'backups')}
+      >
         <View className={`flex-1 ${LAYOUT.sectionGap}`}>
           <BackupsPanel />
           <RhythmSection />
           <FolderSection />
         </View>
-      ) : (
+
         <ScrollArea>
           <Stack>
-            {view === 'transfer' ? <TransferPanel /> : <CloudPanel />}
+            <TransferPanel />
           </Stack>
         </ScrollArea>
-      )}
+
+        <ScrollArea>
+          <Stack>
+            <CloudPanel />
+          </Stack>
+        </ScrollArea>
+      </TabPager>
     </DrawerScreen>
   );
 };

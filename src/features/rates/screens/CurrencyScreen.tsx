@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 
@@ -23,6 +24,7 @@ import { FIAT_CODES, fiatName } from '@/features/rates/domain/fiat';
 import { useVisibleCount } from '@/hooks/useVisibleCount';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
+import { RefreshSection } from '@/features/rates/components/RefreshSection';
 
 const CRYPTO_CODES = new Set(TRACKED_CRYPTO.map((asset) => asset.code));
 const METAL_CODES = new Set(METALS.map((metal) => metal.code));
@@ -129,9 +131,10 @@ const CurrencyScreen = () => {
             <ListFooterLoader visible={listed.length > shown} />
           }
           ListHeaderComponent={
-            <Text variant="caption" className="pb-2 pt-3">
-              {updated}
-            </Text>
+            <View className="gap-2 pb-2 pt-3">
+              <RefreshSection />
+              <Text variant="caption">{updated}</Text>
+            </View>
           }
           renderItem={({ item }) => (
             <SelectRow

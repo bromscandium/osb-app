@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
 import { Segmented } from '@/components/choice/Segmented';
+import { TabPager } from '@/components/choice/TabPager';
+import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
@@ -16,7 +18,11 @@ import { OverviewPanel } from '@/features/reports/components/OverviewPanel';
 import { PeriodBar } from '@/features/reports/components/PeriodBar';
 import { ReportSettingsSheet } from '@/features/reports/components/ReportSettingsSheet';
 import { WorthPanel } from '@/features/reports/components/WorthPanel';
-import { reportTabList, showsGrain } from '@/features/reports/domain/tabs';
+import {
+  reportTabList,
+  reportTabs,
+  showsGrain,
+} from '@/features/reports/domain/tabs';
 import type { ReportTab } from '@/features/reports/domain/tabs';
 import type { Grain } from '@/features/reports/domain/cash-flow';
 import {
@@ -62,7 +68,6 @@ const ReportsScreen = () => {
 
   return (
     <Screen
-      scroll
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('reports'))}
@@ -92,8 +97,11 @@ const ReportsScreen = () => {
           <Loader />
         </View>
       ) : (
-        <>
-          {tab === 'overview' ? (
+        <TabPager
+          index={reportTabs.indexOf(tab)}
+          onIndexChange={(at) => setTab(reportTabs[at] ?? 'overview')}
+        >
+          <ScrollArea>
             <OverviewPanel
               highlights={highlights}
               baseCurrency={baseCurrency}
@@ -111,9 +119,9 @@ const ReportsScreen = () => {
               }
               onSeeAll={() => setTab('categories')}
             />
-          ) : null}
+          </ScrollArea>
 
-          {tab === 'categories' ? (
+          <ScrollArea>
             <CategoriesPanel
               sections={categories}
               kind={kind}
@@ -129,9 +137,9 @@ const ReportsScreen = () => {
                 })
               }
             />
-          ) : null}
+          </ScrollArea>
 
-          {tab === 'flow' ? (
+          <ScrollArea>
             <FlowPanel
               flow={flow}
               width={chartWidth}
@@ -141,9 +149,9 @@ const ReportsScreen = () => {
                 drillDown({ range: bucketRange(bucket, grain), accountIds })
               }
             />
-          ) : null}
+          </ScrollArea>
 
-          {tab === 'worth' ? (
+          <ScrollArea>
             <WorthPanel
               worth={worth}
               width={chartWidth}
@@ -153,8 +161,8 @@ const ReportsScreen = () => {
                 drillDown({ range: bucketRange(bucket, grain), accountIds })
               }
             />
-          ) : null}
-        </>
+          </ScrollArea>
+        </TabPager>
       )}
 
       <ReportSettingsSheet

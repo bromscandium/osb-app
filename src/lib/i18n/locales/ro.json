@@ -652,7 +652,16 @@
     "currentHint": "Totul se însumează în această monedă.",
     "metalsCheck": "Verifică cheia",
     "metalsKeyValid": "Cheia funcționează — prețurile metalelor sunt disponibile.",
-    "metalsKeyInvalid": "metals-api a respins această cheie."
+    "metalsKeyInvalid": "metals-api a respins această cheie.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Rates are fetched from the network. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "Any time",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Migrarea bazei de date a eșuat"

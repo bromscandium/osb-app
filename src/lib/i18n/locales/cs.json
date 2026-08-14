@@ -659,7 +659,16 @@
     "currentHint": "Vše se sčítá v této měně.",
     "metalsCheck": "Ověřit klíč",
     "metalsKeyValid": "Klíč funguje — ceny kovů jsou dostupné.",
-    "metalsKeyInvalid": "metals-api tento klíč odmítlo."
+    "metalsKeyInvalid": "metals-api tento klíč odmítlo.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Rates are fetched from the network. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "Any time",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Migrace databáze selhala"

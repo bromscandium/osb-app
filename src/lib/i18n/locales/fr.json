@@ -652,7 +652,16 @@
     "currentHint": "Tout est totalisé dans cette devise.",
     "metalsCheck": "Vérifier la clé",
     "metalsKeyValid": "La clé fonctionne — les prix des métaux sont disponibles.",
-    "metalsKeyInvalid": "metals-api a refusé cette clé."
+    "metalsKeyInvalid": "metals-api a refusé cette clé.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Rates are fetched from the network. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "Any time",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "La migration de la base de données a échoué"

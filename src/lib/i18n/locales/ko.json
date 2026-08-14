@@ -638,7 +638,16 @@
     "currentHint": "모든 것이 이 통화로 합산됩니다.",
     "metalsCheck": "키 확인",
     "metalsKeyValid": "키가 동작합니다. 귀금속 시세를 받을 수 있습니다.",
-    "metalsKeyInvalid": "metals-api가 이 키를 거절했습니다."
+    "metalsKeyInvalid": "metals-api가 이 키를 거절했습니다.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Rates are fetched from the network. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "Any time",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "데이터베이스 이전에 실패했습니다"

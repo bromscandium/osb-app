@@ -1,10 +1,10 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
-import PagerView from 'react-native-pager-view';
 
 import { Icon } from '@/components/icons/Icon';
 import { Segmented } from '@/components/choice/Segmented';
+import { TabPager } from '@/components/choice/TabPager';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { Overlay } from '@/components/overlays/Overlay';
@@ -28,7 +28,6 @@ import { useTheme } from '@/lib/theme';
 const ApiKeysScreen = () => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const pager = useRef<PagerView>(null);
 
   const [tab, setTab] = useState<KeyTab>('currencies');
   const [explaining, setExplaining] = useState(false);
@@ -51,10 +50,7 @@ const ApiKeysScreen = () => {
       headerBelow={
         <Segmented
           value={tab}
-          onChange={(value) => {
-            setTab(value);
-            pager.current?.setPage(keyTabs.indexOf(value));
-          }}
+          onChange={setTab}
           options={keyTabs.map((value) => ({
             value,
             label: t(TAB_TITLES[value]),
@@ -69,12 +65,10 @@ const ApiKeysScreen = () => {
         </Stack>
       </Overlay>
 
-      <PagerView
-        ref={pager}
-        style={{ flex: 1 }}
-        initialPage={keyTabs.indexOf(tab)}
-        onPageSelected={(event) => {
-          const next = keyTabs[event.nativeEvent.position];
+      <TabPager
+        index={keyTabs.indexOf(tab)}
+        onIndexChange={(at) => {
+          const next = keyTabs[at];
           if (next) setTab(next);
         }}
       >
@@ -100,7 +94,7 @@ const ApiKeysScreen = () => {
             />
           </View>
         ))}
-      </PagerView>
+      </TabPager>
 
       <View className={`pb-3 ${LAYOUT.screenX}`}>
         <VaultPanel />

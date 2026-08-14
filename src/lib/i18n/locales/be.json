@@ -659,7 +659,16 @@
     "currentHint": "Усё сумуецца ў гэтай валюце.",
     "metalsCheck": "Праверыць ключ",
     "metalsKeyValid": "Ключ працуе — цэны металаў даступныя.",
-    "metalsKeyInvalid": "metals-api адхіліў гэты ключ."
+    "metalsKeyInvalid": "metals-api адхіліў гэты ключ.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Rates are fetched from the network. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "Any time",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Міграцыя базы даных не ўдалася"
