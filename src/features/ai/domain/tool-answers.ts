@@ -1,7 +1,12 @@
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
-import type { ToolCall } from './tools';
+import {
+  cashFlow,
+  netWorthOverTime,
+} from '@/features/reports/domain/cash-flow';
+import { highlightsOf } from '@/features/reports/domain/highlights';
+import type { Grouping, ToolCall } from './tools';
 
 export interface ToolSettings {
   baseCurrency: string;
@@ -9,7 +14,36 @@ export interface ToolSettings {
   today: string;
 }
 
+export interface BalanceRow {
+  name: string;
+  currency: string;
+  balance: number;
+}
+
+export interface BudgetRow {
+  name: string;
+  limit: number;
+  spent: number;
+}
+
+export interface DueRow {
+  name: string;
+  when: string;
+  amount: number;
+  currency: string;
+}
+
+export interface Ledger {
+  rows: readonly CategoryRow[];
+  accounts: readonly BalanceRow[];
+  budgets: readonly BudgetRow[];
+  due: readonly DueRow[];
+  rates: Readonly<Record<string, number>>;
+  tags: Readonly<Record<string, readonly string[]>>;
+}
+
 const MOST_ROWS = 20;
+const DAY_MS = 86_400_000;
 
 const money = (value: number, currency: string): string =>
   `${value.toFixed(2)} ${currency}`;
@@ -37,16 +71,44 @@ const haystack = (row: CategoryRow): string =>
     .join(' ')
     .toLocaleLowerCase();
 
+const ranked = (totals: Map<string, number>, currency: string): string => {
+  const rows = [...totals].sort(([, a], [, b]) => b - a);
+
+  if (rows.length === 0) return 'Nothing in that period.';
+
+  return rows
+    .slice(0, MOST_ROWS)
+    .map(([name, total]) => `${name}: ${money(total, currency)}`)
+    .join('\n');
+};
+
+const namesFor = (
+  row: CategoryRow,
+  by: Grouping,
+  ledger: Ledger,
+  settings: ToolSettings,
+): readonly string[] => {
+  if (by === 'account') return [row.accountName ?? settings.uncategorised];
+  if (by === 'payee') return [row.payeeName ?? settings.uncategorised];
+  if (by === 'tag') {
+    const tags = ledger.tags[row.id] ?? [];
+
+    return tags.length > 0 ? tags : [settings.uncategorised];
+  }
+
+  return [row.categoryName ?? settings.uncategorised];
+};
+
 const searched = (
-  rows: readonly CategoryRow[],
   call: ToolCall,
+  ledger: Ledger,
   settings: ToolSettings,
 ): string => {
   const needle = (call.text ?? '').toLocaleLowerCase();
 
   if (!needle) return 'searchTransactions needs a text to look for.';
 
-  const found = rows
+  const found = ledger.rows
     .filter(
       (row) =>
         within(row, call) &&
@@ -72,71 +134,158 @@ const searched = (
   ].join('\n');
 };
 
-const byCategory = (
-  rows: readonly CategoryRow[],
+const grouped = (
   call: ToolCall,
+  ledger: Ledger,
   settings: ToolSettings,
 ): string => {
   const totals = new Map<string, number>();
 
-  for (const row of rows) {
+  for (const row of ledger.rows) {
     if (!spending(row) || !within(row, call) || !onAccount(row, call)) continue;
 
-    const name = row.categoryName ?? settings.uncategorised;
     const value = Math.abs(fromMicros(baseAmount(row, settings.baseCurrency)));
 
-    totals.set(name, (totals.get(name) ?? 0) + value);
+    for (const name of namesFor(row, call.groupBy, ledger, settings)) {
+      totals.set(name, (totals.get(name) ?? 0) + value);
+    }
   }
 
-  const ranked = [...totals].sort(([, a], [, b]) => b - a);
-
-  if (ranked.length === 0) return 'No spending in that period.';
-
-  return ranked
-    .map(([name, total]) => `${name}: ${money(total, settings.baseCurrency)}`)
-    .join('\n');
+  return ranked(totals, settings.baseCurrency);
 };
 
-const byAccount = (
-  rows: readonly CategoryRow[],
+const budgets = (ledger: Ledger, settings: ToolSettings): string =>
+  ledger.budgets.length === 0
+    ? 'No budgets set.'
+    : ledger.budgets
+        .map((budget) => {
+          const spent = Math.abs(fromMicros(microsFromRaw(budget.spent)));
+          const limit = fromMicros(microsFromRaw(budget.limit));
+          const left = limit - spent;
+
+          return `${budget.name}: ${money(spent, settings.baseCurrency)} of ${money(limit, settings.baseCurrency)}, ${
+            left >= 0
+              ? `${money(left, settings.baseCurrency)} left`
+              : `${money(-left, settings.baseCurrency)} over`
+          }`;
+        })
+        .join('\n');
+
+const compared = (
   call: ToolCall,
+  ledger: Ledger,
   settings: ToolSettings,
 ): string => {
-  const totals = new Map<string, number>();
+  const from = call.from ?? settings.today;
+  const to = call.to ?? settings.today;
+  const span = Math.max(DAY_MS, Date.parse(to) - Date.parse(from));
 
-  for (const row of rows) {
-    if (!spending(row) || !within(row, call)) continue;
+  const inRange = (row: CategoryRow, start: number, end: number): boolean => {
+    const at = Date.parse(row.occurredAt);
 
-    const name = row.accountName ?? settings.uncategorised;
-    const value = Math.abs(fromMicros(baseAmount(row, settings.baseCurrency)));
+    return at >= start && at <= end;
+  };
 
-    totals.set(name, (totals.get(name) ?? 0) + value);
-  }
+  const now = ledger.rows.filter((row) =>
+    inRange(row, Date.parse(from), Date.parse(to)),
+  );
+  const before = ledger.rows.filter((row) =>
+    inRange(row, Date.parse(from) - span, Date.parse(from)),
+  );
 
-  const ranked = [...totals].sort(([, a], [, b]) => b - a);
+  const result = highlightsOf(now, before, settings.baseCurrency, {
+    uncategorised: settings.uncategorised,
+    unnamed: settings.uncategorised,
+  });
 
-  if (ranked.length === 0) return 'No spending in that period.';
+  const change = fromMicros(result.change);
 
-  return ranked
-    .map(([name, total]) => `${name}: ${money(total, settings.baseCurrency)}`)
-    .join('\n');
+  return [
+    `Spent ${money(Math.abs(fromMicros(result.spent)), settings.baseCurrency)} from ${from} to ${to}.`,
+    `The period before: ${money(Math.abs(fromMicros(result.spentBefore)), settings.baseCurrency)}.`,
+    change < 0
+      ? `That is ${money(Math.abs(change), settings.baseCurrency)} more.`
+      : `That is ${money(change, settings.baseCurrency)} less.`,
+  ].join('\n');
 };
 
-export interface BalanceRow {
-  name: string;
-  currency: string;
-  balance: number;
-}
+const due = (
+  call: ToolCall,
+  ledger: Ledger,
+  settings: ToolSettings,
+): string => {
+  const days = call.days ?? 7;
+  const until = Date.parse(settings.today) + days * DAY_MS;
 
-const balances = (rows: readonly BalanceRow[]): string =>
-  rows.length === 0
-    ? 'No accounts.'
+  const rows = ledger.due
+    .filter((row) => Date.parse(row.when) <= until)
+    .sort((a, b) => a.when.localeCompare(b.when));
+
+  return rows.length === 0
+    ? `Nothing due in the next ${days} days.`
     : rows
         .map(
           (row) =>
-            `${row.name}: ${money(fromMicros(microsFromRaw(row.balance)), row.currency)}`,
+            `${row.when.slice(0, 10)} ${row.name}: ${money(fromMicros(microsFromRaw(row.amount)), row.currency)}`,
         )
         .join('\n');
+};
+
+const worth = (
+  call: ToolCall,
+  ledger: Ledger,
+  settings: ToolSettings,
+): string => {
+  const points = netWorthOverTime(
+    ledger.rows.filter((row) => within(row, call)),
+    settings.baseCurrency,
+  );
+
+  return points.length === 0
+    ? 'Nothing to add up.'
+    : points
+        .map(
+          (point) =>
+            `${point.month}: ${money(fromMicros(point.total), settings.baseCurrency)}`,
+        )
+        .join('\n');
+};
+
+const flow = (
+  call: ToolCall,
+  ledger: Ledger,
+  settings: ToolSettings,
+): string => {
+  const months = cashFlow(
+    ledger.rows.filter((row) => within(row, call)),
+    settings.baseCurrency,
+  );
+
+  return months.length === 0
+    ? 'Nothing in that period.'
+    : months
+        .map(
+          (month) =>
+            `${month.month}: in ${money(fromMicros(month.earned), settings.baseCurrency)}, out ${money(fromMicros(month.spent), settings.baseCurrency)}, net ${money(fromMicros(month.net), settings.baseCurrency)}`,
+        )
+        .join('\n');
+};
+
+const rate = (
+  call: ToolCall,
+  ledger: Ledger,
+  settings: ToolSettings,
+): string => {
+  const wanted = (call.text ?? '').toUpperCase();
+
+  if (!wanted) return 'exchangeRate needs a currency code.';
+
+  const value = ledger.rates[wanted];
+
+  return value === undefined
+    ? `No rate held for ${wanted}.`
+    : `1 ${settings.baseCurrency} = ${value.toFixed(4)} ${wanted}`;
+};
 
 /**
  * The answer a tool gives back, written for a model to read. Every figure here
@@ -145,18 +294,34 @@ const balances = (rows: readonly BalanceRow[]): string =>
  */
 export const runTool = (
   call: ToolCall,
-  rows: readonly CategoryRow[],
-  accounts: readonly BalanceRow[],
+  ledger: Ledger,
   settings: ToolSettings,
 ): string => {
   switch (call.tool) {
     case 'searchTransactions':
-      return searched(rows, call, settings);
-    case 'spendingByCategory':
-      return byCategory(rows, call, settings);
-    case 'spendingByAccount':
-      return byAccount(rows, call, settings);
+      return searched(call, ledger, settings);
+    case 'spendingBy':
+      return grouped(call, ledger, settings);
     case 'accountBalances':
-      return balances(accounts);
+      return ledger.accounts.length === 0
+        ? 'No accounts.'
+        : ledger.accounts
+            .map(
+              (row) =>
+                `${row.name}: ${money(fromMicros(microsFromRaw(row.balance)), row.currency)}`,
+            )
+            .join('\n');
+    case 'budgetStatus':
+      return budgets(ledger, settings);
+    case 'comparePeriods':
+      return compared(call, ledger, settings);
+    case 'upcoming':
+      return due(call, ledger, settings);
+    case 'netWorth':
+      return worth(call, ledger, settings);
+    case 'cashFlow':
+      return flow(call, ledger, settings);
+    case 'exchangeRate':
+      return rate(call, ledger, settings);
   }
 };

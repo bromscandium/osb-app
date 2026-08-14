@@ -1,9 +1,17 @@
 export const toolNames = [
   'searchTransactions',
-  'spendingByCategory',
-  'spendingByAccount',
+  'spendingBy',
   'accountBalances',
+  'budgetStatus',
+  'comparePeriods',
+  'upcoming',
+  'netWorth',
+  'cashFlow',
+  'exchangeRate',
 ] as const;
+
+export const groupings = ['category', 'account', 'payee', 'tag'] as const;
+export type Grouping = (typeof groupings)[number];
 
 export type ToolName = (typeof toolNames)[number];
 
@@ -17,25 +25,53 @@ export const TOOLS: readonly ToolSpec[] = [
   {
     name: 'searchTransactions',
     purpose:
-      'Find transactions whose payee, note or category contains a word. Returns each one and their total. Add account to look at one account only.',
+      'Find transactions whose payee, note or category contains a word. Returns each one and their total.',
     params:
       '{"text": "pizza", "from": "2026-01-01", "to": "2026-12-31", "account": "Monobank"}',
   },
   {
-    name: 'spendingByCategory',
+    name: 'spendingBy',
     purpose:
-      'Total spending per category over a period, largest first. Add account to look at one account only.',
-    params: '{"from": "2026-08-01", "to": "2026-08-31", "account": "Cash"}',
-  },
-  {
-    name: 'spendingByAccount',
-    purpose: 'Total spending per account over a period, largest first.',
-    params: '{"from": "2026-08-01", "to": "2026-08-31"}',
+      'Total spending grouped by category, account, payee or tag, largest first.',
+    params:
+      '{"groupBy": "payee", "from": "2026-08-01", "to": "2026-08-31", "account": "Cash"}',
   },
   {
     name: 'accountBalances',
     purpose: 'What every account holds right now, in its own currency.',
     params: '{}',
+  },
+  {
+    name: 'budgetStatus',
+    purpose:
+      'Every budget: its limit, what is spent against it and what is left.',
+    params: '{}',
+  },
+  {
+    name: 'comparePeriods',
+    purpose:
+      'Spending over a period against the period of the same length before it.',
+    params: '{"from": "2026-08-01", "to": "2026-08-31"}',
+  },
+  {
+    name: 'upcoming',
+    purpose: 'Recurring payments due within so many days.',
+    params: '{"days": 7}',
+  },
+  {
+    name: 'netWorth',
+    purpose: 'What everything was worth at the end of each month.',
+    params: '{"from": "2026-01-01", "to": "2026-12-31"}',
+  },
+  {
+    name: 'cashFlow',
+    purpose: 'Money in against money out, month by month.',
+    params: '{"from": "2026-01-01", "to": "2026-12-31"}',
+  },
+  {
+    name: 'exchangeRate',
+    purpose: 'What one currency is worth in another right now.',
+    params: '{"text": "UAH"}',
   },
 ];
 
@@ -43,6 +79,8 @@ export interface ToolCall {
   tool: ToolName;
   text: string | null;
   account: string | null;
+  groupBy: Grouping;
+  days: number | null;
   from: string | null;
   to: string | null;
 }
@@ -57,6 +95,16 @@ const isName = (value: unknown): value is ToolName =>
 
 const asText = (value: unknown): string | null =>
   typeof value === 'string' && value.trim().length > 0 ? value.trim() : null;
+
+const asGrouping = (value: unknown): Grouping =>
+  typeof value === 'string' && (groupings as readonly string[]).includes(value)
+    ? (value as Grouping)
+    : 'category';
+
+const asCount = (value: unknown): number | null =>
+  typeof value === 'number' && Number.isFinite(value) && value > 0
+    ? Math.floor(value)
+    : null;
 
 const asDay = (value: unknown): string | null => {
   const text = asText(value);
@@ -105,6 +153,8 @@ export const readReply = (reply: string): Reply => {
       tool: record.tool,
       text: asText(record.text),
       account: asText(record.account),
+      groupBy: asGrouping(record.groupBy),
+      days: asCount(record.days),
       from: asDay(record.from),
       to: asDay(record.to),
     },

@@ -35,6 +35,12 @@ import { useKeyboardLift } from '@/hooks/useKeyboardLift';
 import { converse } from '../domain/conversation';
 import { runTool } from '../domain/tool-answers';
 import { Loader } from '@/components/feedback/Loader';
+import { budgetListQuery } from '@/lib/db/repositories/budgets';
+import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
+import { readBudgets } from '@/features/budgets/domain/state';
+import { categoryLabel } from '@/features/categories/domain/system';
+import { rateBetween } from '@/features/rates/domain/api';
+import { useRatesStore } from '@/store/rates';
 
 const MAX_TOKENS = 600;
 
@@ -47,6 +53,9 @@ export const ChatPanel = () => {
   const { data: accounts } = useLiveQuery(accountListQuery);
   const { data: categories } = useLiveQuery(categoryListQuery);
   const { data: rows } = useLiveQuery(transactionSummaryQuery);
+  const { data: budgets } = useLiveQuery(budgetListQuery);
+  const { data: recurring } = useLiveQuery(recurrenceListQuery);
+  const table = useRatesStore((store) => store.table);
 
   const [mode, setMode] = useState<ChatMode>('auto');
   const [said, setSaid] = useState('');
@@ -125,20 +134,55 @@ export const ChatPanel = () => {
         reply.kind === 'call'
           ? runTool(
               reply.call,
-              (rows ?? []) as never,
-              (accounts ?? [])
-                .filter((account) => !account.archived)
-                .map((account) => ({
-                  name: account.name,
-                  currency: account.currency,
-                  balance: Number(
-                    accountBalance({
-                      openingBalance: account.openingBalance,
-                      movement: account.movement,
-                      counterMovement: account.counterMovement,
-                    }),
-                  ),
+              {
+                rows: (rows ?? []) as never,
+                accounts: (accounts ?? [])
+                  .filter((account) => !account.archived)
+                  .map((account) => ({
+                    name: account.name,
+                    currency: account.currency,
+                    balance: Number(
+                      accountBalance({
+                        openingBalance: account.openingBalance,
+                        movement: account.movement,
+                        counterMovement: account.counterMovement,
+                      }),
+                    ),
+                  })),
+                budgets: readBudgets(
+                  budgets ?? [],
+                  rows ?? [],
+                  (budget) =>
+                    categoryLabel(
+                      budget.categoryId,
+                      budget.categoryName ?? '',
+                      t,
+                    ),
+                  baseCurrency,
+                  (currency) => rateBetween(currency, baseCurrency, table),
+                  now,
+                ).map((reading) => ({
+                  name: reading.name,
+                  limit: reading.limit,
+                  spent: Number(reading.spent),
                 })),
+                due: (recurring ?? [])
+                  .filter((entry) => entry.nextRunAt)
+                  .map((entry) => ({
+                    name:
+                      (entry.template as { note?: string }).note ??
+                      entry.frequency,
+                    when: entry.nextRunAt ?? '',
+                    amount: Number(
+                      (entry.template as { amount?: number }).amount ?? 0,
+                    ),
+                    currency:
+                      (entry.template as { currency?: string }).currency ??
+                      baseCurrency,
+                  })),
+                rates: table?.rates ?? {},
+                tags: {},
+              },
               {
                 baseCurrency,
                 uncategorised: t('categories.other'),

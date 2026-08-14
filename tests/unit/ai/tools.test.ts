@@ -37,7 +37,7 @@ describe('reading what the model replied', () => {
 
   it('keeps a date only when it looks like one', () => {
     const reply = readReply(
-      '{"tool": "spendingByCategory", "from": "2026-08-01T00:00:00Z", "to": "soon"}',
+      '{"tool": "spendingBy", "from": "2026-08-01T00:00:00Z", "to": "soon"}',
     );
 
     expect(reply.kind === 'call' && reply.call.from).toBe('2026-08-01');
@@ -63,9 +63,7 @@ describe('reading what the model replied', () => {
 
 describe('an account named in a call', () => {
   it('is carried through', () => {
-    const reply = readReply(
-      '{"tool": "spendingByCategory", "account": "Monobank"}',
-    );
+    const reply = readReply('{"tool": "spendingBy", "account": "Monobank"}');
 
     expect(reply.kind === 'call' && reply.call.account).toBe('Monobank');
   });

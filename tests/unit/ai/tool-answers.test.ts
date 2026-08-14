@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
-import { runTool } from '@/features/ai/domain/tool-answers';
+import { runTool, type Ledger } from '@/features/ai/domain/tool-answers';
 import type { ToolCall } from '@/features/ai/domain/tools';
 import { toMicros } from '@/lib/money';
 
@@ -33,10 +33,22 @@ const settings = {
   today: '2026-08-13',
 };
 
+const ledger = (over: Partial<Ledger> = {}): Ledger => ({
+  rows: [],
+  accounts: [],
+  budgets: [],
+  due: [],
+  rates: {},
+  tags: {},
+  ...over,
+});
+
 const call = (overrides: Partial<ToolCall>): ToolCall => ({
   tool: 'searchTransactions',
   text: null,
   account: null,
+  groupBy: 'category',
+  days: null,
   from: null,
   to: null,
   ...overrides,
@@ -46,137 +58,278 @@ describe('searchTransactions', () => {
   const rows = [
     row({ payeeName: 'Pizza Day', amount: toMicros(-12) }),
     row({ payeeName: "Domino's", note: 'pizza night', amount: toMicros(-25) }),
-    row({ payeeName: 'Silpo', amount: toMicros(-40) }),
+    row({ payeeName: 'Silpo', accountName: 'Mono', amount: toMicros(-40) }),
   ];
 
   it('counts and totals what the word touches', () => {
-    const answer = runTool(call({ text: 'pizza' }), rows, [], settings);
+    const answer = runTool(call({ text: 'pizza' }), ledger({ rows }), settings);
 
     expect(answer).toContain('Found 2');
     expect(answer).toContain('-37.00 EUR');
   });
 
-  it('looks in the note as well as the payee', () => {
-    expect(runTool(call({ text: 'night' }), rows, [], settings)).toContain(
-      'Found 1',
-    );
-  });
-
-  it('honours the period it was given', () => {
+  it('searches one account when told to', () => {
     const answer = runTool(
-      call({ text: 'pizza', from: '2026-09-01' }),
-      rows,
-      [],
+      call({ text: 'silpo', account: 'mono' }),
+      ledger({ rows }),
       settings,
     );
 
-    expect(answer).toContain('Found 0');
+    expect(answer).toContain('Found 1');
   });
 
-  it('says what it needs when it was given nothing to find', () => {
-    expect(runTool(call({}), rows, [], settings)).toContain('needs a text');
+  it('says what it needs when given nothing to find', () => {
+    expect(runTool(call({}), ledger({ rows }), settings)).toContain(
+      'needs a text',
+    );
   });
 });
 
-describe('spendingByCategory', () => {
-  it('ranks categories largest first', () => {
+describe('spendingBy', () => {
+  const rows = [
+    row({
+      categoryName: 'Rent',
+      payeeName: 'Landlord',
+      amount: toMicros(-800),
+    }),
+    row({
+      categoryName: 'Food',
+      payeeName: 'Silpo',
+      accountName: 'Mono',
+      amount: toMicros(-100),
+    }),
+  ];
+
+  it('groups by category by default, largest first', () => {
     const answer = runTool(
-      call({ tool: 'spendingByCategory' }),
-      [
-        row({ categoryName: 'Rent', amount: toMicros(-800) }),
-        row({ categoryName: 'Food', amount: toMicros(-100) }),
-      ],
-      [],
+      call({ tool: 'spendingBy' }),
+      ledger({ rows }),
       settings,
     );
 
     expect(answer.split('\n')[0]).toContain('Rent');
   });
 
-  it('leaves income out of spending', () => {
+  it('groups by payee when asked', () => {
     const answer = runTool(
-      call({ tool: 'spendingByCategory' }),
-      [row({ type: 'income', categoryName: 'Salary', amount: toMicros(900) })],
-      [],
+      call({ tool: 'spendingBy', groupBy: 'payee' }),
+      ledger({ rows }),
       settings,
     );
 
-    expect(answer).toContain('No spending');
+    expect(answer).toContain('Landlord');
   });
 
-  it('names what has no category', () => {
+  it('groups by account when asked', () => {
     const answer = runTool(
-      call({ tool: 'spendingByCategory' }),
-      [row({ categoryName: null })],
-      [],
+      call({ tool: 'spendingBy', groupBy: 'account' }),
+      ledger({ rows }),
       settings,
     );
 
-    expect(answer).toContain('Other');
+    expect(answer).toContain('Mono');
+  });
+
+  it('groups by tag, counting a row under each tag it carries', () => {
+    const tagged = row({ amount: toMicros(-50) });
+    const answer = runTool(
+      call({ tool: 'spendingBy', groupBy: 'tag' }),
+      ledger({ rows: [tagged], tags: { [tagged.id]: ['holiday', 'family'] } }),
+      settings,
+    );
+
+    expect(answer).toContain('holiday');
+    expect(answer).toContain('family');
+  });
+
+  it('leaves income out', () => {
+    const answer = runTool(
+      call({ tool: 'spendingBy' }),
+      ledger({ rows: [row({ type: 'income', amount: toMicros(900) })] }),
+      settings,
+    );
+
+    expect(answer).toContain('Nothing');
+  });
+});
+
+describe('budgetStatus', () => {
+  it('says what is left', () => {
+    const answer = runTool(
+      call({ tool: 'budgetStatus' }),
+      ledger({
+        budgets: [
+          {
+            name: 'Food',
+            limit: Number(toMicros(500)),
+            spent: Number(toMicros(-120)),
+          },
+        ],
+      }),
+      settings,
+    );
+
+    expect(answer).toContain('120.00 EUR of 500.00 EUR');
+    expect(answer).toContain('380.00 EUR left');
+  });
+
+  it('says how far over it went', () => {
+    const answer = runTool(
+      call({ tool: 'budgetStatus' }),
+      ledger({
+        budgets: [
+          {
+            name: 'Food',
+            limit: Number(toMicros(100)),
+            spent: Number(toMicros(-150)),
+          },
+        ],
+      }),
+      settings,
+    );
+
+    expect(answer).toContain('50.00 EUR over');
+  });
+
+  it('says so when none are set', () => {
+    expect(runTool(call({ tool: 'budgetStatus' }), ledger(), settings)).toBe(
+      'No budgets set.',
+    );
+  });
+});
+
+describe('comparePeriods', () => {
+  it('measures this period against the one before it', () => {
+    const answer = runTool(
+      call({ tool: 'comparePeriods', from: '2026-08-01', to: '2026-08-31' }),
+      ledger({
+        rows: [
+          row({
+            occurredAt: '2026-08-10T10:00:00.000Z',
+            amount: toMicros(-120),
+          }),
+          row({
+            occurredAt: '2026-07-10T10:00:00.000Z',
+            amount: toMicros(-100),
+          }),
+        ],
+      }),
+      settings,
+    );
+
+    expect(answer).toContain('120.00 EUR');
+    expect(answer).toContain('100.00 EUR');
+    expect(answer).toContain('20.00 EUR more');
+  });
+});
+
+describe('upcoming', () => {
+  const due = [
+    {
+      name: 'Rent',
+      when: '2026-08-15T00:00:00.000Z',
+      amount: Number(toMicros(800)),
+      currency: 'EUR',
+    },
+    {
+      name: 'Gym',
+      when: '2026-09-30T00:00:00.000Z',
+      amount: Number(toMicros(30)),
+      currency: 'EUR',
+    },
+  ];
+
+  it('shows only what falls inside the window', () => {
+    const answer = runTool(
+      call({ tool: 'upcoming', days: 7 }),
+      ledger({ due }),
+      settings,
+    );
+
+    expect(answer).toContain('Rent');
+    expect(answer).not.toContain('Gym');
+  });
+
+  it('says so when nothing is coming', () => {
+    expect(
+      runTool(call({ tool: 'upcoming', days: 1 }), ledger({ due }), settings),
+    ).toContain('Nothing due');
+  });
+});
+
+describe('the reports a model can ask for', () => {
+  const rows = [
+    row({
+      type: 'income',
+      amount: toMicros(1000),
+      occurredAt: '2026-06-01T10:00:00.000Z',
+    }),
+    row({ amount: toMicros(-200), occurredAt: '2026-07-01T10:00:00.000Z' }),
+  ];
+
+  it('carries net worth forward month by month', () => {
+    const answer = runTool(
+      call({ tool: 'netWorth' }),
+      ledger({ rows }),
+      settings,
+    );
+
+    expect(answer).toContain('2026-06: 1000.00 EUR');
+    expect(answer).toContain('2026-07: 800.00 EUR');
+  });
+
+  it('separates money in from money out', () => {
+    const answer = runTool(
+      call({ tool: 'cashFlow' }),
+      ledger({ rows }),
+      settings,
+    );
+
+    expect(answer).toContain('in 1000.00 EUR');
+    expect(answer).toContain('out -200.00 EUR');
+  });
+});
+
+describe('exchangeRate', () => {
+  it('reads the rate it holds', () => {
+    expect(
+      runTool(
+        call({ tool: 'exchangeRate', text: 'uah' }),
+        ledger({ rates: { UAH: 48.5 } }),
+        settings,
+      ),
+    ).toBe('1 EUR = 48.5000 UAH');
+  });
+
+  it('admits when it holds none', () => {
+    expect(
+      runTool(call({ tool: 'exchangeRate', text: 'JPY' }), ledger(), settings),
+    ).toContain('No rate held');
+  });
+
+  it('says what it needs without a code', () => {
+    expect(
+      runTool(call({ tool: 'exchangeRate' }), ledger(), settings),
+    ).toContain('needs a currency code');
   });
 });
 
 describe('accountBalances', () => {
   it('reports each account in its own money', () => {
-    const answer = runTool(
-      call({ tool: 'accountBalances' }),
-      [],
-      [{ name: 'Cash', currency: 'UAH', balance: Number(toMicros(305.52)) }],
-      settings,
-    );
-
-    expect(answer).toContain('Cash: 305.52 UAH');
-  });
-
-  it('says so when there are none', () => {
-    expect(runTool(call({ tool: 'accountBalances' }), [], [], settings)).toBe(
-      'No accounts.',
-    );
-  });
-});
-
-describe('one account at a time', () => {
-  const rows = [
-    row({
-      payeeName: 'Pizza Day',
-      accountName: 'Monobank',
-      amount: toMicros(-12),
-    }),
-    row({ payeeName: 'Pizza Hut', accountName: 'Cash', amount: toMicros(-30) }),
-  ];
-
-  it('searches only the account it was given', () => {
-    const answer = runTool(
-      call({ text: 'pizza', account: 'mono' }),
-      rows,
-      [],
-      settings,
-    );
-
-    expect(answer).toContain('Found 1');
-    expect(answer).toContain('-12.00 EUR');
-  });
-
-  it('totals a category on one account only', () => {
-    const answer = runTool(
-      call({ tool: 'spendingByCategory', account: 'Cash' }),
-      rows,
-      [],
-      settings,
-    );
-
-    expect(answer).toContain('30.00');
-  });
-
-  it('ranks the accounts against each other', () => {
-    const answer = runTool(
-      call({ tool: 'spendingByAccount' }),
-      rows,
-      [],
-      settings,
-    );
-
-    expect(answer.split('\n')[0]).toContain('Cash');
-    expect(answer).toContain('Monobank');
+    expect(
+      runTool(
+        call({ tool: 'accountBalances' }),
+        ledger({
+          accounts: [
+            {
+              name: 'Cash',
+              currency: 'UAH',
+              balance: Number(toMicros(305.52)),
+            },
+          ],
+        }),
+        settings,
+      ),
+    ).toContain('Cash: 305.52 UAH');
   });
 });

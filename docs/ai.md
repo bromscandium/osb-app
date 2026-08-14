@@ -144,9 +144,20 @@ The resulting text enters the tier ladder above. **Audio is never uploaded.**
 The assistant is not handed the ledger. It is handed a list of tools and asks
 for what it needs; the query runs on the device and only its answer leaves.
 
-    searchTransactions {"text": "pizza", "from": "…", "to": "…"}
-    spendingByCategory {"from": "…", "to": "…"}
+    searchTransactions {"text": "pizza", "account": "Mono", "from": …, "to": …}
+    spendingBy         {"groupBy": "category|account|payee|tag", "from": …}
     accountBalances    {}
+    budgetStatus       {}
+    comparePeriods     {"from": …, "to": …}
+    upcoming           {"days": 7}
+    netWorth           {"from": …, "to": …}
+    cashFlow           {"from": …, "to": …}
+    exchangeRate       {"text": "UAH"}
+
+Four ways of grouping spending are one tool with a parameter rather than four
+tools. Every tool costs a line in the rules that ride with each request and
+another chance of the model reaching for the wrong one, so the catalogue grows
+by parameters before it grows by names.
 
 Nothing is attached to the question. A ninety-day summary used to ride along
 with every one, which was two sources for the same figures: the summary always
