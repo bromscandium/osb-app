@@ -16,22 +16,59 @@ export const SCRYPT_DEFAULTS: ScryptParams = { N: 2 ** 15, r: 8, p: 1 };
 
 const SCRYPT = { ...SCRYPT_DEFAULTS, dkLen: KEY_BYTES };
 
-const toBytes = (text: string): Uint8Array =>
-  Uint8Array.from(text, (character) => character.charCodeAt(0));
+const ALPHABET =
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
-const CHUNK = 4_096;
+const VALUES = new Uint8Array(128).fill(255);
+for (let index = 0; index < ALPHABET.length; index += 1) {
+  VALUES[ALPHABET.charCodeAt(index)] = index;
+}
+
+const BITS = 6;
+const BYTE = 8;
 
 export const toBase64 = (bytes: Uint8Array): string => {
-  let binary = '';
+  let text = '';
 
-  for (let start = 0; start < bytes.length; start += CHUNK) {
-    binary += String.fromCharCode(...bytes.subarray(start, start + CHUNK));
+  for (let start = 0; start < bytes.length; start += 3) {
+    const one = bytes[start] ?? 0;
+    const two = bytes[start + 1] ?? 0;
+    const three = bytes[start + 2] ?? 0;
+    const left = bytes.length - start;
+
+    text += ALPHABET[one >> 2];
+    text += ALPHABET[((one & 3) << 4) | (two >> 4)];
+    text += left > 1 ? ALPHABET[((two & 15) << 2) | (three >> 6)] : '=';
+    text += left > 2 ? ALPHABET[three & 63] : '=';
   }
 
-  return btoa(binary);
+  return text;
 };
 
-export const fromBase64 = (text: string): Uint8Array => toBytes(atob(text));
+export const fromBase64 = (text: string): Uint8Array => {
+  const clean = text.replace(/\s+/g, '').replace(/=+$/, '');
+  const bytes = new Uint8Array(Math.floor((clean.length * BITS) / BYTE));
+
+  let held = 0;
+  let bits = 0;
+  let written = 0;
+
+  for (let index = 0; index < clean.length; index += 1) {
+    const value = VALUES[clean.charCodeAt(index)] ?? 255;
+    if (value === 255) throw new Error(`not base64 at ${index}`);
+
+    held = (held << BITS) | value;
+    bits += BITS;
+
+    if (bits >= BYTE) {
+      bits -= BYTE;
+      bytes[written] = (held >> bits) & 255;
+      written += 1;
+    }
+  }
+
+  return bytes.subarray(0, written);
+};
 
 export const newSalt = (): Uint8Array => randomBytes(SALT_BYTES);
 
