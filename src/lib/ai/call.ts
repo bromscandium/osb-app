@@ -1,11 +1,15 @@
 import { failed, succeeded, type ProviderResult } from '@/lib/providers/types';
+import { reasonIn } from './reason';
 
-export const failureFor = (status: number): ProviderResult<never> => {
-  if (status === 401 || status === 403) return failed('credentials');
-  if (status === 429) return failed('rateLimited');
-  if (status === 404 || status === 400) return failed('unsupported');
+export const failureFor = (
+  status: number,
+  reason?: string,
+): ProviderResult<never> => {
+  if (status === 401 || status === 403) return failed('credentials', reason);
+  if (status === 429) return failed('rateLimited', reason);
+  if (status === 404 || status === 400) return failed('unsupported', reason);
 
-  return failed('network', String(status));
+  return failed('network', reason ?? String(status));
 };
 
 export const postJson = async (
@@ -28,7 +32,9 @@ export const postJson = async (
     );
   }
 
-  if (!response.ok) return failureFor(response.status);
+  if (!response.ok) {
+    return failureFor(response.status, reasonIn(await response.text()));
+  }
 
   try {
     return succeeded(await response.json());

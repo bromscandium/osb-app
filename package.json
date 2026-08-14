@@ -57,7 +57,8 @@
     "dev": "adb reverse tcp:8090 tcp:8090 && expo start --port 8090",
     "test:components": "jest",
     "test:all": "bun run test && bun run test:components",
-    "knip:deps": "knip --dependencies"
+    "knip:deps": "knip --dependencies",
+    "test:ai": "bun test tests/live"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
