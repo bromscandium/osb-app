@@ -519,7 +519,9 @@
     "modeWrite": "记录",
     "modeAutoHint": "它自己判断你是在记录还是在提问。每条消息都会把分类名称和支出摘要一起发出去。",
     "modeReadHint": "只提问。会发出支出摘要；不会记录任何内容。",
-    "modeWriteHint": "只记录。会发出你的分类和账户名称；不发支出摘要。"
+    "modeWriteHint": "只记录。会发出你的分类和账户名称；不发支出摘要。",
+    "unknownTool": "没有这个工具",
+    "noAnswer": "没有得到答案"
   },
   "security": {
     "appLock": "应用锁",

@@ -528,7 +528,9 @@
     "modeWrite": "Zapis",
     "modeAutoHint": "Sam decyduje, czy coś zapisujesz, czy pytasz. Z każdą wiadomością wychodzą i nazwy kategorii, i podsumowanie wydatków.",
     "modeReadHint": "Tylko pytania. Wychodzi podsumowanie wydatków; nic nie jest zapisywane.",
-    "modeWriteHint": "Tylko transakcje. Wychodzą nazwy Twoich kategorii i kont; podsumowanie wydatków nie."
+    "modeWriteHint": "Tylko transakcje. Wychodzą nazwy Twoich kategorii i kont; podsumowanie wydatków nie.",
+    "unknownTool": "Nie ma takiego narzędzia",
+    "noAnswer": "Nie udało się uzyskać odpowiedzi"
   },
   "security": {
     "appLock": "Blokada aplikacji",

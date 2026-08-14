@@ -525,7 +525,9 @@
     "modeWrite": "Escribir",
     "modeAutoHint": "Decide solo si estás registrando algo o preguntando. Con cada mensaje salen tanto los nombres de las categorías como el resumen de gastos.",
     "modeReadHint": "Solo preguntas. Sale el resumen de gastos; nunca se registra nada.",
-    "modeWriteHint": "Solo transacciones. Salen los nombres de tus categorías y cuentas; el resumen de gastos no."
+    "modeWriteHint": "Solo transacciones. Salen los nombres de tus categorías y cuentas; el resumen de gastos no.",
+    "unknownTool": "No existe esa herramienta",
+    "noAnswer": "No se obtuvo respuesta"
   },
   "security": {
     "appLock": "Bloqueo de la aplicación",

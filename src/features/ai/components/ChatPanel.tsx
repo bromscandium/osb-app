@@ -26,12 +26,15 @@ import { readEntryReply } from '@/features/ai/domain/entry';
 import { systemFor, userFor } from '@/features/ai/domain/prompt';
 import { FAILURE_LABELS } from '@/features/banks/domain/sync';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { accountBalance } from '@/features/accounts/domain/balance';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { newId } from '@/lib/id';
 import { cn } from '@/lib/cn';
 import { useFormattingStore } from '@/store/formatting';
 import { useKeyboardLift } from '@/hooks/useKeyboardLift';
+import { converse } from '../domain/conversation';
+import { runTool } from '../domain/tool-answers';
 
 const MAX_TOKENS = 600;
 export const DIGEST_DAYS = 90;
@@ -103,22 +106,56 @@ export const ChatPanel = () => {
       }),
     };
 
-    const answer = await state.choice.vendor.ask(
-      state.key,
-      state.choice.model,
-      {
-        system: systemFor(asking),
-        user: userFor(asking),
-        maxTokens: MAX_TOKENS,
+    let failure: string | null = null;
+
+    const spoken = await converse(userFor(asking), {
+      ask: async (user) => {
+        const result = await state.choice.vendor.ask(
+          state.key,
+          state.choice.model,
+          { system: systemFor(asking), user, maxTokens: MAX_TOKENS },
+        );
+
+        if (result.ok) return result.value;
+
+        failure = t(FAILURE_LABELS[result.error.kind]);
+        return null;
       },
-    );
+      run: (reply) =>
+        reply.kind === 'call'
+          ? runTool(
+              reply.call,
+              (rows ?? []) as never,
+              (accounts ?? [])
+                .filter((account) => !account.archived)
+                .map((account) => ({
+                  name: account.name,
+                  currency: account.currency,
+                  balance: Number(
+                    accountBalance({
+                      openingBalance: account.openingBalance,
+                      movement: account.movement,
+                      counterMovement: account.counterMovement,
+                    }),
+                  ),
+                })),
+              {
+                baseCurrency,
+                uncategorised: t('categories.other'),
+                today: now.toISOString().slice(0, 10),
+              },
+            )
+          : t('ai.unknownTool'),
+    });
 
     setBusy(false);
 
-    if (!answer.ok) {
-      toast(t(FAILURE_LABELS[answer.error.kind]), 'error');
+    if (spoken === null) {
+      toast(failure ?? t('ai.noAnswer'), 'error');
       return;
     }
+
+    const answer = { ok: true as const, value: spoken };
 
     const draft =
       mode === 'read' ? null : readEntryReply(answer.value, context);

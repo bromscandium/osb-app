@@ -138,3 +138,27 @@ bridge and fails silently on React Native 0.73+.
 
 Recognition is performed by the platform, frequently on-device, at no cost.
 The resulting text enters the tier ladder above. **Audio is never uploaded.**
+
+## Asking the ledger rather than shipping it
+
+The assistant is not handed the ledger. It is handed a list of tools and asks
+for what it needs; the query runs on the device and only its answer leaves.
+
+    searchTransactions {"text": "pizza", "from": "…", "to": "…"}
+    spendingByCategory {"from": "…", "to": "…"}
+    accountBalances    {}
+
+Sending the whole ledger would be about thirty thousand tokens a question on a
+two-thousand-row file. The cost is small; the objections are not. Every
+question would carry the entire ledger off the device, and a model asked to add
+up forty rows will state a wrong total with total confidence.
+
+**The protocol is JSON over the plain text interface**, not each vendor's
+function-calling format. A reply is either `{"tool": …}` or `{"answer": …}`;
+anything else is read as an answer. That works with all four vendors through
+the one `ask` they already implement, and with any vendor added later. Native
+tool calling is more reliable and would mean four different request shapes and
+four different parsers, none of which can be tested without a live key.
+
+The loop is bounded at four rounds. A model that keeps asking would otherwise
+ask forever.

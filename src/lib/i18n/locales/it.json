@@ -525,7 +525,9 @@
     "modeWrite": "Scrittura",
     "modeAutoHint": "Decide da sé se stai registrando qualcosa o facendo una domanda. Con ogni messaggio escono sia i nomi delle categorie sia il riepilogo delle spese.",
     "modeReadHint": "Solo domande. Esce il riepilogo delle spese; non viene mai registrato nulla.",
-    "modeWriteHint": "Solo transazioni. Escono i nomi delle tue categorie e dei tuoi conti; il riepilogo delle spese no."
+    "modeWriteHint": "Solo transazioni. Escono i nomi delle tue categorie e dei tuoi conti; il riepilogo delle spese no.",
+    "unknownTool": "Questo strumento non esiste",
+    "noAnswer": "Non ne è uscita una risposta"
   },
   "security": {
     "appLock": "Blocco dell’app",

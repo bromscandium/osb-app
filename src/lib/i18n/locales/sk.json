@@ -528,7 +528,9 @@
     "modeWrite": "Zápis",
     "modeAutoHint": "Rozhodne samo, či niečo zapisuješ, alebo sa pýtaš. S každou správou idú von názvy kategórií aj súhrn výdavkov.",
     "modeReadHint": "Len otázky. Ide von súhrn výdavkov; nič sa nezapisuje.",
-    "modeWriteHint": "Len transakcie. Idú von názvy tvojich kategórií a účtov; súhrn výdavkov nie."
+    "modeWriteHint": "Len transakcie. Idú von názvy tvojich kategórií a účtov; súhrn výdavkov nie.",
+    "unknownTool": "Taký nástroj neexistuje",
+    "noAnswer": "Nepodarilo sa odpovedať"
   },
   "security": {
     "appLock": "Zámok aplikácie",

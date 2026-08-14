@@ -525,7 +525,9 @@
     "modeWrite": "Écriture",
     "modeAutoHint": "Il décide seul si vous enregistrez quelque chose ou si vous posez une question. Chaque message emporte les noms de catégories et le résumé des dépenses.",
     "modeReadHint": "Questions seulement. Le résumé des dépenses part ; rien n’est jamais enregistré.",
-    "modeWriteHint": "Transactions seulement. Les noms de vos catégories et comptes partent ; le résumé des dépenses non."
+    "modeWriteHint": "Transactions seulement. Les noms de vos catégories et comptes partent ; le résumé des dépenses non.",
+    "unknownTool": "Cet outil n’existe pas",
+    "noAnswer": "Aucune réponse n’en est sortie"
   },
   "security": {
     "appLock": "Verrouillage de l’application",

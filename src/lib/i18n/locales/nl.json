@@ -522,7 +522,9 @@
     "modeWrite": "Schrijven",
     "modeAutoHint": "Het beslist zelf of je iets vastlegt of iets vraagt. Bij elk bericht gaan zowel de categorienamen als het uitgavenoverzicht mee.",
     "modeReadHint": "Alleen vragen. Het uitgavenoverzicht gaat mee; er wordt nooit iets vastgelegd.",
-    "modeWriteHint": "Alleen transacties. De namen van je categorieën en rekeningen gaan mee; het uitgavenoverzicht niet."
+    "modeWriteHint": "Alleen transacties. De namen van je categorieën en rekeningen gaan mee; het uitgavenoverzicht niet.",
+    "unknownTool": "Zo’n hulpmiddel bestaat niet",
+    "noAnswer": "Er kwam geen antwoord uit"
   },
   "security": {
     "appLock": "Appvergrendeling",

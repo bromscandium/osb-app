@@ -522,7 +522,9 @@
     "modeWrite": "Yazma",
     "modeAutoHint": "Bir şey kaydettiğini mi yoksa sorduğunu mu kendisi anlar. Her mesajla hem kategori adları hem harcama özeti dışarı çıkar.",
     "modeReadHint": "Yalnızca sorular. Harcama özeti çıkar; hiçbir şey kaydedilmez.",
-    "modeWriteHint": "Yalnızca işlemler. Kategori ve hesap adların çıkar; harcama özeti çıkmaz."
+    "modeWriteHint": "Yalnızca işlemler. Kategori ve hesap adların çıkar; harcama özeti çıkmaz.",
+    "unknownTool": "Böyle bir araç yok",
+    "noAnswer": "Bir yanıt çıkmadı"
   },
   "security": {
     "appLock": "Uygulama kilidi",

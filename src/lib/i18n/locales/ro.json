@@ -525,7 +525,9 @@
     "modeWrite": "Scriere",
     "modeAutoHint": "Decide singur dacă înregistrezi ceva sau întrebi. Cu fiecare mesaj ies și numele categoriilor, și rezumatul cheltuielilor.",
     "modeReadHint": "Doar întrebări. Iese rezumatul cheltuielilor; nu se înregistrează nimic.",
-    "modeWriteHint": "Doar tranzacții. Ies numele categoriilor și conturilor tale; rezumatul cheltuielilor nu."
+    "modeWriteHint": "Doar tranzacții. Ies numele categoriilor și conturilor tale; rezumatul cheltuielilor nu.",
+    "unknownTool": "Nu există un asemenea instrument",
+    "noAnswer": "Nu a ieșit niciun răspuns"
   },
   "security": {
     "appLock": "Blocarea aplicației",

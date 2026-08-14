@@ -519,7 +519,9 @@
     "modeWrite": "Ghi",
     "modeAutoHint": "Nó tự quyết định bạn đang ghi lại hay đang hỏi. Mỗi tin nhắn đều mang theo cả tên hạng mục lẫn bản tóm tắt chi tiêu.",
     "modeReadHint": "Chỉ hỏi. Bản tóm tắt chi tiêu được gửi đi; không ghi lại gì cả.",
-    "modeWriteHint": "Chỉ giao dịch. Tên hạng mục và tài khoản của bạn được gửi đi; bản tóm tắt chi tiêu thì không."
+    "modeWriteHint": "Chỉ giao dịch. Tên hạng mục và tài khoản của bạn được gửi đi; bản tóm tắt chi tiêu thì không.",
+    "unknownTool": "Không có công cụ đó",
+    "noAnswer": "Không có câu trả lời"
   },
   "security": {
     "appLock": "Khoá ứng dụng",

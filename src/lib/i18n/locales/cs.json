@@ -528,7 +528,9 @@
     "modeWrite": "Zápis",
     "modeAutoHint": "Rozhodne samo, jestli něco zapisuješ, nebo se ptáš. S každou zprávou jdou ven názvy kategorií i souhrn výdajů.",
     "modeReadHint": "Jen otázky. Jde ven souhrn výdajů; nic se nezapisuje.",
-    "modeWriteHint": "Jen transakce. Jdou ven názvy tvých kategorií a účtů; souhrn výdajů ne."
+    "modeWriteHint": "Jen transakce. Jdou ven názvy tvých kategorií a účtů; souhrn výdajů ne.",
+    "unknownTool": "Takový nástroj neexistuje",
+    "noAnswer": "Nepodařilo se odpovědět"
   },
   "security": {
     "appLock": "Zámek aplikace",

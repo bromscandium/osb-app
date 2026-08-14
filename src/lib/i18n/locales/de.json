@@ -522,7 +522,9 @@
     "modeWrite": "Schreiben",
     "modeAutoHint": "Es entscheidet selbst, ob du etwas erfasst oder danach fragst. Mit jeder Nachricht gehen sowohl die Kategorienamen als auch die Ausgabenübersicht raus.",
     "modeReadHint": "Nur Fragen. Die Ausgabenübersicht geht raus; erfasst wird nie etwas.",
-    "modeWriteHint": "Nur Buchungen. Ihre Kategorie- und Kontonamen gehen raus, die Ausgabenübersicht nicht."
+    "modeWriteHint": "Nur Buchungen. Ihre Kategorie- und Kontonamen gehen raus, die Ausgabenübersicht nicht.",
+    "unknownTool": "So ein Werkzeug gibt es nicht",
+    "noAnswer": "Keine Antwort zustande gekommen"
   },
   "security": {
     "appLock": "App-Sperre",

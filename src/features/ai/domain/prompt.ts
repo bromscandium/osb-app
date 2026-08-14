@@ -6,6 +6,7 @@ import {
   type ChatMode,
 } from './chat';
 import { entrySystem, type EntryContext } from './entry';
+import { toolRules } from './tools';
 
 export interface AskingFor {
   mode: ChatMode;
@@ -18,8 +19,10 @@ export const systemFor = (asking: AskingFor): string => {
   const parts: string[] = [];
 
   if (sendsLedgerNames(asking.mode)) parts.push(entrySystem(asking.context));
-  if (sendsDigest(asking.mode))
+  if (sendsDigest(asking.mode)) {
     parts.push(answerSystem(asking.context.language));
+    parts.push(toolRules());
+  }
   if (asking.mode === 'auto') parts.push(AUTO_RULE);
 
   return parts.join('\n\n');

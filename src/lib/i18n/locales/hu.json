@@ -522,7 +522,9 @@
     "modeWrite": "Írás",
     "modeAutoHint": "Magától eldönti, hogy rögzítesz-e valamit vagy kérdezel. Minden üzenettel kimennek a kategórianevek és a költési összefoglaló is.",
     "modeReadHint": "Csak kérdések. A költési összefoglaló kimegy; semmi nem rögzül.",
-    "modeWriteHint": "Csak tranzakciók. A kategóriáid és számláid nevei kimennek; a költési összefoglaló nem."
+    "modeWriteHint": "Csak tranzakciók. A kategóriáid és számláid nevei kimennek; a költési összefoglaló nem.",
+    "unknownTool": "Nincs ilyen eszköz",
+    "noAnswer": "Nem született válasz"
   },
   "security": {
     "appLock": "Alkalmazászár",
