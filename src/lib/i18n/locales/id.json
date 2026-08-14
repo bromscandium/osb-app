@@ -494,18 +494,11 @@
     "moneyColorDefault": "Warna palet"
   },
   "ai": {
-    "empty": "Fitur AI sedang mati",
-    "emptyHint": "Tambahkan kunci Anda sendiri untuk menyalakannya.",
-    "planned": "Apa yang akan dilakukannya",
-    "plannedEntry": "Mencatat transaksi tunai dengan mengetik atau mengucapkannya dalam bahasa sehari-hari.",
-    "plannedQuestions": "Bertanya tentang pengeluaran Anda, misalnya berapa yang habis untuk kopi bulan ini.",
-    "plannedOffline": "Bila mau, menjalankan model kecil di perangkat, tanpa jaringan sama sekali.",
     "privacy": "Privasi",
     "privacyHint": "Tidak ada yang dikirim ke mana pun sampai Anda menambahkan kunci. Suara diubah menjadi teks di perangkat dan audio tidak pernah diunggah.",
     "view": {
-      "entry": "Tulis",
-      "ask": "Tanya",
-      "setup": "Penyiapan"
+      "setup": "Penyiapan",
+      "chat": "Obrolan"
     },
     "vendor": "Siapa yang menjawab",
     "vendorHint": "Kunci Anda, akun Anda, tagihan Anda. Tidak ada yang dikirim sebelum Anda menekan tombol.",
@@ -514,20 +507,19 @@
     "needsKey": "Untuk ini kuncinya belum ada",
     "needsKeyHint": "Tambahkan kunci penyedia yang dipilih dan ini mulai bekerja.",
     "noVendor": "Pilih dulu siapa yang menjawab",
-    "entryTitle": "Satu transaksi dari satu kalimat",
-    "entryHint": "Tulis seperti Anda mengucapkannya. Tidak ada yang dicatat sebelum Anda memeriksanya.",
-    "entryLabel": "Apa yang terjadi",
     "entryPlaceholder": "kopi 45 di tempat sudut jalan kemarin",
-    "read": "Baca",
     "thinking": "Sedang berpikir…",
-    "checkIt": "Periksa tiap kolom sebelum menyimpan. Model itu menebak.",
-    "unreadable": "Jawabannya bukan sebuah transaksi",
-    "askTitle": "Tanya soal pengeluaran Anda",
-    "askHint": "Yang keluar adalah ringkasan beberapa bulan terakhir, bukan transaksinya sendiri.",
-    "askLabel": "Pertanyaan Anda",
     "askPlaceholder": "berapa yang habis untuk makan bulan lalu?",
-    "ask": "Tanya",
-    "askPrivacy": "Yang meninggalkan perangkat: periodenya, total Anda, dan berapa yang masuk ke tiap kategori dan tiap penerima selama {{days}} hari terakhir. Tanpa catatan, tanpa rekening, tanpa satu pun transaksi tersendiri."
+    "askPrivacy": "Yang meninggalkan perangkat: periodenya, total Anda, dan berapa yang masuk ke tiap kategori dan tiap penerima selama {{days}} hari terakhir. Tanpa catatan, tanpa rekening, tanpa satu pun transaksi tersendiri.",
+    "send": "Kirim",
+    "check": "Periksa",
+    "chatEmpty": "Sebutkan apa yang Anda belanjakan, atau tanyakan ke mana perginya.",
+    "modeAuto": "Otomatis",
+    "modeRead": "Baca",
+    "modeWrite": "Tulis",
+    "modeAutoHint": "Ia sendiri memutuskan apakah Anda mencatat sesuatu atau bertanya. Setiap pesan membawa nama kategori sekaligus ringkasan pengeluaran.",
+    "modeReadHint": "Hanya pertanyaan. Ringkasan pengeluaran dikirim; tidak ada yang dicatat.",
+    "modeWriteHint": "Hanya transaksi. Nama kategori dan rekening Anda dikirim; ringkasan pengeluaran tidak."
   },
   "security": {
     "appLock": "Kunci aplikasi",

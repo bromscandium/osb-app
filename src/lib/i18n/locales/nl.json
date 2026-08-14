@@ -497,18 +497,11 @@
     "moneyColorDefault": "Paletkleur"
   },
   "ai": {
-    "empty": "AI-functies staan uit",
-    "emptyHint": "Voeg je eigen sleutel toe om ze aan te zetten.",
-    "planned": "Wat het gaat doen",
-    "plannedEntry": "Een contante boeking invoeren door die gewoon te typen of te zeggen.",
-    "plannedQuestions": "Vragen stellen over je uitgaven, zoals hoeveel er deze maand aan koffie opging.",
-    "plannedOffline": "Desgewenst een klein model op het toestel draaien, helemaal zonder netwerk.",
     "privacy": "Privacy",
     "privacyHint": "Er gaat nergens iets heen tot je een sleutel toevoegt. Spraak wordt op het toestel omgezet en audio wordt nooit geüpload.",
     "view": {
-      "entry": "Schrijven",
-      "ask": "Vragen",
-      "setup": "Instellen"
+      "setup": "Instellen",
+      "chat": "Chat"
     },
     "vendor": "Wie antwoordt",
     "vendorHint": "Jouw sleutel, jouw account, jouw rekening. Er gaat niets weg tot je op een knop drukt.",
@@ -517,20 +510,19 @@
     "needsKey": "Hiervoor ontbreekt een sleutel",
     "needsKeyHint": "Voeg de sleutel van de gekozen aanbieder toe en dit gaat werken.",
     "noVendor": "Kies eerst wie antwoordt",
-    "entryTitle": "Een transactie uit één zin",
-    "entryHint": "Schrijf het zoals je het zou zeggen. Er wordt niets vastgelegd tot je het nakijkt.",
-    "entryLabel": "Wat er gebeurd is",
     "entryPlaceholder": "koffie 45 in de tent op de hoek gisteren",
-    "read": "Lezen",
     "thinking": "Denkt na…",
-    "checkIt": "Kijk elk veld na voor je opslaat. Een model gokt.",
-    "unreadable": "Het antwoord was geen transactie",
-    "askTitle": "Vraag naar je uitgaven",
-    "askHint": "Er gaat een samenvatting van de laatste maanden weg, niet de transacties zelf.",
-    "askLabel": "Je vraag",
     "askPlaceholder": "hoeveel ging er vorige maand naar eten?",
-    "ask": "Vragen",
-    "askPrivacy": "Wat het toestel verlaat: de periode, je totalen en wat er de laatste {{days}} dagen naar elke categorie en elke begunstigde ging. Geen notitie, geen rekening, geen enkele losse transactie."
+    "askPrivacy": "Wat het toestel verlaat: de periode, je totalen en wat er de laatste {{days}} dagen naar elke categorie en elke begunstigde ging. Geen notitie, geen rekening, geen enkele losse transactie.",
+    "send": "Sturen",
+    "check": "Nakijken",
+    "chatEmpty": "Zeg wat je hebt uitgegeven, of vraag waar het heen ging.",
+    "modeAuto": "Auto",
+    "modeRead": "Lezen",
+    "modeWrite": "Schrijven",
+    "modeAutoHint": "Het beslist zelf of je iets vastlegt of iets vraagt. Bij elk bericht gaan zowel de categorienamen als het uitgavenoverzicht mee.",
+    "modeReadHint": "Alleen vragen. Het uitgavenoverzicht gaat mee; er wordt nooit iets vastgelegd.",
+    "modeWriteHint": "Alleen transacties. De namen van je categorieën en rekeningen gaan mee; het uitgavenoverzicht niet."
   },
   "security": {
     "appLock": "Appvergrendeling",

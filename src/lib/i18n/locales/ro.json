@@ -500,18 +500,11 @@
     "moneyColorDefault": "Culoarea paletei"
   },
   "ai": {
-    "empty": "Funcțiile de IA sunt oprite",
-    "emptyHint": "Adaugă-ți propria cheie ca să le pornești.",
-    "planned": "Ce va face",
-    "plannedEntry": "Înregistrează o tranzacție în numerar scriind-o sau spunând-o pe înțeles.",
-    "plannedQuestions": "Pune întrebări despre cheltuieli, de pildă cât s-a dus pe cafea luna asta.",
-    "plannedOffline": "Opțional, rulează un model mic pe dispozitiv, complet fără rețea.",
     "privacy": "Confidențialitate",
     "privacyHint": "Nu se trimite nimic nicăieri până nu adaugi o cheie. Vocea se transcrie pe dispozitiv și sunetul nu se încarcă niciodată.",
     "view": {
-      "entry": "Scrie",
-      "ask": "Întreabă",
-      "setup": "Setări"
+      "setup": "Setări",
+      "chat": "Chat"
     },
     "vendor": "Cine răspunde",
     "vendorHint": "Cheia ta, contul tău, factura ta. Nu pleacă nimic până nu apeși un buton.",
@@ -520,20 +513,19 @@
     "needsKey": "Pentru asta lipsește o cheie",
     "needsKeyHint": "Adaugă cheia furnizorului ales și începe să meargă.",
     "noVendor": "Alege întâi cine răspunde",
-    "entryTitle": "O tranzacție dintr-o propoziție",
-    "entryHint": "Scrie cum ai spune. Nu se înregistrează nimic până nu verifici.",
-    "entryLabel": "Ce s-a întâmplat",
     "entryPlaceholder": "cafea 45 la localul din colț ieri",
-    "read": "Citește",
     "thinking": "Se gândește…",
-    "checkIt": "Verifică fiecare câmp înainte de salvare. Un model ghicește.",
-    "unreadable": "Răspunsul nu a fost o tranzacție",
-    "askTitle": "Întreabă despre cheltuielile tale",
-    "askHint": "Pleacă un rezumat al ultimelor luni, nu tranzacțiile în sine.",
-    "askLabel": "Întrebarea ta",
     "askPlaceholder": "cât s-a dus pe mâncare luna trecută?",
-    "ask": "Întreabă",
-    "askPrivacy": "Ce părăsește dispozitivul: perioada, totalurile tale și cât s-a dus pe fiecare categorie și fiecare beneficiar în ultimele {{days}} zile. Fără notiță, fără cont, fără nicio tranzacție anume."
+    "askPrivacy": "Ce părăsește dispozitivul: perioada, totalurile tale și cât s-a dus pe fiecare categorie și fiecare beneficiar în ultimele {{days}} zile. Fără notiță, fără cont, fără nicio tranzacție anume.",
+    "send": "Trimite",
+    "check": "Verifică",
+    "chatEmpty": "Spune ce ai cheltuit sau întreabă unde s-a dus.",
+    "modeAuto": "Auto",
+    "modeRead": "Citire",
+    "modeWrite": "Scriere",
+    "modeAutoHint": "Decide singur dacă înregistrezi ceva sau întrebi. Cu fiecare mesaj ies și numele categoriilor, și rezumatul cheltuielilor.",
+    "modeReadHint": "Doar întrebări. Iese rezumatul cheltuielilor; nu se înregistrează nimic.",
+    "modeWriteHint": "Doar tranzacții. Ies numele categoriilor și conturilor tale; rezumatul cheltuielilor nu."
   },
   "security": {
     "appLock": "Blocarea aplicației",

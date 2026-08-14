@@ -494,18 +494,11 @@
     "moneyColorDefault": "Màu bảng màu"
   },
   "ai": {
-    "empty": "Các tính năng AI đang tắt",
-    "emptyHint": "Thêm khoá của riêng bạn để bật chúng.",
-    "planned": "Nó sẽ làm được gì",
-    "plannedEntry": "Ghi một giao dịch tiền mặt bằng cách gõ hoặc nói như bình thường.",
-    "plannedQuestions": "Hỏi về chi tiêu của bạn, chẳng hạn tháng này tốn bao nhiêu cho cà phê.",
-    "plannedOffline": "Nếu muốn, chạy một mô hình nhỏ ngay trên máy, hoàn toàn không cần mạng.",
     "privacy": "Riêng tư",
     "privacyHint": "Chưa thêm khoá thì chẳng có gì được gửi đi đâu cả. Giọng nói được chuyển thành chữ ngay trên máy và âm thanh không bao giờ được tải lên.",
     "view": {
-      "entry": "Viết",
-      "ask": "Hỏi",
-      "setup": "Thiết lập"
+      "setup": "Thiết lập",
+      "chat": "Trò chuyện"
     },
     "vendor": "Ai trả lời",
     "vendorHint": "Khoá của bạn, tài khoản của bạn, hoá đơn của bạn. Không có gì được gửi đi cho tới khi bạn bấm nút.",
@@ -514,20 +507,19 @@
     "needsKey": "Chỗ này còn thiếu khoá",
     "needsKeyHint": "Thêm khoá của nhà cung cấp đã chọn thì nó sẽ chạy.",
     "noVendor": "Hãy chọn trước ai sẽ trả lời",
-    "entryTitle": "Một giao dịch từ một câu",
-    "entryHint": "Viết như cách bạn sẽ nói. Không có gì được ghi cho tới khi bạn kiểm lại.",
-    "entryLabel": "Chuyện gì đã xảy ra",
     "entryPlaceholder": "cà phê 45 ở quán góc phố hôm qua",
-    "read": "Đọc nó",
     "thinking": "Đang nghĩ…",
-    "checkIt": "Kiểm từng ô trước khi lưu. Mô hình chỉ đoán thôi.",
-    "unreadable": "Câu trả lời không phải một giao dịch",
-    "askTitle": "Hỏi về chi tiêu của bạn",
-    "askHint": "Thứ gửi đi là bản tóm tắt vài tháng gần đây, không phải bản thân các giao dịch.",
-    "askLabel": "Câu hỏi của bạn",
     "askPlaceholder": "tháng trước tốn bao nhiêu cho ăn uống?",
-    "ask": "Hỏi",
-    "askPrivacy": "Thứ rời khỏi thiết bị: khoảng thời gian, các tổng của bạn, và mỗi hạng mục cùng mỗi người nhận đã tốn bao nhiêu trong {{days}} ngày qua. Không ghi chú, không tài khoản, không một giao dịch riêng lẻ nào."
+    "askPrivacy": "Thứ rời khỏi thiết bị: khoảng thời gian, các tổng của bạn, và mỗi hạng mục cùng mỗi người nhận đã tốn bao nhiêu trong {{days}} ngày qua. Không ghi chú, không tài khoản, không một giao dịch riêng lẻ nào.",
+    "send": "Gửi",
+    "check": "Kiểm lại",
+    "chatEmpty": "Nói bạn đã tiêu gì, hoặc hỏi tiền đã đi đâu.",
+    "modeAuto": "Tự động",
+    "modeRead": "Đọc",
+    "modeWrite": "Ghi",
+    "modeAutoHint": "Nó tự quyết định bạn đang ghi lại hay đang hỏi. Mỗi tin nhắn đều mang theo cả tên hạng mục lẫn bản tóm tắt chi tiêu.",
+    "modeReadHint": "Chỉ hỏi. Bản tóm tắt chi tiêu được gửi đi; không ghi lại gì cả.",
+    "modeWriteHint": "Chỉ giao dịch. Tên hạng mục và tài khoản của bạn được gửi đi; bản tóm tắt chi tiêu thì không."
   },
   "security": {
     "appLock": "Khoá ứng dụng",

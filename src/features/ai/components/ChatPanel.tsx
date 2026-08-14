@@ -1,0 +1,229 @@
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useRouter } from 'expo-router';
+import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ScrollView, View } from 'react-native';
+
+import { Segmented } from '@/components/choice/Segmented';
+import { useToast } from '@/components/overlays/Toast';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Input } from '@/components/ui/Input';
+import { Text } from '@/components/ui/Text';
+import { LAYOUT } from '@/config/spacing';
+import { readReady } from '@/features/ai/domain/choice';
+import {
+  chatModes,
+  draftSummary,
+  MODE_HINTS,
+  MODE_LABELS,
+  sendsDigest,
+  type ChatMessage,
+  type ChatMode,
+} from '@/features/ai/domain/chat';
+import { buildDigest } from '@/features/ai/domain/digest';
+import { readEntryReply } from '@/features/ai/domain/entry';
+import { systemFor, userFor } from '@/features/ai/domain/prompt';
+import { FAILURE_LABELS } from '@/features/banks/domain/sync';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
+import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
+import { newId } from '@/lib/id';
+import { cn } from '@/lib/cn';
+import { useFormattingStore } from '@/store/formatting';
+
+const MAX_TOKENS = 600;
+export const DIGEST_DAYS = 90;
+const DAY_MS = 86_400_000;
+
+export const ChatPanel = () => {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const toast = useToast();
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+
+  const { data: accounts } = useLiveQuery(accountListQuery);
+  const { data: categories } = useLiveQuery(categoryListQuery);
+  const { data: rows } = useLiveQuery(transactionSummaryQuery);
+
+  const [mode, setMode] = useState<ChatMode>('auto');
+  const [said, setSaid] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const scroller = useRef<ScrollView>(null);
+
+  const send = async () => {
+    const question = said.trim();
+    if (question.length === 0) return;
+
+    setSaid('');
+    setMessages((held) => [
+      ...held,
+      { id: newId(), from: 'you', text: question },
+    ]);
+    setBusy(true);
+
+    const state = await readReady();
+
+    if (state.kind !== 'ready') {
+      setBusy(false);
+      toast(
+        t(state.kind === 'noVendor' ? 'ai.noVendor' : 'ai.needsKey'),
+        'error',
+      );
+      return;
+    }
+
+    const now = new Date();
+
+    const context = {
+      today: now.toISOString(),
+      baseCurrency,
+      language: i18n.language,
+      categories: (categories ?? [])
+        .filter((row) => row.kind === 'expense' || row.kind === 'income')
+        .map((row) => ({ id: row.id, name: row.name })),
+      accounts: (accounts ?? [])
+        .filter((row) => !row.archived)
+        .map((row) => ({ id: row.id, name: `${row.name} (${row.currency})` })),
+    };
+
+    const asking = {
+      mode,
+      context,
+      question,
+      digest: buildDigest(rows ?? [], {
+        from: new Date(now.getTime() - DIGEST_DAYS * DAY_MS).toISOString(),
+        to: now.toISOString(),
+        baseCurrency,
+        unnamed: t('common.none'),
+      }),
+    };
+
+    const answer = await state.choice.vendor.ask(
+      state.key,
+      state.choice.model,
+      {
+        system: systemFor(asking),
+        user: userFor(asking),
+        maxTokens: MAX_TOKENS,
+      },
+    );
+
+    setBusy(false);
+
+    if (!answer.ok) {
+      toast(t(FAILURE_LABELS[answer.error.kind]), 'error');
+      return;
+    }
+
+    const draft =
+      mode === 'read' ? null : readEntryReply(answer.value, context);
+
+    setMessages((held) => [
+      ...held,
+      {
+        id: newId(),
+        from: 'assistant',
+        text: draft ? draftSummary(draft) : answer.value.trim(),
+        draft,
+      },
+    ]);
+  };
+
+  return (
+    <View className="flex-1">
+      <View className={cn('pb-2', LAYOUT.screenX)}>
+        <Segmented
+          value={mode}
+          onChange={setMode}
+          options={chatModes.map((value) => ({
+            value,
+            label: t(MODE_LABELS[value]),
+          }))}
+        />
+      </View>
+
+      <ScrollView
+        ref={scroller}
+        className="flex-1"
+        contentContainerClassName={LAYOUT.screen}
+        onContentSizeChange={() => scroller.current?.scrollToEnd()}
+      >
+        <Text variant="caption" className="pb-3">
+          {t(MODE_HINTS[mode])}
+        </Text>
+
+        {messages.map((message) => (
+          <View
+            key={message.id}
+            className={cn(
+              'mb-2 max-w-[85%]',
+              message.from === 'you' ? 'self-end' : 'self-start',
+            )}
+          >
+            <Card>
+              <Text>{message.text}</Text>
+
+              {message.from === 'assistant' && message.draft ? (
+                <View className="gap-2 pt-2">
+                  <Text variant="caption">
+                    {[
+                      message.draft.payee,
+                      (categories ?? []).find(
+                        (row) => row.id === message.draft?.categoryId,
+                      )?.name,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </Text>
+
+                  <Button
+                    variant="outline"
+                    label={t('ai.check')}
+                    onPress={() =>
+                      router.push({
+                        pathname: '/transaction/new',
+                        params: {
+                          type: message.draft?.type ?? 'expense',
+                          amount: String(message.draft?.amount ?? ''),
+                          currency: message.draft?.currency ?? baseCurrency,
+                          payee: message.draft?.payee ?? '',
+                          note: message.draft?.note ?? '',
+                          occurredAt: message.draft?.occurredAt ?? '',
+                        },
+                      })
+                    }
+                  />
+                </View>
+              ) : null}
+            </Card>
+          </View>
+        ))}
+
+        {messages.length === 0 ? (
+          <Text variant="caption">{t('ai.chatEmpty')}</Text>
+        ) : null}
+      </ScrollView>
+
+      <View className={cn('flex-row items-end gap-2 py-2', LAYOUT.screenX)}>
+        <View className="flex-1">
+          <Input
+            value={said}
+            multiline
+            placeholder={t(
+              sendsDigest(mode) ? 'ai.askPlaceholder' : 'ai.entryPlaceholder',
+            )}
+            onChangeText={setSaid}
+          />
+        </View>
+
+        <Button
+          label={busy ? t('ai.thinking') : t('ai.send')}
+          disabled={busy || said.trim().length === 0}
+          onPress={() => void send()}
+        />
+      </View>
+    </View>
+  );
+};

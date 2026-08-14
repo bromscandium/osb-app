@@ -494,18 +494,11 @@
     "moneyColorDefault": "调色板颜色"
   },
   "ai": {
-    "empty": "AI 功能已关闭",
-    "emptyHint": "填入你自己的密钥就能打开。",
-    "planned": "它将来能做什么",
-    "plannedEntry": "用平常的话打字或说话，记一笔现金交易。",
-    "plannedQuestions": "问问你的花销，比如这个月咖啡花了多少。",
-    "plannedOffline": "如果愿意，在设备上跑一个小模型，完全不联网。",
     "privacy": "隐私",
     "privacyHint": "在你填入密钥之前，什么都不会发出去。语音在设备上转成文字，音频从不上传。",
     "view": {
-      "entry": "写下",
-      "ask": "提问",
-      "setup": "设置"
+      "setup": "设置",
+      "chat": "聊天"
     },
     "vendor": "由谁回答",
     "vendorHint": "你的密钥、你的账户、你的账单。在你按下按钮之前，什么都不会发出。",
@@ -514,20 +507,19 @@
     "needsKey": "这一项缺少密钥",
     "needsKeyHint": "添加所选服务商的密钥，它就会开始工作。",
     "noVendor": "请先选择由谁回答",
-    "entryTitle": "从一句话得到一笔交易",
-    "entryHint": "怎么说就怎么写。在你核对之前不会记录任何内容。",
-    "entryLabel": "发生了什么",
     "entryPlaceholder": "昨天在街角那家喝咖啡 45",
-    "read": "读出来",
     "thinking": "思考中…",
-    "checkIt": "保存前请核对每一个字段。模型是在猜。",
-    "unreadable": "这个回答不是一笔交易",
-    "askTitle": "询问你的开支",
-    "askHint": "发出去的是最近几个月的摘要，而不是交易本身。",
-    "askLabel": "你的问题",
     "askPlaceholder": "上个月吃饭花了多少？",
-    "ask": "提问",
-    "askPrivacy": "离开设备的内容：时间范围、你的合计，以及最近 {{days}} 天内每个分类和每个收款方各花了多少。不含备注、账户，也不含任何单笔交易。"
+    "askPrivacy": "离开设备的内容：时间范围、你的合计，以及最近 {{days}} 天内每个分类和每个收款方各花了多少。不含备注、账户，也不含任何单笔交易。",
+    "send": "发送",
+    "check": "去核对",
+    "chatEmpty": "说说你花了什么，或者问问钱去哪了。",
+    "modeAuto": "自动",
+    "modeRead": "读取",
+    "modeWrite": "记录",
+    "modeAutoHint": "它自己判断你是在记录还是在提问。每条消息都会把分类名称和支出摘要一起发出去。",
+    "modeReadHint": "只提问。会发出支出摘要；不会记录任何内容。",
+    "modeWriteHint": "只记录。会发出你的分类和账户名称；不发支出摘要。"
   },
   "security": {
     "appLock": "应用锁",

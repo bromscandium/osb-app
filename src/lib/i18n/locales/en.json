@@ -497,18 +497,11 @@
     "moneyColorDefault": "Palette colour"
   },
   "ai": {
-    "empty": "AI features are off",
-    "emptyHint": "Add your own key to enable them.",
-    "planned": "What it will do",
-    "plannedEntry": "Enter a cash transaction by typing or saying it in plain language.",
-    "plannedQuestions": "Ask questions about your spending, like how much went on coffee this month.",
-    "plannedOffline": "Optionally run a small model on the device, with no network at all.",
     "privacy": "Privacy",
     "privacyHint": "Nothing is sent anywhere until you add a key. Voice is transcribed on the device and audio is never uploaded.",
     "view": {
-      "entry": "Write it",
-      "ask": "Ask",
-      "setup": "Setup"
+      "setup": "Setup",
+      "chat": "Chat"
     },
     "vendor": "Who answers",
     "vendorHint": "Your key, your account, your bill. Nothing is sent until you press a button.",
@@ -517,20 +510,19 @@
     "needsKey": "No key for this one",
     "needsKeyHint": "Add the key for the chosen provider and this starts working.",
     "noVendor": "Choose who answers first",
-    "entryTitle": "A transaction from a sentence",
-    "entryHint": "Write it the way you would say it. Nothing is recorded until you check it.",
-    "entryLabel": "What happened",
     "entryPlaceholder": "coffee 45 at the corner place yesterday",
-    "read": "Read it",
     "thinking": "Thinking…",
-    "checkIt": "Check every field before you save. A model guesses.",
-    "unreadable": "The answer was not a transaction",
-    "askTitle": "Ask about your spending",
-    "askHint": "A summary of the last months goes out, not the transactions themselves.",
-    "askLabel": "Your question",
     "askPlaceholder": "how much went on food last month?",
-    "ask": "Ask",
-    "askPrivacy": "What leaves the device: the period, your totals, and how much went to each category and each payee over the last {{days}} days. No note, no account, no single transaction and no amount you can trace back to one."
+    "askPrivacy": "What leaves the device: the period, your totals, and how much went to each category and each payee over the last {{days}} days. No note, no account, no single transaction and no amount you can trace back to one.",
+    "send": "Send",
+    "check": "Check it",
+    "chatEmpty": "Say what you spent, or ask where it went.",
+    "modeAuto": "Auto",
+    "modeRead": "Read",
+    "modeWrite": "Write",
+    "modeAutoHint": "It decides for itself whether you are recording something or asking about it. Both the category names and the spending summary go out with every message.",
+    "modeReadHint": "Questions only. The spending summary goes out; nothing is ever recorded.",
+    "modeWriteHint": "Transactions only. Your category and account names go out; the spending summary does not."
   },
   "security": {
     "appLock": "App lock",

@@ -497,18 +497,11 @@
     "moneyColorDefault": "Paletta színe"
   },
   "ai": {
-    "empty": "Az MI-funkciók ki vannak kapcsolva",
-    "emptyHint": "Add meg a saját kulcsodat a bekapcsolásukhoz.",
-    "planned": "Mit fog tudni",
-    "plannedEntry": "Készpénzes tétel rögzítése hétköznapi nyelven, gépelve vagy kimondva.",
-    "plannedQuestions": "Kérdezhetsz a kiadásaidról, például mennyi ment el kávéra ebben a hónapban.",
-    "plannedOffline": "Ha akarod, kicsi modell futtatása az eszközön, hálózat nélkül.",
     "privacy": "Adatvédelem",
     "privacyHint": "Amíg nem adsz meg kulcsot, semmi nem megy sehová. A beszéd az eszközön alakul szöveggé, a hang soha nem töltődik fel.",
     "view": {
-      "entry": "Leírás",
-      "ask": "Kérdés",
-      "setup": "Beállítás"
+      "setup": "Beállítás",
+      "chat": "Csevegés"
     },
     "vendor": "Ki válaszol",
     "vendorHint": "A te kulcsod, a te fiókod, a te számlád. Semmi nem indul el, amíg meg nem nyomsz egy gombot.",
@@ -517,20 +510,19 @@
     "needsKey": "Ehhez hiányzik egy kulcs",
     "needsKeyHint": "Add hozzá a választott szolgáltató kulcsát, és működni kezd.",
     "noVendor": "Előbb válaszd ki, ki válaszol",
-    "entryTitle": "Tranzakció egyetlen mondatból",
-    "entryHint": "Írd le úgy, ahogy mondanád. Semmi nem rögzül, amíg át nem nézed.",
-    "entryLabel": "Mi történt",
     "entryPlaceholder": "kávé 45 a sarki helyen tegnap",
-    "read": "Olvasd ki",
     "thinking": "Gondolkodik…",
-    "checkIt": "Mentés előtt nézz át minden mezőt. Egy modell tippel.",
-    "unreadable": "A válasz nem tranzakció volt",
-    "askTitle": "Kérdezz a kiadásaidról",
-    "askHint": "Az utóbbi hónapok összefoglalója megy ki, nem maguk a tranzakciók.",
-    "askLabel": "A kérdésed",
     "askPlaceholder": "mennyi ment ételre múlt hónapban?",
-    "ask": "Kérdezés",
-    "askPrivacy": "Ami elhagyja az eszközt: az időszak, az összegeid, és hogy az elmúlt {{days}} napban mennyi ment az egyes kategóriákra és az egyes kedvezményezettekre. Megjegyzés nélkül, számla nélkül, egyetlen tranzakció nélkül."
+    "askPrivacy": "Ami elhagyja az eszközt: az időszak, az összegeid, és hogy az elmúlt {{days}} napban mennyi ment az egyes kategóriákra és az egyes kedvezményezettekre. Megjegyzés nélkül, számla nélkül, egyetlen tranzakció nélkül.",
+    "send": "Küldés",
+    "check": "Ellenőrzés",
+    "chatEmpty": "Mondd el, mire költöttél, vagy kérdezd meg, hová ment.",
+    "modeAuto": "Auto",
+    "modeRead": "Olvasás",
+    "modeWrite": "Írás",
+    "modeAutoHint": "Magától eldönti, hogy rögzítesz-e valamit vagy kérdezel. Minden üzenettel kimennek a kategórianevek és a költési összefoglaló is.",
+    "modeReadHint": "Csak kérdések. A költési összefoglaló kimegy; semmi nem rögzül.",
+    "modeWriteHint": "Csak tranzakciók. A kategóriáid és számláid nevei kimennek; a költési összefoglaló nem."
   },
   "security": {
     "appLock": "Alkalmazászár",

@@ -500,18 +500,11 @@
     "moneyColorDefault": "Color de la paleta"
   },
   "ai": {
-    "empty": "Las funciones de IA están apagadas",
-    "emptyHint": "Añade tu propia clave para activarlas.",
-    "planned": "Lo que hará",
-    "plannedEntry": "Registrar un movimiento en efectivo escribiéndolo o diciéndolo con normalidad.",
-    "plannedQuestions": "Preguntar sobre tus gastos, como cuánto se fue en café este mes.",
-    "plannedOffline": "Opcionalmente ejecutar un modelo pequeño en el dispositivo, sin red alguna.",
     "privacy": "Privacidad",
     "privacyHint": "No se envía nada a ninguna parte hasta que añadas una clave. La voz se transcribe en el dispositivo y el audio nunca se sube.",
     "view": {
-      "entry": "Escribir",
-      "ask": "Preguntar",
-      "setup": "Ajustes"
+      "setup": "Ajustes",
+      "chat": "Chat"
     },
     "vendor": "Quién responde",
     "vendorHint": "Tu clave, tu cuenta, tu factura. No sale nada hasta que pulsas un botón.",
@@ -520,20 +513,19 @@
     "needsKey": "Para esto falta una clave",
     "needsKeyHint": "Añade la clave del proveedor elegido y esto empieza a funcionar.",
     "noVendor": "Elige primero quién responde",
-    "entryTitle": "Una transacción a partir de una frase",
-    "entryHint": "Escríbelo como lo dirías. No se registra nada hasta que lo revises.",
-    "entryLabel": "Qué ha pasado",
     "entryPlaceholder": "café 45 en el sitio de la esquina ayer",
-    "read": "Leerlo",
     "thinking": "Pensando…",
-    "checkIt": "Revisa cada campo antes de guardar. Un modelo adivina.",
-    "unreadable": "La respuesta no era una transacción",
-    "askTitle": "Pregunta por tus gastos",
-    "askHint": "Sale un resumen de los últimos meses, no las transacciones en sí.",
-    "askLabel": "Tu pregunta",
     "askPlaceholder": "¿cuánto se fue en comida el mes pasado?",
-    "ask": "Preguntar",
-    "askPrivacy": "Lo que sale del dispositivo: el periodo, tus totales y cuánto fue a cada categoría y a cada beneficiario en los últimos {{days}} días. Sin nota, sin cuenta, sin ninguna transacción concreta."
+    "askPrivacy": "Lo que sale del dispositivo: el periodo, tus totales y cuánto fue a cada categoría y a cada beneficiario en los últimos {{days}} días. Sin nota, sin cuenta, sin ninguna transacción concreta.",
+    "send": "Enviar",
+    "check": "Revisar",
+    "chatEmpty": "Di lo que gastaste, o pregunta a dónde se fue.",
+    "modeAuto": "Auto",
+    "modeRead": "Leer",
+    "modeWrite": "Escribir",
+    "modeAutoHint": "Decide solo si estás registrando algo o preguntando. Con cada mensaje salen tanto los nombres de las categorías como el resumen de gastos.",
+    "modeReadHint": "Solo preguntas. Sale el resumen de gastos; nunca se registra nada.",
+    "modeWriteHint": "Solo transacciones. Salen los nombres de tus categorías y cuentas; el resumen de gastos no."
   },
   "security": {
     "appLock": "Bloqueo de la aplicación",

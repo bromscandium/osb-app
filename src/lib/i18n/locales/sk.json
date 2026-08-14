@@ -503,18 +503,11 @@
     "moneyColorDefault": "Farba palety"
   },
   "ai": {
-    "empty": "Funkcie AI sú vypnuté",
-    "emptyHint": "Zapnite ich pridaním vlastného kľúča.",
-    "planned": "Čo bude vedieť",
-    "plannedEntry": "Zapísať hotovostnú transakciu napísaním alebo vyslovením bežnou rečou.",
-    "plannedQuestions": "Pýtať sa na výdavky, napríklad koľko padlo tento mesiac na kávu.",
-    "plannedOffline": "Voliteľne spustiť malý model priamo v zariadení, úplne bez siete.",
     "privacy": "Súkromie",
     "privacyHint": "Kým nepridáte kľúč, nikam sa nič neodosiela. Reč sa prepisuje v zariadení a zvuk sa nikdy nenahráva.",
     "view": {
-      "entry": "Zapísať",
-      "ask": "Spýtať sa",
-      "setup": "Nastavenia"
+      "setup": "Nastavenia",
+      "chat": "Chat"
     },
     "vendor": "Kto odpovedá",
     "vendorHint": "Váš kľúč, váš účet, váš účet za to. Nič neodíde, kým nestlačíte tlačidlo.",
@@ -523,20 +516,19 @@
     "needsKey": "Na toto chýba kľúč",
     "needsKeyHint": "Pridajte kľúč zvoleného poskytovateľa a začne to fungovať.",
     "noVendor": "Najprv vyberte, kto odpovedá",
-    "entryTitle": "Transakcia z jednej vety",
-    "entryHint": "Napíšte to tak, ako by ste to povedali. Nič sa nezapíše, kým to neskontrolujete.",
-    "entryLabel": "Čo sa stalo",
     "entryPlaceholder": "káva 45 v podniku na rohu včera",
-    "read": "Prečítať",
     "thinking": "Rozmýšľa…",
-    "checkIt": "Pred uložením skontrolujte každé pole. Model háda.",
-    "unreadable": "Odpoveď nebola transakcia",
-    "askTitle": "Spýtať sa na svoje výdavky",
-    "askHint": "Von ide súhrn posledných mesiacov, nie transakcie samotné.",
-    "askLabel": "Vaša otázka",
     "askPlaceholder": "koľko šlo minulý mesiac na jedlo?",
-    "ask": "Spýtať sa",
-    "askPrivacy": "Čo opúšťa zariadenie: obdobie, vaše súčty a koľko pripadlo na každú kategóriu a každého príjemcu za posledných {{days}} dní. Bez poznámky, bez účtu, bez jedinej transakcie."
+    "askPrivacy": "Čo opúšťa zariadenie: obdobie, vaše súčty a koľko pripadlo na každú kategóriu a každého príjemcu za posledných {{days}} dní. Bez poznámky, bez účtu, bez jedinej transakcie.",
+    "send": "Odoslať",
+    "check": "Skontrolovať",
+    "chatEmpty": "Povedz, čo si minul, alebo sa spýtaj, kam to šlo.",
+    "modeAuto": "Auto",
+    "modeRead": "Čítanie",
+    "modeWrite": "Zápis",
+    "modeAutoHint": "Rozhodne samo, či niečo zapisuješ, alebo sa pýtaš. S každou správou idú von názvy kategórií aj súhrn výdavkov.",
+    "modeReadHint": "Len otázky. Ide von súhrn výdavkov; nič sa nezapisuje.",
+    "modeWriteHint": "Len transakcie. Idú von názvy tvojich kategórií a účtov; súhrn výdavkov nie."
   },
   "security": {
     "appLock": "Zámok aplikácie",

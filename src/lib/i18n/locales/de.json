@@ -497,18 +497,11 @@
     "moneyColorDefault": "Palettenfarbe"
   },
   "ai": {
-    "empty": "KI-Funktionen sind aus",
-    "emptyHint": "Füge deinen eigenen Schlüssel hinzu, um sie zu aktivieren.",
-    "planned": "Was sie können wird",
-    "plannedEntry": "Eine Barbuchung in normaler Sprache tippen oder sprechen.",
-    "plannedQuestions": "Fragen zu deinen Ausgaben stellen, etwa wie viel diesen Monat für Kaffee draufging.",
-    "plannedOffline": "Wahlweise ein kleines Modell auf dem Gerät laufen lassen, ganz ohne Netz.",
     "privacy": "Datenschutz",
     "privacyHint": "Ohne Schlüssel wird nichts irgendwohin gesendet. Sprache wird auf dem Gerät umgewandelt, Audio wird nie hochgeladen.",
     "view": {
-      "entry": "Schreiben",
-      "ask": "Fragen",
-      "setup": "Einrichtung"
+      "setup": "Einrichtung",
+      "chat": "Chat"
     },
     "vendor": "Wer antwortet",
     "vendorHint": "Ihr Schlüssel, Ihr Konto, Ihre Rechnung. Nichts geht raus, bevor Sie eine Taste drücken.",
@@ -517,20 +510,19 @@
     "needsKey": "Dafür fehlt ein Schlüssel",
     "needsKeyHint": "Tragen Sie den Schlüssel des gewählten Anbieters ein, dann läuft es.",
     "noVendor": "Wählen Sie zuerst, wer antwortet",
-    "entryTitle": "Eine Buchung aus einem Satz",
-    "entryHint": "Schreiben Sie es, wie Sie es sagen würden. Erfasst wird nichts, bevor Sie es geprüft haben.",
-    "entryLabel": "Was passiert ist",
     "entryPlaceholder": "kaffee 45 im laden an der ecke gestern",
-    "read": "Auswerten",
     "thinking": "Denkt nach …",
-    "checkIt": "Prüfen Sie jedes Feld vor dem Speichern. Ein Modell rät.",
-    "unreadable": "Die Antwort war keine Buchung",
-    "askTitle": "Nach Ihren Ausgaben fragen",
-    "askHint": "Es geht eine Zusammenfassung der letzten Monate raus, nicht die Buchungen selbst.",
-    "askLabel": "Ihre Frage",
     "askPlaceholder": "wie viel ging letzten monat für essen drauf?",
-    "ask": "Fragen",
-    "askPrivacy": "Was das Gerät verlässt: der Zeitraum, Ihre Summen und was in den letzten {{days}} Tagen auf jede Kategorie und jeden Empfänger entfiel. Keine Notiz, kein Konto, keine einzelne Buchung."
+    "askPrivacy": "Was das Gerät verlässt: der Zeitraum, Ihre Summen und was in den letzten {{days}} Tagen auf jede Kategorie und jeden Empfänger entfiel. Keine Notiz, kein Konto, keine einzelne Buchung.",
+    "send": "Senden",
+    "check": "Prüfen",
+    "chatEmpty": "Sag, was du ausgegeben hast, oder frag, wohin es ging.",
+    "modeAuto": "Auto",
+    "modeRead": "Lesen",
+    "modeWrite": "Schreiben",
+    "modeAutoHint": "Es entscheidet selbst, ob du etwas erfasst oder danach fragst. Mit jeder Nachricht gehen sowohl die Kategorienamen als auch die Ausgabenübersicht raus.",
+    "modeReadHint": "Nur Fragen. Die Ausgabenübersicht geht raus; erfasst wird nie etwas.",
+    "modeWriteHint": "Nur Buchungen. Ihre Kategorie- und Kontonamen gehen raus, die Ausgabenübersicht nicht."
   },
   "security": {
     "appLock": "App-Sperre",

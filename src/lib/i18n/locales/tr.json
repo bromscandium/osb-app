@@ -497,18 +497,11 @@
     "moneyColorDefault": "Palet rengi"
   },
   "ai": {
-    "empty": "Yapay zekâ özellikleri kapalı",
-    "emptyHint": "Açmak için kendi anahtarınızı ekleyin.",
-    "planned": "Neler yapacak",
-    "plannedEntry": "Nakit bir işlemi gündelik dille yazarak ya da söyleyerek kaydetmek.",
-    "plannedQuestions": "Harcamalarınız hakkında soru sormak, örneğin bu ay kahveye ne kadar gittiği.",
-    "plannedOffline": "İsterseniz cihazda küçük bir modeli, hiç ağ olmadan çalıştırmak.",
     "privacy": "Gizlilik",
     "privacyHint": "Bir anahtar eklemediğiniz sürece hiçbir şey hiçbir yere gitmez. Ses cihazda yazıya çevrilir ve hiçbir zaman yüklenmez.",
     "view": {
-      "entry": "Yaz",
-      "ask": "Sor",
-      "setup": "Kurulum"
+      "setup": "Kurulum",
+      "chat": "Sohbet"
     },
     "vendor": "Kim yanıtlıyor",
     "vendorHint": "Sizin anahtarınız, sizin hesabınız, sizin faturanız. Bir düğmeye basana dek hiçbir şey gitmez.",
@@ -517,20 +510,19 @@
     "needsKey": "Bunun için anahtar eksik",
     "needsKeyHint": "Seçtiğiniz sağlayıcının anahtarını ekleyin, çalışmaya başlar.",
     "noVendor": "Önce kimin yanıtlayacağını seçin",
-    "entryTitle": "Bir cümleden bir işlem",
-    "entryHint": "Söyleyeceğiniz gibi yazın. Siz kontrol edene dek hiçbir şey kaydedilmez.",
-    "entryLabel": "Ne oldu",
     "entryPlaceholder": "kahve 45 köşedeki yerde dün",
-    "read": "Oku",
     "thinking": "Düşünüyor…",
-    "checkIt": "Kaydetmeden önce her alanı kontrol edin. Model tahmin yürütür.",
-    "unreadable": "Yanıt bir işlem değildi",
-    "askTitle": "Harcamalarınızı sorun",
-    "askHint": "Dışarı son ayların bir özeti gider, işlemlerin kendisi değil.",
-    "askLabel": "Sorunuz",
     "askPlaceholder": "geçen ay yemeğe ne kadar gitti?",
-    "ask": "Sor",
-    "askPrivacy": "Cihazdan çıkan: dönem, toplamlarınız ve son {{days}} günde her kategoriye ve her alıcıya ne kadar gittiği. Not yok, hesap yok, tek bir işlem yok."
+    "askPrivacy": "Cihazdan çıkan: dönem, toplamlarınız ve son {{days}} günde her kategoriye ve her alıcıya ne kadar gittiği. Not yok, hesap yok, tek bir işlem yok.",
+    "send": "Gönder",
+    "check": "Kontrol et",
+    "chatEmpty": "Ne harcadığını söyle ya da nereye gittiğini sor.",
+    "modeAuto": "Oto",
+    "modeRead": "Okuma",
+    "modeWrite": "Yazma",
+    "modeAutoHint": "Bir şey kaydettiğini mi yoksa sorduğunu mu kendisi anlar. Her mesajla hem kategori adları hem harcama özeti dışarı çıkar.",
+    "modeReadHint": "Yalnızca sorular. Harcama özeti çıkar; hiçbir şey kaydedilmez.",
+    "modeWriteHint": "Yalnızca işlemler. Kategori ve hesap adların çıkar; harcama özeti çıkmaz."
   },
   "security": {
     "appLock": "Uygulama kilidi",

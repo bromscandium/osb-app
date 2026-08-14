@@ -500,18 +500,11 @@
     "moneyColorDefault": "Couleur de la palette"
   },
   "ai": {
-    "empty": "Les fonctions d’IA sont désactivées",
-    "emptyHint": "Ajoutez votre propre clé pour les activer.",
-    "planned": "Ce qu’elles feront",
-    "plannedEntry": "Saisir une opération en espèces en la tapant ou en la disant simplement.",
-    "plannedQuestions": "Poser des questions sur vos dépenses, comme le total du café ce mois-ci.",
-    "plannedOffline": "Au choix, faire tourner un petit modèle sur l’appareil, sans aucun réseau.",
     "privacy": "Confidentialité",
     "privacyHint": "Rien n’est envoyé nulle part tant que vous n’ajoutez pas de clé. La voix est transcrite sur l’appareil et l’audio n’est jamais téléversé.",
     "view": {
-      "entry": "Écrire",
-      "ask": "Demander",
-      "setup": "Réglages"
+      "setup": "Réglages",
+      "chat": "Discussion"
     },
     "vendor": "Qui répond",
     "vendorHint": "Votre clé, votre compte, votre facture. Rien ne part tant que vous n’appuyez pas.",
@@ -520,20 +513,19 @@
     "needsKey": "Il manque une clé pour celui-ci",
     "needsKeyHint": "Ajoutez la clé du fournisseur choisi et cela se met à marcher.",
     "noVendor": "Choisissez d’abord qui répond",
-    "entryTitle": "Une transaction à partir d’une phrase",
-    "entryHint": "Écrivez-le comme vous le diriez. Rien n’est enregistré avant votre vérification.",
-    "entryLabel": "Ce qui s’est passé",
     "entryPlaceholder": "café 45 au bar du coin hier",
-    "read": "Lire",
     "thinking": "Réflexion…",
-    "checkIt": "Vérifiez chaque champ avant d’enregistrer. Un modèle devine.",
-    "unreadable": "La réponse n’était pas une transaction",
-    "askTitle": "Poser une question sur vos dépenses",
-    "askHint": "C’est un résumé des derniers mois qui part, pas les transactions elles-mêmes.",
-    "askLabel": "Votre question",
     "askPlaceholder": "combien est parti en nourriture le mois dernier ?",
-    "ask": "Demander",
-    "askPrivacy": "Ce qui quitte l’appareil : la période, vos totaux et ce qui est allé à chaque catégorie et à chaque bénéficiaire sur les {{days}} derniers jours. Aucune note, aucun compte, aucune transaction isolée."
+    "askPrivacy": "Ce qui quitte l’appareil : la période, vos totaux et ce qui est allé à chaque catégorie et à chaque bénéficiaire sur les {{days}} derniers jours. Aucune note, aucun compte, aucune transaction isolée.",
+    "send": "Envoyer",
+    "check": "Vérifier",
+    "chatEmpty": "Dites ce que vous avez dépensé, ou demandez où c’est parti.",
+    "modeAuto": "Auto",
+    "modeRead": "Lecture",
+    "modeWrite": "Écriture",
+    "modeAutoHint": "Il décide seul si vous enregistrez quelque chose ou si vous posez une question. Chaque message emporte les noms de catégories et le résumé des dépenses.",
+    "modeReadHint": "Questions seulement. Le résumé des dépenses part ; rien n’est jamais enregistré.",
+    "modeWriteHint": "Transactions seulement. Les noms de vos catégories et comptes partent ; le résumé des dépenses non."
   },
   "security": {
     "appLock": "Verrouillage de l’application",

@@ -503,18 +503,11 @@
     "moneyColorDefault": "Barva palety"
   },
   "ai": {
-    "empty": "Funkce AI jsou vypnuté",
-    "emptyHint": "Zapněte je přidáním vlastního klíče.",
-    "planned": "Co bude umět",
-    "plannedEntry": "Zapsat hotovostní transakci napsáním nebo vyslovením běžnou řečí.",
-    "plannedQuestions": "Ptát se na výdaje, třeba kolik padlo tento měsíc na kávu.",
-    "plannedOffline": "Volitelně spustit malý model přímo v zařízení, zcela bez sítě.",
     "privacy": "Soukromí",
     "privacyHint": "Dokud nepřidáte klíč, nikam se nic neodesílá. Řeč se přepisuje v zařízení a zvuk se nikdy nenahrává.",
     "view": {
-      "entry": "Zapsat",
-      "ask": "Zeptat se",
-      "setup": "Nastavení"
+      "setup": "Nastavení",
+      "chat": "Chat"
     },
     "vendor": "Kdo odpovídá",
     "vendorHint": "Váš klíč, váš účet, váš účet za to. Nic neodejde, dokud nestisknete tlačítko.",
@@ -523,20 +516,19 @@
     "needsKey": "Na tohle chybí klíč",
     "needsKeyHint": "Přidejte klíč zvoleného poskytovatele a začne to fungovat.",
     "noVendor": "Nejdřív vyberte, kdo odpovídá",
-    "entryTitle": "Transakce z jedné věty",
-    "entryHint": "Napište to tak, jak byste to řekli. Nic se nezapíše, dokud to nezkontrolujete.",
-    "entryLabel": "Co se stalo",
     "entryPlaceholder": "káva 45 v podniku na rohu včera",
-    "read": "Přečíst",
     "thinking": "Přemýšlí…",
-    "checkIt": "Před uložením zkontrolujte každé pole. Model hádá.",
-    "unreadable": "Odpověď nebyla transakce",
-    "askTitle": "Zeptat se na své výdaje",
-    "askHint": "Ven jde souhrn posledních měsíců, ne transakce samotné.",
-    "askLabel": "Vaše otázka",
     "askPlaceholder": "kolik šlo minulý měsíc na jídlo?",
-    "ask": "Zeptat se",
-    "askPrivacy": "Co opouští zařízení: období, vaše součty a kolik připadlo na každou kategorii a každého příjemce za posledních {{days}} dní. Bez poznámky, bez účtu, bez jediné transakce."
+    "askPrivacy": "Co opouští zařízení: období, vaše součty a kolik připadlo na každou kategorii a každého příjemce za posledních {{days}} dní. Bez poznámky, bez účtu, bez jediné transakce.",
+    "send": "Odeslat",
+    "check": "Zkontrolovat",
+    "chatEmpty": "Řekni, co jsi utratil, nebo se zeptej, kam to šlo.",
+    "modeAuto": "Auto",
+    "modeRead": "Čtení",
+    "modeWrite": "Zápis",
+    "modeAutoHint": "Rozhodne samo, jestli něco zapisuješ, nebo se ptáš. S každou zprávou jdou ven názvy kategorií i souhrn výdajů.",
+    "modeReadHint": "Jen otázky. Jde ven souhrn výdajů; nic se nezapisuje.",
+    "modeWriteHint": "Jen transakce. Jdou ven názvy tvých kategorií a účtů; souhrn výdajů ne."
   },
   "security": {
     "appLock": "Zámek aplikace",

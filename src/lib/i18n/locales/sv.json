@@ -497,18 +497,11 @@
     "moneyColorDefault": "Palettens färg"
   },
   "ai": {
-    "empty": "AI-funktionerna är av",
-    "emptyHint": "Lägg till din egen nyckel för att slå på dem.",
-    "planned": "Vad den kommer att göra",
-    "plannedEntry": "Bokför en kontanttransaktion genom att skriva eller säga den på vanligt språk.",
-    "plannedQuestions": "Ställ frågor om dina utgifter, till exempel hur mycket kaffet kostat den här månaden.",
-    "plannedOffline": "Kör vid behov en liten modell på enheten, helt utan nätverk.",
     "privacy": "Integritet",
     "privacyHint": "Inget skickas någonstans förrän du lägger till en nyckel. Rösten görs om till text på enheten och ljudet laddas aldrig upp.",
     "view": {
-      "entry": "Skriv",
-      "ask": "Fråga",
-      "setup": "Inställning"
+      "setup": "Inställning",
+      "chat": "Chatt"
     },
     "vendor": "Vem som svarar",
     "vendorHint": "Din nyckel, ditt konto, din räkning. Inget skickas förrän du trycker på en knapp.",
@@ -517,20 +510,19 @@
     "needsKey": "Här saknas en nyckel",
     "needsKeyHint": "Lägg in nyckeln för den valda leverantören så börjar det fungera.",
     "noVendor": "Välj först vem som svarar",
-    "entryTitle": "En transaktion ur en mening",
-    "entryHint": "Skriv som du skulle sagt det. Inget bokförs förrän du kollat.",
-    "entryLabel": "Vad som hände",
     "entryPlaceholder": "kaffe 45 på stället i hörnet igår",
-    "read": "Läs den",
     "thinking": "Tänker…",
-    "checkIt": "Kolla varje fält innan du sparar. En modell gissar.",
-    "unreadable": "Svaret var ingen transaktion",
-    "askTitle": "Fråga om dina utgifter",
-    "askHint": "Det är en sammanfattning av de senaste månaderna som skickas, inte transaktionerna själva.",
-    "askLabel": "Din fråga",
     "askPlaceholder": "hur mycket gick till mat förra månaden?",
-    "ask": "Fråga",
-    "askPrivacy": "Det som lämnar enheten: perioden, dina summor och vad som gick till varje kategori och varje mottagare de senaste {{days}} dagarna. Ingen anteckning, inget konto, ingen enskild transaktion."
+    "askPrivacy": "Det som lämnar enheten: perioden, dina summor och vad som gick till varje kategori och varje mottagare de senaste {{days}} dagarna. Ingen anteckning, inget konto, ingen enskild transaktion.",
+    "send": "Skicka",
+    "check": "Kolla",
+    "chatEmpty": "Säg vad du gjort av med, eller fråga vart det tog vägen.",
+    "modeAuto": "Auto",
+    "modeRead": "Läsa",
+    "modeWrite": "Skriva",
+    "modeAutoHint": "Den avgör själv om du bokför något eller frågar. Med varje meddelande går både kategorinamnen och utgiftssammanfattningen iväg.",
+    "modeReadHint": "Bara frågor. Utgiftssammanfattningen går iväg; inget bokförs någonsin.",
+    "modeWriteHint": "Bara transaktioner. Dina kategori- och kontonamn går iväg; utgiftssammanfattningen gör det inte."
   },
   "security": {
     "appLock": "Applås",

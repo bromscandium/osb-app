@@ -500,18 +500,11 @@
     "moneyColorDefault": "Colore della palette"
   },
   "ai": {
-    "empty": "Le funzioni di IA sono spente",
-    "emptyHint": "Aggiungi la tua chiave per attivarle.",
-    "planned": "Che cosa farà",
-    "plannedEntry": "Registrare un movimento in contanti scrivendolo o dicendolo in parole semplici.",
-    "plannedQuestions": "Fare domande sulle tue spese, ad esempio quanto è andato in caffè questo mese.",
-    "plannedOffline": "Volendo, far girare un modello piccolo sul dispositivo, senza alcuna rete.",
     "privacy": "Riservatezza",
     "privacyHint": "Nulla viene inviato da nessuna parte finché non aggiungi una chiave. La voce è trascritta sul dispositivo e l’audio non viene mai caricato.",
     "view": {
-      "entry": "Scrivi",
-      "ask": "Chiedi",
-      "setup": "Impostazioni"
+      "setup": "Impostazioni",
+      "chat": "Chat"
     },
     "vendor": "Chi risponde",
     "vendorHint": "La tua chiave, il tuo account, la tua fattura. Non parte nulla finché non premi un pulsante.",
@@ -520,20 +513,19 @@
     "needsKey": "Per questo manca una chiave",
     "needsKeyHint": "Aggiungi la chiave del fornitore scelto e comincia a funzionare.",
     "noVendor": "Scegli prima chi risponde",
-    "entryTitle": "Una transazione da una frase",
-    "entryHint": "Scrivilo come lo diresti. Non viene registrato nulla finché non controlli.",
-    "entryLabel": "Cos’è successo",
     "entryPlaceholder": "caffè 45 al bar all’angolo ieri",
-    "read": "Leggilo",
     "thinking": "Sta pensando…",
-    "checkIt": "Controlla ogni campo prima di salvare. Un modello tira a indovinare.",
-    "unreadable": "La risposta non era una transazione",
-    "askTitle": "Chiedi delle tue spese",
-    "askHint": "Esce un riepilogo degli ultimi mesi, non le transazioni stesse.",
-    "askLabel": "La tua domanda",
     "askPlaceholder": "quanto è andato in cibo il mese scorso?",
-    "ask": "Chiedi",
-    "askPrivacy": "Cosa lascia il dispositivo: il periodo, i tuoi totali e quanto è andato a ciascuna categoria e a ciascun beneficiario negli ultimi {{days}} giorni. Nessuna nota, nessun conto, nessuna singola transazione."
+    "askPrivacy": "Cosa lascia il dispositivo: il periodo, i tuoi totali e quanto è andato a ciascuna categoria e a ciascun beneficiario negli ultimi {{days}} giorni. Nessuna nota, nessun conto, nessuna singola transazione.",
+    "send": "Invia",
+    "check": "Controlla",
+    "chatEmpty": "Di’ cos’hai speso, o chiedi dov’è finito.",
+    "modeAuto": "Auto",
+    "modeRead": "Lettura",
+    "modeWrite": "Scrittura",
+    "modeAutoHint": "Decide da sé se stai registrando qualcosa o facendo una domanda. Con ogni messaggio escono sia i nomi delle categorie sia il riepilogo delle spese.",
+    "modeReadHint": "Solo domande. Esce il riepilogo delle spese; non viene mai registrato nulla.",
+    "modeWriteHint": "Solo transazioni. Escono i nomi delle tue categorie e dei tuoi conti; il riepilogo delle spese no."
   },
   "security": {
     "appLock": "Blocco dell’app",

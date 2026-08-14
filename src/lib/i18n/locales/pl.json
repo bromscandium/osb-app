@@ -503,18 +503,11 @@
     "moneyColorDefault": "Kolor palety"
   },
   "ai": {
-    "empty": "Funkcje AI są wyłączone",
-    "emptyHint": "Dodaj własny klucz, żeby je włączyć.",
-    "planned": "Co będzie robić",
-    "plannedEntry": "Zapisać transakcję gotówkową, wpisując ją albo mówiąc zwykłym językiem.",
-    "plannedQuestions": "Pytać o wydatki, na przykład ile poszło na kawę w tym miesiącu.",
-    "plannedOffline": "Opcjonalnie uruchomić mały model na urządzeniu, całkiem bez sieci.",
     "privacy": "Prywatność",
     "privacyHint": "Nic nigdzie nie wychodzi, dopóki nie dodasz klucza. Mowa jest zamieniana na tekst na urządzeniu, a dźwięk nigdy nie jest wysyłany.",
     "view": {
-      "entry": "Zapisz",
-      "ask": "Zapytaj",
-      "setup": "Ustawienia"
+      "setup": "Ustawienia",
+      "chat": "Czat"
     },
     "vendor": "Kto odpowiada",
     "vendorHint": "Twój klucz, Twoje konto, Twój rachunek. Nic nie wychodzi, dopóki nie naciśniesz przycisku.",
@@ -523,20 +516,19 @@
     "needsKey": "Do tego brakuje klucza",
     "needsKeyHint": "Dodaj klucz wybranego dostawcy i zacznie działać.",
     "noVendor": "Najpierw wybierz, kto odpowiada",
-    "entryTitle": "Transakcja ze zdania",
-    "entryHint": "Napisz tak, jak byś powiedział. Nic nie zostanie zapisane, dopóki nie sprawdzisz.",
-    "entryLabel": "Co się stało",
     "entryPlaceholder": "kawa 45 w lokalu na rogu wczoraj",
-    "read": "Odczytaj",
     "thinking": "Myśli…",
-    "checkIt": "Sprawdź każde pole przed zapisem. Model zgaduje.",
-    "unreadable": "Odpowiedź nie była transakcją",
-    "askTitle": "Zapytaj o swoje wydatki",
-    "askHint": "Na zewnątrz idzie podsumowanie ostatnich miesięcy, a nie same transakcje.",
-    "askLabel": "Twoje pytanie",
     "askPlaceholder": "ile poszło na jedzenie w zeszłym miesiącu?",
-    "ask": "Zapytaj",
-    "askPrivacy": "Co opuszcza urządzenie: okres, Twoje sumy i ile przypadło na każdą kategorię i każdego odbiorcę przez ostatnie {{days}} dni. Bez notatki, bez konta, bez pojedynczej transakcji."
+    "askPrivacy": "Co opuszcza urządzenie: okres, Twoje sumy i ile przypadło na każdą kategorię i każdego odbiorcę przez ostatnie {{days}} dni. Bez notatki, bez konta, bez pojedynczej transakcji.",
+    "send": "Wyślij",
+    "check": "Sprawdź",
+    "chatEmpty": "Powiedz, co wydałeś, albo zapytaj, dokąd poszło.",
+    "modeAuto": "Auto",
+    "modeRead": "Czytanie",
+    "modeWrite": "Zapis",
+    "modeAutoHint": "Sam decyduje, czy coś zapisujesz, czy pytasz. Z każdą wiadomością wychodzą i nazwy kategorii, i podsumowanie wydatków.",
+    "modeReadHint": "Tylko pytania. Wychodzi podsumowanie wydatków; nic nie jest zapisywane.",
+    "modeWriteHint": "Tylko transakcje. Wychodzą nazwy Twoich kategorii i kont; podsumowanie wydatków nie."
   },
   "security": {
     "appLock": "Blokada aplikacji",
