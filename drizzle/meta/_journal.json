@@ -57,6 +57,13 @@
       "when": 1786562442295,
       "tag": "0007_wakeful_banshee",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1786686794777,
+      "tag": "0008_absurd_arclight",
+      "breakpoints": true
     }
   ]
 }

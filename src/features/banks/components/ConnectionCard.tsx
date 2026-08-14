@@ -1,0 +1,259 @@
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { Confirm } from '@/components/overlays/Confirm';
+import { useToast } from '@/components/overlays/Toast';
+import { Section } from '@/components/rows/Section';
+import { SelectRow } from '@/components/rows/SelectRow';
+import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
+import {
+  forgetCredentials,
+  readCredentials,
+} from '@/features/banks/domain/credentials';
+import {
+  ACCESS_LABELS,
+  institutionById,
+} from '@/features/banks/domain/institutions';
+import { Icon } from '@/components/icons/Icon';
+import { useTheme } from '@/lib/theme';
+import {
+  DEFAULT_RANGE_DAYS,
+  FAILURE_LABELS,
+  listAccounts,
+  syncConnection,
+} from '@/features/banks/domain/sync';
+import {
+  deleteConnection,
+  linkAccount,
+  linkedAccountsQuery,
+  unlinkAccount,
+} from '@/lib/db/repositories/connections';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import type { ExternalAccount } from '@/lib/providers/types';
+import { useFormattingStore } from '@/store/formatting';
+import { useRatesStore } from '@/store/rates';
+import { AccountLinkOverlay } from './AccountLinkOverlay';
+
+export interface ConnectionRow {
+  id: string;
+  providerId: string;
+  institutionId: string;
+  label: string;
+  lastSyncedAt: string | null;
+  enabled: boolean;
+}
+
+interface Props {
+  connection: ConnectionRow;
+}
+
+export const ConnectionCard = ({ connection }: Props) => {
+  const { t, i18n } = useTranslation();
+  const toast = useToast();
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const table = useRatesStore((state) => state.table);
+  const theme = useTheme();
+  const institution = institutionById(connection.institutionId);
+
+  const { data: linked } = useLiveQuery(linkedAccountsQuery(connection.id));
+  const { data: own } = useLiveQuery(accountListQuery);
+
+  const [busy, setBusy] = useState(false);
+  const [reported, setReported] = useState<ExternalAccount[] | null>(null);
+  const [linking, setLinking] = useState<ExternalAccount | null>(null);
+  const [removing, setRemoving] = useState(false);
+
+  const credentials = async (): Promise<Record<string, string> | null> => {
+    const state = await readCredentials(connection.id);
+
+    if (state.kind === 'open') return { ...state.values };
+
+    toast(
+      t(
+        state.kind === 'locked'
+          ? 'security.keysLocked'
+          : 'connections.errorCredentials',
+      ),
+      'error',
+    );
+
+    return null;
+  };
+
+  const load = async () => {
+    setBusy(true);
+    const held = await credentials();
+
+    if (!held) {
+      setBusy(false);
+      return;
+    }
+
+    const found = await listAccounts(connection.providerId, held);
+    setBusy(false);
+
+    if (!found.ok) {
+      toast(t(FAILURE_LABELS[found.error.kind]), 'error');
+      return;
+    }
+
+    setReported(found.value);
+
+    if (found.value.length === 0) toast(t('connections.noAccountsReported'));
+  };
+
+  const sync = async () => {
+    setBusy(true);
+    const held = await credentials();
+
+    if (!held) {
+      setBusy(false);
+      return;
+    }
+
+    const report = await syncConnection(
+      {
+        connectionId: connection.id,
+        providerId: connection.providerId,
+        days: DEFAULT_RANGE_DAYS,
+        table,
+        baseCurrency,
+        now: new Date(),
+      },
+      held,
+    );
+
+    setBusy(false);
+
+    if (!report.ok) {
+      toast(t(FAILURE_LABELS[report.failure]), 'error');
+      return;
+    }
+
+    const { written, skipped, unlinked } = report.outcome;
+
+    if (written === 0 && skipped === 0) {
+      toast(t('connections.syncedNothing'));
+      return;
+    }
+
+    toast(t('connections.syncedSome', { written, skipped }), 'success');
+
+    if (unlinked > 0) toast(t('connections.syncedUnlinked', { unlinked }));
+  };
+
+  const when = connection.lastSyncedAt
+    ? new Date(connection.lastSyncedAt).toLocaleString(i18n.language)
+    : null;
+
+  const linkedFor = (externalId: string) =>
+    (linked ?? []).find((row) => row.externalId === externalId) ?? null;
+
+  return (
+    <Section
+      title={connection.label}
+      hint={
+        when
+          ? t('connections.lastSynced', { when })
+          : t('connections.neverSynced')
+      }
+    >
+      <View className="flex-row items-center gap-2 pb-1">
+        <Icon
+          name={institution?.icon ?? 'Landmark'}
+          size={16}
+          color={theme.primary}
+        />
+        <Text variant="caption">
+          {institution ? t(ACCESS_LABELS[institution.access]) : ''}
+        </Text>
+      </View>
+
+      <View className="flex-row gap-2">
+        <View className="flex-1">
+          <Button
+            variant="outline"
+            label={t('connections.linkAccounts')}
+            disabled={busy}
+            onPress={() => void load()}
+          />
+        </View>
+        <View className="flex-1">
+          <Button
+            label={busy ? t('connections.syncing') : t('connections.syncNow')}
+            disabled={busy || (linked ?? []).length === 0}
+            onPress={() => void sync()}
+          />
+        </View>
+      </View>
+
+      {reported === null ? null : (
+        <View className="pt-2">
+          <Text variant="caption">{t('connections.linkAccountsHint')}</Text>
+
+          {reported.map((account) => {
+            const match = linkedFor(account.externalId);
+
+            return (
+              <SelectRow
+                key={account.externalId}
+                name={`${account.name} · ${account.currency}`}
+                subtitle={
+                  match
+                    ? t('connections.linkedTo', { name: match.name })
+                    : t('connections.notLinked')
+                }
+                trailing={
+                  match ? t('connections.unlink') : t('connections.link')
+                }
+                onPress={() => {
+                  if (match) void unlinkAccount(match.id);
+                  else setLinking(account);
+                }}
+              />
+            );
+          })}
+        </View>
+      )}
+
+      <View className="pt-2">
+        <Button
+          variant="ghost"
+          label={t('connections.disconnect')}
+          onPress={() => setRemoving(true)}
+        />
+      </View>
+
+      <AccountLinkOverlay
+        account={linking}
+        accounts={own ?? []}
+        onClose={() => setLinking(null)}
+        onChoose={(accountId) => {
+          if (linking) {
+            void linkAccount(accountId, connection.id, linking.externalId);
+          }
+
+          setLinking(null);
+        }}
+      />
+
+      <Confirm
+        visible={removing}
+        title={connection.label}
+        hint={t('connections.disconnectHint')}
+        confirmLabel={t('connections.disconnect')}
+        cancelLabel={t('common.cancel')}
+        destructive
+        onCancel={() => setRemoving(false)}
+        onConfirm={async () => {
+          setRemoving(false);
+          await forgetCredentials(connection.id);
+          await deleteConnection(connection.id);
+        }}
+      />
+    </Section>
+  );
+};

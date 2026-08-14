@@ -9,6 +9,7 @@ import m0004 from './0004_hot_gwen_stacy.sql';
 import m0005 from './0005_bizarre_clea.sql';
 import m0006 from './0006_secret_angel.sql';
 import m0007 from './0007_wakeful_banshee.sql';
+import m0008 from './0008_absurd_arclight.sql';
 
   export default {
     journal,
@@ -20,7 +21,8 @@ m0003,
 m0004,
 m0005,
 m0006,
-m0007
+m0007,
+m0008
     }
   }
   

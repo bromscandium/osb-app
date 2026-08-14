@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { useFilterStore } from '@/store/filters';
 import { EmptyState } from '@/components/states/EmptyState';
 import { AccountForm } from '@/features/accounts/components/AccountForm';
+import { ConnectionRow } from '@/features/accounts/components/ConnectionRow';
 import {
   accountQuery,
   archiveAccount,
@@ -60,6 +61,10 @@ const EditAccountScreen = () => {
             router.push('/');
           }}
         />
+      </View>
+
+      <View className="pb-3">
+        <ConnectionRow accountId={data.id} connectionId={data.connectionId} />
       </View>
 
       <AccountForm

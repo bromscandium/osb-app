@@ -10,6 +10,7 @@ import { FROM_WIDGET } from '@/config/links';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import { partAmount } from '@/features/transactions/domain/split';
+import { readPrefill } from '@/features/transactions/domain/prefill';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
 import { useRatesStore } from '@/store/rates';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
@@ -27,8 +28,9 @@ const NewTransactionScreen = () => {
   const watchBudgets = useBudgetWatch();
   const [tagIds, setTagIds] = useState<string[]>([]);
 
-  const { from } = useLocalSearchParams<{ from?: string }>();
-  const cameFromWidget = from === FROM_WIDGET;
+  const params = useLocalSearchParams();
+  const cameFromWidget = params.from === FROM_WIDGET;
+  const prefill = readPrefill(params);
 
   const leave = () => {
     toast(t('transactions.created'), 'success');
@@ -41,15 +43,15 @@ const NewTransactionScreen = () => {
       <TransactionForm
         submitLabel={t('common.save')}
         initial={{
-          type: 'expense',
-          amount: '',
-          currency: baseCurrency,
-          occurredAt: defaultOccurredAt(),
+          type: prefill.type,
+          amount: prefill.amount,
+          currency: prefill.currency ?? baseCurrency,
+          occurredAt: prefill.occurredAt ?? defaultOccurredAt(),
           accountId: null,
           counterAccountId: null,
           categoryId: null,
-          payeeName: '',
-          note: '',
+          payeeName: prefill.payeeName,
+          note: prefill.note,
           rate: '',
           baseRate: '',
           received: '',

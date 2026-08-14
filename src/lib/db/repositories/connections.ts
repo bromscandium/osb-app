@@ -1,0 +1,174 @@
+import { and, eq, isNotNull, sql } from 'drizzle-orm';
+
+import { accounts, connections, db, transactions } from '@/lib/db';
+import { newId } from '@/lib/id';
+import type { ExternalTx } from '@/lib/providers/types';
+import type { RateTable } from '@/features/rates/domain/api';
+import { heldAmounts } from './transactions';
+
+export const connectionListQuery = db
+  .select({
+    id: connections.id,
+    providerId: connections.providerId,
+    institutionId: connections.institutionId,
+    label: connections.label,
+    lastSyncedAt: connections.lastSyncedAt,
+    enabled: connections.enabled,
+    accountCount: sql<number>`(
+      select count(*) from accounts a where a.connection_id = ${connections.id}
+    )`,
+  })
+  .from(connections);
+
+export interface ConnectionValues {
+  providerId: string;
+  institutionId: string;
+  label: string;
+}
+
+export const createConnection = async (
+  values: ConnectionValues,
+): Promise<string> => {
+  const id = newId();
+
+  await db.insert(connections).values({
+    id,
+    providerId: values.providerId,
+    institutionId: values.institutionId,
+    label: values.label.trim(),
+  });
+
+  return id;
+};
+
+export const markConnectionSynced = (
+  id: string,
+  at: string,
+): Promise<unknown> =>
+  db
+    .update(connections)
+    .set({ lastSyncedAt: at })
+    .where(eq(connections.id, id));
+
+export const deleteConnection = async (id: string): Promise<void> => {
+  await db
+    .update(accounts)
+    .set({ connectionId: null, externalId: null })
+    .where(eq(accounts.connectionId, id));
+
+  await db.delete(connections).where(eq(connections.id, id));
+};
+
+export const linkedAccountsQuery = (connectionId: string) =>
+  db
+    .select({
+      id: accounts.id,
+      name: accounts.name,
+      currency: accounts.currency,
+      externalId: accounts.externalId,
+    })
+    .from(accounts)
+    .where(
+      and(
+        eq(accounts.connectionId, connectionId),
+        isNotNull(accounts.externalId),
+      ),
+    );
+
+export const linkAccount = (
+  accountId: string,
+  connectionId: string,
+  externalId: string,
+): Promise<unknown> =>
+  db
+    .update(accounts)
+    .set({ connectionId, externalId })
+    .where(eq(accounts.id, accountId));
+
+export const unlinkAccount = (accountId: string): Promise<unknown> =>
+  db
+    .update(accounts)
+    .set({ connectionId: null, externalId: null })
+    .where(eq(accounts.id, accountId));
+
+export const accountForExternal = async (
+  connectionId: string,
+  externalId: string,
+): Promise<string | null> => {
+  const [row] = await db
+    .select({ id: accounts.id })
+    .from(accounts)
+    .where(
+      and(
+        eq(accounts.connectionId, connectionId),
+        eq(accounts.externalId, externalId),
+      ),
+    )
+    .limit(1);
+
+  return row?.id ?? null;
+};
+
+export interface RecordOutcome {
+  written: number;
+  skipped: number;
+  unlinked: number;
+}
+
+export const recordExternal = async (
+  connectionId: string,
+  incoming: readonly ExternalTx[],
+  table: RateTable | null,
+  baseCurrency: string,
+): Promise<RecordOutcome> => {
+  const outcome: RecordOutcome = { written: 0, skipped: 0, unlinked: 0 };
+  const resolved = new Map<string, string | null>();
+
+  for (const entry of incoming) {
+    if (!resolved.has(entry.accountExternalId)) {
+      resolved.set(
+        entry.accountExternalId,
+        await accountForExternal(connectionId, entry.accountExternalId),
+      );
+    }
+
+    const accountId = resolved.get(entry.accountExternalId) ?? null;
+
+    if (!accountId) {
+      outcome.unlinked += 1;
+      continue;
+    }
+
+    const values = {
+      type: entry.amount < 0 ? ('expense' as const) : ('income' as const),
+      amount: entry.amount,
+      currency: entry.currency,
+      occurredAt: entry.occurredAt,
+      accountId,
+      counterAccountId: null,
+      categoryId: null,
+      note: entry.description,
+      rate: null,
+      baseRate: null,
+      received: null,
+    };
+
+    const written = await db
+      .insert(transactions)
+      .values({
+        id: newId(),
+        ...values,
+        ...(await heldAmounts(values, table, baseCurrency)),
+        source: 'provider',
+        externalId: entry.externalId,
+        connectionId,
+      })
+      .onConflictDoNothing()
+      .returning({ id: transactions.id });
+
+    if (written.length > 0) outcome.written += 1;
+    else outcome.skipped += 1;
+  }
+
+  return outcome;
+};
