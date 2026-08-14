@@ -223,6 +223,16 @@
               "previewImage": "./assets/icon.png",
               "resizeMode": "none",
               "updatePeriodMillis": 0
+            },
+            {
+              "name": "Assistant",
+              "label": "OSB assistant",
+              "minWidth": "72dp",
+              "minHeight": "72dp",
+              "description": "Write a transaction in plain language",
+              "previewImage": "./assets/icon.png",
+              "resizeMode": "none",
+              "updatePeriodMillis": 0
             }
           ]
         }

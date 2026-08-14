@@ -1,0 +1,68 @@
+import { failed, succeeded, type ProviderResult } from '@/lib/providers/types';
+
+export const failureFor = (status: number): ProviderResult<never> => {
+  if (status === 401 || status === 403) return failed('credentials');
+  if (status === 429) return failed('rateLimited');
+  if (status === 404 || status === 400) return failed('unsupported');
+
+  return failed('network', String(status));
+};
+
+export const postJson = async (
+  url: string,
+  headers: Readonly<Record<string, string>>,
+  body: unknown,
+): Promise<ProviderResult<unknown>> => {
+  let response: Response;
+
+  try {
+    response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify(body),
+    });
+  } catch (error) {
+    return failed(
+      'network',
+      error instanceof Error ? error.message : undefined,
+    );
+  }
+
+  if (!response.ok) return failureFor(response.status);
+
+  try {
+    return succeeded(await response.json());
+  } catch {
+    return failed('malformed');
+  }
+};
+
+const at = (value: unknown, key: string): unknown =>
+  typeof value === 'object' && value !== null && key in value
+    ? (value as Record<string, unknown>)[key]
+    : undefined;
+
+export const dig = (
+  value: unknown,
+  path: readonly (string | number)[],
+): unknown =>
+  path.reduce<unknown>(
+    (held, step) =>
+      typeof step === 'number'
+        ? Array.isArray(held)
+          ? held[step]
+          : undefined
+        : at(held, step),
+    value,
+  );
+
+export const textAt = (
+  value: unknown,
+  path: readonly (string | number)[],
+): ProviderResult<string> => {
+  const found = dig(value, path);
+
+  return typeof found === 'string' && found.trim().length > 0
+    ? succeeded(found)
+    : failed('malformed');
+};
