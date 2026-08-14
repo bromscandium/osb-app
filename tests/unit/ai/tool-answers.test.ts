@@ -47,6 +47,8 @@ const call = (overrides: Partial<ToolCall>): ToolCall => ({
   tool: 'searchTransactions',
   text: null,
   account: null,
+  category: null,
+  amount: null,
   groupBy: 'category',
   days: null,
   from: null,
@@ -331,5 +333,56 @@ describe('accountBalances', () => {
         settings,
       ),
     ).toContain('Cash: 305.52 UAH');
+  });
+});
+
+describe('a change is proposed, never made', () => {
+  const rows = [
+    row({ payeeName: 'Silpo' }),
+    row({ payeeName: 'Silpo' }),
+    row({ payeeName: 'Aroma' }),
+  ];
+
+  it('counts what a recategorise would touch', () => {
+    const answer = runTool(
+      call({ tool: 'categorise', text: 'silpo', category: 'Groceries' }),
+      ledger({ rows }),
+      settings,
+    );
+
+    expect(answer).toContain('2 transactions');
+    expect(answer).toContain('Groceries');
+    expect(answer).toContain('confirmation');
+  });
+
+  it('asks for what it is missing', () => {
+    expect(
+      runTool(
+        call({ tool: 'categorise', text: 'silpo' }),
+        ledger({ rows }),
+        settings,
+      ),
+    ).toContain('needs a word to match and a category');
+  });
+
+  it('describes a budget rather than setting one', () => {
+    const answer = runTool(
+      call({ tool: 'setBudget', category: 'Groceries', amount: 400 }),
+      ledger(),
+      settings,
+    );
+
+    expect(answer).toContain('400.00 EUR');
+    expect(answer).toContain('confirmation');
+  });
+
+  it('will not set a budget without an amount', () => {
+    expect(
+      runTool(
+        call({ tool: 'setBudget', category: 'Groceries' }),
+        ledger(),
+        settings,
+      ),
+    ).toContain('needs a category and an amount');
   });
 });

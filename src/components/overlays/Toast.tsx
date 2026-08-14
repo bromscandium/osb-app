@@ -101,7 +101,7 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
           >
             <Text
               variant="caption"
-              numberOfLines={2}
+              numberOfLines={4}
               style={{ color: TONE_COLOURS[toast.tone](theme) }}
             >
               {toast.message}

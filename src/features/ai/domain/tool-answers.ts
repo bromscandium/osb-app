@@ -288,6 +288,34 @@ const rate = (
 };
 
 /**
+ * A change is never made by a tool. It is described back, so the model can
+ * say what it intends and the person can refuse it before anything is written.
+ */
+const proposed = (
+  call: ToolCall,
+  ledger: Ledger,
+  settings: ToolSettings,
+): string => {
+  if (call.tool === 'setBudget') {
+    if (!call.category || call.amount === null) {
+      return 'setBudget needs a category and an amount.';
+    }
+
+    return `Ready to limit ${call.category} to ${money(call.amount, settings.baseCurrency)} a month. Say so and it will be proposed for confirmation.`;
+  }
+
+  if (!call.text || !call.category) {
+    return 'categorise needs a word to match and a category.';
+  }
+
+  const touched = ledger.rows.filter((row) =>
+    haystack(row).includes(call.text!.toLocaleLowerCase()),
+  ).length;
+
+  return `${touched} transactions match "${call.text}". Moving them to ${call.category} will be proposed for confirmation.`;
+};
+
+/**
  * The answer a tool gives back, written for a model to read. Every figure here
  * came out of the ledger, which is the point: the model is told what is true
  * rather than asked to work it out from a heap of rows.
@@ -323,5 +351,8 @@ export const runTool = (
       return flow(call, ledger, settings);
     case 'exchangeRate':
       return rate(call, ledger, settings);
+    case 'categorise':
+    case 'setBudget':
+      return proposed(call, ledger, settings);
   }
 };

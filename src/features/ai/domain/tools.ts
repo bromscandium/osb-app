@@ -8,7 +8,13 @@ export const toolNames = [
   'netWorth',
   'cashFlow',
   'exchangeRate',
+  'categorise',
+  'setBudget',
 ] as const;
+
+export const writingTools: readonly ToolName[] = ['categorise', 'setBudget'];
+
+export const writes = (tool: ToolName): boolean => writingTools.includes(tool);
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
 export type Grouping = (typeof groupings)[number];
@@ -73,12 +79,25 @@ export const TOOLS: readonly ToolSpec[] = [
     purpose: 'What one currency is worth in another right now.',
     params: '{"text": "UAH"}',
   },
+  {
+    name: 'categorise',
+    purpose:
+      'Move every transaction matching a word into a category. Ask before doing it.',
+    params: '{"text": "silpo", "category": "Groceries"}',
+  },
+  {
+    name: 'setBudget',
+    purpose: 'Set a monthly limit on a category. Ask before doing it.',
+    params: '{"category": "Groceries", "amount": 400}',
+  },
 ];
 
 export interface ToolCall {
   tool: ToolName;
   text: string | null;
   account: string | null;
+  category: string | null;
+  amount: number | null;
   groupBy: Grouping;
   days: number | null;
   from: string | null;
@@ -153,6 +172,11 @@ export const readReply = (reply: string): Reply => {
       tool: record.tool,
       text: asText(record.text),
       account: asText(record.account),
+      category: asText(record.category),
+      amount:
+        typeof record.amount === 'number' && Number.isFinite(record.amount)
+          ? record.amount
+          : null,
       groupBy: asGrouping(record.groupBy),
       days: asCount(record.days),
       from: asDay(record.from),

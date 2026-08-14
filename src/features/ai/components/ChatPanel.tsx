@@ -48,6 +48,7 @@ import { TransactionCard } from '@/features/transactions/components/TransactionC
 import { microsFromRaw } from '@/lib/money';
 import { signedAmount } from '@/features/transactions/domain/draft';
 import type { EntryReply } from '@/features/ai/domain/entry';
+import { tagLinkQuery } from '@/lib/db/repositories/tag-links';
 
 const MAX_TOKENS = 600;
 
@@ -62,6 +63,7 @@ export const ChatPanel = () => {
   const { data: rows } = useLiveQuery(transactionSummaryQuery);
   const { data: budgets } = useLiveQuery(budgetListQuery);
   const { data: recurring } = useLiveQuery(recurrenceListQuery);
+  const { data: tagLinks } = useLiveQuery(tagLinkQuery);
   const table = useRatesStore((store) => store.table);
 
   const [mode, setMode] = useState<ChatMode>('auto');
@@ -78,26 +80,33 @@ export const ChatPanel = () => {
       return;
     }
 
-    await createTransaction(
-      {
-        type: draft.type,
-        amount: signedAmount(draft.type, draft.amount),
-        currency: draft.currency,
-        occurredAt: draft.occurredAt,
-        accountId: draft.accountId,
-        counterAccountId: null,
-        categoryId: draft.categoryId,
-        note: draft.note,
-        rate: null,
-        baseRate: null,
-        received: null,
-      },
-      draft.payee,
-      table,
-      baseCurrency,
-    );
+    try {
+      await createTransaction(
+        {
+          type: draft.type,
+          amount: signedAmount(draft.type, draft.amount),
+          currency: draft.currency,
+          occurredAt: draft.occurredAt,
+          accountId: draft.accountId,
+          counterAccountId: null,
+          categoryId: draft.categoryId,
+          note: draft.note,
+          rate: null,
+          baseRate: null,
+          received: null,
+        },
+        draft.payee,
+        table,
+        baseCurrency,
+      );
 
-    toast(t('ai.saved'), 'success');
+      toast(t('ai.saved'), 'success');
+    } catch (failure) {
+      toast(
+        failure instanceof Error ? failure.message : t('ai.noAnswer'),
+        'error',
+      );
+    }
   };
 
   const send = async () => {
@@ -162,7 +171,10 @@ export const ChatPanel = () => {
 
         if (result.ok) return result.value;
 
-        failure = t(FAILURE_LABELS[result.error.kind]);
+        failure = [t(FAILURE_LABELS[result.error.kind]), result.error.detail]
+          .filter(Boolean)
+          .join(' · ');
+
         return null;
       },
       run: (reply) =>
@@ -216,7 +228,17 @@ export const ChatPanel = () => {
                       baseCurrency,
                   })),
                 rates: table?.rates ?? {},
-                tags: {},
+                tags: (tagLinks ?? []).reduce<Record<string, string[]>>(
+                  (held, link) => {
+                    held[link.transactionId] = [
+                      ...(held[link.transactionId] ?? []),
+                      link.name,
+                    ];
+
+                    return held;
+                  },
+                  {},
+                ),
               },
               {
                 baseCurrency,
