@@ -302,19 +302,19 @@
     "passphraseAgain": "Nhập lại mật khẩu",
     "passphraseWarning": "Không thể khôi phục. Mất mật khẩu là mất bản sao.",
     "nowSealed": "Tạo bản sao đã mã hoá",
-    "rhythmTitle": "Bản sao tự nó",
+    "rhythmTitle": "Bản sao tự động",
     "rhythmHint": "Bản sao được tạo khi Android đánh thức ứng dụng, và điều đó không xảy ra dày hơn mười lăm phút một lần, còn sau khi buộc dừng thì không xảy ra nữa. Khoảng cách này là mức sàn, không phải lời hứa.",
     "rhythmOn": "Tự động tạo bản sao",
-    "everyDays": "Mỗi, ngày",
-    "everyHours": "Mỗi, giờ",
-    "everyWeeks": "Mỗi, tuần",
     "unit": {
       "hour": "Giờ",
       "day": "Ngày",
       "week": "Tuần"
     },
     "rhythmSealed": "Bản sao tự động được mã hoá bằng mật khẩu sao lưu ngay khi bạn đặt một mật khẩu. Không có mật khẩu thì chúng được ghi ở dạng đọc được.",
-    "rhythmUnsealed": "Chưa đặt mật khẩu sao lưu, nên bản sao tự động được ghi ở dạng đọc được trong bộ nhớ ứng dụng."
+    "rhythmUnsealed": "Chưa đặt mật khẩu sao lưu, nên bản sao tự động được ghi ở dạng đọc được trong bộ nhớ ứng dụng.",
+    "everyHour": "Mỗi, giờ",
+    "everyDay": "Mỗi, ngày",
+    "everyWeek": "Mỗi, tuần"
   },
   "importExport": {
     "empty": "Chưa nhập gì cả",
@@ -373,9 +373,9 @@
     "rangeDays": "{{days}} ngày",
     "view": {
       "connections": "Kết nối",
-      "add": "Thêm",
       "notifications": "Thông báo"
-    }
+    },
+    "manageHint": "Kết nối bạn thêm ở đây sẽ xuất hiện trong mục Ngân hàng, nơi các tài khoản của nó được liên kết và đồng bộ."
   },
   "appearance": {
     "empty": "Theo giao diện của hệ thống",
@@ -527,7 +527,7 @@
     "askLabel": "Câu hỏi của bạn",
     "askPlaceholder": "tháng trước tốn bao nhiêu cho ăn uống?",
     "ask": "Hỏi",
-    "askPrivacy": "Thứ rời khỏi thiết bị: khoảng thời gian, các tổng của bạn, và mỗi hạng mục đã tốn bao nhiêu trong {{days}} ngày qua. Không người nhận, không ghi chú, không tài khoản, không một giao dịch riêng lẻ nào."
+    "askPrivacy": "Thứ rời khỏi thiết bị: khoảng thời gian, các tổng của bạn, và mỗi hạng mục cùng mỗi người nhận đã tốn bao nhiêu trong {{days}} ngày qua. Không ghi chú, không tài khoản, không một giao dịch riêng lẻ nào."
   },
   "security": {
     "appLock": "Khoá ứng dụng",
@@ -654,8 +654,8 @@
     "donateWhy": "Vì sao có trang này",
     "donateWhyHint": "OSB không có quảng cáo, không có thuê bao và không có máy chủ nào phải nuôi. Nó tốn phí Play Console và những buổi tối đổ vào đấy. Không có gì trong ứng dụng bị giữ lại với người không trả tiền.",
     "donateNone": "Chưa đặt nơi nhận nào.",
-    "donateMonobankHint": "Một hũ monobank. Ở trang thanh toán của nó dùng được cả Google Pay lẫn Apple Pay.",
-    "donateCoffeeHint": "Thẻ hoặc PayPal. Số tiền được nhập trên trang của họ."
+    "donateCoffeeHint": "Thẻ hoặc PayPal. Số tiền được nhập trên trang của họ.",
+    "donateMonobaseHint": "База của monobank. Thanh toán bằng thẻ, Google Pay hoặc Apple Pay."
   },
   "data": {
     "importTitle": "Nhập",
@@ -856,11 +856,9 @@
     "ai": "Nhà cung cấp AI",
     "rates": "Tỷ giá và tiền mã hóa",
     "metals": "Kim loại",
-    "bankingHint": "Mã ngân hàng cá nhân. Chỉ đọc sao kê.",
     "aiHint": "Thêm khóa của nhà cung cấp bạn dùng. Chọn mô hình trong trợ lý.",
     "ratesHint": "Tỷ giá vẫn chạy khi không có khóa. Khóa riêng nâng hạn mức.",
     "metalsHint": "Không có khóa thì không hiển thị kim loại.",
-    "monobankHint": "Ngân hàng duy nhất mở cho cá nhân.",
     "providerHint": "Khóa nằm trong kho khóa của thiết bị.",
     "fiatHint": "Tỷ giá tiền tệ.",
     "cryptoHint": "Tỷ giá tiền mã hóa.",

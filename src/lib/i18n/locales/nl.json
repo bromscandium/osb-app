@@ -305,19 +305,19 @@
     "passphraseAgain": "Herhaal het wachtwoord",
     "passphraseWarning": "Het is niet te herstellen. Kwijt is de kopie kwijt.",
     "nowSealed": "Versleutelde kopie maken",
-    "rhythmTitle": "Een kopie vanzelf",
+    "rhythmTitle": "Automatische kopie",
     "rhythmHint": "Een kopie wordt gemaakt wanneer Android de app wekt, en dat doet het niet vaker dan eens per kwartier en helemaal niet meer na een geforceerde stop. Het interval is een ondergrens, geen belofte.",
     "rhythmOn": "Automatisch een kopie maken",
-    "everyDays": "Elke, dagen",
-    "everyHours": "Elke, uur",
-    "everyWeeks": "Elke, weken",
     "unit": {
       "hour": "Uren",
       "day": "Dagen",
       "week": "Weken"
     },
     "rhythmSealed": "Automatische kopieën worden versleuteld met het back-upwachtwoord zodra je er een instelt. Zonder wachtwoord staan ze in leesbare vorm.",
-    "rhythmUnsealed": "Er is geen back-upwachtwoord ingesteld, dus de automatische kopie staat leesbaar in de opslag van de app."
+    "rhythmUnsealed": "Er is geen back-upwachtwoord ingesteld, dus de automatische kopie staat leesbaar in de opslag van de app.",
+    "everyHour": "Elke, uur",
+    "everyDay": "Elke, dag",
+    "everyWeek": "Elke, week"
   },
   "importExport": {
     "empty": "Nog niets geïmporteerd",
@@ -376,9 +376,9 @@
     "rangeDays": "{{days}} dagen",
     "view": {
       "connections": "Verbindingen",
-      "add": "Toevoegen",
       "notifications": "Meldingen"
-    }
+    },
+    "manageHint": "Een hier toegevoegde verbinding verschijnt onder Banken, waar de rekeningen worden gekoppeld en gesynchroniseerd."
   },
   "appearance": {
     "empty": "Volgt het systeemthema",
@@ -530,7 +530,7 @@
     "askLabel": "Je vraag",
     "askPlaceholder": "hoeveel ging er vorige maand naar eten?",
     "ask": "Vragen",
-    "askPrivacy": "Wat het toestel verlaat: de periode, je totalen en wat er de laatste {{days}} dagen naar elke categorie ging. Geen begunstigde, geen notitie, geen rekening, geen enkele losse transactie."
+    "askPrivacy": "Wat het toestel verlaat: de periode, je totalen en wat er de laatste {{days}} dagen naar elke categorie en elke begunstigde ging. Geen notitie, geen rekening, geen enkele losse transactie."
   },
   "security": {
     "appLock": "Appvergrendeling",
@@ -660,8 +660,8 @@
     "donateWhy": "Waarom deze pagina bestaat",
     "donateWhyHint": "OSB heeft geen advertenties, geen abonnement en geen server die draaiende moet blijven. Het kost de Play Console-bijdrage en de avonden die erin gaan. Niets in de app wordt onthouden aan wie niet betaalt.",
     "donateNone": "Er is nog geen bestemming ingesteld.",
-    "donateMonobankHint": "Een monobank-pot. Google Pay en Apple Pay werken bij het afrekenen.",
-    "donateCoffeeHint": "Kaart of PayPal. Het bedrag typ je op hun pagina."
+    "donateCoffeeHint": "Kaart of PayPal. Het bedrag typ je op hun pagina.",
+    "donateMonobaseHint": "База van monobank. Betalen met kaart, Google Pay of Apple Pay."
   },
   "data": {
     "importTitle": "Importeren",
@@ -865,11 +865,9 @@
     "ai": "AI-aanbieders",
     "rates": "Koersen en crypto",
     "metals": "Metalen",
-    "bankingHint": "Een persoonlijk banktoken. Het leest alleen afschriften.",
     "aiHint": "Voeg de sleutel toe van de aanbieder die je gebruikt. Het model kies je in de assistent.",
     "ratesHint": "Koersen werken zonder sleutel. Je eigen sleutel verhoogt de limieten.",
     "metalsHint": "Zonder sleutel worden geen metalen getoond.",
-    "monobankHint": "De enige bank die voor een particulier openstaat.",
     "providerHint": "De sleutel blijft in de sleutelopslag van het toestel.",
     "fiatHint": "Valutakoersen.",
     "cryptoHint": "Cryptokoersen.",

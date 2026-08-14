@@ -305,19 +305,19 @@
     "passphraseAgain": "Upprepa lösenordet",
     "passphraseWarning": "Det går inte att återskapa. Förlorat lösenord, förlorad kopia.",
     "nowSealed": "Gör en krypterad kopia",
-    "rhythmTitle": "En kopia av sig själv",
+    "rhythmTitle": "Automatisk kopia",
     "rhythmHint": "En kopia görs när Android väcker appen, vilket inte sker oftare än var femtonde minut och inte alls efter ett tvingat stopp. Intervallet är ett golv, inte ett löfte.",
     "rhythmOn": "Gör en kopia automatiskt",
-    "everyDays": "Var, dag",
-    "everyHours": "Var, timme",
-    "everyWeeks": "Var, vecka",
     "unit": {
       "hour": "Timmar",
       "day": "Dagar",
       "week": "Veckor"
     },
     "rhythmSealed": "Automatiska kopior krypteras med säkerhetskopielösenordet så snart du satt ett. Utan lösenord skrivs de i klartext.",
-    "rhythmUnsealed": "Inget säkerhetskopielösenord är satt, så den automatiska kopian skrivs i klartext i appens lagring."
+    "rhythmUnsealed": "Inget säkerhetskopielösenord är satt, så den automatiska kopian skrivs i klartext i appens lagring.",
+    "everyHour": "Var, timme",
+    "everyDay": "Var, dag",
+    "everyWeek": "Var, vecka"
   },
   "importExport": {
     "empty": "Inget importerat ännu",
@@ -376,9 +376,9 @@
     "rangeDays": "{{days}} dagar",
     "view": {
       "connections": "Anslutningar",
-      "add": "Lägg till",
       "notifications": "Aviseringar"
-    }
+    },
+    "manageHint": "En anslutning du lägger till här dyker upp under Banker, där dess konton kopplas och synkas."
   },
   "appearance": {
     "empty": "Följer systemets tema",
@@ -530,7 +530,7 @@
     "askLabel": "Din fråga",
     "askPlaceholder": "hur mycket gick till mat förra månaden?",
     "ask": "Fråga",
-    "askPrivacy": "Det som lämnar enheten: perioden, dina summor och vad som gick till varje kategori de senaste {{days}} dagarna. Ingen mottagare, ingen anteckning, inget konto, ingen enskild transaktion."
+    "askPrivacy": "Det som lämnar enheten: perioden, dina summor och vad som gick till varje kategori och varje mottagare de senaste {{days}} dagarna. Ingen anteckning, inget konto, ingen enskild transaktion."
   },
   "security": {
     "appLock": "Applås",
@@ -660,8 +660,8 @@
     "donateWhy": "Varför den här sidan finns",
     "donateWhyHint": "OSB har ingen reklam, ingen prenumeration och ingen server som måste rulla. Det kostar Play Console-avgiften och kvällarna som går åt. Inget i appen hålls undan från den som inte betalar.",
     "donateNone": "Ingen destination är uppsatt än.",
-    "donateMonobankHint": "En monobank-burk. Google Pay och Apple Pay fungerar i dess kassa.",
-    "donateCoffeeHint": "Kort eller PayPal. Beloppet skrivs på deras sida."
+    "donateCoffeeHint": "Kort eller PayPal. Beloppet skrivs på deras sida.",
+    "donateMonobaseHint": "База från monobank. Betala med kort, Google Pay eller Apple Pay."
   },
   "data": {
     "importTitle": "Import",
@@ -865,11 +865,9 @@
     "ai": "AI-leverantörer",
     "rates": "Kurser och krypto",
     "metals": "Metaller",
-    "bankingHint": "En personlig banktoken. Den läser bara kontoutdrag.",
     "aiHint": "Lägg till nyckeln för den leverantör du använder. Modellen väljer du i assistenten.",
     "ratesHint": "Kurser fungerar utan nyckel. Din egen höjer gränserna.",
     "metalsHint": "Utan nyckel visas inga metaller.",
-    "monobankHint": "Den enda bank som är öppen för privatpersoner.",
     "providerHint": "Nyckeln stannar i enhetens nyckellager.",
     "fiatHint": "Valutakurser.",
     "cryptoHint": "Kryptokurser.",

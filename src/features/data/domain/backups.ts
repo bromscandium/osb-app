@@ -28,6 +28,7 @@ export interface BackupEntry {
   name: string;
   takenAt: string;
   size: number;
+  files: number;
   sealed: boolean;
   folder: Directory;
 }
@@ -49,6 +50,7 @@ const entryFor = (folder: Directory): BackupEntry => {
     name: folder.name,
     takenAt: backupTakenAt(folder.name) ?? nowIso(),
     size: files.reduce((total, file) => total + (file.size ?? 0), 0),
+    files: files.length,
     sealed: files.some((file) => file.name.endsWith('.enc')),
     folder,
   };
@@ -61,7 +63,7 @@ export const listBackups = (): BackupEntry[] =>
     .filter((entry) => isBackupName(entry.name))
     .sort((a, b) => newestFirst(a.name, b.name))
     .map(entryFor)
-    .filter((entry) => entry.size > 0);
+    .filter((entry) => entry.files > 0);
 
 export const pruneBackups = (keep: number): void => {
   for (const entry of listBackups().slice(keep)) entry.folder.delete();

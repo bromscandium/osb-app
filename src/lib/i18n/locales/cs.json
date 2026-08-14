@@ -311,19 +311,19 @@
     "passphraseAgain": "Zopakuj heslo",
     "passphraseWarning": "Nelze ho obnovit. Když ho ztratíš, ztratíš i kopii.",
     "nowSealed": "Udělat zašifrovanou kopii",
-    "rhythmTitle": "Kopie sama od sebe",
+    "rhythmTitle": "Automatická kopie",
     "rhythmHint": "Kopie vzniká, když Android probudí aplikaci — ne častěji než jednou za patnáct minut a po vynuceném zastavení vůbec. Interval je spodní hranice, ne slib.",
     "rhythmOn": "Dělat kopii automaticky",
-    "everyDays": "Každých, dní",
-    "everyHours": "Každých, hodin",
-    "everyWeeks": "Každých, týdnů",
     "unit": {
       "hour": "Hodiny",
       "day": "Dny",
       "week": "Týdny"
     },
     "rhythmSealed": "Automatické kopie se šifrují heslem záloh, jakmile ho nastavíte. Bez hesla se zapisují otevřeně.",
-    "rhythmUnsealed": "Heslo záloh není nastavené, takže automatická kopie se zapisuje otevřeně v úložišti aplikace."
+    "rhythmUnsealed": "Heslo záloh není nastavené, takže automatická kopie se zapisuje otevřeně v úložišti aplikace.",
+    "everyHour": "Každou, hodinu",
+    "everyDay": "Každý, den",
+    "everyWeek": "Každý, týden"
   },
   "importExport": {
     "empty": "Zatím nic naimportováno",
@@ -382,9 +382,9 @@
     "rangeDays": "{{days}} dní",
     "view": {
       "connections": "Připojení",
-      "add": "Přidat",
       "notifications": "Oznámení"
-    }
+    },
+    "manageHint": "Připojení přidané zde se objeví v sekci Banky, kde se propojí jeho účty a synchronizuje."
   },
   "appearance": {
     "empty": "Řídí se motivem systému",
@@ -536,7 +536,7 @@
     "askLabel": "Vaše otázka",
     "askPlaceholder": "kolik šlo minulý měsíc na jídlo?",
     "ask": "Zeptat se",
-    "askPrivacy": "Co opouští zařízení: období, vaše součty a kolik připadlo na každou kategorii za posledních {{days}} dní. Bez příjemce, bez poznámky, bez účtu, bez jediné transakce."
+    "askPrivacy": "Co opouští zařízení: období, vaše součty a kolik připadlo na každou kategorii a každého příjemce za posledních {{days}} dní. Bez poznámky, bez účtu, bez jediné transakce."
   },
   "security": {
     "appLock": "Zámek aplikace",
@@ -672,8 +672,8 @@
     "donateWhy": "Proč tahle stránka existuje",
     "donateWhyHint": "OSB nemá reklamy, nemá předplatné a nemá server, který by bylo třeba držet v chodu. Stojí poplatek za Play Console a večery, které do něj jdou. Nic v aplikaci není zamčené před tím, kdo neplatí.",
     "donateNone": "Zatím není nastaven žádný cíl.",
-    "donateMonobankHint": "Sklenice monobank. Na její pokladně funguje Google Pay i Apple Pay.",
-    "donateCoffeeHint": "Karta nebo PayPal. Částku zadáte na jejich stránce."
+    "donateCoffeeHint": "Karta nebo PayPal. Částku zadáte na jejich stránce.",
+    "donateMonobaseHint": "База od monobank. Platba kartou, přes Google Pay nebo Apple Pay."
   },
   "data": {
     "importTitle": "Import",
@@ -883,11 +883,9 @@
     "ai": "Poskytovatelé AI",
     "rates": "Kurzy a krypto",
     "metals": "Kovy",
-    "bankingHint": "Osobní token banky. Slouží jen ke čtení výpisů.",
     "aiHint": "Přidej klíč poskytovatele, kterého používáš. Model si vybereš v asistentovi.",
     "ratesHint": "Kurzy fungují i bez klíče. Vlastní klíč zvyšuje limity.",
     "metalsHint": "Bez klíče se kovy nezobrazí.",
-    "monobankHint": "Jediná banka dostupná soukromé osobě.",
     "providerHint": "Klíč zůstává v úložišti zařízení.",
     "fiatHint": "Kurzy měn.",
     "cryptoHint": "Kurzy kryptoměn.",

@@ -308,19 +308,19 @@
     "passphraseAgain": "Repete a palavra-passe",
     "passphraseWarning": "Não pode ser recuperada. Se a perderes, perdes a cópia.",
     "nowSealed": "Fazer uma cópia cifrada",
-    "rhythmTitle": "Uma cópia por si só",
+    "rhythmTitle": "Cópia automática",
     "rhythmHint": "Uma cópia é feita quando o Android acorda a aplicação, o que não acontece mais do que uma vez a cada quinze minutos e nunca depois de uma paragem forçada. O intervalo é um mínimo, não uma promessa.",
     "rhythmOn": "Fazer uma cópia automaticamente",
-    "everyDays": "A cada, dias",
-    "everyHours": "A cada, horas",
-    "everyWeeks": "A cada, semanas",
     "unit": {
       "hour": "Horas",
       "day": "Dias",
       "week": "Semanas"
     },
     "rhythmSealed": "As cópias automáticas são cifradas com a palavra-passe das cópias assim que definir uma. Sem palavra-passe são escritas em claro.",
-    "rhythmUnsealed": "Não há palavra-passe das cópias, por isso a cópia automática é escrita em claro no armazenamento da aplicação."
+    "rhythmUnsealed": "Não há palavra-passe das cópias, por isso a cópia automática é escrita em claro no armazenamento da aplicação.",
+    "everyHour": "A cada, horas",
+    "everyDay": "A cada, dias",
+    "everyWeek": "A cada, semanas"
   },
   "importExport": {
     "empty": "Ainda não foi importado nada",
@@ -379,9 +379,9 @@
     "rangeDays": "{{days}} dias",
     "view": {
       "connections": "Ligações",
-      "add": "Adicionar",
       "notifications": "Notificações"
-    }
+    },
+    "manageHint": "Uma ligação adicionada aqui aparece em Bancos, onde as suas contas são associadas e sincronizadas."
   },
   "appearance": {
     "empty": "Segue o tema do sistema",
@@ -533,7 +533,7 @@
     "askLabel": "A sua pergunta",
     "askPlaceholder": "quanto foi para comida no mês passado?",
     "ask": "Perguntar",
-    "askPrivacy": "O que sai do dispositivo: o período, os seus totais e quanto foi para cada categoria nos últimos {{days}} dias. Sem beneficiário, sem nota, sem conta, sem nenhuma transação isolada."
+    "askPrivacy": "O que sai do dispositivo: o período, os seus totais e quanto foi para cada categoria e cada beneficiário nos últimos {{days}} dias. Sem nota, sem conta, sem nenhuma transação isolada."
   },
   "security": {
     "appLock": "Bloqueio da aplicação",
@@ -666,8 +666,8 @@
     "donateWhy": "Porque existe esta página",
     "donateWhyHint": "O OSB não tem publicidade, não tem subscrição e não tem servidor para manter. Custa a taxa da Play Console e as noites que lhe são dadas. Nada na aplicação é negado a quem não paga.",
     "donateNone": "Ainda não há nenhum destino configurado.",
-    "donateMonobankHint": "Um frasco monobank. No seu pagamento funcionam Google Pay e Apple Pay.",
-    "donateCoffeeHint": "Cartão ou PayPal. O valor escreve-se na página deles."
+    "donateCoffeeHint": "Cartão ou PayPal. O valor escreve-se na página deles.",
+    "donateMonobaseHint": "База da monobank. Pagamento por cartão, Google Pay ou Apple Pay."
   },
   "data": {
     "importTitle": "Importar",
@@ -874,11 +874,9 @@
     "ai": "Fornecedores de IA",
     "rates": "Taxas e cripto",
     "metals": "Metais",
-    "bankingHint": "Um token bancário pessoal. Apenas lê movimentos.",
     "aiHint": "Adicione a chave do fornecedor que usa. O modelo escolhe-se no assistente.",
     "ratesHint": "As taxas funcionam sem chave. A sua aumenta os limites.",
     "metalsHint": "Sem chave não se mostram metais.",
-    "monobankHint": "O único banco aberto a um particular.",
     "providerHint": "A chave fica no cofre do dispositivo.",
     "fiatHint": "Taxas de câmbio.",
     "cryptoHint": "Cotações de cripto.",

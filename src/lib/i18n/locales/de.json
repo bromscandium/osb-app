@@ -305,19 +305,19 @@
     "passphraseAgain": "Passwort wiederholen",
     "passphraseWarning": "Es lässt sich nicht wiederherstellen. Verloren heißt Kopie verloren.",
     "nowSealed": "Verschlüsselte Kopie anlegen",
-    "rhythmTitle": "Eine Kopie von selbst",
+    "rhythmTitle": "Automatische Kopie",
     "rhythmHint": "Eine Kopie entsteht, wenn Android die App weckt — höchstens alle fünfzehn Minuten und nach einem erzwungenen Stopp gar nicht mehr. Das Intervall ist eine Untergrenze, kein Versprechen.",
     "rhythmOn": "Kopie automatisch anlegen",
-    "everyDays": "Alle, Tage",
-    "everyHours": "Alle, Stunden",
-    "everyWeeks": "Alle, Wochen",
     "unit": {
       "hour": "Stunden",
       "day": "Tage",
       "week": "Wochen"
     },
     "rhythmSealed": "Automatische Kopien werden mit dem Backup-Passwort verschlüsselt, sobald eines gesetzt ist. Ohne Passwort liegen sie im Klartext.",
-    "rhythmUnsealed": "Es ist kein Backup-Passwort gesetzt, die automatische Kopie liegt also unverschlüsselt im App-Speicher."
+    "rhythmUnsealed": "Es ist kein Backup-Passwort gesetzt, die automatische Kopie liegt also unverschlüsselt im App-Speicher.",
+    "everyHour": "Alle, Stunden",
+    "everyDay": "Alle, Tage",
+    "everyWeek": "Alle, Wochen"
   },
   "importExport": {
     "empty": "Noch nichts importiert",
@@ -376,9 +376,9 @@
     "rangeDays": "{{days}} Tage",
     "view": {
       "connections": "Verbindungen",
-      "add": "Hinzufügen",
       "notifications": "Benachrichtigungen"
-    }
+    },
+    "manageHint": "Eine hier hinzugefügte Verbindung erscheint unter Banken, wo ihre Konten verknüpft und abgeglichen werden."
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",
@@ -530,7 +530,7 @@
     "askLabel": "Ihre Frage",
     "askPlaceholder": "wie viel ging letzten monat für essen drauf?",
     "ask": "Fragen",
-    "askPrivacy": "Was das Gerät verlässt: der Zeitraum, Ihre Summen und was in den letzten {{days}} Tagen auf jede Kategorie entfiel. Kein Empfänger, keine Notiz, kein Konto, keine einzelne Buchung."
+    "askPrivacy": "Was das Gerät verlässt: der Zeitraum, Ihre Summen und was in den letzten {{days}} Tagen auf jede Kategorie und jeden Empfänger entfiel. Keine Notiz, kein Konto, keine einzelne Buchung."
   },
   "security": {
     "appLock": "App-Sperre",
@@ -660,8 +660,8 @@
     "donateWhy": "Warum es diese Seite gibt",
     "donateWhyHint": "OSB hat keine Werbung, kein Abo und keinen Server, der laufen muss. Es kostet die Play-Console-Gebühr und die Abende, die hineingehen. Nichts in der App wird jemandem vorenthalten, der nicht zahlt.",
     "donateNone": "Es ist noch kein Ziel eingerichtet.",
-    "donateMonobankHint": "Ein monobank-Sparglas. An seiner Kasse funktionieren Google Pay und Apple Pay.",
-    "donateCoffeeHint": "Karte oder PayPal. Den Betrag gibt man auf deren Seite ein."
+    "donateCoffeeHint": "Karte oder PayPal. Den Betrag gibt man auf deren Seite ein.",
+    "donateMonobaseHint": "База von monobank. Zahlung per Karte, Google Pay oder Apple Pay."
   },
   "data": {
     "importTitle": "Import",
@@ -865,11 +865,9 @@
     "ai": "KI-Anbieter",
     "rates": "Kurse und Krypto",
     "metals": "Metalle",
-    "bankingHint": "Persönliches Bank-Token. Liest nur Umsätze.",
     "aiHint": "Füge den Schlüssel des Anbieters hinzu, den du nutzt. Das Modell wählst du im Assistenten.",
     "ratesHint": "Kurse funktionieren auch ohne Schlüssel. Ein eigener Schlüssel hebt die Limits.",
     "metalsHint": "Ohne Schlüssel werden keine Metalle angezeigt.",
-    "monobankHint": "Die einzige Bank, die Privatpersonen offensteht.",
     "providerHint": "Der Schlüssel bleibt im Gerätespeicher.",
     "fiatHint": "Währungskurse.",
     "cryptoHint": "Kryptokurse.",

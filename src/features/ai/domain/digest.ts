@@ -7,6 +7,8 @@ export interface DigestRow {
   fxRate: number;
   occurredAt: string;
   categoryName: string | null;
+  payeeName: string | null;
+  note: string | null;
 }
 
 export interface DigestSettings {
@@ -27,6 +29,7 @@ export const buildDigest = (
   settings: DigestSettings,
 ): LedgerDigest => {
   const spent = new Map<string, number>();
+  const paid = new Map<string, number>();
   let income = 0;
   let expense = 0;
 
@@ -45,11 +48,18 @@ export const buildDigest = (
 
     const name = row.categoryName ?? settings.unnamed;
     spent.set(name, (spent.get(name) ?? 0) + Math.abs(value));
+
+    const who = row.payeeName ?? row.note;
+    if (who && who.trim().length > 0) {
+      const trimmed = who.trim();
+      paid.set(trimmed, (paid.get(trimmed) ?? 0) + Math.abs(value));
+    }
   }
 
-  const byCategory: SpendRow[] = [...spent]
-    .map(([name, total]) => ({ name, total }))
-    .sort((a, b) => b.total - a.total);
+  const ranked = (totals: Map<string, number>): SpendRow[] =>
+    [...totals]
+      .map(([name, total]) => ({ name, total }))
+      .sort((a, b) => b.total - a.total);
 
   return {
     from: settings.from,
@@ -57,6 +67,7 @@ export const buildDigest = (
     baseCurrency: settings.baseCurrency,
     income,
     expense,
-    byCategory,
+    byCategory: ranked(spent),
+    byPayee: ranked(paid),
   };
 };

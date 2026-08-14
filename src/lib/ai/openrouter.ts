@@ -7,9 +7,9 @@ export const openrouter: AiVendor = {
   keySlot: 'ai.openrouter',
   models: [
     'anthropic/claude-haiku-4.5',
-    'openai/gpt-5-mini',
-    'google/gemini-2.5-flash',
-    'meta-llama/llama-3.3-70b-instruct',
+    'anthropic/claude-sonnet-5',
+    'openai/gpt-5.2-mini',
+    'google/gemini-flash-latest',
   ],
 
   ask: async (key, model, request) => {

@@ -305,19 +305,19 @@
     "passphraseAgain": "Parolayı tekrarla",
     "passphraseWarning": "Geri getirilemez. Kaybedersen kopya da gider.",
     "nowSealed": "Şifreli kopya al",
-    "rhythmTitle": "Kendiliğinden bir kopya",
+    "rhythmTitle": "Otomatik kopya",
     "rhythmHint": "Kopya, Android uygulamayı uyandırdığında alınır; bu on beş dakikada birden sık olmaz ve zorla durdurmadan sonra hiç olmaz. Aralık bir alt sınırdır, söz değil.",
     "rhythmOn": "Kopyayı kendiliğinden al",
-    "everyDays": "Her, günde",
-    "everyHours": "Her, saatte",
-    "everyWeeks": "Her, haftada",
     "unit": {
       "hour": "Saat",
       "day": "Gün",
       "week": "Hafta"
     },
     "rhythmSealed": "Otomatik kopyalar, bir yedek parolası belirlediğiniz anda onunla şifrelenir. Parola yoksa açık yazılır.",
-    "rhythmUnsealed": "Yedek parolası belirlenmemiş, bu yüzden otomatik kopya uygulama deposuna açık yazılıyor."
+    "rhythmUnsealed": "Yedek parolası belirlenmemiş, bu yüzden otomatik kopya uygulama deposuna açık yazılıyor.",
+    "everyHour": "Her, saatte",
+    "everyDay": "Her, günde",
+    "everyWeek": "Her, haftada"
   },
   "importExport": {
     "empty": "Henüz bir şey alınmadı",
@@ -376,9 +376,9 @@
     "rangeDays": "{{days}} gün",
     "view": {
       "connections": "Bağlantılar",
-      "add": "Ekle",
       "notifications": "Bildirimler"
-    }
+    },
+    "manageHint": "Burada eklediğiniz bağlantı Bankalar bölümünde görünür; hesapları orada bağlanır ve eşitlenir."
   },
   "appearance": {
     "empty": "Sistem temasını izler",
@@ -530,7 +530,7 @@
     "askLabel": "Sorunuz",
     "askPlaceholder": "geçen ay yemeğe ne kadar gitti?",
     "ask": "Sor",
-    "askPrivacy": "Cihazdan çıkan: dönem, toplamlarınız ve son {{days}} günde her kategoriye ne kadar gittiği. Alıcı yok, not yok, hesap yok, tek bir işlem yok."
+    "askPrivacy": "Cihazdan çıkan: dönem, toplamlarınız ve son {{days}} günde her kategoriye ve her alıcıya ne kadar gittiği. Not yok, hesap yok, tek bir işlem yok."
   },
   "security": {
     "appLock": "Uygulama kilidi",
@@ -660,8 +660,8 @@
     "donateWhy": "Bu sayfa neden var",
     "donateWhyHint": "OSB’de reklam yok, abonelik yok ve ayakta tutulacak sunucu yok. Play Console ücretine ve içine giden akşamlara mal oluyor. Uygulamada ödemeyenden esirgenen hiçbir şey yok.",
     "donateNone": "Henüz bir hedef ayarlanmadı.",
-    "donateMonobankHint": "Bir monobank kavanozu. Ödemesinde Google Pay ve Apple Pay çalışıyor.",
-    "donateCoffeeHint": "Kart ya da PayPal. Tutar kendi sayfalarında yazılır."
+    "donateCoffeeHint": "Kart ya da PayPal. Tutar kendi sayfalarında yazılır.",
+    "donateMonobaseHint": "monobank’ın База hizmeti. Kart, Google Pay ya da Apple Pay ile ödeme."
   },
   "data": {
     "importTitle": "İçe aktarma",
@@ -865,11 +865,9 @@
     "ai": "Yapay zekâ sağlayıcıları",
     "rates": "Kurlar ve kripto",
     "metals": "Metaller",
-    "bankingHint": "Kişisel banka anahtarı. Yalnızca hesap hareketlerini okur.",
     "aiHint": "Kullandığın sağlayıcının anahtarını ekle. Modeli asistanda seçersin.",
     "ratesHint": "Kurlar anahtarsız da çalışır. Kendi anahtarın limitleri yükseltir.",
     "metalsHint": "Anahtar olmadan metaller gösterilmez.",
-    "monobankHint": "Bireysel kullanıcıya açık tek banka.",
     "providerHint": "Anahtar cihazın anahtar deposunda kalır.",
     "fiatHint": "Döviz kurları.",
     "cryptoHint": "Kripto kurları.",

@@ -311,19 +311,19 @@
     "passphraseAgain": "Powtórz hasło",
     "passphraseWarning": "Nie da się go odzyskać. Stracisz je — stracisz kopię.",
     "nowSealed": "Zrób zaszyfrowaną kopię",
-    "rhythmTitle": "Kopia sama z siebie",
+    "rhythmTitle": "Kopia automatyczna",
     "rhythmHint": "Kopia powstaje wtedy, gdy Android budzi aplikację — nie częściej niż raz na piętnaście minut i wcale po wymuszonym zatrzymaniu. Odstęp to dolna granica, nie obietnica.",
     "rhythmOn": "Rób kopię automatycznie",
-    "everyDays": "Co, dni",
-    "everyHours": "Co, godzin",
-    "everyWeeks": "Co, tygodni",
     "unit": {
       "hour": "Godziny",
       "day": "Dni",
       "week": "Tygodnie"
     },
     "rhythmSealed": "Kopie automatyczne są szyfrowane hasłem kopii zapasowych, gdy tylko je ustawisz. Bez hasła zapisują się jawnie.",
-    "rhythmUnsealed": "Hasło kopii zapasowych nie jest ustawione, więc kopia automatyczna zapisuje się jawnie w pamięci aplikacji."
+    "rhythmUnsealed": "Hasło kopii zapasowych nie jest ustawione, więc kopia automatyczna zapisuje się jawnie w pamięci aplikacji.",
+    "everyHour": "Co, godzinę",
+    "everyDay": "Co, dzień",
+    "everyWeek": "Co, tydzień"
   },
   "importExport": {
     "empty": "Nic jeszcze nie zaimportowano",
@@ -382,9 +382,9 @@
     "rangeDays": "{{days}} dni",
     "view": {
       "connections": "Połączenia",
-      "add": "Dodaj",
       "notifications": "Powiadomienia"
-    }
+    },
+    "manageHint": "Połączenie dodane tutaj pojawia się w sekcji Banki, gdzie wiąże się jego konta i synchronizuje."
   },
   "appearance": {
     "empty": "Zgodnie z motywem systemu",
@@ -536,7 +536,7 @@
     "askLabel": "Twoje pytanie",
     "askPlaceholder": "ile poszło na jedzenie w zeszłym miesiącu?",
     "ask": "Zapytaj",
-    "askPrivacy": "Co opuszcza urządzenie: okres, Twoje sumy i ile przypadło na każdą kategorię przez ostatnie {{days}} dni. Bez odbiorcy, bez notatki, bez konta, bez pojedynczej transakcji."
+    "askPrivacy": "Co opuszcza urządzenie: okres, Twoje sumy i ile przypadło na każdą kategorię i każdego odbiorcę przez ostatnie {{days}} dni. Bez notatki, bez konta, bez pojedynczej transakcji."
   },
   "security": {
     "appLock": "Blokada aplikacji",
@@ -672,8 +672,8 @@
     "donateWhy": "Po co ta strona",
     "donateWhyHint": "OSB nie ma reklam, nie ma abonamentu i nie ma serwera do utrzymania. Kosztuje opłatę za Play Console i wieczory, które w to idą. Nic w aplikacji nie jest zablokowane dla tych, którzy nie płacą.",
     "donateNone": "Nie skonfigurowano jeszcze żadnego celu.",
-    "donateMonobankHint": "Słoik monobank. Na jego stronie działają Google Pay i Apple Pay.",
-    "donateCoffeeHint": "Karta albo PayPal. Kwotę wpisuje się na ich stronie."
+    "donateCoffeeHint": "Karta albo PayPal. Kwotę wpisuje się na ich stronie.",
+    "donateMonobaseHint": "База od monobank. Płatność kartą, Google Pay albo Apple Pay."
   },
   "data": {
     "importTitle": "Import",
@@ -883,11 +883,9 @@
     "ai": "Dostawcy AI",
     "rates": "Kursy i krypto",
     "metals": "Metale",
-    "bankingHint": "Osobisty token banku. Tylko odczytuje wyciągi.",
     "aiHint": "Dodaj klucz dostawcy, którego używasz. Model wybierasz w asystencie.",
     "ratesHint": "Kursy działają bez klucza. Własny podnosi limity.",
     "metalsHint": "Bez klucza metale się nie pokażą.",
-    "monobankHint": "Jedyny bank dostępny osobie prywatnej.",
     "providerHint": "Klucz zostaje w magazynie urządzenia.",
     "fiatHint": "Kursy walut.",
     "cryptoHint": "Kursy kryptowalut.",

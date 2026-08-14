@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { TabPager } from '@/components/choice/TabPager';
@@ -9,28 +9,21 @@ import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
+import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
-import { AccessNote } from '@/features/banks/components/AccessNote';
-import { ConnectOverlay } from '@/features/banks/components/ConnectOverlay';
 import { ConnectionCard } from '@/features/banks/components/ConnectionCard';
-import { InstitutionList } from '@/features/banks/components/InstitutionList';
 import { NoticeTester } from '@/features/banks/components/NoticeTester';
-import {
-  connectableNow,
-  type Institution,
-} from '@/features/banks/domain/institutions';
 import { connectionListQuery } from '@/lib/db/repositories/connections';
 import { useTabEdgeSwipe } from '@/hooks/useDrawerSwipe';
 
-const views = ['connections', 'add', 'notifications'] as const;
+const views = ['connections', 'notifications'] as const;
 type BanksView = (typeof views)[number];
 
 const BanksScreen = () => {
   const { t } = useTranslation();
+  const router = useRouter();
   const [view, setView] = useState<BanksView>('connections');
-  const [chosen, setChosen] = useState<Institution | null>(null);
-  const [note, setNote] = useState<Institution | null>(null);
 
   const { data: connections } = useLiveQuery(connectionListQuery);
 
@@ -63,6 +56,11 @@ const BanksScreen = () => {
                 hint={t('connections.emptyHint')}
               >
                 <Text variant="caption">{t('connections.empty')}</Text>
+                <Button
+                  variant="outline"
+                  label={t('connections.institutions')}
+                  onPress={() => router.push('/api-keys')}
+                />
               </Section>
             ) : (
               (connections ?? []).map((connection) => (
@@ -74,40 +72,19 @@ const BanksScreen = () => {
 
         <ScrollArea contentContainerClassName={LAYOUT.screen}>
           <Stack>
-            <InstitutionList
-              onChoose={(institution) => {
-                if (connectableNow(institution)) setChosen(institution);
-                else setNote(institution);
-              }}
-            />
-          </Stack>
-        </ScrollArea>
-
-        <ScrollArea contentContainerClassName={LAYOUT.screen}>
-          <Stack>
             <Section
               title={t('connections.notificationsTitle')}
               hint={t('connections.notificationsHint')}
             >
-              <View className="pt-1">
-                <Text variant="caption">
-                  {t('connections.notificationsUnavailable')}
-                </Text>
-              </View>
+              <Text variant="caption">
+                {t('connections.notificationsUnavailable')}
+              </Text>
             </Section>
 
             <NoticeTester />
           </Stack>
         </ScrollArea>
       </TabPager>
-
-      <ConnectOverlay
-        institution={chosen}
-        onClose={() => setChosen(null)}
-        onConnected={() => setView('connections')}
-      />
-
-      <AccessNote institution={note} onClose={() => setNote(null)} />
     </DrawerScreen>
   );
 };

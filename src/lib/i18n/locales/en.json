@@ -305,19 +305,19 @@
     "passphraseAgain": "Repeat the password",
     "passphraseWarning": "Nobody can recover this. Lose it and the copy is gone.",
     "nowSealed": "Make a sealed copy",
-    "rhythmTitle": "A copy on its own",
+    "rhythmTitle": "Automatic copy",
     "rhythmHint": "A copy is made when Android wakes the app, which it does no more often than every fifteen minutes and not at all after a force stop. The interval is a floor, not a promise.",
     "rhythmOn": "Make a copy automatically",
-    "everyDays": "Every, days",
-    "everyHours": "Every, hours",
-    "everyWeeks": "Every, weeks",
     "unit": {
       "hour": "Hours",
       "day": "Days",
       "week": "Weeks"
     },
     "rhythmSealed": "Automatic copies are sealed with the backup password once you have set one. Without a password they are written in the clear.",
-    "rhythmUnsealed": "No backup password is set, so an automatic copy is written in the clear inside app storage."
+    "rhythmUnsealed": "No backup password is set, so an automatic copy is written in the clear inside app storage.",
+    "everyHour": "Every, hours",
+    "everyDay": "Every, days",
+    "everyWeek": "Every, weeks"
   },
   "importExport": {
     "empty": "Nothing imported yet",
@@ -376,9 +376,9 @@
     "rangeDays": "{{days}} days",
     "view": {
       "connections": "Connections",
-      "add": "Add",
       "notifications": "Notifications"
-    }
+    },
+    "manageHint": "A connection you add here appears under Banks, where its accounts are linked and synced."
   },
   "appearance": {
     "empty": "Follows the system theme",
@@ -530,7 +530,7 @@
     "askLabel": "Your question",
     "askPlaceholder": "how much went on food last month?",
     "ask": "Ask",
-    "askPrivacy": "What leaves the device: the period, your totals, and how much went to each category over the last {{days}} days. No payee, no note, no account, no single transaction."
+    "askPrivacy": "What leaves the device: the period, your totals, and how much went to each category and each payee over the last {{days}} days. No note, no account, no single transaction and no amount you can trace back to one."
   },
   "security": {
     "appLock": "App lock",
@@ -660,8 +660,8 @@
     "donateWhy": "Why there is a page for this",
     "donateWhyHint": "OSB has no adverts, no subscription and no server to keep running. It costs a Play Console fee and the evenings that go into it. Nothing in the app is withheld from anyone who does not pay.",
     "donateNone": "No destination is set up yet.",
-    "donateMonobankHint": "A monobank jar. Google Pay and Apple Pay both work at its checkout.",
-    "donateCoffeeHint": "Card or PayPal. The amount is typed on their page."
+    "donateCoffeeHint": "Card or PayPal. The amount is typed on their page.",
+    "donateMonobaseHint": "База by monobank. Pay by card, Google Pay or Apple Pay."
   },
   "data": {
     "importTitle": "Import",
@@ -865,11 +865,9 @@
     "ai": "AI providers",
     "rates": "Rates and crypto",
     "metals": "Metals",
-    "bankingHint": "A personal bank token. It only reads statements.",
     "aiHint": "Add a key for whichever provider you use. The assistant is where you pick the model.",
     "ratesHint": "Rates work without a key. Your own raises the limits.",
     "metalsHint": "Without a key no metals are shown.",
-    "monobankHint": "The only bank open to a private individual.",
     "providerHint": "The key stays in the device keystore.",
     "fiatHint": "Currency rates.",
     "cryptoHint": "Cryptocurrency rates.",

@@ -302,19 +302,19 @@
     "passphraseAgain": "再输入一次密码",
     "passphraseWarning": "无法找回。密码丢了，备份就没了。",
     "nowSealed": "生成加密副本",
-    "rhythmTitle": "自动生成的副本",
+    "rhythmTitle": "自动副本",
     "rhythmHint": "副本在 Android 唤醒应用时生成，而它最快每十五分钟一次，被强制停止后则完全不会。这个间隔是下限，不是承诺。",
     "rhythmOn": "自动生成副本",
-    "everyDays": "每，天",
-    "everyHours": "每，小时",
-    "everyWeeks": "每，周",
     "unit": {
       "hour": "小时",
       "day": "天",
       "week": "周"
     },
     "rhythmSealed": "一旦设置了备份密码，自动副本就会用它加密。没有密码时以明文写入。",
-    "rhythmUnsealed": "尚未设置备份密码，因此自动副本以明文写在应用存储中。"
+    "rhythmUnsealed": "尚未设置备份密码，因此自动副本以明文写在应用存储中。",
+    "everyHour": "每，小时",
+    "everyDay": "每，天",
+    "everyWeek": "每，周"
   },
   "importExport": {
     "empty": "还没导入任何东西",
@@ -373,9 +373,9 @@
     "rangeDays": "{{days}} 天",
     "view": {
       "connections": "连接",
-      "add": "添加",
       "notifications": "通知"
-    }
+    },
+    "manageHint": "在这里添加的连接会出现在“银行”中，在那里关联账户并进行同步。"
   },
   "appearance": {
     "empty": "跟随系统主题",
@@ -527,7 +527,7 @@
     "askLabel": "你的问题",
     "askPlaceholder": "上个月吃饭花了多少？",
     "ask": "提问",
-    "askPrivacy": "离开设备的内容：时间范围、你的合计，以及最近 {{days}} 天内每个分类各花了多少。不含收款方、备注、账户，也不含任何单笔交易。"
+    "askPrivacy": "离开设备的内容：时间范围、你的合计，以及最近 {{days}} 天内每个分类和每个收款方各花了多少。不含备注、账户，也不含任何单笔交易。"
   },
   "security": {
     "appLock": "应用锁",
@@ -654,8 +654,8 @@
     "donateWhy": "为什么会有这一页",
     "donateWhyHint": "OSB 没有广告、没有订阅，也没有需要维持的服务器。它花掉的是 Play Console 的费用和投进去的晚上。应用里没有任何功能对不付钱的人关闭。",
     "donateNone": "还没有设置任何去处。",
-    "donateMonobankHint": "一个 monobank 罐子。在它的结账页可以用 Google Pay 和 Apple Pay。",
-    "donateCoffeeHint": "银行卡或 PayPal。金额在他们的页面上填写。"
+    "donateCoffeeHint": "银行卡或 PayPal。金额在他们的页面上填写。",
+    "donateMonobaseHint": "monobank 的 База。可用银行卡、Google Pay 或 Apple Pay 支付。"
   },
   "data": {
     "importTitle": "导入",
@@ -856,11 +856,9 @@
     "ai": "AI 提供方",
     "rates": "汇率与加密货币",
     "metals": "贵金属",
-    "bankingHint": "个人银行令牌，仅用于读取账单。",
     "aiHint": "添加你所用提供方的密钥。模型在助手中选择。",
     "ratesHint": "没有密钥也能取汇率，自有密钥可提高额度。",
     "metalsHint": "没有密钥则不显示贵金属。",
-    "monobankHint": "唯一面向个人开放的银行。",
     "providerHint": "密钥保存在设备的密钥库中。",
     "fiatHint": "货币汇率。",
     "cryptoHint": "加密货币行情。",

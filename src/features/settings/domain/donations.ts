@@ -1,6 +1,6 @@
 import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
-import { BUY_ME_A_COFFEE_URL, MONOBANK_JAR_URL } from '@/config/project';
+import { BUY_ME_A_COFFEE_URL, MONOBASE_URL } from '@/config/project';
 
 export const DONATION_CURRENCY = 'EUR';
 export const DONATION_TIERS = [2, 5, 10] as const;
@@ -17,12 +17,12 @@ export interface DonationTarget {
 
 const ALL: readonly DonationTarget[] = [
   {
-    id: 'monobank',
-    name: 'monobank',
+    id: 'monobase',
+    name: 'База',
     icon: 'Landmark',
-    url: MONOBANK_JAR_URL,
-    hintKey: 'about.donateMonobankHint',
-    amountKey: 'a',
+    url: MONOBASE_URL,
+    hintKey: 'about.donateMonobaseHint',
+    amountKey: null,
   },
   {
     id: 'buymeacoffee',

@@ -305,19 +305,19 @@
     "passphraseAgain": "Ismételd meg a jelszót",
     "passphraseWarning": "Nem állítható vissza. Ha elveszik, a mentés is elveszik.",
     "nowSealed": "Titkosított másolat készítése",
-    "rhythmTitle": "Másolat magától",
+    "rhythmTitle": "Automatikus másolat",
     "rhythmHint": "A másolat akkor készül, amikor az Android felébreszti az alkalmazást — negyedóránként legfeljebb egyszer, kényszerített leállítás után pedig soha. Az időköz alsó határ, nem ígéret.",
     "rhythmOn": "Készüljön másolat automatikusan",
-    "everyDays": "Minden, nap",
-    "everyHours": "Minden, óra",
-    "everyWeeks": "Minden, hét",
     "unit": {
       "hour": "Órák",
       "day": "Napok",
       "week": "Hetek"
     },
     "rhythmSealed": "Az automatikus másolatok a biztonsági mentés jelszavával titkosítódnak, amint beállítasz egyet. Jelszó nélkül nyíltan íródnak.",
-    "rhythmUnsealed": "Nincs beállítva mentési jelszó, így az automatikus másolat nyíltan íródik az alkalmazás tárolójába."
+    "rhythmUnsealed": "Nincs beállítva mentési jelszó, így az automatikus másolat nyíltan íródik az alkalmazás tárolójába.",
+    "everyHour": "Minden, órában",
+    "everyDay": "Minden, nap",
+    "everyWeek": "Minden, héten"
   },
   "importExport": {
     "empty": "Még nincs behozott adat",
@@ -376,9 +376,9 @@
     "rangeDays": "{{days}} nap",
     "view": {
       "connections": "Kapcsolatok",
-      "add": "Hozzáadás",
       "notifications": "Értesítések"
-    }
+    },
+    "manageHint": "Az itt hozzáadott kapcsolat a Bankok alatt jelenik meg, ahol a számlái összekapcsolódnak és szinkronizálódnak."
   },
   "appearance": {
     "empty": "A rendszer témáját követi",
@@ -530,7 +530,7 @@
     "askLabel": "A kérdésed",
     "askPlaceholder": "mennyi ment ételre múlt hónapban?",
     "ask": "Kérdezés",
-    "askPrivacy": "Ami elhagyja az eszközt: az időszak, az összegeid, és hogy az elmúlt {{days}} napban mennyi ment az egyes kategóriákra. Kedvezményezett nélkül, megjegyzés nélkül, számla nélkül, egyetlen tranzakció nélkül."
+    "askPrivacy": "Ami elhagyja az eszközt: az időszak, az összegeid, és hogy az elmúlt {{days}} napban mennyi ment az egyes kategóriákra és az egyes kedvezményezettekre. Megjegyzés nélkül, számla nélkül, egyetlen tranzakció nélkül."
   },
   "security": {
     "appLock": "Alkalmazászár",
@@ -660,8 +660,8 @@
     "donateWhy": "Miért van erre külön oldal",
     "donateWhyHint": "Az OSB-ben nincs reklám, nincs előfizetés és nincs szerver, amit üzemben kell tartani. A Play Console díjába és az esti órákba kerül. Semmi nincs elzárva az elől, aki nem fizet.",
     "donateNone": "Még nincs beállítva cél.",
-    "donateMonobankHint": "Egy monobank-befőttes. A fizetésénél működik a Google Pay és az Apple Pay is.",
-    "donateCoffeeHint": "Kártya vagy PayPal. Az összeget náluk kell beírni."
+    "donateCoffeeHint": "Kártya vagy PayPal. Az összeget náluk kell beírni.",
+    "donateMonobaseHint": "База a monobanktól. Fizetés kártyával, Google Pay vagy Apple Pay."
   },
   "data": {
     "importTitle": "Behozatal",
@@ -865,11 +865,9 @@
     "ai": "AI-szolgáltatók",
     "rates": "Árfolyamok és kripto",
     "metals": "Fémek",
-    "bankingHint": "Személyes banki token. Csak kivonatot olvas.",
     "aiHint": "Add meg annak a szolgáltatónak a kulcsát, amelyiket használod. A modellt az asszisztensben választod.",
     "ratesHint": "Az árfolyamok kulcs nélkül is működnek. A sajátod megemeli a korlátokat.",
     "metalsHint": "Kulcs nélkül nem jelennek meg fémek.",
-    "monobankHint": "Az egyetlen bank, amely magánszemély előtt nyitva áll.",
     "providerHint": "A kulcs az eszköz tárolójában marad.",
     "fiatHint": "Devizaárfolyamok.",
     "cryptoHint": "Kriptoárfolyamok.",

@@ -308,19 +308,19 @@
     "passphraseAgain": "Ripeti la password",
     "passphraseWarning": "Non è recuperabile. Se la perdi, perdi la copia.",
     "nowSealed": "Fai una copia cifrata",
-    "rhythmTitle": "Una copia da sé",
+    "rhythmTitle": "Copia automatica",
     "rhythmHint": "Una copia si fa quando Android sveglia l’app, cosa che non accade più di una volta ogni quarto d’ora e mai dopo un arresto forzato. L’intervallo è un minimo, non una promessa.",
     "rhythmOn": "Fai una copia automaticamente",
-    "everyDays": "Ogni, giorni",
-    "everyHours": "Ogni, ore",
-    "everyWeeks": "Ogni, settimane",
     "unit": {
       "hour": "Ore",
       "day": "Giorni",
       "week": "Settimane"
     },
     "rhythmSealed": "Le copie automatiche vengono cifrate con la password dei backup non appena ne imposti una. Senza password vengono scritte in chiaro.",
-    "rhythmUnsealed": "Non è impostata alcuna password dei backup, quindi la copia automatica viene scritta in chiaro nella memoria dell’app."
+    "rhythmUnsealed": "Non è impostata alcuna password dei backup, quindi la copia automatica viene scritta in chiaro nella memoria dell’app.",
+    "everyHour": "Ogni, ore",
+    "everyDay": "Ogni, giorni",
+    "everyWeek": "Ogni, settimane"
   },
   "importExport": {
     "empty": "Ancora nulla importato",
@@ -379,9 +379,9 @@
     "rangeDays": "{{days}} giorni",
     "view": {
       "connections": "Connessioni",
-      "add": "Aggiungi",
       "notifications": "Notifiche"
-    }
+    },
+    "manageHint": "Una connessione aggiunta qui compare in Banche, dove i suoi conti vengono collegati e sincronizzati."
   },
   "appearance": {
     "empty": "Segue il tema di sistema",
@@ -533,7 +533,7 @@
     "askLabel": "La tua domanda",
     "askPlaceholder": "quanto è andato in cibo il mese scorso?",
     "ask": "Chiedi",
-    "askPrivacy": "Cosa lascia il dispositivo: il periodo, i tuoi totali e quanto è andato a ciascuna categoria negli ultimi {{days}} giorni. Nessun beneficiario, nessuna nota, nessun conto, nessuna singola transazione."
+    "askPrivacy": "Cosa lascia il dispositivo: il periodo, i tuoi totali e quanto è andato a ciascuna categoria e a ciascun beneficiario negli ultimi {{days}} giorni. Nessuna nota, nessun conto, nessuna singola transazione."
   },
   "security": {
     "appLock": "Blocco dell’app",
@@ -666,8 +666,8 @@
     "donateWhy": "Perché esiste questa pagina",
     "donateWhyHint": "OSB non ha pubblicità, non ha abbonamenti e non ha un server da tenere acceso. Costa la quota della Play Console e le serate che ci finiscono dentro. Niente nell’app viene negato a chi non paga.",
     "donateNone": "Non è ancora impostata alcuna destinazione.",
-    "donateMonobankHint": "Un barattolo monobank. Alla sua cassa funzionano Google Pay e Apple Pay.",
-    "donateCoffeeHint": "Carta o PayPal. L’importo si scrive sulla loro pagina."
+    "donateCoffeeHint": "Carta o PayPal. L’importo si scrive sulla loro pagina.",
+    "donateMonobaseHint": "База di monobank. Pagamento con carta, Google Pay o Apple Pay."
   },
   "data": {
     "importTitle": "Importa",
@@ -874,11 +874,9 @@
     "ai": "Fornitori di IA",
     "rates": "Cambi e cripto",
     "metals": "Metalli",
-    "bankingHint": "Un token bancario personale. Legge soltanto i movimenti.",
     "aiHint": "Aggiungi la chiave del fornitore che usi. Il modello si sceglie nell’assistente.",
     "ratesHint": "I cambi funzionano senza chiave. La tua alza i limiti.",
     "metalsHint": "Senza chiave non si vedono metalli.",
-    "monobankHint": "L’unica banca aperta a un privato.",
     "providerHint": "La chiave resta nel portachiavi del dispositivo.",
     "fiatHint": "Cambi valutari.",
     "cryptoHint": "Quotazioni cripto.",

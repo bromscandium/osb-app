@@ -10,6 +10,7 @@ export interface LedgerDigest {
   income: number;
   expense: number;
   byCategory: readonly SpendRow[];
+  byPayee: readonly SpendRow[];
 }
 
 const TOP = 25;
@@ -25,6 +26,11 @@ export const digestText = (digest: LedgerDigest): string =>
     '',
     'Spending by category:',
     ...digest.byCategory
+      .slice(0, TOP)
+      .map((row) => `${row.name}: ${money(row.total, digest.baseCurrency)}`),
+    '',
+    'Spending by payee:',
+    ...digest.byPayee
       .slice(0, TOP)
       .map((row) => `${row.name}: ${money(row.total, digest.baseCurrency)}`),
   ].join('\n');

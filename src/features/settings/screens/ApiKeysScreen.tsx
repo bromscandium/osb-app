@@ -15,6 +15,8 @@ import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { ApiKeyField } from '@/features/settings/components/ApiKeyField';
+import { ConnectPanel } from '@/features/banks/components/ConnectPanel';
+import { ScrollArea } from '@/components/layout/ScrollArea';
 import { VaultPanel } from '@/features/settings/components/VaultPanel';
 import {
   keyTabs,
@@ -76,28 +78,38 @@ const ApiKeysScreen = () => {
           if (next) setTab(next);
         }}
       >
-        {keyTabs.map((value) => (
-          <View key={value} className="flex-1">
-            <ScreenList
-              data={sectionsIn(value)}
-              keyExtractor={(section) => section}
-              renderItem={({ item: section }) => (
-                <Card className="mb-3 mt-3">
-                  <Stack gap="field">
-                    <Stack gap="inline">
-                      <Text variant="label">{t(SECTION_TITLES[section])}</Text>
-                      <Text variant="caption">{t(SECTION_HINTS[section])}</Text>
-                    </Stack>
+        {keyTabs.map((value) =>
+          value === 'banking' ? (
+            <ScrollArea key={value} contentContainerClassName={LAYOUT.screen}>
+              <ConnectPanel />
+            </ScrollArea>
+          ) : (
+            <View key={value} className="flex-1">
+              <ScreenList
+                data={sectionsIn(value)}
+                keyExtractor={(section) => section}
+                renderItem={({ item: section }) => (
+                  <Card className="mb-3 mt-3">
+                    <Stack gap="field">
+                      <Stack gap="inline">
+                        <Text variant="label">
+                          {t(SECTION_TITLES[section])}
+                        </Text>
+                        <Text variant="caption">
+                          {t(SECTION_HINTS[section])}
+                        </Text>
+                      </Stack>
 
-                    {slotsIn(section).map((slot) => (
-                      <ApiKeyField key={slot.id} slot={slot} />
-                    ))}
-                  </Stack>
-                </Card>
-              )}
-            />
-          </View>
-        ))}
+                      {slotsIn(section).map((slot) => (
+                        <ApiKeyField key={slot.id} slot={slot} />
+                      ))}
+                    </Stack>
+                  </Card>
+                )}
+              />
+            </View>
+          ),
+        )}
       </TabPager>
 
       <View className={`pb-3 ${LAYOUT.screenX}`}>

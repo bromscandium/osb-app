@@ -308,19 +308,19 @@
     "passphraseAgain": "Répète le mot de passe",
     "passphraseWarning": "Il est irrécupérable. Perdu, la copie est perdue.",
     "nowSealed": "Faire une copie chiffrée",
-    "rhythmTitle": "Une copie toute seule",
+    "rhythmTitle": "Copie automatique",
     "rhythmHint": "Une copie se fait quand Android réveille l’application, ce qu’il ne fait pas plus d’une fois par quart d’heure, et plus du tout après un arrêt forcé. L’intervalle est un plancher, pas une promesse.",
     "rhythmOn": "Faire une copie automatiquement",
-    "everyDays": "Tous les, jours",
-    "everyHours": "Toutes les, heures",
-    "everyWeeks": "Toutes les, semaines",
     "unit": {
       "hour": "Heures",
       "day": "Jours",
       "week": "Semaines"
     },
     "rhythmSealed": "Les copies automatiques sont chiffrées avec le mot de passe des sauvegardes dès que vous en définissez un. Sans mot de passe, elles sont écrites en clair.",
-    "rhythmUnsealed": "Aucun mot de passe de sauvegarde n’est défini : la copie automatique est écrite en clair dans le stockage de l’application."
+    "rhythmUnsealed": "Aucun mot de passe de sauvegarde n’est défini : la copie automatique est écrite en clair dans le stockage de l’application.",
+    "everyHour": "Toutes les, heures",
+    "everyDay": "Tous les, jours",
+    "everyWeek": "Toutes les, semaines"
   },
   "importExport": {
     "empty": "Rien d’importé pour l’instant",
@@ -379,9 +379,9 @@
     "rangeDays": "{{days}} jours",
     "view": {
       "connections": "Connexions",
-      "add": "Ajouter",
       "notifications": "Notifications"
-    }
+    },
+    "manageHint": "Une connexion ajoutée ici apparaît dans Banques, où ses comptes sont liés et synchronisés."
   },
   "appearance": {
     "empty": "Suit le thème du système",
@@ -533,7 +533,7 @@
     "askLabel": "Votre question",
     "askPlaceholder": "combien est parti en nourriture le mois dernier ?",
     "ask": "Demander",
-    "askPrivacy": "Ce qui quitte l’appareil : la période, vos totaux et ce qui est allé à chaque catégorie sur les {{days}} derniers jours. Aucun bénéficiaire, aucune note, aucun compte, aucune transaction isolée."
+    "askPrivacy": "Ce qui quitte l’appareil : la période, vos totaux et ce qui est allé à chaque catégorie et à chaque bénéficiaire sur les {{days}} derniers jours. Aucune note, aucun compte, aucune transaction isolée."
   },
   "security": {
     "appLock": "Verrouillage de l’application",
@@ -666,8 +666,8 @@
     "donateWhy": "Pourquoi cette page existe",
     "donateWhyHint": "OSB n’a ni publicité, ni abonnement, ni serveur à faire tourner. Il coûte les frais de la Play Console et les soirées qui y passent. Rien dans l’application n’est retenu à qui ne paie pas.",
     "donateNone": "Aucune destination n’est encore configurée.",
-    "donateMonobankHint": "Une cagnotte monobank. Google Pay et Apple Pay marchent à son paiement.",
-    "donateCoffeeHint": "Carte ou PayPal. Le montant se saisit sur leur page."
+    "donateCoffeeHint": "Carte ou PayPal. Le montant se saisit sur leur page.",
+    "donateMonobaseHint": "База de monobank. Paiement par carte, Google Pay ou Apple Pay."
   },
   "data": {
     "importTitle": "Import",
@@ -874,11 +874,9 @@
     "ai": "Fournisseurs d’IA",
     "rates": "Taux et crypto",
     "metals": "Métaux",
-    "bankingHint": "Un jeton bancaire personnel. Il ne fait que lire les opérations.",
     "aiHint": "Ajoutez la clé du fournisseur que vous utilisez. Le modèle se choisit dans l’assistant.",
     "ratesHint": "Les taux fonctionnent sans clé. La vôtre relève les limites.",
     "metalsHint": "Sans clé, aucun métal n’est affiché.",
-    "monobankHint": "La seule banque accessible à un particulier.",
     "providerHint": "La clé reste dans le magasin du téléphone.",
     "fiatHint": "Taux de change.",
     "cryptoHint": "Cours des cryptomonnaies.",

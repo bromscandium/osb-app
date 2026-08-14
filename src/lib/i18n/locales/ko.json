@@ -302,19 +302,19 @@
     "passphraseAgain": "비밀번호 다시 입력",
     "passphraseWarning": "복구할 수 없습니다. 잃어버리면 백업도 사라집니다.",
     "nowSealed": "암호화된 사본 만들기",
-    "rhythmTitle": "저절로 만들어지는 사본",
+    "rhythmTitle": "자동 사본",
     "rhythmHint": "사본은 안드로이드가 앱을 깨울 때 만들어집니다. 그 일은 십오 분에 한 번보다 잦지 않고, 강제 종료 뒤에는 전혀 일어나지 않습니다. 이 간격은 하한이지 약속이 아닙니다.",
     "rhythmOn": "사본을 자동으로 만들기",
-    "everyDays": "며칠마다",
-    "everyHours": "몇, 시간마다",
-    "everyWeeks": "몇, 주마다",
     "unit": {
       "hour": "시간",
       "day": "일",
       "week": "주"
     },
     "rhythmSealed": "백업 비밀번호를 정하면 자동 사본은 그것으로 암호화됩니다. 비밀번호가 없으면 평문으로 기록됩니다.",
-    "rhythmUnsealed": "백업 비밀번호가 없어서 자동 사본이 앱 저장소에 평문으로 기록됩니다."
+    "rhythmUnsealed": "백업 비밀번호가 없어서 자동 사본이 앱 저장소에 평문으로 기록됩니다.",
+    "everyHour": "몇, 시간마다",
+    "everyDay": "며칠, 마다",
+    "everyWeek": "몇, 주마다"
   },
   "importExport": {
     "empty": "아직 가져온 것이 없습니다",
@@ -373,9 +373,9 @@
     "rangeDays": "{{days}}일",
     "view": {
       "connections": "연결",
-      "add": "추가",
       "notifications": "알림"
-    }
+    },
+    "manageHint": "여기서 추가한 연결은 ‘은행’에 나타나며, 거기서 계좌를 연결하고 동기화합니다."
   },
   "appearance": {
     "empty": "시스템 테마를 따릅니다",
@@ -527,7 +527,7 @@
     "askLabel": "질문",
     "askPlaceholder": "지난달 식비로 얼마 나갔지?",
     "ask": "묻기",
-    "askPrivacy": "기기를 떠나는 것: 기간, 합계, 그리고 최근 {{days}}일 동안 각 분류에 얼마가 갔는지. 거래처도, 메모도, 계좌도, 개별 거래도 포함하지 않습니다."
+    "askPrivacy": "기기를 떠나는 것: 기간, 합계, 그리고 최근 {{days}}일 동안 각 분류와 각 거래처에 얼마가 갔는지. 메모도, 계좌도, 개별 거래도 포함하지 않습니다."
   },
   "security": {
     "appLock": "앱 잠금",
@@ -654,8 +654,8 @@
     "donateWhy": "이 페이지가 있는 이유",
     "donateWhyHint": "OSB에는 광고도, 구독도, 계속 돌려야 할 서버도 없습니다. 드는 것은 Play Console 비용과 여기에 들어가는 저녁 시간뿐입니다. 돈을 내지 않는 사람에게 막아 둔 기능은 하나도 없습니다.",
     "donateNone": "아직 설정된 곳이 없습니다.",
-    "donateMonobankHint": "monobank 저금통. 결제 화면에서 Google Pay와 Apple Pay가 모두 됩니다.",
-    "donateCoffeeHint": "카드 또는 PayPal. 금액은 그쪽 페이지에서 입력합니다."
+    "donateCoffeeHint": "카드 또는 PayPal. 금액은 그쪽 페이지에서 입력합니다.",
+    "donateMonobaseHint": "monobank의 База. 카드, Google Pay 또는 Apple Pay로 결제합니다."
   },
   "data": {
     "importTitle": "가져오기",
@@ -856,11 +856,9 @@
     "ai": "AI 공급자",
     "rates": "환율과 암호화폐",
     "metals": "금속",
-    "bankingHint": "개인 은행 토큰입니다. 거래 내역만 읽습니다.",
     "aiHint": "사용하는 공급자의 키를 추가하세요. 모델은 어시스턴트에서 고릅니다.",
     "ratesHint": "환율은 키 없이도 동작합니다. 본인 키를 넣으면 한도가 올라갑니다.",
     "metalsHint": "키가 없으면 금속은 표시되지 않습니다.",
-    "monobankHint": "개인이 이용할 수 있는 유일한 은행입니다.",
     "providerHint": "키는 기기 키스토어에 남습니다.",
     "fiatHint": "통화 환율.",
     "cryptoHint": "암호화폐 시세.",

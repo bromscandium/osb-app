@@ -5,7 +5,12 @@ export const anthropic: AiVendor = {
   id: 'anthropic',
   displayName: 'Anthropic',
   keySlot: 'ai.anthropic',
-  models: ['claude-haiku-4-5-20251001', 'claude-sonnet-5', 'claude-opus-5'],
+  models: [
+    'claude-haiku-4-5-20251001',
+    'claude-sonnet-5',
+    'claude-opus-5',
+    'claude-fable-5',
+  ],
 
   ask: async (key, model, request) => {
     const result = await postJson(

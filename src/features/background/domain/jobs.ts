@@ -69,9 +69,9 @@ export const UNIT_MS: Record<RhythmUnit, number> = {
 };
 
 export const UNIT_LABELS: Record<RhythmUnit, TranslationKey> = {
-  hour: 'backup.everyHours',
-  day: 'backup.everyDays',
-  week: 'backup.everyWeeks',
+  hour: 'backup.everyHour',
+  day: 'backup.everyDay',
+  week: 'backup.everyWeek',
 };
 
 const MOST: Record<RhythmUnit, number> = { hour: 24 * 7, day: 365, week: 52 };

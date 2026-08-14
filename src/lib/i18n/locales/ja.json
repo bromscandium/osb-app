@@ -302,19 +302,19 @@
     "passphraseAgain": "パスワードをもう一度",
     "passphraseWarning": "復元できません。失えばコピーも失われます。",
     "nowSealed": "暗号化したコピーを作る",
-    "rhythmTitle": "ひとりでにできるコピー",
+    "rhythmTitle": "自動コピー",
     "rhythmHint": "コピーは Android がアプリを起こしたときに作られます。それは十五分に一度より頻繁には起こらず、強制停止のあとは一度も起こりません。この間隔は下限であって、約束ではありません。",
     "rhythmOn": "コピーを自動で作る",
-    "everyDays": "何日ごと",
-    "everyHours": "何時間ごと",
-    "everyWeeks": "何週ごと",
     "unit": {
       "hour": "時間",
       "day": "日",
       "week": "週"
     },
     "rhythmSealed": "バックアップのパスワードを設定すれば、自動コピーはそれで暗号化されます。パスワードがなければ平文で書かれます。",
-    "rhythmUnsealed": "バックアップのパスワードが未設定のため、自動コピーはアプリ内に平文で書かれます。"
+    "rhythmUnsealed": "バックアップのパスワードが未設定のため、自動コピーはアプリ内に平文で書かれます。",
+    "everyHour": "何時間ごと",
+    "everyDay": "何日ごと",
+    "everyWeek": "何週ごと"
   },
   "importExport": {
     "empty": "まだ何も取り込んでいません",
@@ -373,9 +373,9 @@
     "rangeDays": "{{days}} 日",
     "view": {
       "connections": "接続",
-      "add": "追加",
       "notifications": "通知"
-    }
+    },
+    "manageHint": "ここで追加した接続は「銀行」に現れ、そこで口座を紐づけて同期します。"
   },
   "appearance": {
     "empty": "システムのテーマに従います",
@@ -527,7 +527,7 @@
     "askLabel": "質問",
     "askPlaceholder": "先月は食費にいくら使った？",
     "ask": "尋ねる",
-    "askPrivacy": "端末を離れるもの：期間、あなたの合計、そして直近 {{days}} 日で各カテゴリーにいくら向かったか。支払先も、メモも、口座も、個々の取引も含みません。"
+    "askPrivacy": "端末を離れるもの：期間、あなたの合計、そして直近 {{days}} 日で各カテゴリーと各支払先にいくら向かったか。メモも、口座も、個々の取引も含みません。"
   },
   "security": {
     "appLock": "アプリのロック",
@@ -654,8 +654,8 @@
     "donateWhy": "なぜこのページがあるのか",
     "donateWhyHint": "OSB には広告も、サブスクリプションも、動かし続けるサーバーもありません。かかるのは Play Console の費用と、注ぎ込む夜だけです。払わない人に閉ざされている機能はひとつもありません。",
     "donateNone": "送り先はまだ設定されていません。",
-    "donateMonobankHint": "monobank のジャー。その支払い画面では Google Pay も Apple Pay も使えます。",
-    "donateCoffeeHint": "カードまたは PayPal。金額は先方のページで入力します。"
+    "donateCoffeeHint": "カードまたは PayPal。金額は先方のページで入力します。",
+    "donateMonobaseHint": "monobank の База。カード、Google Pay、Apple Pay で支払えます。"
   },
   "data": {
     "importTitle": "取り込み",
@@ -856,11 +856,9 @@
     "ai": "AI プロバイダ",
     "rates": "レートと暗号資産",
     "metals": "貴金属",
-    "bankingHint": "個人の銀行トークンです。明細の読み取りのみ行います。",
     "aiHint": "利用するプロバイダの鍵を追加してください。モデルはアシスタントで選びます。",
     "ratesHint": "レートは鍵がなくても動きます。自分の鍵は上限を引き上げます。",
     "metalsHint": "鍵がないと貴金属は表示されません。",
-    "monobankHint": "個人が利用できる唯一の銀行です。",
     "providerHint": "鍵は端末のキーストアに残ります。",
     "fiatHint": "通貨レート。",
     "cryptoHint": "暗号資産のレート。",

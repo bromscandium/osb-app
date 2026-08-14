@@ -132,6 +132,8 @@ describe('the digest that goes out with a question', () => {
       fxRate: 1,
       occurredAt: '2026-08-13T18:00:00.000Z',
       categoryName: 'Food',
+      payeeName: 'Pizza place',
+      note: null,
     },
     {
       type: 'expense',
@@ -139,6 +141,8 @@ describe('the digest that goes out with a question', () => {
       fxRate: 1,
       occurredAt: '2026-08-13T19:00:00.000Z',
       categoryName: 'Food',
+      payeeName: null,
+      note: null,
     },
     {
       type: 'income',
@@ -146,6 +150,8 @@ describe('the digest that goes out with a question', () => {
       fxRate: 1,
       occurredAt: '2026-08-12T09:00:00.000Z',
       categoryName: null,
+      payeeName: null,
+      note: null,
     },
     {
       type: 'transfer',
@@ -153,6 +159,8 @@ describe('the digest that goes out with a question', () => {
       fxRate: 1,
       occurredAt: '2026-08-13T09:00:00.000Z',
       categoryName: 'Food',
+      payeeName: null,
+      note: null,
     },
     {
       type: 'expense',
@@ -160,6 +168,8 @@ describe('the digest that goes out with a question', () => {
       fxRate: 1,
       occurredAt: '2025-01-01T09:00:00.000Z',
       categoryName: 'Food',
+      payeeName: null,
+      note: null,
     },
   ];
 
@@ -198,6 +208,8 @@ describe('the digest that goes out with a question', () => {
           fxRate: 1,
           occurredAt: '2026-08-10T09:00:00.000Z',
           categoryName: 'Rent',
+          payeeName: null,
+          note: null,
         },
       ],
       settings,
@@ -206,11 +218,19 @@ describe('the digest that goes out with a question', () => {
     expect(digest.byCategory[0]?.name).toBe('Rent');
   });
 
-  it('sends no payee, no note and no single transaction', () => {
+  it('adds up what each payee was paid', () => {
+    const digest = buildDigest(rows, settings);
+
+    expect(
+      digest.byPayee.find((row) => row.name === 'Pizza place')?.total,
+    ).toBe(45);
+  });
+
+  it('sends no single transaction and no moment of one', () => {
     const text = digestText(buildDigest(rows, settings));
 
     expect(text).toContain('Food');
+    expect(text).toContain('Pizza place');
     expect(text).not.toContain('18:00');
-    expect(text.split('\n').length).toBeLessThan(12);
   });
 });

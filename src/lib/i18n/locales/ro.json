@@ -308,19 +308,19 @@
     "passphraseAgain": "Repetă parola",
     "passphraseWarning": "Nu poate fi recuperată. Dacă o pierzi, pierzi copia.",
     "nowSealed": "Fă o copie criptată",
-    "rhythmTitle": "O copie de la sine",
+    "rhythmTitle": "Copie automată",
     "rhythmHint": "O copie se face când Android trezește aplicația, iar asta nu se întâmplă mai des de o dată la un sfert de oră și deloc după o oprire forțată. Intervalul e o limită de jos, nu o promisiune.",
     "rhythmOn": "Fă o copie automat",
-    "everyDays": "La fiecare, zile",
-    "everyHours": "La fiecare, ore",
-    "everyWeeks": "La fiecare, săptămâni",
     "unit": {
       "hour": "Ore",
       "day": "Zile",
       "week": "Săptămâni"
     },
     "rhythmSealed": "Copiile automate sunt criptate cu parola copiilor de siguranță de îndată ce setezi una. Fără parolă se scriu în clar.",
-    "rhythmUnsealed": "Nu e setată o parolă a copiilor de siguranță, așa că cea automată se scrie în clar în stocarea aplicației."
+    "rhythmUnsealed": "Nu e setată o parolă a copiilor de siguranță, așa că cea automată se scrie în clar în stocarea aplicației.",
+    "everyHour": "La fiecare, ore",
+    "everyDay": "La fiecare, zile",
+    "everyWeek": "La fiecare, săptămâni"
   },
   "importExport": {
     "empty": "Încă nu s-a importat nimic",
@@ -379,9 +379,9 @@
     "rangeDays": "{{days}} zile",
     "view": {
       "connections": "Conexiuni",
-      "add": "Adaugă",
       "notifications": "Notificări"
-    }
+    },
+    "manageHint": "O conexiune adăugată aici apare în Bănci, unde conturile ei se leagă și se sincronizează."
   },
   "appearance": {
     "empty": "Urmează tema sistemului",
@@ -533,7 +533,7 @@
     "askLabel": "Întrebarea ta",
     "askPlaceholder": "cât s-a dus pe mâncare luna trecută?",
     "ask": "Întreabă",
-    "askPrivacy": "Ce părăsește dispozitivul: perioada, totalurile tale și cât s-a dus pe fiecare categorie în ultimele {{days}} zile. Fără beneficiar, fără notiță, fără cont, fără nicio tranzacție anume."
+    "askPrivacy": "Ce părăsește dispozitivul: perioada, totalurile tale și cât s-a dus pe fiecare categorie și fiecare beneficiar în ultimele {{days}} zile. Fără notiță, fără cont, fără nicio tranzacție anume."
   },
   "security": {
     "appLock": "Blocarea aplicației",
@@ -666,8 +666,8 @@
     "donateWhy": "De ce există pagina asta",
     "donateWhyHint": "OSB nu are reclame, nu are abonament și nu are un server de ținut pornit. Costă taxa de Play Console și serile care intră în el. Nimic din aplicație nu îi este refuzat celui care nu plătește.",
     "donateNone": "Nu e configurată încă nicio destinație.",
-    "donateMonobankHint": "Un borcan monobank. La plata lui merg Google Pay și Apple Pay.",
-    "donateCoffeeHint": "Card sau PayPal. Suma se scrie pe pagina lor."
+    "donateCoffeeHint": "Card sau PayPal. Suma se scrie pe pagina lor.",
+    "donateMonobaseHint": "База de la monobank. Plată cu cardul, Google Pay sau Apple Pay."
   },
   "data": {
     "importTitle": "Import",
@@ -874,11 +874,9 @@
     "ai": "Furnizori AI",
     "rates": "Cursuri și cripto",
     "metals": "Metale",
-    "bankingHint": "Un token bancar personal. Doar citește extrasele.",
     "aiHint": "Adaugă cheia furnizorului pe care îl folosești. Modelul se alege în asistent.",
     "ratesHint": "Cursurile merg și fără cheie. A ta ridică limitele.",
     "metalsHint": "Fără cheie nu se afișează metale.",
-    "monobankHint": "Singura bancă deschisă unei persoane fizice.",
     "providerHint": "Cheia rămâne în seiful dispozitivului.",
     "fiatHint": "Cursuri valutare.",
     "cryptoHint": "Cursuri cripto.",

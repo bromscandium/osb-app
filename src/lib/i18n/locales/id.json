@@ -302,19 +302,19 @@
     "passphraseAgain": "Ulangi kata sandi",
     "passphraseWarning": "Tidak bisa dipulihkan. Hilang berarti cadangan hilang.",
     "nowSealed": "Buat salinan terenkripsi",
-    "rhythmTitle": "Salinan dengan sendirinya",
+    "rhythmTitle": "Salinan otomatis",
     "rhythmHint": "Salinan dibuat saat Android membangunkan aplikasi, dan itu tidak lebih sering dari seperempat jam sekali serta sama sekali tidak setelah penghentian paksa. Jeda ini batas bawah, bukan janji.",
     "rhythmOn": "Buat salinan secara otomatis",
-    "everyDays": "Setiap, hari",
-    "everyHours": "Setiap, jam",
-    "everyWeeks": "Setiap, minggu",
     "unit": {
       "hour": "Jam",
       "day": "Hari",
       "week": "Minggu"
     },
     "rhythmSealed": "Salinan otomatis dienkripsi dengan kata sandi cadangan begitu Anda menetapkannya. Tanpa kata sandi, salinan ditulis terbuka.",
-    "rhythmUnsealed": "Kata sandi cadangan belum ditetapkan, jadi salinan otomatis ditulis terbuka di penyimpanan aplikasi."
+    "rhythmUnsealed": "Kata sandi cadangan belum ditetapkan, jadi salinan otomatis ditulis terbuka di penyimpanan aplikasi.",
+    "everyHour": "Setiap, jam",
+    "everyDay": "Setiap, hari",
+    "everyWeek": "Setiap, minggu"
   },
   "importExport": {
     "empty": "Belum ada yang diimpor",
@@ -373,9 +373,9 @@
     "rangeDays": "{{days}} hari",
     "view": {
       "connections": "Koneksi",
-      "add": "Tambah",
       "notifications": "Notifikasi"
-    }
+    },
+    "manageHint": "Koneksi yang ditambahkan di sini muncul di bagian Bank, tempat rekeningnya dikaitkan dan disinkronkan."
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",
@@ -527,7 +527,7 @@
     "askLabel": "Pertanyaan Anda",
     "askPlaceholder": "berapa yang habis untuk makan bulan lalu?",
     "ask": "Tanya",
-    "askPrivacy": "Yang meninggalkan perangkat: periodenya, total Anda, dan berapa yang masuk ke tiap kategori selama {{days}} hari terakhir. Tanpa penerima, tanpa catatan, tanpa rekening, tanpa satu pun transaksi tersendiri."
+    "askPrivacy": "Yang meninggalkan perangkat: periodenya, total Anda, dan berapa yang masuk ke tiap kategori dan tiap penerima selama {{days}} hari terakhir. Tanpa catatan, tanpa rekening, tanpa satu pun transaksi tersendiri."
   },
   "security": {
     "appLock": "Kunci aplikasi",
@@ -654,8 +654,8 @@
     "donateWhy": "Kenapa ada halaman ini",
     "donateWhyHint": "OSB tidak punya iklan, tidak punya langganan, dan tidak punya server yang harus dijalankan. Biayanya adalah iuran Play Console dan malam-malam yang masuk ke dalamnya. Tidak ada satu pun di aplikasi yang ditutup bagi yang tidak membayar.",
     "donateNone": "Belum ada tujuan yang disiapkan.",
-    "donateMonobankHint": "Toples monobank. Di pembayarannya Google Pay dan Apple Pay sama-sama bisa.",
-    "donateCoffeeHint": "Kartu atau PayPal. Jumlahnya diketik di halaman mereka."
+    "donateCoffeeHint": "Kartu atau PayPal. Jumlahnya diketik di halaman mereka.",
+    "donateMonobaseHint": "База dari monobank. Bayar dengan kartu, Google Pay atau Apple Pay."
   },
   "data": {
     "importTitle": "Impor",
@@ -856,11 +856,9 @@
     "ai": "Penyedia AI",
     "rates": "Kurs dan kripto",
     "metals": "Logam",
-    "bankingHint": "Token bank pribadi. Hanya membaca mutasi.",
     "aiHint": "Tambahkan kunci penyedia yang kamu pakai. Model dipilih di asisten.",
     "ratesHint": "Kurs tetap jalan tanpa kunci. Kunci sendiri menaikkan batas.",
     "metalsHint": "Tanpa kunci, logam tidak ditampilkan.",
-    "monobankHint": "Satu-satunya bank yang terbuka untuk perorangan.",
     "providerHint": "Kunci tetap di penyimpanan perangkat.",
     "fiatHint": "Kurs mata uang.",
     "cryptoHint": "Kurs kripto.",
