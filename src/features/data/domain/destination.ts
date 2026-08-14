@@ -9,7 +9,10 @@ export const exportDestinations = ['folder', 'share'] as const;
 export type ExportDestination = (typeof exportDestinations)[number];
 
 export type ExportOutcome =
-  { kind: 'saved'; where: string } | { kind: 'shared' } | { kind: 'cancelled' };
+  | { kind: 'saved'; where: string }
+  | { kind: 'shared' }
+  | { kind: 'cancelled' }
+  | { kind: 'refused'; why: string };
 
 const FOLDER = 'data.exportFolder';
 
@@ -46,6 +49,9 @@ const writeInto = async (
   return { kind: 'saved', where: folderName(directoryUri) };
 };
 
+const reasonOf = (failure: unknown): string =>
+  failure instanceof Error ? failure.message : String(failure);
+
 const saveToFolder = async (
   file: File,
   mimeType: string,
@@ -55,15 +61,21 @@ const saveToFolder = async (
   if (remembered) {
     try {
       return await writeInto(remembered, file, mimeType);
-    } catch {
+    } catch (failure) {
       await forgetFolder();
+
+      return { kind: 'refused', why: reasonOf(failure) };
     }
   }
 
   const chosen = await chooseFolder();
   if (!chosen) return { kind: 'cancelled' };
 
-  return writeInto(chosen, file, mimeType);
+  try {
+    return await writeInto(chosen, file, mimeType);
+  } catch (failure) {
+    return { kind: 'refused', why: reasonOf(failure) };
+  }
 };
 
 const shareFile = async (

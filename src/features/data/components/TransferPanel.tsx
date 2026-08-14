@@ -89,6 +89,10 @@ export const TransferPanel = () => {
       return t('data.savedTo', { where: outcome.where });
     }
 
+    if (outcome.kind === 'refused') {
+      throw new Error(t('data.folderRefused', { why: outcome.why }));
+    }
+
     return outcome.kind === 'shared' ? t('data.exportShared') : null;
   };
 

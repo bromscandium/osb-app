@@ -32,6 +32,10 @@ import {
   restoreBackup,
 } from '@/features/data/domain/restore';
 import { sealsBackups } from '@/features/data/domain/sealing';
+import {
+  heldPassword,
+  holdPassword,
+} from '@/features/data/domain/backup-password';
 import { formatBytes } from '@/lib/format/bytes';
 
 type Asking = { entry: BackupEntry | null } | null;
@@ -82,12 +86,52 @@ export const BackupsPanel = () => {
     setAsking(null);
     if (!pending) return;
 
-    void run(() =>
-      pending.entry === null
+    void run(async () => {
+      await holdPassword(secret);
+
+      return pending.entry === null
         ? createBackup(secret).then(() => t('backup.created'))
-        : bringBack(pending.entry, secret),
-    );
+        : bringBack(pending.entry, secret);
+    });
   };
+
+  const make = () =>
+    void run(async () => {
+      if (!sealing) {
+        await createBackup(null);
+
+        return t('backup.created');
+      }
+
+      const held = await heldPassword();
+      if (!held) {
+        setAsking({ entry: null });
+        return null;
+      }
+
+      await createBackup(held);
+
+      return t('backup.created');
+    });
+
+  const open = (entry: BackupEntry) =>
+    void run(async () => {
+      if (!entry.sealed) return bringBack(entry, null);
+
+      const held = await heldPassword();
+      if (!held) {
+        setAsking({ entry });
+        return null;
+      }
+
+      const ledger = await ledgerOf(entry, held);
+      if (!ledger) {
+        setAsking({ entry });
+        return null;
+      }
+
+      return bringBack(entry, held);
+    });
 
   const saveCopy = (destination: ExportDestination) => {
     const entry = sharing;
@@ -102,6 +146,10 @@ export const BackupsPanel = () => {
 
       if (outcome.kind === 'saved') {
         return t('data.savedTo', { where: outcome.where });
+      }
+
+      if (outcome.kind === 'refused') {
+        throw new Error(t('data.folderRefused', { why: outcome.why }));
       }
 
       return outcome.kind === 'shared' ? t('data.exportShared') : null;
@@ -150,18 +198,7 @@ export const BackupsPanel = () => {
         <Button
           disabled={busy}
           label={sealing ? t('backup.nowSealed') : t('backup.now')}
-          onPress={() => {
-            if (sealing) {
-              setAsking({ entry: null });
-              return;
-            }
-
-            void run(async () => {
-              await createBackup(null);
-
-              return t('backup.created');
-            });
-          }}
+          onPress={make}
         />
 
         {entries.length === 0 ? (
@@ -187,14 +224,7 @@ export const BackupsPanel = () => {
                         variant="outline"
                         disabled={busy}
                         label={t('backup.restoreThis')}
-                        onPress={() => {
-                          if (entry.sealed) {
-                            setAsking({ entry });
-                            return;
-                          }
-
-                          void run(() => bringBack(entry, null));
-                        }}
+                        onPress={() => open(entry)}
                       />
                     </View>
 

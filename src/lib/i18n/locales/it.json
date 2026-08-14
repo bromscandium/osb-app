@@ -291,7 +291,11 @@
     "passphraseHint": "Almeno {{count}} caratteri. Non è il blocco dell'app: un PIN verrebbe indovinato in minuti su un file copiato.",
     "passphraseAgain": "Ripeti la password",
     "passphraseWarning": "Non è recuperabile. Se la perdi, perdi la copia.",
-    "nowSealed": "Make a sealed copy"
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Ancora nulla importato",
@@ -591,7 +595,8 @@
     "title": "Data",
     "view": {
       "backups": "Backups",
-      "transfer": "Import and export"
+      "transfer": "Import and export",
+      "cloud": "Cloud"
     },
     "folderTitle": "Folder for copies",
     "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
@@ -599,7 +604,14 @@
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
-    "folderForget": "Forget the folder"
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Calendario",
@@ -749,9 +761,7 @@
   },
   "background": {
     "title": "Background work",
-    "hint": "Android wakes the app when it feels like it: no more than once every 15 minutes, and only with charge and network. There is no exact time.",
-    "enable": "Allow background work",
-    "enableHint": "Without this, everything is counted only while the app is open.",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
     "recurring": "Post automatic payments",
     "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
     "budgets": "Check budgets",
@@ -764,6 +774,8 @@
     "lastWork": "Last did something: {{when}}",
     "backup": "Automatic backup",
     "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "enableBackup": "Keep a weekly copy"
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep"
   }
 }

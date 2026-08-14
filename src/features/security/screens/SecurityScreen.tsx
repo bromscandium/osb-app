@@ -9,6 +9,7 @@ import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
 import {
   clearSecret,
   getBiometricSupport,
@@ -18,6 +19,10 @@ import {
   setWidgetLock,
 } from '@/features/security/domain/lock';
 import { securityToggles } from '@/features/security/domain/toggles';
+import {
+  forgetPassword,
+  heldPassword,
+} from '@/features/data/domain/backup-password';
 import { sealsBackups, setSealsBackups } from '@/features/data/domain/sealing';
 
 const SETTERS = {
@@ -40,6 +45,11 @@ const SecurityScreen = () => {
   const { data: sealing } = useQuery({
     queryKey: ['backup', 'sealing'],
     queryFn: sealsBackups,
+  });
+
+  const { data: held } = useQuery({
+    queryKey: ['backup', 'password'],
+    queryFn: heldPassword,
   });
 
   const { data: biometrics } = useQuery({
@@ -120,10 +130,7 @@ const SecurityScreen = () => {
           />
         </Section>
 
-        <Section
-          title={t('security.backupEncryption')}
-          hint={t('security.backupEncryptionHint')}
-        >
+        <Section title={t('security.backupEncryption')}>
           <Stack gap="field">
             <ToggleRow
               label={t('security.backupSealing')}
@@ -135,6 +142,22 @@ const SecurityScreen = () => {
                 );
               }}
             />
+
+            <Text variant="caption">
+              {held ? t('data.passwordHint') : t('data.passwordMissing')}
+            </Text>
+
+            {held ? (
+              <Button
+                variant="ghost"
+                label={t('data.passwordForget')}
+                onPress={() => {
+                  void forgetPassword().then(() =>
+                    queryClient.invalidateQueries({ queryKey: ['backup'] }),
+                  );
+                }}
+              />
+            ) : null}
 
             <Button
               variant="outline"
