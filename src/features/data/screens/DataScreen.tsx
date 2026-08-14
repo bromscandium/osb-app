@@ -9,10 +9,12 @@ import { Stack } from '@/components/layout/Stack';
 import { LAYOUT } from '@/config/spacing';
 import { BackupsPanel } from '@/features/data/components/BackupsPanel';
 import { FolderSection } from '@/features/data/components/FolderSection';
+import { RhythmSection } from '@/features/data/components/RhythmSection';
 import { TransferPanel } from '@/features/data/components/TransferPanel';
+import { CloudPanel } from '@/features/cloud/components/CloudPanel';
 import { useEdgeSwipeOnly } from '@/hooks/useDrawerSwipe';
 
-const views = ['backups', 'transfer'] as const;
+const views = ['backups', 'transfer', 'cloud'] as const;
 type DataView = (typeof views)[number];
 
 const DataScreen = () => {
@@ -38,12 +40,13 @@ const DataScreen = () => {
       {view === 'backups' ? (
         <View className={`flex-1 ${LAYOUT.sectionGap}`}>
           <BackupsPanel />
+          <RhythmSection />
           <FolderSection />
         </View>
       ) : (
         <ScrollArea>
           <Stack>
-            <TransferPanel />
+            {view === 'transfer' ? <TransferPanel /> : <CloudPanel />}
           </Stack>
         </ScrollArea>
       )}

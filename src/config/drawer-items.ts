@@ -28,6 +28,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
       },
       { name: '(connect)/ai', labelKey: 'settings.ai', icon: 'Bot' },
       { name: '(connect)/banks', labelKey: 'tabs.banks', icon: 'Landmark' },
+      {
+        name: '(data)/storage',
+        labelKey: 'data.title',
+        icon: 'DatabaseBackup',
+      },
     ],
   },
   {
@@ -42,22 +47,6 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
       },
       { name: '(library)/tags', labelKey: 'settings.tags', icon: 'Tags' },
       { name: '(library)/payees', labelKey: 'settings.payees', icon: 'Users' },
-    ],
-  },
-  {
-    key: 'data',
-    titleKey: 'settings.data',
-    entries: [
-      {
-        name: '(data)/storage',
-        labelKey: 'data.title',
-        icon: 'DatabaseBackup',
-      },
-      {
-        name: '(connect)/cloud',
-        labelKey: 'settings.cloud',
-        icon: 'Cloud',
-      },
     ],
   },
   {
@@ -78,6 +67,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         name: '(settings)/notifications',
         labelKey: 'notifications.title',
         icon: 'Bell',
+      },
+      {
+        name: '(settings)/background',
+        labelKey: 'background.title',
+        icon: 'RefreshCw',
       },
       {
         name: '(settings)/appearance',
