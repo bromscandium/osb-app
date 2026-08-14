@@ -25,6 +25,12 @@ const within = (row: CategoryRow, call: ToolCall): boolean => {
 
 const spending = (row: CategoryRow): boolean => row.type === 'expense';
 
+const onAccount = (row: CategoryRow, call: ToolCall): boolean =>
+  !call.account ||
+  (row.accountName ?? '')
+    .toLocaleLowerCase()
+    .includes(call.account.toLocaleLowerCase());
+
 const haystack = (row: CategoryRow): string =>
   [row.payeeName, row.categoryName, row.note]
     .filter(Boolean)
@@ -41,7 +47,12 @@ const searched = (
   if (!needle) return 'searchTransactions needs a text to look for.';
 
   const found = rows
-    .filter((row) => within(row, call) && haystack(row).includes(needle))
+    .filter(
+      (row) =>
+        within(row, call) &&
+        onAccount(row, call) &&
+        haystack(row).includes(needle),
+    )
     .map((row) => ({
       when: row.occurredAt.slice(0, 10),
       name: row.payeeName ?? row.categoryName ?? row.note ?? '—',
@@ -69,9 +80,34 @@ const byCategory = (
   const totals = new Map<string, number>();
 
   for (const row of rows) {
-    if (!spending(row) || !within(row, call)) continue;
+    if (!spending(row) || !within(row, call) || !onAccount(row, call)) continue;
 
     const name = row.categoryName ?? settings.uncategorised;
+    const value = Math.abs(fromMicros(baseAmount(row, settings.baseCurrency)));
+
+    totals.set(name, (totals.get(name) ?? 0) + value);
+  }
+
+  const ranked = [...totals].sort(([, a], [, b]) => b - a);
+
+  if (ranked.length === 0) return 'No spending in that period.';
+
+  return ranked
+    .map(([name, total]) => `${name}: ${money(total, settings.baseCurrency)}`)
+    .join('\n');
+};
+
+const byAccount = (
+  rows: readonly CategoryRow[],
+  call: ToolCall,
+  settings: ToolSettings,
+): string => {
+  const totals = new Map<string, number>();
+
+  for (const row of rows) {
+    if (!spending(row) || !within(row, call)) continue;
+
+    const name = row.accountName ?? settings.uncategorised;
     const value = Math.abs(fromMicros(baseAmount(row, settings.baseCurrency)));
 
     totals.set(name, (totals.get(name) ?? 0) + value);
@@ -118,6 +154,8 @@ export const runTool = (
       return searched(rows, call, settings);
     case 'spendingByCategory':
       return byCategory(rows, call, settings);
+    case 'spendingByAccount':
+      return byAccount(rows, call, settings);
     case 'accountBalances':
       return balances(accounts);
   }

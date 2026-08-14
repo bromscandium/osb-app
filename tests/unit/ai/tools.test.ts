@@ -60,3 +60,19 @@ describe('reading what the model replied', () => {
     for (const tool of TOOLS) expect(rules).toContain(tool.name);
   });
 });
+
+describe('an account named in a call', () => {
+  it('is carried through', () => {
+    const reply = readReply(
+      '{"tool": "spendingByCategory", "account": "Monobank"}',
+    );
+
+    expect(reply.kind === 'call' && reply.call.account).toBe('Monobank');
+  });
+
+  it('is absent when it was not named', () => {
+    const reply = readReply('{"tool": "accountBalances"}');
+
+    expect(reply.kind === 'call' && reply.call.account).toBeNull();
+  });
+});

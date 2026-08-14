@@ -97,6 +97,11 @@ export const ChatPanel = () => {
       mode,
       context,
       question,
+      history: messages.map((message) => ({
+        from:
+          message.from === 'you' ? ('you' as const) : ('assistant' as const),
+        text: message.text,
+      })),
       digest: buildDigest(rows ?? [], {
         from: new Date(now.getTime() - DIGEST_DAYS * DAY_MS).toISOString(),
         to: now.toISOString(),

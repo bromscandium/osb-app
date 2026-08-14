@@ -6,6 +6,7 @@ import {
   type ChatMode,
 } from './chat';
 import { entrySystem, type EntryContext } from './entry';
+import { historyText, type Said } from './history';
 import { toolRules } from './tools';
 
 export interface AskingFor {
@@ -13,6 +14,7 @@ export interface AskingFor {
   context: EntryContext;
   digest: LedgerDigest;
   question: string;
+  history?: readonly Said[];
 }
 
 export const systemFor = (asking: AskingFor): string => {
@@ -28,7 +30,11 @@ export const systemFor = (asking: AskingFor): string => {
   return parts.join('\n\n');
 };
 
-export const userFor = (asking: AskingFor): string =>
-  sendsDigest(asking.mode)
+export const userFor = (asking: AskingFor): string => {
+  const earlier = historyText(asking.history ?? []);
+  const asked = sendsDigest(asking.mode)
     ? answerPrompt(asking.digest, asking.question)
     : asking.question;
+
+  return earlier ? [earlier, '', asked].join('\n') : asked;
+};

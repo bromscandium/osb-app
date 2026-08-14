@@ -1,6 +1,7 @@
 export const toolNames = [
   'searchTransactions',
   'spendingByCategory',
+  'spendingByAccount',
   'accountBalances',
 ] as const;
 
@@ -16,12 +17,19 @@ export const TOOLS: readonly ToolSpec[] = [
   {
     name: 'searchTransactions',
     purpose:
-      'Find transactions whose payee, note or category contains a word. Returns each one and their total.',
-    params: '{"text": "pizza", "from": "2026-01-01", "to": "2026-12-31"}',
+      'Find transactions whose payee, note or category contains a word. Returns each one and their total. Add account to look at one account only.',
+    params:
+      '{"text": "pizza", "from": "2026-01-01", "to": "2026-12-31", "account": "Monobank"}',
   },
   {
     name: 'spendingByCategory',
-    purpose: 'Total spending per category over a period, largest first.',
+    purpose:
+      'Total spending per category over a period, largest first. Add account to look at one account only.',
+    params: '{"from": "2026-08-01", "to": "2026-08-31", "account": "Cash"}',
+  },
+  {
+    name: 'spendingByAccount',
+    purpose: 'Total spending per account over a period, largest first.',
     params: '{"from": "2026-08-01", "to": "2026-08-31"}',
   },
   {
@@ -34,6 +42,7 @@ export const TOOLS: readonly ToolSpec[] = [
 export interface ToolCall {
   tool: ToolName;
   text: string | null;
+  account: string | null;
   from: string | null;
   to: string | null;
 }
@@ -95,6 +104,7 @@ export const readReply = (reply: string): Reply => {
     call: {
       tool: record.tool,
       text: asText(record.text),
+      account: asText(record.account),
       from: asDay(record.from),
       to: asDay(record.to),
     },

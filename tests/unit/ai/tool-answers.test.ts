@@ -36,6 +36,7 @@ const settings = {
 const call = (overrides: Partial<ToolCall>): ToolCall => ({
   tool: 'searchTransactions',
   text: null,
+  account: null,
   from: null,
   to: null,
   ...overrides,
@@ -131,5 +132,51 @@ describe('accountBalances', () => {
     expect(runTool(call({ tool: 'accountBalances' }), [], [], settings)).toBe(
       'No accounts.',
     );
+  });
+});
+
+describe('one account at a time', () => {
+  const rows = [
+    row({
+      payeeName: 'Pizza Day',
+      accountName: 'Monobank',
+      amount: toMicros(-12),
+    }),
+    row({ payeeName: 'Pizza Hut', accountName: 'Cash', amount: toMicros(-30) }),
+  ];
+
+  it('searches only the account it was given', () => {
+    const answer = runTool(
+      call({ text: 'pizza', account: 'mono' }),
+      rows,
+      [],
+      settings,
+    );
+
+    expect(answer).toContain('Found 1');
+    expect(answer).toContain('-12.00 EUR');
+  });
+
+  it('totals a category on one account only', () => {
+    const answer = runTool(
+      call({ tool: 'spendingByCategory', account: 'Cash' }),
+      rows,
+      [],
+      settings,
+    );
+
+    expect(answer).toContain('30.00');
+  });
+
+  it('ranks the accounts against each other', () => {
+    const answer = runTool(
+      call({ tool: 'spendingByAccount' }),
+      rows,
+      [],
+      settings,
+    );
+
+    expect(answer.split('\n')[0]).toContain('Cash');
+    expect(answer).toContain('Monobank');
   });
 });
