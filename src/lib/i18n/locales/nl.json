@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[DUPLICAAT]"
+    "duplicateMark": "[DUPLICAAT]",
+    "view": "Transactie"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -525,7 +526,9 @@
     "modeWriteHint": "Alleen transacties. De namen van je categorieën en rekeningen gaan mee; het uitgavenoverzicht niet.",
     "unknownTool": "Zo’n hulpmiddel bestaat niet",
     "noAnswer": "Er kwam geen antwoord uit",
-    "looking": "Ik kijk in het grootboek…"
+    "looking": "Ik kijk in het grootboek…",
+    "confirm": "Opslaan",
+    "saved": "Transactie opgeslagen"
   },
   "security": {
     "appLock": "Appvergrendeling",

@@ -27,7 +27,10 @@ import { FAILURE_LABELS } from '@/features/banks/domain/sync';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { accountBalance } from '@/features/accounts/domain/balance';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
-import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
+import {
+  transactionSummaryQuery,
+  createTransaction,
+} from '@/lib/db/repositories/transactions';
 import { newId } from '@/lib/id';
 import { cn } from '@/lib/cn';
 import { useFormattingStore } from '@/store/formatting';
@@ -41,6 +44,10 @@ import { readBudgets } from '@/features/budgets/domain/state';
 import { categoryLabel } from '@/features/categories/domain/system';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
+import { TransactionCard } from '@/features/transactions/components/TransactionCard';
+import { microsFromRaw } from '@/lib/money';
+import { signedAmount } from '@/features/transactions/domain/draft';
+import type { EntryReply } from '@/features/ai/domain/entry';
 
 const MAX_TOKENS = 600;
 
@@ -64,6 +71,34 @@ export const ChatPanel = () => {
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollView>(null);
   const { lift, room } = useKeyboardLift(0);
+
+  const keep = async (draft: EntryReply | null | undefined) => {
+    if (!draft?.accountId) {
+      toast(t('transactions.errors.account'), 'error');
+      return;
+    }
+
+    await createTransaction(
+      {
+        type: draft.type,
+        amount: signedAmount(draft.type, draft.amount),
+        currency: draft.currency,
+        occurredAt: draft.occurredAt,
+        accountId: draft.accountId,
+        counterAccountId: null,
+        categoryId: draft.categoryId,
+        note: draft.note,
+        rate: null,
+        baseRate: null,
+        received: null,
+      },
+      draft.payee,
+      table,
+      baseCurrency,
+    );
+
+    toast(t('ai.saved'), 'success');
+  };
 
   const send = async () => {
     const question = said.trim();
@@ -251,35 +286,63 @@ export const ChatPanel = () => {
               <Text>{message.text}</Text>
 
               {message.from === 'assistant' && message.draft ? (
-                <View className="gap-2 pt-2">
-                  <Text variant="caption">
-                    {[
-                      message.draft.payee,
-                      (categories ?? []).find(
-                        (row) => row.id === message.draft?.categoryId,
-                      )?.name,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </Text>
-
-                  <Button
-                    variant="outline"
-                    label={t('ai.check')}
-                    onPress={() =>
-                      router.push({
-                        pathname: '/transaction/new',
-                        params: {
-                          type: message.draft?.type ?? 'expense',
-                          amount: String(message.draft?.amount ?? ''),
-                          currency: message.draft?.currency ?? baseCurrency,
-                          payee: message.draft?.payee ?? '',
-                          note: message.draft?.note ?? '',
-                          occurredAt: message.draft?.occurredAt ?? '',
-                        },
-                      })
-                    }
+                <View className="gap-3 pt-3">
+                  <TransactionCard
+                    locale={i18n.language}
+                    face={{
+                      type: message.draft.type,
+                      title:
+                        message.draft.payee ??
+                        message.draft.note ??
+                        t('transactions.view'),
+                      categoryName:
+                        (categories ?? []).find(
+                          (row) => row.id === message.draft?.categoryId,
+                        )?.name ?? null,
+                      categoryIcon:
+                        (categories ?? []).find(
+                          (row) => row.id === message.draft?.categoryId,
+                        )?.icon ?? null,
+                      categoryColor:
+                        (categories ?? []).find(
+                          (row) => row.id === message.draft?.categoryId,
+                        )?.color ?? null,
+                      accountName:
+                        (accounts ?? []).find(
+                          (row) => row.id === message.draft?.accountId,
+                        )?.name ?? null,
+                      amount: microsFromRaw(message.draft.amount),
+                      currency: message.draft.currency,
+                      note: message.draft.note,
+                    }}
                   />
+
+                  <View className="flex-row gap-2">
+                    <View className="flex-1">
+                      <Button
+                        label={t('ai.confirm')}
+                        onPress={() => void keep(message.draft)}
+                      />
+                    </View>
+
+                    <Button
+                      variant="outline"
+                      label={t('common.edit')}
+                      onPress={() =>
+                        router.push({
+                          pathname: '/transaction/new',
+                          params: {
+                            type: message.draft?.type ?? 'expense',
+                            amount: String(message.draft?.amount ?? ''),
+                            currency: message.draft?.currency ?? baseCurrency,
+                            payee: message.draft?.payee ?? '',
+                            note: message.draft?.note ?? '',
+                            occurredAt: message.draft?.occurredAt ?? '',
+                          },
+                        })
+                      }
+                    />
+                  </View>
                 </View>
               ) : null}
             </Card>

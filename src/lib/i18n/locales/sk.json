@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[DUPLIKÁT]"
+    "duplicateMark": "[DUPLIKÁT]",
+    "view": "Transakcia"
   },
   "accounts": {
     "title": "Účty",
@@ -531,7 +532,9 @@
     "modeWriteHint": "Len transakcie. Idú von názvy tvojich kategórií a účtov; súhrn výdavkov nie.",
     "unknownTool": "Taký nástroj neexistuje",
     "noAnswer": "Nepodarilo sa odpovedať",
-    "looking": "Pozerám sa do knihy…"
+    "looking": "Pozerám sa do knihy…",
+    "confirm": "Uložiť",
+    "saved": "Transakcia uložená"
   },
   "security": {
     "appLock": "Zámok aplikácie",

@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[BẢN SAO]"
+    "duplicateMark": "[BẢN SAO]",
+    "view": "Giao dịch"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -522,7 +523,9 @@
     "modeWriteHint": "Chỉ giao dịch. Tên hạng mục và tài khoản của bạn được gửi đi; bản tóm tắt chi tiêu thì không.",
     "unknownTool": "Không có công cụ đó",
     "noAnswer": "Không có câu trả lời",
-    "looking": "Đang xem sổ…"
+    "looking": "Đang xem sổ…",
+    "confirm": "Lưu",
+    "saved": "Đã lưu giao dịch"
   },
   "security": {
     "appLock": "Khoá ứng dụng",

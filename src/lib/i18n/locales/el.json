@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[ΑΝΤΙΓΡΑΦΟ]"
+    "duplicateMark": "[ΑΝΤΙΓΡΑΦΟ]",
+    "view": "Συναλλαγή"
   },
   "accounts": {
     "title": "Λογαριασμοί",
@@ -525,7 +526,9 @@
     "modeWriteHint": "Μόνο συναλλαγές. Φεύγουν τα ονόματα κατηγοριών και λογαριασμών σας· η σύνοψη εξόδων όχι.",
     "unknownTool": "Δεν υπάρχει τέτοιο εργαλείο",
     "noAnswer": "Δεν προέκυψε απάντηση",
-    "looking": "Κοιτάζω στο βιβλίο…"
+    "looking": "Κοιτάζω στο βιβλίο…",
+    "confirm": "Αποθήκευση",
+    "saved": "Η συναλλαγή αποθηκεύτηκε"
   },
   "security": {
     "appLock": "Κλείδωμα εφαρμογής",

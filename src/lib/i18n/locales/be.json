@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[ДУБЛІКАТ]"
+    "duplicateMark": "[ДУБЛІКАТ]",
+    "view": "Транзакцыя"
   },
   "accounts": {
     "title": "Рахункі",
@@ -531,7 +532,9 @@
     "modeWriteHint": "Толькі транзакцыі. Ідуць назвы тваіх катэгорый і рахункаў; зводка выдаткаў не ідзе.",
     "unknownTool": "Такога інструмента няма",
     "noAnswer": "Не атрымалася адказаць",
-    "looking": "Гляджу ў кнігу…"
+    "looking": "Гляджу ў кнігу…",
+    "confirm": "Захаваць",
+    "saved": "Транзакцыя захавана"
   },
   "security": {
     "appLock": "Замок праграмы",

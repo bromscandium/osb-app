@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[DUPLIKAT]"
+    "duplicateMark": "[DUPLIKAT]",
+    "view": "Buchung"
   },
   "accounts": {
     "title": "Konten",
@@ -525,7 +526,9 @@
     "modeWriteHint": "Nur Buchungen. Ihre Kategorie- und Kontonamen gehen raus, die Ausgabenübersicht nicht.",
     "unknownTool": "So ein Werkzeug gibt es nicht",
     "noAnswer": "Keine Antwort zustande gekommen",
-    "looking": "Sehe im Buch nach …"
+    "looking": "Sehe im Buch nach …",
+    "confirm": "Speichern",
+    "saved": "Buchung gespeichert"
   },
   "security": {
     "appLock": "App-Sperre",

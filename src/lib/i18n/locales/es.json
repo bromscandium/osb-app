@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[DUPLICADO]"
+    "duplicateMark": "[DUPLICADO]",
+    "view": "Transacción"
   },
   "accounts": {
     "title": "Cuentas",
@@ -528,7 +529,9 @@
     "modeWriteHint": "Solo transacciones. Salen los nombres de tus categorías y cuentas; el resumen de gastos no.",
     "unknownTool": "No existe esa herramienta",
     "noAnswer": "No se obtuvo respuesta",
-    "looking": "Miro en el libro…"
+    "looking": "Miro en el libro…",
+    "confirm": "Guardar",
+    "saved": "Transacción guardada"
   },
   "security": {
     "appLock": "Bloqueo de la aplicación",

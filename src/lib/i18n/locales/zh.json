@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[副本]"
+    "duplicateMark": "[副本]",
+    "view": "交易"
   },
   "accounts": {
     "title": "账户",
@@ -522,7 +523,9 @@
     "modeWriteHint": "只记录。会发出你的分类和账户名称；不发支出摘要。",
     "unknownTool": "没有这个工具",
     "noAnswer": "没有得到答案",
-    "looking": "正在查账…"
+    "looking": "正在查账…",
+    "confirm": "保存",
+    "saved": "交易已保存"
   },
   "security": {
     "appLock": "应用锁",

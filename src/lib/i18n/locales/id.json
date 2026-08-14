@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[DUPLIKAT]"
+    "duplicateMark": "[DUPLIKAT]",
+    "view": "Transaksi"
   },
   "accounts": {
     "title": "Akun",
@@ -522,7 +523,9 @@
     "modeWriteHint": "Hanya transaksi. Nama kategori dan rekening Anda dikirim; ringkasan pengeluaran tidak.",
     "unknownTool": "Alat itu tidak ada",
     "noAnswer": "Tidak ada jawaban",
-    "looking": "Melihat ke buku…"
+    "looking": "Melihat ke buku…",
+    "confirm": "Simpan",
+    "saved": "Transaksi disimpan"
   },
   "security": {
     "appLock": "Kunci aplikasi",

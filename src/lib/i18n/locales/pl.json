@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[DUPLIKAT]"
+    "duplicateMark": "[DUPLIKAT]",
+    "view": "Transakcja"
   },
   "accounts": {
     "title": "Konta",
@@ -531,7 +532,9 @@
     "modeWriteHint": "Tylko transakcje. Wychodzą nazwy Twoich kategorii i kont; podsumowanie wydatków nie.",
     "unknownTool": "Nie ma takiego narzędzia",
     "noAnswer": "Nie udało się uzyskać odpowiedzi",
-    "looking": "Zaglądam do księgi…"
+    "looking": "Zaglądam do księgi…",
+    "confirm": "Zapisz",
+    "saved": "Transakcja zapisana"
   },
   "security": {
     "appLock": "Blokada aplikacji",

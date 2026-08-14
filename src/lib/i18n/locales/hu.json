@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[MÁSOLAT]"
+    "duplicateMark": "[MÁSOLAT]",
+    "view": "Tétel"
   },
   "accounts": {
     "title": "Számlák",
@@ -525,7 +526,9 @@
     "modeWriteHint": "Csak tranzakciók. A kategóriáid és számláid nevei kimennek; a költési összefoglaló nem.",
     "unknownTool": "Nincs ilyen eszköz",
     "noAnswer": "Nem született válasz",
-    "looking": "Megnézem a könyvben…"
+    "looking": "Megnézem a könyvben…",
+    "confirm": "Mentés",
+    "saved": "A tétel elmentve"
   },
   "security": {
     "appLock": "Alkalmazászár",

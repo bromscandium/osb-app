@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[複製]"
+    "duplicateMark": "[複製]",
+    "view": "取引"
   },
   "accounts": {
     "title": "口座",
@@ -522,7 +523,9 @@
     "modeWriteHint": "取引だけ。カテゴリーと口座の名前が送られ、支出の要約は送られません。",
     "unknownTool": "そのツールはありません",
     "noAnswer": "答えが得られませんでした",
-    "looking": "帳簿を見ています…"
+    "looking": "帳簿を見ています…",
+    "confirm": "保存する",
+    "saved": "取引を保存しました"
   },
   "security": {
     "appLock": "アプリのロック",

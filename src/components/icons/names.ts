@@ -27,6 +27,7 @@ export const ICON_NAMES = [
   'Info',
   'Landmark',
   'Palette',
+  'Pencil',
   'Plus',
   'Receipt',
   'Settings',

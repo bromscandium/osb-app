@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[복제]"
+    "duplicateMark": "[복제]",
+    "view": "거래"
   },
   "accounts": {
     "title": "계정",
@@ -522,7 +523,9 @@
     "modeWriteHint": "거래만. 분류와 계좌 이름이 나가고, 지출 요약은 나가지 않습니다.",
     "unknownTool": "그런 도구는 없습니다",
     "noAnswer": "답을 얻지 못했습니다",
-    "looking": "장부를 보는 중…"
+    "looking": "장부를 보는 중…",
+    "confirm": "저장",
+    "saved": "거래를 저장했습니다"
   },
   "security": {
     "appLock": "앱 잠금",

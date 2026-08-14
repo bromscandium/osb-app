@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[DOUBLON]"
+    "duplicateMark": "[DOUBLON]",
+    "view": "Transaction"
   },
   "accounts": {
     "title": "Comptes",
@@ -528,7 +529,9 @@
     "modeWriteHint": "Transactions seulement. Les noms de vos catégories et comptes partent ; le résumé des dépenses non.",
     "unknownTool": "Cet outil n’existe pas",
     "noAnswer": "Aucune réponse n’en est sortie",
-    "looking": "Je regarde dans le registre…"
+    "looking": "Je regarde dans le registre…",
+    "confirm": "Enregistrer",
+    "saved": "Transaction enregistrée"
   },
   "security": {
     "appLock": "Verrouillage de l’application",

@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[डुप्लिकेट]"
+    "duplicateMark": "[डुप्लिकेट]",
+    "view": "लेनदेन"
   },
   "accounts": {
     "title": "खाते",
@@ -525,7 +526,9 @@
     "modeWriteHint": "सिर्फ़ लेन-देन। आपकी श्रेणियों और खातों के नाम जाते हैं; ख़र्च का सार नहीं।",
     "unknownTool": "ऐसा कोई साधन नहीं है",
     "noAnswer": "कोई उत्तर नहीं मिला",
-    "looking": "बहीखाते में देख रहा हूँ…"
+    "looking": "बहीखाते में देख रहा हूँ…",
+    "confirm": "सहेजें",
+    "saved": "लेनदेन सहेजा गया"
   },
   "security": {
     "appLock": "ऐप लॉक",

@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[DUPLICATE]"
+    "duplicateMark": "[DUPLICATE]",
+    "view": "Transaction"
   },
   "accounts": {
     "title": "Accounts",
@@ -525,7 +526,9 @@
     "modeWriteHint": "Transactions only. Your category and account names go out; the spending summary does not.",
     "unknownTool": "There is no such tool",
     "noAnswer": "No answer came of it",
-    "looking": "Looking in the ledger…"
+    "looking": "Looking in the ledger…",
+    "confirm": "Save it",
+    "saved": "Transaction saved"
   },
   "security": {
     "appLock": "App lock",

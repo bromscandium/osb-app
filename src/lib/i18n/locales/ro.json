@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[DUPLICAT]"
+    "duplicateMark": "[DUPLICAT]",
+    "view": "Tranzacție"
   },
   "accounts": {
     "title": "Conturi",
@@ -528,7 +529,9 @@
     "modeWriteHint": "Doar tranzacții. Ies numele categoriilor și conturilor tale; rezumatul cheltuielilor nu.",
     "unknownTool": "Nu există un asemenea instrument",
     "noAnswer": "Nu a ieșit niciun răspuns",
-    "looking": "Mă uit în registru…"
+    "looking": "Mă uit în registru…",
+    "confirm": "Salvează",
+    "saved": "Tranzacție salvată"
   },
   "security": {
     "appLock": "Blocarea aplicației",

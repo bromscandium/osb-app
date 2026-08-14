@@ -135,7 +135,8 @@
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
-    "duplicateMark": "[KOPYA]"
+    "duplicateMark": "[KOPYA]",
+    "view": "İşlem"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -525,7 +526,9 @@
     "modeWriteHint": "Yalnızca işlemler. Kategori ve hesap adların çıkar; harcama özeti çıkmaz.",
     "unknownTool": "Böyle bir araç yok",
     "noAnswer": "Bir yanıt çıkmadı",
-    "looking": "Deftere bakıyorum…"
+    "looking": "Deftere bakıyorum…",
+    "confirm": "Kaydet",
+    "saved": "İşlem kaydedildi"
   },
   "security": {
     "appLock": "Uygulama kilidi",
