@@ -6,7 +6,14 @@ import {
 } from '@/features/categories/domain/system';
 import { newId } from '@/lib/id';
 import { db } from '../client';
-import { accountTypes, categories, currencies, transactions } from '../schema';
+import {
+  accountTypes,
+  accounts,
+  categories,
+  currencies,
+  transactions,
+} from '../schema';
+import { canonicalType, typeKey } from '@/features/accounts/domain/type-names';
 import type { IconName } from '@/components/icons/names';
 import type { AccountGroup } from '../schema/account-types';
 
@@ -60,7 +67,34 @@ export const ensureLookupData = async (): Promise<void> => {
     );
   }
 
+  await mergeAccountTypes();
   await ensureOtherCategory();
+};
+
+const mergeAccountTypes = async (): Promise<void> => {
+  const rows = await db
+    .select({ id: accountTypes.id, name: accountTypes.name })
+    .from(accountTypes)
+    .orderBy(accountTypes.sortOrder);
+
+  const kept = new Map<string, string>();
+
+  for (const row of rows) {
+    const key = typeKey(row.name) ?? canonicalType(row.name);
+    const first = kept.get(key);
+
+    if (first === undefined) {
+      kept.set(key, row.id);
+      continue;
+    }
+
+    await db
+      .update(accounts)
+      .set({ typeId: first })
+      .where(eq(accounts.typeId, row.id));
+
+    await db.delete(accountTypes).where(eq(accountTypes.id, row.id));
+  }
 };
 
 const LEGACY_OTHER_ID = 'system-other';

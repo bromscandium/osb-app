@@ -3,7 +3,6 @@ import { eq, sql } from 'drizzle-orm';
 import { accountTypes, accounts, db } from '@/lib/db';
 import { toMicros } from '@/lib/money';
 import { newId } from '@/lib/id';
-import { OWN_TYPES } from '@/features/accounts/domain/type-names';
 
 export const accountListQuery = db
   .select({
@@ -86,17 +85,3 @@ export const restoreAccount = (id: string): Promise<unknown> =>
 
 export const accountQuery = (id: string) =>
   db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
-
-export const ensureDefaultAccountTypes = async (): Promise<void> => {
-  const existing = await db.select().from(accountTypes).limit(1);
-  if (existing.length > 0) return;
-
-  await db.insert(accountTypes).values(
-    OWN_TYPES.map((type, index) => ({
-      name: type.name,
-      group: type.group,
-      icon: type.icon,
-      sortOrder: index,
-    })),
-  );
-};

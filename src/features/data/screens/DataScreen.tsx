@@ -26,6 +26,7 @@ const DataScreen = () => {
 
   return (
     <DrawerScreen
+      padded={false}
       title={t('data.title')}
       headerBelow={
         <Segmented
@@ -42,19 +43,19 @@ const DataScreen = () => {
         index={views.indexOf(view)}
         onIndexChange={(at) => setView(views[at] ?? 'backups')}
       >
-        <View className={`flex-1 ${LAYOUT.sectionGap}`}>
+        <View className={`flex-1 ${LAYOUT.screen} ${LAYOUT.sectionGap}`}>
           <BackupsPanel />
           <RhythmSection />
           <FolderSection />
         </View>
 
-        <ScrollArea>
+        <ScrollArea contentContainerClassName={LAYOUT.screen}>
           <Stack>
             <TransferPanel />
           </Stack>
         </ScrollArea>
 
-        <ScrollArea>
+        <ScrollArea contentContainerClassName={LAYOUT.screen}>
           <Stack>
             <CloudPanel />
           </Stack>

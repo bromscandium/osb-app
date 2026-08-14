@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
-import { Text } from '@/components/ui/Text';
 import {
   NoticeHeadings,
   NoticeRow,
@@ -39,15 +38,6 @@ const NotificationsScreen = () => {
               onChange={(channel, value) => void set(entry.key, channel, value)}
             />
           ))}
-        </Section>
-
-        <Section>
-          <Stack gap="inline">
-            <Text variant="label">{t('notifications.tabSystem')}</Text>
-            <Text variant="caption">{t('notifications.systemHint')}</Text>
-            <Text variant="label">{t('notifications.tabInApp')}</Text>
-            <Text variant="caption">{t('notifications.inAppHint')}</Text>
-          </Stack>
         </Section>
       </Stack>
     </DrawerScreen>

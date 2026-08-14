@@ -12,7 +12,7 @@ interface Props {
   onChange: (channel: NoticeChannel, value: boolean) => void;
 }
 
-const COLUMN = 'w-16 items-center';
+const COLUMN = 'w-20 items-center';
 
 export const NoticeHeadings = ({ labels }: { labels: string[] }) => (
   <View className="flex-row items-end gap-2 pb-1">
@@ -20,7 +20,13 @@ export const NoticeHeadings = ({ labels }: { labels: string[] }) => (
 
     {labels.map((label) => (
       <View key={label} className={COLUMN}>
-        <Text variant="caption" numberOfLines={2} className="text-center">
+        <Text
+          variant="caption"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.7}
+          className="w-full text-center"
+        >
           {label}
         </Text>
       </View>

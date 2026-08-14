@@ -9,7 +9,7 @@ import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
-import { SPACE } from '@/config/spacing';
+import { LAYOUT, SPACE } from '@/config/spacing';
 import { tabTitleKey } from '@/config/tab-config';
 import { CategoriesPanel } from '@/features/reports/components/CategoriesPanel';
 import type { CategoryKind } from '@/features/reports/components/CategoriesPanel';
@@ -68,6 +68,7 @@ const ReportsScreen = () => {
 
   return (
     <Screen
+      padded={false}
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('reports'))}
@@ -101,7 +102,7 @@ const ReportsScreen = () => {
           index={reportTabs.indexOf(tab)}
           onIndexChange={(at) => setTab(reportTabs[at] ?? 'overview')}
         >
-          <ScrollArea>
+          <ScrollArea contentContainerClassName={LAYOUT.screen}>
             <OverviewPanel
               highlights={highlights}
               baseCurrency={baseCurrency}
@@ -121,7 +122,7 @@ const ReportsScreen = () => {
             />
           </ScrollArea>
 
-          <ScrollArea>
+          <ScrollArea contentContainerClassName={LAYOUT.screen}>
             <CategoriesPanel
               sections={categories}
               kind={kind}
@@ -139,7 +140,7 @@ const ReportsScreen = () => {
             />
           </ScrollArea>
 
-          <ScrollArea>
+          <ScrollArea contentContainerClassName={LAYOUT.screen}>
             <FlowPanel
               flow={flow}
               width={chartWidth}
@@ -151,7 +152,7 @@ const ReportsScreen = () => {
             />
           </ScrollArea>
 
-          <ScrollArea>
+          <ScrollArea contentContainerClassName={LAYOUT.screen}>
             <WorthPanel
               worth={worth}
               width={chartWidth}

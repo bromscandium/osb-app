@@ -166,7 +166,8 @@
       "card": "Card",
       "loans": "Loans",
       "investments": "Investments",
-      "crypto": "Cryptocurrency"
+      "crypto": "Cryptocurrency",
+      "other": "Sonstiges"
     }
   },
   "budgets": {

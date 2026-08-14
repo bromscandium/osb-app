@@ -30,6 +30,7 @@ import {
   type ImportSummary,
 } from './fydb-mapping';
 import { newId } from '@/lib/id';
+import { sameType } from '@/features/accounts/domain/type-names';
 import { batchSize, chunk } from './batching';
 
 const IMPORT_FILE = 'osb-import.db';
@@ -99,12 +100,25 @@ export const importBluecoins = async (
         .onConflictDoNothing();
     }
 
+    const known = await db
+      .select({ id: accountTypes.id, name: accountTypes.name })
+      .from(accountTypes);
+
     const typeIds = new Map<number, string>();
     for (const row of query<{
       accountTypeTableID: number;
       accountTypeName: string;
       accountingGroupID: number;
     }>('SELECT * FROM ACCOUNTTYPETABLE')) {
+      const mine = known.find((type) =>
+        sameType(type.name, row.accountTypeName),
+      );
+
+      if (mine) {
+        typeIds.set(row.accountTypeTableID, mine.id);
+        continue;
+      }
+
       const id = newId();
       typeIds.set(row.accountTypeTableID, id);
       const group = mapAccountGroup(row.accountingGroupID);
@@ -115,6 +129,8 @@ export const importBluecoins = async (
         group,
         icon: accountTypeIcon(row.accountTypeName, group),
       });
+
+      known.push({ id, name: row.accountTypeName });
     }
 
     const accountIds = new Map<number, string>();
