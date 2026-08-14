@@ -666,7 +666,14 @@
     "donateHint": "OSB je zadarmo, bez reklám a nikam nič neposiela. Ak je užitočné, takto sa to dá povedať.",
     "donateLocal": "Asi {{local}} u vás",
     "donateTypeIn": "Sumu zadajte na ich stránke",
-    "donateCharged": "Strháva sa v {{currency}}. Miestna suma je tu len preto, aby ste zhruba vedeli, o koľko ide."
+    "donateCharged": "Strháva sa v {{currency}}. Miestna suma je tu len preto, aby ste zhruba vedeli, o koľko ide.",
+    "donateHow": "Koľko",
+    "donateWhere": "Kam",
+    "donateWhy": "Načo je táto stránka",
+    "donateWhyHint": "OSB nemá reklamy, nemá predplatné a nemá server, ktorý treba udržiavať. Stojí poplatok za Play Console a večery, ktoré doň idú. Nič v aplikácii nie je zamknuté pred tým, kto neplatí.",
+    "donateNone": "Zatiaľ nie je nastavený žiadny cieľ.",
+    "donateMonobankHint": "Pohár monobank. Na jeho pokladni funguje Google Pay aj Apple Pay.",
+    "donateCoffeeHint": "Karta alebo PayPal. Sumu zadáte na ich stránke."
   },
   "data": {
     "importTitle": "Import",
@@ -771,11 +778,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "V čase, ktorý si zvolíte",
+    "anyHourHint": "Nechajte vypnuté a kurzy sa obnovia pri prvom zobudení za deň, kedykoľvek nastane."
   },
   "errors": {
     "migrationFailed": "Migrácia databázy zlyhala"

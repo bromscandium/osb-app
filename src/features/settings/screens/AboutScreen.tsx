@@ -8,7 +8,6 @@ import { Section } from '@/components/rows/Section';
 import { OsbLogo } from '@/components/brand/OsbLogo';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
-import { DonateSection } from '@/features/settings/components/DonateSection';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
@@ -47,8 +46,6 @@ const AboutScreen = () => {
           </View>
           <Text variant="caption">{t('about.authorHint')}</Text>
         </Section>
-
-        <DonateSection />
 
         <Section title={t('about.contact')} hint={CONTACT_EMAIL}>
           <Button

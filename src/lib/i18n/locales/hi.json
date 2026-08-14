@@ -654,7 +654,14 @@
     "donateHint": "OSB मुफ़्त है, इसमें विज्ञापन नहीं हैं और यह कहीं कुछ नहीं भेजता। अगर काम आता है, तो कहने का तरीक़ा यह है।",
     "donateLocal": "आपके यहाँ लगभग {{local}}",
     "donateTypeIn": "रक़म उनके पन्ने पर लिखिए",
-    "donateCharged": "शुल्क {{currency}} में लिया जाता है। स्थानीय रक़म सिर्फ़ इसलिए है कि आपको मोटा-मोटी अंदाज़ा रहे।"
+    "donateCharged": "शुल्क {{currency}} में लिया जाता है। स्थानीय रक़म सिर्फ़ इसलिए है कि आपको मोटा-मोटी अंदाज़ा रहे।",
+    "donateHow": "कितना",
+    "donateWhere": "कहाँ",
+    "donateWhy": "यह पन्ना क्यों है",
+    "donateWhyHint": "OSB में न विज्ञापन हैं, न सदस्यता, और न ही कोई सर्वर जिसे चलाते रहना पड़े। इसमें Play Console का शुल्क और वे शामें लगती हैं जो इसमें जाती हैं। ऐप में कुछ भी उससे छिपाया नहीं गया जो पैसे नहीं देता।",
+    "donateNone": "अभी कोई गंतव्य तय नहीं है।",
+    "donateMonobankHint": "एक monobank जार। उसके भुगतान पर Google Pay और Apple Pay दोनों चलते हैं।",
+    "donateCoffeeHint": "कार्ड या PayPal। रक़म उनके पन्ने पर लिखी जाती है।"
   },
   "data": {
     "importTitle": "आयात",
@@ -757,11 +764,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "आपके चुने हुए समय पर",
+    "anyHourHint": "इसे बंद रहने दीजिए और दरें दिन की पहली जागृति पर ही अपडेट हो जाएँगी, चाहे वह कभी भी हो।"
   },
   "errors": {
     "migrationFailed": "डेटाबेस माइग्रेशन विफल रहा"

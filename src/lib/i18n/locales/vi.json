@@ -648,7 +648,14 @@
     "donateHint": "OSB miễn phí, không quảng cáo và không gửi gì đi đâu cả. Nếu nó có ích, đây là cách để nói điều đó.",
     "donateLocal": "Khoảng {{local}} ở chỗ bạn",
     "donateTypeIn": "Hãy nhập số tiền trên trang của họ",
-    "donateCharged": "Việc thu tiền diễn ra bằng {{currency}}. Con số nội tệ chỉ để bạn ước chừng nó đáng bao nhiêu."
+    "donateCharged": "Việc thu tiền diễn ra bằng {{currency}}. Con số nội tệ chỉ để bạn ước chừng nó đáng bao nhiêu.",
+    "donateHow": "Bao nhiêu",
+    "donateWhere": "Tới đâu",
+    "donateWhy": "Vì sao có trang này",
+    "donateWhyHint": "OSB không có quảng cáo, không có thuê bao và không có máy chủ nào phải nuôi. Nó tốn phí Play Console và những buổi tối đổ vào đấy. Không có gì trong ứng dụng bị giữ lại với người không trả tiền.",
+    "donateNone": "Chưa đặt nơi nhận nào.",
+    "donateMonobankHint": "Một hũ monobank. Ở trang thanh toán của nó dùng được cả Google Pay lẫn Apple Pay.",
+    "donateCoffeeHint": "Thẻ hoặc PayPal. Số tiền được nhập trên trang của họ."
   },
   "data": {
     "importTitle": "Nhập",
@@ -750,11 +757,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "Vào giờ bạn chọn",
+    "anyHourHint": "Cứ để tắt thì tỷ giá sẽ cập nhật ở lần thức dậy đầu tiên trong ngày, bất kể đó là lúc nào."
   },
   "errors": {
     "migrationFailed": "Chuyển đổi cơ sở dữ liệu thất bại"

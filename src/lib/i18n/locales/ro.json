@@ -660,7 +660,14 @@
     "donateHint": "OSB e gratuit, nu are reclame și nu trimite nimic nicăieri. Dacă îți e de folos, așa se spune.",
     "donateLocal": "Aproximativ {{local}} la tine",
     "donateTypeIn": "Scrie suma pe pagina lor",
-    "donateCharged": "Se încasează în {{currency}}. Suma locală e doar ca să știi aproximativ cât înseamnă."
+    "donateCharged": "Se încasează în {{currency}}. Suma locală e doar ca să știi aproximativ cât înseamnă.",
+    "donateHow": "Cât",
+    "donateWhere": "Unde",
+    "donateWhy": "De ce există pagina asta",
+    "donateWhyHint": "OSB nu are reclame, nu are abonament și nu are un server de ținut pornit. Costă taxa de Play Console și serile care intră în el. Nimic din aplicație nu îi este refuzat celui care nu plătește.",
+    "donateNone": "Nu e configurată încă nicio destinație.",
+    "donateMonobankHint": "Un borcan monobank. La plata lui merg Google Pay și Apple Pay.",
+    "donateCoffeeHint": "Card sau PayPal. Suma se scrie pe pagina lor."
   },
   "data": {
     "importTitle": "Import",
@@ -764,11 +771,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "La o oră aleasă de tine",
+    "anyHourHint": "Lasă oprit și cursurile se actualizează la prima trezire a zilei, oricând ar fi."
   },
   "errors": {
     "migrationFailed": "Migrarea bazei de date a eșuat"

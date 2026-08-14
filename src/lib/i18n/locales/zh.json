@@ -648,7 +648,14 @@
     "donateHint": "OSB 免费、没有广告，也不向任何地方发送内容。如果它有用，可以这样表达。",
     "donateLocal": "在你那里大约 {{local}}",
     "donateTypeIn": "请在对方页面上填写金额",
-    "donateCharged": "扣款以 {{currency}} 结算。本地金额只是让你大致知道这是多少。"
+    "donateCharged": "扣款以 {{currency}} 结算。本地金额只是让你大致知道这是多少。",
+    "donateHow": "多少",
+    "donateWhere": "去哪里",
+    "donateWhy": "为什么会有这一页",
+    "donateWhyHint": "OSB 没有广告、没有订阅，也没有需要维持的服务器。它花掉的是 Play Console 的费用和投进去的晚上。应用里没有任何功能对不付钱的人关闭。",
+    "donateNone": "还没有设置任何去处。",
+    "donateMonobankHint": "一个 monobank 罐子。在它的结账页可以用 Google Pay 和 Apple Pay。",
+    "donateCoffeeHint": "银行卡或 PayPal。金额在他们的页面上填写。"
   },
   "data": {
     "importTitle": "导入",
@@ -750,11 +757,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "在你选定的时间",
+    "anyHourHint": "保持关闭，汇率就会在当天第一次唤醒时更新，无论那是什么时候。"
   },
   "errors": {
     "migrationFailed": "数据库迁移失败"

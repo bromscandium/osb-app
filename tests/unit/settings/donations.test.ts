@@ -7,7 +7,18 @@ import {
   donationUrl,
   localTier,
   showsLocal,
+  type DonationTarget,
 } from '@/features/settings/domain/donations';
+
+const target = (over: Partial<DonationTarget> = {}): DonationTarget => ({
+  id: 'test',
+  name: 'Test',
+  icon: 'Coins',
+  url: 'https://example.test/give',
+  hintKey: 'about.donateCoffeeHint',
+  amountKey: null,
+  ...over,
+});
 
 describe('donation tiers', () => {
   it('offers three, smallest first', () => {
@@ -20,22 +31,25 @@ describe('donation tiers', () => {
 });
 
 describe('donationUrl', () => {
-  const withAmount = donationTargets.find(
-    (target) => target.amountKey !== null,
-  );
-  const without = donationTargets.find((target) => target.amountKey === null);
-
   it('carries the amount where the platform takes one', () => {
-    expect(withAmount && donationUrl(withAmount, 5)).toContain('=5');
+    expect(donationUrl(target({ amountKey: 'a' }), 5)).toBe(
+      'https://example.test/give?a=5',
+    );
   });
 
   it('leaves the link alone where the platform does not', () => {
-    expect(without && donationUrl(without, 5)).toBe(without?.url);
+    expect(donationUrl(target(), 5)).toBe('https://example.test/give');
+  });
+});
+
+describe('the targets that are offered', () => {
+  it('leaves out anything with no address configured', () => {
+    expect(donationTargets.every((entry) => entry.url.length > 0)).toBe(true);
   });
 
   it('sends everyone to a page over https', () => {
-    for (const target of donationTargets) {
-      expect(donationUrl(target, 2)).toStartWith('https://');
+    for (const entry of donationTargets) {
+      expect(donationUrl(entry, 2)).toStartWith('https://');
     }
   });
 });

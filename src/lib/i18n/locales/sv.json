@@ -654,7 +654,14 @@
     "donateHint": "OSB är gratis, har ingen reklam och skickar ingenting någonstans. Om det är till nytta är det så här man säger det.",
     "donateLocal": "Ungefär {{local}} där du är",
     "donateTypeIn": "Skriv beloppet på deras sida",
-    "donateCharged": "Du debiteras i {{currency}}. Den lokala siffran står där bara så du ungefär vet vad det är värt."
+    "donateCharged": "Du debiteras i {{currency}}. Den lokala siffran står där bara så du ungefär vet vad det är värt.",
+    "donateHow": "Hur mycket",
+    "donateWhere": "Vart",
+    "donateWhy": "Varför den här sidan finns",
+    "donateWhyHint": "OSB har ingen reklam, ingen prenumeration och ingen server som måste rulla. Det kostar Play Console-avgiften och kvällarna som går åt. Inget i appen hålls undan från den som inte betalar.",
+    "donateNone": "Ingen destination är uppsatt än.",
+    "donateMonobankHint": "En monobank-burk. Google Pay och Apple Pay fungerar i dess kassa.",
+    "donateCoffeeHint": "Kort eller PayPal. Beloppet skrivs på deras sida."
   },
   "data": {
     "importTitle": "Import",
@@ -757,11 +764,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "Vid en tid du väljer",
+    "anyHourHint": "Låt det vara av så uppdateras kurserna vid dagens första uppvaknande, när det än sker."
   },
   "errors": {
     "migrationFailed": "Databasmigreringen misslyckades"

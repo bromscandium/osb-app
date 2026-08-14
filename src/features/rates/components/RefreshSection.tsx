@@ -1,34 +1,30 @@
 import { useTranslation } from 'react-i18next';
 
-import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
+import { TimeField } from '@/components/fields/TimeField';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Text } from '@/components/ui/Text';
 import {
-  ANY_HOUR,
-  HOURS_IN_DAY,
-  hourLabel,
+  ANY_TIME,
+  atTime,
+  isAnyTime,
+  timeFrom,
 } from '@/features/rates/domain/refresh-hour';
 import { rateModes, useRatesStore } from '@/store/rates';
 
-const ANY = 'any';
+const NOON = 12;
 
 export const RefreshSection = () => {
   const { t, i18n } = useTranslation();
 
   const mode = useRatesStore((state) => state.mode);
-  const hour = useRatesStore((state) => state.hour);
+  const time = useRatesStore((state) => state.time);
   const setMode = useRatesStore((state) => state.setMode);
-  const setHour = useRatesStore((state) => state.setHour);
+  const setTime = useRatesStore((state) => state.setTime);
 
-  const options = [
-    { value: ANY, label: t('currency.anyHour') },
-    ...Array.from({ length: HOURS_IN_DAY }, (_, at) => ({
-      value: String(at),
-      label: hourLabel(at, i18n.language),
-    })),
-  ];
+  const any = isAnyTime(time);
 
   return (
     <Section
@@ -47,15 +43,26 @@ export const RefreshSection = () => {
 
         {mode === 'daily' ? (
           <Stack gap="inline">
-            <PickerField
-              label={t('currency.refreshAt')}
-              placeholder={t('currency.anyHour')}
-              options={options}
-              value={hour === ANY_HOUR ? ANY : String(hour)}
-              onChange={(value) =>
-                void setHour(value === ANY ? ANY_HOUR : Number(value))
+            <ToggleRow
+              label={t('currency.atAChosenTime')}
+              hint={t('currency.anyHourHint')}
+              value={!any}
+              onValueChange={(wanted) =>
+                void setTime(wanted ? { hour: NOON, minute: 0 } : ANY_TIME)
               }
             />
+
+            {any ? null : (
+              <TimeField
+                label={t('currency.refreshAt')}
+                value={atTime(time).toISOString()}
+                locale={i18n.language}
+                nowLabel={t('common.now')}
+                closeLabel={t('common.close')}
+                saveLabel={t('common.save')}
+                onChange={(stamp) => void setTime(timeFrom(stamp))}
+              />
+            )}
 
             <Text variant="caption">{t('currency.refreshAtHint')}</Text>
           </Stack>

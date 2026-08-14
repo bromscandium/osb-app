@@ -654,7 +654,14 @@
     "donateHint": "OSB is gratis, heeft geen advertenties en stuurt nergens iets heen. Als het nut heeft, is dit hoe je dat zegt.",
     "donateLocal": "Ongeveer {{local}} bij jou",
     "donateTypeIn": "Typ het bedrag op hun pagina",
-    "donateCharged": "Er wordt afgeschreven in {{currency}}. Het lokale bedrag staat er alleen zodat je ongeveer weet hoeveel het is."
+    "donateCharged": "Er wordt afgeschreven in {{currency}}. Het lokale bedrag staat er alleen zodat je ongeveer weet hoeveel het is.",
+    "donateHow": "Hoeveel",
+    "donateWhere": "Waarheen",
+    "donateWhy": "Waarom deze pagina bestaat",
+    "donateWhyHint": "OSB heeft geen advertenties, geen abonnement en geen server die draaiende moet blijven. Het kost de Play Console-bijdrage en de avonden die erin gaan. Niets in de app wordt onthouden aan wie niet betaalt.",
+    "donateNone": "Er is nog geen bestemming ingesteld.",
+    "donateMonobankHint": "Een monobank-pot. Google Pay en Apple Pay werken bij het afrekenen.",
+    "donateCoffeeHint": "Kaart of PayPal. Het bedrag typ je op hun pagina."
   },
   "data": {
     "importTitle": "Importeren",
@@ -757,11 +764,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "Op een tijd die jij kiest",
+    "anyHourHint": "Laat dit uit en de koersen worden bijgewerkt bij het eerste ontwaken van de dag, wanneer dat ook is."
   },
   "errors": {
     "migrationFailed": "Databasemigratie mislukt"

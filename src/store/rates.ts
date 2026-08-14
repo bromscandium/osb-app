@@ -5,9 +5,11 @@ import { fetchCryptoRates } from '@/features/rates/domain/assets';
 import { fetchMetalRates } from '@/features/rates/domain/metals';
 import { syncCurrencies } from '@/features/rates/domain/sync-currencies';
 import {
-  ANY_HOUR,
-  asHour,
+  ANY_TIME,
+  asRefreshTime,
   dueForRates,
+  refreshTimeText,
+  type RefreshTime,
 } from '@/features/rates/domain/refresh-hour';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 
@@ -25,19 +27,19 @@ const sameCurrency = (left: string, right: string): boolean =>
 
 interface RatesState {
   mode: RateMode;
-  hour: number;
+  time: RefreshTime;
   table: RateTable | null;
   refreshing: boolean;
   hydrate: () => Promise<void>;
   setMode: (mode: RateMode) => Promise<void>;
-  setHour: (hour: number) => Promise<void>;
+  setTime: (time: RefreshTime) => Promise<void>;
   refresh: (base: string) => Promise<RateTable>;
   refreshIfStale: (base: string) => Promise<RateTable | null>;
 }
 
 export const useRatesStore = create<RatesState>((set, get) => ({
   mode: 'daily',
-  hour: ANY_HOUR,
+  time: ANY_TIME,
   table: null,
   refreshing: false,
 
@@ -50,7 +52,7 @@ export const useRatesStore = create<RatesState>((set, get) => ({
 
     set({
       mode: mode === 'manual' ? 'manual' : 'daily',
-      hour: asHour(hour),
+      time: asRefreshTime(hour),
       table: stored ? (JSON.parse(stored) as RateTable) : null,
     });
   },
@@ -86,20 +88,20 @@ export const useRatesStore = create<RatesState>((set, get) => ({
     }
   },
 
-  setHour: async (hour) => {
-    const chosen = asHour(hour);
+  setTime: async (time) => {
+    const chosen = asRefreshTime(refreshTimeText(time));
 
-    set({ hour: chosen });
-    await writeSetting(KEYS.hour, String(chosen));
+    set({ time: chosen });
+    await writeSetting(KEYS.hour, refreshTimeText(chosen));
   },
 
   refreshIfStale: async (base) => {
-    const { mode, hour, table, refresh } = get();
+    const { mode, time, table, refresh } = get();
     if (mode !== 'daily') return null;
 
     const mine =
       table !== null && sameCurrency(table.base, base) ? table.fetchedAt : null;
 
-    return dueForRates(mine, new Date(), hour) ? refresh(base) : null;
+    return dueForRates(mine, new Date(), time) ? refresh(base) : null;
   },
 }));

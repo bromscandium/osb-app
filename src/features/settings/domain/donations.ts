@@ -1,5 +1,6 @@
 import type { IconName } from '@/components/icons/names';
-import { AUTHOR } from '@/config/project';
+import type { TranslationKey } from '@/lib/i18n/keys';
+import { BUY_ME_A_COFFEE_URL, MONOBANK_JAR_URL } from '@/config/project';
 
 export const DONATION_CURRENCY = 'EUR';
 export const DONATION_TIERS = [2, 5, 10] as const;
@@ -10,39 +11,32 @@ export interface DonationTarget {
   name: string;
   icon: IconName;
   url: string;
+  hintKey: TranslationKey;
   amountKey: string | null;
 }
 
-export const donationTargets: readonly DonationTarget[] = [
+const ALL: readonly DonationTarget[] = [
   {
-    id: 'kofi',
-    name: 'Ko-fi',
-    icon: 'HandCoins',
-    url: `https://ko-fi.com/${AUTHOR}`,
-    amountKey: 'amount',
+    id: 'monobank',
+    name: 'monobank',
+    icon: 'Landmark',
+    url: MONOBANK_JAR_URL,
+    hintKey: 'about.donateMonobankHint',
+    amountKey: 'a',
   },
   {
     id: 'buymeacoffee',
     name: 'Buy Me a Coffee',
     icon: 'Coins',
-    url: `https://buymeacoffee.com/${AUTHOR}`,
-    amountKey: null,
-  },
-  {
-    id: 'liberapay',
-    name: 'Liberapay',
-    icon: 'HandCoins',
-    url: `https://liberapay.com/${AUTHOR}/donate`,
-    amountKey: null,
-  },
-  {
-    id: 'sponsors',
-    name: 'GitHub Sponsors',
-    icon: 'HeartPulse',
-    url: `https://github.com/sponsors/${AUTHOR}`,
+    url: BUY_ME_A_COFFEE_URL,
+    hintKey: 'about.donateCoffeeHint',
     amountKey: null,
   },
 ];
+
+export const donationTargets: readonly DonationTarget[] = ALL.filter(
+  (target) => target.url.trim().length > 0,
+);
 
 export const donationUrl = (
   target: DonationTarget,

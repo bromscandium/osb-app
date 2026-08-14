@@ -660,7 +660,14 @@
     "donateHint": "OSB es gratis, no tiene anuncios y no envía nada a ninguna parte. Si te sirve, así se dice.",
     "donateLocal": "Unos {{local}} donde estás",
     "donateTypeIn": "Escribe el importe en su página",
-    "donateCharged": "El cargo es en {{currency}}. La cifra local está solo para que sepas más o menos cuánto es."
+    "donateCharged": "El cargo es en {{currency}}. La cifra local está solo para que sepas más o menos cuánto es.",
+    "donateHow": "Cuánto",
+    "donateWhere": "A dónde",
+    "donateWhy": "Por qué existe esta página",
+    "donateWhyHint": "OSB no tiene anuncios, ni suscripción, ni un servidor que mantener. Cuesta la cuota de Play Console y las tardes que se le dedican. Nada en la app se le niega a quien no paga.",
+    "donateNone": "Todavía no hay ningún destino configurado.",
+    "donateMonobankHint": "Un bote de monobank. En su pago funcionan Google Pay y Apple Pay.",
+    "donateCoffeeHint": "Tarjeta o PayPal. El importe se escribe en su página."
   },
   "data": {
     "importTitle": "Importar",
@@ -764,11 +771,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "A la hora que elijas",
+    "anyHourHint": "Déjalo apagado y las tasas se actualizan en el primer despertar del día, sea cuando sea."
   },
   "errors": {
     "migrationFailed": "Falló la migración de la base de datos"

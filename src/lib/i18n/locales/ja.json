@@ -648,7 +648,14 @@
     "donateHint": "OSB は無料で、広告がなく、どこへも何も送りません。役に立っているなら、こう伝えられます。",
     "donateLocal": "お住まいの通貨でおよそ {{local}}",
     "donateTypeIn": "金額は先方のページで入力してください",
-    "donateCharged": "請求は {{currency}} で行われます。現地の金額は、だいたいの見当がつくように置いてあるだけです。"
+    "donateCharged": "請求は {{currency}} で行われます。現地の金額は、だいたいの見当がつくように置いてあるだけです。",
+    "donateHow": "いくら",
+    "donateWhere": "どこへ",
+    "donateWhy": "なぜこのページがあるのか",
+    "donateWhyHint": "OSB には広告も、サブスクリプションも、動かし続けるサーバーもありません。かかるのは Play Console の費用と、注ぎ込む夜だけです。払わない人に閉ざされている機能はひとつもありません。",
+    "donateNone": "送り先はまだ設定されていません。",
+    "donateMonobankHint": "monobank のジャー。その支払い画面では Google Pay も Apple Pay も使えます。",
+    "donateCoffeeHint": "カードまたは PayPal。金額は先方のページで入力します。"
   },
   "data": {
     "importTitle": "取り込み",
@@ -750,11 +757,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "指定した時刻に",
+    "anyHourHint": "オフのままにすると、その日の最初の起動時にレートが更新されます。それがいつであっても構いません。"
   },
   "errors": {
     "migrationFailed": "データベースの移行に失敗しました"

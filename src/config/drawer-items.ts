@@ -90,6 +90,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         labelKey: 'background.title',
         icon: 'RefreshCw',
       },
+      {
+        name: '(settings)/donate',
+        labelKey: 'about.donate',
+        icon: 'HandCoins',
+      },
       { name: '(settings)/about', labelKey: 'settings.about', icon: 'Info' },
     ],
   },

@@ -654,7 +654,14 @@
     "donateHint": "Az OSB ingyenes, nincs benne reklám, és semmit nem küld sehová. Ha hasznos, így lehet ezt elmondani.",
     "donateLocal": "Nálad nagyjából {{local}}",
     "donateTypeIn": "Az összeget az ő oldalukon írd be",
-    "donateCharged": "A terhelés {{currency}}-ben történik. A helyi összeg csak azért van itt, hogy nagyjából tudd, mennyiről van szó."
+    "donateCharged": "A terhelés {{currency}}-ben történik. A helyi összeg csak azért van itt, hogy nagyjából tudd, mennyiről van szó.",
+    "donateHow": "Mennyit",
+    "donateWhere": "Hová",
+    "donateWhy": "Miért van erre külön oldal",
+    "donateWhyHint": "Az OSB-ben nincs reklám, nincs előfizetés és nincs szerver, amit üzemben kell tartani. A Play Console díjába és az esti órákba kerül. Semmi nincs elzárva az elől, aki nem fizet.",
+    "donateNone": "Még nincs beállítva cél.",
+    "donateMonobankHint": "Egy monobank-befőttes. A fizetésénél működik a Google Pay és az Apple Pay is.",
+    "donateCoffeeHint": "Kártya vagy PayPal. Az összeget náluk kell beírni."
   },
   "data": {
     "importTitle": "Behozatal",
@@ -757,11 +764,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "Az általad választott időben",
+    "anyHourHint": "Hagyd kikapcsolva, és az árfolyamok a nap első ébredésekor frissülnek, bármikor is legyen az."
   },
   "errors": {
     "migrationFailed": "Az adatbázis átalakítása nem sikerült"

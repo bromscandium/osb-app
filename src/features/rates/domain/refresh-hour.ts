@@ -1,20 +1,48 @@
 export const ANY_HOUR = -1;
 export const HOURS_IN_DAY = 24;
+const MINUTES_IN_HOUR = 60;
 
-export const asHour = (value: string | number | null): number => {
-  const hour = Math.floor(Number(value));
+export interface RefreshTime {
+  hour: number;
+  minute: number;
+}
+
+export const ANY_TIME: RefreshTime = { hour: ANY_HOUR, minute: 0 };
+
+export const isAnyTime = (time: RefreshTime): boolean =>
+  time.hour < 0 || time.hour >= HOURS_IN_DAY;
+
+const clampMinute = (value: number): number =>
+  Number.isFinite(value) && value > 0
+    ? Math.min(MINUTES_IN_HOUR - 1, Math.floor(value))
+    : 0;
+
+export const asRefreshTime = (stored: string | number | null): RefreshTime => {
+  const text = String(stored ?? '').trim();
+  if (text.length === 0) return ANY_TIME;
+
+  const [written = '', after = ''] = text.split(':');
+  const hour = Math.floor(Number(written));
 
   if (!Number.isFinite(hour) || hour < 0 || hour >= HOURS_IN_DAY) {
-    return ANY_HOUR;
+    return ANY_TIME;
   }
 
-  return hour;
+  return { hour, minute: clampMinute(Number(after)) };
 };
+
+export const refreshTimeText = (time: RefreshTime): string =>
+  isAnyTime(time)
+    ? String(ANY_HOUR)
+    : `${time.hour}:${clampMinute(time.minute)}`;
+
+const minutesOf = (time: RefreshTime): number =>
+  time.hour * MINUTES_IN_HOUR + clampMinute(time.minute);
 
 export const dueForRates = (
   fetchedAt: string | null,
   now: Date,
-  hour: number,
+  time: RefreshTime,
 ): boolean => {
   if (fetchedAt === null) return true;
 
@@ -26,22 +54,27 @@ export const dueForRates = (
     last.getMonth() === now.getMonth() &&
     last.getDate() === now.getDate();
 
-  if (asHour(hour) === ANY_HOUR) return !sameDay;
+  if (sameDay) return false;
+  if (isAnyTime(time)) return true;
 
-  return !sameDay && now.getHours() >= asHour(hour);
+  return now.getHours() * MINUTES_IN_HOUR + now.getMinutes() >= minutesOf(time);
 };
 
-export const hourLabel = (hour: number, locale: string): string => {
-  if (asHour(hour) === ANY_HOUR) return '';
+export const atTime = (time: RefreshTime): Date =>
+  new Date(
+    2026,
+    0,
+    1,
+    isAnyTime(time) ? 0 : time.hour,
+    isAnyTime(time) ? 0 : clampMinute(time.minute),
+    0,
+    0,
+  );
 
-  const at = new Date(2026, 0, 1, asHour(hour), 0, 0);
+export const timeFrom = (stamp: string): RefreshTime => {
+  const at = new Date(stamp);
 
-  try {
-    return new Intl.DateTimeFormat(locale, {
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(at);
-  } catch {
-    return `${String(asHour(hour)).padStart(2, '0')}:00`;
-  }
+  return Number.isNaN(at.getTime())
+    ? ANY_TIME
+    : { hour: at.getHours(), minute: at.getMinutes() };
 };

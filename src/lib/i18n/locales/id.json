@@ -648,7 +648,14 @@
     "donateHint": "OSB gratis, tanpa iklan, dan tidak mengirim apa pun ke mana pun. Kalau berguna, begini cara mengatakannya.",
     "donateLocal": "Sekitar {{local}} di tempat Anda",
     "donateTypeIn": "Tulis jumlahnya di halaman mereka",
-    "donateCharged": "Penagihan dilakukan dalam {{currency}}. Angka lokal hanya ada supaya Anda tahu kira-kira berapa nilainya."
+    "donateCharged": "Penagihan dilakukan dalam {{currency}}. Angka lokal hanya ada supaya Anda tahu kira-kira berapa nilainya.",
+    "donateHow": "Berapa",
+    "donateWhere": "Ke mana",
+    "donateWhy": "Kenapa ada halaman ini",
+    "donateWhyHint": "OSB tidak punya iklan, tidak punya langganan, dan tidak punya server yang harus dijalankan. Biayanya adalah iuran Play Console dan malam-malam yang masuk ke dalamnya. Tidak ada satu pun di aplikasi yang ditutup bagi yang tidak membayar.",
+    "donateNone": "Belum ada tujuan yang disiapkan.",
+    "donateMonobankHint": "Toples monobank. Di pembayarannya Google Pay dan Apple Pay sama-sama bisa.",
+    "donateCoffeeHint": "Kartu atau PayPal. Jumlahnya diketik di halaman mereka."
   },
   "data": {
     "importTitle": "Impor",
@@ -750,11 +757,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "Pada waktu yang Anda pilih",
+    "anyHourHint": "Biarkan mati dan kurs diperbarui pada pembangunan pertama hari itu, kapan pun itu."
   },
   "errors": {
     "migrationFailed": "Migrasi basis data gagal"

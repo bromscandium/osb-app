@@ -648,7 +648,14 @@
     "donateHint": "OSB는 무료이고 광고가 없으며 어디로도 아무것도 보내지 않습니다. 쓸모가 있다면 이렇게 말할 수 있습니다.",
     "donateLocal": "그곳 기준으로 약 {{local}}",
     "donateTypeIn": "금액은 해당 페이지에서 입력하세요",
-    "donateCharged": "청구는 {{currency}}로 이루어집니다. 현지 금액은 대략 얼마인지 알 수 있게 적어 둔 것뿐입니다."
+    "donateCharged": "청구는 {{currency}}로 이루어집니다. 현지 금액은 대략 얼마인지 알 수 있게 적어 둔 것뿐입니다.",
+    "donateHow": "얼마",
+    "donateWhere": "어디로",
+    "donateWhy": "이 페이지가 있는 이유",
+    "donateWhyHint": "OSB에는 광고도, 구독도, 계속 돌려야 할 서버도 없습니다. 드는 것은 Play Console 비용과 여기에 들어가는 저녁 시간뿐입니다. 돈을 내지 않는 사람에게 막아 둔 기능은 하나도 없습니다.",
+    "donateNone": "아직 설정된 곳이 없습니다.",
+    "donateMonobankHint": "monobank 저금통. 결제 화면에서 Google Pay와 Apple Pay가 모두 됩니다.",
+    "donateCoffeeHint": "카드 또는 PayPal. 금액은 그쪽 페이지에서 입력합니다."
   },
   "data": {
     "importTitle": "가져오기",
@@ -750,11 +757,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "원하는 시각에",
+    "anyHourHint": "꺼 두면 그날 처음 깨어날 때 환율이 갱신됩니다. 그게 언제든 상관없이."
   },
   "errors": {
     "migrationFailed": "데이터베이스 이전에 실패했습니다"

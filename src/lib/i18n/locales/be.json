@@ -666,7 +666,14 @@
     "donateHint": "OSB бясплатны, без рэкламы і нікуды нічога не адпраўляе. Калі ён карысны — вось як гэта сказаць.",
     "donateLocal": "Прыкладна {{local}} у вашай валюце",
     "donateTypeIn": "Суму трэба ўвесці на іх старонцы",
-    "donateCharged": "Спісанне адбываецца ў {{currency}}. Мясцовая сума прыведзена толькі каб вы прыкладна разумелі, колькі гэта."
+    "donateCharged": "Спісанне адбываецца ў {{currency}}. Мясцовая сума прыведзена толькі каб вы прыкладна разумелі, колькі гэта.",
+    "donateHow": "Колькі",
+    "donateWhere": "Куды",
+    "donateWhy": "Навошта наогул гэтая старонка",
+    "donateWhyHint": "У OSB няма рэкламы, няма падпіскі і няма сервера, які трэба ўтрымліваць. Ён каштуе ўнёску за Play Console і вечароў, якія ў яго ідуць. Нічога ў праграме не схавана ад таго, хто не плаціць.",
+    "donateNone": "Ніводнага напрамку яшчэ не наладжана.",
+    "donateMonobankHint": "Слоік monobank. На яго старонцы працуюць і Google Pay, і Apple Pay.",
+    "donateCoffeeHint": "Картка або PayPal. Суму ўводзіш на іх старонцы."
   },
   "data": {
     "importTitle": "Імпарт",
@@ -771,11 +778,12 @@
     "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"
-    }
+    },
+    "atAChosenTime": "У вызначаны вамі час",
+    "anyHourHint": "Пакіньце выключаным — і курсы абновяцца пры першым жа абуджэнні за дзень, калі б яно ні здарылася."
   },
   "errors": {
     "migrationFailed": "Міграцыя базы даных не ўдалася"
