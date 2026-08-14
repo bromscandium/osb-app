@@ -1,11 +1,14 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["src/app/**/*.{ts,tsx}", "tests/**/*.test.ts"],
-  "project": ["src/app/**/*.{ts,tsx}", "src/**/*.{ts,tsx}", "tests/**/*.ts"],
+  "project": [
+    "src/app/**/*.{ts,tsx}",
+    "src/**/*.{ts,tsx}",
+    "tests/**/*.ts",
+    "global.css"
+  ],
   "ignoreDependencies": [
     "@expo/ngrok",
-    "babel-plugin-inline-import",
-    "babel-plugin-module-resolver",
     "babel-plugin-transform-remove-console",
     "expo-updates",
     "react-native-tab-view"
