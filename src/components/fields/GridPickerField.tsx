@@ -6,6 +6,7 @@ import type { OptionSection } from '@/components/choice/OptionList';
 import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import type { IconName } from '@/components/icons/names';
@@ -84,9 +85,7 @@ export const GridPickerField = <T extends string>({
       ) : null}
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
-        <Text variant="heading" className="mb-2">
-          {label}
-        </Text>
+        <OverlayTitle>{label}</OverlayTitle>
 
         {onCreate && createLabel ? (
           <Pressable

@@ -7,6 +7,7 @@ import { Stack } from '@/components/layout/Stack';
 import { Field } from '@/components/fields/Field';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { GridPickerField } from '@/components/fields/GridPickerField';
 import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
@@ -96,9 +97,9 @@ export const BudgetEditor = ({
 
   return (
     <Overlay visible={visible} onClose={onClose}>
-      <Text variant="heading" className="pb-3">
+      <OverlayTitle>
         {form.id ? t('budgets.edit') : t('budgets.new')}
-      </Text>
+      </OverlayTitle>
 
       <OverlayBody>
         <Stack gap="field">

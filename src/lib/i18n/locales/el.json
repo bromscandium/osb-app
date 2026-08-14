@@ -133,7 +133,8 @@
     "receivedHint": "Πόσα έφτασαν στον άλλο λογαριασμό — από εκεί βγαίνει η ισοτιμία.",
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
-    "chosenCount": "Chosen: {{count}}"
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[ΑΝΤΙΓΡΑΦΟ]"
   },
   "accounts": {
     "title": "Λογαριασμοί",
@@ -157,7 +158,16 @@
       "type": "Επιλέξτε είδος.",
       "currency": "Επιλέξτε νόμισμα."
     },
-    "unaccounted": "Χωρίς κατανομή"
+    "unaccounted": "Χωρίς κατανομή",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency"
+    }
   },
   "budgets": {
     "title": "Προϋπολογισμοί",
@@ -653,10 +663,10 @@
     "metalsKeyValid": "Το κλειδί δουλεύει — οι τιμές μετάλλων είναι διαθέσιμες.",
     "metalsKeyInvalid": "Το metals-api απέρριψε αυτό το κλειδί.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Rates are fetched from the network. The frozen rates of old transactions are untouched.",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "Any time",
+    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"

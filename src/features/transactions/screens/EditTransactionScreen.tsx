@@ -83,7 +83,10 @@ const EditTransactionScreen = () => {
           accessibilityRole="button"
           accessibilityLabel={t('transactions.duplicate')}
           onPress={() => {
-            void duplicateTransaction(data.id).then((copy) => {
+            void duplicateTransaction(
+              data.id,
+              t('transactions.duplicateMark'),
+            ).then((copy) => {
               toast(t('transactions.duplicated'), 'success');
               router.replace(`/transaction/${copy}`);
             });

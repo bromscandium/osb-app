@@ -133,7 +133,8 @@
     "receivedHint": "다른 계좌에 들어온 금액입니다. 환율은 여기서 나옵니다.",
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
-    "chosenCount": "Chosen: {{count}}"
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[복제]"
   },
   "accounts": {
     "title": "계정",
@@ -157,7 +158,16 @@
       "type": "종류를 고르세요.",
       "currency": "통화를 고르세요."
     },
-    "unaccounted": "미분류"
+    "unaccounted": "미분류",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency"
+    }
   },
   "budgets": {
     "title": "예산",
@@ -646,10 +656,10 @@
     "metalsKeyValid": "키가 동작합니다. 귀금속 시세를 받을 수 있습니다.",
     "metalsKeyInvalid": "metals-api가 이 키를 거절했습니다.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Rates are fetched from the network. The frozen rates of old transactions are untouched.",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "Any time",
+    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"

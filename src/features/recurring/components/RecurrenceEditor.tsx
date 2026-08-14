@@ -7,6 +7,7 @@ import { Stack } from '@/components/layout/Stack';
 import { Field } from '@/components/fields/Field';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { GridPickerField } from '@/components/fields/GridPickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { ToggleRow } from '@/components/rows/ToggleRow';
@@ -105,9 +106,9 @@ export const RecurrenceEditor = ({
 
   return (
     <Overlay visible={visible} onClose={onClose}>
-      <Text variant="heading" className="pb-3">
+      <OverlayTitle>
         {form.id ? t('recurring.edit') : t('recurring.new')}
-      </Text>
+      </OverlayTitle>
 
       <OverlayBody>
         <Stack gap="field">

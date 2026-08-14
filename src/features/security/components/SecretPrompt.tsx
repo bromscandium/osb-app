@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SecretField } from '@/components/fields/SecretField';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -53,7 +54,7 @@ export const SecretPrompt = ({
       }}
     >
       <Stack gap="field">
-        <Text variant="heading">{title}</Text>
+        <OverlayTitle>{title}</OverlayTitle>
         {hint ? <Text variant="caption">{hint}</Text> : null}
 
         <SecretField

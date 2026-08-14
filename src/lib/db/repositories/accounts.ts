@@ -1,8 +1,9 @@
 import { eq, sql } from 'drizzle-orm';
 
-import { accountTypes, accounts, db, type AccountGroup } from '@/lib/db';
+import { accountTypes, accounts, db } from '@/lib/db';
 import { toMicros } from '@/lib/money';
 import { newId } from '@/lib/id';
+import { OWN_TYPES } from '@/features/accounts/domain/type-names';
 
 export const accountListQuery = db
   .select({
@@ -90,15 +91,12 @@ export const ensureDefaultAccountTypes = async (): Promise<void> => {
   const existing = await db.select().from(accountTypes).limit(1);
   if (existing.length > 0) return;
 
-  const defaults: { name: string; group: AccountGroup; icon: string }[] = [
-    { name: 'Cash', group: 'asset', icon: 'Wallet' },
-    { name: 'Bank', group: 'asset', icon: 'Landmark' },
-    { name: 'Savings', group: 'asset', icon: 'Wallet' },
-    { name: 'Credit card', group: 'liability', icon: 'Wallet' },
-    { name: 'Loans', group: 'liability', icon: 'Wallet' },
-  ];
-
-  await db
-    .insert(accountTypes)
-    .values(defaults.map((type, index) => ({ ...type, sortOrder: index })));
+  await db.insert(accountTypes).values(
+    OWN_TYPES.map((type, index) => ({
+      name: type.name,
+      group: type.group,
+      icon: type.icon,
+      sortOrder: index,
+    })),
+  );
 };

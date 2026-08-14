@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { SecretField } from '@/components/fields/SecretField';
 import { Stack } from '@/components/layout/Stack';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
@@ -48,7 +49,7 @@ export const PassphrasePrompt = ({
       }}
     >
       <Stack gap="field">
-        <Text variant="heading">{t('backup.passphrase')}</Text>
+        <OverlayTitle>{t('backup.passphrase')}</OverlayTitle>
         <Text variant="caption">
           {t('backup.passphraseHint', { count: MIN_PASSPHRASE })}
         </Text>

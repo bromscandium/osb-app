@@ -3,7 +3,6 @@ import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/config/spacing';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -15,14 +14,13 @@ interface Props {
   onClear: () => void;
 }
 
-export const SelectionBar = ({
-  count,
+export const SelectionActions = ({
   busy,
   onSelectAll,
   onDuplicate,
   onDelete,
   onClear,
-}: Props) => {
+}: Omit<Props, 'count'>) => {
   const { t } = useTranslation();
   const theme = useTheme();
 
@@ -44,17 +42,19 @@ export const SelectionBar = ({
   );
 
   return (
-    <View
-      className={`flex-row items-center gap-1 border-b border-border bg-card py-2 ${LAYOUT.screenX}`}
-    >
-      <Text variant="label" className="flex-1">
-        {t('transactions.chosenCount', { count })}
-      </Text>
-
+    <View className="flex-row items-center">
       {action(t('common.selectAll'), 'CopyCheck', onSelectAll)}
       {action(t('transactions.duplicate'), 'Copy', onDuplicate)}
       {action(t('common.delete'), 'Trash2', onDelete, theme.destructive)}
       {action(t('common.cancel'), 'X', onClear)}
     </View>
+  );
+};
+
+export const SelectionCount = ({ count }: { count: number }) => {
+  const { t } = useTranslation();
+
+  return (
+    <Text variant="label">{t('transactions.chosenCount', { count })}</Text>
   );
 };

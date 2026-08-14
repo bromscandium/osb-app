@@ -21,6 +21,7 @@ import {
   type ExportOutcome,
 } from '@/features/data/domain/destination';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { importBluecoins } from '@/features/data/domain/importer';
 import { pickDatabase } from '@/features/data/domain/staging';
 import {
@@ -125,9 +126,7 @@ export const TransferPanel = () => {
   return (
     <>
       <Overlay visible={pending !== null} onClose={() => setPending(null)}>
-        <Text variant="heading" className="mb-3">
-          {t('data.exportDestination')}
-        </Text>
+        <OverlayTitle>{t('data.exportDestination')}</OverlayTitle>
 
         <Stack gap="field">
           {exportDestinations.map((destination) => (

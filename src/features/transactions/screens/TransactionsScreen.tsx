@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useToast } from '@/components/overlays/Toast';
 import { View } from 'react-native';
 
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
@@ -20,7 +21,7 @@ import {
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
 import { useTransactionPage } from '../hooks/useTransactionPage';
-import { SelectionBar } from '../components/SelectionBar';
+import { SelectionActions, SelectionCount } from '../components/Selection';
 import { choosing, isChosen, toggled, withAll } from '../domain/selection';
 import {
   deleteTransaction,
@@ -42,14 +43,17 @@ const TransactionsScreen = () => {
   const setFilter = useFilterStore((state) => state.setFilter);
   const patchFilter = useFilterStore((state) => state.patch);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const toast = useToast();
   const [chosen, setChosen] = useState<string[]>([]);
   const [working, setWorking] = useState(false);
 
-  const act = async (task: (id: string) => Promise<unknown>) => {
+  const act = async (task: (id: string) => Promise<unknown>, done: string) => {
     setWorking(true);
 
     try {
       for (const id of chosen) await task(id);
+
+      toast(done, 'success');
       setChosen([]);
     } finally {
       setWorking(false);
@@ -92,10 +96,9 @@ const TransactionsScreen = () => {
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('index'))}
-      headerBelow={
+      action={
         choosing(chosen) ? (
-          <SelectionBar
-            count={chosen.length}
+          <SelectionActions
             busy={working}
             onSelectAll={() =>
               setChosen(
@@ -105,11 +108,22 @@ const TransactionsScreen = () => {
                 ),
               )
             }
-            onDuplicate={() => void act(duplicateTransaction)}
-            onDelete={() => void act(deleteTransaction)}
+            onDuplicate={() =>
+              void act(
+                (id) =>
+                  duplicateTransaction(id, t('transactions.duplicateMark')),
+                t('transactions.duplicated'),
+              )
+            }
+            onDelete={() =>
+              void act(deleteTransaction, t('transactions.deleted'))
+            }
             onClear={() => setChosen([])}
           />
         ) : null
+      }
+      headerBelow={
+        choosing(chosen) ? <SelectionCount count={chosen.length} /> : null
       }
     >
       {loading ? (

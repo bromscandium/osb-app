@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
@@ -116,9 +117,7 @@ export const TimeField = ({
       </Pressable>
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
-        <Text variant="heading" className="pb-1">
-          {label}
-        </Text>
+        <OverlayTitle>{label}</OverlayTitle>
 
         <Text variant="caption" className="pb-3">
           {formatTime(chosen, locale, { clock, timeZone })}

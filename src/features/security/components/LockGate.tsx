@@ -162,7 +162,7 @@ export const LockGate = ({ children }: Props) => {
         </Animated.View>
       </View>
 
-      <View className="flex-row items-center gap-3 py-4">
+      <View className="py-4">
         <Pressable
           accessibilityRole="link"
           accessibilityLabel={AUTHOR_URL}
@@ -177,10 +177,6 @@ export const LockGate = ({ children }: Props) => {
             </Text>
           </Text>
         </Pressable>
-
-        <Text variant="caption" numberOfLines={2} className="flex-1 text-right">
-          {t('security.waitHint')}
-        </Text>
       </View>
     </View>
   );

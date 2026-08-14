@@ -9,7 +9,9 @@ import { ColorField } from '@/components/fields/ColorField';
 import { FormActions } from '@/components/rows/FormActions';
 import { Field } from '@/components/fields/Field';
 import { IconField } from '@/components/fields/IconField';
+import { GridPickerField } from '@/components/fields/GridPickerField';
 import { PickerField } from '@/components/fields/PickerField';
+import { typeLabel } from '@/features/accounts/domain/type-names';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { parseAmountInput } from '@/lib/money';
@@ -60,14 +62,20 @@ export const AccountForm = ({
   const { data: typeRows } = useLiveQuery(accountTypeListQuery);
   const currencyOptions = useCurrencyOptions();
 
-  const typeOptions = useMemo(
-    () =>
-      (typeRows ?? []).map((type) => ({
-        value: type.id,
-        label: type.name,
-        hint: type.group,
-      })),
-    [typeRows],
+  const typeSections = useMemo(
+    () => [
+      {
+        key: 'types',
+        title: t('accounts.type'),
+        data: (typeRows ?? []).map((type) => ({
+          value: type.id,
+          label: typeLabel(type.name, t),
+          icon: type.icon,
+          color: null,
+        })),
+      },
+    ],
+    [typeRows, t],
   );
 
   const update = <K extends keyof AccountFormState>(
@@ -78,7 +86,7 @@ export const AccountForm = ({
     setErrors((current) => ({ ...current, [key]: '' }));
   };
 
-  const typeId = form.typeId ?? typeOptions[0]?.value ?? null;
+  const typeId = form.typeId ?? typeSections[0]?.data[0]?.value ?? null;
   const currency = form.currency ?? currencyOptions[0]?.value ?? null;
   const color = isEntityColor(form.color)
     ? form.color
@@ -121,13 +129,14 @@ export const AccountForm = ({
             error={errors.name}
           />
 
-          <PickerField
+          <GridPickerField
             label={t('accounts.type')}
             placeholder={t('accounts.type')}
-            options={typeOptions}
+            sections={typeSections}
             value={typeId}
             onChange={(value) => update('typeId', value)}
             error={errors.typeId}
+            fallbackIcon="Wallet"
           />
 
           <PickerField

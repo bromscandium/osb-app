@@ -133,7 +133,8 @@
     "receivedHint": "Cuánto llegó a la otra cuenta: de ahí sale el tipo de cambio.",
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
-    "chosenCount": "Chosen: {{count}}"
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[DUPLICADO]"
   },
   "accounts": {
     "title": "Cuentas",
@@ -157,7 +158,16 @@
       "type": "Elige un tipo.",
       "currency": "Elige una moneda."
     },
-    "unaccounted": "Sin asignar"
+    "unaccounted": "Sin asignar",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency"
+    }
   },
   "budgets": {
     "title": "Presupuestos",
@@ -660,10 +670,10 @@
     "metalsKeyValid": "La clave funciona: los precios de los metales están disponibles.",
     "metalsKeyInvalid": "metals-api rechazó esta clave.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Rates are fetched from the network. The frozen rates of old transactions are untouched.",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "Any time",
+    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"

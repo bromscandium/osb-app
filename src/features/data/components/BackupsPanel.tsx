@@ -5,6 +5,7 @@ import { View } from 'react-native';
 
 import { BusyOverlay } from '@/components/overlays/BusyOverlay';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { useToast } from '@/components/overlays/Toast';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
@@ -174,9 +175,7 @@ export const BackupsPanel = () => {
       />
 
       <Overlay visible={sharing !== null} onClose={() => setSharing(null)}>
-        <Text variant="heading" className="mb-3">
-          {t('data.exportDestination')}
-        </Text>
+        <OverlayTitle>{t('data.exportDestination')}</OverlayTitle>
 
         <Stack gap="field">
           {exportDestinations.map((destination) => (

@@ -133,7 +133,8 @@
     "receivedHint": "दूसरे खाते में कितना आया — दर इसी से निकलती है।",
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
-    "chosenCount": "Chosen: {{count}}"
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[डुप्लिकेट]"
   },
   "accounts": {
     "title": "खाते",
@@ -157,7 +158,16 @@
       "type": "एक प्रकार चुनें।",
       "currency": "एक मुद्रा चुनें।"
     },
-    "unaccounted": "बिना हिसाब"
+    "unaccounted": "बिना हिसाब",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency"
+    }
   },
   "budgets": {
     "title": "बजट",
@@ -653,10 +663,10 @@
     "metalsKeyValid": "कुंजी काम करती है — धातुओं के भाव उपलब्ध हैं।",
     "metalsKeyInvalid": "metals-api ने यह कुंजी नहीं मानी।",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Rates are fetched from the network. The frozen rates of old transactions are untouched.",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
     "refreshAt": "Not before",
     "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
-    "anyHour": "Any time",
+    "anyHour": "On the first wake-up",
     "modes": {
       "manual": "By hand",
       "daily": "Daily"

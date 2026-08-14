@@ -4,6 +4,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 
 import { OptionList, type Option } from '@/components/choice/OptionList';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
@@ -71,9 +72,7 @@ export const PickerField = <T extends string>({
       ) : null}
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
-        <Text variant="heading" className="mb-2">
-          {label}
-        </Text>
+        <OverlayTitle>{label}</OverlayTitle>
         {onCreate && createLabel ? (
           <Pressable
             accessibilityRole="button"

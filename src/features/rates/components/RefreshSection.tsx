@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 
+import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
@@ -12,15 +12,7 @@ import {
 } from '@/features/rates/domain/refresh-hour';
 import { rateModes, useRatesStore } from '@/store/rates';
 
-const EVERY_HOURS = 3;
-
-const hours = [
-  ANY_HOUR,
-  ...Array.from(
-    { length: HOURS_IN_DAY / EVERY_HOURS },
-    (_, at) => at * EVERY_HOURS,
-  ),
-];
+const ANY = 'any';
 
 export const RefreshSection = () => {
   const { t, i18n } = useTranslation();
@@ -29,6 +21,14 @@ export const RefreshSection = () => {
   const hour = useRatesStore((state) => state.hour);
   const setMode = useRatesStore((state) => state.setMode);
   const setHour = useRatesStore((state) => state.setHour);
+
+  const options = [
+    { value: ANY, label: t('currency.anyHour') },
+    ...Array.from({ length: HOURS_IN_DAY }, (_, at) => ({
+      value: String(at),
+      label: hourLabel(at, i18n.language),
+    })),
+  ];
 
   return (
     <Section
@@ -47,29 +47,15 @@ export const RefreshSection = () => {
 
         {mode === 'daily' ? (
           <Stack gap="inline">
-            <Text variant="label">{t('currency.refreshAt')}</Text>
-
-            <View className="flex-row flex-wrap gap-2">
-              {hours.map((value) => {
-                const chosen = value === hour;
-
-                return (
-                  <Text
-                    key={value}
-                    variant="label"
-                    tone={chosen ? 'primary' : 'muted'}
-                    onPress={() => void setHour(value)}
-                    className={`rounded-full border px-3 py-2 ${
-                      chosen ? 'border-primary bg-secondary' : 'border-border'
-                    }`}
-                  >
-                    {value === ANY_HOUR
-                      ? t('currency.anyHour')
-                      : hourLabel(value, i18n.language)}
-                  </Text>
-                );
-              })}
-            </View>
+            <PickerField
+              label={t('currency.refreshAt')}
+              placeholder={t('currency.anyHour')}
+              options={options}
+              value={hour === ANY_HOUR ? ANY : String(hour)}
+              onChange={(value) =>
+                void setHour(value === ANY ? ANY_HOUR : Number(value))
+              }
+            />
 
             <Text variant="caption">{t('currency.refreshAtHint')}</Text>
           </Stack>

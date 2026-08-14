@@ -5,8 +5,8 @@ import { Segmented } from '@/components/choice/Segmented';
 import { Field } from '@/components/fields/Field';
 import { PickerField } from '@/components/fields/PickerField';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { EntityFormActions } from '@/components/rows/EntityFormActions';
-import { Text } from '@/components/ui/Text';
 import type { CategoryOption } from '@/features/categories/domain/tree';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { NO_CATEGORY, type PayeeDraft } from '../domain/draft';
@@ -44,9 +44,9 @@ export const PayeeEditor = ({
     <Overlay visible={draft !== null} onClose={onClose}>
       {draft ? (
         <Stack gap="field">
-          <Text variant="heading">
+          <OverlayTitle>
             {draft.id ? t('payees.edit') : t('payees.new')}
-          </Text>
+          </OverlayTitle>
 
           <Field
             label={t('payees.name')}

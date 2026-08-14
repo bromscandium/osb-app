@@ -8,6 +8,7 @@ import { TabPager } from '@/components/choice/TabPager';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Stack } from '@/components/layout/Stack';
 import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
@@ -60,7 +61,7 @@ const ApiKeysScreen = () => {
     >
       <Overlay visible={explaining} onClose={() => setExplaining(false)}>
         <Stack gap="inline">
-          <Text variant="heading">{t('apiKeys.about')}</Text>
+          <OverlayTitle>{t('apiKeys.about')}</OverlayTitle>
           <Text variant="caption">{t('apiKeys.aboutBody')}</Text>
         </Stack>
       </Overlay>

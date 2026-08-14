@@ -236,7 +236,10 @@ export const createTransaction = async (
   return id;
 };
 
-export const duplicateTransaction = async (id: string): Promise<string> => {
+export const duplicateTransaction = async (
+  id: string,
+  mark: string | null = null,
+): Promise<string> => {
   const [row] = await db
     .select()
     .from(transactions)
@@ -251,6 +254,7 @@ export const duplicateTransaction = async (id: string): Promise<string> => {
     ...row,
     id: copy,
     createdAt: nowIso(),
+    note: mark === null ? row.note : `${row.note ?? ''} ${mark}`.trim(),
     transferGroupId: row.transferGroupId === null ? null : newId(),
   });
 

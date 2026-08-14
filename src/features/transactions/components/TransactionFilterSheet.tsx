@@ -7,6 +7,7 @@ import { Stack } from '@/components/layout/Stack';
 import { ChipGroup } from '@/components/choice/ChipGroup';
 import { Field } from '@/components/fields/Field';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -43,9 +44,7 @@ export const TransactionFilterSheet = ({
   return (
     <Overlay visible={visible} onClose={onClose}>
       <View className="mb-4 flex-row items-center">
-        <Text variant="heading" className="flex-1">
-          {t('transactions.filters')}
-        </Text>
+        <OverlayTitle>{t('transactions.filters')}</OverlayTitle>
         {count > 0 ? (
           <Text variant="label" tone="primary">
             {count}

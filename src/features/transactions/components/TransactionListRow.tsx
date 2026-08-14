@@ -38,7 +38,7 @@ const TransactionRowView = ({
     onPress={onPress}
     onLongPress={onLongPress}
     className={cn(
-      'flex-row items-center rounded-lg py-3 active:opacity-70',
+      'flex-row items-center py-3 active:opacity-70',
       LAYOUT.inlineGap,
       chosen && 'bg-secondary',
     )}
