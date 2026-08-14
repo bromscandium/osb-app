@@ -14,11 +14,9 @@ import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import type { BudgetStage } from '@/features/budgets/domain/alerts';
 import { createBackup } from '@/features/data/domain/backups';
-import {
-  asBackupDays,
-  dueForBackup,
-  type BackgroundReport,
-} from './domain/jobs';
+import { asRhythm, dueForBackup, type BackgroundReport } from './domain/jobs';
+import { heldPassword } from '@/features/data/domain/backup-password';
+import { uploadIfWanted } from '@/features/cloud/domain/upload';
 
 const SEEN = 'budgets.seenStages';
 const AUTO_BACKUP = 'background.autoBackup';
@@ -83,12 +81,13 @@ const checkBudgets = async (now: Date): Promise<number> => {
 };
 
 const keepACopy = async (now: Date): Promise<boolean> => {
-  const days = asBackupDays(await readSetting(AUTO_BACKUP));
+  const rhythm = asRhythm(await readSetting(AUTO_BACKUP));
 
-  if (!dueForBackup(await readSetting(LAST_BACKUP), now, days)) return false;
+  if (!dueForBackup(await readSetting(LAST_BACKUP), now, rhythm)) return false;
 
-  await createBackup(null);
+  await createBackup(await heldPassword());
   await writeSetting(LAST_BACKUP, now.toISOString());
+  await uploadIfWanted(now);
 
   return true;
 };

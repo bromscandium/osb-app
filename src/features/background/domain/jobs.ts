@@ -42,33 +42,72 @@ export const backgroundJobList: BackgroundJobEntry[] = [
   },
 ];
 
-export const BACKUP_OFF = 0;
-export const BACKUP_DAYS_MIN = 1;
-export const BACKUP_DAYS_MAX = 365;
-export const BACKUP_DAYS_DEFAULT = 7;
+export const rhythmUnits = ['hour', 'day', 'week'] as const;
+export type RhythmUnit = (typeof rhythmUnits)[number];
 
-export const asBackupDays = (value: string | number | null): number => {
-  const days = Math.floor(Number(value));
+export interface Rhythm {
+  every: number;
+  unit: RhythmUnit;
+}
 
-  if (!Number.isFinite(days) || days <= 0) return BACKUP_OFF;
+export const RHYTHM_OFF: Rhythm = { every: 0, unit: 'day' };
+export const RHYTHM_DEFAULT: Rhythm = { every: 1, unit: 'week' };
 
-  return Math.min(BACKUP_DAYS_MAX, Math.max(BACKUP_DAYS_MIN, days));
+const HOUR_MS = 3_600_000;
+
+export const UNIT_MS: Record<RhythmUnit, number> = {
+  hour: HOUR_MS,
+  day: 24 * HOUR_MS,
+  week: 7 * 24 * HOUR_MS,
 };
 
-const DAY_MS = 86_400_000;
+export const UNIT_LABELS: Record<RhythmUnit, TranslationKey> = {
+  hour: 'backup.everyHours',
+  day: 'backup.everyDays',
+  week: 'backup.everyWeeks',
+};
+
+const MOST: Record<RhythmUnit, number> = { hour: 24 * 7, day: 365, week: 52 };
+
+export const clampEvery = (every: number, unit: RhythmUnit): number =>
+  Math.min(MOST[unit], Math.max(1, Math.floor(every)));
+
+export const rhythmOff = (rhythm: Rhythm): boolean => rhythm.every <= 0;
+
+export const asRhythm = (stored: string | number | null): Rhythm => {
+  const text = String(stored ?? '').trim();
+
+  if (text.length === 0) return RHYTHM_OFF;
+
+  const [count = '', named = ''] = text.split(':');
+  const unit = rhythmUnits.find((value) => value === named) ?? 'day';
+  const every = Math.floor(Number(count));
+
+  if (!Number.isFinite(every) || every <= 0) return RHYTHM_OFF;
+
+  return { every: clampEvery(every, unit), unit };
+};
+
+export const rhythmText = (rhythm: Rhythm): string =>
+  rhythmOff(rhythm)
+    ? String(RHYTHM_OFF.every)
+    : `${clampEvery(rhythm.every, rhythm.unit)}:${rhythm.unit}`;
+
+export const rhythmMs = (rhythm: Rhythm): number =>
+  clampEvery(rhythm.every, rhythm.unit) * UNIT_MS[rhythm.unit];
 
 export const dueForBackup = (
   lastAt: string | null,
   now: Date,
-  days: number,
+  rhythm: Rhythm,
 ): boolean => {
-  if (asBackupDays(days) === BACKUP_OFF) return false;
+  if (rhythmOff(rhythm)) return false;
   if (!lastAt) return true;
 
   const last = Date.parse(lastAt);
   if (!Number.isFinite(last)) return true;
 
-  return now.getTime() - last >= asBackupDays(days) * DAY_MS;
+  return now.getTime() - last >= rhythmMs(rhythm);
 };
 
 export const MINIMUM_INTERVAL_MINUTES = 15;

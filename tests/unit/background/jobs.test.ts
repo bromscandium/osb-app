@@ -2,9 +2,11 @@ import { describe, expect, it } from 'bun:test';
 
 import {
   anyDuty,
-  asBackupDays,
-  BACKUP_DAYS_MAX,
-  BACKUP_OFF,
+  asRhythm,
+  RHYTHM_OFF,
+  rhythmMs,
+  rhythmOff,
+  rhythmText,
   backgroundJobList,
   didSomething,
   dueForBackup,
@@ -68,38 +70,75 @@ describe('duties', () => {
   });
 });
 
-describe('asBackupDays', () => {
-  it('takes any number of days it is given', () => {
-    expect(asBackupDays(3)).toBe(3);
-    expect(asBackupDays('14')).toBe(14);
+describe('asRhythm', () => {
+  it('reads what it wrote', () => {
+    expect(asRhythm(rhythmText({ every: 3, unit: 'hour' }))).toEqual({
+      every: 3,
+      unit: 'hour',
+    });
+    expect(asRhythm(rhythmText({ every: 2, unit: 'week' }))).toEqual({
+      every: 2,
+      unit: 'week',
+    });
+  });
+
+  it('reads a bare number the way it was written before there were units', () => {
+    expect(asRhythm('7')).toEqual({ every: 7, unit: 'day' });
+    expect(asRhythm(14)).toEqual({ every: 14, unit: 'day' });
   });
 
   it('reads nothing, nonsense and zero as off', () => {
-    expect(asBackupDays(null)).toBe(BACKUP_OFF);
-    expect(asBackupDays('soon')).toBe(BACKUP_OFF);
-    expect(asBackupDays(0)).toBe(BACKUP_OFF);
-    expect(asBackupDays(-5)).toBe(BACKUP_OFF);
+    expect(rhythmOff(asRhythm(null))).toBe(true);
+    expect(rhythmOff(asRhythm('soon'))).toBe(true);
+    expect(rhythmOff(asRhythm(0))).toBe(true);
+    expect(rhythmOff(asRhythm('-5:day'))).toBe(true);
   });
 
-  it('will not be asked to wait longer than a year', () => {
-    expect(asBackupDays(4000)).toBe(BACKUP_DAYS_MAX);
+  it('falls back to days when the unit is not one it knows', () => {
+    expect(asRhythm('3:fortnight')).toEqual({ every: 3, unit: 'day' });
+  });
+
+  it('will not be asked to wait longer than each unit allows', () => {
+    expect(asRhythm('4000:day').every).toBe(365);
+    expect(asRhythm('4000:hour').every).toBe(24 * 7);
+    expect(asRhythm('4000:week').every).toBe(52);
+  });
+});
+
+describe('rhythmMs', () => {
+  it('measures each unit in the milliseconds it is worth', () => {
+    expect(rhythmMs({ every: 1, unit: 'hour' })).toBe(3_600_000);
+    expect(rhythmMs({ every: 1, unit: 'day' })).toBe(86_400_000);
+    expect(rhythmMs({ every: 2, unit: 'week' })).toBe(2 * 604_800_000);
   });
 });
 
 describe('dueForBackup', () => {
   const now = new Date('2026-08-14T12:00:00.000Z');
+  const weekly = { every: 1, unit: 'week' } as const;
 
   it('is due when there has never been one', () => {
-    expect(dueForBackup(null, now, 7)).toBe(true);
-    expect(dueForBackup('not a date', now, 7)).toBe(true);
+    expect(dueForBackup(null, now, weekly)).toBe(true);
+    expect(dueForBackup('not a date', now, weekly)).toBe(true);
   });
 
-  it('waits out the days it was given', () => {
-    expect(dueForBackup('2026-08-11T12:00:00.000Z', now, 7)).toBe(false);
-    expect(dueForBackup('2026-08-11T12:00:00.000Z', now, 3)).toBe(true);
+  it('waits out the interval it was given', () => {
+    expect(dueForBackup('2026-08-11T12:00:00.000Z', now, weekly)).toBe(false);
+    expect(
+      dueForBackup('2026-08-11T12:00:00.000Z', now, { every: 3, unit: 'day' }),
+    ).toBe(true);
+  });
+
+  it('comes due within a day when the interval is hours', () => {
+    expect(
+      dueForBackup('2026-08-14T09:00:00.000Z', now, { every: 2, unit: 'hour' }),
+    ).toBe(true);
+    expect(
+      dueForBackup('2026-08-14T11:30:00.000Z', now, { every: 2, unit: 'hour' }),
+    ).toBe(false);
   });
 
   it('never comes due when it is off', () => {
-    expect(dueForBackup(null, now, BACKUP_OFF)).toBe(false);
+    expect(dueForBackup(null, now, RHYTHM_OFF)).toBe(false);
   });
 });

@@ -3,17 +3,23 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { Segmented } from '@/components/choice/Segmented';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { Input } from '@/components/ui/Input';
 import { Switch } from '@/components/ui/Switch';
 import { Text } from '@/components/ui/Text';
 import {
-  asBackupDays,
-  BACKUP_DAYS_DEFAULT,
-  BACKUP_OFF,
+  clampEvery,
+  RHYTHM_DEFAULT,
+  RHYTHM_OFF,
+  rhythmOff,
+  rhythmUnits,
+  UNIT_LABELS,
+  type RhythmUnit,
 } from '@/features/background/domain/jobs';
-import { backupDays, setBackupDays } from '@/features/background/register';
+import { backupRhythm, setBackupRhythm } from '@/features/background/register';
+import { heldPassword } from '@/features/data/domain/backup-password';
 
 const KEY = ['background', 'rhythm'];
 
@@ -21,17 +27,32 @@ export const RhythmSection = () => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
 
-  const { data: days } = useQuery({ queryKey: KEY, queryFn: backupDays });
+  const { data } = useQuery({ queryKey: KEY, queryFn: backupRhythm });
+  const { data: password } = useQuery({
+    queryKey: ['backup', 'password'],
+    queryFn: heldPassword,
+  });
   const [typed, setTyped] = useState<string | null>(null);
 
-  const refresh = () => queryClient.invalidateQueries({ queryKey: KEY });
-  const current = days ?? BACKUP_OFF;
-  const on = current !== BACKUP_OFF;
-  const shown = typed ?? String(on ? current : BACKUP_DAYS_DEFAULT);
+  const rhythm = data ?? RHYTHM_OFF;
+  const on = !rhythmOff(rhythm);
+  const unit = on ? rhythm.unit : RHYTHM_DEFAULT.unit;
+  const shown = typed ?? String(on ? rhythm.every : RHYTHM_DEFAULT.every);
+  const sealed = (password ?? '').length > 0;
 
-  const keep = (value: number) => {
+  const keep = (every: number, chosen: RhythmUnit) => {
     setTyped(null);
-    void setBackupDays(value).then(refresh);
+    void setBackupRhythm({ every, unit: chosen }).then(() =>
+      queryClient.invalidateQueries({ queryKey: KEY }),
+    );
+  };
+
+  const asEvery = (value: string, chosen: RhythmUnit): number => {
+    const every = Math.floor(Number(value));
+
+    return Number.isFinite(every) && every > 0
+      ? clampEvery(every, chosen)
+      : RHYTHM_DEFAULT.every;
   };
 
   return (
@@ -39,7 +60,7 @@ export const RhythmSection = () => {
       <Stack gap="inline">
         <View className="flex-row items-center gap-3">
           <Text variant="label" className="flex-1">
-            {t('backup.everyDays')}
+            {t(UNIT_LABELS[unit])}
           </Text>
 
           <View className="w-20">
@@ -49,25 +70,38 @@ export const RhythmSection = () => {
               keyboardType="number-pad"
               maxLength={3}
               onChangeText={setTyped}
-              onBlur={() => {
-                const chosen = asBackupDays(typed ?? shown);
-
-                keep(chosen === BACKUP_OFF ? BACKUP_DAYS_DEFAULT : chosen);
-              }}
+              onBlur={() => keep(asEvery(typed ?? shown, unit), unit)}
             />
           </View>
 
           <Switch
             value={on}
             onValueChange={(value) =>
-              keep(
-                value ? asBackupDays(shown) || BACKUP_DAYS_DEFAULT : BACKUP_OFF,
-              )
+              value
+                ? keep(asEvery(shown, unit), unit)
+                : keep(RHYTHM_OFF.every, unit)
             }
           />
         </View>
 
+        <Segmented
+          value={unit}
+          onChange={(chosen) => {
+            if (on) keep(asEvery(shown, chosen), chosen);
+          }}
+          options={rhythmUnits.map((value) => ({
+            value,
+            label: t(`backup.unit.${value}`),
+          }))}
+        />
+
         <Text variant="caption">{t('backup.rhythmHint')}</Text>
+
+        {on ? (
+          <Text variant="caption" tone={sealed ? 'muted' : 'destructive'}>
+            {t(sealed ? 'backup.rhythmSealed' : 'backup.rhythmUnsealed')}
+          </Text>
+        ) : null}
       </Stack>
     </Section>
   );

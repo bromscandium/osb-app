@@ -6,11 +6,13 @@ import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import {
   anyDuty,
-  asBackupDays,
-  BACKUP_OFF,
+  asRhythm,
   didSomething,
   MINIMUM_INTERVAL_MINUTES,
+  rhythmOff,
+  rhythmText,
   type BackgroundDuties,
+  type Rhythm,
 } from './domain/jobs';
 import { runBackgroundWork } from './runner';
 
@@ -46,19 +48,19 @@ export const lastBackgroundRun = (): Promise<string | null> =>
 export const lastBackgroundWork = (): Promise<string | null> =>
   readSetting(LAST_WORK);
 
-export const backupDays = async (): Promise<number> =>
-  asBackupDays(await readSetting(AUTO_BACKUP));
+export const backupRhythm = async (): Promise<Rhythm> =>
+  asRhythm(await readSetting(AUTO_BACKUP));
 
 export const backgroundDuties = async (): Promise<BackgroundDuties> => {
-  const [days, mode, prefs, recurrences] = await Promise.all([
-    backupDays(),
+  const [rhythm, mode, prefs, recurrences] = await Promise.all([
+    backupRhythm(),
     readSetting(RATES_MODE),
     loadNoticePrefs(),
     recurrenceListQuery,
   ]);
 
   return {
-    backups: days !== BACKUP_OFF,
+    backups: !rhythmOff(rhythm),
     recurring: recurrences.some((row) => row.autoPost),
     budgets: prefs.budgetNear.system || prefs.budgetOver.system,
     rates: mode === 'daily',
@@ -78,7 +80,7 @@ export const syncBackgroundTask = async (): Promise<void> => {
   if (!wanted && registered) await BackgroundTask.unregisterTaskAsync(TASK);
 };
 
-export const setBackupDays = async (days: number): Promise<void> => {
-  await writeSetting(AUTO_BACKUP, String(asBackupDays(days)));
+export const setBackupRhythm = async (rhythm: Rhythm): Promise<void> => {
+  await writeSetting(AUTO_BACKUP, rhythmText(rhythm));
   await syncBackgroundTask();
 };
