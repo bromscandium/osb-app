@@ -698,7 +698,7 @@
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
     "folderForget": "Forget the folder",
-    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "folderRefused": "Thư mục đã từ chối: {{why}}",
     "passwordTitle": "Backup password",
     "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
     "passwordSet": "Password saved",

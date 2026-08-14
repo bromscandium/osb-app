@@ -705,7 +705,7 @@
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
     "folderForget": "Forget the folder",
-    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "folderRefused": "Ο φάκελος αρνήθηκε: {{why}}",
     "passwordTitle": "Backup password",
     "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
     "passwordSet": "Password saved",

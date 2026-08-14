@@ -719,7 +719,7 @@
     "folderChoose": "Обрати теку",
     "folderChange": "Змінити теку",
     "folderForget": "Забути теку",
-    "folderRefused": "Тека відмовила: {{why}}. Обери її ще раз.",
+    "folderRefused": "Тека відмовила: {{why}}",
     "passwordTitle": "Пароль копій",
     "passwordHint": "Один пароль на всі копії. Його питають раз, далі копії закриваються ним самі.",
     "passwordSet": "Пароль збережено",
