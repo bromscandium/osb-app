@@ -643,7 +643,12 @@
     "madeByPrefix": "制作者：",
     "openSite": "作品集",
     "contact": "联系",
-    "writeToAuthor": "写信给作者"
+    "writeToAuthor": "写信给作者",
+    "donate": "Support the work",
+    "donateHint": "OSB is free, has no adverts and sends nothing anywhere. If it is useful, this is how to say so.",
+    "donateLocal": "About {{local}} where you are",
+    "donateTypeIn": "Type the amount on their page",
+    "donateCharged": "You are charged in {{currency}}. The local figure is only there so you know roughly what it is worth."
   },
   "data": {
     "importTitle": "导入",

@@ -643,7 +643,12 @@
     "madeByPrefix": "만든이: ",
     "openSite": "포트폴리오",
     "contact": "연락처",
-    "writeToAuthor": "만든이에게 쓰기"
+    "writeToAuthor": "만든이에게 쓰기",
+    "donate": "Support the work",
+    "donateHint": "OSB is free, has no adverts and sends nothing anywhere. If it is useful, this is how to say so.",
+    "donateLocal": "About {{local}} where you are",
+    "donateTypeIn": "Type the amount on their page",
+    "donateCharged": "You are charged in {{currency}}. The local figure is only there so you know roughly what it is worth."
   },
   "data": {
     "importTitle": "가져오기",

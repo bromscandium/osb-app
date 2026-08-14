@@ -661,7 +661,12 @@
     "madeByPrefix": "Vytvořil ",
     "openSite": "Portfolio",
     "contact": "Kontakt",
-    "writeToAuthor": "Napsat autorovi"
+    "writeToAuthor": "Napsat autorovi",
+    "donate": "Support the work",
+    "donateHint": "OSB is free, has no adverts and sends nothing anywhere. If it is useful, this is how to say so.",
+    "donateLocal": "About {{local}} where you are",
+    "donateTypeIn": "Type the amount on their page",
+    "donateCharged": "You are charged in {{currency}}. The local figure is only there so you know roughly what it is worth."
   },
   "data": {
     "importTitle": "Import",
