@@ -1,35 +1,33 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
+import { Icon } from '@/components/icons/Icon';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
-import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Text } from '@/components/ui/Text';
-import { backgroundJobList } from '../domain/jobs';
+import { useTheme } from '@/lib/theme';
+import { anyDuty, backgroundJobList } from '../domain/jobs';
 import {
-  autoBackupEnabled,
   backgroundAvailable,
-  backgroundEnabled,
+  backgroundDuties,
   lastBackgroundRun,
   lastBackgroundWork,
-  setAutoBackup,
-  setBackgroundEnabled,
 } from '../register';
 
 const KEY = ['background', 'state'];
 
 export const BackgroundSection = () => {
   const { t, i18n } = useTranslation();
-  const queryClient = useQueryClient();
+  const theme = useTheme();
 
   const { data } = useQuery({
     queryKey: KEY,
     queryFn: async () => ({
       available: await backgroundAvailable(),
-      enabled: await backgroundEnabled(),
+      duties: await backgroundDuties(),
       lastRun: await lastBackgroundRun(),
       lastWork: await lastBackgroundWork(),
-      autoBackup: await autoBackupEnabled(),
     }),
   });
 
@@ -43,55 +41,57 @@ export const BackgroundSection = () => {
 
   const when = moment(data?.lastRun);
   const worked = moment(data?.lastWork);
+  const duties = data?.duties;
+  const working = duties ? anyDuty(duties) : false;
 
   return (
-    <Section title={t('background.title')} hint={t('background.hint')}>
-      <Stack gap="field">
-        <ToggleRow
-          label={t('background.enable')}
-          hint={
-            data?.available === false
-              ? t('background.unavailable')
-              : t('background.enableHint')
-          }
-          value={data?.enabled ?? false}
-          disabled={data?.available === false}
-          onValueChange={(value) => {
-            void setBackgroundEnabled(value).then(() =>
-              queryClient.invalidateQueries({ queryKey: KEY }),
+    <Stack>
+      <Section title={t('background.title')} hint={t('background.hint')}>
+        <Stack gap="field">
+          {backgroundJobList.map((job) => {
+            const on = duties?.[job.key] ?? false;
+
+            return (
+              <View key={job.key} className="flex-row items-start gap-3">
+                <Icon
+                  name={on ? 'Check' : 'Ban'}
+                  size={18}
+                  color={on ? theme.income : theme.mutedForeground}
+                />
+
+                <View className="flex-1">
+                  <Text variant="label" tone={on ? 'default' : 'muted'}>
+                    {t(job.labelKey)}
+                  </Text>
+                  <Text variant="caption">{t(job.hintKey)}</Text>
+                </View>
+              </View>
             );
-          }}
-        />
+          })}
+        </Stack>
+      </Section>
 
-        <ToggleRow
-          label={t('background.enableBackup')}
-          hint={t('background.backupHint')}
-          value={data?.autoBackup ?? false}
-          disabled={!data?.enabled}
-          onValueChange={(value) => {
-            void setAutoBackup(value).then(() =>
-              queryClient.invalidateQueries({ queryKey: KEY }),
-            );
-          }}
-        />
-
-        {backgroundJobList.map((job) => (
-          <Stack key={job.key} gap="inline">
-            <Text variant="label">{t(job.labelKey)}</Text>
-            <Text variant="caption">{t(job.hintKey)}</Text>
-          </Stack>
-        ))}
-
-        <Text variant="caption">
-          {when ? t('background.lastRun', { when }) : t('background.never')}
-        </Text>
-
-        {worked ? (
+      <Section title={t('background.state')}>
+        <Stack gap="inline">
           <Text variant="caption">
-            {t('background.lastWork', { when: worked })}
+            {data?.available === false
+              ? t('background.unavailable')
+              : working
+                ? t('background.working')
+                : t('background.idle')}
           </Text>
-        ) : null}
-      </Stack>
-    </Section>
+
+          <Text variant="caption">
+            {when ? t('background.lastRun', { when }) : t('background.never')}
+          </Text>
+
+          {worked ? (
+            <Text variant="caption">
+              {t('background.lastWork', { when: worked })}
+            </Text>
+          ) : null}
+        </Stack>
+      </Section>
+    </Stack>
   );
 };

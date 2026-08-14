@@ -1,15 +1,25 @@
 import * as BackgroundTask from 'expo-background-task';
 import * as TaskManager from 'expo-task-manager';
 
+import { loadNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
+import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
-import { didSomething, MINIMUM_INTERVAL_MINUTES } from './domain/jobs';
+import {
+  anyDuty,
+  asBackupDays,
+  BACKUP_OFF,
+  didSomething,
+  MINIMUM_INTERVAL_MINUTES,
+  type BackgroundDuties,
+} from './domain/jobs';
 import { runBackgroundWork } from './runner';
 
 export const TASK = 'osb-background-work';
-const ENABLED = 'background.enabled';
+
 const LAST_RUN = 'background.lastRunAt';
 const LAST_WORK = 'background.lastWorkAt';
 const AUTO_BACKUP = 'background.autoBackup';
+const RATES_MODE = 'rates.mode';
 
 TaskManager.defineTask(TASK, async () => {
   try {
@@ -30,44 +40,45 @@ export const backgroundAvailable = async (): Promise<boolean> =>
   (await BackgroundTask.getStatusAsync()) ===
   BackgroundTask.BackgroundTaskStatus.Available;
 
-export const backgroundEnabled = async (): Promise<boolean> =>
-  (await readSetting(ENABLED)) === 'true';
-
 export const lastBackgroundRun = (): Promise<string | null> =>
   readSetting(LAST_RUN);
 
 export const lastBackgroundWork = (): Promise<string | null> =>
   readSetting(LAST_WORK);
 
-export const autoBackupEnabled = async (): Promise<boolean> =>
-  (await readSetting(AUTO_BACKUP)) === 'true';
+export const backupDays = async (): Promise<number> =>
+  asBackupDays(await readSetting(AUTO_BACKUP));
 
-export const setAutoBackup = (value: boolean): Promise<void> =>
-  writeSetting(AUTO_BACKUP, String(value));
+export const backgroundDuties = async (): Promise<BackgroundDuties> => {
+  const [days, mode, prefs, recurrences] = await Promise.all([
+    backupDays(),
+    readSetting(RATES_MODE),
+    loadNoticePrefs(),
+    recurrenceListQuery,
+  ]);
 
-const start = async (): Promise<void> => {
-  await BackgroundTask.registerTaskAsync(TASK, {
-    minimumInterval: MINIMUM_INTERVAL_MINUTES,
-  });
-};
-
-const stop = async (): Promise<void> => {
-  if (await TaskManager.isTaskRegisteredAsync(TASK)) {
-    await BackgroundTask.unregisterTaskAsync(TASK);
-  }
-};
-
-export const setBackgroundEnabled = async (value: boolean): Promise<void> => {
-  await writeSetting(ENABLED, String(value));
-
-  if (value) await start();
-  else await stop();
+  return {
+    backups: days !== BACKUP_OFF,
+    recurring: recurrences.some((row) => row.autoPost),
+    budgets: prefs.budgetNear.system || prefs.budgetOver.system,
+    rates: mode === 'daily',
+  };
 };
 
 export const syncBackgroundTask = async (): Promise<void> => {
-  const wanted = await backgroundEnabled();
+  const wanted = anyDuty(await backgroundDuties());
   const registered = await TaskManager.isTaskRegisteredAsync(TASK);
 
-  if (wanted && !registered) await start();
-  if (!wanted && registered) await stop();
+  if (wanted && !registered) {
+    await BackgroundTask.registerTaskAsync(TASK, {
+      minimumInterval: MINIMUM_INTERVAL_MINUTES,
+    });
+  }
+
+  if (!wanted && registered) await BackgroundTask.unregisterTaskAsync(TASK);
+};
+
+export const setBackupDays = async (days: number): Promise<void> => {
+  await writeSetting(AUTO_BACKUP, String(asBackupDays(days)));
+  await syncBackgroundTask();
 };

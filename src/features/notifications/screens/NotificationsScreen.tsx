@@ -13,7 +13,6 @@ import {
 } from '@/features/notifications/domain/kinds';
 import { useNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
 import { useEdgeSwipeOnly } from '@/hooks/useDrawerSwipe';
-import { BackgroundSection } from '@/features/background/components/BackgroundSection';
 
 const CHANNEL_LABELS: Record<NoticeChannel, 'tabSystem' | 'tabInApp'> = {
   system: 'tabSystem',
@@ -58,8 +57,6 @@ const NotificationsScreen = () => {
             />
           ))}
         </Section>
-
-        <BackgroundSection />
       </Stack>
     </DrawerScreen>
   );

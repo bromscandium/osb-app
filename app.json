@@ -229,6 +229,7 @@
       ],
       "./plugins/with-release-signing",
       "./plugins/with-build-memory",
+      "./plugins/with-headless-tasks",
       "./plugins/with-release-size",
       "expo-background-task"
     ],

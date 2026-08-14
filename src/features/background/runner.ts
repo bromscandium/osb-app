@@ -14,7 +14,11 @@ import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import type { BudgetStage } from '@/features/budgets/domain/alerts';
 import { createBackup } from '@/features/data/domain/backups';
-import { dueForBackup, type BackgroundReport } from './domain/jobs';
+import {
+  asBackupDays,
+  dueForBackup,
+  type BackgroundReport,
+} from './domain/jobs';
 
 const SEEN = 'budgets.seenStages';
 const AUTO_BACKUP = 'background.autoBackup';
@@ -79,8 +83,9 @@ const checkBudgets = async (now: Date): Promise<number> => {
 };
 
 const keepACopy = async (now: Date): Promise<boolean> => {
-  if ((await readSetting(AUTO_BACKUP)) !== 'true') return false;
-  if (!dueForBackup(await readSetting(LAST_BACKUP), now)) return false;
+  const days = asBackupDays(await readSetting(AUTO_BACKUP));
+
+  if (!dueForBackup(await readSetting(LAST_BACKUP), now, days)) return false;
 
   await createBackup(null);
   await writeSetting(LAST_BACKUP, now.toISOString());
