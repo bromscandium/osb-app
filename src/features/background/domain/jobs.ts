@@ -12,6 +12,7 @@ export interface BackgroundJobEntry {
   key: BackgroundJob;
   labelKey: TranslationKey;
   hintKey: TranslationKey;
+  whereKey: TranslationKey;
 }
 
 export const backgroundJobList: BackgroundJobEntry[] = [
@@ -19,21 +20,25 @@ export const backgroundJobList: BackgroundJobEntry[] = [
     key: 'recurring',
     labelKey: 'background.recurring',
     hintKey: 'background.recurringHint',
+    whereKey: 'background.whereRecurring',
   },
   {
     key: 'budgets',
     labelKey: 'background.budgets',
     hintKey: 'background.budgetsHint',
+    whereKey: 'background.whereBudgets',
   },
   {
     key: 'rates',
     labelKey: 'background.rates',
     hintKey: 'background.ratesHint',
+    whereKey: 'background.whereRates',
   },
   {
     key: 'backups',
     labelKey: 'background.backup',
     hintKey: 'background.backupHint',
+    whereKey: 'background.whereBackups',
   },
 ];
 

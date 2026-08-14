@@ -63,7 +63,9 @@ export const BackgroundSection = () => {
                   <Text variant="label" tone={on ? 'default' : 'muted'}>
                     {t(job.labelKey)}
                   </Text>
-                  <Text variant="caption">{t(job.hintKey)}</Text>
+                  <Text variant="caption">
+                    {on ? t(job.hintKey) : t(job.whereKey)}
+                  </Text>
                 </View>
               </View>
             );

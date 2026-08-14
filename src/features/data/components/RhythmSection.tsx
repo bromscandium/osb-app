@@ -3,10 +3,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Field } from '@/components/fields/Field';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
-import { ToggleRow } from '@/components/rows/ToggleRow';
+import { Input } from '@/components/ui/Input';
+import { Switch } from '@/components/ui/Switch';
+import { Text } from '@/components/ui/Text';
 import {
   asBackupDays,
   BACKUP_DAYS_DEFAULT,
@@ -25,42 +26,48 @@ export const RhythmSection = () => {
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: KEY });
   const current = days ?? BACKUP_OFF;
-  const shown = typed ?? (current === BACKUP_OFF ? '' : String(current));
+  const on = current !== BACKUP_OFF;
+  const shown = typed ?? String(on ? current : BACKUP_DAYS_DEFAULT);
+
+  const keep = (value: number) => {
+    setTyped(null);
+    void setBackupDays(value).then(refresh);
+  };
 
   return (
     <Section title={t('backup.rhythmTitle')}>
-      <Stack gap="field">
-        <ToggleRow
-          label={t('backup.rhythmOn')}
-          hint={t('backup.rhythmHint')}
-          value={current !== BACKUP_OFF}
-          onValueChange={(value) => {
-            setTyped(null);
-            void setBackupDays(value ? BACKUP_DAYS_DEFAULT : BACKUP_OFF).then(
-              refresh,
-            );
-          }}
-        />
+      <Stack gap="inline">
+        <View className="flex-row items-center gap-3">
+          <Text variant="label" className="flex-1">
+            {t('backup.everyDays')}
+          </Text>
 
-        {current !== BACKUP_OFF ? (
-          <View className="w-28">
-            <Field
-              label={t('backup.everyDays')}
+          <View className="w-20">
+            <Input
               value={shown}
+              editable={on}
               keyboardType="number-pad"
               maxLength={3}
               onChangeText={setTyped}
               onBlur={() => {
                 const chosen = asBackupDays(typed ?? shown);
-                setTyped(null);
 
-                void setBackupDays(
-                  chosen === BACKUP_OFF ? BACKUP_DAYS_DEFAULT : chosen,
-                ).then(refresh);
+                keep(chosen === BACKUP_OFF ? BACKUP_DAYS_DEFAULT : chosen);
               }}
             />
           </View>
-        ) : null}
+
+          <Switch
+            value={on}
+            onValueChange={(value) =>
+              keep(
+                value ? asBackupDays(shown) || BACKUP_DAYS_DEFAULT : BACKUP_OFF,
+              )
+            }
+          />
+        </View>
+
+        <Text variant="caption">{t('backup.rhythmHint')}</Text>
       </Stack>
     </Section>
   );

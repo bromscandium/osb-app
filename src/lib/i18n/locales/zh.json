@@ -758,6 +758,10 @@
     "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
     "state": "State",
     "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep"
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }
