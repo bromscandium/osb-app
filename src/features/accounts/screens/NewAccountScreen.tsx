@@ -1,14 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
+import { ensureLookupData } from '@/lib/db/repositories/defaults';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/Screen';
 import { useFormattingStore } from '@/store/formatting';
 import { AccountForm } from '@/features/accounts/components/AccountForm';
-import {
-  createAccount,
-  ensureDefaultAccountTypes,
-} from '@/lib/db/repositories/accounts';
+import { createAccount } from '@/lib/db/repositories/accounts';
 
 const NewAccountScreen = () => {
   const { t } = useTranslation();
@@ -16,7 +14,7 @@ const NewAccountScreen = () => {
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   useEffect(() => {
-    void ensureDefaultAccountTypes();
+    void ensureLookupData();
   }, []);
 
   return (

@@ -13,11 +13,6 @@ import {
 } from '@/features/budgets/components/BudgetEditor';
 import { BudgetRow } from '@/features/budgets/components/BudgetRow';
 import {
-  budgetWindow,
-  daysLeft,
-  windowContains,
-} from '@/features/budgets/domain/window';
-import {
   budgetListQuery,
   createBudget,
   deleteBudget,
@@ -28,6 +23,12 @@ import { tabTitleKey } from '@/config/tab-config';
 import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
+import { useClosable } from '@/hooks/useClosable';
+import { useBudgetAlerts } from '@/features/budgets/hooks/useBudgetAlerts';
+import { rateBetween } from '@/features/rates/domain/api';
+import { useRatesStore } from '@/store/rates';
+import { todayIso } from '@/lib/time';
+import { readBudgets } from '@/features/budgets/domain/state';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
@@ -36,40 +37,50 @@ const emptyDraft = (currency: string): BudgetDraft => ({
   amount: '',
   currency,
   period: 'monthly',
+  startsOn: todayIso(),
+  endsOn: null,
 });
 
 const BudgetsScreen = () => {
   const { t, i18n } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
-  const [draft, setDraft] = useState<BudgetDraft | null>(null);
+  const editor = useClosable<BudgetDraft>();
+  const draft = editor.shown;
   const [query, setQuery] = useState('');
 
+  const table = useRatesStore((state) => state.table);
   const { data: budgets } = useLiveQuery(budgetListQuery);
   const { data: transactions } = useLiveQuery(transactionSummaryQuery);
 
   const rows = useMemo(() => {
-    const today = new Date();
+    const list = budgets ?? [];
+    const readings = new Map(
+      readBudgets(
+        list,
+        transactions ?? [],
+        (budget) =>
+          categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
+        baseCurrency,
+        (currency) => rateBetween(currency, baseCurrency, table),
+        new Date(),
+      ).map((reading) => [reading.id, reading]),
+    );
 
-    return (budgets ?? []).map((budget) => {
-      const window = budgetWindow(budget.period, today);
-
-      const spent = (transactions ?? [])
-        .filter((row) => row.categoryId === budget.categoryId)
-        .filter((row) =>
-          budget.accountId ? row.accountId === budget.accountId : true,
-        )
-        .filter((row) => row.type === 'expense')
-        .filter((row) => windowContains(window, row.occurredAt))
-        .reduce((total, row) => total + Number(row.amount), 0);
+    return list.map((budget) => {
+      const reading = readings.get(budget.id);
 
       return {
         ...budget,
-        spent: microsFromRaw(spent),
-        left: daysLeft(window, today),
+        name: reading?.name ?? '',
+        spent: reading?.spent ?? microsFromRaw(0),
+        limit: reading?.limit ?? budget.amount,
+        left: reading?.daysLeft ?? 0,
       };
     });
-  }, [budgets, transactions]);
+  }, [budgets, transactions, baseCurrency, table, t]);
+
+  useBudgetAlerts(rows);
 
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -101,23 +112,25 @@ const BudgetsScreen = () => {
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <BudgetRow
-              name={categoryLabel(item.categoryId, item.categoryName ?? '', t)}
-              icon={item.categoryIcon}
-              color={item.categoryColor}
-              amount={microsFromRaw(item.amount)}
+              name={item.name}
+              icon={item.categoryIcon ?? null}
+              color={item.categoryColor ?? null}
+              amount={microsFromRaw(item.limit)}
               spent={item.spent}
-              currency={item.currency}
+              currency={baseCurrency}
               locale={i18n.language}
               daysLeft={item.left}
               accountName={item.accountName}
               onPress={() =>
-                setDraft({
+                editor.open({
                   id: item.id,
                   categoryId: item.categoryId,
                   accountId: item.accountId,
                   amount: String(fromMicros(microsFromRaw(item.amount))),
                   currency: item.currency,
                   period: item.period,
+                  startsOn: item.startsOn,
+                  endsOn: item.endsOn,
                 })
               }
             />
@@ -131,14 +144,14 @@ const BudgetsScreen = () => {
         clearLabel={t('common.close')}
         createLabel={t('budgets.new')}
         onChange={setQuery}
-        onCreate={() => setDraft(emptyDraft(baseCurrency))}
+        onCreate={() => editor.open(emptyDraft(baseCurrency))}
       />
 
       {draft ? (
         <BudgetEditor
-          visible
+          visible={editor.visible}
           draft={draft}
-          onClose={() => setDraft(null)}
+          onClose={() => editor.close()}
           onSubmit={async (values) => {
             if (draft.id) await updateBudget(draft.id, values);
             else await createBudget(values);

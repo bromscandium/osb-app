@@ -27,7 +27,9 @@
     "now": "अभी",
     "archive": "संग्रह करें",
     "notImplemented": "अभी बना नहीं",
-    "viewTransactions": "इसके लेन-देन देखें"
+    "viewTransactions": "इसके लेन-देन देखें",
+    "selectAll": "सभी चुनें",
+    "leaveAgain": "ऐप बंद करने के लिए फिर से"
   },
   "tabs": {
     "transactions": "लेन-देन",
@@ -119,7 +121,21 @@
     "updated": "लेन-देन बदला गया",
     "deleted": "लेन-देन हटाया गया",
     "rate": "विनिमय दर",
-    "rateHint": "1 {{from}} में {{to}}"
+    "rateHint": "1 {{from}} में {{to}}",
+    "baseRate": "आधार मुद्रा के लिए दर",
+    "currencyChanged": "अब मुद्रा {{currency}} है",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "दिशा बदलें",
+    "attachments": "रसीदें",
+    "addPhoto": "फ़ोटो जोड़ें",
+    "removePhoto": "फ़ोटो हटाएँ",
+    "noPhotoAccess": "गैलरी तक पहुँच नहीं",
+    "received": "प्राप्त",
+    "receivedHint": "दूसरे खाते में कितना आया — दर इसी से निकलती है।",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[डुप्लिकेट]"
   },
   "accounts": {
     "title": "खाते",
@@ -143,7 +159,17 @@
       "type": "एक प्रकार चुनें।",
       "currency": "एक मुद्रा चुनें।"
     },
-    "unaccounted": "बिना हिसाब"
+    "unaccounted": "बिना हिसाब",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "अन्य"
+    }
   },
   "budgets": {
     "title": "बजट",
@@ -168,7 +194,15 @@
     "account": "खाता",
     "allAccounts": "सभी खाते",
     "daysLeft_one": "{{count}} दिन बचा",
-    "daysLeft_other": "{{count}} दिन बचे"
+    "daysLeft_other": "{{count}} दिन बचे",
+    "overTitle": "बजट पार",
+    "nearTitle": "बजट लगभग खत्म",
+    "overBody": "{{name}}: खर्च सीमा से ऊपर",
+    "nearBody": "{{name}}: दसवें हिस्से से भी कम बचा",
+    "runsBetween": "दो तिथियों के बीच",
+    "runsBetweenHint": "यह दोहराया नहीं जाता — केवल उसी अवधि तक रहता है।",
+    "startsOn": "से",
+    "endsOn": "तक"
   },
   "reports": {
     "title": "रिपोर्ट",
@@ -176,7 +210,39 @@
     "emptyHint": "लेन-देन होते ही रिपोर्ट दिखने लगेंगी।",
     "spendingByCategory": "श्रेणी के हिसाब से खर्च",
     "cashFlow": "नकदी का प्रवाह",
-    "netWorthOverTime": "समय के साथ कुल संपत्ति"
+    "netWorthOverTime": "समय के साथ कुल संपत्ति",
+    "spentThisPeriod": "इस अवधि में खर्च",
+    "moreThanBefore": "पिछली अवधि से {{amount}} अधिक",
+    "lessThanBefore": "पिछली अवधि से {{amount}} कम",
+    "nothingBefore": "तुलना के लिए कुछ नहीं",
+    "topCategories": "सबसे ज़्यादा कहाँ गया",
+    "topExpenses": "सबसे बड़े भुगतान",
+    "unnamed": "भुगतान",
+    "earned": "आय",
+    "net": "शुद्ध",
+    "grainDay": "दिन",
+    "grainWeek": "सप्ताह",
+    "grainMonth": "माह",
+    "grainYear": "वर्ष",
+    "step": "चरण",
+    "tabOverview": "अवलोकन",
+    "tabCategories": "श्रेणियाँ",
+    "tabFlow": "प्रवाह",
+    "tabWorth": "संपत्ति",
+    "allCategories": "सभी श्रेणियाँ →",
+    "period": "अवधि",
+    "from": "से",
+    "to": "तक",
+    "account": "खाता",
+    "allAccounts": "सभी खाते",
+    "grain": "इस हिसाब से दिखाएँ",
+    "grainHint": "अवधि के अनुसार चुना गया. बदल सकते हैं.",
+    "spanMonth": "महीना",
+    "spanQuarter": "तिमाही",
+    "spanYear": "वर्ष",
+    "spanCustom": "अपना",
+    "previousPeriod": "पिछली अवधि",
+    "nextPeriod": "अगली अवधि"
   },
   "categories": {
     "empty": "अभी कोई श्रेणी नहीं",
@@ -229,7 +295,20 @@
     "deleted": "बैकअप हटाया गया",
     "restoreThis": "इससे पुनर्स्थापित करें",
     "saveCopy": "एक प्रति सहेजें",
-    "folderHint": "सभी बैकअप ऐप के भीतर एक फ़ोल्डर में रहते हैं। ऐप हटाने पर वे भी चले जाते हैं, इसलिए ज़रूरी प्रति कहीं और रखें।"
+    "folderHint": "सभी बैकअप ऐप के भीतर एक फ़ोल्डर में रहते हैं। ऐप हटाने पर वे भी चले जाते हैं, इसलिए ज़रूरी प्रति कहीं और रखें।",
+    "encrypt": "पासवर्ड के तहत",
+    "encryptHint": "इसके बिना प्रति नहीं खुलेगी। भूले तो गई।",
+    "sealed": "पासवर्ड सुरक्षित",
+    "wrongPassword": "गलत पासवर्ड",
+    "passphrase": "बैकअप पासवर्ड",
+    "passphraseHint": "कम से कम {{count}} अक्षर. यह ऐप लॉक नहीं है — कॉपी की गई फ़ाइल पर PIN मिनटों में पता चल जाएगा.",
+    "passphraseAgain": "पासवर्ड दोहराएँ",
+    "passphraseWarning": "इसे वापस नहीं पाया जा सकता. खो गया तो कॉपी भी गई.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "अभी कुछ आयात नहीं हुआ",
@@ -353,7 +432,10 @@
       "mdy": "पहले महीना",
       "ymd": "पहले साल",
       "long": "पूरा लिखा"
-    }
+    },
+    "moneyColors": "राशि के रंग",
+    "moneyColorsHint": "आय, व्यय और स्थानांतरण. किसी को भी पैलेट के रंग पर छोड़ा जा सकता है.",
+    "moneyColorDefault": "पैलेट का रंग"
   },
   "ai": {
     "empty": "एआई सुविधाएँ बंद हैं",
@@ -373,7 +455,7 @@
     "useBiometricsHint": "पिन लिखने के बजाय उँगली के निशान से खोलें।",
     "biometricsNotEnrolled": "इस उपकरण पर कोई उँगली का निशान दर्ज नहीं है।",
     "backupEncryption": "बैकअप की कूटलेखन",
-    "backupEncryptionHint": "निर्यात और बैकअप बिना कूटलेखन के लिखे जाते हैं। पासफ़्रेज़ सुरक्षा अभी नहीं बनी — .osb फ़ाइल को पूरे बहीखाते के खुले पड़े होने जैसा समझें।",
+    "backupEncryptionHint": "बैकअप को पासवर्ड से सील किया जा सकता है: scrypt और XChaCha20-Poly1305, नमक फ़ाइल के भीतर.",
     "setUpTitle": "ऐप लॉक लगाएँ",
     "method": "तरीका",
     "methods": {
@@ -399,7 +481,8 @@
       "notNumeric": "पिन में सिर्फ़ अंक हो सकते हैं।",
       "mismatch": "दोनों प्रविष्टियाँ मेल नहीं खातीं।",
       "tooShort_one": "कम से कम {{count}} अक्षर लिखें।",
-      "tooShort_other": "कम से कम {{count}} अक्षर लिखें।"
+      "tooShort_other": "कम से कम {{count}} अक्षर लिखें।",
+      "wrongCurrent": "मौजूदा पासवर्ड ग़लत है"
     },
     "reveal": "दिखाएँ",
     "hide": "छिपाएँ",
@@ -415,7 +498,28 @@
     "widgets": "विजेट",
     "widgetLock": "विजेट बंद रखें",
     "widgetLockHint": "झटपट जोड़ने वाला विजेट सीधे नए लेन-देन पर जाने के बजाय पहले लॉक स्क्रीन खोलता है।",
-    "widgetLockNeedsLock": "पहले ऐप लॉक लगाएँ।"
+    "widgetLockNeedsLock": "पहले ऐप लॉक लगाएँ।",
+    "keyVault": "कुंजी एन्क्रिप्शन",
+    "keyVaultHint": "आपका पासवर्ड API कुंजियों को बंद करता है। अवधि समाप्त होने पर फिर चाहिए।",
+    "keysUnlocked": "{{hours}} घंटे खुला",
+    "keysLocked": "बंद",
+    "unlockKeys": "खोलें",
+    "lockKeys": "अभी बंद करें",
+    "wipeKeys": "कुंजियाँ मिटाएँ",
+    "wipeKeysHint": "जानबूझकर पासवर्ड नहीं माँगा जाता: फ़ोन गया तो मिटाना तेज़ होना चाहिए।",
+    "wipeKeysConfirm": "सभी API कुंजियाँ मिटाएँ?",
+    "keyWindow": "पासवर्ड हर बार पूछें",
+    "reminderTitle": "OSB: कुंजियाँ जल्द बंद होंगी",
+    "reminderBody": "पासवर्ड डालें ताकि सिंक रुके नहीं।",
+    "screenshots": "स्क्रीनशॉट",
+    "allowScreenshots": "स्क्रीनशॉट की अनुमति दें",
+    "allowScreenshotsHint": "लॉक चालू होने पर ऐप स्क्रीनशॉट और हाल के ऐप्स से छिप जाता है. फिर भी अनुमति देने के लिए इसे चालू करें.",
+    "enterCurrent": "मौजूदा पासवर्ड",
+    "slowHint": "इसमें जानबूझकर कुछ सेकंड लगते हैं: पासवर्ड scrypt से खींचा जाता है, इसलिए अनुमान लगाना भी धीमा है.",
+    "erase": "मिटाएँ",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "सेटिंग",
@@ -497,13 +601,35 @@
     "saveToFolder": "फ़ोल्डर में सहेजें",
     "shareFile": "साझा करें",
     "savedTo": "{{where}} में सहेजा गया",
-    "exportShared": "फ़ाइल तैयार है"
+    "exportShared": "फ़ाइल तैयार है",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "क्लाउड"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "कैलेंडर",
     "empty": "इस दिन कुछ नहीं",
     "emptyHint": "कोई और दिन चुनें, या एक लेन-देन जोड़ें।",
-    "monthTotal": "महीने का कुल"
+    "monthTotal": "महीने का कुल",
+    "byTime": "समय अनुसार",
+    "byCategory": "श्रेणी अनुसार"
   },
   "rates": {
     "title": "विनिमय दरें",
@@ -536,7 +662,16 @@
     "currentHint": "सब कुछ इसी मुद्रा में जोड़ा जाता है।",
     "metalsCheck": "कुंजी जाँचें",
     "metalsKeyValid": "कुंजी काम करती है — धातुओं के भाव उपलब्ध हैं।",
-    "metalsKeyInvalid": "metals-api ने यह कुंजी नहीं मानी।"
+    "metalsKeyInvalid": "metals-api ने यह कुंजी नहीं मानी।",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "डेटाबेस माइग्रेशन विफल रहा"
@@ -597,5 +732,71 @@
     "neverBackedUp": "कभी बैकअप नहीं लिया गया।",
     "privacy": "क्या भेजा जाएगा",
     "privacyHint": "पूरा डेटाबेस, उपकरण छोड़ने से पहले कूटबद्ध। रास्ते में कोई नहीं पढ़ता, और किसी भी बिल्ड में कोई कुंजी नहीं जाती।"
+  },
+  "apiKeys": {
+    "banking": "बैंकिंग",
+    "ai": "AI प्रदाता",
+    "rates": "दरें और क्रिप्टो",
+    "metals": "धातुएँ",
+    "bankingHint": "निजी बैंक टोकन। यह केवल विवरण पढ़ता है।",
+    "aiHint": "जिस प्रदाता का उपयोग करते हैं उसकी कुंजी जोड़ें। मॉडल सहायक में चुना जाता है।",
+    "ratesHint": "दरें बिना कुंजी के भी चलती हैं। अपनी कुंजी सीमाएँ बढ़ाती है।",
+    "metalsHint": "कुंजी के बिना धातुएँ नहीं दिखतीं।",
+    "monobankHint": "निजी व्यक्ति के लिए उपलब्ध एकमात्र बैंक।",
+    "providerHint": "कुंजी डिवाइस के कीस्टोर में रहती है।",
+    "fiatHint": "मुद्रा दरें।",
+    "cryptoHint": "क्रिप्टो दरें।",
+    "check": "जाँचें",
+    "keyValid": "कुंजी काम करती है",
+    "keyInvalid": "कुंजी अस्वीकृत",
+    "keyUnknown": "जाँच नहीं हो सकी",
+    "currencies": "मुद्राएँ",
+    "aiShort": "AI",
+    "about": "यह कैसे काम करता है",
+    "aboutBody": "कुंजियाँ एन्क्रिप्टेड रहती हैं। आपका पासवर्ड उन्हें चुने हुए दिनों तक खोलता है, फिर वे स्वयं बंद हो जाती हैं। मिटाने के लिए पासवर्ड नहीं चाहिए — जानबूझकर, क्योंकि फ़ोन गया तो जल्दी मिटाना ज़रूरी है।",
+    "days": "दिन",
+    "attempts": "प्रयास",
+    "eraseAfter": "गलत प्रयासों के बाद मिटाएँ"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

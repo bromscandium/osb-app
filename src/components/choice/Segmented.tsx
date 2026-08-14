@@ -85,9 +85,16 @@ export const Segmented = <T extends string>({
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
             onPress={() => onChange(option.value)}
-            className="flex-1 items-center rounded-md py-2 active:opacity-70"
+            className="flex-1 items-center justify-center rounded-md px-1 py-2 active:opacity-70"
           >
-            <Text variant="label" tone={active ? 'primary' : 'muted'}>
+            <Text
+              variant="label"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
+              className="w-full text-center"
+              tone={active ? 'primary' : 'muted'}
+            >
               {option.label}
             </Text>
           </Pressable>

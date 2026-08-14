@@ -27,7 +27,9 @@
     "now": "Most",
     "archive": "Archiválás",
     "notImplemented": "Még nincs kész",
-    "viewTransactions": "Tételeinek megtekintése"
+    "viewTransactions": "Tételeinek megtekintése",
+    "selectAll": "Összes kijelölése",
+    "leaveAgain": "Még egyszer az alkalmazás bezárásához"
   },
   "tabs": {
     "transactions": "Tételek",
@@ -119,7 +121,21 @@
     "updated": "Tétel frissítve",
     "deleted": "Tétel törölve",
     "rate": "Árfolyam",
-    "rateHint": "1 {{from}} ennyi {{to}}"
+    "rateHint": "1 {{from}} ennyi {{to}}",
+    "baseRate": "Árfolyam az alapdevizához",
+    "currencyChanged": "A pénznem most {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Irány megfordítása",
+    "attachments": "Bizonylatok",
+    "addPhoto": "Fotó hozzáadása",
+    "removePhoto": "Fotó eltávolítása",
+    "noPhotoAccess": "Nincs hozzáférés a galériához",
+    "received": "Megérkezett",
+    "receivedHint": "Mennyi érkezett a másik számlára — ebből jön az árfolyam.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[MÁSOLAT]"
   },
   "accounts": {
     "title": "Számlák",
@@ -143,7 +159,17 @@
       "type": "Válassz típust.",
       "currency": "Válassz pénznemet."
     },
-    "unaccounted": "Besorolatlan"
+    "unaccounted": "Besorolatlan",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Egyéb"
+    }
   },
   "budgets": {
     "title": "Keretek",
@@ -168,7 +194,15 @@
     "account": "Számla",
     "allAccounts": "Minden számla",
     "daysLeft_one": "Még {{count}} nap",
-    "daysLeft_other": "Még {{count}} nap"
+    "daysLeft_other": "Még {{count}} nap",
+    "overTitle": "A keret elfogyott",
+    "nearTitle": "A keret majdnem elfogyott",
+    "overBody": "{{name}}: a kiadás átlépte a keretet",
+    "nearBody": "{{name}}: kevesebb mint a tizede maradt",
+    "runsBetween": "Két dátum között",
+    "runsBetweenHint": "Nem ismétlődik — csak arra a szakaszra él.",
+    "startsOn": "Ettől",
+    "endsOn": "Eddig"
   },
   "reports": {
     "title": "Jelentések",
@@ -176,7 +210,39 @@
     "emptyHint": "A jelentések akkor jelennek meg, ha vannak tételek.",
     "spendingByCategory": "Kiadás kategóriánként",
     "cashFlow": "Pénzáramlás",
-    "netWorthOverTime": "Nettó vagyon az időben"
+    "netWorthOverTime": "Nettó vagyon az időben",
+    "spentThisPeriod": "Az időszak kiadásai",
+    "moreThanBefore": "{{amount}}-val több az előző időszaknál",
+    "lessThanBefore": "{{amount}}-val kevesebb az előző időszaknál",
+    "nothingBefore": "Nincs mihez hasonlítani",
+    "topCategories": "Hová ment a legtöbb",
+    "topExpenses": "A legnagyobb kiadások",
+    "unnamed": "Fizetés",
+    "earned": "Bevétel",
+    "net": "Egyenleg",
+    "grainDay": "Nap",
+    "grainWeek": "Hét",
+    "grainMonth": "Hónap",
+    "grainYear": "Év",
+    "step": "Lépés",
+    "tabOverview": "Áttekintés",
+    "tabCategories": "Kategóriák",
+    "tabFlow": "Áramlás",
+    "tabWorth": "Vagyon",
+    "allCategories": "Összes kategória →",
+    "period": "Időszak",
+    "from": "Ettől",
+    "to": "Eddig",
+    "account": "Számla",
+    "allAccounts": "Minden számla",
+    "grain": "Bontás",
+    "grainHint": "Az időszakhoz igazítva. Módosítható.",
+    "spanMonth": "Hónap",
+    "spanQuarter": "Negyedév",
+    "spanYear": "Év",
+    "spanCustom": "Egyéni",
+    "previousPeriod": "Előző időszak",
+    "nextPeriod": "Következő időszak"
   },
   "categories": {
     "empty": "Még nincsenek kategóriák",
@@ -229,7 +295,20 @@
     "deleted": "A mentés törölve",
     "restoreThis": "Visszaállítás ebből",
     "saveCopy": "Másolat mentése",
-    "folderHint": "Minden mentés az alkalmazás egyetlen mappájában van. Eltávolításkor elvesznek, ezért a fontos másolatot tartsd máshol."
+    "folderHint": "Minden mentés az alkalmazás egyetlen mappájában van. Eltávolításkor elvesznek, ezért a fontos másolatot tartsd máshol.",
+    "encrypt": "Jelszóval",
+    "encryptHint": "A másolat enélkül nem nyílik meg. Elfelejted, elveszett.",
+    "sealed": "Jelszóval védett",
+    "wrongPassword": "Hibás jelszó",
+    "passphrase": "A mentés jelszava",
+    "passphraseHint": "Legalább {{count}} karakter. Ez nem az alkalmazás zárja — egy PIN percek alatt kitalálható egy lemásolt fájlon.",
+    "passphraseAgain": "Ismételd meg a jelszót",
+    "passphraseWarning": "Nem állítható vissza. Ha elveszik, a mentés is elveszik.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Még nincs behozott adat",
@@ -353,7 +432,10 @@
       "mdy": "Először a hónap",
       "ymd": "Először az év",
       "long": "Kiírva"
-    }
+    },
+    "moneyColors": "Összegek színei",
+    "moneyColorsHint": "Bevételek, kiadások és átvezetések. Bármelyik maradhat a paletta színén.",
+    "moneyColorDefault": "Paletta színe"
   },
   "ai": {
     "empty": "Az MI-funkciók ki vannak kapcsolva",
@@ -373,7 +455,7 @@
     "useBiometricsHint": "Ujjlenyomattal nyiss, a PIN begépelése helyett.",
     "biometricsNotEnrolled": "Ezen az eszközön nincs rögzítve ujjlenyomat.",
     "backupEncryption": "Mentések titkosítása",
-    "backupEncryptionHint": "Az exportok és mentések titkosítatlanul íródnak. A jelmondatos védelem még nincs kész — egy .osb fájlt úgy kezelj, mint a teljes könyvelést szem előtt.",
+    "backupEncryptionHint": "A mentések jelszóval lezárhatók: scrypt és XChaCha20-Poly1305, a só magában a fájlban.",
     "setUpTitle": "Alkalmazászár beállítása",
     "method": "Mód",
     "methods": {
@@ -399,7 +481,8 @@
       "notNumeric": "A PIN csak számjegyeket tartalmazhat.",
       "mismatch": "A két megadott érték nem egyezik.",
       "tooShort_one": "Használj legalább {{count}} karaktert.",
-      "tooShort_other": "Használj legalább {{count}} karaktert."
+      "tooShort_other": "Használj legalább {{count}} karaktert.",
+      "wrongCurrent": "A jelenlegi jelszó hibás"
     },
     "reveal": "Mutasd",
     "hide": "Rejtsd el",
@@ -415,7 +498,28 @@
     "widgets": "Modulok",
     "widgetLock": "Modulok zárolása",
     "widgetLockHint": "A gyors felvitel modulja előbb a zárképernyőt nyitja meg, ahelyett hogy egyenest az új tételhez menne.",
-    "widgetLockNeedsLock": "Előbb állíts be alkalmazászárat."
+    "widgetLockNeedsLock": "Előbb állíts be alkalmazászárat.",
+    "keyVault": "Kulcsok titkosítása",
+    "keyVaultHint": "A jelszavad zárja az API-kulcsokat. Az időszak végén újra kell.",
+    "keysUnlocked": "Még {{hours}} óráig nyitva",
+    "keysLocked": "Zárva",
+    "unlockKeys": "Feloldás",
+    "lockKeys": "Zárás most",
+    "wipeKeys": "Kulcsok törlése",
+    "wipeKeysHint": "Szándékosan nem kér jelszót: ha a telefon oda, gyorsan kell égetni.",
+    "wipeKeysConfirm": "Töröljük az összes API-kulcsot?",
+    "keyWindow": "Jelszó kérése ennyi naponta",
+    "reminderTitle": "OSB: a kulcsok hamarosan zárnak",
+    "reminderBody": "Add meg a jelszót, hogy a szinkron ne álljon le.",
+    "screenshots": "Képernyőképek",
+    "allowScreenshots": "Képernyőképek engedélyezése",
+    "allowScreenshotsHint": "Zárral az alkalmazás elrejtőzik a képernyőképek és a legutóbbiak elől. Kapcsold be, ha mégis engedélyezed.",
+    "enterCurrent": "Jelenlegi jelszó",
+    "slowHint": "Szándékosan tart pár másodpercig: a jelszót a scrypt nyújtja meg, így a találgatás is lassú.",
+    "erase": "Törlés",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Beállítások",
@@ -497,13 +601,35 @@
     "saveToFolder": "Mentés mappába",
     "shareFile": "Megosztás",
     "savedTo": "Mentve ide: {{where}}",
-    "exportShared": "A fájl kész"
+    "exportShared": "A fájl kész",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Felhő"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Naptár",
     "empty": "Ezen a napon nincs semmi",
     "emptyHint": "Válassz másik napot, vagy vegyél fel egy tételt.",
-    "monthTotal": "Havi összesen"
+    "monthTotal": "Havi összesen",
+    "byTime": "Idő szerint",
+    "byCategory": "Kategória szerint"
   },
   "rates": {
     "title": "Árfolyamok",
@@ -536,7 +662,16 @@
     "currentHint": "Minden ebben a pénznemben adódik össze.",
     "metalsCheck": "Kulcs ellenőrzése",
     "metalsKeyValid": "A kulcs működik — a fémárak elérhetők.",
-    "metalsKeyInvalid": "A metals-api elutasította ezt a kulcsot."
+    "metalsKeyInvalid": "A metals-api elutasította ezt a kulcsot.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Az adatbázis átalakítása nem sikerült"
@@ -597,5 +732,71 @@
     "neverBackedUp": "Még sosem készült mentés.",
     "privacy": "Mi menne el",
     "privacyHint": "A teljes adatbázis, titkosítva, még mielőtt elhagyná az eszközt. Útközben senki nem olvassa, és semmilyen kulcs nem utazik egyetlen build-del sem."
+  },
+  "apiKeys": {
+    "banking": "Bank",
+    "ai": "AI-szolgáltatók",
+    "rates": "Árfolyamok és kripto",
+    "metals": "Fémek",
+    "bankingHint": "Személyes banki token. Csak kivonatot olvas.",
+    "aiHint": "Add meg annak a szolgáltatónak a kulcsát, amelyiket használod. A modellt az asszisztensben választod.",
+    "ratesHint": "Az árfolyamok kulcs nélkül is működnek. A sajátod megemeli a korlátokat.",
+    "metalsHint": "Kulcs nélkül nem jelennek meg fémek.",
+    "monobankHint": "Az egyetlen bank, amely magánszemély előtt nyitva áll.",
+    "providerHint": "A kulcs az eszköz tárolójában marad.",
+    "fiatHint": "Devizaárfolyamok.",
+    "cryptoHint": "Kriptoárfolyamok.",
+    "check": "Ellenőrzés",
+    "keyValid": "A kulcs működik",
+    "keyInvalid": "A kulcsot elutasították",
+    "keyUnknown": "Nem sikerült ellenőrizni",
+    "currencies": "Pénznemek",
+    "aiShort": "AI",
+    "about": "Hogyan működik",
+    "aboutBody": "A kulcsok titkosítva vannak. A jelszavad a választott napokra nyitja őket, aztán maguktól zárnak. A törléshez nem kell jelszó — szándékosan, mert ha a telefon oda, gyorsan kell égetni.",
+    "days": "Nap",
+    "attempts": "Kísérlet",
+    "eraseAfter": "Törlés hibás kísérletek után"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

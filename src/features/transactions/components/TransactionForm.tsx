@@ -31,6 +31,7 @@ import {
 import { transactionTypes, type TransactionType } from '@/lib/db';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
+import { useFormattingStore } from '@/store/formatting';
 
 export interface FormState {
   type: TransactionType;
@@ -43,6 +44,8 @@ export interface FormState {
   payeeName: string;
   note: string;
   rate: string;
+  baseRate: string;
+  received: string;
 }
 
 interface Props {
@@ -55,6 +58,7 @@ interface Props {
   onDelete?: () => Promise<void>;
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
+  below?: React.ReactNode;
   onSubmitSplit?: (
     values: ReturnType<typeof toTransactionValues>,
     payeeName: string | null,
@@ -75,6 +79,7 @@ export const TransactionForm = ({
   submitLabel,
   onSubmit,
   onDelete,
+  below,
   onSubmitSplit,
   tagIds = [],
   onTagsChange,
@@ -107,10 +112,25 @@ export const TransactionForm = ({
     accountOptions.find((option) => option.value === form.accountId)?.hint ??
     null;
 
+  const counterCurrency =
+    accountOptions.find((option) => option.value === form.counterAccountId)
+      ?.hint ?? null;
+
+  const table = useRatesStore((state) => state.table);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+
   const suggestedRate = rateBetween(
     form.currency,
     accountCurrency ?? form.currency,
-    useRatesStore((state) => state.table),
+    table,
+  );
+
+  const suggestedBaseRate = rateBetween(form.currency, baseCurrency, table);
+
+  const suggestedCounterRate = rateBetween(
+    form.currency,
+    counterCurrency ?? form.currency,
+    table,
   );
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -152,6 +172,8 @@ export const TransactionForm = ({
       payeeName: form.payeeName || null,
       note: form.note || null,
       rate: parsedRate(form.rate),
+      baseRate: parsedRate(form.baseRate),
+      received: parsedRate(form.received),
     };
 
     const parsed = draftSchema.safeParse(draft);
@@ -211,7 +233,11 @@ export const TransactionForm = ({
             categorySections={categorySections}
             currencyOptions={currencyOptions}
             accountCurrency={accountCurrency}
+            counterCurrency={counterCurrency}
+            baseCurrency={baseCurrency}
             suggestedRate={suggestedRate}
+            suggestedBaseRate={suggestedBaseRate}
+            suggestedCounterRate={suggestedCounterRate}
             tagOptions={tagOptions}
             tagIds={tagIds}
             onTagsChange={onTagsChange}
@@ -258,6 +284,8 @@ export const TransactionForm = ({
           ) : null}
         </Section>
       ) : null}
+
+      {below ? <Section>{below}</Section> : null}
 
       <Stack gap="inline">
         <Button label={submitLabel} onPress={() => void submit()} />

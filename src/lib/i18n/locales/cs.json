@@ -27,7 +27,9 @@
     "now": "Teď",
     "archive": "Archivovat",
     "notImplemented": "Zatím neuděláno",
-    "viewTransactions": "Zobrazit jeho transakce"
+    "viewTransactions": "Zobrazit jeho transakce",
+    "selectAll": "Vybrat vše",
+    "leaveAgain": "Znovu pro zavření aplikace"
   },
   "tabs": {
     "transactions": "Transakce",
@@ -119,7 +121,21 @@
     "updated": "Transakce upravena",
     "deleted": "Transakce smazána",
     "rate": "Směnný kurz",
-    "rateHint": "1 {{from}} v {{to}}"
+    "rateHint": "1 {{from}} v {{to}}",
+    "baseRate": "Kurz k základní měně",
+    "currencyChanged": "Měna je nyní {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Otočit směr",
+    "attachments": "Přílohy",
+    "addPhoto": "Přidat fotku",
+    "removePhoto": "Odebrat fotku",
+    "noPhotoAccess": "Bez přístupu do galerie",
+    "received": "Přišlo",
+    "receivedHint": "Kolik dorazilo na druhý účet — z toho se odvodí kurz.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[DUPLIKÁT]"
   },
   "accounts": {
     "title": "Účty",
@@ -143,7 +159,17 @@
       "type": "Vyberte druh.",
       "currency": "Vyberte měnu."
     },
-    "unaccounted": "Nezařazeno"
+    "unaccounted": "Nezařazeno",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Jiné"
+    }
   },
   "budgets": {
     "title": "Rozpočty",
@@ -170,7 +196,15 @@
     "daysLeft_one": "Zbývá {{count}} den",
     "daysLeft_few": "Zbývají {{count}} dny",
     "daysLeft_many": "Zbývá {{count}} dne",
-    "daysLeft_other": "Zbývá {{count}} dní"
+    "daysLeft_other": "Zbývá {{count}} dní",
+    "overTitle": "Rozpočet překročen",
+    "nearTitle": "Rozpočet skoro došel",
+    "overBody": "{{name}}: výdaje překročily limit",
+    "nearBody": "{{name}}: zbývá méně než desetina",
+    "runsBetween": "Mezi daty",
+    "runsBetweenHint": "Neopakuje se — trvá jen tento úsek.",
+    "startsOn": "Od",
+    "endsOn": "Do"
   },
   "reports": {
     "title": "Přehledy",
@@ -178,7 +212,39 @@
     "emptyHint": "Přehledy se objeví, jakmile budou transakce.",
     "spendingByCategory": "Výdaje podle kategorie",
     "cashFlow": "Tok peněz",
-    "netWorthOverTime": "Čisté jmění v čase"
+    "netWorthOverTime": "Čisté jmění v čase",
+    "spentThisPeriod": "Výdaje za období",
+    "moreThanBefore": "O {{amount}} více než minule",
+    "lessThanBefore": "O {{amount}} méně než minule",
+    "nothingBefore": "Není s čím porovnat",
+    "topCategories": "Největší kategorie",
+    "topExpenses": "Největší výdaje",
+    "unnamed": "Platba",
+    "earned": "Příjem",
+    "net": "Zůstatek",
+    "grainDay": "Den",
+    "grainWeek": "Týden",
+    "grainMonth": "Měsíc",
+    "grainYear": "Rok",
+    "step": "Krok",
+    "tabOverview": "Přehled",
+    "tabCategories": "Kategorie",
+    "tabFlow": "Tok",
+    "tabWorth": "Majetek",
+    "allCategories": "Všechny kategorie →",
+    "period": "Období",
+    "from": "Od",
+    "to": "Do",
+    "account": "Účet",
+    "allAccounts": "Všechny účty",
+    "grain": "Zobrazit po",
+    "grainHint": "Zvoleno podle období. Lze změnit.",
+    "spanMonth": "Měsíc",
+    "spanQuarter": "Čtvrtletí",
+    "spanYear": "Rok",
+    "spanCustom": "Vlastní",
+    "previousPeriod": "Předchozí období",
+    "nextPeriod": "Další období"
   },
   "categories": {
     "empty": "Zatím žádné kategorie",
@@ -235,7 +301,20 @@
     "deleted": "Záloha smazána",
     "restoreThis": "Obnovit z této",
     "saveCopy": "Uložit kopii",
-    "folderHint": "Všechny zálohy leží v jedné složce uvnitř aplikace. Odinstalací zmizí, takže důležitou kopii ulož mimo."
+    "folderHint": "Všechny zálohy leží v jedné složce uvnitř aplikace. Odinstalací zmizí, takže důležitou kopii ulož mimo.",
+    "encrypt": "Pod heslem",
+    "encryptHint": "Bez hesla se kopie neotevře. Zapomeneš — ztratíš.",
+    "sealed": "Pod heslem",
+    "wrongPassword": "Špatné heslo",
+    "passphrase": "Heslo zálohy",
+    "passphraseHint": "Alespoň {{count}} znaků. Není to zámek aplikace — PIN by se na zkopírovaném souboru uhodl za minuty.",
+    "passphraseAgain": "Zopakuj heslo",
+    "passphraseWarning": "Nelze ho obnovit. Když ho ztratíš, ztratíš i kopii.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Zatím nic naimportováno",
@@ -359,7 +438,10 @@
       "mdy": "Nejdřív měsíc",
       "ymd": "Nejdřív rok",
       "long": "Slovy"
-    }
+    },
+    "moneyColors": "Barvy částek",
+    "moneyColorsHint": "Příjmy, výdaje a převody. Kteroukoli lze nechat na barvě palety.",
+    "moneyColorDefault": "Barva palety"
   },
   "ai": {
     "empty": "Funkce AI jsou vypnuté",
@@ -379,7 +461,7 @@
     "useBiometricsHint": "Odemykat otiskem místo psaní PINu.",
     "biometricsNotEnrolled": "V tomto zařízení není uložen žádný otisk.",
     "backupEncryption": "Šifrování záloh",
-    "backupEncryptionHint": "Exporty a zálohy se zapisují nešifrovaně. Ochrana heslem zatím není hotová — berte soubor .osb jako celou knihu na očích.",
+    "backupEncryptionHint": "Zálohy lze uzamknout heslem: scrypt a XChaCha20-Poly1305, sůl je uvnitř souboru.",
     "setUpTitle": "Nastavit zámek aplikace",
     "method": "Způsob",
     "methods": {
@@ -411,7 +493,8 @@
       "tooShort_one": "Použijte nejméně {{count}} znak.",
       "tooShort_few": "Použijte nejméně {{count}} znaky.",
       "tooShort_many": "Použijte nejméně {{count}} znaku.",
-      "tooShort_other": "Použijte nejméně {{count}} znaků."
+      "tooShort_other": "Použijte nejméně {{count}} znaků.",
+      "wrongCurrent": "Současné heslo je špatně"
     },
     "reveal": "Zobrazit",
     "hide": "Skrýt",
@@ -427,7 +510,28 @@
     "widgets": "Widgety",
     "widgetLock": "Zamknout widgety",
     "widgetLockHint": "Widget rychlého přidání otevře nejdřív zamykací obrazovku místo toho, aby šel rovnou na novou transakci.",
-    "widgetLockNeedsLock": "Nejdřív nastavte zámek aplikace."
+    "widgetLockNeedsLock": "Nejdřív nastavte zámek aplikace.",
+    "keyVault": "Šifrování klíčů",
+    "keyVaultHint": "API klíče zamyká tvé heslo. Po vypršení ho bude potřeba znovu.",
+    "keysUnlocked": "Otevřeno ještě {{hours}} h",
+    "keysLocked": "Zamčeno",
+    "unlockKeys": "Odemknout",
+    "lockKeys": "Zamknout hned",
+    "wipeKeys": "Smazat klíče",
+    "wipeKeysHint": "Heslo se schválně nežádá: když je telefon pryč, pálit se musí rychle.",
+    "wipeKeysConfirm": "Smazat všechny API klíče?",
+    "keyWindow": "Ptát se na heslo jednou za",
+    "reminderTitle": "OSB: klíče se brzy zamknou",
+    "reminderBody": "Zadej heslo, aby se synchronizace nezastavila.",
+    "screenshots": "Snímky obrazovky",
+    "allowScreenshots": "Povolit snímky obrazovky",
+    "allowScreenshotsHint": "Se zámkem se aplikace skrývá před snímky i v seznamu spuštěných. Zapni, pokud je chceš povolit.",
+    "enterCurrent": "Současné heslo",
+    "slowHint": "Trvá to několik sekund záměrně: heslo se protahuje pomocí scrypt, takže i hádání je pomalé.",
+    "erase": "Smazat",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Nastavení",
@@ -511,13 +615,35 @@
     "saveToFolder": "Uložit do složky",
     "shareFile": "Sdílet",
     "savedTo": "Uloženo do {{where}}",
-    "exportShared": "Soubor je připraven"
+    "exportShared": "Soubor je připraven",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Cloud"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Kalendář",
     "empty": "Tento den nic",
     "emptyHint": "Vyberte jiný den nebo přidejte transakci.",
-    "monthTotal": "Součet měsíce"
+    "monthTotal": "Součet měsíce",
+    "byTime": "Podle času",
+    "byCategory": "Podle kategorií"
   },
   "rates": {
     "title": "Kurzy měn",
@@ -550,7 +676,16 @@
     "currentHint": "Vše se sčítá v této měně.",
     "metalsCheck": "Ověřit klíč",
     "metalsKeyValid": "Klíč funguje — ceny kovů jsou dostupné.",
-    "metalsKeyInvalid": "metals-api tento klíč odmítlo."
+    "metalsKeyInvalid": "metals-api tento klíč odmítlo.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Migrace databáze selhala"
@@ -615,5 +750,71 @@
     "neverBackedUp": "Nikdy nezálohováno.",
     "privacy": "Co by se odeslalo",
     "privacyHint": "Celá databáze, zašifrovaná dřív, než opustí zařízení. Cestou ji nikdo nečte a žádný klíč se v žádném sestavení nedodává."
+  },
+  "apiKeys": {
+    "banking": "Bankovnictví",
+    "ai": "Poskytovatelé AI",
+    "rates": "Kurzy a krypto",
+    "metals": "Kovy",
+    "bankingHint": "Osobní token banky. Slouží jen ke čtení výpisů.",
+    "aiHint": "Přidej klíč poskytovatele, kterého používáš. Model si vybereš v asistentovi.",
+    "ratesHint": "Kurzy fungují i bez klíče. Vlastní klíč zvyšuje limity.",
+    "metalsHint": "Bez klíče se kovy nezobrazí.",
+    "monobankHint": "Jediná banka dostupná soukromé osobě.",
+    "providerHint": "Klíč zůstává v úložišti zařízení.",
+    "fiatHint": "Kurzy měn.",
+    "cryptoHint": "Kurzy kryptoměn.",
+    "check": "Ověřit",
+    "keyValid": "Klíč funguje",
+    "keyInvalid": "Klíč nebyl přijat",
+    "keyUnknown": "Nepodařilo se ověřit",
+    "currencies": "Měny",
+    "aiShort": "AI",
+    "about": "Jak to funguje",
+    "aboutBody": "Klíče leží zašifrované. Tvé heslo je odemkne na zvolený počet dní, pak se samy zamknou. Smazat je lze bez hesla — schválně, protože když je telefon pryč, pálit se musí rychle.",
+    "days": "Dní",
+    "attempts": "Pokusů",
+    "eraseAfter": "Smazat po chybách"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

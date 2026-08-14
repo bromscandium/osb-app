@@ -1,40 +1,65 @@
-import { Check } from 'lucide-react-native';
+import { Check, Ban } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 
 import { Text } from '@/components/ui/Text';
 import { ENTITY_COLORS } from '@/features/appearance/domain/entity-colors';
+import { useTheme } from '@/lib/theme';
 
 interface Props {
   label: string;
   value: string;
   onChange: (color: string) => void;
+  clearLabel?: string;
+  onClear?: () => void;
 }
 
-export const ColorField = ({ label, value, onChange }: Props) => (
-  <Stack gap="inline">
-    <Text variant="label">{label}</Text>
+export const ColorField = ({
+  label,
+  value,
+  onChange,
+  clearLabel,
+  onClear,
+}: Props) => {
+  const theme = useTheme();
 
-    <View className="flex-row flex-wrap gap-2">
-      {ENTITY_COLORS.map((color) => {
-        const active = color === value;
+  return (
+    <Stack gap="inline">
+      <Text variant="label">{label}</Text>
 
-        return (
+      <View className="flex-row flex-wrap gap-2">
+        {onClear ? (
           <Pressable
-            key={color}
             accessibilityRole="button"
-            accessibilityLabel={color}
-            accessibilityState={{ selected: active }}
-            onPress={() => onChange(color)}
-            className="h-9 w-9 items-center justify-center rounded-full active:opacity-70"
-            style={{ backgroundColor: color }}
+            accessibilityLabel={clearLabel}
+            accessibilityState={{ selected: value === '' }}
+            onPress={onClear}
+            className="h-9 w-9 items-center justify-center rounded-full border border-border active:opacity-70"
           >
-            {active ? (
-              <Check color="#FFFFFF" size={16} strokeWidth={3} />
-            ) : null}
+            <Ban color={theme.mutedForeground} size={16} strokeWidth={2} />
           </Pressable>
-        );
-      })}
-    </View>
-  </Stack>
-);
+        ) : null}
+
+        {ENTITY_COLORS.map((color) => {
+          const active = color === value;
+
+          return (
+            <Pressable
+              key={color}
+              accessibilityRole="button"
+              accessibilityLabel={color}
+              accessibilityState={{ selected: active }}
+              onPress={() => onChange(color)}
+              className="h-9 w-9 items-center justify-center rounded-full active:opacity-70"
+              style={{ backgroundColor: color }}
+            >
+              {active ? (
+                <Check color="#FFFFFF" size={16} strokeWidth={3} />
+              ) : null}
+            </Pressable>
+          );
+        })}
+      </View>
+    </Stack>
+  );
+};

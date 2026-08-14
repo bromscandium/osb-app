@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
@@ -108,7 +109,7 @@ export const AmountField = ({
                 {key === 'backspace' ? (
                   <Delete color={theme.foreground} size={20} />
                 ) : (
-                  <Text variant="heading">{key}</Text>
+                  <OverlayTitle>{key}</OverlayTitle>
                 )}
               </Pressable>
             ))}

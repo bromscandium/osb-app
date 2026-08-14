@@ -234,3 +234,72 @@ docs/                this documentation
 OSB's data model was informed by studying Bluecoins, a closed-source Android
 budget app, in order to build an importer and to learn from its structure. No
 code was copied. See the README for the full statement.
+
+## Release build size
+
+A debug-shaped release APK was 111 MB. Two settings bring it to 38.7 MB:
+
+- `reactNativeArchitectures=arm64-v8a` — the four-architecture default ships
+  `x86` and `x86_64`, which only emulators run. That is 47 MB of the 85 MB of
+  native libraries, dead weight on every phone.
+- `android.enableMinifyInReleaseBuilds` and `enableShrinkResourcesInReleaseBuilds`
+  — both default to false. R8 cuts the dex from 42 MB to 15.8 MB.
+
+Both live in `plugins/with-release-size.js`, not in `android/gradle.properties`.
+That directory is generated and gitignored, so anything written there survives
+only on the machine that wrote it.
+
+R8 renames classes and drops what it believes unreachable, so a build that
+succeeds proves nothing; the app has to be launched and its native surfaces
+exercised. Verified on a device: it starts and runs clean.
+
+A store release needs an AAB rather than an APK. Play then delivers each device
+only its own architecture, and 32-bit phones stay supported without the app
+carrying every architecture at once.
+
+## The splash screen follows the chosen icon
+
+The splash is drawn by the system from the theme on the activity that was
+launched, before any JavaScript exists, so it cannot be changed at runtime.
+It can be chosen at build time per icon: `plugins/with-splash-variants.js`
+writes one style per icon variant, carrying that icon's background colour, and
+puts it on the matching `activity-alias`. Choosing an icon starts that alias,
+and the system shows its splash.
+
+Two things follow from where the splash comes from. Launching from anywhere
+other than the icon — a notification, a deep link — starts `MainActivity`
+directly and shows the default splash. And every colour has to exist in
+resources at build time; nothing here can follow a colour picked at runtime.
+
+**Mod order is last-registered-first.** `withMod` runs its own action and then
+calls the one registered before it, so a plugin listed later in `app.json` runs
+_earlier_. `with-splash-variants` must therefore be listed **before**
+`expo-alternate-app-icons`, or it looks for aliases that do not exist yet.
+
+## Alternate icons disable MainActivity
+
+Choosing another app icon enables an `activity-alias` and **disables
+`.MainActivity`**. The alias the icon plugin writes carries only
+`MAIN`/`LAUNCHER`, so every other intent filter goes with it: after an icon
+change no `osb://` link resolved at all, and the home-screen widget pressed
+into nothing.
+
+`plugins/with-alias-deep-links.js` copies `MainActivity`'s `VIEW` filters onto
+every alias, so whichever one is enabled still answers a deep link. It must run
+after the icon plugin — which, mods being last-registered-first, means it is
+listed **before** it in `app.json`.
+
+## Telling a person something
+
+`NoticeProvider` is the only way the app speaks. It picks the channel itself: a
+toast while the app is in the foreground, a system notification when it is not.
+Two separate paths existed before it — the toast and the vault reminder — and
+they knew nothing of each other.
+
+`lib/notify/local` holds the mechanism: one permission request, one channel,
+and the two shapes a notification takes — now, or at a date.
+
+A budget speaks when it crosses a line and not again until the line changes.
+`freshAlerts` compares the stage each budget is in against the stage it was
+last seen in, so an already-broken budget stays quiet and one that falls back
+under is free to warn again.

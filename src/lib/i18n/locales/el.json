@@ -27,7 +27,9 @@
     "now": "Τώρα",
     "archive": "Αρχειοθέτηση",
     "notImplemented": "Δεν έχει γίνει ακόμη",
-    "viewTransactions": "Δείτε τις κινήσεις του"
+    "viewTransactions": "Δείτε τις κινήσεις του",
+    "selectAll": "Επιλογή όλων",
+    "leaveAgain": "Ξανά για να κλείσει η εφαρμογή"
   },
   "tabs": {
     "transactions": "Κινήσεις",
@@ -119,7 +121,21 @@
     "updated": "Η κίνηση ενημερώθηκε",
     "deleted": "Η κίνηση διαγράφηκε",
     "rate": "Συναλλαγματική ισοτιμία",
-    "rateHint": "1 {{from}} σε {{to}}"
+    "rateHint": "1 {{from}} σε {{to}}",
+    "baseRate": "Ισοτιμία προς το βασικό νόμισμα",
+    "currencyChanged": "Το νόμισμα είναι τώρα {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Αλλαγή κατεύθυνσης",
+    "attachments": "Συνημμένα",
+    "addPhoto": "Προσθήκη φωτογραφίας",
+    "removePhoto": "Αφαίρεση φωτογραφίας",
+    "noPhotoAccess": "Χωρίς πρόσβαση στη συλλογή",
+    "received": "Έφτασε",
+    "receivedHint": "Πόσα έφτασαν στον άλλο λογαριασμό — από εκεί βγαίνει η ισοτιμία.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[ΑΝΤΙΓΡΑΦΟ]"
   },
   "accounts": {
     "title": "Λογαριασμοί",
@@ -143,7 +159,17 @@
       "type": "Επιλέξτε είδος.",
       "currency": "Επιλέξτε νόμισμα."
     },
-    "unaccounted": "Χωρίς κατανομή"
+    "unaccounted": "Χωρίς κατανομή",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Άλλο"
+    }
   },
   "budgets": {
     "title": "Προϋπολογισμοί",
@@ -168,7 +194,15 @@
     "account": "Λογαριασμός",
     "allAccounts": "Όλοι οι λογαριασμοί",
     "daysLeft_one": "Μένει {{count}} ημέρα",
-    "daysLeft_other": "Μένουν {{count}} ημέρες"
+    "daysLeft_other": "Μένουν {{count}} ημέρες",
+    "overTitle": "Ο προϋπολογισμός ξεπεράστηκε",
+    "nearTitle": "Ο προϋπολογισμός σχεδόν τελείωσε",
+    "overBody": "{{name}}: οι δαπάνες ξεπέρασαν το όριο",
+    "nearBody": "{{name}}: απομένει λιγότερο από το ένα δέκατο",
+    "runsBetween": "Ανάμεσα σε δύο ημερομηνίες",
+    "runsBetweenHint": "Δεν επαναλαμβάνεται — ισχύει μόνο γι’ αυτό το διάστημα.",
+    "startsOn": "Από",
+    "endsOn": "Έως"
   },
   "reports": {
     "title": "Αναφορές",
@@ -176,7 +210,39 @@
     "emptyHint": "Οι αναφορές εμφανίζονται μόλις υπάρξουν κινήσεις.",
     "spendingByCategory": "Δαπάνες ανά κατηγορία",
     "cashFlow": "Ταμειακή ροή",
-    "netWorthOverTime": "Καθαρή θέση στον χρόνο"
+    "netWorthOverTime": "Καθαρή θέση στον χρόνο",
+    "spentThisPeriod": "Δαπάνες περιόδου",
+    "moreThanBefore": "{{amount}} περισσότερα από την προηγούμενη περίοδο",
+    "lessThanBefore": "{{amount}} λιγότερα από την προηγούμενη περίοδο",
+    "nothingBefore": "Δεν υπάρχει σύγκριση",
+    "topCategories": "Μεγαλύτερες κατηγορίες",
+    "topExpenses": "Μεγαλύτερες δαπάνες",
+    "unnamed": "Πληρωμή",
+    "earned": "Έσοδα",
+    "net": "Υπόλοιπο",
+    "grainDay": "Ημέρα",
+    "grainWeek": "Εβδομάδα",
+    "grainMonth": "Μήνας",
+    "grainYear": "Έτος",
+    "step": "Βήμα",
+    "tabOverview": "Επισκόπηση",
+    "tabCategories": "Κατηγορίες",
+    "tabFlow": "Ροή",
+    "tabWorth": "Περιουσία",
+    "allCategories": "Όλες οι κατηγορίες →",
+    "period": "Περίοδος",
+    "from": "Από",
+    "to": "Έως",
+    "account": "Λογαριασμός",
+    "allAccounts": "Όλοι οι λογαριασμοί",
+    "grain": "Εμφάνιση ανά",
+    "grainHint": "Επιλέχθηκε για την περίοδο. Αλλάζει.",
+    "spanMonth": "Μήνας",
+    "spanQuarter": "Τρίμηνο",
+    "spanYear": "Έτος",
+    "spanCustom": "Δική μου",
+    "previousPeriod": "Προηγούμενη περίοδος",
+    "nextPeriod": "Επόμενη περίοδος"
   },
   "categories": {
     "empty": "Δεν υπάρχουν ακόμη κατηγορίες",
@@ -229,7 +295,20 @@
     "deleted": "Το αντίγραφο διαγράφηκε",
     "restoreThis": "Επαναφορά από αυτό",
     "saveCopy": "Αποθήκευση αντιγράφου",
-    "folderHint": "Όλα τα αντίγραφα βρίσκονται σε έναν φάκελο μέσα στην εφαρμογή. Χάνονται με την απεγκατάσταση, γι’ αυτό κράτα ένα αντίγραφο αλλού."
+    "folderHint": "Όλα τα αντίγραφα βρίσκονται σε έναν φάκελο μέσα στην εφαρμογή. Χάνονται με την απεγκατάσταση, γι’ αυτό κράτα ένα αντίγραφο αλλού.",
+    "encrypt": "Με κωδικό",
+    "encryptHint": "Χωρίς κωδικό το αντίγραφο δεν ανοίγει. Το ξεχάσεις, το έχασες.",
+    "sealed": "Με κωδικό",
+    "wrongPassword": "Λάθος κωδικός",
+    "passphrase": "Κωδικός αντιγράφου",
+    "passphraseHint": "Τουλάχιστον {{count}} χαρακτήρες. Δεν είναι το κλείδωμα της εφαρμογής — ένα PIN θα έσπαγε σε λεπτά.",
+    "passphraseAgain": "Επανάλαβε τον κωδικό",
+    "passphraseWarning": "Δεν ανακτάται. Αν χαθεί, χάνεται και το αντίγραφο.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Δεν έχει εισαχθεί τίποτα ακόμη",
@@ -353,7 +432,10 @@
       "mdy": "Πρώτα ο μήνας",
       "ymd": "Πρώτα το έτος",
       "long": "Ολογράφως"
-    }
+    },
+    "moneyColors": "Χρώματα ποσών",
+    "moneyColorsHint": "Έσοδα, έξοδα και μεταφορές. Καθένα μπορεί να μείνει στο χρώμα της παλέτας.",
+    "moneyColorDefault": "Χρώμα παλέτας"
   },
   "ai": {
     "empty": "Οι λειτουργίες ΤΝ είναι κλειστές",
@@ -373,7 +455,7 @@
     "useBiometricsHint": "Ξεκλείδωμα με δαχτυλικό αποτύπωμα αντί για πληκτρολόγηση του PIN.",
     "biometricsNotEnrolled": "Σε αυτή τη συσκευή δεν έχει καταχωριστεί δαχτυλικό αποτύπωμα.",
     "backupEncryption": "Κρυπτογράφηση αντιγράφων",
-    "backupEncryptionHint": "Οι εξαγωγές και τα αντίγραφα γράφονται χωρίς κρυπτογράφηση. Η προστασία με φράση δεν έχει γίνει ακόμη — δείτε ένα αρχείο .osb σαν ολόκληρο το βιβλίο στα φανερά.",
+    "backupEncryptionHint": "Τα αντίγραφα κλειδώνονται με κωδικό: scrypt και XChaCha20-Poly1305, με το salt μέσα στο αρχείο.",
     "setUpTitle": "Ρύθμιση κλειδώματος",
     "method": "Μέθοδος",
     "methods": {
@@ -399,7 +481,8 @@
       "notNumeric": "Το PIN μπορεί να έχει μόνο ψηφία.",
       "mismatch": "Οι δύο καταχωρίσεις δεν ταιριάζουν.",
       "tooShort_one": "Χρησιμοποιήστε τουλάχιστον {{count}} χαρακτήρα.",
-      "tooShort_other": "Χρησιμοποιήστε τουλάχιστον {{count}} χαρακτήρες."
+      "tooShort_other": "Χρησιμοποιήστε τουλάχιστον {{count}} χαρακτήρες.",
+      "wrongCurrent": "Λάθος τρέχων κωδικός"
     },
     "reveal": "Εμφάνιση",
     "hide": "Απόκρυψη",
@@ -415,7 +498,28 @@
     "widgets": "Γραφικά στοιχεία",
     "widgetLock": "Κλείδωμα γραφικών στοιχείων",
     "widgetLockHint": "Το γραφικό στοιχείο γρήγορης καταχώρισης ανοίγει πρώτα την οθόνη κλειδώματος αντί να πηγαίνει κατευθείαν σε νέα κίνηση.",
-    "widgetLockNeedsLock": "Ρυθμίστε πρώτα κλείδωμα εφαρμογής."
+    "widgetLockNeedsLock": "Ρυθμίστε πρώτα κλείδωμα εφαρμογής.",
+    "keyVault": "Κρυπτογράφηση κλειδιών",
+    "keyVaultHint": "Ο κωδικός σου κλειδώνει τα κλειδιά API. Μετά τη λήξη χρειάζεται ξανά.",
+    "keysUnlocked": "Ανοιχτό για {{hours}} ώ",
+    "keysLocked": "Κλειδωμένο",
+    "unlockKeys": "Ξεκλείδωμα",
+    "lockKeys": "Κλείδωμα τώρα",
+    "wipeKeys": "Διαγραφή κλειδιών",
+    "wipeKeysHint": "Δεν ζητείται κωδικός επίτηδες: αν χάθηκε το τηλέφωνο, το κάψιμο πρέπει να είναι γρήγορο.",
+    "wipeKeysConfirm": "Διαγραφή όλων των κλειδιών API;",
+    "keyWindow": "Να ζητά τον κωδικό κάθε",
+    "reminderTitle": "OSB: τα κλειδιά κλειδώνουν σύντομα",
+    "reminderBody": "Δώσε τον κωδικό για να μη σταματήσει ο συγχρονισμός.",
+    "screenshots": "Στιγμιότυπα οθόνης",
+    "allowScreenshots": "Να επιτρέπονται τα στιγμιότυπα",
+    "allowScreenshotsHint": "Με κλείδωμα, η εφαρμογή κρύβεται από στιγμιότυπα και από τις πρόσφατες. Ενεργοποίησε για να επιτραπούν.",
+    "enterCurrent": "Τρέχων κωδικός",
+    "slowHint": "Αργεί επίτηδες μερικά δευτερόλεπτα: ο κωδικός τεντώνεται με scrypt, οπότε και η μαντεψιά είναι αργή.",
+    "erase": "Διαγραφή",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Ρυθμίσεις",
@@ -497,13 +601,35 @@
     "saveToFolder": "Αποθήκευση σε φάκελο",
     "shareFile": "Κοινοποίηση",
     "savedTo": "Αποθηκεύτηκε στο {{where}}",
-    "exportShared": "Το αρχείο είναι έτοιμο"
+    "exportShared": "Το αρχείο είναι έτοιμο",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Νέφος"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Ημερολόγιο",
     "empty": "Τίποτα αυτή την ημέρα",
     "emptyHint": "Διαλέξτε άλλη ημέρα, ή προσθέστε μια κίνηση.",
-    "monthTotal": "Σύνολο μήνα"
+    "monthTotal": "Σύνολο μήνα",
+    "byTime": "Κατά ώρα",
+    "byCategory": "Κατά κατηγορία"
   },
   "rates": {
     "title": "Ισοτιμίες",
@@ -536,7 +662,16 @@
     "currentHint": "Τα πάντα αθροίζονται σε αυτό το νόμισμα.",
     "metalsCheck": "Έλεγχος κλειδιού",
     "metalsKeyValid": "Το κλειδί δουλεύει — οι τιμές μετάλλων είναι διαθέσιμες.",
-    "metalsKeyInvalid": "Το metals-api απέρριψε αυτό το κλειδί."
+    "metalsKeyInvalid": "Το metals-api απέρριψε αυτό το κλειδί.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Η μετάπτωση της βάσης δεδομένων απέτυχε"
@@ -597,5 +732,71 @@
     "neverBackedUp": "Δεν έχει γίνει ποτέ αντίγραφο.",
     "privacy": "Τι θα στελνόταν",
     "privacyHint": "Ολόκληρη η βάση, κρυπτογραφημένη πριν φύγει από τη συσκευή. Κανείς δεν τη διαβάζει στον δρόμο, και κανένα κλειδί δεν ταξιδεύει σε καμία έκδοση."
+  },
+  "apiKeys": {
+    "banking": "Τραπεζική",
+    "ai": "Πάροχοι AI",
+    "rates": "Ισοτιμίες και κρύπτο",
+    "metals": "Μέταλλα",
+    "bankingHint": "Προσωπικό τραπεζικό διακριτικό. Διαβάζει μόνο κινήσεις.",
+    "aiHint": "Πρόσθεσε το κλειδί του παρόχου που χρησιμοποιείς. Το μοντέλο επιλέγεται στον βοηθό.",
+    "ratesHint": "Οι ισοτιμίες δουλεύουν και χωρίς κλειδί. Το δικό σου ανεβάζει τα όρια.",
+    "metalsHint": "Χωρίς κλειδί δεν εμφανίζονται μέταλλα.",
+    "monobankHint": "Η μόνη τράπεζα διαθέσιμη σε ιδιώτη.",
+    "providerHint": "Το κλειδί μένει στην αποθήκη της συσκευής.",
+    "fiatHint": "Ισοτιμίες νομισμάτων.",
+    "cryptoHint": "Ισοτιμίες κρυπτονομισμάτων.",
+    "check": "Έλεγχος",
+    "keyValid": "Το κλειδί λειτουργεί",
+    "keyInvalid": "Το κλειδί δεν έγινε δεκτό",
+    "keyUnknown": "Δεν έγινε έλεγχος",
+    "currencies": "Νομίσματα",
+    "aiShort": "AI",
+    "about": "Πώς λειτουργεί",
+    "aboutBody": "Τα κλειδιά είναι κρυπτογραφημένα. Ο κωδικός σου τα ανοίγει για όσες μέρες επιλέξεις και μετά κλειδώνουν μόνα τους. Η διαγραφή δεν ζητά κωδικό — επίτηδες, γιατί αν χάθηκε το τηλέφωνο πρέπει να γίνει γρήγορα.",
+    "days": "Ημέρες",
+    "attempts": "Προσπάθειες",
+    "eraseAfter": "Διαγραφή μετά από λάθη"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

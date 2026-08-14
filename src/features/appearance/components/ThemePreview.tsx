@@ -85,6 +85,23 @@ export const ThemePreview = () => {
       </Card>
 
       <Card>
+        <View className={LAYOUT.inlineGap}>
+          <View className="flex-row items-center justify-between">
+            <Text variant="label">{t('transactions.type.income')}</Text>
+            <Text tone="income">+ 1 250.00</Text>
+          </View>
+          <View className="flex-row items-center justify-between">
+            <Text variant="label">{t('transactions.type.expense')}</Text>
+            <Text tone="expense">- 342.60</Text>
+          </View>
+          <View className="flex-row items-center justify-between">
+            <Text variant="label">{t('transactions.type.transfer')}</Text>
+            <Text tone="transfer">→ 500.00</Text>
+          </View>
+        </View>
+      </Card>
+
+      <Card>
         <View className="flex-row flex-wrap gap-3">
           {SWATCHES.map((token) => (
             <View key={token} className="items-center gap-1">

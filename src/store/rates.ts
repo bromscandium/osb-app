@@ -4,45 +4,53 @@ import { fetchRates, type RateTable } from '@/features/rates/domain/api';
 import { fetchCryptoRates } from '@/features/rates/domain/assets';
 import { fetchMetalRates } from '@/features/rates/domain/metals';
 import { syncCurrencies } from '@/features/rates/domain/sync-currencies';
+import {
+  ANY_HOUR,
+  asHour,
+  dueForRates,
+} from '@/features/rates/domain/refresh-hour';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 
 const KEYS = {
   table: 'rates.table',
   mode: 'rates.mode',
+  hour: 'rates.hour',
 };
 
 export const rateModes = ['manual', 'daily'] as const;
 export type RateMode = (typeof rateModes)[number];
-
-const isSameDay = (iso: string, now: Date): boolean =>
-  iso.slice(0, 10) === now.toISOString().slice(0, 10);
 
 const sameCurrency = (left: string, right: string): boolean =>
   left.trim().toUpperCase() === right.trim().toUpperCase();
 
 interface RatesState {
   mode: RateMode;
+  hour: number;
   table: RateTable | null;
   refreshing: boolean;
   hydrate: () => Promise<void>;
   setMode: (mode: RateMode) => Promise<void>;
+  setHour: (hour: number) => Promise<void>;
   refresh: (base: string) => Promise<RateTable>;
   refreshIfStale: (base: string) => Promise<RateTable | null>;
 }
 
 export const useRatesStore = create<RatesState>((set, get) => ({
   mode: 'daily',
+  hour: ANY_HOUR,
   table: null,
   refreshing: false,
 
   hydrate: async () => {
-    const [stored, mode] = await Promise.all([
+    const [stored, mode, hour] = await Promise.all([
       readSetting(KEYS.table),
       readSetting(KEYS.mode),
+      readSetting(KEYS.hour),
     ]);
 
     set({
       mode: mode === 'manual' ? 'manual' : 'daily',
+      hour: asHour(hour),
       table: stored ? (JSON.parse(stored) as RateTable) : null,
     });
   },
@@ -78,15 +86,20 @@ export const useRatesStore = create<RatesState>((set, get) => ({
     }
   },
 
+  setHour: async (hour) => {
+    const chosen = asHour(hour);
+
+    set({ hour: chosen });
+    await writeSetting(KEYS.hour, String(chosen));
+  },
+
   refreshIfStale: async (base) => {
-    const { mode, table, refresh } = get();
+    const { mode, hour, table, refresh } = get();
     if (mode !== 'daily') return null;
 
-    const fresh =
-      table !== null &&
-      sameCurrency(table.base, base) &&
-      isSameDay(table.fetchedAt, new Date());
+    const mine =
+      table !== null && sameCurrency(table.base, base) ? table.fetchedAt : null;
 
-    return fresh ? null : refresh(base);
+    return dueForRates(mine, new Date(), hour) ? refresh(base) : null;
   },
 }));

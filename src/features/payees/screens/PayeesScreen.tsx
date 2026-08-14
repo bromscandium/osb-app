@@ -15,6 +15,7 @@ import {
 import { categoryLabel } from '@/features/categories/domain/system';
 import { categoryOptions as toCategoryOptions } from '@/features/categories/domain/tree';
 import { useLiveData } from '@/hooks/useLiveData';
+import { useVisibleCount } from '@/hooks/useVisibleCount';
 import { type CategoryKind } from '@/lib/db';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
@@ -27,8 +28,6 @@ import {
 } from '@/lib/db/repositories/payees';
 import { PayeeEditor } from '../components/PayeeEditor';
 import { emptyPayeeDraft, NO_CATEGORY, type PayeeDraft } from '../domain/draft';
-
-const PAGE_SIZE = 40;
 
 const PayeesScreen = () => {
   const { t } = useTranslation();
@@ -44,19 +43,12 @@ const PayeesScreen = () => {
   );
 
   const [query, setQuery] = useState('');
-  const [shown, setShown] = useState(PAGE_SIZE);
   const [seen, setSeen] = useState<SectionKind>('expense');
   const [draft, setDraft] = useState<PayeeDraft | null>(null);
   const [error, setError] = useState('');
   const [kind, setKind] = useState<CategoryKind>('expense');
 
-  const narrowing = `${query}|${seen}`;
-  const [narrowed, setNarrowed] = useState(narrowing);
-
-  if (narrowed !== narrowing) {
-    setNarrowed(narrowing);
-    setShown(PAGE_SIZE);
-  }
+  const { shown, showMore } = useVisibleCount(`${query}|${seen}`);
 
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -151,7 +143,7 @@ const PayeesScreen = () => {
           windowSize={7}
           removeClippedSubviews
           onEndReachedThreshold={0.4}
-          onEndReached={() => setShown((current) => current + PAGE_SIZE)}
+          onEndReached={showMore}
           ListFooterComponent={
             <ListFooterLoader visible={rows.length > shown} />
           }

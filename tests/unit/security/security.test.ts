@@ -9,7 +9,7 @@ import {
   remainingLockout,
   MAX_FREE_ATTEMPTS,
   MAX_BACKOFF_MS,
-  BACKOFF_STEP_MS,
+  BACKOFF_MINUTES,
 } from '@/features/security/domain/policy';
 
 describe('minimumLength', () => {
@@ -65,25 +65,24 @@ describe('attempt backoff', () => {
     }
   });
 
-  it('doubles the wait for each attempt past the allowance', () => {
-    expect(backoffFor(MAX_FREE_ATTEMPTS + 1)).toBe(BACKOFF_STEP_MS);
-    expect(backoffFor(MAX_FREE_ATTEMPTS + 2)).toBe(BACKOFF_STEP_MS * 2);
-    expect(backoffFor(MAX_FREE_ATTEMPTS + 3)).toBe(BACKOFF_STEP_MS * 4);
+  it('walks up the ladder of waits, a step per failure', () => {
+    BACKOFF_MINUTES.forEach((minutes, step) => {
+      expect(backoffFor(MAX_FREE_ATTEMPTS + 1 + step)).toBe(minutes * 60_000);
+    });
   });
 
-  it('stops doubling so the user is never locked out forever', () => {
+  it('stops climbing so the user is never locked out forever', () => {
     expect(backoffFor(MAX_FREE_ATTEMPTS + 40)).toBe(MAX_BACKOFF_MS);
   });
 
   it('counts the wait down from the last failure', () => {
     const failures = MAX_FREE_ATTEMPTS + 1;
+    const first = BACKOFF_MINUTES[0] * 60_000;
     const at = 1_000_000;
 
-    expect(remainingLockout(failures, at, at)).toBe(BACKOFF_STEP_MS);
-    expect(remainingLockout(failures, at, at + BACKOFF_STEP_MS / 2)).toBe(
-      BACKOFF_STEP_MS / 2,
-    );
-    expect(remainingLockout(failures, at, at + BACKOFF_STEP_MS)).toBe(0);
+    expect(remainingLockout(failures, at, at)).toBe(first);
+    expect(remainingLockout(failures, at, at + first / 2)).toBe(first / 2);
+    expect(remainingLockout(failures, at, at + first)).toBe(0);
   });
 
   it('never waits when nothing has failed', () => {

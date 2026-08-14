@@ -4,9 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { SearchBar } from '@/components/choice/SearchBar';
+import { useRatesStore } from '@/store/rates';
+import { useFormattingStore } from '@/store/formatting';
 import { useToast } from '@/components/overlays/Toast';
 import { ScreenList } from '@/components/layout/ScreenList';
-import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { Screen } from '@/components/layout/Screen';
+import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { tabTitleKey } from '@/config/tab-config';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -26,6 +30,7 @@ import {
 } from '@/lib/db/repositories/recurrences';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
+import { useClosable } from '@/hooks/useClosable';
 
 const emptyDraft = (): RecurrenceDraft => ({
   id: null,
@@ -58,10 +63,16 @@ const RecurringScreen = () => {
       .includes(needle);
   });
 
-  const [draft, setDraft] = useState<RecurrenceDraft | null>(null);
+  const editor = useClosable<RecurrenceDraft>();
+  const draft = editor.shown;
 
   return (
-    <DrawerScreen padded={false} title={t('settings.recurring')}>
+    <Screen
+      padded={false}
+      edges={{ bottom: false }}
+      leading={<DrawerButton label={t('common.menu')} />}
+      title={t(tabTitleKey('recurring'))}
+    >
       {rows.length === 0 ? (
         <EmptyState
           icon="Repeat"
@@ -80,7 +91,7 @@ const RecurringScreen = () => {
                 accessibilityRole="button"
                 accessibilityLabel={template.note ?? item.frequency}
                 onPress={() =>
-                  setDraft({
+                  editor.open({
                     id: item.id,
                     type: template.type,
                     amount: String(Math.abs(template.amount) / 1_000_000),
@@ -130,7 +141,11 @@ const RecurringScreen = () => {
                       variant="ghost"
                       label={t('recurring.runNow')}
                       onPress={() => {
-                        void postDueRecurrences().then((summary) =>
+                        void postDueRecurrences(
+                          new Date(),
+                          useRatesStore.getState().table,
+                          useFormattingStore.getState().baseCurrency,
+                        ).then((summary) =>
                           toast(
                             t('recurring.posted', { count: summary.posted }),
                             'success',
@@ -152,14 +167,14 @@ const RecurringScreen = () => {
         clearLabel={t('common.close')}
         createLabel={t('recurring.new')}
         onChange={setQuery}
-        onCreate={() => setDraft(emptyDraft())}
+        onCreate={() => editor.open(emptyDraft())}
       />
 
       {draft ? (
         <RecurrenceEditor
-          visible
+          visible={editor.visible}
           draft={draft}
-          onClose={() => setDraft(null)}
+          onClose={() => editor.close()}
           onSubmit={async (values) => {
             if (draft.id) await updateRecurrence(draft.id, values);
             else await createRecurrence(values);
@@ -173,7 +188,7 @@ const RecurringScreen = () => {
           }
         />
       ) : null}
-    </DrawerScreen>
+    </Screen>
   );
 };
 

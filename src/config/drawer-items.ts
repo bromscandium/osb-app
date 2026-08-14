@@ -28,6 +28,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
       },
       { name: '(connect)/ai', labelKey: 'settings.ai', icon: 'Bot' },
       { name: '(connect)/banks', labelKey: 'tabs.banks', icon: 'Landmark' },
+      {
+        name: '(data)/storage',
+        labelKey: 'data.title',
+        icon: 'DatabaseBackup',
+      },
     ],
   },
   {
@@ -42,32 +47,6 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
       },
       { name: '(library)/tags', labelKey: 'settings.tags', icon: 'Tags' },
       { name: '(library)/payees', labelKey: 'settings.payees', icon: 'Users' },
-      {
-        name: '(library)/recurring',
-        labelKey: 'settings.recurring',
-        icon: 'Repeat',
-      },
-    ],
-  },
-  {
-    key: 'data',
-    titleKey: 'settings.data',
-    entries: [
-      {
-        name: '(data)/backup',
-        labelKey: 'settings.backup',
-        icon: 'DatabaseBackup',
-      },
-      {
-        name: '(data)/import-export',
-        labelKey: 'settings.importExport',
-        icon: 'FileUp',
-      },
-      {
-        name: '(connect)/cloud',
-        labelKey: 'settings.cloud',
-        icon: 'Cloud',
-      },
     ],
   },
   {
@@ -83,6 +62,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         name: '(settings)/security',
         labelKey: 'settings.security',
         icon: 'ShieldCheck',
+      },
+      {
+        name: '(settings)/notifications',
+        labelKey: 'notifications.title',
+        icon: 'Bell',
       },
       {
         name: '(settings)/appearance',
@@ -101,6 +85,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     titleKey: 'settings.help',
     entries: [
       { name: '(settings)/faq', labelKey: 'settings.faq', icon: 'BookOpen' },
+      {
+        name: '(settings)/background',
+        labelKey: 'background.title',
+        icon: 'RefreshCw',
+      },
       { name: '(settings)/about', labelKey: 'settings.about', icon: 'Info' },
     ],
   },

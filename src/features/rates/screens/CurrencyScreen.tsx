@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 
@@ -20,8 +21,10 @@ import {
 import type { AssetKind } from '@/features/rates/domain/assets';
 import { currencyName } from '@/features/rates/domain/currency-names';
 import { FIAT_CODES, fiatName } from '@/features/rates/domain/fiat';
+import { useVisibleCount } from '@/hooks/useVisibleCount';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
+import { RefreshSection } from '@/features/rates/components/RefreshSection';
 
 const CRYPTO_CODES = new Set(TRACKED_CRYPTO.map((asset) => asset.code));
 const METAL_CODES = new Set(METALS.map((metal) => metal.code));
@@ -32,8 +35,6 @@ const kindOf = (code: string): AssetKind => {
 
   return 'fiat';
 };
-
-const PAGE_SIZE = 40;
 
 const readable = (rate: number): string =>
   rate < 0.01 ? rate.toPrecision(4) : rate.toFixed(4);
@@ -50,15 +51,8 @@ const CurrencyScreen = () => {
 
   const [kind, setKind] = useState<AssetKind>('fiat');
   const [query, setQuery] = useState('');
-  const [shown, setShown] = useState(PAGE_SIZE);
 
-  const narrowing = `${query}|${kind}`;
-  const [narrowed, setNarrowed] = useState(narrowing);
-
-  if (narrowed !== narrowing) {
-    setNarrowed(narrowing);
-    setShown(PAGE_SIZE);
-  }
+  const { shown, showMore } = useVisibleCount(`${query}|${kind}`);
 
   const named = useMemo(
     () => new Map(options.map((option) => [option.value, option.hint])),
@@ -132,14 +126,15 @@ const CurrencyScreen = () => {
           windowSize={7}
           removeClippedSubviews
           onEndReachedThreshold={0.4}
-          onEndReached={() => setShown((current) => current + PAGE_SIZE)}
+          onEndReached={showMore}
           ListFooterComponent={
             <ListFooterLoader visible={listed.length > shown} />
           }
           ListHeaderComponent={
-            <Text variant="caption" className="pb-2 pt-3">
-              {updated}
-            </Text>
+            <View className="gap-2 pb-2 pt-3">
+              <RefreshSection />
+              <Text variant="caption">{updated}</Text>
+            </View>
           }
           renderItem={({ item }) => (
             <SelectRow

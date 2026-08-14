@@ -15,6 +15,7 @@ const LEDGER_TABLES = ['transactions', 'accounts', 'categories', 'payees'];
 
 export interface TransactionPage {
   rows: SearchableRow[];
+  loading: boolean;
   total: number;
   accountNames: Map<string, string>;
   limit: number;
@@ -93,6 +94,7 @@ export const useTransactionPage = (
 
   return {
     rows,
+    loading: data === undefined,
     total: totals?.[0]?.total ?? 0,
     accountNames,
     limit,

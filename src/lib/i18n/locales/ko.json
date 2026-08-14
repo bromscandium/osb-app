@@ -27,7 +27,9 @@
     "now": "지금",
     "archive": "보관",
     "notImplemented": "아직 만들지 않았습니다",
-    "viewTransactions": "관련 거래 보기"
+    "viewTransactions": "관련 거래 보기",
+    "selectAll": "모두 선택",
+    "leaveAgain": "한 번 더 누르면 앱이 닫힙니다"
   },
   "tabs": {
     "transactions": "거래",
@@ -119,7 +121,21 @@
     "updated": "거래를 수정했습니다",
     "deleted": "거래를 삭제했습니다",
     "rate": "환율",
-    "rateHint": "1 {{from}} = {{to}}"
+    "rateHint": "1 {{from}} = {{to}}",
+    "baseRate": "기준 통화 환율",
+    "currencyChanged": "통화가 {{currency}}(으)로 바뀌었습니다",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "방향 바꾸기",
+    "attachments": "영수증",
+    "addPhoto": "사진 추가",
+    "removePhoto": "사진 삭제",
+    "noPhotoAccess": "갤러리에 접근할 수 없습니다",
+    "received": "받은 금액",
+    "receivedHint": "다른 계좌에 들어온 금액입니다. 환율은 여기서 나옵니다.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[복제]"
   },
   "accounts": {
     "title": "계정",
@@ -143,7 +159,17 @@
       "type": "종류를 고르세요.",
       "currency": "통화를 고르세요."
     },
-    "unaccounted": "미분류"
+    "unaccounted": "미분류",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "기타"
+    }
   },
   "budgets": {
     "title": "예산",
@@ -167,7 +193,15 @@
     },
     "account": "계정",
     "allAccounts": "모든 계정",
-    "daysLeft_other": "{{count}}일 남음"
+    "daysLeft_other": "{{count}}일 남음",
+    "overTitle": "예산 초과",
+    "nearTitle": "예산이 거의 소진됨",
+    "overBody": "{{name}}: 지출이 한도를 넘었습니다",
+    "nearBody": "{{name}}: 10분의 1도 남지 않았습니다",
+    "runsBetween": "두 날짜 사이",
+    "runsBetweenHint": "반복되지 않고 그 기간에만 유효합니다.",
+    "startsOn": "시작",
+    "endsOn": "종료"
   },
   "reports": {
     "title": "보고서",
@@ -175,7 +209,39 @@
     "emptyHint": "거래가 생기면 보고서가 나타납니다.",
     "spendingByCategory": "분류별 지출",
     "cashFlow": "현금 흐름",
-    "netWorthOverTime": "기간별 순자산"
+    "netWorthOverTime": "기간별 순자산",
+    "spentThisPeriod": "이 기간 지출",
+    "moreThanBefore": "이전 기간보다 {{amount}} 많음",
+    "lessThanBefore": "이전 기간보다 {{amount}} 적음",
+    "nothingBefore": "비교할 대상이 없습니다",
+    "topCategories": "가장 많이 쓴 분류",
+    "topExpenses": "가장 큰 결제",
+    "unnamed": "결제",
+    "earned": "수입",
+    "net": "순액",
+    "grainDay": "일",
+    "grainWeek": "주",
+    "grainMonth": "월",
+    "grainYear": "연",
+    "step": "단위",
+    "tabOverview": "개요",
+    "tabCategories": "카테고리",
+    "tabFlow": "흐름",
+    "tabWorth": "자산",
+    "allCategories": "모든 카테고리 →",
+    "period": "기간",
+    "from": "시작",
+    "to": "종료",
+    "account": "계좌",
+    "allAccounts": "모든 계좌",
+    "grain": "표시 단위",
+    "grainHint": "기간에 맞춰 선택했습니다. 바꿀 수 있습니다.",
+    "spanMonth": "월",
+    "spanQuarter": "분기",
+    "spanYear": "연",
+    "spanCustom": "사용자 지정",
+    "previousPeriod": "이전 기간",
+    "nextPeriod": "다음 기간"
   },
   "categories": {
     "empty": "아직 분류가 없습니다",
@@ -226,7 +292,20 @@
     "deleted": "백업을 삭제했습니다",
     "restoreThis": "이 백업에서 복원",
     "saveCopy": "사본 저장",
-    "folderHint": "모든 백업은 앱 안의 한 폴더에 있습니다. 앱을 지우면 함께 사라지니 중요한 사본은 다른 곳에 두세요."
+    "folderHint": "모든 백업은 앱 안의 한 폴더에 있습니다. 앱을 지우면 함께 사라지니 중요한 사본은 다른 곳에 두세요.",
+    "encrypt": "비밀번호로 보호",
+    "encryptHint": "비밀번호 없이는 사본을 열 수 없습니다. 잊으면 잃습니다.",
+    "sealed": "비밀번호 보호됨",
+    "wrongPassword": "비밀번호가 틀립니다",
+    "passphrase": "백업 비밀번호",
+    "passphraseHint": "{{count}}자 이상. 앱 잠금과는 별개입니다. 복사된 파일에서 PIN은 몇 분이면 뚫립니다.",
+    "passphraseAgain": "비밀번호 다시 입력",
+    "passphraseWarning": "복구할 수 없습니다. 잃어버리면 백업도 사라집니다.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "아직 가져온 것이 없습니다",
@@ -350,7 +429,10 @@
       "mdy": "월 먼저",
       "ymd": "연 먼저",
       "long": "풀어 쓰기"
-    }
+    },
+    "moneyColors": "금액 색상",
+    "moneyColorsHint": "수입, 지출, 이체. 각각 팔레트 색을 그대로 둘 수 있습니다.",
+    "moneyColorDefault": "팔레트 색"
   },
   "ai": {
     "empty": "AI 기능이 꺼져 있습니다",
@@ -370,7 +452,7 @@
     "useBiometricsHint": "PIN을 치는 대신 지문으로 엽니다.",
     "biometricsNotEnrolled": "이 기기에 등록된 지문이 없습니다.",
     "backupEncryption": "백업 암호화",
-    "backupEncryptionHint": "내보내기와 백업은 암호화 없이 기록됩니다. 암호문 보호는 아직 없습니다. .osb 파일은 장부 전체가 드러난 것으로 여기세요.",
+    "backupEncryptionHint": "백업은 비밀번호로 봉인할 수 있습니다. scrypt와 XChaCha20-Poly1305, 솔트는 파일 안에 있습니다.",
     "setUpTitle": "앱 잠금 설정",
     "method": "방식",
     "methods": {
@@ -393,7 +475,8 @@
     "errors": {
       "notNumeric": "PIN에는 숫자만 넣을 수 있습니다.",
       "mismatch": "두 입력이 서로 다릅니다.",
-      "tooShort_other": "최소 {{count}}자를 쓰세요."
+      "tooShort_other": "최소 {{count}}자를 쓰세요.",
+      "wrongCurrent": "현재 비밀번호가 틀립니다"
     },
     "reveal": "보이기",
     "hide": "숨기기",
@@ -409,7 +492,28 @@
     "widgets": "위젯",
     "widgetLock": "위젯 잠그기",
     "widgetLockHint": "빠른 추가 위젯이 새 거래로 곧장 가지 않고 먼저 잠금 화면을 엽니다.",
-    "widgetLockNeedsLock": "앱 잠금을 먼저 설정하세요."
+    "widgetLockNeedsLock": "앱 잠금을 먼저 설정하세요.",
+    "keyVault": "키 암호화",
+    "keyVaultHint": "비밀번호가 API 키를 잠급니다. 기간이 끝나면 다시 필요합니다.",
+    "keysUnlocked": "{{hours}}시간 남음",
+    "keysLocked": "잠김",
+    "unlockKeys": "잠금 해제",
+    "lockKeys": "지금 잠그기",
+    "wipeKeys": "키 지우기",
+    "wipeKeysHint": "일부러 비밀번호를 묻지 않습니다. 기기를 잃었다면 지우는 일은 빨라야 합니다.",
+    "wipeKeysConfirm": "모든 API 키를 지울까요?",
+    "keyWindow": "비밀번호를 묻는 주기",
+    "reminderTitle": "OSB: 곧 키가 잠깁니다",
+    "reminderBody": "동기화가 멈추지 않도록 비밀번호를 입력하세요.",
+    "screenshots": "스크린샷",
+    "allowScreenshots": "스크린샷 허용",
+    "allowScreenshotsHint": "잠금이 켜져 있으면 앱이 스크린샷과 최근 앱 목록에서 숨습니다. 그래도 허용하려면 켜세요.",
+    "enterCurrent": "현재 비밀번호",
+    "slowHint": "몇 초 걸리는 것은 의도적입니다. scrypt로 비밀번호를 늘리므로 추측도 느려집니다.",
+    "erase": "지우기",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "설정",
@@ -490,13 +594,35 @@
     "saveToFolder": "폴더에 저장",
     "shareFile": "공유",
     "savedTo": "{{where}}에 저장했습니다",
-    "exportShared": "파일이 준비되었습니다"
+    "exportShared": "파일이 준비되었습니다",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "클라우드"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "달력",
     "empty": "이 날에는 아무것도 없습니다",
     "emptyHint": "다른 날을 고르거나 거래를 추가하세요.",
-    "monthTotal": "월 합계"
+    "monthTotal": "월 합계",
+    "byTime": "시간순",
+    "byCategory": "분류별"
   },
   "rates": {
     "title": "환율",
@@ -529,7 +655,16 @@
     "currentHint": "모든 것이 이 통화로 합산됩니다.",
     "metalsCheck": "키 확인",
     "metalsKeyValid": "키가 동작합니다. 귀금속 시세를 받을 수 있습니다.",
-    "metalsKeyInvalid": "metals-api가 이 키를 거절했습니다."
+    "metalsKeyInvalid": "metals-api가 이 키를 거절했습니다.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "데이터베이스 이전에 실패했습니다"
@@ -588,5 +723,71 @@
     "neverBackedUp": "한 번도 백업하지 않았습니다.",
     "privacy": "무엇이 보내지는지",
     "privacyHint": "데이터베이스 전부를, 기기를 떠나기 전에 암호화해서. 가는 길에 아무도 읽지 못하며, 어떤 빌드에도 키는 들어가지 않습니다."
+  },
+  "apiKeys": {
+    "banking": "뱅킹",
+    "ai": "AI 공급자",
+    "rates": "환율과 암호화폐",
+    "metals": "금속",
+    "bankingHint": "개인 은행 토큰입니다. 거래 내역만 읽습니다.",
+    "aiHint": "사용하는 공급자의 키를 추가하세요. 모델은 어시스턴트에서 고릅니다.",
+    "ratesHint": "환율은 키 없이도 동작합니다. 본인 키를 넣으면 한도가 올라갑니다.",
+    "metalsHint": "키가 없으면 금속은 표시되지 않습니다.",
+    "monobankHint": "개인이 이용할 수 있는 유일한 은행입니다.",
+    "providerHint": "키는 기기 키스토어에 남습니다.",
+    "fiatHint": "통화 환율.",
+    "cryptoHint": "암호화폐 시세.",
+    "check": "확인",
+    "keyValid": "키가 작동합니다",
+    "keyInvalid": "키가 거부되었습니다",
+    "keyUnknown": "확인하지 못했습니다",
+    "currencies": "통화",
+    "aiShort": "AI",
+    "about": "작동 방식",
+    "aboutBody": "키는 암호화되어 있습니다. 비밀번호로 원하는 일수만큼 열리고, 그 뒤에는 스스로 잠깁니다. 지우는 데는 비밀번호가 필요 없습니다. 기기를 잃었다면 지우는 일은 빨라야 하니까요.",
+    "days": "일수",
+    "attempts": "횟수",
+    "eraseAfter": "틀리면 지우기"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

@@ -27,7 +27,9 @@
     "now": "Bây giờ",
     "archive": "Lưu trữ",
     "notImplemented": "Chưa làm",
-    "viewTransactions": "Xem giao dịch của nó"
+    "viewTransactions": "Xem giao dịch của nó",
+    "selectAll": "Chọn tất cả",
+    "leaveAgain": "Nhấn lần nữa để đóng ứng dụng"
   },
   "tabs": {
     "transactions": "Giao dịch",
@@ -119,7 +121,21 @@
     "updated": "Đã cập nhật giao dịch",
     "deleted": "Đã xoá giao dịch",
     "rate": "Tỷ giá",
-    "rateHint": "1 {{from}} theo {{to}}"
+    "rateHint": "1 {{from}} theo {{to}}",
+    "baseRate": "Tỷ giá sang tiền tệ cơ sở",
+    "currencyChanged": "Tiền tệ hiện là {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Đổi chiều",
+    "attachments": "Hóa đơn",
+    "addPhoto": "Thêm ảnh",
+    "removePhoto": "Xóa ảnh",
+    "noPhotoAccess": "Không truy cập được thư viện",
+    "received": "Đã nhận",
+    "receivedHint": "Số tiền vào tài khoản kia — tỷ giá suy ra từ đó.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[BẢN SAO]"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -143,7 +159,17 @@
       "type": "Hãy chọn loại.",
       "currency": "Hãy chọn tiền tệ."
     },
-    "unaccounted": "Chưa phân bổ"
+    "unaccounted": "Chưa phân bổ",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Khác"
+    }
   },
   "budgets": {
     "title": "Ngân sách",
@@ -167,7 +193,15 @@
     },
     "account": "Tài khoản",
     "allAccounts": "Mọi tài khoản",
-    "daysLeft_other": "Còn {{count}} ngày"
+    "daysLeft_other": "Còn {{count}} ngày",
+    "overTitle": "Vượt ngân sách",
+    "nearTitle": "Ngân sách sắp hết",
+    "overBody": "{{name}}: chi tiêu đã vượt hạn mức",
+    "nearBody": "{{name}}: còn chưa tới một phần mười",
+    "runsBetween": "Giữa hai ngày",
+    "runsBetweenHint": "Không lặp lại — chỉ tồn tại trong khoảng đó.",
+    "startsOn": "Từ",
+    "endsOn": "Đến"
   },
   "reports": {
     "title": "Báo cáo",
@@ -175,7 +209,39 @@
     "emptyHint": "Báo cáo sẽ hiện ra khi đã có giao dịch.",
     "spendingByCategory": "Chi tiêu theo hạng mục",
     "cashFlow": "Dòng tiền",
-    "netWorthOverTime": "Giá trị ròng theo thời gian"
+    "netWorthOverTime": "Giá trị ròng theo thời gian",
+    "spentThisPeriod": "Chi trong kỳ này",
+    "moreThanBefore": "Nhiều hơn kỳ trước {{amount}}",
+    "lessThanBefore": "Ít hơn kỳ trước {{amount}}",
+    "nothingBefore": "Không có gì để so sánh",
+    "topCategories": "Phần lớn đi đâu",
+    "topExpenses": "Các khoản chi lớn nhất",
+    "unnamed": "Khoản chi",
+    "earned": "Vào",
+    "net": "Ròng",
+    "grainDay": "Ngày",
+    "grainWeek": "Tuần",
+    "grainMonth": "Tháng",
+    "grainYear": "Năm",
+    "step": "Bước",
+    "tabOverview": "Tổng quan",
+    "tabCategories": "Danh mục",
+    "tabFlow": "Dòng tiền",
+    "tabWorth": "Tài sản",
+    "allCategories": "Tất cả danh mục →",
+    "period": "Kỳ",
+    "from": "Từ",
+    "to": "Đến",
+    "account": "Tài khoản",
+    "allAccounts": "Tất cả tài khoản",
+    "grain": "Hiển thị theo",
+    "grainHint": "Chọn theo kỳ. Có thể đổi.",
+    "spanMonth": "Tháng",
+    "spanQuarter": "Quý",
+    "spanYear": "Năm",
+    "spanCustom": "Tùy chọn",
+    "previousPeriod": "Kỳ trước",
+    "nextPeriod": "Kỳ sau"
   },
   "categories": {
     "empty": "Chưa có hạng mục nào",
@@ -226,7 +292,20 @@
     "deleted": "Đã xóa bản sao lưu",
     "restoreThis": "Khôi phục từ bản này",
     "saveCopy": "Lưu một bản sao",
-    "folderHint": "Mọi bản sao lưu nằm trong một thư mục bên trong ứng dụng. Gỡ ứng dụng sẽ xóa chúng, nên hãy giữ một bản quan trọng ở nơi khác."
+    "folderHint": "Mọi bản sao lưu nằm trong một thư mục bên trong ứng dụng. Gỡ ứng dụng sẽ xóa chúng, nên hãy giữ một bản quan trọng ở nơi khác.",
+    "encrypt": "Có mật khẩu",
+    "encryptHint": "Không có mật khẩu thì không mở được bản sao. Quên là mất.",
+    "sealed": "Được bảo vệ",
+    "wrongPassword": "Sai mật khẩu",
+    "passphrase": "Mật khẩu bản sao lưu",
+    "passphraseHint": "Ít nhất {{count}} ký tự. Đây không phải khoá ứng dụng — mã PIN trên tệp đã sao chép sẽ bị dò ra trong vài phút.",
+    "passphraseAgain": "Nhập lại mật khẩu",
+    "passphraseWarning": "Không thể khôi phục. Mất mật khẩu là mất bản sao.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Chưa nhập gì cả",
@@ -350,7 +429,10 @@
       "mdy": "Tháng trước",
       "ymd": "Năm trước",
       "long": "Viết đầy đủ"
-    }
+    },
+    "moneyColors": "Màu số tiền",
+    "moneyColorsHint": "Thu, chi và chuyển khoản. Mỗi loại có thể giữ màu của bảng màu.",
+    "moneyColorDefault": "Màu bảng màu"
   },
   "ai": {
     "empty": "Các tính năng AI đang tắt",
@@ -370,7 +452,7 @@
     "useBiometricsHint": "Mở bằng vân tay thay vì gõ mã PIN.",
     "biometricsNotEnrolled": "Máy này chưa đăng ký vân tay nào.",
     "backupEncryption": "Mã hoá bản sao lưu",
-    "backupEncryptionHint": "Bản xuất và bản sao lưu được ghi ra không mã hoá. Bảo vệ bằng mật khẩu chưa làm — hãy coi tệp .osb như cả cuốn sổ để ngỏ.",
+    "backupEncryptionHint": "Bản sao lưu có thể niêm phong bằng mật khẩu: scrypt và XChaCha20-Poly1305, salt nằm trong chính tệp.",
     "setUpTitle": "Đặt khoá ứng dụng",
     "method": "Cách",
     "methods": {
@@ -393,7 +475,8 @@
     "errors": {
       "notNumeric": "Mã PIN chỉ được chứa chữ số.",
       "mismatch": "Hai lần nhập không khớp nhau.",
-      "tooShort_other": "Hãy dùng ít nhất {{count}} ký tự."
+      "tooShort_other": "Hãy dùng ít nhất {{count}} ký tự.",
+      "wrongCurrent": "Mật khẩu hiện tại không đúng"
     },
     "reveal": "Hiện",
     "hide": "Ẩn",
@@ -409,7 +492,28 @@
     "widgets": "Tiện ích",
     "widgetLock": "Khoá tiện ích",
     "widgetLockHint": "Tiện ích thêm nhanh sẽ mở màn hình khoá trước, thay vì vào thẳng giao dịch mới.",
-    "widgetLockNeedsLock": "Hãy đặt khoá ứng dụng trước."
+    "widgetLockNeedsLock": "Hãy đặt khoá ứng dụng trước.",
+    "keyVault": "Mã hóa khóa",
+    "keyVaultHint": "Mật khẩu của bạn khóa các khóa API. Hết hạn thì cần nhập lại.",
+    "keysUnlocked": "Còn mở {{hours}} giờ",
+    "keysLocked": "Đã khóa",
+    "unlockKeys": "Mở khóa",
+    "lockKeys": "Khóa ngay",
+    "wipeKeys": "Xóa các khóa",
+    "wipeKeysHint": "Cố ý không hỏi mật khẩu: nếu mất điện thoại thì phải xóa thật nhanh.",
+    "wipeKeysConfirm": "Xóa mọi khóa API?",
+    "keyWindow": "Hỏi mật khẩu mỗi",
+    "reminderTitle": "OSB: các khóa sắp bị khóa",
+    "reminderBody": "Nhập mật khẩu để việc đồng bộ không dừng.",
+    "screenshots": "Ảnh màn hình",
+    "allowScreenshots": "Cho phép chụp màn hình",
+    "allowScreenshotsHint": "Khi có khoá, ứng dụng tự ẩn khỏi ảnh chụp và danh sách gần đây. Bật để vẫn cho phép.",
+    "enterCurrent": "Mật khẩu hiện tại",
+    "slowHint": "Việc này cố ý mất vài giây: mật khẩu được kéo dài bằng scrypt nên dò đoán cũng chậm.",
+    "erase": "Xoá",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Cài đặt",
@@ -490,13 +594,35 @@
     "saveToFolder": "Lưu vào thư mục",
     "shareFile": "Chia sẻ",
     "savedTo": "Đã lưu vào {{where}}",
-    "exportShared": "Tệp đã sẵn sàng"
+    "exportShared": "Tệp đã sẵn sàng",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Đám mây"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Lịch",
     "empty": "Ngày này không có gì",
     "emptyHint": "Chọn ngày khác, hoặc thêm một giao dịch.",
-    "monthTotal": "Tổng tháng"
+    "monthTotal": "Tổng tháng",
+    "byTime": "Theo thời gian",
+    "byCategory": "Theo danh mục"
   },
   "rates": {
     "title": "Tỷ giá",
@@ -529,7 +655,16 @@
     "currentHint": "Mọi thứ đều được cộng theo tiền tệ này.",
     "metalsCheck": "Kiểm tra khoá",
     "metalsKeyValid": "Khoá dùng được — đã lấy được giá kim loại.",
-    "metalsKeyInvalid": "metals-api từ chối khoá này."
+    "metalsKeyInvalid": "metals-api từ chối khoá này.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Chuyển đổi cơ sở dữ liệu thất bại"
@@ -588,5 +723,71 @@
     "neverBackedUp": "Chưa sao lưu lần nào.",
     "privacy": "Những gì sẽ được gửi",
     "privacyHint": "Toàn bộ cơ sở dữ liệu, đã mã hoá trước khi rời khỏi máy. Trên đường đi không ai đọc được, và không bản dựng nào mang theo khoá."
+  },
+  "apiKeys": {
+    "banking": "Ngân hàng",
+    "ai": "Nhà cung cấp AI",
+    "rates": "Tỷ giá và tiền mã hóa",
+    "metals": "Kim loại",
+    "bankingHint": "Mã ngân hàng cá nhân. Chỉ đọc sao kê.",
+    "aiHint": "Thêm khóa của nhà cung cấp bạn dùng. Chọn mô hình trong trợ lý.",
+    "ratesHint": "Tỷ giá vẫn chạy khi không có khóa. Khóa riêng nâng hạn mức.",
+    "metalsHint": "Không có khóa thì không hiển thị kim loại.",
+    "monobankHint": "Ngân hàng duy nhất mở cho cá nhân.",
+    "providerHint": "Khóa nằm trong kho khóa của thiết bị.",
+    "fiatHint": "Tỷ giá tiền tệ.",
+    "cryptoHint": "Tỷ giá tiền mã hóa.",
+    "check": "Kiểm tra",
+    "keyValid": "Khóa hoạt động",
+    "keyInvalid": "Khóa bị từ chối",
+    "keyUnknown": "Không kiểm tra được",
+    "currencies": "Tiền tệ",
+    "aiShort": "AI",
+    "about": "Cách hoạt động",
+    "aboutBody": "Các khóa được mã hóa. Mật khẩu mở chúng trong số ngày bạn chọn, sau đó tự khóa lại. Xóa thì không cần mật khẩu — cố ý, vì mất điện thoại thì phải xóa thật nhanh.",
+    "days": "Ngày",
+    "attempts": "Lần thử",
+    "eraseAfter": "Xóa sau khi nhập sai"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

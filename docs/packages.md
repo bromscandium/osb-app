@@ -161,3 +161,17 @@ Added when the work that needs them starts, to keep the install surface honest:
 
 - `victory-native`, `react-native-gifted-charts` — reports
 - `@react-native-reusables` components — copied in per shadcn's model, as needed
+
+## Dependencies nothing imports
+
+Three packages are needed at runtime and referenced from no source file, so
+every tool that looks for imports calls them unused:
+
+- **react-native-tab-view** — expo-router loads it when a route uses `TopTabs`,
+  which the dashboard does. Removing it builds cleanly and crashes on launch.
+- **babel-plugin-transform-remove-console** — named as a string in
+  `babel.config.js`.
+- **@expo/ngrok** — fetched by the Expo CLI for `--tunnel`.
+
+They are listed in `knip.json` under `ignoreDependencies`. Before removing
+anything that scanner reports, check whether a framework asks for it by name.

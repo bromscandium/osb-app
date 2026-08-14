@@ -27,7 +27,9 @@
     "now": "今",
     "archive": "アーカイブ",
     "notImplemented": "まだ未実装",
-    "viewTransactions": "この取引を見る"
+    "viewTransactions": "この取引を見る",
+    "selectAll": "すべて選択",
+    "leaveAgain": "もう一度でアプリを終了"
   },
   "tabs": {
     "transactions": "取引",
@@ -119,7 +121,21 @@
     "updated": "取引を更新しました",
     "deleted": "取引を削除しました",
     "rate": "為替レート",
-    "rateHint": "1 {{from}} = {{to}}"
+    "rateHint": "1 {{from}} = {{to}}",
+    "baseRate": "基準通貨への為替レート",
+    "currencyChanged": "通貨は {{currency}} になりました",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "向きを入れ替える",
+    "attachments": "レシート",
+    "addPhoto": "写真を追加",
+    "removePhoto": "写真を削除",
+    "noPhotoAccess": "ギャラリーにアクセスできません",
+    "received": "入金額",
+    "receivedHint": "もう一方の口座に入った額です。レートはここから求まります。",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[複製]"
   },
   "accounts": {
     "title": "口座",
@@ -143,7 +159,17 @@
       "type": "種類を選んでください。",
       "currency": "通貨を選んでください。"
     },
-    "unaccounted": "未分類"
+    "unaccounted": "未分類",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "その他"
+    }
   },
   "budgets": {
     "title": "予算",
@@ -167,7 +193,15 @@
     },
     "account": "口座",
     "allAccounts": "すべての口座",
-    "daysLeft_other": "残り {{count}} 日"
+    "daysLeft_other": "残り {{count}} 日",
+    "overTitle": "予算超過",
+    "nearTitle": "予算がもうすぐ尽きます",
+    "overBody": "{{name}}: 支出が上限を超えました",
+    "nearBody": "{{name}}: 残りは一割未満です",
+    "runsBetween": "期間を指定",
+    "runsBetweenHint": "繰り返しません。その期間だけ有効です。",
+    "startsOn": "開始",
+    "endsOn": "終了"
   },
   "reports": {
     "title": "レポート",
@@ -175,7 +209,39 @@
     "emptyHint": "取引ができるとレポートが出ます。",
     "spendingByCategory": "カテゴリ別の支出",
     "cashFlow": "資金の流れ",
-    "netWorthOverTime": "純資産の推移"
+    "netWorthOverTime": "純資産の推移",
+    "spentThisPeriod": "この期間の支出",
+    "moreThanBefore": "前の期間より {{amount}} 多い",
+    "lessThanBefore": "前の期間より {{amount}} 少ない",
+    "nothingBefore": "比較対象がありません",
+    "topCategories": "最も使った分類",
+    "topExpenses": "最も大きな支払い",
+    "unnamed": "支払い",
+    "earned": "収入",
+    "net": "差引",
+    "grainDay": "日",
+    "grainWeek": "週",
+    "grainMonth": "月",
+    "grainYear": "年",
+    "step": "刻み",
+    "tabOverview": "概要",
+    "tabCategories": "カテゴリ",
+    "tabFlow": "収支",
+    "tabWorth": "資産",
+    "allCategories": "すべてのカテゴリ →",
+    "period": "期間",
+    "from": "開始",
+    "to": "終了",
+    "account": "口座",
+    "allAccounts": "すべての口座",
+    "grain": "表示単位",
+    "grainHint": "期間に合わせて選択。変更できます。",
+    "spanMonth": "月",
+    "spanQuarter": "四半期",
+    "spanYear": "年",
+    "spanCustom": "カスタム",
+    "previousPeriod": "前の期間",
+    "nextPeriod": "次の期間"
   },
   "categories": {
     "empty": "まだカテゴリがありません",
@@ -226,7 +292,20 @@
     "deleted": "バックアップを削除しました",
     "restoreThis": "これから復元",
     "saveCopy": "コピーを保存",
-    "folderHint": "バックアップはアプリ内の一つのフォルダにまとまっています。アンインストールすると消えるため、大切なコピーは別の場所にも保存してください。"
+    "folderHint": "バックアップはアプリ内の一つのフォルダにまとまっています。アンインストールすると消えるため、大切なコピーは別の場所にも保存してください。",
+    "encrypt": "パスワードで保護",
+    "encryptHint": "これがないとコピーは開けません。忘れれば失われます。",
+    "sealed": "パスワード保護あり",
+    "wrongPassword": "パスワードが違います",
+    "passphrase": "バックアップのパスワード",
+    "passphraseHint": "{{count}} 文字以上。アプリのロックとは別です。コピーされたファイル上では PIN は数分で破られます。",
+    "passphraseAgain": "パスワードをもう一度",
+    "passphraseWarning": "復元できません。失えばコピーも失われます。",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "まだ何も取り込んでいません",
@@ -350,7 +429,10 @@
       "mdy": "月から",
       "ymd": "年から",
       "long": "書き下し"
-    }
+    },
+    "moneyColors": "金額の色",
+    "moneyColorsHint": "収入・支出・振替。それぞれパレットの色のままにもできます。",
+    "moneyColorDefault": "パレットの色"
   },
   "ai": {
     "empty": "AI 機能はオフです",
@@ -370,7 +452,7 @@
     "useBiometricsHint": "暗証番号を打つ代わりに指紋で解除します。",
     "biometricsNotEnrolled": "この端末には指紋が登録されていません。",
     "backupEncryption": "バックアップの暗号化",
-    "backupEncryptionHint": "書き出しとバックアップは暗号化されずに保存されます。パスフレーズ保護はまだ未実装です。.osb ファイルは帳簿全部がむき出しだと考えてください。",
+    "backupEncryptionHint": "バックアップはパスワードで封印できます。scrypt と XChaCha20-Poly1305、ソルトはファイル内にあります。",
     "setUpTitle": "アプリのロックを設定",
     "method": "方式",
     "methods": {
@@ -393,7 +475,8 @@
     "errors": {
       "notNumeric": "暗証番号に使えるのは数字だけです。",
       "mismatch": "二つの入力が一致しません。",
-      "tooShort_other": "{{count}} 文字以上にしてください。"
+      "tooShort_other": "{{count}} 文字以上にしてください。",
+      "wrongCurrent": "現在のパスワードが違います"
     },
     "reveal": "表示",
     "hide": "隠す",
@@ -409,7 +492,28 @@
     "widgets": "ウィジェット",
     "widgetLock": "ウィジェットをロック",
     "widgetLockHint": "クイック追加ウィジェットは、新しい取引に直行せず、まずロック画面を開きます。",
-    "widgetLockNeedsLock": "先にアプリのロックを設定してください。"
+    "widgetLockNeedsLock": "先にアプリのロックを設定してください。",
+    "keyVault": "鍵の暗号化",
+    "keyVaultHint": "パスワードが API 鍵を施錠します。期限が切れると再入力が必要です。",
+    "keysUnlocked": "あと {{hours}} 時間有効",
+    "keysLocked": "施錠中",
+    "unlockKeys": "解錠",
+    "lockKeys": "今すぐ施錠",
+    "wipeKeys": "鍵を消去",
+    "wipeKeysHint": "あえてパスワードを求めません。端末を失ったなら、消すのは速くあるべきです。",
+    "wipeKeysConfirm": "すべての API 鍵を消去しますか？",
+    "keyWindow": "パスワードを尋ねる間隔",
+    "reminderTitle": "OSB: まもなく鍵が施錠されます",
+    "reminderBody": "同期が止まらないようにパスワードを入力してください。",
+    "screenshots": "スクリーンショット",
+    "allowScreenshots": "スクリーンショットを許可",
+    "allowScreenshotsHint": "ロックが有効だと、アプリはスクリーンショットと最近のアプリから隠れます。それでも許可するにはオンにします。",
+    "enterCurrent": "現在のパスワード",
+    "slowHint": "数秒かかるのは意図的です。scrypt でパスワードを引き伸ばすため、総当たりも遅くなります。",
+    "erase": "消去",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "設定",
@@ -490,13 +594,35 @@
     "saveToFolder": "フォルダに保存",
     "shareFile": "共有",
     "savedTo": "{{where}} に保存しました",
-    "exportShared": "ファイルを書き出しました"
+    "exportShared": "ファイルを書き出しました",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "クラウド"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "カレンダー",
     "empty": "この日は何もありません",
     "emptyHint": "別の日を選ぶか、取引を追加してください。",
-    "monthTotal": "月の合計"
+    "monthTotal": "月の合計",
+    "byTime": "時刻順",
+    "byCategory": "カテゴリ別"
   },
   "rates": {
     "title": "為替レート",
@@ -529,7 +655,16 @@
     "currentHint": "すべてはこの通貨で合計されます。",
     "metalsCheck": "鍵を確認",
     "metalsKeyValid": "鍵は有効です。貴金属の価格を取得できます。",
-    "metalsKeyInvalid": "metals-api はこの鍵を拒否しました。"
+    "metalsKeyInvalid": "metals-api はこの鍵を拒否しました。",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "データベースの移行に失敗しました"
@@ -588,5 +723,71 @@
     "neverBackedUp": "まだ一度もバックアップしていません。",
     "privacy": "何が送られるか",
     "privacyHint": "データベース全部を、端末を離れる前に暗号化して送ります。途中で誰も読めませんし、どのビルドにも鍵は入っていません。"
+  },
+  "apiKeys": {
+    "banking": "銀行",
+    "ai": "AI プロバイダ",
+    "rates": "レートと暗号資産",
+    "metals": "貴金属",
+    "bankingHint": "個人の銀行トークンです。明細の読み取りのみ行います。",
+    "aiHint": "利用するプロバイダの鍵を追加してください。モデルはアシスタントで選びます。",
+    "ratesHint": "レートは鍵がなくても動きます。自分の鍵は上限を引き上げます。",
+    "metalsHint": "鍵がないと貴金属は表示されません。",
+    "monobankHint": "個人が利用できる唯一の銀行です。",
+    "providerHint": "鍵は端末のキーストアに残ります。",
+    "fiatHint": "通貨レート。",
+    "cryptoHint": "暗号資産のレート。",
+    "check": "確認",
+    "keyValid": "鍵は有効です",
+    "keyInvalid": "鍵は拒否されました",
+    "keyUnknown": "確認できませんでした",
+    "currencies": "通貨",
+    "aiShort": "AI",
+    "about": "仕組み",
+    "aboutBody": "鍵は暗号化されています。パスワードで選んだ日数だけ開き、その後は自動で施錠します。消去にパスワードは不要です。端末を失ったなら、消すのは速くあるべきだからです。",
+    "days": "日数",
+    "attempts": "回数",
+    "eraseAfter": "間違えたら消去"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

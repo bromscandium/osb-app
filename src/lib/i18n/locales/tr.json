@@ -27,7 +27,9 @@
     "now": "Şimdi",
     "archive": "Arşivle",
     "notImplemented": "Henüz yapılmadı",
-    "viewTransactions": "İşlemlerini gör"
+    "viewTransactions": "İşlemlerini gör",
+    "selectAll": "Tümünü seç",
+    "leaveAgain": "Uygulamayı kapatmak için tekrar"
   },
   "tabs": {
     "transactions": "İşlemler",
@@ -119,7 +121,21 @@
     "updated": "İşlem güncellendi",
     "deleted": "İşlem silindi",
     "rate": "Döviz kuru",
-    "rateHint": "{{to}} cinsinden 1 {{from}}"
+    "rateHint": "{{to}} cinsinden 1 {{from}}",
+    "baseRate": "Ana para birimine kur",
+    "currencyChanged": "Para birimi artık {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Yönü değiştir",
+    "attachments": "Fişler",
+    "addPhoto": "Fotoğraf ekle",
+    "removePhoto": "Fotoğrafı kaldır",
+    "noPhotoAccess": "Galeriye erişim yok",
+    "received": "Gelen tutar",
+    "receivedHint": "Diğer hesaba ne kadar geçtiği — kur buradan çıkar.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[KOPYA]"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -143,7 +159,17 @@
       "type": "Bir tür seçin.",
       "currency": "Bir para birimi seçin."
     },
-    "unaccounted": "Dağıtılmamış"
+    "unaccounted": "Dağıtılmamış",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Diğer"
+    }
   },
   "budgets": {
     "title": "Bütçeler",
@@ -168,7 +194,15 @@
     "account": "Hesap",
     "allAccounts": "Tüm hesaplar",
     "daysLeft_one": "{{count}} gün kaldı",
-    "daysLeft_other": "{{count}} gün kaldı"
+    "daysLeft_other": "{{count}} gün kaldı",
+    "overTitle": "Bütçe aşıldı",
+    "nearTitle": "Bütçe bitmek üzere",
+    "overBody": "{{name}}: harcama sınırı aştı",
+    "nearBody": "{{name}}: onda birinden azı kaldı",
+    "runsBetween": "İki tarih arasında",
+    "runsBetweenHint": "Tekrarlamaz — yalnızca o aralıkta yaşar.",
+    "startsOn": "Başlangıç",
+    "endsOn": "Bitiş"
   },
   "reports": {
     "title": "Raporlar",
@@ -176,7 +210,39 @@
     "emptyHint": "İşlemler oldukça raporlar belirir.",
     "spendingByCategory": "Kategoriye göre harcama",
     "cashFlow": "Nakit akışı",
-    "netWorthOverTime": "Zaman içinde net varlık"
+    "netWorthOverTime": "Zaman içinde net varlık",
+    "spentThisPeriod": "Bu dönemde harcanan",
+    "moreThanBefore": "Önceki döneme göre {{amount}} fazla",
+    "lessThanBefore": "Önceki döneme göre {{amount}} az",
+    "nothingBefore": "Karşılaştıracak bir şey yok",
+    "topCategories": "En çok nereye gitti",
+    "topExpenses": "En büyük ödemeler",
+    "unnamed": "Ödeme",
+    "earned": "Gelen",
+    "net": "Net",
+    "grainDay": "Gün",
+    "grainWeek": "Hafta",
+    "grainMonth": "Ay",
+    "grainYear": "Yıl",
+    "step": "Adım",
+    "tabOverview": "Genel bakış",
+    "tabCategories": "Kategoriler",
+    "tabFlow": "Akış",
+    "tabWorth": "Varlık",
+    "allCategories": "Tüm kategoriler →",
+    "period": "Dönem",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "account": "Hesap",
+    "allAccounts": "Tüm hesaplar",
+    "grain": "Şuna göre göster",
+    "grainHint": "Döneme göre seçildi. Değiştirilebilir.",
+    "spanMonth": "Ay",
+    "spanQuarter": "Çeyrek",
+    "spanYear": "Yıl",
+    "spanCustom": "Özel",
+    "previousPeriod": "Önceki dönem",
+    "nextPeriod": "Sonraki dönem"
   },
   "categories": {
     "empty": "Henüz kategori yok",
@@ -229,7 +295,20 @@
     "deleted": "Yedek silindi",
     "restoreThis": "Bundan geri yükle",
     "saveCopy": "Bir kopya kaydet",
-    "folderHint": "Tüm yedekler uygulamanın içindeki tek bir klasörde durur. Uygulamayı kaldırmak onları da siler, önemli bir kopyayı başka yerde tut."
+    "folderHint": "Tüm yedekler uygulamanın içindeki tek bir klasörde durur. Uygulamayı kaldırmak onları da siler, önemli bir kopyayı başka yerde tut.",
+    "encrypt": "Parola altında",
+    "encryptHint": "Parola olmadan kopya açılmaz. Unutursan gider.",
+    "sealed": "Parola korumalı",
+    "wrongPassword": "Parola yanlış",
+    "passphrase": "Yedek parolası",
+    "passphraseHint": "En az {{count}} karakter. Bu uygulama kilidi değil — kopyalanmış bir dosyada PIN dakikalar içinde tahmin edilir.",
+    "passphraseAgain": "Parolayı tekrarla",
+    "passphraseWarning": "Geri getirilemez. Kaybedersen kopya da gider.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Henüz bir şey alınmadı",
@@ -353,7 +432,10 @@
       "mdy": "Önce ay",
       "ymd": "Önce yıl",
       "long": "Yazıyla"
-    }
+    },
+    "moneyColors": "Tutar renkleri",
+    "moneyColorsHint": "Gelir, gider ve transferler. Herhangi biri palet renginde kalabilir.",
+    "moneyColorDefault": "Palet rengi"
   },
   "ai": {
     "empty": "Yapay zekâ özellikleri kapalı",
@@ -373,7 +455,7 @@
     "useBiometricsHint": "PIN yazmak yerine parmak iziyle aç.",
     "biometricsNotEnrolled": "Bu cihazda kayıtlı parmak izi yok.",
     "backupEncryption": "Yedek şifrelemesi",
-    "backupEncryptionHint": "Dışa aktarımlar ve yedekler şifresiz yazılır. Parola korumasi henüz yapılmadı — bir .osb dosyasını tüm defterin açıkta durması gibi görün.",
+    "backupEncryptionHint": "Yedekler parolayla mühürlenebilir: scrypt ve XChaCha20-Poly1305, tuz dosyanın içinde.",
     "setUpTitle": "Uygulama kilidini kur",
     "method": "Yöntem",
     "methods": {
@@ -399,7 +481,8 @@
       "notNumeric": "PIN yalnızca rakam içerebilir.",
       "mismatch": "İki giriş birbirini tutmuyor.",
       "tooShort_one": "En az {{count}} karakter kullanın.",
-      "tooShort_other": "En az {{count}} karakter kullanın."
+      "tooShort_other": "En az {{count}} karakter kullanın.",
+      "wrongCurrent": "Mevcut parola yanlış"
     },
     "reveal": "Göster",
     "hide": "Gizle",
@@ -415,7 +498,28 @@
     "widgets": "Widget'lar",
     "widgetLock": "Widget'ları kilitle",
     "widgetLockHint": "Hızlı ekleme widget'ı doğrudan yeni işleme gitmek yerine önce kilit ekranını açar.",
-    "widgetLockNeedsLock": "Önce bir uygulama kilidi kurun."
+    "widgetLockNeedsLock": "Önce bir uygulama kilidi kurun.",
+    "keyVault": "Anahtar şifreleme",
+    "keyVaultHint": "Parolan API anahtarlarını kilitler. Süre dolunca yeniden gerekir.",
+    "keysUnlocked": "{{hours}} saat açık",
+    "keysLocked": "Kilitli",
+    "unlockKeys": "Kilidi aç",
+    "lockKeys": "Şimdi kilitle",
+    "wipeKeys": "Anahtarları sil",
+    "wipeKeysHint": "Bilerek parola sormuyor: telefon gittiyse yakmak hızlı olmalı.",
+    "wipeKeysConfirm": "Tüm API anahtarları silinsin mi?",
+    "keyWindow": "Parolayı şu sıklıkla sor",
+    "reminderTitle": "OSB: anahtarlar yakında kilitlenecek",
+    "reminderBody": "Eşitleme durmasın diye parolayı gir.",
+    "screenshots": "Ekran görüntüleri",
+    "allowScreenshots": "Ekran görüntülerine izin ver",
+    "allowScreenshotsHint": "Kilit açıkken uygulama ekran görüntülerinden ve son uygulamalardan gizlenir. Yine de izin vermek için aç.",
+    "enterCurrent": "Mevcut parola",
+    "slowHint": "Bu birkaç saniye bilerek sürer: parola scrypt ile uzatılır, yani tahmin etmek de yavaştır.",
+    "erase": "Sil",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Ayarlar",
@@ -497,13 +601,35 @@
     "saveToFolder": "Bir klasöre kaydet",
     "shareFile": "Paylaş",
     "savedTo": "{{where}} klasörüne kaydedildi",
-    "exportShared": "Dosya hazır"
+    "exportShared": "Dosya hazır",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Bulut"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Takvim",
     "empty": "Bu günde bir şey yok",
     "emptyHint": "Başka bir gün seçin ya da bir işlem ekleyin.",
-    "monthTotal": "Ay toplamı"
+    "monthTotal": "Ay toplamı",
+    "byTime": "Saate göre",
+    "byCategory": "Kategoriye göre"
   },
   "rates": {
     "title": "Döviz kurları",
@@ -536,7 +662,16 @@
     "currentHint": "Her şey bu para biriminde toplanır.",
     "metalsCheck": "Anahtarı denetle",
     "metalsKeyValid": "Anahtar çalışıyor — metal fiyatları kullanılabilir.",
-    "metalsKeyInvalid": "metals-api bu anahtarı reddetti."
+    "metalsKeyInvalid": "metals-api bu anahtarı reddetti.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Veritabanı taşıması başarısız oldu"
@@ -597,5 +732,71 @@
     "neverBackedUp": "Hiç yedeklenmedi.",
     "privacy": "Ne gönderilirdi",
     "privacyHint": "Veritabanının tamamı, cihazdan çıkmadan önce şifrelenmiş olarak. Yolda kimse okumaz ve hiçbir derlemede anahtar taşınmaz."
+  },
+  "apiKeys": {
+    "banking": "Bankacılık",
+    "ai": "Yapay zekâ sağlayıcıları",
+    "rates": "Kurlar ve kripto",
+    "metals": "Metaller",
+    "bankingHint": "Kişisel banka anahtarı. Yalnızca hesap hareketlerini okur.",
+    "aiHint": "Kullandığın sağlayıcının anahtarını ekle. Modeli asistanda seçersin.",
+    "ratesHint": "Kurlar anahtarsız da çalışır. Kendi anahtarın limitleri yükseltir.",
+    "metalsHint": "Anahtar olmadan metaller gösterilmez.",
+    "monobankHint": "Bireysel kullanıcıya açık tek banka.",
+    "providerHint": "Anahtar cihazın anahtar deposunda kalır.",
+    "fiatHint": "Döviz kurları.",
+    "cryptoHint": "Kripto kurları.",
+    "check": "Denetle",
+    "keyValid": "Anahtar çalışıyor",
+    "keyInvalid": "Anahtar reddedildi",
+    "keyUnknown": "Denetlenemedi",
+    "currencies": "Para birimleri",
+    "aiShort": "AI",
+    "about": "Nasıl çalışır",
+    "aboutBody": "Anahtarlar şifreli durur. Parolan onları seçtiğin gün sayısı kadar açar, sonra kendiliğinden kilitlenir. Silmek parola istemez — bilerek, çünkü telefon gittiyse yakmak hızlı olmalı.",
+    "days": "Gün",
+    "attempts": "Deneme",
+    "eraseAfter": "Yanlış denemelerden sonra sil"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

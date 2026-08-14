@@ -11,6 +11,8 @@ import { LockGate } from '@/features/security/components/LockGate';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { buildNavigationTheme } from '@/lib/theme/navigation';
 import { paletteToVars } from '@/lib/theme/vars';
+import { useGreyscale } from '@/hooks/useGreyscale';
+import { NoticeProvider } from '@/providers/NoticeProvider';
 
 interface Props {
   children: React.ReactNode;
@@ -23,6 +25,7 @@ const queryClient = new QueryClient({
 export const AppProviders = ({ children }: Props) => {
   const scheme = useResolvedScheme();
   const palette = useTheme();
+  const greyscale = useGreyscale();
 
   const themeVars = useMemo(() => vars(paletteToVars(palette)), [palette]);
   const navigationTheme = useMemo(
@@ -33,14 +36,20 @@ export const AppProviders = ({ children }: Props) => {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <View
-        style={[{ flex: 1, backgroundColor: palette.background }, themeVars]}
+        style={[
+          { flex: 1, backgroundColor: palette.background },
+          themeVars,
+          greyscale,
+        ]}
         className={scheme === 'dark' ? 'dark' : ''}
       >
         <SafeAreaProvider>
           <ThemeProvider value={navigationTheme}>
             <QueryClientProvider client={queryClient}>
               <ToastProvider>
-                <LockGate>{children}</LockGate>
+                <NoticeProvider>
+                  <LockGate>{children}</LockGate>
+                </NoticeProvider>
               </ToastProvider>
             </QueryClientProvider>
           </ThemeProvider>

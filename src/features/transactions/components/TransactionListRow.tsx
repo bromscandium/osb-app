@@ -1,12 +1,15 @@
 import { memo } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { asIconName } from '@/components/icons/names';
+import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { type TransactionRow } from '@/features/transactions/domain/grouping';
 import { baseAmount, isBaseCurrency } from '@/lib/money/base-amount';
 import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
+import { cn } from '@/lib/cn';
 
 interface Props {
   row: TransactionRow;
@@ -14,7 +17,9 @@ interface Props {
   baseCurrency: string;
   counterAccountName?: string | null;
   tagNames?: readonly string[];
+  chosen?: boolean;
   onPress: () => void;
+  onLongPress?: () => void;
 }
 
 const TransactionRowView = ({
@@ -23,13 +28,29 @@ const TransactionRowView = ({
   baseCurrency,
   counterAccountName,
   tagNames = [],
+  chosen = false,
   onPress,
+  onLongPress,
 }: Props) => (
   <Pressable
     accessibilityRole="button"
+    accessibilityState={{ selected: chosen }}
     onPress={onPress}
-    className={`flex-row items-center py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
+    onLongPress={onLongPress}
+    className={cn(
+      'flex-row items-center py-3 active:opacity-70',
+      LAYOUT.inlineGap,
+      chosen && 'bg-secondary',
+    )}
   >
+    <EntityBadge
+      name={row.categoryName ?? row.payeeName ?? row.accountName ?? '—'}
+      icon={asIconName(row.categoryIcon ?? null)}
+      color={row.categoryColor ?? null}
+      fallback="Shapes"
+      size={32}
+    />
+
     <View className="flex-1 gap-0.5">
       <Text numberOfLines={1}>
         {row.payeeName ?? row.categoryName ?? row.note ?? '—'}

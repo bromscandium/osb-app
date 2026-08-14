@@ -21,6 +21,8 @@ const draft = (
   accountId: 'account-1',
   counterAccountId: null,
   rate: null,
+  baseRate: null,
+  received: null,
   categoryId: 'category-1',
   payeeName: null,
   note: null,

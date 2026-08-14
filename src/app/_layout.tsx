@@ -1,3 +1,4 @@
+import 'react-native-get-random-values';
 import '@/lib/i18n';
 import '../../global.css';
 
@@ -62,6 +63,10 @@ const RootLayout = () => {
           <Stack.Screen name="(main)" />
           <Stack.Screen
             name="(editor)/transaction/new"
+            options={{ presentation: 'modal' }}
+          />
+          <Stack.Screen
+            name="(editor)/api-keys"
             options={{ presentation: 'modal' }}
           />
           <Stack.Screen

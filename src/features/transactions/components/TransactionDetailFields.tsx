@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useToast } from '@/components/overlays/Toast';
 import { useTranslation } from 'react-i18next';
 
 import type { Option, OptionSection } from '@/components/choice/OptionList';
@@ -10,6 +11,7 @@ import { TagField } from '@/components/fields/TagField';
 import type { TagOption } from '@/hooks/useLedgerOptions';
 import { createTag } from '@/lib/db/repositories/tags';
 import { requiresCategory, requiresCounterAccount } from '../domain/draft';
+import { rateTargets, rateText } from '../domain/rate-fields';
 import type { FormState } from './TransactionForm';
 
 interface Props {
@@ -20,7 +22,11 @@ interface Props {
   categorySections: OptionSection<string>[];
   currencyOptions: Option<string>[];
   accountCurrency: string | null;
+  counterCurrency: string | null;
+  baseCurrency: string;
   suggestedRate: number;
+  suggestedBaseRate: number;
+  suggestedCounterRate: number;
   tagOptions: TagOption[];
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
@@ -38,7 +44,11 @@ export const TransactionDetailFields = ({
   categorySections,
   currencyOptions,
   accountCurrency,
+  counterCurrency,
+  baseCurrency,
   suggestedRate,
+  suggestedBaseRate,
+  suggestedCounterRate,
   tagOptions,
   tagIds = [],
   onTagsChange,
@@ -49,6 +59,23 @@ export const TransactionDetailFields = ({
 }: Props) => {
   const { t } = useTranslation();
   const router = useRouter();
+  const toast = useToast();
+
+  const announceRate = (rate: number, to: string) =>
+    toast(
+      t('transactions.rateApplied', {
+        from: form.currency,
+        to,
+        rate: rateText(rate),
+      }),
+      'info',
+    );
+
+  const targets = rateTargets({
+    currency: form.currency,
+    accountCurrency,
+    baseCurrency,
+  });
 
   return (
     <>
@@ -71,21 +98,64 @@ export const TransactionDetailFields = ({
         searchPlaceholder={t('common.search')}
         options={currencyOptions}
         value={form.currency}
-        onChange={onCurrencyChange}
+        onChange={(value) => {
+          onCurrencyChange(value);
+          toast(t('transactions.currencyChanged', { currency: value }), 'info');
+        }}
       />
 
-      {accountCurrency && accountCurrency !== form.currency ? (
+      {targets.account ? (
         <RateField
           label={t('transactions.rate')}
-          hint={t('transactions.rateHint', {
-            from: form.currency,
-            to: accountCurrency,
-          })}
+          from={form.currency}
+          to={targets.account}
+          hintFor={(from, to) => t('transactions.rateHint', { from, to })}
+          swapLabel={t('transactions.swapRate')}
           value={form.rate}
-          placeholder={String(suggestedRate)}
+          placeholder={rateText(suggestedRate)}
           fetchLabel={t('rates.refresh')}
           onChange={(value) => onChange('rate', value)}
-          onFetch={() => onChange('rate', String(suggestedRate))}
+          onFetch={() => {
+            onChange('rate', rateText(suggestedRate));
+            announceRate(suggestedRate, targets.account ?? form.currency);
+          }}
+        />
+      ) : null}
+
+      {targets.base ? (
+        <RateField
+          label={t('transactions.baseRate')}
+          from={form.currency}
+          to={targets.base}
+          hintFor={(from, to) => t('transactions.rateHint', { from, to })}
+          swapLabel={t('transactions.swapRate')}
+          value={form.baseRate}
+          placeholder={rateText(suggestedBaseRate)}
+          fetchLabel={t('rates.refresh')}
+          onChange={(value) => onChange('baseRate', value)}
+          onFetch={() => {
+            onChange('baseRate', rateText(suggestedBaseRate));
+            announceRate(suggestedBaseRate, targets.base ?? form.currency);
+          }}
+        />
+      ) : null}
+
+      {requiresCounterAccount(form.type) &&
+      counterCurrency &&
+      counterCurrency !== form.currency ? (
+        <RateField
+          label={t('transactions.received')}
+          hint={t('transactions.receivedHint')}
+          value={form.received}
+          placeholder={counterCurrency}
+          fetchLabel={t('rates.refresh')}
+          onChange={(value) => onChange('received', value)}
+          onFetch={() => {
+            const sent = Number(form.amount.replace(',', '.')) || 0;
+
+            onChange('received', rateText(sent * suggestedCounterRate));
+            announceRate(suggestedCounterRate, counterCurrency);
+          }}
         />
       ) : null}
 

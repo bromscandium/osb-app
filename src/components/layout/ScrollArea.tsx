@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
-import type { FlatListProps, ScrollViewProps } from 'react-native';
-import { FlatList, ScrollView } from 'react-native-gesture-handler';
+import type { ScrollViewProps } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 
 export const ScrollArea = forwardRef<ScrollView, ScrollViewProps>(
   (props, ref) => (
@@ -15,12 +15,3 @@ export const ScrollArea = forwardRef<ScrollView, ScrollViewProps>(
 );
 
 ScrollArea.displayName = 'ScrollArea';
-
-export const ListArea = <T,>(props: FlatListProps<T>) => (
-  <FlatList
-    nestedScrollEnabled
-    keyboardShouldPersistTaps="handled"
-    showsVerticalScrollIndicator={false}
-    {...props}
-  />
-);

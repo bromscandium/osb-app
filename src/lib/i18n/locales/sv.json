@@ -27,7 +27,9 @@
     "now": "Nu",
     "archive": "Arkivera",
     "notImplemented": "Inte byggt ännu",
-    "viewTransactions": "Visa dess transaktioner"
+    "viewTransactions": "Visa dess transaktioner",
+    "selectAll": "Markera alla",
+    "leaveAgain": "Igen för att stänga appen"
   },
   "tabs": {
     "transactions": "Transaktioner",
@@ -119,7 +121,21 @@
     "updated": "Transaktion uppdaterad",
     "deleted": "Transaktion borttagen",
     "rate": "Växelkurs",
-    "rateHint": "1 {{from}} i {{to}}"
+    "rateHint": "1 {{from}} i {{to}}",
+    "baseRate": "Kurs mot basvalutan",
+    "currencyChanged": "Valutan är nu {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Byt riktning",
+    "attachments": "Kvitton",
+    "addPhoto": "Lägg till ett foto",
+    "removePhoto": "Ta bort fotot",
+    "noPhotoAccess": "Ingen åtkomst till galleriet",
+    "received": "Mottaget",
+    "receivedHint": "Hur mycket som kom in på det andra kontot — kursen följer av det.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[DUBBLETT]"
   },
   "accounts": {
     "title": "Konton",
@@ -143,7 +159,17 @@
       "type": "Välj en typ.",
       "currency": "Välj en valuta."
     },
-    "unaccounted": "Ofördelat"
+    "unaccounted": "Ofördelat",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Övrigt"
+    }
   },
   "budgets": {
     "title": "Budgetar",
@@ -168,7 +194,15 @@
     "account": "Konto",
     "allAccounts": "Alla konton",
     "daysLeft_one": "{{count}} dag kvar",
-    "daysLeft_other": "{{count}} dagar kvar"
+    "daysLeft_other": "{{count}} dagar kvar",
+    "overTitle": "Budgeten överskriden",
+    "nearTitle": "Budgeten nästan slut",
+    "overBody": "{{name}}: utgifterna är över gränsen",
+    "nearBody": "{{name}}: mindre än en tiondel kvar",
+    "runsBetween": "Mellan två datum",
+    "runsBetweenHint": "Den upprepas inte — den lever bara den sträckan.",
+    "startsOn": "Från",
+    "endsOn": "Till"
   },
   "reports": {
     "title": "Rapporter",
@@ -176,7 +210,39 @@
     "emptyHint": "Rapporter dyker upp så snart det finns transaktioner.",
     "spendingByCategory": "Utgifter per kategori",
     "cashFlow": "Kassaflöde",
-    "netWorthOverTime": "Nettoförmögenhet över tid"
+    "netWorthOverTime": "Nettoförmögenhet över tid",
+    "spentThisPeriod": "Spenderat denna period",
+    "moreThanBefore": "{{amount}} mer än perioden innan",
+    "lessThanBefore": "{{amount}} mindre än perioden innan",
+    "nothingBefore": "Inget att jämföra med",
+    "topCategories": "Dit mest gick",
+    "topExpenses": "De största betalningarna",
+    "unnamed": "Betalning",
+    "earned": "In",
+    "net": "Netto",
+    "grainDay": "Dag",
+    "grainWeek": "Vecka",
+    "grainMonth": "Månad",
+    "grainYear": "År",
+    "step": "Steg",
+    "tabOverview": "Översikt",
+    "tabCategories": "Kategorier",
+    "tabFlow": "Flöde",
+    "tabWorth": "Förmögenhet",
+    "allCategories": "Alla kategorier →",
+    "period": "Period",
+    "from": "Från",
+    "to": "Till",
+    "account": "Konto",
+    "allAccounts": "Alla konton",
+    "grain": "Visa per",
+    "grainHint": "Vald efter perioden. Kan ändras.",
+    "spanMonth": "Månad",
+    "spanQuarter": "Kvartal",
+    "spanYear": "År",
+    "spanCustom": "Egen",
+    "previousPeriod": "Föregående period",
+    "nextPeriod": "Nästa period"
   },
   "categories": {
     "empty": "Inga kategorier ännu",
@@ -229,7 +295,20 @@
     "deleted": "Säkerhetskopia raderad",
     "restoreThis": "Återställ från denna",
     "saveCopy": "Spara en kopia",
-    "folderHint": "Alla säkerhetskopior ligger i en mapp inuti appen. Avinstallation tar dem med sig, så spara en viktig kopia någon annanstans."
+    "folderHint": "Alla säkerhetskopior ligger i en mapp inuti appen. Avinstallation tar dem med sig, så spara en viktig kopia någon annanstans.",
+    "encrypt": "Under lösenord",
+    "encryptHint": "Kopian öppnas inte utan det. Glömmer du det är den borta.",
+    "sealed": "Lösenordsskyddad",
+    "wrongPassword": "Fel lösenord",
+    "passphrase": "Lösenord för kopian",
+    "passphraseHint": "Minst {{count}} tecken. Detta är inte applåset — en pinkod skulle gissas på minuter i en kopierad fil.",
+    "passphraseAgain": "Upprepa lösenordet",
+    "passphraseWarning": "Det går inte att återskapa. Förlorat lösenord, förlorad kopia.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Inget importerat ännu",
@@ -353,7 +432,10 @@
       "mdy": "Månad först",
       "ymd": "År först",
       "long": "Utskrivet"
-    }
+    },
+    "moneyColors": "Färger på belopp",
+    "moneyColorsHint": "Inkomster, utgifter och överföringar. Var och en kan behålla palettens färg.",
+    "moneyColorDefault": "Palettens färg"
   },
   "ai": {
     "empty": "AI-funktionerna är av",
@@ -373,7 +455,7 @@
     "useBiometricsHint": "Lås upp med fingeravtryck i stället för att skriva pinkoden.",
     "biometricsNotEnrolled": "Inget fingeravtryck är registrerat på den här enheten.",
     "backupEncryption": "Kryptering av säkerhetskopior",
-    "backupEncryptionHint": "Exporter och säkerhetskopior skrivs okrypterade. Skydd med lösenfras är inte byggt ännu — behandla en .osb-fil som hela boken i öppen dager.",
+    "backupEncryptionHint": "Säkerhetskopior kan förseglas med lösenord: scrypt och XChaCha20-Poly1305, med saltet i filen.",
     "setUpTitle": "Ställ in applåset",
     "method": "Metod",
     "methods": {
@@ -399,7 +481,8 @@
       "notNumeric": "En pinkod får bara innehålla siffror.",
       "mismatch": "De två inmatningarna stämmer inte överens.",
       "tooShort_one": "Använd minst {{count}} tecken.",
-      "tooShort_other": "Använd minst {{count}} tecken."
+      "tooShort_other": "Använd minst {{count}} tecken.",
+      "wrongCurrent": "Fel nuvarande lösenord"
     },
     "reveal": "Visa",
     "hide": "Dölj",
@@ -415,7 +498,28 @@
     "widgets": "Widgetar",
     "widgetLock": "Lås widgetarna",
     "widgetLockHint": "Snabbwidgeten öppnar låsskärmen först i stället för att gå rakt till en ny transaktion.",
-    "widgetLockNeedsLock": "Ställ in ett applås först."
+    "widgetLockNeedsLock": "Ställ in ett applås först.",
+    "keyVault": "Nyckelkryptering",
+    "keyVaultHint": "Ditt lösenord låser API-nycklarna. När fönstret tar slut behövs det igen.",
+    "keysUnlocked": "Öppet {{hours}} h till",
+    "keysLocked": "Låst",
+    "unlockKeys": "Lås upp",
+    "lockKeys": "Lås nu",
+    "wipeKeys": "Radera nycklarna",
+    "wipeKeysHint": "Inget lösenord krävs, med flit. Är telefonen borta måste det gå fort.",
+    "wipeKeysConfirm": "Radera alla API-nycklar?",
+    "keyWindow": "Fråga efter lösenordet var",
+    "reminderTitle": "OSB: nycklarna låses snart",
+    "reminderBody": "Ange lösenordet så att synkningen inte stannar.",
+    "screenshots": "Skärmbilder",
+    "allowScreenshots": "Tillåt skärmbilder",
+    "allowScreenshotsHint": "Med lås döljer sig appen för skärmbilder och i listan över senaste appar. Slå på för att tillåta dem ändå.",
+    "enterCurrent": "Nuvarande lösenord",
+    "slowHint": "Det tar några sekunder med flit: lösenordet sträcks med scrypt, så att gissa är också långsamt.",
+    "erase": "Radera",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Inställningar",
@@ -497,13 +601,35 @@
     "saveToFolder": "Spara i en mapp",
     "shareFile": "Dela",
     "savedTo": "Sparad i {{where}}",
-    "exportShared": "Filen är klar"
+    "exportShared": "Filen är klar",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Moln"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Kalender",
     "empty": "Inget den här dagen",
     "emptyHint": "Välj en annan dag, eller lägg till en transaktion.",
-    "monthTotal": "Månadens summa"
+    "monthTotal": "Månadens summa",
+    "byTime": "Efter tid",
+    "byCategory": "Efter kategori"
   },
   "rates": {
     "title": "Växelkurser",
@@ -536,7 +662,16 @@
     "currentHint": "Allt summeras i den här valutan.",
     "metalsCheck": "Kontrollera nyckeln",
     "metalsKeyValid": "Nyckeln fungerar — metallpriserna är tillgängliga.",
-    "metalsKeyInvalid": "metals-api avvisade den här nyckeln."
+    "metalsKeyInvalid": "metals-api avvisade den här nyckeln.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Databasmigreringen misslyckades"
@@ -597,5 +732,71 @@
     "neverBackedUp": "Aldrig säkerhetskopierad.",
     "privacy": "Vad som skulle skickas",
     "privacyHint": "Hela databasen, krypterad innan den lämnar enheten. Ingen läser den på vägen, och ingen nyckel följer med något bygge."
+  },
+  "apiKeys": {
+    "banking": "Bank",
+    "ai": "AI-leverantörer",
+    "rates": "Kurser och krypto",
+    "metals": "Metaller",
+    "bankingHint": "En personlig banktoken. Den läser bara kontoutdrag.",
+    "aiHint": "Lägg till nyckeln för den leverantör du använder. Modellen väljer du i assistenten.",
+    "ratesHint": "Kurser fungerar utan nyckel. Din egen höjer gränserna.",
+    "metalsHint": "Utan nyckel visas inga metaller.",
+    "monobankHint": "Den enda bank som är öppen för privatpersoner.",
+    "providerHint": "Nyckeln stannar i enhetens nyckellager.",
+    "fiatHint": "Valutakurser.",
+    "cryptoHint": "Kryptokurser.",
+    "check": "Kontrollera",
+    "keyValid": "Nyckeln fungerar",
+    "keyInvalid": "Nyckeln avvisades",
+    "keyUnknown": "Kunde inte kontrollera",
+    "currencies": "Valutor",
+    "aiShort": "AI",
+    "about": "Så fungerar det",
+    "aboutBody": "Nycklarna ligger krypterade. Ditt lösenord öppnar dem så många dagar du väljer, sedan låses de av sig själva. Att radera dem kräver inget lösenord — med flit, för är telefonen borta måste det gå fort.",
+    "days": "Dagar",
+    "attempts": "Försök",
+    "eraseAfter": "Radera efter felförsök"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

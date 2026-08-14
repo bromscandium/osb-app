@@ -1,3 +1,5 @@
+import { addMonths, localDay, startOfMonth } from '@/lib/time';
+
 export interface CalendarDay {
   key: string;
   date: Date;
@@ -6,18 +8,12 @@ export interface CalendarDay {
   isToday: boolean;
 }
 
-export const isoDay = (date: Date): string =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(
-    date.getDate(),
-  ).padStart(2, '0')}`;
+export { localDay as isoDay } from '@/lib/time';
 
-export const sameDay = (a: Date, b: Date): boolean => isoDay(a) === isoDay(b);
+export const sameDay = (a: Date, b: Date): boolean =>
+  localDay(a) === localDay(b);
 
-export const startOfMonth = (date: Date): Date =>
-  new Date(date.getFullYear(), date.getMonth(), 1);
-
-export const addMonths = (date: Date, delta: number): Date =>
-  new Date(date.getFullYear(), date.getMonth() + delta, 1);
+export { addMonths, startOfMonth } from '@/lib/time';
 
 export const WEEK_STARTS_ON = 1;
 const WEEKS = 6;
@@ -43,7 +39,7 @@ export const buildMonth = (
       date.setDate(start.getDate() + week * DAYS_IN_WEEK + day);
 
       days.push({
-        key: isoDay(date),
+        key: localDay(date),
         date,
         dayOfMonth: date.getDate(),
         inCurrentMonth: date.getMonth() === first.getMonth(),
@@ -89,5 +85,5 @@ export const monthBounds = (month: Date): { from: string; to: string } => {
   const end = addMonths(first, 1);
   end.setDate(end.getDate() + 7);
 
-  return { from: isoDay(start), to: `${isoDay(end)}T23:59:59.999Z` };
+  return { from: localDay(start), to: `${localDay(end)}T23:59:59.999Z` };
 };

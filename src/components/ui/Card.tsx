@@ -15,11 +15,3 @@ export const Card = ({ className, ...props }: Props) => (
     {...props}
   />
 );
-
-export const CardHeader = ({ className, ...props }: Props) => (
-  <View className={cn('mb-3 gap-1', className)} {...props} />
-);
-
-export const CardContent = ({ className, ...props }: Props) => (
-  <View className={cn('gap-2', className)} {...props} />
-);

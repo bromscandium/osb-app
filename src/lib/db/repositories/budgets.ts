@@ -3,7 +3,6 @@ import { asc, eq } from 'drizzle-orm';
 import { accounts, budgets, categories, db, type BudgetPeriod } from '@/lib/db';
 import { newId } from '@/lib/id';
 import { toMicros } from '@/lib/money';
-import { todayIso } from '@/lib/time';
 
 export const budgetListQuery = db
   .select({
@@ -18,6 +17,7 @@ export const budgetListQuery = db
     currency: budgets.currency,
     period: budgets.period,
     startsOn: budgets.startsOn,
+    endsOn: budgets.endsOn,
     rollover: budgets.rollover,
   })
   .from(budgets)
@@ -31,6 +31,8 @@ export interface BudgetValues {
   amount: number;
   currency: string;
   period: BudgetPeriod;
+  startsOn: string;
+  endsOn: string | null;
 }
 
 export const createBudget = async (values: BudgetValues): Promise<string> => {
@@ -43,7 +45,8 @@ export const createBudget = async (values: BudgetValues): Promise<string> => {
     amount: toMicros(Math.abs(values.amount)),
     currency: values.currency,
     period: values.period,
-    startsOn: todayIso(),
+    startsOn: values.startsOn,
+    endsOn: values.endsOn,
   });
 
   return id;
@@ -61,6 +64,8 @@ export const updateBudget = (
       amount: toMicros(Math.abs(values.amount)),
       currency: values.currency,
       period: values.period,
+      startsOn: values.startsOn,
+      endsOn: values.endsOn,
     })
     .where(eq(budgets.id, id));
 

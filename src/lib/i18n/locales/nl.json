@@ -27,7 +27,9 @@
     "now": "Nu",
     "archive": "Archiveren",
     "notImplemented": "Nog niet gebouwd",
-    "viewTransactions": "Bijbehorende boekingen tonen"
+    "viewTransactions": "Bijbehorende boekingen tonen",
+    "selectAll": "Alles selecteren",
+    "leaveAgain": "Nogmaals om de app te sluiten"
   },
   "tabs": {
     "transactions": "Boekingen",
@@ -119,7 +121,21 @@
     "updated": "Boeking bijgewerkt",
     "deleted": "Boeking verwijderd",
     "rate": "Wisselkoers",
-    "rateHint": "1 {{from}} in {{to}}"
+    "rateHint": "1 {{from}} in {{to}}",
+    "baseRate": "Koers naar basisvaluta",
+    "currencyChanged": "Valuta is nu {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Richting omdraaien",
+    "attachments": "Bonnen",
+    "addPhoto": "Foto toevoegen",
+    "removePhoto": "Foto verwijderen",
+    "noPhotoAccess": "Geen toegang tot de galerij",
+    "received": "Ontvangen",
+    "receivedHint": "Hoeveel er op de andere rekening binnenkwam — daaruit volgt de koers.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[DUPLICAAT]"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -143,7 +159,17 @@
       "type": "Kies een soort.",
       "currency": "Kies een valuta."
     },
-    "unaccounted": "Niet toegewezen"
+    "unaccounted": "Niet toegewezen",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Overig"
+    }
   },
   "budgets": {
     "title": "Budgetten",
@@ -168,7 +194,15 @@
     "account": "Rekening",
     "allAccounts": "Alle rekeningen",
     "daysLeft_one": "Nog {{count}} dag",
-    "daysLeft_other": "Nog {{count}} dagen"
+    "daysLeft_other": "Nog {{count}} dagen",
+    "overTitle": "Budget overschreden",
+    "nearTitle": "Budget bijna op",
+    "overBody": "{{name}}: uitgaven boven de grens",
+    "nearBody": "{{name}}: minder dan een tiende over",
+    "runsBetween": "Tussen twee datums",
+    "runsBetweenHint": "Het herhaalt niet — het leeft alleen die periode.",
+    "startsOn": "Van",
+    "endsOn": "Tot"
   },
   "reports": {
     "title": "Rapporten",
@@ -176,7 +210,39 @@
     "emptyHint": "Rapporten verschijnen zodra er boekingen zijn.",
     "spendingByCategory": "Uitgaven per categorie",
     "cashFlow": "Geldstroom",
-    "netWorthOverTime": "Nettovermogen in de tijd"
+    "netWorthOverTime": "Nettovermogen in de tijd",
+    "spentThisPeriod": "Uitgegeven deze periode",
+    "moreThanBefore": "{{amount}} meer dan de vorige periode",
+    "lessThanBefore": "{{amount}} minder dan de vorige periode",
+    "nothingBefore": "Niets om mee te vergelijken",
+    "topCategories": "Waar het meeste heen ging",
+    "topExpenses": "De grootste betalingen",
+    "unnamed": "Betaling",
+    "earned": "In",
+    "net": "Netto",
+    "grainDay": "Dag",
+    "grainWeek": "Week",
+    "grainMonth": "Maand",
+    "grainYear": "Jaar",
+    "step": "Stap",
+    "tabOverview": "Overzicht",
+    "tabCategories": "Categorieën",
+    "tabFlow": "Stroom",
+    "tabWorth": "Vermogen",
+    "allCategories": "Alle categorieën →",
+    "period": "Periode",
+    "from": "Van",
+    "to": "Tot",
+    "account": "Rekening",
+    "allAccounts": "Alle rekeningen",
+    "grain": "Tonen per",
+    "grainHint": "Gekozen bij de periode. Aanpasbaar.",
+    "spanMonth": "Maand",
+    "spanQuarter": "Kwartaal",
+    "spanYear": "Jaar",
+    "spanCustom": "Eigen",
+    "previousPeriod": "Vorige periode",
+    "nextPeriod": "Volgende periode"
   },
   "categories": {
     "empty": "Nog geen categorieën",
@@ -229,7 +295,20 @@
     "deleted": "Back-up verwijderd",
     "restoreThis": "Hiervan herstellen",
     "saveCopy": "Kopie opslaan",
-    "folderHint": "Alle back-ups staan in één map in de app. Bij verwijderen gaan ze mee, dus bewaar een belangrijke kopie elders."
+    "folderHint": "Alle back-ups staan in één map in de app. Bij verwijderen gaan ze mee, dus bewaar een belangrijke kopie elders.",
+    "encrypt": "Met wachtwoord",
+    "encryptHint": "Zonder wachtwoord gaat de kopie niet open. Vergeten is kwijt.",
+    "sealed": "Beveiligd",
+    "wrongPassword": "Verkeerd wachtwoord",
+    "passphrase": "Wachtwoord van de back-up",
+    "passphraseHint": "Minstens {{count}} tekens. Dit is niet de app-vergrendeling — een pincode wordt op een gekopieerd bestand in minuten geraden.",
+    "passphraseAgain": "Herhaal het wachtwoord",
+    "passphraseWarning": "Het is niet te herstellen. Kwijt is de kopie kwijt.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Nog niets geïmporteerd",
@@ -353,7 +432,10 @@
       "mdy": "Maand eerst",
       "ymd": "Jaar eerst",
       "long": "Voluit"
-    }
+    },
+    "moneyColors": "Kleuren van bedragen",
+    "moneyColorsHint": "Inkomsten, uitgaven en overboekingen. Elk mag de paletkleur houden.",
+    "moneyColorDefault": "Paletkleur"
   },
   "ai": {
     "empty": "AI-functies staan uit",
@@ -373,7 +455,7 @@
     "useBiometricsHint": "Ontgrendelen met je vingerafdruk in plaats van de pincode te typen.",
     "biometricsNotEnrolled": "Op dit toestel is geen vingerafdruk vastgelegd.",
     "backupEncryption": "Versleuteling van reservekopieën",
-    "backupEncryptionHint": "Exports en reservekopieën worden onversleuteld weggeschreven. Bescherming met een wachtwoordzin is nog niet gebouwd — behandel een .osb-bestand als het hele boek in het volle zicht.",
+    "backupEncryptionHint": "Back-ups kunnen met een wachtwoord worden verzegeld: scrypt en XChaCha20-Poly1305, met het zout in het bestand.",
     "setUpTitle": "Appvergrendeling instellen",
     "method": "Methode",
     "methods": {
@@ -399,7 +481,8 @@
       "notNumeric": "Een pincode mag alleen cijfers bevatten.",
       "mismatch": "De twee invoeren komen niet overeen.",
       "tooShort_one": "Gebruik minstens {{count}} teken.",
-      "tooShort_other": "Gebruik minstens {{count}} tekens."
+      "tooShort_other": "Gebruik minstens {{count}} tekens.",
+      "wrongCurrent": "Huidig wachtwoord is onjuist"
     },
     "reveal": "Tonen",
     "hide": "Verbergen",
@@ -415,7 +498,28 @@
     "widgets": "Widgets",
     "widgetLock": "Widgets vergrendelen",
     "widgetLockHint": "De widget voor snel toevoegen opent eerst het vergrendelscherm in plaats van meteen naar een nieuwe boeking te gaan.",
-    "widgetLockNeedsLock": "Stel eerst een appvergrendeling in."
+    "widgetLockNeedsLock": "Stel eerst een appvergrendeling in.",
+    "keyVault": "Sleutelversleuteling",
+    "keyVaultHint": "Je wachtwoord sluit de API-sleutels af. Na afloop is het weer nodig.",
+    "keysUnlocked": "Nog {{hours}} u open",
+    "keysLocked": "Vergrendeld",
+    "unlockKeys": "Ontgrendelen",
+    "lockKeys": "Nu vergrendelen",
+    "wipeKeys": "Sleutels wissen",
+    "wipeKeysHint": "Bewust geen wachtwoord: is de telefoon weg, dan moet wissen snel gaan.",
+    "wipeKeysConfirm": "Alle API-sleutels wissen?",
+    "keyWindow": "Wachtwoord vragen elke",
+    "reminderTitle": "OSB: de sleutels sluiten binnenkort",
+    "reminderBody": "Voer het wachtwoord in zodat het synchroniseren doorgaat.",
+    "screenshots": "Schermafbeeldingen",
+    "allowScreenshots": "Schermafbeeldingen toestaan",
+    "allowScreenshotsHint": "Met een vergrendeling verbergt de app zich voor schermafbeeldingen en recente apps. Zet dit aan om ze toch toe te staan.",
+    "enterCurrent": "Huidig wachtwoord",
+    "slowHint": "Dit duurt met opzet een paar seconden: het wachtwoord wordt met scrypt gerekt, dus raden is ook traag.",
+    "erase": "Wissen",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Instellingen",
@@ -497,13 +601,35 @@
     "saveToFolder": "Opslaan in een map",
     "shareFile": "Delen",
     "savedTo": "Opgeslagen in {{where}}",
-    "exportShared": "Bestand is klaar"
+    "exportShared": "Bestand is klaar",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Cloud"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Agenda",
     "empty": "Niets op deze dag",
     "emptyHint": "Kies een andere dag, of voeg een boeking toe.",
-    "monthTotal": "Maandtotaal"
+    "monthTotal": "Maandtotaal",
+    "byTime": "Op tijd",
+    "byCategory": "Op categorie"
   },
   "rates": {
     "title": "Wisselkoersen",
@@ -536,7 +662,16 @@
     "currentHint": "Alles wordt in deze valuta opgeteld.",
     "metalsCheck": "Sleutel controleren",
     "metalsKeyValid": "De sleutel werkt — metaalprijzen zijn beschikbaar.",
-    "metalsKeyInvalid": "metals-api heeft deze sleutel geweigerd."
+    "metalsKeyInvalid": "metals-api heeft deze sleutel geweigerd.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Databasemigratie mislukt"
@@ -597,5 +732,71 @@
     "neverBackedUp": "Nooit een reservekopie gemaakt.",
     "privacy": "Wat er verstuurd zou worden",
     "privacyHint": "De hele database, versleuteld voordat die het toestel verlaat. Onderweg leest niemand mee, en er gaat geen sleutel mee in welke build dan ook."
+  },
+  "apiKeys": {
+    "banking": "Bankieren",
+    "ai": "AI-aanbieders",
+    "rates": "Koersen en crypto",
+    "metals": "Metalen",
+    "bankingHint": "Een persoonlijk banktoken. Het leest alleen afschriften.",
+    "aiHint": "Voeg de sleutel toe van de aanbieder die je gebruikt. Het model kies je in de assistent.",
+    "ratesHint": "Koersen werken zonder sleutel. Je eigen sleutel verhoogt de limieten.",
+    "metalsHint": "Zonder sleutel worden geen metalen getoond.",
+    "monobankHint": "De enige bank die voor een particulier openstaat.",
+    "providerHint": "De sleutel blijft in de sleutelopslag van het toestel.",
+    "fiatHint": "Valutakoersen.",
+    "cryptoHint": "Cryptokoersen.",
+    "check": "Controleren",
+    "keyValid": "De sleutel werkt",
+    "keyInvalid": "De sleutel werd geweigerd",
+    "keyUnknown": "Kon niet controleren",
+    "currencies": "Valuta",
+    "aiShort": "AI",
+    "about": "Hoe dit werkt",
+    "aboutBody": "De sleutels liggen versleuteld. Je wachtwoord opent ze voor het aantal dagen dat je kiest, daarna sluiten ze vanzelf. Wissen vraagt geen wachtwoord — bewust, want is de telefoon weg, dan moet het snel.",
+    "days": "Dagen",
+    "attempts": "Pogingen",
+    "eraseAfter": "Wissen na foute pogingen"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

@@ -19,13 +19,20 @@ export const TAB_DEFINITIONS: TabDefinition[] = [
   { name: 'calendar', labelKey: 'tabs.calendar', icon: 'CalendarDays' },
   { name: 'budgets', labelKey: 'tabs.budgets', icon: 'Target' },
   { name: 'reports', labelKey: 'tabs.reports', icon: 'ChartPie' },
+  { name: 'recurring', labelKey: 'settings.recurring', icon: 'Repeat' },
 ];
 
 export const DASHBOARD_TITLE_KEY: TranslationKey = 'tabs.dashboard';
 
 export const ALL_TAB_NAMES = TAB_DEFINITIONS.map((tab) => tab.name);
 
-export const DEFAULT_VISIBLE_TABS = ['index', 'calendar', 'budgets', 'reports'];
+export const DEFAULT_VISIBLE_TABS = [
+  'index',
+  'calendar',
+  'budgets',
+  'recurring',
+  'reports',
+];
 
 export const MAX_VISIBLE_TABS = 5;
 export const MIN_VISIBLE_TABS = 2;

@@ -136,6 +136,7 @@ export const buildPalette = (
   customHue = DEFAULT_CUSTOM_HUE,
   customSaturation?: number,
   customLightness?: number,
+  chosen: Partial<Record<'income' | 'expense' | 'transfer', string>> = {},
 ): Palette => {
   const factor = SATURATION_FACTOR[saturation];
   const accentPair = accentPairFor(
@@ -173,8 +174,8 @@ export const buildPalette = (
     warning: shade(scheme === 'dark' ? '#FBBF24' : '#B45309'),
     primary: shade(accentPair.primary),
     accent: shade(accentPair.accent),
-    income: shade(triad.income),
-    expense: shade(triad.expense),
-    transfer: shade(triad.transfer),
+    income: chosen.income ?? shade(triad.income),
+    expense: chosen.expense ?? shade(triad.expense),
+    transfer: chosen.transfer ?? shade(triad.transfer),
   };
 };

@@ -15,18 +15,18 @@ import { filterWhere } from '@/features/transactions/domain/where';
 import type { TransactionValues } from '@/features/transactions/domain/draft';
 import { microsFromRaw, type Micros } from '@/lib/money';
 import { newId } from '@/lib/id';
-import { inAccountCurrency } from '@/features/transactions/domain/account-amount';
+import {
+  frozenMoney,
+  type FrozenMoney,
+} from '@/features/transactions/domain/account-amount';
 import { rateBetween, type RateTable } from '@/features/rates/domain/api';
+import { rateResolver } from '@/features/transactions/domain/rate-fields';
 
-interface Held {
-  accountAmount: Micros;
-  counterAmount: Micros | null;
-}
-
-const heldAmounts = async (
+export const heldAmounts = async (
   values: TransactionValues,
   table: RateTable | null,
-): Promise<Held> => {
+  baseCurrency: string,
+): Promise<FrozenMoney> => {
   const ids = [values.accountId, values.counterAccountId].filter(
     (id): id is string => Boolean(id),
   );
@@ -38,30 +38,24 @@ const heldAmounts = async (
 
   const currencyOf = new Map(held.map((row) => [row.id, row.currency]));
   const own = currencyOf.get(values.accountId) ?? values.currency;
-  const counter = values.counterAccountId
-    ? (currencyOf.get(values.counterAccountId) ?? values.currency)
-    : null;
 
-  const rateTo = (currency: string) =>
-    values.rate ?? rateBetween(values.currency, currency, table);
-
-  return {
-    accountAmount: inAccountCurrency({
-      amount: values.amount,
-      currency: values.currency,
+  return frozenMoney({
+    received: values.received === null ? null : Number(values.received),
+    amount: Number(values.amount),
+    currency: values.currency,
+    baseCurrency,
+    accountCurrency: own,
+    counterCurrency: values.counterAccountId
+      ? (currencyOf.get(values.counterAccountId) ?? values.currency)
+      : null,
+    rateTo: rateResolver({
+      accountRate: values.rate,
+      baseRate: values.baseRate,
       accountCurrency: own,
-      rate: rateTo(own),
+      baseCurrency,
+      live: (currency) => rateBetween(values.currency, currency, table),
     }),
-    counterAmount:
-      counter === null
-        ? null
-        : inAccountCurrency({
-            amount: -Number(values.amount),
-            currency: values.currency,
-            accountCurrency: counter,
-            rate: rateTo(counter),
-          }),
-  };
+  });
 };
 
 const LIST_COLUMNS = {
@@ -74,6 +68,8 @@ const LIST_COLUMNS = {
   note: transactions.note,
   accountName: accounts.name,
   categoryName: categories.name,
+  categoryIcon: categories.icon,
+  categoryColor: categories.color,
   payeeName: payees.name,
   accountId: transactions.accountId,
   counterAccountId: transactions.counterAccountId,
@@ -123,33 +119,6 @@ export const tagNamesForQuery = (ids: readonly string[]) =>
     .innerJoin(tags, eq(tags.id, transactionTags.tagId))
     .where(inArray(transactionTags.transactionId, [...ids]));
 
-export const transactionListQuery = db
-  .select({
-    id: transactions.id,
-    type: transactions.type,
-    amount: transactions.amount,
-    currency: transactions.currency,
-    fxRate: transactions.fxRate,
-    occurredAt: transactions.occurredAt,
-    note: transactions.note,
-    accountName: accounts.name,
-    categoryName: categories.name,
-    payeeName: payees.name,
-    accountId: transactions.accountId,
-    counterAccountId: transactions.counterAccountId,
-    categoryId: transactions.categoryId,
-    tagNames: sql<string>`coalesce((
-      select group_concat(tg.name, ',') from transaction_tags tt
-      join tags tg on tg.id = tt.tag_id
-      where tt.transaction_id = ${transactions.id}
-    ), '')`,
-  })
-  .from(transactions)
-  .leftJoin(accounts, eq(transactions.accountId, accounts.id))
-  .leftJoin(categories, eq(transactions.categoryId, categories.id))
-  .leftJoin(payees, eq(transactions.payeeId, payees.id))
-  .orderBy(desc(transactions.occurredAt));
-
 export const transactionSummaryQuery = db
   .select({
     id: transactions.id,
@@ -164,6 +133,8 @@ export const transactionSummaryQuery = db
     categoryId: transactions.categoryId,
     accountName: accounts.name,
     categoryName: categories.name,
+    categoryIcon: categories.icon,
+    categoryColor: categories.color,
     payeeName: payees.name,
   })
   .from(transactions)
@@ -187,6 +158,8 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
       categoryId: transactions.categoryId,
       accountName: accounts.name,
       categoryName: categories.name,
+      categoryIcon: categories.icon,
+      categoryColor: categories.color,
       payeeName: payees.name,
     })
     .from(transactions)
@@ -197,7 +170,26 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
     .orderBy(desc(transactions.occurredAt));
 
 export const transactionQuery = (id: string) =>
-  db.select().from(transactions).where(eq(transactions.id, id)).limit(1);
+  db
+    .select({
+      id: transactions.id,
+      type: transactions.type,
+      amount: transactions.amount,
+      currency: transactions.currency,
+      fxRate: transactions.fxRate,
+      accountAmount: transactions.accountAmount,
+      counterAmount: transactions.counterAmount,
+      occurredAt: transactions.occurredAt,
+      note: transactions.note,
+      accountId: transactions.accountId,
+      counterAccountId: transactions.counterAccountId,
+      categoryId: transactions.categoryId,
+      payeeName: payees.name,
+    })
+    .from(transactions)
+    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .where(eq(transactions.id, id))
+    .limit(1);
 
 const resolvePayee = async (name: string | null): Promise<string | null> => {
   const trimmed = name?.trim();
@@ -219,7 +211,8 @@ const resolvePayee = async (name: string | null): Promise<string | null> => {
 export const createTransaction = async (
   values: TransactionValues,
   payeeName: string | null,
-  table: RateTable | null = null,
+  table: RateTable | null,
+  baseCurrency: string,
 ): Promise<string> => {
   const id = newId();
 
@@ -227,7 +220,7 @@ export const createTransaction = async (
     id,
     type: values.type,
     amount: values.amount,
-    ...(await heldAmounts(values, table)),
+    ...(await heldAmounts(values, table, baseCurrency)),
     currency: values.currency,
     occurredAt: values.occurredAt,
     accountId: values.accountId,
@@ -243,11 +236,48 @@ export const createTransaction = async (
   return id;
 };
 
+export const duplicateTransaction = async (
+  id: string,
+  mark: string | null = null,
+): Promise<string> => {
+  const [row] = await db
+    .select()
+    .from(transactions)
+    .where(eq(transactions.id, id))
+    .limit(1);
+
+  if (!row) throw new Error('transaction');
+
+  const copy = newId();
+
+  await db.insert(transactions).values({
+    ...row,
+    id: copy,
+    createdAt: nowIso(),
+    note: mark === null ? row.note : `${row.note ?? ''} ${mark}`.trim(),
+    transferGroupId: row.transferGroupId === null ? null : newId(),
+  });
+
+  const tags = await db
+    .select({ tagId: transactionTags.tagId })
+    .from(transactionTags)
+    .where(eq(transactionTags.transactionId, id));
+
+  if (tags.length > 0) {
+    await db
+      .insert(transactionTags)
+      .values(tags.map((tag) => ({ transactionId: copy, tagId: tag.tagId })));
+  }
+
+  return copy;
+};
+
 export const createSplitTransaction = async (
   values: TransactionValues,
   payeeName: string | null,
   parts: readonly { categoryId: string | null; amount: Micros; note: string }[],
-  table: RateTable | null = null,
+  table: RateTable | null,
+  baseCurrency: string,
 ): Promise<string> => {
   const splitGroupId = newId();
   const payeeId = await resolvePayee(payeeName);
@@ -260,7 +290,7 @@ export const createSplitTransaction = async (
       id: newId(),
       type: values.type,
       amount,
-      ...(await heldAmounts({ ...values, amount }, table)),
+      ...(await heldAmounts({ ...values, amount }, table, baseCurrency)),
       currency: values.currency,
       occurredAt: values.occurredAt,
       accountId: values.accountId,
@@ -282,14 +312,15 @@ export const updateTransaction = async (
   id: string,
   values: TransactionValues,
   payeeName: string | null,
-  table: RateTable | null = null,
+  table: RateTable | null,
+  baseCurrency: string,
 ): Promise<void> => {
   await db
     .update(transactions)
     .set({
       type: values.type,
       amount: values.amount,
-      ...(await heldAmounts(values, table)),
+      ...(await heldAmounts(values, table, baseCurrency)),
       currency: values.currency,
       occurredAt: values.occurredAt,
       accountId: values.accountId,

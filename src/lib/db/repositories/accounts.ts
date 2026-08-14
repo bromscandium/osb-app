@@ -1,6 +1,6 @@
 import { eq, sql } from 'drizzle-orm';
 
-import { accountTypes, accounts, db, type AccountGroup } from '@/lib/db';
+import { accountTypes, accounts, db } from '@/lib/db';
 import { toMicros } from '@/lib/money';
 import { newId } from '@/lib/id';
 
@@ -83,25 +83,5 @@ export const archiveAccount = (id: string): Promise<unknown> =>
 export const restoreAccount = (id: string): Promise<unknown> =>
   db.update(accounts).set({ archived: false }).where(eq(accounts.id, id));
 
-export const deleteAccount = (id: string): Promise<unknown> =>
-  db.delete(accounts).where(eq(accounts.id, id));
-
 export const accountQuery = (id: string) =>
   db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
-
-export const ensureDefaultAccountTypes = async (): Promise<void> => {
-  const existing = await db.select().from(accountTypes).limit(1);
-  if (existing.length > 0) return;
-
-  const defaults: { name: string; group: AccountGroup; icon: string }[] = [
-    { name: 'Cash', group: 'asset', icon: 'Wallet' },
-    { name: 'Bank', group: 'asset', icon: 'Landmark' },
-    { name: 'Savings', group: 'asset', icon: 'Wallet' },
-    { name: 'Credit card', group: 'liability', icon: 'Wallet' },
-    { name: 'Loans', group: 'liability', icon: 'Wallet' },
-  ];
-
-  await db
-    .insert(accountTypes)
-    .values(defaults.map((type, index) => ({ ...type, sortOrder: index })));
-};

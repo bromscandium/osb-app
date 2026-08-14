@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
@@ -84,9 +85,7 @@ export const TagField = ({
       </Pressable>
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
-        <Text variant="heading" className="pb-3">
-          {label}
-        </Text>
+        <OverlayTitle>{label}</OverlayTitle>
 
         <Input
           value={query}

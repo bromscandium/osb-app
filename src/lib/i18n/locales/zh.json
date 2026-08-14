@@ -27,7 +27,9 @@
     "now": "现在",
     "archive": "归档",
     "notImplemented": "还没做",
-    "viewTransactions": "查看相关交易"
+    "viewTransactions": "查看相关交易",
+    "selectAll": "全选",
+    "leaveAgain": "再按一次关闭应用"
   },
   "tabs": {
     "transactions": "交易",
@@ -119,7 +121,21 @@
     "updated": "已更新交易",
     "deleted": "已删除交易",
     "rate": "汇率",
-    "rateHint": "1 {{from}} 兑 {{to}}"
+    "rateHint": "1 {{from}} 兑 {{to}}",
+    "baseRate": "对基准货币的汇率",
+    "currencyChanged": "货币现在是 {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "切换方向",
+    "attachments": "票据",
+    "addPhoto": "添加照片",
+    "removePhoto": "移除照片",
+    "noPhotoAccess": "无法访问相册",
+    "received": "到账金额",
+    "receivedHint": "另一个账户实际到账多少——汇率由此得出。",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[副本]"
   },
   "accounts": {
     "title": "账户",
@@ -143,7 +159,17 @@
       "type": "请选择类型。",
       "currency": "请选择货币。"
     },
-    "unaccounted": "未归属"
+    "unaccounted": "未归属",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "其他"
+    }
   },
   "budgets": {
     "title": "预算",
@@ -167,7 +193,15 @@
     },
     "account": "账户",
     "allAccounts": "所有账户",
-    "daysLeft_other": "还剩 {{count}} 天"
+    "daysLeft_other": "还剩 {{count}} 天",
+    "overTitle": "预算已超支",
+    "nearTitle": "预算快用完了",
+    "overBody": "{{name}}：支出已超出限额",
+    "nearBody": "{{name}}：剩余不到十分之一",
+    "runsBetween": "在两个日期之间",
+    "runsBetweenHint": "不会重复，只在这段时间内有效。",
+    "startsOn": "从",
+    "endsOn": "到"
   },
   "reports": {
     "title": "报表",
@@ -175,7 +209,39 @@
     "emptyHint": "有了交易，报表就会出现。",
     "spendingByCategory": "按分类的支出",
     "cashFlow": "现金流",
-    "netWorthOverTime": "净资产变化"
+    "netWorthOverTime": "净资产变化",
+    "spentThisPeriod": "本期支出",
+    "moreThanBefore": "比上一期多 {{amount}}",
+    "lessThanBefore": "比上一期少 {{amount}}",
+    "nothingBefore": "没有可比较的数据",
+    "topCategories": "钱主要去了哪里",
+    "topExpenses": "最大的几笔支出",
+    "unnamed": "支出",
+    "earned": "收入",
+    "net": "净额",
+    "grainDay": "日",
+    "grainWeek": "周",
+    "grainMonth": "月",
+    "grainYear": "年",
+    "step": "步长",
+    "tabOverview": "概览",
+    "tabCategories": "分类",
+    "tabFlow": "流水",
+    "tabWorth": "资产",
+    "allCategories": "全部分类 →",
+    "period": "期间",
+    "from": "从",
+    "to": "到",
+    "account": "账户",
+    "allAccounts": "所有账户",
+    "grain": "显示单位",
+    "grainHint": "按期间自动选择，可更改。",
+    "spanMonth": "月",
+    "spanQuarter": "季度",
+    "spanYear": "年",
+    "spanCustom": "自定义",
+    "previousPeriod": "上一期",
+    "nextPeriod": "下一期"
   },
   "categories": {
     "empty": "还没有分类",
@@ -226,7 +292,20 @@
     "deleted": "已删除备份",
     "restoreThis": "从此备份恢复",
     "saveCopy": "保存副本",
-    "folderHint": "所有备份都放在应用内的一个文件夹里。卸载应用会一并删除，重要的副本请另存他处。"
+    "folderHint": "所有备份都放在应用内的一个文件夹里。卸载应用会一并删除，重要的副本请另存他处。",
+    "encrypt": "用密码保护",
+    "encryptHint": "没有密码就打不开副本。忘了就没了。",
+    "sealed": "已加密",
+    "wrongPassword": "密码不正确",
+    "passphrase": "备份密码",
+    "passphraseHint": "至少 {{count}} 个字符。这与应用锁无关——文件一旦被复制，PIN 几分钟就能被猜出。",
+    "passphraseAgain": "再输入一次密码",
+    "passphraseWarning": "无法找回。密码丢了，备份就没了。",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "还没导入任何东西",
@@ -350,7 +429,10 @@
       "mdy": "月在前",
       "ymd": "年在前",
       "long": "写全"
-    }
+    },
+    "moneyColors": "金额颜色",
+    "moneyColorsHint": "收入、支出和转账。任意一项都可以保留调色板的颜色。",
+    "moneyColorDefault": "调色板颜色"
   },
   "ai": {
     "empty": "AI 功能已关闭",
@@ -370,7 +452,7 @@
     "useBiometricsHint": "用指纹解锁，不用输 PIN。",
     "biometricsNotEnrolled": "这台设备上没有录入指纹。",
     "backupEncryption": "备份加密",
-    "backupEncryptionHint": "导出和备份都是不加密写入的。口令保护还没做——请把 .osb 文件当成整本账簿摊在明处。",
+    "backupEncryptionHint": "备份可以用密码封存：scrypt 与 XChaCha20-Poly1305，盐值就在文件里。",
     "setUpTitle": "设置应用锁",
     "method": "方式",
     "methods": {
@@ -393,7 +475,8 @@
     "errors": {
       "notNumeric": "PIN 只能包含数字。",
       "mismatch": "两次输入不一致。",
-      "tooShort_other": "请至少用 {{count}} 个字符。"
+      "tooShort_other": "请至少用 {{count}} 个字符。",
+      "wrongCurrent": "当前密码不正确"
     },
     "reveal": "显示",
     "hide": "隐藏",
@@ -409,7 +492,28 @@
     "widgets": "小组件",
     "widgetLock": "锁定小组件",
     "widgetLockHint": "快速添加小组件会先打开锁屏，而不是直接进入新交易。",
-    "widgetLockNeedsLock": "请先设置应用锁。"
+    "widgetLockNeedsLock": "请先设置应用锁。",
+    "keyVault": "密钥加密",
+    "keyVaultHint": "你的密码锁住 API 密钥，窗口到期后需要再次输入。",
+    "keysUnlocked": "还可用 {{hours}} 小时",
+    "keysLocked": "已锁定",
+    "unlockKeys": "解锁",
+    "lockKeys": "立即锁定",
+    "wipeKeys": "清除密钥",
+    "wipeKeysHint": "故意不要求密码：手机不在手上时，销毁必须快。",
+    "wipeKeysConfirm": "清除全部 API 密钥？",
+    "keyWindow": "多久要求一次密码",
+    "reminderTitle": "OSB：密钥即将锁定",
+    "reminderBody": "输入密码，同步才不会中断。",
+    "screenshots": "屏幕截图",
+    "allowScreenshots": "允许屏幕截图",
+    "allowScreenshotsHint": "开启锁定后，应用会从截图和最近任务中隐藏。打开此项仍然允许截图。",
+    "enterCurrent": "当前密码",
+    "slowHint": "这几秒是故意的：密码经过 scrypt 拉伸，别人猜起来同样慢。",
+    "erase": "删除",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "设置",
@@ -490,13 +594,35 @@
     "saveToFolder": "保存到文件夹",
     "shareFile": "分享",
     "savedTo": "已保存到 {{where}}",
-    "exportShared": "文件已就绪"
+    "exportShared": "文件已就绪",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "云"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "日历",
     "empty": "这天没有内容",
     "emptyHint": "换一天，或者添加一笔交易。",
-    "monthTotal": "本月合计"
+    "monthTotal": "本月合计",
+    "byTime": "按时间",
+    "byCategory": "按类别"
   },
   "rates": {
     "title": "汇率",
@@ -529,7 +655,16 @@
     "currentHint": "一切都以这个货币汇总。",
     "metalsCheck": "检查密钥",
     "metalsKeyValid": "密钥可用——能取到贵金属价格。",
-    "metalsKeyInvalid": "metals-api 拒绝了这个密钥。"
+    "metalsKeyInvalid": "metals-api 拒绝了这个密钥。",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "数据库迁移失败"
@@ -588,5 +723,71 @@
     "neverBackedUp": "从未备份。",
     "privacy": "会发送什么",
     "privacyHint": "整个数据库，在离开设备之前先加密。途中没人能读，任何构建里也都不带密钥。"
+  },
+  "apiKeys": {
+    "banking": "银行",
+    "ai": "AI 提供方",
+    "rates": "汇率与加密货币",
+    "metals": "贵金属",
+    "bankingHint": "个人银行令牌，仅用于读取账单。",
+    "aiHint": "添加你所用提供方的密钥。模型在助手中选择。",
+    "ratesHint": "没有密钥也能取汇率，自有密钥可提高额度。",
+    "metalsHint": "没有密钥则不显示贵金属。",
+    "monobankHint": "唯一面向个人开放的银行。",
+    "providerHint": "密钥保存在设备的密钥库中。",
+    "fiatHint": "货币汇率。",
+    "cryptoHint": "加密货币行情。",
+    "check": "检查",
+    "keyValid": "密钥可用",
+    "keyInvalid": "密钥被拒绝",
+    "keyUnknown": "无法检查",
+    "currencies": "货币",
+    "aiShort": "AI",
+    "about": "工作原理",
+    "aboutBody": "密钥以加密形式存放。你的密码按你选择的天数打开它们，之后自动锁上。清除不需要密码——这是故意的：手机不在手上时，销毁必须快。",
+    "days": "天数",
+    "attempts": "次数",
+    "eraseAfter": "输错后清除"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useToast } from '@/components/overlays/Toast';
 import { View } from 'react-native';
 
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
@@ -11,6 +12,7 @@ import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { tabTitleKey } from '@/config/tab-config';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { Loader } from '@/components/feedback/Loader';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import {
@@ -19,6 +21,12 @@ import {
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
 import { useTransactionPage } from '../hooks/useTransactionPage';
+import { SelectionActions, SelectionCount } from '../components/Selection';
+import { choosing, isChosen, toggled, withAll } from '../domain/selection';
+import {
+  deleteTransaction,
+  duplicateTransaction,
+} from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/domain/grouping';
@@ -35,10 +43,27 @@ const TransactionsScreen = () => {
   const setFilter = useFilterStore((state) => state.setFilter);
   const patchFilter = useFilterStore((state) => state.patch);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const toast = useToast();
+  const [chosen, setChosen] = useState<string[]>([]);
+  const [working, setWorking] = useState(false);
+
+  const act = async (task: (id: string) => Promise<unknown>, done: string) => {
+    setWorking(true);
+
+    try {
+      for (const id of chosen) await task(id);
+
+      toast(done, 'success');
+      setChosen([]);
+    } finally {
+      setWorking(false);
+    }
+  };
   const canLoadMore = useRef(false);
 
   const {
     rows: visible,
+    loading,
     total,
     accountNames,
     showMore,
@@ -71,8 +96,41 @@ const TransactionsScreen = () => {
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('index'))}
+      action={
+        choosing(chosen) ? (
+          <SelectionActions
+            busy={working}
+            onSelectAll={() =>
+              setChosen(
+                withAll(
+                  chosen,
+                  visible.map((row) => row.id),
+                ),
+              )
+            }
+            onDuplicate={() =>
+              void act(
+                (id) =>
+                  duplicateTransaction(id, t('transactions.duplicateMark')),
+                t('transactions.duplicated'),
+              )
+            }
+            onDelete={() =>
+              void act(deleteTransaction, t('transactions.deleted'))
+            }
+            onClear={() => setChosen([])}
+          />
+        ) : null
+      }
+      headerBelow={
+        choosing(chosen) ? <SelectionCount count={chosen.length} /> : null
+      }
     >
-      {sections.length === 0 ? (
+      {loading ? (
+        <View className="flex-1 items-center justify-center">
+          <Loader />
+        </View>
+      ) : sections.length === 0 ? (
         <EmptyState
           icon="Receipt"
           title={
@@ -111,7 +169,12 @@ const TransactionsScreen = () => {
           keyboardDismissMode="on-drag"
           renderSectionHeader={({ section }) => (
             <View className="flex-row items-center justify-between border-b border-t border-border bg-background py-3">
-              <Text variant="label">{formatDay(section.date)}</Text>
+              <View>
+                <Text variant="heading">{formatDay(section.date)}</Text>
+                <Text variant="caption">
+                  {t('tags.usage', { count: section.count })}
+                </Text>
+              </View>
               <TransactionAmount
                 amount={section.total}
                 currency={baseCurrency}
@@ -126,8 +189,17 @@ const TransactionsScreen = () => {
               locale={locale}
               baseCurrency={baseCurrency}
               tagNames={item.tagNames}
+              chosen={isChosen(chosen, item.id)}
               counterAccountName={accountNames.get(item.counterAccountId ?? '')}
-              onPress={() => router.push(`/transaction/${item.id}`)}
+              onPress={() => {
+                if (choosing(chosen)) {
+                  setChosen(toggled(chosen, item.id));
+                  return;
+                }
+
+                router.push(`/transaction/${item.id}`);
+              }}
+              onLongPress={() => setChosen(toggled(chosen, item.id))}
             />
           )}
         />

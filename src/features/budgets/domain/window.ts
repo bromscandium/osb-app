@@ -1,12 +1,10 @@
 import type { BudgetPeriod } from '@/lib/db';
+import { startOfDay, startOfWeek } from '@/lib/time';
 
 export interface Window {
   from: Date;
   to: Date;
 }
-
-const startOfDay = (date: Date): Date =>
-  new Date(date.getFullYear(), date.getMonth(), date.getDate());
 
 const endOfDay = (date: Date): Date =>
   new Date(
@@ -18,14 +16,6 @@ const endOfDay = (date: Date): Date =>
     59,
     999,
   );
-
-const startOfWeek = (date: Date): Date => {
-  const start = startOfDay(date);
-  const weekday = (start.getDay() + 6) % 7;
-  start.setDate(start.getDate() - weekday);
-
-  return start;
-};
 
 export const budgetWindow = (period: BudgetPeriod, today: Date): Window => {
   switch (period) {
@@ -73,3 +63,42 @@ export const remainingAmount = (spent: number, amount: number): number =>
 
 export const daysLeft = (window: Window, today: Date): number =>
   Math.max(0, Math.ceil((window.to.getTime() - today.getTime()) / 86_400_000));
+
+export const previousWindow = (period: BudgetPeriod, today: Date): Window => {
+  const current = budgetWindow(period, today);
+  const before = new Date(current.from);
+
+  before.setDate(before.getDate() - 1);
+
+  return budgetWindow(period, before);
+};
+
+export interface RolloverInput {
+  limit: number;
+  spentBefore: number;
+  rollover: boolean;
+}
+
+export const availableLimit = (input: RolloverInput): number => {
+  if (!input.rollover) return input.limit;
+
+  return input.limit + (input.limit - Math.abs(input.spentBefore));
+};
+
+export interface BudgetSpan {
+  period: BudgetPeriod;
+  startsOn: string;
+  endsOn: string | null;
+}
+
+export const windowFor = (span: BudgetSpan, today: Date): Window => {
+  if (!span.endsOn) return budgetWindow(span.period, today);
+
+  const from = new Date(`${span.startsOn.slice(0, 10)}T00:00:00`);
+  const to = new Date(`${span.endsOn.slice(0, 10)}T00:00:00`);
+
+  return { from: startOfDay(from), to: endOfDay(to) };
+};
+
+export const previousWindowFor = (span: BudgetSpan, today: Date): Window =>
+  span.endsOn ? windowFor(span, today) : previousWindow(span.period, today);

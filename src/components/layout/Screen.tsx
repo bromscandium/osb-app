@@ -3,6 +3,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTranslation } from 'react-i18next';
 
+import { bottomPadding } from '@/lib/layout/bottom-space';
+
 import {
   FloatingChromeProvider,
   useFloatingChrome,
@@ -46,7 +48,10 @@ const ScreenBody = ({
 
   const padding = {
     paddingTop: resolved.top ? insets.top : 0,
-    paddingBottom: floating > 0 || !resolved.bottom ? 0 : insets.bottom,
+    paddingBottom:
+      floating > 0 || !resolved.bottom
+        ? 0
+        : bottomPadding(insets.bottom, SPACE.screenY),
   };
 
   const Body = scroll ? ScrollView : View;
@@ -67,12 +72,11 @@ const ScreenBody = ({
       ) : null}
 
       <Body
+        showsVerticalScrollIndicator={false}
         className={cn('flex-1', scroll ? undefined : inset)}
         contentContainerClassName={scroll ? inset : undefined}
         contentContainerStyle={
-          scroll
-            ? { paddingBottom: padding.paddingBottom + SPACE.screenY }
-            : undefined
+          scroll ? { paddingBottom: padding.paddingBottom } : undefined
         }
         style={scroll ? undefined : { paddingBottom: padding.paddingBottom }}
       >

@@ -7,7 +7,8 @@ import { Stack } from '@/components/layout/Stack';
 import { Field } from '@/components/fields/Field';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Overlay } from '@/components/overlays/Overlay';
-import { PickerField } from '@/components/fields/PickerField';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { GridPickerField } from '@/components/fields/GridPickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Button } from '@/components/ui/Button';
@@ -62,9 +63,10 @@ export const RecurrenceEditor = ({
     setError('');
   }
 
-  const { accountOptions, categoryOptions } = useLedgerOptions({
-    kind: form.type === 'income' ? 'income' : 'expense',
-  });
+  const { accountOptions, accountSections, categorySections } =
+    useLedgerOptions({
+      kind: form.type === 'income' ? 'income' : 'expense',
+    });
 
   const submit = async () => {
     const amount = Number(form.amount.replace(',', '.'));
@@ -104,9 +106,9 @@ export const RecurrenceEditor = ({
 
   return (
     <Overlay visible={visible} onClose={onClose}>
-      <Text variant="heading" className="pb-3">
+      <OverlayTitle>
         {form.id ? t('recurring.edit') : t('recurring.new')}
-      </Text>
+      </OverlayTitle>
 
       <OverlayBody>
         <Stack gap="field">
@@ -130,22 +132,22 @@ export const RecurrenceEditor = ({
             }
           />
 
-          <PickerField
+          <GridPickerField
             label={t('transactions.account')}
             placeholder={t('transactions.selectAccount')}
-            searchPlaceholder={t('common.search')}
-            options={accountOptions}
+            fallbackIcon="Wallet"
+            sections={accountSections}
             value={form.accountId}
             onChange={(accountId) =>
               setForm((current) => ({ ...current, accountId }))
             }
           />
 
-          <PickerField
+          <GridPickerField
             label={t('transactions.category')}
             placeholder={t('transactions.selectCategory')}
-            searchPlaceholder={t('common.search')}
-            options={categoryOptions}
+            fallbackIcon="Shapes"
+            sections={categorySections}
             value={form.categoryId}
             onChange={(categoryId) =>
               setForm((current) => ({ ...current, categoryId }))

@@ -27,7 +27,9 @@
     "now": "Ahora",
     "archive": "Archivar",
     "notImplemented": "Aún sin construir",
-    "viewTransactions": "Ver sus movimientos"
+    "viewTransactions": "Ver sus movimientos",
+    "selectAll": "Seleccionar todo",
+    "leaveAgain": "Otra vez para cerrar la app"
   },
   "tabs": {
     "transactions": "Movimientos",
@@ -119,7 +121,21 @@
     "updated": "Movimiento actualizado",
     "deleted": "Movimiento eliminado",
     "rate": "Tipo de cambio",
-    "rateHint": "1 {{from}} en {{to}}"
+    "rateHint": "1 {{from}} en {{to}}",
+    "baseRate": "Tasa a la moneda base",
+    "currencyChanged": "La moneda ahora es {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Invertir la dirección",
+    "attachments": "Recibos",
+    "addPhoto": "Añadir una foto",
+    "removePhoto": "Quitar la foto",
+    "noPhotoAccess": "Sin acceso a la galería",
+    "received": "Recibido",
+    "receivedHint": "Cuánto llegó a la otra cuenta: de ahí sale el tipo de cambio.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[DUPLICADO]"
   },
   "accounts": {
     "title": "Cuentas",
@@ -143,7 +159,17 @@
       "type": "Elige un tipo.",
       "currency": "Elige una moneda."
     },
-    "unaccounted": "Sin asignar"
+    "unaccounted": "Sin asignar",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Otro"
+    }
   },
   "budgets": {
     "title": "Presupuestos",
@@ -169,7 +195,15 @@
     "allAccounts": "Todas las cuentas",
     "daysLeft_one": "Queda {{count}} día",
     "daysLeft_many": "Quedan {{count}} días",
-    "daysLeft_other": "Quedan {{count}} días"
+    "daysLeft_other": "Quedan {{count}} días",
+    "overTitle": "Presupuesto agotado",
+    "nearTitle": "Presupuesto casi agotado",
+    "overBody": "{{name}}: el gasto superó el límite",
+    "nearBody": "{{name}}: queda menos de una décima",
+    "runsBetween": "Entre dos fechas",
+    "runsBetweenHint": "No se repite: vive solo ese tramo.",
+    "startsOn": "Desde",
+    "endsOn": "Hasta"
   },
   "reports": {
     "title": "Informes",
@@ -177,7 +211,39 @@
     "emptyHint": "Los informes aparecen cuando haya movimientos.",
     "spendingByCategory": "Gasto por categoría",
     "cashFlow": "Flujo de caja",
-    "netWorthOverTime": "Patrimonio neto en el tiempo"
+    "netWorthOverTime": "Patrimonio neto en el tiempo",
+    "spentThisPeriod": "Gastado en el periodo",
+    "moreThanBefore": "{{amount}} más que el periodo anterior",
+    "lessThanBefore": "{{amount}} menos que el periodo anterior",
+    "nothingBefore": "Nada con que comparar",
+    "topCategories": "Adónde fue la mayor parte",
+    "topExpenses": "Los pagos más grandes",
+    "unnamed": "Pago",
+    "earned": "Entradas",
+    "net": "Neto",
+    "grainDay": "Día",
+    "grainWeek": "Semana",
+    "grainMonth": "Mes",
+    "grainYear": "Año",
+    "step": "Paso",
+    "tabOverview": "Resumen",
+    "tabCategories": "Categorías",
+    "tabFlow": "Flujo",
+    "tabWorth": "Patrimonio",
+    "allCategories": "Todas las categorías →",
+    "period": "Periodo",
+    "from": "Desde",
+    "to": "Hasta",
+    "account": "Cuenta",
+    "allAccounts": "Todas las cuentas",
+    "grain": "Mostrar por",
+    "grainHint": "Elegido según el periodo. Se puede cambiar.",
+    "spanMonth": "Mes",
+    "spanQuarter": "Trimestre",
+    "spanYear": "Año",
+    "spanCustom": "Propio",
+    "previousPeriod": "Periodo anterior",
+    "nextPeriod": "Periodo siguiente"
   },
   "categories": {
     "empty": "Todavía no hay categorías",
@@ -232,7 +298,20 @@
     "deleted": "Copia eliminada",
     "restoreThis": "Restaurar desde esta",
     "saveCopy": "Guardar una copia",
-    "folderHint": "Todas las copias están en una carpeta dentro de la app. Se pierden al desinstalar, así que guarda una copia importante fuera."
+    "folderHint": "Todas las copias están en una carpeta dentro de la app. Se pierden al desinstalar, así que guarda una copia importante fuera.",
+    "encrypt": "Con contraseña",
+    "encryptHint": "La copia no se abrirá sin ella. Si la olvidas, se pierde.",
+    "sealed": "Con contraseña",
+    "wrongPassword": "Contraseña incorrecta",
+    "passphrase": "Contraseña de la copia",
+    "passphraseHint": "Al menos {{count}} caracteres. No es el bloqueo de la app: un PIN se adivinaría en minutos sobre un archivo copiado.",
+    "passphraseAgain": "Repite la contraseña",
+    "passphraseWarning": "No se puede recuperar. Si la pierdes, pierdes la copia.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Todavía no se ha importado nada",
@@ -356,7 +435,10 @@
       "mdy": "Mes primero",
       "ymd": "Año primero",
       "long": "Escrita"
-    }
+    },
+    "moneyColors": "Colores de importes",
+    "moneyColorsHint": "Ingresos, gastos y transferencias. Cualquiera puede quedarse con el color de la paleta.",
+    "moneyColorDefault": "Color de la paleta"
   },
   "ai": {
     "empty": "Las funciones de IA están apagadas",
@@ -376,7 +458,7 @@
     "useBiometricsHint": "Desbloquear con la huella en vez de escribir el PIN.",
     "biometricsNotEnrolled": "No hay ninguna huella registrada en este dispositivo.",
     "backupEncryption": "Cifrado de las copias",
-    "backupEncryptionHint": "Las exportaciones y copias se escriben sin cifrar. La protección con contraseña todavía no está hecha: trata un archivo .osb como todo el libro a la vista.",
+    "backupEncryptionHint": "Las copias pueden sellarse con contraseña: scrypt y XChaCha20-Poly1305, con la sal dentro del archivo.",
     "setUpTitle": "Configurar el bloqueo",
     "method": "Método",
     "methods": {
@@ -405,7 +487,8 @@
       "mismatch": "Las dos entradas no coinciden.",
       "tooShort_one": "Usa al menos {{count}} carácter.",
       "tooShort_many": "Usa al menos {{count}} caracteres.",
-      "tooShort_other": "Usa al menos {{count}} caracteres."
+      "tooShort_other": "Usa al menos {{count}} caracteres.",
+      "wrongCurrent": "La contraseña actual no es correcta"
     },
     "reveal": "Mostrar",
     "hide": "Ocultar",
@@ -421,7 +504,28 @@
     "widgets": "Widgets",
     "widgetLock": "Bloquear los widgets",
     "widgetLockHint": "El widget de añadir rápido abre primero la pantalla de bloqueo en vez de ir directo a un movimiento nuevo.",
-    "widgetLockNeedsLock": "Configura antes un bloqueo de la aplicación."
+    "widgetLockNeedsLock": "Configura antes un bloqueo de la aplicación.",
+    "keyVault": "Cifrado de claves",
+    "keyVaultHint": "Tu contraseña cierra las claves de API. Al terminar el plazo hará falta de nuevo.",
+    "keysUnlocked": "Abierto {{hours}} h",
+    "keysLocked": "Cerrado",
+    "unlockKeys": "Desbloquear",
+    "lockKeys": "Cerrar ahora",
+    "wipeKeys": "Borrar las claves",
+    "wipeKeysHint": "No se pide contraseña a propósito: si el teléfono se perdió, quemar debe ser rápido.",
+    "wipeKeysConfirm": "¿Borrar todas las claves de API?",
+    "keyWindow": "Pedir la contraseña cada",
+    "reminderTitle": "OSB: las claves se cerrarán pronto",
+    "reminderBody": "Introduce la contraseña para que la sincronización no se detenga.",
+    "screenshots": "Capturas de pantalla",
+    "allowScreenshots": "Permitir capturas",
+    "allowScreenshotsHint": "Con bloqueo, la app se oculta de las capturas y de las apps recientes. Actívalo para permitirlas igualmente.",
+    "enterCurrent": "Contraseña actual",
+    "slowHint": "Tarda unos segundos a propósito: la contraseña se estira con scrypt, así que adivinarla también es lento.",
+    "erase": "Borrar",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Ajustes",
@@ -504,13 +608,35 @@
     "saveToFolder": "Guardar en una carpeta",
     "shareFile": "Compartir",
     "savedTo": "Guardado en {{where}}",
-    "exportShared": "El archivo está listo"
+    "exportShared": "El archivo está listo",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Nube"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Calendario",
     "empty": "Nada este día",
     "emptyHint": "Elige otro día o añade un movimiento.",
-    "monthTotal": "Total del mes"
+    "monthTotal": "Total del mes",
+    "byTime": "Por hora",
+    "byCategory": "Por categoría"
   },
   "rates": {
     "title": "Tipos de cambio",
@@ -543,7 +669,16 @@
     "currentHint": "Todo se totaliza en esta moneda.",
     "metalsCheck": "Comprobar la clave",
     "metalsKeyValid": "La clave funciona: los precios de los metales están disponibles.",
-    "metalsKeyInvalid": "metals-api rechazó esta clave."
+    "metalsKeyInvalid": "metals-api rechazó esta clave.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Falló la migración de la base de datos"
@@ -606,5 +741,71 @@
     "neverBackedUp": "Nunca se ha copiado.",
     "privacy": "Qué se enviaría",
     "privacyHint": "Toda la base de datos, cifrada antes de salir del dispositivo. Nadie la lee por el camino y ninguna clave viaja en ninguna compilación."
+  },
+  "apiKeys": {
+    "banking": "Banca",
+    "ai": "Proveedores de IA",
+    "rates": "Tipos y cripto",
+    "metals": "Metales",
+    "bankingHint": "Un token bancario personal. Solo lee movimientos.",
+    "aiHint": "Añade la clave del proveedor que uses. El modelo se elige en el asistente.",
+    "ratesHint": "Los tipos funcionan sin clave. La tuya sube los límites.",
+    "metalsHint": "Sin clave no se muestran metales.",
+    "monobankHint": "El único banco abierto a un particular.",
+    "providerHint": "La clave permanece en el almacén del dispositivo.",
+    "fiatHint": "Tipos de cambio.",
+    "cryptoHint": "Tipos de criptomonedas.",
+    "check": "Comprobar",
+    "keyValid": "La clave funciona",
+    "keyInvalid": "La clave fue rechazada",
+    "keyUnknown": "No se pudo comprobar",
+    "currencies": "Monedas",
+    "aiShort": "IA",
+    "about": "Cómo funciona",
+    "aboutBody": "Las claves están cifradas. Tu contraseña las abre los días que elijas y luego se cierran solas. Borrarlas no pide contraseña, a propósito: si el teléfono se perdió, quemar debe ser rápido.",
+    "days": "Días",
+    "attempts": "Intentos",
+    "eraseAfter": "Borrar tras intentos fallidos"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

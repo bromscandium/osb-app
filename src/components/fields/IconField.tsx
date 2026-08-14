@@ -5,6 +5,7 @@ import { Icon } from '@/components/icons/Icon';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import type { IconName } from '@/components/icons/names';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
@@ -69,9 +70,7 @@ export const IconField = ({
       </Pressable>
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
-        <Text variant="heading" className="mb-3">
-          {label}
-        </Text>
+        <OverlayTitle>{label}</OverlayTitle>
 
         <View className="pb-3">
           <Input

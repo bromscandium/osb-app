@@ -27,7 +27,9 @@
     "now": "Зараз",
     "archive": "Заархіваваць",
     "notImplemented": "Яшчэ не зроблена",
-    "viewTransactions": "Паглядзець яго транзакцыі"
+    "viewTransactions": "Паглядзець яго транзакцыі",
+    "selectAll": "Абраць усе",
+    "leaveAgain": "Яшчэ раз, каб закрыць застасунак"
   },
   "tabs": {
     "transactions": "Транзакцыі",
@@ -119,7 +121,21 @@
     "updated": "Транзакцыю абноўлена",
     "deleted": "Транзакцыю выдалена",
     "rate": "Курс абмену",
-    "rateHint": "1 {{from}} у {{to}}"
+    "rateHint": "1 {{from}} у {{to}}",
+    "baseRate": "Курс да базавай валюты",
+    "currencyChanged": "Валюта цяпер {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Змяніць напрамак",
+    "attachments": "Здымкі",
+    "addPhoto": "Дадаць здымак",
+    "removePhoto": "Прыбраць здымак",
+    "noPhotoAccess": "Няма доступу да галерэі",
+    "received": "Прыйшло",
+    "receivedHint": "Колькі трапіла на другі рахунак — з гэтага і выводзіцца курс.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[ДУБЛІКАТ]"
   },
   "accounts": {
     "title": "Рахункі",
@@ -143,7 +159,17 @@
       "type": "Абярыце тып.",
       "currency": "Абярыце валюту."
     },
-    "unaccounted": "Нераспаўсюджана"
+    "unaccounted": "Нераспаўсюджана",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Іншае"
+    }
   },
   "budgets": {
     "title": "Бюджэты",
@@ -170,7 +196,15 @@
     "daysLeft_one": "Застаўся {{count}} дзень",
     "daysLeft_few": "Засталося {{count}} дні",
     "daysLeft_many": "Засталося {{count}} дзён",
-    "daysLeft_other": "Засталося {{count}} дня"
+    "daysLeft_other": "Засталося {{count}} дня",
+    "overTitle": "Бюджет перавышаны",
+    "nearTitle": "Бюджет амаль скончыўся",
+    "overBody": "{{name}}: выдаткі перавысілі мяжу",
+    "nearBody": "{{name}}: засталося менш за дзясятую",
+    "runsBetween": "Паміж датамі",
+    "runsBetweenHint": "Не паўтараецца — жыве толькі гэты адрэзак.",
+    "startsOn": "Ад",
+    "endsOn": "Да"
   },
   "reports": {
     "title": "Справаздачы",
@@ -178,7 +212,39 @@
     "emptyHint": "Справаздачы з'явяцца, калі будуць транзакцыі.",
     "spendingByCategory": "Выдаткі паводле катэгорый",
     "cashFlow": "Рух грошай",
-    "netWorthOverTime": "Чыстыя актывы ў часе"
+    "netWorthOverTime": "Чыстыя актывы ў часе",
+    "spentThisPeriod": "Выдаткі за перыяд",
+    "moreThanBefore": "На {{amount}} больш, чым папярэдні раз",
+    "lessThanBefore": "На {{amount}} менш, чым папярэдні раз",
+    "nothingBefore": "Няма з чым параўнаць",
+    "topCategories": "Найбольшыя катэгорыі",
+    "topExpenses": "Найбуйнейшыя выдаткі",
+    "unnamed": "Плацёж",
+    "earned": "Прыход",
+    "net": "Рэшта",
+    "grainDay": "Дзень",
+    "grainWeek": "Тыдзень",
+    "grainMonth": "Месяц",
+    "grainYear": "Год",
+    "step": "Крок",
+    "tabOverview": "Агляд",
+    "tabCategories": "Катэгорыі",
+    "tabFlow": "Паток",
+    "tabWorth": "Актывы",
+    "allCategories": "Усе катэгорыі →",
+    "period": "Перыяд",
+    "from": "Ад",
+    "to": "Да",
+    "account": "Рахунак",
+    "allAccounts": "Усе рахункі",
+    "grain": "Паказваць па",
+    "grainHint": "Падабрана пад перыяд. Можна змяніць.",
+    "spanMonth": "Месяц",
+    "spanQuarter": "Квартал",
+    "spanYear": "Год",
+    "spanCustom": "Свой",
+    "previousPeriod": "Папярэдні перыяд",
+    "nextPeriod": "Наступны перыяд"
   },
   "categories": {
     "empty": "Катэгорый пакуль няма",
@@ -235,7 +301,20 @@
     "deleted": "Бэкап выдалены",
     "restoreThis": "Аднавіць з гэтага",
     "saveCopy": "Захаваць копію",
-    "folderHint": "Усе бэкапы ляжаць у адной папцы ўнутры застасунку. Яны знікнуць, калі выдаліць застасунак, таму важную копію захоўвайце вонкі."
+    "folderHint": "Усе бэкапы ляжаць у адной папцы ўнутры застасунку. Яны знікнуць, калі выдаліць застасунак, таму важную копію захоўвайце вонкі.",
+    "encrypt": "Пад паролем",
+    "encryptHint": "Копія без пароля не адкрыецца. Забудзеце — страціце.",
+    "sealed": "Пад паролем",
+    "wrongPassword": "Не той пароль",
+    "passphrase": "Пароль копіі",
+    "passphraseHint": "Не менш за {{count}} сімвалаў. Гэта не пароль застасунка — PIN на файле падбіраецца за хвіліны.",
+    "passphraseAgain": "Паўтары пароль",
+    "passphraseWarning": "Аднавіць яго немагчыма. Страціш — копія страчана.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Пакуль нічога не імпартавана",
@@ -359,7 +438,10 @@
       "mdy": "Спачатку месяц",
       "ymd": "Спачатку год",
       "long": "Словамі"
-    }
+    },
+    "moneyColors": "Колеры сум",
+    "moneyColorsHint": "Даходы, выдаткі і пераводы. Любы можна пакінуць на колеры палітры.",
+    "moneyColorDefault": "Колер палітры"
   },
   "ai": {
     "empty": "Функцыі ШІ выключаны",
@@ -379,7 +461,7 @@
     "useBiometricsHint": "Адмыкаць адбіткам пальца замест уводу PIN.",
     "biometricsNotEnrolled": "На гэтай прыладзе не запісана ніводнага адбітка.",
     "backupEncryption": "Шыфраванне копій",
-    "backupEncryptionHint": "Экспарт і копіі пішуцца без шыфравання. Абарона паролем яшчэ не зроблена — лічыце файл .osb усёй кнігай на віду.",
+    "backupEncryptionHint": "Рэзервовыя копіі можна закрыць паролем: scrypt і XChaCha20-Poly1305, соль ляжыць у самім файле.",
     "setUpTitle": "Наладзіць замок праграмы",
     "method": "Спосаб",
     "methods": {
@@ -411,7 +493,8 @@
       "tooShort_one": "Ужыйце не менш за {{count}} знак.",
       "tooShort_few": "Ужыйце не менш за {{count}} знакі.",
       "tooShort_many": "Ужыйце не менш за {{count}} знакаў.",
-      "tooShort_other": "Ужыйце не менш за {{count}} знака."
+      "tooShort_other": "Ужыйце не менш за {{count}} знака.",
+      "wrongCurrent": "Бягучы пароль няправільны"
     },
     "reveal": "Паказаць",
     "hide": "Схаваць",
@@ -427,7 +510,28 @@
     "widgets": "Віджэты",
     "widgetLock": "Замкнуць віджэты",
     "widgetLockHint": "Віджэт хуткага дадавання спачатку адкрывае экран замка, а не ідзе адразу да новай транзакцыі.",
-    "widgetLockNeedsLock": "Спачатку наладзьце замок праграмы."
+    "widgetLockNeedsLock": "Спачатку наладзьце замок праграмы.",
+    "keyVault": "Шыфраванне ключоў",
+    "keyVaultHint": "API-ключы замыкаюцца вашым паролем. Пасля тэрміну патрэбны ён зноў.",
+    "keysUnlocked": "Адкрыта яшчэ {{hours}} г",
+    "keysLocked": "Замкнёна",
+    "unlockKeys": "Адамкнуць",
+    "lockKeys": "Замкнуць зараз",
+    "wipeKeys": "Сцерці ключы",
+    "wipeKeysHint": "Пароль не пытаецца знарок: калі тэлефон згублены, паліць трэба хутка.",
+    "wipeKeysConfirm": "Сцерці ўсе API-ключы?",
+    "keyWindow": "Пытаць пароль раз на",
+    "reminderTitle": "OSB: ключы хутка замкнуцца",
+    "reminderBody": "Увядзіце пароль, каб сінхранізацыя не спынілася.",
+    "screenshots": "Здымкі экрана",
+    "allowScreenshots": "Дазволіць здымкі экрана",
+    "allowScreenshotsHint": "З уключанай блакіроўкай застасунак хаваецца ад здымкаў і са спіса апошніх. Уключы, каб дазволіць іх.",
+    "enterCurrent": "Бягучы пароль",
+    "slowHint": "Гэта наўмысна доўжыцца некалькі секунд: пароль расцягваецца праз scrypt.",
+    "erase": "Сцерці",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Налады",
@@ -511,13 +615,35 @@
     "saveToFolder": "Захаваць у папку",
     "shareFile": "Падзяліцца",
     "savedTo": "Захавана ў {{where}}",
-    "exportShared": "Файл гатовы"
+    "exportShared": "Файл гатовы",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Воблака"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Каляндар",
     "empty": "У гэты дзень нічога",
     "emptyHint": "Абярыце іншы дзень або дадайце транзакцыю.",
-    "monthTotal": "Сума за месяц"
+    "monthTotal": "Сума за месяц",
+    "byTime": "Па часе",
+    "byCategory": "Па катэгорыях"
   },
   "rates": {
     "title": "Курсы валют",
@@ -550,7 +676,16 @@
     "currentHint": "Усё сумуецца ў гэтай валюце.",
     "metalsCheck": "Праверыць ключ",
     "metalsKeyValid": "Ключ працуе — цэны металаў даступныя.",
-    "metalsKeyInvalid": "metals-api адхіліў гэты ключ."
+    "metalsKeyInvalid": "metals-api адхіліў гэты ключ.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Міграцыя базы даных не ўдалася"
@@ -615,5 +750,71 @@
     "neverBackedUp": "Копія ніколі не рабілася.",
     "privacy": "Што будзе адпраўлена",
     "privacyHint": "Уся база даных, зашыфраваная перад тым, як пакінуць прыладу. Па дарозе яе ніхто не чытае, і ніводны ключ не едзе ні ў якой зборцы."
+  },
+  "apiKeys": {
+    "banking": "Банкінг",
+    "ai": "AI-правайдары",
+    "rates": "Курсы і крыпта",
+    "metals": "Металы",
+    "bankingHint": "Асабісты токен банка. Толькі чытанне выпісак.",
+    "aiHint": "Дадайце ключ таго правайдара, якім карыстаецеся. Выбар мадэлі — у памочніку.",
+    "ratesHint": "Курсы працуюць і без ключа. Свой ключ дае вышэйшыя ліміты.",
+    "metalsHint": "Без ключа металы не паказваюцца.",
+    "monobankHint": "Адзіны банк, даступны прыватнай асобе.",
+    "providerHint": "Ключ захоўваецца ў сховішчы прылады.",
+    "fiatHint": "Курсы валют.",
+    "cryptoHint": "Курсы крыптавалют.",
+    "check": "Праверыць",
+    "keyValid": "Ключ працуе",
+    "keyInvalid": "Ключ не прыняты",
+    "keyUnknown": "Не выйшла праверыць",
+    "currencies": "Валюты",
+    "aiShort": "AI",
+    "about": "Як гэта працуе",
+    "aboutBody": "Ключы ляжаць зашыфраванымі. Ваш пароль адмыкае іх на выбраную колькасць дзён, потым яны замыкаюцца самі. Сцерці ключы можна без пароля — знарок, бо калі тэлефон згублены, паліць трэба хутка.",
+    "days": "Дзён",
+    "attempts": "Спроб",
+    "eraseAfter": "Сціраць пасля памылак"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

@@ -27,7 +27,9 @@
     "now": "Acum",
     "archive": "Arhivează",
     "notImplemented": "Încă nefăcut",
-    "viewTransactions": "Vezi tranzacțiile sale"
+    "viewTransactions": "Vezi tranzacțiile sale",
+    "selectAll": "Selectează tot",
+    "leaveAgain": "Încă o dată pentru a închide aplicația"
   },
   "tabs": {
     "transactions": "Tranzacții",
@@ -119,7 +121,21 @@
     "updated": "Tranzacție actualizată",
     "deleted": "Tranzacție ștearsă",
     "rate": "Curs valutar",
-    "rateHint": "1 {{from}} în {{to}}"
+    "rateHint": "1 {{from}} în {{to}}",
+    "baseRate": "Curs către moneda de bază",
+    "currencyChanged": "Moneda este acum {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Schimbă direcția",
+    "attachments": "Chitanțe",
+    "addPhoto": "Adaugă o poză",
+    "removePhoto": "Elimină poza",
+    "noPhotoAccess": "Fără acces la galerie",
+    "received": "Primit",
+    "receivedHint": "Cât a ajuns în celălalt cont — cursul rezultă de acolo.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[DUPLICAT]"
   },
   "accounts": {
     "title": "Conturi",
@@ -143,7 +159,17 @@
       "type": "Alege un tip.",
       "currency": "Alege o monedă."
     },
-    "unaccounted": "Neatribuit"
+    "unaccounted": "Neatribuit",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Altele"
+    }
   },
   "budgets": {
     "title": "Bugete",
@@ -169,7 +195,15 @@
     "allAccounts": "Toate conturile",
     "daysLeft_one": "A mai rămas {{count}} zi",
     "daysLeft_few": "Au mai rămas {{count}} zile",
-    "daysLeft_other": "Au mai rămas {{count}} de zile"
+    "daysLeft_other": "Au mai rămas {{count}} de zile",
+    "overTitle": "Buget depășit",
+    "nearTitle": "Bugetul aproape epuizat",
+    "overBody": "{{name}}: cheltuielile au depășit limita",
+    "nearBody": "{{name}}: a rămas mai puțin de o zecime",
+    "runsBetween": "Între două date",
+    "runsBetweenHint": "Nu se repetă — trăiește doar acel interval.",
+    "startsOn": "De la",
+    "endsOn": "Până la"
   },
   "reports": {
     "title": "Rapoarte",
@@ -177,7 +211,39 @@
     "emptyHint": "Rapoartele apar de îndată ce există tranzacții.",
     "spendingByCategory": "Cheltuieli pe categorii",
     "cashFlow": "Flux de numerar",
-    "netWorthOverTime": "Averea netă în timp"
+    "netWorthOverTime": "Averea netă în timp",
+    "spentThisPeriod": "Cheltuit în perioadă",
+    "moreThanBefore": "Cu {{amount}} mai mult decât perioada anterioară",
+    "lessThanBefore": "Cu {{amount}} mai puțin decât perioada anterioară",
+    "nothingBefore": "Nimic de comparat",
+    "topCategories": "Unde a mers cel mai mult",
+    "topExpenses": "Cele mai mari plăți",
+    "unnamed": "Plată",
+    "earned": "Intrări",
+    "net": "Net",
+    "grainDay": "Zi",
+    "grainWeek": "Săptămână",
+    "grainMonth": "Lună",
+    "grainYear": "An",
+    "step": "Pas",
+    "tabOverview": "Prezentare",
+    "tabCategories": "Categorii",
+    "tabFlow": "Flux",
+    "tabWorth": "Avere",
+    "allCategories": "Toate categoriile →",
+    "period": "Perioadă",
+    "from": "De la",
+    "to": "Până la",
+    "account": "Cont",
+    "allAccounts": "Toate conturile",
+    "grain": "Afișează pe",
+    "grainHint": "Ales după perioadă. Se poate schimba.",
+    "spanMonth": "Lună",
+    "spanQuarter": "Trimestru",
+    "spanYear": "An",
+    "spanCustom": "Propriu",
+    "previousPeriod": "Perioada anterioară",
+    "nextPeriod": "Perioada următoare"
   },
   "categories": {
     "empty": "Încă nu există categorii",
@@ -232,7 +298,20 @@
     "deleted": "Copia a fost ștearsă",
     "restoreThis": "Restaurează din aceasta",
     "saveCopy": "Salvează o copie",
-    "folderHint": "Toate copiile stau într-un dosar din aplicație. Dezinstalarea le ia cu ea, așa că păstrează o copie importantă în altă parte."
+    "folderHint": "Toate copiile stau într-un dosar din aplicație. Dezinstalarea le ia cu ea, așa că păstrează o copie importantă în altă parte.",
+    "encrypt": "Sub parolă",
+    "encryptHint": "Copia nu se va deschide fără ea. O uiți, o pierzi.",
+    "sealed": "Protejată",
+    "wrongPassword": "Parolă greșită",
+    "passphrase": "Parola copiei",
+    "passphraseHint": "Cel puțin {{count}} caractere. Nu e blocarea aplicației — un PIN ar fi ghicit în minute pe un fișier copiat.",
+    "passphraseAgain": "Repetă parola",
+    "passphraseWarning": "Nu poate fi recuperată. Dacă o pierzi, pierzi copia.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Încă nu s-a importat nimic",
@@ -356,7 +435,10 @@
       "mdy": "Luna întâi",
       "ymd": "Anul întâi",
       "long": "În litere"
-    }
+    },
+    "moneyColors": "Culorile sumelor",
+    "moneyColorsHint": "Venituri, cheltuieli și transferuri. Oricare poate rămâne pe culoarea paletei.",
+    "moneyColorDefault": "Culoarea paletei"
   },
   "ai": {
     "empty": "Funcțiile de IA sunt oprite",
@@ -376,7 +458,7 @@
     "useBiometricsHint": "Deblochează cu amprenta în loc să scrii PIN-ul.",
     "biometricsNotEnrolled": "Pe acest dispozitiv nu este înregistrată nicio amprentă.",
     "backupEncryption": "Criptarea copiilor",
-    "backupEncryptionHint": "Exporturile și copiile se scriu necriptate. Protecția cu parolă încă nu e făcută — tratează un fișier .osb ca pe tot registrul la vedere.",
+    "backupEncryptionHint": "Copiile pot fi sigilate cu o parolă: scrypt și XChaCha20-Poly1305, cu sarea în fișier.",
     "setUpTitle": "Configurează blocarea",
     "method": "Metodă",
     "methods": {
@@ -405,7 +487,8 @@
       "mismatch": "Cele două introduceri nu se potrivesc.",
       "tooShort_one": "Folosește cel puțin {{count}} caracter.",
       "tooShort_few": "Folosește cel puțin {{count}} caractere.",
-      "tooShort_other": "Folosește cel puțin {{count}} de caractere."
+      "tooShort_other": "Folosește cel puțin {{count}} de caractere.",
+      "wrongCurrent": "Parola actuală este greșită"
     },
     "reveal": "Arată",
     "hide": "Ascunde",
@@ -421,7 +504,28 @@
     "widgets": "Widgeturi",
     "widgetLock": "Blochează widgeturile",
     "widgetLockHint": "Widgetul de adăugare rapidă deschide întâi ecranul de blocare în loc să meargă direct la o tranzacție nouă.",
-    "widgetLockNeedsLock": "Configurează mai întâi o blocare a aplicației."
+    "widgetLockNeedsLock": "Configurează mai întâi o blocare a aplicației.",
+    "keyVault": "Criptarea cheilor",
+    "keyVaultHint": "Parola ta închide cheile API. La expirare e nevoie de ea din nou.",
+    "keysUnlocked": "Deschis încă {{hours}} h",
+    "keysLocked": "Blocat",
+    "unlockKeys": "Deblochează",
+    "lockKeys": "Blochează acum",
+    "wipeKeys": "Șterge cheile",
+    "wipeKeysHint": "Nu cere parolă intenționat: dacă telefonul s-a dus, arderea trebuie să fie rapidă.",
+    "wipeKeysConfirm": "Ștergem toate cheile API?",
+    "keyWindow": "Cere parola la fiecare",
+    "reminderTitle": "OSB: cheile se blochează curând",
+    "reminderBody": "Introdu parola ca sincronizarea să nu se oprească.",
+    "screenshots": "Capturi de ecran",
+    "allowScreenshots": "Permite capturile de ecran",
+    "allowScreenshotsHint": "Cu blocare, aplicația se ascunde de capturi și din lista recentelor. Activează pentru a le permite totuși.",
+    "enterCurrent": "Parola actuală",
+    "slowHint": "Durează câteva secunde intenționat: parola este întinsă cu scrypt, deci și ghicirea e lentă.",
+    "erase": "Șterge",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Setări",
@@ -504,13 +608,35 @@
     "saveToFolder": "Salvează într-un dosar",
     "shareFile": "Distribuie",
     "savedTo": "Salvat în {{where}}",
-    "exportShared": "Fișierul este gata"
+    "exportShared": "Fișierul este gata",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Cloud"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Calendar",
     "empty": "Nimic în această zi",
     "emptyHint": "Alege altă zi sau adaugă o tranzacție.",
-    "monthTotal": "Totalul lunii"
+    "monthTotal": "Totalul lunii",
+    "byTime": "După oră",
+    "byCategory": "După categorie"
   },
   "rates": {
     "title": "Cursuri valutare",
@@ -543,7 +669,16 @@
     "currentHint": "Totul se însumează în această monedă.",
     "metalsCheck": "Verifică cheia",
     "metalsKeyValid": "Cheia funcționează — prețurile metalelor sunt disponibile.",
-    "metalsKeyInvalid": "metals-api a respins această cheie."
+    "metalsKeyInvalid": "metals-api a respins această cheie.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Migrarea bazei de date a eșuat"
@@ -606,5 +741,71 @@
     "neverBackedUp": "Niciodată copiată.",
     "privacy": "Ce s-ar trimite",
     "privacyHint": "Toată baza de date, criptată înainte să părăsească dispozitivul. Nimeni nu o citește pe drum și nicio cheie nu pleacă în vreo compilare."
+  },
+  "apiKeys": {
+    "banking": "Bancar",
+    "ai": "Furnizori AI",
+    "rates": "Cursuri și cripto",
+    "metals": "Metale",
+    "bankingHint": "Un token bancar personal. Doar citește extrasele.",
+    "aiHint": "Adaugă cheia furnizorului pe care îl folosești. Modelul se alege în asistent.",
+    "ratesHint": "Cursurile merg și fără cheie. A ta ridică limitele.",
+    "metalsHint": "Fără cheie nu se afișează metale.",
+    "monobankHint": "Singura bancă deschisă unei persoane fizice.",
+    "providerHint": "Cheia rămâne în seiful dispozitivului.",
+    "fiatHint": "Cursuri valutare.",
+    "cryptoHint": "Cursuri cripto.",
+    "check": "Verifică",
+    "keyValid": "Cheia funcționează",
+    "keyInvalid": "Cheia a fost refuzată",
+    "keyUnknown": "Nu s-a putut verifica",
+    "currencies": "Valute",
+    "aiShort": "AI",
+    "about": "Cum funcționează",
+    "aboutBody": "Cheile stau criptate. Parola ta le deschide pentru câte zile alegi, apoi se închid singure. Ștergerea nu cere parolă — intenționat, fiindcă dacă telefonul s-a dus, arderea trebuie să fie rapidă.",
+    "days": "Zile",
+    "attempts": "Încercări",
+    "eraseAfter": "Șterge după încercări greșite"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

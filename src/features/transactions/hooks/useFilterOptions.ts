@@ -18,7 +18,12 @@ export const useFilterOptions = () => {
     () =>
       (accountRows ?? [])
         .filter((account) => !account.archived)
-        .map((account) => ({ value: account.id, label: account.name })),
+        .map((account) => ({
+          value: account.id,
+          label: account.name,
+          icon: account.icon ?? account.typeIcon,
+          color: account.color,
+        })),
     [accountRows],
   );
 

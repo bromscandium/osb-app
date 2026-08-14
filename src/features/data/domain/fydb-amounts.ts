@@ -2,6 +2,7 @@ export interface FydbAmount {
   amount: number;
   currency: string | null;
   conversionRate: number | null;
+  accountRate?: number | null;
 }
 
 export interface ImportedAmount {
@@ -20,8 +21,18 @@ export const importedAmount = (
   const rate = usable(row.conversionRate);
   const currency = row.currency ?? baseCurrency;
 
-  if (currency.toUpperCase() === baseCurrency.toUpperCase() || rate === 1) {
+  if (currency.toUpperCase() === baseCurrency.toUpperCase()) {
     return { amount: Math.round(row.amount), currency, fxRate: 1 };
+  }
+
+  if (rate === 1) {
+    const accountRate = usable(row.accountRate ?? null);
+
+    return {
+      amount: Math.round(row.amount),
+      currency,
+      fxRate: 1 / accountRate,
+    };
   }
 
   return {

@@ -7,6 +7,8 @@ import { Stack } from '@/components/layout/Stack';
 import { Field } from '@/components/fields/Field';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { GridPickerField } from '@/components/fields/GridPickerField';
 import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
@@ -14,6 +16,10 @@ import { Text } from '@/components/ui/Text';
 import { budgetPeriods, type BudgetPeriod } from '@/lib/db';
 import { useFormattingStore } from '@/store/formatting';
 import type { BudgetValues } from '@/lib/db/repositories/budgets';
+import { View } from 'react-native';
+import { CalendarField } from '@/components/fields/CalendarField';
+import { ToggleRow } from '@/components/rows/ToggleRow';
+import { todayIso } from '@/lib/time';
 
 const ALL_ACCOUNTS = '__all__';
 
@@ -24,6 +30,8 @@ export interface BudgetDraft {
   amount: string;
   currency: string;
   period: BudgetPeriod;
+  startsOn: string;
+  endsOn: string | null;
 }
 
 interface Props {
@@ -41,7 +49,7 @@ export const BudgetEditor = ({
   onSubmit,
   onDelete,
 }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
   const [form, setForm] = useState<BudgetDraft>(draft);
@@ -54,13 +62,12 @@ export const BudgetEditor = ({
     setError('');
   }
 
-  const { accountOptions, categoryOptions, currencyOptions } = useLedgerOptions(
-    {
+  const { accountOptions, accountSections, categorySections, currencyOptions } =
+    useLedgerOptions({
       kind: 'expense',
       anyValue: ALL_ACCOUNTS,
       anyLabel: t('budgets.allAccounts'),
-    },
-  );
+    });
 
   const submit = async () => {
     const amount = Number(form.amount.replace(',', '.'));
@@ -81,6 +88,8 @@ export const BudgetEditor = ({
       amount,
       currency: form.currency || baseCurrency,
       period: form.period,
+      startsOn: form.startsOn,
+      endsOn: form.endsOn,
     });
 
     onClose();
@@ -88,9 +97,9 @@ export const BudgetEditor = ({
 
   return (
     <Overlay visible={visible} onClose={onClose}>
-      <Text variant="heading" className="pb-3">
+      <OverlayTitle>
         {form.id ? t('budgets.edit') : t('budgets.new')}
-      </Text>
+      </OverlayTitle>
 
       <OverlayBody>
         <Stack gap="field">
@@ -105,22 +114,64 @@ export const BudgetEditor = ({
             }))}
           />
 
-          <PickerField
+          <ToggleRow
+            label={t('budgets.runsBetween')}
+            hint={t('budgets.runsBetweenHint')}
+            value={form.endsOn !== null}
+            onValueChange={(value) =>
+              setForm((current) => ({
+                ...current,
+                endsOn: value ? todayIso() : null,
+              }))
+            }
+          />
+
+          {form.endsOn !== null ? (
+            <View className="flex-row gap-2">
+              <View className="flex-1">
+                <CalendarField
+                  label={t('budgets.startsOn')}
+                  value={form.startsOn}
+                  locale={i18n.language}
+                  todayLabel={t('common.today')}
+                  closeLabel={t('common.close')}
+                  onChange={(startsOn) =>
+                    setForm((current) => ({ ...current, startsOn }))
+                  }
+                />
+              </View>
+
+              <View className="flex-1">
+                <CalendarField
+                  label={t('budgets.endsOn')}
+                  value={form.endsOn}
+                  locale={i18n.language}
+                  todayLabel={t('common.today')}
+                  closeLabel={t('common.close')}
+                  onChange={(endsOn) =>
+                    setForm((current) => ({ ...current, endsOn }))
+                  }
+                />
+              </View>
+            </View>
+          ) : null}
+
+          <GridPickerField
             label={t('budgets.category')}
             placeholder={t('transactions.selectCategory')}
-            searchPlaceholder={t('common.search')}
-            options={categoryOptions}
+            fallbackIcon="Shapes"
+            sections={categorySections}
             value={form.categoryId}
             onChange={(categoryId) =>
               setForm((current) => ({ ...current, categoryId }))
             }
           />
 
-          <PickerField
+          <GridPickerField
             label={t('budgets.account')}
             placeholder={t('budgets.allAccounts')}
-            searchPlaceholder={t('common.search')}
-            options={accountOptions}
+            fallbackIcon="Wallet"
+            sections={accountSections}
             value={form.accountId ?? ALL_ACCOUNTS}
             onChange={(value) => {
               const accountId = value === ALL_ACCOUNTS ? null : value;
@@ -148,7 +199,6 @@ export const BudgetEditor = ({
           <PickerField
             label={t('transactions.currency')}
             placeholder={t('transactions.currency')}
-            searchPlaceholder={t('common.search')}
             options={currencyOptions}
             value={form.currency}
             onChange={(currency) =>

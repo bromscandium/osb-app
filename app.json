@@ -2,7 +2,7 @@
   "expo": {
     "name": "OSB",
     "slug": "osbapp",
-    "version": "1.1.0-dev.1",
+    "version": "1.2.0-dev1",
     "orientation": "portrait",
     "scheme": "osb",
     "userInterfaceStyle": "automatic",
@@ -16,10 +16,11 @@
         "backgroundColor": "#0A0A0A"
       },
       "predictiveBackGestureEnabled": false,
-      "versionCode": 3,
+      "versionCode": 4,
       "permissions": [
         "android.permission.RECORD_AUDIO",
-        "android.permission.USE_BIOMETRIC"
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.POST_NOTIFICATIONS"
       ],
       "blockedPermissions": [
         "android.permission.READ_SMS",
@@ -66,6 +67,8 @@
           }
         }
       ],
+      "./plugins/with-splash-variants",
+      "./plugins/with-alias-deep-links",
       [
         "expo-alternate-app-icons",
         [
@@ -225,7 +228,10 @@
         }
       ],
       "./plugins/with-release-signing",
-      "./plugins/with-build-memory"
+      "./plugins/with-build-memory",
+      "./plugins/with-headless-tasks",
+      "./plugins/with-release-size",
+      "expo-background-task"
     ],
     "experiments": {
       "typedRoutes": true

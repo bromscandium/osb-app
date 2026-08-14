@@ -96,11 +96,12 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
           className={cn('items-end', LAYOUT.screenX)}
         >
           <View
-            className="rounded-full border bg-card px-4 py-2.5"
+            className="max-w-full rounded-2xl border bg-card px-4 py-2.5"
             style={{ borderColor: TONE_COLOURS[toast.tone](theme) }}
           >
             <Text
               variant="caption"
+              numberOfLines={2}
               style={{ color: TONE_COLOURS[toast.tone](theme) }}
             >
               {toast.message}

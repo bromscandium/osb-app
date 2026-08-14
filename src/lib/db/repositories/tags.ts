@@ -101,34 +101,6 @@ export const setTransactionTags = async (
     .onConflictDoNothing();
 };
 
-export const resolveTagNames = async (
-  names: readonly string[],
-): Promise<string[]> => {
-  const ids: string[] = [];
-
-  for (const raw of names) {
-    const name = raw.trim();
-    if (!name) continue;
-
-    const existing = await db
-      .select({ id: tags.id })
-      .from(tags)
-      .where(sql`lower(${tags.name}) = lower(${name})`)
-      .limit(1);
-
-    if (existing[0]) {
-      ids.push(existing[0].id);
-      continue;
-    }
-
-    const id = newId();
-    await db.insert(tags).values({ id, name });
-    ids.push(id);
-  }
-
-  return ids;
-};
-
 export const archiveTag = (id: string): Promise<unknown> =>
   db.update(tags).set({ archived: true }).where(eq(tags.id, id));
 

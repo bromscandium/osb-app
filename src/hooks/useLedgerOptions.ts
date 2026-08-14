@@ -14,6 +14,7 @@ import {
   type CategoryOptionSettings,
 } from '@/features/categories/domain/tree';
 import { currencyOptions as toCurrencyOptions } from '@/features/rates/domain/currency-options';
+import { FIAT_CURRENCIES } from '@/features/rates/domain/fiat';
 import { currencies, db, type CategoryKind } from '@/lib/db';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
@@ -30,10 +31,20 @@ export const useCurrencyOptions = () => {
   const { i18n } = useTranslation();
   const { data } = useLiveQuery(db.select().from(currencies));
 
-  return useMemo(
-    () => toCurrencyOptions(data ?? [], i18n.language),
-    [data, i18n.language],
-  );
+  return useMemo(() => {
+    const known = new Map(
+      (data ?? []).map((row) => [row.code, row.name] as [string, string]),
+    );
+
+    for (const [code, name] of FIAT_CURRENCIES) {
+      if (!known.has(code)) known.set(code, name);
+    }
+
+    return toCurrencyOptions(
+      [...known].map(([code, name]) => ({ code, name })),
+      i18n.language,
+    );
+  }, [data, i18n.language]);
 };
 
 export const useCategoryOptions = (

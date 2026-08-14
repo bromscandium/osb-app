@@ -16,6 +16,7 @@ import hu from './locales/hu.json';
 import id from './locales/id.json';
 import it from './locales/it.json';
 import ja from './locales/ja.json';
+import ka from './locales/ka.json';
 import ko from './locales/ko.json';
 import nl from './locales/nl.json';
 import pl from './locales/pl.json';
@@ -32,6 +33,7 @@ import zh from './locales/zh.json';
 export const resources = {
   el: { translation: el },
   en: { translation: en },
+  ka: { translation: ka },
   be: { translation: be },
   cs: { translation: cs },
   de: { translation: de },
@@ -64,6 +66,7 @@ export type SupportedLanguage = (typeof supportedLanguages)[number];
 const LANGUAGE_LABELS: Record<SupportedLanguage, string> = {
   el: 'Ελληνικά',
   en: 'English',
+  ka: 'ქართული',
   be: 'Беларуская',
   cs: 'Čeština',
   de: 'Deutsch',
@@ -131,6 +134,5 @@ void i18next.use(initReactI18next).init({
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
   returnNull: false,
+  react: { useSuspense: false },
 });
-
-export default i18next;

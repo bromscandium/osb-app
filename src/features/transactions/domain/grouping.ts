@@ -1,4 +1,5 @@
 import { type Micros } from '@/lib/money';
+import { dayOf } from '@/lib/time';
 import { totalInBase } from '@/lib/money/base-amount';
 import type { TransactionType } from '@/lib/db/schema/transactions';
 
@@ -12,6 +13,8 @@ export interface TransactionRow {
   note: string | null;
   accountName: string | null;
   categoryName: string | null;
+  categoryIcon?: string | null;
+  categoryColor?: string | null;
   payeeName: string | null;
 }
 
@@ -19,11 +22,11 @@ export interface DaySection<Row extends TransactionRow = TransactionRow> {
   key: string;
   date: string;
   total: Micros;
+  count: number;
   data: Row[];
 }
 
-export const dayKey = (isoTimestamp: string): string =>
-  isoTimestamp.slice(0, 10);
+export const dayKey = dayOf;
 
 const byNewestFirst = (a: TransactionRow, b: TransactionRow): number =>
   b.occurredAt.localeCompare(a.occurredAt);
@@ -50,6 +53,7 @@ export const groupByDay = <Row extends TransactionRow>(
         data.filter((row) => row.type !== 'opening'),
         baseCurrency,
       ),
+      count: data.length,
       data: [...data].sort(byNewestFirst),
     }));
 };

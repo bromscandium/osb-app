@@ -40,3 +40,6 @@ scripts/data/
 
 # --- local tooling, not part of the app ---
 scripts/
+
+# decisions taken while working alone, to revisit together
+DECISIONS.md

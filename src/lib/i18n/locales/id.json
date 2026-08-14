@@ -27,7 +27,9 @@
     "now": "Sekarang",
     "archive": "Arsipkan",
     "notImplemented": "Belum dibuat",
-    "viewTransactions": "Lihat transaksinya"
+    "viewTransactions": "Lihat transaksinya",
+    "selectAll": "Pilih semua",
+    "leaveAgain": "Sekali lagi untuk menutup aplikasi"
   },
   "tabs": {
     "transactions": "Transaksi",
@@ -119,7 +121,21 @@
     "updated": "Transaksi diperbarui",
     "deleted": "Transaksi dihapus",
     "rate": "Nilai tukar",
-    "rateHint": "1 {{from}} dalam {{to}}"
+    "rateHint": "1 {{from}} dalam {{to}}",
+    "baseRate": "Kurs ke mata uang dasar",
+    "currencyChanged": "Mata uang sekarang {{currency}}",
+    "rateApplied": "1 {{from}} = {{rate}} {{to}}",
+    "swapRate": "Balik arah",
+    "attachments": "Struk",
+    "addPhoto": "Tambah foto",
+    "removePhoto": "Hapus foto",
+    "noPhotoAccess": "Tidak ada akses ke galeri",
+    "received": "Diterima",
+    "receivedHint": "Berapa yang masuk ke rekening satunya — kursnya mengikuti dari situ.",
+    "duplicate": "Duplicate",
+    "duplicated": "Copy created",
+    "chosenCount": "Chosen: {{count}}",
+    "duplicateMark": "[DUPLIKAT]"
   },
   "accounts": {
     "title": "Akun",
@@ -143,7 +159,17 @@
       "type": "Pilih jenis.",
       "currency": "Pilih mata uang."
     },
-    "unaccounted": "Belum terbagi"
+    "unaccounted": "Belum terbagi",
+    "types": {
+      "cash": "Cash",
+      "bank": "Bank",
+      "savings": "Savings",
+      "card": "Card",
+      "loans": "Loans",
+      "investments": "Investments",
+      "crypto": "Cryptocurrency",
+      "other": "Lainnya"
+    }
   },
   "budgets": {
     "title": "Anggaran",
@@ -167,7 +193,15 @@
     },
     "account": "Akun",
     "allAccounts": "Semua akun",
-    "daysLeft_other": "Sisa {{count}} hari"
+    "daysLeft_other": "Sisa {{count}} hari",
+    "overTitle": "Anggaran terlampaui",
+    "nearTitle": "Anggaran hampir habis",
+    "overBody": "{{name}}: pengeluaran melewati batas",
+    "nearBody": "{{name}}: tersisa kurang dari sepersepuluh",
+    "runsBetween": "Di antara dua tanggal",
+    "runsBetweenHint": "Tidak berulang — hanya berlaku untuk rentang itu.",
+    "startsOn": "Dari",
+    "endsOn": "Sampai"
   },
   "reports": {
     "title": "Laporan",
@@ -175,7 +209,39 @@
     "emptyHint": "Laporan muncul begitu ada transaksi.",
     "spendingByCategory": "Pengeluaran per kategori",
     "cashFlow": "Arus kas",
-    "netWorthOverTime": "Kekayaan bersih dari waktu ke waktu"
+    "netWorthOverTime": "Kekayaan bersih dari waktu ke waktu",
+    "spentThisPeriod": "Pengeluaran periode ini",
+    "moreThanBefore": "{{amount}} lebih banyak dari periode sebelumnya",
+    "lessThanBefore": "{{amount}} lebih sedikit dari periode sebelumnya",
+    "nothingBefore": "Tidak ada pembanding",
+    "topCategories": "Ke mana paling banyak",
+    "topExpenses": "Pembayaran terbesar",
+    "unnamed": "Pembayaran",
+    "earned": "Masuk",
+    "net": "Bersih",
+    "grainDay": "Hari",
+    "grainWeek": "Minggu",
+    "grainMonth": "Bulan",
+    "grainYear": "Tahun",
+    "step": "Langkah",
+    "tabOverview": "Ringkasan",
+    "tabCategories": "Kategori",
+    "tabFlow": "Arus",
+    "tabWorth": "Kekayaan",
+    "allCategories": "Semua kategori →",
+    "period": "Periode",
+    "from": "Dari",
+    "to": "Sampai",
+    "account": "Akun",
+    "allAccounts": "Semua akun",
+    "grain": "Tampilkan per",
+    "grainHint": "Dipilih sesuai periode. Bisa diubah.",
+    "spanMonth": "Bulan",
+    "spanQuarter": "Kuartal",
+    "spanYear": "Tahun",
+    "spanCustom": "Sendiri",
+    "previousPeriod": "Periode sebelumnya",
+    "nextPeriod": "Periode berikutnya"
   },
   "categories": {
     "empty": "Belum ada kategori",
@@ -226,7 +292,20 @@
     "deleted": "Cadangan dihapus",
     "restoreThis": "Pulihkan dari ini",
     "saveCopy": "Simpan salinan",
-    "folderHint": "Semua cadangan ada di satu folder di dalam aplikasi. Menghapus aplikasi menghapusnya juga, jadi simpan salinan penting di tempat lain."
+    "folderHint": "Semua cadangan ada di satu folder di dalam aplikasi. Menghapus aplikasi menghapusnya juga, jadi simpan salinan penting di tempat lain.",
+    "encrypt": "Dengan kata sandi",
+    "encryptHint": "Salinan tak akan terbuka tanpanya. Lupa berarti hilang.",
+    "sealed": "Dilindungi sandi",
+    "wrongPassword": "Kata sandi salah",
+    "passphrase": "Kata sandi cadangan",
+    "passphraseHint": "Minimal {{count}} karakter. Ini bukan kunci aplikasi — PIN pada berkas yang bisa disalin akan tertebak dalam hitungan menit.",
+    "passphraseAgain": "Ulangi kata sandi",
+    "passphraseWarning": "Tidak bisa dipulihkan. Hilang berarti cadangan hilang.",
+    "nowSealed": "Make a sealed copy",
+    "rhythmTitle": "A copy on its own",
+    "rhythmHint": "A copy is made when Android wakes the app — never sooner than the interval you chose.",
+    "rhythmOn": "Make a copy automatically",
+    "everyDays": "Every, days"
   },
   "importExport": {
     "empty": "Belum ada yang diimpor",
@@ -350,7 +429,10 @@
       "mdy": "Bulan dulu",
       "ymd": "Tahun dulu",
       "long": "Ditulis lengkap"
-    }
+    },
+    "moneyColors": "Warna jumlah",
+    "moneyColorsHint": "Pemasukan, pengeluaran, dan transfer. Salah satunya bisa tetap warna palet.",
+    "moneyColorDefault": "Warna palet"
   },
   "ai": {
     "empty": "Fitur AI sedang mati",
@@ -370,7 +452,7 @@
     "useBiometricsHint": "Buka dengan sidik jari alih-alih mengetik PIN.",
     "biometricsNotEnrolled": "Tidak ada sidik jari yang terdaftar di perangkat ini.",
     "backupEncryption": "Enkripsi cadangan",
-    "backupEncryptionHint": "Ekspor dan cadangan ditulis tanpa enkripsi. Perlindungan frasa sandi belum dibuat — anggap berkas .osb sebagai seluruh buku besar yang terbuka.",
+    "backupEncryptionHint": "Cadangan bisa disegel dengan kata sandi: scrypt dan XChaCha20-Poly1305, dengan salt di dalam berkas.",
     "setUpTitle": "Siapkan kunci aplikasi",
     "method": "Cara",
     "methods": {
@@ -393,7 +475,8 @@
     "errors": {
       "notNumeric": "PIN hanya boleh berisi angka.",
       "mismatch": "Kedua isian tidak sama.",
-      "tooShort_other": "Pakai sedikitnya {{count}} karakter."
+      "tooShort_other": "Pakai sedikitnya {{count}} karakter.",
+      "wrongCurrent": "Kata sandi saat ini salah"
     },
     "reveal": "Tampilkan",
     "hide": "Sembunyikan",
@@ -409,7 +492,28 @@
     "widgets": "Widget",
     "widgetLock": "Kunci widget",
     "widgetLockHint": "Widget tambah cepat membuka layar kunci dulu alih-alih langsung ke transaksi baru.",
-    "widgetLockNeedsLock": "Siapkan dulu kunci aplikasi."
+    "widgetLockNeedsLock": "Siapkan dulu kunci aplikasi.",
+    "keyVault": "Enkripsi kunci",
+    "keyVaultHint": "Kata sandimu mengunci kunci API. Setelah jendela habis, ia diperlukan lagi.",
+    "keysUnlocked": "Terbuka {{hours}} jam",
+    "keysLocked": "Terkunci",
+    "unlockKeys": "Buka",
+    "lockKeys": "Kunci sekarang",
+    "wipeKeys": "Hapus kunci",
+    "wipeKeysHint": "Sengaja tidak meminta kata sandi: kalau ponsel hilang, membakar harus cepat.",
+    "wipeKeysConfirm": "Hapus semua kunci API?",
+    "keyWindow": "Minta kata sandi setiap",
+    "reminderTitle": "OSB: kunci segera terkunci",
+    "reminderBody": "Masukkan kata sandi agar sinkronisasi tidak berhenti.",
+    "screenshots": "Tangkapan layar",
+    "allowScreenshots": "Izinkan tangkapan layar",
+    "allowScreenshotsHint": "Dengan kunci aktif, aplikasi bersembunyi dari tangkapan layar dan daftar aplikasi terbaru. Nyalakan untuk tetap mengizinkan.",
+    "enterCurrent": "Kata sandi saat ini",
+    "slowHint": "Ini sengaja butuh beberapa detik: kata sandi diregangkan dengan scrypt, jadi menebaknya juga lambat.",
+    "erase": "Hapus",
+    "backupSealing": "Sealed backups",
+    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
+    "checking": "Checking…"
   },
   "settings": {
     "title": "Pengaturan",
@@ -490,13 +594,35 @@
     "saveToFolder": "Simpan ke folder",
     "shareFile": "Bagikan",
     "savedTo": "Disimpan ke {{where}}",
-    "exportShared": "Berkas siap"
+    "exportShared": "Berkas siap",
+    "title": "Data",
+    "view": {
+      "backups": "Backups",
+      "transfer": "Import and export",
+      "cloud": "Awan"
+    },
+    "folderTitle": "Folder for copies",
+    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
+    "folderNone": "No folder chosen — it will ask each time",
+    "folderChosen": "Written to “{{name}}”",
+    "folderChoose": "Choose a folder",
+    "folderChange": "Change folder",
+    "folderForget": "Forget the folder",
+    "folderRefused": "The folder refused: {{why}}. Choose it again.",
+    "passwordTitle": "Backup password",
+    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
+    "passwordSet": "Password saved",
+    "passwordMissing": "No backup password set",
+    "passwordChange": "Change the backup password",
+    "passwordForget": "Forget the backup password"
   },
   "calendar": {
     "title": "Kalender",
     "empty": "Tidak ada apa-apa pada hari ini",
     "emptyHint": "Pilih hari lain, atau tambahkan transaksi.",
-    "monthTotal": "Total bulan"
+    "monthTotal": "Total bulan",
+    "byTime": "Menurut waktu",
+    "byCategory": "Menurut kategori"
   },
   "rates": {
     "title": "Kurs",
@@ -529,7 +655,16 @@
     "currentHint": "Semuanya dijumlahkan dalam mata uang ini.",
     "metalsCheck": "Periksa kunci",
     "metalsKeyValid": "Kuncinya berfungsi — harga logam tersedia.",
-    "metalsKeyInvalid": "metals-api menolak kunci ini."
+    "metalsKeyInvalid": "metals-api menolak kunci ini.",
+    "refreshTitle": "Rate updates",
+    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
+    "refreshAt": "Not before",
+    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
+    "anyHour": "On the first wake-up",
+    "modes": {
+      "manual": "By hand",
+      "daily": "Daily"
+    }
   },
   "errors": {
     "migrationFailed": "Migrasi basis data gagal"
@@ -588,5 +723,71 @@
     "neverBackedUp": "Belum pernah dicadangkan.",
     "privacy": "Apa yang akan dikirim",
     "privacyHint": "Seluruh basis data, dienkripsi sebelum meninggalkan perangkat. Tidak ada yang membacanya di jalan, dan tidak ada kunci yang ikut dalam build mana pun."
+  },
+  "apiKeys": {
+    "banking": "Perbankan",
+    "ai": "Penyedia AI",
+    "rates": "Kurs dan kripto",
+    "metals": "Logam",
+    "bankingHint": "Token bank pribadi. Hanya membaca mutasi.",
+    "aiHint": "Tambahkan kunci penyedia yang kamu pakai. Model dipilih di asisten.",
+    "ratesHint": "Kurs tetap jalan tanpa kunci. Kunci sendiri menaikkan batas.",
+    "metalsHint": "Tanpa kunci, logam tidak ditampilkan.",
+    "monobankHint": "Satu-satunya bank yang terbuka untuk perorangan.",
+    "providerHint": "Kunci tetap di penyimpanan perangkat.",
+    "fiatHint": "Kurs mata uang.",
+    "cryptoHint": "Kurs kripto.",
+    "check": "Periksa",
+    "keyValid": "Kunci berfungsi",
+    "keyInvalid": "Kunci ditolak",
+    "keyUnknown": "Tidak bisa diperiksa",
+    "currencies": "Mata uang",
+    "aiShort": "AI",
+    "about": "Cara kerjanya",
+    "aboutBody": "Kunci tersimpan terenkripsi. Kata sandimu membukanya selama hari yang kamu pilih, lalu terkunci sendiri. Menghapusnya tak perlu kata sandi — sengaja, sebab kalau ponsel hilang, membakar harus cepat.",
+    "days": "Hari",
+    "attempts": "Percobaan",
+    "eraseAfter": "Hapus setelah percobaan salah"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "hint": "What the app tells you, and where.",
+    "tabSystem": "Notifications",
+    "tabInApp": "In the app",
+    "budgetNear": "Budget nearly spent",
+    "budgetNearHint": "When a budget passes nine tenths of its limit.",
+    "budgetOver": "Budget overspent",
+    "budgetOverHint": "When a budget passes its limit.",
+    "recurringDue": "Recurring payment due",
+    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueBody": "{{name}} is due",
+    "vaultExpiry": "Key vault closing",
+    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "systemHint": "Sent by Android, arrives with the app closed.",
+    "inAppHint": "Shown as a toast while the app is open.",
+    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+  },
+  "background": {
+    "title": "Background work",
+    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
+    "recurring": "Post automatic payments",
+    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
+    "budgets": "Check budgets",
+    "budgetsHint": "A budget warning arrives with the app closed.",
+    "rates": "Refresh exchange rates",
+    "ratesHint": "When rates update daily, this does it in the background.",
+    "unavailable": "Android does not allow this app to work in the background.",
+    "never": "Has not woken up yet",
+    "lastRun": "Last run: {{when}}",
+    "lastWork": "Last did something: {{when}}",
+    "backup": "Automatic backup",
+    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
+    "state": "State",
+    "working": "There is work — the app will wake up",
+    "idle": "Nothing to do — the app stays asleep",
+    "whereRecurring": "Off: no recurring payment is set to post itself.",
+    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
+    "whereRates": "Off: rates are set to update by hand in Currency.",
+    "whereBackups": "Off: no interval is set on the copies screen."
   }
 }

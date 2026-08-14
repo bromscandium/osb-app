@@ -15,7 +15,7 @@ import { SearchBar } from '@/components/choice/SearchBar';
 import { Screen } from '@/components/layout/Screen';
 import { DrawerButton } from '@/components/navigation/DrawerButton';
 import { EmptyState } from '@/components/states/EmptyState';
-import { Card } from '@/components/ui/Card';
+import { NetWorthHeader } from '@/features/accounts/components/NetWorthHeader';
 import { Text } from '@/components/ui/Text';
 import { accountBalance, netWorth } from '@/features/accounts/domain/balance';
 import { balanceTone } from '@/features/accounts/domain/balance-tone';
@@ -24,7 +24,7 @@ import {
   restoreAccount,
 } from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/hooks/useLiveData';
-import { formatMoney, formatUnsigned, microsFromRaw } from '@/lib/money';
+import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 
 const GROUP_LABELS = {
@@ -132,26 +132,18 @@ const AccountsScreen = () => {
           keyExtractor={(item) => item.id}
           stickySectionHeadersEnabled
           ListHeaderComponent={
-            <Card className="mb-2 mt-2">
-              <Text variant="label" tone="muted">
-                {t('accounts.netWorth')}
-              </Text>
-              <Text variant="title">
-                {formatMoney(totals.total, baseCurrency, { locale })}
-              </Text>
-              <View className="mt-1 flex-row flex-wrap gap-x-4 gap-y-1">
-                {sections.map((section) => (
-                  <Text key={section.key} variant="caption" className="shrink">
-                    {String(section.title)}:{' '}
-                    {formatMoney(
-                      microsFromRaw(groupTotals.get(section.key) ?? 0),
-                      baseCurrency,
-                      { locale },
-                    )}
-                  </Text>
-                ))}
-              </View>
-            </Card>
+            <NetWorthHeader
+              label={t('accounts.netWorth')}
+              total={totals.total}
+              currency={baseCurrency}
+              locale={locale}
+              groups={sections.map((section) => ({
+                key: section.key,
+                title: String(section.title),
+                icon: section.icon,
+                total: groupTotals.get(section.key) ?? 0,
+              }))}
+            />
           }
           renderSectionHeader={({ section }) => (
             <View className="flex-row items-center gap-3 bg-background pb-2 pt-5">

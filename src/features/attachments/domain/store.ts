@@ -1,0 +1,56 @@
+import { Directory, File, Paths } from 'expo-file-system';
+import * as ImagePicker from 'expo-image-picker';
+import { eq } from 'drizzle-orm';
+
+import { attachments, db } from '@/lib/db';
+import { newId } from '@/lib/id';
+import { ATTACHMENT_FOLDER, attachmentName } from './names';
+
+export const attachmentDirectory = (): Directory => {
+  const directory = new Directory(Paths.document, ATTACHMENT_FOLDER);
+  if (!directory.exists) directory.create({ intermediates: true });
+
+  return directory;
+};
+
+export const attachmentsForQuery = (transactionId: string) =>
+  db
+    .select()
+    .from(attachments)
+    .where(eq(attachments.transactionId, transactionId));
+
+export const pickPhoto = async (): Promise<string | null> => {
+  const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+  if (!permission.granted) return null;
+
+  const picked = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ['images'],
+    quality: 0.8,
+  });
+
+  return picked.canceled ? null : (picked.assets[0]?.uri ?? null);
+};
+
+export const attachPhoto = async (
+  transactionId: string,
+  uri: string,
+): Promise<void> => {
+  const id = newId();
+  const target = new File(attachmentDirectory(), attachmentName(id, uri));
+
+  await new File(uri).copy(target);
+
+  await db.insert(attachments).values({
+    id,
+    transactionId,
+    uri: target.uri,
+    kind: 'photo',
+  });
+};
+
+export const detachPhoto = async (id: string, uri: string): Promise<void> => {
+  const file = new File(uri);
+  if (file.exists) file.delete();
+
+  await db.delete(attachments).where(eq(attachments.id, id));
+};

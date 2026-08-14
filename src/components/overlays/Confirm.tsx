@@ -1,6 +1,7 @@
 import { Stack } from '@/components/layout/Stack';
 
 import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 
@@ -27,7 +28,7 @@ export const Confirm = ({
 }: Props) => (
   <Overlay visible={visible} onClose={onCancel}>
     <Stack gap="field">
-      <Text variant="heading">{title}</Text>
+      <OverlayTitle>{title}</OverlayTitle>
       {hint ? <Text variant="caption">{hint}</Text> : null}
 
       <Button
