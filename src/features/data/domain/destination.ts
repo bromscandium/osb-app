@@ -62,8 +62,6 @@ const saveToFolder = async (
     try {
       return await writeInto(remembered, file, mimeType);
     } catch (failure) {
-      await forgetFolder();
-
       return { kind: 'refused', why: reasonOf(failure) };
     }
   }

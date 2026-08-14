@@ -1,4 +1,4 @@
-import { postJson, textAt } from './call';
+import { firstTextIn, postJson } from './call';
 import type { AiVendor } from './types';
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
@@ -7,7 +7,11 @@ export const gemini: AiVendor = {
   id: 'gemini',
   displayName: 'Google Gemini',
   keySlot: 'ai.gemini',
-  models: ['gemini-2.5-flash', 'gemini-2.5-pro'],
+  models: [
+    'gemini-flash-latest',
+    'gemini-flash-lite-latest',
+    'gemini-pro-latest',
+  ],
 
   ask: async (key, model, request) => {
     const result = await postJson(
@@ -21,7 +25,7 @@ export const gemini: AiVendor = {
     );
 
     return result.ok
-      ? textAt(result.value, ['candidates', 0, 'content', 'parts', 0, 'text'])
+      ? firstTextIn(result.value, ['candidates', 0, 'content', 'parts'])
       : result;
   },
 };

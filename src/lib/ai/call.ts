@@ -66,3 +66,23 @@ export const textAt = (
     ? succeeded(found)
     : failed('malformed');
 };
+
+export const firstTextIn = (
+  value: unknown,
+  path: readonly (string | number)[],
+  key = 'text',
+): ProviderResult<string> => {
+  const parts = dig(value, path);
+
+  if (!Array.isArray(parts)) return failed('malformed');
+
+  for (const part of parts) {
+    const found = at(part, key);
+
+    if (typeof found === 'string' && found.trim().length > 0) {
+      return succeeded(found);
+    }
+  }
+
+  return failed('malformed');
+};
