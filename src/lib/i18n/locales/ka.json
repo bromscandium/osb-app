@@ -28,7 +28,8 @@
     "archive": "არქივი",
     "notImplemented": "ჯერ არ არის აშენებული",
     "viewTransactions": "მისი ტრანზაქციები",
-    "selectAll": "ყველას მონიშვნა"
+    "selectAll": "ყველას მონიშვნა",
+    "leaveAgain": "კიდევ ერთხელ, რომ აპი დაიხუროს"
   },
   "tabs": {
     "transactions": "ტრანზაქციები",

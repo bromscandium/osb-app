@@ -28,7 +28,8 @@
     "archive": "보관",
     "notImplemented": "아직 만들지 않았습니다",
     "viewTransactions": "관련 거래 보기",
-    "selectAll": "모두 선택"
+    "selectAll": "모두 선택",
+    "leaveAgain": "한 번 더 누르면 앱이 닫힙니다"
   },
   "tabs": {
     "transactions": "거래",

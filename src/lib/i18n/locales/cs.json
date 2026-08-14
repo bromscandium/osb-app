@@ -28,7 +28,8 @@
     "archive": "Archivovat",
     "notImplemented": "Zatím neuděláno",
     "viewTransactions": "Zobrazit jeho transakce",
-    "selectAll": "Vybrat vše"
+    "selectAll": "Vybrat vše",
+    "leaveAgain": "Znovu pro zavření aplikace"
   },
   "tabs": {
     "transactions": "Transakce",

@@ -28,7 +28,8 @@
     "archive": "संग्रह करें",
     "notImplemented": "अभी बना नहीं",
     "viewTransactions": "इसके लेन-देन देखें",
-    "selectAll": "सभी चुनें"
+    "selectAll": "सभी चुनें",
+    "leaveAgain": "ऐप बंद करने के लिए फिर से"
   },
   "tabs": {
     "transactions": "लेन-देन",

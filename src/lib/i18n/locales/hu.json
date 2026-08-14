@@ -28,7 +28,8 @@
     "archive": "Archiválás",
     "notImplemented": "Még nincs kész",
     "viewTransactions": "Tételeinek megtekintése",
-    "selectAll": "Összes kijelölése"
+    "selectAll": "Összes kijelölése",
+    "leaveAgain": "Még egyszer az alkalmazás bezárásához"
   },
   "tabs": {
     "transactions": "Tételek",

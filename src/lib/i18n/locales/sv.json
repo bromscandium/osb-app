@@ -28,7 +28,8 @@
     "archive": "Arkivera",
     "notImplemented": "Inte byggt ännu",
     "viewTransactions": "Visa dess transaktioner",
-    "selectAll": "Markera alla"
+    "selectAll": "Markera alla",
+    "leaveAgain": "Igen för att stänga appen"
   },
   "tabs": {
     "transactions": "Transaktioner",

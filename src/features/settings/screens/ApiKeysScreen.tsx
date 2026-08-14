@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { Segmented } from '@/components/choice/Segmented';
+import { useTabEdgeSwipe } from '@/hooks/useDrawerSwipe';
 import { TabPager } from '@/components/choice/TabPager';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
@@ -32,6 +33,8 @@ const ApiKeysScreen = () => {
 
   const [tab, setTab] = useState<KeyTab>('currencies');
   const [explaining, setExplaining] = useState(false);
+
+  useTabEdgeSwipe(keyTabs.indexOf(tab) === 0);
 
   return (
     <Screen

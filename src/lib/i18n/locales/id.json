@@ -28,7 +28,8 @@
     "archive": "Arsipkan",
     "notImplemented": "Belum dibuat",
     "viewTransactions": "Lihat transaksinya",
-    "selectAll": "Pilih semua"
+    "selectAll": "Pilih semua",
+    "leaveAgain": "Sekali lagi untuk menutup aplikasi"
   },
   "tabs": {
     "transactions": "Transaksi",

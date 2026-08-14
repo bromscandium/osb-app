@@ -28,7 +28,8 @@
     "archive": "Заархіваваць",
     "notImplemented": "Яшчэ не зроблена",
     "viewTransactions": "Паглядзець яго транзакцыі",
-    "selectAll": "Абраць усе"
+    "selectAll": "Абраць усе",
+    "leaveAgain": "Яшчэ раз, каб закрыць застасунак"
   },
   "tabs": {
     "transactions": "Транзакцыі",

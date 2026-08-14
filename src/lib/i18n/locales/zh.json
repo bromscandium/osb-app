@@ -28,7 +28,8 @@
     "archive": "归档",
     "notImplemented": "还没做",
     "viewTransactions": "查看相关交易",
-    "selectAll": "全选"
+    "selectAll": "全选",
+    "leaveAgain": "再按一次关闭应用"
   },
   "tabs": {
     "transactions": "交易",

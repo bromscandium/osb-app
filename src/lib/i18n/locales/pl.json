@@ -28,7 +28,8 @@
     "archive": "Archiwizuj",
     "notImplemented": "Jeszcze niezrobione",
     "viewTransactions": "Pokaż jego transakcje",
-    "selectAll": "Zaznacz wszystko"
+    "selectAll": "Zaznacz wszystko",
+    "leaveAgain": "Jeszcze raz, aby zamknąć aplikację"
   },
   "tabs": {
     "transactions": "Transakcje",

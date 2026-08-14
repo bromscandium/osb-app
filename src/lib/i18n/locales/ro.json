@@ -28,7 +28,8 @@
     "archive": "Arhivează",
     "notImplemented": "Încă nefăcut",
     "viewTransactions": "Vezi tranzacțiile sale",
-    "selectAll": "Selectează tot"
+    "selectAll": "Selectează tot",
+    "leaveAgain": "Încă o dată pentru a închide aplicația"
   },
   "tabs": {
     "transactions": "Tranzacții",

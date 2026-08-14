@@ -1,14 +1,15 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CategoryTreeRow } from '../components/CategoryTreeRow';
 import { Pressable, View } from 'react-native';
-import PagerView from 'react-native-pager-view';
 
 import { Icon } from '@/components/icons/Icon';
 import { Segmented } from '@/components/choice/Segmented';
+import { TabPager } from '@/components/choice/TabPager';
+import { useTabEdgeSwipe } from '@/hooks/useDrawerSwipe';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
@@ -28,7 +29,7 @@ const CategoriesScreen = () => {
   const [showArchived, setShowArchived] = useState(false);
   const [query, setQuery] = useState('');
 
-  const pager = useRef<PagerView>(null);
+  useTabEdgeSwipe(categoryKinds.indexOf(kind) === 0);
   const { data } = useLiveQuery(categoryListQuery);
 
   const byKind = useMemo(() => {
@@ -75,10 +76,7 @@ const CategoriesScreen = () => {
       headerBelow={
         <Segmented
           value={kind}
-          onChange={(value) => {
-            setKind(value);
-            pager.current?.setPage(categoryKinds.indexOf(value));
-          }}
+          onChange={setKind}
           options={categoryKinds.map((value) => ({
             value,
             label: t(`categories.kinds.${value}`),
@@ -86,12 +84,10 @@ const CategoriesScreen = () => {
         />
       }
     >
-      <PagerView
-        ref={pager}
-        style={{ flex: 1 }}
-        initialPage={categoryKinds.indexOf(kind)}
-        onPageSelected={(event) => {
-          const next = categoryKinds[event.nativeEvent.position];
+      <TabPager
+        index={categoryKinds.indexOf(kind)}
+        onIndexChange={(at) => {
+          const next = categoryKinds[at];
           if (next) setKind(next);
         }}
       >
@@ -141,7 +137,7 @@ const CategoriesScreen = () => {
             )}
           </View>
         ))}
-      </PagerView>
+      </TabPager>
 
       <SearchBar
         value={query}

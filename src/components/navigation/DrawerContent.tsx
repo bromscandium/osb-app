@@ -12,6 +12,10 @@ import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import { DRAWER_GROUPS } from '@/config/drawer-items';
 import { AUTHOR, AUTHOR_URL } from '@/config/project';
+import {
+  useBackBehaviour,
+  type BackNavigation,
+} from '@/features/navigation/hooks/useBackBehaviour';
 import { SPACE, LAYOUT } from '@/config/spacing';
 import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { useTheme } from '@/lib/theme';
@@ -20,14 +24,15 @@ import { cn } from '@/lib/cn';
 
 interface Props {
   state: { routeNames: string[]; index: number };
-  navigation: {
+  navigation: BackNavigation & {
     navigate: (name: string) => void;
     closeDrawer?: () => void;
-    openDrawer?: () => void;
   };
 }
 
 const DrawerContentView = ({ state, navigation }: Props) => {
+  useBackBehaviour(navigation);
+
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();

@@ -69,11 +69,6 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         icon: 'Bell',
       },
       {
-        name: '(settings)/background',
-        labelKey: 'background.title',
-        icon: 'RefreshCw',
-      },
-      {
         name: '(settings)/appearance',
         labelKey: 'settings.appearance',
         icon: 'Palette',
@@ -90,6 +85,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     titleKey: 'settings.help',
     entries: [
       { name: '(settings)/faq', labelKey: 'settings.faq', icon: 'BookOpen' },
+      {
+        name: '(settings)/background',
+        labelKey: 'background.title',
+        icon: 'RefreshCw',
+      },
       { name: '(settings)/about', labelKey: 'settings.about', icon: 'Info' },
     ],
   },

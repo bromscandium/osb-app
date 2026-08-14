@@ -28,7 +28,8 @@
     "archive": "Archivieren",
     "notImplemented": "Noch nicht gebaut",
     "viewTransactions": "Zugehörige Buchungen ansehen",
-    "selectAll": "Alle auswählen"
+    "selectAll": "Alle auswählen",
+    "leaveAgain": "Nochmal, um die App zu schließen"
   },
   "tabs": {
     "transactions": "Buchungen",

@@ -13,6 +13,18 @@ export const useReportTabIndex = (index: number): void => {
   }, [index, setAtFirstTab]);
 };
 
+export const useTabEdgeSwipe = (atFirst: boolean): void => {
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    navigation.setOptions({
+      swipeEdgeWidth: atFirst ? EDGE_SWIPE_WIDTH : 0,
+    });
+
+    return () => navigation.setOptions({ swipeEdgeWidth: undefined });
+  }, [navigation, atFirst]);
+};
+
 export const useEdgeSwipeOnly = (): void => {
   const navigation = useNavigation();
 

@@ -28,7 +28,8 @@
     "archive": "Archivovať",
     "notImplemented": "Zatiaľ neurobené",
     "viewTransactions": "Zobraziť jeho transakcie",
-    "selectAll": "Vybrať všetko"
+    "selectAll": "Vybrať všetko",
+    "leaveAgain": "Znovu pre zatvorenie aplikácie"
   },
   "tabs": {
     "transactions": "Transakcie",

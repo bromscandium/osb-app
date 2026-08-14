@@ -28,7 +28,8 @@
     "archive": "Αρχειοθέτηση",
     "notImplemented": "Δεν έχει γίνει ακόμη",
     "viewTransactions": "Δείτε τις κινήσεις του",
-    "selectAll": "Επιλογή όλων"
+    "selectAll": "Επιλογή όλων",
+    "leaveAgain": "Ξανά για να κλείσει η εφαρμογή"
   },
   "tabs": {
     "transactions": "Κινήσεις",

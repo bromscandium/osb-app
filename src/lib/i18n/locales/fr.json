@@ -28,7 +28,8 @@
     "archive": "Archiver",
     "notImplemented": "Pas encore fait",
     "viewTransactions": "Voir ses opérations",
-    "selectAll": "Tout sélectionner"
+    "selectAll": "Tout sélectionner",
+    "leaveAgain": "Encore une fois pour fermer l'app"
   },
   "tabs": {
     "transactions": "Opérations",

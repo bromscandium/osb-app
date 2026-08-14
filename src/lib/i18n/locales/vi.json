@@ -28,7 +28,8 @@
     "archive": "Lưu trữ",
     "notImplemented": "Chưa làm",
     "viewTransactions": "Xem giao dịch của nó",
-    "selectAll": "Chọn tất cả"
+    "selectAll": "Chọn tất cả",
+    "leaveAgain": "Nhấn lần nữa để đóng ứng dụng"
   },
   "tabs": {
     "transactions": "Giao dịch",

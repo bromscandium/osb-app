@@ -28,7 +28,8 @@
     "archive": "Архівувати",
     "notImplemented": "Ще не зроблено",
     "viewTransactions": "Переглянути транзакції",
-    "selectAll": "Обрати всі"
+    "selectAll": "Обрати всі",
+    "leaveAgain": "Ще раз, щоб закрити застосунок"
   },
   "tabs": {
     "transactions": "Транзакції",

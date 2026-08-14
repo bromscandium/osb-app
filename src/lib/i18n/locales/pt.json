@@ -28,7 +28,8 @@
     "archive": "Arquivar",
     "notImplemented": "Ainda por fazer",
     "viewTransactions": "Ver os seus movimentos",
-    "selectAll": "Selecionar tudo"
+    "selectAll": "Selecionar tudo",
+    "leaveAgain": "Outra vez para fechar a app"
   },
   "tabs": {
     "transactions": "Movimentos",

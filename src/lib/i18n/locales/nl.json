@@ -28,7 +28,8 @@
     "archive": "Archiveren",
     "notImplemented": "Nog niet gebouwd",
     "viewTransactions": "Bijbehorende boekingen tonen",
-    "selectAll": "Alles selecteren"
+    "selectAll": "Alles selecteren",
+    "leaveAgain": "Nogmaals om de app te sluiten"
   },
   "tabs": {
     "transactions": "Boekingen",

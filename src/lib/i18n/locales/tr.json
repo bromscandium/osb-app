@@ -28,7 +28,8 @@
     "archive": "Arşivle",
     "notImplemented": "Henüz yapılmadı",
     "viewTransactions": "İşlemlerini gör",
-    "selectAll": "Tümünü seç"
+    "selectAll": "Tümünü seç",
+    "leaveAgain": "Uygulamayı kapatmak için tekrar"
   },
   "tabs": {
     "transactions": "İşlemler",

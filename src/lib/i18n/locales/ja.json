@@ -28,7 +28,8 @@
     "archive": "アーカイブ",
     "notImplemented": "まだ未実装",
     "viewTransactions": "この取引を見る",
-    "selectAll": "すべて選択"
+    "selectAll": "すべて選択",
+    "leaveAgain": "もう一度でアプリを終了"
   },
   "tabs": {
     "transactions": "取引",
