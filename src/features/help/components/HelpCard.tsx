@@ -23,7 +23,7 @@ export const HelpCard = ({ section, onPress }: Props) => {
     >
       <Icon name={section.icon} size={56} color={theme.primary} />
 
-      <Text variant="heading" className="text-center">
+      <Text variant="heading" numberOfLines={2} className="w-full text-center">
         {t(section.title)}
       </Text>
     </Pressable>

@@ -9,7 +9,13 @@ interface Props {
   marking?: string;
 }
 
-const Marked = ({ text, marking }: { text: string; marking: string }) => (
+export const Marked = ({
+  text,
+  marking,
+}: {
+  text: string;
+  marking: string;
+}) => (
   <>
     {lit(text, marking).map((piece, at) =>
       piece.lit ? (

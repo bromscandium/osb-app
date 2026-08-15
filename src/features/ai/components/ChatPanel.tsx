@@ -323,6 +323,7 @@ export const ChatPanel = () => {
         onContentSizeChange={() =>
           scroller.current?.scrollToEnd({ animated: true })
         }
+        onLayout={() => scroller.current?.scrollToEnd({ animated: true })}
       >
         {messages.map((message) => (
           <View

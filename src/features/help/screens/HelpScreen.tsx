@@ -9,7 +9,7 @@ import { BottomBar } from '@/components/layout/BottomBar';
 import { Screen } from '@/components/layout/Screen';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
-import { ArticleBody } from '@/features/help/components/ArticleBody';
+import { ArticleBody, Marked } from '@/features/help/components/ArticleBody';
 import { HelpCard } from '@/features/help/components/HelpCard';
 import {
   articleById,
@@ -94,6 +94,7 @@ const HelpScreen = () => {
       back={standing === null}
       title={title}
       padded={false}
+      edges={{ bottom: false }}
       leading={
         standing ? (
           <Pressable
@@ -162,8 +163,12 @@ const HelpScreen = () => {
                         }}
                         className="py-2 active:opacity-70"
                       >
-                        <Text variant="label">{hit.title}</Text>
-                        <Text variant="caption">{hit.summary}</Text>
+                        <Text variant="label">
+                          <Marked text={hit.title} marking={asked} />
+                        </Text>
+                        <Text variant="caption">
+                          <Marked text={hit.summary} marking={asked} />
+                        </Text>
                       </Pressable>
                     ))}
                   </ScrollView>

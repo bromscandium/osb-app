@@ -35,6 +35,7 @@ const AiScreen = () => {
   return (
     <DrawerScreen
       padded={false}
+      edges={{ bottom: false }}
       title={t('settings.ai')}
       action={
         <Pressable
