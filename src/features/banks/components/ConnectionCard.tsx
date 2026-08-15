@@ -40,7 +40,10 @@ import {
   readReported,
   rememberReported,
 } from '@/features/banks/domain/reported';
+import { Segmented } from '@/components/choice/Segmented';
 import { AccountLinkOverlay } from './AccountLinkOverlay';
+
+const RANGES = [7, 30, 90] as const;
 
 export interface ConnectionRow {
   id: string;
@@ -70,6 +73,7 @@ export const ConnectionCard = ({ connection }: Props) => {
   const [reported, setReported] = useState<ExternalAccount[] | null>(null);
   const [linking, setLinking] = useState<ExternalAccount | null>(null);
   const [removing, setRemoving] = useState(false);
+  const [days, setDays] = useState<number>(DEFAULT_RANGE_DAYS);
 
   useEffect(() => {
     let alive = true;
@@ -139,7 +143,7 @@ export const ConnectionCard = ({ connection }: Props) => {
       {
         connectionId: connection.id,
         providerId: connection.providerId,
-        days: DEFAULT_RANGE_DAYS,
+        days,
         table,
         baseCurrency,
         now: new Date(),
@@ -193,23 +197,20 @@ export const ConnectionCard = ({ connection }: Props) => {
         </Text>
       </View>
 
-      <View className="flex-row gap-2">
-        <View className="flex-1">
-          <Button
-            variant="outline"
-            label={t('connections.linkAccounts')}
-            disabled={busy}
-            onPress={() => void load()}
-          />
-        </View>
-        <View className="flex-1">
-          <Button
-            label={busy ? t('connections.syncing') : t('connections.syncNow')}
-            disabled={busy || (linked ?? []).length === 0}
-            onPress={() => void sync()}
-          />
-        </View>
-      </View>
+      <Segmented
+        value={String(days)}
+        onChange={(value) => setDays(Number(value))}
+        options={RANGES.map((value) => ({
+          value: String(value),
+          label: `${value} ${t('connections.days')}`,
+        }))}
+      />
+
+      <Button
+        label={busy ? t('connections.syncing') : t('connections.syncNow')}
+        disabled={busy || (linked ?? []).length === 0}
+        onPress={() => void sync()}
+      />
 
       {reported === null ? null : (
         <View className="pt-2">
@@ -239,6 +240,15 @@ export const ConnectionCard = ({ connection }: Props) => {
           })}
         </View>
       )}
+
+      <View className="pt-2">
+        <Button
+          variant="outline"
+          label={t('connections.loadAccounts')}
+          disabled={busy}
+          onPress={() => void load()}
+        />
+      </View>
 
       <View className="pt-2">
         <Button

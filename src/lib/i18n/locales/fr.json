@@ -29,7 +29,8 @@
     "notImplemented": "Pas encore fait",
     "viewTransactions": "Voir ses opérations",
     "selectAll": "Tout sélectionner",
-    "leaveAgain": "Encore une fois pour fermer l'app"
+    "leaveAgain": "Encore une fois pour fermer l'app",
+    "showAll": "Tout afficher"
   },
   "tabs": {
     "transactions": "Opérations",
@@ -403,7 +404,9 @@
     },
     "manageHint": "Une connexion ajoutée ici apparaît dans Banques, où ses comptes sont liés et synchronisés.",
     "linked": "Compte lié",
-    "linkFailed": "Impossible de lier ce compte"
+    "linkFailed": "Impossible de lier ce compte",
+    "days": "jours",
+    "loadAccounts": "Charger les comptes"
   },
   "appearance": {
     "empty": "Suit le thème du système",

@@ -29,7 +29,8 @@
     "notImplemented": "まだ未実装",
     "viewTransactions": "この取引を見る",
     "selectAll": "すべて選択",
-    "leaveAgain": "もう一度でアプリを終了"
+    "leaveAgain": "もう一度でアプリを終了",
+    "showAll": "すべて表示"
   },
   "tabs": {
     "transactions": "取引",
@@ -397,7 +398,9 @@
     },
     "manageHint": "ここで追加した接続は「銀行」に現れ、そこで口座を紐づけて同期します。",
     "linked": "口座をひもづけました",
-    "linkFailed": "この口座をひもづけられませんでした"
+    "linkFailed": "この口座をひもづけられませんでした",
+    "days": "日",
+    "loadAccounts": "口座を読み込む"
   },
   "appearance": {
     "empty": "システムのテーマに従います",

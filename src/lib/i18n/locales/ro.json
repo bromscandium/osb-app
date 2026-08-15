@@ -29,7 +29,8 @@
     "notImplemented": "Încă nefăcut",
     "viewTransactions": "Vezi tranzacțiile sale",
     "selectAll": "Selectează tot",
-    "leaveAgain": "Încă o dată pentru a închide aplicația"
+    "leaveAgain": "Încă o dată pentru a închide aplicația",
+    "showAll": "Arată tot"
   },
   "tabs": {
     "transactions": "Tranzacții",
@@ -403,7 +404,9 @@
     },
     "manageHint": "O conexiune adăugată aici apare în Bănci, unde conturile ei se leagă și se sincronizează.",
     "linked": "Cont conectat",
-    "linkFailed": "Contul nu a putut fi conectat"
+    "linkFailed": "Contul nu a putut fi conectat",
+    "days": "zile",
+    "loadAccounts": "Încarcă conturile"
   },
   "appearance": {
     "empty": "Urmează tema sistemului",

@@ -29,7 +29,8 @@
     "notImplemented": "Még nincs kész",
     "viewTransactions": "Tételeinek megtekintése",
     "selectAll": "Összes kijelölése",
-    "leaveAgain": "Még egyszer az alkalmazás bezárásához"
+    "leaveAgain": "Még egyszer az alkalmazás bezárásához",
+    "showAll": "Összes megjelenítése"
   },
   "tabs": {
     "transactions": "Tételek",
@@ -400,7 +401,9 @@
     },
     "manageHint": "Az itt hozzáadott kapcsolat a Bankok alatt jelenik meg, ahol a számlái összekapcsolódnak és szinkronizálódnak.",
     "linked": "Számla összekapcsolva",
-    "linkFailed": "A számlát nem sikerült összekapcsolni"
+    "linkFailed": "A számlát nem sikerült összekapcsolni",
+    "days": "nap",
+    "loadAccounts": "Számlák betöltése"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",

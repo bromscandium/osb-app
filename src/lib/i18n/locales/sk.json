@@ -29,7 +29,8 @@
     "notImplemented": "Zatiaľ neurobené",
     "viewTransactions": "Zobraziť jeho transakcie",
     "selectAll": "Vybrať všetko",
-    "leaveAgain": "Znovu pre zatvorenie aplikácie"
+    "leaveAgain": "Znovu pre zatvorenie aplikácie",
+    "showAll": "Zobraziť všetko"
   },
   "tabs": {
     "transactions": "Transakcie",
@@ -406,7 +407,9 @@
     },
     "manageHint": "Pripojenie pridané tu sa objaví v sekcii Banky, kde sa prepoja jeho účty a synchronizuje.",
     "linked": "Účet prepojený",
-    "linkFailed": "Účet sa nepodarilo prepojiť"
+    "linkFailed": "Účet sa nepodarilo prepojiť",
+    "days": "dní",
+    "loadAccounts": "Načítať účty"
   },
   "appearance": {
     "empty": "Riadi sa motívom systému",

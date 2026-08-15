@@ -29,7 +29,8 @@
     "notImplemented": "Ainda por fazer",
     "viewTransactions": "Ver os seus movimentos",
     "selectAll": "Selecionar tudo",
-    "leaveAgain": "Outra vez para fechar a app"
+    "leaveAgain": "Outra vez para fechar a app",
+    "showAll": "Mostrar tudo"
   },
   "tabs": {
     "transactions": "Movimentos",
@@ -403,7 +404,9 @@
     },
     "manageHint": "Uma ligação adicionada aqui aparece em Bancos, onde as suas contas são associadas e sincronizadas.",
     "linked": "Conta associada",
-    "linkFailed": "Não foi possível associar esta conta"
+    "linkFailed": "Não foi possível associar esta conta",
+    "days": "dias",
+    "loadAccounts": "Carregar contas"
   },
   "appearance": {
     "empty": "Segue o tema do sistema",

@@ -29,7 +29,8 @@
     "notImplemented": "Not built yet",
     "viewTransactions": "View its transactions",
     "selectAll": "Select all",
-    "leaveAgain": "Again to close the app"
+    "leaveAgain": "Again to close the app",
+    "showAll": "Show all"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -400,7 +401,9 @@
     },
     "manageHint": "A connection you add here appears under Banks, where its accounts are linked and synced.",
     "linked": "Account linked",
-    "linkFailed": "Could not link this account"
+    "linkFailed": "Could not link this account",
+    "days": "days",
+    "loadAccounts": "Load accounts"
   },
   "appearance": {
     "empty": "Follows the system theme",

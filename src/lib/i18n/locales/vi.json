@@ -29,7 +29,8 @@
     "notImplemented": "Chưa làm",
     "viewTransactions": "Xem giao dịch của nó",
     "selectAll": "Chọn tất cả",
-    "leaveAgain": "Nhấn lần nữa để đóng ứng dụng"
+    "leaveAgain": "Nhấn lần nữa để đóng ứng dụng",
+    "showAll": "Hiện tất cả"
   },
   "tabs": {
     "transactions": "Giao dịch",
@@ -397,7 +398,9 @@
     },
     "manageHint": "Kết nối bạn thêm ở đây sẽ xuất hiện trong mục Ngân hàng, nơi các tài khoản của nó được liên kết và đồng bộ.",
     "linked": "Đã liên kết tài khoản",
-    "linkFailed": "Không thể liên kết tài khoản này"
+    "linkFailed": "Không thể liên kết tài khoản này",
+    "days": "ngày",
+    "loadAccounts": "Tải tài khoản"
   },
   "appearance": {
     "empty": "Theo giao diện của hệ thống",

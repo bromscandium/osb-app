@@ -29,7 +29,8 @@
     "notImplemented": "Henüz yapılmadı",
     "viewTransactions": "İşlemlerini gör",
     "selectAll": "Tümünü seç",
-    "leaveAgain": "Uygulamayı kapatmak için tekrar"
+    "leaveAgain": "Uygulamayı kapatmak için tekrar",
+    "showAll": "Tümünü göster"
   },
   "tabs": {
     "transactions": "İşlemler",
@@ -400,7 +401,9 @@
     },
     "manageHint": "Burada eklediğiniz bağlantı Bankalar bölümünde görünür; hesapları orada bağlanır ve eşitlenir.",
     "linked": "Hesap bağlandı",
-    "linkFailed": "Bu hesap bağlanamadı"
+    "linkFailed": "Bu hesap bağlanamadı",
+    "days": "gün",
+    "loadAccounts": "Hesapları yükle"
   },
   "appearance": {
     "empty": "Sistem temasını izler",

@@ -29,7 +29,8 @@
     "notImplemented": "Belum dibuat",
     "viewTransactions": "Lihat transaksinya",
     "selectAll": "Pilih semua",
-    "leaveAgain": "Sekali lagi untuk menutup aplikasi"
+    "leaveAgain": "Sekali lagi untuk menutup aplikasi",
+    "showAll": "Tampilkan semua"
   },
   "tabs": {
     "transactions": "Transaksi",
@@ -397,7 +398,9 @@
     },
     "manageHint": "Koneksi yang ditambahkan di sini muncul di bagian Bank, tempat rekeningnya dikaitkan dan disinkronkan.",
     "linked": "Akun ditautkan",
-    "linkFailed": "Tidak dapat menautkan akun ini"
+    "linkFailed": "Tidak dapat menautkan akun ini",
+    "days": "hari",
+    "loadAccounts": "Muat akun"
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",

@@ -29,7 +29,8 @@
     "notImplemented": "Inte byggt ännu",
     "viewTransactions": "Visa dess transaktioner",
     "selectAll": "Markera alla",
-    "leaveAgain": "Igen för att stänga appen"
+    "leaveAgain": "Igen för att stänga appen",
+    "showAll": "Visa alla"
   },
   "tabs": {
     "transactions": "Transaktioner",
@@ -400,7 +401,9 @@
     },
     "manageHint": "En anslutning du lägger till här dyker upp under Banker, där dess konton kopplas och synkas.",
     "linked": "Kontot kopplat",
-    "linkFailed": "Det gick inte att koppla kontot"
+    "linkFailed": "Det gick inte att koppla kontot",
+    "days": "dagar",
+    "loadAccounts": "Ladda konton"
   },
   "appearance": {
     "empty": "Följer systemets tema",

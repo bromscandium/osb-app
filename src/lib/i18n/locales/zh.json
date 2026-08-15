@@ -29,7 +29,8 @@
     "notImplemented": "还没做",
     "viewTransactions": "查看相关交易",
     "selectAll": "全选",
-    "leaveAgain": "再按一次关闭应用"
+    "leaveAgain": "再按一次关闭应用",
+    "showAll": "显示全部"
   },
   "tabs": {
     "transactions": "交易",
@@ -397,7 +398,9 @@
     },
     "manageHint": "在这里添加的连接会出现在“银行”中，在那里关联账户并进行同步。",
     "linked": "账户已关联",
-    "linkFailed": "无法关联此账户"
+    "linkFailed": "无法关联此账户",
+    "days": "天",
+    "loadAccounts": "加载账户"
   },
   "appearance": {
     "empty": "跟随系统主题",

@@ -29,7 +29,8 @@
     "notImplemented": "Jeszcze niezrobione",
     "viewTransactions": "Pokaż jego transakcje",
     "selectAll": "Zaznacz wszystko",
-    "leaveAgain": "Jeszcze raz, aby zamknąć aplikację"
+    "leaveAgain": "Jeszcze raz, aby zamknąć aplikację",
+    "showAll": "Pokaż wszystko"
   },
   "tabs": {
     "transactions": "Transakcje",
@@ -406,7 +407,9 @@
     },
     "manageHint": "Połączenie dodane tutaj pojawia się w sekcji Banki, gdzie wiąże się jego konta i synchronizuje.",
     "linked": "Konto połączone",
-    "linkFailed": "Nie udało się połączyć tego konta"
+    "linkFailed": "Nie udało się połączyć tego konta",
+    "days": "dni",
+    "loadAccounts": "Wczytaj konta"
   },
   "appearance": {
     "empty": "Zgodnie z motywem systemu",

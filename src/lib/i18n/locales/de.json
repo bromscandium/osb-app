@@ -29,7 +29,8 @@
     "notImplemented": "Noch nicht gebaut",
     "viewTransactions": "Zugehörige Buchungen ansehen",
     "selectAll": "Alle auswählen",
-    "leaveAgain": "Nochmal, um die App zu schließen"
+    "leaveAgain": "Nochmal, um die App zu schließen",
+    "showAll": "Alle anzeigen"
   },
   "tabs": {
     "transactions": "Buchungen",
@@ -400,7 +401,9 @@
     },
     "manageHint": "Eine hier hinzugefügte Verbindung erscheint unter Banken, wo ihre Konten verknüpft und abgeglichen werden.",
     "linked": "Konto verknüpft",
-    "linkFailed": "Konto konnte nicht verknüpft werden"
+    "linkFailed": "Konto konnte nicht verknüpft werden",
+    "days": "Tage",
+    "loadAccounts": "Konten laden"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",

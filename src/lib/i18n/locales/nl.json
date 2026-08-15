@@ -29,7 +29,8 @@
     "notImplemented": "Nog niet gebouwd",
     "viewTransactions": "Bijbehorende boekingen tonen",
     "selectAll": "Alles selecteren",
-    "leaveAgain": "Nogmaals om de app te sluiten"
+    "leaveAgain": "Nogmaals om de app te sluiten",
+    "showAll": "Alles tonen"
   },
   "tabs": {
     "transactions": "Boekingen",
@@ -400,7 +401,9 @@
     },
     "manageHint": "Een hier toegevoegde verbinding verschijnt onder Banken, waar de rekeningen worden gekoppeld en gesynchroniseerd.",
     "linked": "Rekening gekoppeld",
-    "linkFailed": "Kon deze rekening niet koppelen"
+    "linkFailed": "Kon deze rekening niet koppelen",
+    "days": "dagen",
+    "loadAccounts": "Rekeningen laden"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",

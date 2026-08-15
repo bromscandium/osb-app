@@ -21,8 +21,9 @@ export const readKey = async (id: string): Promise<KeyState> => {
   if (!isSealed(stored)) return { kind: 'open', value: stored };
 
   const opened = await openFromVault(stored.slice(SEALED.length));
+  if (opened !== null) return { kind: 'open', value: opened };
 
-  return opened === null ? { kind: 'locked' } : { kind: 'open', value: opened };
+  return (await vaultExists()) ? { kind: 'locked' } : { kind: 'empty' };
 };
 
 export const readApiKey = async (id: string): Promise<string | null> => {

@@ -29,7 +29,8 @@
     "notImplemented": "아직 만들지 않았습니다",
     "viewTransactions": "관련 거래 보기",
     "selectAll": "모두 선택",
-    "leaveAgain": "한 번 더 누르면 앱이 닫힙니다"
+    "leaveAgain": "한 번 더 누르면 앱이 닫힙니다",
+    "showAll": "모두 보기"
   },
   "tabs": {
     "transactions": "거래",
@@ -397,7 +398,9 @@
     },
     "manageHint": "여기서 추가한 연결은 ‘은행’에 나타나며, 거기서 계좌를 연결하고 동기화합니다.",
     "linked": "계좌를 연결했습니다",
-    "linkFailed": "이 계좌를 연결할 수 없습니다"
+    "linkFailed": "이 계좌를 연결할 수 없습니다",
+    "days": "일",
+    "loadAccounts": "계좌 불러오기"
   },
   "appearance": {
     "empty": "시스템 테마를 따릅니다",

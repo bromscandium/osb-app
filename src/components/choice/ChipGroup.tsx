@@ -1,4 +1,7 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
+
 import { Stack } from '@/components/layout/Stack';
 
 import { asIconName } from '@/components/icons/names';
@@ -17,59 +20,91 @@ interface Props<T extends string> {
   title?: string;
   options: readonly Option<T>[];
   selected: readonly T[];
+  badges?: boolean;
   onToggle: (value: T) => void;
 }
+
+const SHOWN_AT_FIRST = 5;
 
 export const ChipGroup = <T extends string>({
   title,
   options,
   selected,
+  badges = false,
   onToggle,
-}: Props<T>) => (
-  <Stack gap="inline">
-    {title ? (
-      <Text variant="label" tone="muted">
-        {title}
-      </Text>
-    ) : null}
+}: Props<T>) => {
+  const { t } = useTranslation();
+  const [all, setAll] = useState(false);
 
-    <View className="flex-row flex-wrap gap-2">
-      {options.map((option) => {
-        const active = selected.includes(option.value);
+  const chosen = options.filter((option) => selected.includes(option.value));
+  const shown =
+    all || options.length <= SHOWN_AT_FIRST
+      ? options
+      : [
+          ...chosen,
+          ...options
+            .filter((option) => !selected.includes(option.value))
+            .slice(0, Math.max(0, SHOWN_AT_FIRST - chosen.length)),
+        ];
 
-        return (
-          <Pressable
-            key={option.value}
-            accessibilityRole="button"
-            accessibilityState={{ selected: active }}
-            onPress={() => onToggle(option.value)}
+  return (
+    <Stack gap="inline">
+      {title ? (
+        <Text variant="label" tone="muted">
+          {title}
+        </Text>
+      ) : null}
 
-            className={cn(
-              'h-10 flex-row items-center justify-center gap-2 rounded-full border px-4',
-              'active:opacity-70',
-              active ? 'border-primary bg-secondary' : 'border-border',
-            )}
-          >
-            {option.icon || option.color ? (
-              <EntityBadge
-                name={option.label}
-                icon={asIconName(option.icon ?? null)}
-                color={option.color ?? null}
-                fallback="Shapes"
-                size={22}
-              />
-            ) : null}
+      <View className="flex-row flex-wrap gap-2">
+        {shown.map((option) => {
+          const active = selected.includes(option.value);
 
-            <Text
-              variant="label"
-              numberOfLines={1}
-              tone={active ? 'primary' : 'default'}
+          return (
+            <Pressable
+              key={option.value}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              onPress={() => onToggle(option.value)}
+
+              className={cn(
+                'h-10 flex-row items-center justify-center gap-2 rounded-full border px-4',
+                'active:opacity-70',
+                active ? 'border-primary bg-secondary' : 'border-border',
+              )}
             >
-              {option.label}
+              {badges || option.icon || option.color ? (
+                <EntityBadge
+                  name={option.label}
+                  icon={asIconName(option.icon ?? null)}
+                  color={option.color ?? null}
+                  fallback="Shapes"
+                  size={22}
+                />
+              ) : null}
+
+              <Text
+                variant="label"
+                numberOfLines={1}
+                tone={active ? 'primary' : 'default'}
+              >
+                {option.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+
+        {options.length > shown.length ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setAll(true)}
+            className="h-10 flex-row items-center justify-center rounded-full border border-border px-4 active:opacity-70"
+          >
+            <Text variant="label" tone="primary">
+              {t('common.showAll')}
             </Text>
           </Pressable>
-        );
-      })}
-    </View>
-  </Stack>
-);
+        ) : null}
+      </View>
+    </Stack>
+  );
+};
