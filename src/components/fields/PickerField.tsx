@@ -2,7 +2,11 @@ import { ChevronDown, Plus } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { OptionList, type Option } from '@/components/choice/OptionList';
+import {
+  OptionList,
+  type Option,
+  type OptionSection,
+} from '@/components/choice/OptionList';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Input } from '@/components/ui/Input';
@@ -13,6 +17,7 @@ interface Props<T extends string> {
   label: string;
   placeholder: string;
   options: readonly Option<T>[];
+  sections?: readonly OptionSection<T>[];
   value: T | null;
   onChange: (value: T) => void;
   error?: string;
@@ -23,6 +28,7 @@ interface Props<T extends string> {
 
 export const PickerField = <T extends string>({
   label,
+  sections,
   placeholder,
   options,
   value,
@@ -100,6 +106,7 @@ export const PickerField = <T extends string>({
 
         <ScrollView showsVerticalScrollIndicator={false}>
           <OptionList
+            sections={sections}
             options={matching}
             selected={value ?? ('' as T)}
             onSelect={(next) => {

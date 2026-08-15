@@ -3,18 +3,18 @@ import { Stack } from '@/components/layout/Stack';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { Field } from '@/components/fields/Field';
-import { PickerField } from '@/components/fields/PickerField';
+import { GridPickerField } from '@/components/fields/GridPickerField';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { EntityFormActions } from '@/components/rows/EntityFormActions';
-import type { CategoryOption } from '@/features/categories/domain/tree';
+import type { OptionSection } from '@/components/choice/OptionList';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { NO_CATEGORY, type PayeeDraft } from '../domain/draft';
 
 interface Props {
   draft: PayeeDraft | null;
   kind: CategoryKind;
-  categoryOptions: CategoryOption[];
+  categorySections: readonly OptionSection<string>[];
   error: string;
   onKindChange: (kind: CategoryKind) => void;
   onChange: (patch: Partial<PayeeDraft>) => void;
@@ -28,7 +28,7 @@ interface Props {
 export const PayeeEditor = ({
   draft,
   kind,
-  categoryOptions,
+  categorySections,
   error,
   onKindChange,
   onChange,
@@ -64,11 +64,12 @@ export const PayeeEditor = ({
             }))}
           />
 
-          <PickerField
+          <GridPickerField
             label={t('payees.defaultCategory')}
             placeholder={t('payees.noCategory')}
             searchPlaceholder={t('common.search')}
-            options={categoryOptions}
+            fallbackIcon="Shapes"
+            sections={categorySections}
             value={draft.defaultCategoryId ?? NO_CATEGORY}
             onChange={(value) =>
               onChange({

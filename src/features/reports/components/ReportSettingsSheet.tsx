@@ -9,7 +9,7 @@ import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import type { Option } from '@/components/choice/OptionList';
+import type { Option, OptionSection } from '@/components/choice/OptionList';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import { grains, type Grain } from '../domain/cash-flow';
 import { spans, type DayRange, type Span } from '../domain/report-period';
@@ -38,6 +38,7 @@ interface Props {
   custom: DayRange;
   onCustomChange: (custom: DayRange) => void;
   accountOptions: Option<string>[];
+  accountSections?: readonly OptionSection<string>[];
   accountId: string | null;
   onAccountChange: (accountId: string | null) => void;
   grain: Grain;
@@ -54,6 +55,7 @@ export const ReportSettingsSheet = ({
   custom,
   onCustomChange,
   accountOptions,
+  accountSections,
   accountId,
   onAccountChange,
   grain,
@@ -107,6 +109,7 @@ export const ReportSettingsSheet = ({
           ) : null}
 
           <PickerField
+            sections={accountSections}
             label={t('reports.account')}
             placeholder={t('reports.allAccounts')}
             searchPlaceholder={t('common.search')}
