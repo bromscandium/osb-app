@@ -51,7 +51,6 @@
     "amount": "Tutar",
     "account": "Hesap",
     "category": "Kategori",
-    "payee": "Ürün veya alıcı",
     "date": "Tarih",
     "note": "Not",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "Bir kategori seçin",
     "counterAccount": "Hedef hesap",
     "notFound": "Bu işlem artık yok",
-    "formHint": "Tutarlar her zaman pozitif girilir. Yönü tür belirler.",
     "errors": {
       "amount": "Sıfırdan büyük bir tutar girin.",
       "account": "Bir hesap seçin.",
@@ -156,7 +154,8 @@
     },
     "connection": "Banka",
     "recurrence": "Yineleme",
-    "reference": "Referans"
+    "reference": "Referans",
+    "item": "Kalem"
   },
   "accounts": {
     "title": "Hesaplar",

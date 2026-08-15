@@ -51,7 +51,6 @@
     "amount": "金额",
     "account": "账户",
     "category": "分类",
-    "payee": "物品或收款方",
     "date": "日期",
     "note": "备注",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "选择分类",
     "counterAccount": "转入账户",
     "notFound": "这笔交易已不存在",
-    "formHint": "金额一律填正数，方向由类型决定。",
     "errors": {
       "amount": "请填写大于零的金额。",
       "account": "请选择账户。",
@@ -156,7 +154,8 @@
     },
     "connection": "银行",
     "recurrence": "重复",
-    "reference": "参考号"
+    "reference": "参考号",
+    "item": "项目"
   },
   "accounts": {
     "title": "账户",

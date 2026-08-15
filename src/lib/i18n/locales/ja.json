@@ -51,7 +51,6 @@
     "amount": "金額",
     "account": "口座",
     "category": "カテゴリ",
-    "payee": "品目または支払先",
     "date": "日付",
     "note": "メモ",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "カテゴリを選ぶ",
     "counterAccount": "振替先の口座",
     "notFound": "この取引はもうありません",
-    "formHint": "金額は常に正の数で入力します。向きは種類で決まります。",
     "errors": {
       "amount": "ゼロより大きい金額を入力してください。",
       "account": "口座を選んでください。",
@@ -156,7 +154,8 @@
     },
     "connection": "銀行",
     "recurrence": "繰り返し",
-    "reference": "参照番号"
+    "reference": "参照番号",
+    "item": "品目"
   },
   "accounts": {
     "title": "口座",

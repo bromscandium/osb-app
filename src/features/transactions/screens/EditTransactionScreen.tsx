@@ -109,12 +109,10 @@ const EditTransactionScreen = () => {
       }
     >
       <TransactionForm
-        hideActions
         bindSubmit={(run) => {
           submitRef.current = run;
         }}
         onAttach={photos.add}
-        submitLabel={t('common.save')}
         initial={{
           type: data.type,
           amount: Math.abs(fromMicros(microsFromRaw(data.amount))).toFixed(2),

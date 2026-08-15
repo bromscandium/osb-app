@@ -51,7 +51,6 @@
     "amount": "Összeg",
     "account": "Számla",
     "category": "Kategória",
-    "payee": "Tárgy vagy kedvezményezett",
     "date": "Dátum",
     "note": "Megjegyzés",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "Válassz kategóriát",
     "counterAccount": "Cél számla",
     "notFound": "Ez a tétel már nem létezik",
-    "formHint": "Az összeget mindig pozitívan írjuk be. Az irányt a típus dönti el.",
     "errors": {
       "amount": "Adj meg nullánál nagyobb összeget.",
       "account": "Válassz számlát.",
@@ -156,7 +154,8 @@
     },
     "connection": "Bank",
     "recurrence": "Ismétlődés",
-    "reference": "Hivatkozás"
+    "reference": "Hivatkozás",
+    "item": "Tétel"
   },
   "accounts": {
     "title": "Számlák",

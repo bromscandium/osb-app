@@ -51,7 +51,6 @@
     "amount": "Sumă",
     "account": "Cont",
     "category": "Categorie",
-    "payee": "Articol sau beneficiar",
     "date": "Dată",
     "note": "Notiță",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "Alege o categorie",
     "counterAccount": "Cont destinație",
     "notFound": "Această tranzacție nu mai există",
-    "formHint": "Sumele se scriu întotdeauna pozitiv. Tipul stabilește sensul.",
     "errors": {
       "amount": "Introdu o sumă mai mare decât zero.",
       "account": "Alege un cont.",
@@ -156,7 +154,8 @@
     },
     "connection": "Bancă",
     "recurrence": "Se repetă",
-    "reference": "Referință"
+    "reference": "Referință",
+    "item": "Articol"
   },
   "accounts": {
     "title": "Conturi",

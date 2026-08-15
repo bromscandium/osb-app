@@ -84,6 +84,15 @@ export const TransactionDetailFields = ({
 
   return (
     <>
+      {form.type !== 'transfer' ? (
+        <Field
+          label={t('transactions.item')}
+          value={form.payeeName}
+          onChangeText={(value) => onChange('payeeName', value)}
+          onBlur={onPayeeBlur}
+        />
+      ) : null}
+
       <GridPickerField
         label={t('transactions.account')}
         placeholder={t('transactions.selectAccount')}
@@ -195,15 +204,6 @@ export const TransactionDetailFields = ({
           fallbackIcon="Shapes"
           createLabel={t('categories.new')}
           onCreate={() => router.push('/category/new')}
-        />
-      ) : null}
-
-      {form.type !== 'transfer' ? (
-        <Field
-          label={t('transactions.payee')}
-          value={form.payeeName}
-          onChangeText={(value) => onChange('payeeName', value)}
-          onBlur={onPayeeBlur}
         />
       ) : null}
 

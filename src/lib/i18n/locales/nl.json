@@ -51,7 +51,6 @@
     "amount": "Bedrag",
     "account": "Rekening",
     "category": "Categorie",
-    "payee": "Artikel of begunstigde",
     "date": "Datum",
     "note": "Notitie",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "Kies een categorie",
     "counterAccount": "Naar rekening",
     "notFound": "Deze boeking bestaat niet meer",
-    "formHint": "Bedragen worden altijd positief ingevoerd. De soort bepaalt de richting.",
     "errors": {
       "amount": "Voer een bedrag boven nul in.",
       "account": "Kies een rekening.",
@@ -156,7 +154,8 @@
     },
     "connection": "Bank",
     "recurrence": "Herhaling",
-    "reference": "Referentie"
+    "reference": "Referentie",
+    "item": "Item"
   },
   "accounts": {
     "title": "Rekeningen",

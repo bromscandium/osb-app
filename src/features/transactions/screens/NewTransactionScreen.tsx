@@ -1,9 +1,10 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { BackHandler } from 'react-native';
+import { BackHandler, Pressable } from 'react-native';
 
+import { Icon } from '@/components/icons/Icon';
 import { Screen } from '@/components/layout/Screen';
 import { useToast } from '@/components/overlays/Toast';
 import { FROM_WIDGET } from '@/config/links';
@@ -13,6 +14,7 @@ import { partAmount } from '@/features/transactions/domain/split';
 import { readPrefill } from '@/features/transactions/domain/prefill';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
 import { useRatesStore } from '@/store/rates';
+import { useTheme } from '@/lib/theme';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 import {
   createSplitTransaction,
@@ -27,6 +29,8 @@ const NewTransactionScreen = () => {
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const watchBudgets = useBudgetWatch();
   const [tagIds, setTagIds] = useState<string[]>([]);
+  const theme = useTheme();
+  const submitRef = useRef<(() => Promise<void>) | null>(null);
 
   const params = useLocalSearchParams();
   const cameFromWidget = params.from === FROM_WIDGET;
@@ -39,9 +43,25 @@ const NewTransactionScreen = () => {
   };
 
   return (
-    <Screen scroll back title={t('transactions.new')}>
+    <Screen
+      scroll
+      back
+      title={t('transactions.new')}
+      action={
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('common.save')}
+          onPress={() => void submitRef.current?.()}
+          className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+        >
+          <Icon name="Check" size={22} color={theme.primary} />
+        </Pressable>
+      }
+    >
       <TransactionForm
-        submitLabel={t('common.save')}
+        bindSubmit={(run) => {
+          submitRef.current = run;
+        }}
         initial={{
           type: prefill.type,
           amount: prefill.amount,

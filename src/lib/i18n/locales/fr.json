@@ -51,7 +51,6 @@
     "amount": "Montant",
     "account": "Compte",
     "category": "Catégorie",
-    "payee": "Article ou bénéficiaire",
     "date": "Date",
     "note": "Note",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "Choisissez une catégorie",
     "counterAccount": "Compte de destination",
     "notFound": "Cette opération n’existe plus",
-    "formHint": "Les montants se saisissent toujours en positif. Le type décide du sens.",
     "errors": {
       "amount": "Saisissez un montant supérieur à zéro.",
       "account": "Choisissez un compte.",
@@ -156,7 +154,8 @@
     },
     "connection": "Banque",
     "recurrence": "Répétition",
-    "reference": "Référence"
+    "reference": "Référence",
+    "item": "Article"
   },
   "accounts": {
     "title": "Comptes",

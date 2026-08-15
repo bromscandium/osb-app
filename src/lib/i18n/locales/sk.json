@@ -51,7 +51,6 @@
     "amount": "Suma",
     "account": "Účet",
     "category": "Kategória",
-    "payee": "Položka alebo príjemca",
     "date": "Dátum",
     "note": "Poznámka",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "Vyberte kategóriu",
     "counterAccount": "Cieľový účet",
     "notFound": "Táto transakcia už neexistuje",
-    "formHint": "Sumy sa vždy zadávajú kladne. Smer určuje druh.",
     "errors": {
       "amount": "Zadajte sumu väčšiu ako nula.",
       "account": "Vyberte účet.",
@@ -156,7 +154,8 @@
     },
     "connection": "Banka",
     "recurrence": "Opakuje sa",
-    "reference": "Referencia"
+    "reference": "Referencia",
+    "item": "Položka"
   },
   "accounts": {
     "title": "Účty",

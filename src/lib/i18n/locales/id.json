@@ -51,7 +51,6 @@
     "amount": "Jumlah",
     "account": "Akun",
     "category": "Kategori",
-    "payee": "Barang atau penerima",
     "date": "Tanggal",
     "note": "Catatan",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "Pilih kategori",
     "counterAccount": "Ke akun",
     "notFound": "Transaksi ini sudah tidak ada",
-    "formHint": "Jumlah selalu ditulis positif. Arahnya ditentukan oleh jenis.",
     "errors": {
       "amount": "Masukkan jumlah di atas nol.",
       "account": "Pilih akun.",
@@ -156,7 +154,8 @@
     },
     "connection": "Bank",
     "recurrence": "Berulang",
-    "reference": "Referensi"
+    "reference": "Referensi",
+    "item": "Item"
   },
   "accounts": {
     "title": "Akun",

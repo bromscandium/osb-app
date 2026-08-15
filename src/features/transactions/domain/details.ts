@@ -61,7 +61,7 @@ const SPECS: readonly DetailSpec[] = [
     icon: 'ArrowLeftRight',
   },
   { id: 'category', label: 'transactions.category', icon: 'Shapes' },
-  { id: 'payee', label: 'transactions.payee', icon: 'ShoppingBag' },
+  { id: 'payee', label: 'transactions.item', icon: 'ShoppingBag' },
   { id: 'tags', label: 'transactions.tags', icon: 'Tags' },
   { id: 'when', label: 'transactions.date', icon: 'CalendarDays' },
   { id: 'type', label: 'transactions.type.title', icon: 'Receipt' },

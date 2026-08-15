@@ -51,7 +51,6 @@
     "amount": "금액",
     "account": "계정",
     "category": "분류",
-    "payee": "품목 또는 받는 곳",
     "date": "날짜",
     "note": "메모",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "분류를 고르세요",
     "counterAccount": "받는 계정",
     "notFound": "이 거래는 더 이상 없습니다",
-    "formHint": "금액은 언제나 양수로 적습니다. 방향은 종류가 정합니다.",
     "errors": {
       "amount": "0보다 큰 금액을 넣으세요.",
       "account": "계정을 고르세요.",
@@ -156,7 +154,8 @@
     },
     "connection": "은행",
     "recurrence": "반복",
-    "reference": "참조"
+    "reference": "참조",
+    "item": "항목"
   },
   "accounts": {
     "title": "계정",

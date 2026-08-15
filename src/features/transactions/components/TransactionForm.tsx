@@ -19,8 +19,6 @@ import { toMicros, parseAmountInput } from '@/lib/money';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { Section } from '@/components/rows/Section';
-import { Button } from '@/components/ui/Button';
-import { Text } from '@/components/ui/Text';
 import {
   draftSchema,
   requiresCategory,
@@ -50,16 +48,13 @@ export interface FormState {
 
 interface Props {
   initial: FormState;
-  submitLabel: string;
   onSubmit: (
     values: ReturnType<typeof toTransactionValues>,
     payeeName: string | null,
   ) => Promise<void>;
-  onDelete?: () => Promise<void>;
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
   onAttach?: () => void;
-  hideActions?: boolean;
   bindSubmit?: (submit: () => Promise<void>) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
@@ -79,15 +74,12 @@ const ISSUE_KEYS = {
 
 export const TransactionForm = ({
   initial,
-  submitLabel,
   onSubmit,
-  onDelete,
   below,
   onSubmitSplit,
   tagIds = [],
   onTagsChange,
   onAttach,
-  hideActions = false,
   bindSubmit,
 }: Props) => {
   const { t, i18n } = useTranslation();
@@ -295,23 +287,6 @@ export const TransactionForm = ({
       ) : null}
 
       {below ? <Section>{below}</Section> : null}
-
-      {hideActions ? null : (
-        <Stack gap="inline">
-          <Button label={submitLabel} onPress={() => void submit()} />
-          {onDelete ? (
-            <Button
-              variant="destructive"
-              label={t('common.delete')}
-              onPress={() => void onDelete()}
-            />
-          ) : (
-            <Text variant="caption" className="w-full text-center">
-              {t('transactions.formHint')}
-            </Text>
-          )}
-        </Stack>
-      )}
     </Stack>
   );
 };

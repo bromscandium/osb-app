@@ -51,7 +51,6 @@
     "amount": "Amount",
     "account": "Account",
     "category": "Category",
-    "payee": "Item or payee",
     "date": "Date",
     "note": "Note",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "Select a category",
     "counterAccount": "To account",
     "notFound": "This transaction no longer exists",
-    "formHint": "Amounts are always entered as a positive number. The type decides the direction.",
     "errors": {
       "amount": "Enter an amount greater than zero.",
       "account": "Choose an account.",
@@ -156,7 +154,8 @@
     },
     "connection": "Bank",
     "recurrence": "Repeats",
-    "reference": "Reference"
+    "reference": "Reference",
+    "item": "Item"
   },
   "accounts": {
     "title": "Accounts",

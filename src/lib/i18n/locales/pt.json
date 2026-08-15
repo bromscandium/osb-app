@@ -51,7 +51,6 @@
     "amount": "Valor",
     "account": "Conta",
     "category": "Categoria",
-    "payee": "Artigo ou beneficiário",
     "date": "Data",
     "note": "Nota",
     "type": {
@@ -66,7 +65,6 @@
     "selectCategory": "Escolha uma categoria",
     "counterAccount": "Conta de destino",
     "notFound": "Este movimento já não existe",
-    "formHint": "Os valores escrevem-se sempre positivos. O tipo decide o sentido.",
     "errors": {
       "amount": "Introduza um valor maior que zero.",
       "account": "Escolha uma conta.",
@@ -156,7 +154,8 @@
     },
     "connection": "Banco",
     "recurrence": "Repete",
-    "reference": "Referência"
+    "reference": "Referência",
+    "item": "Item"
   },
   "accounts": {
     "title": "Contas",
