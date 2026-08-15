@@ -2,14 +2,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 
-const SPAN = 2000;
-
 /**
- * Edge to edge stops the window shrinking for the keyboard, so anything
- * standing at the bottom has to step aside itself. It rises by the whole
- * reported height and gives back the room it was holding for the system bar,
- * which lands its lower edge on the keyboard rather than a bar's height above
- * it.
+ * Edge to edge stops the window shrinking for the keyboard, so the column
+ * has to give up the room itself: a spacer of the reported height sits below
+ * everything, and the padding held for the system bar is released as it
+ * grows. Anything above shrinks, which is what carries the last message up
+ * instead of leaving it behind the keys.
  */
 export const useKeyboardLift = (footing: number) => {
   const insets = useSafeAreaInsets();
@@ -17,11 +15,7 @@ export const useKeyboardLift = (footing: number) => {
   const resting = footing || insets.bottom;
 
   return {
-    lift: keyboard.interpolate({
-      inputRange: [0, SPAN],
-      outputRange: [0, -SPAN],
-      extrapolate: 'clamp' as const,
-    }),
+    height: keyboard,
     room: keyboard.interpolate({
       inputRange: [0, Math.max(1, resting)],
       outputRange: [resting, 0],

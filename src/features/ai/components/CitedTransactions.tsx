@@ -70,10 +70,7 @@ export const CitedTransactions = ({ faces, locale, onOpen }: Props) => {
                 <Pressable
                   key={face.id}
                   accessibilityRole="button"
-                  onPress={() => {
-                    setShowingAll(false);
-                    onOpen(face.id);
-                  }}
+                  onPress={() => onOpen(face.id)}
                   className="active:opacity-70"
                 >
                   <Card>

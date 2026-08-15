@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable } from 'react-native';
+import { Pressable , View } from 'react-native';
+
 
 import { Segmented } from '@/components/choice/Segmented';
 import { Icon } from '@/components/icons/Icon';
@@ -15,6 +16,7 @@ import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { ChatPanel } from '@/features/ai/components/ChatPanel';
 import { VendorSection } from '@/features/ai/components/VendorSection';
+import { chatModes, MODE_HINTS, MODE_LABELS } from '@/features/ai/domain/chat';
 import { useTabEdgeSwipe } from '@/hooks/useDrawerSwipe';
 import { useTheme } from '@/lib/theme';
 import { useChatStore } from '@/store/chat';
@@ -82,6 +84,15 @@ const AiScreen = () => {
         <ScrollArea contentContainerClassName={LAYOUT.screen}>
           <Stack>
             <VendorSection />
+
+            <Section title={t('ai.mode')}>
+              {chatModes.map((value) => (
+                <View key={value} className="pb-2">
+                  <Text variant="label">{t(MODE_LABELS[value])}</Text>
+                  <Text variant="caption">{t(MODE_HINTS[value])}</Text>
+                </View>
+              ))}
+            </Section>
 
             <Section title={t('ai.privacy')}>
               <Text variant="caption">{t('ai.askPrivacy')}</Text>

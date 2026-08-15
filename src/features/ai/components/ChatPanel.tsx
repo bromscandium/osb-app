@@ -15,7 +15,6 @@ import { readReady } from '@/features/ai/domain/choice';
 import {
   chatModes,
   draftSummary,
-  MODE_HINTS,
   MODE_ICONS,
   MODE_LABELS,
   sendsDigest,
@@ -82,7 +81,7 @@ export const ChatPanel = () => {
   const setMessages = useChatStore((state) => state.setMessages);
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollView>(null);
-  const { lift, room } = useKeyboardLift(0);
+  const { height: keyboardHeight, room } = useKeyboardLift(0);
 
   const facesFor = (ids: readonly string[]): CitedFace[] =>
     ids.flatMap((id) => {
@@ -438,23 +437,12 @@ export const ChatPanel = () => {
       </ScrollView>
 
       <Animated.View
-        style={{ paddingBottom: room, transform: [{ translateY: lift }] }}
+        style={{ paddingBottom: room }}
         className={cn(
           'border-t border-border bg-background pt-2',
           LAYOUT.screenX,
         )}
       >
-        <View
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            top: '100%',
-            height: 1200,
-          }}
-          className="bg-background"
-        />
-
         {pickingMode ? (
           <View className="mb-2 self-end rounded-lg border border-border bg-card">
             {chatModes.map((value) => (
@@ -473,9 +461,6 @@ export const ChatPanel = () => {
                   tone={value === mode ? 'primary' : undefined}
                 >
                   {t(MODE_LABELS[value])}
-                </Text>
-                <Text variant="caption" className="max-w-64">
-                  {t(MODE_HINTS[value])}
                 </Text>
               </Pressable>
             ))}
@@ -510,6 +495,8 @@ export const ChatPanel = () => {
           />
         </View>
       </Animated.View>
+
+      <Animated.View style={{ height: keyboardHeight }} />
     </View>
   );
 };
