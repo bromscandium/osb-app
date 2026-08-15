@@ -563,7 +563,9 @@
     "showAllCited_one": "Zobrazit {{count}} transakci",
     "showAllCited_few": "Zobrazit všechny {{count}} transakce",
     "showAllCited_many": "Zobrazit všech {{count}} transakce",
-    "showAllCited_other": "Zobrazit všech {{count}} transakcí"
+    "showAllCited_other": "Zobrazit všech {{count}} transakcí",
+    "greeting": "Ahoj, jsem váš asistent. Zeptejte se na své peníze.",
+    "placeholder": "Napište něco"
   },
   "security": {
     "appLock": "Zámek aplikace",

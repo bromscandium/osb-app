@@ -1,8 +1,11 @@
 import { useRouter } from 'expo-router';
+import { View } from 'react-native';
 import { useToast } from '@/components/overlays/Toast';
 import { useTranslation } from 'react-i18next';
 
 import type { Option, OptionSection } from '@/components/choice/OptionList';
+import { Icon } from '@/components/icons/Icon';
+import { Button } from '@/components/ui/Button';
 import { Field } from '@/components/fields/Field';
 import { GridPickerField } from '@/components/fields/GridPickerField';
 import { RateField } from '@/components/fields/RateField';
@@ -30,6 +33,7 @@ interface Props {
   tagOptions: TagOption[];
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
+  onAttach?: () => void;
   onChange: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
   onAccountChange: (id: string) => void;
   onCurrencyChange: (code: string) => void;
@@ -52,6 +56,7 @@ export const TransactionDetailFields = ({
   tagOptions,
   tagIds = [],
   onTagsChange,
+  onAttach,
   onChange,
   onAccountChange,
   onCurrencyChange,
@@ -215,11 +220,26 @@ export const TransactionDetailFields = ({
         />
       ) : null}
 
-      <Field
-        label={t('transactions.note')}
-        value={form.note}
-        onChangeText={(value) => onChange('note', value)}
-      />
+      <View className="flex-row items-end gap-2">
+        <View className="flex-1">
+          <Field
+            label={t('transactions.note')}
+            value={form.note}
+            onChangeText={(value) => onChange('note', value)}
+          />
+        </View>
+
+        {onAttach ? (
+          <Button
+            variant="outline"
+            size="icon"
+            accessibilityLabel={t('transactions.addPhoto')}
+            onPress={onAttach}
+          >
+            <Icon name="Paperclip" size={18} />
+          </Button>
+        ) : null}
+      </View>
     </>
   );
 };

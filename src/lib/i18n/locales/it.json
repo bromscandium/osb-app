@@ -559,7 +559,9 @@
     "cited": "Transazioni",
     "showAllCited_one": "Mostra {{count}} transazione",
     "showAllCited_other": "Mostra tutte le {{count}} transazioni",
-    "showAllCited_many": "Mostra tutte le {{count}} transazioni"
+    "showAllCited_many": "Mostra tutte le {{count}} transazioni",
+    "greeting": "Ciao, sono il tuo assistente. Chiedimi dei tuoi soldi.",
+    "placeholder": "Scrivi qualcosa"
   },
   "security": {
     "appLock": "Blocco dell’app",

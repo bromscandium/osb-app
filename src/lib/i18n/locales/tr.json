@@ -555,7 +555,9 @@
     "clearChatHint": "Tüm mesajlar silinir. Sohbet bir gün kullanılmazsa kendiliğinden de temizlenir.",
     "cited": "İşlemler",
     "showAllCited_one": "{{count}} işlemi göster",
-    "showAllCited_other": "{{count}} işlemin tümünü göster"
+    "showAllCited_other": "{{count}} işlemin tümünü göster",
+    "greeting": "Merhaba, ben asistanınım. Paranız hakkında sorun.",
+    "placeholder": "Bir şeyler yazın"
   },
   "security": {
     "appLock": "Uygulama kilidi",

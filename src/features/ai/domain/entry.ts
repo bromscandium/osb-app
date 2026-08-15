@@ -1,6 +1,7 @@
 export interface NamedThing {
   id: string;
   name: string;
+  kind?: string;
 }
 
 export interface EntryContext {
@@ -27,7 +28,11 @@ const LIMIT = 60;
 const listed = (things: readonly NamedThing[]): string =>
   things
     .slice(0, LIMIT)
-    .map((thing) => `${thing.id}\t${thing.name}`)
+    .map((thing) =>
+      thing.kind
+        ? `${thing.id}\t${thing.name}\t${thing.kind}`
+        : `${thing.id}\t${thing.name}`,
+    )
     .join('\n');
 
 export const entrySystem = (context: EntryContext): string =>
@@ -40,13 +45,18 @@ export const entrySystem = (context: EntryContext): string =>
     `Use ${context.baseCurrency} when the sentence names no currency.`,
     'occurredAt is an ISO-8601 date-time in UTC.',
     `Today is ${context.today}.`,
+    'type, amount, currency and occurredAt are always required.',
     'categoryId and accountId must be an id from the lists below, or null.',
-    'Never invent an id. Prefer null to a guess.',
+    'Never invent an id.',
+    'The third column of an account is its kind: cash, bank, card and so on.',
+    'A sentence naming a kind — paid cash, on the card, from the bank —',
+    'picks the account of that kind. If several match, pick the one whose',
+    'currency the amount is in. Only use null when nothing matches at all.',
     '',
     'Categories (id, name):',
     listed(context.categories),
     '',
-    'Accounts (id, name):',
+    'Accounts (id, name, kind):',
     listed(context.accounts),
   ].join('\n');
 

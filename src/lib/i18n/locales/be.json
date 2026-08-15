@@ -563,7 +563,9 @@
     "showAllCited_one": "Паказаць {{count}} транзакцыю",
     "showAllCited_few": "Паказаць усе {{count}} транзакцыі",
     "showAllCited_many": "Паказаць усе {{count}} транзакцый",
-    "showAllCited_other": "Паказаць усе {{count}} транзакцыі"
+    "showAllCited_other": "Паказаць усе {{count}} транзакцыі",
+    "greeting": "Прывітанне, я ваш памочнік. Спытайце пра свае грошы.",
+    "placeholder": "Напішыце што-небудзь"
   },
   "security": {
     "appLock": "Замок праграмы",

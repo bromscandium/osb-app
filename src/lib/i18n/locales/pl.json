@@ -563,7 +563,9 @@
     "showAllCited_one": "Pokaż {{count}} transakcję",
     "showAllCited_few": "Pokaż wszystkie {{count}} transakcje",
     "showAllCited_many": "Pokaż wszystkie {{count}} transakcji",
-    "showAllCited_other": "Pokaż wszystkie {{count}} transakcji"
+    "showAllCited_other": "Pokaż wszystkie {{count}} transakcji",
+    "greeting": "Cześć, jestem twoim asystentem. Zapytaj mnie o swoje pieniądze.",
+    "placeholder": "Napisz coś"
   },
   "security": {
     "appLock": "Blokada aplikacji",

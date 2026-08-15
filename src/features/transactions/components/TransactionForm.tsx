@@ -58,6 +58,9 @@ interface Props {
   onDelete?: () => Promise<void>;
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
+  onAttach?: () => void;
+  hideActions?: boolean;
+  bindSubmit?: (submit: () => Promise<void>) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
     values: ReturnType<typeof toTransactionValues>,
@@ -83,6 +86,9 @@ export const TransactionForm = ({
   onSubmitSplit,
   tagIds = [],
   onTagsChange,
+  onAttach,
+  hideActions = false,
+  bindSubmit,
 }: Props) => {
   const { t, i18n } = useTranslation();
 
@@ -206,6 +212,8 @@ export const TransactionForm = ({
     await onSubmit(values, form.payeeName || null);
   };
 
+  bindSubmit?.(submit);
+
   return (
     <Stack>
       <Segmented
@@ -241,6 +249,7 @@ export const TransactionForm = ({
             tagOptions={tagOptions}
             tagIds={tagIds}
             onTagsChange={onTagsChange}
+            onAttach={onAttach}
             onChange={update}
             onAccountChange={(value) => {
               update('accountId', value);
@@ -287,20 +296,22 @@ export const TransactionForm = ({
 
       {below ? <Section>{below}</Section> : null}
 
-      <Stack gap="inline">
-        <Button label={submitLabel} onPress={() => void submit()} />
-        {onDelete ? (
-          <Button
-            variant="destructive"
-            label={t('common.delete')}
-            onPress={() => void onDelete()}
-          />
-        ) : (
-          <Text variant="caption" className="w-full text-center">
-            {t('transactions.formHint')}
-          </Text>
-        )}
-      </Stack>
+      {hideActions ? null : (
+        <Stack gap="inline">
+          <Button label={submitLabel} onPress={() => void submit()} />
+          {onDelete ? (
+            <Button
+              variant="destructive"
+              label={t('common.delete')}
+              onPress={() => void onDelete()}
+            />
+          ) : (
+            <Text variant="caption" className="w-full text-center">
+              {t('transactions.formHint')}
+            </Text>
+          )}
+        </Stack>
+      )}
     </Stack>
   );
 };

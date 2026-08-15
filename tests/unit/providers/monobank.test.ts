@@ -210,3 +210,40 @@ describe('statementWindows', () => {
     expect(statementWindows({ from: 'nope', to: at })).toEqual([]);
   });
 });
+
+describe('what the account was actually charged', () => {
+  const foreign = {
+    id: 'op-1',
+    time: 1786000000,
+    description: 'Railway',
+    amount: -22415,
+    operationAmount: -500,
+    currencyCode: 840,
+  };
+
+  it('keeps the hryvnia the bank took alongside the dollars spent', () => {
+    const [row] = readStatement([foreign], 'acc-1', 'UAH');
+
+    expect(row?.currency).toBe('USD');
+    expect(Number(row?.amount)).toBe(-5000000);
+    expect(Number(row?.accountAmount)).toBe(-224150000);
+  });
+
+  it('carries the rate the bank used, not one we would look up', () => {
+    const [row] = readStatement([foreign], 'acc-1', 'UAH');
+    const rate =
+      Math.abs(Number(row?.accountAmount)) / Math.abs(Number(row?.amount));
+
+    expect(rate).toBeCloseTo(44.83, 2);
+  });
+
+  it('leaves it out when the account was charged in its own currency', () => {
+    const [row] = readStatement(
+      [{ ...foreign, operationAmount: -22415, currencyCode: 980 }],
+      'acc-1',
+      'UAH',
+    );
+
+    expect(row?.accountAmount).toBeUndefined();
+  });
+});

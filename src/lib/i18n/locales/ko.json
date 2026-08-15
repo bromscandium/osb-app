@@ -551,7 +551,9 @@
     "clearChat": "대화 지우기",
     "clearChatHint": "모든 메시지가 사라집니다. 하루 동안 쓰지 않으면 대화는 스스로도 지워집니다.",
     "cited": "거래",
-    "showAllCited_other": "{{count}}건 모두 보기"
+    "showAllCited_other": "{{count}}건 모두 보기",
+    "greeting": "안녕하세요, 저는 당신의 어시스턴트입니다. 돈에 대해 물어보세요.",
+    "placeholder": "무언가 입력하세요"
   },
   "security": {
     "appLock": "앱 잠금",

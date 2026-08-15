@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
@@ -14,7 +14,6 @@ import {
 import { EmptyState } from '@/components/states/EmptyState';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import {
-  deleteTransaction,
   duplicateTransaction,
   transactionQuery,
   updateTransaction,
@@ -34,6 +33,7 @@ import {
 
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
+  const submitRef = useRef<(() => Promise<void>) | null>(null);
   const router = useRouter();
   const toast = useToast();
   const theme = useTheme();
@@ -79,25 +79,41 @@ const EditTransactionScreen = () => {
       back
       title={t('transactions.edit')}
       action={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('transactions.duplicate')}
-          onPress={() => {
-            void duplicateTransaction(
-              data.id,
-              t('transactions.duplicateMark'),
-            ).then((copy) => {
-              toast(t('transactions.duplicated'), 'success');
-              router.replace(`/transaction/${copy}`);
-            });
-          }}
-          className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-        >
-          <Icon name="Copy" size={20} color={theme.mutedForeground} />
-        </Pressable>
+        <View className="flex-row items-center">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('transactions.duplicate')}
+            onPress={() => {
+              void duplicateTransaction(
+                data.id,
+                t('transactions.duplicateMark'),
+              ).then((copy) => {
+                toast(t('transactions.duplicated'), 'success');
+                router.replace(`/transaction/${copy}`);
+              });
+            }}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon name="Copy" size={20} color={theme.mutedForeground} />
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.save')}
+            onPress={() => void submitRef.current?.()}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon name="Check" size={22} color={theme.primary} />
+          </Pressable>
+        </View>
       }
     >
       <TransactionForm
+        hideActions
+        bindSubmit={(run) => {
+          submitRef.current = run;
+        }}
+        onAttach={photos.add}
         submitLabel={t('common.save')}
         initial={{
           type: data.type,
@@ -139,11 +155,6 @@ const EditTransactionScreen = () => {
           await watchBudgets();
           await setTransactionTags(data.id, tagIds);
           toast(t('transactions.updated'), 'success');
-          router.back();
-        }}
-        onDelete={async () => {
-          await deleteTransaction(data.id);
-          toast(t('transactions.deleted'), 'success');
           router.back();
         }}
       />

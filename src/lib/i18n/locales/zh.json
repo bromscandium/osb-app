@@ -551,7 +551,9 @@
     "clearChat": "清空聊天",
     "clearChatHint": "所有消息都会消失。闲置一天后聊天也会自动清空。",
     "cited": "交易",
-    "showAllCited_other": "显示全部 {{count}} 笔交易"
+    "showAllCited_other": "显示全部 {{count}} 笔交易",
+    "greeting": "你好，我是你的助手。问我关于你的钱的问题。",
+    "placeholder": "输入内容"
   },
   "security": {
     "appLock": "应用锁",

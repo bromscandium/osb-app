@@ -22,6 +22,20 @@ export interface DetailSource {
   note: string | null;
 }
 
+export const MOST_RATE_DIGITS = 4;
+
+export const rateLine = (
+  from: string,
+  to: string,
+  rate: number,
+  flipped: boolean,
+): string => {
+  const shown = flipped ? 1 / rate : rate;
+  const [left, right] = flipped ? [to, from] : [from, to];
+
+  return `1 ${left} = ${Number(shown.toFixed(MOST_RATE_DIGITS))} ${right}`;
+};
+
 export interface DetailRow {
   id: string;
   label: TranslationKey;

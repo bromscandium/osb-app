@@ -551,7 +551,9 @@
     "clearChat": "チャットを消去",
     "clearChatHint": "すべてのメッセージが消えます。1日使わないとチャットは自動でも消えます。",
     "cited": "取引",
-    "showAllCited_other": "{{count}} 件すべてを表示"
+    "showAllCited_other": "{{count}} 件すべてを表示",
+    "greeting": "こんにちは、あなたのアシスタントです。お金について聞いてください。",
+    "placeholder": "何か入力"
   },
   "security": {
     "appLock": "アプリのロック",

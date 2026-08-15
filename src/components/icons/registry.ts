@@ -17,6 +17,7 @@ import {
   Car,
   ChartPie,
   ChevronDown,
+  Paperclip,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
@@ -165,4 +166,5 @@ export const ICONS = {
   ArchiveRestore,
   Users,
   Repeat,
+  Paperclip,
 } satisfies Record<IconName, LucideIcon>;

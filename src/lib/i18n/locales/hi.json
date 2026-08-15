@@ -555,7 +555,9 @@
     "clearChatHint": "सभी संदेश हट जाएंगे। एक दिन तक उपयोग न होने पर चैट स्वयं भी साफ़ हो जाती है।",
     "cited": "लेन-देन",
     "showAllCited_one": "{{count}} लेन-देन दिखाएँ",
-    "showAllCited_other": "सभी {{count}} लेन-देन दिखाएँ"
+    "showAllCited_other": "सभी {{count}} लेन-देन दिखाएँ",
+    "greeting": "नमस्ते, मैं आपका सहायक हूँ। अपने पैसों के बारे में पूछिए।",
+    "placeholder": "कुछ लिखें"
   },
   "security": {
     "appLock": "ऐप लॉक",

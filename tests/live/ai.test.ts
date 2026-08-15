@@ -9,7 +9,7 @@ import { gemini } from '@/lib/ai/gemini';
 import { toMicros } from '@/lib/money';
 
 const key = process.env.OSB_AI_KEY ?? '';
-const model = process.env.OSB_AI_MODEL ?? 'gemini-flash-lite-latest';
+const model = process.env.OSB_AI_MODEL ?? 'gemini-3.5-flash-lite';
 
 let seq = 0;
 

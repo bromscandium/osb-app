@@ -6,9 +6,10 @@ const SPAN = 2000;
 
 /**
  * Edge to edge stops the window shrinking for the keyboard, so anything
- * standing at the bottom has to step aside itself. The height Android reports
- * already counts the system bar, so the room left below is given back as the
- * bar rises rather than added to the lift.
+ * standing at the bottom has to step aside itself. It rises by the whole
+ * reported height and gives back the room it was holding for the system bar,
+ * which lands its lower edge on the keyboard rather than a bar's height above
+ * it.
  */
 export const useKeyboardLift = (footing: number) => {
   const insets = useSafeAreaInsets();
@@ -17,8 +18,8 @@ export const useKeyboardLift = (footing: number) => {
 
   return {
     lift: keyboard.interpolate({
-      inputRange: [0, resting, resting + SPAN],
-      outputRange: [0, 0, -SPAN],
+      inputRange: [0, SPAN],
+      outputRange: [0, -SPAN],
       extrapolate: 'clamp' as const,
     }),
     room: keyboard.interpolate({

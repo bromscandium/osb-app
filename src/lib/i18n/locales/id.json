@@ -551,7 +551,9 @@
     "clearChat": "Bersihkan obrolan",
     "clearChatHint": "Semua pesan hilang. Obrolan juga terhapus sendiri setelah sehari tidak dipakai.",
     "cited": "Transaksi",
-    "showAllCited_other": "Tampilkan semua {{count}} transaksi"
+    "showAllCited_other": "Tampilkan semua {{count}} transaksi",
+    "greeting": "Hai, saya asisten Anda. Tanyakan tentang uang Anda.",
+    "placeholder": "Ketik sesuatu"
   },
   "security": {
     "appLock": "Kunci aplikasi",

@@ -555,7 +555,9 @@
     "clearChatHint": "Alle Nachrichten verschwinden. Der Chat leert sich außerdem nach einem Tag ohne Nutzung.",
     "cited": "Transaktionen",
     "showAllCited_one": "{{count}} Transaktion anzeigen",
-    "showAllCited_other": "Alle {{count}} Transaktionen anzeigen"
+    "showAllCited_other": "Alle {{count}} Transaktionen anzeigen",
+    "greeting": "Hallo, ich bin dein Assistent. Frag mich nach deinem Geld.",
+    "placeholder": "Schreib etwas"
   },
   "security": {
     "appLock": "App-Sperre",

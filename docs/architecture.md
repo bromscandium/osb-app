@@ -43,9 +43,21 @@ on the next prebuild.
 Three things about that driver are easy to get wrong and cost data:
 
 **A path, not a URI.** `expo-file-system` reports a directory as
-`file:///…`; op-sqlite wants `/…`. Handing it the URI opens an empty database
-beside the real one, and the app then reads as though every transaction had
-vanished. `lib/db/location.ts` does the conversion and is tested.
+`file:///…`; op-sqlite wants `/…`. It strips the prefix itself and warns, so
+this is a guard rather than a fix, but the guard is cheap and the failure it
+guards against — a second, empty database beside the real one — reads as
+every transaction having vanished. `lib/db/location.ts` does the conversion
+and is tested.
+
+**The version has to match drizzle, not the registry.** op-sqlite 17.2.0
+changed `executeRaw` from returning rows to returning
+`{ rawRows, columnNames, … }`. `drizzle-orm` 0.45.2 indexes that result as an
+array, so on 17 and later the migration journal reads as empty, every
+migration re-runs, and the app stops at `CREATE TABLE` on a table that
+already exists. 16.2.2 is the last version whose shape drizzle understands;
+it supports the same SQLCipher flag and is built against React Native 0.86.
+Do not upgrade it without checking `executeRaw` against
+`drizzle-orm/op-sqlite/session.js` first.
 
 **The update hook fires once per row.** A Bluecoins import writing thousands
 of rows would re-run every watching query thousands of times, so

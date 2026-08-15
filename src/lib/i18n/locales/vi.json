@@ -551,7 +551,9 @@
     "clearChat": "Xóa cuộc trò chuyện",
     "clearChatHint": "Mọi tin nhắn sẽ mất. Cuộc trò chuyện cũng tự xóa sau một ngày không dùng.",
     "cited": "Giao dịch",
-    "showAllCited_other": "Hiện tất cả {{count}} giao dịch"
+    "showAllCited_other": "Hiện tất cả {{count}} giao dịch",
+    "greeting": "Chào bạn, tôi là trợ lý của bạn. Hãy hỏi về tiền của bạn.",
+    "placeholder": "Nhập gì đó"
   },
   "security": {
     "appLock": "Khoá ứng dụng",

@@ -559,7 +559,9 @@
     "cited": "Tranzacții",
     "showAllCited_one": "Arată {{count}} tranzacție",
     "showAllCited_few": "Arată toate cele {{count}} tranzacții",
-    "showAllCited_other": "Arată toate cele {{count}} de tranzacții"
+    "showAllCited_other": "Arată toate cele {{count}} de tranzacții",
+    "greeting": "Salut, sunt asistentul tău. Întreabă-mă despre banii tăi.",
+    "placeholder": "Scrie ceva"
   },
   "security": {
     "appLock": "Blocarea aplicației",

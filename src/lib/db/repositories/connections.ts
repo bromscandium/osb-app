@@ -127,6 +127,17 @@ export interface RecordOutcome {
   unlinked: number;
 }
 
+const chargedRate = (entry: ExternalTx): number | null => {
+  if (entry.accountAmount === undefined) return null;
+
+  const charged = Math.abs(Number(entry.accountAmount));
+  const spent = Math.abs(Number(entry.amount));
+
+  if (charged === 0 || spent === 0) return null;
+
+  return charged / spent;
+};
+
 export const recordExternal = async (
   connectionId: string,
   incoming: readonly ExternalTx[],
@@ -160,7 +171,7 @@ export const recordExternal = async (
       counterAccountId: null,
       categoryId: null,
       note: entry.description,
-      rate: null,
+      rate: chargedRate(entry),
       baseRate: null,
       received: null,
     };

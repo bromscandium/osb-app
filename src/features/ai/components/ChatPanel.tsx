@@ -2,13 +2,9 @@ import { useLiveQuery } from '@/lib/db/live';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, ScrollView, View } from 'react-native';
+import { Animated, Pressable, ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
-import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayBody } from '@/components/overlays/OverlayBody';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { SelectRow } from '@/components/rows/SelectRow';
 import { useToast } from '@/components/overlays/Toast';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -177,7 +173,11 @@ export const ChatPanel = () => {
         .map((row) => ({ id: row.id, name: row.name })),
       accounts: (accounts ?? [])
         .filter((row) => !row.archived)
-        .map((row) => ({ id: row.id, name: `${row.name} (${row.currency})` })),
+        .map((row) => ({
+          id: row.id,
+          name: `${row.name} (${row.currency})`,
+          kind: row.typeName ?? undefined,
+        })),
     };
 
     const asking = {
@@ -319,16 +319,12 @@ export const ChatPanel = () => {
     <View className="flex-1">
       <ScrollView
         ref={scroller}
-        className="flex-1"
+        className="flex-1 bg-primary/[0.04]"
         contentContainerClassName={LAYOUT.screen}
         onContentSizeChange={() =>
           scroller.current?.scrollToEnd({ animated: true })
         }
       >
-        <Text variant="caption" className="pb-3">
-          {t(MODE_HINTS[mode])}
-        </Text>
-
         {messages.map((message) => (
           <View
             key={message.id}
@@ -338,7 +334,7 @@ export const ChatPanel = () => {
             )}
           >
             <Card>
-              <Text>{message.text}</Text>
+              <Text selectable>{message.text}</Text>
 
               {message.from === 'assistant' && message.cited ? (
                 <CitedTransactions
@@ -357,6 +353,9 @@ export const ChatPanel = () => {
                       title:
                         message.draft.payee ??
                         message.draft.note ??
+                        (categories ?? []).find(
+                          (row) => row.id === message.draft?.categoryId,
+                        )?.name ??
                         t('transactions.view'),
                       categoryName:
                         (categories ?? []).find(
@@ -374,7 +373,10 @@ export const ChatPanel = () => {
                         (accounts ?? []).find(
                           (row) => row.id === message.draft?.accountId,
                         )?.name ?? null,
-                      amount: microsFromRaw(message.draft.amount),
+                      amount: signedAmount(
+                        message.draft.type,
+                        message.draft.amount,
+                      ),
                       currency: message.draft.currency,
                       note: message.draft.note,
                     }}
@@ -426,64 +428,88 @@ export const ChatPanel = () => {
         ) : null}
 
         {messages.length === 0 ? (
-          <Text variant="caption">{t('ai.chatEmpty')}</Text>
+          <View className="flex-1 items-center justify-center py-16">
+            <Icon name="Bot" size={40} color={theme.mutedForeground} />
+            <Text variant="label" className="pt-3 text-center">
+              {t('ai.greeting')}
+            </Text>
+          </View>
         ) : null}
       </ScrollView>
 
       <Animated.View
         style={{ paddingBottom: room, transform: [{ translateY: lift }] }}
         className={cn(
-          'flex-row items-end gap-2 border-t border-border bg-background pt-2',
+          'border-t border-border bg-background pt-2',
           LAYOUT.screenX,
         )}
       >
-        <View className="flex-1">
-          <Input
-            value={said}
-            multiline
-            placeholder={t(
-              sendsDigest(mode) ? 'ai.askPlaceholder' : 'ai.entryPlaceholder',
-            )}
-            onChangeText={setSaid}
-          />
-        </View>
-
-        <Button
-          variant="outline"
-          size="icon"
-          accessibilityLabel={t(MODE_LABELS[mode])}
-          onPress={() => setPickingMode(true)}
-        >
-          <Icon name={MODE_ICONS[mode]} size={18} color={theme.foreground} />
-        </Button>
-
-        <Button
-          label={busy ? t('ai.thinking') : t('ai.send')}
-          disabled={busy || said.trim().length === 0}
-          onPress={() => void send()}
+        <View
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: '100%',
+            height: 1200,
+          }}
+          className="bg-background"
         />
-      </Animated.View>
 
-      <Overlay visible={pickingMode} onClose={() => setPickingMode(false)}>
-        <OverlayTitle>{t('ai.mode')}</OverlayTitle>
-
-        <OverlayBody>
-          <View>
+        {pickingMode ? (
+          <View className="mb-2 self-end rounded-lg border border-border bg-card">
             {chatModes.map((value) => (
-              <SelectRow
+              <Pressable
                 key={value}
-                name={t(MODE_LABELS[value])}
-                subtitle={t(MODE_HINTS[value])}
-                selected={value === mode}
+                accessibilityRole="button"
+                accessibilityState={{ selected: value === mode }}
                 onPress={() => {
                   setMode(value);
                   setPickingMode(false);
                 }}
-              />
+                className="px-4 py-3 active:opacity-70"
+              >
+                <Text
+                  variant="label"
+                  tone={value === mode ? 'primary' : undefined}
+                >
+                  {t(MODE_LABELS[value])}
+                </Text>
+                <Text variant="caption" className="max-w-64">
+                  {t(MODE_HINTS[value])}
+                </Text>
+              </Pressable>
             ))}
           </View>
-        </OverlayBody>
-      </Overlay>
+        ) : null}
+
+        <View className="flex-row items-end gap-2">
+          <View className="flex-1">
+            <Input
+              value={said}
+              multiline
+              placeholder={t(
+                sendsDigest(mode) ? 'ai.askPlaceholder' : 'ai.entryPlaceholder',
+              )}
+              onChangeText={setSaid}
+            />
+          </View>
+
+          <Button
+            variant="outline"
+            size="icon"
+            accessibilityLabel={t(MODE_LABELS[mode])}
+            onPress={() => setPickingMode(true)}
+          >
+            <Icon name={MODE_ICONS[mode]} size={18} color={theme.foreground} />
+          </Button>
+
+          <Button
+            label={busy ? t('ai.thinking') : t('ai.send')}
+            disabled={busy || said.trim().length === 0}
+            onPress={() => void send()}
+          />
+        </View>
+      </Animated.View>
     </View>
   );
 };

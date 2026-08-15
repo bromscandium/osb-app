@@ -50,9 +50,9 @@ export const gemini: AiVendor = {
   displayName: 'Google Gemini',
   keySlot: 'ai.gemini',
   models: [
-    'gemini-flash-lite-latest',
-    'gemini-flash-latest',
-    'gemini-pro-latest',
+    'gemini-3.5-flash-lite',
+    'gemini-3.7-flash',
+    'gemini-3.1-pro-preview',
   ],
 
   ask: async (key, model, request) => {

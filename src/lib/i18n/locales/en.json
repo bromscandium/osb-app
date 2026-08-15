@@ -555,7 +555,9 @@
     "clearChatHint": "Every message goes. The chat also clears itself after a day unused.",
     "cited": "Transactions",
     "showAllCited_one": "Show {{count}} transaction",
-    "showAllCited_other": "Show all {{count}} transactions"
+    "showAllCited_other": "Show all {{count}} transactions",
+    "greeting": "Hi, I'm your assistant. Ask me about your money.",
+    "placeholder": "Type something"
   },
   "security": {
     "appLock": "App lock",

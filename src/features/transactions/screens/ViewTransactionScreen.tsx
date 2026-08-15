@@ -9,11 +9,10 @@ import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
 import { Confirm } from '@/components/overlays/Confirm';
 import { EmptyState } from '@/components/states/EmptyState';
-import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { DetailList } from '@/features/transactions/components/DetailList';
 import { TransactionCard } from '@/features/transactions/components/TransactionCard';
-import { detailsOf } from '@/features/transactions/domain/details';
+import { detailsOf, rateLine } from '@/features/transactions/domain/details';
 import { useLiveData } from '@/hooks/useLiveData';
 import {
   deleteTransaction,
@@ -34,6 +33,7 @@ const ViewTransactionScreen = () => {
   const theme = useTheme();
 
   const [removing, setRemoving] = useState(false);
+  const [flipped, setFlipped] = useState(false);
 
   const { data: rows } = useLiveData(
     () => transactionQuery(id),
@@ -87,6 +87,21 @@ const ViewTransactionScreen = () => {
 
   const tagNames = (tagRows ?? []).map((entry) => entry.name).join(', ');
 
+  const accountCurrency =
+    (accounts ?? []).find((account) => account.id === row.accountId)
+      ?.currency ?? null;
+
+  const charged = row.accountAmount === null ? 0 : Math.abs(row.accountAmount);
+  const spent = Math.abs(row.amount);
+
+  const accountRate =
+    accountCurrency === null ||
+    accountCurrency === row.currency ||
+    charged === 0 ||
+    spent === 0
+      ? null
+      : charged / spent;
+
   const details = detailsOf({
     ownAmount: formatUnsigned(own, row.currency, { locale: i18n.language }),
     baseAmount:
@@ -99,7 +114,15 @@ const ViewTransactionScreen = () => {
         : formatUnsigned(microsFromRaw(row.counterAmount), row.currency, {
             locale: i18n.language,
           }),
-    rate: row.fxRate === 1 ? null : row.fxRate.toString(),
+    rate:
+      accountRate === null
+        ? null
+        : rateLine(
+            row.currency,
+            accountCurrency ?? baseCurrency,
+            accountRate,
+            flipped,
+          ),
     account: named(row.accountId),
     counterAccount: named(row.counterAccountId),
     category,
@@ -124,14 +147,25 @@ const ViewTransactionScreen = () => {
       back
       title={t('transactions.view')}
       action={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('common.edit')}
-          onPress={() => router.push(`/transaction/edit/${row.id}`)}
-          className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-        >
-          <Icon name="Pencil" size={20} color={theme.mutedForeground} />
-        </Pressable>
+        <View className="flex-row items-center">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.edit')}
+            onPress={() => router.push(`/transaction/edit/${row.id}`)}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon name="Pencil" size={20} color={theme.mutedForeground} />
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.delete')}
+            onPress={() => setRemoving(true)}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon name="Trash2" size={20} color={theme.destructive} />
+          </Pressable>
+        </View>
       }
     >
       <Confirm
@@ -169,14 +203,13 @@ const ViewTransactionScreen = () => {
         </Card>
 
         <Card>
-          <DetailList rows={details} />
+          <DetailList
+            rows={details}
+            onPressRow={(id) => {
+              if (id === 'rate') setFlipped((was) => !was);
+            }}
+          />
         </Card>
-
-        <Button
-          variant="destructive"
-          label={t('common.delete')}
-          onPress={() => setRemoving(true)}
-        />
       </Stack>
     </Screen>
   );

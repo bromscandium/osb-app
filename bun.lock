@@ -7,7 +7,7 @@
       "dependencies": {
         "@noble/ciphers": "^2.3.0",
         "@noble/hashes": "^2.3.0",
-        "@op-engineering/op-sqlite": "^18.0.0",
+        "@op-engineering/op-sqlite": "16.2.2",
         "@tanstack/react-query": "^5.101.4",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
@@ -514,7 +514,7 @@
 
     "@nolyfill/is-core-module": ["@nolyfill/is-core-module@1.0.39", "", {}, "sha512-nn5ozdjYQpUCZlWGuxcJY/KpxkWQs4DcbMCmKojjyrYDEAGy4Ce19NN4v5MduafTwJlbKc99UA8YhSVqq9yPZA=="],
 
-    "@op-engineering/op-sqlite": ["@op-engineering/op-sqlite@18.0.0", "", { "peerDependencies": { "@sqlite.org/sqlite-wasm": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["@sqlite.org/sqlite-wasm"] }, "sha512-N8JFikyyk/bZHE10ejZqXbCd+1Hu/wIhFwshj4gHqqrrAfRDdFQ59inrSKDfhU7RonjMhYbkhd2FnP/ZeraceQ=="],
+    "@op-engineering/op-sqlite": ["@op-engineering/op-sqlite@16.2.2", "", { "peerDependencies": { "@sqlite.org/sqlite-wasm": "*", "react": "*", "react-native": "*" }, "optionalPeers": ["@sqlite.org/sqlite-wasm"] }, "sha512-nVz90KLaYvSmmdF82LBKgJvORIgDE+71V0VTqO30WuUHilbAgnmgnKeZ4RX6I4/pB0suxYBVDDwytjA8fyyKpw=="],
 
     "@oxc-parser/binding-android-arm-eabi": ["@oxc-parser/binding-android-arm-eabi@0.143.0", "", { "os": "android", "cpu": "arm" }, "sha512-n9uozULWflPqBtdmI8lAabLqGKNgLVNN0ZH8HfgCwpKGNtzRzauB76jTiW/3YLkcA7N1zskpi9GdVnZuu1SAvg=="],
 

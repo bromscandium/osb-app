@@ -24,6 +24,7 @@ interface ExternalTx {
   accountExternalId: string;
   amount: Micros;
   currency: string;
+  accountAmount?: Micros;
   occurredAt: string;
   description: string;
   merchant?: string;
@@ -45,6 +46,12 @@ interface ExternalTx {
   positive amounts with a separate direction field converts here, not later.
 - **`currency` is the transaction currency**, not the account currency. They
   differ on foreign spending, and conflating them silently corrupts totals.
+- **`accountAmount` carries what the account was actually charged**, in the
+  account's own currency, whenever the provider reports both figures. A card
+  in hryvnia paying five dollars is charged a hryvnia sum at the bank's rate,
+  not at ours. Dropping that number means the rate is recomputed later from a
+  table, which is the mistake frozen rates exist to prevent. Omit the field
+  only when the provider genuinely reports one figure.
 - **`occurredAt` is ISO-8601 UTC.** Providers returning epoch seconds or local
   time convert before returning.
 - **`raw` is preserved verbatim.** It is what makes a parsing bug fixable

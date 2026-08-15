@@ -10,6 +10,7 @@ import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
+import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { ChatPanel } from '@/features/ai/components/ChatPanel';
@@ -91,6 +92,13 @@ const AiScreen = () => {
                 {t('settings.aiKeyHint')}
               </Text>
             </Section>
+
+            <Button
+              variant="destructive"
+              label={t('ai.clearChat')}
+              disabled={!anyMessages}
+              onPress={() => setClearing(true)}
+            />
           </Stack>
         </ScrollArea>
       </TabPager>

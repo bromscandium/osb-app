@@ -1,27 +1,42 @@
-const rows: unknown[] = [];
+import type { Scalar } from '@op-engineering/op-sqlite';
 
-const statement = {
-  rows,
-  rowsAffected: 0,
+const EMPTY_ROWS: Record<string, Scalar>[] = [];
+const EMPTY_RAW: Scalar[][] = [];
+
+const result = () => ({
   insertId: undefined,
-};
+  rowsAffected: 0,
+  rows: EMPTY_ROWS,
+  columnNames: [] as string[],
+});
 
-export const open = () => ({
-  execute: () => Promise.resolve(statement),
-  executeSync: () => statement,
-  executeRaw: () => Promise.resolve([]),
+const handle = () => ({
+  execute: () => Promise.resolve(result()),
+  executeSync: () => result(),
+  executeAsync: () => Promise.resolve(result()),
+  executeRaw: () => Promise.resolve(EMPTY_RAW),
+  executeRawSync: () => EMPTY_RAW,
+  executeRawAsync: () => Promise.resolve(EMPTY_RAW),
+  executeBatch: () => Promise.resolve({ rowsAffected: 0 }),
   transaction: (run: (tx: unknown) => unknown) => Promise.resolve(run({})),
   updateHook: () => undefined,
   commitHook: () => undefined,
   rollbackHook: () => undefined,
-  prepareStatement: () => ({ execute: () => Promise.resolve(statement) }),
+  prepareStatement: () => ({
+    bind: () => undefined,
+    execute: () => Promise.resolve(result()),
+  }),
   close: () => undefined,
   delete: () => undefined,
+  attach: () => undefined,
+  detach: () => undefined,
+  getDbPath: () => '/tmp/osb-test.db',
 });
 
-export const openSync = open;
-export const openRemote = open;
-export const openAsync = () => Promise.resolve(open());
+export const open = handle;
+export const openSync = handle;
+export const openRemote = handle;
+export const openAsync = () => Promise.resolve(handle());
 
 export const ANDROID_DATABASE_PATH = '/data/data/test/databases';
 export const ANDROID_FILES_PATH = '/data/data/test/files';

@@ -563,7 +563,9 @@
     "showAllCited_one": "Показати {{count}} транзакцію",
     "showAllCited_few": "Показати всі {{count}} транзакції",
     "showAllCited_many": "Показати всі {{count}} транзакцій",
-    "showAllCited_other": "Показати всі {{count}} транзакції"
+    "showAllCited_other": "Показати всі {{count}} транзакції",
+    "greeting": "Привіт, я твій асистент. Запитай мене про свої гроші.",
+    "placeholder": "Напиши щось"
   },
   "security": {
     "appLock": "Блокування застосунку",

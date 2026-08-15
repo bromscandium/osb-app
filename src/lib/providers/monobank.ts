@@ -116,6 +116,9 @@ export const readStatement = (
         accountExternalId: account,
         amount,
         currency,
+        ...(usesOperation && operationCurrency !== accountCurrency
+          ? { accountAmount: fromMinorUnits(accountAmount, accountCurrency) }
+          : {}),
         occurredAt: new Date(seconds * SECOND_MS).toISOString(),
         description:
           text(entry.description) ?? text(entry.comment) ?? merchant ?? id,

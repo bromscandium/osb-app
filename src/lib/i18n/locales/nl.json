@@ -555,7 +555,9 @@
     "clearChatHint": "Alle berichten verdwijnen. De chat wist zichzelf ook na een dag zonder gebruik.",
     "cited": "Transacties",
     "showAllCited_one": "{{count}} transactie tonen",
-    "showAllCited_other": "Alle {{count}} transacties tonen"
+    "showAllCited_other": "Alle {{count}} transacties tonen",
+    "greeting": "Hoi, ik ben je assistent. Vraag me iets over je geld.",
+    "placeholder": "Typ iets"
   },
   "security": {
     "appLock": "Appvergrendeling",

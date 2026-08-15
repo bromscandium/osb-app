@@ -555,7 +555,9 @@
     "clearChatHint": "Alla meddelanden försvinner. Chatten rensas också av sig själv efter en dag utan användning.",
     "cited": "Transaktioner",
     "showAllCited_one": "Visa {{count}} transaktion",
-    "showAllCited_other": "Visa alla {{count}} transaktioner"
+    "showAllCited_other": "Visa alla {{count}} transaktioner",
+    "greeting": "Hej, jag är din assistent. Fråga mig om dina pengar.",
+    "placeholder": "Skriv något"
   },
   "security": {
     "appLock": "Applås",

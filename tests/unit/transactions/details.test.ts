@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import {
   detailsOf,
+  rateLine,
   type DetailSource,
 } from '@/features/transactions/domain/details';
 
@@ -67,5 +68,25 @@ describe('the fields shown for one transaction', () => {
       expect(row.label.length).toBeGreaterThan(0);
       expect(row.icon.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('the rate a transaction was charged at', () => {
+  it('reads as one unit of the currency spent', () => {
+    expect(rateLine('USD', 'UAH', 44.83, false)).toBe('1 USD = 44.83 UAH');
+  });
+
+  it('turns round when asked, so the other side reads plainly', () => {
+    expect(rateLine('USD', 'UAH', 44.83, true)).toBe('1 UAH = 0.0223 USD');
+  });
+
+  it('stops at four decimals rather than printing the whole float', () => {
+    const shown = rateLine('EUR', 'UAH', 1 / 3, false);
+
+    expect(shown).toBe('1 EUR = 0.3333 UAH');
+  });
+
+  it('drops trailing zeros instead of padding to four', () => {
+    expect(rateLine('EUR', 'USD', 1.5, false)).toBe('1 EUR = 1.5 USD');
   });
 });
