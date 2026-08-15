@@ -5,6 +5,7 @@ const LIMITS = {
   'org.gradle.workers.max': '4',
   'kotlin.daemon.jvmargs': '-Xmx1024m',
   'org.gradle.parallel': 'false',
+  'org.gradle.caching': 'true',
 };
 
 const withBuildMemory = (config) =>
