@@ -142,11 +142,7 @@ const EditTransactionScreen = () => {
         tagIds={tagIds}
         onTagsChange={setTagIds}
         below={
-          <AttachmentStrip
-            photos={photos.photos}
-            onAdd={photos.add}
-            onRemove={photos.remove}
-          />
+          <AttachmentStrip photos={photos.photos} onRemove={photos.remove} />
         }
         onSubmit={async (values, payeeName) => {
           await updateTransaction(

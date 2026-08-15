@@ -12,6 +12,7 @@ import { GridPickerField } from '@/components/fields/GridPickerField';
 import { RateField } from '@/components/fields/RateField';
 import { PickerField } from '@/components/fields/PickerField';
 import { TagField } from '@/components/fields/TagField';
+import { useTheme } from '@/lib/theme';
 import type { TagOption } from '@/hooks/useLedgerOptions';
 import { createTag } from '@/lib/db/repositories/tags';
 import { requiresCategory, requiresCounterAccount } from '../domain/draft';
@@ -70,6 +71,7 @@ export const TransactionDetailFields = ({
   onPayeeBlur,
 }: Props) => {
   const { t, i18n } = useTranslation();
+  const theme = useTheme();
   const router = useRouter();
   const toast = useToast();
 
@@ -270,7 +272,7 @@ export const TransactionDetailFields = ({
             accessibilityLabel={t('transactions.addPhoto')}
             onPress={onAttach}
           >
-            <Icon name="Paperclip" size={18} />
+            <Icon name="Paperclip" size={18} color={theme.foreground} />
           </Button>
         ) : null}
       </View>
