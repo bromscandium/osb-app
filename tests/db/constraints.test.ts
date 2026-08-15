@@ -227,3 +227,78 @@ describe('defaults', () => {
     expect(row?.amount).toBe(-85_000_000);
   });
 });
+
+describe('linking a bank account to one of your own', () => {
+  const bank = async () => {
+    const { db, accountId } = await setup();
+
+    const connectionId = crypto.randomUUID();
+    await db.insert(connections).values({
+      id: connectionId,
+      providerId: 'monobank',
+      label: 'Monobank',
+    });
+
+    const second = crypto.randomUUID();
+    await db.insert(accounts).values({
+      id: second,
+      name: 'Another account',
+      typeId: (await db.select().from(accounts).limit(1))[0]!.typeId,
+      currency: 'UAH',
+    });
+
+    return { db, connectionId, first: accountId, second };
+  };
+
+  it('lets many accounts stay unlinked at once', async () => {
+    const { db } = await bank();
+
+    const rows = await db.select().from(accounts);
+
+    expect(rows.length).toBe(2);
+    expect(rows.every((row) => row.externalId === null)).toBe(true);
+  });
+
+  it('refuses two accounts holding the same bank account', async () => {
+    const { db, connectionId, first, second } = await bank();
+
+    await db
+      .update(accounts)
+      .set({ connectionId, externalId: 'acc-1' })
+      .where(eq(accounts.id, first));
+
+    await expectRejection(() =>
+      db
+        .update(accounts)
+        .set({ connectionId, externalId: 'acc-1' })
+        .where(eq(accounts.id, second)),
+    );
+  });
+
+  it('moves the link when the old holder lets go first', async () => {
+    const { db, connectionId, first, second } = await bank();
+
+    await db
+      .update(accounts)
+      .set({ connectionId, externalId: 'acc-1' })
+      .where(eq(accounts.id, first));
+
+    await db
+      .update(accounts)
+      .set({ connectionId: null, externalId: null })
+      .where(eq(accounts.externalId, 'acc-1'));
+
+    await db
+      .update(accounts)
+      .set({ connectionId, externalId: 'acc-1' })
+      .where(eq(accounts.id, second));
+
+    const held = await db
+      .select()
+      .from(accounts)
+      .where(eq(accounts.externalId, 'acc-1'));
+
+    expect(held.length).toBe(1);
+    expect(held[0]?.id).toBe(second);
+  });
+});

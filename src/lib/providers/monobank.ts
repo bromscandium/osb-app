@@ -151,6 +151,27 @@ export const statementWindows = (range: DateRange): DateRange[] => {
 const seconds = (iso: string): number =>
   Math.floor(Date.parse(iso) / SECOND_MS);
 
+const described = async (response: Response): Promise<string | undefined> => {
+  try {
+    const body: unknown = await response.json();
+
+    if (
+      typeof body === 'object' &&
+      body !== null &&
+      'errorDescription' in body
+    ) {
+      return (
+        text((body as { errorDescription?: unknown }).errorDescription) ??
+        undefined
+      );
+    }
+  } catch {
+    return undefined;
+  }
+
+  return undefined;
+};
+
 const call = async (
   path: string,
   token: string,
@@ -166,13 +187,17 @@ const call = async (
     );
   }
 
-  if (response.status === 401 || response.status === 403) {
-    return failed('credentials');
+  if (!response.ok) {
+    const reason = await described(response);
+
+    if (response.status === 401 || response.status === 403) {
+      return failed('credentials', reason);
+    }
+
+    if (response.status === 429) return failed('rateLimited', reason);
+
+    return failed('network', reason ?? String(response.status));
   }
-
-  if (response.status === 429) return failed('rateLimited');
-
-  if (!response.ok) return failed('network', String(response.status));
 
   try {
     return succeeded(await response.json());

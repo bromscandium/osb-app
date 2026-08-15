@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -35,6 +35,11 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import type { ExternalAccount } from '@/lib/providers/types';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
+import {
+  forgetReported,
+  readReported,
+  rememberReported,
+} from '@/features/banks/domain/reported';
 import { AccountLinkOverlay } from './AccountLinkOverlay';
 
 export interface ConnectionRow {
@@ -59,12 +64,24 @@ export const ConnectionCard = ({ connection }: Props) => {
   const institution = institutionById(connection.institutionId);
 
   const { data: linked } = useLiveQuery(linkedAccountsQuery(connection.id));
-  const { data: own } = useLiveQuery(accountListQuery);
+  const { data: own } = useLiveQuery(accountListQuery());
 
   const [busy, setBusy] = useState(false);
   const [reported, setReported] = useState<ExternalAccount[] | null>(null);
   const [linking, setLinking] = useState<ExternalAccount | null>(null);
   const [removing, setRemoving] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+
+    void readReported(connection.id).then((held) => {
+      if (alive && held && held.length > 0) setReported(held);
+    });
+
+    return () => {
+      alive = false;
+    };
+  }, [connection.id]);
 
   const credentials = async (): Promise<Record<string, string> | null> => {
     const state = await readCredentials(connection.id, connection.providerId);
@@ -83,6 +100,9 @@ export const ConnectionCard = ({ connection }: Props) => {
     return null;
   };
 
+  const said = (kind: keyof typeof FAILURE_LABELS, detail?: string) =>
+    [t(FAILURE_LABELS[kind]), detail].filter(Boolean).join(' · ');
+
   const load = async () => {
     setBusy(true);
     const held = await credentials();
@@ -96,11 +116,12 @@ export const ConnectionCard = ({ connection }: Props) => {
     setBusy(false);
 
     if (!found.ok) {
-      toast(t(FAILURE_LABELS[found.error.kind]), 'error');
+      toast(said(found.error.kind, found.error.detail), 'error');
       return;
     }
 
     setReported(found.value);
+    await rememberReported(connection.id, found.value);
 
     if (found.value.length === 0) toast(t('connections.noAccountsReported'));
   };
@@ -129,7 +150,7 @@ export const ConnectionCard = ({ connection }: Props) => {
     setBusy(false);
 
     if (!report.ok) {
-      toast(t(FAILURE_LABELS[report.failure]), 'error');
+      toast(said(report.failure), 'error');
       return;
     }
 
@@ -221,7 +242,7 @@ export const ConnectionCard = ({ connection }: Props) => {
 
       <View className="pt-2">
         <Button
-          variant="ghost"
+          variant="destructive"
           label={t('connections.disconnect')}
           onPress={() => setRemoving(true)}
         />
@@ -232,11 +253,24 @@ export const ConnectionCard = ({ connection }: Props) => {
         accounts={own ?? []}
         onClose={() => setLinking(null)}
         onChoose={(accountId) => {
-          if (linking) {
-            void linkAccount(accountId, connection.id, linking.externalId);
-          }
-
+          const chosen = linking;
           setLinking(null);
+
+          if (!chosen) return;
+
+          void linkAccount(accountId, connection.id, chosen.externalId).then(
+            () => toast(t('connections.linked'), 'success'),
+            (error: unknown) =>
+              toast(
+                [
+                  t('connections.linkFailed'),
+                  error instanceof Error ? error.message : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
+                'error',
+              ),
+          );
         }}
       />
 
@@ -251,6 +285,7 @@ export const ConnectionCard = ({ connection }: Props) => {
         onConfirm={async () => {
           setRemoving(false);
           await forgetCredentials(connection.id);
+          await forgetReported(connection.id);
           await deleteConnection(connection.id);
         }}
       />
