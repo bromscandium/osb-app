@@ -332,7 +332,6 @@
     "passphraseWarning": "복구할 수 없습니다. 잃어버리면 백업도 사라집니다.",
     "nowSealed": "암호화된 사본 만들기",
     "rhythmTitle": "자동 사본",
-    "rhythmHint": "사본은 안드로이드가 앱을 깨울 때 만들어집니다. 그 일은 십오 분에 한 번보다 잦지 않고, 강제 종료 뒤에는 전혀 일어나지 않습니다. 이 간격은 하한이지 약속이 아닙니다.",
     "rhythmOn": "사본을 자동으로 만들기",
     "unit": {
       "hour": "시간",
@@ -375,7 +374,6 @@
     "syncNow": "지금 동기화",
     "syncing": "동기화 중…",
     "lastSynced": "마지막 {{when}}",
-    "neverSynced": "아직 동기화한 적 없음",
     "syncedNothing": "새로운 것 없음",
     "syncedSome": "{{written}}건 기록, {{skipped}}건은 이미 있었음",
     "syncedUnlinked": "{{unlinked}}건은 아직 연결되지 않은 계좌의 것입니다",
@@ -730,8 +728,6 @@
       "cloud": "클라우드"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -856,8 +852,6 @@
     "fieldUser": "사용자 이름",
     "fieldPassword": "비밀번호",
     "fieldToken": "액세스 토큰",
-    "hintWebdav": "어떤 WebDAV 서버든 됩니다. 주소는 서버가 WebDAV 엔드포인트라고 부르는 그것입니다.",
-    "hintNextcloud": "WebDAV를 통한 Nextcloud 또는 ownCloud. 본인 비밀번호 대신 앱 비밀번호를 쓰세요.",
     "hintDropbox": "Dropbox App Console에서 스스로 발급하는 토큰. 자기 폴더에만 닿습니다.",
     "hintDrive": "Google Drive는 OSB에 아직 없는 로그인을 요구합니다. WebDAV와 Dropbox는 오늘도 됩니다.",
     "services": "어디에 둘지",

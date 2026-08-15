@@ -335,7 +335,6 @@
     "passphraseWarning": "Nobody can recover this. Lose it and the copy is gone.",
     "nowSealed": "Make a sealed copy",
     "rhythmTitle": "Automatic copy",
-    "rhythmHint": "A copy is made when Android wakes the app, which it does no more often than every fifteen minutes and not at all after a force stop. The interval is a floor, not a promise.",
     "rhythmOn": "Make a copy automatically",
     "unit": {
       "hour": "Hours",
@@ -378,7 +377,6 @@
     "syncNow": "Sync now",
     "syncing": "Syncing…",
     "lastSynced": "Last synced {{when}}",
-    "neverSynced": "Never synced",
     "syncedNothing": "Nothing new",
     "syncedSome": "Recorded {{written}}, already had {{skipped}}",
     "syncedUnlinked": "{{unlinked}} belong to an account that is not linked yet",
@@ -738,8 +736,6 @@
       "cloud": "Cloud"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -866,8 +862,6 @@
     "fieldUser": "Username",
     "fieldPassword": "Password",
     "fieldToken": "Access token",
-    "hintWebdav": "Any WebDAV server. The address is the one your server calls the WebDAV endpoint.",
-    "hintNextcloud": "Nextcloud or ownCloud, over WebDAV. Use an app password rather than your own.",
     "hintDropbox": "A token you generate for yourself in the Dropbox App Console. It only reaches the app folder.",
     "hintDrive": "Google Drive needs a sign-in flow OSB does not have yet. WebDAV and Dropbox work today.",
     "services": "Where to keep it",

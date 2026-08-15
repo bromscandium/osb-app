@@ -335,7 +335,6 @@
     "passphraseWarning": "इसे वापस नहीं पाया जा सकता. खो गया तो कॉपी भी गई.",
     "nowSealed": "गुप्त प्रति बनाएँ",
     "rhythmTitle": "स्वचालित प्रति",
-    "rhythmHint": "प्रति तब बनती है जब एंड्रॉइड ऐप को जगाता है — पंद्रह मिनट में एक बार से ज़्यादा नहीं, और ज़बरन बंद करने के बाद बिल्कुल नहीं। यह अंतराल एक न्यूनतम है, वादा नहीं।",
     "rhythmOn": "प्रति अपने आप बनाएँ",
     "unit": {
       "hour": "घंटे",
@@ -378,7 +377,6 @@
     "syncNow": "अभी मिलाएँ",
     "syncing": "मिलाया जा रहा है…",
     "lastSynced": "पिछली बार {{when}}",
-    "neverSynced": "अब तक कभी नहीं मिलाया",
     "syncedNothing": "कुछ नया नहीं",
     "syncedSome": "{{written}} दर्ज हुए, {{skipped}} पहले से थे",
     "syncedUnlinked": "{{unlinked}} ऐसे खाते के हैं जो अभी जुड़ा नहीं है",
@@ -738,8 +736,6 @@
       "cloud": "क्लाउड"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -866,8 +862,6 @@
     "fieldUser": "उपयोगकर्ता नाम",
     "fieldPassword": "पासवर्ड",
     "fieldToken": "पहुँच टोकन",
-    "hintWebdav": "कोई भी WebDAV सर्वर। पता वही है जिसे आपका सर्वर WebDAV बिंदु कहता है।",
-    "hintNextcloud": "WebDAV से Nextcloud या ownCloud। अपना नहीं, ऐप का पासवर्ड इस्तेमाल करें।",
     "hintDropbox": "Dropbox App Console में आप अपने लिए जो टोकन बनाते हैं। वह सिर्फ़ अपने ही फ़ोल्डर तक पहुँचता है।",
     "hintDrive": "Google Drive को ऐसा साइन-इन चाहिए जो OSB में अभी नहीं है। WebDAV और Dropbox आज ही चलते हैं।",
     "services": "कहाँ रखना है",

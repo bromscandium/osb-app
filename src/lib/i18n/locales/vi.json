@@ -332,7 +332,6 @@
     "passphraseWarning": "Không thể khôi phục. Mất mật khẩu là mất bản sao.",
     "nowSealed": "Tạo bản sao đã mã hoá",
     "rhythmTitle": "Bản sao tự động",
-    "rhythmHint": "Bản sao được tạo khi Android đánh thức ứng dụng, và điều đó không xảy ra dày hơn mười lăm phút một lần, còn sau khi buộc dừng thì không xảy ra nữa. Khoảng cách này là mức sàn, không phải lời hứa.",
     "rhythmOn": "Tự động tạo bản sao",
     "unit": {
       "hour": "Giờ",
@@ -375,7 +374,6 @@
     "syncNow": "Đồng bộ ngay",
     "syncing": "Đang đồng bộ…",
     "lastSynced": "Lần cuối {{when}}",
-    "neverSynced": "Chưa từng đồng bộ",
     "syncedNothing": "Không có gì mới",
     "syncedSome": "Đã ghi {{written}}, đã có sẵn {{skipped}}",
     "syncedUnlinked": "{{unlinked}} thuộc về tài khoản chưa được liên kết",
@@ -730,8 +728,6 @@
       "cloud": "Đám mây"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -856,8 +852,6 @@
     "fieldUser": "Tên đăng nhập",
     "fieldPassword": "Mật khẩu",
     "fieldToken": "Token truy cập",
-    "hintWebdav": "Bất kỳ máy chủ WebDAV nào. Địa chỉ là cái mà máy chủ của bạn gọi là điểm cuối WebDAV.",
-    "hintNextcloud": "Nextcloud hoặc ownCloud qua WebDAV. Hãy dùng mật khẩu ứng dụng, đừng dùng mật khẩu của chính bạn.",
     "hintDropbox": "Một token bạn tự tạo trong Dropbox App Console. Nó chỉ chạm tới thư mục của chính nó.",
     "hintDrive": "Google Drive cần một luồng đăng nhập mà OSB chưa có. WebDAV và Dropbox thì đã dùng được ngay hôm nay.",
     "services": "Cất ở đâu",

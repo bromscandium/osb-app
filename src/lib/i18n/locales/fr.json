@@ -338,7 +338,6 @@
     "passphraseWarning": "Il est irrécupérable. Perdu, la copie est perdue.",
     "nowSealed": "Faire une copie chiffrée",
     "rhythmTitle": "Copie automatique",
-    "rhythmHint": "Une copie se fait quand Android réveille l’application, ce qu’il ne fait pas plus d’une fois par quart d’heure, et plus du tout après un arrêt forcé. L’intervalle est un plancher, pas une promesse.",
     "rhythmOn": "Faire une copie automatiquement",
     "unit": {
       "hour": "Heures",
@@ -381,7 +380,6 @@
     "syncNow": "Synchroniser",
     "syncing": "Synchronisation…",
     "lastSynced": "Dernière fois {{when}}",
-    "neverSynced": "Jamais synchronisé",
     "syncedNothing": "Rien de nouveau",
     "syncedSome": "{{written}} enregistrées, {{skipped}} déjà présentes",
     "syncedUnlinked": "{{unlinked}} appartiennent à un compte pas encore lié",
@@ -746,8 +744,6 @@
       "cloud": "Nuage"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -876,8 +872,6 @@
     "fieldUser": "Nom d’utilisateur",
     "fieldPassword": "Mot de passe",
     "fieldToken": "Jeton d’accès",
-    "hintWebdav": "N’importe quel serveur WebDAV. L’adresse est celle que votre serveur appelle le point WebDAV.",
-    "hintNextcloud": "Nextcloud ou ownCloud via WebDAV. Utilisez un mot de passe d’application, pas le vôtre.",
     "hintDropbox": "Un jeton que vous créez vous-même dans la console Dropbox. Il n’atteint que son propre dossier.",
     "hintDrive": "Google Drive demande une connexion qu’OSB n’a pas encore. WebDAV et Dropbox marchent déjà.",
     "services": "Où le garder",

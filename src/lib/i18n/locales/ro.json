@@ -338,7 +338,6 @@
     "passphraseWarning": "Nu poate fi recuperată. Dacă o pierzi, pierzi copia.",
     "nowSealed": "Fă o copie criptată",
     "rhythmTitle": "Copie automată",
-    "rhythmHint": "O copie se face când Android trezește aplicația, iar asta nu se întâmplă mai des de o dată la un sfert de oră și deloc după o oprire forțată. Intervalul e o limită de jos, nu o promisiune.",
     "rhythmOn": "Fă o copie automat",
     "unit": {
       "hour": "Ore",
@@ -381,7 +380,6 @@
     "syncNow": "Sincronizează acum",
     "syncing": "Se sincronizează…",
     "lastSynced": "Ultima dată {{when}}",
-    "neverSynced": "Niciodată sincronizat",
     "syncedNothing": "Nimic nou",
     "syncedSome": "Înregistrate {{written}}, existau deja {{skipped}}",
     "syncedUnlinked": "{{unlinked}} aparțin unui cont care încă nu e legat",
@@ -746,8 +744,6 @@
       "cloud": "Cloud"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -876,8 +872,6 @@
     "fieldUser": "Nume de utilizator",
     "fieldPassword": "Parolă",
     "fieldToken": "Token de acces",
-    "hintWebdav": "Orice server WebDAV. Adresa e cea pe care serverul tău o numește punct WebDAV.",
-    "hintNextcloud": "Nextcloud sau ownCloud prin WebDAV. Folosește o parolă de aplicație, nu pe a ta.",
     "hintDropbox": "Un token pe care ți-l creezi singur în Dropbox App Console. Ajunge doar la propriul folder.",
     "hintDrive": "Google Drive cere o autentificare pe care OSB încă nu o are. WebDAV și Dropbox merg deja azi.",
     "services": "Unde să stea",

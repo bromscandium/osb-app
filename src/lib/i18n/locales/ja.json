@@ -332,7 +332,6 @@
     "passphraseWarning": "復元できません。失えばコピーも失われます。",
     "nowSealed": "暗号化したコピーを作る",
     "rhythmTitle": "自動コピー",
-    "rhythmHint": "コピーは Android がアプリを起こしたときに作られます。それは十五分に一度より頻繁には起こらず、強制停止のあとは一度も起こりません。この間隔は下限であって、約束ではありません。",
     "rhythmOn": "コピーを自動で作る",
     "unit": {
       "hour": "時間",
@@ -375,7 +374,6 @@
     "syncNow": "今すぐ同期",
     "syncing": "同期中…",
     "lastSynced": "最終 {{when}}",
-    "neverSynced": "まだ同期していません",
     "syncedNothing": "新しいものはありません",
     "syncedSome": "{{written}} 件を記録、{{skipped}} 件はすでにありました",
     "syncedUnlinked": "{{unlinked}} 件はまだ紐づいていない口座のものです",
@@ -730,8 +728,6 @@
       "cloud": "クラウド"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -856,8 +852,6 @@
     "fieldUser": "ユーザー名",
     "fieldPassword": "パスワード",
     "fieldToken": "アクセストークン",
-    "hintWebdav": "任意の WebDAV サーバー。アドレスは、そのサーバーが WebDAV のエンドポイントと呼んでいるものです。",
-    "hintNextcloud": "WebDAV 経由の Nextcloud または ownCloud。自分のパスワードではなくアプリパスワードを使ってください。",
     "hintDropbox": "Dropbox App Console で自分用に発行するトークン。自分のフォルダーにしか届きません。",
     "hintDrive": "Google Drive は OSB にまだないサインインを必要とします。WebDAV と Dropbox は今日から使えます。",
     "services": "どこに置くか",

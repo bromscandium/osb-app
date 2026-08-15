@@ -335,7 +335,6 @@
     "passphraseWarning": "Nem állítható vissza. Ha elveszik, a mentés is elveszik.",
     "nowSealed": "Titkosított másolat készítése",
     "rhythmTitle": "Automatikus másolat",
-    "rhythmHint": "A másolat akkor készül, amikor az Android felébreszti az alkalmazást — negyedóránként legfeljebb egyszer, kényszerített leállítás után pedig soha. Az időköz alsó határ, nem ígéret.",
     "rhythmOn": "Készüljön másolat automatikusan",
     "unit": {
       "hour": "Órák",
@@ -378,7 +377,6 @@
     "syncNow": "Szinkronizálás most",
     "syncing": "Szinkronizálás…",
     "lastSynced": "Legutóbb {{when}}",
-    "neverSynced": "Még nem volt szinkron",
     "syncedNothing": "Semmi új",
     "syncedSome": "Rögzítve {{written}}, már megvolt {{skipped}}",
     "syncedUnlinked": "{{unlinked}} olyan számlához tartozik, amely még nincs összekapcsolva",
@@ -738,8 +736,6 @@
       "cloud": "Felhő"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -866,8 +862,6 @@
     "fieldUser": "Felhasználónév",
     "fieldPassword": "Jelszó",
     "fieldToken": "Hozzáférési token",
-    "hintWebdav": "Bármelyik WebDAV kiszolgáló. A cím az, amelyet a kiszolgálód WebDAV végpontnak nevez.",
-    "hintNextcloud": "Nextcloud vagy ownCloud WebDAV-on át. Alkalmazásjelszót használj, ne a sajátodat.",
     "hintDropbox": "Egy token, amit magadnak hozol létre a Dropbox App Console-ban. Csak a saját mappáját éri el.",
     "hintDrive": "A Google Drive olyan bejelentkezést kíván, amely az OSB-ben még nincs. A WebDAV és a Dropbox már ma működik.",
     "services": "Hol tartsuk",

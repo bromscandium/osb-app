@@ -23,13 +23,13 @@ export const FolderSection = () => {
   const refresh = () => queryClient.invalidateQueries({ queryKey: KEY });
 
   return (
-    <Section title={t('data.folderTitle')} hint={t('data.folderHint')}>
+    <Section title={t('data.folderTitle')}>
       <Stack gap="field">
-        <Text variant="caption">
-          {folder
-            ? t('data.folderChosen', { name: folderName(folder) })
-            : t('data.folderNone')}
-        </Text>
+        {folder ? (
+          <Text variant="caption">
+            {t('data.folderChosen', { name: folderName(folder) })}
+          </Text>
+        ) : null}
 
         <Button
           variant="outline"

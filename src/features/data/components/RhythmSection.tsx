@@ -95,8 +95,6 @@ export const RhythmSection = () => {
           }))}
         />
 
-        <Text variant="caption">{t('backup.rhythmHint')}</Text>
-
         {on ? (
           <Text variant="caption" tone={sealed ? 'muted' : 'destructive'}>
             {t(sealed ? 'backup.rhythmSealed' : 'backup.rhythmUnsealed')}

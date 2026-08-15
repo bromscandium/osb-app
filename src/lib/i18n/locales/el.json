@@ -335,7 +335,6 @@
     "passphraseWarning": "Δεν ανακτάται. Αν χαθεί, χάνεται και το αντίγραφο.",
     "nowSealed": "Δημιουργία κρυπτογραφημένου αντιγράφου",
     "rhythmTitle": "Αυτόματο αντίγραφο",
-    "rhythmHint": "Το αντίγραφο γίνεται όταν το Android ξυπνά την εφαρμογή, κάτι που δεν συμβαίνει συχνότερα από κάθε δεκαπέντε λεπτά και καθόλου μετά από βίαιη διακοπή. Το διάστημα είναι κατώτατο όριο, όχι υπόσχεση.",
     "rhythmOn": "Να γίνεται αντίγραφο αυτόματα",
     "unit": {
       "hour": "Ώρες",
@@ -378,7 +377,6 @@
     "syncNow": "Συγχρονισμός τώρα",
     "syncing": "Συγχρονισμός…",
     "lastSynced": "Τελευταία φορά {{when}}",
-    "neverSynced": "Δεν έγινε ποτέ συγχρονισμός",
     "syncedNothing": "Τίποτα νέο",
     "syncedSome": "Καταγράφηκαν {{written}}, υπήρχαν ήδη {{skipped}}",
     "syncedUnlinked": "{{unlinked}} ανήκουν σε λογαριασμό που δεν έχει συνδεθεί ακόμη",
@@ -738,8 +736,6 @@
       "cloud": "Νέφος"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -866,8 +862,6 @@
     "fieldUser": "Όνομα χρήστη",
     "fieldPassword": "Κωδικός",
     "fieldToken": "Διακριτικό πρόσβασης",
-    "hintWebdav": "Οποιοσδήποτε διακομιστής WebDAV. Η διεύθυνση είναι αυτή που ο διακομιστής σας ονομάζει σημείο WebDAV.",
-    "hintNextcloud": "Nextcloud ή ownCloud μέσω WebDAV. Χρησιμοποιήστε κωδικό εφαρμογής, όχι τον δικό σας.",
     "hintDropbox": "Ένα διακριτικό που φτιάχνετε μόνοι σας στο Dropbox App Console. Φτάνει μόνο στον δικό του φάκελο.",
     "hintDrive": "Το Google Drive θέλει σύνδεση που το OSB δεν έχει ακόμη. Το WebDAV και το Dropbox δουλεύουν ήδη σήμερα.",
     "services": "Πού θα μένει",

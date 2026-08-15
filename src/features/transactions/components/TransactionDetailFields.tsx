@@ -4,24 +4,20 @@ import { Pressable, View } from 'react-native';
 import { useToast } from '@/components/overlays/Toast';
 import { useTranslation } from 'react-i18next';
 
-import type { Option, OptionSection } from '@/components/choice/OptionList';
+import type { OptionSection } from '@/components/choice/OptionList';
 import { Icon } from '@/components/icons/Icon';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { Field } from '@/components/fields/Field';
 import { GridPickerField } from '@/components/fields/GridPickerField';
 import { RateField } from '@/components/fields/RateField';
-import { PickerField } from '@/components/fields/PickerField';
 import { TagField } from '@/components/fields/TagField';
 import { ToggleRow } from '@/components/rows/ToggleRow';
-import { Input } from '@/components/ui/Input';
 import { useTheme } from '@/lib/theme';
 import type { TagOption } from '@/hooks/useLedgerOptions';
 import { createTag } from '@/lib/db/repositories/tags';
 import { requiresCategory, requiresCounterAccount } from '../domain/draft';
 import { rateTargets, rateText } from '../domain/rate-fields';
-import { formatUnsigned, microsFromRaw } from '@/lib/money';
-import type { Suggestion } from '../domain/suggestions';
 import type { FormState } from './TransactionForm';
 
 interface Props {
@@ -30,7 +26,6 @@ interface Props {
   split: boolean;
   accountSections: OptionSection<string>[];
   categorySections: OptionSection<string>[];
-  currencyOptions: Option<string>[];
   accountCurrency: string | null;
   counterCurrency: string | null;
   baseCurrency: string;
@@ -41,14 +36,10 @@ interface Props {
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
   onAttach?: () => void;
-  suggestions?: readonly Suggestion[];
-  onSuggestion?: (suggestion: Suggestion) => void;
   onSplitChange?: (split: boolean) => void;
   splitBelow?: React.ReactNode;
   onChange: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
   onAccountChange: (id: string) => void;
-  onCurrencyChange: (code: string) => void;
-  onPayeeBlur: () => void;
 }
 
 export const TransactionDetailFields = ({
@@ -57,7 +48,6 @@ export const TransactionDetailFields = ({
   split,
   accountSections,
   categorySections,
-  currencyOptions,
   accountCurrency,
   counterCurrency,
   baseCurrency,
@@ -68,16 +58,12 @@ export const TransactionDetailFields = ({
   tagIds = [],
   onTagsChange,
   onAttach,
-  suggestions = [],
-  onSuggestion,
   onSplitChange,
   splitBelow,
   onChange,
   onAccountChange,
-  onCurrencyChange,
-  onPayeeBlur,
 }: Props) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const theme = useTheme();
   const router = useRouter();
   const toast = useToast();
@@ -104,46 +90,13 @@ export const TransactionDetailFields = ({
   return (
     <>
       <View className="overflow-hidden rounded-lg border border-border">
-        {form.type !== 'transfer' ? (
-          <View className="border-b border-border">
-            <View className="flex-row items-center gap-3 px-3 py-2">
-              <Text variant="caption">{t('transactions.item')}</Text>
-
-              <View className="flex-1">
-                <Input
-                  value={form.payeeName}
-                  placeholder={t('transactions.item')}
-                  className="h-11 border-0 bg-transparent px-0 text-right"
-                  onChangeText={(value) => onChange('payeeName', value)}
-                  onBlur={onPayeeBlur}
-                />
-              </View>
-            </View>
-
-            {suggestions.length > 0 ? (
-              <View className="border-t border-border bg-muted">
-                {suggestions.map((suggestion) => (
-                  <Pressable
-                    key={suggestion.name}
-                    accessibilityRole="button"
-                    onPress={() => onSuggestion?.(suggestion)}
-                    className="flex-row items-center justify-between gap-3 px-3 py-3 active:opacity-70"
-                  >
-                    <Text variant="label" numberOfLines={1} className="flex-1">
-                      {suggestion.name}
-                    </Text>
-
-                    <Text variant="caption">
-                      {formatUnsigned(
-                        microsFromRaw(suggestion.amount),
-                        suggestion.currency,
-                        { locale: i18n.language },
-                      )}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            ) : null}
+        {onSplitChange && requiresCategory(form.type) ? (
+          <View className="border-b border-border px-3">
+            <ToggleRow
+              label={t('transactions.split')}
+              value={split}
+              onValueChange={onSplitChange}
+            />
           </View>
         ) : null}
 
@@ -187,44 +140,22 @@ export const TransactionDetailFields = ({
         ) : null}
 
         {requiresCategory(form.type) && !split ? (
-          <View className="border-b border-border">
-            <GridPickerField
-              compact
-              label={t('transactions.category')}
-              placeholder={t('transactions.selectCategory')}
-              searchPlaceholder={t('common.search')}
-              sections={categorySections}
-              value={form.categoryId}
-              onChange={(value) => onChange('categoryId', value)}
-              fallbackIcon="Shapes"
-              createLabel={t('categories.new')}
-              onCreate={() => router.push('/category/new')}
-            />
-          </View>
-        ) : null}
-
-        {onSplitChange && requiresCategory(form.type) ? (
-          <ToggleRow
-            label={t('transactions.split')}
-            value={split}
-            onValueChange={onSplitChange}
+          <GridPickerField
+            compact
+            label={t('transactions.category')}
+            placeholder={t('transactions.selectCategory')}
+            searchPlaceholder={t('common.search')}
+            sections={categorySections}
+            value={form.categoryId}
+            onChange={(value) => onChange('categoryId', value)}
+            fallbackIcon="Shapes"
+            createLabel={t('categories.new')}
+            onCreate={() => router.push('/category/new')}
           />
         ) : null}
-
-        {splitBelow}
       </View>
 
-      <PickerField
-        label={t('transactions.currency')}
-        placeholder={t('transactions.currency')}
-        searchPlaceholder={t('common.search')}
-        options={currencyOptions}
-        value={form.currency}
-        onChange={(value) => {
-          onCurrencyChange(value);
-          toast(t('transactions.currencyChanged', { currency: value }), 'info');
-        }}
-      />
+      {splitBelow}
 
       {targets.account ? (
         <RateField

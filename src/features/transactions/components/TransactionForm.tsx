@@ -3,7 +3,10 @@ import { useMemo, useState } from 'react';
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { TransactionAmountFields } from './TransactionAmountFields';
 import { TransactionDetailFields } from './TransactionDetailFields';
+import { TransactionItemField } from './TransactionItemField';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
 import { Stack } from '@/components/layout/Stack';
 
 import { SplitEditor } from './SplitEditor';
@@ -254,9 +257,22 @@ export const TransactionForm = ({
 
       <Section>
         <Stack gap="field">
+          <TransactionItemField
+            value={form.payeeName}
+            suggestions={suggestions}
+            onChange={(value) => update('payeeName', value)}
+            onBlur={() => applyPayeeDefault(form.payeeName)}
+            onSuggestion={takeSuggestion}
+          />
+
           <TransactionAmountFields
             form={form}
             error={errors.amount}
+            currencyOptions={currencyOptions}
+            onCurrencyChange={(value) => {
+              setTouchedCurrency(true);
+              update('currency', value);
+            }}
             onChange={update}
           />
 
@@ -266,7 +282,6 @@ export const TransactionForm = ({
             split={split}
             accountSections={accountSections}
             categorySections={categorySections}
-            currencyOptions={currencyOptions}
             accountCurrency={accountCurrency}
             counterCurrency={counterCurrency}
             baseCurrency={baseCurrency}
@@ -277,8 +292,6 @@ export const TransactionForm = ({
             tagIds={tagIds}
             onTagsChange={onTagsChange}
             onAttach={onAttach}
-            suggestions={suggestions}
-            onSuggestion={takeSuggestion}
             onChange={update}
             onAccountChange={(value) => {
               update('accountId', value);
@@ -289,23 +302,20 @@ export const TransactionForm = ({
               );
               if (account?.hint) update('currency', account.hint);
             }}
-            onCurrencyChange={(value) => {
-              setTouchedCurrency(true);
-              update('currency', value);
-            }}
-            onPayeeBlur={() => applyPayeeDefault(form.payeeName)}
             onSplitChange={onSubmitSplit ? setSplit : undefined}
             splitBelow={
               split ? (
-                <SplitEditor
-                  parts={parts}
-                  total={parsedAmount}
-                  currency={form.currency}
-                  locale={i18n.language}
-                  categoryOptions={categoryOptions}
-                  onChange={setParts}
-                  onAdd={() => setParts([...parts, emptyPart(newId())])}
-                />
+                <View className="overflow-hidden rounded-lg border border-border">
+                  <SplitEditor
+                    parts={parts}
+                    total={parsedAmount}
+                    currency={form.currency}
+                    locale={i18n.language}
+                    categoryOptions={categoryOptions}
+                    onChange={setParts}
+                    onAdd={() => setParts([...parts, emptyPart(newId())])}
+                  />
+                </View>
               ) : null
             }
           />

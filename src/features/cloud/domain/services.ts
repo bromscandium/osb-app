@@ -31,20 +31,6 @@ export const cloudServices: readonly CloudService[] = [
     icon: 'Cloud',
     hintKey: 'cloud.hintOnedrive',
   },
-  {
-    id: 'webdav',
-    name: 'WebDAV',
-    providerId: 'webdav',
-    icon: 'Cloud',
-    hintKey: 'cloud.hintWebdav',
-  },
-  {
-    id: 'nextcloud',
-    name: 'Nextcloud',
-    providerId: 'webdav',
-    icon: 'Cloud',
-    hintKey: 'cloud.hintNextcloud',
-  },
 ];
 
 export const cloudServiceById = (id: string | null): CloudService | null =>

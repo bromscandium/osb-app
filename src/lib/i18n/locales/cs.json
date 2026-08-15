@@ -341,7 +341,6 @@
     "passphraseWarning": "Nelze ho obnovit. Když ho ztratíš, ztratíš i kopii.",
     "nowSealed": "Udělat zašifrovanou kopii",
     "rhythmTitle": "Automatická kopie",
-    "rhythmHint": "Kopie vzniká, když Android probudí aplikaci — ne častěji než jednou za patnáct minut a po vynuceném zastavení vůbec. Interval je spodní hranice, ne slib.",
     "rhythmOn": "Dělat kopii automaticky",
     "unit": {
       "hour": "Hodiny",
@@ -384,7 +383,6 @@
     "syncNow": "Synchronizovat",
     "syncing": "Synchronizuji…",
     "lastSynced": "Naposledy {{when}}",
-    "neverSynced": "Zatím nesynchronizováno",
     "syncedNothing": "Nic nového",
     "syncedSome": "Zapsáno {{written}}, už bylo {{skipped}}",
     "syncedUnlinked": "{{unlinked}} patří k účtu, který ještě není propojený",
@@ -754,8 +752,6 @@
       "cloud": "Cloud"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -886,8 +882,6 @@
     "fieldUser": "Uživatelské jméno",
     "fieldPassword": "Heslo",
     "fieldToken": "Přístupový token",
-    "hintWebdav": "Jakýkoli WebDAV server. Adresa je ta, které váš server říká koncový bod WebDAV.",
-    "hintNextcloud": "Nextcloud nebo ownCloud přes WebDAV. Použijte heslo aplikace, ne své vlastní.",
     "hintDropbox": "Token, který si vytvoříte v Dropbox App Console. Dosáhne jen na vlastní složku.",
     "hintDrive": "Google Drive potřebuje přihlášení, které OSB zatím nemá. WebDAV a Dropbox fungují už dnes.",
     "services": "Kam ukládat",

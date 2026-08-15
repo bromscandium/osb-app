@@ -1,7 +1,7 @@
 import { useLiveQuery } from '@/lib/db/live';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Confirm } from '@/components/overlays/Confirm';
 import { useToast } from '@/components/overlays/Toast';
@@ -75,18 +75,6 @@ export const ConnectionCard = ({ connection }: Props) => {
   const [removing, setRemoving] = useState(false);
   const [days, setDays] = useState<number>(DEFAULT_RANGE_DAYS);
 
-  useEffect(() => {
-    let alive = true;
-
-    void readReported(connection.id).then((held) => {
-      if (alive && held && held.length > 0) setReported(held);
-    });
-
-    return () => {
-      alive = false;
-    };
-  }, [connection.id]);
-
   const credentials = async (): Promise<Record<string, string> | null> => {
     const state = await readCredentials(connection.id, connection.providerId);
 
@@ -129,6 +117,21 @@ export const ConnectionCard = ({ connection }: Props) => {
 
     if (found.value.length === 0) toast(t('connections.noAccountsReported'));
   };
+
+  useEffect(() => {
+    let alive = true;
+
+    void readReported(connection.id).then((held) => {
+      if (!alive) return;
+      if (held && held.length > 0) setReported(held);
+      else void load();
+    });
+
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [connection.id]);
 
   const sync = async () => {
     setBusy(true);
@@ -183,7 +186,17 @@ export const ConnectionCard = ({ connection }: Props) => {
       hint={
         when
           ? t('connections.lastSynced', { when })
-          : t('connections.neverSynced')
+          : t('connections.linkAccountsHint')
+      }
+      action={
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('connections.disconnect')}
+          onPress={() => setRemoving(true)}
+          className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
+        >
+          <Icon name="Trash2" size={18} color={theme.destructive} />
+        </Pressable>
       }
     >
       <View className="flex-row items-center gap-2 pb-1">
@@ -214,8 +227,6 @@ export const ConnectionCard = ({ connection }: Props) => {
 
       {reported === null ? null : (
         <View className="pt-2">
-          <Text variant="caption">{t('connections.linkAccountsHint')}</Text>
-
           {reported.map((account) => {
             const match = linkedFor(account.externalId);
 
@@ -240,23 +251,6 @@ export const ConnectionCard = ({ connection }: Props) => {
           })}
         </View>
       )}
-
-      <View className="pt-2">
-        <Button
-          variant="outline"
-          label={t('connections.loadAccounts')}
-          disabled={busy}
-          onPress={() => void load()}
-        />
-      </View>
-
-      <View className="pt-2">
-        <Button
-          variant="destructive"
-          label={t('connections.disconnect')}
-          onPress={() => setRemoving(true)}
-        />
-      </View>
 
       <AccountLinkOverlay
         account={linking}

@@ -338,7 +338,6 @@
     "passphraseWarning": "Non è recuperabile. Se la perdi, perdi la copia.",
     "nowSealed": "Fai una copia cifrata",
     "rhythmTitle": "Copia automatica",
-    "rhythmHint": "Una copia si fa quando Android sveglia l’app, cosa che non accade più di una volta ogni quarto d’ora e mai dopo un arresto forzato. L’intervallo è un minimo, non una promessa.",
     "rhythmOn": "Fai una copia automaticamente",
     "unit": {
       "hour": "Ore",
@@ -381,7 +380,6 @@
     "syncNow": "Sincronizza ora",
     "syncing": "Sincronizzazione…",
     "lastSynced": "Ultima volta {{when}}",
-    "neverSynced": "Mai sincronizzato",
     "syncedNothing": "Niente di nuovo",
     "syncedSome": "Registrate {{written}}, ne esistevano già {{skipped}}",
     "syncedUnlinked": "{{unlinked}} appartengono a un conto non ancora collegato",
@@ -746,8 +744,6 @@
       "cloud": "Cloud"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -876,8 +872,6 @@
     "fieldUser": "Nome utente",
     "fieldPassword": "Password",
     "fieldToken": "Token di accesso",
-    "hintWebdav": "Qualsiasi server WebDAV. L’indirizzo è quello che il tuo server chiama endpoint WebDAV.",
-    "hintNextcloud": "Nextcloud o ownCloud via WebDAV. Usa una password per app, non la tua.",
     "hintDropbox": "Un token che generi tu stesso nella App Console di Dropbox. Raggiunge solo la propria cartella.",
     "hintDrive": "Google Drive richiede un accesso che OSB non ha ancora. WebDAV e Dropbox funzionano già oggi.",
     "services": "Dove tenerlo",

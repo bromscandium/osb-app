@@ -335,7 +335,6 @@
     "passphraseWarning": "Geri getirilemez. Kaybedersen kopya da gider.",
     "nowSealed": "Şifreli kopya al",
     "rhythmTitle": "Otomatik kopya",
-    "rhythmHint": "Kopya, Android uygulamayı uyandırdığında alınır; bu on beş dakikada birden sık olmaz ve zorla durdurmadan sonra hiç olmaz. Aralık bir alt sınırdır, söz değil.",
     "rhythmOn": "Kopyayı kendiliğinden al",
     "unit": {
       "hour": "Saat",
@@ -378,7 +377,6 @@
     "syncNow": "Şimdi eşitle",
     "syncing": "Eşitleniyor…",
     "lastSynced": "Son olarak {{when}}",
-    "neverSynced": "Hiç eşitlenmedi",
     "syncedNothing": "Yeni bir şey yok",
     "syncedSome": "{{written}} kaydedildi, {{skipped}} zaten vardı",
     "syncedUnlinked": "{{unlinked}} henüz bağlanmamış bir hesaba ait",
@@ -738,8 +736,6 @@
       "cloud": "Bulut"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -866,8 +862,6 @@
     "fieldUser": "Kullanıcı adı",
     "fieldPassword": "Parola",
     "fieldToken": "Erişim belirteci",
-    "hintWebdav": "Herhangi bir WebDAV sunucusu. Adres, sunucunuzun WebDAV uç noktası dediği adrestir.",
-    "hintNextcloud": "WebDAV üzerinden Nextcloud ya da ownCloud. Kendi parolanız yerine bir uygulama parolası kullanın.",
     "hintDropbox": "Dropbox App Console’da kendinize oluşturduğunuz bir belirteç. Yalnızca kendi klasörüne ulaşır.",
     "hintDrive": "Google Drive, OSB’de henüz olmayan bir oturum açma istiyor. WebDAV ve Dropbox bugün de çalışıyor.",
     "services": "Nerede duracak",

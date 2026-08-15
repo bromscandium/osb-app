@@ -335,7 +335,6 @@
     "passphraseWarning": "Det går inte att återskapa. Förlorat lösenord, förlorad kopia.",
     "nowSealed": "Gör en krypterad kopia",
     "rhythmTitle": "Automatisk kopia",
-    "rhythmHint": "En kopia görs när Android väcker appen, vilket inte sker oftare än var femtonde minut och inte alls efter ett tvingat stopp. Intervallet är ett golv, inte ett löfte.",
     "rhythmOn": "Gör en kopia automatiskt",
     "unit": {
       "hour": "Timmar",
@@ -378,7 +377,6 @@
     "syncNow": "Synka nu",
     "syncing": "Synkar…",
     "lastSynced": "Senast {{when}}",
-    "neverSynced": "Aldrig synkat",
     "syncedNothing": "Inget nytt",
     "syncedSome": "{{written}} bokförda, {{skipped}} fanns redan",
     "syncedUnlinked": "{{unlinked}} hör till ett konto som ännu inte är kopplat",
@@ -738,8 +736,6 @@
       "cloud": "Moln"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -866,8 +862,6 @@
     "fieldUser": "Användarnamn",
     "fieldPassword": "Lösenord",
     "fieldToken": "Åtkomsttoken",
-    "hintWebdav": "Vilken WebDAV-server som helst. Adressen är den din server kallar WebDAV-slutpunkt.",
-    "hintNextcloud": "Nextcloud eller ownCloud över WebDAV. Använd ett applösenord, inte ditt eget.",
     "hintDropbox": "En token du skapar åt dig själv i Dropbox App Console. Den når bara sin egen mapp.",
     "hintDrive": "Google Drive kräver en inloggning som OSB ännu inte har. WebDAV och Dropbox fungerar redan idag.",
     "services": "Var det ska ligga",

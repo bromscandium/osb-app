@@ -335,7 +335,6 @@
     "passphraseWarning": "Het is niet te herstellen. Kwijt is de kopie kwijt.",
     "nowSealed": "Versleutelde kopie maken",
     "rhythmTitle": "Automatische kopie",
-    "rhythmHint": "Een kopie wordt gemaakt wanneer Android de app wekt, en dat doet het niet vaker dan eens per kwartier en helemaal niet meer na een geforceerde stop. Het interval is een ondergrens, geen belofte.",
     "rhythmOn": "Automatisch een kopie maken",
     "unit": {
       "hour": "Uren",
@@ -378,7 +377,6 @@
     "syncNow": "Nu synchroniseren",
     "syncing": "Synchroniseren…",
     "lastSynced": "Laatst {{when}}",
-    "neverSynced": "Nooit gesynchroniseerd",
     "syncedNothing": "Niets nieuws",
     "syncedSome": "{{written}} vastgelegd, {{skipped}} waren er al",
     "syncedUnlinked": "{{unlinked}} horen bij een rekening die nog niet gekoppeld is",
@@ -738,8 +736,6 @@
       "cloud": "Cloud"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -866,8 +862,6 @@
     "fieldUser": "Gebruikersnaam",
     "fieldPassword": "Wachtwoord",
     "fieldToken": "Toegangstoken",
-    "hintWebdav": "Elke WebDAV-server. Het adres is dat wat je server het WebDAV-eindpunt noemt.",
-    "hintNextcloud": "Nextcloud of ownCloud via WebDAV. Gebruik een app-wachtwoord, niet je eigen.",
     "hintDropbox": "Een token dat je zelf maakt in de Dropbox App Console. Het bereikt alleen de eigen map.",
     "hintDrive": "Google Drive vraagt een aanmelding die OSB nog niet heeft. WebDAV en Dropbox werken vandaag al.",
     "services": "Waar het moet staan",

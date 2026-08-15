@@ -20,8 +20,9 @@ describe('the cloud services offered', () => {
     }
   });
 
-  it('still knows WebDAV and Nextcloud', () => {
-    expect(cloudServiceById('nextcloud')?.providerId).toBe('webdav');
+  it('offers those three and nothing else', () => {
+    expect(cloudServices).toHaveLength(3);
+    expect(cloudServiceById('webdav')).toBeNull();
   });
 
   it('names each of the three after the service it reaches', () => {

@@ -341,7 +341,6 @@
     "passphraseWarning": "Аднавіць яго немагчыма. Страціш — копія страчана.",
     "nowSealed": "Зрабіць зашыфраваную копію",
     "rhythmTitle": "Аўтаматычная копія",
-    "rhythmHint": "Копія робіцца тады, калі Android будзіць праграму — не часцей за раз на пятнаццаць хвілін і зусім ніколі пасля прымусовага спынення. Інтэрвал — гэта ніжняя мяжа, а не абяцанне.",
     "rhythmOn": "Рабіць копію аўтаматычна",
     "unit": {
       "hour": "Гадзіны",
@@ -384,7 +383,6 @@
     "syncNow": "Сінхранізаваць",
     "syncing": "Сінхранізацыя…",
     "lastSynced": "Апошні раз {{when}}",
-    "neverSynced": "Яшчэ не сінхранізавана",
     "syncedNothing": "Нічога новага",
     "syncedSome": "Запісана {{written}}, ужо было {{skipped}}",
     "syncedUnlinked": "{{unlinked}} належаць рахунку, які яшчэ не прывязаны",
@@ -754,8 +752,6 @@
       "cloud": "Воблака"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -886,8 +882,6 @@
     "fieldUser": "Імя карыстальніка",
     "fieldPassword": "Пароль",
     "fieldToken": "Токен доступу",
-    "hintWebdav": "Любы сервер WebDAV. Адрас — той, які ваш сервер называе пунктам WebDAV.",
-    "hintNextcloud": "Nextcloud або ownCloud праз WebDAV. Выкарыстоўвайце пароль праграмы, а не свой уласны.",
     "hintDropbox": "Токен, які вы ствараеце сабе ў Dropbox App Console. Ён дастае толькі да ўласнай папкі.",
     "hintDrive": "Google Drive патрабуе ўваходу, якога ў OSB пакуль няма. WebDAV і Dropbox працуюць ужо сёння.",
     "services": "Дзе захоўваць",

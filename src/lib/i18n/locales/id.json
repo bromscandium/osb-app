@@ -332,7 +332,6 @@
     "passphraseWarning": "Tidak bisa dipulihkan. Hilang berarti cadangan hilang.",
     "nowSealed": "Buat salinan terenkripsi",
     "rhythmTitle": "Salinan otomatis",
-    "rhythmHint": "Salinan dibuat saat Android membangunkan aplikasi, dan itu tidak lebih sering dari seperempat jam sekali serta sama sekali tidak setelah penghentian paksa. Jeda ini batas bawah, bukan janji.",
     "rhythmOn": "Buat salinan secara otomatis",
     "unit": {
       "hour": "Jam",
@@ -375,7 +374,6 @@
     "syncNow": "Sinkronkan sekarang",
     "syncing": "Menyinkronkan…",
     "lastSynced": "Terakhir {{when}}",
-    "neverSynced": "Belum pernah disinkronkan",
     "syncedNothing": "Tidak ada yang baru",
     "syncedSome": "{{written}} tercatat, {{skipped}} sudah ada",
     "syncedUnlinked": "{{unlinked}} milik rekening yang belum dikaitkan",
@@ -730,8 +728,6 @@
       "cloud": "Awan"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -856,8 +852,6 @@
     "fieldUser": "Nama pengguna",
     "fieldPassword": "Kata sandi",
     "fieldToken": "Token akses",
-    "hintWebdav": "Server WebDAV mana pun. Alamatnya adalah yang oleh server Anda disebut titik WebDAV.",
-    "hintNextcloud": "Nextcloud atau ownCloud lewat WebDAV. Pakai kata sandi aplikasi, bukan milik Anda sendiri.",
     "hintDropbox": "Token yang Anda buat sendiri di Dropbox App Console. Ia hanya menjangkau foldernya sendiri.",
     "hintDrive": "Google Drive butuh proses masuk yang belum dimiliki OSB. WebDAV dan Dropbox sudah bisa dipakai hari ini.",
     "services": "Disimpan di mana",

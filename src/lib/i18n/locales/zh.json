@@ -332,7 +332,6 @@
     "passphraseWarning": "无法找回。密码丢了，备份就没了。",
     "nowSealed": "生成加密副本",
     "rhythmTitle": "自动副本",
-    "rhythmHint": "副本在 Android 唤醒应用时生成，而它最快每十五分钟一次，被强制停止后则完全不会。这个间隔是下限，不是承诺。",
     "rhythmOn": "自动生成副本",
     "unit": {
       "hour": "小时",
@@ -375,7 +374,6 @@
     "syncNow": "立即同步",
     "syncing": "正在同步…",
     "lastSynced": "上次 {{when}}",
-    "neverSynced": "尚未同步过",
     "syncedNothing": "没有新内容",
     "syncedSome": "已记录 {{written}} 笔，原有 {{skipped}} 笔",
     "syncedUnlinked": "有 {{unlinked}} 笔属于尚未关联的账户",
@@ -730,8 +728,6 @@
       "cloud": "云"
     },
     "folderTitle": "Folder for copies",
-    "folderHint": "Copies inside the app go when the app goes. Choose a folder outside it and copies, including the automatic one, are written there without asking.",
-    "folderNone": "No folder chosen — it will ask each time",
     "folderChosen": "Written to “{{name}}”",
     "folderChoose": "Choose a folder",
     "folderChange": "Change folder",
@@ -856,8 +852,6 @@
     "fieldUser": "用户名",
     "fieldPassword": "密码",
     "fieldToken": "访问令牌",
-    "hintWebdav": "任何 WebDAV 服务器。地址就是你的服务器所称的 WebDAV 端点。",
-    "hintNextcloud": "通过 WebDAV 连接 Nextcloud 或 ownCloud。请使用应用专用密码，而不是你自己的密码。",
     "hintDropbox": "你在 Dropbox App Console 中自行生成的令牌。它只能触及自己的文件夹。",
     "hintDrive": "Google Drive 需要 OSB 尚不具备的登录流程。WebDAV 和 Dropbox 今天就能用。",
     "services": "存放在哪里",
