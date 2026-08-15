@@ -552,7 +552,10 @@
     "saved": "Transaction saved",
     "mode": "Mode",
     "clearChat": "Clear the chat",
-    "clearChatHint": "Every message goes. The chat also clears itself after a day unused."
+    "clearChatHint": "Every message goes. The chat also clears itself after a day unused.",
+    "cited": "Transactions",
+    "showAllCited_one": "Show {{count}} transaction",
+    "showAllCited_other": "Show all {{count}} transactions"
   },
   "security": {
     "appLock": "App lock",

@@ -52,6 +52,10 @@ import { categoryLabel } from '@/features/categories/domain/system';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
 import { TransactionCard } from '@/features/transactions/components/TransactionCard';
+import {
+  CitedTransactions,
+  type CitedFace,
+} from '@/features/ai/components/CitedTransactions';
 import { microsFromRaw } from '@/lib/money';
 import { signedAmount } from '@/features/transactions/domain/draft';
 import type { EntryReply } from '@/features/ai/domain/entry';
@@ -83,6 +87,27 @@ export const ChatPanel = () => {
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollView>(null);
   const { lift, room } = useKeyboardLift(0);
+
+  const facesFor = (ids: readonly string[]): CitedFace[] =>
+    ids.flatMap((id) => {
+      const row = (rows ?? []).find((entry) => entry.id === id);
+      if (!row) return [];
+
+      return [
+        {
+          id: row.id,
+          type: row.type,
+          title: row.payeeName ?? row.categoryName ?? row.note ?? '—',
+          categoryName: row.categoryName,
+          categoryIcon: row.categoryIcon,
+          categoryColor: row.categoryColor,
+          accountName: row.accountName,
+          amount: microsFromRaw(row.amount),
+          currency: row.currency,
+          when: row.occurredAt.slice(0, 10),
+        },
+      ];
+    });
 
   const keep = async (draft: EntryReply | null | undefined) => {
     if (!draft?.accountId) {
@@ -167,6 +192,7 @@ export const ChatPanel = () => {
     };
 
     let failure: string | null = null;
+    const cited: string[] = [];
 
     setStep('thinking');
 
@@ -192,76 +218,76 @@ export const ChatPanel = () => {
 
         return null;
       },
-      run: (reply) =>
-        reply.kind === 'call'
-          ? runTool(
-              reply.call,
-              {
-                rows: (rows ?? []) as never,
-                accounts: (accounts ?? [])
-                  .filter((account) => !account.archived)
-                  .map((account) => ({
-                    name: account.name,
-                    currency: account.currency,
-                    balance: Number(
-                      accountBalance({
-                        openingBalance: account.openingBalance,
-                        movement: account.movement,
-                        counterMovement: account.counterMovement,
-                      }),
-                    ),
-                  })),
-                budgets: readBudgets(
-                  budgets ?? [],
-                  rows ?? [],
-                  (budget) =>
-                    categoryLabel(
-                      budget.categoryId,
-                      budget.categoryName ?? '',
-                      t,
-                    ),
-                  baseCurrency,
-                  (currency) => rateBetween(currency, baseCurrency, table),
-                  now,
-                ).map((reading) => ({
-                  name: reading.name,
-                  limit: reading.limit,
-                  spent: Number(reading.spent),
-                })),
-                due: (recurring ?? [])
-                  .filter((entry) => entry.nextRunAt)
-                  .map((entry) => ({
-                    name:
-                      (entry.template as { note?: string }).note ??
-                      entry.frequency,
-                    when: entry.nextRunAt ?? '',
-                    amount: Number(
-                      (entry.template as { amount?: number }).amount ?? 0,
-                    ),
-                    currency:
-                      (entry.template as { currency?: string }).currency ??
-                      baseCurrency,
-                  })),
-                rates: table?.rates ?? {},
-                tags: (tagLinks ?? []).reduce<Record<string, string[]>>(
-                  (held, link) => {
-                    held[link.transactionId] = [
-                      ...(held[link.transactionId] ?? []),
-                      link.name,
-                    ];
+      run: (reply) => {
+        if (reply.kind !== 'call') return t('ai.unknownTool');
 
-                    return held;
-                  },
-                  {},
+        const answer = runTool(
+          reply.call,
+          {
+            rows: (rows ?? []) as never,
+            accounts: (accounts ?? [])
+              .filter((account) => !account.archived)
+              .map((account) => ({
+                name: account.name,
+                currency: account.currency,
+                balance: Number(
+                  accountBalance({
+                    openingBalance: account.openingBalance,
+                    movement: account.movement,
+                    counterMovement: account.counterMovement,
+                  }),
                 ),
+              })),
+            budgets: readBudgets(
+              budgets ?? [],
+              rows ?? [],
+              (budget) =>
+                categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
+              baseCurrency,
+              (currency) => rateBetween(currency, baseCurrency, table),
+              now,
+            ).map((reading) => ({
+              name: reading.name,
+              limit: reading.limit,
+              spent: Number(reading.spent),
+            })),
+            due: (recurring ?? [])
+              .filter((entry) => entry.nextRunAt)
+              .map((entry) => ({
+                name:
+                  (entry.template as { note?: string }).note ?? entry.frequency,
+                when: entry.nextRunAt ?? '',
+                amount: Number(
+                  (entry.template as { amount?: number }).amount ?? 0,
+                ),
+                currency:
+                  (entry.template as { currency?: string }).currency ??
+                  baseCurrency,
+              })),
+            rates: table?.rates ?? {},
+            tags: (tagLinks ?? []).reduce<Record<string, string[]>>(
+              (held, link) => {
+                held[link.transactionId] = [
+                  ...(held[link.transactionId] ?? []),
+                  link.name,
+                ];
+
+                return held;
               },
-              {
-                baseCurrency,
-                uncategorised: t('categories.other'),
-                today: now.toISOString().slice(0, 10),
-              },
-            )
-          : t('ai.unknownTool'),
+              {},
+            ),
+          },
+          {
+            baseCurrency,
+            uncategorised: t('categories.other'),
+            today: now.toISOString().slice(0, 10),
+          },
+        );
+
+        cited.push(...answer.cited);
+
+        return answer.text;
+      },
     });
 
     setBusy(false);
@@ -284,6 +310,7 @@ export const ChatPanel = () => {
         from: 'assistant',
         text: draft ? draftSummary(draft) : answer.value.trim(),
         draft,
+        cited: [...new Set(cited)],
       },
     ]);
   };
@@ -312,6 +339,14 @@ export const ChatPanel = () => {
           >
             <Card>
               <Text>{message.text}</Text>
+
+              {message.from === 'assistant' && message.cited ? (
+                <CitedTransactions
+                  faces={facesFor(message.cited)}
+                  locale={i18n.language}
+                  onOpen={(id) => router.push(`/transaction/${id}`)}
+                />
+              ) : null}
 
               {message.from === 'assistant' && message.draft ? (
                 <View className="gap-3 pt-3">

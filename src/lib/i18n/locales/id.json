@@ -549,7 +549,9 @@
     "saved": "Transaksi disimpan",
     "mode": "Mode",
     "clearChat": "Bersihkan obrolan",
-    "clearChatHint": "Semua pesan hilang. Obrolan juga terhapus sendiri setelah sehari tidak dipakai."
+    "clearChatHint": "Semua pesan hilang. Obrolan juga terhapus sendiri setelah sehari tidak dipakai.",
+    "cited": "Transaksi",
+    "showAllCited_other": "Tampilkan semua {{count}} transaksi"
   },
   "security": {
     "appLock": "Kunci aplikasi",

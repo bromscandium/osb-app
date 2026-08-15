@@ -549,7 +549,9 @@
     "saved": "거래를 저장했습니다",
     "mode": "모드",
     "clearChat": "대화 지우기",
-    "clearChatHint": "모든 메시지가 사라집니다. 하루 동안 쓰지 않으면 대화는 스스로도 지워집니다."
+    "clearChatHint": "모든 메시지가 사라집니다. 하루 동안 쓰지 않으면 대화는 스스로도 지워집니다.",
+    "cited": "거래",
+    "showAllCited_other": "{{count}}건 모두 보기"
   },
   "security": {
     "appLock": "앱 잠금",

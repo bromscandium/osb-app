@@ -552,7 +552,10 @@
     "saved": "A tétel elmentve",
     "mode": "Mód",
     "clearChat": "Csevegés törlése",
-    "clearChatHint": "Minden üzenet eltűnik. A csevegés egy nap tétlenség után magától is törlődik."
+    "clearChatHint": "Minden üzenet eltűnik. A csevegés egy nap tétlenség után magától is törlődik.",
+    "cited": "Tranzakciók",
+    "showAllCited_one": "{{count}} tranzakció megjelenítése",
+    "showAllCited_other": "Mind a {{count}} tranzakció megjelenítése"
   },
   "security": {
     "appLock": "Alkalmazászár",

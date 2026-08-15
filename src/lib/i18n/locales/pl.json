@@ -558,7 +558,12 @@
     "saved": "Transakcja zapisana",
     "mode": "Tryb",
     "clearChat": "Wyczyść czat",
-    "clearChatHint": "Wszystkie wiadomości znikną. Czat czyści się też sam po dniu bez użycia."
+    "clearChatHint": "Wszystkie wiadomości znikną. Czat czyści się też sam po dniu bez użycia.",
+    "cited": "Transakcje",
+    "showAllCited_one": "Pokaż {{count}} transakcję",
+    "showAllCited_few": "Pokaż wszystkie {{count}} transakcje",
+    "showAllCited_many": "Pokaż wszystkie {{count}} transakcji",
+    "showAllCited_other": "Pokaż wszystkie {{count}} transakcji"
   },
   "security": {
     "appLock": "Blokada aplikacji",

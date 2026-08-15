@@ -549,7 +549,9 @@
     "saved": "取引を保存しました",
     "mode": "モード",
     "clearChat": "チャットを消去",
-    "clearChatHint": "すべてのメッセージが消えます。1日使わないとチャットは自動でも消えます。"
+    "clearChatHint": "すべてのメッセージが消えます。1日使わないとチャットは自動でも消えます。",
+    "cited": "取引",
+    "showAllCited_other": "{{count}} 件すべてを表示"
   },
   "security": {
     "appLock": "アプリのロック",

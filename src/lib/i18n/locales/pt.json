@@ -555,7 +555,11 @@
     "saved": "Transação guardada",
     "mode": "Modo",
     "clearChat": "Limpar a conversa",
-    "clearChatHint": "Todas as mensagens desaparecem. A conversa também se limpa sozinha após um dia sem uso."
+    "clearChatHint": "Todas as mensagens desaparecem. A conversa também se limpa sozinha após um dia sem uso.",
+    "cited": "Transações",
+    "showAllCited_one": "Mostrar {{count}} transação",
+    "showAllCited_other": "Mostrar as {{count}} transações",
+    "showAllCited_many": "Mostrar as {{count}} transações"
   },
   "security": {
     "appLock": "Bloqueio da aplicação",

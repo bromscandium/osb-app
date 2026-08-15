@@ -5,6 +5,9 @@ import { runTool, type Ledger } from '@/features/ai/domain/tool-answers';
 import type { ToolCall } from '@/features/ai/domain/tools';
 import { toMicros } from '@/lib/money';
 
+const toolText = (...args: Parameters<typeof runTool>): string =>
+  runTool(...args).text;
+
 let seq = 0;
 
 const row = (overrides: Partial<CategoryRow> = {}): CategoryRow => ({
@@ -64,14 +67,18 @@ describe('searchTransactions', () => {
   ];
 
   it('counts and totals what the word touches', () => {
-    const answer = runTool(call({ text: 'pizza' }), ledger({ rows }), settings);
+    const answer = toolText(
+      call({ text: 'pizza' }),
+      ledger({ rows }),
+      settings,
+    );
 
     expect(answer).toContain('Found 2');
     expect(answer).toContain('-37.00 EUR');
   });
 
   it('searches one account when told to', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ text: 'silpo', account: 'mono' }),
       ledger({ rows }),
       settings,
@@ -81,7 +88,7 @@ describe('searchTransactions', () => {
   });
 
   it('says what it needs when given nothing to find', () => {
-    expect(runTool(call({}), ledger({ rows }), settings)).toContain(
+    expect(toolText(call({}), ledger({ rows }), settings)).toContain(
       'needs a text',
     );
   });
@@ -103,7 +110,7 @@ describe('spendingBy', () => {
   ];
 
   it('groups by category by default, largest first', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'spendingBy' }),
       ledger({ rows }),
       settings,
@@ -113,7 +120,7 @@ describe('spendingBy', () => {
   });
 
   it('groups by payee when asked', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'spendingBy', groupBy: 'payee' }),
       ledger({ rows }),
       settings,
@@ -123,7 +130,7 @@ describe('spendingBy', () => {
   });
 
   it('groups by account when asked', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'spendingBy', groupBy: 'account' }),
       ledger({ rows }),
       settings,
@@ -134,7 +141,7 @@ describe('spendingBy', () => {
 
   it('groups by tag, counting a row under each tag it carries', () => {
     const tagged = row({ amount: toMicros(-50) });
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'spendingBy', groupBy: 'tag' }),
       ledger({ rows: [tagged], tags: { [tagged.id]: ['holiday', 'family'] } }),
       settings,
@@ -145,7 +152,7 @@ describe('spendingBy', () => {
   });
 
   it('leaves income out', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'spendingBy' }),
       ledger({ rows: [row({ type: 'income', amount: toMicros(900) })] }),
       settings,
@@ -157,7 +164,7 @@ describe('spendingBy', () => {
 
 describe('budgetStatus', () => {
   it('says what is left', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'budgetStatus' }),
       ledger({
         budgets: [
@@ -176,7 +183,7 @@ describe('budgetStatus', () => {
   });
 
   it('says how far over it went', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'budgetStatus' }),
       ledger({
         budgets: [
@@ -194,7 +201,7 @@ describe('budgetStatus', () => {
   });
 
   it('says so when none are set', () => {
-    expect(runTool(call({ tool: 'budgetStatus' }), ledger(), settings)).toBe(
+    expect(toolText(call({ tool: 'budgetStatus' }), ledger(), settings)).toBe(
       'No budgets set.',
     );
   });
@@ -202,7 +209,7 @@ describe('budgetStatus', () => {
 
 describe('comparePeriods', () => {
   it('measures this period against the one before it', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'comparePeriods', from: '2026-08-01', to: '2026-08-31' }),
       ledger({
         rows: [
@@ -242,7 +249,7 @@ describe('upcoming', () => {
   ];
 
   it('shows only what falls inside the window', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'upcoming', days: 7 }),
       ledger({ due }),
       settings,
@@ -254,7 +261,7 @@ describe('upcoming', () => {
 
   it('says so when nothing is coming', () => {
     expect(
-      runTool(call({ tool: 'upcoming', days: 1 }), ledger({ due }), settings),
+      toolText(call({ tool: 'upcoming', days: 1 }), ledger({ due }), settings),
     ).toContain('Nothing due');
   });
 });
@@ -270,7 +277,7 @@ describe('the reports a model can ask for', () => {
   ];
 
   it('carries net worth forward month by month', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'netWorth' }),
       ledger({ rows }),
       settings,
@@ -281,7 +288,7 @@ describe('the reports a model can ask for', () => {
   });
 
   it('separates money in from money out', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'cashFlow' }),
       ledger({ rows }),
       settings,
@@ -295,7 +302,7 @@ describe('the reports a model can ask for', () => {
 describe('exchangeRate', () => {
   it('reads the rate it holds', () => {
     expect(
-      runTool(
+      toolText(
         call({ tool: 'exchangeRate', text: 'uah' }),
         ledger({ rates: { UAH: 48.5 } }),
         settings,
@@ -305,13 +312,13 @@ describe('exchangeRate', () => {
 
   it('admits when it holds none', () => {
     expect(
-      runTool(call({ tool: 'exchangeRate', text: 'JPY' }), ledger(), settings),
+      toolText(call({ tool: 'exchangeRate', text: 'JPY' }), ledger(), settings),
     ).toContain('No rate held');
   });
 
   it('says what it needs without a code', () => {
     expect(
-      runTool(call({ tool: 'exchangeRate' }), ledger(), settings),
+      toolText(call({ tool: 'exchangeRate' }), ledger(), settings),
     ).toContain('needs a currency code');
   });
 });
@@ -319,7 +326,7 @@ describe('exchangeRate', () => {
 describe('accountBalances', () => {
   it('reports each account in its own money', () => {
     expect(
-      runTool(
+      toolText(
         call({ tool: 'accountBalances' }),
         ledger({
           accounts: [
@@ -344,7 +351,7 @@ describe('a change is proposed, never made', () => {
   ];
 
   it('counts what a recategorise would touch', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'categorise', text: 'silpo', category: 'Groceries' }),
       ledger({ rows }),
       settings,
@@ -357,7 +364,7 @@ describe('a change is proposed, never made', () => {
 
   it('asks for what it is missing', () => {
     expect(
-      runTool(
+      toolText(
         call({ tool: 'categorise', text: 'silpo' }),
         ledger({ rows }),
         settings,
@@ -366,7 +373,7 @@ describe('a change is proposed, never made', () => {
   });
 
   it('describes a budget rather than setting one', () => {
-    const answer = runTool(
+    const answer = toolText(
       call({ tool: 'setBudget', category: 'Groceries', amount: 400 }),
       ledger(),
       settings,
@@ -378,11 +385,41 @@ describe('a change is proposed, never made', () => {
 
   it('will not set a budget without an amount', () => {
     expect(
-      runTool(
+      toolText(
         call({ tool: 'setBudget', category: 'Groceries' }),
         ledger(),
         settings,
       ),
     ).toContain('needs a category and an amount');
+  });
+});
+
+describe('what the assistant can point at', () => {
+  it('names the transactions a search matched', () => {
+    const rows = [
+      row({ id: 'a', payeeName: 'Pizza Day' }),
+      row({ id: 'b', payeeName: 'Silpo' }),
+      row({ id: 'c', note: 'pizza night' }),
+    ];
+
+    const answer = runTool(call({ text: 'pizza' }), ledger({ rows }), settings);
+
+    expect([...answer.cited].sort()).toEqual(['a', 'c']);
+  });
+
+  it('points at nothing when it was told to look for nothing', () => {
+    const answer = runTool(call({}), ledger({ rows: [] }), settings);
+
+    expect(answer.cited).toEqual([]);
+  });
+
+  it('points at nothing for a tool that reads no rows', () => {
+    const answer = runTool(
+      { ...call({}), tool: 'accountBalances' },
+      ledger({ rows: [] }),
+      settings,
+    );
+
+    expect(answer.cited).toEqual([]);
   });
 });

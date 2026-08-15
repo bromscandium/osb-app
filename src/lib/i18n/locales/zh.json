@@ -549,7 +549,9 @@
     "saved": "交易已保存",
     "mode": "模式",
     "clearChat": "清空聊天",
-    "clearChatHint": "所有消息都会消失。闲置一天后聊天也会自动清空。"
+    "clearChatHint": "所有消息都会消失。闲置一天后聊天也会自动清空。",
+    "cited": "交易",
+    "showAllCited_other": "显示全部 {{count}} 笔交易"
   },
   "security": {
     "appLock": "应用锁",

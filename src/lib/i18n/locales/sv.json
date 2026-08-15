@@ -552,7 +552,10 @@
     "saved": "Transaktionen sparad",
     "mode": "Läge",
     "clearChat": "Rensa chatten",
-    "clearChatHint": "Alla meddelanden försvinner. Chatten rensas också av sig själv efter en dag utan användning."
+    "clearChatHint": "Alla meddelanden försvinner. Chatten rensas också av sig själv efter en dag utan användning.",
+    "cited": "Transaktioner",
+    "showAllCited_one": "Visa {{count}} transaktion",
+    "showAllCited_other": "Visa alla {{count}} transaktioner"
   },
   "security": {
     "appLock": "Applås",

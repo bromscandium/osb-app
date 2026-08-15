@@ -552,7 +552,10 @@
     "saved": "İşlem kaydedildi",
     "mode": "Mod",
     "clearChat": "Sohbeti temizle",
-    "clearChatHint": "Tüm mesajlar silinir. Sohbet bir gün kullanılmazsa kendiliğinden de temizlenir."
+    "clearChatHint": "Tüm mesajlar silinir. Sohbet bir gün kullanılmazsa kendiliğinden de temizlenir.",
+    "cited": "İşlemler",
+    "showAllCited_one": "{{count}} işlemi göster",
+    "showAllCited_other": "{{count}} işlemin tümünü göster"
   },
   "security": {
     "appLock": "Uygulama kilidi",

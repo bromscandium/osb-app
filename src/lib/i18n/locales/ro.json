@@ -555,7 +555,11 @@
     "saved": "Tranzacție salvată",
     "mode": "Mod",
     "clearChat": "Golește conversația",
-    "clearChatHint": "Toate mesajele dispar. Conversația se golește și singură după o zi de neutilizare."
+    "clearChatHint": "Toate mesajele dispar. Conversația se golește și singură după o zi de neutilizare.",
+    "cited": "Tranzacții",
+    "showAllCited_one": "Arată {{count}} tranzacție",
+    "showAllCited_few": "Arată toate cele {{count}} tranzacții",
+    "showAllCited_other": "Arată toate cele {{count}} de tranzacții"
   },
   "security": {
     "appLock": "Blocarea aplicației",

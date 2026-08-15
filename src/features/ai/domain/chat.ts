@@ -38,6 +38,7 @@ export interface AnsweredMessage {
   from: 'assistant';
   text: string;
   draft: EntryReply | null;
+  cited?: readonly string[];
 }
 
 export type ChatMessage = SaidMessage | AnsweredMessage;

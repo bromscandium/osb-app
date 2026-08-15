@@ -552,7 +552,10 @@
     "saved": "Transactie opgeslagen",
     "mode": "Modus",
     "clearChat": "Chat wissen",
-    "clearChatHint": "Alle berichten verdwijnen. De chat wist zichzelf ook na een dag zonder gebruik."
+    "clearChatHint": "Alle berichten verdwijnen. De chat wist zichzelf ook na een dag zonder gebruik.",
+    "cited": "Transacties",
+    "showAllCited_one": "{{count}} transactie tonen",
+    "showAllCited_other": "Alle {{count}} transacties tonen"
   },
   "security": {
     "appLock": "Appvergrendeling",

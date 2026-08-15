@@ -558,7 +558,12 @@
     "saved": "Transakcia uložená",
     "mode": "Režim",
     "clearChat": "Vymazať chat",
-    "clearChatHint": "Všetky správy zmiznú. Chat sa vymaže aj sám po dni nečinnosti."
+    "clearChatHint": "Všetky správy zmiznú. Chat sa vymaže aj sám po dni nečinnosti.",
+    "cited": "Transakcie",
+    "showAllCited_one": "Zobraziť {{count}} transakciu",
+    "showAllCited_few": "Zobraziť všetky {{count}} transakcie",
+    "showAllCited_many": "Zobraziť všetky {{count}} transakcie",
+    "showAllCited_other": "Zobraziť všetkých {{count}} transakcií"
   },
   "security": {
     "appLock": "Zámok aplikácie",

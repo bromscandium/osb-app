@@ -110,9 +110,9 @@ const ask = async (question: string, history: string = '') => {
       used.push(reply.call.tool);
 
       const answer = runTool(reply.call, ledger, settings);
-      answers.push(answer);
+      answers.push(answer.text);
 
-      return answer;
+      return answer.text;
     },
   });
 };

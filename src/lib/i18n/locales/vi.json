@@ -549,7 +549,9 @@
     "saved": "Đã lưu giao dịch",
     "mode": "Chế độ",
     "clearChat": "Xóa cuộc trò chuyện",
-    "clearChatHint": "Mọi tin nhắn sẽ mất. Cuộc trò chuyện cũng tự xóa sau một ngày không dùng."
+    "clearChatHint": "Mọi tin nhắn sẽ mất. Cuộc trò chuyện cũng tự xóa sau một ngày không dùng.",
+    "cited": "Giao dịch",
+    "showAllCited_other": "Hiện tất cả {{count}} giao dịch"
   },
   "security": {
     "appLock": "Khoá ứng dụng",

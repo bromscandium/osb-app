@@ -56,6 +56,7 @@ void i18next.init({
 describe('plural keys', () => {
   it('are the nine the app interpolates a count into', () => {
     expect(pluralKeys).toEqual([
+      'ai.showAllCited',
       'budgets.daysLeft',
       'categories.childCount',
       'data.importSkipped',

@@ -552,7 +552,10 @@
     "saved": "Buchung gespeichert",
     "mode": "Modus",
     "clearChat": "Chat leeren",
-    "clearChatHint": "Alle Nachrichten verschwinden. Der Chat leert sich außerdem nach einem Tag ohne Nutzung."
+    "clearChatHint": "Alle Nachrichten verschwinden. Der Chat leert sich außerdem nach einem Tag ohne Nutzung.",
+    "cited": "Transaktionen",
+    "showAllCited_one": "{{count}} Transaktion anzeigen",
+    "showAllCited_other": "Alle {{count}} Transaktionen anzeigen"
   },
   "security": {
     "appLock": "App-Sperre",

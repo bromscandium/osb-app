@@ -33,6 +33,11 @@ export interface DueRow {
   currency: string;
 }
 
+export interface ToolAnswer {
+  text: string;
+  cited: readonly string[];
+}
+
 export interface Ledger {
   rows: readonly CategoryRow[];
   accounts: readonly BalanceRow[];
@@ -103,35 +108,43 @@ const searched = (
   call: ToolCall,
   ledger: Ledger,
   settings: ToolSettings,
-): string => {
+): ToolAnswer => {
   const needle = (call.text ?? '').toLocaleLowerCase();
 
-  if (!needle) return 'searchTransactions needs a text to look for.';
+  if (!needle) {
+    return {
+      text: 'searchTransactions needs a text to look for.',
+      cited: [],
+    };
+  }
 
-  const found = ledger.rows
-    .filter(
-      (row) =>
-        within(row, call) &&
-        onAccount(row, call) &&
-        haystack(row).includes(needle),
-    )
-    .map((row) => ({
-      when: row.occurredAt.slice(0, 10),
-      name: row.payeeName ?? row.categoryName ?? row.note ?? '—',
-      value: fromMicros(baseAmount(row, settings.baseCurrency)),
-    }));
+  const matching = ledger.rows.filter(
+    (row) =>
+      within(row, call) &&
+      onAccount(row, call) &&
+      haystack(row).includes(needle),
+  );
+
+  const found = matching.map((row) => ({
+    when: row.occurredAt.slice(0, 10),
+    name: row.payeeName ?? row.categoryName ?? row.note ?? '—',
+    value: fromMicros(baseAmount(row, settings.baseCurrency)),
+  }));
 
   const total = found.reduce((sum, row) => sum + row.value, 0);
 
-  return [
-    `Found ${found.length} matching "${call.text}", totalling ${money(total, settings.baseCurrency)}.`,
-    ...found
-      .slice(0, MOST_ROWS)
-      .map(
-        (row) =>
-          `${row.when} ${row.name}: ${money(row.value, settings.baseCurrency)}`,
-      ),
-  ].join('\n');
+  return {
+    text: [
+      `Found ${found.length} matching "${call.text}", totalling ${money(total, settings.baseCurrency)}.`,
+      ...found
+        .slice(0, MOST_ROWS)
+        .map(
+          (row) =>
+            `${row.when} ${row.name}: ${money(row.value, settings.baseCurrency)}`,
+        ),
+    ].join('\n'),
+    cited: matching.map((row) => row.id),
+  };
 };
 
 const grouped = (
@@ -324,10 +337,21 @@ export const runTool = (
   call: ToolCall,
   ledger: Ledger,
   settings: ToolSettings,
+): ToolAnswer => {
+  if (call.tool === 'searchTransactions')
+    return searched(call, ledger, settings);
+
+  return { text: spoken(call, ledger, settings), cited: [] };
+};
+
+const spoken = (
+  call: ToolCall,
+  ledger: Ledger,
+  settings: ToolSettings,
 ): string => {
   switch (call.tool) {
     case 'searchTransactions':
-      return searched(call, ledger, settings);
+      return searched(call, ledger, settings).text;
     case 'spendingBy':
       return grouped(call, ledger, settings);
     case 'accountBalances':
