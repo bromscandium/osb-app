@@ -1,8 +1,8 @@
 import { useLiveQuery } from '@/lib/db/live';
 import { useRouter } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Pressable, ScrollView, View } from 'react-native';
+import { Animated, Keyboard, Pressable, ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { useToast } from '@/components/overlays/Toast';
@@ -82,6 +82,10 @@ export const ChatPanel = () => {
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollView>(null);
   const { height: keyboardHeight, room } = useKeyboardLift(0);
+
+  useEffect(() => {
+    Keyboard.dismiss();
+  }, []);
 
   const facesFor = (ids: readonly string[]): CitedFace[] =>
     ids.flatMap((id) => {
@@ -320,6 +324,8 @@ export const ChatPanel = () => {
         ref={scroller}
         className="flex-1 bg-primary/[0.04]"
         contentContainerClassName={LAYOUT.screen}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}
+        keyboardShouldPersistTaps="handled"
         onContentSizeChange={() =>
           scroller.current?.scrollToEnd({ animated: true })
         }
@@ -473,7 +479,12 @@ export const ChatPanel = () => {
 
         <View className="flex-row items-end gap-2">
           <View className="flex-1">
-            <Input value={said} multiline onChangeText={setSaid} />
+            <Input
+              value={said}
+              autoFocus={false}
+              multiline
+              onChangeText={setSaid}
+            />
           </View>
 
           <Button
