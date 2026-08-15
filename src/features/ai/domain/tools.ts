@@ -12,10 +12,6 @@ export const toolNames = [
   'setBudget',
 ] as const;
 
-export const writingTools: readonly ToolName[] = ['categorise', 'setBudget'];
-
-export const writes = (tool: ToolName): boolean => writingTools.includes(tool);
-
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
 export type Grouping = (typeof groupings)[number];
 

@@ -73,7 +73,7 @@ describe('what it says it is doing', () => {
     expect(steps).toEqual(['thinking']);
   });
 
-  it('reports looking while a tool runs', async () => {
+  it('stays on looking while it reads what it asked for', async () => {
     const steps: string[] = [];
     const spy = {
       ...asker(['{"tool": "accountBalances"}', '{"answer": "done"}']),
@@ -82,6 +82,6 @@ describe('what it says it is doing', () => {
 
     await converse('what do I have?', spy);
 
-    expect(steps).toEqual(['thinking', 'looking', 'thinking']);
+    expect(steps).toEqual(['thinking', 'looking']);
   });
 });

@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Pressable } from 'react-native';
 
 import { Segmented } from '@/components/choice/Segmented';
+import { Icon } from '@/components/icons/Icon';
+import { Confirm } from '@/components/overlays/Confirm';
 import { TabPager } from '@/components/choice/TabPager';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { ScrollArea } from '@/components/layout/ScrollArea';
@@ -12,6 +15,8 @@ import { LAYOUT } from '@/config/spacing';
 import { ChatPanel } from '@/features/ai/components/ChatPanel';
 import { VendorSection } from '@/features/ai/components/VendorSection';
 import { useTabEdgeSwipe } from '@/hooks/useDrawerSwipe';
+import { useTheme } from '@/lib/theme';
+import { useChatStore } from '@/store/chat';
 
 const views = ['chat', 'setup'] as const;
 type AiView = (typeof views)[number];
@@ -19,6 +24,10 @@ type AiView = (typeof views)[number];
 const AiScreen = () => {
   const { t } = useTranslation();
   const [view, setView] = useState<AiView>('chat');
+  const [clearing, setClearing] = useState(false);
+  const theme = useTheme();
+  const clear = useChatStore((state) => state.clear);
+  const anyMessages = useChatStore((state) => state.messages.length > 0);
 
   useTabEdgeSwipe(views.indexOf(view) === 0);
 
@@ -26,6 +35,18 @@ const AiScreen = () => {
     <DrawerScreen
       padded={false}
       title={t('settings.ai')}
+      action={
+        view === 'chat' && anyMessages ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('ai.clearChat')}
+            onPress={() => setClearing(true)}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon name="Trash2" size={20} color={theme.mutedForeground} />
+          </Pressable>
+        ) : null
+      }
       headerBelow={
         <Segmented
           value={view}
@@ -37,6 +58,20 @@ const AiScreen = () => {
         />
       }
     >
+      <Confirm
+        visible={clearing}
+        destructive
+        title={t('ai.clearChat')}
+        hint={t('ai.clearChatHint')}
+        confirmLabel={t('common.delete')}
+        cancelLabel={t('common.cancel')}
+        onCancel={() => setClearing(false)}
+        onConfirm={() => {
+          setClearing(false);
+          void clear();
+        }}
+      />
+
       <TabPager
         index={views.indexOf(view)}
         onIndexChange={(at) => setView(views[at] ?? 'chat')}

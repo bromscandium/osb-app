@@ -4,7 +4,11 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, ScrollView, View } from 'react-native';
 
-import { Segmented } from '@/components/choice/Segmented';
+import { Icon } from '@/components/icons/Icon';
+import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayBody } from '@/components/overlays/OverlayBody';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { SelectRow } from '@/components/rows/SelectRow';
 import { useToast } from '@/components/overlays/Toast';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -16,9 +20,9 @@ import {
   chatModes,
   draftSummary,
   MODE_HINTS,
+  MODE_ICONS,
   MODE_LABELS,
   sendsDigest,
-  type ChatMessage,
   type ChatMode,
 } from '@/features/ai/domain/chat';
 import { readEntryReply } from '@/features/ai/domain/entry';
@@ -34,6 +38,8 @@ import {
 } from '@/lib/db/repositories/transactions';
 import { newId } from '@/lib/id';
 import { cn } from '@/lib/cn';
+import { useTheme } from '@/lib/theme';
+import { useChatStore } from '@/store/chat';
 import { useFormattingStore } from '@/store/formatting';
 import { useKeyboardLift } from '@/hooks/useKeyboardLift';
 import { converse } from '../domain/conversation';
@@ -58,19 +64,22 @@ export const ChatPanel = () => {
   const router = useRouter();
   const toast = useToast();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const theme = useTheme();
 
-  const { data: accounts } = useLiveQuery(accountListQuery);
-  const { data: categories } = useLiveQuery(categoryListQuery);
-  const { data: rows } = useLiveQuery(transactionSummaryQuery);
-  const { data: budgets } = useLiveQuery(budgetListQuery);
-  const { data: recurring } = useLiveQuery(recurrenceListQuery);
-  const { data: tagLinks } = useLiveQuery(tagLinkQuery);
+  const { data: accounts } = useLiveQuery(accountListQuery());
+  const { data: categories } = useLiveQuery(categoryListQuery());
+  const { data: rows } = useLiveQuery(transactionSummaryQuery());
+  const { data: budgets } = useLiveQuery(budgetListQuery());
+  const { data: recurring } = useLiveQuery(recurrenceListQuery());
+  const { data: tagLinks } = useLiveQuery(tagLinkQuery());
   const table = useRatesStore((store) => store.table);
 
-  const [mode, setMode] = useState<ChatMode>('auto');
+  const [mode, setMode] = useState<ChatMode>('read');
+  const [pickingMode, setPickingMode] = useState(false);
   const [said, setSaid] = useState('');
   const [busy, setBusy] = useState(false);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const messages = useChatStore((state) => state.messages);
+  const setMessages = useChatStore((state) => state.setMessages);
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollView>(null);
   const { lift, room } = useKeyboardLift(0);
@@ -115,8 +124,8 @@ export const ChatPanel = () => {
     if (question.length === 0) return;
 
     setSaid('');
-    setMessages((held) => [
-      ...held,
+    void setMessages([
+      ...useChatStore.getState().messages,
       { id: newId(), from: 'you', text: question },
     ]);
     setBusy(true);
@@ -268,8 +277,8 @@ export const ChatPanel = () => {
     const draft =
       mode === 'read' ? null : readEntryReply(answer.value, context);
 
-    setMessages((held) => [
-      ...held,
+    void setMessages([
+      ...useChatStore.getState().messages,
       {
         id: newId(),
         from: 'assistant',
@@ -281,22 +290,13 @@ export const ChatPanel = () => {
 
   return (
     <View className="flex-1">
-      <View className={cn('pb-2', LAYOUT.screenX)}>
-        <Segmented
-          value={mode}
-          onChange={setMode}
-          options={chatModes.map((value) => ({
-            value,
-            label: t(MODE_LABELS[value]),
-          }))}
-        />
-      </View>
-
       <ScrollView
         ref={scroller}
         className="flex-1"
         contentContainerClassName={LAYOUT.screen}
-        onContentSizeChange={() => scroller.current?.scrollToEnd()}
+        onContentSizeChange={() =>
+          scroller.current?.scrollToEnd({ animated: true })
+        }
       >
         <Text variant="caption" className="pb-3">
           {t(MODE_HINTS[mode])}
@@ -397,7 +397,10 @@ export const ChatPanel = () => {
 
       <Animated.View
         style={{ paddingBottom: room, transform: [{ translateY: lift }] }}
-        className={cn('flex-row items-end gap-2 pt-2', LAYOUT.screenX)}
+        className={cn(
+          'flex-row items-end gap-2 border-t border-border bg-background pt-2',
+          LAYOUT.screenX,
+        )}
       >
         <View className="flex-1">
           <Input
@@ -411,11 +414,41 @@ export const ChatPanel = () => {
         </View>
 
         <Button
+          variant="outline"
+          size="icon"
+          accessibilityLabel={t(MODE_LABELS[mode])}
+          onPress={() => setPickingMode(true)}
+        >
+          <Icon name={MODE_ICONS[mode]} size={18} color={theme.foreground} />
+        </Button>
+
+        <Button
           label={busy ? t('ai.thinking') : t('ai.send')}
           disabled={busy || said.trim().length === 0}
           onPress={() => void send()}
         />
       </Animated.View>
+
+      <Overlay visible={pickingMode} onClose={() => setPickingMode(false)}>
+        <OverlayTitle>{t('ai.mode')}</OverlayTitle>
+
+        <OverlayBody>
+          <View>
+            {chatModes.map((value) => (
+              <SelectRow
+                key={value}
+                name={t(MODE_LABELS[value])}
+                subtitle={t(MODE_HINTS[value])}
+                selected={value === mode}
+                onPress={() => {
+                  setMode(value);
+                  setPickingMode(false);
+                }}
+              />
+            ))}
+          </View>
+        </OverlayBody>
+      </Overlay>
     </View>
   );
 };
