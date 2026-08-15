@@ -550,7 +550,8 @@
     "cited": "取引",
     "showAllCited_other": "{{count}} 件すべてを表示",
     "greeting": "こんにちは、あなたのアシスタントです。お金について聞いてください。",
-    "placeholder": "何か入力"
+    "placeholder": "何か入力",
+    "setup": "設定"
   },
   "security": {
     "appLock": "アプリのロック",

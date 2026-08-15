@@ -554,7 +554,8 @@
     "showAllCited_one": "{{count}} transactie tonen",
     "showAllCited_other": "Alle {{count}} transacties tonen",
     "greeting": "Hoi, ik ben je assistent. Vraag me iets over je geld.",
-    "placeholder": "Typ iets"
+    "placeholder": "Typ iets",
+    "setup": "Instellen"
   },
   "security": {
     "appLock": "Appvergrendeling",

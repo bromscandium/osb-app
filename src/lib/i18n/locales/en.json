@@ -554,7 +554,8 @@
     "showAllCited_one": "Show {{count}} transaction",
     "showAllCited_other": "Show all {{count}} transactions",
     "greeting": "Hi, I'm your assistant. Ask me about your money.",
-    "placeholder": "Type something"
+    "placeholder": "Type something",
+    "setup": "Setup"
   },
   "security": {
     "appLock": "App lock",

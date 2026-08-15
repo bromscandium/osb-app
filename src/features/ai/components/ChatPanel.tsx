@@ -297,7 +297,15 @@ export const ChatPanel = () => {
     setStep(null);
 
     if (spoken === null) {
-      toast(failure ?? t('ai.noAnswer'), 'error');
+      void setMessages([
+        ...useChatStore.getState().messages,
+        {
+          id: newId(),
+          from: 'trouble',
+          text: failure ?? t('ai.noAnswer'),
+        },
+      ]);
+
       return;
     }
 
@@ -320,6 +328,50 @@ export const ChatPanel = () => {
 
   return (
     <View className="flex-1">
+      <View className={cn('flex-row pb-2', LAYOUT.screenX)}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t(MODE_LABELS[mode])}
+          onPress={() => setPickingMode((was) => !was)}
+          className="flex-row items-center gap-2 rounded-full border border-border bg-card px-3 py-2 active:opacity-70"
+        >
+          <Icon name={MODE_ICONS[mode]} size={16} color={theme.primary} />
+          <Text variant="label">{t(MODE_LABELS[mode])}</Text>
+          <Icon name="ChevronDown" size={16} color={theme.mutedForeground} />
+        </Pressable>
+      </View>
+
+      {pickingMode ? (
+        <View className={cn('pb-2', LAYOUT.screenX)}>
+          <View className="self-start rounded-lg border border-border bg-card">
+            {chatModes.map((value) => (
+              <Pressable
+                key={value}
+                accessibilityRole="button"
+                accessibilityState={{ selected: value === mode }}
+                onPress={() => {
+                  setMode(value);
+                  setPickingMode(false);
+                }}
+                className="flex-row items-center gap-2 px-4 py-3 active:opacity-70"
+              >
+                <Icon
+                  name={MODE_ICONS[value]}
+                  size={16}
+                  color={value === mode ? theme.primary : theme.mutedForeground}
+                />
+                <Text
+                  variant="label"
+                  tone={value === mode ? 'primary' : undefined}
+                >
+                  {t(MODE_LABELS[value])}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      ) : null}
+
       <ScrollView
         ref={scroller}
         className="flex-1 bg-primary/[0.04]"
@@ -340,7 +392,12 @@ export const ChatPanel = () => {
             )}
           >
             <Card>
-              <Text selectable>{message.text}</Text>
+              <Text
+                selectable
+                tone={message.from === 'trouble' ? 'destructive' : undefined}
+              >
+                {message.text}
+              </Text>
 
               {message.from === 'assistant' && message.cited ? (
                 <CitedTransactions
@@ -446,37 +503,10 @@ export const ChatPanel = () => {
       <Animated.View
         style={{ paddingBottom: room }}
         className={cn(
-          'border-t border-border bg-background pt-2',
+          'border-t border-border bg-background pb-4 pt-3',
           LAYOUT.screenX,
         )}
       >
-        {pickingMode ? (
-          <View
-            style={{ position: 'absolute', bottom: '100%', right: 0 }}
-            className="mb-2 mr-4 rounded-lg border border-border bg-card"
-          >
-            {chatModes.map((value) => (
-              <Pressable
-                key={value}
-                accessibilityRole="button"
-                accessibilityState={{ selected: value === mode }}
-                onPress={() => {
-                  setMode(value);
-                  setPickingMode(false);
-                }}
-                className="px-4 py-3 active:opacity-70"
-              >
-                <Text
-                  variant="label"
-                  tone={value === mode ? 'primary' : undefined}
-                >
-                  {t(MODE_LABELS[value])}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-        ) : null}
-
         <View className="flex-row items-end gap-2">
           <View className="flex-1">
             <Input
@@ -486,15 +516,6 @@ export const ChatPanel = () => {
               onChangeText={setSaid}
             />
           </View>
-
-          <Button
-            variant="outline"
-            size="icon"
-            accessibilityLabel={t(MODE_LABELS[mode])}
-            onPress={() => setPickingMode(true)}
-          >
-            <Icon name={MODE_ICONS[mode]} size={18} color={theme.foreground} />
-          </Button>
 
           <Button
             label={busy ? t('ai.thinking') : t('ai.send')}

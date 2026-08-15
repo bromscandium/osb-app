@@ -550,7 +550,8 @@
     "cited": "交易",
     "showAllCited_other": "显示全部 {{count}} 笔交易",
     "greeting": "你好，我是你的助手。问我关于你的钱的问题。",
-    "placeholder": "输入内容"
+    "placeholder": "输入内容",
+    "setup": "设置"
   },
   "security": {
     "appLock": "应用锁",

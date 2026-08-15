@@ -554,7 +554,8 @@
     "showAllCited_one": "Visa {{count}} transaktion",
     "showAllCited_other": "Visa alla {{count}} transaktioner",
     "greeting": "Hej, jag är din assistent. Fråga mig om dina pengar.",
-    "placeholder": "Skriv något"
+    "placeholder": "Skriv något",
+    "setup": "Inställning"
   },
   "security": {
     "appLock": "Applås",

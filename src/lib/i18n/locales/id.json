@@ -550,7 +550,8 @@
     "cited": "Transaksi",
     "showAllCited_other": "Tampilkan semua {{count}} transaksi",
     "greeting": "Hai, saya asisten Anda. Tanyakan tentang uang Anda.",
-    "placeholder": "Ketik sesuatu"
+    "placeholder": "Ketik sesuatu",
+    "setup": "Penyiapan"
   },
   "security": {
     "appLock": "Kunci aplikasi",

@@ -554,7 +554,8 @@
     "showAllCited_one": "{{count}} ტრანზაქციის ჩვენება",
     "showAllCited_other": "ყველა {{count}} ტრანზაქციის ჩვენება",
     "greeting": "გამარჯობა, მე თქვენი ასისტენტი ვარ. მკითხეთ თქვენს ფულზე.",
-    "placeholder": "დაწერეთ რამე"
+    "placeholder": "დაწერეთ რამე",
+    "setup": "დაყენება"
   },
   "security": {
     "appLock": "აპის ბლოკირება",

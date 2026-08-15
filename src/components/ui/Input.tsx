@@ -25,7 +25,7 @@ export const Input = ({ className, style, multiline, ...props }: Props) => {
       ]}
       className={cn(
         'rounded-lg border border-input bg-background px-3',
-        multiline ? 'max-h-40 min-h-11 py-2' : 'h-11',
+        multiline ? 'max-h-40 min-h-13 py-3' : 'h-13',
         className,
       )}
       {...props}

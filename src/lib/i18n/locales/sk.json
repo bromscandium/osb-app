@@ -562,7 +562,8 @@
     "showAllCited_many": "Zobraziť všetky {{count}} transakcie",
     "showAllCited_other": "Zobraziť všetkých {{count}} transakcií",
     "greeting": "Ahoj, som tvoj asistent. Opýtaj sa na svoje peniaze.",
-    "placeholder": "Napíš niečo"
+    "placeholder": "Napíš niečo",
+    "setup": "Nastavenie"
   },
   "security": {
     "appLock": "Zámok aplikácie",

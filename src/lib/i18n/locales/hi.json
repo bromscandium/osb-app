@@ -554,7 +554,8 @@
     "showAllCited_one": "{{count}} लेन-देन दिखाएँ",
     "showAllCited_other": "सभी {{count}} लेन-देन दिखाएँ",
     "greeting": "नमस्ते, मैं आपका सहायक हूँ। अपने पैसों के बारे में पूछिए।",
-    "placeholder": "कुछ लिखें"
+    "placeholder": "कुछ लिखें",
+    "setup": "सेटअप"
   },
   "security": {
     "appLock": "ऐप लॉक",

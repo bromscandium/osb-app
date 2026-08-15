@@ -550,7 +550,8 @@
     "cited": "Giao dịch",
     "showAllCited_other": "Hiện tất cả {{count}} giao dịch",
     "greeting": "Chào bạn, tôi là trợ lý của bạn. Hãy hỏi về tiền của bạn.",
-    "placeholder": "Nhập gì đó"
+    "placeholder": "Nhập gì đó",
+    "setup": "Thiết lập"
   },
   "security": {
     "appLock": "Khoá ứng dụng",

@@ -554,7 +554,8 @@
     "showAllCited_one": "Εμφάνιση {{count}} συναλλαγής",
     "showAllCited_other": "Εμφάνιση και των {{count}} συναλλαγών",
     "greeting": "Γεια, είμαι ο βοηθός σου. Ρώτησέ με για τα χρήματά σου.",
-    "placeholder": "Γράψε κάτι"
+    "placeholder": "Γράψε κάτι",
+    "setup": "Ρύθμιση"
   },
   "security": {
     "appLock": "Κλείδωμα εφαρμογής",

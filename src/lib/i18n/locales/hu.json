@@ -554,7 +554,8 @@
     "showAllCited_one": "{{count}} tranzakció megjelenítése",
     "showAllCited_other": "Mind a {{count}} tranzakció megjelenítése",
     "greeting": "Szia, az asszisztensed vagyok. Kérdezz a pénzedről.",
-    "placeholder": "Írj valamit"
+    "placeholder": "Írj valamit",
+    "setup": "Beállítás"
   },
   "security": {
     "appLock": "Alkalmazászár",

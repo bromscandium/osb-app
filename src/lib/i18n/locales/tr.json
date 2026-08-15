@@ -554,7 +554,8 @@
     "showAllCited_one": "{{count}} işlemi göster",
     "showAllCited_other": "{{count}} işlemin tümünü göster",
     "greeting": "Merhaba, ben asistanınım. Paranız hakkında sorun.",
-    "placeholder": "Bir şeyler yazın"
+    "placeholder": "Bir şeyler yazın",
+    "setup": "Kurulum"
   },
   "security": {
     "appLock": "Uygulama kilidi",

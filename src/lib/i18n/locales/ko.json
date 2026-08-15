@@ -550,7 +550,8 @@
     "cited": "거래",
     "showAllCited_other": "{{count}}건 모두 보기",
     "greeting": "안녕하세요, 저는 당신의 어시스턴트입니다. 돈에 대해 물어보세요.",
-    "placeholder": "무언가 입력하세요"
+    "placeholder": "무언가 입력하세요",
+    "setup": "설정"
   },
   "security": {
     "appLock": "앱 잠금",

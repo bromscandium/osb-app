@@ -558,7 +558,8 @@
     "showAllCited_other": "Mostrar las {{count}} transacciones",
     "showAllCited_many": "Mostrar las {{count}} transacciones",
     "greeting": "Hola, soy tu asistente. Pregúntame sobre tu dinero.",
-    "placeholder": "Escribe algo"
+    "placeholder": "Escribe algo",
+    "setup": "Configuración"
   },
   "security": {
     "appLock": "Bloqueo de la aplicación",

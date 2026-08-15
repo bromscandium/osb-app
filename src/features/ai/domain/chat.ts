@@ -27,6 +27,12 @@ export interface SaidMessage {
   text: string;
 }
 
+export interface TroubleMessage {
+  id: string;
+  from: 'trouble';
+  text: string;
+}
+
 export interface AnsweredMessage {
   id: string;
   from: 'assistant';
@@ -35,7 +41,7 @@ export interface AnsweredMessage {
   cited?: readonly string[];
 }
 
-export type ChatMessage = SaidMessage | AnsweredMessage;
+export type ChatMessage = SaidMessage | AnsweredMessage | TroubleMessage;
 
 export const draftSummary = (draft: EntryReply): string =>
   `${draft.type === 'income' ? '+' : '−'}${draft.amount} ${draft.currency}`;
