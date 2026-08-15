@@ -162,7 +162,9 @@
     "suggestItems": "Items voorstellen",
     "suggestItemsHint": "Tijdens het typen toont het wat je eerder schreef.",
     "fillsTitle": "Wat wordt ingevuld",
-    "fillsHint": "Kies wat uit de vorige transactie komt."
+    "fillsHint": "Kies wat uit de vorige transactie komt.",
+    "more": "Meer",
+    "splitEven": "Gelijk"
   },
   "accounts": {
     "title": "Rekeningen",

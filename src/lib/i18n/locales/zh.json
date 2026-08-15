@@ -162,7 +162,9 @@
     "suggestItems": "建议项目",
     "suggestItemsHint": "输入名称时，提示你写过的内容。",
     "fillsTitle": "填入哪些",
-    "fillsHint": "选择从上一笔交易中带入什么。"
+    "fillsHint": "选择从上一笔交易中带入什么。",
+    "more": "更多",
+    "splitEven": "平均"
   },
   "accounts": {
     "title": "账户",

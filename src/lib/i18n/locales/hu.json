@@ -162,7 +162,9 @@
     "suggestItems": "Tételek ajánlása",
     "suggestItemsHint": "Gépelés közben felkínálja, amit korábban írtál.",
     "fillsTitle": "Mit töltsön ki",
-    "fillsHint": "Válaszd ki, mi kerüljön át a korábbi tranzakcióból."
+    "fillsHint": "Válaszd ki, mi kerüljön át a korábbi tranzakcióból.",
+    "more": "Több",
+    "splitEven": "Egyenlően"
   },
   "accounts": {
     "title": "Számlák",

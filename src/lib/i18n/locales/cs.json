@@ -162,7 +162,9 @@
     "suggestItems": "Navrhovat položky",
     "suggestItemsHint": "Při psaní názvu ukáže to, co jste už psali dřív.",
     "fillsTitle": "Co doplnit",
-    "fillsHint": "Vyberte, co se převezme z minulé transakce."
+    "fillsHint": "Vyberte, co se převezme z minulé transakce.",
+    "more": "Více",
+    "splitEven": "Rovným dílem"
   },
   "accounts": {
     "title": "Účty",

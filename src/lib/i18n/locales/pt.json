@@ -162,7 +162,9 @@
     "suggestItems": "Sugerir itens",
     "suggestItemsHint": "Enquanto escreves um nome, oferece o que já escreveste.",
     "fillsTitle": "O que é preenchido",
-    "fillsHint": "Escolhe o que vem da transação anterior."
+    "fillsHint": "Escolhe o que vem da transação anterior.",
+    "more": "Mais",
+    "splitEven": "Por igual"
   },
   "accounts": {
     "title": "Contas",

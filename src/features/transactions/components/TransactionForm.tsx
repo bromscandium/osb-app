@@ -6,7 +6,6 @@ import { TransactionDetailFields } from './TransactionDetailFields';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
-import { ToggleRow } from '@/components/rows/ToggleRow';
 import { SplitEditor } from './SplitEditor';
 import {
   emptyPart,
@@ -32,7 +31,6 @@ import { Segmented } from '@/components/choice/Segmented';
 import { Section } from '@/components/rows/Section';
 import {
   draftSchema,
-  requiresCategory,
   parsedRate,
   toTransactionValues,
   type TransactionDraft,
@@ -296,34 +294,23 @@ export const TransactionForm = ({
               update('currency', value);
             }}
             onPayeeBlur={() => applyPayeeDefault(form.payeeName)}
+            onSplitChange={onSubmitSplit ? setSplit : undefined}
+            splitBelow={
+              split ? (
+                <SplitEditor
+                  parts={parts}
+                  total={parsedAmount}
+                  currency={form.currency}
+                  locale={i18n.language}
+                  categoryOptions={categoryOptions}
+                  onChange={setParts}
+                  onAdd={() => setParts([...parts, emptyPart(newId())])}
+                />
+              ) : null
+            }
           />
         </Stack>
       </Section>
-
-      {onSubmitSplit && requiresCategory(form.type) ? (
-        <Section
-          title={t('transactions.split')}
-          hint={t('transactions.splitHint')}
-        >
-          <ToggleRow
-            label={t('transactions.splitEnable')}
-            value={split}
-            onValueChange={setSplit}
-          />
-
-          {split ? (
-            <SplitEditor
-              parts={parts}
-              total={parsedAmount}
-              currency={form.currency}
-              locale={i18n.language}
-              categoryOptions={categoryOptions}
-              onChange={setParts}
-              onAdd={() => setParts([...parts, emptyPart(newId())])}
-            />
-          ) : null}
-        </Section>
-      ) : null}
 
       {below ? <Section>{below}</Section> : null}
     </Stack>

@@ -162,7 +162,9 @@
     "suggestItems": "Podpowiadaj pozycje",
     "suggestItemsHint": "Podczas pisania nazwy podpowiada to, co już pisałeś.",
     "fillsTitle": "Co uzupełnić",
-    "fillsHint": "Wybierz, co ma zostać wzięte z poprzedniej transakcji."
+    "fillsHint": "Wybierz, co ma zostać wzięte z poprzedniej transakcji.",
+    "more": "Więcej",
+    "splitEven": "Po równo"
   },
   "accounts": {
     "title": "Konta",

@@ -162,7 +162,9 @@
     "suggestItems": "Sugerir conceptos",
     "suggestItemsHint": "Mientras escribes un nombre, ofrece lo que ya has escrito antes.",
     "fillsTitle": "Qué se rellena",
-    "fillsHint": "Elige qué se toma de la transacción anterior."
+    "fillsHint": "Elige qué se toma de la transacción anterior.",
+    "more": "Más",
+    "splitEven": "Por igual"
   },
   "accounts": {
     "title": "Cuentas",

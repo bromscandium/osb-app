@@ -162,7 +162,9 @@
     "suggestItems": "Sarankan item",
     "suggestItemsHint": "Saat mengetik nama, menawarkan yang pernah Anda tulis.",
     "fillsTitle": "Apa yang diisi",
-    "fillsHint": "Pilih apa yang diambil dari transaksi sebelumnya."
+    "fillsHint": "Pilih apa yang diambil dari transaksi sebelumnya.",
+    "more": "Lainnya",
+    "splitEven": "Rata"
   },
   "accounts": {
     "title": "Akun",

@@ -162,7 +162,9 @@
     "suggestItems": "Suggerisci voci",
     "suggestItemsHint": "Mentre scrivi un nome, propone quello che hai già scritto.",
     "fillsTitle": "Cosa viene compilato",
-    "fillsHint": "Scegli cosa prendere dalla transazione precedente."
+    "fillsHint": "Scegli cosa prendere dalla transazione precedente.",
+    "more": "Altro",
+    "splitEven": "In parti uguali"
   },
   "accounts": {
     "title": "Conti",

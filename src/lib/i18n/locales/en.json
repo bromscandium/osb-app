@@ -162,7 +162,9 @@
     "suggestItems": "Suggest items",
     "suggestItemsHint": "While you type a name, it offers what you have written before.",
     "fillsTitle": "What is filled in",
-    "fillsHint": "Choose what is taken from the past transaction."
+    "fillsHint": "Choose what is taken from the past transaction.",
+    "more": "More",
+    "splitEven": "Even"
   },
   "accounts": {
     "title": "Accounts",

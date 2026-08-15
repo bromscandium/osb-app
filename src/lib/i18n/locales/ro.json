@@ -162,7 +162,9 @@
     "suggestItems": "Sugerează articole",
     "suggestItemsHint": "În timp ce scrii un nume, oferă ce ai scris deja.",
     "fillsTitle": "Ce se completează",
-    "fillsHint": "Alege ce se preia din tranzacția anterioară."
+    "fillsHint": "Alege ce se preia din tranzacția anterioară.",
+    "more": "Mai mult",
+    "splitEven": "În mod egal"
   },
   "accounts": {
     "title": "Conturi",

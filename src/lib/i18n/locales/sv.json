@@ -162,7 +162,9 @@
     "suggestItems": "Föreslå poster",
     "suggestItemsHint": "Medan du skriver ett namn föreslås det du skrivit förut.",
     "fillsTitle": "Vad som fylls i",
-    "fillsHint": "Välj vad som hämtas från den tidigare transaktionen."
+    "fillsHint": "Välj vad som hämtas från den tidigare transaktionen.",
+    "more": "Mer",
+    "splitEven": "Lika"
   },
   "accounts": {
     "title": "Konton",

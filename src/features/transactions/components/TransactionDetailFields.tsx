@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useToast } from '@/components/overlays/Toast';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +13,8 @@ import { GridPickerField } from '@/components/fields/GridPickerField';
 import { RateField } from '@/components/fields/RateField';
 import { PickerField } from '@/components/fields/PickerField';
 import { TagField } from '@/components/fields/TagField';
+import { ToggleRow } from '@/components/rows/ToggleRow';
+import { Input } from '@/components/ui/Input';
 import { useTheme } from '@/lib/theme';
 import type { TagOption } from '@/hooks/useLedgerOptions';
 import { createTag } from '@/lib/db/repositories/tags';
@@ -40,6 +43,8 @@ interface Props {
   onAttach?: () => void;
   suggestions?: readonly Suggestion[];
   onSuggestion?: (suggestion: Suggestion) => void;
+  onSplitChange?: (split: boolean) => void;
+  splitBelow?: React.ReactNode;
   onChange: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
   onAccountChange: (id: string) => void;
   onCurrencyChange: (code: string) => void;
@@ -65,6 +70,8 @@ export const TransactionDetailFields = ({
   onAttach,
   suggestions = [],
   onSuggestion,
+  onSplitChange,
+  splitBelow,
   onChange,
   onAccountChange,
   onCurrencyChange,
@@ -74,6 +81,9 @@ export const TransactionDetailFields = ({
   const theme = useTheme();
   const router = useRouter();
   const toast = useToast();
+  const [openExtras, setOpenExtras] = useState(
+    Boolean(form.note || (tagIds?.length ?? 0) > 0),
+  );
 
   const announceRate = (rate: number, to: string) =>
     toast(
@@ -93,54 +103,116 @@ export const TransactionDetailFields = ({
 
   return (
     <>
-      {form.type !== 'transfer' ? (
-        <View>
-          <Field
-            label={t('transactions.item')}
-            value={form.payeeName}
-            onChangeText={(value) => onChange('payeeName', value)}
-            onBlur={onPayeeBlur}
-          />
+      <View className="overflow-hidden rounded-lg border border-border">
+        {form.type !== 'transfer' ? (
+          <View className="border-b border-border">
+            <View className="flex-row items-center gap-3 px-3 py-2">
+              <Text variant="caption">{t('transactions.item')}</Text>
 
-          {suggestions.length > 0 ? (
-            <View className="mt-1 overflow-hidden rounded-lg border border-border bg-card">
-              {suggestions.map((suggestion) => (
-                <Pressable
-                  key={suggestion.name}
-                  accessibilityRole="button"
-                  onPress={() => onSuggestion?.(suggestion)}
-                  className="flex-row items-center justify-between gap-3 px-3 py-3 active:opacity-70"
-                >
-                  <Text variant="label" numberOfLines={1} className="flex-1">
-                    {suggestion.name}
-                  </Text>
-
-                  <Text variant="caption">
-                    {formatUnsigned(
-                      microsFromRaw(suggestion.amount),
-                      suggestion.currency,
-                      { locale: i18n.language },
-                    )}
-                  </Text>
-                </Pressable>
-              ))}
+              <View className="flex-1">
+                <Input
+                  value={form.payeeName}
+                  placeholder={t('transactions.item')}
+                  className="h-11 border-0 bg-transparent px-0 text-right"
+                  onChangeText={(value) => onChange('payeeName', value)}
+                  onBlur={onPayeeBlur}
+                />
+              </View>
             </View>
-          ) : null}
-        </View>
-      ) : null}
 
-      <GridPickerField
-        label={t('transactions.account')}
-        placeholder={t('transactions.selectAccount')}
-        searchPlaceholder={t('common.search')}
-        sections={accountSections}
-        value={form.accountId}
-        onChange={onAccountChange}
-        error={errors.accountId}
-        fallbackIcon="Wallet"
-        createLabel={t('accounts.new')}
-        onCreate={() => router.push('/account/new')}
-      />
+            {suggestions.length > 0 ? (
+              <View className="border-t border-border bg-muted">
+                {suggestions.map((suggestion) => (
+                  <Pressable
+                    key={suggestion.name}
+                    accessibilityRole="button"
+                    onPress={() => onSuggestion?.(suggestion)}
+                    className="flex-row items-center justify-between gap-3 px-3 py-3 active:opacity-70"
+                  >
+                    <Text variant="label" numberOfLines={1} className="flex-1">
+                      {suggestion.name}
+                    </Text>
+
+                    <Text variant="caption">
+                      {formatUnsigned(
+                        microsFromRaw(suggestion.amount),
+                        suggestion.currency,
+                        { locale: i18n.language },
+                      )}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            ) : null}
+          </View>
+        ) : null}
+
+        <View className="border-b border-border">
+          <GridPickerField
+            compact
+            label={t('transactions.account')}
+            placeholder={t('transactions.selectAccount')}
+            searchPlaceholder={t('common.search')}
+            sections={accountSections}
+            value={form.accountId}
+            onChange={onAccountChange}
+            error={errors.accountId}
+            fallbackIcon="Wallet"
+            createLabel={t('accounts.new')}
+            onCreate={() => router.push('/account/new')}
+          />
+        </View>
+
+        {requiresCounterAccount(form.type) ? (
+          <View className="border-b border-border">
+            <GridPickerField
+              compact
+              label={t('transactions.counterAccount')}
+              placeholder={t('transactions.selectAccount')}
+              searchPlaceholder={t('common.search')}
+              sections={accountSections.map((section) => ({
+                ...section,
+                data: section.data.filter(
+                  (option) => option.value !== form.accountId,
+                ),
+              }))}
+              value={form.counterAccountId}
+              onChange={(value) => onChange('counterAccountId', value)}
+              error={errors.counterAccountId}
+              fallbackIcon="Wallet"
+              createLabel={t('accounts.new')}
+              onCreate={() => router.push('/account/new')}
+            />
+          </View>
+        ) : null}
+
+        {requiresCategory(form.type) && !split ? (
+          <View className="border-b border-border">
+            <GridPickerField
+              compact
+              label={t('transactions.category')}
+              placeholder={t('transactions.selectCategory')}
+              searchPlaceholder={t('common.search')}
+              sections={categorySections}
+              value={form.categoryId}
+              onChange={(value) => onChange('categoryId', value)}
+              fallbackIcon="Shapes"
+              createLabel={t('categories.new')}
+              onCreate={() => router.push('/category/new')}
+            />
+          </View>
+        ) : null}
+
+        {onSplitChange && requiresCategory(form.type) ? (
+          <ToggleRow
+            label={t('transactions.split')}
+            value={split}
+            onValueChange={onSplitChange}
+          />
+        ) : null}
+
+        {splitBelow}
+      </View>
 
       <PickerField
         label={t('transactions.currency')}
@@ -209,41 +281,20 @@ export const TransactionDetailFields = ({
         />
       ) : null}
 
-      {requiresCounterAccount(form.type) ? (
-        <GridPickerField
-          label={t('transactions.counterAccount')}
-          placeholder={t('transactions.selectAccount')}
-          searchPlaceholder={t('common.search')}
-          sections={accountSections.map((section) => ({
-            ...section,
-            data: section.data.filter(
-              (option) => option.value !== form.accountId,
-            ),
-          }))}
-          value={form.counterAccountId}
-          onChange={(value) => onChange('counterAccountId', value)}
-          error={errors.counterAccountId}
-          fallbackIcon="Wallet"
-          createLabel={t('accounts.new')}
-          onCreate={() => router.push('/account/new')}
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => setOpenExtras((was) => !was)}
+        className="flex-row items-center gap-2 py-1 active:opacity-70"
+      >
+        <Icon
+          name={openExtras ? 'ChevronUp' : 'ChevronDown'}
+          size={16}
+          color={theme.mutedForeground}
         />
-      ) : null}
+        <Text variant="caption">{t('transactions.more')}</Text>
+      </Pressable>
 
-      {requiresCategory(form.type) && !split ? (
-        <GridPickerField
-          label={t('transactions.category')}
-          placeholder={t('transactions.selectCategory')}
-          searchPlaceholder={t('common.search')}
-          sections={categorySections}
-          value={form.categoryId}
-          onChange={(value) => onChange('categoryId', value)}
-          fallbackIcon="Shapes"
-          createLabel={t('categories.new')}
-          onCreate={() => router.push('/category/new')}
-        />
-      ) : null}
-
-      {onTagsChange ? (
+      {!openExtras ? null : onTagsChange ? (
         <TagField
           label={t('transactions.tags')}
           placeholder={t('transactions.tagsPlaceholder')}
@@ -256,7 +307,10 @@ export const TransactionDetailFields = ({
         />
       ) : null}
 
-      <View className="flex-row items-end gap-2">
+      <View
+        className="flex-row items-end gap-2"
+        style={openExtras ? undefined : { display: 'none' }}
+      >
         <View className="flex-1">
           <Field
             label={t('transactions.note')}

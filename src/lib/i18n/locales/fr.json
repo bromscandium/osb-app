@@ -162,7 +162,9 @@
     "suggestItems": "Suggérer des articles",
     "suggestItemsHint": "Pendant la saisie, propose ce que vous avez déjà écrit.",
     "fillsTitle": "Ce qui est rempli",
-    "fillsHint": "Choisissez ce qui est repris de la transaction précédente."
+    "fillsHint": "Choisissez ce qui est repris de la transaction précédente.",
+    "more": "Plus",
+    "splitEven": "À parts égales"
   },
   "accounts": {
     "title": "Comptes",

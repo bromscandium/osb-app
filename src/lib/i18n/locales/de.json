@@ -162,7 +162,9 @@
     "suggestItems": "Positionen vorschlagen",
     "suggestItemsHint": "Zeigt beim Tippen, was du schon einmal geschrieben hast.",
     "fillsTitle": "Was übernommen wird",
-    "fillsHint": "Wähle, was aus der letzten Transaktion kommt."
+    "fillsHint": "Wähle, was aus der letzten Transaktion kommt.",
+    "more": "Mehr",
+    "splitEven": "Gleichmäßig"
   },
   "accounts": {
     "title": "Konten",

@@ -162,7 +162,9 @@
     "suggestItems": "Kalem öner",
     "suggestItemsHint": "Ad yazarken daha önce yazdıklarınızı önerir.",
     "fillsTitle": "Ne doldurulsun",
-    "fillsHint": "Önceki işlemden neyin alınacağını seçin."
+    "fillsHint": "Önceki işlemden neyin alınacağını seçin.",
+    "more": "Daha fazla",
+    "splitEven": "Eşit"
   },
   "accounts": {
     "title": "Hesaplar",

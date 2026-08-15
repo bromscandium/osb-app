@@ -162,7 +162,9 @@
     "suggestItems": "品目を提案",
     "suggestItemsHint": "名前の入力中に、以前書いたものを提案します。",
     "fillsTitle": "何を埋めるか",
-    "fillsHint": "前回の取引から何を引き継ぐか選びます。"
+    "fillsHint": "前回の取引から何を引き継ぐか選びます。",
+    "more": "その他",
+    "splitEven": "均等に"
   },
   "accounts": {
     "title": "口座",
