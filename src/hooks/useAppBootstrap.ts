@@ -1,4 +1,4 @@
-import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
+import { useMigrations } from 'drizzle-orm/op-sqlite/migrator';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';

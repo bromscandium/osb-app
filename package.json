@@ -41,6 +41,7 @@
     "format": "prettier --write .",
     "db:generate": "drizzle-kit generate",
     "lint": "eslint .",
+    "verify": "bun run typecheck && bun run lint && bun run test && bun run test:components && knip",
     "test": "bun test tests/unit tests/db tests/load",
     "test:unit": "bun test tests/unit",
     "test:db": "bun test tests/db",
@@ -48,7 +49,6 @@
     "prepare": "husky",
     "db:seed": "bun scripts/seed.ts",
     "db:import": "bun scripts/import-fydb.ts",
-    "db:push": "bash scripts/push-to-device.sh",
     "icons:generate": "bun scripts/make-icons.ts",
     "format:check": "prettier --check .",
     "deadcode": "knip",
@@ -72,6 +72,7 @@
   "dependencies": {
     "@noble/ciphers": "^2.3.0",
     "@noble/hashes": "^2.3.0",
+    "@op-engineering/op-sqlite": "^18.0.0",
     "@tanstack/react-query": "^5.101.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -144,5 +145,8 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "8.66.0"
+  },
+  "op-sqlite": {
+    "sqlcipher": true
   }
 }

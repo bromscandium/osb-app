@@ -1,4 +1,4 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useLiveQuery } from '@/lib/db/live';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 

@@ -1,32 +1,35 @@
-import { drizzle, type ExpoSQLiteDatabase } from 'drizzle-orm/expo-sqlite';
-import { openDatabaseSync, type SQLiteDatabase } from 'expo-sqlite';
+import { open, type DB } from '@op-engineering/op-sqlite';
+import { drizzle, type OPSQLiteDatabase } from 'drizzle-orm/op-sqlite';
 
 import { DATABASE_DIRECTORY } from '@/features/data/domain/staging';
+import { announceChange } from './changes';
+import { pathFromUri } from './location';
 import * as schema from './schema';
 
 export const DATABASE_NAME = 'osb.db';
 
-export type Ledger = ExpoSQLiteDatabase<typeof schema>;
+export type Ledger = OPSQLiteDatabase<typeof schema>;
 
-let handle: SQLiteDatabase | null = null;
+let handle: DB | null = null;
 let ledger: Ledger | null = null;
 
-export const openLedger = (): void => {
+export const openLedger = (encryptionKey?: string): void => {
   if (ledger) return;
 
-  handle = openDatabaseSync(
-    DATABASE_NAME,
-    { enableChangeListener: true },
-    DATABASE_DIRECTORY,
-  );
+  handle = open({
+    name: DATABASE_NAME,
+    location: pathFromUri(DATABASE_DIRECTORY),
+    ...(encryptionKey ? { encryptionKey } : {}),
+  });
 
-  handle.execSync('PRAGMA foreign_keys = ON;');
+  handle.executeSync('PRAGMA foreign_keys = ON;');
+  handle.updateHook(({ table }) => announceChange(table));
 
   ledger = drizzle(handle, { schema });
 };
 
 export const closeLedger = (): void => {
-  handle?.closeSync();
+  handle?.close();
 
   handle = null;
   ledger = null;
@@ -38,7 +41,7 @@ const opened = (): Ledger => {
   return ledger;
 };
 
-export const ledgerHandle = (): SQLiteDatabase => {
+export const ledgerHandle = (): DB => {
   opened();
 
   if (!handle) throw new Error('the ledger was read before it was opened');

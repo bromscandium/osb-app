@@ -1,4 +1,4 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useLiveQuery } from '@/lib/db/live';
 
 import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 import { useMemo, useState } from 'react';

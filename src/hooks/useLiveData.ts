@@ -1,4 +1,4 @@
-import { addDatabaseChangeListener } from 'expo-sqlite';
+import { onTableChange } from '@/lib/db/changes';
 import { useEffect, useMemo, useState } from 'react';
 
 import { watchKey, watchedTables } from '@/lib/db/watch-key';
@@ -49,15 +49,15 @@ export const useLiveData = <T>(
 
     run();
 
-    const listener = addDatabaseChangeListener(({ tableName }) => {
-      if (watched.has(tableName)) schedule();
+    const stop = onTableChange((table) => {
+      if (watched.has(table)) schedule();
     });
 
     return () => {
       live = false;
       if (timer !== null) clearTimeout(timer);
 
-      listener.remove();
+      stop();
       setError(undefined);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -109,10 +109,10 @@ export const eraseEverything = async (): Promise<void> => {
     .map((table) => `DELETE FROM "${table}";`)
     .join(' ');
 
-  ledgerHandle().execSync('PRAGMA foreign_keys = OFF;');
-  ledgerHandle().execSync(`BEGIN; ${statements} COMMIT;`);
-  ledgerHandle().execSync('PRAGMA foreign_keys = ON;');
-  ledgerHandle().execSync('VACUUM;');
+  ledgerHandle().executeSync('PRAGMA foreign_keys = OFF;');
+  ledgerHandle().executeSync(`BEGIN; ${statements} COMMIT;`);
+  ledgerHandle().executeSync('PRAGMA foreign_keys = ON;');
+  ledgerHandle().executeSync('VACUUM;');
 
   for (const name of [STAGED, PREVIOUS]) {
     for (const file of databaseFiles(directory, name)) {
