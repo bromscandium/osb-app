@@ -41,7 +41,7 @@ const AiScreen = () => {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('settings.faq')}
-          onPress={() => router.push('/faq?section=ai')}
+          onPress={() => router.push('/faq/ai')}
           className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
         >
           <Icon name="Info" size={20} color={theme.mutedForeground} />
