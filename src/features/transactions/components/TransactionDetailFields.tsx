@@ -91,12 +91,18 @@ export const TransactionDetailFields = ({
     <>
       <View className="overflow-hidden rounded-lg border border-border">
         {onSplitChange && requiresCategory(form.type) ? (
-          <View className="border-b border-border px-3">
-            <ToggleRow
-              label={t('transactions.split')}
-              value={split}
-              onValueChange={onSplitChange}
-            />
+          <View className="flex-row items-center gap-3 border-b border-border px-3 py-1">
+            <View className="h-[26px] w-[26px] items-center justify-center rounded-full bg-muted">
+              <Icon name="ChartPie" size={14} color={theme.primary} />
+            </View>
+
+            <View className="flex-1">
+              <ToggleRow
+                label={t('transactions.split')}
+                value={split}
+                onValueChange={onSplitChange}
+              />
+            </View>
           </View>
         ) : null}
 

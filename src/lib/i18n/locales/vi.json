@@ -164,7 +164,8 @@
     "fillsTitle": "Điền những gì",
     "fillsHint": "Chọn những gì lấy từ giao dịch trước.",
     "more": "Thêm",
-    "splitEven": "Chia đều"
+    "splitEven": "Chia đều",
+    "itemPlaceholder": "Cà phê, taxi, cửa hàng"
   },
   "accounts": {
     "title": "Tài khoản",

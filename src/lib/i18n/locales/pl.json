@@ -164,7 +164,8 @@
     "fillsTitle": "Co uzupełnić",
     "fillsHint": "Wybierz, co ma zostać wzięte z poprzedniej transakcji.",
     "more": "Więcej",
-    "splitEven": "Po równo"
+    "splitEven": "Po równo",
+    "itemPlaceholder": "Kawa, taksówka, sklep"
   },
   "accounts": {
     "title": "Konta",

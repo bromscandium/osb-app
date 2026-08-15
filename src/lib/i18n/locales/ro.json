@@ -164,7 +164,8 @@
     "fillsTitle": "Ce se completează",
     "fillsHint": "Alege ce se preia din tranzacția anterioară.",
     "more": "Mai mult",
-    "splitEven": "În mod egal"
+    "splitEven": "În mod egal",
+    "itemPlaceholder": "Cafea, taxi, magazinul"
   },
   "accounts": {
     "title": "Conturi",

@@ -28,10 +28,10 @@ describe('AmountField', () => {
     expect(screen.getByText('0')).toBeOnTheScreen();
   });
 
-  it('shows the currency beside the amount', async () => {
+  it('shows the amount and leaves the currency to the field beside it', async () => {
     await setup('12.50');
-    expect(screen.getByText('UAH')).toBeOnTheScreen();
     expect(screen.getByText('12.50')).toBeOnTheScreen();
+    expect(screen.queryByText('UAH')).toBeNull();
   });
 
   it('keeps the pad shut until the field is tapped', async () => {

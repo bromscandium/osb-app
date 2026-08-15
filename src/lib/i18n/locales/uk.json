@@ -164,7 +164,8 @@
     "fillsTitle": "Що підставляти",
     "fillsHint": "Обери, що брати з минулої транзакції.",
     "more": "Більше",
-    "splitEven": "Порівну"
+    "splitEven": "Порівну",
+    "itemPlaceholder": "Кава, таксі, магазин"
   },
   "accounts": {
     "title": "Рахунки",

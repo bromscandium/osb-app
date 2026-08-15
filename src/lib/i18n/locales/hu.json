@@ -164,7 +164,8 @@
     "fillsTitle": "Mit töltsön ki",
     "fillsHint": "Válaszd ki, mi kerüljön át a korábbi tranzakcióból.",
     "more": "Több",
-    "splitEven": "Egyenlően"
+    "splitEven": "Egyenlően",
+    "itemPlaceholder": "Kávé, taxi, bolt"
   },
   "accounts": {
     "title": "Számlák",

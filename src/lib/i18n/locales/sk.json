@@ -164,7 +164,8 @@
     "fillsTitle": "Čo doplniť",
     "fillsHint": "Vyber, čo sa prevezme z minulej transakcie.",
     "more": "Viac",
-    "splitEven": "Rovným dielom"
+    "splitEven": "Rovným dielom",
+    "itemPlaceholder": "Káva, taxi, obchod"
   },
   "accounts": {
     "title": "Účty",

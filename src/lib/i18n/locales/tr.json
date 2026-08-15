@@ -164,7 +164,8 @@
     "fillsTitle": "Ne doldurulsun",
     "fillsHint": "Önceki işlemden neyin alınacağını seçin.",
     "more": "Daha fazla",
-    "splitEven": "Eşit"
+    "splitEven": "Eşit",
+    "itemPlaceholder": "Kahve, taksi, dükkân"
   },
   "accounts": {
     "title": "Hesaplar",

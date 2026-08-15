@@ -164,7 +164,8 @@
     "fillsTitle": "Wat wordt ingevuld",
     "fillsHint": "Kies wat uit de vorige transactie komt.",
     "more": "Meer",
-    "splitEven": "Gelijk"
+    "splitEven": "Gelijk",
+    "itemPlaceholder": "Koffie, taxi, de winkel"
   },
   "accounts": {
     "title": "Rekeningen",

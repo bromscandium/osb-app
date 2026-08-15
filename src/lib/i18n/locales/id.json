@@ -164,7 +164,8 @@
     "fillsTitle": "Apa yang diisi",
     "fillsHint": "Pilih apa yang diambil dari transaksi sebelumnya.",
     "more": "Lainnya",
-    "splitEven": "Rata"
+    "splitEven": "Rata",
+    "itemPlaceholder": "Kopi, taksi, toko"
   },
   "accounts": {
     "title": "Akun",

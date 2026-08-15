@@ -164,7 +164,8 @@
     "fillsTitle": "O que é preenchido",
     "fillsHint": "Escolhe o que vem da transação anterior.",
     "more": "Mais",
-    "splitEven": "Por igual"
+    "splitEven": "Por igual",
+    "itemPlaceholder": "Café, táxi, a loja"
   },
   "accounts": {
     "title": "Contas",

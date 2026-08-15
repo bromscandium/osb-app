@@ -164,7 +164,8 @@
     "fillsTitle": "何を埋めるか",
     "fillsHint": "前回の取引から何を引き継ぐか選びます。",
     "more": "その他",
-    "splitEven": "均等に"
+    "splitEven": "均等に",
+    "itemPlaceholder": "コーヒー、タクシー、店"
   },
   "accounts": {
     "title": "口座",

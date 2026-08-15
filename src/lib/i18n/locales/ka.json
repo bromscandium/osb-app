@@ -164,7 +164,8 @@
     "fillsTitle": "რა შეივსება",
     "fillsHint": "აირჩიეთ, რა აიღოს წინა ტრანზაქციიდან.",
     "more": "მეტი",
-    "splitEven": "თანაბრად"
+    "splitEven": "თანაბრად",
+    "itemPlaceholder": "ყავა, ტაქსი, მაღაზია"
   },
   "accounts": {
     "title": "ანგარიშები",

@@ -164,7 +164,8 @@
     "fillsTitle": "What is filled in",
     "fillsHint": "Choose what is taken from the past transaction.",
     "more": "More",
-    "splitEven": "Even"
+    "splitEven": "Even",
+    "itemPlaceholder": "Coffee, taxi, the shop"
   },
   "accounts": {
     "title": "Accounts",

@@ -73,7 +73,6 @@ export const AmountField = ({
         >
           {value || '0'}
         </Text>
-        <Text variant="caption">{currency}</Text>
       </Pressable>
 
       {error ? (

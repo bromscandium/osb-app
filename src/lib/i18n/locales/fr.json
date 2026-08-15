@@ -164,7 +164,8 @@
     "fillsTitle": "Ce qui est rempli",
     "fillsHint": "Choisissez ce qui est repris de la transaction précédente.",
     "more": "Plus",
-    "splitEven": "À parts égales"
+    "splitEven": "À parts égales",
+    "itemPlaceholder": "Café, taxi, la boutique"
   },
   "accounts": {
     "title": "Comptes",

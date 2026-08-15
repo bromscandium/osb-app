@@ -164,7 +164,8 @@
     "fillsTitle": "Was übernommen wird",
     "fillsHint": "Wähle, was aus der letzten Transaktion kommt.",
     "more": "Mehr",
-    "splitEven": "Gleichmäßig"
+    "splitEven": "Gleichmäßig",
+    "itemPlaceholder": "Kaffee, Taxi, Laden"
   },
   "accounts": {
     "title": "Konten",

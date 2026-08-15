@@ -164,7 +164,8 @@
     "fillsTitle": "क्या भरा जाए",
     "fillsHint": "चुनें कि पिछले लेन-देन से क्या लिया जाए।",
     "more": "और",
-    "splitEven": "बराबर"
+    "splitEven": "बराबर",
+    "itemPlaceholder": "कॉफ़ी, टैक्सी, दुकान"
   },
   "accounts": {
     "title": "खाते",

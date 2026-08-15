@@ -164,7 +164,8 @@
     "fillsTitle": "Vad som fylls i",
     "fillsHint": "Välj vad som hämtas från den tidigare transaktionen.",
     "more": "Mer",
-    "splitEven": "Lika"
+    "splitEven": "Lika",
+    "itemPlaceholder": "Kaffe, taxi, affären"
   },
   "accounts": {
     "title": "Konton",

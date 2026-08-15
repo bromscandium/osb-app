@@ -164,7 +164,8 @@
     "fillsTitle": "填入哪些",
     "fillsHint": "选择从上一笔交易中带入什么。",
     "more": "更多",
-    "splitEven": "平均"
+    "splitEven": "平均",
+    "itemPlaceholder": "咖啡、出租车、商店"
   },
   "accounts": {
     "title": "账户",
