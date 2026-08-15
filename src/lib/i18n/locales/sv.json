@@ -803,7 +803,9 @@
   },
   "faq": {
     "empty": "Inget här ännu.",
-    "emptyHint": "Svar på vanliga frågor kommer att bo här."
+    "emptyHint": "Svar på vanliga frågor kommer att bo här.",
+    "search": "Sök i hjälpen",
+    "nothingFound": "Inget hittades"
   },
   "payees": {
     "new": "Ny vara",

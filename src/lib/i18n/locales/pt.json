@@ -811,7 +811,9 @@
   },
   "faq": {
     "empty": "Ainda não há nada aqui.",
-    "emptyHint": "As respostas às perguntas comuns vão viver aqui."
+    "emptyHint": "As respostas às perguntas comuns vão viver aqui.",
+    "search": "Pesquisar na ajuda",
+    "nothingFound": "Nada encontrado"
   },
   "payees": {
     "new": "Novo artigo",

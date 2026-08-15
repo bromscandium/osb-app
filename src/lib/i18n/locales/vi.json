@@ -795,7 +795,9 @@
   },
   "faq": {
     "empty": "Ở đây chưa có gì.",
-    "emptyHint": "Câu trả lời cho những thắc mắc thường gặp sẽ nằm ở đây."
+    "emptyHint": "Câu trả lời cho những thắc mắc thường gặp sẽ nằm ở đây.",
+    "search": "Tìm trong trợ giúp",
+    "nothingFound": "Không tìm thấy gì"
   },
   "payees": {
     "new": "Món hàng mới",

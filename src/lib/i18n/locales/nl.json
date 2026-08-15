@@ -803,7 +803,9 @@
   },
   "faq": {
     "empty": "Hier is nog niets.",
-    "emptyHint": "Antwoorden op veelgestelde vragen komen hier te staan."
+    "emptyHint": "Antwoorden op veelgestelde vragen komen hier te staan.",
+    "search": "Help doorzoeken",
+    "nothingFound": "Niets gevonden"
   },
   "payees": {
     "new": "Nieuw artikel",

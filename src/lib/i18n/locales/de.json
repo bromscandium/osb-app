@@ -803,7 +803,9 @@
   },
   "faq": {
     "empty": "Hier ist noch nichts.",
-    "emptyHint": "Antworten auf häufige Fragen kommen hierher."
+    "emptyHint": "Antworten auf häufige Fragen kommen hierher.",
+    "search": "Hilfe durchsuchen",
+    "nothingFound": "Nichts gefunden"
   },
   "payees": {
     "new": "Neuer Artikel",

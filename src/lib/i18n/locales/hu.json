@@ -803,7 +803,9 @@
   },
   "faq": {
     "empty": "Itt még nincs semmi.",
-    "emptyHint": "A gyakori kérdések válaszai ide kerülnek."
+    "emptyHint": "A gyakori kérdések válaszai ide kerülnek.",
+    "search": "Keresés a súgóban",
+    "nothingFound": "Nincs találat"
   },
   "payees": {
     "new": "Új tárgy",

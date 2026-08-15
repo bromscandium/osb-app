@@ -811,7 +811,9 @@
   },
   "faq": {
     "empty": "Rien ici pour l’instant.",
-    "emptyHint": "Les réponses aux questions fréquentes vivront ici."
+    "emptyHint": "Les réponses aux questions fréquentes vivront ici.",
+    "search": "Rechercher dans l'aide",
+    "nothingFound": "Rien trouvé"
   },
   "payees": {
     "new": "Nouvel article",

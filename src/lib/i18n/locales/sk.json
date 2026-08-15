@@ -819,7 +819,9 @@
   },
   "faq": {
     "empty": "Zatiaľ tu nič nie je.",
-    "emptyHint": "Odpovede na časté otázky budú bývať tu."
+    "emptyHint": "Odpovede na časté otázky budú bývať tu.",
+    "search": "Hľadať v pomocníkovi",
+    "nothingFound": "Nič sa nenašlo"
   },
   "payees": {
     "new": "Nová položka",

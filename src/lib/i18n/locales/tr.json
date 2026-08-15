@@ -803,7 +803,9 @@
   },
   "faq": {
     "empty": "Burada henüz bir şey yok.",
-    "emptyHint": "Sık sorulan soruların yanıtları burada duracak."
+    "emptyHint": "Sık sorulan soruların yanıtları burada duracak.",
+    "search": "Yardımda ara",
+    "nothingFound": "Bir şey bulunamadı"
   },
   "payees": {
     "new": "Yeni ürün",

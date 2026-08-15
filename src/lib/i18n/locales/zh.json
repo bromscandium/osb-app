@@ -795,7 +795,9 @@
   },
   "faq": {
     "empty": "这里还什么都没有。",
-    "emptyHint": "常见问题的答案会放在这里。"
+    "emptyHint": "常见问题的答案会放在这里。",
+    "search": "搜索帮助",
+    "nothingFound": "未找到内容"
   },
   "payees": {
     "new": "新建物品",
