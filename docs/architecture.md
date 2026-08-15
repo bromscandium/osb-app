@@ -32,6 +32,34 @@ iOS compatibility is written for but **not claimed**: the code avoids
 Android-only APIs and uses `Platform.select` where behaviour diverges, but no
 iOS build has been tested. See "Platform support" below.
 
+## The database driver
+
+The ledger runs on **op-sqlite built with SQLCipher**, not `expo-sqlite`,
+because expo-sqlite cannot open an encrypted file. The flag that turns
+SQLCipher on is `"op-sqlite": { "sqlcipher": true }` in `package.json` — a
+tracked file, unlike `android/`, which is ignored and would lose the setting
+on the next prebuild.
+
+Three things about that driver are easy to get wrong and cost data:
+
+**A path, not a URI.** `expo-file-system` reports a directory as
+`file:///…`; op-sqlite wants `/…`. Handing it the URI opens an empty database
+beside the real one, and the app then reads as though every transaction had
+vanished. `lib/db/location.ts` does the conversion and is tested.
+
+**The update hook fires once per row.** A Bluecoins import writing thousands
+of rows would re-run every watching query thousands of times, so
+`lib/db/live.ts` coalesces re-runs and `lib/db/changes.ts` hands one native
+hook out to many listeners.
+
+**Closing the connection must not unsubscribe anyone.** Those listeners
+belong to mounted screens, which drop them in their own cleanup. Clearing
+them on close leaves every live query stale after a restore, with no error
+to show for it.
+
+`drizzle-orm` ships `useLiveQuery` for expo-sqlite only. Ours has the same
+shape, so a call site differs by its import alone.
+
 ## Data model
 
 The schema is our own. It is informed by the reference app's structure but

@@ -32,12 +32,6 @@ const nameOf = (entity: unknown): string | null => {
   return null;
 };
 
-/**
- * drizzle-orm ships useLiveQuery for expo-sqlite only, built on a change
- * listener op-sqlite does not have. This is the same hook over op-sqlite's
- * update hook, which fires once per row, so the re-runs are coalesced the
- * way useLiveData already coalesces them.
- */
 export const useLiveQuery = <T>(
   query: LiveQuery<T>,
   deps: readonly unknown[] = [],
