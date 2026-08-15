@@ -28,7 +28,7 @@ export const TransactionItemField = ({
       <Field
         label={t('transactions.item')}
         value={value}
-        placeholder={t('transactions.itemPlaceholder')}
+        placeholder={t('transactions.item')}
         onChangeText={onChange}
         onBlur={onBlur}
       />

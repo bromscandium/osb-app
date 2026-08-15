@@ -4,7 +4,6 @@ import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
-import { Text } from '@/components/ui/Text';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 
 const TransactionSettingsScreen = () => {
@@ -19,26 +18,16 @@ const TransactionSettingsScreen = () => {
   return (
     <Screen scroll back title={t('transactions.settings')}>
       <Stack>
-        <Section
-          title={t('transactions.addingTitle')}
-          hint={t('transactions.addingHint')}
-        >
+        <Section title={t('transactions.addingTitle')}>
           <ToggleRow
             label={t('transactions.suggestItems')}
             value={suggestItems}
             onValueChange={(value) => void change('suggestItems', value)}
           />
-
-          <Text variant="caption" className="pt-1">
-            {t('transactions.suggestItemsHint')}
-          </Text>
         </Section>
 
         {suggestItems ? (
-          <Section
-            title={t('transactions.fillsTitle')}
-            hint={t('transactions.fillsHint')}
-          >
+          <Section title={t('transactions.fillsTitle')}>
             <ToggleRow
               label={t('transactions.amount')}
               value={fillsAmount}

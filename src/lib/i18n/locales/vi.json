@@ -158,14 +158,10 @@
     "item": "Mục",
     "settings": "Giao dịch",
     "addingTitle": "Thêm mới",
-    "addingHint": "Điều gì xảy ra khi bạn viết giao dịch mới.",
     "suggestItems": "Gợi ý mục",
-    "suggestItemsHint": "Khi bạn gõ tên, nó gợi ý những gì bạn đã viết.",
     "fillsTitle": "Điền những gì",
-    "fillsHint": "Chọn những gì lấy từ giao dịch trước.",
     "more": "Thêm",
-    "splitEven": "Chia đều",
-    "itemPlaceholder": "Cà phê, taxi, cửa hàng"
+    "splitEven": "Chia đều"
   },
   "accounts": {
     "title": "Tài khoản",

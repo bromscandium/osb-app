@@ -158,14 +158,10 @@
     "item": "项目",
     "settings": "交易",
     "addingTitle": "添加",
-    "addingHint": "写新交易时会发生什么。",
     "suggestItems": "建议项目",
-    "suggestItemsHint": "输入名称时，提示你写过的内容。",
     "fillsTitle": "填入哪些",
-    "fillsHint": "选择从上一笔交易中带入什么。",
     "more": "更多",
-    "splitEven": "平均",
-    "itemPlaceholder": "咖啡、出租车、商店"
+    "splitEven": "平均"
   },
   "accounts": {
     "title": "账户",

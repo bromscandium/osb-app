@@ -158,14 +158,10 @@
     "item": "Post",
     "settings": "Transaktioner",
     "addingTitle": "Lägga till",
-    "addingHint": "Vad som händer när du skriver en ny transaktion.",
     "suggestItems": "Föreslå poster",
-    "suggestItemsHint": "Medan du skriver ett namn föreslås det du skrivit förut.",
     "fillsTitle": "Vad som fylls i",
-    "fillsHint": "Välj vad som hämtas från den tidigare transaktionen.",
     "more": "Mer",
-    "splitEven": "Lika",
-    "itemPlaceholder": "Kaffe, taxi, affären"
+    "splitEven": "Lika"
   },
   "accounts": {
     "title": "Konton",

@@ -158,14 +158,10 @@
     "item": "Article",
     "settings": "Transactions",
     "addingTitle": "Saisie",
-    "addingHint": "Ce qui se passe pendant que vous écrivez une transaction.",
     "suggestItems": "Suggérer des articles",
-    "suggestItemsHint": "Pendant la saisie, propose ce que vous avez déjà écrit.",
     "fillsTitle": "Ce qui est rempli",
-    "fillsHint": "Choisissez ce qui est repris de la transaction précédente.",
     "more": "Plus",
-    "splitEven": "À parts égales",
-    "itemPlaceholder": "Café, taxi, la boutique"
+    "splitEven": "À parts égales"
   },
   "accounts": {
     "title": "Comptes",

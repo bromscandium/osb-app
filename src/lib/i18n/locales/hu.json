@@ -158,14 +158,10 @@
     "item": "Tétel",
     "settings": "Tranzakciók",
     "addingTitle": "Rögzítés",
-    "addingHint": "Mi történik, amikor új tranzakciót írsz.",
     "suggestItems": "Tételek ajánlása",
-    "suggestItemsHint": "Gépelés közben felkínálja, amit korábban írtál.",
     "fillsTitle": "Mit töltsön ki",
-    "fillsHint": "Válaszd ki, mi kerüljön át a korábbi tranzakcióból.",
     "more": "Több",
-    "splitEven": "Egyenlően",
-    "itemPlaceholder": "Kávé, taxi, bolt"
+    "splitEven": "Egyenlően"
   },
   "accounts": {
     "title": "Számlák",

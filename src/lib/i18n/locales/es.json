@@ -158,14 +158,10 @@
     "item": "Concepto",
     "settings": "Transacciones",
     "addingTitle": "Añadir",
-    "addingHint": "Qué ocurre mientras escribes una transacción nueva.",
     "suggestItems": "Sugerir conceptos",
-    "suggestItemsHint": "Mientras escribes un nombre, ofrece lo que ya has escrito antes.",
     "fillsTitle": "Qué se rellena",
-    "fillsHint": "Elige qué se toma de la transacción anterior.",
     "more": "Más",
-    "splitEven": "Por igual",
-    "itemPlaceholder": "Café, taxi, la tienda"
+    "splitEven": "Por igual"
   },
   "accounts": {
     "title": "Cuentas",

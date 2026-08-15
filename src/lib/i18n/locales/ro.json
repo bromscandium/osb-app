@@ -158,14 +158,10 @@
     "item": "Articol",
     "settings": "Tranzacții",
     "addingTitle": "Adăugare",
-    "addingHint": "Ce se întâmplă când scrii o tranzacție nouă.",
     "suggestItems": "Sugerează articole",
-    "suggestItemsHint": "În timp ce scrii un nume, oferă ce ai scris deja.",
     "fillsTitle": "Ce se completează",
-    "fillsHint": "Alege ce se preia din tranzacția anterioară.",
     "more": "Mai mult",
-    "splitEven": "În mod egal",
-    "itemPlaceholder": "Cafea, taxi, magazinul"
+    "splitEven": "În mod egal"
   },
   "accounts": {
     "title": "Conturi",

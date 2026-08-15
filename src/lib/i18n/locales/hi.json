@@ -158,14 +158,10 @@
     "item": "मद",
     "settings": "लेन-देन",
     "addingTitle": "जोड़ना",
-    "addingHint": "नया लेन-देन लिखते समय क्या होता है।",
     "suggestItems": "मद सुझाएँ",
-    "suggestItemsHint": "नाम लिखते समय पहले लिखी गई मदें दिखाता है।",
     "fillsTitle": "क्या भरा जाए",
-    "fillsHint": "चुनें कि पिछले लेन-देन से क्या लिया जाए।",
     "more": "और",
-    "splitEven": "बराबर",
-    "itemPlaceholder": "कॉफ़ी, टैक्सी, दुकान"
+    "splitEven": "बराबर"
   },
   "accounts": {
     "title": "खाते",

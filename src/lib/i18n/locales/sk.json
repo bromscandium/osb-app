@@ -158,14 +158,10 @@
     "item": "Položka",
     "settings": "Transakcie",
     "addingTitle": "Pridávanie",
-    "addingHint": "Čo sa deje, keď píšeš novú transakciu.",
     "suggestItems": "Navrhovať položky",
-    "suggestItemsHint": "Pri písaní názvu ponúkne to, čo si už písal.",
     "fillsTitle": "Čo doplniť",
-    "fillsHint": "Vyber, čo sa prevezme z minulej transakcie.",
     "more": "Viac",
-    "splitEven": "Rovným dielom",
-    "itemPlaceholder": "Káva, taxi, obchod"
+    "splitEven": "Rovným dielom"
   },
   "accounts": {
     "title": "Účty",

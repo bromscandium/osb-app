@@ -158,14 +158,10 @@
     "item": "Position",
     "settings": "Transaktionen",
     "addingTitle": "Erfassen",
-    "addingHint": "Was passiert, wenn du eine neue Transaktion schreibst.",
     "suggestItems": "Positionen vorschlagen",
-    "suggestItemsHint": "Zeigt beim Tippen, was du schon einmal geschrieben hast.",
     "fillsTitle": "Was übernommen wird",
-    "fillsHint": "Wähle, was aus der letzten Transaktion kommt.",
     "more": "Mehr",
-    "splitEven": "Gleichmäßig",
-    "itemPlaceholder": "Kaffee, Taxi, Laden"
+    "splitEven": "Gleichmäßig"
   },
   "accounts": {
     "title": "Konten",
