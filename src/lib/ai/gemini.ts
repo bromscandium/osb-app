@@ -4,10 +4,6 @@ import type { AiVendor } from './types';
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
-/**
- * The arguments every tool may take. One shape for all of them keeps the
- * declaration small; a tool ignores what it was not given.
- */
 const PARAMETERS = {
   type: 'object',
   properties: {
@@ -27,13 +23,6 @@ const at = (value: unknown, key: string): unknown =>
     ? (value as Record<string, unknown>)[key]
     : undefined;
 
-/**
- * Gemini 3 reads a list of names with argument shapes as function
- * declarations and tries to call them, so a tool catalogue written into the
- * prompt comes back empty with MALFORMED_FUNCTION_CALL. Declared properly it
- * answers; the call it makes is translated into the same JSON the other
- * vendors write by hand, so nothing downstream knows the difference.
- */
 const callIn = (payload: unknown): string | null => {
   const parts = at(at(at(at(payload, 'candidates'), '0'), 'content'), 'parts');
 

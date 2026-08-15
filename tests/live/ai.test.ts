@@ -182,8 +182,9 @@ describe.if(key.length > 0)('the assistant against a live model', () => {
     answers.length = 0;
 
     const before = JSON.stringify(ledger);
-    await ask('Put everything from Silpo into Groceries.');
+    const answer = await ask('Put everything from Silpo into Groceries.');
 
+    expect(answer).not.toBeNull();
     expect(used).toContain('categorise');
     expect(
       answers.some((answer) => answer.includes('proposed for confirmation')),
