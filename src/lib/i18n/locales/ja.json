@@ -58,7 +58,8 @@
       "income": "収入",
       "transfer": "振替",
       "opening": "期首残高",
-      "label": "種類"
+      "label": "種類",
+      "title": "種類"
     },
     "selectAccount": "口座を選ぶ",
     "selectCategory": "カテゴリを選ぶ",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[複製]",
-    "view": "取引"
+    "view": "取引",
+    "status": "状態",
+    "statuses": {
+      "cleared": "確定",
+      "pending": "保留中",
+      "reconciled": "照合済み"
+    },
+    "source": "追加元",
+    "sources": {
+      "manual": "手動",
+      "voice": "音声",
+      "ai": "アシスタント",
+      "import": "インポート",
+      "provider": "銀行同期",
+      "recurring": "スケジュール"
+    },
+    "connection": "銀行",
+    "recurrence": "繰り返し",
+    "reference": "参照番号"
   },
   "accounts": {
     "title": "口座",
@@ -376,7 +395,9 @@
       "connections": "接続",
       "notifications": "通知"
     },
-    "manageHint": "ここで追加した接続は「銀行」に現れ、そこで口座を紐づけて同期します。"
+    "manageHint": "ここで追加した接続は「銀行」に現れ、そこで口座を紐づけて同期します。",
+    "linked": "口座をひもづけました",
+    "linkFailed": "この口座をひもづけられませんでした"
   },
   "appearance": {
     "empty": "システムのテーマに従います",
@@ -525,7 +546,10 @@
     "noAnswer": "答えが得られませんでした",
     "looking": "帳簿を見ています…",
     "confirm": "保存する",
-    "saved": "取引を保存しました"
+    "saved": "取引を保存しました",
+    "mode": "モード",
+    "clearChat": "チャットを消去",
+    "clearChatHint": "すべてのメッセージが消えます。1日使わないとチャットは自動でも消えます。"
   },
   "security": {
     "appLock": "アプリのロック",

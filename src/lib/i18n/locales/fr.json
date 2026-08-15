@@ -58,7 +58,8 @@
       "income": "Recette",
       "transfer": "Virement",
       "opening": "Solde initial",
-      "label": "Type"
+      "label": "Type",
+      "title": "Type"
     },
     "selectAccount": "Choisissez un compte",
     "selectCategory": "Choisissez une catégorie",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DOUBLON]",
-    "view": "Transaction"
+    "view": "Transaction",
+    "status": "Statut",
+    "statuses": {
+      "cleared": "Compensée",
+      "pending": "En attente",
+      "reconciled": "Rapprochée"
+    },
+    "source": "Ajouté par",
+    "sources": {
+      "manual": "À la main",
+      "voice": "Voix",
+      "ai": "Assistant",
+      "import": "Import",
+      "provider": "Synchronisation bancaire",
+      "recurring": "Planification"
+    },
+    "connection": "Banque",
+    "recurrence": "Répétition",
+    "reference": "Référence"
   },
   "accounts": {
     "title": "Comptes",
@@ -382,7 +401,9 @@
       "connections": "Connexions",
       "notifications": "Notifications"
     },
-    "manageHint": "Une connexion ajoutée ici apparaît dans Banques, où ses comptes sont liés et synchronisés."
+    "manageHint": "Une connexion ajoutée ici apparaît dans Banques, où ses comptes sont liés et synchronisés.",
+    "linked": "Compte lié",
+    "linkFailed": "Impossible de lier ce compte"
   },
   "appearance": {
     "empty": "Suit le thème du système",
@@ -531,7 +552,10 @@
     "noAnswer": "Aucune réponse n’en est sortie",
     "looking": "Je regarde dans le registre…",
     "confirm": "Enregistrer",
-    "saved": "Transaction enregistrée"
+    "saved": "Transaction enregistrée",
+    "mode": "Mode",
+    "clearChat": "Effacer la conversation",
+    "clearChatHint": "Tous les messages disparaissent. La conversation s'efface aussi d'elle-même après une journée sans usage."
   },
   "security": {
     "appLock": "Verrouillage de l’application",

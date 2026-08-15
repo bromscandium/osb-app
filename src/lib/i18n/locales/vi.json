@@ -57,8 +57,9 @@
       "expense": "Chi",
       "income": "Thu",
       "transfer": "Chuyển khoản",
-      "opening": "Số dư đầu",
-      "label": "Loại"
+      "opening": "Số dư đầu kỳ",
+      "label": "Loại",
+      "title": "Loại"
     },
     "selectAccount": "Chọn một tài khoản",
     "selectCategory": "Chọn một hạng mục",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[BẢN SAO]",
-    "view": "Giao dịch"
+    "view": "Giao dịch",
+    "status": "Trạng thái",
+    "statuses": {
+      "cleared": "Đã thanh toán",
+      "pending": "Đang chờ",
+      "reconciled": "Đã đối chiếu"
+    },
+    "source": "Được thêm bởi",
+    "sources": {
+      "manual": "Thủ công",
+      "voice": "Giọng nói",
+      "ai": "Trợ lý",
+      "import": "Nhập",
+      "provider": "Đồng bộ ngân hàng",
+      "recurring": "Lịch trình"
+    },
+    "connection": "Ngân hàng",
+    "recurrence": "Lặp lại",
+    "reference": "Tham chiếu"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -376,7 +395,9 @@
       "connections": "Kết nối",
       "notifications": "Thông báo"
     },
-    "manageHint": "Kết nối bạn thêm ở đây sẽ xuất hiện trong mục Ngân hàng, nơi các tài khoản của nó được liên kết và đồng bộ."
+    "manageHint": "Kết nối bạn thêm ở đây sẽ xuất hiện trong mục Ngân hàng, nơi các tài khoản của nó được liên kết và đồng bộ.",
+    "linked": "Đã liên kết tài khoản",
+    "linkFailed": "Không thể liên kết tài khoản này"
   },
   "appearance": {
     "empty": "Theo giao diện của hệ thống",
@@ -525,7 +546,10 @@
     "noAnswer": "Không có câu trả lời",
     "looking": "Đang xem sổ…",
     "confirm": "Lưu",
-    "saved": "Đã lưu giao dịch"
+    "saved": "Đã lưu giao dịch",
+    "mode": "Chế độ",
+    "clearChat": "Xóa cuộc trò chuyện",
+    "clearChatHint": "Mọi tin nhắn sẽ mất. Cuộc trò chuyện cũng tự xóa sau một ngày không dùng."
   },
   "security": {
     "appLock": "Khoá ứng dụng",

@@ -58,7 +58,8 @@
       "income": "Ingreso",
       "transfer": "Transferencia",
       "opening": "Saldo inicial",
-      "label": "Tipo"
+      "label": "Tipo",
+      "title": "Tipo"
     },
     "selectAccount": "Elige una cuenta",
     "selectCategory": "Elige una categoría",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DUPLICADO]",
-    "view": "Transacción"
+    "view": "Transacción",
+    "status": "Estado",
+    "statuses": {
+      "cleared": "Liquidada",
+      "pending": "Pendiente",
+      "reconciled": "Conciliada"
+    },
+    "source": "Añadido por",
+    "sources": {
+      "manual": "A mano",
+      "voice": "Voz",
+      "ai": "Asistente",
+      "import": "Importación",
+      "provider": "Sincronización bancaria",
+      "recurring": "Programación"
+    },
+    "connection": "Banco",
+    "recurrence": "Se repite",
+    "reference": "Referencia"
   },
   "accounts": {
     "title": "Cuentas",
@@ -382,7 +401,9 @@
       "connections": "Conexiones",
       "notifications": "Notificaciones"
     },
-    "manageHint": "Una conexión añadida aquí aparece en Bancos, donde se vinculan y sincronizan sus cuentas."
+    "manageHint": "Una conexión añadida aquí aparece en Bancos, donde se vinculan y sincronizan sus cuentas.",
+    "linked": "Cuenta vinculada",
+    "linkFailed": "No se pudo vincular esta cuenta"
   },
   "appearance": {
     "empty": "Sigue el tema del sistema",
@@ -531,7 +552,10 @@
     "noAnswer": "No se obtuvo respuesta",
     "looking": "Miro en el libro…",
     "confirm": "Guardar",
-    "saved": "Transacción guardada"
+    "saved": "Transacción guardada",
+    "mode": "Modo",
+    "clearChat": "Borrar el chat",
+    "clearChatHint": "Todos los mensajes desaparecen. El chat también se borra solo tras un día sin usarse."
   },
   "security": {
     "appLock": "Bloqueo de la aplicación",

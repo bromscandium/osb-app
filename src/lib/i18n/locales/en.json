@@ -58,7 +58,8 @@
       "income": "Income",
       "transfer": "Transfer",
       "opening": "Opening balance",
-      "label": "Type"
+      "label": "Type",
+      "title": "Type"
     },
     "selectAccount": "Select an account",
     "selectCategory": "Select a category",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DUPLICATE]",
-    "view": "Transaction"
+    "view": "Transaction",
+    "status": "Status",
+    "statuses": {
+      "cleared": "Cleared",
+      "pending": "Pending",
+      "reconciled": "Reconciled"
+    },
+    "source": "Added by",
+    "sources": {
+      "manual": "By hand",
+      "voice": "Voice",
+      "ai": "Assistant",
+      "import": "Import",
+      "provider": "Bank sync",
+      "recurring": "Schedule"
+    },
+    "connection": "Bank",
+    "recurrence": "Repeats",
+    "reference": "Reference"
   },
   "accounts": {
     "title": "Accounts",
@@ -379,7 +398,9 @@
       "connections": "Connections",
       "notifications": "Notifications"
     },
-    "manageHint": "A connection you add here appears under Banks, where its accounts are linked and synced."
+    "manageHint": "A connection you add here appears under Banks, where its accounts are linked and synced.",
+    "linked": "Account linked",
+    "linkFailed": "Could not link this account"
   },
   "appearance": {
     "empty": "Follows the system theme",
@@ -528,7 +549,10 @@
     "noAnswer": "No answer came of it",
     "looking": "Looking in the ledger…",
     "confirm": "Save it",
-    "saved": "Transaction saved"
+    "saved": "Transaction saved",
+    "mode": "Mode",
+    "clearChat": "Clear the chat",
+    "clearChatHint": "Every message goes. The chat also clears itself after a day unused."
   },
   "security": {
     "appLock": "App lock",

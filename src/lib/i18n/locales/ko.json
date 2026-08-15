@@ -58,7 +58,8 @@
       "income": "수입",
       "transfer": "이체",
       "opening": "기초 잔액",
-      "label": "종류"
+      "label": "종류",
+      "title": "유형"
     },
     "selectAccount": "계정을 고르세요",
     "selectCategory": "분류를 고르세요",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[복제]",
-    "view": "거래"
+    "view": "거래",
+    "status": "상태",
+    "statuses": {
+      "cleared": "처리됨",
+      "pending": "대기 중",
+      "reconciled": "대사 완료"
+    },
+    "source": "추가 방법",
+    "sources": {
+      "manual": "수동",
+      "voice": "음성",
+      "ai": "어시스턴트",
+      "import": "가져오기",
+      "provider": "은행 동기화",
+      "recurring": "일정"
+    },
+    "connection": "은행",
+    "recurrence": "반복",
+    "reference": "참조"
   },
   "accounts": {
     "title": "계정",
@@ -376,7 +395,9 @@
       "connections": "연결",
       "notifications": "알림"
     },
-    "manageHint": "여기서 추가한 연결은 ‘은행’에 나타나며, 거기서 계좌를 연결하고 동기화합니다."
+    "manageHint": "여기서 추가한 연결은 ‘은행’에 나타나며, 거기서 계좌를 연결하고 동기화합니다.",
+    "linked": "계좌를 연결했습니다",
+    "linkFailed": "이 계좌를 연결할 수 없습니다"
   },
   "appearance": {
     "empty": "시스템 테마를 따릅니다",
@@ -525,7 +546,10 @@
     "noAnswer": "답을 얻지 못했습니다",
     "looking": "장부를 보는 중…",
     "confirm": "저장",
-    "saved": "거래를 저장했습니다"
+    "saved": "거래를 저장했습니다",
+    "mode": "모드",
+    "clearChat": "대화 지우기",
+    "clearChatHint": "모든 메시지가 사라집니다. 하루 동안 쓰지 않으면 대화는 스스로도 지워집니다."
   },
   "security": {
     "appLock": "앱 잠금",

@@ -58,7 +58,8 @@
       "income": "Pemasukan",
       "transfer": "Transfer",
       "opening": "Saldo awal",
-      "label": "Jenis"
+      "label": "Jenis",
+      "title": "Jenis"
     },
     "selectAccount": "Pilih akun",
     "selectCategory": "Pilih kategori",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DUPLIKAT]",
-    "view": "Transaksi"
+    "view": "Transaksi",
+    "status": "Status",
+    "statuses": {
+      "cleared": "Lunas",
+      "pending": "Tertunda",
+      "reconciled": "Direkonsiliasi"
+    },
+    "source": "Ditambahkan oleh",
+    "sources": {
+      "manual": "Manual",
+      "voice": "Suara",
+      "ai": "Asisten",
+      "import": "Impor",
+      "provider": "Sinkronisasi bank",
+      "recurring": "Jadwal"
+    },
+    "connection": "Bank",
+    "recurrence": "Berulang",
+    "reference": "Referensi"
   },
   "accounts": {
     "title": "Akun",
@@ -376,7 +395,9 @@
       "connections": "Koneksi",
       "notifications": "Notifikasi"
     },
-    "manageHint": "Koneksi yang ditambahkan di sini muncul di bagian Bank, tempat rekeningnya dikaitkan dan disinkronkan."
+    "manageHint": "Koneksi yang ditambahkan di sini muncul di bagian Bank, tempat rekeningnya dikaitkan dan disinkronkan.",
+    "linked": "Akun ditautkan",
+    "linkFailed": "Tidak dapat menautkan akun ini"
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",
@@ -525,7 +546,10 @@
     "noAnswer": "Tidak ada jawaban",
     "looking": "Melihat ke buku…",
     "confirm": "Simpan",
-    "saved": "Transaksi disimpan"
+    "saved": "Transaksi disimpan",
+    "mode": "Mode",
+    "clearChat": "Bersihkan obrolan",
+    "clearChatHint": "Semua pesan hilang. Obrolan juga terhapus sendiri setelah sehari tidak dipakai."
   },
   "security": {
     "appLock": "Kunci aplikasi",

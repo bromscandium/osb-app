@@ -58,7 +58,8 @@
       "income": "Inkomst",
       "transfer": "Överföring",
       "opening": "Ingående saldo",
-      "label": "Typ"
+      "label": "Typ",
+      "title": "Typ"
     },
     "selectAccount": "Välj ett konto",
     "selectCategory": "Välj en kategori",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DUBBLETT]",
-    "view": "Transaktion"
+    "view": "Transaktion",
+    "status": "Status",
+    "statuses": {
+      "cleared": "Bokförd",
+      "pending": "Väntande",
+      "reconciled": "Avstämd"
+    },
+    "source": "Tillagd av",
+    "sources": {
+      "manual": "För hand",
+      "voice": "Röst",
+      "ai": "Assistent",
+      "import": "Import",
+      "provider": "Banksynk",
+      "recurring": "Schema"
+    },
+    "connection": "Bank",
+    "recurrence": "Upprepas",
+    "reference": "Referens"
   },
   "accounts": {
     "title": "Konton",
@@ -379,7 +398,9 @@
       "connections": "Anslutningar",
       "notifications": "Aviseringar"
     },
-    "manageHint": "En anslutning du lägger till här dyker upp under Banker, där dess konton kopplas och synkas."
+    "manageHint": "En anslutning du lägger till här dyker upp under Banker, där dess konton kopplas och synkas.",
+    "linked": "Kontot kopplat",
+    "linkFailed": "Det gick inte att koppla kontot"
   },
   "appearance": {
     "empty": "Följer systemets tema",
@@ -528,7 +549,10 @@
     "noAnswer": "Det blev inget svar",
     "looking": "Tittar i boken…",
     "confirm": "Spara",
-    "saved": "Transaktionen sparad"
+    "saved": "Transaktionen sparad",
+    "mode": "Läge",
+    "clearChat": "Rensa chatten",
+    "clearChatHint": "Alla meddelanden försvinner. Chatten rensas också av sig själv efter en dag utan användning."
   },
   "security": {
     "appLock": "Applås",

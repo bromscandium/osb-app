@@ -58,7 +58,8 @@
       "income": "Venit",
       "transfer": "Transfer",
       "opening": "Sold inițial",
-      "label": "Tip"
+      "label": "Tip",
+      "title": "Tip"
     },
     "selectAccount": "Alege un cont",
     "selectCategory": "Alege o categorie",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DUPLICAT]",
-    "view": "Tranzacție"
+    "view": "Tranzacție",
+    "status": "Stare",
+    "statuses": {
+      "cleared": "Decontată",
+      "pending": "În așteptare",
+      "reconciled": "Reconciliată"
+    },
+    "source": "Adăugat de",
+    "sources": {
+      "manual": "Manual",
+      "voice": "Voce",
+      "ai": "Asistent",
+      "import": "Import",
+      "provider": "Sincronizare bancară",
+      "recurring": "Programare"
+    },
+    "connection": "Bancă",
+    "recurrence": "Se repetă",
+    "reference": "Referință"
   },
   "accounts": {
     "title": "Conturi",
@@ -382,7 +401,9 @@
       "connections": "Conexiuni",
       "notifications": "Notificări"
     },
-    "manageHint": "O conexiune adăugată aici apare în Bănci, unde conturile ei se leagă și se sincronizează."
+    "manageHint": "O conexiune adăugată aici apare în Bănci, unde conturile ei se leagă și se sincronizează.",
+    "linked": "Cont conectat",
+    "linkFailed": "Contul nu a putut fi conectat"
   },
   "appearance": {
     "empty": "Urmează tema sistemului",
@@ -531,7 +552,10 @@
     "noAnswer": "Nu a ieșit niciun răspuns",
     "looking": "Mă uit în registru…",
     "confirm": "Salvează",
-    "saved": "Tranzacție salvată"
+    "saved": "Tranzacție salvată",
+    "mode": "Mod",
+    "clearChat": "Golește conversația",
+    "clearChatHint": "Toate mesajele dispar. Conversația se golește și singură după o zi de neutilizare."
   },
   "security": {
     "appLock": "Blocarea aplicației",

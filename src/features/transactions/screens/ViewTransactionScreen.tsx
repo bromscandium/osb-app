@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
+import { useState } from 'react';
 
 import { Icon } from '@/components/icons/Icon';
 import { Loader } from '@/components/feedback/Loader';
@@ -10,24 +11,27 @@ import { Confirm } from '@/components/overlays/Confirm';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { DetailList } from '@/features/transactions/components/DetailList';
 import { TransactionCard } from '@/features/transactions/components/TransactionCard';
+import { detailsOf } from '@/features/transactions/domain/details';
 import { useLiveData } from '@/hooks/useLiveData';
 import {
   deleteTransaction,
+  tagNamesForQuery,
   transactionQuery,
 } from '@/lib/db/repositories/transactions';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
-import { categoryListQuery } from '@/lib/db/repositories/categories';
-import { microsFromRaw } from '@/lib/money';
+import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
+import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
-import { useState } from 'react';
 
 const ViewTransactionScreen = () => {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const theme = useTheme();
 
   const [removing, setRemoving] = useState(false);
 
@@ -36,10 +40,14 @@ const ViewTransactionScreen = () => {
     ['transactions'],
     [id],
   );
-  const { data: accounts } = useLiveData(() => accountListQuery, ['accounts']);
-  const { data: categories } = useLiveData(
-    () => categoryListQuery,
-    ['categories'],
+  const { data: accounts } = useLiveData(
+    () => accountListQuery(),
+    ['accounts'],
+  );
+  const { data: tagRows } = useLiveData(
+    () => tagNamesForQuery([id]),
+    ['transaction_tags'],
+    [id],
   );
 
   const row = rows?.[0] ?? null;
@@ -65,9 +73,50 @@ const ViewTransactionScreen = () => {
   const named = (accountId: string | null) =>
     (accounts ?? []).find((account) => account.id === accountId)?.name ?? null;
 
-  const category = (categories ?? []).find(
-    (entry) => entry.id === row.categoryId,
-  );
+  const dates = (value: string, withTime: boolean) =>
+    new Intl.DateTimeFormat(i18n.language, {
+      dateStyle: 'full',
+      ...(withTime ? { timeStyle: 'short' } : {}),
+    }).format(new Date(value));
+
+  const own = microsFromRaw(row.amount);
+  const inBase = baseAmount(row, baseCurrency);
+  const category = row.parentCategoryName
+    ? `${row.parentCategoryName} › ${row.categoryName ?? ''}`
+    : row.categoryName;
+
+  const tagNames = (tagRows ?? []).map((entry) => entry.name).join(', ');
+
+  const details = detailsOf({
+    ownAmount: formatUnsigned(own, row.currency, { locale: i18n.language }),
+    baseAmount:
+      row.currency === baseCurrency
+        ? null
+        : formatUnsigned(inBase, baseCurrency, { locale: i18n.language }),
+    received:
+      row.counterAmount === null
+        ? null
+        : formatUnsigned(microsFromRaw(row.counterAmount), row.currency, {
+            locale: i18n.language,
+          }),
+    rate: row.fxRate === 1 ? null : row.fxRate.toString(),
+    account: named(row.accountId),
+    counterAccount: named(row.counterAccountId),
+    category,
+    payee: row.payeeName,
+    tags: tagNames,
+    when: dates(row.occurredAt, true),
+    type: t(`transactions.type.${row.type}`),
+    status: t(`transactions.statuses.${row.status}`),
+    origin: t(`transactions.sources.${row.source}`),
+    connection: row.connectionLabel,
+    recurrence: row.recurrenceFrequency
+      ? t(`recurring.frequencies.${row.recurrenceFrequency}`)
+      : null,
+    reference: row.externalId,
+    created: row.createdAt ? dates(row.createdAt, true) : null,
+    note: row.note,
+  });
 
   return (
     <Screen
@@ -81,7 +130,7 @@ const ViewTransactionScreen = () => {
           onPress={() => router.push(`/transaction/edit/${row.id}`)}
           className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
         >
-          <Icon name="Pencil" size={20} />
+          <Icon name="Pencil" size={20} color={theme.mutedForeground} />
         </Pressable>
       }
     >
@@ -104,23 +153,23 @@ const ViewTransactionScreen = () => {
             locale={i18n.language}
             face={{
               type: row.type,
-              title: category?.name ?? row.note ?? t('transactions.view'),
-              categoryName: category?.name ?? null,
-              categoryIcon: category?.icon ?? null,
-              categoryColor: category?.color ?? null,
+              title:
+                row.payeeName ?? row.categoryName ?? t('transactions.view'),
+              categoryName: row.categoryName,
+              categoryIcon: row.categoryIcon,
+              categoryColor: row.categoryColor,
               accountName: named(row.accountId),
               counterAccountName: named(row.counterAccountId),
-              amount: baseAmount(row, baseCurrency),
+              amount: inBase,
               currency: baseCurrency,
-              ownAmount: microsFromRaw(row.amount),
+              ownAmount: own,
               ownCurrency: row.currency,
-              when: new Intl.DateTimeFormat(i18n.language, {
-                dateStyle: 'full',
-                timeStyle: 'short',
-              }).format(new Date(row.occurredAt)),
-              note: row.note,
             }}
           />
+        </Card>
+
+        <Card>
+          <DetailList rows={details} />
         </Card>
 
         <Button

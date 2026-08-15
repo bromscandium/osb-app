@@ -57,8 +57,9 @@
       "expense": "खर्च",
       "income": "आय",
       "transfer": "स्थानांतरण",
-      "opening": "शुरुआती शेष",
-      "label": "प्रकार"
+      "opening": "प्रारंभिक शेष",
+      "label": "प्रकार",
+      "title": "प्रकार"
     },
     "selectAccount": "एक खाता चुनें",
     "selectCategory": "एक श्रेणी चुनें",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[डुप्लिकेट]",
-    "view": "लेनदेन"
+    "view": "लेनदेन",
+    "status": "स्थिति",
+    "statuses": {
+      "cleared": "निपटाया गया",
+      "pending": "लंबित",
+      "reconciled": "मिलान किया गया"
+    },
+    "source": "जोड़ा गया",
+    "sources": {
+      "manual": "हाथ से",
+      "voice": "आवाज़",
+      "ai": "सहायक",
+      "import": "आयात",
+      "provider": "बैंक सिंक",
+      "recurring": "अनुसूची"
+    },
+    "connection": "बैंक",
+    "recurrence": "दोहराव",
+    "reference": "संदर्भ"
   },
   "accounts": {
     "title": "खाते",
@@ -379,7 +398,9 @@
       "connections": "जुड़ाव",
       "notifications": "सूचनाएँ"
     },
-    "manageHint": "यहाँ जोड़ा गया जुड़ाव बैंक अनुभाग में दिखता है, जहाँ उसके खाते जोड़े और मिलाए जाते हैं।"
+    "manageHint": "यहाँ जोड़ा गया जुड़ाव बैंक अनुभाग में दिखता है, जहाँ उसके खाते जोड़े और मिलाए जाते हैं।",
+    "linked": "खाता जोड़ा गया",
+    "linkFailed": "यह खाता नहीं जोड़ा जा सका"
   },
   "appearance": {
     "empty": "सिस्टम की थीम के साथ चलता है",
@@ -528,7 +549,10 @@
     "noAnswer": "कोई उत्तर नहीं मिला",
     "looking": "बहीखाते में देख रहा हूँ…",
     "confirm": "सहेजें",
-    "saved": "लेनदेन सहेजा गया"
+    "saved": "लेनदेन सहेजा गया",
+    "mode": "मोड",
+    "clearChat": "चैट साफ़ करें",
+    "clearChatHint": "सभी संदेश हट जाएंगे। एक दिन तक उपयोग न होने पर चैट स्वयं भी साफ़ हो जाती है।"
   },
   "security": {
     "appLock": "ऐप लॉक",

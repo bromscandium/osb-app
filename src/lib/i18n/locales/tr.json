@@ -58,7 +58,8 @@
       "income": "Gelir",
       "transfer": "Transfer",
       "opening": "Açılış bakiyesi",
-      "label": "Tür"
+      "label": "Tür",
+      "title": "Tür"
     },
     "selectAccount": "Bir hesap seçin",
     "selectCategory": "Bir kategori seçin",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[KOPYA]",
-    "view": "İşlem"
+    "view": "İşlem",
+    "status": "Durum",
+    "statuses": {
+      "cleared": "Gerçekleşti",
+      "pending": "Beklemede",
+      "reconciled": "Mutabık"
+    },
+    "source": "Ekleyen",
+    "sources": {
+      "manual": "Elle",
+      "voice": "Ses",
+      "ai": "Asistan",
+      "import": "İçe aktarma",
+      "provider": "Banka eşitleme",
+      "recurring": "Zamanlama"
+    },
+    "connection": "Banka",
+    "recurrence": "Yineleme",
+    "reference": "Referans"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -379,7 +398,9 @@
       "connections": "Bağlantılar",
       "notifications": "Bildirimler"
     },
-    "manageHint": "Burada eklediğiniz bağlantı Bankalar bölümünde görünür; hesapları orada bağlanır ve eşitlenir."
+    "manageHint": "Burada eklediğiniz bağlantı Bankalar bölümünde görünür; hesapları orada bağlanır ve eşitlenir.",
+    "linked": "Hesap bağlandı",
+    "linkFailed": "Bu hesap bağlanamadı"
   },
   "appearance": {
     "empty": "Sistem temasını izler",
@@ -528,7 +549,10 @@
     "noAnswer": "Bir yanıt çıkmadı",
     "looking": "Deftere bakıyorum…",
     "confirm": "Kaydet",
-    "saved": "İşlem kaydedildi"
+    "saved": "İşlem kaydedildi",
+    "mode": "Mod",
+    "clearChat": "Sohbeti temizle",
+    "clearChatHint": "Tüm mesajlar silinir. Sohbet bir gün kullanılmazsa kendiliğinden de temizlenir."
   },
   "security": {
     "appLock": "Uygulama kilidi",

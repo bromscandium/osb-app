@@ -57,8 +57,9 @@
       "expense": "Ausgabe",
       "income": "Einnahme",
       "transfer": "Umbuchung",
-      "opening": "Anfangsbestand",
-      "label": "Art"
+      "opening": "Anfangssaldo",
+      "label": "Art",
+      "title": "Typ"
     },
     "selectAccount": "Konto wählen",
     "selectCategory": "Kategorie wählen",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DUPLIKAT]",
-    "view": "Buchung"
+    "view": "Buchung",
+    "status": "Status",
+    "statuses": {
+      "cleared": "Gebucht",
+      "pending": "Ausstehend",
+      "reconciled": "Abgeglichen"
+    },
+    "source": "Hinzugefügt von",
+    "sources": {
+      "manual": "Manuell",
+      "voice": "Sprache",
+      "ai": "Assistent",
+      "import": "Import",
+      "provider": "Bankabgleich",
+      "recurring": "Zeitplan"
+    },
+    "connection": "Bank",
+    "recurrence": "Wiederholung",
+    "reference": "Referenz"
   },
   "accounts": {
     "title": "Konten",
@@ -379,7 +398,9 @@
       "connections": "Verbindungen",
       "notifications": "Benachrichtigungen"
     },
-    "manageHint": "Eine hier hinzugefügte Verbindung erscheint unter Banken, wo ihre Konten verknüpft und abgeglichen werden."
+    "manageHint": "Eine hier hinzugefügte Verbindung erscheint unter Banken, wo ihre Konten verknüpft und abgeglichen werden.",
+    "linked": "Konto verknüpft",
+    "linkFailed": "Konto konnte nicht verknüpft werden"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",
@@ -528,7 +549,10 @@
     "noAnswer": "Keine Antwort zustande gekommen",
     "looking": "Sehe im Buch nach …",
     "confirm": "Speichern",
-    "saved": "Buchung gespeichert"
+    "saved": "Buchung gespeichert",
+    "mode": "Modus",
+    "clearChat": "Chat leeren",
+    "clearChatHint": "Alle Nachrichten verschwinden. Der Chat leert sich außerdem nach einem Tag ohne Nutzung."
   },
   "security": {
     "appLock": "App-Sperre",

@@ -58,7 +58,8 @@
       "income": "Bevétel",
       "transfer": "Átvezetés",
       "opening": "Nyitó egyenleg",
-      "label": "Típus"
+      "label": "Típus",
+      "title": "Típus"
     },
     "selectAccount": "Válassz számlát",
     "selectCategory": "Válassz kategóriát",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[MÁSOLAT]",
-    "view": "Tétel"
+    "view": "Tétel",
+    "status": "Állapot",
+    "statuses": {
+      "cleared": "Elszámolva",
+      "pending": "Függőben",
+      "reconciled": "Egyeztetve"
+    },
+    "source": "Hozzáadta",
+    "sources": {
+      "manual": "Kézzel",
+      "voice": "Hang",
+      "ai": "Asszisztens",
+      "import": "Importálás",
+      "provider": "Banki szinkron",
+      "recurring": "Ütemezés"
+    },
+    "connection": "Bank",
+    "recurrence": "Ismétlődés",
+    "reference": "Hivatkozás"
   },
   "accounts": {
     "title": "Számlák",
@@ -379,7 +398,9 @@
       "connections": "Kapcsolatok",
       "notifications": "Értesítések"
     },
-    "manageHint": "Az itt hozzáadott kapcsolat a Bankok alatt jelenik meg, ahol a számlái összekapcsolódnak és szinkronizálódnak."
+    "manageHint": "Az itt hozzáadott kapcsolat a Bankok alatt jelenik meg, ahol a számlái összekapcsolódnak és szinkronizálódnak.",
+    "linked": "Számla összekapcsolva",
+    "linkFailed": "A számlát nem sikerült összekapcsolni"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",
@@ -528,7 +549,10 @@
     "noAnswer": "Nem született válasz",
     "looking": "Megnézem a könyvben…",
     "confirm": "Mentés",
-    "saved": "A tétel elmentve"
+    "saved": "A tétel elmentve",
+    "mode": "Mód",
+    "clearChat": "Csevegés törlése",
+    "clearChatHint": "Minden üzenet eltűnik. A csevegés egy nap tétlenség után magától is törlődik."
   },
   "security": {
     "appLock": "Alkalmazászár",

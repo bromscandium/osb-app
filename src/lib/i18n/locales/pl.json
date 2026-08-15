@@ -58,7 +58,8 @@
       "income": "Przychód",
       "transfer": "Przelew",
       "opening": "Saldo początkowe",
-      "label": "Rodzaj"
+      "label": "Rodzaj",
+      "title": "Typ"
     },
     "selectAccount": "Wybierz konto",
     "selectCategory": "Wybierz kategorię",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DUPLIKAT]",
-    "view": "Transakcja"
+    "view": "Transakcja",
+    "status": "Status",
+    "statuses": {
+      "cleared": "Rozliczona",
+      "pending": "Oczekująca",
+      "reconciled": "Uzgodniona"
+    },
+    "source": "Dodane przez",
+    "sources": {
+      "manual": "Ręcznie",
+      "voice": "Głos",
+      "ai": "Asystent",
+      "import": "Import",
+      "provider": "Synchronizacja banku",
+      "recurring": "Harmonogram"
+    },
+    "connection": "Bank",
+    "recurrence": "Powtarza się",
+    "reference": "Odniesienie"
   },
   "accounts": {
     "title": "Konta",
@@ -385,7 +404,9 @@
       "connections": "Połączenia",
       "notifications": "Powiadomienia"
     },
-    "manageHint": "Połączenie dodane tutaj pojawia się w sekcji Banki, gdzie wiąże się jego konta i synchronizuje."
+    "manageHint": "Połączenie dodane tutaj pojawia się w sekcji Banki, gdzie wiąże się jego konta i synchronizuje.",
+    "linked": "Konto połączone",
+    "linkFailed": "Nie udało się połączyć tego konta"
   },
   "appearance": {
     "empty": "Zgodnie z motywem systemu",
@@ -534,7 +555,10 @@
     "noAnswer": "Nie udało się uzyskać odpowiedzi",
     "looking": "Zaglądam do księgi…",
     "confirm": "Zapisz",
-    "saved": "Transakcja zapisana"
+    "saved": "Transakcja zapisana",
+    "mode": "Tryb",
+    "clearChat": "Wyczyść czat",
+    "clearChatHint": "Wszystkie wiadomości znikną. Czat czyści się też sam po dniu bez użycia."
   },
   "security": {
     "appLock": "Blokada aplikacji",

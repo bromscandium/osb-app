@@ -58,7 +58,8 @@
       "income": "收入",
       "transfer": "转账",
       "opening": "期初余额",
-      "label": "类型"
+      "label": "类型",
+      "title": "类型"
     },
     "selectAccount": "选择账户",
     "selectCategory": "选择分类",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[副本]",
-    "view": "交易"
+    "view": "交易",
+    "status": "状态",
+    "statuses": {
+      "cleared": "已结清",
+      "pending": "待处理",
+      "reconciled": "已对账"
+    },
+    "source": "添加方式",
+    "sources": {
+      "manual": "手动",
+      "voice": "语音",
+      "ai": "助手",
+      "import": "导入",
+      "provider": "银行同步",
+      "recurring": "计划"
+    },
+    "connection": "银行",
+    "recurrence": "重复",
+    "reference": "参考号"
   },
   "accounts": {
     "title": "账户",
@@ -376,7 +395,9 @@
       "connections": "连接",
       "notifications": "通知"
     },
-    "manageHint": "在这里添加的连接会出现在“银行”中，在那里关联账户并进行同步。"
+    "manageHint": "在这里添加的连接会出现在“银行”中，在那里关联账户并进行同步。",
+    "linked": "账户已关联",
+    "linkFailed": "无法关联此账户"
   },
   "appearance": {
     "empty": "跟随系统主题",
@@ -525,7 +546,10 @@
     "noAnswer": "没有得到答案",
     "looking": "正在查账…",
     "confirm": "保存",
-    "saved": "交易已保存"
+    "saved": "交易已保存",
+    "mode": "模式",
+    "clearChat": "清空聊天",
+    "clearChatHint": "所有消息都会消失。闲置一天后聊天也会自动清空。"
   },
   "security": {
     "appLock": "应用锁",

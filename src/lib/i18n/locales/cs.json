@@ -58,7 +58,8 @@
       "income": "Příjem",
       "transfer": "Převod",
       "opening": "Počáteční zůstatek",
-      "label": "Druh"
+      "label": "Druh",
+      "title": "Typ"
     },
     "selectAccount": "Vyberte účet",
     "selectCategory": "Vyberte kategorii",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DUPLIKÁT]",
-    "view": "Transakce"
+    "view": "Transakce",
+    "status": "Stav",
+    "statuses": {
+      "cleared": "Zaúčtováno",
+      "pending": "Čeká",
+      "reconciled": "Odsouhlaseno"
+    },
+    "source": "Přidáno",
+    "sources": {
+      "manual": "Ručně",
+      "voice": "Hlas",
+      "ai": "Asistent",
+      "import": "Import",
+      "provider": "Synchronizace banky",
+      "recurring": "Plán"
+    },
+    "connection": "Banka",
+    "recurrence": "Opakuje se",
+    "reference": "Reference"
   },
   "accounts": {
     "title": "Účty",
@@ -385,7 +404,9 @@
       "connections": "Připojení",
       "notifications": "Oznámení"
     },
-    "manageHint": "Připojení přidané zde se objeví v sekci Banky, kde se propojí jeho účty a synchronizuje."
+    "manageHint": "Připojení přidané zde se objeví v sekci Banky, kde se propojí jeho účty a synchronizuje.",
+    "linked": "Účet propojen",
+    "linkFailed": "Účet se nepodařilo propojit"
   },
   "appearance": {
     "empty": "Řídí se motivem systému",
@@ -534,7 +555,10 @@
     "noAnswer": "Nepodařilo se odpovědět",
     "looking": "Dívám se do knihy…",
     "confirm": "Uložit",
-    "saved": "Transakce uložena"
+    "saved": "Transakce uložena",
+    "mode": "Režim",
+    "clearChat": "Vymazat chat",
+    "clearChatHint": "Všechny zprávy zmizí. Chat se také sám vymaže po dni nečinnosti."
   },
   "security": {
     "appLock": "Zámek aplikace",

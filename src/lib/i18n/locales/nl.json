@@ -58,7 +58,8 @@
       "income": "Inkomsten",
       "transfer": "Overboeking",
       "opening": "Beginsaldo",
-      "label": "Soort"
+      "label": "Soort",
+      "title": "Type"
     },
     "selectAccount": "Kies een rekening",
     "selectCategory": "Kies een categorie",
@@ -136,7 +137,25 @@
     "duplicated": "Copy created",
     "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DUPLICAAT]",
-    "view": "Transactie"
+    "view": "Transactie",
+    "status": "Status",
+    "statuses": {
+      "cleared": "Verwerkt",
+      "pending": "In afwachting",
+      "reconciled": "Afgestemd"
+    },
+    "source": "Toegevoegd door",
+    "sources": {
+      "manual": "Handmatig",
+      "voice": "Spraak",
+      "ai": "Assistent",
+      "import": "Import",
+      "provider": "Banksynchronisatie",
+      "recurring": "Planning"
+    },
+    "connection": "Bank",
+    "recurrence": "Herhaling",
+    "reference": "Referentie"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -379,7 +398,9 @@
       "connections": "Verbindingen",
       "notifications": "Meldingen"
     },
-    "manageHint": "Een hier toegevoegde verbinding verschijnt onder Banken, waar de rekeningen worden gekoppeld en gesynchroniseerd."
+    "manageHint": "Een hier toegevoegde verbinding verschijnt onder Banken, waar de rekeningen worden gekoppeld en gesynchroniseerd.",
+    "linked": "Rekening gekoppeld",
+    "linkFailed": "Kon deze rekening niet koppelen"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",
@@ -528,7 +549,10 @@
     "noAnswer": "Er kwam geen antwoord uit",
     "looking": "Ik kijk in het grootboek…",
     "confirm": "Opslaan",
-    "saved": "Transactie opgeslagen"
+    "saved": "Transactie opgeslagen",
+    "mode": "Modus",
+    "clearChat": "Chat wissen",
+    "clearChatHint": "Alle berichten verdwijnen. De chat wist zichzelf ook na een dag zonder gebruik."
   },
   "security": {
     "appLock": "Appvergrendeling",
