@@ -50,8 +50,8 @@ const BudgetsScreen = () => {
   const [query, setQuery] = useState('');
 
   const table = useRatesStore((state) => state.table);
-  const { data: budgets } = useLiveQuery(budgetListQuery);
-  const { data: transactions } = useLiveQuery(transactionSummaryQuery);
+  const { data: budgets } = useLiveQuery(budgetListQuery());
+  const { data: transactions } = useLiveQuery(transactionSummaryQuery());
 
   const rows = useMemo(() => {
     const list = budgets ?? [];

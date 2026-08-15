@@ -3,11 +3,13 @@ import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
-import { db, ensureLookupData } from '@/lib/db';
+import { ensureLookupData } from '@/lib/db';
+import { db, openLedger } from '@/lib/db/client';
 import { syncBackgroundTask } from '@/features/background/register';
 import { useTheme } from '@/lib/theme';
 import { useAppearanceStore } from '@/store/appearance';
 import { useFormattingStore } from '@/store/formatting';
+import { useChatStore } from '@/store/chat';
 import { useNavigationStore } from '@/store/navigation';
 import { useWidgetAccent } from './useWidgetAccent';
 import migrations from '../../drizzle/migrations';
@@ -19,6 +21,8 @@ export interface AppBootstrap {
 
 export const useAppBootstrap = (): AppBootstrap => {
   const palette = useTheme();
+
+  openLedger();
 
   useWidgetAccent();
   const { success, error } = useMigrations(db, migrations);
@@ -42,6 +46,7 @@ export const useAppBootstrap = (): AppBootstrap => {
           hydrateAppearance(),
           hydrateFormatting(),
           hydrateNavigation(),
+          useChatStore.getState().hydrate(),
         ]),
       )
       .then(() => syncBackgroundTask());

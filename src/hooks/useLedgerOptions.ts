@@ -52,7 +52,7 @@ export const useCategoryOptions = (
   settings: CategoryOptionSettings = {},
 ) => {
   const { t } = useTranslation();
-  const { data } = useLiveQuery(categoryListQuery);
+  const { data } = useLiveQuery(categoryListQuery());
   const { excludeId, noneValue, noneLabel, hintFor } = settings;
 
   return useMemo(
@@ -68,7 +68,7 @@ export const useCategoryOptions = (
 };
 
 export const useTagOptions = (): TagOption[] => {
-  const { data } = useLiveQuery(tagListQuery);
+  const { data } = useLiveQuery(tagListQuery());
 
   return useMemo(
     () =>
@@ -82,7 +82,7 @@ export const useTagOptions = (): TagOption[] => {
 };
 
 export const usePayees = () => {
-  const { data } = useLiveQuery(payeeListQuery);
+  const { data } = useLiveQuery(payeeListQuery());
 
   return data ?? [];
 };
@@ -98,8 +98,8 @@ export const useLedgerOptions = ({
   const { t } = useTranslation();
   const { anyValue, anyLabel, includeArchived } = account;
 
-  const { data: accountRows } = useLiveQuery(accountListQuery);
-  const { data: categoryRows } = useLiveQuery(categoryListQuery);
+  const { data: accountRows } = useLiveQuery(accountListQuery());
+  const { data: categoryRows } = useLiveQuery(categoryListQuery());
 
   const accountOptions = useMemo(
     () =>

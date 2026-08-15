@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 import { categories, db, type CategoryKind } from '@/lib/db';
 import { newId } from '@/lib/id';
 
-export const categoryListQuery = db.select().from(categories);
+export const categoryListQuery = () => db.select().from(categories);
 
 export interface CategoryValues {
   name: string;

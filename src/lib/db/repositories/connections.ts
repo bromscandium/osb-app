@@ -6,19 +6,20 @@ import type { ExternalTx } from '@/lib/providers/types';
 import type { RateTable } from '@/features/rates/domain/api';
 import { heldAmounts } from './transactions';
 
-export const connectionListQuery = db
-  .select({
-    id: connections.id,
-    providerId: connections.providerId,
-    institutionId: connections.institutionId,
-    label: connections.label,
-    lastSyncedAt: connections.lastSyncedAt,
-    enabled: connections.enabled,
-    accountCount: sql<number>`(
+export const connectionListQuery = () =>
+  db
+    .select({
+      id: connections.id,
+      providerId: connections.providerId,
+      institutionId: connections.institutionId,
+      label: connections.label,
+      lastSyncedAt: connections.lastSyncedAt,
+      enabled: connections.enabled,
+      accountCount: sql<number>`(
       select count(*) from accounts a where a.connection_id = ${connections.id}
     )`,
-  })
-  .from(connections);
+    })
+    .from(connections);
 
 export interface ConnectionValues {
   providerId: string;
@@ -75,15 +76,26 @@ export const linkedAccountsQuery = (connectionId: string) =>
       ),
     );
 
-export const linkAccount = (
+export const linkAccount = async (
   accountId: string,
   connectionId: string,
   externalId: string,
-): Promise<unknown> =>
-  db
+): Promise<void> => {
+  await db
+    .update(accounts)
+    .set({ connectionId: null, externalId: null })
+    .where(
+      and(
+        eq(accounts.connectionId, connectionId),
+        eq(accounts.externalId, externalId),
+      ),
+    );
+
+  await db
     .update(accounts)
     .set({ connectionId, externalId })
     .where(eq(accounts.id, accountId));
+};
 
 export const unlinkAccount = (accountId: string): Promise<unknown> =>
   db

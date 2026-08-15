@@ -59,7 +59,7 @@ export const AccountForm = ({
   const [form, setForm] = useState<AccountFormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const { data: typeRows } = useLiveQuery(accountTypeListQuery);
+  const { data: typeRows } = useLiveQuery(accountTypeListQuery());
   const currencyOptions = useCurrencyOptions();
 
   const typeSections = useMemo(

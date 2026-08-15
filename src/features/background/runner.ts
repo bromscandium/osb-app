@@ -5,6 +5,7 @@ import { freshAlerts, stagesOf } from '@/features/budgets/domain/alerts';
 import { readBudgets } from '@/features/budgets/domain/state';
 import { loadNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
 import { rateBetween } from '@/features/rates/domain/api';
+import { openLedger } from '@/lib/db/client';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { postDueRecurrences } from '@/lib/db/repositories/recurrences';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
@@ -39,8 +40,8 @@ const checkBudgets = async (now: Date): Promise<number> => {
   if (!prefs.budgetNear.system && !prefs.budgetOver.system) return 0;
 
   const [budgets, rows, seen] = await Promise.all([
-    budgetListQuery,
-    transactionSummaryQuery,
+    budgetListQuery(),
+    transactionSummaryQuery(),
     readSeen(),
   ]);
 
@@ -96,6 +97,8 @@ const keepACopy = async (now: Date): Promise<boolean> => {
 export const runBackgroundWork = async (
   now = new Date(),
 ): Promise<BackgroundReport> => {
+  openLedger();
+
   await Promise.all([
     useFormattingStore.getState().hydrate(),
     useRatesStore.getState().hydrate(),

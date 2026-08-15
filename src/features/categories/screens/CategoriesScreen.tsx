@@ -30,7 +30,7 @@ const CategoriesScreen = () => {
   const [query, setQuery] = useState('');
 
   useTabEdgeSwipe(categoryKinds.indexOf(kind) === 0);
-  const { data } = useLiveQuery(categoryListQuery);
+  const { data } = useLiveQuery(categoryListQuery());
 
   const byKind = useMemo(() => {
     const needle = query.trim().toLowerCase();

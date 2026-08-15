@@ -1,10 +1,13 @@
 import { asc, between, desc, eq, inArray, sql } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/sqlite-core';
 
 import {
   accounts,
   categories,
+  connections,
   db,
   payees,
+  recurrences,
   transactions,
   type NewTransaction,
 } from '@/lib/db';
@@ -119,29 +122,30 @@ export const tagNamesForQuery = (ids: readonly string[]) =>
     .innerJoin(tags, eq(tags.id, transactionTags.tagId))
     .where(inArray(transactionTags.transactionId, [...ids]));
 
-export const transactionSummaryQuery = db
-  .select({
-    id: transactions.id,
-    type: transactions.type,
-    amount: transactions.amount,
-    currency: transactions.currency,
-    fxRate: transactions.fxRate,
-    occurredAt: transactions.occurredAt,
-    note: transactions.note,
-    accountId: transactions.accountId,
-    counterAccountId: transactions.counterAccountId,
-    categoryId: transactions.categoryId,
-    accountName: accounts.name,
-    categoryName: categories.name,
-    categoryIcon: categories.icon,
-    categoryColor: categories.color,
-    payeeName: payees.name,
-  })
-  .from(transactions)
-  .leftJoin(accounts, eq(transactions.accountId, accounts.id))
-  .leftJoin(categories, eq(transactions.categoryId, categories.id))
-  .leftJoin(payees, eq(transactions.payeeId, payees.id))
-  .orderBy(desc(transactions.occurredAt));
+export const transactionSummaryQuery = () =>
+  db
+    .select({
+      id: transactions.id,
+      type: transactions.type,
+      amount: transactions.amount,
+      currency: transactions.currency,
+      fxRate: transactions.fxRate,
+      occurredAt: transactions.occurredAt,
+      note: transactions.note,
+      accountId: transactions.accountId,
+      counterAccountId: transactions.counterAccountId,
+      categoryId: transactions.categoryId,
+      accountName: accounts.name,
+      categoryName: categories.name,
+      categoryIcon: categories.icon,
+      categoryColor: categories.color,
+      payeeName: payees.name,
+    })
+    .from(transactions)
+    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .orderBy(desc(transactions.occurredAt));
 
 export const transactionsBetweenQuery = (from: string, to: string) =>
   db
@@ -169,6 +173,8 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
     .where(between(transactions.occurredAt, from, to))
     .orderBy(desc(transactions.occurredAt));
 
+const parentCategories = alias(categories, 'parent_categories');
+
 export const transactionQuery = (id: string) =>
   db
     .select({
@@ -185,9 +191,25 @@ export const transactionQuery = (id: string) =>
       counterAccountId: transactions.counterAccountId,
       categoryId: transactions.categoryId,
       payeeName: payees.name,
+      status: transactions.status,
+      source: transactions.source,
+      externalId: transactions.externalId,
+      transferGroupId: transactions.transferGroupId,
+      splitGroupId: transactions.splitGroupId,
+      createdAt: transactions.createdAt,
+      categoryName: categories.name,
+      categoryIcon: categories.icon,
+      categoryColor: categories.color,
+      parentCategoryName: parentCategories.name,
+      connectionLabel: connections.label,
+      recurrenceFrequency: recurrences.frequency,
     })
     .from(transactions)
     .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(parentCategories, eq(categories.parentId, parentCategories.id))
+    .leftJoin(connections, eq(transactions.connectionId, connections.id))
+    .leftJoin(recurrences, eq(transactions.recurrenceId, recurrences.id))
     .where(eq(transactions.id, id))
     .limit(1);
 

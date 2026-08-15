@@ -55,7 +55,10 @@ export const useReportData = (
   );
 
   const table = useRatesStore((state) => state.table);
-  const { data: accounts } = useLiveData(() => accountListQuery, ['accounts']);
+  const { data: accounts } = useLiveData(
+    () => accountListQuery(),
+    ['accounts'],
+  );
 
   const openingTotal = useMemo(
     () =>

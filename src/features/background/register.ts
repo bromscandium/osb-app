@@ -57,7 +57,7 @@ export const backgroundDuties = async (): Promise<BackgroundDuties> => {
     backupRhythm(),
     readSetting(RATES_MODE),
     loadNoticePrefs(),
-    recurrenceListQuery,
+    recurrenceListQuery(),
     anythingToSync(),
   ]);
 

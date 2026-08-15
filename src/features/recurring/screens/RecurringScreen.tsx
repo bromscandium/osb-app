@@ -49,7 +49,7 @@ const RecurringScreen = () => {
   const { t, i18n } = useTranslation();
   const toast = useToast();
 
-  const { data } = useLiveQuery(recurrenceListQuery);
+  const { data } = useLiveQuery(recurrenceListQuery());
   const [query, setQuery] = useState('');
 
   const needle = query.trim().toLowerCase();

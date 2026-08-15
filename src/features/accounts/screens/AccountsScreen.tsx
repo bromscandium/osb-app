@@ -43,7 +43,7 @@ const AccountsScreen = () => {
   const router = useRouter();
   const locale = i18n.language;
   const { data } = useLiveData(
-    () => accountListQuery,
+    () => accountListQuery(),
     ['accounts', 'account_types', 'transactions'],
   );
 

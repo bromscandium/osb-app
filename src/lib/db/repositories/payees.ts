@@ -3,32 +3,33 @@ import { asc, eq, sql } from 'drizzle-orm';
 import { categories, db, payees } from '@/lib/db';
 import { newId } from '@/lib/id';
 
-export const payeeListQuery = db
-  .select({
-    id: payees.id,
-    name: payees.name,
-    archived: payees.archived,
-    defaultCategoryId: payees.defaultCategoryId,
-    defaultCategoryName: categories.name,
-    usage: sql<number>`coalesce((
+export const payeeListQuery = () =>
+  db
+    .select({
+      id: payees.id,
+      name: payees.name,
+      archived: payees.archived,
+      defaultCategoryId: payees.defaultCategoryId,
+      defaultCategoryName: categories.name,
+      usage: sql<number>`coalesce((
       select count(*) from transactions t where t.payee_id = ${payees.id}
     ), 0)`,
-    expenseUsage: sql<number>`coalesce((
+      expenseUsage: sql<number>`coalesce((
       select count(*) from transactions t
       where t.payee_id = ${payees.id} and t.type = 'expense'
     ), 0)`,
-    incomeUsage: sql<number>`coalesce((
+      incomeUsage: sql<number>`coalesce((
       select count(*) from transactions t
       where t.payee_id = ${payees.id} and t.type = 'income'
     ), 0)`,
-    transferUsage: sql<number>`coalesce((
+      transferUsage: sql<number>`coalesce((
       select count(*) from transactions t
       where t.payee_id = ${payees.id} and t.type = 'transfer'
     ), 0)`,
-  })
-  .from(payees)
-  .leftJoin(categories, eq(payees.defaultCategoryId, categories.id))
-  .orderBy(asc(payees.name));
+    })
+    .from(payees)
+    .leftJoin(categories, eq(payees.defaultCategoryId, categories.id))
+    .orderBy(asc(payees.name));
 
 export interface PayeeValues {
   name: string;

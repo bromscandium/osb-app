@@ -33,12 +33,12 @@ const PayeesScreen = () => {
   const { t } = useTranslation();
 
   const { data } = useLiveData(
-    () => payeeListQuery,
+    () => payeeListQuery(),
     ['payees', 'transactions', 'categories'],
   );
 
   const { data: categoryRows } = useLiveData(
-    () => categoryListQuery,
+    () => categoryListQuery(),
     ['categories'],
   );
 

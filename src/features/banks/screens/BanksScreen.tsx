@@ -25,7 +25,7 @@ const BanksScreen = () => {
   const router = useRouter();
   const [view, setView] = useState<BanksView>('connections');
 
-  const { data: connections } = useLiveQuery(connectionListQuery);
+  const { data: connections } = useLiveQuery(connectionListQuery());
 
   useTabEdgeSwipe(views.indexOf(view) === 0);
 

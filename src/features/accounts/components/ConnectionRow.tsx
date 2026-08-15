@@ -22,7 +22,7 @@ export const ConnectionRow = ({ accountId, connectionId }: Props) => {
   const router = useRouter();
   const theme = useTheme();
 
-  const { data: connections } = useLiveQuery(connectionListQuery);
+  const { data: connections } = useLiveQuery(connectionListQuery());
   const connection =
     (connections ?? []).find((row) => row.id === connectionId) ?? null;
   const institution = institutionById(connection?.institutionId ?? '');

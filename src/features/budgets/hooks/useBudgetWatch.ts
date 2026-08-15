@@ -35,8 +35,8 @@ export const useBudgetWatch = (): (() => Promise<void>) => {
 
   return useCallback(async () => {
     const [budgets, rows, seen] = await Promise.all([
-      budgetListQuery,
-      transactionSummaryQuery,
+      budgetListQuery(),
+      transactionSummaryQuery(),
       readSeen(),
     ]);
 

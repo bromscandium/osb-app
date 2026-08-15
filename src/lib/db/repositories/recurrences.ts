@@ -29,10 +29,8 @@ export interface RecurrenceTemplate {
   note: string | null;
 }
 
-export const recurrenceListQuery = db
-  .select()
-  .from(recurrences)
-  .orderBy(asc(recurrences.nextRunAt));
+export const recurrenceListQuery = () =>
+  db.select().from(recurrences).orderBy(asc(recurrences.nextRunAt));
 
 export interface RecurrenceValues {
   frequency: RecurrenceFrequency;

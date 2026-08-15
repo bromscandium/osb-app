@@ -4,33 +4,34 @@ import { accountTypes, accounts, db } from '@/lib/db';
 import { toMicros } from '@/lib/money';
 import { newId } from '@/lib/id';
 
-export const accountListQuery = db
-  .select({
-    id: accounts.id,
-    name: accounts.name,
-    currency: accounts.currency,
-    openingBalance: accounts.openingBalance,
-    hidden: accounts.hidden,
-    archived: accounts.archived,
-    typeId: accounts.typeId,
-    icon: accounts.icon,
-    color: accounts.color,
-    typeName: accountTypes.name,
-    typeIcon: accountTypes.icon,
-    group: accountTypes.group,
-    movement: sql<number>`coalesce((
+export const accountListQuery = () =>
+  db
+    .select({
+      id: accounts.id,
+      name: accounts.name,
+      currency: accounts.currency,
+      openingBalance: accounts.openingBalance,
+      hidden: accounts.hidden,
+      archived: accounts.archived,
+      typeId: accounts.typeId,
+      icon: accounts.icon,
+      color: accounts.color,
+      typeName: accountTypes.name,
+      typeIcon: accountTypes.icon,
+      group: accountTypes.group,
+      movement: sql<number>`coalesce((
       select sum(t.account_amount) from transactions t
       where t.account_id = ${accounts.id}
     ), 0)`,
-    counterMovement: sql<number>`coalesce((
+      counterMovement: sql<number>`coalesce((
       select sum(t.counter_amount) from transactions t
       where t.counter_account_id = ${accounts.id}
     ), 0)`,
-  })
-  .from(accounts)
-  .leftJoin(accountTypes, eq(accounts.typeId, accountTypes.id));
+    })
+    .from(accounts)
+    .leftJoin(accountTypes, eq(accounts.typeId, accountTypes.id));
 
-export const accountTypeListQuery = db.select().from(accountTypes);
+export const accountTypeListQuery = () => db.select().from(accountTypes);
 
 export interface AccountValues {
   name: string;

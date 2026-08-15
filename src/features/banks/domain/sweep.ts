@@ -11,7 +11,7 @@ export interface SweepReport {
 }
 
 export const anythingToSync = async (): Promise<boolean> =>
-  (await connectionListQuery).some((row) => row.enabled);
+  (await connectionListQuery()).some((row) => row.enabled);
 
 export const sweepConnections = async (
   now: Date,
@@ -20,7 +20,7 @@ export const sweepConnections = async (
 ): Promise<SweepReport> => {
   const report: SweepReport = { synced: 0, written: 0, failed: 0, locked: 0 };
 
-  for (const connection of await connectionListQuery) {
+  for (const connection of await connectionListQuery()) {
     if (!connection.enabled) continue;
 
     const held = await readCredentials(connection.id, connection.providerId);
