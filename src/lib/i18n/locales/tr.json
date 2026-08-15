@@ -799,9 +799,7 @@
   },
   "faq": {
     "empty": "Burada henüz bir şey yok.",
-    "emptyHint": "Sık sorulan soruların yanıtları burada duracak.",
-    "search": "Yardımda ara",
-    "nothingFound": "Bir şey bulunamadı"
+    "emptyHint": "Sık sorulan soruların yanıtları burada duracak."
   },
   "payees": {
     "new": "Yeni ürün",

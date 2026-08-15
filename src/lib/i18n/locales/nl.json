@@ -799,9 +799,7 @@
   },
   "faq": {
     "empty": "Hier is nog niets.",
-    "emptyHint": "Antwoorden op veelgestelde vragen komen hier te staan.",
-    "search": "Help doorzoeken",
-    "nothingFound": "Niets gevonden"
+    "emptyHint": "Antwoorden op veelgestelde vragen komen hier te staan."
   },
   "payees": {
     "new": "Nieuw artikel",

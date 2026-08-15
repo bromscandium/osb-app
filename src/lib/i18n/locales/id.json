@@ -791,9 +791,7 @@
   },
   "faq": {
     "empty": "Belum ada apa-apa di sini.",
-    "emptyHint": "Jawaban atas pertanyaan umum akan tinggal di sini.",
-    "search": "Cari bantuan",
-    "nothingFound": "Tidak ada yang ditemukan"
+    "emptyHint": "Jawaban atas pertanyaan umum akan tinggal di sini."
   },
   "payees": {
     "new": "Barang baru",

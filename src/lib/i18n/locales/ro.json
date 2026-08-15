@@ -807,9 +807,7 @@
   },
   "faq": {
     "empty": "Încă nu e nimic aici.",
-    "emptyHint": "Răspunsurile la întrebările frecvente vor sta aici.",
-    "search": "Caută în ajutor",
-    "nothingFound": "Nu s-a găsit nimic"
+    "emptyHint": "Răspunsurile la întrebările frecvente vor sta aici."
   },
   "payees": {
     "new": "Articol nou",

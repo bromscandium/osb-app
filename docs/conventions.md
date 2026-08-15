@@ -352,11 +352,10 @@ They live as plain strings in `features/help/domain/articles.ts`, which keeps
 them out of the locale files and out of the parity tests that would otherwise
 demand twenty-four copies.
 
-Two small pieces are written rather than installed. `domain/markdown.ts`
-understands a heading, a bullet and a paragraph, which is all an article
-uses; a library for that would bring a renderer and a set of Hermes quirks
-for three shapes. `domain/search.ts` scores a title and a summary by
-subsequence — the letters in order, so a half-remembered word still finds the
-page — but scores a body by literal occurrence only. Across a page of prose
-almost any five letters appear in order somewhere, so subsequence scoring
-there ranks every article equally, which a test caught.
+`domain/markdown.ts` is written rather than installed: it understands a
+heading, a bullet and a paragraph, which is all an article uses, where a
+library would bring a renderer and a set of Hermes quirks for three shapes.
+
+There is no search over the articles. One was written and taken out again
+while the section holds a single topic; it is in the history if five
+articles ever become fifty.

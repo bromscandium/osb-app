@@ -799,9 +799,7 @@
   },
   "faq": {
     "empty": "Hier ist noch nichts.",
-    "emptyHint": "Antworten auf häufige Fragen kommen hierher.",
-    "search": "Hilfe durchsuchen",
-    "nothingFound": "Nichts gefunden"
+    "emptyHint": "Antworten auf häufige Fragen kommen hierher."
   },
   "payees": {
     "new": "Neuer Artikel",

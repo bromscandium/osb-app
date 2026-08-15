@@ -799,9 +799,7 @@
   },
   "faq": {
     "empty": "Nothing here yet.",
-    "emptyHint": "Answers to common questions will live here.",
-    "search": "Search help",
-    "nothingFound": "Nothing found"
+    "emptyHint": "Answers to common questions will live here."
   },
   "payees": {
     "new": "New item",
