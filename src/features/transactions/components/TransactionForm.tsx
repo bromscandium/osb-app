@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { TransactionAmountFields } from './TransactionAmountFields';
@@ -15,7 +15,18 @@ import {
   type SplitPart,
 } from '../domain/split';
 import { newId } from '@/lib/id';
-import { toMicros, parseAmountInput } from '@/lib/money';
+import {
+  fromMicros,
+  microsFromRaw,
+  parseAmountInput,
+  toMicros,
+} from '@/lib/money';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
+import {
+  suggestionsFor,
+  type PastTransaction,
+  type Suggestion,
+} from '../domain/suggestions';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { Section } from '@/components/rows/Section';
@@ -55,6 +66,7 @@ interface Props {
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
   onAttach?: () => void;
+  past?: readonly PastTransaction[];
   bindSubmit?: (submit: () => Promise<void>) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
@@ -80,6 +92,7 @@ export const TransactionForm = ({
   tagIds = [],
   onTagsChange,
   onAttach,
+  past = [],
   bindSubmit,
 }: Props) => {
   const { t, i18n } = useTranslation();
@@ -144,6 +157,30 @@ export const TransactionForm = ({
     );
 
     if (match?.defaultCategoryId) update('categoryId', match.defaultCategoryId);
+  };
+
+  const prefs = useTransactionPrefs();
+
+  const suggestions = useMemo(
+    () => (prefs.suggestItems ? suggestionsFor(form.payeeName, past) : []),
+    [prefs.suggestItems, form.payeeName, past],
+  );
+
+  const takeSuggestion = (suggestion: Suggestion) => {
+    update('payeeName', suggestion.name);
+
+    if (prefs.fillsAmount) {
+      update('amount', String(fromMicros(microsFromRaw(suggestion.amount))));
+      update('currency', suggestion.currency);
+    }
+
+    if (prefs.fillsAccount && suggestion.accountId) {
+      update('accountId', suggestion.accountId);
+    }
+
+    if (prefs.fillsCategory && suggestion.categoryId) {
+      update('categoryId', suggestion.categoryId);
+    }
   };
 
   const submit = async () => {
@@ -242,6 +279,8 @@ export const TransactionForm = ({
             tagIds={tagIds}
             onTagsChange={onTagsChange}
             onAttach={onAttach}
+            suggestions={suggestions}
+            onSuggestion={takeSuggestion}
             onChange={update}
             onAccountChange={(value) => {
               update('accountId', value);

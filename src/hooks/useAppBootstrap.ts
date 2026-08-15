@@ -10,6 +10,7 @@ import { useTheme } from '@/lib/theme';
 import { useAppearanceStore } from '@/store/appearance';
 import { useFormattingStore } from '@/store/formatting';
 import { useChatStore } from '@/store/chat';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useNavigationStore } from '@/store/navigation';
 import { useWidgetAccent } from './useWidgetAccent';
 import migrations from '../../drizzle/migrations';
@@ -47,6 +48,7 @@ export const useAppBootstrap = (): AppBootstrap => {
           hydrateFormatting(),
           hydrateNavigation(),
           useChatStore.getState().hydrate(),
+          useTransactionPrefs.getState().hydrate(),
         ]),
       )
       .then(() => syncBackgroundTask());

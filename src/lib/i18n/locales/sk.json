@@ -155,7 +155,14 @@
     "connection": "Banka",
     "recurrence": "Opakuje sa",
     "reference": "Referencia",
-    "item": "Položka"
+    "item": "Položka",
+    "settings": "Transakcie",
+    "addingTitle": "Pridávanie",
+    "addingHint": "Čo sa deje, keď píšeš novú transakciu.",
+    "suggestItems": "Navrhovať položky",
+    "suggestItemsHint": "Pri písaní názvu ponúkne to, čo si už písal.",
+    "fillsTitle": "Čo doplniť",
+    "fillsHint": "Vyber, čo sa prevezme z minulej transakcie."
   },
   "accounts": {
     "title": "Účty",

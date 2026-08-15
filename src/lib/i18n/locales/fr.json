@@ -155,7 +155,14 @@
     "connection": "Banque",
     "recurrence": "Répétition",
     "reference": "Référence",
-    "item": "Article"
+    "item": "Article",
+    "settings": "Transactions",
+    "addingTitle": "Saisie",
+    "addingHint": "Ce qui se passe pendant que vous écrivez une transaction.",
+    "suggestItems": "Suggérer des articles",
+    "suggestItemsHint": "Pendant la saisie, propose ce que vous avez déjà écrit.",
+    "fillsTitle": "Ce qui est rempli",
+    "fillsHint": "Choisissez ce qui est repris de la transaction précédente."
   },
   "accounts": {
     "title": "Comptes",

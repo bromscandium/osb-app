@@ -155,7 +155,14 @@
     "connection": "Banka",
     "recurrence": "Yineleme",
     "reference": "Referans",
-    "item": "Kalem"
+    "item": "Kalem",
+    "settings": "İşlemler",
+    "addingTitle": "Ekleme",
+    "addingHint": "Yeni bir işlem yazarken ne olur.",
+    "suggestItems": "Kalem öner",
+    "suggestItemsHint": "Ad yazarken daha önce yazdıklarınızı önerir.",
+    "fillsTitle": "Ne doldurulsun",
+    "fillsHint": "Önceki işlemden neyin alınacağını seçin."
   },
   "accounts": {
     "title": "Hesaplar",

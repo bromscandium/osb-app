@@ -84,6 +84,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     key: 'help',
     titleKey: 'settings.help',
     entries: [
+      {
+        name: '(settings)/transactions',
+        labelKey: 'transactions.settings',
+        icon: 'Receipt',
+      },
       { name: '(settings)/faq', labelKey: 'settings.faq', icon: 'BookOpen' },
       {
         name: '(settings)/background',

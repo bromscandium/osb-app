@@ -155,7 +155,14 @@
     "connection": "Banco",
     "recurrence": "Repete",
     "reference": "Referência",
-    "item": "Item"
+    "item": "Item",
+    "settings": "Transações",
+    "addingTitle": "Adicionar",
+    "addingHint": "O que acontece enquanto escreves uma transação nova.",
+    "suggestItems": "Sugerir itens",
+    "suggestItemsHint": "Enquanto escreves um nome, oferece o que já escreveste.",
+    "fillsTitle": "O que é preenchido",
+    "fillsHint": "Escolhe o que vem da transação anterior."
   },
   "accounts": {
     "title": "Contas",

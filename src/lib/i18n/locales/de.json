@@ -155,7 +155,14 @@
     "connection": "Bank",
     "recurrence": "Wiederholung",
     "reference": "Referenz",
-    "item": "Position"
+    "item": "Position",
+    "settings": "Transaktionen",
+    "addingTitle": "Erfassen",
+    "addingHint": "Was passiert, wenn du eine neue Transaktion schreibst.",
+    "suggestItems": "Positionen vorschlagen",
+    "suggestItemsHint": "Zeigt beim Tippen, was du schon einmal geschrieben hast.",
+    "fillsTitle": "Was übernommen wird",
+    "fillsHint": "Wähle, was aus der letzten Transaktion kommt."
   },
   "accounts": {
     "title": "Konten",

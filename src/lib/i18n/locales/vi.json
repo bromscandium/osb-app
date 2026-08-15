@@ -155,7 +155,14 @@
     "connection": "Ngân hàng",
     "recurrence": "Lặp lại",
     "reference": "Tham chiếu",
-    "item": "Mục"
+    "item": "Mục",
+    "settings": "Giao dịch",
+    "addingTitle": "Thêm mới",
+    "addingHint": "Điều gì xảy ra khi bạn viết giao dịch mới.",
+    "suggestItems": "Gợi ý mục",
+    "suggestItemsHint": "Khi bạn gõ tên, nó gợi ý những gì bạn đã viết.",
+    "fillsTitle": "Điền những gì",
+    "fillsHint": "Chọn những gì lấy từ giao dịch trước."
   },
   "accounts": {
     "title": "Tài khoản",

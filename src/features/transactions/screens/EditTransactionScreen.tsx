@@ -16,6 +16,7 @@ import { TransactionForm } from '@/features/transactions/components/TransactionF
 import {
   duplicateTransaction,
   transactionQuery,
+  transactionSummaryQuery,
   updateTransaction,
 } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
@@ -43,6 +44,10 @@ const EditTransactionScreen = () => {
   const photos = useAttachments(id);
 
   const [tagIds, setTagIds] = useState<string[]>([]);
+  const { data: past } = useLiveData(
+    () => transactionSummaryQuery(),
+    ['transactions'],
+  );
 
   const { data: rows } = useLiveData(
     () => transactionQuery(id),
@@ -109,6 +114,7 @@ const EditTransactionScreen = () => {
       }
     >
       <TransactionForm
+        past={past ?? []}
         bindSubmit={(run) => {
           submitRef.current = run;
         }}

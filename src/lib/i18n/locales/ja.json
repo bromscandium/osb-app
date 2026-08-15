@@ -155,7 +155,14 @@
     "connection": "銀行",
     "recurrence": "繰り返し",
     "reference": "参照番号",
-    "item": "品目"
+    "item": "品目",
+    "settings": "取引",
+    "addingTitle": "追加",
+    "addingHint": "新しい取引を書くときの動作です。",
+    "suggestItems": "品目を提案",
+    "suggestItemsHint": "名前の入力中に、以前書いたものを提案します。",
+    "fillsTitle": "何を埋めるか",
+    "fillsHint": "前回の取引から何を引き継ぐか選びます。"
   },
   "accounts": {
     "title": "口座",

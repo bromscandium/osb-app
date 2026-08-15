@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useToast } from '@/components/overlays/Toast';
 import { useTranslation } from 'react-i18next';
 
 import type { Option, OptionSection } from '@/components/choice/OptionList';
 import { Icon } from '@/components/icons/Icon';
 import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
 import { Field } from '@/components/fields/Field';
 import { GridPickerField } from '@/components/fields/GridPickerField';
 import { RateField } from '@/components/fields/RateField';
@@ -15,6 +16,8 @@ import type { TagOption } from '@/hooks/useLedgerOptions';
 import { createTag } from '@/lib/db/repositories/tags';
 import { requiresCategory, requiresCounterAccount } from '../domain/draft';
 import { rateTargets, rateText } from '../domain/rate-fields';
+import { formatUnsigned, microsFromRaw } from '@/lib/money';
+import type { Suggestion } from '../domain/suggestions';
 import type { FormState } from './TransactionForm';
 
 interface Props {
@@ -34,6 +37,8 @@ interface Props {
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
   onAttach?: () => void;
+  suggestions?: readonly Suggestion[];
+  onSuggestion?: (suggestion: Suggestion) => void;
   onChange: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
   onAccountChange: (id: string) => void;
   onCurrencyChange: (code: string) => void;
@@ -57,12 +62,14 @@ export const TransactionDetailFields = ({
   tagIds = [],
   onTagsChange,
   onAttach,
+  suggestions = [],
+  onSuggestion,
   onChange,
   onAccountChange,
   onCurrencyChange,
   onPayeeBlur,
 }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const toast = useToast();
 
@@ -85,12 +92,39 @@ export const TransactionDetailFields = ({
   return (
     <>
       {form.type !== 'transfer' ? (
-        <Field
-          label={t('transactions.item')}
-          value={form.payeeName}
-          onChangeText={(value) => onChange('payeeName', value)}
-          onBlur={onPayeeBlur}
-        />
+        <View>
+          <Field
+            label={t('transactions.item')}
+            value={form.payeeName}
+            onChangeText={(value) => onChange('payeeName', value)}
+            onBlur={onPayeeBlur}
+          />
+
+          {suggestions.length > 0 ? (
+            <View className="mt-1 overflow-hidden rounded-lg border border-border bg-card">
+              {suggestions.map((suggestion) => (
+                <Pressable
+                  key={suggestion.name}
+                  accessibilityRole="button"
+                  onPress={() => onSuggestion?.(suggestion)}
+                  className="flex-row items-center justify-between gap-3 px-3 py-3 active:opacity-70"
+                >
+                  <Text variant="label" numberOfLines={1} className="flex-1">
+                    {suggestion.name}
+                  </Text>
+
+                  <Text variant="caption">
+                    {formatUnsigned(
+                      microsFromRaw(suggestion.amount),
+                      suggestion.currency,
+                      { locale: i18n.language },
+                    )}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
+        </View>
       ) : null}
 
       <GridPickerField

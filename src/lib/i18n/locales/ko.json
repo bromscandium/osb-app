@@ -155,7 +155,14 @@
     "connection": "은행",
     "recurrence": "반복",
     "reference": "참조",
-    "item": "항목"
+    "item": "항목",
+    "settings": "거래",
+    "addingTitle": "추가",
+    "addingHint": "새 거래를 작성할 때의 동작입니다.",
+    "suggestItems": "항목 제안",
+    "suggestItemsHint": "이름을 입력하면 전에 작성한 것을 제안합니다.",
+    "fillsTitle": "무엇을 채울지",
+    "fillsHint": "이전 거래에서 무엇을 가져올지 선택하세요."
   },
   "accounts": {
     "title": "계정",

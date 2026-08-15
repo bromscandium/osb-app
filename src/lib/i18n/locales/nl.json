@@ -155,7 +155,14 @@
     "connection": "Bank",
     "recurrence": "Herhaling",
     "reference": "Referentie",
-    "item": "Item"
+    "item": "Item",
+    "settings": "Transacties",
+    "addingTitle": "Toevoegen",
+    "addingHint": "Wat er gebeurt terwijl je een nieuwe transactie schrijft.",
+    "suggestItems": "Items voorstellen",
+    "suggestItemsHint": "Tijdens het typen toont het wat je eerder schreef.",
+    "fillsTitle": "Wat wordt ingevuld",
+    "fillsHint": "Kies wat uit de vorige transactie komt."
   },
   "accounts": {
     "title": "Rekeningen",

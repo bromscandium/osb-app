@@ -155,7 +155,14 @@
     "connection": "Banca",
     "recurrence": "Si ripete",
     "reference": "Riferimento",
-    "item": "Voce"
+    "item": "Voce",
+    "settings": "Transazioni",
+    "addingTitle": "Inserimento",
+    "addingHint": "Cosa succede mentre scrivi una nuova transazione.",
+    "suggestItems": "Suggerisci voci",
+    "suggestItemsHint": "Mentre scrivi un nome, propone quello che hai già scritto.",
+    "fillsTitle": "Cosa viene compilato",
+    "fillsHint": "Scegli cosa prendere dalla transazione precedente."
   },
   "accounts": {
     "title": "Conti",

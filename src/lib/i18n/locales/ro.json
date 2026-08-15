@@ -155,7 +155,14 @@
     "connection": "Bancă",
     "recurrence": "Se repetă",
     "reference": "Referință",
-    "item": "Articol"
+    "item": "Articol",
+    "settings": "Tranzacții",
+    "addingTitle": "Adăugare",
+    "addingHint": "Ce se întâmplă când scrii o tranzacție nouă.",
+    "suggestItems": "Sugerează articole",
+    "suggestItemsHint": "În timp ce scrii un nume, oferă ce ai scris deja.",
+    "fillsTitle": "Ce se completează",
+    "fillsHint": "Alege ce se preia din tranzacția anterioară."
   },
   "accounts": {
     "title": "Conturi",

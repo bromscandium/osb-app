@@ -14,13 +14,14 @@ import { partAmount } from '@/features/transactions/domain/split';
 import { readPrefill } from '@/features/transactions/domain/prefill';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
 import { useRatesStore } from '@/store/rates';
-import { useTheme } from '@/lib/theme';
-import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
-import {
+import { useLiveData } from '@/hooks/useLiveData';
+import { transactionSummaryQuery ,
   createSplitTransaction,
   createTransaction,
   defaultOccurredAt,
 } from '@/lib/db/repositories/transactions';
+import { useTheme } from '@/lib/theme';
+import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 
 const NewTransactionScreen = () => {
   const { t } = useTranslation();
@@ -29,6 +30,10 @@ const NewTransactionScreen = () => {
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const watchBudgets = useBudgetWatch();
   const [tagIds, setTagIds] = useState<string[]>([]);
+  const { data: past } = useLiveData(
+    () => transactionSummaryQuery(),
+    ['transactions'],
+  );
   const theme = useTheme();
   const submitRef = useRef<(() => Promise<void>) | null>(null);
 
@@ -59,6 +64,7 @@ const NewTransactionScreen = () => {
       }
     >
       <TransactionForm
+        past={past ?? []}
         bindSubmit={(run) => {
           submitRef.current = run;
         }}

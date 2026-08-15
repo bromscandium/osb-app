@@ -155,7 +155,14 @@
     "connection": "Bank",
     "recurrence": "Berulang",
     "reference": "Referensi",
-    "item": "Item"
+    "item": "Item",
+    "settings": "Transaksi",
+    "addingTitle": "Menambah",
+    "addingHint": "Apa yang terjadi saat Anda menulis transaksi baru.",
+    "suggestItems": "Sarankan item",
+    "suggestItemsHint": "Saat mengetik nama, menawarkan yang pernah Anda tulis.",
+    "fillsTitle": "Apa yang diisi",
+    "fillsHint": "Pilih apa yang diambil dari transaksi sebelumnya."
   },
   "accounts": {
     "title": "Akun",
