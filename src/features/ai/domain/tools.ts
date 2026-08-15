@@ -160,16 +160,21 @@ export const readReply = (reply: string): Reply => {
   const answer = asText(record.answer);
 
   if (answer) return { kind: 'answer', text: answer };
-  if (!('tool' in record)) return { kind: 'answer', text: reply.trim() };
 
-  if (!isName(record.tool)) {
-    return { kind: 'unreadable', text: String(record.tool) };
+  const wanted = 'ask' in record ? record.ask : record.tool;
+  if (wanted === undefined) return { kind: 'answer', text: reply.trim() };
+
+  if (!isName(wanted)) {
+    return {
+      kind: 'unreadable',
+      text: typeof wanted === 'string' ? wanted : JSON.stringify(wanted),
+    };
   }
 
   return {
     kind: 'call',
     call: {
-      tool: record.tool,
+      tool: wanted,
       text: asText(record.text),
       account: asText(record.account),
       category: asText(record.category),
@@ -188,10 +193,10 @@ export const readReply = (reply: string): Reply => {
 export const toolRules = (): string =>
   [
     'You may ask for data before answering. To ask, reply with only JSON:',
-    '{"tool": "<name>", ...arguments}',
+    '{"ask": "<name>", ...arguments}',
     'When you have enough, reply with only JSON: {"answer": "<your answer>"}',
-    'Never write both in one reply. Never invent a figure the tools did not give.',
+    'Never write both in one reply. Never invent a figure you were not given.',
     '',
-    'Tools:',
+    'Names you may ask for:',
     ...TOOLS.map((tool) => `${tool.name} ${tool.params} — ${tool.purpose}`),
   ].join('\n');

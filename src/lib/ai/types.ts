@@ -1,9 +1,15 @@
 import type { ProviderResult } from '@/lib/providers/types';
 
+export interface AiTool {
+  name: string;
+  purpose: string;
+}
+
 export interface AiRequest {
   system: string;
   user: string;
   maxTokens: number;
+  tools?: readonly AiTool[];
 }
 
 export interface AiVendor {

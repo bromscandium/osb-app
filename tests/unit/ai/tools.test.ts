@@ -74,3 +74,22 @@ describe('an account named in a call', () => {
     expect(reply.kind === 'call' && reply.call.account).toBeNull();
   });
 });
+
+describe('the word a request is wrapped in', () => {
+  it('is ask, which Gemini does not mistake for a function call', () => {
+    expect(toolRules()).toContain('"ask"');
+    expect(toolRules()).not.toContain('"tool"');
+  });
+
+  it('still understands the older word', () => {
+    const reply = readReply('{"tool": "accountBalances"}');
+
+    expect(reply.kind).toBe('call');
+  });
+
+  it('understands the new one', () => {
+    const reply = readReply('{"ask": "accountBalances"}');
+
+    expect(reply.kind).toBe('call');
+  });
+});

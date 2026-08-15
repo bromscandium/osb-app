@@ -23,6 +23,7 @@ import {
 } from '@/features/ai/domain/chat';
 import { readEntryReply } from '@/features/ai/domain/entry';
 import { systemFor, userFor } from '@/features/ai/domain/prompt';
+import { TOOLS } from '@/features/ai/domain/tools';
 import { FAILURE_LABELS } from '@/features/banks/domain/sync';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { accountBalance } from '@/features/accounts/domain/balance';
@@ -166,7 +167,12 @@ export const ChatPanel = () => {
         const result = await state.choice.vendor.ask(
           state.key,
           state.choice.model,
-          { system: systemFor(asking), user, maxTokens: MAX_TOKENS },
+          {
+            system: systemFor(asking),
+            user,
+            maxTokens: MAX_TOKENS,
+            ...(sendsDigest(asking.mode) ? { tools: TOOLS } : {}),
+          },
         );
 
         if (result.ok) return result.value;

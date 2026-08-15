@@ -4,12 +4,12 @@ import { converse } from '@/features/ai/domain/conversation';
 import { answerSystem } from '@/features/ai/domain/answer';
 import { historyText } from '@/features/ai/domain/history';
 import { runTool, type Ledger } from '@/features/ai/domain/tool-answers';
-import { readReply, toolRules } from '@/features/ai/domain/tools';
+import { readReply, toolRules, TOOLS } from '@/features/ai/domain/tools';
 import { gemini } from '@/lib/ai/gemini';
 import { toMicros } from '@/lib/money';
 
 const key = process.env.OSB_AI_KEY ?? '';
-const model = process.env.OSB_AI_MODEL ?? 'gemini-flash-latest';
+const model = process.env.OSB_AI_MODEL ?? 'gemini-flash-lite-latest';
 
 let seq = 0;
 
@@ -71,12 +71,14 @@ const settings = {
 };
 
 const used: string[] = [];
+const answers: string[] = [];
 
 /**
- * The free tier allows five requests a minute and a question may take three,
- * so the run paces itself rather than blaming the model for a quota.
+ * The free tier allows fifteen requests a minute on the lite model and a
+ * question may take three, so the run paces itself rather than blaming the
+ * model for a quota.
  */
-const PACE_MS = 20_000;
+const PACE_MS = 5_000;
 
 const paced = async (): Promise<void> => {
   await new Promise((wake) => setTimeout(wake, PACE_MS));
@@ -94,6 +96,7 @@ const ask = async (question: string, history: string = '') => {
         system,
         user: text,
         maxTokens: 800,
+        tools: TOOLS,
       });
 
       if (!result.ok)
@@ -106,7 +109,10 @@ const ask = async (question: string, history: string = '') => {
 
       used.push(reply.call.tool);
 
-      return runTool(reply.call, ledger, settings);
+      const answer = runTool(reply.call, ledger, settings);
+      answers.push(answer);
+
+      return answer;
     },
   });
 };
@@ -119,7 +125,14 @@ describe.if(key.length > 0)('the assistant against a live model', () => {
       system: [answerSystem('en'), toolRules()].join('\n\n'),
       user: 'How much did I spend on pizza?',
       maxTokens: 400,
+      tools: TOOLS,
     });
+
+    if (!result.ok) {
+      throw new Error(
+        `${result.error.kind}: ${result.error.detail ?? 'no detail'}`,
+      );
+    }
 
     expect(result.ok).toBe(true);
 
@@ -164,10 +177,17 @@ describe.if(key.length > 0)('the assistant against a live model', () => {
     expect(answer).not.toBeNull();
   }, 240_000);
 
-  it('writes nothing without being told to', async () => {
+  it('proposes a change rather than making one', async () => {
     used.length = 0;
-    await ask('Tidy up my categories, would you.');
+    answers.length = 0;
 
-    expect(used).not.toContain('categorise');
+    const before = JSON.stringify(ledger);
+    await ask('Put everything from Silpo into Groceries.');
+
+    expect(used).toContain('categorise');
+    expect(
+      answers.some((answer) => answer.includes('proposed for confirmation')),
+    ).toBe(true);
+    expect(JSON.stringify(ledger)).toBe(before);
   }, 240_000);
 });
