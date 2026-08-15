@@ -516,8 +516,6 @@
     "moneyColorDefault": "Màu bảng màu"
   },
   "ai": {
-    "privacy": "Riêng tư",
-    "privacyHint": "Chưa thêm khoá thì chẳng có gì được gửi đi đâu cả. Giọng nói được chuyển thành chữ ngay trên máy và âm thanh không bao giờ được tải lên.",
     "view": {
       "setup": "Thiết lập",
       "chat": "Trò chuyện"
@@ -532,16 +530,12 @@
     "entryPlaceholder": "cà phê 45 ở quán góc phố hôm qua",
     "thinking": "Đang nghĩ…",
     "askPlaceholder": "tháng trước tốn bao nhiêu cho ăn uống?",
-    "askPrivacy": "Rời khỏi thiết bị chỉ có câu hỏi của bạn và những gì trợ lý yêu cầu: tổng số cho khoảng thời gian bạn hỏi. Toàn bộ sổ vẫn ở đây.",
     "send": "Gửi",
     "check": "Kiểm lại",
     "chatEmpty": "Nói bạn đã tiêu gì, hoặc hỏi tiền đã đi đâu.",
     "modeAuto": "Tự động",
     "modeRead": "Đọc",
     "modeWrite": "Ghi",
-    "modeAutoHint": "Nó tự quyết định bạn đang ghi lại hay đang hỏi. Mỗi tin nhắn đều mang theo cả tên hạng mục lẫn bản tóm tắt chi tiêu.",
-    "modeReadHint": "Chỉ hỏi. Bản tóm tắt chi tiêu được gửi đi; không ghi lại gì cả.",
-    "modeWriteHint": "Chỉ giao dịch. Tên hạng mục và tài khoản của bạn được gửi đi; bản tóm tắt chi tiêu thì không.",
     "unknownTool": "Không có công cụ đó",
     "noAnswer": "Không có câu trả lời",
     "looking": "Đang xem sổ…",
@@ -643,7 +637,6 @@
     "connections": "Kết nối ngân hàng",
     "ai": "Trợ lý AI",
     "aiKey": "Khoá API Gemini",
-    "aiKeyHint": "Giữ trong kho khoá của máy. Không khoá nào đi kèm ứng dụng.",
     "about": "Giới thiệu",
     "version": "Phiên bản",
     "faq": "Câu hỏi thường gặp",

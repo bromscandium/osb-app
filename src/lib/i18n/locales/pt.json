@@ -522,8 +522,6 @@
     "moneyColorDefault": "Cor da paleta"
   },
   "ai": {
-    "privacy": "Privacidade",
-    "privacyHint": "Nada é enviado para lado nenhum até adicionar uma chave. A voz é transcrita no dispositivo e o áudio nunca é carregado.",
     "view": {
       "setup": "Definições",
       "chat": "Conversa"
@@ -538,16 +536,12 @@
     "entryPlaceholder": "café 45 no sítio da esquina ontem",
     "thinking": "A pensar…",
     "askPlaceholder": "quanto foi para comida no mês passado?",
-    "askPrivacy": "Do dispositivo sai a sua pergunta e apenas o que o assistente pediu: totais do período em causa. O livro inteiro fica aqui.",
     "send": "Enviar",
     "check": "Verificar",
     "chatEmpty": "Diga o que gastou, ou pergunte para onde foi.",
     "modeAuto": "Auto",
     "modeRead": "Leitura",
     "modeWrite": "Escrita",
-    "modeAutoHint": "Decide sozinho se está a registar algo ou a perguntar. Com cada mensagem saem os nomes das categorias e o resumo dos gastos.",
-    "modeReadHint": "Só perguntas. Sai o resumo dos gastos; nunca se regista nada.",
-    "modeWriteHint": "Só transações. Saem os nomes das suas categorias e contas; o resumo dos gastos não.",
     "unknownTool": "Não existe tal ferramenta",
     "noAnswer": "Não saiu daí uma resposta",
     "looking": "A ver no livro…",
@@ -657,7 +651,6 @@
     "connections": "Ligações bancárias",
     "ai": "Assistente de IA",
     "aiKey": "Chave da API Gemini",
-    "aiKeyHint": "Guardada no armazém de chaves do dispositivo. Nenhuma chave viaja com a aplicação.",
     "about": "Acerca",
     "version": "Versão",
     "faq": "Perguntas frequentes",

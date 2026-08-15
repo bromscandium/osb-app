@@ -525,8 +525,6 @@
     "moneyColorDefault": "Farba palety"
   },
   "ai": {
-    "privacy": "Súkromie",
-    "privacyHint": "Kým nepridáte kľúč, nikam sa nič neodosiela. Reč sa prepisuje v zariadení a zvuk sa nikdy nenahráva.",
     "view": {
       "setup": "Nastavenia",
       "chat": "Chat"
@@ -541,16 +539,12 @@
     "entryPlaceholder": "káva 45 v podniku na rohu včera",
     "thinking": "Rozmýšľa…",
     "askPlaceholder": "koľko šlo minulý mesiac na jedlo?",
-    "askPrivacy": "Zariadenie opúšťa tvoja otázka a len to, o čo asistent požiadal: súčty za obdobie, na ktoré si sa pýtal. Celá kniha zostáva tu.",
     "send": "Odoslať",
     "check": "Skontrolovať",
     "chatEmpty": "Povedz, čo si minul, alebo sa spýtaj, kam to šlo.",
     "modeAuto": "Auto",
     "modeRead": "Čítanie",
     "modeWrite": "Zápis",
-    "modeAutoHint": "Rozhodne samo, či niečo zapisuješ, alebo sa pýtaš. S každou správou idú von názvy kategórií aj súhrn výdavkov.",
-    "modeReadHint": "Len otázky. Ide von súhrn výdavkov; nič sa nezapisuje.",
-    "modeWriteHint": "Len transakcie. Idú von názvy tvojich kategórií a účtov; súhrn výdavkov nie.",
     "unknownTool": "Taký nástroj neexistuje",
     "noAnswer": "Nepodarilo sa odpovedať",
     "looking": "Pozerám sa do knihy…",
@@ -664,7 +658,6 @@
     "connections": "Bankové prepojenia",
     "ai": "Asistent AI",
     "aiKey": "Kľúč API Gemini",
-    "aiKeyHint": "Uložený v úložisku kľúčov zariadenia. Žiadny kľúč sa s aplikáciou nedodáva.",
     "about": "O aplikácii",
     "version": "Verzia",
     "faq": "Časté otázky",

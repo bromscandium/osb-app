@@ -522,8 +522,6 @@
     "moneyColorDefault": "Couleur de la palette"
   },
   "ai": {
-    "privacy": "Confidentialité",
-    "privacyHint": "Rien n’est envoyé nulle part tant que vous n’ajoutez pas de clé. La voix est transcrite sur l’appareil et l’audio n’est jamais téléversé.",
     "view": {
       "setup": "Réglages",
       "chat": "Discussion"
@@ -538,16 +536,12 @@
     "entryPlaceholder": "café 45 au bar du coin hier",
     "thinking": "Réflexion…",
     "askPlaceholder": "combien est parti en nourriture le mois dernier ?",
-    "askPrivacy": "Ce qui quitte l’appareil, c’est votre question et seulement ce que l’assistant a demandé : des totaux pour la période concernée. Le registre entier reste ici.",
     "send": "Envoyer",
     "check": "Vérifier",
     "chatEmpty": "Dites ce que vous avez dépensé, ou demandez où c’est parti.",
     "modeAuto": "Auto",
     "modeRead": "Lecture",
     "modeWrite": "Écriture",
-    "modeAutoHint": "Il décide seul si vous enregistrez quelque chose ou si vous posez une question. Chaque message emporte les noms de catégories et le résumé des dépenses.",
-    "modeReadHint": "Questions seulement. Le résumé des dépenses part ; rien n’est jamais enregistré.",
-    "modeWriteHint": "Transactions seulement. Les noms de vos catégories et comptes partent ; le résumé des dépenses non.",
     "unknownTool": "Cet outil n’existe pas",
     "noAnswer": "Aucune réponse n’en est sortie",
     "looking": "Je regarde dans le registre…",
@@ -657,7 +651,6 @@
     "connections": "Connexions bancaires",
     "ai": "Assistant IA",
     "aiKey": "Clé d’API Gemini",
-    "aiKeyHint": "Conservée dans le magasin de clés de l’appareil. Aucune clé n’est livrée avec l’application.",
     "about": "À propos",
     "version": "Version",
     "faq": "FAQ",

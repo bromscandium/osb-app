@@ -519,8 +519,6 @@
     "moneyColorDefault": "Paletta színe"
   },
   "ai": {
-    "privacy": "Adatvédelem",
-    "privacyHint": "Amíg nem adsz meg kulcsot, semmi nem megy sehová. A beszéd az eszközön alakul szöveggé, a hang soha nem töltődik fel.",
     "view": {
       "setup": "Beállítás",
       "chat": "Csevegés"
@@ -535,16 +533,12 @@
     "entryPlaceholder": "kávé 45 a sarki helyen tegnap",
     "thinking": "Gondolkodik…",
     "askPlaceholder": "mennyi ment ételre múlt hónapban?",
-    "askPrivacy": "Az eszközt a kérdésed hagyja el, és csak az, amit az asszisztens kért: összegek a kérdezett időszakra. A teljes főkönyv itt marad.",
     "send": "Küldés",
     "check": "Ellenőrzés",
     "chatEmpty": "Mondd el, mire költöttél, vagy kérdezd meg, hová ment.",
     "modeAuto": "Auto",
     "modeRead": "Olvasás",
     "modeWrite": "Írás",
-    "modeAutoHint": "Magától eldönti, hogy rögzítesz-e valamit vagy kérdezel. Minden üzenettel kimennek a kategórianevek és a költési összefoglaló is.",
-    "modeReadHint": "Csak kérdések. A költési összefoglaló kimegy; semmi nem rögzül.",
-    "modeWriteHint": "Csak tranzakciók. A kategóriáid és számláid nevei kimennek; a költési összefoglaló nem.",
     "unknownTool": "Nincs ilyen eszköz",
     "noAnswer": "Nem született válasz",
     "looking": "Megnézem a könyvben…",
@@ -650,7 +644,6 @@
     "connections": "Bankkapcsolatok",
     "ai": "MI-asszisztens",
     "aiKey": "Gemini API-kulcs",
-    "aiKeyHint": "Az eszköz kulcstárolójában marad. Az alkalmazással semmilyen kulcs nem utazik.",
     "about": "Névjegy",
     "version": "Verzió",
     "faq": "Gyakori kérdések",

@@ -519,8 +519,6 @@
     "moneyColorDefault": "Palettens färg"
   },
   "ai": {
-    "privacy": "Integritet",
-    "privacyHint": "Inget skickas någonstans förrän du lägger till en nyckel. Rösten görs om till text på enheten och ljudet laddas aldrig upp.",
     "view": {
       "setup": "Inställning",
       "chat": "Chatt"
@@ -535,16 +533,12 @@
     "entryPlaceholder": "kaffe 45 på stället i hörnet igår",
     "thinking": "Tänker…",
     "askPlaceholder": "hur mycket gick till mat förra månaden?",
-    "askPrivacy": "Det som lämnar enheten är din fråga och bara det assistenten bad om: summor för perioden du frågade om. Hela boken stannar här.",
     "send": "Skicka",
     "check": "Kolla",
     "chatEmpty": "Säg vad du gjort av med, eller fråga vart det tog vägen.",
     "modeAuto": "Auto",
     "modeRead": "Läsa",
     "modeWrite": "Skriva",
-    "modeAutoHint": "Den avgör själv om du bokför något eller frågar. Med varje meddelande går både kategorinamnen och utgiftssammanfattningen iväg.",
-    "modeReadHint": "Bara frågor. Utgiftssammanfattningen går iväg; inget bokförs någonsin.",
-    "modeWriteHint": "Bara transaktioner. Dina kategori- och kontonamn går iväg; utgiftssammanfattningen gör det inte.",
     "unknownTool": "Det finns inget sådant verktyg",
     "noAnswer": "Det blev inget svar",
     "looking": "Tittar i boken…",
@@ -650,7 +644,6 @@
     "connections": "Bankkopplingar",
     "ai": "AI-assistent",
     "aiKey": "Gemini API-nyckel",
-    "aiKeyHint": "Sparas i enhetens nyckelförvar. Ingen nyckel följer med appen.",
     "about": "Om",
     "version": "Version",
     "faq": "Vanliga frågor",

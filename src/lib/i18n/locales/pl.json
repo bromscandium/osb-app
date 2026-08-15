@@ -525,8 +525,6 @@
     "moneyColorDefault": "Kolor palety"
   },
   "ai": {
-    "privacy": "Prywatność",
-    "privacyHint": "Nic nigdzie nie wychodzi, dopóki nie dodasz klucza. Mowa jest zamieniana na tekst na urządzeniu, a dźwięk nigdy nie jest wysyłany.",
     "view": {
       "setup": "Ustawienia",
       "chat": "Czat"
@@ -541,16 +539,12 @@
     "entryPlaceholder": "kawa 45 w lokalu na rogu wczoraj",
     "thinking": "Myśli…",
     "askPlaceholder": "ile poszło na jedzenie w zeszłym miesiącu?",
-    "askPrivacy": "Urządzenie opuszcza twoje pytanie i tylko to, o co poprosił asystent: sumy za okres, o który pytałeś. Cała księga zostaje tutaj.",
     "send": "Wyślij",
     "check": "Sprawdź",
     "chatEmpty": "Powiedz, co wydałeś, albo zapytaj, dokąd poszło.",
     "modeAuto": "Auto",
     "modeRead": "Czytanie",
     "modeWrite": "Zapis",
-    "modeAutoHint": "Sam decyduje, czy coś zapisujesz, czy pytasz. Z każdą wiadomością wychodzą i nazwy kategorii, i podsumowanie wydatków.",
-    "modeReadHint": "Tylko pytania. Wychodzi podsumowanie wydatków; nic nie jest zapisywane.",
-    "modeWriteHint": "Tylko transakcje. Wychodzą nazwy Twoich kategorii i kont; podsumowanie wydatków nie.",
     "unknownTool": "Nie ma takiego narzędzia",
     "noAnswer": "Nie udało się uzyskać odpowiedzi",
     "looking": "Zaglądam do księgi…",
@@ -664,7 +658,6 @@
     "connections": "Połączenia bankowe",
     "ai": "Asystent AI",
     "aiKey": "Klucz API Gemini",
-    "aiKeyHint": "Trzymany w magazynie kluczy urządzenia. Żaden klucz nie jedzie razem z aplikacją.",
     "about": "O aplikacji",
     "version": "Wersja",
     "faq": "Częste pytania",

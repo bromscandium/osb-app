@@ -516,8 +516,6 @@
     "moneyColorDefault": "调色板颜色"
   },
   "ai": {
-    "privacy": "隐私",
-    "privacyHint": "在你填入密钥之前，什么都不会发出去。语音在设备上转成文字，音频从不上传。",
     "view": {
       "setup": "设置",
       "chat": "聊天"
@@ -532,16 +530,12 @@
     "entryPlaceholder": "昨天在街角那家喝咖啡 45",
     "thinking": "思考中…",
     "askPlaceholder": "上个月吃饭花了多少？",
-    "askPrivacy": "离开设备的只有你的问题，以及助手所请求的内容：你所问期间的合计。整本账目留在本机。",
     "send": "发送",
     "check": "去核对",
     "chatEmpty": "说说你花了什么，或者问问钱去哪了。",
     "modeAuto": "自动",
     "modeRead": "读取",
     "modeWrite": "记录",
-    "modeAutoHint": "它自己判断你是在记录还是在提问。每条消息都会把分类名称和支出摘要一起发出去。",
-    "modeReadHint": "只提问。会发出支出摘要；不会记录任何内容。",
-    "modeWriteHint": "只记录。会发出你的分类和账户名称；不发支出摘要。",
     "unknownTool": "没有这个工具",
     "noAnswer": "没有得到答案",
     "looking": "正在查账…",
@@ -643,7 +637,6 @@
     "connections": "银行连接",
     "ai": "AI 助手",
     "aiKey": "Gemini API 密钥",
-    "aiKeyHint": "存在设备的密钥库里。应用里不会带任何密钥。",
     "about": "关于",
     "version": "版本",
     "faq": "常见问题",

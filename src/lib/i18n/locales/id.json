@@ -516,8 +516,6 @@
     "moneyColorDefault": "Warna palet"
   },
   "ai": {
-    "privacy": "Privasi",
-    "privacyHint": "Tidak ada yang dikirim ke mana pun sampai Anda menambahkan kunci. Suara diubah menjadi teks di perangkat dan audio tidak pernah diunggah.",
     "view": {
       "setup": "Penyiapan",
       "chat": "Obrolan"
@@ -532,16 +530,12 @@
     "entryPlaceholder": "kopi 45 di tempat sudut jalan kemarin",
     "thinking": "Sedang berpikir…",
     "askPlaceholder": "berapa yang habis untuk makan bulan lalu?",
-    "askPrivacy": "Yang meninggalkan perangkat adalah pertanyaanmu dan hanya yang diminta asisten: total untuk periode yang kamu tanyakan. Seluruh buku tetap di sini.",
     "send": "Kirim",
     "check": "Periksa",
     "chatEmpty": "Sebutkan apa yang Anda belanjakan, atau tanyakan ke mana perginya.",
     "modeAuto": "Otomatis",
     "modeRead": "Baca",
     "modeWrite": "Tulis",
-    "modeAutoHint": "Ia sendiri memutuskan apakah Anda mencatat sesuatu atau bertanya. Setiap pesan membawa nama kategori sekaligus ringkasan pengeluaran.",
-    "modeReadHint": "Hanya pertanyaan. Ringkasan pengeluaran dikirim; tidak ada yang dicatat.",
-    "modeWriteHint": "Hanya transaksi. Nama kategori dan rekening Anda dikirim; ringkasan pengeluaran tidak.",
     "unknownTool": "Alat itu tidak ada",
     "noAnswer": "Tidak ada jawaban",
     "looking": "Melihat ke buku…",
@@ -643,7 +637,6 @@
     "connections": "Koneksi bank",
     "ai": "Asisten AI",
     "aiKey": "Kunci API Gemini",
-    "aiKeyHint": "Disimpan di brankas kunci perangkat. Tidak ada kunci yang ikut dalam aplikasi.",
     "about": "Tentang",
     "version": "Versi",
     "faq": "Tanya jawab",

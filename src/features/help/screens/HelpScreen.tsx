@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -6,7 +7,6 @@ import { SearchBar } from '@/components/choice/SearchBar';
 import { Icon } from '@/components/icons/Icon';
 import { BottomBar } from '@/components/layout/BottomBar';
 import { Screen } from '@/components/layout/Screen';
-import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { ArticleBody } from '@/features/help/components/ArticleBody';
@@ -54,7 +54,10 @@ const HelpScreen = () => {
   const { t } = useTranslation();
   const theme = useTheme();
   const [asked, setAsked] = useState('');
-  const [standing, setStanding] = useState<Standing | null>(null);
+  const { section: wanted } = useLocalSearchParams<{ section?: string }>();
+  const [standing, setStanding] = useState<Standing | null>(
+    wanted ? { sectionId: wanted, articleId: null } : null,
+  );
 
   const everything = useMemo<Searchable[]>(
     () =>
@@ -124,9 +127,11 @@ const HelpScreen = () => {
           className="flex-1"
           contentContainerClassName={LAYOUT.screen}
         >
-          {searching ? (
+          {article ? (
+            <ArticleBody source={article.body} marking={asked} />
+          ) : searching ? (
             <View className="flex-row gap-3">
-              <View className="w-28 gap-2">
+              <View className="flex-1 gap-3">
                 {HELP_SECTIONS.map((entry) => (
                   <HelpCard
                     key={entry.id}
@@ -138,24 +143,33 @@ const HelpScreen = () => {
                 ))}
               </View>
 
-              <View className="flex-1 gap-2">
+              <View className="aspect-square flex-1 rounded-xl border border-border bg-card">
                 {found.length === 0 ? (
-                  <Text variant="caption">{t('faq.nothingFound')}</Text>
+                  <View className="flex-1 items-center justify-center p-4">
+                    <Text variant="caption">{t('faq.nothingFound')}</Text>
+                  </View>
                 ) : (
-                  found.map((hit) => (
-                    <Card key={`${hit.sectionId}-${hit.articleId}`}>
-                      <Text variant="label">{hit.title}</Text>
-
-                      <ScrollView className="max-h-40 pt-1" nestedScrollEnabled>
-                        <ArticleBody source={hit.body} marking={asked} />
-                      </ScrollView>
-                    </Card>
-                  ))
+                  <ScrollView className="flex-1 p-3" nestedScrollEnabled>
+                    {found.map((hit) => (
+                      <Pressable
+                        key={`${hit.sectionId}-${hit.articleId}`}
+                        accessibilityRole="button"
+                        onPress={() => {
+                          setStanding({
+                            sectionId: hit.sectionId,
+                            articleId: hit.articleId,
+                          });
+                        }}
+                        className="py-2 active:opacity-70"
+                      >
+                        <Text variant="label">{hit.title}</Text>
+                        <Text variant="caption">{hit.summary}</Text>
+                      </Pressable>
+                    ))}
+                  </ScrollView>
                 )}
               </View>
             </View>
-          ) : article ? (
-            <ArticleBody source={article.body} />
           ) : section ? (
             <View>
               {section.articles.map((entry) => (

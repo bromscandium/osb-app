@@ -519,8 +519,6 @@
     "moneyColorDefault": "Paletkleur"
   },
   "ai": {
-    "privacy": "Privacy",
-    "privacyHint": "Er gaat nergens iets heen tot je een sleutel toevoegt. Spraak wordt op het toestel omgezet en audio wordt nooit geüpload.",
     "view": {
       "setup": "Instellen",
       "chat": "Chat"
@@ -535,16 +533,12 @@
     "entryPlaceholder": "koffie 45 in de tent op de hoek gisteren",
     "thinking": "Denkt na…",
     "askPlaceholder": "hoeveel ging er vorige maand naar eten?",
-    "askPrivacy": "Wat het toestel verlaat is je vraag en alleen wat de assistent opvroeg: totalen voor de gevraagde periode. Het hele grootboek blijft hier.",
     "send": "Sturen",
     "check": "Nakijken",
     "chatEmpty": "Zeg wat je hebt uitgegeven, of vraag waar het heen ging.",
     "modeAuto": "Auto",
     "modeRead": "Lezen",
     "modeWrite": "Schrijven",
-    "modeAutoHint": "Het beslist zelf of je iets vastlegt of iets vraagt. Bij elk bericht gaan zowel de categorienamen als het uitgavenoverzicht mee.",
-    "modeReadHint": "Alleen vragen. Het uitgavenoverzicht gaat mee; er wordt nooit iets vastgelegd.",
-    "modeWriteHint": "Alleen transacties. De namen van je categorieën en rekeningen gaan mee; het uitgavenoverzicht niet.",
     "unknownTool": "Zo’n hulpmiddel bestaat niet",
     "noAnswer": "Er kwam geen antwoord uit",
     "looking": "Ik kijk in het grootboek…",
@@ -650,7 +644,6 @@
     "connections": "Bankkoppelingen",
     "ai": "AI-assistent",
     "aiKey": "Gemini-API-sleutel",
-    "aiKeyHint": "Bewaard in de sleutelopslag van het toestel. Er gaat geen sleutel mee met de app.",
     "about": "Over",
     "version": "Versie",
     "faq": "Veelgestelde vragen",

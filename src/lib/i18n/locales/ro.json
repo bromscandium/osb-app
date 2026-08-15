@@ -522,8 +522,6 @@
     "moneyColorDefault": "Culoarea paletei"
   },
   "ai": {
-    "privacy": "Confidențialitate",
-    "privacyHint": "Nu se trimite nimic nicăieri până nu adaugi o cheie. Vocea se transcrie pe dispozitiv și sunetul nu se încarcă niciodată.",
     "view": {
       "setup": "Setări",
       "chat": "Chat"
@@ -538,16 +536,12 @@
     "entryPlaceholder": "cafea 45 la localul din colț ieri",
     "thinking": "Se gândește…",
     "askPlaceholder": "cât s-a dus pe mâncare luna trecută?",
-    "askPrivacy": "Dispozitivul îl părăsește întrebarea ta și doar ce a cerut asistentul: totaluri pentru perioada despre care ai întrebat. Tot registrul rămâne aici.",
     "send": "Trimite",
     "check": "Verifică",
     "chatEmpty": "Spune ce ai cheltuit sau întreabă unde s-a dus.",
     "modeAuto": "Auto",
     "modeRead": "Citire",
     "modeWrite": "Scriere",
-    "modeAutoHint": "Decide singur dacă înregistrezi ceva sau întrebi. Cu fiecare mesaj ies și numele categoriilor, și rezumatul cheltuielilor.",
-    "modeReadHint": "Doar întrebări. Iese rezumatul cheltuielilor; nu se înregistrează nimic.",
-    "modeWriteHint": "Doar tranzacții. Ies numele categoriilor și conturilor tale; rezumatul cheltuielilor nu.",
     "unknownTool": "Nu există un asemenea instrument",
     "noAnswer": "Nu a ieșit niciun răspuns",
     "looking": "Mă uit în registru…",
@@ -657,7 +651,6 @@
     "connections": "Conexiuni bancare",
     "ai": "Asistent IA",
     "aiKey": "Cheie API Gemini",
-    "aiKeyHint": "Păstrată în depozitul de chei al dispozitivului. Nicio cheie nu pleacă odată cu aplicația.",
     "about": "Despre",
     "version": "Versiune",
     "faq": "Întrebări frecvente",

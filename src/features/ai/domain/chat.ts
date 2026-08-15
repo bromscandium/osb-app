@@ -17,12 +17,6 @@ export const MODE_ICONS: Record<ChatMode, IconName> = {
   write: 'Pencil',
 };
 
-export const MODE_HINTS: Record<ChatMode, TranslationKey> = {
-  auto: 'ai.modeAutoHint',
-  read: 'ai.modeReadHint',
-  write: 'ai.modeWriteHint',
-};
-
 export const sendsDigest = (mode: ChatMode): boolean => mode !== 'write';
 
 export const sendsLedgerNames = (mode: ChatMode): boolean => mode !== 'read';

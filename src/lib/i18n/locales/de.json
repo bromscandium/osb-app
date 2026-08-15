@@ -519,8 +519,6 @@
     "moneyColorDefault": "Palettenfarbe"
   },
   "ai": {
-    "privacy": "Datenschutz",
-    "privacyHint": "Ohne Schlüssel wird nichts irgendwohin gesendet. Sprache wird auf dem Gerät umgewandelt, Audio wird nie hochgeladen.",
     "view": {
       "setup": "Einrichtung",
       "chat": "Chat"
@@ -535,16 +533,12 @@
     "entryPlaceholder": "kaffee 45 im laden an der ecke gestern",
     "thinking": "Denkt nach …",
     "askPlaceholder": "wie viel ging letzten monat für essen drauf?",
-    "askPrivacy": "Das Gerät verlässt deine Frage und nur das, worum der Assistent gebeten hat: Summen für den erfragten Zeitraum. Das ganze Buch bleibt hier.",
     "send": "Senden",
     "check": "Prüfen",
     "chatEmpty": "Sag, was du ausgegeben hast, oder frag, wohin es ging.",
     "modeAuto": "Auto",
     "modeRead": "Lesen",
     "modeWrite": "Schreiben",
-    "modeAutoHint": "Es entscheidet selbst, ob du etwas erfasst oder danach fragst. Mit jeder Nachricht gehen sowohl die Kategorienamen als auch die Ausgabenübersicht raus.",
-    "modeReadHint": "Nur Fragen. Die Ausgabenübersicht geht raus; erfasst wird nie etwas.",
-    "modeWriteHint": "Nur Buchungen. Ihre Kategorie- und Kontonamen gehen raus, die Ausgabenübersicht nicht.",
     "unknownTool": "So ein Werkzeug gibt es nicht",
     "noAnswer": "Keine Antwort zustande gekommen",
     "looking": "Sehe im Buch nach …",
@@ -650,7 +644,6 @@
     "connections": "Bankverbindungen",
     "ai": "KI-Assistent",
     "aiKey": "Gemini-API-Schlüssel",
-    "aiKeyHint": "Im Schlüsselspeicher des Geräts abgelegt. Kein Schlüssel wird mitgeliefert.",
     "about": "Über",
     "version": "Version",
     "faq": "Häufige Fragen",

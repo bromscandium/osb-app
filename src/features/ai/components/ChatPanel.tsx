@@ -444,7 +444,10 @@ export const ChatPanel = () => {
         )}
       >
         {pickingMode ? (
-          <View className="mb-2 self-end rounded-lg border border-border bg-card">
+          <View
+            style={{ position: 'absolute', bottom: '100%', right: 0 }}
+            className="mb-2 mr-4 rounded-lg border border-border bg-card"
+          >
             {chatModes.map((value) => (
               <Pressable
                 key={value}
@@ -469,14 +472,7 @@ export const ChatPanel = () => {
 
         <View className="flex-row items-end gap-2">
           <View className="flex-1">
-            <Input
-              value={said}
-              multiline
-              placeholder={t(
-                sendsDigest(mode) ? 'ai.askPlaceholder' : 'ai.entryPlaceholder',
-              )}
-              onChangeText={setSaid}
-            />
+            <Input value={said} multiline onChangeText={setSaid} />
           </View>
 
           <Button

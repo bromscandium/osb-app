@@ -516,8 +516,6 @@
     "moneyColorDefault": "팔레트 색"
   },
   "ai": {
-    "privacy": "개인정보",
-    "privacyHint": "키를 넣기 전까지는 아무것도 어디로도 가지 않습니다. 음성은 기기에서 글로 바뀌고, 소리는 결코 올라가지 않습니다.",
     "view": {
       "setup": "설정",
       "chat": "채팅"
@@ -532,16 +530,12 @@
     "entryPlaceholder": "어제 모퉁이 가게에서 커피 45",
     "thinking": "생각하는 중…",
     "askPlaceholder": "지난달 식비로 얼마 나갔지?",
-    "askPrivacy": "기기를 떠나는 것은 당신의 질문과 어시스턴트가 요청한 것뿐입니다. 물어본 기간의 합계만 나가고 장부 전체는 여기 남습니다.",
     "send": "보내기",
     "check": "확인하기",
     "chatEmpty": "무엇에 썼는지 말하거나, 어디로 갔는지 물어보세요.",
     "modeAuto": "자동",
     "modeRead": "읽기",
     "modeWrite": "쓰기",
-    "modeAutoHint": "기록하는 것인지 묻는 것인지 스스로 판단합니다. 모든 메시지에 분류 이름과 지출 요약이 함께 나갑니다.",
-    "modeReadHint": "질문만. 지출 요약이 나가고, 아무것도 기록되지 않습니다.",
-    "modeWriteHint": "거래만. 분류와 계좌 이름이 나가고, 지출 요약은 나가지 않습니다.",
     "unknownTool": "그런 도구는 없습니다",
     "noAnswer": "답을 얻지 못했습니다",
     "looking": "장부를 보는 중…",
@@ -643,7 +637,6 @@
     "connections": "은행 연결",
     "ai": "AI 도우미",
     "aiKey": "Gemini API 키",
-    "aiKeyHint": "기기의 키 저장소에 보관합니다. 앱에는 어떤 키도 함께 들어가지 않습니다.",
     "about": "정보",
     "version": "버전",
     "faq": "자주 묻는 질문",

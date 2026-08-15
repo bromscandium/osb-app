@@ -519,8 +519,6 @@
     "moneyColorDefault": "Palet rengi"
   },
   "ai": {
-    "privacy": "Gizlilik",
-    "privacyHint": "Bir anahtar eklemediğiniz sürece hiçbir şey hiçbir yere gitmez. Ses cihazda yazıya çevrilir ve hiçbir zaman yüklenmez.",
     "view": {
       "setup": "Kurulum",
       "chat": "Sohbet"
@@ -535,16 +533,12 @@
     "entryPlaceholder": "kahve 45 köşedeki yerde dün",
     "thinking": "Düşünüyor…",
     "askPlaceholder": "geçen ay yemeğe ne kadar gitti?",
-    "askPrivacy": "Cihazdan çıkan şey sorunuz ve yalnızca asistanın istediğidir: sorduğunuz döneme ait toplamlar. Defterin tamamı burada kalır.",
     "send": "Gönder",
     "check": "Kontrol et",
     "chatEmpty": "Ne harcadığını söyle ya da nereye gittiğini sor.",
     "modeAuto": "Oto",
     "modeRead": "Okuma",
     "modeWrite": "Yazma",
-    "modeAutoHint": "Bir şey kaydettiğini mi yoksa sorduğunu mu kendisi anlar. Her mesajla hem kategori adları hem harcama özeti dışarı çıkar.",
-    "modeReadHint": "Yalnızca sorular. Harcama özeti çıkar; hiçbir şey kaydedilmez.",
-    "modeWriteHint": "Yalnızca işlemler. Kategori ve hesap adların çıkar; harcama özeti çıkmaz.",
     "unknownTool": "Böyle bir araç yok",
     "noAnswer": "Bir yanıt çıkmadı",
     "looking": "Deftere bakıyorum…",
@@ -650,7 +644,6 @@
     "connections": "Banka bağlantıları",
     "ai": "Yapay zekâ yardımcısı",
     "aiKey": "Gemini API anahtarı",
-    "aiKeyHint": "Cihazın anahtar deposunda tutulur. Uygulamayla hiçbir anahtar gelmez.",
     "about": "Hakkında",
     "version": "Sürüm",
     "faq": "Sık sorulanlar",
