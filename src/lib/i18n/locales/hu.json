@@ -883,7 +883,8 @@
     "errorMalformed": "A szolgáltatás olvashatatlan választ adott",
     "errorUnsupported": "Ezt ez a szolgáltatás még nem tudja",
     "sealedWarning": "A másolat pontosan úgy megy fel, ahogy az eszközön van. Állíts be előbb mentési jelszót, és titkosítva megy fel; anélkül olvashatóan megy.",
-    "sealedGood": "A másolatok a mentési jelszavaddal titkosítódnak, mielőtt elhagyják az eszközt."
+    "sealedGood": "A másolatok a mentési jelszavaddal titkosítódnak, mielőtt elhagyják az eszközt.",
+    "hintOnedrive": "Illessz be egy OneDrive hozzáférési tokent."
   },
   "apiKeys": {
     "banking": "Bank",

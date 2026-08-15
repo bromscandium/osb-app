@@ -883,7 +883,8 @@
     "errorMalformed": "The service replied with something unreadable",
     "errorUnsupported": "This service cannot do that yet",
     "sealedWarning": "A copy goes up exactly as it is on the device. Set a backup password first and it goes up sealed; without one, it goes up readable.",
-    "sealedGood": "Copies are sealed with your backup password before they leave the device."
+    "sealedGood": "Copies are sealed with your backup password before they leave the device.",
+    "hintOnedrive": "Paste a OneDrive access token."
   },
   "apiKeys": {
     "banking": "Banking",

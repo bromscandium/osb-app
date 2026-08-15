@@ -883,7 +883,8 @@
     "errorMalformed": "De dienst antwoordde met iets onleesbaars",
     "errorUnsupported": "Dat kan deze dienst nog niet",
     "sealedWarning": "Een kopie gaat er precies zo heen als ze op het toestel staat. Stel eerst een back-upwachtwoord in en ze gaat versleuteld; zonder gaat ze leesbaar.",
-    "sealedGood": "Kopieën worden met je back-upwachtwoord versleuteld voordat ze het toestel verlaten."
+    "sealedGood": "Kopieën worden met je back-upwachtwoord versleuteld voordat ze het toestel verlaten.",
+    "hintOnedrive": "Plak een OneDrive-toegangstoken."
   },
   "apiKeys": {
     "banking": "Bankieren",

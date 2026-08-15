@@ -883,7 +883,8 @@
     "errorMalformed": "Der Dienst hat etwas Unlesbares geantwortet",
     "errorUnsupported": "Das kann dieser Dienst noch nicht",
     "sealedWarning": "Eine Kopie geht genau so hoch, wie sie auf dem Gerät liegt. Setzen Sie zuerst ein Backup-Passwort, dann geht sie verschlüsselt hoch; ohne eines geht sie lesbar hoch.",
-    "sealedGood": "Kopien werden mit Ihrem Backup-Passwort verschlüsselt, bevor sie das Gerät verlassen."
+    "sealedGood": "Kopien werden mit Ihrem Backup-Passwort verschlüsselt, bevor sie das Gerät verlassen.",
+    "hintOnedrive": "Füge ein OneDrive-Zugriffstoken ein."
   },
   "apiKeys": {
     "banking": "Banking",

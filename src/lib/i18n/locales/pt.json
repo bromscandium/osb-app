@@ -893,7 +893,8 @@
     "errorMalformed": "O serviço respondeu com algo ilegível",
     "errorUnsupported": "Este serviço ainda não sabe fazer isso",
     "sealedWarning": "Uma cópia sobe exatamente como está no dispositivo. Defina primeiro uma palavra-passe das cópias e sobe cifrada; sem ela, sobe legível.",
-    "sealedGood": "As cópias são cifradas com a sua palavra-passe das cópias antes de saírem do dispositivo."
+    "sealedGood": "As cópias são cifradas com a sua palavra-passe das cópias antes de saírem do dispositivo.",
+    "hintOnedrive": "Cola um token de acesso do OneDrive."
   },
   "apiKeys": {
     "banking": "Banca",

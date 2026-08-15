@@ -883,7 +883,8 @@
     "errorMalformed": "Tjänsten svarade med något oläsligt",
     "errorUnsupported": "Det klarar den här tjänsten inte än",
     "sealedWarning": "En kopia går upp precis som den ligger på enheten. Sätt ett säkerhetskopielösenord först, så går den upp krypterad; utan går den upp läsbar.",
-    "sealedGood": "Kopior krypteras med ditt säkerhetskopielösenord innan de lämnar enheten."
+    "sealedGood": "Kopior krypteras med ditt säkerhetskopielösenord innan de lämnar enheten.",
+    "hintOnedrive": "Klistra in en OneDrive-åtkomsttoken."
   },
   "apiKeys": {
     "banking": "Bank",

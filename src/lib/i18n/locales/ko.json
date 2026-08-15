@@ -873,7 +873,8 @@
     "errorMalformed": "서비스가 읽을 수 없는 것을 응답했습니다",
     "errorUnsupported": "이 서비스는 아직 그것을 못 합니다",
     "sealedWarning": "사본은 기기에 있는 그대로 올라갑니다. 백업 비밀번호를 먼저 정하면 암호화되어 올라가고, 없으면 읽을 수 있는 채로 올라갑니다.",
-    "sealedGood": "사본은 기기를 떠나기 전에 백업 비밀번호로 암호화됩니다."
+    "sealedGood": "사본은 기기를 떠나기 전에 백업 비밀번호로 암호화됩니다.",
+    "hintOnedrive": "OneDrive 액세스 토큰을 붙여넣으세요."
   },
   "apiKeys": {
     "banking": "뱅킹",

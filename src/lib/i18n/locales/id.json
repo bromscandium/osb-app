@@ -873,7 +873,8 @@
     "errorMalformed": "Layanan menjawab dengan sesuatu yang tak terbaca",
     "errorUnsupported": "Layanan ini belum bisa melakukannya",
     "sealedWarning": "Salinan naik persis seperti keadaannya di perangkat. Tetapkan kata sandi cadangan lebih dulu maka ia naik terenkripsi; tanpa itu ia naik dalam keadaan terbaca.",
-    "sealedGood": "Salinan dienkripsi dengan kata sandi cadangan Anda sebelum meninggalkan perangkat."
+    "sealedGood": "Salinan dienkripsi dengan kata sandi cadangan Anda sebelum meninggalkan perangkat.",
+    "hintOnedrive": "Tempel token akses OneDrive."
   },
   "apiKeys": {
     "banking": "Perbankan",

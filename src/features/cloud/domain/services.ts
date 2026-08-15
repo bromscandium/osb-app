@@ -1,13 +1,5 @@
 import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
-import { dropbox } from '@/lib/cloud/dropbox';
-import { webdav } from '@/lib/cloud/webdav';
-import type { CloudProvider } from '@/lib/cloud/types';
-
-export const cloudProviders: readonly CloudProvider[] = [webdav, dropbox];
-
-export const cloudProviderById = (id: string | null): CloudProvider | null =>
-  cloudProviders.find((provider) => provider.id === id) ?? null;
 
 export interface CloudService {
   id: string;
@@ -18,6 +10,27 @@ export interface CloudService {
 }
 
 export const cloudServices: readonly CloudService[] = [
+  {
+    id: 'gdrive',
+    name: 'Google Drive',
+    providerId: 'gdrive',
+    icon: 'Cloud',
+    hintKey: 'cloud.hintDrive',
+  },
+  {
+    id: 'dropbox',
+    name: 'Dropbox',
+    providerId: 'dropbox',
+    icon: 'Cloud',
+    hintKey: 'cloud.hintDropbox',
+  },
+  {
+    id: 'onedrive',
+    name: 'OneDrive',
+    providerId: 'onedrive',
+    icon: 'Cloud',
+    hintKey: 'cloud.hintOnedrive',
+  },
   {
     id: 'webdav',
     name: 'WebDAV',
@@ -31,20 +44,6 @@ export const cloudServices: readonly CloudService[] = [
     providerId: 'webdav',
     icon: 'Cloud',
     hintKey: 'cloud.hintNextcloud',
-  },
-  {
-    id: 'dropbox',
-    name: 'Dropbox',
-    providerId: 'dropbox',
-    icon: 'Cloud',
-    hintKey: 'cloud.hintDropbox',
-  },
-  {
-    id: 'gdrive',
-    name: 'Google Drive',
-    providerId: null,
-    icon: 'Cloud',
-    hintKey: 'cloud.hintDrive',
   },
 ];
 

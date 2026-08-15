@@ -903,7 +903,8 @@
     "errorMalformed": "Služba odpověděla něčím nečitelným",
     "errorUnsupported": "To tato služba zatím neumí",
     "sealedWarning": "Kopie jde nahoru přesně taková, jaká leží na zařízení. Nastavte nejprve heslo záloh a půjde zašifrovaná; bez hesla půjde čitelná.",
-    "sealedGood": "Kopie se šifrují vaším heslem záloh ještě před tím, než opustí zařízení."
+    "sealedGood": "Kopie se šifrují vaším heslem záloh ještě před tím, než opustí zařízení.",
+    "hintOnedrive": "Vložte přístupový token OneDrive."
   },
   "apiKeys": {
     "banking": "Bankovnictví",

@@ -1,7 +1,8 @@
+import { cloudProviderById } from '@/features/cloud/domain/providers';
 import { backupBundle, listBackups } from '@/features/data/domain/backups';
 import type { ProviderFailure } from '@/lib/providers/types';
 import type { TranslationKey } from '@/lib/i18n/keys';
-import { cloudProviderById, cloudServiceById } from './services';
+import { cloudServiceById } from './services';
 import { markUploaded, readLink, uploadsAutomatically } from './link';
 
 export const CLOUD_FAILURES: Record<ProviderFailure, TranslationKey> = {

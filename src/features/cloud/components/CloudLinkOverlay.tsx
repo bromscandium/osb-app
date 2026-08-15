@@ -1,3 +1,4 @@
+import { cloudProviderById } from '@/features/cloud/domain/providers';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -11,10 +12,7 @@ import { useToast } from '@/components/overlays/Toast';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { holdLink } from '@/features/cloud/domain/link';
-import {
-  cloudProviderById,
-  type CloudService,
-} from '@/features/cloud/domain/services';
+import { type CloudService } from '@/features/cloud/domain/services';
 import { CLOUD_FAILURES } from '@/features/cloud/domain/upload';
 
 interface Props {

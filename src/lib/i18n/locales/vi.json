@@ -873,7 +873,8 @@
     "errorMalformed": "Dịch vụ trả lời bằng thứ không đọc được",
     "errorUnsupported": "Dịch vụ này chưa làm được điều đó",
     "sealedWarning": "Bản sao đi lên đúng như nó đang nằm trên thiết bị. Hãy đặt mật khẩu sao lưu trước thì nó sẽ đi lên ở dạng mã hoá; không có mật khẩu thì nó đi lên ở dạng đọc được.",
-    "sealedGood": "Bản sao được mã hoá bằng mật khẩu sao lưu của bạn trước khi rời thiết bị."
+    "sealedGood": "Bản sao được mã hoá bằng mật khẩu sao lưu của bạn trước khi rời thiết bị.",
+    "hintOnedrive": "Dán mã truy cập OneDrive."
   },
   "apiKeys": {
     "banking": "Ngân hàng",

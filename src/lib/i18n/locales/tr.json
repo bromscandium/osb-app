@@ -883,7 +883,8 @@
     "errorMalformed": "Hizmet okunamayan bir şeyle yanıt verdi",
     "errorUnsupported": "Bu hizmet bunu henüz yapamıyor",
     "sealedWarning": "Kopya cihazda nasıl duruyorsa tam öyle gider. Önce bir yedek parolası belirleyin, şifreli gitsin; parolasız okunabilir gider.",
-    "sealedGood": "Kopyalar cihazdan ayrılmadan önce yedek parolanızla şifrelenir."
+    "sealedGood": "Kopyalar cihazdan ayrılmadan önce yedek parolanızla şifrelenir.",
+    "hintOnedrive": "Bir OneDrive erişim belirteci yapıştırın."
   },
   "apiKeys": {
     "banking": "Bankacılık",

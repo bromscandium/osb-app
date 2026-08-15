@@ -893,7 +893,8 @@
     "errorMalformed": "Serviciul a răspuns cu ceva ilizibil",
     "errorUnsupported": "Serviciul acesta încă nu poate face asta",
     "sealedWarning": "O copie urcă exact așa cum stă pe dispozitiv. Setează întâi o parolă a copiilor și va urca criptată; fără ea, urcă lizibilă.",
-    "sealedGood": "Copiile sunt criptate cu parola ta a copiilor de siguranță înainte să părăsească dispozitivul."
+    "sealedGood": "Copiile sunt criptate cu parola ta a copiilor de siguranță înainte să părăsească dispozitivul.",
+    "hintOnedrive": "Lipește un token de acces OneDrive."
   },
   "apiKeys": {
     "banking": "Bancar",

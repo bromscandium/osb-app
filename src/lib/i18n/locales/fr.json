@@ -893,7 +893,8 @@
     "errorMalformed": "Le service a répondu quelque chose d’illisible",
     "errorUnsupported": "Ce service ne sait pas encore faire ça",
     "sealedWarning": "Une copie part exactement telle qu’elle est sur l’appareil. Définissez d’abord un mot de passe de sauvegarde et elle partira chiffrée ; sans lui, elle part lisible.",
-    "sealedGood": "Les copies sont chiffrées avec votre mot de passe de sauvegarde avant de quitter l’appareil."
+    "sealedGood": "Les copies sont chiffrées avec votre mot de passe de sauvegarde avant de quitter l’appareil.",
+    "hintOnedrive": "Collez un jeton d'accès OneDrive."
   },
   "apiKeys": {
     "banking": "Banque",

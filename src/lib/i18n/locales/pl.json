@@ -903,7 +903,8 @@
     "errorMalformed": "Usługa odpowiedziała czymś nieczytelnym",
     "errorUnsupported": "Ta usługa jeszcze tego nie potrafi",
     "sealedWarning": "Kopia idzie tam dokładnie taka, jaka leży na urządzeniu. Ustaw najpierw hasło kopii zapasowych, a pójdzie zaszyfrowana; bez hasła pójdzie czytelna.",
-    "sealedGood": "Kopie są szyfrowane Twoim hasłem kopii zapasowych, zanim opuszczą urządzenie."
+    "sealedGood": "Kopie są szyfrowane Twoim hasłem kopii zapasowych, zanim opuszczą urządzenie.",
+    "hintOnedrive": "Wklej token dostępu OneDrive."
   },
   "apiKeys": {
     "banking": "Bankowość",

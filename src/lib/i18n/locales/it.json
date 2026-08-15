@@ -893,7 +893,8 @@
     "errorMalformed": "Il servizio ha risposto con qualcosa di illeggibile",
     "errorUnsupported": "Questo servizio non sa ancora farlo",
     "sealedWarning": "Una copia parte esattamente com’è sul dispositivo. Imposta prima una password dei backup e partirà cifrata; senza, parte leggibile.",
-    "sealedGood": "Le copie vengono cifrate con la tua password dei backup prima di lasciare il dispositivo."
+    "sealedGood": "Le copie vengono cifrate con la tua password dei backup prima di lasciare il dispositivo.",
+    "hintOnedrive": "Incolla un token di accesso OneDrive."
   },
   "apiKeys": {
     "banking": "Banca",

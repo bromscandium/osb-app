@@ -873,7 +873,8 @@
     "errorMalformed": "该服务返回了无法读取的内容",
     "errorUnsupported": "这项服务暂时做不到",
     "sealedWarning": "副本会原样上传，与它在设备上的状态一致。先设置备份密码，它就会加密后上传；没有密码，它上传时是可读的。",
-    "sealedGood": "副本在离开设备之前会用你的备份密码加密。"
+    "sealedGood": "副本在离开设备之前会用你的备份密码加密。",
+    "hintOnedrive": "粘贴 OneDrive 访问令牌。"
   },
   "apiKeys": {
     "banking": "银行",
