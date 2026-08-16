@@ -32,6 +32,7 @@ import {
   unlinkAccount,
 } from '@/lib/db/repositories/connections';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { reasonFor } from '@/lib/errors';
 import type { ExternalAccount } from '@/lib/providers/types';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
@@ -266,10 +267,7 @@ export const ConnectionCard = ({ connection }: Props) => {
             () => toast(t('connections.linked'), 'success'),
             (error: unknown) =>
               toast(
-                [
-                  t('connections.linkFailed'),
-                  error instanceof Error ? error.message : null,
-                ]
+                [t('connections.linkFailed'), reasonFor(error)]
                   .filter(Boolean)
                   .join(' · '),
                 'error',
