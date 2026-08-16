@@ -111,7 +111,6 @@
     "splitEnable": "Розділити транзакцію",
     "splitAdd": "Додати частину",
     "splitPart": "Частина {{index}}",
-    "splitBalanced": "Частини сходяться.",
     "splitRemaining": "Залишилося розподілити {{amount}}",
     "filterTransfers": "Переказ на",
     "time": "Час",
@@ -161,7 +160,8 @@
     "suggestItems": "Пропонувати позиції",
     "fillsTitle": "Що підставляти",
     "more": "Більше",
-    "splitEven": "Порівну"
+    "splitEven": "Порівну",
+    "fromLast": "Починати з останньої транзакції"
   },
   "accounts": {
     "title": "Рахунки",

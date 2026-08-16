@@ -297,7 +297,12 @@ export const duplicateTransaction = async (
 export const createSplitTransaction = async (
   values: TransactionValues,
   payeeName: string | null,
-  parts: readonly { categoryId: string | null; amount: Micros; note: string }[],
+  parts: readonly {
+    categoryId: string | null;
+    accountId: string | null;
+    amount: Micros;
+    note: string;
+  }[],
   table: RateTable | null,
   baseCurrency: string,
 ): Promise<string> => {
@@ -308,14 +313,19 @@ export const createSplitTransaction = async (
   const rows: NewTransaction[] = [];
   for (const part of parts) {
     const amount = microsFromRaw(sign * Math.abs(Number(part.amount)));
+    const accountId = part.accountId ?? values.accountId;
     rows.push({
       id: newId(),
       type: values.type,
       amount,
-      ...(await heldAmounts({ ...values, amount }, table, baseCurrency)),
+      ...(await heldAmounts(
+        { ...values, amount, accountId },
+        table,
+        baseCurrency,
+      )),
       currency: values.currency,
       occurredAt: values.occurredAt,
-      accountId: values.accountId,
+      accountId,
       counterAccountId: values.counterAccountId,
       categoryId: part.categoryId,
       payeeId,

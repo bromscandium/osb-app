@@ -111,7 +111,6 @@
     "splitEnable": "この取引を分割する",
     "splitAdd": "内訳を追加",
     "splitPart": "内訳 {{index}}",
-    "splitBalanced": "内訳が合っています。",
     "splitRemaining": "残り {{amount}} が未割当",
     "filterTransfers": "振替先",
     "time": "時刻",
@@ -161,7 +160,8 @@
     "suggestItems": "品目を提案",
     "fillsTitle": "何を埋めるか",
     "more": "その他",
-    "splitEven": "均等に"
+    "splitEven": "均等に",
+    "fromLast": "直前の取引から始める"
   },
   "accounts": {
     "title": "口座",

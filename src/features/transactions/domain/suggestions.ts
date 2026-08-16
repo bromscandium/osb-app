@@ -1,5 +1,7 @@
 export interface PastTransaction {
+  id: string;
   payeeName: string | null;
+  note: string | null;
   amount: number;
   currency: string;
   accountId: string | null;
@@ -8,7 +10,9 @@ export interface PastTransaction {
 }
 
 export interface Suggestion {
+  id: string;
   name: string;
+  note: string | null;
   amount: number;
   currency: string;
   accountId: string | null;
@@ -69,7 +73,9 @@ export const suggestionsFor = (
       );
 
       return {
+        id: newest.id,
         name,
+        note: newest.note,
         amount: Math.abs(newest.amount),
         currency: newest.currency,
         accountId: commonest(held.map((row) => row.accountId)),

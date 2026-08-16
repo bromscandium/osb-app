@@ -190,14 +190,30 @@ export const ConnectionCard = ({ connection }: Props) => {
           : t('connections.linkAccountsHint')
       }
       action={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('connections.disconnect')}
-          onPress={() => setRemoving(true)}
-          className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
-        >
-          <Icon name="Trash2" size={18} color={theme.destructive} />
-        </Pressable>
+        <View className="flex-row items-center">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('connections.loadAccounts')}
+            disabled={busy}
+            onPress={() => void load()}
+            className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon
+              name="RefreshCw"
+              size={18}
+              color={busy ? theme.mutedForeground : theme.foreground}
+            />
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('connections.disconnect')}
+            onPress={() => setRemoving(true)}
+            className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon name="Trash2" size={18} color={theme.destructive} />
+          </Pressable>
+        </View>
       }
     >
       <View className="flex-row items-center gap-2 pb-1">

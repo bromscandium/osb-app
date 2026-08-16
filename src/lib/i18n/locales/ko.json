@@ -111,7 +111,6 @@
     "splitEnable": "이 거래를 나누기",
     "splitAdd": "부분 추가",
     "splitPart": "부분 {{index}}",
-    "splitBalanced": "나눈 합이 맞습니다.",
     "splitRemaining": "{{amount}} 남았습니다",
     "filterTransfers": "이체 대상",
     "time": "시각",
@@ -161,7 +160,8 @@
     "suggestItems": "항목 제안",
     "fillsTitle": "무엇을 채울지",
     "more": "더 보기",
-    "splitEven": "균등"
+    "splitEven": "균등",
+    "fromLast": "마지막 거래에서 시작"
   },
   "accounts": {
     "title": "계정",

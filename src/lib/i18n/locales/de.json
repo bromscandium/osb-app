@@ -111,7 +111,6 @@
     "splitEnable": "Diese Buchung aufteilen",
     "splitAdd": "Teil hinzufügen",
     "splitPart": "Teil {{index}}",
-    "splitBalanced": "Die Teile ergeben den Betrag.",
     "splitRemaining": "{{amount}} noch zuzuordnen",
     "filterTransfers": "Umgebucht auf",
     "time": "Uhrzeit",
@@ -161,7 +160,8 @@
     "suggestItems": "Positionen vorschlagen",
     "fillsTitle": "Was übernommen wird",
     "more": "Mehr",
-    "splitEven": "Gleichmäßig"
+    "splitEven": "Gleichmäßig",
+    "fromLast": "Mit der letzten Transaktion beginnen"
   },
   "accounts": {
     "title": "Konten",

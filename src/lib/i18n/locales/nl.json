@@ -111,7 +111,6 @@
     "splitEnable": "Deze boeking splitsen",
     "splitAdd": "Deel toevoegen",
     "splitPart": "Deel {{index}}",
-    "splitBalanced": "De delen kloppen.",
     "splitRemaining": "Nog {{amount}} toe te wijzen",
     "filterTransfers": "Overgeboekt naar",
     "time": "Tijd",
@@ -161,7 +160,8 @@
     "suggestItems": "Items voorstellen",
     "fillsTitle": "Wat wordt ingevuld",
     "more": "Meer",
-    "splitEven": "Gelijk"
+    "splitEven": "Gelijk",
+    "fromLast": "Begin bij de laatste transactie"
   },
   "accounts": {
     "title": "Rekeningen",

@@ -111,7 +111,6 @@
     "splitEnable": "Suddividi questo movimento",
     "splitAdd": "Aggiungi una parte",
     "splitPart": "Parte {{index}}",
-    "splitBalanced": "Le parti tornano.",
     "splitRemaining": "Restano {{amount}} da assegnare",
     "filterTransfers": "Girato su",
     "time": "Ora",
@@ -161,7 +160,8 @@
     "suggestItems": "Suggerisci voci",
     "fillsTitle": "Cosa viene compilato",
     "more": "Altro",
-    "splitEven": "In parti uguali"
+    "splitEven": "In parti uguali",
+    "fromLast": "Parti dall’ultima transazione"
   },
   "accounts": {
     "title": "Conti",

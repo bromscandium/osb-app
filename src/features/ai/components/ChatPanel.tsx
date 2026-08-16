@@ -10,12 +10,12 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
+import { Segmented } from '@/components/choice/Segmented';
 import { LAYOUT } from '@/config/spacing';
 import { readReady } from '@/features/ai/domain/choice';
 import {
   chatModes,
   draftSummary,
-  MODE_ICONS,
   MODE_LABELS,
   sendsDigest,
   type ChatMode,
@@ -74,14 +74,13 @@ export const ChatPanel = () => {
   const table = useRatesStore((store) => store.table);
 
   const [mode, setMode] = useState<ChatMode>('read');
-  const [pickingMode, setPickingMode] = useState(false);
   const [said, setSaid] = useState('');
   const [busy, setBusy] = useState(false);
   const messages = useChatStore((state) => state.messages);
   const setMessages = useChatStore((state) => state.setMessages);
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollView>(null);
-  const { height: keyboardHeight, room } = useKeyboardLift(0);
+  const { height: keyboardHeight, room } = useKeyboardLift(12);
 
   useEffect(() => {
     Keyboard.dismiss();
@@ -328,49 +327,16 @@ export const ChatPanel = () => {
 
   return (
     <View className="flex-1">
-      <View className={cn('flex-row pb-2', LAYOUT.screenX)}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t(MODE_LABELS[mode])}
-          onPress={() => setPickingMode((was) => !was)}
-          className="flex-row items-center gap-2 rounded-full border border-border bg-card px-3 py-2 active:opacity-70"
-        >
-          <Icon name={MODE_ICONS[mode]} size={16} color={theme.primary} />
-          <Text variant="label">{t(MODE_LABELS[mode])}</Text>
-          <Icon name="ChevronDown" size={16} color={theme.mutedForeground} />
-        </Pressable>
+      <View className={cn('pb-2', LAYOUT.screenX)}>
+        <Segmented
+          value={mode}
+          onChange={(value) => setMode(value)}
+          options={chatModes.map((value) => ({
+            value,
+            label: t(MODE_LABELS[value]),
+          }))}
+        />
       </View>
-
-      {pickingMode ? (
-        <View className={cn('pb-2', LAYOUT.screenX)}>
-          <View className="self-start rounded-lg border border-border bg-card">
-            {chatModes.map((value) => (
-              <Pressable
-                key={value}
-                accessibilityRole="button"
-                accessibilityState={{ selected: value === mode }}
-                onPress={() => {
-                  setMode(value);
-                  setPickingMode(false);
-                }}
-                className="flex-row items-center gap-2 px-4 py-3 active:opacity-70"
-              >
-                <Icon
-                  name={MODE_ICONS[value]}
-                  size={16}
-                  color={value === mode ? theme.primary : theme.mutedForeground}
-                />
-                <Text
-                  variant="label"
-                  tone={value === mode ? 'primary' : undefined}
-                >
-                  {t(MODE_LABELS[value])}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-        </View>
-      ) : null}
 
       <ScrollView
         ref={scroller}
@@ -517,11 +483,30 @@ export const ChatPanel = () => {
             />
           </View>
 
-          <Button
-            label={busy ? t('ai.thinking') : t('ai.send')}
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('ai.send')}
             disabled={busy || said.trim().length === 0}
             onPress={() => void send()}
-          />
+            className={cn(
+              'h-13 w-13 items-center justify-center rounded-lg active:opacity-70',
+              busy || said.trim().length === 0 ? 'bg-muted' : 'bg-primary',
+            )}
+          >
+            {busy ? (
+              <Loader size={20} />
+            ) : (
+              <Icon
+                name="SendHorizontal"
+                size={20}
+                color={
+                  said.trim().length === 0
+                    ? theme.mutedForeground
+                    : theme.background
+                }
+              />
+            )}
+          </Pressable>
         </View>
       </Animated.View>
 

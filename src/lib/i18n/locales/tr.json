@@ -111,7 +111,6 @@
     "splitEnable": "Bu işlemi böl",
     "splitAdd": "Parça ekle",
     "splitPart": "{{index}}. parça",
-    "splitBalanced": "Parçalar tutuyor.",
     "splitRemaining": "Dağıtılacak {{amount}} kaldı",
     "filterTransfers": "Şuraya aktarıldı",
     "time": "Saat",
@@ -161,7 +160,8 @@
     "suggestItems": "Kalem öner",
     "fillsTitle": "Ne doldurulsun",
     "more": "Daha fazla",
-    "splitEven": "Eşit"
+    "splitEven": "Eşit",
+    "fromLast": "Son işlemden başla"
   },
   "accounts": {
     "title": "Hesaplar",

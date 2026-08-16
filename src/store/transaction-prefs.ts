@@ -5,46 +5,55 @@ import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 const KEYS = {
   suggestItems: 'transactions.suggestItems',
   fillsAmount: 'transactions.fillsAmount',
+  fillsCurrency: 'transactions.fillsCurrency',
   fillsAccount: 'transactions.fillsAccount',
   fillsCategory: 'transactions.fillsCategory',
+  fillsNote: 'transactions.fillsNote',
+  fillsTags: 'transactions.fillsTags',
+  fromLast: 'transactions.fromLast',
 } as const;
 
-interface TransactionPrefsState {
+export type TransactionPref = keyof typeof KEYS;
+
+const DEFAULTS: Record<TransactionPref, boolean> = {
+  suggestItems: true,
+  fillsAmount: true,
+  fillsCurrency: true,
+  fillsAccount: true,
+  fillsCategory: true,
+  fillsNote: false,
+  fillsTags: false,
+  fromLast: false,
+};
+
+interface TransactionPrefsState extends Record<TransactionPref, boolean> {
   hydrated: boolean;
-  suggestItems: boolean;
-  fillsAmount: boolean;
-  fillsAccount: boolean;
-  fillsCategory: boolean;
   hydrate: () => Promise<void>;
-  set: (key: keyof typeof KEYS, value: boolean) => Promise<void>;
+  set: (key: TransactionPref, value: boolean) => Promise<void>;
 }
 
 const asBoolean = (stored: string | null, fallback: boolean): boolean =>
   stored === null || stored === '' ? fallback : stored === 'true';
 
+const NAMES = Object.keys(KEYS) as TransactionPref[];
+
 export const useTransactionPrefs = create<TransactionPrefsState>((set) => ({
+  ...DEFAULTS,
   hydrated: false,
-  suggestItems: true,
-  fillsAmount: true,
-  fillsAccount: true,
-  fillsCategory: true,
 
   hydrate: async () => {
-    const [suggestItems, fillsAmount, fillsAccount, fillsCategory] =
-      await Promise.all([
-        readSetting(KEYS.suggestItems),
-        readSetting(KEYS.fillsAmount),
-        readSetting(KEYS.fillsAccount),
-        readSetting(KEYS.fillsCategory),
-      ]);
+    const stored = await Promise.all(
+      NAMES.map((name) => readSetting(KEYS[name])),
+    );
 
-    set({
-      hydrated: true,
-      suggestItems: asBoolean(suggestItems, true),
-      fillsAmount: asBoolean(fillsAmount, true),
-      fillsAccount: asBoolean(fillsAccount, true),
-      fillsCategory: asBoolean(fillsCategory, true),
-    });
+    const held = Object.fromEntries(
+      NAMES.map((name, at) => [
+        name,
+        asBoolean(stored[at] ?? null, DEFAULTS[name]),
+      ]),
+    ) as Record<TransactionPref, boolean>;
+
+    set({ ...held, hydrated: true });
   },
 
   set: async (key, value) => {

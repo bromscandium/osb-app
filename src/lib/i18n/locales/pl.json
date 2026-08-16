@@ -111,7 +111,6 @@
     "splitEnable": "Podziel tę transakcję",
     "splitAdd": "Dodaj część",
     "splitPart": "Część {{index}}",
-    "splitBalanced": "Części się zgadzają.",
     "splitRemaining": "Zostało {{amount}} do przypisania",
     "filterTransfers": "Przelane na",
     "time": "Godzina",
@@ -161,7 +160,8 @@
     "suggestItems": "Podpowiadaj pozycje",
     "fillsTitle": "Co uzupełnić",
     "more": "Więcej",
-    "splitEven": "Po równo"
+    "splitEven": "Po równo",
+    "fromLast": "Zacznij od ostatniej transakcji"
   },
   "accounts": {
     "title": "Konta",

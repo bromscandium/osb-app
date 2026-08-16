@@ -111,7 +111,6 @@
     "splitEnable": "Split this transaction",
     "splitAdd": "Add a part",
     "splitPart": "Part {{index}}",
-    "splitBalanced": "The parts add up.",
     "splitRemaining": "{{amount}} left to assign",
     "filterTransfers": "Transferred to",
     "time": "Time",
@@ -161,7 +160,8 @@
     "suggestItems": "Suggest items",
     "fillsTitle": "What is filled in",
     "more": "More",
-    "splitEven": "Even"
+    "splitEven": "Even",
+    "fromLast": "Start from the last transaction"
   },
   "accounts": {
     "title": "Accounts",

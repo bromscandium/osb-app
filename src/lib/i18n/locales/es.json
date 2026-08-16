@@ -111,7 +111,6 @@
     "splitEnable": "Dividir este movimiento",
     "splitAdd": "Añadir una parte",
     "splitPart": "Parte {{index}}",
-    "splitBalanced": "Las partes cuadran.",
     "splitRemaining": "Quedan {{amount}} por asignar",
     "filterTransfers": "Transferido a",
     "time": "Hora",
@@ -161,7 +160,8 @@
     "suggestItems": "Sugerir conceptos",
     "fillsTitle": "Qué se rellena",
     "more": "Más",
-    "splitEven": "Por igual"
+    "splitEven": "Por igual",
+    "fromLast": "Empezar por la última transacción"
   },
   "accounts": {
     "title": "Cuentas",

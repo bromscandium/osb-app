@@ -111,7 +111,6 @@
     "splitEnable": "Διαχωρισμός αυτής της κίνησης",
     "splitAdd": "Προσθήκη μέρους",
     "splitPart": "Μέρος {{index}}",
-    "splitBalanced": "Τα μέρη βγαίνουν.",
     "splitRemaining": "Μένουν {{amount}} για κατανομή",
     "filterTransfers": "Μεταφέρθηκε σε",
     "time": "Ώρα",
@@ -161,7 +160,8 @@
     "suggestItems": "Πρόταση στοιχείων",
     "fillsTitle": "Τι συμπληρώνεται",
     "more": "Περισσότερα",
-    "splitEven": "Ισομερώς"
+    "splitEven": "Ισομερώς",
+    "fromLast": "Ξεκίνημα από την τελευταία συναλλαγή"
   },
   "accounts": {
     "title": "Λογαριασμοί",

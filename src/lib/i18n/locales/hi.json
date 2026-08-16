@@ -111,7 +111,6 @@
     "splitEnable": "इस लेन-देन को बाँटें",
     "splitAdd": "एक हिस्सा जोड़ें",
     "splitPart": "हिस्सा {{index}}",
-    "splitBalanced": "हिस्से पूरे बैठते हैं।",
     "splitRemaining": "{{amount}} बाँटना बाकी है",
     "filterTransfers": "यहाँ भेजा गया",
     "time": "समय",
@@ -161,7 +160,8 @@
     "suggestItems": "मद सुझाएँ",
     "fillsTitle": "क्या भरा जाए",
     "more": "और",
-    "splitEven": "बराबर"
+    "splitEven": "बराबर",
+    "fromLast": "पिछले लेनदेन से शुरू करें"
   },
   "accounts": {
     "title": "खाते",

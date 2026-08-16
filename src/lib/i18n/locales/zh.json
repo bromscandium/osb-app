@@ -111,7 +111,6 @@
     "splitEnable": "拆分这笔交易",
     "splitAdd": "添加一部分",
     "splitPart": "第 {{index}} 部分",
-    "splitBalanced": "各部分正好对上。",
     "splitRemaining": "还剩 {{amount}} 未分配",
     "filterTransfers": "转入到",
     "time": "时间",
@@ -161,7 +160,8 @@
     "suggestItems": "建议项目",
     "fillsTitle": "填入哪些",
     "more": "更多",
-    "splitEven": "平均"
+    "splitEven": "平均",
+    "fromLast": "从上一笔交易开始"
   },
   "accounts": {
     "title": "账户",

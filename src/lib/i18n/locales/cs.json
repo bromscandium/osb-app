@@ -111,7 +111,6 @@
     "splitEnable": "Rozdělit tuto transakci",
     "splitAdd": "Přidat část",
     "splitPart": "Část {{index}}",
-    "splitBalanced": "Části sedí.",
     "splitRemaining": "Zbývá přiřadit {{amount}}",
     "filterTransfers": "Převedeno na",
     "time": "Čas",
@@ -161,7 +160,8 @@
     "suggestItems": "Navrhovat položky",
     "fillsTitle": "Co doplnit",
     "more": "Více",
-    "splitEven": "Rovným dílem"
+    "splitEven": "Rovným dílem",
+    "fromLast": "Začít od poslední transakce"
   },
   "accounts": {
     "title": "Účty",

@@ -1,4 +1,3 @@
-import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import type { EntryReply } from './entry';
 
@@ -9,12 +8,6 @@ export const MODE_LABELS: Record<ChatMode, TranslationKey> = {
   auto: 'ai.modeAuto',
   read: 'ai.modeRead',
   write: 'ai.modeWrite',
-};
-
-export const MODE_ICONS: Record<ChatMode, IconName> = {
-  auto: 'Sparkles',
-  read: 'BookOpen',
-  write: 'Pencil',
 };
 
 export const sendsDigest = (mode: ChatMode): boolean => mode !== 'write';

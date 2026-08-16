@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router';
 
+import { SCREEN_ANIMATION } from '@/config/navigation';
 import { useTheme } from '@/lib/theme';
 
 const AiLayout = () => {
@@ -9,7 +10,7 @@ const AiLayout = () => {
     <Stack
       screenOptions={{
         headerShown: false,
-        animation: 'slide_from_right',
+        animation: SCREEN_ANIMATION,
         contentStyle: { backgroundColor: palette.background },
       }}
     />

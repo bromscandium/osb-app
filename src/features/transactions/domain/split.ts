@@ -3,6 +3,7 @@ import { microsFromRaw, toMicros, type Micros } from '@/lib/money';
 export interface SplitPart {
   key: string;
   categoryId: string | null;
+  accountId: string | null;
   amount: string;
   note: string;
 }
@@ -10,6 +11,7 @@ export interface SplitPart {
 export const emptyPart = (key: string): SplitPart => ({
   key,
   categoryId: null,
+  accountId: null,
   amount: '',
   note: '',
 });

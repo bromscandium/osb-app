@@ -111,7 +111,6 @@
     "splitEnable": "Oszd fel ezt a tételt",
     "splitAdd": "Rész hozzáadása",
     "splitPart": "{{index}}. rész",
-    "splitBalanced": "A részek kiadják az összeget.",
     "splitRemaining": "Még {{amount}} osztandó szét",
     "filterTransfers": "Átvezetve ide",
     "time": "Idő",
@@ -161,7 +160,8 @@
     "suggestItems": "Tételek ajánlása",
     "fillsTitle": "Mit töltsön ki",
     "more": "Több",
-    "splitEven": "Egyenlően"
+    "splitEven": "Egyenlően",
+    "fromLast": "Az utolsó tranzakcióból induljon"
   },
   "accounts": {
     "title": "Számlák",

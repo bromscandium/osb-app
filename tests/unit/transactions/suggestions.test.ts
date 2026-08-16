@@ -6,7 +6,9 @@ import {
 } from '@/features/transactions/domain/suggestions';
 
 const row = (over: Partial<PastTransaction> = {}): PastTransaction => ({
+  id: 'one',
   payeeName: 'Silpo',
+  note: null,
   amount: -100,
   currency: 'UAH',
   accountId: 'cash',

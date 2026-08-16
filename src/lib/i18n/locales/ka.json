@@ -111,7 +111,6 @@
     "splitEnable": "ამ ტრანზაქციის დაყოფა",
     "splitAdd": "ნაწილის დამატება",
     "splitPart": "ნაწილი {{index}}",
-    "splitBalanced": "ნაწილები ჯამდება.",
     "splitRemaining": "დარჩა გასანაწილებელი: {{amount}}",
     "filterTransfers": "გადარიცხულია",
     "time": "დრო",
@@ -161,7 +160,8 @@
     "suggestItems": "ერთეულების შეთავაზება",
     "fillsTitle": "რა შეივსება",
     "more": "მეტი",
-    "splitEven": "თანაბრად"
+    "splitEven": "თანაბრად",
+    "fromLast": "დაიწყე ბოლო ტრანზაქციიდან"
   },
   "accounts": {
     "title": "ანგარიშები",

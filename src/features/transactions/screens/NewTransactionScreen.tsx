@@ -15,7 +15,8 @@ import { readPrefill } from '@/features/transactions/domain/prefill';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
-import { transactionSummaryQuery ,
+import {
+  transactionSummaryQuery,
   createSplitTransaction,
   createTransaction,
   defaultOccurredAt,
@@ -65,6 +66,7 @@ const NewTransactionScreen = () => {
     >
       <TransactionForm
         past={past ?? []}
+        startsFromLast
         bindSubmit={(run) => {
           submitRef.current = run;
         }}
@@ -88,6 +90,7 @@ const NewTransactionScreen = () => {
             payeeName,
             parts.map((part) => ({
               categoryId: part.categoryId,
+              accountId: part.accountId,
               amount: partAmount(part),
               note: part.note,
             })),

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { TransactionAmountFields } from './TransactionAmountFields';
@@ -23,6 +23,7 @@ import {
   parseAmountInput,
   toMicros,
 } from '@/lib/money';
+import { tagIdsForTransaction } from '@/lib/db/repositories/tags';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import {
   suggestionsFor,
@@ -68,6 +69,7 @@ interface Props {
   onTagsChange?: (ids: string[]) => void;
   onAttach?: () => void;
   past?: readonly PastTransaction[];
+  startsFromLast?: boolean;
   bindSubmit?: (submit: () => Promise<void>) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
@@ -94,6 +96,7 @@ export const TransactionForm = ({
   onTagsChange,
   onAttach,
   past = [],
+  startsFromLast = false,
   bindSubmit,
 }: Props) => {
   const { t, i18n } = useTranslation();
@@ -111,7 +114,6 @@ export const TransactionForm = ({
   const {
     accountOptions,
     accountSections,
-    categoryOptions,
     categorySections,
     currencyOptions,
     tagOptions,
@@ -172,6 +174,10 @@ export const TransactionForm = ({
 
     if (prefs.fillsAmount) {
       update('amount', String(fromMicros(microsFromRaw(suggestion.amount))));
+    }
+
+    if (prefs.fillsCurrency) {
+      setTouchedCurrency(true);
       update('currency', suggestion.currency);
     }
 
@@ -182,7 +188,48 @@ export const TransactionForm = ({
     if (prefs.fillsCategory && suggestion.categoryId) {
       update('categoryId', suggestion.categoryId);
     }
+
+    if (prefs.fillsNote && suggestion.note) {
+      update('note', suggestion.note);
+    }
+
+    if (prefs.fillsTags && onTagsChange) {
+      void tagIdsForTransaction(suggestion.id).then((ids) => {
+        if (ids.length > 0) onTagsChange([...ids]);
+      });
+    }
   };
+
+  const [seeded, setSeeded] = useState(false);
+
+  useEffect(() => {
+    if (seeded || !startsFromLast || !prefs.hydrated || !prefs.fromLast) return;
+
+    const last = past[0];
+    if (!last) return;
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSeeded(true);
+
+    setForm((current) => ({
+      ...current,
+      amount:
+        prefs.fillsAmount && !current.amount
+          ? String(fromMicros(microsFromRaw(Math.abs(last.amount))))
+          : current.amount,
+      currency: prefs.fillsCurrency ? last.currency : current.currency,
+      accountId: prefs.fillsAccount ? last.accountId : current.accountId,
+      categoryId: prefs.fillsCategory ? last.categoryId : current.categoryId,
+      note: prefs.fillsNote && !current.note ? (last.note ?? '') : current.note,
+    }));
+
+    if (prefs.fillsTags && onTagsChange) {
+      void tagIdsForTransaction(last.id).then((ids) => {
+        if (ids.length > 0) onTagsChange([...ids]);
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seeded, startsFromLast, prefs, past]);
 
   const submit = async () => {
     const amount = parseAmountInput(form.amount);
@@ -311,7 +358,13 @@ export const TransactionForm = ({
                     total={parsedAmount}
                     currency={form.currency}
                     locale={i18n.language}
-                    categoryOptions={categoryOptions}
+                    accountName={
+                      accountOptions.find(
+                        (option) => option.value === form.accountId,
+                      )?.label ?? t('transactions.selectAccount')
+                    }
+                    categorySections={categorySections}
+                    accountSections={accountSections}
                     onChange={setParts}
                     onAdd={() => setParts([...parts, emptyPart(newId())])}
                   />

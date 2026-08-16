@@ -1,23 +1,32 @@
 import { Trash2 } from 'lucide-react-native';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
+import type { OptionSection } from '@/components/choice/OptionList';
+import { PickerSheet } from '@/components/choice/PickerSheet';
 import { asIconName } from '@/components/icons/names';
 import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
-import type { Option } from '@/components/choice/OptionList';
 import { formatMoney, fromMicros, type Micros } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { remainder, type SplitPart } from '../domain/split';
+
+interface Open {
+  key: string;
+  field: 'categoryId' | 'accountId';
+}
 
 interface Props {
   parts: readonly SplitPart[];
   total: Micros;
   currency: string;
   locale: string;
-  categoryOptions: readonly Option<string>[];
+  accountName: string;
+  categorySections: readonly OptionSection<string>[];
+  accountSections: readonly OptionSection<string>[];
   onChange: (parts: SplitPart[]) => void;
   onAdd: () => void;
 }
@@ -33,12 +42,15 @@ export const SplitEditor = ({
   total,
   currency,
   locale,
-  categoryOptions,
+  accountName,
+  categorySections,
+  accountSections,
   onChange,
   onAdd,
 }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
+  const [open, setOpen] = useState<Open | null>(null);
 
   const left = remainder(total, parts);
   const settled = Number(left) === 0;
@@ -48,70 +60,104 @@ export const SplitEditor = ({
       parts.map((part) => (part.key === key ? { ...part, ...changes } : part)),
     );
 
-  const named = (id: string | null) =>
-    categoryOptions.find((option) => option.value === id);
+  const optionIn = (
+    sections: readonly OptionSection<string>[],
+    id: string | null,
+  ) =>
+    sections.flatMap((section) => section.data).find((one) => one.value === id);
+
+  const editing = open
+    ? (parts.find((part) => part.key === open.key) ?? null)
+    : null;
 
   return (
     <View className="bg-muted">
       {parts.map((part) => {
-        const chosen = named(part.categoryId);
+        const category = optionIn(categorySections, part.categoryId);
+        const account = optionIn(accountSections, part.accountId);
 
         return (
           <View
             key={part.key}
-            className="flex-row items-center gap-3 border-t border-border py-2 pl-6 pr-3"
+            className="border-t border-border py-2 pl-5 pr-2"
           >
-            <EntityBadge
-              name={chosen?.label ?? t('transactions.category')}
-              icon={asIconName(chosen?.icon ?? null)}
-              color={chosen?.color ?? null}
-              fallback="Shapes"
-              size={22}
-            />
-
-            <Text
-              variant="caption"
-              numberOfLines={1}
-              className="flex-1"
-              tone={chosen ? 'default' : 'muted'}
-            >
-              {chosen?.label ?? t('transactions.selectCategory')}
-            </Text>
-
-            <View className="w-24">
-              <Input
-                value={part.amount}
-                keyboardType="decimal-pad"
-                placeholder="0.00"
-                className="h-9 border-0 bg-transparent px-0 text-right"
-                onChangeText={(value) => patch(part.key, { amount: value })}
-              />
-            </View>
-
-            {parts.length > 1 ? (
+            <View className="min-h-12 flex-row items-center gap-3">
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={t('common.delete')}
-                onPress={() =>
-                  onChange(parts.filter((other) => other.key !== part.key))
-                }
-                className="h-8 w-8 items-center justify-center rounded-lg active:opacity-70"
+                accessibilityLabel={t('transactions.category')}
+                onPress={() => setOpen({ key: part.key, field: 'categoryId' })}
+                className="flex-1 flex-row items-center gap-3 active:opacity-70"
               >
-                <Trash2 color={theme.destructive} size={16} />
+                <EntityBadge
+                  name={category?.label ?? t('transactions.category')}
+                  icon={asIconName(category?.icon ?? null)}
+                  color={category?.color ?? null}
+                  fallback="Shapes"
+                  size={26}
+                />
+
+                <Text
+                  numberOfLines={1}
+                  className="flex-1"
+                  tone={category ? 'default' : 'muted'}
+                >
+                  {category?.label ?? t('transactions.selectCategory')}
+                </Text>
               </Pressable>
-            ) : null}
+
+              <View className="w-24">
+                <Input
+                  value={part.amount}
+                  keyboardType="decimal-pad"
+                  placeholder="0.00"
+                  className="h-11 border-0 bg-transparent px-0 text-right"
+                  onChangeText={(value) => patch(part.key, { amount: value })}
+                />
+              </View>
+
+              {parts.length > 1 ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('common.delete')}
+                  onPress={() =>
+                    onChange(parts.filter((other) => other.key !== part.key))
+                  }
+                  className="h-11 w-9 items-center justify-center rounded-lg active:opacity-70"
+                >
+                  <Trash2 color={theme.destructive} size={16} />
+                </Pressable>
+              ) : null}
+            </View>
+
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('transactions.account')}
+              onPress={() => setOpen({ key: part.key, field: 'accountId' })}
+              className="min-h-9 flex-row items-center gap-2 pl-[38px] active:opacity-70"
+            >
+              <Icon name="Wallet" size={14} color={theme.mutedForeground} />
+
+              <Text
+                variant="caption"
+                numberOfLines={1}
+                className="flex-1"
+                tone={account ? 'default' : 'muted'}
+              >
+                {account?.label ?? accountName}
+              </Text>
+            </Pressable>
           </View>
         );
       })}
 
-      <View className="flex-row items-center gap-3 border-t border-border py-2 pl-6 pr-3">
+      <View className="min-h-11 flex-row items-center gap-3 border-t border-border py-2 pl-5 pr-3">
         <Pressable
           accessibilityRole="button"
           onPress={onAdd}
           className="flex-1 flex-row items-center gap-3 active:opacity-70"
         >
           <Icon name="Plus" size={16} color={theme.primary} />
-          <Text variant="caption" tone="primary">
+          <Text variant="caption" numberOfLines={1} tone="primary">
             {t('transactions.splitAdd')}
           </Text>
         </Pressable>
@@ -121,19 +167,45 @@ export const SplitEditor = ({
           onPress={() => onChange(evenly(total, parts))}
           className="active:opacity-70"
         >
-          <Text variant="caption">{t('transactions.splitEven')}</Text>
+          <Text variant="caption" numberOfLines={1}>
+            {t('transactions.splitEven')}
+          </Text>
         </Pressable>
       </View>
 
-      <View className="flex-row items-center gap-2 border-t border-border py-2 pl-6 pr-3">
-        <Text variant="caption" tone={settled ? 'income' : 'destructive'}>
-          {settled
-            ? t('transactions.splitBalanced')
-            : t('transactions.splitRemaining', {
-                amount: formatMoney(left, currency, { locale }),
-              })}
-        </Text>
-      </View>
+      {settled ? null : (
+        <View className="flex-row items-center gap-2 border-t border-border py-2 pl-5 pr-3">
+          <Text variant="caption" tone="destructive">
+            {t('transactions.splitRemaining', {
+              amount: formatMoney(left, currency, { locale }),
+            })}
+          </Text>
+        </View>
+      )}
+
+      <PickerSheet
+        visible={editing !== null}
+        label={t(
+          open?.field === 'accountId'
+            ? 'transactions.account'
+            : 'transactions.category',
+        )}
+        sections={
+          open?.field === 'accountId' ? accountSections : categorySections
+        }
+        value={
+          open?.field === 'accountId'
+            ? (editing?.accountId ?? null)
+            : (editing?.categoryId ?? null)
+        }
+        fallbackIcon={open?.field === 'accountId' ? 'Wallet' : 'Shapes'}
+        searchPlaceholder={t('common.search')}
+        onChange={(value) => {
+          if (!open) return;
+          patch(open.key, { [open.field]: value });
+        }}
+        onClose={() => setOpen(null)}
+      />
     </View>
   );
 };

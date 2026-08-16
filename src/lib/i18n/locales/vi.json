@@ -111,7 +111,6 @@
     "splitEnable": "Tách giao dịch này",
     "splitAdd": "Thêm một phần",
     "splitPart": "Phần {{index}}",
-    "splitBalanced": "Các phần đã khớp.",
     "splitRemaining": "Còn {{amount}} chưa phân bổ",
     "filterTransfers": "Chuyển sang",
     "time": "Giờ",
@@ -161,7 +160,8 @@
     "suggestItems": "Gợi ý mục",
     "fillsTitle": "Điền những gì",
     "more": "Thêm",
-    "splitEven": "Chia đều"
+    "splitEven": "Chia đều",
+    "fromLast": "Bắt đầu từ giao dịch gần nhất"
   },
   "accounts": {
     "title": "Tài khoản",

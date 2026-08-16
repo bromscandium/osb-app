@@ -111,7 +111,6 @@
     "splitEnable": "Ventiler cette opération",
     "splitAdd": "Ajouter une part",
     "splitPart": "Part {{index}}",
-    "splitBalanced": "Les parts tombent juste.",
     "splitRemaining": "Il reste {{amount}} à répartir",
     "filterTransfers": "Viré vers",
     "time": "Heure",
@@ -161,7 +160,8 @@
     "suggestItems": "Suggérer des articles",
     "fillsTitle": "Ce qui est rempli",
     "more": "Plus",
-    "splitEven": "À parts égales"
+    "splitEven": "À parts égales",
+    "fromLast": "Partir de la dernière transaction"
   },
   "accounts": {
     "title": "Comptes",

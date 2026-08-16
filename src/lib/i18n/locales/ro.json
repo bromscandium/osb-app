@@ -111,7 +111,6 @@
     "splitEnable": "Împarte această tranzacție",
     "splitAdd": "Adaugă o parte",
     "splitPart": "Partea {{index}}",
-    "splitBalanced": "Părțile se potrivesc.",
     "splitRemaining": "Mai sunt {{amount}} de repartizat",
     "filterTransfers": "Transferat către",
     "time": "Oră",
@@ -161,7 +160,8 @@
     "suggestItems": "Sugerează articole",
     "fillsTitle": "Ce se completează",
     "more": "Mai mult",
-    "splitEven": "În mod egal"
+    "splitEven": "În mod egal",
+    "fromLast": "Începe de la ultima tranzacție"
   },
   "accounts": {
     "title": "Conturi",

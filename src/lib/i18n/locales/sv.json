@@ -111,7 +111,6 @@
     "splitEnable": "Dela den här transaktionen",
     "splitAdd": "Lägg till en del",
     "splitPart": "Del {{index}}",
-    "splitBalanced": "Delarna går ihop.",
     "splitRemaining": "{{amount}} kvar att fördela",
     "filterTransfers": "Överfört till",
     "time": "Tid",
@@ -161,7 +160,8 @@
     "suggestItems": "Föreslå poster",
     "fillsTitle": "Vad som fylls i",
     "more": "Mer",
-    "splitEven": "Lika"
+    "splitEven": "Lika",
+    "fromLast": "Utgå från den senaste transaktionen"
   },
   "accounts": {
     "title": "Konton",

@@ -111,7 +111,6 @@
     "splitEnable": "Pecah transaksi ini",
     "splitAdd": "Tambah bagian",
     "splitPart": "Bagian {{index}}",
-    "splitBalanced": "Bagian-bagiannya sudah pas.",
     "splitRemaining": "Sisa {{amount}} belum dibagikan",
     "filterTransfers": "Ditransfer ke",
     "time": "Waktu",
@@ -161,7 +160,8 @@
     "suggestItems": "Sarankan item",
     "fillsTitle": "Apa yang diisi",
     "more": "Lainnya",
-    "splitEven": "Rata"
+    "splitEven": "Rata",
+    "fromLast": "Mulai dari transaksi terakhir"
   },
   "accounts": {
     "title": "Akun",

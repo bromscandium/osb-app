@@ -3,6 +3,7 @@ export const ICON_NAMES = [
   'Cloud',
   'KeyRound',
   'RefreshCw',
+  'SendHorizontal',
   'SlidersHorizontal',
   'ArrowUpRight',
   'ArrowLeftRight',
