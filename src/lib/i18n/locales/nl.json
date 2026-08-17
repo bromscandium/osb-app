@@ -386,6 +386,7 @@
     "chooseAccount": "Kies een rekening",
     "noAccountsReported": "De verbinding gaf geen enkele rekening terug.",
     "errorCredentials": "De bank weigerde deze gegevens",
+    "errorGone": "Die verbinding bestaat niet meer",
     "errorNetwork": "De bank was niet bereikbaar",
     "errorRateLimited": "De bank vraagt om een pauze. Probeer het over een minuut.",
     "errorMalformed": "De bank antwoordde met iets onleesbaars",

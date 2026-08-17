@@ -383,6 +383,7 @@
     "chooseAccount": "계좌 선택",
     "noAccountsReported": "연결이 계좌를 하나도 돌려주지 않았습니다.",
     "errorCredentials": "은행이 이 정보를 거절했습니다",
+    "errorGone": "그 연결은 더 이상 없습니다",
     "errorNetwork": "은행에 연결할 수 없었습니다",
     "errorRateLimited": "은행이 잠시 기다리라고 합니다. 1분 뒤에 다시 시도하세요.",
     "errorMalformed": "은행이 읽을 수 없는 것을 응답했습니다",

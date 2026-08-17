@@ -389,6 +389,7 @@
     "chooseAccount": "Scegli un conto",
     "noAccountsReported": "La connessione non ha restituito alcun conto.",
     "errorCredentials": "La banca ha rifiutato questi dati",
+    "errorGone": "Quel collegamento non esiste più",
     "errorNetwork": "Non è stato possibile raggiungere la banca",
     "errorRateLimited": "La banca chiede una pausa. Riprova tra un minuto.",
     "errorMalformed": "La banca ha risposto con qualcosa di illeggibile",

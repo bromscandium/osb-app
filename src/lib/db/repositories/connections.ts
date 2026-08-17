@@ -76,11 +76,21 @@ export const linkedAccountsQuery = (connectionId: string) =>
       ),
     );
 
+export const CONNECTION_GONE = 'connection-gone';
+
 export const linkAccount = async (
   accountId: string,
   connectionId: string,
   externalId: string,
 ): Promise<void> => {
+  const [held] = await db
+    .select({ id: connections.id })
+    .from(connections)
+    .where(eq(connections.id, connectionId))
+    .limit(1);
+
+  if (!held) throw new Error(CONNECTION_GONE);
+
   await db
     .update(accounts)
     .set({ connectionId: null, externalId: null })

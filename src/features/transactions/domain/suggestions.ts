@@ -59,7 +59,8 @@ export const suggestionsFor = (
   for (const row of rows) {
     const name = row.payeeName?.trim();
 
-    if (!name || !fold(name).includes(wanted)) continue;
+    if (!name || fold(name) === wanted || !fold(name).includes(wanted))
+      continue;
 
     const held = groups.get(name) ?? [];
     held.push(row);

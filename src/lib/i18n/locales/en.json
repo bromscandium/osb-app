@@ -386,6 +386,7 @@
     "chooseAccount": "Choose an account",
     "noAccountsReported": "The connection reported no accounts.",
     "errorCredentials": "The bank refused those details",
+    "errorGone": "That connection is gone",
     "errorNetwork": "Could not reach the bank",
     "errorRateLimited": "The bank is asking for a pause. Try again in a minute.",
     "errorMalformed": "The bank replied with something unreadable",

@@ -26,6 +26,7 @@ import {
   syncConnection,
 } from '@/features/banks/domain/sync';
 import {
+  CONNECTION_GONE,
   deleteConnection,
   linkAccount,
   linkedAccountsQuery,
@@ -283,9 +284,11 @@ export const ConnectionCard = ({ connection }: Props) => {
             () => toast(t('connections.linked'), 'success'),
             (error: unknown) =>
               toast(
-                [t('connections.linkFailed'), reasonFor(error)]
-                  .filter(Boolean)
-                  .join(' · '),
+                error instanceof Error && error.message === CONNECTION_GONE
+                  ? t('connections.errorGone')
+                  : [t('connections.linkFailed'), reasonFor(error)]
+                      .filter(Boolean)
+                      .join(' · '),
                 'error',
               ),
           );

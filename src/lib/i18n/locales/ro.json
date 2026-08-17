@@ -389,6 +389,7 @@
     "chooseAccount": "Alege un cont",
     "noAccountsReported": "Conexiunea nu a returnat niciun cont.",
     "errorCredentials": "Banca a refuzat aceste date",
+    "errorGone": "Conexiunea aceea nu mai există",
     "errorNetwork": "Banca nu a putut fi contactată",
     "errorRateLimited": "Banca cere o pauză. Încearcă peste un minut.",
     "errorMalformed": "Banca a răspuns cu ceva ilizibil",

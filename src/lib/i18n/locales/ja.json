@@ -383,6 +383,7 @@
     "chooseAccount": "口座を選ぶ",
     "noAccountsReported": "接続は口座を一つも返しませんでした。",
     "errorCredentials": "銀行がこの情報を受け付けませんでした",
+    "errorGone": "その接続はもうありません",
     "errorNetwork": "銀行に接続できませんでした",
     "errorRateLimited": "銀行が待つよう求めています。一分後にお試しください。",
     "errorMalformed": "銀行が読み取れない内容を返しました",

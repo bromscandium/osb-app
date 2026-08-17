@@ -386,6 +386,7 @@
     "chooseAccount": "Bir hesap seçin",
     "noAccountsReported": "Bağlantı hiçbir hesap döndürmedi.",
     "errorCredentials": "Banka bu bilgileri kabul etmedi",
+    "errorGone": "Bu bağlantı artık yok",
     "errorNetwork": "Bankaya ulaşılamadı",
     "errorRateLimited": "Banka bir mola istiyor. Bir dakika sonra deneyin.",
     "errorMalformed": "Banka okunamayan bir şeyle yanıt verdi",

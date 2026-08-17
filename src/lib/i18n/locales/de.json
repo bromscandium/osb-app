@@ -386,6 +386,7 @@
     "chooseAccount": "Konto wählen",
     "noAccountsReported": "Die Verbindung hat kein Konto zurückgegeben.",
     "errorCredentials": "Die Bank hat diese Angaben abgelehnt",
+    "errorGone": "Diese Verbindung gibt es nicht mehr",
     "errorNetwork": "Die Bank war nicht erreichbar",
     "errorRateLimited": "Die Bank bittet um eine Pause. In einer Minute noch einmal.",
     "errorMalformed": "Die Bank hat etwas Unlesbares geantwortet",

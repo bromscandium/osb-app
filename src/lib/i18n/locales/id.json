@@ -383,6 +383,7 @@
     "chooseAccount": "Pilih rekening",
     "noAccountsReported": "Koneksi tidak mengembalikan satu rekening pun.",
     "errorCredentials": "Bank menolak data itu",
+    "errorGone": "Koneksi itu sudah tidak ada",
     "errorNetwork": "Bank tidak dapat dihubungi",
     "errorRateLimited": "Bank meminta jeda. Coba lagi semenit lagi.",
     "errorMalformed": "Bank menjawab dengan sesuatu yang tak terbaca",

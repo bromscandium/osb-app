@@ -392,6 +392,7 @@
     "chooseAccount": "Wybierz konto",
     "noAccountsReported": "Połączenie nie zwróciło żadnego konta.",
     "errorCredentials": "Bank odrzucił te dane",
+    "errorGone": "Tego połączenia już nie ma",
     "errorNetwork": "Nie udało się połączyć z bankiem",
     "errorRateLimited": "Bank prosi o przerwę. Spróbuj za minutę.",
     "errorMalformed": "Bank odpowiedział czymś nieczytelnym",

@@ -383,6 +383,7 @@
     "chooseAccount": "选择一个账户",
     "noAccountsReported": "该连接没有返回任何账户。",
     "errorCredentials": "银行拒绝了这些信息",
+    "errorGone": "该连接已不存在",
     "errorNetwork": "无法连接到银行",
     "errorRateLimited": "银行要求稍候。请一分钟后再试。",
     "errorMalformed": "银行返回了无法读取的内容",

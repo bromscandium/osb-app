@@ -383,6 +383,7 @@
     "chooseAccount": "Chọn một tài khoản",
     "noAccountsReported": "Kết nối không trả về tài khoản nào.",
     "errorCredentials": "Ngân hàng từ chối những thông tin đó",
+    "errorGone": "Kết nối đó không còn nữa",
     "errorNetwork": "Không liên lạc được với ngân hàng",
     "errorRateLimited": "Ngân hàng xin tạm dừng. Thử lại sau một phút.",
     "errorMalformed": "Ngân hàng trả lời bằng thứ không đọc được",

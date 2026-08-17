@@ -392,6 +392,7 @@
     "chooseAccount": "Vyberte účet",
     "noAccountsReported": "Připojení nevrátilo žádný účet.",
     "errorCredentials": "Banka tyto údaje odmítla",
+    "errorGone": "Toto propojení už neexistuje",
     "errorNetwork": "Banku se nepodařilo kontaktovat",
     "errorRateLimited": "Banka žádá o pauzu. Zkuste to za minutu.",
     "errorMalformed": "Banka odpověděla něčím nečitelným",

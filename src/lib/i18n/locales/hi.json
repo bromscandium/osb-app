@@ -386,6 +386,7 @@
     "chooseAccount": "खाता चुनें",
     "noAccountsReported": "जुड़ाव ने कोई खाता नहीं लौटाया।",
     "errorCredentials": "बैंक ने ये जानकारी नहीं मानी",
+    "errorGone": "वह कनेक्शन अब मौजूद नहीं है",
     "errorNetwork": "बैंक तक नहीं पहुँच सके",
     "errorRateLimited": "बैंक थोड़ा रुकने को कह रहा है। एक मिनट बाद देखें।",
     "errorMalformed": "बैंक ने कुछ ऐसा भेजा जो पढ़ा नहीं जा सका",

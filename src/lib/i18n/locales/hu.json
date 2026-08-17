@@ -386,6 +386,7 @@
     "chooseAccount": "Válassz számlát",
     "noAccountsReported": "A kapcsolat egyetlen számlát sem adott vissza.",
     "errorCredentials": "A bank elutasította ezeket az adatokat",
+    "errorGone": "Ez a kapcsolat már nincs meg",
     "errorNetwork": "A bank nem volt elérhető",
     "errorRateLimited": "A bank szünetet kér. Próbáld egy perc múlva.",
     "errorMalformed": "A bank olvashatatlan választ adott",
