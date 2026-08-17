@@ -93,6 +93,7 @@ const NewTransactionScreen = () => {
               accountId: part.accountId,
               amount: partAmount(part),
               note: part.note,
+              income: part.income,
             })),
             useRatesStore.getState().table,
             baseCurrency,

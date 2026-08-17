@@ -112,6 +112,7 @@
     "splitAdd": "부분 추가",
     "splitPart": "부분 {{index}}",
     "splitRemaining": "{{amount}} 남았습니다",
+    "splitRunning": "현재 합계",
     "filterTransfers": "이체 대상",
     "time": "시각",
     "tags": "태그",

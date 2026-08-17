@@ -15,10 +15,18 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import {
   duplicateTransaction,
+  replaceSplitTransaction,
+  splitGroupQuery,
+  splitIntoGroup,
   transactionQuery,
   transactionSummaryQuery,
   updateTransaction,
 } from '@/lib/db/repositories/transactions';
+import {
+  emptyPart,
+  partAmount,
+  type SplitPart,
+} from '@/features/transactions/domain/split';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -55,6 +63,25 @@ const EditTransactionScreen = () => {
     [id],
   );
   const data = rows?.[0] ?? null;
+  const groupId = data?.splitGroupId ?? null;
+
+  const { data: siblings } = useLiveData(
+    () => splitGroupQuery(groupId ?? ''),
+    ['transactions'],
+    [groupId],
+  );
+
+  const held = groupId ? (siblings ?? []) : [];
+
+  const parts: SplitPart[] = held.map((row) => ({
+    ...emptyPart(row.id, Number(row.amount) > 0),
+    amount: Math.abs(fromMicros(microsFromRaw(row.amount))).toFixed(2),
+    categoryId: row.categoryId,
+    accountId: row.accountId,
+    note: row.note ?? '',
+  }));
+
+  const groupTotal = held.reduce((sum, row) => sum + Number(row.amount), 0);
 
   useEffect(() => {
     void tagIdsForTransaction(id).then(setTagIds);
@@ -119,9 +146,16 @@ const EditTransactionScreen = () => {
           submitRef.current = run;
         }}
         onAttach={photos.add}
+        attachmentCount={photos.photos.length}
+        initialSplit={parts.length > 1}
+        initialParts={parts.length > 1 ? parts : undefined}
         initial={{
           type: data.type,
-          amount: Math.abs(fromMicros(microsFromRaw(data.amount))).toFixed(2),
+          amount: Math.abs(
+            fromMicros(
+              microsFromRaw(parts.length > 1 ? groupTotal : data.amount),
+            ),
+          ).toFixed(2),
           currency: data.currency,
           occurredAt: data.occurredAt,
           accountId: data.accountId,
@@ -144,6 +178,38 @@ const EditTransactionScreen = () => {
         below={
           <AttachmentStrip photos={photos.photos} onRemove={photos.remove} />
         }
+        onSubmitSplit={async (values, payeeName, chosen) => {
+          const rows = chosen.map((part) => ({
+            categoryId: part.categoryId,
+            accountId: part.accountId,
+            amount: partAmount(part),
+            note: part.note,
+            income: part.income,
+          }));
+
+          if (groupId)
+            await replaceSplitTransaction(
+              groupId,
+              values,
+              payeeName,
+              rows,
+              useRatesStore.getState().table,
+              baseCurrency,
+            );
+          else
+            await splitIntoGroup(
+              data.id,
+              values,
+              payeeName,
+              rows,
+              useRatesStore.getState().table,
+              baseCurrency,
+            );
+
+          await watchBudgets();
+          toast(t('transactions.updated'), 'success');
+          router.back();
+        }}
         onSubmit={async (values, payeeName) => {
           await updateTransaction(
             data.id,

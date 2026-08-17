@@ -68,8 +68,11 @@ interface Props {
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
   onAttach?: () => void;
+  attachmentCount?: number;
   past?: readonly PastTransaction[];
   startsFromLast?: boolean;
+  initialSplit?: boolean;
+  initialParts?: readonly SplitPart[];
   bindSubmit?: (submit: () => Promise<void>) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
@@ -95,20 +98,29 @@ export const TransactionForm = ({
   tagIds = [],
   onTagsChange,
   onAttach,
+  attachmentCount = 0,
   past = [],
   startsFromLast = false,
+  initialSplit = false,
+  initialParts,
   bindSubmit,
 }: Props) => {
   const { t, i18n } = useTranslation();
 
-  const [split, setSplit] = useState(false);
-  const [parts, setParts] = useState<SplitPart[]>(() => [emptyPart(newId())]);
+  const [split, setSplit] = useState(initialSplit);
+  const [parts, setParts] = useState<SplitPart[]>(() => [
+    ...(initialParts ?? [emptyPart(newId(), initial.type === 'income')]),
+  ]);
   const [form, setForm] = useState<FormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touchedCurrency, setTouchedCurrency] = useState(false);
 
   const parsedAmount = toMicros(
     Math.abs(Number(form.amount.replace(',', '.'))) || 0,
+  );
+
+  const signedAmount = microsFromRaw(
+    (form.type === 'income' ? 1 : -1) * Number(parsedAmount),
   );
 
   const {
@@ -277,7 +289,7 @@ export const TransactionForm = ({
     if (split && onSubmitSplit) {
       const chosen = usableParts(parts);
 
-      if (chosen.length === 0 || !isBalanced(parsedAmount, chosen)) {
+      if (chosen.length === 0 || !isBalanced(signedAmount, chosen)) {
         setErrors({ amount: t('transactions.errors.split') });
         return;
       }
@@ -339,6 +351,7 @@ export const TransactionForm = ({
             tagIds={tagIds}
             onTagsChange={onTagsChange}
             onAttach={onAttach}
+            attachmentCount={attachmentCount}
             onChange={update}
             onAccountChange={(value) => {
               update('accountId', value);
@@ -355,7 +368,7 @@ export const TransactionForm = ({
                 <View className="overflow-hidden rounded-lg border border-border">
                   <SplitEditor
                     parts={parts}
-                    total={parsedAmount}
+                    total={signedAmount}
                     currency={form.currency}
                     locale={i18n.language}
                     accountName={
@@ -366,7 +379,12 @@ export const TransactionForm = ({
                     categorySections={categorySections}
                     accountSections={accountSections}
                     onChange={setParts}
-                    onAdd={() => setParts([...parts, emptyPart(newId())])}
+                    onAdd={() =>
+                      setParts([
+                        ...parts,
+                        emptyPart(newId(), form.type === 'income'),
+                      ])
+                    }
                   />
                 </View>
               ) : null

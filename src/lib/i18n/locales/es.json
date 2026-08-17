@@ -112,6 +112,7 @@
     "splitAdd": "Añadir una parte",
     "splitPart": "Parte {{index}}",
     "splitRemaining": "Quedan {{amount}} por asignar",
+    "splitRunning": "Total acumulado",
     "filterTransfers": "Transferido a",
     "time": "Hora",
     "tags": "Etiquetas",

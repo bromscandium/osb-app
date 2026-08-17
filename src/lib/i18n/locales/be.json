@@ -112,6 +112,7 @@
     "splitAdd": "Дадаць частку",
     "splitPart": "Частка {{index}}",
     "splitRemaining": "Засталося размеркаваць {{amount}}",
+    "splitRunning": "Разам",
     "filterTransfers": "Пераказана на",
     "time": "Час",
     "tags": "Меткі",

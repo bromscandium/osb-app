@@ -112,6 +112,7 @@
     "splitAdd": "内訳を追加",
     "splitPart": "内訳 {{index}}",
     "splitRemaining": "残り {{amount}} が未割当",
+    "splitRunning": "現在の合計",
     "filterTransfers": "振替先",
     "time": "時刻",
     "tags": "タグ",

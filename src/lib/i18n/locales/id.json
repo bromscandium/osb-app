@@ -112,6 +112,7 @@
     "splitAdd": "Tambah bagian",
     "splitPart": "Bagian {{index}}",
     "splitRemaining": "Sisa {{amount}} belum dibagikan",
+    "splitRunning": "Total berjalan",
     "filterTransfers": "Ditransfer ke",
     "time": "Waktu",
     "tags": "Tag",

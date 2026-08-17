@@ -112,6 +112,7 @@
     "splitAdd": "एक हिस्सा जोड़ें",
     "splitPart": "हिस्सा {{index}}",
     "splitRemaining": "{{amount}} बाँटना बाकी है",
+    "splitRunning": "चालू योग",
     "filterTransfers": "यहाँ भेजा गया",
     "time": "समय",
     "tags": "टैग",

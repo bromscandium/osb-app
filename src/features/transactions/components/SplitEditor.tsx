@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { formatMoney, fromMicros, type Micros } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
-import { remainder, type SplitPart } from '../domain/split';
+import { remainder, splitTotal, type SplitPart } from '../domain/split';
 
 interface Open {
   key: string;
@@ -32,7 +32,7 @@ interface Props {
 }
 
 const evenly = (total: Micros, parts: readonly SplitPart[]): SplitPart[] => {
-  const each = fromMicros(total) / Math.max(1, parts.length);
+  const each = Math.abs(fromMicros(total)) / Math.max(1, parts.length);
 
   return parts.map((part) => ({ ...part, amount: each.toFixed(2) }));
 };
@@ -52,6 +52,7 @@ export const SplitEditor = ({
   const theme = useTheme();
   const [open, setOpen] = useState<Open | null>(null);
 
+  const running = splitTotal(parts);
   const left = remainder(total, parts);
   const settled = Number(left) === 0;
 
@@ -72,6 +73,16 @@ export const SplitEditor = ({
 
   return (
     <View className="bg-muted">
+      <View className="flex-row items-center gap-3 py-2 pl-5 pr-3">
+        <Text variant="caption" className="flex-1">
+          {t('transactions.splitRunning')}
+        </Text>
+
+        <Text variant="label" tone={settled ? 'default' : 'destructive'}>
+          {formatMoney(running, currency, { locale })}
+        </Text>
+      </View>
+
       {parts.map((part) => {
         const category = optionIn(categorySections, part.categoryId);
         const account = optionIn(accountSections, part.accountId);
@@ -82,6 +93,26 @@ export const SplitEditor = ({
             className="border-t border-border py-2 pl-5 pr-2"
           >
             <View className="min-h-12 flex-row items-center gap-3">
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t(
+                  part.income
+                    ? 'transactions.type.income'
+                    : 'transactions.type.expense',
+                )}
+                onPress={() => patch(part.key, { income: !part.income })}
+                className="h-7 w-7 items-center justify-center rounded-lg active:opacity-70"
+                style={{
+                  backgroundColor: `${part.income ? theme.income : theme.expense}22`,
+                }}
+              >
+                <Icon
+                  name={part.income ? 'Plus' : 'Minus'}
+                  size={14}
+                  color={part.income ? theme.income : theme.expense}
+                />
+              </Pressable>
+
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={t('transactions.category')}

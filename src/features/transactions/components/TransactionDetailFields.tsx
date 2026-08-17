@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next';
 
 import type { OptionSection } from '@/components/choice/OptionList';
 import { Icon } from '@/components/icons/Icon';
-import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { Field } from '@/components/fields/Field';
 import { GridPickerField } from '@/components/fields/GridPickerField';
@@ -36,6 +35,7 @@ interface Props {
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
   onAttach?: () => void;
+  attachmentCount?: number;
   onSplitChange?: (split: boolean) => void;
   splitBelow?: React.ReactNode;
   onChange: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
@@ -58,6 +58,7 @@ export const TransactionDetailFields = ({
   tagIds = [],
   onTagsChange,
   onAttach,
+  attachmentCount = 0,
   onSplitChange,
   splitBelow,
   onChange,
@@ -218,18 +219,35 @@ export const TransactionDetailFields = ({
         />
       ) : null}
 
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => setOpenExtras((was) => !was)}
-        className="flex-row items-center gap-2 py-1 active:opacity-70"
-      >
-        <Icon
-          name={openExtras ? 'ChevronUp' : 'ChevronDown'}
-          size={16}
-          color={theme.mutedForeground}
-        />
-        <Text variant="caption">{t('transactions.more')}</Text>
-      </Pressable>
+      <View className="flex-row items-center gap-2">
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setOpenExtras((was) => !was)}
+          className="flex-1 flex-row items-center gap-2 py-1 active:opacity-70"
+        >
+          <Icon
+            name={openExtras ? 'ChevronUp' : 'ChevronDown'}
+            size={16}
+            color={theme.mutedForeground}
+          />
+          <Text variant="caption">{t('transactions.more')}</Text>
+        </Pressable>
+
+        {onAttach ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('transactions.addPhoto')}
+            onPress={onAttach}
+            className="h-9 flex-row items-center gap-2 rounded-lg border border-border px-3 active:opacity-70"
+          >
+            <Icon name="Paperclip" size={16} color={theme.foreground} />
+
+            {attachmentCount > 0 ? (
+              <Text variant="caption">{attachmentCount}</Text>
+            ) : null}
+          </Pressable>
+        ) : null}
+      </View>
 
       {!openExtras ? null : onTagsChange ? (
         <TagField
@@ -244,28 +262,12 @@ export const TransactionDetailFields = ({
         />
       ) : null}
 
-      <View
-        className="flex-row items-end gap-2"
-        style={openExtras ? undefined : { display: 'none' }}
-      >
-        <View className="flex-1">
-          <Field
-            label={t('transactions.note')}
-            value={form.note}
-            onChangeText={(value) => onChange('note', value)}
-          />
-        </View>
-
-        {onAttach ? (
-          <Button
-            variant="outline"
-            size="icon"
-            accessibilityLabel={t('transactions.addPhoto')}
-            onPress={onAttach}
-          >
-            <Icon name="Paperclip" size={18} color={theme.foreground} />
-          </Button>
-        ) : null}
+      <View style={openExtras ? undefined : { display: 'none' }}>
+        <Field
+          label={t('transactions.note')}
+          value={form.note}
+          onChangeText={(value) => onChange('note', value)}
+        />
       </View>
     </>
   );

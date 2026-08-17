@@ -112,6 +112,7 @@
     "splitAdd": "添加一部分",
     "splitPart": "第 {{index}} 部分",
     "splitRemaining": "还剩 {{amount}} 未分配",
+    "splitRunning": "当前合计",
     "filterTransfers": "转入到",
     "time": "时间",
     "tags": "标签",

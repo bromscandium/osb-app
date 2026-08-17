@@ -112,6 +112,7 @@
     "splitAdd": "Pridať časť",
     "splitPart": "Časť {{index}}",
     "splitRemaining": "Zostáva priradiť {{amount}}",
+    "splitRunning": "Priebežný súčet",
     "filterTransfers": "Prevedené na",
     "time": "Čas",
     "tags": "Štítky",

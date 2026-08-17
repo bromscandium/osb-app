@@ -294,29 +294,34 @@ export const duplicateTransaction = async (
   return copy;
 };
 
+export interface SplitRow {
+  categoryId: string | null;
+  accountId: string | null;
+  amount: Micros;
+  note: string;
+  income: boolean;
+}
+
 export const createSplitTransaction = async (
   values: TransactionValues,
   payeeName: string | null,
-  parts: readonly {
-    categoryId: string | null;
-    accountId: string | null;
-    amount: Micros;
-    note: string;
-  }[],
+  parts: readonly SplitRow[],
   table: RateTable | null,
   baseCurrency: string,
+  group?: string,
 ): Promise<string> => {
-  const splitGroupId = newId();
+  const splitGroupId = group ?? newId();
   const payeeId = await resolvePayee(payeeName);
-  const sign = Number(values.amount) < 0 ? -1 : 1;
 
   const rows: NewTransaction[] = [];
   for (const part of parts) {
-    const amount = microsFromRaw(sign * Math.abs(Number(part.amount)));
+    const amount = microsFromRaw(
+      (part.income ? 1 : -1) * Math.abs(Number(part.amount)),
+    );
     const accountId = part.accountId ?? values.accountId;
     rows.push({
       id: newId(),
-      type: values.type,
+      type: part.income ? 'income' : 'expense',
       amount,
       ...(await heldAmounts(
         { ...values, amount, accountId },
@@ -338,6 +343,52 @@ export const createSplitTransaction = async (
   await db.insert(transactions).values(rows);
 
   return splitGroupId;
+};
+
+export const splitGroupQuery = (groupId: string) =>
+  db
+    .select({
+      id: transactions.id,
+      amount: transactions.amount,
+      categoryId: transactions.categoryId,
+      accountId: transactions.accountId,
+      note: transactions.note,
+    })
+    .from(transactions)
+    .where(eq(transactions.splitGroupId, groupId))
+    .orderBy(asc(transactions.createdAt));
+
+export const replaceSplitTransaction = async (
+  groupId: string,
+  values: TransactionValues,
+  payeeName: string | null,
+  parts: readonly SplitRow[],
+  table: RateTable | null,
+  baseCurrency: string,
+): Promise<string> => {
+  await db.delete(transactions).where(eq(transactions.splitGroupId, groupId));
+
+  return createSplitTransaction(
+    values,
+    payeeName,
+    parts,
+    table,
+    baseCurrency,
+    groupId,
+  );
+};
+
+export const splitIntoGroup = async (
+  id: string,
+  values: TransactionValues,
+  payeeName: string | null,
+  parts: readonly SplitRow[],
+  table: RateTable | null,
+  baseCurrency: string,
+): Promise<string> => {
+  await db.delete(transactions).where(eq(transactions.id, id));
+
+  return createSplitTransaction(values, payeeName, parts, table, baseCurrency);
 };
 
 export const updateTransaction = async (

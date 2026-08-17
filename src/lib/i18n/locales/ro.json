@@ -112,6 +112,7 @@
     "splitAdd": "Adaugă o parte",
     "splitPart": "Partea {{index}}",
     "splitRemaining": "Mai sunt {{amount}} de repartizat",
+    "splitRunning": "Total curent",
     "filterTransfers": "Transferat către",
     "time": "Oră",
     "tags": "Etichete",

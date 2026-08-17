@@ -112,6 +112,7 @@
     "splitAdd": "Thêm một phần",
     "splitPart": "Phần {{index}}",
     "splitRemaining": "Còn {{amount}} chưa phân bổ",
+    "splitRunning": "Tổng đang tính",
     "filterTransfers": "Chuyển sang",
     "time": "Giờ",
     "tags": "Thẻ",

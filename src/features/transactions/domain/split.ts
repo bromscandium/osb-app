@@ -6,14 +6,16 @@ export interface SplitPart {
   accountId: string | null;
   amount: string;
   note: string;
+  income: boolean;
 }
 
-export const emptyPart = (key: string): SplitPart => ({
+export const emptyPart = (key: string, income = false): SplitPart => ({
   key,
   categoryId: null,
   accountId: null,
   amount: '',
   note: '',
+  income,
 });
 
 export const partAmount = (part: SplitPart): Micros => {
@@ -22,13 +24,16 @@ export const partAmount = (part: SplitPart): Micros => {
   return Number.isFinite(parsed) ? toMicros(Math.abs(parsed)) : toMicros(0);
 };
 
+export const partSigned = (part: SplitPart): Micros =>
+  microsFromRaw((part.income ? 1 : -1) * Number(partAmount(part)));
+
 export const splitTotal = (parts: readonly SplitPart[]): Micros =>
   microsFromRaw(
-    parts.reduce((total, part) => total + Number(partAmount(part)), 0),
+    parts.reduce((total, part) => total + Number(partSigned(part)), 0),
   );
 
 export const remainder = (total: Micros, parts: readonly SplitPart[]): Micros =>
-  microsFromRaw(Math.abs(Number(total)) - Number(splitTotal(parts)));
+  microsFromRaw(Number(total) - Number(splitTotal(parts)));
 
 export const isBalanced = (
   total: Micros,

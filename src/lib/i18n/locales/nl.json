@@ -112,6 +112,7 @@
     "splitAdd": "Deel toevoegen",
     "splitPart": "Deel {{index}}",
     "splitRemaining": "Nog {{amount}} toe te wijzen",
+    "splitRunning": "Lopend totaal",
     "filterTransfers": "Overgeboekt naar",
     "time": "Tijd",
     "tags": "Labels",

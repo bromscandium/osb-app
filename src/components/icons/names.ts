@@ -28,6 +28,7 @@ export const ICON_NAMES = [
   'Globe',
   'Info',
   'Landmark',
+  'Minus',
   'Palette',
   'Pencil',
   'Plus',

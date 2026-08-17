@@ -112,6 +112,7 @@
     "splitAdd": "Lägg till en del",
     "splitPart": "Del {{index}}",
     "splitRemaining": "{{amount}} kvar att fördela",
+    "splitRunning": "Löpande summa",
     "filterTransfers": "Överfört till",
     "time": "Tid",
     "tags": "Etiketter",
