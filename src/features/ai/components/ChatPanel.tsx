@@ -157,10 +157,22 @@ export const ChatPanel = () => {
 
     if (state.kind !== 'ready') {
       setBusy(false);
-      toast(
-        t(state.kind === 'noVendor' ? 'ai.noVendor' : 'ai.needsKey'),
-        'error',
-      );
+
+      void setMessages([
+        ...useChatStore.getState().messages,
+        {
+          id: newId(),
+          from: 'trouble',
+          text: t(
+            state.kind === 'noVendor'
+              ? 'ai.noVendor'
+              : state.kind === 'locked'
+                ? 'security.keysLocked'
+                : 'ai.needsKey',
+          ),
+        },
+      ]);
+
       return;
     }
 
@@ -467,9 +479,9 @@ export const ChatPanel = () => {
       </ScrollView>
 
       <Animated.View
-        style={{ paddingBottom: room }}
+        style={{ paddingBottom: Animated.add(room, 16) }}
         className={cn(
-          'border-t border-border bg-background pb-4 pt-3',
+          'border-t border-border bg-background pt-3',
           LAYOUT.screenX,
         )}
       >

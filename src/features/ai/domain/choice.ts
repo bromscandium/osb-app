@@ -1,4 +1,4 @@
-import { readApiKey } from '@/features/settings/domain/key-store';
+import { readKey } from '@/features/settings/domain/key-store';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import { vendorById } from '@/lib/ai/registry';
 import type { AiVendor } from '@/lib/ai/types';
@@ -40,13 +40,18 @@ export const readChoice = async (): Promise<AiChoice | null> => {
 export type ReadyState =
   | { kind: 'ready'; choice: AiChoice; key: string }
   | { kind: 'noVendor' }
+  | { kind: 'locked'; choice: AiChoice }
   | { kind: 'noKey'; choice: AiChoice };
 
 export const readReady = async (): Promise<ReadyState> => {
   const choice = await readChoice();
   if (!choice) return { kind: 'noVendor' };
 
-  const key = await readApiKey(choice.vendor.keySlot);
+  const state = await readKey(choice.vendor.keySlot);
 
-  return key ? { kind: 'ready', choice, key } : { kind: 'noKey', choice };
+  if (state.kind === 'open') return { kind: 'ready', choice, key: state.value };
+
+  return state.kind === 'locked'
+    ? { kind: 'locked', choice }
+    : { kind: 'noKey', choice };
 };

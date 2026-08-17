@@ -57,8 +57,12 @@ export const VendorSection = () => {
         </Section>
       ) : null}
 
-      {state?.kind === 'noKey' ? (
-        <Section title={t('ai.needsKey')}>
+      {state?.kind === 'noKey' || state?.kind === 'locked' ? (
+        <Section
+          title={t(
+            state.kind === 'locked' ? 'security.keysLocked' : 'ai.needsKey',
+          )}
+        >
           <Text variant="caption">{t('ai.needsKeyHint')}</Text>
           <Button
             variant="outline"
