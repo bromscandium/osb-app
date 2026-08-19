@@ -29,7 +29,7 @@ const TagsScreen = () => {
   const draftId = draft?.id ?? null;
 
   const { data } = useLiveData(
-    () => tagListQuery,
+    () => tagListQuery(),
     ['tags', 'transaction_tags'],
   );
 

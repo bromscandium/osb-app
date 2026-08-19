@@ -9,13 +9,15 @@ import { QuickAddWidget } from '@/features/widgets/components/QuickAddWidget';
 import { DEEP_LINKS } from '@/config/links';
 import { useAppearanceStore } from '@/store/appearance';
 
-export const useWidgetAccent = (): void => {
+export const useWidgetAccent = (ready: boolean): void => {
   const accent = useAppearanceStore((state) => state.accent);
   const hue = useAppearanceStore((state) => state.customHue);
   const saturation = useAppearanceStore((state) => state.customSaturation);
   const lightness = useAppearanceStore((state) => state.customLightness);
 
   useEffect(() => {
+    if (!ready) return;
+
     void widgetAccent().then((colour) =>
       requestWidgetUpdate({
         widgetName: 'QuickAdd',
@@ -28,5 +30,5 @@ export const useWidgetAccent = (): void => {
         ),
       }),
     );
-  }, [accent, hue, saturation, lightness]);
+  }, [ready, accent, hue, saturation, lightness]);
 };

@@ -2,10 +2,14 @@ import { ChevronDown, Plus } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { OptionList, type Option } from '@/components/choice/OptionList';
+import {
+  OptionList,
+  type Option,
+  type OptionSection,
+} from '@/components/choice/OptionList';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Input } from '@/components/ui/Input';
+import { SearchInput } from '@/components/choice/SearchInput';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
@@ -13,6 +17,7 @@ interface Props<T extends string> {
   label: string;
   placeholder: string;
   options: readonly Option<T>[];
+  sections?: readonly OptionSection<T>[];
   value: T | null;
   onChange: (value: T) => void;
   error?: string;
@@ -23,6 +28,7 @@ interface Props<T extends string> {
 
 export const PickerField = <T extends string>({
   label,
+  sections,
   placeholder,
   options,
   value,
@@ -87,19 +93,9 @@ export const PickerField = <T extends string>({
           </Pressable>
         ) : null}
 
-        {searchPlaceholder ? (
-          <View className="pb-2">
-            <Input
-              value={query}
-              onChangeText={setQuery}
-              placeholder={searchPlaceholder}
-              autoCorrect={false}
-            />
-          </View>
-        ) : null}
-
         <ScrollView showsVerticalScrollIndicator={false}>
           <OptionList
+            sections={sections}
             options={matching}
             selected={value ?? ('' as T)}
             onSelect={(next) => {
@@ -108,6 +104,16 @@ export const PickerField = <T extends string>({
             }}
           />
         </ScrollView>
+
+        {searchPlaceholder ? (
+          <View className="border-t border-border pt-2">
+            <SearchInput
+              value={query}
+              onChange={setQuery}
+              placeholder={searchPlaceholder}
+            />
+          </View>
+        ) : null}
       </Overlay>
     </View>
   );

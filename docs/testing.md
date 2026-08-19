@@ -21,9 +21,25 @@ tests/
   db/         migrations, foreign keys, indexes, defaults
   load/       the hot paths, against a ledger the size of a real one
   components/ rendering and interaction, the only folder Jest reads
+  live/       the assistant against a real model, run by hand
   e2e/        Maestro flows against an installed build
   fixtures/   typed factories shared across the suites
 ```
+
+`live/` is the only suite that leaves the machine, so it is not in `test` and
+not in a hook. `bun run test:ai` puts six questions to a real model and checks
+that it asks for the right tool, keeps to the protocol, follows up from what
+was said before, and proposes a change rather than making one. It earns its
+keep: the assistant was answering nothing at all against Gemini while every
+offline test passed, and only this suite saw it — see
+[docs/ai.md](ai.md).
+
+It reads `OSB_AI_KEY` and `OSB_AI_MODEL` from `.env`, which Bun loads on its
+own and `.gitignore` keeps out of the repository; `.env.example` records the
+names. The key must never be given a name starting with `EXPO_PUBLIC_`, since
+Expo inlines those into the bundle and an APK is a zip. Without a key the
+whole suite skips rather than fails. It paces itself at five seconds a request
+because the free tier counts them.
 
 `load/` exists because the app was killed by the heap twice: once on import
 and once on opening the transaction list. Those failures were invisible to a

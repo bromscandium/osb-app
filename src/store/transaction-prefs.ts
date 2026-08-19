@@ -1,0 +1,69 @@
+import { create } from 'zustand';
+
+import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
+
+const KEYS = {
+  suggestItems: 'transactions.suggestItems',
+  fillsAmount: 'transactions.fillsAmount',
+  fillsCurrency: 'transactions.fillsCurrency',
+  fillsAccount: 'transactions.fillsAccount',
+  fillsCategory: 'transactions.fillsCategory',
+  fillsNote: 'transactions.fillsNote',
+  fillsTags: 'transactions.fillsTags',
+  fromLast: 'transactions.fromLast',
+  assistantButton: 'transactions.assistantButton',
+  assistantVoiceFirst: 'transactions.assistantVoiceFirst',
+  assistantAutoSave: 'transactions.assistantAutoSave',
+} as const;
+
+export type TransactionPref = keyof typeof KEYS;
+
+const DEFAULTS: Record<TransactionPref, boolean> = {
+  suggestItems: true,
+  fillsAmount: true,
+  fillsCurrency: true,
+  fillsAccount: true,
+  fillsCategory: true,
+  fillsNote: false,
+  fillsTags: false,
+  fromLast: false,
+  assistantButton: true,
+  assistantVoiceFirst: false,
+  assistantAutoSave: false,
+};
+
+interface TransactionPrefsState extends Record<TransactionPref, boolean> {
+  hydrated: boolean;
+  hydrate: () => Promise<void>;
+  set: (key: TransactionPref, value: boolean) => Promise<void>;
+}
+
+const asBoolean = (stored: string | null, fallback: boolean): boolean =>
+  stored === null || stored === '' ? fallback : stored === 'true';
+
+const NAMES = Object.keys(KEYS) as TransactionPref[];
+
+export const useTransactionPrefs = create<TransactionPrefsState>((set) => ({
+  ...DEFAULTS,
+  hydrated: false,
+
+  hydrate: async () => {
+    const stored = await Promise.all(
+      NAMES.map((name) => readSetting(KEYS[name])),
+    );
+
+    const held = Object.fromEntries(
+      NAMES.map((name, at) => [
+        name,
+        asBoolean(stored[at] ?? null, DEFAULTS[name]),
+      ]),
+    ) as Record<TransactionPref, boolean>;
+
+    set({ ...held, hydrated: true });
+  },
+
+  set: async (key, value) => {
+    set({ [key]: value } as Partial<TransactionPrefsState>);
+    await writeSetting(KEYS[key], String(value));
+  },
+}));

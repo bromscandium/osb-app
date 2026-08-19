@@ -138,3 +138,57 @@ bridge and fails silently on React Native 0.73+.
 
 Recognition is performed by the platform, frequently on-device, at no cost.
 The resulting text enters the tier ladder above. **Audio is never uploaded.**
+
+## Asking the ledger rather than shipping it
+
+The assistant is not handed the ledger. It is handed a list of tools and asks
+for what it needs; the query runs on the device and only its answer leaves.
+
+    searchTransactions {"text": "pizza", "account": "Mono", "from": …, "to": …}
+    spendingBy         {"groupBy": "category|account|payee|tag", "from": …}
+    accountBalances    {}
+    budgetStatus       {}
+    comparePeriods     {"from": …, "to": …}
+    upcoming           {"days": 7}
+    netWorth           {"from": …, "to": …}
+    cashFlow           {"from": …, "to": …}
+    exchangeRate       {"text": "UAH"}
+
+Four ways of grouping spending are one tool with a parameter rather than four
+tools. Every tool costs a line in the rules that ride with each request and
+another chance of the model reaching for the wrong one, so the catalogue grows
+by parameters before it grows by names.
+
+Nothing is attached to the question. A ninety-day summary used to ride along
+with every one, which was two sources for the same figures: the summary always
+covered ninety days while a tool covers the period actually asked about, so the
+two disagreed by design and the model picked whichever sat closer. It is gone.
+
+Sending the whole ledger would be about thirty thousand tokens a question on a
+two-thousand-row file. The cost is small; the objections are not. Every
+question would carry the entire ledger off the device, and a model asked to add
+up forty rows will state a wrong total with total confidence.
+
+**The protocol is JSON over the plain text interface**, not each vendor's
+function-calling format. A reply is either `{"ask": …}` or `{"answer": …}`;
+anything else is read as an answer. That works with all four vendors through
+the one `ask` they already implement, and with any vendor added later, without
+four request shapes and four parsers.
+
+**Gemini is the exception, and it was not a choice.** A catalogue of names with
+argument shapes written into the prompt is read by Gemini 3 as a set of
+function declarations, and it answers with a native call — which fails, because
+the request declared no functions. The reply comes back with no text at all and
+`finishReason: MALFORMED_FUNCTION_CALL`, three times in three. Renaming the key
+from `tool` to `ask` did not help; the shape of the catalogue is the trigger,
+not the word. So `AiRequest` carries an optional `tools` list, the Gemini vendor
+declares them properly, and the call it makes is translated back into the same
+JSON the other vendors write by hand. Nothing above the vendor knows the
+difference. The text rules still ride along, since they cost little and the
+other three need them.
+
+This was found by `tests/live/ai.test.ts` and by nothing else: every offline
+test passed throughout.
+
+The loop is bounded at four rounds. A model that keeps asking would otherwise
+ask forever.

@@ -144,6 +144,7 @@ export const TransactionFilterSheet = ({
           {accounts.length > 0 ? (
             <ChipGroup
               title={t('transactions.filterAccounts')}
+              badges
               options={accounts}
               selected={filter.accountIds}
               onToggle={(id) =>
@@ -160,6 +161,7 @@ export const TransactionFilterSheet = ({
               <ChipGroup
                 key={group.kind}
                 title={t(`transactions.filterCategories.${group.kind}`)}
+                badges
                 options={group.options}
                 selected={filter.categoryIds}
                 onToggle={(id) =>
@@ -175,6 +177,7 @@ export const TransactionFilterSheet = ({
           {accounts.length > 0 ? (
             <ChipGroup
               title={t('transactions.filterTransfers')}
+              badges
               options={accounts}
               selected={filter.counterAccountIds}
               onToggle={(id) =>

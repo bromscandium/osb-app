@@ -1,10 +1,11 @@
 const { withGradleProperties } = require('@expo/config-plugins');
 
 const LIMITS = {
-  'org.gradle.jvmargs': '-Xmx2048m -XX:MaxMetaspaceSize=512m',
+  'org.gradle.jvmargs': '-Xmx4096m -XX:MaxMetaspaceSize=1024m',
   'org.gradle.workers.max': '4',
-  'kotlin.daemon.jvmargs': '-Xmx1024m',
-  'org.gradle.parallel': 'false',
+  'kotlin.daemon.jvmargs': '-Xmx2048m',
+  'org.gradle.parallel': 'true',
+  'org.gradle.caching': 'true',
 };
 
 const withBuildMemory = (config) =>

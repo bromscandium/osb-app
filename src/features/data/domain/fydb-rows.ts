@@ -5,7 +5,7 @@ export interface FydbRow {
   status: number | null;
 }
 
-const VOID = 3;
+export const VOID_STATUS = 3;
 
 export const isImportable = (row: FydbRow): boolean =>
-  isActive(row.deletedTransaction) && row.status !== VOID;
+  isActive(row.deletedTransaction) && row.status !== VOID_STATUS;

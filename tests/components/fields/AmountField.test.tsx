@@ -7,8 +7,8 @@ const setup = async (value = '', onChange = jest.fn()) => {
     <AmountField
       label="Amount"
       value={value}
-      currency="UAH"
       doneLabel="Done"
+      clearLabel="C"
       onChange={onChange}
     />,
   );
@@ -28,10 +28,10 @@ describe('AmountField', () => {
     expect(screen.getByText('0')).toBeOnTheScreen();
   });
 
-  it('shows the currency beside the amount', async () => {
+  it('shows the amount and leaves the currency to the field beside it', async () => {
     await setup('12.50');
-    expect(screen.getByText('UAH')).toBeOnTheScreen();
     expect(screen.getByText('12.50')).toBeOnTheScreen();
+    expect(screen.queryByText('UAH')).toBeNull();
   });
 
   it('keeps the pad shut until the field is tapped', async () => {
@@ -69,7 +69,8 @@ describe('AmountField', () => {
     await openPad();
     await tap('1', '0', '+', '5');
 
-    expect(screen.getByText('= 15.00 UAH')).toBeOnTheScreen();
+    expect(screen.getByText('10+5 =')).toBeOnTheScreen();
+    expect(screen.getByText('15')).toBeOnTheScreen();
   });
 
   it('takes the last digit back', async () => {
@@ -87,7 +88,7 @@ describe('AmountField', () => {
 
     await openPad();
     await tap('9', '9');
-    await fireEvent.press(screen.getByText('C'));
+    await tap('clear');
     await fireEvent.press(screen.getByText('Done'));
 
     expect(onChange).toHaveBeenCalledWith('');
@@ -107,8 +108,8 @@ describe('AmountField', () => {
       <AmountField
         label="Amount"
         value=""
-        currency="UAH"
         doneLabel="Done"
+        clearLabel="C"
         error="Enter an amount"
         onChange={jest.fn()}
       />,

@@ -36,7 +36,7 @@ export const Confirm = ({
         label={confirmLabel}
         onPress={() => void onConfirm()}
       />
-      <Button variant="ghost" label={cancelLabel} onPress={onCancel} />
+      <Button variant="outline" label={cancelLabel} onPress={onCancel} />
     </Stack>
   </Overlay>
 );

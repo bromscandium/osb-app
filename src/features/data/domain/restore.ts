@@ -5,7 +5,12 @@ import { DevSettings } from 'react-native';
 import { backupDirectory } from '@/features/data/domain/backups';
 import { wipeKeys } from '@/lib/secrets';
 import { clearAttempts, clearSecret } from '@/features/security/domain/lock';
-import { DATABASE_NAME, sqlite } from '@/lib/db/client';
+import {
+  closeLedger,
+  DATABASE_NAME,
+  ledgerHandle,
+  openLedger,
+} from '@/lib/db/client';
 import { ensureLookupData } from '@/lib/db/repositories/defaults';
 import { erasableTables } from '@/lib/db/tables';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
@@ -57,7 +62,7 @@ export const restoreBackup = async (picked: File): Promise<void> => {
 
   await step('copy', () => stageFile(picked, STAGED));
   await step('verify', assertLooksLikeOsb);
-  await step('close', () => sqlite.closeSync());
+  await step('close', closeLedger);
 
   const previous = new File(directory, PREVIOUS);
 
@@ -86,6 +91,8 @@ export const restoreBackup = async (picked: File): Promise<void> => {
       if (sidecar.exists) sidecar.delete();
     }
   });
+
+  await step('reopen', openLedger);
 };
 
 export const reloadAfterRestore = (): boolean => {
@@ -102,10 +109,10 @@ export const eraseEverything = async (): Promise<void> => {
     .map((table) => `DELETE FROM "${table}";`)
     .join(' ');
 
-  sqlite.execSync('PRAGMA foreign_keys = OFF;');
-  sqlite.execSync(`BEGIN; ${statements} COMMIT;`);
-  sqlite.execSync('PRAGMA foreign_keys = ON;');
-  sqlite.execSync('VACUUM;');
+  ledgerHandle().executeSync('PRAGMA foreign_keys = OFF;');
+  ledgerHandle().executeSync(`BEGIN; ${statements} COMMIT;`);
+  ledgerHandle().executeSync('PRAGMA foreign_keys = ON;');
+  ledgerHandle().executeSync('VACUUM;');
 
   for (const name of [STAGED, PREVIOUS]) {
     for (const file of databaseFiles(directory, name)) {

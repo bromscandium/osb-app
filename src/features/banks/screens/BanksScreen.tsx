@@ -1,29 +1,67 @@
+import { useLiveQuery } from '@/lib/db/live';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Stack } from '@/components/layout/Stack';
 
+import { Segmented } from '@/components/choice/Segmented';
+import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
-import { Screen } from '@/components/layout/Screen';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
-import { Text } from '@/components/ui/Text';
+import { Button } from '@/components/ui/Button';
+import { ConnectionCard } from '@/features/banks/components/ConnectionCard';
+import {
+  connectableNow,
+  institutions,
+} from '@/features/banks/domain/institutions';
+import { NoticeCatcher } from '@/features/notifications/components/NoticeCatcher';
+import { connectionListQuery } from '@/lib/db/repositories/connections';
+
+const OPEN = institutions.filter(connectableNow);
 
 const BanksScreen = () => {
   const { t } = useTranslation();
+  const router = useRouter();
+  const [chosen, setChosen] = useState(OPEN[0]?.id ?? '');
+
+  const { data: connections } = useLiveQuery(connectionListQuery());
+
+  const institution = OPEN.find((one) => one.id === chosen) ?? OPEN[0] ?? null;
+
+  const connection = (connections ?? []).find(
+    (row) => row.institutionId === institution?.id,
+  );
 
   return (
-    <Screen
+    <DrawerScreen
       scroll
-      leading={<DrawerButton label={t('common.menu')} />}
       title={t('tabs.banks')}
+      headerBelow={
+        <Segmented
+          value={institution?.id ?? ''}
+          onChange={setChosen}
+          options={OPEN.map((one) => ({ value: one.id, label: one.name }))}
+        />
+      }
     >
       <Stack>
-        <Section
-          title={t('connections.banksTitle')}
-          hint={t('connections.emptyHint')}
-        >
-          <Text variant="caption">{t('connections.empty')}</Text>
-        </Section>
+        {connection ? (
+          <ConnectionCard key={connection.id} connection={connection} />
+        ) : (
+          <Section
+            title={institution?.name ?? t('connections.banksTitle')}
+            hint={t('connections.emptyHint')}
+          >
+            <Button
+              variant="outline"
+              label={t('connections.add')}
+              onPress={() => router.push('/api-keys')}
+            />
+          </Section>
+        )}
+
+        <NoticeCatcher />
       </Stack>
-    </Screen>
+    </DrawerScreen>
   );
 };
 

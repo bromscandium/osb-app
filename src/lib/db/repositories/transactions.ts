@@ -1,10 +1,13 @@
 import { asc, between, desc, eq, inArray, sql } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/sqlite-core';
 
 import {
   accounts,
   categories,
+  connections,
   db,
   payees,
+  recurrences,
   transactions,
   type NewTransaction,
 } from '@/lib/db';
@@ -74,6 +77,7 @@ const LIST_COLUMNS = {
   accountId: transactions.accountId,
   counterAccountId: transactions.counterAccountId,
   categoryId: transactions.categoryId,
+  splitGroupId: transactions.splitGroupId,
 };
 
 export interface Page {
@@ -119,29 +123,30 @@ export const tagNamesForQuery = (ids: readonly string[]) =>
     .innerJoin(tags, eq(tags.id, transactionTags.tagId))
     .where(inArray(transactionTags.transactionId, [...ids]));
 
-export const transactionSummaryQuery = db
-  .select({
-    id: transactions.id,
-    type: transactions.type,
-    amount: transactions.amount,
-    currency: transactions.currency,
-    fxRate: transactions.fxRate,
-    occurredAt: transactions.occurredAt,
-    note: transactions.note,
-    accountId: transactions.accountId,
-    counterAccountId: transactions.counterAccountId,
-    categoryId: transactions.categoryId,
-    accountName: accounts.name,
-    categoryName: categories.name,
-    categoryIcon: categories.icon,
-    categoryColor: categories.color,
-    payeeName: payees.name,
-  })
-  .from(transactions)
-  .leftJoin(accounts, eq(transactions.accountId, accounts.id))
-  .leftJoin(categories, eq(transactions.categoryId, categories.id))
-  .leftJoin(payees, eq(transactions.payeeId, payees.id))
-  .orderBy(desc(transactions.occurredAt));
+export const transactionSummaryQuery = () =>
+  db
+    .select({
+      id: transactions.id,
+      type: transactions.type,
+      amount: transactions.amount,
+      currency: transactions.currency,
+      fxRate: transactions.fxRate,
+      occurredAt: transactions.occurredAt,
+      note: transactions.note,
+      accountId: transactions.accountId,
+      counterAccountId: transactions.counterAccountId,
+      categoryId: transactions.categoryId,
+      accountName: accounts.name,
+      categoryName: categories.name,
+      categoryIcon: categories.icon,
+      categoryColor: categories.color,
+      payeeName: payees.name,
+    })
+    .from(transactions)
+    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .orderBy(desc(transactions.occurredAt));
 
 export const transactionsBetweenQuery = (from: string, to: string) =>
   db
@@ -169,6 +174,29 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
     .where(between(transactions.occurredAt, from, to))
     .orderBy(desc(transactions.occurredAt));
 
+const counterAccounts = alias(accounts, 'counter_accounts');
+
+export const flowBetweenQuery = (from: string, to: string) =>
+  db
+    .select({
+      type: transactions.type,
+      amount: transactions.accountAmount,
+      fxRate: transactions.fxRate,
+      accountTypeId: accounts.typeId,
+      accountSpendable: accounts.spendable,
+      counterAccountTypeId: counterAccounts.typeId,
+      counterAccountSpendable: counterAccounts.spendable,
+    })
+    .from(transactions)
+    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .leftJoin(
+      counterAccounts,
+      eq(transactions.counterAccountId, counterAccounts.id),
+    )
+    .where(between(transactions.occurredAt, from, to));
+
+const parentCategories = alias(categories, 'parent_categories');
+
 export const transactionQuery = (id: string) =>
   db
     .select({
@@ -185,9 +213,25 @@ export const transactionQuery = (id: string) =>
       counterAccountId: transactions.counterAccountId,
       categoryId: transactions.categoryId,
       payeeName: payees.name,
+      status: transactions.status,
+      source: transactions.source,
+      externalId: transactions.externalId,
+      transferGroupId: transactions.transferGroupId,
+      splitGroupId: transactions.splitGroupId,
+      createdAt: transactions.createdAt,
+      categoryName: categories.name,
+      categoryIcon: categories.icon,
+      categoryColor: categories.color,
+      parentCategoryName: parentCategories.name,
+      connectionLabel: connections.label,
+      recurrenceFrequency: recurrences.frequency,
     })
     .from(transactions)
     .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(parentCategories, eq(categories.parentId, parentCategories.id))
+    .leftJoin(connections, eq(transactions.connectionId, connections.id))
+    .leftJoin(recurrences, eq(transactions.recurrenceId, recurrences.id))
     .where(eq(transactions.id, id))
     .limit(1);
 
@@ -272,28 +316,43 @@ export const duplicateTransaction = async (
   return copy;
 };
 
+export interface SplitRow {
+  categoryId: string | null;
+  accountId: string | null;
+  amount: Micros;
+  note: string;
+  income: boolean;
+}
+
 export const createSplitTransaction = async (
   values: TransactionValues,
   payeeName: string | null,
-  parts: readonly { categoryId: string | null; amount: Micros; note: string }[],
+  parts: readonly SplitRow[],
   table: RateTable | null,
   baseCurrency: string,
+  group?: string,
 ): Promise<string> => {
-  const splitGroupId = newId();
+  const splitGroupId = group ?? newId();
   const payeeId = await resolvePayee(payeeName);
-  const sign = Number(values.amount) < 0 ? -1 : 1;
 
   const rows: NewTransaction[] = [];
   for (const part of parts) {
-    const amount = microsFromRaw(sign * Math.abs(Number(part.amount)));
+    const amount = microsFromRaw(
+      (part.income ? 1 : -1) * Math.abs(Number(part.amount)),
+    );
+    const accountId = part.accountId ?? values.accountId;
     rows.push({
       id: newId(),
-      type: values.type,
+      type: part.income ? 'income' : 'expense',
       amount,
-      ...(await heldAmounts({ ...values, amount }, table, baseCurrency)),
+      ...(await heldAmounts(
+        { ...values, amount, accountId },
+        table,
+        baseCurrency,
+      )),
       currency: values.currency,
       occurredAt: values.occurredAt,
-      accountId: values.accountId,
+      accountId,
       counterAccountId: values.counterAccountId,
       categoryId: part.categoryId,
       payeeId,
@@ -306,6 +365,61 @@ export const createSplitTransaction = async (
   await db.insert(transactions).values(rows);
 
   return splitGroupId;
+};
+
+export const splitGroupQuery = (groupId: string) =>
+  db
+    .select({
+      id: transactions.id,
+      amount: transactions.amount,
+      accountAmount: transactions.accountAmount,
+      currency: transactions.currency,
+      categoryId: transactions.categoryId,
+      accountId: transactions.accountId,
+      categoryName: categories.name,
+      categoryIcon: categories.icon,
+      categoryColor: categories.color,
+      accountName: accounts.name,
+      accountCurrency: accounts.currency,
+      note: transactions.note,
+    })
+    .from(transactions)
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .where(eq(transactions.splitGroupId, groupId))
+    .orderBy(asc(transactions.createdAt));
+
+export const replaceSplitTransaction = async (
+  groupId: string,
+  values: TransactionValues,
+  payeeName: string | null,
+  parts: readonly SplitRow[],
+  table: RateTable | null,
+  baseCurrency: string,
+): Promise<string> => {
+  await db.delete(transactions).where(eq(transactions.splitGroupId, groupId));
+
+  return createSplitTransaction(
+    values,
+    payeeName,
+    parts,
+    table,
+    baseCurrency,
+    groupId,
+  );
+};
+
+export const splitIntoGroup = async (
+  id: string,
+  values: TransactionValues,
+  payeeName: string | null,
+  parts: readonly SplitRow[],
+  table: RateTable | null,
+  baseCurrency: string,
+): Promise<string> => {
+  await db.delete(transactions).where(eq(transactions.id, id));
+
+  return createSplitTransaction(values, payeeName, parts, table, baseCurrency);
 };
 
 export const updateTransaction = async (

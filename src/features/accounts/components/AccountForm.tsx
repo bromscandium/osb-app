@@ -1,4 +1,4 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useLiveQuery } from '@/lib/db/live';
 
 import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 import { useMemo, useState } from 'react';
@@ -46,6 +46,7 @@ interface Props {
   onSubmit: (values: AccountValues) => Promise<void>;
   onArchive?: () => Promise<void>;
   onRestore?: () => Promise<void>;
+  onDelete?: () => void;
 }
 
 export const AccountForm = ({
@@ -54,12 +55,13 @@ export const AccountForm = ({
   onSubmit,
   onArchive,
   onRestore,
+  onDelete,
 }: Props) => {
   const { t } = useTranslation();
   const [form, setForm] = useState<AccountFormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const { data: typeRows } = useLiveQuery(accountTypeListQuery);
+  const { data: typeRows } = useLiveQuery(accountTypeListQuery());
   const currencyOptions = useCurrencyOptions();
 
   const typeSections = useMemo(
@@ -187,8 +189,10 @@ export const AccountForm = ({
         archived={initial.archived}
         archiveLabel={t('accounts.archive')}
         restoreLabel={t('common.restore')}
+        deleteLabel={initial.archived ? t('common.delete') : undefined}
         onArchive={onArchive ? () => void onArchive() : undefined}
         onRestore={onRestore ? () => void onRestore() : undefined}
+        onDelete={initial.archived ? onDelete : undefined}
       />
     </Stack>
   );

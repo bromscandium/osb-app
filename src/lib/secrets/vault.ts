@@ -1,15 +1,6 @@
 import { KEY_SLOTS } from '@/features/settings/domain/api-keys';
-import {
-  fromBase64,
-  keyFromPassword,
-  newKey,
-  newSalt,
-  open,
-  openText,
-  seal,
-  sealText,
-  toBase64,
-} from './cipher';
+import { fromBase64, newKey, openText, sealText, toBase64 } from './cipher';
+import { openWithPassword, sealWithPassword } from './sealed';
 import { dropSecret, putSecret, readSecret } from './store';
 import { clampWindow, expiryFrom, isOpen, DEFAULT_WINDOW } from './window';
 
@@ -85,10 +76,16 @@ export const unlockVault = async (password: string): Promise<boolean> => {
     readSecret(KEYS.wrapped),
   ]);
 
-  if (!saltText || !wrapped) return false;
+  if (!wrapped) return false;
 
-  const key = open(keyFromPassword(password, fromBase64(saltText)), wrapped);
+  const legacy = saltText ? { salt: fromBase64(saltText) } : undefined;
+  const key = openWithPassword(wrapped, password, legacy);
   if (!key) return false;
+
+  if (legacy) {
+    await putSecret(KEYS.wrapped, sealWithPassword(key, password));
+    await dropSecret(KEYS.salt);
+  }
 
   await hold(key, await vaultWindow());
 
@@ -99,11 +96,10 @@ export const createVault = async (
   password: string,
   days: number = DEFAULT_WINDOW,
 ): Promise<void> => {
-  const salt = newSalt();
   const key = newKey();
 
-  await putSecret(KEYS.salt, toBase64(salt));
-  await putSecret(KEYS.wrapped, seal(keyFromPassword(password, salt), key));
+  await dropSecret(KEYS.salt);
+  await putSecret(KEYS.wrapped, sealWithPassword(key, password));
   await hold(key, days);
 };
 

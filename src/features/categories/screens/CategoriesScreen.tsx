@@ -1,4 +1,4 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useLiveQuery } from '@/lib/db/live';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +30,7 @@ const CategoriesScreen = () => {
   const [query, setQuery] = useState('');
 
   useTabEdgeSwipe(categoryKinds.indexOf(kind) === 0);
-  const { data } = useLiveQuery(categoryListQuery);
+  const { data } = useLiveQuery(categoryListQuery());
 
   const byKind = useMemo(() => {
     const needle = query.trim().toLowerCase();

@@ -25,4 +25,5 @@ export const SPACE = {
   section: 16,
   field: 12,
   inline: 8,
+  gutter: 16,
 } as const;

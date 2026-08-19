@@ -4,26 +4,27 @@ import { accounts, budgets, categories, db, type BudgetPeriod } from '@/lib/db';
 import { newId } from '@/lib/id';
 import { toMicros } from '@/lib/money';
 
-export const budgetListQuery = db
-  .select({
-    id: budgets.id,
-    categoryId: budgets.categoryId,
-    categoryName: categories.name,
-    categoryIcon: categories.icon,
-    categoryColor: categories.color,
-    accountId: budgets.accountId,
-    accountName: accounts.name,
-    amount: budgets.amount,
-    currency: budgets.currency,
-    period: budgets.period,
-    startsOn: budgets.startsOn,
-    endsOn: budgets.endsOn,
-    rollover: budgets.rollover,
-  })
-  .from(budgets)
-  .leftJoin(categories, eq(budgets.categoryId, categories.id))
-  .leftJoin(accounts, eq(budgets.accountId, accounts.id))
-  .orderBy(asc(categories.name));
+export const budgetListQuery = () =>
+  db
+    .select({
+      id: budgets.id,
+      categoryId: budgets.categoryId,
+      categoryName: categories.name,
+      categoryIcon: categories.icon,
+      categoryColor: categories.color,
+      accountId: budgets.accountId,
+      accountName: accounts.name,
+      amount: budgets.amount,
+      currency: budgets.currency,
+      period: budgets.period,
+      startsOn: budgets.startsOn,
+      endsOn: budgets.endsOn,
+      rollover: budgets.rollover,
+    })
+    .from(budgets)
+    .leftJoin(categories, eq(budgets.categoryId, categories.id))
+    .leftJoin(accounts, eq(budgets.accountId, accounts.id))
+    .orderBy(asc(categories.name));
 
 export interface BudgetValues {
   categoryId: string;

@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/overlays/Toast';
+import { Confirm } from '@/components/overlays/Confirm';
 import { View } from 'react-native';
 
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
@@ -30,6 +31,7 @@ import {
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { groupByDay } from '@/features/transactions/domain/grouping';
+import { mergeSplits } from '@/features/transactions/domain/merge-splits';
 
 const PAGE_SIZE = 100;
 
@@ -46,6 +48,7 @@ const TransactionsScreen = () => {
   const toast = useToast();
   const [chosen, setChosen] = useState<string[]>([]);
   const [working, setWorking] = useState(false);
+  const [removing, setRemoving] = useState(false);
 
   const act = async (task: (id: string) => Promise<unknown>, done: string) => {
     setWorking(true);
@@ -69,9 +72,19 @@ const TransactionsScreen = () => {
     showMore,
   } = useTransactionPage(filter, PAGE_SIZE);
 
+  const rows = useMemo(
+    () =>
+      mergeSplits(visible).map((held) => ({
+        ...held.row,
+        splitParts: held.parts,
+        splitCategories: held.categories,
+      })),
+    [visible],
+  );
+
   const sections = useMemo(
-    () => groupByDay(visible, baseCurrency),
-    [visible, baseCurrency],
+    () => groupByDay(rows, baseCurrency),
+    [rows, baseCurrency],
   );
 
   const filterCount = activeFilterCount(filter);
@@ -115,9 +128,7 @@ const TransactionsScreen = () => {
                 t('transactions.duplicated'),
               )
             }
-            onDelete={() =>
-              void act(deleteTransaction, t('transactions.deleted'))
-            }
+            onDelete={() => setRemoving(true)}
             onClear={() => setChosen([])}
           />
         ) : null
@@ -222,6 +233,19 @@ const TransactionsScreen = () => {
         filter={filter}
         onChange={setFilter}
         onClose={() => setFiltersOpen(false)}
+      />
+
+      <Confirm
+        visible={removing}
+        title={t('transactions.deleteChosen', { count: chosen.length })}
+        confirmLabel={t('common.delete')}
+        cancelLabel={t('common.cancel')}
+        destructive
+        onCancel={() => setRemoving(false)}
+        onConfirm={async () => {
+          setRemoving(false);
+          await act(deleteTransaction, t('transactions.deleted'));
+        }}
       />
     </Screen>
   );

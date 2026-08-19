@@ -22,15 +22,24 @@ export const tokenize = (input: string): string[] => {
     }
 
     if (isOperator(char)) {
+      const before = tokens[tokens.length - 1] ?? '';
+
       if (
         char === '-' &&
         number === '' &&
-        (tokens.length === 0 || isOperator(tokens[tokens.length - 1] ?? ''))
+        (tokens.length === 0 || isOperator(before) || before === '(')
       ) {
         number = '-';
         continue;
       }
 
+      if (number !== '' && number !== '-') tokens.push(number);
+      number = '';
+      tokens.push(char);
+      continue;
+    }
+
+    if (char === '(' || char === ')') {
       if (number !== '' && number !== '-') tokens.push(number);
       number = '';
       tokens.push(char);
@@ -66,10 +75,11 @@ export const evaluate = (input: string): number | null => {
   if (tokens.length === 0) return null;
 
   const values: number[] = [];
-  const operators: Operator[] = [];
+  const operators: (Operator | '(')[] = [];
 
   const reduce = () => {
     const operator = operators.pop();
+    if (operator === '(') return false;
     const right = values.pop();
     const left = values.pop();
 
@@ -85,12 +95,24 @@ export const evaluate = (input: string): number | null => {
   };
 
   for (const token of tokens) {
+    if (token === '(') {
+      operators.push(token);
+      continue;
+    }
+
+    if (token === ')') {
+      while (operators.length > 0 && operators[operators.length - 1] !== '(') {
+        if (!reduce()) return null;
+      }
+
+      if (operators.pop() !== '(') return null;
+      continue;
+    }
+
     if (isOperator(token)) {
-      while (
-        operators.length > 0 &&
-        PRECEDENCE[operators[operators.length - 1] as Operator] >=
-          PRECEDENCE[token]
-      ) {
+      while (operators.length > 0 && operators[operators.length - 1] !== '(') {
+        const above = operators[operators.length - 1] as Operator;
+        if (PRECEDENCE[above] < PRECEDENCE[token]) break;
         if (!reduce()) return null;
       }
       operators.push(token);
@@ -112,11 +134,31 @@ export const evaluate = (input: string): number | null => {
     : null;
 };
 
+export const nextBracket = (expression: string): '(' | ')' => {
+  const opened = expression.split('(').length - expression.split(')').length;
+  const last = expression.slice(-1);
+
+  return opened > 0 && /[0-9.)]/.test(last) ? ')' : '(';
+};
+
 export const appendToExpression = (expression: string, key: string): string => {
   if (key === 'clear') return '';
   if (key === 'backspace') return expression.slice(0, -1);
 
+  if (key === '%') {
+    const tail = /(\d+\.?\d*)$/.exec(expression);
+    if (!tail?.[1]) return expression;
+
+    const hundredth = Number(tail[1]) / 100;
+
+    return expression.slice(0, -tail[1].length) + String(hundredth);
+  }
+
   const last = expression.slice(-1);
+
+  if (key === 'bracket') {
+    return expression + nextBracket(expression);
+  }
 
   if (isOperator(key)) {
     if (expression === '') return key === '-' ? key : expression;

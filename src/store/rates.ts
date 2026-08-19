@@ -4,20 +4,15 @@ import { fetchRates, type RateTable } from '@/features/rates/domain/api';
 import { fetchCryptoRates } from '@/features/rates/domain/assets';
 import { fetchMetalRates } from '@/features/rates/domain/metals';
 import { syncCurrencies } from '@/features/rates/domain/sync-currencies';
-import {
-  ANY_HOUR,
-  asHour,
-  dueForRates,
-} from '@/features/rates/domain/refresh-hour';
+import { dueForRates } from '@/features/rates/domain/refresh-due';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 
 const KEYS = {
   table: 'rates.table',
   mode: 'rates.mode',
-  hour: 'rates.hour',
 };
 
-export const rateModes = ['manual', 'daily'] as const;
+export const rateModes = ['manual', 'daily', 'launch'] as const;
 export type RateMode = (typeof rateModes)[number];
 
 const sameCurrency = (left: string, right: string): boolean =>
@@ -25,32 +20,28 @@ const sameCurrency = (left: string, right: string): boolean =>
 
 interface RatesState {
   mode: RateMode;
-  hour: number;
   table: RateTable | null;
   refreshing: boolean;
   hydrate: () => Promise<void>;
   setMode: (mode: RateMode) => Promise<void>;
-  setHour: (hour: number) => Promise<void>;
   refresh: (base: string) => Promise<RateTable>;
   refreshIfStale: (base: string) => Promise<RateTable | null>;
+  refreshOnOpen: (base: string) => Promise<RateTable | null>;
 }
 
 export const useRatesStore = create<RatesState>((set, get) => ({
   mode: 'daily',
-  hour: ANY_HOUR,
   table: null,
   refreshing: false,
 
   hydrate: async () => {
-    const [stored, mode, hour] = await Promise.all([
+    const [stored, mode] = await Promise.all([
       readSetting(KEYS.table),
       readSetting(KEYS.mode),
-      readSetting(KEYS.hour),
     ]);
 
     set({
-      mode: mode === 'manual' ? 'manual' : 'daily',
-      hour: asHour(hour),
+      mode: rateModes.find((known) => known === mode) ?? 'daily',
       table: stored ? (JSON.parse(stored) as RateTable) : null,
     });
   },
@@ -86,20 +77,19 @@ export const useRatesStore = create<RatesState>((set, get) => ({
     }
   },
 
-  setHour: async (hour) => {
-    const chosen = asHour(hour);
-
-    set({ hour: chosen });
-    await writeSetting(KEYS.hour, String(chosen));
-  },
-
   refreshIfStale: async (base) => {
-    const { mode, hour, table, refresh } = get();
+    const { mode, table, refresh } = get();
     if (mode !== 'daily') return null;
 
     const mine =
       table !== null && sameCurrency(table.base, base) ? table.fetchedAt : null;
 
-    return dueForRates(mine, new Date(), hour) ? refresh(base) : null;
+    return dueForRates(mine, new Date()) ? refresh(base) : null;
+  },
+
+  refreshOnOpen: async (base) => {
+    const { mode, refresh, refreshIfStale } = get();
+
+    return mode === 'launch' ? refresh(base) : refreshIfStale(base);
   },
 }));

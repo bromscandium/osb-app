@@ -32,6 +32,46 @@ iOS compatibility is written for but **not claimed**: the code avoids
 Android-only APIs and uses `Platform.select` where behaviour diverges, but no
 iOS build has been tested. See "Platform support" below.
 
+## The database driver
+
+The ledger runs on **op-sqlite built with SQLCipher**, not `expo-sqlite`,
+because expo-sqlite cannot open an encrypted file. The flag that turns
+SQLCipher on is `"op-sqlite": { "sqlcipher": true }` in `package.json` — a
+tracked file, unlike `android/`, which is ignored and would lose the setting
+on the next prebuild.
+
+Three things about that driver are easy to get wrong and cost data:
+
+**A path, not a URI.** `expo-file-system` reports a directory as
+`file:///…`; op-sqlite wants `/…`. It strips the prefix itself and warns, so
+this is a guard rather than a fix, but the guard is cheap and the failure it
+guards against — a second, empty database beside the real one — reads as
+every transaction having vanished. `lib/db/location.ts` does the conversion
+and is tested.
+
+**The version has to match drizzle, not the registry.** op-sqlite 17.2.0
+changed `executeRaw` from returning rows to returning
+`{ rawRows, columnNames, … }`. `drizzle-orm` 0.45.2 indexes that result as an
+array, so on 17 and later the migration journal reads as empty, every
+migration re-runs, and the app stops at `CREATE TABLE` on a table that
+already exists. 16.2.2 is the last version whose shape drizzle understands;
+it supports the same SQLCipher flag and is built against React Native 0.86.
+Do not upgrade it without checking `executeRaw` against
+`drizzle-orm/op-sqlite/session.js` first.
+
+**The update hook fires once per row.** A Bluecoins import writing thousands
+of rows would re-run every watching query thousands of times, so
+`lib/db/live.ts` coalesces re-runs and `lib/db/changes.ts` hands one native
+hook out to many listeners.
+
+**Closing the connection must not unsubscribe anyone.** Those listeners
+belong to mounted screens, which drop them in their own cleanup. Clearing
+them on close leaves every live query stale after a restore, with no error
+to show for it.
+
+`drizzle-orm` ships `useLiveQuery` for expo-sqlite only. Ours has the same
+shape, so a call site differs by its import alone.
+
 ## Data model
 
 The schema is our own. It is informed by the reference app's structure but
@@ -144,11 +184,38 @@ a transaction came from. `capabilities` drives the UI — a provider without
 Providers fall into two families:
 
 **Pull** — poll a documented API. Exact data, pure JavaScript, works in Expo
-Go. Monobank (free personal token), Coinbase, OKX.
+Go. Implemented: Monobank (free personal token, `/personal/client-info` and
+`/personal/statement`, 31-day windows) and Binance (read-only key and secret,
+HMAC-SHA256 over the query string, 90-day windows for deposits and
+withdrawals).
 
 **Push** — derive transactions by parsing OS notifications. Required for
-institutions with no public API for individuals: Privat24, A-Bank, Revolut
-personal.
+institutions with no public API for individuals: Privat24, A-Bank, Revolut,
+Tatra banka, UniCredit. Reading their accounts under PSD2 needs an AISP
+licence and an eIDAS certificate, which a personal app cannot hold, so the
+notification is the only honest route.
+
+**Coinbase** signs every request with an ES256 JWT, which needs a curve
+library and a PKCS#8 PEM parser the app does not carry. It is listed with
+`access: 'manual'` rather than as a promise.
+
+The catalogue that records all this is `features/banks/domain/institutions.ts`.
+Each entry carries an `access` of `api`, `notifications` or `manual`, and the
+screen renders from that — no institution is offered a connect button it
+cannot honour.
+
+### Linking an account
+
+A connection is a row in `connections`. An account carries `connectionId` and
+the bank's own `externalId` for it, unique together, which is what makes the
+link two-way: the bank screen lists the accounts a connection reported and
+which of yours each points at, and an account's own editor shows its
+connection. Nothing is recorded for an account that is not linked; the sync
+reports how many rows it skipped for that reason.
+
+Idempotency is the `(connection_id, external_id)` unique index on
+`transactions`, and the writer uses `onConflictDoNothing`. Re-syncing an
+overlapping range writes nothing twice.
 
 ### Why notification parsing, and what it costs
 
@@ -181,6 +248,50 @@ Pull providers ship first, under Expo Go. Push providers follow, together with
 the move to a development build. The interface above is designed so that this
 is an addition, not a refactor.
 
+## Backups, and where they go
+
+A backup is a folder holding `ledger.osb` and, when there are receipts,
+`photos.zip`. Both are sealed with the backup password when one is set, and
+the sealed file names itself: three magic bytes, a version, and the scrypt
+cost it was written at, so the cost can be raised later without stranding an
+older copy. The same header wraps the vault key — `lib/secrets/sealed` is the
+one implementation.
+
+The automatic copy runs on a rhythm of hours, days or weeks. Android decides
+when the app actually wakes, never more often than every fifteen minutes and
+never at all after a force stop, so the interval is a floor rather than a
+promise, and the screen says so.
+
+**Cloud is one interface with two working implementations.** WebDAV needs
+nothing registered anywhere: an address, a username and an app password reach
+Nextcloud, ownCloud or any other server, over Basic auth, with `PUT`,
+`PROPFIND`, `GET` and `DELETE`. Dropbox takes a token the user generates for
+themselves and only ever touches its own folder. Google Drive needs a sign-in
+flow the app does not have and is listed saying exactly that.
+
+A copy goes up as one zip — the same bundle the share button makes — and it
+goes up already sealed when a backup password exists. Upload follows the
+automatic copy, so there is one schedule, not two.
+
+## The assistant
+
+Four vendors, one file each, behind one `ask()`: Gemini, OpenAI, Anthropic and
+OpenRouter. The key is the user's own, read from the vault at the moment of
+asking. Nothing leaves the device until a button is pressed.
+
+**Writing a transaction** hands the model the category and account ids it is
+allowed to use, and then discards any id it invents anyway. The reply is
+validated before it is shown — a non-positive amount, a currency that is not
+three letters, a date that does not parse each fall back or fail. Nothing is
+written: the reply opens the ordinary editor prefilled through
+`features/transactions/domain/prefill`, the same seam a parsed notification
+uses.
+
+**Answering a question** sends a digest, not the ledger: the period, the two
+totals, and what went to each category, already converted to the base
+currency. No payee, no note, no account, no single transaction. The screen
+lists exactly that.
+
 ## Home-screen widgets
 
 Widgets are rendered by `react-native-android-widget` from React components in
@@ -189,16 +300,18 @@ Widgets are rendered by `react-native-android-widget` from React components in
 in `app.json`; `expo prebuild` generates the receiver, the provider XML and the
 manifest entry from it, so nothing under `android/` is edited by hand.
 
-Two ship:
+Two ship, and neither reads the ledger:
 
-- **Summary** — balance, today and this month. It reads the ledger, so when an
-  app lock is set it renders a name and nothing else. This is not configurable:
-  a widget sits outside the lock, and a phone face-up on a table would
-  otherwise show its owner's balance to the room.
-- **QuickAdd** — a "+" that opens `osb://transaction/new`. It reads nothing, so
-  there is no figure to protect and demanding the lock is a preference rather
-  than a rule. `security.widgetLock` decides whether the tap lands on the
-  new-transaction screen or the lock screen first.
+- **QuickAdd** — a "+" that opens `osb://transaction/new`.
+- **Assistant** — opens `osb://ai`, where a sentence becomes a transaction.
+
+Both read nothing, so there is no figure to protect and demanding the lock is
+a preference rather than a rule. `security.widgetLock` decides whether the tap
+lands on the screen it asked for or on the lock screen first.
+
+A widget that showed a balance would be a different matter — it sits outside
+the lock, and a phone face-up on a table would show its owner's balance to the
+room. That is why neither of these reads anything.
 
 The handler runs headless, without the React tree, so it cannot reach zustand
 or a live query. Anything it needs comes from SecureStore or a direct database
@@ -223,8 +336,9 @@ features/            feature modules (transactions, budgets, reports, ai)
 lib/
   db/                schema, migrations, queries
   money/             Micros type and conversion
-  providers/         AccountProvider implementations
-  ai/                intent parsing, tools, scopes
+  providers/         AccountProvider implementations, notification parsing
+  cloud/             CloudProvider implementations (WebDAV, Dropbox)
+  ai/                one file per vendor over one ask() interface
 modules/             Expo native modules (Kotlin)
 docs/                this documentation
 ```

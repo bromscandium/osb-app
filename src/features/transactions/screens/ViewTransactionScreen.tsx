@@ -1,0 +1,268 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { Pressable, View } from 'react-native';
+import { useState } from 'react';
+
+import { Icon } from '@/components/icons/Icon';
+import { Loader } from '@/components/feedback/Loader';
+import { Screen } from '@/components/layout/Screen';
+import { Stack } from '@/components/layout/Stack';
+import { Confirm } from '@/components/overlays/Confirm';
+import { EmptyState } from '@/components/states/EmptyState';
+import { Card } from '@/components/ui/Card';
+import { DetailList } from '@/features/transactions/components/DetailList';
+import { TransactionCard } from '@/features/transactions/components/TransactionCard';
+import { detailsOf, rateLine } from '@/features/transactions/domain/details';
+import { useLiveData } from '@/hooks/useLiveData';
+import { DraftParts } from '@/features/ai/components/DraftParts';
+import {
+  deleteTransaction,
+  tagNamesForQuery,
+  splitGroupQuery,
+  transactionQuery,
+} from '@/lib/db/repositories/transactions';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { formatUnsigned, fromMicros, microsFromRaw } from '@/lib/money';
+import { baseAmount } from '@/lib/money/base-amount';
+import { useTheme } from '@/lib/theme';
+import { useFormattingStore } from '@/store/formatting';
+
+const ViewTransactionScreen = () => {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const theme = useTheme();
+
+  const [removing, setRemoving] = useState(false);
+  const [flipped, setFlipped] = useState(false);
+
+  const { data: rows } = useLiveData(
+    () => transactionQuery(id),
+    ['transactions'],
+    [id],
+  );
+  const { data: accounts } = useLiveData(
+    () => accountListQuery(),
+    ['accounts'],
+  );
+  const { data: tagRows } = useLiveData(
+    () => tagNamesForQuery([id]),
+    ['transaction_tags'],
+    [id],
+  );
+
+  const groupId = rows?.[0]?.splitGroupId ?? null;
+
+  const { data: siblings } = useLiveData(
+    () => splitGroupQuery(groupId ?? ''),
+    ['transactions'],
+    [groupId],
+    groupId !== null,
+  );
+
+  const row = rows?.[0] ?? null;
+
+  if (rows === undefined) {
+    return (
+      <Screen back title={t('transactions.view')}>
+        <View className="flex-1 items-center justify-center">
+          <Loader />
+        </View>
+      </Screen>
+    );
+  }
+
+  if (!row) {
+    return (
+      <Screen back title={t('transactions.view')}>
+        <EmptyState icon="Receipt" title={t('transactions.notFound')} />
+      </Screen>
+    );
+  }
+
+  const parts = groupId ? (siblings ?? []) : [];
+  const split = parts.length > 1;
+  const groupTotal = parts.reduce((sum, part) => sum + Number(part.amount), 0);
+
+  const named = (accountId: string | null) =>
+    (accounts ?? []).find((account) => account.id === accountId)?.name ?? null;
+
+  const dates = (value: string, withTime: boolean) =>
+    new Intl.DateTimeFormat(i18n.language, {
+      dateStyle: 'full',
+      ...(withTime ? { timeStyle: 'short' } : {}),
+    }).format(new Date(value));
+
+  const own = microsFromRaw(row.amount);
+  const inBase = baseAmount(row, baseCurrency);
+  const category = row.parentCategoryName
+    ? `${row.parentCategoryName} › ${row.categoryName ?? ''}`
+    : row.categoryName;
+
+  const tagNames = (tagRows ?? []).map((entry) => entry.name).join(', ');
+
+  const accountCurrency =
+    (accounts ?? []).find((account) => account.id === row.accountId)
+      ?.currency ?? null;
+
+  const charged = row.accountAmount === null ? 0 : Math.abs(row.accountAmount);
+  const spent = Math.abs(row.amount);
+
+  const accountRate =
+    accountCurrency === null ||
+    accountCurrency === row.currency ||
+    charged === 0 ||
+    spent === 0
+      ? null
+      : charged / spent;
+
+  const details = detailsOf({
+    ownAmount: formatUnsigned(own, row.currency, { locale: i18n.language }),
+    baseAmount:
+      row.currency === baseCurrency
+        ? null
+        : formatUnsigned(inBase, baseCurrency, { locale: i18n.language }),
+    received:
+      row.counterAmount === null
+        ? null
+        : formatUnsigned(microsFromRaw(row.counterAmount), row.currency, {
+            locale: i18n.language,
+          }),
+    rate:
+      accountRate === null
+        ? null
+        : rateLine(
+            row.currency,
+            accountCurrency ?? baseCurrency,
+            accountRate,
+            flipped,
+          ),
+    account: named(row.accountId),
+    counterAccount: named(row.counterAccountId),
+    category,
+    payee: row.payeeName,
+    tags: tagNames,
+    when: dates(row.occurredAt, true),
+    type: t(`transactions.type.${row.type}`),
+    status: t(`transactions.statuses.${row.status}`),
+    origin: t(`transactions.sources.${row.source}`),
+    connection: row.connectionLabel,
+    recurrence: row.recurrenceFrequency
+      ? t(`recurring.frequencies.${row.recurrenceFrequency}`)
+      : null,
+    reference: row.externalId,
+    created: row.createdAt ? dates(row.createdAt, true) : null,
+    note: row.note,
+  });
+
+  return (
+    <Screen
+      scroll
+      back
+      title={t('transactions.view')}
+      action={
+        <View className="flex-row items-center">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.edit')}
+            onPress={() => router.push(`/transaction/edit/${row.id}`)}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon name="Pencil" size={20} color={theme.mutedForeground} />
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.delete')}
+            onPress={() => setRemoving(true)}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon name="Trash2" size={20} color={theme.destructive} />
+          </Pressable>
+        </View>
+      }
+    >
+      <Confirm
+        visible={removing}
+        destructive
+        title={t('transactions.deleted')}
+        confirmLabel={t('common.delete')}
+        cancelLabel={t('common.cancel')}
+        onCancel={() => setRemoving(false)}
+        onConfirm={() => {
+          setRemoving(false);
+          void deleteTransaction(row.id).then(() => router.back());
+        }}
+      />
+
+      <Stack>
+        <Card>
+          <TransactionCard
+            locale={i18n.language}
+            badge={
+              split ? (
+                <View className="h-11 w-11 items-center justify-center rounded-full bg-muted">
+                  <Icon name="ChartPie" size={22} color={theme.primary} />
+                </View>
+              ) : undefined
+            }
+            face={{
+              type: row.type,
+              title:
+                row.payeeName ?? row.categoryName ?? t('transactions.view'),
+              categoryName: split ? null : row.categoryName,
+              categoryIcon: split ? 'ChartPie' : row.categoryIcon,
+              categoryColor: split ? null : row.categoryColor,
+              accountName: split ? null : named(row.accountId),
+              counterAccountName: split ? null : named(row.counterAccountId),
+              amount: inBase,
+              currency: baseCurrency,
+              ownAmount: own,
+              ownCurrency: row.currency,
+            }}
+          />
+
+          {split ? (
+            <View className="pt-3">
+              <DraftParts
+                parts={parts.map((part) => ({
+                  amount: Math.abs(fromMicros(microsFromRaw(part.amount))),
+                  income: part.amount > 0,
+                  categoryId: part.categoryId,
+                  accountId: part.accountId,
+                  note: part.note,
+                }))}
+                faces={parts.map((part) => ({
+                  accountCurrency: part.accountCurrency,
+                  rate:
+                    part.accountAmount === null || part.amount === 0
+                      ? 1
+                      : Math.abs(part.accountAmount / part.amount),
+                  categoryName: part.categoryName,
+                  categoryIcon: part.categoryIcon,
+                  categoryColor: part.categoryColor,
+                  accountName: part.accountName,
+                }))}
+                total={Math.abs(fromMicros(microsFromRaw(groupTotal)))}
+                currency={row.currency}
+                locale={i18n.language}
+              />
+            </View>
+          ) : null}
+        </Card>
+
+        <Card>
+          <DetailList
+            rows={details}
+            onPressRow={(id) => {
+              if (id === 'rate') setFlipped((was) => !was);
+            }}
+          />
+        </Card>
+      </Stack>
+    </Screen>
+  );
+};
+
+export default ViewTransactionScreen;

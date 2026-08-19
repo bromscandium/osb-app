@@ -5,6 +5,7 @@ import { freshAlerts, stagesOf } from '@/features/budgets/domain/alerts';
 import { readBudgets } from '@/features/budgets/domain/state';
 import { loadNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
 import { rateBetween } from '@/features/rates/domain/api';
+import { openLedger } from '@/lib/db/client';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { postDueRecurrences } from '@/lib/db/repositories/recurrences';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
@@ -14,11 +15,10 @@ import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import type { BudgetStage } from '@/features/budgets/domain/alerts';
 import { createBackup } from '@/features/data/domain/backups';
-import {
-  asBackupDays,
-  dueForBackup,
-  type BackgroundReport,
-} from './domain/jobs';
+import { asRhythm, dueForBackup, type BackgroundReport } from './domain/jobs';
+import { heldPassword } from '@/features/data/domain/backup-password';
+import { uploadIfWanted } from '@/features/cloud/domain/upload';
+import { sweepConnections } from '@/features/banks/domain/sweep';
 
 const SEEN = 'budgets.seenStages';
 const AUTO_BACKUP = 'background.autoBackup';
@@ -40,8 +40,8 @@ const checkBudgets = async (now: Date): Promise<number> => {
   if (!prefs.budgetNear.system && !prefs.budgetOver.system) return 0;
 
   const [budgets, rows, seen] = await Promise.all([
-    budgetListQuery,
-    transactionSummaryQuery,
+    budgetListQuery(),
+    transactionSummaryQuery(),
     readSeen(),
   ]);
 
@@ -83,12 +83,13 @@ const checkBudgets = async (now: Date): Promise<number> => {
 };
 
 const keepACopy = async (now: Date): Promise<boolean> => {
-  const days = asBackupDays(await readSetting(AUTO_BACKUP));
+  const rhythm = asRhythm(await readSetting(AUTO_BACKUP));
 
-  if (!dueForBackup(await readSetting(LAST_BACKUP), now, days)) return false;
+  if (!dueForBackup(await readSetting(LAST_BACKUP), now, rhythm)) return false;
 
-  await createBackup(null);
+  await createBackup(await heldPassword());
   await writeSetting(LAST_BACKUP, now.toISOString());
+  await uploadIfWanted(now);
 
   return true;
 };
@@ -96,6 +97,8 @@ const keepACopy = async (now: Date): Promise<boolean> => {
 export const runBackgroundWork = async (
   now = new Date(),
 ): Promise<BackgroundReport> => {
+  openLedger();
+
   await Promise.all([
     useFormattingStore.getState().hydrate(),
     useRatesStore.getState().hydrate(),
@@ -107,9 +110,16 @@ export const runBackgroundWork = async (
 
   const table = useRatesStore.getState().table;
 
+  const swept = await sweepConnections(now, table, baseCurrency);
   const summary = await postDueRecurrences(now, table, baseCurrency);
   const alerted = await checkBudgets(now);
   const backedUp = await keepACopy(now);
 
-  return { posted: summary.posted, alerted, ratesRefreshed, backedUp };
+  return {
+    posted: summary.posted,
+    alerted,
+    ratesRefreshed,
+    backedUp,
+    synced: swept.written,
+  };
 };

@@ -1,6 +1,13 @@
-import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import {
+  index,
+  integer,
+  sqliteTable,
+  text,
+  uniqueIndex,
+} from 'drizzle-orm/sqlite-core';
 
 import { accountTypes } from './account-types';
+import { connections } from './connections';
 import { currencies } from './currencies';
 import { boolean, createdAt, primaryId, sortOrder } from './shared';
 
@@ -21,12 +28,23 @@ export const accounts = sqliteTable(
     dueDay: integer('due_day'),
     color: text('color'),
     icon: text('icon'),
+    spendable: integer('spendable', { mode: 'boolean' }),
     hidden: boolean('hidden'),
     archived: boolean('archived'),
+    connectionId: text('connection_id').references(() => connections.id, {
+      onDelete: 'set null',
+    }),
+    externalId: text('external_id'),
     sortOrder: sortOrder(),
     createdAt: createdAt(),
   },
-  (table) => [index('accounts_type_idx').on(table.typeId)],
+  (table) => [
+    index('accounts_type_idx').on(table.typeId),
+    uniqueIndex('accounts_external_unique').on(
+      table.connectionId,
+      table.externalId,
+    ),
+  ],
 );
 
 export type Account = typeof accounts.$inferSelect;

@@ -43,3 +43,6 @@ scripts/
 
 # decisions taken while working alone, to revisit together
 DECISIONS.md
+
+# --- personal Claude Code overrides ---
+.claude/settings.local.json

@@ -1,41 +1,43 @@
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
-import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
+import { CurrencyMark } from '@/components/icons/currency/CurrencyMark';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { Text } from '@/components/ui/Text';
 import {
-  ANY_HOUR,
-  HOURS_IN_DAY,
-  hourLabel,
-} from '@/features/rates/domain/refresh-hour';
+  rateDirections,
+  type RateDirection,
+} from '@/features/rates/domain/direction';
+import { useTheme } from '@/lib/theme';
 import { rateModes, useRatesStore } from '@/store/rates';
 
-const ANY = 'any';
+interface Props {
+  baseCurrency: string;
+  direction: RateDirection;
+  onDirection: (direction: RateDirection) => void;
+}
 
-export const RefreshSection = () => {
-  const { t, i18n } = useTranslation();
+export const RefreshSection = ({
+  baseCurrency,
+  direction,
+  onDirection,
+}: Props) => {
+  const { t } = useTranslation();
+  const theme = useTheme();
 
   const mode = useRatesStore((state) => state.mode);
-  const hour = useRatesStore((state) => state.hour);
   const setMode = useRatesStore((state) => state.setMode);
-  const setHour = useRatesStore((state) => state.setHour);
-
-  const options = [
-    { value: ANY, label: t('currency.anyHour') },
-    ...Array.from({ length: HOURS_IN_DAY }, (_, at) => ({
-      value: String(at),
-      label: hourLabel(at, i18n.language),
-    })),
-  ];
 
   return (
-    <Section
-      title={t('currency.refreshTitle')}
-      hint={t('currency.refreshHint')}
-    >
+    <Section title={t('currency.current')}>
       <Stack gap="field">
+        <View className="flex-row items-center gap-2">
+          <CurrencyMark code={baseCurrency} color={theme.primary} size={22} />
+          <Text variant="heading">{baseCurrency}</Text>
+        </View>
+
         <Segmented
           value={mode}
           onChange={(value) => void setMode(value)}
@@ -45,21 +47,14 @@ export const RefreshSection = () => {
           }))}
         />
 
-        {mode === 'daily' ? (
-          <Stack gap="inline">
-            <PickerField
-              label={t('currency.refreshAt')}
-              placeholder={t('currency.anyHour')}
-              options={options}
-              value={hour === ANY_HOUR ? ANY : String(hour)}
-              onChange={(value) =>
-                void setHour(value === ANY ? ANY_HOUR : Number(value))
-              }
-            />
-
-            <Text variant="caption">{t('currency.refreshAtHint')}</Text>
-          </Stack>
-        ) : null}
+        <Segmented
+          value={direction}
+          onChange={onDirection}
+          options={rateDirections.map((value) => ({
+            value,
+            label: t(`currency.directions.${value}`, { code: baseCurrency }),
+          }))}
+        />
       </Stack>
     </Section>
   );

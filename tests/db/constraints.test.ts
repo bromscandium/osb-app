@@ -158,6 +158,54 @@ describe('provider sync idempotency', () => {
   });
 });
 
+describe('an account linked to a connection', () => {
+  const linked = async () => {
+    const { db } = createTestDb();
+    const { accountId, typeId } = await seedMinimal(db);
+
+    const connectionId = crypto.randomUUID();
+    await db
+      .insert(connections)
+      .values({ id: connectionId, providerId: 'monobank', label: 'Mono' });
+
+    await db
+      .update(accounts)
+      .set({ connectionId, externalId: 'acc-1' })
+      .where(eq(accounts.id, accountId));
+
+    return { db, accountId, connectionId, typeId };
+  };
+
+  it('refuses to point two accounts at one bank account', async () => {
+    const { db, connectionId, typeId } = await linked();
+
+    await expectRejection(() =>
+      db.insert(accounts).values({
+        id: crypto.randomUUID(),
+        name: 'Second',
+        typeId,
+        currency: 'UAH',
+        connectionId,
+        externalId: 'acc-1',
+      }),
+    );
+  });
+
+  it('keeps the account when the connection goes', async () => {
+    const { db, accountId, connectionId } = await linked();
+
+    await db.delete(connections).where(eq(connections.id, connectionId));
+
+    const [row] = await db
+      .select()
+      .from(accounts)
+      .where(eq(accounts.id, accountId));
+
+    expect(row?.name).toBe('Test account');
+    expect(row?.connectionId).toBeNull();
+  });
+});
+
 describe('defaults', () => {
   it('enables a new connection', async () => {
     const { db } = await setup();
@@ -177,5 +225,80 @@ describe('defaults', () => {
 
     const [row] = await db.select().from(transactions);
     expect(row?.amount).toBe(-85_000_000);
+  });
+});
+
+describe('linking a bank account to one of your own', () => {
+  const bank = async () => {
+    const { db, accountId } = await setup();
+
+    const connectionId = crypto.randomUUID();
+    await db.insert(connections).values({
+      id: connectionId,
+      providerId: 'monobank',
+      label: 'Monobank',
+    });
+
+    const second = crypto.randomUUID();
+    await db.insert(accounts).values({
+      id: second,
+      name: 'Another account',
+      typeId: (await db.select().from(accounts).limit(1))[0]!.typeId,
+      currency: 'UAH',
+    });
+
+    return { db, connectionId, first: accountId, second };
+  };
+
+  it('lets many accounts stay unlinked at once', async () => {
+    const { db } = await bank();
+
+    const rows = await db.select().from(accounts);
+
+    expect(rows.length).toBe(2);
+    expect(rows.every((row) => row.externalId === null)).toBe(true);
+  });
+
+  it('refuses two accounts holding the same bank account', async () => {
+    const { db, connectionId, first, second } = await bank();
+
+    await db
+      .update(accounts)
+      .set({ connectionId, externalId: 'acc-1' })
+      .where(eq(accounts.id, first));
+
+    await expectRejection(() =>
+      db
+        .update(accounts)
+        .set({ connectionId, externalId: 'acc-1' })
+        .where(eq(accounts.id, second)),
+    );
+  });
+
+  it('moves the link when the old holder lets go first', async () => {
+    const { db, connectionId, first, second } = await bank();
+
+    await db
+      .update(accounts)
+      .set({ connectionId, externalId: 'acc-1' })
+      .where(eq(accounts.id, first));
+
+    await db
+      .update(accounts)
+      .set({ connectionId: null, externalId: null })
+      .where(eq(accounts.externalId, 'acc-1'));
+
+    await db
+      .update(accounts)
+      .set({ connectionId, externalId: 'acc-1' })
+      .where(eq(accounts.id, second));
+
+    const held = await db
+      .select()
+      .from(accounts)
+      .where(eq(accounts.externalId, 'acc-1'));
+
+    expect(held.length).toBe(1);
+    expect(held[0]?.id).toBe(second);
   });
 });

@@ -1,8 +1,11 @@
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
+import { Icon } from '@/components/icons/Icon';
+import { useTheme } from '@/lib/theme';
 import { Text } from '@/components/ui/Text';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { type TransactionRow } from '@/features/transactions/domain/grouping';
@@ -11,8 +14,13 @@ import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
 
+const SELECT_AFTER_MS = 200;
+
 interface Props {
-  row: TransactionRow;
+  row: TransactionRow & {
+    splitParts?: number;
+    splitCategories?: string[];
+  };
   locale: string;
   baseCurrency: string;
   counterAccountName?: string | null;
@@ -31,59 +39,91 @@ const TransactionRowView = ({
   chosen = false,
   onPress,
   onLongPress,
-}: Props) => (
-  <Pressable
-    accessibilityRole="button"
-    accessibilityState={{ selected: chosen }}
-    onPress={onPress}
-    onLongPress={onLongPress}
-    className={cn(
-      'flex-row items-center py-3 active:opacity-70',
-      LAYOUT.inlineGap,
-      chosen && 'bg-secondary',
-    )}
-  >
-    <EntityBadge
-      name={row.categoryName ?? row.payeeName ?? row.accountName ?? '—'}
-      icon={asIconName(row.categoryIcon ?? null)}
-      color={row.categoryColor ?? null}
-      fallback="Shapes"
-      size={32}
-    />
+}: Props) => {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const split = (row.splitParts ?? 1) > 1;
 
-    <View className="flex-1 gap-0.5">
-      <Text numberOfLines={1}>
-        {row.payeeName ?? row.categoryName ?? row.note ?? '—'}
-      </Text>
-
-      <Text variant="caption" numberOfLines={1}>
-        {row.type === 'transfer' && counterAccountName
-          ? `${row.accountName ?? ''} → ${counterAccountName}`
-          : [row.accountName, row.categoryName].filter(Boolean).join(' · ')}
-      </Text>
-
-      {tagNames.length > 0 ? (
-        <Text variant="caption" numberOfLines={1} tone="primary">
-          {tagNames.join(' · ')}
-        </Text>
-      ) : null}
-    </View>
-
-    <View className="items-end">
-      <TransactionAmount
-        type={row.type}
-        amount={baseAmount(row, baseCurrency)}
-        currency={baseCurrency}
-        locale={locale}
-      />
-
-      {isBaseCurrency(row, baseCurrency) ? null : (
-        <Text variant="caption" numberOfLines={1}>
-          {formatUnsigned(microsFromRaw(row.amount), row.currency, { locale })}
-        </Text>
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: chosen }}
+      onPress={onPress}
+      onLongPress={onLongPress}
+      delayLongPress={SELECT_AFTER_MS}
+      className={cn(
+        'flex-row items-center py-3 active:opacity-70',
+        LAYOUT.inlineGap,
       )}
-    </View>
-  </Pressable>
-);
+    >
+      {chosen ? (
+        <View className="h-8 w-8 items-center justify-center rounded-full bg-primary">
+          <Icon name="Check" size={18} color={theme.background} />
+        </View>
+      ) : split ? (
+        <View className="h-8 w-8 items-center justify-center rounded-full bg-muted">
+          <Icon name="ChartPie" size={18} color={theme.primary} />
+        </View>
+      ) : (
+        <EntityBadge
+          name={row.categoryName ?? row.payeeName ?? row.accountName ?? '—'}
+          icon={asIconName(row.categoryIcon ?? null)}
+          color={row.categoryColor ?? null}
+          fallback="Shapes"
+          size={32}
+        />
+      )}
+
+      <View className="flex-1 gap-0.5">
+        <Text numberOfLines={1}>
+          {row.payeeName ?? row.categoryName ?? row.note ?? '—'}
+        </Text>
+
+        <View className="flex-row items-center gap-2">
+          {split ? (
+            <View className="rounded-md bg-secondary px-1.5 py-0.5">
+              <Text variant="caption" tone="primary">
+                {`${t('transactions.split')} | ${String(row.splitParts ?? 0)}`}
+              </Text>
+            </View>
+          ) : null}
+
+          <Text variant="caption" numberOfLines={1} className="flex-1">
+            {row.type === 'transfer' && counterAccountName
+              ? `${row.accountName ?? ''} → ${counterAccountName}`
+              : split
+                ? (row.splitCategories ?? []).join(', ')
+                : [row.accountName, row.categoryName]
+                    .filter(Boolean)
+                    .join(' · ')}
+          </Text>
+        </View>
+
+        {tagNames.length > 0 ? (
+          <Text variant="caption" numberOfLines={1} tone="primary">
+            {tagNames.join(' · ')}
+          </Text>
+        ) : null}
+      </View>
+
+      <View className="items-end">
+        <TransactionAmount
+          type={row.type}
+          amount={baseAmount(row, baseCurrency)}
+          currency={baseCurrency}
+          locale={locale}
+        />
+
+        {isBaseCurrency(row, baseCurrency) ? null : (
+          <Text variant="caption" numberOfLines={1}>
+            {formatUnsigned(microsFromRaw(row.amount), row.currency, {
+              locale,
+            })}
+          </Text>
+        )}
+      </View>
+    </Pressable>
+  );
+};
 
 export const TransactionListRow = memo(TransactionRowView);

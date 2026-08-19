@@ -61,7 +61,9 @@ const ReportsScreen = () => {
   const range = useMemo(() => rangeOf(cursor), [cursor]);
   const grain = chosenGrain ?? grainOf(cursor);
 
-  const { accountOptions } = useLedgerOptions({ kind: 'expense' });
+  const { accountOptions, accountSections } = useLedgerOptions({
+    kind: 'expense',
+  });
   const drillDown = useDrillDown();
 
   const { loading, baseCurrency, highlights, categories, flow, worth } =
@@ -181,6 +183,7 @@ const ReportsScreen = () => {
           setCursor((current) => ({ ...current, custom }))
         }
         accountOptions={accountOptions}
+        accountSections={accountSections}
         accountId={accountId}
         onAccountChange={setAccountId}
         grain={grain}

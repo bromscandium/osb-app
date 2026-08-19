@@ -14,6 +14,7 @@ import { useAppBootstrap } from '@/hooks/useAppBootstrap';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { AppProviders } from '@/providers/AppProviders';
 import { LAYOUT } from '@/config/spacing';
+import { SCREEN_ANIMATION } from '@/config/navigation';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -57,17 +58,14 @@ const RootLayout = () => {
         <Stack
           screenOptions={{
             headerShown: false,
+            animation: SCREEN_ANIMATION,
             contentStyle: { backgroundColor: palette.background },
           }}
         >
           <Stack.Screen name="(main)" />
           <Stack.Screen
-            name="(editor)/transaction/new"
-            options={{ presentation: 'modal' }}
-          />
-          <Stack.Screen
-            name="(editor)/api-keys"
-            options={{ presentation: 'modal' }}
+            name="(modal)/quick-add"
+            options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
           />
           <Stack.Screen
             name="(auth)/lock"

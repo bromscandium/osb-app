@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 
 import { Segmented } from '@/components/choice/Segmented';
+import { CurrencyMark } from '@/components/icons/currency/CurrencyMark';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { ScreenList } from '@/components/layout/ScreenList';
@@ -13,6 +14,7 @@ import { useToast } from '@/components/overlays/Toast';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
+import { useTheme } from '@/lib/theme';
 import {
   assetKinds,
   METALS,
@@ -25,6 +27,10 @@ import { useVisibleCount } from '@/hooks/useVisibleCount';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import { RefreshSection } from '@/features/rates/components/RefreshSection';
+import {
+  shownRate,
+  type RateDirection,
+} from '@/features/rates/domain/direction';
 
 const CRYPTO_CODES = new Set(TRACKED_CRYPTO.map((asset) => asset.code));
 const METAL_CODES = new Set(METALS.map((metal) => metal.code));
@@ -42,6 +48,7 @@ const readable = (rate: number): string =>
 const CurrencyScreen = () => {
   const { t, i18n } = useTranslation();
   const toast = useToast();
+  const theme = useTheme();
 
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const setBaseCurrency = useFormattingStore((state) => state.setBaseCurrency);
@@ -50,6 +57,7 @@ const CurrencyScreen = () => {
   const options = useCurrencyOptions();
 
   const [kind, setKind] = useState<AssetKind>('fiat');
+  const [direction, setDirection] = useState<RateDirection>('fromBase');
   const [query, setQuery] = useState('');
 
   const { shown, showMore } = useVisibleCount(`${query}|${kind}`);
@@ -132,15 +140,23 @@ const CurrencyScreen = () => {
           }
           ListHeaderComponent={
             <View className="gap-2 pb-2 pt-3">
-              <RefreshSection />
+              <RefreshSection
+                baseCurrency={baseCurrency}
+                direction={direction}
+                onDirection={setDirection}
+              />
               <Text variant="caption">{updated}</Text>
             </View>
           }
           renderItem={({ item }) => (
             <SelectRow
               name={item.code}
-              subtitle={item.name}
-              trailing={item.rate === undefined ? null : readable(item.rate)}
+              leading={<CurrencyMark code={item.code} color={theme.primary} />}
+              trailing={
+                item.rate === undefined
+                  ? null
+                  : readable(shownRate(item.rate, direction))
+              }
               selected={item.code === baseCurrency}
               onPress={() => void setBaseCurrency(item.code)}
             />

@@ -1,7 +1,7 @@
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { importMessage } from '../domain/import-summary';
 import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 import { CustomGuard } from '@/features/security/components/CustomGuard';
@@ -22,20 +22,17 @@ import {
 } from '@/features/data/domain/destination';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { importBluecoins } from '@/features/data/domain/importer';
-import { pickDatabase } from '@/features/data/domain/staging';
+import { pickDatabase, stageImport } from '@/features/data/domain/staging';
 import {
   eraseEverything,
   reloadAfterRestore,
   restoreBackup,
 } from '@/features/data/domain/restore';
 import { getLockSettings } from '@/features/security/domain/lock';
-import { useFormattingStore } from '@/store/formatting';
 
 export const TransferPanel = () => {
   const { t } = useTranslation();
-  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
-  const setBaseCurrency = useFormattingStore((state) => state.setBaseCurrency);
+  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [erasing, setErasing] = useState(false);
   const [restoring, setRestoring] = useState(false);
@@ -74,15 +71,10 @@ export const TransferPanel = () => {
     const picked = await pickDatabase();
     if (!picked) return null;
 
-    const summary = await importBluecoins(picked, baseCurrency);
-    if (summary.baseCurrency) await setBaseCurrency(summary.baseCurrency);
+    await stageImport(picked);
+    router.push('/import-map');
 
-    const message = importMessage(summary);
-    const base = t(message.key, message.values);
-
-    return message.skippedKey
-      ? `${base} ${t(message.skippedKey, { count: message.skipped })}`
-      : base;
+    return null;
   };
 
   const reported = (outcome: ExportOutcome): string | null => {

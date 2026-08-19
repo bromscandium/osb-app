@@ -15,7 +15,7 @@ export const useRecurringReminders = (): (() => Promise<void>) => {
 
   return useCallback(async () => {
     const [rows, stored] = await Promise.all([
-      recurrenceListQuery,
+      recurrenceListQuery(),
       readSetting(HELD),
     ]);
 

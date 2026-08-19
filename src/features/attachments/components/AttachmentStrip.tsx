@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { Image, Pressable, ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
-import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
@@ -13,13 +12,12 @@ export interface Photo {
 
 interface Props {
   photos: readonly Photo[];
-  onAdd: () => void;
   onRemove: (photo: Photo) => void;
 }
 
 const TILE = 84;
 
-export const AttachmentStrip = ({ photos, onAdd, onRemove }: Props) => {
+export const AttachmentStrip = ({ photos, onRemove }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
 
@@ -43,19 +41,13 @@ export const AttachmentStrip = ({ photos, onAdd, onRemove }: Props) => {
                   onPress={() => onRemove(photo)}
                   className="absolute right-1 top-1 h-7 w-7 items-center justify-center rounded-full bg-black/60 active:opacity-70"
                 >
-                  <Icon name="Trash2" size={14} color={theme.background} />
+                  <Icon name="Trash2" size={14} color={theme.destructive} />
                 </Pressable>
               </View>
             ))}
           </View>
         </ScrollView>
       ) : null}
-
-      <Button
-        variant="outline"
-        label={t('transactions.addPhoto')}
-        onPress={onAdd}
-      />
     </View>
   );
 };

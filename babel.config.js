@@ -17,7 +17,7 @@ module.exports = function (api) {
       [
         'module-resolver',
         {
-          alias: { '@': './src' },
+          alias: { '@': './src', '@modules': './modules' },
           extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
         },
       ],

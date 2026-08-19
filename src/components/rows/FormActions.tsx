@@ -45,7 +45,7 @@ export const FormActions = ({
       <Button variant="destructive" label={archiveLabel} onPress={onArchive} />
     ) : null}
 
-    {!archived && deleteLabel && onDelete ? (
+    {deleteLabel && onDelete ? (
       <Button variant="destructive" label={deleteLabel} onPress={onDelete} />
     ) : null}
   </Stack>

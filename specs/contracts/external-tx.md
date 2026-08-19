@@ -1,6 +1,6 @@
 # Contract: ExternalTx
 
-- **Status:** draft
+- **Status:** implemented
 - **Owners:** bank providers (`src/lib/providers/*`) ↔ sync layer
 - **Supersedes:** —
 
@@ -24,6 +24,7 @@ interface ExternalTx {
   accountExternalId: string;
   amount: Micros;
   currency: string;
+  accountAmount?: Micros;
   occurredAt: string;
   description: string;
   merchant?: string;
@@ -37,11 +38,20 @@ interface ExternalTx {
 - **`externalId` is stable and unique within a provider.** The same transaction
   fetched twice must produce the same value. It is paired with `connectionId`
   in a unique index, which is what makes re-syncing idempotent.
+- **A provider returns a result, not a throw.** `ProviderResult` carries either
+  the value or a `ProviderFailure` the UI can name — `credentials`, `network`,
+  `rateLimited`, `unsupported`, `malformed`. A network error is not a crash.
 - **`amount` is `Micros`, signed** — expenses negative, income positive —
   regardless of how the source encodes direction. A provider that returns
   positive amounts with a separate direction field converts here, not later.
 - **`currency` is the transaction currency**, not the account currency. They
   differ on foreign spending, and conflating them silently corrupts totals.
+- **`accountAmount` carries what the account was actually charged**, in the
+  account's own currency, whenever the provider reports both figures. A card
+  in hryvnia paying five dollars is charged a hryvnia sum at the bank's rate,
+  not at ours. Dropping that number means the rate is recomputed later from a
+  table, which is the mistake frozen rates exist to prevent. Omit the field
+  only when the provider genuinely reports one figure.
 - **`occurredAt` is ISO-8601 UTC.** Providers returning epoch seconds or local
   time convert before returning.
 - **`raw` is preserved verbatim.** It is what makes a parsing bug fixable
@@ -52,15 +62,22 @@ interface ExternalTx {
 
 ## Acceptance criteria
 
-- [ ] Every provider returns `ExternalTx[]` with all invariants satisfied.
-- [ ] Re-running a sync over an overlapping date range creates no duplicates.
-- [ ] A transaction in a currency other than the account's keeps its own
-      currency and an accurate `fxRate` when persisted.
+- [x] Every provider returns `ExternalTx[]` with all invariants satisfied.
+      Monobank and Binance both parse into it, both under test.
+- [x] Re-running a sync over an overlapping date range creates no duplicates.
+      `recordExternal` inserts with `onConflictDoNothing` against the
+      `(connection_id, external_id)` unique index, and `tests/db/constraints`
+      proves the index rejects a repeat.
+- [x] A transaction in a currency other than the account's keeps its own
+      currency and an accurate `fxRate` when persisted — it goes through the
+      same `heldAmounts` freezing as a typed one.
 - [ ] Changing this shape updates every provider in the same change.
 
 ## Open questions
 
-- Pending vs cleared: Monobank exposes a hold flag. Whether that maps to
-  `status: 'pending'` or is dropped is not yet decided.
+- Pending vs cleared: Monobank exposes a hold flag. It is currently dropped —
+  every synced row is written `cleared`. A held authorisation that later
+  settles at a different amount will therefore be wrong until the next sync
+  overwrites nothing, because the external id is the same. Worth revisiting.
 - Whether `balanceAfter` should be used to reconcile account balances or only
   displayed.

@@ -1,14 +1,18 @@
-import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
+import { useMigrations } from 'drizzle-orm/op-sqlite/migrator';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
-import { db, ensureLookupData } from '@/lib/db';
+import { ensureLookupData } from '@/lib/db';
+import { db, openLedger } from '@/lib/db/client';
 import { syncBackgroundTask } from '@/features/background/register';
 import { useTheme } from '@/lib/theme';
 import { useAppearanceStore } from '@/store/appearance';
 import { useFormattingStore } from '@/store/formatting';
+import { useChatStore } from '@/store/chat';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useNavigationStore } from '@/store/navigation';
+import { seedDevKeys } from '@/features/settings/domain/dev-keys';
 import { useWidgetAccent } from './useWidgetAccent';
 import migrations from '../../drizzle/migrations';
 
@@ -20,8 +24,11 @@ export interface AppBootstrap {
 export const useAppBootstrap = (): AppBootstrap => {
   const palette = useTheme();
 
-  useWidgetAccent();
+  openLedger();
+
   const { success, error } = useMigrations(db, migrations);
+
+  useWidgetAccent(success);
   const hydrateAppearance = useAppearanceStore((state) => state.hydrate);
   const hydrateFormatting = useFormattingStore((state) => state.hydrate);
   const hydrateNavigation = useNavigationStore((state) => state.hydrate);
@@ -42,8 +49,11 @@ export const useAppBootstrap = (): AppBootstrap => {
           hydrateAppearance(),
           hydrateFormatting(),
           hydrateNavigation(),
+          useChatStore.getState().hydrate(),
+          useTransactionPrefs.getState().hydrate(),
         ]),
       )
+      .then(() => seedDevKeys())
       .then(() => syncBackgroundTask());
   }, [success, hydrateAppearance, hydrateFormatting, hydrateNavigation]);
 

@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn';
 
 type Props = React.ComponentProps<typeof TextInput>;
 
-export const Input = ({ className, style, ...props }: Props) => {
+export const Input = ({ className, style, multiline, ...props }: Props) => {
   const palette = useTheme();
   const fontScale = useAppearanceStore((state) => state.fontScale);
 
@@ -16,13 +16,16 @@ export const Input = ({ className, style, ...props }: Props) => {
       placeholderTextColor={palette.mutedForeground}
       selectionColor={palette.primary}
       cursorColor={palette.primary}
+      multiline={multiline}
       style={[
         scaledFont('body', fontScale),
         { color: palette.foreground },
+        multiline ? { textAlignVertical: 'top' as const } : null,
         style,
       ]}
       className={cn(
-        'h-11 rounded-lg border border-input bg-background px-3',
+        'rounded-lg border border-input bg-background px-3',
+        multiline ? 'max-h-40 min-h-13 py-3' : 'h-13',
         className,
       )}
       {...props}

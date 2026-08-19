@@ -5,6 +5,7 @@ export * from './budgets';
 export * from './categories';
 export * from './connections';
 export * from './currencies';
+export * from './notices';
 export * from './payees';
 export * from './recurrences';
 export * from './relations';

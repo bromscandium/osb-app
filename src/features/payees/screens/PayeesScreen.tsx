@@ -13,7 +13,7 @@ import {
   type SectionKind,
 } from '@/features/transactions/domain/kind-sections';
 import { categoryLabel } from '@/features/categories/domain/system';
-import { categoryOptions as toCategoryOptions } from '@/features/categories/domain/tree';
+import { categoryPickerSections as toCategorySections } from '@/features/categories/domain/tree';
 import { useLiveData } from '@/hooks/useLiveData';
 import { useVisibleCount } from '@/hooks/useVisibleCount';
 import { type CategoryKind } from '@/lib/db';
@@ -33,12 +33,12 @@ const PayeesScreen = () => {
   const { t } = useTranslation();
 
   const { data } = useLiveData(
-    () => payeeListQuery,
+    () => payeeListQuery(),
     ['payees', 'transactions', 'categories'],
   );
 
   const { data: categoryRows } = useLiveData(
-    () => categoryListQuery,
+    () => categoryListQuery(),
     ['categories'],
   );
 
@@ -75,14 +75,17 @@ const PayeesScreen = () => {
       );
   }, [data, query, seen]);
 
-  const categoryOptions = useMemo(
-    () =>
-      toCategoryOptions(
-        categoryRows ?? [],
-        kind,
-        (id, name) => categoryLabel(id, name, t),
-        { noneValue: NO_CATEGORY, noneLabel: t('payees.noCategory') },
+  const categorySections = useMemo(
+    () => [
+      {
+        key: 'none',
+        title: t('payees.noCategory'),
+        data: [{ value: NO_CATEGORY, label: t('payees.noCategory') }],
+      },
+      ...toCategorySections(categoryRows ?? [], kind, (id, name) =>
+        categoryLabel(id, name, t),
       ),
+    ],
     [categoryRows, kind, t],
   );
 
@@ -186,7 +189,7 @@ const PayeesScreen = () => {
       <PayeeEditor
         draft={draft}
         kind={kind}
-        categoryOptions={categoryOptions}
+        categorySections={categorySections}
         error={error}
         onKindChange={setKind}
         onChange={patch}

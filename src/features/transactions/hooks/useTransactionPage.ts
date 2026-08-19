@@ -62,7 +62,7 @@ export const useTransactionPage = (
   );
 
   const { data: accountRows } = useLiveData(
-    () => accountListQuery,
+    () => accountListQuery(),
     ['accounts'],
   );
 

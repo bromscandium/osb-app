@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun run typecheck:*)",
+      "Bash(bun run lint:*)",
+      "Bash(bun run test:*)",
+      "Bash(bun run test:unit:*)",
+      "Bash(bun run test:db:*)",
+      "Bash(bun run test:load:*)",
+      "Bash(bun run test:components:*)",
+      "Bash(bun run test:all:*)",
+      "Bash(bun run verify:*)",
+      "Bash(bun run knip:*)",
+      "Bash(bun run deadcode:*)",
+      "Bash(bun run format:check:*)",
+      "Bash(bun test:*)",
+      "Bash(knip:*)",
+      "Bash(./android/gradlew -p android assembleRelease:*)",
+      "Bash(bun run build:apk:*)",
+      "Bash(adb install:*)"
+    ]
+  }
+}

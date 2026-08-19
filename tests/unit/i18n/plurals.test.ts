@@ -54,8 +54,9 @@ void i18next.init({
 });
 
 describe('plural keys', () => {
-  it('are the nine the app interpolates a count into', () => {
+  it('are the ones the app interpolates a count into', () => {
     expect(pluralKeys).toEqual([
+      'ai.showAllCited',
       'budgets.daysLeft',
       'categories.childCount',
       'data.importSkipped',
@@ -65,6 +66,8 @@ describe('plural keys', () => {
       'security.methodHints.password',
       'security.methodHints.pin',
       'tags.usage',
+      'transactions.deleteChosen',
+      'transactions.splitParts',
     ]);
   });
 

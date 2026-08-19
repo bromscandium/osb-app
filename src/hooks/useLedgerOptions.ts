@@ -1,6 +1,7 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useLiveQuery } from '@/lib/db/live';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useRatesStore } from '@/store/rates';
 
 import {
   accountOptions as toAccountOptions,
@@ -28,8 +29,8 @@ export interface TagOption {
 }
 
 export const useCurrencyOptions = () => {
-  const { i18n } = useTranslation();
   const { data } = useLiveQuery(db.select().from(currencies));
+  const table = useRatesStore((state) => state.table);
 
   return useMemo(() => {
     const known = new Map(
@@ -42,9 +43,9 @@ export const useCurrencyOptions = () => {
 
     return toCurrencyOptions(
       [...known].map(([code, name]) => ({ code, name })),
-      i18n.language,
+      (code) => table?.rates[code],
     );
-  }, [data, i18n.language]);
+  }, [data, table]);
 };
 
 export const useCategoryOptions = (
@@ -52,7 +53,7 @@ export const useCategoryOptions = (
   settings: CategoryOptionSettings = {},
 ) => {
   const { t } = useTranslation();
-  const { data } = useLiveQuery(categoryListQuery);
+  const { data } = useLiveQuery(categoryListQuery());
   const { excludeId, noneValue, noneLabel, hintFor } = settings;
 
   return useMemo(
@@ -68,7 +69,7 @@ export const useCategoryOptions = (
 };
 
 export const useTagOptions = (): TagOption[] => {
-  const { data } = useLiveQuery(tagListQuery);
+  const { data } = useLiveQuery(tagListQuery());
 
   return useMemo(
     () =>
@@ -82,7 +83,7 @@ export const useTagOptions = (): TagOption[] => {
 };
 
 export const usePayees = () => {
-  const { data } = useLiveQuery(payeeListQuery);
+  const { data } = useLiveQuery(payeeListQuery());
 
   return data ?? [];
 };
@@ -98,8 +99,8 @@ export const useLedgerOptions = ({
   const { t } = useTranslation();
   const { anyValue, anyLabel, includeArchived } = account;
 
-  const { data: accountRows } = useLiveQuery(accountListQuery);
-  const { data: categoryRows } = useLiveQuery(categoryListQuery);
+  const { data: accountRows } = useLiveQuery(accountListQuery());
+  const { data: categoryRows } = useLiveQuery(categoryListQuery());
 
   const accountOptions = useMemo(
     () =>

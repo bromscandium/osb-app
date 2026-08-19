@@ -7,6 +7,7 @@ export const connections = sqliteTable(
   {
     id: primaryId(),
     providerId: text('provider_id').notNull(),
+    institutionId: text('institution_id').notNull().default(''),
     label: text('label').notNull(),
     lastSyncedAt: text('last_synced_at'),
     enabled: integer('enabled', { mode: 'boolean' }).notNull().default(true),

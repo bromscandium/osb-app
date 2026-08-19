@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { TransactionAmountFields } from './TransactionAmountFields';
 import { TransactionDetailFields } from './TransactionDetailFields';
+import { TransactionItemField } from './TransactionItemField';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
 import { Stack } from '@/components/layout/Stack';
 
-import { ToggleRow } from '@/components/rows/ToggleRow';
 import { SplitEditor } from './SplitEditor';
 import {
   emptyPart,
@@ -15,20 +17,30 @@ import {
   type SplitPart,
 } from '../domain/split';
 import { newId } from '@/lib/id';
-import { toMicros, parseAmountInput } from '@/lib/money';
+import {
+  fromMicros,
+  microsFromRaw,
+  parseAmountInput,
+  toMicros,
+} from '@/lib/money';
+import { tagIdsForTransaction } from '@/lib/db/repositories/tags';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
+import {
+  suggestionsFor,
+  type PastTransaction,
+  type Suggestion,
+} from '../domain/suggestions';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { Section } from '@/components/rows/Section';
-import { Button } from '@/components/ui/Button';
-import { Text } from '@/components/ui/Text';
 import {
   draftSchema,
-  requiresCategory,
   parsedRate,
   toTransactionValues,
   type TransactionDraft,
 } from '../domain/draft';
 import { transactionTypes, type TransactionType } from '@/lib/db';
+import type { EntryReply } from '@/features/ai/domain/entry';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
@@ -50,14 +62,21 @@ export interface FormState {
 
 interface Props {
   initial: FormState;
-  submitLabel: string;
   onSubmit: (
     values: ReturnType<typeof toTransactionValues>,
     payeeName: string | null,
   ) => Promise<void>;
-  onDelete?: () => Promise<void>;
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
+  onAttach?: () => void;
+  attachments?: React.ReactNode;
+  attachmentCount?: number;
+  past?: readonly PastTransaction[];
+  startsFromLast?: boolean;
+  initialSplit?: boolean;
+  initialParts?: readonly SplitPart[];
+  bindSubmit?: (submit: () => Promise<void>) => void;
+  bindFill?: (fill: (draft: EntryReply) => void) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
     values: ReturnType<typeof toTransactionValues>,
@@ -76,18 +95,30 @@ const ISSUE_KEYS = {
 
 export const TransactionForm = ({
   initial,
-  submitLabel,
   onSubmit,
-  onDelete,
   below,
   onSubmitSplit,
   tagIds = [],
   onTagsChange,
+  onAttach,
+  attachments,
+  attachmentCount = 0,
+  past = [],
+  startsFromLast = false,
+  initialSplit = false,
+  initialParts,
+  bindSubmit,
+  bindFill,
 }: Props) => {
   const { t, i18n } = useTranslation();
 
-  const [split, setSplit] = useState(false);
-  const [parts, setParts] = useState<SplitPart[]>(() => [emptyPart(newId())]);
+  const [split, setSplit] = useState(initialSplit);
+  const [parts, setParts] = useState<SplitPart[]>(() => [
+    ...(initialParts ?? [
+      emptyPart(newId(), initial.type === 'income'),
+      emptyPart(newId(), initial.type === 'income'),
+    ]),
+  ]);
   const [form, setForm] = useState<FormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touchedCurrency, setTouchedCurrency] = useState(false);
@@ -96,10 +127,13 @@ export const TransactionForm = ({
     Math.abs(Number(form.amount.replace(',', '.'))) || 0,
   );
 
+  const signedAmount = microsFromRaw(
+    (form.type === 'income' ? 1 : -1) * Number(parsedAmount),
+  );
+
   const {
     accountOptions,
     accountSections,
-    categoryOptions,
     categorySections,
     currencyOptions,
     tagOptions,
@@ -148,15 +182,89 @@ export const TransactionForm = ({
     if (match?.defaultCategoryId) update('categoryId', match.defaultCategoryId);
   };
 
+  const prefs = useTransactionPrefs();
+
+  const suggestions = useMemo(
+    () => (prefs.suggestItems ? suggestionsFor(form.payeeName, past) : []),
+    [prefs.suggestItems, form.payeeName, past],
+  );
+
+  const takeSuggestion = (suggestion: Suggestion) => {
+    update('payeeName', suggestion.name);
+
+    if (prefs.fillsAmount) {
+      update('amount', String(fromMicros(microsFromRaw(suggestion.amount))));
+    }
+
+    if (prefs.fillsCurrency) {
+      setTouchedCurrency(true);
+      update('currency', suggestion.currency);
+    }
+
+    if (prefs.fillsAccount && suggestion.accountId) {
+      update('accountId', suggestion.accountId);
+    }
+
+    if (prefs.fillsCategory && suggestion.categoryId) {
+      update('categoryId', suggestion.categoryId);
+    }
+
+    if (prefs.fillsNote && suggestion.note) {
+      update('note', suggestion.note);
+    }
+
+    if (prefs.fillsTags && onTagsChange) {
+      void tagIdsForTransaction(suggestion.id).then((ids) => {
+        if (ids.length > 0) onTagsChange([...ids]);
+      });
+    }
+  };
+
+  const [seeded, setSeeded] = useState(false);
+
+  useEffect(() => {
+    if (seeded || !startsFromLast || !prefs.hydrated || !prefs.fromLast) return;
+
+    const last = past[0];
+    if (!last) return;
+
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSeeded(true);
+
+    setForm((current) => ({
+      ...current,
+      amount:
+        prefs.fillsAmount && !current.amount
+          ? String(fromMicros(microsFromRaw(Math.abs(last.amount))))
+          : current.amount,
+      currency: prefs.fillsCurrency ? last.currency : current.currency,
+      accountId: prefs.fillsAccount ? last.accountId : current.accountId,
+      categoryId: prefs.fillsCategory ? last.categoryId : current.categoryId,
+      note: prefs.fillsNote && !current.note ? (last.note ?? '') : current.note,
+    }));
+
+    if (prefs.fillsTags && onTagsChange) {
+      void tagIdsForTransaction(last.id).then((ids) => {
+        if (ids.length > 0) onTagsChange([...ids]);
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seeded, startsFromLast, prefs, past]);
+
   const submit = async () => {
     const amount = parseAmountInput(form.amount);
 
-    if (amount === null || amount <= 0) {
+    if (amount === null || amount < 0) {
       setErrors({ amount: t('transactions.errors.amount') });
       return;
     }
 
-    if (!form.accountId) {
+    const splitting = split && Boolean(onSubmitSplit);
+    const held = splitting
+      ? (usableParts(parts).find((part) => part.accountId)?.accountId ?? null)
+      : form.accountId;
+
+    if (!held) {
       setErrors({ accountId: t('transactions.errors.account') });
       return;
     }
@@ -166,7 +274,7 @@ export const TransactionForm = ({
       amount,
       currency: form.currency,
       occurredAt: form.occurredAt,
-      accountId: form.accountId,
+      accountId: held,
       counterAccountId: form.counterAccountId,
       categoryId: form.categoryId,
       payeeName: form.payeeName || null,
@@ -191,11 +299,16 @@ export const TransactionForm = ({
 
     const values = toTransactionValues(parsed.data);
 
-    if (split && onSubmitSplit) {
+    if (splitting && onSubmitSplit) {
       const chosen = usableParts(parts);
 
-      if (chosen.length === 0 || !isBalanced(parsedAmount, chosen)) {
+      if (chosen.length === 0 || !isBalanced(signedAmount, chosen)) {
         setErrors({ amount: t('transactions.errors.split') });
+        return;
+      }
+
+      if (chosen.some((part) => !part.accountId)) {
+        setErrors({ accountId: t('transactions.errors.account') });
         return;
       }
 
@@ -205,6 +318,26 @@ export const TransactionForm = ({
 
     await onSubmit(values, form.payeeName || null);
   };
+
+  bindSubmit?.(submit);
+
+  bindFill?.((draft) =>
+    setForm((current) => ({
+      ...current,
+      type: draft.type,
+      amount: String(draft.amount),
+      currency: draft.currency,
+      occurredAt: draft.occurredAt,
+      accountId: draft.accountId ?? current.accountId,
+      counterAccountId: draft.counterAccountId ?? current.counterAccountId,
+      categoryId: draft.categoryId ?? current.categoryId,
+      rate: draft.rate === null ? current.rate : String(draft.rate),
+      received:
+        draft.received === null ? current.received : String(draft.received),
+      payeeName: draft.payee ?? current.payeeName,
+      note: draft.note ?? current.note,
+    })),
+  );
 
   return (
     <Stack>
@@ -219,9 +352,23 @@ export const TransactionForm = ({
 
       <Section>
         <Stack gap="field">
+          <TransactionItemField
+            value={form.payeeName}
+            suggestions={suggestions}
+            onChange={(value) => update('payeeName', value)}
+            onBlur={() => applyPayeeDefault(form.payeeName)}
+            onSuggestion={takeSuggestion}
+          />
+
           <TransactionAmountFields
             form={form}
+            signable={!split && form.type !== 'transfer'}
             error={errors.amount}
+            currencyOptions={currencyOptions}
+            onCurrencyChange={(value) => {
+              setTouchedCurrency(true);
+              update('currency', value);
+            }}
             onChange={update}
           />
 
@@ -231,7 +378,6 @@ export const TransactionForm = ({
             split={split}
             accountSections={accountSections}
             categorySections={categorySections}
-            currencyOptions={currencyOptions}
             accountCurrency={accountCurrency}
             counterCurrency={counterCurrency}
             baseCurrency={baseCurrency}
@@ -241,6 +387,9 @@ export const TransactionForm = ({
             tagOptions={tagOptions}
             tagIds={tagIds}
             onTagsChange={onTagsChange}
+            onAttach={onAttach}
+            attachments={attachments}
+            attachmentCount={attachmentCount}
             onChange={update}
             onAccountChange={(value) => {
               update('accountId', value);
@@ -251,56 +400,48 @@ export const TransactionForm = ({
               );
               if (account?.hint) update('currency', account.hint);
             }}
-            onCurrencyChange={(value) => {
-              setTouchedCurrency(true);
-              update('currency', value);
-            }}
-            onPayeeBlur={() => applyPayeeDefault(form.payeeName)}
+            onSplitChange={
+              onSubmitSplit
+                ? (wanted) => {
+                    if (wanted && parts.length < 2) {
+                      setParts([
+                        ...parts,
+                        ...Array.from({ length: 2 - parts.length }, () =>
+                          emptyPart(newId(), form.type === 'income'),
+                        ),
+                      ]);
+                    }
+
+                    setSplit(wanted);
+                  }
+                : undefined
+            }
+            splitBelow={
+              split ? (
+                <View className="overflow-hidden rounded-lg border border-border">
+                  <SplitEditor
+                    parts={parts}
+                    total={signedAmount}
+                    currency={form.currency}
+                    locale={i18n.language}
+                    categorySections={categorySections}
+                    accountSections={accountSections}
+                    onChange={setParts}
+                    onAdd={() =>
+                      setParts([
+                        ...parts,
+                        emptyPart(newId(), form.type === 'income'),
+                      ])
+                    }
+                  />
+                </View>
+              ) : null
+            }
           />
         </Stack>
       </Section>
 
-      {onSubmitSplit && requiresCategory(form.type) ? (
-        <Section
-          title={t('transactions.split')}
-          hint={t('transactions.splitHint')}
-        >
-          <ToggleRow
-            label={t('transactions.splitEnable')}
-            value={split}
-            onValueChange={setSplit}
-          />
-
-          {split ? (
-            <SplitEditor
-              parts={parts}
-              total={parsedAmount}
-              currency={form.currency}
-              locale={i18n.language}
-              categoryOptions={categoryOptions}
-              onChange={setParts}
-              onAdd={() => setParts([...parts, emptyPart(newId())])}
-            />
-          ) : null}
-        </Section>
-      ) : null}
-
       {below ? <Section>{below}</Section> : null}
-
-      <Stack gap="inline">
-        <Button label={submitLabel} onPress={() => void submit()} />
-        {onDelete ? (
-          <Button
-            variant="destructive"
-            label={t('common.delete')}
-            onPress={() => void onDelete()}
-          />
-        ) : (
-          <Text variant="caption" className="w-full text-center">
-            {t('transactions.formHint')}
-          </Text>
-        )}
-      </Stack>
     </Stack>
   );
 };

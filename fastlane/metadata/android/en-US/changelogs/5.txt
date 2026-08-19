@@ -1,0 +1,10 @@
+Banking, and honest about it. Monobank and Binance connect with your own
+token; banks that give an individual no API say so rather than pretending.
+
+An assistant that writes a transaction from a sentence and answers questions
+about your spending. Your key, nothing sent until you press a button.
+
+Copies go to WebDAV or Dropbox, every few hours, days or weeks, sealed with
+your backup password before they leave the phone.
+
+Saving a copy to a folder no longer fails in silence.

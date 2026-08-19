@@ -1,0 +1,45 @@
+import { requireOptionalNativeModule } from 'expo';
+
+export interface CaughtNotice {
+  packageName: string;
+  title: string;
+  text: string;
+  postedAt: number;
+}
+
+interface NoticesNative {
+  granted: () => boolean;
+  openSettings: () => boolean;
+  watch: (packages: readonly string[]) => boolean;
+  watched: () => string[];
+  learn: (on: boolean) => boolean;
+  learning: () => boolean;
+  waiting: () => number;
+  drain: () => Promise<CaughtNotice[]>;
+}
+
+const native = requireOptionalNativeModule<NoticesNative>('OsbNotices');
+
+export const noticesAvailable = (): boolean => native !== null;
+
+export const noticesGranted = (): boolean => native?.granted() ?? false;
+
+export const openNoticeSettings = (): void => {
+  native?.openSettings();
+};
+
+export const watchNoticesFrom = (packages: readonly string[]): void => {
+  native?.watch(packages);
+};
+
+export const watchedNoticePackages = (): string[] => native?.watched() ?? [];
+
+export const learnNotices = (on: boolean): boolean =>
+  native?.learn(on) ?? false;
+
+export const learningNotices = (): boolean => native?.learning() ?? false;
+
+export const noticesWaiting = (): number => native?.waiting() ?? 0;
+
+export const drainNotices = async (): Promise<CaughtNotice[]> =>
+  (await native?.drain()) ?? [];

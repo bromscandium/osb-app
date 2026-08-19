@@ -1,4 +1,4 @@
-import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { useLiveQuery } from '@/lib/db/live';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -50,8 +50,8 @@ const BudgetsScreen = () => {
   const [query, setQuery] = useState('');
 
   const table = useRatesStore((state) => state.table);
-  const { data: budgets } = useLiveQuery(budgetListQuery);
-  const { data: transactions } = useLiveQuery(transactionSummaryQuery);
+  const { data: budgets } = useLiveQuery(budgetListQuery());
+  const { data: transactions } = useLiveQuery(transactionSummaryQuery());
 
   const rows = useMemo(() => {
     const list = budgets ?? [];

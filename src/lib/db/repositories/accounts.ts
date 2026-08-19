@@ -1,36 +1,103 @@
 import { eq, sql } from 'drizzle-orm';
 
 import { accountTypes, accounts, db } from '@/lib/db';
+import type { AccountGroup } from '@/lib/db/schema/account-types';
+import type { IconName } from '@/components/icons/names';
 import { toMicros } from '@/lib/money';
 import { newId } from '@/lib/id';
 
-export const accountListQuery = db
-  .select({
-    id: accounts.id,
-    name: accounts.name,
-    currency: accounts.currency,
-    openingBalance: accounts.openingBalance,
-    hidden: accounts.hidden,
-    archived: accounts.archived,
-    typeId: accounts.typeId,
-    icon: accounts.icon,
-    color: accounts.color,
-    typeName: accountTypes.name,
-    typeIcon: accountTypes.icon,
-    group: accountTypes.group,
-    movement: sql<number>`coalesce((
+export const accountListQuery = () =>
+  db
+    .select({
+      id: accounts.id,
+      name: accounts.name,
+      currency: accounts.currency,
+      openingBalance: accounts.openingBalance,
+      hidden: accounts.hidden,
+      archived: accounts.archived,
+      typeId: accounts.typeId,
+      icon: accounts.icon,
+      color: accounts.color,
+      spendable: accounts.spendable,
+      typeName: accountTypes.name,
+      typeIcon: accountTypes.icon,
+      group: accountTypes.group,
+      movement: sql<number>`coalesce((
       select sum(t.account_amount) from transactions t
       where t.account_id = ${accounts.id}
     ), 0)`,
-    counterMovement: sql<number>`coalesce((
+      counterMovement: sql<number>`coalesce((
       select sum(t.counter_amount) from transactions t
       where t.counter_account_id = ${accounts.id}
     ), 0)`,
-  })
-  .from(accounts)
-  .leftJoin(accountTypes, eq(accounts.typeId, accountTypes.id));
+    })
+    .from(accounts)
+    .leftJoin(accountTypes, eq(accounts.typeId, accountTypes.id));
 
-export const accountTypeListQuery = db.select().from(accountTypes);
+export const accountTypeListQuery = () =>
+  db
+    .select({
+      id: accountTypes.id,
+      name: accountTypes.name,
+      group: accountTypes.group,
+      icon: accountTypes.icon,
+      spendable: accountTypes.spendable,
+      sortOrder: accountTypes.sortOrder,
+      used: sql<number>`(
+      select count(*) from accounts a where a.type_id = account_types.id
+    )`,
+    })
+    .from(accountTypes)
+    .orderBy(accountTypes.sortOrder, accountTypes.name);
+
+export interface AccountTypeValues {
+  name: string;
+  group: AccountGroup;
+  icon: IconName | null;
+  spendable: boolean;
+}
+
+export const createAccountType = async (
+  values: AccountTypeValues,
+): Promise<string> => {
+  const id = newId();
+
+  await db.insert(accountTypes).values({ id, ...values });
+
+  return id;
+};
+
+export const updateAccountType = (
+  id: string,
+  values: AccountTypeValues,
+): Promise<unknown> =>
+  db.update(accountTypes).set(values).where(eq(accountTypes.id, id));
+
+export const deleteAccountType = async (
+  id: string,
+  moveTo: string | null,
+): Promise<void> => {
+  if (moveTo) {
+    await db
+      .update(accounts)
+      .set({ typeId: moveTo })
+      .where(eq(accounts.typeId, id));
+  }
+
+  await db.delete(accountTypes).where(eq(accountTypes.id, id));
+};
+
+export const setAccountSpendable = (
+  id: string,
+  spendable: boolean,
+): Promise<unknown> =>
+  db.update(accounts).set({ spendable }).where(eq(accounts.id, id));
+
+export const setTypeSpendable = (
+  id: string,
+  spendable: boolean,
+): Promise<unknown> =>
+  db.update(accountTypes).set({ spendable }).where(eq(accountTypes.id, id));
 
 export interface AccountValues {
   name: string;
@@ -82,6 +149,9 @@ export const archiveAccount = (id: string): Promise<unknown> =>
 
 export const restoreAccount = (id: string): Promise<unknown> =>
   db.update(accounts).set({ archived: false }).where(eq(accounts.id, id));
+
+export const deleteAccount = (id: string): Promise<unknown> =>
+  db.delete(accounts).where(eq(accounts.id, id));
 
 export const accountQuery = (id: string) =>
   db.select().from(accounts).where(eq(accounts.id, id)).limit(1);

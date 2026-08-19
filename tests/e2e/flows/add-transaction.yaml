@@ -33,9 +33,7 @@ name: An expense is recorded and shows up in the list
 - assertVisible: '12.5'
 
 - tapOn: 'Account'
-- tapOn:
-    text: '.*, [A-Z]{3}'
-    index: 0
+- tapOn: 'Czech koruna'
 
 - scrollUntilVisible:
     element: 'Save'
@@ -43,4 +41,4 @@ name: An expense is recorded and shows up in the list
 - tapOn: 'Save'
 
 - assertVisible: 'Menu'
-- assertVisible: '-€12.5'
+- assertVisible: 'CZK 12.50'

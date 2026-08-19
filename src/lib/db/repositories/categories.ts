@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 import { categories, db, type CategoryKind } from '@/lib/db';
 import { newId } from '@/lib/id';
 
-export const categoryListQuery = db.select().from(categories);
+export const categoryListQuery = () => db.select().from(categories);
 
 export interface CategoryValues {
   name: string;
@@ -53,6 +53,9 @@ export const archiveCategory = (id: string): Promise<unknown> =>
 
 export const restoreCategory = (id: string): Promise<unknown> =>
   db.update(categories).set({ archived: false }).where(eq(categories.id, id));
+
+export const deleteCategory = (id: string): Promise<unknown> =>
+  db.delete(categories).where(eq(categories.id, id));
 
 export const categoryQuery = (id: string) =>
   db.select().from(categories).where(eq(categories.id, id)).limit(1);

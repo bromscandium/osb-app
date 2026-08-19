@@ -336,3 +336,26 @@ An identifier is namespaced by what the secret is for: `ai.gemini`,
 is built from that list, so what the app can hold is one file to read.
 
 No key ships in any build. Everything here is entered by the person using it.
+
+## Help articles
+
+Help articles are **written in English and are not translated**. Everything
+else a person reads goes through `t()` and exists in every locale; these do
+not, and the exception is deliberate. An article is a page of prose making
+careful claims about what leaves the device and what a provider keeps. A
+wrong translation of that is worse than an English one, and twenty-four of
+them could not be kept true to each other as the app changes. The chrome
+around them — the search field, the empty state, the section title — is
+translated as usual.
+
+They live as plain strings in `features/help/domain/articles.ts`, which keeps
+them out of the locale files and out of the parity tests that would otherwise
+demand twenty-four copies.
+
+`domain/markdown.ts` is written rather than installed: it understands a
+heading, a bullet and a paragraph, which is all an article uses, where a
+library would bring a renderer and a set of Hermes quirks for three shapes.
+
+There is no search over the articles. One was written and taken out again
+while the section holds a single topic; it is in the history if five
+articles ever become fifty.

@@ -10,19 +10,20 @@ import {
 } from '@/lib/db';
 import { newId } from '@/lib/id';
 
-export const tagListQuery = db
-  .select({
-    id: tags.id,
-    name: tags.name,
-    color: tags.color,
-    icon: tags.icon,
-    archived: tags.archived,
-    usage: sql<number>`coalesce((
-      select count(*) from transaction_tags tt where tt.tag_id = ${tags.id}
+export const tagListQuery = () =>
+  db
+    .select({
+      id: tags.id,
+      name: tags.name,
+      color: tags.color,
+      icon: tags.icon,
+      archived: tags.archived,
+      usage: sql<number>`coalesce((
+      select count(*) from transaction_tags tt where tt.tag_id = tags.id
     ), 0)`,
-  })
-  .from(tags)
-  .orderBy(asc(tags.name));
+    })
+    .from(tags)
+    .orderBy(asc(tags.name));
 
 export interface TagValues {
   name: string;
