@@ -30,7 +30,8 @@
     "viewTransactions": "この取引を見る",
     "selectAll": "すべて選択",
     "leaveAgain": "もう一度でアプリを終了",
-    "showAll": "すべて表示"
+    "showAll": "すべて表示",
+    "clear": "クリア"
   },
   "tabs": {
     "transactions": "取引",
@@ -40,7 +41,7 @@
     "settings": "設定",
     "calendar": "カレンダー",
     "dashboard": "ダッシュボード",
-    "banks": "銀行"
+    "banks": "銀行と暗号資産"
   },
   "transactions": {
     "title": "取引",
@@ -162,7 +163,14 @@
     "fillsTitle": "何を埋めるか",
     "more": "その他",
     "splitEven": "均等に",
-    "fromLast": "直前の取引から始める"
+    "fromLast": "直前の取引から始める",
+    "assistantTitle": "アシスタント",
+    "assistantButton": "取引画面のアシスタントボタン",
+    "assistantVoiceFirst": "すぐに聞き取りを始める",
+    "assistantAutoSave": "アシスタントの変更を確認なしで保存",
+    "useAssistant": "アシスタントを使う",
+    "deleteChosen_other": "{{count}} 件の取引を削除しますか？",
+    "splitParts_other": "{{count}} 分割"
   },
   "accounts": {
     "title": "口座",
@@ -196,7 +204,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "その他"
-    }
+    },
+    "deleteHint": "口座とその取引はすべて完全に消えます。",
+    "typeNew": "新しい種別",
+    "typeDeleteHint": "この種別は完全に消えます。",
+    "typeMoveHint": "この種別の口座は別の種別へ移り、種別は消えます。",
+    "typeInUse": "口座の移動先がありません",
+    "typeTitle": "口座の種別"
   },
   "budgets": {
     "title": "予算",
@@ -296,7 +310,8 @@
     "inside": "{{parent}} の中",
     "levelHint": "第 {{level}} 階層のカテゴリを追加します",
     "childCount_other": "中に {{count}}",
-    "level": "第 {{level}} 階層"
+    "level": "第 {{level}} 階層",
+    "deleteHint": "カテゴリは完全に消え、取引はカテゴリなしで残ります。"
   },
   "tags": {
     "empty": "まだタグがありません",
@@ -389,18 +404,8 @@
     "errorRateLimited": "銀行が待つよう求めています。一分後にお試しください。",
     "errorMalformed": "銀行が読み取れない内容を返しました",
     "errorUnsupported": "この接続ではそれができません",
-    "notificationsTitle": "通知から",
-    "notificationsHint": "個人に API を出さない銀行については、OSB がその通知を読み、一件ごとに取引を提案できます。",
-    "notificationsUnavailable": "通知の読み取りには、まだ組み込まれていないアプリの部分が必要です。文章の読み取り自体は完成し、テスト済みです。",
-    "notificationsTry": "通知を試す",
-    "notificationsTryHint": "一件分の文章を貼り付けて、OSB が何を読み取るか見てください。",
-    "notificationsNothing": "この文章からは何も読み取れません。",
     "range": "どこまで遡るか",
     "rangeDays": "{{days}} 日",
-    "view": {
-      "connections": "接続",
-      "notifications": "通知"
-    },
     "manageHint": "ここで追加した接続は「銀行」に現れ、そこで口座を紐づけて同期します。",
     "linked": "口座をひもづけました",
     "linkFailed": "この口座をひもづけられませんでした",
@@ -555,8 +560,19 @@
     "cited": "取引",
     "showAllCited_other": "{{count}} 件すべてを表示",
     "greeting": "こんにちは、あなたのアシスタントです。お金について聞いてください。",
+    "ask": "アシスタントに聞く",
     "placeholder": "何か入力",
-    "setup": "設定"
+    "setup": "設定",
+    "dictate": "声で伝える",
+    "listening": "聞いています",
+    "micRefused": "マイクが許可されていません",
+    "micFailed": "音声認識が動きませんでした",
+    "micNothing": "何も聞こえませんでした",
+    "needsWrite": "このモードでは読むだけです。記録しますか？",
+    "allowOnce": "今回だけ",
+    "alwaysAuto": "常に",
+    "missing": "未入力: {{fields}}",
+    "allowed": "許可済み"
   },
   "security": {
     "appLock": "アプリのロック",
@@ -644,7 +660,7 @@
     "backup": "バックアップと復元",
     "importExport": "取り込みと書き出し",
     "connections": "銀行連携",
-    "ai": "AI アシスタント",
+    "ai": "アシスタント",
     "aiKey": "Gemini API キー",
     "about": "このアプリについて",
     "version": "バージョン",
@@ -737,7 +753,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "取り込む内容",
+    "mapAccounts": "ファイルの口座",
+    "mapNew": "新規",
+    "mapSkip": "取り込まない",
+    "mapChoose": "取り込み先",
+    "mapStart": "取り込む"
   },
   "calendar": {
     "title": "カレンダー",
@@ -780,15 +802,15 @@
     "metalsKeyValid": "鍵は有効です。貴金属の価格を取得できます。",
     "metalsKeyInvalid": "metals-api はこの鍵を拒否しました。",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "起動のたび"
     },
-    "atAChosenTime": "指定した時刻に",
-    "anyHourHint": "オフのままにすると、その日の最初の起動時にレートが更新されます。それがいつであっても構いません。"
+    "directions": {
+      "fromBase": "1 {{code}} あたり",
+      "toBase": "{{code}} 換算"
+    }
   },
   "errors": {
     "migrationFailed": "データベースの移行に失敗しました"
@@ -845,8 +867,6 @@
     "autoBackup": "自動でバックアップ",
     "autoBackupHint": "一日一回、Wi-Fi で、アプリが開いているときに。",
     "neverBackedUp": "まだ一度もバックアップしていません。",
-    "privacy": "何が送られるか",
-    "privacyHint": "データベース全部を、端末を離れる前に暗号化して送ります。途中で誰も読めませんし、どのビルドにも鍵は入っていません。",
     "fieldUrl": "サーバーのアドレス",
     "fieldUser": "ユーザー名",
     "fieldPassword": "パスワード",
@@ -873,7 +893,6 @@
     "errorMalformed": "サービスが読み取れない内容を返しました",
     "errorUnsupported": "このサービスはまだそれができません",
     "sealedWarning": "コピーは端末にあるそのままの姿で上がります。先にバックアップのパスワードを設定すれば暗号化されて上がり、なければ読める状態で上がります。",
-    "sealedGood": "コピーは端末を離れる前に、あなたのバックアップパスワードで暗号化されます。",
     "hintOnedrive": "OneDrive のアクセストークンを貼り付けます。"
   },
   "apiKeys": {
@@ -917,30 +936,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "銀行の接続",
-    "connectionsHint": "接続した銀行から新しい取引を取得します。",
-    "whereConnections": "「銀行」で銀行を接続してください"
+  "notices": {
+    "title": "銀行の通知",
+    "hint": "OSB は対応銀行の通知を読み取り、そこから取引を提案します。",
+    "allow": "通知の読み取りを許可",
+    "empty": "まだ何も受け取っていません",
+    "learn": "自分の銀行を探す",
+    "learningStop": "探すのをやめる",
+    "unknown": "未知のアプリ",
+    "mine": "これが私の銀行です"
+  },
+  "cashFlow": {
+    "title": "資金の流れ",
+    "thisMonth": "今月",
+    "incoming": "入った",
+    "outgoing": "出た",
+    "net": "差引"
   }
 }

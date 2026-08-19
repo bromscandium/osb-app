@@ -10,19 +10,31 @@ interface Props {
   title?: string;
   hint?: string;
   footer?: string;
+  leading?: React.ReactNode;
   action?: React.ReactNode;
   children: React.ReactNode;
 }
 
-export const Section = ({ title, hint, footer, action, children }: Props) => (
+export const Section = ({
+  title,
+  hint,
+  footer,
+  leading,
+  action,
+  children,
+}: Props) => (
   <Card>
     {title || hint ? (
       <View className="flex-row items-start gap-2 pb-4">
         <View className={cn('flex-1', LAYOUT.inlineGap)}>
           {title ? (
-            <Text variant="label" tone="muted">
-              {title}
-            </Text>
+            <View className="flex-row items-center gap-2">
+              {leading}
+
+              <Text variant="label" tone="muted">
+                {title}
+              </Text>
+            </View>
           ) : null}
           {hint ? <Text variant="caption">{hint}</Text> : null}
         </View>

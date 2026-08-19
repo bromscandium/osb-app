@@ -53,7 +53,7 @@ export const SearchBar = ({
   const style = {
     paddingBottom: keyboardHeight.interpolate({
       inputRange: [0, Math.max(1, footing)],
-      outputRange: [SPACE.inline + footing, SPACE.inline],
+      outputRange: [SPACE.gutter + footing, SPACE.gutter],
       extrapolate: 'clamp' as const,
     }),
     transform: [
@@ -71,7 +71,7 @@ export const SearchBar = ({
     <Animated.View
       onLayout={(event) => report(event.nativeEvent.layout.height)}
       style={style}
-      className={`absolute inset-x-0 bottom-0 border-t border-border bg-card pt-2 ${LAYOUT.screenX}`}
+      className={`absolute inset-x-0 bottom-0 border-t border-border bg-card pt-3 ${LAYOUT.screenX}`}
     >
       <View className="flex-row items-center gap-2">
         {onOpenFilters ? (
@@ -79,7 +79,7 @@ export const SearchBar = ({
             accessibilityRole="button"
             accessibilityLabel={filterLabel ?? ''}
             onPress={onOpenFilters}
-            className="h-11 w-11 items-center justify-center rounded-lg border border-border active:opacity-70"
+            className="h-12 w-12 items-center justify-center rounded-lg border border-border active:opacity-70"
           >
             <Icon
               name={filterIcon}
@@ -95,10 +95,10 @@ export const SearchBar = ({
             ) : null}
           </Pressable>
         ) : null}
-        <View className="h-11 flex-1 flex-row items-center gap-2 rounded-lg border border-input bg-background px-3">
+        <View className="h-12 flex-1 flex-row items-center gap-2 rounded-lg border border-input bg-background px-3">
           <Search color={theme.mutedForeground} size={18} />
           <Input
-            className="h-11 flex-1 border-0 bg-transparent px-0"
+            className="h-12 flex-1 border-0 bg-transparent px-0"
             placeholder={placeholder}
             value={value}
             onChangeText={onChange}
@@ -122,7 +122,7 @@ export const SearchBar = ({
             accessibilityLabel={createLabel ?? ''}
             onPress={create}
             android_ripple={{ color: '#00000022' }}
-            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-90"
+            className="h-12 w-16 items-center justify-center rounded-lg active:opacity-90"
             style={{ backgroundColor: theme.primary }}
           >
             <Icon

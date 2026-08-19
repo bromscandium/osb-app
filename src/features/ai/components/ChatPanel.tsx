@@ -1,26 +1,32 @@
+import { useQuery } from '@tanstack/react-query';
 import { useLiveQuery } from '@/lib/db/live';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Keyboard, Pressable, ScrollView, View } from 'react-native';
 
+import { GridLines } from '@/components/backdrops/GridLines';
 import { Icon } from '@/components/icons/Icon';
+import { FadeIn } from '@/components/motion/FadeIn';
 import { useToast } from '@/components/overlays/Toast';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
-import { Segmented } from '@/components/choice/Segmented';
 import { LAYOUT } from '@/config/spacing';
-import { readReady } from '@/features/ai/domain/choice';
+import { READY, readReady } from '@/features/ai/domain/choice';
 import {
   chatModes,
   draftSummary,
+  MODE_ICONS,
   MODE_LABELS,
   sendsDigest,
   type ChatMode,
 } from '@/features/ai/domain/chat';
-import { readEntryReply } from '@/features/ai/domain/entry';
+import { missingIn, readEntryReply } from '@/features/ai/domain/entry';
+import { clockOf } from '@/features/ai/domain/clock';
+import { fillGaps } from '@/features/ai/domain/fill-gaps';
+import { writeWanted } from '@/features/ai/domain/permission';
 import { systemFor, userFor } from '@/features/ai/domain/prompt';
 import { TOOLS } from '@/features/ai/domain/tools';
 import { FAILURE_LABELS } from '@/features/banks/domain/sync';
@@ -29,12 +35,16 @@ import { accountBalance } from '@/features/accounts/domain/balance';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
   transactionSummaryQuery,
+  createSplitTransaction,
   createTransaction,
+  splitGroupQuery,
 } from '@/lib/db/repositories/transactions';
 import { newId } from '@/lib/id';
+import { nowIso } from '@/lib/time';
 import { cn } from '@/lib/cn';
 import { useTheme } from '@/lib/theme';
 import { useChatStore } from '@/store/chat';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useFormattingStore } from '@/store/formatting';
 import { useKeyboardLift } from '@/hooks/useKeyboardLift';
 import { converse } from '../domain/conversation';
@@ -51,12 +61,27 @@ import {
   CitedTransactions,
   type CitedFace,
 } from '@/features/ai/components/CitedTransactions';
-import { microsFromRaw } from '@/lib/money';
+import { microsFromRaw, toMicros } from '@/lib/money';
 import { signedAmount } from '@/features/transactions/domain/draft';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { tagLinkQuery } from '@/lib/db/repositories/tag-links';
+import { useDictation } from '@/features/ai/hooks/useDictation';
+import { MicButton } from '@/features/ai/components/MicButton';
+import { DraftParts } from '@/features/ai/components/DraftParts';
 
 const MAX_TOKENS = 600;
+
+const TROUBLE_LABELS = {
+  refused: 'ai.micRefused',
+  failed: 'ai.micFailed',
+  nothing: 'ai.micNothing',
+  noVendor: 'ai.needsKey',
+} as const;
+
+const SOFT_TROUBLE = ['nothing'];
+
+const looksLikeJson = (text: string): boolean =>
+  text.trim().startsWith('{') || text.trim().startsWith('```');
 
 export const ChatPanel = () => {
   const { t, i18n } = useTranslation();
@@ -76,11 +101,38 @@ export const ChatPanel = () => {
   const [mode, setMode] = useState<ChatMode>('read');
   const [said, setSaid] = useState('');
   const [busy, setBusy] = useState(false);
+  const [pickingMode, setPickingMode] = useState(false);
   const messages = useChatStore((state) => state.messages);
   const setMessages = useChatStore((state) => state.setMessages);
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollView>(null);
   const { height: keyboardHeight, room } = useKeyboardLift(12);
+  const [menuFade] = useState(() => new Animated.Value(0));
+  const prefs = useTransactionPrefs();
+
+  const dictation = useDictation({
+    onHeard: setSaid,
+    onTrouble: (trouble) =>
+      toast(
+        t(TROUBLE_LABELS[trouble]),
+        SOFT_TROUBLE.includes(trouble) ? 'info' : 'error',
+      ),
+  });
+
+  const { data: readiness } = useQuery({ queryKey: READY, queryFn: readReady });
+  const ready = readiness?.kind === 'ready';
+
+  useEffect(() => {
+    const fading = Animated.timing(menuFade, {
+      toValue: pickingMode ? 1 : 0,
+      duration: 160,
+      useNativeDriver: true,
+    });
+
+    fading.start();
+
+    return () => fading.stop();
+  }, [pickingMode, menuFade]);
 
   useEffect(() => {
     Keyboard.dismiss();
@@ -107,26 +159,94 @@ export const ChatPanel = () => {
       ];
     });
 
-  const keep = async (draft: EntryReply | null | undefined) => {
-    if (!draft?.accountId) {
+  const forget = (messageId: string) =>
+    void setMessages(
+      useChatStore
+        .getState()
+        .messages.filter((message) => message.id !== messageId),
+    );
+
+  const markSaved = (messageId: string | undefined, savedId: string) => {
+    if (!messageId) return;
+
+    void setMessages(
+      useChatStore
+        .getState()
+        .messages.map((message) =>
+          message.id === messageId && message.from === 'assistant'
+            ? { ...message, saved: true, savedId }
+            : message,
+        ),
+    );
+  };
+
+  const keep = async (
+    draft: EntryReply | null | undefined,
+    messageId?: string,
+  ) => {
+    if (!draft) return;
+
+    if (missingIn(draft).includes('transactions.account')) {
       toast(t('transactions.errors.account'), 'error');
       return;
     }
 
+    if (draft.type === 'transfer' && !draft.counterAccountId) {
+      toast(t('transactions.errors.transferNeedsCounterAccount'), 'error');
+      return;
+    }
+
     try {
-      await createTransaction(
+      if ((draft.parts ?? []).length > 1) {
+        const groupId = await createSplitTransaction(
+          {
+            type: draft.type,
+            amount: signedAmount(draft.type, draft.amount),
+            currency: draft.currency,
+            occurredAt: draft.occurredAt,
+            accountId: draft.accountId ?? (draft.parts[0]?.accountId as string),
+            counterAccountId: null,
+            categoryId: null,
+            note: draft.note,
+            rate: draft.rate,
+            baseRate: null,
+            received: null,
+          },
+          draft.payee,
+          (draft.parts ?? []).map((part) => ({
+            categoryId: part.categoryId,
+            accountId: part.accountId,
+            amount: toMicros(part.amount),
+            note: part.note ?? '',
+            income: part.income,
+          })),
+          table,
+          baseCurrency,
+        );
+
+        const [first] = await splitGroupQuery(groupId);
+
+        toast(t('ai.saved'), 'success');
+        if (first) markSaved(messageId, first.id);
+        return;
+      }
+
+      const savedId = await createTransaction(
         {
           type: draft.type,
           amount: signedAmount(draft.type, draft.amount),
           currency: draft.currency,
           occurredAt: draft.occurredAt,
-          accountId: draft.accountId,
-          counterAccountId: null,
+          accountId: draft.accountId as string,
+          counterAccountId: draft.counterAccountId,
           categoryId: draft.categoryId,
           note: draft.note,
-          rate: null,
+          rate: draft.rate,
           baseRate: null,
-          received: null,
+          received:
+            draft.type === 'transfer' && draft.received !== null
+              ? toMicros(draft.received)
+              : null,
         },
         draft.payee,
         table,
@@ -134,6 +254,7 @@ export const ChatPanel = () => {
       );
 
       toast(t('ai.saved'), 'success');
+      markSaved(messageId, savedId);
     } catch (failure) {
       toast(
         failure instanceof Error ? failure.message : t('ai.noAnswer'),
@@ -142,14 +263,25 @@ export const ChatPanel = () => {
     }
   };
 
-  const send = async () => {
-    const question = said.trim();
+  const send = async (
+    asked?: string,
+    override?: ChatMode,
+    allowed?: boolean,
+  ) => {
+    const question = (asked ?? said).trim();
     if (question.length === 0) return;
 
+    const using = override ?? mode;
     setSaid('');
     void setMessages([
       ...useChatStore.getState().messages,
-      { id: newId(), from: 'you', text: question },
+      {
+        id: newId(),
+        at: nowIso(),
+        from: 'you',
+        text: question,
+        ...(allowed ? { allowed: true } : {}),
+      },
     ]);
     setBusy(true);
 
@@ -162,6 +294,7 @@ export const ChatPanel = () => {
         ...useChatStore.getState().messages,
         {
           id: newId(),
+          at: nowIso(),
           from: 'trouble',
           text: t(
             state.kind === 'noVendor'
@@ -195,14 +328,16 @@ export const ChatPanel = () => {
     };
 
     const asking = {
-      mode,
+      mode: using,
       context,
       question,
-      history: messages.map((message) => ({
-        from:
-          message.from === 'you' ? ('you' as const) : ('assistant' as const),
-        text: message.text,
-      })),
+      history: messages
+        .filter((message) => message.from !== 'permission')
+        .map((message) => ({
+          from:
+            message.from === 'you' ? ('you' as const) : ('assistant' as const),
+          text: message.text,
+        })),
     };
 
     let failure: string | null = null;
@@ -312,6 +447,7 @@ export const ChatPanel = () => {
         ...useChatStore.getState().messages,
         {
           id: newId(),
+          at: nowIso(),
           from: 'trouble',
           text: failure ?? t('ai.noAnswer'),
         },
@@ -322,37 +458,61 @@ export const ChatPanel = () => {
 
     const answer = { ok: true as const, value: spoken };
 
-    const draft =
-      mode === 'read' ? null : readEntryReply(answer.value, context);
+    if (using === 'read' && writeWanted(answer.value)) {
+      void setMessages([
+        ...useChatStore.getState().messages,
+        {
+          id: newId(),
+          at: nowIso(),
+          from: 'permission',
+          text: t('ai.needsWrite'),
+          request: question,
+        },
+      ]);
+
+      return;
+    }
+
+    const found =
+      using === 'read' ? null : readEntryReply(answer.value, context);
+
+    const draft = found
+      ? fillGaps(found, (rows ?? [])[0] ?? null, {
+          account: prefs.fromLast && prefs.fillsAccount,
+          category: prefs.fromLast && prefs.fillsCategory,
+        })
+      : null;
+
+    const settles = draft !== null && prefs.assistantAutoSave;
 
     void setMessages([
       ...useChatStore.getState().messages,
       {
         id: newId(),
+        at: nowIso(),
         from: 'assistant',
-        text: draft ? draftSummary(draft) : answer.value.trim(),
-        draft,
+        text: draft
+          ? draftSummary(draft)
+          : looksLikeJson(answer.value)
+            ? t('ai.noAnswer')
+            : answer.value.trim(),
+        draft: settles ? null : draft,
         cited: [...new Set(cited)],
       },
     ]);
+
+    if (settles) await keep(draft);
   };
 
   return (
     <View className="flex-1">
-      <View className={cn('pb-2', LAYOUT.screenX)}>
-        <Segmented
-          value={mode}
-          onChange={(value) => setMode(value)}
-          options={chatModes.map((value) => ({
-            value,
-            label: t(MODE_LABELS[value]),
-          }))}
-        />
+      <View pointerEvents="none" className="absolute inset-0 bg-primary/[0.04]">
+        <GridLines color={theme.mutedForeground} />
       </View>
 
       <ScrollView
         ref={scroller}
-        className="flex-1 bg-primary/[0.04]"
+        className="flex-1"
         contentContainerClassName={LAYOUT.screen}
         contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}
         keyboardShouldPersistTaps="handled"
@@ -362,97 +522,244 @@ export const ChatPanel = () => {
         onLayout={() => scroller.current?.scrollToEnd({ animated: true })}
       >
         {messages.map((message) => (
-          <View
+          <FadeIn
             key={message.id}
-            className={cn(
-              'mb-2 max-w-[85%]',
-              message.from === 'you' ? 'self-end' : 'self-start',
-            )}
+            style={{
+              alignSelf: 'flex-start',
+              maxWidth:
+                message.from === 'assistant' && message.draft ? '100%' : '92%',
+              width:
+                message.from === 'assistant' && message.draft
+                  ? '100%'
+                  : undefined,
+              minWidth: '45%',
+              marginBottom: 8,
+            }}
           >
-            <Card>
-              <Text
-                selectable
-                tone={message.from === 'trouble' ? 'destructive' : undefined}
+            <View>
+              <Card
+                className={cn(
+                  message.from === 'you' && 'border-primary/40 bg-secondary',
+                )}
               >
-                {message.text}
-              </Text>
+                {message.from === 'assistant' && message.draft ? null : (
+                  <Text
+                    selectable
+                    tone={
+                      message.from === 'trouble' ? 'destructive' : undefined
+                    }
+                  >
+                    {message.text}
+                  </Text>
+                )}
 
-              {message.from === 'assistant' && message.cited ? (
-                <CitedTransactions
-                  faces={facesFor(message.cited)}
-                  locale={i18n.language}
-                  onOpen={(id) => router.push(`/transaction/${id}`)}
-                />
-              ) : null}
-
-              {message.from === 'assistant' && message.draft ? (
-                <View className="gap-3 pt-3">
-                  <TransactionCard
-                    locale={i18n.language}
-                    face={{
-                      type: message.draft.type,
-                      title:
-                        message.draft.payee ??
-                        message.draft.note ??
-                        (categories ?? []).find(
-                          (row) => row.id === message.draft?.categoryId,
-                        )?.name ??
-                        t('transactions.view'),
-                      categoryName:
-                        (categories ?? []).find(
-                          (row) => row.id === message.draft?.categoryId,
-                        )?.name ?? null,
-                      categoryIcon:
-                        (categories ?? []).find(
-                          (row) => row.id === message.draft?.categoryId,
-                        )?.icon ?? null,
-                      categoryColor:
-                        (categories ?? []).find(
-                          (row) => row.id === message.draft?.categoryId,
-                        )?.color ?? null,
-                      accountName:
-                        (accounts ?? []).find(
-                          (row) => row.id === message.draft?.accountId,
-                        )?.name ?? null,
-                      amount: signedAmount(
-                        message.draft.type,
-                        message.draft.amount,
-                      ),
-                      currency: message.draft.currency,
-                      note: message.draft.note,
-                    }}
-                  />
-
-                  <View className="flex-row gap-2">
+                {message.from === 'permission' ? (
+                  <View className="flex-row gap-2 pt-3">
                     <View className="flex-1">
                       <Button
-                        label={t('ai.confirm')}
-                        onPress={() => void keep(message.draft)}
+                        variant="outline"
+                        label={t('ai.allowOnce')}
+                        onPress={() => {
+                          forget(message.id);
+                          void send(message.request, 'write', true);
+                        }}
                       />
                     </View>
 
-                    <Button
-                      variant="outline"
-                      label={t('common.edit')}
-                      onPress={() =>
-                        router.push({
-                          pathname: '/transaction/new',
-                          params: {
-                            type: message.draft?.type ?? 'expense',
-                            amount: String(message.draft?.amount ?? ''),
-                            currency: message.draft?.currency ?? baseCurrency,
-                            payee: message.draft?.payee ?? '',
-                            note: message.draft?.note ?? '',
-                            occurredAt: message.draft?.occurredAt ?? '',
-                          },
-                        })
-                      }
-                    />
+                    <View className="flex-1">
+                      <Button
+                        label={t('ai.alwaysAuto')}
+                        onPress={() => {
+                          setMode('auto');
+                          forget(message.id);
+                          void send(message.request, 'auto', true);
+                        }}
+                      />
+                    </View>
                   </View>
+                ) : null}
+
+                {message.from === 'assistant' && message.cited ? (
+                  <CitedTransactions
+                    faces={facesFor(message.cited)}
+                    locale={i18n.language}
+                    onOpen={(id) => router.push(`/transaction/${id}`)}
+                  />
+                ) : null}
+
+                {message.from === 'assistant' && message.draft ? (
+                  <View className="gap-3 pt-3">
+                    <TransactionCard
+                      locale={i18n.language}
+                      face={{
+                        type: message.draft.type,
+                        title:
+                          message.draft.payee ??
+                          message.draft.note ??
+                          (categories ?? []).find(
+                            (row) => row.id === message.draft?.categoryId,
+                          )?.name ??
+                          t('transactions.view'),
+                        categoryName:
+                          (categories ?? []).find(
+                            (row) => row.id === message.draft?.categoryId,
+                          )?.name ?? null,
+                        categoryIcon:
+                          (categories ?? []).find(
+                            (row) => row.id === message.draft?.categoryId,
+                          )?.icon ?? null,
+                        categoryColor:
+                          (categories ?? []).find(
+                            (row) => row.id === message.draft?.categoryId,
+                          )?.color ?? null,
+                        accountName:
+                          (accounts ?? []).find(
+                            (row) => row.id === message.draft?.accountId,
+                          )?.name ?? null,
+                        amount: signedAmount(
+                          message.draft.type,
+                          message.draft.amount,
+                        ),
+                        currency: message.draft.currency,
+                        note: message.draft.note,
+                        counterAccountName:
+                          (accounts ?? []).find(
+                            (row) => row.id === message.draft?.counterAccountId,
+                          )?.name ?? null,
+                      }}
+                    />
+
+                    {(message.draft.parts ?? []).length > 1 ? (
+                      <DraftParts
+                        parts={message.draft.parts}
+                        faces={message.draft.parts.map((part) => {
+                          const category = (categories ?? []).find(
+                            (row) => row.id === part.categoryId,
+                          );
+
+                          const account = (accounts ?? []).find(
+                            (row) => row.id === part.accountId,
+                          );
+
+                          return {
+                            accountCurrency: account?.currency ?? null,
+                            rate: account
+                              ? rateBetween(
+                                  message.draft?.currency ?? baseCurrency,
+                                  account.currency,
+                                  table,
+                                )
+                              : 1,
+                            categoryName: category?.name ?? null,
+                            categoryIcon: category?.icon ?? null,
+                            categoryColor: category?.color ?? null,
+                            accountName: account?.name ?? null,
+                          };
+                        })}
+                        total={message.draft.amount}
+                        currency={message.draft.currency}
+                        locale={i18n.language}
+                      />
+                    ) : null}
+
+                    <View className="flex-row items-center justify-end gap-2 pt-2">
+                      <Text variant="caption">
+                        {message.draft.occurredAt.slice(0, 10)}
+                      </Text>
+                    </View>
+
+                    {missingIn(message.draft).length > 0 ? (
+                      <Text variant="caption" tone="destructive">
+                        {t('ai.missing', {
+                          fields: missingIn(message.draft)
+                            .map((key) => t(key))
+                            .join(', '),
+                        })}
+                      </Text>
+                    ) : null}
+
+                    {message.saved ? null : (
+                      <View className="flex-row gap-2">
+                        <View className="flex-1">
+                          <Button
+                            variant="outline"
+                            label={t('common.edit')}
+                            onPress={() =>
+                              router.push({
+                                pathname: '/transaction/new',
+                                params: {
+                                  type: message.draft?.type ?? 'expense',
+                                  amount: String(message.draft?.amount ?? ''),
+                                  currency:
+                                    message.draft?.currency ?? baseCurrency,
+                                  payee:
+                                    message.draft?.payee ??
+                                    message.draft?.note ??
+                                    '',
+                                  note: message.draft?.payee
+                                    ? (message.draft?.note ?? '')
+                                    : '',
+                                  occurredAt: message.draft?.occurredAt ?? '',
+                                  accountId: message.draft?.accountId ?? '',
+                                  counterAccountId:
+                                    message.draft?.counterAccountId ?? '',
+                                  categoryId: message.draft?.categoryId ?? '',
+                                  rate: String(message.draft?.rate ?? ''),
+                                  received: String(
+                                    message.draft?.received ?? '',
+                                  ),
+                                  parts: JSON.stringify(
+                                    message.draft?.parts ?? [],
+                                  ),
+                                },
+                              })
+                            }
+                          />
+                        </View>
+
+                        <View className="flex-1">
+                          <Button
+                            label={t('common.save')}
+                            onPress={() => void keep(message.draft, message.id)}
+                          />
+                        </View>
+                      </View>
+                    )}
+                  </View>
+                ) : null}
+
+                {message.from === 'assistant' && message.saved ? (
+                  <View className="gap-2 pt-3">
+                    {message.savedId ? (
+                      <Button
+                        variant="outline"
+                        label={t('transactions.view')}
+                        onPress={() =>
+                          router.push(`/transaction/${message.savedId ?? ''}`)
+                        }
+                      />
+                    ) : null}
+                  </View>
+                ) : null}
+
+                <View className="flex-row items-center gap-2 pt-2">
+                  {message.at ? (
+                    <Text variant="caption" className="flex-1">
+                      {clockOf(message.at, i18n.language)}
+                    </Text>
+                  ) : (
+                    <View className="flex-1" />
+                  )}
+
+                  {message.from === 'you' && message.allowed ? (
+                    <Text variant="caption" tone="primary">
+                      {t('ai.allowed')}
+                    </Text>
+                  ) : null}
                 </View>
-              ) : null}
-            </Card>
-          </View>
+              </Card>
+            </View>
+          </FadeIn>
         ))}
 
         {step ? (
@@ -479,6 +786,93 @@ export const ChatPanel = () => {
       </ScrollView>
 
       <Animated.View
+        pointerEvents={pickingMode ? 'auto' : 'none'}
+        className="absolute inset-0 bg-black/40"
+        style={{ zIndex: 10, opacity: menuFade }}
+      >
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('common.close')}
+          onPress={() => setPickingMode(false)}
+          className="flex-1"
+        />
+      </Animated.View>
+
+      <View
+        className={cn(
+          'absolute left-0 right-0 top-3 items-start',
+          LAYOUT.screenX,
+        )}
+        style={{ zIndex: 20, elevation: 8 }}
+      >
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t(MODE_LABELS[mode])}
+          disabled={!ready}
+          onPress={() => setPickingMode((was) => !was)}
+          className={cn(
+            'h-10 flex-row items-center gap-2 rounded-full border border-border bg-card px-3 active:opacity-70',
+            !ready && 'opacity-60',
+          )}
+        >
+          <Icon
+            name={MODE_ICONS[mode]}
+            size={16}
+            color={ready ? theme.primary : theme.mutedForeground}
+          />
+          <Text variant="label">{t(MODE_LABELS[mode])}</Text>
+          <Icon
+            name={pickingMode ? 'ChevronUp' : 'ChevronDown'}
+            size={16}
+            color={theme.mutedForeground}
+          />
+        </Pressable>
+
+        <Animated.View
+          pointerEvents={pickingMode ? 'auto' : 'none'}
+          className="mt-2"
+          style={{
+            opacity: menuFade,
+            transform: [
+              {
+                translateY: menuFade.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [-8, 0],
+                }),
+              },
+            ],
+          }}
+        >
+          <View className="overflow-hidden rounded-lg border border-border bg-card">
+            {chatModes.map((value) => (
+              <Pressable
+                key={value}
+                accessibilityRole="button"
+                accessibilityState={{ selected: value === mode }}
+                onPress={() => {
+                  setMode(value);
+                  setPickingMode(false);
+                }}
+                className="flex-row items-center gap-3 px-4 py-3 active:opacity-70"
+              >
+                <Icon
+                  name={MODE_ICONS[value]}
+                  size={16}
+                  color={value === mode ? theme.primary : theme.mutedForeground}
+                />
+                <Text
+                  variant="label"
+                  tone={value === mode ? 'primary' : undefined}
+                >
+                  {t(MODE_LABELS[value])}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </Animated.View>
+      </View>
+
+      <Animated.View
         style={{ paddingBottom: Animated.add(room, 16) }}
         className={cn(
           'border-t border-border bg-background pt-3',
@@ -491,18 +885,39 @@ export const ChatPanel = () => {
               value={said}
               autoFocus={false}
               multiline
+              editable={ready}
+              placeholder={t(ready ? 'ai.ask' : 'ai.needsKey')}
+              className={cn(!ready && 'border-transparent bg-muted opacity-60')}
               onChangeText={setSaid}
             />
           </View>
 
+          <MicButton
+            label={t(dictation.listening ? 'ai.listening' : 'ai.dictate')}
+            listening={dictation.listening}
+            hearing={dictation.hearing}
+            shown={said.trim().length === 0}
+            onPress={() => {
+              if (dictation.listening) {
+                void dictation.stop();
+                return;
+              }
+
+              void dictation.start();
+            }}
+          />
+
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('ai.send')}
-            disabled={busy || said.trim().length === 0}
+            disabled={!ready || busy || said.trim().length === 0}
             onPress={() => void send()}
             className={cn(
               'h-13 w-13 items-center justify-center rounded-lg active:opacity-70',
-              busy || said.trim().length === 0 ? 'bg-muted' : 'bg-primary',
+              busy || said.trim().length === 0 || !ready
+                ? 'bg-muted'
+                : 'bg-primary',
+              !ready && 'opacity-60',
             )}
           >
             {busy ? (
@@ -512,7 +927,7 @@ export const ChatPanel = () => {
                 name="SendHorizontal"
                 size={20}
                 color={
-                  said.trim().length === 0
+                  !ready || said.trim().length === 0
                     ? theme.mutedForeground
                     : theme.background
                 }

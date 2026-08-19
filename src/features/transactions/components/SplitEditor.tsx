@@ -10,6 +10,7 @@ import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
+import { balanceTone } from '@/features/accounts/domain/balance-tone';
 import { formatMoney, fromMicros, type Micros } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import { remainder, splitTotal, type SplitPart } from '../domain/split';
@@ -24,7 +25,6 @@ interface Props {
   total: Micros;
   currency: string;
   locale: string;
-  accountName: string;
   categorySections: readonly OptionSection<string>[];
   accountSections: readonly OptionSection<string>[];
   onChange: (parts: SplitPart[]) => void;
@@ -42,7 +42,6 @@ export const SplitEditor = ({
   total,
   currency,
   locale,
-  accountName,
   categorySections,
   accountSections,
   onChange,
@@ -78,7 +77,7 @@ export const SplitEditor = ({
           {t('transactions.splitRunning')}
         </Text>
 
-        <Text variant="label" tone={settled ? 'default' : 'destructive'}>
+        <Text variant="label" tone={balanceTone(Number(running))}>
           {formatMoney(running, currency, { locale })}
         </Text>
       </View>
@@ -164,17 +163,22 @@ export const SplitEditor = ({
               accessibilityRole="button"
               accessibilityLabel={t('transactions.account')}
               onPress={() => setOpen({ key: part.key, field: 'accountId' })}
-              className="min-h-9 flex-row items-center gap-2 pl-[38px] active:opacity-70"
+              className="min-h-11 flex-row items-center gap-3 pl-10 active:opacity-70"
             >
-              <Icon name="Wallet" size={14} color={theme.mutedForeground} />
+              <EntityBadge
+                name={account?.label ?? t('transactions.account')}
+                icon={asIconName(account?.icon ?? null)}
+                color={account?.color ?? null}
+                fallback="Wallet"
+                size={26}
+              />
 
               <Text
-                variant="caption"
                 numberOfLines={1}
                 className="flex-1"
                 tone={account ? 'default' : 'muted'}
               >
-                {account?.label ?? accountName}
+                {account?.label ?? t('transactions.selectAccount')}
               </Text>
             </Pressable>
           </View>

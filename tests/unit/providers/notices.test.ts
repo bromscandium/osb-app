@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import { readAmount } from '@/lib/providers/notices/amount';
 import { currencyFrom, parseNotice } from '@/lib/providers/notices/parse';
-import { noticeTemplates } from '@/lib/providers/notices/templates';
+import { GENERIC_ID, noticeTemplates } from '@/lib/providers/notices/templates';
 import type { Notice } from '@/lib/providers/notices/types';
 
 const notice = (over: Partial<Notice> = {}): Notice => ({
@@ -61,10 +61,13 @@ describe('currencyFrom', () => {
 });
 
 describe('parseNotice', () => {
-  it('says nothing about an app it does not know', () => {
+  it('says nothing about an app that writes no money', () => {
     expect(
       parseNotice(
-        notice({ packageName: 'com.tesco.clubcard' }),
+        notice({
+          packageName: 'com.tesco.clubcard',
+          text: 'Your points are ready',
+        }),
         noticeTemplates,
       ),
     ).toBeNull();
@@ -158,5 +161,52 @@ describe('parseNotice', () => {
     );
 
     expect(parsed?.currency).toBe('UAH');
+  });
+});
+
+describe('a bank nobody wrote a template for', () => {
+  it('still reads what was spent', () => {
+    const parsed = parseNotice(
+      notice({
+        packageName: 'com.some.bank',
+        title: 'Some Bank',
+        text: 'Payment 25.40 EUR at Billa',
+      }),
+      noticeTemplates,
+    );
+
+    expect(parsed?.institutionId).toBe(GENERIC_ID);
+    expect(parsed?.direction).toBe('expense');
+    expect(parsed?.amount).toBe(25.4);
+    expect(parsed?.currency).toBe('EUR');
+  });
+
+  it('still reads what came in', () => {
+    const parsed = parseNotice(
+      notice({
+        packageName: 'com.some.bank',
+        title: 'Some Bank',
+        text: 'Надходження 1 200,00 UAH',
+      }),
+      noticeTemplates,
+    );
+
+    expect(parsed?.direction).toBe('income');
+    expect(parsed?.amount).toBe(1200);
+  });
+
+  it('keeps a named bank on its own template', () => {
+    const parsed = parseNotice(notice(), noticeTemplates);
+
+    expect(parsed?.institutionId).toBe('monobank');
+  });
+
+  it('says nothing when there is no money in the text', () => {
+    expect(
+      parseNotice(
+        notice({ packageName: 'com.some.bank', text: 'Hello there' }),
+        noticeTemplates,
+      ),
+    ).toBeNull();
   });
 });

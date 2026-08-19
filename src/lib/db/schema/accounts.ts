@@ -28,6 +28,7 @@ export const accounts = sqliteTable(
     dueDay: integer('due_day'),
     color: text('color'),
     icon: text('icon'),
+    spendable: integer('spendable', { mode: 'boolean' }),
     hidden: boolean('hidden'),
     archived: boolean('archived'),
     connectionId: text('connection_id').references(() => connections.id, {

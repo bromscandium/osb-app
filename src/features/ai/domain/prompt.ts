@@ -6,6 +6,7 @@ import {
   type ChatMode,
 } from './chat';
 import { entrySystem, type EntryContext } from './entry';
+import { writeRule } from './permission';
 import { historyText, type Said } from './history';
 import { toolRules } from './tools';
 
@@ -25,6 +26,7 @@ export const systemFor = (asking: AskingFor): string => {
     parts.push(toolRules());
   }
   if (asking.mode === 'auto') parts.push(AUTO_RULE);
+  if (asking.mode === 'read') parts.push(writeRule());
 
   return parts.join('\n\n');
 };

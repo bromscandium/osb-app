@@ -12,6 +12,11 @@ export interface AiRequest {
   tools?: readonly AiTool[];
 }
 
+export interface AiSound {
+  base64: string;
+  mime: string;
+}
+
 export interface AiVendor {
   readonly id: string;
   readonly displayName: string;
@@ -21,5 +26,10 @@ export interface AiVendor {
     key: string,
     model: string,
     request: AiRequest,
+  ): Promise<ProviderResult<string>>;
+  hear?(
+    key: string,
+    model: string,
+    sound: AiSound,
   ): Promise<ProviderResult<string>>;
 }

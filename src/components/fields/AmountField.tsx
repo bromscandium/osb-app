@@ -3,13 +3,12 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
   appendToExpression,
   evaluate,
   isExpression,
+  nextBracket,
 } from '@/lib/money/evaluate';
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/cn';
@@ -17,26 +16,31 @@ import { cn } from '@/lib/cn';
 interface Props {
   label: string;
   value: string;
-  currency: string;
   doneLabel: string;
+  clearLabel: string;
+  leading?: React.ReactNode;
   error?: string;
   onChange: (value: string) => void;
 }
 
 const KEYS = [
-  ['7', '8', '9', '/'],
-  ['4', '5', '6', '*'],
-  ['1', '2', '3', '-'],
-  ['.', '0', 'backspace', '+'],
+  ['clear', '%', '/', 'done'],
+  ['7', '8', '9', '*'],
+  ['4', '5', '6', '-'],
+  ['1', '2', '3', '+'],
+  ['.', '0', 'bracket', 'backspace'],
 ] as const;
 
-const isOperatorKey = (key: string) => ['+', '-', '*', '/'].includes(key);
+const OPERATORS = ['+', '-', '*', '/', '%'];
+
+const FIGURE = { fontSize: 48, lineHeight: 56 } as const;
 
 export const AmountField = ({
   label,
   value,
-  currency,
   doneLabel,
+  clearLabel,
+  leading,
   error,
   onChange,
 }: Props) => {
@@ -53,6 +57,40 @@ export const AmountField = ({
     setOpen(false);
   };
 
+  const press = (key: string) => {
+    if (key === 'bracket') {
+      setExpression((current) => appendToExpression(current, 'bracket'));
+      return;
+    }
+
+    if (key === 'done') {
+      commit();
+      return;
+    }
+
+    setExpression((current) => appendToExpression(current, key));
+  };
+
+  const face = (key: string) => {
+    if (key === 'backspace') {
+      return <Delete color={theme.foreground} size={22} />;
+    }
+
+    if (key === 'clear') {
+      return <Text variant="heading">{clearLabel}</Text>;
+    }
+
+    if (key === 'bracket') {
+      return <Text variant="heading">{nextBracket(expression)}</Text>;
+    }
+
+    if (key === 'done') {
+      return <Text variant="heading">{doneLabel}</Text>;
+    }
+
+    return <Text variant="heading">{key}</Text>;
+  };
+
   return (
     <View className="gap-1">
       <Text variant="label">{label}</Text>
@@ -64,8 +102,10 @@ export const AmountField = ({
           setExpression(value);
           setOpen(true);
         }}
-        className="h-14 flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
+        className="h-14 flex-row items-center gap-3 rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
+        {leading}
+
         <Text
           variant="title"
           className="flex-1"
@@ -81,51 +121,43 @@ export const AmountField = ({
         </Text>
       ) : null}
 
-      <Overlay visible={open} onClose={() => setOpen(false)}>
-        <View className="mb-3 items-end">
-          <Text variant="title">{expression || '0'}</Text>
-          <Text variant="caption">
-            {showsPreview ? `= ${preview.toFixed(2)} ${currency}` : currency}
+      <Overlay visible={open} anchor="bottom" onClose={() => setOpen(false)}>
+        <View className="mb-4 items-end gap-1">
+          <Text variant="caption" tone="muted">
+            {showsPreview ? `${expression} =` : ' '}
+          </Text>
+
+          <Text variant="title" style={FIGURE} numberOfLines={1}>
+            {showsPreview
+              ? String(Number(preview.toFixed(2)))
+              : expression || '0'}
           </Text>
         </View>
 
-        {KEYS.map((row) => (
-          <View key={row.join()} className="flex-row">
-            {row.map((key) => (
-              <Pressable
-                key={key}
-                accessibilityRole="button"
-                accessibilityLabel={key}
-                onPress={() =>
-                  setExpression((current) => appendToExpression(current, key))
-                }
-                android_ripple={{ color: `${theme.primary}22` }}
-                className={cn(
-                  'm-1 h-14 flex-1 items-center justify-center rounded-lg',
-                  isOperatorKey(key) ? 'bg-secondary' : 'bg-muted',
-                )}
-              >
-                {key === 'backspace' ? (
-                  <Delete color={theme.foreground} size={20} />
-                ) : (
-                  <OverlayTitle>{key}</OverlayTitle>
-                )}
-              </Pressable>
-            ))}
-          </View>
-        ))}
-
-        <View className="mt-3 flex-row gap-2">
-          <View className="flex-1">
-            <Button
-              variant="outline"
-              label="C"
-              onPress={() => setExpression('')}
-            />
-          </View>
-          <View className="flex-[2]">
-            <Button label={doneLabel} onPress={commit} />
-          </View>
+        <View className="gap-2">
+          {KEYS.map((row) => (
+            <View key={row.join()} className="flex-row gap-2">
+              {row.map((key) => (
+                <Pressable
+                  key={key}
+                  accessibilityRole="button"
+                  accessibilityLabel={key}
+                  onPress={() => press(key)}
+                  android_ripple={{ color: `${theme.primary}22` }}
+                  className={cn(
+                    'h-16 flex-1 items-center justify-center rounded-xl active:opacity-70',
+                    key === 'done'
+                      ? 'bg-primary'
+                      : OPERATORS.includes(key) || key === 'bracket'
+                        ? 'bg-secondary'
+                        : 'bg-muted',
+                  )}
+                >
+                  {face(key)}
+                </Pressable>
+              ))}
+            </View>
+          ))}
         </View>
       </Overlay>
     </View>

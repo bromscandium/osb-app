@@ -1,4 +1,3 @@
-import { File } from 'expo-file-system';
 import { openDatabaseSync } from 'expo-sqlite';
 
 import {
@@ -13,14 +12,22 @@ import {
   transactions,
   type CategoryKind,
   type NewTransaction,
+  type TransactionType,
 } from '@/lib/db';
 import { accountTypeIcon } from '@/features/accounts/domain/type-icon';
+import { spendableType } from '@/features/accounts/domain/spendable';
+import type { AccountGroup } from '@/lib/db/schema/account-types';
 import { normaliseToIso } from '@/lib/time';
 import { inAccountCurrency } from '@/features/transactions/domain/account-amount';
 import { importedAmount } from './fydb-amounts';
 import { isImportable } from './fydb-rows';
 import { fydbBaseCurrency } from './fydb-base-currency';
-import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
+import {
+  DATABASE_DIRECTORY,
+  IMPORT_FILE,
+  discardStagedImport,
+} from './staging';
+import { accountChoice, typeChoice, type ImportPlan } from './import-plan';
 import {
   emptySummary,
   isRealCategory,
@@ -30,10 +37,7 @@ import {
   type ImportSummary,
 } from './fydb-mapping';
 import { newId } from '@/lib/id';
-import { sameType } from '@/features/accounts/domain/type-names';
 import { batchSize, chunk } from './batching';
-
-const IMPORT_FILE = 'osb-import.db';
 
 type NamedTable = typeof payees | typeof tags;
 
@@ -64,22 +68,11 @@ interface Row {
   [column: string]: string | number | null;
 }
 
-const stageDatabase = async (source: File) => {
-  await stageFile(source, IMPORT_FILE);
-
-  return openDatabaseSync(IMPORT_FILE, {}, DATABASE_DIRECTORY);
-};
-
-const discardStagedDatabase = () => {
-  const target = new File(sqliteDirectory(), IMPORT_FILE);
-  if (target.exists) target.delete();
-};
-
 export const importBluecoins = async (
-  picked: File,
   fallbackCurrency: string,
+  plan: ImportPlan,
 ): Promise<ImportSummary> => {
-  const source = await stageDatabase(picked);
+  const source = openDatabaseSync(IMPORT_FILE, {}, DATABASE_DIRECTORY);
   const summary = emptySummary();
 
   try {
@@ -100,41 +93,64 @@ export const importBluecoins = async (
         .onConflictDoNothing();
     }
 
-    const known = await db
-      .select({ id: accountTypes.id, name: accountTypes.name })
-      .from(accountTypes);
-
     const typeIds = new Map<number, string>();
+    const typeLooks = new Map<number, { name: string; group: AccountGroup }>();
+
     for (const row of query<{
       accountTypeTableID: number;
       accountTypeName: string;
       accountingGroupID: number;
     }>('SELECT * FROM ACCOUNTTYPETABLE')) {
-      const mine = known.find((type) =>
-        sameType(type.name, row.accountTypeName),
-      );
+      const group = mapAccountGroup(row.accountingGroupID);
 
-      if (mine) {
-        typeIds.set(row.accountTypeTableID, mine.id);
-        continue;
+      typeLooks.set(row.accountTypeTableID, {
+        name: row.accountTypeName,
+        group,
+      });
+    }
+
+    const typeIdFor = async (key: number): Promise<string | null> => {
+      const made = typeIds.get(key);
+      if (made) return made;
+
+      const look = typeLooks.get(key);
+      if (!look) return null;
+
+      const chosen = typeChoice(plan, key);
+
+      if (chosen.kind === 'skip') return null;
+
+      if (chosen.kind === 'existing') {
+        typeIds.set(key, chosen.id);
+
+        return chosen.id;
       }
 
       const id = newId();
-      typeIds.set(row.accountTypeTableID, id);
-      const group = mapAccountGroup(row.accountingGroupID);
+      typeIds.set(key, id);
 
       await db.insert(accountTypes).values({
         id,
-        name: row.accountTypeName,
-        group,
-        icon: accountTypeIcon(row.accountTypeName, group),
+        name: look.name,
+        group: look.group,
+        icon: accountTypeIcon(look.name, look.group),
+        spendable: spendableType(look.name, look.group),
       });
 
-      known.push({ id, name: row.accountTypeName });
-    }
+      return id;
+    };
 
     const accountIds = new Map<number, string>();
+    const skipped = new Set<number>();
     const accountMoney = new Map<number, { currency: string; rate: number }>();
+    const heldCurrency = new Map(
+      (
+        await db
+          .select({ id: accounts.id, currency: accounts.currency })
+          .from(accounts)
+      ).map((row) => [row.id, row.currency]),
+    );
+
     for (const row of query<{
       accountsTableID: number;
       accountName: string;
@@ -143,8 +159,33 @@ export const importBluecoins = async (
       accountConversionRateNew: number | null;
       accountHidden: number | null;
     }>('SELECT * FROM ACCOUNTSTABLE')) {
-      const typeId = typeIds.get(row.accountTypeID);
-      if (!typeId || row.accountsTableID <= 0) continue;
+      if (row.accountsTableID <= 0) continue;
+
+      const chosen = accountChoice(plan, row.accountsTableID);
+
+      if (chosen.kind === 'skip') {
+        skipped.add(row.accountsTableID);
+        continue;
+      }
+
+      if (chosen.kind === 'existing') {
+        accountIds.set(row.accountsTableID, chosen.id);
+        accountMoney.set(row.accountsTableID, {
+          currency:
+            heldCurrency.get(chosen.id) ??
+            row.accountCurrency ??
+            fallbackCurrency,
+          rate: row.accountConversionRateNew ?? 1,
+        });
+        continue;
+      }
+
+      const typeId = await typeIdFor(row.accountTypeID);
+
+      if (!typeId) {
+        skipped.add(row.accountsTableID);
+        continue;
+      }
 
       const id = newId();
       accountIds.set(row.accountsTableID, id);
@@ -152,12 +193,18 @@ export const importBluecoins = async (
         currency: row.accountCurrency ?? fallbackCurrency,
         rate: row.accountConversionRateNew ?? 1,
       });
+      const look = typeLooks.get(row.accountTypeID) ?? null;
+
       await db.insert(accounts).values({
         id,
         name: row.accountName,
         typeId,
         currency: row.accountCurrency ?? fallbackCurrency,
         hidden: Boolean(row.accountHidden),
+        icon: accountTypeIcon(
+          `${row.accountName} ${look?.name ?? ''}`,
+          look?.group ?? null,
+        ),
       });
       summary.accounts += 1;
     }
@@ -327,10 +374,19 @@ export const importBluecoins = async (
         fallbackCurrency,
       );
       const holder = accountMoney.get(row.accountID);
+      const orphan =
+        type === 'transfer' &&
+        row.accountPairID !== null &&
+        skipped.has(row.accountPairID);
+      const kind: TransactionType = orphan
+        ? row.amount < 0
+          ? 'expense'
+          : 'income'
+        : type;
 
       pending.push({
         id,
-        type,
+        type: kind,
         ...money,
         accountAmount: inAccountCurrency({
           amount: money.amount,
@@ -345,9 +401,8 @@ export const importBluecoins = async (
           type === 'transfer' || !row.accountPairID
             ? null
             : (accountIds.get(row.accountPairID) ?? null),
-        transferGroupId: row.transferGroupID
-          ? String(row.transferGroupID)
-          : null,
+        transferGroupId:
+          orphan || !row.transferGroupID ? null : String(row.transferGroupID),
         categoryId: row.categoryID
           ? (categoryIds.get(row.categoryID) ?? null)
           : null,
@@ -399,7 +454,7 @@ export const importBluecoins = async (
     if (base) summary.baseCurrency = base;
   } finally {
     source.closeSync();
-    discardStagedDatabase();
+    discardStagedImport();
   }
 
   return summary;

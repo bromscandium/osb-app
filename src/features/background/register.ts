@@ -39,16 +39,6 @@ TaskManager.defineTask(TASK, async () => {
   }
 });
 
-export const backgroundAvailable = async (): Promise<boolean> =>
-  (await BackgroundTask.getStatusAsync()) ===
-  BackgroundTask.BackgroundTaskStatus.Available;
-
-export const lastBackgroundRun = (): Promise<string | null> =>
-  readSetting(LAST_RUN);
-
-export const lastBackgroundWork = (): Promise<string | null> =>
-  readSetting(LAST_WORK);
-
 export const backupRhythm = async (): Promise<Rhythm> =>
   asRhythm(await readSetting(AUTO_BACKUP));
 

@@ -21,7 +21,7 @@ export const institutions: readonly Institution[] = [
     country: 'UA',
     access: 'api',
     providerId: 'monobank',
-    icon: 'Landmark',
+    icon: 'Monobank',
     hintKey: 'connections.hintMonobank',
   },
   {
@@ -75,7 +75,7 @@ export const institutions: readonly Institution[] = [
     country: 'XX',
     access: 'api',
     providerId: 'binance',
-    icon: 'Bitcoin',
+    icon: 'Binance',
     hintKey: 'connections.hintBinance',
   },
   {

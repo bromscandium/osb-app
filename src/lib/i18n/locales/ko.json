@@ -30,7 +30,8 @@
     "viewTransactions": "관련 거래 보기",
     "selectAll": "모두 선택",
     "leaveAgain": "한 번 더 누르면 앱이 닫힙니다",
-    "showAll": "모두 보기"
+    "showAll": "모두 보기",
+    "clear": "지우기"
   },
   "tabs": {
     "transactions": "거래",
@@ -40,7 +41,7 @@
     "settings": "설정",
     "calendar": "달력",
     "dashboard": "대시보드",
-    "banks": "은행"
+    "banks": "은행 및 암호화폐"
   },
   "transactions": {
     "title": "거래",
@@ -162,7 +163,14 @@
     "fillsTitle": "무엇을 채울지",
     "more": "더 보기",
     "splitEven": "균등",
-    "fromLast": "마지막 거래에서 시작"
+    "fromLast": "마지막 거래에서 시작",
+    "assistantTitle": "어시스턴트",
+    "assistantButton": "거래 화면의 어시스턴트 버튼",
+    "assistantVoiceFirst": "바로 듣기 시작",
+    "assistantAutoSave": "어시스턴트의 변경을 확인 없이 저장",
+    "useAssistant": "어시스턴트 사용",
+    "deleteChosen_other": "거래 {{count}}건을 삭제할까요?",
+    "splitParts_other": "{{count}}개 분할"
   },
   "accounts": {
     "title": "계정",
@@ -196,7 +204,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "기타"
-    }
+    },
+    "deleteHint": "계좌와 그 모든 거래가 영구히 사라집니다.",
+    "typeNew": "새 유형",
+    "typeDeleteHint": "유형이 영구히 사라집니다.",
+    "typeMoveHint": "해당 계좌는 다른 유형으로 옮겨지고 유형은 사라집니다.",
+    "typeInUse": "계좌를 옮길 곳이 없습니다",
+    "typeTitle": "계좌 유형"
   },
   "budgets": {
     "title": "예산",
@@ -296,7 +310,8 @@
     "inside": "{{parent}} 안",
     "levelHint": "{{level}}단계 분류를 추가합니다",
     "childCount_other": "안에 {{count}}개",
-    "level": "{{level}}단계"
+    "level": "{{level}}단계",
+    "deleteHint": "분류는 영구히 사라지고 거래는 분류 없이 남습니다."
   },
   "tags": {
     "empty": "아직 태그가 없습니다",
@@ -389,18 +404,8 @@
     "errorRateLimited": "은행이 잠시 기다리라고 합니다. 1분 뒤에 다시 시도하세요.",
     "errorMalformed": "은행이 읽을 수 없는 것을 응답했습니다",
     "errorUnsupported": "이 연결은 그것을 할 수 없습니다",
-    "notificationsTitle": "알림에서",
-    "notificationsHint": "개인에게 API를 주지 않는 은행이라면, OSB가 그 알림을 읽고 각각에서 거래를 제안할 수 있습니다.",
-    "notificationsUnavailable": "알림을 읽으려면 아직 만들어지지 않은 앱의 일부가 필요합니다. 문장을 읽어 내는 일 자체는 완성되어 시험을 마쳤습니다.",
-    "notificationsTry": "알림 시험해 보기",
-    "notificationsTryHint": "하나의 문장을 붙여 넣고 OSB가 무엇을 읽어 내는지 보세요.",
-    "notificationsNothing": "이 문장에서는 알아볼 것이 없습니다.",
     "range": "얼마나 거슬러",
     "rangeDays": "{{days}}일",
-    "view": {
-      "connections": "연결",
-      "notifications": "알림"
-    },
     "manageHint": "여기서 추가한 연결은 ‘은행’에 나타나며, 거기서 계좌를 연결하고 동기화합니다.",
     "linked": "계좌를 연결했습니다",
     "linkFailed": "이 계좌를 연결할 수 없습니다",
@@ -555,8 +560,19 @@
     "cited": "거래",
     "showAllCited_other": "{{count}}건 모두 보기",
     "greeting": "안녕하세요, 저는 당신의 어시스턴트입니다. 돈에 대해 물어보세요.",
+    "ask": "어시스턴트에게 묻기",
     "placeholder": "무언가 입력하세요",
-    "setup": "설정"
+    "setup": "설정",
+    "dictate": "음성으로 말하기",
+    "listening": "듣는 중",
+    "micRefused": "마이크가 허용되지 않았습니다",
+    "micFailed": "음성 인식이 작동하지 않았습니다",
+    "micNothing": "아무 소리도 못 들었어요",
+    "needsWrite": "이 모드에서는 읽기만 합니다. 기록할까요?",
+    "allowOnce": "이번만",
+    "alwaysAuto": "항상",
+    "missing": "빠진 항목: {{fields}}",
+    "allowed": "허용됨"
   },
   "security": {
     "appLock": "앱 잠금",
@@ -644,7 +660,7 @@
     "backup": "백업과 복원",
     "importExport": "가져오기와 내보내기",
     "connections": "은행 연결",
-    "ai": "AI 도우미",
+    "ai": "어시스턴트",
     "aiKey": "Gemini API 키",
     "about": "정보",
     "version": "버전",
@@ -737,7 +753,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "가져올 내용",
+    "mapAccounts": "파일의 계좌",
+    "mapNew": "새로",
+    "mapSkip": "건너뛰기",
+    "mapChoose": "어디로",
+    "mapStart": "가져오기"
   },
   "calendar": {
     "title": "달력",
@@ -780,15 +802,15 @@
     "metalsKeyValid": "키가 동작합니다. 귀금속 시세를 받을 수 있습니다.",
     "metalsKeyInvalid": "metals-api가 이 키를 거절했습니다.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "열 때마다"
     },
-    "atAChosenTime": "원하는 시각에",
-    "anyHourHint": "꺼 두면 그날 처음 깨어날 때 환율이 갱신됩니다. 그게 언제든 상관없이."
+    "directions": {
+      "fromBase": "1 {{code}}당",
+      "toBase": "{{code}} 기준"
+    }
   },
   "errors": {
     "migrationFailed": "데이터베이스 이전에 실패했습니다"
@@ -845,8 +867,6 @@
     "autoBackup": "자동으로 백업",
     "autoBackupHint": "하루에 한 번, 와이파이에서, 앱이 열려 있을 때.",
     "neverBackedUp": "한 번도 백업하지 않았습니다.",
-    "privacy": "무엇이 보내지는지",
-    "privacyHint": "데이터베이스 전부를, 기기를 떠나기 전에 암호화해서. 가는 길에 아무도 읽지 못하며, 어떤 빌드에도 키는 들어가지 않습니다.",
     "fieldUrl": "서버 주소",
     "fieldUser": "사용자 이름",
     "fieldPassword": "비밀번호",
@@ -873,7 +893,6 @@
     "errorMalformed": "서비스가 읽을 수 없는 것을 응답했습니다",
     "errorUnsupported": "이 서비스는 아직 그것을 못 합니다",
     "sealedWarning": "사본은 기기에 있는 그대로 올라갑니다. 백업 비밀번호를 먼저 정하면 암호화되어 올라가고, 없으면 읽을 수 있는 채로 올라갑니다.",
-    "sealedGood": "사본은 기기를 떠나기 전에 백업 비밀번호로 암호화됩니다.",
     "hintOnedrive": "OneDrive 액세스 토큰을 붙여넣으세요."
   },
   "apiKeys": {
@@ -917,30 +936,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "은행 연결",
-    "connectionsHint": "연결된 은행에서 새 거래를 가져옵니다.",
-    "whereConnections": "‘은행’에서 은행을 연결하세요"
+  "notices": {
+    "title": "은행 알림",
+    "hint": "OSB는 목록에 있는 은행의 알림을 읽고 거래를 제안합니다.",
+    "allow": "알림 읽기 허용",
+    "empty": "아직 받은 알림이 없습니다",
+    "learn": "내 은행 찾기",
+    "learningStop": "찾기 중지",
+    "unknown": "알 수 없는 앱",
+    "mine": "이것이 내 은행입니다"
+  },
+  "cashFlow": {
+    "title": "현금 흐름",
+    "thisMonth": "이번 달",
+    "incoming": "들어옴",
+    "outgoing": "나감",
+    "net": "순액"
   }
 }

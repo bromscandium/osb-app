@@ -64,6 +64,10 @@ const RootLayout = () => {
         >
           <Stack.Screen name="(main)" />
           <Stack.Screen
+            name="(modal)/quick-add"
+            options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+          />
+          <Stack.Screen
             name="(auth)/lock"
             options={{ presentation: 'modal' }}
           />

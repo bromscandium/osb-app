@@ -30,7 +30,8 @@
     "viewTransactions": "Паглядзець яго транзакцыі",
     "selectAll": "Абраць усе",
     "leaveAgain": "Яшчэ раз, каб закрыць застасунак",
-    "showAll": "Паказаць усе"
+    "showAll": "Паказаць усе",
+    "clear": "Ачысціць"
   },
   "tabs": {
     "transactions": "Транзакцыі",
@@ -40,7 +41,7 @@
     "settings": "Налады",
     "calendar": "Каляндар",
     "dashboard": "Панэль",
-    "banks": "Банкі"
+    "banks": "Банкі і крыпта"
   },
   "transactions": {
     "title": "Транзакцыі",
@@ -162,7 +163,20 @@
     "fillsTitle": "Што падстаўляць",
     "more": "Больш",
     "splitEven": "Порароўну",
-    "fromLast": "Пачынаць з апошняй транзакцыі"
+    "fromLast": "Пачынаць з апошняй транзакцыі",
+    "assistantTitle": "Асістэнт",
+    "assistantButton": "Кнопка асістэнта ў транзакцыі",
+    "assistantVoiceFirst": "Адразу слухаць голас",
+    "assistantAutoSave": "Захоўваць змены асістэнта без пацвярджэння",
+    "useAssistant": "Спытаць асістэнта",
+    "deleteChosen_one": "Выдаліць {{count}} запіс?",
+    "deleteChosen_few": "Выдаліць {{count}} запісы?",
+    "deleteChosen_many": "Выдаліць {{count}} запісаў?",
+    "deleteChosen_other": "Выдаліць {{count}} запісаў?",
+    "splitParts_one": "{{count}} частка",
+    "splitParts_few": "{{count}} часткі",
+    "splitParts_many": "{{count}} частак",
+    "splitParts_other": "{{count}} частак"
   },
   "accounts": {
     "title": "Рахункі",
@@ -196,7 +210,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Іншае"
-    }
+    },
+    "deleteHint": "Рахунак і ўсе яго транзакцыі знікнуць назаўсёды.",
+    "typeNew": "Новы тып",
+    "typeDeleteHint": "Тып знікне назаўсёды.",
+    "typeMoveHint": "Рахункі гэтага тыпу пяройдуць у іншы, а тып знікне.",
+    "typeInUse": "Няма куды перанесці рахункі",
+    "typeTitle": "Тыпы рахункаў"
   },
   "budgets": {
     "title": "Бюджэты",
@@ -302,7 +322,8 @@
     "childCount_few": "{{count}} унутры",
     "childCount_many": "{{count}} унутры",
     "childCount_other": "{{count}} унутры",
-    "level": "{{level}} узровень"
+    "level": "{{level}} узровень",
+    "deleteHint": "Катэгорыя знікне назаўсёды; транзакцыі застануцца без катэгорыі."
   },
   "tags": {
     "empty": "Метак пакуль няма",
@@ -398,18 +419,8 @@
     "errorRateLimited": "Банк просіць пачакаць. Паспрабуйце праз хвіліну.",
     "errorMalformed": "Банк адказаў нечым нечытэльным",
     "errorUnsupported": "Гэтае злучэнне такога не ўмее",
-    "notificationsTitle": "З паведамленняў",
-    "notificationsHint": "Для банка, які не дае фізічным асобам API, OSB можа чытаць яго паведамленні і прапаноўваць транзакцыю з кожнага.",
-    "notificationsUnavailable": "Чытанне паведамленняў патрабуе часткі праграмы, якая яшчэ не сабрана. Само разбіранне тэксту гатовае і пакрытае тэстамі.",
-    "notificationsTry": "Паспрабаваць паведамленне",
-    "notificationsTryHint": "Устаўце тэкст аднаго — і паглядзіце, што з яго выйдзе.",
-    "notificationsNothing": "У гэтым тэксце нічога не распазнана.",
     "range": "За які перыяд",
     "rangeDays": "{{days}} дзён",
-    "view": {
-      "connections": "Злучэнні",
-      "notifications": "Паведамленні"
-    },
     "manageHint": "Злучэнне, дададзенае тут, зʼяўляецца ў раздзеле Банкі — там прывязваюцца рахункі і адбываецца сінхранізацыя.",
     "linked": "Рахунак прывязаны",
     "linkFailed": "Не ўдалося прывязаць рахунак",
@@ -567,8 +578,19 @@
     "showAllCited_many": "Паказаць усе {{count}} транзакцый",
     "showAllCited_other": "Паказаць усе {{count}} транзакцыі",
     "greeting": "Прывітанне, я ваш памочнік. Спытайце пра свае грошы.",
+    "ask": "Спытайце памочніка",
     "placeholder": "Напішыце што-небудзь",
-    "setup": "Наладка"
+    "setup": "Наладка",
+    "dictate": "Сказаць голасам",
+    "listening": "Слухаю",
+    "micRefused": "Мікрафон не дазволены",
+    "micFailed": "Распазнаванне маўлення не спрацавала",
+    "micNothing": "Нічога не пачула",
+    "needsWrite": "У гэтым рэжыме я толькі чытаю. Запісаць гэта?",
+    "allowOnce": "Толькі раз",
+    "alwaysAuto": "Заўсёды",
+    "missing": "Не хапае: {{fields}}",
+    "allowed": "Дазволена"
   },
   "security": {
     "appLock": "Замок праграмы",
@@ -665,7 +687,7 @@
     "backup": "Копія і аднаўленне",
     "importExport": "Імпарт і экспарт",
     "connections": "Банкаўскія злучэнні",
-    "ai": "Памочнік ШІ",
+    "ai": "Памочнік",
     "aiKey": "Ключ API Gemini",
     "about": "Пра праграму",
     "version": "Версія",
@@ -761,7 +783,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "Што імпартаваць",
+    "mapAccounts": "Рахункі з файла",
+    "mapNew": "Новы",
+    "mapSkip": "Прапусціць",
+    "mapChoose": "Куды",
+    "mapStart": "Імпартаваць"
   },
   "calendar": {
     "title": "Каляндар",
@@ -804,15 +832,15 @@
     "metalsKeyValid": "Ключ працуе — цэны металаў даступныя.",
     "metalsKeyInvalid": "metals-api адхіліў гэты ключ.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "Пры адкрыцці"
     },
-    "atAChosenTime": "У вызначаны вамі час",
-    "anyHourHint": "Пакіньце выключаным — і курсы абновяцца пры першым жа абуджэнні за дзень, калі б яно ні здарылася."
+    "directions": {
+      "fromBase": "За 1 {{code}}",
+      "toBase": "У {{code}}"
+    }
   },
   "errors": {
     "migrationFailed": "Міграцыя базы даных не ўдалася"
@@ -875,8 +903,6 @@
     "autoBackup": "Рабіць копію аўтаматычна",
     "autoBackupHint": "Раз на дзень, праз Wi-Fi, калі праграма адкрыта.",
     "neverBackedUp": "Копія ніколі не рабілася.",
-    "privacy": "Што будзе адпраўлена",
-    "privacyHint": "Уся база даных, зашыфраваная перад тым, як пакінуць прыладу. Па дарозе яе ніхто не чытае, і ніводны ключ не едзе ні ў якой зборцы.",
     "fieldUrl": "Адрас сервера",
     "fieldUser": "Імя карыстальніка",
     "fieldPassword": "Пароль",
@@ -903,7 +929,6 @@
     "errorMalformed": "Сэрвіс адказаў нечым нечытэльным",
     "errorUnsupported": "Гэты сэрвіс такога пакуль не ўмее",
     "sealedWarning": "Копія ідзе туды роўна такой, якой ляжыць на прыладзе. Задайце спачатку пароль рэзервовых копій — і яна пойдзе зашыфраванай; без пароля яна пойдзе адкрытай.",
-    "sealedGood": "Копіі шыфруюцца вашым паролем рэзервовых копій яшчэ да таго, як пакінуць прыладу.",
     "hintOnedrive": "Уставіце токен доступу OneDrive."
   },
   "apiKeys": {
@@ -947,30 +972,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Банкаўскія злучэнні",
-    "connectionsHint": "Забіраць новыя транзакцыі са злучанага банка.",
-    "whereConnections": "Злучыце банк у раздзеле Банкі"
+  "notices": {
+    "title": "Абвесткі банкаў",
+    "hint": "OSB чытае абвесткі банкаў са спісу і прапануе з іх транзакцыю.",
+    "allow": "Дазволіць чытаць абвесткі",
+    "empty": "Пакуль нічога не злоўлена",
+    "learn": "Знайсці мой банк",
+    "learningStop": "Спыніць пошук",
+    "unknown": "Невядомыя праграмы",
+    "mine": "Гэта мой банк"
+  },
+  "cashFlow": {
+    "title": "Грашавы паток",
+    "thisMonth": "Гэты месяц",
+    "incoming": "Прыйшло",
+    "outgoing": "Пайшло",
+    "net": "Разам"
   }
 }

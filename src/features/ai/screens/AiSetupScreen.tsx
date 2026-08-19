@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -11,7 +10,6 @@ import { useChatStore } from '@/store/chat';
 
 const AiSetupScreen = () => {
   const { t } = useTranslation();
-  const router = useRouter();
   const [clearing, setClearing] = useState(false);
   const clear = useChatStore((state) => state.clear);
   const anyMessages = useChatStore((state) => state.messages.length > 0);
@@ -34,12 +32,6 @@ const AiSetupScreen = () => {
 
       <Stack>
         <VendorSection />
-
-        <Button
-          variant="outline"
-          label={t('settings.faq')}
-          onPress={() => router.push('/faq/ai')}
-        />
 
         <Button
           variant="destructive"

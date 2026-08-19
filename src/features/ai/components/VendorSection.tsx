@@ -1,15 +1,15 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
+import { Collapsible } from '@/components/motion/Collapsible';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { readReady, setChoice } from '@/features/ai/domain/choice';
+import { READY, readReady, setChoice } from '@/features/ai/domain/choice';
 import { aiVendors } from '@/lib/ai/registry';
-
-export const READY = ['ai', 'ready'];
 
 export const VendorSection = () => {
   const { t } = useTranslation();
@@ -29,33 +29,34 @@ export const VendorSection = () => {
   return (
     <>
       <Section title={t('ai.vendor')} hint={t('ai.vendorHint')}>
-        {aiVendors.map((vendor) => (
-          <SelectRow
-            key={vendor.id}
-            name={vendor.displayName}
-            subtitle={
-              chosen?.vendor.id === vendor.id
-                ? chosen.model
-                : (vendor.models[0] ?? '')
-            }
-            selected={chosen?.vendor.id === vendor.id}
-            onPress={() => choose(vendor.id, vendor.models[0] ?? '')}
-          />
-        ))}
-      </Section>
+        {aiVendors.map((vendor) => {
+          const picked = chosen?.vendor.id === vendor.id;
 
-      {chosen && chosen.vendor.models.length > 1 ? (
-        <Section title={t('ai.model')} hint={t('ai.modelHint')}>
-          {chosen.vendor.models.map((model) => (
-            <SelectRow
-              key={model}
-              name={model}
-              selected={chosen.model === model}
-              onPress={() => choose(chosen.vendor.id, model)}
-            />
-          ))}
-        </Section>
-      ) : null}
+          return (
+            <View key={vendor.id}>
+              <SelectRow
+                name={vendor.displayName}
+                subtitle={picked ? chosen.model : (vendor.models[0] ?? '')}
+                selected={picked}
+                onPress={() => choose(vendor.id, vendor.models[0] ?? '')}
+              />
+
+              <Collapsible open={picked && vendor.models.length > 1}>
+                <View className="pl-4">
+                  {vendor.models.map((model) => (
+                    <SelectRow
+                      key={model}
+                      name={model}
+                      selected={picked && chosen.model === model}
+                      onPress={() => choose(vendor.id, model)}
+                    />
+                  ))}
+                </View>
+              </Collapsible>
+            </View>
+          );
+        })}
+      </Section>
 
       {state?.kind === 'noKey' || state?.kind === 'locked' ? (
         <Section

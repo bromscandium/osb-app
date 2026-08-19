@@ -24,3 +24,17 @@ export const stageFile = async (source: File, name: string): Promise<File> => {
 
   return target;
 };
+
+export const IMPORT_FILE = 'osb-import.db';
+
+export const stageImport = async (source: File): Promise<void> => {
+  await stageFile(source, IMPORT_FILE);
+};
+
+export const stagedImport = (): File =>
+  new File(sqliteDirectory(), IMPORT_FILE);
+
+export const discardStagedImport = (): void => {
+  const target = stagedImport();
+  if (target.exists) target.delete();
+};

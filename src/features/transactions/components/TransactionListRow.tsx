@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
@@ -16,7 +17,10 @@ import { cn } from '@/lib/cn';
 const SELECT_AFTER_MS = 200;
 
 interface Props {
-  row: TransactionRow;
+  row: TransactionRow & {
+    splitParts?: number;
+    splitCategories?: string[];
+  };
   locale: string;
   baseCurrency: string;
   counterAccountName?: string | null;
@@ -36,7 +40,9 @@ const TransactionRowView = ({
   onPress,
   onLongPress,
 }: Props) => {
+  const { t } = useTranslation();
   const theme = useTheme();
+  const split = (row.splitParts ?? 1) > 1;
 
   return (
     <Pressable
@@ -54,6 +60,10 @@ const TransactionRowView = ({
         <View className="h-8 w-8 items-center justify-center rounded-full bg-primary">
           <Icon name="Check" size={18} color={theme.background} />
         </View>
+      ) : split ? (
+        <View className="h-8 w-8 items-center justify-center rounded-full bg-muted">
+          <Icon name="ChartPie" size={18} color={theme.primary} />
+        </View>
       ) : (
         <EntityBadge
           name={row.categoryName ?? row.payeeName ?? row.accountName ?? '—'}
@@ -69,11 +79,25 @@ const TransactionRowView = ({
           {row.payeeName ?? row.categoryName ?? row.note ?? '—'}
         </Text>
 
-        <Text variant="caption" numberOfLines={1}>
-          {row.type === 'transfer' && counterAccountName
-            ? `${row.accountName ?? ''} → ${counterAccountName}`
-            : [row.accountName, row.categoryName].filter(Boolean).join(' · ')}
-        </Text>
+        <View className="flex-row items-center gap-2">
+          {split ? (
+            <View className="rounded-md bg-secondary px-1.5 py-0.5">
+              <Text variant="caption" tone="primary">
+                {`${t('transactions.split')} | ${String(row.splitParts ?? 0)}`}
+              </Text>
+            </View>
+          ) : null}
+
+          <Text variant="caption" numberOfLines={1} className="flex-1">
+            {row.type === 'transfer' && counterAccountName
+              ? `${row.accountName ?? ''} → ${counterAccountName}`
+              : split
+                ? (row.splitCategories ?? []).join(', ')
+                : [row.accountName, row.categoryName]
+                    .filter(Boolean)
+                    .join(' · ')}
+          </Text>
+        </View>
 
         {tagNames.length > 0 ? (
           <Text variant="caption" numberOfLines={1} tone="primary">

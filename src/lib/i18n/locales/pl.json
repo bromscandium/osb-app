@@ -30,7 +30,8 @@
     "viewTransactions": "Pokaż jego transakcje",
     "selectAll": "Zaznacz wszystko",
     "leaveAgain": "Jeszcze raz, aby zamknąć aplikację",
-    "showAll": "Pokaż wszystko"
+    "showAll": "Pokaż wszystko",
+    "clear": "Wyczyść"
   },
   "tabs": {
     "transactions": "Transakcje",
@@ -40,7 +41,7 @@
     "settings": "Ustawienia",
     "calendar": "Kalendarz",
     "dashboard": "Pulpit",
-    "banks": "Banki"
+    "banks": "Banki i krypto"
   },
   "transactions": {
     "title": "Transakcje",
@@ -162,7 +163,20 @@
     "fillsTitle": "Co uzupełnić",
     "more": "Więcej",
     "splitEven": "Po równo",
-    "fromLast": "Zacznij od ostatniej transakcji"
+    "fromLast": "Zacznij od ostatniej transakcji",
+    "assistantTitle": "Asystent",
+    "assistantButton": "Przycisk asystenta w transakcji",
+    "assistantVoiceFirst": "Od razu słuchaj",
+    "assistantAutoSave": "Zapisuj zmiany asystenta bez pytania",
+    "useAssistant": "Użyj asystenta",
+    "deleteChosen_one": "Usunąć {{count}} transakcję?",
+    "deleteChosen_few": "Usunąć {{count}} transakcje?",
+    "deleteChosen_many": "Usunąć {{count}} transakcji?",
+    "deleteChosen_other": "Usunąć {{count}} transakcji?",
+    "splitParts_one": "{{count}} część",
+    "splitParts_few": "{{count}} części",
+    "splitParts_many": "{{count}} części",
+    "splitParts_other": "{{count}} części"
   },
   "accounts": {
     "title": "Konta",
@@ -196,7 +210,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Inne"
-    }
+    },
+    "deleteHint": "Konto i wszystkie jego transakcje znikną na zawsze.",
+    "typeNew": "Nowy rodzaj",
+    "typeDeleteHint": "Rodzaj zniknie na zawsze.",
+    "typeMoveHint": "Jego konta przejdą do innego rodzaju, a rodzaj zniknie.",
+    "typeInUse": "Nie ma dokąd przenieść kont",
+    "typeTitle": "Rodzaje kont"
   },
   "budgets": {
     "title": "Budżety",
@@ -302,7 +322,8 @@
     "childCount_few": "{{count}} w środku",
     "childCount_many": "{{count}} w środku",
     "childCount_other": "{{count}} w środku",
-    "level": "Poziom {{level}}"
+    "level": "Poziom {{level}}",
+    "deleteHint": "Kategoria zniknie na zawsze; jej transakcje zostaną bez kategorii."
   },
   "tags": {
     "empty": "Nie ma jeszcze tagów",
@@ -398,18 +419,8 @@
     "errorRateLimited": "Bank prosi o przerwę. Spróbuj za minutę.",
     "errorMalformed": "Bank odpowiedział czymś nieczytelnym",
     "errorUnsupported": "To połączenie tego nie potrafi",
-    "notificationsTitle": "Z powiadomień",
-    "notificationsHint": "Dla banku, który nie daje osobom prywatnym API, OSB może czytać jego powiadomienia i proponować transakcję z każdego.",
-    "notificationsUnavailable": "Czytanie powiadomień wymaga części aplikacji, której jeszcze nie zbudowano. Samo rozbieranie tekstu jest gotowe i pokryte testami.",
-    "notificationsTry": "Wypróbuj powiadomienie",
-    "notificationsTryHint": "Wklej treść jednego i zobacz, co OSB z niego zrobi.",
-    "notificationsNothing": "W tym tekście nic nie rozpoznano.",
     "range": "Za jaki okres",
     "rangeDays": "{{days}} dni",
-    "view": {
-      "connections": "Połączenia",
-      "notifications": "Powiadomienia"
-    },
     "manageHint": "Połączenie dodane tutaj pojawia się w sekcji Banki, gdzie wiąże się jego konta i synchronizuje.",
     "linked": "Konto połączone",
     "linkFailed": "Nie udało się połączyć tego konta",
@@ -567,8 +578,19 @@
     "showAllCited_many": "Pokaż wszystkie {{count}} transakcji",
     "showAllCited_other": "Pokaż wszystkie {{count}} transakcji",
     "greeting": "Cześć, jestem twoim asystentem. Zapytaj mnie o swoje pieniądze.",
+    "ask": "Zapytaj asystenta",
     "placeholder": "Napisz coś",
-    "setup": "Konfiguracja"
+    "setup": "Konfiguracja",
+    "dictate": "Powiedz na głos",
+    "listening": "Słucham",
+    "micRefused": "Mikrofon nie jest dozwolony",
+    "micFailed": "Rozpoznawanie mowy nie zadziałało",
+    "micNothing": "Nic nie usłyszałem",
+    "needsWrite": "W tym trybie tylko czytam. Zapisać to?",
+    "allowOnce": "Tylko teraz",
+    "alwaysAuto": "Zawsze",
+    "missing": "Brakuje: {{fields}}",
+    "allowed": "Dozwolone"
   },
   "security": {
     "appLock": "Blokada aplikacji",
@@ -665,7 +687,7 @@
     "backup": "Kopia i przywracanie",
     "importExport": "Import i eksport",
     "connections": "Połączenia bankowe",
-    "ai": "Asystent AI",
+    "ai": "Asystent",
     "aiKey": "Klucz API Gemini",
     "about": "O aplikacji",
     "version": "Wersja",
@@ -761,7 +783,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "Co wchodzi",
+    "mapAccounts": "Konta z pliku",
+    "mapNew": "Nowe",
+    "mapSkip": "Pomiń",
+    "mapChoose": "Dokąd",
+    "mapStart": "Importuj"
   },
   "calendar": {
     "title": "Kalendarz",
@@ -804,15 +832,15 @@
     "metalsKeyValid": "Klucz działa — ceny metali są dostępne.",
     "metalsKeyInvalid": "metals-api odrzuciło ten klucz.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "Przy otwarciu"
     },
-    "atAChosenTime": "O wybranej przez Ciebie porze",
-    "anyHourHint": "Zostaw wyłączone, a kursy odświeżą się przy pierwszym przebudzeniu w ciągu dnia, kiedykolwiek ono nastąpi."
+    "directions": {
+      "fromBase": "Za 1 {{code}}",
+      "toBase": "W {{code}}"
+    }
   },
   "errors": {
     "migrationFailed": "Migracja bazy danych nie powiodła się"
@@ -875,8 +903,6 @@
     "autoBackup": "Twórz kopię automatycznie",
     "autoBackupHint": "Raz dziennie, przez Wi-Fi, gdy aplikacja jest otwarta.",
     "neverBackedUp": "Nigdy nie utworzono kopii.",
-    "privacy": "Co zostałoby wysłane",
-    "privacyHint": "Cała baza danych, zaszyfrowana zanim opuści urządzenie. Nikt jej po drodze nie czyta i żaden klucz nie jedzie w żadnej wersji.",
     "fieldUrl": "Adres serwera",
     "fieldUser": "Nazwa użytkownika",
     "fieldPassword": "Hasło",
@@ -903,7 +929,6 @@
     "errorMalformed": "Usługa odpowiedziała czymś nieczytelnym",
     "errorUnsupported": "Ta usługa jeszcze tego nie potrafi",
     "sealedWarning": "Kopia idzie tam dokładnie taka, jaka leży na urządzeniu. Ustaw najpierw hasło kopii zapasowych, a pójdzie zaszyfrowana; bez hasła pójdzie czytelna.",
-    "sealedGood": "Kopie są szyfrowane Twoim hasłem kopii zapasowych, zanim opuszczą urządzenie.",
     "hintOnedrive": "Wklej token dostępu OneDrive."
   },
   "apiKeys": {
@@ -947,30 +972,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Połączenia bankowe",
-    "connectionsHint": "Pobieraj nowe transakcje z połączonego banku.",
-    "whereConnections": "Połącz bank w sekcji Banki"
+  "notices": {
+    "title": "Powiadomienia banków",
+    "hint": "OSB czyta powiadomienia banków z listy i proponuje na ich podstawie transakcję.",
+    "allow": "Zezwól na czytanie powiadomień",
+    "empty": "Nic jeszcze nie złapano",
+    "learn": "Znajdź mój bank",
+    "learningStop": "Zatrzymaj szukanie",
+    "unknown": "Nieznane aplikacje",
+    "mine": "To mój bank"
+  },
+  "cashFlow": {
+    "title": "Przepływ gotówki",
+    "thisMonth": "Ten miesiąc",
+    "incoming": "Wpłynęło",
+    "outgoing": "Wypłynęło",
+    "net": "Razem"
   }
 }

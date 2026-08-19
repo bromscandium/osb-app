@@ -95,13 +95,23 @@ const readWith = (
   return null;
 };
 
+const genericIn = (
+  templates: readonly NoticeTemplate[],
+): NoticeTemplate | null =>
+  templates.find((template) => template.packages.length === 0) ?? null;
+
 export const parseNotice = (
   notice: Notice,
   templates: readonly NoticeTemplate[],
 ): ParsedNotice | null => {
   const template = templateFor(notice, templates);
+  const named = template ? readWith(notice, template) : null;
 
-  return template ? readWith(notice, template) : null;
+  if (named) return named;
+
+  const generic = genericIn(templates);
+
+  return generic ? readWith(notice, generic) : null;
 };
 
 export const parseAnyNotice = (

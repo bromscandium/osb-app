@@ -40,6 +40,7 @@ import {
   type TransactionDraft,
 } from '../domain/draft';
 import { transactionTypes, type TransactionType } from '@/lib/db';
+import type { EntryReply } from '@/features/ai/domain/entry';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
@@ -68,12 +69,14 @@ interface Props {
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
   onAttach?: () => void;
+  attachments?: React.ReactNode;
   attachmentCount?: number;
   past?: readonly PastTransaction[];
   startsFromLast?: boolean;
   initialSplit?: boolean;
   initialParts?: readonly SplitPart[];
   bindSubmit?: (submit: () => Promise<void>) => void;
+  bindFill?: (fill: (draft: EntryReply) => void) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
     values: ReturnType<typeof toTransactionValues>,
@@ -98,18 +101,23 @@ export const TransactionForm = ({
   tagIds = [],
   onTagsChange,
   onAttach,
+  attachments,
   attachmentCount = 0,
   past = [],
   startsFromLast = false,
   initialSplit = false,
   initialParts,
   bindSubmit,
+  bindFill,
 }: Props) => {
   const { t, i18n } = useTranslation();
 
   const [split, setSplit] = useState(initialSplit);
   const [parts, setParts] = useState<SplitPart[]>(() => [
-    ...(initialParts ?? [emptyPart(newId(), initial.type === 'income')]),
+    ...(initialParts ?? [
+      emptyPart(newId(), initial.type === 'income'),
+      emptyPart(newId(), initial.type === 'income'),
+    ]),
   ]);
   const [form, setForm] = useState<FormState>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -246,12 +254,17 @@ export const TransactionForm = ({
   const submit = async () => {
     const amount = parseAmountInput(form.amount);
 
-    if (amount === null || amount <= 0) {
+    if (amount === null || amount < 0) {
       setErrors({ amount: t('transactions.errors.amount') });
       return;
     }
 
-    if (!form.accountId) {
+    const splitting = split && Boolean(onSubmitSplit);
+    const held = splitting
+      ? (usableParts(parts).find((part) => part.accountId)?.accountId ?? null)
+      : form.accountId;
+
+    if (!held) {
       setErrors({ accountId: t('transactions.errors.account') });
       return;
     }
@@ -261,7 +274,7 @@ export const TransactionForm = ({
       amount,
       currency: form.currency,
       occurredAt: form.occurredAt,
-      accountId: form.accountId,
+      accountId: held,
       counterAccountId: form.counterAccountId,
       categoryId: form.categoryId,
       payeeName: form.payeeName || null,
@@ -286,11 +299,16 @@ export const TransactionForm = ({
 
     const values = toTransactionValues(parsed.data);
 
-    if (split && onSubmitSplit) {
+    if (splitting && onSubmitSplit) {
       const chosen = usableParts(parts);
 
       if (chosen.length === 0 || !isBalanced(signedAmount, chosen)) {
         setErrors({ amount: t('transactions.errors.split') });
+        return;
+      }
+
+      if (chosen.some((part) => !part.accountId)) {
+        setErrors({ accountId: t('transactions.errors.account') });
         return;
       }
 
@@ -302,6 +320,24 @@ export const TransactionForm = ({
   };
 
   bindSubmit?.(submit);
+
+  bindFill?.((draft) =>
+    setForm((current) => ({
+      ...current,
+      type: draft.type,
+      amount: String(draft.amount),
+      currency: draft.currency,
+      occurredAt: draft.occurredAt,
+      accountId: draft.accountId ?? current.accountId,
+      counterAccountId: draft.counterAccountId ?? current.counterAccountId,
+      categoryId: draft.categoryId ?? current.categoryId,
+      rate: draft.rate === null ? current.rate : String(draft.rate),
+      received:
+        draft.received === null ? current.received : String(draft.received),
+      payeeName: draft.payee ?? current.payeeName,
+      note: draft.note ?? current.note,
+    })),
+  );
 
   return (
     <Stack>
@@ -326,6 +362,7 @@ export const TransactionForm = ({
 
           <TransactionAmountFields
             form={form}
+            signable={!split && form.type !== 'transfer'}
             error={errors.amount}
             currencyOptions={currencyOptions}
             onCurrencyChange={(value) => {
@@ -351,6 +388,7 @@ export const TransactionForm = ({
             tagIds={tagIds}
             onTagsChange={onTagsChange}
             onAttach={onAttach}
+            attachments={attachments}
             attachmentCount={attachmentCount}
             onChange={update}
             onAccountChange={(value) => {
@@ -362,7 +400,22 @@ export const TransactionForm = ({
               );
               if (account?.hint) update('currency', account.hint);
             }}
-            onSplitChange={onSubmitSplit ? setSplit : undefined}
+            onSplitChange={
+              onSubmitSplit
+                ? (wanted) => {
+                    if (wanted && parts.length < 2) {
+                      setParts([
+                        ...parts,
+                        ...Array.from({ length: 2 - parts.length }, () =>
+                          emptyPart(newId(), form.type === 'income'),
+                        ),
+                      ]);
+                    }
+
+                    setSplit(wanted);
+                  }
+                : undefined
+            }
             splitBelow={
               split ? (
                 <View className="overflow-hidden rounded-lg border border-border">
@@ -371,11 +424,6 @@ export const TransactionForm = ({
                     total={signedAmount}
                     currency={form.currency}
                     locale={i18n.language}
-                    accountName={
-                      accountOptions.find(
-                        (option) => option.value === form.accountId,
-                      )?.label ?? t('transactions.selectAccount')
-                    }
                     categorySections={categorySections}
                     accountSections={accountSections}
                     onChange={setParts}

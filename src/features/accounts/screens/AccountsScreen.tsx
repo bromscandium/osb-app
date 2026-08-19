@@ -9,6 +9,7 @@ import { useFormattingStore } from '@/store/formatting';
 import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
+import { FadeIn } from '@/components/motion/FadeIn';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { SearchBar } from '@/components/choice/SearchBar';
@@ -19,13 +20,12 @@ import { NetWorthHeader } from '@/features/accounts/components/NetWorthHeader';
 import { Text } from '@/components/ui/Text';
 import { accountBalance, netWorth } from '@/features/accounts/domain/balance';
 import { balanceTone } from '@/features/accounts/domain/balance-tone';
-import {
-  accountListQuery,
-  restoreAccount,
-} from '@/lib/db/repositories/accounts';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveData } from '@/hooks/useLiveData';
 import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
+
+const FILL = { flex: 1 } as const;
 
 const GROUP_LABELS = {
   asset: 'accounts.assets',
@@ -105,105 +105,122 @@ const AccountsScreen = () => {
       leading={<DrawerButton label={t('common.menu')} />}
       title={t('tabs.accounts')}
       action={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('common.archived')}
-          accessibilityState={{ selected: showArchived }}
-          onPress={() => setShowArchived((current) => !current)}
-          className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-        >
-          <Icon
-            name="Archive"
-            size={20}
-            color={showArchived ? theme.primary : theme.mutedForeground}
-          />
-        </Pressable>
+        <View className="flex-row items-center">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('accounts.typeTitle')}
+            onPress={() => router.push('/account-types')}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon name="Shapes" size={20} color={theme.mutedForeground} />
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('cashFlow.title')}
+            onPress={() => router.push('/cash-flow')}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon
+              name="ArrowLeftRight"
+              size={20}
+              color={theme.mutedForeground}
+            />
+          </Pressable>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.archived')}
+            accessibilityState={{ selected: showArchived }}
+            onPress={() => setShowArchived((current) => !current)}
+            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon
+              name="Archive"
+              size={20}
+              color={showArchived ? theme.primary : theme.mutedForeground}
+            />
+          </Pressable>
+        </View>
       }
     >
-      {rows.length === 0 ? (
-        <EmptyState
-          icon="Wallet"
-          title={t('accounts.empty')}
-          hint={t('accounts.emptyHint')}
-        />
-      ) : (
-        <ScreenSectionList
-          sections={sections}
-          keyExtractor={(item) => item.id}
-          stickySectionHeadersEnabled
-          ListHeaderComponent={
-            <NetWorthHeader
-              label={t('accounts.netWorth')}
-              total={totals.total}
-              currency={baseCurrency}
-              locale={locale}
-              groups={sections.map((section) => ({
-                key: section.key,
-                title: String(section.title),
-                icon: section.icon,
-                total: groupTotals.get(section.key) ?? 0,
-              }))}
-            />
-          }
-          renderSectionHeader={({ section }) => (
-            <View className="flex-row items-center gap-3 bg-background pb-2 pt-5">
-              <EntityBadge
-                name={String(section.title)}
-                icon={section.icon}
-                color={null}
-                fallback="Wallet"
+      <FadeIn key={showArchived ? 'archived' : 'open'} from={0} style={FILL}>
+        {rows.length === 0 ? (
+          <EmptyState
+            icon="Wallet"
+            title={t('accounts.empty')}
+            hint={t('accounts.emptyHint')}
+          />
+        ) : (
+          <ScreenSectionList
+            sections={sections}
+            keyExtractor={(item) => item.id}
+            stickySectionHeadersEnabled
+            ListHeaderComponent={
+              <NetWorthHeader
+                label={t('accounts.netWorth')}
+                total={totals.total}
+                currency={baseCurrency}
+                locale={locale}
+                groups={sections.map((section) => ({
+                  key: section.key,
+                  title: String(section.title),
+                  icon: section.icon,
+                  total: groupTotals.get(section.key) ?? 0,
+                }))}
               />
-              <View className="flex-1">
-                <Text variant="label">{String(section.title)}</Text>
-                <Text variant="caption">{t(GROUP_LABELS[section.group])}</Text>
-              </View>
-              <Text
-                variant="label"
-                tone={balanceTone(
-                  microsFromRaw(groupTotals.get(section.key) ?? 0),
-                )}
-              >
-                {formatUnsigned(
-                  microsFromRaw(groupTotals.get(section.key) ?? 0),
-                  baseCurrency,
-                  { locale },
-                )}
-              </Text>
-            </View>
-          )}
-          renderItem={({ item }) => (
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => router.push(`/account/${item.id}`)}
-              className="flex-row items-center gap-3 border-b border-border py-3 pl-4 active:opacity-70"
-            >
-              <EntityBadge
-                name={item.name}
-                icon={item.icon}
-                color={item.color}
-                fallback="Wallet"
-              />
-              <View className="flex-1">
-                <Text numberOfLines={1}>{item.name}</Text>
-              </View>
-              <Text tone={balanceTone(item.balance)}>
-                {formatUnsigned(item.balance, item.currency, { locale })}
-              </Text>
-
-              {showArchived ? (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t('common.restore')}
-                  onPress={() => void restoreAccount(item.id)}
-                  className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+            }
+            renderSectionHeader={({ section }) => (
+              <View className="flex-row items-center gap-3 bg-background pb-2 pt-5">
+                <EntityBadge
+                  name={String(section.title)}
+                  icon={section.icon}
+                  color={null}
+                  fallback="Wallet"
+                />
+                <View className="flex-1">
+                  <Text variant="label">{String(section.title)}</Text>
+                  <Text variant="caption">
+                    {t(GROUP_LABELS[section.group])}
+                  </Text>
+                </View>
+                <Text
+                  variant="label"
+                  tone={balanceTone(
+                    microsFromRaw(groupTotals.get(section.key) ?? 0),
+                  )}
                 >
-                  <Icon name="ArchiveRestore" size={20} color={theme.primary} />
-                </Pressable>
-              ) : null}
-            </Pressable>
-          )}
-        />
-      )}
+                  {formatUnsigned(
+                    microsFromRaw(groupTotals.get(section.key) ?? 0),
+                    baseCurrency,
+                    { locale },
+                  )}
+                </Text>
+              </View>
+            )}
+            renderItem={({ item }) => (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push(`/account/${item.id}`)}
+                className="flex-row items-center gap-3 border-b border-border py-3 pl-4 active:opacity-70"
+              >
+                <EntityBadge
+                  name={item.name}
+                  icon={item.icon}
+                  color={item.color}
+                  fallback="Wallet"
+                />
+                <View className="flex-1">
+                  <Text numberOfLines={1}>{item.name}</Text>
+                </View>
+                <Text tone={balanceTone(item.balance)}>
+                  {formatUnsigned(item.balance, item.currency, { locale })}
+                </Text>
+              </Pressable>
+            )}
+          />
+        )}
+      </FadeIn>
 
       <SearchBar
         value={query}

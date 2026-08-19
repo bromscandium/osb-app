@@ -30,7 +30,8 @@
     "viewTransactions": "Bijbehorende boekingen tonen",
     "selectAll": "Alles selecteren",
     "leaveAgain": "Nogmaals om de app te sluiten",
-    "showAll": "Alles tonen"
+    "showAll": "Alles tonen",
+    "clear": "Wissen"
   },
   "tabs": {
     "transactions": "Boekingen",
@@ -40,7 +41,7 @@
     "settings": "Instellingen",
     "calendar": "Agenda",
     "dashboard": "Overzicht",
-    "banks": "Banken"
+    "banks": "Banken en crypto"
   },
   "transactions": {
     "title": "Boekingen",
@@ -162,7 +163,16 @@
     "fillsTitle": "Wat wordt ingevuld",
     "more": "Meer",
     "splitEven": "Gelijk",
-    "fromLast": "Begin bij de laatste transactie"
+    "fromLast": "Begin bij de laatste transactie",
+    "assistantTitle": "Assistent",
+    "assistantButton": "Assistentknop bij een transactie",
+    "assistantVoiceFirst": "Meteen luisteren",
+    "assistantAutoSave": "Wijzigingen van de assistent zonder vragen opslaan",
+    "useAssistant": "Assistent gebruiken",
+    "deleteChosen_one": "{{count}} transactie verwijderen?",
+    "deleteChosen_other": "{{count}} transacties verwijderen?",
+    "splitParts_one": "{{count}} deel",
+    "splitParts_other": "{{count}} delen"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -196,7 +206,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Overig"
-    }
+    },
+    "deleteHint": "De rekening en al haar transacties verdwijnen voorgoed.",
+    "typeNew": "Nieuwe soort",
+    "typeDeleteHint": "De soort verdwijnt voorgoed.",
+    "typeMoveHint": "De rekeningen gaan naar een andere soort, daarna verdwijnt de soort.",
+    "typeInUse": "Er is geen soort om de rekeningen heen te verplaatsen",
+    "typeTitle": "Rekeningsoorten"
   },
   "budgets": {
     "title": "Budgetten",
@@ -298,7 +314,8 @@
     "levelHint": "Voegt een categorie op niveau {{level}} toe",
     "childCount_one": "{{count}} erin",
     "childCount_other": "{{count}} erin",
-    "level": "Niveau {{level}}"
+    "level": "Niveau {{level}}",
+    "deleteHint": "De categorie verdwijnt voorgoed; de transacties blijven, zonder categorie."
   },
   "tags": {
     "empty": "Nog geen labels",
@@ -392,18 +409,8 @@
     "errorRateLimited": "De bank vraagt om een pauze. Probeer het over een minuut.",
     "errorMalformed": "De bank antwoordde met iets onleesbaars",
     "errorUnsupported": "Deze verbinding kan dat niet",
-    "notificationsTitle": "Uit meldingen",
-    "notificationsHint": "Voor een bank die particulieren geen API geeft, kan OSB haar meldingen lezen en uit elk een transactie voorstellen.",
-    "notificationsUnavailable": "Meldingen lezen vraagt een deel van de app dat nog niet gebouwd is. Het lezen van de tekst zelf is klaar en getest.",
-    "notificationsTry": "Een melding uitproberen",
-    "notificationsTryHint": "Plak de tekst van één en zie wat OSB ervan zou maken.",
-    "notificationsNothing": "Niets herkenbaars in die tekst.",
     "range": "Hoe ver terug",
     "rangeDays": "{{days}} dagen",
-    "view": {
-      "connections": "Verbindingen",
-      "notifications": "Meldingen"
-    },
     "manageHint": "Een hier toegevoegde verbinding verschijnt onder Banken, waar de rekeningen worden gekoppeld en gesynchroniseerd.",
     "linked": "Rekening gekoppeld",
     "linkFailed": "Kon deze rekening niet koppelen",
@@ -559,8 +566,19 @@
     "showAllCited_one": "{{count}} transactie tonen",
     "showAllCited_other": "Alle {{count}} transacties tonen",
     "greeting": "Hoi, ik ben je assistent. Vraag me iets over je geld.",
+    "ask": "Vraag de assistent",
     "placeholder": "Typ iets",
-    "setup": "Instellen"
+    "setup": "Instellen",
+    "dictate": "Zeg het hardop",
+    "listening": "Ik luister",
+    "micRefused": "De microfoon is niet toegestaan",
+    "micFailed": "Spraakherkenning werkte niet",
+    "micNothing": "Niets gehoord",
+    "needsWrite": "In deze stand lees ik alleen. Zal ik dit noteren?",
+    "allowOnce": "Alleen nu",
+    "alwaysAuto": "Altijd",
+    "missing": "Ontbreekt nog: {{fields}}",
+    "allowed": "Toegestaan"
   },
   "security": {
     "appLock": "Appvergrendeling",
@@ -651,7 +669,7 @@
     "backup": "Reservekopie en herstel",
     "importExport": "Importeren en exporteren",
     "connections": "Bankkoppelingen",
-    "ai": "AI-assistent",
+    "ai": "Assistent",
     "aiKey": "Gemini-API-sleutel",
     "about": "Over",
     "version": "Versie",
@@ -745,7 +763,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "Wat binnenkomt",
+    "mapAccounts": "Rekeningen in het bestand",
+    "mapNew": "Nieuw",
+    "mapSkip": "Overslaan",
+    "mapChoose": "Waarheen",
+    "mapStart": "Importeren"
   },
   "calendar": {
     "title": "Agenda",
@@ -788,15 +812,15 @@
     "metalsKeyValid": "De sleutel werkt — metaalprijzen zijn beschikbaar.",
     "metalsKeyInvalid": "metals-api heeft deze sleutel geweigerd.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "Bij openen"
     },
-    "atAChosenTime": "Op een tijd die jij kiest",
-    "anyHourHint": "Laat dit uit en de koersen worden bijgewerkt bij het eerste ontwaken van de dag, wanneer dat ook is."
+    "directions": {
+      "fromBase": "Per 1 {{code}}",
+      "toBase": "In {{code}}"
+    }
   },
   "errors": {
     "migrationFailed": "Databasemigratie mislukt"
@@ -855,8 +879,6 @@
     "autoBackup": "Automatisch een reservekopie maken",
     "autoBackupHint": "Eens per dag, via wifi, als de app open is.",
     "neverBackedUp": "Nooit een reservekopie gemaakt.",
-    "privacy": "Wat er verstuurd zou worden",
-    "privacyHint": "De hele database, versleuteld voordat die het toestel verlaat. Onderweg leest niemand mee, en er gaat geen sleutel mee in welke build dan ook.",
     "fieldUrl": "Serveradres",
     "fieldUser": "Gebruikersnaam",
     "fieldPassword": "Wachtwoord",
@@ -883,7 +905,6 @@
     "errorMalformed": "De dienst antwoordde met iets onleesbaars",
     "errorUnsupported": "Dat kan deze dienst nog niet",
     "sealedWarning": "Een kopie gaat er precies zo heen als ze op het toestel staat. Stel eerst een back-upwachtwoord in en ze gaat versleuteld; zonder gaat ze leesbaar.",
-    "sealedGood": "Kopieën worden met je back-upwachtwoord versleuteld voordat ze het toestel verlaten.",
     "hintOnedrive": "Plak een OneDrive-toegangstoken."
   },
   "apiKeys": {
@@ -927,30 +948,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Bankverbindingen",
-    "connectionsHint": "Nieuwe transacties ophalen bij een verbonden bank.",
-    "whereConnections": "Verbind een bank onder Banken"
+  "notices": {
+    "title": "Bankmeldingen",
+    "hint": "OSB leest meldingen van de banken op de lijst en stelt daaruit een transactie voor.",
+    "allow": "Meldingen laten lezen",
+    "empty": "Nog niets opgevangen",
+    "learn": "Mijn bank vinden",
+    "learningStop": "Stoppen met zoeken",
+    "unknown": "Onbekende apps",
+    "mine": "Dit is mijn bank"
+  },
+  "cashFlow": {
+    "title": "Kasstroom",
+    "thisMonth": "Deze maand",
+    "incoming": "Binnen",
+    "outgoing": "Uit",
+    "net": "Netto"
   }
 }

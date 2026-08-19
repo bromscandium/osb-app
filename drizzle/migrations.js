@@ -10,6 +10,9 @@ import m0005 from './0005_bizarre_clea.sql';
 import m0006 from './0006_secret_angel.sql';
 import m0007 from './0007_wakeful_banshee.sql';
 import m0008 from './0008_absurd_arclight.sql';
+import m0009 from './0009_fearless_venus.sql';
+import m0010 from './0010_keen_puff_adder.sql';
+import m0011 from './0011_familiar_leech.sql';
 
   export default {
     journal,
@@ -22,7 +25,10 @@ m0004,
 m0005,
 m0006,
 m0007,
-m0008
+m0008,
+m0009,
+m0010,
+m0011
     }
   }
   

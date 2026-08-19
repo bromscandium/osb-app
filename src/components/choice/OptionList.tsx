@@ -2,7 +2,9 @@ import { Check } from 'lucide-react-native';
 import { Pressable, View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
+import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
+import { CurrencyMark } from '@/components/icons/currency/CurrencyMark';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
@@ -11,8 +13,11 @@ export interface Option<T extends string> {
   label: string;
   hint?: string;
   swatch?: string;
+  mark?: string;
+  trailing?: string;
   icon?: string | null;
   color?: string | null;
+  tint?: string;
 }
 
 export interface OptionSection<T extends string> {
@@ -60,6 +65,14 @@ export const OptionList = <T extends string>({
               className="flex-row items-center gap-3 py-3 active:opacity-70"
               onPress={() => onSelect(option.value)}
             >
+              {option.mark ? (
+                <CurrencyMark
+                  code={option.mark}
+                  color={theme.primary}
+                  size={20}
+                />
+              ) : null}
+
               {option.swatch ? (
                 <View
                   className="h-5 w-5 rounded-full"
@@ -67,7 +80,15 @@ export const OptionList = <T extends string>({
                 />
               ) : null}
 
-              {option.icon || option.color ? (
+              {option.tint && option.icon ? (
+                <Icon
+                  name={asIconName(option.icon) ?? 'Shapes'}
+                  size={22}
+                  color={option.tint}
+                />
+              ) : null}
+
+              {!option.tint && (option.icon || option.color) ? (
                 <EntityBadge
                   name={option.label}
                   icon={asIconName(option.icon ?? null)}
@@ -83,6 +104,10 @@ export const OptionList = <T extends string>({
                   <Text variant="caption">{option.hint}</Text>
                 ) : null}
               </View>
+
+              {option.trailing ? (
+                <Text variant="caption">{option.trailing}</Text>
+              ) : null}
 
               {option.value === selected ? (
                 <Check color={theme.primary} size={18} strokeWidth={2} />

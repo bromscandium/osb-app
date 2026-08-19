@@ -30,7 +30,8 @@
     "viewTransactions": "Zobrazit jeho transakce",
     "selectAll": "Vybrat vše",
     "leaveAgain": "Znovu pro zavření aplikace",
-    "showAll": "Zobrazit vše"
+    "showAll": "Zobrazit vše",
+    "clear": "Smazat"
   },
   "tabs": {
     "transactions": "Transakce",
@@ -40,7 +41,7 @@
     "settings": "Nastavení",
     "calendar": "Kalendář",
     "dashboard": "Přehled",
-    "banks": "Banky"
+    "banks": "Banky a krypto"
   },
   "transactions": {
     "title": "Transakce",
@@ -162,7 +163,20 @@
     "fillsTitle": "Co doplnit",
     "more": "Více",
     "splitEven": "Rovným dílem",
-    "fromLast": "Začít od poslední transakce"
+    "fromLast": "Začít od poslední transakce",
+    "assistantTitle": "Asistent",
+    "assistantButton": "Tlačítko asistenta v transakci",
+    "assistantVoiceFirst": "Rovnou poslouchat hlas",
+    "assistantAutoSave": "Ukládat změny asistenta bez potvrzení",
+    "useAssistant": "Použít asistenta",
+    "deleteChosen_one": "Smazat {{count}} záznam?",
+    "deleteChosen_few": "Smazat {{count}} záznamy?",
+    "deleteChosen_many": "Smazat {{count}} záznamu?",
+    "deleteChosen_other": "Smazat {{count}} záznamů?",
+    "splitParts_one": "{{count}} část",
+    "splitParts_few": "{{count}} části",
+    "splitParts_many": "{{count}} části",
+    "splitParts_other": "{{count}} částí"
   },
   "accounts": {
     "title": "Účty",
@@ -196,7 +210,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Jiné"
-    }
+    },
+    "deleteHint": "Účet i všechny jeho transakce zmizí natrvalo.",
+    "typeNew": "Nový typ",
+    "typeDeleteHint": "Typ zmizí natrvalo.",
+    "typeMoveHint": "Účty tohoto typu přejdou k jinému a typ zmizí.",
+    "typeInUse": "Není kam účty přesunout",
+    "typeTitle": "Typy účtů"
   },
   "budgets": {
     "title": "Rozpočty",
@@ -302,7 +322,8 @@
     "childCount_few": "{{count}} uvnitř",
     "childCount_many": "{{count}} uvnitř",
     "childCount_other": "{{count}} uvnitř",
-    "level": "Úroveň {{level}}"
+    "level": "Úroveň {{level}}",
+    "deleteHint": "Kategorie zmizí natrvalo; transakce zůstanou bez kategorie."
   },
   "tags": {
     "empty": "Zatím žádné štítky",
@@ -398,18 +419,8 @@
     "errorRateLimited": "Banka žádá o pauzu. Zkuste to za minutu.",
     "errorMalformed": "Banka odpověděla něčím nečitelným",
     "errorUnsupported": "Tohle toto připojení neumí",
-    "notificationsTitle": "Z oznámení",
-    "notificationsHint": "U banky, která fyzickým osobám žádné API nedává, umí OSB číst její oznámení a z každého nabídnout transakci.",
-    "notificationsUnavailable": "Čtení oznámení potřebuje část aplikace, která zatím není sestavená. Samotné rozebrání textu je hotové a otestované.",
-    "notificationsTry": "Vyzkoušet oznámení",
-    "notificationsTryHint": "Vložte text jednoho a podívejte se, co z něj OSB udělá.",
-    "notificationsNothing": "V tomto textu nebylo nic rozpoznáno.",
     "range": "Jak daleko zpět",
     "rangeDays": "{{days}} dní",
-    "view": {
-      "connections": "Připojení",
-      "notifications": "Oznámení"
-    },
     "manageHint": "Připojení přidané zde se objeví v sekci Banky, kde se propojí jeho účty a synchronizuje.",
     "linked": "Účet propojen",
     "linkFailed": "Účet se nepodařilo propojit",
@@ -567,8 +578,19 @@
     "showAllCited_many": "Zobrazit všech {{count}} transakce",
     "showAllCited_other": "Zobrazit všech {{count}} transakcí",
     "greeting": "Ahoj, jsem váš asistent. Zeptejte se na své peníze.",
+    "ask": "Zeptejte se asistenta",
     "placeholder": "Napište něco",
-    "setup": "Nastavení"
+    "setup": "Nastavení",
+    "dictate": "Říct hlasem",
+    "listening": "Poslouchám",
+    "micRefused": "Mikrofon není povolen",
+    "micFailed": "Rozpoznávání řeči selhalo",
+    "micNothing": "Nic jsem neslyšel",
+    "needsWrite": "V tomto režimu jen čtu. Mám to zapsat?",
+    "allowOnce": "Jen teď",
+    "alwaysAuto": "Vždy",
+    "missing": "Chybí: {{fields}}",
+    "allowed": "Povoleno"
   },
   "security": {
     "appLock": "Zámek aplikace",
@@ -665,7 +687,7 @@
     "backup": "Záloha a obnovení",
     "importExport": "Import a export",
     "connections": "Bankovní propojení",
-    "ai": "Asistent AI",
+    "ai": "Asistent",
     "aiKey": "Klíč API Gemini",
     "about": "O aplikaci",
     "version": "Verze",
@@ -761,7 +783,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "Co importovat",
+    "mapAccounts": "Účty ze souboru",
+    "mapNew": "Nový",
+    "mapSkip": "Vynechat",
+    "mapChoose": "Kam",
+    "mapStart": "Importovat"
   },
   "calendar": {
     "title": "Kalendář",
@@ -804,15 +832,15 @@
     "metalsKeyValid": "Klíč funguje — ceny kovů jsou dostupné.",
     "metalsKeyInvalid": "metals-api tento klíč odmítlo.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "Při otevření"
     },
-    "atAChosenTime": "V čase, který si zvolíte",
-    "anyHourHint": "Nechte vypnuté a kurzy se obnoví při prvním probuzení za den, kdykoli k němu dojde."
+    "directions": {
+      "fromBase": "Za 1 {{code}}",
+      "toBase": "V {{code}}"
+    }
   },
   "errors": {
     "migrationFailed": "Migrace databáze selhala"
@@ -875,8 +903,6 @@
     "autoBackup": "Zálohovat automaticky",
     "autoBackupHint": "Jednou denně, přes Wi-Fi, když je aplikace otevřená.",
     "neverBackedUp": "Nikdy nezálohováno.",
-    "privacy": "Co by se odeslalo",
-    "privacyHint": "Celá databáze, zašifrovaná dřív, než opustí zařízení. Cestou ji nikdo nečte a žádný klíč se v žádném sestavení nedodává.",
     "fieldUrl": "Adresa serveru",
     "fieldUser": "Uživatelské jméno",
     "fieldPassword": "Heslo",
@@ -903,7 +929,6 @@
     "errorMalformed": "Služba odpověděla něčím nečitelným",
     "errorUnsupported": "To tato služba zatím neumí",
     "sealedWarning": "Kopie jde nahoru přesně taková, jaká leží na zařízení. Nastavte nejprve heslo záloh a půjde zašifrovaná; bez hesla půjde čitelná.",
-    "sealedGood": "Kopie se šifrují vaším heslem záloh ještě před tím, než opustí zařízení.",
     "hintOnedrive": "Vložte přístupový token OneDrive."
   },
   "apiKeys": {
@@ -947,30 +972,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Bankovní připojení",
-    "connectionsHint": "Stahovat nové transakce z připojené banky.",
-    "whereConnections": "Připojte banku v sekci Banky"
+  "notices": {
+    "title": "Bankovní oznámení",
+    "hint": "OSB čte oznámení bank ze seznamu a nabídne z nich transakci.",
+    "allow": "Povolit čtení oznámení",
+    "empty": "Zatím nic nezachyceno",
+    "learn": "Najít mou banku",
+    "learningStop": "Zastavit hledání",
+    "unknown": "Neznámé aplikace",
+    "mine": "Tohle je má banka"
+  },
+  "cashFlow": {
+    "title": "Peněžní tok",
+    "thisMonth": "Tento měsíc",
+    "incoming": "Přišlo",
+    "outgoing": "Odešlo",
+    "net": "Celkem"
   }
 }

@@ -30,7 +30,8 @@
     "viewTransactions": "Xem giao dịch của nó",
     "selectAll": "Chọn tất cả",
     "leaveAgain": "Nhấn lần nữa để đóng ứng dụng",
-    "showAll": "Hiện tất cả"
+    "showAll": "Hiện tất cả",
+    "clear": "Xoá"
   },
   "tabs": {
     "transactions": "Giao dịch",
@@ -40,7 +41,7 @@
     "settings": "Cài đặt",
     "calendar": "Lịch",
     "dashboard": "Tổng quan",
-    "banks": "Ngân hàng"
+    "banks": "Ngân hàng & tiền mã hoá"
   },
   "transactions": {
     "title": "Giao dịch",
@@ -162,7 +163,14 @@
     "fillsTitle": "Điền những gì",
     "more": "Thêm",
     "splitEven": "Chia đều",
-    "fromLast": "Bắt đầu từ giao dịch gần nhất"
+    "fromLast": "Bắt đầu từ giao dịch gần nhất",
+    "assistantTitle": "Trợ lý",
+    "assistantButton": "Nút trợ lý trong giao dịch",
+    "assistantVoiceFirst": "Nghe ngay lập tức",
+    "assistantAutoSave": "Lưu thay đổi của trợ lý mà không hỏi",
+    "useAssistant": "Dùng trợ lý",
+    "deleteChosen_other": "Xoá {{count}} giao dịch?",
+    "splitParts_other": "{{count}} phần"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -196,7 +204,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Khác"
-    }
+    },
+    "deleteHint": "Tài khoản và mọi giao dịch của nó sẽ mất vĩnh viễn.",
+    "typeNew": "Loại mới",
+    "typeDeleteHint": "Loại này sẽ mất vĩnh viễn.",
+    "typeMoveHint": "Các tài khoản chuyển sang loại khác, rồi loại này biến mất.",
+    "typeInUse": "Không có nơi để chuyển tài khoản",
+    "typeTitle": "Loại tài khoản"
   },
   "budgets": {
     "title": "Ngân sách",
@@ -296,7 +310,8 @@
     "inside": "Trong {{parent}}",
     "levelHint": "Thêm hạng mục cấp {{level}}",
     "childCount_other": "{{count}} bên trong",
-    "level": "Cấp {{level}}"
+    "level": "Cấp {{level}}",
+    "deleteHint": "Danh mục sẽ mất vĩnh viễn; các giao dịch còn lại sẽ không có danh mục."
   },
   "tags": {
     "empty": "Chưa có thẻ nào",
@@ -389,18 +404,8 @@
     "errorRateLimited": "Ngân hàng xin tạm dừng. Thử lại sau một phút.",
     "errorMalformed": "Ngân hàng trả lời bằng thứ không đọc được",
     "errorUnsupported": "Kết nối này không làm được điều đó",
-    "notificationsTitle": "Từ thông báo",
-    "notificationsHint": "Với ngân hàng không cấp API cho cá nhân, OSB có thể đọc thông báo của họ và đề xuất một giao dịch từ mỗi thông báo.",
-    "notificationsUnavailable": "Việc đọc thông báo cần một phần của ứng dụng chưa được dựng. Việc đọc chính văn bản thì đã xong và đã kiểm thử.",
-    "notificationsTry": "Thử một thông báo",
-    "notificationsTryHint": "Dán nội dung một thông báo và xem OSB rút ra được gì.",
-    "notificationsNothing": "Không nhận ra gì trong văn bản đó.",
     "range": "Lùi lại bao xa",
     "rangeDays": "{{days}} ngày",
-    "view": {
-      "connections": "Kết nối",
-      "notifications": "Thông báo"
-    },
     "manageHint": "Kết nối bạn thêm ở đây sẽ xuất hiện trong mục Ngân hàng, nơi các tài khoản của nó được liên kết và đồng bộ.",
     "linked": "Đã liên kết tài khoản",
     "linkFailed": "Không thể liên kết tài khoản này",
@@ -555,8 +560,19 @@
     "cited": "Giao dịch",
     "showAllCited_other": "Hiện tất cả {{count}} giao dịch",
     "greeting": "Chào bạn, tôi là trợ lý của bạn. Hãy hỏi về tiền của bạn.",
+    "ask": "Hỏi trợ lý",
     "placeholder": "Nhập gì đó",
-    "setup": "Thiết lập"
+    "setup": "Thiết lập",
+    "dictate": "Nói bằng giọng nói",
+    "listening": "Đang nghe",
+    "micRefused": "Micro chưa được cho phép",
+    "micFailed": "Nhận dạng giọng nói không hoạt động",
+    "micNothing": "Không nghe thấy gì",
+    "needsWrite": "Ở chế độ này tôi chỉ đọc. Ghi lại chứ?",
+    "allowOnce": "Chỉ lần này",
+    "alwaysAuto": "Luôn luôn",
+    "missing": "Còn thiếu: {{fields}}",
+    "allowed": "Đã cho phép"
   },
   "security": {
     "appLock": "Khoá ứng dụng",
@@ -644,7 +660,7 @@
     "backup": "Sao lưu và khôi phục",
     "importExport": "Nhập và xuất",
     "connections": "Kết nối ngân hàng",
-    "ai": "Trợ lý AI",
+    "ai": "Trợ lý",
     "aiKey": "Khoá API Gemini",
     "about": "Giới thiệu",
     "version": "Phiên bản",
@@ -737,7 +753,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "Những gì được nhập",
+    "mapAccounts": "Tài khoản trong tệp",
+    "mapNew": "Mới",
+    "mapSkip": "Bỏ qua",
+    "mapChoose": "Vào đâu",
+    "mapStart": "Nhập"
   },
   "calendar": {
     "title": "Lịch",
@@ -780,15 +802,15 @@
     "metalsKeyValid": "Khoá dùng được — đã lấy được giá kim loại.",
     "metalsKeyInvalid": "metals-api từ chối khoá này.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "Khi mở ứng dụng"
     },
-    "atAChosenTime": "Vào giờ bạn chọn",
-    "anyHourHint": "Cứ để tắt thì tỷ giá sẽ cập nhật ở lần thức dậy đầu tiên trong ngày, bất kể đó là lúc nào."
+    "directions": {
+      "fromBase": "Trên 1 {{code}}",
+      "toBase": "Theo {{code}}"
+    }
   },
   "errors": {
     "migrationFailed": "Chuyển đổi cơ sở dữ liệu thất bại"
@@ -845,8 +867,6 @@
     "autoBackup": "Sao lưu tự động",
     "autoBackupHint": "Mỗi ngày một lần, qua Wi-Fi, khi ứng dụng đang mở.",
     "neverBackedUp": "Chưa sao lưu lần nào.",
-    "privacy": "Những gì sẽ được gửi",
-    "privacyHint": "Toàn bộ cơ sở dữ liệu, đã mã hoá trước khi rời khỏi máy. Trên đường đi không ai đọc được, và không bản dựng nào mang theo khoá.",
     "fieldUrl": "Địa chỉ máy chủ",
     "fieldUser": "Tên đăng nhập",
     "fieldPassword": "Mật khẩu",
@@ -873,7 +893,6 @@
     "errorMalformed": "Dịch vụ trả lời bằng thứ không đọc được",
     "errorUnsupported": "Dịch vụ này chưa làm được điều đó",
     "sealedWarning": "Bản sao đi lên đúng như nó đang nằm trên thiết bị. Hãy đặt mật khẩu sao lưu trước thì nó sẽ đi lên ở dạng mã hoá; không có mật khẩu thì nó đi lên ở dạng đọc được.",
-    "sealedGood": "Bản sao được mã hoá bằng mật khẩu sao lưu của bạn trước khi rời thiết bị.",
     "hintOnedrive": "Dán mã truy cập OneDrive."
   },
   "apiKeys": {
@@ -917,30 +936,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Kết nối ngân hàng",
-    "connectionsHint": "Lấy các giao dịch mới từ ngân hàng đã kết nối.",
-    "whereConnections": "Hãy kết nối một ngân hàng ở mục Ngân hàng"
+  "notices": {
+    "title": "Thông báo ngân hàng",
+    "hint": "OSB đọc thông báo của các ngân hàng trong danh sách và đề xuất giao dịch từ đó.",
+    "allow": "Cho phép đọc thông báo",
+    "empty": "Chưa bắt được gì",
+    "learn": "Tìm ngân hàng của tôi",
+    "learningStop": "Dừng tìm",
+    "unknown": "Ứng dụng chưa biết",
+    "mine": "Đây là ngân hàng của tôi"
+  },
+  "cashFlow": {
+    "title": "Dòng tiền",
+    "thisMonth": "Tháng này",
+    "incoming": "Vào",
+    "outgoing": "Ra",
+    "net": "Ròng"
   }
 }

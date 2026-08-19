@@ -14,6 +14,7 @@ import type { Institution } from '@/features/banks/domain/institutions';
 import { writeCredentials } from '@/features/banks/domain/credentials';
 import { FAILURE_LABELS, listAccounts } from '@/features/banks/domain/sync';
 import {
+  connectionForInstitution,
   createConnection,
   deleteConnection,
 } from '@/lib/db/repositories/connections';
@@ -58,14 +59,18 @@ export const ConnectOverlay = ({
       return;
     }
 
-    const id = await createConnection({
-      providerId: provider.id,
-      institutionId: institution.id,
-      label: institution.name,
-    });
+    const held = await connectionForInstitution(institution.id);
+
+    const id =
+      held ??
+      (await createConnection({
+        providerId: provider.id,
+        institutionId: institution.id,
+        label: institution.name,
+      }));
 
     if ((await writeCredentials(id, typed)) === 'locked') {
-      await deleteConnection(id);
+      if (!held) await deleteConnection(id);
       setBusy(false);
       toast(t('security.keysLocked'), 'error');
       return;

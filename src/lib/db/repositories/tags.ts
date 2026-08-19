@@ -19,7 +19,7 @@ export const tagListQuery = () =>
       icon: tags.icon,
       archived: tags.archived,
       usage: sql<number>`coalesce((
-      select count(*) from transaction_tags tt where tt.tag_id = ${tags.id}
+      select count(*) from transaction_tags tt where tt.tag_id = tags.id
     ), 0)`,
     })
     .from(tags)

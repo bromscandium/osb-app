@@ -161,11 +161,13 @@ export const CloudPanel = () => {
         </View>
       </Section>
 
-      <Section title={t('cloud.privacy')}>
-        <Text variant="caption" tone={sealed ? 'muted' : 'destructive'}>
-          {t(sealed ? 'cloud.sealedGood' : 'cloud.sealedWarning')}
-        </Text>
-      </Section>
+      {sealed ? null : (
+        <Section>
+          <Text variant="caption" tone="destructive">
+            {t('cloud.sealedWarning')}
+          </Text>
+        </Section>
+      )}
 
       <CloudLinkOverlay
         service={choosing}

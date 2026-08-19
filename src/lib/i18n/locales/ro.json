@@ -30,7 +30,8 @@
     "viewTransactions": "Vezi tranzacțiile sale",
     "selectAll": "Selectează tot",
     "leaveAgain": "Încă o dată pentru a închide aplicația",
-    "showAll": "Arată tot"
+    "showAll": "Arată tot",
+    "clear": "Șterge"
   },
   "tabs": {
     "transactions": "Tranzacții",
@@ -40,7 +41,7 @@
     "settings": "Setări",
     "calendar": "Calendar",
     "dashboard": "Panou",
-    "banks": "Bănci"
+    "banks": "Bănci și cripto"
   },
   "transactions": {
     "title": "Tranzacții",
@@ -162,7 +163,18 @@
     "fillsTitle": "Ce se completează",
     "more": "Mai mult",
     "splitEven": "În mod egal",
-    "fromLast": "Începe de la ultima tranzacție"
+    "fromLast": "Începe de la ultima tranzacție",
+    "assistantTitle": "Asistent",
+    "assistantButton": "Buton de asistent la tranzacție",
+    "assistantVoiceFirst": "Începe să asculte imediat",
+    "assistantAutoSave": "Salvează modificările asistentului fără confirmare",
+    "useAssistant": "Folosește asistentul",
+    "deleteChosen_one": "Ștergi {{count}} tranzacție?",
+    "deleteChosen_few": "Ștergi {{count}} tranzacții?",
+    "deleteChosen_other": "Ștergi {{count}} de tranzacții?",
+    "splitParts_one": "{{count}} parte",
+    "splitParts_few": "{{count}} părți",
+    "splitParts_other": "{{count}} de părți"
   },
   "accounts": {
     "title": "Conturi",
@@ -196,7 +208,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Altele"
-    }
+    },
+    "deleteHint": "Contul și toate tranzacțiile lui dispar definitiv.",
+    "typeNew": "Tip nou",
+    "typeDeleteHint": "Tipul dispare definitiv.",
+    "typeMoveHint": "Conturile trec la alt tip, apoi tipul dispare.",
+    "typeInUse": "Nu există unde muta conturile",
+    "typeTitle": "Tipuri de cont"
   },
   "budgets": {
     "title": "Bugete",
@@ -300,7 +318,8 @@
     "childCount_one": "{{count}} înăuntru",
     "childCount_few": "{{count}} înăuntru",
     "childCount_other": "{{count}} înăuntru",
-    "level": "Nivelul {{level}}"
+    "level": "Nivelul {{level}}",
+    "deleteHint": "Categoria dispare definitiv; tranzacțiile rămân fără categorie."
   },
   "tags": {
     "empty": "Încă nu există etichete",
@@ -395,18 +414,8 @@
     "errorRateLimited": "Banca cere o pauză. Încearcă peste un minut.",
     "errorMalformed": "Banca a răspuns cu ceva ilizibil",
     "errorUnsupported": "Această conexiune nu poate face asta",
-    "notificationsTitle": "Din notificări",
-    "notificationsHint": "Pentru o bancă ce nu dă API persoanelor fizice, OSB poate citi notificările ei și propune câte o tranzacție din fiecare.",
-    "notificationsUnavailable": "Citirea notificărilor are nevoie de o parte a aplicației care încă nu e construită. Citirea textului în sine e gata și testată.",
-    "notificationsTry": "Încearcă o notificare",
-    "notificationsTryHint": "Lipește textul uneia și vezi ce ar face OSB din ea.",
-    "notificationsNothing": "În acest text nu se recunoaște nimic.",
     "range": "Cât de departe în urmă",
     "rangeDays": "{{days}} zile",
-    "view": {
-      "connections": "Conexiuni",
-      "notifications": "Notificări"
-    },
     "manageHint": "O conexiune adăugată aici apare în Bănci, unde conturile ei se leagă și se sincronizează.",
     "linked": "Cont conectat",
     "linkFailed": "Contul nu a putut fi conectat",
@@ -563,8 +572,19 @@
     "showAllCited_few": "Arată toate cele {{count}} tranzacții",
     "showAllCited_other": "Arată toate cele {{count}} de tranzacții",
     "greeting": "Salut, sunt asistentul tău. Întreabă-mă despre banii tăi.",
+    "ask": "Întreabă asistentul",
     "placeholder": "Scrie ceva",
-    "setup": "Configurare"
+    "setup": "Configurare",
+    "dictate": "Spune cu voce tare",
+    "listening": "Ascult",
+    "micRefused": "Microfonul nu este permis",
+    "micFailed": "Recunoașterea vocală nu a funcționat",
+    "micNothing": "Nu am auzit nimic",
+    "needsWrite": "În acest mod doar citesc. Să notez asta?",
+    "allowOnce": "Doar acum",
+    "alwaysAuto": "Mereu",
+    "missing": "Lipsesc: {{fields}}",
+    "allowed": "Permis"
   },
   "security": {
     "appLock": "Blocarea aplicației",
@@ -658,7 +678,7 @@
     "backup": "Copiere și restaurare",
     "importExport": "Import și export",
     "connections": "Conexiuni bancare",
-    "ai": "Asistent IA",
+    "ai": "Asistent",
     "aiKey": "Cheie API Gemini",
     "about": "Despre",
     "version": "Versiune",
@@ -753,7 +773,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "Ce intră",
+    "mapAccounts": "Conturi din fișier",
+    "mapNew": "Nou",
+    "mapSkip": "Sari peste",
+    "mapChoose": "Unde",
+    "mapStart": "Importă"
   },
   "calendar": {
     "title": "Calendar",
@@ -796,15 +822,15 @@
     "metalsKeyValid": "Cheia funcționează — prețurile metalelor sunt disponibile.",
     "metalsKeyInvalid": "metals-api a respins această cheie.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "La deschidere"
     },
-    "atAChosenTime": "La o oră aleasă de tine",
-    "anyHourHint": "Lasă oprit și cursurile se actualizează la prima trezire a zilei, oricând ar fi."
+    "directions": {
+      "fromBase": "Pentru 1 {{code}}",
+      "toBase": "În {{code}}"
+    }
   },
   "errors": {
     "migrationFailed": "Migrarea bazei de date a eșuat"
@@ -865,8 +891,6 @@
     "autoBackup": "Fă copii automat",
     "autoBackupHint": "O dată pe zi, prin Wi-Fi, când aplicația este deschisă.",
     "neverBackedUp": "Niciodată copiată.",
-    "privacy": "Ce s-ar trimite",
-    "privacyHint": "Toată baza de date, criptată înainte să părăsească dispozitivul. Nimeni nu o citește pe drum și nicio cheie nu pleacă în vreo compilare.",
     "fieldUrl": "Adresa serverului",
     "fieldUser": "Nume de utilizator",
     "fieldPassword": "Parolă",
@@ -893,7 +917,6 @@
     "errorMalformed": "Serviciul a răspuns cu ceva ilizibil",
     "errorUnsupported": "Serviciul acesta încă nu poate face asta",
     "sealedWarning": "O copie urcă exact așa cum stă pe dispozitiv. Setează întâi o parolă a copiilor și va urca criptată; fără ea, urcă lizibilă.",
-    "sealedGood": "Copiile sunt criptate cu parola ta a copiilor de siguranță înainte să părăsească dispozitivul.",
     "hintOnedrive": "Lipește un token de acces OneDrive."
   },
   "apiKeys": {
@@ -937,30 +960,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Conexiuni bancare",
-    "connectionsHint": "Aduce tranzacții noi de la o bancă conectată.",
-    "whereConnections": "Conectează o bancă în Bănci"
+  "notices": {
+    "title": "Notificări bancare",
+    "hint": "OSB citește notificările băncilor din listă și propune o tranzacție din fiecare.",
+    "allow": "Permite citirea notificărilor",
+    "empty": "Nimic prins încă",
+    "learn": "Găsește banca mea",
+    "learningStop": "Oprește căutarea",
+    "unknown": "Aplicații necunoscute",
+    "mine": "Aceasta e banca mea"
+  },
+  "cashFlow": {
+    "title": "Flux de numerar",
+    "thisMonth": "Luna aceasta",
+    "incoming": "A intrat",
+    "outgoing": "A ieșit",
+    "net": "Net"
   }
 }

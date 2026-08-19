@@ -1,0 +1,38 @@
+import { useTranslation } from 'react-i18next';
+import { Pressable } from 'react-native';
+
+import { Icon } from '@/components/icons/Icon';
+import { useTheme } from '@/lib/theme';
+
+interface Props {
+  income: boolean;
+  size?: number;
+  onPress: () => void;
+}
+
+export const SignButton = ({ income, size = 28, onPress }: Props) => {
+  const { t } = useTranslation();
+  const theme = useTheme();
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t(
+        income ? 'transactions.type.income' : 'transactions.type.expense',
+      )}
+      onPress={onPress}
+      style={{
+        height: size,
+        width: size,
+        backgroundColor: `${income ? theme.income : theme.expense}22`,
+      }}
+      className="items-center justify-center rounded-lg active:opacity-70"
+    >
+      <Icon
+        name={income ? 'Plus' : 'Minus'}
+        size={Math.round(size / 2)}
+        color={income ? theme.income : theme.expense}
+      />
+    </Pressable>
+  );
+};

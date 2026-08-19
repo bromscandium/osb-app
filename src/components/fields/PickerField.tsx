@@ -9,7 +9,7 @@ import {
 } from '@/components/choice/OptionList';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Input } from '@/components/ui/Input';
+import { SearchInput } from '@/components/choice/SearchInput';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
@@ -93,17 +93,6 @@ export const PickerField = <T extends string>({
           </Pressable>
         ) : null}
 
-        {searchPlaceholder ? (
-          <View className="pb-2">
-            <Input
-              value={query}
-              onChangeText={setQuery}
-              placeholder={searchPlaceholder}
-              autoCorrect={false}
-            />
-          </View>
-        ) : null}
-
         <ScrollView showsVerticalScrollIndicator={false}>
           <OptionList
             sections={sections}
@@ -115,6 +104,16 @@ export const PickerField = <T extends string>({
             }}
           />
         </ScrollView>
+
+        {searchPlaceholder ? (
+          <View className="border-t border-border pt-2">
+            <SearchInput
+              value={query}
+              onChange={setQuery}
+              placeholder={searchPlaceholder}
+            />
+          </View>
+        ) : null}
       </Overlay>
     </View>
   );

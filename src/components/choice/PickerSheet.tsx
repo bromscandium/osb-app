@@ -7,7 +7,7 @@ import { asIconName, type IconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Input } from '@/components/ui/Input';
+import { SearchInput } from '@/components/choice/SearchInput';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
@@ -125,11 +125,10 @@ export const PickerSheet = <T extends string>({
 
       {searchPlaceholder ? (
         <View className="border-t border-border pt-2">
-          <Input
+          <SearchInput
             value={query}
-            onChangeText={setQuery}
+            onChange={setQuery}
             placeholder={searchPlaceholder}
-            autoCorrect={false}
           />
         </View>
       ) : null}

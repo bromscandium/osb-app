@@ -16,7 +16,7 @@ export const connectionListQuery = () =>
       lastSyncedAt: connections.lastSyncedAt,
       enabled: connections.enabled,
       accountCount: sql<number>`(
-      select count(*) from accounts a where a.connection_id = ${connections.id}
+      select count(*) from accounts a where a.connection_id = connections.id
     )`,
     })
     .from(connections);
@@ -40,6 +40,18 @@ export const createConnection = async (
   });
 
   return id;
+};
+
+export const connectionForInstitution = async (
+  institutionId: string,
+): Promise<string | null> => {
+  const [row] = await db
+    .select({ id: connections.id })
+    .from(connections)
+    .where(eq(connections.institutionId, institutionId))
+    .limit(1);
+
+  return row?.id ?? null;
 };
 
 export const markConnectionSynced = (

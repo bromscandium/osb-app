@@ -30,7 +30,8 @@
     "viewTransactions": "Tételeinek megtekintése",
     "selectAll": "Összes kijelölése",
     "leaveAgain": "Még egyszer az alkalmazás bezárásához",
-    "showAll": "Összes megjelenítése"
+    "showAll": "Összes megjelenítése",
+    "clear": "Törlés"
   },
   "tabs": {
     "transactions": "Tételek",
@@ -40,7 +41,7 @@
     "settings": "Beállítások",
     "calendar": "Naptár",
     "dashboard": "Áttekintés",
-    "banks": "Bankok"
+    "banks": "Bankok és kriptó"
   },
   "transactions": {
     "title": "Tételek",
@@ -162,7 +163,16 @@
     "fillsTitle": "Mit töltsön ki",
     "more": "Több",
     "splitEven": "Egyenlően",
-    "fromLast": "Az utolsó tranzakcióból induljon"
+    "fromLast": "Az utolsó tranzakcióból induljon",
+    "assistantTitle": "Asszisztens",
+    "assistantButton": "Asszisztens gomb a tételen",
+    "assistantVoiceFirst": "Azonnal hallgasson",
+    "assistantAutoSave": "Az asszisztens változtatásainak mentése kérdés nélkül",
+    "useAssistant": "Asszisztens használata",
+    "deleteChosen_one": "Törli a(z) {{count}} tételt?",
+    "deleteChosen_other": "Törli a(z) {{count}} tételt?",
+    "splitParts_one": "{{count}} rész",
+    "splitParts_other": "{{count}} rész"
   },
   "accounts": {
     "title": "Számlák",
@@ -196,7 +206,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Egyéb"
-    }
+    },
+    "deleteHint": "A számla és minden tranzakciója véglegesen eltűnik.",
+    "typeNew": "Új típus",
+    "typeDeleteHint": "A típus véglegesen eltűnik.",
+    "typeMoveHint": "A számlái másik típushoz kerülnek, majd a típus eltűnik.",
+    "typeInUse": "Nincs hova átvinni a számlákat",
+    "typeTitle": "Számlatípusok"
   },
   "budgets": {
     "title": "Keretek",
@@ -298,7 +314,8 @@
     "levelHint": "{{level}}. szintű kategóriát vesz fel",
     "childCount_one": "{{count}} benne",
     "childCount_other": "{{count}} benne",
-    "level": "{{level}}. szint"
+    "level": "{{level}}. szint",
+    "deleteHint": "A kategória véglegesen eltűnik; a tranzakciói kategória nélkül maradnak."
   },
   "tags": {
     "empty": "Még nincsenek címkék",
@@ -392,18 +409,8 @@
     "errorRateLimited": "A bank szünetet kér. Próbáld egy perc múlva.",
     "errorMalformed": "A bank olvashatatlan választ adott",
     "errorUnsupported": "Ezt a kapcsolat nem tudja",
-    "notificationsTitle": "Értesítésekből",
-    "notificationsHint": "Olyan banknál, amely magánszemélyeknek nem ad API-t, az OSB elolvashatja az értesítéseit, és mindegyikből tranzakciót javasolhat.",
-    "notificationsUnavailable": "Az értesítések olvasásához az alkalmazás olyan része kell, amely még nincs megépítve. Magának a szövegnek az értelmezése kész és tesztelt.",
-    "notificationsTry": "Értesítés kipróbálása",
-    "notificationsTryHint": "Illeszd be egynek a szövegét, és nézd meg, mit csinálna belőle az OSB.",
-    "notificationsNothing": "Ebben a szövegben semmi felismerhető nincs.",
     "range": "Meddig visszamenőleg",
     "rangeDays": "{{days}} nap",
-    "view": {
-      "connections": "Kapcsolatok",
-      "notifications": "Értesítések"
-    },
     "manageHint": "Az itt hozzáadott kapcsolat a Bankok alatt jelenik meg, ahol a számlái összekapcsolódnak és szinkronizálódnak.",
     "linked": "Számla összekapcsolva",
     "linkFailed": "A számlát nem sikerült összekapcsolni",
@@ -559,8 +566,19 @@
     "showAllCited_one": "{{count}} tranzakció megjelenítése",
     "showAllCited_other": "Mind a {{count}} tranzakció megjelenítése",
     "greeting": "Szia, az asszisztensed vagyok. Kérdezz a pénzedről.",
+    "ask": "Kérdezd az asszisztenst",
     "placeholder": "Írj valamit",
-    "setup": "Beállítás"
+    "setup": "Beállítás",
+    "dictate": "Mondd hangosan",
+    "listening": "Hallgatom",
+    "micRefused": "A mikrofon nem engedélyezett",
+    "micFailed": "A beszédfelismerés nem működött",
+    "micNothing": "Nem hallottam semmit",
+    "needsWrite": "Ebben a módban csak olvasok. Feljegyezzem?",
+    "allowOnce": "Csak most",
+    "alwaysAuto": "Mindig",
+    "missing": "Hiányzik: {{fields}}",
+    "allowed": "Engedélyezve"
   },
   "security": {
     "appLock": "Alkalmazászár",
@@ -651,7 +669,7 @@
     "backup": "Mentés és visszaállítás",
     "importExport": "Behozatal és kivitel",
     "connections": "Bankkapcsolatok",
-    "ai": "MI-asszisztens",
+    "ai": "Asszisztens",
     "aiKey": "Gemini API-kulcs",
     "about": "Névjegy",
     "version": "Verzió",
@@ -745,7 +763,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "Mi kerül be",
+    "mapAccounts": "Számlák a fájlból",
+    "mapNew": "Új",
+    "mapSkip": "Kihagyás",
+    "mapChoose": "Hová",
+    "mapStart": "Importálás"
   },
   "calendar": {
     "title": "Naptár",
@@ -788,15 +812,15 @@
     "metalsKeyValid": "A kulcs működik — a fémárak elérhetők.",
     "metalsKeyInvalid": "A metals-api elutasította ezt a kulcsot.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "Megnyitáskor"
     },
-    "atAChosenTime": "Az általad választott időben",
-    "anyHourHint": "Hagyd kikapcsolva, és az árfolyamok a nap első ébredésekor frissülnek, bármikor is legyen az."
+    "directions": {
+      "fromBase": "1 {{code}}-ért",
+      "toBase": "{{code}}-ben"
+    }
   },
   "errors": {
     "migrationFailed": "Az adatbázis átalakítása nem sikerült"
@@ -855,8 +879,6 @@
     "autoBackup": "Mentsen automatikusan",
     "autoBackupHint": "Naponta egyszer, Wi-Fin, amikor az alkalmazás nyitva van.",
     "neverBackedUp": "Még sosem készült mentés.",
-    "privacy": "Mi menne el",
-    "privacyHint": "A teljes adatbázis, titkosítva, még mielőtt elhagyná az eszközt. Útközben senki nem olvassa, és semmilyen kulcs nem utazik egyetlen build-del sem.",
     "fieldUrl": "Kiszolgáló címe",
     "fieldUser": "Felhasználónév",
     "fieldPassword": "Jelszó",
@@ -883,7 +905,6 @@
     "errorMalformed": "A szolgáltatás olvashatatlan választ adott",
     "errorUnsupported": "Ezt ez a szolgáltatás még nem tudja",
     "sealedWarning": "A másolat pontosan úgy megy fel, ahogy az eszközön van. Állíts be előbb mentési jelszót, és titkosítva megy fel; anélkül olvashatóan megy.",
-    "sealedGood": "A másolatok a mentési jelszavaddal titkosítódnak, mielőtt elhagyják az eszközt.",
     "hintOnedrive": "Illessz be egy OneDrive hozzáférési tokent."
   },
   "apiKeys": {
@@ -927,30 +948,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Banki kapcsolatok",
-    "connectionsHint": "Új tranzakciók lehívása egy csatlakoztatott banktól.",
-    "whereConnections": "Csatlakoztass egy bankot a Bankok alatt"
+  "notices": {
+    "title": "Banki értesítések",
+    "hint": "Az OSB elolvassa a listán szereplő bankok értesítéseit, és tranzakciót ajánl belőlük.",
+    "allow": "Értesítések olvasásának engedélyezése",
+    "empty": "Még nincs elkapva semmi",
+    "learn": "Bankom megkeresése",
+    "learningStop": "Keresés leállítása",
+    "unknown": "Ismeretlen alkalmazások",
+    "mine": "Ez az én bankom"
+  },
+  "cashFlow": {
+    "title": "Pénzáramlás",
+    "thisMonth": "Ebben a hónapban",
+    "incoming": "Bejött",
+    "outgoing": "Kiment",
+    "net": "Egyenleg"
   }
 }

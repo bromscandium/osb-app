@@ -43,6 +43,7 @@ interface Props {
   onSubmit: (values: CategoryValues) => Promise<void>;
   onArchive?: () => Promise<void>;
   onRestore?: () => Promise<void>;
+  onDelete?: () => void;
 }
 
 const NO_PARENT = '__none__';
@@ -54,6 +55,7 @@ export const CategoryForm = ({
   onSubmit,
   onArchive,
   onRestore,
+  onDelete,
 }: Props) => {
   const { t } = useTranslation();
   const router = useRouter();
@@ -168,8 +170,12 @@ export const CategoryForm = ({
         archived={initial.archived}
         archiveLabel={system ? undefined : t('categories.archive')}
         restoreLabel={t('common.restore')}
+        deleteLabel={
+          system || !initial.archived ? undefined : t('common.delete')
+        }
         onArchive={onArchive ? () => void onArchive() : undefined}
         onRestore={onRestore ? () => void onRestore() : undefined}
+        onDelete={initial.archived ? onDelete : undefined}
       />
     </Stack>
   );

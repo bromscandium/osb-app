@@ -53,8 +53,8 @@ describe('draftSchema', () => {
     expect(draftSchema.safeParse(draft()).success).toBe(true);
   });
 
-  it('rejects a zero or negative amount', () => {
-    expect(draftSchema.safeParse(draft({ amount: 0 })).success).toBe(false);
+  it('takes a zero and refuses a negative amount', () => {
+    expect(draftSchema.safeParse(draft({ amount: 0 })).success).toBe(true);
     expect(draftSchema.safeParse(draft({ amount: -5 })).success).toBe(false);
   });
 

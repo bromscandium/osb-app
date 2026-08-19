@@ -4,6 +4,9 @@ import type { AiVendor } from './types';
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
+const HEARING =
+  'Write out what is said in this recording, word for word, in the language it is spoken. Answer with the words alone and nothing else. If there is no speech, answer with an empty line.';
+
 const PARAMETERS = {
   type: 'object',
   properties: {
@@ -85,5 +88,36 @@ export const gemini: AiVendor = {
     if (called !== null) return succeeded(called);
 
     return firstTextIn(result.value, ['candidates', 0, 'content', 'parts']);
+  },
+
+  hear: async (key, model, sound) => {
+    const result = await postJson(
+      `${BASE}/${model}:generateContent`,
+      { 'x-goog-api-key': key },
+      {
+        systemInstruction: { parts: [{ text: HEARING }] },
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              { text: HEARING },
+              { inlineData: { mimeType: sound.mime, data: sound.base64 } },
+            ],
+          },
+        ],
+        generationConfig: { maxOutputTokens: 400 },
+      },
+    );
+
+    if (!result.ok) return result;
+
+    const said = firstTextIn(result.value, [
+      'candidates',
+      0,
+      'content',
+      'parts',
+    ]);
+
+    return said.ok ? said : succeeded('');
   },
 };

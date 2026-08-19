@@ -18,6 +18,64 @@ const GROUPS = {
   merchant: [5],
 } as const;
 
+export const GENERIC_ID = 'generic';
+
+const SPENT = [
+  'Оплата',
+  'Списання',
+  'Покупка',
+  'Зняття',
+  'Витрата',
+  'Платіж',
+  'Оплаченo',
+  'Payment',
+  'Purchase',
+  'Paid',
+  'Spent',
+  'Withdrawal',
+  'Debited',
+  'Charged',
+  'Card transaction',
+  'Zahlung',
+  'Abbuchung',
+  'Platba',
+  'Platnosť',
+  'Płatność',
+  'Wypłata',
+  'Plată',
+  'Betaling',
+  'Pagamento',
+  'Pago',
+  'Paiement',
+  'Ödeme',
+].join('|');
+
+const EARNED = [
+  'Зарахування',
+  'Поповнення',
+  'Отримано',
+  'Переказ від',
+  'Надходження',
+  'Credited',
+  'Received',
+  'Incoming',
+  'Deposit',
+  'Refund',
+  'Top-up',
+  'Gutschrift',
+  'Eingang',
+  'Připsání',
+  'Pripísanie',
+  'Wpływ',
+  'Zasilenie',
+  'Încasare',
+  'Ontvangen',
+  'Recebido',
+  'Ingreso',
+  'Reçu',
+  'Gelen',
+].join('|');
+
 export const noticeTemplates: readonly NoticeTemplate[] = [
   {
     institutionId: 'monobank',
@@ -119,6 +177,15 @@ export const noticeTemplates: readonly NoticeTemplate[] = [
         direction: 'income',
         ...GROUPS,
       },
+    ],
+  },
+  {
+    institutionId: GENERIC_ID,
+    packages: [],
+    defaultCurrency: 'UAH',
+    patterns: [
+      { match: after(EARNED), direction: 'income', ...GROUPS },
+      { match: after(SPENT), direction: 'expense', ...GROUPS },
     ],
   },
 ];

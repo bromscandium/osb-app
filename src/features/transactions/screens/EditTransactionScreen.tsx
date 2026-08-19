@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
@@ -34,6 +34,13 @@ import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
+import { Stack } from '@/components/layout/Stack';
+import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
+import type { EntryReply } from '@/features/ai/domain/entry';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
+import { useLiveQuery } from '@/lib/db/live';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { useAttachments } from '@/features/attachments/hooks/useAttachments';
 import {
   appliedRate,
@@ -50,6 +57,30 @@ const EditTransactionScreen = () => {
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const watchBudgets = useBudgetWatch();
   const photos = useAttachments(id);
+  const fillRef = useRef<((draft: EntryReply) => void) | null>(null);
+  const prefs = useTransactionPrefs();
+  const { i18n } = useTranslation();
+  const { data: allAccounts } = useLiveQuery(accountListQuery());
+  const { data: allCategories } = useLiveQuery(categoryListQuery());
+
+  const context = useMemo(
+    () => ({
+      today: new Date().toISOString(),
+      baseCurrency,
+      language: i18n.language,
+      categories: (allCategories ?? [])
+        .filter((row) => row.kind === 'expense' || row.kind === 'income')
+        .map((row) => ({ id: row.id, name: row.name })),
+      accounts: (allAccounts ?? [])
+        .filter((row) => !row.archived)
+        .map((row) => ({
+          id: row.id,
+          name: `${row.name} (${row.currency})`,
+          kind: row.typeName ?? undefined,
+        })),
+    }),
+    [allAccounts, allCategories, baseCurrency, i18n.language],
+  );
 
   const [tagIds, setTagIds] = useState<string[]>([]);
   const { data: past } = useLiveData(
@@ -69,6 +100,7 @@ const EditTransactionScreen = () => {
     () => splitGroupQuery(groupId ?? ''),
     ['transactions'],
     [groupId],
+    groupId !== null,
   );
 
   const held = groupId ? (siblings ?? []) : [];
@@ -87,7 +119,7 @@ const EditTransactionScreen = () => {
     void tagIdsForTransaction(id).then(setTagIds);
   }, [id]);
 
-  if (rows === undefined) {
+  if (rows === undefined || (groupId !== null && siblings === undefined)) {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">
@@ -175,8 +207,30 @@ const EditTransactionScreen = () => {
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}
+        bindFill={(run) => {
+          fillRef.current = run;
+        }}
         below={
-          <AttachmentStrip photos={photos.photos} onRemove={photos.remove} />
+          <Stack gap="field">
+            {photos.photos.length > 0 ? (
+              <AttachmentStrip
+                photos={photos.photos}
+                onRemove={photos.remove}
+              />
+            ) : null}
+
+            {prefs.assistantButton ? (
+              <AssistantComposer
+                context={context}
+                past={past ?? []}
+                listensFirst={prefs.assistantVoiceFirst}
+                onFilled={(draft) => {
+                  fillRef.current?.(draft);
+                  if (prefs.assistantAutoSave) void submitRef.current?.();
+                }}
+              />
+            ) : null}
+          </Stack>
         }
         onSubmitSplit={async (values, payeeName, chosen) => {
           const rows = chosen.map((part) => ({

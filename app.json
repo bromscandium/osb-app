@@ -33,8 +33,7 @@
       "bundleIdentifier": "com.bromscandium.osbapp",
       "supportsTablet": true,
       "infoPlist": {
-        "NSMicrophoneUsageDescription": "OSB uses the microphone to let you add transactions by voice.",
-        "NSSpeechRecognitionUsageDescription": "OSB transcribes your speech on device so you can add transactions without typing."
+        "NSMicrophoneUsageDescription": "OSB uses the microphone to let you add transactions by voice."
       },
       "buildNumber": "1"
     },
@@ -47,13 +46,6 @@
       "expo-sqlite",
       "expo-secure-store",
       "expo-localization",
-      [
-        "expo-speech-recognition",
-        {
-          "microphonePermission": "OSB uses the microphone to let you add transactions by voice.",
-          "speechRecognitionPermission": "OSB transcribes your speech on device so you can add transactions without typing."
-        }
-      ],
       "expo-sharing",
       [
         "expo-splash-screen",
@@ -223,25 +215,17 @@
               "previewImage": "./assets/icon.png",
               "resizeMode": "none",
               "updatePeriodMillis": 0
-            },
-            {
-              "name": "Assistant",
-              "label": "OSB assistant",
-              "minWidth": "72dp",
-              "minHeight": "72dp",
-              "description": "Write a transaction in plain language",
-              "previewImage": "./assets/icon.png",
-              "resizeMode": "none",
-              "updatePeriodMillis": 0
             }
           ]
         }
       ],
       "./plugins/with-release-signing",
+      "./plugins/with-dev-app-id",
       "./plugins/with-build-memory",
       "./plugins/with-headless-tasks",
       "./plugins/with-release-size",
-      "expo-background-task"
+      "expo-background-task",
+      "expo-audio"
     ],
     "experiments": {
       "typedRoutes": true

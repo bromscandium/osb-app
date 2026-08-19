@@ -26,6 +26,7 @@ export interface TransactionFace {
 interface Props {
   face: TransactionFace;
   locale: string;
+  badge?: React.ReactNode;
 }
 
 /**
@@ -34,7 +35,7 @@ interface Props {
  * anything is written. A draft that looks like the thing it will become is
  * easier to check than a line of text describing it.
  */
-export const TransactionCard = ({ face, locale }: Props) => {
+export const TransactionCard = ({ face, locale, badge }: Props) => {
   const beneath = [face.accountName, face.categoryName]
     .filter(Boolean)
     .join(' · ');
@@ -42,13 +43,15 @@ export const TransactionCard = ({ face, locale }: Props) => {
   return (
     <View className="gap-3">
       <View className="flex-row items-center gap-3">
-        <EntityBadge
-          name={face.categoryName ?? face.title}
-          icon={asIconName(face.categoryIcon ?? null)}
-          color={face.categoryColor ?? null}
-          fallback="Shapes"
-          size={44}
-        />
+        {badge ?? (
+          <EntityBadge
+            name={face.categoryName ?? face.title}
+            icon={asIconName(face.categoryIcon ?? null)}
+            color={face.categoryColor ?? null}
+            fallback="Shapes"
+            size={44}
+          />
+        )}
 
         <View className="flex-1">
           <Text variant="label" numberOfLines={2}>

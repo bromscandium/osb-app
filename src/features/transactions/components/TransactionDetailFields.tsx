@@ -35,6 +35,7 @@ interface Props {
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
   onAttach?: () => void;
+  attachments?: React.ReactNode;
   attachmentCount?: number;
   onSplitChange?: (split: boolean) => void;
   splitBelow?: React.ReactNode;
@@ -58,6 +59,7 @@ export const TransactionDetailFields = ({
   tagIds = [],
   onTagsChange,
   onAttach,
+  attachments,
   attachmentCount = 0,
   onSplitChange,
   splitBelow,
@@ -107,21 +109,23 @@ export const TransactionDetailFields = ({
           </View>
         ) : null}
 
-        <View className="border-b border-border">
-          <GridPickerField
-            compact
-            label={t('transactions.account')}
-            placeholder={t('transactions.selectAccount')}
-            searchPlaceholder={t('common.search')}
-            sections={accountSections}
-            value={form.accountId}
-            onChange={onAccountChange}
-            error={errors.accountId}
-            fallbackIcon="Wallet"
-            createLabel={t('accounts.new')}
-            onCreate={() => router.push('/account/new')}
-          />
-        </View>
+        {split ? null : (
+          <View className="border-b border-border">
+            <GridPickerField
+              compact
+              label={t('transactions.account')}
+              placeholder={t('transactions.selectAccount')}
+              searchPlaceholder={t('common.search')}
+              sections={accountSections}
+              value={form.accountId}
+              onChange={onAccountChange}
+              error={errors.accountId}
+              fallbackIcon="Wallet"
+              createLabel={t('accounts.new')}
+              onCreate={() => router.push('/account/new')}
+            />
+          </View>
+        )}
 
         {requiresCounterAccount(form.type) ? (
           <View className="border-b border-border">
@@ -269,6 +273,8 @@ export const TransactionDetailFields = ({
           onChangeText={(value) => onChange('note', value)}
         />
       </View>
+
+      {openExtras ? attachments : null}
     </>
   );
 };

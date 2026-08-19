@@ -1,4 +1,4 @@
-import { sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 import { primaryId, sortOrder } from './shared';
 
@@ -10,6 +10,7 @@ export const accountTypes = sqliteTable('account_types', {
   name: text('name').notNull(),
   group: text('group').$type<AccountGroup>().notNull(),
   icon: text('icon'),
+  spendable: integer('spendable', { mode: 'boolean' }).notNull().default(true),
   sortOrder: sortOrder(),
 });
 

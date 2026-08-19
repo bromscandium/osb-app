@@ -42,6 +42,30 @@ const TransactionSettingsScreen = () => {
           />
         </Section>
 
+        <Section title={t('transactions.assistantTitle')}>
+          <ToggleRow
+            label={t('transactions.assistantButton')}
+            value={prefs.assistantButton}
+            onValueChange={(value) => void change('assistantButton', value)}
+          />
+
+          {prefs.assistantButton ? (
+            <ToggleRow
+              label={t('transactions.assistantVoiceFirst')}
+              value={prefs.assistantVoiceFirst}
+              onValueChange={(value) =>
+                void change('assistantVoiceFirst', value)
+              }
+            />
+          ) : null}
+
+          <ToggleRow
+            label={t('transactions.assistantAutoSave')}
+            value={prefs.assistantAutoSave}
+            onValueChange={(value) => void change('assistantAutoSave', value)}
+          />
+        </Section>
+
         {prefs.suggestItems || prefs.fromLast ? (
           <Section title={t('transactions.fillsTitle')}>
             {FILLS.map(({ pref, labelKey }) => (

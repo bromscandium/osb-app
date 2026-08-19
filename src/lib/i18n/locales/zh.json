@@ -30,7 +30,8 @@
     "viewTransactions": "查看相关交易",
     "selectAll": "全选",
     "leaveAgain": "再按一次关闭应用",
-    "showAll": "显示全部"
+    "showAll": "显示全部",
+    "clear": "清除"
   },
   "tabs": {
     "transactions": "交易",
@@ -40,7 +41,7 @@
     "settings": "设置",
     "calendar": "日历",
     "dashboard": "总览",
-    "banks": "银行"
+    "banks": "银行与加密货币"
   },
   "transactions": {
     "title": "交易",
@@ -162,7 +163,14 @@
     "fillsTitle": "填入哪些",
     "more": "更多",
     "splitEven": "平均",
-    "fromLast": "从上一笔交易开始"
+    "fromLast": "从上一笔交易开始",
+    "assistantTitle": "助手",
+    "assistantButton": "交易页的助手按钮",
+    "assistantVoiceFirst": "打开即开始聆听",
+    "assistantAutoSave": "不询问即保存助手的更改",
+    "useAssistant": "使用助手",
+    "deleteChosen_other": "删除 {{count}} 笔交易？",
+    "splitParts_other": "{{count}} 笔拆分"
   },
   "accounts": {
     "title": "账户",
@@ -196,7 +204,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "其他"
-    }
+    },
+    "deleteHint": "该账户及其所有交易将被永久删除。",
+    "typeNew": "新建类型",
+    "typeDeleteHint": "该类型将被永久删除。",
+    "typeMoveHint": "其账户会转到其他类型，然后该类型消失。",
+    "typeInUse": "没有可迁移账户的类型",
+    "typeTitle": "账户类型"
   },
   "budgets": {
     "title": "预算",
@@ -296,7 +310,8 @@
     "inside": "在 {{parent}} 里",
     "levelHint": "添加第 {{level}} 层分类",
     "childCount_other": "里面有 {{count}} 个",
-    "level": "第 {{level}} 层"
+    "level": "第 {{level}} 层",
+    "deleteHint": "该分类将被永久删除，其交易将失去分类。"
   },
   "tags": {
     "empty": "还没有标签",
@@ -389,18 +404,8 @@
     "errorRateLimited": "银行要求稍候。请一分钟后再试。",
     "errorMalformed": "银行返回了无法读取的内容",
     "errorUnsupported": "这条连接做不到这一点",
-    "notificationsTitle": "来自通知",
-    "notificationsHint": "对于不向个人提供 API 的银行，OSB 可以读取它的通知，并从每一条中给出一笔交易的建议。",
-    "notificationsUnavailable": "读取通知需要应用中尚未构建的一部分。文本本身的解析已经完成并通过测试。",
-    "notificationsTry": "试一条通知",
-    "notificationsTryHint": "粘贴一条的文字，看看 OSB 会从中读出什么。",
-    "notificationsNothing": "这段文字里没有可识别的内容。",
     "range": "回溯多久",
     "rangeDays": "{{days}} 天",
-    "view": {
-      "connections": "连接",
-      "notifications": "通知"
-    },
     "manageHint": "在这里添加的连接会出现在“银行”中，在那里关联账户并进行同步。",
     "linked": "账户已关联",
     "linkFailed": "无法关联此账户",
@@ -555,8 +560,19 @@
     "cited": "交易",
     "showAllCited_other": "显示全部 {{count}} 笔交易",
     "greeting": "你好，我是你的助手。问我关于你的钱的问题。",
+    "ask": "问助手",
     "placeholder": "输入内容",
-    "setup": "设置"
+    "setup": "设置",
+    "dictate": "语音输入",
+    "listening": "正在聆听",
+    "micRefused": "未允许使用麦克风",
+    "micFailed": "语音识别没有生效",
+    "micNothing": "没有听到任何内容",
+    "needsWrite": "这个模式我只读不写。要记下来吗？",
+    "allowOnce": "仅此一次",
+    "alwaysAuto": "始终允许",
+    "missing": "还缺: {{fields}}",
+    "allowed": "已允许"
   },
   "security": {
     "appLock": "应用锁",
@@ -644,7 +660,7 @@
     "backup": "备份与恢复",
     "importExport": "导入与导出",
     "connections": "银行连接",
-    "ai": "AI 助手",
+    "ai": "助手",
     "aiKey": "Gemini API 密钥",
     "about": "关于",
     "version": "版本",
@@ -737,7 +753,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "将导入的内容",
+    "mapAccounts": "文件中的账户",
+    "mapNew": "新建",
+    "mapSkip": "跳过",
+    "mapChoose": "导入到",
+    "mapStart": "导入"
   },
   "calendar": {
     "title": "日历",
@@ -780,15 +802,15 @@
     "metalsKeyValid": "密钥可用——能取到贵金属价格。",
     "metalsKeyInvalid": "metals-api 拒绝了这个密钥。",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "每次打开时"
     },
-    "atAChosenTime": "在你选定的时间",
-    "anyHourHint": "保持关闭，汇率就会在当天第一次唤醒时更新，无论那是什么时候。"
+    "directions": {
+      "fromBase": "每 1 {{code}}",
+      "toBase": "折合 {{code}}"
+    }
   },
   "errors": {
     "migrationFailed": "数据库迁移失败"
@@ -845,8 +867,6 @@
     "autoBackup": "自动备份",
     "autoBackupHint": "每天一次，走 Wi-Fi，在应用打开时。",
     "neverBackedUp": "从未备份。",
-    "privacy": "会发送什么",
-    "privacyHint": "整个数据库，在离开设备之前先加密。途中没人能读，任何构建里也都不带密钥。",
     "fieldUrl": "服务器地址",
     "fieldUser": "用户名",
     "fieldPassword": "密码",
@@ -873,7 +893,6 @@
     "errorMalformed": "该服务返回了无法读取的内容",
     "errorUnsupported": "这项服务暂时做不到",
     "sealedWarning": "副本会原样上传，与它在设备上的状态一致。先设置备份密码，它就会加密后上传；没有密码，它上传时是可读的。",
-    "sealedGood": "副本在离开设备之前会用你的备份密码加密。",
     "hintOnedrive": "粘贴 OneDrive 访问令牌。"
   },
   "apiKeys": {
@@ -917,30 +936,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "银行连接",
-    "connectionsHint": "从已连接的银行取回新交易。",
-    "whereConnections": "在“银行”中连接一家银行"
+  "notices": {
+    "title": "银行通知",
+    "hint": "OSB 读取列表中银行的通知，并据此提议一笔交易。",
+    "allow": "允许读取通知",
+    "empty": "尚未捕获任何内容",
+    "learn": "找到我的银行",
+    "learningStop": "停止查找",
+    "unknown": "未知应用",
+    "mine": "这是我的银行"
+  },
+  "cashFlow": {
+    "title": "现金流",
+    "thisMonth": "本月",
+    "incoming": "流入",
+    "outgoing": "流出",
+    "net": "净额"
   }
 }

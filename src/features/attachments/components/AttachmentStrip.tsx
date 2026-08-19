@@ -41,7 +41,7 @@ export const AttachmentStrip = ({ photos, onRemove }: Props) => {
                   onPress={() => onRemove(photo)}
                   className="absolute right-1 top-1 h-7 w-7 items-center justify-center rounded-full bg-black/60 active:opacity-70"
                 >
-                  <Icon name="Trash2" size={14} color={theme.background} />
+                  <Icon name="Trash2" size={14} color={theme.destructive} />
                 </Pressable>
               </View>
             ))}

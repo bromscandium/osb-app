@@ -1,3 +1,4 @@
+import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import type { EntryReply } from './entry';
 
@@ -10,34 +11,55 @@ export const MODE_LABELS: Record<ChatMode, TranslationKey> = {
   write: 'ai.modeWrite',
 };
 
+export const MODE_ICONS: Record<ChatMode, IconName> = {
+  auto: 'Sparkles',
+  read: 'BookOpen',
+  write: 'Pencil',
+};
+
 export const sendsDigest = (mode: ChatMode): boolean => mode !== 'write';
 
 export const sendsLedgerNames = (mode: ChatMode): boolean => mode !== 'read';
 
 export interface SaidMessage {
   id: string;
+  at?: string;
+  allowed?: boolean;
   from: 'you';
   text: string;
 }
 
+export interface PermissionMessage {
+  id: string;
+  at?: string;
+  from: 'permission';
+  text: string;
+  request: string;
+}
+
 export interface TroubleMessage {
   id: string;
+  at?: string;
   from: 'trouble';
   text: string;
 }
 
 export interface AnsweredMessage {
   id: string;
+  at?: string;
+  saved?: boolean;
+  savedId?: string;
   from: 'assistant';
   text: string;
   draft: EntryReply | null;
   cited?: readonly string[];
 }
 
-export type ChatMessage = SaidMessage | AnsweredMessage | TroubleMessage;
+export type ChatMessage =
+  SaidMessage | AnsweredMessage | TroubleMessage | PermissionMessage;
 
 export const draftSummary = (draft: EntryReply): string =>
-  `${draft.type === 'income' ? '+' : '−'}${draft.amount} ${draft.currency}`;
+  `${draft.type === 'income' ? '+' : draft.type === 'transfer' ? '→' : '−'}${draft.amount} ${draft.currency}`;
 
 export const AUTO_RULE = [
   'The person may be telling you about money they spent or received, or',

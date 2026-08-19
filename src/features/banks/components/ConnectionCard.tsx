@@ -7,24 +7,14 @@ import { Confirm } from '@/components/overlays/Confirm';
 import { useToast } from '@/components/overlays/Toast';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
-import { Button } from '@/components/ui/Button';
-import { Text } from '@/components/ui/Text';
 import {
   forgetCredentials,
   readCredentials,
 } from '@/features/banks/domain/credentials';
-import {
-  ACCESS_LABELS,
-  institutionById,
-} from '@/features/banks/domain/institutions';
+import { institutionById } from '@/features/banks/domain/institutions';
 import { Icon } from '@/components/icons/Icon';
 import { useTheme } from '@/lib/theme';
-import {
-  DEFAULT_RANGE_DAYS,
-  FAILURE_LABELS,
-  listAccounts,
-  syncConnection,
-} from '@/features/banks/domain/sync';
+import { FAILURE_LABELS, listAccounts } from '@/features/banks/domain/sync';
 import {
   CONNECTION_GONE,
   deleteConnection,
@@ -35,17 +25,12 @@ import {
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { reasonFor } from '@/lib/errors';
 import type { ExternalAccount } from '@/lib/providers/types';
-import { useFormattingStore } from '@/store/formatting';
-import { useRatesStore } from '@/store/rates';
 import {
   forgetReported,
   readReported,
   rememberReported,
 } from '@/features/banks/domain/reported';
-import { Segmented } from '@/components/choice/Segmented';
 import { AccountLinkOverlay } from './AccountLinkOverlay';
-
-const RANGES = [7, 30, 90] as const;
 
 export interface ConnectionRow {
   id: string;
@@ -63,8 +48,6 @@ interface Props {
 export const ConnectionCard = ({ connection }: Props) => {
   const { t, i18n } = useTranslation();
   const toast = useToast();
-  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
-  const table = useRatesStore((state) => state.table);
   const theme = useTheme();
   const institution = institutionById(connection.institutionId);
 
@@ -75,7 +58,6 @@ export const ConnectionCard = ({ connection }: Props) => {
   const [reported, setReported] = useState<ExternalAccount[] | null>(null);
   const [linking, setLinking] = useState<ExternalAccount | null>(null);
   const [removing, setRemoving] = useState(false);
-  const [days, setDays] = useState<number>(DEFAULT_RANGE_DAYS);
 
   const credentials = async (): Promise<Record<string, string> | null> => {
     const state = await readCredentials(connection.id, connection.providerId);
@@ -135,46 +117,6 @@ export const ConnectionCard = ({ connection }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [connection.id]);
 
-  const sync = async () => {
-    setBusy(true);
-    const held = await credentials();
-
-    if (!held) {
-      setBusy(false);
-      return;
-    }
-
-    const report = await syncConnection(
-      {
-        connectionId: connection.id,
-        providerId: connection.providerId,
-        days,
-        table,
-        baseCurrency,
-        now: new Date(),
-      },
-      held,
-    );
-
-    setBusy(false);
-
-    if (!report.ok) {
-      toast(said(report.failure), 'error');
-      return;
-    }
-
-    const { written, skipped, unlinked } = report.outcome;
-
-    if (written === 0 && skipped === 0) {
-      toast(t('connections.syncedNothing'));
-      return;
-    }
-
-    toast(t('connections.syncedSome', { written, skipped }), 'success');
-
-    if (unlinked > 0) toast(t('connections.syncedUnlinked', { unlinked }));
-  };
-
   const when = connection.lastSyncedAt
     ? new Date(connection.lastSyncedAt).toLocaleString(i18n.language)
     : null;
@@ -185,6 +127,13 @@ export const ConnectionCard = ({ connection }: Props) => {
   return (
     <Section
       title={connection.label}
+      leading={
+        <Icon
+          name={institution?.icon ?? 'Landmark'}
+          size={18}
+          color={theme.primary}
+        />
+      }
       hint={
         when
           ? t('connections.lastSynced', { when })
@@ -217,32 +166,6 @@ export const ConnectionCard = ({ connection }: Props) => {
         </View>
       }
     >
-      <View className="flex-row items-center gap-2 pb-1">
-        <Icon
-          name={institution?.icon ?? 'Landmark'}
-          size={16}
-          color={theme.primary}
-        />
-        <Text variant="caption">
-          {institution ? t(ACCESS_LABELS[institution.access]) : ''}
-        </Text>
-      </View>
-
-      <Segmented
-        value={String(days)}
-        onChange={(value) => setDays(Number(value))}
-        options={RANGES.map((value) => ({
-          value: String(value),
-          label: `${value} ${t('connections.days')}`,
-        }))}
-      />
-
-      <Button
-        label={busy ? t('connections.syncing') : t('connections.syncNow')}
-        disabled={busy || (linked ?? []).length === 0}
-        onPress={() => void sync()}
-      />
-
       {reported === null ? null : (
         <View className="pt-2">
           {reported.map((account) => {

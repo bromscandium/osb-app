@@ -77,6 +77,7 @@ const LIST_COLUMNS = {
   accountId: transactions.accountId,
   counterAccountId: transactions.counterAccountId,
   categoryId: transactions.categoryId,
+  splitGroupId: transactions.splitGroupId,
 };
 
 export interface Page {
@@ -172,6 +173,27 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
     .leftJoin(payees, eq(transactions.payeeId, payees.id))
     .where(between(transactions.occurredAt, from, to))
     .orderBy(desc(transactions.occurredAt));
+
+const counterAccounts = alias(accounts, 'counter_accounts');
+
+export const flowBetweenQuery = (from: string, to: string) =>
+  db
+    .select({
+      type: transactions.type,
+      amount: transactions.accountAmount,
+      fxRate: transactions.fxRate,
+      accountTypeId: accounts.typeId,
+      accountSpendable: accounts.spendable,
+      counterAccountTypeId: counterAccounts.typeId,
+      counterAccountSpendable: counterAccounts.spendable,
+    })
+    .from(transactions)
+    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .leftJoin(
+      counterAccounts,
+      eq(transactions.counterAccountId, counterAccounts.id),
+    )
+    .where(between(transactions.occurredAt, from, to));
 
 const parentCategories = alias(categories, 'parent_categories');
 
@@ -350,11 +372,20 @@ export const splitGroupQuery = (groupId: string) =>
     .select({
       id: transactions.id,
       amount: transactions.amount,
+      accountAmount: transactions.accountAmount,
+      currency: transactions.currency,
       categoryId: transactions.categoryId,
       accountId: transactions.accountId,
+      categoryName: categories.name,
+      categoryIcon: categories.icon,
+      categoryColor: categories.color,
+      accountName: accounts.name,
+      accountCurrency: accounts.currency,
       note: transactions.note,
     })
     .from(transactions)
+    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
     .where(eq(transactions.splitGroupId, groupId))
     .orderBy(asc(transactions.createdAt));
 

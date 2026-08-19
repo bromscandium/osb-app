@@ -7,47 +7,6 @@ export const backgroundJobs = [
   'backups',
   'connections',
 ] as const;
-export type BackgroundJob = (typeof backgroundJobs)[number];
-
-export interface BackgroundJobEntry {
-  key: BackgroundJob;
-  labelKey: TranslationKey;
-  hintKey: TranslationKey;
-  whereKey: TranslationKey;
-}
-
-export const backgroundJobList: BackgroundJobEntry[] = [
-  {
-    key: 'recurring',
-    labelKey: 'background.recurring',
-    hintKey: 'background.recurringHint',
-    whereKey: 'background.whereRecurring',
-  },
-  {
-    key: 'budgets',
-    labelKey: 'background.budgets',
-    hintKey: 'background.budgetsHint',
-    whereKey: 'background.whereBudgets',
-  },
-  {
-    key: 'rates',
-    labelKey: 'background.rates',
-    hintKey: 'background.ratesHint',
-    whereKey: 'background.whereRates',
-  },
-  {
-    key: 'backups',
-    labelKey: 'background.backup',
-    hintKey: 'background.backupHint',
-    whereKey: 'background.whereBackups',
-  },
-  {
-    key: 'connections',
-    labelKey: 'background.connections',
-    hintKey: 'background.connectionsHint',
-    whereKey: 'background.whereConnections',
-  },
-];
 
 export const rhythmUnits = ['hour', 'day', 'week'] as const;
 export type RhythmUnit = (typeof rhythmUnits)[number];
@@ -144,6 +103,3 @@ export interface BackgroundDuties {
 
 export const anyDuty = (duties: BackgroundDuties): boolean =>
   Object.values(duties).some(Boolean);
-
-export const dutyList = (duties: BackgroundDuties): BackgroundJob[] =>
-  backgroundJobList.filter((job) => duties[job.key]).map((job) => job.key);

@@ -1,37 +1,43 @@
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { Segmented } from '@/components/choice/Segmented';
-import { TimeField } from '@/components/fields/TimeField';
+import { CurrencyMark } from '@/components/icons/currency/CurrencyMark';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
-import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Text } from '@/components/ui/Text';
 import {
-  ANY_TIME,
-  atTime,
-  isAnyTime,
-  timeFrom,
-} from '@/features/rates/domain/refresh-hour';
+  rateDirections,
+  type RateDirection,
+} from '@/features/rates/domain/direction';
+import { useTheme } from '@/lib/theme';
 import { rateModes, useRatesStore } from '@/store/rates';
 
-const NOON = 12;
+interface Props {
+  baseCurrency: string;
+  direction: RateDirection;
+  onDirection: (direction: RateDirection) => void;
+}
 
-export const RefreshSection = () => {
-  const { t, i18n } = useTranslation();
+export const RefreshSection = ({
+  baseCurrency,
+  direction,
+  onDirection,
+}: Props) => {
+  const { t } = useTranslation();
+  const theme = useTheme();
 
   const mode = useRatesStore((state) => state.mode);
-  const time = useRatesStore((state) => state.time);
   const setMode = useRatesStore((state) => state.setMode);
-  const setTime = useRatesStore((state) => state.setTime);
-
-  const any = isAnyTime(time);
 
   return (
-    <Section
-      title={t('currency.refreshTitle')}
-      hint={t('currency.refreshHint')}
-    >
+    <Section title={t('currency.current')}>
       <Stack gap="field">
+        <View className="flex-row items-center gap-2">
+          <CurrencyMark code={baseCurrency} color={theme.primary} size={22} />
+          <Text variant="heading">{baseCurrency}</Text>
+        </View>
+
         <Segmented
           value={mode}
           onChange={(value) => void setMode(value)}
@@ -41,32 +47,14 @@ export const RefreshSection = () => {
           }))}
         />
 
-        {mode === 'daily' ? (
-          <Stack gap="inline">
-            <ToggleRow
-              label={t('currency.atAChosenTime')}
-              hint={t('currency.anyHourHint')}
-              value={!any}
-              onValueChange={(wanted) =>
-                void setTime(wanted ? { hour: NOON, minute: 0 } : ANY_TIME)
-              }
-            />
-
-            {any ? null : (
-              <TimeField
-                label={t('currency.refreshAt')}
-                value={atTime(time).toISOString()}
-                locale={i18n.language}
-                nowLabel={t('common.now')}
-                closeLabel={t('common.close')}
-                saveLabel={t('common.save')}
-                onChange={(stamp) => void setTime(timeFrom(stamp))}
-              />
-            )}
-
-            <Text variant="caption">{t('currency.refreshAtHint')}</Text>
-          </Stack>
-        ) : null}
+        <Segmented
+          value={direction}
+          onChange={onDirection}
+          options={rateDirections.map((value) => ({
+            value,
+            label: t(`currency.directions.${value}`, { code: baseCurrency }),
+          }))}
+        />
       </Stack>
     </Section>
   );

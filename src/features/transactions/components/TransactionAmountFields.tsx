@@ -9,9 +9,11 @@ import { TimeField } from '@/components/fields/TimeField';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
 import type { FormState } from './TransactionForm';
+import { SignButton } from './SignButton';
 
 interface Props {
   form: FormState;
+  signable: boolean;
   error?: string;
   currencyOptions: Option<string>[];
   onCurrencyChange: (code: string) => void;
@@ -20,6 +22,7 @@ interface Props {
 
 export const TransactionAmountFields = ({
   form,
+  signable,
   error,
   currencyOptions,
   onCurrencyChange,
@@ -34,9 +37,22 @@ export const TransactionAmountFields = ({
           <AmountField
             label={t('transactions.amount')}
             value={form.amount}
-            currency={form.currency}
             doneLabel={t('common.done')}
+            clearLabel={t('common.clear')}
             error={error}
+            leading={
+              signable ? (
+                <SignButton
+                  income={form.type === 'income'}
+                  onPress={() =>
+                    onChange(
+                      'type',
+                      form.type === 'income' ? 'expense' : 'income',
+                    )
+                  }
+                />
+              ) : null
+            }
             onChange={(value) => onChange('amount', value)}
           />
         </View>

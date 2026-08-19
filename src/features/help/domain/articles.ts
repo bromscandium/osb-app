@@ -225,12 +225,60 @@ Foreign amounts are converted with the rate stored on the transaction, which for
   },
 ];
 
+const NOTICE_ARTICLES: readonly HelpArticle[] = [
+  {
+    id: 'banks',
+    icon: 'Bell',
+    title: 'Banks read from notifications',
+    summary: 'Six banks are read on sight. The rest you teach in a minute.',
+    body: `A payment shows up on the phone before it shows up in any export. OSB reads that notification and offers you the transaction it describes.
+
+---
+
+## Read on sight
+
+- **monobank** — Ukraine
+- **PrivatBank** — Ukraine
+- **A-Bank** — Ukraine
+- **Revolut**
+- **Tatra banka** — Slovakia
+- **UniCredit** — Czechia and Slovakia
+
+These are matched by the app the notification came from, so a rename or a redesign of the text does not lose them.
+
+## Everything else
+
+Any other bank falls to the general reader, which knows how a payment is worded in twenty-six languages — spent, withdrawn, paid, received, credited — and pulls the figure out of the line.
+
+If your bank is not on the list, open **Bank notifications** and turn on **Find my bank**. Every app that posts a notification is then shown to you, and you mark the one that is your bank. It is remembered from that point on, and nothing else is.
+
+---
+
+## What is read out of a notification
+
+1. The amount and its currency.
+2. Whether money left or arrived.
+3. The last digits of the card, when the bank prints them.
+4. The merchant or the sender, when the line carries a name.
+
+Whatever is missing you fill in yourself — the notification is a draft, not a verdict.
+
+> Android only gives an app the notifications you allow it to read, and takes them back the moment you withdraw that. Nothing is read before you grant it, and nothing is sent anywhere: the text is parsed on the phone and the notification itself is dropped.`,
+  },
+];
+
 export const HELP_SECTIONS: readonly HelpSection[] = [
   {
     id: 'ai',
     icon: 'Bot',
     title: 'settings.ai',
     articles: AI_ARTICLES,
+  },
+  {
+    id: 'notices',
+    icon: 'Bell',
+    title: 'notices.title',
+    articles: NOTICE_ARTICLES,
   },
 ];
 

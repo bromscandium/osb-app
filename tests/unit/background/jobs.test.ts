@@ -7,10 +7,9 @@ import {
   rhythmMs,
   rhythmOff,
   rhythmText,
-  backgroundJobList,
+  backgroundJobs,
   didSomething,
   dueForBackup,
-  dutyList,
   MINIMUM_INTERVAL_MINUTES,
   type BackgroundDuties,
   type BackgroundReport,
@@ -51,16 +50,14 @@ describe('didSomething', () => {
 describe('duties', () => {
   it('asks for no waking when nothing wants it', () => {
     expect(anyDuty(duties())).toBe(false);
-    expect(dutyList(duties())).toEqual([]);
   });
 
   it('wakes for a single duty', () => {
     expect(anyDuty(duties({ rates: true }))).toBe(true);
-    expect(dutyList(duties({ rates: true }))).toEqual(['rates']);
   });
 
   it('names every job it can do', () => {
-    expect(backgroundJobList.map((job) => job.key)).toEqual([
+    expect([...backgroundJobs]).toEqual([
       'recurring',
       'budgets',
       'rates',

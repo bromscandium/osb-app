@@ -30,7 +30,8 @@
     "viewTransactions": "View its transactions",
     "selectAll": "Select all",
     "leaveAgain": "Again to close the app",
-    "showAll": "Show all"
+    "showAll": "Show all",
+    "clear": "Clear"
   },
   "tabs": {
     "transactions": "Transactions",
@@ -40,7 +41,7 @@
     "settings": "Settings",
     "calendar": "Calendar",
     "dashboard": "Dashboard",
-    "banks": "Banks"
+    "banks": "Banks & cryptos"
   },
   "transactions": {
     "title": "Transactions",
@@ -162,7 +163,16 @@
     "fillsTitle": "What is filled in",
     "more": "More",
     "splitEven": "Even",
-    "fromLast": "Start from the last transaction"
+    "fromLast": "Start from the last transaction",
+    "assistantTitle": "Assistant",
+    "assistantButton": "Assistant button on a transaction",
+    "assistantVoiceFirst": "Start listening straight away",
+    "assistantAutoSave": "Save the assistant’s changes without asking",
+    "useAssistant": "Use assistant",
+    "deleteChosen_one": "Delete {{count}} transaction?",
+    "deleteChosen_other": "Delete {{count}} transactions?",
+    "splitParts_one": "{{count}} part",
+    "splitParts_other": "{{count}} parts"
   },
   "accounts": {
     "title": "Accounts",
@@ -196,7 +206,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Other"
-    }
+    },
+    "deleteHint": "The account and every transaction on it go for good.",
+    "typeNew": "New type",
+    "typeDeleteHint": "The type goes for good.",
+    "typeMoveHint": "Its accounts move to another type, then the type goes.",
+    "typeInUse": "There is nowhere to move the accounts",
+    "typeTitle": "Account types"
   },
   "budgets": {
     "title": "Budgets",
@@ -298,7 +314,8 @@
     "levelHint": "Adds a level {{level}} category",
     "childCount_one": "{{count}} inside",
     "childCount_other": "{{count}} inside",
-    "level": "Level {{level}}"
+    "level": "Level {{level}}",
+    "deleteHint": "The category goes for good; its transactions stay, without one."
   },
   "tags": {
     "empty": "No tags yet",
@@ -392,18 +409,8 @@
     "errorRateLimited": "The bank is asking for a pause. Try again in a minute.",
     "errorMalformed": "The bank replied with something unreadable",
     "errorUnsupported": "This connection cannot do that",
-    "notificationsTitle": "From notifications",
-    "notificationsHint": "For a bank that gives individuals no API, OSB can read its notifications and offer a transaction from each one.",
-    "notificationsUnavailable": "Reading notifications needs a part of the app that is not built yet. The reading of the text itself is done and tested.",
-    "notificationsTry": "Try a notification",
-    "notificationsTryHint": "Paste the text of one and see what OSB would make of it.",
-    "notificationsNothing": "Nothing recognisable in that text.",
     "range": "How far back",
     "rangeDays": "{{days}} days",
-    "view": {
-      "connections": "Connections",
-      "notifications": "Notifications"
-    },
     "manageHint": "A connection you add here appears under Banks, where its accounts are linked and synced.",
     "linked": "Account linked",
     "linkFailed": "Could not link this account",
@@ -559,8 +566,19 @@
     "showAllCited_one": "Show {{count}} transaction",
     "showAllCited_other": "Show all {{count}} transactions",
     "greeting": "Hi, I'm your assistant. Ask me about your money.",
+    "ask": "Ask Assistant",
     "placeholder": "Type something",
-    "setup": "Setup"
+    "setup": "Setup",
+    "dictate": "Say it out loud",
+    "listening": "Listening",
+    "micRefused": "The microphone is not allowed",
+    "micFailed": "Speech recognition did not work",
+    "micNothing": "Heard nothing",
+    "needsWrite": "In this mode I only read. Shall I write this down?",
+    "allowOnce": "Just this once",
+    "alwaysAuto": "Always",
+    "missing": "Still missing: {{fields}}",
+    "allowed": "Allowed"
   },
   "security": {
     "appLock": "App lock",
@@ -651,7 +669,7 @@
     "backup": "Backup and restore",
     "importExport": "Import and export",
     "connections": "Bank connections",
-    "ai": "AI assistant",
+    "ai": "Assistant",
     "aiKey": "Gemini API key",
     "about": "About",
     "version": "Version",
@@ -745,7 +763,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "What comes in",
+    "mapAccounts": "Accounts in the file",
+    "mapNew": "New",
+    "mapSkip": "Skip",
+    "mapChoose": "Where to",
+    "mapStart": "Import"
   },
   "calendar": {
     "title": "Calendar",
@@ -788,15 +812,15 @@
     "metalsKeyValid": "Key works — metal prices are available.",
     "metalsKeyInvalid": "metals-api rejected this key.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "On opening"
     },
-    "atAChosenTime": "At a time of your choosing",
-    "anyHourHint": "Leave this off and the rates update on the first wake-up of the day, whenever that is."
+    "directions": {
+      "fromBase": "Per 1 {{code}}",
+      "toBase": "In {{code}}"
+    }
   },
   "errors": {
     "migrationFailed": "Database migration failed"
@@ -855,8 +879,6 @@
     "autoBackup": "Back up automatically",
     "autoBackupHint": "Once a day, over Wi-Fi, when the app is open.",
     "neverBackedUp": "Never backed up.",
-    "privacy": "What would be sent",
-    "privacyHint": "The whole database, encrypted before it leaves the device. Nothing is read on the way, and no key ships in any build.",
     "fieldUrl": "Server address",
     "fieldUser": "Username",
     "fieldPassword": "Password",
@@ -883,7 +905,6 @@
     "errorMalformed": "The service replied with something unreadable",
     "errorUnsupported": "This service cannot do that yet",
     "sealedWarning": "A copy goes up exactly as it is on the device. Set a backup password first and it goes up sealed; without one, it goes up readable.",
-    "sealedGood": "Copies are sealed with your backup password before they leave the device.",
     "hintOnedrive": "Paste a OneDrive access token."
   },
   "apiKeys": {
@@ -927,30 +948,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Bank connections",
-    "connectionsHint": "Fetch new transactions from a connected bank.",
-    "whereConnections": "Connect a bank under Banks"
+  "notices": {
+    "title": "Bank notifications",
+    "hint": "OSB reads notifications from the banks on its list and offers a transaction from each.",
+    "allow": "Allow reading notifications",
+    "empty": "Nothing caught yet",
+    "learn": "Find my bank",
+    "learningStop": "Stop looking",
+    "unknown": "Apps we do not know",
+    "mine": "This is my bank"
+  },
+  "cashFlow": {
+    "title": "Cash flow",
+    "thisMonth": "This month",
+    "incoming": "Came in",
+    "outgoing": "Went out",
+    "net": "Net"
   }
 }

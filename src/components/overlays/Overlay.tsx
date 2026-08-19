@@ -12,12 +12,13 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { cn } from '@/lib/cn';
-import { LAYOUT } from '@/config/spacing';
+import { LAYOUT, SPACE } from '@/config/spacing';
 
 interface Props {
   visible: boolean;
   onClose: () => void;
   children: React.ReactNode;
+  anchor?: 'center' | 'bottom';
   className?: string;
 }
 
@@ -25,7 +26,13 @@ const FADE_IN = 280;
 const FADE_OUT = 180;
 const RISE = 28;
 
-export const Overlay = ({ visible, onClose, children, className }: Props) => {
+export const Overlay = ({
+  visible,
+  onClose,
+  children,
+  anchor = 'center',
+  className,
+}: Props) => {
   const [progress] = useState(() => new Animated.Value(0));
   const [mounted, setMounted] = useState(visible);
   const [shown, setShown] = useState(children);
@@ -88,15 +95,29 @@ export const Overlay = ({ visible, onClose, children, className }: Props) => {
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
           <Pressable
-            className={`flex-1 items-center justify-center ${LAYOUT.screenX}`}
+            className={cn(
+              'flex-1',
+              anchor === 'bottom'
+                ? 'justify-end'
+                : `items-center justify-center ${LAYOUT.screenX}`,
+            )}
             onPress={onClose}
           >
             <Animated.View style={contentStyle} className="w-full">
               <Pressable
                 onPress={(event) => event.stopPropagation()}
-                style={{ maxHeight: height * 0.8 - insets.top - insets.bottom }}
+                style={{
+                  maxHeight: height * 0.8 - insets.top - insets.bottom,
+                  paddingBottom:
+                    anchor === 'bottom'
+                      ? insets.bottom + SPACE.section
+                      : undefined,
+                }}
                 className={cn(
-                  'w-full rounded-xl border border-border bg-card p-4',
+                  'w-full border border-border bg-card p-4',
+                  anchor === 'bottom'
+                    ? 'rounded-t-xl border-b-0'
+                    : 'rounded-xl',
                   className,
                 )}
               >

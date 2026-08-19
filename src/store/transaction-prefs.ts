@@ -11,6 +11,9 @@ const KEYS = {
   fillsNote: 'transactions.fillsNote',
   fillsTags: 'transactions.fillsTags',
   fromLast: 'transactions.fromLast',
+  assistantButton: 'transactions.assistantButton',
+  assistantVoiceFirst: 'transactions.assistantVoiceFirst',
+  assistantAutoSave: 'transactions.assistantAutoSave',
 } as const;
 
 export type TransactionPref = keyof typeof KEYS;
@@ -24,6 +27,9 @@ const DEFAULTS: Record<TransactionPref, boolean> = {
   fillsNote: false,
   fillsTags: false,
   fromLast: false,
+  assistantButton: true,
+  assistantVoiceFirst: false,
+  assistantAutoSave: false,
 };
 
 interface TransactionPrefsState extends Record<TransactionPref, boolean> {

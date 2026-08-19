@@ -4,24 +4,25 @@ import type {
 } from 'react-native-android-widget';
 
 import { DEEP_LINKS } from '@/config/links';
+import { openLedger } from '@/lib/db/client';
+import { accentPairFor } from '@/lib/theme/build';
 import { ON_ACCENT, widgetAccent } from '../domain/accent';
-import { AssistantWidget } from './AssistantWidget';
 import { QuickAddWidget } from './QuickAddWidget';
 
-export const widgetTaskHandler = async (props: WidgetTaskHandlerProps) => {
-  const accent = await widgetAccent();
+const fallbackAccent = (): string => accentPairFor('teal', 'dark', 0).accent;
 
-  if (props.widgetInfo.widgetName === 'Assistant') {
-    props.renderWidget(
-      <AssistantWidget
-        accent={accent as ColorProp}
-        onAccent={ON_ACCENT}
-        uri={DEEP_LINKS.assistant}
-      />,
-    );
+const accentNow = async (): Promise<string> => {
+  try {
+    openLedger();
 
-    return;
+    return await widgetAccent();
+  } catch {
+    return fallbackAccent();
   }
+};
+
+export const widgetTaskHandler = async (props: WidgetTaskHandlerProps) => {
+  const accent = await accentNow();
 
   props.renderWidget(
     <QuickAddWidget

@@ -1,6 +1,7 @@
 import { useLiveQuery } from '@/lib/db/live';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useRatesStore } from '@/store/rates';
 
 import {
   accountOptions as toAccountOptions,
@@ -28,8 +29,8 @@ export interface TagOption {
 }
 
 export const useCurrencyOptions = () => {
-  const { i18n } = useTranslation();
   const { data } = useLiveQuery(db.select().from(currencies));
+  const table = useRatesStore((state) => state.table);
 
   return useMemo(() => {
     const known = new Map(
@@ -42,9 +43,9 @@ export const useCurrencyOptions = () => {
 
     return toCurrencyOptions(
       [...known].map(([code, name]) => ({ code, name })),
-      i18n.language,
+      (code) => table?.rates[code],
     );
-  }, [data, i18n.language]);
+  }, [data, table]);
 };
 
 export const useCategoryOptions = (

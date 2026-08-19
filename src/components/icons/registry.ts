@@ -10,8 +10,19 @@ import {
   Baby,
   Banknote,
   Bitcoin,
+  DollarSign,
+  Euro,
+  PoundSterling,
+  JapaneseYen,
+  IndianRupee,
+  SwissFranc,
+  TurkishLira,
+  RussianRuble,
+  PhilippinePeso,
+  SaudiRiyal,
   BookOpen,
   Bot,
+  Mic,
   Briefcase,
   Bus,
   CalendarDays,
@@ -26,6 +37,7 @@ import {
   Check,
   Copy,
   X,
+  Save,
   CopyCheck,
   Bell,
   Delete,
@@ -85,9 +97,21 @@ import {
   type LucideIcon,
 } from 'lucide-react-native';
 
+import { Binance } from './brands/Binance';
+import { Dropbox } from './brands/Dropbox';
+import { GoogleDrive } from './brands/GoogleDrive';
+import { Monobank } from './brands/Monobank';
+import { OneDrive } from './brands/OneDrive';
 import type { IconName } from './names';
 
+export type IconComponent = LucideIcon | typeof Binance;
+
 export const ICONS = {
+  Binance,
+  Monobank,
+  GoogleDrive,
+  Dropbox,
+  OneDrive,
   ArrowDownLeft,
   Cloud,
   KeyRound,
@@ -99,7 +123,18 @@ export const ICONS = {
   Baby,
   Banknote,
   Bitcoin,
+  DollarSign,
+  Euro,
+  PoundSterling,
+  JapaneseYen,
+  IndianRupee,
+  SwissFranc,
+  TurkishLira,
+  RussianRuble,
+  PhilippinePeso,
+  SaudiRiyal,
   Bot,
+  Mic,
   Briefcase,
   Bus,
   CalendarDays,
@@ -113,6 +148,7 @@ export const ICONS = {
   Check,
   Copy,
   X,
+  Save,
   CopyCheck,
   Bell,
   Delete,
@@ -171,4 +207,4 @@ export const ICONS = {
   Users,
   Repeat,
   Paperclip,
-} satisfies Record<IconName, LucideIcon>;
+} satisfies Record<IconName, IconComponent>;

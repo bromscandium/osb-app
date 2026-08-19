@@ -7,8 +7,8 @@ const setup = async (value = '', onChange = jest.fn()) => {
     <AmountField
       label="Amount"
       value={value}
-      currency="UAH"
       doneLabel="Done"
+      clearLabel="C"
       onChange={onChange}
     />,
   );
@@ -69,7 +69,8 @@ describe('AmountField', () => {
     await openPad();
     await tap('1', '0', '+', '5');
 
-    expect(screen.getByText('= 15.00 UAH')).toBeOnTheScreen();
+    expect(screen.getByText('10+5 =')).toBeOnTheScreen();
+    expect(screen.getByText('15')).toBeOnTheScreen();
   });
 
   it('takes the last digit back', async () => {
@@ -87,7 +88,7 @@ describe('AmountField', () => {
 
     await openPad();
     await tap('9', '9');
-    await fireEvent.press(screen.getByText('C'));
+    await tap('clear');
     await fireEvent.press(screen.getByText('Done'));
 
     expect(onChange).toHaveBeenCalledWith('');
@@ -107,8 +108,8 @@ describe('AmountField', () => {
       <AmountField
         label="Amount"
         value=""
-        currency="UAH"
         doneLabel="Done"
+        clearLabel="C"
         error="Enter an amount"
         onChange={jest.fn()}
       />,

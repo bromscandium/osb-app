@@ -6,7 +6,7 @@ import { ScrollArea } from '@/components/layout/ScrollArea';
 import type { IconName } from '@/components/icons/names';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Input } from '@/components/ui/Input';
+import { SearchInput } from '@/components/choice/SearchInput';
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
 
@@ -69,15 +69,14 @@ export const IconField = ({
         </Text>
       </Pressable>
 
-      <Overlay visible={open} onClose={() => setOpen(false)}>
+      <Overlay visible={open} anchor="bottom" onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
 
         <View className="pb-3">
-          <Input
+          <SearchInput
             value={query}
-            onChangeText={setQuery}
+            onChange={setQuery}
             placeholder={searchPlaceholder}
-            autoCorrect={false}
           />
         </View>
 

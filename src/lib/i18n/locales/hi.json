@@ -30,7 +30,8 @@
     "viewTransactions": "इसके लेन-देन देखें",
     "selectAll": "सभी चुनें",
     "leaveAgain": "ऐप बंद करने के लिए फिर से",
-    "showAll": "सभी दिखाएँ"
+    "showAll": "सभी दिखाएँ",
+    "clear": "साफ़ करें"
   },
   "tabs": {
     "transactions": "लेन-देन",
@@ -40,7 +41,7 @@
     "settings": "सेटिंग",
     "calendar": "कैलेंडर",
     "dashboard": "डैशबोर्ड",
-    "banks": "बैंक"
+    "banks": "बैंक और क्रिप्टो"
   },
   "transactions": {
     "title": "लेन-देन",
@@ -162,7 +163,16 @@
     "fillsTitle": "क्या भरा जाए",
     "more": "और",
     "splitEven": "बराबर",
-    "fromLast": "पिछले लेनदेन से शुरू करें"
+    "fromLast": "पिछले लेनदेन से शुरू करें",
+    "assistantTitle": "सहायक",
+    "assistantButton": "लेन-देन में सहायक बटन",
+    "assistantVoiceFirst": "तुरंत सुनना शुरू करें",
+    "assistantAutoSave": "सहायक के बदलाव बिना पूछे सहेजें",
+    "useAssistant": "सहायक का उपयोग करें",
+    "deleteChosen_one": "{{count}} लेन-देन मिटाएँ?",
+    "deleteChosen_other": "{{count}} लेन-देन मिटाएँ?",
+    "splitParts_one": "{{count}} हिस्सा",
+    "splitParts_other": "{{count}} हिस्से"
   },
   "accounts": {
     "title": "खाते",
@@ -196,7 +206,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "अन्य"
-    }
+    },
+    "deleteHint": "खाता और उसके सभी लेनदेन हमेशा के लिए हट जाएंगे।",
+    "typeNew": "नया प्रकार",
+    "typeDeleteHint": "प्रकार हमेशा के लिए हट जाएगा।",
+    "typeMoveHint": "इसके खाते दूसरे प्रकार में चले जाएंगे, फिर प्रकार हट जाएगा।",
+    "typeInUse": "खातों को ले जाने के लिए कोई जगह नहीं",
+    "typeTitle": "खाता प्रकार"
   },
   "budgets": {
     "title": "बजट",
@@ -298,7 +314,8 @@
     "levelHint": "स्तर {{level}} की श्रेणी जोड़ता है",
     "childCount_one": "अंदर {{count}}",
     "childCount_other": "अंदर {{count}}",
-    "level": "स्तर {{level}}"
+    "level": "स्तर {{level}}",
+    "deleteHint": "श्रेणी हमेशा के लिए हट जाएगी; उसके लेनदेन बिना श्रेणी के रहेंगे।"
   },
   "tags": {
     "empty": "अभी कोई टैग नहीं",
@@ -392,18 +409,8 @@
     "errorRateLimited": "बैंक थोड़ा रुकने को कह रहा है। एक मिनट बाद देखें।",
     "errorMalformed": "बैंक ने कुछ ऐसा भेजा जो पढ़ा नहीं जा सका",
     "errorUnsupported": "यह जुड़ाव यह नहीं कर सकता",
-    "notificationsTitle": "सूचनाओं से",
-    "notificationsHint": "जो बैंक निजी व्यक्तियों को API नहीं देता, उसकी सूचनाएँ OSB पढ़कर हर एक से एक लेन-देन सुझा सकता है।",
-    "notificationsUnavailable": "सूचनाएँ पढ़ने के लिए ऐप का वह हिस्सा चाहिए जो अभी बना नहीं है। पाठ को पढ़ने का काम पूरा और जाँचा हुआ है।",
-    "notificationsTry": "कोई सूचना आज़माएँ",
-    "notificationsTryHint": "किसी एक का पाठ चिपकाइए और देखिए OSB उससे क्या निकालेगा।",
-    "notificationsNothing": "इस पाठ में कुछ पहचानने योग्य नहीं है।",
     "range": "कितना पीछे तक",
     "rangeDays": "{{days}} दिन",
-    "view": {
-      "connections": "जुड़ाव",
-      "notifications": "सूचनाएँ"
-    },
     "manageHint": "यहाँ जोड़ा गया जुड़ाव बैंक अनुभाग में दिखता है, जहाँ उसके खाते जोड़े और मिलाए जाते हैं।",
     "linked": "खाता जोड़ा गया",
     "linkFailed": "यह खाता नहीं जोड़ा जा सका",
@@ -559,8 +566,19 @@
     "showAllCited_one": "{{count}} लेन-देन दिखाएँ",
     "showAllCited_other": "सभी {{count}} लेन-देन दिखाएँ",
     "greeting": "नमस्ते, मैं आपका सहायक हूँ। अपने पैसों के बारे में पूछिए।",
+    "ask": "सहायक से पूछें",
     "placeholder": "कुछ लिखें",
-    "setup": "सेटअप"
+    "setup": "सेटअप",
+    "dictate": "बोलकर कहें",
+    "listening": "सुन रहा है",
+    "micRefused": "माइक्रोफ़ोन की अनुमति नहीं है",
+    "micFailed": "वाक् पहचान काम नहीं आई",
+    "micNothing": "कुछ सुनाई नहीं दिया",
+    "needsWrite": "इस मोड में मैं केवल पढ़ता हूँ। क्या इसे दर्ज करूँ?",
+    "allowOnce": "सिर्फ़ इस बार",
+    "alwaysAuto": "हमेशा",
+    "missing": "अभी बाकी: {{fields}}",
+    "allowed": "अनुमति दी"
   },
   "security": {
     "appLock": "ऐप लॉक",
@@ -651,7 +669,7 @@
     "backup": "बैकअप और बहाली",
     "importExport": "आयात और निर्यात",
     "connections": "बैंक कनेक्शन",
-    "ai": "एआई सहायक",
+    "ai": "सहायक",
     "aiKey": "Gemini API कुंजी",
     "about": "परिचय",
     "version": "संस्करण",
@@ -745,7 +763,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "क्या आ रहा है",
+    "mapAccounts": "फ़ाइल के खाते",
+    "mapNew": "नया",
+    "mapSkip": "छोड़ें",
+    "mapChoose": "कहाँ",
+    "mapStart": "आयात करें"
   },
   "calendar": {
     "title": "कैलेंडर",
@@ -788,15 +812,15 @@
     "metalsKeyValid": "कुंजी काम करती है — धातुओं के भाव उपलब्ध हैं।",
     "metalsKeyInvalid": "metals-api ने यह कुंजी नहीं मानी।",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "खोलने पर"
     },
-    "atAChosenTime": "आपके चुने हुए समय पर",
-    "anyHourHint": "इसे बंद रहने दीजिए और दरें दिन की पहली जागृति पर ही अपडेट हो जाएँगी, चाहे वह कभी भी हो।"
+    "directions": {
+      "fromBase": "1 {{code}} के लिए",
+      "toBase": "{{code}} में"
+    }
   },
   "errors": {
     "migrationFailed": "डेटाबेस माइग्रेशन विफल रहा"
@@ -855,8 +879,6 @@
     "autoBackup": "अपने आप बैकअप लें",
     "autoBackupHint": "दिन में एक बार, वाई-फ़ाई पर, जब ऐप खुला हो।",
     "neverBackedUp": "कभी बैकअप नहीं लिया गया।",
-    "privacy": "क्या भेजा जाएगा",
-    "privacyHint": "पूरा डेटाबेस, उपकरण छोड़ने से पहले कूटबद्ध। रास्ते में कोई नहीं पढ़ता, और किसी भी बिल्ड में कोई कुंजी नहीं जाती।",
     "fieldUrl": "सर्वर का पता",
     "fieldUser": "उपयोगकर्ता नाम",
     "fieldPassword": "पासवर्ड",
@@ -883,7 +905,6 @@
     "errorMalformed": "सेवा ने कुछ ऐसा भेजा जो पढ़ा नहीं जा सका",
     "errorUnsupported": "यह सेवा अभी यह नहीं कर सकती",
     "sealedWarning": "प्रति ठीक वैसी ही जाती है जैसी उपकरण पर है। पहले बैकअप का पासवर्ड तय कीजिए तो वह गुप्त होकर जाएगी; बिना उसके वह पढ़ी जा सकने वाली जाती है।",
-    "sealedGood": "प्रतियाँ उपकरण छोड़ने से पहले आपके बैकअप पासवर्ड से गुप्त कर दी जाती हैं।",
     "hintOnedrive": "OneDrive एक्सेस टोकन चिपकाएँ।"
   },
   "apiKeys": {
@@ -927,30 +948,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "बैंक जुड़ाव",
-    "connectionsHint": "जुड़े हुए बैंक से नए लेन-देन लाएँ।",
-    "whereConnections": "बैंक अनुभाग में कोई बैंक जोड़िए"
+  "notices": {
+    "title": "बैंक सूचनाएँ",
+    "hint": "OSB सूची के बैंकों की सूचनाएँ पढ़कर उनसे लेनदेन सुझाता है।",
+    "allow": "सूचनाएँ पढ़ने दें",
+    "empty": "अभी कुछ नहीं मिला",
+    "learn": "मेरा बैंक खोजें",
+    "learningStop": "खोजना बंद करें",
+    "unknown": "अज्ञात ऐप",
+    "mine": "यह मेरा बैंक है"
+  },
+  "cashFlow": {
+    "title": "नकदी प्रवाह",
+    "thisMonth": "इस महीने",
+    "incoming": "आया",
+    "outgoing": "गया",
+    "net": "शुद्ध"
   }
 }

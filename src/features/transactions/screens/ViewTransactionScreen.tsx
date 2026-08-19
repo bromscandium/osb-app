@@ -14,13 +14,15 @@ import { DetailList } from '@/features/transactions/components/DetailList';
 import { TransactionCard } from '@/features/transactions/components/TransactionCard';
 import { detailsOf, rateLine } from '@/features/transactions/domain/details';
 import { useLiveData } from '@/hooks/useLiveData';
+import { DraftParts } from '@/features/ai/components/DraftParts';
 import {
   deleteTransaction,
   tagNamesForQuery,
+  splitGroupQuery,
   transactionQuery,
 } from '@/lib/db/repositories/transactions';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
-import { formatUnsigned, microsFromRaw } from '@/lib/money';
+import { formatUnsigned, fromMicros, microsFromRaw } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
@@ -50,6 +52,15 @@ const ViewTransactionScreen = () => {
     [id],
   );
 
+  const groupId = rows?.[0]?.splitGroupId ?? null;
+
+  const { data: siblings } = useLiveData(
+    () => splitGroupQuery(groupId ?? ''),
+    ['transactions'],
+    [groupId],
+    groupId !== null,
+  );
+
   const row = rows?.[0] ?? null;
 
   if (rows === undefined) {
@@ -69,6 +80,10 @@ const ViewTransactionScreen = () => {
       </Screen>
     );
   }
+
+  const parts = groupId ? (siblings ?? []) : [];
+  const split = parts.length > 1;
+  const groupTotal = parts.reduce((sum, part) => sum + Number(part.amount), 0);
 
   const named = (accountId: string | null) =>
     (accounts ?? []).find((account) => account.id === accountId)?.name ?? null;
@@ -185,21 +200,56 @@ const ViewTransactionScreen = () => {
         <Card>
           <TransactionCard
             locale={i18n.language}
+            badge={
+              split ? (
+                <View className="h-11 w-11 items-center justify-center rounded-full bg-muted">
+                  <Icon name="ChartPie" size={22} color={theme.primary} />
+                </View>
+              ) : undefined
+            }
             face={{
               type: row.type,
               title:
                 row.payeeName ?? row.categoryName ?? t('transactions.view'),
-              categoryName: row.categoryName,
-              categoryIcon: row.categoryIcon,
-              categoryColor: row.categoryColor,
-              accountName: named(row.accountId),
-              counterAccountName: named(row.counterAccountId),
+              categoryName: split ? null : row.categoryName,
+              categoryIcon: split ? 'ChartPie' : row.categoryIcon,
+              categoryColor: split ? null : row.categoryColor,
+              accountName: split ? null : named(row.accountId),
+              counterAccountName: split ? null : named(row.counterAccountId),
               amount: inBase,
               currency: baseCurrency,
               ownAmount: own,
               ownCurrency: row.currency,
             }}
           />
+
+          {split ? (
+            <View className="pt-3">
+              <DraftParts
+                parts={parts.map((part) => ({
+                  amount: Math.abs(fromMicros(microsFromRaw(part.amount))),
+                  income: part.amount > 0,
+                  categoryId: part.categoryId,
+                  accountId: part.accountId,
+                  note: part.note,
+                }))}
+                faces={parts.map((part) => ({
+                  accountCurrency: part.accountCurrency,
+                  rate:
+                    part.accountAmount === null || part.amount === 0
+                      ? 1
+                      : Math.abs(part.accountAmount / part.amount),
+                  categoryName: part.categoryName,
+                  categoryIcon: part.categoryIcon,
+                  categoryColor: part.categoryColor,
+                  accountName: part.accountName,
+                }))}
+                total={Math.abs(fromMicros(microsFromRaw(groupTotal)))}
+                currency={row.currency}
+                locale={i18n.language}
+              />
+            </View>
+          ) : null}
         </Card>
 
         <Card>

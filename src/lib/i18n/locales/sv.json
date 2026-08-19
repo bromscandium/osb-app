@@ -30,7 +30,8 @@
     "viewTransactions": "Visa dess transaktioner",
     "selectAll": "Markera alla",
     "leaveAgain": "Igen för att stänga appen",
-    "showAll": "Visa alla"
+    "showAll": "Visa alla",
+    "clear": "Rensa"
   },
   "tabs": {
     "transactions": "Transaktioner",
@@ -40,7 +41,7 @@
     "settings": "Inställningar",
     "calendar": "Kalender",
     "dashboard": "Översikt",
-    "banks": "Banker"
+    "banks": "Banker och krypto"
   },
   "transactions": {
     "title": "Transaktioner",
@@ -162,7 +163,16 @@
     "fillsTitle": "Vad som fylls i",
     "more": "Mer",
     "splitEven": "Lika",
-    "fromLast": "Utgå från den senaste transaktionen"
+    "fromLast": "Utgå från den senaste transaktionen",
+    "assistantTitle": "Assistent",
+    "assistantButton": "Assistentknapp på en transaktion",
+    "assistantVoiceFirst": "Börja lyssna direkt",
+    "assistantAutoSave": "Spara assistentens ändringar utan att fråga",
+    "useAssistant": "Använd assistenten",
+    "deleteChosen_one": "Radera {{count}} transaktion?",
+    "deleteChosen_other": "Radera {{count}} transaktioner?",
+    "splitParts_one": "{{count}} del",
+    "splitParts_other": "{{count}} delar"
   },
   "accounts": {
     "title": "Konton",
@@ -196,7 +206,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Övrigt"
-    }
+    },
+    "deleteHint": "Kontot och alla dess transaktioner försvinner för gott.",
+    "typeNew": "Ny typ",
+    "typeDeleteHint": "Typen försvinner för gott.",
+    "typeMoveHint": "Dess konton flyttas till en annan typ, sedan försvinner typen.",
+    "typeInUse": "Det finns ingenstans att flytta kontona",
+    "typeTitle": "Kontotyper"
   },
   "budgets": {
     "title": "Budgetar",
@@ -298,7 +314,8 @@
     "levelHint": "Lägger till en kategori på nivå {{level}}",
     "childCount_one": "{{count}} inuti",
     "childCount_other": "{{count}} inuti",
-    "level": "Nivå {{level}}"
+    "level": "Nivå {{level}}",
+    "deleteHint": "Kategorin försvinner för gott; transaktionerna blir utan kategori."
   },
   "tags": {
     "empty": "Inga etiketter ännu",
@@ -392,18 +409,8 @@
     "errorRateLimited": "Banken ber om en paus. Försök om en minut.",
     "errorMalformed": "Banken svarade med något oläsligt",
     "errorUnsupported": "Den här anslutningen klarar inte det",
-    "notificationsTitle": "Från aviseringar",
-    "notificationsHint": "För en bank som inte ger privatpersoner något API kan OSB läsa dess aviseringar och föreslå en transaktion ur varje.",
-    "notificationsUnavailable": "Att läsa aviseringar kräver en del av appen som ännu inte är byggd. Själva tolkningen av texten är klar och testad.",
-    "notificationsTry": "Prova en avisering",
-    "notificationsTryHint": "Klistra in texten från en och se vad OSB skulle göra av den.",
-    "notificationsNothing": "Inget igenkännbart i den texten.",
     "range": "Hur långt tillbaka",
     "rangeDays": "{{days}} dagar",
-    "view": {
-      "connections": "Anslutningar",
-      "notifications": "Aviseringar"
-    },
     "manageHint": "En anslutning du lägger till här dyker upp under Banker, där dess konton kopplas och synkas.",
     "linked": "Kontot kopplat",
     "linkFailed": "Det gick inte att koppla kontot",
@@ -559,8 +566,19 @@
     "showAllCited_one": "Visa {{count}} transaktion",
     "showAllCited_other": "Visa alla {{count}} transaktioner",
     "greeting": "Hej, jag är din assistent. Fråga mig om dina pengar.",
+    "ask": "Fråga assistenten",
     "placeholder": "Skriv något",
-    "setup": "Inställning"
+    "setup": "Inställning",
+    "dictate": "Säg det högt",
+    "listening": "Lyssnar",
+    "micRefused": "Mikrofonen är inte tillåten",
+    "micFailed": "Taligenkänningen fungerade inte",
+    "micNothing": "Hörde ingenting",
+    "needsWrite": "I det här läget läser jag bara. Ska jag skriva in det?",
+    "allowOnce": "Bara den här gången",
+    "alwaysAuto": "Alltid",
+    "missing": "Saknas: {{fields}}",
+    "allowed": "Tillåtet"
   },
   "security": {
     "appLock": "Applås",
@@ -651,7 +669,7 @@
     "backup": "Säkerhetskopiering och återställning",
     "importExport": "Import och export",
     "connections": "Bankkopplingar",
-    "ai": "AI-assistent",
+    "ai": "Assistent",
     "aiKey": "Gemini API-nyckel",
     "about": "Om",
     "version": "Version",
@@ -745,7 +763,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "Vad som kommer in",
+    "mapAccounts": "Konton i filen",
+    "mapNew": "Ny",
+    "mapSkip": "Hoppa över",
+    "mapChoose": "Vart",
+    "mapStart": "Importera"
   },
   "calendar": {
     "title": "Kalender",
@@ -788,15 +812,15 @@
     "metalsKeyValid": "Nyckeln fungerar — metallpriserna är tillgängliga.",
     "metalsKeyInvalid": "metals-api avvisade den här nyckeln.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "Vid öppning"
     },
-    "atAChosenTime": "Vid en tid du väljer",
-    "anyHourHint": "Låt det vara av så uppdateras kurserna vid dagens första uppvaknande, när det än sker."
+    "directions": {
+      "fromBase": "Per 1 {{code}}",
+      "toBase": "I {{code}}"
+    }
   },
   "errors": {
     "migrationFailed": "Databasmigreringen misslyckades"
@@ -855,8 +879,6 @@
     "autoBackup": "Säkerhetskopiera automatiskt",
     "autoBackupHint": "En gång om dagen, över wifi, när appen är öppen.",
     "neverBackedUp": "Aldrig säkerhetskopierad.",
-    "privacy": "Vad som skulle skickas",
-    "privacyHint": "Hela databasen, krypterad innan den lämnar enheten. Ingen läser den på vägen, och ingen nyckel följer med något bygge.",
     "fieldUrl": "Serveradress",
     "fieldUser": "Användarnamn",
     "fieldPassword": "Lösenord",
@@ -883,7 +905,6 @@
     "errorMalformed": "Tjänsten svarade med något oläsligt",
     "errorUnsupported": "Det klarar den här tjänsten inte än",
     "sealedWarning": "En kopia går upp precis som den ligger på enheten. Sätt ett säkerhetskopielösenord först, så går den upp krypterad; utan går den upp läsbar.",
-    "sealedGood": "Kopior krypteras med ditt säkerhetskopielösenord innan de lämnar enheten.",
     "hintOnedrive": "Klistra in en OneDrive-åtkomsttoken."
   },
   "apiKeys": {
@@ -927,30 +948,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Bankanslutningar",
-    "connectionsHint": "Hämta nya transaktioner från en ansluten bank.",
-    "whereConnections": "Anslut en bank under Banker"
+  "notices": {
+    "title": "Bankaviseringar",
+    "hint": "OSB läser aviseringar från bankerna i listan och föreslår en transaktion.",
+    "allow": "Tillåt läsning av aviseringar",
+    "empty": "Inget fångat ännu",
+    "learn": "Hitta min bank",
+    "learningStop": "Sluta leta",
+    "unknown": "Okända appar",
+    "mine": "Det här är min bank"
+  },
+  "cashFlow": {
+    "title": "Kassaflöde",
+    "thisMonth": "Den här månaden",
+    "incoming": "In",
+    "outgoing": "Ut",
+    "net": "Netto"
   }
 }

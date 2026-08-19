@@ -13,7 +13,7 @@ describe('ToggleRow', () => {
       />,
     );
 
-    await fireEvent(screen.getByRole('switch'), 'valueChange', true);
+    await fireEvent.press(screen.getByRole('switch'));
 
     expect(onValueChange).toHaveBeenCalledWith(true);
   });

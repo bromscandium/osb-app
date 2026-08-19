@@ -11,7 +11,7 @@ export const useDailyRates = (enabled: boolean): void => {
 
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const hydrateRates = useRatesStore((state) => state.hydrate);
-  const refreshIfStale = useRatesStore((state) => state.refreshIfStale);
+  const refreshOnOpen = useRatesStore((state) => state.refreshOnOpen);
 
   const attempted = useRef(false);
 
@@ -23,7 +23,7 @@ export const useDailyRates = (enabled: boolean): void => {
       await hydrateRates();
 
       try {
-        const table = await refreshIfStale(baseCurrency);
+        const table = await refreshOnOpen(baseCurrency);
         if (table) toast(t('rates.updated'), 'success');
       } catch {
         toast(t('rates.unavailable'), 'error');
@@ -31,5 +31,5 @@ export const useDailyRates = (enabled: boolean): void => {
     };
 
     void run();
-  }, [enabled, baseCurrency, hydrateRates, refreshIfStale, toast, t]);
+  }, [enabled, baseCurrency, hydrateRates, refreshOnOpen, toast, t]);
 };

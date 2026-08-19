@@ -5,6 +5,8 @@ import type { AiVendor } from '@/lib/ai/types';
 
 const KEYS = { vendor: 'ai.vendor', model: 'ai.model' } as const;
 
+export const READY = ['ai', 'ready'];
+
 export interface AiChoice {
   vendor: AiVendor;
   model: string;

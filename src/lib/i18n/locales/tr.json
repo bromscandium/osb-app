@@ -30,7 +30,8 @@
     "viewTransactions": "İşlemlerini gör",
     "selectAll": "Tümünü seç",
     "leaveAgain": "Uygulamayı kapatmak için tekrar",
-    "showAll": "Tümünü göster"
+    "showAll": "Tümünü göster",
+    "clear": "Temizle"
   },
   "tabs": {
     "transactions": "İşlemler",
@@ -40,7 +41,7 @@
     "settings": "Ayarlar",
     "calendar": "Takvim",
     "dashboard": "Panel",
-    "banks": "Bankalar"
+    "banks": "Bankalar ve kripto"
   },
   "transactions": {
     "title": "İşlemler",
@@ -162,7 +163,16 @@
     "fillsTitle": "Ne doldurulsun",
     "more": "Daha fazla",
     "splitEven": "Eşit",
-    "fromLast": "Son işlemden başla"
+    "fromLast": "Son işlemden başla",
+    "assistantTitle": "Asistan",
+    "assistantButton": "İşlemde asistan düğmesi",
+    "assistantVoiceFirst": "Hemen dinlemeye başla",
+    "assistantAutoSave": "Asistanın değişikliklerini sormadan kaydet",
+    "useAssistant": "Asistanı kullan",
+    "deleteChosen_one": "{{count}} işlem silinsin mi?",
+    "deleteChosen_other": "{{count}} işlem silinsin mi?",
+    "splitParts_one": "{{count}} parça",
+    "splitParts_other": "{{count}} parça"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -196,7 +206,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Diğer"
-    }
+    },
+    "deleteHint": "Hesap ve üzerindeki tüm işlemler kalıcı olarak silinir.",
+    "typeNew": "Yeni tür",
+    "typeDeleteHint": "Tür kalıcı olarak silinir.",
+    "typeMoveHint": "Hesapları başka bir türe geçer, sonra tür silinir.",
+    "typeInUse": "Hesapların taşınacağı bir tür yok",
+    "typeTitle": "Hesap türleri"
   },
   "budgets": {
     "title": "Bütçeler",
@@ -298,7 +314,8 @@
     "levelHint": "{{level}}. düzey bir kategori ekler",
     "childCount_one": "içinde {{count}}",
     "childCount_other": "içinde {{count}}",
-    "level": "{{level}}. düzey"
+    "level": "{{level}}. düzey",
+    "deleteHint": "Kategori kalıcı olarak silinir; işlemleri kategorisiz kalır."
   },
   "tags": {
     "empty": "Henüz etiket yok",
@@ -392,18 +409,8 @@
     "errorRateLimited": "Banka bir mola istiyor. Bir dakika sonra deneyin.",
     "errorMalformed": "Banka okunamayan bir şeyle yanıt verdi",
     "errorUnsupported": "Bu bağlantı bunu yapamıyor",
-    "notificationsTitle": "Bildirimlerden",
-    "notificationsHint": "Bireylere API vermeyen bir banka için OSB, bankanın bildirimlerini okuyup her birinden bir işlem önerebilir.",
-    "notificationsUnavailable": "Bildirimleri okumak, uygulamanın henüz derlenmemiş bir parçasını gerektiriyor. Metnin kendisinin okunması bitti ve test edildi.",
-    "notificationsTry": "Bir bildirim deneyin",
-    "notificationsTryHint": "Birinin metnini yapıştırın ve OSB’nin ondan ne çıkaracağını görün.",
-    "notificationsNothing": "Bu metinde tanınabilir bir şey yok.",
     "range": "Ne kadar geriye",
     "rangeDays": "{{days}} gün",
-    "view": {
-      "connections": "Bağlantılar",
-      "notifications": "Bildirimler"
-    },
     "manageHint": "Burada eklediğiniz bağlantı Bankalar bölümünde görünür; hesapları orada bağlanır ve eşitlenir.",
     "linked": "Hesap bağlandı",
     "linkFailed": "Bu hesap bağlanamadı",
@@ -559,8 +566,19 @@
     "showAllCited_one": "{{count}} işlemi göster",
     "showAllCited_other": "{{count}} işlemin tümünü göster",
     "greeting": "Merhaba, ben asistanınım. Paranız hakkında sorun.",
+    "ask": "Asistana sor",
     "placeholder": "Bir şeyler yazın",
-    "setup": "Kurulum"
+    "setup": "Kurulum",
+    "dictate": "Sesle söyle",
+    "listening": "Dinliyorum",
+    "micRefused": "Mikrofona izin verilmedi",
+    "micFailed": "Konuşma tanıma çalışmadı",
+    "micNothing": "Hiçbir şey duyulmadı",
+    "needsWrite": "Bu kipte yalnızca okurum. Bunu kaydedeyim mi?",
+    "allowOnce": "Sadece bu sefer",
+    "alwaysAuto": "Her zaman",
+    "missing": "Eksik: {{fields}}",
+    "allowed": "İzin verildi"
   },
   "security": {
     "appLock": "Uygulama kilidi",
@@ -651,7 +669,7 @@
     "backup": "Yedekleme ve geri yükleme",
     "importExport": "İçe ve dışa aktarma",
     "connections": "Banka bağlantıları",
-    "ai": "Yapay zekâ yardımcısı",
+    "ai": "Asistan",
     "aiKey": "Gemini API anahtarı",
     "about": "Hakkında",
     "version": "Sürüm",
@@ -745,7 +763,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "Ne aktarılacak",
+    "mapAccounts": "Dosyadaki hesaplar",
+    "mapNew": "Yeni",
+    "mapSkip": "Atla",
+    "mapChoose": "Nereye",
+    "mapStart": "İçe aktar"
   },
   "calendar": {
     "title": "Takvim",
@@ -788,15 +812,15 @@
     "metalsKeyValid": "Anahtar çalışıyor — metal fiyatları kullanılabilir.",
     "metalsKeyInvalid": "metals-api bu anahtarı reddetti.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "Açılışta"
     },
-    "atAChosenTime": "Seçtiğiniz bir saatte",
-    "anyHourHint": "Kapalı bırakın; kurlar günün ilk uyanışında güncellenir, o ne zaman olursa."
+    "directions": {
+      "fromBase": "1 {{code}} başına",
+      "toBase": "{{code}} cinsinden"
+    }
   },
   "errors": {
     "migrationFailed": "Veritabanı taşıması başarısız oldu"
@@ -855,8 +879,6 @@
     "autoBackup": "Kendiliğinden yedekle",
     "autoBackupHint": "Günde bir kez, Wi-Fi üzerinden, uygulama açıkken.",
     "neverBackedUp": "Hiç yedeklenmedi.",
-    "privacy": "Ne gönderilirdi",
-    "privacyHint": "Veritabanının tamamı, cihazdan çıkmadan önce şifrelenmiş olarak. Yolda kimse okumaz ve hiçbir derlemede anahtar taşınmaz.",
     "fieldUrl": "Sunucu adresi",
     "fieldUser": "Kullanıcı adı",
     "fieldPassword": "Parola",
@@ -883,7 +905,6 @@
     "errorMalformed": "Hizmet okunamayan bir şeyle yanıt verdi",
     "errorUnsupported": "Bu hizmet bunu henüz yapamıyor",
     "sealedWarning": "Kopya cihazda nasıl duruyorsa tam öyle gider. Önce bir yedek parolası belirleyin, şifreli gitsin; parolasız okunabilir gider.",
-    "sealedGood": "Kopyalar cihazdan ayrılmadan önce yedek parolanızla şifrelenir.",
     "hintOnedrive": "Bir OneDrive erişim belirteci yapıştırın."
   },
   "apiKeys": {
@@ -927,30 +948,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Banka bağlantıları",
-    "connectionsHint": "Bağlı bir bankadan yeni işlemleri getir.",
-    "whereConnections": "Bankalar bölümünden bir banka bağlayın"
+  "notices": {
+    "title": "Banka bildirimleri",
+    "hint": "OSB listedeki bankaların bildirimlerini okur ve bunlardan işlem önerir.",
+    "allow": "Bildirimleri okumaya izin ver",
+    "empty": "Henüz bir şey yakalanmadı",
+    "learn": "Bankamı bul",
+    "learningStop": "Aramayı durdur",
+    "unknown": "Bilinmeyen uygulamalar",
+    "mine": "Bu benim bankam"
+  },
+  "cashFlow": {
+    "title": "Nakit akışı",
+    "thisMonth": "Bu ay",
+    "incoming": "Giren",
+    "outgoing": "Çıkan",
+    "net": "Net"
   }
 }

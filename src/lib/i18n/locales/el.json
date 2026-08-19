@@ -30,7 +30,8 @@
     "viewTransactions": "Δείτε τις κινήσεις του",
     "selectAll": "Επιλογή όλων",
     "leaveAgain": "Ξανά για να κλείσει η εφαρμογή",
-    "showAll": "Εμφάνιση όλων"
+    "showAll": "Εμφάνιση όλων",
+    "clear": "Καθαρισμός"
   },
   "tabs": {
     "transactions": "Κινήσεις",
@@ -40,7 +41,7 @@
     "settings": "Ρυθμίσεις",
     "calendar": "Ημερολόγιο",
     "dashboard": "Πίνακας",
-    "banks": "Τράπεζες"
+    "banks": "Τράπεζες και κρύπτο"
   },
   "transactions": {
     "title": "Κινήσεις",
@@ -162,7 +163,16 @@
     "fillsTitle": "Τι συμπληρώνεται",
     "more": "Περισσότερα",
     "splitEven": "Ισομερώς",
-    "fromLast": "Ξεκίνημα από την τελευταία συναλλαγή"
+    "fromLast": "Ξεκίνημα από την τελευταία συναλλαγή",
+    "assistantTitle": "Βοηθός",
+    "assistantButton": "Κουμπί βοηθού στη συναλλαγή",
+    "assistantVoiceFirst": "Άκουσε αμέσως",
+    "assistantAutoSave": "Αποθήκευση αλλαγών του βοηθού χωρίς επιβεβαίωση",
+    "useAssistant": "Χρήση βοηθού",
+    "deleteChosen_one": "Διαγραφή {{count}} συναλλαγής;",
+    "deleteChosen_other": "Διαγραφή {{count}} συναλλαγών;",
+    "splitParts_one": "{{count}} μέρος",
+    "splitParts_other": "{{count}} μέρη"
   },
   "accounts": {
     "title": "Λογαριασμοί",
@@ -196,7 +206,13 @@
       "investments": "Investments",
       "crypto": "Cryptocurrency",
       "other": "Άλλο"
-    }
+    },
+    "deleteHint": "Ο λογαριασμός και όλες οι συναλλαγές του χάνονται οριστικά.",
+    "typeNew": "Νέο είδος",
+    "typeDeleteHint": "Το είδος χάνεται οριστικά.",
+    "typeMoveHint": "Οι λογαριασμοί θα περάσουν σε άλλο είδος και αυτό θα χαθεί.",
+    "typeInUse": "Δεν υπάρχει πού να πάνε οι λογαριασμοί",
+    "typeTitle": "Είδη λογαριασμών"
   },
   "budgets": {
     "title": "Προϋπολογισμοί",
@@ -298,7 +314,8 @@
     "levelHint": "Προσθέτει κατηγορία επιπέδου {{level}}",
     "childCount_one": "{{count}} μέσα",
     "childCount_other": "{{count}} μέσα",
-    "level": "Επίπεδο {{level}}"
+    "level": "Επίπεδο {{level}}",
+    "deleteHint": "Η κατηγορία χάνεται οριστικά· οι συναλλαγές μένουν χωρίς κατηγορία."
   },
   "tags": {
     "empty": "Δεν υπάρχουν ακόμη ετικέτες",
@@ -392,18 +409,8 @@
     "errorRateLimited": "Η τράπεζα ζητά παύση. Δοκιμάστε σε ένα λεπτό.",
     "errorMalformed": "Η τράπεζα απάντησε με κάτι μη αναγνώσιμο",
     "errorUnsupported": "Αυτή η σύνδεση δεν το κάνει αυτό",
-    "notificationsTitle": "Από ειδοποιήσεις",
-    "notificationsHint": "Για τράπεζα που δεν δίνει API σε ιδιώτες, το OSB μπορεί να διαβάζει τις ειδοποιήσεις της και να προτείνει μια συναλλαγή από την καθεμία.",
-    "notificationsUnavailable": "Η ανάγνωση ειδοποιήσεων χρειάζεται ένα κομμάτι της εφαρμογής που δεν έχει χτιστεί ακόμη. Η ίδια η ανάγνωση του κειμένου είναι έτοιμη και ελεγμένη.",
-    "notificationsTry": "Δοκιμάστε μια ειδοποίηση",
-    "notificationsTryHint": "Επικολλήστε το κείμενο μιας και δείτε τι θα έκανε το OSB.",
-    "notificationsNothing": "Τίποτα αναγνωρίσιμο σε αυτό το κείμενο.",
     "range": "Πόσο πίσω",
     "rangeDays": "{{days}} ημέρες",
-    "view": {
-      "connections": "Συνδέσεις",
-      "notifications": "Ειδοποιήσεις"
-    },
     "manageHint": "Μια σύνδεση που προσθέτετε εδώ εμφανίζεται στις Τράπεζες, όπου συνδέονται και συγχρονίζονται οι λογαριασμοί της.",
     "linked": "Ο λογαριασμός συνδέθηκε",
     "linkFailed": "Δεν ήταν δυνατή η σύνδεση του λογαριασμού",
@@ -559,8 +566,19 @@
     "showAllCited_one": "Εμφάνιση {{count}} συναλλαγής",
     "showAllCited_other": "Εμφάνιση και των {{count}} συναλλαγών",
     "greeting": "Γεια, είμαι ο βοηθός σου. Ρώτησέ με για τα χρήματά σου.",
+    "ask": "Ρωτήστε τον βοηθό",
     "placeholder": "Γράψε κάτι",
-    "setup": "Ρύθμιση"
+    "setup": "Ρύθμιση",
+    "dictate": "Πες το φωναχτά",
+    "listening": "Ακούω",
+    "micRefused": "Το μικρόφωνο δεν επιτρέπεται",
+    "micFailed": "Η αναγνώριση ομιλίας δεν λειτούργησε",
+    "micNothing": "Δεν άκουσα τίποτα",
+    "needsWrite": "Σε αυτή τη λειτουργία μόνο διαβάζω. Να το καταγράψω;",
+    "allowOnce": "Μόνο τώρα",
+    "alwaysAuto": "Πάντα",
+    "missing": "Λείπουν: {{fields}}",
+    "allowed": "Επιτράπηκε"
   },
   "security": {
     "appLock": "Κλείδωμα εφαρμογής",
@@ -651,7 +669,7 @@
     "backup": "Αντίγραφο και επαναφορά",
     "importExport": "Εισαγωγή και εξαγωγή",
     "connections": "Τραπεζικές συνδέσεις",
-    "ai": "Βοηθός ΤΝ",
+    "ai": "Βοηθός",
     "aiKey": "Κλειδί API Gemini",
     "about": "Σχετικά",
     "version": "Έκδοση",
@@ -745,7 +763,13 @@
     "passwordSet": "Password saved",
     "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password"
+    "passwordForget": "Forget the backup password",
+    "mapTitle": "Τι θα εισαχθεί",
+    "mapAccounts": "Λογαριασμοί του αρχείου",
+    "mapNew": "Νέο",
+    "mapSkip": "Παράλειψη",
+    "mapChoose": "Πού",
+    "mapStart": "Εισαγωγή"
   },
   "calendar": {
     "title": "Ημερολόγιο",
@@ -788,15 +812,15 @@
     "metalsKeyValid": "Το κλειδί δουλεύει — οι τιμές μετάλλων είναι διαθέσιμες.",
     "metalsKeyInvalid": "Το metals-api απέρριψε αυτό το κλειδί.",
     "refreshTitle": "Rate updates",
-    "refreshHint": "Fiat, crypto and metal rates are fetched together in one request. The frozen rates of old transactions are untouched.",
-    "refreshAt": "Not before",
-    "refreshAtHint": "There is no exact hour: Android wakes the app when it sees fit, so the update happens on the first wake-up after this time.",
     "modes": {
       "manual": "By hand",
-      "daily": "Daily"
+      "daily": "Daily",
+      "launch": "Σε κάθε άνοιγμα"
     },
-    "atAChosenTime": "Σε ώρα που επιλέγετε",
-    "anyHourHint": "Αφήστε το κλειστό και οι ισοτιμίες ενημερώνονται στο πρώτο ξύπνημα της ημέρας, όποτε κι αν γίνει."
+    "directions": {
+      "fromBase": "Ανά 1 {{code}}",
+      "toBase": "Σε {{code}}"
+    }
   },
   "errors": {
     "migrationFailed": "Η μετάπτωση της βάσης δεδομένων απέτυχε"
@@ -855,8 +879,6 @@
     "autoBackup": "Αυτόματο αντίγραφο",
     "autoBackupHint": "Μία φορά την ημέρα, μέσω Wi-Fi, όταν η εφαρμογή είναι ανοιχτή.",
     "neverBackedUp": "Δεν έχει γίνει ποτέ αντίγραφο.",
-    "privacy": "Τι θα στελνόταν",
-    "privacyHint": "Ολόκληρη η βάση, κρυπτογραφημένη πριν φύγει από τη συσκευή. Κανείς δεν τη διαβάζει στον δρόμο, και κανένα κλειδί δεν ταξιδεύει σε καμία έκδοση.",
     "fieldUrl": "Διεύθυνση διακομιστή",
     "fieldUser": "Όνομα χρήστη",
     "fieldPassword": "Κωδικός",
@@ -883,7 +905,6 @@
     "errorMalformed": "Η υπηρεσία απάντησε με κάτι μη αναγνώσιμο",
     "errorUnsupported": "Αυτή η υπηρεσία δεν το κάνει ακόμη",
     "sealedWarning": "Το αντίγραφο ανεβαίνει ακριβώς όπως είναι στη συσκευή. Ορίστε πρώτα κωδικό αντιγράφων και ανεβαίνει κρυπτογραφημένο· χωρίς αυτόν ανεβαίνει αναγνώσιμο.",
-    "sealedGood": "Τα αντίγραφα κρυπτογραφούνται με τον κωδικό αντιγράφων σας πριν φύγουν από τη συσκευή.",
     "hintOnedrive": "Επικολλήστε ένα διακριτικό πρόσβασης OneDrive."
   },
   "apiKeys": {
@@ -927,30 +948,21 @@
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
   },
-  "background": {
-    "title": "Background work",
-    "hint": "Android wakes the app when it sees fit: no more than once every 15 minutes, only with charge and network, and never after a force stop. There is no schedule here.",
-    "recurring": "Post automatic payments",
-    "recurringHint": "The ones set to post themselves land on time instead of when you next open the app.",
-    "budgets": "Check budgets",
-    "budgetsHint": "A budget warning arrives with the app closed.",
-    "rates": "Refresh exchange rates",
-    "ratesHint": "When rates update daily, this does it in the background.",
-    "unavailable": "Android does not allow this app to work in the background.",
-    "never": "Has not woken up yet",
-    "lastRun": "Last run: {{when}}",
-    "lastWork": "Last did something: {{when}}",
-    "backup": "Automatic backup",
-    "backupHint": "Once a week, into the backups folder. Unencrypted — nobody is there to type a password in the background.",
-    "state": "State",
-    "working": "There is work — the app will wake up",
-    "idle": "Nothing to do — the app stays asleep",
-    "whereRecurring": "Off: no recurring payment is set to post itself.",
-    "whereBudgets": "Off: budget warnings are switched off in Notifications.",
-    "whereRates": "Off: rates are set to update by hand in Currency.",
-    "whereBackups": "Off: no interval is set on the copies screen.",
-    "connections": "Τραπεζικές συνδέσεις",
-    "connectionsHint": "Λήψη νέων συναλλαγών από συνδεδεμένη τράπεζα.",
-    "whereConnections": "Συνδέστε τράπεζα στις Τράπεζες"
+  "notices": {
+    "title": "Ειδοποιήσεις τραπεζών",
+    "hint": "Το OSB διαβάζει ειδοποιήσεις από τις τράπεζες της λίστας και προτείνει συναλλαγή.",
+    "allow": "Να επιτραπεί η ανάγνωση ειδοποιήσεων",
+    "empty": "Δεν έχει πιαστεί τίποτα ακόμη",
+    "learn": "Εύρεση της τράπεζάς μου",
+    "learningStop": "Διακοπή αναζήτησης",
+    "unknown": "Άγνωστες εφαρμογές",
+    "mine": "Αυτή είναι η τράπεζά μου"
+  },
+  "cashFlow": {
+    "title": "Ταμειακή ροή",
+    "thisMonth": "Αυτόν τον μήνα",
+    "incoming": "Μπήκαν",
+    "outgoing": "Βγήκαν",
+    "net": "Σύνολο"
   }
 }

@@ -4,6 +4,7 @@ import {
   OTHER_CATEGORY_ICON,
   OTHER_CATEGORY_IDS,
 } from '@/features/categories/domain/system';
+import { spendableType } from '@/features/accounts/domain/spendable';
 import { newId } from '@/lib/id';
 import { db } from '../client';
 import {
@@ -62,6 +63,7 @@ export const ensureLookupData = async (): Promise<void> => {
       missing.map((type, index) => ({
         id: newId(),
         ...type,
+        spendable: spendableType(type.name, type.group),
         sortOrder: existingTypes.length + index,
       })),
     );

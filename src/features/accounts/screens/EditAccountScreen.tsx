@@ -1,10 +1,12 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
+import { Confirm } from '@/components/overlays/Confirm';
 import { Button } from '@/components/ui/Button';
 import { useFilterStore } from '@/store/filters';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -13,6 +15,7 @@ import { ConnectionRow } from '@/features/accounts/components/ConnectionRow';
 import {
   accountQuery,
   archiveAccount,
+  deleteAccount,
   restoreAccount,
   updateAccount,
 } from '@/lib/db/repositories/accounts';
@@ -23,6 +26,7 @@ const EditAccountScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const patchFilter = useFilterStore((state) => state.patch);
+  const [removing, setRemoving] = useState(false);
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const { data: rows } = useLiveData(
@@ -91,6 +95,22 @@ const EditAccountScreen = () => {
         }}
         onArchive={async () => {
           await archiveAccount(data.id);
+          router.back();
+        }}
+        onDelete={() => setRemoving(true)}
+      />
+
+      <Confirm
+        visible={removing}
+        title={data.name}
+        hint={t('accounts.deleteHint')}
+        confirmLabel={t('common.delete')}
+        cancelLabel={t('common.cancel')}
+        destructive
+        onCancel={() => setRemoving(false)}
+        onConfirm={async () => {
+          setRemoving(false);
+          await deleteAccount(data.id);
           router.back();
         }}
       />

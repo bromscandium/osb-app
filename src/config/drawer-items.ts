@@ -89,11 +89,11 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     key: 'help',
     titleKey: 'settings.help',
     entries: [
-      { name: '(settings)/faq', labelKey: 'settings.faq', icon: 'BookOpen' },
       {
-        name: '(settings)/background',
-        labelKey: 'background.title',
-        icon: 'RefreshCw',
+        name: '(help)/faq',
+        href: '/faq',
+        labelKey: 'settings.faq',
+        icon: 'BookOpen',
       },
       {
         name: '(settings)/donate',

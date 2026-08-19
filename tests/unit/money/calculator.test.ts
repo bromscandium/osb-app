@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import {
   appendToExpression,
+  nextBracket,
   evaluate,
   isExpression,
   tokenize,
@@ -100,5 +101,42 @@ describe('isExpression', () => {
     expect(isExpression('12')).toBe(false);
     expect(isExpression('12+3')).toBe(true);
     expect(isExpression('-12')).toBe(false);
+  });
+});
+
+describe('percent', () => {
+  it('turns the number it follows into hundredths', () => {
+    expect(appendToExpression('50', '%')).toBe('0.5');
+    expect(appendToExpression('200*15', '%')).toBe('200*0.15');
+  });
+
+  it('leaves an expression that ends on an operator alone', () => {
+    expect(appendToExpression('12+', '%')).toBe('12+');
+    expect(appendToExpression('', '%')).toBe('');
+  });
+});
+
+describe('brackets', () => {
+  it('works out what is inside them first', () => {
+    expect(evaluate('(2+3)*4')).toBe(20);
+    expect(evaluate('2+3*4')).toBe(14);
+    expect(evaluate('((1+2)*(3+4))')).toBe(21);
+  });
+
+  it('refuses a pair that never closes', () => {
+    expect(evaluate('(2+3')).toBeNull();
+    expect(evaluate('2+3)')).toBeNull();
+  });
+
+  it('offers the bracket the expression is waiting for', () => {
+    expect(nextBracket('')).toBe('(');
+    expect(nextBracket('2*')).toBe('(');
+    expect(nextBracket('(2+3')).toBe(')');
+    expect(nextBracket('(2+3)')).toBe('(');
+  });
+
+  it('appends the one it offered', () => {
+    expect(appendToExpression('2*', 'bracket')).toBe('2*(');
+    expect(appendToExpression('2*(3', 'bracket')).toBe('2*(3)');
   });
 });
