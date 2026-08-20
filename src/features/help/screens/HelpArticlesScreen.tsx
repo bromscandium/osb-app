@@ -38,8 +38,8 @@ const HelpArticlesScreen = () => {
             <Icon name={article.icon} size={20} color={theme.mutedForeground} />
 
             <View className="flex-1">
-              <Text variant="label">{article.title}</Text>
-              <Text variant="caption">{article.summary}</Text>
+              <Text variant="label">{t(article.title)}</Text>
+              <Text variant="caption">{t(article.summary)}</Text>
             </View>
 
             <Icon name="ChevronRight" size={18} color={theme.mutedForeground} />

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
 import { blocksIn } from '@/features/help/domain/markdown';
-import { HELP_SECTIONS } from '@/features/help/domain/articles';
+import english from '@/lib/i18n/locales/en.json';
 
 describe('what an article is made of', () => {
   it('reads a heading, a subheading and a paragraph apart', () => {
@@ -37,8 +37,14 @@ describe('what an article is made of', () => {
 });
 
 describe('the articles as written', () => {
-  const every = HELP_SECTIONS.flatMap((section) =>
-    section.articles.flatMap((article) => blocksIn(article.body)),
+  const faq = english.faq as unknown as Record<string, unknown>;
+
+  const every = Object.values(faq).flatMap((articles) =>
+    typeof articles === 'object' && articles !== null
+      ? Object.values(articles as Record<string, { body: string }>).flatMap(
+          (article) => blocksIn(article.body),
+        )
+      : [],
   );
 
   it('uses every shape the renderer knows', () => {

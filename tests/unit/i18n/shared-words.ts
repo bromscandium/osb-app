@@ -26,6 +26,7 @@ const WORDS = new Set([
   'Data',
   'Date',
   'Description',
+  'Drive, Dropbox, OneDrive',
   'Dropbox',
   'Export',
   'FAQ',
