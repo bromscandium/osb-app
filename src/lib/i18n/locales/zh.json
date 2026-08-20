@@ -1125,7 +1125,9 @@
     "learningStop": "停止查找",
     "unknown": "未知应用",
     "mine": "这是我的银行",
-    "synced": "已从银行同步"
+    "synced": "已从银行同步",
+    "apps": "此手机上的银行应用",
+    "noApps": "未安装我们支持的银行应用"
   },
   "cashFlow": {
     "title": "现金流",

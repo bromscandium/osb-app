@@ -14,6 +14,7 @@ import {
   institutions,
 } from '@/features/banks/domain/institutions';
 import { NoticeCatcher } from '@/features/notifications/components/NoticeCatcher';
+import { BankLinks } from '@/features/notifications/components/BankLinks';
 import { connectionListQuery } from '@/lib/db/repositories/connections';
 
 const OPEN = institutions.filter(connectableNow);
@@ -58,6 +59,8 @@ const BanksScreen = () => {
             />
           </Section>
         )}
+
+        <BankLinks />
 
         <NoticeCatcher />
       </Stack>

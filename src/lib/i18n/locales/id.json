@@ -1125,7 +1125,9 @@
     "learningStop": "Hentikan pencarian",
     "unknown": "Aplikasi tak dikenal",
     "mine": "Ini bank saya",
-    "synced": "Sudah dimasukkan dari bank"
+    "synced": "Sudah dimasukkan dari bank",
+    "apps": "Aplikasi bank di ponsel ini",
+    "noApps": "Tidak ada bank yang kami deteksi terpasang"
   },
   "cashFlow": {
     "title": "Arus kas",

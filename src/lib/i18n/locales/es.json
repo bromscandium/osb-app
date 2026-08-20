@@ -1149,7 +1149,9 @@
     "learningStop": "Dejar de buscar",
     "unknown": "Apps desconocidas",
     "mine": "Este es mi banco",
-    "synced": "Ya sincronizado desde el banco"
+    "synced": "Ya sincronizado desde el banco",
+    "apps": "Aplicaciones bancarias en este teléfono",
+    "noApps": "Ninguno de los bancos que leemos está instalado"
   },
   "cashFlow": {
     "title": "Flujo de caja",

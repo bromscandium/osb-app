@@ -1137,7 +1137,9 @@
     "learningStop": "Stop looking",
     "unknown": "Apps we do not know",
     "mine": "This is my bank",
-    "synced": "Already in from the bank"
+    "synced": "Already in from the bank",
+    "apps": "Bank apps on this phone",
+    "noApps": "None of the banks we read are installed"
   },
   "cashFlow": {
     "title": "Cash flow",

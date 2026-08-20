@@ -1149,7 +1149,9 @@
     "learningStop": "Oprește căutarea",
     "unknown": "Aplicații necunoscute",
     "mine": "Aceasta e banca mea",
-    "synced": "Deja preluat de la bancă"
+    "synced": "Deja preluat de la bancă",
+    "apps": "Aplicații bancare pe acest telefon",
+    "noApps": "Niciuna dintre băncile acceptate nu este instalată"
   },
   "cashFlow": {
     "title": "Flux de numerar",

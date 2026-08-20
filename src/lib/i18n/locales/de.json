@@ -1137,7 +1137,9 @@
     "learningStop": "Suche beenden",
     "unknown": "Unbekannte Apps",
     "mine": "Das ist meine Bank",
-    "synced": "Bereits von der Bank importiert"
+    "synced": "Bereits von der Bank importiert",
+    "apps": "Bank-Apps auf diesem Telefon",
+    "noApps": "Keine der von uns unterstützten Bank-Apps ist installiert"
   },
   "cashFlow": {
     "title": "Geldfluss",

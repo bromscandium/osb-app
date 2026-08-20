@@ -1161,7 +1161,9 @@
     "learningStop": "Zastavit hledání",
     "unknown": "Neznámé aplikace",
     "mine": "Tohle je má banka",
-    "synced": "Již staženo z banky"
+    "synced": "Již staženo z banky",
+    "apps": "Bankovní aplikace v tomto telefonu",
+    "noApps": "Žádná z podporovaných bank není nainstalována"
   },
   "cashFlow": {
     "title": "Peněžní tok",

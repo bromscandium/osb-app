@@ -1137,7 +1137,9 @@
     "learningStop": "Keresés leállítása",
     "unknown": "Ismeretlen alkalmazások",
     "mine": "Ez az én bankom",
-    "synced": "Már megérkezett a banktól"
+    "synced": "Már megérkezett a banktól",
+    "apps": "Banki alkalmazások ezen a telefonon",
+    "noApps": "Egyik támogatott bank sem van telepítve"
   },
   "cashFlow": {
     "title": "Pénzáramlás",

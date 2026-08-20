@@ -1125,7 +1125,9 @@
     "learningStop": "Dừng tìm",
     "unknown": "Ứng dụng chưa biết",
     "mine": "Đây là ngân hàng của tôi",
-    "synced": "Đã đồng bộ từ ngân hàng"
+    "synced": "Đã đồng bộ từ ngân hàng",
+    "apps": "Ứng dụng ngân hàng trên điện thoại này",
+    "noApps": "Không có ứng dụng ngân hàng nào được hỗ trợ được cài đặt"
   },
   "cashFlow": {
     "title": "Dòng tiền",

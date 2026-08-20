@@ -1161,7 +1161,9 @@
     "learningStop": "Zatrzymaj szukanie",
     "unknown": "Nieznane aplikacje",
     "mine": "To mój bank",
-    "synced": "Już pobrano z banku"
+    "synced": "Już pobrano z banku",
+    "apps": "Aplikacje bankowe na tym telefonie",
+    "noApps": "Brak zainstalowanych obsługiwanych banków"
   },
   "cashFlow": {
     "title": "Przepływ gotówki",

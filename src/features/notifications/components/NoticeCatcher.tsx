@@ -19,6 +19,7 @@ import {
   startLearning,
   stopLearning,
   takePackage,
+  noticeLinks,
 } from '@/features/notifications/domain/catcher';
 import {
   forgetNotice,
@@ -30,6 +31,10 @@ import { parseAnyNotice } from '@/lib/providers/notices/parse';
 import { noticeTemplates } from '@/lib/providers/notices/templates';
 import { syncedSinceQuery } from '@/lib/db/repositories/transactions';
 import { TWIN_WINDOW_MS, twinOf } from '@/features/notifications/domain/twin';
+import {
+  accountFor,
+  type NoticeLink,
+} from '@/features/notifications/domain/links';
 
 const SYNC_LOOKBACK_MS = 604_800_000;
 
@@ -41,6 +46,7 @@ export const NoticeCatcher = () => {
   const [known, setKnown] = useState<string[]>([]);
   const { data: caught } = useLiveQuery(noticeListQuery());
   const [since, setSince] = useState('');
+  const [links, setLinks] = useState<NoticeLink[]>([]);
   const { data: synced } = useLiveQuery(syncedSinceQuery(since));
 
   const look = useCallback(() => {
@@ -50,6 +56,7 @@ export const NoticeCatcher = () => {
 
     void armCatcher();
     void noticePackages().then(setKnown);
+    void noticeLinks().then(setLinks);
     void collectNotices();
   }, []);
 
@@ -195,6 +202,9 @@ export const NoticeCatcher = () => {
                       currency: parsed.currency,
                       payee: parsed.merchant ?? '',
                       occurredAt: parsed.occurredAt,
+                      accountId:
+                        accountFor(links, notice.packageName, parsed.card) ??
+                        '',
                     },
                   });
                 }}

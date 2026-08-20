@@ -422,7 +422,7 @@
     "increase": "글자 키우기",
     "preview": "미리보기",
     "previewHeading": "장보기",
-    "previewBody": "Silpo — 342.60 UAH",
+    "previewBody": "실포 — 342.60 UAH",
     "theme": {
       "system": "시스템 따르기",
       "light": "밝게",
@@ -1125,7 +1125,9 @@
     "learningStop": "찾기 중지",
     "unknown": "알 수 없는 앱",
     "mine": "이것이 내 은행입니다",
-    "synced": "은행에서 이미 가져옴"
+    "synced": "은행에서 이미 가져옴",
+    "apps": "이 휴대폰의 은행 앱",
+    "noApps": "지원하는 은행 앱이 설치되어 있지 않습니다"
   },
   "cashFlow": {
     "title": "현금 흐름",

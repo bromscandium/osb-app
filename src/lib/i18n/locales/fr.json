@@ -556,7 +556,7 @@
     "send": "Envoyer",
     "check": "Vérifier",
     "chatEmpty": "Dites ce que vous avez dépensé, ou demandez où c’est parti.",
-    "modeAuto": "Auto",
+    "modeAuto": "Automatique",
     "modeRead": "Lecture",
     "modeWrite": "Écriture",
     "unknownTool": "Cet outil n’existe pas",
@@ -1149,7 +1149,9 @@
     "learningStop": "Arrêter la recherche",
     "unknown": "Applications inconnues",
     "mine": "C’est ma banque",
-    "synced": "Déjà importé de la banque"
+    "synced": "Déjà importé de la banque",
+    "apps": "Applications bancaires sur cet appareil",
+    "noApps": "Aucune des banques prises en charge n'est installée"
   },
   "cashFlow": {
     "title": "Flux de trésorerie",

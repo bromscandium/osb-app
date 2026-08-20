@@ -1,4 +1,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <queries>
+    <package android:name="com.ftband.mono" />
+    <package android:name="ua.privatbank.ap24" />
+    <package android:name="ua.abank24.mobile" />
+    <package android:name="com.revolut.revolut" />
+    <package android:name="eu.tatrabanka.mtb" />
+    <package android:name="com.unicredit" />
+    <package android:name="cz.unicreditbank.mobile" />
+  </queries>
+
   <application>
     <service
       android:name="expo.modules.osbnotices.NoticeListener"

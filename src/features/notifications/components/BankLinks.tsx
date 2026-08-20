@@ -1,0 +1,135 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { PickerSheet } from '@/components/choice/PickerSheet';
+import { Section } from '@/components/rows/Section';
+import { SelectRow } from '@/components/rows/SelectRow';
+import { Text } from '@/components/ui/Text';
+import { EntityBadge } from '@/components/rows/EntityBadge';
+import { asIconName } from '@/components/icons/names';
+import {
+  installedBanks,
+  linkNotices,
+  noticeLinks,
+  unlinkNotices,
+} from '@/features/notifications/domain/catcher';
+import {
+  accountFor,
+  type NoticeLink,
+} from '@/features/notifications/domain/links';
+import { institutions } from '@/features/banks/domain/institutions';
+import { noticeTemplates } from '@/lib/providers/notices/templates';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { useLiveQuery } from '@/lib/db/live';
+
+const NONE = '#none';
+
+const institutionFor = (packageName: string): string | null =>
+  noticeTemplates.find((template) => template.packages.includes(packageName))
+    ?.institutionId ?? null;
+
+export const BankLinks = () => {
+  const { t } = useTranslation();
+  const [apps, setApps] = useState<string[]>([]);
+  const [links, setLinks] = useState<NoticeLink[]>([]);
+  const [picking, setPicking] = useState<string | null>(null);
+  const { data: accounts } = useLiveQuery(accountListQuery());
+
+  const look = useCallback(() => {
+    setApps(installedBanks());
+    void noticeLinks().then(setLinks);
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(look, 0);
+
+    return () => clearTimeout(timer);
+  }, [look]);
+
+  const named = (id: string | null): string | null =>
+    (accounts ?? []).find((account) => account.id === id)?.name ?? null;
+
+  const pick = (accountId: string) => {
+    if (!picking) return;
+
+    const done = () => {
+      setPicking(null);
+      look();
+    };
+
+    if (accountId === NONE) {
+      void unlinkNotices(picking, null).then(done);
+      return;
+    }
+
+    void linkNotices({ packageName: picking, card: null, accountId }).then(
+      done,
+    );
+  };
+
+  return (
+    <Section title={t('notices.apps')}>
+      {apps.length === 0 ? (
+        <Text variant="caption">{t('notices.noApps')}</Text>
+      ) : (
+        <View>
+          {apps.map((packageName) => {
+            const id = institutionFor(packageName);
+            const bank = institutions.find((one) => one.id === id) ?? null;
+            const linked = named(accountFor(links, packageName, null));
+
+            return (
+              <SelectRow
+                key={packageName}
+                name={bank?.name ?? packageName}
+                subtitle={packageName}
+                leading={
+                  <EntityBadge
+                    name={bank?.name ?? packageName}
+                    icon={asIconName(bank?.icon ?? null)}
+                    color={null}
+                    fallback="Landmark"
+                    size={32}
+                  />
+                }
+                trailing={linked ?? t('transactions.account')}
+                onPress={() => setPicking(packageName)}
+              />
+            );
+          })}
+        </View>
+      )}
+
+      <PickerSheet
+        visible={picking !== null}
+        label={t('transactions.account')}
+        sections={[
+          {
+            key: 'none',
+            title: t('common.clear'),
+            data: [{ value: NONE, label: t('common.none') }],
+          },
+          {
+            key: 'accounts',
+            title: t('tabs.accounts'),
+            data: (accounts ?? [])
+              .filter((account) => !account.archived)
+              .map((account) => ({
+                value: account.id,
+                label: account.name,
+                hint: account.currency,
+                icon: account.icon,
+                color: account.color,
+              })),
+          },
+        ]}
+        value={picking ? accountFor(links, picking, null) : null}
+        fallbackIcon="Wallet"
+        searchPlaceholder={t('common.search')}
+        onChange={pick}
+        onClose={() => setPicking(null)}
+      />
+    </Section>
+  );
+};

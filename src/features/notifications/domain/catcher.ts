@@ -6,12 +6,20 @@ import {
   noticesGranted,
   openNoticeSettings,
   watchNoticesFrom,
+  installedApps,
 } from '@modules/osb-notices';
 
 import { keepNotices } from '@/lib/db/repositories/notices';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import { noticeTemplates } from '@/lib/providers/notices/templates';
 import { normaliseToIso } from '@/lib/time';
+import {
+  readLinks,
+  withLink,
+  withoutLink,
+  writeLinks,
+  type NoticeLink,
+} from '@/features/notifications/domain/links';
 
 const OWN_PACKAGES = 'notices.packages';
 
@@ -81,4 +89,28 @@ export const collectNotices = async (): Promise<number> => {
     }));
 
   return keepNotices(rows);
+};
+
+const OWN_LINKS = 'notices.links';
+
+export const installedBanks = (): string[] => installedApps(builtInPackages());
+
+export const noticeLinks = async (): Promise<NoticeLink[]> =>
+  readLinks(await readSetting(OWN_LINKS));
+
+export const linkNotices = async (link: NoticeLink): Promise<void> => {
+  await writeSetting(
+    OWN_LINKS,
+    writeLinks(withLink(await noticeLinks(), link)),
+  );
+};
+
+export const unlinkNotices = async (
+  packageName: string,
+  card: string | null,
+): Promise<void> => {
+  await writeSetting(
+    OWN_LINKS,
+    writeLinks(withoutLink(await noticeLinks(), packageName, card)),
+  );
 };

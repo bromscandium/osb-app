@@ -1137,7 +1137,9 @@
     "learningStop": "Aramayı durdur",
     "unknown": "Bilinmeyen uygulamalar",
     "mine": "Bu benim bankam",
-    "synced": "Bankadan zaten içe aktarıldı"
+    "synced": "Bankadan zaten içe aktarıldı",
+    "apps": "Bu telefondaki banka uygulamaları",
+    "noApps": "Okuduğumuz bankalardan hiçbiri yüklü değil"
   },
   "cashFlow": {
     "title": "Nakit akışı",

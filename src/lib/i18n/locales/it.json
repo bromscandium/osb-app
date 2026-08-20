@@ -1149,7 +1149,9 @@
     "learningStop": "Ferma la ricerca",
     "unknown": "App sconosciute",
     "mine": "Questa è la mia banca",
-    "synced": "Già importato dalla banca"
+    "synced": "Già importato dalla banca",
+    "apps": "App bancarie su questo telefono",
+    "noApps": "Nessuna delle banche supportate è installata"
   },
   "cashFlow": {
     "title": "Flusso di cassa",

@@ -36,6 +36,15 @@ class OsbNoticesModule : Module() {
       true
     }
 
+    Function("installed") { packages: List<String> ->
+      val context = appContext.reactContext ?: return@Function emptyList<String>()
+      val manager = context.packageManager
+
+      packages.filter { name ->
+        runCatching { manager.getPackageInfo(name, 0) }.isSuccess
+      }
+    }
+
     Function("watched") {
       val context = appContext.reactContext ?: return@Function emptyList<String>()
 
