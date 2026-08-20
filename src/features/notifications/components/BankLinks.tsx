@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { PickerSheet } from '@/components/choice/PickerSheet';
+import { Segmented } from '@/components/choice/Segmented';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Text } from '@/components/ui/Text';
@@ -24,6 +25,7 @@ import {
   type Holding,
 } from '@/features/banks/domain/institutions';
 import { noticeTemplates } from '@/lib/providers/notices/templates';
+import type { TranslationKey } from '@/lib/i18n/keys';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveQuery } from '@/lib/db/live';
 
@@ -33,15 +35,22 @@ const institutionFor = (packageName: string): string | null =>
   noticeTemplates.find((template) => template.packages.includes(packageName))
     ?.institutionId ?? null;
 
-interface Props {
+interface Kind {
   holds: Holding;
+  labelKey: TranslationKey;
 }
 
-export const BankLinks = ({ holds }: Props) => {
+const KINDS: readonly Kind[] = [
+  { holds: 'bank', labelKey: 'connections.banksTab' },
+  { holds: 'crypto', labelKey: 'connections.cryptosTab' },
+];
+
+export const BankLinks = () => {
   const { t } = useTranslation();
   const [apps, setApps] = useState<string[]>([]);
   const [links, setLinks] = useState<NoticeLink[]>([]);
   const [picking, setPicking] = useState<string | null>(null);
+  const [holds, setHolds] = useState<Holding>('bank');
   const { data: accounts } = useLiveQuery(accountListQuery());
 
   const look = useCallback(() => {
@@ -55,9 +64,17 @@ export const BankLinks = ({ holds }: Props) => {
     return () => clearTimeout(timer);
   }, [look]);
 
-  const mine = apps.filter(
-    (packageName) => holdingOf(institutionFor(packageName)) === holds,
-  );
+  const held = (kind: Holding): string[] =>
+    apps.filter(
+      (packageName) => holdingOf(institutionFor(packageName)) === kind,
+    );
+
+  const there = KINDS.filter((kind) => held(kind.holds).length > 0);
+  const showing = there.some((kind) => kind.holds === holds)
+    ? holds
+    : (there[0]?.holds ?? 'bank');
+
+  const mine = held(showing);
 
   const named = (id: string | null): string | null =>
     (accounts ?? []).find((account) => account.id === id)?.name ?? null;
@@ -81,18 +98,23 @@ export const BankLinks = ({ holds }: Props) => {
   };
 
   return (
-    <Section
-      title={
-        holds === 'crypto'
-          ? t('connections.cryptosTab')
-          : t('connections.banksTab')
-      }
-    >
+    <Section title={t('notices.apps')}>
+      {there.length > 1 ? (
+        <Segmented
+          value={showing}
+          onChange={setHolds}
+          options={there.map((kind) => ({
+            value: kind.holds,
+            label: t(kind.labelKey),
+          }))}
+        />
+      ) : null}
+
       {mine.length === 0 ? (
         <Text variant="caption">{t('notices.noApps')}</Text>
       ) : (
         <View>
-          {mine.map((packageName) => {
+          {mine.map((packageName, at) => {
             const id = institutionFor(packageName);
             const bank = institutions.find((one) => one.id === id) ?? null;
             const linked = named(accountFor(links, packageName, null));
@@ -112,6 +134,7 @@ export const BankLinks = ({ holds }: Props) => {
                   />
                 }
                 trailing={linked ?? t('transactions.account')}
+                divided={at < mine.length - 1}
                 onPress={() => setPicking(packageName)}
               />
             );

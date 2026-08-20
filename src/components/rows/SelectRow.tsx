@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
+import { cn } from '@/lib/cn';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
   trailing?: string | null;
   leading?: React.ReactNode;
   selected?: boolean;
+  divided?: boolean;
   onPress: () => void;
 }
 
@@ -20,6 +22,7 @@ export const SelectRow = ({
   trailing,
   leading,
   selected = false,
+  divided = true,
   onPress,
 }: Props) => {
   const theme = useTheme();
@@ -30,7 +33,11 @@ export const SelectRow = ({
       accessibilityLabel={name}
       accessibilityState={{ selected }}
       onPress={onPress}
-      className={`flex-row items-center border-b border-border py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
+      className={cn(
+        'flex-row items-center py-3 active:opacity-70',
+        divided && 'border-b border-border',
+        LAYOUT.inlineGap,
+      )}
     >
       {leading}
 

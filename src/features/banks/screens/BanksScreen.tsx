@@ -1,9 +1,7 @@
 import { useLiveQuery } from '@/lib/db/live';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { Segmented } from '@/components/choice/Segmented';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
@@ -22,47 +20,37 @@ const OPEN = institutions.filter(connectableNow);
 const BanksScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const [chosen, setChosen] = useState(OPEN[0]?.id ?? '');
 
   const { data: connections } = useLiveQuery(connectionListQuery());
 
-  const institution = OPEN.find((one) => one.id === chosen) ?? OPEN[0] ?? null;
-
-  const connection = (connections ?? []).find(
-    (row) => row.institutionId === institution?.id,
-  );
+  const connectionFor = (institutionId: string) =>
+    (connections ?? []).find((row) => row.institutionId === institutionId) ??
+    null;
 
   return (
-    <DrawerScreen
-      scroll
-      title={t('tabs.banks')}
-      headerBelow={
-        <Segmented
-          value={institution?.id ?? ''}
-          onChange={setChosen}
-          options={OPEN.map((one) => ({ value: one.id, label: one.name }))}
-        />
-      }
-    >
+    <DrawerScreen scroll title={t('tabs.banks')}>
       <Stack>
-        {connection ? (
-          <ConnectionCard key={connection.id} connection={connection} />
-        ) : (
-          <Section
-            title={institution?.name ?? t('connections.banksTitle')}
-            hint={t('connections.emptyHint')}
-          >
-            <Button
-              variant="outline"
-              label={t('connections.add')}
-              onPress={() => router.push('/api-keys')}
-            />
-          </Section>
-        )}
+        {OPEN.map((institution) => {
+          const connection = connectionFor(institution.id);
 
-        <BankLinks holds="bank" />
+          return connection ? (
+            <ConnectionCard key={connection.id} connection={connection} />
+          ) : (
+            <Section
+              key={institution.id}
+              title={institution.name}
+              hint={t('connections.emptyHint')}
+            >
+              <Button
+                variant="outline"
+                label={t('connections.add')}
+                onPress={() => router.push('/api-keys')}
+              />
+            </Section>
+          );
+        })}
 
-        <BankLinks holds="crypto" />
+        <BankLinks />
 
         <NoticeCatcher />
       </Stack>
