@@ -46,3 +46,6 @@ DECISIONS.md
 
 # --- personal Claude Code overrides ---
 .claude/settings.local.json
+
+# --- gradle output of the local modules ---
+modules/*/android/build/
