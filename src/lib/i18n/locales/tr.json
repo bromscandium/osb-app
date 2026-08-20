@@ -1009,6 +1009,38 @@
         "summary": "Uygulamayı açmadan kayıt yapmanın iki yolu.",
         "body": "Çoğu işlem gerçekleştikten sonraki otuz saniye içinde kaydedilir; bundan uzun sürenler ise asla kaydedilmeyen işlemlerdir.\n\n---\n\n## Widget\n\nAna ekranda tek bir düğme. Formu doğrudan açar; arkadan bakıldığında okunabilecek bakiye, rakam veya başka bir şey içermez.\n\n## Besteci\n\nFormun altında mikrofon ve gönder düğmesi içeren bir giriş alanı. Ne olduğunu söyleyin veya yazın — *kartla 45'e kahve* — alanlar kontrol etmeniz için otomatik olarak doldurulur. Asistanın değişikliklerinin otomatik olarak onaylanmasını istemediğiniz sürece siz kaydedene kadar hiçbir şey kaydedilmez.\n\n## Ses\n\nMikrofon kayıt yapar ve kayıt, sohbeti yanıtlayan sağlayıcı tarafından metne dönüştürülür. Cihazın kendi tanıma aracı kullanılmaz: çoğu telefonda Türkçe desteği yoktur ve bunu söylemek yerine hata verir.\n\n> Her iki giriş de kilide uyar. Uygulama kilitliyse önce PIN istenir."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "İşlem nasıl yazılır",
+        "summary": "Artı düğmesi, dört alan, gerisi gerekirse.",
+        "body": "İşlem listesinin altındaki **artı** formu açar. Zorunlu olan tek şey tutardır.\n\n---\n\n## Önemli olan dört alan\n\n1. **Tutar.** Klavye bir hesap makinesidir: `12+8`, `340/2`, `(50+30)*0.9` yaz, sonuçta sayıya oturur. İşareti alanın içindeki **−/+** düğmesi verir, yazılan eksi değil.\n2. **Tür.** Gider, gelir ya da transfer, üstte. Transfer ikinci hesabı sorar; para birimleri farklıysa gerçekte ne kadar geldiğini de.\n3. **Hesap.** Paranın çıktığı yer. En son kullandığında kalır.\n4. **Kategori.** Neydi bu. Raporlar yalnızca buna dayanır.\n\n## Gerekince elinin altında olanlar\n\n- **Kalem** — ne aldığın, kendi sözlerinle. Daha önce kullandığın birini yaz, formun geri kalanı geçen seferki gibi dolar.\n- **Alıcı** — kime ödendiği.\n- **Etiketler** — sonra süzmek isteyeceğin her şey.\n- **Bir fotoğraf** — ataç fişi ekler.\n- **Bölme** — tutarı parçalara ayırır; her parçanın kendi kategorisi ve hesabı olur.\n\n## Daha hızlı girişler\n\nAna ekrandaki widget aynı formu açar. Formun altında mikrofonlu bir alan var: *kahve 45 kartla* de ya da yaz, asistan alanları doldursun, sen kontrol et.\n\n> İşlemi düzenlemek aynı ekrandır. Yazdığın hiçbir şey, yeniden açtığın için kaybolmaz."
+      },
+      "accounts": {
+        "title": "Hesap nasıl eklenir",
+        "summary": "Ad, tür, para birimi ve bugün içinde ne olduğu.",
+        "body": "Hesaplar menüde **Accounts** altında durur; o ekranın altındaki artı yenisini ekler.\n\n---\n\n## Neleri sorar\n\n- **Ad.** Kendi dediğin gibi: *Nakit*, *Siyah kart*, *Birikim*.\n- **Tür.** Nakit, vadesiz hesap, kart, birikim, kredi — tür, paranın harcanabilir sayılıp sayılmadığına ve varlık mı borç mu olduğuna karar verir.\n- **Para birimi.** Hesabın kendisinin tuttuğu birim. Başka birimdeki işlem iki sayıyı da taşır.\n- **Açılış bakiyesi.** Başladığın gün içinde olan. Kredi kartında borcun, eksi işaretiyle.\n\n## Kendine ait bir görünüm\n\nBir simge ve bir renk; hesap sekiz başkasının arasında tanınsın diye. İkisi de isteğe bağlı, ikisi de sonradan değişir.\n\n## Türler senindir\n\nTürlerin kendisi ayrı bir ekranda yeniden adlandırılır, eklenir ve silinir. Silme, hesaplarının nereye gideceğini sorar; onları türsüz bırakmaz.\n\n> Kullanmayı bıraktığın hesap **arşivlenir**, silinmez: seçim listelerinden çıkar, geçmişini korur. Silmek işlemlerini de götürür."
+      },
+      "categories": {
+        "title": "Kategoriler nasıl kurulur",
+        "summary": "İstediğin kadar derin bir ağaç, ve her raporu o belirler.",
+        "body": "Raporların kurulduğu tek şey kategorilerdir; on dakikayı hak ederler.\n\n---\n\n## Ağaç, liste değil\n\nBir kategori bir başkasının altında durabilir: *Yemek › Market*, *Yemek › Restoran*. Rapor hem ebeveyni hem çocuğu okur; yemeğe tek sayı olarak da, parçalar hâlinde de bakabilirsin.\n\n## Gider mi, gelir mi\n\nHer kategori ikisinden biridir ve bu hiç değişmez. İade bir gelir kategorisi değildir: gider kategorisine geri dönen paradır ve bunu tutarın işareti söyler.\n\n## Listeyi kısa tutmak\n\nHiç süzmediğin bir kategori, her işlemde sana fazladan bir dokunuşa mal olur. Onla başla. Ancak rapordaki bir sayı, gerçekten sorduğun soru için fazla kaba kalıyorsa böl.\n\n## Simge ve renk\n\nİkisi de isteğe bağlı. İkisi de olmayan kategori kendi adından çizilir, her seferinde aynı renkte; liste yine de okunur kalır.\n\n> Kategoriyi silmek işlemlerini yerinde bırakır, kategorisiz. Hiçbir şey kaybolmaz; bir sonraki raporda sınıflandırılmamış olarak görünürler."
+      },
+      "tags": {
+        "title": "Etiketler, alıcılar ve kalemler",
+        "summary": "Sen yazdıkça kendi kendine dolan üç liste.",
+        "body": "Formun üç alanı kendi listesini tutar ve üçü de kullanıldıkça büyür.\n\n---\n\n## Alıcılar\n\nDükkân ya da kişi. Bir kez yazılır, sonra önerilir. **Payees** ekranı her birinin sana neye mal olduğunu gösterir ve birini her yerde bir anda yeniden adlandırır.\n\n## Etiketler\n\nKategorinin yanıtlamadığı her şey: bir tatil, bir tadilat, masrafı paylaştığın kişi. Bir işlem birkaçını taşır. **Tags** ekranı hangisinin ne sıklıkta kullanıldığını sayar, süzgeç de onları bulur.\n\n## Kalemler\n\nAslında ne aldığın. Daha önce kullandığın birini yaz, işlemin geri kalanı geçen seferden dolar — tutar, hesap, kategori ve alıcı. Kalemi yazmaya değmesinin sebebi bu.\n\n---\n\n> Üçünden hiçbiri zorunlu değil. Aynı türden dördüncü işlem altı yerine iki dokunuşa mal olsun diye varlar."
+      },
+      "appearance": {
+        "title": "Görünüm nasıl ayarlanır",
+        "summary": "Tema, vurgu, doygunluk, yüzey ve okunur kalan renkler.",
+        "body": "Görünümle ilgili her şey **Appearance** altındadır ve her değişiklik denetimlerin üstündeki önizlemede hemen görünür.\n\n---\n\n## Tema\n\nAçık, koyu ya da telefonun yaptığı. Üçü de baştan çizilmiştir: koyu, açığın üstüne konmuş bir filtre değildir.\n\n## Vurgu\n\nOn dört renk ya da tekerlekten kendi tonun. Vurgu düğmelere, işaretlere ve yüzeylerin alt tonuna karar verir.\n\n## Doygunluk ve yüzey\n\n- **Doygunluk** — canlı, olağan ya da kısık: renkler ne kadar yüksek sesle konuşuyor.\n- **Yüzey** — tonlu, vurgunun tonunu izler; tek renkli siyah ile griyi tutar ve rengi yalnızca bir anlamı olduğu yerde bırakır: tutarlar ve denetimler.\n\n## Renk görüşü\n\nDöteranopi, protanopi, tritanopi ve akromatopsi; gelir, gider ve transfer renklerini ayırt edilebilir kalan bir takımla değiştirir. Akromatopsi rengi yüzeylerden de kaldırır.\n\n## Yazı boyutu\n\nAndroid'in erişilebilirlik ayarını izler ya da burada ayrıca ayarlanır.\n\n> Alttaki sekmeler de ayarlanabilir: hangi beş ekranın orada duracağı senin seçimin."
+      },
+      "security": {
+        "title": "Nasıl kilitlenir",
+        "summary": "PIN, biyometri, anahtarlar için bir kasa ve mühürlü kopyalar.",
+        "body": "Güvenlik tek bir ekrandır ve dört ayrı şeyi taşır.\n\n---\n\n## Uygulama kilidi\n\nBir PIN ve istersen telefonun biyometrisi. Açılışta sorulur. Kilidi açık telefonunu elinde tutan kişinin defterini okumasını engeller.\n\n## Widget kilidi\n\nAna ekrandan işlem eklemek önce PIN isteyebilir. Uygulama kilidi yokken açılamaz: sorulacak bir şey olmazdı.\n\n## Kasa\n\nAPI anahtarları ve banka jetonları veritabanında değildir. Telefonun güvenli deposunda dururlar ve uygulama kilitli olduklarını açıkça söyler, başka türlü başarısız olmaz.\n\n## Mühürlü kopyalar\n\nPIN'den ayrı bir yedek parolası, her kopyayı uygulamadan çıkmadan önce şifreler. Cepteki telefon için altı hane yeter; buluttaki dosya gerçek bir parola ister.\n\n---\n\n> Ne hesap var ne sunucu. Buradaki hiçbir şey veriyi bizden korumaz, çünkü veri hiçbir zaman bizde olmaz: telefonu ve yazdığı dosyaları korur."
+      }
     }
   },
   "payees": {
@@ -1141,7 +1173,10 @@
     "mine": "Bu benim bankam",
     "synced": "Bankadan zaten içe aktarıldı",
     "apps": "Bu telefondaki banka uygulamaları",
-    "noApps": "Okuduğumuz bankalardan hiçbiri yüklü değil"
+    "noApps": "Okuduğumuz bankalardan hiçbiri yüklü değil",
+    "custom": "Özel",
+    "clearAll": "Tüm bildirimleri temizle",
+    "cleared": "Bildirimler temizlendi"
   },
   "cashFlow": {
     "title": "Nakit akışı",

@@ -1009,6 +1009,38 @@
         "summary": "Two ways to record something without opening the app.",
         "body": "Most transactions are written in the thirty seconds after they happen, and anything longer than that is a transaction that never gets written.\n\n---\n\n## The widget\n\nOne button on the home screen. It opens the form, ready, with nothing else on it — no balances, no figures, nothing readable over your shoulder.\n\n## The composer\n\nUnder the form, an input with a microphone and a send button. Say or type what happened — *coffee 45 by card* — and the fields fill in for you to check. Nothing is saved until you save it, unless you asked for the assistant's changes to be confirmed automatically.\n\n## Voice\n\nThe microphone records, and the recording is transcribed by the same vendor that answers the chat. The device's own recogniser is not used: it has no Ukrainian on most phones and fails with an error rather than saying so.\n\n> Both entrances respect the lock. If the app is locked, the PIN comes first."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Writing a transaction",
+        "summary": "The plus button, four fields, and everything else optional.",
+        "body": "The **plus** at the foot of the transaction list opens the form. Nothing on it is required except an amount.\n\n---\n\n## The four that matter\n\n1. **The amount.** The keypad is a calculator: type `12+8`, `340/2`, `(50+30)*0.9`, and it settles on the figure. The sign is set by the **−/+** button inside the field, not by typing a minus.\n2. **The type.** Expense, income or transfer, across the top. A transfer asks for a second account and, when the currencies differ, for what actually arrived.\n3. **The account.** Where the money moved. It stays on the last one you used.\n4. **The category.** What it was. Reports are built on this and nothing else.\n\n## What is there when you need it\n\n- **Item** — what you bought, in your own words. Type one you have used before and the rest of the form fills in from the last time.\n- **Payee** — who was paid.\n- **Tags** — anything you will want to filter by later.\n- **A photo** — the paperclip attaches a receipt.\n- **Split** — divides the amount into parts, each with its own category and account.\n\n## Faster ways in\n\nThe widget on the home screen opens this same form. Under the form there is an input with a microphone: say or type *coffee 45 by card* and the assistant fills the fields for you to check.\n\n> Editing a transaction is the same screen. Nothing you wrote is lost by opening it again."
+      },
+      "accounts": {
+        "title": "Adding an account",
+        "summary": "A name, a type, a currency, and what is in it today.",
+        "body": "Accounts live under **Accounts** in the menu, and the plus at the foot of that screen adds one.\n\n---\n\n## What it asks\n\n- **Name.** Whatever you call it: *Cash*, *Black card*, *Savings*.\n- **Type.** Cash, current account, card, savings, loan — the type decides whether the money counts as spendable and whether it is an asset or a debt.\n- **Currency.** The currency the account itself holds. A transaction in another currency keeps both figures.\n- **Opening balance.** What is in it on the day you start. For a credit card, what you owe, as a negative figure.\n\n## Its own look\n\nAn icon and a colour, so the account is recognisable in a list of eight. Both are optional and both can be changed later.\n\n## Types are yours\n\nThe types themselves can be renamed, added to and deleted on their own screen. Deleting one asks where its accounts should go rather than leaving them without a type.\n\n> An account you stop using is **archived**, not deleted: it leaves the pickers and keeps its history. Deleting takes its transactions with it."
+      },
+      "categories": {
+        "title": "Building your categories",
+        "summary": "A tree, as deep as you like, and it decides every report.",
+        "body": "Categories are the only thing reports are built from, so they are worth ten minutes.\n\n---\n\n## A tree, not a list\n\nA category can sit under another: *Food › Groceries*, *Food › Restaurant*. Reports read the parent and the child both, so you can look at food as one figure or at the parts.\n\n## Expense or income\n\nEvery category is one or the other, and it never changes. A refund is not an income category — it is money arriving in an expense category, and the sign of the amount says so.\n\n## Keeping it small\n\nA category you never filter by is a category that costs you a tap on every transaction. Start with ten. Split one only when a figure in a report is too coarse to answer a question you actually asked.\n\n## Icon and colour\n\nBoth are optional. A category with neither is drawn from its name, in the same colour every time, so the list stays readable either way.\n\n> Deleting a category leaves its transactions in place, without a category. Nothing is lost, and they show up in the next report as uncategorised."
+      },
+      "tags": {
+        "title": "Tags, payees and items",
+        "summary": "Three lists that fill themselves in as you write.",
+        "body": "Three of the fields on the form keep lists of their own, and all three grow by being used.\n\n---\n\n## Payees\n\nThe shop or the person. Written once, offered afterwards. The **Payees** screen shows what each has cost you, and lets you rename one everywhere at once.\n\n## Tags\n\nAnything a category cannot answer: a holiday, a renovation, a person you share costs with. A transaction can carry several. The **Tags** screen counts how often each is used, and a filter finds them.\n\n## Items\n\nWhat you actually bought. Typing one you have used before fills the rest of the transaction from the last time you wrote it — amount, account, category and payee — which is why an item is worth writing.\n\n---\n\n> None of the three is required. They exist so that the fourth transaction of a kind takes two taps instead of six."
+      },
+      "appearance": {
+        "title": "Making it look right",
+        "summary": "Theme, accent, saturation, surface, and colours that stay readable.",
+        "body": "Everything about the look lives under **Appearance**, and every change is visible on the preview above the controls.\n\n---\n\n## Theme\n\nLight, dark, or whatever the phone is doing. All three are fully drawn — dark is not a filter over light.\n\n## Accent\n\nFourteen colours, or your own hue from the wheel. The accent decides the buttons, the marks and the tint of the surfaces.\n\n## Saturation and surface\n\n- **Saturation** — vivid, normal or muted, for how loud the colours are.\n- **Surface** — tinted follows the accent hue, monochrome keeps black and grey and leaves colour only where it means something: amounts and controls.\n\n## Colour vision\n\nDeuteranopia, protanopia, tritanopia and achromatopsia each replace the income, expense and transfer colours with a set that stays distinguishable. Achromatopsia drops colour from the surfaces entirely.\n\n## Text size\n\nFollows the size set in Android's accessibility settings, or is set here on its own.\n\n> The bottom tabs are configurable too: which five screens sit there is your choice."
+      },
+      "security": {
+        "title": "Locking it down",
+        "summary": "A PIN, biometrics, a vault for keys, and sealed backups.",
+        "body": "Security is one screen, and it holds four separate things.\n\n---\n\n## The app lock\n\nA PIN, and the phone's own biometrics if you want them. Asked for when the app opens. It stops the person holding your unlocked phone from reading your ledger.\n\n## The widget lock\n\nAdding a transaction from the home screen can require the PIN first. It cannot be turned on before an app lock exists, since there would be nothing to ask for.\n\n## The vault\n\nAPI keys and bank tokens are not in the database. They live in the phone's secure storage, and the app says plainly when they are locked rather than failing some other way.\n\n## Sealed backups\n\nA backup password of its own, separate from the PIN, encrypts every copy before it leaves the app. Six digits are enough for a phone in your pocket; a file in a cloud folder needs a real password.\n\n---\n\n> There is no account and no server. Nothing here protects data from us, because we never have it — it protects a phone and the files it writes."
+      }
     }
   },
   "payees": {
@@ -1141,7 +1173,10 @@
     "mine": "This is my bank",
     "synced": "Already in from the bank",
     "apps": "Bank apps on this phone",
-    "noApps": "None of the banks we read are installed"
+    "noApps": "None of the banks we read are installed",
+    "custom": "Custom",
+    "clearAll": "Clear all notifications",
+    "cleared": "Notifications cleared"
   },
   "cashFlow": {
     "title": "Cash flow",

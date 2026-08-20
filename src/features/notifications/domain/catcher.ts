@@ -114,3 +114,21 @@ export const unlinkNotices = async (
     writeLinks(withoutLink(await noticeLinks(), packageName, card)),
   );
 };
+
+export const dropPackage = async (packageName: string): Promise<void> => {
+  const held = await ownPackages();
+
+  await writeSetting(
+    OWN_PACKAGES,
+    JSON.stringify(held.filter((one) => one !== packageName)),
+  );
+
+  await writeSetting(
+    OWN_LINKS,
+    writeLinks(
+      (await noticeLinks()).filter((link) => link.packageName !== packageName),
+    ),
+  );
+
+  await armCatcher();
+};

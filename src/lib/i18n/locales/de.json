@@ -199,7 +199,7 @@
     "unaccounted": "Nicht zugeordnet",
     "types": {
       "cash": "Bargeld",
-      "bank": "Bank",
+      "bank": "Bankkonto",
       "savings": "Sparen",
       "card": "Karte",
       "loans": "Kredite",
@@ -1009,6 +1009,38 @@
         "summary": "Zwei Wege, etwas aufzuzeichnen, ohne die App zu öffnen.",
         "body": "Die meisten Transaktionen werden in den dreißig Sekunden nach ihrem Stattfinden aufgeschrieben, und alles, was länger dauert, ist eine Transaktion, die nie aufgeschrieben wird.\n\n---\n\n## Das Widget\n\nEine Schaltfläche auf dem Startbildschirm. Sie öffnet das Formular, bereit, ohne alles andere — keine Salden, keine Zahlen, nichts Lesbares über Ihre Schulter hinweg.\n\n## Der Komposer\n\nUnter dem Formular eine Eingabe mit einem Mikrofon und einer Senden-Schaltfläche. Sprechen oder tippen Sie, was passiert ist — *Kaffee 45 mit Karte* — und die Felder füllen sich zur Überprüfung aus. Es wird nichts gespeichert, es sei denn, Sie haben darum gebeten, dass die Änderungen des Assistenten automatisch bestätigt werden.\n\n## Sprache\n\nDas Mikrofon nimmt auf, und die Aufnahme wird von demselben Anbieter transkribiert, der auch den Chat beantwortet. Die eigene Spracherkennung des Geräts wird nicht verwendet: Sie hat auf den meisten Telefonen kein Ukrainisch und schlägt mit einem Fehler fehl, anstatt dies mitzuteilen.\n\n> Beide Zugänge respektieren die Sperre. Wenn die App gesperrt ist, kommt die PIN zuerst."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Eine Buchung erfassen",
+        "summary": "Das Plus, vier Felder, der Rest nach Bedarf.",
+        "body": "Das **Plus** am Fuß der Buchungsliste öffnet das Formular. Pflicht ist darin nur der Betrag.\n\n---\n\n## Die vier Felder, auf die es ankommt\n\n1. **Der Betrag.** Die Tastatur ist ein Rechner: schreibe `12+8`, `340/2`, `(50+30)*0.9`, und sie kommt zur Zahl. Das Vorzeichen setzt die Taste **−/+** im Feld, nicht ein getipptes Minus.\n2. **Die Art.** Ausgabe, Einnahme oder Umbuchung, oben. Eine Umbuchung fragt nach dem zweiten Konto und, wenn die Währungen sich unterscheiden, danach, was tatsächlich ankam.\n3. **Das Konto.** Woher das Geld ging. Es bleibt auf dem zuletzt benutzten.\n4. **Die Kategorie.** Was es war. Auswertungen stehen allein darauf.\n\n## Was bereitliegt, wenn du es brauchst\n\n- **Position** — was du gekauft hast, in deinen Worten. Schreibe eine, die du schon benutzt hast, und der Rest füllt sich wie beim letzten Mal.\n- **Empfänger** — an wen gezahlt wurde.\n- **Schlagwörter** — alles, wonach du später filtern willst.\n- **Ein Foto** — die Büroklammer heftet den Beleg an.\n- **Aufteilung** — teilt den Betrag in Teile, jeder mit eigener Kategorie und eigenem Konto.\n\n## Schnellere Wege hinein\n\nDas Widget auf dem Startbildschirm öffnet dasselbe Formular. Unter dem Formular liegt ein Feld mit Mikrofon: sage oder tippe *Kaffee 45 mit Karte*, und der Assistent füllt die Felder, du prüfst sie.\n\n> Eine Buchung zu ändern ist derselbe Bildschirm. Nichts Geschriebenes geht verloren, weil du sie noch einmal öffnest."
+      },
+      "accounts": {
+        "title": "Ein Konto anlegen",
+        "summary": "Name, Art, Währung und was heute darauf liegt.",
+        "body": "Konten liegen im Menü unter **Accounts**, und das Plus am Fuß dieses Bildschirms legt eines an.\n\n---\n\n## Was gefragt wird\n\n- **Name.** Wie du es selbst nennst: *Bargeld*, *Schwarze Karte*, *Erspartes*.\n- **Art.** Bargeld, Girokonto, Karte, Sparkonto, Kredit — die Art entscheidet, ob das Geld als verfügbar zählt und ob es Vermögen oder Schuld ist.\n- **Währung.** Die, die das Konto selbst hält. Eine Buchung in anderer Währung trägt beide Zahlen.\n- **Anfangsbestand.** Was an dem Tag darauf liegt, an dem du beginnst. Bei einer Kreditkarte das, was du schuldest, als negative Zahl.\n\n## Ein eigenes Aussehen\n\nSymbol und Farbe, damit das Konto unter acht anderen erkennbar bleibt. Beides ist freiwillig und beides später änderbar.\n\n## Die Arten gehören dir\n\nDie Arten selbst lassen sich umbenennen, ergänzen und löschen, auf einem eigenen Bildschirm. Das Löschen fragt, wohin ihre Konten sollen, statt sie ohne Art zurückzulassen.\n\n> Ein Konto, das du nicht mehr benutzt, wird **archiviert**, nicht gelöscht: es verschwindet aus den Auswahlen und behält seine Geschichte. Löschen nimmt seine Buchungen mit."
+      },
+      "categories": {
+        "title": "Kategorien aufbauen",
+        "summary": "Ein Baum, so tief du willst, und er entscheidet jede Auswertung.",
+        "body": "Kategorien sind das Einzige, worauf Auswertungen aufbauen, also lohnen sich zehn Minuten dafür.\n\n---\n\n## Ein Baum, keine Liste\n\nEine Kategorie kann unter einer anderen stehen: *Essen › Lebensmittel*, *Essen › Restaurant*. Die Auswertung liest Elternteil und Kind, also lässt sich Essen als eine Zahl oder in Teilen lesen.\n\n## Ausgabe oder Einnahme\n\nJede Kategorie ist das eine oder das andere, und das ändert sich nie. Eine Erstattung ist keine Einnahmekategorie — es ist Geld, das in eine Ausgabekategorie zurückkam, und das Vorzeichen sagt es.\n\n## Die Liste klein halten\n\nEine Kategorie, nach der du nie gefiltert hast, kostet dich bei jeder Buchung einen Tipp. Fange mit zehn an. Teile erst, wenn eine Zahl in der Auswertung zu grob für eine Frage ist, die du wirklich gestellt hast.\n\n## Symbol und Farbe\n\nBeides freiwillig. Eine Kategorie ohne beides wird aus ihrem Namen gezeichnet, jedes Mal in derselben Farbe, damit die Liste so oder so lesbar bleibt.\n\n> Eine gelöschte Kategorie lässt ihre Buchungen stehen, nur ohne Kategorie. Nichts geht verloren, und in der nächsten Auswertung erscheinen sie als nicht zugeordnet."
+      },
+      "tags": {
+        "title": "Schlagwörter, Empfänger und Positionen",
+        "summary": "Drei Listen, die sich beim Schreiben von selbst füllen.",
+        "body": "Drei Felder des Formulars führen eigene Listen, und alle drei wachsen dadurch, dass sie benutzt werden.\n\n---\n\n## Empfänger\n\nDer Laden oder die Person. Einmal geschrieben, danach vorgeschlagen. Der Bildschirm **Payees** zeigt, was dich jeder gekostet hat, und benennt einen überall auf einmal um.\n\n## Schlagwörter\n\nAlles, was eine Kategorie nicht beantwortet: ein Urlaub, ein Umbau, eine Person, mit der du Kosten teilst. Eine Buchung trägt mehrere. Der Bildschirm **Tags** zählt, wie oft jedes benutzt wird, und ein Filter findet sie.\n\n## Positionen\n\nWas du tatsächlich gekauft hast. Schreibe eine, die du schon benutzt hast, und der Rest der Buchung füllt sich vom letzten Mal — Betrag, Konto, Kategorie und Empfänger. Deshalb lohnt sich die Position.\n\n---\n\n> Keines der drei ist Pflicht. Sie sind da, damit die vierte Buchung derselben Art zwei Tipper kostet statt sechs."
+      },
+      "appearance": {
+        "title": "Das Aussehen einstellen",
+        "summary": "Thema, Akzent, Sättigung, Fläche und Farben, die lesbar bleiben.",
+        "body": "Alles zum Aussehen liegt unter **Appearance**, und jede Änderung ist sofort in der Vorschau über den Reglern zu sehen.\n\n---\n\n## Thema\n\nHell, dunkel oder was das Telefon tut. Alle drei sind vollständig gezeichnet — dunkel ist kein Filter über hell.\n\n## Akzent\n\nVierzehn Farben oder dein eigener Farbton aus dem Rad. Der Akzent entscheidet über Schaltflächen, Marken und den Unterton der Flächen.\n\n## Sättigung und Fläche\n\n- **Sättigung** — kräftig, normal oder gedämpft: wie laut die Farben sind.\n- **Fläche** — getönt folgt dem Akzentton, monochrom behält Schwarz und Grau und lässt Farbe nur dort, wo sie etwas bedeutet: Beträge und Bedienelemente.\n\n## Farbsehen\n\nDeuteranopie, Protanopie, Tritanopie und Achromatopsie ersetzen die Farben für Einnahme, Ausgabe und Umbuchung durch einen Satz, der unterscheidbar bleibt. Achromatopsie nimmt die Farbe auch aus den Flächen.\n\n## Textgröße\n\nFolgt der Größe aus den Bedienungshilfen von Android oder wird hier eigens gesetzt.\n\n> Auch die unteren Reiter sind einstellbar: welche fünf Bildschirme dort stehen, ist deine Wahl."
+      },
+      "security": {
+        "title": "Alles abschließen",
+        "summary": "PIN, Biometrie, ein Tresor für Schlüssel und versiegelte Kopien.",
+        "body": "Sicherheit ist ein Bildschirm, und er hält vier verschiedene Dinge.\n\n---\n\n## Die App-Sperre\n\nEine PIN und, wenn du willst, die Biometrie des Telefons. Wird beim Öffnen verlangt. Sie hält den ab, der dein entsperrtes Telefon in der Hand hält.\n\n## Die Widget-Sperre\n\nEine Buchung vom Startbildschirm kann zuerst die PIN verlangen. Vor einer App-Sperre lässt sie sich nicht einschalten, denn es gäbe nichts zu fragen.\n\n## Der Tresor\n\nAPI-Schlüssel und Bank-Token liegen nicht in der Datenbank. Sie liegen im gesicherten Speicher des Telefons, und die App sagt klar, wenn sie verschlossen sind, statt anders zu scheitern.\n\n## Versiegelte Kopien\n\nEin eigenes Sicherungspasswort, nicht die PIN, verschlüsselt jede Kopie, bevor sie die App verlässt. Sechs Ziffern reichen für ein Telefon in der Tasche; eine Datei in einer Cloud braucht ein echtes Passwort.\n\n---\n\n> Es gibt kein Konto und keinen Server. Nichts hier schützt Daten vor uns, weil wir sie nie haben — es schützt ein Telefon und die Dateien, die es schreibt."
+      }
     }
   },
   "payees": {
@@ -1141,7 +1173,10 @@
     "mine": "Das ist meine Bank",
     "synced": "Bereits von der Bank importiert",
     "apps": "Bank-Apps auf diesem Telefon",
-    "noApps": "Keine der von uns unterstützten Bank-Apps ist installiert"
+    "noApps": "Keine der von uns unterstützten Bank-Apps ist installiert",
+    "custom": "Eigene",
+    "clearAll": "Alle Benachrichtigungen löschen",
+    "cleared": "Benachrichtigungen gelöscht"
   },
   "cashFlow": {
     "title": "Geldfluss",

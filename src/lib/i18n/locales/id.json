@@ -999,6 +999,38 @@
         "summary": "Dua cara mencatat transaksi tanpa membuka aplikasi.",
         "body": "Sebagian besar transaksi dicatat dalam tiga puluh detik setelah terjadi, dan lebih dari itu biasanya tidak akan pernah tercatat.\n\n---\n\n## Widget\n\nSatu tombol di layar beranda. Tombol ini membuka formulir kosong — tanpa saldo, tanpa angka, tidak ada yang bisa dibaca orang di sebelah Anda.\n\n## Komposer\n\nDi bawah formulir, terdapat kolom masukan dengan tombol mikrofon dan kirim. Ucapkan atau ketik apa yang terjadi — *kopi 45 dengan kartu* — dan kolom akan terisi untuk Anda periksa. Tidak ada yang disimpan sebelum Anda menyimpannya, kecuali Anda meminta perubahan dari asisten dikonfirmasi secara otomatis.\n\n## Suara\n\nMikrofon merekam, dan rekaman ditranskripsikan oleh vendor yang sama dengan yang menjawab obrolan. Pengenal bawaan perangkat tidak digunakan: fitur tersebut tidak mendukung bahasa Ukraina di sebagian besar ponsel dan gagal dengan galat tanpa memberi tahu.\n\n> Kedua pintu masuk ini mematuhi pengaturan kunci. Jika aplikasi terkunci, PIN akan diminta terlebih dahulu."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Cara mencatat transaksi",
+        "summary": "Tombol tambah, empat kolom, sisanya kalau perlu.",
+        "body": "**Tanda tambah** di bawah daftar transaksi membuka formulir. Yang wajib hanya jumlahnya.\n\n---\n\n## Empat kolom yang menentukan\n\n1. **Jumlah.** Papan tomboknya kalkulator: tulis `12+8`, `340/2`, `(50+30)*0.9`, dan ia berhenti pada angkanya. Tandanya diatur tombol **−/+** di dalam kolom, bukan minus yang diketik.\n2. **Jenis.** Pengeluaran, pemasukan, atau transfer, di atas. Transfer menanyakan akun kedua dan, bila mata uangnya berbeda, berapa yang benar-benar masuk.\n3. **Akun.** Dari mana uang keluar. Tetap pada yang terakhir kamu pakai.\n4. **Kategori.** Ini apa. Laporan berdiri hanya di atasnya.\n\n## Yang tersedia saat dibutuhkan\n\n- **Item** — apa yang kamu beli, dengan kata-katamu sendiri. Tulis yang pernah dipakai, dan sisa formulir terisi seperti terakhir kali.\n- **Penerima** — kepada siapa dibayar.\n- **Label** — apa pun yang nanti ingin kamu saring.\n- **Foto** — penjepit melampirkan struk.\n- **Pembagian** — memecah jumlah menjadi bagian, masing-masing dengan kategori dan akunnya sendiri.\n\n## Jalan masuk yang lebih cepat\n\nWidget di layar utama membuka formulir yang sama. Di bawah formulir ada kolom dengan mikrofon: ucapkan atau ketik *kopi 45 pakai kartu*, asisten mengisi kolomnya, kamu tinggal memeriksa.\n\n> Mengubah transaksi memakai layar yang sama. Tidak ada yang hilang hanya karena kamu membukanya lagi."
+      },
+      "accounts": {
+        "title": "Cara menambah akun",
+        "summary": "Nama, jenis, mata uang, dan berapa isinya hari ini.",
+        "body": "Akun ada di menu, di bawah **Accounts**, dan tanda tambah di bawah layar itu menambah satu.\n\n---\n\n## Yang ditanyakan\n\n- **Nama.** Sebutan kamu sendiri: *Tunai*, *Kartu hitam*, *Tabungan*.\n- **Jenis.** Tunai, rekening giro, kartu, tabungan, pinjaman — jenis menentukan apakah uangnya terhitung bisa dibelanjakan dan apakah ia aset atau utang.\n- **Mata uang.** Yang dipegang akun itu sendiri. Transaksi dalam mata uang lain membawa kedua angkanya.\n- **Saldo awal.** Isinya pada hari kamu mulai. Untuk kartu kredit, jumlah utangmu, sebagai angka negatif.\n\n## Wajahnya sendiri\n\nIkon dan warna, supaya akun dikenali di antara delapan lainnya. Keduanya opsional dan bisa diubah nanti.\n\n## Jenis milikmu\n\nJenisnya sendiri bisa diganti nama, ditambah, dan dihapus di layar tersendiri. Menghapus satu akan menanyakan ke mana akun-akunnya pindah, bukan meninggalkannya tanpa jenis.\n\n> Akun yang tak lagi dipakai **diarsipkan**, bukan dihapus: ia keluar dari daftar pilihan dan menyimpan riwayatnya. Menghapusnya ikut membawa transaksinya."
+      },
+      "categories": {
+        "title": "Cara menyusun kategori",
+        "summary": "Pohon sedalam yang kamu mau, dan ia menentukan tiap laporan.",
+        "body": "Kategori adalah satu-satunya dasar laporan, jadi sepuluh menit untuknya sepadan.\n\n---\n\n## Pohon, bukan daftar\n\nSatu kategori bisa berada di bawah kategori lain: *Makanan › Belanja*, *Makanan › Restoran*. Laporan membaca induk dan anaknya, jadi makanan bisa dilihat sebagai satu angka atau per bagian.\n\n## Pengeluaran atau pemasukan\n\nSetiap kategori adalah salah satunya, dan itu tak pernah berubah. Pengembalian dana bukan kategori pemasukan: itu uang yang kembali ke kategori pengeluaran, dan tanda jumlahnya yang mengatakannya.\n\n## Menjaga daftar tetap pendek\n\nKategori yang tak pernah kamu pakai untuk menyaring menambah satu ketukan pada setiap transaksi. Mulailah dengan sepuluh. Pecah hanya ketika angka di laporan terlalu kasar untuk pertanyaan yang benar-benar kamu ajukan.\n\n## Ikon dan warna\n\nKeduanya opsional. Kategori tanpa keduanya digambar dari namanya, selalu dengan warna yang sama, sehingga daftarnya tetap terbaca.\n\n> Menghapus kategori membiarkan transaksinya di tempatnya, tanpa kategori. Tidak ada yang hilang, dan pada laporan berikutnya mereka muncul sebagai tak terkelompokkan."
+      },
+      "tags": {
+        "title": "Label, penerima, dan item",
+        "summary": "Tiga daftar yang terisi sendiri sambil kamu menulis.",
+        "body": "Tiga kolom formulir menyimpan daftarnya sendiri, dan ketiganya tumbuh karena dipakai.\n\n---\n\n## Penerima\n\nToko atau orang. Ditulis sekali, ditawarkan berikutnya. Layar **Payees** menunjukkan berapa biaya masing-masing dan mengganti nama satu di semua tempat sekaligus.\n\n## Label\n\nApa pun yang tak dijawab kategori: liburan, renovasi, orang yang berbagi biaya denganmu. Satu transaksi bisa membawa beberapa. Layar **Tags** menghitung seberapa sering tiap label dipakai, dan penyaring menemukannya.\n\n## Item\n\nApa yang sebenarnya kamu beli. Tulis yang pernah dipakai, dan sisa transaksi terisi dari terakhir kali — jumlah, akun, kategori, dan penerima. Karena itu item layak ditulis.\n\n---\n\n> Tak satu pun dari ketiganya wajib. Ketiganya ada agar transaksi keempat yang sejenis butuh dua ketukan, bukan enam."
+      },
+      "appearance": {
+        "title": "Cara mengatur tampilan",
+        "summary": "Tema, aksen, kejenuhan, permukaan, dan warna yang tetap terbaca.",
+        "body": "Semua soal tampilan ada di **Appearance**, dan tiap perubahan langsung terlihat pada pratinjau di atas kendali.\n\n---\n\n## Tema\n\nTerang, gelap, atau mengikuti ponsel. Ketiganya digambar utuh: gelap bukan filter di atas terang.\n\n## Aksen\n\nEmpat belas warna, atau rona pilihanmu dari roda. Aksen menentukan tombol, penanda, dan nada dasar permukaan.\n\n## Kejenuhan dan permukaan\n\n- **Kejenuhan** — pekat, biasa, atau redam: seberapa keras warna berbicara.\n- **Permukaan** — bernada mengikuti rona aksen; monokrom menjaga hitam dan abu-abu dan menyisakan warna hanya di tempat yang bermakna: jumlah dan kendali.\n\n## Penglihatan warna\n\nDeuteranopia, protanopia, tritanopia, dan akromatopsia mengganti warna pemasukan, pengeluaran, dan transfer dengan set yang tetap bisa dibedakan. Akromatopsia juga mencabut warna dari permukaan.\n\n## Ukuran teks\n\nMengikuti pengaturan aksesibilitas Android, atau diatur terpisah di sini.\n\n> Tab di bawah juga bisa diatur: lima layar mana yang berdiri di sana adalah pilihanmu."
+      },
+      "security": {
+        "title": "Cara menguncinya",
+        "summary": "PIN, biometrik, brankas untuk kunci, dan salinan tersegel.",
+        "body": "Keamanan adalah satu layar, dan ia memegang empat hal berbeda.\n\n---\n\n## Kunci aplikasi\n\nPIN, dan biometrik ponsel bila kamu mau. Ditanyakan saat dibuka. Ia menghalangi orang yang memegang ponselmu yang tak terkunci membaca catatanmu.\n\n## Kunci widget\n\nMenambah transaksi dari layar utama bisa meminta PIN lebih dulu. Tak bisa dinyalakan sebelum ada kunci aplikasi: tak akan ada yang ditanyakan.\n\n## Brankas\n\nKunci API dan token bank tidak berada di basis data. Mereka tinggal di penyimpanan aman ponsel, dan aplikasi mengatakan terus terang saat mereka terkunci, alih-alih gagal dengan cara lain.\n\n## Salinan tersegel\n\nKata sandi cadangan tersendiri, bukan PIN, mengenkripsi tiap salinan sebelum ia meninggalkan aplikasi. Enam digit cukup untuk ponsel di saku; berkas di awan butuh kata sandi sungguhan.\n\n---\n\n> Tidak ada akun dan tidak ada server. Tak ada di sini yang melindungi data dari kami, karena kami tak pernah memilikinya: yang dilindungi adalah ponsel dan berkas yang ia tulis."
+      }
     }
   },
   "payees": {
@@ -1129,7 +1161,10 @@
     "mine": "Ini bank saya",
     "synced": "Sudah dimasukkan dari bank",
     "apps": "Aplikasi bank di ponsel ini",
-    "noApps": "Tidak ada bank yang kami deteksi terpasang"
+    "noApps": "Tidak ada bank yang kami deteksi terpasang",
+    "custom": "Kustom",
+    "clearAll": "Hapus semua notifikasi",
+    "cleared": "Notifikasi dihapus"
   },
   "cashFlow": {
     "title": "Arus kas",

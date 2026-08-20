@@ -1029,6 +1029,38 @@
         "summary": "Dva způsoby, jak zaznamenat transakci bez otevření aplikace.",
         "body": "Většina transakcí se zaznamená do třiceti sekund poté, co proběhnou, a cokoliv delšího znamená transakci, která se nezapíše vůbec.\n\n---\n\n## Widget\n\nJedno tlačítko na domovské obrazovce. Otevře připravený formulář bez ničeho dalšího – žádné zůstatky, žádná čísla, nic čitelného přes rameno.\n\n## Editor\n\nPod formulářem je pole pro zadávání s mikrofonem a tlačítkem odeslání. Řekněte nebo napište, co se stalo – *káva 45 kartou* – a pole se vyplní ke kontrole. Nic se neuloží, dokud to neuložíte, pokud jste nenastavili automatické potvrzování změn od asistenta.\n\n## Hlas\n\nMikrofon nahrává a nahrávku přepisuje stejný poskytovatel, který odpovídá v chatu. Vlastní rozpoznávání zařízení se nepoužívá: na většině telefonů nemá češtinu a místo toho, aby to dalo vědět, skončí chybou.\n\n> Oba vstupy respektují zámek. Pokud je aplikace zamčená, jako první se zadává PIN."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Jak zapsat transakci",
+        "summary": "Tlačítko plus, čtyři pole, zbytek podle potřeby.",
+        "body": "**Plus** dole v seznamu transakcí otevře formulář. Povinná je na něm jen částka.\n\n---\n\n## Čtyři pole, na kterých záleží\n\n1. **Částka.** Klávesnice je kalkulačka: napiš `12+8`, `340/2`, `(50+30)*0.9` a ustálí se na výsledku. Znaménko určuje tlačítko **−/+** uvnitř pole, ne minus z klávesnice.\n2. **Typ.** Výdaj, příjem nebo převod, nahoře. Převod se ptá na druhý účet, a když se měny liší, i na to, kolik skutečně přišlo.\n3. **Účet.** Odkud peníze odešly. Zůstává ten, který jsi použil naposledy.\n4. **Kategorie.** Čím to bylo. Přehledy stojí jen na ní.\n\n## Co je po ruce, když je potřeba\n\n- **Položka** — co jsi koupil, vlastními slovy. Napiš tu, kterou už jsi použil, a zbytek formuláře se vyplní jako minule.\n- **Příjemce** — komu bylo zaplaceno.\n- **Štítky** — vše, podle čeho budeš chtít později filtrovat.\n- **Fotka** — sponka připne účtenku.\n- **Rozdělení** — dělí částku na části, každá s vlastní kategorií a účtem.\n\n## Rychlejší cesty\n\nWidget na ploše otevírá tentýž formulář. Pod formulářem je pole s mikrofonem: řekni nebo napiš *káva 45 kartou* a asistent pole vyplní, ty je jen zkontroluješ.\n\n> Úprava transakce je stejná obrazovka. Nic z napsaného se neztratí tím, že ji otevřeš znovu."
+      },
+      "accounts": {
+        "title": "Jak přidat účet",
+        "summary": "Název, typ, měna a kolik je na něm dnes.",
+        "body": "Účty jsou v menu pod **Accounts** a plus dole na té obrazovce přidá nový.\n\n---\n\n## Na co se ptá\n\n- **Název.** Jak mu sám říkáš: *Hotovost*, *Černá karta*, *Spoření*.\n- **Typ.** Hotovost, běžný účet, karta, spoření, úvěr — typ rozhoduje, jestli se peníze počítají mezi utratitelné a jestli jde o majetek, nebo dluh.\n- **Měna.** Ta, kterou účet drží. Transakce v jiné měně si nese obě čísla.\n- **Počáteční zůstatek.** Kolik na něm je v den, kdy začínáš. U kreditní karty to, co dlužíš, záporným číslem.\n\n## Vlastní vzhled\n\nIkona a barva, aby se účet poznal mezi osmi dalšími. Obojí je nepovinné a obojí lze později změnit.\n\n## Typy patří tobě\n\nSamotné typy lze přejmenovat, přidávat i mazat na vlastní obrazovce. Mazání se ptá, kam přesunout jejich účty, místo aby je nechalo bez typu.\n\n> Účet, který přestaneš používat, se **archivuje**, nemaže: zmizí z výběru a nechá si historii. Smazání s sebou vezme i jeho transakce."
+      },
+      "categories": {
+        "title": "Jak postavit kategorie",
+        "summary": "Strom libovolné hloubky, a rozhoduje o každém přehledu.",
+        "body": "Kategorie jsou jediné, z čeho se staví přehledy, takže deset minut na nich stojí za to.\n\n---\n\n## Strom, ne seznam\n\nKategorie může stát pod jinou: *Jídlo › Potraviny*, *Jídlo › Restaurace*. Přehled čte rodiče i dítě, takže na jídlo se dá dívat jedním číslem nebo po částech.\n\n## Výdaj, nebo příjem\n\nKaždá kategorie je jedno z dvojího a nemění se to. Vrácení peněz není příjmová kategorie — jsou to peníze, které přišly do výdajové kategorie, a znaménko částky to říká.\n\n## Jak držet seznam malý\n\nKategorie, podle které jsi nikdy nefiltroval, tě stojí klepnutí navíc u každé transakce. Začni s deseti. Dělit má smysl teprve tehdy, když je číslo v přehledu příliš hrubé na otázku, kterou jsi opravdu položil.\n\n## Ikona a barva\n\nObojí nepovinné. Kategorie bez nich se kreslí z vlastního názvu, pokaždé stejnou barvou, takže seznam zůstane čitelný tak jako tak.\n\n> Smazání kategorie nechá její transakce na místě, bez kategorie. Nic se neztratí a v dalším přehledu se objeví jako nezařazené."
+      },
+      "tags": {
+        "title": "Štítky, příjemci a položky",
+        "summary": "Tři seznamy, které se plní samy, jak píšeš.",
+        "body": "Tři pole formuláře si vedou vlastní seznamy a všechny tři rostou používáním.\n\n---\n\n## Příjemci\n\nObchod nebo člověk. Jednou napsaný, dál nabízený. Obrazovka **Payees** ukazuje, kolik tě každý stál, a umožní přejmenovat jednoho všude naráz.\n\n## Štítky\n\nVše, na co kategorie neodpoví: dovolená, rekonstrukce, člověk, se kterým dělíš výdaje. Transakce jich unese několik. Obrazovka **Tags** počítá, jak často se který používá, a filtr je najde.\n\n## Položky\n\nCo jsi vlastně koupil. Napiš tu, kterou už jsi použil, a zbytek transakce se doplní z minula — částka, účet, kategorie i příjemce. Proto se položku vyplatí psát.\n\n---\n\n> Nic z toho není povinné. Existuje to proto, aby čtvrtá transakce téhož druhu stála dvě klepnutí místo šesti."
+      },
+      "appearance": {
+        "title": "Jak nastavit vzhled",
+        "summary": "Motiv, akcent, sytost, povrch a barvy, které zůstanou čitelné.",
+        "body": "Vše o vzhledu je pod **Appearance** a každá změna je hned vidět na náhledu nad ovládáním.\n\n---\n\n## Motiv\n\nSvětlý, tmavý, nebo podle telefonu. Všechny tři jsou nakreslené celé — tmavý není filtr přes světlý.\n\n## Akcent\n\nČtrnáct barev, nebo vlastní odstín z kola. Akcent rozhoduje o tlačítkách, značkách a podtónu ploch.\n\n## Sytost a povrch\n\n- **Sytost** — živá, běžná nebo tlumená: jak hlasité barvy jsou.\n- **Povrch** — tónovaný jde za odstínem akcentu, monochromatický nechává černou a šedou a barvu jen tam, kde něco znamená: částky a ovládání.\n\n## Barvosleposti\n\nDeuteranopie, protanopie, tritanopie a achromatopsie nahradí barvy příjmu, výdaje a převodu sadou, která zůstane rozlišitelná. Achromatopsie sundá barvu i z ploch.\n\n## Velikost textu\n\nJde podle nastavení přístupnosti Androidu, nebo se nastaví zvlášť zde.\n\n> I spodní záložky se nastavují: které pětice obrazovek tam bude, je na tobě."
+      },
+      "security": {
+        "title": "Jak to zamknout",
+        "summary": "PIN, biometrika, trezor na klíče a zapečetěné zálohy.",
+        "body": "Zabezpečení je jedna obrazovka a drží čtyři různé věci.\n\n---\n\n## Zámek aplikace\n\nPIN a případně biometrika telefonu. Ptá se při otevření. Zabrání tomu, kdo drží tvůj odemčený telefon, číst tvou knihu.\n\n## Zámek widgetu\n\nPřidání transakce z plochy může nejdřív chtít PIN. Zapnout to dřív, než existuje zámek aplikace, nejde — nebylo by se na co ptát.\n\n## Trezor\n\nAPI klíče a bankovní tokeny nejsou v databázi. Leží v zabezpečeném úložišti telefonu a aplikace řekne rovnou, když jsou zamčené, místo aby selhala jinak.\n\n## Zapečetěné zálohy\n\nVlastní heslo záloh, jiné než PIN, zašifruje každou kopii ještě předtím, než opustí aplikaci. Šest číslic stačí na telefon v kapse; soubor v cloudu chce skutečné heslo.\n\n---\n\n> Není tu účet ani server. Nic na této obrazovce nechrání data před námi, protože je nikdy nemáme — chrání telefon a soubory, které píše."
+      }
     }
   },
   "payees": {
@@ -1165,7 +1197,10 @@
     "mine": "Tohle je má banka",
     "synced": "Již staženo z banky",
     "apps": "Bankovní aplikace v tomto telefonu",
-    "noApps": "Žádná z podporovaných bank není nainstalována"
+    "noApps": "Žádná z podporovaných bank není nainstalována",
+    "custom": "Vlastní",
+    "clearAll": "Vymazat všechna oznámení",
+    "cleared": "Oznámení vymazána"
   },
   "cashFlow": {
     "title": "Peněžní tok",

@@ -1019,6 +1019,38 @@
         "summary": "Due modi per registrare qualcosa senza aprire l'app.",
         "body": "La maggior parte delle transazioni viene scritta nei trenta secondi successivi al loro avvenimento, e tutto ciò che richiede più tempo è una transazione che non viene mai scritta.\n\n---\n\n## Il widget\n\nUn pulsante nella schermata iniziale. Apre il modulo pronto, senza nient'altro sopra: nessun saldo, nessuna cifra, nulla di leggibile da chi ti sta accanto.\n\n## Il compositore\n\nSotto il modulo, un campo di input con un microfono e un pulsante di invio. Dici o scrivi cosa è successo — *caffè 45 con carta* — e i campi si compilano per consentirti di verificarli. Nulla viene salvato finché non lo salvi tu, a meno che tu non abbia chiesto di confermare automaticamente le modifiche dell'assistente.\n\n## Voce\n\nIl microfono registra e la registrazione viene trascritta dallo stesso fornitore che risponde alla chat. Il Riconoscitore del dispositivo non viene utilizzato: non supporta l'ucraino sulla maggior parte dei telefoni e fallisce con un errore anziché segnalarlo.\n\n> Entrambi gli accessi rispettano il blocco. Se l'app è bloccata, viene chiesto prima il PIN."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Come annotare una transazione",
+        "summary": "Il pulsante più, quattro campi, il resto se serve.",
+        "body": "Il **più** in fondo all'elenco delle transazioni apre il modulo. L'unico campo obbligatorio è l'importo.\n\n---\n\n## I quattro campi che contano\n\n1. **L'importo.** La tastiera è una calcolatrice: scrivi `12+8`, `340/2`, `(50+30)*0.9` e si ferma sulla cifra. Il segno lo mette il tasto **−/+** dentro il campo, non un meno digitato.\n2. **Il tipo.** Spesa, entrata o giroconto, in alto. Un giroconto chiede il secondo conto e, se le valute differiscono, quanto è arrivato davvero.\n3. **Il conto.** Da dove sono usciti i soldi. Resta sull'ultimo usato.\n4. **La categoria.** Che cosa era. I resoconti si reggono solo su questa.\n\n## Ciò che è a portata quando serve\n\n- **Voce** — che cosa hai comprato, con parole tue. Scrivine una già usata e il resto del modulo si riempie come l'ultima volta.\n- **Beneficiario** — a chi è stato pagato.\n- **Etichette** — tutto ciò per cui vorrai filtrare più avanti.\n- **Una foto** — la graffetta allega lo scontrino.\n- **Divisione** — spezza l'importo in parti, ognuna con la sua categoria e il suo conto.\n\n## Ingressi più rapidi\n\nIl widget nella schermata iniziale apre lo stesso modulo. Sotto il modulo c'è un campo con microfono: di' o scrivi *caffè 45 con carta* e l'assistente riempie i campi, tu li controlli.\n\n> Modificare una transazione è la stessa schermata. Nulla di scritto va perso perché la riapri."
+      },
+      "accounts": {
+        "title": "Come aggiungere un conto",
+        "summary": "Nome, tipo, valuta e quanto c'è sopra oggi.",
+        "body": "I conti stanno nel menu sotto **Accounts**, e il più in fondo a quella schermata ne aggiunge uno.\n\n---\n\n## Che cosa chiede\n\n- **Nome.** Come lo chiami tu: *Contanti*, *Carta nera*, *Risparmi*.\n- **Tipo.** Contanti, conto corrente, carta, risparmio, prestito — il tipo decide se il denaro conta come spendibile e se è un bene o un debito.\n- **Valuta.** Quella che il conto tiene. Una transazione in un'altra valuta porta entrambe le cifre.\n- **Saldo iniziale.** Quanto c'è il giorno in cui cominci. Per una carta di credito, quanto devi, con il segno meno.\n\n## Un aspetto suo\n\nUn'icona e un colore, per riconoscere il conto tra altri otto. Entrambi facoltativi, entrambi modificabili dopo.\n\n## I tipi sono tuoi\n\nI tipi si rinominano, si aggiungono e si cancellano in una schermata dedicata. Cancellarne uno chiede dove spostare i suoi conti, invece di lasciarli senza tipo.\n\n> Un conto che smetti di usare viene **archiviato**, non cancellato: esce dai selettori e tiene la sua storia. Cancellarlo si porta via le sue transazioni."
+      },
+      "categories": {
+        "title": "Come costruire le categorie",
+        "summary": "Un albero profondo quanto vuoi, e decide ogni resoconto.",
+        "body": "Le categorie sono l'unica cosa su cui si costruiscono i resoconti, quindi dieci minuti spesi qui valgono.\n\n---\n\n## Un albero, non un elenco\n\nUna categoria può stare sotto un'altra: *Cibo › Spesa*, *Cibo › Ristorante*. Il resoconto legge il padre e il figlio, così il cibo si guarda con una cifra sola o a pezzi.\n\n## Spesa o entrata\n\nOgni categoria è l'una o l'altra, e non cambia mai. Un rimborso non è una categoria di entrata: è denaro tornato in una categoria di spesa, e lo dice il segno dell'importo.\n\n## Tenere corto l'elenco\n\nUna categoria per cui non hai mai filtrato ti costa un tocco in più a ogni transazione. Parti da dieci. Dividi solo quando una cifra del resoconto è troppo grossolana per una domanda che hai davvero posto.\n\n## Icona e colore\n\nEntrambi facoltativi. Una categoria senza di essi si disegna dal proprio nome, ogni volta dello stesso colore, così l'elenco resta leggibile comunque.\n\n> Cancellare una categoria lascia le sue transazioni dove sono, senza categoria. Non si perde nulla, e nel resoconto successivo appaiono come non classificate."
+      },
+      "tags": {
+        "title": "Etichette, beneficiari e voci",
+        "summary": "Tre elenchi che si riempiono da soli mentre scrivi.",
+        "body": "Tre campi del modulo tengono elenchi propri, e tutti e tre crescono con l'uso.\n\n---\n\n## Beneficiari\n\nIl negozio o la persona. Scritto una volta, proposto poi. La schermata **Payees** mostra quanto ti è costato ciascuno e rinomina uno ovunque in una volta.\n\n## Etichette\n\nTutto ciò a cui una categoria non risponde: una vacanza, una ristrutturazione, la persona con cui dividi le spese. Una transazione ne porta più d'una. La schermata **Tags** conta quanto si usa ciascuna, e un filtro le trova.\n\n## Voci\n\nQuello che hai comprato davvero. Scrivine una già usata e il resto della transazione si completa dall'ultima volta — importo, conto, categoria e beneficiario. Per questo la voce conviene scriverla.\n\n---\n\n> Nessuno dei tre è obbligatorio. Esistono perché la quarta transazione dello stesso genere costi due tocchi invece di sei."
+      },
+      "appearance": {
+        "title": "Come regolare l'aspetto",
+        "summary": "Tema, accento, saturazione, superficie e colori che restano leggibili.",
+        "body": "Tutto ciò che riguarda l'aspetto sta sotto **Appearance**, e ogni cambiamento si vede subito nell'anteprima sopra i comandi.\n\n---\n\n## Tema\n\nChiaro, scuro o quello del telefono. Tutti e tre sono disegnati per intero: lo scuro non è un filtro sul chiaro.\n\n## Accento\n\nQuattordici colori, o una tinta tua presa dalla ruota. L'accento decide i pulsanti, i segni e la sfumatura delle superfici.\n\n## Saturazione e superficie\n\n- **Saturazione** — viva, normale o smorzata: quanto i colori alzano la voce.\n- **Superficie** — tinta segue la tinta dell'accento; monocroma tiene nero e grigio e lascia il colore solo dove significa qualcosa: importi e comandi.\n\n## Visione dei colori\n\nDeuteranopia, protanopia, tritanopia e acromatopsia sostituiscono i colori di entrata, spesa e giroconto con un insieme che resta distinguibile. L'acromatopsia toglie il colore anche dalle superfici.\n\n## Dimensione del testo\n\nSegue l'impostazione di accessibilità di Android oppure si fissa qui a parte.\n\n> Anche le schede in basso si configurano: quali cinque schermate stiano lì lo scegli tu."
+      },
+      "security": {
+        "title": "Come chiudere a chiave",
+        "summary": "PIN, biometria, una cassaforte per le chiavi e copie sigillate.",
+        "body": "La sicurezza è una schermata e regge quattro cose distinte.\n\n---\n\n## Il blocco dell'app\n\nUn PIN e, se vuoi, la biometria del telefono. Chiesto all'apertura. Impedisce a chi tiene in mano il tuo telefono sbloccato di leggere i tuoi conti.\n\n## Il blocco del widget\n\nAggiungere una transazione dalla schermata iniziale può chiedere prima il PIN. Non si accende prima che esista un blocco dell'app: non ci sarebbe nulla da chiedere.\n\n## La cassaforte\n\nLe chiavi API e i token bancari non stanno nel database. Vivono nell'archivio sicuro del telefono, e l'app dice chiaramente quando sono chiusi, invece di fallire in altro modo.\n\n## Copie sigillate\n\nUna password di backup a sé, diversa dal PIN, cifra ogni copia prima che lasci l'app. Sei cifre bastano per un telefono in tasca; un file in un cloud vuole una password vera.\n\n---\n\n> Non c'è né un account né un server. Nulla qui protegge i dati da noi, perché non li abbiamo mai: protegge un telefono e i file che scrive."
+      }
     }
   },
   "payees": {
@@ -1153,7 +1185,10 @@
     "mine": "Questa è la mia banca",
     "synced": "Già importato dalla banca",
     "apps": "App bancarie su questo telefono",
-    "noApps": "Nessuna delle banche supportate è installata"
+    "noApps": "Nessuna delle banche supportate è installata",
+    "custom": "Personalizzato",
+    "clearAll": "Elimina tutte le notifiche",
+    "cleared": "Notifiche eliminate"
   },
   "cashFlow": {
     "title": "Flusso di cassa",

@@ -1009,6 +1009,38 @@
         "summary": "Két módja annak, hogy rögzítsen valamit az alkalmazás megnyitása nélkül.",
         "body": "A legtöbb tranzakciót a megtörténtüket követő harminc másodpercben írják be, és ennél hosszabb idő után a tranzakciót már soha nem írják be.\n\n---\n\n## A widget\n\nGomb a kezdőképernyőn. Megnyitja az űrlapot, készen, semmi mással rajta – nincsenek egyenlegek, nincsenek számok, semmi olvasható a válla felett.\n\n## A szerkesztő\n\nAz űrlap alatt egy beviteli mező mikrofonnal és küldés gombbal. Mondja vagy írja be, hogy mi történt – *kávé 45 kártyával* –, és a mezők kitöltődnek ellenőrzés céljából. Semmi sincs elmentve, amíg el nem menti, hacsak nem kérte az asszisztens módosításainak automatikus jóváhagyását.\n\n## Hang\n\nA mikrofon rögzít, és a felvételt ugyanaz a szolgáltató írja le, amelyik a csevegésre válaszol. Az eszköz saját felismerője nincs használatban: a legtöbb telefonon nincs rajta ukrán nyelv, és hiba miatt meghiúsul ahelyett, hogy ezt jelezné.\n\n> Mindkét bejárat tiszteletben tartja a zárolást. Ha az alkalmazás le van zárva, a PIN-kód van elöl."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Hogyan rögzíts tranzakciót",
+        "summary": "A plusz gomb, négy mező, a többi ha kell.",
+        "body": "A tranzakciólista alján lévő **plusz** nyitja meg az űrlapot. Csak az összeg kötelező rajta.\n\n---\n\n## A négy mező, ami számít\n\n1. **Az összeg.** A billentyűzet számológép: írd be, hogy `12+8`, `340/2`, `(50+30)*0.9`, és a végén ott a szám. Az előjelet a mezőn belüli **−/+** gomb adja, nem a begépelt mínusz.\n2. **A típus.** Kiadás, bevétel vagy átvezetés, felül. Az átvezetés kéri a másik számlát, és ha a pénznemek eltérnek, azt is, mennyi érkezett valójában.\n3. **A számla.** Honnan ment el a pénz. Az utoljára használton marad.\n4. **A kategória.** Mi volt ez. A kimutatások csak ezen állnak.\n\n## Ami kéznél van, ha kell\n\n- **Tétel** — mit vettél, a saját szavaiddal. Írj be egy korábbit, és az űrlap többi része úgy töltődik ki, mint legutóbb.\n- **Kedvezményezett** — kinek fizettél.\n- **Címkék** — bármi, amire később szűrni akarsz.\n- **Egy fénykép** — a gemkapocs csatolja a blokkot.\n- **Felosztás** — részekre bontja az összeget, mindegyiknek saját kategóriája és számlája van.\n\n## Gyorsabb bejáratok\n\nA kezdőképernyő widgetje ugyanezt az űrlapot nyitja. Az űrlap alatt mikrofonos mező áll: mondd vagy írd, hogy *kávé 45 kártyával*, és az asszisztens kitölti a mezőket, te csak ellenőrzöd.\n\n> A tranzakció szerkesztése ugyanez a képernyő. Semmi nem vész el abból, amit írtál, attól, hogy újra megnyitod."
+      },
+      "accounts": {
+        "title": "Hogyan adj hozzá számlát",
+        "summary": "Név, típus, pénznem, és hogy mennyi van rajta ma.",
+        "body": "A számlák a menüben, az **Accounts** alatt laknak, és a képernyő alján lévő plusz ad hozzá egyet.\n\n---\n\n## Mit kérdez\n\n- **Név.** Ahogy te hívod: *Készpénz*, *Fekete kártya*, *Megtakarítás*.\n- **Típus.** Készpénz, folyószámla, kártya, megtakarítás, hitel — a típus dönti el, hogy a pénz elkölthetőnek számít-e, és hogy vagyon-e vagy tartozás.\n- **Pénznem.** Amit maga a számla tart. A más pénznemű tranzakció mindkét számot viszi.\n- **Nyitó egyenleg.** Amennyi rajta van azon a napon, amikor elkezded. Hitelkártyánál az, amivel tartozol, negatív számként.\n\n## Saját külső\n\nEgy ikon és egy szín, hogy a számla nyolc másik közül is felismerhető legyen. Mindkettő elhagyható és később módosítható.\n\n## A típusok a tieid\n\nMagukat a típusokat átnevezheted, bővítheted és törölheted egy saját képernyőn. A törlés megkérdezi, hová kerüljenek a hozzájuk tartozó számlák, ahelyett hogy típus nélkül hagyná őket.\n\n> Amit már nem használsz, azt **archiváld**, ne töröld: eltűnik a választókból, és megtartja a történetét. A törlés magával viszi a tranzakcióit is."
+      },
+      "categories": {
+        "title": "Hogyan építsd fel a kategóriákat",
+        "summary": "Fa, amilyen mély csak akarod, és minden kimutatást ez dönt el.",
+        "body": "A kategóriák az egyetlen dolog, amire a kimutatások épülnek, így tíz perc rájuk megéri.\n\n---\n\n## Fa, nem lista\n\nEgy kategória állhat egy másik alatt: *Étel › Bevásárlás*, *Étel › Étterem*. A kimutatás a szülőt és a gyereket is olvassa, így az ételre egy számként vagy részenként is nézhetsz.\n\n## Kiadás vagy bevétel\n\nMinden kategória az egyik vagy a másik, és ez soha nem változik. A visszatérítés nem bevételi kategória: kiadási kategóriába visszaérkezett pénz, és ezt az összeg előjele mondja meg.\n\n## Tartsd rövidre a listát\n\nEgy kategória, amire soha nem szűrtél, minden tranzakciónál egy koppintásodba kerül. Kezdd tízzel. Csak akkor bonts, ha egy szám a kimutatásban túl durva ahhoz a kérdéshez, amit tényleg feltettél.\n\n## Ikon és szín\n\nMindkettő elhagyható. Az ilyen kategória a saját nevéből rajzolódik ki, mindig ugyanabban a színben, így a lista így is olvasható marad.\n\n> A kategória törlése a tranzakcióit a helyükön hagyja, kategória nélkül. Semmi nem vész el, és a következő kimutatásban besorolatlanként jelennek meg."
+      },
+      "tags": {
+        "title": "Címkék, kedvezményezettek és tételek",
+        "summary": "Három lista, amely magától telik meg, ahogy írsz.",
+        "body": "Az űrlap három mezője saját listát vezet, és mindhárom a használattól nő.\n\n---\n\n## Kedvezményezettek\n\nA bolt vagy a személy. Egyszer beírva, utána felajánlva. A **Payees** képernyő megmutatja, mennyibe került mindegyik, és egy nevet mindenhol egyszerre ír át.\n\n## Címkék\n\nMinden, amire a kategória nem felel: egy nyaralás, egy felújítás, az, akivel osztozol a költségen. Egy tranzakció többet is elbír. A **Tags** képernyő számolja, melyiket milyen gyakran használod, és a szűrő megtalálja őket.\n\n## Tételek\n\nAmit valójában vettél. Írj be egy korábbit, és a tranzakció többi része az előző alkalomból töltődik — összeg, számla, kategória és kedvezményezett. Ezért érdemes a tételt kiírni.\n\n---\n\n> A három közül egyik sem kötelező. Azért vannak, hogy az azonos fajta negyedik tranzakció két koppintás legyen hat helyett."
+      },
+      "appearance": {
+        "title": "Hogyan állítsd be a kinézetet",
+        "summary": "Téma, kiemelés, telítettség, felület és színek, amelyek olvashatók maradnak.",
+        "body": "Minden, ami a kinézet, az **Appearance** alatt van, és minden változás rögtön látszik a vezérlők feletti előnézeten.\n\n---\n\n## Téma\n\nVilágos, sötét, vagy amit a telefon csinál. Mindhárom teljesen meg van rajzolva: a sötét nem szűrő a világoson.\n\n## Kiemelőszín\n\nTizennégy szín, vagy a saját árnyalatod a körből. A kiemelés dönt a gombokról, a jelekről és a felületek alaptónusáról.\n\n## Telítettség és felület\n\n- **Telítettség** — élénk, szokásos vagy tompa: mennyire hangosak a színek.\n- **Felület** — a színezett a kiemelés árnyalatát követi; az egyszínű a feketét és a szürkét tartja, színt csak ott hagy, ahol jelent valamit: összegek és vezérlők.\n\n## Színlátás\n\nA deuteranópia, protanópia, tritanópia és akromatopszia a bevétel, kiadás és átvezetés színeit olyan készletre cseréli, amely megkülönböztethető marad. Az akromatopszia a felületekről is leveszi a színt.\n\n## Szövegméret\n\nAz Android kisegítő beállításait követi, vagy itt állítható külön.\n\n> Az alsó fülek is beállíthatók: melyik öt képernyő álljon ott, a te döntésed."
+      },
+      "security": {
+        "title": "Hogyan zárd le",
+        "summary": "PIN, biometria, széf a kulcsoknak és lepecsételt másolatok.",
+        "body": "A biztonság egyetlen képernyő, és négy különböző dolgot tart.\n\n---\n\n## Az alkalmazászár\n\nEgy PIN, és ha kéred, a telefon biometriája. Nyitáskor kérdez. Megakadályozza, hogy aki a feloldott telefonodat tartja, elolvassa a könyvelésedet.\n\n## A widgetzár\n\nA kezdőképernyőről indított rögzítés kérheti előbb a PIN-t. Alkalmazászár nélkül nem kapcsolható be: nem volna mit kérdezni.\n\n## A széf\n\nAz API-kulcsok és a banki tokenek nincsenek az adatbázisban. A telefon biztonságos tárolójában laknak, és az alkalmazás kimondja, ha zárva vannak, ahelyett hogy máshogy hibázna.\n\n## Lepecsételt másolatok\n\nSaját mentési jelszó, nem a PIN, titkosít minden másolatot, mielőtt az elhagyja az alkalmazást. Hat számjegy elég a zsebben lévő telefonhoz; a felhőbeli fájlhoz igazi jelszó kell.\n\n---\n\n> Nincs sem fiók, sem kiszolgáló. Itt semmi nem véd meg minket az adatoktól, mert soha nincsenek nálunk: a telefont védi és azokat a fájlokat, amelyeket ír."
+      }
     }
   },
   "payees": {
@@ -1141,7 +1173,10 @@
     "mine": "Ez az én bankom",
     "synced": "Már megérkezett a banktól",
     "apps": "Banki alkalmazások ezen a telefonon",
-    "noApps": "Egyik támogatott bank sem van telepítve"
+    "noApps": "Egyik támogatott bank sem van telepítve",
+    "custom": "Egyéni",
+    "clearAll": "Összes értesítés törlése",
+    "cleared": "Értesítések törölve"
   },
   "cashFlow": {
     "title": "Pénzáramlás",

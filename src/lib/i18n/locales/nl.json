@@ -1009,6 +1009,38 @@
         "summary": "Twee manieren om iets vast te leggen zonder de app te openen.",
         "body": "De meeste transacties worden opgeschreven in de dertig seconden nadat ze hebben plaatsgevonden, en alles wat langer duurt, is een transactie die nooit wordt opgeschreven.\n\n---\n\n## De widget\n\nEén knop op het startscherm. Deze opent het formulier direct, klaar voor gebruik, zonder al het overige: geen saldo, geen bedragen, niets leesbaar over uw schouder.\n\n## De invoer\n\nOnder het formulier bevindt zich een invoerveld met een microfoon en een verzendknop. Zeg of typ wat er is gebeurd — *koffie 45 pin* — en de velden worden automatisch ingevuld zodat u ze kunt controleren. Er wordt niets opgeslagen voordat u dit bevestigt, tenzij u heeft ingesteld dat de wijzigingen van de assistent automatisch worden opgeslagen.\n\n## Spraak\n\nDe microfoon neemt op, en de opname wordt getranscribeerd door dezelfde leverancier die de chat beantwoordt. De eigen spraakherkenning van het apparaat wordt niet gebruikt: deze bevat op de meeste telefoons geen Oekraïens en faalt met een foutmelding in plaats van dat aan te geven.\n\n> Beide ingangen respecteren de beveiliging. Als de app is vergrendeld, wordt eerst om de pincode gevraagd."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Een transactie noteren",
+        "summary": "De plusknop, vier velden, de rest als je die nodig hebt.",
+        "body": "De **plus** onderaan de lijst opent het formulier. Alleen het bedrag is verplicht.\n\n---\n\n## De vier velden die tellen\n\n1. **Het bedrag.** Het toetsenbord is een rekenmachine: typ `12+8`, `340/2`, `(50+30)*0.9` en het komt uit op het getal. Het teken zet je met de knop **−/+** in het veld, niet met een getypte min.\n2. **De soort.** Uitgave, inkomsten of overboeking, bovenaan. Een overboeking vraagt om de tweede rekening en, als de valuta verschillen, om wat er werkelijk binnenkwam.\n3. **De rekening.** Waar het geld vandaan ging. Blijft staan op de laatste die je gebruikte.\n4. **De categorie.** Wat het was. Rapporten rusten alleen daarop.\n\n## Wat klaarligt wanneer je het nodig hebt\n\n- **Item** — wat je kocht, in je eigen woorden. Typ er een die je eerder gebruikte en de rest van het formulier vult zich als de vorige keer.\n- **Begunstigde** — aan wie er betaald is.\n- **Labels** — alles waarop je later wilt filteren.\n- **Een foto** — de paperclip hangt de bon eraan.\n- **Splitsen** — verdeelt het bedrag in delen, elk met een eigen categorie en rekening.\n\n## Snellere ingangen\n\nDe widget op het startscherm opent hetzelfde formulier. Onder het formulier staat een veld met microfoon: zeg of typ *koffie 45 met kaart* en de assistent vult de velden, jij controleert ze.\n\n> Een transactie wijzigen is hetzelfde scherm. Niets van wat je schreef gaat verloren doordat je het opnieuw opent."
+      },
+      "accounts": {
+        "title": "Een rekening toevoegen",
+        "summary": "Naam, soort, valuta en wat erop staat vandaag.",
+        "body": "Rekeningen staan in het menu onder **Accounts**, en de plus onderaan dat scherm voegt er een toe.\n\n---\n\n## Wat er gevraagd wordt\n\n- **Naam.** Zoals jij hem noemt: *Contant*, *Zwarte kaart*, *Spaargeld*.\n- **Soort.** Contant, betaalrekening, kaart, spaarrekening, lening — de soort bepaalt of het geld als besteedbaar telt en of het bezit of schuld is.\n- **Valuta.** Die de rekening zelf aanhoudt. Een transactie in een andere valuta draagt beide getallen.\n- **Beginsaldo.** Wat erop staat op de dag dat je begint. Bij een creditcard wat je schuldig bent, als negatief getal.\n\n## Een eigen uiterlijk\n\nEen pictogram en een kleur, zodat de rekening tussen acht andere herkenbaar blijft. Beide zijn optioneel en later te veranderen.\n\n## De soorten zijn van jou\n\nDe soorten zelf kun je hernoemen, toevoegen en verwijderen op een eigen scherm. Verwijderen vraagt waar de bijbehorende rekeningen heen moeten, in plaats van ze zonder soort achter te laten.\n\n> Een rekening die je niet meer gebruikt wordt **gearchiveerd**, niet verwijderd: hij verdwijnt uit de keuzelijsten en houdt zijn geschiedenis. Verwijderen neemt zijn transacties mee."
+      },
+      "categories": {
+        "title": "Categorieën opbouwen",
+        "summary": "Een boom, zo diep als je wilt, en hij bepaalt elk rapport.",
+        "body": "Categorieën zijn het enige waarop rapporten gebouwd worden, dus tien minuten hieraan zijn goed besteed.\n\n---\n\n## Een boom, geen lijst\n\nEen categorie kan onder een andere hangen: *Eten › Boodschappen*, *Eten › Restaurant*. Het rapport leest ouder en kind, dus eten bekijk je als één getal of in delen.\n\n## Uitgave of inkomsten\n\nElke categorie is het een of het ander, en dat verandert nooit. Een terugbetaling is geen inkomstencategorie: het is geld dat terugkwam in een uitgavecategorie, en het teken van het bedrag zegt dat.\n\n## De lijst klein houden\n\nEen categorie waarop je nooit gefilterd hebt, kost je bij elke transactie een tik extra. Begin met tien. Splits pas wanneer een getal in het rapport te grof is voor een vraag die je werkelijk stelde.\n\n## Pictogram en kleur\n\nBeide optioneel. Een categorie zonder beide wordt uit haar naam getekend, elke keer in dezelfde kleur, zodat de lijst hoe dan ook leesbaar blijft.\n\n> Een categorie verwijderen laat haar transacties staan, zonder categorie. Er gaat niets verloren, en in het volgende rapport verschijnen ze als niet ingedeeld."
+      },
+      "tags": {
+        "title": "Labels, begunstigden en items",
+        "summary": "Drie lijsten die zichzelf vullen terwijl je schrijft.",
+        "body": "Drie velden van het formulier houden eigen lijsten bij, en alle drie groeien door gebruik.\n\n---\n\n## Begunstigden\n\nDe winkel of de persoon. Eenmaal geschreven, daarna voorgesteld. Het scherm **Payees** laat zien wat elk je gekost heeft, en hernoemt er een overal tegelijk.\n\n## Labels\n\nAlles waar een categorie geen antwoord op geeft: een vakantie, een verbouwing, iemand met wie je kosten deelt. Een transactie draagt er meerdere. Het scherm **Tags** telt hoe vaak elk gebruikt wordt, en een filter vindt ze.\n\n## Items\n\nWat je werkelijk kocht. Typ er een die je eerder gebruikte en de rest van de transactie vult zich van de vorige keer — bedrag, rekening, categorie en begunstigde. Daarom loont het item.\n\n---\n\n> Geen van de drie is verplicht. Ze bestaan zodat de vierde transactie van dezelfde soort twee tikken kost in plaats van zes."
+      },
+      "appearance": {
+        "title": "Het uiterlijk instellen",
+        "summary": "Thema, accent, verzadiging, ondergrond en kleuren die leesbaar blijven.",
+        "body": "Alles over het uiterlijk staat onder **Appearance**, en elke wijziging is meteen te zien in het voorbeeld boven de knoppen.\n\n---\n\n## Thema\n\nLicht, donker of wat de telefoon doet. Alle drie zijn volledig getekend: donker is geen filter over licht.\n\n## Accent\n\nVeertien kleuren, of je eigen tint uit het wiel. Het accent bepaalt de knoppen, de merktekens en de ondertoon van de vlakken.\n\n## Verzadiging en ondergrond\n\n- **Verzadiging** — fel, gewoon of gedempt: hoe hard de kleuren spreken.\n- **Ondergrond** — getint volgt de accenttint; monochroom houdt zwart en grijs en laat kleur alleen waar die iets betekent: bedragen en bedieningselementen.\n\n## Kleurenzicht\n\nDeuteranopie, protanopie, tritanopie en achromatopsie vervangen de kleuren voor inkomsten, uitgaven en overboekingen door een set die onderscheidbaar blijft. Achromatopsie haalt de kleur ook uit de vlakken.\n\n## Tekstgrootte\n\nVolgt de instelling uit de toegankelijkheid van Android, of wordt hier apart gezet.\n\n> Ook de tabbladen onderaan zijn in te stellen: welke vijf schermen daar staan, kies jij."
+      },
+      "security": {
+        "title": "Alles op slot",
+        "summary": "Pincode, biometrie, een kluis voor sleutels en verzegelde kopieën.",
+        "body": "Beveiliging is één scherm, en het draagt vier verschillende dingen.\n\n---\n\n## De appvergrendeling\n\nEen pincode en, als je wilt, de biometrie van de telefoon. Gevraagd bij het openen. Het weerhoudt degene die je ontgrendelde telefoon vasthoudt van het lezen van je boekhouding.\n\n## De widgetvergrendeling\n\nEen transactie toevoegen vanaf het startscherm kan eerst om de pincode vragen. Aanzetten kan niet voordat er een appvergrendeling is: er zou niets te vragen zijn.\n\n## De kluis\n\nAPI-sleutels en banktokens staan niet in de database. Ze liggen in de beveiligde opslag van de telefoon, en de app zegt gewoon wanneer ze op slot zitten, in plaats van op een andere manier te falen.\n\n## Verzegelde kopieën\n\nEen eigen back-upwachtwoord, niet de pincode, versleutelt elke kopie voordat die de app verlaat. Zes cijfers volstaan voor een telefoon in je zak; een bestand in een cloud vraagt om een echt wachtwoord.\n\n---\n\n> Er is geen account en geen server. Niets hier beschermt gegevens tegen ons, want we hebben ze nooit: het beschermt een telefoon en de bestanden die hij schrijft."
+      }
     }
   },
   "payees": {
@@ -1141,7 +1173,10 @@
     "mine": "Dit is mijn bank",
     "synced": "Al afkomstig van de bank",
     "apps": "Bank-apps op deze telefoon",
-    "noApps": "Geen van de ondersteunde banken is geïnstalleerd"
+    "noApps": "Geen van de ondersteunde banken is geïnstalleerd",
+    "custom": "Aangepast",
+    "clearAll": "Alle meldingen wissen",
+    "cleared": "Meldingen gewist"
   },
   "cashFlow": {
     "title": "Kasstroom",

@@ -1019,6 +1019,38 @@
         "summary": "Duas maneiras de registrar algo sem abrir o aplicativo.",
         "body": "A maioria das transações é registrada nos trinta segundos após acontecer, e qualquer coisa além disso é uma transação que nunca é registrada.\n\n---\n\n## O widget\n\nUm botão na tela inicial. Ele abre o formulário pronto, sem mais nada — sem saldos, sem números, nada legível por cima do seu ombro.\n\n## O criador\n\nAbaixo do formulário, há uma entrada com um microfone e um botão de envio. Diga ou digite o que aconteceu — *café 45 no cartão* — e os campos são preenchidos para você conferir. Nada é salvo até que você salve, a menos que você tenha pedido para as alterações do assistente serem confirmadas automaticamente.\n\n## Voz\n\nO microfone grava, e a gravação é transcrita pelo mesmo provedor que responde ao chat. O reconhecedor do próprio aparelho não é usado: ele não tem suporte a ucraniano na maioria dos telefones e falha com um erro em vez de avisar.\n\n> Ambas as entradas respeitam o bloqueio. Se o aplicativo estiver bloqueado, o PIN vem primeiro."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Como registar uma transação",
+        "summary": "O botão mais, quatro campos, o resto se for preciso.",
+        "body": "O **mais** no fundo da lista de transações abre o formulário. Só o montante é obrigatório.\n\n---\n\n## Os quatro campos que contam\n\n1. **O montante.** O teclado é uma calculadora: escreve `12+8`, `340/2`, `(50+30)*0.9` e ele fica com o número. O sinal vem do botão **−/+** dentro do campo, não de um menos escrito.\n2. **O tipo.** Despesa, receita ou transferência, no topo. Uma transferência pede a segunda conta e, se as moedas diferem, quanto chegou de facto.\n3. **A conta.** De onde saiu o dinheiro. Fica na última que usaste.\n4. **A categoria.** O que foi. Os relatórios assentam só nela.\n\n## O que está à mão quando é preciso\n\n- **Item** — o que compraste, nas tuas palavras. Escreve um já usado e o resto do formulário preenche-se como da última vez.\n- **Beneficiário** — a quem foi pago.\n- **Etiquetas** — tudo aquilo por que vais querer filtrar mais tarde.\n- **Uma foto** — o clipe anexa o recibo.\n- **Divisão** — reparte o montante em partes, cada uma com a sua categoria e a sua conta.\n\n## Entradas mais rápidas\n\nO widget do ecrã inicial abre este mesmo formulário. Por baixo do formulário há um campo com microfone: diz ou escreve *café 45 com cartão* e o assistente preenche os campos para tu confirmares.\n\n> Editar uma transação é o mesmo ecrã. Nada do que está escrito se perde por a abrires outra vez."
+      },
+      "accounts": {
+        "title": "Como adicionar uma conta",
+        "summary": "Nome, tipo, moeda e quanto tem hoje.",
+        "body": "As contas vivem no menu, em **Accounts**, e o mais no fundo desse ecrã acrescenta uma.\n\n---\n\n## O que pergunta\n\n- **Nome.** Como lhe chamas: *Dinheiro*, *Cartão preto*, *Poupança*.\n- **Tipo.** Dinheiro, conta à ordem, cartão, poupança, crédito — o tipo decide se o dinheiro conta como disponível e se é património ou dívida.\n- **Moeda.** A que a própria conta guarda. Uma transação noutra moeda leva os dois números.\n- **Saldo inicial.** O que lá está no dia em que começas. Num cartão de crédito, o que deves, em negativo.\n\n## Um aspeto próprio\n\nUm ícone e uma cor, para reconhecer a conta entre outras oito. Ambos opcionais, ambos mudáveis depois.\n\n## Os tipos são teus\n\nOs tipos mudam de nome, acrescentam-se e apagam-se num ecrã próprio. Apagar um pergunta para onde vão as suas contas, em vez de as deixar sem tipo.\n\n> Uma conta que deixas de usar é **arquivada**, não apagada: sai dos seletores e mantém o histórico. Apagá-la leva as suas transações."
+      },
+      "categories": {
+        "title": "Como construir as categorias",
+        "summary": "Uma árvore tão funda quanto quiseres, e decide cada relatório.",
+        "body": "As categorias são a única coisa sobre a qual os relatórios se constroem, por isso dez minutos aqui valem a pena.\n\n---\n\n## Uma árvore, não uma lista\n\nUma categoria pode estar sob outra: *Comida › Supermercado*, *Comida › Restaurante*. O relatório lê o pai e o filho, por isso a comida vê-se num número só ou às partes.\n\n## Despesa ou receita\n\nCada categoria é uma das duas, e isso nunca muda. Um reembolso não é categoria de receita: é dinheiro que voltou a uma categoria de despesa, e o sinal do montante di-lo.\n\n## Manter a lista curta\n\nUma categoria pela qual nunca filtraste custa-te um toque a mais em cada transação. Começa com dez. Divide só quando um número do relatório for grosseiro demais para uma pergunta que fizeste mesmo.\n\n## Ícone e cor\n\nAmbos opcionais. Uma categoria sem eles desenha-se a partir do próprio nome, sempre da mesma cor, e a lista continua legível.\n\n> Apagar uma categoria deixa as suas transações onde estão, sem categoria. Nada se perde, e no relatório seguinte aparecem como não classificadas."
+      },
+      "tags": {
+        "title": "Etiquetas, beneficiários e itens",
+        "summary": "Três listas que se enchem sozinhas enquanto escreves.",
+        "body": "Três campos do formulário mantêm listas próprias, e as três crescem com o uso.\n\n---\n\n## Beneficiários\n\nA loja ou a pessoa. Escrito uma vez, sugerido depois. O ecrã **Payees** mostra quanto cada um te custou e muda o nome de um em todo o lado de uma vez.\n\n## Etiquetas\n\nTudo aquilo a que uma categoria não responde: umas férias, umas obras, a pessoa com quem divides despesas. Uma transação leva várias. O ecrã **Tags** conta com que frequência cada uma é usada, e um filtro encontra-as.\n\n## Itens\n\nO que compraste de facto. Escreve um já usado e o resto da transação completa-se como da última vez — montante, conta, categoria e beneficiário. É por isso que vale a pena escrever o item.\n\n---\n\n> Nenhum dos três é obrigatório. Existem para que a quarta transação do mesmo género custe dois toques em vez de seis."
+      },
+      "appearance": {
+        "title": "Como acertar o aspeto",
+        "summary": "Tema, cor de destaque, saturação, superfície e cores que continuam legíveis.",
+        "body": "Tudo o que é aspeto está em **Appearance**, e cada mudança vê-se logo na pré-visualização por cima dos controlos.\n\n---\n\n## Tema\n\nClaro, escuro ou o que o telefone fizer. Os três estão desenhados por inteiro: o escuro não é um filtro sobre o claro.\n\n## Cor de destaque\n\nCatorze cores, ou o teu próprio tom tirado da roda. O destaque decide os botões, as marcas e o subtom das superfícies.\n\n## Saturação e superfície\n\n- **Saturação** — viva, normal ou apagada: quão alto falam as cores.\n- **Superfície** — tingida segue o tom do destaque; monocromática fica com preto e cinzento e deixa cor só onde significa algo: montantes e controlos.\n\n## Visão das cores\n\nDeuteranopia, protanopia, tritanopia e acromatopsia trocam as cores de receita, despesa e transferência por um conjunto que continua distinguível. A acromatopsia tira a cor também das superfícies.\n\n## Tamanho do texto\n\nSegue a definição de acessibilidade do Android, ou define-se aqui à parte.\n\n> Os separadores de baixo também se configuram: que cinco ecrãs lá estão é escolha tua."
+      },
+      "security": {
+        "title": "Como trancar tudo",
+        "summary": "PIN, biometria, um cofre para as chaves e cópias seladas.",
+        "body": "A segurança é um ecrã e sustenta quatro coisas diferentes.\n\n---\n\n## O bloqueio da aplicação\n\nUm PIN e, se quiseres, a biometria do telefone. Pedido ao abrir. Impede quem tem o teu telefone desbloqueado de ler as tuas contas.\n\n## O bloqueio do widget\n\nAcrescentar uma transação a partir do ecrã inicial pode pedir primeiro o PIN. Não se liga antes de existir um bloqueio da aplicação: não haveria nada a perguntar.\n\n## O cofre\n\nAs chaves de API e os tokens bancários não estão na base de dados. Vivem no armazenamento seguro do telefone, e a aplicação diz claramente quando estão trancados, em vez de falhar de outra maneira.\n\n## Cópias seladas\n\nUma palavra-passe de cópia própria, diferente do PIN, cifra cada cópia antes de sair da aplicação. Seis dígitos chegam para um telefone no bolso; um ficheiro numa nuvem pede uma palavra-passe a sério.\n\n---\n\n> Não há conta nem servidor. Nada aqui protege os dados de nós, porque nunca os temos: protege um telefone e os ficheiros que ele escreve."
+      }
     }
   },
   "payees": {
@@ -1153,7 +1185,10 @@
     "mine": "Este é o meu banco",
     "synced": "Já importado do banco",
     "apps": "Apps de bancos neste telemóvel",
-    "noApps": "Nenhum dos bancos que lemos está instalado"
+    "noApps": "Nenhum dos bancos que lemos está instalado",
+    "custom": "Personalizado",
+    "clearAll": "Limpar todas as notificações",
+    "cleared": "Notificações limpas"
   },
   "cashFlow": {
     "title": "Fluxo de caixa",

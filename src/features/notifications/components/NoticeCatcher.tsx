@@ -1,13 +1,17 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, View } from 'react-native';
+import { AppState, Pressable, View } from 'react-native';
 
 import { useLiveQuery } from '@/lib/db/live';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
+import { Icon } from '@/components/icons/Icon';
+import { Confirm } from '@/components/overlays/Confirm';
+import { useToast } from '@/components/overlays/Toast';
+import { useTheme } from '@/lib/theme';
 import {
   armCatcher,
   askForNotices,
@@ -22,6 +26,7 @@ import {
   noticeLinks,
 } from '@/features/notifications/domain/catcher';
 import {
+  forgetAllNotices,
   forgetNotice,
   forgetStrangers,
   markNoticeHandled,
@@ -41,6 +46,9 @@ const SYNC_LOOKBACK_MS = 604_800_000;
 export const NoticeCatcher = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
+  const toast = useToast();
+  const [clearing, setClearing] = useState(false);
   const [granted, setGranted] = useState(false);
   const [teaching, setTeaching] = useState(false);
   const [known, setKnown] = useState<string[]>([]);
@@ -174,12 +182,16 @@ export const NoticeCatcher = () => {
                         .join(' · ')
                     : notice.packageName
                 }
-                trailing={
-                  twin
-                    ? t('notices.synced')
-                    : parsed
-                      ? t('transactions.new')
-                      : t('common.delete')
+                trailing={twin ? t('notices.synced') : null}
+                action={
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t('common.delete')}
+                    onPress={() => void forgetNotice(notice.id)}
+                    className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
+                  >
+                    <Icon name="Trash2" size={18} color={theme.destructive} />
+                  </Pressable>
                 }
                 onPress={() => {
                   if (twin) {
@@ -213,6 +225,27 @@ export const NoticeCatcher = () => {
           })}
         </View>
       )}
+
+      {rows.length === 0 ? null : (
+        <Button
+          variant="destructive"
+          label={t('notices.clearAll')}
+          onPress={() => setClearing(true)}
+        />
+      )}
+
+      <Confirm
+        visible={clearing}
+        destructive
+        title={t('notices.clearAll')}
+        confirmLabel={t('common.delete')}
+        cancelLabel={t('common.cancel')}
+        onCancel={() => setClearing(false)}
+        onConfirm={() => {
+          setClearing(false);
+          void forgetAllNotices().then(() => toast(t('notices.cleared')));
+        }}
+      />
     </Section>
   );
 };

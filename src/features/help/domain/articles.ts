@@ -26,6 +26,19 @@ const article = (section: string, id: string, icon: IconName): HelpArticle => ({
 
 export const HELP_SECTIONS: readonly HelpSection[] = [
   {
+    id: 'doing',
+    icon: 'BookOpen',
+    title: 'settings.faq',
+    articles: [
+      article('doing', 'writing', 'Receipt'),
+      article('doing', 'accounts', 'Wallet'),
+      article('doing', 'categories', 'Shapes'),
+      article('doing', 'tags', 'Tags'),
+      article('doing', 'appearance', 'Palette'),
+      article('doing', 'security', 'ShieldCheck'),
+    ],
+  },
+  {
     id: 'money',
     icon: 'Receipt',
     title: 'transactions.title',

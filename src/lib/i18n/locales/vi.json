@@ -999,6 +999,38 @@
         "summary": "Hai cách để ghi lại một khoản mà không cần mở ứng dụng.",
         "body": "Phần lớn các giao dịch được ghi lại trong vòng ba mươi giây sau khi phát sinh, và thời gian lâu hơn thế đồng nghĩa với việc giao dịch sẽ không bao giờ được ghi lại.\n\n---\n\n## Tiện ích\n\nMột nút trên màn hình chính. Nút này mở biểu mẫu ngay lập tức, hoàn toàn trống — không số dư, không số liệu, không có gì hiển thị để người bên cạnh nhìn thấy.\n\n## Trình soạn thảo\n\nDưới biểu mẫu là ô nhập liệu tích hợp micrô và nút gửi. Hãy nói hoặc nhập nội dung giao dịch — *cà phê 45 bằng thẻ* — các trường thông tin sẽ tự động điền để bạn kiểm tra. Không có gì được lưu cho đến khi bạn xác nhận, trừ khi bạn chọn tự động áp dụng các thay đổi từ trợ lý.\n\n## Giọng nói\n\nMicrô ghi âm và bản ghi sẽ được chuyển đổi văn bản bởi cùng một nhà cung cấp xử lý trò chuyện. Hệ thống nhận diện của thiết bị không được sử dụng vì hầu hết các điện thoại không hỗ trợ tiếng Ukraina và thường báo lỗi thay vì hiển thị thông báo.\n\n> Cả hai lối vào đều tuân theo cài đặt khóa. Nếu ứng dụng bị khóa, bạn phải nhập mã PIN trước."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Cách ghi một giao dịch",
+        "summary": "Nút cộng, bốn ô, phần còn lại khi cần.",
+        "body": "Nút **cộng** dưới cùng danh sách giao dịch mở biểu mẫu. Chỉ số tiền là bắt buộc.\n\n---\n\n## Bốn ô quan trọng\n\n1. **Số tiền.** Bàn phím là máy tính: gõ `12+8`, `340/2`, `(50+30)*0.9` và nó dừng ở con số. Dấu do nút **−/+** trong ô quyết định, không phải dấu trừ gõ tay.\n2. **Loại.** Chi, thu hay chuyển khoản, ở trên cùng. Chuyển khoản hỏi tài khoản thứ hai và, nếu khác tiền tệ, hỏi thực nhận bao nhiêu.\n3. **Tài khoản.** Tiền đi từ đâu. Giữ nguyên tài khoản bạn dùng lần trước.\n4. **Danh mục.** Đó là gì. Báo cáo chỉ dựa vào nó.\n\n## Những thứ sẵn sàng khi cần\n\n- **Mục** — bạn đã mua gì, bằng lời của bạn. Gõ một mục đã dùng, phần còn lại của biểu mẫu tự điền như lần trước.\n- **Người nhận** — trả cho ai.\n- **Thẻ** — bất cứ điều gì bạn sẽ muốn lọc sau này.\n- **Ảnh** — cái kẹp giấy đính hóa đơn.\n- **Chia nhỏ** — tách số tiền thành các phần, mỗi phần có danh mục và tài khoản riêng.\n\n## Lối vào nhanh hơn\n\nTiện ích trên màn hình chính mở đúng biểu mẫu này. Dưới biểu mẫu có ô kèm micrô: nói hoặc gõ *cà phê 45 bằng thẻ*, trợ lý điền các ô, bạn kiểm lại.\n\n> Sửa một giao dịch cũng là màn hình đó. Không có gì đã viết bị mất vì bạn mở lại."
+      },
+      "accounts": {
+        "title": "Cách thêm tài khoản",
+        "summary": "Tên, loại, tiền tệ và hôm nay trong đó có bao nhiêu.",
+        "body": "Tài khoản nằm trong trình đơn, dưới **Accounts**, và nút cộng dưới cùng màn hình đó thêm một cái mới.\n\n---\n\n## Nó hỏi những gì\n\n- **Tên.** Cách bạn gọi nó: *Tiền mặt*, *Thẻ đen*, *Tiết kiệm*.\n- **Loại.** Tiền mặt, tài khoản thanh toán, thẻ, tiết kiệm, khoản vay — loại quyết định tiền có được tính là khả dụng không và đó là tài sản hay nợ.\n- **Tiền tệ.** Loại mà chính tài khoản giữ. Giao dịch bằng tiền khác mang theo cả hai con số.\n- **Số dư đầu.** Số có trong ngày bạn bắt đầu. Với thẻ tín dụng là số bạn nợ, ghi số âm.\n\n## Diện mạo riêng\n\nMột biểu tượng và một màu, để nhận ra tài khoản giữa tám cái khác. Cả hai đều tùy chọn và đổi được sau.\n\n## Các loại là của bạn\n\nBản thân các loại có thể đổi tên, thêm và xóa ở màn hình riêng. Xóa một loại sẽ hỏi chuyển tài khoản của nó đi đâu, thay vì bỏ chúng không loại.\n\n> Tài khoản bạn ngừng dùng thì **lưu trữ**, không xóa: nó rời khỏi các danh sách chọn và giữ lịch sử. Xóa thì mang theo cả giao dịch của nó."
+      },
+      "categories": {
+        "title": "Cách dựng danh mục",
+        "summary": "Một cây sâu tùy ý, và nó quyết định mọi báo cáo.",
+        "body": "Danh mục là thứ duy nhất báo cáo dựa vào, nên mười phút cho chúng là đáng.\n\n---\n\n## Một cái cây, không phải danh sách\n\nMột danh mục có thể nằm dưới danh mục khác: *Ăn uống › Đi chợ*, *Ăn uống › Nhà hàng*. Báo cáo đọc cả cha lẫn con, nên ăn uống có thể xem bằng một con số hoặc theo từng phần.\n\n## Chi hay thu\n\nMỗi danh mục là một trong hai, và điều đó không đổi. Hoàn tiền không phải danh mục thu: đó là tiền quay lại một danh mục chi, và dấu của số tiền nói điều đó.\n\n## Giữ danh sách ngắn\n\nMột danh mục bạn chưa từng dùng để lọc khiến mỗi giao dịch tốn thêm một lần chạm. Bắt đầu với mười. Chỉ tách khi một con số trong báo cáo quá thô cho câu hỏi bạn thực sự đặt ra.\n\n## Biểu tượng và màu\n\nCả hai đều tùy chọn. Danh mục không có chúng được vẽ từ chính tên nó, luôn cùng một màu, nên danh sách vẫn dễ đọc.\n\n> Xóa một danh mục vẫn để giao dịch của nó tại chỗ, chỉ là không có danh mục. Không mất gì, và báo cáo kế tiếp hiển thị chúng là chưa phân loại."
+      },
+      "tags": {
+        "title": "Thẻ, người nhận và mục",
+        "summary": "Ba danh sách tự đầy lên trong lúc bạn viết.",
+        "body": "Ba ô của biểu mẫu giữ danh sách riêng, và cả ba lớn lên nhờ được dùng.\n\n---\n\n## Người nhận\n\nCửa hàng hoặc người. Viết một lần, sau đó được gợi ý. Màn hình **Payees** cho thấy mỗi người tốn của bạn bao nhiêu và đổi tên một người ở mọi nơi cùng lúc.\n\n## Thẻ\n\nMọi thứ danh mục không trả lời được: một kỳ nghỉ, một lần sửa nhà, người bạn chia chi phí cùng. Một giao dịch mang được nhiều thẻ. Màn hình **Tags** đếm mỗi thẻ được dùng bao nhiêu lần, và bộ lọc tìm ra chúng.\n\n## Mục\n\nThứ bạn thực sự đã mua. Gõ một mục đã dùng, phần còn lại của giao dịch tự điền từ lần trước — số tiền, tài khoản, danh mục và người nhận. Vì vậy mục đáng để viết.\n\n---\n\n> Không cái nào trong ba là bắt buộc. Chúng tồn tại để giao dịch thứ tư cùng loại chỉ tốn hai lần chạm thay vì sáu."
+      },
+      "appearance": {
+        "title": "Cách chỉnh giao diện",
+        "summary": "Chủ đề, màu nhấn, độ bão hòa, bề mặt và những màu vẫn dễ đọc.",
+        "body": "Mọi thứ về giao diện nằm dưới **Appearance**, và mỗi thay đổi hiện ngay trên bản xem trước phía trên các nút.\n\n---\n\n## Chủ đề\n\nSáng, tối, hoặc theo điện thoại. Cả ba đều được vẽ đầy đủ: tối không phải một lớp lọc phủ lên sáng.\n\n## Màu nhấn\n\nMười bốn màu, hoặc sắc riêng bạn chọn từ vòng màu. Màu nhấn quyết định nút bấm, dấu hiệu và sắc nền của các bề mặt.\n\n## Độ bão hòa và bề mặt\n\n- **Độ bão hòa** — rực, thường hoặc dịu: màu nói to đến đâu.\n- **Bề mặt** — loại nhuốm màu đi theo sắc của màu nhấn; loại đơn sắc giữ đen và xám, chỉ để màu ở nơi có ý nghĩa: số tiền và các nút.\n\n## Thị giác màu\n\nMù màu lục, mù màu đỏ, mù màu lam và mù màu toàn phần thay các màu thu, chi và chuyển khoản bằng bộ vẫn phân biệt được. Mù màu toàn phần bỏ màu khỏi cả bề mặt.\n\n## Cỡ chữ\n\nĐi theo thiết lập trợ năng của Android, hoặc đặt riêng tại đây.\n\n> Các thẻ dưới cùng cũng chỉnh được: năm màn hình nào đứng ở đó là do bạn chọn."
+      },
+      "security": {
+        "title": "Cách khóa lại",
+        "summary": "Mã PIN, sinh trắc học, két cho khóa và bản sao niêm phong.",
+        "body": "Bảo mật là một màn hình, và nó giữ bốn thứ khác nhau.\n\n---\n\n## Khóa ứng dụng\n\nMột mã PIN và, nếu bạn muốn, sinh trắc học của điện thoại. Hỏi khi mở. Nó ngăn người đang cầm điện thoại đã mở khóa của bạn đọc sổ sách.\n\n## Khóa tiện ích\n\nThêm giao dịch từ màn hình chính có thể đòi mã PIN trước. Không bật được khi chưa có khóa ứng dụng: sẽ chẳng có gì để hỏi.\n\n## Két\n\nKhóa API và token ngân hàng không nằm trong cơ sở dữ liệu. Chúng ở trong kho lưu trữ an toàn của điện thoại, và ứng dụng nói thẳng khi chúng đang khóa, thay vì hỏng theo cách khác.\n\n## Bản sao niêm phong\n\nMật khẩu sao lưu riêng, khác mã PIN, mã hóa từng bản sao trước khi rời ứng dụng. Sáu chữ số là đủ cho chiếc điện thoại trong túi; một tệp trên đám mây cần mật khẩu thật sự.\n\n---\n\n> Không có tài khoản và không có máy chủ. Không gì ở đây bảo vệ dữ liệu khỏi chúng tôi, vì chúng tôi chưa bao giờ có nó: nó bảo vệ một chiếc điện thoại và những tệp mà máy ghi ra."
+      }
     }
   },
   "payees": {
@@ -1129,7 +1161,10 @@
     "mine": "Đây là ngân hàng của tôi",
     "synced": "Đã đồng bộ từ ngân hàng",
     "apps": "Ứng dụng ngân hàng trên điện thoại này",
-    "noApps": "Không có ứng dụng ngân hàng nào được hỗ trợ được cài đặt"
+    "noApps": "Không có ứng dụng ngân hàng nào được hỗ trợ được cài đặt",
+    "custom": "Tùy chỉnh",
+    "clearAll": "Xóa tất cả thông báo",
+    "cleared": "Đã xóa thông báo"
   },
   "cashFlow": {
     "title": "Dòng tiền",

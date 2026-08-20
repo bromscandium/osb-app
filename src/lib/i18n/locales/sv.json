@@ -1009,6 +1009,38 @@
         "summary": "Två sätt att registrera något utan att öppna appen.",
         "body": "De flesta transaktioner skrivs in inom trettio sekunder efter att de inträffar, och allt som tar längre tid än så är en transaktion som aldrig blir av.\n\n---\n\n## Widgeten\n\nEn knapp på startskärmen. Den öppnar formuläret, redo, helt rent — inga saldon, inga summor, inget läsbart över din axel.\n\n## Kompositören\n\nUnder formuläret finns ett inmatningsfält med en mikrofon och en sändknapp. Säg eller skriv vad som hände — *kaffe 45 med kort* — och fälten fylls i så att du kan kontrollera dem. Ingenting sparas förrän du sparar det, såvida du inte har bett om att assistentens ändringar ska bekräftas automatiskt.\n\n## Röst\n\nMikrofonen spelar in, och inspelningen transkriberas av samma leverantör som svarar i chatten. Enhetens egna igenkänning används inte: den saknar ukrainska på de flesta telefoner och misslyckas med ett felmeddelande i stället för att säga till.\n\n> Båda ingångarna respekterar låset. Om appen är låst kommer PIN-koden först."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Så skriver du in en transaktion",
+        "summary": "Plusknappen, fyra fält, resten vid behov.",
+        "body": "**Plus** längst ned i transaktionslistan öppnar formuläret. Bara beloppet är obligatoriskt.\n\n---\n\n## De fyra fält som räknas\n\n1. **Beloppet.** Tangentbordet är en räknare: skriv `12+8`, `340/2`, `(50+30)*0.9` och det landar på siffran. Tecknet sätts av knappen **−/+** i fältet, inte av ett skrivet minus.\n2. **Sorten.** Utgift, inkomst eller överföring, högst upp. En överföring frågar efter det andra kontot och, om valutorna skiljer sig, vad som faktiskt kom in.\n3. **Kontot.** Varifrån pengarna gick. Står kvar på det du använde sist.\n4. **Kategorin.** Vad det var. Rapporterna vilar bara på den.\n\n## Det som finns till hands när det behövs\n\n- **Post** — vad du köpte, med dina ord. Skriv en du använt förut så fylls resten av formuläret som förra gången.\n- **Betalningsmottagare** — vem som fick betalt.\n- **Etiketter** — allt du senare vill filtrera på.\n- **Ett foto** — gemet fäster kvittot.\n- **Delning** — delar beloppet i delar, var och en med egen kategori och eget konto.\n\n## Snabbare vägar in\n\nWidgeten på startskärmen öppnar samma formulär. Under formuläret finns ett fält med mikrofon: säg eller skriv *kaffe 45 med kort* så fyller assistenten fälten och du kontrollerar dem.\n\n> Att ändra en transaktion är samma skärm. Inget du skrivit går förlorat för att du öppnar den igen."
+      },
+      "accounts": {
+        "title": "Så lägger du till ett konto",
+        "summary": "Namn, sort, valuta och vad som finns på det idag.",
+        "body": "Konton bor i menyn under **Accounts**, och plus längst ned på den skärmen lägger till ett.\n\n---\n\n## Vad det frågar om\n\n- **Namn.** Vad du själv kallar det: *Kontanter*, *Svarta kortet*, *Sparande*.\n- **Sort.** Kontanter, lönekonto, kort, sparkonto, lån — sorten avgör om pengarna räknas som spenderbara och om det är tillgång eller skuld.\n- **Valuta.** Den kontot självt håller. En transaktion i annan valuta bär båda siffrorna.\n- **Ingående saldo.** Vad som står på det den dag du börjar. På ett kreditkort det du är skyldig, som negativt tal.\n\n## Ett eget utseende\n\nEn ikon och en färg, så att kontot känns igen bland åtta andra. Båda är frivilliga och båda går att ändra sedan.\n\n## Sorterna är dina\n\nSjälva sorterna kan döpas om, läggas till och tas bort på en egen skärm. Att ta bort en frågar vart dess konton ska, i stället för att lämna dem utan sort.\n\n> Ett konto du slutar använda **arkiveras**, tas inte bort: det lämnar väljarna och behåller sin historik. Att ta bort det tar med sig dess transaktioner."
+      },
+      "categories": {
+        "title": "Så bygger du kategorierna",
+        "summary": "Ett träd, så djupt du vill, och det avgör varje rapport.",
+        "body": "Kategorier är det enda rapporterna byggs av, så tio minuter på dem är väl använda.\n\n---\n\n## Ett träd, inte en lista\n\nEn kategori kan ligga under en annan: *Mat › Livsmedel*, *Mat › Restaurang*. Rapporten läser både förälder och barn, så mat kan ses som en siffra eller i delar.\n\n## Utgift eller inkomst\n\nVarje kategori är det ena eller det andra, och det ändras aldrig. En återbetalning är ingen inkomstkategori: det är pengar som kom tillbaka in i en utgiftskategori, och beloppets tecken säger det.\n\n## Håll listan kort\n\nEn kategori du aldrig filtrerat på kostar dig en tryckning extra vid varje transaktion. Börja med tio. Dela först när en siffra i rapporten är för grov för en fråga du verkligen ställde.\n\n## Ikon och färg\n\nBåda frivilliga. En kategori utan dem ritas ur sitt namn, varje gång i samma färg, så listan förblir läsbar ändå.\n\n> Att ta bort en kategori lämnar dess transaktioner kvar, utan kategori. Inget går förlorat, och i nästa rapport dyker de upp som oklassade."
+      },
+      "tags": {
+        "title": "Etiketter, mottagare och poster",
+        "summary": "Tre listor som fyller sig själva medan du skriver.",
+        "body": "Tre av formulärets fält för egna listor, och alla tre växer av att användas.\n\n---\n\n## Mottagare\n\nButiken eller personen. Skriven en gång, föreslagen sedan. Skärmen **Payees** visar vad var och en kostat dig och byter namn på en överallt på en gång.\n\n## Etiketter\n\nAllt en kategori inte svarar på: en semester, en renovering, personen du delar kostnader med. En transaktion bär flera. Skärmen **Tags** räknar hur ofta var och en används, och ett filter hittar dem.\n\n## Poster\n\nVad du faktiskt köpte. Skriv en du använt förut så fylls resten av transaktionen i från förra gången — belopp, konto, kategori och mottagare. Därför är posten värd att skriva.\n\n---\n\n> Inget av de tre är obligatoriskt. De finns för att den fjärde transaktionen av samma slag ska kosta två tryckningar i stället för sex."
+      },
+      "appearance": {
+        "title": "Så ställer du in utseendet",
+        "summary": "Tema, accent, mättnad, yta och färger som förblir läsbara.",
+        "body": "Allt om utseendet ligger under **Appearance**, och varje ändring syns direkt i förhandsvisningen ovanför reglagen.\n\n---\n\n## Tema\n\nLjust, mörkt eller det telefonen gör. Alla tre är ritade fullt ut: det mörka är inget filter över det ljusa.\n\n## Accent\n\nFjorton färger, eller din egen nyans från hjulet. Accenten avgör knappar, märken och ytornas underton.\n\n## Mättnad och yta\n\n- **Mättnad** — livlig, vanlig eller dämpad: hur högt färgerna talar.\n- **Yta** — tonad följer accentens nyans; monokrom behåller svart och grått och lämnar färg bara där den betyder något: belopp och reglage.\n\n## Färgseende\n\nDeuteranopi, protanopi, tritanopi och akromatopsi byter färgerna för inkomst, utgift och överföring mot en uppsättning som förblir urskiljbar. Akromatopsi tar bort färgen även från ytorna.\n\n## Textstorlek\n\nFöljer storleken i Androids tillgänglighetsinställningar, eller sätts här för sig.\n\n> Även flikarna längst ned går att ställa in: vilka fem skärmar som står där är ditt val."
+      },
+      "security": {
+        "title": "Så låser du allt",
+        "summary": "PIN, biometri, ett valv för nycklar och förseglade kopior.",
+        "body": "Säkerhet är en skärm, och den bär fyra olika saker.\n\n---\n\n## Applåset\n\nEn PIN-kod och, om du vill, telefonens biometri. Frågas vid öppning. Det hindrar den som håller din olåsta telefon från att läsa din bokföring.\n\n## Widgetlåset\n\nAtt lägga till en transaktion från startskärmen kan kräva PIN-koden först. Det går inte att slå på innan ett applås finns: det vore inget att fråga om.\n\n## Valvet\n\nAPI-nycklar och banktoken ligger inte i databasen. De bor i telefonens säkra lagring, och appen säger rakt ut när de är låsta i stället för att fallera på annat sätt.\n\n## Förseglade kopior\n\nEtt eget säkerhetskopielösenord, inte PIN-koden, krypterar varje kopia innan den lämnar appen. Sex siffror räcker för en telefon i fickan; en fil i ett moln kräver ett riktigt lösenord.\n\n---\n\n> Det finns varken konto eller server. Inget här skyddar data från oss, eftersom vi aldrig har dem: det skyddar en telefon och de filer den skriver."
+      }
     }
   },
   "payees": {
@@ -1141,7 +1173,10 @@
     "mine": "Det här är min bank",
     "synced": "Redan inläst från banken",
     "apps": "Bankappar på den här telefonen",
-    "noApps": "Inga av bankerna vi läser är installerade"
+    "noApps": "Inga av bankerna vi läser är installerade",
+    "custom": "Anpassad",
+    "clearAll": "Rensa alla aviseringar",
+    "cleared": "Aviseringar rensade"
   },
   "cashFlow": {
     "title": "Kassaflöde",

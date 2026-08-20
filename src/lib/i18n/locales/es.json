@@ -1019,6 +1019,38 @@
         "summary": "Dos formas de registrar algo sin abrir la aplicación.",
         "body": "La mayoría de las transacciones se escriben en los treinta segundos posteriores a que ocurren, y cualquier tiempo mayor significa una transacción que nunca se registra.\n\n---\n\n## El widget\n\nUn botón en la pantalla de inicio. Abre el formulario directamente, sin nada más: sin saldos, sin cifras, sin información visible para quienes te rodean.\n\n## El compositor\n\nDebajo del formulario, una entrada con un micrófono y un botón de enviar. Di o escribe lo que pasó — *café 45 con tarjeta* — y los campos se rellenan para que los revises. No se guarda nada hasta que lo guardes, a menos que hayas configurado que los cambios del asistente se confirmen automáticamente.\n\n## Voz\n\nEl micrófono graba y la grabación es transcrita por el mismo proveedor que responde al chat. No se utiliza el reconocedor propio del dispositivo: en la mayoría de los teléfonos no incluye ucraniano y falla con un error en lugar de avisarlo.\n\n> Ambas entradas respetan el bloqueo. Si la aplicación está bloqueada, primero se solicita el PIN."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Cómo anotar una transacción",
+        "summary": "El botón más, cuatro campos, el resto si hace falta.",
+        "body": "El **más** al pie de la lista de transacciones abre el formulario. Lo único obligatorio es el importe.\n\n---\n\n## Los cuatro campos que importan\n\n1. **El importe.** El teclado es una calculadora: escribe `12+8`, `340/2`, `(50+30)*0.9` y se queda con la cifra. El signo lo pone el botón **−/+** dentro del campo, no un menos tecleado.\n2. **El tipo.** Gasto, ingreso o traspaso, arriba. Un traspaso pide la segunda cuenta y, si las monedas difieren, cuánto llegó de verdad.\n3. **La cuenta.** De dónde salió el dinero. Se queda en la última que usaste.\n4. **La categoría.** Qué fue. Los informes se construyen solo sobre ella.\n\n## Lo que está a mano cuando hace falta\n\n- **Concepto** — qué compraste, con tus palabras. Escribe uno que ya hayas usado y el resto del formulario se rellena como la última vez.\n- **Beneficiario** — a quién se pagó.\n- **Etiquetas** — cualquier cosa por la que quieras filtrar después.\n- **Una foto** — el clip adjunta el recibo.\n- **División** — reparte el importe en partes, cada una con su categoría y su cuenta.\n\n## Entradas más rápidas\n\nEl widget de la pantalla de inicio abre este mismo formulario. Bajo el formulario hay un campo con micrófono: di o escribe *café 45 con tarjeta* y el asistente rellena los campos para que los revises.\n\n> Editar una transacción es la misma pantalla. Nada de lo escrito se pierde por volver a abrirla."
+      },
+      "accounts": {
+        "title": "Cómo añadir una cuenta",
+        "summary": "Nombre, tipo, moneda y cuánto hay hoy en ella.",
+        "body": "Las cuentas viven en el menú, bajo **Accounts**, y el más al pie de esa pantalla añade una.\n\n---\n\n## Lo que pregunta\n\n- **Nombre.** Como la llames tú: *Efectivo*, *Tarjeta negra*, *Ahorros*.\n- **Tipo.** Efectivo, cuenta corriente, tarjeta, ahorro, préstamo — el tipo decide si el dinero cuenta como disponible y si es patrimonio o deuda.\n- **Moneda.** La que la propia cuenta guarda. Una transacción en otra moneda conserva ambas cifras.\n- **Saldo inicial.** Lo que hay el día en que empiezas. En una tarjeta de crédito, lo que debes, en negativo.\n\n## Su propio aspecto\n\nUn icono y un color, para reconocer la cuenta entre otras ocho. Ambos son opcionales y ambos se cambian después.\n\n## Los tipos son tuyos\n\nLos tipos se renombran, se añaden y se borran en su propia pantalla. Borrar uno pregunta a dónde van sus cuentas, en lugar de dejarlas sin tipo.\n\n> Una cuenta que dejas de usar se **archiva**, no se borra: sale de los selectores y conserva su historia. Borrarla se lleva sus transacciones."
+      },
+      "categories": {
+        "title": "Cómo armar las categorías",
+        "summary": "Un árbol tan profundo como quieras, y decide cada informe.",
+        "body": "Las categorías son lo único sobre lo que se construyen los informes, así que diez minutos en ellas valen la pena.\n\n---\n\n## Un árbol, no una lista\n\nUna categoría puede colgar de otra: *Comida › Supermercado*, *Comida › Restaurante*. El informe lee el padre y el hijo, así que la comida se mira como una cifra o por partes.\n\n## Gasto o ingreso\n\nCada categoría es una de las dos, y eso no cambia. Una devolución no es categoría de ingreso: es dinero que volvió a una categoría de gasto, y lo dice el signo del importe.\n\n## Mantener la lista corta\n\nUna categoría por la que nunca filtraste te cuesta un toque más en cada transacción. Empieza con diez. Divide solo cuando una cifra del informe sea demasiado gruesa para una pregunta que de verdad hiciste.\n\n## Icono y color\n\nAmbos opcionales. Una categoría sin ellos se dibuja a partir de su nombre, siempre del mismo color, así que la lista se lee igual.\n\n> Borrar una categoría deja sus transacciones donde están, sin categoría. Nada se pierde, y en el siguiente informe salen como sin clasificar."
+      },
+      "tags": {
+        "title": "Etiquetas, beneficiarios y conceptos",
+        "summary": "Tres listas que se llenan solas mientras escribes.",
+        "body": "Tres campos del formulario llevan listas propias, y las tres crecen al usarse.\n\n---\n\n## Beneficiarios\n\nLa tienda o la persona. Escrito una vez, ofrecido después. La pantalla **Payees** muestra cuánto te ha costado cada uno y permite renombrar a uno en todas partes a la vez.\n\n## Etiquetas\n\nTodo lo que una categoría no responde: un viaje, una reforma, la persona con quien repartes gastos. Una transacción lleva varias. La pantalla **Tags** cuenta cuánto se usa cada una, y un filtro las encuentra.\n\n## Conceptos\n\nLo que compraste en realidad. Escribe uno ya usado y el resto de la transacción se completa como la última vez — importe, cuenta, categoría y beneficiario. Por eso vale la pena escribirlo.\n\n---\n\n> Ninguno de los tres es obligatorio. Existen para que la cuarta transacción del mismo tipo cueste dos toques en lugar de seis."
+      },
+      "appearance": {
+        "title": "Cómo ajustar el aspecto",
+        "summary": "Tema, acento, saturación, superficie y colores que siguen legibles.",
+        "body": "Todo lo del aspecto está bajo **Appearance**, y cada cambio se ve al momento en la vista previa sobre los controles.\n\n---\n\n## Tema\n\nClaro, oscuro o lo que haga el teléfono. Los tres están dibujados enteros: el oscuro no es un filtro sobre el claro.\n\n## Acento\n\nCatorce colores, o tu propio tono de la rueda. El acento decide los botones, las marcas y el matiz de las superficies.\n\n## Saturación y superficie\n\n- **Saturación** — viva, normal o apagada: cuánto gritan los colores.\n- **Superficie** — teñida sigue el tono del acento; monocroma deja negro y gris y guarda el color solo donde significa algo: importes y controles.\n\n## Visión del color\n\nDeuteranopía, protanopía, tritanopía y acromatopsia sustituyen los colores de ingreso, gasto y traspaso por un juego que sigue distinguiéndose. La acromatopsia quita el color también de las superficies.\n\n## Tamaño del texto\n\nSigue el ajuste de accesibilidad de Android o se fija aquí aparte.\n\n> Las pestañas de abajo también se configuran: qué cinco pantallas están ahí lo eliges tú."
+      },
+      "security": {
+        "title": "Cómo cerrarlo con llave",
+        "summary": "PIN, biometría, una caja fuerte para las claves y copias selladas.",
+        "body": "La seguridad es una pantalla y sostiene cuatro cosas distintas.\n\n---\n\n## El bloqueo de la app\n\nUn PIN y, si quieres, la biometría del teléfono. Se pide al abrir. Impide que quien tenga tu teléfono desbloqueado lea tus cuentas.\n\n## El bloqueo del widget\n\nAñadir una transacción desde la pantalla de inicio puede pedir antes el PIN. No se activa sin un bloqueo de app: no habría nada que preguntar.\n\n## La caja fuerte\n\nLas claves de API y los tokens bancarios no están en la base de datos. Viven en el almacén seguro del teléfono, y la app dice claramente cuándo están cerrados, en vez de fallar de otro modo.\n\n## Copias selladas\n\nUna contraseña de copia propia, distinta del PIN, cifra cada copia antes de que salga de la app. Seis dígitos bastan para un teléfono en el bolsillo; un archivo en la nube pide una contraseña de verdad.\n\n---\n\n> No hay cuenta ni servidor. Nada de esto protege los datos de nosotros, porque nunca los tenemos: protege un teléfono y los archivos que escribe."
+      }
     }
   },
   "payees": {
@@ -1153,7 +1185,10 @@
     "mine": "Este es mi banco",
     "synced": "Ya sincronizado desde el banco",
     "apps": "Aplicaciones bancarias en este teléfono",
-    "noApps": "Ninguno de los bancos que leemos está instalado"
+    "noApps": "Ninguno de los bancos que leemos está instalado",
+    "custom": "Personalizado",
+    "clearAll": "Borrar todas las notificaciones",
+    "cleared": "Notificaciones borradas"
   },
   "cashFlow": {
     "title": "Flujo de caja",

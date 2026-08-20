@@ -1019,6 +1019,38 @@
         "summary": "Două modalități de a înregistra ceva fără a deschide aplicația.",
         "body": "Cele mai multe tranzacții sunt notate în cele treizeci de secunde de după ce se produc, iar orice altceva care durează mai mult este o tranzacție care nu va mai fi notată niciodată.\n\n---\n\n## Widgetul\n\nUn singur buton pe ecranul de pornire. Deschide formularul, pregătit, fără nimic altceva pe el — fără solduri, fără cifre, fără nimic care să poată fi citit peste umărul tău.\n\n## Compunerea\n\nSub formular, un câmp de introducere cu un microfon și un buton de trimitere. Spune sau tastează ce s-a întâmplat — *cafea 45 cu cardul* — iar câmpurile se completează pentru a le verifica. Nimic nu este salvat până când nu apeși salvarea, cu excepția cazului în care ai cerut ca modificările asistentului să fie confirmate automat.\n\n## Voce\n\nMicrofonul înregistrează, iar înregistrarea este transcrisă de același furnizor care răspunde în chat. Propriul sistem de recunoaștere al dispozitivului nu este utilizat: nu are limba ucraineană pe majoritatea telefoanelor și dă greș cu o eroare în loc să recunoască asta.\n\n> Ambele intrări respectă blocarea. Dacă aplicația este blocată, PIN-ul are prioritate."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Cum notezi o tranzacție",
+        "summary": "Butonul plus, patru câmpuri, restul la nevoie.",
+        "body": "**Plusul** din josul listei de tranzacții deschide formularul. Obligatorie este doar suma.\n\n---\n\n## Cele patru câmpuri care contează\n\n1. **Suma.** Tastatura este un calculator: scrie `12+8`, `340/2`, `(50+30)*0.9` și se oprește la cifră. Semnul îl pune butonul **−/+** din câmp, nu un minus tastat.\n2. **Tipul.** Cheltuială, venit sau transfer, sus. Un transfer cere al doilea cont și, dacă monedele diferă, cât a ajuns cu adevărat.\n3. **Contul.** De unde au plecat banii. Rămâne pe ultimul folosit.\n4. **Categoria.** Ce a fost. Rapoartele se sprijină doar pe ea.\n\n## Ce stă la îndemână când e nevoie\n\n- **Articol** — ce ai cumpărat, cu cuvintele tale. Scrie unul folosit deja și restul formularului se completează ca data trecută.\n- **Beneficiar** — cui i s-a plătit.\n- **Etichete** — orice după care vei vrea să filtrezi mai târziu.\n- **O fotografie** — agrafa atașează bonul.\n- **Împărțire** — taie suma în părți, fiecare cu categoria și contul ei.\n\n## Intrări mai rapide\n\nWidgetul de pe ecranul principal deschide același formular. Sub formular este un câmp cu microfon: spune sau scrie *cafea 45 cu cardul*, iar asistentul completează câmpurile, tu doar verifici.\n\n> Editarea unei tranzacții este același ecran. Nimic din ce ai scris nu se pierde fiindcă o deschizi din nou."
+      },
+      "accounts": {
+        "title": "Cum adaugi un cont",
+        "summary": "Nume, tip, monedă și cât este în el astăzi.",
+        "body": "Conturile stau în meniu, la **Accounts**, iar plusul din josul acelui ecran adaugă unul.\n\n---\n\n## Ce întreabă\n\n- **Nume.** Cum îi spui tu: *Numerar*, *Cardul negru*, *Economii*.\n- **Tip.** Numerar, cont curent, card, economii, credit — tipul hotărăște dacă banii se socotesc drept cheltuibili și dacă e avere sau datorie.\n- **Monedă.** Cea pe care o ține contul. O tranzacție în altă monedă poartă ambele cifre.\n- **Sold inițial.** Cât este în el în ziua în care începi. La un card de credit, cât datorezi, cu minus.\n\n## Un chip al lui\n\nO pictogramă și o culoare, ca să recunoști contul între alte opt. Ambele opționale, ambele schimbabile mai târziu.\n\n## Tipurile îți aparțin\n\nTipurile se redenumesc, se adaugă și se șterg pe un ecran al lor. Ștergerea întreabă unde merg conturile lui, în loc să le lase fără tip.\n\n> Un cont pe care nu-l mai folosești se **arhivează**, nu se șterge: iese din selectoare și își păstrează istoria. Ștergerea îi ia și tranzacțiile."
+      },
+      "categories": {
+        "title": "Cum îți construiești categoriile",
+        "summary": "Un arbore oricât de adânc, și el hotărăște fiecare raport.",
+        "body": "Categoriile sunt singurul lucru pe care se clădesc rapoartele, așa că zece minute pe ele fac treabă.\n\n---\n\n## Un arbore, nu o listă\n\nO categorie poate sta sub alta: *Mâncare › Cumpărături*, *Mâncare › Restaurant*. Raportul citește și părintele, și copilul, așa că mâncarea se privește ca o cifră sau pe bucăți.\n\n## Cheltuială sau venit\n\nFiecare categorie este una dintre cele două și nu se schimbă. O rambursare nu este categorie de venit: sunt bani întorși într-o categorie de cheltuială, iar semnul sumei o spune.\n\n## Cum ții lista scurtă\n\nO categorie după care n-ai filtrat niciodată te costă o atingere în plus la fiecare tranzacție. Începe cu zece. Împarte abia când o cifră din raport e prea groasă pentru o întrebare pe care chiar ai pus-o.\n\n## Pictogramă și culoare\n\nAmândouă opționale. O categorie fără ele se desenează din propriul nume, de fiecare dată în aceeași culoare, așa că lista rămâne lizibilă oricum.\n\n> Ștergerea unei categorii lasă tranzacțiile ei pe loc, fără categorie. Nimic nu se pierde, iar în raportul următor apar drept neclasificate."
+      },
+      "tags": {
+        "title": "Etichete, beneficiari și articole",
+        "summary": "Trei liste care se umplu singure în timp ce scrii.",
+        "body": "Trei câmpuri ale formularului își țin liste proprii, iar toate trei cresc din folosire.\n\n---\n\n## Beneficiari\n\nMagazinul sau persoana. Scris o dată, propus apoi. Ecranul **Payees** arată cât te-a costat fiecare și redenumește unul peste tot dintr-o mișcare.\n\n## Etichete\n\nTot ce o categorie nu răspunde: o vacanță, o renovare, omul cu care împarți cheltuieli. O tranzacție duce mai multe. Ecranul **Tags** numără cât de des e folosită fiecare, iar un filtru le găsește.\n\n## Articole\n\nCe ai cumpărat de fapt. Scrie unul folosit deja și restul tranzacției se completează de data trecută — sumă, cont, categorie și beneficiar. De aceea merită scris articolul.\n\n---\n\n> Niciunul dintre cele trei nu e obligatoriu. Există ca a patra tranzacție de același fel să coste două atingeri în loc de șase."
+      },
+      "appearance": {
+        "title": "Cum potrivești aspectul",
+        "summary": "Temă, accent, saturație, suprafață și culori care rămân lizibile.",
+        "body": "Tot ce ține de aspect stă la **Appearance**, iar fiecare schimbare se vede imediat în previzualizarea de deasupra comenzilor.\n\n---\n\n## Tema\n\nDeschisă, întunecată sau ce face telefonul. Toate trei sunt desenate întreg: cea întunecată nu e un filtru peste cea deschisă.\n\n## Accentul\n\nPaisprezece culori sau nuanța ta din roată. Accentul hotărăște butoanele, semnele și subtonul suprafețelor.\n\n## Saturație și suprafață\n\n- **Saturație** — vie, obișnuită sau stinsă: cât de tare vorbesc culorile.\n- **Suprafață** — nuanțată urmează tonul accentului; monocromă păstrează negrul și griul și lasă culoarea doar unde înseamnă ceva: sume și comenzi.\n\n## Vederea culorilor\n\nDeuteranopia, protanopia, tritanopia și acromatopsia înlocuiesc culorile de venit, cheltuială și transfer cu un set care rămâne distinct. Acromatopsia scoate culoarea și din suprafețe.\n\n## Mărimea textului\n\nUrmează setarea de accesibilitate din Android sau se fixează separat aici.\n\n> Și filele de jos se configurează: care cinci ecrane stau acolo alegi tu."
+      },
+      "security": {
+        "title": "Cum încui totul",
+        "summary": "PIN, biometrie, un seif pentru chei și copii sigilate.",
+        "body": "Securitatea e un singur ecran și ține patru lucruri diferite.\n\n---\n\n## Blocarea aplicației\n\nUn PIN și, dacă vrei, biometria telefonului. Cerut la deschidere. Îl oprește pe cel care îți ține telefonul deblocat să-ți citească registrul.\n\n## Blocarea widgetului\n\nAdăugarea unei tranzacții din ecranul principal poate cere întâi PIN-ul. Nu se poate porni înainte să existe o blocare a aplicației: n-ar fi ce să întrebe.\n\n## Seiful\n\nCheile API și tokenurile bancare nu stau în bază. Stau în stocarea securizată a telefonului, iar aplicația spune limpede când sunt încuiate, în loc să cadă altfel.\n\n## Copii sigilate\n\nO parolă de copie proprie, alta decât PIN-ul, criptează fiecare copie înainte să părăsească aplicația. Șase cifre ajung pentru un telefon din buzunar; un fișier într-un nor cere o parolă adevărată.\n\n---\n\n> Nu există cont și nici server. Nimic de aici nu apără datele de noi, fiindcă nu le avem niciodată: apără un telefon și fișierele pe care le scrie."
+      }
     }
   },
   "payees": {
@@ -1153,7 +1185,10 @@
     "mine": "Aceasta e banca mea",
     "synced": "Deja preluat de la bancă",
     "apps": "Aplicații bancare pe acest telefon",
-    "noApps": "Niciuna dintre băncile acceptate nu este instalată"
+    "noApps": "Niciuna dintre băncile acceptate nu este instalată",
+    "custom": "Personalizat",
+    "clearAll": "Șterge toate notificările",
+    "cleared": "Notificări șterse"
   },
   "cashFlow": {
     "title": "Flux de numerar",

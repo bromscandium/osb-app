@@ -1019,6 +1019,38 @@
         "summary": "Deux façons d'enregistrer quelque chose sans ouvrir l'application.",
         "body": "La plupart des transactions sont saisies dans les trente secondes qui suivent, et tout ce qui dépasse ce délai est une transaction qui n'est jamais enregistrée.\n\n---\n\n## Le widget\n\nUn bouton sur l'écran d'accueil. Il ouvre le formulaire, prêt, sans rien d'autre — pas de soldes, pas de chiffres, rien de lisible par-dessus votre épaule.\n\n## Le compositeur\n\nSous le formulaire, un champ de saisie avec un microphone et un bouton d'envoi. Dites ou écrivez ce qui s'est passé — *café 45 par carte* — et les champs se remplissent pour que vous puissiez vérifier. Rien n'est enregistré tant que vous ne l'avez pas validé, sauf si vous avez demandé à ce que les modifications de l'assistant soient confirmées automatiquement.\n\n## Voix\n\nLe microphone enregistre, et l'enregistrement est retranscrit par le même fournisseur que celui qui répond au chat. Le propre système de reconnaissance de l'appareil n'est pas utilisé : il ne prend pas en charge l'ukrainien sur la plupart des téléphones et échoue avec une erreur plutôt que de le signaler.\n\n> Les deux accès respectent le verrouillage. Si l'application est verrouillée, le PIN s'affiche en premier."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Saisir une opération",
+        "summary": "Le bouton plus, quatre champs, le reste au besoin.",
+        "body": "Le **plus** au bas de la liste des opérations ouvre le formulaire. Seul le montant y est obligatoire.\n\n---\n\n## Les quatre champs qui comptent\n\n1. **Le montant.** Le clavier est une calculatrice : tape `12+8`, `340/2`, `(50+30)*0.9`, il s'arrête sur le chiffre. Le signe vient du bouton **−/+** dans le champ, pas d'un moins tapé.\n2. **Le type.** Dépense, revenu ou virement, en haut. Un virement demande le second compte et, si les devises diffèrent, ce qui est réellement arrivé.\n3. **Le compte.** D'où l'argent est parti. Il reste sur le dernier utilisé.\n4. **La catégorie.** Ce que c'était. Les rapports ne reposent que sur elle.\n\n## Ce qui attend quand il le faut\n\n- **Article** — ce que tu as acheté, avec tes mots. Écris-en un déjà utilisé et le reste du formulaire se remplit comme la dernière fois.\n- **Bénéficiaire** — à qui c'est payé.\n- **Étiquettes** — tout ce sur quoi tu voudras filtrer plus tard.\n- **Une photo** — le trombone attache le ticket.\n- **Ventilation** — découpe le montant en parts, chacune avec sa catégorie et son compte.\n\n## Des entrées plus rapides\n\nLe widget de l'écran d'accueil ouvre ce même formulaire. Sous le formulaire, un champ avec micro : dis ou écris *café 45 par carte* et l'assistant remplit les champs, tu vérifies.\n\n> Modifier une opération, c'est le même écran. Rien de ce qui est écrit ne se perd parce que tu l'ouvres de nouveau."
+      },
+      "accounts": {
+        "title": "Ajouter un compte",
+        "summary": "Un nom, un type, une devise, et ce qu'il contient aujourd'hui.",
+        "body": "Les comptes sont dans le menu sous **Accounts**, et le plus au bas de cet écran en ajoute un.\n\n---\n\n## Ce qu'il demande\n\n- **Nom.** Comme tu l'appelles : *Espèces*, *Carte noire*, *Épargne*.\n- **Type.** Espèces, compte courant, carte, épargne, prêt — le type décide si l'argent compte comme disponible et s'il s'agit d'un avoir ou d'une dette.\n- **Devise.** Celle que le compte détient. Une opération dans une autre devise garde les deux chiffres.\n- **Solde initial.** Ce qu'il contient le jour où tu commences. Pour une carte de crédit, ce que tu dois, en négatif.\n\n## Son propre aspect\n\nUne icône et une couleur, pour reconnaître le compte parmi huit autres. Les deux sont facultatifs et modifiables ensuite.\n\n## Les types t'appartiennent\n\nLes types se renomment, s'ajoutent et se suppriment sur leur propre écran. Supprimer un type demande où vont ses comptes, plutôt que de les laisser sans type.\n\n> Un compte dont tu ne te sers plus est **archivé**, pas supprimé : il quitte les sélecteurs et garde son histoire. Le supprimer emporte ses opérations."
+      },
+      "categories": {
+        "title": "Construire ses catégories",
+        "summary": "Un arbre aussi profond que tu veux, et il décide de chaque rapport.",
+        "body": "Les catégories sont la seule chose sur laquelle les rapports se construisent : dix minutes y sont bien placées.\n\n---\n\n## Un arbre, pas une liste\n\nUne catégorie peut tenir sous une autre : *Alimentation › Courses*, *Alimentation › Restaurant*. Le rapport lit le parent et l'enfant, donc l'alimentation se regarde d'un chiffre ou en parties.\n\n## Dépense ou revenu\n\nChaque catégorie est l'une ou l'autre, et cela ne change jamais. Un remboursement n'est pas une catégorie de revenu : c'est de l'argent revenu dans une catégorie de dépense, et le signe du montant le dit.\n\n## Garder la liste courte\n\nUne catégorie sur laquelle tu n'as jamais filtré te coûte un appui de plus à chaque opération. Commence par dix. Ne divise que lorsqu'un chiffre du rapport est trop grossier pour une question que tu as vraiment posée.\n\n## Icône et couleur\n\nFacultatives toutes les deux. Une catégorie sans elles se dessine à partir de son nom, toujours de la même couleur, et la liste reste lisible.\n\n> Supprimer une catégorie laisse ses opérations en place, sans catégorie. Rien n'est perdu, et le rapport suivant les montre comme non classées."
+      },
+      "tags": {
+        "title": "Étiquettes, bénéficiaires et articles",
+        "summary": "Trois listes qui se remplissent d'elles-mêmes à mesure que tu écris.",
+        "body": "Trois champs du formulaire tiennent leurs propres listes, et les trois grandissent à l'usage.\n\n---\n\n## Bénéficiaires\n\nLe magasin ou la personne. Écrit une fois, proposé ensuite. L'écran **Payees** montre ce que chacun t'a coûté et renomme l'un d'eux partout d'un coup.\n\n## Étiquettes\n\nTout ce à quoi une catégorie ne répond pas : des vacances, des travaux, la personne avec qui tu partages des frais. Une opération en porte plusieurs. L'écran **Tags** compte l'usage de chacune, et un filtre les retrouve.\n\n## Articles\n\nCe que tu as réellement acheté. Écris-en un déjà utilisé et le reste de l'opération se complète comme la dernière fois — montant, compte, catégorie et bénéficiaire. C'est pour cela que l'article vaut la peine.\n\n---\n\n> Aucun des trois n'est obligatoire. Ils existent pour que la quatrième opération du même genre coûte deux appuis au lieu de six."
+      },
+      "appearance": {
+        "title": "Régler l'apparence",
+        "summary": "Thème, accent, saturation, surface et des couleurs qui restent lisibles.",
+        "body": "Tout ce qui touche à l'apparence est sous **Appearance**, et chaque changement se voit aussitôt dans l'aperçu au-dessus des réglages.\n\n---\n\n## Thème\n\nClair, sombre, ou ce que fait le téléphone. Les trois sont dessinés en entier : le sombre n'est pas un filtre posé sur le clair.\n\n## Accent\n\nQuatorze couleurs, ou ta propre teinte prise sur la roue. L'accent décide des boutons, des marques et de la nuance des surfaces.\n\n## Saturation et surface\n\n- **Saturation** — vive, normale ou sourde : à quel point les couleurs parlent fort.\n- **Surface** — teintée suit la teinte de l'accent ; monochrome garde le noir et le gris et ne laisse la couleur que là où elle signifie quelque chose : les montants et les commandes.\n\n## Vision des couleurs\n\nDeutéranopie, protanopie, tritanopie et achromatopsie remplacent les couleurs du revenu, de la dépense et du virement par un jeu qui reste distinguable. L'achromatopsie retire aussi la couleur des surfaces.\n\n## Taille du texte\n\nSuit le réglage d'accessibilité d'Android, ou se fixe ici séparément.\n\n> Les onglets du bas se règlent aussi : quels cinq écrans s'y trouvent, c'est ton choix."
+      },
+      "security": {
+        "title": "Tout verrouiller",
+        "summary": "Un code, la biométrie, un coffre pour les clés et des copies scellées.",
+        "body": "La sécurité tient sur un écran, et cet écran porte quatre choses distinctes.\n\n---\n\n## Le verrou de l'application\n\nUn code, et la biométrie du téléphone si tu la veux. Demandé à l'ouverture. Il empêche celui qui tient ton téléphone déverrouillé de lire tes comptes.\n\n## Le verrou du widget\n\nAjouter une opération depuis l'écran d'accueil peut d'abord demander le code. Impossible à activer sans verrou d'application : il n'y aurait rien à demander.\n\n## Le coffre\n\nLes clés d'API et les jetons bancaires ne sont pas dans la base. Ils vivent dans le stockage sécurisé du téléphone, et l'application dit clairement quand ils sont fermés, au lieu d'échouer autrement.\n\n## Copies scellées\n\nUn mot de passe de sauvegarde à part, différent du code, chiffre chaque copie avant qu'elle quitte l'application. Six chiffres suffisent pour un téléphone dans une poche ; un fichier dans un nuage réclame un vrai mot de passe.\n\n---\n\n> Il n'y a ni compte ni serveur. Rien ici ne protège les données de nous, puisque nous ne les avons jamais : cela protège un téléphone et les fichiers qu'il écrit."
+      }
     }
   },
   "payees": {
@@ -1153,7 +1185,10 @@
     "mine": "C’est ma banque",
     "synced": "Déjà importé de la banque",
     "apps": "Applications bancaires sur cet appareil",
-    "noApps": "Aucune des banques prises en charge n'est installée"
+    "noApps": "Aucune des banques prises en charge n'est installée",
+    "custom": "Personnalisé",
+    "clearAll": "Effacer toutes les notifications",
+    "cleared": "Notifications effacées"
   },
   "cashFlow": {
     "title": "Flux de trésorerie",

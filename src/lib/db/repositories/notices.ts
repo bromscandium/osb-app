@@ -59,3 +59,6 @@ export const forgetStrangers = async (
     await db.delete(notices).where(eq(notices.id, row.id));
   }
 };
+
+export const forgetAllNotices = (): Promise<unknown> =>
+  db.delete(notices).where(isNull(notices.handledAt));

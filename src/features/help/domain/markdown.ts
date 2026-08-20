@@ -53,3 +53,27 @@ export const blocksIn = (source: string): Block[] =>
     .map((line) => line.trim())
     .filter((line) => line.length > 0)
     .map(blockFor);
+
+export interface Span {
+  text: string;
+  strong: boolean;
+}
+
+const STRONG = /\*\*(.+?)\*\*/g;
+
+export const spansIn = (text: string): Span[] => {
+  const spans: Span[] = [];
+  let at = 0;
+
+  for (const found of text.matchAll(STRONG)) {
+    const start = found.index;
+    if (start > at) spans.push({ text: text.slice(at, start), strong: false });
+
+    spans.push({ text: found[1] ?? '', strong: true });
+    at = start + found[0].length;
+  }
+
+  if (at < text.length) spans.push({ text: text.slice(at), strong: false });
+
+  return spans.length > 0 ? spans : [{ text, strong: false }];
+};

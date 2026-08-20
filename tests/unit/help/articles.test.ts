@@ -23,6 +23,7 @@ const written = (section: string, article: string): Written | null => {
 describe('the help itself', () => {
   it('answers for every part of the app', () => {
     expect(HELP_SECTIONS.map((section) => section.id)).toEqual([
+      'doing',
       'money',
       'accounts',
       'currency',

@@ -1029,6 +1029,38 @@
         "summary": "Dwa sposoby na zarejestrowanie czegoś bez otwierania aplikacji.",
         "body": "Większość transakcji jest zapisywana w ciągu trzydziestu sekund od ich dokonania, a wszystko dłuższe niż to to transakcja, która nigdy nie zostanie zapisana.\n\n---\n\n## Widżet\n\nJeden przycisk na ekranie głównym. Otwiera gotowy formularz, bez niczego innego — żadnych sald, żadnych cyfr, niczego czytelnego przez ramię.\n\n## Edytor\n\nPod formularzem znajduje się pole wprowadzania z mikrofonem i przyciskiem wysyłania. Powiedz lub wpisz, co się stało — *kawa 45 kartą* — a pola wypełnią się do sprawdzenia. Nic nie jest zapisywane, dopóki tego nie zapiszesz, chyba że poprosiłeś o automatyczne potwierdzanie zmian asystenta.\n\n## Głos\n\nMikrofon nagrywa, a nagranie jest transkrybowane przez tego samego dostawcę, który odpowiada na czat. Własny mechanizm rozpoznawania urządzenia nie jest używany: nie ma języka ukraińskiego na większości telefonów i kończy się błędem zamiast o tym powiedzieć.\n\n> Oba wejścia szanują blokadę. Jeśli aplikacja jest zablokowana, najpierw pojawia się PIN."
       }
+    },
+    "doing": {
+      "writing": {
+        "title": "Jak zapisać transakcję",
+        "summary": "Przycisk plus, cztery pola, reszta w razie potrzeby.",
+        "body": "**Plus** na dole listy transakcji otwiera formularz. Obowiązkowa jest tylko kwota.\n\n---\n\n## Cztery pola, które się liczą\n\n1. **Kwota.** Klawiatura jest kalkulatorem: wpisz `12+8`, `340/2`, `(50+30)*0.9`, a ustali się na wyniku. Znak ustawia przycisk **−/+** wewnątrz pola, a nie minus z klawiatury.\n2. **Typ.** Wydatek, przychód albo przelew, u góry. Przelew pyta o drugie konto, a gdy waluty się różnią — także o to, ile faktycznie wpłynęło.\n3. **Konto.** Skąd poszły pieniądze. Zostaje to, którego użyłeś ostatnio.\n4. **Kategoria.** Czym to było. Raporty stoją wyłącznie na niej.\n\n## Co jest pod ręką, gdy trzeba\n\n- **Pozycja** — co kupiłeś, własnymi słowami. Wpisz tę, której już używałeś, a reszta formularza wypełni się jak poprzednio.\n- **Odbiorca** — komu zapłacono.\n- **Tagi** — wszystko, po czym zechcesz później filtrować.\n- **Zdjęcie** — spinacz dopina paragon.\n- **Podział** — dzieli kwotę na części, każda z własną kategorią i kontem.\n\n## Szybsze wejścia\n\nWidżet na ekranie głównym otwiera ten sam formularz. Pod formularzem jest pole z mikrofonem: powiedz albo wpisz *kawa 45 kartą*, a asystent wypełni pola, ty tylko sprawdzisz.\n\n> Edycja transakcji to ten sam ekran. Nic z napisanego nie ginie przez to, że otworzysz go ponownie."
+      },
+      "accounts": {
+        "title": "Jak dodać konto",
+        "summary": "Nazwa, typ, waluta i ile jest na nim dzisiaj.",
+        "body": "Konta są w menu pod **Accounts**, a plus na dole tego ekranu dodaje nowe.\n\n---\n\n## O co pyta\n\n- **Nazwa.** Jak sam je nazywasz: *Gotówka*, *Czarna karta*, *Oszczędności*.\n- **Typ.** Gotówka, rachunek bieżący, karta, oszczędności, kredyt — typ decyduje, czy pieniądze liczą się jako możliwe do wydania i czy to majątek, czy dług.\n- **Waluta.** Ta, którą trzyma samo konto. Transakcja w innej walucie niesie obie liczby.\n- **Saldo początkowe.** Ile jest na nim w dniu, w którym zaczynasz. Przy karcie kredytowej to, ile jesteś winien, liczbą ujemną.\n\n## Własny wygląd\n\nIkona i kolor, żeby konto dało się rozpoznać wśród ośmiu innych. Oba są opcjonalne i oba można później zmienić.\n\n## Typy należą do ciebie\n\nSame typy można zmieniać, dodawać i usuwać na osobnym ekranie. Usunięcie pyta, dokąd przenieść ich konta, zamiast zostawiać je bez typu.\n\n> Konto, którego przestajesz używać, **archiwizuje się**, a nie usuwa: znika z wyborów i zachowuje historię. Usunięcie zabiera ze sobą jego transakcje."
+      },
+      "categories": {
+        "title": "Jak zbudować kategorie",
+        "summary": "Drzewo dowolnej głębokości, i to ono decyduje o każdym raporcie.",
+        "body": "Kategorie to jedyne, z czego budują się raporty, więc dziesięć minut na nie jest tego warte.\n\n---\n\n## Drzewo, nie lista\n\nKategoria może stać pod inną: *Jedzenie › Zakupy*, *Jedzenie › Restauracja*. Raport czyta i rodzica, i dziecko, więc na jedzenie można patrzeć jedną liczbą albo po częściach.\n\n## Wydatek albo przychód\n\nKażda kategoria jest jednym z dwojga i to się nie zmienia. Zwrot nie jest kategorią przychodową — to pieniądze, które wróciły do kategorii wydatkowej, i mówi o tym znak kwoty.\n\n## Jak trzymać listę małą\n\nKategoria, po której nigdy nie filtrowałeś, kosztuje cię dodatkowe stuknięcie przy każdej transakcji. Zacznij od dziesięciu. Dzielić warto dopiero wtedy, gdy liczba w raporcie jest zbyt zgrubna na pytanie, które naprawdę zadałeś.\n\n## Ikona i kolor\n\nOba opcjonalne. Kategoria bez nich rysuje się z własnej nazwy, za każdym razem tym samym kolorem, więc lista zostaje czytelna tak czy inaczej.\n\n> Usunięcie kategorii zostawia jej transakcje na miejscu, bez kategorii. Nic nie ginie, a w kolejnym raporcie pojawią się jako nieprzypisane."
+      },
+      "tags": {
+        "title": "Tagi, odbiorcy i pozycje",
+        "summary": "Trzy listy, które wypełniają się same, gdy piszesz.",
+        "body": "Trzy pola formularza prowadzą własne listy i wszystkie trzy rosną przez używanie.\n\n---\n\n## Odbiorcy\n\nSklep albo osoba. Raz wpisany, dalej podpowiadany. Ekran **Payees** pokazuje, ile każdy z nich cię kosztował, i pozwala zmienić nazwę jednego wszędzie naraz.\n\n## Tagi\n\nWszystko, na co kategoria nie odpowie: wakacje, remont, osoba, z którą dzielisz koszty. Transakcja uniesie kilka. Ekran **Tags** liczy, jak często każdy jest używany, a filtr je znajduje.\n\n## Pozycje\n\nCo właściwie kupiłeś. Wpisz tę, której już używałeś, a reszta transakcji uzupełni się z poprzedniego razu — kwota, konto, kategoria i odbiorca. Dlatego pozycję warto pisać.\n\n---\n\n> Żadne z trojga nie jest obowiązkowe. Istnieją po to, by czwarta transakcja tego samego rodzaju kosztowała dwa stuknięcia zamiast sześciu."
+      },
+      "appearance": {
+        "title": "Jak ustawić wygląd",
+        "summary": "Motyw, akcent, nasycenie, powierzchnia i kolory, które pozostają czytelne.",
+        "body": "Wszystko o wyglądzie jest pod **Appearance**, a każdą zmianę widać od razu na podglądzie nad kontrolkami.\n\n---\n\n## Motyw\n\nJasny, ciemny albo taki, jak w telefonie. Wszystkie trzy są narysowane w całości — ciemny nie jest filtrem na jasnym.\n\n## Akcent\n\nCzternaście kolorów albo własny odcień z koła. Akcent decyduje o przyciskach, znacznikach i podbarwieniu powierzchni.\n\n## Nasycenie i powierzchnia\n\n- **Nasycenie** — żywe, zwykłe albo stonowane: jak głośne są kolory.\n- **Powierzchnia** — barwiona idzie za odcieniem akcentu, monochromatyczna zostawia czerń i szarość, a kolor tylko tam, gdzie coś znaczy: kwoty i kontrolki.\n\n## Widzenie barw\n\nDeuteranopia, protanopia, tritanopia i achromatopsja zastępują kolory przychodu, wydatku i przelewu zestawem, który pozostaje rozróżnialny. Achromatopsja zdejmuje kolor również z powierzchni.\n\n## Rozmiar tekstu\n\nIdzie za ustawieniem dostępności Androida albo ustawia się tutaj osobno.\n\n> Dolne zakładki też się konfiguruje: która piątka ekranów tam stoi, zależy od ciebie."
+      },
+      "security": {
+        "title": "Jak to zamknąć na klucz",
+        "summary": "PIN, biometria, sejf na klucze i zapieczętowane kopie.",
+        "body": "Bezpieczeństwo to jeden ekran, a trzyma cztery różne rzeczy.\n\n---\n\n## Blokada aplikacji\n\nPIN, a jeśli chcesz — biometria telefonu. Pytana przy otwarciu. Powstrzymuje tego, kto trzyma twój odblokowany telefon, przed czytaniem twojej księgi.\n\n## Blokada widżetu\n\nDodanie transakcji z ekranu głównego może najpierw wymagać PIN-u. Nie da się tego włączyć, zanim istnieje blokada aplikacji — nie byłoby o co pytać.\n\n## Sejf\n\nKlucze API i tokeny bankowe nie leżą w bazie. Są w zabezpieczonym magazynie telefonu, a aplikacja mówi wprost, gdy są zamknięte, zamiast psuć się w inny sposób.\n\n## Zapieczętowane kopie\n\nWłasne hasło kopii, inne niż PIN, szyfruje każdą kopię, zanim opuści aplikację. Sześć cyfr wystarczy telefonowi w kieszeni; plik w chmurze potrzebuje prawdziwego hasła.\n\n---\n\n> Nie ma tu konta ani serwera. Nic na tym ekranie nie chroni danych przed nami, bo nigdy ich nie mamy — chroni telefon i pliki, które zapisuje."
+      }
     }
   },
   "payees": {
@@ -1165,7 +1197,10 @@
     "mine": "To mój bank",
     "synced": "Już pobrano z banku",
     "apps": "Aplikacje bankowe na tym telefonie",
-    "noApps": "Brak zainstalowanych obsługiwanych banków"
+    "noApps": "Brak zainstalowanych obsługiwanych banków",
+    "custom": "Własny",
+    "clearAll": "Wyczyść wszystkie powiadomienia",
+    "cleared": "Powiadomienia wyczyszczone"
   },
   "cashFlow": {
     "title": "Przepływ gotówki",

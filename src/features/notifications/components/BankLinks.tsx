@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { PickerSheet } from '@/components/choice/PickerSheet';
 import { Segmented } from '@/components/choice/Segmented';
@@ -9,10 +9,14 @@ import { SelectRow } from '@/components/rows/SelectRow';
 import { Text } from '@/components/ui/Text';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { asIconName } from '@/components/icons/names';
+import { Icon } from '@/components/icons/Icon';
+import { useTheme } from '@/lib/theme';
 import {
+  dropPackage,
   installedBanks,
   linkNotices,
   noticeLinks,
+  ownPackages,
   unlinkNotices,
 } from '@/features/notifications/domain/catcher';
 import {
@@ -47,14 +51,20 @@ const KINDS: readonly Kind[] = [
 
 export const BankLinks = () => {
   const { t } = useTranslation();
+  const theme = useTheme();
   const [apps, setApps] = useState<string[]>([]);
   const [links, setLinks] = useState<NoticeLink[]>([]);
   const [picking, setPicking] = useState<string | null>(null);
+  const [own, setOwn] = useState<string[]>([]);
   const [holds, setHolds] = useState<Holding>('bank');
   const { data: accounts } = useLiveQuery(accountListQuery());
 
   const look = useCallback(() => {
-    setApps(installedBanks());
+    void ownPackages().then((own) => {
+      setOwn(own);
+      setApps([...new Set([...installedBanks(), ...own])]);
+    });
+
     void noticeLinks().then(setLinks);
   }, []);
 
@@ -133,8 +143,21 @@ export const BankLinks = () => {
                     size={32}
                   />
                 }
-                trailing={linked ?? t('transactions.account')}
+                trailing={linked}
+                tag={own.includes(packageName) ? t('notices.custom') : null}
                 divided={at < mine.length - 1}
+                action={
+                  own.includes(packageName) ? (
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={t('common.delete')}
+                      onPress={() => void dropPackage(packageName).then(look)}
+                      className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
+                    >
+                      <Icon name="Trash2" size={18} color={theme.destructive} />
+                    </Pressable>
+                  ) : null
+                }
                 onPress={() => setPicking(packageName)}
               />
             );
