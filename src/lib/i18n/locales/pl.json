@@ -1160,7 +1160,8 @@
     "learn": "Znajdź mój bank",
     "learningStop": "Zatrzymaj szukanie",
     "unknown": "Nieznane aplikacje",
-    "mine": "To mój bank"
+    "mine": "To mój bank",
+    "synced": "Już pobrano z banku"
   },
   "cashFlow": {
     "title": "Przepływ gotówki",

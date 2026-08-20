@@ -1148,7 +1148,8 @@
     "learn": "Trouver ma banque",
     "learningStop": "Arrêter la recherche",
     "unknown": "Applications inconnues",
-    "mine": "C’est ma banque"
+    "mine": "C’est ma banque",
+    "synced": "Déjà importé de la banque"
   },
   "cashFlow": {
     "title": "Flux de trésorerie",

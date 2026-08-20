@@ -1136,7 +1136,8 @@
     "learn": "Bankamı bul",
     "learningStop": "Aramayı durdur",
     "unknown": "Bilinmeyen uygulamalar",
-    "mine": "Bu benim bankam"
+    "mine": "Bu benim bankam",
+    "synced": "Bankadan zaten içe aktarıldı"
   },
   "cashFlow": {
     "title": "Nakit akışı",

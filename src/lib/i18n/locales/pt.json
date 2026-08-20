@@ -1148,7 +1148,8 @@
     "learn": "Encontrar o meu banco",
     "learningStop": "Parar de procurar",
     "unknown": "Apps desconhecidas",
-    "mine": "Este é o meu banco"
+    "mine": "Este é o meu banco",
+    "synced": "Já importado do banco"
   },
   "cashFlow": {
     "title": "Fluxo de caixa",

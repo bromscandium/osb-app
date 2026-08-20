@@ -1136,7 +1136,8 @@
     "learn": "Mijn bank vinden",
     "learningStop": "Stoppen met zoeken",
     "unknown": "Onbekende apps",
-    "mine": "Dit is mijn bank"
+    "mine": "Dit is mijn bank",
+    "synced": "Al afkomstig van de bank"
   },
   "cashFlow": {
     "title": "Kasstroom",

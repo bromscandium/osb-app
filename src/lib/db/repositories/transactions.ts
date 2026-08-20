@@ -1,4 +1,4 @@
-import { asc, between, desc, eq, inArray, sql } from 'drizzle-orm';
+import { and, asc, between, desc, eq, gte, inArray, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 
 import {
@@ -451,3 +451,21 @@ export const deleteTransaction = async (id: string): Promise<void> => {
 };
 
 export const defaultOccurredAt = (): string => nowIso();
+
+export const syncedSinceQuery = (since: string) =>
+  db
+    .select({
+      id: transactions.id,
+      amount: transactions.amount,
+      currency: transactions.currency,
+      occurredAt: transactions.occurredAt,
+    })
+    .from(transactions)
+    .where(
+      and(
+        eq(transactions.source, 'provider'),
+        gte(transactions.occurredAt, since),
+      ),
+    )
+    .orderBy(desc(transactions.occurredAt))
+    .limit(200);

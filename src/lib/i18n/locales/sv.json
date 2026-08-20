@@ -1136,7 +1136,8 @@
     "learn": "Hitta min bank",
     "learningStop": "Sluta leta",
     "unknown": "Okända appar",
-    "mine": "Det här är min bank"
+    "mine": "Det här är min bank",
+    "synced": "Redan inläst från banken"
   },
   "cashFlow": {
     "title": "Kassaflöde",

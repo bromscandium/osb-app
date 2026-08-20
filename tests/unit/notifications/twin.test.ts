@@ -1,0 +1,71 @@
+import { describe, expect, it } from 'bun:test';
+
+import {
+  sameMovement,
+  twinOf,
+  TWIN_WINDOW_MS,
+  type Movement,
+  type SyncedRow,
+} from '@/features/notifications/domain/twin';
+import { toMicros } from '@/lib/money';
+
+const notice: Movement = {
+  amount: 342.6,
+  currency: 'UAH',
+  direction: 'expense',
+  occurredAt: '2026-08-20T10:00:00.000Z',
+};
+
+const row: SyncedRow = {
+  id: 'from-the-bank',
+  amount: toMicros(-342.6),
+  currency: 'UAH',
+  occurredAt: '2026-08-20T10:00:00.000Z',
+};
+
+describe('a notice the bank has already told us about', () => {
+  it('is the same movement when the figure, the sign and the hour agree', () => {
+    expect(sameMovement(notice, row)).toBe(true);
+  });
+
+  it('is not the same when the sign is the other way', () => {
+    expect(sameMovement({ ...notice, direction: 'income' }, row)).toBe(false);
+  });
+
+  it('is not the same in another currency', () => {
+    expect(sameMovement({ ...notice, currency: 'EUR' }, row)).toBe(false);
+  });
+
+  it('is not the same for a different figure', () => {
+    expect(sameMovement({ ...notice, amount: 342.61 }, row)).toBe(false);
+  });
+
+  it('holds while the bank is late, and lets go when it is a day late', () => {
+    const later = (ms: number): SyncedRow => ({
+      ...row,
+      occurredAt: new Date(Date.parse(row.occurredAt) + ms).toISOString(),
+    });
+
+    expect(sameMovement(notice, later(TWIN_WINDOW_MS))).toBe(true);
+    expect(sameMovement(notice, later(TWIN_WINDOW_MS + 1000))).toBe(false);
+    expect(sameMovement(notice, later(-TWIN_WINDOW_MS))).toBe(true);
+  });
+
+  it('reads a date it cannot parse as no match', () => {
+    expect(sameMovement(notice, { ...row, occurredAt: 'yesterday' })).toBe(
+      false,
+    );
+  });
+
+  it('finds the one row among many, or none', () => {
+    const others: SyncedRow[] = [
+      { ...row, id: 'other-currency', currency: 'EUR' },
+      { ...row, id: 'other-amount', amount: toMicros(-42) },
+      row,
+    ];
+
+    expect(twinOf(notice, others)?.id).toBe('from-the-bank');
+    expect(twinOf(notice, others.slice(0, 2))).toBeNull();
+    expect(twinOf(notice, [])).toBeNull();
+  });
+});

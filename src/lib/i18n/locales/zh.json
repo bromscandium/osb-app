@@ -1124,7 +1124,8 @@
     "learn": "找到我的银行",
     "learningStop": "停止查找",
     "unknown": "未知应用",
-    "mine": "这是我的银行"
+    "mine": "这是我的银行",
+    "synced": "已从银行同步"
   },
   "cashFlow": {
     "title": "现金流",

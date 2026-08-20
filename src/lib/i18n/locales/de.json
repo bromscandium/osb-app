@@ -1136,7 +1136,8 @@
     "learn": "Meine Bank finden",
     "learningStop": "Suche beenden",
     "unknown": "Unbekannte Apps",
-    "mine": "Das ist meine Bank"
+    "mine": "Das ist meine Bank",
+    "synced": "Bereits von der Bank importiert"
   },
   "cashFlow": {
     "title": "Geldfluss",

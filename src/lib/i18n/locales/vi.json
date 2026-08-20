@@ -1124,7 +1124,8 @@
     "learn": "Tìm ngân hàng của tôi",
     "learningStop": "Dừng tìm",
     "unknown": "Ứng dụng chưa biết",
-    "mine": "Đây là ngân hàng của tôi"
+    "mine": "Đây là ngân hàng của tôi",
+    "synced": "Đã đồng bộ từ ngân hàng"
   },
   "cashFlow": {
     "title": "Dòng tiền",

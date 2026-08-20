@@ -1148,7 +1148,8 @@
     "learn": "Găsește banca mea",
     "learningStop": "Oprește căutarea",
     "unknown": "Aplicații necunoscute",
-    "mine": "Aceasta e banca mea"
+    "mine": "Aceasta e banca mea",
+    "synced": "Deja preluat de la bancă"
   },
   "cashFlow": {
     "title": "Flux de numerar",

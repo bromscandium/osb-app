@@ -1136,7 +1136,8 @@
     "learn": "Bankom megkeresése",
     "learningStop": "Keresés leállítása",
     "unknown": "Ismeretlen alkalmazások",
-    "mine": "Ez az én bankom"
+    "mine": "Ez az én bankom",
+    "synced": "Már megérkezett a banktól"
   },
   "cashFlow": {
     "title": "Pénzáramlás",

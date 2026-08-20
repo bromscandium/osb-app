@@ -1124,7 +1124,8 @@
     "learn": "내 은행 찾기",
     "learningStop": "찾기 중지",
     "unknown": "알 수 없는 앱",
-    "mine": "이것이 내 은행입니다"
+    "mine": "이것이 내 은행입니다",
+    "synced": "은행에서 이미 가져옴"
   },
   "cashFlow": {
     "title": "현금 흐름",

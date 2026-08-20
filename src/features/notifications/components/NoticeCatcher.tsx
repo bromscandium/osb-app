@@ -28,6 +28,10 @@ import {
 } from '@/lib/db/repositories/notices';
 import { parseAnyNotice } from '@/lib/providers/notices/parse';
 import { noticeTemplates } from '@/lib/providers/notices/templates';
+import { syncedSinceQuery } from '@/lib/db/repositories/transactions';
+import { TWIN_WINDOW_MS, twinOf } from '@/features/notifications/domain/twin';
+
+const SYNC_LOOKBACK_MS = 604_800_000;
 
 export const NoticeCatcher = () => {
   const { t } = useTranslation();
@@ -36,8 +40,11 @@ export const NoticeCatcher = () => {
   const [teaching, setTeaching] = useState(false);
   const [known, setKnown] = useState<string[]>([]);
   const { data: caught } = useLiveQuery(noticeListQuery());
+  const [since, setSince] = useState('');
+  const { data: synced } = useLiveQuery(syncedSinceQuery(since));
 
   const look = useCallback(() => {
+    setSince(new Date(Date.now() - SYNC_LOOKBACK_MS).toISOString());
     setGranted(catcherGranted());
     setTeaching(learning());
 
@@ -132,6 +139,19 @@ export const NoticeCatcher = () => {
               noticeTemplates,
             );
 
+            const twin = parsed
+              ? twinOf(
+                  {
+                    amount: parsed.amount,
+                    currency: parsed.currency,
+                    direction: parsed.direction,
+                    occurredAt: parsed.occurredAt,
+                  },
+                  synced ?? [],
+                  TWIN_WINDOW_MS,
+                )
+              : null;
+
             return (
               <SelectRow
                 key={notice.id}
@@ -147,8 +167,19 @@ export const NoticeCatcher = () => {
                         .join(' · ')
                     : notice.packageName
                 }
-                trailing={parsed ? t('transactions.new') : t('common.delete')}
+                trailing={
+                  twin
+                    ? t('notices.synced')
+                    : parsed
+                      ? t('transactions.new')
+                      : t('common.delete')
+                }
                 onPress={() => {
+                  if (twin) {
+                    void markNoticeHandled(notice.id, twin.id);
+                    return;
+                  }
+
                   if (!parsed) {
                     void forgetNotice(notice.id);
                     return;

@@ -1136,7 +1136,8 @@
     "learn": "Find my bank",
     "learningStop": "Stop looking",
     "unknown": "Apps we do not know",
-    "mine": "This is my bank"
+    "mine": "This is my bank",
+    "synced": "Already in from the bank"
   },
   "cashFlow": {
     "title": "Cash flow",

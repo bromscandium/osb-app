@@ -1160,7 +1160,8 @@
     "learn": "Nájsť moju banku",
     "learningStop": "Zastaviť hľadanie",
     "unknown": "Neznáme aplikácie",
-    "mine": "Toto je moja banka"
+    "mine": "Toto je moja banka",
+    "synced": "Už je to z banky"
   },
   "cashFlow": {
     "title": "Peňažný tok",

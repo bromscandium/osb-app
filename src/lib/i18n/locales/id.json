@@ -1124,7 +1124,8 @@
     "learn": "Temukan bank saya",
     "learningStop": "Hentikan pencarian",
     "unknown": "Aplikasi tak dikenal",
-    "mine": "Ini bank saya"
+    "mine": "Ini bank saya",
+    "synced": "Sudah dimasukkan dari bank"
   },
   "cashFlow": {
     "title": "Arus kas",
