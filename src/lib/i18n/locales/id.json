@@ -410,7 +410,9 @@
     "linked": "Akun ditautkan",
     "linkFailed": "Tidak dapat menautkan akun ini",
     "days": "hari",
-    "loadAccounts": "Muat akun"
+    "loadAccounts": "Muat akun",
+    "banksTab": "Bank",
+    "cryptosTab": "Kripto"
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",

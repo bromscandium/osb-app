@@ -425,7 +425,9 @@
     "linked": "Účet propojen",
     "linkFailed": "Účet se nepodařilo propojit",
     "days": "dní",
-    "loadAccounts": "Načíst účty"
+    "loadAccounts": "Načíst účty",
+    "banksTab": "Banky",
+    "cryptosTab": "Kryptoměny"
   },
   "appearance": {
     "empty": "Řídí se motivem systému",

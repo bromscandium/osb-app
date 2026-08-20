@@ -410,7 +410,9 @@
     "linked": "口座をひもづけました",
     "linkFailed": "この口座をひもづけられませんでした",
     "days": "日",
-    "loadAccounts": "口座を読み込む"
+    "loadAccounts": "口座を読み込む",
+    "banksTab": "銀行",
+    "cryptosTab": "暗号資産"
   },
   "appearance": {
     "empty": "システムのテーマに従います",

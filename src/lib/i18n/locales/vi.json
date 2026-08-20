@@ -410,7 +410,9 @@
     "linked": "Đã liên kết tài khoản",
     "linkFailed": "Không thể liên kết tài khoản này",
     "days": "ngày",
-    "loadAccounts": "Tải tài khoản"
+    "loadAccounts": "Tải tài khoản",
+    "banksTab": "Ngân hàng",
+    "cryptosTab": "Tiền mã hóa"
   },
   "appearance": {
     "empty": "Theo giao diện của hệ thống",

@@ -415,7 +415,9 @@
     "linked": "Számla összekapcsolva",
     "linkFailed": "A számlát nem sikerült összekapcsolni",
     "days": "nap",
-    "loadAccounts": "Számlák betöltése"
+    "loadAccounts": "Számlák betöltése",
+    "banksTab": "Bankok",
+    "cryptosTab": "Kriptók"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",

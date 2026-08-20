@@ -415,7 +415,9 @@
     "linked": "Konto verknüpft",
     "linkFailed": "Konto konnte nicht verknüpft werden",
     "days": "Tage",
-    "loadAccounts": "Konten laden"
+    "loadAccounts": "Konten laden",
+    "banksTab": "Banken",
+    "cryptosTab": "Kryptos"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",

@@ -415,7 +415,9 @@
     "linked": "Rekening gekoppeld",
     "linkFailed": "Kon deze rekening niet koppelen",
     "days": "dagen",
-    "loadAccounts": "Rekeningen laden"
+    "loadAccounts": "Rekeningen laden",
+    "banksTab": "Banken",
+    "cryptosTab": "Crypto's"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",

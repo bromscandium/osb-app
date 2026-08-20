@@ -410,7 +410,9 @@
     "linked": "계좌를 연결했습니다",
     "linkFailed": "이 계좌를 연결할 수 없습니다",
     "days": "일",
-    "loadAccounts": "계좌 불러오기"
+    "loadAccounts": "계좌 불러오기",
+    "banksTab": "은행",
+    "cryptosTab": "가상자산"
   },
   "appearance": {
     "empty": "시스템 테마를 따릅니다",

@@ -425,7 +425,9 @@
     "linked": "Konto połączone",
     "linkFailed": "Nie udało się połączyć tego konta",
     "days": "dni",
-    "loadAccounts": "Wczytaj konta"
+    "loadAccounts": "Wczytaj konta",
+    "banksTab": "Banki",
+    "cryptosTab": "Kryptowaluty"
   },
   "appearance": {
     "empty": "Zgodnie z motywem systemu",

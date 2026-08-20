@@ -415,7 +415,9 @@
     "linked": "खाता जोड़ा गया",
     "linkFailed": "यह खाता नहीं जोड़ा जा सका",
     "days": "दिन",
-    "loadAccounts": "खाते लोड करें"
+    "loadAccounts": "खाते लोड करें",
+    "banksTab": "बैंक",
+    "cryptosTab": "क्रिप्टो"
   },
   "appearance": {
     "empty": "सिस्टम की थीम के साथ चलता है",

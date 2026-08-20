@@ -425,7 +425,9 @@
     "linked": "Рахунак прывязаны",
     "linkFailed": "Не ўдалося прывязаць рахунак",
     "days": "дзён",
-    "loadAccounts": "Загрузіць рахункі"
+    "loadAccounts": "Загрузіць рахункі",
+    "banksTab": "Банкі",
+    "cryptosTab": "Крыпта"
   },
   "appearance": {
     "empty": "Ідзе за тэмай сістэмы",

@@ -18,7 +18,11 @@ import {
   accountFor,
   type NoticeLink,
 } from '@/features/notifications/domain/links';
-import { institutions } from '@/features/banks/domain/institutions';
+import {
+  holdingOf,
+  institutions,
+  type Holding,
+} from '@/features/banks/domain/institutions';
 import { noticeTemplates } from '@/lib/providers/notices/templates';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveQuery } from '@/lib/db/live';
@@ -29,7 +33,11 @@ const institutionFor = (packageName: string): string | null =>
   noticeTemplates.find((template) => template.packages.includes(packageName))
     ?.institutionId ?? null;
 
-export const BankLinks = () => {
+interface Props {
+  holds: Holding;
+}
+
+export const BankLinks = ({ holds }: Props) => {
   const { t } = useTranslation();
   const [apps, setApps] = useState<string[]>([]);
   const [links, setLinks] = useState<NoticeLink[]>([]);
@@ -46,6 +54,10 @@ export const BankLinks = () => {
 
     return () => clearTimeout(timer);
   }, [look]);
+
+  const mine = apps.filter(
+    (packageName) => holdingOf(institutionFor(packageName)) === holds,
+  );
 
   const named = (id: string | null): string | null =>
     (accounts ?? []).find((account) => account.id === id)?.name ?? null;
@@ -70,11 +82,11 @@ export const BankLinks = () => {
 
   return (
     <Section title={t('notices.apps')}>
-      {apps.length === 0 ? (
+      {mine.length === 0 ? (
         <Text variant="caption">{t('notices.noApps')}</Text>
       ) : (
         <View>
-          {apps.map((packageName) => {
+          {mine.map((packageName) => {
             const id = institutionFor(packageName);
             const bank = institutions.find((one) => one.id === id) ?? null;
             const linked = named(accountFor(links, packageName, null));

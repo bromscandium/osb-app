@@ -2,11 +2,35 @@
   <queries>
     <package android:name="com.ftband.mono" />
     <package android:name="ua.privatbank.ap24" />
+    <package android:name="ua.com.abank" />
     <package android:name="ua.abank24.mobile" />
     <package android:name="com.revolut.revolut" />
     <package android:name="eu.tatrabanka.mtb" />
     <package android:name="com.unicredit" />
     <package android:name="cz.unicreditbank.mobile" />
+    <package android:name="ua.oschadbank.flumo" />
+    <package android:name="com.fuib.android.spot.online" />
+    <package android:name="ua.izibank.app" />
+    <package android:name="ua.alfabank.mobile.android" />
+    <package android:name="ua.raiffeisen.myraif" />
+    <package android:name="ua.aval.dbo.client.android" />
+    <package android:name="com.ukrsibbank.uso.android" />
+    <package android:name="cz.csob.smart" />
+    <package android:name="cz.airbank.android" />
+    <package android:name="cz.moneta.smartbanka" />
+    <package android:name="cz.kb.ndb" />
+    <package android:name="eu.inmite.prj.kb.mobilbank" />
+    <package android:name="cz.rb.app.smartphonebanking" />
+    <package android:name="sk.slsp.georgego" />
+    <package android:name="sk.vub.mobile" />
+    <package android:name="sk.vub.banking" />
+    <package android:name="at.erstebank.george" />
+    <package android:name="com.transferwise.android" />
+    <package android:name="de.number26.android" />
+    <package android:name="com.paypal.android.p2pmobile" />
+    <package android:name="com.coinbase.android" />
+    <package android:name="com.binance.dev" />
+    <package android:name="co.mona.android" />
   </queries>
 
   <application>

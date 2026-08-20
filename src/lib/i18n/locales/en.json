@@ -415,7 +415,9 @@
     "linked": "Account linked",
     "linkFailed": "Could not link this account",
     "days": "days",
-    "loadAccounts": "Load accounts"
+    "loadAccounts": "Load accounts",
+    "banksTab": "Banks",
+    "cryptosTab": "Cryptos"
   },
   "appearance": {
     "empty": "Follows the system theme",

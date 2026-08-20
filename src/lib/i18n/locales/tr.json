@@ -415,7 +415,9 @@
     "linked": "Hesap bağlandı",
     "linkFailed": "Bu hesap bağlanamadı",
     "days": "gün",
-    "loadAccounts": "Hesapları yükle"
+    "loadAccounts": "Hesapları yükle",
+    "banksTab": "Bankalar",
+    "cryptosTab": "Kriptolar"
   },
   "appearance": {
     "empty": "Sistem temasını izler",

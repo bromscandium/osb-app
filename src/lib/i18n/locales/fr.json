@@ -420,7 +420,9 @@
     "linked": "Compte lié",
     "linkFailed": "Impossible de lier ce compte",
     "days": "jours",
-    "loadAccounts": "Charger les comptes"
+    "loadAccounts": "Charger les comptes",
+    "banksTab": "Banques",
+    "cryptosTab": "Cryptos"
   },
   "appearance": {
     "empty": "Suit le thème du système",

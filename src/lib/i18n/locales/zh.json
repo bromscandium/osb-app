@@ -410,7 +410,9 @@
     "linked": "账户已关联",
     "linkFailed": "无法关联此账户",
     "days": "天",
-    "loadAccounts": "加载账户"
+    "loadAccounts": "加载账户",
+    "banksTab": "银行",
+    "cryptosTab": "加密货币"
   },
   "appearance": {
     "empty": "跟随系统主题",

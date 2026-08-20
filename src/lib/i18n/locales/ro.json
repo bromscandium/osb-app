@@ -420,7 +420,9 @@
     "linked": "Cont conectat",
     "linkFailed": "Contul nu a putut fi conectat",
     "days": "zile",
-    "loadAccounts": "Încarcă conturile"
+    "loadAccounts": "Încarcă conturile",
+    "banksTab": "Bănci",
+    "cryptosTab": "Cripto"
   },
   "appearance": {
     "empty": "Urmează tema sistemului",

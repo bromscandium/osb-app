@@ -425,7 +425,9 @@
     "linked": "Účet prepojený",
     "linkFailed": "Účet sa nepodarilo prepojiť",
     "days": "dní",
-    "loadAccounts": "Načítať účty"
+    "loadAccounts": "Načítať účty",
+    "banksTab": "Banky",
+    "cryptosTab": "Kryptomeny"
   },
   "appearance": {
     "empty": "Riadi sa motívom systému",

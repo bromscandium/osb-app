@@ -261,7 +261,7 @@
     "topCategories": "Dit mest gick",
     "topExpenses": "De största betalningarna",
     "unnamed": "Betalning",
-    "earned": "In",
+    "earned": "Inkomster",
     "net": "Netto",
     "grainDay": "Dag",
     "grainWeek": "Vecka",
@@ -415,7 +415,9 @@
     "linked": "Kontot kopplat",
     "linkFailed": "Det gick inte att koppla kontot",
     "days": "dagar",
-    "loadAccounts": "Ladda konton"
+    "loadAccounts": "Ladda konton",
+    "banksTab": "Banker",
+    "cryptosTab": "Kryptovalutor"
   },
   "appearance": {
     "empty": "Följer systemets tema",

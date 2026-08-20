@@ -35,10 +35,19 @@ import {
   accountFor,
   type NoticeLink,
 } from '@/features/notifications/domain/links';
+import { holdingOf, type Holding } from '@/features/banks/domain/institutions';
 
 const SYNC_LOOKBACK_MS = 604_800_000;
 
-export const NoticeCatcher = () => {
+const institutionFor = (packageName: string): string | null =>
+  noticeTemplates.find((template) => template.packages.includes(packageName))
+    ?.institutionId ?? null;
+
+interface Props {
+  holds: Holding;
+}
+
+export const NoticeCatcher = ({ holds }: Props) => {
   const { t } = useTranslation();
   const router = useRouter();
   const [granted, setGranted] = useState(false);
@@ -78,7 +87,11 @@ export const NoticeCatcher = () => {
   if (!catcherReady()) return null;
 
   const rows = caught ?? [];
-  const mine = rows.filter((row) => known.includes(row.packageName));
+  const mine = rows.filter(
+    (row) =>
+      known.includes(row.packageName) &&
+      holdingOf(institutionFor(row.packageName)) === holds,
+  );
   const strangers = rows.filter((row) => !known.includes(row.packageName));
 
   const teach = () => {

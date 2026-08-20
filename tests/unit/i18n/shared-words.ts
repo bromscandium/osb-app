@@ -21,6 +21,7 @@ const WORDS = new Set([
   'Coinbase',
   'Contact',
   'Crypto',
+  'Cryptos',
   'Cryptocurrency',
   'CSV',
   'Data',
