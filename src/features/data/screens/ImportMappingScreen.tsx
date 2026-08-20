@@ -75,11 +75,18 @@ const ImportMappingScreen = () => {
         id: row.id,
         name: row.name,
         currency: row.currency,
+        icon: row.icon,
+        color: row.color,
       })),
     [heldAccounts],
   );
   const types = useMemo(
-    () => (heldTypes ?? []).map((row) => ({ id: row.id, name: row.name })),
+    () =>
+      (heldTypes ?? []).map((row) => ({
+        id: row.id,
+        name: row.name,
+        icon: row.icon,
+      })),
     [heldTypes],
   );
 
@@ -144,7 +151,8 @@ const ImportMappingScreen = () => {
           value: row.id,
           label: row.name,
           hint: row.currency,
-          ...already,
+          icon: row.icon,
+          color: row.color,
         })),
     },
   ];
@@ -164,7 +172,7 @@ const ImportMappingScreen = () => {
       data: types.map((row) => ({
         value: row.id,
         label: typeLabel(row.name, t),
-        ...already,
+        icon: row.icon,
       })),
     },
   ];

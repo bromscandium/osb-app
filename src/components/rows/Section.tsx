@@ -31,7 +31,7 @@ export const Section = ({
             <View className="flex-row items-center gap-2">
               {leading}
 
-              <Text variant="label" tone="muted">
+              <Text variant="label" tone="muted" className="flex-1">
                 {title}
               </Text>
             </View>

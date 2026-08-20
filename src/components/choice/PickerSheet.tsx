@@ -5,6 +5,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import type { OptionSection } from '@/components/choice/OptionList';
 import { asIconName, type IconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
+import { Icon } from '@/components/icons/Icon';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SearchInput } from '@/components/choice/SearchInput';
@@ -103,12 +104,25 @@ export const PickerSheet = <T extends string>({
                       : undefined
                   }
                 >
-                  <EntityBadge
-                    name={option.label}
-                    icon={asIconName(option.icon ?? null)}
-                    color={option.color ?? null}
-                    fallback={fallbackIcon}
-                  />
+                  {option.tint ? (
+                    <View
+                      className="h-9 w-9 items-center justify-center rounded-full"
+                      style={{ backgroundColor: `${option.tint}26` }}
+                    >
+                      <Icon
+                        name={asIconName(option.icon ?? null) ?? fallbackIcon}
+                        size={18}
+                        color={option.tint}
+                      />
+                    </View>
+                  ) : (
+                    <EntityBadge
+                      name={option.label}
+                      icon={asIconName(option.icon ?? null)}
+                      color={option.color ?? null}
+                      fallback={fallbackIcon}
+                    />
+                  )}
                   <Text
                     variant="caption"
                     numberOfLines={2}

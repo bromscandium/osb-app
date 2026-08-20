@@ -77,3 +77,21 @@ export const formatTime = (
   preferences: TimePreferences,
 ): string =>
   new Intl.DateTimeFormat(locale, timeOptions(preferences)).format(value);
+
+export const zoneClock = (
+  zone: string,
+  locale: string,
+  at: Date,
+  clock: ClockFormat = 'system',
+): string | null => {
+  try {
+    return new Intl.DateTimeFormat(locale, {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: hourCycle(clock),
+      timeZone: zone === SYSTEM_TIME_ZONE ? undefined : zone,
+    }).format(at);
+  } catch {
+    return null;
+  }
+};
