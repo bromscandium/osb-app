@@ -133,9 +133,9 @@
     "noPhotoAccess": "Brak dostępu do galerii",
     "received": "Wpłynęło",
     "receivedHint": "Ile wpłynęło na drugie konto — z tego wynika kurs.",
-    "duplicate": "Duplicate",
-    "duplicated": "Copy created",
-    "chosenCount": "Chosen: {{count}}",
+    "duplicate": "Powiel",
+    "duplicated": "Utworzono kopię",
+    "chosenCount": "Wybrane: {{count}}",
     "duplicateMark": "[DUPLIKAT]",
     "view": "Transakcja",
     "status": "Status",
@@ -202,13 +202,13 @@
     },
     "unaccounted": "Nieprzypisane",
     "types": {
-      "cash": "Cash",
-      "bank": "Bank",
-      "savings": "Savings",
-      "card": "Card",
-      "loans": "Loans",
-      "investments": "Investments",
-      "crypto": "Cryptocurrency",
+      "cash": "Gotówka",
+      "bank": "Konto bankowe",
+      "savings": "Oszczędności",
+      "card": "Karta",
+      "loans": "Pożyczki",
+      "investments": "Inwestycje",
+      "crypto": "Kryptowaluty",
       "other": "Inne"
     },
     "deleteHint": "Konto i wszystkie jego transakcje znikną na zawsze.",
@@ -425,7 +425,9 @@
     "linked": "Konto połączone",
     "linkFailed": "Nie udało się połączyć tego konta",
     "days": "dni",
-    "loadAccounts": "Wczytaj konta"
+    "loadAccounts": "Wczytaj konta",
+    "banksTab": "Banki",
+    "cryptosTab": "Kryptowaluty"
   },
   "appearance": {
     "empty": "Zgodnie z motywem systemu",
@@ -561,7 +563,7 @@
     "send": "Wyślij",
     "check": "Sprawdź",
     "chatEmpty": "Powiedz, co wydałeś, albo zapytaj, dokąd poszło.",
-    "modeAuto": "Auto",
+    "modeAuto": "Automatycznie",
     "modeRead": "Czytanie",
     "modeWrite": "Zapis",
     "unknownTool": "Nie ma takiego narzędzia",
@@ -668,9 +670,9 @@
     "enterCurrent": "Obecne hasło",
     "slowHint": "To celowo trwa kilka sekund: hasło jest rozciągane przez scrypt, więc zgadywanie też jest wolne.",
     "erase": "Skasuj",
-    "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
-    "checking": "Checking…"
+    "backupSealing": "Zabezpieczone kopie zapasowe",
+    "backupSealingHint": "Wymagaj hasła przy tworzeniu każdej kopii. Bez niego kopia nie jest szyfrowana.",
+    "checking": "Sprawdzanie…"
   },
   "settings": {
     "title": "Ustawienia",
@@ -766,30 +768,31 @@
     "shareFile": "Udostępnij",
     "savedTo": "Zapisano w {{where}}",
     "exportShared": "Plik jest gotowy",
-    "title": "Data",
+    "title": "Dane",
     "view": {
-      "backups": "Backups",
-      "transfer": "Import and export",
+      "backups": "Kopie zapasowe",
+      "transfer": "Import i eksport",
       "cloud": "Chmura"
     },
-    "folderTitle": "Folder for copies",
-    "folderChosen": "Written to “{{name}}”",
-    "folderChoose": "Choose a folder",
-    "folderChange": "Change folder",
-    "folderForget": "Forget the folder",
+    "folderTitle": "Folder kopii",
+    "folderChosen": "Zapisano w „{{name}}”",
+    "folderChoose": "Wybierz folder",
+    "folderChange": "Zmień folder",
+    "folderForget": "Zapomnij folder",
     "folderRefused": "Folder odmówił: {{why}}",
-    "passwordTitle": "Backup password",
-    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
-    "passwordSet": "Password saved",
-    "passwordMissing": "No backup password set",
-    "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password",
+    "passwordTitle": "Hasło kopii zapasowej",
+    "passwordHint": "Jedno hasło do wszystkich kopii. Jest wymagane raz, a potem kopie są nim zabezpieczane.",
+    "passwordSet": "Hasło zapisane",
+    "passwordMissing": "Nie ustawiono hasła kopii zapasowej",
+    "passwordChange": "Zmień hasło kopii zapasowej",
+    "passwordForget": "Zapomnij hasło kopii zapasowej",
     "mapTitle": "Co wchodzi",
     "mapAccounts": "Konta z pliku",
     "mapNew": "Nowe",
     "mapSkip": "Pomiń",
     "mapChoose": "Dokąd",
-    "mapStart": "Importuj"
+    "mapStart": "Importuj",
+    "mapExisting": "Istniejące"
   },
   "calendar": {
     "title": "Kalendarz",
@@ -831,10 +834,10 @@
     "metalsCheck": "Sprawdź klucz",
     "metalsKeyValid": "Klucz działa — ceny metali są dostępne.",
     "metalsKeyInvalid": "metals-api odrzuciło ten klucz.",
-    "refreshTitle": "Rate updates",
+    "refreshTitle": "Aktualizacja kursów",
     "modes": {
-      "manual": "By hand",
-      "daily": "Daily",
+      "manual": "Ręcznie",
+      "daily": "Codziennie",
       "launch": "Przy otwarciu"
     },
     "directions": {
@@ -847,7 +850,219 @@
   },
   "faq": {
     "empty": "Nic tu jeszcze nie ma.",
-    "emptyHint": "Odpowiedzi na częste pytania zamieszkają tutaj."
+    "emptyHint": "Odpowiedzi na częste pytania zamieszkają tutaj.",
+    "ai": {
+      "sees": {
+        "title": "Co widzi asystent",
+        "summary": "Nazwy opuszczają urządzenie. Kwoty są liczone tutaj.",
+        "body": "Asystent nie otrzymuje Twojej księgi rachunkowej. Dostaje listę narzędzi i pyta o to, czego potrzebuje, jedno pytanie naraz.\n\n---\n\n## Co opuszcza urządzenie\n\n- Wpisywane przez Ciebie słowa.\n- Nazwy Twoich kategorii i kont, aby móc odróżnić kartę od gotówki.\n- Odpowiedź zwrócona przez narzędzie, czyli wynik obliczony już na tym telefonie.\n\n## Co nigdy nie opuszcza urządzenia\n\n- Sama baza danych. Żaden plik, eksport ani kopia zapasowa nie są przesyłane.\n- Twoje tokeny bankowe i klucze API. Znajdują się w bezpiecznej pamięci telefonu.\n- Cokolwiek innego, dopóki nie dodasz własnego klucza. Bez klucza asystent nie uruchamia się.\n\n---\n\n## Co dzieje się po zadaniu pytania\n\n1. Pytasz, ile wydano na żywność w zeszłym miesiącu.\n2. Model czyta listę narzędzi i prosi o jedno z nich.\n3. Telefon filtrowuje wiersze, sumuje je i zwraca pojedyncze zdanie.\n4. Model formułuje odpowiedź na podstawie tej kwoty, w Twoim języku.\n\n### Dlaczego zaprojektowano to w ten sposób\n\nModel poproszony o zsumowanie dwóch tysięcy wierszy poda błędną sumę z pełną pewnością siebie. Dlatego niczego nie sumuje. Model wybiera pytanie i pisze odpowiedź, a arytmetykę wykonuje telefon.\n\n> Każda kwota widoczna w odpowiedzi została obliczona na tym urządzeniu. Jeśli jest błędna, wina leży po stronie filtra lub kursu, a nie modelu.\n\nOgranicza to również ilość przesyłanych danych. Pytanie zużywa kilkaset słów zamiast całej historii finansowej."
+      },
+      "modes": {
+        "title": "Trzy tryby",
+        "summary": "Odczyt pyta, zapis rejestruje, automatyczny decyduje.",
+        "body": "Tryb znajduje się w polu wprowadzania, obok przycisku wysyłania. Decyduje o dwóch rzeczach: co wolno asystentowi oraz co jest przesyłane wraz z Twoją wiadomością.\n\n---\n\n## Odczytywanie\n\nWyłącznie pytania. W tym trybie nic nie może zostać zapisane w Twojej księdze, bez względu na to, o co poprosisz.\n\n- Podsumowanie wydatków jest wysyłane.\n- Nazwy kategorii są wysyłane, aby można było rozpoznać Twoje intencje.\n- Nic nie jest rejestrowane.\n\n> W tym trybie czat otwiera się za każdym razem. Jest to jedyny tryb, który niczego nie zmienia.\n\n## Zapisywanie\n\nWyłącznie rejestrowanie. Mówisz, co wydano, a funkcja przygotowuje transakcję.\n\n- Nazwy kont i kategorii są wysyłane, aby można było wybrać właściwe.\n- Podsumowanie wydatków nie jest wysyłane.\n\n## Automatyczny\n\nSam decyduje, czy przekazujesz informację, czy zadajesz pytanie. Zarówno Twoje nazwy, jak i podsumowanie są wysyłane z każdą wiadomością, więc ten tryb przesyła najwięcej danych.\n\n---\n\n## Nic nie zapisuje się bez Ciebie\n\nNawet w trybie zapisu i automatycznym asystent nigdy niczego nie zapisuje samodzielnie:\n\n1. Przygotowuje wersję roboczą.\n2. Pokazuje ją w formie karty.\n3. Czeka.\n\nNaciskasz zapisz lub edytujesz i najpierw poprawiasz. Odrzucona wersja robocza nie zostawia śladu."
+      },
+      "key": {
+        "title": "Twój klucz, Twoje opłaty",
+        "summary": "Użyj własnego klucza. Żadne dane nie są wysyłane z aplikacją.",
+        "body": "Asystent potrzebuje klucza od dostawcy AI. Dodajesz własny, a koszty pokrywasz samodzielnie.\n\n---\n\n## Dlaczego aplikacja nie ma własnego klucza\n\nPlik APK to archiwum zip. Wszystko, co jest w nim zaszyte, może zostać odczytane przez każdego, kto go pobierze, w około minutę.\n\n> Klucz wbudowany w aplikację to klucz oddany obcym, który zostałby wykorzystany przez nieznajomych w ciągu jednego dnia.\n\nDlatego go nie ma. Dodany przez Ciebie klucz jest odczytywany z bezpiecznego magazynu w telefonie w momencie wysłania pytania i nigdy nie jest zapisywany w dzienniku zdarzeń ani w kopii zapasowej.\n\n---\n\n## Ile to kosztuje\n\nWiększość dostawców oferuje darmowy pakiet, który wystarcza do zwykłego użytku.\n\n- Model Gemini od Google to najtańsze rozwiązanie, a aplikacja domyślnie korzysta z jego najmniejszego modelu.\n- Model ten pozwala na zadawanie kilkuset pytań dziennie bez żadnych kosztów.\n- Pytanie to zazwyczaj kilka słów, więc limit ten wystarcza na dłużej niż w zwykłym czacie.\n\n### W przypadku przekroczenia limitu\n\nDostawca odmówi żądania i poinformuje o tym. Otrzymany komunikat zostanie wyświetlony w niezmienionej formie, a nie zastąpiony czymś ogólnym – jeśli więc limit został wyczerpany, zobaczysz dokładnie taką informację.\n\n---\n\n## Wybór modelu\n\nWięksniejsze modele są wolniejsze i droższe. Do tego zadania mały model zazwyczaj sprawdza się najlepiej: obliczenia są wykonywane w telefonie, więc model musi jedynie wybrać narzędzie i napisać zdanie, a radzi sobie z tym dobrze."
+      },
+      "kept": {
+        "title": "Co jest przechowywane i jak długo",
+        "summary": "Konwersacja pozostaje w telefonie i jest automatycznie usuwana.",
+        "body": "## Gdzie przechowywana jest konwersacja\n\nNa tym telefonie, we własnej pamięci aplikacji, obok księgi głównej. Nie jest ona nigdzie synchronizowana ani uwzględniana w eksportowanej kopii zapasowej.\n\n---\n\n## Jak długo jest zachowywana\n\n- Konwersacja nie znika po wyjściu z ekranu i zamknięciu aplikacji, dzięki czemu możesz wrócić do uzyskanej odpowiedzi.\n\n- Zostaje automatycznie usunięta, jeśli minie jeden dzień bez korzystania z niej.\n\nMożesz ją usunąć w dowolnym momencie:\n\n1. Za pomocą ikony kosza w nagłówku czatu.\n2. Za pomocą przycisku na dole karty konfiguracji.\n\nObie metody natychmiast usuwają wszystkie wiadomości.\n\n---\n\n## Co przechowuje dostawca\n\nTo kwestia między Tobą a dostawcą, dlatego warto zapoznać się z jego regulaminem.\n\n> Ta aplikacja kontroluje jedynie to, co wysyła, co opisano w sekcji „Co widzi asystent”. To, co dzieje się z danymi później, reguluje polityka dostawcy, a nie nasza.\n\n---\n\n## Wersje robocze\n\nTransakcja zaproponowana przez asystenta, której nie zapisano, jest częścią konwersacji, a nie księgi głównej. Wyczyszczenie czatu ją usuwa. Taka transakcja nigdy nie istniała w księdze."
+      },
+      "wrong": {
+        "title": "Co w przypadku błędów",
+        "summary": "Czego się spodziewać i jak formułować polecenia, aby działały poprawnie.",
+        "body": "Asystent jest modelem językowym. Dobrze rozumie zdania, ale ma problem z pewnością siebie. Wiedza o tym, gdzie popełnia błędy, oszczędza czas.\n\n---\n\n## Wybór niewłaściwego konta\n\nDopasowanie odbywa się na podstawie użytych słów.\n\n- „Gotówka” znajduje konto gotówkowe.\n- „Monobank” znajduje ten bank.\n- W przypadku dwóch kont gotówkowych wybiera to, którego waluta odpowiada kwocie.\n\n> Podaj walutę i rodzaj razem – „200 hrywien w gotówce” – a rzadko się pomyli.\n\nJeśli nic nie powiesz o koncie, asystent nie będzie miał punktu odniesienia. Wersja robocza to pokaże i będziesz mógł to poprawić przed zapisaniem.\n\n---\n\n## Błędna kategoria\n\nKategorie są odgadywane na podstawie słów. Kawa trafia do kategorii, którą dla niej nazwasz. Jeśli domysł jest błędny, naciśnij edycję zamiast zapisu; księga główna jest zmieniana wyłącznie przez Ciebie.\n\n---\n\n## Liczby, którym nie należy ufać\n\nAsystent niczego nie sumuje. Każda liczba w odpowiedzi pochodzi bezpośrednio z telefonu.\n\n> Jeśli suma wygląda na błędną, winny jest filtr lub kurs, a nie arytmetyka modelu – i jest to błąd wart zgłoszenia.\n\n---\n\n## Brak odpowiedzi\n\nDwie najczęstsze przyczyny:\n\n1. Dostawca odmówił wykonania żądania, a komunikat w dymku wyjaśni dlaczego.\n2. Konwersacja trwałą cztery tury bez odpowiedzi, co zdarza się, gdy pytanie jest zbyt ogólne, aby przekształcić je w narzędzie.\n\nZadaj bardziej precyzyjne pytanie.\n\n---\n\n## Kursy wymiany\n\nKwoty w walutach obcych są przeliczane po kursie zapisanym dla transakcji. W przypadku transakcji bankowych jest to kurs faktycznie zastosowany przez bank. Asystent odczytuje tę wartość, a nie wyszukuje jej samodzielnie."
+      }
+    },
+    "notices": {
+      "banks": {
+        "title": "Banki odczytywane z powiadomień",
+        "summary": "Sześć banków jest obsługiwanych od razu. Resztę konfigurujesz w minutę.",
+        "body": "Płatność pojawia się w telefonie szybciej niż w jakimkolwiek eksporcie. OSB odczytuje to powiadomienie i proponuje Ci opisaną w nim transakcję.\n\n---\n\n## Obsługiwane od razu\n\n- **monobank** — Ukraina\n- **PrivatBank** — Ukraina\n- **A-Bank** — Ukraina\n- **Revolut**\n- **Tatra banka** — Słowacja\n- **UniCredit** — Czechy i Słowacja\n\nSą one dopasowywane po aplikacji, z której pochodzi powiadomienie, więc zmiana nazwy lub nowego projektu tekstu ich nie zgubi.\n\n## Wszystko inne\n\nKażdy inny bank trafia do czytnika ogólnego, który wie, jak płatność jest sformułowana w dwudziestu sześciu językach — wydano, wypłacono, opłacono, otrzymano, zaksięgowano — i wyciąga kwotę z wiersza.\n\nJeśli Twojego banku nie ma na liście, otwórz **Powiadomienia bankowe** i włącz **Znajdź mój bank**. Każda aplikacja wysyłająca powiadomienie zostanie Ci wtedy pokazana, a Ty zaznaczysz tę, która jest Twoim bankiem. Od tego momentu jest to zapamiętywane i nic więcej.\n\n---\n\n## Co jest odczytywane z powiadomienia\n\n1. Kwota i jej waluta.\n2. Czy pieniądze wyszły, czy wpłynęły.\n3. Ostatnie cyfry karty, jeśli bank je podaje.\n4. Sprzedawca lub nadawca, jeśli wiersz zawiera nazwę.\n\nCzego brakuje, uzupełniasz sam — powiadomienie to szkic, a nie wyrok.\n\n> Android daje aplikacji tylko te powiadomienia, na których odczytze pozwalasz, i odbiera je w momencie, gdy to coofasz. Nic nie jest odczytywane przed udzieleniem zgody i nic nie jest wysyłane nigdzie: tekst jest analizowany w telefonie, a samo powiadomienie jest usuwane."
+      },
+      "monobank": {
+        "title": "Monobank",
+        "summary": "Osobisty token, tylko do odczytu i limit do respektowania.",
+        "body": "Monobank to jedyny bank tutaj, który daje osobie prywatnej działający klucz. Bez licencji, bez firmy, bez umowy — token z ich własnego bota.\n\n---\n\n## Uzyskanie go\n\nToken pochodzi ze strony API Monobanku dla osób fizycznych. Z założenia jest przeznaczony wyłącznie do odczytu: może wyświetlać Twoje konta i odczytywać wyciągi, a za nim nie ma żadnego punktu końcowego, który poruszałby pieniędzmi.\n\nWklej go na ekranie kluczy API, gdzie wprowadza się wszystkie inne dane uwierzytelniające. Trafia on do bezpiecznej pamięci telefonu, a nie do bazy danych i nie do kopii zapasowej.\n\n## Co jest pobierane\n\n- Twoje konta i ich salda, z walutą karty i zamaskowanym numerem.\n- Wyciągi w oknach trwających maksymalnie **31 dni** — to limit samego banku, a nie nasz.\n\nKażda transakcja dociera z identyfikatorem banku, a ten identyfikator uniemożliwia zapisanie tego samego zakupu dwukrotnie podczas drugiej synchronizacji.\n\n## Limit częstotliwości\n\nMonobank zezwala na jedno żądanie wyciągu na konto na minutę. Synchronizacja, która prosi o więcej, zostaje odrzucona, więc synchronizacja jest przemyślana, a nie ciągła: naciśnij ją lub pozwól zadaniu w tle działać we własnym rytmie.\n\n> Token można w każdej chwili unieważnić w tym samym miejscu, w którym został wydany. Nic w aplikacji po tym nie przetrwa — kolejna synchronizacja po prostu informuje, że bank odmówił."
+      },
+      "binance": {
+        "title": "Binance",
+        "summary": "Klucz i sekret, podpisane w telefonie, tylko do odczytu.",
+        "body": "Binance daje użytkownikowi klucz API oraz sekret. Potrzebne są oba: klucz nazywa konto, sekret podpisuje żądanie.\n\n---\n\n## Tylko do odczytu i sprawdź dwa razy\n\nPodczas tworzenia klucza włącz tylko odczyt i nic więcej. Żadnego handlu, żadnych wypłat. Aplikacja nigdy nie prosi o te uprawnienia i nigdy nie wywołuje niczego, co by ich używało — ale klucz należy do Ciebie, a jego uprawnienia są ustawiane po stronie Binance, a nie tutaj.\n\n## Co telefon robi z sekretem\n\nKażde żądanie jest podpisane algorytmem HMAC-SHA256 obliczanym w telefonie. Sekret nigdy nie jest wysyłany nigdzie: przesyłany jest podpis i jest on ważny tylko dla tego jednego żądania w krótkim przedziale czasowym.\n\n## Co powraca\n\nSalda dla każdego zasobu oraz powiązane z nimi ruchy w oknach do 90 dni.\n\n> Ceny nie są pobierane. Zasób jest zapisywany w zasobie, w którym jest utrzymywany; to, ile jest wart dzisiaj, to inne pytanie niż to, na które odpowiada ta aplikacja."
+      },
+      "becomes": {
+        "title": "Czym staje się powiadomienie",
+        "summary": "Tekst w telefonie, przetwarzany w telefonie, a potem odrzucany.",
+        "body": "Bank, który nie daje klucza, wciąż informuje o przepływie pieniędzy za pomocą powiadomienia. To jest tekst, a tekst można przeczytać.\n\n---\n\n## Ścieżka\n\n1. Android przekazuje powiadomienie do usługi, która działa nawet po zamknięciu aplikacji.\n2. Wszystko z aplikacji spoza listy dozwolonych jest odrzucane przed odczytaniem tekstu.\n3. To, co zostaje, jest zapisywane w kolejce jako tekst.\n4. Przy kolejnym uruchomieniu aplikacja opróżnia kolejkę, dopasowuje każdą linię do szablonów danego banku i proponuje wersję roboczą.\n\n## Co jest pobierane z linii\n\n- Kwota i jej waluta.\n- Czy pieniądze wyszły, czy wpłynęły.\n- Ostatnie cyfry karty, jeśli bank je podaje.\n- Sprzedawca lub nadawca, jeśli linia zawiera nazwę.\n\n## Czym to nie jest\n\nNie jest to transakcja. Powiadomienie to wersja robocza: potwierdzasz je, poprawiasz lub odrzucasz. Banki wysyłają to samo powiadomienie ponownie, gdy je aktualizują, więc ta sama linia docierająca dwa razy jest rozpoznawana i odrzucana zamiast zapisywaną dwukrotnie.\n\n> Dostęp można cofnąć w ustawieniach systemu Android w dowolnym momencie, a odczyt zatrzymuje się w tej samej sekundzie. Nic nie jest nigdzie wysyłane – tekst jest parsowany na miejscu, a powiadomienie odrzucane."
+      }
+    },
+    "money": {
+      "micros": {
+        "title": "Jak przechowywana jest kwota",
+        "summary": "Liczby całkowite, sześć miejsc po przecinku. Żadnych odchyłek.",
+        "body": "Cena 342,60 nie jest przechowywana jako 342,60. Jest przechowywana jako 342600000 – kwota w milionowych częściach jako liczba całkowita.\n\n---\n\n## Dlaczego\n\nUłamek dziesiętny nie ma dokładnej postaci w systemie binarnym. Dodaj 0,1 do 0,2 w dowolnym języku przechowującym pieniądze jako ułamek, a otrzymasz 0,30000000000000004. Jedna taka wartość jest nieszkodliwa; rok takich wartości zsumowanych w raporcie daje sal 아무도 nie potrafi wyjaśnić.\n\nLiczby całkowite nigdy się nie rozjeżdżają. Każda kwota w tej aplikacji to całkowita liczba milionowych części, a jedynym miejscem, gdzie pojawia się ułamek, jest ekran w momencie rysowania.\n\n## Sześć miejsc, nie dwa\n\nDwa miejsca byłyby wystarczające dla sklepu. To za mało dla kursu: 0,024310 dolara za hrywnę zaokrągla się do 0,02, przez co przeliczenie jest błędne o jedną piątą. Sześć miejsc przenosi kurs i kwotę w tej samej formie.\n\n## Znak niesie kierunek\n\n- Wydatek jest ujemny.\n- Dochód jest dodatni.\n- Przelew to powiązany wiersz ujemny i dodatni.\n\nZatem suma to suma, nigdy suma z dodatkową regułą. Wszystko, co w raporcie wygląda na błędne, to znak błędny w wierszu, a wiersz to miejsce, gdzie należy szukać.\n\n> Największa kwota, jaka się mieści, to około dziewięć bilionów w Twojej walucie. Jeśli do niej dotrzesz, ta aplikacja nie jest Twoim problemem."
+      },
+      "split": {
+        "title": "Podział jednej płatności",
+        "summary": "Jeden paragon, kilka kategorii, jeden wiersz na liście.",
+        "body": "Paragon ze sklepu rzadko dotyczy jednej rzeczy. Artykuły spożywcze, butelka wina i ładowarka do telefonu pojawiają się jako jedna płatność i należą do trzech kategorii.\n\n---\n\n## Czym jest podział\n\nJedna transakcja z częściami. Każda część zawiera:\n\n- własną kwotę i własny znak,\n- własną kategorię,\n- własne konto, jeśli płatność została faktycznie rozłożona na dwie karty,\n- własną notatkę.\n\nFormularz zaczyna się od dwóch części i dodaje tyle, ile potrzebujesz. Bieżąca suma pokazuje, co zostało przypisane, a co zostało, więc podział, który się nie sumuje, jest widoczny przed zapisaniem.\n\n## Na liście\n\nPodział jest widoczny jako **jeden wiersz**, oznaczony etykietą z liczbą części. Kategorie pod spodem są czytelne w podtytule. Otwarcie go pokazuje całą grupę, a edycja edytuje każdą część – a nie tylko tę, którą udało się dotknąć.\n\n## Gdy części znajdują się na różnych kontach\n\nKonto ogólne znika z formularza: nie ma już jednego konta, a udawanie, że jest inaczej, umieściłoby pieniądze w niewłaściwym miejscu. Każda część jest zapisywana na swoim koncie, w walucie tego konta.\n\n> Asystent również potrafi utworzyć podział. Powiedz, ile zapłaciłeś i jak się dzieli, a części pojawią się jako części."
+      },
+      "transfer": {
+        "title": "Przelew i druga waluta",
+        "summary": "Co ubyło, co dotarło i jaki był kurs.",
+        "body": "Przelew przenosi środki między dwoma własnymi kontami. Nie jest to ani dochód, ani wydatek, i żaden raport nie traktuje go w ten sposób.\n\n---\n\n## Dwie kwoty, nie jedna\n\nGdy oba konta mają tę samą walutę, wystarczy jedna kwota. Gdy mają różne, aplikacja pyta o dwie:\n\n1. Kwotę, która opuściła pierwsze konto.\n2. Kwotę, która dotarła na drugie.\n\nKurs wynika bezpośrednio z tych dwóch kwot — to rzeczywisty kurs tego przelewu wraz z opłatami, a nie kurs z tabeli.\n\n## Dlaczego kwota nie jest wyliczana automatycznie\n\nPonieważ bank nie zastosował kursu rynkowego. Użył własnego, pobrał prowizję i zaokrąglił kwotę. Gdyby aplikacja uzupełniła drugą wartość na podstawie tabeli kursowej, saldo konta docelowego różniłoby się od faktycznego.\n\n## Zakup waluty\n\nPrzewalutowanie to przelew między dwoma kontami w różnych walutach. Nic więcej nie potrzeba: kwota, która ubyła, kwota, która dotarła, oraz oba konta.\n\n> Przelew między kontami różnych właścicieli to nie przelew, lecz wydatek po jednej stronie. Przelewy służą do przenoszenia pieniędzy, które nadal należą do Ciebie."
+      },
+      "names": {
+        "title": "Pozycja, odbiorca, kategoria, etykieta",
+        "summary": "Cztery pola, które odpowiadają na cztery różne pytania.",
+        "body": "Transakcję opisują cztery pola, a każde z nich odpowiada na inne pytanie.\n\n---\n\n## Pozycja — co kupiono\n\nDowolny tekst, jedna linijka. *Kawa. Bilet tramwajowy. Nowe opony.* Wpisz pozycję, która była już używana, a aplikacja uzupełni resztę transakcji na podstawie ostatniego wpisu.\n\n## Odbiorca — komu zapłacono\n\nSklep, osoba, usługa. Odbiorcy tworzą osobną listę: ta sama nazwa to ten sam odbiorca, bez względu na kontekst.\n\n## Category — z jakiej kieszeni to wyszło\n\nTo pole stanowi podstawę raportów. Kategorie mogą być zagnieżdżone na dowolną głębokość: *Jedzenie › Spożywcze › Targ.* Kategoria jest albo wydatkiem, albo przychodem, nigdy jednym i drugim.\n\n## Etykieta — wszystko inne, co warto łatwo znaleźć\n\nWyjazd, projekt, osoba, z którą dzielisz koszty. Transakcja może mieć dowolną liczbę etykiet, a filtry pozwalają je wyszukać.\n\n---\n\n> Wymagana jest tylko kategoria. Pozostałe pola są uzupełniane w miarę potrzeby i pozostają puste, gdy nie są konieczne."
+      }
+    },
+    "accounts": {
+      "types": {
+        "title": "Typy kont i znaczenie środków dostępnych",
+        "summary": "Dlaczego karta wpływa na to, co możesz wydać, a kredyt hipoteczny nie.",
+        "body": "Każde konto ma typ, a każdy typ należy do grupy: aktywa, pasywa lub poza bilansem.\n\n---\n\n## Trzy grupy\n\n- **Aktywa** — posiadane środki. Gotówka, konto bieżące, oszczędności, lokata.\n- **Pasywa** — zadłużenie. Karta kredytowa, pożyczka, debet.\n- **Poza bilansem** — środki uwzględniane poza sumą ogólną: konto śledzone, ale niewliczane, portfel należący do kogoś innego.\n\n## Dostępne środki\n\nTyp może być przeznaczony do wydawania lub nie, i jest to jedyne pytanie, jakie zadaje pulpit. Gotówka i konto bieżące są dostępne do wydania. Emerytura, roczna lokata i kredyt hipoteczny nie — pieniądze istnieją, ale nie na obiad.\n\nKwota na pulpicie sumuje konta dostępne. Wartość netto sumuje wszystko: aktywa minus pasywa.\n\n## Tworzenie własnych\n\nMożesz dodawać, zmieniać nazwy i usuwać typy. Usunięcie pyta, dokąd powinny trafić powiązane konta, i przenosi je tam, zamiast zostawiać bez typu.\n\n> Typ decyduje o ikonie, z jaką rozpoczyna nowe konto, i o niczym więcej w zachowaniu transakcji."
+      },
+      "opening": {
+        "title": "Saldo początkowe",
+        "summary": "Skąd bierze się saldo i dlaczego może wydawać się błędne.",
+        "body": "Saldo konta nie jest liczbą przechowywanym w pamięci. To saldo początkowe plus każda transakcja zapisana na koncie, zsumowane podczas rysowania ekranu.\n\n---\n\n## Błędne saldo oznacza błędny wiersz\n\nNic innego to oznaczać nie może. Gdy saldo jest niepoprawne, zachodzi jedna z trzech sytuacji:\n\n1. Saldo początkowe jest błędne — kwota, od której konto się zaczęło.\n2. Brakuje transakcji lub któraś jest dwukrotnie.\n3. Transakcja ma zły znak lub znajduje się na niewłaściwym koncie.\n\nSalda nigdy nie naprawia się przez edycję salda, ponieważ nie ma salda do edycji. Popraw wiersz.\n\n## Ustawianie\n\nSaldo początkowe to pieniądze na koncie w dniu rozpoczęcia śledzenia. W przypadku importu z innej aplikacji saldo zostało pobrane wraz z kontem i zazwyczaj jest poprawne. W przypadku konta utworzonego ręcznie jest to kwota podana przez bank tego ranka.\n\n> Karta kredytowa zaczyna się od kwoty zadłużenia jako wartości ujemnej. Karta z wydanymi 4 000 z 10 000 limitu otwiera się z kwotą −4 000."
+      },
+      "archive": {
+        "title": "Archiwizacja zamiast usuwania",
+        "summary": "Zamknięte konto zachowuje swoją historię. Usunięte zabiera ją ze sobą.",
+        "body": "Nieużywane już konto można zamknąć na dwa sposoby, które nie są takie same.\n\n---\n\n## Archiwizuj\n\nKonto znika ze wszystkich list wyboru i zestawień, a jego transakcje pozostają dokładnie tam, gdzie były. Raporty z zeszłego roku zachowują swoje kwoty. Nic nie ginie, nic nie przeszkadza.\n\nTo rozwiązanie sprawdzi się w przypadku wygasłej karty, opuszczonego banku lub odrzuconego portfela.\n\n## Usuń\n\nKonto znika, a wraz z nim każda zapisana na nim transakcja. Raporty obejmujące te miesiące ulegną zmianie. Tej operacji nie można cofnąć z poziomu aplikacji — jedynie z kopii zapasowej.\n\nTo rozwiązanie sprawdzi się w przypadku konta utworzonego przez pomyłkę.\n\n> Jeśli nie masz pewności, co wybrać, wybierz archiwizację."
+      }
+    },
+    "currency": {
+      "base": {
+        "title": "Waluta bazowa",
+        "summary": "Jedyna waluta, w której wyrażona jest każda suma.",
+        "body": "Konta mogą posiadać dowolną walutę. Sumy muszą być wyrażone w jednej, a tą jedną jest waluta bazowa.\n\n---\n\n## Czego to dotyczy\n\n- Każdej sumy na pulpicie i w każdym raporcie.\n- Drugiej linii pod kwotą, jeśli transakcja była w innej walucie.\n- Budżetów, które są ustawiane i liczone w walucie bazowej.\n\n## Czego to nie dotyczy\n\nNiczego, co zostało zapisane. Transakcja zachowuje swoją walutę i kwotę na zawsze; waluta bazowa określa jedynie, co jest do niej dodawane.\n\n## Zmiana waluty\n\nZmień ją, kiedy chcesz. Stare transakcje nie są przepisywane — każda ma już przypisany kurs z momentu zapisu, więc historia zachowuje swoje liczby. Nowe sumy pojawiają się w nowej walucie od tego momentu.\n\n> Import ustawia walutę bazową z pliku, jeśli plik ją zawiera, a w przeciwnym razie na podstawie waluty używanej na większości Twoich kont."
+      },
+      "rhythm": {
+        "title": "Trzy sposoby aktualizacji kursów",
+        "summary": "Ręcznie, raz dziennie lub przy każdym uruchomieniu aplikacji.",
+        "body": "Kursy pochodzą z publicznej tabeli i są przechowywane w telefonie. Częstotliwość ich pobierania zależy od Ciebie.\n\n---\n\n## Ręcznie\n\nNic nie jest pobierane, dopóki o to nie poprosisz. Posiadane kursy pozostają bez zmian. Wybierz tę opcję, jeśli telefon często jest offline lub jeśli wolisz jeden stały kurs przez cały miesiąc zamiast kursu zmieniającego się w trakcie raportu.\n\n## Codziennie\n\nJedno pobranie dziennie, przy pierwszym uruchomieniu aplikacji po północy. Wystarczające dla monitora wydatków; kurs, który zmienił się po południu, nie jest powodem niepowodzenia budżetu.\n\n## Przy każdym uruchomieniu aplikacji\n\nPobieranie przy każdym starcie. Najświeższe dane kosztem żądania przy każdym uruchomieniu oraz sumy, która może się nieznacznie różnić przy dwukrotnym spojrzeniu na ten sam ekran.\n\n---\n\n> Niezależnie od wybranego rytmu, raz zapisana transakcja nigdy się nie zmienia. Odświeżanie kursów zmienia sposób przeliczania od tego momentu."
+      },
+      "frozen": {
+        "title": "Dlaczego transakcja zachowuje swój kurs",
+        "summary": "Historia nie zmienia się wraz z dzisiejszym kursem.",
+        "body": "Gdy zapisywana jest transakcja w innej walucie, kurs z tego dnia jest do niej wpisywany i pozostaje niezmieniony.\n\n---\n\n## Czego to zapobiega\n\nBez tego kawa kupiona za granicą w marcu kosztowałaby inną kwotę za każdym razem, gdy otwierasz aplikację — nie z powodu jakiegoś zdarzenia, ale dlatego, że tabela się zmieniła. Raport z zupelnie ubiegłego roku byłby każdego ranka innym raportem i żadna pozycja w nim nie mogłaby zostać zweryfikowana z paragonem.\n\n## Co jest przechowywane\n\nZ każdym wierszem powiązane są trzy rzeczy:\n\n1. Kwota w walucie, w której dokonano płatności.\n2. Kwota, która faktycznie opuściła konto, jeśli konto posiada inną walutę.\n3. Kurs do waluty bazowej w momencie zapisu.\n\n## Kiedy potrzebne jest przeliczenie\n\nEdytuj transakcję. Jej kurs jest polem jak każde inne, a oba kierunki są czytelne — ile jedna waluta kosztuje w drugiej i odwrotnie.\n\n> Bank, który rozlicza płatność kartą kilka dni później, często stosuje inny kurs niż w dniu zakupu. Kwotę, która faktycznie opuściła konto, należy wprowadzić."
+      }
+    },
+    "data": {
+      "import": {
+        "title": "Przenoszenie danych z innej aplikacji",
+        "summary": "Kopia zapasowa Bluecoins, mapowana przez Ciebie przed zapisaniem jakichkolwiek danych.",
+        "body": "Plik `.fydb` z Bluecoins to baza danych zawierająca konta, kategorie, odbiorców, etykiety i transakcje. Żadne dane nie zostaną zapisane, dopóki nie wskaziesz, dokąd mają trafić.\n\n---\n\n## Ekran mapowania\n\nPlik jest najpierw otwierany i odczytywany, a jego zawartość wyświetlana w niezmienionej formie: każdy typ konta z pliku, powiązane z nim konta oraz liczba transakcji na każdym koncie.\n\nKażdą pozycję można obsłużyć na jeden z trzech sposobów:\n\n- **do istniejącego** — *Gotówka* z pliku staje się Twoją dotychczasową *Gotówką*, a jej transakcje trafiają do tego konta,\n- **nowe** — utworzone w takiej formie, w jakiej występuje w pliku,\n- **pomomię** — nie zostanie utworzone wraz ze powiązanymi transakcjami.\n\nZielona ikona dysku oznacza, że element zostanie utworzony, a czerwony krzyżyk – że zostanie pominięty. Typy i konta są wybierane niezależnie, z tą różnicą, że pominięcie typu pomija również konta, które zostałyby przez niego utworzone – konto nie może istnieć bez typu.\n\n## Co zostaje przeniesione\n\nKonta, typy kont, kategorie wraz z podkategoriami, odbiorcy, etykiety jako tagi, przelewy jako przelewy oraz każda transakcja wraz z datą, kwotą, walutą i notatką.\n\n## Czego nie można przenieść\n\nZałączników oraz wszelkich danych z innej aplikacji, które nie mają swojego odpowiednika tutaj. Transakcja, której konto zostało pominięte, jest traktowana jako pominięta, co zostanie zgłoszone na końcu.\n\n> Żadne dane nie zostaną zapisane, dopóki nie naciśniesz przycisku na ekranie mapowania. Zamknięcie go wcześniej pozostawia księgę bez zmian."
+      },
+      "formats": {
+        "title": "Co zawiera każdy format",
+        "summary": "Trzy sposoby eksportu i zakres danych zachowanych w każdym z nich.",
+        "body": "Aplikacja zapisuje trzy rodzaje plików, z których każdy służy do czego innego.\n\n---\n\n## .osb — cała księga\n\nZwykła baza danych SQLite o własnej nazwie. Znajduje się w niej wszystko: konta, kategorie, budżety, reguły, załączniki oraz każda transakcja. Służy jako kopia zapasowa oraz pozwala przywrócić aplikację do dokładnie takiego stanu, w jakim była.\n\nRozszerzenie pliku chroni przed otwarciem go w innej aplikacji. Zawartość nie jest w żaden sposób zastrzeżona.\n\n## JSON — księga w formie tekstu\n\nKażda encja w czytelnej strukturze, przeznaczona do przeniesienia do innego narzędzia lub napisania konwertera. Przenosi dane, a nie ustawienia aplikacji: nie zawiera ustawień, załączników ani układu ekranów.\n\n## CSV — tabela transakcji\n\nJedna wiersz na transakcję, idealny do arkusza kalkulacyjnego. Data, typ, kwota, waluta, konto, kategoria, odbiorca, notatka. Konta i kategorie są tu nazwami, a nie powiązaniami, dlatego plik CSV jest raczej raportem niż kopią zapasową.\n\n---\n\n> Przywrócenie pliku `.osb` zastępuje dane znajdujące się w telefonie. Import pliku JSON dodaje je do istniejących."
+      },
+      "sealed": {
+        "title": "Zapieczętowane kopie zapasowe",
+        "summary": "Kopia, która nie przydaje się nikomu, kto ją znajdzie.",
+        "body": "Kopia zapasowa to kompletna kopia wszystkiego, co zostało kiedykolwiek zapisane. W telefonie, w folderze w chmurze, w czacie z samym sobą — to plik, a pliki wędrują.\n\n---\n\n## Co robi szyfrowanie\n\nKopia jest szyfrowana przed opuszczeniem aplikacji, przy użyciu wybranego hasła. Bez tego hasła plik to tylko ciąg bajtów. Z nim aplikacja odczytuje go dokładnie w takim stanie, w jakim był.\n\n## Własne hasło\n\nHasło kopii zapasowej to nie PIN aplikacji. PIN chroni telefon w kieszeni, do tego wystarczy sześć cyfr i można go zmienić w każdej chwili, gdy zajdzie podejrzenie. Plik w chmurze może być kopiowany i atakowany tak długo, jak ktoś sobie życzy, dlatego potrzebuje prawdziwego hasła.\n\n## Co z nim zrobić\n\nZapisz je w miejscu innym niż telefon. Nie ma możliwości odzyskania: aplikacja nie otworzy zaszyfrowanej kopii bez hasła i nikt inny też tego nie zrobi. O to właśnie chodzi.\n\n> Kopie automatyczne również mogą być szyfrowane. Ustaw hasło raz, a każda kolejna kopia utworzona przez aplikację będzie nim zabezpieczona."
+      }
+    },
+    "cloud": {
+      "what": {
+        "title": "Co jest przesyłane",
+        "summary": "Jeden plik, na żądanie, i nic więcej.",
+        "body": "Połączenie usługi w chmurze robi jedną rzecz: daje aplikacji folder, w którym umieszcza kopię zapasową.\n\n---\n\n## Co trafia do chmury\n\nNajnowszy plik kopii zapasowej, i to tylko wtedy, gdy kopia jest tworzona — ręcznie lub zgodnie z ustawionym harmonogramem. To ten sam plik, który aplikacja zapisuje w telefonie.\n\n## Czego nigdy nie wysyła\n\n- Transakcji jako transakcji. Nic nie jest synchronizowane wiersz po wierszu.\n- Kluczy i tokenów bankowych. Znajdują się one w bezpiecznej pamięci telefonu i nie są częścią kopii zapasowej.\n- Czegokolwiek, jeśli nie połączono usługi.\n\n## Gdzie trafia plik\n\nDo dedykowanego folderu aplikacji na Twoim koncie. Aplikacja widzi tylko to, co sama tam umieściła — nie ma uprawnień do pozostałych plików.\n\n> Zaszyfruj kopie zapasowe przed włączeniem przesyłania. Konto w chmurze dzieli jedno hasło od dostępu przez kogoś innego, a zaszyfrowany plik jest dla niego bezużyteczny."
+      },
+      "services": {
+        "title": "Drive, Dropbox, OneDrive",
+        "summary": "Trzy usługi, jeden interfejs, jedna różnica między nimi.",
+        "body": "Wszystkie trzy wykonują to samo zadanie i są łączone w ten sam sposób: logujesz się, aplikacja otrzymuje folder, a kopie zapasowe trafiają tam.\n\n---\n\n## Czego wymaga każda z nich\n\n- **Dropbox** — logowanie i folder. Bez rejestracji, bez konfiguracji.\n- **Google Drive** — logowanie Google i dostęp ograniczony do własnego folderu aplikacji.\n- **OneDrive** — logowanie Microsoft na tych samych zasadach.\n\n## Odłączenie\n\nOdłączenie usuwa połączenie i zatrzymuje przesyłanie. Pliki już przesłane pozostają na swoim miejscu; aplikacja nie może usunąć tego, do czego nie ma już dostępu, i nie zrobi tego bez żądania.\n\n## Dodawanie kolejnej\n\nUsługa to jeden plik implementujący jeden interfejs. Nic w aplikacji nie odróżnia ich od siebie, dlatego dodanie trzeciej zajęło popołudnie, a nie przebudowę kodu.\n\n> W danym momencie połączona jest tylko jedna usługa. Wybór innej zastępuje pierwszą."
+      },
+      "auto": {
+        "title": "Automatyczne przesyłanie",
+        "summary": "Kiedy się uruchamiają i co się dzieje, gdy jest to niemożliwe.",
+        "body": "Automatyczne przesyłanie wysyła każdą nową kopię zapasową do połączonej usługi bez pytania.\n\n---\n\n## Kiedy to działa\n\nPo utworzeniu kopii zapasowej – zgodnie z ustawionym harmonogramem lub ręcznie. Nie ma osobnego harmonogramu przesyłania: kopia jest tworzona, a następnie wysyłana.\n\n## Kiedy jest to niemożliwe\n\nPrzesyłanie zostaje pominięte, o czym aplikacja informuje. W folderze nie pozostaje niekompletny plik, a kopia w telefonie nie ulega zmianie. Kolejna kopia zapasowa podejmie próbę ponownego wysłania.\n\nNajczęstsze przyczyny:\n\n1. Brak połączenia.\n2. Usługa została odłączona lub cofnięto jej uprawnienia.\n3. Klucze są zablokowane i nie można zapisać zaszyfrowanej kopii.\n\n## Sprawdzanie\n\nEkran chmury pokazuje, kiedy miało miejsce ostatnie przesyłanie. Jeśli ta data jest starsza niż ostatnia kopia zapasowa, przesyłanie nie powiodło się.\n\n> Przesyłanie nigdy nie odbywa się potajemnie w sieci komórkowej bez wcześniejszego utworzenia kopii zapasowej – poza samym przesłaniem pliku nie generuje się żaden ruch w tle."
+      }
+    },
+    "security": {
+      "lock": {
+        "title": "Blokada i miejsce przechowywania kluczy",
+        "summary": "Co chroni kod PIN i co chroni klucze.",
+        "body": "Ochronie podlegają dwie różne rzeczy, na dwa różne sposoby.\n\n---\n\n## Blokada aplikacji\n\nKod PIN lub własna biometria telefonu, wymagane przy otwieraniu aplikacji. Uniemożliwia to osobie trzymającej Twój odblokowany telefon przeglądanie Twojej księgi. Nie jest to szyfrowanie: baza danych w obu przypadkach znajduje się w telefonie.\n\n## Klucze\n\nKlucze API i tokeny bankowe nie znajdują się w bazie danych. Są przechowywane w bezpiecznej pamięci telefonu, która w nowszych wersjach systemu Android jest wspierana sprzętowo, i są odczytywane wyłącznie w momencie użycia.\n\nGdy sejf jest zablokowany, asystent i banki informują o tym wprost, zamiast zgłaszać błąd w inny sposób.\n\n## Co warto włączyć\n\n- Blokadę, jeśli ktokolwiek inny kiedykolwiek bierze Twój telefon do ręki.\n- Zaszyfrowane kopie zapasowe, jeśli kopia kiedykolwiek opuszcza telefon.\n- Obie te opcje, jeśli nosisz telefon poza domem.\n\n> Blokady można również wymagać przed otwarciem formularza z poziomu widżetu, dzięki czemu zablokowany telefon nie pozwala na dodawanie transakcji z ekranu głównego."
+      },
+      "apk": {
+        "title": "Co ujawnia wersja instalacyjna",
+        "summary": "Fakty stwierdzone dla dostarczanego pliku, bez domysłów.",
+        "body": "Plik APK to archiwum zip. Każdy, kto go posiada, może go rozpakować, odczytać jego zasoby i zdekompilować jego kod. Pytanie zatem nie brzmi, czy można go przeczytać – ale co w nim faktycznie się znajduje.\n\n---\n\n## Czego w nim nie ma\n\n- Żadnego klucza API. Ani Twojego, ani dewelopera – nie ma tu serwera, konta ani niczego, co generowałoby opłaty.\n- Żadnego tokenu, hasła ani ziarna.\n- Żadnej księgi. Twoje dane nigdy nie opuszczają telefonu, na którym zostały zapisane.\n\n## Co w nim jest\n\nKod, ciągi znaków interfejsu w każdym obsługiwanym języku oraz ikony. Całość i tak jest dostępna na GitHubie.\n\n## Dlaczego zostało to tak zaprojektowane\n\nPonieważ alternatywą jest klucz w pliku `strings.xml`, dostępny dla każdego za pomocą jednego polecenia `grep`, oraz rachunek wystawiony na Twoje nazwisko. Klucz, który wklejasz, to klucz, który posiada wyłącznie Twój telefon.\n\n> Wydanie stabilne jest zminimalizowane i pozbawione zbędnych elementów, co sprawia, że jego odczytanie jest nużące, choć nie niemożliwe. Tak wygląda szczery opis tego, co daje zaciemnianie kodu."
+      },
+      "widgets": {
+        "title": "Widżety i blokada",
+        "summary": "Skrót na ekranie głównym za tą samą barierą.",
+        "body": "Widżet dodaje transakcję bez wcześniejszego otwierania aplikacji. Ta wygoda to dokładnie to, do czego służy blokada.\n\n---\n\n## Co pokazuje widżet\n\nNic na temat Twoich pieniędzy. To przycisk, a nie raport: brak salda, brak ostatniej transakcji i brak liczb na ekranie głównym, które ktoś mógłby odczytać.\n\n## Co się dzieje po jego dotknięciu\n\nBez ustawionej blokady formularz otwiera się od razu. Jeśli ustawiono blokadę oraz włączono blokadę widżetu, najpierw wyświetli się prośba o podanie kodu PIN, a formularz otworzy się za nim.\n\n## Pozycja w asystencie\n\nTe same zasady dotycżą dodawania transakcji głosem lub zdaniem: najpierw blokada, potem edytor.\n\n> Blokady widżetu nie można włączyć przed utworzeniem blokady aplikacji. Nie byłoby o co pytać."
+      }
+    },
+    "reports": {
+      "period": {
+        "title": "Jak liczony jest okres",
+        "summary": "Jedna kontrolka u góry i wszystko poniżej jej podlega.",
+        "body": "Każdy raport dotyczy jednego okresu, który wybiera się raz na górze ekranu.\n\n---\n\n## Jakie transakcje są uwzględniane\n\nTransakcja należy do okresu, w którym wypada jej data — data zdarzenia, a nie data zapisania ani data rozliczenia przez bank. Zmień datę, a transakcja przesunie się między okresami.\n\n## Co zmienia kształt okresu\n\nDługość okresu decyduje o sposobie podziału liczb:\n\n- Miesiąc jest rozliczany według dni.\n- Rok jest rozliczany według miesięcy.\n- Niestandardowy zakres jest rozliczany w rozsądny sposób.\n\n## Dalsze filtrowanie\n\nRaport można ograniczyć do jednego konta, a każdy element z kwotą otwiera powiązane z nią transakcje. Liczba, której nie można wyjaśnić, jest zawsze oddalona o jedno dotknięcie od wierszy, które ją tworzą.\n\n> Budżety mają własny okres, ustawiany w samym budżecie. Budżet miesięczny jest rozliczany w ujęciu miesięcznym bez względu na to, co pokazuje raport."
+      },
+      "counts": {
+        "title": "Czego raporty nie uwzględniają",
+        "summary": "Przelewy oraz wszystko to, co wykluczono z obliczeń.",
+        "body": "Raport to suma z regułami, a reguły mają większe znaczenie niż sama suma.\n\n---\n\n## Przelewy nie są nigdy wliczane\n\nPrzenoszenie pieniędzy z gotówki na kartę nie jest wydatkiem. Wliczenie tego sprawiłoby, że miesiąc, w którym przemieszczono środki, wyglądałby jak miesiąc, w którym je wydano. Obie strony przelewu są wykluczone z obu sum.\n\n## Konta niesklasyfikowane są poza sumą\n\nKonto, którego typ znajduje się w grupie niesklasyfikowanych, jest śledzone, ale nie jest dodawane do Twojej wartości netto ani środków do dyspozycji. Nic innego się z nim nie zmienia.\n\n## Co oznaczają tutaj przychody i wydatki\n\nZnak kwoty i nic więcej. Zwrot kosztów to przychód, ponieważ pieniądze wpłynęły; kategoria ujemnego przychodu nie jest potrzebna i nie istnieje.\n\n## Przeliczone, a następnie dodane\n\nKwoty w innych walutach są przeliczane na walutę bazową po kursie zapisanym w każdej transakcji i dopiero wtedy sumowane. Dlatego ubiegłoroczny raport nie zmienia się, gdy zmienia się dzisiejszy kurs.\n\n> Kategoria bez transakcji w danym okresie nie pojawia się. Pusty wycinek to nie informacja."
+      }
+    },
+    "rhythm": {
+      "recurring": {
+        "title": "Płatności cykliczne",
+        "summary": "Co jest tworzone, kiedy i co na Ciebie czeka.",
+        "body": "Czynsz, subskrypcja, wypłata — pieniądze, które krążą zgodnie z harmonogramem, można zapisać raz i powtarzać.\n\n---\n\n## Co zawiera płatność cykliczna\n\nTransakcję w całości — kwotę, konto, kategorię, odbiorcę, notatkę — oraz rytm: codzienny, tygodniowy, miesięczny lub roczny, od wybranej przez Ciebie daty.\n\n## Kiedy się uruchamia\n\nAplikacja sprawdza to przy każdym uruchomieniu, a zadanie w tle sprawdza, gdy jest zamknięta. Każde uruchomienie, które stało się należne od ostatniego sprawdzenia, jest tworzone, więc telefon, który był wyłączony przez tydzień, nadrobi zaległości zamiast tracić wpisy.\n\n## Przypomnienia\n\nPrzypomnienie może dotrzeć przed uruchomieniem, dwanaście godzin wcześniej, aby płatność, którą musisz wykonać ręcznie, nie została przypomniana dzień po.\n\n## Zatrzymanie\n\nCykliczność można wstrzymać lub usunąć, a żadne z tych działań nie dotyka transakcji, które zostały już utworzone. Są teraz zwykłymi wierszami.\n\n> Nic nie jest zgadywane. Płatność cykliczna tworzy dokładnie to, co w niej zapisano, w dniu, w którym jest należna, i nigdy sama nie koryguje kwoty."
+      },
+      "widget": {
+        "title": "Widżet i edytor",
+        "summary": "Dwa sposoby na zarejestrowanie czegoś bez otwierania aplikacji.",
+        "body": "Większość transakcji jest zapisywana w ciągu trzydziestu sekund od ich dokonania, a wszystko dłuższe niż to to transakcja, która nigdy nie zostanie zapisana.\n\n---\n\n## Widżet\n\nJeden przycisk na ekranie głównym. Otwiera gotowy formularz, bez niczego innego — żadnych sald, żadnych cyfr, niczego czytelnego przez ramię.\n\n## Edytor\n\nPod formularzem znajduje się pole wprowadzania z mikrofonem i przyciskiem wysyłania. Powiedz lub wpisz, co się stało — *kawa 45 kartą* — a pola wypełnią się do sprawdzenia. Nic nie jest zapisywane, dopóki tego nie zapiszesz, chyba że poprosiłeś o automatyczne potwierdzanie zmian asystenta.\n\n## Głos\n\nMikrofon nagrywa, a nagranie jest transkrybowane przez tego samego dostawcę, który odpowiada na czat. Własny mechanizm rozpoznawania urządzenia nie jest używany: nie ma języka ukraińskiego na większości telefonów i kończy się błędem zamiast o tym powiedzieć.\n\n> Oba wejścia szanują blokadę. Jeśli aplikacja jest zablokowana, najpierw pojawia się PIN."
+      }
+    },
+    "doing": {
+      "writing": {
+        "title": "Jak zapisać transakcję",
+        "summary": "Przycisk plus, cztery pola, reszta w razie potrzeby.",
+        "body": "**Plus** na dole listy transakcji otwiera formularz. Obowiązkowa jest tylko kwota.\n\n---\n\n## Cztery pola, które się liczą\n\n1. **Kwota.** Klawiatura jest kalkulatorem: wpisz `12+8`, `340/2`, `(50+30)*0.9`, a ustali się na wyniku. Znak ustawia przycisk **−/+** wewnątrz pola, a nie minus z klawiatury.\n2. **Typ.** Wydatek, przychód albo przelew, u góry. Przelew pyta o drugie konto, a gdy waluty się różnią — także o to, ile faktycznie wpłynęło.\n3. **Konto.** Skąd poszły pieniądze. Zostaje to, którego użyłeś ostatnio.\n4. **Kategoria.** Czym to było. Raporty stoją wyłącznie na niej.\n\n## Co jest pod ręką, gdy trzeba\n\n- **Pozycja** — co kupiłeś, własnymi słowami. Wpisz tę, której już używałeś, a reszta formularza wypełni się jak poprzednio.\n- **Odbiorca** — komu zapłacono.\n- **Tagi** — wszystko, po czym zechcesz później filtrować.\n- **Zdjęcie** — spinacz dopina paragon.\n- **Podział** — dzieli kwotę na części, każda z własną kategorią i kontem.\n\n## Szybsze wejścia\n\nWidżet na ekranie głównym otwiera ten sam formularz. Pod formularzem jest pole z mikrofonem: powiedz albo wpisz *kawa 45 kartą*, a asystent wypełni pola, ty tylko sprawdzisz.\n\n> Edycja transakcji to ten sam ekran. Nic z napisanego nie ginie przez to, że otworzysz go ponownie."
+      },
+      "accounts": {
+        "title": "Jak dodać konto",
+        "summary": "Nazwa, typ, waluta i ile jest na nim dzisiaj.",
+        "body": "Konta są w menu pod **Accounts**, a plus na dole tego ekranu dodaje nowe.\n\n---\n\n## O co pyta\n\n- **Nazwa.** Jak sam je nazywasz: *Gotówka*, *Czarna karta*, *Oszczędności*.\n- **Typ.** Gotówka, rachunek bieżący, karta, oszczędności, kredyt — typ decyduje, czy pieniądze liczą się jako możliwe do wydania i czy to majątek, czy dług.\n- **Waluta.** Ta, którą trzyma samo konto. Transakcja w innej walucie niesie obie liczby.\n- **Saldo początkowe.** Ile jest na nim w dniu, w którym zaczynasz. Przy karcie kredytowej to, ile jesteś winien, liczbą ujemną.\n\n## Własny wygląd\n\nIkona i kolor, żeby konto dało się rozpoznać wśród ośmiu innych. Oba są opcjonalne i oba można później zmienić.\n\n## Typy należą do ciebie\n\nSame typy można zmieniać, dodawać i usuwać na osobnym ekranie. Usunięcie pyta, dokąd przenieść ich konta, zamiast zostawiać je bez typu.\n\n> Konto, którego przestajesz używać, **archiwizuje się**, a nie usuwa: znika z wyborów i zachowuje historię. Usunięcie zabiera ze sobą jego transakcje."
+      },
+      "categories": {
+        "title": "Jak zbudować kategorie",
+        "summary": "Drzewo dowolnej głębokości, i to ono decyduje o każdym raporcie.",
+        "body": "Kategorie to jedyne, z czego budują się raporty, więc dziesięć minut na nie jest tego warte.\n\n---\n\n## Drzewo, nie lista\n\nKategoria może stać pod inną: *Jedzenie › Zakupy*, *Jedzenie › Restauracja*. Raport czyta i rodzica, i dziecko, więc na jedzenie można patrzeć jedną liczbą albo po częściach.\n\n## Wydatek albo przychód\n\nKażda kategoria jest jednym z dwojga i to się nie zmienia. Zwrot nie jest kategorią przychodową — to pieniądze, które wróciły do kategorii wydatkowej, i mówi o tym znak kwoty.\n\n## Jak trzymać listę małą\n\nKategoria, po której nigdy nie filtrowałeś, kosztuje cię dodatkowe stuknięcie przy każdej transakcji. Zacznij od dziesięciu. Dzielić warto dopiero wtedy, gdy liczba w raporcie jest zbyt zgrubna na pytanie, które naprawdę zadałeś.\n\n## Ikona i kolor\n\nOba opcjonalne. Kategoria bez nich rysuje się z własnej nazwy, za każdym razem tym samym kolorem, więc lista zostaje czytelna tak czy inaczej.\n\n> Usunięcie kategorii zostawia jej transakcje na miejscu, bez kategorii. Nic nie ginie, a w kolejnym raporcie pojawią się jako nieprzypisane."
+      },
+      "tags": {
+        "title": "Tagi, odbiorcy i pozycje",
+        "summary": "Trzy listy, które wypełniają się same, gdy piszesz.",
+        "body": "Trzy pola formularza prowadzą własne listy i wszystkie trzy rosną przez używanie.\n\n---\n\n## Odbiorcy\n\nSklep albo osoba. Raz wpisany, dalej podpowiadany. Ekran **Payees** pokazuje, ile każdy z nich cię kosztował, i pozwala zmienić nazwę jednego wszędzie naraz.\n\n## Tagi\n\nWszystko, na co kategoria nie odpowie: wakacje, remont, osoba, z którą dzielisz koszty. Transakcja uniesie kilka. Ekran **Tags** liczy, jak często każdy jest używany, a filtr je znajduje.\n\n## Pozycje\n\nCo właściwie kupiłeś. Wpisz tę, której już używałeś, a reszta transakcji uzupełni się z poprzedniego razu — kwota, konto, kategoria i odbiorca. Dlatego pozycję warto pisać.\n\n---\n\n> Żadne z trojga nie jest obowiązkowe. Istnieją po to, by czwarta transakcja tego samego rodzaju kosztowała dwa stuknięcia zamiast sześciu."
+      },
+      "appearance": {
+        "title": "Jak ustawić wygląd",
+        "summary": "Motyw, akcent, nasycenie, powierzchnia i kolory, które pozostają czytelne.",
+        "body": "Wszystko o wyglądzie jest pod **Appearance**, a każdą zmianę widać od razu na podglądzie nad kontrolkami.\n\n---\n\n## Motyw\n\nJasny, ciemny albo taki, jak w telefonie. Wszystkie trzy są narysowane w całości — ciemny nie jest filtrem na jasnym.\n\n## Akcent\n\nCzternaście kolorów albo własny odcień z koła. Akcent decyduje o przyciskach, znacznikach i podbarwieniu powierzchni.\n\n## Nasycenie i powierzchnia\n\n- **Nasycenie** — żywe, zwykłe albo stonowane: jak głośne są kolory.\n- **Powierzchnia** — barwiona idzie za odcieniem akcentu, monochromatyczna zostawia czerń i szarość, a kolor tylko tam, gdzie coś znaczy: kwoty i kontrolki.\n\n## Widzenie barw\n\nDeuteranopia, protanopia, tritanopia i achromatopsja zastępują kolory przychodu, wydatku i przelewu zestawem, który pozostaje rozróżnialny. Achromatopsja zdejmuje kolor również z powierzchni.\n\n## Rozmiar tekstu\n\nIdzie za ustawieniem dostępności Androida albo ustawia się tutaj osobno.\n\n> Dolne zakładki też się konfiguruje: która piątka ekranów tam stoi, zależy od ciebie."
+      },
+      "security": {
+        "title": "Jak to zamknąć na klucz",
+        "summary": "PIN, biometria, sejf na klucze i zapieczętowane kopie.",
+        "body": "Bezpieczeństwo to jeden ekran, a trzyma cztery różne rzeczy.\n\n---\n\n## Blokada aplikacji\n\nPIN, a jeśli chcesz — biometria telefonu. Pytana przy otwarciu. Powstrzymuje tego, kto trzyma twój odblokowany telefon, przed czytaniem twojej księgi.\n\n## Blokada widżetu\n\nDodanie transakcji z ekranu głównego może najpierw wymagać PIN-u. Nie da się tego włączyć, zanim istnieje blokada aplikacji — nie byłoby o co pytać.\n\n## Sejf\n\nKlucze API i tokeny bankowe nie leżą w bazie. Są w zabezpieczonym magazynie telefonu, a aplikacja mówi wprost, gdy są zamknięte, zamiast psuć się w inny sposób.\n\n## Zapieczętowane kopie\n\nWłasne hasło kopii, inne niż PIN, szyfruje każdą kopię, zanim opuści aplikację. Sześć cyfr wystarczy telefonowi w kieszeni; plik w chmurze potrzebuje prawdziwego hasła.\n\n---\n\n> Nie ma tu konta ani serwera. Nic na tym ekranie nie chroni danych przed nami, bo nigdy ich nie mamy — chroni telefon i pliki, które zapisuje."
+      }
+    }
   },
   "payees": {
     "new": "Nowa rzecz",
@@ -955,22 +1170,22 @@
     "eraseAfter": "Skasuj po błędach"
   },
   "notifications": {
-    "title": "Notifications",
-    "hint": "What the app tells you, and where.",
-    "tabSystem": "Notifications",
-    "tabInApp": "In the app",
-    "budgetNear": "Budget nearly spent",
-    "budgetNearHint": "When a budget passes nine tenths of its limit.",
-    "budgetOver": "Budget overspent",
-    "budgetOverHint": "When a budget passes its limit.",
-    "recurringDue": "Recurring payment due",
-    "recurringDueHint": "Half a day before a payment you post by hand.",
-    "recurringDueBody": "{{name}} is due",
-    "vaultExpiry": "Key vault closing",
-    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
-    "systemHint": "Sent by Android, arrives with the app closed.",
-    "inAppHint": "Shown as a toast while the app is open.",
-    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+    "title": "Powiadomienia",
+    "hint": "O czym aplikacja informuje i gdzie.",
+    "tabSystem": "Powiadomienia",
+    "tabInApp": "W aplikacji",
+    "budgetNear": "Budżet na wyczerpaniu",
+    "budgetNearHint": "Gdy wydatki przekroczą dziewięć dziesiątych limitu.",
+    "budgetOver": "Budżet przekroczony",
+    "budgetOverHint": "Gdy wydatki przekroczą limit.",
+    "recurringDue": "Nadchodząca płatność cykliczna",
+    "recurringDueHint": "Pół dnia przed płatnością dodawaną ręcznie.",
+    "recurringDueBody": "Termin płatności: {{name}}",
+    "vaultExpiry": "Wygaśnięcie skarbca kluczy",
+    "vaultExpiryHint": "Zanim skarbiec zapomni klucz i ponownie poprosi o hasło.",
+    "systemHint": "Wysyłane przez system Android, docierają przy zamkniętej aplikacji.",
+    "inAppHint": "Wyświetlane jako dymek, gdy aplikacja jest otwarta.",
+    "permission": "Nie poprosiono jeszcze systemu Android o uprawnienia – zapytanie pojawi się przy pierwszym wysłaniu."
   },
   "notices": {
     "title": "Powiadomienia banków",
@@ -980,7 +1195,13 @@
     "learn": "Znajdź mój bank",
     "learningStop": "Zatrzymaj szukanie",
     "unknown": "Nieznane aplikacje",
-    "mine": "To mój bank"
+    "mine": "To mój bank",
+    "synced": "Już pobrano z banku",
+    "apps": "Aplikacje bankowe na tym telefonie",
+    "noApps": "Brak zainstalowanych obsługiwanych banków",
+    "custom": "Własny",
+    "clearAll": "Wyczyść wszystkie powiadomienia",
+    "cleared": "Powiadomienia wyczyszczone"
   },
   "cashFlow": {
     "title": "Przepływ gotówki",
@@ -988,5 +1209,12 @@
     "incoming": "Wpłynęło",
     "outgoing": "Wypłynęło",
     "net": "Razem"
+  },
+  "icons": {
+    "money": "Pieniądze",
+    "living": "Codzienność",
+    "travel": "Podróże",
+    "brands": "Marki",
+    "things": "Inne"
   }
 }

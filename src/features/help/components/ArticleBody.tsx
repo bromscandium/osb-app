@@ -1,11 +1,25 @@
 import { View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
-import { blocksIn, type Block } from '@/features/help/domain/markdown';
+import { blocksIn, spansIn, type Block } from '@/features/help/domain/markdown';
 
 interface Props {
   source: string;
 }
+
+const Rich = ({ text }: { text: string }) => (
+  <>
+    {spansIn(text).map((span, at) =>
+      span.strong ? (
+        <Text key={at} variant="label">
+          {span.text}
+        </Text>
+      ) : (
+        span.text
+      ),
+    )}
+  </>
+);
 
 const Line = ({ block }: { block: Block }) => {
   if (block.kind === 'divider') {
@@ -33,7 +47,7 @@ const Line = ({ block }: { block: Block }) => {
       <View className="flex-row gap-3 rounded-lg bg-muted p-3">
         <View className="w-1 rounded-full bg-primary" />
         <Text variant="caption" className="flex-1">
-          {block.text}
+          <Rich text={block.text} />
         </Text>
       </View>
     );
@@ -43,7 +57,9 @@ const Line = ({ block }: { block: Block }) => {
     return (
       <View className="flex-row gap-3 pl-1">
         <Text tone="primary">{'•'}</Text>
-        <Text className="flex-1">{block.text}</Text>
+        <Text className="flex-1">
+          <Rich text={block.text} />
+        </Text>
       </View>
     );
   }
@@ -54,12 +70,18 @@ const Line = ({ block }: { block: Block }) => {
         <Text tone="primary" variant="label">
           {`${block.marker ?? ''}.`}
         </Text>
-        <Text className="flex-1">{block.text}</Text>
+        <Text className="flex-1">
+          <Rich text={block.text} />
+        </Text>
       </View>
     );
   }
 
-  return <Text>{block.text}</Text>;
+  return (
+    <Text>
+      <Rich text={block.text} />
+    </Text>
+  );
 };
 
 export const ArticleBody = ({ source }: Props) => (

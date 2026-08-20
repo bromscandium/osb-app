@@ -1,37 +1,74 @@
 import { describe, expect, it } from 'bun:test';
 
+import english from '@/lib/i18n/locales/en.json';
 import {
   articleById,
   HELP_SECTIONS,
   sectionById,
 } from '@/features/help/domain/articles';
 
-describe('the help itself', () => {
-  it('has an article for every question the assistant raises', () => {
-    const [section] = HELP_SECTIONS;
+type Written = { title: string; summary: string; body: string };
 
-    expect(section?.articles.map((entry) => entry.id)).toEqual([
-      'sees',
-      'modes',
-      'key',
-      'kept',
-      'wrong',
+const faq = english.faq as unknown as Record<
+  string,
+  Record<string, Written> | string
+>;
+
+const written = (section: string, article: string): Written | null => {
+  const held = faq[section];
+
+  return typeof held === 'object' ? (held[article] ?? null) : null;
+};
+
+describe('the help itself', () => {
+  it('answers for every part of the app', () => {
+    expect(HELP_SECTIONS.map((section) => section.id)).toEqual([
+      'doing',
+      'money',
+      'accounts',
+      'currency',
+      'data',
+      'cloud',
+      'security',
+      'notices',
+      'reports',
+      'rhythm',
+      'ai',
     ]);
   });
 
-  it('gives every article a title, a summary and a body', () => {
+  it('has the words behind every key it names', () => {
     for (const section of HELP_SECTIONS) {
       for (const article of section.articles) {
-        expect(article.title.length).toBeGreaterThan(0);
-        expect(article.summary.length).toBeGreaterThan(0);
-        expect(article.body.length).toBeGreaterThan(200);
+        const words = written(section.id, article.id);
+
+        expect(words).not.toBeNull();
+        expect(words?.title.length).toBeGreaterThan(0);
+        expect(words?.summary.length).toBeGreaterThan(0);
+        expect(words?.body.length).toBeGreaterThan(200);
       }
     }
   });
 
+  it('writes no article the sections do not point at', () => {
+    const named = new Set(
+      HELP_SECTIONS.flatMap((section) =>
+        section.articles.map((article) => `${section.id}.${article.id}`),
+      ),
+    );
+
+    const stored = Object.entries(faq).flatMap(([section, articles]) =>
+      typeof articles === 'object'
+        ? Object.keys(articles).map((article) => `${section}.${article}`)
+        : [],
+    );
+
+    expect(stored.filter((entry) => !named.has(entry))).toEqual([]);
+  });
+
   it('finds a section and an article by the ids a route carries', () => {
     expect(sectionById('ai')?.articles).toHaveLength(5);
-    expect(articleById('ai', 'key')?.title).toContain('key');
+    expect(articleById('ai', 'key')?.title).toBe('faq.ai.key.title');
   });
 
   it('knows nothing of a section or article that does not exist', () => {

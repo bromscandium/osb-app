@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -11,6 +11,7 @@ import {
   dateFormats,
   deviceTimeZone,
   formatDate,
+  zoneClock,
   SYSTEM_TIME_ZONE,
 } from '@/lib/time/display';
 import { useFormattingStore } from '@/store/formatting';
@@ -37,17 +38,38 @@ export const FormatSections = () => {
     [i18n.language, t],
   );
 
-  const timeZoneOptions = useMemo(
-    () => [
+  const [now, setNow] = useState(0);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setNow(Date.now()), 0);
+    const beat = setInterval(() => setNow(Date.now()), 60_000);
+
+    return () => {
+      clearTimeout(timer);
+      clearInterval(beat);
+    };
+  }, []);
+
+  const timeZoneOptions = useMemo(() => {
+    const at = now > 0 ? new Date(now) : null;
+
+    const shown = (zone: string) =>
+      at ? (zoneClock(zone, i18n.language, at, clock) ?? undefined) : undefined;
+
+    return [
       {
         value: SYSTEM_TIME_ZONE,
         label: t('appearance.systemTimeZone'),
         hint: deviceTimeZone(),
+        trailing: shown(SYSTEM_TIME_ZONE),
       },
-      ...availableTimeZones().map((zone) => ({ value: zone, label: zone })),
-    ],
-    [t],
-  );
+      ...availableTimeZones().map((zone) => ({
+        value: zone,
+        label: zone,
+        trailing: shown(zone),
+      })),
+    ];
+  }, [t, i18n.language, clock, now]);
 
   return (
     <Section title={t('appearance.clock')} hint={t('appearance.clockHint')}>

@@ -12,6 +12,7 @@ interface NoticesNative {
   openSettings: () => boolean;
   watch: (packages: readonly string[]) => boolean;
   watched: () => string[];
+  installed: (packages: readonly string[]) => string[];
   learn: (on: boolean) => boolean;
   learning: () => boolean;
   waiting: () => number;
@@ -33,6 +34,9 @@ export const watchNoticesFrom = (packages: readonly string[]): void => {
 };
 
 export const watchedNoticePackages = (): string[] => native?.watched() ?? [];
+
+export const installedApps = (packages: readonly string[]): string[] =>
+  native?.installed(packages) ?? [];
 
 export const learnNotices = (on: boolean): boolean =>
   native?.learn(on) ?? false;

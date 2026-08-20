@@ -1,0 +1,9 @@
+Help that answers. Nine sections, thirty-two articles: how an amount is stored,
+what a split is, what a transfer's two figures mean, what an APK gives away,
+and what a bank notification becomes.
+
+Every language reads in its own words. Twelve hundred strings that were still
+English are translated, and a test now fails on any value copied from English.
+
+Importing another app's data asks first: every account and type from the file
+is mapped by you before anything is written.

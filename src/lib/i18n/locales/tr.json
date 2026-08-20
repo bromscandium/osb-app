@@ -133,9 +133,9 @@
     "noPhotoAccess": "Galeriye erişim yok",
     "received": "Gelen tutar",
     "receivedHint": "Diğer hesaba ne kadar geçtiği — kur buradan çıkar.",
-    "duplicate": "Duplicate",
-    "duplicated": "Copy created",
-    "chosenCount": "Chosen: {{count}}",
+    "duplicate": "Çoğalt",
+    "duplicated": "Kopya oluşturuldu",
+    "chosenCount": "Seçilen: {{count}}",
     "duplicateMark": "[KOPYA]",
     "view": "İşlem",
     "status": "Durum",
@@ -198,13 +198,13 @@
     },
     "unaccounted": "Dağıtılmamış",
     "types": {
-      "cash": "Cash",
-      "bank": "Bank",
-      "savings": "Savings",
-      "card": "Card",
-      "loans": "Loans",
-      "investments": "Investments",
-      "crypto": "Cryptocurrency",
+      "cash": "Nakit",
+      "bank": "Banka",
+      "savings": "Birikim",
+      "card": "Kart",
+      "loans": "Krediler",
+      "investments": "Yatırımlar",
+      "crypto": "Kripto para",
       "other": "Diğer"
     },
     "deleteHint": "Hesap ve üzerindeki tüm işlemler kalıcı olarak silinir.",
@@ -415,7 +415,9 @@
     "linked": "Hesap bağlandı",
     "linkFailed": "Bu hesap bağlanamadı",
     "days": "gün",
-    "loadAccounts": "Hesapları yükle"
+    "loadAccounts": "Hesapları yükle",
+    "banksTab": "Bankalar",
+    "cryptosTab": "Kriptolar"
   },
   "appearance": {
     "empty": "Sistem temasını izler",
@@ -650,9 +652,9 @@
     "enterCurrent": "Mevcut parola",
     "slowHint": "Bu birkaç saniye bilerek sürer: parola scrypt ile uzatılır, yani tahmin etmek de yavaştır.",
     "erase": "Sil",
-    "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
-    "checking": "Checking…"
+    "backupSealing": "Korumalı yedekler",
+    "backupSealingHint": "Her kopya oluşturulduğunda bir parola iste. Parola olmazsa kopya korumasız kalır.",
+    "checking": "Kontrol ediliyor…"
   },
   "settings": {
     "title": "Ayarlar",
@@ -746,30 +748,31 @@
     "shareFile": "Paylaş",
     "savedTo": "{{where}} klasörüne kaydedildi",
     "exportShared": "Dosya hazır",
-    "title": "Data",
+    "title": "Veri",
     "view": {
-      "backups": "Backups",
-      "transfer": "Import and export",
+      "backups": "Yedekler",
+      "transfer": "İçe ve dışa aktar",
       "cloud": "Bulut"
     },
-    "folderTitle": "Folder for copies",
-    "folderChosen": "Written to “{{name}}”",
-    "folderChoose": "Choose a folder",
-    "folderChange": "Change folder",
-    "folderForget": "Forget the folder",
+    "folderTitle": "Kopya klasörü",
+    "folderChosen": "“{{name}}” konumuna yazıldı",
+    "folderChoose": "Klasör seç",
+    "folderChange": "Klasörü değiştir",
+    "folderForget": "Klasörü unut",
     "folderRefused": "Klasör kabul etmedi: {{why}}",
-    "passwordTitle": "Backup password",
-    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
-    "passwordSet": "Password saved",
-    "passwordMissing": "No backup password set",
-    "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password",
+    "passwordTitle": "Yedek parolasız",
+    "passwordHint": "Her kopya için tek bir parola. Bir kez sorulur, ardından kopyalar bu parola ile korunur.",
+    "passwordSet": "Parola kaydedildi",
+    "passwordMissing": "Yedek parolası ayarlanmadı",
+    "passwordChange": "Yedek parolasını değiştir",
+    "passwordForget": "Yedek parolasını unut",
     "mapTitle": "Ne aktarılacak",
     "mapAccounts": "Dosyadaki hesaplar",
     "mapNew": "Yeni",
     "mapSkip": "Atla",
     "mapChoose": "Nereye",
-    "mapStart": "İçe aktar"
+    "mapStart": "İçe aktar",
+    "mapExisting": "Mevcut"
   },
   "calendar": {
     "title": "Takvim",
@@ -811,10 +814,10 @@
     "metalsCheck": "Anahtarı denetle",
     "metalsKeyValid": "Anahtar çalışıyor — metal fiyatları kullanılabilir.",
     "metalsKeyInvalid": "metals-api bu anahtarı reddetti.",
-    "refreshTitle": "Rate updates",
+    "refreshTitle": "Kur güncellemeleri",
     "modes": {
-      "manual": "By hand",
-      "daily": "Daily",
+      "manual": "El ile",
+      "daily": "Günlük",
       "launch": "Açılışta"
     },
     "directions": {
@@ -827,7 +830,219 @@
   },
   "faq": {
     "empty": "Burada henüz bir şey yok.",
-    "emptyHint": "Sık sorulan soruların yanıtları burada duracak."
+    "emptyHint": "Sık sorulan soruların yanıtları burada duracak.",
+    "ai": {
+      "sees": {
+        "title": "Asistanın görebildikleri",
+        "summary": "İsimler cihazdan ayrılır. Tutarlar burada hesaplanır.",
+        "body": "Asistana defteriniz verilmez. Ona bir araç listesi verilir ve neye ihtiyacı varsa tek seferde bir soru sorarak ister.\n\n---\n\n## Cihazdan ne ayrılır?\n\n- Yazdığınız kelimeler.\n- Kategori ve hesaplarınızın isimleri; böylece bir kartı nakitten ayırt edebilir.\n- Bir aracın ona verdiği cevap; bu, zaten bu telefonda hesaplanmış bir rakamdır.\n\n## Asla ayrılmayanlar\n\n- Veritabanının kendisi. Hiçbir dosya, dışa aktarım veya yedekleme yüklenmez.\n- Banka token'larınız ve API anahtarlarınız. Bunlar telefonun güvenli depolama alanında bulunur.\n- Kendi anahtarınızı ekleyene kadar hiçbir şey. Anahtar yoksa asistan çalışmaz.\n\n---\n\n## Soru sorduğunuzda ne olur?\n\n1. Geçen ay markete ne harcadığınızı sorarsınız.\n2. Model araç listesini okur ve birini ister.\n3. Telefon satırlarınızı filtreler, toplar ve tek bir cümle geri verir.\n4. Model cevabı bu rakam etrafında, kendi dilinizde yazar.\n\n### Neden bu şekilde tasarlandı?\n\nİki bin satırı toplaması istenen bir model, tamamen emin bir şekilde yanlış bir toplam söyleyecektir. Bu yüzden hiçbir şeyi asla toplamaz. Model seçimi yapar ve cevabı yazar; aritmetiği telefon yapar.\n\n> Cevapta gördüğünüz her rakam bu cihazda hesaplanmıştır. Biri yanlışsa hata modelde değil, bir filtrede veya kurdadır.\n\nBu aynı zamanda gönderilen verinin küçük olmasını sağlar. Bir soru, tüm finansal geçmişiniz yerine birkaç yüz kelimeye mal olur."
+      },
+      "modes": {
+        "title": "Üç mod",
+        "summary": "Oku, yaz, otomatik karar ver.",
+        "body": "Mod, giriş çubuğunda gönder düğmesinin yanında yer alır. İki şeye karar verir: Asistanın ne yapmasına izin verildiği ve mesajınızla birlikte ne gönderildiği.\n\n---\n\n## Oku\n\nSadece sorular. Ne isterseniz isteyin, bu modda defterinize hiçbir şey yazılamaz.\n\n- Harcama özeti gönderilir.\n- Ne demek istediğinizi bulabilmesi için kategori adlarınız gönderilir.\n\n> Sohbet her açıldığında bu mod seçilidir. Hiçbir şeyi değiştiremeyen tek mod budur.\n\n## Yaz\n\nSadece kayıt. Ne harcadığınızı söylersiniz ve o bir işlem hazırlar.\n\n- Doğru olanları seçebilmesi için hesap ve kategori adlarınız gönderilir.\n- Harcama özeti gönderilmez.\n\n## Ototmatik\n\nBir şey mi söylediğinize yoksa bir şey mi sorduğunuza kendi karar verir. Her mesajla birlikte hem adlarınız hem de özet gönderilir, bu nedenle en çok veri gönderen moddur.\n\n---\n\n## Onayınız olmadan hiçbir şey yazılmaz\n\nYaz ve otomatik modlarında bile asistan kendi başına hiçbir şeyi kaydetmez:\n\n1. Bir taslak hazırlar.\n2. Taslağı size bir kart olarak gösterir.\n3. Bekler.\n\nKaydet'e basarsınız veya düzenle'ye basıp önce düzeltirsiniz. Reddedilen bir taslak iz bırakmaz."
+      },
+      "key": {
+        "title": "Sizin anahtarınız, sizin faturanız",
+        "summary": "Kendi anahtarınızı getirin. Uygulamayla birlikte hiçbir anahtar gelmez.",
+        "body": "Asistanın bir yapay zeka sağlayıcısından anahtara ihtiyacı vardır. Kendi anahtarınızı eklersiniz ve fatura size ait olur.\n\n---\n\n## Uygulamanın neden kendi anahtarı yok\n\nBir APK bir zip dosyasıdır. İçine yerleştirilen herhangi bir şey, indiren herkes tarafından yaklaşık bir dakikada okunabilir.\n\n> Uygulamanın içinde gelen bir anahtar başkalarına verilmiş bir anahtar olurdu ve bir gün içinde yabancılar tarafından tüketilirdi.\n\nBu yüzden yoktur. Eklediğiniz anahtar, bir soru gönderildiği anda telefonun güvenli depolama alanından okunur ve hiçbir zaman bir günlüğe veya yedeğe yazılmaz.\n\n---\n\n## Maliyeti nedir\n\nÇoğu sağlayıcının normal kullanım için yeterli olan ücretsiz bir katmanı vardır.\n\n- Google'ın Gemini'ı bu işe başlamanın en ucuz yoludur ve uygulama varsayılan olarak en küçük modelini kullanır.\n- Bu model günde birkaç yüz soruya ücretsiz olarak izin verir.\n- Bir soru genellikle birkaç yüz kelimeden oluşur, bu nedenle kota genel bir sohbete göre burada daha uzun süre yeter.\n\n### Bir limite ulaşırsanız\n\nSağlayıcı isteği reddeder ve bunu belirtir. Geri gönderdiği mesaj belirsiz bir ifadeyle değiştirilmez, olduğu gibi gösterilir; yani yanıt kotanın bittiği yönündeyse, tam olarak bunu okursunuz.\n\n---\n\n## Model seçimi\n\nDaha büyük modeller daha yavaştır ve daha maliyetlidir. Bu iş için genellikle küçük olanı uygundur: aritmetik işlem telefon üzerinde yapılır, bu nedenle model sadece bir araç seçer ve bir cümle yazar, bunu da iyi yapar."
+      },
+      "kept": {
+        "title": "Ne saklanır ve ne kadar süreyle",
+        "summary": "Konuşma telefonda kalır ve kendiliğinden temizlenir.",
+        "body": "## Konuşmanın saklandığı yer\n\nBu telefonda, uygulamanın kendi depolama alanında, defterle birlikte. Hiçbir yere senkronize edilmez ve dışa aktardığınız bir yedeğin parçası değildir.\n\n---\n\n## Ne kadar süre kaldığı\n\n- Ekrandan ayrılmaktan ve uygulamayı kapatmaktan sağ çıkar, böylece bir yanıta geri dönebilirsiniz.\n- Siz kullanmadan bir gün geçtiğinde kendi kendini temizler.\n\nİstediğiniz zaman kendiniz de temizleyebilirsiniz:\n\n1. Sohbet başlığındaki çöp kutusu.\n2. Kurulum sekmesinin altındaki düğme.\n\nHer ikisi de her mesajı hemen kaldırır.\n\n---\n\n## Sağlayıcının sakladıkları\n\nBu sizinle onun arasındaki bir konudur ve şartlarını okumaya değer.\n\n> Bu uygulamanın kontrol ettiği şey, \"Asistanın görebildikleri\" bölümünde açıklanan gönderdiği veridir. Sonrasında ne olacağı bizim değil onların politikasıdır.\n\n---\n\n## Taslaklar\n\nAsistanın önerdiği ancak asla kaydetmediğiniz bir işlem, defterin değil konuşmanın bir parçasıdır. Sohbeti temizlemek onu kaldırır. Asla bir işlem olmamıştır."
+      },
+      "wrong": {
+        "title": "Yanlış sonuçlar verdiğinde",
+        "summary": "Ne beklemelisiniz ve işe yaraması için nasıl söylemelisiniz.",
+        "body": "Asistan bir dil modelidir. Bir cümleyi anlamakta iyidir ancak kesinlik konusunda zayıftır. Nerede hata yaptığını bilmek size zaman kazandırır.\n\n---\n\n## Yanlış hesabı seçme\n\nKullandığınız kelimelere göre eşleşme yapar.\n\n- \"Nakit\", nakit bir hesap bulur.\n- \"Monobank\", o bankayı bulur.\n- İki nakit hesap olduğunda, para birimi tutarla eşleşeni seçer.\n\n> Para birimini ve türünü birlikte söyleyin — \"nakit 200 grivna\" — ve nadiren yanlış yapar.\n\nHesap hakkında hiçbir şey söylemezseniz, yola çıkacak hiçbir şeyi yoktur. Taslak bunu gösterecektir ve kaydetmeden önce düzeltebilirsiniz.\n\n---\n\n## Kategoriyi yanlış bilme\n\nKategoriler kelimelerden tahmin edilir. Bir kahve, onun için adlandırdığınız kategoriye dönüşür. Tahmin yanlışsa, kaydetmek yerine düzenle tuşuna basın; defter yalnızca sizin tarafınızdan değiştirilir.\n\n---\n\n## Güvenilmemesi gereken rakamlar\n\nHiçbir şeyi toplamaz. Bir yanıttaki her rakam telefondan gelmiştir.\n\n> Bir toplam yanlış görünüyorsa, kusur bir filtrede veya kurdadır, modelin aritmetiğinde değil — ve bu bildirilmeye değer bir hatadır.\n\n---\n\n## Hiç yanıt vermediğinde\n\nİki olağan neden:\n\n1. Sağlayıcı reddetti ve bildirim bunun nedenini söyleyecektir.\n2. Soru bir araca dönüştürülemeyecek kadar belirsiz olduğunda gerçekleşen, konuşmanın yanıt vermeden dört tur sürmesi.\n\nDaha dar kapsamlı bir soru sorun.\n\n---\n\n## Kurlar\n\nYabancı tutarlar, işlemde saklanan kur ile dönüştürülür; banka işlemleri için bu, bankanın gerçekten tahsil ettiği kurdur. Asistan bu rakamı okur; kendisi arayıp bulmaz."
+      }
+    },
+    "notices": {
+      "banks": {
+        "title": "Bildirimlerden okunan bankalar",
+        "summary": "Altı banka anında okunur. Geri kalanını bir dakikada öğretirsiniz.",
+        "body": "Bir ödeme, herhangi bir dışa aktarmada görünmeden önce telefonda görünür. OSB bu bildirimi okur ve size açıkladığı işlemi sunar.\n\n---\n\n## Anında okunanlar\n\n- **monobank** — Ukrayna\n- **PrivatBank** — Ukrayna\n- **A-Bank** — Ukrayna\n- **Revolut**\n- **Tatra banka** — Slovakya\n- **UniCredit** — Çekya ve Slovakya\n\nBunlar bildirimin geldiği uygulama ile eşleştirilir, bu nedenle metnin yeniden adlandırılması veya yeniden tasarlanması onları kaybetmez.\n\n## Diğer her şey\n\nDiğer tüm bankalar, bir ödemenin yirmi altı dilde nasıl ifade edildiğini bilen — harcandı, çekildi, ödendi, alındı, alacak kaydedildi — ve rakamı satırdan çeken genel okuyucuya kalır.\n\nBankanız listede yoksa, **Banka bildirimleri**ni açın ve **Bankamı bul** seçeneğini etkinleştirin. Bildirim gönderen her uygulama daha sonra size gösterilir ve bankanız olanı işaretlersiniz. O andan itibaren hatırlanır ve başka hiçbir şey hatırlanmaz.\n\n---\n\n## Bir bildirimden ne okunur\n\n1. Tutar ve para birimi.\n2. Paranın çıkış mı yoksa giriş mi yaptığı.\n3. Banka bastığında kartın son haneleri.\n4. Satırda bir isim yer aldığında işyeri veya gönderen.\n\nEksik olan her şeyi kendiniz doldurursunuz — bildirim bir karar değil, taslak niteliğindedir.\n\n> Android bir uygulamaya yalnızca okumasına izin verdiğiniz bildirimleri verir ve siz bunu geri çektiğiniz anda onları geri alır. Siz vermeden hiçbir şey okunmaz ve hiçbir yere hiçbir şey gönderilmez: metin telefonda ayrıştırılır ve bildirimin kendisi bırakılır."
+      },
+      "monobank": {
+        "title": "Monobank",
+        "summary": "Kişisel bir belirteç, salt okunur ve saygı duyulması gereken bir sınır.",
+        "body": "Monobank, bireylere çalışan bir anahtar veren buradaki tek bankadır. Lisans, şirket veya sözleşme yok; doğrudan kendi botlarından alınan bir token.\n\n---\n\n## Anahtar almak\n\nToken, Monobank'ın bireyler için olan API sayfasından alınır. Yapısı gereği salt okunurdur: hesaplarınızı listeleyebilir ve dekontları okuyabilir, arkasında para hareketi yapan hiçbir uç nokta yoktur.\n\nDiğer tüm kimlik bilgilerinin girildiği API anahtarları ekranına yapıştırın. Veritabanına veya yedeğe değil, telefonun güvenli depolama alanına kaydedilir.\n\n## Neler getirilir\n\n- Kart para birimi ve maskelenmiş numarasıyla birlikte hesaplarınız ve bakiyeleri.\n\n- Bankanın kendi sınırı olan (bizimki değil) en fazla **31 günlük** pencereler halindeki dekontlar.\n\nHer işlem bankanın tanımlayıcısıyla gelir ve bu tanımlayıcı, ikinci bir eşitlemenin aynı alışverişi iki kez yazmasını engeller.\n\n## İstek sınırı\n\nMonobank, hesap başına dakikada bir dekont isteğine izin verir. Daha fazlasını isteyen bir eşitleme reddedilir, bu nedenle eşitleme sürekli değil bilinçlidir: düğmeye basın veya arka plan görevinin kendi ritminde yapmasına izin verin.\n\n> Bir token, alındığı yerden her an iptal edilebilir. Uygulamadaki hiçbir şey bundan sağ çıkmaz; bir sonraki eşitleme yalnızca bankanın reddettiğini söyler."
+      },
+      "binance": {
+        "title": "Binance",
+        "summary": "Telefonda imzalanan, salt okunur bir anahtar ve gizli anahtar.",
+        "body": "Binance, bireylere bir API anahtarı ve gizli anahtar verir. İkisi de gereklidir: anahtar hesabı belirtir, gizli anahtar ise isteği imzalar.\n\n---\n\n## Salt okunur ve iki kez kontrol edin\n\nAnahtarı oluştururken yalnızca okuma iznini etkinleştirin. Alım satım veya para çekme izni vermeyin. Uygulama asla bu izinleri istemez ve bunları kullanan hiçbir şey çağirmaz; ancak anahtar sizindir ve izinleri buradan değil Binance tarafında ayarlanır.\n\n## Telefon gizli anahtarla ne yapar?\n\nHer istek, telefon üzerinde hesaplanan HMAC-SHA256 ile imzalanır. Gizli anahtar asla hiçbir yere gönderilmez: seyahat eden şey imzadır ve yalnızca kısa bir süre içindeki o tek istek için geçerlidir.\n\n## Ne geri döner\n\nVarlık başına bakiyeler ve bunların arkasındaki en fazla 90 günlük pencerelerdeki hareketler.\n\n> Fiyatlar alınmaz. Bir varlık tutulduğu varlık cinsinden kaydedilir; bugün ne kadar değerde olduğu, bu uygulamanın yanıtladığı sorudan farklıdır."
+      },
+      "becomes": {
+        "title": "Bir bildirim neye dönüşür",
+        "summary": " Telefonda metin, telefonda ayrıştırılır ve ardından silinir.",
+        "body": "Size anahtar vermeyen bir banka bile para hareket ettiğinde size bildirir; bir bildirimle. Bu metindir ve metin okunabilir.\n\n---\n\n## Yol\n\n1. Android, bildirimi uygulama kapalıyken bile çalışan bir servise iletir.\n2. İzin verilenler listenizde olmayan bir uygulamadan gelen her şey, metni okunmadan silinir.\n3. Geri kalanlar kuyrukta metin olarak saklanır.\n4. Uygulama bir sonraki çalıştırılışında kuyruğu boşaltır, her satırı o bankanın şablonlarıyla eşleştirir ve size bir taslak sunar.\n\n## Satırdan ne alınır\n\n- Tutar ve para birimi.\n- Paranın çıkıp çıkmadığı veya gelip gelmediği.\n- Banka bastığında kartın son haneleri.\n\n- Satır bir isim taşıdığında işyeri veya gönderen.\n\n## Ne değildir\n\nBir işlem değil. Bildirim bir taslaktır: onu onaylar, düzeltir veya çöpe atarsınız. Bankalar güncellediklerinde aynı bildirimi yeniden gönderirler, bu yüzden aynı satırın iki kez gelmesi kaydedilmek yerine tanınır ve reddedilir.\n\n> Erişim, Android'in ayarlarından her an geri çekilebilir ve okuma aynı saniyede durur. Hiçbir noktada hiçbir yere hiçbir şey gönderilmez; metin burada ayrıştırılır ve bildirim silinir."
+      }
+    },
+    "money": {
+      "micros": {
+        "title": "Bir tutar nasıl saklanır",
+        "summary": "Tam sayılar, virgülden sonra altı basamak. Hiçbir sapma olmaz.",
+        "body": "342.60 tutarı 342.60 olarak tutulmaz. 342600000 olarak — tam sayı şeklinde milyonda birler cinsinden tutulur.\n\n---\n\n## Neden\n\nOndalık kesirlerin ikili sistemde tam bir karşılığı yoktur. Parayı kesirli olarak saklayan herhangi bir dilde 0.1 ile 0.2'yi toplarsanız 0.30000000000000004 elde edersiniz. Bunun gibi bir rakam zararsızdır; bir yıllık bu tür rakamlar bir raporda toplandığında kimsenin açıklayamayacağı bir bakiye ortaya çıkar.\n\nTam sayılar asla sapma yapmaz. Bu uygulamadaki her tutar milyonda birlerin tam sayısıdır ve kesrin göründüğü tek yer, çizildiği anda ekrandır.\n\n## İki değil, altı basamak\n\nBir dükkan için iki basamak yeterli olurdu. Bir kur için yeterli değildir: Grivna başına 0.024310 dolar 0.02'ye yuvarlanır ve dönüşümte beşte bir oranında hata yapılır. Altı basamak, kur ile tutarı aynı biçimde taşır.\n\n## Yönü işaret belirler\n\n- Gider negatiftir.\n- Gelir pozitifittir.\n- Transfer, birbirine bağlı negatif bir satır ile pozitif bir satırdır.\n\nDolayısıyla toplam, kurala bağlı bir toplam değil, yalnızca bir toplamdır. Raporda yanlış görünen herhangi bir şey, bir satırda işaretin yanlış olduğunu gösterir ve bakılacak yer o satırdır.\n\n> Sığabilecek en büyük tutar para biriminiz cinsinden yaklaşık dokuz trilyondur. Buna ulaşırsanız, bu uygulama sizin sorununuz değildir."
+      },
+      "split": {
+        "title": "Bir ödemeyi bölme",
+        "summary": "Tek fiş, çeşitli kategoriler, listede tek satır.",
+        "body": "Bir mağaza fişi nadiren tek bir şeydir. Market alışverişi, bir şişe şarap ve bir telefon şarj cihazı tek bir ödeme olarak gelir ve üç kategoriye aittir.\n\n---\n\n## Bölme nedir\n\nParçaları olan tek bir işlem. Her parça şunları taşır:\n\n- kendi tutarını ve kendi işaretini,\n- kendi kategorisini,\n- ödeme gerçekten iki karta dağıtılmışsa kendi hesabını,\n- kendi notunu.\n\nForm iki parça ile başlar ve ihtiyacınız olduğu kadar ekler. Devreden toplam neyin yerleştirildiğini ve neyin kaldıini gösterir, böylece tutmayan bir bölme kaydedilmeden önce görünür hale gelir.\n\n## Listede\n\nBir bölme, parçalarını sayan bir rozetle işaretlenmiş **tek bir satır** olarak görünür. Arkasındaki kategoriler alt başlıkta okunur. Açıldığında tüm grup gösterilir ve düzenlendiğinde rastgele dokunduğunuz parça değil, her parça düzenlenir.\n\n## Parçalar farklı hesaplarda olduğunda\n\nGenel hesap formdan kaybolur: artık tek bir hesap yoktur ve aksini varsaymak parayı yanlış yere koyar. Her parça kendi hesabına karşı, o hesabın para biriminde yazılır.\n\n> Asistan da bir bölme oluşturabilir. Ne ödediğinizi ve nasıl bölündüğünü söyleyin, parçalar parça olarak gelsin."
+      },
+      "transfer": {
+        "title": "Transfer ve ikinci para birimi",
+        "summary": "Ne ayrıldı ve ne ulaştı, aralarındaki kur.",
+        "body": "Transfer, kendi hesaplarınızdan ikisi arasında para hareket ettirir. Ne gelirdir ne de gider ve hiçbir rapor bunu bunlardan biri olarak saymaz.\n\n---\n\n## Tek değil, iki rakam\n\nHer iki hesap da aynı para birimini tuttuğunda tek bir rakam yeterlidir. Tutmadıklarında uygulama iki rakam ister:\n\n1. İlk hesaptan çıkan.\n2. İkinci hesaba ulaşan.\n\nKur, bu iki rakamın söylediği şeydir — bir tablonun vereceği kur değil, masraflar dahil o transferin gerçek kuru.\n\n## Sizin için neden hesaplanmaz\n\nÇünkü bankanız piyasa kurunu kullanmadı. Kendi kurunu kullandı, masraf aldı ve yuvarladı. Uygulama ikinci rakamı bir kur tablosundan doldursaydı, alan hesap bu fark nedeniyle sonsuza kadar yanlış olurdu.\n\n## Para birimi alma\n\nTakas, farklı para birimlerindeki iki hesap arasındaki transferdir. Başka hiçbir şey gerekmez: çıkan tutar, gelen tutar ve iki hesap.\n\n> Farklı sahiplerin hesapları arasındaki transfer transfer değildir — bir tarafta giderdir. Transferler hala size ait olan para içindir."
+      },
+      "names": {
+        "title": "Öğe, alacaklı, kategori, etiket",
+        "summary": "Dört farklı soruyu yanıtlayan dört alan.",
+        "body": "Bir işlemi dört alan tanımlar ve her biri farklı bir soruyu yanıtlar.\n\n---\n\n## Kalem — ne satın aldığınız\n\nSerbest metin, tek satır. *Kahve. Tramvay bileti. Yeni lastikler.* Daha önce yazdığınız bir kalemi yazın; uygulama, işlemin geri kalanını son seferki gibi doldurur.\n\n## Alacaklı — kime ödeme yapıldığı\n\nMağaza, kişi, hizmet. Alacaklıların kendi listesi vardır: Hangi kalemin yanında yazıldığına bakılmaksızın aynı isim tek bir alacaklıdır.\n\n## Kategori — hangi cepten çıktığı\n\nRaporların üzerine kurulduğu alan. Kategoriler dilediğiniz kadar iç içe geçer: *Yiyecek › Market › Pazar.* Bir kategori ya gider ya da gelir kategorisidir, asla ikisi birden olamaz.\n\n## Etiket — sonradan bulunmaya değer başka herhangi bir şey\n\nBir tatil, bir proje, masrafları paylaştığınız bir kişi. Bir işlem dilediğiniz kadar etiket taşıyabilir; bir filtre bunları bulur.\n\n---\n\n> Yalnızca kategori zorunludur. Diğerleri yerini hak ettiğinde oradadır, etmediğinde boştur."
+      }
+    },
+    "accounts": {
+      "types": {
+        "title": "Türler ve harcanabilir kelimesinin anlamı",
+        "summary": "Bir kartın harcanabilir tutara neden dahil olduğu ve ipoteğin neden dahil olmadığı.",
+        "body": "Her hesabın bir türü ve her türün ait olduğu bir grubu vardır: varlık, yükümlülük veya hesaba katılmayan.\n\n---\n\n## Üç grup\n\n- **Varlık** — sahip olduğunuz para. Nakit, vadesiz hesap, birikim, mevduat.\n- **Yükümlülük** — borçlu olduğunuz para. Kredi kartı, kredi, eksi bakiye.\n- **Hesaba katılmayan** — toplamınızın dışında tutulan: takip ettiğiniz ancak hesaba katmadığınız bir hesap, başkasına ait bir cüzdan.\n\n## Harcanabilir\n\nBir tür ya harcanabilirdir ya da değildir ve kontrol panelinin sorduğu tek soru budur. Nakit ve vadesiz hesap harcanabilirdir. Emeklilik, bir yıl süreyle kilitli mevduat ve ipotek harcanabilir değildir — para mevcuttur ancak öğle yemeği için değil.\n\nKontrol panelindeki rakam harcanabilir hesapları toplar. Net rakam ise her şeyi toplar: varlıklar eksi yükümlülükler.\n\n## Kendi türünüzü oluşturma\n\nTürleri eklemek, yeniden adlandırmak ve silmek size kalmıştır. Bir türü silmek, hesaplarının nereye gideceğini sorar ve bunları türsüz bırakmak yerine oraya taşır.\n\n> Tür, yeni bir hesabın hangi simgeyle başlayacağını belirler, bunun dışında işlemlerin nasıl davranacağı üzerinde başka bir etkisi yoktur."
+      },
+      "opening": {
+        "title": "Açılış bakiyesi",
+        "summary": "Bir bakiyenin nereden geldiği ve neden yanlış görünebileceği.",
+        "body": "Bir hesabın bakiyesi bir yerde saklanan bir sayı değildir. Açılış bakiyesi ile hesaba karşı yazılmış her işlemin, ekran çizildiğinde toplanmış halidir.\n\n---\n\n## Yani yanlış bakiye, yanlış satır demektir\n\nBaşka bir anlama gelemez. Bakiye tutmuyorsa şu üç şeyden biri doğrudur:\n\n1. Açılış bakiyesi yanlıştır — hesabın başladığı rakam.\n2. Bir işlem eksiktir veya biri iki kez yazılmıştır.\n3. Bir işlemin işareti yanlıştır veya yanlış hesaptadır.\n\nBakiye, bakiye düzenlenerek asla düzeltilemez, çünkü düzenlenecek bir bakiye yoktur. Satırı düzeltin.\n\n## Ayarlama\n\nAçılış bakiyesi, takibe başladığınız gün hesaptaki paradır. Başka bir uygulamadan içe aktardıysanız hesapla birlikte gelmiştir ve genellikle doğrudur. Hesabı elle oluşturduysanız, o sabah bankanın bildirdiği tutardır.\n\n> Kredi kartı, borçlu olduğunuz tutarla eksi bir rakam olarak başlar. 10 000 limitin 4 000'i harcanmış bir kart −4 000 ile açılır."
+      },
+      "archive": {
+        "title": "Silmek yerine arşivlemek",
+        "summary": "Kapatılan bir hesap geçmişini korur. Silinen ise onu da beraberinde götürür.",
+        "body": "Artık kullanmadığınız bir hesabın çıkış için iki yolu vardır ve bunlar aynı değildir.\n\n---\n\n## Arşivle\n\nHesap tüm seçim ekranlarından ve listelerden kaldırılır, ancak işlemleri olduğu yerde kalır. Geçen yılın raporları rakamlarını korur. Hiçbir şey kaybolmaz, hiçbir şey engel olmaz.\n\nSüresi dolmuş bir kart, bıraktığınız bir banka, taşımaktan vazgeçtiğiniz bir cüzdan için bunu yapmak istersiniz.\n\n## Sil\n\nHesap gider ve ona ait her işlem de beraberinde gider. O ayları kapsayan raporlar değişir. Bu işlem uygulamanın içinden geri alınamaz — yalnızca bir yedekten geri yüklenebilir.\n\nYanlışlıkla oluşturulmuş bir hesap için bunu yapmak istersiniz.\n\n> Hangisini istediğinizden emin değilseniz, arşivlemek istiyorsunuz."
+      }
+    },
+    "currency": {
+      "base": {
+        "title": "Ana para birimi",
+        "summary": "Her toplamın ifade edildiği tek para birimi.",
+        "body": "Hesaplar hangi para birimindeyse o birimi tutar. Toplamların tek bir birimde ifade edilmesi gerekir ve bu birim ana para birimidir.\n\n---\n\n## Neleri etkiler\n\n- Kontrol panelindeki ve her rapordaki tüm toplamları.\n- İşlem başka bir para birimindeyse, tutarın altındaki ikinci satırı.\n- Ana para biriminde belirlenen ve sayılan bütçeleri.\n\n## Neleri etkilemez\n\nKaydedilmiş hiçbir şeyi. Bir işlem kendi para birimini ve kendi tutarını sonsuza kadar korur; ana para birimi yalnızca yan yana neyin toplanacağına karar verir.\n\n## Değiştirmek\n\nİstediğiniz zaman değiştirin. Eski işlemler yeniden yazılmaz — her biri zaten kaydedildiği kuru taşır, bu nedenle geçmiş sahip olduğu rakamları korur. Yeni toplamlar o andan itibaren yeni para biriminde görünür.\n\n> Dosyada bir para birimi belirtilmişse içe aktarma işlemi ana para birimini dosyadan, belirtilmemişse hesaplarınızın çoğunun kullandığı para biriminden belirler."
+      },
+      "rhythm": {
+        "title": "Kurların güncellenme şekilleri",
+        "summary": "Elle, günde bir kez veya uygulama her açıldığında.",
+        "body": "Kurlar halka açık bir tablodan alınır ve telefonda saklanır. Ne sıklıkla çekileceği sizin seçiminize bağlıdır.\n\n---\n\n## Elle\n\nSiz isteyene kadar hiçbir şey çekilmez. Elinizdeki kurlar, sakladığınız kurlardır. Telefonun sıklıkla çevrimdışı olduğu durumlarda veya bir raporun altında değişen bir kur yerine, ay boyunca sabit kalan bir kuru tercih ediyorsanız bunu seçin.\n\n## Günlük\n\nGün dönümünden sonra uygulamanın ilk açılışında günde bir kez çekim yapılır. Bir takipçi için yeterlidir; öğleden sonra değişen bir kur, bütçenin aşılmasının nedeni değildir.\n\n## Uygulama her açıldığında\n\nHer başlangıçta bir çekim yapılır. Her seferinde bir istekte bulunma maliyetiyle ve aynı ekrana iki kez bakıldığında toplamın biraz farklı çıkabilmesi pahasına en güncel rakamlar elde edilir.\n\n---\n\n> Hangi ritmi seçerseniz seçin, halihazırda yazılmış bir işlem asla değişmez. Kurları yenilemek, bundan sonra neyin dönüştürüleceğini değiştirir."
+      },
+      "frozen": {
+        "title": "Bir işlemin kurunu neden koruduğu",
+        "summary": "Bugünün kuru değiştiğinde geçmiş değişmez.",
+        "body": "Başka bir para birimindeki bir işlem kaydedildiğinde, o günün kuru içine yazılır ve orada kalır.\n\n---\n\n## Bunun engellediği durumlar\n\nBu olmasaydı, mart ayında yurt dışında alınan bir kahve, uygulamayı her açışınızda farklı bir fiyata mal olurdu — bu durum herhangi bir şey olduğundan değil, bir tablo değiştiğinden kaynaklanırdı. Geçen yıldan bir rapor her sabah farklı bir rapor olurdu ve içindeki hiçbir rakam bir fişle karşılaştırılamazdı.\n\n## Saklanan veriler\n\nHer satırla birlikte üç şey taşınır:\n\n1. Ödendiği para birimindeki tutar.\n2. Hesap başka bir para birimini tuttuğunda, hesaptan fiilen çıkan tutar.\n3. Yazıldığı andaki baz para birimine olan kur.\n\n## Yeniden hesaplamaya ihtiyaç duyduğunuz anlar\n\nİşlemi düzenleyin. Kuru diğer alanlar gibidir ve her iki yönü de okunabilir — bir para biriminin diğerine maliyeti ve bunun tersi.\n\n> Bir kart ödemesini günler sonra takas eden bir banka, genellikle satın alma gününden farklı bir kur kullanır. Hesaptan fiilen çıkan rakam girilmesi gereken rakamdır."
+      }
+    },
+    "data": {
+      "import": {
+        "title": "Başka bir uygulamanın verilerini içeri aktarma",
+        "summary": "Herhangi bir şey yazılmadan önce sizin tarafınızdan eşleştirilen bir Bluecoins yedeği.",
+        "body": "Bluecoins'e ait bir `.fydb` dosyası; hesaplar, kategoriler, alacaklılar, etiketler ve işlemlerden oluşan bir veritabanıdır. Nereye gideceğini söyleyene kadar hiçbir şey yazılmaz.\n\n---\n\n## Eşleştirme ekranı\n\nDosya önce açılır ve okunur, içerdiği şeyler olduğu gibi gösterilir: dosyadan alınan her hesap türü, altındaki hesaplarla birlikte ve her hesabın taşıdığı işlem sayısı.\n\nHer satır üç yoldan biriyle gönderilir:\n\n- **sizinkilerden biriyle eşleştir** — dosyadaki *Nakit*, halihazırda sahip olduğunuz *Nakit* olur ve işlemlerine katılır,\n- **yeni** — dosyada olduğu gibi oluşturulur,\n- **atla** — oluşturulmaz ve buna bağlı olarak işlemleri de atlanır.\n\nYeşil disk bir şeyin oluşturulacağını, kırmızı çarpı işareti ise bir şeyin bırakılacağını gösterir. Türler ve hesaplar bağımsız olarak seçilir; ancak bir türün atlanması, oluşturacağı hesapların da atlanmasına neden olur — bir hesap onsuz var olamaz.\n\n## Aktarılanlar\n\nHesaplar, hesap türleri, iç içe yapılarıyla kategoriler, alacaklılar, etiket olarak etiketler, transfer olarak transferler ve tarihi, tutarı, para birimi ve notuyla birlikte her işlem.\n\n## Aktarılmayanlar\n\nEkler ve diğer uygulamanın sakladığı ancak burada yeri olmayan her şey. Hesabı atlanan bir işlem, atlanmış olarak sayılır ve sonunda bildirilir.\n\n> Eşleştirme ekranındaki düğmeye basana kadar hiçbir şey yazılmaz. Öncesinde kapatılması defteri değiştirmeden bırakır."
+      },
+      "formats": {
+        "title": "Her biçimin taşıdığı veriler",
+        "summary": "Üç çıkış yolu ve her birinden geriye kalanlar.",
+        "body": "Uygulama üç tür dosya yazar ve bunların her biri farklı bir amaç için uygundur.\n\n---\n\n## .osb — tüm defter\n\nKendine ait bir adı olan düz bir SQLite veritabanı. Her şey içindedir: hesaplar, kategoriler, bütçeler, kurallar, ekler ve her işlem. Yedekleme budur ve uygulamayı tam olarak olduğu duruma geri getiren şey de budur.\n\nBu uzantı, telefonun dosyayı başka bir şeyle açmaması için vardır. İçeriğinde tescilli hiçbir şey yoktur.\n\n## JSON — metin olarak defter\n\nBaşka bir araca taşımak veya bir dönüştürücü yazmak için okunabilir bir yapıda her varlık. Uygulamayı değil, veriyi taşır: ayarlar, ekler ve ekranlarınızın düzeni burada yer almaz.\n\n## CSV — işlem tablosu\n\nBir e-tablo için işlem başına bir satır. Tarih, tür, tutar, para birimi, hesap, kategori, alacaklı, not. Hesaplar ve kategoriler bağlantı değil, içlerinde isimlerdir, bu nedenle bir CSV yedekten ziyade bir rapordur.\n\n---\n\n> Bir `.osb` dosyasını geri yüklemek telefondakinin yerini alır. JSON içe aktarmak ise üzerine ekleme yapar."
+      },
+      "sealed": {
+        "title": "Şifrelenmiş yedekler",
+        "summary": "Bulan kişinin işine yarayamayacak bir kopya.",
+        "body": "Yedekleme, kaydettiğiniz her şeyin tam bir kopyasıdır. Telefonda, bulut klasöründe, kendi kendinizle yaptığınız sohbette — o bir dosyadır ve dosyalar dolaşır.\n\n---\n\n## Şifreleme ne yapar?\n\nKopya, uygulama dışına çıkmadan önce seçtiğiniz bir parola ile şifrelenir. O parola olmadan dosya yalnızca baytlardan ibarettir. Parola olduğunda ise uygulama onu tam olarak olduğu gibi okur.\n\n## Kendi parolası\n\nYedekleme parolası uygulamanın PIN kodu değildir. PIN cebinizdeki telefonu korur, bunun için altı hane yeterlidir ve şüphelendiğiniz anda değiştirilebilir. Buluttaki bir dosya kopyalanabilir ve birisi dilediği süre boyunca saldırıya uğrayabilir, bu nedenle gerçek bir parola gerekir.\n\n## Onunla ne yapılmalı?\n\nTelefonun dışındaki bir yere not edin. Kurtarma seçeneği yoktur: uygulama parolası olmadan şifrelenmiş bir kopyayı açamaz, başkası da açamaz. Bütün amaç da budur.\n\n> Otomatik kopyalar da şifrelenebilir. Parolayı bir kez ayarlayın, uygulamanın bundan sonra yaptığı her kopya bu parolayla şifrelenir."
+      }
+    },
+    "cloud": {
+      "what": {
+        "title": "Ne yüklenir?",
+        "summary": "İstediğinizde tek bir dosya, başka bir şey değil.",
+        "body": "Bir bulut hizmetini bağlamak tek bir şey yapar: uygulamaya içine yedek koyacağı bir klasör sağlar.\n\n---\n\n## Ne yüklenir?\n\nEn yeni yedek dosyası ve yalnızca siz yedekleme yaptığınızda — elinizle veya belirlediğiniz sıklıkta. Bu, uygulamanın telefona yazdığı dosyanın aynısıdır.\n\n## Asla ne yüklenmez?\n\n- İşlemleriniz, işlem olarak. Hiçbir şey satır satır hiçbir yere senkronize edilmez.\n- Anahtarlarınız ve banka token'larınız. Bunlar telefonun güvenli depolama alanında yaşar ve yedeğin parçası değildir.\n- Bir hizmet bağlamadıysanız hiçbir şey.\n\n## Nereye gider?\n\nHesabınızın içindeki uygulamanın kendi klasörüne. Uygulama oraya koyduğunu görür ve başka hiçbir şeyi göremez; dosyalarınızın geri kalanı üzerinde izni yoktur.\n\n> Yüklemeleri açmadan önce yedekleri şifreleyin. Bir bulut hesabı başkasının eline geçmekten bir parola uzaktadır ve şifrelenmiş bir dosyanın onlar için hiçbir değeri yoktur."
+      },
+      "services": {
+        "title": "Drive, Dropbox, OneDrive",
+        "summary": "Üç servis, tek arayüz, aralarındaki tek fark.",
+        "body": "Üçü de aynı işi yapar ve aynı şekilde bağlanır: oturum açarsınız, uygulama bir klasör alır ve yedeklemeler oraya gider.\n\n---\n\n## Her birinin sizden istedikleri\n\n- **Dropbox** — bir oturum açma ve bir klasör. Kaydolacak bir şey yok, yapılandırılacak bir şey yok.\n- **Google Drive** — bir Google oturumu ve uygulamanın kendi klasörüyle sınırlı erişim.\n- **OneDrive** — aynı koşullarda bir Microsoft oturumu.\n\n## Bağlantıyı kesme\n\nBağlantıyı kesmek, bağlantıyı unutur ve yüklemeleri durdurur. Zaten yüklenmiş dosyalar olduğu yerde kalır; uygulama artık erişemediği bir şeyi silemez ve istenmeden silmez.\n\n## Başka birini ekleme\n\nBir servis, tek bir arayüzü uygulayan tek bir dosyadır. Uygulamada hiç kimse aralarındaki farkı bilmez, bu yüzden üçüncüsü yeniden yazılmak yerine bir öğleden sonrayı almıştır.\n\n> Aynı anda yalnızca bir servis bağlanır. Başka birinin seçilmesi, ilkini değiştirir."
+      },
+      "auto": {
+        "title": "Otomatik yüklemeler",
+        "summary": "Ne zaman çalıştıkları ve çalışamadıklarında ne olduğu.",
+        "body": "Otomatik yükleme, sorulmadan her yeni yedeği bağlı servise gönderir.\n\n---\n\n## Ne zaman çalışır\n\nBir yedekleme yapıldıktan sonra — belirlediğiniz sıklıkta veya elle. Ayrı bir yükleme takvimi yoktur: bir kopya oluşturulur ve bu kopya yüklenir.\n\n## Çalışamadığında\n\nYükleme atlanır ve uygulama bunu belirtir. Klasörde yarım dosya bırakılmaz ve telefondaki kopya bundan etkilenmez. Sonraki yedekleme tekrar dener.\n\nOlası nedenler:\n\n1. Bağlantı yok.\n2. Servis bağlantısı kesilmiş veya izni geri alınmış.\n3. Anahtarlar kilitli ve mühürlü bir kopya yazılamıyor.\n\n## Kontrol etme\n\nBulut ekranı son yüklemenin ne zaman gerçekleştiğini gösterir. Bu tarih son yedeklemeden eskiyse, yükleme gerçekleşmemiştir.\n\n> Mobil veride, önce bir yedekleme yapılmadan asla arka planda yükleme gerçekleşmez — kopyanın kendisi dışında arka plan trafiği yoktur."
+      }
+    },
+    "security": {
+      "lock": {
+        "title": "Kilit ve anahtarların bulunduğu yer",
+        "summary": "PIN'in neyi koruduğu ve anahtarları neyin koruduğu.",
+        "body": "İki farklı şey, iki farklı şekilde korunur.\n\n---\n\n## Uygulama kilidi\n\nUygulama açıldığında sorulan bir PIN veya telefonun kendi biyometrik doğrulaması. Kilidi açık telefonunuzu tutan kişinin defterinizi okumasını engeller. Bu bir şifreleme değildir: veritabanı her iki durumda da telefondadır.\n\n## Anahtarlar\n\nAPI anahtarları ve banka token'ları veritabanında değildir. Modern Android'de donanım tabanlı olan telefonun güvenli depolama alanında tutulurlar ve yalnızca kullanıldıkları anda okunurlar.\n\nKasa kilitli olduğunda, asistan ve bankalar başka bir şekilde hata vermek yerine bunu açıkça belirtir.\n\n## Ne açılmalı\n\n- Başkası telefonunuzu eline alıyorsa bir kilit.\n- Telefondan bir kopya çıkacaksa mühürlü yedeklemeler.\n- Telefonu evinizin dışında taşıyorsanız her ikisi.\n\n> Kilit, bir widget form açmadan önce de zorunlu kılınabilir; böylece kilitli bir telefon ana ekrandan işlem eklemez."
+      },
+      "apk": {
+        "title": "Derlemenin açığa çıkardığı şeyler",
+        "summary": "Varsayım değil, gönderilen dosya üzerinden ölçülmüştür.",
+        "body": "Bir APK dosyası aslında bir zip arşividir. Ona sahip olan herkes dosyayı açabilir, kaynaklarını okuyabilir ve kodunu ayrıştırabilir. Dolayısıyla soru okunup okunamayacağı değil, orada ne bulunduğudur.\n\n---\n\n## İçinde ne yok\n\n- API anahtarı yok. Ne sizin ne geliştiricinin — sunucu yok, hesap yok ve faturalandırılacak hiçbir şey yok.\n- Token, şifre veya kurtarma ifadesi yok.\n- Defter yok. Verileriniz yazıldığı telefondan asla dışarı çıkmaz.\n\n## İçinde ne var\n\nKod, desteklenen tüm dillerdeki arayüz metinleri ve simgeler. Zaten bunların hepsi GitHub'da mevcut.\n\n## Neden bu şekilde tasarlandı\n\nÇünkü alternatif, `strings.xml` içinde herkesin bir `grep` komutuyla bulabileceği bir anahtar ve sizin adınıza gelen bir faturadır. Sizin yapıştırdığınız anahtar, yalnızca telefonunuzun sahip olduğu anahtardır.\n\n> Sürüm derlemesi küçültülmüş ve temizlenmiştir; bu da okunmasını imkansız olmasa da sıkıcı hale getirir. Gizliliğin sağladığı şeyin dürüst tanımı budur."
+      },
+      "widgets": {
+        "title": "Widget'lar ve kilit",
+        "summary": "Aynı kapının ardında, ana ekranda bir kısayol.",
+        "body": "Widget, uygulamayı önce açmadan işlem eklemenizi sağlar. Kilidin varlık amacı tam olarak bu kolaylığı korumaktır.\n\n---\n\n## Widget ne gösterir\n\nParanızla ilgili hiçbir şey göstermez. Bir rapor değil, bir tuştur: ana ekranda kimsenin okuyamayacağı şekilde bakiye, son işlem veya rakamlar yer almaz.\n\n## Üzerine dokunduğunuzda ne olur\n\nKilit ayarlanmamışsa form doğrudan açılır. Kilit ayarlanmış ve widget kilidi etkinleştirilmişse önce PIN sorulur ve ardından form açılır.\n\n## Asistan girişi\n\nSesle veya cümleyle işlem eklerken de aynı kurallar geçerlidir: önce kilit, sonra giriş alanı.\n\n> Uygulama kilidi olmadan widget kilidi etkinleştirilemez. Çünkü sorulacak bir kilit olmaz."
+      }
+    },
+    "reports": {
+      "period": {
+        "title": "Bir dönemin nasıl hesaplandığı",
+        "summary": "Üst kısımda tek bir kontrol vardır ve altındaki her şey buna göre şekillenir.",
+        "body": "Her rapor tek bir dönemi yanıtlar ve dönem, ekranın en üstünden bir kez seçilir.\n\n---\n\n## Hangi işlemler dahil\n\nBir işlem, yazıldığı veya bankanın takas ettiği tarihe değil, gerçekleştiği tarihe ait olduğu döneme girer. Tarihi değiştirdiğinizde dönemler arasında taşınır.\n\n## Dönem yapısının değiştirdikleri\n\nDönem uzunluğu, rakamların nasıl bölüneceğini belirler:\n\n- Bir ay güne göre okunur.\n- Bir yıl aya göre okunur.\n- Özel bir aralık, mantıklı bölünen neyse ona göre okunur.\n\n## Daha fazla daraltma\n\nBir rapor tek bir hesapla sınırlandırılabilir ve bir rakamı olan herhangi bir öğe, arkasındaki işlemleri açar. Açıklayamadığınız bir rakam, onu oluşturan satırlardan yalnızca bir dokunuş uzaktadır.\n\n> Bütçeler, bütçenin kendisinde ayarlanan kendi dönemlerini takip eder. Rapor ne gösterirse göstersin aylık bir bütçe ay başına hesaplanır."
+      },
+      "counts": {
+        "title": "Raporların dışarıda bıraktıkları",
+        "summary": "Transferler ve sayılmamasını söylediğiniz her şey.",
+        "body": "Bir rapor kuralları olan bir toplamdır ve kurallar toplamdan daha önemlidir.\n\n---\n\n## Transferler asla hesaba katılmaz\n\nNakit paradan bir karta para taşımak harcama değildir. Bunu hesaba katmak, para taşıdığınız bir ayı harcama yapmışsınız gibi gösterir. Bir transferin her iki yarısı da her iki toplamdan hariç tutulur.\n\n## Hesaba katılmayan hesaplar toplamın dışındadır\n\nTürü hesaba katılmayan grupta yer alan bir hesap takip edilir ancak net servetinize veya harcanabilir paranıza eklenmez. Bunun dışında hiçbir şeyi değişmez.\n\n## Gelir ve giderin buradaki anlamı\n\nTutarın işareti ve başka hiçbir şey. İade bir gelirdir çünkü para gelmiştir; negatif bir gelir kategorisine gerek yoktur ve böyle bir kategori yoktur.\n\n## Dönüştürülür ve ardından eklenir\n\nDiğer para birimlerindeki tutarlar, her işlemin içine yazılan kur ile ana para birimine dönüştürülür ve ancak o zaman toplanır. Bu yüzden bugünün kuru değiştiğinde geçen yılın raporu değişmez.\n\n> Dönemde işlemi olmayan bir kategori görünmez. Boş bir dilim bilgi değildir."
+      }
+    },
+    "rhythm": {
+      "recurring": {
+        "title": "Düzenli ödemeler",
+        "summary": "Nelerin oluşturulduğu, ne zaman ve sizi neyin beklediği.",
+        "body": "Kira, abonelik, maaş — belirli bir takvime göre hareket eden para bir kez yazılabilir ve tekrarlanabilir.\n\n---\n\n## Yinelenen bir işlemin içerikleri\n\nEksiksiz bir işlem — tutar, hesap, kategori, alacaklı, not — ve seçtiğiniz bir tarihten itibaren günlük, haftalık, aylık veya yıllık bir düzen.\n\n## Ne zaman çalışır\n\nUygulama her açılışta kontrol eder ve kapalıyken arka plan görevi kontrol eder. Son kontrolden bu yana vadesi gelen her çalışma oluşturulur, böylece bir hafta boyunca kapalı kalmış bir telefon girişleri kaybetmek yerine arayı kapatır.\n\n## Hatırlatıcılar\n\nBir hatırlatıcı, çalışmadan önce on iki saat kadar erken gelebilir, böylece elden yapmanız gereken bir ödeme ertesi gün hatırlanmaz.\n\n## Durdurma\n\nYinelenen bir işlem duraklatılabilir veya silinebilir ve bunların hiçbiri önceden oluşturduğu işlemlere dokunmaz. Artık onlar sıradan satırlardır.\n\n> Hiçbir şey tahmin edilmez. Yinelenen bir işlem, içine yazdığınız şeyi tam olarak vadesi geldiği tarihte oluşturur ve asla kendi başına bir tutarı ayarlamaz."
+      },
+      "widget": {
+        "title": "Widget ve besteci",
+        "summary": "Uygulamayı açmadan kayıt yapmanın iki yolu.",
+        "body": "Çoğu işlem gerçekleştikten sonraki otuz saniye içinde kaydedilir; bundan uzun sürenler ise asla kaydedilmeyen işlemlerdir.\n\n---\n\n## Widget\n\nAna ekranda tek bir düğme. Formu doğrudan açar; arkadan bakıldığında okunabilecek bakiye, rakam veya başka bir şey içermez.\n\n## Besteci\n\nFormun altında mikrofon ve gönder düğmesi içeren bir giriş alanı. Ne olduğunu söyleyin veya yazın — *kartla 45'e kahve* — alanlar kontrol etmeniz için otomatik olarak doldurulur. Asistanın değişikliklerinin otomatik olarak onaylanmasını istemediğiniz sürece siz kaydedene kadar hiçbir şey kaydedilmez.\n\n## Ses\n\nMikrofon kayıt yapar ve kayıt, sohbeti yanıtlayan sağlayıcı tarafından metne dönüştürülür. Cihazın kendi tanıma aracı kullanılmaz: çoğu telefonda Türkçe desteği yoktur ve bunu söylemek yerine hata verir.\n\n> Her iki giriş de kilide uyar. Uygulama kilitliyse önce PIN istenir."
+      }
+    },
+    "doing": {
+      "writing": {
+        "title": "İşlem nasıl yazılır",
+        "summary": "Artı düğmesi, dört alan, gerisi gerekirse.",
+        "body": "İşlem listesinin altındaki **artı** formu açar. Zorunlu olan tek şey tutardır.\n\n---\n\n## Önemli olan dört alan\n\n1. **Tutar.** Klavye bir hesap makinesidir: `12+8`, `340/2`, `(50+30)*0.9` yaz, sonuçta sayıya oturur. İşareti alanın içindeki **−/+** düğmesi verir, yazılan eksi değil.\n2. **Tür.** Gider, gelir ya da transfer, üstte. Transfer ikinci hesabı sorar; para birimleri farklıysa gerçekte ne kadar geldiğini de.\n3. **Hesap.** Paranın çıktığı yer. En son kullandığında kalır.\n4. **Kategori.** Neydi bu. Raporlar yalnızca buna dayanır.\n\n## Gerekince elinin altında olanlar\n\n- **Kalem** — ne aldığın, kendi sözlerinle. Daha önce kullandığın birini yaz, formun geri kalanı geçen seferki gibi dolar.\n- **Alıcı** — kime ödendiği.\n- **Etiketler** — sonra süzmek isteyeceğin her şey.\n- **Bir fotoğraf** — ataç fişi ekler.\n- **Bölme** — tutarı parçalara ayırır; her parçanın kendi kategorisi ve hesabı olur.\n\n## Daha hızlı girişler\n\nAna ekrandaki widget aynı formu açar. Formun altında mikrofonlu bir alan var: *kahve 45 kartla* de ya da yaz, asistan alanları doldursun, sen kontrol et.\n\n> İşlemi düzenlemek aynı ekrandır. Yazdığın hiçbir şey, yeniden açtığın için kaybolmaz."
+      },
+      "accounts": {
+        "title": "Hesap nasıl eklenir",
+        "summary": "Ad, tür, para birimi ve bugün içinde ne olduğu.",
+        "body": "Hesaplar menüde **Accounts** altında durur; o ekranın altındaki artı yenisini ekler.\n\n---\n\n## Neleri sorar\n\n- **Ad.** Kendi dediğin gibi: *Nakit*, *Siyah kart*, *Birikim*.\n- **Tür.** Nakit, vadesiz hesap, kart, birikim, kredi — tür, paranın harcanabilir sayılıp sayılmadığına ve varlık mı borç mu olduğuna karar verir.\n- **Para birimi.** Hesabın kendisinin tuttuğu birim. Başka birimdeki işlem iki sayıyı da taşır.\n- **Açılış bakiyesi.** Başladığın gün içinde olan. Kredi kartında borcun, eksi işaretiyle.\n\n## Kendine ait bir görünüm\n\nBir simge ve bir renk; hesap sekiz başkasının arasında tanınsın diye. İkisi de isteğe bağlı, ikisi de sonradan değişir.\n\n## Türler senindir\n\nTürlerin kendisi ayrı bir ekranda yeniden adlandırılır, eklenir ve silinir. Silme, hesaplarının nereye gideceğini sorar; onları türsüz bırakmaz.\n\n> Kullanmayı bıraktığın hesap **arşivlenir**, silinmez: seçim listelerinden çıkar, geçmişini korur. Silmek işlemlerini de götürür."
+      },
+      "categories": {
+        "title": "Kategoriler nasıl kurulur",
+        "summary": "İstediğin kadar derin bir ağaç, ve her raporu o belirler.",
+        "body": "Raporların kurulduğu tek şey kategorilerdir; on dakikayı hak ederler.\n\n---\n\n## Ağaç, liste değil\n\nBir kategori bir başkasının altında durabilir: *Yemek › Market*, *Yemek › Restoran*. Rapor hem ebeveyni hem çocuğu okur; yemeğe tek sayı olarak da, parçalar hâlinde de bakabilirsin.\n\n## Gider mi, gelir mi\n\nHer kategori ikisinden biridir ve bu hiç değişmez. İade bir gelir kategorisi değildir: gider kategorisine geri dönen paradır ve bunu tutarın işareti söyler.\n\n## Listeyi kısa tutmak\n\nHiç süzmediğin bir kategori, her işlemde sana fazladan bir dokunuşa mal olur. Onla başla. Ancak rapordaki bir sayı, gerçekten sorduğun soru için fazla kaba kalıyorsa böl.\n\n## Simge ve renk\n\nİkisi de isteğe bağlı. İkisi de olmayan kategori kendi adından çizilir, her seferinde aynı renkte; liste yine de okunur kalır.\n\n> Kategoriyi silmek işlemlerini yerinde bırakır, kategorisiz. Hiçbir şey kaybolmaz; bir sonraki raporda sınıflandırılmamış olarak görünürler."
+      },
+      "tags": {
+        "title": "Etiketler, alıcılar ve kalemler",
+        "summary": "Sen yazdıkça kendi kendine dolan üç liste.",
+        "body": "Formun üç alanı kendi listesini tutar ve üçü de kullanıldıkça büyür.\n\n---\n\n## Alıcılar\n\nDükkân ya da kişi. Bir kez yazılır, sonra önerilir. **Payees** ekranı her birinin sana neye mal olduğunu gösterir ve birini her yerde bir anda yeniden adlandırır.\n\n## Etiketler\n\nKategorinin yanıtlamadığı her şey: bir tatil, bir tadilat, masrafı paylaştığın kişi. Bir işlem birkaçını taşır. **Tags** ekranı hangisinin ne sıklıkta kullanıldığını sayar, süzgeç de onları bulur.\n\n## Kalemler\n\nAslında ne aldığın. Daha önce kullandığın birini yaz, işlemin geri kalanı geçen seferden dolar — tutar, hesap, kategori ve alıcı. Kalemi yazmaya değmesinin sebebi bu.\n\n---\n\n> Üçünden hiçbiri zorunlu değil. Aynı türden dördüncü işlem altı yerine iki dokunuşa mal olsun diye varlar."
+      },
+      "appearance": {
+        "title": "Görünüm nasıl ayarlanır",
+        "summary": "Tema, vurgu, doygunluk, yüzey ve okunur kalan renkler.",
+        "body": "Görünümle ilgili her şey **Appearance** altındadır ve her değişiklik denetimlerin üstündeki önizlemede hemen görünür.\n\n---\n\n## Tema\n\nAçık, koyu ya da telefonun yaptığı. Üçü de baştan çizilmiştir: koyu, açığın üstüne konmuş bir filtre değildir.\n\n## Vurgu\n\nOn dört renk ya da tekerlekten kendi tonun. Vurgu düğmelere, işaretlere ve yüzeylerin alt tonuna karar verir.\n\n## Doygunluk ve yüzey\n\n- **Doygunluk** — canlı, olağan ya da kısık: renkler ne kadar yüksek sesle konuşuyor.\n- **Yüzey** — tonlu, vurgunun tonunu izler; tek renkli siyah ile griyi tutar ve rengi yalnızca bir anlamı olduğu yerde bırakır: tutarlar ve denetimler.\n\n## Renk görüşü\n\nDöteranopi, protanopi, tritanopi ve akromatopsi; gelir, gider ve transfer renklerini ayırt edilebilir kalan bir takımla değiştirir. Akromatopsi rengi yüzeylerden de kaldırır.\n\n## Yazı boyutu\n\nAndroid'in erişilebilirlik ayarını izler ya da burada ayrıca ayarlanır.\n\n> Alttaki sekmeler de ayarlanabilir: hangi beş ekranın orada duracağı senin seçimin."
+      },
+      "security": {
+        "title": "Nasıl kilitlenir",
+        "summary": "PIN, biyometri, anahtarlar için bir kasa ve mühürlü kopyalar.",
+        "body": "Güvenlik tek bir ekrandır ve dört ayrı şeyi taşır.\n\n---\n\n## Uygulama kilidi\n\nBir PIN ve istersen telefonun biyometrisi. Açılışta sorulur. Kilidi açık telefonunu elinde tutan kişinin defterini okumasını engeller.\n\n## Widget kilidi\n\nAna ekrandan işlem eklemek önce PIN isteyebilir. Uygulama kilidi yokken açılamaz: sorulacak bir şey olmazdı.\n\n## Kasa\n\nAPI anahtarları ve banka jetonları veritabanında değildir. Telefonun güvenli deposunda dururlar ve uygulama kilitli olduklarını açıkça söyler, başka türlü başarısız olmaz.\n\n## Mühürlü kopyalar\n\nPIN'den ayrı bir yedek parolası, her kopyayı uygulamadan çıkmadan önce şifreler. Cepteki telefon için altı hane yeter; buluttaki dosya gerçek bir parola ister.\n\n---\n\n> Ne hesap var ne sunucu. Buradaki hiçbir şey veriyi bizden korumaz, çünkü veri hiçbir zaman bizde olmaz: telefonu ve yazdığı dosyaları korur."
+      }
+    }
   },
   "payees": {
     "new": "Yeni ürün",
@@ -931,22 +1146,22 @@
     "eraseAfter": "Yanlış denemelerden sonra sil"
   },
   "notifications": {
-    "title": "Notifications",
-    "hint": "What the app tells you, and where.",
-    "tabSystem": "Notifications",
-    "tabInApp": "In the app",
-    "budgetNear": "Budget nearly spent",
-    "budgetNearHint": "When a budget passes nine tenths of its limit.",
-    "budgetOver": "Budget overspent",
-    "budgetOverHint": "When a budget passes its limit.",
-    "recurringDue": "Recurring payment due",
-    "recurringDueHint": "Half a day before a payment you post by hand.",
-    "recurringDueBody": "{{name}} is due",
-    "vaultExpiry": "Key vault closing",
-    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
-    "systemHint": "Sent by Android, arrives with the app closed.",
-    "inAppHint": "Shown as a toast while the app is open.",
-    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+    "title": "Bildirimler",
+    "hint": "Uygulamanın size bildirdikleri ve bildirim yerleri.",
+    "tabSystem": "Bildirimler",
+    "tabInApp": "Uygulama içinde",
+    "budgetNear": "Bütçe tükenmek üzere",
+    "budgetNearHint": "Bir bütçe sınırının onda dokuzunu aştığında.",
+    "budgetOver": "Bütçe aşıldı",
+    "budgetOverHint": "Bir bütçe sınırını aştığında.",
+    "recurringDue": "Düzenli ödeme vakti",
+    "recurringDueHint": "El ile girdiğiniz bir ödemeden yarım gün önce.",
+    "recurringDueBody": "{{name}} ödemesinin vakti geldi",
+    "vaultExpiry": "Anahtar kasası kapanıyor",
+    "vaultExpiryHint": "Kasa anahtarınızı unutup yeniden parola sormadan önce.",
+    "systemHint": "Android tarafından gönderilir, uygulama kapalıyken gelir.",
+    "inAppHint": "Uygulama açıkken bildirim olarak gösterilir.",
+    "permission": "Android'den henüz izin istenmedi; ilk bildirim gönderildiğinde istenecektir."
   },
   "notices": {
     "title": "Banka bildirimleri",
@@ -956,7 +1171,13 @@
     "learn": "Bankamı bul",
     "learningStop": "Aramayı durdur",
     "unknown": "Bilinmeyen uygulamalar",
-    "mine": "Bu benim bankam"
+    "mine": "Bu benim bankam",
+    "synced": "Bankadan zaten içe aktarıldı",
+    "apps": "Bu telefondaki banka uygulamaları",
+    "noApps": "Okuduğumuz bankalardan hiçbiri yüklü değil",
+    "custom": "Özel",
+    "clearAll": "Tüm bildirimleri temizle",
+    "cleared": "Bildirimler temizlendi"
   },
   "cashFlow": {
     "title": "Nakit akışı",
@@ -964,5 +1185,12 @@
     "incoming": "Giren",
     "outgoing": "Çıkan",
     "net": "Net"
+  },
+  "icons": {
+    "money": "Para",
+    "living": "Gündelik",
+    "travel": "Yolculuk",
+    "brands": "Markalar",
+    "things": "Diğer"
   }
 }

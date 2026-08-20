@@ -1,13 +1,17 @@
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, View } from 'react-native';
+import { AppState, Pressable, View } from 'react-native';
 
 import { useLiveQuery } from '@/lib/db/live';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
+import { Icon } from '@/components/icons/Icon';
+import { Confirm } from '@/components/overlays/Confirm';
+import { useToast } from '@/components/overlays/Toast';
+import { useTheme } from '@/lib/theme';
 import {
   armCatcher,
   askForNotices,
@@ -19,8 +23,10 @@ import {
   startLearning,
   stopLearning,
   takePackage,
+  noticeLinks,
 } from '@/features/notifications/domain/catcher';
 import {
+  forgetAllNotices,
   forgetNotice,
   forgetStrangers,
   markNoticeHandled,
@@ -28,21 +34,37 @@ import {
 } from '@/lib/db/repositories/notices';
 import { parseAnyNotice } from '@/lib/providers/notices/parse';
 import { noticeTemplates } from '@/lib/providers/notices/templates';
+import { syncedSinceQuery } from '@/lib/db/repositories/transactions';
+import { TWIN_WINDOW_MS, twinOf } from '@/features/notifications/domain/twin';
+import {
+  accountFor,
+  type NoticeLink,
+} from '@/features/notifications/domain/links';
+
+const SYNC_LOOKBACK_MS = 604_800_000;
 
 export const NoticeCatcher = () => {
   const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
+  const toast = useToast();
+  const [clearing, setClearing] = useState(false);
   const [granted, setGranted] = useState(false);
   const [teaching, setTeaching] = useState(false);
   const [known, setKnown] = useState<string[]>([]);
   const { data: caught } = useLiveQuery(noticeListQuery());
+  const [since, setSince] = useState('');
+  const [links, setLinks] = useState<NoticeLink[]>([]);
+  const { data: synced } = useLiveQuery(syncedSinceQuery(since));
 
   const look = useCallback(() => {
+    setSince(new Date(Date.now() - SYNC_LOOKBACK_MS).toISOString());
     setGranted(catcherGranted());
     setTeaching(learning());
 
     void armCatcher();
     void noticePackages().then(setKnown);
+    void noticeLinks().then(setLinks);
     void collectNotices();
   }, []);
 
@@ -132,6 +154,19 @@ export const NoticeCatcher = () => {
               noticeTemplates,
             );
 
+            const twin = parsed
+              ? twinOf(
+                  {
+                    amount: parsed.amount,
+                    currency: parsed.currency,
+                    direction: parsed.direction,
+                    occurredAt: parsed.occurredAt,
+                  },
+                  synced ?? [],
+                  TWIN_WINDOW_MS,
+                )
+              : null;
+
             return (
               <SelectRow
                 key={notice.id}
@@ -147,8 +182,23 @@ export const NoticeCatcher = () => {
                         .join(' · ')
                     : notice.packageName
                 }
-                trailing={parsed ? t('transactions.new') : t('common.delete')}
+                trailing={twin ? t('notices.synced') : null}
+                action={
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={t('common.delete')}
+                    onPress={() => void forgetNotice(notice.id)}
+                    className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
+                  >
+                    <Icon name="Trash2" size={18} color={theme.destructive} />
+                  </Pressable>
+                }
                 onPress={() => {
+                  if (twin) {
+                    void markNoticeHandled(notice.id, twin.id);
+                    return;
+                  }
+
                   if (!parsed) {
                     void forgetNotice(notice.id);
                     return;
@@ -164,6 +214,9 @@ export const NoticeCatcher = () => {
                       currency: parsed.currency,
                       payee: parsed.merchant ?? '',
                       occurredAt: parsed.occurredAt,
+                      accountId:
+                        accountFor(links, notice.packageName, parsed.card) ??
+                        '',
                     },
                   });
                 }}
@@ -172,6 +225,27 @@ export const NoticeCatcher = () => {
           })}
         </View>
       )}
+
+      {rows.length === 0 ? null : (
+        <Button
+          variant="destructive"
+          label={t('notices.clearAll')}
+          onPress={() => setClearing(true)}
+        />
+      )}
+
+      <Confirm
+        visible={clearing}
+        destructive
+        title={t('notices.clearAll')}
+        confirmLabel={t('common.delete')}
+        cancelLabel={t('common.cancel')}
+        onCancel={() => setClearing(false)}
+        onConfirm={() => {
+          setClearing(false);
+          void forgetAllNotices().then(() => toast(t('notices.cleared')));
+        }}
+      />
     </Section>
   );
 };

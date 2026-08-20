@@ -76,6 +76,140 @@ const EARNED = [
   'Gelen',
 ].join('|');
 
+interface PlainBank {
+  institutionId: string;
+  packages: readonly string[];
+  defaultCurrency: string;
+}
+
+const PLAIN: readonly PlainBank[] = [
+  {
+    institutionId: 'oschadbank',
+    packages: ['ua.oschadbank.flumo'],
+    defaultCurrency: 'UAH',
+  },
+  {
+    institutionId: 'pumb',
+    packages: ['com.fuib.android.spot.online'],
+    defaultCurrency: 'UAH',
+  },
+  {
+    institutionId: 'izibank',
+    packages: ['ua.izibank.app'],
+    defaultCurrency: 'UAH',
+  },
+  {
+    institutionId: 'sensebank',
+    packages: ['ua.alfabank.mobile.android'],
+    defaultCurrency: 'UAH',
+  },
+  {
+    institutionId: 'raiffeisen',
+    packages: ['ua.raiffeisen.myraif', 'ua.aval.dbo.client.android'],
+    defaultCurrency: 'UAH',
+  },
+  {
+    institutionId: 'ukrsibbank',
+    packages: ['com.ukrsibbank.uso.android'],
+    defaultCurrency: 'UAH',
+  },
+  {
+    institutionId: 'csob',
+    packages: ['cz.csob.smart'],
+    defaultCurrency: 'CZK',
+  },
+  {
+    institutionId: 'airbank',
+    packages: ['cz.airbank.android'],
+    defaultCurrency: 'CZK',
+  },
+  {
+    institutionId: 'moneta',
+    packages: ['cz.moneta.smartbanka'],
+    defaultCurrency: 'CZK',
+  },
+  {
+    institutionId: 'komercni',
+    packages: ['cz.kb.ndb', 'eu.inmite.prj.kb.mobilbank'],
+    defaultCurrency: 'CZK',
+  },
+  {
+    institutionId: 'raiffeisencz',
+    packages: ['cz.rb.app.smartphonebanking'],
+    defaultCurrency: 'CZK',
+  },
+  {
+    institutionId: 'slsp',
+    packages: ['sk.slsp.georgego'],
+    defaultCurrency: 'EUR',
+  },
+  {
+    institutionId: 'vub',
+    packages: ['sk.vub.mobile', 'sk.vub.banking'],
+    defaultCurrency: 'EUR',
+  },
+  {
+    institutionId: 'erste',
+    packages: ['at.erstebank.george'],
+    defaultCurrency: 'EUR',
+  },
+  {
+    institutionId: 'wise',
+    packages: ['com.transferwise.android'],
+    defaultCurrency: 'EUR',
+  },
+  {
+    institutionId: 'n26',
+    packages: ['de.number26.android'],
+    defaultCurrency: 'EUR',
+  },
+  {
+    institutionId: 'paypal',
+    packages: ['com.paypal.android.p2pmobile'],
+    defaultCurrency: 'EUR',
+  },
+];
+
+const BOUGHT = [
+  'You bought',
+  'Bought',
+  'Purchase of',
+  'Your purchase of',
+  'Sent',
+  'You sent',
+  'Withdrawal of',
+  'Withdrew',
+].join('|');
+
+const SOLD = [
+  'You sold',
+  'Sold',
+  'You received',
+  'Received',
+  'Deposit of',
+  'Deposited',
+  'Reward',
+  'Earned',
+].join('|');
+
+const CRYPTO: readonly PlainBank[] = [
+  {
+    institutionId: 'coinbase',
+    packages: ['com.coinbase.android'],
+    defaultCurrency: 'USD',
+  },
+  {
+    institutionId: 'binance',
+    packages: ['com.binance.dev'],
+    defaultCurrency: 'USD',
+  },
+  {
+    institutionId: 'cryptocom',
+    packages: ['co.mona.android'],
+    defaultCurrency: 'USD',
+  },
+];
+
 export const noticeTemplates: readonly NoticeTemplate[] = [
   {
     institutionId: 'monobank',
@@ -113,7 +247,7 @@ export const noticeTemplates: readonly NoticeTemplate[] = [
   },
   {
     institutionId: 'abank',
-    packages: ['ua.abank24.mobile'],
+    packages: ['ua.com.abank', 'ua.abank24.mobile'],
     defaultCurrency: 'UAH',
     patterns: [
       {
@@ -179,6 +313,24 @@ export const noticeTemplates: readonly NoticeTemplate[] = [
       },
     ],
   },
+  ...PLAIN.map((bank): NoticeTemplate => ({
+    institutionId: bank.institutionId,
+    packages: bank.packages,
+    defaultCurrency: bank.defaultCurrency,
+    patterns: [
+      { match: after(EARNED), direction: 'income', ...GROUPS },
+      { match: after(SPENT), direction: 'expense', ...GROUPS },
+    ],
+  })),
+  ...CRYPTO.map((app): NoticeTemplate => ({
+    institutionId: app.institutionId,
+    packages: app.packages,
+    defaultCurrency: app.defaultCurrency,
+    patterns: [
+      { match: after(SOLD), direction: 'income', ...GROUPS },
+      { match: after(BOUGHT), direction: 'expense', ...GROUPS },
+    ],
+  })),
   {
     institutionId: GENERIC_ID,
     packages: [],

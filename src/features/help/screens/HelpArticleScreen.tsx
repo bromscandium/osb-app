@@ -24,8 +24,8 @@ const HelpArticleScreen = () => {
   }
 
   return (
-    <Screen scroll back title={article.title}>
-      <ArticleBody source={article.body} />
+    <Screen scroll back title={t(article.title)}>
+      <ArticleBody source={t(article.body)} />
     </Screen>
   );
 };

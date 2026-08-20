@@ -133,9 +133,9 @@
     "noPhotoAccess": "Ingen åtkomst till galleriet",
     "received": "Mottaget",
     "receivedHint": "Hur mycket som kom in på det andra kontot — kursen följer av det.",
-    "duplicate": "Duplicate",
-    "duplicated": "Copy created",
-    "chosenCount": "Chosen: {{count}}",
+    "duplicate": "Duplicera",
+    "duplicated": "Kopia skapad",
+    "chosenCount": "Valda: {{count}}",
     "duplicateMark": "[DUBBLETT]",
     "view": "Transaktion",
     "status": "Status",
@@ -149,7 +149,7 @@
       "manual": "För hand",
       "voice": "Röst",
       "ai": "Assistent",
-      "import": "Import",
+      "import": "Importera",
       "provider": "Banksynk",
       "recurring": "Schema"
     },
@@ -198,13 +198,13 @@
     },
     "unaccounted": "Ofördelat",
     "types": {
-      "cash": "Cash",
+      "cash": "Kontanter",
       "bank": "Bank",
-      "savings": "Savings",
-      "card": "Card",
-      "loans": "Loans",
-      "investments": "Investments",
-      "crypto": "Cryptocurrency",
+      "savings": "Sparande",
+      "card": "Kort",
+      "loans": "Lån",
+      "investments": "Investeringar",
+      "crypto": "Kryptovaluta",
       "other": "Övrigt"
     },
     "deleteHint": "Kontot och alla dess transaktioner försvinner för gott.",
@@ -261,7 +261,7 @@
     "topCategories": "Dit mest gick",
     "topExpenses": "De största betalningarna",
     "unnamed": "Betalning",
-    "earned": "In",
+    "earned": "Inkomster",
     "net": "Netto",
     "grainDay": "Dag",
     "grainWeek": "Vecka",
@@ -415,7 +415,9 @@
     "linked": "Kontot kopplat",
     "linkFailed": "Det gick inte att koppla kontot",
     "days": "dagar",
-    "loadAccounts": "Ladda konton"
+    "loadAccounts": "Ladda konton",
+    "banksTab": "Banker",
+    "cryptosTab": "Kryptovalutor"
   },
   "appearance": {
     "empty": "Följer systemets tema",
@@ -650,9 +652,9 @@
     "enterCurrent": "Nuvarande lösenord",
     "slowHint": "Det tar några sekunder med flit: lösenordet sträcks med scrypt, så att gissa är också långsamt.",
     "erase": "Radera",
-    "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
-    "checking": "Checking…"
+    "backupSealing": "Förseglade säkerhetskopior",
+    "backupSealingHint": "Fråga efter ett lösenord när en kopia skapas. Utan det är kopian öppen.",
+    "checking": "Kontrollerar…"
   },
   "settings": {
     "title": "Inställningar",
@@ -711,8 +713,8 @@
     "donateMonobaseHint": "База från monobank. Betala med kort, Google Pay eller Apple Pay."
   },
   "data": {
-    "importTitle": "Import",
-    "exportTitle": "Export",
+    "importTitle": "Importera",
+    "exportTitle": "Exportera",
     "importBluecoins": "Importera en Bluecoins-kopia",
     "importBluecoinsHint": "Läser en .fydb-fil och lägger till dess konton, kategorier och transaktioner.",
     "exportBackup": "Säkerhetskopia (.osb)",
@@ -748,28 +750,29 @@
     "exportShared": "Filen är klar",
     "title": "Data",
     "view": {
-      "backups": "Backups",
-      "transfer": "Import and export",
+      "backups": "Säkerhetskopior",
+      "transfer": "Import och export",
       "cloud": "Moln"
     },
-    "folderTitle": "Folder for copies",
-    "folderChosen": "Written to “{{name}}”",
-    "folderChoose": "Choose a folder",
-    "folderChange": "Change folder",
-    "folderForget": "Forget the folder",
+    "folderTitle": "Mapp för kopior",
+    "folderChosen": "Skriven till ”{{name}}”",
+    "folderChoose": "Välj en mapp",
+    "folderChange": "Byt mapp",
+    "folderForget": "Glöm mappen",
     "folderRefused": "Mappen nekade: {{why}}",
-    "passwordTitle": "Backup password",
-    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
-    "passwordSet": "Password saved",
-    "passwordMissing": "No backup password set",
-    "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password",
+    "passwordTitle": "Lösenord för säkerhetskopia",
+    "passwordHint": "Ett lösenord för varje kopia. Det efterfrågas en gång, sedan förseglas kopiorna med det.",
+    "passwordSet": "Lösenord sparat",
+    "passwordMissing": "Inget lösenord för säkerhetskopia angett",
+    "passwordChange": "Byt lösenord för säkerhetskopia",
+    "passwordForget": "Glöm lösenordet för säkerhetskopia",
     "mapTitle": "Vad som kommer in",
     "mapAccounts": "Konton i filen",
     "mapNew": "Ny",
     "mapSkip": "Hoppa över",
     "mapChoose": "Vart",
-    "mapStart": "Importera"
+    "mapStart": "Importera",
+    "mapExisting": "Befintliga"
   },
   "calendar": {
     "title": "Kalender",
@@ -811,10 +814,10 @@
     "metalsCheck": "Kontrollera nyckeln",
     "metalsKeyValid": "Nyckeln fungerar — metallpriserna är tillgängliga.",
     "metalsKeyInvalid": "metals-api avvisade den här nyckeln.",
-    "refreshTitle": "Rate updates",
+    "refreshTitle": "Valutakurser",
     "modes": {
-      "manual": "By hand",
-      "daily": "Daily",
+      "manual": "Manuellt",
+      "daily": "Dagligen",
       "launch": "Vid öppning"
     },
     "directions": {
@@ -827,7 +830,219 @@
   },
   "faq": {
     "empty": "Inget här ännu.",
-    "emptyHint": "Svar på vanliga frågor kommer att bo här."
+    "emptyHint": "Svar på vanliga frågor kommer att bo här.",
+    "ai": {
+      "sees": {
+        "title": "Vad assistenten kan se",
+        "summary": "Namn lämnar enheten. Belopp räknas här.",
+        "body": "Assistenten får inte din huvudbok. Den får en lista med verktyg och frågar efter det den behöver, en fråga i taget.\n\n---\n\n## Vad som lämnar enheten\n\n- Orden du skriver.\n- Namnen på dina kategorier och konton, så den kan skilja ett kort från kontanter.\n- Svaret ett verktyg gav den, vilket är en siffra som redan har räknats ut på den här telefonen.\n\n## Vad som aldrig lämnar enheten\n\n- Själva databasen. Ingen fil, ingen export och ingen säkerhetskopia laddas upp.\n- Dina banktoken och API-nycklar. De lagras i telefonens säkra lagringsutrymme.\n- Ingenting alls, förrän du lägger till en egen nyckel. Utan nyckel körs inte assistenten.\n\n---\n\n## Vad som händer när du ställer en fråga\n\n1. Du frågar vad du spenderade på matvaror förra månaden.\n2. Modellen läser listan med verktyg och efterfrågar ett av dem.\n3. Telefonen filtrerar dina rader, summerar dem och lämnar tillbaka en enda mening.\n4. Modellen skriver svaret kring den siffran, på ditt språk.\n\n### Varför den är byggd på det här sättet\n\nEn modell som ombeds summera tvåtusen rader kommer att ange en felaktig summa med fullt självförtroende. Därför summerar den aldrig någonting. Modellen väljer fråga och skriver svar; telefonen utför beräkningarna.\n\n> Varje siffra du ser i ett svar har beräknats på den här enheten. Om en siffra är felaktig beror det på ett filter eller en kurs, inte på modellen.\n\nDetta gör också att mängden data som skickas hålls liten. En fråga kostar ett par hundra ord i stället för hela din ekonomiska historik."
+      },
+      "modes": {
+        "title": "De tre lägena",
+        "summary": "Läs frågar, skriv bokför, auto avgör.",
+        "body": "Läget finns i inmatningsfältet, bredvid skicka-knappen. Det avgör två saker: vad assistenten tillåts göra och vad som skickas med ditt meddelande.\n\n---\n\n## Läs\n\nEndast frågor. Ingenting kan skrivas till din huvudbok i det här läget, oavsett vad du ber om.\n\n- Utgiftssammanfattningen skickas med.\n- Dina kategorinamn skickas med så den kan hitta det du menar.\n- Ingenting sparas någonsin.\n\n> Det här är läget som chatten öppnas i varje gång. Det är det enda läget som inte kan ändra någonting.\n\n## Skriv\n\nEndast bokföring. Du säger vad du spenderat och den förbereder en transaktion.\n\n- Dina konto- och kategorinamn skickas med så den kan välja rätt.\n- Utgiftssammanfattningen gör det inte.\n\n## Auto\n\nDen avgör själv om du berättar något eller ställer en fråga. Både dina namn och sammanfattningen skickas med varje meddelande, så det här läget skickar mest data.\n\n---\n\n## Ingenting sparas utan dig\n\nÄven i skriv- och autoläget sparar assistenten aldrig någonting på egen hand:\n\n1. Den förbereder ett utkast.\n2. Den visar utkastet för dig som ett kort.\n3. Den väntar.\n\nDu trycker på spara, eller på redigera för att ändra först. Ett avvisat utkast lämnar inga spår."
+      },
+      "key": {
+        "title": "Din nyckel, din räkning",
+        "summary": "Ta med din egen nyckel. Ingenting skickas med appen.",
+        "body": "Assistenten behöver en nyckel från en AI-leverantör. Du lägger till din egen, och betalar för din egen förbrukning.\n\n---\n\n## Varför appen saknar en egen nyckel\n\nEn APK är en zip-fil. Allt som byggs in i den kan läsas av vem som helst som laddar ner den, på ungefär en minut.\n\n> En nyckel som levereras i appen skulle vara en bortskänkt nyckel, och den skulle förbrukas av främmande personer inom en dag.\n\nSå det finns ingen. Nyckeln du lägger till läses från telefonens säkra lagring i det ögonblick en fråga skickas, och den skrivs aldrig till en logg eller en säkerhetskopia.\n\n---\n\n## Vad det kostar\n\nDe flesta leverantörer har en gratisnivå som räcker för vanlig användning.\n\n- Googles Gemini är det billigaste alternativet, och appen använder dess minsta modell som standard.\n\n- Den modellen tillåter flera hundra frågor om dagen utan kostnad.\n\n- En fråga är oftast på några hundra ord, så potten räcker längre här än i en vanlig chatt.\n\n### Om du når en gräns\n\nLeverantören vägrar och talar om det. Meddelandet den skickar tillbaka visas för dig som det skrevs, det byts inte ut mot något vagt — så om svaret är att kvoten är slut får du läsa exakt det.\n\n---\n\n## Välja modell\n\nStörre modeller är långsammare och kostar mer. För det här arbetet är den lilla oftast rätt: uträkningen görs i telefonen, så modellen väljer ett verktyg och skriver en mening, och det gör den bra."
+      },
+      "kept": {
+        "title": "Vad som sparas, och hur länge",
+        "summary": "Konversationen stannar i telefonen och rensas automatiskt.",
+        "body": "## Var konversationen finns\n\nI den här telefonen, i appens egen lagring, bredd med huvudboken. Den synkas inte någonstans och ingår inte i en säkerhetskopia som du exporterar.\n\n---\n\n## Hur länge den stannar\n\n- Den överlever att du lämnar skärmen och stänger appen, så att du kan återkomma till ett svar.\n\n- Den rensar sig själv när en dag har passerat utan att du har använt den.\n\nDu kan rensa den själv när som helst:\n\n1. Papperskorgen i chattens sidhuvud.\n2. Knappen längst ner på fliken för inställningar.\n\nBåda tar bort varje meddelande omedelbart.\n\n---\n\n## Vad leverantören sparar\n\nDet är en sak mellan dig och dem, och det är värt att läsa deras villkor.\n\n> Det den här appen kontrollerar är vad den skickar, vilket beskrivs i \"Vad assistenten kan se\". Vad som händer med det efteråt är deras policy, inte vår.\n\n---\n\n## Utkast\n\nEn transaktion som assistenten föreslog men som du aldrig sparade är en del av konversationen, inte huvudboken. Att rensa chatten tar bort den. Det var aldrig en transaktion."
+      },
+      "wrong": {
+        "title": "När den gör fel",
+        "summary": "Vad du kan förvänta dig, och hur du formulerar dig för att det ska fungera.",
+        "body": "Assistenten är en språkmodell. Den är bra på att förstå en mening och dålig på att vara säker. Att veta var den gör fel sparar tid åt dig.\n\n---\n\n## Väljer fel konto\n\nDen matchar påorden du använder.\n\n- \"Kontanter\" hittar ett kontantkonto.\n- \"Monobank\" hittar den banken.\n- Om det finns två kontantkonton väljer den det vars valuta matchar beloppet.\n\n> Säg valutan och typen tillsammans — \"200 hryvnia kontant\" — och den har sällan fel.\n\nOm du inte säger något om kontot har den inget att gå på. Utkastet kommer att visa det, och du kan rätta till det innan du sparar.\n\n---\n\n## Kategorin blir fel\n\nKategorier gissas baserat på orden. En kaffe blir vilken kategori du än har döpt den till. Om gissningen är fel trycker du på redigera i stället för spara; huvudboken ändras bara av dig.\n\n---\n\n## Siffror som den inte ska litas på\n\nDen lägger inte ihop någonting. Varje siffra i ett svar kommer från telefonen.\n\n> Om en summa ser fel ut beror felet på ett filter eller en kurs, inte på modellens aritmetik — och det är en bugg som är värd att rapportera.\n\n---\n\n## När den inte svarar alls\n\nTvå vanliga anledningar:\n\n1. Leverantören vägrade, och texten kommer att berätta varför.\n2. Konversationen pågick i fyra vändor utan ett svar, vilket händer när en fråga är för vag för att omvandlas till ett verktyg.\n\nStäll en smalare fråga.\n\n---\n\n## Kurser\n\nUtländska belopp omräknas med den kurs som sparats på transaktionen, vilket för banktransaktioner är den kurs som banken faktiskt debiterade. Assistenten läser den siffran; den slår inte upp någon."
+      }
+    },
+    "notices": {
+      "banks": {
+        "title": "Banker som läses från aviseringar",
+        "summary": "Sex banker läses direkt. Resten lär du dig på en minut.",
+        "body": "En betalning dyker upp i telefonen innan den syns i någon export. OSB läser den aviseringen och föreslår transaktionen den beskriver.\n\n---\n\n## Läses direkt\n\n- **monobank** — Ukraina\n- **PrivatBank** — Ukraina\n- **A-Bank** — Ukraina\n- **Revolut**\n- **Tatra banka** — Slovakien\n- **UniCredit** — Tjeckien och Slovakien\n\nDessa matchas av appen som aviseringen kom från, så ett namnbyte eller en ny textdesign gör att de inte tappas bort.\n\n## Allt annat\n\nAlla andra banker hanteras av den generella läsaren, som vet hur en betalning formuleras på tjugosex språk — spenderat, uttaget, betalat, mottaget, krediterat — och plockar ut beloppet ur raden.\n\nOm din bank inte finns med på listan öppnar du **Bankaviseringar** och aktiverar **Hitta min bank**. Varje app som skickar en avisering visas sedan för dig, och du markerar den som är din bank. Den sparas från och med den punkten, och inget annat gör det.\n\n---\n\n## Vad som läses ur en avisering\n\n1. Beloppet och dess valuta.\n2. Huruvida pengar drogs eller kom in.\n3. De sista siffrorna på kortet, när banken skriver ut dem.\n4. Handlaren eller avsändaren, när raden innehåller ett namn.\n\nDet som saknas fyller du i själv — aviseringen är ett utkast, inte ett facit.\n\n> Android ger bara en app de aviseringar du tillåter den att läsa, och tar tillbaka dem i samma stund som du drar tillbaka tillståndet. Ingenting läses innan du beviljar det, och ingenting skickas någonstans: texten tolkas på telefonen och själva aviseringen kastas bort."
+      },
+      "monobank": {
+        "title": "Monobank",
+        "summary": "En personlig token, skrivskyddad, och en gräns att respektera.",
+        "body": "Monobank är den enda banken här som ger en privatperson en fungerande nyckel. Ingen licens, inget företag, inget avtal — en token från deras egen bot.\n\n---\n\n## Skaffa en\n\nTokenen hämtas från Monobanks API-sida för privatpersoner. Den är skrivskyddad av konstruktion: den kan lista dina konton och läsa kontoutdrag, och det finns ingen funktion bakom den som flyttar pengar.\n\nKlistra in den på skärmen för API-nycklar, där alla andra uppgifter anges. Den hamnar i telefonens säkra lagring, inte i databasen och inte i en säkerhetskopia.\n\n## Vad som hämtas\n\n- Dina konton och deras saldon, med kortets valuta och det maskerade numret.\n- Kontoutdrag, i tidsfönster på som mest **31 dagar** — bankens egen gräns, inte vår.\n\nVarje transaktion anländer med bankens identifierare, och den identifieraren är det som hindrar en andra synkning från att skriva samma köp två gånger.\n\n## Frekvensgränsen\n\nMonobank tillåter en begäran om kontoutdrag per konto och minut. En synkning som begär mer nekas, så synkning sker med eftertanke snarare än ständigt: tryck på den, eller låt bakgrundsjobbet sköta det på sin egen rytm.\n\n> En token kan återkallas när som helst från samma ställe den utfärdades på. Ingenting i appen överlever det — nästa synkning säger helt enkelt att banken vägrade."
+      },
+      "binance": {
+        "title": "Binance",
+        "summary": "En nyckel och en hemlighet, signerade på telefonen, skrivskyddade.",
+        "body": "Binance ger en privatperson en API-nyckel och en hemlighet. Båda behövs: nyckeln namnger kontot, hemligheten signerar begäran.\n\n---\n\n## Skrivskyddad, och dubbelkolla den\n\nNär du skapar nyckeln aktiverar du läsning och inget annat. Ingen handel, inga uttag. Appen frågar aldrig efter de behörigheterna och anropar aldrig något som skulle använda dem — men nyckeln är din, och dess behörigheter ställs in på Binances sida, inte här.\n\n## Vad telefonen gör med hemligheten\n\nVarje begäran signeras med HMAC-SHA256, som beräknas på telefonen. Hemligheten skickas aldrig någonstans: det som skickas är signaturen, och den är bara giltig för den enda begäran inom ett kort tidsfönster.\n\n## Vad som kommer tillbaka\n\nSaldon per tillgång, och rörelserna bakom dem i tidsfönster på upp till 90 dagar.\n\n> Priser hämtas inte. Ett innehav registreras i den tillgång det hålls i; vad det är värt idag är en annan fråga än den den här appen besvarar."
+      },
+      "becomes": {
+        "title": "Vad en avisering blir",
+        "summary": "Text på telefonen, tolkad på telefonen, sedan bortkastad.",
+        "body": "En bank som inte ger dig någon nyckel talar ändå om när pengar flyttar på sig – i en avisering. Det är text, och text kan läsas.\n\n---\n\n## Vägen\n\n1. Android lämnar över aviseringen till en tjänst som körs även när appen är stängd.\n2. Allt från en app som inte finns på din tillåten-lista kastas bort innan dess text läses.\n3. Det som blir kvar lagras, i en kö, som text.\n4. Nästa gång appen körs töms kön, varje rad matchas mot mallarna för den banken och du ges ett utkast.\n\n## Vad som tas från raden\n\n- Beloppet och dess valuta.\n- Om pengar lämnade eller kom in.\n- De sista siffrorna på kortet, när banken skriver ut dem.\n- Handlaren eller avsändaren, när raden bär ett namn.\n\n## Vad det inte är\n\nInte en transaktion. En avisering är ett utkast: du bekräftar det, korrigerar det eller kastar bort det. Banker skickar samma avisering igen när de uppdaterar den, så samma rad som kommer två gånger känns igen och avvisas istället för att registreras två gånger.\n\n> Åtkomst kan dras tillbaka i Androids inställningar när som helst, och avläsningen stannar samma sekund. Ingenting skickas någonstans vid någon tidpunkt – texten tolkas här och aviseringen kastas bort."
+      }
+    },
+    "money": {
+      "micros": {
+        "title": "Hur ett belopp lagras",
+        "summary": "Hela tal, sex decimaler nedåt. Inget driver iväg.",
+        "body": "Ett pris på 342,60 hålls inte som 342,60. Det hålls som 342600000 – beloppet i miljondelar, som ett heltal.\n\n---\n\n## Varför\n\nEtt decimalbråk har ingen exakt form i binär form. Lägg till 0,1 till 0,2 i vilket språk som helst som lagrar pengar som ett bråk och du får 0,30000000000000004. En sådan siffra är ofarlig; ett år av dem, summerade i en rapport, är ett saldo som ingen kan förklara.\n\nHela tal driver aldrig iväg. Varje belopp i den här appen är ett heltal i miljondelar, och det enda stället där ett bråk dyker upp är på skärmen, i ögonblicket det ritas upp.\n\n## Sex platser, inte två\n\nTvå platser skulle räcka för en butik. Det räcker inte för en kurs: 0,024310 dollar per hryvnia avrundas till 0,02 och omräkningen blir fel med en femtedel. Sex platser bär kursen och beloppet i samma form.\n\n## Tecknet bär riktningen\n\n- En utgift är negativ.\n- Inkomst är positiv.\n- En överföring är en negativ rad och en positiv, hopkopplade.\n\nSå en summa är en summa, aldrig en summa med en regel knuten till sig. Allt som ser fel ut i en rapport är ett tecken som är fel i en rad, och raden är där man ska leta.\n\n> Det största belopp som ryms är ungefär nio biljoner i din valuta. Om du når dit är den här appen inte ditt problem."
+      },
+      "split": {
+        "title": "Att dela upp en betalning",
+        "summary": "Ett kvitto, flera kategorier, en rad i listan.",
+        "body": "Ett butikskvitto är sällan en sak. Matvaror, en flaska vin och en telefonladdare kommer som en betalning och hör hemma i tre kategorier.\n\n---\n\n## Vad en delning är\n\nEn transaktion med delar. Varje del bär:\n\n- sitt eget belopp och sitt eget tecken,\n- sin egen kategori,\n- sitt eget konto, om betalningen faktiskt spreds över två kort,\n- sin egen anteckning.\n\nFormuläret börjar med två delar och lägger till så många du behöver. Den löpande summan visar vad som har placerats och vad som är kvar, så en delning som inte går jämnt upp syns innan den sparas.\n\n## I listan\n\nEn delning visas som **en rad**, markerad med ett märke som räknar dess delar. Kategorierna bakom den läses i undertiteln. Om du öppnar den visas hela gruppen, och om du redigerar den redigeras varje del – inte den du råkade trycka på.\n\n## När delarna ligger på olika konton\n\nDet allmänna kontot försvinner från formuläret: det finns inget enskilt konto längre, och att låtsas något annat skulle placera pengarna på fel ställe. Varje del skrivs mot sitt eget konto, i det kontots valuta.\n\n> Assistenten kan också bygga en delning. Säg vad du betalade och hur det fördelas, och delarna kommer som delar."
+      },
+      "transfer": {
+        "title": "En överföring och en andra valuta",
+        "summary": "Vad som lämnade och vad som kom fram, samt växelkursen däremellan.",
+        "body": "En överföring flyttar pengar mellan två av dina egna konton. Det är varken inkomst eller utgift, och ingen rapport räknar det som någondera.\n\n---\n\n## Två belopp, inte ett\n\nNär båda kontona har samma valuta räcker det med ett belopp. Om de inte har det frågar appen efter två:\n\n1. Det som lämnade det första kontot.\n2. Det som kom fram till det andra.\n\nKursen är den som de två beloppen visar – den faktiska kursen för den överföringen, inklusive avgifter, inte den kurs som en tabell skulle ha angivit.\n\n## Varför den inte beräknas åt dig\n\nEftersom din bank inte använde marknadskursen. Den använde sin egen, tog ut en avgift och avrundade. Om appen fyllde i det andra beloppet från en kurstabell skulle det mottagande kontot skilja sig åt med den differensen för alltid.\n\n## Köpa valuta\n\nEn växling är en överföring mellan två konton i olika valutor. Inget annat behövs: det belopp som lämnade, det belopp som kom fram och de två kontona.\n\n> En överföring mellan konton med olika ägare är inte en överföring – det är en utgift på ena sidan. Överföringar är för pengar som fortfarande är dina."
+      },
+      "names": {
+        "title": "Artikel, mottagare, kategori, tagg",
+        "summary": "Fyra fält som svarar på fyra olika frågor.",
+        "body": "Fyra fält beskriver en transaktion, och var och en svarar på en olika fråga.\n\n---\n\n## Artikel – vad du köpte\n\nFritext, en rad. *Kaffe. Spårvagnsbiljett. Nya däck.* Skriv in en artikel du har skrivit tidigare och appen fyller i resten av transaktionen från senaste gången.\n\n## Mottagare – vem som fick betalt\n\nButiken, personen, tjänsten. Mottagare utgör en egen lista: samma namn är en mottagare, oavsett vad som stod bredvid.\n\n## Kategori – vilken ficka pengarna kom från\n\nDet enda fält som rapporter bygger på. Kategorier kan kapslas så djupt du vill: *Mat › Livsmedel › Marknad.* En kategori är antingen en utgifts- eller inkomstkategori, aldrig båda.\n\n## Tagg – allt annat som är värt att hitta senare\n\nEn semester, ett projekt, en person ni delar kostnader med. En transaktion rymmer så många taggar du vill; ett filter hittar dem.\n\n---\n\n> Det är bara kategorin som är obligatorisk. Resten finns där när de gör skäl för sig, och är tomma när de inte gör det."
+      }
+    },
+    "accounts": {
+      "types": {
+        "title": "Typer, och vad tillgängligt belopp betyder",
+        "summary": "Varför ett kort räknas mot vad du kan spendera och ett bolån inte gör det.",
+        "body": "Varje konto har en typ, och varje typ tillhör en grupp: tillgång, skuld eller oredovisat.\n\n---\n\n## De tre grupperna\n\n- **Tillgång** – pengar du har. Kontanter, ett personkonto, sparande, en deposition.\n- **Skuld** – pengar du är skyldig. Ett kreditkort, ett lån, en övertrassering.\n- **Oredovisat** – hålls utanför din egen summa: ett konto du följer men inte räknar med, en plånbok som tillhör någon annan.\n\n## Tillgängligt\n\nEn typ är antingen tillgänglig eller inte, och detta är den enda fråga som översikten ställer. Kontanter och ett personkonto är tillgängliga. En pension, en inlåst tidsbunden deposition och ett bolån är det inte – pengarna finns, men inte till lunch.\n\nSumman i översikten adderar de tillgängliga kontona. Nettosumman lägger ihop allt: tillgångar minus skulder.\n\n## Skapa egna\n\nTyper kan du lägga till, byta namn på och ta bort. Om du tar bort en får du välja vart dess konton ska flyttas, istället för att lämnas utan typ.\n\n> Typen avgör vilken ikon ett nytt konto börjar med, och inget annat om hur transaktioner fungerar."
+      },
+      "opening": {
+        "title": "Ingående saldo",
+        "summary": "Var ett saldo kommer ifrån och varför det kan se fel ut.",
+        "body": "Ett kontosaludo är inte ett nummer som lagras någonstans. Det är det ingående saldot plus varje transaktion som har registrerats på kontot, summerat när skärmen ritas upp.\n\n---\n\n## Ett felaktigt saldo betyder alltså en felaktig rad\n\nNågot annat kan det inte betyda. När ett saldo inte stämmer är en av tre saker sann:\n\n1. Det ingående saldot är fel – beloppet som kontot startade med.\n2. En transaktion saknas eller finns med två gånger.\n3. En transaktion har fel tecken eller ligger på fel konto.\n\nEtt saldo lagas aldrig genom att redigera saldot, eftersom det inte finns något saldo att redigera. Korrigera raden.\n\n## Ställa in det\n\nDet ingående saldot är pengarna på kontot den dag du började spåra det. Om du importerade från en annan app följde det med kontot och stämmer oftast. Om du skapade kontot för hand är det vad banken angav den morgonen.\n\n> Ett kreditkort börjar på det du är skyldig, som ett negativt tal. Ett kort med 4 000 spenderat av en gräns på 10 000 öppnar på −4 000."
+      },
+      "archive": {
+        "title": "Arkivera i stället för att radera",
+        "summary": "Ett stängt konto behåller sin historik. Ett raderat tar den med sig.",
+        "body": "Ett konto du inte längre använder kan tas bort på två sätt, och de är inte samma sak.\n\n---\n\n## Arkivera\n\nKontot försvinner från alla listor och valmöjligheter, och dess transaktioner ligger kvar precis där de är. Förra årets rapporter behåller sina siffror. Inget förloras, inget är i vägen.\n\nDet här är vad du vill ha för ett kort som har gått ut, en bank du lämnat, en plånbok du slutat bär på.\n\n## Radera\n\nKontot försvinner, och varje transaktion som har registrerats på det försvinner med det. Rapporter som täcker de månaderna ändras. Detta kan inte ångras inifrån appen – endast från en säkerhetskopia.\n\nDet här är vad du vill ha för ett konto som skapats av misstag.\n\n> Om du är osäker på vilken du vill ha, vill du ha arkivera."
+      }
+    },
+    "currency": {
+      "base": {
+        "title": "Basvaluta",
+        "summary": "Valutan som alla totalsummor redovisas i.",
+        "body": "Konton har den valuta de har. Totalsummor måste visas i en enda valuta, och den valutan är basvalutan.\n\n---\n\n## Vad den påverkar\n\n- Varje totalsumma, på översikten och i alla rapporter.\n- Den andra raden under ett belopp när en transaktion gjordes i en annan valuta.\n- Budgetar, som sätts och räknas i basvalutan.\n\n## Vad den inte påverkar\n\nInget som har sparats. En transaktion behåller alltid sin egen valuta och sitt eget belopp; basvalutan avgör bara vad som räknas samman bredvid den.\n\n## Att ändra den\n\nÄndra när du vill. Gamla transaktioner skrivs inte om – var och en sparar den kurs som fanns när den skapades, så historiken behåller sina siffror. Nya totalsummor visas i den nya valutan från det ögonblicket.\n\n> En import sätter basvalutan från filen om filen anger en, och från den valuta de flesta av dina konton använder om den inte gör det."
+      },
+      "rhythm": {
+        "title": "Tre sätt kurser uppdateras på",
+        "summary": "Manuellt, en gång om dagen eller varje gång appen öppnas.",
+        "body": "Kurser hämtas från en offentlig tabell och sparas på telefonen. Hur ofta de hämtas väljer du själv.\n\n---\n\n## Manuellt\n\nIngenting hämtas förrän du frågar. De kurser du har är de du behåller. Välj detta om telefonen ofta är offline, eller om du föredrar en fast kurs hela månaderna framför en som rör sig under en rapport.\n\n## Dagligen\n\nEn hämtning om dagen, första gången appen öppnas efter dygnsbyte. Det räcker för en uppföljare; en kurs som rör sig på eftermiddagen är inte anledningen till att en budget missas.\n\n## Varje gång appen öppnas\n\nEn hämtning vid varje start. De färskaste siffrorna, till priset av en förfrågan varje gång – och en totalsumma som kan skilja sig något mellan två blickar på samma skärm.\n\n---\n\n> Vilken takt du än väljer ändras aldrig en transaktion som redan är sparad. Att uppdatera kurser ändrar vad som räknas om från och med nu."
+      },
+      "frozen": {
+        "title": "Varför en transaktion behåller sin kurs",
+        "summary": "Historiken flyttar sig inte när dagens kurs gör det.",
+        "body": "När en transaktion i en annan valuta sparas, skrivs den dagens kurs in i den och stannar där.\n\n---\n\n## Vad det förhindrar\n\nUtan detta skulle en kaffe som köptes utomlands i mars kosta olika mycket varje gång du öppnade appen – inte för att något hände, utan för att en tabell flyttade sig. En rapport från förra året skulle vara en ny rapport varje morgon, och ingen siffra i den skulle kunna kontrolleras mot ett kvitto.\n\n## Vad som sparas\n\nTre saker följer med varje rad:\n\n1. Beloppet i den valuta det betalades i.\n2. Beloppet som faktiskt lämnade kontot, om kontot har en annan valuta.\n3. Kursen till basvalutan vid tidpunkten då den skapades.\n\n## När du behöver räkna om den\n\nRedigera transaktionen. Dess kurs är ett fält som vilket som helst, och båda riktningarna kan läsas – hur mycket av den ena valutan som den andra kostar, och vice versa.\n\n> En bank som slutför en kortbetalning dagar senare använder ofta en annan kurs än inköpsdagen. Det belopp som faktiskt lämnade kontot är det som ska anges."
+      }
+    },
+    "data": {
+      "import": {
+        "title": "Importera data från en annan app",
+        "summary": "En Bluecoins-säkerhetskopia som du mappar innan något skrivs.",
+        "body": "En `.fydb`-fil från Bluecoins är en databas med konton, kategorier, betalningsmottagare, etiketter och transaktioner. Ingenting skrivs förrän du anger var det ska hamna.\n\n---\n\n## Mappningsvyn\n\nFilen öppnas och läses först, och dess innehåll visas som det är: varje kontotyp från filen med tillhörande konton och antalet transaktioner för varje konto.\n\nVarje rad behandlas på ett av tre sätt:\n\n- **till ett befintligt** — filens *Kontanter* blir dina befintliga *Kontanter* och dess transaktioner läggs till det kontot,\n- **nytt** — skapas precis som i filen,\n- **hoppa över** — skapas inte, och dess transaktioner med den.\n\nEn grön diskett betyder att något kommer att skapas, ett rött kryss betyder att något kommer att utelämnas. Typer och konton väljs oberoende av varandra, förutom att en typ som hoppas över också hoppar över de konton den skulle ha skapat – ett konto kan inte existera utan en typ.\n\n## Vad som följer med\n\nKonton, kontotyper, kategorier med hierarki, betalningsmottagare, etiketter som taggar, överföringar som överföringar samt varje transaktion med datum, belopp, valuta och anteckning.\n\n## Vad som inte följer med\n\nBilagor och allt annat som den andra appen sparade som saknar motsvarighet här. En transaktion vars konto hoppades över räknas som överhoppad och rapporteras i slutet.\n\n> Ingenting skrivs förrän du trycker på knappen i mappningsvyn. Om du stänger den innan dess lämnas huvudboken orörd."
+      },
+      "formats": {
+        "title": "Vad varje format innehåller",
+        "summary": "Tre utvägar och vad som bevaras i var och en av dem.",
+        "body": "Appen skriver tre filtyper, och de lämpar sig för tre olika syften.\n\n---\n\n## .osb – hela huvudboken\n\nEn vanlig SQLite-databas med ett eget namn. Allt finns med: konton, kategorier, budgetar, regler, bilagor och varje transaktion. Det här är en säkerhetskopia som återställer en app till exakt det skick den var i.\n\nFiländelsen finns för att telefonen inte ska öppna den med något annat program. Innehållet är inte på något sätt patentskyddat.\n\n## JSON – huvudboken som text\n\nVarje entitet i en läsbar struktur, avsedd att flyttas till ett annat verktyg eller för att skriva en konverterare. Den innehåller data, inte appen: inställningar, bilagor och skärmarnas utseende ingår inte.\n\n## CSV – en transaktionstabell\n\nEn rad per transaktion, anpassad för kalkylblad. Datum, typ, belopp, valuta, konto, kategori, betalningsmottagare, anteckning. Konton och kategorier är namn här, inte länkar, vilket gör en CSV till en rapport snarare än en säkerhetskopia.\n\n---\n\n> Att återställa en `.osb`-fil ersätter det som finns på telefonen. Att importera en JSON lägger till data."
+      },
+      "sealed": {
+        "title": "Förseglade säkerhetskopior",
+        "summary": "En kopia som är obrukbar för den som hittar den.",
+        "body": "En säkerhetskopia är en fullständig kopia av allt du någonsin har registrerat. På en telefon, i en molnmapp, i en chatt med dig själv – det är en fil, och filer flyttar på sig.\n\n---\n\n## Vad försegling gör\n\nKopian krypteras innan den lämnar appen med ett lösenord du väljer. Utan det lösenordet är filen bara byte. Med det läser appen in den exakt som den var.\n\n## Ett eget lösenord\n\nSäkerhetskopians lösenord är inte appens PIN-kod. PIN-koden skyddar en telefon i fickan, sex siffror räcker till det och den kan bytas så fort du misstänker att den är röjd. En fil i molnet kan kopieras och utsättas för angrepp hur länge som helst, och den kräver ett riktigt lösenord.\n\n## Vad du bör göra med den\n\nSkriv ner det någon annanstans än på telefonen. Det finns ingen återställning: appen kan inte öppna en förseglad kopia utan lösenordet, och det kan inte någon annan heller. Det är hela poängen.\n\n> Automatiska kopior kan också förseglas. Ställ in lösenordet en gång, så förseglas varje kopia som appen skapar därefter med det."
+      }
+    },
+    "cloud": {
+      "what": {
+        "title": "Vad som laddas upp",
+        "summary": "En fil, när du ber om det, och inget annat.",
+        "body": "Att koppla en molntjänst gör en enda sak: det ger appen en mapp att lägga en säkerhetskopia i.\n\n---\n\n## Vad som laddas upp\n\nDen senaste säkerhetskopian, och endast när en kopia skapas – för hand eller enligt det schema du ställer in. Det är samma fil som appen sparar på telefonen.\n\n## Vad som aldrig laddas upp\n\n- Dina transaktioner, som transaktioner. Ingenting synkroniseras, rad för rad, någon annanstans.\n- Dina nycklar och banktoken. De lagras i telefonens säkra lagringsutrymme och ingår inte i en säkerhetskopia.\n- Ingenting alls om du inte har kopplat en tjänst.\n\n## Var den hamnar\n\nI en egen mapp som tillhör appen i ditt konto. Appen kan se det den lagt där och inget annat – den har inga behörigheter till resten av dina filer.\n\n> Lås in säkerhetskopiorna innan du slår på uppladdning. Ett molnkonto är ett lösenord bort från någon annan, och en låst fil är värdelös för dem."
+      },
+      "services": {
+        "title": "Drive, Dropbox, OneDrive",
+        "summary": "Tre tjänster, ett gränssnitt, en skillnad dem emellan.",
+        "body": "Alla tre gör samma jobb och kopplas på samma sätt: du loggar in, appen får en mapp och säkerhetskopior hamnar där.\n\n---\n\n## Vad som krävs av dig\n\n- **Dropbox** – en inloggning och en mapp. Inget att registrera, inget att konfigurera.\n- **Google Drive** – en Google-inloggning och begränsad åtkomst till appens egen mapp.\n- **OneDrive** – en Microsoft-inloggning på samma villkor.\n\n## Bortkoppling\n\nBortkoppling raderar anslutningen och stoppar uppladdningar. Filer som redan har laddats upp ligger kvar; appen kan inte ta bort det den inte längre har åtkomst till, och skulle inte göra det utan att bli ombedd.\n\n## Lägga till en till\n\nEn tjänst är en fil som implementerar ett gränssnitt. Ingenting i appen känner till skillnaden mellan dem, vilket är varför den tredje tog en eftermiddag snarare än en omskrivning.\n\n> Endast en tjänst är kopplad i taget. Att välja en annan ersätter den första."
+      },
+      "auto": {
+        "title": "Automatiska uppladdningar",
+        "summary": "När de körs, och vad som händer när de inte kan det.",
+        "body": "Automatisk uppladdning skickar varje ny säkerhetskopia till den länkade tjänsten utan att fråga.\n\n---\n\n## När den körs\n\nEfter att en säkerhetskopia har skapats – enligt det schema du har ställt in, eller manuellt. Det finns inget separat uppladdningsschema: en kopia skapas, och kopian laddas upp.\n\n## När den inte kan\n\nUppladdningen hoppas över och appen meddelar detta. Ingen ofullständig fil lämnas i mappen, och kopian på telefonen påverkas inte. Nästa säkerhetskopia gör ett nytt försök.\n\nDe vanliga orsakerna:\n\n1. Ingen anslutning.\n2. Tjänsten har avlänkats eller dess behörighet har dragits tillbaka.\n3. Nycklarna är låsta och en förseglad kopia kan inte skrivas.\n\n## Kontroll\n\nMolnskärmen visar när den senaste uppladdningen skedde. Om det datumet är äldre än den senaste säkerhetskopian har en uppladdning inte gått igenom.\n\n> En uppladdning sker aldrig i tysthet över mobildata utan att en säkerhetskopia skapas först – det finns ingen bakgrundstrafik utöver själva kopian."
+      }
+    },
+    "security": {
+      "lock": {
+        "title": "Låset och var nycklarna finns",
+        "summary": "Vad PIN-koden skyddar, och vad som skyddar nycklarna.",
+        "body": "Två olika saker skyddas på två olika sätt.\n\n---\n\n## Applåset\n\nEn PIN-kod eller telefonens egen biometri, som efterfrågas när appen öppnas. Det hindrar personen som håller din upplåsta telefon från att läsa din reskontra. Det är inte kryptering: databasen finns på telefonen i båda fallen.\n\n## Nycklarna\n\nAPI-nycklar och banktoken finns inte i databasen. De finns i telefonens säkra lagring, som har hårdvarubaserat skydd på modern Android, och de läses endast i det ögonblick de används.\n\nNär valvet är låst säger assistenten och bankerna ifrån tydligt i stället för att misslyckas på något annat sätt.\n\n## Vad du bör aktivera\n\n- Ett lås, om någon annan någonsin håller i din telefon.\n- Förseglade säkerhetskopior, om en kopia någonsin lämnar telefonen.\n- Båda, om du bär med dig telefonen utanför hemmet.\n\n> Låset kan också krävas innan en widget öppnar formuläret, så att en låst telefon inte lägger till transaktioner från startskärmen."
+      },
+      "apk": {
+        "title": "Vad bygget avslöjar",
+        "summary": "Uppmätt på den fil som skickas, inte antagen.",
+        "body": "En APK är en zip-fil. Den som har en kan packa upp den, läsa dess resurser och dekompilera dess kod. Så frågan är inte om den kan läsas – det är vad som finns där att hitta.\n\n---\n\n## Vad som inte finns i den\n\n- Ingen API-nyckel. Varken din eller utvecklarens – det finns ingen server, inget konto och inget att fakturera.\n- Ingen token, inget lösenord, ingen fras.\n- Ingen reskontra. Dina data lämnar aldrig den telefon de skrevs på.\n\n## Vad som finns i den\n\nKoden, gränssnittets textsträngar på varje språk den levereras med, och ikonerna. Allt detta finns ändå på GitHub.\n\n## Varför den är byggd på detta sätt\n\nEftersom alternativet är en nyckel i `strings.xml`, ett `grep`-kommando bort från vem som helst, och en räkning i ditt namn. En nyckel du klistrar in är en nyckel som bara din telefon har.\n\n> Utgivningsversionen är förminskad och rensad, vilket gör det tidsödande snarare än omöjligt att läsa den. Det är den ärliga beskrivningen av vad slöja tillför."
+      },
+      "widgets": {
+        "title": "Widgets och låset",
+        "summary": "En genväg på startskärmen, bakom samma dörr.",
+        "body": "Wifgeten lägger till en transaktion utan att appen behöver öppnas först. Den bekvämligheten är exakt vad ett lås är till för.\n\n---\n\n## Vad widgeten visar\n\nIngenting om dina pengar. Det är en knapp, inte en rapport: inget saldo, ingen senaste transaktion, inga siffror på startskärmen där vem som helst kan läsa dem.\n\n## Vad som händer när du trycker på den\n\nOm inget lås är aktiverat öppnas formuläret direkt. Om ett lås är aktiverat och widgetlåset är på frågas efter PIN-koden först, och formuläret öppnas bakom den.\n\n## Assistentinmatningen\n\nSamma regler gäller för att lägga till en transaktion med röst eller mening: låset kommer först, sedan inmatningen.\n\n> Widgetlåset kan inte aktiveras innan ett applås finns. Det skulle inte finnas något att fråga efter."
+      }
+    },
+    "reports": {
+      "period": {
+        "title": "Hur en period räknas",
+        "summary": "En kontroll högst upp, och allt nedanför följer den.",
+        "body": "Varje rapport svarar för en period, och perioden väljs en gång högst upp på skärmen.\n\n---\n\n## Vilka transaktioner som ingår\n\nEn transaktion tillhör den period dess datum faller inom – datumet den hände, inte datumet den skrevs ner eller datumet banken bokförde den. Flytta datumet och den flyttas mellan perioder.\n\n## Vad periodens form ändrar\n\nPeriodens längd avgör hur siffrorna bryts ned:\n\n- En månad läses per dag.\n- Ett år läses per månad.\n- Ett anpassat intervall läses per det som delar upp det på ett vettigt sätt.\n\n## Ytterligare avgränsning\n\nEn rapport kan begränsas till ett konto, och allt med en siffra öppnar transaktionerna bakom det. Ett nummer du inte kan förklara är alltid ett tryck bort från raderna som skapade det.\n\n> Budgetar följer sin egen period, inställd på själva budgeten. En månatlig budget räknas per månad oavsett vad rapporten visar."
+      },
+      "counts": {
+        "title": "Vad rapporterna utelämnar",
+        "summary": "Överföringar, och allt du bad den att inte räkna med.",
+        "body": "En rapport är en summa med regler, och reglerna betyder mer än summan.\n\n---\n\n## Överföringar räknas aldrig\n\nAtt flytta pengar från kontanter till ett kort är inte att spendera. Att räkna med det skulle få en månad där du flyttade pengar att se ut som en månad där du spenderade dem. Båda halvorna av en överföring är exkluderade från båda totalerna.\n\n## Ej medräknade konton är utanför totalen\n\nEtt konto vars typ finns i gruppen för ej medräknade spåras men läggs inte till i din nettoförmögenhet eller dina disponibla pengar. Ingenting annat med det ändras.\n\n## Vad inkomst och utgift betyder här\n\nTecknet på beloppet, och inget annat. En återbetalning är inkomst eftersom pengar anlände; en negativ inkomstkategori behövs inte och existerar inte.\n\n## Omräknade, sedan adderade\n\nBelopp i andra valutor räknas om till basvalutan med den kurs som skrivs in i varje transöaktion, och summeras först därefter. Det är därför förra årets rapport inte ändras när dagens kurs gör det.\n\n> En kategori utan transaktioner under perioden visas inte. En tom tårtbit är inte information."
+      }
+    },
+    "rhythm": {
+      "recurring": {
+        "title": "Återkommande betalningar",
+        "summary": "Vad som skapas, när och vad som väntar på dig.",
+        "body": "Hyra, en prenumeration, en lön — pengar som rör sig enligt ett schema kan skrivas in en gång och upprepas.\n\n---\n\n## Vad en upprepning innehåller\n\nEn fullständig transaktion — belopp, konto, kategori, betalningsmottagare, anteckning — och en rytm: dagligen, veckovis, månadsvis eller årligen, från ett datum du väljer.\n\n## När den körs\n\nAppen kontrollerar vid varje start, och ett bakgrundsjobb körs medan den är stängd. Varje körning som har förfallit sedan den senaste kontrollen skapas, så att en telefon som har varit avstängd i en vecka hinner ikapp i stället för att förlora posterna.\n\n## Påminnelser\n\nEn påminnelse kan komma före en körning, tolv timmar i förväg, så att en betalning du måste göra för hand inte påminns om dagen efter.\n\n## Att stoppa en\n\nEn upprepning kan pausas eller raderas, och ingen av dem berör de transaktioner den redan har skapat. De är vanliga rader nu.\n\n> Ingenting gissas. En upprepning skapar exakt det du skrev in i den, på det datum den förfaller, och justerar aldrig ett belopp på egen hand."
+      },
+      "widget": {
+        "title": "Widgeen och kompositören",
+        "summary": "Två sätt att registrera något utan att öppna appen.",
+        "body": "De flesta transaktioner skrivs in inom trettio sekunder efter att de inträffar, och allt som tar längre tid än så är en transaktion som aldrig blir av.\n\n---\n\n## Widgeten\n\nEn knapp på startskärmen. Den öppnar formuläret, redo, helt rent — inga saldon, inga summor, inget läsbart över din axel.\n\n## Kompositören\n\nUnder formuläret finns ett inmatningsfält med en mikrofon och en sändknapp. Säg eller skriv vad som hände — *kaffe 45 med kort* — och fälten fylls i så att du kan kontrollera dem. Ingenting sparas förrän du sparar det, såvida du inte har bett om att assistentens ändringar ska bekräftas automatiskt.\n\n## Röst\n\nMikrofonen spelar in, och inspelningen transkriberas av samma leverantör som svarar i chatten. Enhetens egna igenkänning används inte: den saknar ukrainska på de flesta telefoner och misslyckas med ett felmeddelande i stället för att säga till.\n\n> Båda ingångarna respekterar låset. Om appen är låst kommer PIN-koden först."
+      }
+    },
+    "doing": {
+      "writing": {
+        "title": "Så skriver du in en transaktion",
+        "summary": "Plusknappen, fyra fält, resten vid behov.",
+        "body": "**Plus** längst ned i transaktionslistan öppnar formuläret. Bara beloppet är obligatoriskt.\n\n---\n\n## De fyra fält som räknas\n\n1. **Beloppet.** Tangentbordet är en räknare: skriv `12+8`, `340/2`, `(50+30)*0.9` och det landar på siffran. Tecknet sätts av knappen **−/+** i fältet, inte av ett skrivet minus.\n2. **Sorten.** Utgift, inkomst eller överföring, högst upp. En överföring frågar efter det andra kontot och, om valutorna skiljer sig, vad som faktiskt kom in.\n3. **Kontot.** Varifrån pengarna gick. Står kvar på det du använde sist.\n4. **Kategorin.** Vad det var. Rapporterna vilar bara på den.\n\n## Det som finns till hands när det behövs\n\n- **Post** — vad du köpte, med dina ord. Skriv en du använt förut så fylls resten av formuläret som förra gången.\n- **Betalningsmottagare** — vem som fick betalt.\n- **Etiketter** — allt du senare vill filtrera på.\n- **Ett foto** — gemet fäster kvittot.\n- **Delning** — delar beloppet i delar, var och en med egen kategori och eget konto.\n\n## Snabbare vägar in\n\nWidgeten på startskärmen öppnar samma formulär. Under formuläret finns ett fält med mikrofon: säg eller skriv *kaffe 45 med kort* så fyller assistenten fälten och du kontrollerar dem.\n\n> Att ändra en transaktion är samma skärm. Inget du skrivit går förlorat för att du öppnar den igen."
+      },
+      "accounts": {
+        "title": "Så lägger du till ett konto",
+        "summary": "Namn, sort, valuta och vad som finns på det idag.",
+        "body": "Konton bor i menyn under **Accounts**, och plus längst ned på den skärmen lägger till ett.\n\n---\n\n## Vad det frågar om\n\n- **Namn.** Vad du själv kallar det: *Kontanter*, *Svarta kortet*, *Sparande*.\n- **Sort.** Kontanter, lönekonto, kort, sparkonto, lån — sorten avgör om pengarna räknas som spenderbara och om det är tillgång eller skuld.\n- **Valuta.** Den kontot självt håller. En transaktion i annan valuta bär båda siffrorna.\n- **Ingående saldo.** Vad som står på det den dag du börjar. På ett kreditkort det du är skyldig, som negativt tal.\n\n## Ett eget utseende\n\nEn ikon och en färg, så att kontot känns igen bland åtta andra. Båda är frivilliga och båda går att ändra sedan.\n\n## Sorterna är dina\n\nSjälva sorterna kan döpas om, läggas till och tas bort på en egen skärm. Att ta bort en frågar vart dess konton ska, i stället för att lämna dem utan sort.\n\n> Ett konto du slutar använda **arkiveras**, tas inte bort: det lämnar väljarna och behåller sin historik. Att ta bort det tar med sig dess transaktioner."
+      },
+      "categories": {
+        "title": "Så bygger du kategorierna",
+        "summary": "Ett träd, så djupt du vill, och det avgör varje rapport.",
+        "body": "Kategorier är det enda rapporterna byggs av, så tio minuter på dem är väl använda.\n\n---\n\n## Ett träd, inte en lista\n\nEn kategori kan ligga under en annan: *Mat › Livsmedel*, *Mat › Restaurang*. Rapporten läser både förälder och barn, så mat kan ses som en siffra eller i delar.\n\n## Utgift eller inkomst\n\nVarje kategori är det ena eller det andra, och det ändras aldrig. En återbetalning är ingen inkomstkategori: det är pengar som kom tillbaka in i en utgiftskategori, och beloppets tecken säger det.\n\n## Håll listan kort\n\nEn kategori du aldrig filtrerat på kostar dig en tryckning extra vid varje transaktion. Börja med tio. Dela först när en siffra i rapporten är för grov för en fråga du verkligen ställde.\n\n## Ikon och färg\n\nBåda frivilliga. En kategori utan dem ritas ur sitt namn, varje gång i samma färg, så listan förblir läsbar ändå.\n\n> Att ta bort en kategori lämnar dess transaktioner kvar, utan kategori. Inget går förlorat, och i nästa rapport dyker de upp som oklassade."
+      },
+      "tags": {
+        "title": "Etiketter, mottagare och poster",
+        "summary": "Tre listor som fyller sig själva medan du skriver.",
+        "body": "Tre av formulärets fält för egna listor, och alla tre växer av att användas.\n\n---\n\n## Mottagare\n\nButiken eller personen. Skriven en gång, föreslagen sedan. Skärmen **Payees** visar vad var och en kostat dig och byter namn på en överallt på en gång.\n\n## Etiketter\n\nAllt en kategori inte svarar på: en semester, en renovering, personen du delar kostnader med. En transaktion bär flera. Skärmen **Tags** räknar hur ofta var och en används, och ett filter hittar dem.\n\n## Poster\n\nVad du faktiskt köpte. Skriv en du använt förut så fylls resten av transaktionen i från förra gången — belopp, konto, kategori och mottagare. Därför är posten värd att skriva.\n\n---\n\n> Inget av de tre är obligatoriskt. De finns för att den fjärde transaktionen av samma slag ska kosta två tryckningar i stället för sex."
+      },
+      "appearance": {
+        "title": "Så ställer du in utseendet",
+        "summary": "Tema, accent, mättnad, yta och färger som förblir läsbara.",
+        "body": "Allt om utseendet ligger under **Appearance**, och varje ändring syns direkt i förhandsvisningen ovanför reglagen.\n\n---\n\n## Tema\n\nLjust, mörkt eller det telefonen gör. Alla tre är ritade fullt ut: det mörka är inget filter över det ljusa.\n\n## Accent\n\nFjorton färger, eller din egen nyans från hjulet. Accenten avgör knappar, märken och ytornas underton.\n\n## Mättnad och yta\n\n- **Mättnad** — livlig, vanlig eller dämpad: hur högt färgerna talar.\n- **Yta** — tonad följer accentens nyans; monokrom behåller svart och grått och lämnar färg bara där den betyder något: belopp och reglage.\n\n## Färgseende\n\nDeuteranopi, protanopi, tritanopi och akromatopsi byter färgerna för inkomst, utgift och överföring mot en uppsättning som förblir urskiljbar. Akromatopsi tar bort färgen även från ytorna.\n\n## Textstorlek\n\nFöljer storleken i Androids tillgänglighetsinställningar, eller sätts här för sig.\n\n> Även flikarna längst ned går att ställa in: vilka fem skärmar som står där är ditt val."
+      },
+      "security": {
+        "title": "Så låser du allt",
+        "summary": "PIN, biometri, ett valv för nycklar och förseglade kopior.",
+        "body": "Säkerhet är en skärm, och den bär fyra olika saker.\n\n---\n\n## Applåset\n\nEn PIN-kod och, om du vill, telefonens biometri. Frågas vid öppning. Det hindrar den som håller din olåsta telefon från att läsa din bokföring.\n\n## Widgetlåset\n\nAtt lägga till en transaktion från startskärmen kan kräva PIN-koden först. Det går inte att slå på innan ett applås finns: det vore inget att fråga om.\n\n## Valvet\n\nAPI-nycklar och banktoken ligger inte i databasen. De bor i telefonens säkra lagring, och appen säger rakt ut när de är låsta i stället för att fallera på annat sätt.\n\n## Förseglade kopior\n\nEtt eget säkerhetskopielösenord, inte PIN-koden, krypterar varje kopia innan den lämnar appen. Sex siffror räcker för en telefon i fickan; en fil i ett moln kräver ett riktigt lösenord.\n\n---\n\n> Det finns varken konto eller server. Inget här skyddar data från oss, eftersom vi aldrig har dem: det skyddar en telefon och de filer den skriver."
+      }
+    }
   },
   "payees": {
     "new": "Ny vara",
@@ -931,22 +1146,22 @@
     "eraseAfter": "Radera efter felförsök"
   },
   "notifications": {
-    "title": "Notifications",
-    "hint": "What the app tells you, and where.",
-    "tabSystem": "Notifications",
-    "tabInApp": "In the app",
-    "budgetNear": "Budget nearly spent",
-    "budgetNearHint": "When a budget passes nine tenths of its limit.",
-    "budgetOver": "Budget overspent",
-    "budgetOverHint": "When a budget passes its limit.",
-    "recurringDue": "Recurring payment due",
-    "recurringDueHint": "Half a day before a payment you post by hand.",
-    "recurringDueBody": "{{name}} is due",
-    "vaultExpiry": "Key vault closing",
-    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
-    "systemHint": "Sent by Android, arrives with the app closed.",
-    "inAppHint": "Shown as a toast while the app is open.",
-    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+    "title": "Aviseringar",
+    "hint": "Vad appen meddelar dig, och var.",
+    "tabSystem": "Aviseringar",
+    "tabInApp": "I appen",
+    "budgetNear": "Budget nästan slut",
+    "budgetNearHint": "När en budget passerar nio tiondelar av sin gräns.",
+    "budgetOver": "Budget överskriden",
+    "budgetOverHint": "När en budget passerar sin gräns.",
+    "recurringDue": "Återkommande betalning förfaller",
+    "recurringDueHint": "En halv dag före en betalning du bokför manuellt.",
+    "recurringDueBody": "{{name}} förfaller",
+    "vaultExpiry": "Nyckelvalvet stängs",
+    "vaultExpiryHint": "Innan valvet glömmer din nyckel och frågar efter lösenordet igen.",
+    "systemHint": "Skickas av Android, kommer fram när appen är stängd.",
+    "inAppHint": "Visas som en notis medan appen är öppen.",
+    "permission": "Android har inte tillfrågats om behörighet än – det efterfrågas första gången något skickas."
   },
   "notices": {
     "title": "Bankaviseringar",
@@ -956,7 +1171,13 @@
     "learn": "Hitta min bank",
     "learningStop": "Sluta leta",
     "unknown": "Okända appar",
-    "mine": "Det här är min bank"
+    "mine": "Det här är min bank",
+    "synced": "Redan inläst från banken",
+    "apps": "Bankappar på den här telefonen",
+    "noApps": "Inga av bankerna vi läser är installerade",
+    "custom": "Anpassad",
+    "clearAll": "Rensa alla aviseringar",
+    "cleared": "Aviseringar rensade"
   },
   "cashFlow": {
     "title": "Kassaflöde",
@@ -964,5 +1185,12 @@
     "incoming": "In",
     "outgoing": "Ut",
     "net": "Netto"
+  },
+  "icons": {
+    "money": "Pengar",
+    "living": "Vardag",
+    "travel": "Resor",
+    "brands": "Varumärken",
+    "things": "Övrigt"
   }
 }
