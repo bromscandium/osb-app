@@ -46,6 +46,14 @@ const group = (
   return null;
 };
 
+const CARD_WORD =
+  /(?:картк\w*|карт\w*|card|kart\w*|karc\w*|kaart|carte|carta|tarjeta)\W{0,8}(?:\*{0,2})(\d{4})(?!\d)/iu;
+
+const MASKED = /[*•·]{1,4}\s?(\d{4})(?!\d)/u;
+
+export const cardIn = (text: string): string | null =>
+  CARD_WORD.exec(text)?.[1] ?? MASKED.exec(text)?.[1] ?? null;
+
 const against = (
   notice: Notice,
   template: NoticeTemplate,
@@ -67,7 +75,7 @@ const against = (
       template.defaultCurrency,
     ),
     merchant: group(found, pattern.merchant),
-    card: group(found, pattern.card),
+    card: group(found, pattern.card) ?? cardIn(body),
     occurredAt: notice.postedAt,
     source: body,
   };

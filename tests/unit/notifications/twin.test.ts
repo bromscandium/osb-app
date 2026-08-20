@@ -8,6 +8,7 @@ import {
   type SyncedRow,
 } from '@/features/notifications/domain/twin';
 import { toMicros } from '@/lib/money';
+import { cardIn } from '@/lib/providers/notices/parse';
 
 const notice: Movement = {
   amount: 342.6,
@@ -67,5 +68,22 @@ describe('a notice the bank has already told us about', () => {
     expect(twinOf(notice, others)?.id).toBe('from-the-bank');
     expect(twinOf(notice, others.slice(0, 2))).toBeNull();
     expect(twinOf(notice, [])).toBeNull();
+  });
+});
+
+describe('what the parser reads as a card', () => {
+  it('finds the digits after the word, wherever they sit in the line', () => {
+    expect(cardIn('Оплата 342.60 UAH. Silpo. Картка *1234')).toBe('1234');
+    expect(cardIn('Payment 12.50 EUR card 3344 Lidl')).toBe('3344');
+    expect(cardIn('Platba 20 CZK, karta ••7788')).toBe('7788');
+  });
+
+  it('finds a masked number with no word in front of it', () => {
+    expect(cardIn('Оплата 50 UAH •5678')).toBe('5678');
+  });
+
+  it('does not read a figure as a card', () => {
+    expect(cardIn('Оплата 1234 UAH в ATB')).toBeNull();
+    expect(cardIn('Залишок 5 120.00 UAH')).toBeNull();
   });
 });

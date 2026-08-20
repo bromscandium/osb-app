@@ -1,10 +1,11 @@
-import { and, eq, isNotNull, sql } from 'drizzle-orm';
+import { and, between, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 
 import { accounts, connections, db, transactions } from '@/lib/db';
 import { newId } from '@/lib/id';
 import type { ExternalTx } from '@/lib/providers/types';
 import type { RateTable } from '@/features/rates/domain/api';
 import { heldAmounts } from './transactions';
+import { TWIN_WINDOW_MS } from '@/features/notifications/domain/twin';
 
 export const connectionListQuery = () =>
   db
@@ -147,7 +148,36 @@ export interface RecordOutcome {
   written: number;
   skipped: number;
   unlinked: number;
+  adopted: number;
 }
+
+const alreadyWritten = async (
+  accountId: string,
+  entry: ExternalTx,
+): Promise<string | null> => {
+  const when = Date.parse(entry.occurredAt);
+  if (!Number.isFinite(when)) return null;
+
+  const [row] = await db
+    .select({ id: transactions.id })
+    .from(transactions)
+    .where(
+      and(
+        eq(transactions.accountId, accountId),
+        isNull(transactions.externalId),
+        eq(transactions.currency, entry.currency),
+        eq(transactions.amount, entry.amount),
+        between(
+          transactions.occurredAt,
+          new Date(when - TWIN_WINDOW_MS).toISOString(),
+          new Date(when + TWIN_WINDOW_MS).toISOString(),
+        ),
+      ),
+    )
+    .limit(1);
+
+  return row?.id ?? null;
+};
 
 const chargedRate = (entry: ExternalTx): number | null => {
   if (entry.accountAmount === undefined) return null;
@@ -166,7 +196,12 @@ export const recordExternal = async (
   table: RateTable | null,
   baseCurrency: string,
 ): Promise<RecordOutcome> => {
-  const outcome: RecordOutcome = { written: 0, skipped: 0, unlinked: 0 };
+  const outcome: RecordOutcome = {
+    written: 0,
+    skipped: 0,
+    unlinked: 0,
+    adopted: 0,
+  };
   const resolved = new Map<string, string | null>();
 
   for (const entry of incoming) {
@@ -181,6 +216,18 @@ export const recordExternal = async (
 
     if (!accountId) {
       outcome.unlinked += 1;
+      continue;
+    }
+
+    const mine = await alreadyWritten(accountId, entry);
+
+    if (mine) {
+      await db
+        .update(transactions)
+        .set({ externalId: entry.externalId, connectionId })
+        .where(eq(transactions.id, mine));
+
+      outcome.adopted += 1;
       continue;
     }
 
