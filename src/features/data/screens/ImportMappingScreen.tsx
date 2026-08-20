@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/Screen';
+import { Loader } from '@/components/feedback/Loader';
 import { Stack } from '@/components/layout/Stack';
 import { PickerSheet } from '@/components/choice/PickerSheet';
 import type { OptionSection } from '@/components/choice/OptionList';
@@ -34,6 +35,8 @@ import {
 import { useLiveData } from '@/hooks/useLiveData';
 import { useTheme } from '@/lib/theme';
 import { Icon } from '@/components/icons/Icon';
+import { EntityBadge } from '@/components/rows/EntityBadge';
+import { asIconName } from '@/components/icons/names';
 import {
   accountListQuery,
   accountTypeListQuery,
@@ -105,8 +108,49 @@ const ImportMappingScreen = () => {
   } as const;
 
   const stateMark = (kind: 'new' | 'existing' | 'skip') => (
-    <Icon name={MARKS[kind].icon} size={18} color={MARKS[kind].tint} />
+    <View
+      className="items-center justify-center rounded-full"
+      style={{
+        width: 22,
+        height: 22,
+        backgroundColor: `${MARKS[kind].tint}26`,
+      }}
+    >
+      <Icon name={MARKS[kind].icon} size={13} color={MARKS[kind].tint} />
+    </View>
   );
+
+  const ownMark = (name: string, icon: string | null, color: string | null) => (
+    <EntityBadge
+      name={name}
+      icon={asIconName(icon)}
+      color={color}
+      fallback="Wallet"
+      size={22}
+    />
+  );
+
+  const accountMark = (key: number) => {
+    const chosen = accountChoice(held, key);
+    if (chosen.kind !== 'existing') return stateMark(chosen.kind);
+
+    const mine = accounts.find((row) => row.id === chosen.id);
+
+    return mine
+      ? ownMark(mine.name, mine.icon, mine.color)
+      : stateMark('existing');
+  };
+
+  const typeMark = (key: number) => {
+    const chosen = typeChoice(held, key);
+    if (chosen.kind !== 'existing') return stateMark(chosen.kind);
+
+    const mine = types.find((row) => row.id === chosen.id);
+
+    return mine
+      ? ownMark(typeLabel(mine.name, t), mine.icon, null)
+      : stateMark('existing');
+  };
 
   const ready = heldAccounts !== undefined && heldTypes !== undefined;
   const held = plan ?? defaultPlan(preview, accounts, types);
@@ -219,6 +263,15 @@ const ImportMappingScreen = () => {
     }
   };
 
+  if (busy)
+    return (
+      <Screen back title={t('data.mapTitle')}>
+        <View className="flex-1 items-center justify-center">
+          <Loader />
+        </View>
+      </Screen>
+    );
+
   return (
     <Screen scroll back title={t('data.mapTitle')}>
       <Stack>
@@ -230,7 +283,7 @@ const ImportMappingScreen = () => {
             {group.type ? (
               <SelectRow
                 name={t('accounts.type')}
-                leading={stateMark(typeChoice(held, group.type.key).kind)}
+                leading={typeMark(group.type.key)}
                 trailing={typeName(group.type.key)}
                 onPress={() => {
                   if (ready && group.type)
@@ -244,7 +297,7 @@ const ImportMappingScreen = () => {
                 <SelectRow
                   name={account.name}
                   subtitle={`${account.currency} · ${account.transactions}`}
-                  leading={stateMark(accountChoice(held, account.key).kind)}
+                  leading={accountMark(account.key)}
                   trailing={accountName(account.key)}
                   onPress={() => {
                     if (!ready) return;
