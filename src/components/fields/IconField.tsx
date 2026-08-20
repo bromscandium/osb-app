@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
@@ -7,6 +8,8 @@ import type { IconName } from '@/components/icons/names';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SearchInput } from '@/components/choice/SearchInput';
+import { Segmented } from '@/components/choice/Segmented';
+import { groupedIcons, ungrouped } from '@/components/icons/groups';
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
 
@@ -29,15 +32,34 @@ export const IconField = ({
   color,
   onChange,
 }: Props) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
 
+  const groups = useMemo(() => {
+    const held = groupedIcons(options);
+    const rest = ungrouped(options);
+
+    return rest.length > 0
+      ? [
+          ...held,
+          { id: 'rest', labelKey: 'icons.things' as const, icons: rest },
+        ]
+      : held;
+  }, [options]);
+
+  const [group, setGroup] = useState(groups[0]?.id ?? '');
+
   const matching = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return options;
 
-    return options.filter((name) => name.toLowerCase().includes(needle));
-  }, [options, query]);
+    if (needle)
+      return options.filter((name) => name.toLowerCase().includes(needle));
+
+    const chosen = groups.find((one) => one.id === group) ?? groups[0];
+
+    return chosen?.icons ?? options;
+  }, [options, query, groups, group]);
 
   const readable = (name: string) => name.replace(/([a-z])([A-Z])/g, '$1 $2');
 
@@ -79,6 +101,19 @@ export const IconField = ({
             placeholder={searchPlaceholder}
           />
         </View>
+
+        {query.trim() || groups.length < 2 ? null : (
+          <View className="pb-3">
+            <Segmented
+              value={group}
+              onChange={setGroup}
+              options={groups.map((one) => ({
+                value: one.id,
+                label: t(one.labelKey),
+              }))}
+            />
+          </View>
+        )}
 
         <ScrollArea style={{ maxHeight: ICON_LIST_HEIGHT }}>
           <View className="flex-row flex-wrap justify-center gap-3">

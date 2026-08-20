@@ -761,7 +761,8 @@
     "mapNew": "新建",
     "mapSkip": "跳过",
     "mapChoose": "导入到",
-    "mapStart": "导入"
+    "mapStart": "导入",
+    "mapExisting": "已有"
   },
   "calendar": {
     "title": "日历",
@@ -1172,5 +1173,12 @@
     "incoming": "流入",
     "outgoing": "流出",
     "net": "净额"
+  },
+  "icons": {
+    "money": "资金",
+    "living": "日常",
+    "travel": "出行",
+    "brands": "品牌",
+    "things": "其他"
   }
 }

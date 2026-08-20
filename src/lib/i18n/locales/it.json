@@ -781,7 +781,8 @@
     "mapNew": "Nuovo",
     "mapSkip": "Salta",
     "mapChoose": "Dove",
-    "mapStart": "Importa"
+    "mapStart": "Importa",
+    "mapExisting": "Esistenti"
   },
   "calendar": {
     "title": "Calendario",
@@ -1196,5 +1197,12 @@
     "incoming": "Entrato",
     "outgoing": "Uscito",
     "net": "Netto"
+  },
+  "icons": {
+    "money": "Denaro",
+    "living": "Quotidiano",
+    "travel": "Viaggio",
+    "brands": "Marchi",
+    "things": "Altro"
   }
 }

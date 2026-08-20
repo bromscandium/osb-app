@@ -771,7 +771,8 @@
     "mapNew": "Nieuw",
     "mapSkip": "Overslaan",
     "mapChoose": "Waarheen",
-    "mapStart": "Importeren"
+    "mapStart": "Importeren",
+    "mapExisting": "Bestaand"
   },
   "calendar": {
     "title": "Agenda",
@@ -1184,5 +1185,12 @@
     "incoming": "Binnen",
     "outgoing": "Uit",
     "net": "Netto"
+  },
+  "icons": {
+    "money": "Geld",
+    "living": "Dagelijks",
+    "travel": "Reizen",
+    "brands": "Merken",
+    "things": "Overig"
   }
 }

@@ -781,7 +781,8 @@
     "mapNew": "Nou",
     "mapSkip": "Sari peste",
     "mapChoose": "Unde",
-    "mapStart": "Importă"
+    "mapStart": "Importă",
+    "mapExisting": "Existente"
   },
   "calendar": {
     "title": "Calendar",
@@ -1196,5 +1197,12 @@
     "incoming": "A intrat",
     "outgoing": "A ieșit",
     "net": "Net"
+  },
+  "icons": {
+    "money": "Bani",
+    "living": "Zi cu zi",
+    "travel": "Călătorii",
+    "brands": "Mărci",
+    "things": "Altele"
   }
 }

@@ -761,7 +761,8 @@
     "mapNew": "Mới",
     "mapSkip": "Bỏ qua",
     "mapChoose": "Vào đâu",
-    "mapStart": "Nhập"
+    "mapStart": "Nhập",
+    "mapExisting": "Hiện có"
   },
   "calendar": {
     "title": "Lịch",
@@ -1172,5 +1173,12 @@
     "incoming": "Vào",
     "outgoing": "Ra",
     "net": "Ròng"
+  },
+  "icons": {
+    "money": "Tiền",
+    "living": "Đời sống",
+    "travel": "Đi lại",
+    "brands": "Thương hiệu",
+    "things": "Khác"
   }
 }

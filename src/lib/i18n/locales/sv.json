@@ -771,7 +771,8 @@
     "mapNew": "Ny",
     "mapSkip": "Hoppa över",
     "mapChoose": "Vart",
-    "mapStart": "Importera"
+    "mapStart": "Importera",
+    "mapExisting": "Befintliga"
   },
   "calendar": {
     "title": "Kalender",
@@ -1184,5 +1185,12 @@
     "incoming": "In",
     "outgoing": "Ut",
     "net": "Netto"
+  },
+  "icons": {
+    "money": "Pengar",
+    "living": "Vardag",
+    "travel": "Resor",
+    "brands": "Varumärken",
+    "things": "Övrigt"
   }
 }

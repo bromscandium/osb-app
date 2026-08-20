@@ -87,17 +87,19 @@ const ImportMappingScreen = () => {
   const [picking, setPicking] = useState<Picking>(null);
   const [busy, setBusy] = useState(false);
 
-  const fresh = { icon: 'Save', tint: theme.income };
-  const gone = { icon: 'X', tint: theme.destructive };
+  const fresh = { icon: 'Save' as const, tint: theme.income };
+  const gone = { icon: 'X' as const, tint: theme.destructive };
+  const already = { icon: 'Check' as const, tint: theme.primary };
 
-  const stateMark = (kind: 'new' | 'existing' | 'skip') =>
-    kind === 'existing' ? null : (
-      <Icon
-        name={kind === 'skip' ? 'X' : 'Save'}
-        size={18}
-        color={kind === 'skip' ? theme.destructive : theme.income}
-      />
-    );
+  const MARKS = {
+    new: fresh,
+    existing: already,
+    skip: gone,
+  } as const;
+
+  const stateMark = (kind: 'new' | 'existing' | 'skip') => (
+    <Icon name={MARKS[kind].icon} size={18} color={MARKS[kind].tint} />
+  );
 
   const ready = heldAccounts !== undefined && heldTypes !== undefined;
   const held = plan ?? defaultPlan(preview, accounts, types);
@@ -127,7 +129,7 @@ const ImportMappingScreen = () => {
   ): readonly OptionSection<string>[] => [
     {
       key: 'ways',
-      title: t('data.mapChoose'),
+      title: t('data.mapNew'),
       data: [
         { value: NEW_CHOICE, label: t('data.mapNew'), ...fresh },
         { value: SKIP_CHOICE, label: t('data.mapSkip'), ...gone },
@@ -135,13 +137,14 @@ const ImportMappingScreen = () => {
     },
     {
       key: 'mine',
-      title: t('tabs.accounts'),
+      title: t('data.mapExisting'),
       data: accounts
         .filter((row) => row.currency === currency)
         .map((row) => ({
           value: row.id,
           label: row.name,
           hint: row.currency,
+          ...already,
         })),
     },
   ];
@@ -149,7 +152,7 @@ const ImportMappingScreen = () => {
   const typeSections: readonly OptionSection<string>[] = [
     {
       key: 'ways',
-      title: t('data.mapChoose'),
+      title: t('data.mapNew'),
       data: [
         { value: NEW_CHOICE, label: t('data.mapNew'), ...fresh },
         { value: SKIP_CHOICE, label: t('data.mapSkip'), ...gone },
@@ -157,10 +160,11 @@ const ImportMappingScreen = () => {
     },
     {
       key: 'mine',
-      title: t('accounts.typeTitle'),
+      title: t('data.mapExisting'),
       data: types.map((row) => ({
         value: row.id,
         label: typeLabel(row.name, t),
+        ...already,
       })),
     },
   ];

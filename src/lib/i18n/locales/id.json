@@ -761,7 +761,8 @@
     "mapNew": "Baru",
     "mapSkip": "Lewati",
     "mapChoose": "Ke mana",
-    "mapStart": "Impor"
+    "mapStart": "Impor",
+    "mapExisting": "Yang ada"
   },
   "calendar": {
     "title": "Kalender",
@@ -1172,5 +1173,12 @@
     "incoming": "Masuk",
     "outgoing": "Keluar",
     "net": "Bersih"
+  },
+  "icons": {
+    "money": "Uang",
+    "living": "Sehari-hari",
+    "travel": "Perjalanan",
+    "brands": "Merek",
+    "things": "Lainnya"
   }
 }

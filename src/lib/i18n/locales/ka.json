@@ -771,7 +771,8 @@
     "mapNew": "ახალი",
     "mapSkip": "გამოტოვება",
     "mapChoose": "სად",
-    "mapStart": "იმპორტი"
+    "mapStart": "იმპორტი",
+    "mapExisting": "არსებული"
   },
   "calendar": {
     "title": "კალენდარი",
@@ -1184,5 +1185,12 @@
     "incoming": "შემოვიდა",
     "outgoing": "გავიდა",
     "net": "სულ"
+  },
+  "icons": {
+    "money": "ფული",
+    "living": "ყოფა",
+    "travel": "მგზავრობა",
+    "brands": "ბრენდები",
+    "things": "სხვა"
   }
 }

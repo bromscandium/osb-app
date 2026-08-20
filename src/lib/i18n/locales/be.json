@@ -791,7 +791,8 @@
     "mapNew": "Новы",
     "mapSkip": "Прапусціць",
     "mapChoose": "Куды",
-    "mapStart": "Імпартаваць"
+    "mapStart": "Імпартаваць",
+    "mapExisting": "Наяўныя"
   },
   "calendar": {
     "title": "Каляндар",
@@ -1208,5 +1209,12 @@
     "incoming": "Прыйшло",
     "outgoing": "Пайшло",
     "net": "Разам"
+  },
+  "icons": {
+    "money": "Грошы",
+    "living": "Побыт",
+    "travel": "Дарога",
+    "brands": "Брэнды",
+    "things": "Іншае"
   }
 }

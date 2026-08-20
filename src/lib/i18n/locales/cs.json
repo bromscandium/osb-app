@@ -791,7 +791,8 @@
     "mapNew": "Nový",
     "mapSkip": "Vynechat",
     "mapChoose": "Kam",
-    "mapStart": "Importovat"
+    "mapStart": "Importovat",
+    "mapExisting": "Existující"
   },
   "calendar": {
     "title": "Kalendář",
@@ -1208,5 +1209,12 @@
     "incoming": "Přišlo",
     "outgoing": "Odešlo",
     "net": "Celkem"
+  },
+  "icons": {
+    "money": "Peníze",
+    "living": "Domácnost",
+    "travel": "Cesty",
+    "brands": "Značky",
+    "things": "Ostatní"
   }
 }

@@ -771,7 +771,8 @@
     "mapNew": "Νέο",
     "mapSkip": "Παράλειψη",
     "mapChoose": "Πού",
-    "mapStart": "Εισαγωγή"
+    "mapStart": "Εισαγωγή",
+    "mapExisting": "Υπάρχοντα"
   },
   "calendar": {
     "title": "Ημερολόγιο",
@@ -1184,5 +1185,12 @@
     "incoming": "Μπήκαν",
     "outgoing": "Βγήκαν",
     "net": "Σύνολο"
+  },
+  "icons": {
+    "money": "Χρήματα",
+    "living": "Καθημερινά",
+    "travel": "Ταξίδι",
+    "brands": "Μάρκες",
+    "things": "Άλλα"
   }
 }

@@ -761,7 +761,8 @@
     "mapNew": "新規",
     "mapSkip": "取り込まない",
     "mapChoose": "取り込み先",
-    "mapStart": "取り込む"
+    "mapStart": "取り込む",
+    "mapExisting": "既存"
   },
   "calendar": {
     "title": "カレンダー",
@@ -1172,5 +1173,12 @@
     "incoming": "入った",
     "outgoing": "出た",
     "net": "差引"
+  },
+  "icons": {
+    "money": "お金",
+    "living": "暮らし",
+    "travel": "移動",
+    "brands": "ブランド",
+    "things": "その他"
   }
 }

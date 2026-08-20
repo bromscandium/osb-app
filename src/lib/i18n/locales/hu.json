@@ -771,7 +771,8 @@
     "mapNew": "Új",
     "mapSkip": "Kihagyás",
     "mapChoose": "Hová",
-    "mapStart": "Importálás"
+    "mapStart": "Importálás",
+    "mapExisting": "Meglévő"
   },
   "calendar": {
     "title": "Naptár",
@@ -1184,5 +1185,12 @@
     "incoming": "Bejött",
     "outgoing": "Kiment",
     "net": "Egyenleg"
+  },
+  "icons": {
+    "money": "Pénz",
+    "living": "Mindennapok",
+    "travel": "Utazás",
+    "brands": "Márkák",
+    "things": "Egyéb"
   }
 }

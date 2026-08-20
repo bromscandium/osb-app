@@ -771,7 +771,8 @@
     "mapNew": "Yeni",
     "mapSkip": "Atla",
     "mapChoose": "Nereye",
-    "mapStart": "İçe aktar"
+    "mapStart": "İçe aktar",
+    "mapExisting": "Mevcut"
   },
   "calendar": {
     "title": "Takvim",
@@ -1184,5 +1185,12 @@
     "incoming": "Giren",
     "outgoing": "Çıkan",
     "net": "Net"
+  },
+  "icons": {
+    "money": "Para",
+    "living": "Gündelik",
+    "travel": "Yolculuk",
+    "brands": "Markalar",
+    "things": "Diğer"
   }
 }

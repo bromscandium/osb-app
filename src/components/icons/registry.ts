@@ -105,6 +105,11 @@ import { Dropbox } from './brands/Dropbox';
 import { GoogleDrive } from './brands/GoogleDrive';
 import { Monobank } from './brands/Monobank';
 import { OneDrive } from './brands/OneDrive';
+import { Revolut } from './brands/Revolut';
+import { N26 } from './brands/N26';
+import { PayPal } from './brands/PayPal';
+import { Wise } from './brands/Wise';
+import { Coinbase } from './brands/Coinbase';
 import type { IconName } from './names';
 
 export type IconComponent = LucideIcon | typeof Binance;
@@ -115,6 +120,11 @@ export const ICONS = {
   GoogleDrive,
   Dropbox,
   OneDrive,
+  Revolut,
+  N26,
+  PayPal,
+  Wise,
+  Coinbase,
   ArrowDownLeft,
   Cloud,
   KeyRound,

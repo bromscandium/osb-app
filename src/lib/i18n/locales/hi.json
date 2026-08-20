@@ -771,7 +771,8 @@
     "mapNew": "नया",
     "mapSkip": "छोड़ें",
     "mapChoose": "कहाँ",
-    "mapStart": "आयात करें"
+    "mapStart": "आयात करें",
+    "mapExisting": "मौजूदा"
   },
   "calendar": {
     "title": "कैलेंडर",
@@ -1184,5 +1185,12 @@
     "incoming": "आया",
     "outgoing": "गया",
     "net": "शुद्ध"
+  },
+  "icons": {
+    "money": "पैसा",
+    "living": "रोज़मर्रा",
+    "travel": "यात्रा",
+    "brands": "ब्रांड",
+    "things": "अन्य"
   }
 }

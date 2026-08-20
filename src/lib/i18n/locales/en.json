@@ -771,7 +771,8 @@
     "mapNew": "New",
     "mapSkip": "Skip",
     "mapChoose": "Where to",
-    "mapStart": "Import"
+    "mapStart": "Import",
+    "mapExisting": "Existing"
   },
   "calendar": {
     "title": "Calendar",
@@ -1184,5 +1185,12 @@
     "incoming": "Came in",
     "outgoing": "Went out",
     "net": "Net"
+  },
+  "icons": {
+    "money": "Money",
+    "living": "Living",
+    "travel": "Travel",
+    "brands": "Brands",
+    "things": "Other"
   }
 }
