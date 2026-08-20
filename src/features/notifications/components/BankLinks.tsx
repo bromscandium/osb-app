@@ -81,7 +81,13 @@ export const BankLinks = ({ holds }: Props) => {
   };
 
   return (
-    <Section title={t('notices.apps')}>
+    <Section
+      title={
+        holds === 'crypto'
+          ? t('connections.cryptosTab')
+          : t('connections.banksTab')
+      }
+    >
       {mine.length === 0 ? (
         <Text variant="caption">{t('notices.noApps')}</Text>
       ) : (
