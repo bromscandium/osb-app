@@ -2,9 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { Field } from '@/components/fields/Field';
+import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Text } from '@/components/ui/Text';
 import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import type { Suggestion } from '../domain/suggestions';
+
+const SUGGESTION_BOX_HEIGHT = 200;
 
 interface Props {
   value: string;
@@ -34,7 +37,10 @@ export const TransactionItemField = ({
       />
 
       {suggestions.length > 0 ? (
-        <View className="overflow-hidden rounded-lg border border-border">
+        <ScrollArea
+          style={{ maxHeight: SUGGESTION_BOX_HEIGHT }}
+          className="overflow-hidden rounded-lg border border-border"
+        >
           {suggestions.map((suggestion, at) => (
             <Pressable
               key={suggestion.name}
@@ -57,7 +63,7 @@ export const TransactionItemField = ({
               </Text>
             </Pressable>
           ))}
-        </View>
+        </ScrollArea>
       ) : null}
     </View>
   );

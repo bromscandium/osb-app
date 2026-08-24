@@ -21,7 +21,7 @@ export interface Suggestion {
   lastAt: string;
 }
 
-export const MOST_SUGGESTIONS = 4;
+export const MOST_SUGGESTIONS = 20;
 const SHORTEST = 2;
 
 const fold = (text: string): string => text.trim().toLocaleLowerCase();

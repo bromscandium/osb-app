@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
 import {
+  MOST_SUGGESTIONS,
   suggestionsFor,
   type PastTransaction,
 } from '@/features/transactions/domain/suggestions';
@@ -64,11 +65,19 @@ describe('suggesting an item that was written before', () => {
     expect(suggestionsFor('sil', [row({ payeeName: null })])).toEqual([]);
   });
 
-  it('offers no more than a short list', () => {
+  it('offers a list worth scrolling but not an endless one', () => {
     const many = Array.from({ length: 12 }, (_, at) =>
       row({ payeeName: `Shop ${at}` }),
     );
 
-    expect(suggestionsFor('shop', many)).toHaveLength(4);
+    expect(suggestionsFor('shop', many)).toHaveLength(12);
+  });
+
+  it('stops well short of the whole ledger', () => {
+    const crowd = Array.from({ length: 200 }, (_, at) =>
+      row({ payeeName: `Shop ${at}` }),
+    );
+
+    expect(suggestionsFor('shop', crowd)).toHaveLength(MOST_SUGGESTIONS);
   });
 });
