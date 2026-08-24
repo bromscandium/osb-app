@@ -28,6 +28,7 @@ export const connectionListQuery = () =>
       institutionId: connections.institutionId,
       label: connections.label,
       lastSyncedAt: connections.lastSyncedAt,
+      lastCheckedAt: connections.lastCheckedAt,
       writeAs: connections.writeAs,
       enabled: connections.enabled,
       accountCount: sql<number>`(
@@ -72,11 +73,15 @@ export const connectionForInstitution = async (
 
 export const markConnectionSynced = (
   id: string,
-  at: string,
+  checkedAt: string,
+  cursor: string | null,
 ): Promise<unknown> =>
   db
     .update(connections)
-    .set({ lastSyncedAt: at })
+    .set({
+      lastCheckedAt: checkedAt,
+      ...(cursor === null ? {} : { lastSyncedAt: cursor }),
+    })
     .where(eq(connections.id, id));
 
 export const setConnectionWriteAs = (
@@ -316,7 +321,7 @@ export const recordExternal = async (
         ...values,
         ...(await heldAmounts(values, table, baseCurrency)),
         payeeId,
-        status: writeAs,
+        status: entry.pending ? 'draft' : writeAs,
         source: 'provider',
         externalId: entry.externalId,
         connectionId,

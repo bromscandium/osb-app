@@ -247,3 +247,54 @@ describe('what the account was actually charged', () => {
     expect(row?.accountAmount).toBeUndefined();
   });
 });
+
+describe('what a statement line carries beyond the amount', () => {
+  const spend = {
+    id: 'tx-9',
+    time: 1_770_000_000,
+    description: 'SILPO',
+    mcc: 5411,
+    hold: false,
+    amount: -25_000,
+    operationAmount: -25_000,
+    currencyCode: 980,
+    balance: 100_000,
+    counterName: 'Silpo',
+    comment: 'lunch',
+  };
+
+  it('carries the merchant category code', () => {
+    expect(readStatement([spend], 'acc-1', 'UAH')[0]?.mcc).toBe(5411);
+  });
+
+  it('falls back to the original code when the stated one is masked', () => {
+    const masked = { ...spend, mcc: 0, originalMcc: 5812 };
+
+    expect(readStatement([masked], 'acc-1', 'UAH')[0]?.mcc).toBe(5812);
+  });
+
+  it('falls back when the stated code is missing altogether', () => {
+    const bare = { ...spend, mcc: undefined };
+
+    expect(
+      readStatement([{ ...bare, originalMcc: 5411 }], 'acc-1', 'UAH')[0]?.mcc,
+    ).toBe(5411);
+  });
+
+  it('names the shop as the merchant, not as the note', () => {
+    const [tx] = readStatement([spend], 'acc-1', 'UAH');
+
+    expect(tx?.merchant).toBe('Silpo');
+    expect(tx?.comment).toBe('lunch');
+  });
+
+  it('marks a held operation as pending', () => {
+    const held = { ...spend, hold: true };
+
+    expect(readStatement([held], 'acc-1', 'UAH')[0]?.pending).toBe(true);
+  });
+
+  it('leaves a settled operation unmarked', () => {
+    expect(readStatement([spend], 'acc-1', 'UAH')[0]?.pending).toBeUndefined();
+  });
+});

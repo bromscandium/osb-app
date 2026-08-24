@@ -41,6 +41,7 @@ export interface ConnectionRow {
   institutionId: string;
   label: string;
   lastSyncedAt: string | null;
+  lastCheckedAt: string | null;
   writeAs: AutoStatus;
   enabled: boolean;
 }
@@ -121,8 +122,8 @@ export const ConnectionCard = ({ connection }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [connection.id]);
 
-  const when = connection.lastSyncedAt
-    ? new Date(connection.lastSyncedAt).toLocaleString(i18n.language)
+  const when = connection.lastCheckedAt
+    ? new Date(connection.lastCheckedAt).toLocaleString(i18n.language)
     : null;
 
   const linkedFor = (externalId: string) =>

@@ -9,6 +9,7 @@ import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
+import { DraftChip } from '@/features/transactions/components/DraftChip';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { tabTitleKey } from '@/config/tab-config';
@@ -21,11 +22,13 @@ import {
   isFilterActive,
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
+import { useLiveData } from '@/hooks/useLiveData';
 import { useTransactionPage } from '../hooks/useTransactionPage';
 import { SelectionActions, SelectionCount } from '../components/Selection';
 import { choosing, isChosen, toggled, withAll } from '../domain/selection';
 import {
   deleteTransaction,
+  draftCountQuery,
   duplicateTransaction,
 } from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
@@ -49,6 +52,11 @@ const TransactionsScreen = () => {
   const [chosen, setChosen] = useState<string[]>([]);
   const [working, setWorking] = useState(false);
   const [removing, setRemoving] = useState(false);
+
+  const { data: drafts } = useLiveData(
+    () => draftCountQuery(),
+    ['transactions'],
+  );
 
   const act = async (task: (id: string) => Promise<unknown>, done: string) => {
     setWorking(true);
@@ -131,7 +139,9 @@ const TransactionsScreen = () => {
             onDelete={() => setRemoving(true)}
             onClear={() => setChosen([])}
           />
-        ) : null
+        ) : (
+          <DraftChip count={drafts?.[0]?.total ?? 0} />
+        )
       }
       headerBelow={
         choosing(chosen) ? <SelectionCount count={chosen.length} /> : null

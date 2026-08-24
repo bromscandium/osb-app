@@ -13,6 +13,7 @@ export const connections = sqliteTable(
     institutionId: text('institution_id').notNull().default(''),
     label: text('label').notNull(),
     lastSyncedAt: text('last_synced_at'),
+    lastCheckedAt: text('last_checked_at'),
     writeAs: text('write_as').$type<AutoStatus>().notNull().default('draft'),
     enabled: integer('enabled', { mode: 'boolean' }).notNull().default(true),
     createdAt: createdAt(),

@@ -38,6 +38,8 @@ export interface MonobankStatementRow {
   comment?: unknown;
   counterName?: unknown;
   mcc?: unknown;
+  originalMcc?: unknown;
+  hold?: unknown;
 }
 
 const text = (value: unknown): string | null =>
@@ -111,7 +113,10 @@ export const readStatement = (
     const balance = number(entry.balance);
     const merchant = text(entry.counterName) ?? text(entry.description);
     const comment = text(entry.comment);
-    const mcc = number(entry.mcc);
+    const stated = number(entry.mcc);
+    const mcc =
+      stated === null || stated === 0 ? number(entry.originalMcc) : stated;
+    const pending = entry.hold === true;
 
     return [
       {
@@ -127,6 +132,7 @@ export const readStatement = (
         ...(merchant ? { merchant } : {}),
         ...(comment ? { comment } : {}),
         ...(mcc === null ? {} : { mcc }),
+        ...(pending ? { pending } : {}),
         ...(balance === null
           ? {}
           : { balanceAfter: fromMinorUnits(balance, accountCurrency) }),

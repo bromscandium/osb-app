@@ -498,3 +498,9 @@ export const syncedSinceQuery = (since: string) =>
     )
     .orderBy(desc(transactions.occurredAt))
     .limit(200);
+
+export const draftCountQuery = () =>
+  db
+    .select({ total: sql<number>`count(*)` })
+    .from(transactions)
+    .where(eq(transactions.status, 'draft'));

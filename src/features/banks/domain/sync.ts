@@ -7,7 +7,7 @@ import type {
   ProviderResult,
 } from '@/lib/providers/types';
 import { providerById } from '@/lib/providers/registry';
-import { rangeSince } from './range';
+import { newestOf, rangeSince } from './range';
 import {
   linkedAccountsQuery,
   markConnectionSynced,
@@ -83,7 +83,15 @@ export const syncConnection = async (
     settings.writeAs,
   );
 
-  await markConnectionSynced(settings.connectionId, settings.now.toISOString());
+  const newest = newestOf(
+    [...collected.values()].map((entry) => entry.occurredAt),
+  );
+
+  await markConnectionSynced(
+    settings.connectionId,
+    settings.now.toISOString(),
+    newest,
+  );
 
   return { ok: true, outcome };
 };

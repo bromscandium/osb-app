@@ -37,6 +37,7 @@ export interface ExternalTx {
   merchant?: string;
   mcc?: number;
   comment?: string;
+  pending?: boolean;
   balanceAfter?: Micros;
   raw: unknown;
 }
