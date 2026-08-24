@@ -678,7 +678,10 @@
     "backupSealing": "Zapečatené zálohy",
     "backupSealingHint": "Vyžiadať heslo pri každom vytvorení kópie. Bez neho zostane kópia nechránená.",
     "checking": "Kontrola…",
-    "secretSaved": "Zámka je zapnutá"
+    "secretSaved": "Zámka je zapnutá",
+    "autoUnlock": "Odomknúť hneď po zadaní PIN",
+    "autoUnlockHint": "Bez toho sa PIN overí po stlačení Prihlásiť.",
+    "logIn": "Prihlásiť"
   },
   "settings": {
     "title": "Nastavenia",

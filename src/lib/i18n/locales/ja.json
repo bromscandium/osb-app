@@ -651,7 +651,10 @@
     "backupSealing": "バックアップの暗号化",
     "backupSealingHint": "バックアップ作成時にパスワードを要求します。なしの場合、コピーは暗号化されません。",
     "checking": "確認中…",
-    "secretSaved": "アプリロックが有効になりました"
+    "secretSaved": "アプリロックが有効になりました",
+    "autoUnlock": "PINの入力が終わり次第ロックを解除",
+    "autoUnlockHint": "これがないと、PINは「ログイン」を押したときに確認されます。",
+    "logIn": "ログイン"
   },
   "settings": {
     "title": "設定",

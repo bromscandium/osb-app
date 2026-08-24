@@ -669,7 +669,10 @@
     "backupSealing": "Sauvegardes chiffrées",
     "backupSealingHint": "Demander un mot de passe lors de chaque création de copie. Sans cela, la copie n'est pas protégée.",
     "checking": "Vérification…",
-    "secretSaved": "Le verrouillage est activé"
+    "secretSaved": "Le verrouillage est activé",
+    "autoUnlock": "Déverrouiller dès que le code est complet",
+    "autoUnlockHint": "Sans cela, le code est vérifié quand vous appuyez sur Se connecter.",
+    "logIn": "Se connecter"
   },
   "settings": {
     "title": "Réglages",

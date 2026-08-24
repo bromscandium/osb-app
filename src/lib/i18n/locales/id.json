@@ -651,7 +651,10 @@
     "backupSealing": "Cadangan tersegel",
     "backupSealingHint": "Minta kata sandi setiap kali salinan dibuat. Tanpa kata sandi, salinan tidak aman.",
     "checking": "Memeriksa…",
-    "secretSaved": "Kunci aplikasi aktif"
+    "secretSaved": "Kunci aplikasi aktif",
+    "autoUnlock": "Buka begitu PIN lengkap",
+    "autoUnlockHint": "Tanpa ini, PIN diperiksa saat Anda menekan Masuk.",
+    "logIn": "Masuk"
   },
   "settings": {
     "title": "Pengaturan",

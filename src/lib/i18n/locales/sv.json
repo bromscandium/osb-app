@@ -660,7 +660,10 @@
     "backupSealing": "Förseglade säkerhetskopior",
     "backupSealingHint": "Fråga efter ett lösenord när en kopia skapas. Utan det är kopian öppen.",
     "checking": "Kontrollerar…",
-    "secretSaved": "Applåset är på"
+    "secretSaved": "Applåset är på",
+    "autoUnlock": "Lås upp så snart koden är komplett",
+    "autoUnlockHint": "Utan detta kontrolleras koden när du trycker på Logga in.",
+    "logIn": "Logga in"
   },
   "settings": {
     "title": "Inställningar",

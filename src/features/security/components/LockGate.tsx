@@ -67,7 +67,7 @@ export const LockGate = ({ children }: Props) => {
     const next = pressed(secret, key);
     setSecret(next);
 
-    if (readyToSubmit(next, settings.length)) {
+    if (settings.autoUnlock && readyToSubmit(next, settings.length)) {
       void submit(next);
     }
   };
@@ -131,15 +131,13 @@ export const LockGate = ({ children }: Props) => {
                   onKey={press}
                 />
 
-                {settings.length === null ? (
-                  <Button
-                    label={t('security.unlock')}
-                    disabled={
-                      wait > 0 || busy || secret.length < minimumLength('pin')
-                    }
-                    onPress={() => void submit(secret)}
-                  />
-                ) : null}
+                <Button
+                  label={t('security.logIn')}
+                  disabled={
+                    wait > 0 || busy || secret.length < minimumLength('pin')
+                  }
+                  onPress={() => void submit(secret)}
+                />
               </>
             ) : (
               <>

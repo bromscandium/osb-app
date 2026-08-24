@@ -660,7 +660,10 @@
     "backupSealing": "Sealed backups",
     "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
     "checking": "Checking…",
-    "secretSaved": "App lock is on"
+    "secretSaved": "App lock is on",
+    "autoUnlock": "Unlock as soon as the PIN is complete",
+    "autoUnlockHint": "Without it, the PIN is checked when you press Log in.",
+    "logIn": "Log in"
   },
   "settings": {
     "title": "Settings",

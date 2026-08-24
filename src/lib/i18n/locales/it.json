@@ -669,7 +669,10 @@
     "backupSealing": "Backup protetti",
     "backupSealingHint": "Richiedi una password alla creazione di ogni copia. Senza di essa la copia risulta non protetta.",
     "checking": "Verifica in corso…",
-    "secretSaved": "Il blocco è attivo"
+    "secretSaved": "Il blocco è attivo",
+    "autoUnlock": "Sblocca appena il PIN è completo",
+    "autoUnlockHint": "Senza, il PIN viene verificato premendo Accedi.",
+    "logIn": "Accedi"
   },
   "settings": {
     "title": "Impostazioni",

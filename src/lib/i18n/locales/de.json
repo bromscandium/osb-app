@@ -660,7 +660,10 @@
     "backupSealing": "Versiegelte Backups",
     "backupSealingHint": "Bei jeder Sicherung nach einem Passwort fragen. Ohne Passwort ist die Kopie ungeschützt.",
     "checking": "Wird überprüft…",
-    "secretSaved": "App-Sperre ist aktiv"
+    "secretSaved": "App-Sperre ist aktiv",
+    "autoUnlock": "Entsperren, sobald die PIN vollständig ist",
+    "autoUnlockHint": "Ohne dies wird die PIN erst beim Antippen von Anmelden geprüft.",
+    "logIn": "Anmelden"
   },
   "settings": {
     "title": "Einstellungen",

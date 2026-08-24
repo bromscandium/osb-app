@@ -669,7 +669,10 @@
     "backupSealing": "C copii securizate",
     "backupSealingHint": "Solicită o parolă la fiecare creare de copie. Fără ea, copia rămâne neprotejată.",
     "checking": "Se verifică…",
-    "secretSaved": "Blocarea este activată"
+    "secretSaved": "Blocarea este activată",
+    "autoUnlock": "Deblochează imediat ce PIN-ul este complet",
+    "autoUnlockHint": "Fără asta, PIN-ul este verificat când apeși Autentificare.",
+    "logIn": "Autentificare"
   },
   "settings": {
     "title": "Setări",

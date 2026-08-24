@@ -651,7 +651,10 @@
     "backupSealing": "Niêm phong bản sao lưu",
     "backupSealingHint": "Yêu cầu mật khẩu mỗi khi tạo bản sao. Nếu không, bản sao sẽ ở dạng mở.",
     "checking": "Đang kiểm tra…",
-    "secretSaved": "Đã bật khóa ứng dụng"
+    "secretSaved": "Đã bật khóa ứng dụng",
+    "autoUnlock": "Mở khóa ngay khi nhập đủ mã PIN",
+    "autoUnlockHint": "Không bật thì mã PIN được kiểm tra khi bạn nhấn Đăng nhập.",
+    "logIn": "Đăng nhập"
   },
   "settings": {
     "title": "Cài đặt",

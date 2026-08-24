@@ -669,7 +669,10 @@
     "backupSealing": "Cópias protegidas",
     "backupSealingHint": "Pedir uma palavra-passe sempre que for feita uma cópia. Sem ela, a cópia fica vulnerável.",
     "checking": "A verificar…",
-    "secretSaved": "O bloqueio está ativo"
+    "secretSaved": "O bloqueio está ativo",
+    "autoUnlock": "Desbloquear assim que o PIN estiver completo",
+    "autoUnlockHint": "Sem isto, o PIN é verificado ao tocar em Entrar.",
+    "logIn": "Entrar"
   },
   "settings": {
     "title": "Definições",

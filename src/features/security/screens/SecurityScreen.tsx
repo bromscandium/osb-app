@@ -16,6 +16,7 @@ import {
   getLockSettings,
   setBiometricsEnabled,
   setScreenshots,
+  setAutoUnlock,
   setWidgetLock,
 } from '@/features/security/domain/lock';
 import { securityToggles } from '@/features/security/domain/toggles';
@@ -28,6 +29,7 @@ import { sealsBackups, setSealsBackups } from '@/features/data/domain/sealing';
 const SETTERS = {
   biometrics: setBiometricsEnabled,
   widgetLock: setWidgetLock,
+  autoUnlock: setAutoUnlock,
   screenshots: (value: boolean) => setScreenshots(value ? 'allow' : 'block'),
 } as const;
 

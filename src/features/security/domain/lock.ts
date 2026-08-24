@@ -26,6 +26,7 @@ const KEYS = {
   lockEnabled: 'security.lockEnabled',
   biometrics: 'security.biometricsEnabled',
   widgetLock: 'security.widgetLock',
+  autoUnlock: 'security.autoUnlock',
   wipeOnFailures: 'security.wipeOnFailures',
   wipeAfter: 'security.wipeAfter',
   failures: 'security.failedAttempts',
@@ -38,6 +39,7 @@ export interface LockSettings {
   lockEnabled: boolean;
   biometricsEnabled: boolean;
   widgetLock: boolean;
+  autoUnlock: boolean;
   hasSecret: boolean;
   kind: SecretKind | null;
   length: number | null;
@@ -120,6 +122,7 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     lockEnabled,
     biometricsEnabled,
     widgetLock,
+    autoUnlock,
     secret,
     kind,
     shots,
@@ -128,6 +131,7 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     readFlag(KEYS.lockEnabled),
     readFlag(KEYS.biometrics),
     readFlag(KEYS.widgetLock),
+    readFlag(KEYS.autoUnlock),
     readSecret(KEYS.secret),
     readSecret(KEYS.kind),
     readSecret(KEYS.screenshots),
@@ -141,6 +145,7 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     lockEnabled,
     biometricsEnabled,
     widgetLock,
+    autoUnlock,
     hasSecret,
     kind: kind === 'pin' || kind === 'password' ? kind : null,
     length: Number.isFinite(Number(length)) && length ? Number(length) : null,
@@ -254,6 +259,9 @@ export const setBiometricsEnabled = (value: boolean): Promise<void> =>
 
 export const setWidgetLock = (value: boolean): Promise<void> =>
   writeFlag(KEYS.widgetLock, value);
+
+export const setAutoUnlock = (value: boolean): Promise<void> =>
+  writeFlag(KEYS.autoUnlock, value);
 
 export const authenticate = async (reason: string): Promise<boolean> => {
   const { available, enrolled } = await getBiometricSupport();

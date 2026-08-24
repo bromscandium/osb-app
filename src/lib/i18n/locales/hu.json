@@ -660,7 +660,10 @@
     "backupSealing": "Biztonsági mentés zárolása",
     "backupSealingHint": "Jelszó kérése minden másolat készítésekor. Nélküle a másolat nyitott marad.",
     "checking": "Ellenőrzés…",
-    "secretSaved": "Az alkalmazászár bekapcsolva"
+    "secretSaved": "Az alkalmazászár bekapcsolva",
+    "autoUnlock": "Feloldás, amint a PIN teljes",
+    "autoUnlockHint": "Enélkül a PIN a Belépés megnyomásakor ellenőrződik.",
+    "logIn": "Belépés"
   },
   "settings": {
     "title": "Beállítások",

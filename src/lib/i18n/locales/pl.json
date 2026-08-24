@@ -678,7 +678,10 @@
     "backupSealing": "Zabezpieczone kopie zapasowe",
     "backupSealingHint": "Wymagaj hasła przy tworzeniu każdej kopii. Bez niego kopia nie jest szyfrowana.",
     "checking": "Sprawdzanie…",
-    "secretSaved": "Blokada jest włączona"
+    "secretSaved": "Blokada jest włączona",
+    "autoUnlock": "Odblokuj, gdy PIN będzie kompletny",
+    "autoUnlockHint": "Bez tego PIN jest sprawdzany po naciśnięciu Zaloguj.",
+    "logIn": "Zaloguj"
   },
   "settings": {
     "title": "Ustawienia",

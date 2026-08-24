@@ -651,7 +651,10 @@
     "backupSealing": "백업 암호화",
     "backupSealingHint": "사본을 만들 때마다 비밀번호를 요구합니다. 비밀번호가 없으면 사본이 그대로 노출됩니다.",
     "checking": "확인 중…",
-    "secretSaved": "앱 잠금이 켜졌습니다"
+    "secretSaved": "앱 잠금이 켜졌습니다",
+    "autoUnlock": "PIN 입력이 끝나면 바로 잠금 해제",
+    "autoUnlockHint": "끄면 로그인을 눌렀을 때 PIN을 확인합니다.",
+    "logIn": "로그인"
   },
   "settings": {
     "title": "설정",

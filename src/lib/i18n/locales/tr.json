@@ -660,7 +660,10 @@
     "backupSealing": "Korumalı yedekler",
     "backupSealingHint": "Her kopya oluşturulduğunda bir parola iste. Parola olmazsa kopya korumasız kalır.",
     "checking": "Kontrol ediliyor…",
-    "secretSaved": "Uygulama kilidi açık"
+    "secretSaved": "Uygulama kilidi açık",
+    "autoUnlock": "PIN tamamlanınca hemen aç",
+    "autoUnlockHint": "Bu kapalıyken PIN, Giriş yap düğmesine basınca doğrulanır.",
+    "logIn": "Giriş yap"
   },
   "settings": {
     "title": "Ayarlar",
