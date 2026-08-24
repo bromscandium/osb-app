@@ -59,6 +59,7 @@
       "income": "収入",
       "transfer": "振替",
       "opening": "期首残高",
+      "correction": "調整",
       "label": "種類",
       "title": "種類"
     },
@@ -210,7 +211,10 @@
     "typeDeleteHint": "この種別は完全に消えます。",
     "typeMoveHint": "この種別の口座は別の種別へ移り、種別は消えます。",
     "typeInUse": "口座の移動先がありません",
-    "typeTitle": "口座の種別"
+    "typeTitle": "口座の種別",
+    "correction": "調整",
+    "actualBalance": "実際の残高",
+    "difference": "差額"
   },
   "budgets": {
     "title": "予算",

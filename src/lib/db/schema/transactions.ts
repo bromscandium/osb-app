@@ -21,6 +21,7 @@ export const transactionTypes = [
   'income',
   'transfer',
   'opening',
+  'correction',
 ] as const;
 export type TransactionType = (typeof transactionTypes)[number];
 

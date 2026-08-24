@@ -109,3 +109,46 @@ describe('a bank connection', () => {
     expect(row.write_as).toBe('draft');
   });
 });
+
+describe('a correction', () => {
+  it('counts towards the balance', async () => {
+    const { sqlite, db } = createTestDb();
+    const { accountId } = await seedMinimal(db);
+
+    await db.insert(schema.transactions).values({
+      id: crypto.randomUUID(),
+      type: 'correction',
+      amount: 250_000_000,
+      accountAmount: 250_000_000,
+      currency: 'UAH',
+      occurredAt: '2026-08-24T10:00:00.000Z',
+      accountId,
+    });
+
+    expect(balanceOf(sqlite, accountId)).toBe(250_000_000);
+  });
+
+  it('is neither an expense nor an income', async () => {
+    const { sqlite, db } = createTestDb();
+    const { accountId } = await seedMinimal(db);
+
+    await db.insert(schema.transactions).values({
+      id: crypto.randomUUID(),
+      type: 'correction',
+      amount: -250_000_000,
+      accountAmount: -250_000_000,
+      currency: 'UAH',
+      occurredAt: '2026-08-24T10:00:00.000Z',
+      accountId,
+    });
+
+    const spent = sqlite
+      .query(
+        `select count(*) as total from transactions
+         where type in ('expense', 'income')`,
+      )
+      .get() as { total: number };
+
+    expect(spent.total).toBe(0);
+  });
+});

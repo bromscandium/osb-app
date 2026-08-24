@@ -59,6 +59,7 @@
       "income": "Gelir",
       "transfer": "Transfer",
       "opening": "Açılış bakiyesi",
+      "correction": "Düzeltme",
       "label": "Tür",
       "title": "Tür"
     },
@@ -212,7 +213,10 @@
     "typeDeleteHint": "Tür kalıcı olarak silinir.",
     "typeMoveHint": "Hesapları başka bir türe geçer, sonra tür silinir.",
     "typeInUse": "Hesapların taşınacağı bir tür yok",
-    "typeTitle": "Hesap türleri"
+    "typeTitle": "Hesap türleri",
+    "correction": "Düzeltme",
+    "actualBalance": "Gerçek bakiye",
+    "difference": "Fark"
   },
   "budgets": {
     "title": "Bütçeler",

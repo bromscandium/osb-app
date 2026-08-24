@@ -59,6 +59,7 @@
       "income": "收入",
       "transfer": "转账",
       "opening": "期初余额",
+      "correction": "调整",
       "label": "类型",
       "title": "类型"
     },
@@ -210,7 +211,10 @@
     "typeDeleteHint": "该类型将被永久删除。",
     "typeMoveHint": "其账户会转到其他类型，然后该类型消失。",
     "typeInUse": "没有可迁移账户的类型",
-    "typeTitle": "账户类型"
+    "typeTitle": "账户类型",
+    "correction": "调整",
+    "actualBalance": "实际余额",
+    "difference": "差额"
   },
   "budgets": {
     "title": "预算",

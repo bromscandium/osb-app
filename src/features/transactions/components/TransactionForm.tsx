@@ -85,7 +85,11 @@ interface Props {
   ) => Promise<void>;
 }
 
-const EDITABLE_TYPES = transactionTypes.filter((type) => type !== 'opening');
+const HIDDEN_TYPES: readonly TransactionType[] = ['opening', 'correction'];
+
+const EDITABLE_TYPES = transactionTypes.filter(
+  (type) => !HIDDEN_TYPES.includes(type),
+);
 
 const ISSUE_KEYS = {
   transferNeedsCounterAccount:

@@ -59,6 +59,7 @@
       "income": "Bevétel",
       "transfer": "Átvezetés",
       "opening": "Nyitó egyenleg",
+      "correction": "Korrekció",
       "label": "Típus",
       "title": "Típus"
     },
@@ -212,7 +213,10 @@
     "typeDeleteHint": "A típus véglegesen eltűnik.",
     "typeMoveHint": "A számlái másik típushoz kerülnek, majd a típus eltűnik.",
     "typeInUse": "Nincs hova átvinni a számlákat",
-    "typeTitle": "Számlatípusok"
+    "typeTitle": "Számlatípusok",
+    "correction": "Korrekció",
+    "actualBalance": "Tényleges egyenleg",
+    "difference": "Különbség"
   },
   "budgets": {
     "title": "Keretek",

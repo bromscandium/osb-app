@@ -59,6 +59,7 @@
       "income": "आय",
       "transfer": "स्थानांतरण",
       "opening": "प्रारंभिक शेष",
+      "correction": "सुधार",
       "label": "प्रकार",
       "title": "प्रकार"
     },
@@ -212,7 +213,10 @@
     "typeDeleteHint": "प्रकार हमेशा के लिए हट जाएगा।",
     "typeMoveHint": "इसके खाते दूसरे प्रकार में चले जाएंगे, फिर प्रकार हट जाएगा।",
     "typeInUse": "खातों को ले जाने के लिए कोई जगह नहीं",
-    "typeTitle": "खाता प्रकार"
+    "typeTitle": "खाता प्रकार",
+    "correction": "सुधार",
+    "actualBalance": "वास्तविक शेष",
+    "difference": "अंतर"
   },
   "budgets": {
     "title": "बजट",

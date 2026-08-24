@@ -59,6 +59,7 @@
       "income": "Inkomsten",
       "transfer": "Overboeking",
       "opening": "Beginsaldo",
+      "correction": "Correctie",
       "label": "Soort",
       "title": "Type"
     },
@@ -212,7 +213,10 @@
     "typeDeleteHint": "De soort verdwijnt voorgoed.",
     "typeMoveHint": "De rekeningen gaan naar een andere soort, daarna verdwijnt de soort.",
     "typeInUse": "Er is geen soort om de rekeningen heen te verplaatsen",
-    "typeTitle": "Rekeningsoorten"
+    "typeTitle": "Rekeningsoorten",
+    "correction": "Correctie",
+    "actualBalance": "Werkelijk saldo",
+    "difference": "Verschil"
   },
   "budgets": {
     "title": "Budgetten",

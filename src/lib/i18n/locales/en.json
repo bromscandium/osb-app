@@ -59,6 +59,7 @@
       "income": "Income",
       "transfer": "Transfer",
       "opening": "Opening balance",
+      "correction": "Correction",
       "label": "Type",
       "title": "Type"
     },
@@ -212,7 +213,10 @@
     "typeDeleteHint": "The type goes for good.",
     "typeMoveHint": "Its accounts move to another type, then the type goes.",
     "typeInUse": "There is nowhere to move the accounts",
-    "typeTitle": "Account types"
+    "typeTitle": "Account types",
+    "correction": "Correction",
+    "actualBalance": "Actual balance",
+    "difference": "Difference"
   },
   "budgets": {
     "title": "Budgets",

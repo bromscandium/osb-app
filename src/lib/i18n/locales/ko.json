@@ -59,6 +59,7 @@
       "income": "수입",
       "transfer": "이체",
       "opening": "기초 잔액",
+      "correction": "조정",
       "label": "종류",
       "title": "유형"
     },
@@ -210,7 +211,10 @@
     "typeDeleteHint": "유형이 영구히 사라집니다.",
     "typeMoveHint": "해당 계좌는 다른 유형으로 옮겨지고 유형은 사라집니다.",
     "typeInUse": "계좌를 옮길 곳이 없습니다",
-    "typeTitle": "계좌 유형"
+    "typeTitle": "계좌 유형",
+    "correction": "조정",
+    "actualBalance": "실제 잔액",
+    "difference": "차액"
   },
   "budgets": {
     "title": "예산",

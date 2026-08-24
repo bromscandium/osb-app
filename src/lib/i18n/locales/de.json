@@ -59,6 +59,7 @@
       "income": "Einnahme",
       "transfer": "Umbuchung",
       "opening": "Anfangssaldo",
+      "correction": "Korrektur",
       "label": "Art",
       "title": "Typ"
     },
@@ -212,7 +213,10 @@
     "typeDeleteHint": "Die Art verschwindet für immer.",
     "typeMoveHint": "Konten dieser Art wechseln zu einer anderen, die Art verschwindet.",
     "typeInUse": "Es gibt keine Art, wohin die Konten könnten",
-    "typeTitle": "Kontoarten"
+    "typeTitle": "Kontoarten",
+    "correction": "Korrektur",
+    "actualBalance": "Tatsächlicher Saldo",
+    "difference": "Differenz"
   },
   "budgets": {
     "title": "Budgets",

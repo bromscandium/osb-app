@@ -59,6 +59,7 @@
       "income": "Recette",
       "transfer": "Virement",
       "opening": "Solde initial",
+      "correction": "Correction",
       "label": "Type",
       "title": "Type"
     },
@@ -214,7 +215,10 @@
     "typeDeleteHint": "Le type disparaît définitivement.",
     "typeMoveHint": "Ses comptes passent à un autre type, puis le type disparaît.",
     "typeInUse": "Aucun type où déplacer les comptes",
-    "typeTitle": "Types de compte"
+    "typeTitle": "Types de compte",
+    "correction": "Correction",
+    "actualBalance": "Solde réel",
+    "difference": "Écart"
   },
   "budgets": {
     "title": "Budgets",

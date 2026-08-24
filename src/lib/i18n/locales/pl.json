@@ -59,6 +59,7 @@
       "income": "Przychód",
       "transfer": "Przelew",
       "opening": "Saldo początkowe",
+      "correction": "Korekta",
       "label": "Rodzaj",
       "title": "Typ"
     },
@@ -216,7 +217,10 @@
     "typeDeleteHint": "Rodzaj zniknie na zawsze.",
     "typeMoveHint": "Jego konta przejdą do innego rodzaju, a rodzaj zniknie.",
     "typeInUse": "Nie ma dokąd przenieść kont",
-    "typeTitle": "Rodzaje kont"
+    "typeTitle": "Rodzaje kont",
+    "correction": "Korekta",
+    "actualBalance": "Rzeczywiste saldo",
+    "difference": "Różnica"
   },
   "budgets": {
     "title": "Budżety",

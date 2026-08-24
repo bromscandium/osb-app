@@ -12,6 +12,7 @@ import { useFilterStore } from '@/store/filters';
 import { EmptyState } from '@/components/states/EmptyState';
 import { AccountForm } from '@/features/accounts/components/AccountForm';
 import { ConnectionRow } from '@/features/accounts/components/ConnectionRow';
+import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
 import {
   accountQuery,
   archiveAccount,
@@ -27,6 +28,7 @@ const EditAccountScreen = () => {
   const router = useRouter();
   const patchFilter = useFilterStore((state) => state.patch);
   const [removing, setRemoving] = useState(false);
+  const [correcting, setCorrecting] = useState(false);
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const { data: rows } = useLiveData(
@@ -66,6 +68,21 @@ const EditAccountScreen = () => {
           }}
         />
       </View>
+
+      <View className="pb-3">
+        <Button
+          variant="outline"
+          label={t('accounts.correction')}
+          onPress={() => setCorrecting(true)}
+        />
+      </View>
+
+      <CorrectionOverlay
+        visible={correcting}
+        accountId={data.id}
+        currency={data.currency}
+        onClose={() => setCorrecting(false)}
+      />
 
       <View className="pb-3">
         <ConnectionRow accountId={data.id} connectionId={data.connectionId} />

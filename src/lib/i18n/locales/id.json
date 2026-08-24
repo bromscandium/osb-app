@@ -59,6 +59,7 @@
       "income": "Pemasukan",
       "transfer": "Transfer",
       "opening": "Saldo awal",
+      "correction": "Koreksi",
       "label": "Jenis",
       "title": "Jenis"
     },
@@ -210,7 +211,10 @@
     "typeDeleteHint": "Jenis ini hilang selamanya.",
     "typeMoveHint": "Akunnya pindah ke jenis lain, lalu jenis ini hilang.",
     "typeInUse": "Tidak ada tempat memindahkan akun",
-    "typeTitle": "Jenis akun"
+    "typeTitle": "Jenis akun",
+    "correction": "Koreksi",
+    "actualBalance": "Saldo sebenarnya",
+    "difference": "Selisih"
   },
   "budgets": {
     "title": "Anggaran",

@@ -12,6 +12,7 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { Card } from '@/components/ui/Card';
 import { DetailList } from '@/features/transactions/components/DetailList';
 import { PickerSheet } from '@/components/choice/PickerSheet';
+import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
 import { STATUS_MARKS } from '@/features/transactions/domain/status';
 import { TransactionCard } from '@/features/transactions/components/TransactionCard';
 import { detailsOf, rateLine } from '@/features/transactions/domain/details';
@@ -40,6 +41,7 @@ const ViewTransactionScreen = () => {
   const [removing, setRemoving] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [staging, setStaging] = useState(false);
+  const [correcting, setCorrecting] = useState(false);
 
   const statusOptions = STATUS_MARKS.map((mark) => ({
     value: mark.status,
@@ -177,7 +179,10 @@ const ViewTransactionScreen = () => {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('common.edit')}
-            onPress={() => router.push(`/transaction/edit/${row.id}`)}
+            onPress={() => {
+              if (row.type === 'correction') setCorrecting(true);
+              else router.push(`/transaction/edit/${row.id}`);
+            }}
             className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
           >
             <Icon name="Pencil" size={20} color={theme.mutedForeground} />
@@ -223,6 +228,21 @@ const ViewTransactionScreen = () => {
           void setTransactionStatus(row.id, next);
         }}
         onClose={() => setStaging(false)}
+      />
+
+      <CorrectionOverlay
+        visible={correcting}
+        accountId={row.accountId}
+        currency={row.currency}
+        correctionId={row.id}
+        accounts={(accounts ?? []).map((one) => ({
+          value: one.id,
+          label: one.name,
+          hint: one.currency,
+          icon: one.icon,
+          color: one.color,
+        }))}
+        onClose={() => setCorrecting(false)}
       />
 
       <Stack>

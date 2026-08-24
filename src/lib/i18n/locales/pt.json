@@ -59,6 +59,7 @@
       "income": "Receita",
       "transfer": "Transferência",
       "opening": "Saldo inicial",
+      "correction": "Correção",
       "label": "Tipo",
       "title": "Tipo"
     },
@@ -214,7 +215,10 @@
     "typeDeleteHint": "O tipo desaparece para sempre.",
     "typeMoveHint": "As contas passam para outro tipo e depois o tipo desaparece.",
     "typeInUse": "Não há para onde mover as contas",
-    "typeTitle": "Tipos de conta"
+    "typeTitle": "Tipos de conta",
+    "correction": "Correção",
+    "actualBalance": "Saldo real",
+    "difference": "Diferença"
   },
   "budgets": {
     "title": "Orçamentos",

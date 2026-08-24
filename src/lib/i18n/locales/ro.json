@@ -59,6 +59,7 @@
       "income": "Venit",
       "transfer": "Transfer",
       "opening": "Sold inițial",
+      "correction": "Corecție",
       "label": "Tip",
       "title": "Tip"
     },
@@ -214,7 +215,10 @@
     "typeDeleteHint": "Tipul dispare definitiv.",
     "typeMoveHint": "Conturile trec la alt tip, apoi tipul dispare.",
     "typeInUse": "Nu există unde muta conturile",
-    "typeTitle": "Tipuri de cont"
+    "typeTitle": "Tipuri de cont",
+    "correction": "Corecție",
+    "actualBalance": "Sold real",
+    "difference": "Diferență"
   },
   "budgets": {
     "title": "Bugete",

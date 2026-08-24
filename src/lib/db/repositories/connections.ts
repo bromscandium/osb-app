@@ -1,4 +1,13 @@
-import { and, between, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
+import {
+  and,
+  between,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  sql,
+} from 'drizzle-orm';
 
 import { accounts, categories, connections, db, transactions } from '@/lib/db';
 import { newId } from '@/lib/id';
@@ -176,6 +185,7 @@ const alreadyWritten = async (
     .where(
       and(
         eq(transactions.accountId, accountId),
+        inArray(transactions.type, ['expense', 'income']),
         isNull(transactions.externalId),
         eq(transactions.currency, entry.currency),
         eq(transactions.amount, entry.amount),

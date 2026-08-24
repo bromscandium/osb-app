@@ -13,6 +13,7 @@ const DIRECTIONS: Record<TransactionType, Direction> = {
   income: { icon: 'ArrowUpRight', tone: 'income' },
   transfer: { icon: 'ArrowLeftRight', tone: 'transfer' },
   opening: { icon: 'ArrowLeftRight', tone: 'muted' },
+  correction: { icon: 'Scale', tone: 'muted' },
 };
 
 export const directionOf = (type: TransactionType): Direction =>

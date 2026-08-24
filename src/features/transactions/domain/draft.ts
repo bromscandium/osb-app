@@ -5,7 +5,7 @@ import type { TransactionType } from '@/lib/db/schema/transactions';
 
 export const draftSchema = z
   .object({
-    type: z.enum(['expense', 'income', 'transfer', 'opening']),
+    type: z.enum(['expense', 'income', 'transfer', 'opening', 'correction']),
     amount: z.number().nonnegative(),
     currency: z.string().length(3),
     occurredAt: z.iso.datetime(),

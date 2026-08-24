@@ -72,7 +72,7 @@ Human-readable, diffable, and the format to target when writing a converter.
       "categoryId": "…",
       "payeeId": "…",
       "note": null,
-      "status": "cleared",
+      "status": "accepted",
       "source": "manual",
       "tagIds": [],
     },
@@ -82,10 +82,18 @@ Human-readable, diffable, and the format to target when writing a converter.
 }
 ```
 
-Two rules that matter more than the rest:
+Four rules that matter more than the rest:
 
 - **`amount` is a signed integer in micro-units.** Real value is
   `amount / 1_000_000`. `-85000000` is `-85.00`. Not cents.
+- **`type` is one of `expense`, `income`, `transfer`, `opening` or
+  `correction`.** `opening` carries a starting balance brought in from another
+  tracker; `correction` reconciles an account to a figure the bank reported.
+  Neither is a spend or an earning, so both stay out of income and expense
+  totals while still moving the balance.
+- **`status` is one of `accepted`, `draft` or `cancelled`.** Only `accepted`
+  counts towards balances and reports; the other two are kept and shown but
+  totalled nowhere.
 - **`occurredAt` is ISO-8601 UTC.** Local timestamps without a zone are
   rejected on import rather than guessed.
 

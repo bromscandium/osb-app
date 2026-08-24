@@ -59,6 +59,7 @@
       "income": "Příjem",
       "transfer": "Převod",
       "opening": "Počáteční zůstatek",
+      "correction": "Oprava",
       "label": "Druh",
       "title": "Typ"
     },
@@ -216,7 +217,10 @@
     "typeDeleteHint": "Typ zmizí natrvalo.",
     "typeMoveHint": "Účty tohoto typu přejdou k jinému a typ zmizí.",
     "typeInUse": "Není kam účty přesunout",
-    "typeTitle": "Typy účtů"
+    "typeTitle": "Typy účtů",
+    "correction": "Oprava",
+    "actualBalance": "Skutečný zůstatek",
+    "difference": "Rozdíl"
   },
   "budgets": {
     "title": "Rozpočty",

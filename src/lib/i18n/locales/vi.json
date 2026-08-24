@@ -59,6 +59,7 @@
       "income": "Thu",
       "transfer": "Chuyển khoản",
       "opening": "Số dư đầu kỳ",
+      "correction": "Điều chỉnh",
       "label": "Loại",
       "title": "Loại"
     },
@@ -210,7 +211,10 @@
     "typeDeleteHint": "Loại này sẽ mất vĩnh viễn.",
     "typeMoveHint": "Các tài khoản chuyển sang loại khác, rồi loại này biến mất.",
     "typeInUse": "Không có nơi để chuyển tài khoản",
-    "typeTitle": "Loại tài khoản"
+    "typeTitle": "Loại tài khoản",
+    "correction": "Điều chỉnh",
+    "actualBalance": "Số dư thực tế",
+    "difference": "Chênh lệch"
   },
   "budgets": {
     "title": "Ngân sách",

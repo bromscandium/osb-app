@@ -59,6 +59,7 @@
       "income": "Entrata",
       "transfer": "Giroconto",
       "opening": "Saldo iniziale",
+      "correction": "Correzione",
       "label": "Tipo",
       "title": "Tipo"
     },
@@ -214,7 +215,10 @@
     "typeDeleteHint": "Il tipo sparisce per sempre.",
     "typeMoveHint": "I suoi conti passano a un altro tipo, poi il tipo sparisce.",
     "typeInUse": "Non c’è dove spostare i conti",
-    "typeTitle": "Tipi di conto"
+    "typeTitle": "Tipi di conto",
+    "correction": "Correzione",
+    "actualBalance": "Saldo effettivo",
+    "difference": "Differenza"
   },
   "budgets": {
     "title": "Budget",

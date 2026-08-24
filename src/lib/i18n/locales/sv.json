@@ -59,6 +59,7 @@
       "income": "Inkomst",
       "transfer": "Överföring",
       "opening": "Ingående saldo",
+      "correction": "Korrigering",
       "label": "Typ",
       "title": "Typ"
     },
@@ -212,7 +213,10 @@
     "typeDeleteHint": "Typen försvinner för gott.",
     "typeMoveHint": "Dess konton flyttas till en annan typ, sedan försvinner typen.",
     "typeInUse": "Det finns ingenstans att flytta kontona",
-    "typeTitle": "Kontotyper"
+    "typeTitle": "Kontotyper",
+    "correction": "Korrigering",
+    "actualBalance": "Faktiskt saldo",
+    "difference": "Skillnad"
   },
   "budgets": {
     "title": "Budgetar",
