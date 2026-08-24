@@ -7,6 +7,7 @@ import {
   isFilterActive,
   matchesFilter,
   matchesQuery,
+  searchesByName,
   toggle,
   type SearchableRow,
 } from '@/features/transactions/domain/filter';
@@ -213,5 +214,22 @@ describe('filter state helpers', () => {
   it('toggles a value in and out of a list', () => {
     expect(toggle(['a'], 'b')).toEqual(['a', 'b']);
     expect(toggle(['a', 'b'], 'a')).toEqual(['b']);
+  });
+});
+
+describe('when a filter needs the names joined in', () => {
+  it('does not when nothing is typed', () => {
+    expect(searchesByName(emptyFilter())).toBe(false);
+    expect(searchesByName({ ...emptyFilter(), query: '   ' })).toBe(false);
+  });
+
+  it('does as soon as something is', () => {
+    expect(searchesByName({ ...emptyFilter(), query: 'silpo' })).toBe(true);
+  });
+
+  it('does not for a filter that only picks by id', () => {
+    expect(searchesByName({ ...emptyFilter(), categoryIds: ['c1'] })).toBe(
+      false,
+    );
   });
 });

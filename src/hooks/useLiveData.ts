@@ -38,12 +38,23 @@ export const useLiveData = <T>(
       });
     };
 
+    let missed = false;
+
     const schedule = () => {
-      if (timer !== null) clearTimeout(timer);
+      if (timer !== null) {
+        missed = true;
+        return;
+      }
+
+      run();
 
       timer = setTimeout(() => {
         timer = null;
-        if (live) run();
+
+        if (live && missed) {
+          missed = false;
+          schedule();
+        }
       }, COALESCE_MS);
     };
 

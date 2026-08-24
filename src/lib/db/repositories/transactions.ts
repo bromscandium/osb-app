@@ -28,6 +28,7 @@ import { nowIso } from '@/lib/time';
 import { transactionTags, tags } from '@/lib/db';
 import type { TransactionFilter } from '@/features/transactions/domain/filter';
 import { filterWhere } from '@/features/transactions/domain/where';
+import { searchesByName } from '@/features/transactions/domain/filter';
 import type { TransactionValues } from '@/features/transactions/domain/draft';
 import { microsFromRaw, type Micros } from '@/lib/money';
 import { newId } from '@/lib/id';
@@ -121,14 +122,19 @@ export const transactionPageQuery = ({ filter, limit, offset = 0 }: Page) =>
     .limit(limit)
     .offset(offset);
 
-export const transactionCountQuery = (filter: TransactionFilter) =>
-  db
+export const transactionCountQuery = (filter: TransactionFilter) => {
+  const counted = db
     .select({ total: sql<number>`count(*)` })
-    .from(transactions)
+    .from(transactions);
+
+  if (!searchesByName(filter)) return counted.where(filterWhere(filter));
+
+  return counted
     .leftJoin(accounts, eq(transactions.accountId, accounts.id))
     .leftJoin(categories, eq(transactions.categoryId, categories.id))
     .leftJoin(payees, eq(transactions.payeeId, payees.id))
     .where(filterWhere(filter));
+};
 
 export const tagNamesForQuery = (ids: readonly string[]) =>
   db

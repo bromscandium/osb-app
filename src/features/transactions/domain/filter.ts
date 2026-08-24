@@ -179,6 +179,9 @@ export const applyFilter = (
   return matched.sort((a, b) => compare(a, b, filter.sortField) * direction);
 };
 
+export const searchesByName = (filter: TransactionFilter): boolean =>
+  filter.query.trim().length > 0;
+
 export const activeFilterCount = (filter: TransactionFilter): number =>
   [
     filter.types.length > 0,
