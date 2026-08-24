@@ -1,0 +1,9 @@
+A bank no longer drags a month of history in behind one purchase, and a held
+payment is followed until it settles. The shop's name lands in the item field
+with a category to match.
+
+Bank entries arrive as drafts and count towards nothing until you accept them.
+Every transaction stands in one of three places — accepted, draft or cancelled.
+
+An account can be told what it really holds, as a correction rather than a
+quiet rewrite of the past.

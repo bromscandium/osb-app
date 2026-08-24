@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { BackHandler, Pressable } from 'react-native';
@@ -92,6 +92,21 @@ const NewTransactionScreen = () => {
   const keepWaiting = async (transactionId: string) => {
     for (const uri of waiting) await attachPhoto(transactionId, uri);
   };
+
+  useEffect(() => {
+    if (!cameFromWidget) return;
+
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        BackHandler.exitApp();
+
+        return true;
+      },
+    );
+
+    return () => subscription.remove();
+  }, [cameFromWidget]);
 
   const leave = () => {
     toast(t('transactions.created'), 'success');
