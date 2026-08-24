@@ -11,15 +11,16 @@ import {
 import { highlightsOf } from '@/features/reports/domain/highlights';
 import type { DayRange } from '@/features/reports/domain/report-period';
 import { useLiveData } from '@/hooks/useLiveData';
-import { baseAmount } from '@/lib/money/base-amount';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
-import { transactionsBetweenQuery } from '@/lib/db/repositories/transactions';
+import {
+  carriedBeforeQuery,
+  transactionsBetweenQuery,
+} from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
 
 const LEDGER = ['transactions', 'accounts', 'categories', 'payees'];
-const FAR_PAST = '1970-01-01';
 
 const shifted = (from: string, to: string): { from: string; to: string } => {
   const start = Date.parse(from);
@@ -75,9 +76,9 @@ export const useReportData = (
   );
 
   const { data: carried } = useLiveData(
-    () => transactionsBetweenQuery(FAR_PAST, from),
+    () => carriedBeforeQuery(from, baseCurrency, accountId),
     LEDGER,
-    [from],
+    [from, baseCurrency, accountId],
   );
 
   const { data: earlier } = useLiveData(
@@ -125,14 +126,9 @@ export const useReportData = (
           rows,
           baseCurrency,
           grain,
-          ((carried ?? []) as CategoryRow[])
-            .filter((row) => row.type !== 'transfer' && touches(row, accountId))
-            .reduce(
-              (total, row) => total + Number(baseAmount(row, baseCurrency)),
-              openingTotal,
-            ),
+          openingTotal + (carried?.[0]?.total ?? 0),
         ),
-      [rows, carried, accountId, baseCurrency, grain, openingTotal],
+      [rows, carried, baseCurrency, grain, openingTotal],
     ),
   };
 };

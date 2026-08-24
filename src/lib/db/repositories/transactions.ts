@@ -1,4 +1,16 @@
-import { and, asc, between, desc, eq, gte, inArray, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  between,
+  desc,
+  eq,
+  gte,
+  inArray,
+  lt,
+  ne,
+  or,
+  sql,
+} from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 
 import {
@@ -127,7 +139,9 @@ export const tagNamesForQuery = (ids: readonly string[]) =>
 
 export const COUNTED = eq(transactions.status, 'accepted');
 
-export const transactionSummaryQuery = () =>
+export const SUGGESTION_DEPTH = 300;
+
+export const transactionSummaryQuery = (limit = SUGGESTION_DEPTH) =>
   db
     .select({
       id: transactions.id,
@@ -151,7 +165,8 @@ export const transactionSummaryQuery = () =>
     .leftJoin(categories, eq(transactions.categoryId, categories.id))
     .leftJoin(payees, eq(transactions.payeeId, payees.id))
     .where(COUNTED)
-    .orderBy(desc(transactions.occurredAt));
+    .orderBy(desc(transactions.occurredAt))
+    .limit(limit);
 
 export const transactionsBetweenQuery = (from: string, to: string) =>
   db
@@ -504,3 +519,33 @@ export const draftCountQuery = () =>
     .select({ total: sql<number>`count(*)` })
     .from(transactions)
     .where(eq(transactions.status, 'draft'));
+
+export const carriedBeforeQuery = (
+  before: string,
+  baseCurrency: string,
+  accountId: string | null,
+) =>
+  db
+    .select({
+      total: sql<number>`coalesce(sum(
+      round(${transactions.amount} * (case
+        when upper(${transactions.currency}) = upper(${baseCurrency}) then 1
+        when ${transactions.fxRate} is null or ${transactions.fxRate} = 0 then 1
+        else ${transactions.fxRate}
+      end))
+    ), 0)`,
+    })
+    .from(transactions)
+    .where(
+      and(
+        lt(transactions.occurredAt, before),
+        ne(transactions.type, 'transfer'),
+        COUNTED,
+        accountId === null
+          ? undefined
+          : or(
+              eq(transactions.accountId, accountId),
+              eq(transactions.counterAccountId, accountId),
+            ),
+      ),
+    );

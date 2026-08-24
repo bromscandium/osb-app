@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/overlays/Toast';
 import { Confirm } from '@/components/overlays/Confirm';
@@ -71,6 +71,27 @@ const TransactionsScreen = () => {
     }
   };
   const canLoadMore = useRef(false);
+  const chosenRef = useRef(chosen);
+
+  useEffect(() => {
+    chosenRef.current = chosen;
+  }, [chosen]);
+
+  const openRow = useCallback(
+    (id: string) => {
+      if (choosing(chosenRef.current)) {
+        setChosen(toggled(chosenRef.current, id));
+        return;
+      }
+
+      router.push(`/transaction/${id}`);
+    },
+    [router],
+  );
+
+  const pickRow = useCallback((id: string) => {
+    setChosen(toggled(chosenRef.current, id));
+  }, []);
 
   const {
     rows: visible,
@@ -220,15 +241,8 @@ const TransactionsScreen = () => {
               tagNames={item.tagNames}
               chosen={isChosen(chosen, item.id)}
               counterAccountName={accountNames.get(item.counterAccountId ?? '')}
-              onPress={() => {
-                if (choosing(chosen)) {
-                  setChosen(toggled(chosen, item.id));
-                  return;
-                }
-
-                router.push(`/transaction/${item.id}`);
-              }}
-              onLongPress={() => setChosen(toggled(chosen, item.id))}
+              onPress={openRow}
+              onLongPress={pickRow}
             />
           )}
         />

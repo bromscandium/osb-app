@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -46,6 +46,11 @@ import { LAYOUT } from '@/config/spacing';
 const CalendarScreen = () => {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+
+  const openRow = useCallback(
+    (id: string) => router.push(`/transaction/${id}`),
+    [router],
+  );
   const theme = useTheme();
   const locale = i18n.language;
 
@@ -163,7 +168,7 @@ const CalendarScreen = () => {
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}
-              onPress={() => router.push(`/transaction/${item.id}`)}
+              onPress={openRow}
             />
           )}
         />
@@ -220,7 +225,7 @@ const CalendarScreen = () => {
                       row={row}
                       locale={locale}
                       baseCurrency={baseCurrency}
-                      onPress={() => router.push(`/transaction/${row.id}`)}
+                      onPress={openRow}
                     />
                   ))}
                 </View>

@@ -28,8 +28,8 @@ interface Props {
   counterAccountName?: string | null;
   tagNames?: readonly string[];
   chosen?: boolean;
-  onPress: () => void;
-  onLongPress?: () => void;
+  onPress: (id: string) => void;
+  onLongPress?: (id: string) => void;
 }
 
 const TransactionRowView = ({
@@ -52,8 +52,8 @@ const TransactionRowView = ({
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: chosen }}
-      onPress={onPress}
-      onLongPress={onLongPress}
+      onPress={() => onPress(row.id)}
+      onLongPress={onLongPress ? () => onLongPress(row.id) : undefined}
       delayLongPress={SELECT_AFTER_MS}
       className={cn(
         'flex-row items-center py-3 active:opacity-70',
