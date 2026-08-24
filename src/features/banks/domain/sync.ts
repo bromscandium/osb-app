@@ -7,10 +7,12 @@ import type {
   ProviderResult,
 } from '@/lib/providers/types';
 import { providerById } from '@/lib/providers/registry';
-import { newestOf, rangeSince } from './range';
+import { LONGEST_WINDOW_MS, newestOf, windowFor } from './range';
 import {
   linkedAccountsQuery,
+  expireHeld,
   markConnectionSynced,
+  oldestHeldQuery,
   recordExternal,
   type RecordOutcome,
 } from '@/lib/db/repositories/connections';
@@ -27,7 +29,7 @@ export const FAILURE_LABELS: Record<ProviderFailure, TranslationKey> = {
 export interface SyncSettings {
   connectionId: string;
   providerId: string;
-  since: string | null;
+  seenThrough: string | null;
   writeAs: AutoStatus;
   table: RateTable | null;
   baseCurrency: string;
@@ -57,7 +59,16 @@ export const syncConnection = async (
   if (!provider) return { ok: false, failure: 'unsupported' };
 
   const linked = await linkedAccountsQuery(settings.connectionId);
-  const range = rangeSince(settings.now, settings.since);
+  await expireHeld(
+    settings.connectionId,
+    new Date(settings.now.getTime() - LONGEST_WINDOW_MS).toISOString(),
+  );
+
+  const range = windowFor(
+    settings.now,
+    settings.seenThrough,
+    await oldestHeldQuery(settings.connectionId),
+  );
 
   const collected = new Map<string, ExternalTx>();
 

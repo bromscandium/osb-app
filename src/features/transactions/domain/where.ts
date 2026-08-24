@@ -30,6 +30,7 @@ export const filterConditions = (
 
   const conditions = [
     oneOf(transactions.type, filter.types),
+    oneOf(transactions.status, filter.statuses),
     oneOf(transactions.accountId, filter.accountIds),
     oneOf(transactions.categoryId, filter.categoryIds),
     oneOf(transactions.counterAccountId, filter.counterAccountIds),

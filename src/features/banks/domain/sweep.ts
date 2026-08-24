@@ -34,7 +34,7 @@ export const sweepConnections = async (
       {
         connectionId: connection.id,
         providerId: connection.providerId,
-        since: connection.lastSyncedAt,
+        seenThrough: connection.seenThrough,
         writeAs: connection.writeAs,
         table,
         baseCurrency,

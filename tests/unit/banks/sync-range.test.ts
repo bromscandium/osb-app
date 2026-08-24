@@ -4,15 +4,16 @@ import {
   LONGEST_WINDOW_MS,
   newestOf,
   rangeSince,
+  windowFor,
 } from '@/features/banks/domain/range';
 
 const now = new Date('2026-08-24T12:00:00.000Z');
 
 describe('rangeSince', () => {
-  it('resumes exactly where the last transaction left off', () => {
+  it('resumes one step past the last transaction it saw', () => {
     const range = rangeSince(now, '2026-08-24T11:30:00.000Z');
 
-    expect(range.from).toBe('2026-08-24T11:30:00.000Z');
+    expect(range.from).toBe('2026-08-24T11:30:01.000Z');
     expect(range.to).toBe(now.toISOString());
   });
 
@@ -67,10 +68,44 @@ describe('newestOf', () => {
     expect(newestOf(['not a date', ''])).toBeNull();
   });
 
-  it('carries the window forward without a gap', () => {
+  it('carries the window forward past what it already has', () => {
     const newest = newestOf(['2026-08-24T11:45:00.000Z']);
     const next = rangeSince(now, newest);
 
-    expect(next.from).toBe('2026-08-24T11:45:00.000Z');
+    expect(next.from).toBe('2026-08-24T11:45:01.000Z');
+  });
+});
+
+describe('windowFor', () => {
+  const seen = '2026-08-24T11:45:00.000Z';
+
+  it('asks only for what is ahead when nothing is held', () => {
+    expect(windowFor(now, seen, null).from).toBe('2026-08-24T11:45:01.000Z');
+  });
+
+  it('reaches back past the oldest held operation', () => {
+    const held = '2026-08-24T09:00:00.000Z';
+
+    expect(windowFor(now, seen, held).from).toBe('2026-08-24T08:59:58.000Z');
+  });
+
+  it('leaves the window alone when the held one is already inside it', () => {
+    const ahead = windowFor(now, seen, '2026-08-24T11:59:00.000Z');
+
+    expect(ahead.from).toBe('2026-08-24T11:45:01.000Z');
+  });
+
+  it('still refuses a window the bank would not answer in one call', () => {
+    const span =
+      Date.parse(windowFor(now, seen, '2020-01-01T00:00:00.000Z').to) -
+      Date.parse(windowFor(now, seen, '2020-01-01T00:00:00.000Z').from);
+
+    expect(span).toBe(LONGEST_WINDOW_MS);
+  });
+
+  it('ignores a held stamp it cannot read', () => {
+    expect(windowFor(now, seen, 'whenever').from).toBe(
+      '2026-08-24T11:45:01.000Z',
+    );
   });
 });

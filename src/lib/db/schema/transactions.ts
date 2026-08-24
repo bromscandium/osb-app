@@ -66,6 +66,7 @@ export const transactions = sqliteTable(
       onDelete: 'set null',
     }),
     note: text('note'),
+    pending: integer('pending', { mode: 'boolean' }).notNull().default(false),
     status: text('status')
       .$type<TransactionStatus>()
       .notNull()

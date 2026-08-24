@@ -140,7 +140,15 @@ const TransactionsScreen = () => {
             onClear={() => setChosen([])}
           />
         ) : (
-          <DraftChip count={drafts?.[0]?.total ?? 0} />
+          <DraftChip
+            count={drafts?.[0]?.total ?? 0}
+            showing={filter.statuses.includes('draft')}
+            onPress={() =>
+              patchFilter({
+                statuses: filter.statuses.includes('draft') ? [] : ['draft'],
+              })
+            }
+          />
         )
       }
       headerBelow={

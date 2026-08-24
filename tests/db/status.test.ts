@@ -152,3 +152,55 @@ describe('a correction', () => {
     expect(spent.total).toBe(0);
   });
 });
+
+describe('a held operation', () => {
+  it('is kept out of the balance until it settles', async () => {
+    const { sqlite, db } = createTestDb();
+    const { accountId } = await seedMinimal(db);
+    const id = crypto.randomUUID();
+
+    await db.insert(schema.transactions).values({
+      id,
+      type: 'expense',
+      amount: -250_000_000,
+      accountAmount: -250_000_000,
+      currency: 'UAH',
+      occurredAt: '2026-08-24T10:00:00.000Z',
+      accountId,
+      status: 'draft',
+      pending: true,
+    });
+
+    expect(balanceOf(sqlite, accountId)).toBe(0);
+
+    sqlite.run(
+      `update transactions set pending = 0, status = 'accepted',
+       amount = -262000000, account_amount = -262000000 where id = ?`,
+      [id],
+    );
+
+    expect(balanceOf(sqlite, accountId)).toBe(-262_000_000);
+  });
+
+  it('is not pending unless the bank said so', async () => {
+    const { sqlite, db } = createTestDb();
+    const { accountId } = await seedMinimal(db);
+    const id = crypto.randomUUID();
+
+    await db.insert(schema.transactions).values({
+      id,
+      type: 'expense',
+      amount: -1_000_000,
+      accountAmount: -1_000_000,
+      currency: 'UAH',
+      occurredAt: '2026-08-24T10:00:00.000Z',
+      accountId,
+    });
+
+    const row = sqlite
+      .query('select pending from transactions where id = ?')
+      .get(id) as { pending: number };
+
+    expect(row.pending).toBe(0);
+  });
+});

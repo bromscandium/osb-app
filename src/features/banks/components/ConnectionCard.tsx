@@ -40,7 +40,7 @@ export interface ConnectionRow {
   providerId: string;
   institutionId: string;
   label: string;
-  lastSyncedAt: string | null;
+  seenThrough: string | null;
   lastCheckedAt: string | null;
   writeAs: AutoStatus;
   enabled: boolean;

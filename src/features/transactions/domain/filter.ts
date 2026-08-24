@@ -1,4 +1,7 @@
-import type { TransactionType } from '@/lib/db/schema/transactions';
+import type {
+  TransactionStatus,
+  TransactionType,
+} from '@/lib/db/schema/transactions';
 import { resolvePeriod, type DatePeriod, type DateRange } from './period';
 import type { TransactionRow } from './grouping';
 
@@ -11,6 +14,7 @@ export type SortDirection = (typeof sortDirections)[number];
 export interface TransactionFilter {
   query: string;
   types: TransactionType[];
+  statuses: TransactionStatus[];
   accountIds: string[];
   categoryIds: string[];
   counterAccountIds: string[];
@@ -27,6 +31,7 @@ export interface TransactionFilter {
 export const emptyFilter = (): TransactionFilter => ({
   query: '',
   types: [],
+  statuses: [],
   accountIds: [],
   categoryIds: [],
   counterAccountIds: [],
@@ -44,6 +49,7 @@ export interface SearchableRow extends TransactionRow {
   counterAccountId: string | null;
   categoryId: string | null;
   tagNames: string[];
+  status?: TransactionStatus;
 }
 
 const normalise = (value: string): string =>
@@ -119,6 +125,11 @@ export const matchesFilter = (
   prepared?: PreparedFilter,
 ): boolean => {
   if (filter.types.length > 0 && !filter.types.includes(row.type)) return false;
+  if (
+    filter.statuses.length > 0 &&
+    (row.status === undefined || !filter.statuses.includes(row.status))
+  )
+    return false;
   if (!includesAny(filter.accountIds, row.accountId)) return false;
   if (!includesAny(filter.categoryIds, row.categoryId)) return false;
   if (!includesAny(filter.counterAccountIds, row.counterAccountId))
@@ -171,6 +182,7 @@ export const applyFilter = (
 export const activeFilterCount = (filter: TransactionFilter): number =>
   [
     filter.types.length > 0,
+    filter.statuses.length > 0,
     filter.accountIds.length > 0,
     filter.categoryIds.length > 0,
     filter.counterAccountIds.length > 0,
