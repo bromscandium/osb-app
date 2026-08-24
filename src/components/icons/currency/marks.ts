@@ -1,4 +1,4 @@
-export const CURRENCY_MARKS: Readonly<Record<string, readonly string[]>> = {
+export const CURRENCY_MARKS = {
   'currency-afghani': [
     'M15 13h-3.5a3.5 3.5 0 1 1 3.5 -3.5v6.5h-7',
     'M12 3v.01',
@@ -248,7 +248,13 @@ export const CURRENCY_MARKS: Readonly<Record<string, readonly string[]>> = {
   'currency-yen': ['M12 19v-7l-5 -7m10 0l-5 7', 'M8 17l8 0', 'M8 13l8 0'],
   'currency-zcash': ['M7 6h10l-10 12h10', 'M12 4v2', 'M12 18v2'],
   'currency-zloty': ['M12 18h-7l7 -7h-7', 'M17 18v-13', 'M14 14.5l6 -3.5'],
-};
+} as const satisfies Readonly<Record<string, readonly string[]>>;
+
+export type CurrencyIconName = keyof typeof CURRENCY_MARKS;
+
+export const CURRENCY_ICON_NAMES = Object.keys(
+  CURRENCY_MARKS,
+) as CurrencyIconName[];
 
 export const MARK_BY_CURRENCY: Readonly<Record<string, string>> = {
   AED: 'currency-dirham',
@@ -375,3 +381,8 @@ export const MARK_BY_CURRENCY: Readonly<Record<string, string>> = {
   ZWG: 'currency-dollar',
   ZWL: 'currency-dollar-zimbabwean',
 };
+
+export const isCurrencyIcon = (
+  value: string | null | undefined,
+): value is CurrencyIconName =>
+  typeof value === 'string' && value in CURRENCY_MARKS;

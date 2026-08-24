@@ -1,3 +1,9 @@
+import {
+  CURRENCY_ICON_NAMES,
+  isCurrencyIcon,
+  type CurrencyIconName,
+} from './currency/marks';
+
 export const ICON_NAMES = [
   'Binance',
   'Monobank',
@@ -111,7 +117,8 @@ export const ICON_NAMES = [
   'Zap',
 ] as const;
 
-export type IconName = (typeof ICON_NAMES)[number];
+export type LucideIconName = (typeof ICON_NAMES)[number];
+export type IconName = LucideIconName | CurrencyIconName;
 
 export const ACCOUNT_ICON_NAMES: IconName[] = [
   'Wallet',
@@ -160,12 +167,38 @@ export const CATEGORY_ICON_NAMES: IconName[] = [
 ];
 
 export const isIconName = (value: string | null): value is IconName =>
-  value !== null && (ICON_NAMES as readonly string[]).includes(value);
+  value !== null &&
+  ((ICON_NAMES as readonly string[]).includes(value) || isCurrencyIcon(value));
 
 export const asIconName = (value: string | null): IconName | null =>
   isIconName(value) ? value : null;
 
+export const UI_ICON_NAMES: LucideIconName[] = [
+  'Ban',
+  'Check',
+  'ChevronDown',
+  'ChevronLeft',
+  'ChevronRight',
+  'ChevronUp',
+  'Copy',
+  'CopyCheck',
+  'Delete',
+  'FileUp',
+  'Minus',
+  'Pencil',
+  'Plus',
+  'RefreshCw',
+  'Save',
+  'SendHorizontal',
+  'Trash2',
+  'X',
+];
+
+const offerable = (name: LucideIconName): boolean =>
+  !UI_ICON_NAMES.includes(name);
+
 export const iconChoices = (preferred: readonly IconName[]): IconName[] => [
   ...preferred,
-  ...ICON_NAMES.filter((name) => !preferred.includes(name)),
+  ...ICON_NAMES.filter((name) => offerable(name) && !preferred.includes(name)),
+  ...CURRENCY_ICON_NAMES.filter((name) => !preferred.includes(name)),
 ];

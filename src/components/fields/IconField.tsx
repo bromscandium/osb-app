@@ -1,19 +1,20 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { FlatList, Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
-import { ScrollArea } from '@/components/layout/ScrollArea';
 import type { IconName } from '@/components/icons/names';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SearchInput } from '@/components/choice/SearchInput';
 import { Segmented } from '@/components/choice/Segmented';
 import { groupedIcons, ungrouped } from '@/components/icons/groups';
+import { iconsMatching } from '@/components/icons/keywords';
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
 
 const ICON_LIST_HEIGHT = 380;
+const COLUMNS = 5;
 
 interface Props {
   label: string;
@@ -51,17 +52,15 @@ export const IconField = ({
   const [group, setGroup] = useState(groups[0]?.id ?? '');
 
   const matching = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-
-    if (needle)
-      return options.filter((name) => name.toLowerCase().includes(needle));
+    if (query.trim()) return iconsMatching(options, query);
 
     const chosen = groups.find((one) => one.id === group) ?? groups[0];
 
     return chosen?.icons ?? options;
   }, [options, query, groups, group]);
 
-  const readable = (name: string) => name.replace(/([a-z])([A-Z])/g, '$1 $2');
+  const readable = (name: string) =>
+    name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^currency-/, '');
 
   return (
     <View className="gap-1">
@@ -115,32 +114,41 @@ export const IconField = ({
           </View>
         )}
 
-        <ScrollArea style={{ maxHeight: ICON_LIST_HEIGHT }}>
-          <View className="flex-row flex-wrap justify-center gap-3">
-            {matching.map((name) => {
-              const active = name === value;
+        <FlatList
+          data={[...matching]}
+          keyExtractor={(name) => name}
+          numColumns={COLUMNS}
+          style={{ maxHeight: ICON_LIST_HEIGHT }}
+          columnWrapperStyle={{ gap: 12, justifyContent: 'flex-start' }}
+          contentContainerStyle={{ gap: 12 }}
+          initialNumToRender={30}
+          maxToRenderPerBatch={30}
+          windowSize={5}
+          removeClippedSubviews
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          renderItem={({ item }) => {
+            const active = item === value;
 
-              return (
-                <Pressable
-                  key={name}
-                  accessibilityRole="button"
-                  accessibilityLabel={name}
-                  accessibilityState={{ selected: active }}
-                  onPress={() => {
-                    onChange(name);
-                    setOpen(false);
-                  }}
-                  className={cn(
-                    'h-16 w-16 items-center justify-center gap-1 rounded-xl border active:opacity-70',
-                    active ? 'border-primary bg-secondary' : 'border-border',
-                  )}
-                >
-                  <Icon name={name} size={26} color={color} />
-                </Pressable>
-              );
-            })}
-          </View>
-        </ScrollArea>
+            return (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={item}
+                accessibilityState={{ selected: active }}
+                onPress={() => {
+                  onChange(item);
+                  setOpen(false);
+                }}
+                className={cn(
+                  'h-14 w-14 items-center justify-center rounded-xl border active:opacity-70',
+                  active ? 'border-primary bg-secondary' : 'border-border',
+                )}
+              >
+                <Icon name={item} size={24} color={color} />
+              </Pressable>
+            );
+          }}
+        />
       </Overlay>
     </View>
   );

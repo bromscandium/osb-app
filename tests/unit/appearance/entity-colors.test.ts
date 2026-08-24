@@ -65,7 +65,7 @@ describe('icon catalogue', () => {
 
   it('offers account and category icons drawn from the catalogue', () => {
     for (const name of [...ACCOUNT_ICON_NAMES, ...CATEGORY_ICON_NAMES]) {
-      expect(ICON_NAMES).toContain(name);
+      expect(isIconName(name)).toBe(true);
     }
   });
 

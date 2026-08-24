@@ -110,7 +110,7 @@ import { N26 } from './brands/N26';
 import { PayPal } from './brands/PayPal';
 import { Wise } from './brands/Wise';
 import { Coinbase } from './brands/Coinbase';
-import type { IconName } from './names';
+import type { LucideIconName } from './names';
 
 export type IconComponent = LucideIcon | typeof Binance;
 
@@ -223,4 +223,4 @@ export const ICONS = {
   Users,
   Repeat,
   Paperclip,
-} satisfies Record<IconName, IconComponent>;
+} satisfies Record<LucideIconName, IconComponent>;

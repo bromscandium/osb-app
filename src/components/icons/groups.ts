@@ -1,5 +1,6 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
 
+import { CURRENCY_ICON_NAMES } from './currency/marks';
 import type { IconName } from './names';
 
 export interface IconGroup {
@@ -89,6 +90,11 @@ export const ICON_GROUPS: readonly IconGroup[] = [
       'Dropbox',
       'OneDrive',
     ],
+  },
+  {
+    id: 'currency',
+    labelKey: 'icons.currency',
+    icons: CURRENCY_ICON_NAMES,
   },
   {
     id: 'things',
