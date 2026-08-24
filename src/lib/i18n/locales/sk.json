@@ -677,7 +677,8 @@
     "erase": "Zmazať",
     "backupSealing": "Zapečatené zálohy",
     "backupSealingHint": "Vyžiadať heslo pri každom vytvorení kópie. Bez neho zostane kópia nechránená.",
-    "checking": "Kontrola…"
+    "checking": "Kontrola…",
+    "secretSaved": "Zámka je zapnutá"
   },
   "settings": {
     "title": "Nastavenia",

@@ -650,7 +650,8 @@
     "erase": "Hapus",
     "backupSealing": "Cadangan tersegel",
     "backupSealingHint": "Minta kata sandi setiap kali salinan dibuat. Tanpa kata sandi, salinan tidak aman.",
-    "checking": "Memeriksa…"
+    "checking": "Memeriksa…",
+    "secretSaved": "Kunci aplikasi aktif"
   },
   "settings": {
     "title": "Pengaturan",

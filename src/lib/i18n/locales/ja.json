@@ -650,7 +650,8 @@
     "erase": "消去",
     "backupSealing": "バックアップの暗号化",
     "backupSealingHint": "バックアップ作成時にパスワードを要求します。なしの場合、コピーは暗号化されません。",
-    "checking": "確認中…"
+    "checking": "確認中…",
+    "secretSaved": "アプリロックが有効になりました"
   },
   "settings": {
     "title": "設定",

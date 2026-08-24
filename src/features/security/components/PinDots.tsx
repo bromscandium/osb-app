@@ -6,11 +6,10 @@ import { dotsFor } from '../domain/keypad';
 
 interface Props {
   entered: number;
-  expected: number | null;
 }
 
-export const PinDots = ({ entered, expected }: Props) => {
-  const dots = dotsFor(entered, expected);
+export const PinDots = ({ entered }: Props) => {
+  const dots = dotsFor(entered, null);
 
   return (
     <View className="h-6 flex-row items-center justify-center gap-3">

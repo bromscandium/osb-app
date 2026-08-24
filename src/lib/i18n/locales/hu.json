@@ -659,7 +659,8 @@
     "erase": "Törlés",
     "backupSealing": "Biztonsági mentés zárolása",
     "backupSealingHint": "Jelszó kérése minden másolat készítésekor. Nélküle a másolat nyitott marad.",
-    "checking": "Ellenőrzés…"
+    "checking": "Ellenőrzés…",
+    "secretSaved": "Az alkalmazászár bekapcsolva"
   },
   "settings": {
     "title": "Beállítások",

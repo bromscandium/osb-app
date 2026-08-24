@@ -103,7 +103,7 @@ export const LockGate = ({ children }: Props) => {
 
           <View className={`w-full items-center ${LAYOUT.fieldGap}`}>
             {numeric ? (
-              <PinDots entered={secret.length} expected={settings.length} />
+              <PinDots entered={secret.length} />
             ) : (
               <SecretField
                 revealLabel={t('security.reveal')}

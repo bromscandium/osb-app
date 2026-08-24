@@ -668,7 +668,8 @@
     "erase": "Șterge",
     "backupSealing": "C copii securizate",
     "backupSealingHint": "Solicită o parolă la fiecare creare de copie. Fără ea, copia rămâne neprotejată.",
-    "checking": "Se verifică…"
+    "checking": "Se verifică…",
+    "secretSaved": "Blocarea este activată"
   },
   "settings": {
     "title": "Setări",

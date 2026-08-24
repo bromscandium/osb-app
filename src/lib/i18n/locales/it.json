@@ -668,7 +668,8 @@
     "erase": "Cancella",
     "backupSealing": "Backup protetti",
     "backupSealingHint": "Richiedi una password alla creazione di ogni copia. Senza di essa la copia risulta non protetta.",
-    "checking": "Verifica in corso…"
+    "checking": "Verifica in corso…",
+    "secretSaved": "Il blocco è attivo"
   },
   "settings": {
     "title": "Impostazioni",

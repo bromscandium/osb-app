@@ -659,7 +659,8 @@
     "erase": "Sil",
     "backupSealing": "Korumalı yedekler",
     "backupSealingHint": "Her kopya oluşturulduğunda bir parola iste. Parola olmazsa kopya korumasız kalır.",
-    "checking": "Kontrol ediliyor…"
+    "checking": "Kontrol ediliyor…",
+    "secretSaved": "Uygulama kilidi açık"
   },
   "settings": {
     "title": "Ayarlar",

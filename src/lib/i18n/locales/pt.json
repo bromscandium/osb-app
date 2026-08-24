@@ -668,7 +668,8 @@
     "erase": "Apagar",
     "backupSealing": "Cópias protegidas",
     "backupSealingHint": "Pedir uma palavra-passe sempre que for feita uma cópia. Sem ela, a cópia fica vulnerável.",
-    "checking": "A verificar…"
+    "checking": "A verificar…",
+    "secretSaved": "O bloqueio está ativo"
   },
   "settings": {
     "title": "Definições",

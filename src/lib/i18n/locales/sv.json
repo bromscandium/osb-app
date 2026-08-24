@@ -659,7 +659,8 @@
     "erase": "Radera",
     "backupSealing": "Förseglade säkerhetskopior",
     "backupSealingHint": "Fråga efter ett lösenord när en kopia skapas. Utan det är kopian öppen.",
-    "checking": "Kontrollerar…"
+    "checking": "Kontrollerar…",
+    "secretSaved": "Applåset är på"
   },
   "settings": {
     "title": "Inställningar",

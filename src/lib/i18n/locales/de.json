@@ -659,7 +659,8 @@
     "erase": "Löschen",
     "backupSealing": "Versiegelte Backups",
     "backupSealingHint": "Bei jeder Sicherung nach einem Passwort fragen. Ohne Passwort ist die Kopie ungeschützt.",
-    "checking": "Wird überprüft…"
+    "checking": "Wird überprüft…",
+    "secretSaved": "App-Sperre ist aktiv"
   },
   "settings": {
     "title": "Einstellungen",

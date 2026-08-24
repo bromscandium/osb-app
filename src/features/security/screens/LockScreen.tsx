@@ -6,6 +6,7 @@ import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 
 import { OptionList } from '@/components/choice/OptionList';
+import { useToast } from '@/components/overlays/Toast';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
 import { SecretField } from '@/components/fields/SecretField';
@@ -27,6 +28,7 @@ const LockScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const toast = useToast();
 
   const { data: settings } = useQuery({
     queryKey: ['security', 'settings'],
@@ -63,6 +65,7 @@ const LockScreen = () => {
     await queryClient.invalidateQueries({ queryKey: ['security'] });
 
     setShare(null);
+    toast(t('security.secretSaved'), 'success');
     router.back();
   };
 
@@ -77,7 +80,7 @@ const LockScreen = () => {
       back
       title={t(changing ? 'security.changeSecret' : 'security.setUpTitle')}
     >
-      <View className={`${LAYOUT.sectionGap} ${LAYOUT.screenX}`}>
+      <View className={`flex-1 ${LAYOUT.sectionGap} ${LAYOUT.screenX}`}>
         <Section title={t('security.method')}>
           <OptionList
             selected={kind}
@@ -90,9 +93,6 @@ const LockScreen = () => {
             options={secretKinds.map((value) => ({
               value,
               label: t(`security.methods.${value}`),
-              hint: t(`security.methodHints.${value}`, {
-                count: minimumLength(value),
-              }),
             }))}
           />
         </Section>
@@ -171,6 +171,12 @@ const LockScreen = () => {
             onPress={() => router.back()}
           />
         </Stack>
+
+        <View className="mt-auto pb-2 pt-4">
+          <Text variant="caption">
+            {t(`security.methodHints.${kind}`, { count: minimumLength(kind) })}
+          </Text>
+        </View>
       </View>
     </Screen>
   );

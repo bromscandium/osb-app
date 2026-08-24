@@ -677,7 +677,8 @@
     "erase": "Skasuj",
     "backupSealing": "Zabezpieczone kopie zapasowe",
     "backupSealingHint": "Wymagaj hasła przy tworzeniu każdej kopii. Bez niego kopia nie jest szyfrowana.",
-    "checking": "Sprawdzanie…"
+    "checking": "Sprawdzanie…",
+    "secretSaved": "Blokada jest włączona"
   },
   "settings": {
     "title": "Ustawienia",

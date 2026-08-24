@@ -668,7 +668,8 @@
     "erase": "Borrar",
     "backupSealing": "Copias protegidas",
     "backupSealingHint": "Pedir una contraseña al crear una copia. Sin ella, la copia queda desprotegida.",
-    "checking": "Comprobando…"
+    "checking": "Comprobando…",
+    "secretSaved": "El bloqueo está activado"
   },
   "settings": {
     "title": "Ajustes",

@@ -659,7 +659,8 @@
     "erase": "Wissen",
     "backupSealing": "Beveiligde back-ups",
     "backupSealingHint": "Vraag om een wachtwoord bij elke kopie. Zonder wachtwoord is de kopie onbeveiligd.",
-    "checking": "Controleren…"
+    "checking": "Controleren…",
+    "secretSaved": "Appvergrendeling staat aan"
   },
   "settings": {
     "title": "Instellingen",

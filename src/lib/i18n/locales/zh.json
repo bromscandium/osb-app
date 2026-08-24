@@ -650,7 +650,8 @@
     "erase": "删除",
     "backupSealing": "加密备份",
     "backupSealingHint": "创建备份时要求输入密码。否则备份将无密码保护。",
-    "checking": "正在检查…"
+    "checking": "正在检查…",
+    "secretSaved": "应用锁已开启"
   },
   "settings": {
     "title": "设置",

@@ -668,7 +668,8 @@
     "erase": "Effacer",
     "backupSealing": "Sauvegardes chiffrées",
     "backupSealingHint": "Demander un mot de passe lors de chaque création de copie. Sans cela, la copie n'est pas protégée.",
-    "checking": "Vérification…"
+    "checking": "Vérification…",
+    "secretSaved": "Le verrouillage est activé"
   },
   "settings": {
     "title": "Réglages",

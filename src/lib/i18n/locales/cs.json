@@ -677,7 +677,8 @@
     "erase": "Smazat",
     "backupSealing": "Zabezpečené zálohy",
     "backupSealingHint": "Vyžadovat heslo při každém vytvoření zálohy. Bez něj zůstane záloha nechráněná.",
-    "checking": "Kontrola…"
+    "checking": "Kontrola…",
+    "secretSaved": "Zámek je zapnutý"
   },
   "settings": {
     "title": "Nastavení",

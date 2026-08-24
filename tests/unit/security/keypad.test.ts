@@ -75,3 +75,25 @@ describe('readyToSubmit', () => {
     expect(readyToSubmit('12345678', null)).toBe(false);
   });
 });
+
+describe('what the dots give away', () => {
+  it('shows one dot per digit typed and no empty ones after', () => {
+    const dots = dotsFor(4, null);
+
+    expect(dots.shown).toBe(4);
+    expect(dots.filled).toBe(4);
+  });
+
+  it('grows as the code is typed, so the length stays the typist’s', () => {
+    const shown = [1, 2, 3, 4, 5].map((n) => dotsFor(n, null).shown);
+
+    expect(shown).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('stops growing once the row is full and counts the rest', () => {
+    const dots = dotsFor(11, null);
+
+    expect(dots.shown).toBe(8);
+    expect(dots.overflowed).toBe(true);
+  });
+});

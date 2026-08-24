@@ -650,7 +650,8 @@
     "erase": "Xoá",
     "backupSealing": "Niêm phong bản sao lưu",
     "backupSealingHint": "Yêu cầu mật khẩu mỗi khi tạo bản sao. Nếu không, bản sao sẽ ở dạng mở.",
-    "checking": "Đang kiểm tra…"
+    "checking": "Đang kiểm tra…",
+    "secretSaved": "Đã bật khóa ứng dụng"
   },
   "settings": {
     "title": "Cài đặt",
