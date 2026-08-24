@@ -11,12 +11,15 @@ import { Confirm } from '@/components/overlays/Confirm';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Card } from '@/components/ui/Card';
 import { DetailList } from '@/features/transactions/components/DetailList';
+import { PickerSheet } from '@/components/choice/PickerSheet';
+import { STATUS_MARKS } from '@/features/transactions/domain/status';
 import { TransactionCard } from '@/features/transactions/components/TransactionCard';
 import { detailsOf, rateLine } from '@/features/transactions/domain/details';
 import { useLiveData } from '@/hooks/useLiveData';
 import { DraftParts } from '@/features/ai/components/DraftParts';
 import {
   deleteTransaction,
+  setTransactionStatus,
   tagNamesForQuery,
   splitGroupQuery,
   transactionQuery,
@@ -36,6 +39,14 @@ const ViewTransactionScreen = () => {
 
   const [removing, setRemoving] = useState(false);
   const [flipped, setFlipped] = useState(false);
+  const [staging, setStaging] = useState(false);
+
+  const statusOptions = STATUS_MARKS.map((mark) => ({
+    value: mark.status,
+    label: t(mark.labelKey),
+    icon: mark.icon,
+    tint: theme[mark.tone],
+  }));
 
   const { data: rows } = useLiveData(
     () => transactionQuery(id),
@@ -196,6 +207,24 @@ const ViewTransactionScreen = () => {
         }}
       />
 
+      <PickerSheet
+        visible={staging}
+        label={t('transactions.status')}
+        sections={[
+          {
+            key: 'statuses',
+            title: t('transactions.status'),
+            data: statusOptions,
+          },
+        ]}
+        value={row.status}
+        fallbackIcon="Check"
+        onChange={(next) => {
+          void setTransactionStatus(row.id, next);
+        }}
+        onClose={() => setStaging(false)}
+      />
+
       <Stack>
         <Card>
           <TransactionCard
@@ -255,8 +284,9 @@ const ViewTransactionScreen = () => {
         <Card>
           <DetailList
             rows={details}
-            onPressRow={(id) => {
-              if (id === 'rate') setFlipped((was) => !was);
+            onPressRow={(rowId) => {
+              if (rowId === 'rate') setFlipped((was) => !was);
+              if (rowId === 'status') setStaging(true);
             }}
           />
         </Card>

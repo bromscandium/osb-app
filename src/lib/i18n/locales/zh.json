@@ -140,9 +140,9 @@
     "view": "交易",
     "status": "状态",
     "statuses": {
-      "cleared": "已结清",
-      "pending": "待处理",
-      "reconciled": "已对账"
+      "accepted": "已接受",
+      "draft": "草稿",
+      "cancelled": "已取消"
     },
     "source": "添加方式",
     "sources": {
@@ -412,7 +412,8 @@
     "days": "天",
     "loadAccounts": "加载账户",
     "banksTab": "银行",
-    "cryptosTab": "加密货币"
+    "cryptosTab": "加密货币",
+    "draftFirst": "保存为草稿"
   },
   "appearance": {
     "empty": "跟随系统主题",

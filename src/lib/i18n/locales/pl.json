@@ -140,9 +140,9 @@
     "view": "Transakcja",
     "status": "Status",
     "statuses": {
-      "cleared": "Rozliczona",
-      "pending": "Oczekująca",
-      "reconciled": "Uzgodniona"
+      "accepted": "Zaakceptowana",
+      "draft": "Szkic",
+      "cancelled": "Anulowana"
     },
     "source": "Dodane przez",
     "sources": {
@@ -427,7 +427,8 @@
     "days": "dni",
     "loadAccounts": "Wczytaj konta",
     "banksTab": "Banki",
-    "cryptosTab": "Kryptowaluty"
+    "cryptosTab": "Kryptowaluty",
+    "draftFirst": "Zapisuj jako szkic"
   },
   "appearance": {
     "empty": "Zgodnie z motywem systemu",

@@ -11,6 +11,7 @@ import {
   transactions,
   type NewTransaction,
 } from '@/lib/db';
+import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { nowIso } from '@/lib/time';
 import { transactionTags, tags } from '@/lib/db';
 import type { TransactionFilter } from '@/features/transactions/domain/filter';
@@ -78,6 +79,7 @@ const LIST_COLUMNS = {
   counterAccountId: transactions.counterAccountId,
   categoryId: transactions.categoryId,
   splitGroupId: transactions.splitGroupId,
+  status: transactions.status,
 };
 
 export interface Page {
@@ -123,6 +125,8 @@ export const tagNamesForQuery = (ids: readonly string[]) =>
     .innerJoin(tags, eq(tags.id, transactionTags.tagId))
     .where(inArray(transactionTags.transactionId, [...ids]));
 
+export const COUNTED = eq(transactions.status, 'accepted');
+
 export const transactionSummaryQuery = () =>
   db
     .select({
@@ -146,6 +150,7 @@ export const transactionSummaryQuery = () =>
     .leftJoin(accounts, eq(transactions.accountId, accounts.id))
     .leftJoin(categories, eq(transactions.categoryId, categories.id))
     .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .where(COUNTED)
     .orderBy(desc(transactions.occurredAt));
 
 export const transactionsBetweenQuery = (from: string, to: string) =>
@@ -171,7 +176,7 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
     .leftJoin(accounts, eq(transactions.accountId, accounts.id))
     .leftJoin(categories, eq(transactions.categoryId, categories.id))
     .leftJoin(payees, eq(transactions.payeeId, payees.id))
-    .where(between(transactions.occurredAt, from, to))
+    .where(and(between(transactions.occurredAt, from, to), COUNTED))
     .orderBy(desc(transactions.occurredAt));
 
 const counterAccounts = alias(accounts, 'counter_accounts');
@@ -193,7 +198,7 @@ export const flowBetweenQuery = (from: string, to: string) =>
       counterAccounts,
       eq(transactions.counterAccountId, counterAccounts.id),
     )
-    .where(between(transactions.occurredAt, from, to));
+    .where(and(between(transactions.occurredAt, from, to), COUNTED));
 
 const parentCategories = alias(categories, 'parent_categories');
 
@@ -235,7 +240,9 @@ export const transactionQuery = (id: string) =>
     .where(eq(transactions.id, id))
     .limit(1);
 
-const resolvePayee = async (name: string | null): Promise<string | null> => {
+export const resolvePayee = async (
+  name: string | null,
+): Promise<string | null> => {
   const trimmed = name?.trim();
   if (!trimmed) return null;
 
@@ -448,6 +455,28 @@ export const updateTransaction = async (
 
 export const deleteTransaction = async (id: string): Promise<void> => {
   await db.delete(transactions).where(eq(transactions.id, id));
+};
+
+export const setTransactionStatus = async (
+  id: string,
+  status: TransactionStatus,
+): Promise<void> => {
+  const [row] = await db
+    .select({ splitGroupId: transactions.splitGroupId })
+    .from(transactions)
+    .where(eq(transactions.id, id))
+    .limit(1);
+
+  const group = row?.splitGroupId ?? null;
+
+  await db
+    .update(transactions)
+    .set({ status })
+    .where(
+      group === null
+        ? eq(transactions.id, id)
+        : eq(transactions.splitGroupId, group),
+    );
 };
 
 export const defaultOccurredAt = (): string => nowIso();

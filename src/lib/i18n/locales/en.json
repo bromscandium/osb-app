@@ -140,9 +140,9 @@
     "view": "Transaction",
     "status": "Status",
     "statuses": {
-      "cleared": "Cleared",
-      "pending": "Pending",
-      "reconciled": "Reconciled"
+      "accepted": "Accepted",
+      "draft": "Draft",
+      "cancelled": "Cancelled"
     },
     "source": "Added by",
     "sources": {
@@ -417,7 +417,8 @@
     "days": "days",
     "loadAccounts": "Load accounts",
     "banksTab": "Banks",
-    "cryptosTab": "Cryptos"
+    "cryptosTab": "Cryptos",
+    "draftFirst": "Save as draft"
   },
   "appearance": {
     "empty": "Follows the system theme",

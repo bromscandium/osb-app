@@ -140,9 +140,9 @@
     "view": "Buchung",
     "status": "Status",
     "statuses": {
-      "cleared": "Gebucht",
-      "pending": "Ausstehend",
-      "reconciled": "Abgeglichen"
+      "accepted": "Angenommen",
+      "draft": "Entwurf",
+      "cancelled": "Storniert"
     },
     "source": "Hinzugefügt von",
     "sources": {
@@ -417,7 +417,8 @@
     "days": "Tage",
     "loadAccounts": "Konten laden",
     "banksTab": "Banken",
-    "cryptosTab": "Kryptos"
+    "cryptosTab": "Kryptos",
+    "draftFirst": "Als Entwurf speichern"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",

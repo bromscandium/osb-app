@@ -140,9 +140,9 @@
     "view": "Transakce",
     "status": "Stav",
     "statuses": {
-      "cleared": "Zaúčtováno",
-      "pending": "Čeká",
-      "reconciled": "Odsouhlaseno"
+      "accepted": "Přijato",
+      "draft": "Koncept",
+      "cancelled": "Zrušeno"
     },
     "source": "Přidáno",
     "sources": {
@@ -427,7 +427,8 @@
     "days": "dní",
     "loadAccounts": "Načíst účty",
     "banksTab": "Banky",
-    "cryptosTab": "Kryptoměny"
+    "cryptosTab": "Kryptoměny",
+    "draftFirst": "Ukládat jako koncept"
   },
   "appearance": {
     "empty": "Řídí se motivem systému",

@@ -140,9 +140,9 @@
     "view": "Transactie",
     "status": "Status",
     "statuses": {
-      "cleared": "Verwerkt",
-      "pending": "In afwachting",
-      "reconciled": "Afgestemd"
+      "accepted": "Geaccepteerd",
+      "draft": "Concept",
+      "cancelled": "Geannuleerd"
     },
     "source": "Toegevoegd door",
     "sources": {
@@ -417,7 +417,8 @@
     "days": "dagen",
     "loadAccounts": "Rekeningen laden",
     "banksTab": "Banken",
-    "cryptosTab": "Crypto's"
+    "cryptosTab": "Crypto's",
+    "draftFirst": "Opslaan als concept"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",

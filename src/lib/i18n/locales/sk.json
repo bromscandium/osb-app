@@ -140,9 +140,9 @@
     "view": "Transakcia",
     "status": "Stav",
     "statuses": {
-      "cleared": "Zaúčtovaná",
-      "pending": "Čaká",
-      "reconciled": "Odsúhlasená"
+      "accepted": "Prijatá",
+      "draft": "Koncept",
+      "cancelled": "Zrušená"
     },
     "source": "Pridané",
     "sources": {
@@ -427,7 +427,8 @@
     "days": "dní",
     "loadAccounts": "Načítať účty",
     "banksTab": "Banky",
-    "cryptosTab": "Kryptomeny"
+    "cryptosTab": "Kryptomeny",
+    "draftFirst": "Ukladať ako koncept"
   },
   "appearance": {
     "empty": "Riadi sa motívom systému",

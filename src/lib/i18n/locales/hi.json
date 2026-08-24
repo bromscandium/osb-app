@@ -140,9 +140,9 @@
     "view": "लेनदेन",
     "status": "स्थिति",
     "statuses": {
-      "cleared": "निपटाया गया",
-      "pending": "लंबित",
-      "reconciled": "मिलान किया गया"
+      "accepted": "स्वीकृत",
+      "draft": "मसौदा",
+      "cancelled": "रद्द"
     },
     "source": "जोड़ा गया",
     "sources": {
@@ -417,7 +417,8 @@
     "days": "दिन",
     "loadAccounts": "खाते लोड करें",
     "banksTab": "बैंक",
-    "cryptosTab": "क्रिप्टो"
+    "cryptosTab": "क्रिप्टो",
+    "draftFirst": "मसौदे के रूप में सहेजें"
   },
   "appearance": {
     "empty": "सिस्टम की थीम के साथ चलता है",

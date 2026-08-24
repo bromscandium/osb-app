@@ -140,9 +140,9 @@
     "view": "Tétel",
     "status": "Állapot",
     "statuses": {
-      "cleared": "Elszámolva",
-      "pending": "Függőben",
-      "reconciled": "Egyeztetve"
+      "accepted": "Elfogadva",
+      "draft": "Piszkozat",
+      "cancelled": "Törölve"
     },
     "source": "Hozzáadta",
     "sources": {
@@ -417,7 +417,8 @@
     "days": "nap",
     "loadAccounts": "Számlák betöltése",
     "banksTab": "Bankok",
-    "cryptosTab": "Kriptók"
+    "cryptosTab": "Kriptók",
+    "draftFirst": "Mentés piszkozatként"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",

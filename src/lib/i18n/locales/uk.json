@@ -140,9 +140,9 @@
     "view": "Транзакція",
     "status": "Стан",
     "statuses": {
-      "cleared": "Проведено",
-      "pending": "Очікує",
-      "reconciled": "Звірено"
+      "accepted": "Прийнято",
+      "draft": "Чернетка",
+      "cancelled": "Скасовано"
     },
     "source": "Додано",
     "sources": {
@@ -427,7 +427,8 @@
     "days": "днів",
     "loadAccounts": "Завантажити рахунки",
     "banksTab": "Банки",
-    "cryptosTab": "Криптовалюти"
+    "cryptosTab": "Криптовалюти",
+    "draftFirst": "Зберігати чернеткою"
   },
   "appearance": {
     "empty": "Слідує темі системи",

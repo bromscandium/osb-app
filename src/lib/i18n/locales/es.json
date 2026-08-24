@@ -140,9 +140,9 @@
     "view": "Transacción",
     "status": "Estado",
     "statuses": {
-      "cleared": "Liquidada",
-      "pending": "Pendiente",
-      "reconciled": "Conciliada"
+      "accepted": "Aceptada",
+      "draft": "Borrador",
+      "cancelled": "Cancelada"
     },
     "source": "Añadido por",
     "sources": {
@@ -422,7 +422,8 @@
     "days": "días",
     "loadAccounts": "Cargar cuentas",
     "banksTab": "Bancos",
-    "cryptosTab": "Criptomonedas"
+    "cryptosTab": "Criptomonedas",
+    "draftFirst": "Guardar como borrador"
   },
   "appearance": {
     "empty": "Sigue el tema del sistema",

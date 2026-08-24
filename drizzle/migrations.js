@@ -13,6 +13,7 @@ import m0008 from './0008_absurd_arclight.sql';
 import m0009 from './0009_fearless_venus.sql';
 import m0010 from './0010_keen_puff_adder.sql';
 import m0011 from './0011_familiar_leech.sql';
+import m0012 from './0012_certain_the_hood.sql';
 
   export default {
     journal,
@@ -28,7 +29,8 @@ m0007,
 m0008,
 m0009,
 m0010,
-m0011
+m0011,
+m0012
     }
   }
   

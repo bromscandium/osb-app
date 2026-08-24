@@ -140,9 +140,9 @@
     "view": "İşlem",
     "status": "Durum",
     "statuses": {
-      "cleared": "Gerçekleşti",
-      "pending": "Beklemede",
-      "reconciled": "Mutabık"
+      "accepted": "Onaylandı",
+      "draft": "Taslak",
+      "cancelled": "İptal edildi"
     },
     "source": "Ekleyen",
     "sources": {
@@ -417,7 +417,8 @@
     "days": "gün",
     "loadAccounts": "Hesapları yükle",
     "banksTab": "Bankalar",
-    "cryptosTab": "Kriptolar"
+    "cryptosTab": "Kriptolar",
+    "draftFirst": "Taslak olarak kaydet"
   },
   "appearance": {
     "empty": "Sistem temasını izler",

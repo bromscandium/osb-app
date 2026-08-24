@@ -140,9 +140,9 @@
     "view": "取引",
     "status": "状態",
     "statuses": {
-      "cleared": "確定",
-      "pending": "保留中",
-      "reconciled": "照合済み"
+      "accepted": "承認済み",
+      "draft": "下書き",
+      "cancelled": "キャンセル"
     },
     "source": "追加元",
     "sources": {
@@ -412,7 +412,8 @@
     "days": "日",
     "loadAccounts": "口座を読み込む",
     "banksTab": "銀行",
-    "cryptosTab": "暗号資産"
+    "cryptosTab": "暗号資産",
+    "draftFirst": "下書きとして保存"
   },
   "appearance": {
     "empty": "システムのテーマに従います",

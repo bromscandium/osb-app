@@ -140,9 +140,9 @@
     "view": "Transaction",
     "status": "Statut",
     "statuses": {
-      "cleared": "Compensée",
-      "pending": "En attente",
-      "reconciled": "Rapprochée"
+      "accepted": "Acceptée",
+      "draft": "Brouillon",
+      "cancelled": "Annulée"
     },
     "source": "Ajouté par",
     "sources": {
@@ -422,7 +422,8 @@
     "days": "jours",
     "loadAccounts": "Charger les comptes",
     "banksTab": "Banques",
-    "cryptosTab": "Cryptos"
+    "cryptosTab": "Cryptos",
+    "draftFirst": "Enregistrer en brouillon"
   },
   "appearance": {
     "empty": "Suit le thème du système",

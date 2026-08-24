@@ -140,9 +140,9 @@
     "view": "Transazione",
     "status": "Stato",
     "statuses": {
-      "cleared": "Liquidata",
-      "pending": "In sospeso",
-      "reconciled": "Riconciliata"
+      "accepted": "Accettata",
+      "draft": "Bozza",
+      "cancelled": "Annullata"
     },
     "source": "Aggiunto da",
     "sources": {
@@ -422,7 +422,8 @@
     "days": "giorni",
     "loadAccounts": "Carica i conti",
     "banksTab": "Banche",
-    "cryptosTab": "Cripto"
+    "cryptosTab": "Cripto",
+    "draftFirst": "Salva come bozza"
   },
   "appearance": {
     "empty": "Segue il tema di sistema",

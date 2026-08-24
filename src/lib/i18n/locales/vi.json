@@ -140,9 +140,9 @@
     "view": "Giao dịch",
     "status": "Trạng thái",
     "statuses": {
-      "cleared": "Đã thanh toán",
-      "pending": "Đang chờ",
-      "reconciled": "Đã đối chiếu"
+      "accepted": "Đã chấp nhận",
+      "draft": "Bản nháp",
+      "cancelled": "Đã hủy"
     },
     "source": "Được thêm bởi",
     "sources": {
@@ -412,7 +412,8 @@
     "days": "ngày",
     "loadAccounts": "Tải tài khoản",
     "banksTab": "Ngân hàng",
-    "cryptosTab": "Tiền mã hóa"
+    "cryptosTab": "Tiền mã hóa",
+    "draftFirst": "Lưu dưới dạng bản nháp"
   },
   "appearance": {
     "empty": "Theo giao diện của hệ thống",

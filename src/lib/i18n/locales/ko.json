@@ -140,9 +140,9 @@
     "view": "거래",
     "status": "상태",
     "statuses": {
-      "cleared": "처리됨",
-      "pending": "대기 중",
-      "reconciled": "대사 완료"
+      "accepted": "승인됨",
+      "draft": "초안",
+      "cancelled": "취소됨"
     },
     "source": "추가 방법",
     "sources": {
@@ -412,7 +412,8 @@
     "days": "일",
     "loadAccounts": "계좌 불러오기",
     "banksTab": "은행",
-    "cryptosTab": "가상자산"
+    "cryptosTab": "가상자산",
+    "draftFirst": "초안으로 저장"
   },
   "appearance": {
     "empty": "시스템 테마를 따릅니다",

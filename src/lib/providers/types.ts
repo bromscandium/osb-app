@@ -35,6 +35,8 @@ export interface ExternalTx {
   occurredAt: string;
   description: string;
   merchant?: string;
+  mcc?: number;
+  comment?: string;
   balanceAfter?: Micros;
   raw: unknown;
 }

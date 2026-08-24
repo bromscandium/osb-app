@@ -140,9 +140,9 @@
     "view": "Транзакцыя",
     "status": "Стан",
     "statuses": {
-      "cleared": "Праведзена",
-      "pending": "У чаканні",
-      "reconciled": "Зверана"
+      "accepted": "Прынята",
+      "draft": "Чарнавік",
+      "cancelled": "Скасавана"
     },
     "source": "Дададзена",
     "sources": {
@@ -427,7 +427,8 @@
     "days": "дзён",
     "loadAccounts": "Загрузіць рахункі",
     "banksTab": "Банкі",
-    "cryptosTab": "Крыпта"
+    "cryptosTab": "Крыпта",
+    "draftFirst": "Захоўваць чарнавіком"
   },
   "appearance": {
     "empty": "Ідзе за тэмай сістэмы",

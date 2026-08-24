@@ -140,9 +140,9 @@
     "view": "Transaksi",
     "status": "Status",
     "statuses": {
-      "cleared": "Lunas",
-      "pending": "Tertunda",
-      "reconciled": "Direkonsiliasi"
+      "accepted": "Diterima",
+      "draft": "Draf",
+      "cancelled": "Dibatalkan"
     },
     "source": "Ditambahkan oleh",
     "sources": {
@@ -412,7 +412,8 @@
     "days": "hari",
     "loadAccounts": "Muat akun",
     "banksTab": "Bank",
-    "cryptosTab": "Kripto"
+    "cryptosTab": "Kripto",
+    "draftFirst": "Simpan sebagai draf"
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",

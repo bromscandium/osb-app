@@ -140,9 +140,9 @@
     "view": "Tranzacție",
     "status": "Stare",
     "statuses": {
-      "cleared": "Decontată",
-      "pending": "În așteptare",
-      "reconciled": "Reconciliată"
+      "accepted": "Acceptată",
+      "draft": "Ciornă",
+      "cancelled": "Anulată"
     },
     "source": "Adăugat de",
     "sources": {
@@ -422,7 +422,8 @@
     "days": "zile",
     "loadAccounts": "Încarcă conturile",
     "banksTab": "Bănci",
-    "cryptosTab": "Cripto"
+    "cryptosTab": "Cripto",
+    "draftFirst": "Salvează ca ciornă"
   },
   "appearance": {
     "empty": "Urmează tema sistemului",

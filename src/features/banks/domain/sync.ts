@@ -1,4 +1,5 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
+import type { AutoStatus } from '@/lib/db/schema/connections';
 import type {
   ExternalAccount,
   ExternalTx,
@@ -6,6 +7,7 @@ import type {
   ProviderResult,
 } from '@/lib/providers/types';
 import { providerById } from '@/lib/providers/registry';
+import { rangeSince } from './range';
 import {
   linkedAccountsQuery,
   markConnectionSynced,
@@ -22,18 +24,11 @@ export const FAILURE_LABELS: Record<ProviderFailure, TranslationKey> = {
   unsupported: 'connections.errorUnsupported',
 };
 
-export const DEFAULT_RANGE_DAYS = 30;
-const DAY_MS = 86_400_000;
-
-export const rangeEnding = (now: Date, days: number) => ({
-  from: new Date(now.getTime() - Math.max(1, days) * DAY_MS).toISOString(),
-  to: now.toISOString(),
-});
-
 export interface SyncSettings {
   connectionId: string;
   providerId: string;
-  days: number;
+  since: string | null;
+  writeAs: AutoStatus;
   table: RateTable | null;
   baseCurrency: string;
   now: Date;
@@ -62,7 +57,7 @@ export const syncConnection = async (
   if (!provider) return { ok: false, failure: 'unsupported' };
 
   const linked = await linkedAccountsQuery(settings.connectionId);
-  const range = rangeEnding(settings.now, settings.days);
+  const range = rangeSince(settings.now, settings.since);
 
   const collected = new Map<string, ExternalTx>();
 
@@ -85,6 +80,7 @@ export const syncConnection = async (
     [...collected.values()],
     settings.table,
     settings.baseCurrency,
+    settings.writeAs,
   );
 
   await markConnectionSynced(settings.connectionId, settings.now.toISOString());

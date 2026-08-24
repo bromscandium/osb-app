@@ -140,9 +140,9 @@
     "view": "Transaktion",
     "status": "Status",
     "statuses": {
-      "cleared": "Bokförd",
-      "pending": "Väntande",
-      "reconciled": "Avstämd"
+      "accepted": "Godkänd",
+      "draft": "Utkast",
+      "cancelled": "Avbruten"
     },
     "source": "Tillagd av",
     "sources": {
@@ -417,7 +417,8 @@
     "days": "dagar",
     "loadAccounts": "Ladda konton",
     "banksTab": "Banker",
-    "cryptosTab": "Kryptovalutor"
+    "cryptosTab": "Kryptovalutor",
+    "draftFirst": "Spara som utkast"
   },
   "appearance": {
     "empty": "Följer systemets tema",

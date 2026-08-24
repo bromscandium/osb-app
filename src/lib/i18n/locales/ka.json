@@ -140,9 +140,9 @@
     "view": "ტრანზაქცია",
     "status": "სტატუსი",
     "statuses": {
-      "cleared": "გატარებული",
-      "pending": "მოლოდინში",
-      "reconciled": "შედარებული"
+      "accepted": "მიღებული",
+      "draft": "მონახაზი",
+      "cancelled": "გაუქმებული"
     },
     "source": "დაამატა",
     "sources": {
@@ -417,7 +417,8 @@
     "days": "დღე",
     "loadAccounts": "ანგარიშების ჩატვირთვა",
     "banksTab": "ბანკები",
-    "cryptosTab": "კრიპტო"
+    "cryptosTab": "კრიპტო",
+    "draftFirst": "შენახვა მონახაზად"
   },
   "appearance": {
     "empty": "მიჰყვება სისტემის თემას",

@@ -1,10 +1,14 @@
-import { and, between, eq, isNotNull, isNull, sql } from 'drizzle-orm';
+import { and, between, desc, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 
-import { accounts, connections, db, transactions } from '@/lib/db';
+import { accounts, categories, connections, db, transactions } from '@/lib/db';
 import { newId } from '@/lib/id';
+import { nowIso } from '@/lib/time';
 import type { ExternalTx } from '@/lib/providers/types';
+import type { AutoStatus } from '@/lib/db/schema/connections';
 import type { RateTable } from '@/features/rates/domain/api';
-import { heldAmounts } from './transactions';
+import { heldAmounts, resolvePayee } from './transactions';
+import { mccName } from '@/lib/providers/mcc';
+import type { CategoryKind } from '@/lib/db/schema/categories';
 import { TWIN_WINDOW_MS } from '@/features/notifications/domain/twin';
 
 export const connectionListQuery = () =>
@@ -15,6 +19,7 @@ export const connectionListQuery = () =>
       institutionId: connections.institutionId,
       label: connections.label,
       lastSyncedAt: connections.lastSyncedAt,
+      writeAs: connections.writeAs,
       enabled: connections.enabled,
       accountCount: sql<number>`(
       select count(*) from accounts a where a.connection_id = connections.id
@@ -38,6 +43,7 @@ export const createConnection = async (
     providerId: values.providerId,
     institutionId: values.institutionId,
     label: values.label.trim(),
+    lastSyncedAt: nowIso(),
   });
 
   return id;
@@ -63,6 +69,12 @@ export const markConnectionSynced = (
     .update(connections)
     .set({ lastSyncedAt: at })
     .where(eq(connections.id, id));
+
+export const setConnectionWriteAs = (
+  id: string,
+  writeAs: AutoStatus,
+): Promise<unknown> =>
+  db.update(connections).set({ writeAs }).where(eq(connections.id, id));
 
 export const deleteConnection = async (id: string): Promise<void> => {
   await db
@@ -190,11 +202,50 @@ const chargedRate = (entry: ExternalTx): number | null => {
   return charged / spent;
 };
 
+const categoryFor = async (
+  payeeId: string | null,
+  entry: ExternalTx,
+  kind: CategoryKind,
+): Promise<string | null> => {
+  if (payeeId) {
+    const [last] = await db
+      .select({ id: transactions.categoryId })
+      .from(transactions)
+      .where(
+        and(
+          eq(transactions.payeeId, payeeId),
+          isNotNull(transactions.categoryId),
+        ),
+      )
+      .orderBy(desc(transactions.occurredAt))
+      .limit(1);
+
+    if (last?.id) return last.id;
+  }
+
+  const name = mccName(entry.mcc ?? null);
+  if (!name) return null;
+
+  const [row] = await db
+    .select({ id: categories.id })
+    .from(categories)
+    .where(
+      and(
+        sql`lower(${categories.name}) = lower(${name})`,
+        eq(categories.kind, kind),
+      ),
+    )
+    .limit(1);
+
+  return row?.id ?? null;
+};
+
 export const recordExternal = async (
   connectionId: string,
   incoming: readonly ExternalTx[],
   table: RateTable | null,
   baseCurrency: string,
+  writeAs: AutoStatus = 'draft',
 ): Promise<RecordOutcome> => {
   const outcome: RecordOutcome = {
     written: 0,
@@ -231,15 +282,18 @@ export const recordExternal = async (
       continue;
     }
 
+    const kind = entry.amount < 0 ? ('expense' as const) : ('income' as const);
+    const payeeId = await resolvePayee(entry.merchant ?? entry.description);
+
     const values = {
-      type: entry.amount < 0 ? ('expense' as const) : ('income' as const),
+      type: kind,
       amount: entry.amount,
       currency: entry.currency,
       occurredAt: entry.occurredAt,
       accountId,
       counterAccountId: null,
-      categoryId: null,
-      note: entry.description,
+      categoryId: await categoryFor(payeeId, entry, kind),
+      note: entry.comment ?? null,
       rate: chargedRate(entry),
       baseRate: null,
       received: null,
@@ -251,6 +305,8 @@ export const recordExternal = async (
         id: newId(),
         ...values,
         ...(await heldAmounts(values, table, baseCurrency)),
+        payeeId,
+        status: writeAs,
         source: 'provider',
         externalId: entry.externalId,
         connectionId,

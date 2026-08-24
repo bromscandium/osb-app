@@ -1,6 +1,9 @@
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 import { createdAt, primaryId } from './shared';
+import type { TransactionStatus } from './transactions';
+
+export type AutoStatus = Extract<TransactionStatus, 'accepted' | 'draft'>;
 
 export const connections = sqliteTable(
   'connections',
@@ -10,6 +13,7 @@ export const connections = sqliteTable(
     institutionId: text('institution_id').notNull().default(''),
     label: text('label').notNull(),
     lastSyncedAt: text('last_synced_at'),
+    writeAs: text('write_as').$type<AutoStatus>().notNull().default('draft'),
     enabled: integer('enabled', { mode: 'boolean' }).notNull().default(true),
     createdAt: createdAt(),
   },
