@@ -12,7 +12,7 @@ const supported =
   Number(Platform.Version) >= ANDROID_RENDER_EFFECT;
 
 export const useGreyscale = (): GreyscaleStyle | null => {
-  const mode = useAppearanceStore((state) => state.surfaceMode);
+  const mode = useAppearanceStore((state) => state.colorVision);
 
   return greyscaleStyle(mode, supported);
 };
