@@ -17,6 +17,8 @@ import { cn } from '@/lib/cn';
 interface Props {
   leading?: React.ReactNode;
   back?: boolean;
+  onBack?: () => void;
+  bodyRef?: React.RefObject<ScrollView | null>;
   title?: string;
   action?: React.ReactNode;
   headerBelow?: React.ReactNode;
@@ -32,6 +34,8 @@ const DEFAULT_EDGES = { top: true, bottom: true };
 const ScreenBody = ({
   leading,
   back = false,
+  onBack,
+  bodyRef,
   title,
   action,
   headerBelow,
@@ -64,7 +68,13 @@ const ScreenBody = ({
     >
       {title ? (
         <ScreenHeader
-          leading={back ? <BackButton label={t('common.back')} /> : leading}
+          leading={
+            back ? (
+              <BackButton label={t('common.back')} onPress={onBack} />
+            ) : (
+              leading
+            )
+          }
           title={title}
           action={action}
           below={headerBelow}
@@ -72,6 +82,7 @@ const ScreenBody = ({
       ) : null}
 
       <Body
+        ref={scroll ? bodyRef : undefined}
         showsVerticalScrollIndicator={false}
         className={cn('flex-1', scroll ? undefined : inset)}
         contentContainerClassName={scroll ? inset : undefined}

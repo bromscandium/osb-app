@@ -72,7 +72,9 @@
       "account": "Choisissez un compte.",
       "transferNeedsCounterAccount": "Choisissez le compte de destination.",
       "transferNeedsTwoAccounts": "Un virement demande deux comptes différents.",
-      "split": "La somme des parts doit faire le montant."
+      "split": "La somme des parts doit faire le montant.",
+      "item": "Indiquez ce que c’était.",
+      "category": "Choisissez une catégorie."
     },
     "currency": "Devise",
     "search": "Rechercher des opérations",
@@ -175,7 +177,11 @@
     "deleteChosen_other": "Supprimer {{count}} transactions ?",
     "splitParts_one": "{{count}} partie",
     "splitParts_many": "{{count}} parts",
-    "splitParts_other": "{{count}} parties"
+    "splitParts_other": "{{count}} parties",
+    "leaveTitle": "Garder ce qui est commencé ?",
+    "leaveHint": "Vous ne l’avez pas encore enregistré.",
+    "leaveDraft": "Enregistrer en brouillon",
+    "leaveErase": "Abandonner"
   },
   "accounts": {
     "title": "Comptes",

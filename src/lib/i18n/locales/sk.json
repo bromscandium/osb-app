@@ -72,7 +72,9 @@
       "account": "Vyberte účet.",
       "transferNeedsCounterAccount": "Vyberte účet, kam sa prevádza.",
       "transferNeedsTwoAccounts": "Prevod potrebuje dva rôzne účty.",
-      "split": "Časti musia dať dokopy sumu."
+      "split": "Časti musia dať dokopy sumu.",
+      "item": "Napíš, čo to bolo.",
+      "category": "Vyber kategóriu."
     },
     "currency": "Mena",
     "search": "Hľadať transakcie",
@@ -177,7 +179,11 @@
     "splitParts_one": "{{count}} časť",
     "splitParts_few": "{{count}} časti",
     "splitParts_many": "{{count}} časti",
-    "splitParts_other": "{{count}} častí"
+    "splitParts_other": "{{count}} častí",
+    "leaveTitle": "Zachovať rozrobené?",
+    "leaveHint": "Ešte si to neuložil.",
+    "leaveDraft": "Uložiť ako koncept",
+    "leaveErase": "Zahodiť"
   },
   "accounts": {
     "title": "Účty",

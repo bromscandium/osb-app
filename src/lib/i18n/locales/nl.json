@@ -72,7 +72,9 @@
       "account": "Kies een rekening.",
       "transferNeedsCounterAccount": "Kies de rekening waarnaar wordt overgeboekt.",
       "transferNeedsTwoAccounts": "Een overboeking heeft twee verschillende rekeningen nodig.",
-      "split": "De delen moeten samen het bedrag zijn."
+      "split": "De delen moeten samen het bedrag zijn.",
+      "item": "Schrijf op wat dit was.",
+      "category": "Kies een categorie."
     },
     "currency": "Valuta",
     "search": "Boekingen zoeken",
@@ -173,7 +175,11 @@
     "deleteChosen_one": "{{count}} transactie verwijderen?",
     "deleteChosen_other": "{{count}} transacties verwijderen?",
     "splitParts_one": "{{count}} deel",
-    "splitParts_other": "{{count}} delen"
+    "splitParts_other": "{{count}} delen",
+    "leaveTitle": "Bewaren wat je begon?",
+    "leaveHint": "Je hebt dit nog niet opgeslagen.",
+    "leaveDraft": "Opslaan als concept",
+    "leaveErase": "Weggooien"
   },
   "accounts": {
     "title": "Rekeningen",

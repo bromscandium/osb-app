@@ -46,7 +46,8 @@ const TransactionRowView = ({
   const theme = useTheme();
   const split = (row.splitParts ?? 1) > 1;
   const pending = row.status && row.status !== 'accepted' ? row.status : null;
-  const pendingTone = pending === 'draft' ? theme.primary : theme.destructive;
+  const pendingTone =
+    pending === 'draft' ? theme.mutedForeground : theme.destructive;
 
   return (
     <Pressable

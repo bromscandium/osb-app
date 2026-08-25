@@ -34,10 +34,12 @@ interface Props {
   past: readonly { accountId: string | null; categoryId: string | null }[];
   listensFirst: boolean;
   onFilled: (draft: EntryReply) => void;
+  onFocus?: () => void;
 }
 
 export const AssistantComposer = ({
   context,
+  onFocus,
   past,
   listensFirst,
   onFilled,
@@ -119,6 +121,7 @@ export const AssistantComposer = ({
           multiline
           placeholder={t('ai.ask')}
           onChangeText={setSaid}
+          onFocus={onFocus}
         />
       </View>
 

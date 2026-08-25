@@ -90,6 +90,14 @@ export const GridPickerField = <T extends string>({
           <ChevronRight color={theme.mutedForeground} size={16} />
         </Pressable>
 
+        {error ? (
+          <View className="px-3 pb-2">
+            <Text variant="caption" tone="destructive">
+              {error}
+            </Text>
+          </View>
+        ) : null}
+
         {sheet}
       </>
     );

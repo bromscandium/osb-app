@@ -72,7 +72,9 @@
       "account": "Оберіть рахунок.",
       "transferNeedsCounterAccount": "Оберіть рахунок, на який переказуєте.",
       "transferNeedsTwoAccounts": "Для переказу потрібні два різні рахунки.",
-      "split": "Сума частин має дорівнювати сумі транзакції."
+      "split": "Сума частин має дорівнювати сумі транзакції.",
+      "item": "Напишіть, що це було.",
+      "category": "Оберіть категорію."
     },
     "currency": "Валюта",
     "search": "Пошук транзакцій",
@@ -177,7 +179,11 @@
     "splitParts_one": "{{count}} частина",
     "splitParts_few": "{{count}} частини",
     "splitParts_many": "{{count}} частин",
-    "splitParts_other": "{{count}} частини"
+    "splitParts_other": "{{count}} частини",
+    "leaveTitle": "Зберегти почате?",
+    "leaveHint": "Ви ще не зберегли цю транзакцію.",
+    "leaveDraft": "Зберегти чернеткою",
+    "leaveErase": "Стерти"
   },
   "accounts": {
     "title": "Рахунки",

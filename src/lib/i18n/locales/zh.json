@@ -72,7 +72,9 @@
       "account": "请选择账户。",
       "transferNeedsCounterAccount": "请选择转入的账户。",
       "transferNeedsTwoAccounts": "转账需要两个不同的账户。",
-      "split": "各部分之和必须等于金额。"
+      "split": "各部分之和必须等于金额。",
+      "item": "写下这是什么。",
+      "category": "选择一个分类。"
     },
     "currency": "货币",
     "search": "搜索交易",
@@ -171,7 +173,11 @@
     "assistantAutoSave": "不询问即保存助手的更改",
     "useAssistant": "使用助手",
     "deleteChosen_other": "删除 {{count}} 笔交易？",
-    "splitParts_other": "{{count}} 笔拆分"
+    "splitParts_other": "{{count}} 笔拆分",
+    "leaveTitle": "保留已经填的内容吗？",
+    "leaveHint": "你还没有保存。",
+    "leaveDraft": "保存为草稿",
+    "leaveErase": "丢弃"
   },
   "accounts": {
     "title": "账户",

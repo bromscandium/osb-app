@@ -72,7 +72,9 @@
       "account": "Pilih akun.",
       "transferNeedsCounterAccount": "Pilih akun tujuan transfer.",
       "transferNeedsTwoAccounts": "Transfer membutuhkan dua akun berbeda.",
-      "split": "Bagian-bagiannya harus berjumlah sama dengan totalnya."
+      "split": "Bagian-bagiannya harus berjumlah sama dengan totalnya.",
+      "item": "Tulis ini apa.",
+      "category": "Pilih kategori."
     },
     "currency": "Mata uang",
     "search": "Cari transaksi",
@@ -171,7 +173,11 @@
     "assistantAutoSave": "Simpan perubahan asisten tanpa konfirmasi",
     "useAssistant": "Gunakan asisten",
     "deleteChosen_other": "Hapus {{count}} transaksi?",
-    "splitParts_other": "{{count}} bagian"
+    "splitParts_other": "{{count}} bagian",
+    "leaveTitle": "Simpan yang sudah dimulai?",
+    "leaveHint": "Kamu belum menyimpan ini.",
+    "leaveDraft": "Simpan sebagai draf",
+    "leaveErase": "Buang"
   },
   "accounts": {
     "title": "Akun",

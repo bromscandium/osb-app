@@ -72,7 +72,9 @@
       "account": "Válassz számlát.",
       "transferNeedsCounterAccount": "Válaszd ki, melyik számlára megy az átvezetés.",
       "transferNeedsTwoAccounts": "Az átvezetéshez két különböző számla kell.",
-      "split": "A részeknek ki kell adniuk az összeget."
+      "split": "A részeknek ki kell adniuk az összeget.",
+      "item": "Írd le, mi volt ez.",
+      "category": "Válassz kategóriát."
     },
     "currency": "Pénznem",
     "search": "Tételek keresése",
@@ -173,7 +175,11 @@
     "deleteChosen_one": "Törli a(z) {{count}} tételt?",
     "deleteChosen_other": "Törli a(z) {{count}} tételt?",
     "splitParts_one": "{{count}} rész",
-    "splitParts_other": "{{count}} rész"
+    "splitParts_other": "{{count}} rész",
+    "leaveTitle": "Megtartod a megkezdettet?",
+    "leaveHint": "Ezt még nem mentetted el.",
+    "leaveDraft": "Mentés piszkozatként",
+    "leaveErase": "Eldobás"
   },
   "accounts": {
     "title": "Számlák",

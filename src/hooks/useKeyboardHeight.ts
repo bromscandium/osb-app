@@ -8,12 +8,18 @@ export const useKeyboardHeight = (): Animated.Value => {
   const [height] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
-    const settle = (to: number, duration: number) =>
+    const settle = (to: number, duration: number) => {
+      if (Platform.OS !== 'ios') {
+        height.setValue(to);
+        return;
+      }
+
       Animated.timing(height, {
         toValue: to,
         duration: duration || 180,
         useNativeDriver: false,
       }).start();
+    };
 
     const shown = Keyboard.addListener(SHOW, (event) =>
       settle(event.endCoordinates.height, event.duration),

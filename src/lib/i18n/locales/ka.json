@@ -72,7 +72,9 @@
       "account": "აირჩიეთ ანგარიში.",
       "transferNeedsCounterAccount": "აირჩიეთ ანგარიში, სადაც გადაირიცხება.",
       "transferNeedsTwoAccounts": "გადარიცხვას ორი სხვადასხვა ანგარიში სჭირდება.",
-      "split": "ნაწილების ჯამი თანხას უნდა უდრიდეს."
+      "split": "ნაწილების ჯამი თანხას უნდა უდრიდეს.",
+      "item": "დაწერეთ, რა იყო ეს.",
+      "category": "აირჩიეთ კატეგორია."
     },
     "currency": "ვალუტა",
     "search": "ტრანზაქციების ძებნა",
@@ -173,7 +175,11 @@
     "deleteChosen_one": "წაიშალოს {{count}} ჩანაწერი?",
     "deleteChosen_other": "წაიშალოს {{count}} ჩანაწერი?",
     "splitParts_one": "{{count}} ნაწილი",
-    "splitParts_other": "{{count}} ნაწილი"
+    "splitParts_other": "{{count}} ნაწილი",
+    "leaveTitle": "შევინახოთ დაწყებული?",
+    "leaveHint": "ეს ჯერ არ შეგინახავთ.",
+    "leaveDraft": "შენახვა მონახაზად",
+    "leaveErase": "გაუქმება"
   },
   "accounts": {
     "title": "ანგარიშები",

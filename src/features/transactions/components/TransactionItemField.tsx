@@ -11,6 +11,7 @@ const SUGGESTION_BOX_HEIGHT = 200;
 
 interface Props {
   value: string;
+  error?: string;
   suggestions: readonly Suggestion[];
   onChange: (value: string) => void;
   onBlur: () => void;
@@ -19,6 +20,7 @@ interface Props {
 
 export const TransactionItemField = ({
   value,
+  error,
   suggestions,
   onChange,
   onBlur,
@@ -34,6 +36,7 @@ export const TransactionItemField = ({
         placeholder={t('transactions.item')}
         onChangeText={onChange}
         onBlur={onBlur}
+        error={error}
       />
 
       {suggestions.length > 0 ? (

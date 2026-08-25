@@ -72,7 +72,9 @@
       "account": "계정을 고르세요.",
       "transferNeedsCounterAccount": "이체받을 계정을 고르세요.",
       "transferNeedsTwoAccounts": "이체에는 서로 다른 두 계정이 필요합니다.",
-      "split": "나눈 부분의 합이 금액과 같아야 합니다."
+      "split": "나눈 부분의 합이 금액과 같아야 합니다.",
+      "item": "무엇이었는지 적어 주세요.",
+      "category": "카테고리를 선택하세요."
     },
     "currency": "통화",
     "search": "거래 검색",
@@ -171,7 +173,11 @@
     "assistantAutoSave": "어시스턴트의 변경을 확인 없이 저장",
     "useAssistant": "어시스턴트 사용",
     "deleteChosen_other": "거래 {{count}}건을 삭제할까요?",
-    "splitParts_other": "{{count}}개 분할"
+    "splitParts_other": "{{count}}개 분할",
+    "leaveTitle": "작성 중인 내용을 남길까요?",
+    "leaveHint": "아직 저장하지 않았습니다.",
+    "leaveDraft": "초안으로 저장",
+    "leaveErase": "버리기"
   },
   "accounts": {
     "title": "계정",

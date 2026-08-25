@@ -72,7 +72,9 @@
       "account": "एक खाता चुनें।",
       "transferNeedsCounterAccount": "वह खाता चुनें जिसमें भेजना है।",
       "transferNeedsTwoAccounts": "स्थानांतरण के लिए दो अलग खाते चाहिए।",
-      "split": "हिस्सों का जोड़ रकम के बराबर होना चाहिए।"
+      "split": "हिस्सों का जोड़ रकम के बराबर होना चाहिए।",
+      "item": "लिखें कि यह क्या था।",
+      "category": "श्रेणी चुनें।"
     },
     "currency": "मुद्रा",
     "search": "लेन-देन खोजें",
@@ -173,7 +175,11 @@
     "deleteChosen_one": "{{count}} लेन-देन मिटाएँ?",
     "deleteChosen_other": "{{count}} लेन-देन मिटाएँ?",
     "splitParts_one": "{{count}} हिस्सा",
-    "splitParts_other": "{{count}} हिस्से"
+    "splitParts_other": "{{count}} हिस्से",
+    "leaveTitle": "जो शुरू किया, रखें?",
+    "leaveHint": "आपने इसे अभी सहेजा नहीं है।",
+    "leaveDraft": "मसौदे में सहेजें",
+    "leaveErase": "हटा दें"
   },
   "accounts": {
     "title": "खाते",

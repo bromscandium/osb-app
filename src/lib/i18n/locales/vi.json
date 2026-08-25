@@ -72,7 +72,9 @@
       "account": "Hãy chọn một tài khoản.",
       "transferNeedsCounterAccount": "Hãy chọn tài khoản nhận.",
       "transferNeedsTwoAccounts": "Chuyển khoản cần hai tài khoản khác nhau.",
-      "split": "Tổng các phần phải bằng số tiền."
+      "split": "Tổng các phần phải bằng số tiền.",
+      "item": "Ghi đây là gì.",
+      "category": "Chọn một danh mục."
     },
     "currency": "Tiền tệ",
     "search": "Tìm giao dịch",
@@ -171,7 +173,11 @@
     "assistantAutoSave": "Lưu thay đổi của trợ lý mà không hỏi",
     "useAssistant": "Dùng trợ lý",
     "deleteChosen_other": "Xoá {{count}} giao dịch?",
-    "splitParts_other": "{{count}} phần"
+    "splitParts_other": "{{count}} phần",
+    "leaveTitle": "Giữ lại phần đã nhập?",
+    "leaveHint": "Bạn chưa lưu cái này.",
+    "leaveDraft": "Lưu dưới dạng bản nháp",
+    "leaveErase": "Bỏ đi"
   },
   "accounts": {
     "title": "Tài khoản",

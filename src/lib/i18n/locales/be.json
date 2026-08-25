@@ -72,7 +72,9 @@
       "account": "Абярыце рахунак.",
       "transferNeedsCounterAccount": "Абярыце рахунак, на які ідзе пераказ.",
       "transferNeedsTwoAccounts": "Пераказ патрабуе двух розных рахункаў.",
-      "split": "Часткі мусяць скласці суму."
+      "split": "Часткі мусяць скласці суму.",
+      "item": "Напішыце, што гэта было.",
+      "category": "Абярыце катэгорыю."
     },
     "currency": "Валюта",
     "search": "Пошук транзакцый",
@@ -177,7 +179,11 @@
     "splitParts_one": "{{count}} частка",
     "splitParts_few": "{{count}} часткі",
     "splitParts_many": "{{count}} частак",
-    "splitParts_other": "{{count}} частак"
+    "splitParts_other": "{{count}} частак",
+    "leaveTitle": "Захаваць пачатае?",
+    "leaveHint": "Вы яшчэ не захавалі гэта.",
+    "leaveDraft": "Захаваць чарнавіком",
+    "leaveErase": "Сцерці"
   },
   "accounts": {
     "title": "Рахункі",

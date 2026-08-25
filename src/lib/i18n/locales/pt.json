@@ -72,7 +72,9 @@
       "account": "Escolha uma conta.",
       "transferNeedsCounterAccount": "Escolha a conta de destino.",
       "transferNeedsTwoAccounts": "Uma transferência precisa de duas contas diferentes.",
-      "split": "As partes têm de somar o valor."
+      "split": "As partes têm de somar o valor.",
+      "item": "Escreve o que isto foi.",
+      "category": "Escolhe uma categoria."
     },
     "currency": "Moeda",
     "search": "Procurar movimentos",
@@ -175,7 +177,11 @@
     "deleteChosen_other": "Apagar {{count}} transações?",
     "splitParts_one": "{{count}} parte",
     "splitParts_many": "{{count}} partes",
-    "splitParts_other": "{{count}} partes"
+    "splitParts_other": "{{count}} partes",
+    "leaveTitle": "Guardar o que começaste?",
+    "leaveHint": "Ainda não guardaste isto.",
+    "leaveDraft": "Guardar como rascunho",
+    "leaveErase": "Deitar fora"
   },
   "accounts": {
     "title": "Contas",

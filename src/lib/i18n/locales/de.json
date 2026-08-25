@@ -72,7 +72,9 @@
       "account": "Wähle ein Konto.",
       "transferNeedsCounterAccount": "Wähle das Zielkonto der Umbuchung.",
       "transferNeedsTwoAccounts": "Eine Umbuchung braucht zwei verschiedene Konten.",
-      "split": "Die Teile müssen den Betrag ergeben."
+      "split": "Die Teile müssen den Betrag ergeben.",
+      "item": "Benenne, worum es ging.",
+      "category": "Wähle eine Kategorie."
     },
     "currency": "Währung",
     "search": "Buchungen durchsuchen",
@@ -173,7 +175,11 @@
     "deleteChosen_one": "{{count}} Buchung löschen?",
     "deleteChosen_other": "{{count}} Buchungen löschen?",
     "splitParts_one": "{{count}} Teil",
-    "splitParts_other": "{{count}} Teile"
+    "splitParts_other": "{{count}} Teile",
+    "leaveTitle": "Angefangenes behalten?",
+    "leaveHint": "Du hast das noch nicht gespeichert.",
+    "leaveDraft": "Als Entwurf speichern",
+    "leaveErase": "Verwerfen"
   },
   "accounts": {
     "title": "Konten",

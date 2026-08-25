@@ -28,17 +28,19 @@ export const DraftChip = ({ count, showing, onPress }: Props) => {
       <View
         className="flex-row items-center gap-1 rounded-full px-2 py-1"
         style={{
-          backgroundColor: showing ? theme.primary : `${theme.primary}26`,
+          backgroundColor: showing
+            ? theme.mutedForeground
+            : `${theme.mutedForeground}26`,
         }}
       >
         <Icon
           name="FileText"
           size={13}
-          color={showing ? theme.background : theme.primary}
+          color={showing ? theme.background : theme.mutedForeground}
         />
         <Text
           variant="caption"
-          style={{ color: showing ? theme.background : theme.primary }}
+          style={{ color: showing ? theme.background : theme.mutedForeground }}
         >
           {`${t('transactions.statuses.draft')} ${String(count)}`}
         </Text>

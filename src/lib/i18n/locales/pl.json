@@ -72,7 +72,9 @@
       "account": "Wybierz konto.",
       "transferNeedsCounterAccount": "Wybierz konto, na które idzie przelew.",
       "transferNeedsTwoAccounts": "Przelew wymaga dwóch różnych kont.",
-      "split": "Części muszą sumować się do kwoty."
+      "split": "Części muszą sumować się do kwoty.",
+      "item": "Napisz, co to było.",
+      "category": "Wybierz kategorię."
     },
     "currency": "Waluta",
     "search": "Szukaj transakcji",
@@ -177,7 +179,11 @@
     "splitParts_one": "{{count}} część",
     "splitParts_few": "{{count}} części",
     "splitParts_many": "{{count}} części",
-    "splitParts_other": "{{count}} części"
+    "splitParts_other": "{{count}} części",
+    "leaveTitle": "Zachować zaczęte?",
+    "leaveHint": "Jeszcze tego nie zapisałeś.",
+    "leaveDraft": "Zapisz jako szkic",
+    "leaveErase": "Odrzuć"
   },
   "accounts": {
     "title": "Konta",

@@ -72,7 +72,9 @@
       "account": "Scegli un conto.",
       "transferNeedsCounterAccount": "Scegli il conto di destinazione.",
       "transferNeedsTwoAccounts": "Un giroconto richiede due conti diversi.",
-      "split": "Le parti devono dare l’importo."
+      "split": "Le parti devono dare l’importo.",
+      "item": "Scrivi di cosa si trattava.",
+      "category": "Scegli una categoria."
     },
     "currency": "Valuta",
     "search": "Cerca movimenti",
@@ -175,7 +177,11 @@
     "deleteChosen_other": "Eliminare {{count}} transazioni?",
     "splitParts_one": "{{count}} parte",
     "splitParts_many": "{{count}} parti",
-    "splitParts_other": "{{count}} parti"
+    "splitParts_other": "{{count}} parti",
+    "leaveTitle": "Tenere quello che hai iniziato?",
+    "leaveHint": "Non l’hai ancora salvato.",
+    "leaveDraft": "Salva come bozza",
+    "leaveErase": "Scarta"
   },
   "accounts": {
     "title": "Conti",

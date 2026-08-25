@@ -2,7 +2,7 @@ import type { IconName } from '@/components/icons/names';
 import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import type { TranslationKey } from '@/lib/i18n/keys';
 
-export type StatusTone = 'income' | 'primary' | 'destructive';
+export type StatusTone = 'income' | 'mutedForeground' | 'destructive';
 
 export interface StatusMark {
   status: TransactionStatus;
@@ -13,21 +13,21 @@ export interface StatusMark {
 
 export const STATUS_MARKS: readonly StatusMark[] = [
   {
-    status: 'accepted',
-    labelKey: 'transactions.statuses.accepted',
-    icon: 'Check',
-    tone: 'income',
+    status: 'cancelled',
+    labelKey: 'transactions.statuses.cancelled',
+    icon: 'X',
+    tone: 'destructive',
   },
   {
     status: 'draft',
     labelKey: 'transactions.statuses.draft',
     icon: 'FileText',
-    tone: 'primary',
+    tone: 'mutedForeground',
   },
   {
-    status: 'cancelled',
-    labelKey: 'transactions.statuses.cancelled',
-    icon: 'X',
-    tone: 'destructive',
+    status: 'accepted',
+    labelKey: 'transactions.statuses.accepted',
+    icon: 'Check',
+    tone: 'income',
   },
 ];

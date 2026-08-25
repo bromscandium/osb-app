@@ -7,6 +7,7 @@ import { useTheme } from '@/lib/theme';
 interface Option<T extends string> {
   value: T;
   label: string;
+  tint?: string;
 }
 
 interface Props<T extends string> {
@@ -94,6 +95,7 @@ export const Segmented = <T extends string>({
               minimumFontScale={0.8}
               className="w-full text-center"
               tone={active ? 'primary' : 'muted'}
+              style={active && option.tint ? { color: option.tint } : undefined}
             >
               {option.label}
             </Text>

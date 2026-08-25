@@ -72,7 +72,9 @@
       "account": "Bir hesap seçin.",
       "transferNeedsCounterAccount": "Transferin gideceği hesabı seçin.",
       "transferNeedsTwoAccounts": "Bir transfer iki farklı hesap ister.",
-      "split": "Parçalar tutarı vermeli."
+      "split": "Parçalar tutarı vermeli.",
+      "item": "Bunun ne olduğunu yaz.",
+      "category": "Bir kategori seç."
     },
     "currency": "Para birimi",
     "search": "İşlemlerde ara",
@@ -173,7 +175,11 @@
     "deleteChosen_one": "{{count}} işlem silinsin mi?",
     "deleteChosen_other": "{{count}} işlem silinsin mi?",
     "splitParts_one": "{{count}} parça",
-    "splitParts_other": "{{count}} parça"
+    "splitParts_other": "{{count}} parça",
+    "leaveTitle": "Başladığın şey kalsın mı?",
+    "leaveHint": "Bunu henüz kaydetmedin.",
+    "leaveDraft": "Taslak olarak kaydet",
+    "leaveErase": "At"
   },
   "accounts": {
     "title": "Hesaplar",

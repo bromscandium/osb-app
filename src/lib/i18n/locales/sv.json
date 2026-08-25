@@ -72,7 +72,9 @@
       "account": "Välj ett konto.",
       "transferNeedsCounterAccount": "Välj kontot som pengarna går till.",
       "transferNeedsTwoAccounts": "En överföring behöver två olika konton.",
-      "split": "Delarna måste bli beloppet."
+      "split": "Delarna måste bli beloppet.",
+      "item": "Skriv vad det var.",
+      "category": "Välj en kategori."
     },
     "currency": "Valuta",
     "search": "Sök transaktioner",
@@ -173,7 +175,11 @@
     "deleteChosen_one": "Radera {{count}} transaktion?",
     "deleteChosen_other": "Radera {{count}} transaktioner?",
     "splitParts_one": "{{count}} del",
-    "splitParts_other": "{{count}} delar"
+    "splitParts_other": "{{count}} delar",
+    "leaveTitle": "Behålla det du börjat?",
+    "leaveHint": "Du har inte sparat det här än.",
+    "leaveDraft": "Spara som utkast",
+    "leaveErase": "Kasta"
   },
   "accounts": {
     "title": "Konton",

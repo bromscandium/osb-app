@@ -72,7 +72,9 @@
       "account": "Επιλέξτε λογαριασμό.",
       "transferNeedsCounterAccount": "Επιλέξτε τον λογαριασμό προορισμού.",
       "transferNeedsTwoAccounts": "Η μεταφορά χρειάζεται δύο διαφορετικούς λογαριασμούς.",
-      "split": "Τα μέρη πρέπει να δίνουν το ποσό."
+      "split": "Τα μέρη πρέπει να δίνουν το ποσό.",
+      "item": "Γράψτε τι ήταν αυτό.",
+      "category": "Επιλέξτε κατηγορία."
     },
     "currency": "Νόμισμα",
     "search": "Αναζήτηση κινήσεων",
@@ -173,7 +175,11 @@
     "deleteChosen_one": "Διαγραφή {{count}} συναλλαγής;",
     "deleteChosen_other": "Διαγραφή {{count}} συναλλαγών;",
     "splitParts_one": "{{count}} μέρος",
-    "splitParts_other": "{{count}} μέρη"
+    "splitParts_other": "{{count}} μέρη",
+    "leaveTitle": "Να κρατηθεί ό,τι ξεκίνησες;",
+    "leaveHint": "Δεν το έχεις αποθηκεύσει ακόμη.",
+    "leaveDraft": "Αποθήκευση ως πρόχειρο",
+    "leaveErase": "Απόρριψη"
   },
   "accounts": {
     "title": "Λογαριασμοί",

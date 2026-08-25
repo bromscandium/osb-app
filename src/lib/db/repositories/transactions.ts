@@ -261,6 +261,7 @@ export const createTransaction = async (
   payeeName: string | null,
   table: RateTable | null,
   baseCurrency: string,
+  status: TransactionStatus = 'accepted',
 ): Promise<string> => {
   const id = newId();
 
@@ -276,6 +277,7 @@ export const createTransaction = async (
     categoryId: values.categoryId,
     payeeId: await resolvePayee(payeeName),
     note: values.note,
+    status,
     source: 'manual',
     transferGroupId: values.type === 'transfer' ? newId() : null,
   };
@@ -334,6 +336,7 @@ export const createSplitTransaction = async (
   parts: readonly SplitRow[],
   table: RateTable | null,
   baseCurrency: string,
+  status: TransactionStatus = 'accepted',
   group?: string,
 ): Promise<string> => {
   const splitGroupId = group ?? newId();
@@ -361,6 +364,7 @@ export const createSplitTransaction = async (
       categoryId: part.categoryId,
       payeeId,
       note: part.note || values.note,
+      status,
       source: 'manual',
       splitGroupId,
     });
@@ -400,6 +404,7 @@ export const replaceSplitTransaction = async (
   parts: readonly SplitRow[],
   table: RateTable | null,
   baseCurrency: string,
+  status: TransactionStatus = 'accepted',
 ): Promise<string> => {
   await db.delete(transactions).where(eq(transactions.splitGroupId, groupId));
 
@@ -409,6 +414,7 @@ export const replaceSplitTransaction = async (
     parts,
     table,
     baseCurrency,
+    status,
     groupId,
   );
 };
@@ -432,6 +438,7 @@ export const updateTransaction = async (
   payeeName: string | null,
   table: RateTable | null,
   baseCurrency: string,
+  status: TransactionStatus = 'accepted',
 ): Promise<void> => {
   await db
     .update(transactions)
@@ -446,6 +453,7 @@ export const updateTransaction = async (
       categoryId: values.categoryId,
       payeeId: await resolvePayee(payeeName),
       note: values.note,
+      status,
     })
     .where(eq(transactions.id, id));
 };

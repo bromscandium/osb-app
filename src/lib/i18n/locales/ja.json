@@ -72,7 +72,9 @@
       "account": "口座を選んでください。",
       "transferNeedsCounterAccount": "振替先の口座を選んでください。",
       "transferNeedsTwoAccounts": "振替には異なる二つの口座が必要です。",
-      "split": "内訳の合計が金額に一致する必要があります。"
+      "split": "内訳の合計が金額に一致する必要があります。",
+      "item": "何だったか書いてください。",
+      "category": "カテゴリーを選んでください。"
     },
     "currency": "通貨",
     "search": "取引を検索",
@@ -171,7 +173,11 @@
     "assistantAutoSave": "アシスタントの変更を確認なしで保存",
     "useAssistant": "アシスタントを使う",
     "deleteChosen_other": "{{count}} 件の取引を削除しますか？",
-    "splitParts_other": "{{count}} 分割"
+    "splitParts_other": "{{count}} 分割",
+    "leaveTitle": "書きかけを残しますか？",
+    "leaveHint": "まだ保存していません。",
+    "leaveDraft": "下書きとして保存",
+    "leaveErase": "破棄する"
   },
   "accounts": {
     "title": "口座",

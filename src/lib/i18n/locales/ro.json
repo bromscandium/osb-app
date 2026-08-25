@@ -72,7 +72,9 @@
       "account": "Alege un cont.",
       "transferNeedsCounterAccount": "Alege contul către care se transferă.",
       "transferNeedsTwoAccounts": "Un transfer are nevoie de două conturi diferite.",
-      "split": "Părțile trebuie să dea suma."
+      "split": "Părțile trebuie să dea suma.",
+      "item": "Scrie ce a fost asta.",
+      "category": "Alege o categorie."
     },
     "currency": "Monedă",
     "search": "Caută tranzacții",
@@ -175,7 +177,11 @@
     "deleteChosen_other": "Ștergi {{count}} de tranzacții?",
     "splitParts_one": "{{count}} parte",
     "splitParts_few": "{{count}} părți",
-    "splitParts_other": "{{count}} de părți"
+    "splitParts_other": "{{count}} de părți",
+    "leaveTitle": "Păstrezi ce ai început?",
+    "leaveHint": "Încă nu ai salvat asta.",
+    "leaveDraft": "Salvează ca ciornă",
+    "leaveErase": "Aruncă"
   },
   "accounts": {
     "title": "Conturi",

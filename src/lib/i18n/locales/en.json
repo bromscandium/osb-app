@@ -72,7 +72,9 @@
       "account": "Choose an account.",
       "transferNeedsCounterAccount": "Choose the account to transfer to.",
       "transferNeedsTwoAccounts": "A transfer needs two different accounts.",
-      "split": "The parts must add up to the amount."
+      "split": "The parts must add up to the amount.",
+      "item": "Name what this was.",
+      "category": "Choose a category."
     },
     "currency": "Currency",
     "search": "Search transactions",
@@ -173,7 +175,11 @@
     "deleteChosen_one": "Delete {{count}} transaction?",
     "deleteChosen_other": "Delete {{count}} transactions?",
     "splitParts_one": "{{count}} part",
-    "splitParts_other": "{{count}} parts"
+    "splitParts_other": "{{count}} parts",
+    "leaveTitle": "Keep what you started?",
+    "leaveHint": "You have not saved this yet.",
+    "leaveDraft": "Save as draft",
+    "leaveErase": "Throw away"
   },
   "accounts": {
     "title": "Accounts",
