@@ -653,7 +653,8 @@
     "secretSaved": "Appvergrendeling staat aan",
     "autoUnlock": "Ontgrendel zodra de pincode volledig is",
     "autoUnlockHint": "Zonder dit wordt de pincode gecontroleerd bij Inloggen.",
-    "logIn": "Inloggen"
+    "logIn": "Inloggen",
+    "pinPrompt": "Voer je pincode in om binnen te komen"
   },
   "settings": {
     "title": "Instellingen",
@@ -1160,6 +1161,7 @@
     "net": "Netto"
   },
   "icons": {
+    "all": "Alle",
     "money": "Geld",
     "living": "Dagelijks",
     "travel": "Reizen",

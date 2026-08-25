@@ -46,7 +46,15 @@ export const useLockState = (): LockState => {
   const backgroundedAt = useRef<number | null>(null);
 
   useEffect(() => {
-    void Promise.all([getLockSettings(), getInitialURL()]).then(
+    const launchUrl = async (): Promise<string | null> => {
+      try {
+        return await getInitialURL();
+      } catch {
+        return null;
+      }
+    };
+
+    void Promise.all([getLockSettings(), launchUrl()]).then(
       ([value, url]) => {
         const guarded =
           !openedInThisRun &&
@@ -68,6 +76,10 @@ export const useLockState = (): LockState => {
             setLocked(false);
           });
         }
+      },
+      () => {
+        setSettings(null);
+        setLocked(false);
       },
     );
   }, [t]);

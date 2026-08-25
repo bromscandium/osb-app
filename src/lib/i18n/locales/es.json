@@ -662,7 +662,8 @@
     "secretSaved": "El bloqueo está activado",
     "autoUnlock": "Desbloquear en cuanto el PIN esté completo",
     "autoUnlockHint": "Sin esto, el PIN se comprueba al pulsar Entrar.",
-    "logIn": "Entrar"
+    "logIn": "Entrar",
+    "pinPrompt": "Introduce tu PIN para entrar"
   },
   "settings": {
     "title": "Ajustes",
@@ -1172,6 +1173,7 @@
     "net": "Neto"
   },
   "icons": {
+    "all": "Todos",
     "money": "Dinero",
     "living": "Cotidiano",
     "travel": "Viaje",

@@ -644,7 +644,8 @@
     "secretSaved": "应用锁已开启",
     "autoUnlock": "输入完 PIN 立即解锁",
     "autoUnlockHint": "关闭后，PIN 会在你点击登录时校验。",
-    "logIn": "登录"
+    "logIn": "登录",
+    "pinPrompt": "输入 PIN 码进入"
   },
   "settings": {
     "title": "设置",
@@ -1148,6 +1149,7 @@
     "net": "净额"
   },
   "icons": {
+    "all": "全部",
     "money": "资金",
     "living": "日常",
     "travel": "出行",

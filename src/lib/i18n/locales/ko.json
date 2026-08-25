@@ -644,7 +644,8 @@
     "secretSaved": "앱 잠금이 켜졌습니다",
     "autoUnlock": "PIN 입력이 끝나면 바로 잠금 해제",
     "autoUnlockHint": "끄면 로그인을 눌렀을 때 PIN을 확인합니다.",
-    "logIn": "로그인"
+    "logIn": "로그인",
+    "pinPrompt": "들어가려면 PIN을 입력하세요"
   },
   "settings": {
     "title": "설정",
@@ -1148,6 +1149,7 @@
     "net": "순액"
   },
   "icons": {
+    "all": "전체",
     "money": "돈",
     "living": "생활",
     "travel": "이동",

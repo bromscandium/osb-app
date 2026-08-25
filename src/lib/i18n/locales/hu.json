@@ -653,7 +653,8 @@
     "secretSaved": "Az alkalmazászár bekapcsolva",
     "autoUnlock": "Feloldás, amint a PIN teljes",
     "autoUnlockHint": "Enélkül a PIN a Belépés megnyomásakor ellenőrződik.",
-    "logIn": "Belépés"
+    "logIn": "Belépés",
+    "pinPrompt": "Add meg a PIN-kódod a belépéshez"
   },
   "settings": {
     "title": "Beállítások",
@@ -1160,6 +1161,7 @@
     "net": "Egyenleg"
   },
   "icons": {
+    "all": "Mind",
     "money": "Pénz",
     "living": "Mindennapok",
     "travel": "Utazás",

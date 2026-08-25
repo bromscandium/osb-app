@@ -653,7 +653,8 @@
     "secretSaved": "App-Sperre ist aktiv",
     "autoUnlock": "Entsperren, sobald die PIN vollständig ist",
     "autoUnlockHint": "Ohne dies wird die PIN erst beim Antippen von Anmelden geprüft.",
-    "logIn": "Anmelden"
+    "logIn": "Anmelden",
+    "pinPrompt": "PIN eingeben, um hineinzukommen"
   },
   "settings": {
     "title": "Einstellungen",
@@ -1160,6 +1161,7 @@
     "net": "Gesamt"
   },
   "icons": {
+    "all": "Alle",
     "money": "Geld",
     "living": "Alltag",
     "travel": "Reise",

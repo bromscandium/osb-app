@@ -653,7 +653,8 @@
     "secretSaved": "Applåset är på",
     "autoUnlock": "Lås upp så snart koden är komplett",
     "autoUnlockHint": "Utan detta kontrolleras koden när du trycker på Logga in.",
-    "logIn": "Logga in"
+    "logIn": "Logga in",
+    "pinPrompt": "Ange din kod för att komma in"
   },
   "settings": {
     "title": "Inställningar",
@@ -1160,6 +1161,7 @@
     "net": "Netto"
   },
   "icons": {
+    "all": "Alla",
     "money": "Pengar",
     "living": "Vardag",
     "travel": "Resor",

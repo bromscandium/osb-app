@@ -653,7 +653,8 @@
     "secretSaved": "Uygulama kilidi açık",
     "autoUnlock": "PIN tamamlanınca hemen aç",
     "autoUnlockHint": "Bu kapalıyken PIN, Giriş yap düğmesine basınca doğrulanır.",
-    "logIn": "Giriş yap"
+    "logIn": "Giriş yap",
+    "pinPrompt": "Girmek için PIN’ini yaz"
   },
   "settings": {
     "title": "Ayarlar",
@@ -1160,6 +1161,7 @@
     "net": "Net"
   },
   "icons": {
+    "all": "Tümü",
     "money": "Para",
     "living": "Gündelik",
     "travel": "Yolculuk",

@@ -662,7 +662,8 @@
     "secretSaved": "O bloqueio está ativo",
     "autoUnlock": "Desbloquear assim que o PIN estiver completo",
     "autoUnlockHint": "Sem isto, o PIN é verificado ao tocar em Entrar.",
-    "logIn": "Entrar"
+    "logIn": "Entrar",
+    "pinPrompt": "Introduz o teu PIN para entrar"
   },
   "settings": {
     "title": "Definições",
@@ -1172,6 +1173,7 @@
     "net": "Líquido"
   },
   "icons": {
+    "all": "Todos",
     "money": "Dinheiro",
     "living": "Dia a dia",
     "travel": "Viagem",

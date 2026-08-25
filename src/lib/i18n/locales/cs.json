@@ -671,7 +671,8 @@
     "secretSaved": "Zámek je zapnutý",
     "autoUnlock": "Odemknout hned po zadání PIN",
     "autoUnlockHint": "Bez toho se PIN ověří až po stisknutí Přihlásit.",
-    "logIn": "Přihlásit"
+    "logIn": "Přihlásit",
+    "pinPrompt": "Zadejte PIN pro vstup"
   },
   "settings": {
     "title": "Nastavení",
@@ -1184,6 +1185,7 @@
     "net": "Celkem"
   },
   "icons": {
+    "all": "Vše",
     "money": "Peníze",
     "living": "Domácnost",
     "travel": "Cesty",

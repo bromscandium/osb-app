@@ -194,8 +194,22 @@ export const UI_ICON_NAMES: LucideIconName[] = [
   'X',
 ];
 
+export const SUPERSEDED_ICON_NAMES: LucideIconName[] = [
+  'DollarSign',
+  'Euro',
+  'PoundSterling',
+  'JapaneseYen',
+  'IndianRupee',
+  'SwissFranc',
+  'TurkishLira',
+  'RussianRuble',
+  'PhilippinePeso',
+  'SaudiRiyal',
+  'Bitcoin',
+];
+
 const offerable = (name: LucideIconName): boolean =>
-  !UI_ICON_NAMES.includes(name);
+  !UI_ICON_NAMES.includes(name) && !SUPERSEDED_ICON_NAMES.includes(name);
 
 export const iconChoices = (preferred: readonly IconName[]): IconName[] => [
   ...preferred,

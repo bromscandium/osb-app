@@ -4,7 +4,9 @@ import { ICON_GROUPS, groupedIcons } from '@/components/icons/groups';
 import { iconsMatching, wordsFor } from '@/components/icons/keywords';
 import {
   ACCOUNT_ICON_NAMES,
+  type IconName,
   CATEGORY_ICON_NAMES,
+  SUPERSEDED_ICON_NAMES,
   UI_ICON_NAMES,
   iconChoices,
   isIconName,
@@ -80,5 +82,44 @@ describe('searching for an icon', () => {
       .filter((name) => wordsFor(name).trim().split(/\s+/).length < 2);
 
     expect(named).toEqual([]);
+  });
+});
+
+describe('currency signs live in one drawer', () => {
+  it('does not offer the lucide currency glyphs any more', () => {
+    for (const name of SUPERSEDED_ICON_NAMES) {
+      expect(offered).not.toContain(name);
+    }
+  });
+
+  it('still draws one that somebody already chose', () => {
+    for (const name of SUPERSEDED_ICON_NAMES) {
+      expect(isIconName(name)).toBe(true);
+    }
+  });
+
+  it('offers a currency mark for every glyph it retired', () => {
+    for (const want of [
+      'dollar',
+      'euro',
+      'pound',
+      'yen',
+      'rupee',
+      'frank',
+      'lira',
+      'ruble',
+      'peso',
+      'riyal',
+      'bitcoin',
+    ]) {
+      expect(offered).toContain(`currency-${want}` as IconName);
+    }
+  });
+
+  it('leaves the money drawer about what you do with money', () => {
+    const money = ICON_GROUPS.find((group) => group.id === 'money');
+
+    expect(money?.icons).toContain('Wallet');
+    expect(money?.icons).not.toContain('Euro');
   });
 });

@@ -24,6 +24,8 @@ import { useScreenPrivacy } from '../hooks/useScreenPrivacy';
 import { PinDots } from './PinDots';
 import { PinPad } from './PinPad';
 
+const PAD_WIDTH = 240;
+
 interface Props {
   children: React.ReactNode;
 }
@@ -103,7 +105,13 @@ export const LockGate = ({ children }: Props) => {
 
           <View className={`w-full items-center ${LAYOUT.fieldGap}`}>
             {numeric ? (
-              <PinDots entered={secret.length} />
+              secret.length === 0 ? (
+                <View className="h-6 items-center justify-center">
+                  <Text variant="caption">{t('security.pinPrompt')}</Text>
+                </View>
+              ) : (
+                <PinDots entered={secret.length} />
+              )
             ) : (
               <SecretField
                 revealLabel={t('security.reveal')}
@@ -131,13 +139,16 @@ export const LockGate = ({ children }: Props) => {
                   onKey={press}
                 />
 
-                <Button
-                  label={t('security.logIn')}
-                  disabled={
-                    wait > 0 || busy || secret.length < minimumLength('pin')
-                  }
-                  onPress={() => void submit(secret)}
-                />
+                <View style={{ width: PAD_WIDTH }} className="pt-4">
+                  <Button
+                    size="lg"
+                    label={t('security.logIn')}
+                    disabled={
+                      wait > 0 || busy || secret.length < minimumLength('pin')
+                    }
+                    onPress={() => void submit(secret)}
+                  />
+                </View>
               </>
             ) : (
               <>

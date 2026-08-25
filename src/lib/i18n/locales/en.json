@@ -653,7 +653,8 @@
     "secretSaved": "App lock is on",
     "autoUnlock": "Unlock as soon as the PIN is complete",
     "autoUnlockHint": "Without it, the PIN is checked when you press Log in.",
-    "logIn": "Log in"
+    "logIn": "Log in",
+    "pinPrompt": "Enter your PIN to get in"
   },
   "settings": {
     "title": "Settings",
@@ -1160,6 +1161,7 @@
     "net": "Net"
   },
   "icons": {
+    "all": "All",
     "money": "Money",
     "living": "Living",
     "travel": "Travel",

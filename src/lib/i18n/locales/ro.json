@@ -662,7 +662,8 @@
     "secretSaved": "Blocarea este activată",
     "autoUnlock": "Deblochează imediat ce PIN-ul este complet",
     "autoUnlockHint": "Fără asta, PIN-ul este verificat când apeși Autentificare.",
-    "logIn": "Autentificare"
+    "logIn": "Autentificare",
+    "pinPrompt": "Introdu PIN-ul pentru a intra"
   },
   "settings": {
     "title": "Setări",
@@ -1172,6 +1173,7 @@
     "net": "Net"
   },
   "icons": {
+    "all": "Toate",
     "money": "Bani",
     "living": "Zi cu zi",
     "travel": "Călătorii",

@@ -671,7 +671,8 @@
     "secretSaved": "Zámka je zapnutá",
     "autoUnlock": "Odomknúť hneď po zadaní PIN",
     "autoUnlockHint": "Bez toho sa PIN overí po stlačení Prihlásiť.",
-    "logIn": "Prihlásiť"
+    "logIn": "Prihlásiť",
+    "pinPrompt": "Zadaj PIN na vstup"
   },
   "settings": {
     "title": "Nastavenia",
@@ -1184,6 +1185,7 @@
     "net": "Spolu"
   },
   "icons": {
+    "all": "Všetko",
     "money": "Peniaze",
     "living": "Domácnosť",
     "travel": "Cesty",

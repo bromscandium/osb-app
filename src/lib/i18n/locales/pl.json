@@ -671,7 +671,8 @@
     "secretSaved": "Blokada jest włączona",
     "autoUnlock": "Odblokuj, gdy PIN będzie kompletny",
     "autoUnlockHint": "Bez tego PIN jest sprawdzany po naciśnięciu Zaloguj.",
-    "logIn": "Zaloguj"
+    "logIn": "Zaloguj",
+    "pinPrompt": "Wpisz PIN, aby wejść"
   },
   "settings": {
     "title": "Ustawienia",
@@ -1184,6 +1185,7 @@
     "net": "Razem"
   },
   "icons": {
+    "all": "Wszystkie",
     "money": "Pieniądze",
     "living": "Codzienność",
     "travel": "Podróże",

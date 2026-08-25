@@ -662,7 +662,8 @@
     "secretSaved": "Il blocco è attivo",
     "autoUnlock": "Sblocca appena il PIN è completo",
     "autoUnlockHint": "Senza, il PIN viene verificato premendo Accedi.",
-    "logIn": "Accedi"
+    "logIn": "Accedi",
+    "pinPrompt": "Inserisci il PIN per entrare"
   },
   "settings": {
     "title": "Impostazioni",
@@ -1172,6 +1173,7 @@
     "net": "Netto"
   },
   "icons": {
+    "all": "Tutte",
     "money": "Denaro",
     "living": "Quotidiano",
     "travel": "Viaggio",

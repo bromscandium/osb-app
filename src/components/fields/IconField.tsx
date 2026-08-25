@@ -12,9 +12,11 @@ import { groupedIcons, ungrouped } from '@/components/icons/groups';
 import { iconsMatching } from '@/components/icons/keywords';
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
+import { useDebounced } from '@/hooks/useDebounced';
 
 const ICON_LIST_HEIGHT = 380;
 const COLUMNS = 5;
+const CELL_GAP = 12;
 
 interface Props {
   label: string;
@@ -36,28 +38,44 @@ export const IconField = ({
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const settled = useDebounced(query);
 
   const groups = useMemo(() => {
     const held = groupedIcons(options);
     const rest = ungrouped(options);
 
-    return rest.length > 0
-      ? [
-          ...held,
-          { id: 'rest', labelKey: 'icons.things' as const, icons: rest },
-        ]
-      : held;
+    const all = { id: 'all', labelKey: 'icons.all' as const, icons: options };
+
+    if (rest.length === 0) return [all, ...held];
+
+    const other = held.find((one) => one.id === 'things');
+
+    return [
+      all,
+      ...(other
+        ? held.map((one) =>
+            one === other ? { ...one, icons: [...one.icons, ...rest] } : one,
+          )
+        : [
+            ...held,
+            { id: 'things', labelKey: 'icons.things' as const, icons: rest },
+          ]),
+    ];
   }, [options]);
 
   const [group, setGroup] = useState(groups[0]?.id ?? '');
+  const [room, setRoom] = useState(0);
+
+  const cell =
+    room > 0 ? (room - CELL_GAP * (COLUMNS - 1)) / COLUMNS : undefined;
 
   const matching = useMemo(() => {
-    if (query.trim()) return iconsMatching(options, query);
+    if (settled.trim()) return iconsMatching(options, settled);
 
     const chosen = groups.find((one) => one.id === group) ?? groups[0];
 
     return chosen?.icons ?? options;
-  }, [options, query, groups, group]);
+  }, [options, settled, groups, group]);
 
   const readable = (name: string) =>
     name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^currency-/, '');
@@ -101,7 +119,7 @@ export const IconField = ({
           />
         </View>
 
-        {query.trim() || groups.length < 2 ? null : (
+        {settled.trim() || groups.length < 2 ? null : (
           <View className="pb-3">
             <Segmented
               value={group}
@@ -119,8 +137,9 @@ export const IconField = ({
           keyExtractor={(name) => name}
           numColumns={COLUMNS}
           style={{ maxHeight: ICON_LIST_HEIGHT }}
-          columnWrapperStyle={{ gap: 12, justifyContent: 'flex-start' }}
-          contentContainerStyle={{ gap: 12 }}
+          onLayout={(event) => setRoom(event.nativeEvent.layout.width)}
+          columnWrapperStyle={{ gap: CELL_GAP, justifyContent: 'flex-start' }}
+          contentContainerStyle={{ gap: CELL_GAP }}
           initialNumToRender={30}
           maxToRenderPerBatch={30}
           windowSize={5}
@@ -139,12 +158,13 @@ export const IconField = ({
                   onChange(item);
                   setOpen(false);
                 }}
+                style={{ width: cell, height: cell }}
                 className={cn(
-                  'h-14 w-14 items-center justify-center rounded-xl border active:opacity-70',
+                  'items-center justify-center rounded-xl border active:opacity-70',
                   active ? 'border-primary bg-secondary' : 'border-border',
                 )}
               >
-                <Icon name={item} size={24} color={color} />
+                <Icon name={item} size={26} color={color} />
               </Pressable>
             );
           }}
