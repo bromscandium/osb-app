@@ -1072,7 +1072,8 @@
     "defaultCategory": "Catégorie habituelle",
     "noCategory": "Aucune",
     "errors": {
-      "name": "Il lui faut un nom."
+      "name": "Il lui faut un nom.",
+      "taken": "Ce nom est déjà pris."
     },
     "kind": "Genre de catégorie",
     "usage_one": "dans {{count}} opération",
@@ -1120,7 +1121,7 @@
     "fieldPassword": "Mot de passe",
     "fieldToken": "Jeton d’accès",
     "hintDropbox": "Un jeton que vous créez vous-même dans la console Dropbox. Il n’atteint que son propre dossier.",
-    "hintDrive": "Google Drive demande une connexion qu’OSB n’a pas encore. WebDAV et Dropbox marchent déjà.",
+    "hintDrive": "Un jeton d’accès que vous générez vous-même. Il n’atteint que le dossier que Drive réserve à cette application.",
     "services": "Où le garder",
     "servicesHint": "Un endroit à la fois. L’adresse et le mot de passe ne quittent l’appareil que pour l’atteindre.",
     "chooseService": "Choisir un service",

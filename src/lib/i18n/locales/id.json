@@ -1052,7 +1052,8 @@
     "defaultCategory": "Kategori biasa",
     "noCategory": "Tidak ada",
     "errors": {
-      "name": "Perlu sebuah nama."
+      "name": "Perlu sebuah nama.",
+      "taken": "Nama itu sudah dipakai."
     },
     "kind": "Macam kategori",
     "usage_other": "dalam {{count}} transaksi"
@@ -1096,7 +1097,7 @@
     "fieldPassword": "Kata sandi",
     "fieldToken": "Token akses",
     "hintDropbox": "Token yang Anda buat sendiri di Dropbox App Console. Ia hanya menjangkau foldernya sendiri.",
-    "hintDrive": "Google Drive butuh proses masuk yang belum dimiliki OSB. WebDAV dan Dropbox sudah bisa dipakai hari ini.",
+    "hintDrive": "Token akses yang kamu buat sendiri. Hanya menjangkau folder yang disimpan Drive untuk aplikasi ini.",
     "services": "Disimpan di mana",
     "servicesHint": "Satu tempat pada satu waktu. Alamat dan kata sandi tidak meninggalkan perangkat kecuali untuk mencapainya.",
     "chooseService": "Pilih layanan",

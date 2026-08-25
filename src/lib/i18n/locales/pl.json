@@ -1082,7 +1082,8 @@
     "defaultCategory": "Zwykła kategoria",
     "noCategory": "Brak",
     "errors": {
-      "name": "Potrzebna jest nazwa."
+      "name": "Potrzebna jest nazwa.",
+      "taken": "Ta nazwa jest już zajęta."
     },
     "kind": "Rodzaj kategorii",
     "usage_one": "w {{count}} transakcji",
@@ -1132,7 +1133,7 @@
     "fieldPassword": "Hasło",
     "fieldToken": "Token dostępu",
     "hintDropbox": "Token, który tworzysz sobie w Dropbox App Console. Sięga tylko do własnego folderu.",
-    "hintDrive": "Google Drive wymaga logowania, którego OSB jeszcze nie ma. WebDAV i Dropbox działają już dziś.",
+    "hintDrive": "Token dostępu, który generujesz samodzielnie. Sięga tylko do folderu, który Drive prowadzi dla tej aplikacji.",
     "services": "Gdzie przechowywać",
     "servicesHint": "Jedno miejsce naraz. Adres i hasło nie opuszczają urządzenia — chyba że po to, by tam dotrzeć.",
     "chooseService": "Wybierz usługę",

@@ -1062,7 +1062,8 @@
     "defaultCategory": "Vanlig kategori",
     "noCategory": "Ingen",
     "errors": {
-      "name": "Den behöver ett namn."
+      "name": "Den behöver ett namn.",
+      "taken": "Namnet är redan taget."
     },
     "kind": "Kategorislag",
     "usage_one": "i {{count}} transaktion",
@@ -1108,7 +1109,7 @@
     "fieldPassword": "Lösenord",
     "fieldToken": "Åtkomsttoken",
     "hintDropbox": "En token du skapar åt dig själv i Dropbox App Console. Den når bara sin egen mapp.",
-    "hintDrive": "Google Drive kräver en inloggning som OSB ännu inte har. WebDAV och Dropbox fungerar redan idag.",
+    "hintDrive": "En åtkomsttoken du skapar själv. Den når bara mappen som Drive håller för den här appen.",
     "services": "Var det ska ligga",
     "servicesHint": "En plats i taget. Adress och lösenord lämnar enheten bara för att nå den.",
     "chooseService": "Välj en tjänst",

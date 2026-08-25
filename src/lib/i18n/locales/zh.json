@@ -1052,7 +1052,8 @@
     "defaultCategory": "常用分类",
     "noCategory": "无",
     "errors": {
-      "name": "它需要一个名称。"
+      "name": "它需要一个名称。",
+      "taken": "该名称已被使用。"
     },
     "kind": "分类种类",
     "usage_other": "在 {{count}} 笔交易中"
@@ -1096,7 +1097,7 @@
     "fieldPassword": "密码",
     "fieldToken": "访问令牌",
     "hintDropbox": "你在 Dropbox App Console 中自行生成的令牌。它只能触及自己的文件夹。",
-    "hintDrive": "Google Drive 需要 OSB 尚不具备的登录流程。WebDAV 和 Dropbox 今天就能用。",
+    "hintDrive": "你自己生成的访问令牌。它只能访问 Drive 为此应用保留的文件夹。",
     "services": "存放在哪里",
     "servicesHint": "一次只用一处。地址和密码除了用于抵达那里，不会离开设备。",
     "chooseService": "选择一项服务",

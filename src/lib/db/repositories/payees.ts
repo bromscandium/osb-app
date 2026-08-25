@@ -36,7 +36,28 @@ export interface PayeeValues {
   defaultCategoryId: string | null;
 }
 
+export const payeeNamed = async (
+  name: string,
+  besides: string | null = null,
+): Promise<string | null> => {
+  const trimmed = name.trim();
+  if (!trimmed) return null;
+
+  const [row] = await db
+    .select({ id: payees.id })
+    .from(payees)
+    .where(sql`lower(${payees.name}) = lower(${trimmed})`)
+    .limit(1);
+
+  if (!row || row.id === besides) return null;
+
+  return row.id;
+};
+
 export const createPayee = async (values: PayeeValues): Promise<string> => {
+  const held = await payeeNamed(values.name);
+  if (held) return held;
+
   const id = newId();
 
   await db.insert(payees).values({

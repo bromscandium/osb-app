@@ -1062,7 +1062,8 @@
     "defaultCategory": "Usual category",
     "noCategory": "None",
     "errors": {
-      "name": "It needs a name."
+      "name": "It needs a name.",
+      "taken": "That name is already taken."
     },
     "kind": "Category kind",
     "usage_one": "in {{count}} transaction",
@@ -1108,7 +1109,7 @@
     "fieldPassword": "Password",
     "fieldToken": "Access token",
     "hintDropbox": "A token you generate for yourself in the Dropbox App Console. It only reaches the app folder.",
-    "hintDrive": "Google Drive needs a sign-in flow OSB does not have yet. WebDAV and Dropbox work today.",
+    "hintDrive": "An access token you generate for yourself. It only reaches the folder Drive keeps for this app.",
     "services": "Where to keep it",
     "servicesHint": "One place at a time. The address and password never leave the device except to reach it.",
     "chooseService": "Choose a service",

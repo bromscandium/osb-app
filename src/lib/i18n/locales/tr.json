@@ -769,7 +769,7 @@
     "folderChange": "Klasörü değiştir",
     "folderForget": "Klasörü unut",
     "folderRefused": "Klasör kabul etmedi: {{why}}",
-    "passwordTitle": "Yedek parolasız",
+    "passwordTitle": "Yedek parolası",
     "passwordHint": "Her kopya için tek bir parola. Bir kez sorulur, ardından kopyalar bu parola ile korunur.",
     "passwordSet": "Parola kaydedildi",
     "passwordMissing": "Yedek parolası ayarlanmadı",
@@ -1062,7 +1062,8 @@
     "defaultCategory": "Alışılmış kategori",
     "noCategory": "Yok",
     "errors": {
-      "name": "Bir ada ihtiyacı var."
+      "name": "Bir ada ihtiyacı var.",
+      "taken": "Bu ad zaten kullanılıyor."
     },
     "kind": "Kategori cinsi",
     "usage_one": "{{count}} işlemde",
@@ -1108,7 +1109,7 @@
     "fieldPassword": "Parola",
     "fieldToken": "Erişim belirteci",
     "hintDropbox": "Dropbox App Console’da kendinize oluşturduğunuz bir belirteç. Yalnızca kendi klasörüne ulaşır.",
-    "hintDrive": "Google Drive, OSB’de henüz olmayan bir oturum açma istiyor. WebDAV ve Dropbox bugün de çalışıyor.",
+    "hintDrive": "Kendin oluşturduğun bir erişim jetonu. Yalnızca Drive’ın bu uygulama için tuttuğu klasöre ulaşır.",
     "services": "Nerede duracak",
     "servicesHint": "Bir seferde tek yer. Adres ve parola, oraya ulaşmak dışında cihazdan çıkmaz.",
     "chooseService": "Bir hizmet seçin",

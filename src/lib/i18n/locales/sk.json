@@ -1082,7 +1082,8 @@
     "defaultCategory": "Obvyklá kategória",
     "noCategory": "Žiadna",
     "errors": {
-      "name": "Potrebuje názov."
+      "name": "Potrebuje názov.",
+      "taken": "Tento názov je už obsadený."
     },
     "kind": "Druh kategórie",
     "usage_one": "v {{count}} transakcii",
@@ -1132,7 +1133,7 @@
     "fieldPassword": "Heslo",
     "fieldToken": "Prístupový token",
     "hintDropbox": "Token, ktorý si vytvoríte v Dropbox App Console. Dosiahne len na vlastný priečinok.",
-    "hintDrive": "Google Drive potrebuje prihlásenie, ktoré OSB zatiaľ nemá. WebDAV a Dropbox fungujú už dnes.",
+    "hintDrive": "Prístupový token, ktorý si vygeneruješ sám. Dosiahne len na priečinok, ktorý pre túto aplikáciu vedie Drive.",
     "services": "Kam ukladať",
     "servicesHint": "Jedno miesto naraz. Adresa a heslo neopúšťajú zariadenie — iba aby sa tam dostali.",
     "chooseService": "Vyberte službu",

@@ -1062,7 +1062,8 @@
     "defaultCategory": "Gebruikelijke categorie",
     "noCategory": "Geen",
     "errors": {
-      "name": "Het heeft een naam nodig."
+      "name": "Het heeft een naam nodig.",
+      "taken": "Die naam is al in gebruik."
     },
     "kind": "Soort categorie",
     "usage_one": "in {{count}} boeking",
@@ -1108,7 +1109,7 @@
     "fieldPassword": "Wachtwoord",
     "fieldToken": "Toegangstoken",
     "hintDropbox": "Een token dat je zelf maakt in de Dropbox App Console. Het bereikt alleen de eigen map.",
-    "hintDrive": "Google Drive vraagt een aanmelding die OSB nog niet heeft. WebDAV en Dropbox werken vandaag al.",
+    "hintDrive": "Een toegangstoken dat je zelf aanmaakt. Het komt alleen bij de map die Drive voor deze app bijhoudt.",
     "services": "Waar het moet staan",
     "servicesHint": "Eén plek tegelijk. Adres en wachtwoord verlaten het toestel alleen om er te komen.",
     "chooseService": "Kies een dienst",

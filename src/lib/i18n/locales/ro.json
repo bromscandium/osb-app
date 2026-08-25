@@ -666,7 +666,7 @@
     "enterCurrent": "Parola actuală",
     "slowHint": "Durează câteva secunde intenționat: parola este întinsă cu scrypt, deci și ghicirea e lentă.",
     "erase": "Șterge",
-    "backupSealing": "C copii securizate",
+    "backupSealing": "Copii securizate",
     "backupSealingHint": "Solicită o parolă la fiecare creare de copie. Fără ea, copia rămâne neprotejată.",
     "checking": "Se verifică…",
     "secretSaved": "Blocarea este activată",
@@ -1072,7 +1072,8 @@
     "defaultCategory": "Categorie obișnuită",
     "noCategory": "Niciuna",
     "errors": {
-      "name": "Are nevoie de un nume."
+      "name": "Are nevoie de un nume.",
+      "taken": "Acest nume este deja folosit."
     },
     "kind": "Felul categoriei",
     "usage_one": "în {{count}} tranzacție",
@@ -1120,7 +1121,7 @@
     "fieldPassword": "Parolă",
     "fieldToken": "Token de acces",
     "hintDropbox": "Un token pe care ți-l creezi singur în Dropbox App Console. Ajunge doar la propriul folder.",
-    "hintDrive": "Google Drive cere o autentificare pe care OSB încă nu o are. WebDAV și Dropbox merg deja azi.",
+    "hintDrive": "Un token de acces pe care ți-l generezi singur. Ajunge doar la folderul pe care Drive îl ține pentru această aplicație.",
     "services": "Unde să stea",
     "servicesHint": "Un singur loc pe rând. Adresa și parola nu părăsesc dispozitivul decât ca să ajungă acolo.",
     "chooseService": "Alege un serviciu",

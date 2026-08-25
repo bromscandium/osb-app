@@ -1062,7 +1062,8 @@
     "defaultCategory": "Übliche Kategorie",
     "noCategory": "Keine",
     "errors": {
-      "name": "Er braucht einen Namen."
+      "name": "Er braucht einen Namen.",
+      "taken": "Dieser Name ist bereits vergeben."
     },
     "kind": "Kategorieart",
     "usage_one": "in {{count}} Buchung",
@@ -1108,7 +1109,7 @@
     "fieldPassword": "Passwort",
     "fieldToken": "Zugriffstoken",
     "hintDropbox": "Ein Token, das Sie sich selbst in der Dropbox App Console erstellen. Es erreicht nur den eigenen Ordner.",
-    "hintDrive": "Google Drive braucht eine Anmeldung, die OSB noch nicht hat. WebDAV und Dropbox gehen schon heute.",
+    "hintDrive": "Ein Zugriffstoken, das du dir selbst erzeugst. Es erreicht nur den Ordner, den Drive für diese App führt.",
     "services": "Wo es liegen soll",
     "servicesHint": "Ein Ort zur Zeit. Adresse und Passwort verlassen das Gerät nur, um ihn zu erreichen.",
     "chooseService": "Dienst wählen",

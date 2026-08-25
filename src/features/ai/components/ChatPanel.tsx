@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { useLiveQuery } from '@/lib/db/live';
+import { useLiveData } from '@/hooks/useLiveData';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -90,12 +90,30 @@ export const ChatPanel = () => {
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const theme = useTheme();
 
-  const { data: accounts } = useLiveQuery(accountListQuery());
-  const { data: categories } = useLiveQuery(categoryListQuery());
-  const { data: rows } = useLiveQuery(transactionSummaryQuery());
-  const { data: budgets } = useLiveQuery(budgetListQuery());
-  const { data: recurring } = useLiveQuery(recurrenceListQuery());
-  const { data: tagLinks } = useLiveQuery(tagLinkQuery());
+  const { data: accounts } = useLiveData(
+    () => accountListQuery(),
+    ['accounts', 'account_types', 'transactions'],
+  );
+  const { data: categories } = useLiveData(
+    () => categoryListQuery(),
+    ['categories'],
+  );
+  const { data: rows } = useLiveData(
+    () => transactionSummaryQuery(),
+    ['transactions', 'accounts', 'categories', 'payees'],
+  );
+  const { data: budgets } = useLiveData(
+    () => budgetListQuery(),
+    ['budgets', 'categories', 'accounts'],
+  );
+  const { data: recurring } = useLiveData(
+    () => recurrenceListQuery(),
+    ['recurrences'],
+  );
+  const { data: tagLinks } = useLiveData(
+    () => tagLinkQuery(),
+    ['transaction_tags', 'tags'],
+  );
   const table = useRatesStore((store) => store.table);
 
   const [mode, setMode] = useState<ChatMode>('read');

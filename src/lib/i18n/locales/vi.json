@@ -1052,7 +1052,8 @@
     "defaultCategory": "Hạng mục quen dùng",
     "noCategory": "Không có",
     "errors": {
-      "name": "Nó cần một cái tên."
+      "name": "Nó cần một cái tên.",
+      "taken": "Tên này đã được dùng."
     },
     "kind": "Kiểu hạng mục",
     "usage_other": "trong {{count}} giao dịch"
@@ -1096,7 +1097,7 @@
     "fieldPassword": "Mật khẩu",
     "fieldToken": "Token truy cập",
     "hintDropbox": "Một token bạn tự tạo trong Dropbox App Console. Nó chỉ chạm tới thư mục của chính nó.",
-    "hintDrive": "Google Drive cần một luồng đăng nhập mà OSB chưa có. WebDAV và Dropbox thì đã dùng được ngay hôm nay.",
+    "hintDrive": "Mã truy cập bạn tự tạo. Nó chỉ tới được thư mục mà Drive giữ cho ứng dụng này.",
     "services": "Cất ở đâu",
     "servicesHint": "Mỗi lần một nơi. Địa chỉ và mật khẩu không rời thiết bị, trừ khi để tới được nơi đó.",
     "chooseService": "Chọn một dịch vụ",

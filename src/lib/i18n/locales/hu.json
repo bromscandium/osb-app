@@ -1062,7 +1062,8 @@
     "defaultCategory": "Szokásos kategória",
     "noCategory": "Nincs",
     "errors": {
-      "name": "Kell neki egy név."
+      "name": "Kell neki egy név.",
+      "taken": "Ez a név már foglalt."
     },
     "kind": "Kategória fajtája",
     "usage_one": "{{count}} tételben",
@@ -1108,7 +1109,7 @@
     "fieldPassword": "Jelszó",
     "fieldToken": "Hozzáférési token",
     "hintDropbox": "Egy token, amit magadnak hozol létre a Dropbox App Console-ban. Csak a saját mappáját éri el.",
-    "hintDrive": "A Google Drive olyan bejelentkezést kíván, amely az OSB-ben még nincs. A WebDAV és a Dropbox már ma működik.",
+    "hintDrive": "Egy hozzáférési token, amit magadnak hozol létre. Csak ahhoz a mappához fér hozzá, amelyet a Drive ehhez az alkalmazáshoz tart fenn.",
     "services": "Hol tartsuk",
     "servicesHint": "Egyszerre egy hely. A cím és a jelszó nem hagyja el az eszközt, legfeljebb hogy odaérjen.",
     "chooseService": "Válassz szolgáltatást",

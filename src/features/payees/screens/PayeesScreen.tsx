@@ -21,6 +21,7 @@ import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
   archivePayee,
   createPayee,
+  payeeNamed,
   deletePayee,
   payeeListQuery,
   restorePayee,
@@ -104,6 +105,11 @@ const PayeesScreen = () => {
 
     if (!draft.name.trim()) {
       setError(t('payees.errors.name'));
+      return;
+    }
+
+    if (await payeeNamed(draft.name, draft.id)) {
+      setError(t('payees.errors.taken'));
       return;
     }
 

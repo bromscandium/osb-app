@@ -4,7 +4,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { watchKey, watchedTables } from '@/lib/db/watch-key';
 
 interface Runnable<T> {
-  then: (resolve: (rows: T) => void) => unknown;
+  then: (
+    resolve: (rows: T) => void,
+    reject?: (failure: unknown) => void,
+  ) => unknown;
 }
 
 export interface LiveResult<T> {
@@ -33,9 +36,19 @@ export const useLiveData = <T>(
     let timer: ReturnType<typeof setTimeout> | null = null;
 
     const run = () => {
-      build().then((rows) => {
-        if (live) setData(rows);
-      });
+      build().then(
+        (rows) => {
+          if (!live) return;
+
+          setError(undefined);
+          setData(rows);
+        },
+        (failure: unknown) => {
+          if (!live) return;
+
+          setError(failure instanceof Error ? failure : new Error('failed'));
+        },
+      );
     };
 
     let missed = false;

@@ -1052,7 +1052,8 @@
     "defaultCategory": "いつものカテゴリ",
     "noCategory": "なし",
     "errors": {
-      "name": "名前が必要です。"
+      "name": "名前が必要です。",
+      "taken": "その名前はすでに使われています。"
     },
     "kind": "カテゴリの区分",
     "usage_other": "{{count}} 件の取引で"
@@ -1096,7 +1097,7 @@
     "fieldPassword": "パスワード",
     "fieldToken": "アクセストークン",
     "hintDropbox": "Dropbox App Console で自分用に発行するトークン。自分のフォルダーにしか届きません。",
-    "hintDrive": "Google Drive は OSB にまだないサインインを必要とします。WebDAV と Dropbox は今日から使えます。",
+    "hintDrive": "自分で発行するアクセストークンです。Drive がこのアプリ用に持つフォルダーにしか届きません。",
     "services": "どこに置くか",
     "servicesHint": "一度に一か所だけ。アドレスとパスワードは、そこへ届くため以外に端末を離れません。",
     "chooseService": "サービスを選ぶ",
