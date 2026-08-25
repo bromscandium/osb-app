@@ -1,0 +1,1 @@
+CREATE INDEX `transactions_status_occurred_idx` ON `transactions` (`status`,`occurred_at`);

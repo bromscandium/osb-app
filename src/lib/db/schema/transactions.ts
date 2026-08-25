@@ -87,6 +87,10 @@ export const transactions = sqliteTable(
   (table) => [
     index('transactions_occurred_idx').on(table.occurredAt),
     index('transactions_status_idx').on(table.status),
+    index('transactions_status_occurred_idx').on(
+      table.status,
+      table.occurredAt,
+    ),
     index('transactions_account_idx').on(table.accountId),
     index('transactions_account_occurred_idx').on(
       table.accountId,
