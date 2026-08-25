@@ -7,6 +7,9 @@ import { useTranslation } from 'react-i18next';
 import type { OptionSection } from '@/components/choice/OptionList';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
+import { Stack } from '@/components/layout/Stack';
+import { Segmented } from '@/components/choice/Segmented';
+import { STATUS_MARKS } from '../domain/status';
 import { Field } from '@/components/fields/Field';
 import { GridPickerField } from '@/components/fields/GridPickerField';
 import { RateField } from '@/components/fields/RateField';
@@ -159,12 +162,28 @@ export const TransactionDetailFields = ({
             sections={categorySections}
             value={form.categoryId}
             onChange={(value) => onChange('categoryId', value)}
+            error={errors.categoryId}
             fallbackIcon="Shapes"
             createLabel={t('categories.new')}
             onCreate={() => router.push('/category/new')}
           />
         ) : null}
       </View>
+
+      <Stack gap="inline">
+        <Text variant="label" tone="muted">
+          {t('transactions.status')}
+        </Text>
+        <Segmented
+          value={form.status}
+          onChange={(status) => onChange('status', status)}
+          options={STATUS_MARKS.map((mark) => ({
+            value: mark.status,
+            label: t(mark.labelKey),
+            tint: theme[mark.tone],
+          }))}
+        />
+      </Stack>
 
       {splitBelow}
 

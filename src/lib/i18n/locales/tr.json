@@ -59,6 +59,7 @@
       "income": "Gelir",
       "transfer": "Transfer",
       "opening": "Açılış bakiyesi",
+      "correction": "Düzeltme",
       "label": "Tür",
       "title": "Tür"
     },
@@ -71,7 +72,9 @@
       "account": "Bir hesap seçin.",
       "transferNeedsCounterAccount": "Transferin gideceği hesabı seçin.",
       "transferNeedsTwoAccounts": "Bir transfer iki farklı hesap ister.",
-      "split": "Parçalar tutarı vermeli."
+      "split": "Parçalar tutarı vermeli.",
+      "item": "Bunun ne olduğunu yaz.",
+      "category": "Bir kategori seç."
     },
     "currency": "Para birimi",
     "search": "İşlemlerde ara",
@@ -140,9 +143,9 @@
     "view": "İşlem",
     "status": "Durum",
     "statuses": {
-      "cleared": "Gerçekleşti",
-      "pending": "Beklemede",
-      "reconciled": "Mutabık"
+      "accepted": "Onaylandı",
+      "draft": "Taslak",
+      "cancelled": "İptal edildi"
     },
     "source": "Ekleyen",
     "sources": {
@@ -172,7 +175,11 @@
     "deleteChosen_one": "{{count}} işlem silinsin mi?",
     "deleteChosen_other": "{{count}} işlem silinsin mi?",
     "splitParts_one": "{{count}} parça",
-    "splitParts_other": "{{count}} parça"
+    "splitParts_other": "{{count}} parça",
+    "leaveTitle": "Başladığın şey kalsın mı?",
+    "leaveHint": "Bunu henüz kaydetmedin.",
+    "leaveDraft": "Taslak olarak kaydet",
+    "leaveErase": "At"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -212,7 +219,10 @@
     "typeDeleteHint": "Tür kalıcı olarak silinir.",
     "typeMoveHint": "Hesapları başka bir türe geçer, sonra tür silinir.",
     "typeInUse": "Hesapların taşınacağı bir tür yok",
-    "typeTitle": "Hesap türleri"
+    "typeTitle": "Hesap türleri",
+    "correction": "Düzeltme",
+    "actualBalance": "Gerçek bakiye",
+    "difference": "Fark"
   },
   "budgets": {
     "title": "Bütçeler",
@@ -369,8 +379,6 @@
   "connections": {
     "empty": "Banka bağlantısı yok",
     "emptyHint": "API'si olan bir bankayı bağlayın, işlemler kendiliğinden gelsin.",
-    "manualTitle": "Kendi tuttuğunuz hesaplar",
-    "manualHint": "Nakit, bir kart, hiçbir bankanın bize göndermeyeceği her şey.",
     "banksTitle": "Banka bağlantıları",
     "hintMonobank": "api.monobank.ua adresinden alınan kişisel bir belirteç hesaplarınızı ve ekstrelerini okur.",
     "hintNotifications": "Bireyler için kamuya açık API yok. OSB bunun yerine bankanın kendi bildirimlerini okur.",
@@ -389,12 +397,7 @@
     "connected": "Bağlandı",
     "disconnect": "Bağlantıyı kes",
     "disconnectHint": "Hesaplar, kaydedilmiş her şeyle birlikte kalır. Yalnızca bağ kopar.",
-    "syncNow": "Şimdi eşitle",
-    "syncing": "Eşitleniyor…",
     "lastSynced": "Son olarak {{when}}",
-    "syncedNothing": "Yeni bir şey yok",
-    "syncedSome": "{{written}} kaydedildi, {{skipped}} zaten vardı",
-    "syncedUnlinked": "{{unlinked}} henüz bağlanmamış bir hesaba ait",
     "linkAccounts": "Hesaplar",
     "linkAccountsHint": "Her banka hesabının sizin hangi hesabınıza karşılık geldiğini gösterin. O zamana dek hiçbir şey kaydedilmez.",
     "linkedTo": "{{name}} ile bağlı",
@@ -409,15 +412,13 @@
     "errorRateLimited": "Banka bir mola istiyor. Bir dakika sonra deneyin.",
     "errorMalformed": "Banka okunamayan bir şeyle yanıt verdi",
     "errorUnsupported": "Bu bağlantı bunu yapamıyor",
-    "range": "Ne kadar geriye",
-    "rangeDays": "{{days}} gün",
     "manageHint": "Burada eklediğiniz bağlantı Bankalar bölümünde görünür; hesapları orada bağlanır ve eşitlenir.",
     "linked": "Hesap bağlandı",
     "linkFailed": "Bu hesap bağlanamadı",
-    "days": "gün",
     "loadAccounts": "Hesapları yükle",
     "banksTab": "Bankalar",
-    "cryptosTab": "Kriptolar"
+    "cryptosTab": "Kriptolar",
+    "draftFirst": "Taslak olarak kaydet"
   },
   "appearance": {
     "empty": "Sistem temasını izler",
@@ -654,7 +655,12 @@
     "erase": "Sil",
     "backupSealing": "Korumalı yedekler",
     "backupSealingHint": "Her kopya oluşturulduğunda bir parola iste. Parola olmazsa kopya korumasız kalır.",
-    "checking": "Kontrol ediliyor…"
+    "checking": "Kontrol ediliyor…",
+    "secretSaved": "Uygulama kilidi açık",
+    "autoUnlock": "PIN tamamlanınca hemen aç",
+    "autoUnlockHint": "Bu kapalıyken PIN, Giriş yap düğmesine basınca doğrulanır.",
+    "logIn": "Giriş yap",
+    "pinPrompt": "Girmek için PIN’ini yaz"
   },
   "settings": {
     "title": "Ayarlar",
@@ -672,7 +678,6 @@
     "importExport": "İçe ve dışa aktarma",
     "connections": "Banka bağlantıları",
     "ai": "Asistan",
-    "aiKey": "Gemini API anahtarı",
     "about": "Hakkında",
     "version": "Sürüm",
     "faq": "Sık sorulanlar",
@@ -760,7 +765,7 @@
     "folderChange": "Klasörü değiştir",
     "folderForget": "Klasörü unut",
     "folderRefused": "Klasör kabul etmedi: {{why}}",
-    "passwordTitle": "Yedek parolasız",
+    "passwordTitle": "Yedek parolası",
     "passwordHint": "Her kopya için tek bir parola. Bir kez sorulur, ardından kopyalar bu parola ile korunur.",
     "passwordSet": "Parola kaydedildi",
     "passwordMissing": "Yedek parolası ayarlanmadı",
@@ -783,13 +788,6 @@
     "byCategory": "Kategoriye göre"
   },
   "rates": {
-    "title": "Döviz kurları",
-    "hint": "Başka para birimlerindeki tutarlar bunlarla çevrilir.",
-    "mode": "Güncelleme",
-    "modes": {
-      "manual": "Yalnızca istediğimde",
-      "daily": "Günde bir kez"
-    },
     "refresh": "Şimdi güncelle",
     "updated": "Döviz kurları güncellendi",
     "unavailable": "Döviz kurları güncellenemedi",
@@ -799,8 +797,6 @@
   "currency": {
     "title": "Para birimi",
     "current": "Şimdiki para birimi",
-    "choose": "Para birimi seçin",
-    "ratesTitle": "{{code}} karşısındaki kurlar",
     "noRates": "Henüz kur yok. Çevrimleri görmek için güncelleyin.",
     "kinds": {
       "fiat": "Para birimleri",
@@ -808,13 +804,6 @@
       "metal": "Metaller"
     },
     "noMetals": "Metal fiyatlarını görmek için bir anahtar ekleyin.",
-    "metalsKey": "metals-api.com anahtarı",
-    "metalsKeyHint": "Altın ve gümüş ücretli bir kaynak ister. Anahtar cihazın anahtar deposunda durur ama metals-api onu yalnızca istek adresinde kabul eder, yani kayıtlarına düşer. İptal edebileceğiniz bir anahtar kullanın.",
-    "currentHint": "Her şey bu para biriminde toplanır.",
-    "metalsCheck": "Anahtarı denetle",
-    "metalsKeyValid": "Anahtar çalışıyor — metal fiyatları kullanılabilir.",
-    "metalsKeyInvalid": "metals-api bu anahtarı reddetti.",
-    "refreshTitle": "Kur güncellemeleri",
     "modes": {
       "manual": "El ile",
       "daily": "Günlük",
@@ -1053,7 +1042,8 @@
     "defaultCategory": "Alışılmış kategori",
     "noCategory": "Yok",
     "errors": {
-      "name": "Bir ada ihtiyacı var."
+      "name": "Bir ada ihtiyacı var.",
+      "taken": "Bu ad zaten kullanılıyor."
     },
     "kind": "Kategori cinsi",
     "usage_one": "{{count}} işlemde",
@@ -1085,21 +1075,11 @@
     "posted_other": "{{count}} işlem yazıldı"
   },
   "cloud": {
-    "plannedHint": "Ekran, biçim otursun diye burada; henüz hiçbir şey eşitlenmiyor.",
-    "account": "Hesap",
-    "accountHint": "Bu cihazın dışında bir kopya tutmak için oturum açın.",
     "connect": "Bağlan",
     "backup": "Yedek",
-    "backupHint": "Veritabanının bir kopyası, canlı bir eşitleme değil.",
-    "autoBackup": "Kendiliğinden yedekle",
-    "autoBackupHint": "Günde bir kez, Wi-Fi üzerinden, uygulama açıkken.",
-    "neverBackedUp": "Hiç yedeklenmedi.",
-    "fieldUrl": "Sunucu adresi",
-    "fieldUser": "Kullanıcı adı",
-    "fieldPassword": "Parola",
     "fieldToken": "Erişim belirteci",
     "hintDropbox": "Dropbox App Console’da kendinize oluşturduğunuz bir belirteç. Yalnızca kendi klasörüne ulaşır.",
-    "hintDrive": "Google Drive, OSB’de henüz olmayan bir oturum açma istiyor. WebDAV ve Dropbox bugün de çalışıyor.",
+    "hintDrive": "Kendin oluşturduğun bir erişim jetonu. Yalnızca Drive’ın bu uygulama için tuttuğu klasöre ulaşır.",
     "services": "Nerede duracak",
     "servicesHint": "Bir seferde tek yer. Adres ve parola, oraya ulaşmak dışında cihazdan çıkmaz.",
     "chooseService": "Bir hizmet seçin",
@@ -1187,10 +1167,12 @@
     "net": "Net"
   },
   "icons": {
+    "all": "Tümü",
     "money": "Para",
     "living": "Gündelik",
     "travel": "Yolculuk",
     "brands": "Markalar",
+    "currency": "Para birimleri",
     "things": "Diğer"
   }
 }

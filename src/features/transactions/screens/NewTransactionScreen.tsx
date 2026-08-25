@@ -1,11 +1,13 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { BackHandler, Pressable } from 'react-native';
+import { BackHandler, Pressable, View } from 'react-native';
+import type { ScrollView } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { Screen } from '@/components/layout/Screen';
+import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { useToast } from '@/components/overlays/Toast';
 import { FROM_WIDGET } from '@/config/links';
 import { useFormattingStore } from '@/store/formatting';
@@ -29,6 +31,10 @@ import { AssistantComposer } from '@/features/transactions/components/AssistantC
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { Stack } from '@/components/layout/Stack';
+import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
 import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
 import { attachPhoto, pickPhoto } from '@/features/attachments/domain/store';
 import { useLiveQuery } from '@/lib/db/live';
@@ -48,7 +54,16 @@ const NewTransactionScreen = () => {
     ['transactions'],
   );
   const theme = useTheme();
-  const submitRef = useRef<(() => Promise<void>) | null>(null);
+  const submitRef = useRef<
+    ((status?: TransactionStatus) => Promise<void>) | null
+  >(null);
+  const [filled, setFilled] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const body = useRef<ScrollView | null>(null);
+
+  const reachComposer = useCallback(() => {
+    setTimeout(() => body.current?.scrollToEnd({ animated: true }), 260);
+  }, []);
   const fillRef = useRef<((draft: EntryReply) => void) | null>(null);
   const prefs = useTransactionPrefs();
   const { i18n } = useTranslation();
@@ -93,16 +108,44 @@ const NewTransactionScreen = () => {
     for (const uri of waiting) await attachPhoto(transactionId, uri);
   };
 
-  const leave = () => {
-    toast(t('transactions.created'), 'success');
+  const quit = useCallback(() => {
     if (cameFromWidget) BackHandler.exitApp();
     else router.back();
+  }, [cameFromWidget, router]);
+
+  const tryLeaving = useCallback(() => {
+    if (!filled) {
+      quit();
+      return;
+    }
+
+    setLeaving(true);
+  }, [filled, quit]);
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        tryLeaving();
+
+        return true;
+      },
+    );
+
+    return () => subscription.remove();
+  }, [tryLeaving]);
+
+  const leave = () => {
+    toast(t('transactions.created'), 'success');
+    quit();
   };
 
   return (
     <Screen
       scroll
       back
+      onBack={tryLeaving}
+      bodyRef={body}
       title={t('transactions.new')}
       action={
         <Pressable
@@ -115,6 +158,37 @@ const NewTransactionScreen = () => {
         </Pressable>
       }
     >
+      <Overlay visible={leaving} onClose={() => setLeaving(false)}>
+        <Stack gap="inline">
+          <OverlayTitle>{t('transactions.leaveTitle')}</OverlayTitle>
+
+          <Text variant="caption">{t('transactions.leaveHint')}</Text>
+
+          <View className="gap-2 pt-2">
+            <Button
+              label={t('transactions.leaveDraft')}
+              onPress={() => {
+                setLeaving(false);
+                void submitRef.current?.('draft');
+              }}
+            />
+            <Button
+              variant="outline"
+              label={t('common.cancel')}
+              onPress={() => setLeaving(false)}
+            />
+            <Button
+              variant="ghost"
+              label={t('transactions.leaveErase')}
+              onPress={() => {
+                setLeaving(false);
+                quit();
+              }}
+            />
+          </View>
+        </Stack>
+      </Overlay>
+
       <TransactionForm
         past={past ?? []}
         startsFromLast
@@ -131,6 +205,7 @@ const NewTransactionScreen = () => {
               }))
             : undefined
         }
+        onDirtyChange={setFilled}
         bindSubmit={(run) => {
           submitRef.current = run;
         }}
@@ -153,6 +228,7 @@ const NewTransactionScreen = () => {
           <Stack gap="field">
             {prefs.assistantButton ? (
               <AssistantComposer
+                onFocus={reachComposer}
                 context={context}
                 past={past ?? []}
                 listensFirst={prefs.assistantVoiceFirst}
@@ -165,6 +241,7 @@ const NewTransactionScreen = () => {
           </Stack>
         }
         initial={{
+          status: 'accepted',
           type: prefill.type,
           amount: prefill.amount,
           currency: prefill.currency ?? baseCurrency,
@@ -178,7 +255,7 @@ const NewTransactionScreen = () => {
           baseRate: '',
           received: prefill.received,
         }}
-        onSubmitSplit={async (values, payeeName, parts) => {
+        onSubmitSplit={async (values, payeeName, parts, status) => {
           const groupId = await createSplitTransaction(
             values,
             payeeName,
@@ -191,6 +268,7 @@ const NewTransactionScreen = () => {
             })),
             useRatesStore.getState().table,
             baseCurrency,
+            status,
           );
 
           const [first] = await splitGroupQuery(groupId);
@@ -201,12 +279,13 @@ const NewTransactionScreen = () => {
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}
-        onSubmit={async (values, payeeName) => {
+        onSubmit={async (values, payeeName, status) => {
           const id = await createTransaction(
             values,
             payeeName,
             useRatesStore.getState().table,
             baseCurrency,
+            status,
           );
           await setTransactionTags(id, tagIds);
           await keepWaiting(id);

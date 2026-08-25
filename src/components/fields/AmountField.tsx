@@ -1,7 +1,8 @@
-import { Delete } from 'lucide-react-native';
+import Delete from 'lucide-react-native/icons/delete';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { Caret } from '@/components/fields/Caret';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Text } from '@/components/ui/Text';
 import {
@@ -127,11 +128,15 @@ export const AmountField = ({
             {showsPreview ? `${expression} =` : ' '}
           </Text>
 
-          <Text variant="title" style={FIGURE} numberOfLines={1}>
-            {showsPreview
-              ? String(Number(preview.toFixed(2)))
-              : expression || '0'}
-          </Text>
+          <View className="flex-row items-center">
+            <Text variant="title" style={FIGURE} numberOfLines={1}>
+              {showsPreview
+                ? String(Number(preview.toFixed(2)))
+                : expression || '0'}
+            </Text>
+
+            {showsPreview ? null : <Caret />}
+          </View>
         </View>
 
         <View className="gap-2">

@@ -5,7 +5,9 @@ import { TransactionAmountFields } from './TransactionAmountFields';
 import { TransactionDetailFields } from './TransactionDetailFields';
 import { TransactionItemField } from './TransactionItemField';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Animated, View } from 'react-native';
+
+import { useKeyboardLift } from '@/hooks/useKeyboardLift';
 
 import { Stack } from '@/components/layout/Stack';
 
@@ -36,10 +38,13 @@ import { Section } from '@/components/rows/Section';
 import {
   draftSchema,
   parsedRate,
+  requiresCategory,
   toTransactionValues,
   type TransactionDraft,
 } from '../domain/draft';
 import { transactionTypes, type TransactionType } from '@/lib/db';
+import type { TransactionStatus } from '@/lib/db/schema/transactions';
+import { isFilled } from '@/features/transactions/domain/filled';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
@@ -58,6 +63,7 @@ export interface FormState {
   rate: string;
   baseRate: string;
   received: string;
+  status: TransactionStatus;
 }
 
 interface Props {
@@ -65,6 +71,7 @@ interface Props {
   onSubmit: (
     values: ReturnType<typeof toTransactionValues>,
     payeeName: string | null,
+    status: TransactionStatus,
   ) => Promise<void>;
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
@@ -75,17 +82,23 @@ interface Props {
   startsFromLast?: boolean;
   initialSplit?: boolean;
   initialParts?: readonly SplitPart[];
-  bindSubmit?: (submit: () => Promise<void>) => void;
+  bindSubmit?: (submit: (status?: TransactionStatus) => Promise<void>) => void;
+  onDirtyChange?: (dirty: boolean) => void;
   bindFill?: (fill: (draft: EntryReply) => void) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
     values: ReturnType<typeof toTransactionValues>,
     payeeName: string | null,
     parts: readonly SplitPart[],
+    status: TransactionStatus,
   ) => Promise<void>;
 }
 
-const EDITABLE_TYPES = transactionTypes.filter((type) => type !== 'opening');
+const HIDDEN_TYPES: readonly TransactionType[] = ['opening', 'correction'];
+
+const EDITABLE_TYPES = transactionTypes.filter(
+  (type) => !HIDDEN_TYPES.includes(type),
+);
 
 const ISSUE_KEYS = {
   transferNeedsCounterAccount:
@@ -108,6 +121,7 @@ export const TransactionForm = ({
   initialSplit = false,
   initialParts,
   bindSubmit,
+  onDirtyChange,
   bindFill,
 }: Props) => {
   const { t, i18n } = useTranslation();
@@ -120,6 +134,7 @@ export const TransactionForm = ({
     ]),
   ]);
   const [form, setForm] = useState<FormState>(initial);
+  const { height: keyboardHeight } = useKeyboardLift(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touchedCurrency, setTouchedCurrency] = useState(false);
 
@@ -251,7 +266,7 @@ export const TransactionForm = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seeded, startsFromLast, prefs, past]);
 
-  const submit = async () => {
+  const submit = async (asStatus?: TransactionStatus) => {
     const amount = parseAmountInput(form.amount);
 
     if (amount === null || amount < 0) {
@@ -266,6 +281,16 @@ export const TransactionForm = ({
 
     if (!held) {
       setErrors({ accountId: t('transactions.errors.account') });
+      return;
+    }
+
+    if (!form.payeeName.trim()) {
+      setErrors({ payeeName: t('transactions.errors.item') });
+      return;
+    }
+
+    if (!splitting && requiresCategory(form.type) && !form.categoryId) {
+      setErrors({ categoryId: t('transactions.errors.category') });
       return;
     }
 
@@ -312,12 +337,19 @@ export const TransactionForm = ({
         return;
       }
 
-      await onSubmitSplit(values, form.payeeName || null, chosen);
+      await onSubmitSplit(
+        values,
+        form.payeeName || null,
+        chosen,
+        asStatus ?? form.status,
+      );
       return;
     }
 
-    await onSubmit(values, form.payeeName || null);
+    await onSubmit(values, form.payeeName || null, asStatus ?? form.status);
   };
+
+  onDirtyChange?.(isFilled(form));
 
   bindSubmit?.(submit);
 
@@ -354,6 +386,7 @@ export const TransactionForm = ({
         <Stack gap="field">
           <TransactionItemField
             value={form.payeeName}
+            error={errors.payeeName}
             suggestions={suggestions}
             onChange={(value) => update('payeeName', value)}
             onBlur={() => applyPayeeDefault(form.payeeName)}
@@ -442,6 +475,8 @@ export const TransactionForm = ({
       </Section>
 
       {below ? <Section>{below}</Section> : null}
+
+      <Animated.View style={{ height: keyboardHeight }} />
     </Stack>
   );
 };

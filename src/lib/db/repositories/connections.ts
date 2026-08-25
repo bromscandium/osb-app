@@ -1,10 +1,25 @@
-import { and, between, eq, isNotNull, isNull, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  between,
+  desc,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  lt,
+  sql,
+} from 'drizzle-orm';
 
-import { accounts, connections, db, transactions } from '@/lib/db';
+import { accounts, categories, connections, db, transactions } from '@/lib/db';
 import { newId } from '@/lib/id';
+import { nowIso } from '@/lib/time';
 import type { ExternalTx } from '@/lib/providers/types';
+import type { AutoStatus } from '@/lib/db/schema/connections';
 import type { RateTable } from '@/features/rates/domain/api';
-import { heldAmounts } from './transactions';
+import { heldAmounts, resolvePayee } from './transactions';
+import { mccName } from '@/lib/providers/mcc';
+import type { CategoryKind } from '@/lib/db/schema/categories';
 import { TWIN_WINDOW_MS } from '@/features/notifications/domain/twin';
 
 export const connectionListQuery = () =>
@@ -14,7 +29,9 @@ export const connectionListQuery = () =>
       providerId: connections.providerId,
       institutionId: connections.institutionId,
       label: connections.label,
-      lastSyncedAt: connections.lastSyncedAt,
+      seenThrough: connections.seenThrough,
+      lastCheckedAt: connections.lastCheckedAt,
+      writeAs: connections.writeAs,
       enabled: connections.enabled,
       accountCount: sql<number>`(
       select count(*) from accounts a where a.connection_id = connections.id
@@ -38,6 +55,7 @@ export const createConnection = async (
     providerId: values.providerId,
     institutionId: values.institutionId,
     label: values.label.trim(),
+    seenThrough: nowIso(),
   });
 
   return id;
@@ -57,12 +75,22 @@ export const connectionForInstitution = async (
 
 export const markConnectionSynced = (
   id: string,
-  at: string,
+  checkedAt: string,
+  cursor: string | null,
 ): Promise<unknown> =>
   db
     .update(connections)
-    .set({ lastSyncedAt: at })
+    .set({
+      lastCheckedAt: checkedAt,
+      ...(cursor === null ? {} : { seenThrough: cursor }),
+    })
     .where(eq(connections.id, id));
+
+export const setConnectionWriteAs = (
+  id: string,
+  writeAs: AutoStatus,
+): Promise<unknown> =>
+  db.update(connections).set({ writeAs }).where(eq(connections.id, id));
 
 export const deleteConnection = async (id: string): Promise<void> => {
   await db
@@ -149,7 +177,96 @@ export interface RecordOutcome {
   skipped: number;
   unlinked: number;
   adopted: number;
+  settled: number;
 }
+
+export const oldestHeldQuery = async (
+  connectionId: string,
+): Promise<string | null> => {
+  const [row] = await db
+    .select({ occurredAt: transactions.occurredAt })
+    .from(transactions)
+    .where(
+      and(
+        eq(transactions.connectionId, connectionId),
+        eq(transactions.pending, true),
+      ),
+    )
+    .orderBy(asc(transactions.occurredAt))
+    .limit(1);
+
+  return row?.occurredAt ?? null;
+};
+
+export const expireHeld = (
+  connectionId: string,
+  before: string,
+): Promise<unknown> =>
+  db
+    .update(transactions)
+    .set({ pending: false })
+    .where(
+      and(
+        eq(transactions.connectionId, connectionId),
+        eq(transactions.pending, true),
+        lt(transactions.occurredAt, before),
+      ),
+    );
+
+const settleHeld = async (
+  connectionId: string,
+  entry: ExternalTx,
+  table: RateTable | null,
+  baseCurrency: string,
+): Promise<boolean> => {
+  const [held] = await db
+    .select({
+      id: transactions.id,
+      amount: transactions.amount,
+      currency: transactions.currency,
+      accountId: transactions.accountId,
+      counterAccountId: transactions.counterAccountId,
+      categoryId: transactions.categoryId,
+      note: transactions.note,
+    })
+    .from(transactions)
+    .where(
+      and(
+        eq(transactions.connectionId, connectionId),
+        eq(transactions.externalId, entry.externalId),
+        eq(transactions.pending, true),
+      ),
+    )
+    .limit(1);
+
+  if (!held) return false;
+
+  const values = {
+    type: entry.amount < 0 ? ('expense' as const) : ('income' as const),
+    amount: entry.amount,
+    currency: entry.currency,
+    occurredAt: entry.occurredAt,
+    accountId: held.accountId,
+    counterAccountId: held.counterAccountId,
+    categoryId: held.categoryId,
+    note: held.note,
+    rate: chargedRate(entry),
+    baseRate: null,
+    received: null,
+  };
+
+  await db
+    .update(transactions)
+    .set({
+      amount: entry.amount,
+      currency: entry.currency,
+      ...(await heldAmounts(values, table, baseCurrency)),
+      pending: entry.pending === true,
+    })
+    .where(eq(transactions.id, held.id));
+
+  return true;
+};
 
 const alreadyWritten = async (
   accountId: string,
@@ -164,6 +281,7 @@ const alreadyWritten = async (
     .where(
       and(
         eq(transactions.accountId, accountId),
+        inArray(transactions.type, ['expense', 'income']),
         isNull(transactions.externalId),
         eq(transactions.currency, entry.currency),
         eq(transactions.amount, entry.amount),
@@ -190,17 +308,57 @@ const chargedRate = (entry: ExternalTx): number | null => {
   return charged / spent;
 };
 
+const categoryFor = async (
+  payeeId: string | null,
+  entry: ExternalTx,
+  kind: CategoryKind,
+): Promise<string | null> => {
+  if (payeeId) {
+    const [last] = await db
+      .select({ id: transactions.categoryId })
+      .from(transactions)
+      .where(
+        and(
+          eq(transactions.payeeId, payeeId),
+          isNotNull(transactions.categoryId),
+        ),
+      )
+      .orderBy(desc(transactions.occurredAt))
+      .limit(1);
+
+    if (last?.id) return last.id;
+  }
+
+  const name = mccName(entry.mcc ?? null);
+  if (!name) return null;
+
+  const [row] = await db
+    .select({ id: categories.id })
+    .from(categories)
+    .where(
+      and(
+        sql`lower(${categories.name}) = lower(${name})`,
+        eq(categories.kind, kind),
+      ),
+    )
+    .limit(1);
+
+  return row?.id ?? null;
+};
+
 export const recordExternal = async (
   connectionId: string,
   incoming: readonly ExternalTx[],
   table: RateTable | null,
   baseCurrency: string,
+  writeAs: AutoStatus = 'draft',
 ): Promise<RecordOutcome> => {
   const outcome: RecordOutcome = {
     written: 0,
     skipped: 0,
     unlinked: 0,
     adopted: 0,
+    settled: 0,
   };
   const resolved = new Map<string, string | null>();
 
@@ -219,6 +377,13 @@ export const recordExternal = async (
       continue;
     }
 
+    const settled = await settleHeld(connectionId, entry, table, baseCurrency);
+
+    if (settled) {
+      outcome.settled += 1;
+      continue;
+    }
+
     const mine = await alreadyWritten(accountId, entry);
 
     if (mine) {
@@ -231,15 +396,18 @@ export const recordExternal = async (
       continue;
     }
 
+    const kind = entry.amount < 0 ? ('expense' as const) : ('income' as const);
+    const payeeId = await resolvePayee(entry.merchant ?? entry.description);
+
     const values = {
-      type: entry.amount < 0 ? ('expense' as const) : ('income' as const),
+      type: kind,
       amount: entry.amount,
       currency: entry.currency,
       occurredAt: entry.occurredAt,
       accountId,
       counterAccountId: null,
-      categoryId: null,
-      note: entry.description,
+      categoryId: await categoryFor(payeeId, entry, kind),
+      note: entry.comment ?? null,
       rate: chargedRate(entry),
       baseRate: null,
       received: null,
@@ -251,6 +419,9 @@ export const recordExternal = async (
         id: newId(),
         ...values,
         ...(await heldAmounts(values, table, baseCurrency)),
+        payeeId,
+        pending: entry.pending === true,
+        status: entry.pending ? 'draft' : writeAs,
         source: 'provider',
         externalId: entry.externalId,
         connectionId,

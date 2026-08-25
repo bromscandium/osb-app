@@ -147,23 +147,20 @@ existing users and the reason the schema is documented in this detail.
 ## Bank connectivity
 
 Institutions differ fundamentally in what they expose, so the app talks to all
-of them through one interface and lets capabilities vary.
+of them through one interface and lets the methods vary.
 
 ```ts
-type Capability =
-  | 'balances' // can read current balances
-  | 'transactions' // can read a statement for a date range
-  | 'webhook' // can push updates to us
-  | 'notifications'; // we derive data by parsing OS notifications
-
 interface AccountProvider {
-  readonly id: string; // 'monobank' | 'okx' | 'notification'
+  readonly id: string; // 'monobank' | 'binance'
   readonly displayName: string;
-  readonly capabilities: readonly Capability[];
+  readonly fields: readonly CredentialField[];
 
-  connect(config: unknown): Promise<Connection>;
-  fetchAccounts(c: Connection): Promise<ExternalAccount[]>;
-  fetchTransactions(c: Connection, range: DateRange): Promise<ExternalTx[]>;
+  fetchAccounts(c: Credentials): Promise<ProviderResult<ExternalAccount[]>>;
+  fetchTransactions?(
+    c: Credentials,
+    account: string,
+    range: DateRange,
+  ): Promise<ProviderResult<ExternalTx[]>>;
 }
 
 interface ExternalTx {
@@ -173,13 +170,17 @@ interface ExternalTx {
   occurredAt: string; // ISO-8601 UTC
   description: string;
   merchant?: string;
+  mcc?: number;
+  pending?: boolean;
   raw: unknown; // kept for debugging and reparsing
 }
 ```
 
 Every provider normalises to `ExternalTx`; nothing downstream knows which bank
-a transaction came from. `capabilities` drives the UI — a provider without
-`'transactions'` does not offer a "sync history" button.
+a transaction came from. What a provider can do is the set of methods it
+declares: one that cannot read a statement omits `fetchTransactions`, and the
+sync never asks it for one. Every failure it can report is a `ProviderFailure`,
+so an institution that answers nothing useful is a message rather than a crash.
 
 Providers fall into two families:
 

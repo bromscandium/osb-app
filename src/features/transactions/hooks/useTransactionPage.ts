@@ -9,9 +9,14 @@ import {
   transactionCountQuery,
   transactionPageQuery,
 } from '@/lib/db/repositories/transactions';
-import type { SearchableRow, TransactionFilter } from '../domain/filter';
+import {
+  searchesByName,
+  type SearchableRow,
+  type TransactionFilter,
+} from '../domain/filter';
 
-const LEDGER_TABLES = ['transactions', 'accounts', 'categories', 'payees'];
+const NAMED_TABLES = ['transactions', 'accounts', 'categories', 'payees'];
+const COUNTED_TABLES = ['transactions'];
 
 export interface TransactionPage {
   rows: SearchableRow[];
@@ -40,13 +45,13 @@ export const useTransactionPage = (
 
   const { data } = useLiveData(
     () => transactionPageQuery({ filter: settled, limit }),
-    LEDGER_TABLES,
+    NAMED_TABLES,
     [filterKey, limit],
   );
 
   const { data: totals } = useLiveData(
     () => transactionCountQuery(settled),
-    LEDGER_TABLES,
+    searchesByName(settled) ? NAMED_TABLES : COUNTED_TABLES,
     [filterKey],
     settledIn,
   );

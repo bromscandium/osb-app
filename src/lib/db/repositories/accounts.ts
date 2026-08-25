@@ -24,11 +24,11 @@ export const accountListQuery = () =>
       group: accountTypes.group,
       movement: sql<number>`coalesce((
       select sum(t.account_amount) from transactions t
-      where t.account_id = ${accounts.id}
+      where t.account_id = ${accounts.id} and t.status = 'accepted'
     ), 0)`,
       counterMovement: sql<number>`coalesce((
       select sum(t.counter_amount) from transactions t
-      where t.counter_account_id = ${accounts.id}
+      where t.counter_account_id = ${accounts.id} and t.status = 'accepted'
     ), 0)`,
     })
     .from(accounts)

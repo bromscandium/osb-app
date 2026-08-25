@@ -11,7 +11,7 @@ import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { transactionTypes } from '@/lib/db';
+import { transactionStatuses, transactionTypes } from '@/lib/db';
 import {
   activeFilterCount,
   emptyFilter,
@@ -138,6 +138,18 @@ export const TransactionFilterSheet = ({
             selected={filter.types}
             onToggle={(type) =>
               onChange({ ...filter, types: toggle(filter.types, type) })
+            }
+          />
+
+          <ChipGroup
+            title={t('transactions.status')}
+            options={transactionStatuses.map((status) => ({
+              value: status,
+              label: t(`transactions.statuses.${status}`),
+            }))}
+            selected={filter.statuses}
+            onToggle={(status) =>
+              onChange({ ...filter, statuses: toggle(filter.statuses, status) })
             }
           />
 

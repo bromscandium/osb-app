@@ -59,6 +59,7 @@
       "income": "Inkomsten",
       "transfer": "Overboeking",
       "opening": "Beginsaldo",
+      "correction": "Correctie",
       "label": "Soort",
       "title": "Type"
     },
@@ -71,7 +72,9 @@
       "account": "Kies een rekening.",
       "transferNeedsCounterAccount": "Kies de rekening waarnaar wordt overgeboekt.",
       "transferNeedsTwoAccounts": "Een overboeking heeft twee verschillende rekeningen nodig.",
-      "split": "De delen moeten samen het bedrag zijn."
+      "split": "De delen moeten samen het bedrag zijn.",
+      "item": "Schrijf op wat dit was.",
+      "category": "Kies een categorie."
     },
     "currency": "Valuta",
     "search": "Boekingen zoeken",
@@ -140,9 +143,9 @@
     "view": "Transactie",
     "status": "Status",
     "statuses": {
-      "cleared": "Verwerkt",
-      "pending": "In afwachting",
-      "reconciled": "Afgestemd"
+      "accepted": "Geaccepteerd",
+      "draft": "Concept",
+      "cancelled": "Geannuleerd"
     },
     "source": "Toegevoegd door",
     "sources": {
@@ -172,7 +175,11 @@
     "deleteChosen_one": "{{count}} transactie verwijderen?",
     "deleteChosen_other": "{{count}} transacties verwijderen?",
     "splitParts_one": "{{count}} deel",
-    "splitParts_other": "{{count}} delen"
+    "splitParts_other": "{{count}} delen",
+    "leaveTitle": "Bewaren wat je begon?",
+    "leaveHint": "Je hebt dit nog niet opgeslagen.",
+    "leaveDraft": "Opslaan als concept",
+    "leaveErase": "Weggooien"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -212,7 +219,10 @@
     "typeDeleteHint": "De soort verdwijnt voorgoed.",
     "typeMoveHint": "De rekeningen gaan naar een andere soort, daarna verdwijnt de soort.",
     "typeInUse": "Er is geen soort om de rekeningen heen te verplaatsen",
-    "typeTitle": "Rekeningsoorten"
+    "typeTitle": "Rekeningsoorten",
+    "correction": "Correctie",
+    "actualBalance": "Werkelijk saldo",
+    "difference": "Verschil"
   },
   "budgets": {
     "title": "Budgetten",
@@ -369,8 +379,6 @@
   "connections": {
     "empty": "Geen bankkoppelingen",
     "emptyHint": "Koppel een bank met een API om boekingen automatisch op te halen.",
-    "manualTitle": "Rekeningen die je zelf bijhoudt",
-    "manualHint": "Contant geld, een kaart, alles wat geen bank ons stuurt.",
     "banksTitle": "Bankkoppelingen",
     "hintMonobank": "Een persoonlijk token van api.monobank.ua leest je rekeningen en hun afschriften.",
     "hintNotifications": "Geen publieke API voor particulieren. OSB leest in plaats daarvan de meldingen van de bank zelf.",
@@ -389,12 +397,7 @@
     "connected": "Verbonden",
     "disconnect": "Verbinding verbreken",
     "disconnectHint": "De rekeningen blijven, met alles wat al is vastgelegd. Alleen de koppeling gaat weg.",
-    "syncNow": "Nu synchroniseren",
-    "syncing": "Synchroniseren…",
     "lastSynced": "Laatst {{when}}",
-    "syncedNothing": "Niets nieuws",
-    "syncedSome": "{{written}} vastgelegd, {{skipped}} waren er al",
-    "syncedUnlinked": "{{unlinked}} horen bij een rekening die nog niet gekoppeld is",
     "linkAccounts": "Rekeningen",
     "linkAccountsHint": "Wijs elke bankrekening aan een van die van jou toe. Daarvoor wordt niets vastgelegd.",
     "linkedTo": "Gekoppeld aan {{name}}",
@@ -409,15 +412,13 @@
     "errorRateLimited": "De bank vraagt om een pauze. Probeer het over een minuut.",
     "errorMalformed": "De bank antwoordde met iets onleesbaars",
     "errorUnsupported": "Deze verbinding kan dat niet",
-    "range": "Hoe ver terug",
-    "rangeDays": "{{days}} dagen",
     "manageHint": "Een hier toegevoegde verbinding verschijnt onder Banken, waar de rekeningen worden gekoppeld en gesynchroniseerd.",
     "linked": "Rekening gekoppeld",
     "linkFailed": "Kon deze rekening niet koppelen",
-    "days": "dagen",
     "loadAccounts": "Rekeningen laden",
     "banksTab": "Banken",
-    "cryptosTab": "Crypto's"
+    "cryptosTab": "Crypto's",
+    "draftFirst": "Opslaan als concept"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",
@@ -654,7 +655,12 @@
     "erase": "Wissen",
     "backupSealing": "Beveiligde back-ups",
     "backupSealingHint": "Vraag om een wachtwoord bij elke kopie. Zonder wachtwoord is de kopie onbeveiligd.",
-    "checking": "Controleren…"
+    "checking": "Controleren…",
+    "secretSaved": "Appvergrendeling staat aan",
+    "autoUnlock": "Ontgrendel zodra de pincode volledig is",
+    "autoUnlockHint": "Zonder dit wordt de pincode gecontroleerd bij Inloggen.",
+    "logIn": "Inloggen",
+    "pinPrompt": "Voer je pincode in om binnen te komen"
   },
   "settings": {
     "title": "Instellingen",
@@ -672,7 +678,6 @@
     "importExport": "Importeren en exporteren",
     "connections": "Bankkoppelingen",
     "ai": "Assistent",
-    "aiKey": "Gemini-API-sleutel",
     "about": "Over",
     "version": "Versie",
     "faq": "Veelgestelde vragen",
@@ -783,13 +788,6 @@
     "byCategory": "Op categorie"
   },
   "rates": {
-    "title": "Wisselkoersen",
-    "hint": "Bedragen in andere valuta worden hiermee omgerekend.",
-    "mode": "Bijwerken",
-    "modes": {
-      "manual": "Alleen als ik het vraag",
-      "daily": "Eens per dag"
-    },
     "refresh": "Nu bijwerken",
     "updated": "Wisselkoersen bijgewerkt",
     "unavailable": "Wisselkoersen konden niet worden bijgewerkt",
@@ -799,8 +797,6 @@
   "currency": {
     "title": "Valuta",
     "current": "Huidige valuta",
-    "choose": "Valuta kiezen",
-    "ratesTitle": "Koersen tegenover {{code}}",
     "noRates": "Nog geen koersen. Werk ze bij om omrekeningen te zien.",
     "kinds": {
       "fiat": "Valuta",
@@ -808,13 +804,6 @@
       "metal": "Metalen"
     },
     "noMetals": "Voeg een sleutel toe om metaalprijzen te zien.",
-    "metalsKey": "metals-api.com-sleutel",
-    "metalsKeyHint": "Goud en zilver vragen om een betaalde bron. De sleutel blijft in de sleutelopslag van het toestel, maar metals-api accepteert hem alleen in de URL van het verzoek, dus belandt hij in hun logboeken. Gebruik een sleutel die je kunt intrekken.",
-    "currentHint": "Alles wordt in deze valuta opgeteld.",
-    "metalsCheck": "Sleutel controleren",
-    "metalsKeyValid": "De sleutel werkt — metaalprijzen zijn beschikbaar.",
-    "metalsKeyInvalid": "metals-api heeft deze sleutel geweigerd.",
-    "refreshTitle": "Koersupdates",
     "modes": {
       "manual": "Handmatig",
       "daily": "Dagelijks",
@@ -1053,7 +1042,8 @@
     "defaultCategory": "Gebruikelijke categorie",
     "noCategory": "Geen",
     "errors": {
-      "name": "Het heeft een naam nodig."
+      "name": "Het heeft een naam nodig.",
+      "taken": "Die naam is al in gebruik."
     },
     "kind": "Soort categorie",
     "usage_one": "in {{count}} boeking",
@@ -1085,21 +1075,11 @@
     "posted_other": "{{count}} boekingen geschreven"
   },
   "cloud": {
-    "plannedHint": "Het scherm staat er zodat de vorm vastligt; er synchroniseert nog niets.",
-    "account": "Account",
-    "accountHint": "Meld je aan om een kopie buiten dit toestel te bewaren.",
     "connect": "Verbinden",
     "backup": "Reservekopie",
-    "backupHint": "Een kopie van de database, geen live synchronisatie.",
-    "autoBackup": "Automatisch een reservekopie maken",
-    "autoBackupHint": "Eens per dag, via wifi, als de app open is.",
-    "neverBackedUp": "Nooit een reservekopie gemaakt.",
-    "fieldUrl": "Serveradres",
-    "fieldUser": "Gebruikersnaam",
-    "fieldPassword": "Wachtwoord",
     "fieldToken": "Toegangstoken",
     "hintDropbox": "Een token dat je zelf maakt in de Dropbox App Console. Het bereikt alleen de eigen map.",
-    "hintDrive": "Google Drive vraagt een aanmelding die OSB nog niet heeft. WebDAV en Dropbox werken vandaag al.",
+    "hintDrive": "Een toegangstoken dat je zelf aanmaakt. Het komt alleen bij de map die Drive voor deze app bijhoudt.",
     "services": "Waar het moet staan",
     "servicesHint": "Eén plek tegelijk. Adres en wachtwoord verlaten het toestel alleen om er te komen.",
     "chooseService": "Kies een dienst",
@@ -1187,10 +1167,12 @@
     "net": "Netto"
   },
   "icons": {
+    "all": "Alle",
     "money": "Geld",
     "living": "Dagelijks",
     "travel": "Reizen",
     "brands": "Merken",
+    "currency": "Valuta",
     "things": "Overig"
   }
 }

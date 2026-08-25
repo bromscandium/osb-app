@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
-  KeyboardAvoidingView,
   Modal,
-  Platform,
   Pressable,
   useWindowDimensions,
   View,
@@ -12,6 +10,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { cn } from '@/lib/cn';
+import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { LAYOUT, SPACE } from '@/config/spacing';
 
 interface Props {
@@ -42,6 +41,14 @@ export const Overlay = ({
 
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  const keyboard = useKeyboardHeight();
+
+  const standing =
+    anchor === 'bottom'
+      ? height - insets.top - SPACE.section
+      : height * 0.8 - insets.top - insets.bottom;
+
+  const room = Animated.subtract(standing, keyboard);
 
   useEffect(() => {
     const animation = Animated.timing(progress, {
@@ -90,10 +97,7 @@ export const Overlay = ({
           className="bg-black/60"
         />
 
-        <KeyboardAvoidingView
-          className="flex-1"
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        >
+        <View className="flex-1">
           <Pressable
             className={cn(
               'flex-1',
@@ -104,28 +108,32 @@ export const Overlay = ({
             onPress={onClose}
           >
             <Animated.View style={contentStyle} className="w-full">
-              <Pressable
-                onPress={(event) => event.stopPropagation()}
-                style={{
-                  maxHeight: height * 0.8 - insets.top - insets.bottom,
-                  paddingBottom:
-                    anchor === 'bottom'
-                      ? insets.bottom + SPACE.section
-                      : undefined,
-                }}
-                className={cn(
-                  'w-full border border-border bg-card p-4',
-                  anchor === 'bottom'
-                    ? 'rounded-t-xl border-b-0'
-                    : 'rounded-xl',
-                  className,
-                )}
+              <Animated.View
+                style={{ maxHeight: room, marginBottom: keyboard }}
+                className="w-full"
               >
-                {shown}
-              </Pressable>
+                <Pressable
+                  onPress={(event) => event.stopPropagation()}
+                  style={{
+                    paddingBottom:
+                      anchor === 'bottom'
+                        ? insets.bottom + SPACE.section
+                        : undefined,
+                  }}
+                  className={cn(
+                    'w-full border border-border bg-card p-4',
+                    anchor === 'bottom'
+                      ? 'rounded-t-xl border-b-0'
+                      : 'rounded-xl',
+                    className,
+                  )}
+                >
+                  {shown}
+                </Pressable>
+              </Animated.View>
             </Animated.View>
           </Pressable>
-        </KeyboardAvoidingView>
+        </View>
       </View>
     </Modal>
   );

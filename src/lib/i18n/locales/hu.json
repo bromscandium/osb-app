@@ -59,6 +59,7 @@
       "income": "Bevétel",
       "transfer": "Átvezetés",
       "opening": "Nyitó egyenleg",
+      "correction": "Korrekció",
       "label": "Típus",
       "title": "Típus"
     },
@@ -71,7 +72,9 @@
       "account": "Válassz számlát.",
       "transferNeedsCounterAccount": "Válaszd ki, melyik számlára megy az átvezetés.",
       "transferNeedsTwoAccounts": "Az átvezetéshez két különböző számla kell.",
-      "split": "A részeknek ki kell adniuk az összeget."
+      "split": "A részeknek ki kell adniuk az összeget.",
+      "item": "Írd le, mi volt ez.",
+      "category": "Válassz kategóriát."
     },
     "currency": "Pénznem",
     "search": "Tételek keresése",
@@ -140,9 +143,9 @@
     "view": "Tétel",
     "status": "Állapot",
     "statuses": {
-      "cleared": "Elszámolva",
-      "pending": "Függőben",
-      "reconciled": "Egyeztetve"
+      "accepted": "Elfogadva",
+      "draft": "Piszkozat",
+      "cancelled": "Törölve"
     },
     "source": "Hozzáadta",
     "sources": {
@@ -172,7 +175,11 @@
     "deleteChosen_one": "Törli a(z) {{count}} tételt?",
     "deleteChosen_other": "Törli a(z) {{count}} tételt?",
     "splitParts_one": "{{count}} rész",
-    "splitParts_other": "{{count}} rész"
+    "splitParts_other": "{{count}} rész",
+    "leaveTitle": "Megtartod a megkezdettet?",
+    "leaveHint": "Ezt még nem mentetted el.",
+    "leaveDraft": "Mentés piszkozatként",
+    "leaveErase": "Eldobás"
   },
   "accounts": {
     "title": "Számlák",
@@ -212,7 +219,10 @@
     "typeDeleteHint": "A típus véglegesen eltűnik.",
     "typeMoveHint": "A számlái másik típushoz kerülnek, majd a típus eltűnik.",
     "typeInUse": "Nincs hova átvinni a számlákat",
-    "typeTitle": "Számlatípusok"
+    "typeTitle": "Számlatípusok",
+    "correction": "Korrekció",
+    "actualBalance": "Tényleges egyenleg",
+    "difference": "Különbség"
   },
   "budgets": {
     "title": "Keretek",
@@ -369,8 +379,6 @@
   "connections": {
     "empty": "Nincs bankkapcsolat",
     "emptyHint": "Köss össze egy API-val rendelkező bankot, és a tételek maguktól jönnek.",
-    "manualTitle": "Számlák, amiket te vezetsz",
-    "manualHint": "Készpénz, egy kártya, bármi, amit egy bank sem küld el nekünk.",
     "banksTitle": "Bankkapcsolatok",
     "hintMonobank": "Az api.monobank.ua személyes tokenje beolvassa a számláidat és a kivonataikat.",
     "hintNotifications": "Magánszemélyeknek nincs nyilvános API. Az OSB helyette a bank saját értesítéseit olvassa.",
@@ -389,12 +397,7 @@
     "connected": "Csatlakoztatva",
     "disconnect": "Leválasztás",
     "disconnectHint": "A számlák megmaradnak mindennel, ami már rögzült. Csak a kapcsolat szűnik meg.",
-    "syncNow": "Szinkronizálás most",
-    "syncing": "Szinkronizálás…",
     "lastSynced": "Legutóbb {{when}}",
-    "syncedNothing": "Semmi új",
-    "syncedSome": "Rögzítve {{written}}, már megvolt {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} olyan számlához tartozik, amely még nincs összekapcsolva",
     "linkAccounts": "Számlák",
     "linkAccountsHint": "Add meg, melyik saját számlád felel meg az egyes bankszámláknak. Addig semmi nem rögzül.",
     "linkedTo": "Összekapcsolva ezzel: {{name}}",
@@ -409,15 +412,13 @@
     "errorRateLimited": "A bank szünetet kér. Próbáld egy perc múlva.",
     "errorMalformed": "A bank olvashatatlan választ adott",
     "errorUnsupported": "Ezt a kapcsolat nem tudja",
-    "range": "Meddig visszamenőleg",
-    "rangeDays": "{{days}} nap",
     "manageHint": "Az itt hozzáadott kapcsolat a Bankok alatt jelenik meg, ahol a számlái összekapcsolódnak és szinkronizálódnak.",
     "linked": "Számla összekapcsolva",
     "linkFailed": "A számlát nem sikerült összekapcsolni",
-    "days": "nap",
     "loadAccounts": "Számlák betöltése",
     "banksTab": "Bankok",
-    "cryptosTab": "Kriptók"
+    "cryptosTab": "Kriptók",
+    "draftFirst": "Mentés piszkozatként"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",
@@ -654,7 +655,12 @@
     "erase": "Törlés",
     "backupSealing": "Biztonsági mentés zárolása",
     "backupSealingHint": "Jelszó kérése minden másolat készítésekor. Nélküle a másolat nyitott marad.",
-    "checking": "Ellenőrzés…"
+    "checking": "Ellenőrzés…",
+    "secretSaved": "Az alkalmazászár bekapcsolva",
+    "autoUnlock": "Feloldás, amint a PIN teljes",
+    "autoUnlockHint": "Enélkül a PIN a Belépés megnyomásakor ellenőrződik.",
+    "logIn": "Belépés",
+    "pinPrompt": "Add meg a PIN-kódod a belépéshez"
   },
   "settings": {
     "title": "Beállítások",
@@ -672,7 +678,6 @@
     "importExport": "Behozatal és kivitel",
     "connections": "Bankkapcsolatok",
     "ai": "Asszisztens",
-    "aiKey": "Gemini API-kulcs",
     "about": "Névjegy",
     "version": "Verzió",
     "faq": "Gyakori kérdések",
@@ -783,13 +788,6 @@
     "byCategory": "Kategória szerint"
   },
   "rates": {
-    "title": "Árfolyamok",
-    "hint": "A más pénznemben lévő összegeket ezekkel váltjuk át.",
-    "mode": "Frissítés",
-    "modes": {
-      "manual": "Csak ha kérem",
-      "daily": "Naponta egyszer"
-    },
     "refresh": "Frissítés most",
     "updated": "Az árfolyamok frissültek",
     "unavailable": "Az árfolyamokat nem sikerült frissíteni",
@@ -799,8 +797,6 @@
   "currency": {
     "title": "Pénznem",
     "current": "Jelenlegi pénznem",
-    "choose": "Válassz pénznemet",
-    "ratesTitle": "Árfolyamok ehhez: {{code}}",
     "noRates": "Még nincsenek árfolyamok. Frissítsd őket az átváltásokhoz.",
     "kinds": {
       "fiat": "Pénznemek",
@@ -808,13 +804,6 @@
       "metal": "Fémek"
     },
     "noMetals": "Adj meg egy kulcsot a fémárakhoz.",
-    "metalsKey": "metals-api.com kulcs",
-    "metalsKeyHint": "Az aranyhoz és ezüsthöz fizetős forrás kell. A kulcs az eszköz kulcstárolójában marad, de a metals-api csak a kérés címében fogadja el, így a naplóikba kerül. Olyan kulcsot használj, amit vissza tudsz vonni.",
-    "currentHint": "Minden ebben a pénznemben adódik össze.",
-    "metalsCheck": "Kulcs ellenőrzése",
-    "metalsKeyValid": "A kulcs működik — a fémárak elérhetők.",
-    "metalsKeyInvalid": "A metals-api elutasította ezt a kulcsot.",
-    "refreshTitle": "Árfolyamfrissítés",
     "modes": {
       "manual": "Kézi",
       "daily": "Napi",
@@ -1053,7 +1042,8 @@
     "defaultCategory": "Szokásos kategória",
     "noCategory": "Nincs",
     "errors": {
-      "name": "Kell neki egy név."
+      "name": "Kell neki egy név.",
+      "taken": "Ez a név már foglalt."
     },
     "kind": "Kategória fajtája",
     "usage_one": "{{count}} tételben",
@@ -1085,21 +1075,11 @@
     "posted_other": "{{count}} tétel rögzítve"
   },
   "cloud": {
-    "plannedHint": "A képernyő azért van itt, hogy a forma megálljon; még semmi sem szinkronizál.",
-    "account": "Fiók",
-    "accountHint": "Jelentkezz be, hogy legyen másolat ezen az eszközön kívül is.",
     "connect": "Csatlakozás",
     "backup": "Mentés",
-    "backupHint": "Az adatbázis másolata, nem élő szinkronizálás.",
-    "autoBackup": "Mentsen automatikusan",
-    "autoBackupHint": "Naponta egyszer, Wi-Fin, amikor az alkalmazás nyitva van.",
-    "neverBackedUp": "Még sosem készült mentés.",
-    "fieldUrl": "Kiszolgáló címe",
-    "fieldUser": "Felhasználónév",
-    "fieldPassword": "Jelszó",
     "fieldToken": "Hozzáférési token",
     "hintDropbox": "Egy token, amit magadnak hozol létre a Dropbox App Console-ban. Csak a saját mappáját éri el.",
-    "hintDrive": "A Google Drive olyan bejelentkezést kíván, amely az OSB-ben még nincs. A WebDAV és a Dropbox már ma működik.",
+    "hintDrive": "Egy hozzáférési token, amit magadnak hozol létre. Csak ahhoz a mappához fér hozzá, amelyet a Drive ehhez az alkalmazáshoz tart fenn.",
     "services": "Hol tartsuk",
     "servicesHint": "Egyszerre egy hely. A cím és a jelszó nem hagyja el az eszközt, legfeljebb hogy odaérjen.",
     "chooseService": "Válassz szolgáltatást",
@@ -1187,10 +1167,12 @@
     "net": "Egyenleg"
   },
   "icons": {
+    "all": "Mind",
     "money": "Pénz",
     "living": "Mindennapok",
     "travel": "Utazás",
     "brands": "Márkák",
+    "currency": "Devizák",
     "things": "Egyéb"
   }
 }

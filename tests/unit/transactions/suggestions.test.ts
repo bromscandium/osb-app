@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
+import { PREFILL_FIELDS } from '@/features/transactions/domain/prefill-fields';
 import {
+  MOST_SUGGESTIONS,
   suggestionsFor,
   type PastTransaction,
 } from '@/features/transactions/domain/suggestions';
@@ -64,11 +66,35 @@ describe('suggesting an item that was written before', () => {
     expect(suggestionsFor('sil', [row({ payeeName: null })])).toEqual([]);
   });
 
-  it('offers no more than a short list', () => {
+  it('offers a list worth scrolling but not an endless one', () => {
     const many = Array.from({ length: 12 }, (_, at) =>
       row({ payeeName: `Shop ${at}` }),
     );
 
-    expect(suggestionsFor('shop', many)).toHaveLength(4);
+    expect(suggestionsFor('shop', many)).toHaveLength(12);
+  });
+
+  it('stops well short of the whole ledger', () => {
+    const crowd = Array.from({ length: 200 }, (_, at) =>
+      row({ payeeName: `Shop ${at}` }),
+    );
+
+    expect(suggestionsFor('shop', crowd)).toHaveLength(MOST_SUGGESTIONS);
+  });
+});
+
+describe('the fields the form can carry over', () => {
+  it('names one preference each, with no repeats', () => {
+    const prefs = PREFILL_FIELDS.map((field) => field.pref);
+
+    expect(new Set(prefs).size).toBe(prefs.length);
+  });
+
+  it('gives every one of them a label', () => {
+    expect(PREFILL_FIELDS.filter((field) => !field.labelKey)).toEqual([]);
+  });
+
+  it('lives outside the screen that draws it', () => {
+    expect(PREFILL_FIELDS.length).toBeGreaterThan(2);
   });
 });

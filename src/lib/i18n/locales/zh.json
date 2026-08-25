@@ -59,6 +59,7 @@
       "income": "收入",
       "transfer": "转账",
       "opening": "期初余额",
+      "correction": "调整",
       "label": "类型",
       "title": "类型"
     },
@@ -71,7 +72,9 @@
       "account": "请选择账户。",
       "transferNeedsCounterAccount": "请选择转入的账户。",
       "transferNeedsTwoAccounts": "转账需要两个不同的账户。",
-      "split": "各部分之和必须等于金额。"
+      "split": "各部分之和必须等于金额。",
+      "item": "写下这是什么。",
+      "category": "选择一个分类。"
     },
     "currency": "货币",
     "search": "搜索交易",
@@ -140,9 +143,9 @@
     "view": "交易",
     "status": "状态",
     "statuses": {
-      "cleared": "已结清",
-      "pending": "待处理",
-      "reconciled": "已对账"
+      "accepted": "已接受",
+      "draft": "草稿",
+      "cancelled": "已取消"
     },
     "source": "添加方式",
     "sources": {
@@ -170,7 +173,11 @@
     "assistantAutoSave": "不询问即保存助手的更改",
     "useAssistant": "使用助手",
     "deleteChosen_other": "删除 {{count}} 笔交易？",
-    "splitParts_other": "{{count}} 笔拆分"
+    "splitParts_other": "{{count}} 笔拆分",
+    "leaveTitle": "保留已经填的内容吗？",
+    "leaveHint": "你还没有保存。",
+    "leaveDraft": "保存为草稿",
+    "leaveErase": "丢弃"
   },
   "accounts": {
     "title": "账户",
@@ -210,7 +217,10 @@
     "typeDeleteHint": "该类型将被永久删除。",
     "typeMoveHint": "其账户会转到其他类型，然后该类型消失。",
     "typeInUse": "没有可迁移账户的类型",
-    "typeTitle": "账户类型"
+    "typeTitle": "账户类型",
+    "correction": "调整",
+    "actualBalance": "实际余额",
+    "difference": "差额"
   },
   "budgets": {
     "title": "预算",
@@ -364,8 +374,6 @@
   "connections": {
     "empty": "没有银行连接",
     "emptyHint": "接上有 API 的银行，交易就会自己进来。",
-    "manualTitle": "你自己记的账户",
-    "manualHint": "现金、一张卡，凡是银行不会发给我们的。",
     "banksTitle": "银行连接",
     "hintMonobank": "来自 api.monobank.ua 的个人令牌可读取你的账户及其对账单。",
     "hintNotifications": "没有面向个人的公开 API。OSB 改为读取银行自己的通知。",
@@ -384,12 +392,7 @@
     "connected": "已连接",
     "disconnect": "断开",
     "disconnectHint": "账户会保留，已记录的一切也在。消失的只是这条关联。",
-    "syncNow": "立即同步",
-    "syncing": "正在同步…",
     "lastSynced": "上次 {{when}}",
-    "syncedNothing": "没有新内容",
-    "syncedSome": "已记录 {{written}} 笔，原有 {{skipped}} 笔",
-    "syncedUnlinked": "有 {{unlinked}} 笔属于尚未关联的账户",
     "linkAccounts": "账户",
     "linkAccountsHint": "指明每个银行账户对应你的哪个账户。在此之前不会记录任何内容。",
     "linkedTo": "已关联到 {{name}}",
@@ -404,15 +407,13 @@
     "errorRateLimited": "银行要求稍候。请一分钟后再试。",
     "errorMalformed": "银行返回了无法读取的内容",
     "errorUnsupported": "这条连接做不到这一点",
-    "range": "回溯多久",
-    "rangeDays": "{{days}} 天",
     "manageHint": "在这里添加的连接会出现在“银行”中，在那里关联账户并进行同步。",
     "linked": "账户已关联",
     "linkFailed": "无法关联此账户",
-    "days": "天",
     "loadAccounts": "加载账户",
     "banksTab": "银行",
-    "cryptosTab": "加密货币"
+    "cryptosTab": "加密货币",
+    "draftFirst": "保存为草稿"
   },
   "appearance": {
     "empty": "跟随系统主题",
@@ -645,7 +646,12 @@
     "erase": "删除",
     "backupSealing": "加密备份",
     "backupSealingHint": "创建备份时要求输入密码。否则备份将无密码保护。",
-    "checking": "正在检查…"
+    "checking": "正在检查…",
+    "secretSaved": "应用锁已开启",
+    "autoUnlock": "输入完 PIN 立即解锁",
+    "autoUnlockHint": "关闭后，PIN 会在你点击登录时校验。",
+    "logIn": "登录",
+    "pinPrompt": "输入 PIN 码进入"
   },
   "settings": {
     "title": "设置",
@@ -663,7 +669,6 @@
     "importExport": "导入与导出",
     "connections": "银行连接",
     "ai": "助手",
-    "aiKey": "Gemini API 密钥",
     "about": "关于",
     "version": "版本",
     "faq": "常见问题",
@@ -773,13 +778,6 @@
     "byCategory": "按类别"
   },
   "rates": {
-    "title": "汇率",
-    "hint": "其他货币的金额用这些汇率换算。",
-    "mode": "更新",
-    "modes": {
-      "manual": "只在我要求时",
-      "daily": "每天一次"
-    },
     "refresh": "立即更新",
     "updated": "汇率已更新",
     "unavailable": "无法更新汇率",
@@ -789,8 +787,6 @@
   "currency": {
     "title": "货币",
     "current": "当前货币",
-    "choose": "选择货币",
-    "ratesTitle": "相对 {{code}} 的汇率",
     "noRates": "还没有汇率。更新之后就能看到换算。",
     "kinds": {
       "fiat": "货币",
@@ -798,13 +794,6 @@
       "metal": "贵金属"
     },
     "noMetals": "填入密钥才能看到贵金属价格。",
-    "metalsKey": "metals-api.com 密钥",
-    "metalsKeyHint": "黄金和白银需要付费数据源。密钥放在设备的密钥库里，但 metals-api 只接受写在请求地址里，所以它会进到对方的日志。请用一个你能吊销的密钥。",
-    "currentHint": "一切都以这个货币汇总。",
-    "metalsCheck": "检查密钥",
-    "metalsKeyValid": "密钥可用——能取到贵金属价格。",
-    "metalsKeyInvalid": "metals-api 拒绝了这个密钥。",
-    "refreshTitle": "汇率更新",
     "modes": {
       "manual": "手动",
       "daily": "每天",
@@ -1043,7 +1032,8 @@
     "defaultCategory": "常用分类",
     "noCategory": "无",
     "errors": {
-      "name": "它需要一个名称。"
+      "name": "它需要一个名称。",
+      "taken": "该名称已被使用。"
     },
     "kind": "分类种类",
     "usage_other": "在 {{count}} 笔交易中"
@@ -1073,21 +1063,11 @@
     "posted_other": "写下了 {{count}} 笔交易"
   },
   "cloud": {
-    "plannedHint": "这个页面是为了把形态定下来；目前还不同步任何东西。",
-    "account": "账号",
-    "accountHint": "登录后可以在这台设备之外留一份副本。",
     "connect": "连接",
     "backup": "备份",
-    "backupHint": "数据库的一份副本，不是实时同步。",
-    "autoBackup": "自动备份",
-    "autoBackupHint": "每天一次，走 Wi-Fi，在应用打开时。",
-    "neverBackedUp": "从未备份。",
-    "fieldUrl": "服务器地址",
-    "fieldUser": "用户名",
-    "fieldPassword": "密码",
     "fieldToken": "访问令牌",
     "hintDropbox": "你在 Dropbox App Console 中自行生成的令牌。它只能触及自己的文件夹。",
-    "hintDrive": "Google Drive 需要 OSB 尚不具备的登录流程。WebDAV 和 Dropbox 今天就能用。",
+    "hintDrive": "你自己生成的访问令牌。它只能访问 Drive 为此应用保留的文件夹。",
     "services": "存放在哪里",
     "servicesHint": "一次只用一处。地址和密码除了用于抵达那里，不会离开设备。",
     "chooseService": "选择一项服务",
@@ -1175,10 +1155,12 @@
     "net": "净额"
   },
   "icons": {
+    "all": "全部",
     "money": "资金",
     "living": "日常",
     "travel": "出行",
     "brands": "品牌",
+    "currency": "货币",
     "things": "其他"
   }
 }

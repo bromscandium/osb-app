@@ -162,3 +162,16 @@ describe('parsedRate', () => {
     }
   });
 });
+
+describe('what a transaction cannot be saved without', () => {
+  it('needs a category when the type has one', () => {
+    expect(requiresCategory('expense')).toBe(true);
+    expect(requiresCategory('income')).toBe(true);
+  });
+
+  it('asks for none where there is no field to fill', () => {
+    expect(requiresCategory('transfer')).toBe(false);
+    expect(requiresCategory('correction')).toBe(false);
+    expect(requiresCategory('opening')).toBe(false);
+  });
+});

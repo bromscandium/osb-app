@@ -70,3 +70,19 @@ export const capturesAllowed = (
 
   return !guarded;
 };
+
+export const FROM_WIDGET_MARK = 'from=widget';
+
+export const openedByWidget = (url: string | null): boolean =>
+  url !== null && url.includes(FROM_WIDGET_MARK);
+
+export const guardedAtLaunch = (
+  lockEnabled: boolean,
+  hasSecret: boolean,
+  widgetLock: boolean,
+  fromWidget: boolean,
+): boolean => {
+  if (!lockEnabled || !hasSecret) return false;
+
+  return fromWidget ? widgetLock : true;
+};

@@ -37,6 +37,9 @@ export interface MonobankStatementRow {
   balance?: unknown;
   comment?: unknown;
   counterName?: unknown;
+  mcc?: unknown;
+  originalMcc?: unknown;
+  hold?: unknown;
 }
 
 const text = (value: unknown): string | null =>
@@ -108,7 +111,12 @@ export const readStatement = (
     );
 
     const balance = number(entry.balance);
-    const merchant = text(entry.counterName);
+    const merchant = text(entry.counterName) ?? text(entry.description);
+    const comment = text(entry.comment);
+    const stated = number(entry.mcc);
+    const mcc =
+      stated === null || stated === 0 ? number(entry.originalMcc) : stated;
+    const pending = entry.hold === true;
 
     return [
       {
@@ -120,9 +128,11 @@ export const readStatement = (
           ? { accountAmount: fromMinorUnits(accountAmount, accountCurrency) }
           : {}),
         occurredAt: new Date(seconds * SECOND_MS).toISOString(),
-        description:
-          text(entry.description) ?? text(entry.comment) ?? merchant ?? id,
+        description: text(entry.description) ?? merchant ?? comment ?? id,
         ...(merchant ? { merchant } : {}),
+        ...(comment ? { comment } : {}),
+        ...(mcc === null ? {} : { mcc }),
+        ...(pending ? { pending } : {}),
         ...(balance === null
           ? {}
           : { balanceAfter: fromMinorUnits(balance, accountCurrency) }),
@@ -212,7 +222,6 @@ const call = async (
 export const monobank: AccountProvider = {
   id: MONOBANK_ID,
   displayName: 'Monobank',
-  capabilities: ['balances', 'transactions'],
   fields: [{ id: 'token', labelKey: 'connections.fieldToken', secret: true }],
 
   fetchAccounts: async (

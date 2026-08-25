@@ -57,8 +57,9 @@ interface ExternalTx {
 - **`raw` is preserved verbatim.** It is what makes a parsing bug fixable
   without re-fetching, and it must never be relied on outside the provider that
   produced it.
-- A provider that lacks the `'transactions'` capability never has
-  `fetchTransactions` called.
+- A provider that cannot read a statement does not declare
+  `fetchTransactions` at all, and is never asked for one. The method being
+  there is the declaration; there is no separate list to keep in step with it.
 
 ## Acceptance criteria
 

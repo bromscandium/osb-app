@@ -93,7 +93,7 @@ export const CloudPanel = () => {
 
   return (
     <>
-      <Section title={t('cloud.services')} hint={t('cloud.servicesHint')}>
+      <Section title={t('cloud.services')}>
         {cloudServices.map((entry) => (
           <SelectRow
             key={entry.id}
@@ -168,6 +168,8 @@ export const CloudPanel = () => {
           </Text>
         </Section>
       )}
+
+      <Text variant="caption">{t('cloud.servicesHint')}</Text>
 
       <CloudLinkOverlay
         service={choosing}

@@ -1,4 +1,5 @@
-import { Check, Ban } from 'lucide-react-native';
+import Ban from 'lucide-react-native/icons/ban';
+import Check from 'lucide-react-native/icons/check';
 import { Pressable, View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 

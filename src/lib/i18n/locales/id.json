@@ -59,6 +59,7 @@
       "income": "Pemasukan",
       "transfer": "Transfer",
       "opening": "Saldo awal",
+      "correction": "Koreksi",
       "label": "Jenis",
       "title": "Jenis"
     },
@@ -71,7 +72,9 @@
       "account": "Pilih akun.",
       "transferNeedsCounterAccount": "Pilih akun tujuan transfer.",
       "transferNeedsTwoAccounts": "Transfer membutuhkan dua akun berbeda.",
-      "split": "Bagian-bagiannya harus berjumlah sama dengan totalnya."
+      "split": "Bagian-bagiannya harus berjumlah sama dengan totalnya.",
+      "item": "Tulis ini apa.",
+      "category": "Pilih kategori."
     },
     "currency": "Mata uang",
     "search": "Cari transaksi",
@@ -140,9 +143,9 @@
     "view": "Transaksi",
     "status": "Status",
     "statuses": {
-      "cleared": "Lunas",
-      "pending": "Tertunda",
-      "reconciled": "Direkonsiliasi"
+      "accepted": "Diterima",
+      "draft": "Draf",
+      "cancelled": "Dibatalkan"
     },
     "source": "Ditambahkan oleh",
     "sources": {
@@ -170,7 +173,11 @@
     "assistantAutoSave": "Simpan perubahan asisten tanpa konfirmasi",
     "useAssistant": "Gunakan asisten",
     "deleteChosen_other": "Hapus {{count}} transaksi?",
-    "splitParts_other": "{{count}} bagian"
+    "splitParts_other": "{{count}} bagian",
+    "leaveTitle": "Simpan yang sudah dimulai?",
+    "leaveHint": "Kamu belum menyimpan ini.",
+    "leaveDraft": "Simpan sebagai draf",
+    "leaveErase": "Buang"
   },
   "accounts": {
     "title": "Akun",
@@ -210,7 +217,10 @@
     "typeDeleteHint": "Jenis ini hilang selamanya.",
     "typeMoveHint": "Akunnya pindah ke jenis lain, lalu jenis ini hilang.",
     "typeInUse": "Tidak ada tempat memindahkan akun",
-    "typeTitle": "Jenis akun"
+    "typeTitle": "Jenis akun",
+    "correction": "Koreksi",
+    "actualBalance": "Saldo sebenarnya",
+    "difference": "Selisih"
   },
   "budgets": {
     "title": "Anggaran",
@@ -364,8 +374,6 @@
   "connections": {
     "empty": "Tidak ada koneksi bank",
     "emptyHint": "Hubungkan bank yang punya API agar transaksi datang sendiri.",
-    "manualTitle": "Akun yang Anda catat sendiri",
-    "manualHint": "Uang tunai, sebuah kartu, apa pun yang tak akan dikirim bank mana pun.",
     "banksTitle": "Koneksi bank",
     "hintMonobank": "Token pribadi dari api.monobank.ua membaca rekening Anda dan mutasinya.",
     "hintNotifications": "Tidak ada API publik untuk perorangan. OSB membaca notifikasi bank itu sendiri sebagai gantinya.",
@@ -384,12 +392,7 @@
     "connected": "Terhubung",
     "disconnect": "Putuskan",
     "disconnectHint": "Rekening tetap ada, beserta semua yang sudah tercatat. Yang hilang hanya kaitannya.",
-    "syncNow": "Sinkronkan sekarang",
-    "syncing": "Menyinkronkan…",
     "lastSynced": "Terakhir {{when}}",
-    "syncedNothing": "Tidak ada yang baru",
-    "syncedSome": "{{written}} tercatat, {{skipped}} sudah ada",
-    "syncedUnlinked": "{{unlinked}} milik rekening yang belum dikaitkan",
     "linkAccounts": "Rekening",
     "linkAccountsHint": "Tunjukkan rekening Anda yang mana untuk tiap rekening bank. Sebelum itu tidak ada yang dicatat.",
     "linkedTo": "Dikaitkan ke {{name}}",
@@ -404,15 +407,13 @@
     "errorRateLimited": "Bank meminta jeda. Coba lagi semenit lagi.",
     "errorMalformed": "Bank menjawab dengan sesuatu yang tak terbaca",
     "errorUnsupported": "Koneksi ini tidak bisa melakukannya",
-    "range": "Sejauh mana ke belakang",
-    "rangeDays": "{{days}} hari",
     "manageHint": "Koneksi yang ditambahkan di sini muncul di bagian Bank, tempat rekeningnya dikaitkan dan disinkronkan.",
     "linked": "Akun ditautkan",
     "linkFailed": "Tidak dapat menautkan akun ini",
-    "days": "hari",
     "loadAccounts": "Muat akun",
     "banksTab": "Bank",
-    "cryptosTab": "Kripto"
+    "cryptosTab": "Kripto",
+    "draftFirst": "Simpan sebagai draf"
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",
@@ -645,7 +646,12 @@
     "erase": "Hapus",
     "backupSealing": "Cadangan tersegel",
     "backupSealingHint": "Minta kata sandi setiap kali salinan dibuat. Tanpa kata sandi, salinan tidak aman.",
-    "checking": "Memeriksa…"
+    "checking": "Memeriksa…",
+    "secretSaved": "Kunci aplikasi aktif",
+    "autoUnlock": "Buka begitu PIN lengkap",
+    "autoUnlockHint": "Tanpa ini, PIN diperiksa saat Anda menekan Masuk.",
+    "logIn": "Masuk",
+    "pinPrompt": "Masukkan PIN untuk masuk"
   },
   "settings": {
     "title": "Pengaturan",
@@ -663,7 +669,6 @@
     "importExport": "Impor dan ekspor",
     "connections": "Koneksi bank",
     "ai": "Asisten",
-    "aiKey": "Kunci API Gemini",
     "about": "Tentang",
     "version": "Versi",
     "faq": "Tanya jawab",
@@ -773,13 +778,6 @@
     "byCategory": "Menurut kategori"
   },
   "rates": {
-    "title": "Kurs",
-    "hint": "Jumlah dalam mata uang lain dikonversi dengan kurs ini.",
-    "mode": "Pembaruan",
-    "modes": {
-      "manual": "Hanya kalau saya minta",
-      "daily": "Sekali sehari"
-    },
     "refresh": "Perbarui sekarang",
     "updated": "Kurs sudah diperbarui",
     "unavailable": "Kurs tidak bisa diperbarui",
@@ -789,8 +787,6 @@
   "currency": {
     "title": "Mata uang",
     "current": "Mata uang saat ini",
-    "choose": "Pilih mata uang",
-    "ratesTitle": "Kurs terhadap {{code}}",
     "noRates": "Belum ada kurs. Perbarui untuk melihat konversinya.",
     "kinds": {
       "fiat": "Mata uang",
@@ -798,13 +794,6 @@
       "metal": "Logam"
     },
     "noMetals": "Tambahkan kunci untuk melihat harga logam.",
-    "metalsKey": "Kunci metals-api.com",
-    "metalsKeyHint": "Emas dan perak memerlukan sumber berbayar. Kuncinya disimpan di brankas kunci perangkat, tapi metals-api hanya menerimanya di alamat permintaan, jadi kunci itu sampai ke log mereka. Pakai kunci yang bisa Anda cabut.",
-    "currentHint": "Semuanya dijumlahkan dalam mata uang ini.",
-    "metalsCheck": "Periksa kunci",
-    "metalsKeyValid": "Kuncinya berfungsi — harga logam tersedia.",
-    "metalsKeyInvalid": "metals-api menolak kunci ini.",
-    "refreshTitle": "Pembaruan kurs",
     "modes": {
       "manual": "Manual",
       "daily": "Harian",
@@ -1043,7 +1032,8 @@
     "defaultCategory": "Kategori biasa",
     "noCategory": "Tidak ada",
     "errors": {
-      "name": "Perlu sebuah nama."
+      "name": "Perlu sebuah nama.",
+      "taken": "Nama itu sudah dipakai."
     },
     "kind": "Macam kategori",
     "usage_other": "dalam {{count}} transaksi"
@@ -1073,21 +1063,11 @@
     "posted_other": "{{count}} transaksi ditulis"
   },
   "cloud": {
-    "plannedHint": "Layar ini ada supaya bentuknya mantap; belum ada yang disinkronkan.",
-    "account": "Akun",
-    "accountHint": "Masuk untuk menyimpan salinan di luar perangkat ini.",
     "connect": "Hubungkan",
     "backup": "Cadangan",
-    "backupHint": "Salinan basis data, bukan sinkronisasi langsung.",
-    "autoBackup": "Cadangkan otomatis",
-    "autoBackupHint": "Sekali sehari, lewat Wi-Fi, saat aplikasi terbuka.",
-    "neverBackedUp": "Belum pernah dicadangkan.",
-    "fieldUrl": "Alamat server",
-    "fieldUser": "Nama pengguna",
-    "fieldPassword": "Kata sandi",
     "fieldToken": "Token akses",
     "hintDropbox": "Token yang Anda buat sendiri di Dropbox App Console. Ia hanya menjangkau foldernya sendiri.",
-    "hintDrive": "Google Drive butuh proses masuk yang belum dimiliki OSB. WebDAV dan Dropbox sudah bisa dipakai hari ini.",
+    "hintDrive": "Token akses yang kamu buat sendiri. Hanya menjangkau folder yang disimpan Drive untuk aplikasi ini.",
     "services": "Disimpan di mana",
     "servicesHint": "Satu tempat pada satu waktu. Alamat dan kata sandi tidak meninggalkan perangkat kecuali untuk mencapainya.",
     "chooseService": "Pilih layanan",
@@ -1175,10 +1155,12 @@
     "net": "Bersih"
   },
   "icons": {
+    "all": "Semua",
     "money": "Uang",
     "living": "Sehari-hari",
     "travel": "Perjalanan",
     "brands": "Merek",
+    "currency": "Mata uang",
     "things": "Lainnya"
   }
 }

@@ -6,8 +6,10 @@ import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 
 import { OptionList } from '@/components/choice/OptionList';
+import { useToast } from '@/components/overlays/Toast';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
 import { SecretField } from '@/components/fields/SecretField';
 import { Section } from '@/components/rows/Section';
 import { Text } from '@/components/ui/Text';
@@ -21,12 +23,12 @@ import {
   validateSecret,
   type SecretKind,
 } from '@/features/security/domain/lock';
-import { SlowWork } from '@/features/security/components/SlowWork';
 
 const LockScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const toast = useToast();
 
   const { data: settings } = useQuery({
     queryKey: ['security', 'settings'],
@@ -63,6 +65,7 @@ const LockScreen = () => {
     await queryClient.invalidateQueries({ queryKey: ['security'] });
 
     setShare(null);
+    toast(t('security.secretSaved'), 'success');
     router.back();
   };
 
@@ -77,7 +80,7 @@ const LockScreen = () => {
       back
       title={t(changing ? 'security.changeSecret' : 'security.setUpTitle')}
     >
-      <View className={`${LAYOUT.sectionGap} ${LAYOUT.screenX}`}>
+      <View className={`flex-1 ${LAYOUT.sectionGap} ${LAYOUT.screenX}`}>
         <Section title={t('security.method')}>
           <OptionList
             selected={kind}
@@ -90,9 +93,6 @@ const LockScreen = () => {
             options={secretKinds.map((value) => ({
               value,
               label: t(`security.methods.${value}`),
-              hint: t(`security.methodHints.${value}`, {
-                count: minimumLength(value),
-              }),
             }))}
           />
         </Section>
@@ -156,8 +156,6 @@ const LockScreen = () => {
           </Stack>
         </Section>
 
-        <SlowWork share={share} />
-
         <Stack gap="inline">
           <Button
             label={t('common.save')}
@@ -165,12 +163,25 @@ const LockScreen = () => {
             onPress={() => void submit()}
           />
           <Button
-            variant="ghost"
+            variant="outline"
             label={t('common.cancel')}
             disabled={share !== null}
             onPress={() => router.back()}
           />
         </Stack>
+
+        <View className="mt-auto pb-2 pt-4">
+          <Card>
+            <Stack gap="inline">
+              <Text variant="caption">
+                {t(`security.methodHints.${kind}`, {
+                  count: minimumLength(kind),
+                })}
+              </Text>
+              <Text variant="caption">{t('security.slowHint')}</Text>
+            </Stack>
+          </Card>
+        </View>
       </View>
     </Screen>
   );

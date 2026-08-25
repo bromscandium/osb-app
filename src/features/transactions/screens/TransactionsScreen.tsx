@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/overlays/Toast';
 import { Confirm } from '@/components/overlays/Confirm';
@@ -9,6 +9,7 @@ import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
+import { DraftChip } from '@/features/transactions/components/DraftChip';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { tabTitleKey } from '@/config/tab-config';
@@ -21,11 +22,13 @@ import {
   isFilterActive,
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
+import { useLiveData } from '@/hooks/useLiveData';
 import { useTransactionPage } from '../hooks/useTransactionPage';
 import { SelectionActions, SelectionCount } from '../components/Selection';
 import { choosing, isChosen, toggled, withAll } from '../domain/selection';
 import {
   deleteTransaction,
+  draftCountQuery,
   duplicateTransaction,
 } from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
@@ -50,6 +53,11 @@ const TransactionsScreen = () => {
   const [working, setWorking] = useState(false);
   const [removing, setRemoving] = useState(false);
 
+  const { data: drafts } = useLiveData(
+    () => draftCountQuery(),
+    ['transactions'],
+  );
+
   const act = async (task: (id: string) => Promise<unknown>, done: string) => {
     setWorking(true);
 
@@ -63,6 +71,27 @@ const TransactionsScreen = () => {
     }
   };
   const canLoadMore = useRef(false);
+  const chosenRef = useRef(chosen);
+
+  useEffect(() => {
+    chosenRef.current = chosen;
+  }, [chosen]);
+
+  const openRow = useCallback(
+    (id: string) => {
+      if (choosing(chosenRef.current)) {
+        setChosen(toggled(chosenRef.current, id));
+        return;
+      }
+
+      router.push(`/transaction/${id}`);
+    },
+    [router],
+  );
+
+  const pickRow = useCallback((id: string) => {
+    setChosen(toggled(chosenRef.current, id));
+  }, []);
 
   const {
     rows: visible,
@@ -131,7 +160,17 @@ const TransactionsScreen = () => {
             onDelete={() => setRemoving(true)}
             onClear={() => setChosen([])}
           />
-        ) : null
+        ) : (
+          <DraftChip
+            count={drafts?.[0]?.total ?? 0}
+            showing={filter.statuses.includes('draft')}
+            onPress={() =>
+              patchFilter({
+                statuses: filter.statuses.includes('draft') ? [] : ['draft'],
+              })
+            }
+          />
+        )
       }
       headerBelow={
         choosing(chosen) ? <SelectionCount count={chosen.length} /> : null
@@ -202,15 +241,8 @@ const TransactionsScreen = () => {
               tagNames={item.tagNames}
               chosen={isChosen(chosen, item.id)}
               counterAccountName={accountNames.get(item.counterAccountId ?? '')}
-              onPress={() => {
-                if (choosing(chosen)) {
-                  setChosen(toggled(chosen, item.id));
-                  return;
-                }
-
-                router.push(`/transaction/${item.id}`);
-              }}
-              onLongPress={() => setChosen(toggled(chosen, item.id))}
+              onPress={openRow}
+              onLongPress={pickRow}
             />
           )}
         />

@@ -1,4 +1,5 @@
-import { ChevronDown, ChevronRight } from 'lucide-react-native';
+import ChevronDown from 'lucide-react-native/icons/chevron-down';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -88,6 +89,14 @@ export const GridPickerField = <T extends string>({
 
           <ChevronRight color={theme.mutedForeground} size={16} />
         </Pressable>
+
+        {error ? (
+          <View className="px-3 pb-2">
+            <Text variant="caption" tone="destructive">
+              {error}
+            </Text>
+          </View>
+        ) : null}
 
         {sheet}
       </>

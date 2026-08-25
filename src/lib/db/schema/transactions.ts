@@ -21,14 +21,11 @@ export const transactionTypes = [
   'income',
   'transfer',
   'opening',
+  'correction',
 ] as const;
 export type TransactionType = (typeof transactionTypes)[number];
 
-export const transactionStatuses = [
-  'cleared',
-  'pending',
-  'reconciled',
-] as const;
+export const transactionStatuses = ['accepted', 'draft', 'cancelled'] as const;
 export type TransactionStatus = (typeof transactionStatuses)[number];
 
 export const transactionSources = [
@@ -69,10 +66,11 @@ export const transactions = sqliteTable(
       onDelete: 'set null',
     }),
     note: text('note'),
+    pending: integer('pending', { mode: 'boolean' }).notNull().default(false),
     status: text('status')
       .$type<TransactionStatus>()
       .notNull()
-      .default('cleared'),
+      .default('accepted'),
     source: text('source')
       .$type<TransactionSource>()
       .notNull()
@@ -88,6 +86,11 @@ export const transactions = sqliteTable(
   },
   (table) => [
     index('transactions_occurred_idx').on(table.occurredAt),
+    index('transactions_status_idx').on(table.status),
+    index('transactions_status_occurred_idx').on(
+      table.status,
+      table.occurredAt,
+    ),
     index('transactions_account_idx').on(table.accountId),
     index('transactions_account_occurred_idx').on(
       table.accountId,

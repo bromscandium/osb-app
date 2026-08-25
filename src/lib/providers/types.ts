@@ -1,15 +1,6 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
 import type { Micros } from '@/lib/money';
 
-export const capabilities = [
-  'balances',
-  'transactions',
-  'webhook',
-  'notifications',
-] as const;
-
-export type Capability = (typeof capabilities)[number];
-
 export interface CredentialField {
   id: string;
   labelKey: TranslationKey;
@@ -35,6 +26,9 @@ export interface ExternalTx {
   occurredAt: string;
   description: string;
   merchant?: string;
+  mcc?: number;
+  comment?: string;
+  pending?: boolean;
   balanceAfter?: Micros;
   raw: unknown;
 }
@@ -68,12 +62,11 @@ export const failed = <T>(
 export interface AccountProvider {
   readonly id: string;
   readonly displayName: string;
-  readonly capabilities: readonly Capability[];
   readonly fields: readonly CredentialField[];
   fetchAccounts(
     credentials: Credentials,
   ): Promise<ProviderResult<ExternalAccount[]>>;
-  fetchTransactions(
+  fetchTransactions?(
     credentials: Credentials,
     account: string,
     range: DateRange,

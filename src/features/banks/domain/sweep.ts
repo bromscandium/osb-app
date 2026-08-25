@@ -1,7 +1,7 @@
 import { connectionListQuery } from '@/lib/db/repositories/connections';
 import type { RateTable } from '@/features/rates/domain/api';
 import { readCredentials } from './credentials';
-import { DEFAULT_RANGE_DAYS, syncConnection } from './sync';
+import { syncConnection } from './sync';
 
 export interface SweepReport {
   synced: number;
@@ -34,7 +34,8 @@ export const sweepConnections = async (
       {
         connectionId: connection.id,
         providerId: connection.providerId,
-        days: DEFAULT_RANGE_DAYS,
+        seenThrough: connection.seenThrough,
+        writeAs: connection.writeAs,
         table,
         baseCurrency,
         now,

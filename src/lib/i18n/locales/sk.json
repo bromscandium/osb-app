@@ -59,6 +59,7 @@
       "income": "Príjem",
       "transfer": "Prevod",
       "opening": "Počiatočný zostatok",
+      "correction": "Oprava",
       "label": "Druh",
       "title": "Typ"
     },
@@ -71,7 +72,9 @@
       "account": "Vyberte účet.",
       "transferNeedsCounterAccount": "Vyberte účet, kam sa prevádza.",
       "transferNeedsTwoAccounts": "Prevod potrebuje dva rôzne účty.",
-      "split": "Časti musia dať dokopy sumu."
+      "split": "Časti musia dať dokopy sumu.",
+      "item": "Napíš, čo to bolo.",
+      "category": "Vyber kategóriu."
     },
     "currency": "Mena",
     "search": "Hľadať transakcie",
@@ -140,9 +143,9 @@
     "view": "Transakcia",
     "status": "Stav",
     "statuses": {
-      "cleared": "Zaúčtovaná",
-      "pending": "Čaká",
-      "reconciled": "Odsúhlasená"
+      "accepted": "Prijatá",
+      "draft": "Koncept",
+      "cancelled": "Zrušená"
     },
     "source": "Pridané",
     "sources": {
@@ -176,7 +179,11 @@
     "splitParts_one": "{{count}} časť",
     "splitParts_few": "{{count}} časti",
     "splitParts_many": "{{count}} časti",
-    "splitParts_other": "{{count}} častí"
+    "splitParts_other": "{{count}} častí",
+    "leaveTitle": "Zachovať rozrobené?",
+    "leaveHint": "Ešte si to neuložil.",
+    "leaveDraft": "Uložiť ako koncept",
+    "leaveErase": "Zahodiť"
   },
   "accounts": {
     "title": "Účty",
@@ -216,7 +223,10 @@
     "typeDeleteHint": "Typ zmizne natrvalo.",
     "typeMoveHint": "Jeho účty prejdú k inému typu a typ zmizne.",
     "typeInUse": "Niet kam presunúť účty",
-    "typeTitle": "Typy účtov"
+    "typeTitle": "Typy účtov",
+    "correction": "Oprava",
+    "actualBalance": "Skutočný zostatok",
+    "difference": "Rozdiel"
   },
   "budgets": {
     "title": "Rozpočty",
@@ -379,8 +389,6 @@
   "connections": {
     "empty": "Žiadne bankové prepojenia",
     "emptyHint": "Prepojte banku s API a transakcie sa budú sťahovať samy.",
-    "manualTitle": "Účty, ktoré vediete sami",
-    "manualHint": "Hotovosť, karta, čokoľvek, čo nám žiadna banka nepošle.",
     "banksTitle": "Bankové prepojenia",
     "hintMonobank": "Osobný token z api.monobank.ua číta vaše účty a ich výpisy.",
     "hintNotifications": "Pre fyzické osoby žiadne verejné API neexistuje. OSB namiesto toho číta oznámenia samotnej banky.",
@@ -399,12 +407,7 @@
     "connected": "Pripojené",
     "disconnect": "Odpojiť",
     "disconnectHint": "Účty zostanú aj so všetkým, čo je už zapísané. Zmizne len prepojenie.",
-    "syncNow": "Synchronizovať",
-    "syncing": "Synchronizujem…",
     "lastSynced": "Naposledy {{when}}",
-    "syncedNothing": "Nič nové",
-    "syncedSome": "Zapísané {{written}}, už bolo {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} patrí k účtu, ktorý ešte nie je prepojený",
     "linkAccounts": "Účty",
     "linkAccountsHint": "Určte, ktorému vášmu účtu zodpovedá každý bankový. Dovtedy sa nič nezapisuje.",
     "linkedTo": "Prepojené s {{name}}",
@@ -419,15 +422,13 @@
     "errorRateLimited": "Banka žiada o prestávku. Skúste o minútu.",
     "errorMalformed": "Banka odpovedala niečím nečitateľným",
     "errorUnsupported": "Toto pripojenie to nevie",
-    "range": "Ako ďaleko dozadu",
-    "rangeDays": "{{days}} dní",
     "manageHint": "Pripojenie pridané tu sa objaví v sekcii Banky, kde sa prepoja jeho účty a synchronizuje.",
     "linked": "Účet prepojený",
     "linkFailed": "Účet sa nepodarilo prepojiť",
-    "days": "dní",
     "loadAccounts": "Načítať účty",
     "banksTab": "Banky",
-    "cryptosTab": "Kryptomeny"
+    "cryptosTab": "Kryptomeny",
+    "draftFirst": "Ukladať ako koncept"
   },
   "appearance": {
     "empty": "Riadi sa motívom systému",
@@ -672,7 +673,12 @@
     "erase": "Zmazať",
     "backupSealing": "Zapečatené zálohy",
     "backupSealingHint": "Vyžiadať heslo pri každom vytvorení kópie. Bez neho zostane kópia nechránená.",
-    "checking": "Kontrola…"
+    "checking": "Kontrola…",
+    "secretSaved": "Zámka je zapnutá",
+    "autoUnlock": "Odomknúť hneď po zadaní PIN",
+    "autoUnlockHint": "Bez toho sa PIN overí po stlačení Prihlásiť.",
+    "logIn": "Prihlásiť",
+    "pinPrompt": "Zadaj PIN na vstup"
   },
   "settings": {
     "title": "Nastavenia",
@@ -690,7 +696,6 @@
     "importExport": "Import a export",
     "connections": "Bankové prepojenia",
     "ai": "Asistent",
-    "aiKey": "Kľúč API Gemini",
     "about": "O aplikácii",
     "version": "Verzia",
     "faq": "Časté otázky",
@@ -803,13 +808,6 @@
     "byCategory": "Podľa kategórií"
   },
   "rates": {
-    "title": "Kurzy mien",
-    "hint": "Sumy v iných menách sa prepočítavajú podľa nich.",
-    "mode": "Aktualizácie",
-    "modes": {
-      "manual": "Len na požiadanie",
-      "daily": "Raz denne"
-    },
     "refresh": "Aktualizovať teraz",
     "updated": "Kurzy mien aktualizované",
     "unavailable": "Kurzy mien sa nepodarilo aktualizovať",
@@ -819,8 +817,6 @@
   "currency": {
     "title": "Mena",
     "current": "Súčasná mena",
-    "choose": "Vyberte menu",
-    "ratesTitle": "Kurzy voči {{code}}",
     "noRates": "Zatiaľ žiadne kurzy. Aktualizujte ich a uvidíte prepočty.",
     "kinds": {
       "fiat": "Meny",
@@ -828,13 +824,6 @@
       "metal": "Kovy"
     },
     "noMetals": "Pridajte kľúč a uvidíte ceny kovov.",
-    "metalsKey": "Kľúč metals-api.com",
-    "metalsKeyHint": "Zlato a striebro potrebujú platený zdroj. Kľúč zostáva v úložisku kľúčov zariadenia, ale metals-api ho prijíma len v adrese požiadavky, takže sa dostane do ich záznamov. Použite kľúč, ktorý viete zneplatniť.",
-    "currentHint": "Všetko sa spočítava v tejto mene.",
-    "metalsCheck": "Overiť kľúč",
-    "metalsKeyValid": "Kľúč funguje — ceny kovov sú dostupné.",
-    "metalsKeyInvalid": "metals-api tento kľúč odmietlo.",
-    "refreshTitle": "Aktualizácia kurzov",
     "modes": {
       "manual": "Ručne",
       "daily": "Denný",
@@ -1073,7 +1062,8 @@
     "defaultCategory": "Obvyklá kategória",
     "noCategory": "Žiadna",
     "errors": {
-      "name": "Potrebuje názov."
+      "name": "Potrebuje názov.",
+      "taken": "Tento názov je už obsadený."
     },
     "kind": "Druh kategórie",
     "usage_one": "v {{count}} transakcii",
@@ -1109,21 +1099,11 @@
     "posted_other": "Zapísaných {{count}} transakcií"
   },
   "cloud": {
-    "plannedHint": "Obrazovka tu je, aby bol tvar hotový; zatiaľ sa nič nesynchronizuje.",
-    "account": "Účet",
-    "accountHint": "Prihláste sa a majte kópiu mimo tohto zariadenia.",
     "connect": "Pripojiť",
     "backup": "Záloha",
-    "backupHint": "Kópia databázy, nie živá synchronizácia.",
-    "autoBackup": "Zálohovať automaticky",
-    "autoBackupHint": "Raz denne, cez Wi-Fi, keď je aplikácia otvorená.",
-    "neverBackedUp": "Nikdy nezálohované.",
-    "fieldUrl": "Adresa servera",
-    "fieldUser": "Používateľské meno",
-    "fieldPassword": "Heslo",
     "fieldToken": "Prístupový token",
     "hintDropbox": "Token, ktorý si vytvoríte v Dropbox App Console. Dosiahne len na vlastný priečinok.",
-    "hintDrive": "Google Drive potrebuje prihlásenie, ktoré OSB zatiaľ nemá. WebDAV a Dropbox fungujú už dnes.",
+    "hintDrive": "Prístupový token, ktorý si vygeneruješ sám. Dosiahne len na priečinok, ktorý pre túto aplikáciu vedie Drive.",
     "services": "Kam ukladať",
     "servicesHint": "Jedno miesto naraz. Adresa a heslo neopúšťajú zariadenie — iba aby sa tam dostali.",
     "chooseService": "Vyberte službu",
@@ -1211,10 +1191,12 @@
     "net": "Spolu"
   },
   "icons": {
+    "all": "Všetko",
     "money": "Peniaze",
     "living": "Domácnosť",
     "travel": "Cesty",
     "brands": "Značky",
+    "currency": "Meny",
     "things": "Ostatné"
   }
 }

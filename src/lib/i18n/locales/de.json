@@ -59,6 +59,7 @@
       "income": "Einnahme",
       "transfer": "Umbuchung",
       "opening": "Anfangssaldo",
+      "correction": "Korrektur",
       "label": "Art",
       "title": "Typ"
     },
@@ -71,7 +72,9 @@
       "account": "Wähle ein Konto.",
       "transferNeedsCounterAccount": "Wähle das Zielkonto der Umbuchung.",
       "transferNeedsTwoAccounts": "Eine Umbuchung braucht zwei verschiedene Konten.",
-      "split": "Die Teile müssen den Betrag ergeben."
+      "split": "Die Teile müssen den Betrag ergeben.",
+      "item": "Benenne, worum es ging.",
+      "category": "Wähle eine Kategorie."
     },
     "currency": "Währung",
     "search": "Buchungen durchsuchen",
@@ -140,9 +143,9 @@
     "view": "Buchung",
     "status": "Status",
     "statuses": {
-      "cleared": "Gebucht",
-      "pending": "Ausstehend",
-      "reconciled": "Abgeglichen"
+      "accepted": "Angenommen",
+      "draft": "Entwurf",
+      "cancelled": "Storniert"
     },
     "source": "Hinzugefügt von",
     "sources": {
@@ -172,7 +175,11 @@
     "deleteChosen_one": "{{count}} Buchung löschen?",
     "deleteChosen_other": "{{count}} Buchungen löschen?",
     "splitParts_one": "{{count}} Teil",
-    "splitParts_other": "{{count}} Teile"
+    "splitParts_other": "{{count}} Teile",
+    "leaveTitle": "Angefangenes behalten?",
+    "leaveHint": "Du hast das noch nicht gespeichert.",
+    "leaveDraft": "Als Entwurf speichern",
+    "leaveErase": "Verwerfen"
   },
   "accounts": {
     "title": "Konten",
@@ -212,7 +219,10 @@
     "typeDeleteHint": "Die Art verschwindet für immer.",
     "typeMoveHint": "Konten dieser Art wechseln zu einer anderen, die Art verschwindet.",
     "typeInUse": "Es gibt keine Art, wohin die Konten könnten",
-    "typeTitle": "Kontoarten"
+    "typeTitle": "Kontoarten",
+    "correction": "Korrektur",
+    "actualBalance": "Tatsächlicher Saldo",
+    "difference": "Differenz"
   },
   "budgets": {
     "title": "Budgets",
@@ -369,8 +379,6 @@
   "connections": {
     "empty": "Keine Bankverbindungen",
     "emptyHint": "Verbinde eine Bank mit API, um Buchungen automatisch zu holen.",
-    "manualTitle": "Konten, die du selbst führst",
-    "manualHint": "Bargeld, eine Karte, alles, was uns keine Bank schickt.",
     "banksTitle": "Bankverbindungen",
     "hintMonobank": "Ein persönliches Token von api.monobank.ua liest Ihre Konten und deren Umsätze.",
     "hintNotifications": "Keine öffentliche API für Privatpersonen. OSB liest stattdessen die Benachrichtigungen der Bank.",
@@ -389,12 +397,7 @@
     "connected": "Verbunden",
     "disconnect": "Trennen",
     "disconnectHint": "Die Konten bleiben, samt allem, was schon erfasst ist. Nur die Verknüpfung geht.",
-    "syncNow": "Jetzt abgleichen",
-    "syncing": "Abgleich läuft …",
     "lastSynced": "Zuletzt {{when}}",
-    "syncedNothing": "Nichts Neues",
-    "syncedSome": "{{written}} erfasst, {{skipped}} waren schon da",
-    "syncedUnlinked": "{{unlinked}} gehören zu einem noch nicht verknüpften Konto",
     "linkAccounts": "Konten",
     "linkAccountsHint": "Ordnen Sie jedem Bankkonto eines Ihrer eigenen zu. Vorher wird nichts erfasst.",
     "linkedTo": "Verknüpft mit {{name}}",
@@ -409,15 +412,13 @@
     "errorRateLimited": "Die Bank bittet um eine Pause. In einer Minute noch einmal.",
     "errorMalformed": "Die Bank hat etwas Unlesbares geantwortet",
     "errorUnsupported": "Diese Verbindung kann das nicht",
-    "range": "Wie weit zurück",
-    "rangeDays": "{{days}} Tage",
     "manageHint": "Eine hier hinzugefügte Verbindung erscheint unter Banken, wo ihre Konten verknüpft und abgeglichen werden.",
     "linked": "Konto verknüpft",
     "linkFailed": "Konto konnte nicht verknüpft werden",
-    "days": "Tage",
     "loadAccounts": "Konten laden",
     "banksTab": "Banken",
-    "cryptosTab": "Kryptos"
+    "cryptosTab": "Kryptos",
+    "draftFirst": "Als Entwurf speichern"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",
@@ -654,7 +655,12 @@
     "erase": "Löschen",
     "backupSealing": "Versiegelte Backups",
     "backupSealingHint": "Bei jeder Sicherung nach einem Passwort fragen. Ohne Passwort ist die Kopie ungeschützt.",
-    "checking": "Wird überprüft…"
+    "checking": "Wird überprüft…",
+    "secretSaved": "App-Sperre ist aktiv",
+    "autoUnlock": "Entsperren, sobald die PIN vollständig ist",
+    "autoUnlockHint": "Ohne dies wird die PIN erst beim Antippen von Anmelden geprüft.",
+    "logIn": "Anmelden",
+    "pinPrompt": "PIN eingeben, um hineinzukommen"
   },
   "settings": {
     "title": "Einstellungen",
@@ -672,7 +678,6 @@
     "importExport": "Import und Export",
     "connections": "Bankverbindungen",
     "ai": "Assistent",
-    "aiKey": "Gemini-API-Schlüssel",
     "about": "Über",
     "version": "Version",
     "faq": "Häufige Fragen",
@@ -783,13 +788,6 @@
     "byCategory": "Nach Kategorien"
   },
   "rates": {
-    "title": "Wechselkurse",
-    "hint": "Beträge in anderen Währungen werden damit umgerechnet.",
-    "mode": "Aktualisierung",
-    "modes": {
-      "manual": "Nur auf Anfrage",
-      "daily": "Einmal am Tag"
-    },
     "refresh": "Jetzt aktualisieren",
     "updated": "Wechselkurse aktualisiert",
     "unavailable": "Wechselkurse ließen sich nicht aktualisieren",
@@ -799,8 +797,6 @@
   "currency": {
     "title": "Währung",
     "current": "Aktuelle Währung",
-    "choose": "Währung wählen",
-    "ratesTitle": "Kurse gegen {{code}}",
     "noRates": "Noch keine Kurse. Aktualisiere sie, um Umrechnungen zu sehen.",
     "kinds": {
       "fiat": "Währungen",
@@ -808,13 +804,6 @@
       "metal": "Metalle"
     },
     "noMetals": "Füge einen Schlüssel hinzu, um Metallpreise zu sehen.",
-    "metalsKey": "metals-api.com-Schlüssel",
-    "metalsKeyHint": "Gold und Silber brauchen eine kostenpflichtige Quelle. Der Schlüssel liegt im Schlüsselspeicher des Geräts, doch metals-api nimmt ihn nur in der Anfrage-URL an, sodass er in deren Protokollen landet. Nutze einen Schlüssel, den du widerrufen kannst.",
-    "currentHint": "Alles wird in dieser Währung summiert.",
-    "metalsCheck": "Schlüssel prüfen",
-    "metalsKeyValid": "Schlüssel funktioniert — Metallpreise sind verfügbar.",
-    "metalsKeyInvalid": "metals-api hat diesen Schlüssel abgelehnt.",
-    "refreshTitle": "Kursaktualisierungen",
     "modes": {
       "manual": "Manuell",
       "daily": "Täglich",
@@ -1053,7 +1042,8 @@
     "defaultCategory": "Übliche Kategorie",
     "noCategory": "Keine",
     "errors": {
-      "name": "Er braucht einen Namen."
+      "name": "Er braucht einen Namen.",
+      "taken": "Dieser Name ist bereits vergeben."
     },
     "kind": "Kategorieart",
     "usage_one": "in {{count}} Buchung",
@@ -1085,21 +1075,11 @@
     "posted_other": "{{count}} Buchungen geschrieben"
   },
   "cloud": {
-    "plannedHint": "Der Bildschirm ist da, damit die Form steht; synchronisiert wird noch nichts.",
-    "account": "Konto",
-    "accountHint": "Melde dich an, um eine Kopie außerhalb dieses Geräts zu halten.",
     "connect": "Verbinden",
     "backup": "Sicherung",
-    "backupHint": "Eine Kopie der Datenbank, keine laufende Synchronisierung.",
-    "autoBackup": "Automatisch sichern",
-    "autoBackupHint": "Einmal am Tag, über WLAN, wenn die App offen ist.",
-    "neverBackedUp": "Nie gesichert.",
-    "fieldUrl": "Serveradresse",
-    "fieldUser": "Benutzername",
-    "fieldPassword": "Passwort",
     "fieldToken": "Zugriffstoken",
     "hintDropbox": "Ein Token, das Sie sich selbst in der Dropbox App Console erstellen. Es erreicht nur den eigenen Ordner.",
-    "hintDrive": "Google Drive braucht eine Anmeldung, die OSB noch nicht hat. WebDAV und Dropbox gehen schon heute.",
+    "hintDrive": "Ein Zugriffstoken, das du dir selbst erzeugst. Es erreicht nur den Ordner, den Drive für diese App führt.",
     "services": "Wo es liegen soll",
     "servicesHint": "Ein Ort zur Zeit. Adresse und Passwort verlassen das Gerät nur, um ihn zu erreichen.",
     "chooseService": "Dienst wählen",
@@ -1187,10 +1167,12 @@
     "net": "Gesamt"
   },
   "icons": {
+    "all": "Alle",
     "money": "Geld",
     "living": "Alltag",
     "travel": "Reise",
     "brands": "Marken",
+    "currency": "Währungen",
     "things": "Sonstiges"
   }
 }

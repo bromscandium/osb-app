@@ -182,6 +182,7 @@ const EditTransactionScreen = () => {
         initialSplit={parts.length > 1}
         initialParts={parts.length > 1 ? parts : undefined}
         initial={{
+          status: data.status,
           type: data.type,
           amount: Math.abs(
             fromMicros(
@@ -232,7 +233,7 @@ const EditTransactionScreen = () => {
             ) : null}
           </Stack>
         }
-        onSubmitSplit={async (values, payeeName, chosen) => {
+        onSubmitSplit={async (values, payeeName, chosen, status) => {
           const rows = chosen.map((part) => ({
             categoryId: part.categoryId,
             accountId: part.accountId,
@@ -249,6 +250,7 @@ const EditTransactionScreen = () => {
               rows,
               useRatesStore.getState().table,
               baseCurrency,
+              status,
             );
           else
             await splitIntoGroup(
@@ -264,13 +266,14 @@ const EditTransactionScreen = () => {
           toast(t('transactions.updated'), 'success');
           router.back();
         }}
-        onSubmit={async (values, payeeName) => {
+        onSubmit={async (values, payeeName, status) => {
           await updateTransaction(
             data.id,
             values,
             payeeName,
             useRatesStore.getState().table,
             baseCurrency,
+            status,
           );
           await watchBudgets();
           await setTransactionTags(data.id, tagIds);

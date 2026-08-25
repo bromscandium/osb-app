@@ -20,6 +20,7 @@ const WORDS = new Set([
   'Cloud',
   'Coinbase',
   'Contact',
+  'Correction',
   'Crypto',
   'Cryptos',
   'Cryptocurrency',

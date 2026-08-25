@@ -10,7 +10,12 @@ import {
   verifySecret,
   type LockSettings,
 } from '../domain/lock';
-import { remainingLockout } from '../domain/policy';
+import {
+  guardedAtLaunch,
+  openedByWidget,
+  remainingLockout,
+} from '../domain/policy';
+import { getInitialURL } from 'expo-linking';
 
 const GRACE_MS = 30_000;
 
@@ -41,21 +46,42 @@ export const useLockState = (): LockState => {
   const backgroundedAt = useRef<number | null>(null);
 
   useEffect(() => {
-    void getLockSettings().then((value) => {
-      const guarded = value.lockEnabled && value.hasSecret && !openedInThisRun;
-
-      setSettings(value);
-      setLocked(guarded);
-
-      if (guarded && value.biometricsEnabled) {
-        void authenticate(t('security.unlockReason')).then((passed) => {
-          if (!passed) return;
-
-          openedInThisRun = true;
-          setLocked(false);
-        });
+    const launchUrl = async (): Promise<string | null> => {
+      try {
+        return await getInitialURL();
+      } catch {
+        return null;
       }
-    });
+    };
+
+    void Promise.all([getLockSettings(), launchUrl()]).then(
+      ([value, url]) => {
+        const guarded =
+          !openedInThisRun &&
+          guardedAtLaunch(
+            value.lockEnabled,
+            value.hasSecret,
+            value.widgetLock,
+            openedByWidget(url),
+          );
+
+        setSettings(value);
+        setLocked(guarded);
+
+        if (guarded && value.biometricsEnabled) {
+          void authenticate(t('security.unlockReason')).then((passed) => {
+            if (!passed) return;
+
+            openedInThisRun = true;
+            setLocked(false);
+          });
+        }
+      },
+      () => {
+        setSettings(null);
+        setLocked(false);
+      },
+    );
   }, [t]);
 
   const tryBiometrics = useCallback(async () => {

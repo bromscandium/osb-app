@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react-native';
+import Search from 'lucide-react-native/icons/search';
 import { View } from 'react-native';
 
 import { Input } from '@/components/ui/Input';

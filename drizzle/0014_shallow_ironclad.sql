@@ -1,0 +1,1 @@
+ALTER TABLE `connections` RENAME COLUMN "last_synced_at" TO "seen_through";

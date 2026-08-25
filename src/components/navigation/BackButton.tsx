@@ -1,14 +1,15 @@
 import { useRouter } from 'expo-router';
-import { ChevronLeft } from 'lucide-react-native';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import { Pressable } from 'react-native';
 
 import { useTheme } from '@/lib/theme';
 
 interface Props {
   label: string;
+  onPress?: () => void;
 }
 
-export const BackButton = ({ label }: Props) => {
+export const BackButton = ({ label, onPress }: Props) => {
   const theme = useTheme();
   const router = useRouter();
 
@@ -17,6 +18,11 @@ export const BackButton = ({ label }: Props) => {
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={() => {
+        if (onPress) {
+          onPress();
+          return;
+        }
+
         if (router.canGoBack()) router.back();
       }}
       className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"

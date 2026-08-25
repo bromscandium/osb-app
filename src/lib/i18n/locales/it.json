@@ -59,6 +59,7 @@
       "income": "Entrata",
       "transfer": "Giroconto",
       "opening": "Saldo iniziale",
+      "correction": "Correzione",
       "label": "Tipo",
       "title": "Tipo"
     },
@@ -71,7 +72,9 @@
       "account": "Scegli un conto.",
       "transferNeedsCounterAccount": "Scegli il conto di destinazione.",
       "transferNeedsTwoAccounts": "Un giroconto richiede due conti diversi.",
-      "split": "Le parti devono dare l’importo."
+      "split": "Le parti devono dare l’importo.",
+      "item": "Scrivi di cosa si trattava.",
+      "category": "Scegli una categoria."
     },
     "currency": "Valuta",
     "search": "Cerca movimenti",
@@ -140,9 +143,9 @@
     "view": "Transazione",
     "status": "Stato",
     "statuses": {
-      "cleared": "Liquidata",
-      "pending": "In sospeso",
-      "reconciled": "Riconciliata"
+      "accepted": "Accettata",
+      "draft": "Bozza",
+      "cancelled": "Annullata"
     },
     "source": "Aggiunto da",
     "sources": {
@@ -174,7 +177,11 @@
     "deleteChosen_other": "Eliminare {{count}} transazioni?",
     "splitParts_one": "{{count}} parte",
     "splitParts_many": "{{count}} parti",
-    "splitParts_other": "{{count}} parti"
+    "splitParts_other": "{{count}} parti",
+    "leaveTitle": "Tenere quello che hai iniziato?",
+    "leaveHint": "Non l’hai ancora salvato.",
+    "leaveDraft": "Salva come bozza",
+    "leaveErase": "Scarta"
   },
   "accounts": {
     "title": "Conti",
@@ -214,7 +221,10 @@
     "typeDeleteHint": "Il tipo sparisce per sempre.",
     "typeMoveHint": "I suoi conti passano a un altro tipo, poi il tipo sparisce.",
     "typeInUse": "Non c’è dove spostare i conti",
-    "typeTitle": "Tipi di conto"
+    "typeTitle": "Tipi di conto",
+    "correction": "Correzione",
+    "actualBalance": "Saldo effettivo",
+    "difference": "Differenza"
   },
   "budgets": {
     "title": "Budget",
@@ -374,8 +384,6 @@
   "connections": {
     "empty": "Nessun collegamento bancario",
     "emptyHint": "Collega una banca con API per sincronizzare i movimenti in automatico.",
-    "manualTitle": "Conti che tieni tu",
-    "manualHint": "Contanti, una carta, tutto ciò che nessuna banca ci manderà.",
     "banksTitle": "Collegamenti bancari",
     "hintMonobank": "Un token personale da api.monobank.ua legge i tuoi conti e i loro estratti.",
     "hintNotifications": "Nessuna API pubblica per i privati. OSB legge invece le notifiche della banca stessa.",
@@ -394,12 +402,7 @@
     "connected": "Collegato",
     "disconnect": "Scollega",
     "disconnectHint": "I conti restano, con tutto ciò che è già registrato. Sparisce solo il collegamento.",
-    "syncNow": "Sincronizza ora",
-    "syncing": "Sincronizzazione…",
     "lastSynced": "Ultima volta {{when}}",
-    "syncedNothing": "Niente di nuovo",
-    "syncedSome": "Registrate {{written}}, ne esistevano già {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} appartengono a un conto non ancora collegato",
     "linkAccounts": "Conti",
     "linkAccountsHint": "Indica a quale dei tuoi conti corrisponde ciascun conto bancario. Prima di allora non viene registrato nulla.",
     "linkedTo": "Collegato a {{name}}",
@@ -414,15 +417,13 @@
     "errorRateLimited": "La banca chiede una pausa. Riprova tra un minuto.",
     "errorMalformed": "La banca ha risposto con qualcosa di illeggibile",
     "errorUnsupported": "Questa connessione non sa farlo",
-    "range": "Fin dove indietro",
-    "rangeDays": "{{days}} giorni",
     "manageHint": "Una connessione aggiunta qui compare in Banche, dove i suoi conti vengono collegati e sincronizzati.",
     "linked": "Conto collegato",
     "linkFailed": "Impossibile collegare questo conto",
-    "days": "giorni",
     "loadAccounts": "Carica i conti",
     "banksTab": "Banche",
-    "cryptosTab": "Cripto"
+    "cryptosTab": "Cripto",
+    "draftFirst": "Salva come bozza"
   },
   "appearance": {
     "empty": "Segue il tema di sistema",
@@ -663,7 +664,12 @@
     "erase": "Cancella",
     "backupSealing": "Backup protetti",
     "backupSealingHint": "Richiedi una password alla creazione di ogni copia. Senza di essa la copia risulta non protetta.",
-    "checking": "Verifica in corso…"
+    "checking": "Verifica in corso…",
+    "secretSaved": "Il blocco è attivo",
+    "autoUnlock": "Sblocca appena il PIN è completo",
+    "autoUnlockHint": "Senza, il PIN viene verificato premendo Accedi.",
+    "logIn": "Accedi",
+    "pinPrompt": "Inserisci il PIN per entrare"
   },
   "settings": {
     "title": "Impostazioni",
@@ -681,7 +687,6 @@
     "importExport": "Importa ed esporta",
     "connections": "Collegamenti bancari",
     "ai": "Assistente",
-    "aiKey": "Chiave API di Gemini",
     "about": "Informazioni",
     "version": "Versione",
     "faq": "Domande frequenti",
@@ -793,13 +798,6 @@
     "byCategory": "Per categoria"
   },
   "rates": {
-    "title": "Tassi di cambio",
-    "hint": "Gli importi in altre valute si convertono con questi.",
-    "mode": "Aggiornamenti",
-    "modes": {
-      "manual": "Solo quando lo chiedo",
-      "daily": "Una volta al giorno"
-    },
     "refresh": "Aggiorna adesso",
     "updated": "Tassi di cambio aggiornati",
     "unavailable": "Non è stato possibile aggiornare i tassi di cambio",
@@ -809,8 +807,6 @@
   "currency": {
     "title": "Valuta",
     "current": "Valuta attuale",
-    "choose": "Scegli la valuta",
-    "ratesTitle": "Tassi rispetto a {{code}}",
     "noRates": "Ancora nessun tasso. Aggiornali per vedere le conversioni.",
     "kinds": {
       "fiat": "Valute",
@@ -818,13 +814,6 @@
       "metal": "Metalli"
     },
     "noMetals": "Aggiungi una chiave per vedere i prezzi dei metalli.",
-    "metalsKey": "Chiave metals-api.com",
-    "metalsKeyHint": "Oro e argento richiedono una fonte a pagamento. La chiave resta nel portachiavi del dispositivo, ma metals-api la accetta solo nell’URL della richiesta, quindi finisce nei loro registri. Usa una chiave che puoi revocare.",
-    "currentHint": "Tutto viene totalizzato in questa valuta.",
-    "metalsCheck": "Verifica la chiave",
-    "metalsKeyValid": "La chiave funziona: i prezzi dei metalli sono disponibili.",
-    "metalsKeyInvalid": "metals-api ha rifiutato questa chiave.",
-    "refreshTitle": "Aggiornamento tassi",
     "modes": {
       "manual": "Manuale",
       "daily": "Giornaliero",
@@ -1063,7 +1052,8 @@
     "defaultCategory": "Categoria abituale",
     "noCategory": "Nessuna",
     "errors": {
-      "name": "Serve un nome."
+      "name": "Serve un nome.",
+      "taken": "Questo nome è già in uso."
     },
     "kind": "Genere di categoria",
     "usage_one": "in {{count}} movimento",
@@ -1097,21 +1087,11 @@
     "posted_other": "{{count}} movimenti scritti"
   },
   "cloud": {
-    "plannedHint": "La schermata c’è per fissare la forma; ancora non si sincronizza nulla.",
-    "account": "Account",
-    "accountHint": "Accedi per tenere una copia fuori da questo dispositivo.",
     "connect": "Collega",
     "backup": "Backup",
-    "backupHint": "Una copia del database, non una sincronizzazione dal vivo.",
-    "autoBackup": "Esegui il backup automatico",
-    "autoBackupHint": "Una volta al giorno, in Wi-Fi, con l’app aperta.",
-    "neverBackedUp": "Mai eseguito.",
-    "fieldUrl": "Indirizzo del server",
-    "fieldUser": "Nome utente",
-    "fieldPassword": "Password",
     "fieldToken": "Token di accesso",
     "hintDropbox": "Un token che generi tu stesso nella App Console di Dropbox. Raggiunge solo la propria cartella.",
-    "hintDrive": "Google Drive richiede un accesso che OSB non ha ancora. WebDAV e Dropbox funzionano già oggi.",
+    "hintDrive": "Un token di accesso che generi tu stesso. Raggiunge solo la cartella che Drive tiene per questa app.",
     "services": "Dove tenerlo",
     "servicesHint": "Un posto per volta. Indirizzo e password non lasciano il dispositivo se non per raggiungerlo.",
     "chooseService": "Scegli un servizio",
@@ -1199,10 +1179,12 @@
     "net": "Netto"
   },
   "icons": {
+    "all": "Tutte",
     "money": "Denaro",
     "living": "Quotidiano",
     "travel": "Viaggio",
     "brands": "Marchi",
+    "currency": "Valute",
     "things": "Altro"
   }
 }

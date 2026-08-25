@@ -1,4 +1,5 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
+import type { AutoStatus } from '@/lib/db/schema/connections';
 import type {
   ExternalAccount,
   ExternalTx,
@@ -6,9 +7,12 @@ import type {
   ProviderResult,
 } from '@/lib/providers/types';
 import { providerById } from '@/lib/providers/registry';
+import { LONGEST_WINDOW_MS, newestOf, windowFor } from './range';
 import {
   linkedAccountsQuery,
+  expireHeld,
   markConnectionSynced,
+  oldestHeldQuery,
   recordExternal,
   type RecordOutcome,
 } from '@/lib/db/repositories/connections';
@@ -22,18 +26,11 @@ export const FAILURE_LABELS: Record<ProviderFailure, TranslationKey> = {
   unsupported: 'connections.errorUnsupported',
 };
 
-export const DEFAULT_RANGE_DAYS = 30;
-const DAY_MS = 86_400_000;
-
-export const rangeEnding = (now: Date, days: number) => ({
-  from: new Date(now.getTime() - Math.max(1, days) * DAY_MS).toISOString(),
-  to: now.toISOString(),
-});
-
 export interface SyncSettings {
   connectionId: string;
   providerId: string;
-  days: number;
+  seenThrough: string | null;
+  writeAs: AutoStatus;
   table: RateTable | null;
   baseCurrency: string;
   now: Date;
@@ -61,15 +58,28 @@ export const syncConnection = async (
   const provider = providerById(settings.providerId);
   if (!provider) return { ok: false, failure: 'unsupported' };
 
+  if (!provider.fetchTransactions) return { ok: false, failure: 'unsupported' };
+
+  const reads = provider.fetchTransactions.bind(provider);
+
   const linked = await linkedAccountsQuery(settings.connectionId);
-  const range = rangeEnding(settings.now, settings.days);
+  await expireHeld(
+    settings.connectionId,
+    new Date(settings.now.getTime() - LONGEST_WINDOW_MS).toISOString(),
+  );
+
+  const range = windowFor(
+    settings.now,
+    settings.seenThrough,
+    await oldestHeldQuery(settings.connectionId),
+  );
 
   const collected = new Map<string, ExternalTx>();
 
   for (const account of linked) {
     if (!account.externalId) continue;
 
-    const result = await provider.fetchTransactions(
+    const result = await reads(
       { ...credentials, currency: account.currency },
       account.externalId,
       range,
@@ -85,9 +95,18 @@ export const syncConnection = async (
     [...collected.values()],
     settings.table,
     settings.baseCurrency,
+    settings.writeAs,
   );
 
-  await markConnectionSynced(settings.connectionId, settings.now.toISOString());
+  const newest = newestOf(
+    [...collected.values()].map((entry) => entry.occurredAt),
+  );
+
+  await markConnectionSynced(
+    settings.connectionId,
+    settings.now.toISOString(),
+    newest,
+  );
 
   return { ok: true, outcome };
 };

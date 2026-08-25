@@ -19,7 +19,6 @@ const tableOf = (query: unknown): unknown =>
 export interface LiveResult<T> {
   data: T;
   error: Error | undefined;
-  updatedAt: Date | undefined;
 }
 
 const COALESCE_MS = 150;
@@ -32,13 +31,9 @@ const nameOf = (entity: unknown): string | null => {
   return null;
 };
 
-export const useLiveQuery = <T>(
-  query: LiveQuery<T>,
-  deps: readonly unknown[] = [],
-): LiveResult<T | []> => {
+export const useLiveQuery = <T>(query: LiveQuery<T>): LiveResult<T | []> => {
   const [data, setData] = useState<T | []>([]);
   const [error, setError] = useState<Error>();
-  const [updatedAt, setUpdatedAt] = useState<Date>();
 
   useEffect(() => {
     let live = true;
@@ -50,7 +45,6 @@ export const useLiveQuery = <T>(
           if (!live) return;
 
           setData(rows);
-          setUpdatedAt(new Date());
         },
         (failure: unknown) => {
           if (live) {
@@ -60,12 +54,23 @@ export const useLiveQuery = <T>(
       );
     };
 
+    let missed = false;
+
     const schedule = () => {
-      if (timer !== null) return;
+      if (timer !== null) {
+        missed = true;
+        return;
+      }
+
+      run();
 
       timer = setTimeout(() => {
         timer = null;
-        if (live) run();
+
+        if (live && missed) {
+          missed = false;
+          schedule();
+        }
       }, COALESCE_MS);
     };
 
@@ -87,7 +92,7 @@ export const useLiveQuery = <T>(
       stop?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+  }, []);
 
-  return { data, error, updatedAt };
+  return { data, error };
 };

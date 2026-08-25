@@ -59,6 +59,7 @@
       "income": "수입",
       "transfer": "이체",
       "opening": "기초 잔액",
+      "correction": "조정",
       "label": "종류",
       "title": "유형"
     },
@@ -71,7 +72,9 @@
       "account": "계정을 고르세요.",
       "transferNeedsCounterAccount": "이체받을 계정을 고르세요.",
       "transferNeedsTwoAccounts": "이체에는 서로 다른 두 계정이 필요합니다.",
-      "split": "나눈 부분의 합이 금액과 같아야 합니다."
+      "split": "나눈 부분의 합이 금액과 같아야 합니다.",
+      "item": "무엇이었는지 적어 주세요.",
+      "category": "카테고리를 선택하세요."
     },
     "currency": "통화",
     "search": "거래 검색",
@@ -140,9 +143,9 @@
     "view": "거래",
     "status": "상태",
     "statuses": {
-      "cleared": "처리됨",
-      "pending": "대기 중",
-      "reconciled": "대사 완료"
+      "accepted": "승인됨",
+      "draft": "초안",
+      "cancelled": "취소됨"
     },
     "source": "추가 방법",
     "sources": {
@@ -170,7 +173,11 @@
     "assistantAutoSave": "어시스턴트의 변경을 확인 없이 저장",
     "useAssistant": "어시스턴트 사용",
     "deleteChosen_other": "거래 {{count}}건을 삭제할까요?",
-    "splitParts_other": "{{count}}개 분할"
+    "splitParts_other": "{{count}}개 분할",
+    "leaveTitle": "작성 중인 내용을 남길까요?",
+    "leaveHint": "아직 저장하지 않았습니다.",
+    "leaveDraft": "초안으로 저장",
+    "leaveErase": "버리기"
   },
   "accounts": {
     "title": "계정",
@@ -210,7 +217,10 @@
     "typeDeleteHint": "유형이 영구히 사라집니다.",
     "typeMoveHint": "해당 계좌는 다른 유형으로 옮겨지고 유형은 사라집니다.",
     "typeInUse": "계좌를 옮길 곳이 없습니다",
-    "typeTitle": "계좌 유형"
+    "typeTitle": "계좌 유형",
+    "correction": "조정",
+    "actualBalance": "실제 잔액",
+    "difference": "차액"
   },
   "budgets": {
     "title": "예산",
@@ -364,8 +374,6 @@
   "connections": {
     "empty": "은행 연결이 없습니다",
     "emptyHint": "API가 있는 은행을 연결하면 거래가 저절로 들어옵니다.",
-    "manualTitle": "직접 관리하는 계정",
-    "manualHint": "현금, 카드, 어느 은행도 보내 주지 않는 모든 것.",
     "banksTitle": "은행 연결",
     "hintMonobank": "api.monobank.ua의 개인 토큰이 계좌와 거래내역을 읽습니다.",
     "hintNotifications": "개인을 위한 공개 API가 없습니다. OSB는 대신 은행 자체의 알림을 읽습니다.",
@@ -384,12 +392,7 @@
     "connected": "연결됨",
     "disconnect": "연결 해제",
     "disconnectHint": "계좌는 이미 기록된 모든 것과 함께 남습니다. 사라지는 것은 연결뿐입니다.",
-    "syncNow": "지금 동기화",
-    "syncing": "동기화 중…",
     "lastSynced": "마지막 {{when}}",
-    "syncedNothing": "새로운 것 없음",
-    "syncedSome": "{{written}}건 기록, {{skipped}}건은 이미 있었음",
-    "syncedUnlinked": "{{unlinked}}건은 아직 연결되지 않은 계좌의 것입니다",
     "linkAccounts": "계좌",
     "linkAccountsHint": "은행의 각 계좌가 내 어느 계좌에 해당하는지 지정하세요. 그전에는 아무것도 기록되지 않습니다.",
     "linkedTo": "{{name}}에 연결됨",
@@ -404,15 +407,13 @@
     "errorRateLimited": "은행이 잠시 기다리라고 합니다. 1분 뒤에 다시 시도하세요.",
     "errorMalformed": "은행이 읽을 수 없는 것을 응답했습니다",
     "errorUnsupported": "이 연결은 그것을 할 수 없습니다",
-    "range": "얼마나 거슬러",
-    "rangeDays": "{{days}}일",
     "manageHint": "여기서 추가한 연결은 ‘은행’에 나타나며, 거기서 계좌를 연결하고 동기화합니다.",
     "linked": "계좌를 연결했습니다",
     "linkFailed": "이 계좌를 연결할 수 없습니다",
-    "days": "일",
     "loadAccounts": "계좌 불러오기",
     "banksTab": "은행",
-    "cryptosTab": "가상자산"
+    "cryptosTab": "가상자산",
+    "draftFirst": "초안으로 저장"
   },
   "appearance": {
     "empty": "시스템 테마를 따릅니다",
@@ -645,7 +646,12 @@
     "erase": "지우기",
     "backupSealing": "백업 암호화",
     "backupSealingHint": "사본을 만들 때마다 비밀번호를 요구합니다. 비밀번호가 없으면 사본이 그대로 노출됩니다.",
-    "checking": "확인 중…"
+    "checking": "확인 중…",
+    "secretSaved": "앱 잠금이 켜졌습니다",
+    "autoUnlock": "PIN 입력이 끝나면 바로 잠금 해제",
+    "autoUnlockHint": "끄면 로그인을 눌렀을 때 PIN을 확인합니다.",
+    "logIn": "로그인",
+    "pinPrompt": "들어가려면 PIN을 입력하세요"
   },
   "settings": {
     "title": "설정",
@@ -663,7 +669,6 @@
     "importExport": "가져오기와 내보내기",
     "connections": "은행 연결",
     "ai": "어시스턴트",
-    "aiKey": "Gemini API 키",
     "about": "정보",
     "version": "버전",
     "faq": "자주 묻는 질문",
@@ -773,13 +778,6 @@
     "byCategory": "분류별"
   },
   "rates": {
-    "title": "환율",
-    "hint": "다른 통화의 금액은 이 환율로 바꿉니다.",
-    "mode": "갱신",
-    "modes": {
-      "manual": "요청할 때만",
-      "daily": "하루에 한 번"
-    },
     "refresh": "지금 갱신",
     "updated": "환율을 갱신했습니다",
     "unavailable": "환율을 갱신하지 못했습니다",
@@ -789,8 +787,6 @@
   "currency": {
     "title": "통화",
     "current": "현재 통화",
-    "choose": "통화 고르기",
-    "ratesTitle": "{{code}} 대비 환율",
     "noRates": "아직 환율이 없습니다. 갱신하면 환산이 보입니다.",
     "kinds": {
       "fiat": "통화",
@@ -798,13 +794,6 @@
       "metal": "귀금속"
     },
     "noMetals": "귀금속 시세를 보려면 키를 넣으세요.",
-    "metalsKey": "metals-api.com 키",
-    "metalsKeyHint": "금과 은은 유료 출처가 필요합니다. 키는 기기의 키 저장소에 있지만 metals-api는 요청 주소로만 받기 때문에 그쪽 기록에 남습니다. 취소할 수 있는 키를 쓰세요.",
-    "currentHint": "모든 것이 이 통화로 합산됩니다.",
-    "metalsCheck": "키 확인",
-    "metalsKeyValid": "키가 동작합니다. 귀금속 시세를 받을 수 있습니다.",
-    "metalsKeyInvalid": "metals-api가 이 키를 거절했습니다.",
-    "refreshTitle": "환율 업데이트",
     "modes": {
       "manual": "수동",
       "daily": "매일",
@@ -1043,7 +1032,8 @@
     "defaultCategory": "늘 쓰는 분류",
     "noCategory": "없음",
     "errors": {
-      "name": "이름이 필요합니다."
+      "name": "이름이 필요합니다.",
+      "taken": "이미 사용 중인 이름입니다."
     },
     "kind": "분류 갈래",
     "usage_other": "거래 {{count}}건에서"
@@ -1073,21 +1063,11 @@
     "posted_other": "거래 {{count}}건을 적었습니다"
   },
   "cloud": {
-    "plannedHint": "모양을 굳히려고 있는 화면입니다. 아직 아무것도 동기화하지 않습니다.",
-    "account": "계정",
-    "accountHint": "로그인하면 이 기기 밖에 사본을 둘 수 있습니다.",
     "connect": "연결",
     "backup": "백업",
-    "backupHint": "데이터베이스의 사본이지, 실시간 동기화가 아닙니다.",
-    "autoBackup": "자동으로 백업",
-    "autoBackupHint": "하루에 한 번, 와이파이에서, 앱이 열려 있을 때.",
-    "neverBackedUp": "한 번도 백업하지 않았습니다.",
-    "fieldUrl": "서버 주소",
-    "fieldUser": "사용자 이름",
-    "fieldPassword": "비밀번호",
     "fieldToken": "액세스 토큰",
     "hintDropbox": "Dropbox App Console에서 스스로 발급하는 토큰. 자기 폴더에만 닿습니다.",
-    "hintDrive": "Google Drive는 OSB에 아직 없는 로그인을 요구합니다. WebDAV와 Dropbox는 오늘도 됩니다.",
+    "hintDrive": "직접 발급하는 액세스 토큰입니다. Drive가 이 앱을 위해 두는 폴더에만 닿습니다.",
     "services": "어디에 둘지",
     "servicesHint": "한 번에 한 곳만. 주소와 비밀번호는 그곳에 닿기 위한 것 말고는 기기를 떠나지 않습니다.",
     "chooseService": "서비스 선택",
@@ -1175,10 +1155,12 @@
     "net": "순액"
   },
   "icons": {
+    "all": "전체",
     "money": "돈",
     "living": "생활",
     "travel": "이동",
     "brands": "브랜드",
+    "currency": "통화",
     "things": "기타"
   }
 }

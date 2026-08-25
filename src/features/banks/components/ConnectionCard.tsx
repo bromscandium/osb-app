@@ -7,6 +7,7 @@ import { Confirm } from '@/components/overlays/Confirm';
 import { useToast } from '@/components/overlays/Toast';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import {
   forgetCredentials,
   readCredentials,
@@ -20,11 +21,13 @@ import {
   deleteConnection,
   linkAccount,
   linkedAccountsQuery,
+  setConnectionWriteAs,
   unlinkAccount,
 } from '@/lib/db/repositories/connections';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { reasonFor } from '@/lib/errors';
 import type { ExternalAccount } from '@/lib/providers/types';
+import type { AutoStatus } from '@/lib/db/schema/connections';
 import {
   forgetReported,
   readReported,
@@ -37,7 +40,9 @@ export interface ConnectionRow {
   providerId: string;
   institutionId: string;
   label: string;
-  lastSyncedAt: string | null;
+  seenThrough: string | null;
+  lastCheckedAt: string | null;
+  writeAs: AutoStatus;
   enabled: boolean;
 }
 
@@ -117,8 +122,8 @@ export const ConnectionCard = ({ connection }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [connection.id]);
 
-  const when = connection.lastSyncedAt
-    ? new Date(connection.lastSyncedAt).toLocaleString(i18n.language)
+  const when = connection.lastCheckedAt
+    ? new Date(connection.lastCheckedAt).toLocaleString(i18n.language)
     : null;
 
   const linkedFor = (externalId: string) =>
@@ -166,6 +171,17 @@ export const ConnectionCard = ({ connection }: Props) => {
         </View>
       }
     >
+      <ToggleRow
+        label={t('connections.draftFirst')}
+        value={connection.writeAs === 'draft'}
+        onValueChange={(wanted) => {
+          void setConnectionWriteAs(
+            connection.id,
+            wanted ? 'draft' : 'accepted',
+          );
+        }}
+      />
+
       {reported === null ? null : (
         <View className="pt-2">
           {reported.map((account) => {

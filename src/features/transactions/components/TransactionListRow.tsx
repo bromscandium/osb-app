@@ -9,6 +9,7 @@ import { useTheme } from '@/lib/theme';
 import { Text } from '@/components/ui/Text';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { type TransactionRow } from '@/features/transactions/domain/grouping';
+import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { baseAmount, isBaseCurrency } from '@/lib/money/base-amount';
 import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
@@ -20,14 +21,15 @@ interface Props {
   row: TransactionRow & {
     splitParts?: number;
     splitCategories?: string[];
+    status?: TransactionStatus;
   };
   locale: string;
   baseCurrency: string;
   counterAccountName?: string | null;
   tagNames?: readonly string[];
   chosen?: boolean;
-  onPress: () => void;
-  onLongPress?: () => void;
+  onPress: (id: string) => void;
+  onLongPress?: (id: string) => void;
 }
 
 const TransactionRowView = ({
@@ -43,13 +45,16 @@ const TransactionRowView = ({
   const { t } = useTranslation();
   const theme = useTheme();
   const split = (row.splitParts ?? 1) > 1;
+  const pending = row.status && row.status !== 'accepted' ? row.status : null;
+  const pendingTone =
+    pending === 'draft' ? theme.mutedForeground : theme.destructive;
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: chosen }}
-      onPress={onPress}
-      onLongPress={onLongPress}
+      onPress={() => onPress(row.id)}
+      onLongPress={onLongPress ? () => onLongPress(row.id) : undefined}
       delayLongPress={SELECT_AFTER_MS}
       className={cn(
         'flex-row items-center py-3 active:opacity-70',
@@ -80,6 +85,17 @@ const TransactionRowView = ({
         </Text>
 
         <View className="flex-row items-center gap-2">
+          {pending ? (
+            <View
+              className="rounded-md px-1.5 py-0.5"
+              style={{ backgroundColor: `${pendingTone}26` }}
+            >
+              <Text variant="caption" style={{ color: pendingTone }}>
+                {t(`transactions.statuses.${pending}`)}
+              </Text>
+            </View>
+          ) : null}
+
           {split ? (
             <View className="rounded-md bg-secondary px-1.5 py-0.5">
               <Text variant="caption" tone="primary">

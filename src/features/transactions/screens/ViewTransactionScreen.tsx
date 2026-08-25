@@ -11,12 +11,16 @@ import { Confirm } from '@/components/overlays/Confirm';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Card } from '@/components/ui/Card';
 import { DetailList } from '@/features/transactions/components/DetailList';
+import { PickerSheet } from '@/components/choice/PickerSheet';
+import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
+import { STATUS_MARKS } from '@/features/transactions/domain/status';
 import { TransactionCard } from '@/features/transactions/components/TransactionCard';
 import { detailsOf, rateLine } from '@/features/transactions/domain/details';
 import { useLiveData } from '@/hooks/useLiveData';
 import { DraftParts } from '@/features/ai/components/DraftParts';
 import {
   deleteTransaction,
+  setTransactionStatus,
   tagNamesForQuery,
   splitGroupQuery,
   transactionQuery,
@@ -36,6 +40,15 @@ const ViewTransactionScreen = () => {
 
   const [removing, setRemoving] = useState(false);
   const [flipped, setFlipped] = useState(false);
+  const [staging, setStaging] = useState(false);
+  const [correcting, setCorrecting] = useState(false);
+
+  const statusOptions = STATUS_MARKS.map((mark) => ({
+    value: mark.status,
+    label: t(mark.labelKey),
+    icon: mark.icon,
+    tint: theme[mark.tone],
+  }));
 
   const { data: rows } = useLiveData(
     () => transactionQuery(id),
@@ -166,7 +179,10 @@ const ViewTransactionScreen = () => {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('common.edit')}
-            onPress={() => router.push(`/transaction/edit/${row.id}`)}
+            onPress={() => {
+              if (row.type === 'correction') setCorrecting(true);
+              else router.push(`/transaction/edit/${row.id}`);
+            }}
             className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
           >
             <Icon name="Pencil" size={20} color={theme.mutedForeground} />
@@ -194,6 +210,39 @@ const ViewTransactionScreen = () => {
           setRemoving(false);
           void deleteTransaction(row.id).then(() => router.back());
         }}
+      />
+
+      <PickerSheet
+        visible={staging}
+        label={t('transactions.status')}
+        sections={[
+          {
+            key: 'statuses',
+            title: t('transactions.status'),
+            data: statusOptions,
+          },
+        ]}
+        value={row.status}
+        fallbackIcon="Check"
+        onChange={(next) => {
+          void setTransactionStatus(row.id, next);
+        }}
+        onClose={() => setStaging(false)}
+      />
+
+      <CorrectionOverlay
+        visible={correcting}
+        accountId={row.accountId}
+        currency={row.currency}
+        correctionId={row.id}
+        accounts={(accounts ?? []).map((one) => ({
+          value: one.id,
+          label: one.name,
+          hint: one.currency,
+          icon: one.icon,
+          color: one.color,
+        }))}
+        onClose={() => setCorrecting(false)}
       />
 
       <Stack>
@@ -255,8 +304,9 @@ const ViewTransactionScreen = () => {
         <Card>
           <DetailList
             rows={details}
-            onPressRow={(id) => {
-              if (id === 'rate') setFlipped((was) => !was);
+            onPressRow={(rowId) => {
+              if (rowId === 'rate') setFlipped((was) => !was);
+              if (rowId === 'status') setStaging(true);
             }}
           />
         </Card>

@@ -59,6 +59,7 @@
       "income": "Venit",
       "transfer": "Transfer",
       "opening": "Sold inițial",
+      "correction": "Corecție",
       "label": "Tip",
       "title": "Tip"
     },
@@ -71,7 +72,9 @@
       "account": "Alege un cont.",
       "transferNeedsCounterAccount": "Alege contul către care se transferă.",
       "transferNeedsTwoAccounts": "Un transfer are nevoie de două conturi diferite.",
-      "split": "Părțile trebuie să dea suma."
+      "split": "Părțile trebuie să dea suma.",
+      "item": "Scrie ce a fost asta.",
+      "category": "Alege o categorie."
     },
     "currency": "Monedă",
     "search": "Caută tranzacții",
@@ -140,9 +143,9 @@
     "view": "Tranzacție",
     "status": "Stare",
     "statuses": {
-      "cleared": "Decontată",
-      "pending": "În așteptare",
-      "reconciled": "Reconciliată"
+      "accepted": "Acceptată",
+      "draft": "Ciornă",
+      "cancelled": "Anulată"
     },
     "source": "Adăugat de",
     "sources": {
@@ -174,7 +177,11 @@
     "deleteChosen_other": "Ștergi {{count}} de tranzacții?",
     "splitParts_one": "{{count}} parte",
     "splitParts_few": "{{count}} părți",
-    "splitParts_other": "{{count}} de părți"
+    "splitParts_other": "{{count}} de părți",
+    "leaveTitle": "Păstrezi ce ai început?",
+    "leaveHint": "Încă nu ai salvat asta.",
+    "leaveDraft": "Salvează ca ciornă",
+    "leaveErase": "Aruncă"
   },
   "accounts": {
     "title": "Conturi",
@@ -214,7 +221,10 @@
     "typeDeleteHint": "Tipul dispare definitiv.",
     "typeMoveHint": "Conturile trec la alt tip, apoi tipul dispare.",
     "typeInUse": "Nu există unde muta conturile",
-    "typeTitle": "Tipuri de cont"
+    "typeTitle": "Tipuri de cont",
+    "correction": "Corecție",
+    "actualBalance": "Sold real",
+    "difference": "Diferență"
   },
   "budgets": {
     "title": "Bugete",
@@ -374,8 +384,6 @@
   "connections": {
     "empty": "Nicio conexiune bancară",
     "emptyHint": "Conectează o bancă cu API ca să sincronizezi tranzacțiile automat.",
-    "manualTitle": "Conturi ținute de tine",
-    "manualHint": "Numerar, un card, orice nu ne trimite nicio bancă.",
     "banksTitle": "Conexiuni bancare",
     "hintMonobank": "Un token personal de la api.monobank.ua îți citește conturile și extrasele lor.",
     "hintNotifications": "Nu există API public pentru persoane fizice. OSB citește în schimb notificările băncii însăși.",
@@ -394,12 +402,7 @@
     "connected": "Conectat",
     "disconnect": "Deconectează",
     "disconnectHint": "Conturile rămân, împreună cu tot ce e deja înregistrat. Dispare doar legătura.",
-    "syncNow": "Sincronizează acum",
-    "syncing": "Se sincronizează…",
     "lastSynced": "Ultima dată {{when}}",
-    "syncedNothing": "Nimic nou",
-    "syncedSome": "Înregistrate {{written}}, existau deja {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} aparțin unui cont care încă nu e legat",
     "linkAccounts": "Conturi",
     "linkAccountsHint": "Indică fiecărui cont bancar câte unul de-al tău. Până atunci nu se înregistrează nimic.",
     "linkedTo": "Legat de {{name}}",
@@ -414,15 +417,13 @@
     "errorRateLimited": "Banca cere o pauză. Încearcă peste un minut.",
     "errorMalformed": "Banca a răspuns cu ceva ilizibil",
     "errorUnsupported": "Această conexiune nu poate face asta",
-    "range": "Cât de departe în urmă",
-    "rangeDays": "{{days}} zile",
     "manageHint": "O conexiune adăugată aici apare în Bănci, unde conturile ei se leagă și se sincronizează.",
     "linked": "Cont conectat",
     "linkFailed": "Contul nu a putut fi conectat",
-    "days": "zile",
     "loadAccounts": "Încarcă conturile",
     "banksTab": "Bănci",
-    "cryptosTab": "Cripto"
+    "cryptosTab": "Cripto",
+    "draftFirst": "Salvează ca ciornă"
   },
   "appearance": {
     "empty": "Urmează tema sistemului",
@@ -661,9 +662,14 @@
     "enterCurrent": "Parola actuală",
     "slowHint": "Durează câteva secunde intenționat: parola este întinsă cu scrypt, deci și ghicirea e lentă.",
     "erase": "Șterge",
-    "backupSealing": "C copii securizate",
+    "backupSealing": "Copii securizate",
     "backupSealingHint": "Solicită o parolă la fiecare creare de copie. Fără ea, copia rămâne neprotejată.",
-    "checking": "Se verifică…"
+    "checking": "Se verifică…",
+    "secretSaved": "Blocarea este activată",
+    "autoUnlock": "Deblochează imediat ce PIN-ul este complet",
+    "autoUnlockHint": "Fără asta, PIN-ul este verificat când apeși Autentificare.",
+    "logIn": "Autentificare",
+    "pinPrompt": "Introdu PIN-ul pentru a intra"
   },
   "settings": {
     "title": "Setări",
@@ -681,7 +687,6 @@
     "importExport": "Import și export",
     "connections": "Conexiuni bancare",
     "ai": "Asistent",
-    "aiKey": "Cheie API Gemini",
     "about": "Despre",
     "version": "Versiune",
     "faq": "Întrebări frecvente",
@@ -793,13 +798,6 @@
     "byCategory": "După categorie"
   },
   "rates": {
-    "title": "Cursuri valutare",
-    "hint": "Sumele în alte monede se convertesc cu acestea.",
-    "mode": "Actualizări",
-    "modes": {
-      "manual": "Doar când cer eu",
-      "daily": "O dată pe zi"
-    },
     "refresh": "Actualizează acum",
     "updated": "Cursuri valutare actualizate",
     "unavailable": "Cursurile valutare nu au putut fi actualizate",
@@ -809,8 +807,6 @@
   "currency": {
     "title": "Monedă",
     "current": "Moneda curentă",
-    "choose": "Alege moneda",
-    "ratesTitle": "Cursuri față de {{code}}",
     "noRates": "Încă nu există cursuri. Actualizează-le ca să vezi conversiile.",
     "kinds": {
       "fiat": "Monede",
@@ -818,13 +814,6 @@
       "metal": "Metale"
     },
     "noMetals": "Adaugă o cheie ca să vezi prețurile metalelor.",
-    "metalsKey": "Cheie metals-api.com",
-    "metalsKeyHint": "Aurul și argintul cer o sursă plătită. Cheia stă în depozitul de chei al dispozitivului, dar metals-api o acceptă doar în adresa cererii, deci ajunge în jurnalele lor. Folosește o cheie pe care o poți revoca.",
-    "currentHint": "Totul se însumează în această monedă.",
-    "metalsCheck": "Verifică cheia",
-    "metalsKeyValid": "Cheia funcționează — prețurile metalelor sunt disponibile.",
-    "metalsKeyInvalid": "metals-api a respins această cheie.",
-    "refreshTitle": "Actualizări curs",
     "modes": {
       "manual": "Manual",
       "daily": "Zilnic",
@@ -1063,7 +1052,8 @@
     "defaultCategory": "Categorie obișnuită",
     "noCategory": "Niciuna",
     "errors": {
-      "name": "Are nevoie de un nume."
+      "name": "Are nevoie de un nume.",
+      "taken": "Acest nume este deja folosit."
     },
     "kind": "Felul categoriei",
     "usage_one": "în {{count}} tranzacție",
@@ -1097,21 +1087,11 @@
     "posted_other": "S-au scris {{count}} de tranzacții"
   },
   "cloud": {
-    "plannedHint": "Ecranul este aici ca forma să fie stabilită; încă nu se sincronizează nimic.",
-    "account": "Cont",
-    "accountHint": "Conectează-te ca să ții o copie în afara acestui dispozitiv.",
     "connect": "Conectează",
     "backup": "Copie de siguranță",
-    "backupHint": "O copie a bazei de date, nu o sincronizare în timp real.",
-    "autoBackup": "Fă copii automat",
-    "autoBackupHint": "O dată pe zi, prin Wi-Fi, când aplicația este deschisă.",
-    "neverBackedUp": "Niciodată copiată.",
-    "fieldUrl": "Adresa serverului",
-    "fieldUser": "Nume de utilizator",
-    "fieldPassword": "Parolă",
     "fieldToken": "Token de acces",
     "hintDropbox": "Un token pe care ți-l creezi singur în Dropbox App Console. Ajunge doar la propriul folder.",
-    "hintDrive": "Google Drive cere o autentificare pe care OSB încă nu o are. WebDAV și Dropbox merg deja azi.",
+    "hintDrive": "Un token de acces pe care ți-l generezi singur. Ajunge doar la folderul pe care Drive îl ține pentru această aplicație.",
     "services": "Unde să stea",
     "servicesHint": "Un singur loc pe rând. Adresa și parola nu părăsesc dispozitivul decât ca să ajungă acolo.",
     "chooseService": "Alege un serviciu",
@@ -1199,10 +1179,12 @@
     "net": "Net"
   },
   "icons": {
+    "all": "Toate",
     "money": "Bani",
     "living": "Zi cu zi",
     "travel": "Călătorii",
     "brands": "Mărci",
+    "currency": "Valute",
     "things": "Altele"
   }
 }
