@@ -4,20 +4,8 @@ import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
-import type { TranslationKey } from '@/lib/i18n/keys';
-import {
-  useTransactionPrefs,
-  type TransactionPref,
-} from '@/store/transaction-prefs';
-
-const FILLS: { pref: TransactionPref; labelKey: TranslationKey }[] = [
-  { pref: 'fillsAmount', labelKey: 'transactions.amount' },
-  { pref: 'fillsCurrency', labelKey: 'transactions.currency' },
-  { pref: 'fillsAccount', labelKey: 'transactions.account' },
-  { pref: 'fillsCategory', labelKey: 'transactions.category' },
-  { pref: 'fillsNote', labelKey: 'transactions.note' },
-  { pref: 'fillsTags', labelKey: 'transactions.tags' },
-];
+import { PREFILL_FIELDS } from '@/features/transactions/domain/prefill-fields';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
 
 const TransactionSettingsScreen = () => {
   const { t } = useTranslation();
@@ -68,7 +56,7 @@ const TransactionSettingsScreen = () => {
 
         {prefs.suggestItems || prefs.fromLast ? (
           <Section title={t('transactions.fillsTitle')}>
-            {FILLS.map(({ pref, labelKey }) => (
+            {PREFILL_FIELDS.map(({ pref, labelKey }) => (
               <ToggleRow
                 key={pref}
                 label={t(labelKey)}

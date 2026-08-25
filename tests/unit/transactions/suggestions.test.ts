@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
+import { PREFILL_FIELDS } from '@/features/transactions/domain/prefill-fields';
 import {
   MOST_SUGGESTIONS,
   suggestionsFor,
@@ -79,5 +80,21 @@ describe('suggesting an item that was written before', () => {
     );
 
     expect(suggestionsFor('shop', crowd)).toHaveLength(MOST_SUGGESTIONS);
+  });
+});
+
+describe('the fields the form can carry over', () => {
+  it('names one preference each, with no repeats', () => {
+    const prefs = PREFILL_FIELDS.map((field) => field.pref);
+
+    expect(new Set(prefs).size).toBe(prefs.length);
+  });
+
+  it('gives every one of them a label', () => {
+    expect(PREFILL_FIELDS.filter((field) => !field.labelKey)).toEqual([]);
+  });
+
+  it('lives outside the screen that draws it', () => {
+    expect(PREFILL_FIELDS.length).toBeGreaterThan(2);
   });
 });

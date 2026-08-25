@@ -75,7 +75,11 @@ export const heldAmounts = async (
   });
 };
 
-const LIST_COLUMNS = {
+const ON_ACCOUNT = eq(transactions.accountId, accounts.id);
+const ON_CATEGORY = eq(transactions.categoryId, categories.id);
+const ON_PAYEE = eq(transactions.payeeId, payees.id);
+
+const SUMMARY_COLUMNS = {
   id: transactions.id,
   type: transactions.type,
   amount: transactions.amount,
@@ -83,14 +87,18 @@ const LIST_COLUMNS = {
   fxRate: transactions.fxRate,
   occurredAt: transactions.occurredAt,
   note: transactions.note,
+  accountId: transactions.accountId,
+  counterAccountId: transactions.counterAccountId,
+  categoryId: transactions.categoryId,
   accountName: accounts.name,
   categoryName: categories.name,
   categoryIcon: categories.icon,
   categoryColor: categories.color,
   payeeName: payees.name,
-  accountId: transactions.accountId,
-  counterAccountId: transactions.counterAccountId,
-  categoryId: transactions.categoryId,
+};
+
+const LIST_COLUMNS = {
+  ...SUMMARY_COLUMNS,
   splitGroupId: transactions.splitGroupId,
   status: transactions.status,
 };
@@ -114,9 +122,9 @@ export const transactionPageQuery = ({ filter, limit, offset = 0 }: Page) =>
   db
     .select(LIST_COLUMNS)
     .from(transactions)
-    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
-    .leftJoin(categories, eq(transactions.categoryId, categories.id))
-    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .leftJoin(accounts, ON_ACCOUNT)
+    .leftJoin(categories, ON_CATEGORY)
+    .leftJoin(payees, ON_PAYEE)
     .where(filterWhere(filter))
     .orderBy(orderFor(filter))
     .limit(limit)
@@ -130,9 +138,9 @@ export const transactionCountQuery = (filter: TransactionFilter) => {
   if (!searchesByName(filter)) return counted.where(filterWhere(filter));
 
   return counted
-    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
-    .leftJoin(categories, eq(transactions.categoryId, categories.id))
-    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .leftJoin(accounts, ON_ACCOUNT)
+    .leftJoin(categories, ON_CATEGORY)
+    .leftJoin(payees, ON_PAYEE)
     .where(filterWhere(filter));
 };
 
@@ -149,54 +157,22 @@ export const SUGGESTION_DEPTH = 300;
 
 export const transactionSummaryQuery = (limit = SUGGESTION_DEPTH) =>
   db
-    .select({
-      id: transactions.id,
-      type: transactions.type,
-      amount: transactions.amount,
-      currency: transactions.currency,
-      fxRate: transactions.fxRate,
-      occurredAt: transactions.occurredAt,
-      note: transactions.note,
-      accountId: transactions.accountId,
-      counterAccountId: transactions.counterAccountId,
-      categoryId: transactions.categoryId,
-      accountName: accounts.name,
-      categoryName: categories.name,
-      categoryIcon: categories.icon,
-      categoryColor: categories.color,
-      payeeName: payees.name,
-    })
+    .select(SUMMARY_COLUMNS)
     .from(transactions)
-    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
-    .leftJoin(categories, eq(transactions.categoryId, categories.id))
-    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .leftJoin(accounts, ON_ACCOUNT)
+    .leftJoin(categories, ON_CATEGORY)
+    .leftJoin(payees, ON_PAYEE)
     .where(COUNTED)
     .orderBy(desc(transactions.occurredAt))
     .limit(limit);
 
 export const transactionsBetweenQuery = (from: string, to: string) =>
   db
-    .select({
-      id: transactions.id,
-      type: transactions.type,
-      amount: transactions.amount,
-      currency: transactions.currency,
-      fxRate: transactions.fxRate,
-      occurredAt: transactions.occurredAt,
-      note: transactions.note,
-      accountId: transactions.accountId,
-      counterAccountId: transactions.counterAccountId,
-      categoryId: transactions.categoryId,
-      accountName: accounts.name,
-      categoryName: categories.name,
-      categoryIcon: categories.icon,
-      categoryColor: categories.color,
-      payeeName: payees.name,
-    })
+    .select(SUMMARY_COLUMNS)
     .from(transactions)
-    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
-    .leftJoin(categories, eq(transactions.categoryId, categories.id))
-    .leftJoin(payees, eq(transactions.payeeId, payees.id))
+    .leftJoin(accounts, ON_ACCOUNT)
+    .leftJoin(categories, ON_CATEGORY)
+    .leftJoin(payees, ON_PAYEE)
     .where(and(between(transactions.occurredAt, from, to), COUNTED))
     .orderBy(desc(transactions.occurredAt));
 
@@ -214,7 +190,7 @@ export const flowBetweenQuery = (from: string, to: string) =>
       counterAccountSpendable: counterAccounts.spendable,
     })
     .from(transactions)
-    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .leftJoin(accounts, ON_ACCOUNT)
     .leftJoin(
       counterAccounts,
       eq(transactions.counterAccountId, counterAccounts.id),
@@ -253,8 +229,8 @@ export const transactionQuery = (id: string) =>
       recurrenceFrequency: recurrences.frequency,
     })
     .from(transactions)
-    .leftJoin(payees, eq(transactions.payeeId, payees.id))
-    .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(payees, ON_PAYEE)
+    .leftJoin(categories, ON_CATEGORY)
     .leftJoin(parentCategories, eq(categories.parentId, parentCategories.id))
     .leftJoin(connections, eq(transactions.connectionId, connections.id))
     .leftJoin(recurrences, eq(transactions.recurrenceId, recurrences.id))
@@ -412,8 +388,8 @@ export const splitGroupQuery = (groupId: string) =>
       note: transactions.note,
     })
     .from(transactions)
-    .leftJoin(categories, eq(transactions.categoryId, categories.id))
-    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
+    .leftJoin(categories, ON_CATEGORY)
+    .leftJoin(accounts, ON_ACCOUNT)
     .where(eq(transactions.splitGroupId, groupId))
     .orderBy(asc(transactions.createdAt));
 
