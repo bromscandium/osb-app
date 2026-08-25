@@ -1,5 +1,5 @@
 import { useNavigation } from 'expo-router';
-import { Menu } from 'lucide-react-native';
+import Menu from 'lucide-react-native/icons/menu';
 import { Pressable } from 'react-native';
 
 import { useTheme } from '@/lib/theme';

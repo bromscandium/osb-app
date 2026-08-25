@@ -1,4 +1,4 @@
-import { Delete } from 'lucide-react-native';
+import Delete from 'lucide-react-native/icons/delete';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 

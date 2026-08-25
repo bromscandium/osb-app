@@ -1,4 +1,5 @@
-import { ChevronDown, ChevronUp } from 'lucide-react-native';
+import ChevronDown from 'lucide-react-native/icons/chevron-down';
+import ChevronUp from 'lucide-react-native/icons/chevron-up';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
