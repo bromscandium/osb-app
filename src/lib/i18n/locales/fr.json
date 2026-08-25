@@ -378,8 +378,6 @@
   "connections": {
     "empty": "Aucune connexion bancaire",
     "emptyHint": "Connectez une banque dotée d’une API pour synchroniser les opérations.",
-    "manualTitle": "Comptes que vous tenez vous-même",
-    "manualHint": "Espèces, une carte, tout ce qu’aucune banque ne nous enverra.",
     "banksTitle": "Connexions bancaires",
     "hintMonobank": "Un jeton personnel d’api.monobank.ua lit vos comptes et leurs relevés.",
     "hintNotifications": "Aucune API publique pour les particuliers. OSB lit à la place les notifications de la banque elle-même.",
@@ -398,12 +396,7 @@
     "connected": "Connecté",
     "disconnect": "Déconnecter",
     "disconnectHint": "Les comptes restent, avec tout ce qui est déjà enregistré. Seul le lien disparaît.",
-    "syncNow": "Synchroniser",
-    "syncing": "Synchronisation…",
     "lastSynced": "Dernière fois {{when}}",
-    "syncedNothing": "Rien de nouveau",
-    "syncedSome": "{{written}} enregistrées, {{skipped}} déjà présentes",
-    "syncedUnlinked": "{{unlinked}} appartiennent à un compte pas encore lié",
     "linkAccounts": "Comptes",
     "linkAccountsHint": "Indiquez à quel compte à vous correspond chaque compte bancaire. Rien n’est enregistré avant.",
     "linkedTo": "Lié à {{name}}",
@@ -418,12 +411,9 @@
     "errorRateLimited": "La banque demande une pause. Réessayez dans une minute.",
     "errorMalformed": "La banque a répondu quelque chose d’illisible",
     "errorUnsupported": "Cette connexion ne sait pas faire ça",
-    "range": "Jusqu’où en arrière",
-    "rangeDays": "{{days}} jours",
     "manageHint": "Une connexion ajoutée ici apparaît dans Banques, où ses comptes sont liés et synchronisés.",
     "linked": "Compte lié",
     "linkFailed": "Impossible de lier ce compte",
-    "days": "jours",
     "loadAccounts": "Charger les comptes",
     "banksTab": "Banques",
     "cryptosTab": "Cryptos",
@@ -690,7 +680,6 @@
     "importExport": "Import et export",
     "connections": "Connexions bancaires",
     "ai": "Assistant",
-    "aiKey": "Clé d’API Gemini",
     "about": "À propos",
     "version": "Version",
     "faq": "FAQ",
@@ -802,13 +791,6 @@
     "byCategory": "Par catégorie"
   },
   "rates": {
-    "title": "Taux de change",
-    "hint": "Les montants dans d’autres devises sont convertis avec ceux-ci.",
-    "mode": "Mises à jour",
-    "modes": {
-      "manual": "Seulement à ma demande",
-      "daily": "Une fois par jour"
-    },
     "refresh": "Mettre à jour",
     "updated": "Taux de change mis à jour",
     "unavailable": "Impossible de mettre à jour les taux de change",
@@ -818,8 +800,6 @@
   "currency": {
     "title": "Devise",
     "current": "Devise actuelle",
-    "choose": "Choisir la devise",
-    "ratesTitle": "Taux face à {{code}}",
     "noRates": "Aucun taux pour l’instant. Mettez-les à jour pour voir les conversions.",
     "kinds": {
       "fiat": "Devises",
@@ -827,13 +807,6 @@
       "metal": "Métaux"
     },
     "noMetals": "Ajoutez une clé pour voir le prix des métaux.",
-    "metalsKey": "Clé metals-api.com",
-    "metalsKeyHint": "L’or et l’argent demandent une source payante. La clé reste dans le magasin de clés de l’appareil, mais metals-api ne l’accepte que dans l’URL de la requête, elle atteint donc leurs journaux. Utilisez une clé que vous pouvez révoquer.",
-    "currentHint": "Tout est totalisé dans cette devise.",
-    "metalsCheck": "Vérifier la clé",
-    "metalsKeyValid": "La clé fonctionne — les prix des métaux sont disponibles.",
-    "metalsKeyInvalid": "metals-api a refusé cette clé.",
-    "refreshTitle": "Mises à jour des taux",
     "modes": {
       "manual": "Manuel",
       "daily": "Quotidien",
@@ -1107,18 +1080,8 @@
     "posted_other": "{{count}} opérations écrites"
   },
   "cloud": {
-    "plannedHint": "L’écran est là pour figer la forme ; rien ne se synchronise encore.",
-    "account": "Compte",
-    "accountHint": "Connectez-vous pour garder une copie hors de cet appareil.",
     "connect": "Connecter",
     "backup": "Sauvegarde",
-    "backupHint": "Une copie de la base, pas une synchronisation en direct.",
-    "autoBackup": "Sauvegarder automatiquement",
-    "autoBackupHint": "Une fois par jour, en Wi-Fi, quand l’application est ouverte.",
-    "neverBackedUp": "Jamais sauvegardé.",
-    "fieldUrl": "Adresse du serveur",
-    "fieldUser": "Nom d’utilisateur",
-    "fieldPassword": "Mot de passe",
     "fieldToken": "Jeton d’accès",
     "hintDropbox": "Un jeton que vous créez vous-même dans la console Dropbox. Il n’atteint que son propre dossier.",
     "hintDrive": "Un jeton d’accès que vous générez vous-même. Il n’atteint que le dossier que Drive réserve à cette application.",

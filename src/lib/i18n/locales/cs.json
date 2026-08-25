@@ -383,8 +383,6 @@
   "connections": {
     "empty": "Žádná bankovní propojení",
     "emptyHint": "Propojte banku s API a transakce se budou stahovat samy.",
-    "manualTitle": "Účty, které vedete sami",
-    "manualHint": "Hotovost, karta, cokoli, co nám žádná banka nepošle.",
     "banksTitle": "Bankovní propojení",
     "hintMonobank": "Osobní token z api.monobank.ua čte vaše účty a jejich výpisy.",
     "hintNotifications": "Pro fyzické osoby žádné veřejné API není. OSB místo toho čte oznámení samotné banky.",
@@ -403,12 +401,7 @@
     "connected": "Připojeno",
     "disconnect": "Odpojit",
     "disconnectHint": "Účty zůstanou i se vším, co už je zapsané. Zmizí jen propojení.",
-    "syncNow": "Synchronizovat",
-    "syncing": "Synchronizuji…",
     "lastSynced": "Naposledy {{when}}",
-    "syncedNothing": "Nic nového",
-    "syncedSome": "Zapsáno {{written}}, už bylo {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} patří k účtu, který ještě není propojený",
     "linkAccounts": "Účty",
     "linkAccountsHint": "Určete, kterému vašemu účtu odpovídá každý bankovní. Do té doby se nic nezapisuje.",
     "linkedTo": "Propojeno s {{name}}",
@@ -423,12 +416,9 @@
     "errorRateLimited": "Banka žádá o pauzu. Zkuste to za minutu.",
     "errorMalformed": "Banka odpověděla něčím nečitelným",
     "errorUnsupported": "Tohle toto připojení neumí",
-    "range": "Jak daleko zpět",
-    "rangeDays": "{{days}} dní",
     "manageHint": "Připojení přidané zde se objeví v sekci Banky, kde se propojí jeho účty a synchronizuje.",
     "linked": "Účet propojen",
     "linkFailed": "Účet se nepodařilo propojit",
-    "days": "dní",
     "loadAccounts": "Načíst účty",
     "banksTab": "Banky",
     "cryptosTab": "Kryptoměny",
@@ -699,7 +689,6 @@
     "importExport": "Import a export",
     "connections": "Bankovní propojení",
     "ai": "Asistent",
-    "aiKey": "Klíč API Gemini",
     "about": "O aplikaci",
     "version": "Verze",
     "faq": "Časté dotazy",
@@ -812,13 +801,6 @@
     "byCategory": "Podle kategorií"
   },
   "rates": {
-    "title": "Kurzy měn",
-    "hint": "Částky v jiných měnách se přepočítávají podle nich.",
-    "mode": "Aktualizace",
-    "modes": {
-      "manual": "Jen na vyžádání",
-      "daily": "Jednou denně"
-    },
     "refresh": "Aktualizovat hned",
     "updated": "Kurzy měn aktualizovány",
     "unavailable": "Kurzy měn se nepodařilo aktualizovat",
@@ -828,8 +810,6 @@
   "currency": {
     "title": "Měna",
     "current": "Současná měna",
-    "choose": "Vyberte měnu",
-    "ratesTitle": "Kurzy vůči {{code}}",
     "noRates": "Zatím žádné kurzy. Aktualizujte je a uvidíte přepočty.",
     "kinds": {
       "fiat": "Měny",
@@ -837,13 +817,6 @@
       "metal": "Kovy"
     },
     "noMetals": "Přidejte klíč a uvidíte ceny kovů.",
-    "metalsKey": "Klíč metals-api.com",
-    "metalsKeyHint": "Zlato a stříbro potřebují placený zdroj. Klíč zůstává v úložišti klíčů zařízení, ale metals-api ho přijímá jen v adrese požadavku, takže se dostane do jejich záznamů. Použijte klíč, který můžete zneplatnit.",
-    "currentHint": "Vše se sčítá v této měně.",
-    "metalsCheck": "Ověřit klíč",
-    "metalsKeyValid": "Klíč funguje — ceny kovů jsou dostupné.",
-    "metalsKeyInvalid": "metals-api tento klíč odmítlo.",
-    "refreshTitle": "Aktualizace kurzů",
     "modes": {
       "manual": "Ručně",
       "daily": "Denně",
@@ -1119,18 +1092,8 @@
     "posted_other": "Zapsáno {{count}} transakcí"
   },
   "cloud": {
-    "plannedHint": "Obrazovka tu je, aby byl tvar hotový; zatím se nic nesynchronizuje.",
-    "account": "Účet",
-    "accountHint": "Přihlaste se a mějte kopii mimo toto zařízení.",
     "connect": "Připojit",
     "backup": "Záloha",
-    "backupHint": "Kopie databáze, ne živá synchronizace.",
-    "autoBackup": "Zálohovat automaticky",
-    "autoBackupHint": "Jednou denně, přes Wi-Fi, když je aplikace otevřená.",
-    "neverBackedUp": "Nikdy nezálohováno.",
-    "fieldUrl": "Adresa serveru",
-    "fieldUser": "Uživatelské jméno",
-    "fieldPassword": "Heslo",
     "fieldToken": "Přístupový token",
     "hintDropbox": "Token, který si vytvoříte v Dropbox App Console. Dosáhne jen na vlastní složku.",
     "hintDrive": "Přístupový token, který si vygeneruješ sám. Dosáhne jen na složku, kterou pro tuto aplikaci vede Drive.",

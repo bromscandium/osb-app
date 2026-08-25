@@ -368,8 +368,6 @@
   "connections": {
     "empty": "銀行連携がありません",
     "emptyHint": "API のある銀行をつなぐと、取引が自動で入ってきます。",
-    "manualTitle": "自分で管理する口座",
-    "manualHint": "現金、カード、どの銀行も送ってこないもの全部。",
     "banksTitle": "銀行連携",
     "hintMonobank": "api.monobank.ua の個人トークンで口座と明細を読み取ります。",
     "hintNotifications": "個人向けの公開 API はありません。OSB は代わりに銀行自身の通知を読みます。",
@@ -388,12 +386,7 @@
     "connected": "接続済み",
     "disconnect": "接続を解除",
     "disconnectHint": "口座は、すでに記録された内容とともに残ります。なくなるのは結び付きだけです。",
-    "syncNow": "今すぐ同期",
-    "syncing": "同期中…",
     "lastSynced": "最終 {{when}}",
-    "syncedNothing": "新しいものはありません",
-    "syncedSome": "{{written}} 件を記録、{{skipped}} 件はすでにありました",
-    "syncedUnlinked": "{{unlinked}} 件はまだ紐づいていない口座のものです",
     "linkAccounts": "口座",
     "linkAccountsHint": "銀行の各口座が自分のどの口座に当たるかを指定してください。それまで何も記録されません。",
     "linkedTo": "{{name}} に紐づけ済み",
@@ -408,12 +401,9 @@
     "errorRateLimited": "銀行が待つよう求めています。一分後にお試しください。",
     "errorMalformed": "銀行が読み取れない内容を返しました",
     "errorUnsupported": "この接続ではそれができません",
-    "range": "どこまで遡るか",
-    "rangeDays": "{{days}} 日",
     "manageHint": "ここで追加した接続は「銀行」に現れ、そこで口座を紐づけて同期します。",
     "linked": "口座をひもづけました",
     "linkFailed": "この口座をひもづけられませんでした",
-    "days": "日",
     "loadAccounts": "口座を読み込む",
     "banksTab": "銀行",
     "cryptosTab": "暗号資産",
@@ -672,7 +662,6 @@
     "importExport": "取り込みと書き出し",
     "connections": "銀行連携",
     "ai": "アシスタント",
-    "aiKey": "Gemini API キー",
     "about": "このアプリについて",
     "version": "バージョン",
     "faq": "よくある質問",
@@ -782,13 +771,6 @@
     "byCategory": "カテゴリ別"
   },
   "rates": {
-    "title": "為替レート",
-    "hint": "他の通貨の金額はこれで換算されます。",
-    "mode": "更新",
-    "modes": {
-      "manual": "頼んだときだけ",
-      "daily": "一日一回"
-    },
     "refresh": "今すぐ更新",
     "updated": "為替レートを更新しました",
     "unavailable": "為替レートを更新できませんでした",
@@ -798,8 +780,6 @@
   "currency": {
     "title": "通貨",
     "current": "現在の通貨",
-    "choose": "通貨を選ぶ",
-    "ratesTitle": "{{code}} に対するレート",
     "noRates": "まだレートがありません。更新すると換算が見られます。",
     "kinds": {
       "fiat": "通貨",
@@ -807,13 +787,6 @@
       "metal": "貴金属"
     },
     "noMetals": "貴金属の価格を見るには鍵を追加してください。",
-    "metalsKey": "metals-api.com の鍵",
-    "metalsKeyHint": "金と銀には有料の情報源が要ります。鍵は端末のキーストアに置かれますが、metals-api は要求の URL でしか受け取らないため、先方のログに残ります。取り消せる鍵を使ってください。",
-    "currentHint": "すべてはこの通貨で合計されます。",
-    "metalsCheck": "鍵を確認",
-    "metalsKeyValid": "鍵は有効です。貴金属の価格を取得できます。",
-    "metalsKeyInvalid": "metals-api はこの鍵を拒否しました。",
-    "refreshTitle": "レートの更新",
     "modes": {
       "manual": "手動",
       "daily": "毎日",
@@ -1083,18 +1056,8 @@
     "posted_other": "{{count}} 件の取引を書きました"
   },
   "cloud": {
-    "plannedHint": "形を決めるための画面です。まだ何も同期しません。",
-    "account": "アカウント",
-    "accountHint": "サインインすると、この端末の外に写しを置けます。",
     "connect": "接続",
     "backup": "バックアップ",
-    "backupHint": "データベースの写しであって、常時同期ではありません。",
-    "autoBackup": "自動でバックアップ",
-    "autoBackupHint": "一日一回、Wi-Fi で、アプリが開いているときに。",
-    "neverBackedUp": "まだ一度もバックアップしていません。",
-    "fieldUrl": "サーバーのアドレス",
-    "fieldUser": "ユーザー名",
-    "fieldPassword": "パスワード",
     "fieldToken": "アクセストークン",
     "hintDropbox": "Dropbox App Console で自分用に発行するトークン。自分のフォルダーにしか届きません。",
     "hintDrive": "自分で発行するアクセストークンです。Drive がこのアプリ用に持つフォルダーにしか届きません。",

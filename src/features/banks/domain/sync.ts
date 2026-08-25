@@ -58,6 +58,10 @@ export const syncConnection = async (
   const provider = providerById(settings.providerId);
   if (!provider) return { ok: false, failure: 'unsupported' };
 
+  if (!provider.fetchTransactions) return { ok: false, failure: 'unsupported' };
+
+  const reads = provider.fetchTransactions.bind(provider);
+
   const linked = await linkedAccountsQuery(settings.connectionId);
   await expireHeld(
     settings.connectionId,
@@ -75,7 +79,7 @@ export const syncConnection = async (
   for (const account of linked) {
     if (!account.externalId) continue;
 
-    const result = await provider.fetchTransactions(
+    const result = await reads(
       { ...credentials, currency: account.currency },
       account.externalId,
       range,

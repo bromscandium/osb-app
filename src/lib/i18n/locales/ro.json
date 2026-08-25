@@ -378,8 +378,6 @@
   "connections": {
     "empty": "Nicio conexiune bancară",
     "emptyHint": "Conectează o bancă cu API ca să sincronizezi tranzacțiile automat.",
-    "manualTitle": "Conturi ținute de tine",
-    "manualHint": "Numerar, un card, orice nu ne trimite nicio bancă.",
     "banksTitle": "Conexiuni bancare",
     "hintMonobank": "Un token personal de la api.monobank.ua îți citește conturile și extrasele lor.",
     "hintNotifications": "Nu există API public pentru persoane fizice. OSB citește în schimb notificările băncii însăși.",
@@ -398,12 +396,7 @@
     "connected": "Conectat",
     "disconnect": "Deconectează",
     "disconnectHint": "Conturile rămân, împreună cu tot ce e deja înregistrat. Dispare doar legătura.",
-    "syncNow": "Sincronizează acum",
-    "syncing": "Se sincronizează…",
     "lastSynced": "Ultima dată {{when}}",
-    "syncedNothing": "Nimic nou",
-    "syncedSome": "Înregistrate {{written}}, existau deja {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} aparțin unui cont care încă nu e legat",
     "linkAccounts": "Conturi",
     "linkAccountsHint": "Indică fiecărui cont bancar câte unul de-al tău. Până atunci nu se înregistrează nimic.",
     "linkedTo": "Legat de {{name}}",
@@ -418,12 +411,9 @@
     "errorRateLimited": "Banca cere o pauză. Încearcă peste un minut.",
     "errorMalformed": "Banca a răspuns cu ceva ilizibil",
     "errorUnsupported": "Această conexiune nu poate face asta",
-    "range": "Cât de departe în urmă",
-    "rangeDays": "{{days}} zile",
     "manageHint": "O conexiune adăugată aici apare în Bănci, unde conturile ei se leagă și se sincronizează.",
     "linked": "Cont conectat",
     "linkFailed": "Contul nu a putut fi conectat",
-    "days": "zile",
     "loadAccounts": "Încarcă conturile",
     "banksTab": "Bănci",
     "cryptosTab": "Cripto",
@@ -690,7 +680,6 @@
     "importExport": "Import și export",
     "connections": "Conexiuni bancare",
     "ai": "Asistent",
-    "aiKey": "Cheie API Gemini",
     "about": "Despre",
     "version": "Versiune",
     "faq": "Întrebări frecvente",
@@ -802,13 +791,6 @@
     "byCategory": "După categorie"
   },
   "rates": {
-    "title": "Cursuri valutare",
-    "hint": "Sumele în alte monede se convertesc cu acestea.",
-    "mode": "Actualizări",
-    "modes": {
-      "manual": "Doar când cer eu",
-      "daily": "O dată pe zi"
-    },
     "refresh": "Actualizează acum",
     "updated": "Cursuri valutare actualizate",
     "unavailable": "Cursurile valutare nu au putut fi actualizate",
@@ -818,8 +800,6 @@
   "currency": {
     "title": "Monedă",
     "current": "Moneda curentă",
-    "choose": "Alege moneda",
-    "ratesTitle": "Cursuri față de {{code}}",
     "noRates": "Încă nu există cursuri. Actualizează-le ca să vezi conversiile.",
     "kinds": {
       "fiat": "Monede",
@@ -827,13 +807,6 @@
       "metal": "Metale"
     },
     "noMetals": "Adaugă o cheie ca să vezi prețurile metalelor.",
-    "metalsKey": "Cheie metals-api.com",
-    "metalsKeyHint": "Aurul și argintul cer o sursă plătită. Cheia stă în depozitul de chei al dispozitivului, dar metals-api o acceptă doar în adresa cererii, deci ajunge în jurnalele lor. Folosește o cheie pe care o poți revoca.",
-    "currentHint": "Totul se însumează în această monedă.",
-    "metalsCheck": "Verifică cheia",
-    "metalsKeyValid": "Cheia funcționează — prețurile metalelor sunt disponibile.",
-    "metalsKeyInvalid": "metals-api a respins această cheie.",
-    "refreshTitle": "Actualizări curs",
     "modes": {
       "manual": "Manual",
       "daily": "Zilnic",
@@ -1107,18 +1080,8 @@
     "posted_other": "S-au scris {{count}} de tranzacții"
   },
   "cloud": {
-    "plannedHint": "Ecranul este aici ca forma să fie stabilită; încă nu se sincronizează nimic.",
-    "account": "Cont",
-    "accountHint": "Conectează-te ca să ții o copie în afara acestui dispozitiv.",
     "connect": "Conectează",
     "backup": "Copie de siguranță",
-    "backupHint": "O copie a bazei de date, nu o sincronizare în timp real.",
-    "autoBackup": "Fă copii automat",
-    "autoBackupHint": "O dată pe zi, prin Wi-Fi, când aplicația este deschisă.",
-    "neverBackedUp": "Niciodată copiată.",
-    "fieldUrl": "Adresa serverului",
-    "fieldUser": "Nume de utilizator",
-    "fieldPassword": "Parolă",
     "fieldToken": "Token de acces",
     "hintDropbox": "Un token pe care ți-l creezi singur în Dropbox App Console. Ajunge doar la propriul folder.",
     "hintDrive": "Un token de acces pe care ți-l generezi singur. Ajunge doar la folderul pe care Drive îl ține pentru această aplicație.",

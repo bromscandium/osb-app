@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+
+type Tree = Record<string, unknown>;
+
+const en = JSON.parse(
+  readFileSync('src/lib/i18n/locales/en.json', 'utf8'),
+) as Tree;
+
+const held = (path: string): boolean => {
+  let node: unknown = en;
+
+  for (const step of path.split('.')) {
+    if (typeof node !== 'object' || node === null) return false;
+    node = (node as Tree)[step];
+  }
+
+  return node !== undefined;
+};
+
+const RETIRED = [
+  'connections.syncNow',
+  'connections.syncedSome',
+  'connections.rangeDays',
+  'cloud.fieldUrl',
+  'cloud.autoBackup',
+  'cloud.neverBackedUp',
+  'currency.metalsKey',
+  'currency.refreshTitle',
+  'settings.aiKey',
+  'rates.title',
+  'rates.mode',
+];
+
+describe('strings whose screens are gone', () => {
+  it('stay gone', () => {
+    expect(RETIRED.filter(held)).toEqual([]);
+  });
+
+  it('did not take the living ones with them', () => {
+    const alive = [
+      'connections.lastSynced',
+      'cloud.fieldToken',
+      'currency.current',
+      'currency.title',
+      'rates.refresh',
+      'rates.lastUpdated',
+    ];
+
+    expect(alive.filter((key) => !held(key))).toEqual([]);
+  });
+
+  it('leaves the settings key that only looks like one of them', () => {
+    const store = readFileSync('src/store/rates.ts', 'utf8');
+    const background = readFileSync(
+      'src/features/background/register.ts',
+      'utf8',
+    );
+
+    expect(store).toContain("'rates.mode'");
+    expect(background).toContain("'rates.mode'");
+  });
+});

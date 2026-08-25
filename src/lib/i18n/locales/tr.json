@@ -373,8 +373,6 @@
   "connections": {
     "empty": "Banka bağlantısı yok",
     "emptyHint": "API'si olan bir bankayı bağlayın, işlemler kendiliğinden gelsin.",
-    "manualTitle": "Kendi tuttuğunuz hesaplar",
-    "manualHint": "Nakit, bir kart, hiçbir bankanın bize göndermeyeceği her şey.",
     "banksTitle": "Banka bağlantıları",
     "hintMonobank": "api.monobank.ua adresinden alınan kişisel bir belirteç hesaplarınızı ve ekstrelerini okur.",
     "hintNotifications": "Bireyler için kamuya açık API yok. OSB bunun yerine bankanın kendi bildirimlerini okur.",
@@ -393,12 +391,7 @@
     "connected": "Bağlandı",
     "disconnect": "Bağlantıyı kes",
     "disconnectHint": "Hesaplar, kaydedilmiş her şeyle birlikte kalır. Yalnızca bağ kopar.",
-    "syncNow": "Şimdi eşitle",
-    "syncing": "Eşitleniyor…",
     "lastSynced": "Son olarak {{when}}",
-    "syncedNothing": "Yeni bir şey yok",
-    "syncedSome": "{{written}} kaydedildi, {{skipped}} zaten vardı",
-    "syncedUnlinked": "{{unlinked}} henüz bağlanmamış bir hesaba ait",
     "linkAccounts": "Hesaplar",
     "linkAccountsHint": "Her banka hesabının sizin hangi hesabınıza karşılık geldiğini gösterin. O zamana dek hiçbir şey kaydedilmez.",
     "linkedTo": "{{name}} ile bağlı",
@@ -413,12 +406,9 @@
     "errorRateLimited": "Banka bir mola istiyor. Bir dakika sonra deneyin.",
     "errorMalformed": "Banka okunamayan bir şeyle yanıt verdi",
     "errorUnsupported": "Bu bağlantı bunu yapamıyor",
-    "range": "Ne kadar geriye",
-    "rangeDays": "{{days}} gün",
     "manageHint": "Burada eklediğiniz bağlantı Bankalar bölümünde görünür; hesapları orada bağlanır ve eşitlenir.",
     "linked": "Hesap bağlandı",
     "linkFailed": "Bu hesap bağlanamadı",
-    "days": "gün",
     "loadAccounts": "Hesapları yükle",
     "banksTab": "Bankalar",
     "cryptosTab": "Kriptolar",
@@ -681,7 +671,6 @@
     "importExport": "İçe ve dışa aktarma",
     "connections": "Banka bağlantıları",
     "ai": "Asistan",
-    "aiKey": "Gemini API anahtarı",
     "about": "Hakkında",
     "version": "Sürüm",
     "faq": "Sık sorulanlar",
@@ -792,13 +781,6 @@
     "byCategory": "Kategoriye göre"
   },
   "rates": {
-    "title": "Döviz kurları",
-    "hint": "Başka para birimlerindeki tutarlar bunlarla çevrilir.",
-    "mode": "Güncelleme",
-    "modes": {
-      "manual": "Yalnızca istediğimde",
-      "daily": "Günde bir kez"
-    },
     "refresh": "Şimdi güncelle",
     "updated": "Döviz kurları güncellendi",
     "unavailable": "Döviz kurları güncellenemedi",
@@ -808,8 +790,6 @@
   "currency": {
     "title": "Para birimi",
     "current": "Şimdiki para birimi",
-    "choose": "Para birimi seçin",
-    "ratesTitle": "{{code}} karşısındaki kurlar",
     "noRates": "Henüz kur yok. Çevrimleri görmek için güncelleyin.",
     "kinds": {
       "fiat": "Para birimleri",
@@ -817,13 +797,6 @@
       "metal": "Metaller"
     },
     "noMetals": "Metal fiyatlarını görmek için bir anahtar ekleyin.",
-    "metalsKey": "metals-api.com anahtarı",
-    "metalsKeyHint": "Altın ve gümüş ücretli bir kaynak ister. Anahtar cihazın anahtar deposunda durur ama metals-api onu yalnızca istek adresinde kabul eder, yani kayıtlarına düşer. İptal edebileceğiniz bir anahtar kullanın.",
-    "currentHint": "Her şey bu para biriminde toplanır.",
-    "metalsCheck": "Anahtarı denetle",
-    "metalsKeyValid": "Anahtar çalışıyor — metal fiyatları kullanılabilir.",
-    "metalsKeyInvalid": "metals-api bu anahtarı reddetti.",
-    "refreshTitle": "Kur güncellemeleri",
     "modes": {
       "manual": "El ile",
       "daily": "Günlük",
@@ -1095,18 +1068,8 @@
     "posted_other": "{{count}} işlem yazıldı"
   },
   "cloud": {
-    "plannedHint": "Ekran, biçim otursun diye burada; henüz hiçbir şey eşitlenmiyor.",
-    "account": "Hesap",
-    "accountHint": "Bu cihazın dışında bir kopya tutmak için oturum açın.",
     "connect": "Bağlan",
     "backup": "Yedek",
-    "backupHint": "Veritabanının bir kopyası, canlı bir eşitleme değil.",
-    "autoBackup": "Kendiliğinden yedekle",
-    "autoBackupHint": "Günde bir kez, Wi-Fi üzerinden, uygulama açıkken.",
-    "neverBackedUp": "Hiç yedeklenmedi.",
-    "fieldUrl": "Sunucu adresi",
-    "fieldUser": "Kullanıcı adı",
-    "fieldPassword": "Parola",
     "fieldToken": "Erişim belirteci",
     "hintDropbox": "Dropbox App Console’da kendinize oluşturduğunuz bir belirteç. Yalnızca kendi klasörüne ulaşır.",
     "hintDrive": "Kendin oluşturduğun bir erişim jetonu. Yalnızca Drive’ın bu uygulama için tuttuğu klasöre ulaşır.",

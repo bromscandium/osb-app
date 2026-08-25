@@ -373,8 +373,6 @@
   "connections": {
     "empty": "Nincs bankkapcsolat",
     "emptyHint": "Köss össze egy API-val rendelkező bankot, és a tételek maguktól jönnek.",
-    "manualTitle": "Számlák, amiket te vezetsz",
-    "manualHint": "Készpénz, egy kártya, bármi, amit egy bank sem küld el nekünk.",
     "banksTitle": "Bankkapcsolatok",
     "hintMonobank": "Az api.monobank.ua személyes tokenje beolvassa a számláidat és a kivonataikat.",
     "hintNotifications": "Magánszemélyeknek nincs nyilvános API. Az OSB helyette a bank saját értesítéseit olvassa.",
@@ -393,12 +391,7 @@
     "connected": "Csatlakoztatva",
     "disconnect": "Leválasztás",
     "disconnectHint": "A számlák megmaradnak mindennel, ami már rögzült. Csak a kapcsolat szűnik meg.",
-    "syncNow": "Szinkronizálás most",
-    "syncing": "Szinkronizálás…",
     "lastSynced": "Legutóbb {{when}}",
-    "syncedNothing": "Semmi új",
-    "syncedSome": "Rögzítve {{written}}, már megvolt {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} olyan számlához tartozik, amely még nincs összekapcsolva",
     "linkAccounts": "Számlák",
     "linkAccountsHint": "Add meg, melyik saját számlád felel meg az egyes bankszámláknak. Addig semmi nem rögzül.",
     "linkedTo": "Összekapcsolva ezzel: {{name}}",
@@ -413,12 +406,9 @@
     "errorRateLimited": "A bank szünetet kér. Próbáld egy perc múlva.",
     "errorMalformed": "A bank olvashatatlan választ adott",
     "errorUnsupported": "Ezt a kapcsolat nem tudja",
-    "range": "Meddig visszamenőleg",
-    "rangeDays": "{{days}} nap",
     "manageHint": "Az itt hozzáadott kapcsolat a Bankok alatt jelenik meg, ahol a számlái összekapcsolódnak és szinkronizálódnak.",
     "linked": "Számla összekapcsolva",
     "linkFailed": "A számlát nem sikerült összekapcsolni",
-    "days": "nap",
     "loadAccounts": "Számlák betöltése",
     "banksTab": "Bankok",
     "cryptosTab": "Kriptók",
@@ -681,7 +671,6 @@
     "importExport": "Behozatal és kivitel",
     "connections": "Bankkapcsolatok",
     "ai": "Asszisztens",
-    "aiKey": "Gemini API-kulcs",
     "about": "Névjegy",
     "version": "Verzió",
     "faq": "Gyakori kérdések",
@@ -792,13 +781,6 @@
     "byCategory": "Kategória szerint"
   },
   "rates": {
-    "title": "Árfolyamok",
-    "hint": "A más pénznemben lévő összegeket ezekkel váltjuk át.",
-    "mode": "Frissítés",
-    "modes": {
-      "manual": "Csak ha kérem",
-      "daily": "Naponta egyszer"
-    },
     "refresh": "Frissítés most",
     "updated": "Az árfolyamok frissültek",
     "unavailable": "Az árfolyamokat nem sikerült frissíteni",
@@ -808,8 +790,6 @@
   "currency": {
     "title": "Pénznem",
     "current": "Jelenlegi pénznem",
-    "choose": "Válassz pénznemet",
-    "ratesTitle": "Árfolyamok ehhez: {{code}}",
     "noRates": "Még nincsenek árfolyamok. Frissítsd őket az átváltásokhoz.",
     "kinds": {
       "fiat": "Pénznemek",
@@ -817,13 +797,6 @@
       "metal": "Fémek"
     },
     "noMetals": "Adj meg egy kulcsot a fémárakhoz.",
-    "metalsKey": "metals-api.com kulcs",
-    "metalsKeyHint": "Az aranyhoz és ezüsthöz fizetős forrás kell. A kulcs az eszköz kulcstárolójában marad, de a metals-api csak a kérés címében fogadja el, így a naplóikba kerül. Olyan kulcsot használj, amit vissza tudsz vonni.",
-    "currentHint": "Minden ebben a pénznemben adódik össze.",
-    "metalsCheck": "Kulcs ellenőrzése",
-    "metalsKeyValid": "A kulcs működik — a fémárak elérhetők.",
-    "metalsKeyInvalid": "A metals-api elutasította ezt a kulcsot.",
-    "refreshTitle": "Árfolyamfrissítés",
     "modes": {
       "manual": "Kézi",
       "daily": "Napi",
@@ -1095,18 +1068,8 @@
     "posted_other": "{{count}} tétel rögzítve"
   },
   "cloud": {
-    "plannedHint": "A képernyő azért van itt, hogy a forma megálljon; még semmi sem szinkronizál.",
-    "account": "Fiók",
-    "accountHint": "Jelentkezz be, hogy legyen másolat ezen az eszközön kívül is.",
     "connect": "Csatlakozás",
     "backup": "Mentés",
-    "backupHint": "Az adatbázis másolata, nem élő szinkronizálás.",
-    "autoBackup": "Mentsen automatikusan",
-    "autoBackupHint": "Naponta egyszer, Wi-Fin, amikor az alkalmazás nyitva van.",
-    "neverBackedUp": "Még sosem készült mentés.",
-    "fieldUrl": "Kiszolgáló címe",
-    "fieldUser": "Felhasználónév",
-    "fieldPassword": "Jelszó",
     "fieldToken": "Hozzáférési token",
     "hintDropbox": "Egy token, amit magadnak hozol létre a Dropbox App Console-ban. Csak a saját mappáját éri el.",
     "hintDrive": "Egy hozzáférési token, amit magadnak hozol létre. Csak ahhoz a mappához fér hozzá, amelyet a Drive ehhez az alkalmazáshoz tart fenn.",

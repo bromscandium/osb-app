@@ -373,8 +373,6 @@
   "connections": {
     "empty": "Inga bankkopplingar",
     "emptyHint": "Koppla en bank med API så hämtas transaktionerna av sig själva.",
-    "manualTitle": "Konton du sköter själv",
-    "manualHint": "Kontanter, ett kort, allt som ingen bank skickar oss.",
     "banksTitle": "Bankkopplingar",
     "hintMonobank": "En personlig token från api.monobank.ua läser dina konton och deras kontoutdrag.",
     "hintNotifications": "Inget publikt API för privatpersoner. OSB läser i stället bankens egna aviseringar.",
@@ -393,12 +391,7 @@
     "connected": "Ansluten",
     "disconnect": "Koppla från",
     "disconnectHint": "Kontona blir kvar, med allt som redan är bokfört. Bara kopplingen försvinner.",
-    "syncNow": "Synka nu",
-    "syncing": "Synkar…",
     "lastSynced": "Senast {{when}}",
-    "syncedNothing": "Inget nytt",
-    "syncedSome": "{{written}} bokförda, {{skipped}} fanns redan",
-    "syncedUnlinked": "{{unlinked}} hör till ett konto som ännu inte är kopplat",
     "linkAccounts": "Konton",
     "linkAccountsHint": "Peka ut vilket av dina konton varje bankkonto motsvarar. Innan dess bokförs ingenting.",
     "linkedTo": "Kopplat till {{name}}",
@@ -413,12 +406,9 @@
     "errorRateLimited": "Banken ber om en paus. Försök om en minut.",
     "errorMalformed": "Banken svarade med något oläsligt",
     "errorUnsupported": "Den här anslutningen klarar inte det",
-    "range": "Hur långt tillbaka",
-    "rangeDays": "{{days}} dagar",
     "manageHint": "En anslutning du lägger till här dyker upp under Banker, där dess konton kopplas och synkas.",
     "linked": "Kontot kopplat",
     "linkFailed": "Det gick inte att koppla kontot",
-    "days": "dagar",
     "loadAccounts": "Ladda konton",
     "banksTab": "Banker",
     "cryptosTab": "Kryptovalutor",
@@ -681,7 +671,6 @@
     "importExport": "Import och export",
     "connections": "Bankkopplingar",
     "ai": "Assistent",
-    "aiKey": "Gemini API-nyckel",
     "about": "Om",
     "version": "Version",
     "faq": "Vanliga frågor",
@@ -792,13 +781,6 @@
     "byCategory": "Efter kategori"
   },
   "rates": {
-    "title": "Växelkurser",
-    "hint": "Belopp i andra valutor räknas om med de här.",
-    "mode": "Uppdatering",
-    "modes": {
-      "manual": "Bara när jag ber om det",
-      "daily": "En gång om dagen"
-    },
     "refresh": "Uppdatera nu",
     "updated": "Växelkurserna uppdaterade",
     "unavailable": "Växelkurserna kunde inte uppdateras",
@@ -808,8 +790,6 @@
   "currency": {
     "title": "Valuta",
     "current": "Nuvarande valuta",
-    "choose": "Välj valuta",
-    "ratesTitle": "Kurser mot {{code}}",
     "noRates": "Inga kurser ännu. Uppdatera dem för att se omräkningar.",
     "kinds": {
       "fiat": "Valutor",
@@ -817,13 +797,6 @@
       "metal": "Metaller"
     },
     "noMetals": "Lägg till en nyckel för att se metallpriser.",
-    "metalsKey": "metals-api.com-nyckel",
-    "metalsKeyHint": "Guld och silver kräver en betald källa. Nyckeln ligger i enhetens nyckelförvar, men metals-api tar bara emot den i förfrågans adress, så den hamnar i deras loggar. Använd en nyckel du kan återkalla.",
-    "currentHint": "Allt summeras i den här valutan.",
-    "metalsCheck": "Kontrollera nyckeln",
-    "metalsKeyValid": "Nyckeln fungerar — metallpriserna är tillgängliga.",
-    "metalsKeyInvalid": "metals-api avvisade den här nyckeln.",
-    "refreshTitle": "Valutakurser",
     "modes": {
       "manual": "Manuellt",
       "daily": "Dagligen",
@@ -1095,18 +1068,8 @@
     "posted_other": "{{count}} transaktioner bokförda"
   },
   "cloud": {
-    "plannedHint": "Skärmen finns här för att formen ska sitta; inget synkas ännu.",
-    "account": "Konto",
-    "accountHint": "Logga in för att ha en kopia utanför den här enheten.",
     "connect": "Anslut",
     "backup": "Säkerhetskopia",
-    "backupHint": "En kopia av databasen, inte en levande synkning.",
-    "autoBackup": "Säkerhetskopiera automatiskt",
-    "autoBackupHint": "En gång om dagen, över wifi, när appen är öppen.",
-    "neverBackedUp": "Aldrig säkerhetskopierad.",
-    "fieldUrl": "Serveradress",
-    "fieldUser": "Användarnamn",
-    "fieldPassword": "Lösenord",
     "fieldToken": "Åtkomsttoken",
     "hintDropbox": "En token du skapar åt dig själv i Dropbox App Console. Den når bara sin egen mapp.",
     "hintDrive": "En åtkomsttoken du skapar själv. Den når bara mappen som Drive håller för den här appen.",

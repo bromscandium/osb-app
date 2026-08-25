@@ -383,8 +383,6 @@
   "connections": {
     "empty": "Žiadne bankové prepojenia",
     "emptyHint": "Prepojte banku s API a transakcie sa budú sťahovať samy.",
-    "manualTitle": "Účty, ktoré vediete sami",
-    "manualHint": "Hotovosť, karta, čokoľvek, čo nám žiadna banka nepošle.",
     "banksTitle": "Bankové prepojenia",
     "hintMonobank": "Osobný token z api.monobank.ua číta vaše účty a ich výpisy.",
     "hintNotifications": "Pre fyzické osoby žiadne verejné API neexistuje. OSB namiesto toho číta oznámenia samotnej banky.",
@@ -403,12 +401,7 @@
     "connected": "Pripojené",
     "disconnect": "Odpojiť",
     "disconnectHint": "Účty zostanú aj so všetkým, čo je už zapísané. Zmizne len prepojenie.",
-    "syncNow": "Synchronizovať",
-    "syncing": "Synchronizujem…",
     "lastSynced": "Naposledy {{when}}",
-    "syncedNothing": "Nič nové",
-    "syncedSome": "Zapísané {{written}}, už bolo {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} patrí k účtu, ktorý ešte nie je prepojený",
     "linkAccounts": "Účty",
     "linkAccountsHint": "Určte, ktorému vášmu účtu zodpovedá každý bankový. Dovtedy sa nič nezapisuje.",
     "linkedTo": "Prepojené s {{name}}",
@@ -423,12 +416,9 @@
     "errorRateLimited": "Banka žiada o prestávku. Skúste o minútu.",
     "errorMalformed": "Banka odpovedala niečím nečitateľným",
     "errorUnsupported": "Toto pripojenie to nevie",
-    "range": "Ako ďaleko dozadu",
-    "rangeDays": "{{days}} dní",
     "manageHint": "Pripojenie pridané tu sa objaví v sekcii Banky, kde sa prepoja jeho účty a synchronizuje.",
     "linked": "Účet prepojený",
     "linkFailed": "Účet sa nepodarilo prepojiť",
-    "days": "dní",
     "loadAccounts": "Načítať účty",
     "banksTab": "Banky",
     "cryptosTab": "Kryptomeny",
@@ -699,7 +689,6 @@
     "importExport": "Import a export",
     "connections": "Bankové prepojenia",
     "ai": "Asistent",
-    "aiKey": "Kľúč API Gemini",
     "about": "O aplikácii",
     "version": "Verzia",
     "faq": "Časté otázky",
@@ -812,13 +801,6 @@
     "byCategory": "Podľa kategórií"
   },
   "rates": {
-    "title": "Kurzy mien",
-    "hint": "Sumy v iných menách sa prepočítavajú podľa nich.",
-    "mode": "Aktualizácie",
-    "modes": {
-      "manual": "Len na požiadanie",
-      "daily": "Raz denne"
-    },
     "refresh": "Aktualizovať teraz",
     "updated": "Kurzy mien aktualizované",
     "unavailable": "Kurzy mien sa nepodarilo aktualizovať",
@@ -828,8 +810,6 @@
   "currency": {
     "title": "Mena",
     "current": "Súčasná mena",
-    "choose": "Vyberte menu",
-    "ratesTitle": "Kurzy voči {{code}}",
     "noRates": "Zatiaľ žiadne kurzy. Aktualizujte ich a uvidíte prepočty.",
     "kinds": {
       "fiat": "Meny",
@@ -837,13 +817,6 @@
       "metal": "Kovy"
     },
     "noMetals": "Pridajte kľúč a uvidíte ceny kovov.",
-    "metalsKey": "Kľúč metals-api.com",
-    "metalsKeyHint": "Zlato a striebro potrebujú platený zdroj. Kľúč zostáva v úložisku kľúčov zariadenia, ale metals-api ho prijíma len v adrese požiadavky, takže sa dostane do ich záznamov. Použite kľúč, ktorý viete zneplatniť.",
-    "currentHint": "Všetko sa spočítava v tejto mene.",
-    "metalsCheck": "Overiť kľúč",
-    "metalsKeyValid": "Kľúč funguje — ceny kovov sú dostupné.",
-    "metalsKeyInvalid": "metals-api tento kľúč odmietlo.",
-    "refreshTitle": "Aktualizácia kurzov",
     "modes": {
       "manual": "Ručne",
       "daily": "Denný",
@@ -1119,18 +1092,8 @@
     "posted_other": "Zapísaných {{count}} transakcií"
   },
   "cloud": {
-    "plannedHint": "Obrazovka tu je, aby bol tvar hotový; zatiaľ sa nič nesynchronizuje.",
-    "account": "Účet",
-    "accountHint": "Prihláste sa a majte kópiu mimo tohto zariadenia.",
     "connect": "Pripojiť",
     "backup": "Záloha",
-    "backupHint": "Kópia databázy, nie živá synchronizácia.",
-    "autoBackup": "Zálohovať automaticky",
-    "autoBackupHint": "Raz denne, cez Wi-Fi, keď je aplikácia otvorená.",
-    "neverBackedUp": "Nikdy nezálohované.",
-    "fieldUrl": "Adresa servera",
-    "fieldUser": "Používateľské meno",
-    "fieldPassword": "Heslo",
     "fieldToken": "Prístupový token",
     "hintDropbox": "Token, ktorý si vytvoríte v Dropbox App Console. Dosiahne len na vlastný priečinok.",
     "hintDrive": "Prístupový token, ktorý si vygeneruješ sám. Dosiahne len na priečinok, ktorý pre túto aplikáciu vedie Drive.",

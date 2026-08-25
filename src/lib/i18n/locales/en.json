@@ -373,8 +373,6 @@
   "connections": {
     "empty": "No bank connections",
     "emptyHint": "Connect a bank that offers an API to sync transactions automatically.",
-    "manualTitle": "Accounts you keep yourself",
-    "manualHint": "Cash, a card, anything no bank will send us.",
     "banksTitle": "Bank connections",
     "hintMonobank": "A personal token from api.monobank.ua reads your accounts and their statements.",
     "hintNotifications": "No public API for individuals. OSB reads the bank's own notifications instead.",
@@ -393,12 +391,7 @@
     "connected": "Connected",
     "disconnect": "Disconnect",
     "disconnectHint": "The accounts stay, along with everything already recorded. Only the link goes.",
-    "syncNow": "Sync now",
-    "syncing": "Syncing…",
     "lastSynced": "Last synced {{when}}",
-    "syncedNothing": "Nothing new",
-    "syncedSome": "Recorded {{written}}, already had {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} belong to an account that is not linked yet",
     "linkAccounts": "Accounts",
     "linkAccountsHint": "Point each account the bank reports at one of yours. Nothing is recorded until you do.",
     "linkedTo": "Linked to {{name}}",
@@ -413,12 +406,9 @@
     "errorRateLimited": "The bank is asking for a pause. Try again in a minute.",
     "errorMalformed": "The bank replied with something unreadable",
     "errorUnsupported": "This connection cannot do that",
-    "range": "How far back",
-    "rangeDays": "{{days}} days",
     "manageHint": "A connection you add here appears under Banks, where its accounts are linked and synced.",
     "linked": "Account linked",
     "linkFailed": "Could not link this account",
-    "days": "days",
     "loadAccounts": "Load accounts",
     "banksTab": "Banks",
     "cryptosTab": "Cryptos",
@@ -681,7 +671,6 @@
     "importExport": "Import and export",
     "connections": "Bank connections",
     "ai": "Assistant",
-    "aiKey": "Gemini API key",
     "about": "About",
     "version": "Version",
     "faq": "FAQ",
@@ -792,13 +781,6 @@
     "byCategory": "By category"
   },
   "rates": {
-    "title": "Exchange rates",
-    "hint": "Amounts in other currencies are converted with these.",
-    "mode": "Updates",
-    "modes": {
-      "manual": "Only when I ask",
-      "daily": "Once a day"
-    },
     "refresh": "Update now",
     "updated": "Exchange rates updated",
     "unavailable": "Could not update exchange rates",
@@ -808,8 +790,6 @@
   "currency": {
     "title": "Currency",
     "current": "Current currency",
-    "choose": "Choose currency",
-    "ratesTitle": "Rates against {{code}}",
     "noRates": "No rates yet. Update them to see conversions.",
     "kinds": {
       "fiat": "Currencies",
@@ -817,13 +797,6 @@
       "metal": "Metals"
     },
     "noMetals": "Add a key to see metal prices.",
-    "metalsKey": "metals-api.com key",
-    "metalsKeyHint": "Gold and silver need a paid source. The key is kept in this device’s keystore, but metals-api accepts it only in the request URL, so it reaches their logs. Use a key you can revoke.",
-    "currentHint": "Everything is totalled in this currency.",
-    "metalsCheck": "Check key",
-    "metalsKeyValid": "Key works — metal prices are available.",
-    "metalsKeyInvalid": "metals-api rejected this key.",
-    "refreshTitle": "Rate updates",
     "modes": {
       "manual": "By hand",
       "daily": "Daily",
@@ -1095,18 +1068,8 @@
     "posted_other": "{{count}} transactions written"
   },
   "cloud": {
-    "plannedHint": "The screen is here so the shape is settled; nothing syncs yet.",
-    "account": "Account",
-    "accountHint": "Sign in to keep a copy off this device.",
     "connect": "Connect",
     "backup": "Backup",
-    "backupHint": "A copy of the database, not a live sync.",
-    "autoBackup": "Back up automatically",
-    "autoBackupHint": "Once a day, over Wi-Fi, when the app is open.",
-    "neverBackedUp": "Never backed up.",
-    "fieldUrl": "Server address",
-    "fieldUser": "Username",
-    "fieldPassword": "Password",
     "fieldToken": "Access token",
     "hintDropbox": "A token you generate for yourself in the Dropbox App Console. It only reaches the app folder.",
     "hintDrive": "An access token you generate for yourself. It only reaches the folder Drive keeps for this app.",

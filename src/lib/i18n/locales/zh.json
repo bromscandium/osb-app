@@ -368,8 +368,6 @@
   "connections": {
     "empty": "没有银行连接",
     "emptyHint": "接上有 API 的银行，交易就会自己进来。",
-    "manualTitle": "你自己记的账户",
-    "manualHint": "现金、一张卡，凡是银行不会发给我们的。",
     "banksTitle": "银行连接",
     "hintMonobank": "来自 api.monobank.ua 的个人令牌可读取你的账户及其对账单。",
     "hintNotifications": "没有面向个人的公开 API。OSB 改为读取银行自己的通知。",
@@ -388,12 +386,7 @@
     "connected": "已连接",
     "disconnect": "断开",
     "disconnectHint": "账户会保留，已记录的一切也在。消失的只是这条关联。",
-    "syncNow": "立即同步",
-    "syncing": "正在同步…",
     "lastSynced": "上次 {{when}}",
-    "syncedNothing": "没有新内容",
-    "syncedSome": "已记录 {{written}} 笔，原有 {{skipped}} 笔",
-    "syncedUnlinked": "有 {{unlinked}} 笔属于尚未关联的账户",
     "linkAccounts": "账户",
     "linkAccountsHint": "指明每个银行账户对应你的哪个账户。在此之前不会记录任何内容。",
     "linkedTo": "已关联到 {{name}}",
@@ -408,12 +401,9 @@
     "errorRateLimited": "银行要求稍候。请一分钟后再试。",
     "errorMalformed": "银行返回了无法读取的内容",
     "errorUnsupported": "这条连接做不到这一点",
-    "range": "回溯多久",
-    "rangeDays": "{{days}} 天",
     "manageHint": "在这里添加的连接会出现在“银行”中，在那里关联账户并进行同步。",
     "linked": "账户已关联",
     "linkFailed": "无法关联此账户",
-    "days": "天",
     "loadAccounts": "加载账户",
     "banksTab": "银行",
     "cryptosTab": "加密货币",
@@ -672,7 +662,6 @@
     "importExport": "导入与导出",
     "connections": "银行连接",
     "ai": "助手",
-    "aiKey": "Gemini API 密钥",
     "about": "关于",
     "version": "版本",
     "faq": "常见问题",
@@ -782,13 +771,6 @@
     "byCategory": "按类别"
   },
   "rates": {
-    "title": "汇率",
-    "hint": "其他货币的金额用这些汇率换算。",
-    "mode": "更新",
-    "modes": {
-      "manual": "只在我要求时",
-      "daily": "每天一次"
-    },
     "refresh": "立即更新",
     "updated": "汇率已更新",
     "unavailable": "无法更新汇率",
@@ -798,8 +780,6 @@
   "currency": {
     "title": "货币",
     "current": "当前货币",
-    "choose": "选择货币",
-    "ratesTitle": "相对 {{code}} 的汇率",
     "noRates": "还没有汇率。更新之后就能看到换算。",
     "kinds": {
       "fiat": "货币",
@@ -807,13 +787,6 @@
       "metal": "贵金属"
     },
     "noMetals": "填入密钥才能看到贵金属价格。",
-    "metalsKey": "metals-api.com 密钥",
-    "metalsKeyHint": "黄金和白银需要付费数据源。密钥放在设备的密钥库里，但 metals-api 只接受写在请求地址里，所以它会进到对方的日志。请用一个你能吊销的密钥。",
-    "currentHint": "一切都以这个货币汇总。",
-    "metalsCheck": "检查密钥",
-    "metalsKeyValid": "密钥可用——能取到贵金属价格。",
-    "metalsKeyInvalid": "metals-api 拒绝了这个密钥。",
-    "refreshTitle": "汇率更新",
     "modes": {
       "manual": "手动",
       "daily": "每天",
@@ -1083,18 +1056,8 @@
     "posted_other": "写下了 {{count}} 笔交易"
   },
   "cloud": {
-    "plannedHint": "这个页面是为了把形态定下来；目前还不同步任何东西。",
-    "account": "账号",
-    "accountHint": "登录后可以在这台设备之外留一份副本。",
     "connect": "连接",
     "backup": "备份",
-    "backupHint": "数据库的一份副本，不是实时同步。",
-    "autoBackup": "自动备份",
-    "autoBackupHint": "每天一次，走 Wi-Fi，在应用打开时。",
-    "neverBackedUp": "从未备份。",
-    "fieldUrl": "服务器地址",
-    "fieldUser": "用户名",
-    "fieldPassword": "密码",
     "fieldToken": "访问令牌",
     "hintDropbox": "你在 Dropbox App Console 中自行生成的令牌。它只能触及自己的文件夹。",
     "hintDrive": "你自己生成的访问令牌。它只能访问 Drive 为此应用保留的文件夹。",

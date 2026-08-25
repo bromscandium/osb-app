@@ -368,8 +368,6 @@
   "connections": {
     "empty": "Không có kết nối ngân hàng",
     "emptyHint": "Kết nối một ngân hàng có API để giao dịch tự về.",
-    "manualTitle": "Tài khoản bạn tự giữ",
-    "manualHint": "Tiền mặt, một cái thẻ, mọi thứ không ngân hàng nào gửi cho ta.",
     "banksTitle": "Kết nối ngân hàng",
     "hintMonobank": "Một token cá nhân từ api.monobank.ua đọc các tài khoản và sao kê của bạn.",
     "hintNotifications": "Không có API công khai cho cá nhân. Thay vào đó OSB đọc chính thông báo của ngân hàng.",
@@ -388,12 +386,7 @@
     "connected": "Đã kết nối",
     "disconnect": "Ngắt kết nối",
     "disconnectHint": "Các tài khoản vẫn còn, cùng mọi thứ đã ghi. Chỉ mối liên kết là mất.",
-    "syncNow": "Đồng bộ ngay",
-    "syncing": "Đang đồng bộ…",
     "lastSynced": "Lần cuối {{when}}",
-    "syncedNothing": "Không có gì mới",
-    "syncedSome": "Đã ghi {{written}}, đã có sẵn {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} thuộc về tài khoản chưa được liên kết",
     "linkAccounts": "Tài khoản",
     "linkAccountsHint": "Chỉ ra mỗi tài khoản ngân hàng ứng với tài khoản nào của bạn. Trước đó không có gì được ghi.",
     "linkedTo": "Đã liên kết với {{name}}",
@@ -408,12 +401,9 @@
     "errorRateLimited": "Ngân hàng xin tạm dừng. Thử lại sau một phút.",
     "errorMalformed": "Ngân hàng trả lời bằng thứ không đọc được",
     "errorUnsupported": "Kết nối này không làm được điều đó",
-    "range": "Lùi lại bao xa",
-    "rangeDays": "{{days}} ngày",
     "manageHint": "Kết nối bạn thêm ở đây sẽ xuất hiện trong mục Ngân hàng, nơi các tài khoản của nó được liên kết và đồng bộ.",
     "linked": "Đã liên kết tài khoản",
     "linkFailed": "Không thể liên kết tài khoản này",
-    "days": "ngày",
     "loadAccounts": "Tải tài khoản",
     "banksTab": "Ngân hàng",
     "cryptosTab": "Tiền mã hóa",
@@ -672,7 +662,6 @@
     "importExport": "Nhập và xuất",
     "connections": "Kết nối ngân hàng",
     "ai": "Trợ lý",
-    "aiKey": "Khoá API Gemini",
     "about": "Giới thiệu",
     "version": "Phiên bản",
     "faq": "Câu hỏi thường gặp",
@@ -782,13 +771,6 @@
     "byCategory": "Theo danh mục"
   },
   "rates": {
-    "title": "Tỷ giá",
-    "hint": "Số tiền ở tiền tệ khác được quy đổi bằng các tỷ giá này.",
-    "mode": "Cập nhật",
-    "modes": {
-      "manual": "Chỉ khi tôi yêu cầu",
-      "daily": "Mỗi ngày một lần"
-    },
     "refresh": "Cập nhật ngay",
     "updated": "Đã cập nhật tỷ giá",
     "unavailable": "Không cập nhật được tỷ giá",
@@ -798,8 +780,6 @@
   "currency": {
     "title": "Tiền tệ",
     "current": "Tiền tệ hiện tại",
-    "choose": "Chọn tiền tệ",
-    "ratesTitle": "Tỷ giá so với {{code}}",
     "noRates": "Chưa có tỷ giá nào. Hãy cập nhật để thấy phần quy đổi.",
     "kinds": {
       "fiat": "Tiền tệ",
@@ -807,13 +787,6 @@
       "metal": "Kim loại"
     },
     "noMetals": "Thêm một khoá để thấy giá kim loại.",
-    "metalsKey": "Khoá metals-api.com",
-    "metalsKeyHint": "Vàng và bạc cần nguồn trả phí. Khoá nằm trong kho khoá của máy, nhưng metals-api chỉ nhận nó trong địa chỉ yêu cầu, nên nó lọt vào nhật ký của họ. Hãy dùng khoá mà bạn thu hồi được.",
-    "currentHint": "Mọi thứ đều được cộng theo tiền tệ này.",
-    "metalsCheck": "Kiểm tra khoá",
-    "metalsKeyValid": "Khoá dùng được — đã lấy được giá kim loại.",
-    "metalsKeyInvalid": "metals-api từ chối khoá này.",
-    "refreshTitle": "Cập nhật tỷ giá",
     "modes": {
       "manual": "Thủ công",
       "daily": "Hàng ngày",
@@ -1083,18 +1056,8 @@
     "posted_other": "Đã ghi {{count}} giao dịch"
   },
   "cloud": {
-    "plannedHint": "Màn hình này có ở đây để chốt hình hài; chưa có gì được đồng bộ.",
-    "account": "Tài khoản",
-    "accountHint": "Đăng nhập để giữ một bản sao ngoài máy này.",
     "connect": "Kết nối",
     "backup": "Sao lưu",
-    "backupHint": "Một bản sao của cơ sở dữ liệu, không phải đồng bộ trực tiếp.",
-    "autoBackup": "Sao lưu tự động",
-    "autoBackupHint": "Mỗi ngày một lần, qua Wi-Fi, khi ứng dụng đang mở.",
-    "neverBackedUp": "Chưa sao lưu lần nào.",
-    "fieldUrl": "Địa chỉ máy chủ",
-    "fieldUser": "Tên đăng nhập",
-    "fieldPassword": "Mật khẩu",
     "fieldToken": "Token truy cập",
     "hintDropbox": "Một token bạn tự tạo trong Dropbox App Console. Nó chỉ chạm tới thư mục của chính nó.",
     "hintDrive": "Mã truy cập bạn tự tạo. Nó chỉ tới được thư mục mà Drive giữ cho ứng dụng này.",

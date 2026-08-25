@@ -378,8 +378,6 @@
   "connections": {
     "empty": "Sin conexiones bancarias",
     "emptyHint": "Conecta un banco con API para sincronizar movimientos automáticamente.",
-    "manualTitle": "Cuentas que llevas tú",
-    "manualHint": "Efectivo, una tarjeta, cualquier cosa que ningún banco nos envíe.",
     "banksTitle": "Conexiones bancarias",
     "hintMonobank": "Un token personal de api.monobank.ua lee tus cuentas y sus extractos.",
     "hintNotifications": "No hay API pública para particulares. OSB lee en su lugar las notificaciones del propio banco.",
@@ -398,12 +396,7 @@
     "connected": "Conectado",
     "disconnect": "Desconectar",
     "disconnectHint": "Las cuentas se quedan, con todo lo ya registrado. Solo se va el vínculo.",
-    "syncNow": "Sincronizar ahora",
-    "syncing": "Sincronizando…",
     "lastSynced": "Última vez {{when}}",
-    "syncedNothing": "Nada nuevo",
-    "syncedSome": "Registrados {{written}}, ya había {{skipped}}",
-    "syncedUnlinked": "{{unlinked}} pertenecen a una cuenta que aún no está vinculada",
     "linkAccounts": "Cuentas",
     "linkAccountsHint": "Indica a cuál de tus cuentas corresponde cada una del banco. Hasta entonces no se registra nada.",
     "linkedTo": "Vinculada a {{name}}",
@@ -418,12 +411,9 @@
     "errorRateLimited": "El banco pide una pausa. Inténtalo en un minuto.",
     "errorMalformed": "El banco respondió con algo ilegible",
     "errorUnsupported": "Esta conexión no puede hacer eso",
-    "range": "Hasta cuándo atrás",
-    "rangeDays": "{{days}} días",
     "manageHint": "Una conexión añadida aquí aparece en Bancos, donde se vinculan y sincronizan sus cuentas.",
     "linked": "Cuenta vinculada",
     "linkFailed": "No se pudo vincular esta cuenta",
-    "days": "días",
     "loadAccounts": "Cargar cuentas",
     "banksTab": "Bancos",
     "cryptosTab": "Criptomonedas",
@@ -690,7 +680,6 @@
     "importExport": "Importar y exportar",
     "connections": "Conexiones bancarias",
     "ai": "Asistente",
-    "aiKey": "Clave de la API de Gemini",
     "about": "Acerca de",
     "version": "Versión",
     "faq": "Preguntas frecuentes",
@@ -802,13 +791,6 @@
     "byCategory": "Por categoría"
   },
   "rates": {
-    "title": "Tipos de cambio",
-    "hint": "Los importes en otras monedas se convierten con estos.",
-    "mode": "Actualización",
-    "modes": {
-      "manual": "Solo cuando lo pida",
-      "daily": "Una vez al día"
-    },
     "refresh": "Actualizar ahora",
     "updated": "Tipos de cambio actualizados",
     "unavailable": "No se pudieron actualizar los tipos de cambio",
@@ -818,8 +800,6 @@
   "currency": {
     "title": "Moneda",
     "current": "Moneda actual",
-    "choose": "Elegir moneda",
-    "ratesTitle": "Tipos frente a {{code}}",
     "noRates": "Todavía no hay tipos. Actualízalos para ver las conversiones.",
     "kinds": {
       "fiat": "Monedas",
@@ -827,13 +807,6 @@
       "metal": "Metales"
     },
     "noMetals": "Añade una clave para ver los precios de los metales.",
-    "metalsKey": "Clave de metals-api.com",
-    "metalsKeyHint": "El oro y la plata necesitan una fuente de pago. La clave se guarda en el almacén del dispositivo, pero metals-api solo la acepta en la URL de la petición, así que llega a sus registros. Usa una clave que puedas revocar.",
-    "currentHint": "Todo se totaliza en esta moneda.",
-    "metalsCheck": "Comprobar la clave",
-    "metalsKeyValid": "La clave funciona: los precios de los metales están disponibles.",
-    "metalsKeyInvalid": "metals-api rechazó esta clave.",
-    "refreshTitle": "Actualización de tipos de cambio",
     "modes": {
       "manual": "Manual",
       "daily": "Diario",
@@ -1107,18 +1080,8 @@
     "posted_other": "{{count}} movimientos escritos"
   },
   "cloud": {
-    "plannedHint": "La pantalla está aquí para fijar la forma; todavía no se sincroniza nada.",
-    "account": "Cuenta",
-    "accountHint": "Inicia sesión para guardar una copia fuera de este dispositivo.",
     "connect": "Conectar",
     "backup": "Copia de seguridad",
-    "backupHint": "Una copia de la base de datos, no una sincronización en vivo.",
-    "autoBackup": "Copiar automáticamente",
-    "autoBackupHint": "Una vez al día, por Wi-Fi, con la aplicación abierta.",
-    "neverBackedUp": "Nunca se ha copiado.",
-    "fieldUrl": "Dirección del servidor",
-    "fieldUser": "Usuario",
-    "fieldPassword": "Contraseña",
     "fieldToken": "Token de acceso",
     "hintDropbox": "Un token que te generas en la App Console de Dropbox. Solo alcanza su propia carpeta.",
     "hintDrive": "Un token de acceso que generas tú mismo. Solo llega a la carpeta que Drive guarda para esta app.",

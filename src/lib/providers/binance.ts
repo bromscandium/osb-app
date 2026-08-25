@@ -206,7 +206,6 @@ export const transferWindows = (range: DateRange): DateRange[] => {
 export const binance: AccountProvider = {
   id: BINANCE_ID,
   displayName: 'Binance',
-  capabilities: ['balances', 'transactions'],
   fields: [
     { id: 'key', labelKey: 'connections.fieldKey', secret: false },
     { id: 'secret', labelKey: 'connections.fieldSecret', secret: true },
