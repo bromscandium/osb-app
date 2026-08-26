@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { HelpButton } from '@/features/help/components/HelpButton';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -25,6 +26,7 @@ const DataScreen = () => {
     <DrawerScreen
       padded={false}
       title={t('data.title')}
+      action={<HelpButton section="data" from="/storage" />}
       headerBelow={
         <Segmented
           value={view}

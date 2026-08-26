@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { HelpButton } from '@/features/help/components/HelpButton';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
@@ -74,6 +75,7 @@ const ReportsScreen = () => {
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('reports'))}
+      action={<HelpButton section="reports" from="/reports" />}
       headerBelow={
         <Stack gap="inline">
           <Segmented

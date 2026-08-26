@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { HelpButton } from '@/features/help/components/HelpButton';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -66,7 +67,11 @@ const SecurityScreen = () => {
   const toggles = securityToggles(settings, biometrics);
 
   return (
-    <DrawerScreen scroll title={t('settings.security')}>
+    <DrawerScreen
+      scroll
+      title={t('settings.security')}
+      action={<HelpButton section="security" from="/security" />}
+    >
       <SecretPrompt
         visible={removing}
         title={t('security.removeTitle')}

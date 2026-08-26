@@ -1,4 +1,5 @@
 import { useLiveQuery } from '@/lib/db/live';
+import { HelpButton } from '@/features/help/components/HelpButton';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -72,6 +73,7 @@ const RecurringScreen = () => {
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('recurring'))}
+      action={<HelpButton section="rhythm" from="/recurring" />}
     >
       {rows.length === 0 ? (
         <EmptyState
