@@ -77,13 +77,6 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
       article('data', 'import', 'ArrowDownLeft'),
       article('data', 'formats', 'FileText'),
       article('data', 'sealed', 'KeyRound'),
-    ],
-  },
-  {
-    id: 'cloud',
-    icon: 'Cloud',
-    title: 'settings.cloud',
-    articles: [
       article('cloud', 'what', 'ArrowUpRight'),
       article('cloud', 'services', 'Cloud'),
       article('cloud', 'auto', 'RefreshCw'),
@@ -102,7 +95,7 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
   {
     id: 'notices',
     icon: 'Landmark',
-    title: 'notices.title',
+    title: 'tabs.banks',
     articles: [
       article('notices', 'banks', 'Landmark'),
       article('notices', 'monobank', 'Monobank'),
