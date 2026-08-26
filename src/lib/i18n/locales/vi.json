@@ -378,6 +378,7 @@
     "banksTitle": "Kết nối ngân hàng",
     "hintMonobank": "Một token cá nhân từ api.monobank.ua đọc các tài khoản và sao kê của bạn.",
     "hintNotifications": "Không có API công khai cho cá nhân. Thay vào đó OSB đọc chính thông báo của ngân hàng.",
+    "readsNotices": "Đọc thông báo",
     "hintBinance": "Khoá và mã bí mật chỉ đọc cho thấy số dư, tiền nạp và tiền rút.",
     "hintCoinbase": "Coinbase ký mọi yêu cầu bằng một dạng khoá mà OSB chưa tạo được. Hãy nhập bằng tay.",
     "accessApi": "Kết nối trực tiếp",

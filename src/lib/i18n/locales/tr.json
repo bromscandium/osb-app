@@ -383,6 +383,7 @@
     "banksTitle": "Banka bağlantıları",
     "hintMonobank": "api.monobank.ua adresinden alınan kişisel bir belirteç hesaplarınızı ve ekstrelerini okur.",
     "hintNotifications": "Bireyler için kamuya açık API yok. OSB bunun yerine bankanın kendi bildirimlerini okur.",
+    "readsNotices": "Bildirimleri okur",
     "hintBinance": "Yalnızca okuma yetkili bir anahtar ve gizli anahtar bakiyeleri, yatırma ve çekme işlemlerini gösterir.",
     "hintCoinbase": "Coinbase her isteği OSB’nin henüz üretemediği bir anahtar biçimiyle imzalıyor. Elle ekleyin.",
     "accessApi": "Doğrudan bağlantı",

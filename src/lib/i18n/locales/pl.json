@@ -393,6 +393,7 @@
     "banksTitle": "Połączenia bankowe",
     "hintMonobank": "Osobisty token z api.monobank.ua czyta Twoje konta i ich wyciągi.",
     "hintNotifications": "Brak publicznego API dla osób prywatnych. OSB czyta zamiast tego powiadomienia samego banku.",
+    "readsNotices": "Czyta powiadomienia",
     "hintBinance": "Klucz i sekret tylko do odczytu pokazują salda, wpłaty i wypłaty.",
     "hintCoinbase": "Coinbase podpisuje każde żądanie formatem klucza, którego OSB jeszcze nie umie utworzyć. Dodaj ręcznie.",
     "accessApi": "Połączenie bezpośrednie",

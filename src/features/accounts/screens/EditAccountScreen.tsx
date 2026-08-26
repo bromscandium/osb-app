@@ -21,6 +21,7 @@ import {
   restoreAccount,
   updateAccount,
 } from '@/lib/db/repositories/accounts';
+import { latestCorrectionQuery } from '@/lib/db/repositories/corrections';
 import { useLiveData } from '@/hooks/useLiveData';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 
@@ -45,6 +46,14 @@ const EditAccountScreen = () => {
   );
 
   const standing = (listed ?? []).find((row) => row.id === id) ?? null;
+
+  const { data: corrections } = useLiveData(
+    () => latestCorrectionQuery(id),
+    ['transactions'],
+    [id],
+  );
+
+  const held = corrections?.[0] ?? null;
 
   if (rows === undefined) {
     return (
@@ -90,7 +99,14 @@ const EditAccountScreen = () => {
         accountId={data.id}
         currency={data.currency}
         opening={standing?.openingBalance ?? 0}
-        movement={(standing?.movement ?? 0) + (standing?.counterMovement ?? 0)}
+        movement={
+          (standing?.movement ?? 0) +
+          (standing?.counterMovement ?? 0) -
+          (held?.accountAmount ?? 0) -
+          (held?.counterAmount ?? 0)
+        }
+        correctionId={held?.id ?? null}
+        counted={held?.counted ?? true}
         onClose={() => setCorrecting(false)}
       />
 

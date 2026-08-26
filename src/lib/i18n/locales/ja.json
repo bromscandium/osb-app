@@ -378,6 +378,7 @@
     "banksTitle": "銀行連携",
     "hintMonobank": "api.monobank.ua の個人トークンで口座と明細を読み取ります。",
     "hintNotifications": "個人向けの公開 API はありません。OSB は代わりに銀行自身の通知を読みます。",
+    "readsNotices": "通知を読み取ります",
     "hintBinance": "読み取り専用のキーとシークレットで残高・入金・出金を確認します。",
     "hintCoinbase": "Coinbase は OSB がまだ生成できない形式の鍵で各リクエストに署名します。手入力で追加してください。",
     "accessApi": "直接接続",

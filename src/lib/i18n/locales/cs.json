@@ -393,6 +393,7 @@
     "banksTitle": "Bankovní propojení",
     "hintMonobank": "Osobní token z api.monobank.ua čte vaše účty a jejich výpisy.",
     "hintNotifications": "Pro fyzické osoby žádné veřejné API není. OSB místo toho čte oznámení samotné banky.",
+    "readsNotices": "Čte oznámení",
     "hintBinance": "Klíč a tajemství jen pro čtení ukážou zůstatky, vklady a výběry.",
     "hintCoinbase": "Coinbase podepisuje každý požadavek formátem klíče, který OSB zatím neumí vytvořit. Přidejte ručně.",
     "accessApi": "Přímé připojení",

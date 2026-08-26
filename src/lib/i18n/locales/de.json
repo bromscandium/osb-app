@@ -383,6 +383,7 @@
     "banksTitle": "Bankverbindungen",
     "hintMonobank": "Ein persönliches Token von api.monobank.ua liest Ihre Konten und deren Umsätze.",
     "hintNotifications": "Keine öffentliche API für Privatpersonen. OSB liest stattdessen die Benachrichtigungen der Bank.",
+    "readsNotices": "Liest Benachrichtigungen",
     "hintBinance": "Ein Schlüssel und ein Secret nur zum Lesen zeigen Guthaben, Ein- und Auszahlungen.",
     "hintCoinbase": "Coinbase signiert jede Anfrage in einem Schlüsselformat, das OSB noch nicht erzeugen kann. Bitte von Hand eintragen.",
     "accessApi": "Direkte Verbindung",

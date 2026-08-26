@@ -378,6 +378,7 @@
     "banksTitle": "은행 연결",
     "hintMonobank": "api.monobank.ua의 개인 토큰이 계좌와 거래내역을 읽습니다.",
     "hintNotifications": "개인을 위한 공개 API가 없습니다. OSB는 대신 은행 자체의 알림을 읽습니다.",
+    "readsNotices": "알림을 읽습니다",
     "hintBinance": "읽기 전용 키와 시크릿이 잔액, 입금, 출금을 보여 줍니다.",
     "hintCoinbase": "Coinbase는 OSB가 아직 만들지 못하는 형식의 키로 모든 요청에 서명합니다. 직접 입력해 주세요.",
     "accessApi": "직접 연결",

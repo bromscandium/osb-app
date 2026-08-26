@@ -388,6 +388,7 @@
     "banksTitle": "Conexiuni bancare",
     "hintMonobank": "Un token personal de la api.monobank.ua îți citește conturile și extrasele lor.",
     "hintNotifications": "Nu există API public pentru persoane fizice. OSB citește în schimb notificările băncii însăși.",
+    "readsNotices": "Citește notificările",
     "hintBinance": "O cheie și un secret doar pentru citire arată solduri, depuneri și retrageri.",
     "hintCoinbase": "Coinbase semnează fiecare cerere într-un format de cheie pe care OSB încă nu îl poate produce. Adaugă-le manual.",
     "accessApi": "Conexiune directă",

@@ -378,6 +378,7 @@
     "banksTitle": "银行连接",
     "hintMonobank": "来自 api.monobank.ua 的个人令牌可读取你的账户及其对账单。",
     "hintNotifications": "没有面向个人的公开 API。OSB 改为读取银行自己的通知。",
+    "readsNotices": "读取通知",
     "hintBinance": "只读的密钥和密文可显示余额、充值与提现。",
     "hintCoinbase": "Coinbase 用一种 OSB 尚无法生成的密钥格式为每个请求签名。请手动录入。",
     "accessApi": "直接连接",

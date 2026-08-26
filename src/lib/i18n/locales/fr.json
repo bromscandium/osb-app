@@ -388,6 +388,7 @@
     "banksTitle": "Connexions bancaires",
     "hintMonobank": "Un jeton personnel d’api.monobank.ua lit vos comptes et leurs relevés.",
     "hintNotifications": "Aucune API publique pour les particuliers. OSB lit à la place les notifications de la banque elle-même.",
+    "readsNotices": "Lit les notifications",
     "hintBinance": "Une clé et un secret en lecture seule montrent les soldes, les dépôts et les retraits.",
     "hintCoinbase": "Coinbase signe chaque requête dans un format de clé qu’OSB ne sait pas encore produire. À saisir à la main.",
     "accessApi": "Connexion directe",

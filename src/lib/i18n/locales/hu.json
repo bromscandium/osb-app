@@ -383,6 +383,7 @@
     "banksTitle": "Bankkapcsolatok",
     "hintMonobank": "Az api.monobank.ua személyes tokenje beolvassa a számláidat és a kivonataikat.",
     "hintNotifications": "Magánszemélyeknek nincs nyilvános API. Az OSB helyette a bank saját értesítéseit olvassa.",
+    "readsNotices": "Értesítéseket olvas",
     "hintBinance": "Egy csak olvasható kulcs és titok megmutatja az egyenlegeket, a befizetéseket és a kifizetéseket.",
     "hintCoinbase": "A Coinbase minden kérést olyan kulcsformátummal ír alá, amilyet az OSB még nem tud előállítani. Add hozzá kézzel.",
     "accessApi": "Közvetlen kapcsolat",

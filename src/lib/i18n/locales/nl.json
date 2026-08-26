@@ -383,6 +383,7 @@
     "banksTitle": "Bankkoppelingen",
     "hintMonobank": "Een persoonlijk token van api.monobank.ua leest je rekeningen en hun afschriften.",
     "hintNotifications": "Geen publieke API voor particulieren. OSB leest in plaats daarvan de meldingen van de bank zelf.",
+    "readsNotices": "Leest meldingen",
     "hintBinance": "Een sleutel en secret met alleen leesrecht tonen saldi, stortingen en opnames.",
     "hintCoinbase": "Coinbase ondertekent elk verzoek met een sleutelvorm die OSB nog niet kan maken. Voer ze met de hand in.",
     "accessApi": "Directe verbinding",

@@ -378,6 +378,7 @@
     "banksTitle": "Koneksi bank",
     "hintMonobank": "Token pribadi dari api.monobank.ua membaca rekening Anda dan mutasinya.",
     "hintNotifications": "Tidak ada API publik untuk perorangan. OSB membaca notifikasi bank itu sendiri sebagai gantinya.",
+    "readsNotices": "Membaca notifikasi",
     "hintBinance": "Kunci dan rahasia yang hanya bisa membaca menampilkan saldo, setoran, dan penarikan.",
     "hintCoinbase": "Coinbase menandatangani setiap permintaan dengan format kunci yang belum bisa dibuat OSB. Tambahkan secara manual.",
     "accessApi": "Koneksi langsung",

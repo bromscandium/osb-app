@@ -383,6 +383,7 @@
     "banksTitle": "Bankkopplingar",
     "hintMonobank": "En personlig token från api.monobank.ua läser dina konton och deras kontoutdrag.",
     "hintNotifications": "Inget publikt API för privatpersoner. OSB läser i stället bankens egna aviseringar.",
+    "readsNotices": "Läser aviseringar",
     "hintBinance": "En nyckel och en hemlighet med bara läsrätt visar saldon, insättningar och uttag.",
     "hintCoinbase": "Coinbase signerar varje anrop med ett nyckelformat som OSB ännu inte kan skapa. Lägg in för hand.",
     "accessApi": "Direkt anslutning",
