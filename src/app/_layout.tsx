@@ -14,7 +14,7 @@ import { useAppBootstrap } from '@/hooks/useAppBootstrap';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { AppProviders } from '@/providers/AppProviders';
 import { LAYOUT } from '@/config/spacing';
-import { SCREEN_ANIMATION } from '@/config/navigation';
+import { SCREEN_GESTURE } from '@/config/navigation';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -58,7 +58,7 @@ const RootLayout = () => {
         <Stack
           screenOptions={{
             headerShown: false,
-            animation: SCREEN_ANIMATION,
+            ...SCREEN_GESTURE,
             contentStyle: { backgroundColor: palette.background },
           }}
         >

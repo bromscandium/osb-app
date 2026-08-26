@@ -7,6 +7,7 @@ import { useDailyRates } from '@/features/rates/hooks/useDailyRates';
 import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences';
 import { DrawerContent } from '@/components/navigation/DrawerContent';
 import { DRAWER_GROUPS } from '@/config/drawer-items';
+import { EDGE_SWIPE_WIDTH } from '@/config/navigation';
 import { useTheme } from '@/lib/theme';
 
 const DrawerLayout = () => {
@@ -46,7 +47,10 @@ const DrawerLayout = () => {
           <Drawer.Screen
             key={entry.name}
             name={entry.name}
-            options={{ title: t(entry.labelKey) }}
+            options={{
+              title: t(entry.labelKey),
+              ...(entry.stacked ? { swipeEdgeWidth: EDGE_SWIPE_WIDTH } : {}),
+            }}
           />
         ))}
     </Drawer>

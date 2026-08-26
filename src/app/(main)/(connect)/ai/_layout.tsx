@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 
-import { SCREEN_ANIMATION } from '@/config/navigation';
+import { SCREEN_GESTURE } from '@/config/navigation';
 import { useTheme } from '@/lib/theme';
 
 const AiLayout = () => {
@@ -10,7 +10,7 @@ const AiLayout = () => {
     <Stack
       screenOptions={{
         headerShown: false,
-        animation: SCREEN_ANIMATION,
+        ...SCREEN_GESTURE,
         contentStyle: { backgroundColor: palette.background },
       }}
     />
