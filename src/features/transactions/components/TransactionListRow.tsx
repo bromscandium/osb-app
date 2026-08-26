@@ -10,6 +10,7 @@ import { Text } from '@/components/ui/Text';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { type TransactionRow } from '@/features/transactions/domain/grouping';
 import {
+  isNamedByType,
   badgeFallbackFor,
   SPLIT_ICON,
 } from '@/features/transactions/domain/direction';
@@ -85,7 +86,12 @@ const TransactionRowView = ({
 
       <View className="flex-1 gap-0.5">
         <Text numberOfLines={1}>
-          {row.payeeName ?? row.categoryName ?? row.note ?? '—'}
+          {row.payeeName ??
+            row.categoryName ??
+            row.note ??
+            (isNamedByType(row.type)
+              ? t(`transactions.type.${row.type}`)
+              : '—')}
         </Text>
 
         <View className="flex-row items-center gap-2">

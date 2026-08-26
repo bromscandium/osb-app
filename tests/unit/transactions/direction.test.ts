@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import {
   directionOf,
   directionOfTotal,
+  isNamedByType,
 } from '@/features/transactions/domain/direction';
 import { transactionTypes } from '@/lib/db/schema/transactions';
 
@@ -54,5 +55,18 @@ describe('directionOfTotal', () => {
 
   it('gives a day that broke even no direction', () => {
     expect(directionOfTotal(0).tone).toBe('muted');
+  });
+});
+
+describe('a transaction that has only its type to go by', () => {
+  it('names a correction and an opening balance', () => {
+    expect(isNamedByType('correction')).toBe(true);
+    expect(isNamedByType('opening')).toBe(true);
+  });
+
+  it('leaves the ordinary kinds to their payee or category', () => {
+    expect(isNamedByType('expense')).toBe(false);
+    expect(isNamedByType('income')).toBe(false);
+    expect(isNamedByType('transfer')).toBe(false);
   });
 });

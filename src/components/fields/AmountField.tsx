@@ -1,5 +1,5 @@
 import Delete from 'lucide-react-native/icons/delete';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Caret } from '@/components/fields/Caret';
@@ -34,6 +34,9 @@ const KEYS = [
 
 const OPERATORS = ['+', '-', '*', '/', '%'];
 
+const ERASE_AFTER_MS = 400;
+const ERASE_EVERY_MS = 80;
+
 const FIGURE = { fontSize: 48, lineHeight: 56 } as const;
 
 export const AmountField = ({
@@ -57,6 +60,32 @@ export const AmountField = ({
     onChange(result === null ? '' : String(Number(result.toFixed(6))));
     setOpen(false);
   };
+
+  const erasing = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const stopErasing = () => {
+    if (erasing.current === null) return;
+
+    clearInterval(erasing.current);
+    erasing.current = null;
+  };
+
+  const startErasing = () => {
+    stopErasing();
+
+    erasing.current = setInterval(() => {
+      setExpression((current) => {
+        if (current === '') {
+          stopErasing();
+          return current;
+        }
+
+        return current.slice(0, -1);
+      });
+    }, ERASE_EVERY_MS);
+  };
+
+  useEffect(() => stopErasing, []);
 
   const press = (key: string) => {
     if (key === 'bracket') {
@@ -148,6 +177,11 @@ export const AmountField = ({
                   accessibilityRole="button"
                   accessibilityLabel={key}
                   onPress={() => press(key)}
+                  onLongPress={
+                    key === 'backspace' ? () => startErasing() : undefined
+                  }
+                  onPressOut={key === 'backspace' ? stopErasing : undefined}
+                  delayLongPress={ERASE_AFTER_MS}
                   android_ripple={{ color: `${theme.primary}22` }}
                   className={cn(
                     'h-16 flex-1 items-center justify-center rounded-xl active:opacity-70',

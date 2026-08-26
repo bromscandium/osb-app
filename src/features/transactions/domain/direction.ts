@@ -28,3 +28,8 @@ export const SPLIT_ICON: IconName = 'ChartPie';
 
 export const badgeFallbackFor = (type: TransactionType): IconName =>
   type === 'correction' ? DIRECTIONS.correction.icon : 'CircleDashed';
+
+const NAMED_BY_TYPE: readonly TransactionType[] = ['correction', 'opening'];
+
+export const isNamedByType = (type: TransactionType): boolean =>
+  NAMED_BY_TYPE.includes(type);
