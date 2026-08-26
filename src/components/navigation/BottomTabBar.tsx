@@ -57,7 +57,14 @@ export const BottomTabBar = ({ state, navigation }: Props) => {
               color={color}
               strokeWidth={1.9}
             />
-            <Text variant="caption" style={{ color }}>
+            <Text
+              variant="caption"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+              className="w-full px-0.5 text-center"
+              style={{ color }}
+            >
               {t(definition.labelKey)}
             </Text>
           </Pressable>

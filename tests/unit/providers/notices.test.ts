@@ -210,3 +210,32 @@ describe('a bank nobody wrote a template for', () => {
     ).toBeNull();
   });
 });
+
+describe('a Revolut notification that leads with the amount', () => {
+  const revolut = (text: string) =>
+    parseNotice(
+      notice({ packageName: 'com.revolut.revolut', title: 'Revolut', text }),
+      noticeTemplates,
+    );
+
+  it('reads a spend written the other way round', () => {
+    const parsed = revolut('€12.50 spent at Tesco');
+
+    expect(parsed?.direction).toBe('expense');
+    expect(parsed?.amount).toBe(12.5);
+    expect(parsed?.currency).toBe('EUR');
+    expect(parsed?.merchant).toBe('Tesco');
+  });
+
+  it('reads money arriving the other way round', () => {
+    const parsed = revolut('€40 received from Anna');
+
+    expect(parsed?.direction).toBe('income');
+    expect(parsed?.amount).toBe(40);
+  });
+
+  it('still reads the wording it always did', () => {
+    expect(revolut('You spent €12.50 at Tesco')?.direction).toBe('expense');
+    expect(revolut('Payment to Netflix €9.99')?.direction).toBe('expense');
+  });
+});
