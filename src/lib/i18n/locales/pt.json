@@ -1072,7 +1072,10 @@
     "kind": "Género da categoria",
     "usage_one": "em {{count}} movimento",
     "usage_many": "em {{count}} movimentos",
-    "usage_other": "em {{count}} movimentos"
+    "usage_other": "em {{count}} movimentos",
+    "orderMost": "Mais usados",
+    "orderLeast": "Menos usados",
+    "orderName": "De A a Z"
   },
   "recurring": {
     "new": "Novo agendamento",

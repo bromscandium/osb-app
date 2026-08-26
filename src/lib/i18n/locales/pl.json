@@ -1083,7 +1083,10 @@
     "usage_one": "w {{count}} transakcji",
     "usage_few": "w {{count}} transakcjach",
     "usage_many": "w {{count}} transakcjach",
-    "usage_other": "w {{count}} transakcji"
+    "usage_other": "w {{count}} transakcji",
+    "orderMost": "Najczęstsze",
+    "orderLeast": "Najrzadsze",
+    "orderName": "Alfabetycznie"
   },
   "recurring": {
     "new": "Nowy harmonogram",

@@ -1061,7 +1061,10 @@
     },
     "kind": "Είδος κατηγορίας",
     "usage_one": "σε {{count}} κίνηση",
-    "usage_other": "σε {{count}} κινήσεις"
+    "usage_other": "σε {{count}} κινήσεις",
+    "orderMost": "Πιο συχνά",
+    "orderLeast": "Λιγότερο συχνά",
+    "orderName": "Αλφαβητικά"
   },
   "recurring": {
     "new": "Νέο πρόγραμμα",

@@ -1061,7 +1061,10 @@
     },
     "kind": "Soort categorie",
     "usage_one": "in {{count}} boeking",
-    "usage_other": "in {{count}} boekingen"
+    "usage_other": "in {{count}} boekingen",
+    "orderMost": "Meest gebruikt",
+    "orderLeast": "Minst gebruikt",
+    "orderName": "A tot Z"
   },
   "recurring": {
     "new": "Nieuw schema",

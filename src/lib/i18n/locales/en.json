@@ -1061,7 +1061,10 @@
     },
     "kind": "Category kind",
     "usage_one": "in {{count}} transaction",
-    "usage_other": "in {{count}} transactions"
+    "usage_other": "in {{count}} transactions",
+    "orderMost": "Most used",
+    "orderLeast": "Least used",
+    "orderName": "A to Z"
   },
   "recurring": {
     "new": "New schedule",

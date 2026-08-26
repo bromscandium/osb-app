@@ -1050,7 +1050,10 @@
       "taken": "이미 사용 중인 이름입니다."
     },
     "kind": "분류 갈래",
-    "usage_other": "거래 {{count}}건에서"
+    "usage_other": "거래 {{count}}건에서",
+    "orderMost": "많이 쓴 순",
+    "orderLeast": "적게 쓴 순",
+    "orderName": "가나다순"
   },
   "recurring": {
     "new": "새 일정",

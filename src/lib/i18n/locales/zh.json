@@ -1050,7 +1050,10 @@
       "taken": "该名称已被使用。"
     },
     "kind": "分类种类",
-    "usage_other": "在 {{count}} 笔交易中"
+    "usage_other": "在 {{count}} 笔交易中",
+    "orderMost": "最常用",
+    "orderLeast": "最少用",
+    "orderName": "按字母"
   },
   "recurring": {
     "new": "新建计划",

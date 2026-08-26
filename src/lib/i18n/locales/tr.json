@@ -1061,7 +1061,10 @@
     },
     "kind": "Kategori cinsi",
     "usage_one": "{{count}} işlemde",
-    "usage_other": "{{count}} işlemde"
+    "usage_other": "{{count}} işlemde",
+    "orderMost": "En çok kullanılan",
+    "orderLeast": "En az kullanılan",
+    "orderName": "A'dan Z'ye"
   },
   "recurring": {
     "new": "Yeni program",

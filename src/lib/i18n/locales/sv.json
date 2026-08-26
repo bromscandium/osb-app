@@ -1061,7 +1061,10 @@
     },
     "kind": "Kategorislag",
     "usage_one": "i {{count}} transaktion",
-    "usage_other": "i {{count}} transaktioner"
+    "usage_other": "i {{count}} transaktioner",
+    "orderMost": "Vanligast",
+    "orderLeast": "Ovanligast",
+    "orderName": "A till Ö"
   },
   "recurring": {
     "new": "Nytt schema",

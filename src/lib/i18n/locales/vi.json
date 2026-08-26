@@ -1050,7 +1050,10 @@
       "taken": "Tên này đã được dùng."
     },
     "kind": "Kiểu hạng mục",
-    "usage_other": "trong {{count}} giao dịch"
+    "usage_other": "trong {{count}} giao dịch",
+    "orderMost": "Dùng nhiều nhất",
+    "orderLeast": "Dùng ít nhất",
+    "orderName": "Theo bảng chữ cái"
   },
   "recurring": {
     "new": "Lịch mới",

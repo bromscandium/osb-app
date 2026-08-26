@@ -1072,7 +1072,10 @@
     "kind": "Clase de categoría",
     "usage_one": "en {{count}} movimiento",
     "usage_many": "en {{count}} movimientos",
-    "usage_other": "en {{count}} movimientos"
+    "usage_other": "en {{count}} movimientos",
+    "orderMost": "Más usados",
+    "orderLeast": "Menos usados",
+    "orderName": "De la A a la Z"
   },
   "recurring": {
     "new": "Nueva programación",

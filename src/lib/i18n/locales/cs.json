@@ -1083,7 +1083,10 @@
     "usage_one": "v {{count}} transakci",
     "usage_few": "ve {{count}} transakcích",
     "usage_many": "v {{count}} transakce",
-    "usage_other": "v {{count}} transakcích"
+    "usage_other": "v {{count}} transakcích",
+    "orderMost": "Nejčastější",
+    "orderLeast": "Nejméně časté",
+    "orderName": "Podle abecedy"
   },
   "recurring": {
     "new": "Nový rozvrh",

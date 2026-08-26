@@ -1083,7 +1083,10 @@
     "usage_one": "у {{count}} транзакції",
     "usage_few": "у {{count}} транзакціях",
     "usage_many": "у {{count}} транзакціях",
-    "usage_other": "у {{count}} транзакції"
+    "usage_other": "у {{count}} транзакції",
+    "orderMost": "Найчастіші",
+    "orderLeast": "Найрідші",
+    "orderName": "За абеткою"
   },
   "recurring": {
     "new": "Новий графік",

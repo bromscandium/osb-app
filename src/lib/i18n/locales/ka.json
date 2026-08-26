@@ -1061,7 +1061,10 @@
     },
     "kind": "კატეგორიის სახე",
     "usage_one": "{{count}} ტრანზაქციაში",
-    "usage_other": "{{count}} ტრანზაქციაში"
+    "usage_other": "{{count}} ტრანზაქციაში",
+    "orderMost": "ყველაზე ხშირი",
+    "orderLeast": "ყველაზე იშვიათი",
+    "orderName": "ანბანის მიხედვით"
   },
   "recurring": {
     "new": "ახალი განრიგი",

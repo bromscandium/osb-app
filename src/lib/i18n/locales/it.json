@@ -1072,7 +1072,10 @@
     "kind": "Genere di categoria",
     "usage_one": "in {{count}} movimento",
     "usage_many": "in {{count}} movimenti",
-    "usage_other": "in {{count}} movimenti"
+    "usage_other": "in {{count}} movimenti",
+    "orderMost": "Più usati",
+    "orderLeast": "Meno usati",
+    "orderName": "Dalla A alla Z"
   },
   "recurring": {
     "new": "Nuova pianificazione",

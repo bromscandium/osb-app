@@ -1061,7 +1061,10 @@
     },
     "kind": "Kategorieart",
     "usage_one": "in {{count}} Buchung",
-    "usage_other": "in {{count}} Buchungen"
+    "usage_other": "in {{count}} Buchungen",
+    "orderMost": "Häufigste",
+    "orderLeast": "Seltenste",
+    "orderName": "A bis Z"
   },
   "recurring": {
     "new": "Neuer Zeitplan",

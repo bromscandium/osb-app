@@ -1050,7 +1050,10 @@
       "taken": "Nama itu sudah dipakai."
     },
     "kind": "Macam kategori",
-    "usage_other": "dalam {{count}} transaksi"
+    "usage_other": "dalam {{count}} transaksi",
+    "orderMost": "Paling sering",
+    "orderLeast": "Paling jarang",
+    "orderName": "A sampai Z"
   },
   "recurring": {
     "new": "Jadwal baru",

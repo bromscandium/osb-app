@@ -1072,7 +1072,10 @@
     "kind": "Genre de catégorie",
     "usage_one": "dans {{count}} opération",
     "usage_many": "dans {{count}} opérations",
-    "usage_other": "dans {{count}} opérations"
+    "usage_other": "dans {{count}} opérations",
+    "orderMost": "Les plus utilisés",
+    "orderLeast": "Les moins utilisés",
+    "orderName": "De A à Z"
   },
   "recurring": {
     "new": "Nouvelle planification",

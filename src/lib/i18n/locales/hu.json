@@ -1061,7 +1061,10 @@
     },
     "kind": "Kategória fajtája",
     "usage_one": "{{count}} tételben",
-    "usage_other": "{{count}} tételben"
+    "usage_other": "{{count}} tételben",
+    "orderMost": "Leggyakoribb",
+    "orderLeast": "Legritkább",
+    "orderName": "Ábécésorrend"
   },
   "recurring": {
     "new": "Új ütemezés",

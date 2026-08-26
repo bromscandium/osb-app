@@ -1050,7 +1050,10 @@
       "taken": "その名前はすでに使われています。"
     },
     "kind": "カテゴリの区分",
-    "usage_other": "{{count}} 件の取引で"
+    "usage_other": "{{count}} 件の取引で",
+    "orderMost": "よく使う順",
+    "orderLeast": "あまり使わない順",
+    "orderName": "五十音順"
   },
   "recurring": {
     "new": "新しい予定",

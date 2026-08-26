@@ -1083,7 +1083,10 @@
     "usage_one": "у {{count}} транзакцыі",
     "usage_few": "у {{count}} транзакцыях",
     "usage_many": "у {{count}} транзакцыях",
-    "usage_other": "у {{count}} транзакцыі"
+    "usage_other": "у {{count}} транзакцыі",
+    "orderMost": "Найчасцейшыя",
+    "orderLeast": "Найрэдкія",
+    "orderName": "Па алфавіце"
   },
   "recurring": {
     "new": "Новы расклад",
