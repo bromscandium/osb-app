@@ -1,7 +1,6 @@
 import Drawer from 'expo-router/drawer';
 import { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useWindowDimensions } from 'react-native';
 
 import { useDailyRates } from '@/features/rates/hooks/useDailyRates';
 import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences';
@@ -13,7 +12,6 @@ import { useTheme } from '@/lib/theme';
 const DrawerLayout = () => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { width } = useWindowDimensions();
 
   useDailyRates(true);
   useDueRecurrences();
@@ -31,11 +29,11 @@ const DrawerLayout = () => {
       sceneStyle: { backgroundColor: theme.background },
       drawerStyle: { backgroundColor: theme.card },
       drawerType: 'slide' as const,
-      swipeEdgeWidth: width,
+      swipeEdgeWidth: EDGE_SWIPE_WIDTH,
       swipeMinDistance: 20,
       drawerStatusBarAnimation: 'fade' as const,
     }),
-    [theme.background, theme.card, width],
+    [theme.background, theme.card],
   );
 
   return (
@@ -49,7 +47,7 @@ const DrawerLayout = () => {
             name={entry.name}
             options={{
               title: t(entry.labelKey),
-              ...(entry.stacked ? { swipeEdgeWidth: EDGE_SWIPE_WIDTH } : {}),
+              ...(entry.stacked ? { swipeEnabled: false } : {}),
             }}
           />
         ))}

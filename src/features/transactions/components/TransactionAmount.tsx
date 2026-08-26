@@ -34,7 +34,9 @@ export const TransactionAmount = ({
   size = 14,
 }: Props) => {
   const palette = useTheme();
-  const { icon, tone } = type ? directionOf(type) : directionOfTotal(amount);
+  const { icon, tone } = type
+    ? directionOf(type, amount)
+    : directionOfTotal(amount);
 
   return (
     <View className="flex-row items-center gap-1">

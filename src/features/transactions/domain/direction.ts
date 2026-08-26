@@ -16,8 +16,12 @@ const DIRECTIONS: Record<TransactionType, Direction> = {
   correction: { icon: 'Scale', tone: 'muted' },
 };
 
-export const directionOf = (type: TransactionType): Direction =>
-  DIRECTIONS[type];
+const SIGNED_TYPES: readonly TransactionType[] = ['correction', 'opening'];
+
+export const directionOf = (type: TransactionType, amount = 0): Direction =>
+  SIGNED_TYPES.includes(type) && amount !== 0
+    ? { icon: DIRECTIONS[type].icon, tone: amount > 0 ? 'income' : 'expense' }
+    : DIRECTIONS[type];
 
 export const directionOfTotal = (total: number): Direction =>
   total === 0

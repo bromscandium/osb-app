@@ -28,7 +28,7 @@ const TabsLayout = () => {
         tabBar={(props: MaterialTopTabBarProps) => <BottomTabBar {...props} />}
         screenOptions={{
           sceneStyle: { backgroundColor: theme.background },
-          swipeEnabled: false,
+          swipeEnabled: true,
           lazy: true,
         }}
       >
