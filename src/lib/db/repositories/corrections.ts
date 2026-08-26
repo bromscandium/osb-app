@@ -97,3 +97,12 @@ export const latestCorrectionQuery = (accountId: string) =>
     )
     .orderBy(desc(transactions.occurredAt))
     .limit(1);
+
+export const setCorrectionCounted = (
+  id: string,
+  counted: boolean,
+): Promise<unknown> =>
+  db
+    .update(transactions)
+    .set({ counted })
+    .where(and(eq(transactions.id, id), eq(transactions.type, 'correction')));

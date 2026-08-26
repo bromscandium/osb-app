@@ -87,3 +87,12 @@ describe('a correction that only leaves the statistics', () => {
     expect(isWorthWriting(quiet, OPENING, MOVEMENT, false)).toBe(false);
   });
 });
+
+describe('an existing correction whose amount has not moved', () => {
+  it('still reports no delta, so the flag must be written on its own', () => {
+    const quiet = { ...draft(), id: 'c1', counted: false };
+
+    expect(deltaOf(quiet, MOVEMENT)).toBeNull();
+    expect(isWorthWriting(quiet, OPENING, MOVEMENT, true)).toBe(true);
+  });
+});

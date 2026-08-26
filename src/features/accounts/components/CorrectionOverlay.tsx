@@ -9,6 +9,7 @@ import {
 } from '@/features/accounts/domain/correction';
 import { setOpeningBalance } from '@/lib/db/repositories/accounts';
 import {
+  setCorrectionCounted,
   updateCorrection,
   writeCorrection,
 } from '@/lib/db/repositories/corrections';
@@ -70,6 +71,8 @@ export const CorrectionOverlay = ({
       if (filled.id)
         await updateCorrection(filled.id, values, table, baseCurrency);
       else await writeCorrection(values, table, baseCurrency);
+    } else if (filled.id && filled.counted !== counted) {
+      await setCorrectionCounted(filled.id, filled.counted);
     }
 
     onClose();
