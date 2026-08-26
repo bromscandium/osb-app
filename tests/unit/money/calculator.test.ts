@@ -70,6 +70,18 @@ describe('appendToExpression', () => {
     expect(appendToExpression('12', '3')).toBe('123');
   });
 
+  it('types over a lone zero instead of leaving it in front', () => {
+    expect(appendToExpression('0', '1')).toBe('1');
+    expect(appendToExpression('12+0', '3')).toBe('12+3');
+    expect(appendToExpression('(0', '5')).toBe('(5');
+  });
+
+  it('keeps a zero that means something', () => {
+    expect(appendToExpression('10', '5')).toBe('105');
+    expect(appendToExpression('0.', '5')).toBe('0.5');
+    expect(appendToExpression('0', '.')).toBe('0.');
+  });
+
   it('clears and backspaces', () => {
     expect(appendToExpression('123', 'clear')).toBe('');
     expect(appendToExpression('123', 'backspace')).toBe('12');

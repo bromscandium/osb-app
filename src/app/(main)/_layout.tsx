@@ -41,7 +41,7 @@ const DrawerLayout = () => {
     <Drawer drawerContent={renderContent} screenOptions={screenOptions}>
       <Drawer.Screen name="(dashboard)" />
       {DRAWER_GROUPS.flatMap((group) => group.entries)
-        .filter((entry) => entry.name !== '(dashboard)' && !entry.href)
+        .filter((entry) => entry.name !== '(dashboard)')
         .map((entry) => (
           <Drawer.Screen
             key={entry.name}
