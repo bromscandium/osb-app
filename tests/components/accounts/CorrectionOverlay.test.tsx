@@ -1,14 +1,8 @@
-import { waitFor } from '@testing-library/react-native';
-
-import { render, screen } from '../render';
+import { render } from '../render';
 
 import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
-import { balanceWithout } from '@/lib/db/repositories/corrections';
-
-const held = balanceWithout as jest.MockedFunction<typeof balanceWithout>;
 
 jest.mock('@/lib/db/repositories/corrections', () => ({
-  balanceWithout: jest.fn(),
   writeCorrection: jest.fn(),
   updateCorrection: jest.fn(),
 }));
@@ -26,35 +20,35 @@ jest.mock('@/lib/db/repositories/accounts', () => ({
   setOpeningBalance: jest.fn(),
 }));
 
+const open = async (opening: number, movement: number) =>
+  render(
+    <CorrectionOverlay
+      visible
+      accountId="a1"
+      currency="UAH"
+      opening={opening}
+      movement={movement}
+      onClose={jest.fn()}
+    />,
+  );
+
 describe('the balances overlay', () => {
   it('opens with the balance already in the actual field', async () => {
-    held.mockResolvedValue({ opening: 500_000_000, movement: 1_000_000_000 });
+    const view = await open(500_000_000, 1_000_000_000);
 
-    void render(
-      <CorrectionOverlay
-        visible
-        accountId="a1"
-        currency="UAH"
-        onClose={jest.fn()}
-      />,
-    );
-
-    await waitFor(() => expect(screen.getByText('1500')).toBeOnTheScreen());
-    expect(screen.getByText('500')).toBeOnTheScreen();
+    expect(view.getByText('1500')).toBeOnTheScreen();
+    expect(view.getByText('500')).toBeOnTheScreen();
   });
 
-  it('shows a bare opening balance when nothing has moved', async () => {
-    held.mockResolvedValue({ opening: 0, movement: 2_400_500_000 });
+  it('holds an imported account, whose opening is nothing', async () => {
+    const view = await open(0, 2_400_500_000);
 
-    void render(
-      <CorrectionOverlay
-        visible
-        accountId="a1"
-        currency="UAH"
-        onClose={jest.fn()}
-      />,
-    );
+    expect(view.getByText('2400.5')).toBeOnTheScreen();
+  });
 
-    await waitFor(() => expect(screen.getByText('2400.5')).toBeOnTheScreen());
+  it('holds a balance that is owed rather than held', async () => {
+    const view = await open(0, -1_250_750_000);
+
+    expect(view.getByText('-1250.75')).toBeOnTheScreen();
   });
 });

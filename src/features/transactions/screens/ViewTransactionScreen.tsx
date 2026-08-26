@@ -77,6 +77,8 @@ const ViewTransactionScreen = () => {
   );
 
   const row = rows?.[0] ?? null;
+  const standing =
+    (accounts ?? []).find((one) => one.id === rows?.[0]?.accountId) ?? null;
 
   if (rows === undefined) {
     return (
@@ -238,6 +240,13 @@ const ViewTransactionScreen = () => {
         visible={correcting}
         accountId={row.accountId}
         currency={row.currency}
+        opening={standing?.openingBalance ?? 0}
+        movement={
+          (standing?.movement ?? 0) +
+          (standing?.counterMovement ?? 0) -
+          (row.accountAmount ?? 0) -
+          (row.counterAmount ?? 0)
+        }
         correctionId={row.id}
         accounts={(accounts ?? []).map((one) => ({
           value: one.id,
