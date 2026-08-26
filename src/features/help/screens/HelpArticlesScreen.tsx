@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -7,13 +7,20 @@ import { Screen } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import { sectionById } from '@/features/help/domain/articles';
+import { faqReturn } from '@/features/help/domain/entry';
 import { useTheme } from '@/lib/theme';
 
 const HelpArticlesScreen = () => {
   const { t } = useTranslation();
   const theme = useTheme();
   const router = useRouter();
-  const { section: id } = useLocalSearchParams<{ section: string }>();
+  const { section: id, from } = useLocalSearchParams<{
+    section: string;
+    from?: string;
+  }>();
+
+  const back = faqReturn(from);
+  const goBack = back === null ? undefined : () => router.replace(back as Href);
 
   const section = sectionById(id);
 
@@ -26,7 +33,7 @@ const HelpArticlesScreen = () => {
   }
 
   return (
-    <Screen scroll back title={t(section.title)}>
+    <Screen scroll back onBack={goBack} title={t(section.title)}>
       <View>
         {section.articles.map((article) => (
           <Pressable

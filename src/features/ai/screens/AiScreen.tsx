@@ -1,9 +1,10 @@
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { faqLink } from '@/features/help/domain/entry';
 import { ChatPanel } from '@/features/ai/components/ChatPanel';
 import { useTheme } from '@/lib/theme';
 
@@ -23,7 +24,7 @@ const AiScreen = () => {
             icon="Info"
             label={t('settings.faq')}
             tone={theme.mutedForeground}
-            onPress={() => router.push('/faq/ai')}
+            onPress={() => router.push(faqLink('ai', '/ai') as Href)}
           />
 
           <IconButton
