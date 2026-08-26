@@ -11,7 +11,10 @@ export interface BackNavigation {
   addListener?: (event: string, handler: () => void) => () => void;
 }
 
-export const useBackBehaviour = (navigation: BackNavigation): void => {
+export const useBackBehaviour = (
+  navigation: BackNavigation,
+  atRoot = false,
+): void => {
   const toast = useToast();
   const { t } = useTranslation();
 
@@ -22,7 +25,7 @@ export const useBackBehaviour = (navigation: BackNavigation): void => {
     let subscription: NativeEventSubscription | null = null;
 
     const press = () => {
-      if (router.canGoBack()) return false;
+      if (!atRoot && router.canGoBack()) return false;
 
       const outcome = backOutcome({
         drawerOpen: open.current,
@@ -68,5 +71,5 @@ export const useBackBehaviour = (navigation: BackNavigation): void => {
       opened?.();
       closed?.();
     };
-  }, [navigation, toast, t]);
+  }, [navigation, atRoot, toast, t]);
 };

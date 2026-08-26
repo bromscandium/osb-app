@@ -30,8 +30,6 @@ interface Props {
 }
 
 const DrawerContentView = ({ state, navigation }: Props) => {
-  useBackBehaviour(navigation);
-
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -39,6 +37,8 @@ const DrawerContentView = ({ state, navigation }: Props) => {
   const collapsedGroups = useNavigationStore((state) => state.collapsedGroups);
   const toggleGroup = useNavigationStore((state) => state.toggleGroup);
   const activeName = state.routeNames[state.index];
+
+  useBackBehaviour(navigation, activeName === '(dashboard)');
 
   return (
     <ScrollView
