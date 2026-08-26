@@ -171,6 +171,7 @@
     "assistantButton": "İşlemde asistan düğmesi",
     "assistantVoiceFirst": "Hemen dinlemeye başla",
     "assistantAutoSave": "Asistanın değişikliklerini sormadan kaydet",
+    "bankDraftFirst": "Taslak olarak kaydet",
     "useAssistant": "Asistanı kullan",
     "deleteChosen_one": "{{count}} işlem silinsin mi?",
     "deleteChosen_other": "{{count}} işlem silinsin mi?",
@@ -178,8 +179,7 @@
     "splitParts_other": "{{count}} parça",
     "leaveTitle": "Başladığın şey kalsın mı?",
     "leaveHint": "Bunu henüz kaydetmedin.",
-    "leaveDraft": "Taslak olarak kaydet",
-    "leaveErase": "At"
+    "leaveDraft": "Taslak olarak kaydet"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -1081,7 +1081,6 @@
     "hintDropbox": "Dropbox App Console’da kendinize oluşturduğunuz bir belirteç. Yalnızca kendi klasörüne ulaşır.",
     "hintDrive": "Kendin oluşturduğun bir erişim jetonu. Yalnızca Drive’ın bu uygulama için tuttuğu klasöre ulaşır.",
     "services": "Nerede duracak",
-    "servicesHint": "Bir seferde tek yer. Adres ve parola, oraya ulaşmak dışında cihazdan çıkmaz.",
     "chooseService": "Bir hizmet seçin",
     "linked": "{{name}} ile bağlı",
     "notLinked": "Bağlı değil",
@@ -1099,7 +1098,6 @@
     "errorRateLimited": "Hizmet bir mola istiyor",
     "errorMalformed": "Hizmet okunamayan bir şeyle yanıt verdi",
     "errorUnsupported": "Bu hizmet bunu henüz yapamıyor",
-    "sealedWarning": "Kopya cihazda nasıl duruyorsa tam öyle gider. Önce bir yedek parolası belirleyin, şifreli gitsin; parolasız okunabilir gider.",
     "hintOnedrive": "Bir OneDrive erişim belirteci yapıştırın."
   },
   "apiKeys": {
@@ -1171,6 +1169,7 @@
     "money": "Para",
     "living": "Gündelik",
     "travel": "Yolculuk",
+    "work": "İş",
     "brands": "Markalar",
     "currency": "Para birimleri",
     "things": "Diğer"

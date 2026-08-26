@@ -2,7 +2,7 @@ import type { SQL } from 'drizzle-orm';
 
 import {
   every,
-  magnitudeBetween,
+  amountBetween,
   oneOf,
   search,
   withinRange,
@@ -35,7 +35,7 @@ export const filterConditions = (
     oneOf(transactions.categoryId, filter.categoryIds),
     oneOf(transactions.counterAccountId, filter.counterAccountIds),
     withinRange(transactions.occurredAt, range.from, range.to),
-    ...magnitudeBetween(
+    ...amountBetween(
       transactions.amount,
       filter.minAmount === null ? null : Number(toMicros(filter.minAmount)),
       filter.maxAmount === null ? null : Number(toMicros(filter.maxAmount)),

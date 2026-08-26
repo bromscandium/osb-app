@@ -29,7 +29,7 @@ export const TransactionItemField = ({
   const { t, i18n } = useTranslation();
 
   return (
-    <View className="gap-1">
+    <View className="gap-1" style={{ zIndex: 20, elevation: 20 }}>
       <Field
         label={t('transactions.item')}
         value={value}
@@ -40,33 +40,42 @@ export const TransactionItemField = ({
       />
 
       {suggestions.length > 0 ? (
-        <ScrollArea
-          style={{ maxHeight: SUGGESTION_BOX_HEIGHT }}
-          className="overflow-hidden rounded-lg border border-border"
-        >
-          {suggestions.map((suggestion, at) => (
-            <Pressable
-              key={suggestion.name}
-              accessibilityRole="button"
-              onPress={() => onSuggestion?.(suggestion)}
-              className={`flex-row items-center justify-between gap-3 px-3 py-3 active:opacity-70 ${
-                at === 0 ? '' : 'border-t border-border'
-              }`}
-            >
-              <Text numberOfLines={1} className="flex-1">
-                {suggestion.name}
-              </Text>
+        <View style={{ zIndex: 20 }}>
+          <ScrollArea
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              top: 0,
+              maxHeight: SUGGESTION_BOX_HEIGHT,
+              elevation: 8,
+            }}
+            className="overflow-hidden rounded-lg border border-border bg-card"
+          >
+            {suggestions.map((suggestion, at) => (
+              <Pressable
+                key={suggestion.name}
+                accessibilityRole="button"
+                onPress={() => onSuggestion?.(suggestion)}
+                className={`flex-row items-center justify-between gap-3 px-3 py-3 active:opacity-70 ${
+                  at === 0 ? '' : 'border-t border-border'
+                }`}
+              >
+                <Text numberOfLines={1} className="flex-1">
+                  {suggestion.name}
+                </Text>
 
-              <Text variant="caption">
-                {formatUnsigned(
-                  microsFromRaw(suggestion.amount),
-                  suggestion.currency,
-                  { locale: i18n.language },
-                )}
-              </Text>
-            </Pressable>
-          ))}
-        </ScrollArea>
+                <Text variant="caption">
+                  {formatUnsigned(
+                    microsFromRaw(suggestion.amount),
+                    suggestion.currency,
+                    { locale: i18n.language },
+                  )}
+                </Text>
+              </Pressable>
+            ))}
+          </ScrollArea>
+        </View>
       ) : null}
     </View>
   );

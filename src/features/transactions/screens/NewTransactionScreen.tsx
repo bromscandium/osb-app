@@ -2,10 +2,10 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { BackHandler, Pressable, View } from 'react-native';
+import { BackHandler, View } from 'react-native';
 import type { ScrollView } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
+import { IconButton } from '@/components/ui/IconButton';
 import { Screen } from '@/components/layout/Screen';
 import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { useToast } from '@/components/overlays/Toast';
@@ -148,14 +148,13 @@ const NewTransactionScreen = () => {
       bodyRef={body}
       title={t('transactions.new')}
       action={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('common.save')}
+        <IconButton
+          icon="Check"
+          label={t('common.save')}
+          tone={theme.primary}
+          size={22}
           onPress={() => void submitRef.current?.()}
-          className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-        >
-          <Icon name="Check" size={22} color={theme.primary} />
-        </Pressable>
+        />
       }
     >
       <Overlay visible={leaving} onClose={() => setLeaving(false)}>
@@ -175,11 +174,6 @@ const NewTransactionScreen = () => {
             <Button
               variant="outline"
               label={t('common.cancel')}
-              onPress={() => setLeaving(false)}
-            />
-            <Button
-              variant="ghost"
-              label={t('transactions.leaveErase')}
               onPress={() => {
                 setLeaving(false);
                 quit();

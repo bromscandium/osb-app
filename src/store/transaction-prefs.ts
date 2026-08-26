@@ -14,6 +14,7 @@ const KEYS = {
   assistantButton: 'transactions.assistantButton',
   assistantVoiceFirst: 'transactions.assistantVoiceFirst',
   assistantAutoSave: 'transactions.assistantAutoSave',
+  bankDraftFirst: 'transactions.bankDraftFirst',
 } as const;
 
 export type TransactionPref = keyof typeof KEYS;
@@ -30,6 +31,7 @@ const DEFAULTS: Record<TransactionPref, boolean> = {
   assistantButton: true,
   assistantVoiceFirst: false,
   assistantAutoSave: false,
+  bankDraftFirst: true,
 };
 
 interface TransactionPrefsState extends Record<TransactionPref, boolean> {

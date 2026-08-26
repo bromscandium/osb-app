@@ -13,6 +13,5 @@
     "expo-updates",
     "react-native-tab-view"
   ],
-  "ignoreExportsUsedInFile": true,
-  "ignoreBinaries": ["adb"]
+  "ignoreExportsUsedInFile": true
 }

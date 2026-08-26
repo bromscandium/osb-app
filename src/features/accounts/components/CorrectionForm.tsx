@@ -5,34 +5,38 @@ import { View } from 'react-native';
 import { AmountField } from '@/components/fields/AmountField';
 import { PickerField } from '@/components/fields/PickerField';
 import type { Option } from '@/components/choice/OptionList';
-import { Icon } from '@/components/icons/Icon';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
-import { useTheme } from '@/lib/theme';
 import {
-  deltaFor,
   isWorthWriting,
-  targetFor,
+  targetForOpening,
   type CorrectionDraft,
 } from '@/features/accounts/domain/correction';
 
 interface Props {
   draft: CorrectionDraft;
-  base: number;
+  opening: number;
+  movement: number;
   accounts: readonly Option<string>[];
   onSave: (draft: CorrectionDraft) => void;
 }
 
-export const CorrectionForm = ({ draft, base, accounts, onSave }: Props) => {
+export const CorrectionForm = ({
+  draft,
+  opening,
+  movement,
+  accounts,
+  onSave,
+}: Props) => {
   const { t } = useTranslation();
-  const theme = useTheme();
   const [form, setForm] = useState(draft);
 
-  const typedTarget = (target: string) =>
-    setForm({ ...form, target, delta: deltaFor(target, base) ?? form.delta });
-
-  const typedDelta = (delta: string) =>
-    setForm({ ...form, delta, target: targetFor(delta, base) ?? form.target });
+  const typedOpening = (next: string) =>
+    setForm({
+      ...form,
+      opening: next,
+      target: targetForOpening(next, movement) ?? form.target,
+    });
 
   return (
     <View className="gap-3">
@@ -49,25 +53,24 @@ export const CorrectionForm = ({ draft, base, accounts, onSave }: Props) => {
       ) : null}
 
       <AmountField
+        label={t('accounts.openingBalance')}
+        value={form.opening}
+        doneLabel={t('common.done')}
+        clearLabel={t('common.clear')}
+        onChange={typedOpening}
+      />
+
+      <AmountField
         label={t('accounts.actualBalance')}
         value={form.target}
         doneLabel={t('common.done')}
         clearLabel={t('common.clear')}
-        leading={<Icon name="Scale" size={18} color={theme.mutedForeground} />}
-        onChange={typedTarget}
-      />
-
-      <AmountField
-        label={t('accounts.difference')}
-        value={form.delta}
-        doneLabel={t('common.done')}
-        clearLabel={t('common.clear')}
-        onChange={typedDelta}
+        onChange={(target) => setForm({ ...form, target })}
       />
 
       <Button
         label={t('common.save')}
-        disabled={!isWorthWriting(form)}
+        disabled={!isWorthWriting(form, opening, movement)}
         onPress={() => onSave(form)}
       />
     </View>

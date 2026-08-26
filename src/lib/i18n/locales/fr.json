@@ -171,6 +171,7 @@
     "assistantButton": "Bouton de l’assistant sur une transaction",
     "assistantVoiceFirst": "Écouter tout de suite",
     "assistantAutoSave": "Enregistrer les modifications de l’assistant sans confirmation",
+    "bankDraftFirst": "Enregistrer en brouillon",
     "useAssistant": "Utiliser l’assistant",
     "deleteChosen_one": "Supprimer {{count}} transaction ?",
     "deleteChosen_many": "Supprimer {{count}} transactions ?",
@@ -180,8 +181,7 @@
     "splitParts_other": "{{count}} parties",
     "leaveTitle": "Garder ce qui est commencé ?",
     "leaveHint": "Vous ne l’avez pas encore enregistré.",
-    "leaveDraft": "Enregistrer en brouillon",
-    "leaveErase": "Abandonner"
+    "leaveDraft": "Enregistrer en brouillon"
   },
   "accounts": {
     "title": "Comptes",
@@ -1093,7 +1093,6 @@
     "hintDropbox": "Un jeton que vous créez vous-même dans la console Dropbox. Il n’atteint que son propre dossier.",
     "hintDrive": "Un jeton d’accès que vous générez vous-même. Il n’atteint que le dossier que Drive réserve à cette application.",
     "services": "Où le garder",
-    "servicesHint": "Un endroit à la fois. L’adresse et le mot de passe ne quittent l’appareil que pour l’atteindre.",
     "chooseService": "Choisir un service",
     "linked": "Connecté à {{name}}",
     "notLinked": "Non connecté",
@@ -1111,7 +1110,6 @@
     "errorRateLimited": "Le service demande une pause",
     "errorMalformed": "Le service a répondu quelque chose d’illisible",
     "errorUnsupported": "Ce service ne sait pas encore faire ça",
-    "sealedWarning": "Une copie part exactement telle qu’elle est sur l’appareil. Définissez d’abord un mot de passe de sauvegarde et elle partira chiffrée ; sans lui, elle part lisible.",
     "hintOnedrive": "Collez un jeton d'accès OneDrive."
   },
   "apiKeys": {
@@ -1183,6 +1181,7 @@
     "money": "Argent",
     "living": "Quotidien",
     "travel": "Voyage",
+    "work": "Travail",
     "brands": "Marques",
     "currency": "Devises",
     "things": "Autres"

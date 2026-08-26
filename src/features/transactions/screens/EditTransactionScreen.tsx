@@ -1,9 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { BackHandler, View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { useToast } from '@/components/overlays/Toast';
@@ -35,6 +34,11 @@ import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
 import { Stack } from '@/components/layout/Stack';
+import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { Button } from '@/components/ui/Button';
+import { IconButton } from '@/components/ui/IconButton';
+import { Text } from '@/components/ui/Text';
 import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
@@ -58,7 +62,27 @@ const EditTransactionScreen = () => {
   const watchBudgets = useBudgetWatch();
   const photos = useAttachments(id);
   const fillRef = useRef<((draft: EntryReply) => void) | null>(null);
+  const [dirty, setDirty] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const prefs = useTransactionPrefs();
+
+  const tryLeaving = useCallback(() => {
+    if (dirty) setLeaving(true);
+    else router.back();
+  }, [dirty, router]);
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        tryLeaving();
+
+        return true;
+      },
+    );
+
+    return () => subscription.remove();
+  }, [tryLeaving]);
   const { i18n } = useTranslation();
   const { data: allAccounts } = useLiveQuery(accountListQuery());
   const { data: allCategories } = useLiveQuery(categoryListQuery());
@@ -141,12 +165,14 @@ const EditTransactionScreen = () => {
     <Screen
       scroll
       back
+      onBack={tryLeaving}
       title={t('transactions.edit')}
       action={
-        <View className="flex-row items-center">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('transactions.duplicate')}
+        <View className="flex-row items-center gap-2">
+          <IconButton
+            icon="Copy"
+            label={t('transactions.duplicate')}
+            tone={theme.mutedForeground}
             onPress={() => {
               void duplicateTransaction(
                 data.id,
@@ -156,24 +182,47 @@ const EditTransactionScreen = () => {
                 router.replace(`/transaction/${copy}`);
               });
             }}
-            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon name="Copy" size={20} color={theme.mutedForeground} />
-          </Pressable>
+          />
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('common.save')}
+          <IconButton
+            icon="Check"
+            label={t('common.save')}
+            tone={theme.primary}
+            size={22}
             onPress={() => void submitRef.current?.()}
-            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon name="Check" size={22} color={theme.primary} />
-          </Pressable>
+          />
         </View>
       }
     >
+      <Overlay visible={leaving} onClose={() => setLeaving(false)}>
+        <Stack gap="inline">
+          <OverlayTitle>{t('transactions.leaveTitle')}</OverlayTitle>
+
+          <Text variant="caption">{t('transactions.leaveHint')}</Text>
+
+          <View className="gap-2 pt-2">
+            <Button
+              label={t('common.save')}
+              onPress={() => {
+                setLeaving(false);
+                void submitRef.current?.();
+              }}
+            />
+            <Button
+              variant="outline"
+              label={t('common.cancel')}
+              onPress={() => {
+                setLeaving(false);
+                router.back();
+              }}
+            />
+          </View>
+        </Stack>
+      </Overlay>
+
       <TransactionForm
         past={past ?? []}
+        onDirtyChange={setDirty}
         bindSubmit={(run) => {
           submitRef.current = run;
         }}

@@ -9,11 +9,8 @@ import { NavigationSections } from '../components/NavigationSections';
 import { PreviewSection } from '../components/PreviewSection';
 import { TextSizeSection } from '../components/TextSizeSection';
 import { ThemeSections } from '../components/ThemeSections';
-import { useEdgeSwipeOnly } from '@/hooks/useDrawerSwipe';
 
 const AppearanceScreen = () => {
-  useEdgeSwipeOnly();
-
   const { t } = useTranslation();
 
   return (

@@ -153,7 +153,7 @@ export const tagNamesForQuery = (ids: readonly string[]) =>
 
 export const COUNTED = eq(transactions.status, 'accepted');
 
-export const SUGGESTION_DEPTH = 300;
+export const SUGGESTION_DEPTH = 50;
 
 export const transactionSummaryQuery = (limit = SUGGESTION_DEPTH) =>
   db

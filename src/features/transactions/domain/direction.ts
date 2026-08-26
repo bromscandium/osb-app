@@ -23,3 +23,8 @@ export const directionOfTotal = (total: number): Direction =>
   total === 0
     ? DIRECTIONS.opening
     : DIRECTIONS[total > 0 ? 'income' : 'expense'];
+
+export const SPLIT_ICON: IconName = 'ChartPie';
+
+export const badgeFallbackFor = (type: TransactionType): IconName =>
+  type === 'correction' ? DIRECTIONS.correction.icon : 'CircleDashed';

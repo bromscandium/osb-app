@@ -27,13 +27,22 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
             index === 0 ? '' : 'border-t border-border'
           }`}
         >
-          <Icon name={row.icon} size={18} color={theme.mutedForeground} />
+          <Icon
+            name={row.icon}
+            size={18}
+            color={row.tint ?? theme.mutedForeground}
+          />
 
           <Text variant="caption" className="w-28">
             {t(row.label)}
           </Text>
 
-          <Text className="flex-1 text-right">{row.value}</Text>
+          <Text
+            className="flex-1 text-right"
+            style={row.tint ? { color: row.tint } : undefined}
+          >
+            {row.value}
+          </Text>
         </Pressable>
       ))}
     </View>

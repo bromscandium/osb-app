@@ -1,8 +1,6 @@
 import { useNavigation } from 'expo-router';
-import Menu from 'lucide-react-native/icons/menu';
-import { Pressable } from 'react-native';
 
-import { useTheme } from '@/lib/theme';
+import { IconButton } from '@/components/ui/IconButton';
 
 interface DrawerCapable {
   openDrawer: () => void;
@@ -18,7 +16,6 @@ interface Props {
 }
 
 export const DrawerButton = ({ label }: Props) => {
-  const theme = useTheme();
   const navigation = useNavigation();
 
   const open = () => {
@@ -36,15 +33,5 @@ export const DrawerButton = ({ label }: Props) => {
     }
   };
 
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={open}
-      className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-      hitSlop={8}
-    >
-      <Menu color={theme.foreground} size={22} />
-    </Pressable>
-  );
+  return <IconButton icon="Menu" label={label} size={22} onPress={open} />;
 };

@@ -171,6 +171,7 @@
     "assistantButton": "Botão do assistente na transação",
     "assistantVoiceFirst": "Começar a ouvir de imediato",
     "assistantAutoSave": "Guardar as alterações do assistente sem perguntar",
+    "bankDraftFirst": "Guardar como rascunho",
     "useAssistant": "Usar o assistente",
     "deleteChosen_one": "Apagar {{count}} transação?",
     "deleteChosen_many": "Apagar {{count}} transações?",
@@ -180,8 +181,7 @@
     "splitParts_other": "{{count}} partes",
     "leaveTitle": "Guardar o que começaste?",
     "leaveHint": "Ainda não guardaste isto.",
-    "leaveDraft": "Guardar como rascunho",
-    "leaveErase": "Deitar fora"
+    "leaveDraft": "Guardar como rascunho"
   },
   "accounts": {
     "title": "Contas",
@@ -1093,7 +1093,6 @@
     "hintDropbox": "Um token que gera para si na App Console da Dropbox. Só alcança a sua própria pasta.",
     "hintDrive": "Um token de acesso que geras tu próprio. Só chega à pasta que o Drive mantém para esta aplicação.",
     "services": "Onde guardar",
-    "servicesHint": "Um sítio de cada vez. O endereço e a palavra-passe não saem do dispositivo, a não ser para lá chegar.",
     "chooseService": "Escolha um serviço",
     "linked": "Ligado a {{name}}",
     "notLinked": "Não ligado",
@@ -1111,7 +1110,6 @@
     "errorRateLimited": "O serviço pede uma pausa",
     "errorMalformed": "O serviço respondeu com algo ilegível",
     "errorUnsupported": "Este serviço ainda não sabe fazer isso",
-    "sealedWarning": "Uma cópia sobe exatamente como está no dispositivo. Defina primeiro uma palavra-passe das cópias e sobe cifrada; sem ela, sobe legível.",
     "hintOnedrive": "Cola um token de acesso do OneDrive."
   },
   "apiKeys": {
@@ -1183,6 +1181,7 @@
     "money": "Dinheiro",
     "living": "Dia a dia",
     "travel": "Viagem",
+    "work": "Trabalho",
     "brands": "Marcas",
     "currency": "Moedas",
     "things": "Outros"

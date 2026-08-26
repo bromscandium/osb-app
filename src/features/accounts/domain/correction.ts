@@ -4,8 +4,8 @@ export interface CorrectionDraft {
   id: string | null;
   accountId: string;
   currency: string;
+  opening: string;
   target: string;
-  delta: string;
 }
 
 const ROUNDING = 100;
@@ -24,32 +24,56 @@ export const amountOf = (written: string): number | null => {
 
 export const written = (value: number): string => String(rounded(value));
 
-export const deltaFor = (target: string, base: number): string | null => {
-  const wanted = amountOf(target);
-
-  return wanted === null ? null : written(wanted - base);
-};
-
-export const targetFor = (delta: string, base: number): string | null => {
-  const moved = amountOf(delta);
-
-  return moved === null ? null : written(base + moved);
-};
-
 export const correctionDraft = (
   accountId: string,
   currency: string,
-  balance: number,
+  opening: number,
+  movement: number,
 ): CorrectionDraft => ({
   id: null,
   accountId,
   currency,
-  target: written(balance),
-  delta: '',
+  opening: written(opening),
+  target: written(opening + movement),
 });
 
-export const isWorthWriting = (draft: CorrectionDraft): boolean => {
-  const moved = amountOf(draft.delta);
+export const targetForOpening = (
+  opening: string,
+  movement: number,
+): string | null => {
+  const held = amountOf(opening);
 
-  return moved !== null && rounded(moved) !== 0;
+  return held === null ? null : written(held + movement);
 };
+
+export const openingMoved = (
+  draft: CorrectionDraft,
+  opening: number,
+): number | null => {
+  const wanted = amountOf(draft.opening);
+
+  return wanted === null || rounded(wanted) === rounded(opening)
+    ? null
+    : rounded(wanted);
+};
+
+export const deltaOf = (
+  draft: CorrectionDraft,
+  movement: number,
+): number | null => {
+  const wanted = amountOf(draft.target);
+  const held = amountOf(draft.opening);
+
+  if (wanted === null || held === null) return null;
+
+  const moved = rounded(wanted - held - movement);
+
+  return moved === 0 ? null : moved;
+};
+
+export const isWorthWriting = (
+  draft: CorrectionDraft,
+  opening: number,
+  movement: number,
+): boolean =>
+  openingMoved(draft, opening) !== null || deltaOf(draft, movement) !== null;

@@ -171,6 +171,7 @@
     "assistantButton": "Tlačidlo asistenta v transakcii",
     "assistantVoiceFirst": "Hneď počúvať",
     "assistantAutoSave": "Ukladať zmeny asistenta bez potvrdenia",
+    "bankDraftFirst": "Ukladať ako koncept",
     "useAssistant": "Použiť asistenta",
     "deleteChosen_one": "Zmazať {{count}} záznam?",
     "deleteChosen_few": "Zmazať {{count}} záznamy?",
@@ -182,8 +183,7 @@
     "splitParts_other": "{{count}} častí",
     "leaveTitle": "Zachovať rozrobené?",
     "leaveHint": "Ešte si to neuložil.",
-    "leaveDraft": "Uložiť ako koncept",
-    "leaveErase": "Zahodiť"
+    "leaveDraft": "Uložiť ako koncept"
   },
   "accounts": {
     "title": "Účty",
@@ -1105,7 +1105,6 @@
     "hintDropbox": "Token, ktorý si vytvoríte v Dropbox App Console. Dosiahne len na vlastný priečinok.",
     "hintDrive": "Prístupový token, ktorý si vygeneruješ sám. Dosiahne len na priečinok, ktorý pre túto aplikáciu vedie Drive.",
     "services": "Kam ukladať",
-    "servicesHint": "Jedno miesto naraz. Adresa a heslo neopúšťajú zariadenie — iba aby sa tam dostali.",
     "chooseService": "Vyberte službu",
     "linked": "Pripojené k {{name}}",
     "notLinked": "Nepripojené",
@@ -1123,7 +1122,6 @@
     "errorRateLimited": "Služba žiada o prestávku",
     "errorMalformed": "Služba odpovedala niečím nečitateľným",
     "errorUnsupported": "To táto služba zatiaľ nevie",
-    "sealedWarning": "Kópia ide hore presne taká, aká leží na zariadení. Nastavte najprv heslo záloh a pôjde zašifrovaná; bez hesla pôjde čitateľná.",
     "hintOnedrive": "Vlož prístupový token OneDrive."
   },
   "apiKeys": {
@@ -1195,6 +1193,7 @@
     "money": "Peniaze",
     "living": "Domácnosť",
     "travel": "Cesty",
+    "work": "Práca",
     "brands": "Značky",
     "currency": "Meny",
     "things": "Ostatné"

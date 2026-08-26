@@ -171,6 +171,7 @@
     "assistantButton": "Assistentknop bij een transactie",
     "assistantVoiceFirst": "Meteen luisteren",
     "assistantAutoSave": "Wijzigingen van de assistent zonder vragen opslaan",
+    "bankDraftFirst": "Opslaan als concept",
     "useAssistant": "Assistent gebruiken",
     "deleteChosen_one": "{{count}} transactie verwijderen?",
     "deleteChosen_other": "{{count}} transacties verwijderen?",
@@ -178,8 +179,7 @@
     "splitParts_other": "{{count}} delen",
     "leaveTitle": "Bewaren wat je begon?",
     "leaveHint": "Je hebt dit nog niet opgeslagen.",
-    "leaveDraft": "Opslaan als concept",
-    "leaveErase": "Weggooien"
+    "leaveDraft": "Opslaan als concept"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -1081,7 +1081,6 @@
     "hintDropbox": "Een token dat je zelf maakt in de Dropbox App Console. Het bereikt alleen de eigen map.",
     "hintDrive": "Een toegangstoken dat je zelf aanmaakt. Het komt alleen bij de map die Drive voor deze app bijhoudt.",
     "services": "Waar het moet staan",
-    "servicesHint": "Eén plek tegelijk. Adres en wachtwoord verlaten het toestel alleen om er te komen.",
     "chooseService": "Kies een dienst",
     "linked": "Verbonden met {{name}}",
     "notLinked": "Niet verbonden",
@@ -1099,7 +1098,6 @@
     "errorRateLimited": "De dienst vraagt om een pauze",
     "errorMalformed": "De dienst antwoordde met iets onleesbaars",
     "errorUnsupported": "Dat kan deze dienst nog niet",
-    "sealedWarning": "Een kopie gaat er precies zo heen als ze op het toestel staat. Stel eerst een back-upwachtwoord in en ze gaat versleuteld; zonder gaat ze leesbaar.",
     "hintOnedrive": "Plak een OneDrive-toegangstoken."
   },
   "apiKeys": {
@@ -1171,6 +1169,7 @@
     "money": "Geld",
     "living": "Dagelijks",
     "travel": "Reizen",
+    "work": "Werk",
     "brands": "Merken",
     "currency": "Valuta",
     "things": "Overig"

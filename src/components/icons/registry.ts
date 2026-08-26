@@ -1,4 +1,92 @@
 import type { LucideIcon } from 'lucide-react-native';
+import CircleDashed from 'lucide-react-native/icons/circle-dashed';
+import Menu from 'lucide-react-native/icons/menu';
+import Percent from 'lucide-react-native/icons/percent';
+import TrendingDown from 'lucide-react-native/icons/trending-down';
+import Coffee from 'lucide-react-native/icons/coffee';
+import Pizza from 'lucide-react-native/icons/pizza';
+import Beer from 'lucide-react-native/icons/beer';
+import Wine from 'lucide-react-native/icons/wine';
+import Apple from 'lucide-react-native/icons/apple';
+import Croissant from 'lucide-react-native/icons/croissant';
+import IceCreamCone from 'lucide-react-native/icons/ice-cream-cone';
+import Cake from 'lucide-react-native/icons/cake';
+import Soup from 'lucide-react-native/icons/soup';
+import Sandwich from 'lucide-react-native/icons/sandwich';
+import Milk from 'lucide-react-native/icons/milk';
+import Bath from 'lucide-react-native/icons/bath';
+import BedDouble from 'lucide-react-native/icons/bed-double';
+import Sofa from 'lucide-react-native/icons/sofa';
+import Lamp from 'lucide-react-native/icons/lamp';
+import Refrigerator from 'lucide-react-native/icons/refrigerator';
+import WashingMachine from 'lucide-react-native/icons/washing-machine';
+import Plug from 'lucide-react-native/icons/plug';
+import Lightbulb from 'lucide-react-native/icons/lightbulb';
+import Droplet from 'lucide-react-native/icons/droplet';
+import Flame from 'lucide-react-native/icons/flame';
+import Stethoscope from 'lucide-react-native/icons/stethoscope';
+import Syringe from 'lucide-react-native/icons/syringe';
+import Glasses from 'lucide-react-native/icons/glasses';
+import Scissors from 'lucide-react-native/icons/scissors';
+import Dog from 'lucide-react-native/icons/dog';
+import Cat from 'lucide-react-native/icons/cat';
+import Trees from 'lucide-react-native/icons/trees';
+import Flower from 'lucide-react-native/icons/flower';
+import Sprout from 'lucide-react-native/icons/sprout';
+import Leaf from 'lucide-react-native/icons/leaf';
+import Camera from 'lucide-react-native/icons/camera';
+import Film from 'lucide-react-native/icons/film';
+import Headphones from 'lucide-react-native/icons/headphones';
+import Tv from 'lucide-react-native/icons/tv';
+import Radio from 'lucide-react-native/icons/radio';
+import Book from 'lucide-react-native/icons/book';
+import Library from 'lucide-react-native/icons/library';
+import Star from 'lucide-react-native/icons/star';
+import Heart from 'lucide-react-native/icons/heart';
+import Crown from 'lucide-react-native/icons/crown';
+import Dices from 'lucide-react-native/icons/dices';
+import Puzzle from 'lucide-react-native/icons/puzzle';
+import Umbrella from 'lucide-react-native/icons/umbrella';
+import Sun from 'lucide-react-native/icons/sun';
+import CloudRain from 'lucide-react-native/icons/cloud-rain';
+import Snowflake from 'lucide-react-native/icons/snowflake';
+import Pencil from 'lucide-react-native/icons/pencil';
+import Bike from 'lucide-react-native/icons/bike';
+import Ship from 'lucide-react-native/icons/ship';
+import MapPin from 'lucide-react-native/icons/map-pin';
+import Hotel from 'lucide-react-native/icons/hotel';
+import Ticket from 'lucide-react-native/icons/ticket';
+import Anchor from 'lucide-react-native/icons/anchor';
+import Rocket from 'lucide-react-native/icons/rocket';
+import Satellite from 'lucide-react-native/icons/satellite';
+import Laptop from 'lucide-react-native/icons/laptop';
+import Monitor from 'lucide-react-native/icons/monitor';
+import Keyboard from 'lucide-react-native/icons/keyboard';
+import Mouse from 'lucide-react-native/icons/mouse';
+import Printer from 'lucide-react-native/icons/printer';
+import Server from 'lucide-react-native/icons/server';
+import HardDrive from 'lucide-react-native/icons/hard-drive';
+import Code from 'lucide-react-native/icons/code';
+import Terminal from 'lucide-react-native/icons/terminal';
+import BriefcaseBusiness from 'lucide-react-native/icons/briefcase-business';
+import Building2 from 'lucide-react-native/icons/building-2';
+import Factory from 'lucide-react-native/icons/factory';
+import Store from 'lucide-react-native/icons/store';
+import Warehouse from 'lucide-react-native/icons/warehouse';
+import Package from 'lucide-react-native/icons/package';
+import Boxes from 'lucide-react-native/icons/boxes';
+import Truck from 'lucide-react-native/icons/truck';
+import HardHat from 'lucide-react-native/icons/hard-hat';
+import Hammer from 'lucide-react-native/icons/hammer';
+import Drill from 'lucide-react-native/icons/drill';
+import Handshake from 'lucide-react-native/icons/handshake';
+import Calculator from 'lucide-react-native/icons/calculator';
+import School from 'lucide-react-native/icons/school';
+import Award from 'lucide-react-native/icons/award';
+import Trophy from 'lucide-react-native/icons/trophy';
+import Medal from 'lucide-react-native/icons/medal';
+import Pen from 'lucide-react-native/icons/pen';
+import Newspaper from 'lucide-react-native/icons/newspaper';
 import Archive from 'lucide-react-native/icons/archive';
 import ArchiveRestore from 'lucide-react-native/icons/archive-restore';
 import ArrowDownLeft from 'lucide-react-native/icons/arrow-down-left';
@@ -57,7 +145,6 @@ import Music from 'lucide-react-native/icons/music';
 import Palette from 'lucide-react-native/icons/palette';
 import Paperclip from 'lucide-react-native/icons/paperclip';
 import PawPrint from 'lucide-react-native/icons/paw-print';
-import Pencil from 'lucide-react-native/icons/pencil';
 import PhilippinePeso from 'lucide-react-native/icons/philippine-peso';
 import Phone from 'lucide-react-native/icons/phone';
 import PiggyBank from 'lucide-react-native/icons/piggy-bank';
@@ -221,4 +308,91 @@ export const ICONS = {
   Users,
   Repeat,
   Paperclip,
+  Percent,
+  TrendingDown,
+  Coffee,
+  Pizza,
+  Beer,
+  Wine,
+  Apple,
+  Croissant,
+  IceCreamCone,
+  Cake,
+  Soup,
+  Sandwich,
+  Milk,
+  Bath,
+  BedDouble,
+  Sofa,
+  Lamp,
+  Refrigerator,
+  WashingMachine,
+  Plug,
+  Lightbulb,
+  Droplet,
+  Flame,
+  Stethoscope,
+  Syringe,
+  Glasses,
+  Scissors,
+  Dog,
+  Cat,
+  Trees,
+  Flower,
+  Sprout,
+  Leaf,
+  Camera,
+  Film,
+  Headphones,
+  Tv,
+  Radio,
+  Book,
+  Library,
+  Star,
+  Heart,
+  Crown,
+  Dices,
+  Puzzle,
+  Umbrella,
+  Sun,
+  CloudRain,
+  Snowflake,
+  Bike,
+  Ship,
+  MapPin,
+  Hotel,
+  Ticket,
+  Anchor,
+  Rocket,
+  Satellite,
+  Laptop,
+  Monitor,
+  Keyboard,
+  Mouse,
+  Printer,
+  Server,
+  HardDrive,
+  Code,
+  Terminal,
+  BriefcaseBusiness,
+  Building2,
+  Factory,
+  Store,
+  Warehouse,
+  Package,
+  Boxes,
+  Truck,
+  HardHat,
+  Hammer,
+  Drill,
+  Handshake,
+  Calculator,
+  School,
+  Award,
+  Trophy,
+  Medal,
+  Pen,
+  Newspaper,
+  CircleDashed,
+  Menu,
 } satisfies Record<LucideIconName, IconComponent>;

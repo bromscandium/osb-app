@@ -5,7 +5,7 @@ import { ScrollView, View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 
 import { ChipGroup } from '@/components/choice/ChipGroup';
-import { Field } from '@/components/fields/Field';
+import { AmountBoundField } from './AmountBoundField';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Segmented } from '@/components/choice/Segmented';
@@ -21,7 +21,6 @@ import {
   type TransactionFilter,
 } from '../domain/filter';
 import { datePeriods } from '../domain/period';
-import { parseAmountInput } from '@/lib/money';
 
 interface Props {
   visible: boolean;
@@ -43,14 +42,17 @@ export const TransactionFilterSheet = ({
 
   return (
     <Overlay visible={visible} onClose={onClose}>
-      <View className="mb-4 flex-row items-center">
-        <OverlayTitle>{t('transactions.filters')}</OverlayTitle>
-        {count > 0 ? (
-          <Text variant="label" tone="primary">
-            {count}
-          </Text>
-        ) : null}
-      </View>
+      <OverlayTitle
+        action={
+          count > 0 ? (
+            <Text variant="label" tone="primary">
+              {count}
+            </Text>
+          ) : null
+        }
+      >
+        {t('transactions.filters')}
+      </OverlayTitle>
 
       <ScrollView
         style={{ flexShrink: 1 }}
@@ -101,29 +103,17 @@ export const TransactionFilterSheet = ({
             </Text>
             <View className="flex-row gap-2">
               <View className="flex-1">
-                <Field
-                  label={t('transactions.minAmount')}
-                  keyboardType="decimal-pad"
-                  placeholder="0"
-                  value={
-                    filter.minAmount === null ? '' : String(filter.minAmount)
-                  }
-                  onChangeText={(value) =>
-                    onChange({ ...filter, minAmount: parseAmountInput(value) })
-                  }
+                <AmountBoundField
+                  placeholder={t('transactions.minAmount')}
+                  value={filter.minAmount}
+                  onChange={(minAmount) => onChange({ ...filter, minAmount })}
                 />
               </View>
               <View className="flex-1">
-                <Field
-                  label={t('transactions.maxAmount')}
-                  keyboardType="decimal-pad"
-                  placeholder="∞"
-                  value={
-                    filter.maxAmount === null ? '' : String(filter.maxAmount)
-                  }
-                  onChangeText={(value) =>
-                    onChange({ ...filter, maxAmount: parseAmountInput(value) })
-                  }
+                <AmountBoundField
+                  placeholder={t('transactions.maxAmount')}
+                  value={filter.maxAmount}
+                  onChange={(maxAmount) => onChange({ ...filter, maxAmount })}
                 />
               </View>
             </View>

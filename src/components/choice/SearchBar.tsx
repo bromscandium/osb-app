@@ -47,20 +47,21 @@ export const SearchBar = ({
 
   const keyboardHeight = useKeyboardHeight();
   const report = useReportFloatingChrome();
-  const chrome = useBottomSpace();
-  const footing = chrome ?? insets.bottom;
+  const chrome = useBottomSpace() ?? 0;
+  const below = chrome > 0 ? chrome : insets.bottom;
+  const resting = chrome > 0 ? 0 : insets.bottom;
   const create = useOnce(onCreate ?? (() => undefined));
 
   const style = {
     paddingBottom: keyboardHeight.interpolate({
-      inputRange: [0, Math.max(1, footing)],
-      outputRange: [SPACE.gutter + footing, SPACE.gutter],
+      inputRange: [0, Math.max(1, below)],
+      outputRange: [SPACE.gutter + resting, SPACE.gutter],
       extrapolate: 'clamp' as const,
     }),
     transform: [
       {
         translateY: keyboardHeight.interpolate({
-          inputRange: [0, footing, footing + LIFT_SPAN],
+          inputRange: [0, below, below + LIFT_SPAN],
           outputRange: [0, 0, -LIFT_SPAN],
           extrapolate: 'clamp' as const,
         }),

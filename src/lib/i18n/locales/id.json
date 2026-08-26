@@ -171,13 +171,13 @@
     "assistantButton": "Tombol asisten di transaksi",
     "assistantVoiceFirst": "Langsung mendengarkan",
     "assistantAutoSave": "Simpan perubahan asisten tanpa konfirmasi",
+    "bankDraftFirst": "Simpan sebagai draf",
     "useAssistant": "Gunakan asisten",
     "deleteChosen_other": "Hapus {{count}} transaksi?",
     "splitParts_other": "{{count}} bagian",
     "leaveTitle": "Simpan yang sudah dimulai?",
     "leaveHint": "Kamu belum menyimpan ini.",
-    "leaveDraft": "Simpan sebagai draf",
-    "leaveErase": "Buang"
+    "leaveDraft": "Simpan sebagai draf"
   },
   "accounts": {
     "title": "Akun",
@@ -1069,7 +1069,6 @@
     "hintDropbox": "Token yang Anda buat sendiri di Dropbox App Console. Ia hanya menjangkau foldernya sendiri.",
     "hintDrive": "Token akses yang kamu buat sendiri. Hanya menjangkau folder yang disimpan Drive untuk aplikasi ini.",
     "services": "Disimpan di mana",
-    "servicesHint": "Satu tempat pada satu waktu. Alamat dan kata sandi tidak meninggalkan perangkat kecuali untuk mencapainya.",
     "chooseService": "Pilih layanan",
     "linked": "Terhubung ke {{name}}",
     "notLinked": "Belum terhubung",
@@ -1087,7 +1086,6 @@
     "errorRateLimited": "Layanan meminta jeda",
     "errorMalformed": "Layanan menjawab dengan sesuatu yang tak terbaca",
     "errorUnsupported": "Layanan ini belum bisa melakukannya",
-    "sealedWarning": "Salinan naik persis seperti keadaannya di perangkat. Tetapkan kata sandi cadangan lebih dulu maka ia naik terenkripsi; tanpa itu ia naik dalam keadaan terbaca.",
     "hintOnedrive": "Tempel token akses OneDrive."
   },
   "apiKeys": {
@@ -1159,6 +1157,7 @@
     "money": "Uang",
     "living": "Sehari-hari",
     "travel": "Perjalanan",
+    "work": "Pekerjaan",
     "brands": "Merek",
     "currency": "Mata uang",
     "things": "Lainnya"

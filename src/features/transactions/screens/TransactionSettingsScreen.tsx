@@ -30,6 +30,14 @@ const TransactionSettingsScreen = () => {
           />
         </Section>
 
+        <Section title={t('connections.banksTitle')}>
+          <ToggleRow
+            label={t('transactions.bankDraftFirst')}
+            value={prefs.bankDraftFirst}
+            onValueChange={(value) => void change('bankDraftFirst', value)}
+          />
+        </Section>
+
         <Section title={t('transactions.assistantTitle')}>
           <ToggleRow
             label={t('transactions.assistantButton')}

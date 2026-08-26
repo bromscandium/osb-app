@@ -13,31 +13,33 @@ export interface CorrectionValues {
   delta: number;
 }
 
+export interface HeldBalance {
+  opening: number;
+  movement: number;
+}
+
 export const balanceWithout = async (
   accountId: string,
   ignoring: string | null,
-): Promise<number> => {
+): Promise<HeldBalance> => {
+  const apart = ignoring === null ? sql`` : sql` and t.id <> ${ignoring}`;
+
   const [row] = await db
     .select({
       opening: accounts.openingBalance,
       movement: sql<number>`coalesce((
       select sum(t.account_amount) from transactions t
-      where t.account_id = ${accounts.id} and t.status = 'accepted'
-        and (${ignoring} is null or t.id <> ${ignoring})
-    ), 0)`,
-      counterMovement: sql<number>`coalesce((
+      where t.account_id = ${accounts.id} and t.status = 'accepted'${apart}
+    ), 0) + coalesce((
       select sum(t.counter_amount) from transactions t
-      where t.counter_account_id = ${accounts.id} and t.status = 'accepted'
-        and (${ignoring} is null or t.id <> ${ignoring})
+      where t.counter_account_id = ${accounts.id} and t.status = 'accepted'${apart}
     ), 0)`,
     })
     .from(accounts)
     .where(eq(accounts.id, accountId))
     .limit(1);
 
-  if (!row) return 0;
-
-  return row.opening + row.movement + row.counterMovement;
+  return row ?? { opening: 0, movement: 0 };
 };
 
 export const writeCorrection = async (

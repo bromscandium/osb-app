@@ -43,6 +43,7 @@ export interface ConnectionValues {
   providerId: string;
   institutionId: string;
   label: string;
+  writeAs?: AutoStatus;
 }
 
 export const createConnection = async (
@@ -55,6 +56,7 @@ export const createConnection = async (
     providerId: values.providerId,
     institutionId: values.institutionId,
     label: values.label.trim(),
+    ...(values.writeAs ? { writeAs: values.writeAs } : {}),
     seenThrough: nowIso(),
   });
 

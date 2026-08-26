@@ -171,6 +171,7 @@
     "assistantButton": "Przycisk asystenta w transakcji",
     "assistantVoiceFirst": "Od razu słuchaj",
     "assistantAutoSave": "Zapisuj zmiany asystenta bez pytania",
+    "bankDraftFirst": "Zapisuj jako szkic",
     "useAssistant": "Użyj asystenta",
     "deleteChosen_one": "Usunąć {{count}} transakcję?",
     "deleteChosen_few": "Usunąć {{count}} transakcje?",
@@ -182,8 +183,7 @@
     "splitParts_other": "{{count}} części",
     "leaveTitle": "Zachować zaczęte?",
     "leaveHint": "Jeszcze tego nie zapisałeś.",
-    "leaveDraft": "Zapisz jako szkic",
-    "leaveErase": "Odrzuć"
+    "leaveDraft": "Zapisz jako szkic"
   },
   "accounts": {
     "title": "Konta",
@@ -1105,7 +1105,6 @@
     "hintDropbox": "Token, który tworzysz sobie w Dropbox App Console. Sięga tylko do własnego folderu.",
     "hintDrive": "Token dostępu, który generujesz samodzielnie. Sięga tylko do folderu, który Drive prowadzi dla tej aplikacji.",
     "services": "Gdzie przechowywać",
-    "servicesHint": "Jedno miejsce naraz. Adres i hasło nie opuszczają urządzenia — chyba że po to, by tam dotrzeć.",
     "chooseService": "Wybierz usługę",
     "linked": "Połączono z {{name}}",
     "notLinked": "Niepołączono",
@@ -1123,7 +1122,6 @@
     "errorRateLimited": "Usługa prosi o przerwę",
     "errorMalformed": "Usługa odpowiedziała czymś nieczytelnym",
     "errorUnsupported": "Ta usługa jeszcze tego nie potrafi",
-    "sealedWarning": "Kopia idzie tam dokładnie taka, jaka leży na urządzeniu. Ustaw najpierw hasło kopii zapasowych, a pójdzie zaszyfrowana; bez hasła pójdzie czytelna.",
     "hintOnedrive": "Wklej token dostępu OneDrive."
   },
   "apiKeys": {
@@ -1195,6 +1193,7 @@
     "money": "Pieniądze",
     "living": "Codzienność",
     "travel": "Podróże",
+    "work": "Praca",
     "brands": "Marki",
     "currency": "Waluty",
     "things": "Inne"

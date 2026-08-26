@@ -8,7 +8,7 @@ import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
 import { Pressable, View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
+import { IconButton } from '@/components/ui/IconButton';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
@@ -105,42 +105,28 @@ const AccountsScreen = () => {
       leading={<DrawerButton label={t('common.menu')} />}
       title={t('tabs.accounts')}
       action={
-        <View className="flex-row items-center">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('accounts.typeTitle')}
+        <View className="flex-row items-center gap-2">
+          <IconButton
+            icon="Shapes"
+            label={t('accounts.typeTitle')}
+            tone={theme.mutedForeground}
             onPress={() => router.push('/account-types')}
-            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon name="Shapes" size={20} color={theme.mutedForeground} />
-          </Pressable>
+          />
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('cashFlow.title')}
+          <IconButton
+            icon="ArrowLeftRight"
+            label={t('cashFlow.title')}
+            tone={theme.mutedForeground}
             onPress={() => router.push('/cash-flow')}
-            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon
-              name="ArrowLeftRight"
-              size={20}
-              color={theme.mutedForeground}
-            />
-          </Pressable>
+          />
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('common.archived')}
-            accessibilityState={{ selected: showArchived }}
+          <IconButton
+            icon="Archive"
+            label={t('common.archived')}
+            tone={showArchived ? theme.primary : theme.mutedForeground}
+            selected={showArchived}
             onPress={() => setShowArchived((current) => !current)}
-            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon
-              name="Archive"
-              size={20}
-              color={showArchived ? theme.primary : theme.mutedForeground}
-            />
-          </Pressable>
+          />
         </View>
       }
     >

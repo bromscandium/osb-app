@@ -11,20 +11,17 @@ const KEYS = {
 
 interface NavigationState {
   hydrated: boolean;
-  atFirstTab: boolean;
   keepDrawerOpen: boolean;
   visibleTabs: string[];
   collapsedGroups: string[];
   hydrate: () => Promise<void>;
   toggleGroup: (key: string) => Promise<void>;
-  setAtFirstTab: (atFirstTab: boolean) => void;
   setKeepDrawerOpen: (value: boolean) => Promise<void>;
   setVisibleTabs: (tabs: string[]) => Promise<void>;
 }
 
 export const useNavigationStore = create<NavigationState>((set, get) => ({
   hydrated: false,
-  atFirstTab: true,
   keepDrawerOpen: false,
   visibleTabs: DEFAULT_VISIBLE_TABS,
   collapsedGroups: [],
@@ -55,9 +52,6 @@ export const useNavigationStore = create<NavigationState>((set, get) => ({
     set({ collapsedGroups });
     await writeSetting(KEYS.collapsedGroups, collapsedGroups.join(','));
   },
-
-  setAtFirstTab: (atFirstTab) =>
-    set((state) => (state.atFirstTab === atFirstTab ? state : { atFirstTab })),
 
   setKeepDrawerOpen: async (keepDrawerOpen) => {
     set({ keepDrawerOpen });

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
+import { IconButton } from '@/components/ui/IconButton';
 import { Segmented } from '@/components/choice/Segmented';
 import { TabPager } from '@/components/choice/TabPager';
 import { ScreenList } from '@/components/layout/ScreenList';
@@ -41,14 +41,12 @@ const ApiKeysScreen = () => {
       padded={false}
       title={t('settings.apiKeys')}
       action={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('apiKeys.about')}
+        <IconButton
+          icon="Info"
+          label={t('apiKeys.about')}
+          tone={theme.mutedForeground}
           onPress={() => setExplaining(true)}
-          className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-        >
-          <Icon name="Info" size={20} color={theme.mutedForeground} />
-        </Pressable>
+        />
       }
       headerBelow={
         <Segmented

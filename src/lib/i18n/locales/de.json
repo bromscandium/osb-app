@@ -171,6 +171,7 @@
     "assistantButton": "Assistentenknopf in der Buchung",
     "assistantVoiceFirst": "Sofort zuhören",
     "assistantAutoSave": "Änderungen des Assistenten ohne Rückfrage speichern",
+    "bankDraftFirst": "Als Entwurf speichern",
     "useAssistant": "Assistent nutzen",
     "deleteChosen_one": "{{count}} Buchung löschen?",
     "deleteChosen_other": "{{count}} Buchungen löschen?",
@@ -178,8 +179,7 @@
     "splitParts_other": "{{count}} Teile",
     "leaveTitle": "Angefangenes behalten?",
     "leaveHint": "Du hast das noch nicht gespeichert.",
-    "leaveDraft": "Als Entwurf speichern",
-    "leaveErase": "Verwerfen"
+    "leaveDraft": "Als Entwurf speichern"
   },
   "accounts": {
     "title": "Konten",
@@ -1081,7 +1081,6 @@
     "hintDropbox": "Ein Token, das Sie sich selbst in der Dropbox App Console erstellen. Es erreicht nur den eigenen Ordner.",
     "hintDrive": "Ein Zugriffstoken, das du dir selbst erzeugst. Es erreicht nur den Ordner, den Drive für diese App führt.",
     "services": "Wo es liegen soll",
-    "servicesHint": "Ein Ort zur Zeit. Adresse und Passwort verlassen das Gerät nur, um ihn zu erreichen.",
     "chooseService": "Dienst wählen",
     "linked": "Verbunden mit {{name}}",
     "notLinked": "Nicht verbunden",
@@ -1099,7 +1098,6 @@
     "errorRateLimited": "Der Dienst bittet um eine Pause",
     "errorMalformed": "Der Dienst hat etwas Unlesbares geantwortet",
     "errorUnsupported": "Das kann dieser Dienst noch nicht",
-    "sealedWarning": "Eine Kopie geht genau so hoch, wie sie auf dem Gerät liegt. Setzen Sie zuerst ein Backup-Passwort, dann geht sie verschlüsselt hoch; ohne eines geht sie lesbar hoch.",
     "hintOnedrive": "Füge ein OneDrive-Zugriffstoken ein."
   },
   "apiKeys": {
@@ -1171,6 +1169,7 @@
     "money": "Geld",
     "living": "Alltag",
     "travel": "Reise",
+    "work": "Arbeit",
     "brands": "Marken",
     "currency": "Währungen",
     "things": "Sonstiges"

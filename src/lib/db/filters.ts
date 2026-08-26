@@ -40,16 +40,15 @@ export const withinRange = (
   return undefined;
 };
 
-export const magnitudeBetween = (
+export const amountBetween = (
   column: Column,
   min: number | null,
   max: number | null,
 ): SQL[] => {
-  const size = sql`abs(${column})`;
   const conditions: SQL[] = [];
 
-  if (min !== null) conditions.push(gte(size, min));
-  if (max !== null) conditions.push(lte(size, max));
+  if (min !== null) conditions.push(gte(column, min));
+  if (max !== null) conditions.push(lte(column, max));
 
   return conditions;
 };

@@ -34,6 +34,8 @@ import {
 } from '../domain/suggestions';
 
 import { Segmented } from '@/components/choice/Segmented';
+import { useTheme } from '@/lib/theme';
+import { isSectionKind } from '../domain/kind-sections';
 import { Section } from '@/components/rows/Section';
 import {
   draftSchema,
@@ -44,7 +46,7 @@ import {
 } from '../domain/draft';
 import { transactionTypes, type TransactionType } from '@/lib/db';
 import type { TransactionStatus } from '@/lib/db/schema/transactions';
-import { isFilled } from '@/features/transactions/domain/filled';
+import { sameParts, sameValues } from '@/features/transactions/domain/dirty';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
@@ -125,6 +127,7 @@ export const TransactionForm = ({
   bindFill,
 }: Props) => {
   const { t, i18n } = useTranslation();
+  const theme = useTheme();
 
   const [split, setSplit] = useState(initialSplit);
   const [parts, setParts] = useState<SplitPart[]>(() => [
@@ -134,6 +137,7 @@ export const TransactionForm = ({
     ]),
   ]);
   const [form, setForm] = useState<FormState>(initial);
+  const [pristine] = useState(() => ({ form: initial, split, parts }));
   const { height: keyboardHeight } = useKeyboardLift(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touchedCurrency, setTouchedCurrency] = useState(false);
@@ -349,7 +353,11 @@ export const TransactionForm = ({
     await onSubmit(values, form.payeeName || null, asStatus ?? form.status);
   };
 
-  onDirtyChange?.(isFilled(form));
+  onDirtyChange?.(
+    !sameValues(form, pristine.form) ||
+      split !== pristine.split ||
+      (split && !sameParts(parts, pristine.parts)),
+  );
 
   bindSubmit?.(submit);
 
@@ -379,6 +387,7 @@ export const TransactionForm = ({
         options={EDITABLE_TYPES.map((type) => ({
           value: type,
           label: t(`transactions.type.${type}`),
+          tint: isSectionKind(type) ? theme[type] : undefined,
         }))}
       />
 

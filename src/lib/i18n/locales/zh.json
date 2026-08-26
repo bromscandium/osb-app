@@ -171,13 +171,13 @@
     "assistantButton": "交易页的助手按钮",
     "assistantVoiceFirst": "打开即开始聆听",
     "assistantAutoSave": "不询问即保存助手的更改",
+    "bankDraftFirst": "保存为草稿",
     "useAssistant": "使用助手",
     "deleteChosen_other": "删除 {{count}} 笔交易？",
     "splitParts_other": "{{count}} 笔拆分",
     "leaveTitle": "保留已经填的内容吗？",
     "leaveHint": "你还没有保存。",
-    "leaveDraft": "保存为草稿",
-    "leaveErase": "丢弃"
+    "leaveDraft": "保存为草稿"
   },
   "accounts": {
     "title": "账户",
@@ -1069,7 +1069,6 @@
     "hintDropbox": "你在 Dropbox App Console 中自行生成的令牌。它只能触及自己的文件夹。",
     "hintDrive": "你自己生成的访问令牌。它只能访问 Drive 为此应用保留的文件夹。",
     "services": "存放在哪里",
-    "servicesHint": "一次只用一处。地址和密码除了用于抵达那里，不会离开设备。",
     "chooseService": "选择一项服务",
     "linked": "已连接到 {{name}}",
     "notLinked": "未连接",
@@ -1087,7 +1086,6 @@
     "errorRateLimited": "该服务要求稍候",
     "errorMalformed": "该服务返回了无法读取的内容",
     "errorUnsupported": "这项服务暂时做不到",
-    "sealedWarning": "副本会原样上传，与它在设备上的状态一致。先设置备份密码，它就会加密后上传；没有密码，它上传时是可读的。",
     "hintOnedrive": "粘贴 OneDrive 访问令牌。"
   },
   "apiKeys": {
@@ -1159,6 +1157,7 @@
     "money": "资金",
     "living": "日常",
     "travel": "出行",
+    "work": "工作",
     "brands": "品牌",
     "currency": "货币",
     "things": "其他"

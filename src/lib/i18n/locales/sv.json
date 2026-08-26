@@ -171,6 +171,7 @@
     "assistantButton": "Assistentknapp på en transaktion",
     "assistantVoiceFirst": "Börja lyssna direkt",
     "assistantAutoSave": "Spara assistentens ändringar utan att fråga",
+    "bankDraftFirst": "Spara som utkast",
     "useAssistant": "Använd assistenten",
     "deleteChosen_one": "Radera {{count}} transaktion?",
     "deleteChosen_other": "Radera {{count}} transaktioner?",
@@ -178,8 +179,7 @@
     "splitParts_other": "{{count}} delar",
     "leaveTitle": "Behålla det du börjat?",
     "leaveHint": "Du har inte sparat det här än.",
-    "leaveDraft": "Spara som utkast",
-    "leaveErase": "Kasta"
+    "leaveDraft": "Spara som utkast"
   },
   "accounts": {
     "title": "Konton",
@@ -1081,7 +1081,6 @@
     "hintDropbox": "En token du skapar åt dig själv i Dropbox App Console. Den når bara sin egen mapp.",
     "hintDrive": "En åtkomsttoken du skapar själv. Den når bara mappen som Drive håller för den här appen.",
     "services": "Var det ska ligga",
-    "servicesHint": "En plats i taget. Adress och lösenord lämnar enheten bara för att nå den.",
     "chooseService": "Välj en tjänst",
     "linked": "Ansluten till {{name}}",
     "notLinked": "Inte ansluten",
@@ -1099,7 +1098,6 @@
     "errorRateLimited": "Tjänsten ber om en paus",
     "errorMalformed": "Tjänsten svarade med något oläsligt",
     "errorUnsupported": "Det klarar den här tjänsten inte än",
-    "sealedWarning": "En kopia går upp precis som den ligger på enheten. Sätt ett säkerhetskopielösenord först, så går den upp krypterad; utan går den upp läsbar.",
     "hintOnedrive": "Klistra in en OneDrive-åtkomsttoken."
   },
   "apiKeys": {
@@ -1171,6 +1169,7 @@
     "money": "Pengar",
     "living": "Vardag",
     "travel": "Resor",
+    "work": "Arbete",
     "brands": "Varumärken",
     "currency": "Valutor",
     "things": "Övrigt"

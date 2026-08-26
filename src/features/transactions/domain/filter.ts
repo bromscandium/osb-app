@@ -88,10 +88,10 @@ const withinAmount = (
   min: number | null,
   max: number | null,
 ): boolean => {
-  const magnitude = Math.abs(amount / 1_000_000);
+  const value = amount / 1_000_000;
 
-  if (min !== null && magnitude < min) return false;
-  if (max !== null && magnitude > max) return false;
+  if (min !== null && value < min) return false;
+  if (max !== null && value > max) return false;
   return true;
 };
 

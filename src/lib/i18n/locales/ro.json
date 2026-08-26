@@ -171,6 +171,7 @@
     "assistantButton": "Buton de asistent la tranzacție",
     "assistantVoiceFirst": "Începe să asculte imediat",
     "assistantAutoSave": "Salvează modificările asistentului fără confirmare",
+    "bankDraftFirst": "Salvează ca ciornă",
     "useAssistant": "Folosește asistentul",
     "deleteChosen_one": "Ștergi {{count}} tranzacție?",
     "deleteChosen_few": "Ștergi {{count}} tranzacții?",
@@ -180,8 +181,7 @@
     "splitParts_other": "{{count}} de părți",
     "leaveTitle": "Păstrezi ce ai început?",
     "leaveHint": "Încă nu ai salvat asta.",
-    "leaveDraft": "Salvează ca ciornă",
-    "leaveErase": "Aruncă"
+    "leaveDraft": "Salvează ca ciornă"
   },
   "accounts": {
     "title": "Conturi",
@@ -1093,7 +1093,6 @@
     "hintDropbox": "Un token pe care ți-l creezi singur în Dropbox App Console. Ajunge doar la propriul folder.",
     "hintDrive": "Un token de acces pe care ți-l generezi singur. Ajunge doar la folderul pe care Drive îl ține pentru această aplicație.",
     "services": "Unde să stea",
-    "servicesHint": "Un singur loc pe rând. Adresa și parola nu părăsesc dispozitivul decât ca să ajungă acolo.",
     "chooseService": "Alege un serviciu",
     "linked": "Conectat la {{name}}",
     "notLinked": "Neconectat",
@@ -1111,7 +1110,6 @@
     "errorRateLimited": "Serviciul cere o pauză",
     "errorMalformed": "Serviciul a răspuns cu ceva ilizibil",
     "errorUnsupported": "Serviciul acesta încă nu poate face asta",
-    "sealedWarning": "O copie urcă exact așa cum stă pe dispozitiv. Setează întâi o parolă a copiilor și va urca criptată; fără ea, urcă lizibilă.",
     "hintOnedrive": "Lipește un token de acces OneDrive."
   },
   "apiKeys": {
@@ -1183,6 +1181,7 @@
     "money": "Bani",
     "living": "Zi cu zi",
     "travel": "Călătorii",
+    "work": "Muncă",
     "brands": "Mărci",
     "currency": "Valute",
     "things": "Altele"

@@ -171,6 +171,7 @@
     "assistantButton": "Pulsante dell’assistente nella transazione",
     "assistantVoiceFirst": "Ascolta subito",
     "assistantAutoSave": "Salva le modifiche dell’assistente senza chiedere",
+    "bankDraftFirst": "Salva come bozza",
     "useAssistant": "Usa l’assistente",
     "deleteChosen_one": "Eliminare {{count}} transazione?",
     "deleteChosen_many": "Eliminare {{count}} transazioni?",
@@ -180,8 +181,7 @@
     "splitParts_other": "{{count}} parti",
     "leaveTitle": "Tenere quello che hai iniziato?",
     "leaveHint": "Non l’hai ancora salvato.",
-    "leaveDraft": "Salva come bozza",
-    "leaveErase": "Scarta"
+    "leaveDraft": "Salva come bozza"
   },
   "accounts": {
     "title": "Conti",
@@ -1093,7 +1093,6 @@
     "hintDropbox": "Un token che generi tu stesso nella App Console di Dropbox. Raggiunge solo la propria cartella.",
     "hintDrive": "Un token di accesso che generi tu stesso. Raggiunge solo la cartella che Drive tiene per questa app.",
     "services": "Dove tenerlo",
-    "servicesHint": "Un posto per volta. Indirizzo e password non lasciano il dispositivo se non per raggiungerlo.",
     "chooseService": "Scegli un servizio",
     "linked": "Collegato a {{name}}",
     "notLinked": "Non collegato",
@@ -1111,7 +1110,6 @@
     "errorRateLimited": "Il servizio chiede una pausa",
     "errorMalformed": "Il servizio ha risposto con qualcosa di illeggibile",
     "errorUnsupported": "Questo servizio non sa ancora farlo",
-    "sealedWarning": "Una copia parte esattamente com’è sul dispositivo. Imposta prima una password dei backup e partirà cifrata; senza, parte leggibile.",
     "hintOnedrive": "Incolla un token di accesso OneDrive."
   },
   "apiKeys": {
@@ -1183,6 +1181,7 @@
     "money": "Denaro",
     "living": "Quotidiano",
     "travel": "Viaggio",
+    "work": "Lavoro",
     "brands": "Marchi",
     "currency": "Valute",
     "things": "Altro"

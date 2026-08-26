@@ -171,13 +171,13 @@
     "assistantButton": "Nút trợ lý trong giao dịch",
     "assistantVoiceFirst": "Nghe ngay lập tức",
     "assistantAutoSave": "Lưu thay đổi của trợ lý mà không hỏi",
+    "bankDraftFirst": "Lưu dưới dạng bản nháp",
     "useAssistant": "Dùng trợ lý",
     "deleteChosen_other": "Xoá {{count}} giao dịch?",
     "splitParts_other": "{{count}} phần",
     "leaveTitle": "Giữ lại phần đã nhập?",
     "leaveHint": "Bạn chưa lưu cái này.",
-    "leaveDraft": "Lưu dưới dạng bản nháp",
-    "leaveErase": "Bỏ đi"
+    "leaveDraft": "Lưu dưới dạng bản nháp"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -1069,7 +1069,6 @@
     "hintDropbox": "Một token bạn tự tạo trong Dropbox App Console. Nó chỉ chạm tới thư mục của chính nó.",
     "hintDrive": "Mã truy cập bạn tự tạo. Nó chỉ tới được thư mục mà Drive giữ cho ứng dụng này.",
     "services": "Cất ở đâu",
-    "servicesHint": "Mỗi lần một nơi. Địa chỉ và mật khẩu không rời thiết bị, trừ khi để tới được nơi đó.",
     "chooseService": "Chọn một dịch vụ",
     "linked": "Đã kết nối với {{name}}",
     "notLinked": "Chưa kết nối",
@@ -1087,7 +1086,6 @@
     "errorRateLimited": "Dịch vụ xin tạm dừng",
     "errorMalformed": "Dịch vụ trả lời bằng thứ không đọc được",
     "errorUnsupported": "Dịch vụ này chưa làm được điều đó",
-    "sealedWarning": "Bản sao đi lên đúng như nó đang nằm trên thiết bị. Hãy đặt mật khẩu sao lưu trước thì nó sẽ đi lên ở dạng mã hoá; không có mật khẩu thì nó đi lên ở dạng đọc được.",
     "hintOnedrive": "Dán mã truy cập OneDrive."
   },
   "apiKeys": {
@@ -1159,6 +1157,7 @@
     "money": "Tiền",
     "living": "Đời sống",
     "travel": "Đi lại",
+    "work": "Công việc",
     "brands": "Thương hiệu",
     "currency": "Tiền tệ",
     "things": "Khác"

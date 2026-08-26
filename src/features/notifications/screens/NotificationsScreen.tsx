@@ -9,11 +9,8 @@ import {
 } from '@/features/notifications/components/NoticeRow';
 import { noticeList } from '@/features/notifications/domain/kinds';
 import { useNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
-import { useEdgeSwipeOnly } from '@/hooks/useDrawerSwipe';
 
 const NotificationsScreen = () => {
-  useEdgeSwipeOnly();
-
   const { t } = useTranslation();
   const { prefs, set } = useNoticePrefs();
 

@@ -77,7 +77,10 @@ export const PickerSheet = <T extends string>({
         </Pressable>
       ) : null}
 
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={{ flexShrink: 1 }}
+        showsVerticalScrollIndicator={false}
+      >
         {matching.map((section) => (
           <View key={section.key} className="pb-3">
             <View className="flex-row items-center gap-2 pb-2">

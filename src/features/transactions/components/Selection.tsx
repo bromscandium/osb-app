@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
+import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
@@ -30,19 +30,17 @@ export const SelectionActions = ({
     onPress: () => void,
     tone?: string,
   ) => (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
+    <IconButton
+      icon={icon}
+      label={label}
+      tone={tone}
       disabled={busy}
       onPress={onPress}
-      className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-    >
-      <Icon name={icon} size={20} color={tone ?? theme.foreground} />
-    </Pressable>
+    />
   );
 
   return (
-    <View className="flex-row items-center">
+    <View className="flex-row items-center gap-2">
       {action(t('common.selectAll'), 'CopyCheck', onSelectAll)}
       {action(t('transactions.duplicate'), 'Copy', onDuplicate)}
       {action(t('common.delete'), 'Trash2', onDelete, theme.destructive)}

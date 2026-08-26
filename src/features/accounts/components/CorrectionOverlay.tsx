@@ -4,10 +4,12 @@ import type { Option } from '@/components/choice/OptionList';
 import { Overlay } from '@/components/overlays/Overlay';
 import { CorrectionForm } from '@/features/accounts/components/CorrectionForm';
 import {
-  amountOf,
   correctionDraft,
+  deltaOf,
+  openingMoved,
   type CorrectionDraft,
 } from '@/features/accounts/domain/correction';
+import { setOpeningBalance } from '@/lib/db/repositories/accounts';
 import {
   balanceWithout,
   updateCorrection,
@@ -26,6 +28,11 @@ interface Props {
   onClose: () => void;
 }
 
+interface Held {
+  opening: number;
+  movement: number;
+}
+
 export const CorrectionOverlay = ({
   visible,
   accountId,
@@ -35,7 +42,7 @@ export const CorrectionOverlay = ({
   onClose,
 }: Props) => {
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
-  const [base, setBase] = useState<number | null>(null);
+  const [held, setHeld] = useState<Held | null>(null);
   const [draft, setDraft] = useState<CorrectionDraft | null>(null);
 
   useEffect(() => {
@@ -43,7 +50,7 @@ export const CorrectionOverlay = ({
 
     if (!visible) {
       const clear = setTimeout(() => {
-        setBase(null);
+        setHeld(null);
         setDraft(null);
       }, 0);
 
@@ -53,13 +60,15 @@ export const CorrectionOverlay = ({
       };
     }
 
-    void balanceWithout(accountId, correctionId).then((held) => {
+    void balanceWithout(accountId, correctionId).then((row) => {
       if (!alive) return;
 
-      const balance = fromMicros(microsFromRaw(held));
-      setBase(balance);
+      const opening = fromMicros(microsFromRaw(row.opening));
+      const movement = fromMicros(microsFromRaw(row.movement));
+
+      setHeld({ opening, movement });
       setDraft({
-        ...correctionDraft(accountId, currency, balance),
+        ...correctionDraft(accountId, currency, opening, movement),
         id: correctionId,
       });
     });
@@ -69,32 +78,37 @@ export const CorrectionOverlay = ({
     };
   }, [visible, accountId, currency, correctionId]);
 
-  const save = async (filled: CorrectionDraft) => {
-    const delta = amountOf(filled.delta);
-    if (delta === null) return;
+  const save = async (filled: CorrectionDraft, room: Held) => {
+    const opening = openingMoved(filled, room.opening);
+    if (opening !== null) await setOpeningBalance(filled.accountId, opening);
 
-    const values = {
-      accountId: filled.accountId,
-      currency: filled.currency,
-      delta,
-    };
-    const table = useRatesStore.getState().table;
+    const delta = deltaOf(filled, room.movement);
 
-    if (filled.id)
-      await updateCorrection(filled.id, values, table, baseCurrency);
-    else await writeCorrection(values, table, baseCurrency);
+    if (delta !== null) {
+      const values = {
+        accountId: filled.accountId,
+        currency: filled.currency,
+        delta,
+      };
+      const table = useRatesStore.getState().table;
+
+      if (filled.id)
+        await updateCorrection(filled.id, values, table, baseCurrency);
+      else await writeCorrection(values, table, baseCurrency);
+    }
 
     onClose();
   };
 
   return (
     <Overlay visible={visible} onClose={onClose}>
-      {draft && base !== null ? (
+      {draft && held ? (
         <CorrectionForm
           draft={draft}
-          base={base}
+          opening={held.opening}
+          movement={held.movement}
           accounts={accounts}
-          onSave={(filled) => void save(filled)}
+          onSave={(filled) => void save(filled, held)}
         />
       ) : null}
     </Overlay>
