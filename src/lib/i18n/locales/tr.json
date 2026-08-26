@@ -978,6 +978,18 @@
         "body": "Widget, uygulamayı önce açmadan işlem eklemenizi sağlar. Kilidin varlık amacı tam olarak bu kolaylığı korumaktır.\n\n---\n\n## Widget ne gösterir\n\nParanızla ilgili hiçbir şey göstermez. Bir rapor değil, bir tuştur: ana ekranda kimsenin okuyamayacağı şekilde bakiye, son işlem veya rakamlar yer almaz.\n\n## Üzerine dokunduğunuzda ne olur\n\nKilit ayarlanmamışsa form doğrudan açılır. Kilit ayarlanmış ve widget kilidi etkinleştirilmişse önce PIN sorulur ve ardından form açılır.\n\n## Asistan girişi\n\nSesle veya cümleyle işlem eklerken de aynı kurallar geçerlidir: önce kilit, sonra giriş alanı.\n\n> Uygulama kilidi olmadan widget kilidi etkinleştirilemez. Çünkü sorulacak bir kilit olmaz."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Sınır koymak",
+        "summary": "Bir kategori, bir tutar ve her şeyin ne sıklıkla yeniden başladığı.",
+        "body": "Bütçe, tek bir kategoriye konan sınırdır. Bir tutarı, o tutarın para birimini ve bir dönemi taşır: haftalık, aylık, üç aylık ya da yıllık.\n\n---\n\n## Dönem ne demek\n\nDönem, başlangıcını sizin seçtiğiniz bir zaman aralığı değil, bir ritimdir. Aylık bütçe her ayın birinde yeniden başlar, haftalık olan her haftanın başında. Dönüşten önce harcanan, ait olduğu dönemde kalır.\n\n## Tek kategori ya da bütün bir dal\n\nÜst kategoriye konan sınır, altındaki her şeyi sayar. Yemek'e koyun, kahve ile market alışverişi birlikte sayılsın. Kahve'ye de bir tane koyun, ikisi ayrı sayılır — dar sınır geniş olandan iki kez düşülmez.\n\n## Tek hesaba bağlamak\n\nBir bütçe tek bir hesapla sınırlanabilir. Belirtilmezse, para nereden gitmiş olursa olsun kategoriyi sayar.\n\n> Sınır bir ölçüdür, kural değil. Aşıldığında hiçbir şey engellenmez; sayı yalnızca döner ve size söyler."
+      },
+      "counting": {
+        "title": "Ona ne sayılır",
+        "summary": "Kategorideki kabul edilmiş harcamalar, bütçenin para birimine çevrilerek.",
+        "body": "Bütçe, içinde bulunulan dönemde kendi kategorisinde gerçekten harcananı sayar.\n\n---\n\n## Sayılanlar\n\n- Kategorideki ya da altındaki herhangi bir kategorideki harcamalar.\n- Yalnızca kabul edilmiş işlemler. Taslak, siz kabul edene dek bekler; iptal edilen ise hiç ulaşmaz.\n- Yalnızca istatistiklere dahil edilmek üzere işaretlenmiş işlemler. Kenara ayırdığınız şey burada da kenarda kalır.\n\n## Sayılmayanlar\n\n- Gelirler, hangi kategoriyi taşırlarsa taşısınlar.\n- Kendi hesaplarınız arasındaki aktarımlar — parayı taşımak onu harcamak değildir.\n- Bakiye düzeltmesi, istatistiklerde sayılmasına izin vermediyseniz.\n\n## Para birimleri\n\nBaşka para birimindeki bir işlem, bugünün değil, işlemin kendisinde tutulan kurla çevrilir. Bütçenin geçmiş bir hafta için gösterdiği şey kurlar oynadıkça kaymaz.\n\n> Sınırın aşılması, negatif bir kalan olarak değil, aşıldığı tutar olarak gösterilir — soru genellikle ne kadar üstünde olduğudur, sıfırdan ne kadar uzakta olduğu değil."
+      }
+    },
     "reports": {
       "period": {
         "title": "Bir dönemin nasıl hesaplandığı",

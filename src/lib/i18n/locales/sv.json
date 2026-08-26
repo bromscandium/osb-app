@@ -978,6 +978,18 @@
         "body": "Wifgeten lägger till en transaktion utan att appen behöver öppnas först. Den bekvämligheten är exakt vad ett lås är till för.\n\n---\n\n## Vad widgeten visar\n\nIngenting om dina pengar. Det är en knapp, inte en rapport: inget saldo, ingen senaste transaktion, inga siffror på startskärmen där vem som helst kan läsa dem.\n\n## Vad som händer när du trycker på den\n\nOm inget lås är aktiverat öppnas formuläret direkt. Om ett lås är aktiverat och widgetlåset är på frågas efter PIN-koden först, och formuläret öppnas bakom den.\n\n## Assistentinmatningen\n\nSamma regler gäller för att lägga till en transaktion med röst eller mening: låset kommer först, sedan inmatningen.\n\n> Widgetlåset kan inte aktiveras innan ett applås finns. Det skulle inte finnas något att fråga efter."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Sätta en gräns",
+        "summary": "En kategori, ett belopp och hur ofta allt börjar om.",
+        "body": "En budget är en gräns för en kategori. Den bär ett belopp, valutan för det beloppet och en period: vecka, månad, kvartal eller år.\n\n---\n\n## Vad en period betyder\n\nPerioden är inte en tidsrymd som du väljer en start för; den är en rytm. En månadsbudget börjar om den första i varje månad, en veckobudget i början av varje vecka. Det som spenderats före skiftet stannar hos den period det tillhörde.\n\n## En kategori eller en hel gren\n\nEn gräns satt på en överordnad kategori räknar allt under den. Sätt den på Mat så räknas kaffet och matinköpen tillsammans. Sätt en även på Kaffe så räknas de var för sig — den smalare gränsen dras inte från den bredare två gånger.\n\n## Att binda en budget till ett konto\n\nEn budget kan begränsas till ett enda konto. Lämnas det öppet räknar den kategorin oavsett var pengarna kom ifrån.\n\n> En gräns är ett mått, inte en regel. Ingenting blockeras när den passeras; siffran vänder sig bara om och säger det."
+      },
+      "counting": {
+        "title": "Vad som räknas mot den",
+        "summary": "Godkända utgifter i kategorin, omräknade till budgetens valuta.",
+        "body": "En budget räknar det som faktiskt spenderats i dess kategori under den pågående perioden.\n\n---\n\n## Vad som räknas\n\n- Utgifter i kategorin eller i någon kategori under den.\n- Endast godkända transaktioner. Ett utkast väntar tills du godkänner det, och en annullerad kommer aldrig fram.\n- Endast transaktioner som är markerade att räknas med i statistiken. Det du lagt åt sidan är åt sidan även här.\n\n## Vad som inte gör det\n\n- Inkomster, vilken kategori de än bär.\n- Överföringar mellan egna konton — att flytta pengar är inte att spendera dem.\n- En saldokorrigering, om du inte låtit den räknas med i statistiken.\n\n## Valutor\n\nEn transaktion i annan valuta räknas om till den kurs som hålls på transaktionen själv, inte till dagens. Det budgeten visar för en gången vecka driver inte iväg när kurserna rör sig.\n\n> Över gränsen visas som beloppet den passerades med, inte som en negativ rest — frågan är oftast hur långt över, inte hur långt från noll."
+      }
+    },
     "reports": {
       "period": {
         "title": "Hur en period räknas",

@@ -978,6 +978,18 @@
         "body": "The widget adds a transaction without opening the app first. That convenience is exactly what a lock is for.\n\n---\n\n## What the widget shows\n\nNothing about your money. It is a button, not a report: no balance, no last transaction, no figures on the home screen where anyone can read them.\n\n## What happens when you tap it\n\nWith no lock set, the form opens straight away. With a lock set and the widget lock turned on, the PIN is asked for first, and the form opens behind it.\n\n## The assistant entry\n\nThe same rules apply to adding a transaction by voice or by sentence: the lock comes first, then the composer.\n\n> The widget lock cannot be turned on before an app lock exists. There would be nothing to ask for."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Setting a limit",
+        "summary": "A category, an amount, and how often it starts again.",
+        "body": "A budget is a limit on one category. It carries an amount, the currency that amount is in, and a period — weekly, monthly, quarterly or yearly.\n\n---\n\n## What a period means\n\nThe period is not a length of time you pick a start for; it is a rhythm. A monthly budget begins again on the first of every month, a weekly one at the start of every week. Whatever was spent before the turn stays behind with the period it belonged to.\n\n## One category, or a branch of them\n\nA limit set on a parent category counts everything beneath it. Set one on Food and it holds the coffee and the groceries together. Set one on Coffee as well and the two are counted separately — the narrower limit does not come out of the wider one twice.\n\n## Tying a budget to one account\n\nA budget may be limited to a single account. Left unset, it counts the category wherever the money came from.\n\n> A limit is a measure, not a rule. Nothing is blocked when it is passed; the figure simply turns and tells you."
+      },
+      "counting": {
+        "title": "What counts against it",
+        "summary": "Accepted spending in the category, converted to the budget's currency.",
+        "body": "A budget counts what has actually been spent in its category during the current period.\n\n---\n\n## What is counted\n\n- Expenses in the category, or in any category beneath it.\n- Only transactions that are accepted. A draft waits until you accept it, and a cancelled one never arrives.\n- Only transactions marked to count in the statistics. Anything you have set aside is set aside here too.\n\n## What is not\n\n- Income, whatever category it carries.\n- Transfers between your own accounts — moving money is not spending it.\n- A balance correction, unless you left it counting in the statistics.\n\n## Currencies\n\nA transaction in another currency is converted at the rate held on the transaction itself, not at today's rate. What the budget shows for a past week does not drift as rates move.\n\n> Over the limit is shown as the amount by which it was passed, not as a negative remainder — the question is usually how far over, not how far from zero."
+      }
+    },
     "reports": {
       "period": {
         "title": "How a period is counted",

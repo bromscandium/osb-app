@@ -968,6 +968,18 @@
         "body": "Tiện ích cho phép thêm giao dịch mà không cần mở ứng dụng trước. Sự tiện lợi đó chính là lý do cần có khóa.\n\n---\n\n## Tiện ích hiển thị những gì\n\nKhông có gì liên quan đến tiền bạc của bạn. Đó là một nút bấm, không phải một báo cáo: không có số dư, không có giao dịch gần nhất, không có con số nào trên màn hình chính để người khác có thể đọc được.\n\n## Điều gì xảy ra khi bạn chạm vào\n\nKhi chưa thiết lập khóa, biểu mẫu sẽ mở ra ngay lập tức. Khi đã bật khóa và bật tính năng khóa tiện ích, hệ thống sẽ yêu cầu nhập mã PIN trước, và biểu mẫu sẽ mở ra phía sau lớp khóa đó.\n\n## Lối vào của trợ lý\n\nCác quy tắc tương tự áp dụng cho việc thêm giao dịch bằng giọng nói hoặc câu lệnh: khóa xuất hiện trước, sau đó mới đến phần nhập liệu.\n\n> Khóa tiện ích không thể được bật trước khi có khóa ứng dụng. Khi đó sẽ không có gì để hỏi mã PIN cả."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Đặt một hạn mức",
+        "summary": "Một danh mục, một số tiền, và mọi thứ bắt đầu lại bao lâu một lần.",
+        "body": "Ngân sách là hạn mức đặt lên một danh mục. Nó mang một số tiền, đơn vị tiền của số đó, và một chu kỳ: tuần, tháng, quý hoặc năm.\n\n---\n\n## Chu kỳ nghĩa là gì\n\nChu kỳ không phải một khoảng thời gian mà bạn chọn điểm bắt đầu; nó là một nhịp. Ngân sách tháng bắt đầu lại vào ngày đầu mỗi tháng, ngân sách tuần vào đầu mỗi tuần. Những gì đã tiêu trước lúc chuyển kỳ vẫn ở lại với chu kỳ mà nó thuộc về.\n\n## Một danh mục, hay cả một nhánh\n\nHạn mức đặt trên danh mục cha sẽ tính mọi thứ bên dưới nó. Đặt lên Ăn uống thì cà phê và đi chợ được tính chung. Đặt thêm một hạn mức lên Cà phê thì hai bên được tính riêng — hạn mức hẹp hơn không bị trừ hai lần khỏi hạn mức rộng hơn.\n\n## Buộc vào một tài khoản\n\nNgân sách có thể giới hạn ở một tài khoản duy nhất. Nếu để trống, nó tính danh mục bất kể tiền ra từ đâu.\n\n> Hạn mức là thước đo, không phải luật. Vượt qua thì chẳng có gì bị chặn; con số chỉ quay lại và nói cho bạn biết."
+      },
+      "counting": {
+        "title": "Những gì bị trừ vào nó",
+        "summary": "Chi tiêu đã chấp nhận trong danh mục, quy đổi sang tiền của ngân sách.",
+        "body": "Ngân sách tính những gì thực sự đã tiêu trong danh mục của nó trong chu kỳ hiện tại.\n\n---\n\n## Những gì được tính\n\n- Chi tiêu trong danh mục, hoặc trong bất kỳ danh mục nào bên dưới nó.\n- Chỉ những giao dịch đã chấp nhận. Bản nháp chờ đến khi bạn chấp nhận, còn giao dịch đã hủy thì không bao giờ đến.\n- Chỉ những giao dịch được đánh dấu tính vào thống kê. Thứ bạn đã để riêng ra thì ở đây cũng để riêng.\n\n## Những gì không\n\n- Thu nhập, dù mang danh mục nào.\n- Chuyển khoản giữa các tài khoản của chính bạn — dời tiền không phải là tiêu tiền.\n- Chỉnh sửa số dư, trừ khi bạn để nó tính vào thống kê.\n\n## Tiền tệ\n\nGiao dịch bằng đơn vị tiền khác được quy đổi theo tỷ giá lưu ngay trên giao dịch đó, không phải tỷ giá hôm nay. Con số ngân sách hiển thị cho một tuần đã qua không trôi theo tỷ giá.\n\n> Vượt hạn mức hiện ra là số tiền đã vượt, chứ không phải phần còn lại âm — câu hỏi thường là vượt bao xa, không phải cách số không bao xa."
+      }
+    },
     "reports": {
       "period": {
         "title": "Cách tính khoảng thời gian",

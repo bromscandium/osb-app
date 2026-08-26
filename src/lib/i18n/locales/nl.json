@@ -978,6 +978,18 @@
         "body": "De widget voegt een transactie toe zonder dat je eerst de app hoeft te openen. Dat gemak is precies waar een beveiliging voor dient.\n\n---\n\n## Wat de widget toont\n\nNiets over je geld. Het is een knop, geen overzicht: geen saldo, geen laatste transactie, geen cijfers op het startscherm waar iedereen ze kan lezen.\n\n## Wat er gebeurt als je erop tikt\n\nAls er geen beveiliging is ingesteld, wordt het formulier direct geopend. Als er wel een beveiliging is ingesteld en de widgetvergrendeling is ingeschakeld, wordt er eerst om de PIN gevraagd en opent het formulier daarachter.\n\n## De assistentinvoer\n\nDezelfde regels gelden voor het toevoegen van een transactie via stem of zin: de beveiliging komt eerst, dan de invoer.\n\n> De widgetvergrendeling kan niet worden ingeschakeld voordat er een app-vergrendeling bestaat. Er zou anders niets zijn om naar te vragen."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Een limiet instellen",
+        "summary": "Een categorie, een bedrag en hoe vaak alles opnieuw begint.",
+        "body": "Een budget is een limiet op één categorie. Het draagt een bedrag, de valuta van dat bedrag en een periode: wekelijks, maandelijks, per kwartaal of jaarlijks.\n\n---\n\n## Wat een periode betekent\n\nDe periode is geen tijdvak waarvoor u een begin kiest; het is een ritme. Een maandbudget begint op de eerste van elke maand opnieuw, een weekbudget aan het begin van elke week. Wat vóór de wissel is uitgegeven, blijft bij de periode waartoe het behoorde.\n\n## Eén categorie of een hele tak\n\nEen limiet op een bovenliggende categorie telt alles daaronder. Zet hem op Eten en de koffie en de boodschappen worden samen geteld. Zet er ook een op Koffie en beide worden apart geteld — de smallere limiet gaat niet twee keer van de bredere af.\n\n## Binden aan één rekening\n\nEen budget kan tot één rekening worden beperkt. Laat u dat open, dan telt het de categorie ongeacht waar het geld vandaan kwam.\n\n> Een limiet is een maat, geen regel. Er wordt niets geblokkeerd wanneer hij wordt overschreden; het getal draait zich gewoon om en zegt het."
+      },
+      "counting": {
+        "title": "Wat ertegen meetelt",
+        "summary": "Geaccepteerde uitgaven in de categorie, omgerekend naar de valuta van het budget.",
+        "body": "Een budget telt wat er in de lopende periode werkelijk in zijn categorie is uitgegeven.\n\n---\n\n## Wat meetelt\n\n- Uitgaven in de categorie of in elke categorie daaronder.\n- Alleen geaccepteerde transacties. Een concept wacht tot u het accepteert, een geannuleerde komt nooit aan.\n- Alleen transacties die in de statistieken meetellen. Wat u opzij hebt gezet, staat ook hier opzij.\n\n## Wat niet\n\n- Inkomsten, welke categorie ze ook dragen.\n- Overboekingen tussen eigen rekeningen — geld verplaatsen is het niet uitgeven.\n- Een saldocorrectie, tenzij u die in de statistieken laat meetellen.\n\n## Valuta's\n\nEen transactie in een andere valuta wordt omgerekend tegen de koers die op de transactie zelf is vastgelegd, niet tegen die van vandaag. Wat het budget voor een vorige week toont, schuift niet mee met de koersen.\n\n> Boven de limiet wordt getoond als het bedrag waarmee hij is overschreden, niet als een negatieve rest — de vraag is meestal hoe ver eroverheen, niet hoe ver van nul."
+      }
+    },
     "reports": {
       "period": {
         "title": "Hoe een periode wordt geteld",

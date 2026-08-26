@@ -988,6 +988,18 @@
         "body": "El widget añade una transacción sin abrir la aplicación primero. Esa comodidad es exactamente para lo que sirve el bloqueo.\n\n---\n\n## Qué muestra el widget\n\nNada sobre tu dinero. Es un botón, no un informe: sin saldo, sin última transacción, sin cifras en la pantalla de inicio donde cualquiera pueda leerlas.\n\n## Qué ocurre al pulsar sobre él\n\nSin ningún bloqueo configurado, el formulario se abre directamente. Con un bloqueo configurado y el bloqueo del widget activado, se solicita primero el PIN y el formulario se abre detrás.\n\n## La entrada del asistente\n\nLas mismas reglas se aplican al añadir una transacción por voz o por frase: primero el bloqueo, luego el editor.\n\n> El bloqueo del widget no se puede activar antes de que exista un bloqueo de la aplicación. No habría nada que solicitar."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Poner un límite",
+        "summary": "Una categoría, un importe y cada cuánto vuelve a empezar.",
+        "body": "Un presupuesto es un límite sobre una categoría. Lleva un importe, la moneda de ese importe y un período: semanal, mensual, trimestral o anual.\n\n---\n\n## Qué significa el período\n\nEl período no es un tramo de tiempo para el que se elige un inicio; es un ritmo. Un presupuesto mensual vuelve a empezar el primero de cada mes, uno semanal al principio de cada semana. Lo gastado antes del cambio se queda con el período al que pertenecía.\n\n## Una categoría o toda una rama\n\nUn límite puesto en una categoría superior cuenta todo lo que hay debajo. Póngalo en Comida y el café y la compra se cuentan juntos. Ponga otro también en Café y se cuentan por separado: el límite más estrecho no se resta dos veces del más amplio.\n\n## Atarlo a una sola cuenta\n\nUn presupuesto puede limitarse a una única cuenta. Si no se indica, cuenta la categoría venga el dinero de donde venga.\n\n> Un límite es una medida, no una regla. Nada se bloquea cuando se rebasa; la cifra simplemente se da la vuelta y se lo dice."
+      },
+      "counting": {
+        "title": "Qué cuenta contra él",
+        "summary": "Gastos aceptados de la categoría, convertidos a la moneda del presupuesto.",
+        "body": "Un presupuesto cuenta lo que realmente se ha gastado en su categoría durante el período en curso.\n\n---\n\n## Qué se cuenta\n\n- Gastos en la categoría, o en cualquier categoría por debajo de ella.\n- Solo transacciones aceptadas. Un borrador espera a que usted lo acepte, y una cancelada no llega nunca.\n- Solo transacciones marcadas para contar en las estadísticas. Lo que ha apartado, apartado queda también aquí.\n\n## Qué no\n\n- Los ingresos, sea cual sea su categoría.\n- Las transferencias entre cuentas propias: mover dinero no es gastarlo.\n- Una corrección de saldo, salvo que la haya dejado contando en las estadísticas.\n\n## Monedas\n\nUna transacción en otra moneda se convierte al cambio guardado en la propia transacción, no al de hoy. Lo que el presupuesto muestra de una semana pasada no se mueve cuando se mueven los cambios.\n\n> Pasarse se muestra como el importe en que se rebasó el límite, no como un resto negativo: la pregunta suele ser cuánto por encima, no cuánto desde cero."
+      }
+    },
     "reports": {
       "period": {
         "title": "Cómo se cuenta un período",

@@ -968,6 +968,18 @@
         "body": "Widget menambahkan transaksi tanpa membuka aplikasi terlebih dahulu. Kenyamanan itulah yang menjadi fungsi utama kunci.\n\n---\n\n## Apa yang ditampilkan widget\n\nTidak ada tentang uang Anda. Ini adalah tombol, bukan laporan: tidak ada saldo, tidak ada transaksi terakhir, tidak ada angka di layar utama yang dapat dibaca siapa pun.\n\n## Apa yang terjadi saat Anda mengetuknya\n\nJika kunci tidak diatur, formulir akan langsung dibuka. Jika kunci diatur dan kunci widget diaktifkan, PIN akan diminta terlebih dahulu, dan formulir akan terbuka di baliknya.\n\n## Pintu masuk asisten\n\nAturan yang sama berlaku untuk menambahkan transaksi melalui suara atau kalimat: kunci didahulukan, baru kemudian penyusun.\n\n> Kunci widget tidak dapat diaktifkan sebelum kunci aplikasi ada. Tidak akan ada yang bisa diminta."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Menetapkan batas",
+        "summary": "Sebuah kategori, sebuah jumlah, dan seberapa sering semuanya dimulai lagi.",
+        "body": "Anggaran adalah batas pada satu kategori. Ia membawa jumlah, mata uang jumlah itu, dan sebuah periode: mingguan, bulanan, triwulanan, atau tahunan.\n\n---\n\n## Apa arti periode\n\nPeriode bukan rentang waktu yang Anda pilih awalnya; ia adalah irama. Anggaran bulanan dimulai lagi pada tanggal satu tiap bulan, yang mingguan pada awal tiap minggu. Apa pun yang dibelanjakan sebelum pergantian tetap tinggal bersama periode yang memilikinya.\n\n## Satu kategori, atau satu cabang penuh\n\nBatas yang dipasang pada kategori induk menghitung semua yang ada di bawahnya. Pasang pada Makanan, maka kopi dan belanja dihitung bersama. Pasang satu lagi pada Kopi, maka keduanya dihitung terpisah — batas yang lebih sempit tidak dikurangkan dua kali dari yang lebih luas.\n\n## Mengikat ke satu akun\n\nAnggaran dapat dibatasi pada satu akun saja. Bila tidak ditentukan, ia menghitung kategori itu dari mana pun uangnya berasal.\n\n> Batas adalah ukuran, bukan aturan. Tidak ada yang dihalangi ketika ia terlampaui; angkanya hanya berbalik dan memberi tahu Anda."
+      },
+      "counting": {
+        "title": "Apa yang mengurangi anggaran",
+        "summary": "Pengeluaran yang diterima dalam kategori, dikonversi ke mata uang anggaran.",
+        "body": "Anggaran menghitung apa yang benar-benar dibelanjakan dalam kategorinya selama periode berjalan.\n\n---\n\n## Yang dihitung\n\n- Pengeluaran dalam kategori itu, atau dalam kategori mana pun di bawahnya.\n- Hanya transaksi yang diterima. Draf menunggu sampai Anda menerimanya, dan yang dibatalkan tak pernah tiba.\n- Hanya transaksi yang ditandai untuk dihitung dalam statistik. Yang sudah Anda sisihkan, tersisih pula di sini.\n\n## Yang tidak\n\n- Pemasukan, apa pun kategorinya.\n- Transfer antar akun Anda sendiri — memindahkan uang bukanlah membelanjakannya.\n- Koreksi saldo, kecuali Anda membiarkannya dihitung dalam statistik.\n\n## Mata uang\n\nTransaksi dalam mata uang lain dikonversi dengan kurs yang tersimpan pada transaksi itu sendiri, bukan kurs hari ini. Apa yang anggaran tunjukkan untuk minggu yang lalu tidak bergeser saat kurs bergerak.\n\n> Kelebihan ditampilkan sebagai jumlah yang melampaui batas, bukan sebagai sisa negatif — pertanyaannya biasanya seberapa jauh melewatinya, bukan seberapa jauh dari nol."
+      }
+    },
     "reports": {
       "period": {
         "title": "Cara periode dihitung",

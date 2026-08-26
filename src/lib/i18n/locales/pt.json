@@ -988,6 +988,18 @@
         "body": "O widget adiciona uma transação sem abrir o aplicativo primeiro. Essa conveniência é exatamente para que serve um bloqueio.\n\n---\n\n## O que o widget exibe\n\nNada sobre o seu dinheiro. É um botão, não um relatório: sem saldo, sem última transação, sem números na tela inicial onde qualquer pessoa possa lê-los.\n\n## O que acontece quando você toca nele\n\nSem um bloqueio definido, o formulário é aberto imediatamente. Com um bloqueio definido e o bloqueio do widget ativado, o PIN é solicitado primeiro e o formulário abre em seguida.\n\n## A entrada do assistente\n\nAs mesmas regras se aplicam ao adicionar uma transação por voz ou por frase: o bloqueio vem primeiro, depois o editor.\n\n> O bloqueio do widget não pode ser ativado antes que exista um bloqueio do aplicativo. Não haveria o que solicitar."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Definir um limite",
+        "summary": "Uma categoria, um valor e a frequência com que tudo recomeça.",
+        "body": "Um orçamento é um limite sobre uma categoria. Traz um valor, a moeda desse valor e um período: semanal, mensal, trimestral ou anual.\n\n---\n\n## O que significa o período\n\nO período não é um intervalo para o qual se escolhe um início; é um ritmo. Um orçamento mensal recomeça no primeiro dia de cada mês, um semanal no início de cada semana. O que foi gasto antes da viragem fica com o período a que pertencia.\n\n## Uma categoria ou um ramo inteiro\n\nUm limite posto numa categoria acima conta tudo o que está por baixo. Ponha-o em Comida e o café e as compras contam juntos. Ponha outro também em Café e passam a contar em separado — o limite mais estreito não é subtraído duas vezes ao mais largo.\n\n## Prender a uma só conta\n\nUm orçamento pode ficar limitado a uma única conta. Se ficar por indicar, conta a categoria venha o dinheiro de onde vier.\n\n> Um limite é uma medida, não uma regra. Nada é bloqueado quando é ultrapassado; o número apenas se vira e diz-lho."
+      },
+      "counting": {
+        "title": "O que conta contra ele",
+        "summary": "Despesas aceites da categoria, convertidas para a moeda do orçamento.",
+        "body": "Um orçamento conta o que foi realmente gasto na sua categoria durante o período em curso.\n\n---\n\n## O que conta\n\n- Despesas na categoria, ou em qualquer categoria abaixo dela.\n- Apenas transações aceites. Um rascunho espera que o aceite, e uma cancelada nunca chega.\n- Apenas transações marcadas para contar nas estatísticas. O que pôs de parte fica de parte também aqui.\n\n## O que não\n\n- As receitas, seja qual for a categoria que tragam.\n- As transferências entre contas próprias — mover dinheiro não é gastá-lo.\n- Uma correção de saldo, a não ser que a tenha deixado a contar nas estatísticas.\n\n## Moedas\n\nUma transação noutra moeda é convertida à taxa guardada na própria transação, não à de hoje. O que o orçamento mostra de uma semana passada não anda à deriva quando as taxas mexem.\n\n> Passar do limite é mostrado como o valor em que foi ultrapassado, não como um resto negativo — a pergunta costuma ser quanto acima, não quanto acima de zero."
+      }
+    },
     "reports": {
       "period": {
         "title": "Como o período é contado",

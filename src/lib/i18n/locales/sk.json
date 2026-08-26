@@ -998,6 +998,18 @@
         "body": "Widget pridá transakciu bez toho, aby ste najprv otvárali aplikáciu. Presne na toto pohodlie slúži zámok.\n\n---\n\n## Čo widget zobrazuje\n\nNič o vašich peniazoch. Je to tlačidlo, nie prehľad: žiadny zostatok, žiadna posledná transakcia, žiadne čísla na domovskej obrazovke, kde si ich môže hocikto prečítať.\n\n## Čo sa stane po klepnutí\n\nBez nastaveného zámku sa formulár otvorí okamžite. Ak je nastavený zámok a zámok widgetu je zapnutý, najskôr sa vyžiada PIN a formulár sa otvorí až za ním.\n\n## Vstup cez asistenta\n\nPre pridanie transakcie hlasom alebo vetou platia rovnaké pravidlá: najskôr príde zámok, potom editor.\n\n> Zámok widgetu sa nedá zapnúť skôr, než existuje zámok aplikácie. Nebolo by totiž čo vyžiadať."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Ako nastaviť limit",
+        "summary": "Kategória, suma a to, ako často sa všetko začína odznova.",
+        "body": "Rozpočet je limit na jednu kategóriu. Nesie sumu, menu tejto sumy a obdobie: týždeň, mesiac, štvrťrok alebo rok.\n\n---\n\n## Čo znamená obdobie\n\nObdobie nie je úsek času, pre ktorý si volíte začiatok — je to rytmus. Mesačný rozpočet sa začína odznova prvého dňa každého mesiaca, týždenný na začiatku každého týždňa. Všetko minuté pred zlomom zostáva pri období, ktorému patrilo.\n\n## Jedna kategória, alebo celá vetva\n\nLimit nastavený na nadradenej kategórii počíta všetko, čo je pod ňou. Nastavte ho na Jedlo a káva aj nákupy sa počítajú spolu. Nastavte ďalší aj na Kávu a počítajú sa osobitne — užší limit sa zo širšieho neodpočítava dvakrát.\n\n## Viazanie na jeden účet\n\nRozpočet možno obmedziť na jediný účet. Ak to neurobíte, počíta kategóriu bez ohľadu na to, odkiaľ peniaze odišli.\n\n> Limit je miera, nie zákaz. Pri jeho prekročení sa nič neblokuje; číslo sa jednoducho otočí a povie vám to."
+      },
+      "counting": {
+        "title": "Čo sa doň počíta",
+        "summary": "Prijaté výdavky v kategórii, prepočítané na menu rozpočtu.",
+        "body": "Rozpočet počíta to, čo bolo v jeho kategórii počas aktuálneho obdobia skutočne minuté.\n\n---\n\n## Čo sa počíta\n\n- Výdavky v kategórii alebo v akejkoľvek kategórii pod ňou.\n- Iba prijaté transakcie. Koncept čaká, kým ho prijmete, a zrušená nepríde nikdy.\n- Iba transakcie označené ako počítané do štatistík. To, čo ste odložili nabok, je odložené aj tu.\n\n## Čo nie\n\n- Príjmy, nech nesú akúkoľvek kategóriu.\n- Prevody medzi vlastnými účtami — presun peňazí nie je ich míňanie.\n- Oprava zostatku, ak ste na nej nenechali značku počítať do štatistík.\n\n## Meny\n\nTransakcia v inej mene sa prepočíta kurzom zapísaným na transakcii samotnej, nie dnešným. To, čo rozpočet ukazuje za minulý týždeň, sa s pohybom kurzov nemení.\n\n> Prekročenie sa ukazuje ako suma, o ktorú bol limit prekročený, nie ako záporný zvyšok — otázka zvyčajne znie, ako ďaleko za hranicou, nie ako ďaleko od nuly."
+      }
+    },
     "reports": {
       "period": {
         "title": "Ako sa počítajú obdobia",

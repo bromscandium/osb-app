@@ -33,6 +33,7 @@ describe('the help itself', () => {
       'data',
       'security',
       'notices',
+      'budgets',
       'reports',
       'rhythm',
       'ai',

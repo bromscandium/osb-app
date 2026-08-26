@@ -104,6 +104,15 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
     ],
   },
   {
+    id: 'budgets',
+    icon: 'Target',
+    title: 'budgets.title',
+    articles: [
+      article('budgets', 'setting', 'Target'),
+      article('budgets', 'counting', 'Scale'),
+    ],
+  },
+  {
     id: 'reports',
     icon: 'ChartPie',
     title: 'tabs.reports',
