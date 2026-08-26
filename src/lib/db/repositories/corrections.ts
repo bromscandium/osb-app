@@ -8,6 +8,7 @@ import type { RateTable } from '@/features/rates/domain/api';
 import { heldAmounts } from './transactions';
 
 export interface CorrectionValues {
+  counted: boolean;
   accountId: string;
   currency: string;
   delta: number;
@@ -29,7 +30,7 @@ export const writeCorrection = async (
     counterAccountId: null,
     categoryId: null,
     note: null,
-    counted: true,
+    counted: values.counted,
     rate: null,
     baseRate: null,
     received: null,
@@ -61,7 +62,7 @@ export const updateCorrection = async (
     counterAccountId: null,
     categoryId: null,
     note: null,
-    counted: true,
+    counted: values.counted,
     rate: null,
     baseRate: null,
     received: null,
@@ -73,6 +74,7 @@ export const updateCorrection = async (
       amount: shape.amount,
       currency: shape.currency,
       accountId: shape.accountId,
+      counted: shape.counted,
       ...(await heldAmounts(shape, table, baseCurrency)),
     })
     .where(and(eq(transactions.id, id), eq(transactions.type, 'correction')));

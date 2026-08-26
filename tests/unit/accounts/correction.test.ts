@@ -71,3 +71,19 @@ describe('a corrected actual balance', () => {
     expect(deltaOf({ ...draft(), target: '1240.49' }, MOVEMENT)).toBe(-0.01);
   });
 });
+
+describe('a correction that only leaves the statistics', () => {
+  it('is worth writing even though the figures did not move', () => {
+    const quiet = { ...draft(), id: 'c1', counted: false };
+
+    expect(openingMoved(quiet, OPENING)).toBeNull();
+    expect(deltaOf(quiet, MOVEMENT)).toBeNull();
+    expect(isWorthWriting(quiet, OPENING, MOVEMENT, true)).toBe(true);
+  });
+
+  it('is not worth writing when the flag is what it already was', () => {
+    const quiet = { ...draft(), counted: false };
+
+    expect(isWorthWriting(quiet, OPENING, MOVEMENT, false)).toBe(false);
+  });
+});

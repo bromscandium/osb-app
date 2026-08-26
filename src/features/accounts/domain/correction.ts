@@ -5,6 +5,7 @@ export interface CorrectionDraft {
   accountId: string;
   currency: string;
   opening: string;
+  counted: boolean;
   target: string;
 }
 
@@ -35,6 +36,7 @@ export const correctionDraft = (
   currency,
   opening: written(opening),
   target: written(opening + movement),
+  counted: true,
 });
 
 export const targetForOpening = (
@@ -75,5 +77,8 @@ export const isWorthWriting = (
   draft: CorrectionDraft,
   opening: number,
   movement: number,
+  counted = true,
 ): boolean =>
-  openingMoved(draft, opening) !== null || deltaOf(draft, movement) !== null;
+  openingMoved(draft, opening) !== null ||
+  deltaOf(draft, movement) !== null ||
+  (draft.id !== null && draft.counted !== counted);

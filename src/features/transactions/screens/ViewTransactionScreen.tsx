@@ -17,7 +17,10 @@ import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOver
 import { STATUS_MARKS } from '@/features/transactions/domain/status';
 import { TransactionCard } from '@/features/transactions/components/TransactionCard';
 import { detailsOf, rateLine } from '@/features/transactions/domain/details';
-import { SPLIT_ICON } from '@/features/transactions/domain/direction';
+import {
+  isNamedByType,
+  SPLIT_ICON,
+} from '@/features/transactions/domain/direction';
 import { useLiveData } from '@/hooks/useLiveData';
 import { DraftParts } from '@/features/ai/components/DraftParts';
 import {
@@ -183,7 +186,11 @@ const ViewTransactionScreen = () => {
     <Screen
       scroll
       back
-      title={t('transactions.view')}
+      title={
+        isNamedByType(row.type)
+          ? t(`transactions.type.${row.type}`)
+          : t('transactions.view')
+      }
       action={
         <View className="flex-row items-center gap-2">
           <IconButton
@@ -241,6 +248,7 @@ const ViewTransactionScreen = () => {
         accountId={row.accountId}
         currency={row.currency}
         opening={standing?.openingBalance ?? 0}
+        counted={row.counted}
         movement={
           (standing?.movement ?? 0) +
           (standing?.counterMovement ?? 0) -
@@ -272,7 +280,11 @@ const ViewTransactionScreen = () => {
             face={{
               type: row.type,
               title:
-                row.payeeName ?? row.categoryName ?? t('transactions.view'),
+                row.payeeName ??
+                row.categoryName ??
+                (isNamedByType(row.type)
+                  ? t(`transactions.type.${row.type}`)
+                  : t('transactions.view')),
               categoryName: split ? null : row.categoryName,
               categoryIcon: split ? SPLIT_ICON : row.categoryIcon,
               categoryColor: split ? null : row.categoryColor,

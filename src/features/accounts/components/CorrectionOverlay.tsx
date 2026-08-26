@@ -22,6 +22,7 @@ interface Props {
   currency: string;
   opening: number;
   movement: number;
+  counted?: boolean;
   correctionId?: string | null;
   accounts?: readonly Option<string>[];
   onClose: () => void;
@@ -33,6 +34,7 @@ export const CorrectionOverlay = ({
   currency,
   opening,
   movement,
+  counted = true,
   correctionId = null,
   accounts = [],
   onClose,
@@ -46,6 +48,7 @@ export const CorrectionOverlay = ({
 
   const draft: CorrectionDraft = {
     ...correctionDraft(accountId, currency, held.opening, held.movement),
+    counted,
     id: correctionId,
   };
 
@@ -60,6 +63,7 @@ export const CorrectionOverlay = ({
         accountId: filled.accountId,
         currency: filled.currency,
         delta,
+        counted: filled.counted,
       };
       const table = useRatesStore.getState().table;
 
@@ -79,6 +83,7 @@ export const CorrectionOverlay = ({
           draft={draft}
           opening={held.opening}
           movement={held.movement}
+          counted={counted}
           accounts={accounts}
           onSave={(filled) => void save(filled)}
         />

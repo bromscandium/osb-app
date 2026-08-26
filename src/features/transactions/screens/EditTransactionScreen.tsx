@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, View } from 'react-native';
+import type { ScrollView } from 'react-native';
 
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
@@ -62,6 +63,12 @@ const EditTransactionScreen = () => {
   const watchBudgets = useBudgetWatch();
   const photos = useAttachments(id);
   const fillRef = useRef<((draft: EntryReply) => void) | null>(null);
+  const body = useRef<ScrollView | null>(null);
+
+  const reachComposer = useCallback(() => {
+    setTimeout(() => body.current?.scrollToEnd({ animated: true }), 260);
+  }, []);
+
   const [dirty, setDirty] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const prefs = useTransactionPrefs();
@@ -166,6 +173,7 @@ const EditTransactionScreen = () => {
       scroll
       back
       onBack={tryLeaving}
+      bodyRef={body}
       title={t('transactions.edit')}
       action={
         <View className="flex-row items-center gap-2">
@@ -272,6 +280,7 @@ const EditTransactionScreen = () => {
 
             {prefs.assistantButton ? (
               <AssistantComposer
+                onFocus={reachComposer}
                 context={context}
                 past={past ?? []}
                 listensFirst={prefs.assistantVoiceFirst}

@@ -6,6 +6,7 @@ import { AmountField } from '@/components/fields/AmountField';
 import { PickerField } from '@/components/fields/PickerField';
 import type { Option } from '@/components/choice/OptionList';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Button } from '@/components/ui/Button';
 import {
   isWorthWriting,
@@ -17,6 +18,7 @@ interface Props {
   draft: CorrectionDraft;
   opening: number;
   movement: number;
+  counted: boolean;
   accounts: readonly Option<string>[];
   onSave: (draft: CorrectionDraft) => void;
 }
@@ -25,6 +27,7 @@ export const CorrectionForm = ({
   draft,
   opening,
   movement,
+  counted,
   accounts,
   onSave,
 }: Props) => {
@@ -68,9 +71,15 @@ export const CorrectionForm = ({
         onChange={(target) => setForm({ ...form, target })}
       />
 
+      <ToggleRow
+        label={t('transactions.counted')}
+        value={form.counted}
+        onValueChange={(counted) => setForm({ ...form, counted })}
+      />
+
       <Button
         label={t('common.save')}
-        disabled={!isWorthWriting(form, opening, movement)}
+        disabled={!isWorthWriting(form, opening, movement, counted)}
         onPress={() => onSave(form)}
       />
     </View>
