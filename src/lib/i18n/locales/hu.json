@@ -54,6 +54,7 @@
     "category": "Kategória",
     "date": "Dátum",
     "note": "Megjegyzés",
+    "counted": "Beleszámít a statisztikába",
     "type": {
       "expense": "Kiadás",
       "income": "Bevétel",

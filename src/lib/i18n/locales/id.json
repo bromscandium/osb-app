@@ -54,6 +54,7 @@
     "category": "Kategori",
     "date": "Tanggal",
     "note": "Catatan",
+    "counted": "Hitung dalam statistik",
     "type": {
       "expense": "Pengeluaran",
       "income": "Pemasukan",

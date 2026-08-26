@@ -26,6 +26,7 @@ const draft = (
   categoryId: 'category-1',
   payeeName: null,
   note: null,
+  counted: true,
   ...overrides,
 });
 

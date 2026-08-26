@@ -54,6 +54,7 @@
     "category": "Kategori",
     "date": "Datum",
     "note": "Anteckning",
+    "counted": "Räkna med i statistiken",
     "type": {
       "expense": "Utgift",
       "income": "Inkomst",

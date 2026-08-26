@@ -54,6 +54,7 @@
     "category": "Kategoria",
     "date": "Data",
     "note": "Notatka",
+    "counted": "Licz w statystykach",
     "type": {
       "expense": "Wydatek",
       "income": "Przychód",

@@ -245,6 +245,7 @@ const NewTransactionScreen = () => {
           categoryId: prefill.categoryId,
           payeeName: prefill.payeeName,
           note: prefill.note,
+          counted: true,
           rate: prefill.rate,
           baseRate: '',
           received: prefill.received,

@@ -54,6 +54,7 @@
     "category": "Hạng mục",
     "date": "Ngày",
     "note": "Ghi chú",
+    "counted": "Tính vào thống kê",
     "type": {
       "expense": "Chi",
       "income": "Thu",

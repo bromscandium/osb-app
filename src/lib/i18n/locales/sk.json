@@ -54,6 +54,7 @@
     "category": "Kategória",
     "date": "Dátum",
     "note": "Poznámka",
+    "counted": "Počítať do štatistík",
     "type": {
       "expense": "Výdavok",
       "income": "Príjem",

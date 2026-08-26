@@ -117,6 +117,7 @@ export const postDueRecurrences = async (
         counterAccountId: template.counterAccountId,
         categoryId: template.categoryId,
         note: template.note,
+        counted: true,
         rate: null,
         baseRate: null,
         received: null,

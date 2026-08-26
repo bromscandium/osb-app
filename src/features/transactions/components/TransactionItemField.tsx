@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -27,6 +28,7 @@ export const TransactionItemField = ({
   onSuggestion,
 }: Props) => {
   const { t, i18n } = useTranslation();
+  const [focused, setFocused] = useState(false);
 
   return (
     <View className="gap-1" style={{ zIndex: 20, elevation: 20 }}>
@@ -35,11 +37,15 @@ export const TransactionItemField = ({
         value={value}
         placeholder={t('transactions.item')}
         onChangeText={onChange}
-        onBlur={onBlur}
+        onFocus={() => setFocused(true)}
+        onBlur={() => {
+          setFocused(false);
+          onBlur();
+        }}
         error={error}
       />
 
-      {suggestions.length > 0 ? (
+      {focused && suggestions.length > 0 ? (
         <View style={{ zIndex: 20 }}>
           <ScrollArea
             style={{

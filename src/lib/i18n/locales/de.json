@@ -54,6 +54,7 @@
     "category": "Kategorie",
     "date": "Datum",
     "note": "Notiz",
+    "counted": "In Statistiken zählen",
     "type": {
       "expense": "Ausgabe",
       "income": "Einnahme",

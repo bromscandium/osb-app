@@ -14,6 +14,7 @@ export const draftSchema = z
     categoryId: z.string().nullable(),
     payeeName: z.string().nullable(),
     note: z.string().nullable(),
+    counted: z.boolean(),
     rate: z.number().positive().nullable(),
     baseRate: z.number().positive().nullable(),
     received: z.number().positive().nullable(),
@@ -39,6 +40,7 @@ export interface TransactionValues {
   counterAccountId: string | null;
   categoryId: string | null;
   note: string | null;
+  counted: boolean;
   rate: number | null;
   baseRate: number | null;
   received: Micros | null;
@@ -61,6 +63,7 @@ export const toTransactionValues = (
   counterAccountId: draft.type === 'transfer' ? draft.counterAccountId : null,
   categoryId: draft.type === 'transfer' ? null : draft.categoryId,
   note: draft.note?.trim() ? draft.note.trim() : null,
+  counted: draft.counted,
   rate: draft.rate,
   baseRate: draft.baseRate,
   received:

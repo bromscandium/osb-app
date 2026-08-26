@@ -54,6 +54,7 @@
     "category": "Categorie",
     "date": "Dată",
     "note": "Notiță",
+    "counted": "Include în statistici",
     "type": {
       "expense": "Cheltuială",
       "income": "Venit",

@@ -54,6 +54,7 @@
     "category": "분류",
     "date": "날짜",
     "note": "메모",
+    "counted": "통계에 포함",
     "type": {
       "expense": "지출",
       "income": "수입",

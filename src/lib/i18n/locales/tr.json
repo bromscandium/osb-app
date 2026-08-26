@@ -54,6 +54,7 @@
     "category": "Kategori",
     "date": "Tarih",
     "note": "Not",
+    "counted": "İstatistiklere dahil et",
     "type": {
       "expense": "Gider",
       "income": "Gelir",

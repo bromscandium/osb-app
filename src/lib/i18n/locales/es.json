@@ -54,6 +54,7 @@
     "category": "Categoría",
     "date": "Fecha",
     "note": "Nota",
+    "counted": "Contar en las estadísticas",
     "type": {
       "expense": "Gasto",
       "income": "Ingreso",

@@ -54,6 +54,7 @@
     "category": "Categorie",
     "date": "Datum",
     "note": "Notitie",
+    "counted": "Meetellen in statistieken",
     "type": {
       "expense": "Uitgave",
       "income": "Inkomsten",

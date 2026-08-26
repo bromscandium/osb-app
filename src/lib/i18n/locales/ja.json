@@ -54,6 +54,7 @@
     "category": "カテゴリ",
     "date": "日付",
     "note": "メモ",
+    "counted": "統計に含める",
     "type": {
       "expense": "支出",
       "income": "収入",

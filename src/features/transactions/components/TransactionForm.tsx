@@ -62,6 +62,7 @@ export interface FormState {
   categoryId: string | null;
   payeeName: string;
   note: string;
+  counted: boolean;
   rate: string;
   baseRate: string;
   received: string;
@@ -308,6 +309,7 @@ export const TransactionForm = ({
       categoryId: form.categoryId,
       payeeName: form.payeeName || null,
       note: form.note || null,
+      counted: form.counted,
       rate: parsedRate(form.rate),
       baseRate: parsedRate(form.baseRate),
       received: parsedRate(form.received),
