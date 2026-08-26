@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
+import { loadNoticePrefs } from '@/features/notifications/domain/prefs';
 import { useLiveData } from '@/hooks/useLiveData';
 import { draftCountQuery } from '@/lib/db/repositories/transactions';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
@@ -13,22 +13,22 @@ export const DRAFT_REMINDER_HOUR = 12;
 
 export const useDraftReminder = (ready: boolean): void => {
   const { t } = useTranslation();
-  const { prefs } = useNoticePrefs();
   const { data } = useLiveData(() => draftCountQuery(), ['transactions']);
 
-  const waiting = data?.[0]?.total ?? 0;
-  const wanted = ready && prefs.draftsWaiting.system && waiting > 0;
+  const waiting = ready && (data?.[0]?.total ?? 0) > 0;
   const held = useRef<boolean | null>(null);
 
   useEffect(() => {
-    if (held.current === wanted) return;
-    held.current = wanted;
+    if (held.current === waiting) return;
+    held.current = waiting;
 
     const settle = async () => {
       const kept = await readSetting(KEY);
       if (kept) await cancelNotice(kept);
 
-      if (!wanted) {
+      const prefs = await loadNoticePrefs();
+
+      if (!waiting || !prefs.draftsWaiting.system) {
         await writeSetting(KEY, '');
         return;
       }
@@ -45,5 +45,5 @@ export const useDraftReminder = (ready: boolean): void => {
     };
 
     void settle();
-  }, [wanted, t]);
+  }, [waiting, t]);
 };

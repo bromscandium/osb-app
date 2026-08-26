@@ -3,7 +3,7 @@ import i18next from 'i18next';
 import { categoryLabel } from '@/features/categories/domain/system';
 import { freshAlerts, stagesOf } from '@/features/budgets/domain/alerts';
 import { readBudgets } from '@/features/budgets/domain/state';
-import { loadNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
+import { loadNoticePrefs } from '@/features/notifications/domain/prefs';
 import { rateBetween } from '@/features/rates/domain/api';
 import { openLedger } from '@/lib/db/client';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
