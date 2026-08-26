@@ -1151,6 +1151,9 @@
     "recurringDueBody": "{{name}} förfaller",
     "vaultExpiry": "Nyckelvalvet stängs",
     "vaultExpiryHint": "Innan valvet glömmer din nyckel och frågar efter lösenordet igen.",
+    "draftsWaiting": "Utkast väntar",
+    "draftsWaitingHint": "Vissa poster är fortfarande utkast.",
+    "draftsBody": "Fyll i utkasten som väntar.",
     "systemHint": "Skickas av Android, kommer fram när appen är stängd.",
     "inAppHint": "Visas som en notis medan appen är öppen.",
     "permission": "Android har inte tillfrågats om behörighet än – det efterfrågas första gången något skickas."

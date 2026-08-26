@@ -1175,6 +1175,9 @@
     "recurringDueBody": "{{name}} má splatnosť",
     "vaultExpiry": "Uzamknutie trezora kľúčov",
     "vaultExpiryHint": "Predtým, ako trezor zabudne váš kľúč a znova požiada o heslo.",
+    "draftsWaiting": "Koncepty čakajú",
+    "draftsWaitingHint": "Časť záznamov sú stále koncepty.",
+    "draftsBody": "Doplňte koncepty, ktoré čakajú.",
     "systemHint": "Odosiela Android, prichádza aj pri zatvorenej aplikácii.",
     "inAppHint": "Zobrazuje sa ako správa pri otvorenej aplikácii.",
     "permission": "Systém Android zatiaľ nebol požiadaný o povolenie – požiada sa oň pri prvom odoslaní."

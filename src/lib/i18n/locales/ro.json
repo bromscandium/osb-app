@@ -1163,6 +1163,9 @@
     "recurringDueBody": "{{name}} are scadența",
     "vaultExpiry": "Închidere seif chei",
     "vaultExpiryHint": "Înainte ca seiful să uite cheia și să ceară din nou parola.",
+    "draftsWaiting": "Ciornele așteaptă",
+    "draftsWaitingHint": "O parte dintre înregistrări sunt încă ciorne.",
+    "draftsBody": "Completați ciornele care așteaptă.",
     "systemHint": "Trimis de Android, sosește cu aplicația închisă.",
     "inAppHint": "Afișat ca mesaj când aplicația este deschisă.",
     "permission": "Android nu a primit încă permisiunea — va fi solicitată la prima trimitere."

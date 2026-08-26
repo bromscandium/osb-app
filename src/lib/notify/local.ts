@@ -60,3 +60,20 @@ export const scheduleNotice = async (
 
 export const cancelNotice = (id: string): Promise<void> =>
   Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined);
+
+export const scheduleDaily = async (
+  notice: Notice,
+  hour: number,
+): Promise<string | null> => {
+  if (!(await allowed())) return null;
+
+  return Notifications.scheduleNotificationAsync({
+    content: { title: notice.title, body: notice.body },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.DAILY,
+      hour,
+      minute: 0,
+      channelId: CHANNEL,
+    },
+  });
+};

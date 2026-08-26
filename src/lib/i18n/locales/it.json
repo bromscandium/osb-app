@@ -1163,6 +1163,9 @@
     "recurringDueBody": "{{name}} in scadenza",
     "vaultExpiry": "Chiusura archivio chiavi",
     "vaultExpiryHint": "Prima che l'archivio dimentichi la chiave e richieda nuovamente la password.",
+    "draftsWaiting": "Ci sono bozze in attesa",
+    "draftsWaitingHint": "Alcune voci sono ancora bozze.",
+    "draftsBody": "Completa le bozze in attesa.",
     "systemHint": "Inviate da Android, arrivano con l'app chiusa.",
     "inAppHint": "Mostrate come messaggio a comparsa mentre l'app è aperta.",
     "permission": "L'autorizzazione di Android non è stata ancora richiesta; verrà chiesta al primo invio."

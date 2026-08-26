@@ -1163,6 +1163,9 @@
     "recurringDueBody": "{{name}} está pendente",
     "vaultExpiry": "Fecho do cofre de chaves",
     "vaultExpiryHint": "Antes de o cofre esquecer a chave e pedir a palavra-passe novamente.",
+    "draftsWaiting": "Há rascunhos à espera",
+    "draftsWaitingHint": "Alguns registos ainda são rascunhos.",
+    "draftsBody": "Complete os rascunhos que estão à espera.",
     "systemHint": "Enviado pelo Android, chega com a aplicação fechada.",
     "inAppHint": "Mostrado como aviso enquanto a aplicação está aberta.",
     "permission": "Ainda não foi pedida autorização ao Android — será pedida na primeira vez que algo for enviado."

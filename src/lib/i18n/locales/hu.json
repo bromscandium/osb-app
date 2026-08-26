@@ -1151,6 +1151,9 @@
     "recurringDueBody": "A(z) {{name}} esedékes",
     "vaultExpiry": "Kulcstároló lejárata",
     "vaultExpiryHint": "Mielőtt a tároló elfelejtené a kulcsot, és újra a jelszót kérné.",
+    "draftsWaiting": "Piszkozatok várnak",
+    "draftsWaitingHint": "Néhány tétel még piszkozat.",
+    "draftsBody": "Töltse ki a várakozó piszkozatokat.",
     "systemHint": "Az Android küldi, akkor is érkezik, ha az alkalmazás zárva van.",
     "inAppHint": "Felugró üzenetként jelenik meg, amíg az alkalmazás nyitva van.",
     "permission": "Az Android még nem lett engedélyrekérve – az első értesítés küldésekor megkérdezi."

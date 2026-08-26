@@ -1139,6 +1139,9 @@
     "recurringDueBody": "{{name}} 결제일입니다",
     "vaultExpiry": "키 볼트 잠김 임박",
     "vaultExpiryHint": "볼트가 키를 잊어버리고 비밀번호를 다시 요구하기 전에 알려줍니다.",
+    "draftsWaiting": "초안이 기다리고 있습니다",
+    "draftsWaitingHint": "일부 기록이 아직 초안입니다.",
+    "draftsBody": "기다리는 초안을 채워 주세요.",
     "systemHint": "Android를 통해 전송되며 앱이 닫혀 있어도 수신됩니다.",
     "inAppHint": "앱이 열려 있는 동안 토스트 메시지로 표시됩니다.",
     "permission": "아직 Android 권한을 요청하지 않았습니다. 알림이 처음 전송될 때 권한을 요청합니다."

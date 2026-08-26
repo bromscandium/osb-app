@@ -1163,6 +1163,9 @@
     "recurringDueBody": "Vence {{name}}",
     "vaultExpiry": "Cierre de la bóveda de claves",
     "vaultExpiryHint": "Antes de que la bóveda olvide su clave y vuelva a pedir la contraseña.",
+    "draftsWaiting": "Hay borradores esperando",
+    "draftsWaitingHint": "Algunos apuntes siguen siendo borradores.",
+    "draftsBody": "Complete los borradores que esperan.",
     "systemHint": "Enviada por Android, llega con la aplicación cerrada.",
     "inAppHint": "Se muestra como un mensaje emergente mientras la aplicación está abierta.",
     "permission": "Aún no se ha solicitado permiso a Android; se pedirá la primera vez que se envíe algo."

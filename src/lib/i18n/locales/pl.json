@@ -1175,6 +1175,9 @@
     "recurringDueBody": "Termin płatności: {{name}}",
     "vaultExpiry": "Wygaśnięcie skarbca kluczy",
     "vaultExpiryHint": "Zanim skarbiec zapomni klucz i ponownie poprosi o hasło.",
+    "draftsWaiting": "Szkice czekają",
+    "draftsWaitingHint": "Część wpisów wciąż jest szkicami.",
+    "draftsBody": "Uzupełnij szkice, które czekają.",
     "systemHint": "Wysyłane przez system Android, docierają przy zamkniętej aplikacji.",
     "inAppHint": "Wyświetlane jako dymek, gdy aplikacja jest otwarta.",
     "permission": "Nie poprosiono jeszcze systemu Android o uprawnienia – zapytanie pojawi się przy pierwszym wysłaniu."

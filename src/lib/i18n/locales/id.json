@@ -1139,6 +1139,9 @@
     "recurringDueBody": "{{name}} sudah jatuh tempo",
     "vaultExpiry": "Kunci brankas kedaluwarsa",
     "vaultExpiryHint": "Sebelum brankas melupakan kunci Anda dan meminta kata sandi lagi.",
+    "draftsWaiting": "Ada draf menunggu",
+    "draftsWaitingHint": "Sebagian catatan masih berupa draf.",
+    "draftsBody": "Lengkapi draf yang menunggu.",
     "systemHint": "Dikirim oleh Android, diterima saat aplikasi ditutup.",
     "inAppHint": "Ditampilkan sebagai toast saat aplikasi terbuka.",
     "permission": "Android belum dimintai izin — izin akan diminta saat ada pesan pertama yang dikirim."

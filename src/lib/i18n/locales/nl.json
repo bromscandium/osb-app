@@ -1151,6 +1151,9 @@
     "recurringDueBody": "{{name}} is verschuldigd",
     "vaultExpiry": "Sleutelkluis sluit",
     "vaultExpiryHint": "Voordat de kluis je sleutel vergeet en opnieuw om het wachtwoord vraagt.",
+    "draftsWaiting": "Concepten wachten",
+    "draftsWaitingHint": "Sommige boekingen zijn nog concept.",
+    "draftsBody": "Vul de wachtende concepten aan.",
     "systemHint": "Verzonden door Android, komt aan met de app gesloten.",
     "inAppHint": "Getoond als melding terwijl de app geopend is.",
     "permission": "Er is nog niet om toestemming gevraagd aan Android — dit wordt gevraagd bij de eerste verzending."

@@ -1163,6 +1163,9 @@
     "recurringDueBody": "{{name}} est dû",
     "vaultExpiry": "Fermeture du coffre-fort de clés",
     "vaultExpiryHint": "Avant que le coffre-fort n'oublie votre clé et ne redemande le mot de passe.",
+    "draftsWaiting": "Des brouillons attendent",
+    "draftsWaitingHint": "Certaines écritures sont encore des brouillons.",
+    "draftsBody": "Complétez les brouillons en attente.",
     "systemHint": "Envoyé par Android, arrive application fermée.",
     "inAppHint": "Affiché sous forme de notification toast application ouverte.",
     "permission": "L'autorisation n'a pas encore été demandée à Android — elle le sera lors du premier envoi."

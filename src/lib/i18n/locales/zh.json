@@ -1139,6 +1139,9 @@
     "recurringDueBody": "{{name}} 已到期",
     "vaultExpiry": "密钥库即将关闭",
     "vaultExpiryHint": "在密钥库遗忘密钥并重新要求密码之前。",
+    "draftsWaiting": "有草稿在等你",
+    "draftsWaitingHint": "有些记录仍是草稿。",
+    "draftsBody": "把等着的草稿填完。",
     "systemHint": "由 Android 发送，应用关闭时也会送达。",
     "inAppHint": "应用打开时以浮动提示显示。",
     "permission": "尚未请求 Android 权限——首次发送通知时将会请求。"

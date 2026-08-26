@@ -1139,6 +1139,9 @@
     "recurringDueBody": "{{name}} đã đến hạn",
     "vaultExpiry": "Kho lưu khóa sắp đóng",
     "vaultExpiryHint": "Trước khi kho lưu quên khóa của bạn và yêu cầu nhập lại mật khẩu.",
+    "draftsWaiting": "Bản nháp đang chờ",
+    "draftsWaitingHint": "Một số ghi chép vẫn là bản nháp.",
+    "draftsBody": "Hãy điền nốt những bản nháp đang chờ.",
     "systemHint": "Gửi qua Android, xuất hiện khi ứng dụng đóng.",
     "inAppHint": "Hiển thị dạng thông báo nổi khi ứng dụng đang mở.",
     "permission": "Chưa yêu cầu quyền từ Android — quyền sẽ được hỏi khi có thông báo đầu tiên."

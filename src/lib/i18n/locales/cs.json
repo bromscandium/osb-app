@@ -1175,6 +1175,9 @@
     "recurringDueBody": "Splatnost platby {{name}}",
     "vaultExpiry": "Zamykání trezoru klíčů",
     "vaultExpiryHint": "Než trezor zapomene váš klíč a znovu požádá o heslo.",
+    "draftsWaiting": "Koncepty čekají",
+    "draftsWaitingHint": "Část záznamů jsou stále koncepty.",
+    "draftsBody": "Doplňte koncepty, které čekají.",
     "systemHint": "Odesílá Android, dorazí i při zavřené aplikaci.",
     "inAppHint": "Zobrazí se jako zpráva při otevřené aplikaci.",
     "permission": "Android zatím nebyl požádán o oprávnění — dotaz se zobrazí při prvním odeslání."

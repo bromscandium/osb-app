@@ -5,6 +5,7 @@ export const noticeKinds = [
   'budgetOver',
   'recurringDue',
   'vaultExpiry',
+  'draftsWaiting',
 ] as const;
 
 export type NoticeKind = (typeof noticeKinds)[number];
@@ -36,6 +37,12 @@ export const noticeList: NoticeEntry[] = [
     key: 'recurringDue',
     labelKey: 'notifications.recurringDue',
     hintKey: 'notifications.recurringDueHint',
+    scheduled: true,
+  },
+  {
+    key: 'draftsWaiting',
+    labelKey: 'notifications.draftsWaiting',
+    hintKey: 'notifications.draftsWaitingHint',
     scheduled: true,
   },
   {

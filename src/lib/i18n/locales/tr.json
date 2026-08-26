@@ -1151,6 +1151,9 @@
     "recurringDueBody": "{{name}} ödemesinin vakti geldi",
     "vaultExpiry": "Anahtar kasası kapanıyor",
     "vaultExpiryHint": "Kasa anahtarınızı unutup yeniden parola sormadan önce.",
+    "draftsWaiting": "Taslaklar bekliyor",
+    "draftsWaitingHint": "Bazı kayıtlar hâlâ taslak.",
+    "draftsBody": "Bekleyen taslakları doldurun.",
     "systemHint": "Android tarafından gönderilir, uygulama kapalıyken gelir.",
     "inAppHint": "Uygulama açıkken bildirim olarak gösterilir.",
     "permission": "Android'den henüz izin istenmedi; ilk bildirim gönderildiğinde istenecektir."

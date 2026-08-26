@@ -1151,6 +1151,9 @@
     "recurringDueBody": "{{name}} is due",
     "vaultExpiry": "Key vault closing",
     "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "draftsWaiting": "Drafts are waiting",
+    "draftsWaitingHint": "Some entries are still drafts.",
+    "draftsBody": "Fill in the drafts that are waiting.",
     "systemHint": "Sent by Android, arrives with the app closed.",
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."

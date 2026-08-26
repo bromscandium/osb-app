@@ -1139,6 +1139,9 @@
     "recurringDueBody": "{{name}}の支払期限です",
     "vaultExpiry": "キーストアの有効期限",
     "vaultExpiryHint": "キーストアがキーを忘れて再度パスワードを要求する前。",
+    "draftsWaiting": "下書きが待っています",
+    "draftsWaitingHint": "いくつかの記録はまだ下書きです。",
+    "draftsBody": "待っている下書きを埋めてください。",
     "systemHint": "Androidから送信され、アプリを閉じていても届きます。",
     "inAppHint": "アプリを開いている間にトースト通知として表示されます。",
     "permission": "Androidの通知権限はまだ要求されていません。最初の通知送信時に確認されます。"
