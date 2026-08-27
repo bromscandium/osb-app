@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
-import { FadeIn } from '@/components/motion/FadeIn';
+import { SlideIn } from '@/components/motion/SlideIn';
 import { Screen } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
@@ -35,7 +35,7 @@ const HelpArticlesScreen = () => {
 
   return (
     <Screen scroll back onBack={goBack} title={t(section.title)}>
-      <FadeIn>
+      <SlideIn>
         <View>
           {section.articles.map((article) => (
             <Pressable
@@ -63,7 +63,7 @@ const HelpArticlesScreen = () => {
             </Pressable>
           ))}
         </View>
-      </FadeIn>
+      </SlideIn>
     </Screen>
   );
 };
