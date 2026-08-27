@@ -10,4 +10,7 @@ export const faqLink = (sectionId: string, from?: string): Href => ({
 });
 
 export const faqReturn = (from: unknown): Href | null =>
-  typeof from === 'string' && from.startsWith('/') ? (from as Href) : null;
+  typeof from === 'string' && from.startsWith('/')
+    ?  
+      (from as Href)
+    : null;
