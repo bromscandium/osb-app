@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
-import { SlideIn } from '@/components/motion/SlideIn';
 import { Screen } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
@@ -35,35 +34,25 @@ const HelpArticlesScreen = () => {
 
   return (
     <Screen scroll back onBack={goBack} title={t(section.title)}>
-      <SlideIn>
-        <View>
-          {section.articles.map((article) => (
-            <Pressable
-              key={article.id}
-              accessibilityRole="button"
-              onPress={() => router.push(`/faq/${section.id}/${article.id}`)}
-              className="flex-row items-start gap-3 py-3 active:opacity-70"
-            >
-              <Icon
-                name={article.icon}
-                size={20}
-                color={theme.mutedForeground}
-              />
+      <View>
+        {section.articles.map((article) => (
+          <Pressable
+            key={article.id}
+            accessibilityRole="button"
+            onPress={() => router.push(`/faq/${section.id}/${article.id}`)}
+            className="flex-row items-start gap-3 py-3 active:opacity-70"
+          >
+            <Icon name={article.icon} size={20} color={theme.mutedForeground} />
 
-              <View className="flex-1">
-                <Text variant="label">{t(article.title)}</Text>
-                <Text variant="caption">{t(article.summary)}</Text>
-              </View>
+            <View className="flex-1">
+              <Text variant="label">{t(article.title)}</Text>
+              <Text variant="caption">{t(article.summary)}</Text>
+            </View>
 
-              <Icon
-                name="ChevronRight"
-                size={18}
-                color={theme.mutedForeground}
-              />
-            </Pressable>
-          ))}
-        </View>
-      </SlideIn>
+            <Icon name="ChevronRight" size={18} color={theme.mutedForeground} />
+          </Pressable>
+        ))}
+      </View>
     </Screen>
   );
 };

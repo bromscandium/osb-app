@@ -1,7 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { SlideIn } from '@/components/motion/SlideIn';
 import { Screen } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { ArticleBody } from '@/features/help/components/ArticleBody';
@@ -26,9 +25,7 @@ const HelpArticleScreen = () => {
 
   return (
     <Screen scroll back title={t(article.title)}>
-      <SlideIn>
-        <ArticleBody source={t(article.body)} />
-      </SlideIn>
+      <ArticleBody source={t(article.body)} />
     </Screen>
   );
 };

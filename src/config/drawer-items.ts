@@ -1,8 +1,11 @@
+import type { Href } from 'expo-router';
+
 import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
 
 export interface DrawerEntry {
   name: string;
+  href?: Href;
   labelKey: TranslationKey;
   icon: IconName;
   stacked?: boolean;
@@ -94,9 +97,9 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     entries: [
       {
         name: '(help)/faq',
+        href: '/faq',
         labelKey: 'settings.faq',
         icon: 'BookOpen',
-        stacked: true,
       },
       {
         name: '(settings)/donate',

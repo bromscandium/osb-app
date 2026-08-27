@@ -4,6 +4,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import * as Linking from 'expo-linking';
+import { useRouter } from 'expo-router';
 
 import { OsbLogo } from '@/components/brand/OsbLogo';
 import { BrandMark } from '@/components/navigation/BrandMark';
@@ -33,6 +34,7 @@ const DrawerContentView = ({ state, navigation }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const keepDrawerOpen = useNavigationStore((state) => state.keepDrawerOpen);
   const collapsedGroups = useNavigationStore((state) => state.collapsedGroups);
   const toggleGroup = useNavigationStore((state) => state.toggleGroup);
@@ -92,6 +94,12 @@ const DrawerContentView = ({ state, navigation }: Props) => {
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
                   onPress={() => {
+                    if (entry.href) {
+                      navigation.closeDrawer?.();
+                      router.push(entry.href);
+                      return;
+                    }
+
                     navigation.navigate(entry.name);
 
                     if (keepDrawerOpen) navigation.openDrawer?.();
