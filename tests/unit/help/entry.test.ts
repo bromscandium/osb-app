@@ -4,11 +4,17 @@ import { faqLink, faqReturn } from '@/features/help/domain/entry';
 
 describe('opening the help from a page', () => {
   it('remembers the page it was opened from', () => {
-    expect(faqLink('ai', '/ai')).toBe('/faq/ai?from=%2Fai');
+    expect(faqLink('ai', '/ai')).toEqual({
+      pathname: '/faq/[section]',
+      params: { section: 'ai', from: '/ai' },
+    });
   });
 
   it('says nothing when it was opened from the drawer', () => {
-    expect(faqLink('ai')).toBe('/faq/ai');
+    expect(faqLink('ai')).toEqual({
+      pathname: '/faq/[section]',
+      params: { section: 'ai' },
+    });
   });
 });
 

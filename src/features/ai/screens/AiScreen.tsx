@@ -1,4 +1,4 @@
-import { useRouter, type Href } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -24,7 +24,7 @@ const AiScreen = () => {
             icon="Info"
             label={t('settings.faq')}
             tone={theme.mutedForeground}
-            onPress={() => router.push(faqLink('ai', '/ai') as Href)}
+            onPress={() => router.push(faqLink('ai', '/ai'))}
           />
 
           <IconButton

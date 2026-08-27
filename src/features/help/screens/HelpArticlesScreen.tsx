@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter, type Href } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -20,7 +20,7 @@ const HelpArticlesScreen = () => {
   }>();
 
   const back = faqReturn(from);
-  const goBack = back === null ? undefined : () => router.replace(back as Href);
+  const goBack = back === null ? undefined : () => router.replace(back);
 
   const section = sectionById(id);
 

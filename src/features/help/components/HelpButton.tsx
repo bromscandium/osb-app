@@ -1,4 +1,4 @@
-import { useRouter, type Href } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { IconButton } from '@/components/ui/IconButton';
@@ -20,7 +20,7 @@ export const HelpButton = ({ section, from }: Props) => {
       icon="Info"
       label={t('settings.faq')}
       tone={theme.mutedForeground}
-      onPress={() => router.push(faqLink(section, from) as Href)}
+      onPress={() => router.push(faqLink(section, from))}
     />
   );
 };
