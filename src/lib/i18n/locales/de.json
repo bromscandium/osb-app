@@ -54,6 +54,7 @@
     "category": "Kategorie",
     "date": "Datum",
     "note": "Notiz",
+    "counted": "In Statistiken zählen",
     "type": {
       "expense": "Ausgabe",
       "income": "Einnahme",
@@ -171,6 +172,7 @@
     "assistantButton": "Assistentenknopf in der Buchung",
     "assistantVoiceFirst": "Sofort zuhören",
     "assistantAutoSave": "Änderungen des Assistenten ohne Rückfrage speichern",
+    "bankDraftFirst": "Als Entwurf speichern",
     "useAssistant": "Assistent nutzen",
     "deleteChosen_one": "{{count}} Buchung löschen?",
     "deleteChosen_other": "{{count}} Buchungen löschen?",
@@ -178,8 +180,7 @@
     "splitParts_other": "{{count}} Teile",
     "leaveTitle": "Angefangenes behalten?",
     "leaveHint": "Du hast das noch nicht gespeichert.",
-    "leaveDraft": "Als Entwurf speichern",
-    "leaveErase": "Verwerfen"
+    "leaveDraft": "Als Entwurf speichern"
   },
   "accounts": {
     "title": "Konten",
@@ -382,6 +383,7 @@
     "banksTitle": "Bankverbindungen",
     "hintMonobank": "Ein persönliches Token von api.monobank.ua liest Ihre Konten und deren Umsätze.",
     "hintNotifications": "Keine öffentliche API für Privatpersonen. OSB liest stattdessen die Benachrichtigungen der Bank.",
+    "readsNotices": "Liest Benachrichtigungen",
     "hintBinance": "Ein Schlüssel und ein Secret nur zum Lesen zeigen Guthaben, Ein- und Auszahlungen.",
     "hintCoinbase": "Coinbase signiert jede Anfrage in einem Schlüsselformat, das OSB noch nicht erzeugen kann. Bitte von Hand eintragen.",
     "accessApi": "Direkte Verbindung",
@@ -976,6 +978,18 @@
         "body": "Das Widget fügt eine Transaktion hinzu, ohne die App vorher zu öffnen. Genau für diese Bequemlichkeit ist eine Sperre da.\n\n---\n\n## Was das Widget anzeigt\n\nNichts über Ihr Geld. Es ist eine Schaltfläche, kein Bericht: kein Saldo, keine letzte Transaktion, keine Zahlen auf dem Startbildschirm, wo sie jeder lesen kann.\n\n## Was passiert, wenn Sie darauf tippen\n\nOhne eingerichtete Sperre öffnet sich das Formular sofort. Mit eingerichteter Sperre und aktiviertem Widgets-Schutz wird zuerst nach der PIN gefragt, und das Formular öffnet sich dahinter.\n\n## Der Assistenteneintrag\n\nFür das Hinzufügen einer Transaktion per Sprache oder Satz gelten dieselben Regeln: Erst kommt die Sperre, dann das Eingabefenster.\n\n> Die Widgets-Sperre kann nicht vor einer App-Sperre aktiviert werden. Es gäbe sonst nichts, wonach gefragt werden könnte."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Ein Limit setzen",
+        "summary": "Eine Kategorie, ein Betrag und wie oft alles neu beginnt.",
+        "body": "Ein Budget ist ein Limit für eine Kategorie. Es trägt einen Betrag, die Währung dieses Betrags und einen Zeitraum: wöchentlich, monatlich, vierteljährlich oder jährlich.\n\n---\n\n## Was ein Zeitraum bedeutet\n\nDer Zeitraum ist keine Spanne, für die Sie einen Anfang wählen; er ist ein Rhythmus. Ein monatliches Budget beginnt am Ersten jedes Monats neu, ein wöchentliches zu Beginn jeder Woche. Was vor dem Wechsel ausgegeben wurde, bleibt bei dem Zeitraum, zu dem es gehörte.\n\n## Eine Kategorie oder ein ganzer Zweig\n\nEin Limit auf einer übergeordneten Kategorie zählt alles darunter. Setzen Sie es auf Essen, und Kaffee und Einkäufe werden zusammen gezählt. Setzen Sie eines auch auf Kaffee, werden beide getrennt gezählt — das engere Limit wird nicht zweimal vom weiteren abgezogen.\n\n## Bindung an ein Konto\n\nEin Budget lässt sich auf ein einzelnes Konto begrenzen. Bleibt das offen, zählt es die Kategorie unabhängig davon, woher das Geld kam.\n\n> Ein Limit ist ein Maß, keine Regel. Beim Überschreiten wird nichts blockiert; die Zahl dreht sich einfach um und sagt es Ihnen."
+      },
+      "counting": {
+        "title": "Was dagegen zählt",
+        "summary": "Angenommene Ausgaben der Kategorie, in die Währung des Budgets umgerechnet.",
+        "body": "Ein Budget zählt, was im laufenden Zeitraum tatsächlich in seiner Kategorie ausgegeben wurde.\n\n---\n\n## Was gezählt wird\n\n- Ausgaben in der Kategorie oder in jeder Kategorie darunter.\n- Nur angenommene Buchungen. Ein Entwurf wartet, bis Sie ihn annehmen, eine stornierte kommt nie an.\n- Nur Buchungen, die in der Statistik zählen sollen. Was Sie beiseitegelegt haben, liegt auch hier beiseite.\n\n## Was nicht\n\n- Einnahmen, welche Kategorie sie auch tragen.\n- Umbuchungen zwischen eigenen Konten — Geld zu verschieben ist kein Ausgeben.\n- Eine Saldokorrektur, sofern Sie sie nicht in der Statistik zählen lassen.\n\n## Währungen\n\nEine Buchung in anderer Währung wird zu dem Kurs umgerechnet, der auf der Buchung selbst festgehalten ist, nicht zum heutigen. Was das Budget für eine vergangene Woche zeigt, wandert nicht mit den Kursen.\n\n> Über dem Limit wird als der Betrag angezeigt, um den es überschritten wurde, nicht als negativer Rest — gefragt ist meist, wie weit darüber, nicht wie weit von null."
+      }
+    },
     "reports": {
       "period": {
         "title": "Wie ein Zeitraum gezählt wird",
@@ -1047,7 +1061,10 @@
     },
     "kind": "Kategorieart",
     "usage_one": "in {{count}} Buchung",
-    "usage_other": "in {{count}} Buchungen"
+    "usage_other": "in {{count}} Buchungen",
+    "orderMost": "Häufigste",
+    "orderLeast": "Seltenste",
+    "orderName": "A bis Z"
   },
   "recurring": {
     "new": "Neuer Zeitplan",
@@ -1081,7 +1098,6 @@
     "hintDropbox": "Ein Token, das Sie sich selbst in der Dropbox App Console erstellen. Es erreicht nur den eigenen Ordner.",
     "hintDrive": "Ein Zugriffstoken, das du dir selbst erzeugst. Es erreicht nur den Ordner, den Drive für diese App führt.",
     "services": "Wo es liegen soll",
-    "servicesHint": "Ein Ort zur Zeit. Adresse und Passwort verlassen das Gerät nur, um ihn zu erreichen.",
     "chooseService": "Dienst wählen",
     "linked": "Verbunden mit {{name}}",
     "notLinked": "Nicht verbunden",
@@ -1099,7 +1115,6 @@
     "errorRateLimited": "Der Dienst bittet um eine Pause",
     "errorMalformed": "Der Dienst hat etwas Unlesbares geantwortet",
     "errorUnsupported": "Das kann dieser Dienst noch nicht",
-    "sealedWarning": "Eine Kopie geht genau so hoch, wie sie auf dem Gerät liegt. Setzen Sie zuerst ein Backup-Passwort, dann geht sie verschlüsselt hoch; ohne eines geht sie lesbar hoch.",
     "hintOnedrive": "Füge ein OneDrive-Zugriffstoken ein."
   },
   "apiKeys": {
@@ -1139,6 +1154,9 @@
     "recurringDueBody": "{{name}} ist fällig",
     "vaultExpiry": "Schlüsselspeicher schließt",
     "vaultExpiryHint": "Bevor der Speicher den Schlüssel verwirft und das Passwort erneut abfragt.",
+    "draftsWaiting": "Entwürfe warten",
+    "draftsWaitingHint": "Einige Einträge sind noch Entwürfe.",
+    "draftsBody": "Vervollständigen Sie die wartenden Entwürfe.",
     "systemHint": "Von Android gesendet, erscheint auch bei geschlossener App.",
     "inAppHint": "Wird als Toast-Meldung bei geöffneter App angezeigt.",
     "permission": "Android wurde noch nicht um Erlaubnis gefragt – die Abfrage erfolgt beim ersten Senden."
@@ -1171,6 +1189,7 @@
     "money": "Geld",
     "living": "Alltag",
     "travel": "Reise",
+    "work": "Arbeit",
     "brands": "Marken",
     "currency": "Währungen",
     "things": "Sonstiges"

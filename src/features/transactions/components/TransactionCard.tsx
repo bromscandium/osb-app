@@ -5,6 +5,7 @@ import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import type { TransactionType } from '@/lib/db';
+import { badgeFallbackFor } from '@/features/transactions/domain/direction';
 import { formatUnsigned, type Micros } from '@/lib/money';
 
 export interface TransactionFace {
@@ -48,7 +49,7 @@ export const TransactionCard = ({ face, locale, badge }: Props) => {
             name={face.categoryName ?? face.title}
             icon={asIconName(face.categoryIcon ?? null)}
             color={face.categoryColor ?? null}
-            fallback="Shapes"
+            fallback={badgeFallbackFor(face.type)}
             size={44}
           />
         )}

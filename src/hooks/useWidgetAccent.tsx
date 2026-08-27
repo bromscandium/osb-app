@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import {
   requestWidgetUpdate,
   type ColorProp,
@@ -18,17 +19,27 @@ export const useWidgetAccent = (ready: boolean): void => {
   useEffect(() => {
     if (!ready) return;
 
-    void widgetAccent().then((colour) =>
-      requestWidgetUpdate({
-        widgetName: 'QuickAdd',
-        renderWidget: () => (
-          <QuickAddWidget
-            accent={colour as ColorProp}
-            onAccent={ON_ACCENT}
-            uri={DEEP_LINKS.newTransaction}
-          />
-        ),
-      }),
-    );
+    const draw = () => {
+      void widgetAccent().then((colour) =>
+        requestWidgetUpdate({
+          widgetName: 'QuickAdd',
+          renderWidget: () => (
+            <QuickAddWidget
+              accent={colour as ColorProp}
+              onAccent={ON_ACCENT}
+              uri={DEEP_LINKS.newTransaction}
+            />
+          ),
+        }),
+      );
+    };
+
+    draw();
+
+    const watch = AppState.addEventListener('change', (state) => {
+      if (state === 'active') draw();
+    });
+
+    return () => watch.remove();
   }, [ready, accent, hue, saturation, lightness]);
 };

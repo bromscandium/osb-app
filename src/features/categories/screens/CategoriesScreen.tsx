@@ -4,12 +4,11 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CategoryTreeRow } from '../components/CategoryTreeRow';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
+import { IconButton } from '@/components/ui/IconButton';
 import { Segmented } from '@/components/choice/Segmented';
 import { TabPager } from '@/components/choice/TabPager';
-import { useTabEdgeSwipe } from '@/hooks/useDrawerSwipe';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
@@ -29,7 +28,6 @@ const CategoriesScreen = () => {
   const [showArchived, setShowArchived] = useState(false);
   const [query, setQuery] = useState('');
 
-  useTabEdgeSwipe(categoryKinds.indexOf(kind) === 0);
   const { data } = useLiveQuery(categoryListQuery());
 
   const byKind = useMemo(() => {
@@ -59,19 +57,13 @@ const CategoriesScreen = () => {
       padded={false}
       title={t('settings.categories')}
       action={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('common.archived')}
-          accessibilityState={{ selected: showArchived }}
+        <IconButton
+          icon="Archive"
+          label={t('common.archived')}
+          tone={showArchived ? theme.primary : theme.mutedForeground}
+          selected={showArchived}
           onPress={() => setShowArchived((current) => !current)}
-          className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-        >
-          <Icon
-            name="Archive"
-            size={20}
-            color={showArchived ? theme.primary : theme.mutedForeground}
-          />
-        </Pressable>
+        />
       }
       headerBelow={
         <Segmented

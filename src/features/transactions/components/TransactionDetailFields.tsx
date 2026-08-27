@@ -293,6 +293,14 @@ export const TransactionDetailFields = ({
         />
       </View>
 
+      {openExtras ? (
+        <ToggleRow
+          label={t('transactions.counted')}
+          value={form.counted}
+          onValueChange={(value) => onChange('counted', value)}
+        />
+      ) : null}
+
       {openExtras ? attachments : null}
     </>
   );

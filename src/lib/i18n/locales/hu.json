@@ -54,6 +54,7 @@
     "category": "Kategória",
     "date": "Dátum",
     "note": "Megjegyzés",
+    "counted": "Beleszámít a statisztikába",
     "type": {
       "expense": "Kiadás",
       "income": "Bevétel",
@@ -171,6 +172,7 @@
     "assistantButton": "Asszisztens gomb a tételen",
     "assistantVoiceFirst": "Azonnal hallgasson",
     "assistantAutoSave": "Az asszisztens változtatásainak mentése kérdés nélkül",
+    "bankDraftFirst": "Mentés piszkozatként",
     "useAssistant": "Asszisztens használata",
     "deleteChosen_one": "Törli a(z) {{count}} tételt?",
     "deleteChosen_other": "Törli a(z) {{count}} tételt?",
@@ -178,8 +180,7 @@
     "splitParts_other": "{{count}} rész",
     "leaveTitle": "Megtartod a megkezdettet?",
     "leaveHint": "Ezt még nem mentetted el.",
-    "leaveDraft": "Mentés piszkozatként",
-    "leaveErase": "Eldobás"
+    "leaveDraft": "Mentés piszkozatként"
   },
   "accounts": {
     "title": "Számlák",
@@ -382,6 +383,7 @@
     "banksTitle": "Bankkapcsolatok",
     "hintMonobank": "Az api.monobank.ua személyes tokenje beolvassa a számláidat és a kivonataikat.",
     "hintNotifications": "Magánszemélyeknek nincs nyilvános API. Az OSB helyette a bank saját értesítéseit olvassa.",
+    "readsNotices": "Értesítéseket olvas",
     "hintBinance": "Egy csak olvasható kulcs és titok megmutatja az egyenlegeket, a befizetéseket és a kifizetéseket.",
     "hintCoinbase": "A Coinbase minden kérést olyan kulcsformátummal ír alá, amilyet az OSB még nem tud előállítani. Add hozzá kézzel.",
     "accessApi": "Közvetlen kapcsolat",
@@ -976,6 +978,18 @@
         "body": "A widget anélkül tesz hozzá egy tranzakciót, hogy előbb meg kellene nyitni az alkalmazást. Ez a kényelem az, amire a zár való.\n\n---\n\n## Mit mutat a widget\n\nSemmit a pénzedről. Ez egy gomb, nem egy jelentés: nincs egyenleg, nincs utolsó tranzakció, nincsenek számok a kezdőképernyőn, ahol bárki elolvashatná őket.\n\n## Mi történik, amikor rákattintasz\n\nHa nincs beállítva zár, az űrlap azonnal megnyílik. Ha be van állítva zár és a widget-zár is be van kapcsolva, a rendszer először a PIN-kódot kéri, és az űrlap mögötte nyílik meg.\n\n## A hangalapú asszisztens\n\nUgyanezek a szabályok vonatkoznak a tranzakciók hanggal vagy mondattal történő rögzítésére: először a zár jön, utána a szerkesztő.\n\n> A widget-zár nem kapcsolható be az alkalmazászárolás előtt. Nem lenne mit kérni."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Keret beállítása",
+        "summary": "Egy kategória, egy összeg, és hogy milyen gyakran indul újra minden.",
+        "body": "A keret egyetlen kategóriára szabott korlát. Hordoz egy összeget, ennek az összegnek a pénznemét és egy időszakot: heti, havi, negyedéves vagy éves.\n\n---\n\n## Mit jelent az időszak\n\nAz időszak nem olyan szakasz, amelynek kezdetét Ön választja ki; hanem ritmus. A havi keret minden hónap elsején indul újra, a heti minden hét elején. Ami a váltás előtt elfogyott, annál az időszaknál marad, amelyhez tartozott.\n\n## Egy kategória vagy egy egész ág\n\nA szülőkategóriára tett korlát mindent számol, ami alatta van. Tegye az Ételre, és a kávé meg a bevásárlás együtt számít. Tegyen egyet a Kávéra is, és a kettő külön számít — a szűkebb korlát nem vonódik le kétszer a tágabból.\n\n## Egyetlen számlához kötve\n\nA keret egyetlen számlára korlátozható. Ha nincs megadva, a kategóriát számolja, bárhonnan is jött a pénz.\n\n> A korlát mérték, nem szabály. Túllépéskor semmi nem tiltódik le; a szám egyszerűen megfordul, és megmondja."
+      },
+      "counting": {
+        "title": "Mi számít bele",
+        "summary": "A kategória elfogadott kiadásai, a keret pénznemére átszámítva.",
+        "body": "A keret azt számolja, amit a folyó időszakban valóban elköltöttek a kategóriájában.\n\n---\n\n## Ami beleszámít\n\n- A kategória kiadásai, vagy bármely alatta lévő kategóriáé.\n- Csak az elfogadott tételek. A piszkozat megvárja, míg elfogadja, a visszavont pedig soha nem érkezik meg.\n- Csak azok a tételek, amelyek a statisztikába beleszámítanak. Amit félretett, itt is félre van téve.\n\n## Ami nem\n\n- A bevételek, bármilyen kategóriát viselnek is.\n- A saját számlák közötti átvezetések — a pénz mozgatása nem költés.\n- Az egyenlegkorrekció, hacsak nem hagyta a statisztikában számolva.\n\n## Pénznemek\n\nA más pénznemben lévő tétel a tételen magán őrzött árfolyamon számítódik át, nem a maival. Amit a keret egy elmúlt hétre mutat, nem sodródik el az árfolyamokkal.\n\n> A túllépés azzal az összeggel jelenik meg, amennyivel a korlátot átlépték, nem negatív maradékként — a kérdés rendszerint az, mennyivel felette, nem az, mennyire a nullától."
+      }
+    },
     "reports": {
       "period": {
         "title": "Hogyan számítódik az időszak",
@@ -1047,7 +1061,10 @@
     },
     "kind": "Kategória fajtája",
     "usage_one": "{{count}} tételben",
-    "usage_other": "{{count}} tételben"
+    "usage_other": "{{count}} tételben",
+    "orderMost": "Leggyakoribb",
+    "orderLeast": "Legritkább",
+    "orderName": "Ábécésorrend"
   },
   "recurring": {
     "new": "Új ütemezés",
@@ -1081,7 +1098,6 @@
     "hintDropbox": "Egy token, amit magadnak hozol létre a Dropbox App Console-ban. Csak a saját mappáját éri el.",
     "hintDrive": "Egy hozzáférési token, amit magadnak hozol létre. Csak ahhoz a mappához fér hozzá, amelyet a Drive ehhez az alkalmazáshoz tart fenn.",
     "services": "Hol tartsuk",
-    "servicesHint": "Egyszerre egy hely. A cím és a jelszó nem hagyja el az eszközt, legfeljebb hogy odaérjen.",
     "chooseService": "Válassz szolgáltatást",
     "linked": "Csatlakoztatva ehhez: {{name}}",
     "notLinked": "Nincs csatlakoztatva",
@@ -1099,7 +1115,6 @@
     "errorRateLimited": "A szolgáltatás szünetet kér",
     "errorMalformed": "A szolgáltatás olvashatatlan választ adott",
     "errorUnsupported": "Ezt ez a szolgáltatás még nem tudja",
-    "sealedWarning": "A másolat pontosan úgy megy fel, ahogy az eszközön van. Állíts be előbb mentési jelszót, és titkosítva megy fel; anélkül olvashatóan megy.",
     "hintOnedrive": "Illessz be egy OneDrive hozzáférési tokent."
   },
   "apiKeys": {
@@ -1139,6 +1154,9 @@
     "recurringDueBody": "A(z) {{name}} esedékes",
     "vaultExpiry": "Kulcstároló lejárata",
     "vaultExpiryHint": "Mielőtt a tároló elfelejtené a kulcsot, és újra a jelszót kérné.",
+    "draftsWaiting": "Piszkozatok várnak",
+    "draftsWaitingHint": "Néhány tétel még piszkozat.",
+    "draftsBody": "Töltse ki a várakozó piszkozatokat.",
     "systemHint": "Az Android küldi, akkor is érkezik, ha az alkalmazás zárva van.",
     "inAppHint": "Felugró üzenetként jelenik meg, amíg az alkalmazás nyitva van.",
     "permission": "Az Android még nem lett engedélyrekérve – az első értesítés küldésekor megkérdezi."
@@ -1171,6 +1189,7 @@
     "money": "Pénz",
     "living": "Mindennapok",
     "travel": "Utazás",
+    "work": "Munka",
     "brands": "Márkák",
     "currency": "Devizák",
     "things": "Egyéb"

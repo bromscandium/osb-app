@@ -8,6 +8,7 @@ export interface DrawerEntry {
   href?: Href;
   labelKey: TranslationKey;
   icon: IconName;
+  stacked?: boolean;
 }
 
 export interface DrawerGroup {
@@ -26,7 +27,12 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
         labelKey: 'tabs.dashboard',
         icon: 'LayoutDashboard',
       },
-      { name: '(connect)/ai', labelKey: 'settings.ai', icon: 'Bot' },
+      {
+        name: '(connect)/ai',
+        labelKey: 'settings.ai',
+        icon: 'Bot',
+        stacked: true,
+      },
       { name: '(connect)/banks', labelKey: 'tabs.banks', icon: 'Landmark' },
       {
         name: '(data)/storage',

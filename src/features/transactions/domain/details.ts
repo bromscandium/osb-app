@@ -41,6 +41,7 @@ export interface DetailRow {
   label: TranslationKey;
   value: string;
   icon: IconName;
+  tint?: string;
 }
 
 interface DetailSpec {

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import {
   directionOf,
   directionOfTotal,
+  isNamedByType,
 } from '@/features/transactions/domain/direction';
 import { transactionTypes } from '@/lib/db/schema/transactions';
 
@@ -54,5 +55,41 @@ describe('directionOfTotal', () => {
 
   it('gives a day that broke even no direction', () => {
     expect(directionOfTotal(0).tone).toBe('muted');
+  });
+});
+
+describe('a transaction that has only its type to go by', () => {
+  it('names a correction and an opening balance', () => {
+    expect(isNamedByType('correction')).toBe(true);
+    expect(isNamedByType('opening')).toBe(true);
+  });
+
+  it('leaves the ordinary kinds to their payee or category', () => {
+    expect(isNamedByType('expense')).toBe(false);
+    expect(isNamedByType('income')).toBe(false);
+    expect(isNamedByType('transfer')).toBe(false);
+  });
+});
+
+describe('a correction that moves the balance one way or the other', () => {
+  it('reads as income when it adds and expense when it takes away', () => {
+    expect(directionOf('correction', 1200).tone).toBe('income');
+    expect(directionOf('correction', -1200).tone).toBe('expense');
+    expect(directionOf('opening', 500).tone).toBe('income');
+  });
+
+  it('keeps its own icon either way', () => {
+    expect(directionOf('correction', 1200).icon).toBe('Scale');
+    expect(directionOf('correction', -1200).icon).toBe('Scale');
+  });
+
+  it('stays muted when it moves nothing', () => {
+    expect(directionOf('correction').tone).toBe('muted');
+    expect(directionOf('correction', 0).tone).toBe('muted');
+  });
+
+  it('leaves the ordinary kinds to their own tone', () => {
+    expect(directionOf('expense', 900).tone).toBe('expense');
+    expect(directionOf('income', -900).tone).toBe('income');
   });
 });

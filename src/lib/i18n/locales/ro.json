@@ -54,6 +54,7 @@
     "category": "Categorie",
     "date": "Dată",
     "note": "Notiță",
+    "counted": "Include în statistici",
     "type": {
       "expense": "Cheltuială",
       "income": "Venit",
@@ -171,6 +172,7 @@
     "assistantButton": "Buton de asistent la tranzacție",
     "assistantVoiceFirst": "Începe să asculte imediat",
     "assistantAutoSave": "Salvează modificările asistentului fără confirmare",
+    "bankDraftFirst": "Salvează ca ciornă",
     "useAssistant": "Folosește asistentul",
     "deleteChosen_one": "Ștergi {{count}} tranzacție?",
     "deleteChosen_few": "Ștergi {{count}} tranzacții?",
@@ -180,8 +182,7 @@
     "splitParts_other": "{{count}} de părți",
     "leaveTitle": "Păstrezi ce ai început?",
     "leaveHint": "Încă nu ai salvat asta.",
-    "leaveDraft": "Salvează ca ciornă",
-    "leaveErase": "Aruncă"
+    "leaveDraft": "Salvează ca ciornă"
   },
   "accounts": {
     "title": "Conturi",
@@ -387,6 +388,7 @@
     "banksTitle": "Conexiuni bancare",
     "hintMonobank": "Un token personal de la api.monobank.ua îți citește conturile și extrasele lor.",
     "hintNotifications": "Nu există API public pentru persoane fizice. OSB citește în schimb notificările băncii însăși.",
+    "readsNotices": "Citește notificările",
     "hintBinance": "O cheie și un secret doar pentru citire arată solduri, depuneri și retrageri.",
     "hintCoinbase": "Coinbase semnează fiecare cerere într-un format de cheie pe care OSB încă nu îl poate produce. Adaugă-le manual.",
     "accessApi": "Conexiune directă",
@@ -986,6 +988,18 @@
         "body": "Widgetul adaugă o tranzacție fără a deschide mai întâi aplicația. Această comoditate este exact scopul pentru care există o blocare.\n\n---\n\n## Ce afișează widgetul\n\nNimic despre banii tăi. Este un buton, nu un raport: fără sold, fără ultima tranzacție, fără sume pe ecranul principal unde oricine le poate citi.\n\n## Ce se întâmplă când îl apeși\n\nFără o blocare setată, formularul se deschide imediat. Cu o blocare setată și blocarea widgetului activată, se solicită mai întâi codul PIN, iar formularul se deschide în spatele acestuia.\n\n## Accesul prin asistent\n\nAceleași reguli se aplică și la adăugarea unei tranzacții prin voce sau prin propoziție: blocarea vine prima, apoi editorul.\n\n> Blocarea widgetului nu poate fi activată înainte de a exista o blocare a aplicației. Nu ar exista nimic de cerut."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Cum se pune o limită",
+        "summary": "O categorie, o sumă și cât de des o ia totul de la capăt.",
+        "body": "Un buget este o limită pentru o categorie. Poartă o sumă, moneda acelei sume și o perioadă: săptămânal, lunar, trimestrial sau anual.\n\n---\n\n## Ce înseamnă perioada\n\nPerioada nu este un interval pentru care alegeți un început; este un ritm. Un buget lunar o ia de la capăt în prima zi a fiecărei luni, unul săptămânal la începutul fiecărei săptămâni. Ce s-a cheltuit înainte de schimbare rămâne cu perioada căreia îi aparținea.\n\n## O categorie sau o ramură întreagă\n\nO limită pusă pe o categorie părinte numără tot ce se află sub ea. Puneți-o pe Mâncare și cafeaua și cumpărăturile sunt numărate împreună. Puneți una și pe Cafea și cele două sunt numărate separat — limita mai îngustă nu se scade de două ori din cea mai largă.\n\n## Legarea de un singur cont\n\nUn buget poate fi limitat la un singur cont. Dacă nu este indicat, numără categoria oriunde ar veni banii.\n\n> O limită este o măsură, nu o regulă. Nimic nu se blochează când este depășită; cifra pur și simplu se întoarce și v-o spune."
+      },
+      "counting": {
+        "title": "Ce se scade din el",
+        "summary": "Cheltuielile acceptate din categorie, convertite în moneda bugetului.",
+        "body": "Un buget numără ceea ce s-a cheltuit cu adevărat în categoria sa în perioada curentă.\n\n---\n\n## Ce se numără\n\n- Cheltuielile din categorie sau din orice categorie aflată sub ea.\n- Doar tranzacțiile acceptate. O ciornă așteaptă până o acceptați, iar una anulată nu ajunge niciodată.\n- Doar tranzacțiile marcate să fie incluse în statistici. Ce ați pus deoparte este pus deoparte și aici.\n\n## Ce nu\n\n- Veniturile, orice categorie ar purta.\n- Transferurile între conturile proprii — a muta bani nu înseamnă a-i cheltui.\n- O corecție de sold, dacă nu ați lăsat-o să fie inclusă în statistici.\n\n## Monede\n\nO tranzacție în altă monedă se convertește la cursul păstrat pe tranzacția însăși, nu la cel de azi. Ce arată bugetul pentru o săptămână trecută nu se schimbă odată cu cursurile.\n\n> Depășirea este arătată ca suma cu care limita a fost trecută, nu ca un rest negativ — întrebarea este de obicei cât de departe peste, nu cât de departe de zero."
+      }
+    },
     "reports": {
       "period": {
         "title": "Cum este calculată o perioadă",
@@ -1058,7 +1072,10 @@
     "kind": "Felul categoriei",
     "usage_one": "în {{count}} tranzacție",
     "usage_few": "în {{count}} tranzacții",
-    "usage_other": "în {{count}} de tranzacții"
+    "usage_other": "în {{count}} de tranzacții",
+    "orderMost": "Cele mai folosite",
+    "orderLeast": "Cele mai puțin folosite",
+    "orderName": "De la A la Z"
   },
   "recurring": {
     "new": "Programare nouă",
@@ -1093,7 +1110,6 @@
     "hintDropbox": "Un token pe care ți-l creezi singur în Dropbox App Console. Ajunge doar la propriul folder.",
     "hintDrive": "Un token de acces pe care ți-l generezi singur. Ajunge doar la folderul pe care Drive îl ține pentru această aplicație.",
     "services": "Unde să stea",
-    "servicesHint": "Un singur loc pe rând. Adresa și parola nu părăsesc dispozitivul decât ca să ajungă acolo.",
     "chooseService": "Alege un serviciu",
     "linked": "Conectat la {{name}}",
     "notLinked": "Neconectat",
@@ -1111,7 +1127,6 @@
     "errorRateLimited": "Serviciul cere o pauză",
     "errorMalformed": "Serviciul a răspuns cu ceva ilizibil",
     "errorUnsupported": "Serviciul acesta încă nu poate face asta",
-    "sealedWarning": "O copie urcă exact așa cum stă pe dispozitiv. Setează întâi o parolă a copiilor și va urca criptată; fără ea, urcă lizibilă.",
     "hintOnedrive": "Lipește un token de acces OneDrive."
   },
   "apiKeys": {
@@ -1151,6 +1166,9 @@
     "recurringDueBody": "{{name}} are scadența",
     "vaultExpiry": "Închidere seif chei",
     "vaultExpiryHint": "Înainte ca seiful să uite cheia și să ceară din nou parola.",
+    "draftsWaiting": "Ciornele așteaptă",
+    "draftsWaitingHint": "O parte dintre înregistrări sunt încă ciorne.",
+    "draftsBody": "Completați ciornele care așteaptă.",
     "systemHint": "Trimis de Android, sosește cu aplicația închisă.",
     "inAppHint": "Afișat ca mesaj când aplicația este deschisă.",
     "permission": "Android nu a primit încă permisiunea — va fi solicitată la prima trimitere."
@@ -1183,6 +1201,7 @@
     "money": "Bani",
     "living": "Zi cu zi",
     "travel": "Călătorii",
+    "work": "Muncă",
     "brands": "Mărci",
     "currency": "Valute",
     "things": "Altele"

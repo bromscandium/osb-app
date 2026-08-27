@@ -5,6 +5,13 @@ import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EntityRow } from '@/components/rows/EntityRow';
+import { Stack } from '@/components/layout/Stack';
+import {
+  inOrder,
+  payeeOrders,
+  PAYEE_ORDER_LABELS,
+  type PayeeOrder,
+} from '@/features/payees/domain/order';
 import { EmptyState } from '@/components/states/EmptyState';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { Segmented } from '@/components/choice/Segmented';
@@ -31,7 +38,7 @@ import { PayeeEditor } from '../components/PayeeEditor';
 import { emptyPayeeDraft, NO_CATEGORY, type PayeeDraft } from '../domain/draft';
 
 const PayeesScreen = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const { data } = useLiveData(
     () => payeeListQuery(),
@@ -48,8 +55,9 @@ const PayeesScreen = () => {
   const [draft, setDraft] = useState<PayeeDraft | null>(null);
   const [error, setError] = useState('');
   const [kind, setKind] = useState<CategoryKind>('expense');
+  const [order, setOrder] = useState<PayeeOrder>('most');
 
-  const { shown, showMore } = useVisibleCount(`${query}|${seen}`);
+  const { shown, showMore } = useVisibleCount(`${query}|${seen}|${order}`);
 
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -65,7 +73,7 @@ const PayeesScreen = () => {
           ? row.transferUsage > 0
           : row.expenseUsage > 0;
 
-    return (data ?? [])
+    const held = (data ?? [])
       .filter((row) => row.usage === 0 || used(row))
       .filter((row) =>
         needle
@@ -74,7 +82,9 @@ const PayeesScreen = () => {
               .includes(needle)
           : true,
       );
-  }, [data, query, seen]);
+
+    return inOrder(held, order, i18n.language);
+  }, [data, query, seen, order, i18n.language]);
 
   const categorySections = useMemo(
     () => [
@@ -127,14 +137,25 @@ const PayeesScreen = () => {
       padded={false}
       title={t('settings.payees')}
       headerBelow={
-        <Segmented
-          value={seen}
-          onChange={setSeen}
-          options={SECTION_KINDS.map((kind) => ({
-            value: kind,
-            label: t(`transactions.type.${kind}`),
-          }))}
-        />
+        <Stack gap="inline">
+          <Segmented
+            value={seen}
+            onChange={setSeen}
+            options={SECTION_KINDS.map((kind) => ({
+              value: kind,
+              label: t(`transactions.type.${kind}`),
+            }))}
+          />
+
+          <Segmented
+            value={order}
+            onChange={setOrder}
+            options={payeeOrders.map((value) => ({
+              value,
+              label: t(PAYEE_ORDER_LABELS[value]),
+            }))}
+          />
+        </Stack>
       }
     >
       {rows.length === 0 ? (

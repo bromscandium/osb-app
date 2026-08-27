@@ -54,6 +54,7 @@
     "category": "Kategoria",
     "date": "Data",
     "note": "Notatka",
+    "counted": "Licz w statystykach",
     "type": {
       "expense": "Wydatek",
       "income": "Przychód",
@@ -171,6 +172,7 @@
     "assistantButton": "Przycisk asystenta w transakcji",
     "assistantVoiceFirst": "Od razu słuchaj",
     "assistantAutoSave": "Zapisuj zmiany asystenta bez pytania",
+    "bankDraftFirst": "Zapisuj jako szkic",
     "useAssistant": "Użyj asystenta",
     "deleteChosen_one": "Usunąć {{count}} transakcję?",
     "deleteChosen_few": "Usunąć {{count}} transakcje?",
@@ -182,8 +184,7 @@
     "splitParts_other": "{{count}} części",
     "leaveTitle": "Zachować zaczęte?",
     "leaveHint": "Jeszcze tego nie zapisałeś.",
-    "leaveDraft": "Zapisz jako szkic",
-    "leaveErase": "Odrzuć"
+    "leaveDraft": "Zapisz jako szkic"
   },
   "accounts": {
     "title": "Konta",
@@ -392,6 +393,7 @@
     "banksTitle": "Połączenia bankowe",
     "hintMonobank": "Osobisty token z api.monobank.ua czyta Twoje konta i ich wyciągi.",
     "hintNotifications": "Brak publicznego API dla osób prywatnych. OSB czyta zamiast tego powiadomienia samego banku.",
+    "readsNotices": "Czyta powiadomienia",
     "hintBinance": "Klucz i sekret tylko do odczytu pokazują salda, wpłaty i wypłaty.",
     "hintCoinbase": "Coinbase podpisuje każde żądanie formatem klucza, którego OSB jeszcze nie umie utworzyć. Dodaj ręcznie.",
     "accessApi": "Połączenie bezpośrednie",
@@ -996,6 +998,18 @@
         "body": "Widżet dodaje transakcję bez wcześniejszego otwierania aplikacji. Ta wygoda to dokładnie to, do czego służy blokada.\n\n---\n\n## Co pokazuje widżet\n\nNic na temat Twoich pieniędzy. To przycisk, a nie raport: brak salda, brak ostatniej transakcji i brak liczb na ekranie głównym, które ktoś mógłby odczytać.\n\n## Co się dzieje po jego dotknięciu\n\nBez ustawionej blokady formularz otwiera się od razu. Jeśli ustawiono blokadę oraz włączono blokadę widżetu, najpierw wyświetli się prośba o podanie kodu PIN, a formularz otworzy się za nim.\n\n## Pozycja w asystencie\n\nTe same zasady dotycżą dodawania transakcji głosem lub zdaniem: najpierw blokada, potem edytor.\n\n> Blokady widżetu nie można włączyć przed utworzeniem blokady aplikacji. Nie byłoby o co pytać."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Jak ustawić limit",
+        "summary": "Kategoria, kwota i to, jak często wszystko zaczyna się od nowa.",
+        "body": "Budżet to limit na jedną kategorię. Ma kwotę, walutę tej kwoty oraz okres: tydzień, miesiąc, kwartał albo rok.\n\n---\n\n## Co oznacza okres\n\nOkres nie jest odcinkiem czasu, dla którego wybierasz początek — jest rytmem. Budżet miesięczny zaczyna się od nowa pierwszego dnia każdego miesiąca, tygodniowy na początku każdego tygodnia. Wszystko wydane przed przełomem zostaje przy okresie, do którego należało.\n\n## Jedna kategoria albo cała gałąź\n\nLimit ustawiony na kategorii nadrzędnej liczy wszystko, co pod nią. Ustaw go na Jedzeniu, a kawa i zakupy będą liczone razem. Ustaw osobny także na Kawie, a będą liczone oddzielnie — węższy limit nie odejmuje się od szerszego dwa razy.\n\n## Powiązanie z jednym kontem\n\nBudżet można ograniczyć do jednego konta. Jeśli tego nie zrobisz, liczy kategorię niezależnie od tego, skąd poszły pieniądze.\n\n> Limit jest miarą, nie zakazem. Nic nie zostaje zablokowane po jego przekroczeniu; liczba po prostu się odwraca i o tym mówi."
+      },
+      "counting": {
+        "title": "Co się na niego składa",
+        "summary": "Przyjęte wydatki w kategorii, przeliczone na walutę budżetu.",
+        "body": "Budżet liczy to, co naprawdę wydano w jego kategorii w bieżącym okresie.\n\n---\n\n## Co jest liczone\n\n- Wydatki w kategorii albo w dowolnej kategorii pod nią.\n- Tylko transakcje przyjęte. Szkic czeka, aż go przyjmiesz, a anulowana nie dociera nigdy.\n- Tylko transakcje oznaczone jako liczone w statystykach. To, co odłożyłeś na bok, jest odłożone również tutaj.\n\n## Co nie jest\n\n- Przychody, jakąkolwiek kategorię by nosiły.\n- Przelewy między własnymi kontami — przenoszenie pieniędzy nie jest ich wydawaniem.\n- Korekta salda, chyba że zostawiłeś na niej znacznik liczenia w statystykach.\n\n## Waluty\n\nTransakcja w innej walucie jest przeliczana po kursie zapisanym na samej transakcji, a nie po dzisiejszym. To, co budżet pokazuje za miniony tydzień, nie dryfuje razem z kursami.\n\n> Przekroczenie pokazane jest jako kwota, o którą limit został przekroczony, a nie jako ujemna reszta — pytanie zwykle brzmi, jak daleko poza granicą, a nie jak daleko od zera."
+      }
+    },
     "reports": {
       "period": {
         "title": "Jak liczony jest okres",
@@ -1069,7 +1083,10 @@
     "usage_one": "w {{count}} transakcji",
     "usage_few": "w {{count}} transakcjach",
     "usage_many": "w {{count}} transakcjach",
-    "usage_other": "w {{count}} transakcji"
+    "usage_other": "w {{count}} transakcji",
+    "orderMost": "Najczęstsze",
+    "orderLeast": "Najrzadsze",
+    "orderName": "Alfabetycznie"
   },
   "recurring": {
     "new": "Nowy harmonogram",
@@ -1105,7 +1122,6 @@
     "hintDropbox": "Token, który tworzysz sobie w Dropbox App Console. Sięga tylko do własnego folderu.",
     "hintDrive": "Token dostępu, który generujesz samodzielnie. Sięga tylko do folderu, który Drive prowadzi dla tej aplikacji.",
     "services": "Gdzie przechowywać",
-    "servicesHint": "Jedno miejsce naraz. Adres i hasło nie opuszczają urządzenia — chyba że po to, by tam dotrzeć.",
     "chooseService": "Wybierz usługę",
     "linked": "Połączono z {{name}}",
     "notLinked": "Niepołączono",
@@ -1123,7 +1139,6 @@
     "errorRateLimited": "Usługa prosi o przerwę",
     "errorMalformed": "Usługa odpowiedziała czymś nieczytelnym",
     "errorUnsupported": "Ta usługa jeszcze tego nie potrafi",
-    "sealedWarning": "Kopia idzie tam dokładnie taka, jaka leży na urządzeniu. Ustaw najpierw hasło kopii zapasowych, a pójdzie zaszyfrowana; bez hasła pójdzie czytelna.",
     "hintOnedrive": "Wklej token dostępu OneDrive."
   },
   "apiKeys": {
@@ -1163,6 +1178,9 @@
     "recurringDueBody": "Termin płatności: {{name}}",
     "vaultExpiry": "Wygaśnięcie skarbca kluczy",
     "vaultExpiryHint": "Zanim skarbiec zapomni klucz i ponownie poprosi o hasło.",
+    "draftsWaiting": "Szkice czekają",
+    "draftsWaitingHint": "Część wpisów wciąż jest szkicami.",
+    "draftsBody": "Uzupełnij szkice, które czekają.",
     "systemHint": "Wysyłane przez system Android, docierają przy zamkniętej aplikacji.",
     "inAppHint": "Wyświetlane jako dymek, gdy aplikacja jest otwarta.",
     "permission": "Nie poprosiono jeszcze systemu Android o uprawnienia – zapytanie pojawi się przy pierwszym wysłaniu."
@@ -1195,6 +1213,7 @@
     "money": "Pieniądze",
     "living": "Codzienność",
     "travel": "Podróże",
+    "work": "Praca",
     "brands": "Marki",
     "currency": "Waluty",
     "things": "Inne"

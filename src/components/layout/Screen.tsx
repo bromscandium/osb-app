@@ -84,6 +84,7 @@ const ScreenBody = ({
       <Body
         ref={scroll ? bodyRef : undefined}
         showsVerticalScrollIndicator={false}
+        {...(scroll ? { keyboardShouldPersistTaps: 'handled' as const } : {})}
         className={cn('flex-1', scroll ? undefined : inset)}
         contentContainerClassName={scroll ? inset : undefined}
         contentContainerStyle={

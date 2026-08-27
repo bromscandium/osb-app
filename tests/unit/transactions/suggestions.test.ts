@@ -2,7 +2,6 @@ import { describe, expect, it } from 'bun:test';
 
 import { PREFILL_FIELDS } from '@/features/transactions/domain/prefill-fields';
 import {
-  MOST_SUGGESTIONS,
   suggestionsFor,
   type PastTransaction,
 } from '@/features/transactions/domain/suggestions';
@@ -74,12 +73,18 @@ describe('suggesting an item that was written before', () => {
     expect(suggestionsFor('shop', many)).toHaveLength(12);
   });
 
-  it('stops well short of the whole ledger', () => {
+  it('keeps offering a name that has been typed out in full', () => {
+    const [first] = suggestionsFor('atb', [row({ payeeName: 'ATB' })]);
+
+    expect(first?.name).toBe('ATB');
+  });
+
+  it('holds every match, however many there are', () => {
     const crowd = Array.from({ length: 200 }, (_, at) =>
       row({ payeeName: `Shop ${at}` }),
     );
 
-    expect(suggestionsFor('shop', crowd)).toHaveLength(MOST_SUGGESTIONS);
+    expect(suggestionsFor('shop', crowd)).toHaveLength(200);
   });
 });
 

@@ -43,6 +43,7 @@ export interface ConnectionValues {
   providerId: string;
   institutionId: string;
   label: string;
+  writeAs?: AutoStatus;
 }
 
 export const createConnection = async (
@@ -55,6 +56,7 @@ export const createConnection = async (
     providerId: values.providerId,
     institutionId: values.institutionId,
     label: values.label.trim(),
+    ...(values.writeAs ? { writeAs: values.writeAs } : {}),
     seenThrough: nowIso(),
   });
 
@@ -250,6 +252,7 @@ const settleHeld = async (
     counterAccountId: held.counterAccountId,
     categoryId: held.categoryId,
     note: held.note,
+    counted: true,
     rate: chargedRate(entry),
     baseRate: null,
     received: null,
@@ -408,6 +411,7 @@ export const recordExternal = async (
       counterAccountId: null,
       categoryId: await categoryFor(payeeId, entry, kind),
       note: entry.comment ?? null,
+      counted: true,
       rate: chargedRate(entry),
       baseRate: null,
       received: null,

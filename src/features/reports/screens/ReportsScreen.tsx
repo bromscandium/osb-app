@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
+import { HelpButton } from '@/features/help/components/HelpButton';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
 import { Segmented } from '@/components/choice/Segmented';
-import { useTabEdgeSwipe } from '@/hooks/useDrawerSwipe';
 import { TabPager } from '@/components/choice/TabPager';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Loader } from '@/components/feedback/Loader';
@@ -56,8 +56,6 @@ const ReportsScreen = () => {
   const [chosenGrain, setChosenGrain] = useState<Grain | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
-  useTabEdgeSwipe(reportTabs.indexOf(tab) === 0);
-
   const range = useMemo(() => rangeOf(cursor), [cursor]);
   const grain = chosenGrain ?? grainOf(cursor);
 
@@ -77,6 +75,7 @@ const ReportsScreen = () => {
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('reports'))}
+      action={<HelpButton section="reports" from="/reports" />}
       headerBelow={
         <Stack gap="inline">
           <Segmented

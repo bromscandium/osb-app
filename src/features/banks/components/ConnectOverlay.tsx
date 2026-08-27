@@ -19,6 +19,7 @@ import {
   deleteConnection,
 } from '@/lib/db/repositories/connections';
 import { providerById } from '@/lib/providers/registry';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
 
 interface Props {
   institution: Institution | null;
@@ -33,6 +34,7 @@ export const ConnectOverlay = ({
 }: Props) => {
   const { t } = useTranslation();
   const toast = useToast();
+  const draftFirst = useTransactionPrefs((state) => state.bankDraftFirst);
   const [typed, setTyped] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
 
@@ -67,6 +69,7 @@ export const ConnectOverlay = ({
         providerId: provider.id,
         institutionId: institution.id,
         label: institution.name,
+        writeAs: draftFirst ? 'draft' : 'accepted',
       }));
 
     if ((await writeCredentials(id, typed)) === 'locked') {

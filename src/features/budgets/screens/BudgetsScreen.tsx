@@ -1,4 +1,5 @@
 import { useLiveQuery } from '@/lib/db/live';
+import { HelpButton } from '@/features/help/components/HelpButton';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -99,6 +100,7 @@ const BudgetsScreen = () => {
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('budgets'))}
+      action={<HelpButton section="budgets" from="/budgets" />}
     >
       {shown.length === 0 ? (
         <EmptyState

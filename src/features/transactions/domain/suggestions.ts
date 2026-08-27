@@ -21,7 +21,6 @@ export interface Suggestion {
   lastAt: string;
 }
 
-export const MOST_SUGGESTIONS = 20;
 const SHORTEST = 2;
 
 const fold = (text: string): string => text.trim().toLocaleLowerCase();
@@ -59,8 +58,7 @@ export const suggestionsFor = (
   for (const row of rows) {
     const name = row.payeeName?.trim();
 
-    if (!name || fold(name) === wanted || !fold(name).includes(wanted))
-      continue;
+    if (!name || !fold(name).includes(wanted)) continue;
 
     const held = groups.get(name) ?? [];
     held.push(row);
@@ -94,6 +92,5 @@ export const suggestionsFor = (
       if (b.seen !== a.seen) return b.seen - a.seen;
 
       return b.lastAt.localeCompare(a.lastAt);
-    })
-    .slice(0, MOST_SUGGESTIONS);
+    });
 };

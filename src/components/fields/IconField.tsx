@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
-import type { IconName } from '@/components/icons/names';
+import { readableIconName, type IconName } from '@/components/icons/names';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SearchInput } from '@/components/choice/SearchInput';
@@ -77,9 +77,6 @@ export const IconField = ({
     return chosen?.icons ?? options;
   }, [options, settled, groups, group]);
 
-  const readable = (name: string) =>
-    name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^currency-/, '');
-
   return (
     <View className="gap-1">
       <Text variant="label">{label}</Text>
@@ -104,7 +101,7 @@ export const IconField = ({
           />
         </View>
         <Text className="flex-1" tone={value ? 'default' : 'muted'}>
-          {value ? readable(value) : label}
+          {value ? readableIconName(value) : label}
         </Text>
       </Pressable>
 
@@ -132,43 +129,51 @@ export const IconField = ({
           </View>
         )}
 
-        <FlatList
-          data={[...matching]}
-          keyExtractor={(name) => name}
-          numColumns={COLUMNS}
-          style={{ maxHeight: ICON_LIST_HEIGHT }}
+        <View
+          style={{ height: ICON_LIST_HEIGHT }}
           onLayout={(event) => setRoom(event.nativeEvent.layout.width)}
-          columnWrapperStyle={{ gap: CELL_GAP, justifyContent: 'flex-start' }}
-          contentContainerStyle={{ gap: CELL_GAP }}
-          initialNumToRender={30}
-          maxToRenderPerBatch={30}
-          windowSize={5}
-          removeClippedSubviews
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-          renderItem={({ item }) => {
-            const active = item === value;
+        >
+          {cell === undefined ? null : (
+            <FlatList
+              data={[...matching]}
+              keyExtractor={(name) => name}
+              numColumns={COLUMNS}
+              columnWrapperStyle={{
+                gap: CELL_GAP,
+                justifyContent: 'flex-start',
+              }}
+              contentContainerStyle={{ gap: CELL_GAP }}
+              initialNumToRender={30}
+              maxToRenderPerBatch={30}
+              windowSize={5}
+              removeClippedSubviews
+              showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
+              renderItem={({ item }) => {
+                const active = item === value;
 
-            return (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={item}
-                accessibilityState={{ selected: active }}
-                onPress={() => {
-                  onChange(item);
-                  setOpen(false);
-                }}
-                style={{ width: cell, height: cell }}
-                className={cn(
-                  'items-center justify-center rounded-xl border active:opacity-70',
-                  active ? 'border-primary bg-secondary' : 'border-border',
-                )}
-              >
-                <Icon name={item} size={26} color={color} />
-              </Pressable>
-            );
-          }}
-        />
+                return (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={readableIconName(item)}
+                    accessibilityState={{ selected: active }}
+                    onPress={() => {
+                      onChange(item);
+                      setOpen(false);
+                    }}
+                    style={{ width: cell, height: cell }}
+                    className={cn(
+                      'items-center justify-center rounded-xl border active:opacity-70',
+                      active ? 'border-primary bg-secondary' : 'border-border',
+                    )}
+                  >
+                    <Icon name={item} size={26} color={color} />
+                  </Pressable>
+                );
+              }}
+            />
+          )}
+        </View>
       </Overlay>
     </View>
   );

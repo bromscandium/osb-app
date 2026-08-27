@@ -63,6 +63,15 @@ describe('matchesFilter', () => {
     expect(matchesFilter(row(), base)).toBe(true);
   });
 
+  it('reads the amount range with its sign, not its size', () => {
+    const spent = row({ amount: Number(toMicros(-300)) });
+
+    expect(matchesFilter(spent, { ...base, minAmount: 100 })).toBe(false);
+    expect(
+      matchesFilter(spent, { ...base, minAmount: -500, maxAmount: -100 }),
+    ).toBe(true);
+  });
+
   it('filters by type', () => {
     expect(matchesFilter(row(), { ...base, types: ['expense'] })).toBe(true);
     expect(matchesFilter(row(), { ...base, types: ['income'] })).toBe(false);

@@ -9,6 +9,11 @@ import { useTheme } from '@/lib/theme';
 import { Text } from '@/components/ui/Text';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { type TransactionRow } from '@/features/transactions/domain/grouping';
+import {
+  isNamedByType,
+  badgeFallbackFor,
+  SPLIT_ICON,
+} from '@/features/transactions/domain/direction';
 import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { baseAmount, isBaseCurrency } from '@/lib/money/base-amount';
 import { formatUnsigned, microsFromRaw } from '@/lib/money';
@@ -67,21 +72,26 @@ const TransactionRowView = ({
         </View>
       ) : split ? (
         <View className="h-8 w-8 items-center justify-center rounded-full bg-muted">
-          <Icon name="ChartPie" size={18} color={theme.primary} />
+          <Icon name={SPLIT_ICON} size={18} color={theme.primary} />
         </View>
       ) : (
         <EntityBadge
           name={row.categoryName ?? row.payeeName ?? row.accountName ?? '—'}
           icon={asIconName(row.categoryIcon ?? null)}
           color={row.categoryColor ?? null}
-          fallback="Shapes"
+          fallback={badgeFallbackFor(row.type)}
           size={32}
         />
       )}
 
       <View className="flex-1 gap-0.5">
         <Text numberOfLines={1}>
-          {row.payeeName ?? row.categoryName ?? row.note ?? '—'}
+          {row.payeeName ??
+            row.categoryName ??
+            row.note ??
+            (isNamedByType(row.type)
+              ? t(`transactions.type.${row.type}`)
+              : '—')}
         </Text>
 
         <View className="flex-row items-center gap-2">

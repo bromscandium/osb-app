@@ -1,4 +1,5 @@
 import type { OptionSection } from '@/components/choice/OptionList';
+import { isSystemCategory } from './system';
 import type { Category, CategoryKind } from '@/lib/db';
 
 export interface CategoryRow {
@@ -164,22 +165,28 @@ export const categoryPickerSections = (
   kind: CategoryKind,
   label: (id: string, name: string) => string,
 ): OptionSection<string>[] =>
-  toCategorySections(all, kind).map((section) => ({
-    key: section.key,
-    title: label(section.key, section.title),
-    icon: section.icon,
-    data: [
-      {
-        value: section.key,
-        label: label(section.key, section.title),
-        icon: section.icon,
-        color: section.color,
-      },
-      ...section.data.map((row) => ({
-        value: row.category.id,
-        label: label(row.category.id, row.category.name),
-        icon: row.category.icon,
-        color: row.category.color,
-      })),
-    ],
-  }));
+  toCategorySections(all, kind)
+    .map((section) => ({
+      key: section.key,
+      title: label(section.key, section.title),
+      icon: section.icon,
+      data: [
+        ...(isSystemCategory(section.key)
+          ? [
+              {
+                value: section.key,
+                label: label(section.key, section.title),
+                icon: section.icon,
+                color: section.color,
+              },
+            ]
+          : []),
+        ...section.data.map((row) => ({
+          value: row.category.id,
+          label: `${INDENT.repeat((row.depth - 2) * 2)}${label(row.category.id, row.category.name)}`,
+          icon: row.category.icon,
+          color: row.category.color,
+        })),
+      ],
+    }))
+    .filter((section) => section.data.length > 0);

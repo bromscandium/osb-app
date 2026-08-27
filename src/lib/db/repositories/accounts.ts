@@ -155,3 +155,12 @@ export const deleteAccount = (id: string): Promise<unknown> =>
 
 export const accountQuery = (id: string) =>
   db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
+
+export const setOpeningBalance = (
+  id: string,
+  opening: number,
+): Promise<unknown> =>
+  db
+    .update(accounts)
+    .set({ openingBalance: toMicros(opening) })
+    .where(eq(accounts.id, id));

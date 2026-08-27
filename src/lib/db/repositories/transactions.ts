@@ -153,7 +153,9 @@ export const tagNamesForQuery = (ids: readonly string[]) =>
 
 export const COUNTED = eq(transactions.status, 'accepted');
 
-export const SUGGESTION_DEPTH = 300;
+export const IN_STATISTICS = and(COUNTED, eq(transactions.counted, true));
+
+export const SUGGESTION_DEPTH = 50;
 
 export const transactionSummaryQuery = (limit = SUGGESTION_DEPTH) =>
   db
@@ -173,7 +175,7 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
     .leftJoin(accounts, ON_ACCOUNT)
     .leftJoin(categories, ON_CATEGORY)
     .leftJoin(payees, ON_PAYEE)
-    .where(and(between(transactions.occurredAt, from, to), COUNTED))
+    .where(and(between(transactions.occurredAt, from, to), IN_STATISTICS))
     .orderBy(desc(transactions.occurredAt));
 
 const counterAccounts = alias(accounts, 'counter_accounts');
@@ -195,7 +197,7 @@ export const flowBetweenQuery = (from: string, to: string) =>
       counterAccounts,
       eq(transactions.counterAccountId, counterAccounts.id),
     )
-    .where(and(between(transactions.occurredAt, from, to), COUNTED));
+    .where(and(between(transactions.occurredAt, from, to), IN_STATISTICS));
 
 const parentCategories = alias(categories, 'parent_categories');
 
@@ -211,6 +213,7 @@ export const transactionQuery = (id: string) =>
       counterAmount: transactions.counterAmount,
       occurredAt: transactions.occurredAt,
       note: transactions.note,
+      counted: transactions.counted,
       accountId: transactions.accountId,
       counterAccountId: transactions.counterAccountId,
       categoryId: transactions.categoryId,
@@ -277,6 +280,7 @@ export const createTransaction = async (
     categoryId: values.categoryId,
     payeeId: await resolvePayee(payeeName),
     note: values.note,
+    counted: values.counted,
     status,
     source: 'manual',
     transferGroupId: values.type === 'transfer' ? newId() : null,
@@ -364,6 +368,7 @@ export const createSplitTransaction = async (
       categoryId: part.categoryId,
       payeeId,
       note: part.note || values.note,
+      counted: values.counted,
       status,
       source: 'manual',
       splitGroupId,
@@ -453,6 +458,7 @@ export const updateTransaction = async (
       categoryId: values.categoryId,
       payeeId: await resolvePayee(payeeName),
       note: values.note,
+      counted: values.counted,
       status,
     })
     .where(eq(transactions.id, id));
@@ -530,7 +536,7 @@ export const carriedBeforeQuery = (
       and(
         lt(transactions.occurredAt, before),
         ne(transactions.type, 'transfer'),
-        COUNTED,
+        IN_STATISTICS,
         accountId === null
           ? undefined
           : or(

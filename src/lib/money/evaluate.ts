@@ -174,6 +174,10 @@ export const appendToExpression = (expression: string, key: string): string => {
       : `${expression}.`;
   }
 
+  if (/^[0-9]$/.test(key) && /(?:^|[+\-*/(])0$/.test(expression)) {
+    return expression.slice(0, -1) + key;
+  }
+
   return expression + key;
 };
 

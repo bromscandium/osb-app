@@ -3,7 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import {
   contains,
   every,
-  magnitudeBetween,
+  amountBetween,
   oneOf,
   search,
   withinRange,
@@ -66,10 +66,10 @@ describe('withinRange', () => {
   });
 });
 
-describe('magnitudeBetween', () => {
+describe('amountBetween', () => {
   it('ignores the sign, so an expense and an income of the same size match', () => {
-    expect(magnitudeBetween(transactions.amount, 100, 900)).toHaveLength(2);
-    expect(magnitudeBetween(transactions.amount, null, null)).toHaveLength(0);
+    expect(amountBetween(transactions.amount, 100, 900)).toHaveLength(2);
+    expect(amountBetween(transactions.amount, null, null)).toHaveLength(0);
   });
 });
 

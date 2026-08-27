@@ -54,6 +54,7 @@
     "category": "Hạng mục",
     "date": "Ngày",
     "note": "Ghi chú",
+    "counted": "Tính vào thống kê",
     "type": {
       "expense": "Chi",
       "income": "Thu",
@@ -171,13 +172,13 @@
     "assistantButton": "Nút trợ lý trong giao dịch",
     "assistantVoiceFirst": "Nghe ngay lập tức",
     "assistantAutoSave": "Lưu thay đổi của trợ lý mà không hỏi",
+    "bankDraftFirst": "Lưu dưới dạng bản nháp",
     "useAssistant": "Dùng trợ lý",
     "deleteChosen_other": "Xoá {{count}} giao dịch?",
     "splitParts_other": "{{count}} phần",
     "leaveTitle": "Giữ lại phần đã nhập?",
     "leaveHint": "Bạn chưa lưu cái này.",
-    "leaveDraft": "Lưu dưới dạng bản nháp",
-    "leaveErase": "Bỏ đi"
+    "leaveDraft": "Lưu dưới dạng bản nháp"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -377,6 +378,7 @@
     "banksTitle": "Kết nối ngân hàng",
     "hintMonobank": "Một token cá nhân từ api.monobank.ua đọc các tài khoản và sao kê của bạn.",
     "hintNotifications": "Không có API công khai cho cá nhân. Thay vào đó OSB đọc chính thông báo của ngân hàng.",
+    "readsNotices": "Đọc thông báo",
     "hintBinance": "Khoá và mã bí mật chỉ đọc cho thấy số dư, tiền nạp và tiền rút.",
     "hintCoinbase": "Coinbase ký mọi yêu cầu bằng một dạng khoá mà OSB chưa tạo được. Hãy nhập bằng tay.",
     "accessApi": "Kết nối trực tiếp",
@@ -966,6 +968,18 @@
         "body": "Tiện ích cho phép thêm giao dịch mà không cần mở ứng dụng trước. Sự tiện lợi đó chính là lý do cần có khóa.\n\n---\n\n## Tiện ích hiển thị những gì\n\nKhông có gì liên quan đến tiền bạc của bạn. Đó là một nút bấm, không phải một báo cáo: không có số dư, không có giao dịch gần nhất, không có con số nào trên màn hình chính để người khác có thể đọc được.\n\n## Điều gì xảy ra khi bạn chạm vào\n\nKhi chưa thiết lập khóa, biểu mẫu sẽ mở ra ngay lập tức. Khi đã bật khóa và bật tính năng khóa tiện ích, hệ thống sẽ yêu cầu nhập mã PIN trước, và biểu mẫu sẽ mở ra phía sau lớp khóa đó.\n\n## Lối vào của trợ lý\n\nCác quy tắc tương tự áp dụng cho việc thêm giao dịch bằng giọng nói hoặc câu lệnh: khóa xuất hiện trước, sau đó mới đến phần nhập liệu.\n\n> Khóa tiện ích không thể được bật trước khi có khóa ứng dụng. Khi đó sẽ không có gì để hỏi mã PIN cả."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Đặt một hạn mức",
+        "summary": "Một danh mục, một số tiền, và mọi thứ bắt đầu lại bao lâu một lần.",
+        "body": "Ngân sách là hạn mức đặt lên một danh mục. Nó mang một số tiền, đơn vị tiền của số đó, và một chu kỳ: tuần, tháng, quý hoặc năm.\n\n---\n\n## Chu kỳ nghĩa là gì\n\nChu kỳ không phải một khoảng thời gian mà bạn chọn điểm bắt đầu; nó là một nhịp. Ngân sách tháng bắt đầu lại vào ngày đầu mỗi tháng, ngân sách tuần vào đầu mỗi tuần. Những gì đã tiêu trước lúc chuyển kỳ vẫn ở lại với chu kỳ mà nó thuộc về.\n\n## Một danh mục, hay cả một nhánh\n\nHạn mức đặt trên danh mục cha sẽ tính mọi thứ bên dưới nó. Đặt lên Ăn uống thì cà phê và đi chợ được tính chung. Đặt thêm một hạn mức lên Cà phê thì hai bên được tính riêng — hạn mức hẹp hơn không bị trừ hai lần khỏi hạn mức rộng hơn.\n\n## Buộc vào một tài khoản\n\nNgân sách có thể giới hạn ở một tài khoản duy nhất. Nếu để trống, nó tính danh mục bất kể tiền ra từ đâu.\n\n> Hạn mức là thước đo, không phải luật. Vượt qua thì chẳng có gì bị chặn; con số chỉ quay lại và nói cho bạn biết."
+      },
+      "counting": {
+        "title": "Những gì bị trừ vào nó",
+        "summary": "Chi tiêu đã chấp nhận trong danh mục, quy đổi sang tiền của ngân sách.",
+        "body": "Ngân sách tính những gì thực sự đã tiêu trong danh mục của nó trong chu kỳ hiện tại.\n\n---\n\n## Những gì được tính\n\n- Chi tiêu trong danh mục, hoặc trong bất kỳ danh mục nào bên dưới nó.\n- Chỉ những giao dịch đã chấp nhận. Bản nháp chờ đến khi bạn chấp nhận, còn giao dịch đã hủy thì không bao giờ đến.\n- Chỉ những giao dịch được đánh dấu tính vào thống kê. Thứ bạn đã để riêng ra thì ở đây cũng để riêng.\n\n## Những gì không\n\n- Thu nhập, dù mang danh mục nào.\n- Chuyển khoản giữa các tài khoản của chính bạn — dời tiền không phải là tiêu tiền.\n- Chỉnh sửa số dư, trừ khi bạn để nó tính vào thống kê.\n\n## Tiền tệ\n\nGiao dịch bằng đơn vị tiền khác được quy đổi theo tỷ giá lưu ngay trên giao dịch đó, không phải tỷ giá hôm nay. Con số ngân sách hiển thị cho một tuần đã qua không trôi theo tỷ giá.\n\n> Vượt hạn mức hiện ra là số tiền đã vượt, chứ không phải phần còn lại âm — câu hỏi thường là vượt bao xa, không phải cách số không bao xa."
+      }
+    },
     "reports": {
       "period": {
         "title": "Cách tính khoảng thời gian",
@@ -1036,7 +1050,10 @@
       "taken": "Tên này đã được dùng."
     },
     "kind": "Kiểu hạng mục",
-    "usage_other": "trong {{count}} giao dịch"
+    "usage_other": "trong {{count}} giao dịch",
+    "orderMost": "Dùng nhiều nhất",
+    "orderLeast": "Dùng ít nhất",
+    "orderName": "Theo bảng chữ cái"
   },
   "recurring": {
     "new": "Lịch mới",
@@ -1069,7 +1086,6 @@
     "hintDropbox": "Một token bạn tự tạo trong Dropbox App Console. Nó chỉ chạm tới thư mục của chính nó.",
     "hintDrive": "Mã truy cập bạn tự tạo. Nó chỉ tới được thư mục mà Drive giữ cho ứng dụng này.",
     "services": "Cất ở đâu",
-    "servicesHint": "Mỗi lần một nơi. Địa chỉ và mật khẩu không rời thiết bị, trừ khi để tới được nơi đó.",
     "chooseService": "Chọn một dịch vụ",
     "linked": "Đã kết nối với {{name}}",
     "notLinked": "Chưa kết nối",
@@ -1087,7 +1103,6 @@
     "errorRateLimited": "Dịch vụ xin tạm dừng",
     "errorMalformed": "Dịch vụ trả lời bằng thứ không đọc được",
     "errorUnsupported": "Dịch vụ này chưa làm được điều đó",
-    "sealedWarning": "Bản sao đi lên đúng như nó đang nằm trên thiết bị. Hãy đặt mật khẩu sao lưu trước thì nó sẽ đi lên ở dạng mã hoá; không có mật khẩu thì nó đi lên ở dạng đọc được.",
     "hintOnedrive": "Dán mã truy cập OneDrive."
   },
   "apiKeys": {
@@ -1127,6 +1142,9 @@
     "recurringDueBody": "{{name}} đã đến hạn",
     "vaultExpiry": "Kho lưu khóa sắp đóng",
     "vaultExpiryHint": "Trước khi kho lưu quên khóa của bạn và yêu cầu nhập lại mật khẩu.",
+    "draftsWaiting": "Bản nháp đang chờ",
+    "draftsWaitingHint": "Một số ghi chép vẫn là bản nháp.",
+    "draftsBody": "Hãy điền nốt những bản nháp đang chờ.",
     "systemHint": "Gửi qua Android, xuất hiện khi ứng dụng đóng.",
     "inAppHint": "Hiển thị dạng thông báo nổi khi ứng dụng đang mở.",
     "permission": "Chưa yêu cầu quyền từ Android — quyền sẽ được hỏi khi có thông báo đầu tiên."
@@ -1159,6 +1177,7 @@
     "money": "Tiền",
     "living": "Đời sống",
     "travel": "Đi lại",
+    "work": "Công việc",
     "brands": "Thương hiệu",
     "currency": "Tiền tệ",
     "things": "Khác"

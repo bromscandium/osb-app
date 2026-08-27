@@ -1,0 +1,8 @@
+A swipe from anywhere opens the drawer instead of stepping back a tab, and the
+search bar sits on the keyboard rather than above a gap.
+
+An account holds its opening and actual balance side by side, both on the
+calculator. The amount filter reads a minus, so a range can mean spending.
+
+An item typed out in full still offers itself, with every match behind it. The
+icon drawer grew to 223, with a set for work and names that read as words.

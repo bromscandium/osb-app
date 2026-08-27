@@ -111,7 +111,7 @@ export const TimeField = ({
         }}
         className="h-11 flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
-        <Text className="flex-1">
+        <Text className="flex-1" numberOfLines={1}>
           {formatTime(selected, locale, { clock, timeZone })}
         </Text>
       </Pressable>

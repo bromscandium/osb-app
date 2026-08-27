@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { HelpButton } from '@/features/help/components/HelpButton';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/overlays/Toast';
@@ -161,15 +162,19 @@ const TransactionsScreen = () => {
             onClear={() => setChosen([])}
           />
         ) : (
-          <DraftChip
-            count={drafts?.[0]?.total ?? 0}
-            showing={filter.statuses.includes('draft')}
-            onPress={() =>
-              patchFilter({
-                statuses: filter.statuses.includes('draft') ? [] : ['draft'],
-              })
-            }
-          />
+          <View className="flex-row items-center gap-2">
+            <HelpButton section="money" from="/" />
+
+            <DraftChip
+              count={drafts?.[0]?.total ?? 0}
+              showing={filter.statuses.includes('draft')}
+              onPress={() =>
+                patchFilter({
+                  statuses: filter.statuses.includes('draft') ? [] : ['draft'],
+                })
+              }
+            />
+          </View>
         )
       }
       headerBelow={

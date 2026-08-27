@@ -3,20 +3,16 @@ import { useCallback } from 'react';
 
 import {
   allowedByDefault,
-  readPrefs,
   withChannel,
   type NoticeChannel,
   type NoticeKind,
-  type NoticePrefs,
 } from '@/features/notifications/domain/kinds';
-import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
-
-const KEY = 'notifications.prefs';
-
-export const noticePrefsKey = ['notifications', 'prefs'];
-
-export const loadNoticePrefs = async (): Promise<NoticePrefs> =>
-  readPrefs(await readSetting(KEY));
+import {
+  loadNoticePrefs,
+  noticePrefsKey,
+  NOTICE_PREFS_KEY,
+} from '@/features/notifications/domain/prefs';
+import { writeSetting } from '@/lib/db/repositories/settings';
 
 export const useNoticePrefs = () => {
   const queryClient = useQueryClient();
@@ -32,7 +28,7 @@ export const useNoticePrefs = () => {
     async (kind: NoticeKind, channel: NoticeChannel, value: boolean) => {
       const next = withChannel(prefs, kind, channel, value);
 
-      await writeSetting(KEY, JSON.stringify(next));
+      await writeSetting(NOTICE_PREFS_KEY, JSON.stringify(next));
       await queryClient.invalidateQueries({ queryKey: noticePrefsKey });
     },
     [prefs, queryClient],

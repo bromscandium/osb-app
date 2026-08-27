@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { HelpButton } from '@/features/help/components/HelpButton';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -13,7 +14,6 @@ import { FolderSection } from '@/features/data/components/FolderSection';
 import { RhythmSection } from '@/features/data/components/RhythmSection';
 import { TransferPanel } from '@/features/data/components/TransferPanel';
 import { CloudPanel } from '@/features/cloud/components/CloudPanel';
-import { useTabEdgeSwipe } from '@/hooks/useDrawerSwipe';
 
 const views = ['backups', 'transfer', 'cloud'] as const;
 type DataView = (typeof views)[number];
@@ -22,12 +22,11 @@ const DataScreen = () => {
   const { t } = useTranslation();
   const [view, setView] = useState<DataView>('backups');
 
-  useTabEdgeSwipe(views.indexOf(view) === 0);
-
   return (
     <DrawerScreen
       padded={false}
       title={t('data.title')}
+      action={<HelpButton section="data" from="/storage" />}
       headerBelow={
         <Segmented
           value={view}

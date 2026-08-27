@@ -54,6 +54,7 @@
     "category": "Kategória",
     "date": "Dátum",
     "note": "Poznámka",
+    "counted": "Počítať do štatistík",
     "type": {
       "expense": "Výdavok",
       "income": "Príjem",
@@ -171,6 +172,7 @@
     "assistantButton": "Tlačidlo asistenta v transakcii",
     "assistantVoiceFirst": "Hneď počúvať",
     "assistantAutoSave": "Ukladať zmeny asistenta bez potvrdenia",
+    "bankDraftFirst": "Ukladať ako koncept",
     "useAssistant": "Použiť asistenta",
     "deleteChosen_one": "Zmazať {{count}} záznam?",
     "deleteChosen_few": "Zmazať {{count}} záznamy?",
@@ -182,8 +184,7 @@
     "splitParts_other": "{{count}} častí",
     "leaveTitle": "Zachovať rozrobené?",
     "leaveHint": "Ešte si to neuložil.",
-    "leaveDraft": "Uložiť ako koncept",
-    "leaveErase": "Zahodiť"
+    "leaveDraft": "Uložiť ako koncept"
   },
   "accounts": {
     "title": "Účty",
@@ -392,6 +393,7 @@
     "banksTitle": "Bankové prepojenia",
     "hintMonobank": "Osobný token z api.monobank.ua číta vaše účty a ich výpisy.",
     "hintNotifications": "Pre fyzické osoby žiadne verejné API neexistuje. OSB namiesto toho číta oznámenia samotnej banky.",
+    "readsNotices": "Číta oznámenia",
     "hintBinance": "Kľúč a tajomstvo len na čítanie ukážu zostatky, vklady a výbery.",
     "hintCoinbase": "Coinbase podpisuje každú požiadavku formátom kľúča, ktorý OSB zatiaľ nevie vytvoriť. Pridajte ručne.",
     "accessApi": "Priame pripojenie",
@@ -996,6 +998,18 @@
         "body": "Widget pridá transakciu bez toho, aby ste najprv otvárali aplikáciu. Presne na toto pohodlie slúži zámok.\n\n---\n\n## Čo widget zobrazuje\n\nNič o vašich peniazoch. Je to tlačidlo, nie prehľad: žiadny zostatok, žiadna posledná transakcia, žiadne čísla na domovskej obrazovke, kde si ich môže hocikto prečítať.\n\n## Čo sa stane po klepnutí\n\nBez nastaveného zámku sa formulár otvorí okamžite. Ak je nastavený zámok a zámok widgetu je zapnutý, najskôr sa vyžiada PIN a formulár sa otvorí až za ním.\n\n## Vstup cez asistenta\n\nPre pridanie transakcie hlasom alebo vetou platia rovnaké pravidlá: najskôr príde zámok, potom editor.\n\n> Zámok widgetu sa nedá zapnúť skôr, než existuje zámok aplikácie. Nebolo by totiž čo vyžiadať."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Ako nastaviť limit",
+        "summary": "Kategória, suma a to, ako často sa všetko začína odznova.",
+        "body": "Rozpočet je limit na jednu kategóriu. Nesie sumu, menu tejto sumy a obdobie: týždeň, mesiac, štvrťrok alebo rok.\n\n---\n\n## Čo znamená obdobie\n\nObdobie nie je úsek času, pre ktorý si volíte začiatok — je to rytmus. Mesačný rozpočet sa začína odznova prvého dňa každého mesiaca, týždenný na začiatku každého týždňa. Všetko minuté pred zlomom zostáva pri období, ktorému patrilo.\n\n## Jedna kategória, alebo celá vetva\n\nLimit nastavený na nadradenej kategórii počíta všetko, čo je pod ňou. Nastavte ho na Jedlo a káva aj nákupy sa počítajú spolu. Nastavte ďalší aj na Kávu a počítajú sa osobitne — užší limit sa zo širšieho neodpočítava dvakrát.\n\n## Viazanie na jeden účet\n\nRozpočet možno obmedziť na jediný účet. Ak to neurobíte, počíta kategóriu bez ohľadu na to, odkiaľ peniaze odišli.\n\n> Limit je miera, nie zákaz. Pri jeho prekročení sa nič neblokuje; číslo sa jednoducho otočí a povie vám to."
+      },
+      "counting": {
+        "title": "Čo sa doň počíta",
+        "summary": "Prijaté výdavky v kategórii, prepočítané na menu rozpočtu.",
+        "body": "Rozpočet počíta to, čo bolo v jeho kategórii počas aktuálneho obdobia skutočne minuté.\n\n---\n\n## Čo sa počíta\n\n- Výdavky v kategórii alebo v akejkoľvek kategórii pod ňou.\n- Iba prijaté transakcie. Koncept čaká, kým ho prijmete, a zrušená nepríde nikdy.\n- Iba transakcie označené ako počítané do štatistík. To, čo ste odložili nabok, je odložené aj tu.\n\n## Čo nie\n\n- Príjmy, nech nesú akúkoľvek kategóriu.\n- Prevody medzi vlastnými účtami — presun peňazí nie je ich míňanie.\n- Oprava zostatku, ak ste na nej nenechali značku počítať do štatistík.\n\n## Meny\n\nTransakcia v inej mene sa prepočíta kurzom zapísaným na transakcii samotnej, nie dnešným. To, čo rozpočet ukazuje za minulý týždeň, sa s pohybom kurzov nemení.\n\n> Prekročenie sa ukazuje ako suma, o ktorú bol limit prekročený, nie ako záporný zvyšok — otázka zvyčajne znie, ako ďaleko za hranicou, nie ako ďaleko od nuly."
+      }
+    },
     "reports": {
       "period": {
         "title": "Ako sa počítajú obdobia",
@@ -1069,7 +1083,10 @@
     "usage_one": "v {{count}} transakcii",
     "usage_few": "v {{count}} transakciách",
     "usage_many": "v {{count}} transakcie",
-    "usage_other": "v {{count}} transakciách"
+    "usage_other": "v {{count}} transakciách",
+    "orderMost": "Najčastejšie",
+    "orderLeast": "Najmenej časté",
+    "orderName": "Podľa abecedy"
   },
   "recurring": {
     "new": "Nový rozvrh",
@@ -1105,7 +1122,6 @@
     "hintDropbox": "Token, ktorý si vytvoríte v Dropbox App Console. Dosiahne len na vlastný priečinok.",
     "hintDrive": "Prístupový token, ktorý si vygeneruješ sám. Dosiahne len na priečinok, ktorý pre túto aplikáciu vedie Drive.",
     "services": "Kam ukladať",
-    "servicesHint": "Jedno miesto naraz. Adresa a heslo neopúšťajú zariadenie — iba aby sa tam dostali.",
     "chooseService": "Vyberte službu",
     "linked": "Pripojené k {{name}}",
     "notLinked": "Nepripojené",
@@ -1123,7 +1139,6 @@
     "errorRateLimited": "Služba žiada o prestávku",
     "errorMalformed": "Služba odpovedala niečím nečitateľným",
     "errorUnsupported": "To táto služba zatiaľ nevie",
-    "sealedWarning": "Kópia ide hore presne taká, aká leží na zariadení. Nastavte najprv heslo záloh a pôjde zašifrovaná; bez hesla pôjde čitateľná.",
     "hintOnedrive": "Vlož prístupový token OneDrive."
   },
   "apiKeys": {
@@ -1163,6 +1178,9 @@
     "recurringDueBody": "{{name}} má splatnosť",
     "vaultExpiry": "Uzamknutie trezora kľúčov",
     "vaultExpiryHint": "Predtým, ako trezor zabudne váš kľúč a znova požiada o heslo.",
+    "draftsWaiting": "Koncepty čakajú",
+    "draftsWaitingHint": "Časť záznamov sú stále koncepty.",
+    "draftsBody": "Doplňte koncepty, ktoré čakajú.",
     "systemHint": "Odosiela Android, prichádza aj pri zatvorenej aplikácii.",
     "inAppHint": "Zobrazuje sa ako správa pri otvorenej aplikácii.",
     "permission": "Systém Android zatiaľ nebol požiadaný o povolenie – požiada sa oň pri prvom odoslaní."
@@ -1195,6 +1213,7 @@
     "money": "Peniaze",
     "living": "Domácnosť",
     "travel": "Cesty",
+    "work": "Práca",
     "brands": "Značky",
     "currency": "Meny",
     "things": "Ostatné"

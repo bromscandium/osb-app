@@ -11,6 +11,12 @@ const after = (words: string): RegExp =>
     'i',
   );
 
+const leading = (words: string): RegExp =>
+  new RegExp(
+    `${CURRENCY}?\\s*${MONEY}\\s*${CURRENCY}?\\s*(?:${words})${CARD}${TAIL}`,
+    'i',
+  );
+
 const GROUPS = {
   amount: 2,
   currency: [1, 3],
@@ -268,12 +274,26 @@ export const noticeTemplates: readonly NoticeTemplate[] = [
     defaultCurrency: 'EUR',
     patterns: [
       {
-        match: after('You spent|Payment of|Card payment|Spent'),
+        match: after(
+          'You spent|Payment of|Card payment|Payment to|Sent to|Spent',
+        ),
         direction: 'expense',
         ...GROUPS,
       },
       {
-        match: after('You received|Received|Top-?up of|Money added'),
+        match: leading('spent|paid|sent|charged'),
+        direction: 'expense',
+        ...GROUPS,
+      },
+      {
+        match: after(
+          'You received|Received|Top-?up of|Money added|Refund of|From',
+        ),
+        direction: 'income',
+        ...GROUPS,
+      },
+      {
+        match: leading('received|added|refunded'),
         direction: 'income',
         ...GROUPS,
       },

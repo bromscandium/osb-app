@@ -1,4 +1,4 @@
-import type { SurfaceMode } from './palettes';
+import type { ColorVisionMode } from './palettes';
 
 export const ANDROID_RENDER_EFFECT = 31;
 
@@ -7,7 +7,7 @@ export interface GreyscaleStyle {
 }
 
 export const greyscaleStyle = (
-  mode: SurfaceMode,
+  mode: ColorVisionMode,
   supported: boolean,
 ): GreyscaleStyle | null =>
-  mode === 'monochrome' && supported ? { filter: [{ grayscale: 1 }] } : null;
+  mode === 'achromatopsia' && supported ? { filter: [{ grayscale: 1 }] } : null;

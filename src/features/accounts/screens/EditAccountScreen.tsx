@@ -14,12 +14,14 @@ import { AccountForm } from '@/features/accounts/components/AccountForm';
 import { ConnectionRow } from '@/features/accounts/components/ConnectionRow';
 import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
 import {
+  accountListQuery,
   accountQuery,
   archiveAccount,
   deleteAccount,
   restoreAccount,
   updateAccount,
 } from '@/lib/db/repositories/accounts';
+import { latestCorrectionQuery } from '@/lib/db/repositories/corrections';
 import { useLiveData } from '@/hooks/useLiveData';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 
@@ -37,6 +39,21 @@ const EditAccountScreen = () => {
     [id],
   );
   const data = rows?.[0] ?? null;
+
+  const { data: listed } = useLiveData(
+    () => accountListQuery(),
+    ['accounts', 'transactions'],
+  );
+
+  const standing = (listed ?? []).find((row) => row.id === id) ?? null;
+
+  const { data: corrections } = useLiveData(
+    () => latestCorrectionQuery(id),
+    ['transactions'],
+    [id],
+  );
+
+  const held = corrections?.[0] ?? null;
 
   if (rows === undefined) {
     return (
@@ -81,6 +98,15 @@ const EditAccountScreen = () => {
         visible={correcting}
         accountId={data.id}
         currency={data.currency}
+        opening={standing?.openingBalance ?? 0}
+        movement={
+          (standing?.movement ?? 0) +
+          (standing?.counterMovement ?? 0) -
+          (held?.accountAmount ?? 0) -
+          (held?.counterAmount ?? 0)
+        }
+        correctionId={held?.id ?? null}
+        counted={held?.counted ?? true}
         onClose={() => setCorrecting(false)}
       />
 

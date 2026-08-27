@@ -54,6 +54,7 @@
     "category": "Categoria",
     "date": "Data",
     "note": "Nota",
+    "counted": "Conta nelle statistiche",
     "type": {
       "expense": "Uscita",
       "income": "Entrata",
@@ -171,6 +172,7 @@
     "assistantButton": "Pulsante dell’assistente nella transazione",
     "assistantVoiceFirst": "Ascolta subito",
     "assistantAutoSave": "Salva le modifiche dell’assistente senza chiedere",
+    "bankDraftFirst": "Salva come bozza",
     "useAssistant": "Usa l’assistente",
     "deleteChosen_one": "Eliminare {{count}} transazione?",
     "deleteChosen_many": "Eliminare {{count}} transazioni?",
@@ -180,8 +182,7 @@
     "splitParts_other": "{{count}} parti",
     "leaveTitle": "Tenere quello che hai iniziato?",
     "leaveHint": "Non l’hai ancora salvato.",
-    "leaveDraft": "Salva come bozza",
-    "leaveErase": "Scarta"
+    "leaveDraft": "Salva come bozza"
   },
   "accounts": {
     "title": "Conti",
@@ -387,6 +388,7 @@
     "banksTitle": "Collegamenti bancari",
     "hintMonobank": "Un token personale da api.monobank.ua legge i tuoi conti e i loro estratti.",
     "hintNotifications": "Nessuna API pubblica per i privati. OSB legge invece le notifiche della banca stessa.",
+    "readsNotices": "Legge le notifiche",
     "hintBinance": "Una chiave e un segreto di sola lettura mostrano saldi, depositi e prelievi.",
     "hintCoinbase": "Coinbase firma ogni richiesta con un formato di chiave che OSB non sa ancora produrre. Da inserire a mano.",
     "accessApi": "Connessione diretta",
@@ -986,6 +988,18 @@
         "body": "Il widget aggiunge una transazione senza aprire prima l'app. Questa comodità è esattamente lo scopo di un blocco.\n\n---\n\n## Cosa mostra il widget\n\nNulla sui tuoi soldi. È un pulsante, non un report: nessun saldo, nessuna ultima transazione, nessuna cifra sulla schermata iniziale dove chiunque possa leggerla.\n\n## Cosa succede quando lo tocchi\n\nSenza alcun blocco impostato, il modulo si apre immediatamente. Con un blocco impostato e il blocco del widget attivo, viene prima richiesto il PIN e il modulo si apre dietro di esso.\n\n## La voce dell'assistente\n\nLe stesse regole si applicano all'aggiunta di una transazione tramite voce o frase: prima arriva il blocco, poi il compositore.\n\n> Il blocco del widget non può essere attivato prima che esista un blocco dell'app. Non ci sarebbe nulla da richiedere."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Impostare un limite",
+        "summary": "Una categoria, un importo e ogni quanto tutto ricomincia.",
+        "body": "Un budget è un limite su una categoria. Porta con sé un importo, la valuta di quell'importo e un periodo: settimanale, mensile, trimestrale o annuale.\n\n---\n\n## Che cosa significa il periodo\n\nIl periodo non è un intervallo di cui si sceglie l'inizio; è un ritmo. Un budget mensile ricomincia il primo di ogni mese, uno settimanale all'inizio di ogni settimana. Quanto è stato speso prima del passaggio resta con il periodo a cui apparteneva.\n\n## Una categoria o un ramo intero\n\nUn limite posto su una categoria superiore conta tutto ciò che sta sotto. Mettetelo su Cibo e il caffè e la spesa vengono contati insieme. Mettetene uno anche su Caffè e i due vengono contati a parte: il limite più stretto non viene sottratto due volte da quello più ampio.\n\n## Legarlo a un solo conto\n\nUn budget può essere limitato a un unico conto. Se non lo si indica, conta la categoria da qualunque parte arrivi il denaro.\n\n> Un limite è una misura, non una regola. Nulla viene bloccato quando lo si supera; la cifra semplicemente si gira e ve lo dice."
+      },
+      "counting": {
+        "title": "Che cosa conta contro di esso",
+        "summary": "Spese accettate nella categoria, convertite nella valuta del budget.",
+        "body": "Un budget conta ciò che è stato davvero speso nella sua categoria durante il periodo in corso.\n\n---\n\n## Che cosa viene contato\n\n- Le spese nella categoria, o in qualsiasi categoria sotto di essa.\n- Solo le transazioni accettate. Una bozza attende che la accettiate, una annullata non arriva mai.\n- Solo le transazioni contrassegnate come da contare nelle statistiche. Ciò che avete messo da parte è messo da parte anche qui.\n\n## Che cosa no\n\n- Le entrate, qualunque categoria portino.\n- I trasferimenti fra conti propri: spostare denaro non è spenderlo.\n- Una correzione di saldo, a meno che non l'abbiate lasciata contare nelle statistiche.\n\n## Valute\n\nUna transazione in un'altra valuta viene convertita al cambio registrato sulla transazione stessa, non a quello di oggi. Ciò che il budget mostra per una settimana passata non si sposta al muoversi dei cambi.\n\n> Il superamento è mostrato come l'importo di cui il limite è stato oltrepassato, non come un resto negativo: di solito la domanda è quanto oltre, non quanto lontano da zero."
+      }
+    },
     "reports": {
       "period": {
         "title": "Come viene conteggiato un periodo",
@@ -1058,7 +1072,10 @@
     "kind": "Genere di categoria",
     "usage_one": "in {{count}} movimento",
     "usage_many": "in {{count}} movimenti",
-    "usage_other": "in {{count}} movimenti"
+    "usage_other": "in {{count}} movimenti",
+    "orderMost": "Più usati",
+    "orderLeast": "Meno usati",
+    "orderName": "Dalla A alla Z"
   },
   "recurring": {
     "new": "Nuova pianificazione",
@@ -1093,7 +1110,6 @@
     "hintDropbox": "Un token che generi tu stesso nella App Console di Dropbox. Raggiunge solo la propria cartella.",
     "hintDrive": "Un token di accesso che generi tu stesso. Raggiunge solo la cartella che Drive tiene per questa app.",
     "services": "Dove tenerlo",
-    "servicesHint": "Un posto per volta. Indirizzo e password non lasciano il dispositivo se non per raggiungerlo.",
     "chooseService": "Scegli un servizio",
     "linked": "Collegato a {{name}}",
     "notLinked": "Non collegato",
@@ -1111,7 +1127,6 @@
     "errorRateLimited": "Il servizio chiede una pausa",
     "errorMalformed": "Il servizio ha risposto con qualcosa di illeggibile",
     "errorUnsupported": "Questo servizio non sa ancora farlo",
-    "sealedWarning": "Una copia parte esattamente com’è sul dispositivo. Imposta prima una password dei backup e partirà cifrata; senza, parte leggibile.",
     "hintOnedrive": "Incolla un token di accesso OneDrive."
   },
   "apiKeys": {
@@ -1151,6 +1166,9 @@
     "recurringDueBody": "{{name}} in scadenza",
     "vaultExpiry": "Chiusura archivio chiavi",
     "vaultExpiryHint": "Prima che l'archivio dimentichi la chiave e richieda nuovamente la password.",
+    "draftsWaiting": "Ci sono bozze in attesa",
+    "draftsWaitingHint": "Alcune voci sono ancora bozze.",
+    "draftsBody": "Completa le bozze in attesa.",
     "systemHint": "Inviate da Android, arrivano con l'app chiusa.",
     "inAppHint": "Mostrate come messaggio a comparsa mentre l'app è aperta.",
     "permission": "L'autorizzazione di Android non è stata ancora richiesta; verrà chiesta al primo invio."
@@ -1183,6 +1201,7 @@
     "money": "Denaro",
     "living": "Quotidiano",
     "travel": "Viaggio",
+    "work": "Lavoro",
     "brands": "Marchi",
     "currency": "Valute",
     "things": "Altro"

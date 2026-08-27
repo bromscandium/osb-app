@@ -54,6 +54,7 @@
     "category": "Catégorie",
     "date": "Date",
     "note": "Note",
+    "counted": "Compter dans les statistiques",
     "type": {
       "expense": "Dépense",
       "income": "Recette",
@@ -171,6 +172,7 @@
     "assistantButton": "Bouton de l’assistant sur une transaction",
     "assistantVoiceFirst": "Écouter tout de suite",
     "assistantAutoSave": "Enregistrer les modifications de l’assistant sans confirmation",
+    "bankDraftFirst": "Enregistrer en brouillon",
     "useAssistant": "Utiliser l’assistant",
     "deleteChosen_one": "Supprimer {{count}} transaction ?",
     "deleteChosen_many": "Supprimer {{count}} transactions ?",
@@ -180,8 +182,7 @@
     "splitParts_other": "{{count}} parties",
     "leaveTitle": "Garder ce qui est commencé ?",
     "leaveHint": "Vous ne l’avez pas encore enregistré.",
-    "leaveDraft": "Enregistrer en brouillon",
-    "leaveErase": "Abandonner"
+    "leaveDraft": "Enregistrer en brouillon"
   },
   "accounts": {
     "title": "Comptes",
@@ -387,6 +388,7 @@
     "banksTitle": "Connexions bancaires",
     "hintMonobank": "Un jeton personnel d’api.monobank.ua lit vos comptes et leurs relevés.",
     "hintNotifications": "Aucune API publique pour les particuliers. OSB lit à la place les notifications de la banque elle-même.",
+    "readsNotices": "Lit les notifications",
     "hintBinance": "Une clé et un secret en lecture seule montrent les soldes, les dépôts et les retraits.",
     "hintCoinbase": "Coinbase signe chaque requête dans un format de clé qu’OSB ne sait pas encore produire. À saisir à la main.",
     "accessApi": "Connexion directe",
@@ -986,6 +988,18 @@
         "body": "Le widget ajoute une transaction sans ouvrir l'application au préalable. Cette commodité est précisément ce pour quoi un verrou existe.\n\n---\n\n## Ce que montre le widget\n\nRien concernant votre argent. C'est un bouton, pas un rapport : aucun solde, aucune dernière transaction, aucun chiffre sur l'écran d'accueil où quiconque pourrait les lire.\n\n## Ce qui se passe lorsque vous touchez le widget\n\nSans verrou défini, le formulaire s'ouvre immédiatement. Avec un verrou défini et le verrouillage du widget activé, le code PIN est demandé en premier, et le formulaire s'ouvre derrière.\n\n## L'entrée par l'assistant\n\nLes mêmes règles s'appliquent à l'ajout d'une transaction par la voix ou par phrase : le verrou vient d'abord, puis le formulaire de saisie.\n\n> Le verrouillage du widget ne peut pas être activé avant qu'un verrou d'application n'existe. Il n'y aurait rien à demander."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Poser une limite",
+        "summary": "Une catégorie, un montant, et à quelle fréquence tout recommence.",
+        "body": "Un budget est une limite sur une catégorie. Il porte un montant, la devise de ce montant et une période : hebdomadaire, mensuelle, trimestrielle ou annuelle.\n\n---\n\n## Ce que signifie la période\n\nLa période n'est pas un intervalle dont vous choisissez le début ; c'est un rythme. Un budget mensuel recommence le premier de chaque mois, un budget hebdomadaire au début de chaque semaine. Ce qui a été dépensé avant la bascule reste avec la période à laquelle il appartenait.\n\n## Une catégorie, ou toute une branche\n\nUne limite posée sur une catégorie parente compte tout ce qui se trouve dessous. Posez-la sur Alimentation et le café et les courses sont comptés ensemble. Posez-en une aussi sur Café et les deux sont comptés séparément : la limite la plus étroite n'est pas retranchée deux fois de la plus large.\n\n## Lier un budget à un seul compte\n\nUn budget peut être restreint à un seul compte. Si rien n'est indiqué, il compte la catégorie d'où que vienne l'argent.\n\n> Une limite est une mesure, pas une règle. Rien n'est bloqué lorsqu'elle est franchie ; le chiffre se retourne simplement et vous le dit."
+      },
+      "counting": {
+        "title": "Ce qui compte contre lui",
+        "summary": "Les dépenses acceptées de la catégorie, converties dans la devise du budget.",
+        "body": "Un budget compte ce qui a réellement été dépensé dans sa catégorie pendant la période en cours.\n\n---\n\n## Ce qui compte\n\n- Les dépenses dans la catégorie, ou dans toute catégorie située dessous.\n- Seulement les transactions acceptées. Un brouillon attend que vous l'acceptiez, une annulée n'arrive jamais.\n- Seulement les transactions marquées comme comptant dans les statistiques. Ce que vous avez mis de côté l'est aussi ici.\n\n## Ce qui ne compte pas\n\n- Les revenus, quelle que soit leur catégorie.\n- Les virements entre vos propres comptes : déplacer de l'argent n'est pas le dépenser.\n- Une correction de solde, sauf si vous l'avez laissée compter dans les statistiques.\n\n## Devises\n\nUne transaction dans une autre devise est convertie au taux conservé sur la transaction elle-même, et non au taux du jour. Ce que le budget affiche pour une semaine passée ne dérive pas avec les taux.\n\n> Le dépassement est affiché comme le montant dont la limite a été franchie, et non comme un reste négatif : la question est d'ordinaire de combien au-delà, pas de combien depuis zéro."
+      }
+    },
     "reports": {
       "period": {
         "title": "Comment une période est comptée",
@@ -1058,7 +1072,10 @@
     "kind": "Genre de catégorie",
     "usage_one": "dans {{count}} opération",
     "usage_many": "dans {{count}} opérations",
-    "usage_other": "dans {{count}} opérations"
+    "usage_other": "dans {{count}} opérations",
+    "orderMost": "Les plus utilisés",
+    "orderLeast": "Les moins utilisés",
+    "orderName": "De A à Z"
   },
   "recurring": {
     "new": "Nouvelle planification",
@@ -1093,7 +1110,6 @@
     "hintDropbox": "Un jeton que vous créez vous-même dans la console Dropbox. Il n’atteint que son propre dossier.",
     "hintDrive": "Un jeton d’accès que vous générez vous-même. Il n’atteint que le dossier que Drive réserve à cette application.",
     "services": "Où le garder",
-    "servicesHint": "Un endroit à la fois. L’adresse et le mot de passe ne quittent l’appareil que pour l’atteindre.",
     "chooseService": "Choisir un service",
     "linked": "Connecté à {{name}}",
     "notLinked": "Non connecté",
@@ -1111,7 +1127,6 @@
     "errorRateLimited": "Le service demande une pause",
     "errorMalformed": "Le service a répondu quelque chose d’illisible",
     "errorUnsupported": "Ce service ne sait pas encore faire ça",
-    "sealedWarning": "Une copie part exactement telle qu’elle est sur l’appareil. Définissez d’abord un mot de passe de sauvegarde et elle partira chiffrée ; sans lui, elle part lisible.",
     "hintOnedrive": "Collez un jeton d'accès OneDrive."
   },
   "apiKeys": {
@@ -1151,6 +1166,9 @@
     "recurringDueBody": "{{name}} est dû",
     "vaultExpiry": "Fermeture du coffre-fort de clés",
     "vaultExpiryHint": "Avant que le coffre-fort n'oublie votre clé et ne redemande le mot de passe.",
+    "draftsWaiting": "Des brouillons attendent",
+    "draftsWaitingHint": "Certaines écritures sont encore des brouillons.",
+    "draftsBody": "Complétez les brouillons en attente.",
     "systemHint": "Envoyé par Android, arrive application fermée.",
     "inAppHint": "Affiché sous forme de notification toast application ouverte.",
     "permission": "L'autorisation n'a pas encore été demandée à Android — elle le sera lors du premier envoi."
@@ -1183,6 +1201,7 @@
     "money": "Argent",
     "living": "Quotidien",
     "travel": "Voyage",
+    "work": "Travail",
     "brands": "Marques",
     "currency": "Devises",
     "things": "Autres"

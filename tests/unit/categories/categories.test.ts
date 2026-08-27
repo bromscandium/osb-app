@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 
 import {
+  categoryPickerSections,
   countCategories,
   toCategorySections,
 } from '@/features/categories/domain/tree';
+import { OTHER_CATEGORY_IDS } from '@/features/categories/domain/system';
 import type { Category } from '@/lib/db';
 
 const category = (overrides: Partial<Category> & { id: string }): Category => ({
@@ -88,5 +90,47 @@ describe('countCategories', () => {
         category({ id: 'c', archived: true }),
       ]),
     ).toBe(2);
+  });
+});
+
+describe('categoryPickerSections', () => {
+  const pick = (all: Category[]) =>
+    categoryPickerSections(all, 'expense', (_id, name) => name);
+
+  it('never offers a parent as a choice of its own', () => {
+    const sections = pick([
+      category({ id: 'food', name: 'Food' }),
+      category({ id: 'coffee', name: 'Coffee', parentId: 'food' }),
+    ]);
+
+    expect(sections[0]?.title).toBe('Food');
+    expect(sections[0]?.data.map((option) => option.value)).toEqual(['coffee']);
+  });
+
+  it('makes an exception for the system other category', () => {
+    const sections = pick([
+      category({ id: OTHER_CATEGORY_IDS.expense, name: 'Other' }),
+    ]);
+
+    expect(sections[0]?.data.map((option) => option.value)).toEqual([
+      OTHER_CATEGORY_IDS.expense,
+    ]);
+  });
+
+  it('drops a parent that has nothing to choose from', () => {
+    expect(pick([category({ id: 'empty', name: 'Empty' })])).toEqual([]);
+  });
+
+  it('indents a grandchild past its parent', () => {
+    const sections = pick([
+      category({ id: 'food', name: 'Food' }),
+      category({ id: 'coffee', name: 'Coffee', parentId: 'food' }),
+      category({ id: 'latte', name: 'Latte', parentId: 'coffee' }),
+    ]);
+
+    expect(sections[0]?.data.map((option) => option.label)).toEqual([
+      'Coffee',
+      '  Latte',
+    ]);
   });
 });

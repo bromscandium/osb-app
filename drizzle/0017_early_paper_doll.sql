@@ -1,0 +1,1 @@
+ALTER TABLE `transactions` ADD `counted` integer DEFAULT true NOT NULL;

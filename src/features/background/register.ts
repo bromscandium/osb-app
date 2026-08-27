@@ -2,7 +2,7 @@ import * as BackgroundTask from 'expo-background-task';
 import * as TaskManager from 'expo-task-manager';
 
 import { anythingToSync } from '@/features/banks/domain/sweep';
-import { loadNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
+import { loadNoticePrefs } from '@/features/notifications/domain/prefs';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import {

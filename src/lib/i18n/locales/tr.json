@@ -54,6 +54,7 @@
     "category": "Kategori",
     "date": "Tarih",
     "note": "Not",
+    "counted": "İstatistiklere dahil et",
     "type": {
       "expense": "Gider",
       "income": "Gelir",
@@ -171,6 +172,7 @@
     "assistantButton": "İşlemde asistan düğmesi",
     "assistantVoiceFirst": "Hemen dinlemeye başla",
     "assistantAutoSave": "Asistanın değişikliklerini sormadan kaydet",
+    "bankDraftFirst": "Taslak olarak kaydet",
     "useAssistant": "Asistanı kullan",
     "deleteChosen_one": "{{count}} işlem silinsin mi?",
     "deleteChosen_other": "{{count}} işlem silinsin mi?",
@@ -178,8 +180,7 @@
     "splitParts_other": "{{count}} parça",
     "leaveTitle": "Başladığın şey kalsın mı?",
     "leaveHint": "Bunu henüz kaydetmedin.",
-    "leaveDraft": "Taslak olarak kaydet",
-    "leaveErase": "At"
+    "leaveDraft": "Taslak olarak kaydet"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -382,6 +383,7 @@
     "banksTitle": "Banka bağlantıları",
     "hintMonobank": "api.monobank.ua adresinden alınan kişisel bir belirteç hesaplarınızı ve ekstrelerini okur.",
     "hintNotifications": "Bireyler için kamuya açık API yok. OSB bunun yerine bankanın kendi bildirimlerini okur.",
+    "readsNotices": "Bildirimleri okur",
     "hintBinance": "Yalnızca okuma yetkili bir anahtar ve gizli anahtar bakiyeleri, yatırma ve çekme işlemlerini gösterir.",
     "hintCoinbase": "Coinbase her isteği OSB’nin henüz üretemediği bir anahtar biçimiyle imzalıyor. Elle ekleyin.",
     "accessApi": "Doğrudan bağlantı",
@@ -976,6 +978,18 @@
         "body": "Widget, uygulamayı önce açmadan işlem eklemenizi sağlar. Kilidin varlık amacı tam olarak bu kolaylığı korumaktır.\n\n---\n\n## Widget ne gösterir\n\nParanızla ilgili hiçbir şey göstermez. Bir rapor değil, bir tuştur: ana ekranda kimsenin okuyamayacağı şekilde bakiye, son işlem veya rakamlar yer almaz.\n\n## Üzerine dokunduğunuzda ne olur\n\nKilit ayarlanmamışsa form doğrudan açılır. Kilit ayarlanmış ve widget kilidi etkinleştirilmişse önce PIN sorulur ve ardından form açılır.\n\n## Asistan girişi\n\nSesle veya cümleyle işlem eklerken de aynı kurallar geçerlidir: önce kilit, sonra giriş alanı.\n\n> Uygulama kilidi olmadan widget kilidi etkinleştirilemez. Çünkü sorulacak bir kilit olmaz."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Sınır koymak",
+        "summary": "Bir kategori, bir tutar ve her şeyin ne sıklıkla yeniden başladığı.",
+        "body": "Bütçe, tek bir kategoriye konan sınırdır. Bir tutarı, o tutarın para birimini ve bir dönemi taşır: haftalık, aylık, üç aylık ya da yıllık.\n\n---\n\n## Dönem ne demek\n\nDönem, başlangıcını sizin seçtiğiniz bir zaman aralığı değil, bir ritimdir. Aylık bütçe her ayın birinde yeniden başlar, haftalık olan her haftanın başında. Dönüşten önce harcanan, ait olduğu dönemde kalır.\n\n## Tek kategori ya da bütün bir dal\n\nÜst kategoriye konan sınır, altındaki her şeyi sayar. Yemek'e koyun, kahve ile market alışverişi birlikte sayılsın. Kahve'ye de bir tane koyun, ikisi ayrı sayılır — dar sınır geniş olandan iki kez düşülmez.\n\n## Tek hesaba bağlamak\n\nBir bütçe tek bir hesapla sınırlanabilir. Belirtilmezse, para nereden gitmiş olursa olsun kategoriyi sayar.\n\n> Sınır bir ölçüdür, kural değil. Aşıldığında hiçbir şey engellenmez; sayı yalnızca döner ve size söyler."
+      },
+      "counting": {
+        "title": "Ona ne sayılır",
+        "summary": "Kategorideki kabul edilmiş harcamalar, bütçenin para birimine çevrilerek.",
+        "body": "Bütçe, içinde bulunulan dönemde kendi kategorisinde gerçekten harcananı sayar.\n\n---\n\n## Sayılanlar\n\n- Kategorideki ya da altındaki herhangi bir kategorideki harcamalar.\n- Yalnızca kabul edilmiş işlemler. Taslak, siz kabul edene dek bekler; iptal edilen ise hiç ulaşmaz.\n- Yalnızca istatistiklere dahil edilmek üzere işaretlenmiş işlemler. Kenara ayırdığınız şey burada da kenarda kalır.\n\n## Sayılmayanlar\n\n- Gelirler, hangi kategoriyi taşırlarsa taşısınlar.\n- Kendi hesaplarınız arasındaki aktarımlar — parayı taşımak onu harcamak değildir.\n- Bakiye düzeltmesi, istatistiklerde sayılmasına izin vermediyseniz.\n\n## Para birimleri\n\nBaşka para birimindeki bir işlem, bugünün değil, işlemin kendisinde tutulan kurla çevrilir. Bütçenin geçmiş bir hafta için gösterdiği şey kurlar oynadıkça kaymaz.\n\n> Sınırın aşılması, negatif bir kalan olarak değil, aşıldığı tutar olarak gösterilir — soru genellikle ne kadar üstünde olduğudur, sıfırdan ne kadar uzakta olduğu değil."
+      }
+    },
     "reports": {
       "period": {
         "title": "Bir dönemin nasıl hesaplandığı",
@@ -1047,7 +1061,10 @@
     },
     "kind": "Kategori cinsi",
     "usage_one": "{{count}} işlemde",
-    "usage_other": "{{count}} işlemde"
+    "usage_other": "{{count}} işlemde",
+    "orderMost": "En çok kullanılan",
+    "orderLeast": "En az kullanılan",
+    "orderName": "A'dan Z'ye"
   },
   "recurring": {
     "new": "Yeni program",
@@ -1081,7 +1098,6 @@
     "hintDropbox": "Dropbox App Console’da kendinize oluşturduğunuz bir belirteç. Yalnızca kendi klasörüne ulaşır.",
     "hintDrive": "Kendin oluşturduğun bir erişim jetonu. Yalnızca Drive’ın bu uygulama için tuttuğu klasöre ulaşır.",
     "services": "Nerede duracak",
-    "servicesHint": "Bir seferde tek yer. Adres ve parola, oraya ulaşmak dışında cihazdan çıkmaz.",
     "chooseService": "Bir hizmet seçin",
     "linked": "{{name}} ile bağlı",
     "notLinked": "Bağlı değil",
@@ -1099,7 +1115,6 @@
     "errorRateLimited": "Hizmet bir mola istiyor",
     "errorMalformed": "Hizmet okunamayan bir şeyle yanıt verdi",
     "errorUnsupported": "Bu hizmet bunu henüz yapamıyor",
-    "sealedWarning": "Kopya cihazda nasıl duruyorsa tam öyle gider. Önce bir yedek parolası belirleyin, şifreli gitsin; parolasız okunabilir gider.",
     "hintOnedrive": "Bir OneDrive erişim belirteci yapıştırın."
   },
   "apiKeys": {
@@ -1139,6 +1154,9 @@
     "recurringDueBody": "{{name}} ödemesinin vakti geldi",
     "vaultExpiry": "Anahtar kasası kapanıyor",
     "vaultExpiryHint": "Kasa anahtarınızı unutup yeniden parola sormadan önce.",
+    "draftsWaiting": "Taslaklar bekliyor",
+    "draftsWaitingHint": "Bazı kayıtlar hâlâ taslak.",
+    "draftsBody": "Bekleyen taslakları doldurun.",
     "systemHint": "Android tarafından gönderilir, uygulama kapalıyken gelir.",
     "inAppHint": "Uygulama açıkken bildirim olarak gösterilir.",
     "permission": "Android'den henüz izin istenmedi; ilk bildirim gönderildiğinde istenecektir."
@@ -1171,6 +1189,7 @@
     "money": "Para",
     "living": "Gündelik",
     "travel": "Yolculuk",
+    "work": "İş",
     "brands": "Markalar",
     "currency": "Para birimleri",
     "things": "Diğer"

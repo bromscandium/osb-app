@@ -24,6 +24,8 @@ interface Props {
 const FADE_IN = 280;
 const FADE_OUT = 180;
 const RISE = 28;
+const CENTRED_SHARE = 0.66;
+const BOTTOM_SHARE = 0.82;
 
 export const Overlay = ({
   visible,
@@ -43,10 +45,8 @@ export const Overlay = ({
   const insets = useSafeAreaInsets();
   const keyboard = useKeyboardHeight();
 
-  const standing =
-    anchor === 'bottom'
-      ? height - insets.top - SPACE.section
-      : height * 0.8 - insets.top - insets.bottom;
+  const share = anchor === 'bottom' ? BOTTOM_SHARE : CENTRED_SHARE;
+  const standing = height * share - insets.top - insets.bottom;
 
   const room = Animated.subtract(standing, keyboard);
 

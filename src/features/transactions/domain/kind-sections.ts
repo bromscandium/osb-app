@@ -41,3 +41,6 @@ export const groupByKind = <Row extends { type: TransactionType }>(
     }))
     .filter((section) => keepEmpty || section.rows.length > 0);
 };
+
+export const isSectionKind = (type: TransactionType): type is SectionKind =>
+  (SECTION_KINDS as TransactionType[]).includes(type);

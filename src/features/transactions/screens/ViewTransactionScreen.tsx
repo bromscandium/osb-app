@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { useState } from 'react';
 
 import { Icon } from '@/components/icons/Icon';
@@ -10,12 +10,17 @@ import { Stack } from '@/components/layout/Stack';
 import { Confirm } from '@/components/overlays/Confirm';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Card } from '@/components/ui/Card';
+import { IconButton } from '@/components/ui/IconButton';
 import { DetailList } from '@/features/transactions/components/DetailList';
 import { PickerSheet } from '@/components/choice/PickerSheet';
 import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
 import { STATUS_MARKS } from '@/features/transactions/domain/status';
 import { TransactionCard } from '@/features/transactions/components/TransactionCard';
 import { detailsOf, rateLine } from '@/features/transactions/domain/details';
+import {
+  isNamedByType,
+  SPLIT_ICON,
+} from '@/features/transactions/domain/direction';
 import { useLiveData } from '@/hooks/useLiveData';
 import { DraftParts } from '@/features/ai/components/DraftParts';
 import {
@@ -75,6 +80,8 @@ const ViewTransactionScreen = () => {
   );
 
   const row = rows?.[0] ?? null;
+  const standing =
+    (accounts ?? []).find((one) => one.id === rows?.[0]?.accountId) ?? null;
 
   if (rows === undefined) {
     return (
@@ -167,35 +174,41 @@ const ViewTransactionScreen = () => {
     reference: row.externalId,
     created: row.createdAt ? dates(row.createdAt, true) : null,
     note: row.note,
+  }).map((detail) => {
+    const mark = STATUS_MARKS.find((one) => one.status === row.status);
+
+    return detail.id === 'status' && mark
+      ? { ...detail, icon: mark.icon, tint: theme[mark.tone] }
+      : detail;
   });
 
   return (
     <Screen
       scroll
       back
-      title={t('transactions.view')}
+      title={
+        isNamedByType(row.type)
+          ? t(`transactions.type.${row.type}`)
+          : t('transactions.view')
+      }
       action={
-        <View className="flex-row items-center">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('common.edit')}
+        <View className="flex-row items-center gap-2">
+          <IconButton
+            icon="Pencil"
+            label={t('common.edit')}
+            tone={theme.mutedForeground}
             onPress={() => {
               if (row.type === 'correction') setCorrecting(true);
               else router.push(`/transaction/edit/${row.id}`);
             }}
-            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon name="Pencil" size={20} color={theme.mutedForeground} />
-          </Pressable>
+          />
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('common.delete')}
+          <IconButton
+            icon="Trash2"
+            label={t('common.delete')}
+            tone={theme.destructive}
             onPress={() => setRemoving(true)}
-            className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon name="Trash2" size={20} color={theme.destructive} />
-          </Pressable>
+          />
         </View>
       }
     >
@@ -234,6 +247,14 @@ const ViewTransactionScreen = () => {
         visible={correcting}
         accountId={row.accountId}
         currency={row.currency}
+        opening={standing?.openingBalance ?? 0}
+        counted={row.counted}
+        movement={
+          (standing?.movement ?? 0) +
+          (standing?.counterMovement ?? 0) -
+          (row.accountAmount ?? 0) -
+          (row.counterAmount ?? 0)
+        }
         correctionId={row.id}
         accounts={(accounts ?? []).map((one) => ({
           value: one.id,
@@ -252,16 +273,20 @@ const ViewTransactionScreen = () => {
             badge={
               split ? (
                 <View className="h-11 w-11 items-center justify-center rounded-full bg-muted">
-                  <Icon name="ChartPie" size={22} color={theme.primary} />
+                  <Icon name={SPLIT_ICON} size={22} color={theme.primary} />
                 </View>
               ) : undefined
             }
             face={{
               type: row.type,
               title:
-                row.payeeName ?? row.categoryName ?? t('transactions.view'),
+                row.payeeName ??
+                row.categoryName ??
+                (isNamedByType(row.type)
+                  ? t(`transactions.type.${row.type}`)
+                  : t('transactions.view')),
               categoryName: split ? null : row.categoryName,
-              categoryIcon: split ? 'ChartPie' : row.categoryIcon,
+              categoryIcon: split ? SPLIT_ICON : row.categoryIcon,
               categoryColor: split ? null : row.categoryColor,
               accountName: split ? null : named(row.accountId),
               counterAccountName: split ? null : named(row.counterAccountId),

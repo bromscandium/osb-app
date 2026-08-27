@@ -226,6 +226,7 @@ export const ChatPanel = () => {
             counterAccountId: null,
             categoryId: null,
             note: draft.note,
+            counted: true,
             rate: draft.rate,
             baseRate: null,
             received: null,
@@ -259,6 +260,7 @@ export const ChatPanel = () => {
           counterAccountId: draft.counterAccountId,
           categoryId: draft.categoryId,
           note: draft.note,
+          counted: true,
           rate: draft.rate,
           baseRate: null,
           received:

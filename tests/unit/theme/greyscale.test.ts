@@ -3,17 +3,20 @@ import { describe, expect, it } from 'bun:test';
 import { greyscaleStyle } from '@/lib/theme/greyscale';
 
 describe('the greyscale filter', () => {
-  it('drains the colour when the surface is monochrome', () => {
-    expect(greyscaleStyle('monochrome', true)).toEqual({
+  it('drains the colour for achromatopsia', () => {
+    expect(greyscaleStyle('achromatopsia', true)).toEqual({
       filter: [{ grayscale: 1 }],
     });
   });
 
-  it('leaves a tinted surface alone', () => {
-    expect(greyscaleStyle('tinted', true)).toBeNull();
+  it('leaves every other colour vision mode alone', () => {
+    expect(greyscaleStyle('default', true)).toBeNull();
+    expect(greyscaleStyle('deuteranopia', true)).toBeNull();
+    expect(greyscaleStyle('protanopia', true)).toBeNull();
+    expect(greyscaleStyle('tritanopia', true)).toBeNull();
   });
 
   it('asks for nothing where the platform cannot draw it', () => {
-    expect(greyscaleStyle('monochrome', false)).toBeNull();
+    expect(greyscaleStyle('achromatopsia', false)).toBeNull();
   });
 });

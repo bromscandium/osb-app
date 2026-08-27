@@ -14,10 +14,13 @@ const faq = english.faq as unknown as Record<
   Record<string, Written> | string
 >;
 
-const written = (section: string, article: string): Written | null => {
-  const held = faq[section];
+const written = (key: string): Written | null => {
+  const [, section, article] = key.split('.');
+  const held = section === undefined ? undefined : faq[section];
 
-  return typeof held === 'object' ? (held[article] ?? null) : null;
+  return typeof held === 'object' && article !== undefined
+    ? (held[article] ?? null)
+    : null;
 };
 
 describe('the help itself', () => {
@@ -28,9 +31,9 @@ describe('the help itself', () => {
       'accounts',
       'currency',
       'data',
-      'cloud',
       'security',
       'notices',
+      'budgets',
       'reports',
       'rhythm',
       'ai',
@@ -40,7 +43,7 @@ describe('the help itself', () => {
   it('has the words behind every key it names', () => {
     for (const section of HELP_SECTIONS) {
       for (const article of section.articles) {
-        const words = written(section.id, article.id);
+        const words = written(article.title);
 
         expect(words).not.toBeNull();
         expect(words?.title.length).toBeGreaterThan(0);
@@ -53,7 +56,9 @@ describe('the help itself', () => {
   it('writes no article the sections do not point at', () => {
     const named = new Set(
       HELP_SECTIONS.flatMap((section) =>
-        section.articles.map((article) => `${section.id}.${article.id}`),
+        section.articles.map((article) =>
+          article.title.split('.').slice(1, 3).join('.'),
+        ),
       ),
     );
 

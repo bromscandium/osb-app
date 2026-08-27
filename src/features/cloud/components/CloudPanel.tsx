@@ -10,7 +10,6 @@ import { SelectRow } from '@/components/rows/SelectRow';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { heldPassword } from '@/features/data/domain/backup-password';
 import {
   forgetLink,
   lastUploadAt,
@@ -43,10 +42,6 @@ export const CloudPanel = () => {
     queryFn: uploadsAutomatically,
   });
   const { data: last } = useQuery({ queryKey: LAST, queryFn: lastUploadAt });
-  const { data: password } = useQuery({
-    queryKey: ['backup', 'password'],
-    queryFn: heldPassword,
-  });
 
   const [choosing, setChoosing] = useState<CloudService | null>(null);
   const [busy, setBusy] = useState(false);
@@ -55,7 +50,6 @@ export const CloudPanel = () => {
   const service = cloudServiceById(
     link?.kind === 'none' ? null : (link?.serviceId ?? null),
   );
-  const sealed = (password ?? '').length > 0;
 
   const refresh = () => {
     void queryClient.invalidateQueries({ queryKey: LINK });
@@ -160,16 +154,6 @@ export const CloudPanel = () => {
           ) : null}
         </View>
       </Section>
-
-      {sealed ? null : (
-        <Section>
-          <Text variant="caption" tone="destructive">
-            {t('cloud.sealedWarning')}
-          </Text>
-        </Section>
-      )}
-
-      <Text variant="caption">{t('cloud.servicesHint')}</Text>
 
       <CloudLinkOverlay
         service={choosing}

@@ -1,6 +1,6 @@
-import { and, eq, sql } from 'drizzle-orm';
+import { and, desc, eq } from 'drizzle-orm';
 
-import { accounts, db, transactions } from '@/lib/db';
+import { db, transactions } from '@/lib/db';
 import { newId } from '@/lib/id';
 import { nowIso } from '@/lib/time';
 import { toMicros } from '@/lib/money';
@@ -8,37 +8,11 @@ import type { RateTable } from '@/features/rates/domain/api';
 import { heldAmounts } from './transactions';
 
 export interface CorrectionValues {
+  counted: boolean;
   accountId: string;
   currency: string;
   delta: number;
 }
-
-export const balanceWithout = async (
-  accountId: string,
-  ignoring: string | null,
-): Promise<number> => {
-  const [row] = await db
-    .select({
-      opening: accounts.openingBalance,
-      movement: sql<number>`coalesce((
-      select sum(t.account_amount) from transactions t
-      where t.account_id = ${accounts.id} and t.status = 'accepted'
-        and (${ignoring} is null or t.id <> ${ignoring})
-    ), 0)`,
-      counterMovement: sql<number>`coalesce((
-      select sum(t.counter_amount) from transactions t
-      where t.counter_account_id = ${accounts.id} and t.status = 'accepted'
-        and (${ignoring} is null or t.id <> ${ignoring})
-    ), 0)`,
-    })
-    .from(accounts)
-    .where(eq(accounts.id, accountId))
-    .limit(1);
-
-  if (!row) return 0;
-
-  return row.opening + row.movement + row.counterMovement;
-};
 
 export const writeCorrection = async (
   values: CorrectionValues,
@@ -56,6 +30,7 @@ export const writeCorrection = async (
     counterAccountId: null,
     categoryId: null,
     note: null,
+    counted: values.counted,
     rate: null,
     baseRate: null,
     received: null,
@@ -87,6 +62,7 @@ export const updateCorrection = async (
     counterAccountId: null,
     categoryId: null,
     note: null,
+    counted: values.counted,
     rate: null,
     baseRate: null,
     received: null,
@@ -98,7 +74,35 @@ export const updateCorrection = async (
       amount: shape.amount,
       currency: shape.currency,
       accountId: shape.accountId,
+      counted: shape.counted,
       ...(await heldAmounts(shape, table, baseCurrency)),
     })
     .where(and(eq(transactions.id, id), eq(transactions.type, 'correction')));
 };
+
+export const latestCorrectionQuery = (accountId: string) =>
+  db
+    .select({
+      id: transactions.id,
+      accountAmount: transactions.accountAmount,
+      counterAmount: transactions.counterAmount,
+      counted: transactions.counted,
+    })
+    .from(transactions)
+    .where(
+      and(
+        eq(transactions.accountId, accountId),
+        eq(transactions.type, 'correction'),
+      ),
+    )
+    .orderBy(desc(transactions.occurredAt))
+    .limit(1);
+
+export const setCorrectionCounted = (
+  id: string,
+  counted: boolean,
+): Promise<unknown> =>
+  db
+    .update(transactions)
+    .set({ counted })
+    .where(and(eq(transactions.id, id), eq(transactions.type, 'correction')));

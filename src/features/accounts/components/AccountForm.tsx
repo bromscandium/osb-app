@@ -166,14 +166,6 @@ export const AccountForm = ({
             onChange={(value) => update('color', value)}
           />
 
-          <Field
-            label={t('accounts.openingBalance')}
-            value={form.openingBalance}
-            onChangeText={(value) => update('openingBalance', value)}
-            keyboardType="numbers-and-punctuation"
-            placeholder="0.00"
-          />
-
           <ToggleRow
             label={t('accounts.hidden')}
             hint={t('accounts.hiddenHint')}

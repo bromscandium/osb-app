@@ -54,6 +54,7 @@
     "category": "Category",
     "date": "Date",
     "note": "Note",
+    "counted": "Count in statistics",
     "type": {
       "expense": "Expense",
       "income": "Income",
@@ -171,6 +172,7 @@
     "assistantButton": "Assistant button on a transaction",
     "assistantVoiceFirst": "Start listening straight away",
     "assistantAutoSave": "Save the assistant’s changes without asking",
+    "bankDraftFirst": "Save as draft",
     "useAssistant": "Use assistant",
     "deleteChosen_one": "Delete {{count}} transaction?",
     "deleteChosen_other": "Delete {{count}} transactions?",
@@ -178,8 +180,7 @@
     "splitParts_other": "{{count}} parts",
     "leaveTitle": "Keep what you started?",
     "leaveHint": "You have not saved this yet.",
-    "leaveDraft": "Save as draft",
-    "leaveErase": "Throw away"
+    "leaveDraft": "Save as draft"
   },
   "accounts": {
     "title": "Accounts",
@@ -382,6 +383,7 @@
     "banksTitle": "Bank connections",
     "hintMonobank": "A personal token from api.monobank.ua reads your accounts and their statements.",
     "hintNotifications": "No public API for individuals. OSB reads the bank's own notifications instead.",
+    "readsNotices": "Reads notifications",
     "hintBinance": "A read-only key and secret read your balances, deposits and withdrawals.",
     "hintCoinbase": "Coinbase signs every request with a key format OSB cannot produce yet. Add these by hand.",
     "accessApi": "Direct connection",
@@ -976,6 +978,18 @@
         "body": "The widget adds a transaction without opening the app first. That convenience is exactly what a lock is for.\n\n---\n\n## What the widget shows\n\nNothing about your money. It is a button, not a report: no balance, no last transaction, no figures on the home screen where anyone can read them.\n\n## What happens when you tap it\n\nWith no lock set, the form opens straight away. With a lock set and the widget lock turned on, the PIN is asked for first, and the form opens behind it.\n\n## The assistant entry\n\nThe same rules apply to adding a transaction by voice or by sentence: the lock comes first, then the composer.\n\n> The widget lock cannot be turned on before an app lock exists. There would be nothing to ask for."
       }
     },
+    "budgets": {
+      "setting": {
+        "title": "Setting a limit",
+        "summary": "A category, an amount, and how often it starts again.",
+        "body": "A budget is a limit on one category. It carries an amount, the currency that amount is in, and a period — weekly, monthly, quarterly or yearly.\n\n---\n\n## What a period means\n\nThe period is not a length of time you pick a start for; it is a rhythm. A monthly budget begins again on the first of every month, a weekly one at the start of every week. Whatever was spent before the turn stays behind with the period it belonged to.\n\n## One category, or a branch of them\n\nA limit set on a parent category counts everything beneath it. Set one on Food and it holds the coffee and the groceries together. Set one on Coffee as well and the two are counted separately — the narrower limit does not come out of the wider one twice.\n\n## Tying a budget to one account\n\nA budget may be limited to a single account. Left unset, it counts the category wherever the money came from.\n\n> A limit is a measure, not a rule. Nothing is blocked when it is passed; the figure simply turns and tells you."
+      },
+      "counting": {
+        "title": "What counts against it",
+        "summary": "Accepted spending in the category, converted to the budget's currency.",
+        "body": "A budget counts what has actually been spent in its category during the current period.\n\n---\n\n## What is counted\n\n- Expenses in the category, or in any category beneath it.\n- Only transactions that are accepted. A draft waits until you accept it, and a cancelled one never arrives.\n- Only transactions marked to count in the statistics. Anything you have set aside is set aside here too.\n\n## What is not\n\n- Income, whatever category it carries.\n- Transfers between your own accounts — moving money is not spending it.\n- A balance correction, unless you left it counting in the statistics.\n\n## Currencies\n\nA transaction in another currency is converted at the rate held on the transaction itself, not at today's rate. What the budget shows for a past week does not drift as rates move.\n\n> Over the limit is shown as the amount by which it was passed, not as a negative remainder — the question is usually how far over, not how far from zero."
+      }
+    },
     "reports": {
       "period": {
         "title": "How a period is counted",
@@ -1047,7 +1061,10 @@
     },
     "kind": "Category kind",
     "usage_one": "in {{count}} transaction",
-    "usage_other": "in {{count}} transactions"
+    "usage_other": "in {{count}} transactions",
+    "orderMost": "Most used",
+    "orderLeast": "Least used",
+    "orderName": "A to Z"
   },
   "recurring": {
     "new": "New schedule",
@@ -1081,7 +1098,6 @@
     "hintDropbox": "A token you generate for yourself in the Dropbox App Console. It only reaches the app folder.",
     "hintDrive": "An access token you generate for yourself. It only reaches the folder Drive keeps for this app.",
     "services": "Where to keep it",
-    "servicesHint": "One place at a time. The address and password never leave the device except to reach it.",
     "chooseService": "Choose a service",
     "linked": "Connected to {{name}}",
     "notLinked": "Not connected",
@@ -1099,7 +1115,6 @@
     "errorRateLimited": "The service is asking for a pause",
     "errorMalformed": "The service replied with something unreadable",
     "errorUnsupported": "This service cannot do that yet",
-    "sealedWarning": "A copy goes up exactly as it is on the device. Set a backup password first and it goes up sealed; without one, it goes up readable.",
     "hintOnedrive": "Paste a OneDrive access token."
   },
   "apiKeys": {
@@ -1139,6 +1154,9 @@
     "recurringDueBody": "{{name}} is due",
     "vaultExpiry": "Key vault closing",
     "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
+    "draftsWaiting": "Drafts are waiting",
+    "draftsWaitingHint": "Some entries are still drafts.",
+    "draftsBody": "Fill in the drafts that are waiting.",
     "systemHint": "Sent by Android, arrives with the app closed.",
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
@@ -1171,6 +1189,7 @@
     "money": "Money",
     "living": "Living",
     "travel": "Travel",
+    "work": "Work",
     "brands": "Brands",
     "currency": "Currencies",
     "things": "Other"
