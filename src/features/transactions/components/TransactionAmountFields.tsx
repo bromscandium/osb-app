@@ -41,17 +41,7 @@ export const TransactionAmountFields = ({
             clearLabel={t('common.clear')}
             error={error}
             leading={
-              signable ? (
-                <SignButton
-                  income={form.type === 'income'}
-                  onPress={() =>
-                    onChange(
-                      'type',
-                      form.type === 'income' ? 'expense' : 'income',
-                    )
-                  }
-                />
-              ) : null
+              signable ? <SignButton income={form.type === 'income'} /> : null
             }
             onChange={(value) => onChange('amount', value)}
           />
