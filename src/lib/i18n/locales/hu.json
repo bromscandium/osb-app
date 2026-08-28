@@ -1159,7 +1159,10 @@
     "draftsBody": "Töltse ki a várakozó piszkozatokat.",
     "systemHint": "Az Android küldi, akkor is érkezik, ha az alkalmazás zárva van.",
     "inAppHint": "Felugró üzenetként jelenik meg, amíg az alkalmazás nyitva van.",
-    "permission": "Az Android még nem lett engedélyrekérve – az első értesítés küldésekor megkérdezi."
+    "permission": "Az Android még nem lett engedélyrekérve – az első értesítés küldésekor megkérdezi.",
+    "scheduleTitle": "Ütemezés",
+    "everyDays": "N naponta",
+    "atTime": "Ekkor"
   },
   "notices": {
     "title": "Banki értesítések",

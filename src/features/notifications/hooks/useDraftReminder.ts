@@ -1,15 +1,17 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { loadNoticePrefs } from '@/features/notifications/domain/prefs';
+import {
+  loadNoticePrefs,
+  loadNoticeSchedule,
+} from '@/features/notifications/domain/prefs';
+import { timingOf } from '@/features/notifications/domain/schedule';
 import { useLiveData } from '@/hooks/useLiveData';
 import { draftCountQuery } from '@/lib/db/repositories/transactions';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
-import { cancelNotice, scheduleDaily } from '@/lib/notify/local';
+import { cancelNotice, scheduleEvery } from '@/lib/notify/local';
 
 const KEY = 'notifications.draftReminder';
-
-export const DRAFT_REMINDER_HOUR = 12;
 
 export const useDraftReminder = (ready: boolean): void => {
   const { t } = useTranslation();
@@ -33,12 +35,12 @@ export const useDraftReminder = (ready: boolean): void => {
         return;
       }
 
-      const id = await scheduleDaily(
+      const id = await scheduleEvery(
         {
           title: t('notifications.draftsWaiting'),
           body: t('notifications.draftsBody'),
         },
-        DRAFT_REMINDER_HOUR,
+        timingOf(await loadNoticeSchedule(), 'draftsWaiting'),
       );
 
       await writeSetting(KEY, id ?? '');

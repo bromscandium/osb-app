@@ -1,6 +1,11 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import {
+  nextOccurrence,
+  type NoticeTiming,
+} from '@/features/notifications/domain/schedule';
+
 const CHANNEL = 'osb';
 
 let asked: boolean | null = null;
@@ -61,18 +66,29 @@ export const scheduleNotice = async (
 export const cancelNotice = (id: string): Promise<void> =>
   Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined);
 
-export const scheduleDaily = async (
+export const scheduleEvery = async (
   notice: Notice,
-  hour: number,
+  timing: NoticeTiming,
 ): Promise<string | null> => {
   if (!(await allowed())) return null;
+
+  if (timing.days <= 1) {
+    return Notifications.scheduleNotificationAsync({
+      content: { title: notice.title, body: notice.body },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DAILY,
+        hour: timing.hour,
+        minute: timing.minute,
+        channelId: CHANNEL,
+      },
+    });
+  }
 
   return Notifications.scheduleNotificationAsync({
     content: { title: notice.title, body: notice.body },
     trigger: {
-      type: Notifications.SchedulableTriggerInputTypes.DAILY,
-      hour,
-      minute: 0,
+      type: Notifications.SchedulableTriggerInputTypes.DATE,
+      date: nextOccurrence(new Date(), timing),
       channelId: CHANNEL,
     },
   });

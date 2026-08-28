@@ -1159,7 +1159,10 @@
     "draftsBody": "Fyll i utkasten som väntar.",
     "systemHint": "Skickas av Android, kommer fram när appen är stängd.",
     "inAppHint": "Visas som en notis medan appen är öppen.",
-    "permission": "Android har inte tillfrågats om behörighet än – det efterfrågas första gången något skickas."
+    "permission": "Android har inte tillfrågats om behörighet än – det efterfrågas första gången något skickas.",
+    "scheduleTitle": "Schema",
+    "everyDays": "Var N:e dag",
+    "atTime": "Klockan"
   },
   "notices": {
     "title": "Bankaviseringar",

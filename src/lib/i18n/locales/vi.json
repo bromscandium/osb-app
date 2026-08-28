@@ -1147,7 +1147,10 @@
     "draftsBody": "Hãy điền nốt những bản nháp đang chờ.",
     "systemHint": "Gửi qua Android, xuất hiện khi ứng dụng đóng.",
     "inAppHint": "Hiển thị dạng thông báo nổi khi ứng dụng đang mở.",
-    "permission": "Chưa yêu cầu quyền từ Android — quyền sẽ được hỏi khi có thông báo đầu tiên."
+    "permission": "Chưa yêu cầu quyền từ Android — quyền sẽ được hỏi khi có thông báo đầu tiên.",
+    "scheduleTitle": "Lịch",
+    "everyDays": "Mỗi N ngày",
+    "atTime": "Lúc"
   },
   "notices": {
     "title": "Thông báo ngân hàng",

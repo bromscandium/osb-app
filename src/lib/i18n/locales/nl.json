@@ -1159,7 +1159,10 @@
     "draftsBody": "Vul de wachtende concepten aan.",
     "systemHint": "Verzonden door Android, komt aan met de app gesloten.",
     "inAppHint": "Getoond als melding terwijl de app geopend is.",
-    "permission": "Er is nog niet om toestemming gevraagd aan Android — dit wordt gevraagd bij de eerste verzending."
+    "permission": "Er is nog niet om toestemming gevraagd aan Android — dit wordt gevraagd bij de eerste verzending.",
+    "scheduleTitle": "Schema",
+    "everyDays": "Elke N dagen",
+    "atTime": "Om"
   },
   "notices": {
     "title": "Bankmeldingen",

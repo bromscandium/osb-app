@@ -15,6 +15,7 @@ import { TransactionForm } from '@/features/transactions/components/TransactionF
 import { partAmount } from '@/features/transactions/domain/split';
 import { newId } from '@/lib/id';
 import { readPrefill } from '@/features/transactions/domain/prefill';
+import { defaultNegative } from '@/features/transactions/domain/draft';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -246,6 +247,7 @@ const NewTransactionScreen = () => {
           payeeName: prefill.payeeName,
           note: prefill.note,
           counted: true,
+          negative: defaultNegative(prefill.type ?? 'expense'),
           rate: prefill.rate,
           baseRate: '',
           received: prefill.received,

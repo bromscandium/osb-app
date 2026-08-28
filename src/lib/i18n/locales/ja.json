@@ -1147,7 +1147,10 @@
     "draftsBody": "待っている下書きを埋めてください。",
     "systemHint": "Androidから送信され、アプリを閉じていても届きます。",
     "inAppHint": "アプリを開いている間にトースト通知として表示されます。",
-    "permission": "Androidの通知権限はまだ要求されていません。最初の通知送信時に確認されます。"
+    "permission": "Androidの通知権限はまだ要求されていません。最初の通知送信時に確認されます。",
+    "scheduleTitle": "スケジュール",
+    "everyDays": "N日ごと",
+    "atTime": "時刻"
   },
   "notices": {
     "title": "銀行の通知",

@@ -1159,7 +1159,10 @@
     "draftsBody": "Vervollständigen Sie die wartenden Entwürfe.",
     "systemHint": "Von Android gesendet, erscheint auch bei geschlossener App.",
     "inAppHint": "Wird als Toast-Meldung bei geöffneter App angezeigt.",
-    "permission": "Android wurde noch nicht um Erlaubnis gefragt – die Abfrage erfolgt beim ersten Senden."
+    "permission": "Android wurde noch nicht um Erlaubnis gefragt – die Abfrage erfolgt beim ersten Senden.",
+    "scheduleTitle": "Zeitplan",
+    "everyDays": "Alle N Tage",
+    "atTime": "Um"
   },
   "notices": {
     "title": "Bankmeldungen",

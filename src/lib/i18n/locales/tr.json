@@ -1159,7 +1159,10 @@
     "draftsBody": "Bekleyen taslakları doldurun.",
     "systemHint": "Android tarafından gönderilir, uygulama kapalıyken gelir.",
     "inAppHint": "Uygulama açıkken bildirim olarak gösterilir.",
-    "permission": "Android'den henüz izin istenmedi; ilk bildirim gönderildiğinde istenecektir."
+    "permission": "Android'den henüz izin istenmedi; ilk bildirim gönderildiğinde istenecektir.",
+    "scheduleTitle": "Zamanlama",
+    "everyDays": "Her N günde",
+    "atTime": "Saat"
   },
   "notices": {
     "title": "Banka bildirimleri",

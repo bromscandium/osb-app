@@ -1183,7 +1183,10 @@
     "draftsBody": "Uzupełnij szkice, które czekają.",
     "systemHint": "Wysyłane przez system Android, docierają przy zamkniętej aplikacji.",
     "inAppHint": "Wyświetlane jako dymek, gdy aplikacja jest otwarta.",
-    "permission": "Nie poprosiono jeszcze systemu Android o uprawnienia – zapytanie pojawi się przy pierwszym wysłaniu."
+    "permission": "Nie poprosiono jeszcze systemu Android o uprawnienia – zapytanie pojawi się przy pierwszym wysłaniu.",
+    "scheduleTitle": "Harmonogram",
+    "everyDays": "Co N dni",
+    "atTime": "O godzinie"
   },
   "notices": {
     "title": "Powiadomienia banków",

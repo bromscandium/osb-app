@@ -4,6 +4,7 @@ import {
   draftSchema,
   requiresCategory,
   requiresCounterAccount,
+  defaultNegative,
   signedAmount,
   toTransactionValues,
   type TransactionDraft,
@@ -27,6 +28,7 @@ const draft = (
   payeeName: null,
   note: null,
   counted: true,
+  negative: true,
   ...overrides,
 });
 
@@ -174,5 +176,24 @@ describe('what a transaction cannot be saved without', () => {
     expect(requiresCategory('transfer')).toBe(false);
     expect(requiresCategory('correction')).toBe(false);
     expect(requiresCategory('opening')).toBe(false);
+  });
+});
+
+describe('a sign the writer chose rather than the type', () => {
+  it('starts where the type would put it', () => {
+    expect(defaultNegative('expense')).toBe(true);
+    expect(defaultNegative('transfer')).toBe(true);
+    expect(defaultNegative('income')).toBe(false);
+  });
+
+  it('wins over the type once it is set', () => {
+    expect(fromMicros(signedAmount('expense', 100, false))).toBe(100);
+    expect(fromMicros(signedAmount('income', 100, true))).toBe(-100);
+  });
+
+  it('reads the magnitude, whichever way it was typed', () => {
+    expect(signedAmount('expense', -25, true)).toBe(
+      signedAmount('expense', 25, true),
+    );
   });
 });

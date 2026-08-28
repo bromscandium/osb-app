@@ -1171,7 +1171,10 @@
     "draftsBody": "Complete os rascunhos que estão à espera.",
     "systemHint": "Enviado pelo Android, chega com a aplicação fechada.",
     "inAppHint": "Mostrado como aviso enquanto a aplicação está aberta.",
-    "permission": "Ainda não foi pedida autorização ao Android — será pedida na primeira vez que algo for enviado."
+    "permission": "Ainda não foi pedida autorização ao Android — será pedida na primeira vez que algo for enviado.",
+    "scheduleTitle": "Horário",
+    "everyDays": "A cada N dias",
+    "atTime": "Às"
   },
   "notices": {
     "title": "Notificações do banco",

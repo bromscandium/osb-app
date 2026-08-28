@@ -1171,7 +1171,10 @@
     "draftsBody": "Complete los borradores que esperan.",
     "systemHint": "Enviada por Android, llega con la aplicación cerrada.",
     "inAppHint": "Se muestra como un mensaje emergente mientras la aplicación está abierta.",
-    "permission": "Aún no se ha solicitado permiso a Android; se pedirá la primera vez que se envíe algo."
+    "permission": "Aún no se ha solicitado permiso a Android; se pedirá la primera vez que se envíe algo.",
+    "scheduleTitle": "Horario",
+    "everyDays": "Cada N días",
+    "atTime": "A las"
   },
   "notices": {
     "title": "Avisos del banco",

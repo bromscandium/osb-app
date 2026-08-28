@@ -1183,7 +1183,10 @@
     "draftsBody": "Doplňte koncepty, které čekají.",
     "systemHint": "Odesílá Android, dorazí i při zavřené aplikaci.",
     "inAppHint": "Zobrazí se jako zpráva při otevřené aplikaci.",
-    "permission": "Android zatím nebyl požádán o oprávnění — dotaz se zobrazí při prvním odeslání."
+    "permission": "Android zatím nebyl požádán o oprávnění — dotaz se zobrazí při prvním odeslání.",
+    "scheduleTitle": "Rozvrh",
+    "everyDays": "Každých N dní",
+    "atTime": "V čase"
   },
   "notices": {
     "title": "Bankovní oznámení",

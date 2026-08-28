@@ -1171,7 +1171,10 @@
     "draftsBody": "Completați ciornele care așteaptă.",
     "systemHint": "Trimis de Android, sosește cu aplicația închisă.",
     "inAppHint": "Afișat ca mesaj când aplicația este deschisă.",
-    "permission": "Android nu a primit încă permisiunea — va fi solicitată la prima trimitere."
+    "permission": "Android nu a primit încă permisiunea — va fi solicitată la prima trimitere.",
+    "scheduleTitle": "Program",
+    "everyDays": "La fiecare N zile",
+    "atTime": "La ora"
   },
   "notices": {
     "title": "Notificări bancare",

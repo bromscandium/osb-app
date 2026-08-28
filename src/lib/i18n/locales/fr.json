@@ -1171,7 +1171,10 @@
     "draftsBody": "Complétez les brouillons en attente.",
     "systemHint": "Envoyé par Android, arrive application fermée.",
     "inAppHint": "Affiché sous forme de notification toast application ouverte.",
-    "permission": "L'autorisation n'a pas encore été demandée à Android — elle le sera lors du premier envoi."
+    "permission": "L'autorisation n'a pas encore été demandée à Android — elle le sera lors du premier envoi.",
+    "scheduleTitle": "Planification",
+    "everyDays": "Tous les N jours",
+    "atTime": "À"
   },
   "notices": {
     "title": "Notifications bancaires",

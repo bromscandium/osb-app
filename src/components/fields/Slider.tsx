@@ -45,14 +45,16 @@ export const Slider = ({
     onChange(snapped(min + along * (max - min), min, max, step));
   };
 
-  const [responder] = useState(() =>
-    PanResponder.create({
-      onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
-      onPanResponderGrant: (event) => settle(event.nativeEvent.locationX),
-      onPanResponderMove: (event) => settle(event.nativeEvent.locationX),
-    }),
-  );
+  const responder = PanResponder.create({
+    onStartShouldSetPanResponder: () => true,
+    onStartShouldSetPanResponderCapture: () => true,
+    onMoveShouldSetPanResponder: () => true,
+    onMoveShouldSetPanResponderCapture: () => true,
+    onPanResponderTerminationRequest: () => false,
+    onShouldBlockNativeResponder: () => true,
+    onPanResponderGrant: (event) => settle(event.nativeEvent.locationX),
+    onPanResponderMove: (event) => settle(event.nativeEvent.locationX),
+  });
 
   return (
     <View

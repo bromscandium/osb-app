@@ -1183,7 +1183,10 @@
     "draftsBody": "Doplňte koncepty, ktoré čakajú.",
     "systemHint": "Odosiela Android, prichádza aj pri zatvorenej aplikácii.",
     "inAppHint": "Zobrazuje sa ako správa pri otvorenej aplikácii.",
-    "permission": "Systém Android zatiaľ nebol požiadaný o povolenie – požiada sa oň pri prvom odoslaní."
+    "permission": "Systém Android zatiaľ nebol požiadaný o povolenie – požiada sa oň pri prvom odoslaní.",
+    "scheduleTitle": "Rozvrh",
+    "everyDays": "Každých N dní",
+    "atTime": "O čase"
   },
   "notices": {
     "title": "Bankové upozornenia",

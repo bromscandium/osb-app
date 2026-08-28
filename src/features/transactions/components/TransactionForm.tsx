@@ -42,6 +42,7 @@ import {
   parsedRate,
   requiresCategory,
   toTransactionValues,
+  defaultNegative,
   type TransactionDraft,
 } from '../domain/draft';
 import { transactionTypes, type TransactionType } from '@/lib/db';
@@ -63,6 +64,7 @@ export interface FormState {
   payeeName: string;
   note: string;
   counted: boolean;
+  negative: boolean;
   rate: string;
   baseRate: string;
   received: string;
@@ -310,6 +312,7 @@ export const TransactionForm = ({
       payeeName: form.payeeName || null,
       note: form.note || null,
       counted: form.counted,
+      negative: form.negative,
       rate: parsedRate(form.rate),
       baseRate: parsedRate(form.baseRate),
       received: parsedRate(form.received),
@@ -385,7 +388,10 @@ export const TransactionForm = ({
     <Stack>
       <Segmented
         value={form.type}
-        onChange={(value) => update('type', value)}
+        onChange={(value) => {
+          update('type', value);
+          update('negative', defaultNegative(value));
+        }}
         options={EDITABLE_TYPES.map((type) => ({
           value: type,
           label: t(`transactions.type.${type}`),

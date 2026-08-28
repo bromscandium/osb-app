@@ -1147,7 +1147,10 @@
     "draftsBody": "把等着的草稿填完。",
     "systemHint": "由 Android 发送，应用关闭时也会送达。",
     "inAppHint": "应用打开时以浮动提示显示。",
-    "permission": "尚未请求 Android 权限——首次发送通知时将会请求。"
+    "permission": "尚未请求 Android 权限——首次发送通知时将会请求。",
+    "scheduleTitle": "计划",
+    "everyDays": "每 N 天",
+    "atTime": "时间"
   },
   "notices": {
     "title": "银行通知",

@@ -1,6 +1,9 @@
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
+import { IconButton } from '@/components/ui/IconButton';
+import { useTheme } from '@/lib/theme';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import {
@@ -13,9 +16,22 @@ import { useNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
 const NotificationsScreen = () => {
   const { t } = useTranslation();
   const { prefs, set } = useNoticePrefs();
+  const router = useRouter();
+  const theme = useTheme();
 
   return (
-    <DrawerScreen scroll title={t('notifications.title')}>
+    <DrawerScreen
+      scroll
+      title={t('notifications.title')}
+      action={
+        <IconButton
+          icon="Settings"
+          label={t('notifications.scheduleTitle')}
+          tone={theme.mutedForeground}
+          onPress={() => router.push('/notification-schedule')}
+        />
+      }
+    >
       <Stack>
         <Section
           title={t('notifications.title')}
