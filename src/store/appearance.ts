@@ -28,6 +28,25 @@ import {
 import { clampFontScale } from '@/lib/theme/typography';
 import { oneOf } from './persisted';
 
+const SETTLE_MS = 250;
+
+const pending = new Map<string, ReturnType<typeof setTimeout>>();
+
+const keepLater = (key: string, value: string): Promise<void> => {
+  const held = pending.get(key);
+  if (held) clearTimeout(held);
+
+  pending.set(
+    key,
+    setTimeout(() => {
+      pending.delete(key);
+      void writeSetting(key, value);
+    }, SETTLE_MS),
+  );
+
+  return Promise.resolve();
+};
+
 export const themeModes = ['system', 'light', 'dark'] as const;
 export type ThemeMode = (typeof themeModes)[number];
 
@@ -147,7 +166,7 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
   setFontScale: async (scale) => {
     const fontScale = clampFontScale(scale);
     set({ fontScale });
-    await writeSetting(KEYS.fontScale, String(fontScale));
+    await keepLater(KEYS.fontScale, String(fontScale));
   },
 
   setUseSystemFontScale: async (useSystemFontScale) => {
