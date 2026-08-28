@@ -1166,7 +1166,8 @@
     "permission": "Az Android még nem lett engedélyrekérve – az első értesítés küldésekor megkérdezi.",
     "scheduleTitle": "Ütemezés",
     "everyDays": "N naponta",
-    "atTime": "Ekkor"
+    "atTime": "Ekkor",
+    "daysBefore": "Hány nappal előtte"
   },
   "notices": {
     "title": "Banki értesítések",

@@ -1166,7 +1166,8 @@
     "permission": "Android'den henüz izin istenmedi; ilk bildirim gönderildiğinde istenecektir.",
     "scheduleTitle": "Zamanlama",
     "everyDays": "Her N günde",
-    "atTime": "Saat"
+    "atTime": "Saat",
+    "daysBefore": "Kaç gün önce"
   },
   "notices": {
     "title": "Banka bildirimleri",

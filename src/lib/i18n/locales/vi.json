@@ -1154,7 +1154,8 @@
     "permission": "Chưa yêu cầu quyền từ Android — quyền sẽ được hỏi khi có thông báo đầu tiên.",
     "scheduleTitle": "Lịch",
     "everyDays": "Mỗi N ngày",
-    "atTime": "Lúc"
+    "atTime": "Lúc",
+    "daysBefore": "Trước bao nhiêu ngày"
   },
   "notices": {
     "title": "Thông báo ngân hàng",

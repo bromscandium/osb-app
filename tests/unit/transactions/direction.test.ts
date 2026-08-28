@@ -88,8 +88,40 @@ describe('a correction that moves the balance one way or the other', () => {
     expect(directionOf('correction', 0).tone).toBe('muted');
   });
 
-  it('leaves the ordinary kinds to their own tone', () => {
-    expect(directionOf('expense', 900).tone).toBe('expense');
-    expect(directionOf('income', -900).tone).toBe('income');
+  it('lets the sign speak for the ordinary kinds too', () => {
+    expect(directionOf('expense', 900).tone).toBe('income');
+    expect(directionOf('income', -900).tone).toBe('expense');
+  });
+});
+
+describe('when the sign disagrees with the type', () => {
+  it('reads a positive expense as money coming in', () => {
+    expect(directionOf('expense', 100)).toEqual({
+      icon: 'ArrowUpRight',
+      tone: 'income',
+    });
+  });
+
+  it('reads a negative income as money going out', () => {
+    expect(directionOf('income', -100)).toEqual({
+      icon: 'ArrowDownLeft',
+      tone: 'expense',
+    });
+  });
+
+  it('leaves a transfer alone whichever way it points', () => {
+    expect(directionOf('transfer', 100).tone).toBe('transfer');
+    expect(directionOf('transfer', -100).tone).toBe('transfer');
+  });
+
+  it('keeps its own icon for a correction, and takes its tone from the sign', () => {
+    expect(directionOf('correction', 100)).toEqual({
+      icon: 'Scale',
+      tone: 'income',
+    });
+  });
+
+  it('falls back to the type when there is nothing to read', () => {
+    expect(directionOf('expense', 0).tone).toBe('expense');
   });
 });

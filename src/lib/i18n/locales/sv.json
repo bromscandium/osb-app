@@ -1166,7 +1166,8 @@
     "permission": "Android har inte tillfrågats om behörighet än – det efterfrågas första gången något skickas.",
     "scheduleTitle": "Schema",
     "everyDays": "Var N:e dag",
-    "atTime": "Klockan"
+    "atTime": "Klockan",
+    "daysBefore": "Dagar innan"
   },
   "notices": {
     "title": "Bankaviseringar",

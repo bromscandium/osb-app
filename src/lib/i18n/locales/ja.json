@@ -1154,7 +1154,8 @@
     "permission": "Androidの通知権限はまだ要求されていません。最初の通知送信時に確認されます。",
     "scheduleTitle": "スケジュール",
     "everyDays": "N日ごと",
-    "atTime": "時刻"
+    "atTime": "時刻",
+    "daysBefore": "何日前"
   },
   "notices": {
     "title": "銀行の通知",

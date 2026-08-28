@@ -18,6 +18,7 @@ export interface NoticeEntry {
   labelKey: TranslationKey;
   hintKey: TranslationKey;
   scheduled: boolean;
+  daysKey?: TranslationKey;
 }
 
 export const noticeList: NoticeEntry[] = [
@@ -38,6 +39,7 @@ export const noticeList: NoticeEntry[] = [
     labelKey: 'notifications.recurringDue',
     hintKey: 'notifications.recurringDueHint',
     scheduled: true,
+    daysKey: 'notifications.daysBefore',
   },
   {
     key: 'draftsWaiting',
@@ -50,6 +52,7 @@ export const noticeList: NoticeEntry[] = [
     labelKey: 'notifications.vaultExpiry',
     hintKey: 'notifications.vaultExpiryHint',
     scheduled: true,
+    daysKey: 'notifications.daysBefore',
   },
 ];
 

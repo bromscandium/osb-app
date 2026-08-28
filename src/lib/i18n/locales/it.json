@@ -1178,7 +1178,8 @@
     "permission": "L'autorizzazione di Android non è stata ancora richiesta; verrà chiesta al primo invio.",
     "scheduleTitle": "Pianificazione",
     "everyDays": "Ogni N giorni",
-    "atTime": "Alle"
+    "atTime": "Alle",
+    "daysBefore": "Giorni prima"
   },
   "notices": {
     "title": "Notifiche bancarie",

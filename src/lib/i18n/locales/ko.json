@@ -1154,7 +1154,8 @@
     "permission": "아직 Android 권한을 요청하지 않았습니다. 알림이 처음 전송될 때 권한을 요청합니다.",
     "scheduleTitle": "일정",
     "everyDays": "N일마다",
-    "atTime": "시각"
+    "atTime": "시각",
+    "daysBefore": "며칠 전"
   },
   "notices": {
     "title": "은행 알림",

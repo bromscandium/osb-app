@@ -1154,7 +1154,8 @@
     "permission": "尚未请求 Android 权限——首次发送通知时将会请求。",
     "scheduleTitle": "计划",
     "everyDays": "每 N 天",
-    "atTime": "时间"
+    "atTime": "时间",
+    "daysBefore": "提前几天"
   },
   "notices": {
     "title": "银行通知",

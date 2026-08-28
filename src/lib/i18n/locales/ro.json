@@ -1178,7 +1178,8 @@
     "permission": "Android nu a primit încă permisiunea — va fi solicitată la prima trimitere.",
     "scheduleTitle": "Program",
     "everyDays": "La fiecare N zile",
-    "atTime": "La ora"
+    "atTime": "La ora",
+    "daysBefore": "Cu câte zile înainte"
   },
   "notices": {
     "title": "Notificări bancare",

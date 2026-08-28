@@ -1178,7 +1178,8 @@
     "permission": "Ainda não foi pedida autorização ao Android — será pedida na primeira vez que algo for enviado.",
     "scheduleTitle": "Horário",
     "everyDays": "A cada N dias",
-    "atTime": "Às"
+    "atTime": "Às",
+    "daysBefore": "Dias antes"
   },
   "notices": {
     "title": "Notificações do banco",

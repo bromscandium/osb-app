@@ -1166,7 +1166,8 @@
     "permission": "Android has not been asked for permission yet — it is asked the first time something is sent.",
     "scheduleTitle": "Schedule",
     "everyDays": "Every N days",
-    "atTime": "At"
+    "atTime": "At",
+    "daysBefore": "Days before"
   },
   "notices": {
     "title": "Bank notifications",

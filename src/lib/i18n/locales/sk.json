@@ -1190,7 +1190,8 @@
     "permission": "Systém Android zatiaľ nebol požiadaný o povolenie – požiada sa oň pri prvom odoslaní.",
     "scheduleTitle": "Rozvrh",
     "everyDays": "Každých N dní",
-    "atTime": "O čase"
+    "atTime": "O čase",
+    "daysBefore": "Koľko dní predtým"
   },
   "notices": {
     "title": "Bankové upozornenia",

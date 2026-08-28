@@ -1154,7 +1154,8 @@
     "permission": "Android belum dimintai izin — izin akan diminta saat ada pesan pertama yang dikirim.",
     "scheduleTitle": "Jadwal",
     "everyDays": "Setiap N hari",
-    "atTime": "Pukul"
+    "atTime": "Pukul",
+    "daysBefore": "Berapa hari sebelum"
   },
   "notices": {
     "title": "Notifikasi bank",

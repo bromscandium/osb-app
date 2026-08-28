@@ -1166,7 +1166,8 @@
     "permission": "Android wurde noch nicht um Erlaubnis gefragt – die Abfrage erfolgt beim ersten Senden.",
     "scheduleTitle": "Zeitplan",
     "everyDays": "Alle N Tage",
-    "atTime": "Um"
+    "atTime": "Um",
+    "daysBefore": "Tage vorher"
   },
   "notices": {
     "title": "Bankmeldungen",

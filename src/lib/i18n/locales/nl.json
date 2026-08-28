@@ -1166,7 +1166,8 @@
     "permission": "Er is nog niet om toestemming gevraagd aan Android — dit wordt gevraagd bij de eerste verzending.",
     "scheduleTitle": "Schema",
     "everyDays": "Elke N dagen",
-    "atTime": "Om"
+    "atTime": "Om",
+    "daysBefore": "Dagen ervoor"
   },
   "notices": {
     "title": "Bankmeldingen",

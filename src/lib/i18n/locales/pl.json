@@ -1190,7 +1190,8 @@
     "permission": "Nie poprosiono jeszcze systemu Android o uprawnienia – zapytanie pojawi się przy pierwszym wysłaniu.",
     "scheduleTitle": "Harmonogram",
     "everyDays": "Co N dni",
-    "atTime": "O godzinie"
+    "atTime": "O godzinie",
+    "daysBefore": "Ile dni wcześniej"
   },
   "notices": {
     "title": "Powiadomienia banków",
