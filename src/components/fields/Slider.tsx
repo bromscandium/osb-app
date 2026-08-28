@@ -33,16 +33,18 @@ export const Slider = ({
 }: Props) => {
   const theme = useTheme();
   const [room, setRoom] = useState(0);
+  const [dragged, setDragged] = useState<number | null>(null);
 
-  const share = max === min ? 0 : (value - min) / (max - min);
+  const shown = dragged ?? value;
+  const share = max === min ? 0 : (shown - min) / (max - min);
   const travel = Math.max(0, room - KNOB);
 
-  const settle = (x: number) => {
-    if (disabled || travel <= 0) return;
+  const at = (x: number): number | null => {
+    if (disabled || travel <= 0) return null;
 
     const along = Math.min(1, Math.max(0, (x - KNOB / 2) / travel));
 
-    onChange(snapped(min + along * (max - min), min, max, step));
+    return snapped(min + along * (max - min), min, max, step);
   };
 
   const responder = PanResponder.create({
@@ -52,15 +54,20 @@ export const Slider = ({
     onMoveShouldSetPanResponderCapture: () => true,
     onPanResponderTerminationRequest: () => false,
     onShouldBlockNativeResponder: () => true,
-    onPanResponderGrant: (event) => settle(event.nativeEvent.locationX),
-    onPanResponderMove: (event) => settle(event.nativeEvent.locationX),
+    onPanResponderGrant: (event) => setDragged(at(event.nativeEvent.locationX)),
+    onPanResponderMove: (event) => setDragged(at(event.nativeEvent.locationX)),
+    onPanResponderRelease: () => {
+      if (dragged !== null && dragged !== value) onChange(dragged);
+      setDragged(null);
+    },
+    onPanResponderTerminate: () => setDragged(null),
   });
 
   return (
     <View
       accessibilityRole="adjustable"
       accessibilityLabel={label}
-      accessibilityValue={{ min, max, now: value }}
+      accessibilityValue={{ min, max, now: shown }}
       accessibilityState={{ disabled }}
       onLayout={(event) => setRoom(event.nativeEvent.layout.width)}
       style={{ height: KNOB, opacity: disabled ? 0.5 : 1 }}

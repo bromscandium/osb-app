@@ -24,7 +24,7 @@ interface Props {
 
 const HOURS_24 = Array.from({ length: 24 }, (_, hour) => hour);
 const HOURS_12 = Array.from({ length: 12 }, (_, at) => at + 1);
-const MINUTES = Array.from({ length: 12 }, (_, step) => step * 5);
+const MINUTES = Array.from({ length: 60 }, (_, minute) => minute);
 const HALVES = [false, true];
 
 const pad = (value: number): string => String(value).padStart(2, '0');
@@ -131,7 +131,7 @@ export const TimeField = ({
 
           {column(
             MINUTES,
-            (minute) => minute === Math.round(chosen.getMinutes() / 5) * 5,
+            (minute) => minute === chosen.getMinutes(),
             (minute) => pad(minute),
             (minute) => move(chosen.getHours(), minute),
           )}
