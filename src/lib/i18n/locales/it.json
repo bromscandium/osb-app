@@ -1158,7 +1158,6 @@
   },
   "notifications": {
     "title": "Notifiche",
-    "hint": "Cosa comunica l'app e dove.",
     "tabSystem": "Notifiche",
     "tabInApp": "Nell'app",
     "budgetNear": "Budget quasi esaurito",
@@ -1175,11 +1174,12 @@
     "draftsBody": "Completa le bozze in attesa.",
     "systemHint": "Inviate da Android, arrivano con l'app chiusa.",
     "inAppHint": "Mostrate come messaggio a comparsa mentre l'app è aperta.",
-    "permission": "L'autorizzazione di Android non è stata ancora richiesta; verrà chiesta al primo invio.",
+    "permission": "Le notifiche sono disattivate in Android.",
     "scheduleTitle": "Pianificazione",
     "everyDays": "Ogni N giorni",
     "atTime": "Alle",
-    "daysBefore": "Giorni prima"
+    "daysBefore": "Giorni prima",
+    "allow": "Consenti"
   },
   "notices": {
     "title": "Notifiche bancarie",

@@ -1146,7 +1146,6 @@
   },
   "notifications": {
     "title": "Meldingen",
-    "hint": "Wat de app meldt en waar.",
     "tabSystem": "Meldingen",
     "tabInApp": "In de app",
     "budgetNear": "Budget bijna bereikt",
@@ -1163,11 +1162,12 @@
     "draftsBody": "Vul de wachtende concepten aan.",
     "systemHint": "Verzonden door Android, komt aan met de app gesloten.",
     "inAppHint": "Getoond als melding terwijl de app geopend is.",
-    "permission": "Er is nog niet om toestemming gevraagd aan Android — dit wordt gevraagd bij de eerste verzending.",
+    "permission": "Meldingen staan uit in Android.",
     "scheduleTitle": "Schema",
     "everyDays": "Elke N dagen",
     "atTime": "Om",
-    "daysBefore": "Dagen ervoor"
+    "daysBefore": "Dagen ervoor",
+    "allow": "Toestaan"
   },
   "notices": {
     "title": "Bankmeldingen",

@@ -1134,7 +1134,6 @@
   },
   "notifications": {
     "title": "Notifikasi",
-    "hint": "Informasi yang diberikan aplikasi dan tujuannya.",
     "tabSystem": "Notifikasi",
     "tabInApp": "Di dalam aplikasi",
     "budgetNear": "Anggaran hampir habis",
@@ -1151,11 +1150,12 @@
     "draftsBody": "Lengkapi draf yang menunggu.",
     "systemHint": "Dikirim oleh Android, diterima saat aplikasi ditutup.",
     "inAppHint": "Ditampilkan sebagai toast saat aplikasi terbuka.",
-    "permission": "Android belum dimintai izin — izin akan diminta saat ada pesan pertama yang dikirim.",
+    "permission": "Notifikasi dimatikan di Android.",
     "scheduleTitle": "Jadwal",
     "everyDays": "Setiap N hari",
     "atTime": "Pukul",
-    "daysBefore": "Berapa hari sebelum"
+    "daysBefore": "Berapa hari sebelum",
+    "allow": "Izinkan"
   },
   "notices": {
     "title": "Notifikasi bank",

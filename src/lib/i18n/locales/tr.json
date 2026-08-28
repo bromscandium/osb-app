@@ -1146,7 +1146,6 @@
   },
   "notifications": {
     "title": "Bildirimler",
-    "hint": "Uygulamanın size bildirdikleri ve bildirim yerleri.",
     "tabSystem": "Bildirimler",
     "tabInApp": "Uygulama içinde",
     "budgetNear": "Bütçe tükenmek üzere",
@@ -1163,11 +1162,12 @@
     "draftsBody": "Bekleyen taslakları doldurun.",
     "systemHint": "Android tarafından gönderilir, uygulama kapalıyken gelir.",
     "inAppHint": "Uygulama açıkken bildirim olarak gösterilir.",
-    "permission": "Android'den henüz izin istenmedi; ilk bildirim gönderildiğinde istenecektir.",
+    "permission": "Bildirimler Android’de kapalı.",
     "scheduleTitle": "Zamanlama",
     "everyDays": "Her N günde",
     "atTime": "Saat",
-    "daysBefore": "Kaç gün önce"
+    "daysBefore": "Kaç gün önce",
+    "allow": "İzin ver"
   },
   "notices": {
     "title": "Banka bildirimleri",

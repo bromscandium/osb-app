@@ -1146,7 +1146,6 @@
   },
   "notifications": {
     "title": "Benachrichtigungen",
-    "hint": "Worüber die App informiert und wo.",
     "tabSystem": "Benachrichtigungen",
     "tabInApp": "In der App",
     "budgetNear": "Budget fast aufgebraucht",
@@ -1163,11 +1162,12 @@
     "draftsBody": "Vervollständigen Sie die wartenden Entwürfe.",
     "systemHint": "Von Android gesendet, erscheint auch bei geschlossener App.",
     "inAppHint": "Wird als Toast-Meldung bei geöffneter App angezeigt.",
-    "permission": "Android wurde noch nicht um Erlaubnis gefragt – die Abfrage erfolgt beim ersten Senden.",
+    "permission": "Mitteilungen sind in Android aus.",
     "scheduleTitle": "Zeitplan",
     "everyDays": "Alle N Tage",
     "atTime": "Um",
-    "daysBefore": "Tage vorher"
+    "daysBefore": "Tage vorher",
+    "allow": "Erlauben"
   },
   "notices": {
     "title": "Bankmeldungen",

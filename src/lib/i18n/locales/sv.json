@@ -1146,7 +1146,6 @@
   },
   "notifications": {
     "title": "Aviseringar",
-    "hint": "Vad appen meddelar dig, och var.",
     "tabSystem": "Aviseringar",
     "tabInApp": "I appen",
     "budgetNear": "Budget nästan slut",
@@ -1163,11 +1162,12 @@
     "draftsBody": "Fyll i utkasten som väntar.",
     "systemHint": "Skickas av Android, kommer fram när appen är stängd.",
     "inAppHint": "Visas som en notis medan appen är öppen.",
-    "permission": "Android har inte tillfrågats om behörighet än – det efterfrågas första gången något skickas.",
+    "permission": "Aviseringar är avstängda i Android.",
     "scheduleTitle": "Schema",
     "everyDays": "Var N:e dag",
     "atTime": "Klockan",
-    "daysBefore": "Dagar innan"
+    "daysBefore": "Dagar innan",
+    "allow": "Tillåt"
   },
   "notices": {
     "title": "Bankaviseringar",

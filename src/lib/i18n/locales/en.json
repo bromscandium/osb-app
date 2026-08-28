@@ -1146,7 +1146,6 @@
   },
   "notifications": {
     "title": "Notifications",
-    "hint": "What the app tells you, and where.",
     "tabSystem": "Notifications",
     "tabInApp": "In the app",
     "budgetNear": "Budget nearly spent",
@@ -1163,11 +1162,12 @@
     "draftsBody": "Fill in the drafts that are waiting.",
     "systemHint": "Sent by Android, arrives with the app closed.",
     "inAppHint": "Shown as a toast while the app is open.",
-    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent.",
+    "permission": "Notifications are off in Android.",
     "scheduleTitle": "Schedule",
     "everyDays": "Every N days",
     "atTime": "At",
-    "daysBefore": "Days before"
+    "daysBefore": "Days before",
+    "allow": "Allow"
   },
   "notices": {
     "title": "Bank notifications",

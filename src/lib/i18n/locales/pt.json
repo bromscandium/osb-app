@@ -1158,7 +1158,6 @@
   },
   "notifications": {
     "title": "Notificações",
-    "hint": "O que a aplicação comunica e onde.",
     "tabSystem": "Notificações",
     "tabInApp": "Na aplicação",
     "budgetNear": "Orçamento quase esgotado",
@@ -1175,11 +1174,12 @@
     "draftsBody": "Complete os rascunhos que estão à espera.",
     "systemHint": "Enviado pelo Android, chega com a aplicação fechada.",
     "inAppHint": "Mostrado como aviso enquanto a aplicação está aberta.",
-    "permission": "Ainda não foi pedida autorização ao Android — será pedida na primeira vez que algo for enviado.",
+    "permission": "As notificações estão desativadas no Android.",
     "scheduleTitle": "Horário",
     "everyDays": "A cada N dias",
     "atTime": "Às",
-    "daysBefore": "Dias antes"
+    "daysBefore": "Dias antes",
+    "allow": "Permitir"
   },
   "notices": {
     "title": "Notificações do banco",

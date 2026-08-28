@@ -1170,7 +1170,6 @@
   },
   "notifications": {
     "title": "Powiadomienia",
-    "hint": "O czym aplikacja informuje i gdzie.",
     "tabSystem": "Powiadomienia",
     "tabInApp": "W aplikacji",
     "budgetNear": "Budżet na wyczerpaniu",
@@ -1187,11 +1186,12 @@
     "draftsBody": "Uzupełnij szkice, które czekają.",
     "systemHint": "Wysyłane przez system Android, docierają przy zamkniętej aplikacji.",
     "inAppHint": "Wyświetlane jako dymek, gdy aplikacja jest otwarta.",
-    "permission": "Nie poprosiono jeszcze systemu Android o uprawnienia – zapytanie pojawi się przy pierwszym wysłaniu.",
+    "permission": "Powiadomienia są wyłączone w Androidzie.",
     "scheduleTitle": "Harmonogram",
     "everyDays": "Co N dni",
     "atTime": "O godzinie",
-    "daysBefore": "Ile dni wcześniej"
+    "daysBefore": "Ile dni wcześniej",
+    "allow": "Zezwól"
   },
   "notices": {
     "title": "Powiadomienia banków",

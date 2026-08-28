@@ -1170,7 +1170,6 @@
   },
   "notifications": {
     "title": "Upozornenia",
-    "hint": "O čom vás aplikácia informuje a kde.",
     "tabSystem": "Oznámenia",
     "tabInApp": "V aplikácii",
     "budgetNear": "Rozpočet takmer vyčerpaný",
@@ -1187,11 +1186,12 @@
     "draftsBody": "Doplňte koncepty, ktoré čakajú.",
     "systemHint": "Odosiela Android, prichádza aj pri zatvorenej aplikácii.",
     "inAppHint": "Zobrazuje sa ako správa pri otvorenej aplikácii.",
-    "permission": "Systém Android zatiaľ nebol požiadaný o povolenie – požiada sa oň pri prvom odoslaní.",
+    "permission": "Upozornenia sú v Androide vypnuté.",
     "scheduleTitle": "Rozvrh",
     "everyDays": "Každých N dní",
     "atTime": "O čase",
-    "daysBefore": "Koľko dní predtým"
+    "daysBefore": "Koľko dní predtým",
+    "allow": "Povoliť"
   },
   "notices": {
     "title": "Bankové upozornenia",

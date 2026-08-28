@@ -1134,7 +1134,6 @@
   },
   "notifications": {
     "title": "通知",
-    "hint": "通知の内容と送信先を設定します。",
     "tabSystem": "通知",
     "tabInApp": "アプリ内",
     "budgetNear": "予算残高わずか",
@@ -1151,11 +1150,12 @@
     "draftsBody": "待っている下書きを埋めてください。",
     "systemHint": "Androidから送信され、アプリを閉じていても届きます。",
     "inAppHint": "アプリを開いている間にトースト通知として表示されます。",
-    "permission": "Androidの通知権限はまだ要求されていません。最初の通知送信時に確認されます。",
+    "permission": "Android で通知がオフになっています。",
     "scheduleTitle": "スケジュール",
     "everyDays": "N日ごと",
     "atTime": "時刻",
-    "daysBefore": "何日前"
+    "daysBefore": "何日前",
+    "allow": "許可"
   },
   "notices": {
     "title": "銀行の通知",

@@ -1134,7 +1134,6 @@
   },
   "notifications": {
     "title": "알림",
-    "hint": "앱이 알려주는 내용과 방식을 설정합니다.",
     "tabSystem": "알림",
     "tabInApp": "앱 내 알림",
     "budgetNear": "예산 소진 임박",
@@ -1151,11 +1150,12 @@
     "draftsBody": "기다리는 초안을 채워 주세요.",
     "systemHint": "Android를 통해 전송되며 앱이 닫혀 있어도 수신됩니다.",
     "inAppHint": "앱이 열려 있는 동안 토스트 메시지로 표시됩니다.",
-    "permission": "아직 Android 권한을 요청하지 않았습니다. 알림이 처음 전송될 때 권한을 요청합니다.",
+    "permission": "Android에서 알림이 꺼져 있습니다.",
     "scheduleTitle": "일정",
     "everyDays": "N일마다",
     "atTime": "시각",
-    "daysBefore": "며칠 전"
+    "daysBefore": "며칠 전",
+    "allow": "허용"
   },
   "notices": {
     "title": "은행 알림",

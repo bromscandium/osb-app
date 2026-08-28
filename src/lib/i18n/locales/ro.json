@@ -1158,7 +1158,6 @@
   },
   "notifications": {
     "title": "Notificări",
-    "hint": "Ce comunică aplicația și unde.",
     "tabSystem": "Notificări",
     "tabInApp": "În aplicație",
     "budgetNear": "Buget aproape epuizat",
@@ -1175,11 +1174,12 @@
     "draftsBody": "Completați ciornele care așteaptă.",
     "systemHint": "Trimis de Android, sosește cu aplicația închisă.",
     "inAppHint": "Afișat ca mesaj când aplicația este deschisă.",
-    "permission": "Android nu a primit încă permisiunea — va fi solicitată la prima trimitere.",
+    "permission": "Notificările sunt dezactivate în Android.",
     "scheduleTitle": "Program",
     "everyDays": "La fiecare N zile",
     "atTime": "La ora",
-    "daysBefore": "Cu câte zile înainte"
+    "daysBefore": "Cu câte zile înainte",
+    "allow": "Permite"
   },
   "notices": {
     "title": "Notificări bancare",

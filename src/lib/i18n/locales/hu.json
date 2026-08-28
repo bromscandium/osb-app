@@ -1146,7 +1146,6 @@
   },
   "notifications": {
     "title": "Értesítések",
-    "hint": "Miről és hol értesít az alkalmazás.",
     "tabSystem": "Értesítések",
     "tabInApp": "Az alkalmazásban",
     "budgetNear": "A keret majdnem kimerült",
@@ -1163,11 +1162,12 @@
     "draftsBody": "Töltse ki a várakozó piszkozatokat.",
     "systemHint": "Az Android küldi, akkor is érkezik, ha az alkalmazás zárva van.",
     "inAppHint": "Felugró üzenetként jelenik meg, amíg az alkalmazás nyitva van.",
-    "permission": "Az Android még nem lett engedélyrekérve – az első értesítés küldésekor megkérdezi.",
+    "permission": "Az értesítések ki vannak kapcsolva az Androidban.",
     "scheduleTitle": "Ütemezés",
     "everyDays": "N naponta",
     "atTime": "Ekkor",
-    "daysBefore": "Hány nappal előtte"
+    "daysBefore": "Hány nappal előtte",
+    "allow": "Engedélyezés"
   },
   "notices": {
     "title": "Banki értesítések",
