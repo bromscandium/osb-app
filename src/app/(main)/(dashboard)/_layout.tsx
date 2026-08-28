@@ -7,13 +7,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BottomTabBar } from '@/components/navigation/BottomTabBar';
 import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
 import { ALL_TAB_NAMES } from '@/config/tab-config';
-import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
+import { tabBarHeight } from '@/config/layout';
+import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
 import { useTheme } from '@/lib/theme';
+import { useAppearanceStore } from '@/store/appearance';
 import { useNavigationStore } from '@/store/navigation';
 
 const TabsLayout = () => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const fontScale = useAppearanceStore((state) => state.fontScale);
   const visibleTabs = useNavigationStore((state) => state.visibleTabs);
 
   const ordered = useMemo(
@@ -22,7 +25,12 @@ const TabsLayout = () => {
   );
 
   return (
-    <BottomSpaceProvider extra={TAB_BAR_CONTENT_HEIGHT + insets.bottom}>
+    <BottomSpaceProvider
+      extra={
+        tabBarHeight(fontScale, FONT_SIZES.caption * LINE_HEIGHT_RATIO) +
+        insets.bottom
+      }
+    >
       <TopTabs
         tabBarPosition="bottom"
         tabBar={(props: MaterialTopTabBarProps) => <BottomTabBar {...props} />}
