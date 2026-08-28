@@ -120,51 +120,54 @@ const CurrencyScreen = () => {
         />
       }
     >
-      {listed.length === 0 ? (
-        <EmptyState
-          icon="Coins"
-          title={
-            kind === 'metal' ? t('currency.noMetals') : t('currency.noRates')
-          }
-        />
-      ) : (
-        <ScreenList
-          data={listed.slice(0, shown)}
-          keyExtractor={(item) => item.code}
-          initialNumToRender={12}
-          maxToRenderPerBatch={12}
-          windowSize={7}
-          removeClippedSubviews
-          onEndReachedThreshold={0.4}
-          onEndReached={showMore}
-          ListFooterComponent={
-            <ListFooterLoader visible={listed.length > shown} />
-          }
-          ListHeaderComponent={
-            <View className="gap-2 pb-2 pt-3">
-              <RefreshSection
-                baseCurrency={baseCurrency}
-                direction={direction}
-                onDirection={setDirection}
-              />
-              <Text variant="caption">{updated}</Text>
-            </View>
-          }
-          renderItem={({ item }) => (
-            <SelectRow
-              name={item.code}
-              leading={<CurrencyMark code={item.code} color={theme.primary} />}
-              trailing={
-                item.rate === undefined
-                  ? null
-                  : readable(shownRate(item.rate, direction))
-              }
-              selected={item.code === baseCurrency}
-              onPress={() => void setBaseCurrency(item.code)}
+      <ScreenList
+        data={listed.slice(0, shown)}
+        keyExtractor={(item) => item.code}
+        initialNumToRender={12}
+        maxToRenderPerBatch={12}
+        windowSize={7}
+        removeClippedSubviews
+        onEndReachedThreshold={0.4}
+        onEndReached={showMore}
+        ListFooterComponent={
+          <ListFooterLoader visible={listed.length > shown} />
+        }
+        ListHeaderComponent={
+          <View className="gap-2 pb-2 pt-3">
+            <RefreshSection
+              baseCurrency={baseCurrency}
+              direction={direction}
+              onDirection={setDirection}
             />
-          )}
-        />
-      )}
+            <Text variant="caption">{updated}</Text>
+          </View>
+        }
+        renderItem={({ item }) => (
+          <SelectRow
+            name={item.code}
+            leading={<CurrencyMark code={item.code} color={theme.primary} />}
+            trailing={
+              item.rate === undefined
+                ? null
+                : readable(shownRate(item.rate, direction))
+            }
+            selected={item.code === baseCurrency}
+            onPress={() => void setBaseCurrency(item.code)}
+          />
+        )}
+        ListEmptyComponent={
+          <EmptyState
+            icon="Coins"
+            title={
+              query.trim()
+                ? t('common.noResults')
+                : kind === 'metal'
+                  ? t('currency.noMetals')
+                  : t('currency.noRates')
+            }
+          />
+        }
+      />
 
       <SearchBar
         value={query}

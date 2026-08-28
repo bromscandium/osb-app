@@ -436,7 +436,8 @@
     "theme": {
       "system": "Systeem volgen",
       "light": "Licht",
-      "dark": "Donker"
+      "dark": "Donker",
+      "schedule": "Volgens schema"
     },
     "accent": "Accentkleur",
     "accents": {
@@ -536,7 +537,9 @@
     },
     "moneyColors": "Kleuren van bedragen",
     "moneyColorsHint": "Inkomsten, uitgaven en overboekingen. Elk mag de paletkleur houden.",
-    "moneyColorDefault": "Paletkleur"
+    "moneyColorDefault": "Paletkleur",
+    "darkFrom": "Donker vanaf",
+    "darkTo": "Donker tot"
   },
   "ai": {
     "view": {

@@ -446,7 +446,8 @@
     "theme": {
       "system": "Як у сістэме",
       "light": "Светлая",
-      "dark": "Цёмная"
+      "dark": "Цёмная",
+      "schedule": "Паводле раскладу"
     },
     "accent": "Колер акцэнту",
     "accents": {
@@ -546,7 +547,9 @@
     },
     "moneyColors": "Колеры сум",
     "moneyColorsHint": "Даходы, выдаткі і пераводы. Любы можна пакінуць на колеры палітры.",
-    "moneyColorDefault": "Колер палітры"
+    "moneyColorDefault": "Колер палітры",
+    "darkFrom": "Цёмная з",
+    "darkTo": "Цёмная да"
   },
   "ai": {
     "view": {

@@ -441,7 +441,8 @@
     "theme": {
       "system": "După sistem",
       "light": "Deschis",
-      "dark": "Întunecat"
+      "dark": "Întunecat",
+      "schedule": "După program"
     },
     "accent": "Culoare de accent",
     "accents": {
@@ -541,7 +542,9 @@
     },
     "moneyColors": "Culorile sumelor",
     "moneyColorsHint": "Venituri, cheltuieli și transferuri. Oricare poate rămâne pe culoarea paletei.",
-    "moneyColorDefault": "Culoarea paletei"
+    "moneyColorDefault": "Culoarea paletei",
+    "darkFrom": "Întunecat de la",
+    "darkTo": "Întunecat până la"
   },
   "ai": {
     "view": {

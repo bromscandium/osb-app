@@ -436,7 +436,8 @@
     "theme": {
       "system": "Sistemi izle",
       "light": "Açık",
-      "dark": "Koyu"
+      "dark": "Koyu",
+      "schedule": "Zamanlamaya göre"
     },
     "accent": "Vurgu rengi",
     "accents": {
@@ -536,7 +537,9 @@
     },
     "moneyColors": "Tutar renkleri",
     "moneyColorsHint": "Gelir, gider ve transferler. Herhangi biri palet renginde kalabilir.",
-    "moneyColorDefault": "Palet rengi"
+    "moneyColorDefault": "Palet rengi",
+    "darkFrom": "Koyu başlangıç",
+    "darkTo": "Koyu bitiş"
   },
   "ai": {
     "view": {

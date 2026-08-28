@@ -436,7 +436,8 @@
     "theme": {
       "system": "Följ systemet",
       "light": "Ljust",
-      "dark": "Mörkt"
+      "dark": "Mörkt",
+      "schedule": "Enligt schema"
     },
     "accent": "Accentfärg",
     "accents": {
@@ -536,7 +537,9 @@
     },
     "moneyColors": "Färger på belopp",
     "moneyColorsHint": "Inkomster, utgifter och överföringar. Var och en kan behålla palettens färg.",
-    "moneyColorDefault": "Palettens färg"
+    "moneyColorDefault": "Palettens färg",
+    "darkFrom": "Mörkt från",
+    "darkTo": "Mörkt till"
   },
   "ai": {
     "view": {

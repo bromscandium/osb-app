@@ -436,7 +436,8 @@
     "theme": {
       "system": "सिस्टम के साथ",
       "light": "हल्की",
-      "dark": "गहरी"
+      "dark": "गहरी",
+      "schedule": "समय-सारणी के अनुसार"
     },
     "accent": "मुख्य रंग",
     "accents": {
@@ -536,7 +537,9 @@
     },
     "moneyColors": "राशि के रंग",
     "moneyColorsHint": "आय, व्यय और स्थानांतरण. किसी को भी पैलेट के रंग पर छोड़ा जा सकता है.",
-    "moneyColorDefault": "पैलेट का रंग"
+    "moneyColorDefault": "पैलेट का रंग",
+    "darkFrom": "डार्क शुरू",
+    "darkTo": "डार्क अंत"
   },
   "ai": {
     "view": {

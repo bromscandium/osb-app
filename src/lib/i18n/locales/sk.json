@@ -446,7 +446,8 @@
     "theme": {
       "system": "Podľa systému",
       "light": "Svetlý",
-      "dark": "Tmavý"
+      "dark": "Tmavý",
+      "schedule": "Podľa rozvrhu"
     },
     "accent": "Farba zvýraznenia",
     "accents": {
@@ -546,7 +547,9 @@
     },
     "moneyColors": "Farby súm",
     "moneyColorsHint": "Príjmy, výdavky a prevody. Ktorúkoľvek možno nechať na farbe palety.",
-    "moneyColorDefault": "Farba palety"
+    "moneyColorDefault": "Farba palety",
+    "darkFrom": "Tmavý od",
+    "darkTo": "Tmavý do"
   },
   "ai": {
     "view": {

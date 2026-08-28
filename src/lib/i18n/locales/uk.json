@@ -446,7 +446,8 @@
     "theme": {
       "system": "Як у системі",
       "light": "Світла",
-      "dark": "Темна"
+      "dark": "Темна",
+      "schedule": "За розкладом"
     },
     "accent": "Акцентний колір",
     "accents": {
@@ -546,7 +547,9 @@
     },
     "moneyColors": "Кольори сум",
     "moneyColorsHint": "Доходи, витрати й перекази. Будь-який можна лишити на кольорі палітри.",
-    "moneyColorDefault": "Колір палітри"
+    "moneyColorDefault": "Колір палітри",
+    "darkFrom": "Темна з",
+    "darkTo": "Темна до"
   },
   "ai": {
     "view": {

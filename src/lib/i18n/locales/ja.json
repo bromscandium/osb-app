@@ -431,7 +431,8 @@
     "theme": {
       "system": "システムに従う",
       "light": "ライト",
-      "dark": "ダーク"
+      "dark": "ダーク",
+      "schedule": "スケジュール"
     },
     "accent": "アクセントカラー",
     "accents": {
@@ -531,7 +532,9 @@
     },
     "moneyColors": "金額の色",
     "moneyColorsHint": "収入・支出・振替。それぞれパレットの色のままにもできます。",
-    "moneyColorDefault": "パレットの色"
+    "moneyColorDefault": "パレットの色",
+    "darkFrom": "ダーク開始",
+    "darkTo": "ダーク終了"
   },
   "ai": {
     "view": {

@@ -431,7 +431,8 @@
     "theme": {
       "system": "Ikuti sistem",
       "light": "Terang",
-      "dark": "Gelap"
+      "dark": "Gelap",
+      "schedule": "Sesuai jadwal"
     },
     "accent": "Warna aksen",
     "accents": {
@@ -531,7 +532,9 @@
     },
     "moneyColors": "Warna jumlah",
     "moneyColorsHint": "Pemasukan, pengeluaran, dan transfer. Salah satunya bisa tetap warna palet.",
-    "moneyColorDefault": "Warna palet"
+    "moneyColorDefault": "Warna palet",
+    "darkFrom": "Gelap dari",
+    "darkTo": "Gelap sampai"
   },
   "ai": {
     "view": {

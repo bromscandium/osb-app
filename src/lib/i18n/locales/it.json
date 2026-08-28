@@ -441,7 +441,8 @@
     "theme": {
       "system": "Segui il sistema",
       "light": "Chiaro",
-      "dark": "Scuro"
+      "dark": "Scuro",
+      "schedule": "In base a un orario"
     },
     "accent": "Colore d’accento",
     "accents": {
@@ -541,7 +542,9 @@
     },
     "moneyColors": "Colori degli importi",
     "moneyColorsHint": "Entrate, uscite e trasferimenti. Ognuno può restare sul colore della palette.",
-    "moneyColorDefault": "Colore della palette"
+    "moneyColorDefault": "Colore della palette",
+    "darkFrom": "Scuro dalle",
+    "darkTo": "Scuro fino alle"
   },
   "ai": {
     "view": {

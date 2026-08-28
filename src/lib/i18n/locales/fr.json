@@ -441,7 +441,8 @@
     "theme": {
       "system": "Suivre le système",
       "light": "Clair",
-      "dark": "Sombre"
+      "dark": "Sombre",
+      "schedule": "Selon un horaire"
     },
     "accent": "Couleur d’accent",
     "accents": {
@@ -541,7 +542,9 @@
     },
     "moneyColors": "Couleurs des montants",
     "moneyColorsHint": "Revenus, dépenses et virements. Chacun peut garder la couleur de la palette.",
-    "moneyColorDefault": "Couleur de la palette"
+    "moneyColorDefault": "Couleur de la palette",
+    "darkFrom": "Sombre à partir de",
+    "darkTo": "Sombre jusqu'à"
   },
   "ai": {
     "view": {

@@ -436,7 +436,8 @@
     "theme": {
       "system": "Systemeinstellung",
       "light": "Hell",
-      "dark": "Dunkel"
+      "dark": "Dunkel",
+      "schedule": "Nach Zeitplan"
     },
     "accent": "Akzentfarbe",
     "accents": {
@@ -536,7 +537,9 @@
     },
     "moneyColors": "Farben der Beträge",
     "moneyColorsHint": "Einnahmen, Ausgaben und Umbuchungen. Jede kann auf der Palettenfarbe bleiben.",
-    "moneyColorDefault": "Palettenfarbe"
+    "moneyColorDefault": "Palettenfarbe",
+    "darkFrom": "Dunkel ab",
+    "darkTo": "Dunkel bis"
   },
   "ai": {
     "view": {

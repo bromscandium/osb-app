@@ -431,7 +431,8 @@
     "theme": {
       "system": "Theo hệ thống",
       "light": "Sáng",
-      "dark": "Tối"
+      "dark": "Tối",
+      "schedule": "Theo lịch"
     },
     "accent": "Màu nhấn",
     "accents": {
@@ -531,7 +532,9 @@
     },
     "moneyColors": "Màu số tiền",
     "moneyColorsHint": "Thu, chi và chuyển khoản. Mỗi loại có thể giữ màu của bảng màu.",
-    "moneyColorDefault": "Màu bảng màu"
+    "moneyColorDefault": "Màu bảng màu",
+    "darkFrom": "Tối từ",
+    "darkTo": "Tối đến"
   },
   "ai": {
     "view": {

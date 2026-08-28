@@ -436,7 +436,8 @@
     "theme": {
       "system": "Follow system",
       "light": "Light",
-      "dark": "Dark"
+      "dark": "Dark",
+      "schedule": "On a schedule"
     },
     "accent": "Accent colour",
     "accents": {
@@ -536,7 +537,9 @@
     },
     "moneyColors": "Amount colours",
     "moneyColorsHint": "Income, expenses and transfers. Leave any of them on the palette's own colour.",
-    "moneyColorDefault": "Palette colour"
+    "moneyColorDefault": "Palette colour",
+    "darkFrom": "Dark from",
+    "darkTo": "Dark until"
   },
   "ai": {
     "view": {

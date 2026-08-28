@@ -436,7 +436,8 @@
     "theme": {
       "system": "Rendszer szerint",
       "light": "Világos",
-      "dark": "Sötét"
+      "dark": "Sötét",
+      "schedule": "Ütemezés szerint"
     },
     "accent": "Kiemelőszín",
     "accents": {
@@ -536,7 +537,9 @@
     },
     "moneyColors": "Összegek színei",
     "moneyColorsHint": "Bevételek, kiadások és átvezetések. Bármelyik maradhat a paletta színén.",
-    "moneyColorDefault": "Paletta színe"
+    "moneyColorDefault": "Paletta színe",
+    "darkFrom": "Sötét ettől",
+    "darkTo": "Sötét eddig"
   },
   "ai": {
     "view": {

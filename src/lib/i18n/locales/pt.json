@@ -441,7 +441,8 @@
     "theme": {
       "system": "Seguir o sistema",
       "light": "Claro",
-      "dark": "Escuro"
+      "dark": "Escuro",
+      "schedule": "Conforme o horário"
     },
     "accent": "Cor de destaque",
     "accents": {
@@ -541,7 +542,9 @@
     },
     "moneyColors": "Cores dos valores",
     "moneyColorsHint": "Receitas, despesas e transferências. Qualquer uma pode ficar na cor da paleta.",
-    "moneyColorDefault": "Cor da paleta"
+    "moneyColorDefault": "Cor da paleta",
+    "darkFrom": "Escuro a partir de",
+    "darkTo": "Escuro até"
   },
   "ai": {
     "view": {

@@ -446,7 +446,8 @@
     "theme": {
       "system": "Jak system",
       "light": "Jasny",
-      "dark": "Ciemny"
+      "dark": "Ciemny",
+      "schedule": "Według harmonogramu"
     },
     "accent": "Kolor akcentu",
     "accents": {
@@ -546,7 +547,9 @@
     },
     "moneyColors": "Kolory kwot",
     "moneyColorsHint": "Przychody, wydatki i przelewy. Każdy może zostać w kolorze palety.",
-    "moneyColorDefault": "Kolor palety"
+    "moneyColorDefault": "Kolor palety",
+    "darkFrom": "Ciemny od",
+    "darkTo": "Ciemny do"
   },
   "ai": {
     "view": {

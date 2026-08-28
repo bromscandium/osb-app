@@ -1,6 +1,8 @@
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { OptionList } from '@/components/choice/OptionList';
+import { TimeField } from '@/components/fields/TimeField';
 import { Section } from '@/components/rows/Section';
 import { useResolvedScheme } from '@/lib/theme';
 import {
@@ -9,14 +11,20 @@ import {
   surfaceModes,
 } from '@/lib/theme/palettes';
 import { themeModes, useAppearanceStore } from '@/store/appearance';
+import {
+  asClock,
+  minutesOf,
+} from '@/features/appearance/domain/theme-schedule';
 import { AccentGrid } from './AccentGrid';
 
 export const ThemeSections = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const scheme = useResolvedScheme();
 
   const {
     themeMode,
+    darkFrom,
+    darkTo,
     surfaceMode,
     saturation,
     colorVision,
@@ -25,6 +33,7 @@ export const ThemeSections = () => {
     customSaturation,
     customLightness,
     setThemeMode,
+    setDarkWindow,
     setSurfaceMode,
     setSaturation,
     setColorVision,
@@ -44,6 +53,34 @@ export const ThemeSections = () => {
             label: t(`appearance.theme.${mode}`),
           }))}
         />
+
+        {themeMode === 'schedule' ? (
+          <View className="gap-3 py-2">
+            <TimeField
+              label={t('appearance.darkFrom')}
+              value={asClock(darkFrom)}
+              locale={i18n.language}
+              nowLabel={t('common.now')}
+              closeLabel={t('common.close')}
+              saveLabel={t('common.save')}
+              onChange={(iso) =>
+                void setDarkWindow(minutesOf(new Date(iso)), darkTo)
+              }
+            />
+
+            <TimeField
+              label={t('appearance.darkTo')}
+              value={asClock(darkTo)}
+              locale={i18n.language}
+              nowLabel={t('common.now')}
+              closeLabel={t('common.close')}
+              saveLabel={t('common.save')}
+              onChange={(iso) =>
+                void setDarkWindow(darkFrom, minutesOf(new Date(iso)))
+              }
+            />
+          </View>
+        ) : null}
       </Section>
 
       <Section
