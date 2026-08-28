@@ -16,6 +16,7 @@ import {
   remainingLockout,
 } from '../domain/policy';
 import { getInitialURL } from 'expo-linking';
+import { Linking } from 'react-native';
 
 const GRACE_MS = 30_000;
 
@@ -92,6 +93,21 @@ export const useLockState = (): LockState => {
       setLocked(false);
     }
   }, [settings?.biometricsEnabled, t]);
+
+  useEffect(() => {
+    if (!settings?.lockEnabled || !settings.hasSecret || !settings.widgetLock) {
+      return;
+    }
+
+    const watch = Linking.addEventListener('url', ({ url }) => {
+      if (!openedByWidget(url)) return;
+
+      openedInThisRun = false;
+      setLocked(true);
+    });
+
+    return () => watch.remove();
+  }, [settings?.lockEnabled, settings?.hasSecret, settings?.widgetLock]);
 
   useEffect(() => {
     const onChange = (state: AppStateStatus) => {
