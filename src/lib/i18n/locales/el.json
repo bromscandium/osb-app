@@ -1068,7 +1068,8 @@
     "usage_other": "σε {{count}} κινήσεις",
     "orderMost": "Πιο συχνά",
     "orderLeast": "Λιγότερο συχνά",
-    "orderName": "Αλφαβητικά"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Νέο πρόγραμμα",

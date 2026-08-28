@@ -1057,7 +1057,8 @@
     "usage_other": "trong {{count}} giao dịch",
     "orderMost": "Dùng nhiều nhất",
     "orderLeast": "Dùng ít nhất",
-    "orderName": "Theo bảng chữ cái"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Lịch mới",

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { PanResponder, View } from 'react-native';
 
 import { useTheme } from '@/lib/theme';
@@ -33,6 +33,8 @@ export const Slider = ({
 }: Props) => {
   const theme = useTheme();
   const [room, setRoom] = useState(0);
+  const box = useRef<View>(null);
+  const [originX, setOriginX] = useState(0);
   const [dragged, setDragged] = useState<number | null>(null);
 
   const shown = dragged ?? value;
@@ -54,8 +56,10 @@ export const Slider = ({
     onMoveShouldSetPanResponderCapture: () => true,
     onPanResponderTerminationRequest: () => false,
     onShouldBlockNativeResponder: () => true,
-    onPanResponderGrant: (event) => setDragged(at(event.nativeEvent.locationX)),
-    onPanResponderMove: (event) => setDragged(at(event.nativeEvent.locationX)),
+    onPanResponderGrant: (_event, gesture) =>
+      setDragged(at(gesture.x0 - originX)),
+    onPanResponderMove: (_event, gesture) =>
+      setDragged(at(gesture.moveX - originX)),
     onPanResponderRelease: () => {
       if (dragged !== null && dragged !== value) onChange(dragged);
       setDragged(null);
@@ -69,7 +73,11 @@ export const Slider = ({
       accessibilityLabel={label}
       accessibilityValue={{ min, max, now: shown }}
       accessibilityState={{ disabled }}
-      onLayout={(event) => setRoom(event.nativeEvent.layout.width)}
+      ref={box}
+      onLayout={(event) => {
+        setRoom(event.nativeEvent.layout.width);
+        box.current?.measureInWindow(setOriginX);
+      }}
       style={{ height: KNOB, opacity: disabled ? 0.5 : 1 }}
       className="justify-center"
       {...responder.panHandlers}

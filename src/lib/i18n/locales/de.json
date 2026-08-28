@@ -1068,7 +1068,8 @@
     "usage_other": "in {{count}} Buchungen",
     "orderMost": "Häufigste",
     "orderLeast": "Seltenste",
-    "orderName": "A bis Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Neuer Zeitplan",

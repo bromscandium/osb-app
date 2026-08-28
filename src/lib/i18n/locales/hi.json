@@ -1068,7 +1068,8 @@
     "usage_other": "{{count}} लेन-देन में",
     "orderMost": "सर्वाधिक प्रयुक्त",
     "orderLeast": "सबसे कम प्रयुक्त",
-    "orderName": "वर्णक्रम से"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "नई अनुसूची",

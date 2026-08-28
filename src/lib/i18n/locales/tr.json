@@ -1068,7 +1068,8 @@
     "usage_other": "{{count}} işlemde",
     "orderMost": "En çok kullanılan",
     "orderLeast": "En az kullanılan",
-    "orderName": "A'dan Z'ye"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Yeni program",

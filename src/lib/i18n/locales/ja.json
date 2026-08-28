@@ -1057,7 +1057,8 @@
     "usage_other": "{{count}} 件の取引で",
     "orderMost": "よく使う順",
     "orderLeast": "あまり使わない順",
-    "orderName": "五十音順"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "新しい予定",

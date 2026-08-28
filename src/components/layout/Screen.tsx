@@ -23,6 +23,7 @@ interface Props {
   action?: React.ReactNode;
   headerBelow?: React.ReactNode;
   scroll?: boolean;
+  anchored?: boolean;
   padded?: boolean;
   edges?: { top?: boolean; bottom?: boolean };
   className?: string;
@@ -40,6 +41,7 @@ const ScreenBody = ({
   action,
   headerBelow,
   scroll = false,
+  anchored = false,
   padded = true,
   edges,
   className = LAYOUT.screen,
@@ -85,6 +87,9 @@ const ScreenBody = ({
         ref={scroll ? bodyRef : undefined}
         showsVerticalScrollIndicator={false}
         {...(scroll ? { keyboardShouldPersistTaps: 'handled' as const } : {})}
+        {...(scroll && anchored
+          ? { maintainVisibleContentPosition: { minIndexForVisible: 0 } }
+          : {})}
         className={cn('flex-1', scroll ? undefined : inset)}
         contentContainerClassName={scroll ? inset : undefined}
         contentContainerStyle={

@@ -1079,7 +1079,8 @@
     "usage_other": "in {{count}} movimenti",
     "orderMost": "Più usati",
     "orderLeast": "Meno usati",
-    "orderName": "Dalla A alla Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Nuova pianificazione",

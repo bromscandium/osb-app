@@ -1090,7 +1090,8 @@
     "usage_other": "v {{count}} transakciách",
     "orderMost": "Najčastejšie",
     "orderLeast": "Najmenej časté",
-    "orderName": "Podľa abecedy"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Nový rozvrh",

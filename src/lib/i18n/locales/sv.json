@@ -1068,7 +1068,8 @@
     "usage_other": "i {{count}} transaktioner",
     "orderMost": "Vanligast",
     "orderLeast": "Ovanligast",
-    "orderName": "A till Ö"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Nytt schema",

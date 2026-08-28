@@ -1,4 +1,6 @@
 const WORDS = new Set([
+  'A–Z',
+  'Z–A',
   'Account',
   'Achromatopsia',
   'AI',

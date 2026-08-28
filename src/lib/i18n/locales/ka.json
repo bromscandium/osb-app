@@ -1068,7 +1068,8 @@
     "usage_other": "{{count}} ტრანზაქციაში",
     "orderMost": "ყველაზე ხშირი",
     "orderLeast": "ყველაზე იშვიათი",
-    "orderName": "ანბანის მიხედვით"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "ახალი განრიგი",

@@ -97,7 +97,6 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     entries: [
       {
         name: '(help)/faq',
-        href: '/faq',
         labelKey: 'settings.faq',
         icon: 'BookOpen',
       },

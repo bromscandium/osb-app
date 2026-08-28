@@ -1068,7 +1068,8 @@
     "usage_other": "in {{count}} boekingen",
     "orderMost": "Meest gebruikt",
     "orderLeast": "Minst gebruikt",
-    "orderName": "A tot Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Nieuw schema",

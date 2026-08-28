@@ -1090,7 +1090,8 @@
     "usage_other": "у {{count}} транзакції",
     "orderMost": "Найчастіші",
     "orderLeast": "Найрідші",
-    "orderName": "За абеткою"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Новий графік",

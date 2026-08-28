@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 
-import { inOrder } from '@/features/payees/domain/order';
+import {
+  inOrder,
+  namesIn,
+  type PayeeOrder,
+} from '@/features/payees/domain/order';
 
 const rows = [
   { name: 'Silpo', usage: 12 },
@@ -9,8 +13,10 @@ const rows = [
   { name: 'Wine shop', usage: 1 },
 ];
 
-const named = (order: 'most' | 'least' | 'name') =>
-  inOrder(rows, order, 'en').map((row) => row.name);
+const compare = namesIn('en');
+
+const named = (order: PayeeOrder) =>
+  inOrder(rows, order, compare).map((row) => row.name);
 
 describe('putting the items in an order', () => {
   it('leads with the ones used most', () => {
@@ -26,12 +32,24 @@ describe('putting the items in an order', () => {
     expect(named('least').slice(1, 3)).toEqual(['Aroma', 'Silpo']);
   });
 
-  it('sorts by name when that is what was asked', () => {
-    expect(named('name')).toEqual(['Aroma', 'ATB', 'Silpo', 'Wine shop']);
+  it('runs down the alphabet, and back up it', () => {
+    expect(named('az')).toEqual(['Aroma', 'ATB', 'Silpo', 'Wine shop']);
+    expect(named('za')).toEqual(['Wine shop', 'Silpo', 'ATB', 'Aroma']);
   });
 
   it('leaves the list it was given alone', () => {
-    inOrder(rows, 'least', 'en');
+    inOrder(rows, 'least', compare);
     expect(rows[0]?.name).toBe('Silpo');
+  });
+});
+
+describe('comparing names', () => {
+  it('ignores case and accent, so a list reads as one alphabet', () => {
+    expect(compare('aroma', 'Aroma')).toBe(0);
+    expect(compare('ATB', 'aroma')).toBeGreaterThan(0);
+  });
+
+  it('reads a number as a number', () => {
+    expect(compare('Shop 2', 'Shop 10')).toBeLessThan(0);
   });
 });

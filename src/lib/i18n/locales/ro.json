@@ -1079,7 +1079,8 @@
     "usage_other": "în {{count}} de tranzacții",
     "orderMost": "Cele mai folosite",
     "orderLeast": "Cele mai puțin folosite",
-    "orderName": "De la A la Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Programare nouă",

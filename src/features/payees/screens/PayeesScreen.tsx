@@ -8,6 +8,7 @@ import { EntityRow } from '@/components/rows/EntityRow';
 import { Stack } from '@/components/layout/Stack';
 import {
   inOrder,
+  namesIn,
   payeeOrders,
   PAYEE_ORDER_LABELS,
   type PayeeOrder,
@@ -59,6 +60,8 @@ const PayeesScreen = () => {
 
   const { shown, showMore } = useVisibleCount(`${query}|${seen}|${order}`);
 
+  const compare = useMemo(() => namesIn(i18n.language), [i18n.language]);
+
   const rows = useMemo(() => {
     const needle = query.trim().toLowerCase();
 
@@ -83,8 +86,8 @@ const PayeesScreen = () => {
           : true,
       );
 
-    return inOrder(held, order, i18n.language);
-  }, [data, query, seen, order, i18n.language]);
+    return inOrder(held, order, compare);
+  }, [data, query, seen, order, compare]);
 
   const categorySections = useMemo(
     () => [

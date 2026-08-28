@@ -1090,7 +1090,8 @@
     "usage_other": "у {{count}} транзакцыі",
     "orderMost": "Найчасцейшыя",
     "orderLeast": "Найрэдкія",
-    "orderName": "Па алфавіце"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Новы расклад",

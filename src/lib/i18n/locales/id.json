@@ -1057,7 +1057,8 @@
     "usage_other": "dalam {{count}} transaksi",
     "orderMost": "Paling sering",
     "orderLeast": "Paling jarang",
-    "orderName": "A sampai Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A"
   },
   "recurring": {
     "new": "Jadwal baru",
