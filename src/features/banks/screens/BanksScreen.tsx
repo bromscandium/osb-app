@@ -32,7 +32,7 @@ const BanksScreen = () => {
     <DrawerScreen
       scroll
       title={t('tabs.banks')}
-      action={<HelpButton section="notices" from="/banks" />}
+      action={<HelpButton section="notices" />}
     >
       <Stack>
         {OPEN.map((institution) => {

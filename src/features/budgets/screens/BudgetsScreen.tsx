@@ -100,7 +100,7 @@ const BudgetsScreen = () => {
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('budgets'))}
-      action={<HelpButton section="budgets" from="/budgets" />}
+      action={<HelpButton section="budgets" />}
     >
       {shown.length === 0 ? (
         <EmptyState

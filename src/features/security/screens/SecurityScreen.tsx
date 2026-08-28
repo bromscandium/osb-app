@@ -70,7 +70,7 @@ const SecurityScreen = () => {
     <DrawerScreen
       scroll
       title={t('settings.security')}
-      action={<HelpButton section="security" from="/security" />}
+      action={<HelpButton section="security" />}
     >
       <SecretPrompt
         visible={removing}

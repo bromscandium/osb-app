@@ -163,7 +163,7 @@ const TransactionsScreen = () => {
           />
         ) : (
           <View className="flex-row items-center gap-2">
-            <HelpButton section="money" from="/" />
+            <HelpButton section="money" />
 
             <DraftChip
               count={drafts?.[0]?.total ?? 0}

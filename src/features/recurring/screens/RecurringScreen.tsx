@@ -73,7 +73,7 @@ const RecurringScreen = () => {
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('recurring'))}
-      action={<HelpButton section="rhythm" from="/recurring" />}
+      action={<HelpButton section="rhythm" />}
     >
       {rows.length === 0 ? (
         <EmptyState

@@ -108,7 +108,7 @@ const CurrencyScreen = () => {
     <DrawerScreen
       padded={false}
       title={t('currency.title')}
-      action={<HelpButton section="currency" from="/currency" />}
+      action={<HelpButton section="currency" />}
       headerBelow={
         <Segmented
           value={kind}
