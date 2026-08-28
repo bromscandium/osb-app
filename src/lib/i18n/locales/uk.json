@@ -548,8 +548,9 @@
     "moneyColors": "Кольори сум",
     "moneyColorsHint": "Доходи, витрати й перекази. Будь-який можна лишити на кольорі палітри.",
     "moneyColorDefault": "Колір палітри",
-    "darkFrom": "Темна з",
-    "darkTo": "Темна до"
+    "lightDay": "Світла доба",
+    "lightFrom": "Від",
+    "lightTo": "До"
   },
   "ai": {
     "view": {

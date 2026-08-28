@@ -548,8 +548,9 @@
     "moneyColors": "Farby súm",
     "moneyColorsHint": "Príjmy, výdavky a prevody. Ktorúkoľvek možno nechať na farbe palety.",
     "moneyColorDefault": "Farba palety",
-    "darkFrom": "Tmavý od",
-    "darkTo": "Tmavý do"
+    "lightDay": "Denné svetlo",
+    "lightFrom": "Od",
+    "lightTo": "Do"
   },
   "ai": {
     "view": {

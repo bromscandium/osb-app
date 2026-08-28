@@ -10,8 +10,8 @@ export * from './build';
 
 const TICK_MS = 30000;
 
-const useMinuteTick = (running: boolean): number => {
-  const [tick, setTick] = useState(0);
+const useMinuteTick = (running: boolean): void => {
+  const [, setTick] = useState(0);
 
   useEffect(() => {
     if (!running) return;
@@ -26,30 +26,25 @@ const useMinuteTick = (running: boolean): number => {
       woke.remove();
     };
   }, [running]);
-
-  return tick;
 };
 
 export const useResolvedScheme = (): ResolvedScheme => {
   const systemScheme = useColorScheme();
   const themeMode = useAppearanceStore((state) => state.themeMode);
-  const darkFrom = useAppearanceStore((state) => state.darkFrom);
-  const darkTo = useAppearanceStore((state) => state.darkTo);
+  const lightFrom = useAppearanceStore((state) => state.lightFrom);
+  const lightTo = useAppearanceStore((state) => state.lightTo);
 
-  const tick = useMinuteTick(themeMode === 'schedule');
+  useMinuteTick(themeMode === 'schedule');
 
-  return useMemo(() => {
-    if (themeMode === 'schedule') {
-      return darkAt(new Date(), { from: darkFrom, to: darkTo })
-        ? 'dark'
-        : 'light';
-    }
+  if (themeMode === 'schedule') {
+    return darkAt(new Date(), { from: lightFrom, to: lightTo })
+      ? 'dark'
+      : 'light';
+  }
 
-    if (themeMode === 'system')
-      return systemScheme === 'dark' ? 'dark' : 'light';
+  if (themeMode === 'system') return systemScheme === 'dark' ? 'dark' : 'light';
 
-    return themeMode;
-  }, [themeMode, systemScheme, darkFrom, darkTo, tick]);
+  return themeMode;
 };
 
 export const useTheme = (): Palette => {

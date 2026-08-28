@@ -533,8 +533,9 @@
     "moneyColors": "금액 색상",
     "moneyColorsHint": "수입, 지출, 이체. 각각 팔레트 색을 그대로 둘 수 있습니다.",
     "moneyColorDefault": "팔레트 색",
-    "darkFrom": "다크 시작",
-    "darkTo": "다크 종료"
+    "lightDay": "낮 시간",
+    "lightFrom": "시작",
+    "lightTo": "종료"
   },
   "ai": {
     "view": {

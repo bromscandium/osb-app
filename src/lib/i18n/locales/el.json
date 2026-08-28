@@ -538,8 +538,9 @@
     "moneyColors": "Χρώματα ποσών",
     "moneyColorsHint": "Έσοδα, έξοδα και μεταφορές. Καθένα μπορεί να μείνει στο χρώμα της παλέτας.",
     "moneyColorDefault": "Χρώμα παλέτας",
-    "darkFrom": "Σκούρο από",
-    "darkTo": "Σκούρο έως"
+    "lightDay": "Φως ημέρας",
+    "lightFrom": "Από",
+    "lightTo": "Έως"
   },
   "ai": {
     "view": {

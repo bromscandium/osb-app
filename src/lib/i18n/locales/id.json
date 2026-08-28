@@ -533,8 +533,9 @@
     "moneyColors": "Warna jumlah",
     "moneyColorsHint": "Pemasukan, pengeluaran, dan transfer. Salah satunya bisa tetap warna palet.",
     "moneyColorDefault": "Warna palet",
-    "darkFrom": "Gelap dari",
-    "darkTo": "Gelap sampai"
+    "lightDay": "Waktu terang",
+    "lightFrom": "Dari",
+    "lightTo": "Sampai"
   },
   "ai": {
     "view": {

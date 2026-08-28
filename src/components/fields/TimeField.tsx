@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
+import { Wheel, WHEEL_HEIGHT } from '@/components/fields/Wheel';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
@@ -73,29 +74,12 @@ export const TimeField = ({
     label: (entry: T) => string,
     onPick: (entry: T) => void,
   ) => (
-    <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
-      {values.map((entry, at) => {
-        const active = isActive(entry);
-
-        return (
-          <Pressable
-            key={at}
-            accessibilityRole="button"
-            accessibilityLabel={label(entry)}
-            accessibilityState={{ selected: active }}
-            onPress={() => onPick(entry)}
-            className={cn(
-              'items-center rounded-lg py-2 active:opacity-70',
-              active && 'bg-secondary',
-            )}
-          >
-            <Text variant="label" tone={active ? 'primary' : 'default'}>
-              {label(entry)}
-            </Text>
-          </Pressable>
-        );
-      })}
-    </ScrollView>
+    <Wheel
+      values={values}
+      index={Math.max(0, values.findIndex(isActive))}
+      label={label}
+      onPick={onPick}
+    />
   );
 
   return (
@@ -123,7 +107,10 @@ export const TimeField = ({
           {formatTime(chosen, locale, { clock, timeZone })}
         </Text>
 
-        <View className={cn('h-64 flex-row', LAYOUT.inlineGap)}>
+        <View
+          style={{ height: WHEEL_HEIGHT }}
+          className={cn('flex-row', LAYOUT.inlineGap)}
+        >
           {twelve
             ? column(
                 HOURS_12,

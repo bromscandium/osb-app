@@ -538,8 +538,9 @@
     "moneyColors": "Összegek színei",
     "moneyColorsHint": "Bevételek, kiadások és átvezetések. Bármelyik maradhat a paletta színén.",
     "moneyColorDefault": "Paletta színe",
-    "darkFrom": "Sötét ettől",
-    "darkTo": "Sötét eddig"
+    "lightDay": "Nappal",
+    "lightFrom": "Ettől",
+    "lightTo": "Eddig"
   },
   "ai": {
     "view": {

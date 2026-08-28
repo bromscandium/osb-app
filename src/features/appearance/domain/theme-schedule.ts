@@ -1,9 +1,9 @@
-export interface DarkWindow {
+export interface LightWindow {
   from: number;
   to: number;
 }
 
-export const DEFAULT_DARK_WINDOW: DarkWindow = { from: 20 * 60, to: 7 * 60 };
+export const DEFAULT_LIGHT_WINDOW: LightWindow = { from: 7 * 60, to: 20 * 60 };
 
 const DAY = 24 * 60;
 
@@ -21,13 +21,13 @@ export const readMinutes = (
   return Number.isFinite(held) && held >= 0 && held < DAY ? held : fallback;
 };
 
-export const darkAt = (at: Date, window: DarkWindow): boolean => {
+export const darkAt = (at: Date, window: LightWindow): boolean => {
   const now = minutesOf(at);
 
   if (window.from === window.to) return false;
-  if (window.from < window.to) return now >= window.from && now < window.to;
+  if (window.from < window.to) return now < window.from || now >= window.to;
 
-  return now >= window.from || now < window.to;
+  return now >= window.to && now < window.from;
 };
 
 export const asClock = (minutes: number): string => {

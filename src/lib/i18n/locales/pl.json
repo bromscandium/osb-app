@@ -548,8 +548,9 @@
     "moneyColors": "Kolory kwot",
     "moneyColorsHint": "Przychody, wydatki i przelewy. Każdy może zostać w kolorze palety.",
     "moneyColorDefault": "Kolor palety",
-    "darkFrom": "Ciemny od",
-    "darkTo": "Ciemny do"
+    "lightDay": "Dzień",
+    "lightFrom": "Od",
+    "lightTo": "Do"
   },
   "ai": {
     "view": {

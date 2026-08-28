@@ -543,8 +543,9 @@
     "moneyColors": "Cores dos valores",
     "moneyColorsHint": "Receitas, despesas e transferências. Qualquer uma pode ficar na cor da paleta.",
     "moneyColorDefault": "Cor da paleta",
-    "darkFrom": "Escuro a partir de",
-    "darkTo": "Escuro até"
+    "lightDay": "Luz do dia",
+    "lightFrom": "De",
+    "lightTo": "Até"
   },
   "ai": {
     "view": {

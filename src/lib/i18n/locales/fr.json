@@ -543,8 +543,9 @@
     "moneyColors": "Couleurs des montants",
     "moneyColorsHint": "Revenus, dépenses et virements. Chacun peut garder la couleur de la palette.",
     "moneyColorDefault": "Couleur de la palette",
-    "darkFrom": "Sombre à partir de",
-    "darkTo": "Sombre jusqu'à"
+    "lightDay": "Jour",
+    "lightFrom": "De",
+    "lightTo": "À"
   },
   "ai": {
     "view": {

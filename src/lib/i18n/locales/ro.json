@@ -543,8 +543,9 @@
     "moneyColors": "Culorile sumelor",
     "moneyColorsHint": "Venituri, cheltuieli și transferuri. Oricare poate rămâne pe culoarea paletei.",
     "moneyColorDefault": "Culoarea paletei",
-    "darkFrom": "Întunecat de la",
-    "darkTo": "Întunecat până la"
+    "lightDay": "Lumina zilei",
+    "lightFrom": "De la",
+    "lightTo": "Până la"
   },
   "ai": {
     "view": {

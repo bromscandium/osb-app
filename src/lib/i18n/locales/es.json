@@ -543,8 +543,9 @@
     "moneyColors": "Colores de importes",
     "moneyColorsHint": "Ingresos, gastos y transferencias. Cualquiera puede quedarse con el color de la paleta.",
     "moneyColorDefault": "Color de la paleta",
-    "darkFrom": "Oscuro desde",
-    "darkTo": "Oscuro hasta"
+    "lightDay": "Luz del día",
+    "lightFrom": "Desde",
+    "lightTo": "Hasta"
   },
   "ai": {
     "view": {

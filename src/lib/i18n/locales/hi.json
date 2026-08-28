@@ -538,8 +538,9 @@
     "moneyColors": "राशि के रंग",
     "moneyColorsHint": "आय, व्यय और स्थानांतरण. किसी को भी पैलेट के रंग पर छोड़ा जा सकता है.",
     "moneyColorDefault": "पैलेट का रंग",
-    "darkFrom": "डार्क शुरू",
-    "darkTo": "डार्क अंत"
+    "lightDay": "दिन का उजाला",
+    "lightFrom": "से",
+    "lightTo": "तक"
   },
   "ai": {
     "view": {

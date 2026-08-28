@@ -543,8 +543,9 @@
     "moneyColors": "Colori degli importi",
     "moneyColorsHint": "Entrate, uscite e trasferimenti. Ognuno può restare sul colore della palette.",
     "moneyColorDefault": "Colore della palette",
-    "darkFrom": "Scuro dalle",
-    "darkTo": "Scuro fino alle"
+    "lightDay": "Luce del giorno",
+    "lightFrom": "Dalle",
+    "lightTo": "Alle"
   },
   "ai": {
     "view": {

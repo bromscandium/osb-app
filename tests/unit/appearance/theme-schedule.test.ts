@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
 import {
-  DEFAULT_DARK_WINDOW,
+  DEFAULT_LIGHT_WINDOW,
   darkAt,
   minutesOf,
   readMinutes,
@@ -9,30 +9,31 @@ import {
 
 const at = (hour: number, minute = 0) => new Date(2026, 7, 28, hour, minute);
 
-describe('a dark window that crosses midnight', () => {
-  it('is dark in the evening and the small hours', () => {
-    expect(darkAt(at(21), DEFAULT_DARK_WINDOW)).toBe(true);
-    expect(darkAt(at(3), DEFAULT_DARK_WINDOW)).toBe(true);
-  });
-
+describe('a daylight window inside one day', () => {
   it('is light through the day', () => {
-    expect(darkAt(at(9), DEFAULT_DARK_WINDOW)).toBe(false);
-    expect(darkAt(at(19, 59), DEFAULT_DARK_WINDOW)).toBe(false);
+    expect(darkAt(at(9), DEFAULT_LIGHT_WINDOW)).toBe(false);
+    expect(darkAt(at(19, 59), DEFAULT_LIGHT_WINDOW)).toBe(false);
   });
 
-  it('turns at the minute it is told to, and back at the other end', () => {
-    expect(darkAt(at(20), DEFAULT_DARK_WINDOW)).toBe(true);
-    expect(darkAt(at(7), DEFAULT_DARK_WINDOW)).toBe(false);
+  it('is dark in the evening and the small hours', () => {
+    expect(darkAt(at(21), DEFAULT_LIGHT_WINDOW)).toBe(true);
+    expect(darkAt(at(3), DEFAULT_LIGHT_WINDOW)).toBe(true);
+  });
+
+  it('turns at the minute it is told to, at both ends', () => {
+    expect(darkAt(at(7), DEFAULT_LIGHT_WINDOW)).toBe(false);
+    expect(darkAt(at(6, 59), DEFAULT_LIGHT_WINDOW)).toBe(true);
+    expect(darkAt(at(20), DEFAULT_LIGHT_WINDOW)).toBe(true);
   });
 });
 
-describe('a dark window inside one day', () => {
-  const siesta = { from: 13 * 60, to: 15 * 60 };
+describe('a daylight window that crosses midnight', () => {
+  const nightShift = { from: 22 * 60, to: 5 * 60 };
 
-  it('holds only between its ends', () => {
-    expect(darkAt(at(14), siesta)).toBe(true);
-    expect(darkAt(at(12, 59), siesta)).toBe(false);
-    expect(darkAt(at(15), siesta)).toBe(false);
+  it('is light across midnight and dark through the day', () => {
+    expect(darkAt(at(23), nightShift)).toBe(false);
+    expect(darkAt(at(2), nightShift)).toBe(false);
+    expect(darkAt(at(12), nightShift)).toBe(true);
   });
 });
 
@@ -59,6 +60,6 @@ describe('reading a stored time', () => {
   });
 
   it('counts a clock the same way it stores one', () => {
-    expect(minutesOf(at(20, 30))).toBe(DEFAULT_DARK_WINDOW.from + 30);
+    expect(minutesOf(at(7, 30))).toBe(DEFAULT_LIGHT_WINDOW.from + 30);
   });
 });

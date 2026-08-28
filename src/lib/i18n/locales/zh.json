@@ -533,8 +533,9 @@
     "moneyColors": "金额颜色",
     "moneyColorsHint": "收入、支出和转账。任意一项都可以保留调色板的颜色。",
     "moneyColorDefault": "调色板颜色",
-    "darkFrom": "深色开始",
-    "darkTo": "深色结束"
+    "lightDay": "白天",
+    "lightFrom": "开始",
+    "lightTo": "结束"
   },
   "ai": {
     "view": {

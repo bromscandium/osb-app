@@ -533,8 +533,9 @@
     "moneyColors": "Màu số tiền",
     "moneyColorsHint": "Thu, chi và chuyển khoản. Mỗi loại có thể giữ màu của bảng màu.",
     "moneyColorDefault": "Màu bảng màu",
-    "darkFrom": "Tối từ",
-    "darkTo": "Tối đến"
+    "lightDay": "Ban ngày",
+    "lightFrom": "Từ",
+    "lightTo": "Đến"
   },
   "ai": {
     "view": {

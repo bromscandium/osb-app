@@ -538,8 +538,9 @@
     "moneyColors": "თანხების ფერები",
     "moneyColorsHint": "შემოსავალი, ხარჯი და გადარიცხვა. ნებისმიერი მათგანი პალიტრის ფერზე დატოვეთ.",
     "moneyColorDefault": "პალიტრის ფერი",
-    "darkFrom": "მუქი დან",
-    "darkTo": "მუქი მდე"
+    "lightDay": "დღის სინათლე",
+    "lightFrom": "დან",
+    "lightTo": "მდე"
   },
   "ai": {
     "view": {

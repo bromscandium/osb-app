@@ -538,8 +538,9 @@
     "moneyColors": "Färger på belopp",
     "moneyColorsHint": "Inkomster, utgifter och överföringar. Var och en kan behålla palettens färg.",
     "moneyColorDefault": "Palettens färg",
-    "darkFrom": "Mörkt från",
-    "darkTo": "Mörkt till"
+    "lightDay": "Dagsljus",
+    "lightFrom": "Från",
+    "lightTo": "Till"
   },
   "ai": {
     "view": {

@@ -538,8 +538,9 @@
     "moneyColors": "Amount colours",
     "moneyColorsHint": "Income, expenses and transfers. Leave any of them on the palette's own colour.",
     "moneyColorDefault": "Palette colour",
-    "darkFrom": "Dark from",
-    "darkTo": "Dark until"
+    "lightDay": "Daylight",
+    "lightFrom": "From",
+    "lightTo": "Until"
   },
   "ai": {
     "view": {

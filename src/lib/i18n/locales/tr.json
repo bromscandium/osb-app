@@ -538,8 +538,9 @@
     "moneyColors": "Tutar renkleri",
     "moneyColorsHint": "Gelir, gider ve transferler. Herhangi biri palet renginde kalabilir.",
     "moneyColorDefault": "Palet rengi",
-    "darkFrom": "Koyu başlangıç",
-    "darkTo": "Koyu bitiş"
+    "lightDay": "Gündüz",
+    "lightFrom": "Başlangıç",
+    "lightTo": "Bitiş"
   },
   "ai": {
     "view": {

@@ -538,8 +538,9 @@
     "moneyColors": "Kleuren van bedragen",
     "moneyColorsHint": "Inkomsten, uitgaven en overboekingen. Elk mag de paletkleur houden.",
     "moneyColorDefault": "Paletkleur",
-    "darkFrom": "Donker vanaf",
-    "darkTo": "Donker tot"
+    "lightDay": "Daglicht",
+    "lightFrom": "Van",
+    "lightTo": "Tot"
   },
   "ai": {
     "view": {
