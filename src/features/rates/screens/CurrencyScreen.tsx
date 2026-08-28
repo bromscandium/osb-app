@@ -122,6 +122,9 @@ const CurrencyScreen = () => {
     >
       <ScreenList
         data={listed.slice(0, shown)}
+        contentContainerStyle={
+          listed.length === 0 ? { flexGrow: 1 } : undefined
+        }
         keyExtractor={(item) => item.code}
         initialNumToRender={12}
         maxToRenderPerBatch={12}
