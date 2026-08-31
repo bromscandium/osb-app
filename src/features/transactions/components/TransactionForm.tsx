@@ -50,6 +50,8 @@ import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { sameParts, sameValues } from '@/features/transactions/domain/dirty';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { rateBetween } from '@/features/rates/domain/api';
+import { asOneChange } from '@/lib/db/changes';
+import { Saving } from '@/components/feedback/Saving';
 import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
 
@@ -143,6 +145,7 @@ export const TransactionForm = ({
   const [pristine] = useState(() => ({ form: initial, split, parts }));
   const { height: keyboardHeight } = useKeyboardLift(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
   const [touchedCurrency, setTouchedCurrency] = useState(false);
 
   const parsedAmount = toMicros(
@@ -274,6 +277,8 @@ export const TransactionForm = ({
   }, [seeded, startsFromLast, prefs, past]);
 
   const submit = async (asStatus?: TransactionStatus) => {
+    if (saving) return;
+
     const amount = parseAmountInput(form.amount);
 
     if (amount === null || amount < 0) {
@@ -346,16 +351,33 @@ export const TransactionForm = ({
         return;
       }
 
-      await onSubmitSplit(
-        values,
-        form.payeeName || null,
-        chosen,
-        asStatus ?? form.status,
-      );
+      setSaving(true);
+
+      try {
+        await asOneChange(() =>
+          onSubmitSplit(
+            values,
+            form.payeeName || null,
+            chosen,
+            asStatus ?? form.status,
+          ),
+        );
+      } finally {
+        setSaving(false);
+      }
+
       return;
     }
 
-    await onSubmit(values, form.payeeName || null, asStatus ?? form.status);
+    setSaving(true);
+
+    try {
+      await asOneChange(() =>
+        onSubmit(values, form.payeeName || null, asStatus ?? form.status),
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   onDirtyChange?.(
@@ -386,6 +408,8 @@ export const TransactionForm = ({
 
   return (
     <Stack>
+      <Saving visible={saving} />
+
       <Segmented
         value={form.type}
         onChange={(value) => {

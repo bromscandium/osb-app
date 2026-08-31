@@ -26,6 +26,7 @@ import {
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
 import { useLiveData } from '@/hooks/useLiveData';
+import { asOneChange } from '@/lib/db/changes';
 import { useTransactionPage } from '../hooks/useTransactionPage';
 import { SelectionActions, SelectionCount } from '../components/Selection';
 import { choosing, isChosen, toggled, withAll } from '../domain/selection';
@@ -67,7 +68,9 @@ const TransactionsScreen = () => {
     setWorking(true);
 
     try {
-      for (const id of chosen) await task(id);
+      await asOneChange(async () => {
+        for (const id of chosen) await task(id);
+      });
 
       toast(done, 'success');
       setChosen([]);

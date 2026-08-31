@@ -28,6 +28,7 @@ const VISIBLE_FOR = 2600;
 const HEADER_CENTRE = 38;
 const TOAST_HEIGHT = 38;
 const LEAVE_IN = 200;
+const ARRIVES_FROM = 16;
 
 const TONE_COLOURS: Record<ToastTone, (palette: Palette) => string> = {
   success: (palette) => palette.income,
@@ -86,14 +87,14 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
             opacity: progress,
             transform: [
               {
-                translateX: progress.interpolate({
+                translateY: progress.interpolate({
                   inputRange: [0, 1],
-                  outputRange: [48, 0],
+                  outputRange: [-(TOAST_HEIGHT + ARRIVES_FROM), 0],
                 }),
               },
             ],
           }}
-          className={cn('items-end', LAYOUT.screenX)}
+          className={cn('items-center', LAYOUT.screenX)}
         >
           <View
             className="max-w-full rounded-2xl border bg-card px-4 py-2.5"

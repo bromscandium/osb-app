@@ -29,6 +29,9 @@ export const TransactionItemField = ({
 }: Props) => {
   const { t, i18n } = useTranslation();
   const [focused, setFocused] = useState(false);
+  const [taken, setTaken] = useState<string | null>(null);
+
+  const showing = focused && taken !== value && suggestions.length > 0;
 
   return (
     <View className="gap-1" style={{ zIndex: 20, elevation: 20 }}>
@@ -45,7 +48,7 @@ export const TransactionItemField = ({
         error={error}
       />
 
-      {focused && suggestions.length > 0 ? (
+      {showing ? (
         <View style={{ zIndex: 20 }}>
           <ScrollArea
             style={{
@@ -62,7 +65,10 @@ export const TransactionItemField = ({
               <Pressable
                 key={suggestion.name}
                 accessibilityRole="button"
-                onPress={() => onSuggestion?.(suggestion)}
+                onPress={() => {
+                  setTaken(suggestion.name);
+                  onSuggestion?.(suggestion);
+                }}
                 className={`flex-row items-center justify-between gap-3 px-3 py-3 active:opacity-70 ${
                   at === 0 ? '' : 'border-t border-border'
                 }`}
