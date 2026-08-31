@@ -1096,7 +1096,8 @@
     "orderMost": "Najčastejšie",
     "orderLeast": "Najmenej časté",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Aspoň tolko"
   },
   "recurring": {
     "new": "Nový rozvrh",

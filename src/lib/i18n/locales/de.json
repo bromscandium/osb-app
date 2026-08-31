@@ -1072,7 +1072,8 @@
     "orderMost": "Häufigste",
     "orderLeast": "Seltenste",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Mindestens so viele"
   },
   "recurring": {
     "new": "Neuer Zeitplan",

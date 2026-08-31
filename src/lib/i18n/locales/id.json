@@ -1060,7 +1060,8 @@
     "orderMost": "Paling sering",
     "orderLeast": "Paling jarang",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Setidaknya sebanyak ini"
   },
   "recurring": {
     "new": "Jadwal baru",

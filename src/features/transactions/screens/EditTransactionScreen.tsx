@@ -324,7 +324,7 @@ const EditTransactionScreen = () => {
 
           await watchBudgets();
           toast(t('transactions.updated'), 'success');
-          router.replace({
+          router.dismissTo({
             pathname: '/transaction/[id]',
             params: { id: data.id },
           });
@@ -341,7 +341,7 @@ const EditTransactionScreen = () => {
           await watchBudgets();
           await setTransactionTags(data.id, tagIds);
           toast(t('transactions.updated'), 'success');
-          router.replace({
+          router.dismissTo({
             pathname: '/transaction/[id]',
             params: { id: data.id },
           });

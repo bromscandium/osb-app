@@ -5,21 +5,16 @@ import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EntityRow } from '@/components/rows/EntityRow';
-import { Stack } from '@/components/layout/Stack';
+import { namesIn } from '@/features/payees/domain/order';
 import {
-  inOrder,
-  namesIn,
-  payeeOrders,
-  PAYEE_ORDER_LABELS,
-  type PayeeOrder,
-} from '@/features/payees/domain/order';
+  activePayeeFilterCount,
+  emptyPayeeFilter,
+  keptPayees,
+  type PayeeFilter,
+} from '@/features/payees/domain/filter';
+import { PayeeFilterSheet } from '../components/PayeeFilterSheet';
 import { EmptyState } from '@/components/states/EmptyState';
 import { SearchBar } from '@/components/choice/SearchBar';
-import { Segmented } from '@/components/choice/Segmented';
-import {
-  SECTION_KINDS,
-  type SectionKind,
-} from '@/features/transactions/domain/kind-sections';
 import { categoryLabel } from '@/features/categories/domain/system';
 import { categoryPickerSections as toCategorySections } from '@/features/categories/domain/tree';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -52,42 +47,22 @@ const PayeesScreen = () => {
   );
 
   const [query, setQuery] = useState('');
-  const [seen, setSeen] = useState<SectionKind>('expense');
+  const [filter, setFilter] = useState<PayeeFilter>(emptyPayeeFilter);
+  const [filtering, setFiltering] = useState(false);
   const [draft, setDraft] = useState<PayeeDraft | null>(null);
   const [error, setError] = useState('');
   const [kind, setKind] = useState<CategoryKind>('expense');
-  const [order, setOrder] = useState<PayeeOrder>('most');
 
-  const { shown, showMore } = useVisibleCount(`${query}|${seen}|${order}`);
+  const { shown, showMore } = useVisibleCount(
+    `${query}|${filter.kind}|${filter.order}|${String(filter.atLeast)}`,
+  );
 
   const compare = useMemo(() => namesIn(i18n.language), [i18n.language]);
 
-  const rows = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-
-    const used = (row: {
-      expenseUsage: number;
-      incomeUsage: number;
-      transferUsage: number;
-    }) =>
-      seen === 'income'
-        ? row.incomeUsage > 0
-        : seen === 'transfer'
-          ? row.transferUsage > 0
-          : row.expenseUsage > 0;
-
-    const held = (data ?? [])
-      .filter((row) => row.usage === 0 || used(row))
-      .filter((row) =>
-        needle
-          ? `${row.name} ${row.defaultCategoryName ?? ''}`
-              .toLowerCase()
-              .includes(needle)
-          : true,
-      );
-
-    return inOrder(held, order, compare);
-  }, [data, query, seen, order, compare]);
+  const rows = useMemo(
+    () => keptPayees(data ?? [], filter, query, compare),
+    [data, filter, query, compare],
+  );
 
   const categorySections = useMemo(
     () => [
@@ -136,31 +111,7 @@ const PayeesScreen = () => {
   };
 
   return (
-    <DrawerScreen
-      padded={false}
-      title={t('settings.payees')}
-      headerBelow={
-        <Stack gap="inline">
-          <Segmented
-            value={seen}
-            onChange={setSeen}
-            options={SECTION_KINDS.map((kind) => ({
-              value: kind,
-              label: t(`transactions.type.${kind}`),
-            }))}
-          />
-
-          <Segmented
-            value={order}
-            onChange={setOrder}
-            options={payeeOrders.map((value) => ({
-              value,
-              label: t(PAYEE_ORDER_LABELS[value]),
-            }))}
-          />
-        </Stack>
-      }
-    >
+    <DrawerScreen padded={false} title={t('settings.payees')}>
       {rows.length === 0 ? (
         <EmptyState
           icon="Users"
@@ -209,11 +160,21 @@ const PayeesScreen = () => {
         placeholder={t('common.search')}
         clearLabel={t('common.close')}
         createLabel={t('payees.new')}
+        filterCount={activePayeeFilterCount(filter)}
+        filterLabel={t('transactions.filters')}
+        onOpenFilters={() => setFiltering(true)}
         onChange={setQuery}
         onCreate={() => {
           setError('');
           setDraft(emptyPayeeDraft());
         }}
+      />
+
+      <PayeeFilterSheet
+        visible={filtering}
+        filter={filter}
+        onChange={setFilter}
+        onClose={() => setFiltering(false)}
       />
 
       <PayeeEditor

@@ -1072,7 +1072,8 @@
     "orderMost": "Most used",
     "orderLeast": "Least used",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "At least this many"
   },
   "recurring": {
     "new": "New schedule",

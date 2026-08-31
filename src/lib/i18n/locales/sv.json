@@ -1072,7 +1072,8 @@
     "orderMost": "Vanligast",
     "orderLeast": "Ovanligast",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Minst så många"
   },
   "recurring": {
     "new": "Nytt schema",

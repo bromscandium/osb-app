@@ -1060,7 +1060,8 @@
     "orderMost": "最常用",
     "orderLeast": "最少用",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "至少这么多"
   },
   "recurring": {
     "new": "新建计划",

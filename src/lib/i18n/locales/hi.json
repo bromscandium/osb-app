@@ -1072,7 +1072,8 @@
     "orderMost": "सर्वाधिक प्रयुक्त",
     "orderLeast": "सबसे कम प्रयुक्त",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "कम से कम इतने"
   },
   "recurring": {
     "new": "नई अनुसूची",

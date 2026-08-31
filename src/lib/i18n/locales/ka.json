@@ -1072,7 +1072,8 @@
     "orderMost": "ყველაზე ხშირი",
     "orderLeast": "ყველაზე იშვიათი",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "სულ მცირე ამდენი"
   },
   "recurring": {
     "new": "ახალი განრიგი",

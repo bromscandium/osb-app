@@ -1096,7 +1096,8 @@
     "orderMost": "Найчастіші",
     "orderLeast": "Найрідші",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Не менше ніж"
   },
   "recurring": {
     "new": "Новий графік",

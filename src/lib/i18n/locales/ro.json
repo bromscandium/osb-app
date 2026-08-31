@@ -1084,7 +1084,8 @@
     "orderMost": "Cele mai folosite",
     "orderLeast": "Cele mai puțin folosite",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Cel puțin atâtea"
   },
   "recurring": {
     "new": "Programare nouă",

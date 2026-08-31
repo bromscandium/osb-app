@@ -1060,7 +1060,8 @@
     "orderMost": "よく使う順",
     "orderLeast": "あまり使わない順",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "最低件数"
   },
   "recurring": {
     "new": "新しい予定",

@@ -1096,7 +1096,8 @@
     "orderMost": "Najczęstsze",
     "orderLeast": "Najrzadsze",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Nie mniej niż"
   },
   "recurring": {
     "new": "Nowy harmonogram",

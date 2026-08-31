@@ -1072,7 +1072,8 @@
     "orderMost": "En çok kullanılan",
     "orderLeast": "En az kullanılan",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "En az bu kadar"
   },
   "recurring": {
     "new": "Yeni program",

@@ -1084,7 +1084,8 @@
     "orderMost": "Mais usados",
     "orderLeast": "Menos usados",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Pelo menos esta quantidade"
   },
   "recurring": {
     "new": "Novo agendamento",

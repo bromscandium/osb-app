@@ -1072,7 +1072,8 @@
     "orderMost": "Leggyakoribb",
     "orderLeast": "Legritkább",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Legalább ennyi"
   },
   "recurring": {
     "new": "Új ütemezés",

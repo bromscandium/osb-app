@@ -1072,7 +1072,8 @@
     "orderMost": "Meest gebruikt",
     "orderLeast": "Minst gebruikt",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Minstens zoveel"
   },
   "recurring": {
     "new": "Nieuw schema",

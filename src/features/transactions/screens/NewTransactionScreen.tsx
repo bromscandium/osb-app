@@ -149,7 +149,7 @@ const NewTransactionScreen = () => {
       return;
     }
 
-    router.replace('/');
+    router.dismissTo('/');
   };
 
   return (

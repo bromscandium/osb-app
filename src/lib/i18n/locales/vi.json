@@ -1060,7 +1060,8 @@
     "orderMost": "Dùng nhiều nhất",
     "orderLeast": "Dùng ít nhất",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Ít nhất bấy nhiêu"
   },
   "recurring": {
     "new": "Lịch mới",

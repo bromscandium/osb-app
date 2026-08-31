@@ -1084,7 +1084,8 @@
     "orderMost": "Più usati",
     "orderLeast": "Meno usati",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Almeno questo numero"
   },
   "recurring": {
     "new": "Nuova pianificazione",

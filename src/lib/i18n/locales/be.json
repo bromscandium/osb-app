@@ -1096,7 +1096,8 @@
     "orderMost": "Найчасцейшыя",
     "orderLeast": "Найрэдкія",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Не менш чым"
   },
   "recurring": {
     "new": "Новы расклад",

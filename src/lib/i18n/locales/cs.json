@@ -1096,7 +1096,8 @@
     "orderMost": "Nejčastější",
     "orderLeast": "Nejméně časté",
     "orderAz": "A–Z",
-    "orderZa": "Z–A"
+    "orderZa": "Z–A",
+    "atLeast": "Alespoň tolik"
   },
   "recurring": {
     "new": "Nový rozvrh",
