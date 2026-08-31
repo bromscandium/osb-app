@@ -78,7 +78,11 @@ const TransactionRowView = ({
         <EntityBadge
           name={row.categoryName ?? row.payeeName ?? row.accountName ?? '—'}
           icon={asIconName(row.categoryIcon ?? null)}
-          color={row.categoryColor ?? null}
+          color={
+            pending === 'draft'
+              ? theme.mutedForeground
+              : (row.categoryColor ?? null)
+          }
           fallback={badgeFallbackFor(row.type)}
           size={32}
         />

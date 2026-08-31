@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { BackHandler, type NativeEventSubscription } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -27,6 +28,8 @@ export const useBackBehaviour = (
     let subscription: NativeEventSubscription | null = null;
 
     const press = () => {
+      if (!open.current && router.canGoBack()) return false;
+
       const outcome = backOutcome({
         drawerOpen: open.current,
         atHome,
