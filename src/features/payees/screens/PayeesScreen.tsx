@@ -5,11 +5,9 @@ import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EntityRow } from '@/components/rows/EntityRow';
-import { namesIn } from '@/features/payees/domain/order';
 import {
   activePayeeFilterCount,
   emptyPayeeFilter,
-  keptPayees,
   type PayeeFilter,
 } from '@/features/payees/domain/filter';
 import { PayeeFilterSheet } from '../components/PayeeFilterSheet';
@@ -26,7 +24,7 @@ import {
   createPayee,
   payeeNamed,
   deletePayee,
-  payeeListQuery,
+  payeePageQuery,
   restorePayee,
   updatePayee,
 } from '@/lib/db/repositories/payees';
@@ -34,12 +32,7 @@ import { PayeeEditor } from '../components/PayeeEditor';
 import { emptyPayeeDraft, NO_CATEGORY, type PayeeDraft } from '../domain/draft';
 
 const PayeesScreen = () => {
-  const { t, i18n } = useTranslation();
-
-  const { data } = useLiveData(
-    () => payeeListQuery(),
-    ['payees', 'transactions', 'categories'],
-  );
+  const { t } = useTranslation();
 
   const { data: categoryRows } = useLiveData(
     () => categoryListQuery(),
@@ -53,16 +46,18 @@ const PayeesScreen = () => {
   const [error, setError] = useState('');
   const [kind, setKind] = useState<CategoryKind>('expense');
 
-  const { shown, showMore } = useVisibleCount(
-    `${query}|${filter.kind}|${filter.order}|${String(filter.atLeast)}`,
+  const narrowing = `${query}|${filter.kind}|${filter.order}|${String(filter.atLeast)}`;
+  const { shown, showMore } = useVisibleCount(narrowing);
+
+  const { data } = useLiveData(
+    () => payeePageQuery(filter, query, shown + 1),
+    ['payees', 'transactions', 'categories'],
+    [narrowing, shown],
   );
 
-  const compare = useMemo(() => namesIn(i18n.language), [i18n.language]);
-
-  const rows = useMemo(
-    () => keptPayees(data ?? [], filter, query, compare),
-    [data, filter, query, compare],
-  );
+  const held = data ?? [];
+  const rows = held.slice(0, shown);
+  const more = held.length > shown;
 
   const categorySections = useMemo(
     () => [
@@ -120,7 +115,7 @@ const PayeesScreen = () => {
         />
       ) : (
         <ScreenList
-          data={rows.slice(0, shown)}
+          data={rows}
           keyExtractor={(item) => item.id}
           initialNumToRender={12}
           maxToRenderPerBatch={12}
@@ -128,9 +123,7 @@ const PayeesScreen = () => {
           removeClippedSubviews
           onEndReachedThreshold={0.4}
           onEndReached={showMore}
-          ListFooterComponent={
-            <ListFooterLoader visible={rows.length > shown} />
-          }
+          ListFooterComponent={<ListFooterLoader visible={more} />}
           renderItem={({ item }) => (
             <EntityRow
               name={item.name}

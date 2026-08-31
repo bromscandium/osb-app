@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -7,6 +7,7 @@ import { Screen } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import { sectionById } from '@/features/help/domain/articles';
+import { articleLink, inTopicBranch } from '@/features/help/domain/entry';
 import { useTheme } from '@/lib/theme';
 
 const HelpArticlesScreen = () => {
@@ -14,6 +15,7 @@ const HelpArticlesScreen = () => {
   const theme = useTheme();
   const router = useRouter();
   const { section: id } = useLocalSearchParams<{ section: string }>();
+  const topic = inTopicBranch(usePathname());
 
   const section = sectionById(id);
 
@@ -32,7 +34,9 @@ const HelpArticlesScreen = () => {
           <Pressable
             key={article.id}
             accessibilityRole="button"
-            onPress={() => router.push(`/faq/${section.id}/${article.id}`)}
+            onPress={() =>
+              router.push(articleLink(topic, section.id, article.id))
+            }
             className="flex-row items-start gap-3 py-3 active:opacity-70"
           >
             <Icon name={article.icon} size={20} color={theme.mutedForeground} />

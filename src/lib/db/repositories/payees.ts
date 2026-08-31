@@ -1,7 +1,8 @@
-import { asc, eq, isNotNull, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, isNotNull, or, sql } from 'drizzle-orm';
 
 import { categories, db, payees, transactions } from '@/lib/db';
 import { newId } from '@/lib/id';
+import type { PayeeFilter } from '@/features/payees/domain/filter';
 
 const usageByPayee = () =>
   db
@@ -45,6 +46,64 @@ export const payeeListQuery = () => {
     .leftJoin(categories, eq(payees.defaultCategoryId, categories.id))
     .leftJoin(counted, eq(counted.payeeId, payees.id))
     .orderBy(asc(payees.name));
+};
+
+const KIND_COLUMNS = {
+  expense: 'expense_usage',
+  income: 'income_usage',
+  transfer: 'transfer_usage',
+} as const;
+
+export const payeePageQuery = (
+  filter: PayeeFilter,
+  query: string,
+  limit: number,
+) => {
+  const counted = usageByPayee();
+
+  const usage = sql<number>`coalesce(${counted.usage}, 0)`;
+  const kindUsage = sql<number>`coalesce(${sql.raw(
+    `${counted._.alias}.${KIND_COLUMNS[filter.kind]}`,
+  )}, 0)`;
+
+  const needle = query.trim();
+  const like = `%${needle.toLowerCase()}%`;
+
+  return db
+    .select({
+      id: payees.id,
+      name: payees.name,
+      archived: payees.archived,
+      defaultCategoryId: payees.defaultCategoryId,
+      defaultCategoryName: categories.name,
+      usage,
+      kindUsage,
+    })
+    .from(payees)
+    .leftJoin(categories, eq(payees.defaultCategoryId, categories.id))
+    .leftJoin(counted, eq(counted.payeeId, payees.id))
+    .where(
+      and(
+        or(sql`${usage} = 0`, sql`${kindUsage} > 0`),
+        gte(kindUsage, filter.atLeast),
+        needle
+          ? or(
+              sql`lower(${payees.name}) like ${like}`,
+              sql`lower(coalesce(${categories.name}, '')) like ${like}`,
+            )
+          : undefined,
+      ),
+    )
+    .orderBy(
+      ...(filter.order === 'az'
+        ? [asc(payees.name)]
+        : filter.order === 'za'
+          ? [desc(payees.name)]
+          : filter.order === 'least'
+            ? [asc(usage), asc(payees.name)]
+            : [desc(usage), asc(payees.name)]),
+    )
+    .limit(limit);
 };
 
 export interface PayeeValues {

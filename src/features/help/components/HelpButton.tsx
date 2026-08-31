@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { IconButton } from '@/components/ui/IconButton';
-import { faqLink } from '@/features/help/domain/entry';
+import { topicLink } from '@/features/help/domain/entry';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -19,7 +19,7 @@ export const HelpButton = ({ section }: Props) => {
       icon="Info"
       label={t('settings.faq')}
       tone={theme.mutedForeground}
-      onPress={() => router.push(faqLink(section))}
+      onPress={() => router.push(topicLink(section))}
     />
   );
 };
