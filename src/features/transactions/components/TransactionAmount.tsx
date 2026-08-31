@@ -36,16 +36,16 @@ export const TransactionAmount = ({
   size = 14,
 }: Props) => {
   const palette = useTheme();
-  const read = type ? directionOf(type, amount) : directionOfTotal(amount);
-  const { icon } = read;
-  const tone = draft ? 'muted' : read.tone;
+  const { icon, tone } = type
+    ? directionOf(type, amount)
+    : directionOfTotal(amount);
 
   return (
     <View className="flex-row items-center gap-1">
       <Icon
         name={icon}
         size={size}
-        color={palette[TONE_COLORS[tone]]}
+        color={palette[TONE_COLORS[draft ? 'muted' : tone]]}
         strokeWidth={2.4}
       />
       <Text tone={tone}>{formatUnsigned(amount, currency, { locale })}</Text>

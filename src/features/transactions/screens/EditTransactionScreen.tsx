@@ -195,7 +195,7 @@ const EditTransactionScreen = () => {
           <IconButton
             icon="Check"
             label={t('common.save')}
-            tone={theme.primary}
+            tone={theme.income}
             size={22}
             onPress={() => void submitRef.current?.()}
           />

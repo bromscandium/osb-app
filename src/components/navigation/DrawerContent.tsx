@@ -13,6 +13,7 @@ import { Text } from '@/components/ui/Text';
 import { DRAWER_GROUPS } from '@/config/drawer-items';
 import { AUTHOR, AUTHOR_URL } from '@/config/project';
 import {
+  HOME_ROUTE,
   useBackBehaviour,
   type BackNavigation,
 } from '@/features/navigation/hooks/useBackBehaviour';
@@ -26,6 +27,7 @@ interface Props {
   state: { routeNames: string[]; index: number };
   navigation: BackNavigation & {
     navigate: (name: string) => void;
+    openDrawer?: () => void;
     closeDrawer?: () => void;
   };
 }
@@ -40,7 +42,7 @@ const DrawerContentView = ({ state, navigation }: Props) => {
   const toggleGroup = useNavigationStore((state) => state.toggleGroup);
   const activeName = state.routeNames[state.index];
 
-  useBackBehaviour(navigation, activeName === '(dashboard)');
+  useBackBehaviour(navigation, activeName === HOME_ROUTE);
 
   return (
     <ScrollView

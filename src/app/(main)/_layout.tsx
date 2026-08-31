@@ -37,7 +37,11 @@ const DrawerLayout = () => {
   );
 
   return (
-    <Drawer drawerContent={renderContent} screenOptions={screenOptions}>
+    <Drawer
+      backBehavior="initialRoute"
+      drawerContent={renderContent}
+      screenOptions={screenOptions}
+    >
       <Drawer.Screen name="(dashboard)" />
       {DRAWER_GROUPS.flatMap((group) => group.entries)
         .filter((entry) => entry.name !== '(dashboard)' && !entry.href)

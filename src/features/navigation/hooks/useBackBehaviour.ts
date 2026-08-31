@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { BackHandler, type NativeEventSubscription } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -7,13 +6,16 @@ import { useToast } from '@/components/overlays/Toast';
 import { backOutcome } from '../domain/leaving';
 
 export interface BackNavigation {
-  openDrawer?: () => void;
+  closeDrawer?: () => void;
+  navigate?: (name: string) => void;
   addListener?: (event: string, handler: () => void) => () => void;
 }
 
+export const HOME_ROUTE = '(dashboard)';
+
 export const useBackBehaviour = (
   navigation: BackNavigation,
-  atRoot = false,
+  atHome = false,
 ): void => {
   const toast = useToast();
   const { t } = useTranslation();
@@ -25,17 +27,21 @@ export const useBackBehaviour = (
     let subscription: NativeEventSubscription | null = null;
 
     const press = () => {
-      if (!atRoot && router.canGoBack()) return false;
-
       const outcome = backOutcome({
         drawerOpen: open.current,
+        atHome,
         warnedAt: warnedAt.current,
         now: Date.now(),
       });
 
-      if (outcome === 'openDrawer') {
+      if (outcome === 'closeDrawer') {
+        navigation.closeDrawer?.();
+        return true;
+      }
+
+      if (outcome === 'goHome') {
         warnedAt.current = null;
-        navigation.openDrawer?.();
+        navigation.navigate?.(HOME_ROUTE);
         return true;
       }
 
@@ -71,5 +77,5 @@ export const useBackBehaviour = (
       opened?.();
       closed?.();
     };
-  }, [navigation, atRoot, toast, t]);
+  }, [navigation, atHome, toast, t]);
 };

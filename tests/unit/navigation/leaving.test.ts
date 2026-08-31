@@ -7,36 +7,46 @@ import {
 
 const now = 1_000_000;
 
-describe('backOutcome', () => {
-  it('opens the menu from a page', () => {
-    expect(backOutcome({ drawerOpen: false, warnedAt: null, now })).toBe(
-      'openDrawer',
-    );
+const state = (over: Partial<Parameters<typeof backOutcome>[0]> = {}) =>
+  backOutcome({
+    drawerOpen: false,
+    atHome: true,
+    warnedAt: null,
+    now,
+    ...over,
   });
 
-  it('warns once from the menu', () => {
-    expect(backOutcome({ drawerOpen: true, warnedAt: null, now })).toBe('warn');
+describe('what back means', () => {
+  it('shuts the menu before anything else, wherever it was opened from', () => {
+    expect(state({ drawerOpen: true })).toBe('closeDrawer');
+    expect(state({ drawerOpen: true, atHome: false })).toBe('closeDrawer');
   });
 
-  it('leaves on a second press inside the window', () => {
-    expect(backOutcome({ drawerOpen: true, warnedAt: now - 1_000, now })).toBe(
-      'leave',
-    );
+  it('never opens the menu, because back means back', () => {
+    const reached = [
+      state(),
+      state({ atHome: false }),
+      state({ drawerOpen: true }),
+      state({ warnedAt: now - 100 }),
+    ];
+
+    expect(reached).not.toContain('openDrawer');
+  });
+
+  it('goes up to the home page from anywhere else', () => {
+    expect(state({ atHome: false })).toBe('goHome');
+  });
+
+  it('warns once at home, then leaves', () => {
+    expect(state()).toBe('warn');
+    expect(state({ warnedAt: now - 1_000 })).toBe('leave');
   });
 
   it('warns again once the window has passed', () => {
-    expect(
-      backOutcome({
-        drawerOpen: true,
-        warnedAt: now - CONFIRM_WINDOW_MS - 1,
-        now,
-      }),
-    ).toBe('warn');
+    expect(state({ warnedAt: now - CONFIRM_WINDOW_MS - 1 })).toBe('warn');
   });
 
-  it('forgets the warning once the menu closes', () => {
-    expect(backOutcome({ drawerOpen: false, warnedAt: now - 100, now })).toBe(
-      'openDrawer',
-    );
+  it('does not carry a warning into a page that is not home', () => {
+    expect(state({ atHome: false, warnedAt: now - 100 })).toBe('goHome');
   });
 });
