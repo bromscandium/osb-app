@@ -420,7 +420,10 @@
     "loadAccounts": "Számlák betöltése",
     "banksTab": "Bankok",
     "cryptosTab": "Kriptók",
-    "draftFirst": "Mentés piszkozatként"
+    "draftFirst": "Mentés piszkozatként",
+    "wroteTitle": "Új a banktól",
+    "wroteBody_one": "{{count}} művelet várakozik",
+    "wroteBody_other": "{{count}} művelet várakozik"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",
@@ -1168,7 +1171,9 @@
     "everyDays": "N naponta",
     "atTime": "Ekkor",
     "daysBefore": "Hány nappal előtte",
-    "allow": "Engedélyezés"
+    "allow": "Engedélyezés",
+    "bankWrote": "A banktól",
+    "bankWroteHint": "Amikor egy szinkronizálás új műveleteket hoz."
   },
   "notices": {
     "title": "Banki értesítések",

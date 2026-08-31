@@ -13,6 +13,7 @@ import { useTheme, type Palette } from '@/lib/theme';
 
 interface Props {
   type?: TransactionType;
+  draft?: boolean;
   amount: Micros;
   currency: string;
   locale: string;
@@ -28,15 +29,16 @@ const TONE_COLORS: Record<DirectionTone, keyof Palette> = {
 
 export const TransactionAmount = ({
   type,
+  draft = false,
   amount,
   currency,
   locale,
   size = 14,
 }: Props) => {
   const palette = useTheme();
-  const { icon, tone } = type
-    ? directionOf(type, amount)
-    : directionOfTotal(amount);
+  const read = type ? directionOf(type, amount) : directionOfTotal(amount);
+  const { icon } = read;
+  const tone = draft ? 'muted' : read.tone;
 
   return (
     <View className="flex-row items-center gap-1">

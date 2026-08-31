@@ -1,6 +1,5 @@
 import {
   and,
-  asc,
   between,
   desc,
   eq,
@@ -181,24 +180,6 @@ export interface RecordOutcome {
   adopted: number;
   settled: number;
 }
-
-export const oldestHeldQuery = async (
-  connectionId: string,
-): Promise<string | null> => {
-  const [row] = await db
-    .select({ occurredAt: transactions.occurredAt })
-    .from(transactions)
-    .where(
-      and(
-        eq(transactions.connectionId, connectionId),
-        eq(transactions.pending, true),
-      ),
-    )
-    .orderBy(asc(transactions.occurredAt))
-    .limit(1);
-
-  return row?.occurredAt ?? null;
-};
 
 export const expireHeld = (
   connectionId: string,

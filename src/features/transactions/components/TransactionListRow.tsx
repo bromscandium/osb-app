@@ -135,6 +135,7 @@ const TransactionRowView = ({
       <View className="items-end">
         <TransactionAmount
           type={row.type}
+          draft={row.status === 'draft'}
           amount={baseAmount(row, baseCurrency)}
           currency={baseCurrency}
           locale={locale}

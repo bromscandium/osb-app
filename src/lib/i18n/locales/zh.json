@@ -415,7 +415,9 @@
     "loadAccounts": "加载账户",
     "banksTab": "银行",
     "cryptosTab": "加密货币",
-    "draftFirst": "保存为草稿"
+    "draftFirst": "保存为草稿",
+    "wroteTitle": "银行有新交易",
+    "wroteBody_other": "{{count}} 笔交易待处理"
   },
   "appearance": {
     "empty": "跟随系统主题",
@@ -1156,7 +1158,9 @@
     "everyDays": "每 N 天",
     "atTime": "时间",
     "daysBefore": "提前几天",
-    "allow": "允许"
+    "allow": "允许",
+    "bankWrote": "来自银行",
+    "bankWroteHint": "同步带回新交易时。"
   },
   "notices": {
     "title": "银行通知",

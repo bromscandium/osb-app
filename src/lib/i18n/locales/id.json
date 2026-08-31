@@ -415,7 +415,9 @@
     "loadAccounts": "Muat akun",
     "banksTab": "Bank",
     "cryptosTab": "Kripto",
-    "draftFirst": "Simpan sebagai draf"
+    "draftFirst": "Simpan sebagai draf",
+    "wroteTitle": "Baru dari bank",
+    "wroteBody_other": "{{count}} transaksi menunggu"
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",
@@ -1156,7 +1158,9 @@
     "everyDays": "Setiap N hari",
     "atTime": "Pukul",
     "daysBefore": "Berapa hari sebelum",
-    "allow": "Izinkan"
+    "allow": "Izinkan",
+    "bankWrote": "Dari bank",
+    "bankWroteHint": "Saat sinkronisasi membawa transaksi baru."
   },
   "notices": {
     "title": "Notifikasi bank",

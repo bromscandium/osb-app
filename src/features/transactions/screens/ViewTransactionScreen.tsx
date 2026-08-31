@@ -279,6 +279,7 @@ const ViewTransactionScreen = () => {
             }
             face={{
               type: row.type,
+              draft: row.status === 'draft',
               title:
                 row.payeeName ??
                 row.categoryName ??

@@ -415,7 +415,9 @@
     "loadAccounts": "Tải tài khoản",
     "banksTab": "Ngân hàng",
     "cryptosTab": "Tiền mã hóa",
-    "draftFirst": "Lưu dưới dạng bản nháp"
+    "draftFirst": "Lưu dưới dạng bản nháp",
+    "wroteTitle": "Mới từ ngân hàng",
+    "wroteBody_other": "{{count}} giao dịch đang chờ"
   },
   "appearance": {
     "empty": "Theo giao diện của hệ thống",
@@ -1156,7 +1158,9 @@
     "everyDays": "Mỗi N ngày",
     "atTime": "Lúc",
     "daysBefore": "Trước bao nhiêu ngày",
-    "allow": "Cho phép"
+    "allow": "Cho phép",
+    "bankWrote": "Từ ngân hàng",
+    "bankWroteHint": "Khi đồng bộ mang về giao dịch mới."
   },
   "notices": {
     "title": "Thông báo ngân hàng",

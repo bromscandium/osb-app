@@ -425,7 +425,11 @@
     "loadAccounts": "Carica i conti",
     "banksTab": "Banche",
     "cryptosTab": "Cripto",
-    "draftFirst": "Salva come bozza"
+    "draftFirst": "Salva come bozza",
+    "wroteTitle": "Novità dalla banca",
+    "wroteBody_one": "{{count}} operazione in attesa",
+    "wroteBody_many": "{{count}} di operazioni in attesa",
+    "wroteBody_other": "{{count}} operazioni in attesa"
   },
   "appearance": {
     "empty": "Segue il tema di sistema",
@@ -1180,7 +1184,9 @@
     "everyDays": "Ogni N giorni",
     "atTime": "Alle",
     "daysBefore": "Giorni prima",
-    "allow": "Consenti"
+    "allow": "Consenti",
+    "bankWrote": "Dalla banca",
+    "bankWroteHint": "Quando una sincronizzazione porta nuove operazioni."
   },
   "notices": {
     "title": "Notifiche bancarie",

@@ -415,7 +415,9 @@
     "loadAccounts": "계좌 불러오기",
     "banksTab": "은행",
     "cryptosTab": "가상자산",
-    "draftFirst": "초안으로 저장"
+    "draftFirst": "초안으로 저장",
+    "wroteTitle": "은행에서 새 거래",
+    "wroteBody_other": "{{count}}건의 거래가 대기 중"
   },
   "appearance": {
     "empty": "시스템 테마를 따릅니다",
@@ -1156,7 +1158,9 @@
     "everyDays": "N일마다",
     "atTime": "시각",
     "daysBefore": "며칠 전",
-    "allow": "허용"
+    "allow": "허용",
+    "bankWrote": "은행에서",
+    "bankWroteHint": "동기화로 새 거래가 들어올 때."
   },
   "notices": {
     "title": "은행 알림",

@@ -1,3 +1,4 @@
+import { syncBackgroundTask } from '@/features/background/register';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -78,6 +79,8 @@ export const ConnectOverlay = ({
       toast(t('security.keysLocked'), 'error');
       return;
     }
+
+    await syncBackgroundTask();
 
     setBusy(false);
     close();

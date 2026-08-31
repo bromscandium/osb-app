@@ -4,9 +4,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/overlays/Toast';
 import { Confirm } from '@/components/overlays/Confirm';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
+import { useManualSweep } from '@/features/banks/hooks/useManualSweep';
+import { useTheme } from '@/lib/theme';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
@@ -44,6 +46,8 @@ const TransactionsScreen = () => {
   const router = useRouter();
   const locale = i18n.language;
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const theme = useTheme();
+  const { syncing, sync } = useManualSweep();
 
   const filter = useFilterStore((state) => state.filter);
   const setFilter = useFilterStore((state) => state.setFilter);
@@ -200,6 +204,14 @@ const TransactionsScreen = () => {
       ) : (
         <ScreenSectionList
           sections={sections}
+          refreshControl={
+            <RefreshControl
+              refreshing={syncing}
+              onRefresh={() => void sync()}
+              tintColor={theme.primary}
+              colors={[theme.primary]}
+            />
+          }
           keyExtractor={(item) => item.id}
           stickySectionHeadersEnabled={false}
           initialNumToRender={12}

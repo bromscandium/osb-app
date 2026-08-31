@@ -420,7 +420,10 @@
     "loadAccounts": "Ladda konton",
     "banksTab": "Banker",
     "cryptosTab": "Kryptovalutor",
-    "draftFirst": "Spara som utkast"
+    "draftFirst": "Spara som utkast",
+    "wroteTitle": "Nytt från banken",
+    "wroteBody_one": "{{count}} transaktion väntar",
+    "wroteBody_other": "{{count}} transaktioner väntar"
   },
   "appearance": {
     "empty": "Följer systemets tema",
@@ -1168,7 +1171,9 @@
     "everyDays": "Var N:e dag",
     "atTime": "Klockan",
     "daysBefore": "Dagar innan",
-    "allow": "Tillåt"
+    "allow": "Tillåt",
+    "bankWrote": "Från banken",
+    "bankWroteHint": "När en synkronisering hämtar nya transaktioner."
   },
   "notices": {
     "title": "Bankaviseringar",

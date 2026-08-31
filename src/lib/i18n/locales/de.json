@@ -420,7 +420,10 @@
     "loadAccounts": "Konten laden",
     "banksTab": "Banken",
     "cryptosTab": "Kryptos",
-    "draftFirst": "Als Entwurf speichern"
+    "draftFirst": "Als Entwurf speichern",
+    "wroteTitle": "Neu von der Bank",
+    "wroteBody_one": "{{count}} Vorgang wartet",
+    "wroteBody_other": "{{count}} Vorgänge warten"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",
@@ -1168,7 +1171,9 @@
     "everyDays": "Alle N Tage",
     "atTime": "Um",
     "daysBefore": "Tage vorher",
-    "allow": "Erlauben"
+    "allow": "Erlauben",
+    "bankWrote": "Von der Bank",
+    "bankWroteHint": "Wenn eine Synchronisierung neue Vorgänge bringt."
   },
   "notices": {
     "title": "Bankmeldungen",

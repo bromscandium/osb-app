@@ -1,3 +1,4 @@
+import { syncBackgroundTask } from '@/features/background/register';
 import { useLiveQuery } from '@/lib/db/live';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -247,6 +248,7 @@ export const ConnectionCard = ({ connection }: Props) => {
           await forgetCredentials(connection.id);
           await forgetReported(connection.id);
           await deleteConnection(connection.id);
+          await syncBackgroundTask();
         }}
       />
     </Section>

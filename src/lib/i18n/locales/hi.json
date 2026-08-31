@@ -420,7 +420,10 @@
     "loadAccounts": "खाते लोड करें",
     "banksTab": "बैंक",
     "cryptosTab": "क्रिप्टो",
-    "draftFirst": "मसौदे के रूप में सहेजें"
+    "draftFirst": "मसौदे के रूप में सहेजें",
+    "wroteTitle": "बैंक से नया",
+    "wroteBody_one": "{{count}} लेन-देन प्रतीक्षा में",
+    "wroteBody_other": "{{count}} लेन-देन प्रतीक्षा में"
   },
   "appearance": {
     "empty": "सिस्टम की थीम के साथ चलता है",
@@ -1168,7 +1171,9 @@
     "everyDays": "हर N दिन",
     "atTime": "समय",
     "daysBefore": "कितने दिन पहले",
-    "allow": "अनुमति दें"
+    "allow": "अनुमति दें",
+    "bankWrote": "बैंक से",
+    "bankWroteHint": "जब सिंक नए लेन-देन लाता है।"
   },
   "notices": {
     "title": "बैंक सूचनाएँ",

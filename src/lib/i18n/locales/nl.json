@@ -420,7 +420,10 @@
     "loadAccounts": "Rekeningen laden",
     "banksTab": "Banken",
     "cryptosTab": "Crypto's",
-    "draftFirst": "Opslaan als concept"
+    "draftFirst": "Opslaan als concept",
+    "wroteTitle": "Nieuw van de bank",
+    "wroteBody_one": "{{count}} transactie wacht",
+    "wroteBody_other": "{{count}} transacties wachten"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",
@@ -1168,7 +1171,9 @@
     "everyDays": "Elke N dagen",
     "atTime": "Om",
     "daysBefore": "Dagen ervoor",
-    "allow": "Toestaan"
+    "allow": "Toestaan",
+    "bankWrote": "Van de bank",
+    "bankWroteHint": "Wanneer een synchronisatie nieuwe transacties oplevert."
   },
   "notices": {
     "title": "Bankmeldingen",

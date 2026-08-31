@@ -420,7 +420,10 @@
     "loadAccounts": "ანგარიშების ჩატვირთვა",
     "banksTab": "ბანკები",
     "cryptosTab": "კრიპტო",
-    "draftFirst": "შენახვა მონახაზად"
+    "draftFirst": "შენახვა მონახაზად",
+    "wroteTitle": "ახალი ბანკიდან",
+    "wroteBody_one": "{{count}} ოპერაცია ელოდება",
+    "wroteBody_other": "{{count}} ოპერაცია ელოდება"
   },
   "appearance": {
     "empty": "მიჰყვება სისტემის თემას",
@@ -1168,7 +1171,9 @@
     "everyDays": "ყოველ N დღეში",
     "atTime": "დროს",
     "daysBefore": "რამდენი დღით ადრე",
-    "allow": "დაშვება"
+    "allow": "დაშვება",
+    "bankWrote": "ბანკიდან",
+    "bankWroteHint": "როცა სინქრონიზაცია ახალ ოპერაციებს მოიტანს."
   },
   "notices": {
     "title": "ბანკის შეტყობინებები",

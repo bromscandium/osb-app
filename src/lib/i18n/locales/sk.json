@@ -430,7 +430,12 @@
     "loadAccounts": "Načítať účty",
     "banksTab": "Banky",
     "cryptosTab": "Kryptomeny",
-    "draftFirst": "Ukladať ako koncept"
+    "draftFirst": "Ukladať ako koncept",
+    "wroteTitle": "Nové z banky",
+    "wroteBody_one": "Čaká {{count}} operácia",
+    "wroteBody_few": "Čakajú {{count}} operácie",
+    "wroteBody_many": "Čaká {{count}} operácie",
+    "wroteBody_other": "Čaká {{count}} operácií"
   },
   "appearance": {
     "empty": "Riadi sa motívom systému",
@@ -1192,7 +1197,9 @@
     "everyDays": "Každých N dní",
     "atTime": "O čase",
     "daysBefore": "Koľko dní predtým",
-    "allow": "Povoliť"
+    "allow": "Povoliť",
+    "bankWrote": "Z banky",
+    "bankWroteHint": "Keď synchronizácia prinesie nové operácie."
   },
   "notices": {
     "title": "Bankové upozornenia",

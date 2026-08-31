@@ -82,6 +82,18 @@ const checkBudgets = async (now: Date): Promise<number> => {
   return alerted;
 };
 
+const tellAboutTheBank = async (written: number): Promise<boolean> => {
+  if (written <= 0) return false;
+
+  const prefs = await loadNoticePrefs();
+  if (!prefs.bankWrote.system) return false;
+
+  return presentNotice({
+    title: i18next.t('connections.wroteTitle'),
+    body: i18next.t('connections.wroteBody', { count: written }),
+  });
+};
+
 const keepACopy = async (now: Date): Promise<boolean> => {
   const rhythm = asRhythm(await readSetting(AUTO_BACKUP));
 
@@ -113,6 +125,7 @@ export const runBackgroundWork = async (
   const swept = await sweepConnections(now, table, baseCurrency);
   const summary = await postDueRecurrences(now, table, baseCurrency);
   const alerted = await checkBudgets(now);
+  await tellAboutTheBank(swept.written);
   const backedUp = await keepACopy(now);
 
   return {

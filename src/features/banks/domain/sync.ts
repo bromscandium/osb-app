@@ -7,12 +7,11 @@ import type {
   ProviderResult,
 } from '@/lib/providers/types';
 import { providerById } from '@/lib/providers/registry';
-import { LONGEST_WINDOW_MS, newestOf, windowFor } from './range';
+import { LONGEST_WINDOW_MS, newestOf, rangeSince } from './range';
 import {
   linkedAccountsQuery,
   expireHeld,
   markConnectionSynced,
-  oldestHeldQuery,
   recordExternal,
   type RecordOutcome,
 } from '@/lib/db/repositories/connections';
@@ -68,11 +67,7 @@ export const syncConnection = async (
     new Date(settings.now.getTime() - LONGEST_WINDOW_MS).toISOString(),
   );
 
-  const range = windowFor(
-    settings.now,
-    settings.seenThrough,
-    await oldestHeldQuery(settings.connectionId),
-  );
+  const range = rangeSince(settings.now, settings.seenThrough);
 
   const collected = new Map<string, ExternalTx>();
 

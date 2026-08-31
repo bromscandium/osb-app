@@ -224,6 +224,13 @@
       "./plugins/with-build-memory",
       "./plugins/with-headless-tasks",
       "./plugins/with-release-size",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#2DD4BF"
+        }
+      ],
       "expo-background-task",
       "expo-audio"
     ],

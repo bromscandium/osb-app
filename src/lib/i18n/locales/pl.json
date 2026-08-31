@@ -430,7 +430,12 @@
     "loadAccounts": "Wczytaj konta",
     "banksTab": "Banki",
     "cryptosTab": "Kryptowaluty",
-    "draftFirst": "Zapisuj jako szkic"
+    "draftFirst": "Zapisuj jako szkic",
+    "wroteTitle": "Nowe z banku",
+    "wroteBody_one": "Czeka {{count}} operacja",
+    "wroteBody_few": "Czekają {{count}} operacje",
+    "wroteBody_many": "Czeka {{count}} operacji",
+    "wroteBody_other": "Czeka {{count}} operacji"
   },
   "appearance": {
     "empty": "Zgodnie z motywem systemu",
@@ -1192,7 +1197,9 @@
     "everyDays": "Co N dni",
     "atTime": "O godzinie",
     "daysBefore": "Ile dni wcześniej",
-    "allow": "Zezwól"
+    "allow": "Zezwól",
+    "bankWrote": "Z banku",
+    "bankWroteHint": "Gdy synchronizacja przynosi nowe operacje."
   },
   "notices": {
     "title": "Powiadomienia banków",

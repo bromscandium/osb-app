@@ -425,7 +425,11 @@
     "loadAccounts": "Charger les comptes",
     "banksTab": "Banques",
     "cryptosTab": "Cryptos",
-    "draftFirst": "Enregistrer en brouillon"
+    "draftFirst": "Enregistrer en brouillon",
+    "wroteTitle": "Du nouveau de la banque",
+    "wroteBody_one": "{{count}} opération en attente",
+    "wroteBody_many": "{{count}} d’opérations en attente",
+    "wroteBody_other": "{{count}} opérations en attente"
   },
   "appearance": {
     "empty": "Suit le thème du système",
@@ -1180,7 +1184,9 @@
     "everyDays": "Tous les N jours",
     "atTime": "À",
     "daysBefore": "Jours avant",
-    "allow": "Autoriser"
+    "allow": "Autoriser",
+    "bankWrote": "De la banque",
+    "bankWroteHint": "Quand une synchronisation ramène de nouvelles opérations."
   },
   "notices": {
     "title": "Notifications bancaires",
