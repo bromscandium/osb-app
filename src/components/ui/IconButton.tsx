@@ -11,6 +11,7 @@ interface Props {
   label: string;
   tone?: string;
   size?: number;
+  plain?: boolean;
   selected?: boolean;
   disabled?: boolean;
   onPress: () => void;
@@ -21,6 +22,7 @@ export const IconButton = ({
   label,
   tone,
   size = 20,
+  plain = false,
   selected,
   disabled = false,
   onPress,
@@ -36,7 +38,7 @@ export const IconButton = ({
       disabled={disabled}
       hitSlop={8}
       onPress={onPress}
-      style={{ backgroundColor: `${colour}${TINT}` }}
+      style={plain ? undefined : { backgroundColor: `${colour}${TINT}` }}
       className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
     >
       <Icon name={icon} size={size} color={colour} />

@@ -13,6 +13,7 @@ export const BackButton = ({ label, onPress }: Props) => {
   return (
     <IconButton
       icon="ChevronLeft"
+      plain
       label={label}
       size={24}
       onPress={() => {
