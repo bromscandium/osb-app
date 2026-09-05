@@ -5,7 +5,7 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { Animated, Easing, Modal, Pressable, View } from 'react-native';
+import { Animated, Easing, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons/Icon';
@@ -97,61 +97,52 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
       {children}
 
       {toast ? (
-        <Modal
-          visible
-          transparent
-          statusBarTranslucent
-          navigationBarTranslucent
-          animationType="none"
-          onRequestClose={leave}
+        <Animated.View
+          pointerEvents="box-none"
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: insets.top + HEADER_HEIGHT + BELOW_HEADER,
+            opacity: progress,
+            transform: [
+              {
+                translateX: progress.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [ARRIVES_FROM, 0],
+                }),
+              },
+            ],
+          }}
+          className={cn('items-end', LAYOUT.screenX)}
         >
-          <Animated.View
-            pointerEvents="box-none"
-            style={{
-              position: 'absolute',
-              left: 0,
-              right: 0,
-              top: insets.top + HEADER_HEIGHT + BELOW_HEADER,
-              opacity: progress,
-              transform: [
-                {
-                  translateX: progress.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [ARRIVES_FROM, 0],
-                  }),
-                },
-              ],
-            }}
-            className={cn('items-end', LAYOUT.screenX)}
+          <Pressable
+            accessibilityRole="alert"
+            accessibilityLabel={toast.message}
+            onPress={leave}
+            className={cn(
+              'max-w-full flex-row items-center rounded-2xl border bg-card px-4 py-2.5',
+              LAYOUT.inlineGap,
+            )}
+            style={{ borderColor: TONE_COLOURS[toast.tone](theme) }}
           >
-            <Pressable
-              accessibilityRole="alert"
-              accessibilityLabel={toast.message}
-              onPress={leave}
-              className={cn(
-                'max-w-full flex-row items-center rounded-2xl border bg-card px-4 py-2.5',
-                LAYOUT.inlineGap,
-              )}
-              style={{ borderColor: TONE_COLOURS[toast.tone](theme) }}
-            >
-              <Icon
-                name={TONE_ICONS[toast.tone]}
-                size={16}
-                color={TONE_COLOURS[toast.tone](theme)}
-              />
+            <Icon
+              name={TONE_ICONS[toast.tone]}
+              size={16}
+              color={TONE_COLOURS[toast.tone](theme)}
+            />
 
-              <View className="flex-shrink">
-                <Text
-                  variant="caption"
-                  numberOfLines={4}
-                  style={{ color: TONE_COLOURS[toast.tone](theme) }}
-                >
-                  {toast.message}
-                </Text>
-              </View>
-            </Pressable>
-          </Animated.View>
-        </Modal>
+            <View className="flex-shrink">
+              <Text
+                variant="caption"
+                numberOfLines={4}
+                style={{ color: TONE_COLOURS[toast.tone](theme) }}
+              >
+                {toast.message}
+              </Text>
+            </View>
+          </Pressable>
+        </Animated.View>
       ) : null}
     </ToastContext.Provider>
   );
