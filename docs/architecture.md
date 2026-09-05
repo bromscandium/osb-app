@@ -224,10 +224,11 @@ Push requires a `NotificationListenerService`, which is a native Android
 service. In this project it is a small Expo native module:
 
 ```
-modules/bank-notifications/
-├─ android/…/BankNotificationsModule.kt   ← bridge surface
-├─ android/…/NotificationListener.kt      ← the service
-└─ index.ts                               ← typed facade
+modules/osb-notices/
+├─ android/…/OsbNoticesModule.kt   ← bridge surface
+├─ android/…/NoticeListener.kt     ← the service
+├─ android/…/NoticeStore.kt        ← the caught-notice buffer
+└─ index.ts                        ← typed facade
 ```
 
 The Kotlin side is deliberately minimal: it emits the raw notification
@@ -242,6 +243,21 @@ providers requires a real build (`bun run build:apk`), installed once.
 **SMS parsing is not implemented and will not be.** Expo exposes no SMS
 reading API, and Google Play restricts SMS permissions to apps registered as
 the default SMS handler. The path is closed regardless of effort.
+
+A bank notification is far less regular than it first appears. Neither
+monobank nor PrivatBank writes a verb — no "Оплата", no "Payment". The
+direction is carried by the sign, the card by a mask such as `5*00`, and the
+figures that are not the amount (`Бал.`, `Кешбек`, `Комісія`, `Кред. лiмiт`)
+sit in the same line. `zenmoney/sms-formats` is a community-maintained
+collection of these formats for some 730 banks, with real example texts:
+
+<https://github.com/zenmoney/sms-formats>
+
+It is a reference for what the texts look like, nothing more. **The repository
+carries no licence**, so neither its patterns nor its examples may be copied
+into this one. Every pattern in `src/lib/providers/notices/templates.ts` and
+every fixture under `tests/unit/providers/` is written from a notification
+caught on a device.
 
 ### Sequencing
 
@@ -349,6 +365,10 @@ docs/                this documentation
 OSB's data model was informed by studying Bluecoins, a closed-source Android
 budget app, in order to build an importer and to learn from its structure. No
 code was copied. See the README for the full statement.
+
+Bank notification formats were understood with the help of
+<https://github.com/zenmoney/sms-formats>, which carries no licence. Nothing
+from it is copied here — see the note under bank connectivity.
 
 ## Release build size
 
