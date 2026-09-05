@@ -1,0 +1,265 @@
+import { readAmount } from './amount';
+import type { Direction, Reading } from './types';
+
+const SYMBOLS: Readonly<Record<string, string>> = {
+  '₴': 'UAH',
+  грн: 'UAH',
+  '€': 'EUR',
+  $: 'USD',
+  '£': 'GBP',
+  '₾': 'GEL',
+  '₺': 'TRY',
+  '₸': 'KZT',
+  '₼': 'AZN',
+  '₪': 'ILS',
+  '₹': 'INR',
+  zł: 'PLN',
+  Kč: 'CZK',
+  Ft: 'HUF',
+  lei: 'RON',
+  лв: 'BGN',
+  kr: 'SEK',
+  din: 'RSD',
+};
+
+const SYMBOL = String.raw`₴|€|\$|£|₾|₺|₸|₼|₪|₹|грн|zł|Kč|Ft|lei|лв|kr|din`;
+const CODE = String.raw`[A-Z]{3}`;
+const DIGITS = String.raw`\d[\d\s  .,']*\d|\d`;
+
+const MONEY = new RegExp(
+  String.raw`([-+−–])?\s*(?:(${SYMBOL})\s*)?((?<![\p{L}\d])(?:${DIGITS}))\s*(${SYMBOL}|${CODE})?`,
+  'gu',
+);
+
+const CARD_WORD =
+  /(?:картк\w*|карт\w*|card|kart\w*|karc\w*|kaart|carte|carta|tarjeta)\W{0,8}([*•·]{0,2}\d{4})(?!\d)/iu;
+
+const MASKED =
+  /(?<![\d*•·])(\d[*•·]{1,2}\d{2,4}|[*•·]{1,4}\s?\d{4})(?![\d*•·])/u;
+
+const TAIL_WORDS = [
+  'Баланс',
+  'Залишок',
+  'Кешбек',
+  'Кешбэк',
+  'Кэшбек',
+  'Комісія',
+  'Комиссия',
+  'Кред\\.?\\s*л[иі]м[иі]т',
+  'Бонус',
+  'Бал',
+  'Komisiia',
+  'Komissia',
+  'Kred\\.?\\s*limit',
+  'Cashback',
+  'Balance',
+  'Available',
+  'Доступно',
+  'Zostatok',
+  'Zůstatek',
+  'Poplatek',
+  'Bonus',
+  'Limit',
+  'Saldo',
+  'Kurs',
+  'Курс',
+  'Rate',
+  'Fee',
+  'Bal',
+]
+  .sort((one, other) => other.length - one.length)
+  .join('|');
+
+const TAIL = new RegExp(
+  String.raw`(?:${TAIL_WORDS})[.:]?\s*[-+]?\s*(?:${SYMBOL})?\s*(?:${DIGITS})\s*(?:${SYMBOL}|${CODE})?`,
+  'giu',
+);
+
+const EMOJI =
+  /[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}║│¦]/gu;
+
+const CLOCK = /(?<![\d:])\d{1,2}:\d{2}(?::\d{2})?(?![\d:])/gu;
+const DATE = /(?<![\d.])\d{1,2}[./]\d{1,2}[./]\d{2,4}(?![\d.])/gu;
+
+const EARNED_WORDS = [
+  'Зарахування',
+  'Зарахован\\w*',
+  'Поповнення',
+  'Пополнение',
+  'Popovnennia',
+  'Popolnenie',
+  'Отримано',
+  'Надходження',
+  'Зарплата',
+  'Переказ від',
+  'Credited',
+  'Received',
+  'Incoming',
+  'Deposit',
+  'Refund',
+  'Top-?up',
+  'Payout',
+  'Gutschrift',
+  'Eingang',
+  'Připsání',
+  'Pripísanie',
+  'Wpływ',
+  'Zasilenie',
+  'Încasare',
+  'Ontvangen',
+  'Recebido',
+  'Ingreso',
+  'Reçu',
+  'Gelen',
+].join('|');
+
+const SPENT_WORDS = [
+  'Оплата',
+  'Oplata',
+  'Списання',
+  'Списание',
+  'Spisanie',
+  'Покупка',
+  'Зняття',
+  'Zniattia',
+  'Витрата',
+  'Платіж',
+  'Payment',
+  'Purchase',
+  'Paid',
+  'Spent',
+  'Withdrawal',
+  'Debited',
+  'Charged',
+  'Zahlung',
+  'Abbuchung',
+  'Platba',
+  'Platnosť',
+  'Płatność',
+  'Wypłata',
+  'Plată',
+  'Betaling',
+  'Pagamento',
+  'Pago',
+  'Paiement',
+  'Ödeme',
+].join('|');
+
+const EARNED = new RegExp(`(?:${EARNED_WORDS})`, 'iu');
+const SPENT = new RegExp(`(?:${SPENT_WORDS})`, 'iu');
+const LEADING_WORD = new RegExp(
+  `^\\s*(?:${EARNED_WORDS}|${SPENT_WORDS})`,
+  'iu',
+);
+
+const currencyOf = (token: string | undefined, fallback: string): string => {
+  const clean = token?.trim() ?? '';
+  if (clean.length === 0) return fallback;
+
+  return (
+    SYMBOLS[clean] ??
+    (/^[A-Za-z]{3}$/.test(clean) ? clean.toUpperCase() : fallback)
+  );
+};
+
+const bareDigits = (mask: string): string => mask.replace(/^[*•·]+\s?/u, '');
+
+export const cardIn = (text: string): string | null => {
+  const held = MASKED.exec(text)?.[1] ?? CARD_WORD.exec(text)?.[1] ?? null;
+
+  return held === null ? null : bareDigits(held);
+};
+
+interface Money {
+  sign: string | null;
+  amount: number;
+  currency: string | null;
+  at: number;
+  length: number;
+}
+
+const moneyIn = (text: string): Money[] => {
+  const found: Money[] = [];
+
+  for (const one of text.matchAll(MONEY)) {
+    const amount = readAmount(one[3] ?? '');
+    if (amount === null) continue;
+
+    const token = one[2] ?? one[4];
+    const currency = token ? currencyOf(token, '') : '';
+
+    found.push({
+      sign: one[1] ?? null,
+      amount,
+      currency: currency.length === 0 ? null : currency,
+      at: one.index,
+      length: one[0].length,
+    });
+  }
+
+  return found;
+};
+
+const directionOf = (text: string, sign: string | null): Direction | null => {
+  if (sign === '+') return 'income';
+  if (sign !== null) return 'expense';
+  if (EARNED.test(text)) return 'income';
+  if (SPENT.test(text)) return 'expense';
+
+  return null;
+};
+
+const merchantIn = (text: string): string | null => {
+  const clean = text
+    .replace(MASKED, ' ')
+    .replace(CARD_WORD, ' ')
+    .replace(TAIL, ' ')
+    .replace(CLOCK, ' ')
+    .replace(DATE, ' ')
+    .replace(MONEY, ' ')
+    .replace(EMOJI, ' ')
+    .replace(/[()]/gu, ' ')
+    .replace(/\s+/gu, ' ')
+    .replace(LEADING_WORD, ' ')
+    .replace(/^[\s.,;:–—-]+|[\s.,;:–—-]+$/gu, '')
+    .trim();
+
+  return clean.length >= 2 ? clean.slice(0, 60) : null;
+};
+
+const inBrackets = (text: string, money: Money): boolean =>
+  text.slice(Math.max(0, money.at - 2), money.at + 1).includes('(');
+
+export const readNotice = (
+  title: string,
+  text: string,
+  fallbackCurrency: string,
+): Reading | null => {
+  const whole = `${title} ${text}`.replace(/\s+/gu, ' ').trim();
+
+  const card = cardIn(whole);
+  const carded = whole.replace(MASKED, ' ').replace(CARD_WORD, ' ');
+  const tailless = carded.replace(TAIL, ' ');
+  const body = tailless.replace(CLOCK, ' ').replace(DATE, ' ');
+
+  const spent = moneyIn(body);
+  const first = spent[0];
+  if (!first) return null;
+
+  const direction = directionOf(body, first.sign);
+  const told = tailless.length !== carded.length;
+  if (direction === null && card === null && !told) return null;
+
+  const second = spent[1];
+  const account = second && inBrackets(body, second) ? second : null;
+
+  return {
+    direction: direction ?? 'expense',
+    amount: first.amount,
+    currency: first.currency ?? fallbackCurrency,
+    accountAmount: account?.amount ?? null,
+    accountCurrency: account?.currency ?? null,
+    merchant: merchantIn(text) ?? merchantIn(title),
+    card,
+  };
+};

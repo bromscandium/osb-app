@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { noticeTemplates } from '@/lib/providers/notices/templates';
+import { noticeBanks } from '@/lib/providers/notices/banks';
 import { institutions } from '@/features/banks/domain/institutions';
 
 const MANIFEST = join(
@@ -17,12 +17,10 @@ const declared = (): string[] => {
   return [...block.matchAll(/android:name="([^"]+)"/g)].map((one) => one[1]!);
 };
 
-const watched = [
-  ...new Set(noticeTemplates.flatMap((template) => [...template.packages])),
-];
+const watched = [...new Set(noticeBanks.flatMap((bank) => [...bank.packages]))];
 
 describe('the apps the phone lets us look for', () => {
-  it('names every package a template reads, and no other', () => {
+  it('names every package a bank reads, and no other', () => {
     expect(declared().sort()).toEqual([...watched].sort());
   });
 
@@ -31,13 +29,13 @@ describe('the apps the phone lets us look for', () => {
   });
 });
 
-describe('every bank a template reads', () => {
+describe('every bank a bank reads', () => {
   it('is an institution the app can name', () => {
     const known = new Set(institutions.map((one) => one.id));
 
-    const strangers = noticeTemplates
-      .filter((template) => template.packages.length > 0)
-      .map((template) => template.institutionId)
+    const strangers = noticeBanks
+      .filter((bank) => bank.packages.length > 0)
+      .map((bank) => bank.institutionId)
       .filter((id) => !known.has(id));
 
     expect(strangers).toEqual([]);

@@ -14,7 +14,7 @@ import {
 } from '@/lib/db/repositories/connections';
 import { noticeLinks } from '@/features/notifications/domain/catcher';
 import type { NoticeLink } from '@/features/notifications/domain/links';
-import { noticeTemplates } from '@/lib/providers/notices/templates';
+import { noticeBanks } from '@/lib/providers/notices/banks';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -65,7 +65,7 @@ export const ConnectionRow = ({ accountId, connectionId }: Props) => {
 
       {watching.map((link) => {
         const watched = institutionById(
-          noticeTemplates.find((one) => one.packages.includes(link.packageName))
+          noticeBanks.find((one) => one.packages.includes(link.packageName))
             ?.institutionId ?? '',
         );
 

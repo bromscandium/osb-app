@@ -28,7 +28,7 @@ import {
   institutions,
   type Holding,
 } from '@/features/banks/domain/institutions';
-import { noticeTemplates } from '@/lib/providers/notices/templates';
+import { noticeBanks } from '@/lib/providers/notices/banks';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveQuery } from '@/lib/db/live';
@@ -36,7 +36,7 @@ import { useLiveQuery } from '@/lib/db/live';
 const NONE = '#none';
 
 const institutionFor = (packageName: string): string | null =>
-  noticeTemplates.find((template) => template.packages.includes(packageName))
+  noticeBanks.find((template) => template.packages.includes(packageName))
     ?.institutionId ?? null;
 
 interface Kind {

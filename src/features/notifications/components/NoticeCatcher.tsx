@@ -32,8 +32,8 @@ import {
   markNoticeHandled,
   noticeListQuery,
 } from '@/lib/db/repositories/notices';
-import { parseAnyNotice } from '@/lib/providers/notices/parse';
-import { noticeTemplates } from '@/lib/providers/notices/templates';
+import { parseNotice } from '@/lib/providers/notices/parse';
+import { noticeBanks } from '@/lib/providers/notices/banks';
 import { syncedSinceQuery } from '@/lib/db/repositories/transactions';
 import { TWIN_WINDOW_MS, twinOf } from '@/features/notifications/domain/twin';
 import {
@@ -144,14 +144,14 @@ export const NoticeCatcher = () => {
       ) : (
         <View>
           {mine.map((notice) => {
-            const parsed = parseAnyNotice(
+            const parsed = parseNotice(
               {
                 packageName: notice.packageName,
                 title: notice.title,
                 text: notice.body,
                 postedAt: notice.postedAt,
               },
-              noticeTemplates,
+              noticeBanks,
             );
 
             const twin = parsed

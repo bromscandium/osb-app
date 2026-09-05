@@ -7,29 +7,24 @@ export interface Notice {
 
 export type Direction = 'expense' | 'income';
 
-export interface NoticePattern {
-  match: RegExp;
-  direction: Direction;
-  amount: number;
-  currency: readonly number[];
-  merchant: readonly number[];
-  card: readonly number[];
-}
-
-export interface NoticeTemplate {
-  institutionId: string;
-  packages: readonly string[];
-  defaultCurrency: string;
-  patterns: readonly NoticePattern[];
-}
-
-export interface ParsedNotice {
-  institutionId: string;
+export interface Reading {
   direction: Direction;
   amount: number;
   currency: string;
+  accountAmount: number | null;
+  accountCurrency: string | null;
   merchant: string | null;
   card: string | null;
+}
+
+export interface BankApp {
+  institutionId: string;
+  packages: readonly string[];
+  defaultCurrency: string;
+}
+
+export interface ParsedNotice extends Reading {
+  institutionId: string;
   occurredAt: string;
   source: string;
 }

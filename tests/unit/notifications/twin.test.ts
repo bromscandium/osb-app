@@ -8,7 +8,7 @@ import {
   type SyncedRow,
 } from '@/features/notifications/domain/twin';
 import { toMicros } from '@/lib/money';
-import { cardIn } from '@/lib/providers/notices/parse';
+import { cardIn } from '@/lib/providers/notices/read';
 
 const notice: Movement = {
   amount: 342.6,
