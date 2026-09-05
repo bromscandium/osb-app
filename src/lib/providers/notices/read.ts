@@ -88,6 +88,13 @@ const TAIL_WORDS = [
   'Sold',
   'Saldo del',
   'Bal\\.Bonus',
+  'Konta atlikums',
+  'Dostupnyj ostatok',
+  'Galutinis likutis',
+  'atlikums',
+  'likutis',
+  'Detalas',
+  'Detales',
 ]
   .sort((one, other) => other.length - one.length)
   .join('|');
@@ -160,6 +167,15 @@ const EARNED_WORDS = [
   'Проценти',
   'Відсотки',
   'на рахунок кешбеку',
+  'Sanemejs',
+  'Saņēmējs',
+  'Maksatajs',
+  'Maksātājs',
+  'Moketojas',
+  'atgriezts',
+  'ieskaitits',
+  'NAUDAS IEMAKSA',
+  'Ieskaitījums',
 ].join('|');
 
 const SPENT_WORDS = [
@@ -219,6 +235,14 @@ const SPENT_WORDS = [
   'Perekaz na kartku',
   'Perekaz',
   'Переказ на',
+  'samaksāts',
+  'samaksats',
+  'PIRKUMS',
+  'Pirkums',
+  'NAUDAS IZSN',
+  'has been sent',
+  'nusiųsta',
+  'apmokėta',
 ].join('|');
 
 const EARNED = new RegExp(`(?:${EARNED_WORDS})`, 'iu');
