@@ -136,10 +136,16 @@ const NewTransactionScreen = () => {
     return () => subscription.remove();
   }, [tryLeaving]);
 
+  const saved = useRef<'list' | 'quit' | null>(null);
+
   const leave = () => {
+    const how = saved.current;
+    saved.current = null;
+    if (how === null) return;
+
     toast(t('transactions.created'), 'success');
 
-    if (cameFromWidget) {
+    if (how === 'quit' || cameFromWidget) {
       quit();
       return;
     }
@@ -207,6 +213,7 @@ const NewTransactionScreen = () => {
             : undefined
         }
         onDirtyChange={setFilled}
+        onSaved={leave}
         bindSubmit={(run) => {
           submitRef.current = run;
         }}
@@ -278,8 +285,7 @@ const NewTransactionScreen = () => {
           if (first) await keepWaiting(first.id);
 
           await watchBudgets();
-          if (first) leave();
-          else quit();
+          saved.current = first ? 'list' : 'quit';
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}
@@ -294,7 +300,7 @@ const NewTransactionScreen = () => {
           await setTransactionTags(id, tagIds);
           await keepWaiting(id);
           await watchBudgets();
-          leave();
+          saved.current = 'list';
         }}
       />
     </Screen>

@@ -91,6 +91,7 @@ interface Props {
   initialParts?: readonly SplitPart[];
   bindSubmit?: (submit: (status?: TransactionStatus) => Promise<void>) => void;
   onDirtyChange?: (dirty: boolean) => void;
+  onSaved?: () => void;
   bindFill?: (fill: (draft: EntryReply) => void) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
@@ -118,6 +119,7 @@ export const TransactionForm = ({
   onSubmit,
   below,
   onSubmitSplit,
+  onSaved,
   tagIds = [],
   onTagsChange,
   onAttach,
@@ -366,6 +368,8 @@ export const TransactionForm = ({
         setSaving(false);
       }
 
+      onSaved?.();
+
       return;
     }
 
@@ -378,6 +382,8 @@ export const TransactionForm = ({
     } finally {
       setSaving(false);
     }
+
+    onSaved?.();
   };
 
   onDirtyChange?.(

@@ -231,6 +231,10 @@ const EditTransactionScreen = () => {
       <TransactionForm
         past={past ?? []}
         onDirtyChange={setDirty}
+        onSaved={() => {
+          toast(t('transactions.updated'), 'success');
+          router.dismissTo('/');
+        }}
         bindSubmit={(run) => {
           submitRef.current = run;
         }}
@@ -323,8 +327,6 @@ const EditTransactionScreen = () => {
             );
 
           await watchBudgets();
-          toast(t('transactions.updated'), 'success');
-          router.dismissTo('/');
         }}
         onSubmit={async (values, payeeName, status) => {
           await updateTransaction(
@@ -337,8 +339,6 @@ const EditTransactionScreen = () => {
           );
           await watchBudgets();
           await setTransactionTags(data.id, tagIds);
-          toast(t('transactions.updated'), 'success');
-          router.dismissTo('/');
         }}
       />
     </Screen>
