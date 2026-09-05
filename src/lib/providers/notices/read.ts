@@ -34,8 +34,12 @@ const MONEY = new RegExp(
 const CARD_WORD =
   /(?:картк\w*|карт\w*|card|kart\w*|karc\w*|kaart|carte|carta|tarjeta)\W{0,8}([*•·]{0,2}\d{4})(?!\d)/iu;
 
-const MASKED =
-  /(?<![\d*•·])(\d[*•·]{1,2}\d{2,4}|[*•·]{1,4}\s?\d{4})(?![\d*•·])/u;
+const MASK_CHARS = String.raw`[*•·xX]`;
+
+const MASKED = new RegExp(
+  String.raw`(?<![\d*•·xX])(\d{1,6}${MASK_CHARS}{1,6}\d{2,6}|${MASK_CHARS}{1,4}\s?\d{2,6})(?![\d*•·xX])`,
+  'u',
+);
 
 const TAIL_WORDS = [
   'Баланс',
@@ -66,6 +70,16 @@ const TAIL_WORDS = [
   'Rate',
   'Fee',
   'Bal',
+  'Dostupno',
+  'Dostypno',
+  'Ostatok',
+  'Zalyshok',
+  'Balans',
+  'Avl',
+  'Detali',
+  'Kredytnyi limit',
+  'Kesbek',
+  'Cashbek',
 ]
   .sort((one, other) => other.length - one.length)
   .join('|');
@@ -111,6 +125,22 @@ const EARNED_WORDS = [
   'Ingreso',
   'Reçu',
   'Gelen',
+  'Zarahovano',
+  'zarahovano',
+  'Postupila',
+  'Popolnen',
+  'Zarahuvannia',
+  'Nadhodzhennia',
+  'Perekaz vid',
+  'Zarplata',
+  'Postupilo',
+  'primit',
+  'recibido',
+  'erhalten',
+  'ricevuto',
+  'otrzyman\\w*',
+  'Отримали',
+  'Зараховано',
 ].join('|');
 
 const SPENT_WORDS = [
@@ -143,6 +173,29 @@ const SPENT_WORDS = [
   'Pago',
   'Paiement',
   'Ödeme',
+  'Spysano',
+  'Splacheno',
+  'Avtoryzovano',
+  'Avtorizovano',
+  'Kupivlya',
+  'Kupivlia',
+  'Pokupka',
+  'Snyatiye',
+  'Zniattia hotivky',
+  'Gotivka',
+  'Platezh',
+  'Plateni',
+  'Platizh',
+  'Oplacheno',
+  'plătit',
+  'pagado',
+  'bezahlt',
+  'pagato',
+  'zapłac\\w*',
+  'сплачено',
+  'витрачено',
+  'Sold',
+  'utracen',
 ].join('|');
 
 const EARNED = new RegExp(`(?:${EARNED_WORDS})`, 'iu');
@@ -275,14 +328,15 @@ export const readNotice = (
   const body = tailless.replace(CLOCK, ' ').replace(DATE, ' ');
 
   const spent = moneyIn(body);
-  const first = spent[0];
+  const at = spent.findIndex((one) => one.currency !== null);
+  const first = spent[at === -1 ? 0 : at];
   if (!first) return null;
 
   const direction = directionOf(body, first.sign);
   const told = tailless.length !== carded.length;
   if (direction === null && card === null && !told) return null;
 
-  const second = spent[1];
+  const second = spent[spent.indexOf(first) + 1];
   const account = second && inBrackets(body, second) ? second : null;
 
   return {
