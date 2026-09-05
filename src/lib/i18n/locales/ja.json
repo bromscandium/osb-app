@@ -1169,7 +1169,8 @@
     "channelSync": "同期",
     "channelSyncHint": "銀行が自分で帳簿に書いたもの。",
     "confirmations": "アプリ内の確認を表示",
-    "confirmationsHint": "エラーは常に表示されます。"
+    "confirmationsHint": "エラーは常に表示されます。",
+    "general": "一般"
   },
   "notices": {
     "title": "銀行の通知",

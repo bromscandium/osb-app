@@ -1182,7 +1182,8 @@
     "channelSync": "Eşitleme",
     "channelSyncHint": "Bankanın deftere kendi yazdıkları.",
     "confirmations": "Onayları uygulamada göster",
-    "confirmationsHint": "Hatalar her zaman gösterilir."
+    "confirmationsHint": "Hatalar her zaman gösterilir.",
+    "general": "Genel"
   },
   "notices": {
     "title": "Banka bildirimleri",

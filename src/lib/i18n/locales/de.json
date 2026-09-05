@@ -1182,7 +1182,8 @@
     "channelSync": "Synchronisierung",
     "channelSyncHint": "Was eine Bank selbst ins Buch geschrieben hat.",
     "confirmations": "Bestätigungen in der App zeigen",
-    "confirmationsHint": "Fehler werden immer gezeigt."
+    "confirmationsHint": "Fehler werden immer gezeigt.",
+    "general": "Allgemein"
   },
   "notices": {
     "title": "Bankmeldungen",

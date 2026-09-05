@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import { AppState, useColorScheme } from 'react-native';
 
 import { useAppearanceStore } from '@/store/appearance';
@@ -10,22 +10,42 @@ export * from './build';
 
 const TICK_MS = 30000;
 
-const useMinuteTick = (running: boolean): void => {
-  const [, setTick] = useState(0);
+let minute = 0;
+let beat: ReturnType<typeof setInterval> | null = null;
+let woke: { remove: () => void } | null = null;
+const listeners = new Set<() => void>();
 
-  useEffect(() => {
-    if (!running) return;
+const tick = (): void => {
+  minute += 1;
+  for (const listener of listeners) listener();
+};
 
-    const beat = setInterval(() => setTick((held) => held + 1), TICK_MS);
-    const woke = AppState.addEventListener('change', (next) => {
-      if (next === 'active') setTick((held) => held + 1);
+const listen = (listener: () => void): (() => void) => {
+  listeners.add(listener);
+
+  if (beat === null) {
+    beat = setInterval(tick, TICK_MS);
+    woke = AppState.addEventListener('change', (next) => {
+      if (next === 'active') tick();
     });
+  }
 
-    return () => {
-      clearInterval(beat);
-      woke.remove();
-    };
-  }, [running]);
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size > 0 || beat === null) return;
+
+    clearInterval(beat);
+    beat = null;
+    woke?.remove();
+    woke = null;
+  };
+};
+
+const idle = (): (() => void) => () => undefined;
+const minuteNow = (): number => minute;
+
+const useMinuteTick = (running: boolean): void => {
+  useSyncExternalStore(running ? listen : idle, minuteNow, minuteNow);
 };
 
 export const useResolvedScheme = (): ResolvedScheme => {

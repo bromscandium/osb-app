@@ -51,7 +51,7 @@ const NotificationsScreen = () => {
           />
         ) : null}
 
-        <Section title={t('notifications.title')}>
+        <Section title={t('notifications.general')}>
           <NoticeHeadings
             labels={[t('notifications.tabSystem'), t('notifications.tabInApp')]}
           />

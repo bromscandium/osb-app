@@ -1182,7 +1182,8 @@
     "channelSync": "Szinkronizálás",
     "channelSyncHint": "Amit a bank magától írt a könyvbe.",
     "confirmations": "Visszajelzések mutatása az appban",
-    "confirmationsHint": "A hibák mindig megjelennek."
+    "confirmationsHint": "A hibák mindig megjelennek.",
+    "general": "Általános"
   },
   "notices": {
     "title": "Banki értesítések",

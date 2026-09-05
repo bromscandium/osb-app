@@ -1182,7 +1182,8 @@
     "channelSync": "Synchronisatie",
     "channelSyncHint": "Wat een bank zelf in het boek schreef.",
     "confirmations": "Bevestigingen in de app tonen",
-    "confirmationsHint": "Fouten worden altijd getoond."
+    "confirmationsHint": "Fouten worden altijd getoond.",
+    "general": "Algemeen"
   },
   "notices": {
     "title": "Bankmeldingen",

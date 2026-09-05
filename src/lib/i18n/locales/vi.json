@@ -1169,7 +1169,8 @@
     "channelSync": "Đồng bộ",
     "channelSyncHint": "Những gì ngân hàng tự ghi vào sổ.",
     "confirmations": "Hiện xác nhận trong ứng dụng",
-    "confirmationsHint": "Lỗi luôn được hiện."
+    "confirmationsHint": "Lỗi luôn được hiện.",
+    "general": "Chung"
   },
   "notices": {
     "title": "Thông báo ngân hàng",

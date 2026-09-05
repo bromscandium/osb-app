@@ -19,13 +19,13 @@ export const remindAt = (nextRunAt: string, leadHours = LEAD_HOURS): string =>
 export const remindersFor = (
   rows: readonly DueRecurrence[],
   now: Date,
-  leadHours = LEAD_HOURS,
+  at: (nextRunAt: string) => string = (nextRunAt) => remindAt(nextRunAt),
 ): Reminder[] =>
   rows
     .filter((row) => !row.autoPost && row.nextRunAt !== null)
     .map((row) => ({
       id: row.id,
-      at: remindAt(String(row.nextRunAt), leadHours),
+      at: at(String(row.nextRunAt)),
     }))
     .filter((reminder) => Date.parse(reminder.at) > now.getTime())
     .sort((left, right) => left.at.localeCompare(right.at));

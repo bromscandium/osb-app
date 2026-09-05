@@ -81,8 +81,26 @@ export const nextOccurrence = (from: Date, timing: NoticeTiming): Date => {
   const when = new Date(from);
   when.setHours(timing.hour, timing.minute, 0, 0);
 
+  if (timing.days > 1) {
+    when.setDate(from.getDate() + timing.days);
+    return when;
+  }
+
   if (when.getTime() <= from.getTime()) when.setDate(when.getDate() + 1);
-  if (timing.days > 1) when.setDate(when.getDate() + (timing.days - 1));
 
   return when;
+};
+
+export const aheadOf = (
+  target: string,
+  timing: NoticeTiming,
+): string | null => {
+  const due = Date.parse(target);
+  if (!Number.isFinite(due)) return null;
+
+  const when = new Date(due);
+  when.setDate(when.getDate() - Math.max(0, timing.days));
+  when.setHours(timing.hour, timing.minute, 0, 0);
+
+  return when.toISOString();
 };

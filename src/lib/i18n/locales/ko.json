@@ -1169,7 +1169,8 @@
     "channelSync": "동기화",
     "channelSyncHint": "은행이 스스로 장부에 적은 것.",
     "confirmations": "앱 안에서 확인 표시",
-    "confirmationsHint": "오류는 항상 표시됩니다."
+    "confirmationsHint": "오류는 항상 표시됩니다.",
+    "general": "일반"
   },
   "notices": {
     "title": "은행 알림",

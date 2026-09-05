@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -19,12 +19,8 @@ export const useDraftReminder = (ready: boolean): void => {
   const { data } = useLiveData(() => draftCountQuery(), ['transactions']);
 
   const waiting = ready && (data?.[0]?.total ?? 0) > 0;
-  const held = useRef<boolean | null>(null);
 
   useEffect(() => {
-    if (held.current === waiting) return;
-    held.current = waiting;
-
     const settle = async () => {
       const kept = await readSetting(KEY);
       if (kept) await cancelNotice(kept);

@@ -1182,7 +1182,8 @@
     "channelSync": "Sync",
     "channelSyncHint": "What a bank wrote into the ledger on its own.",
     "confirmations": "Show confirmations in the app",
-    "confirmationsHint": "Errors are always shown."
+    "confirmationsHint": "Errors are always shown.",
+    "general": "General"
   },
   "notices": {
     "title": "Bank notifications",

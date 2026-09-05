@@ -1,4 +1,6 @@
 import { readSecret, warnAt, writeSecret } from '@/lib/secrets';
+import { loadNoticeSchedule } from '@/features/notifications/domain/prefs';
+import { aheadOf, timingOf } from '@/features/notifications/domain/schedule';
 import { cancelNotice, scheduleNotice } from '@/lib/notify/local';
 import { channelFor } from '@/features/notifications/domain/channels';
 
@@ -19,7 +21,11 @@ export const scheduleReminder = async (
 ): Promise<boolean> => {
   await cancelReminder();
 
-  const at = warnAt(expiresAt);
+  const timing = timingOf(await loadNoticeSchedule(), 'vaultExpiry');
+
+  const at =
+    (expiresAt ? aheadOf(expiresAt, timing) : null) ?? warnAt(expiresAt);
+
   if (!at) return false;
 
   const id = await scheduleNotice(

@@ -1,4 +1,5 @@
 import { and, asc, desc, eq, gte, isNotNull, or, sql } from 'drizzle-orm';
+import type { AnyColumn, SQL } from 'drizzle-orm';
 
 import { categories, db, payees, transactions } from '@/lib/db';
 import { newId } from '@/lib/id';
@@ -67,7 +68,19 @@ export const payeePageQuery = (
   )}, 0)`;
 
   const needle = query.trim();
-  const like = `%${needle.toLowerCase()}%`;
+  const escaped = needle.replace(/[\\%_]/gu, (one) => `\\${one}`);
+
+  const shapes = [
+    ...new Set([
+      escaped.toLowerCase(),
+      escaped.toUpperCase(),
+      escaped.charAt(0).toUpperCase() + escaped.slice(1).toLowerCase(),
+    ]),
+  ].map((one) => `%${one}%`);
+
+  const matches = (column: SQL | AnyColumn): SQL =>
+    or(...shapes.map((shape) => sql`${column} like ${shape} escape '\'`)) ??
+    sql`1 = 1`;
 
   return db
     .select({
@@ -88,8 +101,8 @@ export const payeePageQuery = (
         gte(kindUsage, filter.atLeast),
         needle
           ? or(
-              sql`lower(${payees.name}) like ${like}`,
-              sql`lower(coalesce(${categories.name}, '')) like ${like}`,
+              matches(payees.name),
+              matches(sql`coalesce(${categories.name}, '')`),
             )
           : undefined,
       ),

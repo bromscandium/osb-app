@@ -1182,7 +1182,8 @@
     "channelSync": "Synkronisering",
     "channelSyncHint": "Vad en bank skrev in i boken på egen hand.",
     "confirmations": "Visa bekräftelser i appen",
-    "confirmationsHint": "Fel visas alltid."
+    "confirmationsHint": "Fel visas alltid.",
+    "general": "Allmänt"
   },
   "notices": {
     "title": "Bankaviseringar",

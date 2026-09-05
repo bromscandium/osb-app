@@ -1182,7 +1182,8 @@
     "channelSync": "समन्वयन",
     "channelSyncHint": "जो बैंक ने स्वयं बही में लिखा।",
     "confirmations": "ऐप में पुष्टियाँ दिखाएँ",
-    "confirmationsHint": "त्रुटियाँ हमेशा दिखाई जाती हैं।"
+    "confirmationsHint": "त्रुटियाँ हमेशा दिखाई जाती हैं।",
+    "general": "सामान्य"
   },
   "notices": {
     "title": "बैंक सूचनाएँ",

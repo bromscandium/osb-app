@@ -1195,7 +1195,8 @@
     "channelSync": "Sincronizare",
     "channelSyncHint": "Ce a scris banca în registru singură.",
     "confirmations": "Arată confirmările în aplicație",
-    "confirmationsHint": "Erorile sunt arătate întotdeauna."
+    "confirmationsHint": "Erorile sunt arătate întotdeauna.",
+    "general": "General"
   },
   "notices": {
     "title": "Notificări bancare",

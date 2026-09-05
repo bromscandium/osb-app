@@ -1208,7 +1208,8 @@
     "channelSync": "Synchronizacja",
     "channelSyncHint": "Co bank zapisał do księgi sam.",
     "confirmations": "Pokazuj potwierdzenia w aplikacji",
-    "confirmationsHint": "Błędy są pokazywane zawsze."
+    "confirmationsHint": "Błędy są pokazywane zawsze.",
+    "general": "Ogólne"
   },
   "notices": {
     "title": "Powiadomienia banków",

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { FlatList, Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
@@ -22,13 +22,17 @@ const CYCLES_FROM = 6;
 const pad = (WHEEL_HEIGHT - WHEEL_ITEM) / 2;
 
 export const Wheel = <T,>({ values, index, label, onPick }: Props<T>) => {
-  const scroller = useRef<ScrollView>(null);
+  const scroller = useRef<FlatList<T>>(null);
   const settled = useRef(false);
   const cyclic = values.length >= CYCLES_FROM;
 
   const blocks = cyclic ? BLOCKS : 1;
   const offset = cyclic ? MIDDLE * values.length : 0;
-  const rolled = Array.from({ length: blocks }, () => values).flat();
+
+  const rolled = useMemo(
+    () => Array.from({ length: blocks }, () => values).flat(),
+    [blocks, values],
+  );
 
   const restAt = useCallback(
     (at: number) => (offset + at) * WHEEL_ITEM,
@@ -39,16 +43,31 @@ export const Wheel = <T,>({ values, index, label, onPick }: Props<T>) => {
     const first = !settled.current;
     settled.current = true;
 
-    scroller.current?.scrollTo({ y: restAt(index), animated: !first });
+    scroller.current?.scrollToOffset({
+      offset: restAt(index),
+      animated: !first,
+    });
   }, [index, restAt]);
 
   return (
     <View style={{ height: WHEEL_HEIGHT }} className="flex-1">
-      <ScrollView
+      <FlatList
         ref={scroller}
+        data={rolled}
+        keyExtractor={(_entry, at) => String(at)}
         showsVerticalScrollIndicator={false}
         snapToInterval={WHEEL_ITEM}
         decelerationRate="fast"
+        initialNumToRender={WHEEL_ROWS + 2}
+        maxToRenderPerBatch={WHEEL_ROWS + 2}
+        windowSize={3}
+        removeClippedSubviews
+        getItemLayout={(_data, at) => ({
+          length: WHEEL_ITEM,
+          offset: WHEEL_ITEM * at,
+          index: at,
+        })}
+        initialScrollIndex={offset + index}
         contentContainerStyle={{ paddingVertical: pad }}
         onMomentumScrollEnd={(event) => {
           const at = Math.round(event.nativeEvent.contentOffset.y / WHEEL_ITEM);
@@ -57,23 +76,21 @@ export const Wheel = <T,>({ values, index, label, onPick }: Props<T>) => {
 
           if (entry !== undefined) onPick(entry);
           if (cyclic) {
-            scroller.current?.scrollTo({
-              y: restAt(picked),
+            scroller.current?.scrollToOffset({
+              offset: restAt(picked),
               animated: false,
             });
           }
         }}
-      >
-        {rolled.map((entry, at) => {
+        renderItem={({ item, index: at }) => {
           const active = at % values.length === index;
 
           return (
             <Pressable
-              key={at}
               accessibilityRole="button"
-              accessibilityLabel={label(entry)}
+              accessibilityLabel={label(item)}
               accessibilityState={{ selected: active }}
-              onPress={() => onPick(entry)}
+              onPress={() => onPick(item)}
               style={{ height: WHEEL_ITEM }}
               className={cn(
                 'items-center justify-center rounded-lg active:opacity-70',
@@ -81,12 +98,12 @@ export const Wheel = <T,>({ values, index, label, onPick }: Props<T>) => {
               )}
             >
               <Text variant="label" tone={active ? 'primary' : 'default'}>
-                {label(entry)}
+                {label(item)}
               </Text>
             </Pressable>
           );
-        })}
-      </ScrollView>
+        }}
+      />
     </View>
   );
 };

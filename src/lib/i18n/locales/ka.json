@@ -1182,7 +1182,8 @@
     "channelSync": "სინქრონიზაცია",
     "channelSyncHint": "რაც ბანკმა თავად ჩაწერა წიგნში.",
     "confirmations": "დადასტურებების ჩვენება აპლიკაციაში",
-    "confirmationsHint": "შეცდომები ყოველთვის ჩანს."
+    "confirmationsHint": "შეცდომები ყოველთვის ჩანს.",
+    "general": "ზოგადი"
   },
   "notices": {
     "title": "ბანკის შეტყობინებები",

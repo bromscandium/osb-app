@@ -1195,7 +1195,8 @@
     "channelSync": "Synchronisation",
     "channelSyncHint": "Ce que la banque a inscrit au livre elle-même.",
     "confirmations": "Afficher les confirmations dans l'app",
-    "confirmationsHint": "Les erreurs sont toujours affichées."
+    "confirmationsHint": "Les erreurs sont toujours affichées.",
+    "general": "Général"
   },
   "notices": {
     "title": "Notifications bancaires",

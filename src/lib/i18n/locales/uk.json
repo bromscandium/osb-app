@@ -1208,7 +1208,8 @@
     "channelSync": "Синхронізація",
     "channelSyncHint": "Що банк записав до книги сам.",
     "confirmations": "Показувати підтвердження в застосунку",
-    "confirmationsHint": "Помилки показуються завжди."
+    "confirmationsHint": "Помилки показуються завжди.",
+    "general": "Загальні"
   },
   "notices": {
     "title": "Сповіщення банків",

@@ -1208,7 +1208,8 @@
     "channelSync": "Synchronizácia",
     "channelSyncHint": "Čo banka zapísala do knihy sama.",
     "confirmations": "Zobrazovať potvrdenia v aplikácii",
-    "confirmationsHint": "Chyby sa zobrazujú vždy."
+    "confirmationsHint": "Chyby sa zobrazujú vždy.",
+    "general": "Všeobecné"
   },
   "notices": {
     "title": "Bankové upozornenia",

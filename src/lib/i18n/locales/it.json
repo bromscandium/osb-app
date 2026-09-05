@@ -1195,7 +1195,8 @@
     "channelSync": "Sincronizzazione",
     "channelSyncHint": "Ciò che la banca ha scritto nel libro da sola.",
     "confirmations": "Mostrare le conferme nell'app",
-    "confirmationsHint": "Gli errori sono sempre mostrati."
+    "confirmationsHint": "Gli errori sono sempre mostrati.",
+    "general": "Generali"
   },
   "notices": {
     "title": "Notifiche bancarie",

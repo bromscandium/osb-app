@@ -23,7 +23,61 @@ const SYMBOLS: Readonly<Record<string, string>> = {
 };
 
 const SYMBOL = String.raw`₴|€|\$|£|₾|₺|₸|₼|₪|₹|грн|zł|Kč|Ft|lei|лв|kr|din`;
-const CODE = String.raw`[A-Z]{3}`;
+
+const CODES = [
+  'UAH',
+  'EUR',
+  'USD',
+  'GBP',
+  'PLN',
+  'CZK',
+  'SEK',
+  'NOK',
+  'DKK',
+  'CHF',
+  'HUF',
+  'RON',
+  'BGN',
+  'RSD',
+  'TRY',
+  'GEL',
+  'AMD',
+  'AZN',
+  'KZT',
+  'MDL',
+  'ILS',
+  'INR',
+  'JPY',
+  'CNY',
+  'CAD',
+  'AUD',
+  'BAM',
+  'MKD',
+  'ALL',
+  'ISK',
+  'AED',
+  'SAR',
+  'EGP',
+  'THB',
+  'VND',
+  'IDR',
+  'KRW',
+  'SGD',
+  'HKD',
+  'NZD',
+  'MXN',
+  'BRL',
+  'ZAR',
+  'UZS',
+  'KGS',
+  'TJS',
+  'TMT',
+  'MNT',
+  'PHP',
+  'MYR',
+];
+
+const CODE = CODES.join('|');
 const DIGITS = String.raw`\d[\d\s  .,']*\d|\d`;
 
 const MONEY = new RegExp(
@@ -256,21 +310,7 @@ const FILLER = new RegExp(
   'giu',
 );
 
-const MONIES = [
-  ...new Set([
-    ...Object.values(SYMBOLS),
-    'USD',
-    'CHF',
-    'DKK',
-    'NOK',
-    'MDL',
-    'AMD',
-    'JPY',
-    'CNY',
-    'CAD',
-    'AUD',
-  ]),
-].join('|');
+const MONIES = [...new Set([...Object.values(SYMBOLS), ...CODES])].join('|');
 
 const STRAY_MONEY = new RegExp(
   `^(?:(?:\\b(?:${MONIES})\\b|${SYMBOL})[\\s.,·:-]*)+|(?:[\\s.,·:-]*(?:\\b(?:${MONIES})\\b|${SYMBOL}))+$`,

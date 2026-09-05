@@ -1195,7 +1195,8 @@
     "channelSync": "Sincronização",
     "channelSyncHint": "O que o banco escreveu no livro sozinho.",
     "confirmations": "Mostrar confirmações na aplicação",
-    "confirmationsHint": "Os erros são sempre mostrados."
+    "confirmationsHint": "Os erros são sempre mostrados.",
+    "general": "Geral"
   },
   "notices": {
     "title": "Notificações do banco",

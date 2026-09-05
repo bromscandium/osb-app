@@ -1169,7 +1169,8 @@
     "channelSync": "Sinkronisasi",
     "channelSyncHint": "Apa yang ditulis bank sendiri ke dalam buku.",
     "confirmations": "Tampilkan konfirmasi di aplikasi",
-    "confirmationsHint": "Kesalahan selalu ditampilkan."
+    "confirmationsHint": "Kesalahan selalu ditampilkan.",
+    "general": "Umum"
   },
   "notices": {
     "title": "Notifikasi bank",

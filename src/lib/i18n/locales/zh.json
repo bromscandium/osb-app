@@ -1169,7 +1169,8 @@
     "channelSync": "同步",
     "channelSyncHint": "银行自行写入账本的内容。",
     "confirmations": "在应用内显示确认",
-    "confirmationsHint": "错误始终显示。"
+    "confirmationsHint": "错误始终显示。",
+    "general": "通用"
   },
   "notices": {
     "title": "银行通知",
