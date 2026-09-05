@@ -147,9 +147,13 @@ const SPENT_WORDS = [
 
 const EARNED = new RegExp(`(?:${EARNED_WORDS})`, 'iu');
 const SPENT = new RegExp(`(?:${SPENT_WORDS})`, 'iu');
-const LEADING_WORD = new RegExp(
-  `^\\s*(?:${EARNED_WORDS}|${SPENT_WORDS})`,
-  'iu',
+const TOLD_WORD = new RegExp(`(?:${EARNED_WORDS}|${SPENT_WORDS})`, 'giu');
+
+const FILLER_WORDS = 'at|to|from|of|in|for|by|the|a|you|your|на|в|у|до|від|з';
+
+const FILLER = new RegExp(
+  `^(?:(?:${FILLER_WORDS})\\b[\\s.,·:-]*)+|(?:[\\s.,·:-]*\\b(?:${FILLER_WORDS}))+$`,
+  'giu',
 );
 
 const currencyOf = (token: string | undefined, fallback: string): string => {
@@ -220,8 +224,12 @@ const merchantIn = (text: string): string | null => {
     .replace(EMOJI, ' ')
     .replace(/[()]/gu, ' ')
     .replace(/\s+/gu, ' ')
-    .replace(LEADING_WORD, ' ')
-    .replace(/^[\s.,;:–—-]+|[\s.,;:–—-]+$/gu, '')
+    .replace(TOLD_WORD, ' ')
+    .replace(/\s+/gu, ' ')
+    .trim()
+    .replace(FILLER, ' ')
+    .replace(/\s+/gu, ' ')
+    .replace(/^[\s.,;:–—·-]+|[\s.,;:–—·-]+$/gu, '')
     .trim();
 
   return clean.length >= 2 ? clean.slice(0, 60) : null;
