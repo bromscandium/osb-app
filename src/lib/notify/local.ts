@@ -28,9 +28,9 @@ let wanted: readonly ChannelSetup[] = [];
 
 export const openChannels = async (
   setups: readonly ChannelSetup[],
-): Promise<void> => {
+): Promise<boolean> => {
   if (setups.length > 0) wanted = setups;
-  if (Platform.OS !== 'android') return;
+  if (Platform.OS !== 'android') return true;
 
   for (const setup of wanted) {
     try {
@@ -40,13 +40,15 @@ export const openChannels = async (
         importance: IMPORTANCE[setup.loudness],
       });
     } catch {
-      return;
+      return false;
     }
   }
 
   await Notifications.deleteNotificationChannelAsync(OLD_CHANNEL).catch(
     () => undefined,
   );
+
+  return true;
 };
 
 export const allowed = async (): Promise<boolean> => {
