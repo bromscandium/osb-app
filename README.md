@@ -86,14 +86,6 @@ stack, with its own schema and its own interface.
 This project is not affiliated with, associated with, authorised by, endorsed
 by, or in any way officially connected to the developers of Bluecoins.
 
-Notification formats were understood with the help of
-[zenmoney/sms-formats](https://github.com/zenmoney/sms-formats), a
-community-maintained collection of bank SMS and push formats covering some 730
-banks. That repository carries no licence, so nothing in it is copied here —
-neither its patterns nor its example texts. It was read to learn what a bank
-notification actually looks like; every pattern and every test fixture in OSB
-was written from notifications caught on a device.
-
 ## License
 
 [MIT](LICENSE)
