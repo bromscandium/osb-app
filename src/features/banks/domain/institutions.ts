@@ -53,6 +53,7 @@ export const institutions: readonly Institution[] = [
   reads('sensebank', 'Sense Bank', 'UA'),
   reads('raiffeisen', 'Raiffeisen Bank', 'UA'),
   reads('ukrsibbank', 'UKRSIBBANK', 'UA'),
+  reads('csas', 'Česká spořitelna', 'CZ'),
   reads('csob', 'ČSOB', 'CZ'),
   reads('airbank', 'Air Bank', 'CZ'),
   reads('moneta', 'MONETA', 'CZ'),
@@ -179,6 +180,14 @@ export const institutions: readonly Institution[] = [
   reads('vrbank', 'VR Banking', 'DE'),
   reads('yapikredi', 'Yapi Kredi', 'TR'),
   reads('ziraat', 'Ziraat Bankasi', 'TR'),
+  reads('alior', 'Alior Bank', 'PL'),
+  reads('halyk', 'Halyk Bank', 'KZ'),
+  reads('swedbanklt', 'Swedbank', 'LT'),
+  reads('swedbanklv', 'Swedbank', 'LV'),
+  reads('seblv', 'SEB', 'LV'),
+  reads('sebee', 'SEB', 'EE'),
+  reads('seblt', 'SEB', 'LT'),
+  reads('procreditua', 'ProCredit Bank', 'UA'),
 ];
 
 export const ACCESS_LABELS: Record<Access, TranslationKey> = {

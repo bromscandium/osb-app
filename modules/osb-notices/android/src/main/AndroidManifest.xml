@@ -49,6 +49,7 @@
     <package android:name="com.monese.monese.live" />
     <package android:name="com.paypal.android.p2pmobile" />
     <package android:name="com.pozitron.iscep" />
+    <package android:name="com.quipugmbh.mba.ukraine" />
     <package android:name="com.rbs.mobile.android.natwest" />
     <package android:name="com.revolut.revolut" />
     <package android:name="com.starfinanz.smob.android.sfinanzstatus" />
@@ -61,6 +62,7 @@
     <package android:name="com.ykb.android" />
     <package android:name="com.ziraat.ziraatmobil" />
     <package android:name="cz.airbank.android" />
+    <package android:name="cz.csas.georgego" />
     <package android:name="cz.csob.smart" />
     <package android:name="cz.fio.sb2" />
     <package android:name="cz.kb.ndb" />
@@ -85,14 +87,21 @@
     <package android:name="hu.otpbank.mobile" />
     <package android:name="kz.forte.bank" />
     <package android:name="kz.kaspi.mobile" />
+    <package android:name="kz.kkb.homebank" />
+    <package android:name="lt.swedbank.mobile" />
+    <package android:name="lv.swedbank.mobile" />
     <package android:name="mobi.societegenerale.mobile.lappli" />
     <package android:name="net.bnpparibas.mescomptes" />
     <package android:name="nl.rabomobiel" />
     <package android:name="no.apps.dnbnor" />
+    <package android:name="pl.aliorbank.aib" />
     <package android:name="pl.bzwbk.bzwbk24" />
     <package android:name="pl.ing.mojeing" />
     <package android:name="pl.mbank" />
     <package android:name="pl.pkobp.iko" />
+    <package android:name="se.seb.estonia" />
+    <package android:name="se.seb.latvia" />
+    <package android:name="se.seb.lithuania" />
     <package android:name="se.seb.privatkund" />
     <package android:name="se.swedbank.mobil" />
     <package android:name="sk.slsp.georgego" />
