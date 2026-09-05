@@ -1174,7 +1174,15 @@
     "daysBefore": "Hány nappal előtte",
     "allow": "Engedélyezés",
     "bankWrote": "A banktól",
-    "bankWroteHint": "Amikor egy szinkronizálás új műveleteket hoz."
+    "bankWroteHint": "Amikor egy szinkronizálás új műveleteket hoz.",
+    "channelLimits": "Korlátok",
+    "channelLimitsHint": "Egy keret, amelyet már túlléptél.",
+    "channelReminders": "Emlékeztetők",
+    "channelRemindersHint": "Fizetések, piszkozatok, hamarosan záró széf.",
+    "channelSync": "Szinkronizálás",
+    "channelSyncHint": "Amit a bank magától írt a könyvbe.",
+    "confirmations": "Visszajelzések mutatása az appban",
+    "confirmationsHint": "A hibák mindig megjelennek."
   },
   "notices": {
     "title": "Banki értesítések",

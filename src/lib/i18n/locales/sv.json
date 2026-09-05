@@ -1174,7 +1174,15 @@
     "daysBefore": "Dagar innan",
     "allow": "Tillåt",
     "bankWrote": "Från banken",
-    "bankWroteHint": "När en synkronisering hämtar nya transaktioner."
+    "bankWroteHint": "När en synkronisering hämtar nya transaktioner.",
+    "channelLimits": "Gränser",
+    "channelLimitsHint": "En budget du redan passerat.",
+    "channelReminders": "Påminnelser",
+    "channelRemindersHint": "Betalningar, utkast, ett valv som snart stängs.",
+    "channelSync": "Synkronisering",
+    "channelSyncHint": "Vad en bank skrev in i boken på egen hand.",
+    "confirmations": "Visa bekräftelser i appen",
+    "confirmationsHint": "Fel visas alltid."
   },
   "notices": {
     "title": "Bankaviseringar",

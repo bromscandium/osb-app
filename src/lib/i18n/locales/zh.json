@@ -1161,7 +1161,15 @@
     "daysBefore": "提前几天",
     "allow": "允许",
     "bankWrote": "来自银行",
-    "bankWroteHint": "同步带回新交易时。"
+    "bankWroteHint": "同步带回新交易时。",
+    "channelLimits": "限额",
+    "channelLimitsHint": "你已经超出的预算。",
+    "channelReminders": "提醒",
+    "channelRemindersHint": "待付款项、草稿、即将关闭的保险库。",
+    "channelSync": "同步",
+    "channelSyncHint": "银行自行写入账本的内容。",
+    "confirmations": "在应用内显示确认",
+    "confirmationsHint": "错误始终显示。"
   },
   "notices": {
     "title": "银行通知",

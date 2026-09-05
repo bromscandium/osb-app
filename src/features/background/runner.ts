@@ -11,6 +11,7 @@ import { postDueRecurrences } from '@/lib/db/repositories/recurrences';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { presentNotice } from '@/lib/notify/local';
+import { channelFor } from '@/features/notifications/domain/channels';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import type { BudgetStage } from '@/features/budgets/domain/alerts';
@@ -64,15 +65,18 @@ const checkBudgets = async (now: Date): Promise<number> => {
     const kind = alert.stage === 'over' ? 'budgetOver' : 'budgetNear';
     if (!prefs[kind].system) continue;
 
-    const sent = await presentNotice({
-      title: i18next.t(
-        alert.stage === 'over' ? 'budgets.overTitle' : 'budgets.nearTitle',
-      ),
-      body: i18next.t(
-        alert.stage === 'over' ? 'budgets.overBody' : 'budgets.nearBody',
-        { name: alert.name },
-      ),
-    });
+    const sent = await presentNotice(
+      {
+        title: i18next.t(
+          alert.stage === 'over' ? 'budgets.overTitle' : 'budgets.nearTitle',
+        ),
+        body: i18next.t(
+          alert.stage === 'over' ? 'budgets.overBody' : 'budgets.nearBody',
+          { name: alert.name },
+        ),
+      },
+      channelFor(kind),
+    );
 
     if (sent) alerted += 1;
   }
@@ -88,10 +92,13 @@ const tellAboutTheBank = async (written: number): Promise<boolean> => {
   const prefs = await loadNoticePrefs();
   if (!prefs.bankWrote.system) return false;
 
-  return presentNotice({
-    title: i18next.t('connections.wroteTitle'),
-    body: i18next.t('connections.wroteBody', { count: written }),
-  });
+  return presentNotice(
+    {
+      title: i18next.t('connections.wroteTitle'),
+      body: i18next.t('connections.wroteBody', { count: written }),
+    },
+    channelFor('bankWrote'),
+  );
 };
 
 const keepACopy = async (now: Date): Promise<boolean> => {

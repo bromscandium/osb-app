@@ -14,6 +14,7 @@ import { Text } from '@/components/ui/Text';
 import { useTheme, type Palette } from '@/lib/theme';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
+import { useNoticeUi } from '@/store/notices';
 
 export type ToastTone = 'success' | 'error' | 'info';
 
@@ -54,13 +55,20 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
   const [waiting, setWaiting] = useState<Toast[]>([]);
   const [progress] = useState(() => new Animated.Value(0));
 
-  const show = useCallback<Show>((message, tone = 'info') => {
-    setWaiting((held) =>
-      held.length > 0 && held[0]?.message === message
-        ? held
-        : [...held, { message, tone }].slice(-MOST_WAITING),
-    );
-  }, []);
+  const confirmations = useNoticeUi((state) => state.confirmations);
+
+  const show = useCallback<Show>(
+    (message, tone = 'info') => {
+      if (tone !== 'error' && !confirmations) return;
+
+      setWaiting((held) =>
+        held.length > 0 && held[0]?.message === message
+          ? held
+          : [...held, { message, tone }].slice(-MOST_WAITING),
+      );
+    },
+    [confirmations],
+  );
 
   const toast = waiting[0] ?? null;
 

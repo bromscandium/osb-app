@@ -10,11 +10,13 @@ import { useTheme } from '@/lib/theme';
 import { useAppearanceStore } from '@/store/appearance';
 import { useFormattingStore } from '@/store/formatting';
 import { useChatStore } from '@/store/chat';
+import { useNoticeUi } from '@/store/notices';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useNavigationStore } from '@/store/navigation';
 import { seedDevKeys } from '@/features/settings/domain/dev-keys';
 import { warmFirstPage } from '@/features/transactions/domain/warm-page';
 import { useDraftReminder } from '@/features/notifications/hooks/useDraftReminder';
+import { useNoticeChannels } from '@/features/notifications/hooks/useNoticeChannels';
 import { useWidgetAccent } from './useWidgetAccent';
 import migrations from '../../drizzle/migrations';
 
@@ -32,6 +34,7 @@ export const useAppBootstrap = (): AppBootstrap => {
 
   useWidgetAccent(success);
   useDraftReminder(success);
+  useNoticeChannels(success);
   const hydrateAppearance = useAppearanceStore((state) => state.hydrate);
   const hydrateFormatting = useFormattingStore((state) => state.hydrate);
   const hydrateNavigation = useNavigationStore((state) => state.hydrate);
@@ -53,6 +56,7 @@ export const useAppBootstrap = (): AppBootstrap => {
           hydrateFormatting(),
           hydrateNavigation(),
           useChatStore.getState().hydrate(),
+          useNoticeUi.getState().hydrate(),
           useTransactionPrefs.getState().hydrate(),
         ]),
       )

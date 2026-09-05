@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
 import { cancelNotice, scheduleNotice } from '@/lib/notify/local';
+import { channelFor } from '@/features/notifications/domain/channels';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import { heldIds, remindersFor } from '../domain/reminders';
@@ -44,6 +45,7 @@ export const useRecurringReminders = (): (() => Promise<void>) => {
           }),
         },
         new Date(reminder.at),
+        channelFor('recurringDue'),
       );
 
       if (id) kept[reminder.id] = id;

@@ -1200,7 +1200,15 @@
     "daysBefore": "Ile dni wcześniej",
     "allow": "Zezwól",
     "bankWrote": "Z banku",
-    "bankWroteHint": "Gdy synchronizacja przynosi nowe operacje."
+    "bankWroteHint": "Gdy synchronizacja przynosi nowe operacje.",
+    "channelLimits": "Limity",
+    "channelLimitsHint": "Budżet, który już przekroczyłeś.",
+    "channelReminders": "Przypomnienia",
+    "channelRemindersHint": "Płatności, wersje robocze, sejf przed zamknięciem.",
+    "channelSync": "Synchronizacja",
+    "channelSyncHint": "Co bank zapisał do księgi sam.",
+    "confirmations": "Pokazuj potwierdzenia w aplikacji",
+    "confirmationsHint": "Błędy są pokazywane zawsze."
   },
   "notices": {
     "title": "Powiadomienia banków",

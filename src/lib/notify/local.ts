@@ -5,18 +5,41 @@ import {
   nextOccurrence,
   type NoticeTiming,
 } from '@/features/notifications/domain/schedule';
+import type { NoticeChannelId } from '@/features/notifications/domain/channels';
 
-const CHANNEL = 'osb';
+const OLD_CHANNEL = 'osb';
 
 let asked: boolean | null = null;
 
-const channel = async (): Promise<void> => {
+export interface ChannelSetup {
+  id: NoticeChannelId;
+  name: string;
+  description: string;
+  loudness: 'high' | 'default' | 'low';
+}
+
+const IMPORTANCE = {
+  high: Notifications.AndroidImportance.HIGH,
+  default: Notifications.AndroidImportance.DEFAULT,
+  low: Notifications.AndroidImportance.LOW,
+} as const;
+
+export const openChannels = async (
+  setups: readonly ChannelSetup[],
+): Promise<void> => {
   if (Platform.OS !== 'android') return;
 
-  await Notifications.setNotificationChannelAsync(CHANNEL, {
-    name: CHANNEL,
-    importance: Notifications.AndroidImportance.DEFAULT,
-  });
+  for (const setup of setups) {
+    await Notifications.setNotificationChannelAsync(setup.id, {
+      name: setup.name,
+      description: setup.description,
+      importance: IMPORTANCE[setup.loudness],
+    });
+  }
+
+  await Notifications.deleteNotificationChannelAsync(OLD_CHANNEL).catch(
+    () => undefined,
+  );
 };
 
 export const allowed = async (): Promise<boolean> => {
@@ -24,8 +47,6 @@ export const allowed = async (): Promise<boolean> => {
 
   const { granted } = await Notifications.requestPermissionsAsync();
   asked = granted;
-
-  if (granted) await channel();
 
   return granted;
 };
@@ -35,12 +56,19 @@ export interface Notice {
   body: string;
 }
 
-export const presentNotice = async (notice: Notice): Promise<boolean> => {
+export const presentNotice = async (
+  notice: Notice,
+  channelId: NoticeChannelId,
+): Promise<boolean> => {
   if (!(await allowed())) return false;
 
   await Notifications.scheduleNotificationAsync({
     content: { title: notice.title, body: notice.body },
-    trigger: null,
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+      seconds: 1,
+      channelId,
+    },
   });
 
   return true;
@@ -49,6 +77,7 @@ export const presentNotice = async (notice: Notice): Promise<boolean> => {
 export const scheduleNotice = async (
   notice: Notice,
   when: Date,
+  channelId: NoticeChannelId,
 ): Promise<string | null> => {
   if (when.getTime() <= Date.now()) return null;
   if (!(await allowed())) return null;
@@ -58,7 +87,7 @@ export const scheduleNotice = async (
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
       date: when,
-      channelId: CHANNEL,
+      channelId,
     },
   });
 };
@@ -69,6 +98,7 @@ export const cancelNotice = (id: string): Promise<void> =>
 export const scheduleEvery = async (
   notice: Notice,
   timing: NoticeTiming,
+  channelId: NoticeChannelId,
 ): Promise<string | null> => {
   if (!(await allowed())) return null;
 
@@ -79,7 +109,7 @@ export const scheduleEvery = async (
         type: Notifications.SchedulableTriggerInputTypes.DAILY,
         hour: timing.hour,
         minute: timing.minute,
-        channelId: CHANNEL,
+        channelId,
       },
     });
   }
@@ -89,7 +119,7 @@ export const scheduleEvery = async (
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
       date: nextOccurrence(new Date(), timing),
-      channelId: CHANNEL,
+      channelId,
     },
   });
 };

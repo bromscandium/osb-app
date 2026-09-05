@@ -15,11 +15,15 @@ import {
 import { noticeList } from '@/features/notifications/domain/kinds';
 import { useNoticePermission } from '@/features/notifications/hooks/useNoticePermission';
 import { useNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
+import { ToggleRow } from '@/components/rows/ToggleRow';
+import { useNoticeUi } from '@/store/notices';
 
 const NotificationsScreen = () => {
   const { t } = useTranslation();
   const { prefs, set } = useNoticePrefs();
   const { granted, ask } = useNoticePermission();
+  const confirmations = useNoticeUi((state) => state.confirmations);
+  const setConfirmations = useNoticeUi((state) => state.setConfirmations);
   const router = useRouter();
   const theme = useTheme();
 
@@ -66,6 +70,15 @@ const NotificationsScreen = () => {
               />
             ))}
           </View>
+        </Section>
+
+        <Section title={t('notifications.tabInApp')}>
+          <ToggleRow
+            label={t('notifications.confirmations')}
+            hint={t('notifications.confirmationsHint')}
+            value={confirmations}
+            onValueChange={(value) => void setConfirmations(value)}
+          />
         </Section>
       </Stack>
     </DrawerScreen>

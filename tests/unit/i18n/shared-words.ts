@@ -15,6 +15,7 @@ const WORDS = new Set([
   'Banking',
   'Binance',
   'Bluecoins',
+  'Limits',
   'Budgets',
   'Calendar',
   'Card',

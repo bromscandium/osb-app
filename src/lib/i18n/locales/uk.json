@@ -1200,7 +1200,15 @@
     "daysBefore": "За скільки днів",
     "allow": "Дозволити",
     "bankWrote": "З банку",
-    "bankWroteHint": "Коли синхронізація приносить нові операції."
+    "bankWroteHint": "Коли синхронізація приносить нові операції.",
+    "channelLimits": "Ліміти",
+    "channelLimitsHint": "Бюджет, який уже перевищено.",
+    "channelReminders": "Нагадування",
+    "channelRemindersHint": "Платежі, чернетки, сховище, що незабаром закриється.",
+    "channelSync": "Синхронізація",
+    "channelSyncHint": "Що банк записав до книги сам.",
+    "confirmations": "Показувати підтвердження в застосунку",
+    "confirmationsHint": "Помилки показуються завжди."
   },
   "notices": {
     "title": "Сповіщення банків",

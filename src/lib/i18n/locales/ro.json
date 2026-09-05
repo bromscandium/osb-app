@@ -1187,7 +1187,15 @@
     "daysBefore": "Cu câte zile înainte",
     "allow": "Permite",
     "bankWrote": "De la bancă",
-    "bankWroteHint": "Când o sincronizare aduce operațiuni noi."
+    "bankWroteHint": "Când o sincronizare aduce operațiuni noi.",
+    "channelLimits": "Limite",
+    "channelLimitsHint": "Un buget pe care deja l-ai depășit.",
+    "channelReminders": "Memento-uri",
+    "channelRemindersHint": "Plăți, ciorne, un seif care se închide curând.",
+    "channelSync": "Sincronizare",
+    "channelSyncHint": "Ce a scris banca în registru singură.",
+    "confirmations": "Arată confirmările în aplicație",
+    "confirmationsHint": "Erorile sunt arătate întotdeauna."
   },
   "notices": {
     "title": "Notificări bancare",

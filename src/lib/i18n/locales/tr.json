@@ -1174,7 +1174,15 @@
     "daysBefore": "Kaç gün önce",
     "allow": "İzin ver",
     "bankWrote": "Bankadan",
-    "bankWroteHint": "Bir eşitleme yeni işlemler getirdiğinde."
+    "bankWroteHint": "Bir eşitleme yeni işlemler getirdiğinde.",
+    "channelLimits": "Limitler",
+    "channelLimitsHint": "Zaten aştığınız bir bütçe.",
+    "channelReminders": "Hatırlatmalar",
+    "channelRemindersHint": "Ödemeler, taslaklar, kapanmak üzere olan kasa.",
+    "channelSync": "Eşitleme",
+    "channelSyncHint": "Bankanın deftere kendi yazdıkları.",
+    "confirmations": "Onayları uygulamada göster",
+    "confirmationsHint": "Hatalar her zaman gösterilir."
   },
   "notices": {
     "title": "Banka bildirimleri",

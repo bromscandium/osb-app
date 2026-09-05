@@ -1200,7 +1200,15 @@
     "daysBefore": "Koľko dní predtým",
     "allow": "Povoliť",
     "bankWrote": "Z banky",
-    "bankWroteHint": "Keď synchronizácia prinesie nové operácie."
+    "bankWroteHint": "Keď synchronizácia prinesie nové operácie.",
+    "channelLimits": "Limity",
+    "channelLimitsHint": "Rozpočet, ktorý ste už prekročili.",
+    "channelReminders": "Pripomienky",
+    "channelRemindersHint": "Splatné platby, koncepty, trezor pred zatvorením.",
+    "channelSync": "Synchronizácia",
+    "channelSyncHint": "Čo banka zapísala do knihy sama.",
+    "confirmations": "Zobrazovať potvrdenia v aplikácii",
+    "confirmationsHint": "Chyby sa zobrazujú vždy."
   },
   "notices": {
     "title": "Bankové upozornenia",

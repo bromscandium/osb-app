@@ -1161,7 +1161,15 @@
     "daysBefore": "何日前",
     "allow": "許可",
     "bankWrote": "銀行から",
-    "bankWroteHint": "同期で新しい取引が届いたとき。"
+    "bankWroteHint": "同期で新しい取引が届いたとき。",
+    "channelLimits": "上限",
+    "channelLimitsHint": "すでに超えた予算。",
+    "channelReminders": "リマインダー",
+    "channelRemindersHint": "支払い、下書き、まもなく閉じる保管庫。",
+    "channelSync": "同期",
+    "channelSyncHint": "銀行が自分で帳簿に書いたもの。",
+    "confirmations": "アプリ内の確認を表示",
+    "confirmationsHint": "エラーは常に表示されます。"
   },
   "notices": {
     "title": "銀行の通知",

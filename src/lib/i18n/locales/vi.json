@@ -1161,7 +1161,15 @@
     "daysBefore": "Trước bao nhiêu ngày",
     "allow": "Cho phép",
     "bankWrote": "Từ ngân hàng",
-    "bankWroteHint": "Khi đồng bộ mang về giao dịch mới."
+    "bankWroteHint": "Khi đồng bộ mang về giao dịch mới.",
+    "channelLimits": "Giới hạn",
+    "channelLimitsHint": "Ngân sách bạn đã vượt qua.",
+    "channelReminders": "Nhắc nhở",
+    "channelRemindersHint": "Khoản phải trả, bản nháp, két sắp đóng.",
+    "channelSync": "Đồng bộ",
+    "channelSyncHint": "Những gì ngân hàng tự ghi vào sổ.",
+    "confirmations": "Hiện xác nhận trong ứng dụng",
+    "confirmationsHint": "Lỗi luôn được hiện."
   },
   "notices": {
     "title": "Thông báo ngân hàng",

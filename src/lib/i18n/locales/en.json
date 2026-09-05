@@ -1174,7 +1174,15 @@
     "daysBefore": "Days before",
     "allow": "Allow",
     "bankWrote": "From the bank",
-    "bankWroteHint": "When a sync brings in new operations."
+    "bankWroteHint": "When a sync brings in new operations.",
+    "channelLimits": "Limits",
+    "channelLimitsHint": "A budget you have already gone past.",
+    "channelReminders": "Reminders",
+    "channelRemindersHint": "Bills due, drafts waiting, a vault about to close.",
+    "channelSync": "Sync",
+    "channelSyncHint": "What a bank wrote into the ledger on its own.",
+    "confirmations": "Show confirmations in the app",
+    "confirmationsHint": "Errors are always shown."
   },
   "notices": {
     "title": "Bank notifications",

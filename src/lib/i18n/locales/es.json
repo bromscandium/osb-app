@@ -1187,7 +1187,15 @@
     "daysBefore": "Días antes",
     "allow": "Permitir",
     "bankWrote": "Del banco",
-    "bankWroteHint": "Cuando una sincronización trae operaciones nuevas."
+    "bankWroteHint": "Cuando una sincronización trae operaciones nuevas.",
+    "channelLimits": "Límites",
+    "channelLimitsHint": "Un presupuesto que ya has superado.",
+    "channelReminders": "Recordatorios",
+    "channelRemindersHint": "Pagos, borradores, una caja a punto de cerrarse.",
+    "channelSync": "Sincronización",
+    "channelSyncHint": "Lo que el banco escribió en el libro por su cuenta.",
+    "confirmations": "Mostrar confirmaciones en la app",
+    "confirmationsHint": "Los errores siempre se muestran."
   },
   "notices": {
     "title": "Avisos del banco",

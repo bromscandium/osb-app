@@ -1200,7 +1200,15 @@
     "daysBefore": "За колькі дзён",
     "allow": "Дазволіць",
     "bankWrote": "З банка",
-    "bankWroteHint": "Калі сінхранізацыя прыносіць новыя аперацыі."
+    "bankWroteHint": "Калі сінхранізацыя прыносіць новыя аперацыі.",
+    "channelLimits": "Ліміты",
+    "channelLimitsHint": "Бюджет, які ўжо перавышаны.",
+    "channelReminders": "Нагадванні",
+    "channelRemindersHint": "Плацяжы, чарнавікі, сховішча, што хутка закрыецца.",
+    "channelSync": "Сінхранізацыя",
+    "channelSyncHint": "Што банк запісаў у кнігу сам.",
+    "confirmations": "Паказваць пацвярджэнні ў дадатку",
+    "confirmationsHint": "Памылкі паказваюцца заўсёды."
   },
   "notices": {
     "title": "Абвесткі банкаў",

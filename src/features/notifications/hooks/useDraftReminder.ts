@@ -10,6 +10,7 @@ import { useLiveData } from '@/hooks/useLiveData';
 import { draftCountQuery } from '@/lib/db/repositories/transactions';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import { cancelNotice, scheduleEvery } from '@/lib/notify/local';
+import { channelFor } from '@/features/notifications/domain/channels';
 
 const KEY = 'notifications.draftReminder';
 
@@ -41,6 +42,7 @@ export const useDraftReminder = (ready: boolean): void => {
           body: t('notifications.draftsBody'),
         },
         timingOf(await loadNoticeSchedule(), 'draftsWaiting'),
+        channelFor('draftsWaiting'),
       );
 
       await writeSetting(KEY, id ?? '');

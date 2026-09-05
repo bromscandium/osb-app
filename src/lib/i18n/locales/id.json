@@ -1161,7 +1161,15 @@
     "daysBefore": "Berapa hari sebelum",
     "allow": "Izinkan",
     "bankWrote": "Dari bank",
-    "bankWroteHint": "Saat sinkronisasi membawa transaksi baru."
+    "bankWroteHint": "Saat sinkronisasi membawa transaksi baru.",
+    "channelLimits": "Batas",
+    "channelLimitsHint": "Anggaran yang sudah Anda lewati.",
+    "channelReminders": "Pengingat",
+    "channelRemindersHint": "Tagihan, draf, brankas yang segera ditutup.",
+    "channelSync": "Sinkronisasi",
+    "channelSyncHint": "Apa yang ditulis bank sendiri ke dalam buku.",
+    "confirmations": "Tampilkan konfirmasi di aplikasi",
+    "confirmationsHint": "Kesalahan selalu ditampilkan."
   },
   "notices": {
     "title": "Notifikasi bank",

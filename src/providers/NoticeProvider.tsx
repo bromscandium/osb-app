@@ -11,6 +11,7 @@ import { useToast } from '@/components/overlays/Toast';
 import { presentNotice, type Notice } from '@/lib/notify/local';
 import { useNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
 import type { NoticeKind } from '@/features/notifications/domain/kinds';
+import { channelFor } from '@/features/notifications/domain/channels';
 
 type Notify = (kind: NoticeKind, notice: Notice) => void;
 
@@ -42,7 +43,7 @@ export const NoticeProvider = ({ children }: Props) => {
         return;
       }
 
-      if (prefs[kind].system) void presentNotice(notice);
+      if (prefs[kind].system) void presentNotice(notice, channelFor(kind));
     },
     [toast, prefs],
   );

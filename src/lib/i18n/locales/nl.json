@@ -1174,7 +1174,15 @@
     "daysBefore": "Dagen ervoor",
     "allow": "Toestaan",
     "bankWrote": "Van de bank",
-    "bankWroteHint": "Wanneer een synchronisatie nieuwe transacties oplevert."
+    "bankWroteHint": "Wanneer een synchronisatie nieuwe transacties oplevert.",
+    "channelLimits": "Limieten",
+    "channelLimitsHint": "Een budget dat je al bent gepasseerd.",
+    "channelReminders": "Herinneringen",
+    "channelRemindersHint": "Betalingen, concepten, een kluis die bijna sluit.",
+    "channelSync": "Synchronisatie",
+    "channelSyncHint": "Wat een bank zelf in het boek schreef.",
+    "confirmations": "Bevestigingen in de app tonen",
+    "confirmationsHint": "Fouten worden altijd getoond."
   },
   "notices": {
     "title": "Bankmeldingen",

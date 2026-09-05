@@ -1161,7 +1161,15 @@
     "daysBefore": "며칠 전",
     "allow": "허용",
     "bankWrote": "은행에서",
-    "bankWroteHint": "동기화로 새 거래가 들어올 때."
+    "bankWroteHint": "동기화로 새 거래가 들어올 때.",
+    "channelLimits": "한도",
+    "channelLimitsHint": "이미 초과한 예산.",
+    "channelReminders": "알림",
+    "channelRemindersHint": "결제, 초안, 곧 닫히는 금고.",
+    "channelSync": "동기화",
+    "channelSyncHint": "은행이 스스로 장부에 적은 것.",
+    "confirmations": "앱 안에서 확인 표시",
+    "confirmationsHint": "오류는 항상 표시됩니다."
   },
   "notices": {
     "title": "은행 알림",

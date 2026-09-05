@@ -1174,7 +1174,15 @@
     "daysBefore": "რამდენი დღით ადრე",
     "allow": "დაშვება",
     "bankWrote": "ბანკიდან",
-    "bankWroteHint": "როცა სინქრონიზაცია ახალ ოპერაციებს მოიტანს."
+    "bankWroteHint": "როცა სინქრონიზაცია ახალ ოპერაციებს მოიტანს.",
+    "channelLimits": "ლიმიტები",
+    "channelLimitsHint": "ბიუჯეტი, რომელიც უკვე გადააჭარბე.",
+    "channelReminders": "შეხსენებები",
+    "channelRemindersHint": "გადახდები, მონახაზები, სეიფი დახურვის წინ.",
+    "channelSync": "სინქრონიზაცია",
+    "channelSyncHint": "რაც ბანკმა თავად ჩაწერა წიგნში.",
+    "confirmations": "დადასტურებების ჩვენება აპლიკაციაში",
+    "confirmationsHint": "შეცდომები ყოველთვის ჩანს."
   },
   "notices": {
     "title": "ბანკის შეტყობინებები",
