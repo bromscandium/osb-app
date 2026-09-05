@@ -28,8 +28,8 @@ const ToastContext = createContext<Show>(() => undefined);
 
 const VISIBLE_FOR = 2600;
 const HEADER_HEIGHT = 64;
-const BELOW_HEADER = 8;
-const ARRIVES_FROM = 24;
+const BELOW_HEADER = 12;
+const ARRIVES_FROM = 40;
 const ARRIVES_IN = 180;
 const LEAVES_IN = 200;
 const MOST_WAITING = 3;
@@ -115,9 +115,9 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
               opacity: progress,
               transform: [
                 {
-                  translateY: progress.interpolate({
+                  translateX: progress.interpolate({
                     inputRange: [0, 1],
-                    outputRange: [-ARRIVES_FROM, 0],
+                    outputRange: [ARRIVES_FROM, 0],
                   }),
                 },
               ],

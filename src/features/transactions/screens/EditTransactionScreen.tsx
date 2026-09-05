@@ -324,10 +324,7 @@ const EditTransactionScreen = () => {
 
           await watchBudgets();
           toast(t('transactions.updated'), 'success');
-          router.dismissTo({
-            pathname: '/transaction/[id]',
-            params: { id: data.id },
-          });
+          router.dismissTo('/');
         }}
         onSubmit={async (values, payeeName, status) => {
           await updateTransaction(
@@ -341,10 +338,7 @@ const EditTransactionScreen = () => {
           await watchBudgets();
           await setTransactionTags(data.id, tagIds);
           toast(t('transactions.updated'), 'success');
-          router.dismissTo({
-            pathname: '/transaction/[id]',
-            params: { id: data.id },
-          });
+          router.dismissTo('/');
         }}
       />
     </Screen>

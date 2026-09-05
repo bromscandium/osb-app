@@ -136,16 +136,11 @@ const NewTransactionScreen = () => {
     return () => subscription.remove();
   }, [tryLeaving]);
 
-  const leave = (id: string, status: TransactionStatus) => {
+  const leave = () => {
     toast(t('transactions.created'), 'success');
 
     if (cameFromWidget) {
       quit();
-      return;
-    }
-
-    if (status === 'draft') {
-      router.replace({ pathname: '/transaction/[id]', params: { id } });
       return;
     }
 
@@ -283,7 +278,7 @@ const NewTransactionScreen = () => {
           if (first) await keepWaiting(first.id);
 
           await watchBudgets();
-          if (first) leave(first.id, status);
+          if (first) leave();
           else quit();
         }}
         tagIds={tagIds}
@@ -299,7 +294,7 @@ const NewTransactionScreen = () => {
           await setTransactionTags(id, tagIds);
           await keepWaiting(id);
           await watchBudgets();
-          leave(id, status);
+          leave();
         }}
       />
     </Screen>
