@@ -250,9 +250,14 @@ direction is carried by the sign, the card by a mask such as `5*00`, and the
 figures that are not the amount (`Бал.`, `Кешбек`, `Комісія`, `Кред. лiмiт`)
 sit in the same line.
 
-Every pattern in `src/lib/providers/notices/templates.ts` and every fixture
-under `tests/unit/providers/` is written from a notification caught on a
-device. A pattern nobody has seen fire is a pattern nobody can trust.
+One reader in `src/lib/providers/notices/read.ts` handles every bank: it takes
+the sign, the figure with its symbol or code, a second figure in brackets as
+the amount in the account currency, the card mask, and throws away whatever
+follows a balance word. `banks.ts` holds only the package list and a default
+currency per institution — no bank has patterns of its own.
+
+Every fixture under `tests/unit/providers/` is a notification caught on a
+device. A rule nobody has seen fire is a rule nobody can trust.
 
 ### Sequencing
 

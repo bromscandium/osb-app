@@ -1,11 +1,20 @@
+import { onTableChange } from '@/lib/db/changes';
 import { transactionPageQuery } from '@/lib/db/repositories/transactions';
 import { emptyFilter, type TransactionFilter } from './filter';
 
 const WARM_ROWS = 15;
+const WATCHED = ['transactions', 'accounts', 'categories', 'payees'];
 
 type WarmRows = Awaited<ReturnType<typeof transactionPageQuery>>;
 
 let held: WarmRows | null = null;
+let stop: (() => void) | null = null;
+
+const forget = (): void => {
+  held = null;
+  stop?.();
+  stop = null;
+};
 
 export const restingFilter = (filter: TransactionFilter): boolean =>
   JSON.stringify(filter) === JSON.stringify(emptyFilter());
@@ -16,9 +25,18 @@ export const warmFirstPage = async (): Promise<void> => {
       filter: emptyFilter(),
       limit: WARM_ROWS,
     });
+
+    stop = onTableChange((table) => {
+      if (WATCHED.includes(table)) forget();
+    });
   } catch {
-    held = null;
+    forget();
   }
 };
 
-export const warmedPage = (): WarmRows | null => held;
+export const warmedPage = (): WarmRows | null => {
+  const rows = held;
+  forget();
+
+  return rows;
+};

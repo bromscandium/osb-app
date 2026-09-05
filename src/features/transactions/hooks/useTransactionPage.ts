@@ -50,7 +50,10 @@ export const useTransactionPage = (
     [filterKey, limit],
   );
 
-  const warmed = restingFilter(settled) ? warmedPage() : null;
+  const [warmed] = useState(() =>
+    restingFilter(settled) ? warmedPage() : null,
+  );
+
   const data = fetched ?? warmed ?? undefined;
 
   const { data: totals } = useLiveData(
