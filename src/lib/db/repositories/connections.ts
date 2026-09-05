@@ -17,7 +17,7 @@ import type { ExternalTx } from '@/lib/providers/types';
 import type { AutoStatus } from '@/lib/db/schema/connections';
 import type { RateTable } from '@/features/rates/domain/api';
 import { heldAmounts, resolvePayee } from './transactions';
-import { mccName } from '@/lib/providers/mcc';
+import { mccNames } from '@/lib/providers/mcc';
 import type { CategoryKind } from '@/lib/db/schema/categories';
 import { TWIN_WINDOW_MS } from '@/features/notifications/domain/twin';
 
@@ -313,17 +313,20 @@ const categoryFor = async (
     if (last?.id) return last.id;
   }
 
-  const name = mccName(entry.mcc ?? null);
-  if (!name) return null;
+  const names = mccNames(entry.mcc ?? null);
+  if (names.length === 0) return null;
 
   const [row] = await db
     .select({ id: categories.id })
     .from(categories)
     .where(
       and(
-        sql`lower(${categories.name}) = lower(${name})`,
+        inArray(sql`lower(${categories.name})`, [...names]),
         eq(categories.kind, kind),
       ),
+    )
+    .orderBy(
+      sql`case when lower(${categories.name}) = ${names[0]} then 0 else 1 end`,
     )
     .limit(1);
 

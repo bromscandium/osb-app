@@ -54,3 +54,34 @@ export const mccName = (code: number | null): string | null => {
 
   return band ? band.name : null;
 };
+
+const BAND_ALIASES: Record<string, readonly string[]> = {
+  Groceries: ['grocery', 'supermarket', 'food'],
+  Restaurants: ['restaurant', 'cafe', 'coffee', 'eating out'],
+  Health: ['healthcare', 'medicine', 'pharmacy', 'doctor'],
+  Taxi: ['cab', 'ride'],
+  Transport: ['transportation', 'travel card', 'commute'],
+  Fuel: ['petrol', 'gas', 'gasoline'],
+  Travel: ['trips', 'trip', 'holiday', 'vacation'],
+  Clothing: ['clothes', 'apparel', 'shoes'],
+  Electronics: ['electronic', 'gadgets', 'tech'],
+  Communication: ['phone', 'mobile', 'internet'],
+  Utilities: ['utility', 'bills'],
+  Entertainment: ['fun', 'leisure', 'cinema'],
+  Sport: ['sports', 'gym', 'fitness'],
+  Education: ['school', 'courses', 'books'],
+  Beauty: ['salon', 'haircut', 'cosmetics'],
+  Pets: ['pet', 'animals'],
+  Gifts: ['gift', 'presents'],
+  Charity: ['donation', 'donations'],
+  Cash: ['withdrawal', 'atm'],
+  Home: ['house', 'household', 'furniture', 'repairs'],
+  Insurance: ['insurances'],
+};
+
+export const mccNames = (code: number | null): readonly string[] => {
+  const name = mccName(code);
+  if (!name) return [];
+
+  return [name, ...(BAND_ALIASES[name] ?? [])].map((one) => one.toLowerCase());
+};

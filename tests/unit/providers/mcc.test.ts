@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { MCC_BANDS, mccName } from '@/lib/providers/mcc';
+import { MCC_BANDS, mccName, mccNames } from '@/lib/providers/mcc';
 
 describe('mccName', () => {
   it('names a supermarket', () => {
@@ -34,5 +34,25 @@ describe('mccName', () => {
   it('keeps every band the right way round', () => {
     for (const band of MCC_BANDS)
       expect(band.from).toBeLessThanOrEqual(band.to);
+  });
+});
+
+describe('mccNames', () => {
+  it('puts the band name first, lowercased', () => {
+    expect(mccNames(5411)[0]).toBe('groceries');
+  });
+
+  it('accepts the singular a person would actually type', () => {
+    expect(mccNames(5411)).toContain('grocery');
+  });
+
+  it('offers nothing for a code in no band', () => {
+    expect(mccNames(9999)).toEqual([]);
+  });
+
+  it('every band carries at least its own name', () => {
+    for (const band of MCC_BANDS) {
+      expect(mccNames(band.from).length).toBeGreaterThan(0);
+    }
   });
 });
