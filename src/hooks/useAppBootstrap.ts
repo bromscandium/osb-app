@@ -34,7 +34,7 @@ export const useAppBootstrap = (): AppBootstrap => {
 
   useWidgetAccent(success);
   useDraftReminder(success);
-  useNoticeChannels(success);
+
   const hydrateAppearance = useAppearanceStore((state) => state.hydrate);
   const hydrateFormatting = useFormattingStore((state) => state.hydrate);
   const hydrateNavigation = useNavigationStore((state) => state.hydrate);
@@ -46,6 +46,8 @@ export const useAppBootstrap = (): AppBootstrap => {
   const hydrated = appearanceReady && formattingReady && navigationReady;
 
   const ready = success && hydrated;
+
+  useNoticeChannels(ready);
 
   useEffect(() => {
     if (!success) return;

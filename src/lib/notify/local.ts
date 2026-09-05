@@ -24,17 +24,24 @@ const IMPORTANCE = {
   low: Notifications.AndroidImportance.LOW,
 } as const;
 
+let wanted: readonly ChannelSetup[] = [];
+
 export const openChannels = async (
   setups: readonly ChannelSetup[],
 ): Promise<void> => {
+  if (setups.length > 0) wanted = setups;
   if (Platform.OS !== 'android') return;
 
-  for (const setup of setups) {
-    await Notifications.setNotificationChannelAsync(setup.id, {
-      name: setup.name,
-      description: setup.description,
-      importance: IMPORTANCE[setup.loudness],
-    });
+  for (const setup of wanted) {
+    try {
+      await Notifications.setNotificationChannelAsync(setup.id, {
+        name: setup.name,
+        description: setup.description,
+        importance: IMPORTANCE[setup.loudness],
+      });
+    } catch {
+      return;
+    }
   }
 
   await Notifications.deleteNotificationChannelAsync(OLD_CHANNEL).catch(
@@ -47,6 +54,8 @@ export const allowed = async (): Promise<boolean> => {
 
   const { granted } = await Notifications.requestPermissionsAsync();
   asked = granted;
+
+  if (granted) await openChannels([]);
 
   return granted;
 };
