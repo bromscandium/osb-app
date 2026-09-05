@@ -27,7 +27,7 @@ const CODE = String.raw`[A-Z]{3}`;
 const DIGITS = String.raw`\d[\d\s  .,']*\d|\d`;
 
 const MONEY = new RegExp(
-  String.raw`([-+−–])?\s*(?:(${SYMBOL})\s*)?((?<![\p{L}\d])(?:${DIGITS}))\s*(${SYMBOL}|${CODE})?`,
+  String.raw`(?<![\p{L}\d])([-+−–])?\s*(?:(${SYMBOL}|${CODE})\s*)?((?:${DIGITS}))\s*(${SYMBOL}|${CODE})?`,
   'gu',
 );
 
@@ -156,6 +156,27 @@ const FILLER = new RegExp(
   'giu',
 );
 
+const MONIES = [
+  ...new Set([
+    ...Object.values(SYMBOLS),
+    'USD',
+    'CHF',
+    'DKK',
+    'NOK',
+    'MDL',
+    'AMD',
+    'JPY',
+    'CNY',
+    'CAD',
+    'AUD',
+  ]),
+].join('|');
+
+const STRAY_MONEY = new RegExp(
+  `^(?:(?:\\b(?:${MONIES})\\b|${SYMBOL})[\\s.,·:-]*)+|(?:[\\s.,·:-]*(?:\\b(?:${MONIES})\\b|${SYMBOL}))+$`,
+  'gu',
+);
+
 const currencyOf = (token: string | undefined, fallback: string): string => {
   const clean = token?.trim() ?? '';
   if (clean.length === 0) return fallback;
@@ -228,6 +249,9 @@ const merchantIn = (text: string): string | null => {
     .replace(/\s+/gu, ' ')
     .trim()
     .replace(FILLER, ' ')
+    .replace(/\s+/gu, ' ')
+    .trim()
+    .replace(STRAY_MONEY, ' ')
     .replace(/\s+/gu, ' ')
     .replace(/^[\s.,;:–—·-]+|[\s.,;:–—·-]+$/gu, '')
     .trim();

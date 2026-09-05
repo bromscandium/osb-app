@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Keyboard, Pressable, View } from 'react-native';
 
 import { Field } from '@/components/fields/Field';
 import { ScrollArea } from '@/components/layout/ScrollArea';
@@ -66,6 +66,8 @@ export const TransactionItemField = ({
                 key={suggestion.name}
                 accessibilityRole="button"
                 onPress={() => {
+                  Keyboard.dismiss();
+                  setFocused(false);
                   setTaken(suggestion.name);
                   onSuggestion?.(suggestion);
                 }}

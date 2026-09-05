@@ -128,6 +128,21 @@ describe('readNotice', () => {
     expect(held?.merchant).toContain('Silpo');
   });
 
+  it('reads what Revolut actually sends, both sums', () => {
+    const held = readNotice(
+      'Cafe Prostoru',
+      '🍽️ Paid CZK29 (€1.21) at Cafe Prostoru\nEUR Balance: €5,015.40',
+      'EUR',
+    );
+
+    expect(held?.direction).toBe('expense');
+    expect(held?.amount).toBe(29);
+    expect(held?.currency).toBe('CZK');
+    expect(held?.accountAmount).toBe(1.21);
+    expect(held?.accountCurrency).toBe('EUR');
+    expect(held?.merchant).toBe('Cafe Prostoru');
+  });
+
   it('falls back to the account currency when the bank prints none', () => {
     const held = readNotice('monobank', 'Оплата 250.00 картка **4242', 'UAH');
 

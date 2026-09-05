@@ -87,12 +87,6 @@ export const markConnectionSynced = (
     })
     .where(eq(connections.id, id));
 
-export const setConnectionWriteAs = (
-  id: string,
-  writeAs: AutoStatus,
-): Promise<unknown> =>
-  db.update(connections).set({ writeAs }).where(eq(connections.id, id));
-
 export const deleteConnection = async (id: string): Promise<void> => {
   await db
     .update(accounts)

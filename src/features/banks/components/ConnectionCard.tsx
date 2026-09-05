@@ -8,7 +8,6 @@ import { Confirm } from '@/components/overlays/Confirm';
 import { useToast } from '@/components/overlays/Toast';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
-import { ToggleRow } from '@/components/rows/ToggleRow';
 import {
   forgetCredentials,
   readCredentials,
@@ -22,13 +21,11 @@ import {
   deleteConnection,
   linkAccount,
   linkedAccountsQuery,
-  setConnectionWriteAs,
   unlinkAccount,
 } from '@/lib/db/repositories/connections';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { reasonFor } from '@/lib/errors';
 import type { ExternalAccount } from '@/lib/providers/types';
-import type { AutoStatus } from '@/lib/db/schema/connections';
 import {
   forgetReported,
   readReported,
@@ -43,7 +40,6 @@ export interface ConnectionRow {
   label: string;
   seenThrough: string | null;
   lastCheckedAt: string | null;
-  writeAs: AutoStatus;
   enabled: boolean;
 }
 
@@ -172,17 +168,6 @@ export const ConnectionCard = ({ connection }: Props) => {
         </View>
       }
     >
-      <ToggleRow
-        label={t('connections.draftFirst')}
-        value={connection.writeAs === 'draft'}
-        onValueChange={(wanted) => {
-          void setConnectionWriteAs(
-            connection.id,
-            wanted ? 'draft' : 'accepted',
-          );
-        }}
-      />
-
       {reported === null ? null : (
         <View className="pt-2">
           {reported.map((account) => {
