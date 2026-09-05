@@ -80,12 +80,20 @@ const TAIL_WORDS = [
   'Kredytnyi limit',
   'Kesbek',
   'Cashbek',
+  'Dostupna suma',
+  'Vlasni koshty',
+  'Utrymano',
+  'Kredytnyi',
+  'Guthaben',
+  'Sold',
+  'Saldo del',
+  'Bal\\.Bonus',
 ]
   .sort((one, other) => other.length - one.length)
   .join('|');
 
 const TAIL = new RegExp(
-  String.raw`(?:${TAIL_WORDS})[.:]?\s*[-+]?\s*(?:${SYMBOL})?\s*(?:${DIGITS})\s*(?:${SYMBOL}|${CODE})?`,
+  String.raw`(?:${TAIL_WORDS})\s*[.:=]?\s*[-+]?\s*(?:${SYMBOL})?\s*(?:${DIGITS})\s*(?:${SYMBOL}|${CODE})?`,
   'giu',
 );
 
@@ -141,6 +149,17 @@ const EARNED_WORDS = [
   'otrzyman\\w*',
   'Отримали',
   'Зараховано',
+  'Zarakhuvannia',
+  'Narahovano',
+  'Nadijshlo',
+  'Incoming transaction',
+  'Przelew przych\\w*',
+  'Wpłata',
+  'Від:',
+  'От:',
+  'Проценти',
+  'Відсотки',
+  'на рахунок кешбеку',
 ].join('|');
 
 const SPENT_WORDS = [
@@ -194,8 +213,12 @@ const SPENT_WORDS = [
   'zapłac\\w*',
   'сплачено',
   'витрачено',
-  'Sold',
   'utracen',
+  'Outgoing transaction',
+  'Przelew wych\\w*',
+  'Perekaz na kartku',
+  'Perekaz',
+  'Переказ на',
 ].join('|');
 
 const EARNED = new RegExp(`(?:${EARNED_WORDS})`, 'iu');
