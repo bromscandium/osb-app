@@ -14,6 +14,7 @@ import {
   type SearchableRow,
   type TransactionFilter,
 } from '../domain/filter';
+import { restingFilter, warmedPage } from '../domain/warm-page';
 
 const NAMED_TABLES = ['transactions', 'accounts', 'categories', 'payees'];
 const COUNTED_TABLES = ['transactions'];
@@ -43,11 +44,14 @@ export const useTransactionPage = (
     setLimit(pageSize);
   }
 
-  const { data } = useLiveData(
+  const { data: fetched } = useLiveData(
     () => transactionPageQuery({ filter: settled, limit }),
     NAMED_TABLES,
     [filterKey, limit],
   );
+
+  const warmed = restingFilter(settled) ? warmedPage() : null;
+  const data = fetched ?? warmed ?? undefined;
 
   const { data: totals } = useLiveData(
     () => transactionCountQuery(settled),
