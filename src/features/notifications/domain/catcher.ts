@@ -108,10 +108,11 @@ export const linkNotices = async (link: NoticeLink): Promise<void> => {
 export const unlinkNotices = async (
   packageName: string,
   card: string | null,
+  accountId: string | null = null,
 ): Promise<void> => {
   await writeSetting(
     OWN_LINKS,
-    writeLinks(withoutLink(await noticeLinks(), packageName, card)),
+    writeLinks(withoutLink(await noticeLinks(), packageName, card, accountId)),
   );
 };
 

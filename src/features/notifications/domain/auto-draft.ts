@@ -13,6 +13,7 @@ import {
   createTransaction,
   syncedSinceQuery,
 } from '@/lib/db/repositories/transactions';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import { autoDrafting, AUTO_DRAFT_KEY } from './auto-draft-pref';
@@ -32,6 +33,7 @@ export const draftFromNotices = async (now: Date): Promise<number> => {
     new Date(now.getTime() - TWIN_WINDOW_MS).toISOString(),
   );
 
+  const accounts = await accountListQuery();
   const table = useRatesStore.getState().table;
   const baseCurrency = useFormattingStore.getState().baseCurrency;
 
@@ -50,7 +52,13 @@ export const draftFromNotices = async (now: Date): Promise<number> => {
 
     if (!parsed) continue;
 
-    const accountId = accountFor(links, row.packageName, parsed.card);
+    const accountId = accountFor(
+      links,
+      row.packageName,
+      parsed.card,
+      parsed.accountCurrency ?? parsed.currency,
+      accounts,
+    );
     if (!accountId) continue;
 
     const movement = {

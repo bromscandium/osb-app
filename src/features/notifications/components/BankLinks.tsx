@@ -20,7 +20,7 @@ import {
   unlinkNotices,
 } from '@/features/notifications/domain/catcher';
 import {
-  accountFor,
+  linksFor,
   type NoticeLink,
 } from '@/features/notifications/domain/links';
 import {
@@ -105,6 +105,15 @@ export const BankLinks = () => {
       return;
     }
 
+    const already = linksFor(links, picking).some(
+      (one) => one.accountId === accountId,
+    );
+
+    if (already) {
+      void unlinkNotices(picking, null, accountId).then(done);
+      return;
+    }
+
     void linkNotices({ packageName: picking, card: null, accountId }).then(
       done,
     );
@@ -137,7 +146,10 @@ export const BankLinks = () => {
           {mine.map((packageName, at) => {
             const id = institutionFor(packageName);
             const bank = institutions.find((one) => one.id === id) ?? null;
-            const linked = named(accountFor(links, packageName, null));
+            const linked = linksFor(links, packageName)
+              .map((one) => named(one.accountId))
+              .filter(Boolean)
+              .join(' · ');
 
             return (
               <SelectRow
@@ -153,7 +165,7 @@ export const BankLinks = () => {
                     size={32}
                   />
                 }
-                trailing={linked}
+                trailing={linked.length > 0 ? linked : null}
                 tag={own.includes(packageName) ? t('notices.custom') : null}
                 divided={at < mine.length - 1}
                 action={
@@ -198,7 +210,7 @@ export const BankLinks = () => {
               })),
           },
         ]}
-        value={picking ? accountFor(links, picking, null) : null}
+        value={null}
         fallbackIcon="Wallet"
         searchPlaceholder={t('common.search')}
         onChange={pick}

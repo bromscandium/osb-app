@@ -9,6 +9,7 @@ import {
 } from '@/features/notifications/domain/twin';
 import { toMicros } from '@/lib/money';
 import { cardIn } from '@/lib/providers/notices/read';
+import { accountFor } from '@/features/notifications/domain/links';
 
 const notice: Movement = {
   amount: 342.6,
@@ -85,5 +86,49 @@ describe('what the parser reads as a card', () => {
   it('does not read a figure as a card', () => {
     expect(cardIn('Оплата 1234 UAH в ATB')).toBeNull();
     expect(cardIn('Залишок 5 120.00 UAH')).toBeNull();
+  });
+});
+
+describe('which account a notice belongs to', () => {
+  const links = [
+    { packageName: 'com.revolut.revolut', card: null, accountId: 'eur' },
+    { packageName: 'com.revolut.revolut', card: null, accountId: 'uah' },
+    { packageName: 'com.revolut.revolut', card: '5*00', accountId: 'usd' },
+  ];
+
+  const accounts = [
+    { id: 'eur', currency: 'EUR' },
+    { id: 'uah', currency: 'UAH' },
+    { id: 'usd', currency: 'USD' },
+  ];
+
+  it('picks the account whose currency the bank named', () => {
+    expect(
+      accountFor(links, 'com.revolut.revolut', null, 'UAH', accounts),
+    ).toBe('uah');
+  });
+
+  it('lets the card win over the currency of another account', () => {
+    expect(
+      accountFor(links, 'com.revolut.revolut', '5*00', 'USD', accounts),
+    ).toBe('usd');
+  });
+
+  it('refuses to guess when no linked account holds that currency', () => {
+    expect(
+      accountFor(links, 'com.revolut.revolut', null, 'PLN', accounts),
+    ).toBeNull();
+  });
+
+  it('takes the only link when the currency is unknown', () => {
+    const one = [{ packageName: 'ua.izibank.app', card: null, accountId: 'a' }];
+
+    expect(accountFor(one, 'ua.izibank.app', null)).toBe('a');
+  });
+
+  it('knows nothing about an app nobody linked', () => {
+    expect(
+      accountFor(links, 'com.example.bank', null, 'EUR', accounts),
+    ).toBeNull();
   });
 });
