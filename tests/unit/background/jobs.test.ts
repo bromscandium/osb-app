@@ -30,6 +30,7 @@ const duties = (over: Partial<BackgroundDuties> = {}): BackgroundDuties => ({
   budgets: false,
   rates: false,
   connections: false,
+  notices: false,
   ...over,
 });
 
@@ -63,6 +64,7 @@ describe('duties', () => {
       'rates',
       'backups',
       'connections',
+      'notices',
     ]);
   });
 

@@ -1199,7 +1199,9 @@
     "noApps": "None of the banks we read are installed",
     "custom": "Custom",
     "clearAll": "Clear all notifications",
-    "cleared": "Notifications cleared"
+    "cleared": "Notifications cleared",
+    "autoDraft": "Write a draft on its own",
+    "autoDraftHint": "A notice from a linked app becomes a draft transaction."
   },
   "cashFlow": {
     "title": "Cash flow",

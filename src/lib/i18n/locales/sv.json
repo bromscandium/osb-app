@@ -1199,7 +1199,9 @@
     "noApps": "Inga av bankerna vi läser är installerade",
     "custom": "Anpassad",
     "clearAll": "Rensa alla aviseringar",
-    "cleared": "Aviseringar rensade"
+    "cleared": "Aviseringar rensade",
+    "autoDraft": "Skapa utkast på egen hand",
+    "autoDraftHint": "En avisering från en länkad app blir ett utkast."
   },
   "cashFlow": {
     "title": "Kassaflöde",

@@ -1199,7 +1199,9 @@
     "noApps": "Geen van de ondersteunde banken is geïnstalleerd",
     "custom": "Aangepast",
     "clearAll": "Alle meldingen wissen",
-    "cleared": "Meldingen gewist"
+    "cleared": "Meldingen gewist",
+    "autoDraft": "Zelf een concept maken",
+    "autoDraftHint": "Een melding van een gekoppelde app wordt een concept."
   },
   "cashFlow": {
     "title": "Kasstroom",

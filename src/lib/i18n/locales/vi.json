@@ -1186,7 +1186,9 @@
     "noApps": "Không có ứng dụng ngân hàng nào được hỗ trợ được cài đặt",
     "custom": "Tùy chỉnh",
     "clearAll": "Xóa tất cả thông báo",
-    "cleared": "Đã xóa thông báo"
+    "cleared": "Đã xóa thông báo",
+    "autoDraft": "Tự tạo bản nháp",
+    "autoDraftHint": "Thông báo từ ứng dụng đã liên kết trở thành bản nháp."
   },
   "cashFlow": {
     "title": "Dòng tiền",

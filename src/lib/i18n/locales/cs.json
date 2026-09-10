@@ -1225,7 +1225,9 @@
     "noApps": "Žádná z podporovaných bank není nainstalována",
     "custom": "Vlastní",
     "clearAll": "Vymazat všechna oznámení",
-    "cleared": "Oznámení vymazána"
+    "cleared": "Oznámení vymazána",
+    "autoDraft": "Vytvářet koncept sám",
+    "autoDraftHint": "Oznámení z propojené aplikace se stane konceptem transakce."
   },
   "cashFlow": {
     "title": "Peněžní tok",

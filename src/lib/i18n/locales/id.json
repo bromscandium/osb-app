@@ -1186,7 +1186,9 @@
     "noApps": "Tidak ada bank yang kami deteksi terpasang",
     "custom": "Kustom",
     "clearAll": "Hapus semua notifikasi",
-    "cleared": "Notifikasi dihapus"
+    "cleared": "Notifikasi dihapus",
+    "autoDraft": "Buat draf sendiri",
+    "autoDraftHint": "Notifikasi dari aplikasi tertaut menjadi draf transaksi."
   },
   "cashFlow": {
     "title": "Arus kas",

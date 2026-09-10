@@ -1186,7 +1186,9 @@
     "noApps": "지원하는 은행 앱이 설치되어 있지 않습니다",
     "custom": "사용자 지정",
     "clearAll": "모든 알림 삭제",
-    "cleared": "알림을 삭제했습니다"
+    "cleared": "알림을 삭제했습니다",
+    "autoDraft": "알아서 초안 만들기",
+    "autoDraftHint": "연결된 앱의 알림이 거래 초안이 됩니다."
   },
   "cashFlow": {
     "title": "현금 흐름",

@@ -1199,7 +1199,9 @@
     "noApps": "Okuduğumuz bankalardan hiçbiri yüklü değil",
     "custom": "Özel",
     "clearAll": "Tüm bildirimleri temizle",
-    "cleared": "Bildirimler temizlendi"
+    "cleared": "Bildirimler temizlendi",
+    "autoDraft": "Taslağı kendi oluştursun",
+    "autoDraftHint": "Bağlı bir uygulamanın bildirimi taslak işleme dönüşür."
   },
   "cashFlow": {
     "title": "Nakit akışı",

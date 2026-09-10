@@ -29,6 +29,8 @@ import {
   type Holding,
 } from '@/features/banks/domain/institutions';
 import { noticeBanks } from '@/lib/providers/notices/banks';
+import { ToggleRow } from '@/components/rows/ToggleRow';
+import { useAutoDraft } from '@/features/notifications/hooks/useAutoDraft';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveQuery } from '@/lib/db/live';
@@ -57,6 +59,7 @@ export const BankLinks = () => {
   const [picking, setPicking] = useState<string | null>(null);
   const [own, setOwn] = useState<string[]>([]);
   const [holds, setHolds] = useState<Holding>('bank');
+  const [autoDraft, setAutoDraft] = useAutoDraft();
   const { data: accounts } = useLiveQuery(accountListQuery());
 
   const look = useCallback(() => {
@@ -109,6 +112,13 @@ export const BankLinks = () => {
 
   return (
     <Section title={t('notices.apps')}>
+      <ToggleRow
+        label={t('notices.autoDraft')}
+        hint={t('notices.autoDraftHint')}
+        value={autoDraft}
+        onValueChange={(value) => void setAutoDraft(value)}
+      />
+
       {there.length > 1 ? (
         <Segmented
           value={showing}

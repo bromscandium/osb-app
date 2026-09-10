@@ -1225,7 +1225,9 @@
     "noApps": "Brak zainstalowanych obsługiwanych banków",
     "custom": "Własny",
     "clearAll": "Wyczyść wszystkie powiadomienia",
-    "cleared": "Powiadomienia wyczyszczone"
+    "cleared": "Powiadomienia wyczyszczone",
+    "autoDraft": "Twórz wersję roboczą sam",
+    "autoDraftHint": "Powiadomienie z połączonej aplikacji staje się wersją roboczą."
   },
   "cashFlow": {
     "title": "Przepływ gotówki",

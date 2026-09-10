@@ -1199,7 +1199,9 @@
     "noApps": "Keine der von uns unterstützten Bank-Apps ist installiert",
     "custom": "Eigene",
     "clearAll": "Alle Benachrichtigungen löschen",
-    "cleared": "Benachrichtigungen gelöscht"
+    "cleared": "Benachrichtigungen gelöscht",
+    "autoDraft": "Entwurf selbst anlegen",
+    "autoDraftHint": "Eine Meldung aus einer verknüpften App wird zum Buchungsentwurf."
   },
   "cashFlow": {
     "title": "Geldfluss",

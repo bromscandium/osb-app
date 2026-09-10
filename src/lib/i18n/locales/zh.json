@@ -1186,7 +1186,9 @@
     "noApps": "未安装我们支持的银行应用",
     "custom": "自定义",
     "clearAll": "清除所有通知",
-    "cleared": "通知已清除"
+    "cleared": "通知已清除",
+    "autoDraft": "自动写入草稿",
+    "autoDraftHint": "已关联应用的通知会变成交易草稿。"
   },
   "cashFlow": {
     "title": "现金流",

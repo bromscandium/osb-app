@@ -1212,7 +1212,9 @@
     "noApps": "Nenhum dos bancos que lemos está instalado",
     "custom": "Personalizado",
     "clearAll": "Limpar todas as notificações",
-    "cleared": "Notificações limpas"
+    "cleared": "Notificações limpas",
+    "autoDraft": "Criar um rascunho sozinho",
+    "autoDraftHint": "Um aviso de uma app ligada torna-se um rascunho."
   },
   "cashFlow": {
     "title": "Fluxo de caixa",

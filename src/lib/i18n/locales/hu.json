@@ -1199,7 +1199,9 @@
     "noApps": "Egyik támogatott bank sem van telepítve",
     "custom": "Egyéni",
     "clearAll": "Összes értesítés törlése",
-    "cleared": "Értesítések törölve"
+    "cleared": "Értesítések törölve",
+    "autoDraft": "Piszkozat készítése magától",
+    "autoDraftHint": "Egy összekapcsolt app értesítése piszkozat lesz."
   },
   "cashFlow": {
     "title": "Pénzáramlás",

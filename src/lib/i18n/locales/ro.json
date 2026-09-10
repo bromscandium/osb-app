@@ -1212,7 +1212,9 @@
     "noApps": "Niciuna dintre băncile acceptate nu este instalată",
     "custom": "Personalizat",
     "clearAll": "Șterge toate notificările",
-    "cleared": "Notificări șterse"
+    "cleared": "Notificări șterse",
+    "autoDraft": "Creează singur o ciornă",
+    "autoDraftHint": "O notificare dintr-o aplicație legată devine o ciornă."
   },
   "cashFlow": {
     "title": "Flux de numerar",

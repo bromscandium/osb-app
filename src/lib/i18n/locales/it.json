@@ -1212,7 +1212,9 @@
     "noApps": "Nessuna delle banche supportate è installata",
     "custom": "Personalizzato",
     "clearAll": "Elimina tutte le notifiche",
-    "cleared": "Notifiche eliminate"
+    "cleared": "Notifiche eliminate",
+    "autoDraft": "Creare una bozza da solo",
+    "autoDraftHint": "Un avviso da un'app collegata diventa una bozza."
   },
   "cashFlow": {
     "title": "Flusso di cassa",

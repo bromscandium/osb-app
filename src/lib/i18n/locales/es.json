@@ -1212,7 +1212,9 @@
     "noApps": "Ninguno de los bancos que leemos está instalado",
     "custom": "Personalizado",
     "clearAll": "Borrar todas las notificaciones",
-    "cleared": "Notificaciones borradas"
+    "cleared": "Notificaciones borradas",
+    "autoDraft": "Crear un borrador solo",
+    "autoDraftHint": "Un aviso de una app vinculada se vuelve un borrador."
   },
   "cashFlow": {
     "title": "Flujo de caja",

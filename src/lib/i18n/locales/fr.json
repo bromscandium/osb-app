@@ -1212,7 +1212,9 @@
     "noApps": "Aucune des banques prises en charge n'est installée",
     "custom": "Personnalisé",
     "clearAll": "Effacer toutes les notifications",
-    "cleared": "Notifications effacées"
+    "cleared": "Notifications effacées",
+    "autoDraft": "Créer un brouillon tout seul",
+    "autoDraftHint": "Une alerte d'une app liée devient un brouillon."
   },
   "cashFlow": {
     "title": "Flux de trésorerie",

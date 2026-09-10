@@ -17,6 +17,7 @@ import { seedDevKeys } from '@/features/settings/domain/dev-keys';
 import { warmFirstPage } from '@/features/transactions/domain/warm-page';
 import { useDraftReminder } from '@/features/notifications/hooks/useDraftReminder';
 import { useNoticeChannels } from '@/features/notifications/hooks/useNoticeChannels';
+import { useNoticeDrafts } from '@/features/notifications/hooks/useNoticeDrafts';
 import { useWidgetAccent } from './useWidgetAccent';
 import migrations from '../../drizzle/migrations';
 
@@ -48,6 +49,7 @@ export const useAppBootstrap = (): AppBootstrap => {
   const ready = success && hydrated;
 
   useNoticeChannels(ready);
+  useNoticeDrafts(ready);
 
   useEffect(() => {
     if (!success) return;

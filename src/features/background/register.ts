@@ -3,6 +3,11 @@ import * as TaskManager from 'expo-task-manager';
 
 import { anythingToSync } from '@/features/banks/domain/sweep';
 import { loadNoticePrefs } from '@/features/notifications/domain/prefs';
+import { noticeLinks } from '@/features/notifications/domain/catcher';
+import {
+  autoDrafting,
+  AUTO_DRAFT_KEY as AUTO_DRAFT,
+} from '@/features/notifications/domain/auto-draft-pref';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import {
@@ -43,13 +48,16 @@ export const backupRhythm = async (): Promise<Rhythm> =>
   asRhythm(await readSetting(AUTO_BACKUP));
 
 export const backgroundDuties = async (): Promise<BackgroundDuties> => {
-  const [rhythm, mode, prefs, recurrences, connections] = await Promise.all([
-    backupRhythm(),
-    readSetting(RATES_MODE),
-    loadNoticePrefs(),
-    recurrenceListQuery(),
-    anythingToSync(),
-  ]);
+  const [rhythm, mode, prefs, recurrences, connections, links, autoDraft] =
+    await Promise.all([
+      backupRhythm(),
+      readSetting(RATES_MODE),
+      loadNoticePrefs(),
+      recurrenceListQuery(),
+      anythingToSync(),
+      noticeLinks(),
+      readSetting(AUTO_DRAFT),
+    ]);
 
   return {
     backups: !rhythmOff(rhythm),
@@ -57,6 +65,7 @@ export const backgroundDuties = async (): Promise<BackgroundDuties> => {
     budgets: prefs.budgetNear.system || prefs.budgetOver.system,
     rates: mode === 'daily',
     connections,
+    notices: links.length > 0 && autoDrafting(autoDraft),
   };
 };
 
