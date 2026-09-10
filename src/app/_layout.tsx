@@ -62,7 +62,7 @@ const RootLayout = () => {
             contentStyle: { backgroundColor: palette.background },
           }}
         >
-          <Stack.Screen name="(main)" />
+          <Stack.Screen name="(main)" options={{ gestureEnabled: false }} />
           <Stack.Screen
             name="(modal)/quick-add"
             options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
