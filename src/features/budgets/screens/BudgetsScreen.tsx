@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { AssistantButton } from '@/components/navigation/AssistantButton';
+import { FolderChips } from '@/components/navigation/FolderChips';
 import { EmptyState } from '@/components/states/EmptyState';
 import {
   BudgetEditor,
@@ -98,7 +99,8 @@ const BudgetsScreen = () => {
     <Screen
       padded={false}
       edges={{ bottom: false }}
-      leading={<DrawerButton label={t('common.menu')} />}
+      leading={<AssistantButton />}
+      headerBelow={<FolderChips />}
       title={t(tabTitleKey('budgets'))}
       action={<HelpButton section="budgets" />}
     >

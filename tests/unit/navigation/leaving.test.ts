@@ -6,27 +6,22 @@ import {
 } from '@/features/navigation/domain/leaving';
 
 const state = (over: Partial<BackState> = {}): BackState => ({
-  drawerOpen: false,
   canPop: false,
+  atHome: false,
   ...over,
 });
 
 describe('what back does', () => {
-  it('pops a pushed page when the sidebar is shut', () => {
+  it('closes a pushed page before anything else', () => {
     expect(backOutcome(state({ canPop: true }))).toBe('pop');
+    expect(backOutcome(state({ canPop: true, atHome: true }))).toBe('pop');
   });
 
-  it('opens the sidebar once nothing is left to pop', () => {
-    expect(backOutcome(state())).toBe('openDrawer');
+  it('returns to the dashboard from another node', () => {
+    expect(backOutcome(state())).toBe('goHome');
   });
 
-  it('drops back to the dashboard when the sidebar sits over a page', () => {
-    expect(backOutcome(state({ drawerOpen: true, canPop: true }))).toBe(
-      'goHome',
-    );
-  });
-
-  it('leaves when the sidebar sits over the dashboard', () => {
-    expect(backOutcome(state({ drawerOpen: true }))).toBe('leave');
+  it('leaves the app from the dashboard itself', () => {
+    expect(backOutcome(state({ atHome: true }))).toBe('leave');
   });
 });

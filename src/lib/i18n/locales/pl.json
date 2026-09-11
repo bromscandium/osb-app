@@ -508,10 +508,6 @@
     "previewHint": "Zobacz bieżący motyw na prawdziwych elementach.",
     "baseCurrency": "Waluta bazowa",
     "baseCurrencyHint": "Sumy i raporty pokazują się w tej walucie.",
-    "drawer": "Menu",
-    "drawerHint": "Jak zachowuje się menu boczne przy otwieraniu strony.",
-    "keepDrawerOpen": "Zostaw menu otwarte",
-    "keepDrawerOpenHint": "Strona zmienia się za nim, zamiast żeby menu się zamykało.",
     "appIcon": "Ikona aplikacji",
     "appIconHint": "Ikona w launcherze jest ustalana przy budowaniu, więc nie może podążać za akcentem.",
     "icons": {

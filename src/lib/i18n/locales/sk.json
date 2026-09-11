@@ -508,10 +508,6 @@
     "previewHint": "Pozrite si súčasný motív na skutočných prvkoch.",
     "baseCurrency": "Základná mena",
     "baseCurrencyHint": "Súčty a prehľady sa ukazujú v tejto mene.",
-    "drawer": "Ponuka",
-    "drawerHint": "Ako sa správa bočná ponuka pri otvorení stránky.",
-    "keepDrawerOpen": "Nechať ponuku otvorenú",
-    "keepDrawerOpenHint": "Stránka sa mení za ňou, namiesto toho, aby sa ponuka zatvárala.",
     "appIcon": "Ikona aplikácie",
     "appIconHint": "Ikona na ploche sa určí pri zostavení, takže sa nemôže riadiť zvýraznením.",
     "icons": {

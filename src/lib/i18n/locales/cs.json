@@ -508,10 +508,6 @@
     "previewHint": "Podívejte se na současný motiv na skutečných prvcích.",
     "baseCurrency": "Základní měna",
     "baseCurrencyHint": "Součty a přehledy se ukazují v této měně.",
-    "drawer": "Nabídka",
-    "drawerHint": "Jak se chová boční nabídka při otevření stránky.",
-    "keepDrawerOpen": "Nechat nabídku otevřenou",
-    "keepDrawerOpenHint": "Stránka se mění za ní, místo aby se nabídka zavírala.",
     "appIcon": "Ikona aplikace",
     "appIconHint": "Ikona na ploše se určí při sestavení, takže se nemůže řídit zvýrazněním.",
     "icons": {

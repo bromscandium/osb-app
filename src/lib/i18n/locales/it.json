@@ -502,10 +502,6 @@
     "previewHint": "Vedi il tema attuale applicato a componenti reali.",
     "baseCurrency": "Valuta di riferimento",
     "baseCurrencyHint": "Totali e rapporti sono mostrati in questa valuta.",
-    "drawer": "Menu",
-    "drawerHint": "Come si comporta il menu laterale quando apri una pagina.",
-    "keepDrawerOpen": "Tieni il menu aperto",
-    "keepDrawerOpenHint": "La pagina cambia dietro invece di chiudere il menu.",
     "appIcon": "Icona dell’app",
     "appIconHint": "L’icona del launcher si fissa alla compilazione, quindi non può seguire l’accento.",
     "icons": {

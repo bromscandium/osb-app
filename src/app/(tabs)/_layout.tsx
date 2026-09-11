@@ -1,33 +1,41 @@
 import { TopTabs } from 'expo-router/js-top-tabs';
-import { useMemo } from 'react';
 import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
 import { BottomTabBar } from '@/components/navigation/BottomTabBar';
+import { NODES } from '@/config/hub-config';
+import {
+  useNodeBack,
+  type NodeNavigation,
+  type NodeState,
+} from '@/features/navigation/hooks/useNodeBack';
 import { useDailyRates } from '@/features/rates/hooks/useDailyRates';
 import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences';
-import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
-import { ALL_TAB_NAMES } from '@/config/tab-config';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 import { tabBarHeight } from '@/config/layout';
 import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
-import { useTheme } from '@/lib/theme';
 import { useAppearanceStore } from '@/store/appearance';
-import { useNavigationStore } from '@/store/navigation';
+import { useTheme } from '@/lib/theme';
+
+interface BarProps {
+  state: NodeState;
+  navigation: NodeNavigation;
+}
+
+const NodeBar = ({ state, navigation }: BarProps) => {
+  useNodeBack(state, navigation);
+
+  return <BottomTabBar entries={NODES} state={state} navigation={navigation} />;
+};
 
 const TabsLayout = () => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const fontScale = useAppearanceStore((state) => state.fontScale);
-  const visibleTabs = useNavigationStore((state) => state.visibleTabs);
 
   useDailyRates(true);
   useDueRecurrences();
-
-  const ordered = useMemo(
-    () => visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name)),
-    [visibleTabs],
-  );
 
   return (
     <BottomSpaceProvider
@@ -38,15 +46,16 @@ const TabsLayout = () => {
     >
       <TopTabs
         tabBarPosition="bottom"
-        tabBar={(props: MaterialTopTabBarProps) => <BottomTabBar {...props} />}
+        tabBar={(props: MaterialTopTabBarProps) => <NodeBar {...props} />}
         screenOptions={{
           sceneStyle: { backgroundColor: theme.background },
-          swipeEnabled: true,
+          swipeEnabled: false,
+          animationEnabled: false,
           lazy: true,
         }}
       >
-        {ordered.map((name) => (
-          <TopTabs.Screen key={name} name={name} />
+        {NODES.map((node) => (
+          <TopTabs.Screen key={node.name} name={node.name} />
         ))}
       </TopTabs>
     </BottomSpaceProvider>

@@ -496,10 +496,6 @@
     "previewHint": "Zie het huidige thema op echte componenten.",
     "baseCurrency": "Basisvaluta",
     "baseCurrencyHint": "Totalen en rapporten worden in deze valuta getoond.",
-    "drawer": "Menu",
-    "drawerHint": "Hoe het zijmenu zich gedraagt als je een pagina opent.",
-    "keepDrawerOpen": "Menu open houden",
-    "keepDrawerOpenHint": "De pagina wisselt erachter in plaats van dat het menu sluit.",
     "appIcon": "App-pictogram",
     "appIconHint": "Een startpictogram ligt vast bij het bouwen en kan het accent dus niet volgen.",
     "icons": {

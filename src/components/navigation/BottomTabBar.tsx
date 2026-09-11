@@ -3,24 +3,30 @@ import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons/Icon';
+import type { IconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
-import { definitionFor } from '@/config/tab-config';
 import { tabBarHeight } from '@/config/layout';
+import type { TranslationKey } from '@/lib/i18n/keys';
 import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
 import { useAppearanceStore } from '@/store/appearance';
 import { useTheme } from '@/lib/theme';
-import { useNavigationStore } from '@/store/navigation';
+
+export interface TabBarEntry {
+  name: string;
+  labelKey: TranslationKey;
+  icon: IconName;
+}
 
 interface Props {
+  entries: readonly TabBarEntry[];
   state: { routeNames: string[]; index: number };
   navigation: { jumpTo: (name: string) => void };
 }
 
-export const BottomTabBar = ({ state, navigation }: Props) => {
+export const BottomTabBar = ({ entries, state, navigation }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const visibleTabs = useNavigationStore((store) => store.visibleTabs);
 
   const activeName = state.routeNames[state.index];
   const fontScale = useAppearanceStore((store) => store.fontScale);
@@ -37,20 +43,17 @@ export const BottomTabBar = ({ state, navigation }: Props) => {
         paddingBottom: insets.bottom,
       }}
     >
-      {visibleTabs.map((name) => {
-        const definition = definitionFor(name);
-        if (!definition) return null;
-
-        const active = name === activeName;
+      {entries.map((entry) => {
+        const active = entry.name === activeName;
         const color = active ? theme.primary : theme.mutedForeground;
 
         return (
           <Pressable
-            key={name}
+            key={entry.name}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
-            accessibilityLabel={t(definition.labelKey)}
-            onPress={() => navigation.jumpTo(name)}
+            accessibilityLabel={t(entry.labelKey)}
+            onPress={() => navigation.jumpTo(entry.name)}
             android_ripple={{
               color: `${theme.primary}22`,
               borderless: true,
@@ -58,19 +61,14 @@ export const BottomTabBar = ({ state, navigation }: Props) => {
             }}
             className="flex-1 items-center gap-1 py-2"
           >
-            <Icon
-              name={definition.icon}
-              size={22}
-              color={color}
-              strokeWidth={1.9}
-            />
+            <Icon name={entry.icon} size={22} color={color} strokeWidth={1.9} />
             <Text
               variant="caption"
               numberOfLines={1}
               className="w-full px-0.5 text-center"
               style={{ color }}
             >
-              {t(definition.labelKey)}
+              {t(entry.labelKey)}
             </Text>
           </Pressable>
         );

@@ -490,10 +490,6 @@
     "previewHint": "지금 테마를 실제 구성 요소에서 봅니다.",
     "baseCurrency": "기준 통화",
     "baseCurrencyHint": "합계와 보고서는 이 통화로 보입니다.",
-    "drawer": "메뉴",
-    "drawerHint": "쪽을 열 때 옆 메뉴가 어떻게 움직이는지.",
-    "keepDrawerOpen": "메뉴를 열어 두기",
-    "keepDrawerOpenHint": "메뉴가 닫히는 대신 뒤에서 쪽이 바뀝니다.",
     "appIcon": "앱 아이콘",
     "appIconHint": "런처 아이콘은 빌드할 때 정해지므로 강조 색을 따를 수 없습니다.",
     "icons": {

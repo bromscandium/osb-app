@@ -16,7 +16,8 @@ import { DraftChip } from '@/features/transactions/components/DraftChip';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { tabTitleKey } from '@/config/tab-config';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { AssistantButton } from '@/components/navigation/AssistantButton';
+import { FolderChips } from '@/components/navigation/FolderChips';
 import { Loader } from '@/components/feedback/Loader';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
@@ -122,6 +123,7 @@ const TransactionsScreen = () => {
     loading,
     total,
     accountNames,
+    accountsById,
     showMore,
   } = useTransactionPage(filter, PAGE_SIZE);
 
@@ -166,7 +168,7 @@ const TransactionsScreen = () => {
     <Screen
       padded={false}
       edges={{ bottom: false }}
-      leading={<DrawerButton label={t('common.menu')} />}
+      leading={<AssistantButton />}
       title={t(tabTitleKey('index'))}
       action={
         choosing(chosen) ? (
@@ -217,7 +219,11 @@ const TransactionsScreen = () => {
         )
       }
       headerBelow={
-        choosing(chosen) ? <SelectionCount count={chosen.length} /> : null
+        choosing(chosen) ? (
+          <SelectionCount count={chosen.length} />
+        ) : (
+          <FolderChips />
+        )
       }
     >
       {loading ? (
@@ -248,7 +254,6 @@ const TransactionsScreen = () => {
             />
           }
           keyExtractor={(item) => item.id}
-          stickySectionHeadersEnabled={false}
           initialNumToRender={12}
           maxToRenderPerBatch={12}
           windowSize={7}
@@ -293,6 +298,8 @@ const TransactionsScreen = () => {
               tagNames={item.tagNames}
               chosen={isChosen(chosen, item.id)}
               counterAccountName={accountNames.get(item.counterAccountId ?? '')}
+              fromAccount={accountsById.get(item.accountId ?? '') ?? null}
+              toAccount={accountsById.get(item.counterAccountId ?? '') ?? null}
               onPress={openRow}
               onLongPress={pickRow}
             />

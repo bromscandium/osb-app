@@ -496,10 +496,6 @@
     "previewHint": "Das aktuelle Thema an echten Komponenten sehen.",
     "baseCurrency": "Basiswährung",
     "baseCurrencyHint": "Summen und Berichte werden in dieser Währung gezeigt.",
-    "drawer": "Menü",
-    "drawerHint": "Wie sich das Seitenmenü beim Öffnen einer Seite verhält.",
-    "keepDrawerOpen": "Menü offen lassen",
-    "keepDrawerOpenHint": "Die Seite wechselt dahinter, statt dass das Menü zugeht.",
     "appIcon": "App-Symbol",
     "appIconHint": "Ein Launcher-Symbol wird beim Bauen festgelegt und kann dem Akzent nicht folgen.",
     "icons": {

@@ -10,7 +10,8 @@ import { useFormattingStore } from '@/store/formatting';
 import { useToast } from '@/components/overlays/Toast';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { AssistantButton } from '@/components/navigation/AssistantButton';
+import { FolderChips } from '@/components/navigation/FolderChips';
 import { tabTitleKey } from '@/config/tab-config';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
@@ -71,7 +72,8 @@ const RecurringScreen = () => {
     <Screen
       padded={false}
       edges={{ bottom: false }}
-      leading={<DrawerButton label={t('common.menu')} />}
+      leading={<AssistantButton />}
+      headerBelow={<FolderChips />}
       title={t(tabTitleKey('recurring'))}
       action={<HelpButton section="rhythm" />}
     >

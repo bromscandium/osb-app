@@ -496,10 +496,6 @@
     "previewHint": "Şimdiki temayı gerçek bileşenler üzerinde görün.",
     "baseCurrency": "Temel para birimi",
     "baseCurrencyHint": "Toplamlar ve raporlar bu para biriminde gösterilir.",
-    "drawer": "Menü",
-    "drawerHint": "Bir sayfa açtığınızda yan menünün nasıl davrandığı.",
-    "keepDrawerOpen": "Menü açık kalsın",
-    "keepDrawerOpenHint": "Menü kapanmak yerine sayfa arkasında değişir.",
     "appIcon": "Uygulama simgesi",
     "appIconHint": "Başlatıcı simgesi derleme sırasında sabitlenir, bu yüzden vurgu rengini izleyemez.",
     "icons": {

@@ -30,7 +30,7 @@ export const EntityBadge = ({
       style={{
         width: size,
         height: size,
-        backgroundColor: `${resolved}26`,
+        backgroundColor: `${resolved}33`,
       }}
     >
       <Icon

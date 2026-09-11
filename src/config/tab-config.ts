@@ -99,3 +99,16 @@ export const toggleTab = (
 
   return canShow(visible) ? [...visible, name] : [...visible];
 };
+
+export const TAB_HREFS = {
+  index: '/',
+  calendar: '/calendar',
+  budgets: '/budgets',
+  reports: '/reports',
+  recurring: '/recurring',
+} as const;
+
+export type TabHref = (typeof TAB_HREFS)[keyof typeof TAB_HREFS];
+
+export const tabHref = (name: string): TabHref | null =>
+  name in TAB_HREFS ? TAB_HREFS[name as keyof typeof TAB_HREFS] : null;

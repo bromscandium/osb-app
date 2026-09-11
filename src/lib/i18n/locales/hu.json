@@ -496,10 +496,6 @@
     "previewHint": "Nézd meg a jelenlegi témát valódi elemeken.",
     "baseCurrency": "Alappénznem",
     "baseCurrencyHint": "Az összesítések és jelentések ebben a pénznemben látszanak.",
-    "drawer": "Menü",
-    "drawerHint": "Hogyan viselkedik az oldalmenü, amikor megnyitsz egy lapot.",
-    "keepDrawerOpen": "Maradjon nyitva a menü",
-    "keepDrawerOpenHint": "A lap mögötte vált, ahelyett hogy a menü becsukódna.",
     "appIcon": "Alkalmazásikon",
     "appIconHint": "Az indítóikon a fordításkor rögzül, így nem tudja követni a kiemelőszínt.",
     "icons": {

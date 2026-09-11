@@ -496,10 +496,6 @@
     "previewHint": "Se det nuvarande temat på riktiga komponenter.",
     "baseCurrency": "Basvaluta",
     "baseCurrencyHint": "Summor och rapporter visas i den här valutan.",
-    "drawer": "Meny",
-    "drawerHint": "Hur sidomenyn beter sig när du öppnar en sida.",
-    "keepDrawerOpen": "Låt menyn vara öppen",
-    "keepDrawerOpenHint": "Sidan byts bakom i stället för att menyn stängs.",
     "appIcon": "Appikon",
     "appIconHint": "Ikonen på hemskärmen låses vid bygget, så den kan inte följa accenten.",
     "icons": {

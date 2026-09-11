@@ -15,7 +15,7 @@ import { EntityBadge } from '@/components/rows/EntityBadge';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { Screen } from '@/components/layout/Screen';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
+
 import { EmptyState } from '@/components/states/EmptyState';
 import { NetWorthHeader } from '@/features/accounts/components/NetWorthHeader';
 import { Text } from '@/components/ui/Text';
@@ -103,7 +103,7 @@ const AccountsScreen = () => {
   return (
     <Screen
       padded={false}
-      leading={<DrawerButton label={t('common.menu')} />}
+      back
       title={t('tabs.accounts')}
       action={
         <View className="flex-row items-center gap-2">

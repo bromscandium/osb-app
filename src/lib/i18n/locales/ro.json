@@ -502,10 +502,6 @@
     "previewHint": "Vezi tema curentă aplicată pe componente reale.",
     "baseCurrency": "Monedă de bază",
     "baseCurrencyHint": "Totalurile și rapoartele se arată în această monedă.",
-    "drawer": "Meniu",
-    "drawerHint": "Cum se poartă meniul lateral când deschizi o pagină.",
-    "keepDrawerOpen": "Ține meniul deschis",
-    "keepDrawerOpenHint": "Pagina se schimbă în spate în loc ca meniul să se închidă.",
     "appIcon": "Pictograma aplicației",
     "appIconHint": "Pictograma din lansator se fixează la compilare, deci nu poate urma accentul.",
     "icons": {

@@ -31,6 +31,7 @@ export const ScreenSectionList = <Item, Section>(
   return (
     <SectionList
       showsVerticalScrollIndicator={false}
+      stickySectionHeadersEnabled
       {...props}
       style={[{ marginBottom: chrome }, props.style]}
       contentContainerStyle={[inset, props.contentContainerStyle]}

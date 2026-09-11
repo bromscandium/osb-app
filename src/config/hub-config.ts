@@ -3,143 +3,153 @@ import type { Href } from 'expo-router';
 import type { IconName } from '@/components/icons/names';
 import type { TranslationKey } from '@/lib/i18n/keys';
 
-export interface DrawerEntry {
+export interface NodeDefinition {
   name: string;
-  href: Href;
   labelKey: TranslationKey;
   icon: IconName;
 }
 
-export interface DrawerGroup {
-  key: string;
-  titleKey?: TranslationKey;
-  entries: DrawerEntry[];
+export const NODES: NodeDefinition[] = [
+  { name: '(dashboard)', labelKey: 'tabs.dashboard', icon: 'LayoutDashboard' },
+  { name: 'organise', labelKey: 'settings.organisation', icon: 'Shapes' },
+  { name: 'settings', labelKey: 'settings.title', icon: 'Settings' },
+  { name: 'help', labelKey: 'settings.help', icon: 'Info' },
+];
+
+export const HOME_NODE = '(dashboard)';
+
+export interface HubEntry {
+  href: Href;
+  labelKey: TranslationKey;
+  icon: IconName;
+  tint: string;
 }
 
-export const DRAWER_GROUPS: DrawerGroup[] = [
+export interface HubSection {
+  key: string;
+  titleKey?: TranslationKey;
+  entries: HubEntry[];
+}
+
+export const ORGANISE_SECTIONS: HubSection[] = [
   {
-    key: 'main',
-    titleKey: 'settings.general',
+    key: 'ledger',
     entries: [
       {
-        name: '(dashboard)',
-        href: '/',
-        labelKey: 'tabs.dashboard',
-        icon: 'LayoutDashboard',
-      },
-      {
-        name: '(connect)/ai',
-        href: '/ai',
-        labelKey: 'settings.ai',
-        icon: 'Bot',
-      },
-      {
-        name: '(connect)/banks',
-        href: '/banks',
-        labelKey: 'tabs.banks',
-        icon: 'Landmark',
-      },
-      {
-        name: '(data)/storage',
-        href: '/storage',
-        labelKey: 'data.title',
-        icon: 'DatabaseBackup',
-      },
-    ],
-  },
-  {
-    key: 'organisation',
-    titleKey: 'settings.organisation',
-    entries: [
-      {
-        name: '(library)/accounts',
         href: '/accounts',
         labelKey: 'tabs.accounts',
         icon: 'Wallet',
+        tint: '#3A7DF0',
       },
       {
-        name: '(library)/categories',
         href: '/categories',
         labelKey: 'settings.categories',
         icon: 'Shapes',
+        tint: '#E0793A',
       },
       {
-        name: '(library)/tags',
         href: '/tags',
         labelKey: 'settings.tags',
         icon: 'Tags',
+        tint: '#3FA46A',
       },
       {
-        name: '(library)/payees',
         href: '/payees',
         labelKey: 'settings.payees',
         icon: 'Users',
+        tint: '#8A63D2',
       },
     ],
   },
   {
-    key: 'preferences',
-    titleKey: 'settings.title',
+    key: 'sources',
     entries: [
       {
-        name: '(settings)/transactions',
+        href: '/banks',
+        labelKey: 'tabs.banks',
+        icon: 'Landmark',
+        tint: '#2FA8A0',
+      },
+      {
+        href: '/storage',
+        labelKey: 'data.title',
+        icon: 'DatabaseBackup',
+        tint: '#C7543F',
+      },
+    ],
+  },
+];
+
+export const SETTINGS_SECTIONS: HubSection[] = [
+  {
+    key: 'ledger',
+    entries: [
+      {
         href: '/transactions',
         labelKey: 'transactions.settings',
         icon: 'Receipt',
+        tint: '#3A7DF0',
       },
       {
-        name: '(settings)/currency',
         href: '/currency',
         labelKey: 'currency.title',
         icon: 'Coins',
-      },
-      {
-        name: '(settings)/security',
-        href: '/security',
-        labelKey: 'settings.security',
-        icon: 'ShieldCheck',
-      },
-      {
-        name: '(settings)/notifications',
-        href: '/notifications',
-        labelKey: 'notifications.title',
-        icon: 'Bell',
-      },
-      {
-        name: '(settings)/appearance',
-        href: '/appearance',
-        labelKey: 'settings.appearance',
-        icon: 'Palette',
-      },
-      {
-        name: '(settings)/language',
-        href: '/language',
-        labelKey: 'settings.language',
-        icon: 'Globe',
+        tint: '#D9A03A',
       },
     ],
   },
   {
-    key: 'help',
-    titleKey: 'settings.help',
+    key: 'device',
     entries: [
       {
-        name: '(help)/faq',
+        href: '/security',
+        labelKey: 'settings.security',
+        icon: 'ShieldCheck',
+        tint: '#3FA46A',
+      },
+      {
+        href: '/notifications',
+        labelKey: 'notifications.title',
+        icon: 'Bell',
+        tint: '#C7543F',
+      },
+      {
+        href: '/appearance',
+        labelKey: 'settings.appearance',
+        icon: 'Palette',
+        tint: '#8A63D2',
+      },
+      {
+        href: '/language',
+        labelKey: 'settings.language',
+        icon: 'Globe',
+        tint: '#2FA8A0',
+      },
+    ],
+  },
+];
+
+export const HELP_SECTIONS: HubSection[] = [
+  {
+    key: 'help',
+    entries: [
+      {
         href: '/faq',
         labelKey: 'settings.faq',
         icon: 'BookOpen',
+        tint: '#3A7DF0',
       },
       {
-        name: '(settings)/donate',
         href: '/donate',
         labelKey: 'about.donate',
         icon: 'HandCoins',
+        tint: '#D9A03A',
       },
       {
-        name: '(settings)/about',
         href: '/about',
         labelKey: 'settings.about',
         icon: 'Info',
+        tint: '#8A63D2',
       },
     ],
   },

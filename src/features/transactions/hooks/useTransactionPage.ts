@@ -16,6 +16,12 @@ import {
 } from '../domain/filter';
 import { restingFilter, warmedPage } from '../domain/warm-page';
 
+export interface AccountFace {
+  name: string;
+  icon: string | null;
+  color: string | null;
+}
+
 const NAMED_TABLES = ['transactions', 'accounts', 'categories', 'payees'];
 const COUNTED_TABLES = ['transactions'];
 
@@ -24,6 +30,7 @@ export interface TransactionPage {
   loading: boolean;
   total: number;
   accountNames: Map<string, string>;
+  accountsById: Map<string, AccountFace>;
   limit: number;
   showMore: () => void;
 }
@@ -104,11 +111,23 @@ export const useTransactionPage = (
     [accountRows],
   );
 
+  const accountsById = useMemo(
+    () =>
+      new Map(
+        (accountRows ?? []).map((row) => [
+          row.id,
+          { name: row.name, icon: row.icon, color: row.color },
+        ]),
+      ),
+    [accountRows],
+  );
+
   return {
     rows,
     loading: data === undefined,
     total: totals?.[0]?.total ?? 0,
     accountNames,
+    accountsById,
     limit,
     showMore: () => setLimit((current) => current + pageSize),
   };

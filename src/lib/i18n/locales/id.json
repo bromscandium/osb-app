@@ -490,10 +490,6 @@
     "previewHint": "Lihat tema saat ini pada komponen sungguhan.",
     "baseCurrency": "Mata uang dasar",
     "baseCurrencyHint": "Total dan laporan ditampilkan dalam mata uang ini.",
-    "drawer": "Menu",
-    "drawerHint": "Bagaimana menu samping berperilaku saat Anda membuka halaman.",
-    "keepDrawerOpen": "Biarkan menu terbuka",
-    "keepDrawerOpenHint": "Halaman berganti di belakangnya alih-alih menu menutup.",
     "appIcon": "Ikon aplikasi",
     "appIconHint": "Ikon peluncur ditetapkan saat aplikasi dibangun, jadi tidak bisa mengikuti aksen.",
     "icons": {

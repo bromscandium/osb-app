@@ -502,10 +502,6 @@
     "previewHint": "Ver o tema atual aplicado a componentes reais.",
     "baseCurrency": "Moeda base",
     "baseCurrencyHint": "Os totais e relatórios são mostrados nesta moeda.",
-    "drawer": "Menu",
-    "drawerHint": "Como se comporta o menu lateral ao abrir uma página.",
-    "keepDrawerOpen": "Manter o menu aberto",
-    "keepDrawerOpenHint": "A página muda por trás em vez de o menu fechar.",
     "appIcon": "Ícone da aplicação",
     "appIconHint": "O ícone do ecrã inicial fica fixo ao compilar, por isso não pode seguir o destaque.",
     "icons": {

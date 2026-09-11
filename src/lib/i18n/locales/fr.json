@@ -502,10 +502,6 @@
     "previewHint": "Voir le thème actuel appliqué à de vrais composants.",
     "baseCurrency": "Devise de référence",
     "baseCurrencyHint": "Les totaux et les rapports sont affichés dans cette devise.",
-    "drawer": "Menu",
-    "drawerHint": "Comment le menu latéral se comporte à l’ouverture d’une page.",
-    "keepDrawerOpen": "Garder le menu ouvert",
-    "keepDrawerOpenHint": "La page change derrière au lieu que le menu se ferme.",
     "appIcon": "Icône de l’application",
     "appIconHint": "L’icône du lanceur est figée à la compilation, elle ne peut donc pas suivre l’accent.",
     "icons": {

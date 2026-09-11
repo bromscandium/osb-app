@@ -490,10 +490,6 @@
     "previewHint": "在真实组件上看看当前主题。",
     "baseCurrency": "基准货币",
     "baseCurrencyHint": "合计和报表都用这个货币显示。",
-    "drawer": "菜单",
-    "drawerHint": "打开页面时侧边菜单如何表现。",
-    "keepDrawerOpen": "保持菜单打开",
-    "keepDrawerOpenHint": "页面在后面切换，而不是关掉菜单。",
     "appIcon": "应用图标",
     "appIconHint": "启动器图标在构建时就定下了，所以跟不了强调色。",
     "icons": {

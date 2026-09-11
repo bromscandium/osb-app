@@ -9,7 +9,8 @@ import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { AssistantButton } from '@/components/navigation/AssistantButton';
+import { FolderChips } from '@/components/navigation/FolderChips';
 import { LAYOUT, SPACE } from '@/config/spacing';
 import { tabTitleKey } from '@/config/tab-config';
 import { CategoriesPanel } from '@/features/reports/components/CategoriesPanel';
@@ -73,11 +74,13 @@ const ReportsScreen = () => {
     <Screen
       padded={false}
       edges={{ bottom: false }}
-      leading={<DrawerButton label={t('common.menu')} />}
+      leading={<AssistantButton />}
       title={t(tabTitleKey('reports'))}
       action={<HelpButton section="reports" />}
       headerBelow={
         <Stack gap="inline">
+          <FolderChips />
+
           <Segmented
             value={tab}
             onChange={setTab}

@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
+import { PairBadge, type BadgeSide } from '@/components/rows/PairBadge';
 import { Icon } from '@/components/icons/Icon';
 import { useTheme } from '@/lib/theme';
 import { Text } from '@/components/ui/Text';
@@ -31,6 +32,8 @@ interface Props {
   locale: string;
   baseCurrency: string;
   counterAccountName?: string | null;
+  fromAccount?: BadgeSide | null;
+  toAccount?: BadgeSide | null;
   tagNames?: readonly string[];
   chosen?: boolean;
   onPress: (id: string) => void;
@@ -42,6 +45,8 @@ const TransactionRowView = ({
   locale,
   baseCurrency,
   counterAccountName,
+  fromAccount = null,
+  toAccount = null,
   tagNames = [],
   chosen = false,
   onPress,
@@ -53,6 +58,7 @@ const TransactionRowView = ({
   const pending = row.status && row.status !== 'accepted' ? row.status : null;
   const pendingTone =
     pending === 'draft' ? theme.mutedForeground : theme.destructive;
+  const drafted = pending === 'draft';
 
   return (
     <Pressable
@@ -63,6 +69,7 @@ const TransactionRowView = ({
       delayLongPress={SELECT_AFTER_MS}
       className={cn(
         'flex-row items-center py-3 active:opacity-70',
+        drafted && 'bg-secondary/40',
         LAYOUT.inlineGap,
       )}
     >
@@ -74,6 +81,13 @@ const TransactionRowView = ({
         <View className="h-8 w-8 items-center justify-center rounded-full bg-muted">
           <Icon name={SPLIT_ICON} size={18} color={theme.primary} />
         </View>
+      ) : row.type === 'transfer' && fromAccount && toAccount ? (
+        <PairBadge
+          from={fromAccount}
+          to={toAccount}
+          fallback={badgeFallbackFor(row.type)}
+          size={32}
+        />
       ) : (
         <EntityBadge
           name={row.categoryName ?? row.payeeName ?? row.accountName ?? '—'}

@@ -490,10 +490,6 @@
     "previewHint": "Xem giao diện hiện tại trên những thành phần thật.",
     "baseCurrency": "Tiền tệ gốc",
     "baseCurrencyHint": "Tổng và báo cáo hiện theo tiền tệ này.",
-    "drawer": "Menu",
-    "drawerHint": "Menu bên hành xử thế nào khi bạn mở một trang.",
-    "keepDrawerOpen": "Giữ menu mở",
-    "keepDrawerOpenHint": "Trang đổi ở phía sau thay vì menu đóng lại.",
     "appIcon": "Biểu tượng ứng dụng",
     "appIconHint": "Biểu tượng ngoài màn hình chính được chốt khi dựng bản, nên không theo được màu nhấn.",
     "icons": {

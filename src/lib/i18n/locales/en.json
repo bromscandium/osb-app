@@ -496,10 +496,6 @@
     "previewHint": "See the current theme applied to real components.",
     "baseCurrency": "Base currency",
     "baseCurrencyHint": "Totals and reports are shown in this currency.",
-    "drawer": "Menu",
-    "drawerHint": "How the side menu behaves when you open a page.",
-    "keepDrawerOpen": "Keep the menu open",
-    "keepDrawerOpenHint": "The page changes behind it instead of the menu closing.",
     "appIcon": "App icon",
     "appIconHint": "A launcher icon is fixed when the app is built, so it cannot follow the accent.",
     "icons": {

@@ -490,10 +490,6 @@
     "previewHint": "実際の部品で今のテーマを見ます。",
     "baseCurrency": "基準通貨",
     "baseCurrencyHint": "合計とレポートはこの通貨で表示されます。",
-    "drawer": "メニュー",
-    "drawerHint": "ページを開いたときのサイドメニューのふるまい。",
-    "keepDrawerOpen": "メニューを開いたままにする",
-    "keepDrawerOpenHint": "メニューが閉じる代わりに、後ろのページが切り替わります。",
     "appIcon": "アプリのアイコン",
     "appIconHint": "ホーム画面のアイコンはビルド時に決まるため、アクセントには従えません。",
     "icons": {
