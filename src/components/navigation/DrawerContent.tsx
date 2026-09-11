@@ -1,4 +1,4 @@
-import { memo, useEffect } from 'react';
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -22,7 +22,6 @@ import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { useTheme } from '@/lib/theme';
 import { useNavigationStore } from '@/store/navigation';
 import { cn } from '@/lib/cn';
-import { holdDrawerOpener } from '@/features/navigation/domain/drawer-control';
 
 interface Props {
   navigation: BackNavigation & {
@@ -45,11 +44,6 @@ const DrawerContentView = ({ navigation }: Props) => {
   const drawerOpen = useDrawerStatus() === 'open';
 
   useBackBehaviour(navigation, drawerOpen);
-
-  useEffect(
-    () => holdDrawerOpener(() => navigation.openDrawer?.()),
-    [navigation],
-  );
 
   return (
     <ScrollView

@@ -15,6 +15,15 @@ import { backPull, backSide, backSpan } from '../domain/back-slide';
 const SETTLE = { damping: 22, stiffness: 260, mass: 0.7 };
 const PART = { duration: 220 };
 
+let armed = false;
+
+export const armExit = (on: boolean): void => {
+  if (armed === on) return;
+
+  armed = on;
+  listenToBackGesture(!on);
+};
+
 export const leaveApp = (): void => {
   if (!finishActivity()) BackHandler.exitApp();
 };
@@ -49,7 +58,7 @@ export const useSystemBack = (): void => {
       };
     }
 
-    listenToBackGesture(true);
+    listenToBackGesture(!armed);
 
     let sliding = false;
 
@@ -83,6 +92,7 @@ export const useSystemBack = (): void => {
     return () => {
       stop();
       listenToBackGesture(false);
+      armed = false;
       backPull.value = 0;
     };
   }, []);

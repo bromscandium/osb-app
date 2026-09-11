@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 
 import { backOutcome } from '../domain/leaving';
 import { pushBack } from '../domain/back-stack';
-import { leaveApp } from './useSystemBack';
+import { armExit, leaveApp } from './useSystemBack';
 
 export interface BackNavigation {
   closeDrawer?: () => void;
@@ -20,21 +20,35 @@ export const useBackBehaviour = (
 
   useEffect(() => {
     open.current = drawerOpen;
+    armExit(drawerOpen && !router.canGoBack());
   }, [drawerOpen]);
 
   useEffect(() => {
     const press = () => {
-      if (backOutcome({ drawerOpen: open.current }) === 'leave') {
+      const outcome = backOutcome({
+        drawerOpen: open.current,
+        canGoBack: router.canGoBack(),
+      });
+
+      if (outcome === 'goHome') {
+        router.dismissAll();
+
+        return true;
+      }
+
+      if (outcome === 'leave') {
         leaveApp();
 
         return true;
       }
 
-      if (router.canGoBack()) return false;
+      if (outcome === 'openDrawer') {
+        navigation.openDrawer?.();
 
-      navigation.openDrawer?.();
+        return true;
+      }
 
-      return true;
+      return false;
     };
 
     return pushBack(press, () => open.current || !router.canGoBack());
