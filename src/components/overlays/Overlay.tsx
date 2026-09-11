@@ -58,11 +58,28 @@ export const Overlay = ({
       useNativeDriver: true,
     });
 
-    animation.start(({ finished }) => {
-      if (finished && !visible) setMounted(false);
+    const run = () => {
+      animation.start(({ finished }) => {
+        if (finished && !visible) setMounted(false);
+      });
+    };
+
+    if (!visible) {
+      run();
+
+      return () => animation.stop();
+    }
+
+    let outer = 0;
+    const inner = requestAnimationFrame(() => {
+      outer = requestAnimationFrame(run);
     });
 
-    return () => animation.stop();
+    return () => {
+      cancelAnimationFrame(inner);
+      cancelAnimationFrame(outer);
+      animation.stop();
+    };
   }, [visible, progress]);
 
   const contentStyle = {

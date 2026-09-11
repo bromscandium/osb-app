@@ -15,7 +15,8 @@ import { Text } from '@/components/ui/Text';
 import type { NodeDefinition } from '@/config/hub-config';
 import { useTheme } from '@/lib/theme';
 
-const AWAY = 160;
+const ISLAND_LIFT = 34;
+const AWAY = 180;
 const SLIDE = {
   duration: 340,
   easing: Easing.bezier(0.32, 0.72, 0, 1),
@@ -47,18 +48,11 @@ export const BottomTabBar = ({ entries, active, hidden, onPick }: Props) => {
     <Animated.View
       pointerEvents={hidden ? 'none' : 'box-none'}
       className="absolute inset-x-0 bottom-0 items-center px-4"
-      style={[{ paddingBottom: insets.bottom + 22 }, sliding]}
+      style={[{ paddingBottom: insets.bottom + ISLAND_LIFT }, sliding]}
     >
       <View
-        className="flex-row items-center rounded-3xl border border-border px-1.5 py-1.5"
-        style={{
-          backgroundColor: theme.card,
-          shadowColor: '#000000',
-          shadowOpacity: 0.3,
-          shadowRadius: 18,
-          shadowOffset: { width: 0, height: 6 },
-          elevation: 12,
-        }}
+        className="flex-row items-center rounded-xl border border-border px-1.5 py-1.5"
+        style={{ backgroundColor: theme.card }}
       >
         {entries.map((entry) => {
           const chosen = entry.name === active;
@@ -71,7 +65,7 @@ export const BottomTabBar = ({ entries, active, hidden, onPick }: Props) => {
               accessibilityState={{ selected: chosen }}
               accessibilityLabel={t(entry.labelKey)}
               onPress={() => onPick(entry.name)}
-              className="items-center gap-0.5 rounded-2xl px-4 py-1.5"
+              className="items-center gap-0.5 rounded-lg px-4 py-1.5"
               style={
                 chosen ? { backgroundColor: `${theme.primary}1F` } : undefined
               }
