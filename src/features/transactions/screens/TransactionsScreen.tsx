@@ -9,8 +9,7 @@ import { RefreshControl, View } from 'react-native';
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { useManualSweep } from '@/features/banks/hooks/useManualSweep';
 import { useTheme } from '@/lib/theme';
-import { HeaderSearch } from '@/components/choice/HeaderSearch';
-import { Fab } from '@/components/ui/Fab';
+import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
 import { DraftChip } from '@/features/transactions/components/DraftChip';
@@ -211,14 +210,17 @@ const TransactionsScreen = () => {
     ),
     choosing(chosen) ? <SelectionCount count={chosen.length} /> : null,
     choosing(chosen) ? null : (
-      <HeaderSearch
+      <SearchBar
+        inline
         value={filter.query}
         placeholder={t('transactions.search')}
         clearLabel={t('common.close')}
         filterCount={filterCount}
         filterLabel={t('transactions.filters')}
+        createLabel={t('transactions.new')}
         onChange={(query) => patchFilter({ query })}
         onOpenFilters={() => setFiltersOpen(true)}
+        onCreate={() => router.push('/transaction/new')}
       />
     ),
   );
@@ -256,7 +258,6 @@ const TransactionsScreen = () => {
           initialNumToRender={12}
           maxToRenderPerBatch={12}
           windowSize={7}
-          removeClippedSubviews
           onEndReachedThreshold={0.4}
           onMomentumScrollBegin={() => {
             canLoadMore.current = true;
@@ -274,7 +275,10 @@ const TransactionsScreen = () => {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           renderSectionHeader={({ section }) => (
-            <View className="flex-row items-center justify-between border-b border-t border-border bg-background py-3">
+            <View
+              className="flex-row items-center justify-between border-b border-t border-border py-3"
+              style={{ backgroundColor: theme.background }}
+            >
               <View>
                 <Text variant="heading">{formatDay(section.date)}</Text>
                 <Text variant="caption">
@@ -305,11 +309,6 @@ const TransactionsScreen = () => {
           )}
         />
       )}
-
-      <Fab
-        label={t('transactions.new')}
-        onPress={() => router.push('/transaction/new')}
-      />
 
       <TransactionFilterSheet
         visible={filtersOpen}

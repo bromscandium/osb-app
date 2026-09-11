@@ -25,6 +25,7 @@ interface Props {
   filterIcon?: IconName;
   clearLabel: string;
   createLabel?: string;
+  inline?: boolean;
   onChange: (value: string) => void;
   onOpenFilters?: () => void;
   onCreate?: () => void;
@@ -38,6 +39,7 @@ export const SearchBar = ({
   filterIcon = 'SlidersHorizontal',
   clearLabel,
   createLabel,
+  inline = false,
   onChange,
   onOpenFilters,
   onCreate,
@@ -69,73 +71,79 @@ export const SearchBar = ({
     ],
   };
 
+  const row = (
+    <View className="flex-row items-center gap-2">
+      {onOpenFilters ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={filterLabel ?? ''}
+          onPress={onOpenFilters}
+          className="h-12 w-12 items-center justify-center rounded-lg border border-border active:opacity-70"
+        >
+          <Icon
+            name={filterIcon}
+            color={filterCount > 0 ? theme.primary : theme.foreground}
+            size={18}
+          />
+          {filterCount > 0 ? (
+            <View className="absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1">
+              <Text variant="caption" tone="onPrimary">
+                {filterCount}
+              </Text>
+            </View>
+          ) : null}
+        </Pressable>
+      ) : null}
+      <View className="h-12 flex-1 flex-row items-center gap-2 rounded-lg border border-input bg-background px-3">
+        <Search color={theme.mutedForeground} size={18} />
+        <Input
+          className="h-12 flex-1 border-0 bg-transparent px-0"
+          placeholder={placeholder}
+          value={value}
+          onChangeText={onChange}
+          returnKeyType="search"
+        />
+        {value ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={clearLabel}
+            onPress={() => onChange('')}
+            className="active:opacity-70"
+          >
+            <X color={theme.mutedForeground} size={18} />
+          </Pressable>
+        ) : null}
+      </View>
+
+      {onCreate ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={createLabel ?? ''}
+          onPress={create}
+          android_ripple={{ color: '#00000022' }}
+          className="h-12 w-16 items-center justify-center rounded-lg active:opacity-90"
+          style={{ backgroundColor: theme.primary }}
+        >
+          <Icon
+            name="Plus"
+            size={22}
+            color={theme.background}
+            strokeWidth={2.2}
+          />
+        </Pressable>
+      ) : null}
+    </View>
+  );
+
+  if (inline) return <View className="w-full">{row}</View>;
+
   return (
     <Animated.View
       onLayout={(event) => report(event.nativeEvent.layout.height)}
       style={style}
       className={`absolute inset-x-0 bottom-0 border-t border-border bg-card pt-3 ${LAYOUT.screenX}`}
     >
-      <View className="flex-row items-center gap-2">
-        {onOpenFilters ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={filterLabel ?? ''}
-            onPress={onOpenFilters}
-            className="h-12 w-12 items-center justify-center rounded-lg border border-border active:opacity-70"
-          >
-            <Icon
-              name={filterIcon}
-              color={filterCount > 0 ? theme.primary : theme.foreground}
-              size={18}
-            />
-            {filterCount > 0 ? (
-              <View className="absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1">
-                <Text variant="caption" tone="onPrimary">
-                  {filterCount}
-                </Text>
-              </View>
-            ) : null}
-          </Pressable>
-        ) : null}
-        <View className="h-12 flex-1 flex-row items-center gap-2 rounded-lg border border-input bg-background px-3">
-          <Search color={theme.mutedForeground} size={18} />
-          <Input
-            className="h-12 flex-1 border-0 bg-transparent px-0"
-            placeholder={placeholder}
-            value={value}
-            onChangeText={onChange}
-            returnKeyType="search"
-          />
-          {value ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={clearLabel}
-              onPress={() => onChange('')}
-              className="active:opacity-70"
-            >
-              <X color={theme.mutedForeground} size={18} />
-            </Pressable>
-          ) : null}
-        </View>
-
-        {onCreate ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={createLabel ?? ''}
-            onPress={create}
-            android_ripple={{ color: '#00000022' }}
-            className="h-12 w-16 items-center justify-center rounded-lg active:opacity-90"
-            style={{ backgroundColor: theme.primary }}
-          >
-            <Icon
-              name="Plus"
-              size={22}
-              color={theme.background}
-              strokeWidth={2.2}
-            />
-          </Pressable>
-        ) : null}
-      </View>
+      {row}
     </Animated.View>
   );
 };

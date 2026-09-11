@@ -64,7 +64,6 @@ export const ORGANISE_ENTRIES: HubEntry[] = [
 ];
 
 export const SETTINGS_ENTRIES: HubEntry[] = [
-  ...ORGANISE_ENTRIES,
   {
     href: '/transactions',
     labelKey: 'transactions.settings',
@@ -124,9 +123,15 @@ const HELP_ENTRIES: HubEntry[] = [
   },
 ];
 
-export const ALL_SETTINGS_ENTRIES: HubEntry[] = [
-  ...SETTINGS_ENTRIES,
-  ...HELP_ENTRIES,
+export interface HubGroup {
+  key: string;
+  entries: readonly HubEntry[];
+}
+
+export const SETTINGS_GROUPS: HubGroup[] = [
+  { key: 'ledger', entries: ORGANISE_ENTRIES },
+  { key: 'system', entries: SETTINGS_ENTRIES },
+  { key: 'help', entries: HELP_ENTRIES },
 ];
 
 export const ASSISTANT_NODE = 'assistant';

@@ -44,7 +44,7 @@ export const TabChrome = ({ folders, state, navigation }: Props) => {
       <ScreenHeader title={t(titleFor(here, onFolder))} action={action} />
 
       {onFolder ? (
-        <View className={`gap-3 pb-3 pt-3 ${LAYOUT.screenX}`}>
+        <View className={`gap-3 border-b border-border pb-3 ${LAYOUT.screenX}`}>
           <FolderChips
             folders={folders}
             active={here}

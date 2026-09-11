@@ -1,9 +1,8 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
-import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import type { HubEntry } from '@/config/hub-config';
 import type { HubFacts } from '@/features/hubs/hooks/useHubFacts';
@@ -26,25 +25,25 @@ export const HubList = ({ entries, facts = {} }: Props) => {
         const fact = facts[entry.href] ?? null;
 
         return (
-          <Press
+          <Pressable
             key={entry.labelKey}
             accessibilityRole="button"
             accessibilityLabel={t(entry.labelKey)}
             onPress={() => router.push(entry.href)}
-            className="flex-row items-center gap-3 px-3 py-3"
+            className="flex-row items-center gap-3 px-3 py-3 active:opacity-70"
           >
             <View
               className="items-center justify-center rounded-full"
               style={{
                 width: TILE,
                 height: TILE,
-                backgroundColor: entry.tint,
+                backgroundColor: `${entry.tint}D0`,
               }}
             >
               <Icon
                 name={entry.icon}
                 size={16}
-                color="#FFFFFF"
+                color="#FFFFFFE6"
                 strokeWidth={2}
               />
             </View>
@@ -71,7 +70,7 @@ export const HubList = ({ entries, facts = {} }: Props) => {
                 style={{ left: TILE + 24 }}
               />
             ) : null}
-          </Press>
+          </Pressable>
         );
       })}
     </View>

@@ -21,12 +21,7 @@ export const ScreenHeader = ({
   action,
   below,
 }: Props) => (
-  <View
-    className={cn(
-      LAYOUT.screenX,
-      'border-b border-border bg-background pb-5 pt-4',
-    )}
-  >
+  <View className={cn(LAYOUT.screenX, 'bg-background pb-4 pt-4')}>
     <View
       className={cn('flex-row items-center', LAYOUT.inlineGap)}
       style={{ minHeight: HEADER_ROW }}
