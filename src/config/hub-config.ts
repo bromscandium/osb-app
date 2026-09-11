@@ -10,10 +10,9 @@ export interface NodeDefinition {
 }
 
 export const NODES: NodeDefinition[] = [
+  { name: 'assistant', labelKey: 'settings.ai', icon: 'Bot' },
   { name: '(dashboard)', labelKey: 'tabs.dashboard', icon: 'LayoutDashboard' },
-  { name: 'organise', labelKey: 'settings.organisation', icon: 'Shapes' },
   { name: 'settings', labelKey: 'settings.title', icon: 'Settings' },
-  { name: 'help', labelKey: 'settings.help', icon: 'Info' },
 ];
 
 export const HOME_NODE = '(dashboard)';
@@ -65,6 +64,7 @@ export const ORGANISE_ENTRIES: HubEntry[] = [
 ];
 
 export const SETTINGS_ENTRIES: HubEntry[] = [
+  ...ORGANISE_ENTRIES,
   {
     href: '/transactions',
     labelKey: 'transactions.settings',
@@ -103,7 +103,7 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
   },
 ];
 
-export const HELP_ENTRIES: HubEntry[] = [
+const HELP_ENTRIES: HubEntry[] = [
   {
     href: '/faq',
     labelKey: 'settings.faq',
@@ -122,4 +122,9 @@ export const HELP_ENTRIES: HubEntry[] = [
     icon: 'Info',
     tint: '#8A63D2',
   },
+];
+
+export const ALL_SETTINGS_ENTRIES: HubEntry[] = [
+  ...SETTINGS_ENTRIES,
+  ...HELP_ENTRIES,
 ];

@@ -29,6 +29,8 @@ const NodeBar = ({ state, navigation }: BarProps) => {
   return <BottomTabBar entries={NODES} state={state} navigation={navigation} />;
 };
 
+export const unstable_settings = { initialRouteName: '(dashboard)' };
+
 const TabsLayout = () => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -50,7 +52,7 @@ const TabsLayout = () => {
         tabBar={(props: MaterialTopTabBarProps) => <NodeBar {...props} />}
         screenOptions={{
           sceneStyle: { backgroundColor: theme.background },
-          swipeEnabled: false,
+          swipeEnabled: true,
           lazy: true,
         }}
       >

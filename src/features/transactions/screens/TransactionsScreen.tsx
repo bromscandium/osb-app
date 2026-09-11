@@ -9,7 +9,8 @@ import { RefreshControl, View } from 'react-native';
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { useManualSweep } from '@/features/banks/hooks/useManualSweep';
 import { useTheme } from '@/lib/theme';
-import { SearchBar } from '@/components/choice/SearchBar';
+import { HeaderSearch } from '@/components/choice/HeaderSearch';
+import { Fab } from '@/components/ui/Fab';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
 import { DraftChip } from '@/features/transactions/components/DraftChip';
@@ -209,6 +210,17 @@ const TransactionsScreen = () => {
       </View>
     ),
     choosing(chosen) ? <SelectionCount count={chosen.length} /> : null,
+    choosing(chosen) ? null : (
+      <HeaderSearch
+        value={filter.query}
+        placeholder={t('transactions.search')}
+        clearLabel={t('common.close')}
+        filterCount={filterCount}
+        filterLabel={t('transactions.filters')}
+        onChange={(query) => patchFilter({ query })}
+        onOpenFilters={() => setFiltersOpen(true)}
+      />
+    ),
   );
 
   return (
@@ -294,16 +306,9 @@ const TransactionsScreen = () => {
         />
       )}
 
-      <SearchBar
-        value={filter.query}
-        placeholder={t('transactions.search')}
-        filterCount={filterCount}
-        filterLabel={t('transactions.filters')}
-        clearLabel={t('common.close')}
-        createLabel={t('transactions.new')}
-        onChange={(query) => patchFilter({ query })}
-        onOpenFilters={() => setFiltersOpen(true)}
-        onCreate={() => router.push('/transaction/new')}
+      <Fab
+        label={t('transactions.new')}
+        onPress={() => router.push('/transaction/new')}
       />
 
       <TransactionFilterSheet

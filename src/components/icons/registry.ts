@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react-native';
 import CircleDashed from 'lucide-react-native/icons/circle-dashed';
 import Menu from 'lucide-react-native/icons/menu';
+import Search from 'lucide-react-native/icons/search';
 import Percent from 'lucide-react-native/icons/percent';
 import TrendingDown from 'lucide-react-native/icons/trending-down';
 import Coffee from 'lucide-react-native/icons/coffee';
@@ -395,4 +396,5 @@ export const ICONS = {
   Newspaper,
   CircleDashed,
   Menu,
+  Search,
 } satisfies Record<LucideIconName, IconComponent>;

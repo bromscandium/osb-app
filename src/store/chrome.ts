@@ -3,14 +3,18 @@ import { create } from 'zustand';
 
 interface ChromeState {
   action: ReactNode;
+  above: ReactNode;
   below: ReactNode;
-  setAction: (node: ReactNode) => void;
-  setBelow: (node: ReactNode) => void;
+  set: (parts: {
+    action: ReactNode;
+    above: ReactNode;
+    below: ReactNode;
+  }) => void;
 }
 
 export const useChromeStore = create<ChromeState>((set) => ({
   action: null,
+  above: null,
   below: null,
-  setAction: (action) => set({ action }),
-  setBelow: (below) => set({ below }),
+  set: (parts) => set(parts),
 }));

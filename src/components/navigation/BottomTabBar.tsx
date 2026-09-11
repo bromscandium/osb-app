@@ -31,7 +31,7 @@ export const BottomTabBar = ({ entries, state, navigation }: Props) => {
     <View
       pointerEvents="box-none"
       className="absolute inset-x-0 bottom-0 items-center px-4"
-      style={{ paddingBottom: insets.bottom + 10 }}
+      style={{ paddingBottom: insets.bottom + 22 }}
     >
       <View
         className="flex-row items-center rounded-full border border-border px-1.5 py-1.5"

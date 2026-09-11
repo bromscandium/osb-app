@@ -7,15 +7,13 @@ import { useChromeStore } from '@/store/chrome';
 export const useFolderChrome = (
   action: ReactNode,
   below: ReactNode = null,
+  above: ReactNode = null,
 ): void => {
   const focused = useIsFocused();
 
   useEffect(() => {
     if (!focused) return;
 
-    const { setAction, setBelow } = useChromeStore.getState();
-
-    setAction(action);
-    setBelow(below);
+    useChromeStore.getState().set({ action, above, below });
   });
 };

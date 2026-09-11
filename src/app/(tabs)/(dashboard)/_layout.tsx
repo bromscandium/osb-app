@@ -5,7 +5,6 @@ import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
-import { AssistantButton } from '@/components/navigation/AssistantButton';
 import { FolderChips } from '@/components/navigation/FolderChips';
 import { ALL_TAB_NAMES, DASHBOARD_TITLE_KEY } from '@/config/tab-config';
 import { useTheme } from '@/lib/theme';
@@ -18,6 +17,7 @@ const FoldersLayout = () => {
   const insets = useSafeAreaInsets();
   const visibleTabs = useNavigationStore((state) => state.visibleTabs);
   const action = useChromeStore((state) => state.action);
+  const above = useChromeStore((state) => state.above);
   const below = useChromeStore((state) => state.below);
 
   const ordered = useMemo(
@@ -28,11 +28,11 @@ const FoldersLayout = () => {
   return (
     <View className="flex-1 bg-background" style={{ paddingTop: insets.top }}>
       <ScreenHeader
-        leading={<AssistantButton />}
         title={t(DASHBOARD_TITLE_KEY)}
         action={action}
         below={
           <View className="gap-3">
+            {above}
             <FolderChips />
             {below}
           </View>
