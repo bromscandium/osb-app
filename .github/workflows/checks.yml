@@ -42,7 +42,6 @@ jobs:
 
       - name: Dead code
         run: bun run deadcode
-        continue-on-error: true
 
   component-tests:
     name: Component tests

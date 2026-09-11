@@ -17,12 +17,7 @@ import { useRatesStore } from '@/store/rates';
 import type { BudgetStage } from '@/features/budgets/domain/alerts';
 import { createBackup } from '@/features/data/domain/backups';
 import { asRhythm, dueForBackup, type BackgroundReport } from './domain/jobs';
-import {
-  within,
-  BACKUP_MS,
-  RATES_MS,
-  SWEEP_MS,
-} from './domain/deadline';
+import { within, BACKUP_MS, RATES_MS, SWEEP_MS } from './domain/deadline';
 import { heldPassword } from '@/features/data/domain/backup-password';
 import { uploadIfWanted } from '@/features/cloud/domain/upload';
 import { sweepConnections } from '@/features/banks/domain/sweep';

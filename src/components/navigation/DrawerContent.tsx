@@ -67,7 +67,10 @@ const DrawerContentView = ({ navigation }: Props) => {
         const collapsed = collapsedGroups.includes(group.key);
 
         return (
-          <View key={group.key} className="mb-2 mt-3 border-t border-border pt-1">
+          <View
+            key={group.key}
+            className="mb-2 mt-3 border-t border-border pt-1"
+          >
             {group.titleKey ? (
               <Pressable
                 accessibilityRole="button"

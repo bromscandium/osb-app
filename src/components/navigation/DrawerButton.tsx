@@ -35,5 +35,7 @@ export const DrawerButton = ({ label }: Props) => {
     }
   };
 
-  return <IconButton icon="Menu" label={label} size={22} plain onPress={open} />;
+  return (
+    <IconButton icon="Menu" label={label} size={22} plain onPress={open} />
+  );
 };

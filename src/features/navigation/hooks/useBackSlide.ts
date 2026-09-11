@@ -17,7 +17,9 @@ export const useBackSlide = (on: boolean): AnimatedStyle<ViewStyle> =>
 
     return {
       transform: [
-        { translateX: backPull.value * backSide.value * backSpan.value * SHIFT },
+        {
+          translateX: backPull.value * backSide.value * backSpan.value * SHIFT,
+        },
         { scale: 1 - backPull.value * SHRINK },
       ],
       borderRadius: backPull.value * CORNER,
