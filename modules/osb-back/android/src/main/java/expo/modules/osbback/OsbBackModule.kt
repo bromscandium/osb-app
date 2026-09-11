@@ -23,6 +23,14 @@ class OsbBackModule : Module() {
 
     Function("supported") { Build.VERSION.SDK_INT >= ANIMATED_FROM }
 
+    Function("finish") {
+      val activity = appContext.currentActivity ?: return@Function false
+
+      activity.runOnUiThread { activity.finish() }
+
+      true
+    }
+
     Function("listen") { on: Boolean ->
       if (Build.VERSION.SDK_INT < ANIMATED_FROM) return@Function false
 

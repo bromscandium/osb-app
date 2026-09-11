@@ -15,6 +15,7 @@ import { useAppBootstrap } from '@/hooks/useAppBootstrap';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { AppProviders } from '@/providers/AppProviders';
 import { LAYOUT } from '@/config/spacing';
+import { useSystemBack } from '@/features/navigation/hooks/useSystemBack';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -45,6 +46,8 @@ const RootLayout = () => {
   const scheme = useResolvedScheme();
   const palette = useTheme();
   const { ready, error } = useAppBootstrap();
+
+  useSystemBack();
 
   return (
     <AppProviders>

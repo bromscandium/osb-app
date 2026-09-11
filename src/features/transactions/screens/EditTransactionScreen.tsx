@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, View } from 'react-native';
+import { View } from 'react-native';
 import type { ScrollView } from 'react-native';
 
 import { Loader } from '@/components/feedback/Loader';
@@ -46,6 +46,7 @@ import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
+import { useBackPress } from '@/features/navigation/hooks/useBackPress';
 import { useAttachments } from '@/features/attachments/hooks/useAttachments';
 import {
   appliedRate,
@@ -78,18 +79,11 @@ const EditTransactionScreen = () => {
     else router.back();
   }, [dirty, router]);
 
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener(
-      'hardwareBackPress',
-      () => {
-        tryLeaving();
+  useBackPress(() => {
+    tryLeaving();
 
-        return true;
-      },
-    );
-
-    return () => subscription.remove();
-  }, [tryLeaving]);
+    return true;
+  });
   const { i18n } = useTranslation();
   const { data: allAccounts } = useLiveQuery(accountListQuery());
   const { data: allCategories } = useLiveQuery(categoryListQuery());

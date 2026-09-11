@@ -18,6 +18,7 @@ type BackEvents = {
 type BackNative = {
   supported: () => boolean;
   listen: (on: boolean) => boolean;
+  finish: () => boolean;
   addListener: <Name extends keyof BackEvents>(
     name: Name,
     listener: BackEvents[Name],
@@ -30,6 +31,8 @@ export const backGestureSupported = (): boolean => native?.supported() ?? false;
 
 export const listenToBackGesture = (on: boolean): boolean =>
   native?.listen(on) ?? false;
+
+export const finishActivity = (): boolean => native?.finish() ?? false;
 
 export interface BackHandlers {
   started?: (move: BackMove) => void;

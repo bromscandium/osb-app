@@ -1,8 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { BackHandler, View } from 'react-native';
+import { View } from 'react-native';
 import type { ScrollView } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
@@ -38,6 +38,8 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
 import { attachPhoto, pickPhoto } from '@/features/attachments/domain/store';
+import { useBackPress } from '@/features/navigation/hooks/useBackPress';
+import { leaveApp } from '@/features/navigation/hooks/useSystemBack';
 import { useLiveQuery } from '@/lib/db/live';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
@@ -110,7 +112,7 @@ const NewTransactionScreen = () => {
   };
 
   const quit = useCallback(() => {
-    if (cameFromWidget) BackHandler.exitApp();
+    if (cameFromWidget) leaveApp();
     else router.back();
   }, [cameFromWidget, router]);
 
@@ -123,18 +125,11 @@ const NewTransactionScreen = () => {
     setLeaving(true);
   }, [filled, quit]);
 
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener(
-      'hardwareBackPress',
-      () => {
-        tryLeaving();
+  useBackPress(() => {
+    tryLeaving();
 
-        return true;
-      },
-    );
-
-    return () => subscription.remove();
-  }, [tryLeaving]);
+    return true;
+  });
 
   const saved = useRef<'list' | 'quit' | null>(null);
 
