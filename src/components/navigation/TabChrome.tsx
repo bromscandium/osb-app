@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { FolderChips } from '@/components/navigation/FolderChips';
+import { LAYOUT } from '@/config/spacing';
 import { DASHBOARD_TITLE_KEY } from '@/config/tab-config';
 import { useChromeStore } from '@/store/chrome';
 import { useTabsStore } from '@/store/tabs';
@@ -33,21 +34,17 @@ export const TabChrome = ({ folders, state, navigation }: Props) => {
 
   return (
     <View className="bg-background" style={{ paddingTop: insets.top }}>
-      <ScreenHeader
-        title={t(DASHBOARD_TITLE_KEY)}
-        action={action}
-        below={
-          <View className="gap-3">
-            <FolderChips
-              folders={folders}
-              active={here}
-              onPick={(name) => navigation.jumpTo(name)}
-            />
-            {above}
-            {below}
-          </View>
-        }
-      />
+      <ScreenHeader title={t(DASHBOARD_TITLE_KEY)} action={action} />
+
+      <View className={`gap-3 pb-3 pt-3 ${LAYOUT.screenX}`}>
+        <FolderChips
+          folders={folders}
+          active={here}
+          onPick={(name) => navigation.jumpTo(name)}
+        />
+        {above}
+        {below}
+      </View>
     </View>
   );
 };
