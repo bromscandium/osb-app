@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { Screen } from '@/components/layout/Screen';
-import { HELP_SECTIONS } from '@/config/hub-config';
+import { HELP_ENTRIES } from '@/config/hub-config';
 import { HubList } from '@/features/hubs/components/HubList';
 
 const HelpHubScreen = () => {
@@ -9,7 +9,7 @@ const HelpHubScreen = () => {
 
   return (
     <Screen scroll title={t('settings.help')}>
-      <HubList sections={HELP_SECTIONS} />
+      <HubList entries={HELP_ENTRIES} />
     </Screen>
   );
 };

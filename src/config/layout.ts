@@ -8,3 +8,5 @@ export const tabBarHeight = (fontScale: number, lineHeight: number): number =>
     TAB_BAR_CONTENT_HEIGHT,
     Math.ceil(TAB_BAR_ICON + lineHeight * fontScale + TAB_BAR_PADDING),
   );
+
+export const ISLAND_GAP = 14;

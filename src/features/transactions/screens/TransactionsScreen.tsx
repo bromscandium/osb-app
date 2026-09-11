@@ -15,9 +15,7 @@ import { TransactionListRow } from '@/features/transactions/components/Transacti
 import { DraftChip } from '@/features/transactions/components/DraftChip';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
-import { tabTitleKey } from '@/config/tab-config';
-import { AssistantButton } from '@/components/navigation/AssistantButton';
-import { FolderChips } from '@/components/navigation/FolderChips';
+import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { Loader } from '@/components/feedback/Loader';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
@@ -164,68 +162,57 @@ const TransactionsScreen = () => {
   const formatDay = (day: string) =>
     dayFormatter.format(new Date(`${day}T00:00:00`));
 
-  return (
-    <Screen
-      padded={false}
-      edges={{ bottom: false }}
-      leading={<AssistantButton />}
-      title={t(tabTitleKey('index'))}
-      action={
-        choosing(chosen) ? (
-          <SelectionActions
-            busy={working}
-            onSelectAll={() =>
-              setChosen(
-                withAll(
-                  chosen,
-                  visible.map((row) => row.id),
-                ),
-              )
-            }
-            onAccept={
-              chosenDrafts.length === 0
-                ? null
-                : () =>
-                    void act(
-                      (id) => setTransactionStatus(id, 'accepted'),
-                      t('transactions.acceptedChosen'),
-                      chosenDrafts,
-                    )
-            }
-            onDuplicate={() =>
-              void act(
-                (id) =>
-                  duplicateTransaction(id, t('transactions.duplicateMark')),
-                t('transactions.duplicated'),
-              )
-            }
-            onDelete={() => setRemoving(true)}
-            onClear={() => setChosen([])}
-          />
-        ) : (
-          <View className="flex-row items-center gap-2">
-            <HelpButton section="money" />
+  useFolderChrome(
+    choosing(chosen) ? (
+      <SelectionActions
+        busy={working}
+        onSelectAll={() =>
+          setChosen(
+            withAll(
+              chosen,
+              visible.map((row) => row.id),
+            ),
+          )
+        }
+        onAccept={
+          chosenDrafts.length === 0
+            ? null
+            : () =>
+                void act(
+                  (id) => setTransactionStatus(id, 'accepted'),
+                  t('transactions.acceptedChosen'),
+                  chosenDrafts,
+                )
+        }
+        onDuplicate={() =>
+          void act(
+            (id) => duplicateTransaction(id, t('transactions.duplicateMark')),
+            t('transactions.duplicated'),
+          )
+        }
+        onDelete={() => setRemoving(true)}
+        onClear={() => setChosen([])}
+      />
+    ) : (
+      <View className="flex-row items-center gap-2">
+        <HelpButton section="money" />
 
-            <DraftChip
-              count={drafts?.[0]?.total ?? 0}
-              showing={filter.statuses.includes('draft')}
-              onPress={() =>
-                patchFilter({
-                  statuses: filter.statuses.includes('draft') ? [] : ['draft'],
-                })
-              }
-            />
-          </View>
-        )
-      }
-      headerBelow={
-        choosing(chosen) ? (
-          <SelectionCount count={chosen.length} />
-        ) : (
-          <FolderChips />
-        )
-      }
-    >
+        <DraftChip
+          count={drafts?.[0]?.total ?? 0}
+          showing={filter.statuses.includes('draft')}
+          onPress={() =>
+            patchFilter({
+              statuses: filter.statuses.includes('draft') ? [] : ['draft'],
+            })
+          }
+        />
+      </View>
+    ),
+    choosing(chosen) ? <SelectionCount count={chosen.length} /> : null,
+  );
+
+  return (
+    <Screen padded={false} edges={{ top: false, bottom: false }}>
       {loading ? (
         <View className="flex-1 items-center justify-center">
           <Loader />

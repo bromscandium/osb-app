@@ -10,9 +10,7 @@ import { useFormattingStore } from '@/store/formatting';
 import { useToast } from '@/components/overlays/Toast';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
-import { AssistantButton } from '@/components/navigation/AssistantButton';
-import { FolderChips } from '@/components/navigation/FolderChips';
-import { tabTitleKey } from '@/config/tab-config';
+import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -68,15 +66,10 @@ const RecurringScreen = () => {
   const editor = useClosable<RecurrenceDraft>();
   const draft = editor.shown;
 
+  useFolderChrome(<HelpButton section="rhythm" />);
+
   return (
-    <Screen
-      padded={false}
-      edges={{ bottom: false }}
-      leading={<AssistantButton />}
-      headerBelow={<FolderChips />}
-      title={t(tabTitleKey('recurring'))}
-      action={<HelpButton section="rhythm" />}
-    >
+    <Screen padded={false} edges={{ top: false, bottom: false }}>
       {rows.length === 0 ? (
         <EmptyState
           icon="Repeat"

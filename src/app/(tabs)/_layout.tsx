@@ -13,7 +13,7 @@ import { useDailyRates } from '@/features/rates/hooks/useDailyRates';
 import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { tabBarHeight } from '@/config/layout';
+import { ISLAND_GAP, tabBarHeight } from '@/config/layout';
 import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
 import { useAppearanceStore } from '@/store/appearance';
 import { useTheme } from '@/lib/theme';
@@ -41,7 +41,8 @@ const TabsLayout = () => {
     <BottomSpaceProvider
       extra={
         tabBarHeight(fontScale, FONT_SIZES.caption * LINE_HEIGHT_RATIO) +
-        insets.bottom
+        insets.bottom +
+        ISLAND_GAP
       }
     >
       <TopTabs
@@ -50,7 +51,6 @@ const TabsLayout = () => {
         screenOptions={{
           sceneStyle: { backgroundColor: theme.background },
           swipeEnabled: false,
-          animationEnabled: false,
           lazy: true,
         }}
       >

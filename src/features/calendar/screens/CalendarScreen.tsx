@@ -18,9 +18,7 @@ import {
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
 import { ScreenList, ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
-import { tabTitleKey } from '@/config/tab-config';
-import { AssistantButton } from '@/components/navigation/AssistantButton';
-import { FolderChips } from '@/components/navigation/FolderChips';
+import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
 import {
   isoDay,
@@ -104,14 +102,10 @@ const CalendarScreen = () => {
     [dayRows, baseCurrency, t],
   );
 
+  useFolderChrome(null);
+
   return (
-    <Screen
-      padded={false}
-      edges={{ bottom: false }}
-      leading={<AssistantButton />}
-      headerBelow={<FolderChips />}
-      title={t(tabTitleKey('calendar'))}
-    >
+    <Screen padded={false} edges={{ top: false, bottom: false }}>
       <View className={`border-b border-border pb-3 ${LAYOUT.screenX}`}>
         <MonthGrid
           month={month}

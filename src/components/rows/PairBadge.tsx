@@ -33,7 +33,7 @@ export const PairBadge = ({ from, to, fallback, size = 32 }: Props) => {
     return (
       <View
         className="overflow-hidden"
-        style={{ width: half, height: size, backgroundColor: `${tint}33` }}
+        style={{ width: half, height: size, backgroundColor: tint }}
       >
         <View
           style={{
@@ -47,8 +47,8 @@ export const PairBadge = ({ from, to, fallback, size = 32 }: Props) => {
           <Icon
             name={asIconName(one.icon) ?? fallback}
             size={glyph}
-            color={tint}
-            strokeWidth={1.9}
+            color="#FFFFFF"
+            strokeWidth={2}
           />
         </View>
       </View>

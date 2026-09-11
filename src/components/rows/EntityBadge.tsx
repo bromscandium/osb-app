@@ -30,14 +30,14 @@ export const EntityBadge = ({
       style={{
         width: size,
         height: size,
-        backgroundColor: `${resolved}33`,
+        backgroundColor: resolved,
       }}
     >
       <Icon
         name={asIconName(icon) ?? fallback}
         size={size * 0.5}
-        color={resolved}
-        strokeWidth={1.9}
+        color="#FFFFFF"
+        strokeWidth={2}
       />
     </View>
   );

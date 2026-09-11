@@ -6,8 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
-import { AssistantButton } from '@/components/navigation/AssistantButton';
-import { FolderChips } from '@/components/navigation/FolderChips';
+import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
 import {
   BudgetEditor,
@@ -21,7 +20,6 @@ import {
   updateBudget,
 } from '@/lib/db/repositories/budgets';
 import { categoryLabel } from '@/features/categories/domain/system';
-import { tabTitleKey } from '@/config/tab-config';
 import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
@@ -95,15 +93,10 @@ const BudgetsScreen = () => {
     );
   }, [rows, query]);
 
+  useFolderChrome(<HelpButton section="budgets" />);
+
   return (
-    <Screen
-      padded={false}
-      edges={{ bottom: false }}
-      leading={<AssistantButton />}
-      headerBelow={<FolderChips />}
-      title={t(tabTitleKey('budgets'))}
-      action={<HelpButton section="budgets" />}
-    >
+    <Screen padded={false} edges={{ top: false, bottom: false }}>
       {shown.length === 0 ? (
         <EmptyState
           icon="Target"

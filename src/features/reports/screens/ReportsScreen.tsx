@@ -9,10 +9,8 @@ import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
-import { AssistantButton } from '@/components/navigation/AssistantButton';
-import { FolderChips } from '@/components/navigation/FolderChips';
+import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { LAYOUT, SPACE } from '@/config/spacing';
-import { tabTitleKey } from '@/config/tab-config';
 import { CategoriesPanel } from '@/features/reports/components/CategoriesPanel';
 import type { CategoryKind } from '@/features/reports/components/CategoriesPanel';
 import { FlowPanel } from '@/features/reports/components/FlowPanel';
@@ -70,36 +68,30 @@ const ReportsScreen = () => {
 
   const accountIds = accountId ? [accountId] : undefined;
 
+  useFolderChrome(
+    <HelpButton section="reports" />,
+    <Stack gap="inline">
+      <Segmented
+        value={tab}
+        onChange={setTab}
+        options={reportTabList.map((entry) => ({
+          value: entry.key,
+          label: t(entry.titleKey),
+        }))}
+      />
+
+      <PeriodBar
+        label={labelOf(cursor, locale)}
+        previousLabel={t('reports.previousPeriod')}
+        nextLabel={t('reports.nextPeriod')}
+        onStep={(delta) => setCursor((current) => stepBy(current, delta))}
+        onPress={() => setSettingsOpen(true)}
+      />
+    </Stack>,
+  );
+
   return (
-    <Screen
-      padded={false}
-      edges={{ bottom: false }}
-      leading={<AssistantButton />}
-      title={t(tabTitleKey('reports'))}
-      action={<HelpButton section="reports" />}
-      headerBelow={
-        <Stack gap="inline">
-          <FolderChips />
-
-          <Segmented
-            value={tab}
-            onChange={setTab}
-            options={reportTabList.map((entry) => ({
-              value: entry.key,
-              label: t(entry.titleKey),
-            }))}
-          />
-
-          <PeriodBar
-            label={labelOf(cursor, locale)}
-            previousLabel={t('reports.previousPeriod')}
-            nextLabel={t('reports.nextPeriod')}
-            onStep={(delta) => setCursor((current) => stepBy(current, delta))}
-            onPress={() => setSettingsOpen(true)}
-          />
-        </Stack>
-      }
-    >
+    <Screen padded={false} edges={{ top: false, bottom: false }}>
       {loading ? (
         <View className="flex-1 items-center justify-center py-10">
           <Loader />
