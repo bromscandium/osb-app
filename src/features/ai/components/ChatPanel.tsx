@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Keyboard, Pressable, ScrollView, View } from 'react-native';
 
-import { GridLines } from '@/components/backdrops/GridLines';
 import { Icon } from '@/components/icons/Icon';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { useToast } from '@/components/overlays/Toast';
@@ -528,10 +527,6 @@ export const ChatPanel = () => {
 
   return (
     <View className="flex-1">
-      <View pointerEvents="none" className="absolute inset-0 bg-primary/[0.04]">
-        <GridLines color={theme.mutedForeground} />
-      </View>
-
       <ScrollView
         ref={scroller}
         className="flex-1"
