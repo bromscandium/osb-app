@@ -1,12 +1,19 @@
 import { TopTabs } from 'expo-router/js-top-tabs';
 import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { useMemo } from 'react';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
+import { BottomTabBar } from '@/components/navigation/BottomTabBar';
 import { TabChrome } from '@/components/navigation/TabChrome';
 import { ISLAND_GAP, tabBarHeight } from '@/config/layout';
-import { ASSISTANT_NODE, SETTINGS_NODE } from '@/config/hub-config';
+import {
+  ASSISTANT_NODE,
+  HOME_NODE,
+  NODES,
+  SETTINGS_NODE,
+} from '@/config/hub-config';
 import { ALL_TAB_NAMES } from '@/config/tab-config';
 import {
   useNodeBack,
@@ -19,6 +26,7 @@ import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
 import { useAppearanceStore } from '@/store/appearance';
 import { useTheme } from '@/lib/theme';
 import { useNavigationStore } from '@/store/navigation';
+import { useTabsStore } from '@/store/tabs';
 
 export const unstable_settings = { initialRouteName: 'index' };
 
@@ -32,6 +40,28 @@ const Chrome = ({ folders, state, navigation }: ChromeProps) => {
   useNodeBack(state, navigation, folders);
 
   return <TabChrome folders={folders} state={state} navigation={navigation} />;
+};
+
+const Island = ({ folders }: { folders: readonly string[] }) => {
+  const here = useTabsStore((state) => state.here);
+  const jumpTo = useTabsStore((state) => state.jumpTo);
+
+  const node = folders.includes(here)
+    ? HOME_NODE
+    : here === ASSISTANT_NODE
+      ? ASSISTANT_NODE
+      : SETTINGS_NODE;
+
+  return (
+    <BottomTabBar
+      entries={NODES}
+      active={node}
+      hidden={here === ASSISTANT_NODE}
+      onPick={(name) =>
+        jumpTo(name === HOME_NODE ? (folders[0] ?? 'index') : name)
+      }
+    />
+  );
 };
 
 const TabsLayout = () => {
@@ -61,21 +91,25 @@ const TabsLayout = () => {
         ISLAND_GAP
       }
     >
-      <TopTabs
-        tabBarPosition="top"
-        tabBar={(props: MaterialTopTabBarProps) => (
-          <Chrome folders={folders} {...props} />
-        )}
-        screenOptions={{
-          sceneStyle: { backgroundColor: theme.background },
-          swipeEnabled: true,
-          lazy: true,
-        }}
-      >
-        {order.map((name) => (
-          <TopTabs.Screen key={name} name={name} />
-        ))}
-      </TopTabs>
+      <View className="flex-1">
+        <TopTabs
+          tabBarPosition="top"
+          tabBar={(props: MaterialTopTabBarProps) => (
+            <Chrome folders={folders} {...props} />
+          )}
+          screenOptions={{
+            sceneStyle: { backgroundColor: theme.background },
+            swipeEnabled: true,
+            lazy: true,
+          }}
+        >
+          {order.map((name) => (
+            <TopTabs.Screen key={name} name={name} />
+          ))}
+        </TopTabs>
+
+        <Island folders={folders} />
+      </View>
     </BottomSpaceProvider>
   );
 };
