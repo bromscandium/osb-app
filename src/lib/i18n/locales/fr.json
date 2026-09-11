@@ -181,7 +181,9 @@
     "splitParts_other": "{{count}} parties",
     "leaveTitle": "Garder ce qui est commencé ?",
     "leaveHint": "Vous ne l’avez pas encore enregistré.",
-    "leaveDraft": "Enregistrer en brouillon"
+    "leaveDraft": "Enregistrer en brouillon",
+    "acceptChosen": "Confirmer",
+    "acceptedChosen": "Brouillons confirmés"
   },
   "accounts": {
     "title": "Comptes",
@@ -678,7 +680,13 @@
     "autoUnlock": "Déverrouiller dès que le code est complet",
     "autoUnlockHint": "Sans cela, le code est vérifié quand vous appuyez sur Se connecter.",
     "logIn": "Se connecter",
-    "pinPrompt": "Saisissez votre code pour entrer"
+    "pinPrompt": "Saisissez votre code pour entrer",
+    "lockAfterTitle": "Verrouiller après",
+    "lockAtOnce": "Immédiatement",
+    "lockAfterHalfMinute": "30 secondes",
+    "lockAfterMinute": "1 minute",
+    "lockAfterFiveMinutes": "5 minutes",
+    "lockAfterQuarterHour": "15 minutes"
   },
   "settings": {
     "title": "Réglages",

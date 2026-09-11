@@ -17,6 +17,12 @@ import { useRatesStore } from '@/store/rates';
 import type { BudgetStage } from '@/features/budgets/domain/alerts';
 import { createBackup } from '@/features/data/domain/backups';
 import { asRhythm, dueForBackup, type BackgroundReport } from './domain/jobs';
+import {
+  within,
+  BACKUP_MS,
+  RATES_MS,
+  SWEEP_MS,
+} from './domain/deadline';
 import { heldPassword } from '@/features/data/domain/backup-password';
 import { uploadIfWanted } from '@/features/cloud/domain/upload';
 import { sweepConnections } from '@/features/banks/domain/sweep';
@@ -124,18 +130,31 @@ export const runBackgroundWork = async (
     useRatesStore.getState().hydrate(),
   ]);
 
+  const caught = await draftFromNotices(now).catch(() => 0);
+
   const baseCurrency = useFormattingStore.getState().baseCurrency;
-  const ratesRefreshed =
-    (await useRatesStore.getState().refreshIfStale(baseCurrency)) !== null;
+
+  const ratesRefreshed = await within(
+    RATES_MS,
+    async () =>
+      (await useRatesStore.getState().refreshIfStale(baseCurrency)) !== null,
+    false,
+  );
 
   const table = useRatesStore.getState().table;
 
-  const swept = await sweepConnections(now, table, baseCurrency);
-  const caught = await draftFromNotices(now).catch(() => 0);
   const summary = await postDueRecurrences(now, table, baseCurrency);
   const alerted = await checkBudgets(now);
+
+  const swept = await within(
+    SWEEP_MS,
+    () => sweepConnections(now, table, baseCurrency),
+    { written: 0, synced: 0, failed: 0, locked: 0 },
+  );
+
   await tellAboutTheBank(swept.written + caught);
-  const backedUp = await keepACopy(now);
+
+  const backedUp = await within(BACKUP_MS, () => keepACopy(now), false);
 
   return {
     posted: summary.posted,

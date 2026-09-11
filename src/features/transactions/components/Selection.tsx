@@ -9,6 +9,7 @@ interface Props {
   count: number;
   busy: boolean;
   onSelectAll: () => void;
+  onAccept: (() => void) | null;
   onDuplicate: () => void;
   onDelete: () => void;
   onClear: () => void;
@@ -17,6 +18,7 @@ interface Props {
 export const SelectionActions = ({
   busy,
   onSelectAll,
+  onAccept,
   onDuplicate,
   onDelete,
   onClear,
@@ -26,7 +28,7 @@ export const SelectionActions = ({
 
   const action = (
     label: string,
-    icon: 'CopyCheck' | 'Copy' | 'Trash2' | 'X',
+    icon: 'CopyCheck' | 'Copy' | 'Trash2' | 'X' | 'Check',
     onPress: () => void,
     tone?: string,
   ) => (
@@ -42,6 +44,14 @@ export const SelectionActions = ({
   return (
     <View className="flex-row items-center gap-2">
       {action(t('common.selectAll'), 'CopyCheck', onSelectAll)}
+      {onAccept
+        ? action(
+            t('transactions.acceptChosen'),
+            'Check',
+            onAccept,
+            theme.income,
+          )
+        : null}
       {action(t('transactions.duplicate'), 'Copy', onDuplicate)}
       {action(t('common.delete'), 'Trash2', onDelete, theme.destructive)}
       {action(t('common.cancel'), 'X', onClear)}

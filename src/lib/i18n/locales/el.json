@@ -179,7 +179,9 @@
     "splitParts_other": "{{count}} μέρη",
     "leaveTitle": "Να κρατηθεί ό,τι ξεκίνησες;",
     "leaveHint": "Δεν το έχεις αποθηκεύσει ακόμη.",
-    "leaveDraft": "Αποθήκευση ως πρόχειρο"
+    "leaveDraft": "Αποθήκευση ως πρόχειρο",
+    "acceptChosen": "Επιβεβαίωση",
+    "acceptedChosen": "Τα προσχέδια επιβεβαιώθηκαν"
   },
   "accounts": {
     "title": "Λογαριασμοί",
@@ -668,7 +670,13 @@
     "autoUnlock": "Ξεκλείδωμα μόλις ολοκληρωθεί το PIN",
     "autoUnlockHint": "Χωρίς αυτό, το PIN ελέγχεται όταν πατήσετε Σύνδεση.",
     "logIn": "Σύνδεση",
-    "pinPrompt": "Εισαγάγετε το PIN σας για είσοδο"
+    "pinPrompt": "Εισαγάγετε το PIN σας για είσοδο",
+    "lockAfterTitle": "Κλείδωμα μετά από",
+    "lockAtOnce": "Αμέσως",
+    "lockAfterHalfMinute": "30 δευτερόλεπτα",
+    "lockAfterMinute": "1 λεπτό",
+    "lockAfterFiveMinutes": "5 λεπτά",
+    "lockAfterQuarterHour": "15 λεπτά"
   },
   "settings": {
     "title": "Ρυθμίσεις",

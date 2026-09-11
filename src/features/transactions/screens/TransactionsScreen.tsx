@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { HelpButton } from '@/features/help/components/HelpButton';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +34,7 @@ import {
   deleteTransaction,
   draftCountQuery,
   duplicateTransaction,
+  setTransactionStatus,
 } from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
@@ -56,7 +57,7 @@ const TransactionsScreen = () => {
   const patchFilter = useFilterStore((state) => state.patch);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const toast = useToast();
-  const [chosen, setChosen] = useState<string[]>([]);
+  const [picked, setChosen] = useState<string[]>([]);
   const [working, setWorking] = useState(false);
   const [removing, setRemoving] = useState(false);
 
@@ -65,12 +66,16 @@ const TransactionsScreen = () => {
     ['transactions'],
   );
 
-  const act = async (task: (id: string) => Promise<unknown>, done: string) => {
+  const act = async (
+    task: (id: string) => Promise<unknown>,
+    done: string,
+    only: readonly string[] = chosen,
+  ) => {
     setWorking(true);
 
     try {
       await asOneChange(async () => {
-        for (const id of chosen) await task(id);
+        for (const id of only) await task(id);
       });
 
       toast(done, 'success');
@@ -80,11 +85,11 @@ const TransactionsScreen = () => {
     }
   };
   const canLoadMore = useRef(false);
-  const chosenRef = useRef(chosen);
+  const chosenRef = useRef(picked);
 
   useEffect(() => {
-    chosenRef.current = chosen;
-  }, [chosen]);
+    chosenRef.current = picked;
+  }, [picked]);
 
   const openRow = useCallback(
     (id: string) => {
@@ -99,6 +104,15 @@ const TransactionsScreen = () => {
     [router],
   );
 
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        setChosen([]);
+      },
+      [],
+    ),
+  );
+
   const pickRow = useCallback((id: string) => {
     setChosen(toggled(chosenRef.current, id));
   }, []);
@@ -110,6 +124,12 @@ const TransactionsScreen = () => {
     accountNames,
     showMore,
   } = useTransactionPage(filter, PAGE_SIZE);
+
+  const chosen = picked.filter((id) => visible.some((row) => row.id === id));
+
+  const chosenDrafts = visible
+    .filter((row) => row.status === 'draft' && chosen.includes(row.id))
+    .map((row) => row.id);
 
   const rows = useMemo(
     () =>
@@ -159,6 +179,16 @@ const TransactionsScreen = () => {
                   visible.map((row) => row.id),
                 ),
               )
+            }
+            onAccept={
+              chosenDrafts.length === 0
+                ? null
+                : () =>
+                    void act(
+                      (id) => setTransactionStatus(id, 'accepted'),
+                      t('transactions.acceptedChosen'),
+                      chosenDrafts,
+                    )
             }
             onDuplicate={() =>
               void act(

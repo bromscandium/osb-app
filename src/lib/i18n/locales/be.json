@@ -183,7 +183,9 @@
     "splitParts_other": "{{count}} частак",
     "leaveTitle": "Захаваць пачатае?",
     "leaveHint": "Вы яшчэ не захавалі гэта.",
-    "leaveDraft": "Захаваць чарнавіком"
+    "leaveDraft": "Захаваць чарнавіком",
+    "acceptChosen": "Пацвердзіць",
+    "acceptedChosen": "Чарнавікі пацверджаны"
   },
   "accounts": {
     "title": "Рахункі",
@@ -688,7 +690,13 @@
     "autoUnlock": "Разблакоўваць адразу пасля ўводу PIN",
     "autoUnlockHint": "Без гэтага PIN правяраецца пасля націску «Увайсці».",
     "logIn": "Увайсці",
-    "pinPrompt": "Увядзіце свой PIN для ўваходу"
+    "pinPrompt": "Увядзіце свой PIN для ўваходу",
+    "lockAfterTitle": "Блакіраваць праз",
+    "lockAtOnce": "Адразу",
+    "lockAfterHalfMinute": "30 секунд",
+    "lockAfterMinute": "1 хвіліну",
+    "lockAfterFiveMinutes": "5 хвілін",
+    "lockAfterQuarterHour": "15 хвілін"
   },
   "settings": {
     "title": "Налады",

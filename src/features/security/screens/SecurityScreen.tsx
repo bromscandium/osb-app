@@ -8,6 +8,7 @@ import { Stack } from '@/components/layout/Stack';
 import { SecretPrompt } from '@/features/security/components/SecretPrompt';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
+import { ChipGroup } from '@/components/choice/ChipGroup';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -15,6 +16,10 @@ import {
   clearSecret,
   getBiometricSupport,
   getLockSettings,
+  setLockAfter,
+  lockDelays,
+  LOCK_DELAY_LABELS,
+  type LockDelay,
   type LockSettings,
   setBiometricsEnabled,
   setScreenshots,
@@ -91,6 +96,21 @@ const SecurityScreen = () => {
     });
   };
 
+  const delayTo = (delay: LockDelay) => {
+    const before = queryClient.getQueryData<LockSettings>(SETTINGS_KEY);
+
+    if (before) {
+      queryClient.setQueryData<LockSettings>(SETTINGS_KEY, {
+        ...before,
+        lockAfter: delay,
+      });
+    }
+
+    void setLockAfter(delay).then(invalidate, () => {
+      if (before) queryClient.setQueryData<LockSettings>(SETTINGS_KEY, before);
+    });
+  };
+
   const lockEnabled = settings?.lockEnabled ?? false;
   const toggles = securityToggles(settings, biometrics);
 
@@ -135,11 +155,23 @@ const SecurityScreen = () => {
           />
 
           {lockEnabled ? (
-            <Button
-              variant="outline"
-              label={t('security.changeSecret')}
-              onPress={() => router.push('/lock')}
-            />
+            <>
+              <ChipGroup
+                title={t('security.lockAfterTitle')}
+                options={lockDelays.map((delay) => ({
+                  value: String(delay),
+                  label: t(LOCK_DELAY_LABELS[delay]),
+                }))}
+                selected={[String(settings?.lockAfter ?? 30)]}
+                onToggle={(value) => delayTo(Number(value) as LockDelay)}
+              />
+
+              <Button
+                variant="outline"
+                label={t('security.changeSecret')}
+                onPress={() => router.push('/lock')}
+              />
+            </>
           ) : null}
         </Section>
 

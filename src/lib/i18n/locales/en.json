@@ -179,7 +179,9 @@
     "splitParts_other": "{{count}} parts",
     "leaveTitle": "Keep what you started?",
     "leaveHint": "You have not saved this yet.",
-    "leaveDraft": "Save as draft"
+    "leaveDraft": "Save as draft",
+    "acceptChosen": "Accept",
+    "acceptedChosen": "Drafts accepted"
   },
   "accounts": {
     "title": "Accounts",
@@ -668,7 +670,13 @@
     "autoUnlock": "Unlock as soon as the PIN is complete",
     "autoUnlockHint": "Without it, the PIN is checked when you press Log in.",
     "logIn": "Log in",
-    "pinPrompt": "Enter your PIN to get in"
+    "pinPrompt": "Enter your PIN to get in",
+    "lockAfterTitle": "Lock after",
+    "lockAtOnce": "At once",
+    "lockAfterHalfMinute": "30 seconds",
+    "lockAfterMinute": "1 minute",
+    "lockAfterFiveMinutes": "5 minutes",
+    "lockAfterQuarterHour": "15 minutes"
   },
   "settings": {
     "title": "Settings",

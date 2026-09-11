@@ -179,7 +179,9 @@
     "splitParts_other": "{{count}} rész",
     "leaveTitle": "Megtartod a megkezdettet?",
     "leaveHint": "Ezt még nem mentetted el.",
-    "leaveDraft": "Mentés piszkozatként"
+    "leaveDraft": "Mentés piszkozatként",
+    "acceptChosen": "Megerősítés",
+    "acceptedChosen": "Piszkozatok megerősítve"
   },
   "accounts": {
     "title": "Számlák",
@@ -668,7 +670,13 @@
     "autoUnlock": "Feloldás, amint a PIN teljes",
     "autoUnlockHint": "Enélkül a PIN a Belépés megnyomásakor ellenőrződik.",
     "logIn": "Belépés",
-    "pinPrompt": "Add meg a PIN-kódod a belépéshez"
+    "pinPrompt": "Add meg a PIN-kódod a belépéshez",
+    "lockAfterTitle": "Zárolás ennyi után",
+    "lockAtOnce": "Azonnal",
+    "lockAfterHalfMinute": "30 másodperc",
+    "lockAfterMinute": "1 perc",
+    "lockAfterFiveMinutes": "5 perc",
+    "lockAfterQuarterHour": "15 perc"
   },
   "settings": {
     "title": "Beállítások",

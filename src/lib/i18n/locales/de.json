@@ -179,7 +179,9 @@
     "splitParts_other": "{{count}} Teile",
     "leaveTitle": "Angefangenes behalten?",
     "leaveHint": "Du hast das noch nicht gespeichert.",
-    "leaveDraft": "Als Entwurf speichern"
+    "leaveDraft": "Als Entwurf speichern",
+    "acceptChosen": "Bestätigen",
+    "acceptedChosen": "Entwürfe bestätigt"
   },
   "accounts": {
     "title": "Konten",
@@ -668,7 +670,13 @@
     "autoUnlock": "Entsperren, sobald die PIN vollständig ist",
     "autoUnlockHint": "Ohne dies wird die PIN erst beim Antippen von Anmelden geprüft.",
     "logIn": "Anmelden",
-    "pinPrompt": "PIN eingeben, um hineinzukommen"
+    "pinPrompt": "PIN eingeben, um hineinzukommen",
+    "lockAfterTitle": "Sperren nach",
+    "lockAtOnce": "Sofort",
+    "lockAfterHalfMinute": "30 Sekunden",
+    "lockAfterMinute": "1 Minute",
+    "lockAfterFiveMinutes": "5 Minuten",
+    "lockAfterQuarterHour": "15 Minuten"
   },
   "settings": {
     "title": "Einstellungen",

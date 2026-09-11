@@ -177,7 +177,9 @@
     "splitParts_other": "{{count}} bagian",
     "leaveTitle": "Simpan yang sudah dimulai?",
     "leaveHint": "Kamu belum menyimpan ini.",
-    "leaveDraft": "Simpan sebagai draf"
+    "leaveDraft": "Simpan sebagai draf",
+    "acceptChosen": "Terima",
+    "acceptedChosen": "Draf diterima"
   },
   "accounts": {
     "title": "Akun",
@@ -658,7 +660,13 @@
     "autoUnlock": "Buka begitu PIN lengkap",
     "autoUnlockHint": "Tanpa ini, PIN diperiksa saat Anda menekan Masuk.",
     "logIn": "Masuk",
-    "pinPrompt": "Masukkan PIN untuk masuk"
+    "pinPrompt": "Masukkan PIN untuk masuk",
+    "lockAfterTitle": "Kunci setelah",
+    "lockAtOnce": "Segera",
+    "lockAfterHalfMinute": "30 detik",
+    "lockAfterMinute": "1 menit",
+    "lockAfterFiveMinutes": "5 menit",
+    "lockAfterQuarterHour": "15 menit"
   },
   "settings": {
     "title": "Pengaturan",

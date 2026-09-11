@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import {
+  asLockDelay,
+  lockedAfter,
+} from '@/features/security/domain/lock-delay';
 
 import { securityToggles } from '@/features/security/domain/toggles';
 
@@ -12,6 +16,7 @@ const settings = (patch = {}) => ({
   length: null,
   screenshots: 'auto' as const,
   screenshotsAllowed: true,
+  lockAfter: 30 as const,
   ...patch,
 });
 
@@ -93,5 +98,26 @@ describe('unlocking as soon as the code is complete', () => {
 
   it('is off until it is asked for', () => {
     expect(auto({ lockEnabled: true, kind: 'pin' })?.value).toBe(false);
+  });
+});
+
+describe('when the lock comes back', () => {
+  it('stays open while nobody has left', () => {
+    expect(lockedAfter(null, 1_000, 0)).toBe(false);
+  });
+
+  it('locks at once when no time is granted', () => {
+    expect(lockedAfter(1_000, 1_000, 0)).toBe(true);
+  });
+
+  it('holds off until the granted time has passed', () => {
+    expect(lockedAfter(1_000, 21_000, 30)).toBe(false);
+    expect(lockedAfter(1_000, 31_000, 30)).toBe(true);
+  });
+
+  it('falls back to half a minute for anything it cannot read', () => {
+    expect(asLockDelay(null)).toBe(30);
+    expect(asLockDelay('nonsense')).toBe(30);
+    expect(asLockDelay('900')).toBe(900);
   });
 });

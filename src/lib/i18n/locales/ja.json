@@ -177,7 +177,9 @@
     "splitParts_other": "{{count}} 分割",
     "leaveTitle": "書きかけを残しますか？",
     "leaveHint": "まだ保存していません。",
-    "leaveDraft": "下書きとして保存"
+    "leaveDraft": "下書きとして保存",
+    "acceptChosen": "確定",
+    "acceptedChosen": "下書きを確定しました"
   },
   "accounts": {
     "title": "口座",
@@ -658,7 +660,13 @@
     "autoUnlock": "PINの入力が終わり次第ロックを解除",
     "autoUnlockHint": "これがないと、PINは「ログイン」を押したときに確認されます。",
     "logIn": "ログイン",
-    "pinPrompt": "入るにはPINを入力してください"
+    "pinPrompt": "入るにはPINを入力してください",
+    "lockAfterTitle": "ロックまでの時間",
+    "lockAtOnce": "すぐに",
+    "lockAfterHalfMinute": "30秒",
+    "lockAfterMinute": "1分",
+    "lockAfterFiveMinutes": "5分",
+    "lockAfterQuarterHour": "15分"
   },
   "settings": {
     "title": "設定",

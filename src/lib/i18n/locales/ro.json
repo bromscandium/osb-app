@@ -181,7 +181,9 @@
     "splitParts_other": "{{count}} de părți",
     "leaveTitle": "Păstrezi ce ai început?",
     "leaveHint": "Încă nu ai salvat asta.",
-    "leaveDraft": "Salvează ca ciornă"
+    "leaveDraft": "Salvează ca ciornă",
+    "acceptChosen": "Confirmă",
+    "acceptedChosen": "Ciorne confirmate"
   },
   "accounts": {
     "title": "Conturi",
@@ -678,7 +680,13 @@
     "autoUnlock": "Deblochează imediat ce PIN-ul este complet",
     "autoUnlockHint": "Fără asta, PIN-ul este verificat când apeși Autentificare.",
     "logIn": "Autentificare",
-    "pinPrompt": "Introdu PIN-ul pentru a intra"
+    "pinPrompt": "Introdu PIN-ul pentru a intra",
+    "lockAfterTitle": "Blochează după",
+    "lockAtOnce": "Imediat",
+    "lockAfterHalfMinute": "30 de secunde",
+    "lockAfterMinute": "1 minut",
+    "lockAfterFiveMinutes": "5 minute",
+    "lockAfterQuarterHour": "15 minute"
   },
   "settings": {
     "title": "Setări",

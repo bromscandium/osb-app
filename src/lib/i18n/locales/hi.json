@@ -179,7 +179,9 @@
     "splitParts_other": "{{count}} हिस्से",
     "leaveTitle": "जो शुरू किया, रखें?",
     "leaveHint": "आपने इसे अभी सहेजा नहीं है।",
-    "leaveDraft": "मसौदे में सहेजें"
+    "leaveDraft": "मसौदे में सहेजें",
+    "acceptChosen": "स्वीकारें",
+    "acceptedChosen": "ड्राफ़्ट स्वीकार किए गए"
   },
   "accounts": {
     "title": "खाते",
@@ -668,7 +670,13 @@
     "autoUnlock": "पिन पूरा होते ही अनलॉक करें",
     "autoUnlockHint": "इसके बिना पिन तब जाँचा जाता है जब आप लॉग इन दबाते हैं।",
     "logIn": "लॉग इन",
-    "pinPrompt": "अंदर आने के लिए अपना पिन डालें"
+    "pinPrompt": "अंदर आने के लिए अपना पिन डालें",
+    "lockAfterTitle": "इसके बाद लॉक करें",
+    "lockAtOnce": "तुरंत",
+    "lockAfterHalfMinute": "30 सेकंड",
+    "lockAfterMinute": "1 मिनट",
+    "lockAfterFiveMinutes": "5 मिनट",
+    "lockAfterQuarterHour": "15 मिनट"
   },
   "settings": {
     "title": "सेटिंग",

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -15,12 +15,12 @@ import {
   openedByWidget,
   remainingLockout,
 } from '../domain/policy';
+import { lockedAfter } from '../domain/lock-delay';
 import { getInitialURL } from 'expo-linking';
 import { Linking } from 'react-native';
 
-const GRACE_MS = 30_000;
-
 let openedInThisRun = false;
+let leftAt: number | null = null;
 
 export interface LockState {
   settings: LockSettings | null;
@@ -44,8 +44,6 @@ export const useLockState = (): LockState => {
   const [wait, setWait] = useState(0);
   const [share, setShare] = useState<number | null>(null);
 
-  const backgroundedAt = useRef<number | null>(null);
-
   useEffect(() => {
     const launchUrl = async (): Promise<string | null> => {
       try {
@@ -57,14 +55,19 @@ export const useLockState = (): LockState => {
 
     void Promise.all([getLockSettings(), launchUrl()]).then(
       ([value, url]) => {
+        const stale =
+          !openedInThisRun || lockedAfter(leftAt, Date.now(), value.lockAfter);
+
         const guarded =
-          !openedInThisRun &&
+          stale &&
           guardedAtLaunch(
             value.lockEnabled,
             value.hasSecret,
             value.widgetLock,
             openedByWidget(url),
           );
+
+        if (guarded) openedInThisRun = false;
 
         setSettings(value);
         setLocked(guarded);
@@ -111,17 +114,14 @@ export const useLockState = (): LockState => {
 
   useEffect(() => {
     const onChange = (state: AppStateStatus) => {
-      if (state === 'background') {
-        backgroundedAt.current = Date.now();
+      if (state !== 'active') {
+        leftAt = Date.now();
         return;
       }
 
-      if (state !== 'active' || !settings?.lockEnabled || !settings.hasSecret) {
-        return;
-      }
+      if (!settings?.lockEnabled || !settings.hasSecret) return;
 
-      const since = backgroundedAt.current;
-      if (since === null || Date.now() - since <= GRACE_MS) return;
+      if (!lockedAfter(leftAt, Date.now(), settings.lockAfter)) return;
 
       openedInThisRun = false;
       setLocked(true);
@@ -130,7 +130,7 @@ export const useLockState = (): LockState => {
     const subscription = AppState.addEventListener('change', onChange);
 
     return () => subscription.remove();
-  }, [settings?.lockEnabled, settings?.hasSecret]);
+  }, [settings?.lockEnabled, settings?.hasSecret, settings?.lockAfter]);
 
   const unlock = useCallback(async (secret: string) => {
     const attempts = await readAttempts();

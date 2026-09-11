@@ -179,7 +179,9 @@
     "splitParts_other": "{{count}} ნაწილი",
     "leaveTitle": "შევინახოთ დაწყებული?",
     "leaveHint": "ეს ჯერ არ შეგინახავთ.",
-    "leaveDraft": "შენახვა მონახაზად"
+    "leaveDraft": "შენახვა მონახაზად",
+    "acceptChosen": "დადასტურება",
+    "acceptedChosen": "მონახაზები დადასტურდა"
   },
   "accounts": {
     "title": "ანგარიშები",
@@ -668,7 +670,13 @@
     "autoUnlock": "განბლოკვა PIN-ის შეყვანისთანავე",
     "autoUnlockHint": "ამის გარეშე PIN მოწმდება «შესვლა»-ზე დაჭერისას.",
     "logIn": "შესვლა",
-    "pinPrompt": "შესასვლელად შეიყვანეთ თქვენი PIN"
+    "pinPrompt": "შესასვლელად შეიყვანეთ თქვენი PIN",
+    "lockAfterTitle": "დაბლოკვა შემდეგ",
+    "lockAtOnce": "მაშინვე",
+    "lockAfterHalfMinute": "30 წამი",
+    "lockAfterMinute": "1 წუთი",
+    "lockAfterFiveMinutes": "5 წუთი",
+    "lockAfterQuarterHour": "15 წუთი"
   },
   "settings": {
     "title": "პარამეტრები",

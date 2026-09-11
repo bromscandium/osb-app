@@ -179,7 +179,9 @@
     "splitParts_other": "{{count}} parça",
     "leaveTitle": "Başladığın şey kalsın mı?",
     "leaveHint": "Bunu henüz kaydetmedin.",
-    "leaveDraft": "Taslak olarak kaydet"
+    "leaveDraft": "Taslak olarak kaydet",
+    "acceptChosen": "Onayla",
+    "acceptedChosen": "Taslaklar onaylandı"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -668,7 +670,13 @@
     "autoUnlock": "PIN tamamlanınca hemen aç",
     "autoUnlockHint": "Bu kapalıyken PIN, Giriş yap düğmesine basınca doğrulanır.",
     "logIn": "Giriş yap",
-    "pinPrompt": "Girmek için PIN’ini yaz"
+    "pinPrompt": "Girmek için PIN’ini yaz",
+    "lockAfterTitle": "Şu süre sonra kilitle",
+    "lockAtOnce": "Hemen",
+    "lockAfterHalfMinute": "30 saniye",
+    "lockAfterMinute": "1 dakika",
+    "lockAfterFiveMinutes": "5 dakika",
+    "lockAfterQuarterHour": "15 dakika"
   },
   "settings": {
     "title": "Ayarlar",

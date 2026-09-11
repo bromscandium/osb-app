@@ -177,7 +177,9 @@
     "splitParts_other": "{{count}} 笔拆分",
     "leaveTitle": "保留已经填的内容吗？",
     "leaveHint": "你还没有保存。",
-    "leaveDraft": "保存为草稿"
+    "leaveDraft": "保存为草稿",
+    "acceptChosen": "确认",
+    "acceptedChosen": "草稿已确认"
   },
   "accounts": {
     "title": "账户",
@@ -658,7 +660,13 @@
     "autoUnlock": "输入完 PIN 立即解锁",
     "autoUnlockHint": "关闭后，PIN 会在你点击登录时校验。",
     "logIn": "登录",
-    "pinPrompt": "输入 PIN 码进入"
+    "pinPrompt": "输入 PIN 码进入",
+    "lockAfterTitle": "多久后锁定",
+    "lockAtOnce": "立即",
+    "lockAfterHalfMinute": "30 秒",
+    "lockAfterMinute": "1 分钟",
+    "lockAfterFiveMinutes": "5 分钟",
+    "lockAfterQuarterHour": "15 分钟"
   },
   "settings": {
     "title": "设置",

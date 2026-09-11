@@ -177,7 +177,9 @@
     "splitParts_other": "{{count}}개 분할",
     "leaveTitle": "작성 중인 내용을 남길까요?",
     "leaveHint": "아직 저장하지 않았습니다.",
-    "leaveDraft": "초안으로 저장"
+    "leaveDraft": "초안으로 저장",
+    "acceptChosen": "확정",
+    "acceptedChosen": "임시 항목을 확정했습니다"
   },
   "accounts": {
     "title": "계정",
@@ -658,7 +660,13 @@
     "autoUnlock": "PIN 입력이 끝나면 바로 잠금 해제",
     "autoUnlockHint": "끄면 로그인을 눌렀을 때 PIN을 확인합니다.",
     "logIn": "로그인",
-    "pinPrompt": "들어가려면 PIN을 입력하세요"
+    "pinPrompt": "들어가려면 PIN을 입력하세요",
+    "lockAfterTitle": "잠금 시점",
+    "lockAtOnce": "즉시",
+    "lockAfterHalfMinute": "30초",
+    "lockAfterMinute": "1분",
+    "lockAfterFiveMinutes": "5분",
+    "lockAfterQuarterHour": "15분"
   },
   "settings": {
     "title": "설정",

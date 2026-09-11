@@ -179,7 +179,9 @@
     "splitParts_other": "{{count}} delar",
     "leaveTitle": "Behålla det du börjat?",
     "leaveHint": "Du har inte sparat det här än.",
-    "leaveDraft": "Spara som utkast"
+    "leaveDraft": "Spara som utkast",
+    "acceptChosen": "Bekräfta",
+    "acceptedChosen": "Utkast bekräftade"
   },
   "accounts": {
     "title": "Konton",
@@ -668,7 +670,13 @@
     "autoUnlock": "Lås upp så snart koden är komplett",
     "autoUnlockHint": "Utan detta kontrolleras koden när du trycker på Logga in.",
     "logIn": "Logga in",
-    "pinPrompt": "Ange din kod för att komma in"
+    "pinPrompt": "Ange din kod för att komma in",
+    "lockAfterTitle": "Lås efter",
+    "lockAtOnce": "Direkt",
+    "lockAfterHalfMinute": "30 sekunder",
+    "lockAfterMinute": "1 minut",
+    "lockAfterFiveMinutes": "5 minuter",
+    "lockAfterQuarterHour": "15 minuter"
   },
   "settings": {
     "title": "Inställningar",

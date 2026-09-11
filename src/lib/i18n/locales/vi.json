@@ -177,7 +177,9 @@
     "splitParts_other": "{{count}} phần",
     "leaveTitle": "Giữ lại phần đã nhập?",
     "leaveHint": "Bạn chưa lưu cái này.",
-    "leaveDraft": "Lưu dưới dạng bản nháp"
+    "leaveDraft": "Lưu dưới dạng bản nháp",
+    "acceptChosen": "Xác nhận",
+    "acceptedChosen": "Đã xác nhận bản nháp"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -658,7 +660,13 @@
     "autoUnlock": "Mở khóa ngay khi nhập đủ mã PIN",
     "autoUnlockHint": "Không bật thì mã PIN được kiểm tra khi bạn nhấn Đăng nhập.",
     "logIn": "Đăng nhập",
-    "pinPrompt": "Nhập mã PIN để vào"
+    "pinPrompt": "Nhập mã PIN để vào",
+    "lockAfterTitle": "Khoá sau",
+    "lockAtOnce": "Ngay lập tức",
+    "lockAfterHalfMinute": "30 giây",
+    "lockAfterMinute": "1 phút",
+    "lockAfterFiveMinutes": "5 phút",
+    "lockAfterQuarterHour": "15 phút"
   },
   "settings": {
     "title": "Cài đặt",

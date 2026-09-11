@@ -179,7 +179,9 @@
     "splitParts_other": "{{count}} delen",
     "leaveTitle": "Bewaren wat je begon?",
     "leaveHint": "Je hebt dit nog niet opgeslagen.",
-    "leaveDraft": "Opslaan als concept"
+    "leaveDraft": "Opslaan als concept",
+    "acceptChosen": "Bevestigen",
+    "acceptedChosen": "Concepten bevestigd"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -668,7 +670,13 @@
     "autoUnlock": "Ontgrendel zodra de pincode volledig is",
     "autoUnlockHint": "Zonder dit wordt de pincode gecontroleerd bij Inloggen.",
     "logIn": "Inloggen",
-    "pinPrompt": "Voer je pincode in om binnen te komen"
+    "pinPrompt": "Voer je pincode in om binnen te komen",
+    "lockAfterTitle": "Vergrendelen na",
+    "lockAtOnce": "Direct",
+    "lockAfterHalfMinute": "30 seconden",
+    "lockAfterMinute": "1 minuut",
+    "lockAfterFiveMinutes": "5 minuten",
+    "lockAfterQuarterHour": "15 minuten"
   },
   "settings": {
     "title": "Instellingen",

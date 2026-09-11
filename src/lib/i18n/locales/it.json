@@ -181,7 +181,9 @@
     "splitParts_other": "{{count}} parti",
     "leaveTitle": "Tenere quello che hai iniziato?",
     "leaveHint": "Non l’hai ancora salvato.",
-    "leaveDraft": "Salva come bozza"
+    "leaveDraft": "Salva come bozza",
+    "acceptChosen": "Conferma",
+    "acceptedChosen": "Bozze confermate"
   },
   "accounts": {
     "title": "Conti",
@@ -678,7 +680,13 @@
     "autoUnlock": "Sblocca appena il PIN è completo",
     "autoUnlockHint": "Senza, il PIN viene verificato premendo Accedi.",
     "logIn": "Accedi",
-    "pinPrompt": "Inserisci il PIN per entrare"
+    "pinPrompt": "Inserisci il PIN per entrare",
+    "lockAfterTitle": "Blocca dopo",
+    "lockAtOnce": "Subito",
+    "lockAfterHalfMinute": "30 secondi",
+    "lockAfterMinute": "1 minuto",
+    "lockAfterFiveMinutes": "5 minuti",
+    "lockAfterQuarterHour": "15 minuti"
   },
   "settings": {
     "title": "Impostazioni",

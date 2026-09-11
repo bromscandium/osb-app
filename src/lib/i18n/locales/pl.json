@@ -183,7 +183,9 @@
     "splitParts_other": "{{count}} części",
     "leaveTitle": "Zachować zaczęte?",
     "leaveHint": "Jeszcze tego nie zapisałeś.",
-    "leaveDraft": "Zapisz jako szkic"
+    "leaveDraft": "Zapisz jako szkic",
+    "acceptChosen": "Zatwierdź",
+    "acceptedChosen": "Wersje robocze zatwierdzone"
   },
   "accounts": {
     "title": "Konta",
@@ -688,7 +690,13 @@
     "autoUnlock": "Odblokuj, gdy PIN będzie kompletny",
     "autoUnlockHint": "Bez tego PIN jest sprawdzany po naciśnięciu Zaloguj.",
     "logIn": "Zaloguj",
-    "pinPrompt": "Wpisz PIN, aby wejść"
+    "pinPrompt": "Wpisz PIN, aby wejść",
+    "lockAfterTitle": "Blokuj po",
+    "lockAtOnce": "Natychmiast",
+    "lockAfterHalfMinute": "30 sekundach",
+    "lockAfterMinute": "1 minucie",
+    "lockAfterFiveMinutes": "5 minutach",
+    "lockAfterQuarterHour": "15 minutach"
   },
   "settings": {
     "title": "Ustawienia",
