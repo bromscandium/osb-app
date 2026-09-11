@@ -102,6 +102,8 @@ const DrawerContentView = ({ navigation }: Props) => {
                   onPress={() => {
                     if (!keepDrawerOpen) navigation.closeDrawer?.();
 
+                    if (active) return;
+
                     if (entry.href === '/') router.dismissTo('/');
                     else router.push(entry.href);
                   }}
