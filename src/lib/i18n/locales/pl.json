@@ -686,7 +686,6 @@
     "autoUnlock": "Odblokuj, gdy PIN będzie kompletny",
     "autoUnlockHint": "Bez tego PIN jest sprawdzany po naciśnięciu Zaloguj.",
     "logIn": "Zaloguj",
-    "pinPrompt": "Wpisz PIN, aby wejść",
     "lockAfterTitle": "Blokuj po",
     "lockAtOnce": "Natychmiast",
     "lockAfterHalfMinute": "30 sekundach",

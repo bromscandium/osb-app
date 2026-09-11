@@ -666,7 +666,6 @@
     "autoUnlock": "განბლოკვა PIN-ის შეყვანისთანავე",
     "autoUnlockHint": "ამის გარეშე PIN მოწმდება «შესვლა»-ზე დაჭერისას.",
     "logIn": "შესვლა",
-    "pinPrompt": "შესასვლელად შეიყვანეთ თქვენი PIN",
     "lockAfterTitle": "დაბლოკვა შემდეგ",
     "lockAtOnce": "მაშინვე",
     "lockAfterHalfMinute": "30 წამი",

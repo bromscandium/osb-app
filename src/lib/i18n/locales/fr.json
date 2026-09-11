@@ -676,7 +676,6 @@
     "autoUnlock": "Déverrouiller dès que le code est complet",
     "autoUnlockHint": "Sans cela, le code est vérifié quand vous appuyez sur Se connecter.",
     "logIn": "Se connecter",
-    "pinPrompt": "Saisissez votre code pour entrer",
     "lockAfterTitle": "Verrouiller après",
     "lockAtOnce": "Immédiatement",
     "lockAfterHalfMinute": "30 secondes",

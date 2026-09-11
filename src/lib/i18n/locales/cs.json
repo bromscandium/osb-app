@@ -686,7 +686,6 @@
     "autoUnlock": "Odemknout hned po zadání PIN",
     "autoUnlockHint": "Bez toho se PIN ověří až po stisknutí Přihlásit.",
     "logIn": "Přihlásit",
-    "pinPrompt": "Zadejte PIN pro vstup",
     "lockAfterTitle": "Zamknout po",
     "lockAtOnce": "Ihned",
     "lockAfterHalfMinute": "30 sekundách",

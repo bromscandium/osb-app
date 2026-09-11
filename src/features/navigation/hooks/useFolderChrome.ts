@@ -15,5 +15,5 @@ export const useFolderChrome = (
     if (!focused) return;
 
     useChromeStore.getState().set({ action, above, below });
-  });
+  }, [focused, action, above, below]);
 };

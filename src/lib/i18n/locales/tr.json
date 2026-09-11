@@ -666,7 +666,6 @@
     "autoUnlock": "PIN tamamlanınca hemen aç",
     "autoUnlockHint": "Bu kapalıyken PIN, Giriş yap düğmesine basınca doğrulanır.",
     "logIn": "Giriş yap",
-    "pinPrompt": "Girmek için PIN’ini yaz",
     "lockAfterTitle": "Şu süre sonra kilitle",
     "lockAtOnce": "Hemen",
     "lockAfterHalfMinute": "30 saniye",

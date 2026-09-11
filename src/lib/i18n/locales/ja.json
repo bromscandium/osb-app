@@ -656,7 +656,6 @@
     "autoUnlock": "PINの入力が終わり次第ロックを解除",
     "autoUnlockHint": "これがないと、PINは「ログイン」を押したときに確認されます。",
     "logIn": "ログイン",
-    "pinPrompt": "入るにはPINを入力してください",
     "lockAfterTitle": "ロックまでの時間",
     "lockAtOnce": "すぐに",
     "lockAfterHalfMinute": "30秒",

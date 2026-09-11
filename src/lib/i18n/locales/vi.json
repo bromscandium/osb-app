@@ -656,7 +656,6 @@
     "autoUnlock": "Mở khóa ngay khi nhập đủ mã PIN",
     "autoUnlockHint": "Không bật thì mã PIN được kiểm tra khi bạn nhấn Đăng nhập.",
     "logIn": "Đăng nhập",
-    "pinPrompt": "Nhập mã PIN để vào",
     "lockAfterTitle": "Khoá sau",
     "lockAtOnce": "Ngay lập tức",
     "lockAfterHalfMinute": "30 giây",

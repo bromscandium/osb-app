@@ -676,7 +676,6 @@
     "autoUnlock": "Desbloquear en cuanto el PIN esté completo",
     "autoUnlockHint": "Sin esto, el PIN se comprueba al pulsar Entrar.",
     "logIn": "Entrar",
-    "pinPrompt": "Introduce tu PIN para entrar",
     "lockAfterTitle": "Bloquear tras",
     "lockAtOnce": "Al instante",
     "lockAfterHalfMinute": "30 segundos",

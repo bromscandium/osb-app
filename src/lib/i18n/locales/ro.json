@@ -676,7 +676,6 @@
     "autoUnlock": "Deblochează imediat ce PIN-ul este complet",
     "autoUnlockHint": "Fără asta, PIN-ul este verificat când apeși Autentificare.",
     "logIn": "Autentificare",
-    "pinPrompt": "Introdu PIN-ul pentru a intra",
     "lockAfterTitle": "Blochează după",
     "lockAtOnce": "Imediat",
     "lockAfterHalfMinute": "30 de secunde",

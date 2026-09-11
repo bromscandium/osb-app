@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated, {
+  Easing,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
@@ -15,7 +16,10 @@ import type { NodeDefinition } from '@/config/hub-config';
 import { useTheme } from '@/lib/theme';
 
 const AWAY = 160;
-const SLIDE = { duration: 220 };
+const SLIDE = {
+  duration: 340,
+  easing: Easing.bezier(0.32, 0.72, 0, 1),
+};
 
 interface Props {
   entries: readonly NodeDefinition[];
@@ -46,7 +50,7 @@ export const BottomTabBar = ({ entries, active, hidden, onPick }: Props) => {
       style={[{ paddingBottom: insets.bottom + 22 }, sliding]}
     >
       <View
-        className="flex-row items-center rounded-full border border-border px-1.5 py-1.5"
+        className="flex-row items-center rounded-3xl border border-border px-1.5 py-1.5"
         style={{
           backgroundColor: theme.card,
           shadowColor: '#000000',
@@ -67,7 +71,7 @@ export const BottomTabBar = ({ entries, active, hidden, onPick }: Props) => {
               accessibilityState={{ selected: chosen }}
               accessibilityLabel={t(entry.labelKey)}
               onPress={() => onPick(entry.name)}
-              className="items-center gap-0.5 rounded-full px-4 py-1.5"
+              className="items-center gap-0.5 rounded-2xl px-4 py-1.5"
               style={
                 chosen ? { backgroundColor: `${theme.primary}1F` } : undefined
               }

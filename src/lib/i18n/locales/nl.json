@@ -666,7 +666,6 @@
     "autoUnlock": "Ontgrendel zodra de pincode volledig is",
     "autoUnlockHint": "Zonder dit wordt de pincode gecontroleerd bij Inloggen.",
     "logIn": "Inloggen",
-    "pinPrompt": "Voer je pincode in om binnen te komen",
     "lockAfterTitle": "Vergrendelen na",
     "lockAtOnce": "Direct",
     "lockAfterHalfMinute": "30 seconden",

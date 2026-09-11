@@ -1,4 +1,3 @@
-export const APP_NAME = 'OSB';
 export const AUTHOR = 'bromscandium';
 export const AUTHOR_URL = 'https://github.com/bromscandium';
 export const AUTHOR_SITE_URL = 'https://bromscandium.com';

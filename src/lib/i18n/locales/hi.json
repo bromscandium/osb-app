@@ -666,7 +666,6 @@
     "autoUnlock": "पिन पूरा होते ही अनलॉक करें",
     "autoUnlockHint": "इसके बिना पिन तब जाँचा जाता है जब आप लॉग इन दबाते हैं।",
     "logIn": "लॉग इन",
-    "pinPrompt": "अंदर आने के लिए अपना पिन डालें",
     "lockAfterTitle": "इसके बाद लॉक करें",
     "lockAtOnce": "तुरंत",
     "lockAfterHalfMinute": "30 सेकंड",

@@ -686,7 +686,6 @@
     "autoUnlock": "Разблакоўваць адразу пасля ўводу PIN",
     "autoUnlockHint": "Без гэтага PIN правяраецца пасля націску «Увайсці».",
     "logIn": "Увайсці",
-    "pinPrompt": "Увядзіце свой PIN для ўваходу",
     "lockAfterTitle": "Блакіраваць праз",
     "lockAtOnce": "Адразу",
     "lockAfterHalfMinute": "30 секунд",

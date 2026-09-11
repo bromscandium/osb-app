@@ -656,7 +656,6 @@
     "autoUnlock": "PIN 입력이 끝나면 바로 잠금 해제",
     "autoUnlockHint": "끄면 로그인을 눌렀을 때 PIN을 확인합니다.",
     "logIn": "로그인",
-    "pinPrompt": "들어가려면 PIN을 입력하세요",
     "lockAfterTitle": "잠금 시점",
     "lockAtOnce": "즉시",
     "lockAfterHalfMinute": "30초",

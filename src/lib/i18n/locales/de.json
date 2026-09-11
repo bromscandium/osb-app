@@ -666,7 +666,6 @@
     "autoUnlock": "Entsperren, sobald die PIN vollständig ist",
     "autoUnlockHint": "Ohne dies wird die PIN erst beim Antippen von Anmelden geprüft.",
     "logIn": "Anmelden",
-    "pinPrompt": "PIN eingeben, um hineinzukommen",
     "lockAfterTitle": "Sperren nach",
     "lockAtOnce": "Sofort",
     "lockAfterHalfMinute": "30 Sekunden",

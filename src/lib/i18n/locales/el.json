@@ -666,7 +666,6 @@
     "autoUnlock": "Ξεκλείδωμα μόλις ολοκληρωθεί το PIN",
     "autoUnlockHint": "Χωρίς αυτό, το PIN ελέγχεται όταν πατήσετε Σύνδεση.",
     "logIn": "Σύνδεση",
-    "pinPrompt": "Εισαγάγετε το PIN σας για είσοδο",
     "lockAfterTitle": "Κλείδωμα μετά από",
     "lockAtOnce": "Αμέσως",
     "lockAfterHalfMinute": "30 δευτερόλεπτα",

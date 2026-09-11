@@ -1,19 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Animated,
-  Easing,
-  Keyboard,
-  Linking,
-  Pressable,
-  View,
-} from 'react-native';
+import { Animated, Easing, Keyboard, View } from 'react-native';
 
 import { SecretField } from '@/components/fields/SecretField';
 import { useToast } from '@/components/overlays/Toast';
-import { BrandMark } from '@/components/navigation/BrandMark';
-import { OsbLogo } from '@/components/brand/OsbLogo';
-import { APP_NAME, AUTHOR, AUTHOR_URL } from '@/config/project';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
@@ -99,19 +89,9 @@ export const LockGate = ({ children }: Props) => {
           }}
           className={`w-full max-w-sm items-center ${LAYOUT.sectionGap}`}
         >
-          <BrandMark size={56} />
-
-          <Text variant="heading">{APP_NAME}</Text>
-
           <View className={`w-full items-center ${LAYOUT.fieldGap}`}>
             {numeric ? (
-              secret.length === 0 ? (
-                <View className="h-6 items-center justify-center">
-                  <Text variant="caption">{t('security.pinPrompt')}</Text>
-                </View>
-              ) : (
-                <PinDots entered={secret.length} />
-              )
+              <PinDots entered={secret.length} />
             ) : (
               <SecretField
                 revealLabel={t('security.reveal')}
@@ -169,23 +149,6 @@ export const LockGate = ({ children }: Props) => {
             )}
           </View>
         </Animated.View>
-      </View>
-
-      <View className="py-4">
-        <Pressable
-          accessibilityRole="link"
-          accessibilityLabel={AUTHOR_URL}
-          onPress={() => void Linking.openURL(AUTHOR_URL)}
-          className="flex-row items-center gap-2 active:opacity-70"
-        >
-          <OsbLogo width={30} />
-          <Text variant="caption">
-            {t('about.madeByPrefix')}
-            <Text variant="caption" tone="primary">
-              {AUTHOR}
-            </Text>
-          </Text>
-        </Pressable>
       </View>
     </View>
   );

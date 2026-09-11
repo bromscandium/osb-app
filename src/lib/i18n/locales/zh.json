@@ -656,7 +656,6 @@
     "autoUnlock": "输入完 PIN 立即解锁",
     "autoUnlockHint": "关闭后，PIN 会在你点击登录时校验。",
     "logIn": "登录",
-    "pinPrompt": "输入 PIN 码进入",
     "lockAfterTitle": "多久后锁定",
     "lockAtOnce": "立即",
     "lockAfterHalfMinute": "30 秒",

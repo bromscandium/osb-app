@@ -5,6 +5,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import Animated, {
+  Easing,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
@@ -13,11 +14,14 @@ import Animated, {
 
 const Squeezable = Animated.createAnimatedComponent(Pressable);
 
-const DOWN = { duration: 90 };
-const UP = { damping: 18, stiffness: 320, mass: 0.6 };
+const DOWN = {
+  duration: 140,
+  easing: Easing.bezier(0.32, 0.72, 0, 1),
+};
+const UP = { damping: 26, stiffness: 180, mass: 0.9 };
 
-const SCALE = 0.96;
-const DIM = 0.7;
+const SCALE = 0.975;
+const DIM = 0.78;
 
 interface Props extends PressableProps {
   style?: StyleProp<ViewStyle>;

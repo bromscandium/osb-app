@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { BackHandler, useWindowDimensions } from 'react-native';
-import { withSpring, withTiming } from 'react-native-reanimated';
+import { Easing, withSpring, withTiming } from 'react-native-reanimated';
 
 import {
   backGestureSupported,
@@ -12,8 +12,11 @@ import {
 import { backGuarded, pressBack } from '../domain/back-stack';
 import { backPull, backSide, backSpan } from '../domain/back-slide';
 
-const SETTLE = { damping: 22, stiffness: 260, mass: 0.7 };
-const PART = { duration: 220 };
+const SETTLE = { damping: 28, stiffness: 170, mass: 0.9 };
+const PART = {
+  duration: 320,
+  easing: Easing.bezier(0.32, 0.72, 0, 1),
+};
 
 export const leaveApp = (): void => {
   if (!finishActivity()) BackHandler.exitApp();

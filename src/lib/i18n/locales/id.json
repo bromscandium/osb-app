@@ -656,7 +656,6 @@
     "autoUnlock": "Buka begitu PIN lengkap",
     "autoUnlockHint": "Tanpa ini, PIN diperiksa saat Anda menekan Masuk.",
     "logIn": "Masuk",
-    "pinPrompt": "Masukkan PIN untuk masuk",
     "lockAfterTitle": "Kunci setelah",
     "lockAtOnce": "Segera",
     "lockAfterHalfMinute": "30 detik",

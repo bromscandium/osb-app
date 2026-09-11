@@ -666,7 +666,6 @@
     "autoUnlock": "Feloldás, amint a PIN teljes",
     "autoUnlockHint": "Enélkül a PIN a Belépés megnyomásakor ellenőrződik.",
     "logIn": "Belépés",
-    "pinPrompt": "Add meg a PIN-kódod a belépéshez",
     "lockAfterTitle": "Zárolás ennyi után",
     "lockAtOnce": "Azonnal",
     "lockAfterHalfMinute": "30 másodperc",
