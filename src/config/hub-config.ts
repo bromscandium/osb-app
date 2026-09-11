@@ -128,3 +128,6 @@ export const ALL_SETTINGS_ENTRIES: HubEntry[] = [
   ...SETTINGS_ENTRIES,
   ...HELP_ENTRIES,
 ];
+
+export const ASSISTANT_NODE = 'assistant';
+export const SETTINGS_NODE = 'settings';

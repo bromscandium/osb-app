@@ -1,54 +1,50 @@
-import { router, usePathname } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ScrollView } from 'react-native';
+import { View } from 'react-native';
 
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
-import { definitionFor, tabHref } from '@/config/tab-config';
+import { definitionFor } from '@/config/tab-config';
 import { cn } from '@/lib/cn';
-import { useNavigationStore } from '@/store/navigation';
 
-export const FolderChips = () => {
+interface Props {
+  folders: readonly string[];
+  active: string;
+  onPick: (name: string) => void;
+}
+
+export const FolderChips = ({ folders, active, onPick }: Props) => {
   const { t } = useTranslation();
-  const here = usePathname();
-  const visibleTabs = useNavigationStore((store) => store.visibleTabs);
 
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerClassName="flex-row gap-2 pr-4"
-    >
-      {visibleTabs.map((name) => {
+    <View className="flex-row gap-1.5">
+      {folders.map((name) => {
         const definition = definitionFor(name);
         if (!definition) return null;
 
-        const href = tabHref(name);
-        if (!href) return null;
-
-        const active = here === href;
+        const chosen = name === active;
 
         return (
           <Press
             key={name}
             accessibilityRole="tab"
-            accessibilityState={{ selected: active }}
-            onPress={() => router.navigate(href)}
+            accessibilityState={{ selected: chosen }}
+            onPress={() => onPick(name)}
             className={cn(
-              'h-9 justify-center rounded-full px-4',
-              active ? 'bg-primary' : 'bg-secondary',
+              'h-9 flex-1 justify-center rounded-lg px-1',
+              chosen ? 'bg-secondary' : 'bg-transparent',
             )}
           >
             <Text
-              variant="label"
+              variant="caption"
               numberOfLines={1}
-              tone={active ? 'onPrimary' : 'muted'}
+              className="text-center"
+              tone={chosen ? 'primary' : 'muted'}
             >
               {t(definition.labelKey)}
             </Text>
           </Press>
         );
       })}
-    </ScrollView>
+    </View>
   );
 };

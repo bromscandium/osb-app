@@ -1,37 +1,49 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons/Icon';
-import type { IconName } from '@/components/icons/names';
+import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
-import type { TranslationKey } from '@/lib/i18n/keys';
+import type { NodeDefinition } from '@/config/hub-config';
 import { useTheme } from '@/lib/theme';
 
-export interface TabBarEntry {
-  name: string;
-  labelKey: TranslationKey;
-  icon: IconName;
-}
+const AWAY = 160;
+const SLIDE = { duration: 220 };
 
 interface Props {
-  entries: readonly TabBarEntry[];
-  state: { routeNames: string[]; index: number };
-  navigation: { jumpTo: (name: string) => void };
+  entries: readonly NodeDefinition[];
+  active: string;
+  hidden: boolean;
+  onPick: (name: string) => void;
 }
 
-export const BottomTabBar = ({ entries, state, navigation }: Props) => {
+export const BottomTabBar = ({ entries, active, hidden, onPick }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const away = useSharedValue(0);
 
-  const activeName = state.routeNames[state.index];
+  useEffect(() => {
+    away.value = withTiming(hidden ? AWAY : 0, SLIDE);
+  }, [away, hidden]);
+
+  const sliding = useAnimatedStyle(() => ({
+    transform: [{ translateY: away.value }],
+    opacity: 1 - away.value / AWAY,
+  }));
 
   return (
-    <View
-      pointerEvents="box-none"
+    <Animated.View
+      pointerEvents={hidden ? 'none' : 'box-none'}
       className="absolute inset-x-0 bottom-0 items-center px-4"
-      style={{ paddingBottom: insets.bottom + 22 }}
+      style={[{ paddingBottom: insets.bottom + 22 }, sliding]}
     >
       <View
         className="flex-row items-center rounded-full border border-border px-1.5 py-1.5"
@@ -45,31 +57,26 @@ export const BottomTabBar = ({ entries, state, navigation }: Props) => {
         }}
       >
         {entries.map((entry) => {
-          const active = entry.name === activeName;
-          const color = active ? theme.primary : theme.mutedForeground;
+          const chosen = entry.name === active;
+          const color = chosen ? theme.primary : theme.mutedForeground;
 
           return (
-            <Pressable
+            <Press
               key={entry.name}
               accessibilityRole="tab"
-              accessibilityState={{ selected: active }}
+              accessibilityState={{ selected: chosen }}
               accessibilityLabel={t(entry.labelKey)}
-              onPress={() => navigation.jumpTo(entry.name)}
-              android_ripple={{
-                color: `${theme.primary}22`,
-                borderless: true,
-                radius: 34,
-              }}
+              onPress={() => onPick(entry.name)}
               className="items-center gap-0.5 rounded-full px-4 py-1.5"
               style={
-                active ? { backgroundColor: `${theme.primary}1F` } : undefined
+                chosen ? { backgroundColor: `${theme.primary}1F` } : undefined
               }
             >
               <Icon
                 name={entry.icon}
                 size={20}
                 color={color}
-                strokeWidth={active ? 2.2 : 1.8}
+                strokeWidth={chosen ? 2.2 : 1.8}
               />
               <Text
                 variant="caption"
@@ -79,10 +86,10 @@ export const BottomTabBar = ({ entries, state, navigation }: Props) => {
               >
                 {t(entry.labelKey)}
               </Text>
-            </Pressable>
+            </Press>
           );
         })}
       </View>
-    </View>
+    </Animated.View>
   );
 };

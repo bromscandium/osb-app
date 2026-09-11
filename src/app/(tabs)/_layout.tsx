@@ -1,9 +1,13 @@
 import { TopTabs } from 'expo-router/js-top-tabs';
 import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
+import { useMemo } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
-import { BottomTabBar } from '@/components/navigation/BottomTabBar';
-import { NODES } from '@/config/hub-config';
+import { TabChrome } from '@/components/navigation/TabChrome';
+import { ISLAND_GAP, tabBarHeight } from '@/config/layout';
+import { ASSISTANT_NODE, SETTINGS_NODE } from '@/config/hub-config';
+import { ALL_TAB_NAMES } from '@/config/tab-config';
 import {
   useNodeBack,
   type NodeNavigation,
@@ -11,33 +15,43 @@ import {
 } from '@/features/navigation/hooks/useNodeBack';
 import { useDailyRates } from '@/features/rates/hooks/useDailyRates';
 import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
-import { ISLAND_GAP, tabBarHeight } from '@/config/layout';
 import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
 import { useAppearanceStore } from '@/store/appearance';
 import { useTheme } from '@/lib/theme';
+import { useNavigationStore } from '@/store/navigation';
 
-interface BarProps {
+export const unstable_settings = { initialRouteName: 'index' };
+
+interface ChromeProps {
+  folders: readonly string[];
   state: NodeState;
   navigation: NodeNavigation;
 }
 
-const NodeBar = ({ state, navigation }: BarProps) => {
-  useNodeBack(state, navigation);
+const Chrome = ({ folders, state, navigation }: ChromeProps) => {
+  useNodeBack(state, navigation, folders);
 
-  return <BottomTabBar entries={NODES} state={state} navigation={navigation} />;
+  return <TabChrome folders={folders} state={state} navigation={navigation} />;
 };
-
-export const unstable_settings = { initialRouteName: '(dashboard)' };
 
 const TabsLayout = () => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const fontScale = useAppearanceStore((state) => state.fontScale);
+  const visibleTabs = useNavigationStore((state) => state.visibleTabs);
 
   useDailyRates(true);
   useDueRecurrences();
+
+  const folders = useMemo(
+    () => visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name)),
+    [visibleTabs],
+  );
+
+  const order = useMemo(
+    () => [ASSISTANT_NODE, ...folders, SETTINGS_NODE],
+    [folders],
+  );
 
   return (
     <BottomSpaceProvider
@@ -48,16 +62,18 @@ const TabsLayout = () => {
       }
     >
       <TopTabs
-        tabBarPosition="bottom"
-        tabBar={(props: MaterialTopTabBarProps) => <NodeBar {...props} />}
+        tabBarPosition="top"
+        tabBar={(props: MaterialTopTabBarProps) => (
+          <Chrome folders={folders} {...props} />
+        )}
         screenOptions={{
           sceneStyle: { backgroundColor: theme.background },
           swipeEnabled: true,
           lazy: true,
         }}
       >
-        {NODES.map((node) => (
-          <TopTabs.Screen key={node.name} name={node.name} />
+        {order.map((name) => (
+          <TopTabs.Screen key={name} name={name} />
         ))}
       </TopTabs>
     </BottomSpaceProvider>

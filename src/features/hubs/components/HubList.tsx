@@ -9,7 +9,7 @@ import type { HubEntry } from '@/config/hub-config';
 import type { HubFacts } from '@/features/hubs/hooks/useHubFacts';
 import { useTheme } from '@/lib/theme';
 
-const TILE = 34;
+const TILE = 32;
 
 interface Props {
   entries: readonly HubEntry[];
@@ -34,7 +34,7 @@ export const HubList = ({ entries, facts = {} }: Props) => {
             className="flex-row items-center gap-3 px-3 py-3"
           >
             <View
-              className="items-center justify-center rounded-xl"
+              className="items-center justify-center rounded-full"
               style={{
                 width: TILE,
                 height: TILE,
@@ -43,7 +43,7 @@ export const HubList = ({ entries, facts = {} }: Props) => {
             >
               <Icon
                 name={entry.icon}
-                size={19}
+                size={16}
                 color="#FFFFFF"
                 strokeWidth={2}
               />
