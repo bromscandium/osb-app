@@ -73,7 +73,6 @@
     "@noble/ciphers": "^2.3.0",
     "@noble/hashes": "^2.3.0",
     "@op-engineering/op-sqlite": "16.2.2",
-    "@shopify/react-native-skia": "2.6.2",
     "@tanstack/react-query": "^5.101.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -154,8 +153,5 @@
     "autolinking": {
       "nativeModulesDir": "./modules"
     }
-  },
-  "trustedDependencies": [
-    "@shopify/react-native-skia"
-  ]
+  }
 }
