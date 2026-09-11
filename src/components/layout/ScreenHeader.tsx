@@ -4,6 +4,8 @@ import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
 
+const HEADER_ROW = 44;
+
 interface Props {
   leading?: React.ReactNode;
   title: string;
@@ -25,7 +27,10 @@ export const ScreenHeader = ({
       'border-b border-border bg-background pb-5 pt-4',
     )}
   >
-    <View className={cn('flex-row items-center', LAYOUT.inlineGap)}>
+    <View
+      className={cn('flex-row items-center', LAYOUT.inlineGap)}
+      style={{ minHeight: HEADER_ROW }}
+    >
       {leading}
       <View className="flex-1">
         <Text variant="title" numberOfLines={1}>
