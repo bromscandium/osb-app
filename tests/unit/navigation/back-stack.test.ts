@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import {
   backDepth,
+  backGuarded,
   pressBack,
   pushBack,
 } from '@/features/navigation/domain/back-stack';
@@ -70,6 +71,27 @@ describe('back stack', () => {
     dropTwo();
 
     expect(backDepth()).toBe(0);
+  });
+
+  test('a guard makes the whole stack guarded', () => {
+    const drop = pushBack(
+      () => false,
+      () => true,
+    );
+
+    expect(backGuarded()).toBe(true);
+
+    drop();
+
+    expect(backGuarded()).toBe(false);
+  });
+
+  test('a handler with no guard never guards', () => {
+    const drop = pushBack(() => false);
+
+    expect(backGuarded()).toBe(false);
+
+    drop();
   });
 
   test('dropping twice leaves the others alone', () => {

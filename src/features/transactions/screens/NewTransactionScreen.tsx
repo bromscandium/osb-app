@@ -125,11 +125,14 @@ const NewTransactionScreen = () => {
     setLeaving(true);
   }, [filled, quit]);
 
-  useBackPress(() => {
-    tryLeaving();
+  useBackPress(
+    () => {
+      tryLeaving();
 
-    return true;
-  });
+      return true;
+    },
+    () => filled,
+  );
 
   const saved = useRef<'list' | 'quit' | null>(null);
 

@@ -63,7 +63,7 @@ export const useBackBehaviour = (
       return false;
     };
 
-    const drop = pushBack(press);
+    const drop = pushBack(press, () => open.current || home.current);
 
     const opened = navigation.addListener?.('drawerOpen', () => {
       open.current = true;

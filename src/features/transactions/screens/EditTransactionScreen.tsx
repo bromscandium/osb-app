@@ -30,6 +30,7 @@ import {
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
+import { heldRow } from '@/features/transactions/domain/held-row';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
@@ -79,11 +80,14 @@ const EditTransactionScreen = () => {
     else router.back();
   }, [dirty, router]);
 
-  useBackPress(() => {
-    tryLeaving();
+  useBackPress(
+    () => {
+      tryLeaving();
 
-    return true;
-  });
+      return true;
+    },
+    () => dirty,
+  );
   const { i18n } = useTranslation();
   const { data: allAccounts } = useLiveQuery(accountListQuery());
   const { data: allCategories } = useLiveQuery(categoryListQuery());
@@ -117,6 +121,8 @@ const EditTransactionScreen = () => {
     () => transactionQuery(id),
     ['transactions'],
     [id],
+    true,
+    heldRow(id),
   );
   const data = rows?.[0] ?? null;
   const groupId = data?.splitGroupId ?? null;

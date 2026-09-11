@@ -8,6 +8,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { Loader } from '@/components/feedback/Loader';
 import { Text } from '@/components/ui/Text';
@@ -47,7 +48,7 @@ const RootLayout = () => {
   const palette = useTheme();
   const { ready, error } = useAppBootstrap();
 
-  useSystemBack();
+  const sliding = useSystemBack();
 
   return (
     <AppProviders>
@@ -58,28 +59,33 @@ const RootLayout = () => {
       ) : !ready ? (
         <Starting />
       ) : (
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            ...TransitionPresets.SlideFromRightIOS,
-            gestureEnabled: true,
-            gestureResponseDistance: 96,
-            cardStyle: { backgroundColor: palette.background },
-          }}
+        <Animated.View
+          className="flex-1 overflow-hidden bg-background"
+          style={sliding}
         >
-          <Stack.Screen name="(main)" options={{ gestureEnabled: false }} />
-          <Stack.Screen
-            name="(modal)/quick-add"
-            options={{ ...TransitionPresets.ModalSlideFromBottomIOS }}
-          />
-          <Stack.Screen
-            name="(auth)/lock"
-            options={{
-              ...TransitionPresets.ModalSlideFromBottomIOS,
-              gestureEnabled: false,
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              ...TransitionPresets.SlideFromRightIOS,
+              gestureEnabled: true,
+              gestureResponseDistance: 96,
+              cardStyle: { backgroundColor: palette.background },
             }}
-          />
-        </Stack>
+          >
+            <Stack.Screen name="(main)" options={{ gestureEnabled: false }} />
+            <Stack.Screen
+              name="(modal)/quick-add"
+              options={{ ...TransitionPresets.ModalSlideFromBottomIOS }}
+            />
+            <Stack.Screen
+              name="(auth)/lock"
+              options={{
+                ...TransitionPresets.ModalSlideFromBottomIOS,
+                gestureEnabled: false,
+              }}
+            />
+          </Stack>
+        </Animated.View>
       )}
     </AppProviders>
   );

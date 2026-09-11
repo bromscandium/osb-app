@@ -22,8 +22,9 @@ export const useLiveData = <T>(
   tables: readonly string[],
   deps: readonly unknown[] = [],
   enabled = true,
+  seed?: T,
 ): LiveResult<T> => {
-  const [data, setData] = useState<T>();
+  const [data, setData] = useState<T | undefined>(seed);
   const [error, setError] = useState<Error>();
 
   const key = watchKey(tables);

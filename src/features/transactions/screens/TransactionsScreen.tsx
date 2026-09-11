@@ -37,6 +37,7 @@ import {
 } from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
+import { prefetchRow } from '@/features/transactions/domain/held-row';
 import { groupByDay } from '@/features/transactions/domain/grouping';
 import { mergeSplits } from '@/features/transactions/domain/merge-splits';
 
@@ -92,6 +93,7 @@ const TransactionsScreen = () => {
         return;
       }
 
+      prefetchRow(id);
       router.push(`/transaction/${id}`);
     },
     [router],
