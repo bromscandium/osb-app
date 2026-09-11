@@ -15,15 +15,6 @@ import { backPull, backSide, backSpan } from '../domain/back-slide';
 const SETTLE = { damping: 22, stiffness: 260, mass: 0.7 };
 const PART = { duration: 220 };
 
-let armed = false;
-
-export const armExit = (on: boolean): void => {
-  if (armed === on) return;
-
-  armed = on;
-  listenToBackGesture(!on);
-};
-
 export const leaveApp = (): void => {
   if (!finishActivity()) BackHandler.exitApp();
 };
@@ -31,7 +22,7 @@ export const leaveApp = (): void => {
 const leave = (): void => {
   if (pressBack()) return;
 
-  if (router.canGoBack()) {
+  if (router.canDismiss()) {
     router.back();
 
     return;
@@ -58,13 +49,13 @@ export const useSystemBack = (): void => {
       };
     }
 
-    listenToBackGesture(!armed);
+    listenToBackGesture(true);
 
     let sliding = false;
 
     const stop = onBackGesture({
       started: (move) => {
-        sliding = !backGuarded() && router.canGoBack();
+        sliding = !backGuarded() && router.canDismiss();
 
         if (!sliding) return;
 
@@ -92,7 +83,6 @@ export const useSystemBack = (): void => {
     return () => {
       stop();
       listenToBackGesture(false);
-      armed = false;
       backPull.value = 0;
     };
   }, []);

@@ -14,8 +14,6 @@ import { LanguageSwap } from '@/components/overlays/LanguageSwap';
 import { DrawerContent } from '@/components/navigation/DrawerContent';
 import { Text } from '@/components/ui/Text';
 import { useAppBootstrap } from '@/hooks/useAppBootstrap';
-import { useDailyRates } from '@/features/rates/hooks/useDailyRates';
-import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { AppProviders } from '@/providers/AppProviders';
 import { LAYOUT } from '@/config/spacing';
@@ -50,12 +48,9 @@ const Starting = () => (
 const Shell = () => {
   const theme = useTheme();
 
-  useDailyRates(true);
-  useDueRecurrences();
-
   const renderContent = useCallback(
     (props: React.ComponentProps<typeof DrawerContent>) => (
-      <DrawerContent {...props} />
+      <DrawerContent navigation={props.navigation} />
     ),
     [],
   );

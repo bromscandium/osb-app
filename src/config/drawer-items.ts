@@ -5,7 +5,7 @@ import type { TranslationKey } from '@/lib/i18n/keys';
 
 export interface DrawerEntry {
   name: string;
-  href?: Href;
+  href: Href;
   labelKey: TranslationKey;
   icon: IconName;
 }
@@ -23,6 +23,7 @@ export const DRAWER_GROUPS: DrawerGroup[] = [
     entries: [
       {
         name: '(dashboard)',
+        href: '/',
         labelKey: 'tabs.dashboard',
         icon: 'LayoutDashboard',
       },

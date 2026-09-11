@@ -7,13 +7,13 @@ import {
 
 const state = (over: Partial<BackState> = {}): BackState => ({
   drawerOpen: false,
-  canGoBack: false,
+  canPop: false,
   ...over,
 });
 
 describe('what back does', () => {
   it('pops a pushed page when the sidebar is shut', () => {
-    expect(backOutcome(state({ canGoBack: true }))).toBe('pop');
+    expect(backOutcome(state({ canPop: true }))).toBe('pop');
   });
 
   it('opens the sidebar once nothing is left to pop', () => {
@@ -21,7 +21,7 @@ describe('what back does', () => {
   });
 
   it('drops back to the dashboard when the sidebar sits over a page', () => {
-    expect(backOutcome(state({ drawerOpen: true, canGoBack: true }))).toBe(
+    expect(backOutcome(state({ drawerOpen: true, canPop: true }))).toBe(
       'goHome',
     );
   });

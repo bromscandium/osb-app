@@ -2,11 +2,11 @@ export type BackOutcome = 'goHome' | 'leave' | 'pop' | 'openDrawer';
 
 export interface BackState {
   drawerOpen: boolean;
-  canGoBack: boolean;
+  canPop: boolean;
 }
 
 export const backOutcome = (state: BackState): BackOutcome => {
-  if (state.drawerOpen) return state.canGoBack ? 'goHome' : 'leave';
+  if (state.drawerOpen) return state.canPop ? 'goHome' : 'leave';
 
-  return state.canGoBack ? 'pop' : 'openDrawer';
+  return state.canPop ? 'pop' : 'openDrawer';
 };

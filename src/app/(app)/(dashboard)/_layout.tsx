@@ -5,6 +5,8 @@ import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomTabBar } from '@/components/navigation/BottomTabBar';
+import { useDailyRates } from '@/features/rates/hooks/useDailyRates';
+import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences';
 import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
 import { ALL_TAB_NAMES } from '@/config/tab-config';
 import { tabBarHeight } from '@/config/layout';
@@ -18,6 +20,9 @@ const TabsLayout = () => {
   const insets = useSafeAreaInsets();
   const fontScale = useAppearanceStore((state) => state.fontScale);
   const visibleTabs = useNavigationStore((state) => state.visibleTabs);
+
+  useDailyRates(true);
+  useDueRecurrences();
 
   const ordered = useMemo(
     () => visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name)),

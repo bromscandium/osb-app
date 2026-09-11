@@ -172,7 +172,7 @@ scale does not describe, and then only inside that component.
 Insets are applied in exactly three places, and nowhere else:
 
 - `components/layout/Screen` — top and bottom of a page
-- the tab bar, in `app/(drawer)/(tabs)/_layout.tsx`
+- the tab bar, in `src/app/(app)/(dashboard)/_layout.tsx`
 - `components/overlays/Overlay` — the bottom of every sheet
 
 A screen inside the tabs must not add the bottom inset itself: the tab bar

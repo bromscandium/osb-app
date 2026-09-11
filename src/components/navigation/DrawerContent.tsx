@@ -24,11 +24,7 @@ import { useNavigationStore } from '@/store/navigation';
 import { cn } from '@/lib/cn';
 
 interface Props {
-  navigation: BackNavigation & {
-    navigate: (name: string) => void;
-    openDrawer?: () => void;
-    closeDrawer?: () => void;
-  };
+  navigation: BackNavigation;
 }
 
 const DrawerContentView = ({ navigation }: Props) => {
@@ -96,7 +92,7 @@ const DrawerContentView = ({ navigation }: Props) => {
             ) : null}
 
             {(collapsed ? [] : group.entries).map((entry) => {
-              const active = entry.href ? here === entry.href : here === '/';
+              const active = here === entry.href;
 
               return (
                 <Pressable
@@ -106,8 +102,8 @@ const DrawerContentView = ({ navigation }: Props) => {
                   onPress={() => {
                     if (!keepDrawerOpen) navigation.closeDrawer?.();
 
-                    if (entry.href) router.push(entry.href);
-                    else navigation.navigate(entry.name);
+                    if (entry.href === '/') router.dismissTo('/');
+                    else router.push(entry.href);
                   }}
                   className={cn(
                     'mx-2 flex-row items-center gap-3 rounded-lg px-3 py-3 active:opacity-70',
