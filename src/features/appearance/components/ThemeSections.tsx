@@ -1,7 +1,11 @@
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { OptionList } from '@/components/choice/OptionList';
+import { TimeField } from '@/components/fields/TimeField';
 import { Section } from '@/components/rows/Section';
+import { Text } from '@/components/ui/Text';
+import { LAYOUT } from '@/config/spacing';
 import { useResolvedScheme } from '@/lib/theme';
 import {
   colorVisionModes,
@@ -9,14 +13,20 @@ import {
   surfaceModes,
 } from '@/lib/theme/palettes';
 import { themeModes, useAppearanceStore } from '@/store/appearance';
+import {
+  asClock,
+  minutesOf,
+} from '@/features/appearance/domain/theme-schedule';
 import { AccentGrid } from './AccentGrid';
 
 export const ThemeSections = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const scheme = useResolvedScheme();
 
   const {
     themeMode,
+    lightFrom,
+    lightTo,
     surfaceMode,
     saturation,
     colorVision,
@@ -25,6 +35,7 @@ export const ThemeSections = () => {
     customSaturation,
     customLightness,
     setThemeMode,
+    setLightWindow,
     setSurfaceMode,
     setSaturation,
     setColorVision,
@@ -44,6 +55,42 @@ export const ThemeSections = () => {
             label: t(`appearance.theme.${mode}`),
           }))}
         />
+
+        {themeMode === 'schedule' ? (
+          <View className="gap-2 py-2">
+            <Text variant="label">{t('appearance.lightDay')}</Text>
+
+            <View className={`flex-row ${LAYOUT.inlineGap}`}>
+              <View className="flex-1">
+                <TimeField
+                  label={t('appearance.lightFrom')}
+                  value={asClock(lightFrom)}
+                  locale={i18n.language}
+                  nowLabel={t('common.now')}
+                  closeLabel={t('common.close')}
+                  saveLabel={t('common.save')}
+                  onChange={(iso) =>
+                    void setLightWindow(minutesOf(new Date(iso)), lightTo)
+                  }
+                />
+              </View>
+
+              <View className="flex-1">
+                <TimeField
+                  label={t('appearance.lightTo')}
+                  value={asClock(lightTo)}
+                  locale={i18n.language}
+                  nowLabel={t('common.now')}
+                  closeLabel={t('common.close')}
+                  saveLabel={t('common.save')}
+                  onChange={(iso) =>
+                    void setLightWindow(lightFrom, minutesOf(new Date(iso)))
+                  }
+                />
+              </View>
+            </View>
+          </View>
+        ) : null}
       </Section>
 
       <Section

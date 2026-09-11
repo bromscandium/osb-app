@@ -11,7 +11,7 @@ import {
 
 import { keepNotices } from '@/lib/db/repositories/notices';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
-import { noticeTemplates } from '@/lib/providers/notices/templates';
+import { noticeBanks } from '@/lib/providers/notices/banks';
 import { normaliseToIso } from '@/lib/time';
 import {
   readLinks,
@@ -24,7 +24,7 @@ import {
 const OWN_PACKAGES = 'notices.packages';
 
 export const builtInPackages = (): string[] => [
-  ...new Set(noticeTemplates.flatMap((template) => [...template.packages])),
+  ...new Set(noticeBanks.flatMap((template) => [...template.packages])),
 ];
 
 export const ownPackages = async (): Promise<string[]> => {
@@ -108,10 +108,11 @@ export const linkNotices = async (link: NoticeLink): Promise<void> => {
 export const unlinkNotices = async (
   packageName: string,
   card: string | null,
+  accountId: string | null = null,
 ): Promise<void> => {
   await writeSetting(
     OWN_LINKS,
-    writeLinks(withoutLink(await noticeLinks(), packageName, card)),
+    writeLinks(withoutLink(await noticeLinks(), packageName, card, accountId)),
   );
 };
 

@@ -75,7 +75,7 @@ const ReportsScreen = () => {
       edges={{ bottom: false }}
       leading={<DrawerButton label={t('common.menu')} />}
       title={t(tabTitleKey('reports'))}
-      action={<HelpButton section="reports" from="/reports" />}
+      action={<HelpButton section="reports" />}
       headerBelow={
         <Stack gap="inline">
           <Segmented

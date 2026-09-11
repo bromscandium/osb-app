@@ -29,7 +29,6 @@
     "notImplemented": "अभी बना नहीं",
     "viewTransactions": "इसके लेन-देन देखें",
     "selectAll": "सभी चुनें",
-    "leaveAgain": "ऐप बंद करने के लिए फिर से",
     "showAll": "सभी दिखाएँ",
     "clear": "साफ़ करें"
   },
@@ -180,7 +179,9 @@
     "splitParts_other": "{{count}} हिस्से",
     "leaveTitle": "जो शुरू किया, रखें?",
     "leaveHint": "आपने इसे अभी सहेजा नहीं है।",
-    "leaveDraft": "मसौदे में सहेजें"
+    "leaveDraft": "मसौदे में सहेजें",
+    "acceptChosen": "स्वीकारें",
+    "acceptedChosen": "ड्राफ़्ट स्वीकार किए गए"
   },
   "accounts": {
     "title": "खाते",
@@ -420,7 +421,10 @@
     "loadAccounts": "खाते लोड करें",
     "banksTab": "बैंक",
     "cryptosTab": "क्रिप्टो",
-    "draftFirst": "मसौदे के रूप में सहेजें"
+    "draftFirst": "मसौदे के रूप में सहेजें",
+    "wroteTitle": "बैंक से नया",
+    "wroteBody_one": "{{count}} लेन-देन प्रतीक्षा में",
+    "wroteBody_other": "{{count}} लेन-देन प्रतीक्षा में"
   },
   "appearance": {
     "empty": "सिस्टम की थीम के साथ चलता है",
@@ -436,7 +440,8 @@
     "theme": {
       "system": "सिस्टम के साथ",
       "light": "हल्की",
-      "dark": "गहरी"
+      "dark": "गहरी",
+      "schedule": "समय-सारणी के अनुसार"
     },
     "accent": "मुख्य रंग",
     "accents": {
@@ -536,7 +541,10 @@
     },
     "moneyColors": "राशि के रंग",
     "moneyColorsHint": "आय, व्यय और स्थानांतरण. किसी को भी पैलेट के रंग पर छोड़ा जा सकता है.",
-    "moneyColorDefault": "पैलेट का रंग"
+    "moneyColorDefault": "पैलेट का रंग",
+    "lightDay": "दिन का उजाला",
+    "lightFrom": "से",
+    "lightTo": "तक"
   },
   "ai": {
     "view": {
@@ -662,7 +670,13 @@
     "autoUnlock": "पिन पूरा होते ही अनलॉक करें",
     "autoUnlockHint": "इसके बिना पिन तब जाँचा जाता है जब आप लॉग इन दबाते हैं।",
     "logIn": "लॉग इन",
-    "pinPrompt": "अंदर आने के लिए अपना पिन डालें"
+    "pinPrompt": "अंदर आने के लिए अपना पिन डालें",
+    "lockAfterTitle": "इसके बाद लॉक करें",
+    "lockAtOnce": "तुरंत",
+    "lockAfterHalfMinute": "30 सेकंड",
+    "lockAfterMinute": "1 मिनट",
+    "lockAfterFiveMinutes": "5 मिनट",
+    "lockAfterQuarterHour": "15 मिनट"
   },
   "settings": {
     "title": "सेटिंग",
@@ -1064,7 +1078,9 @@
     "usage_other": "{{count}} लेन-देन में",
     "orderMost": "सर्वाधिक प्रयुक्त",
     "orderLeast": "सबसे कम प्रयुक्त",
-    "orderName": "वर्णक्रम से"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "कम से कम इतने"
   },
   "recurring": {
     "new": "नई अनुसूची",
@@ -1142,7 +1158,6 @@
   },
   "notifications": {
     "title": "सूचनाएं",
-    "hint": "ऐप आपको क्या बताता है और कहां।",
     "tabSystem": "सूचनाएं",
     "tabInApp": "ऐप में",
     "budgetNear": "बजट लगभग समाप्त",
@@ -1159,7 +1174,23 @@
     "draftsBody": "प्रतीक्षा कर रहे मसौदे भर दें।",
     "systemHint": "Android द्वारा भेजा गया, ऐप बंद होने पर प्राप्त होता है।",
     "inAppHint": "ऐप खुला होने पर टॉस्ट के रूप में दिखाया जाता है।",
-    "permission": "Android से अभी तक अनुमति नहीं मांगी गई है — कुछ भी भेजे जाने पर यह पहली बार पूछा जाता है।"
+    "permission": "Android में सूचनाएँ बंद हैं।",
+    "scheduleTitle": "कार्यक्रम",
+    "everyDays": "हर N दिन",
+    "atTime": "समय",
+    "daysBefore": "कितने दिन पहले",
+    "allow": "अनुमति दें",
+    "bankWrote": "बैंक से",
+    "bankWroteHint": "जब सिंक नए लेन-देन लाता है।",
+    "channelLimits": "सीमाएँ",
+    "channelLimitsHint": "वह बजट जिसे आप पहले ही पार कर चुके हैं।",
+    "channelReminders": "अनुस्मारक",
+    "channelRemindersHint": "भुगतान, ड्राफ़्ट, बंद होने वाली तिजोरी।",
+    "channelSync": "समन्वयन",
+    "channelSyncHint": "जो बैंक ने स्वयं बही में लिखा।",
+    "confirmations": "ऐप में पुष्टियाँ दिखाएँ",
+    "confirmationsHint": "त्रुटियाँ हमेशा दिखाई जाती हैं।",
+    "general": "सामान्य"
   },
   "notices": {
     "title": "बैंक सूचनाएँ",
@@ -1175,7 +1206,9 @@
     "noApps": "हमारे द्वारा समर्थित कोई भी बैंक ऐप इंस्टॉल नहीं है",
     "custom": "कस्टम",
     "clearAll": "सभी सूचनाएँ हटाएँ",
-    "cleared": "सूचनाएँ हटा दी गईं"
+    "cleared": "सूचनाएँ हटा दी गईं",
+    "autoDraft": "स्वयं ड्राफ़्ट बनाएँ",
+    "autoDraftHint": "जुड़े ऐप की सूचना ड्राफ़्ट लेनदेन बन जाती है।"
   },
   "cashFlow": {
     "title": "नकदी प्रवाह",

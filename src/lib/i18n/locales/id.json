@@ -29,7 +29,6 @@
     "notImplemented": "Belum dibuat",
     "viewTransactions": "Lihat transaksinya",
     "selectAll": "Pilih semua",
-    "leaveAgain": "Sekali lagi untuk menutup aplikasi",
     "showAll": "Tampilkan semua",
     "clear": "Hapus"
   },
@@ -178,7 +177,9 @@
     "splitParts_other": "{{count}} bagian",
     "leaveTitle": "Simpan yang sudah dimulai?",
     "leaveHint": "Kamu belum menyimpan ini.",
-    "leaveDraft": "Simpan sebagai draf"
+    "leaveDraft": "Simpan sebagai draf",
+    "acceptChosen": "Terima",
+    "acceptedChosen": "Draf diterima"
   },
   "accounts": {
     "title": "Akun",
@@ -415,7 +416,9 @@
     "loadAccounts": "Muat akun",
     "banksTab": "Bank",
     "cryptosTab": "Kripto",
-    "draftFirst": "Simpan sebagai draf"
+    "draftFirst": "Simpan sebagai draf",
+    "wroteTitle": "Baru dari bank",
+    "wroteBody_other": "{{count}} transaksi menunggu"
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",
@@ -431,7 +434,8 @@
     "theme": {
       "system": "Ikuti sistem",
       "light": "Terang",
-      "dark": "Gelap"
+      "dark": "Gelap",
+      "schedule": "Sesuai jadwal"
     },
     "accent": "Warna aksen",
     "accents": {
@@ -531,7 +535,10 @@
     },
     "moneyColors": "Warna jumlah",
     "moneyColorsHint": "Pemasukan, pengeluaran, dan transfer. Salah satunya bisa tetap warna palet.",
-    "moneyColorDefault": "Warna palet"
+    "moneyColorDefault": "Warna palet",
+    "lightDay": "Waktu terang",
+    "lightFrom": "Dari",
+    "lightTo": "Sampai"
   },
   "ai": {
     "view": {
@@ -653,7 +660,13 @@
     "autoUnlock": "Buka begitu PIN lengkap",
     "autoUnlockHint": "Tanpa ini, PIN diperiksa saat Anda menekan Masuk.",
     "logIn": "Masuk",
-    "pinPrompt": "Masukkan PIN untuk masuk"
+    "pinPrompt": "Masukkan PIN untuk masuk",
+    "lockAfterTitle": "Kunci setelah",
+    "lockAtOnce": "Segera",
+    "lockAfterHalfMinute": "30 detik",
+    "lockAfterMinute": "1 menit",
+    "lockAfterFiveMinutes": "5 menit",
+    "lockAfterQuarterHour": "15 menit"
   },
   "settings": {
     "title": "Pengaturan",
@@ -1053,7 +1066,9 @@
     "usage_other": "dalam {{count}} transaksi",
     "orderMost": "Paling sering",
     "orderLeast": "Paling jarang",
-    "orderName": "A sampai Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Setidaknya sebanyak ini"
   },
   "recurring": {
     "new": "Jadwal baru",
@@ -1130,7 +1145,6 @@
   },
   "notifications": {
     "title": "Notifikasi",
-    "hint": "Informasi yang diberikan aplikasi dan tujuannya.",
     "tabSystem": "Notifikasi",
     "tabInApp": "Di dalam aplikasi",
     "budgetNear": "Anggaran hampir habis",
@@ -1147,7 +1161,23 @@
     "draftsBody": "Lengkapi draf yang menunggu.",
     "systemHint": "Dikirim oleh Android, diterima saat aplikasi ditutup.",
     "inAppHint": "Ditampilkan sebagai toast saat aplikasi terbuka.",
-    "permission": "Android belum dimintai izin — izin akan diminta saat ada pesan pertama yang dikirim."
+    "permission": "Notifikasi dimatikan di Android.",
+    "scheduleTitle": "Jadwal",
+    "everyDays": "Setiap N hari",
+    "atTime": "Pukul",
+    "daysBefore": "Berapa hari sebelum",
+    "allow": "Izinkan",
+    "bankWrote": "Dari bank",
+    "bankWroteHint": "Saat sinkronisasi membawa transaksi baru.",
+    "channelLimits": "Batas",
+    "channelLimitsHint": "Anggaran yang sudah Anda lewati.",
+    "channelReminders": "Pengingat",
+    "channelRemindersHint": "Tagihan, draf, brankas yang segera ditutup.",
+    "channelSync": "Sinkronisasi",
+    "channelSyncHint": "Apa yang ditulis bank sendiri ke dalam buku.",
+    "confirmations": "Tampilkan konfirmasi di aplikasi",
+    "confirmationsHint": "Kesalahan selalu ditampilkan.",
+    "general": "Umum"
   },
   "notices": {
     "title": "Notifikasi bank",
@@ -1163,7 +1193,9 @@
     "noApps": "Tidak ada bank yang kami deteksi terpasang",
     "custom": "Kustom",
     "clearAll": "Hapus semua notifikasi",
-    "cleared": "Notifikasi dihapus"
+    "cleared": "Notifikasi dihapus",
+    "autoDraft": "Buat draf sendiri",
+    "autoDraftHint": "Notifikasi dari aplikasi tertaut menjadi draf transaksi."
   },
   "cashFlow": {
     "title": "Arus kas",

@@ -29,7 +29,6 @@
     "notImplemented": "Még nincs kész",
     "viewTransactions": "Tételeinek megtekintése",
     "selectAll": "Összes kijelölése",
-    "leaveAgain": "Még egyszer az alkalmazás bezárásához",
     "showAll": "Összes megjelenítése",
     "clear": "Törlés"
   },
@@ -180,7 +179,9 @@
     "splitParts_other": "{{count}} rész",
     "leaveTitle": "Megtartod a megkezdettet?",
     "leaveHint": "Ezt még nem mentetted el.",
-    "leaveDraft": "Mentés piszkozatként"
+    "leaveDraft": "Mentés piszkozatként",
+    "acceptChosen": "Megerősítés",
+    "acceptedChosen": "Piszkozatok megerősítve"
   },
   "accounts": {
     "title": "Számlák",
@@ -420,7 +421,10 @@
     "loadAccounts": "Számlák betöltése",
     "banksTab": "Bankok",
     "cryptosTab": "Kriptók",
-    "draftFirst": "Mentés piszkozatként"
+    "draftFirst": "Mentés piszkozatként",
+    "wroteTitle": "Új a banktól",
+    "wroteBody_one": "{{count}} művelet várakozik",
+    "wroteBody_other": "{{count}} művelet várakozik"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",
@@ -436,7 +440,8 @@
     "theme": {
       "system": "Rendszer szerint",
       "light": "Világos",
-      "dark": "Sötét"
+      "dark": "Sötét",
+      "schedule": "Ütemezés szerint"
     },
     "accent": "Kiemelőszín",
     "accents": {
@@ -536,7 +541,10 @@
     },
     "moneyColors": "Összegek színei",
     "moneyColorsHint": "Bevételek, kiadások és átvezetések. Bármelyik maradhat a paletta színén.",
-    "moneyColorDefault": "Paletta színe"
+    "moneyColorDefault": "Paletta színe",
+    "lightDay": "Nappal",
+    "lightFrom": "Ettől",
+    "lightTo": "Eddig"
   },
   "ai": {
     "view": {
@@ -662,7 +670,13 @@
     "autoUnlock": "Feloldás, amint a PIN teljes",
     "autoUnlockHint": "Enélkül a PIN a Belépés megnyomásakor ellenőrződik.",
     "logIn": "Belépés",
-    "pinPrompt": "Add meg a PIN-kódod a belépéshez"
+    "pinPrompt": "Add meg a PIN-kódod a belépéshez",
+    "lockAfterTitle": "Zárolás ennyi után",
+    "lockAtOnce": "Azonnal",
+    "lockAfterHalfMinute": "30 másodperc",
+    "lockAfterMinute": "1 perc",
+    "lockAfterFiveMinutes": "5 perc",
+    "lockAfterQuarterHour": "15 perc"
   },
   "settings": {
     "title": "Beállítások",
@@ -1064,7 +1078,9 @@
     "usage_other": "{{count}} tételben",
     "orderMost": "Leggyakoribb",
     "orderLeast": "Legritkább",
-    "orderName": "Ábécésorrend"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Legalább ennyi"
   },
   "recurring": {
     "new": "Új ütemezés",
@@ -1142,7 +1158,6 @@
   },
   "notifications": {
     "title": "Értesítések",
-    "hint": "Miről és hol értesít az alkalmazás.",
     "tabSystem": "Értesítések",
     "tabInApp": "Az alkalmazásban",
     "budgetNear": "A keret majdnem kimerült",
@@ -1159,7 +1174,23 @@
     "draftsBody": "Töltse ki a várakozó piszkozatokat.",
     "systemHint": "Az Android küldi, akkor is érkezik, ha az alkalmazás zárva van.",
     "inAppHint": "Felugró üzenetként jelenik meg, amíg az alkalmazás nyitva van.",
-    "permission": "Az Android még nem lett engedélyrekérve – az első értesítés küldésekor megkérdezi."
+    "permission": "Az értesítések ki vannak kapcsolva az Androidban.",
+    "scheduleTitle": "Ütemezés",
+    "everyDays": "N naponta",
+    "atTime": "Ekkor",
+    "daysBefore": "Hány nappal előtte",
+    "allow": "Engedélyezés",
+    "bankWrote": "A banktól",
+    "bankWroteHint": "Amikor egy szinkronizálás új műveleteket hoz.",
+    "channelLimits": "Korlátok",
+    "channelLimitsHint": "Egy keret, amelyet már túlléptél.",
+    "channelReminders": "Emlékeztetők",
+    "channelRemindersHint": "Fizetések, piszkozatok, hamarosan záró széf.",
+    "channelSync": "Szinkronizálás",
+    "channelSyncHint": "Amit a bank magától írt a könyvbe.",
+    "confirmations": "Visszajelzések mutatása az appban",
+    "confirmationsHint": "A hibák mindig megjelennek.",
+    "general": "Általános"
   },
   "notices": {
     "title": "Banki értesítések",
@@ -1175,7 +1206,9 @@
     "noApps": "Egyik támogatott bank sem van telepítve",
     "custom": "Egyéni",
     "clearAll": "Összes értesítés törlése",
-    "cleared": "Értesítések törölve"
+    "cleared": "Értesítések törölve",
+    "autoDraft": "Piszkozat készítése magától",
+    "autoDraftHint": "Egy összekapcsolt app értesítése piszkozat lesz."
   },
   "cashFlow": {
     "title": "Pénzáramlás",

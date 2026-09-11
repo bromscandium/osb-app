@@ -17,7 +17,10 @@ import {
   type SecretKind,
 } from './policy';
 
+import { asLockDelay, type LockDelay } from './lock-delay';
+
 export * from './policy';
+export * from './lock-delay';
 
 const KEYS = {
   secret: 'security.secretHash',
@@ -33,6 +36,7 @@ const KEYS = {
   lastFailureAt: 'security.lastFailureAt',
   screenshots: 'security.screenshots',
   length: 'security.secretLength',
+  lockAfter: 'security.lockAfter',
 } as const;
 
 export interface LockSettings {
@@ -45,6 +49,7 @@ export interface LockSettings {
   length: number | null;
   screenshots: ScreenshotPolicy;
   screenshotsAllowed: boolean;
+  lockAfter: LockDelay;
 }
 
 export interface BiometricSupport {
@@ -127,6 +132,7 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     kind,
     shots,
     length,
+    lockAfter,
   ] = await Promise.all([
     readFlag(KEYS.lockEnabled),
     readFlag(KEYS.biometrics),
@@ -136,6 +142,7 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     readSecret(KEYS.kind),
     readSecret(KEYS.screenshots),
     readSecret(KEYS.length),
+    readSecret(KEYS.lockAfter),
   ]);
 
   const screenshots = asScreenshotPolicy(shots);
@@ -151,6 +158,7 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     length: Number.isFinite(Number(length)) && length ? Number(length) : null,
     screenshots,
     screenshotsAllowed: capturesAllowed(screenshots, lockEnabled && hasSecret),
+    lockAfter: asLockDelay(lockAfter),
   };
 };
 
@@ -289,3 +297,6 @@ export const getWipeOnFailures = (): Promise<boolean> =>
 
 export const setWipeOnFailures = (value: boolean): Promise<void> =>
   writeFlag(KEYS.wipeOnFailures, value);
+
+export const setLockAfter = (delay: LockDelay): Promise<void> =>
+  putSecret(KEYS.lockAfter, String(delay));

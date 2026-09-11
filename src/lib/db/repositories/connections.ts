@@ -1,6 +1,5 @@
 import {
   and,
-  asc,
   between,
   desc,
   eq,
@@ -18,7 +17,7 @@ import type { ExternalTx } from '@/lib/providers/types';
 import type { AutoStatus } from '@/lib/db/schema/connections';
 import type { RateTable } from '@/features/rates/domain/api';
 import { heldAmounts, resolvePayee } from './transactions';
-import { mccName } from '@/lib/providers/mcc';
+import { mccNames } from '@/lib/providers/mcc';
 import type { CategoryKind } from '@/lib/db/schema/categories';
 import { TWIN_WINDOW_MS } from '@/features/notifications/domain/twin';
 
@@ -87,12 +86,6 @@ export const markConnectionSynced = (
       ...(cursor === null ? {} : { seenThrough: cursor }),
     })
     .where(eq(connections.id, id));
-
-export const setConnectionWriteAs = (
-  id: string,
-  writeAs: AutoStatus,
-): Promise<unknown> =>
-  db.update(connections).set({ writeAs }).where(eq(connections.id, id));
 
 export const deleteConnection = async (id: string): Promise<void> => {
   await db
@@ -181,24 +174,6 @@ export interface RecordOutcome {
   adopted: number;
   settled: number;
 }
-
-export const oldestHeldQuery = async (
-  connectionId: string,
-): Promise<string | null> => {
-  const [row] = await db
-    .select({ occurredAt: transactions.occurredAt })
-    .from(transactions)
-    .where(
-      and(
-        eq(transactions.connectionId, connectionId),
-        eq(transactions.pending, true),
-      ),
-    )
-    .orderBy(asc(transactions.occurredAt))
-    .limit(1);
-
-  return row?.occurredAt ?? null;
-};
 
 export const expireHeld = (
   connectionId: string,
@@ -332,17 +307,20 @@ const categoryFor = async (
     if (last?.id) return last.id;
   }
 
-  const name = mccName(entry.mcc ?? null);
-  if (!name) return null;
+  const names = mccNames(entry.mcc ?? null);
+  if (names.length === 0) return null;
 
   const [row] = await db
     .select({ id: categories.id })
     .from(categories)
     .where(
       and(
-        sql`lower(${categories.name}) = lower(${name})`,
+        inArray(sql`lower(${categories.name})`, [...names]),
         eq(categories.kind, kind),
       ),
+    )
+    .orderBy(
+      sql`case when lower(${categories.name}) = ${names[0]} then 0 else 1 end`,
     )
     .limit(1);
 

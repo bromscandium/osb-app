@@ -78,7 +78,11 @@ const TransactionRowView = ({
         <EntityBadge
           name={row.categoryName ?? row.payeeName ?? row.accountName ?? '—'}
           icon={asIconName(row.categoryIcon ?? null)}
-          color={row.categoryColor ?? null}
+          color={
+            pending === 'draft'
+              ? theme.mutedForeground
+              : (row.categoryColor ?? null)
+          }
           fallback={badgeFallbackFor(row.type)}
           size={32}
         />
@@ -135,6 +139,7 @@ const TransactionRowView = ({
       <View className="items-end">
         <TransactionAmount
           type={row.type}
+          draft={row.status === 'draft'}
           amount={baseAmount(row, baseCurrency)}
           currency={baseCurrency}
           locale={locale}

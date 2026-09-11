@@ -39,22 +39,3 @@ export const newestOf = (occurred: readonly string[]): string | null => {
 
   return newest;
 };
-
-export const HOLD_MARGIN_MS = 2000;
-
-export const windowFor = (
-  now: Date,
-  seenThrough: string | null,
-  oldestHeld: string | null,
-): SyncRange => {
-  const ahead = rangeSince(now, seenThrough);
-  const held = oldestHeld === null ? null : Date.parse(oldestHeld);
-
-  if (held === null || !Number.isFinite(held)) return ahead;
-
-  const wanted = held - HOLD_MARGIN_MS;
-  const floor = Date.parse(ahead.to) - LONGEST_WINDOW_MS;
-  const from = Math.max(Math.min(Date.parse(ahead.from), wanted), floor);
-
-  return { from: new Date(from).toISOString(), to: ahead.to };
-};

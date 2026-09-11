@@ -26,7 +26,7 @@ const DataScreen = () => {
     <DrawerScreen
       padded={false}
       title={t('data.title')}
-      action={<HelpButton section="data" from="/storage" />}
+      action={<HelpButton section="data" />}
       headerBelow={
         <Segmented
           value={view}

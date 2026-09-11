@@ -15,7 +15,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png",
         "backgroundColor": "#0A0A0A"
       },
-      "predictiveBackGestureEnabled": false,
+      "predictiveBackGestureEnabled": true,
       "versionCode": 8,
       "permissions": [
         "android.permission.RECORD_AUDIO",
@@ -224,6 +224,13 @@
       "./plugins/with-build-memory",
       "./plugins/with-headless-tasks",
       "./plugins/with-release-size",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#2DD4BF"
+        }
+      ],
       "expo-background-task",
       "expo-audio"
     ],

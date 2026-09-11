@@ -1,8 +1,8 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { BackHandler, View } from 'react-native';
+import { View } from 'react-native';
 import type { ScrollView } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
@@ -15,6 +15,7 @@ import { TransactionForm } from '@/features/transactions/components/TransactionF
 import { partAmount } from '@/features/transactions/domain/split';
 import { newId } from '@/lib/id';
 import { readPrefill } from '@/features/transactions/domain/prefill';
+import { defaultNegative } from '@/features/transactions/domain/draft';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -37,6 +38,8 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
 import { attachPhoto, pickPhoto } from '@/features/attachments/domain/store';
+import { useBackPress } from '@/features/navigation/hooks/useBackPress';
+import { leaveApp } from '@/features/navigation/hooks/useSystemBack';
 import { useLiveQuery } from '@/lib/db/live';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
@@ -109,7 +112,7 @@ const NewTransactionScreen = () => {
   };
 
   const quit = useCallback(() => {
-    if (cameFromWidget) BackHandler.exitApp();
+    if (cameFromWidget) leaveApp();
     else router.back();
   }, [cameFromWidget, router]);
 
@@ -122,22 +125,30 @@ const NewTransactionScreen = () => {
     setLeaving(true);
   }, [filled, quit]);
 
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener(
-      'hardwareBackPress',
-      () => {
-        tryLeaving();
+  useBackPress(
+    () => {
+      tryLeaving();
 
-        return true;
-      },
-    );
+      return true;
+    },
+    () => filled,
+  );
 
-    return () => subscription.remove();
-  }, [tryLeaving]);
+  const saved = useRef<'list' | 'quit' | null>(null);
 
   const leave = () => {
+    const how = saved.current;
+    saved.current = null;
+    if (how === null) return;
+
     toast(t('transactions.created'), 'success');
-    quit();
+
+    if (how === 'quit' || cameFromWidget) {
+      quit();
+      return;
+    }
+
+    router.dismissTo('/');
   };
 
   return (
@@ -151,7 +162,7 @@ const NewTransactionScreen = () => {
         <IconButton
           icon="Check"
           label={t('common.save')}
-          tone={theme.primary}
+          tone={theme.income}
           size={22}
           onPress={() => void submitRef.current?.()}
         />
@@ -200,6 +211,7 @@ const NewTransactionScreen = () => {
             : undefined
         }
         onDirtyChange={setFilled}
+        onSaved={leave}
         bindSubmit={(run) => {
           submitRef.current = run;
         }}
@@ -246,6 +258,7 @@ const NewTransactionScreen = () => {
           payeeName: prefill.payeeName,
           note: prefill.note,
           counted: true,
+          negative: defaultNegative(prefill.type ?? 'expense'),
           rate: prefill.rate,
           baseRate: '',
           received: prefill.received,
@@ -270,7 +283,7 @@ const NewTransactionScreen = () => {
           if (first) await keepWaiting(first.id);
 
           await watchBudgets();
-          leave();
+          saved.current = first ? 'list' : 'quit';
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}
@@ -285,7 +298,7 @@ const NewTransactionScreen = () => {
           await setTransactionTags(id, tagIds);
           await keepWaiting(id);
           await watchBudgets();
-          leave();
+          saved.current = 'list';
         }}
       />
     </Screen>

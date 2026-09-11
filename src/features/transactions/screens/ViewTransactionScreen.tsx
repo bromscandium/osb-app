@@ -22,6 +22,11 @@ import {
   SPLIT_ICON,
 } from '@/features/transactions/domain/direction';
 import { useLiveData } from '@/hooks/useLiveData';
+import {
+  heldRow,
+  heldTags,
+  holdRow,
+} from '@/features/transactions/domain/held-row';
 import { DraftParts } from '@/features/ai/components/DraftParts';
 import {
   deleteTransaction,
@@ -59,6 +64,8 @@ const ViewTransactionScreen = () => {
     () => transactionQuery(id),
     ['transactions'],
     [id],
+    true,
+    heldRow(id),
   );
   const { data: accounts } = useLiveData(
     () => accountListQuery(),
@@ -68,6 +75,8 @@ const ViewTransactionScreen = () => {
     () => tagNamesForQuery([id]),
     ['transaction_tags'],
     [id],
+    true,
+    heldTags(id),
   );
 
   const groupId = rows?.[0]?.splitGroupId ?? null;
@@ -199,7 +208,10 @@ const ViewTransactionScreen = () => {
             tone={theme.mutedForeground}
             onPress={() => {
               if (row.type === 'correction') setCorrecting(true);
-              else router.push(`/transaction/edit/${row.id}`);
+              else {
+                holdRow(row.id, rows, tagRows ?? null);
+                router.push(`/transaction/edit/${row.id}`);
+              }
             }}
           />
 
@@ -279,6 +291,7 @@ const ViewTransactionScreen = () => {
             }
             face={{
               type: row.type,
+              draft: row.status === 'draft',
               title:
                 row.payeeName ??
                 row.categoryName ??

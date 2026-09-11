@@ -29,7 +29,6 @@
     "notImplemented": "Ainda por fazer",
     "viewTransactions": "Ver os seus movimentos",
     "selectAll": "Selecionar tudo",
-    "leaveAgain": "Outra vez para fechar a app",
     "showAll": "Mostrar tudo",
     "clear": "Limpar"
   },
@@ -182,7 +181,9 @@
     "splitParts_other": "{{count}} partes",
     "leaveTitle": "Guardar o que começaste?",
     "leaveHint": "Ainda não guardaste isto.",
-    "leaveDraft": "Guardar como rascunho"
+    "leaveDraft": "Guardar como rascunho",
+    "acceptChosen": "Confirmar",
+    "acceptedChosen": "Rascunhos confirmados"
   },
   "accounts": {
     "title": "Contas",
@@ -425,7 +426,11 @@
     "loadAccounts": "Carregar contas",
     "banksTab": "Bancos",
     "cryptosTab": "Cripto",
-    "draftFirst": "Guardar como rascunho"
+    "draftFirst": "Guardar como rascunho",
+    "wroteTitle": "Novidades do banco",
+    "wroteBody_one": "{{count}} operação à espera",
+    "wroteBody_many": "{{count}} de operações à espera",
+    "wroteBody_other": "{{count}} operações à espera"
   },
   "appearance": {
     "empty": "Segue o tema do sistema",
@@ -441,7 +446,8 @@
     "theme": {
       "system": "Seguir o sistema",
       "light": "Claro",
-      "dark": "Escuro"
+      "dark": "Escuro",
+      "schedule": "Conforme o horário"
     },
     "accent": "Cor de destaque",
     "accents": {
@@ -541,7 +547,10 @@
     },
     "moneyColors": "Cores dos valores",
     "moneyColorsHint": "Receitas, despesas e transferências. Qualquer uma pode ficar na cor da paleta.",
-    "moneyColorDefault": "Cor da paleta"
+    "moneyColorDefault": "Cor da paleta",
+    "lightDay": "Luz do dia",
+    "lightFrom": "De",
+    "lightTo": "Até"
   },
   "ai": {
     "view": {
@@ -671,7 +680,13 @@
     "autoUnlock": "Desbloquear assim que o PIN estiver completo",
     "autoUnlockHint": "Sem isto, o PIN é verificado ao tocar em Entrar.",
     "logIn": "Entrar",
-    "pinPrompt": "Introduz o teu PIN para entrar"
+    "pinPrompt": "Introduz o teu PIN para entrar",
+    "lockAfterTitle": "Bloquear após",
+    "lockAtOnce": "De imediato",
+    "lockAfterHalfMinute": "30 segundos",
+    "lockAfterMinute": "1 minuto",
+    "lockAfterFiveMinutes": "5 minutos",
+    "lockAfterQuarterHour": "15 minutos"
   },
   "settings": {
     "title": "Definições",
@@ -1075,7 +1090,9 @@
     "usage_other": "em {{count}} movimentos",
     "orderMost": "Mais usados",
     "orderLeast": "Menos usados",
-    "orderName": "De A a Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Pelo menos esta quantidade"
   },
   "recurring": {
     "new": "Novo agendamento",
@@ -1154,7 +1171,6 @@
   },
   "notifications": {
     "title": "Notificações",
-    "hint": "O que a aplicação comunica e onde.",
     "tabSystem": "Notificações",
     "tabInApp": "Na aplicação",
     "budgetNear": "Orçamento quase esgotado",
@@ -1171,7 +1187,23 @@
     "draftsBody": "Complete os rascunhos que estão à espera.",
     "systemHint": "Enviado pelo Android, chega com a aplicação fechada.",
     "inAppHint": "Mostrado como aviso enquanto a aplicação está aberta.",
-    "permission": "Ainda não foi pedida autorização ao Android — será pedida na primeira vez que algo for enviado."
+    "permission": "As notificações estão desativadas no Android.",
+    "scheduleTitle": "Horário",
+    "everyDays": "A cada N dias",
+    "atTime": "Às",
+    "daysBefore": "Dias antes",
+    "allow": "Permitir",
+    "bankWrote": "Do banco",
+    "bankWroteHint": "Quando uma sincronização traz novas operações.",
+    "channelLimits": "Limites",
+    "channelLimitsHint": "Um orçamento que já ultrapassou.",
+    "channelReminders": "Lembretes",
+    "channelRemindersHint": "Pagamentos, rascunhos, um cofre prestes a fechar.",
+    "channelSync": "Sincronização",
+    "channelSyncHint": "O que o banco escreveu no livro sozinho.",
+    "confirmations": "Mostrar confirmações na aplicação",
+    "confirmationsHint": "Os erros são sempre mostrados.",
+    "general": "Geral"
   },
   "notices": {
     "title": "Notificações do banco",
@@ -1187,7 +1219,9 @@
     "noApps": "Nenhum dos bancos que lemos está instalado",
     "custom": "Personalizado",
     "clearAll": "Limpar todas as notificações",
-    "cleared": "Notificações limpas"
+    "cleared": "Notificações limpas",
+    "autoDraft": "Criar um rascunho sozinho",
+    "autoDraftHint": "Um aviso de uma app ligada torna-se um rascunho."
   },
   "cashFlow": {
     "title": "Fluxo de caixa",

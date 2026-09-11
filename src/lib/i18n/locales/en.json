@@ -29,7 +29,6 @@
     "notImplemented": "Not built yet",
     "viewTransactions": "View its transactions",
     "selectAll": "Select all",
-    "leaveAgain": "Again to close the app",
     "showAll": "Show all",
     "clear": "Clear"
   },
@@ -180,7 +179,9 @@
     "splitParts_other": "{{count}} parts",
     "leaveTitle": "Keep what you started?",
     "leaveHint": "You have not saved this yet.",
-    "leaveDraft": "Save as draft"
+    "leaveDraft": "Save as draft",
+    "acceptChosen": "Accept",
+    "acceptedChosen": "Drafts accepted"
   },
   "accounts": {
     "title": "Accounts",
@@ -420,7 +421,10 @@
     "loadAccounts": "Load accounts",
     "banksTab": "Banks",
     "cryptosTab": "Cryptos",
-    "draftFirst": "Save as draft"
+    "draftFirst": "Save as draft",
+    "wroteTitle": "New from the bank",
+    "wroteBody_one": "{{count}} operation is waiting",
+    "wroteBody_other": "{{count}} operations are waiting"
   },
   "appearance": {
     "empty": "Follows the system theme",
@@ -436,7 +440,8 @@
     "theme": {
       "system": "Follow system",
       "light": "Light",
-      "dark": "Dark"
+      "dark": "Dark",
+      "schedule": "On a schedule"
     },
     "accent": "Accent colour",
     "accents": {
@@ -536,7 +541,10 @@
     },
     "moneyColors": "Amount colours",
     "moneyColorsHint": "Income, expenses and transfers. Leave any of them on the palette's own colour.",
-    "moneyColorDefault": "Palette colour"
+    "moneyColorDefault": "Palette colour",
+    "lightDay": "Daylight",
+    "lightFrom": "From",
+    "lightTo": "Until"
   },
   "ai": {
     "view": {
@@ -662,7 +670,13 @@
     "autoUnlock": "Unlock as soon as the PIN is complete",
     "autoUnlockHint": "Without it, the PIN is checked when you press Log in.",
     "logIn": "Log in",
-    "pinPrompt": "Enter your PIN to get in"
+    "pinPrompt": "Enter your PIN to get in",
+    "lockAfterTitle": "Lock after",
+    "lockAtOnce": "At once",
+    "lockAfterHalfMinute": "30 seconds",
+    "lockAfterMinute": "1 minute",
+    "lockAfterFiveMinutes": "5 minutes",
+    "lockAfterQuarterHour": "15 minutes"
   },
   "settings": {
     "title": "Settings",
@@ -1064,7 +1078,9 @@
     "usage_other": "in {{count}} transactions",
     "orderMost": "Most used",
     "orderLeast": "Least used",
-    "orderName": "A to Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "At least this many"
   },
   "recurring": {
     "new": "New schedule",
@@ -1142,7 +1158,6 @@
   },
   "notifications": {
     "title": "Notifications",
-    "hint": "What the app tells you, and where.",
     "tabSystem": "Notifications",
     "tabInApp": "In the app",
     "budgetNear": "Budget nearly spent",
@@ -1159,7 +1174,23 @@
     "draftsBody": "Fill in the drafts that are waiting.",
     "systemHint": "Sent by Android, arrives with the app closed.",
     "inAppHint": "Shown as a toast while the app is open.",
-    "permission": "Android has not been asked for permission yet — it is asked the first time something is sent."
+    "permission": "Notifications are off in Android.",
+    "scheduleTitle": "Schedule",
+    "everyDays": "Every N days",
+    "atTime": "At",
+    "daysBefore": "Days before",
+    "allow": "Allow",
+    "bankWrote": "From the bank",
+    "bankWroteHint": "When a sync brings in new operations.",
+    "channelLimits": "Limits",
+    "channelLimitsHint": "A budget you have already gone past.",
+    "channelReminders": "Reminders",
+    "channelRemindersHint": "Bills due, drafts waiting, a vault about to close.",
+    "channelSync": "Sync",
+    "channelSyncHint": "What a bank wrote into the ledger on its own.",
+    "confirmations": "Show confirmations in the app",
+    "confirmationsHint": "Errors are always shown.",
+    "general": "General"
   },
   "notices": {
     "title": "Bank notifications",
@@ -1175,7 +1206,9 @@
     "noApps": "None of the banks we read are installed",
     "custom": "Custom",
     "clearAll": "Clear all notifications",
-    "cleared": "Notifications cleared"
+    "cleared": "Notifications cleared",
+    "autoDraft": "Write a draft on its own",
+    "autoDraftHint": "A notice from a linked app becomes a draft transaction."
   },
   "cashFlow": {
     "title": "Cash flow",

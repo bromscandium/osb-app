@@ -9,4 +9,4 @@ export const SCREEN_GESTURE = {
   gestureDirection: 'horizontal' as const,
 };
 
-export const EDGE_SWIPE_WIDTH = 32;
+export const EDGE_SWIPE_WIDTH = 64;

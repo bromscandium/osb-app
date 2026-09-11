@@ -16,12 +16,25 @@ const DIRECTIONS: Record<TransactionType, Direction> = {
   correction: { icon: 'Scale', tone: 'muted' },
 };
 
-const SIGNED_TYPES: readonly TransactionType[] = ['correction', 'opening'];
+const BY_SIGN: readonly TransactionType[] = ['expense', 'income'];
+const TONE_BY_SIGN: readonly TransactionType[] = ['correction', 'opening'];
 
-export const directionOf = (type: TransactionType, amount = 0): Direction =>
-  SIGNED_TYPES.includes(type) && amount !== 0
-    ? { icon: DIRECTIONS[type].icon, tone: amount > 0 ? 'income' : 'expense' }
-    : DIRECTIONS[type];
+export const directionOf = (type: TransactionType, amount = 0): Direction => {
+  if (amount === 0) return DIRECTIONS[type];
+
+  if (BY_SIGN.includes(type)) {
+    return DIRECTIONS[amount > 0 ? 'income' : 'expense'];
+  }
+
+  if (TONE_BY_SIGN.includes(type)) {
+    return {
+      icon: DIRECTIONS[type].icon,
+      tone: amount > 0 ? 'income' : 'expense',
+    };
+  }
+
+  return DIRECTIONS[type];
+};
 
 export const directionOfTotal = (total: number): Direction =>
   total === 0

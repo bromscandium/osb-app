@@ -29,7 +29,6 @@
     "notImplemented": "Jeszcze niezrobione",
     "viewTransactions": "Pokaż jego transakcje",
     "selectAll": "Zaznacz wszystko",
-    "leaveAgain": "Jeszcze raz, aby zamknąć aplikację",
     "showAll": "Pokaż wszystko",
     "clear": "Wyczyść"
   },
@@ -184,7 +183,9 @@
     "splitParts_other": "{{count}} części",
     "leaveTitle": "Zachować zaczęte?",
     "leaveHint": "Jeszcze tego nie zapisałeś.",
-    "leaveDraft": "Zapisz jako szkic"
+    "leaveDraft": "Zapisz jako szkic",
+    "acceptChosen": "Zatwierdź",
+    "acceptedChosen": "Wersje robocze zatwierdzone"
   },
   "accounts": {
     "title": "Konta",
@@ -430,7 +431,12 @@
     "loadAccounts": "Wczytaj konta",
     "banksTab": "Banki",
     "cryptosTab": "Kryptowaluty",
-    "draftFirst": "Zapisuj jako szkic"
+    "draftFirst": "Zapisuj jako szkic",
+    "wroteTitle": "Nowe z banku",
+    "wroteBody_one": "Czeka {{count}} operacja",
+    "wroteBody_few": "Czekają {{count}} operacje",
+    "wroteBody_many": "Czeka {{count}} operacji",
+    "wroteBody_other": "Czeka {{count}} operacji"
   },
   "appearance": {
     "empty": "Zgodnie z motywem systemu",
@@ -446,7 +452,8 @@
     "theme": {
       "system": "Jak system",
       "light": "Jasny",
-      "dark": "Ciemny"
+      "dark": "Ciemny",
+      "schedule": "Według harmonogramu"
     },
     "accent": "Kolor akcentu",
     "accents": {
@@ -546,7 +553,10 @@
     },
     "moneyColors": "Kolory kwot",
     "moneyColorsHint": "Przychody, wydatki i przelewy. Każdy może zostać w kolorze palety.",
-    "moneyColorDefault": "Kolor palety"
+    "moneyColorDefault": "Kolor palety",
+    "lightDay": "Dzień",
+    "lightFrom": "Od",
+    "lightTo": "Do"
   },
   "ai": {
     "view": {
@@ -680,7 +690,13 @@
     "autoUnlock": "Odblokuj, gdy PIN będzie kompletny",
     "autoUnlockHint": "Bez tego PIN jest sprawdzany po naciśnięciu Zaloguj.",
     "logIn": "Zaloguj",
-    "pinPrompt": "Wpisz PIN, aby wejść"
+    "pinPrompt": "Wpisz PIN, aby wejść",
+    "lockAfterTitle": "Blokuj po",
+    "lockAtOnce": "Natychmiast",
+    "lockAfterHalfMinute": "30 sekundach",
+    "lockAfterMinute": "1 minucie",
+    "lockAfterFiveMinutes": "5 minutach",
+    "lockAfterQuarterHour": "15 minutach"
   },
   "settings": {
     "title": "Ustawienia",
@@ -1086,7 +1102,9 @@
     "usage_other": "w {{count}} transakcji",
     "orderMost": "Najczęstsze",
     "orderLeast": "Najrzadsze",
-    "orderName": "Alfabetycznie"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Nie mniej niż"
   },
   "recurring": {
     "new": "Nowy harmonogram",
@@ -1166,7 +1184,6 @@
   },
   "notifications": {
     "title": "Powiadomienia",
-    "hint": "O czym aplikacja informuje i gdzie.",
     "tabSystem": "Powiadomienia",
     "tabInApp": "W aplikacji",
     "budgetNear": "Budżet na wyczerpaniu",
@@ -1183,7 +1200,23 @@
     "draftsBody": "Uzupełnij szkice, które czekają.",
     "systemHint": "Wysyłane przez system Android, docierają przy zamkniętej aplikacji.",
     "inAppHint": "Wyświetlane jako dymek, gdy aplikacja jest otwarta.",
-    "permission": "Nie poprosiono jeszcze systemu Android o uprawnienia – zapytanie pojawi się przy pierwszym wysłaniu."
+    "permission": "Powiadomienia są wyłączone w Androidzie.",
+    "scheduleTitle": "Harmonogram",
+    "everyDays": "Co N dni",
+    "atTime": "O godzinie",
+    "daysBefore": "Ile dni wcześniej",
+    "allow": "Zezwól",
+    "bankWrote": "Z banku",
+    "bankWroteHint": "Gdy synchronizacja przynosi nowe operacje.",
+    "channelLimits": "Limity",
+    "channelLimitsHint": "Budżet, który już przekroczyłeś.",
+    "channelReminders": "Przypomnienia",
+    "channelRemindersHint": "Płatności, wersje robocze, sejf przed zamknięciem.",
+    "channelSync": "Synchronizacja",
+    "channelSyncHint": "Co bank zapisał do księgi sam.",
+    "confirmations": "Pokazuj potwierdzenia w aplikacji",
+    "confirmationsHint": "Błędy są pokazywane zawsze.",
+    "general": "Ogólne"
   },
   "notices": {
     "title": "Powiadomienia banków",
@@ -1199,7 +1232,9 @@
     "noApps": "Brak zainstalowanych obsługiwanych banków",
     "custom": "Własny",
     "clearAll": "Wyczyść wszystkie powiadomienia",
-    "cleared": "Powiadomienia wyczyszczone"
+    "cleared": "Powiadomienia wyczyszczone",
+    "autoDraft": "Twórz wersję roboczą sam",
+    "autoDraftHint": "Powiadomienie z połączonej aplikacji staje się wersją roboczą."
   },
   "cashFlow": {
     "title": "Przepływ gotówki",

@@ -29,7 +29,6 @@
     "notImplemented": "Noch nicht gebaut",
     "viewTransactions": "Zugehörige Buchungen ansehen",
     "selectAll": "Alle auswählen",
-    "leaveAgain": "Nochmal, um die App zu schließen",
     "showAll": "Alle anzeigen",
     "clear": "Löschen"
   },
@@ -180,7 +179,9 @@
     "splitParts_other": "{{count}} Teile",
     "leaveTitle": "Angefangenes behalten?",
     "leaveHint": "Du hast das noch nicht gespeichert.",
-    "leaveDraft": "Als Entwurf speichern"
+    "leaveDraft": "Als Entwurf speichern",
+    "acceptChosen": "Bestätigen",
+    "acceptedChosen": "Entwürfe bestätigt"
   },
   "accounts": {
     "title": "Konten",
@@ -420,7 +421,10 @@
     "loadAccounts": "Konten laden",
     "banksTab": "Banken",
     "cryptosTab": "Kryptos",
-    "draftFirst": "Als Entwurf speichern"
+    "draftFirst": "Als Entwurf speichern",
+    "wroteTitle": "Neu von der Bank",
+    "wroteBody_one": "{{count}} Vorgang wartet",
+    "wroteBody_other": "{{count}} Vorgänge warten"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",
@@ -436,7 +440,8 @@
     "theme": {
       "system": "Systemeinstellung",
       "light": "Hell",
-      "dark": "Dunkel"
+      "dark": "Dunkel",
+      "schedule": "Nach Zeitplan"
     },
     "accent": "Akzentfarbe",
     "accents": {
@@ -536,7 +541,10 @@
     },
     "moneyColors": "Farben der Beträge",
     "moneyColorsHint": "Einnahmen, Ausgaben und Umbuchungen. Jede kann auf der Palettenfarbe bleiben.",
-    "moneyColorDefault": "Palettenfarbe"
+    "moneyColorDefault": "Palettenfarbe",
+    "lightDay": "Tageslicht",
+    "lightFrom": "Von",
+    "lightTo": "Bis"
   },
   "ai": {
     "view": {
@@ -662,7 +670,13 @@
     "autoUnlock": "Entsperren, sobald die PIN vollständig ist",
     "autoUnlockHint": "Ohne dies wird die PIN erst beim Antippen von Anmelden geprüft.",
     "logIn": "Anmelden",
-    "pinPrompt": "PIN eingeben, um hineinzukommen"
+    "pinPrompt": "PIN eingeben, um hineinzukommen",
+    "lockAfterTitle": "Sperren nach",
+    "lockAtOnce": "Sofort",
+    "lockAfterHalfMinute": "30 Sekunden",
+    "lockAfterMinute": "1 Minute",
+    "lockAfterFiveMinutes": "5 Minuten",
+    "lockAfterQuarterHour": "15 Minuten"
   },
   "settings": {
     "title": "Einstellungen",
@@ -1064,7 +1078,9 @@
     "usage_other": "in {{count}} Buchungen",
     "orderMost": "Häufigste",
     "orderLeast": "Seltenste",
-    "orderName": "A bis Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Mindestens so viele"
   },
   "recurring": {
     "new": "Neuer Zeitplan",
@@ -1142,7 +1158,6 @@
   },
   "notifications": {
     "title": "Benachrichtigungen",
-    "hint": "Worüber die App informiert und wo.",
     "tabSystem": "Benachrichtigungen",
     "tabInApp": "In der App",
     "budgetNear": "Budget fast aufgebraucht",
@@ -1159,7 +1174,23 @@
     "draftsBody": "Vervollständigen Sie die wartenden Entwürfe.",
     "systemHint": "Von Android gesendet, erscheint auch bei geschlossener App.",
     "inAppHint": "Wird als Toast-Meldung bei geöffneter App angezeigt.",
-    "permission": "Android wurde noch nicht um Erlaubnis gefragt – die Abfrage erfolgt beim ersten Senden."
+    "permission": "Mitteilungen sind in Android aus.",
+    "scheduleTitle": "Zeitplan",
+    "everyDays": "Alle N Tage",
+    "atTime": "Um",
+    "daysBefore": "Tage vorher",
+    "allow": "Erlauben",
+    "bankWrote": "Von der Bank",
+    "bankWroteHint": "Wenn eine Synchronisierung neue Vorgänge bringt.",
+    "channelLimits": "Limits",
+    "channelLimitsHint": "Ein Budget, das Sie bereits überschritten haben.",
+    "channelReminders": "Erinnerungen",
+    "channelRemindersHint": "Fällige Zahlungen, Entwürfe, ein Tresor vor dem Schließen.",
+    "channelSync": "Synchronisierung",
+    "channelSyncHint": "Was eine Bank selbst ins Buch geschrieben hat.",
+    "confirmations": "Bestätigungen in der App zeigen",
+    "confirmationsHint": "Fehler werden immer gezeigt.",
+    "general": "Allgemein"
   },
   "notices": {
     "title": "Bankmeldungen",
@@ -1175,7 +1206,9 @@
     "noApps": "Keine der von uns unterstützten Bank-Apps ist installiert",
     "custom": "Eigene",
     "clearAll": "Alle Benachrichtigungen löschen",
-    "cleared": "Benachrichtigungen gelöscht"
+    "cleared": "Benachrichtigungen gelöscht",
+    "autoDraft": "Entwurf selbst anlegen",
+    "autoDraftHint": "Eine Meldung aus einer verknüpften App wird zum Buchungsentwurf."
   },
   "cashFlow": {
     "title": "Geldfluss",

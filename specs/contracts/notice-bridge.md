@@ -30,7 +30,7 @@ The native side exposes exactly six calls:
 ```ts
 granted(): boolean            // notification access is on for this package
 openSettings(): boolean       // opens the system screen; cannot be granted in-app
-watch(packages: string[])     // the allow-list, sent from noticeTemplates
+watch(packages: string[])     // the allow-list, sent from noticeBanks
 watched(): string[]
 waiting(): number             // rows in the queue
 drain(): Promise<CaughtNotice[]>  // returns the queue and clears it
@@ -38,7 +38,7 @@ drain(): Promise<CaughtNotice[]>  // returns the queue and clears it
 
 ## Invariants
 
-- The allow-list is owned by TypeScript (`src/lib/providers/notices/templates`)
+- The allow-list is owned by TypeScript (`src/lib/providers/notices/banks`)
   and pushed down with `watch`. The native side keeps no list of its own and
   drops every notification whose package is not on it, before reading its text.
 - `drain` is destructive and returns at most 500 rows: the queue is capped, and

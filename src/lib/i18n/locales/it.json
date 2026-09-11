@@ -29,7 +29,6 @@
     "notImplemented": "Non ancora realizzato",
     "viewTransactions": "Vedi i suoi movimenti",
     "selectAll": "Seleziona tutto",
-    "leaveAgain": "Di nuovo per chiudere l'app",
     "showAll": "Mostra tutto",
     "clear": "Cancella"
   },
@@ -182,7 +181,9 @@
     "splitParts_other": "{{count}} parti",
     "leaveTitle": "Tenere quello che hai iniziato?",
     "leaveHint": "Non l’hai ancora salvato.",
-    "leaveDraft": "Salva come bozza"
+    "leaveDraft": "Salva come bozza",
+    "acceptChosen": "Conferma",
+    "acceptedChosen": "Bozze confermate"
   },
   "accounts": {
     "title": "Conti",
@@ -425,7 +426,11 @@
     "loadAccounts": "Carica i conti",
     "banksTab": "Banche",
     "cryptosTab": "Cripto",
-    "draftFirst": "Salva come bozza"
+    "draftFirst": "Salva come bozza",
+    "wroteTitle": "Novità dalla banca",
+    "wroteBody_one": "{{count}} operazione in attesa",
+    "wroteBody_many": "{{count}} di operazioni in attesa",
+    "wroteBody_other": "{{count}} operazioni in attesa"
   },
   "appearance": {
     "empty": "Segue il tema di sistema",
@@ -441,7 +446,8 @@
     "theme": {
       "system": "Segui il sistema",
       "light": "Chiaro",
-      "dark": "Scuro"
+      "dark": "Scuro",
+      "schedule": "In base a un orario"
     },
     "accent": "Colore d’accento",
     "accents": {
@@ -541,7 +547,10 @@
     },
     "moneyColors": "Colori degli importi",
     "moneyColorsHint": "Entrate, uscite e trasferimenti. Ognuno può restare sul colore della palette.",
-    "moneyColorDefault": "Colore della palette"
+    "moneyColorDefault": "Colore della palette",
+    "lightDay": "Luce del giorno",
+    "lightFrom": "Dalle",
+    "lightTo": "Alle"
   },
   "ai": {
     "view": {
@@ -671,7 +680,13 @@
     "autoUnlock": "Sblocca appena il PIN è completo",
     "autoUnlockHint": "Senza, il PIN viene verificato premendo Accedi.",
     "logIn": "Accedi",
-    "pinPrompt": "Inserisci il PIN per entrare"
+    "pinPrompt": "Inserisci il PIN per entrare",
+    "lockAfterTitle": "Blocca dopo",
+    "lockAtOnce": "Subito",
+    "lockAfterHalfMinute": "30 secondi",
+    "lockAfterMinute": "1 minuto",
+    "lockAfterFiveMinutes": "5 minuti",
+    "lockAfterQuarterHour": "15 minuti"
   },
   "settings": {
     "title": "Impostazioni",
@@ -1075,7 +1090,9 @@
     "usage_other": "in {{count}} movimenti",
     "orderMost": "Più usati",
     "orderLeast": "Meno usati",
-    "orderName": "Dalla A alla Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Almeno questo numero"
   },
   "recurring": {
     "new": "Nuova pianificazione",
@@ -1154,7 +1171,6 @@
   },
   "notifications": {
     "title": "Notifiche",
-    "hint": "Cosa comunica l'app e dove.",
     "tabSystem": "Notifiche",
     "tabInApp": "Nell'app",
     "budgetNear": "Budget quasi esaurito",
@@ -1171,7 +1187,23 @@
     "draftsBody": "Completa le bozze in attesa.",
     "systemHint": "Inviate da Android, arrivano con l'app chiusa.",
     "inAppHint": "Mostrate come messaggio a comparsa mentre l'app è aperta.",
-    "permission": "L'autorizzazione di Android non è stata ancora richiesta; verrà chiesta al primo invio."
+    "permission": "Le notifiche sono disattivate in Android.",
+    "scheduleTitle": "Pianificazione",
+    "everyDays": "Ogni N giorni",
+    "atTime": "Alle",
+    "daysBefore": "Giorni prima",
+    "allow": "Consenti",
+    "bankWrote": "Dalla banca",
+    "bankWroteHint": "Quando una sincronizzazione porta nuove operazioni.",
+    "channelLimits": "Limiti",
+    "channelLimitsHint": "Un budget che hai già superato.",
+    "channelReminders": "Promemoria",
+    "channelRemindersHint": "Pagamenti, bozze, una cassaforte in chiusura.",
+    "channelSync": "Sincronizzazione",
+    "channelSyncHint": "Ciò che la banca ha scritto nel libro da sola.",
+    "confirmations": "Mostrare le conferme nell'app",
+    "confirmationsHint": "Gli errori sono sempre mostrati.",
+    "general": "Generali"
   },
   "notices": {
     "title": "Notifiche bancarie",
@@ -1187,7 +1219,9 @@
     "noApps": "Nessuna delle banche supportate è installata",
     "custom": "Personalizzato",
     "clearAll": "Elimina tutte le notifiche",
-    "cleared": "Notifiche eliminate"
+    "cleared": "Notifiche eliminate",
+    "autoDraft": "Creare una bozza da solo",
+    "autoDraftHint": "Un avviso da un'app collegata diventa una bozza."
   },
   "cashFlow": {
     "title": "Flusso di cassa",

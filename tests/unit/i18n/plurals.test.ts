@@ -59,6 +59,7 @@ describe('plural keys', () => {
       'ai.showAllCited',
       'budgets.daysLeft',
       'categories.childCount',
+      'connections.wroteBody',
       'data.importSkipped',
       'payees.usage',
       'recurring.posted',

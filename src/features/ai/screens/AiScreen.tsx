@@ -24,7 +24,7 @@ const AiScreen = () => {
             icon="Info"
             label={t('settings.faq')}
             tone={theme.mutedForeground}
-            onPress={() => router.push(faqLink('ai', '/ai'))}
+            onPress={() => router.push(faqLink('ai'))}
           />
 
           <IconButton

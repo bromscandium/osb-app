@@ -34,6 +34,7 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { accountBalance } from '@/features/accounts/domain/balance';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
+  LEDGER_DEPTH,
   transactionSummaryQuery,
   createSplitTransaction,
   createTransaction,
@@ -99,7 +100,7 @@ export const ChatPanel = () => {
     ['categories'],
   );
   const { data: rows } = useLiveData(
-    () => transactionSummaryQuery(),
+    () => transactionSummaryQuery(LEDGER_DEPTH),
     ['transactions', 'accounts', 'categories', 'payees'],
   );
   const { data: budgets } = useLiveData(
@@ -394,6 +395,7 @@ export const ChatPanel = () => {
           reply.call,
           {
             rows: (rows ?? []) as never,
+            capped: (rows ?? []).length >= LEDGER_DEPTH,
             accounts: (accounts ?? [])
               .filter((account) => !account.archived)
               .map((account) => ({

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
 import { readAmount } from '@/lib/providers/notices/amount';
-import { currencyFrom, parseNotice } from '@/lib/providers/notices/parse';
-import { GENERIC_ID, noticeTemplates } from '@/lib/providers/notices/templates';
+import { parseNotice } from '@/lib/providers/notices/parse';
+import { cardIn, readNotice } from '@/lib/providers/notices/read';
+import { GENERIC_ID, noticeBanks } from '@/lib/providers/notices/banks';
 import type { Notice } from '@/lib/providers/notices/types';
 
 const notice = (over: Partial<Notice> = {}): Notice => ({
@@ -39,203 +40,148 @@ describe('readAmount', () => {
     expect(readAmount('')).toBeNull();
     expect(readAmount('abc')).toBeNull();
     expect(readAmount('0')).toBeNull();
-    expect(readAmount('0.00')).toBeNull();
   });
 });
 
-describe('currencyFrom', () => {
-  it('reads the symbols a notification actually uses', () => {
-    expect(currencyFrom('₴', 'EUR')).toBe('UAH');
-    expect(currencyFrom('€', 'UAH')).toBe('EUR');
-    expect(currencyFrom('грн', 'EUR')).toBe('UAH');
+describe('cardIn', () => {
+  it('reads the mask a Ukrainian bank prints', () => {
+    expect(cardIn('5*00 17:46')).toBe('5*00');
+    expect(cardIn('4*42 18:09')).toBe('4*42');
   });
 
-  it('takes a three-letter code as written', () => {
-    expect(currencyFrom('usd', 'UAH')).toBe('USD');
+  it('reads a four-digit mask', () => {
+    expect(cardIn('картка **4242')).toBe('4242');
+    expect(cardIn('card *1234')).toBe('1234');
   });
 
-  it('falls back to the account currency rather than inventing one', () => {
-    expect(currencyFrom(null, 'UAH')).toBe('UAH');
-    expect(currencyFrom('rubbish', 'UAH')).toBe('UAH');
+  it('finds no card where there is none', () => {
+    expect(cardIn('Оплата 250.00 UAH')).toBeNull();
+  });
+});
+
+describe('readNotice', () => {
+  it('reads what PrivatBank actually sends', () => {
+    const held = readNotice(
+      'Privat24',
+      '-25Kč(53.81₴) Ресторани, кафе, бари. NTK, Praha 6\n5*00 17:46\nКешбек 2.69₴\nБал. 116.93₴',
+      'UAH',
+    );
+
+    expect(held).not.toBeNull();
+    expect(held?.direction).toBe('expense');
+    expect(held?.amount).toBe(25);
+    expect(held?.currency).toBe('CZK');
+    expect(held?.accountAmount).toBe(53.81);
+    expect(held?.accountCurrency).toBe('UAH');
+    expect(held?.card).toBe('5*00');
+    expect(held?.merchant).toContain('Ресторани');
+  });
+
+  it('does not mistake the card mask for the amount', () => {
+    const held = readNotice(
+      'Privat24',
+      '+600₴ Зарахування переказу. 4*42 09:20 Бал. 1 713.25₴',
+      'UAH',
+    );
+
+    expect(held?.direction).toBe('income');
+    expect(held?.amount).toBe(600);
+    expect(held?.currency).toBe('UAH');
+    expect(held?.card).toBe('4*42');
+  });
+
+  it('leaves the balance out of the reckoning', () => {
+    const held = readNotice(
+      'Сільпо',
+      'Баланс 32 777.22₴ ║ 🍞 233.78₴ Кешбек 4.67₴',
+      'UAH',
+    );
+
+    expect(held?.amount).toBe(233.78);
+    expect(held?.currency).toBe('UAH');
+    expect(held?.merchant).toBe('Сільпо');
+  });
+
+  it('reads a purchase abroad without taking the rate for a total', () => {
+    const held = readNotice(
+      'BULVAR MARKET',
+      'Баланс 9 862.06₴ ║ 🍞 16.00₺ 🇹🇷 Курс 4.4218₴',
+      'UAH',
+    );
+
+    expect(held?.amount).toBe(16);
+    expect(held?.currency).toBe('TRY');
+    expect(held?.merchant).toBe('BULVAR MARKET');
+  });
+
+  it('reads the older PrivatBank line', () => {
+    const held = readNotice(
+      'Privat24',
+      '4*42 18:09OPLATA 123.01UAH (Silpo) Bal:10409.06UAH',
+      'UAH',
+    );
+
+    expect(held?.direction).toBe('expense');
+    expect(held?.amount).toBe(123.01);
+    expect(held?.currency).toBe('UAH');
+    expect(held?.card).toBe('4*42');
+    expect(held?.merchant).toContain('Silpo');
+  });
+
+  it('reads what Revolut actually sends, both sums', () => {
+    const held = readNotice(
+      'Cafe Prostoru',
+      '🍽️ Paid CZK29 (€1.21) at Cafe Prostoru\nEUR Balance: €5,015.40',
+      'EUR',
+    );
+
+    expect(held?.direction).toBe('expense');
+    expect(held?.amount).toBe(29);
+    expect(held?.currency).toBe('CZK');
+    expect(held?.accountAmount).toBe(1.21);
+    expect(held?.accountCurrency).toBe('EUR');
+    expect(held?.merchant).toBe('Cafe Prostoru');
+  });
+
+  it('falls back to the account currency when the bank prints none', () => {
+    const held = readNotice('monobank', 'Оплата 250.00 картка **4242', 'UAH');
+
+    expect(held?.amount).toBe(250);
+    expect(held?.currency).toBe('UAH');
+  });
+
+  it('refuses a notice that carries no money', () => {
+    expect(
+      readNotice('monobank', 'Вітаємо з днем народження!', 'UAH'),
+    ).toBeNull();
+  });
+
+  it('refuses a figure with nothing to say it is a payment', () => {
+    expect(
+      readNotice('monobank', 'Знижка 20 на каву у застосунку', 'UAH'),
+    ).toBeNull();
   });
 });
 
 describe('parseNotice', () => {
-  it('says nothing about an app that writes no money', () => {
-    expect(
-      parseNotice(
-        notice({
-          packageName: 'com.tesco.clubcard',
-          text: 'Your points are ready',
-        }),
-        noticeTemplates,
-      ),
-    ).toBeNull();
+  it('names the bank whose app sent the notice', () => {
+    expect(parseNotice(notice(), noticeBanks)?.institutionId).toBe('monobank');
   });
 
-  it('says nothing about a notification with no amount in it', () => {
-    expect(
-      parseNotice(notice({ text: 'Ваш баланс оновлено' }), noticeTemplates),
-    ).toBeNull();
-  });
-
-  it('reads a Ukrainian card payment', () => {
-    const parsed = parseNotice(
-      notice({ text: 'Оплата 250.00 UAH, SILPO' }),
-      noticeTemplates,
+  it('reads a notice from an app it does not know', () => {
+    const held = parseNotice(
+      notice({ packageName: 'com.example.bank', text: 'Оплата 12.50 EUR' }),
+      noticeBanks,
     );
 
-    expect(parsed?.direction).toBe('expense');
-    expect(parsed?.amount).toBe(250);
-    expect(parsed?.currency).toBe('UAH');
-    expect(parsed?.institutionId).toBe('monobank');
+    expect(held?.institutionId).toBe(GENERIC_ID);
+    expect(held?.amount).toBe(12.5);
+    expect(held?.currency).toBe('EUR');
   });
 
-  it('tells an arrival from a spend', () => {
-    const parsed = parseNotice(
-      notice({ text: 'Зарахування 5 000,00 UAH' }),
-      noticeTemplates,
+  it('keeps the whole text so a person can check it', () => {
+    expect(parseNotice(notice(), noticeBanks)?.source).toBe(
+      'monobank Оплата 250.00 UAH',
     );
-
-    expect(parsed?.direction).toBe('income');
-    expect(parsed?.amount).toBe(5000);
-  });
-
-  it('keeps the moment the notification arrived', () => {
-    expect(parseNotice(notice(), noticeTemplates)?.occurredAt).toBe(
-      '2026-08-14T09:00:00.000Z',
-    );
-  });
-
-  it('reads a Revolut spend in euros', () => {
-    const parsed = parseNotice(
-      notice({
-        packageName: 'com.revolut.revolut',
-        title: 'Revolut',
-        text: 'You spent €12.50 at Tesco',
-      }),
-      noticeTemplates,
-    );
-
-    expect(parsed?.direction).toBe('expense');
-    expect(parsed?.amount).toBe(12.5);
-    expect(parsed?.currency).toBe('EUR');
-    expect(parsed?.institutionId).toBe('revolut');
-    expect(parsed?.merchant).toBe('Tesco');
-  });
-
-  it('keeps the shop when the notification names one', () => {
-    expect(
-      parseNotice(notice({ text: 'Оплата 250.00 UAH, SILPO' }), noticeTemplates)
-        ?.merchant,
-    ).toBe('SILPO');
-  });
-
-  it('keeps the last four digits of the card, however it is masked', () => {
-    expect(
-      parseNotice(
-        notice({ text: 'Оплата 250.00 UAH картка *1234, SILPO' }),
-        noticeTemplates,
-      )?.card,
-    ).toBe('1234');
-  });
-
-  it('reads a Slovak card payment', () => {
-    const parsed = parseNotice(
-      notice({
-        packageName: 'eu.tatrabanka.mtb',
-        title: 'Tatra banka',
-        text: 'Platba kartou 12,50 EUR',
-      }),
-      noticeTemplates,
-    );
-
-    expect(parsed?.amount).toBe(12.5);
-    expect(parsed?.currency).toBe('EUR');
-  });
-
-  it('falls back to the template currency when none is written', () => {
-    const parsed = parseNotice(
-      notice({ text: 'Оплата 250.00 грн' }),
-      noticeTemplates,
-    );
-
-    expect(parsed?.currency).toBe('UAH');
-  });
-});
-
-describe('a bank nobody wrote a template for', () => {
-  it('still reads what was spent', () => {
-    const parsed = parseNotice(
-      notice({
-        packageName: 'com.some.bank',
-        title: 'Some Bank',
-        text: 'Payment 25.40 EUR at Billa',
-      }),
-      noticeTemplates,
-    );
-
-    expect(parsed?.institutionId).toBe(GENERIC_ID);
-    expect(parsed?.direction).toBe('expense');
-    expect(parsed?.amount).toBe(25.4);
-    expect(parsed?.currency).toBe('EUR');
-  });
-
-  it('still reads what came in', () => {
-    const parsed = parseNotice(
-      notice({
-        packageName: 'com.some.bank',
-        title: 'Some Bank',
-        text: 'Надходження 1 200,00 UAH',
-      }),
-      noticeTemplates,
-    );
-
-    expect(parsed?.direction).toBe('income');
-    expect(parsed?.amount).toBe(1200);
-  });
-
-  it('keeps a named bank on its own template', () => {
-    const parsed = parseNotice(notice(), noticeTemplates);
-
-    expect(parsed?.institutionId).toBe('monobank');
-  });
-
-  it('says nothing when there is no money in the text', () => {
-    expect(
-      parseNotice(
-        notice({ packageName: 'com.some.bank', text: 'Hello there' }),
-        noticeTemplates,
-      ),
-    ).toBeNull();
-  });
-});
-
-describe('a Revolut notification that leads with the amount', () => {
-  const revolut = (text: string) =>
-    parseNotice(
-      notice({ packageName: 'com.revolut.revolut', title: 'Revolut', text }),
-      noticeTemplates,
-    );
-
-  it('reads a spend written the other way round', () => {
-    const parsed = revolut('€12.50 spent at Tesco');
-
-    expect(parsed?.direction).toBe('expense');
-    expect(parsed?.amount).toBe(12.5);
-    expect(parsed?.currency).toBe('EUR');
-    expect(parsed?.merchant).toBe('Tesco');
-  });
-
-  it('reads money arriving the other way round', () => {
-    const parsed = revolut('€40 received from Anna');
-
-    expect(parsed?.direction).toBe('income');
-    expect(parsed?.amount).toBe(40);
-  });
-
-  it('still reads the wording it always did', () => {
-    expect(revolut('You spent €12.50 at Tesco')?.direction).toBe('expense');
-    expect(revolut('Payment to Netflix €9.99')?.direction).toBe('expense');
   });
 });

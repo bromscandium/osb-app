@@ -4,7 +4,6 @@ import {
   LONGEST_WINDOW_MS,
   newestOf,
   rangeSince,
-  windowFor,
 } from '@/features/banks/domain/range';
 
 const now = new Date('2026-08-24T12:00:00.000Z');
@@ -76,36 +75,23 @@ describe('newestOf', () => {
   });
 });
 
-describe('windowFor', () => {
-  const seen = '2026-08-24T11:45:00.000Z';
+describe('what a second sync asks for', () => {
+  const three = [
+    '2026-08-24T09:00:00.000Z',
+    '2026-08-24T11:00:00.000Z',
+    '2026-08-24T10:00:00.000Z',
+  ];
 
-  it('asks only for what is ahead when nothing is held', () => {
-    expect(windowFor(now, seen, null).from).toBe('2026-08-24T11:45:01.000Z');
+  it('starts a step past the newest one it took', () => {
+    const cursor = newestOf(three);
+
+    expect(cursor).toBe('2026-08-24T11:00:00.000Z');
+    expect(rangeSince(now, cursor).from).toBe('2026-08-24T11:00:01.000Z');
   });
 
-  it('reaches back past the oldest held operation', () => {
-    const held = '2026-08-24T09:00:00.000Z';
+  it('never reaches back over ground it has already covered', () => {
+    const from = Date.parse(rangeSince(now, newestOf(three)).from);
 
-    expect(windowFor(now, seen, held).from).toBe('2026-08-24T08:59:58.000Z');
-  });
-
-  it('leaves the window alone when the held one is already inside it', () => {
-    const ahead = windowFor(now, seen, '2026-08-24T11:59:00.000Z');
-
-    expect(ahead.from).toBe('2026-08-24T11:45:01.000Z');
-  });
-
-  it('still refuses a window the bank would not answer in one call', () => {
-    const span =
-      Date.parse(windowFor(now, seen, '2020-01-01T00:00:00.000Z').to) -
-      Date.parse(windowFor(now, seen, '2020-01-01T00:00:00.000Z').from);
-
-    expect(span).toBe(LONGEST_WINDOW_MS);
-  });
-
-  it('ignores a held stamp it cannot read', () => {
-    expect(windowFor(now, seen, 'whenever').from).toBe(
-      '2026-08-24T11:45:01.000Z',
-    );
+    for (const one of three) expect(Date.parse(one)).toBeLessThan(from);
   });
 });

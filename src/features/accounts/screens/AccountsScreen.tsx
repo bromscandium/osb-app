@@ -107,7 +107,7 @@ const AccountsScreen = () => {
       title={t('tabs.accounts')}
       action={
         <View className="flex-row items-center gap-2">
-          <HelpButton section="accounts" from="/accounts" />
+          <HelpButton section="accounts" />
 
           <IconButton
             icon="Shapes"

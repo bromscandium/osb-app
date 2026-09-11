@@ -29,7 +29,6 @@
     "notImplemented": "Chưa làm",
     "viewTransactions": "Xem giao dịch của nó",
     "selectAll": "Chọn tất cả",
-    "leaveAgain": "Nhấn lần nữa để đóng ứng dụng",
     "showAll": "Hiện tất cả",
     "clear": "Xoá"
   },
@@ -178,7 +177,9 @@
     "splitParts_other": "{{count}} phần",
     "leaveTitle": "Giữ lại phần đã nhập?",
     "leaveHint": "Bạn chưa lưu cái này.",
-    "leaveDraft": "Lưu dưới dạng bản nháp"
+    "leaveDraft": "Lưu dưới dạng bản nháp",
+    "acceptChosen": "Xác nhận",
+    "acceptedChosen": "Đã xác nhận bản nháp"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -415,7 +416,9 @@
     "loadAccounts": "Tải tài khoản",
     "banksTab": "Ngân hàng",
     "cryptosTab": "Tiền mã hóa",
-    "draftFirst": "Lưu dưới dạng bản nháp"
+    "draftFirst": "Lưu dưới dạng bản nháp",
+    "wroteTitle": "Mới từ ngân hàng",
+    "wroteBody_other": "{{count}} giao dịch đang chờ"
   },
   "appearance": {
     "empty": "Theo giao diện của hệ thống",
@@ -431,7 +434,8 @@
     "theme": {
       "system": "Theo hệ thống",
       "light": "Sáng",
-      "dark": "Tối"
+      "dark": "Tối",
+      "schedule": "Theo lịch"
     },
     "accent": "Màu nhấn",
     "accents": {
@@ -531,7 +535,10 @@
     },
     "moneyColors": "Màu số tiền",
     "moneyColorsHint": "Thu, chi và chuyển khoản. Mỗi loại có thể giữ màu của bảng màu.",
-    "moneyColorDefault": "Màu bảng màu"
+    "moneyColorDefault": "Màu bảng màu",
+    "lightDay": "Ban ngày",
+    "lightFrom": "Từ",
+    "lightTo": "Đến"
   },
   "ai": {
     "view": {
@@ -653,7 +660,13 @@
     "autoUnlock": "Mở khóa ngay khi nhập đủ mã PIN",
     "autoUnlockHint": "Không bật thì mã PIN được kiểm tra khi bạn nhấn Đăng nhập.",
     "logIn": "Đăng nhập",
-    "pinPrompt": "Nhập mã PIN để vào"
+    "pinPrompt": "Nhập mã PIN để vào",
+    "lockAfterTitle": "Khoá sau",
+    "lockAtOnce": "Ngay lập tức",
+    "lockAfterHalfMinute": "30 giây",
+    "lockAfterMinute": "1 phút",
+    "lockAfterFiveMinutes": "5 phút",
+    "lockAfterQuarterHour": "15 phút"
   },
   "settings": {
     "title": "Cài đặt",
@@ -1053,7 +1066,9 @@
     "usage_other": "trong {{count}} giao dịch",
     "orderMost": "Dùng nhiều nhất",
     "orderLeast": "Dùng ít nhất",
-    "orderName": "Theo bảng chữ cái"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Ít nhất bấy nhiêu"
   },
   "recurring": {
     "new": "Lịch mới",
@@ -1130,7 +1145,6 @@
   },
   "notifications": {
     "title": "Thông báo",
-    "hint": "Ứng dụng thông báo những gì và ở đâu.",
     "tabSystem": "Thông báo",
     "tabInApp": "Trong ứng dụng",
     "budgetNear": "Ngân hàng gần hết",
@@ -1147,7 +1161,23 @@
     "draftsBody": "Hãy điền nốt những bản nháp đang chờ.",
     "systemHint": "Gửi qua Android, xuất hiện khi ứng dụng đóng.",
     "inAppHint": "Hiển thị dạng thông báo nổi khi ứng dụng đang mở.",
-    "permission": "Chưa yêu cầu quyền từ Android — quyền sẽ được hỏi khi có thông báo đầu tiên."
+    "permission": "Thông báo đang tắt trong Android.",
+    "scheduleTitle": "Lịch",
+    "everyDays": "Mỗi N ngày",
+    "atTime": "Lúc",
+    "daysBefore": "Trước bao nhiêu ngày",
+    "allow": "Cho phép",
+    "bankWrote": "Từ ngân hàng",
+    "bankWroteHint": "Khi đồng bộ mang về giao dịch mới.",
+    "channelLimits": "Giới hạn",
+    "channelLimitsHint": "Ngân sách bạn đã vượt qua.",
+    "channelReminders": "Nhắc nhở",
+    "channelRemindersHint": "Khoản phải trả, bản nháp, két sắp đóng.",
+    "channelSync": "Đồng bộ",
+    "channelSyncHint": "Những gì ngân hàng tự ghi vào sổ.",
+    "confirmations": "Hiện xác nhận trong ứng dụng",
+    "confirmationsHint": "Lỗi luôn được hiện.",
+    "general": "Chung"
   },
   "notices": {
     "title": "Thông báo ngân hàng",
@@ -1163,7 +1193,9 @@
     "noApps": "Không có ứng dụng ngân hàng nào được hỗ trợ được cài đặt",
     "custom": "Tùy chỉnh",
     "clearAll": "Xóa tất cả thông báo",
-    "cleared": "Đã xóa thông báo"
+    "cleared": "Đã xóa thông báo",
+    "autoDraft": "Tự tạo bản nháp",
+    "autoDraftHint": "Thông báo từ ứng dụng đã liên kết trở thành bản nháp."
   },
   "cashFlow": {
     "title": "Dòng tiền",

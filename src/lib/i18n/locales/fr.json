@@ -29,7 +29,6 @@
     "notImplemented": "Pas encore fait",
     "viewTransactions": "Voir ses opérations",
     "selectAll": "Tout sélectionner",
-    "leaveAgain": "Encore une fois pour fermer l'app",
     "showAll": "Tout afficher",
     "clear": "Effacer"
   },
@@ -182,7 +181,9 @@
     "splitParts_other": "{{count}} parties",
     "leaveTitle": "Garder ce qui est commencé ?",
     "leaveHint": "Vous ne l’avez pas encore enregistré.",
-    "leaveDraft": "Enregistrer en brouillon"
+    "leaveDraft": "Enregistrer en brouillon",
+    "acceptChosen": "Confirmer",
+    "acceptedChosen": "Brouillons confirmés"
   },
   "accounts": {
     "title": "Comptes",
@@ -425,7 +426,11 @@
     "loadAccounts": "Charger les comptes",
     "banksTab": "Banques",
     "cryptosTab": "Cryptos",
-    "draftFirst": "Enregistrer en brouillon"
+    "draftFirst": "Enregistrer en brouillon",
+    "wroteTitle": "Du nouveau de la banque",
+    "wroteBody_one": "{{count}} opération en attente",
+    "wroteBody_many": "{{count}} d’opérations en attente",
+    "wroteBody_other": "{{count}} opérations en attente"
   },
   "appearance": {
     "empty": "Suit le thème du système",
@@ -441,7 +446,8 @@
     "theme": {
       "system": "Suivre le système",
       "light": "Clair",
-      "dark": "Sombre"
+      "dark": "Sombre",
+      "schedule": "Selon un horaire"
     },
     "accent": "Couleur d’accent",
     "accents": {
@@ -541,7 +547,10 @@
     },
     "moneyColors": "Couleurs des montants",
     "moneyColorsHint": "Revenus, dépenses et virements. Chacun peut garder la couleur de la palette.",
-    "moneyColorDefault": "Couleur de la palette"
+    "moneyColorDefault": "Couleur de la palette",
+    "lightDay": "Jour",
+    "lightFrom": "De",
+    "lightTo": "À"
   },
   "ai": {
     "view": {
@@ -671,7 +680,13 @@
     "autoUnlock": "Déverrouiller dès que le code est complet",
     "autoUnlockHint": "Sans cela, le code est vérifié quand vous appuyez sur Se connecter.",
     "logIn": "Se connecter",
-    "pinPrompt": "Saisissez votre code pour entrer"
+    "pinPrompt": "Saisissez votre code pour entrer",
+    "lockAfterTitle": "Verrouiller après",
+    "lockAtOnce": "Immédiatement",
+    "lockAfterHalfMinute": "30 secondes",
+    "lockAfterMinute": "1 minute",
+    "lockAfterFiveMinutes": "5 minutes",
+    "lockAfterQuarterHour": "15 minutes"
   },
   "settings": {
     "title": "Réglages",
@@ -1075,7 +1090,9 @@
     "usage_other": "dans {{count}} opérations",
     "orderMost": "Les plus utilisés",
     "orderLeast": "Les moins utilisés",
-    "orderName": "De A à Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Au moins autant"
   },
   "recurring": {
     "new": "Nouvelle planification",
@@ -1154,7 +1171,6 @@
   },
   "notifications": {
     "title": "Notifications",
-    "hint": "Ce que l'application vous indique, et où.",
     "tabSystem": "Notifications",
     "tabInApp": "Dans l'application",
     "budgetNear": "Budget presque épuisé",
@@ -1171,7 +1187,23 @@
     "draftsBody": "Complétez les brouillons en attente.",
     "systemHint": "Envoyé par Android, arrive application fermée.",
     "inAppHint": "Affiché sous forme de notification toast application ouverte.",
-    "permission": "L'autorisation n'a pas encore été demandée à Android — elle le sera lors du premier envoi."
+    "permission": "Les notifications sont désactivées dans Android.",
+    "scheduleTitle": "Planification",
+    "everyDays": "Tous les N jours",
+    "atTime": "À",
+    "daysBefore": "Jours avant",
+    "allow": "Autoriser",
+    "bankWrote": "De la banque",
+    "bankWroteHint": "Quand une synchronisation ramène de nouvelles opérations.",
+    "channelLimits": "Limites",
+    "channelLimitsHint": "Un budget que vous avez déjà dépassé.",
+    "channelReminders": "Rappels",
+    "channelRemindersHint": "Paiements, brouillons, un coffre bientôt fermé.",
+    "channelSync": "Synchronisation",
+    "channelSyncHint": "Ce que la banque a inscrit au livre elle-même.",
+    "confirmations": "Afficher les confirmations dans l'app",
+    "confirmationsHint": "Les erreurs sont toujours affichées.",
+    "general": "Général"
   },
   "notices": {
     "title": "Notifications bancaires",
@@ -1187,7 +1219,9 @@
     "noApps": "Aucune des banques prises en charge n'est installée",
     "custom": "Personnalisé",
     "clearAll": "Effacer toutes les notifications",
-    "cleared": "Notifications effacées"
+    "cleared": "Notifications effacées",
+    "autoDraft": "Créer un brouillon tout seul",
+    "autoDraftHint": "Une alerte d'une app liée devient un brouillon."
   },
   "cashFlow": {
     "title": "Flux de trésorerie",

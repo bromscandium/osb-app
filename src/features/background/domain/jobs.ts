@@ -6,6 +6,7 @@ export const backgroundJobs = [
   'rates',
   'backups',
   'connections',
+  'notices',
 ] as const;
 
 export const rhythmUnits = ['hour', 'day', 'week'] as const;
@@ -99,6 +100,7 @@ export interface BackgroundDuties {
   budgets: boolean;
   rates: boolean;
   connections: boolean;
+  notices: boolean;
 }
 
 export const anyDuty = (duties: BackgroundDuties): boolean =>

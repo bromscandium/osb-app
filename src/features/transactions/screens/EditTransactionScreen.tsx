@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, View } from 'react-native';
+import { View } from 'react-native';
 import type { ScrollView } from 'react-native';
 
 import { Loader } from '@/components/feedback/Loader';
@@ -30,6 +30,7 @@ import {
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
+import { heldRow } from '@/features/transactions/domain/held-row';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
@@ -46,6 +47,7 @@ import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
+import { useBackPress } from '@/features/navigation/hooks/useBackPress';
 import { useAttachments } from '@/features/attachments/hooks/useAttachments';
 import {
   appliedRate,
@@ -78,18 +80,14 @@ const EditTransactionScreen = () => {
     else router.back();
   }, [dirty, router]);
 
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener(
-      'hardwareBackPress',
-      () => {
-        tryLeaving();
+  useBackPress(
+    () => {
+      tryLeaving();
 
-        return true;
-      },
-    );
-
-    return () => subscription.remove();
-  }, [tryLeaving]);
+      return true;
+    },
+    () => dirty,
+  );
   const { i18n } = useTranslation();
   const { data: allAccounts } = useLiveQuery(accountListQuery());
   const { data: allCategories } = useLiveQuery(categoryListQuery());
@@ -123,6 +121,8 @@ const EditTransactionScreen = () => {
     () => transactionQuery(id),
     ['transactions'],
     [id],
+    true,
+    heldRow(id),
   );
   const data = rows?.[0] ?? null;
   const groupId = data?.splitGroupId ?? null;
@@ -195,7 +195,7 @@ const EditTransactionScreen = () => {
           <IconButton
             icon="Check"
             label={t('common.save')}
-            tone={theme.primary}
+            tone={theme.income}
             size={22}
             onPress={() => void submitRef.current?.()}
           />
@@ -231,6 +231,10 @@ const EditTransactionScreen = () => {
       <TransactionForm
         past={past ?? []}
         onDirtyChange={setDirty}
+        onSaved={() => {
+          toast(t('transactions.updated'), 'success');
+          router.dismissTo('/');
+        }}
         bindSubmit={(run) => {
           submitRef.current = run;
         }}
@@ -254,6 +258,7 @@ const EditTransactionScreen = () => {
           payeeName: data.payeeName ?? '',
           note: data.note ?? '',
           counted: data.counted,
+          negative: data.amount < 0,
           rate:
             data.accountAmount === null || data.accountAmount === data.amount
               ? ''
@@ -322,8 +327,6 @@ const EditTransactionScreen = () => {
             );
 
           await watchBudgets();
-          toast(t('transactions.updated'), 'success');
-          router.back();
         }}
         onSubmit={async (values, payeeName, status) => {
           await updateTransaction(
@@ -336,8 +339,6 @@ const EditTransactionScreen = () => {
           );
           await watchBudgets();
           await setTransactionTags(data.id, tagIds);
-          toast(t('transactions.updated'), 'success');
-          router.back();
         }}
       />
     </Screen>

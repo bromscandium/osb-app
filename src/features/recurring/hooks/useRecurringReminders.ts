@@ -3,9 +3,12 @@ import { useTranslation } from 'react-i18next';
 
 import { useNoticePrefs } from '@/features/notifications/hooks/useNoticePrefs';
 import { cancelNotice, scheduleNotice } from '@/lib/notify/local';
+import { channelFor } from '@/features/notifications/domain/channels';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
-import { heldIds, remindersFor } from '../domain/reminders';
+import { heldIds, remindAt, remindersFor } from '../domain/reminders';
+import { loadNoticeSchedule } from '@/features/notifications/domain/prefs';
+import { aheadOf, timingOf } from '@/features/notifications/domain/schedule';
 
 const HELD = 'recurring.reminderIds';
 
@@ -30,7 +33,13 @@ export const useRecurringReminders = (): (() => Promise<void>) => {
 
     const kept: Record<string, string> = {};
 
-    for (const reminder of remindersFor(rows, new Date())) {
+    const timing = timingOf(await loadNoticeSchedule(), 'recurringDue');
+
+    for (const reminder of remindersFor(
+      rows,
+      new Date(),
+      (nextRunAt) => aheadOf(nextRunAt, timing) ?? remindAt(nextRunAt),
+    )) {
       const row = rows.find((entry) => entry.id === reminder.id);
       if (!row) continue;
 
@@ -44,6 +53,7 @@ export const useRecurringReminders = (): (() => Promise<void>) => {
           }),
         },
         new Date(reminder.at),
+        channelFor('recurringDue'),
       );
 
       if (id) kept[reminder.id] = id;

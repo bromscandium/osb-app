@@ -29,7 +29,6 @@
     "notImplemented": "Henüz yapılmadı",
     "viewTransactions": "İşlemlerini gör",
     "selectAll": "Tümünü seç",
-    "leaveAgain": "Uygulamayı kapatmak için tekrar",
     "showAll": "Tümünü göster",
     "clear": "Temizle"
   },
@@ -180,7 +179,9 @@
     "splitParts_other": "{{count}} parça",
     "leaveTitle": "Başladığın şey kalsın mı?",
     "leaveHint": "Bunu henüz kaydetmedin.",
-    "leaveDraft": "Taslak olarak kaydet"
+    "leaveDraft": "Taslak olarak kaydet",
+    "acceptChosen": "Onayla",
+    "acceptedChosen": "Taslaklar onaylandı"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -420,7 +421,10 @@
     "loadAccounts": "Hesapları yükle",
     "banksTab": "Bankalar",
     "cryptosTab": "Kriptolar",
-    "draftFirst": "Taslak olarak kaydet"
+    "draftFirst": "Taslak olarak kaydet",
+    "wroteTitle": "Bankadan yeni",
+    "wroteBody_one": "{{count}} işlem bekliyor",
+    "wroteBody_other": "{{count}} işlem bekliyor"
   },
   "appearance": {
     "empty": "Sistem temasını izler",
@@ -436,7 +440,8 @@
     "theme": {
       "system": "Sistemi izle",
       "light": "Açık",
-      "dark": "Koyu"
+      "dark": "Koyu",
+      "schedule": "Zamanlamaya göre"
     },
     "accent": "Vurgu rengi",
     "accents": {
@@ -536,7 +541,10 @@
     },
     "moneyColors": "Tutar renkleri",
     "moneyColorsHint": "Gelir, gider ve transferler. Herhangi biri palet renginde kalabilir.",
-    "moneyColorDefault": "Palet rengi"
+    "moneyColorDefault": "Palet rengi",
+    "lightDay": "Gündüz",
+    "lightFrom": "Başlangıç",
+    "lightTo": "Bitiş"
   },
   "ai": {
     "view": {
@@ -662,7 +670,13 @@
     "autoUnlock": "PIN tamamlanınca hemen aç",
     "autoUnlockHint": "Bu kapalıyken PIN, Giriş yap düğmesine basınca doğrulanır.",
     "logIn": "Giriş yap",
-    "pinPrompt": "Girmek için PIN’ini yaz"
+    "pinPrompt": "Girmek için PIN’ini yaz",
+    "lockAfterTitle": "Şu süre sonra kilitle",
+    "lockAtOnce": "Hemen",
+    "lockAfterHalfMinute": "30 saniye",
+    "lockAfterMinute": "1 dakika",
+    "lockAfterFiveMinutes": "5 dakika",
+    "lockAfterQuarterHour": "15 dakika"
   },
   "settings": {
     "title": "Ayarlar",
@@ -1064,7 +1078,9 @@
     "usage_other": "{{count}} işlemde",
     "orderMost": "En çok kullanılan",
     "orderLeast": "En az kullanılan",
-    "orderName": "A'dan Z'ye"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "En az bu kadar"
   },
   "recurring": {
     "new": "Yeni program",
@@ -1142,7 +1158,6 @@
   },
   "notifications": {
     "title": "Bildirimler",
-    "hint": "Uygulamanın size bildirdikleri ve bildirim yerleri.",
     "tabSystem": "Bildirimler",
     "tabInApp": "Uygulama içinde",
     "budgetNear": "Bütçe tükenmek üzere",
@@ -1159,7 +1174,23 @@
     "draftsBody": "Bekleyen taslakları doldurun.",
     "systemHint": "Android tarafından gönderilir, uygulama kapalıyken gelir.",
     "inAppHint": "Uygulama açıkken bildirim olarak gösterilir.",
-    "permission": "Android'den henüz izin istenmedi; ilk bildirim gönderildiğinde istenecektir."
+    "permission": "Bildirimler Android’de kapalı.",
+    "scheduleTitle": "Zamanlama",
+    "everyDays": "Her N günde",
+    "atTime": "Saat",
+    "daysBefore": "Kaç gün önce",
+    "allow": "İzin ver",
+    "bankWrote": "Bankadan",
+    "bankWroteHint": "Bir eşitleme yeni işlemler getirdiğinde.",
+    "channelLimits": "Limitler",
+    "channelLimitsHint": "Zaten aştığınız bir bütçe.",
+    "channelReminders": "Hatırlatmalar",
+    "channelRemindersHint": "Ödemeler, taslaklar, kapanmak üzere olan kasa.",
+    "channelSync": "Eşitleme",
+    "channelSyncHint": "Bankanın deftere kendi yazdıkları.",
+    "confirmations": "Onayları uygulamada göster",
+    "confirmationsHint": "Hatalar her zaman gösterilir.",
+    "general": "Genel"
   },
   "notices": {
     "title": "Banka bildirimleri",
@@ -1175,7 +1206,9 @@
     "noApps": "Okuduğumuz bankalardan hiçbiri yüklü değil",
     "custom": "Özel",
     "clearAll": "Tüm bildirimleri temizle",
-    "cleared": "Bildirimler temizlendi"
+    "cleared": "Bildirimler temizlendi",
+    "autoDraft": "Taslağı kendi oluştursun",
+    "autoDraftHint": "Bağlı bir uygulamanın bildirimi taslak işleme dönüşür."
   },
   "cashFlow": {
     "title": "Nakit akışı",

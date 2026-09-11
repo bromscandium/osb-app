@@ -10,6 +10,7 @@ import { formatUnsigned, type Micros } from '@/lib/money';
 
 export interface TransactionFace {
   type: TransactionType;
+  draft?: boolean;
   title: string;
   categoryName?: string | null;
   categoryIcon?: string | null;
@@ -73,6 +74,7 @@ export const TransactionCard = ({ face, locale, badge }: Props) => {
         <View className="items-end">
           <TransactionAmount
             type={face.type}
+            draft={face.draft === true}
             amount={face.amount}
             currency={face.currency}
             locale={locale}

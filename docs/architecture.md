@@ -224,10 +224,11 @@ Push requires a `NotificationListenerService`, which is a native Android
 service. In this project it is a small Expo native module:
 
 ```
-modules/bank-notifications/
-├─ android/…/BankNotificationsModule.kt   ← bridge surface
-├─ android/…/NotificationListener.kt      ← the service
-└─ index.ts                               ← typed facade
+modules/osb-notices/
+├─ android/…/OsbNoticesModule.kt   ← bridge surface
+├─ android/…/NoticeListener.kt     ← the service
+├─ android/…/NoticeStore.kt        ← the caught-notice buffer
+└─ index.ts                        ← typed facade
 ```
 
 The Kotlin side is deliberately minimal: it emits the raw notification
@@ -242,6 +243,21 @@ providers requires a real build (`bun run build:apk`), installed once.
 **SMS parsing is not implemented and will not be.** Expo exposes no SMS
 reading API, and Google Play restricts SMS permissions to apps registered as
 the default SMS handler. The path is closed regardless of effort.
+
+A bank notification is far less regular than it first appears. Neither
+monobank nor PrivatBank writes a verb — no "Оплата", no "Payment". The
+direction is carried by the sign, the card by a mask such as `5*00`, and the
+figures that are not the amount (`Бал.`, `Кешбек`, `Комісія`, `Кред. лiмiт`)
+sit in the same line.
+
+One reader in `src/lib/providers/notices/read.ts` handles every bank: it takes
+the sign, the figure with its symbol or code, a second figure in brackets as
+the amount in the account currency, the card mask, and throws away whatever
+follows a balance word. `banks.ts` holds only the package list and a default
+currency per institution — no bank has patterns of its own.
+
+Every fixture under `tests/unit/providers/` is a notification caught on a
+device. A rule nobody has seen fire is a rule nobody can trust.
 
 ### Sequencing
 

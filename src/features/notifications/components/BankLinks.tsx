@@ -20,7 +20,7 @@ import {
   unlinkNotices,
 } from '@/features/notifications/domain/catcher';
 import {
-  accountFor,
+  linksFor,
   type NoticeLink,
 } from '@/features/notifications/domain/links';
 import {
@@ -28,7 +28,9 @@ import {
   institutions,
   type Holding,
 } from '@/features/banks/domain/institutions';
-import { noticeTemplates } from '@/lib/providers/notices/templates';
+import { noticeBanks } from '@/lib/providers/notices/banks';
+import { ToggleRow } from '@/components/rows/ToggleRow';
+import { useAutoDraft } from '@/features/notifications/hooks/useAutoDraft';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveQuery } from '@/lib/db/live';
@@ -36,7 +38,7 @@ import { useLiveQuery } from '@/lib/db/live';
 const NONE = '#none';
 
 const institutionFor = (packageName: string): string | null =>
-  noticeTemplates.find((template) => template.packages.includes(packageName))
+  noticeBanks.find((template) => template.packages.includes(packageName))
     ?.institutionId ?? null;
 
 interface Kind {
@@ -57,6 +59,7 @@ export const BankLinks = () => {
   const [picking, setPicking] = useState<string | null>(null);
   const [own, setOwn] = useState<string[]>([]);
   const [holds, setHolds] = useState<Holding>('bank');
+  const [autoDraft, setAutoDraft] = useAutoDraft();
   const { data: accounts } = useLiveQuery(accountListQuery());
 
   const look = useCallback(() => {
@@ -102,6 +105,15 @@ export const BankLinks = () => {
       return;
     }
 
+    const already = linksFor(links, picking).some(
+      (one) => one.accountId === accountId,
+    );
+
+    if (already) {
+      void unlinkNotices(picking, null, accountId).then(done);
+      return;
+    }
+
     void linkNotices({ packageName: picking, card: null, accountId }).then(
       done,
     );
@@ -109,6 +121,13 @@ export const BankLinks = () => {
 
   return (
     <Section title={t('notices.apps')}>
+      <ToggleRow
+        label={t('notices.autoDraft')}
+        hint={t('notices.autoDraftHint')}
+        value={autoDraft}
+        onValueChange={(value) => void setAutoDraft(value)}
+      />
+
       {there.length > 1 ? (
         <Segmented
           value={showing}
@@ -127,7 +146,10 @@ export const BankLinks = () => {
           {mine.map((packageName, at) => {
             const id = institutionFor(packageName);
             const bank = institutions.find((one) => one.id === id) ?? null;
-            const linked = named(accountFor(links, packageName, null));
+            const linked = linksFor(links, packageName)
+              .map((one) => named(one.accountId))
+              .filter(Boolean)
+              .join(' · ');
 
             return (
               <SelectRow
@@ -143,7 +165,7 @@ export const BankLinks = () => {
                     size={32}
                   />
                 }
-                trailing={linked}
+                trailing={linked.length > 0 ? linked : null}
                 tag={own.includes(packageName) ? t('notices.custom') : null}
                 divided={at < mine.length - 1}
                 action={
@@ -188,7 +210,7 @@ export const BankLinks = () => {
               })),
           },
         ]}
-        value={picking ? accountFor(links, picking, null) : null}
+        value={null}
         fallbackIcon="Wallet"
         searchPlaceholder={t('common.search')}
         onChange={pick}

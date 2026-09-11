@@ -29,7 +29,6 @@
     "notImplemented": "Ще не зроблено",
     "viewTransactions": "Переглянути транзакції",
     "selectAll": "Обрати всі",
-    "leaveAgain": "Ще раз, щоб закрити застосунок",
     "showAll": "Показати всі",
     "clear": "Очистити"
   },
@@ -184,7 +183,9 @@
     "splitParts_other": "{{count}} частини",
     "leaveTitle": "Зберегти почате?",
     "leaveHint": "Ви ще не зберегли цю транзакцію.",
-    "leaveDraft": "Зберегти чернеткою"
+    "leaveDraft": "Зберегти чернеткою",
+    "acceptChosen": "Підтвердити",
+    "acceptedChosen": "Чернетки підтверджено"
   },
   "accounts": {
     "title": "Рахунки",
@@ -430,7 +431,12 @@
     "loadAccounts": "Завантажити рахунки",
     "banksTab": "Банки",
     "cryptosTab": "Криптовалюти",
-    "draftFirst": "Зберігати чернеткою"
+    "draftFirst": "Зберігати чернеткою",
+    "wroteTitle": "Нове з банку",
+    "wroteBody_one": "Чекає {{count}} операція",
+    "wroteBody_few": "Чекають {{count}} операції",
+    "wroteBody_many": "Чекає {{count}} операцій",
+    "wroteBody_other": "Чекає {{count}} операції"
   },
   "appearance": {
     "empty": "Слідує темі системи",
@@ -446,7 +452,8 @@
     "theme": {
       "system": "Як у системі",
       "light": "Світла",
-      "dark": "Темна"
+      "dark": "Темна",
+      "schedule": "За розкладом"
     },
     "accent": "Акцентний колір",
     "accents": {
@@ -546,7 +553,10 @@
     },
     "moneyColors": "Кольори сум",
     "moneyColorsHint": "Доходи, витрати й перекази. Будь-який можна лишити на кольорі палітри.",
-    "moneyColorDefault": "Колір палітри"
+    "moneyColorDefault": "Колір палітри",
+    "lightDay": "Світла доба",
+    "lightFrom": "Від",
+    "lightTo": "До"
   },
   "ai": {
     "view": {
@@ -677,10 +687,16 @@
     "backupSealingHint": "Питати пароль щоразу, коли робиш копію. Без цього копія лежить відкритою.",
     "checking": "Перевіряю…",
     "secretSaved": "Блокування увімкнено",
-    "autoUnlock": "Розблоковувати щойно ПІН введено",
-    "autoUnlockHint": "Без цього ПІН перевіряється після натискання «Увійти».",
+    "autoUnlock": "Входити одразу після останньої цифри",
+    "autoUnlockHint": "Без цього код перевіряється після натискання «Увійти», і його ще можна виправити.",
     "logIn": "Увійти",
-    "pinPrompt": "Введіть ваш пінкод для входу"
+    "pinPrompt": "Введіть ваш пінкод для входу",
+    "lockAfterTitle": "Блокувати через",
+    "lockAtOnce": "Одразу",
+    "lockAfterHalfMinute": "30 секунд",
+    "lockAfterMinute": "1 хвилину",
+    "lockAfterFiveMinutes": "5 хвилин",
+    "lockAfterQuarterHour": "15 хвилин"
   },
   "settings": {
     "title": "Налаштування",
@@ -1086,7 +1102,9 @@
     "usage_other": "у {{count}} транзакції",
     "orderMost": "Найчастіші",
     "orderLeast": "Найрідші",
-    "orderName": "За абеткою"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Не менше ніж"
   },
   "recurring": {
     "new": "Новий графік",
@@ -1166,7 +1184,6 @@
   },
   "notifications": {
     "title": "Сповіщення",
-    "hint": "Що застосунок каже і куди.",
     "tabSystem": "Сповіщення",
     "tabInApp": "У застосунку",
     "budgetNear": "Бюджет майже витрачено",
@@ -1183,7 +1200,23 @@
     "draftsBody": "Заповніть чернетки, які чекають.",
     "systemHint": "Надсилає Android, приходить із закритим застосунком.",
     "inAppHint": "Показується тостом, поки застосунок відкритий.",
-    "permission": "Дозволу в Android ще не питали — його спитають першого разу, коли щось надсилатиметься."
+    "permission": "Сповіщення вимкнені в Android.",
+    "scheduleTitle": "Розклад",
+    "everyDays": "Кожні N днів",
+    "atTime": "О годині",
+    "daysBefore": "За скільки днів",
+    "allow": "Дозволити",
+    "bankWrote": "З банку",
+    "bankWroteHint": "Коли синхронізація приносить нові операції.",
+    "channelLimits": "Ліміти",
+    "channelLimitsHint": "Бюджет, який уже перевищено.",
+    "channelReminders": "Нагадування",
+    "channelRemindersHint": "Платежі, чернетки, сховище, що незабаром закриється.",
+    "channelSync": "Синхронізація",
+    "channelSyncHint": "Що банк записав до книги сам.",
+    "confirmations": "Показувати підтвердження в застосунку",
+    "confirmationsHint": "Помилки показуються завжди.",
+    "general": "Загальні"
   },
   "notices": {
     "title": "Сповіщення банків",
@@ -1199,7 +1232,9 @@
     "noApps": "Жоден із підтримуваних банків не встановлено",
     "custom": "Власний",
     "clearAll": "Очистити всі сповіщення",
-    "cleared": "Сповіщення очищено"
+    "cleared": "Сповіщення очищено",
+    "autoDraft": "Створювати чернетку самому",
+    "autoDraftHint": "Сповіщення від привʼязаного застосунку стає чернеткою транзакції."
   },
   "cashFlow": {
     "title": "Грошовий потік",

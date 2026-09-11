@@ -26,13 +26,38 @@ import {
   type SurfaceMode,
 } from '@/lib/theme/palettes';
 import { clampFontScale } from '@/lib/theme/typography';
+import {
+  DEFAULT_LIGHT_WINDOW,
+  readMinutes,
+} from '@/features/appearance/domain/theme-schedule';
 import { oneOf } from './persisted';
 
-export const themeModes = ['system', 'light', 'dark'] as const;
+const SETTLE_MS = 250;
+
+const pending = new Map<string, ReturnType<typeof setTimeout>>();
+
+const keepLater = (key: string, value: string): Promise<void> => {
+  const held = pending.get(key);
+  if (held) clearTimeout(held);
+
+  pending.set(
+    key,
+    setTimeout(() => {
+      pending.delete(key);
+      void writeSetting(key, value);
+    }, SETTLE_MS),
+  );
+
+  return Promise.resolve();
+};
+
+export const themeModes = ['system', 'light', 'dark', 'schedule'] as const;
 export type ThemeMode = (typeof themeModes)[number];
 
 const KEYS = {
   themeMode: 'preferences.themeMode',
+  lightFrom: 'preferences.lightFrom',
+  lightTo: 'preferences.lightTo',
   fontScale: 'preferences.fontScale',
   useSystemFontScale: 'preferences.useSystemFontScale',
   accent: 'preferences.accent',
@@ -49,6 +74,8 @@ const KEYS = {
 interface AppearanceState {
   hydrated: boolean;
   themeMode: ThemeMode;
+  lightFrom: number;
+  lightTo: number;
   fontScale: number;
   useSystemFontScale: boolean;
   accent: AccentName;
@@ -62,6 +89,7 @@ interface AppearanceState {
   moneyColors: MoneyColors;
   hydrate: () => Promise<void>;
   setThemeMode: (mode: ThemeMode) => Promise<void>;
+  setLightWindow: (from: number, to: number) => Promise<void>;
   setFontScale: (scale: number) => Promise<void>;
   setUseSystemFontScale: (value: boolean) => Promise<void>;
   setAccent: (accent: AccentName) => Promise<void>;
@@ -77,6 +105,8 @@ interface AppearanceState {
 export const useAppearanceStore = create<AppearanceState>((set) => ({
   hydrated: false,
   themeMode: 'system',
+  lightFrom: DEFAULT_LIGHT_WINDOW.from,
+  lightTo: DEFAULT_LIGHT_WINDOW.to,
   fontScale: 1,
   useSystemFontScale: true,
   accent: 'teal',
@@ -102,6 +132,8 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
       customLightness,
       customHue,
       appIcon,
+      lightFrom,
+      lightTo,
       ...money
     ] = await Promise.all([
       readSetting(KEYS.themeMode),
@@ -115,6 +147,8 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
       readSetting(KEYS.customLightness),
       readSetting(KEYS.customHue),
       readSetting(KEYS.appIcon),
+      readSetting(KEYS.lightFrom),
+      readSetting(KEYS.lightTo),
       ...moneyRoles.map((role) => readSetting(`${KEYS.moneyColor}.${role}`)),
     ]);
 
@@ -133,6 +167,8 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
         ? normaliseHue(Number(customHue))
         : DEFAULT_CUSTOM_HUE,
       appIcon: oneOf(appIconNames, appIcon, 'default'),
+      lightFrom: readMinutes(lightFrom, DEFAULT_LIGHT_WINDOW.from),
+      lightTo: readMinutes(lightTo, DEFAULT_LIGHT_WINDOW.to),
       moneyColors: Object.fromEntries(
         moneyRoles.map((role, index) => [role, asMoneyColor(money[index])]),
       ) as MoneyColors,
@@ -144,10 +180,16 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
     await writeSetting(KEYS.themeMode, themeMode);
   },
 
+  setLightWindow: async (lightFrom, lightTo) => {
+    set({ lightFrom, lightTo });
+    await writeSetting(KEYS.lightFrom, String(lightFrom));
+    await writeSetting(KEYS.lightTo, String(lightTo));
+  },
+
   setFontScale: async (scale) => {
     const fontScale = clampFontScale(scale);
     set({ fontScale });
-    await writeSetting(KEYS.fontScale, String(fontScale));
+    await keepLater(KEYS.fontScale, String(fontScale));
   },
 
   setUseSystemFontScale: async (useSystemFontScale) => {

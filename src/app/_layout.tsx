@@ -9,12 +9,14 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { Loader } from '@/components/feedback/Loader';
+import { LanguageSwap } from '@/components/overlays/LanguageSwap';
 import { Text } from '@/components/ui/Text';
 import { useAppBootstrap } from '@/hooks/useAppBootstrap';
-import { useResolvedScheme, useTheme } from '@/lib/theme';
+import { useResolvedScheme } from '@/lib/theme';
 import { AppProviders } from '@/providers/AppProviders';
 import { LAYOUT } from '@/config/spacing';
 import { SCREEN_GESTURE } from '@/config/navigation';
+import { useSystemBack } from '@/features/navigation/hooks/useSystemBack';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -43,8 +45,9 @@ const Starting = () => (
 
 const RootLayout = () => {
   const scheme = useResolvedScheme();
-  const palette = useTheme();
   const { ready, error } = useAppBootstrap();
+
+  useSystemBack();
 
   return (
     <AppProviders>
@@ -59,13 +62,16 @@ const RootLayout = () => {
           screenOptions={{
             headerShown: false,
             ...SCREEN_GESTURE,
-            contentStyle: { backgroundColor: palette.background },
+            contentStyle: { backgroundColor: 'transparent' },
           }}
         >
-          <Stack.Screen name="(main)" />
+          <Stack.Screen name="(main)" options={{ gestureEnabled: false }} />
           <Stack.Screen
             name="(modal)/quick-add"
-            options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+            options={{
+              presentation: 'modal',
+              animation: 'slide_from_bottom',
+            }}
           />
           <Stack.Screen
             name="(auth)/lock"
@@ -73,6 +79,8 @@ const RootLayout = () => {
           />
         </Stack>
       )}
+
+      <LanguageSwap />
     </AppProviders>
   );
 };

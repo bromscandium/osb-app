@@ -1,4 +1,9 @@
 const WORDS = new Set([
+  '1 minute',
+  '5 minutes',
+  '15 minutes',
+  'A–Z',
+  'Z–A',
   'Account',
   'Achromatopsia',
   'AI',
@@ -13,6 +18,7 @@ const WORDS = new Set([
   'Banking',
   'Binance',
   'Bluecoins',
+  'Limits',
   'Budgets',
   'Calendar',
   'Card',

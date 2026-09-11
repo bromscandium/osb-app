@@ -29,7 +29,6 @@
     "notImplemented": "还没做",
     "viewTransactions": "查看相关交易",
     "selectAll": "全选",
-    "leaveAgain": "再按一次关闭应用",
     "showAll": "显示全部",
     "clear": "清除"
   },
@@ -178,7 +177,9 @@
     "splitParts_other": "{{count}} 笔拆分",
     "leaveTitle": "保留已经填的内容吗？",
     "leaveHint": "你还没有保存。",
-    "leaveDraft": "保存为草稿"
+    "leaveDraft": "保存为草稿",
+    "acceptChosen": "确认",
+    "acceptedChosen": "草稿已确认"
   },
   "accounts": {
     "title": "账户",
@@ -415,7 +416,9 @@
     "loadAccounts": "加载账户",
     "banksTab": "银行",
     "cryptosTab": "加密货币",
-    "draftFirst": "保存为草稿"
+    "draftFirst": "保存为草稿",
+    "wroteTitle": "银行有新交易",
+    "wroteBody_other": "{{count}} 笔交易待处理"
   },
   "appearance": {
     "empty": "跟随系统主题",
@@ -431,7 +434,8 @@
     "theme": {
       "system": "跟随系统",
       "light": "浅色",
-      "dark": "深色"
+      "dark": "深色",
+      "schedule": "按时间表"
     },
     "accent": "强调色",
     "accents": {
@@ -531,7 +535,10 @@
     },
     "moneyColors": "金额颜色",
     "moneyColorsHint": "收入、支出和转账。任意一项都可以保留调色板的颜色。",
-    "moneyColorDefault": "调色板颜色"
+    "moneyColorDefault": "调色板颜色",
+    "lightDay": "白天",
+    "lightFrom": "开始",
+    "lightTo": "结束"
   },
   "ai": {
     "view": {
@@ -653,7 +660,13 @@
     "autoUnlock": "输入完 PIN 立即解锁",
     "autoUnlockHint": "关闭后，PIN 会在你点击登录时校验。",
     "logIn": "登录",
-    "pinPrompt": "输入 PIN 码进入"
+    "pinPrompt": "输入 PIN 码进入",
+    "lockAfterTitle": "多久后锁定",
+    "lockAtOnce": "立即",
+    "lockAfterHalfMinute": "30 秒",
+    "lockAfterMinute": "1 分钟",
+    "lockAfterFiveMinutes": "5 分钟",
+    "lockAfterQuarterHour": "15 分钟"
   },
   "settings": {
     "title": "设置",
@@ -1053,7 +1066,9 @@
     "usage_other": "在 {{count}} 笔交易中",
     "orderMost": "最常用",
     "orderLeast": "最少用",
-    "orderName": "按字母"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "至少这么多"
   },
   "recurring": {
     "new": "新建计划",
@@ -1130,7 +1145,6 @@
   },
   "notifications": {
     "title": "通知",
-    "hint": "应用发送通知的内容和位置。",
     "tabSystem": "通知",
     "tabInApp": "应用内",
     "budgetNear": "预算即将用尽",
@@ -1147,7 +1161,23 @@
     "draftsBody": "把等着的草稿填完。",
     "systemHint": "由 Android 发送，应用关闭时也会送达。",
     "inAppHint": "应用打开时以浮动提示显示。",
-    "permission": "尚未请求 Android 权限——首次发送通知时将会请求。"
+    "permission": "Android 中已关闭通知。",
+    "scheduleTitle": "计划",
+    "everyDays": "每 N 天",
+    "atTime": "时间",
+    "daysBefore": "提前几天",
+    "allow": "允许",
+    "bankWrote": "来自银行",
+    "bankWroteHint": "同步带回新交易时。",
+    "channelLimits": "限额",
+    "channelLimitsHint": "你已经超出的预算。",
+    "channelReminders": "提醒",
+    "channelRemindersHint": "待付款项、草稿、即将关闭的保险库。",
+    "channelSync": "同步",
+    "channelSyncHint": "银行自行写入账本的内容。",
+    "confirmations": "在应用内显示确认",
+    "confirmationsHint": "错误始终显示。",
+    "general": "通用"
   },
   "notices": {
     "title": "银行通知",
@@ -1163,7 +1193,9 @@
     "noApps": "未安装我们支持的银行应用",
     "custom": "自定义",
     "clearAll": "清除所有通知",
-    "cleared": "通知已清除"
+    "cleared": "通知已清除",
+    "autoDraft": "自动写入草稿",
+    "autoDraftHint": "已关联应用的通知会变成交易草稿。"
   },
   "cashFlow": {
     "title": "现金流",

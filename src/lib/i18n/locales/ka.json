@@ -29,7 +29,6 @@
     "notImplemented": "ჯერ არ არის აშენებული",
     "viewTransactions": "მისი ტრანზაქციები",
     "selectAll": "ყველას მონიშვნა",
-    "leaveAgain": "კიდევ ერთხელ, რომ აპი დაიხუროს",
     "showAll": "ყველას ჩვენება",
     "clear": "გასუფთავება"
   },
@@ -180,7 +179,9 @@
     "splitParts_other": "{{count}} ნაწილი",
     "leaveTitle": "შევინახოთ დაწყებული?",
     "leaveHint": "ეს ჯერ არ შეგინახავთ.",
-    "leaveDraft": "შენახვა მონახაზად"
+    "leaveDraft": "შენახვა მონახაზად",
+    "acceptChosen": "დადასტურება",
+    "acceptedChosen": "მონახაზები დადასტურდა"
   },
   "accounts": {
     "title": "ანგარიშები",
@@ -420,7 +421,10 @@
     "loadAccounts": "ანგარიშების ჩატვირთვა",
     "banksTab": "ბანკები",
     "cryptosTab": "კრიპტო",
-    "draftFirst": "შენახვა მონახაზად"
+    "draftFirst": "შენახვა მონახაზად",
+    "wroteTitle": "ახალი ბანკიდან",
+    "wroteBody_one": "{{count}} ოპერაცია ელოდება",
+    "wroteBody_other": "{{count}} ოპერაცია ელოდება"
   },
   "appearance": {
     "empty": "მიჰყვება სისტემის თემას",
@@ -436,7 +440,8 @@
     "theme": {
       "system": "სისტემისამებრ",
       "light": "ღია",
-      "dark": "მუქი"
+      "dark": "მუქი",
+      "schedule": "განრიგით"
     },
     "accent": "აქცენტის ფერი",
     "accents": {
@@ -536,7 +541,10 @@
     },
     "moneyColors": "თანხების ფერები",
     "moneyColorsHint": "შემოსავალი, ხარჯი და გადარიცხვა. ნებისმიერი მათგანი პალიტრის ფერზე დატოვეთ.",
-    "moneyColorDefault": "პალიტრის ფერი"
+    "moneyColorDefault": "პალიტრის ფერი",
+    "lightDay": "დღის სინათლე",
+    "lightFrom": "დან",
+    "lightTo": "მდე"
   },
   "ai": {
     "view": {
@@ -662,7 +670,13 @@
     "autoUnlock": "განბლოკვა PIN-ის შეყვანისთანავე",
     "autoUnlockHint": "ამის გარეშე PIN მოწმდება «შესვლა»-ზე დაჭერისას.",
     "logIn": "შესვლა",
-    "pinPrompt": "შესასვლელად შეიყვანეთ თქვენი PIN"
+    "pinPrompt": "შესასვლელად შეიყვანეთ თქვენი PIN",
+    "lockAfterTitle": "დაბლოკვა შემდეგ",
+    "lockAtOnce": "მაშინვე",
+    "lockAfterHalfMinute": "30 წამი",
+    "lockAfterMinute": "1 წუთი",
+    "lockAfterFiveMinutes": "5 წუთი",
+    "lockAfterQuarterHour": "15 წუთი"
   },
   "settings": {
     "title": "პარამეტრები",
@@ -1064,7 +1078,9 @@
     "usage_other": "{{count}} ტრანზაქციაში",
     "orderMost": "ყველაზე ხშირი",
     "orderLeast": "ყველაზე იშვიათი",
-    "orderName": "ანბანის მიხედვით"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "სულ მცირე ამდენი"
   },
   "recurring": {
     "new": "ახალი განრიგი",
@@ -1142,7 +1158,6 @@
   },
   "notifications": {
     "title": "შეტყობინებები",
-    "hint": "რას გეუბნებათ აპი და სად.",
     "tabSystem": "შეტყობინებები",
     "tabInApp": "აპში",
     "budgetNear": "ბიუჯეტი თითქმის დაიხარჯა",
@@ -1159,7 +1174,23 @@
     "draftsBody": "შეავსეთ მონახაზები, რომლებიც გელოდებათ.",
     "systemHint": "აგზავნის Android; მოდის დახურული აპითაც.",
     "inAppHint": "ჩნდება როგორც შეტყობინება, სანამ აპი ღიაა.",
-    "permission": "Android-ს ნებართვა ჯერ არ უთხოვია — ის პირველივე გაგზავნისას იკითხება."
+    "permission": "შეტყობინებები გამორთულია Android-ში.",
+    "scheduleTitle": "განრიგი",
+    "everyDays": "ყოველ N დღეში",
+    "atTime": "დროს",
+    "daysBefore": "რამდენი დღით ადრე",
+    "allow": "დაშვება",
+    "bankWrote": "ბანკიდან",
+    "bankWroteHint": "როცა სინქრონიზაცია ახალ ოპერაციებს მოიტანს.",
+    "channelLimits": "ლიმიტები",
+    "channelLimitsHint": "ბიუჯეტი, რომელიც უკვე გადააჭარბე.",
+    "channelReminders": "შეხსენებები",
+    "channelRemindersHint": "გადახდები, მონახაზები, სეიფი დახურვის წინ.",
+    "channelSync": "სინქრონიზაცია",
+    "channelSyncHint": "რაც ბანკმა თავად ჩაწერა წიგნში.",
+    "confirmations": "დადასტურებების ჩვენება აპლიკაციაში",
+    "confirmationsHint": "შეცდომები ყოველთვის ჩანს.",
+    "general": "ზოგადი"
   },
   "notices": {
     "title": "ბანკის შეტყობინებები",
@@ -1175,7 +1206,9 @@
     "noApps": "არცერთი მხარდაჭერილი ბანკის აპლიკაცია არ არის დაყენებული",
     "custom": "მორგებული",
     "clearAll": "ყველა შეტყობინების წაშლა",
-    "cleared": "შეტყობინებები წაიშალა"
+    "cleared": "შეტყობინებები წაიშალა",
+    "autoDraft": "მონახაზის თავად შექმნა",
+    "autoDraftHint": "შეტყობინება დაკავშირებული აპიდან ხდება მონახაზი."
   },
   "cashFlow": {
     "title": "ფულის ნაკადი",

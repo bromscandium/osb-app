@@ -42,6 +42,7 @@ import {
   parsedRate,
   requiresCategory,
   toTransactionValues,
+  defaultNegative,
   type TransactionDraft,
 } from '../domain/draft';
 import { transactionTypes, type TransactionType } from '@/lib/db';
@@ -49,6 +50,8 @@ import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { sameParts, sameValues } from '@/features/transactions/domain/dirty';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { rateBetween } from '@/features/rates/domain/api';
+import { asOneChange } from '@/lib/db/changes';
+import { Saving } from '@/components/feedback/Saving';
 import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
 
@@ -63,6 +66,7 @@ export interface FormState {
   payeeName: string;
   note: string;
   counted: boolean;
+  negative: boolean;
   rate: string;
   baseRate: string;
   received: string;
@@ -87,6 +91,7 @@ interface Props {
   initialParts?: readonly SplitPart[];
   bindSubmit?: (submit: (status?: TransactionStatus) => Promise<void>) => void;
   onDirtyChange?: (dirty: boolean) => void;
+  onSaved?: () => void;
   bindFill?: (fill: (draft: EntryReply) => void) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
@@ -114,6 +119,7 @@ export const TransactionForm = ({
   onSubmit,
   below,
   onSubmitSplit,
+  onSaved,
   tagIds = [],
   onTagsChange,
   onAttach,
@@ -141,6 +147,7 @@ export const TransactionForm = ({
   const [pristine] = useState(() => ({ form: initial, split, parts }));
   const { height: keyboardHeight } = useKeyboardLift(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
   const [touchedCurrency, setTouchedCurrency] = useState(false);
 
   const parsedAmount = toMicros(
@@ -272,6 +279,8 @@ export const TransactionForm = ({
   }, [seeded, startsFromLast, prefs, past]);
 
   const submit = async (asStatus?: TransactionStatus) => {
+    if (saving) return;
+
     const amount = parseAmountInput(form.amount);
 
     if (amount === null || amount < 0) {
@@ -310,6 +319,7 @@ export const TransactionForm = ({
       payeeName: form.payeeName || null,
       note: form.note || null,
       counted: form.counted,
+      negative: form.negative,
       rate: parsedRate(form.rate),
       baseRate: parsedRate(form.baseRate),
       received: parsedRate(form.received),
@@ -343,16 +353,37 @@ export const TransactionForm = ({
         return;
       }
 
-      await onSubmitSplit(
-        values,
-        form.payeeName || null,
-        chosen,
-        asStatus ?? form.status,
-      );
+      setSaving(true);
+
+      try {
+        await asOneChange(() =>
+          onSubmitSplit(
+            values,
+            form.payeeName || null,
+            chosen,
+            asStatus ?? form.status,
+          ),
+        );
+      } finally {
+        setSaving(false);
+      }
+
+      onSaved?.();
+
       return;
     }
 
-    await onSubmit(values, form.payeeName || null, asStatus ?? form.status);
+    setSaving(true);
+
+    try {
+      await asOneChange(() =>
+        onSubmit(values, form.payeeName || null, asStatus ?? form.status),
+      );
+    } finally {
+      setSaving(false);
+    }
+
+    onSaved?.();
   };
 
   onDirtyChange?.(
@@ -383,9 +414,14 @@ export const TransactionForm = ({
 
   return (
     <Stack>
+      <Saving visible={saving} />
+
       <Segmented
         value={form.type}
-        onChange={(value) => update('type', value)}
+        onChange={(value) => {
+          update('type', value);
+          update('negative', defaultNegative(value));
+        }}
         options={EDITABLE_TYPES.map((type) => ({
           value: type,
           label: t(`transactions.type.${type}`),

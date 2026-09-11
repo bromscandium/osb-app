@@ -29,7 +29,6 @@
     "notImplemented": "Nog niet gebouwd",
     "viewTransactions": "Bijbehorende boekingen tonen",
     "selectAll": "Alles selecteren",
-    "leaveAgain": "Nogmaals om de app te sluiten",
     "showAll": "Alles tonen",
     "clear": "Wissen"
   },
@@ -180,7 +179,9 @@
     "splitParts_other": "{{count}} delen",
     "leaveTitle": "Bewaren wat je begon?",
     "leaveHint": "Je hebt dit nog niet opgeslagen.",
-    "leaveDraft": "Opslaan als concept"
+    "leaveDraft": "Opslaan als concept",
+    "acceptChosen": "Bevestigen",
+    "acceptedChosen": "Concepten bevestigd"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -420,7 +421,10 @@
     "loadAccounts": "Rekeningen laden",
     "banksTab": "Banken",
     "cryptosTab": "Crypto's",
-    "draftFirst": "Opslaan als concept"
+    "draftFirst": "Opslaan als concept",
+    "wroteTitle": "Nieuw van de bank",
+    "wroteBody_one": "{{count}} transactie wacht",
+    "wroteBody_other": "{{count}} transacties wachten"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",
@@ -436,7 +440,8 @@
     "theme": {
       "system": "Systeem volgen",
       "light": "Licht",
-      "dark": "Donker"
+      "dark": "Donker",
+      "schedule": "Volgens schema"
     },
     "accent": "Accentkleur",
     "accents": {
@@ -536,7 +541,10 @@
     },
     "moneyColors": "Kleuren van bedragen",
     "moneyColorsHint": "Inkomsten, uitgaven en overboekingen. Elk mag de paletkleur houden.",
-    "moneyColorDefault": "Paletkleur"
+    "moneyColorDefault": "Paletkleur",
+    "lightDay": "Daglicht",
+    "lightFrom": "Van",
+    "lightTo": "Tot"
   },
   "ai": {
     "view": {
@@ -662,7 +670,13 @@
     "autoUnlock": "Ontgrendel zodra de pincode volledig is",
     "autoUnlockHint": "Zonder dit wordt de pincode gecontroleerd bij Inloggen.",
     "logIn": "Inloggen",
-    "pinPrompt": "Voer je pincode in om binnen te komen"
+    "pinPrompt": "Voer je pincode in om binnen te komen",
+    "lockAfterTitle": "Vergrendelen na",
+    "lockAtOnce": "Direct",
+    "lockAfterHalfMinute": "30 seconden",
+    "lockAfterMinute": "1 minuut",
+    "lockAfterFiveMinutes": "5 minuten",
+    "lockAfterQuarterHour": "15 minuten"
   },
   "settings": {
     "title": "Instellingen",
@@ -1064,7 +1078,9 @@
     "usage_other": "in {{count}} boekingen",
     "orderMost": "Meest gebruikt",
     "orderLeast": "Minst gebruikt",
-    "orderName": "A tot Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Minstens zoveel"
   },
   "recurring": {
     "new": "Nieuw schema",
@@ -1142,7 +1158,6 @@
   },
   "notifications": {
     "title": "Meldingen",
-    "hint": "Wat de app meldt en waar.",
     "tabSystem": "Meldingen",
     "tabInApp": "In de app",
     "budgetNear": "Budget bijna bereikt",
@@ -1159,7 +1174,23 @@
     "draftsBody": "Vul de wachtende concepten aan.",
     "systemHint": "Verzonden door Android, komt aan met de app gesloten.",
     "inAppHint": "Getoond als melding terwijl de app geopend is.",
-    "permission": "Er is nog niet om toestemming gevraagd aan Android — dit wordt gevraagd bij de eerste verzending."
+    "permission": "Meldingen staan uit in Android.",
+    "scheduleTitle": "Schema",
+    "everyDays": "Elke N dagen",
+    "atTime": "Om",
+    "daysBefore": "Dagen ervoor",
+    "allow": "Toestaan",
+    "bankWrote": "Van de bank",
+    "bankWroteHint": "Wanneer een synchronisatie nieuwe transacties oplevert.",
+    "channelLimits": "Limieten",
+    "channelLimitsHint": "Een budget dat je al bent gepasseerd.",
+    "channelReminders": "Herinneringen",
+    "channelRemindersHint": "Betalingen, concepten, een kluis die bijna sluit.",
+    "channelSync": "Synchronisatie",
+    "channelSyncHint": "Wat een bank zelf in het boek schreef.",
+    "confirmations": "Bevestigingen in de app tonen",
+    "confirmationsHint": "Fouten worden altijd getoond.",
+    "general": "Algemeen"
   },
   "notices": {
     "title": "Bankmeldingen",
@@ -1175,7 +1206,9 @@
     "noApps": "Geen van de ondersteunde banken is geïnstalleerd",
     "custom": "Aangepast",
     "clearAll": "Alle meldingen wissen",
-    "cleared": "Meldingen gewist"
+    "cleared": "Meldingen gewist",
+    "autoDraft": "Zelf een concept maken",
+    "autoDraftHint": "Een melding van een gekoppelde app wordt een concept."
   },
   "cashFlow": {
     "title": "Kasstroom",

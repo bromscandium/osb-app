@@ -38,6 +38,7 @@ const settings = {
 
 const ledger = (over: Partial<Ledger> = {}): Ledger => ({
   rows: [],
+  capped: false,
   accounts: [],
   budgets: [],
   due: [],
@@ -421,5 +422,27 @@ describe('what the assistant can point at', () => {
     );
 
     expect(answer.cited).toEqual([]);
+  });
+});
+
+describe('a ledger that did not fit', () => {
+  it('the search says so rather than pretending it read everything', () => {
+    const answer = runTool(
+      call({ tool: 'searchTransactions', text: 'kava' }),
+      ledger({ rows: [row({ payeeName: 'Aroma Kava' })], capped: true }),
+      settings,
+    );
+
+    expect(answer.text).toContain('Only the most recent');
+  });
+
+  it('a whole ledger says nothing of the sort', () => {
+    const answer = runTool(
+      call({ tool: 'searchTransactions', text: 'kava' }),
+      ledger({ rows: [row({ payeeName: 'Aroma Kava' })] }),
+      settings,
+    );
+
+    expect(answer.text).not.toContain('Only the most recent');
   });
 });

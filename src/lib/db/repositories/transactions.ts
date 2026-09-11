@@ -157,6 +157,8 @@ export const IN_STATISTICS = and(COUNTED, eq(transactions.counted, true));
 
 export const SUGGESTION_DEPTH = 50;
 
+export const LEDGER_DEPTH = 5000;
+
 export const transactionSummaryQuery = (limit = SUGGESTION_DEPTH) =>
   db
     .select(SUMMARY_COLUMNS)

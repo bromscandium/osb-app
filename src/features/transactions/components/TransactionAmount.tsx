@@ -13,6 +13,7 @@ import { useTheme, type Palette } from '@/lib/theme';
 
 interface Props {
   type?: TransactionType;
+  draft?: boolean;
   amount: Micros;
   currency: string;
   locale: string;
@@ -28,6 +29,7 @@ const TONE_COLORS: Record<DirectionTone, keyof Palette> = {
 
 export const TransactionAmount = ({
   type,
+  draft = false,
   amount,
   currency,
   locale,
@@ -43,7 +45,7 @@ export const TransactionAmount = ({
       <Icon
         name={icon}
         size={size}
-        color={palette[TONE_COLORS[tone]]}
+        color={palette[TONE_COLORS[draft ? 'muted' : tone]]}
         strokeWidth={2.4}
       />
       <Text tone={tone}>{formatUnsigned(amount, currency, { locale })}</Text>

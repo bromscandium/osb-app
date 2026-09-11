@@ -15,6 +15,7 @@ export const draftSchema = z
     payeeName: z.string().nullable(),
     note: z.string().nullable(),
     counted: z.boolean(),
+    negative: z.boolean(),
     rate: z.number().positive().nullable(),
     baseRate: z.number().positive().nullable(),
     received: z.number().positive().nullable(),
@@ -46,9 +47,16 @@ export interface TransactionValues {
   received: Micros | null;
 }
 
-export const signedAmount = (type: TransactionType, amount: number): Micros => {
+export const defaultNegative = (type: TransactionType): boolean =>
+  type === 'expense' || type === 'transfer';
+
+export const signedAmount = (
+  type: TransactionType,
+  amount: number,
+  negative = defaultNegative(type),
+): Micros => {
   const magnitude = Math.abs(amount);
-  const negative = type === 'expense' || type === 'transfer';
+
   return toMicros(negative ? -magnitude : magnitude);
 };
 
@@ -56,7 +64,7 @@ export const toTransactionValues = (
   draft: TransactionDraft,
 ): TransactionValues => ({
   type: draft.type,
-  amount: signedAmount(draft.type, draft.amount),
+  amount: signedAmount(draft.type, draft.amount, draft.negative),
   currency: draft.currency,
   occurredAt: draft.occurredAt,
   accountId: draft.accountId,

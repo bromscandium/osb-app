@@ -1,12 +1,14 @@
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { HelpButton } from '@/features/help/components/HelpButton';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/overlays/Toast';
 import { Confirm } from '@/components/overlays/Confirm';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
+import { useManualSweep } from '@/features/banks/hooks/useManualSweep';
+import { useTheme } from '@/lib/theme';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
@@ -24,6 +26,7 @@ import {
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
 import { useLiveData } from '@/hooks/useLiveData';
+import { asOneChange } from '@/lib/db/changes';
 import { useTransactionPage } from '../hooks/useTransactionPage';
 import { SelectionActions, SelectionCount } from '../components/Selection';
 import { choosing, isChosen, toggled, withAll } from '../domain/selection';
@@ -31,9 +34,11 @@ import {
   deleteTransaction,
   draftCountQuery,
   duplicateTransaction,
+  setTransactionStatus,
 } from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
+import { prefetchRow } from '@/features/transactions/domain/held-row';
 import { groupByDay } from '@/features/transactions/domain/grouping';
 import { mergeSplits } from '@/features/transactions/domain/merge-splits';
 
@@ -44,13 +49,15 @@ const TransactionsScreen = () => {
   const router = useRouter();
   const locale = i18n.language;
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const theme = useTheme();
+  const { syncing, sync } = useManualSweep();
 
   const filter = useFilterStore((state) => state.filter);
   const setFilter = useFilterStore((state) => state.setFilter);
   const patchFilter = useFilterStore((state) => state.patch);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const toast = useToast();
-  const [chosen, setChosen] = useState<string[]>([]);
+  const [picked, setChosen] = useState<string[]>([]);
   const [working, setWorking] = useState(false);
   const [removing, setRemoving] = useState(false);
 
@@ -59,11 +66,17 @@ const TransactionsScreen = () => {
     ['transactions'],
   );
 
-  const act = async (task: (id: string) => Promise<unknown>, done: string) => {
+  const act = async (
+    task: (id: string) => Promise<unknown>,
+    done: string,
+    only: readonly string[] = chosen,
+  ) => {
     setWorking(true);
 
     try {
-      for (const id of chosen) await task(id);
+      await asOneChange(async () => {
+        for (const id of only) await task(id);
+      });
 
       toast(done, 'success');
       setChosen([]);
@@ -72,11 +85,11 @@ const TransactionsScreen = () => {
     }
   };
   const canLoadMore = useRef(false);
-  const chosenRef = useRef(chosen);
+  const chosenRef = useRef(picked);
 
   useEffect(() => {
-    chosenRef.current = chosen;
-  }, [chosen]);
+    chosenRef.current = picked;
+  }, [picked]);
 
   const openRow = useCallback(
     (id: string) => {
@@ -85,9 +98,19 @@ const TransactionsScreen = () => {
         return;
       }
 
+      prefetchRow(id);
       router.push(`/transaction/${id}`);
     },
     [router],
+  );
+
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        setChosen([]);
+      },
+      [],
+    ),
   );
 
   const pickRow = useCallback((id: string) => {
@@ -101,6 +124,12 @@ const TransactionsScreen = () => {
     accountNames,
     showMore,
   } = useTransactionPage(filter, PAGE_SIZE);
+
+  const chosen = picked.filter((id) => visible.some((row) => row.id === id));
+
+  const chosenDrafts = visible
+    .filter((row) => row.status === 'draft' && chosen.includes(row.id))
+    .map((row) => row.id);
 
   const rows = useMemo(
     () =>
@@ -151,6 +180,16 @@ const TransactionsScreen = () => {
                 ),
               )
             }
+            onAccept={
+              chosenDrafts.length === 0
+                ? null
+                : () =>
+                    void act(
+                      (id) => setTransactionStatus(id, 'accepted'),
+                      t('transactions.acceptedChosen'),
+                      chosenDrafts,
+                    )
+            }
             onDuplicate={() =>
               void act(
                 (id) =>
@@ -163,7 +202,7 @@ const TransactionsScreen = () => {
           />
         ) : (
           <View className="flex-row items-center gap-2">
-            <HelpButton section="money" from="/" />
+            <HelpButton section="money" />
 
             <DraftChip
               count={drafts?.[0]?.total ?? 0}
@@ -200,6 +239,14 @@ const TransactionsScreen = () => {
       ) : (
         <ScreenSectionList
           sections={sections}
+          refreshControl={
+            <RefreshControl
+              refreshing={syncing}
+              onRefresh={() => void sync()}
+              tintColor={theme.primary}
+              colors={[theme.primary]}
+            />
+          }
           keyExtractor={(item) => item.id}
           stickySectionHeadersEnabled={false}
           initialNumToRender={12}

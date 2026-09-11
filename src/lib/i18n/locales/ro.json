@@ -29,7 +29,6 @@
     "notImplemented": "Încă nefăcut",
     "viewTransactions": "Vezi tranzacțiile sale",
     "selectAll": "Selectează tot",
-    "leaveAgain": "Încă o dată pentru a închide aplicația",
     "showAll": "Arată tot",
     "clear": "Șterge"
   },
@@ -182,7 +181,9 @@
     "splitParts_other": "{{count}} de părți",
     "leaveTitle": "Păstrezi ce ai început?",
     "leaveHint": "Încă nu ai salvat asta.",
-    "leaveDraft": "Salvează ca ciornă"
+    "leaveDraft": "Salvează ca ciornă",
+    "acceptChosen": "Confirmă",
+    "acceptedChosen": "Ciorne confirmate"
   },
   "accounts": {
     "title": "Conturi",
@@ -425,7 +426,11 @@
     "loadAccounts": "Încarcă conturile",
     "banksTab": "Bănci",
     "cryptosTab": "Cripto",
-    "draftFirst": "Salvează ca ciornă"
+    "draftFirst": "Salvează ca ciornă",
+    "wroteTitle": "Noutăți de la bancă",
+    "wroteBody_one": "{{count}} operațiune în așteptare",
+    "wroteBody_few": "{{count}} operațiuni în așteptare",
+    "wroteBody_other": "{{count}} de operațiuni în așteptare"
   },
   "appearance": {
     "empty": "Urmează tema sistemului",
@@ -441,7 +446,8 @@
     "theme": {
       "system": "După sistem",
       "light": "Deschis",
-      "dark": "Întunecat"
+      "dark": "Întunecat",
+      "schedule": "După program"
     },
     "accent": "Culoare de accent",
     "accents": {
@@ -541,7 +547,10 @@
     },
     "moneyColors": "Culorile sumelor",
     "moneyColorsHint": "Venituri, cheltuieli și transferuri. Oricare poate rămâne pe culoarea paletei.",
-    "moneyColorDefault": "Culoarea paletei"
+    "moneyColorDefault": "Culoarea paletei",
+    "lightDay": "Lumina zilei",
+    "lightFrom": "De la",
+    "lightTo": "Până la"
   },
   "ai": {
     "view": {
@@ -671,7 +680,13 @@
     "autoUnlock": "Deblochează imediat ce PIN-ul este complet",
     "autoUnlockHint": "Fără asta, PIN-ul este verificat când apeși Autentificare.",
     "logIn": "Autentificare",
-    "pinPrompt": "Introdu PIN-ul pentru a intra"
+    "pinPrompt": "Introdu PIN-ul pentru a intra",
+    "lockAfterTitle": "Blochează după",
+    "lockAtOnce": "Imediat",
+    "lockAfterHalfMinute": "30 de secunde",
+    "lockAfterMinute": "1 minut",
+    "lockAfterFiveMinutes": "5 minute",
+    "lockAfterQuarterHour": "15 minute"
   },
   "settings": {
     "title": "Setări",
@@ -1075,7 +1090,9 @@
     "usage_other": "în {{count}} de tranzacții",
     "orderMost": "Cele mai folosite",
     "orderLeast": "Cele mai puțin folosite",
-    "orderName": "De la A la Z"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Cel puțin atâtea"
   },
   "recurring": {
     "new": "Programare nouă",
@@ -1154,7 +1171,6 @@
   },
   "notifications": {
     "title": "Notificări",
-    "hint": "Ce comunică aplicația și unde.",
     "tabSystem": "Notificări",
     "tabInApp": "În aplicație",
     "budgetNear": "Buget aproape epuizat",
@@ -1171,7 +1187,23 @@
     "draftsBody": "Completați ciornele care așteaptă.",
     "systemHint": "Trimis de Android, sosește cu aplicația închisă.",
     "inAppHint": "Afișat ca mesaj când aplicația este deschisă.",
-    "permission": "Android nu a primit încă permisiunea — va fi solicitată la prima trimitere."
+    "permission": "Notificările sunt dezactivate în Android.",
+    "scheduleTitle": "Program",
+    "everyDays": "La fiecare N zile",
+    "atTime": "La ora",
+    "daysBefore": "Cu câte zile înainte",
+    "allow": "Permite",
+    "bankWrote": "De la bancă",
+    "bankWroteHint": "Când o sincronizare aduce operațiuni noi.",
+    "channelLimits": "Limite",
+    "channelLimitsHint": "Un buget pe care deja l-ai depășit.",
+    "channelReminders": "Memento-uri",
+    "channelRemindersHint": "Plăți, ciorne, un seif care se închide curând.",
+    "channelSync": "Sincronizare",
+    "channelSyncHint": "Ce a scris banca în registru singură.",
+    "confirmations": "Arată confirmările în aplicație",
+    "confirmationsHint": "Erorile sunt arătate întotdeauna.",
+    "general": "General"
   },
   "notices": {
     "title": "Notificări bancare",
@@ -1187,7 +1219,9 @@
     "noApps": "Niciuna dintre băncile acceptate nu este instalată",
     "custom": "Personalizat",
     "clearAll": "Șterge toate notificările",
-    "cleared": "Notificări șterse"
+    "cleared": "Notificări șterse",
+    "autoDraft": "Creează singur o ciornă",
+    "autoDraftHint": "O notificare dintr-o aplicație legată devine o ciornă."
   },
   "cashFlow": {
     "title": "Flux de numerar",

@@ -29,7 +29,6 @@
     "notImplemented": "Zatím neuděláno",
     "viewTransactions": "Zobrazit jeho transakce",
     "selectAll": "Vybrat vše",
-    "leaveAgain": "Znovu pro zavření aplikace",
     "showAll": "Zobrazit vše",
     "clear": "Smazat"
   },
@@ -184,7 +183,9 @@
     "splitParts_other": "{{count}} částí",
     "leaveTitle": "Zachovat rozdělané?",
     "leaveHint": "Zatím jsi to neuložil.",
-    "leaveDraft": "Uložit jako koncept"
+    "leaveDraft": "Uložit jako koncept",
+    "acceptChosen": "Potvrdit",
+    "acceptedChosen": "Koncepty potvrzeny"
   },
   "accounts": {
     "title": "Účty",
@@ -430,7 +431,12 @@
     "loadAccounts": "Načíst účty",
     "banksTab": "Banky",
     "cryptosTab": "Kryptoměny",
-    "draftFirst": "Ukládat jako koncept"
+    "draftFirst": "Ukládat jako koncept",
+    "wroteTitle": "Nové z banky",
+    "wroteBody_one": "Čeká {{count}} operace",
+    "wroteBody_few": "Čekají {{count}} operace",
+    "wroteBody_many": "Čeká {{count}} operace",
+    "wroteBody_other": "Čeká {{count}} operací"
   },
   "appearance": {
     "empty": "Řídí se motivem systému",
@@ -446,7 +452,8 @@
     "theme": {
       "system": "Podle systému",
       "light": "Světlý",
-      "dark": "Tmavý"
+      "dark": "Tmavý",
+      "schedule": "Podle rozvrhu"
     },
     "accent": "Barva zvýraznění",
     "accents": {
@@ -546,7 +553,10 @@
     },
     "moneyColors": "Barvy částek",
     "moneyColorsHint": "Příjmy, výdaje a převody. Kteroukoli lze nechat na barvě palety.",
-    "moneyColorDefault": "Barva palety"
+    "moneyColorDefault": "Barva palety",
+    "lightDay": "Denní světlo",
+    "lightFrom": "Od",
+    "lightTo": "Do"
   },
   "ai": {
     "view": {
@@ -680,7 +690,13 @@
     "autoUnlock": "Odemknout hned po zadání PIN",
     "autoUnlockHint": "Bez toho se PIN ověří až po stisknutí Přihlásit.",
     "logIn": "Přihlásit",
-    "pinPrompt": "Zadejte PIN pro vstup"
+    "pinPrompt": "Zadejte PIN pro vstup",
+    "lockAfterTitle": "Zamknout po",
+    "lockAtOnce": "Ihned",
+    "lockAfterHalfMinute": "30 sekundách",
+    "lockAfterMinute": "1 minutě",
+    "lockAfterFiveMinutes": "5 minutách",
+    "lockAfterQuarterHour": "15 minutách"
   },
   "settings": {
     "title": "Nastavení",
@@ -1086,7 +1102,9 @@
     "usage_other": "v {{count}} transakcích",
     "orderMost": "Nejčastější",
     "orderLeast": "Nejméně časté",
-    "orderName": "Podle abecedy"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "Alespoň tolik"
   },
   "recurring": {
     "new": "Nový rozvrh",
@@ -1166,7 +1184,6 @@
   },
   "notifications": {
     "title": "Oznámení",
-    "hint": "O čem vás aplikace informuje a kde.",
     "tabSystem": "Oznámení",
     "tabInApp": "V aplikaci",
     "budgetNear": "Rozpočet téměř vyčerpán",
@@ -1183,7 +1200,23 @@
     "draftsBody": "Doplňte koncepty, které čekají.",
     "systemHint": "Odesílá Android, dorazí i při zavřené aplikaci.",
     "inAppHint": "Zobrazí se jako zpráva při otevřené aplikaci.",
-    "permission": "Android zatím nebyl požádán o oprávnění — dotaz se zobrazí při prvním odeslání."
+    "permission": "Oznámení jsou v Androidu vypnutá.",
+    "scheduleTitle": "Rozvrh",
+    "everyDays": "Každých N dní",
+    "atTime": "V čase",
+    "daysBefore": "Kolik dní předem",
+    "allow": "Povolit",
+    "bankWrote": "Z banky",
+    "bankWroteHint": "Když synchronizace přinese nové operace.",
+    "channelLimits": "Limity",
+    "channelLimitsHint": "Rozpočet, který jste už překročili.",
+    "channelReminders": "Připomínky",
+    "channelRemindersHint": "Splatné platby, koncepty, trezor před uzavřením.",
+    "channelSync": "Synchronizace",
+    "channelSyncHint": "Co banka zapsala do knihy sama.",
+    "confirmations": "Zobrazovat potvrzení v aplikaci",
+    "confirmationsHint": "Chyby se zobrazují vždy.",
+    "general": "Obecné"
   },
   "notices": {
     "title": "Bankovní oznámení",
@@ -1199,7 +1232,9 @@
     "noApps": "Žádná z podporovaných bank není nainstalována",
     "custom": "Vlastní",
     "clearAll": "Vymazat všechna oznámení",
-    "cleared": "Oznámení vymazána"
+    "cleared": "Oznámení vymazána",
+    "autoDraft": "Vytvářet koncept sám",
+    "autoDraftHint": "Oznámení z propojené aplikace se stane konceptem transakce."
   },
   "cashFlow": {
     "title": "Peněžní tok",

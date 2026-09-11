@@ -29,7 +29,6 @@
     "notImplemented": "まだ未実装",
     "viewTransactions": "この取引を見る",
     "selectAll": "すべて選択",
-    "leaveAgain": "もう一度でアプリを終了",
     "showAll": "すべて表示",
     "clear": "クリア"
   },
@@ -178,7 +177,9 @@
     "splitParts_other": "{{count}} 分割",
     "leaveTitle": "書きかけを残しますか？",
     "leaveHint": "まだ保存していません。",
-    "leaveDraft": "下書きとして保存"
+    "leaveDraft": "下書きとして保存",
+    "acceptChosen": "確定",
+    "acceptedChosen": "下書きを確定しました"
   },
   "accounts": {
     "title": "口座",
@@ -415,7 +416,9 @@
     "loadAccounts": "口座を読み込む",
     "banksTab": "銀行",
     "cryptosTab": "暗号資産",
-    "draftFirst": "下書きとして保存"
+    "draftFirst": "下書きとして保存",
+    "wroteTitle": "銀行から新着",
+    "wroteBody_other": "{{count}} 件の取引が待っています"
   },
   "appearance": {
     "empty": "システムのテーマに従います",
@@ -431,7 +434,8 @@
     "theme": {
       "system": "システムに従う",
       "light": "ライト",
-      "dark": "ダーク"
+      "dark": "ダーク",
+      "schedule": "スケジュール"
     },
     "accent": "アクセントカラー",
     "accents": {
@@ -531,7 +535,10 @@
     },
     "moneyColors": "金額の色",
     "moneyColorsHint": "収入・支出・振替。それぞれパレットの色のままにもできます。",
-    "moneyColorDefault": "パレットの色"
+    "moneyColorDefault": "パレットの色",
+    "lightDay": "日中",
+    "lightFrom": "開始",
+    "lightTo": "終了"
   },
   "ai": {
     "view": {
@@ -653,7 +660,13 @@
     "autoUnlock": "PINの入力が終わり次第ロックを解除",
     "autoUnlockHint": "これがないと、PINは「ログイン」を押したときに確認されます。",
     "logIn": "ログイン",
-    "pinPrompt": "入るにはPINを入力してください"
+    "pinPrompt": "入るにはPINを入力してください",
+    "lockAfterTitle": "ロックまでの時間",
+    "lockAtOnce": "すぐに",
+    "lockAfterHalfMinute": "30秒",
+    "lockAfterMinute": "1分",
+    "lockAfterFiveMinutes": "5分",
+    "lockAfterQuarterHour": "15分"
   },
   "settings": {
     "title": "設定",
@@ -1053,7 +1066,9 @@
     "usage_other": "{{count}} 件の取引で",
     "orderMost": "よく使う順",
     "orderLeast": "あまり使わない順",
-    "orderName": "五十音順"
+    "orderAz": "A–Z",
+    "orderZa": "Z–A",
+    "atLeast": "最低件数"
   },
   "recurring": {
     "new": "新しい予定",
@@ -1130,7 +1145,6 @@
   },
   "notifications": {
     "title": "通知",
-    "hint": "通知の内容と送信先を設定します。",
     "tabSystem": "通知",
     "tabInApp": "アプリ内",
     "budgetNear": "予算残高わずか",
@@ -1147,7 +1161,23 @@
     "draftsBody": "待っている下書きを埋めてください。",
     "systemHint": "Androidから送信され、アプリを閉じていても届きます。",
     "inAppHint": "アプリを開いている間にトースト通知として表示されます。",
-    "permission": "Androidの通知権限はまだ要求されていません。最初の通知送信時に確認されます。"
+    "permission": "Android で通知がオフになっています。",
+    "scheduleTitle": "スケジュール",
+    "everyDays": "N日ごと",
+    "atTime": "時刻",
+    "daysBefore": "何日前",
+    "allow": "許可",
+    "bankWrote": "銀行から",
+    "bankWroteHint": "同期で新しい取引が届いたとき。",
+    "channelLimits": "上限",
+    "channelLimitsHint": "すでに超えた予算。",
+    "channelReminders": "リマインダー",
+    "channelRemindersHint": "支払い、下書き、まもなく閉じる保管庫。",
+    "channelSync": "同期",
+    "channelSyncHint": "銀行が自分で帳簿に書いたもの。",
+    "confirmations": "アプリ内の確認を表示",
+    "confirmationsHint": "エラーは常に表示されます。",
+    "general": "一般"
   },
   "notices": {
     "title": "銀行の通知",
@@ -1163,7 +1193,9 @@
     "noApps": "対応する銀行アプリがインストールされていません",
     "custom": "カスタム",
     "clearAll": "すべての通知を削除",
-    "cleared": "通知を削除しました"
+    "cleared": "通知を削除しました",
+    "autoDraft": "自動で下書きにする",
+    "autoDraftHint": "リンクしたアプリの通知が取引の下書きになります。"
   },
   "cashFlow": {
     "title": "資金の流れ",
