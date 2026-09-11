@@ -10,6 +10,7 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import { languageLabel, supportedLanguages } from '@/lib/i18n';
 import { useFormattingStore } from '@/store/formatting';
+import { swapLanguage } from '@/store/language-swap';
 
 const LanguageScreen = () => {
   const { t } = useTranslation();
@@ -50,7 +51,7 @@ const LanguageScreen = () => {
               name={item.label}
               leading={<Flag language={item.code} />}
               selected={item.code === language}
-              onPress={() => void setLanguage(item.code)}
+              onPress={() => void swapLanguage(() => setLanguage(item.code))}
             />
           )}
         />

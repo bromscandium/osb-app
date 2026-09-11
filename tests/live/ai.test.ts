@@ -35,6 +35,7 @@ const row = (over: Record<string, unknown>) =>
   }) as never;
 
 const ledger: Ledger = {
+  capped: false,
   rows: [
     row({ payeeName: 'Pizza Day', amount: toMicros(-12) }),
     row({ payeeName: "Domino's", amount: toMicros(-25), note: 'pizza night' }),

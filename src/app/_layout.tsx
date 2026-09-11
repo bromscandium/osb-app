@@ -2,20 +2,20 @@ import 'react-native-get-random-values';
 import '@/lib/i18n';
 import '../../global.css';
 
-import { Stack } from 'expo-router/js-stack';
-import { TransitionPresets } from 'expo-router/build/react-navigation/stack';
+import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import Animated from 'react-native-reanimated';
 
 import { Loader } from '@/components/feedback/Loader';
+import { LanguageSwap } from '@/components/overlays/LanguageSwap';
 import { Text } from '@/components/ui/Text';
 import { useAppBootstrap } from '@/hooks/useAppBootstrap';
-import { useResolvedScheme, useTheme } from '@/lib/theme';
+import { useResolvedScheme } from '@/lib/theme';
 import { AppProviders } from '@/providers/AppProviders';
 import { LAYOUT } from '@/config/spacing';
+import { SCREEN_GESTURE } from '@/config/navigation';
 import { useSystemBack } from '@/features/navigation/hooks/useSystemBack';
 
 void SplashScreen.preventAutoHideAsync();
@@ -45,10 +45,9 @@ const Starting = () => (
 
 const RootLayout = () => {
   const scheme = useResolvedScheme();
-  const palette = useTheme();
   const { ready, error } = useAppBootstrap();
 
-  const sliding = useSystemBack();
+  useSystemBack();
 
   return (
     <AppProviders>
@@ -59,34 +58,29 @@ const RootLayout = () => {
       ) : !ready ? (
         <Starting />
       ) : (
-        <Animated.View
-          className="flex-1 overflow-hidden bg-background"
-          style={sliding}
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            ...SCREEN_GESTURE,
+            contentStyle: { backgroundColor: 'transparent' },
+          }}
         >
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              ...TransitionPresets.SlideFromRightIOS,
-              gestureEnabled: true,
-              gestureResponseDistance: 96,
-              cardStyle: { backgroundColor: palette.background },
+          <Stack.Screen name="(main)" options={{ gestureEnabled: false }} />
+          <Stack.Screen
+            name="(modal)/quick-add"
+            options={{
+              presentation: 'modal',
+              animation: 'slide_from_bottom',
             }}
-          >
-            <Stack.Screen name="(main)" options={{ gestureEnabled: false }} />
-            <Stack.Screen
-              name="(modal)/quick-add"
-              options={{ ...TransitionPresets.ModalSlideFromBottomIOS }}
-            />
-            <Stack.Screen
-              name="(auth)/lock"
-              options={{
-                ...TransitionPresets.ModalSlideFromBottomIOS,
-                gestureEnabled: false,
-              }}
-            />
-          </Stack>
-        </Animated.View>
+          />
+          <Stack.Screen
+            name="(auth)/lock"
+            options={{ presentation: 'modal' }}
+          />
+        </Stack>
       )}
+
+      <LanguageSwap />
     </AppProviders>
   );
 };

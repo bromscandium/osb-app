@@ -1,7 +1,6 @@
-import { Pressable } from 'react-native';
-
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
+import { Press } from '@/components/ui/Press';
 import { useTheme } from '@/lib/theme';
 
 const TINT = '26';
@@ -31,7 +30,7 @@ export const IconButton = ({
   const colour = tone ?? theme.foreground;
 
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ selected, disabled }}
@@ -39,9 +38,9 @@ export const IconButton = ({
       hitSlop={8}
       onPress={onPress}
       style={plain ? undefined : { backgroundColor: `${colour}${TINT}` }}
-      className="h-11 w-11 items-center justify-center rounded-lg active:opacity-70"
+      className="h-11 w-11 items-center justify-center rounded-lg"
     >
       <Icon name={icon} size={size} color={colour} />
-    </Pressable>
+    </Press>
   );
 };

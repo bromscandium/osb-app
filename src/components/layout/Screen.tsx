@@ -1,4 +1,6 @@
 import { ScrollView, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useIsFocused } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTranslation } from 'react-i18next';
@@ -12,6 +14,7 @@ import {
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { BackButton } from '@/components/navigation/BackButton';
 import { LAYOUT, SPACE } from '@/config/spacing';
+import { useBackSlide } from '@/features/navigation/hooks/useBackSlide';
 import { cn } from '@/lib/cn';
 
 interface Props {
@@ -50,6 +53,8 @@ const ScreenBody = ({
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const floating = useFloatingChrome();
+  const focused = useIsFocused();
+  const sliding = useBackSlide(focused);
   const resolved = { ...DEFAULT_EDGES, ...edges };
 
   const padding = {
@@ -64,9 +69,9 @@ const ScreenBody = ({
   const inset = padded ? className : undefined;
 
   return (
-    <View
+    <Animated.View
       className="flex-1 bg-background"
-      style={{ paddingTop: padding.paddingTop }}
+      style={[{ paddingTop: padding.paddingTop }, sliding]}
     >
       {title ? (
         <ScreenHeader
@@ -99,7 +104,7 @@ const ScreenBody = ({
       >
         {children}
       </Body>
-    </View>
+    </Animated.View>
   );
 };
 

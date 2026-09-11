@@ -1,10 +1,11 @@
-import { memo } from 'react';
+import { memo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import * as Linking from 'expo-linking';
-import { useRouter } from 'expo-router';
+import { usePathname, useRouter } from 'expo-router';
+import { useDrawerStatus } from 'expo-router/drawer';
 
 import { OsbLogo } from '@/components/brand/OsbLogo';
 import { BrandMark } from '@/components/navigation/BrandMark';
@@ -13,7 +14,6 @@ import { Text } from '@/components/ui/Text';
 import { DRAWER_GROUPS } from '@/config/drawer-items';
 import { AUTHOR, AUTHOR_URL } from '@/config/project';
 import {
-  HOME_ROUTE,
   useBackBehaviour,
   type BackNavigation,
 } from '@/features/navigation/hooks/useBackBehaviour';
@@ -22,9 +22,9 @@ import { TAB_BAR_CONTENT_HEIGHT } from '@/config/layout';
 import { useTheme } from '@/lib/theme';
 import { useNavigationStore } from '@/store/navigation';
 import { cn } from '@/lib/cn';
+import { holdDrawerOpener } from '@/features/navigation/domain/drawer-control';
 
 interface Props {
-  state: { routeNames: string[]; index: number };
   navigation: BackNavigation & {
     navigate: (name: string) => void;
     openDrawer?: () => void;
@@ -32,7 +32,7 @@ interface Props {
   };
 }
 
-const DrawerContentView = ({ state, navigation }: Props) => {
+const DrawerContentView = ({ navigation }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -40,9 +40,16 @@ const DrawerContentView = ({ state, navigation }: Props) => {
   const keepDrawerOpen = useNavigationStore((state) => state.keepDrawerOpen);
   const collapsedGroups = useNavigationStore((state) => state.collapsedGroups);
   const toggleGroup = useNavigationStore((state) => state.toggleGroup);
-  const activeName = state.routeNames[state.index];
+  const here = usePathname();
 
-  useBackBehaviour(navigation, activeName === HOME_ROUTE);
+  const drawerOpen = useDrawerStatus() === 'open';
+
+  useBackBehaviour(navigation, drawerOpen);
+
+  useEffect(
+    () => holdDrawerOpener(() => navigation.openDrawer?.()),
+    [navigation],
+  );
 
   return (
     <ScrollView
@@ -66,16 +73,20 @@ const DrawerContentView = ({ state, navigation }: Props) => {
         const collapsed = collapsedGroups.includes(group.key);
 
         return (
-          <View key={group.key} className="mb-2">
+          <View key={group.key} className="mb-2 mt-3 border-t border-border pt-1">
             {group.titleKey ? (
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={t(group.titleKey)}
                 accessibilityState={{ expanded: !collapsed }}
                 onPress={() => void toggleGroup(group.key)}
-                className={`flex-row items-center gap-1 pb-1 pt-3 active:opacity-70 ${LAYOUT.screenX}`}
+                className={`flex-row items-center gap-1 pb-2 pt-3 active:opacity-70 ${LAYOUT.screenX}`}
               >
-                <Text variant="caption" className="flex-1">
+                <Text
+                  variant="label"
+                  tone="muted"
+                  className="flex-1 uppercase tracking-widest"
+                >
                   {t(group.titleKey)}
                 </Text>
                 <Icon
@@ -88,7 +99,7 @@ const DrawerContentView = ({ state, navigation }: Props) => {
             ) : null}
 
             {(collapsed ? [] : group.entries).map((entry) => {
-              const active = entry.name === activeName;
+              const active = entry.href ? here === entry.href : here === '/';
 
               return (
                 <Pressable
@@ -96,15 +107,10 @@ const DrawerContentView = ({ state, navigation }: Props) => {
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
                   onPress={() => {
-                    if (entry.href) {
-                      navigation.closeDrawer?.();
-                      router.push(entry.href);
-                      return;
-                    }
+                    if (!keepDrawerOpen) navigation.closeDrawer?.();
 
-                    navigation.navigate(entry.name);
-
-                    if (keepDrawerOpen) navigation.openDrawer?.();
+                    if (entry.href) router.push(entry.href);
+                    else navigation.navigate(entry.name);
                   }}
                   className={cn(
                     'mx-2 flex-row items-center gap-3 rounded-lg px-3 py-3 active:opacity-70',

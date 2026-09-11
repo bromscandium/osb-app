@@ -1,83 +1,42 @@
 import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
 
-import { useToast } from '@/components/overlays/Toast';
 import { backOutcome } from '../domain/leaving';
 import { pushBack } from '../domain/back-stack';
+import { leaveApp } from './useSystemBack';
 
 export interface BackNavigation {
   closeDrawer?: () => void;
+  openDrawer?: () => void;
   navigate?: (name: string) => void;
   addListener?: (event: string, handler: () => void) => () => void;
 }
 
-export const HOME_ROUTE = '(dashboard)';
-
 export const useBackBehaviour = (
   navigation: BackNavigation,
-  atHome = false,
+  drawerOpen: boolean,
 ): void => {
-  const toast = useToast();
-  const { t } = useTranslation();
-
-  const open = useRef(false);
-  const warnedAt = useRef<number | null>(null);
-  const home = useRef(atHome);
+  const open = useRef(drawerOpen);
 
   useEffect(() => {
-    home.current = atHome;
-  });
+    open.current = drawerOpen;
+  }, [drawerOpen]);
 
   useEffect(() => {
     const press = () => {
-      if (!open.current && router.canGoBack()) return false;
-
-      const outcome = backOutcome({
-        drawerOpen: open.current,
-        atHome: home.current,
-        warnedAt: warnedAt.current,
-        now: Date.now(),
-      });
-
-      if (outcome === 'closeDrawer') {
-        navigation.closeDrawer?.();
+      if (backOutcome({ drawerOpen: open.current }) === 'leave') {
+        leaveApp();
 
         return true;
       }
 
-      if (outcome === 'goHome') {
-        warnedAt.current = null;
-        navigation.navigate?.(HOME_ROUTE);
+      if (router.canGoBack()) return false;
 
-        return true;
-      }
+      navigation.openDrawer?.();
 
-      if (outcome === 'warn') {
-        warnedAt.current = Date.now();
-        toast(t('common.leaveAgain'), 'info');
-
-        return true;
-      }
-
-      return false;
+      return true;
     };
 
-    const drop = pushBack(press, () => open.current || home.current);
-
-    const opened = navigation.addListener?.('drawerOpen', () => {
-      open.current = true;
-    });
-
-    const closed = navigation.addListener?.('drawerClose', () => {
-      open.current = false;
-      warnedAt.current = null;
-    });
-
-    return () => {
-      drop();
-      opened?.();
-      closed?.();
-    };
-  }, [navigation, toast, t]);
+    return pushBack(press, () => open.current || !router.canGoBack());
+  }, [navigation]);
 };

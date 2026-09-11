@@ -1,13 +1,7 @@
-import { Stack } from 'expo-router/js-stack';
-import { TransitionPresets } from 'expo-router/build/react-navigation/stack';
+import { Stack } from 'expo-router';
 
+import { SCREEN_GESTURE } from '@/config/navigation';
 import { useTheme } from '@/lib/theme';
-
-const GESTURE = {
-  ...TransitionPresets.SlideFromRightIOS,
-  gestureEnabled: true,
-  gestureResponseDistance: 96,
-};
 
 const EditorLayout = () => {
   const palette = useTheme();
@@ -16,8 +10,8 @@ const EditorLayout = () => {
     <Stack
       screenOptions={{
         headerShown: false,
-        ...GESTURE,
-        cardStyle: { backgroundColor: palette.background },
+        ...SCREEN_GESTURE,
+        contentStyle: { backgroundColor: palette.background },
       }}
     />
   );

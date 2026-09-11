@@ -40,6 +40,7 @@ export interface ToolAnswer {
 
 export interface Ledger {
   rows: readonly CategoryRow[];
+  capped: boolean;
   accounts: readonly BalanceRow[];
   budgets: readonly BudgetRow[];
   due: readonly DueRow[];
@@ -49,6 +50,9 @@ export interface Ledger {
 
 const MOST_ROWS = 20;
 const DAY_MS = 86_400_000;
+
+const CAPPED =
+  'Only the most recent transactions were read, so older ones are missing.';
 
 const money = (value: number, currency: string): string =>
   `${value.toFixed(2)} ${currency}`;
@@ -136,6 +140,7 @@ const searched = (
   return {
     text: [
       `Found ${found.length} matching "${call.text}", totalling ${money(total, settings.baseCurrency)}.`,
+      ...(ledger.capped ? [CAPPED] : []),
       ...found
         .slice(0, MOST_ROWS)
         .map(
