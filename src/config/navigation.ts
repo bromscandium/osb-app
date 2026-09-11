@@ -1,6 +1,6 @@
-export const SCREEN_ANIMATION = 'slide_from_right' as const;
+export const SCREEN_ANIMATION = 'fade_from_bottom' as const;
 
-export const SCREEN_ANIMATION_MS = 200;
+export const SCREEN_ANIMATION_MS = 160;
 
 export const SCREEN_GESTURE = {
   animation: SCREEN_ANIMATION,

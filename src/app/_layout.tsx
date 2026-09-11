@@ -67,12 +67,6 @@ const RootLayout = () => {
         >
           <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
           <Stack.Screen
-            name="(connect)/ai"
-            options={{
-              animation: 'slide_from_left',
-            }}
-          />
-          <Stack.Screen
             name="(modal)/quick-add"
             options={{
               presentation: 'modal',
