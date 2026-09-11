@@ -2,7 +2,8 @@ import 'react-native-get-random-values';
 import '@/lib/i18n';
 import '../../global.css';
 
-import { Stack } from 'expo-router';
+import { Stack } from 'expo-router/js-stack';
+import { TransitionPresets } from 'expo-router/build/react-navigation/stack';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +15,6 @@ import { useAppBootstrap } from '@/hooks/useAppBootstrap';
 import { useResolvedScheme, useTheme } from '@/lib/theme';
 import { AppProviders } from '@/providers/AppProviders';
 import { LAYOUT } from '@/config/spacing';
-import { SCREEN_GESTURE } from '@/config/navigation';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -58,18 +58,23 @@ const RootLayout = () => {
         <Stack
           screenOptions={{
             headerShown: false,
-            ...SCREEN_GESTURE,
-            contentStyle: { backgroundColor: palette.background },
+            ...TransitionPresets.SlideFromRightIOS,
+            gestureEnabled: true,
+            gestureResponseDistance: 96,
+            cardStyle: { backgroundColor: palette.background },
           }}
         >
           <Stack.Screen name="(main)" options={{ gestureEnabled: false }} />
           <Stack.Screen
             name="(modal)/quick-add"
-            options={{ presentation: 'modal', animation: 'slide_from_bottom' }}
+            options={{ ...TransitionPresets.ModalSlideFromBottomIOS }}
           />
           <Stack.Screen
             name="(auth)/lock"
-            options={{ presentation: 'modal' }}
+            options={{
+              ...TransitionPresets.ModalSlideFromBottomIOS,
+              gestureEnabled: false,
+            }}
           />
         </Stack>
       )}
