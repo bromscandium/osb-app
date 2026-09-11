@@ -527,6 +527,11 @@ export const ChatPanel = () => {
 
   return (
     <View className="flex-1">
+      <View
+        pointerEvents="none"
+        className="absolute inset-0 bg-primary/[0.04]"
+      />
+
       <ScrollView
         ref={scroller}
         className="flex-1"

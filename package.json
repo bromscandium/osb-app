@@ -1,6 +1,6 @@
 {
   "name": "osbapp",
-  "version": "1.9.0",
+  "version": "1.10.0dev",
   "private": true,
   "description": "Open source personal finance tracker for Android. Local-first SQLite, real bank APIs instead of notification parsing, voice entry and bring-your-own-key AI.",
   "keywords": [
