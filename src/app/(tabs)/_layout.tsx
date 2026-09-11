@@ -26,7 +26,7 @@ import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
 import { useAppearanceStore } from '@/store/appearance';
 import { useTheme } from '@/lib/theme';
 import { useNavigationStore } from '@/store/navigation';
-import { useTabsStore } from '@/store/tabs';
+import { useTabsStore, type Position } from '@/store/tabs';
 
 export const unstable_settings = { initialRouteName: 'index' };
 
@@ -34,17 +34,26 @@ interface ChromeProps {
   folders: readonly string[];
   state: NodeState;
   navigation: NodeNavigation;
+  position: Position;
 }
 
-const Chrome = ({ folders, state, navigation }: ChromeProps) => {
+const Chrome = ({ folders, state, navigation, position }: ChromeProps) => {
   useNodeBack(state, navigation, folders);
 
-  return <TabChrome folders={folders} state={state} navigation={navigation} />;
+  return (
+    <TabChrome
+      folders={folders}
+      state={state}
+      navigation={navigation}
+      position={position}
+    />
+  );
 };
 
 const Island = ({ folders }: { folders: readonly string[] }) => {
   const here = useTabsStore((state) => state.here);
   const jumpTo = useTabsStore((state) => state.jumpTo);
+  const position = useTabsStore((state) => state.position);
 
   const node = folders.includes(here)
     ? HOME_NODE
@@ -56,7 +65,7 @@ const Island = ({ folders }: { folders: readonly string[] }) => {
     <BottomTabBar
       entries={NODES}
       active={node}
-      hidden={here === ASSISTANT_NODE}
+      position={position}
       onPick={(name) =>
         jumpTo(name === HOME_NODE ? (folders[0] ?? 'index') : name)
       }

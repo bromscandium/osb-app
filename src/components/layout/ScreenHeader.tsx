@@ -8,7 +8,8 @@ const HEADER_ROW = 44;
 
 interface Props {
   leading?: React.ReactNode;
-  title: string;
+  title?: string;
+  titleSlot?: React.ReactNode;
   subtitle?: string;
   action?: React.ReactNode;
   below?: React.ReactNode;
@@ -17,6 +18,7 @@ interface Props {
 export const ScreenHeader = ({
   leading,
   title,
+  titleSlot,
   subtitle,
   action,
   below,
@@ -28,9 +30,11 @@ export const ScreenHeader = ({
     >
       {leading}
       <View className="flex-1">
-        <Text variant="title" numberOfLines={1}>
-          {title}
-        </Text>
+        {titleSlot ?? (
+          <Text variant="title" numberOfLines={1}>
+            {title}
+          </Text>
+        )}
         {subtitle ? <Text variant="caption">{subtitle}</Text> : null}
       </View>
       {action}
