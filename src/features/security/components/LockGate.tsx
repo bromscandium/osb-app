@@ -7,14 +7,11 @@ import { useToast } from '@/components/overlays/Toast';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
-import { minimumLength } from '../domain/policy';
 import { pressed, readyToSubmit, type PadKey } from '../domain/keypad';
 import { useLockState } from '../hooks/useLockState';
 import { useScreenPrivacy } from '../hooks/useScreenPrivacy';
 import { PinDots } from './PinDots';
 import { PinPad } from './PinPad';
-
-const PAD_WIDTH = 240;
 
 interface Props {
   children: React.ReactNode;
@@ -59,7 +56,7 @@ export const LockGate = ({ children }: Props) => {
     const next = pressed(secret, key);
     setSecret(next);
 
-    if (settings.autoUnlock && readyToSubmit(next, settings.length)) {
+    if (readyToSubmit(next, settings.length)) {
       void submit(next);
     }
   };
@@ -100,6 +97,8 @@ export const LockGate = ({ children }: Props) => {
                 onChangeText={setSecret}
                 placeholder={t('security.enterSecret')}
                 autoFocus={!settings.biometricsEnabled}
+                returnKeyType="go"
+                onSubmitEditing={() => void submit(secret)}
               />
             )}
 
@@ -110,43 +109,20 @@ export const LockGate = ({ children }: Props) => {
             ) : null}
 
             {numeric ? (
-              <>
-                <PinPad
-                  biometrics={settings.biometricsEnabled}
-                  disabled={busy || wait > 0}
-                  eraseLabel={t('security.erase')}
-                  biometricsLabel={t('security.useBiometrics')}
-                  onKey={press}
-                />
-
-                <View style={{ width: PAD_WIDTH }} className="pt-4">
-                  <Button
-                    size="lg"
-                    label={t('security.logIn')}
-                    disabled={
-                      wait > 0 || busy || secret.length < minimumLength('pin')
-                    }
-                    onPress={() => void submit(secret)}
-                  />
-                </View>
-              </>
-            ) : (
-              <>
-                <Button
-                  label={t('security.unlock')}
-                  disabled={wait > 0 || busy}
-                  onPress={() => void submit(secret)}
-                />
-
-                {settings.biometricsEnabled ? (
-                  <Button
-                    variant="outline"
-                    label={t('security.useBiometrics')}
-                    onPress={() => void tryBiometrics()}
-                  />
-                ) : null}
-              </>
-            )}
+              <PinPad
+                biometrics={settings.biometricsEnabled}
+                disabled={busy || wait > 0}
+                eraseLabel={t('security.erase')}
+                biometricsLabel={t('security.useBiometrics')}
+                onKey={press}
+              />
+            ) : settings.biometricsEnabled ? (
+              <Button
+                variant="outline"
+                label={t('security.useBiometrics')}
+                onPress={() => void tryBiometrics()}
+              />
+            ) : null}
           </View>
         </Animated.View>
       </View>

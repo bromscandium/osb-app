@@ -1,13 +1,9 @@
-import ChevronLeft from 'lucide-react-native/icons/chevron-left';
-import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
 import {
-  addMonths,
   buildMonth,
-  monthTitle,
   weekdayLabels,
   type CalendarDay,
 } from '@/features/calendar/domain/month';
@@ -18,10 +14,7 @@ interface Props {
   locale: string;
   selectedKey: string;
   rangeEndKey?: string;
-  onMonthChange: (month: Date) => void;
   onSelect: (day: CalendarDay) => void;
-
-  subtitle?: string;
 
   markFor?: (key: string) => string[];
 }
@@ -33,9 +26,7 @@ export const MonthGrid = ({
   locale,
   selectedKey,
   rangeEndKey,
-  onMonthChange,
   onSelect,
-  subtitle,
   markFor,
 }: Props) => {
   const theme = useTheme();
@@ -43,41 +34,8 @@ export const MonthGrid = ({
   const weeks = useMemo(() => buildMonth(month), [month]);
   const labels = useMemo(() => weekdayLabels(locale), [locale]);
 
-  const title = useMemo(() => monthTitle(month, locale), [month, locale]);
-
   return (
     <View>
-      <View className="flex-row items-center">
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="<"
-          onPress={() => onMonthChange(addMonths(month, -1))}
-          className="h-10 w-10 items-center justify-center rounded-full active:opacity-70"
-        >
-          <ChevronLeft color={theme.foreground} size={20} />
-        </Pressable>
-
-        <View className="flex-1 items-center px-1">
-          <Text variant="subheading" numberOfLines={1}>
-            {title}
-          </Text>
-          {subtitle ? (
-            <Text variant="caption" numberOfLines={1}>
-              {subtitle}
-            </Text>
-          ) : null}
-        </View>
-
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel=">"
-          onPress={() => onMonthChange(addMonths(month, 1))}
-          className="h-10 w-10 items-center justify-center rounded-full active:opacity-70"
-        >
-          <ChevronRight color={theme.foreground} size={20} />
-        </Pressable>
-      </View>
-
       <View className="flex-row pt-1">
         {labels.map((weekday) => (
           <View key={weekday} className="flex-1 items-center">

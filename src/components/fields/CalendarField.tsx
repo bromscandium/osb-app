@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { MonthGrid } from '@/features/calendar/components/MonthGrid';
+import { MonthPicker } from '@/features/calendar/components/MonthPicker';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -60,13 +61,16 @@ export const CalendarField = ({
       </Pressable>
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
-        <MonthGrid
-          month={month}
-          locale={locale}
-          selectedKey={isoDay(selected)}
-          onMonthChange={setMonth}
-          onSelect={(day) => pick(day.date)}
-        />
+        <MonthPicker month={month} locale={locale} onMonthChange={setMonth} />
+
+        <View className="pt-2">
+          <MonthGrid
+            month={month}
+            locale={locale}
+            selectedKey={isoDay(selected)}
+            onSelect={(day) => pick(day.date)}
+          />
+        </View>
 
         <View className={`flex-row pt-3 ${LAYOUT.inlineGap}`}>
           <View className="flex-1">

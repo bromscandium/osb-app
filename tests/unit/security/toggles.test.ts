@@ -10,7 +10,6 @@ const settings = (patch = {}) => ({
   lockEnabled: false,
   biometricsEnabled: false,
   widgetLock: false,
-  autoUnlock: false,
   hasSecret: false,
   kind: null,
   length: null,
@@ -30,11 +29,11 @@ describe('securityToggles', () => {
   const lockBound = (toggles: ReturnType<typeof securityToggles>) =>
     toggles.filter((toggle) => toggle.key !== 'screenshots');
 
-  it('offers the same four switches whatever the state', () => {
-    expect(securityToggles(undefined, undefined)).toHaveLength(4);
+  it('offers the same three switches whatever the state', () => {
+    expect(securityToggles(undefined, undefined)).toHaveLength(3);
     expect(
       securityToggles(settings({ lockEnabled: true }), support()),
-    ).toHaveLength(4);
+    ).toHaveLength(3);
   });
 
   it('disables what needs a lock until a lock exists', () => {
@@ -75,29 +74,6 @@ describe('securityToggles', () => {
 
     expect(widget?.hintKey).toBe('security.widgetLockNeedsLock');
     expect(widget?.disabled).toBe(true);
-  });
-});
-
-describe('unlocking as soon as the code is complete', () => {
-  const auto = (patch = {}) =>
-    securityToggles(settings(patch), support()).find(
-      (toggle) => toggle.key === 'autoUnlock',
-    );
-
-  it('is offered once a PIN guards the app', () => {
-    expect(auto({ lockEnabled: true, kind: 'pin' })?.disabled).toBe(false);
-  });
-
-  it('is not offered for a password, which has no length to reach', () => {
-    expect(auto({ lockEnabled: true, kind: 'password' })?.disabled).toBe(true);
-  });
-
-  it('is not offered while nothing guards the app', () => {
-    expect(auto({ kind: 'pin' })?.disabled).toBe(true);
-  });
-
-  it('is off until it is asked for', () => {
-    expect(auto({ lockEnabled: true, kind: 'pin' })?.value).toBe(false);
   });
 });
 

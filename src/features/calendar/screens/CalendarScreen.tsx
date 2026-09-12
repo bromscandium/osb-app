@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { MonthGrid } from '@/features/calendar/components/MonthGrid';
+import { MonthPicker } from '@/features/calendar/components/MonthPicker';
 import { Icon } from '@/components/icons/Icon';
 import { asIconName } from '@/components/icons/names';
 import { Segmented } from '@/components/choice/Segmented';
@@ -106,19 +107,28 @@ const CalendarScreen = () => {
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
-      <View className={`border-b border-border pb-3 ${LAYOUT.screenX}`}>
-        <MonthGrid
+      <View className={`pb-3 pt-3 ${LAYOUT.screenX}`}>
+        <MonthPicker
           month={month}
           locale={locale}
-          selectedKey={selected}
-          rangeEndKey={rangeEnd ?? undefined}
-          onMonthChange={setMonth}
-          onSelect={(day) => pickDay(day.key)}
           subtitle={`${t('calendar.monthTotal')}: ${formatMoney(
             monthTotal(summaries, month),
             baseCurrency,
             { locale },
           )}`}
+          onMonthChange={setMonth}
+        />
+      </View>
+
+      <View
+        className={`border-b border-t border-border py-3 ${LAYOUT.screenX}`}
+      >
+        <MonthGrid
+          month={month}
+          locale={locale}
+          selectedKey={selected}
+          rangeEndKey={rangeEnd ?? undefined}
+          onSelect={(day) => pickDay(day.key)}
           markFor={(key) => {
             const summary = summaries.get(key);
             if (!summary) return [];
