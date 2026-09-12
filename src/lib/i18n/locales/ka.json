@@ -630,7 +630,7 @@
     "wrongSecret": "ეს არასწორია.",
     "unlockReason": "OSB-ის განბლოკვა",
     "removeTitle": "ბლოკირების მოხსნა",
-    "removeHint": "შეიყვანეთ PIN ან პაროლი. ბიომეტრია აქ არ მიიღება.",
+    "removeHint": "შეიყვანეთ PIN ან პაროლი, ან დაადასტურეთ თითის ანაბეჭდით.",
     "remove": "მოხსნა",
     "lockedOut": "ძალიან ბევრი მცდელობა. სცადეთ {{seconds}} წამში.",
     "widgets": "ვიჯეტები",
@@ -664,7 +664,10 @@
     "lockAfterHalfMinute": "30 წამი",
     "lockAfterMinute": "1 წუთი",
     "lockAfterFiveMinutes": "5 წუთი",
-    "lockAfterQuarterHour": "15 წუთი"
+    "lockAfterQuarterHour": "15 წუთი",
+    "changeReason": "დაადასტურეთ კოდის შეცვლა",
+    "removeReason": "დაადასტურეთ ბლოკირების მოხსნა",
+    "lockRemoved": "ბლოკირება მოხსნილია"
   },
   "settings": {
     "title": "პარამეტრები",

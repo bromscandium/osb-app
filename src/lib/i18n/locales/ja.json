@@ -621,7 +621,7 @@
     "wrongSecret": "違います。",
     "unlockReason": "OSB のロックを解除",
     "removeTitle": "ロックを外す",
-    "removeHint": "暗証番号かパスワードを入力してください。ここでは生体認証は使えません。",
+    "removeHint": "PIN かパスワードを入力するか、指紋で確認してください。",
     "remove": "外す",
     "lockedOut": "失敗が続きました。{{seconds}} 秒後にもう一度。",
     "widgets": "ウィジェット",
@@ -655,7 +655,10 @@
     "lockAfterHalfMinute": "30秒",
     "lockAfterMinute": "1分",
     "lockAfterFiveMinutes": "5分",
-    "lockAfterQuarterHour": "15分"
+    "lockAfterQuarterHour": "15分",
+    "changeReason": "コードの変更を確認",
+    "removeReason": "ロックの解除を確認",
+    "lockRemoved": "ロックを解除しました"
   },
   "settings": {
     "title": "設定",

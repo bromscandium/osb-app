@@ -630,7 +630,7 @@
     "wrongSecret": "Δεν είναι σωστό.",
     "unlockReason": "Ξεκλείδωμα του OSB",
     "removeTitle": "Αφαίρεση κλειδώματος",
-    "removeHint": "Δώστε το PIN ή τον κωδικό σας. Τα βιομετρικά δεν γίνονται δεκτά εδώ.",
+    "removeHint": "Δώσε το PIN ή τον κωδικό, ή επιβεβαίωσε με δακτυλικό αποτύπωμα.",
     "remove": "Αφαίρεση",
     "lockedOut": "Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά σε {{seconds}} δ.",
     "widgets": "Γραφικά στοιχεία",
@@ -664,7 +664,10 @@
     "lockAfterHalfMinute": "30 δευτερόλεπτα",
     "lockAfterMinute": "1 λεπτό",
     "lockAfterFiveMinutes": "5 λεπτά",
-    "lockAfterQuarterHour": "15 λεπτά"
+    "lockAfterQuarterHour": "15 λεπτά",
+    "changeReason": "Επιβεβαιώστε την αλλαγή κωδικού",
+    "removeReason": "Επιβεβαιώστε την άρση κλειδώματος",
+    "lockRemoved": "Το κλείδωμα απενεργοποιήθηκε"
   },
   "settings": {
     "title": "Ρυθμίσεις",

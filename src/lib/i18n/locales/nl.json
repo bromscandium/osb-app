@@ -630,7 +630,7 @@
     "wrongSecret": "Dat klopt niet.",
     "unlockReason": "OSB ontgrendelen",
     "removeTitle": "Vergrendeling verwijderen",
-    "removeHint": "Voer je pincode of wachtwoord in. Biometrie wordt hier niet geaccepteerd.",
+    "removeHint": "Voer je pincode of wachtwoord in, of bevestig met je vingerafdruk.",
     "remove": "Verwijderen",
     "lockedOut": "Te veel pogingen. Probeer het over {{seconds}} s opnieuw.",
     "widgets": "Widgets",
@@ -664,7 +664,10 @@
     "lockAfterHalfMinute": "30 seconden",
     "lockAfterMinute": "1 minuut",
     "lockAfterFiveMinutes": "5 minuten",
-    "lockAfterQuarterHour": "15 minuten"
+    "lockAfterQuarterHour": "15 minuten",
+    "changeReason": "Bevestig de codewijziging",
+    "removeReason": "Bevestig het opheffen van de vergrendeling",
+    "lockRemoved": "De vergrendeling staat uit"
   },
   "settings": {
     "title": "Instellingen",

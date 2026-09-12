@@ -639,7 +639,7 @@
     "wrongSecret": "Não está certo.",
     "unlockReason": "Desbloquear a OSB",
     "removeTitle": "Retirar o bloqueio",
-    "removeHint": "Introduza o PIN ou a palavra-passe. Aqui a biometria não é aceite.",
+    "removeHint": "Introduz o PIN ou a palavra-passe, ou confirma com a impressão digital.",
     "remove": "Retirar",
     "lockedOut": "Demasiadas tentativas. Tente de novo daqui a {{seconds}} s.",
     "widgets": "Widgets",
@@ -673,7 +673,10 @@
     "lockAfterHalfMinute": "30 segundos",
     "lockAfterMinute": "1 minuto",
     "lockAfterFiveMinutes": "5 minutos",
-    "lockAfterQuarterHour": "15 minutos"
+    "lockAfterQuarterHour": "15 minutos",
+    "changeReason": "Confirme a alteração do código",
+    "removeReason": "Confirme a remoção do bloqueio",
+    "lockRemoved": "O bloqueio está desativado"
   },
   "settings": {
     "title": "Definições",

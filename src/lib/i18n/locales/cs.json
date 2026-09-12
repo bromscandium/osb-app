@@ -648,7 +648,7 @@
     "wrongSecret": "To nesedí.",
     "unlockReason": "Odemknout OSB",
     "removeTitle": "Odebrat zámek",
-    "removeHint": "Zadejte PIN nebo heslo. Biometrika se tu nepřijímá.",
+    "removeHint": "Zadejte PIN nebo heslo, případně potvrďte otiskem.",
     "remove": "Odebrat",
     "lockedOut": "Příliš mnoho pokusů. Zkuste to za {{seconds}} s.",
     "widgets": "Widgety",
@@ -682,7 +682,10 @@
     "lockAfterHalfMinute": "30 sekundách",
     "lockAfterMinute": "1 minutě",
     "lockAfterFiveMinutes": "5 minutách",
-    "lockAfterQuarterHour": "15 minutách"
+    "lockAfterQuarterHour": "15 minutách",
+    "changeReason": "Potvrďte změnu kódu",
+    "removeReason": "Potvrďte zrušení zámku",
+    "lockRemoved": "Zámek je vypnutý"
   },
   "settings": {
     "title": "Nastavení",

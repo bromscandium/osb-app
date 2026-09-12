@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
 import { SecretPrompt } from '@/features/security/components/SecretPrompt';
+import { useToast } from '@/components/overlays/Toast';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { ChipGroup } from '@/components/choice/ChipGroup';
@@ -53,6 +54,8 @@ const SecurityScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const [removing, setRemoving] = useState(false);
+  const [dropping, setDropping] = useState(false);
+  const toast = useToast();
   const queryClient = useQueryClient();
 
   const { data: settings } = useQuery({
@@ -109,19 +112,31 @@ const SecurityScreen = () => {
   };
 
   const drop = async () => {
-    if (
-      settings?.biometricsEnabled &&
-      biometrics?.available &&
-      biometrics.enrolled &&
-      (await authenticate(t('security.unlockReason')))
-    ) {
-      await clearSecret();
-      await invalidate();
+    if (dropping) return;
 
-      return;
+    setDropping(true);
+
+    try {
+      const byFinger =
+        (settings?.biometricsEnabled ?? false) &&
+        (biometrics?.available ?? false) &&
+        (biometrics?.enrolled ?? false);
+
+      if (byFinger && (await authenticate(t('security.removeReason')))) {
+        await clearSecret();
+        await invalidate();
+
+        toast(t('security.lockRemoved'), 'success');
+
+        return;
+      }
+
+      setRemoving(true);
+    } catch {
+      setRemoving(true);
+    } finally {
+      setDropping(false);
     }
-
-    setRemoving(true);
   };
 
   const lockEnabled = settings?.lockEnabled ?? false;
@@ -153,6 +168,7 @@ const SecurityScreen = () => {
                 ? t(`security.currentMethod.${settings.kind}`)
                 : t('security.requirePinHint')
             }
+            disabled={dropping}
             value={lockEnabled}
             onValueChange={(value) => {
               if (value) {

@@ -132,6 +132,15 @@ export const useLockState = (): LockState => {
     return () => subscription.remove();
   }, [settings?.lockEnabled, settings?.hasSecret, settings?.lockAfter]);
 
+  useEffect(() => {
+    if (!locked) return;
+
+    void getLockSettings().then(
+      (value) => setSettings(value),
+      () => undefined,
+    );
+  }, [locked]);
+
   const unlock = useCallback(async (secret: string) => {
     const attempts = await readAttempts();
     const waiting = secondsLeft(attempts.failures, attempts.lastFailureAt);

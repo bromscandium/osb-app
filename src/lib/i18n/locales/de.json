@@ -630,7 +630,7 @@
     "wrongSecret": "Das stimmt nicht.",
     "unlockReason": "OSB entsperren",
     "removeTitle": "Sperre entfernen",
-    "removeHint": "Gib deine PIN oder dein Passwort ein. Biometrie wird hier nicht akzeptiert.",
+    "removeHint": "Gib PIN oder Passwort ein oder bestätige mit dem Fingerabdruck.",
     "remove": "Entfernen",
     "lockedOut": "Zu viele Versuche. Versuche es in {{seconds}} s erneut.",
     "widgets": "Widgets",
@@ -664,7 +664,10 @@
     "lockAfterHalfMinute": "30 Sekunden",
     "lockAfterMinute": "1 Minute",
     "lockAfterFiveMinutes": "5 Minuten",
-    "lockAfterQuarterHour": "15 Minuten"
+    "lockAfterQuarterHour": "15 Minuten",
+    "changeReason": "Änderung des Codes bestätigen",
+    "removeReason": "Aufheben der Sperre bestätigen",
+    "lockRemoved": "Die Sperre ist aus"
   },
   "settings": {
     "title": "Einstellungen",

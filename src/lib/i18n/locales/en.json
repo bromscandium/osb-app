@@ -630,7 +630,7 @@
     "wrongSecret": "That is not right.",
     "unlockReason": "Unlock OSB",
     "removeTitle": "Remove the lock",
-    "removeHint": "Enter your PIN or password. Biometrics are not accepted here.",
+    "removeHint": "Enter your PIN or password, or confirm with your fingerprint.",
     "remove": "Remove",
     "lockedOut": "Too many attempts. Try again in {{seconds}}s.",
     "widgets": "Widgets",
@@ -664,7 +664,10 @@
     "lockAfterHalfMinute": "30 seconds",
     "lockAfterMinute": "1 minute",
     "lockAfterFiveMinutes": "5 minutes",
-    "lockAfterQuarterHour": "15 minutes"
+    "lockAfterQuarterHour": "15 minutes",
+    "changeReason": "Confirm to change the code",
+    "removeReason": "Confirm to remove the lock",
+    "lockRemoved": "The lock is off"
   },
   "settings": {
     "title": "Settings",

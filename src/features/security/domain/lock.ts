@@ -165,11 +165,15 @@ export const setSecret = async (
   const salt = Crypto.randomUUID();
   const hashed = await hashSlowly(secret, salt, onProgress);
 
-  await putSecret(KEYS.salt, salt);
-  await putSecret(KEYS.secret, hashed);
-  await putSecret(KEYS.kind, kind);
-  await putSecret(KEYS.length, String(secret.length));
+  await Promise.all([
+    putSecret(KEYS.salt, salt),
+    putSecret(KEYS.secret, hashed),
+    putSecret(KEYS.kind, kind),
+    putSecret(KEYS.length, String(secret.length)),
+  ]);
+
   await writeFlag(KEYS.lockEnabled, true);
+  await clearAttempts();
 };
 
 export interface AttemptState {
@@ -255,6 +259,7 @@ export const clearSecret = async (): Promise<void> => {
   ]);
   await writeFlag(KEYS.lockEnabled, false);
   await writeFlag(KEYS.biometrics, false);
+  await clearAttempts();
 };
 
 export const setBiometricsEnabled = (value: boolean): Promise<void> =>
@@ -267,9 +272,15 @@ export const authenticate = async (reason: string): Promise<boolean> => {
   const { available, enrolled } = await getBiometricSupport();
   if (!available || !enrolled) return false;
 
+  const attempts = await readAttempts();
+  if (remainingLockout(attempts.failures, attempts.lastFailureAt, Date.now())) {
+    return false;
+  }
+
   const result = await LocalAuthentication.authenticateAsync({
     promptMessage: reason,
     disableDeviceFallback: true,
+    biometricsSecurityLevel: 'strong',
   });
 
   return result.success;

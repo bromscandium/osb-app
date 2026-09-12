@@ -621,7 +621,7 @@
     "wrongSecret": "不对。",
     "unlockReason": "解锁 OSB",
     "removeTitle": "移除锁",
-    "removeHint": "输入你的 PIN 或密码。这里不接受生物识别。",
+    "removeHint": "输入 PIN 或密码，或用指纹确认。",
     "remove": "移除",
     "lockedOut": "尝试太多次了。请 {{seconds}} 秒后再试。",
     "widgets": "小组件",
@@ -655,7 +655,10 @@
     "lockAfterHalfMinute": "30 秒",
     "lockAfterMinute": "1 分钟",
     "lockAfterFiveMinutes": "5 分钟",
-    "lockAfterQuarterHour": "15 分钟"
+    "lockAfterQuarterHour": "15 分钟",
+    "changeReason": "确认更改密码",
+    "removeReason": "确认移除锁定",
+    "lockRemoved": "锁定已关闭"
   },
   "settings": {
     "title": "设置",

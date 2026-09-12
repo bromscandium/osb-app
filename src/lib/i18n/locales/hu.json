@@ -630,7 +630,7 @@
     "wrongSecret": "Ez nem stimmel.",
     "unlockReason": "Az OSB feloldása",
     "removeTitle": "Zár eltávolítása",
-    "removeHint": "Add meg a PIN-t vagy a jelszót. Biometria itt nem érvényes.",
+    "removeHint": "Add meg a PIN-t vagy a jelszót, vagy erősítsd meg ujjlenyomattal.",
     "remove": "Eltávolítás",
     "lockedOut": "Túl sok próbálkozás. Próbáld újra {{seconds}} s múlva.",
     "widgets": "Modulok",
@@ -664,7 +664,10 @@
     "lockAfterHalfMinute": "30 másodperc",
     "lockAfterMinute": "1 perc",
     "lockAfterFiveMinutes": "5 perc",
-    "lockAfterQuarterHour": "15 perc"
+    "lockAfterQuarterHour": "15 perc",
+    "changeReason": "Erősítse meg a kód módosítását",
+    "removeReason": "Erősítse meg a zár feloldását",
+    "lockRemoved": "A zár ki van kapcsolva"
   },
   "settings": {
     "title": "Beállítások",

@@ -639,7 +639,7 @@
     "wrongSecret": "No es correcto.",
     "unlockReason": "Desbloquear OSB",
     "removeTitle": "Quitar el bloqueo",
-    "removeHint": "Escribe tu PIN o contraseña. Aquí no se acepta la biometría.",
+    "removeHint": "Escribe el PIN o la contraseña, o confirma con la huella.",
     "remove": "Quitar",
     "lockedOut": "Demasiados intentos. Prueba otra vez en {{seconds}} s.",
     "widgets": "Widgets",
@@ -673,7 +673,10 @@
     "lockAfterHalfMinute": "30 segundos",
     "lockAfterMinute": "1 minuto",
     "lockAfterFiveMinutes": "5 minutos",
-    "lockAfterQuarterHour": "15 minutos"
+    "lockAfterQuarterHour": "15 minutos",
+    "changeReason": "Confirma el cambio de código",
+    "removeReason": "Confirma la retirada del bloqueo",
+    "lockRemoved": "El bloqueo está desactivado"
   },
   "settings": {
     "title": "Ajustes",

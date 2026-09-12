@@ -648,7 +648,7 @@
     "wrongSecret": "Це не той код.",
     "unlockReason": "Розблокувати OSB",
     "removeTitle": "Зняти блокування",
-    "removeHint": "Введіть PIN або пароль. Біометрія тут не приймається.",
+    "removeHint": "Введіть пінкод чи пароль або підтвердьте відбитком.",
     "remove": "Зняти",
     "lockedOut": "Забагато спроб. Спробуйте за {{seconds}} с.",
     "widgets": "Віджети",
@@ -682,7 +682,10 @@
     "lockAfterHalfMinute": "30 секунд",
     "lockAfterMinute": "1 хвилину",
     "lockAfterFiveMinutes": "5 хвилин",
-    "lockAfterQuarterHour": "15 хвилин"
+    "lockAfterQuarterHour": "15 хвилин",
+    "changeReason": "Підтвердьте зміну коду",
+    "removeReason": "Підтвердьте зняття блокування",
+    "lockRemoved": "Блокування знято"
   },
   "settings": {
     "title": "Налаштування",

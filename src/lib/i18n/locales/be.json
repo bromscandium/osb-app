@@ -648,7 +648,7 @@
     "wrongSecret": "Гэта не тое.",
     "unlockReason": "Адамкнуць OSB",
     "removeTitle": "Зняць замок",
-    "removeHint": "Увядзіце PIN або пароль. Біяметрыя тут не прымаецца.",
+    "removeHint": "Увядзіце пінкод ці пароль або пацвердзіце адбіткам.",
     "remove": "Зняць",
     "lockedOut": "Зашмат спробаў. Паспрабуйце праз {{seconds}} с.",
     "widgets": "Віджэты",
@@ -682,7 +682,10 @@
     "lockAfterHalfMinute": "30 секунд",
     "lockAfterMinute": "1 хвіліну",
     "lockAfterFiveMinutes": "5 хвілін",
-    "lockAfterQuarterHour": "15 хвілін"
+    "lockAfterQuarterHour": "15 хвілін",
+    "changeReason": "Пацвердзіце змену коду",
+    "removeReason": "Пацвердзіце зняцце блакіроўкі",
+    "lockRemoved": "Блакіроўка знятая"
   },
   "settings": {
     "title": "Налады",

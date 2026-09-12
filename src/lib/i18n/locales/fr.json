@@ -639,7 +639,7 @@
     "wrongSecret": "Ce n’est pas cela.",
     "unlockReason": "Déverrouiller OSB",
     "removeTitle": "Retirer le verrouillage",
-    "removeHint": "Saisissez votre code ou mot de passe. La biométrie n’est pas acceptée ici.",
+    "removeHint": "Saisis ton code ou ton mot de passe, ou confirme avec ton empreinte.",
     "remove": "Retirer",
     "lockedOut": "Trop de tentatives. Réessayez dans {{seconds}} s.",
     "widgets": "Widgets",
@@ -673,7 +673,10 @@
     "lockAfterHalfMinute": "30 secondes",
     "lockAfterMinute": "1 minute",
     "lockAfterFiveMinutes": "5 minutes",
-    "lockAfterQuarterHour": "15 minutes"
+    "lockAfterQuarterHour": "15 minutes",
+    "changeReason": "Confirmez le changement de code",
+    "removeReason": "Confirmez la levée du verrou",
+    "lockRemoved": "Le verrou est retiré"
   },
   "settings": {
     "title": "Réglages",

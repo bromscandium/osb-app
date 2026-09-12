@@ -621,7 +621,7 @@
     "wrongSecret": "맞지 않습니다.",
     "unlockReason": "OSB 잠금 해제",
     "removeTitle": "잠금 없애기",
-    "removeHint": "PIN이나 비밀번호를 넣으세요. 여기서는 생체 인식이 통하지 않습니다.",
+    "removeHint": "PIN 또는 비밀번호를 입력하거나 지문으로 확인하세요.",
     "remove": "없애기",
     "lockedOut": "너무 여러 번 시도했습니다. {{seconds}}초 뒤에 다시 하세요.",
     "widgets": "위젯",
@@ -655,7 +655,10 @@
     "lockAfterHalfMinute": "30초",
     "lockAfterMinute": "1분",
     "lockAfterFiveMinutes": "5분",
-    "lockAfterQuarterHour": "15분"
+    "lockAfterQuarterHour": "15분",
+    "changeReason": "코드 변경을 확인하세요",
+    "removeReason": "잠금 해제를 확인하세요",
+    "lockRemoved": "잠금을 해제했습니다"
   },
   "settings": {
     "title": "설정",

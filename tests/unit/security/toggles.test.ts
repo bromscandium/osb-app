@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { remainingLockout } from '@/features/security/domain/policy';
 import {
   asLockDelay,
   lockedAfter,
@@ -95,5 +96,19 @@ describe('when the lock comes back', () => {
     expect(asLockDelay(null)).toBe(30);
     expect(asLockDelay('nonsense')).toBe(30);
     expect(asLockDelay('900')).toBe(900);
+  });
+});
+
+describe('what a lockout blocks', () => {
+  it('holds a backoff open for the whole wait', () => {
+    expect(remainingLockout(6, 1_000, 1_500)).toBeGreaterThan(0);
+  });
+
+  it('lets go once the wait is spent', () => {
+    expect(remainingLockout(6, 1_000, 1_000 + 60_001)).toBe(0);
+  });
+
+  it('never holds while the free attempts remain', () => {
+    expect(remainingLockout(5, 1_000, 1_100)).toBe(0);
   });
 });

@@ -630,7 +630,7 @@
     "wrongSecret": "Bu doğru değil.",
     "unlockReason": "OSB kilidini aç",
     "removeTitle": "Kilidi kaldır",
-    "removeHint": "PIN'inizi ya da parolanızı girin. Burada biyometri kabul edilmez.",
+    "removeHint": "PIN veya parolanı gir ya da parmak iziyle onayla.",
     "remove": "Kaldır",
     "lockedOut": "Çok fazla deneme. {{seconds}} sn sonra yeniden deneyin.",
     "widgets": "Widget'lar",
@@ -664,7 +664,10 @@
     "lockAfterHalfMinute": "30 saniye",
     "lockAfterMinute": "1 dakika",
     "lockAfterFiveMinutes": "5 dakika",
-    "lockAfterQuarterHour": "15 dakika"
+    "lockAfterQuarterHour": "15 dakika",
+    "changeReason": "Kod değişikliğini onayla",
+    "removeReason": "Kilidin kaldırılmasını onayla",
+    "lockRemoved": "Kilit kapalı"
   },
   "settings": {
     "title": "Ayarlar",

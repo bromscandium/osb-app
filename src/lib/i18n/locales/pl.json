@@ -648,7 +648,7 @@
     "wrongSecret": "To nie to.",
     "unlockReason": "Odblokuj OSB",
     "removeTitle": "Usuń blokadę",
-    "removeHint": "Wpisz PIN albo hasło. Biometria nie jest tu przyjmowana.",
+    "removeHint": "Wpisz PIN lub hasło albo potwierdź odciskiem palca.",
     "remove": "Usuń",
     "lockedOut": "Za dużo prób. Spróbuj za {{seconds}} s.",
     "widgets": "Widżety",
@@ -682,7 +682,10 @@
     "lockAfterHalfMinute": "30 sekundach",
     "lockAfterMinute": "1 minucie",
     "lockAfterFiveMinutes": "5 minutach",
-    "lockAfterQuarterHour": "15 minutach"
+    "lockAfterQuarterHour": "15 minutach",
+    "changeReason": "Potwierdź zmianę kodu",
+    "removeReason": "Potwierdź usunięcie blokady",
+    "lockRemoved": "Blokada jest wyłączona"
   },
   "settings": {
     "title": "Ustawienia",

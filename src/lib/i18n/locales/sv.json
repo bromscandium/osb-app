@@ -630,7 +630,7 @@
     "wrongSecret": "Det stämmer inte.",
     "unlockReason": "Lås upp OSB",
     "removeTitle": "Ta bort låset",
-    "removeHint": "Skriv din pinkod eller ditt lösenord. Biometri godtas inte här.",
+    "removeHint": "Skriv din pinkod eller ditt lösenord, eller bekräfta med fingeravtryck.",
     "remove": "Ta bort",
     "lockedOut": "För många försök. Försök igen om {{seconds}} s.",
     "widgets": "Widgetar",
@@ -664,7 +664,10 @@
     "lockAfterHalfMinute": "30 sekunder",
     "lockAfterMinute": "1 minut",
     "lockAfterFiveMinutes": "5 minuter",
-    "lockAfterQuarterHour": "15 minuter"
+    "lockAfterQuarterHour": "15 minuter",
+    "changeReason": "Bekräfta att koden ändras",
+    "removeReason": "Bekräfta att låset tas bort",
+    "lockRemoved": "Låset är av"
   },
   "settings": {
     "title": "Inställningar",

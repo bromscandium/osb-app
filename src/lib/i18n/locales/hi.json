@@ -630,7 +630,7 @@
     "wrongSecret": "यह सही नहीं है।",
     "unlockReason": "OSB खोलें",
     "removeTitle": "लॉक हटाएँ",
-    "removeHint": "अपना पिन या पासवर्ड डालें। यहाँ बायोमेट्रिक नहीं चलेगा।",
+    "removeHint": "अपना पिन या पासवर्ड डालें, या फ़िंगरप्रिंट से पुष्टि करें।",
     "remove": "हटाएँ",
     "lockedOut": "बहुत बार कोशिश हुई। {{seconds}} सेकंड बाद फिर देखें।",
     "widgets": "विजेट",
@@ -664,7 +664,10 @@
     "lockAfterHalfMinute": "30 सेकंड",
     "lockAfterMinute": "1 मिनट",
     "lockAfterFiveMinutes": "5 मिनट",
-    "lockAfterQuarterHour": "15 मिनट"
+    "lockAfterQuarterHour": "15 मिनट",
+    "changeReason": "कोड बदलने की पुष्टि करें",
+    "removeReason": "लॉक हटाने की पुष्टि करें",
+    "lockRemoved": "लॉक हटा दिया गया"
   },
   "settings": {
     "title": "सेटिंग",

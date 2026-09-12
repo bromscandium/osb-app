@@ -621,7 +621,7 @@
     "wrongSecret": "Không đúng.",
     "unlockReason": "Mở khoá OSB",
     "removeTitle": "Bỏ khoá",
-    "removeHint": "Nhập mã PIN hoặc mật khẩu của bạn. Ở đây không nhận sinh trắc học.",
+    "removeHint": "Nhập mã PIN hoặc mật khẩu, hoặc xác nhận bằng vân tay.",
     "remove": "Bỏ",
     "lockedOut": "Thử quá nhiều lần. Hãy thử lại sau {{seconds}} giây.",
     "widgets": "Tiện ích",
@@ -655,7 +655,10 @@
     "lockAfterHalfMinute": "30 giây",
     "lockAfterMinute": "1 phút",
     "lockAfterFiveMinutes": "5 phút",
-    "lockAfterQuarterHour": "15 phút"
+    "lockAfterQuarterHour": "15 phút",
+    "changeReason": "Xác nhận đổi mã",
+    "removeReason": "Xác nhận gỡ khoá",
+    "lockRemoved": "Đã tắt khoá"
   },
   "settings": {
     "title": "Cài đặt",

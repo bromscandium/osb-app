@@ -639,7 +639,7 @@
     "wrongSecret": "Nu e corect.",
     "unlockReason": "Deblochează OSB",
     "removeTitle": "Scoate blocarea",
-    "removeHint": "Introdu PIN-ul sau parola. Biometria nu este acceptată aici.",
+    "removeHint": "Introdu PIN-ul sau parola ori confirmă cu amprenta.",
     "remove": "Scoate",
     "lockedOut": "Prea multe încercări. Mai încearcă peste {{seconds}} s.",
     "widgets": "Widgeturi",
@@ -673,7 +673,10 @@
     "lockAfterHalfMinute": "30 de secunde",
     "lockAfterMinute": "1 minut",
     "lockAfterFiveMinutes": "5 minute",
-    "lockAfterQuarterHour": "15 minute"
+    "lockAfterQuarterHour": "15 minute",
+    "changeReason": "Confirmă schimbarea codului",
+    "removeReason": "Confirmă eliminarea blocării",
+    "lockRemoved": "Blocarea este dezactivată"
   },
   "settings": {
     "title": "Setări",

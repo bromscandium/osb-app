@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
@@ -44,39 +44,45 @@ const LockScreen = () => {
   const [confirmation, setConfirmation] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [share, setShare] = useState<number | null>(null);
-  const [vouched, setVouched] = useState(false);
+
+  const byFinger = changing && (settings?.biometricsEnabled ?? false);
 
   const problem = validateSecret(kind, secret);
   const ready =
     !problem &&
     secret === confirmation &&
-    (!changing || vouched || current.length > 0) &&
+    (!changing || byFinger || current.length > 0) &&
     share === null;
-
-  useEffect(() => {
-    if (!changing || vouched || !settings?.biometricsEnabled) return;
-
-    void authenticate(t('security.unlockReason')).then((passed) => {
-      if (passed) setVouched(true);
-    });
-  }, [changing, vouched, settings?.biometricsEnabled, t]);
 
   const submit = async () => {
     setError(null);
     setShare(0);
 
-    if (changing && !vouched && !(await secretMatches(current, setShare))) {
+    try {
+      if (changing && byFinger) {
+        const passed = await authenticate(t('security.changeReason'));
+
+        if (!passed) {
+          setShare(null);
+          setError(t('security.errors.wrongCurrent'));
+          return;
+        }
+      } else if (changing && !(await secretMatches(current, setShare))) {
+        setShare(null);
+        setError(t('security.errors.wrongCurrent'));
+        return;
+      }
+
+      await setSecret(kind, secret, setShare);
+      await queryClient.invalidateQueries({ queryKey: ['security'] });
+
+      setShare(null);
+      toast(t('security.secretSaved'), 'success');
+      router.back();
+    } catch {
       setShare(null);
       setError(t('security.errors.wrongCurrent'));
-      return;
     }
-
-    await setSecret(kind, secret, setShare);
-    await queryClient.invalidateQueries({ queryKey: ['security'] });
-
-    setShare(null);
-    toast(t('security.secretSaved'), 'success');
-    router.back();
   };
 
   const forKind = (value: SecretKind) => ({
@@ -109,7 +115,7 @@ const LockScreen = () => {
 
         <Section>
           <Stack gap="field">
-            {changing && !vouched ? (
+            {changing && !byFinger ? (
               <SecretField
                 label={t('security.enterCurrent')}
                 revealLabel={t('security.reveal')}

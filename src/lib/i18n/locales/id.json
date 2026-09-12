@@ -621,7 +621,7 @@
     "wrongSecret": "Itu tidak benar.",
     "unlockReason": "Buka kunci OSB",
     "removeTitle": "Lepas kuncinya",
-    "removeHint": "Masukkan PIN atau kata sandi Anda. Biometrik tidak diterima di sini.",
+    "removeHint": "Masukkan PIN atau kata sandi, atau konfirmasi dengan sidik jari.",
     "remove": "Lepas",
     "lockedOut": "Terlalu banyak percobaan. Coba lagi dalam {{seconds}} d.",
     "widgets": "Widget",
@@ -655,7 +655,10 @@
     "lockAfterHalfMinute": "30 detik",
     "lockAfterMinute": "1 menit",
     "lockAfterFiveMinutes": "5 menit",
-    "lockAfterQuarterHour": "15 menit"
+    "lockAfterQuarterHour": "15 menit",
+    "changeReason": "Konfirmasi penggantian kode",
+    "removeReason": "Konfirmasi penghapusan kunci",
+    "lockRemoved": "Kunci dimatikan"
   },
   "settings": {
     "title": "Pengaturan",
