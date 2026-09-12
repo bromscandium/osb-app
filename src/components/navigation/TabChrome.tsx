@@ -16,7 +16,7 @@ import { useTabsStore, type Position } from '@/store/tabs';
 
 const SETTLE = 220;
 const EASE = Easing.bezier(0.32, 0.72, 0, 1);
-const RISE = 18;
+const SHIFT = 24;
 
 interface Props {
   folders: readonly string[];
@@ -124,9 +124,9 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
             opacity: folderShare,
             transform: [
               {
-                translateY: folderShare.interpolate({
+                translateX: folderShare.interpolate({
                   inputRange: [0, 1],
-                  outputRange: [-RISE, 0],
+                  outputRange: [SHIFT, 0],
                 }),
               },
             ],
