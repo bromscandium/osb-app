@@ -23,6 +23,7 @@ export const TabPager = ({ index, onIndexChange, children }: Props) => {
     <PagerView
       ref={pager}
       style={{ flex: 1 }}
+      scrollEnabled={false}
       initialPage={index}
       onPageSelected={(event) => {
         const chosen = event.nativeEvent.position;
