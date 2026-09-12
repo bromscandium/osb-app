@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, View } from 'react-native';
+import Reanimated, { Easing, LinearTransition } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
@@ -12,6 +13,9 @@ import { Text } from '@/components/ui/Text';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import { useChromeStore } from '@/store/chrome';
 import { useTabsStore, type Position } from '@/store/tabs';
+
+const SETTLE = 220;
+const RISE = 18;
 
 interface Props {
   folders: readonly string[];
@@ -34,9 +38,8 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   const above = useChromeStore((store) => store.above);
   const below = useChromeStore((store) => store.below);
 
-  const [span, setSpan] = useState(0);
-
   const here = state.routeNames[state.index] ?? '';
+  const onFolder = folders.includes(here);
   const last = folders.length;
 
   useEffect(() => {
@@ -63,7 +66,13 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   ];
 
   return (
-    <View className="bg-background" style={{ paddingTop: insets.top }}>
+    <Reanimated.View
+      layout={LinearTransition.duration(SETTLE).easing(
+        Easing.bezier(0.32, 0.72, 0, 1),
+      )}
+      className="bg-background"
+      style={{ paddingTop: insets.top }}
+    >
       <ScreenHeader
         action={action}
         titleSlot={
@@ -86,15 +95,19 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
         }
       />
 
-      <Animated.View
-        style={{
-          opacity: folderShare,
-          height: span === 0 ? undefined : Animated.multiply(folderShare, span),
-        }}
-        className="overflow-hidden"
-      >
-        <View
-          onLayout={(event) => setSpan(event.nativeEvent.layout.height)}
+      {onFolder ? (
+        <Animated.View
+          style={{
+            opacity: folderShare,
+            transform: [
+              {
+                translateY: folderShare.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [-RISE, 0],
+                }),
+              },
+            ],
+          }}
           className={`gap-3 border-b border-border pb-3 ${LAYOUT.screenX}`}
         >
           <FolderChips
@@ -104,8 +117,8 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
           />
           {above}
           {below}
-        </View>
-      </Animated.View>
-    </View>
+        </Animated.View>
+      ) : null}
+    </Reanimated.View>
   );
 };
