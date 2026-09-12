@@ -49,12 +49,6 @@ export const ORGANISE_ENTRIES: HubEntry[] = [
     icon: 'Users',
     tint: '#8A63D2',
   },
-  {
-    href: '/banks',
-    labelKey: 'tabs.banks',
-    icon: 'Landmark',
-    tint: '#2FA8A0',
-  },
 ];
 
 export const SETTINGS_ENTRIES: HubEntry[] = [
