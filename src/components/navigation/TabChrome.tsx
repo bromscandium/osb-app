@@ -1,7 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, View } from 'react-native';
-import Reanimated, { Easing, LinearTransition } from 'react-native-reanimated';
+import Reanimated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
@@ -16,7 +21,6 @@ import { useTabsStore, type Position } from '@/store/tabs';
 
 const SETTLE = 220;
 const EASE = Easing.bezier(0.32, 0.72, 0, 1);
-const SHIFT = 24;
 
 interface Props {
   folders: readonly string[];
@@ -40,6 +44,28 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   const here = state.routeNames[state.index] ?? '';
   const onFolder = folders.includes(here);
   const last = folders.length;
+
+  const [span, setSpan] = useState(0);
+  const tall = useSharedValue(0);
+  const open = useSharedValue(onFolder ? 1 : 0);
+
+  useEffect(() => {
+    open.value = withTiming(onFolder ? 1 : 0, {
+      duration: SETTLE,
+      easing: EASE,
+    });
+  }, [onFolder, open]);
+
+  useEffect(() => {
+    if (span === 0) return;
+
+    tall.value =
+      tall.value === 0
+        ? span
+        : withTiming(span, { duration: SETTLE, easing: EASE });
+  }, [span, tall]);
+
+  const box = useAnimatedStyle(() => ({ height: tall.value * open.value }));
 
   useEffect(() => {
     useTabsStore.getState().report(here, navigation.jumpTo, position);
@@ -86,11 +112,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   ];
 
   return (
-    <Reanimated.View
-      layout={LinearTransition.duration(SETTLE).easing(EASE)}
-      className="bg-background"
-      style={{ paddingTop: insets.top }}
-    >
+    <View className="bg-background" style={{ paddingTop: insets.top }}>
       <ScreenHeader
         action={
           <View>
@@ -118,43 +140,35 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
         }
       />
 
-      {onFolder ? (
-        <Animated.View
-          style={{
-            opacity: folderShare,
-            transform: [
-              {
-                translateX: folderShare.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [SHIFT, 0],
-                }),
-              },
-            ],
-          }}
-          className={`gap-3 border-b border-border pb-3 ${LAYOUT.screenX}`}
-        >
-          <FolderChips
-            folders={folders}
-            active={here}
-            onPick={(name) => navigation.jumpTo(name)}
-          />
+      <Reanimated.View style={box} className="overflow-hidden">
+        <View onLayout={(event) => setSpan(event.nativeEvent.layout.height)}>
+          <Animated.View
+            style={{ opacity: folderShare }}
+            className={`gap-3 border-b border-border pb-3 ${LAYOUT.screenX}`}
+          >
+            <FolderChips
+              folders={folders}
+              active={here}
+              onPick={(name) => navigation.jumpTo(name)}
+            />
 
-          <View>
-            {folders.map((name, at) => (
-              <View key={name}>
-                {stacked(
-                  name === here,
-                  <View className="gap-3">
-                    {parts[name]?.above}
-                    {parts[name]?.below}
-                  </View>,
-                  shareOf(at + 1, at + 1),
-                )}
-              </View>
-            ))}
-          </View>
-        </Animated.View>
-      ) : null}
-    </Reanimated.View>
+            <View>
+              {folders.map((name, at) => (
+                <View key={name}>
+                  {stacked(
+                    name === here,
+                    <View className="gap-3">
+                      {parts[name]?.above}
+                      {parts[name]?.below}
+                    </View>,
+                    shareOf(at + 1, at + 1),
+                  )}
+                </View>
+              ))}
+            </View>
+          </Animated.View>
+        </View>
+      </Reanimated.View>
+    </View>
   );
 };
