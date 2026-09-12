@@ -68,30 +68,29 @@ const ReportsScreen = () => {
 
   const accountIds = accountId ? [accountId] : undefined;
 
-  useFolderChrome(
-    <HelpButton section="reports" />,
-    <Stack gap="inline">
-      <Segmented
-        value={tab}
-        onChange={setTab}
-        options={reportTabList.map((entry) => ({
-          value: entry.key,
-          label: t(entry.titleKey),
-        }))}
-      />
-
-      <PeriodBar
-        label={labelOf(cursor, locale)}
-        previousLabel={t('reports.previousPeriod')}
-        nextLabel={t('reports.nextPeriod')}
-        onStep={(delta) => setCursor((current) => stepBy(current, delta))}
-        onPress={() => setSettingsOpen(true)}
-      />
-    </Stack>,
-  );
+  useFolderChrome(<HelpButton section="reports" />);
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
+      <Stack gap="inline" className={`pb-3 pt-3 ${LAYOUT.screenX}`}>
+        <Segmented
+          value={tab}
+          onChange={setTab}
+          options={reportTabList.map((entry) => ({
+            value: entry.key,
+            label: t(entry.titleKey),
+          }))}
+        />
+
+        <PeriodBar
+          label={labelOf(cursor, locale)}
+          previousLabel={t('reports.previousPeriod')}
+          nextLabel={t('reports.nextPeriod')}
+          onStep={(delta) => setCursor((current) => stepBy(current, delta))}
+          onPress={() => setSettingsOpen(true)}
+        />
+      </Stack>
+
       {loading ? (
         <View className="flex-1 items-center justify-center py-10">
           <Loader />

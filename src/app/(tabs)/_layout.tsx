@@ -53,7 +53,6 @@ const Chrome = ({ folders, state, navigation, position }: ChromeProps) => {
 const Island = ({ folders }: { folders: readonly string[] }) => {
   const here = useTabsStore((state) => state.here);
   const jumpTo = useTabsStore((state) => state.jumpTo);
-  const position = useTabsStore((state) => state.position);
 
   const node = folders.includes(here)
     ? HOME_NODE
@@ -65,7 +64,6 @@ const Island = ({ folders }: { folders: readonly string[] }) => {
     <BottomTabBar
       entries={NODES}
       active={node}
-      position={position}
       onPick={(name) =>
         jumpTo(name === HOME_NODE ? (folders[0] ?? 'index') : name)
       }
