@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
@@ -16,6 +16,7 @@ import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import {
   getLockSettings,
+  authenticate,
   minimumLength,
   secretKinds,
   secretMatches,
@@ -43,19 +44,28 @@ const LockScreen = () => {
   const [confirmation, setConfirmation] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [share, setShare] = useState<number | null>(null);
+  const [vouched, setVouched] = useState(false);
 
   const problem = validateSecret(kind, secret);
   const ready =
     !problem &&
     secret === confirmation &&
-    (!changing || current.length > 0) &&
+    (!changing || vouched || current.length > 0) &&
     share === null;
+
+  useEffect(() => {
+    if (!changing || vouched || !settings?.biometricsEnabled) return;
+
+    void authenticate(t('security.unlockReason')).then((passed) => {
+      if (passed) setVouched(true);
+    });
+  }, [changing, vouched, settings?.biometricsEnabled, t]);
 
   const submit = async () => {
     setError(null);
     setShare(0);
 
-    if (changing && !(await secretMatches(current, setShare))) {
+    if (changing && !vouched && !(await secretMatches(current, setShare))) {
       setShare(null);
       setError(t('security.errors.wrongCurrent'));
       return;
@@ -99,7 +109,7 @@ const LockScreen = () => {
 
         <Section>
           <Stack gap="field">
-            {changing ? (
+            {changing && !vouched ? (
               <SecretField
                 label={t('security.enterCurrent')}
                 revealLabel={t('security.reveal')}

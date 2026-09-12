@@ -12,6 +12,7 @@ import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
+  authenticate,
   clearSecret,
   getBiometricSupport,
   getLockSettings,
@@ -107,6 +108,22 @@ const SecurityScreen = () => {
     });
   };
 
+  const drop = async () => {
+    if (
+      settings?.biometricsEnabled &&
+      biometrics?.available &&
+      biometrics.enrolled &&
+      (await authenticate(t('security.unlockReason')))
+    ) {
+      await clearSecret();
+      await invalidate();
+
+      return;
+    }
+
+    setRemoving(true);
+  };
+
   const lockEnabled = settings?.lockEnabled ?? false;
   const toggles = securityToggles(settings, biometrics);
 
@@ -142,7 +159,8 @@ const SecurityScreen = () => {
                 router.push('/lock');
                 return;
               }
-              setRemoving(true);
+
+              void drop();
             }}
           />
 
