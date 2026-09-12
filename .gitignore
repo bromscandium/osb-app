@@ -49,3 +49,6 @@ DECISIONS.md
 
 # --- gradle output of the local modules ---
 modules/*/android/build/
+
+# local reference shots
+/screens/
