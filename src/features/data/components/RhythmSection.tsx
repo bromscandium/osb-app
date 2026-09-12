@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Segmented } from '@/components/choice/Segmented';
+import { OptionList } from '@/components/choice/OptionList';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { Input } from '@/components/ui/Input';
@@ -84,9 +84,9 @@ export const RhythmSection = () => {
           />
         </View>
 
-        <Segmented
-          value={unit}
-          onChange={(chosen) => {
+        <OptionList
+          selected={unit}
+          onSelect={(chosen) => {
             if (on) keep(asEvery(shown, chosen), chosen);
           }}
           options={rhythmUnits.map((value) => ({

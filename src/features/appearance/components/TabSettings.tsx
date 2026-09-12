@@ -55,7 +55,7 @@ export const TabSettings = ({ visible, onChange }: Props) => {
     ),
   ];
 
-  const dragOf = (name: string, index: number, order: readonly string[]) =>
+  const dragOf = (name: string, order: readonly string[]) =>
     Gesture.Pan()
       .activateAfterLongPress(HOLD_MS)
       .onStart(() => {
@@ -66,7 +66,7 @@ export const TabSettings = ({ visible, onChange }: Props) => {
       })
       .onUpdate((event) => {
         const room = event.translationY - slid.value * ROW;
-        const at = index + slid.value;
+        const at = base.value.indexOf(name) + slid.value;
 
         if (room > ROW / 2 && at < order.length - 1) {
           slid.value += 1;
@@ -90,7 +90,6 @@ export const TabSettings = ({ visible, onChange }: Props) => {
         if (!definition) return null;
 
         const shown = visible.includes(name);
-        const index = visible.indexOf(name);
         const switchEnabled = shown ? canHide(name, visible) : canShow(visible);
 
         return (
@@ -101,7 +100,7 @@ export const TabSettings = ({ visible, onChange }: Props) => {
             shown={shown}
             dragging={held === name}
             lift={lift}
-            gesture={shown ? dragOf(name, index, visible) : Gesture.Pan()}
+            gesture={shown ? dragOf(name, visible) : Gesture.Pan()}
             draggable={shown && visible.length > 1}
             dragLabel={t('appearance.reorder')}
             checkable={switchEnabled}

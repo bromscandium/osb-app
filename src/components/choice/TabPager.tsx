@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Animated, Easing, View } from 'react-native';
 
 const SWAP_MS = 180;
@@ -14,7 +14,7 @@ export const TabPager = ({ index, children }: Props) => {
   const previous = useRef(index);
   const [travel] = useState(() => new Animated.Value(1));
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (previous.current === index) return;
 
     const from = previous.current;

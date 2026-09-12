@@ -8,7 +8,7 @@ import { SecretPrompt } from '@/features/security/components/SecretPrompt';
 import { useToast } from '@/components/overlays/Toast';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
-import { ChipGroup } from '@/components/choice/ChipGroup';
+import { OptionList } from '@/components/choice/OptionList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -182,14 +182,17 @@ const SecurityScreen = () => {
 
           {lockEnabled ? (
             <>
-              <ChipGroup
-                title={t('security.lockAfterTitle')}
+              <Text variant="label" tone="muted">
+                {t('security.lockAfterTitle')}
+              </Text>
+
+              <OptionList
                 options={lockDelays.map((delay) => ({
                   value: String(delay),
                   label: t(LOCK_DELAY_LABELS[delay]),
                 }))}
-                selected={[String(settings?.lockAfter ?? 30)]}
-                onToggle={(value) => delayTo(Number(value) as LockDelay)}
+                selected={String(settings?.lockAfter ?? 30)}
+                onSelect={(value) => delayTo(Number(value) as LockDelay)}
               />
 
               <Button

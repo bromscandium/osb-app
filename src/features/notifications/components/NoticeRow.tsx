@@ -54,7 +54,7 @@ export const NoticeRow = ({
         <Pressable
           key={channel}
           accessibilityRole="checkbox"
-          accessibilityLabel={`${label} · ${channel}`}
+          accessibilityLabel={label}
           accessibilityState={{ checked: values[channel], disabled: off }}
           disabled={off}
           onPress={() => onChange(channel, !values[channel])}
