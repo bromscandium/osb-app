@@ -9,6 +9,7 @@ import { RefreshControl, View } from 'react-native';
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { useManualSweep } from '@/features/banks/hooks/useManualSweep';
 import { useTheme } from '@/lib/theme';
+import { cn } from '@/lib/cn';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
@@ -274,25 +275,32 @@ const TransactionsScreen = () => {
           }
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
-          renderSectionHeader={({ section }) => (
-            <View
-              className="flex-row items-center justify-between border-b border-t border-border py-3"
-              style={{ backgroundColor: theme.background }}
-            >
-              <View>
-                <Text variant="heading">{formatDay(section.date)}</Text>
-                <Text variant="caption">
-                  {t('tags.usage', { count: section.count })}
-                </Text>
+          renderSectionHeader={({ section }) => {
+            const first = section === sections[0];
+
+            return (
+              <View
+                className={cn(
+                  'flex-row items-center justify-between border-b border-border py-3',
+                  first ? null : 'border-t',
+                )}
+                style={{ backgroundColor: theme.background }}
+              >
+                <View>
+                  <Text variant="heading">{formatDay(section.date)}</Text>
+                  <Text variant="caption">
+                    {t('tags.usage', { count: section.count })}
+                  </Text>
+                </View>
+                <TransactionAmount
+                  amount={section.total}
+                  currency={baseCurrency}
+                  locale={locale}
+                  size={13}
+                />
               </View>
-              <TransactionAmount
-                amount={section.total}
-                currency={baseCurrency}
-                locale={locale}
-                size={13}
-              />
-            </View>
-          )}
+            );
+          }}
           renderItem={({ item }) => (
             <TransactionListRow
               row={item}

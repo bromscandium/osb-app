@@ -65,7 +65,10 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
         : withTiming(span, { duration: SETTLE, easing: EASE });
   }, [span, tall]);
 
-  const box = useAnimatedStyle(() => ({ height: tall.value * open.value }));
+  const box = useAnimatedStyle(
+    () => (span === 0 ? {} : { height: tall.value * open.value }),
+    [span],
+  );
 
   useEffect(() => {
     useTabsStore.getState().report(here, navigation.jumpTo, position);
@@ -91,7 +94,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
       pointerEvents={flow ? 'box-none' : 'none'}
       style={[
         { opacity: share as never },
-        flow ? null : { position: 'absolute', inset: 0 },
+        flow ? null : { position: 'absolute', bottom: 0, right: 0, top: 0 },
       ]}
     >
       {node}
@@ -116,9 +119,9 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
       <ScreenHeader
         action={
           <View>
-            {actions.map((one) => (
+            {actions.map((one, at) => (
               <View key={one.key}>
-                {stacked(one.key === here, one.node, one.share)}
+                {stacked(at === 0, one.node, one.share)}
               </View>
             ))}
           </View>

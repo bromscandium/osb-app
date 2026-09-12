@@ -55,12 +55,6 @@ export const ORGANISE_ENTRIES: HubEntry[] = [
     icon: 'Landmark',
     tint: '#2FA8A0',
   },
-  {
-    href: '/storage',
-    labelKey: 'data.title',
-    icon: 'DatabaseBackup',
-    tint: '#C7543F',
-  },
 ];
 
 export const SETTINGS_ENTRIES: HubEntry[] = [
@@ -100,6 +94,12 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
     icon: 'Globe',
     tint: '#2FA8A0',
   },
+  {
+    href: '/storage',
+    labelKey: 'data.title',
+    icon: 'DatabaseBackup',
+    tint: '#C7543F',
+  },
 ];
 
 const HELP_ENTRIES: HubEntry[] = [
@@ -125,13 +125,18 @@ const HELP_ENTRIES: HubEntry[] = [
 
 export interface HubGroup {
   key: string;
+  titleKey: TranslationKey;
   entries: readonly HubEntry[];
 }
 
 export const SETTINGS_GROUPS: HubGroup[] = [
-  { key: 'ledger', entries: ORGANISE_ENTRIES },
-  { key: 'system', entries: SETTINGS_ENTRIES },
-  { key: 'help', entries: HELP_ENTRIES },
+  {
+    key: 'ledger',
+    titleKey: 'settings.organisation',
+    entries: ORGANISE_ENTRIES,
+  },
+  { key: 'system', titleKey: 'settings.general', entries: SETTINGS_ENTRIES },
+  { key: 'help', titleKey: 'settings.help', entries: HELP_ENTRIES },
 ];
 
 export const ASSISTANT_NODE = 'assistant';

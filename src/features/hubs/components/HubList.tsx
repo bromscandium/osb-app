@@ -5,25 +5,21 @@ import { Pressable, View } from 'react-native';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import type { HubEntry } from '@/config/hub-config';
-import type { HubFacts } from '@/features/hubs/hooks/useHubFacts';
 import { useTheme } from '@/lib/theme';
 
 const TILE = 32;
 
 interface Props {
   entries: readonly HubEntry[];
-  facts?: HubFacts;
 }
 
-export const HubList = ({ entries, facts = {} }: Props) => {
+export const HubList = ({ entries }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
 
   return (
     <View className="overflow-hidden rounded-2xl bg-card">
       {entries.map((entry, at) => {
-        const fact = facts[entry.href] ?? null;
-
         return (
           <Pressable
             key={entry.labelKey}
@@ -48,14 +44,9 @@ export const HubList = ({ entries, facts = {} }: Props) => {
               />
             </View>
 
-            <View className="flex-1">
-              <Text numberOfLines={1}>{t(entry.labelKey)}</Text>
-              {fact ? (
-                <Text variant="caption" numberOfLines={1}>
-                  {fact}
-                </Text>
-              ) : null}
-            </View>
+            <Text className="flex-1" numberOfLines={1}>
+              {t(entry.labelKey)}
+            </Text>
 
             <Icon
               name="ChevronRight"
