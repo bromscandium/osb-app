@@ -50,7 +50,6 @@ import { useKeyboardLift } from '@/hooks/useKeyboardLift';
 import { converse } from '../domain/conversation';
 import { runTool } from '../domain/tool-answers';
 import { Loader } from '@/components/feedback/Loader';
-import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readBudgets } from '@/features/budgets/domain/state';
@@ -126,7 +125,6 @@ export const ChatPanel = () => {
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollView>(null);
   const { height: keyboardHeight, room } = useKeyboardLift(12);
-  const space = useBottomSpace();
   const [menuFade] = useState(() => new Animated.Value(0));
   const prefs = useTransactionPrefs();
 
@@ -897,7 +895,7 @@ export const ChatPanel = () => {
       </View>
 
       <Animated.View
-        style={{ paddingBottom: Animated.add(room, 16 + (space ?? 0)) }}
+        style={{ paddingBottom: Animated.add(room, 16) }}
         className={cn(
           'border-t border-border bg-background pt-3',
           LAYOUT.screenX,
