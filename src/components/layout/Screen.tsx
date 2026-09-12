@@ -101,7 +101,9 @@ const ScreenBody = ({
         className={cn('flex-1', scroll ? undefined : inset)}
         contentContainerClassName={scroll ? inset : undefined}
         contentContainerStyle={
-          scroll ? { paddingBottom: padding.paddingBottom } : undefined
+          scroll
+            ? { flexGrow: 1, paddingBottom: padding.paddingBottom }
+            : undefined
         }
         style={scroll ? undefined : { paddingBottom: padding.paddingBottom }}
       >

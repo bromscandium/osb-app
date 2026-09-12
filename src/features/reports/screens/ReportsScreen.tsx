@@ -3,12 +3,12 @@ import { HelpButton } from '@/features/help/components/HelpButton';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
-import { Segmented } from '@/components/choice/Segmented';
+import { SideRail } from '@/components/choice/SideRail';
+import { asIconName } from '@/components/icons/names';
 import { TabPager } from '@/components/choice/TabPager';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
-import { Stack } from '@/components/layout/Stack';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { LAYOUT, SPACE } from '@/config/spacing';
 import { CategoriesPanel } from '@/features/reports/components/CategoriesPanel';
@@ -72,16 +72,7 @@ const ReportsScreen = () => {
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
-      <Stack gap="inline" className={`pb-3 pt-3 ${LAYOUT.screenX}`}>
-        <Segmented
-          value={tab}
-          onChange={setTab}
-          options={reportTabList.map((entry) => ({
-            value: entry.key,
-            label: t(entry.titleKey),
-          }))}
-        />
-
+      <View className={`pb-3 ${LAYOUT.screenX}`}>
         <PeriodBar
           label={labelOf(cursor, locale)}
           previousLabel={t('reports.previousPeriod')}
@@ -89,79 +80,91 @@ const ReportsScreen = () => {
           onStep={(delta) => setCursor((current) => stepBy(current, delta))}
           onPress={() => setSettingsOpen(true)}
         />
-      </Stack>
+      </View>
 
       {loading ? (
         <View className="flex-1 items-center justify-center py-10">
           <Loader />
         </View>
       ) : (
-        <TabPager
-          index={reportTabs.indexOf(tab)}
-          onIndexChange={(at) => setTab(reportTabs[at] ?? 'overview')}
-        >
-          <ScrollArea contentContainerClassName={LAYOUT.screen}>
-            <OverviewPanel
-              highlights={highlights}
-              baseCurrency={baseCurrency}
-              locale={locale}
-              onCategory={(entry) =>
-                drillDown({
-                  range,
-                  accountIds,
-                  categoryIds: [entry.key],
-                  types: ['expense'],
-                })
-              }
-              onExpense={() =>
-                drillDown({ range, accountIds, types: ['expense'] })
-              }
-              onSeeAll={() => setTab('categories')}
-            />
-          </ScrollArea>
+        <View className="flex-1 flex-row">
+          <SideRail
+            options={reportTabList.map((entry) => ({
+              value: entry.key,
+              label: t(entry.titleKey),
+              icon: asIconName(entry.icon) ?? undefined,
+            }))}
+            value={tab}
+            onChange={setTab}
+          />
 
-          <ScrollArea contentContainerClassName={LAYOUT.screen}>
-            <CategoriesPanel
-              sections={categories}
-              kind={kind}
-              onKindChange={setKind}
-              baseCurrency={baseCurrency}
-              locale={locale}
-              onCategory={(categoryId, chosen) =>
-                drillDown({
-                  range,
-                  accountIds,
-                  categoryIds: [categoryId],
-                  types: [chosen],
-                })
-              }
-            />
-          </ScrollArea>
+          <TabPager
+            index={reportTabs.indexOf(tab)}
+            onIndexChange={(at) => setTab(reportTabs[at] ?? 'overview')}
+          >
+            <ScrollArea contentContainerClassName={LAYOUT.screen}>
+              <OverviewPanel
+                highlights={highlights}
+                baseCurrency={baseCurrency}
+                locale={locale}
+                onCategory={(entry) =>
+                  drillDown({
+                    range,
+                    accountIds,
+                    categoryIds: [entry.key],
+                    types: ['expense'],
+                  })
+                }
+                onExpense={() =>
+                  drillDown({ range, accountIds, types: ['expense'] })
+                }
+                onSeeAll={() => setTab('categories')}
+              />
+            </ScrollArea>
 
-          <ScrollArea contentContainerClassName={LAYOUT.screen}>
-            <FlowPanel
-              flow={flow}
-              width={chartWidth}
-              baseCurrency={baseCurrency}
-              locale={locale}
-              onBucket={(bucket) =>
-                drillDown({ range: bucketRange(bucket, grain), accountIds })
-              }
-            />
-          </ScrollArea>
+            <ScrollArea contentContainerClassName={LAYOUT.screen}>
+              <CategoriesPanel
+                sections={categories}
+                kind={kind}
+                onKindChange={setKind}
+                baseCurrency={baseCurrency}
+                locale={locale}
+                onCategory={(categoryId, chosen) =>
+                  drillDown({
+                    range,
+                    accountIds,
+                    categoryIds: [categoryId],
+                    types: [chosen],
+                  })
+                }
+              />
+            </ScrollArea>
 
-          <ScrollArea contentContainerClassName={LAYOUT.screen}>
-            <WorthPanel
-              worth={worth}
-              width={chartWidth}
-              baseCurrency={baseCurrency}
-              locale={locale}
-              onBucket={(bucket) =>
-                drillDown({ range: bucketRange(bucket, grain), accountIds })
-              }
-            />
-          </ScrollArea>
-        </TabPager>
+            <ScrollArea contentContainerClassName={LAYOUT.screen}>
+              <FlowPanel
+                flow={flow}
+                width={chartWidth}
+                baseCurrency={baseCurrency}
+                locale={locale}
+                onBucket={(bucket) =>
+                  drillDown({ range: bucketRange(bucket, grain), accountIds })
+                }
+              />
+            </ScrollArea>
+
+            <ScrollArea contentContainerClassName={LAYOUT.screen}>
+              <WorthPanel
+                worth={worth}
+                width={chartWidth}
+                baseCurrency={baseCurrency}
+                locale={locale}
+                onBucket={(bucket) =>
+                  drillDown({ range: bucketRange(bucket, grain), accountIds })
+                }
+              />
+            </ScrollArea>
+          </TabPager>
+        </View>
       )}
 
       <ReportSettingsSheet
