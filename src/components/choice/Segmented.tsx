@@ -91,8 +91,6 @@ export const Segmented = <T extends string>({
             <Text
               variant="label"
               numberOfLines={1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.8}
               className="w-full text-center"
               tone={active ? 'primary' : 'muted'}
               style={active && option.tint ? { color: option.tint } : undefined}

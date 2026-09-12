@@ -89,12 +89,27 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
     { node: SETTINGS_NODE, share: shareOf(last + 1, last + 1) },
   ];
 
-  const stacked = (flow: boolean, node: React.ReactNode, share: unknown) => (
+  const stacked = (
+    key: string,
+    flow: boolean,
+    node: React.ReactNode,
+    share: unknown,
+    pin: 'left' | 'right',
+  ) => (
     <Animated.View
+      key={key}
       pointerEvents={flow ? 'box-none' : 'none'}
       style={[
         { opacity: share as never },
-        flow ? null : { position: 'absolute', bottom: 0, right: 0, top: 0 },
+        flow
+          ? null
+          : {
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              justifyContent: 'center',
+              ...(pin === 'right' ? { right: 0 } : { left: 0 }),
+            },
       ]}
     >
       {node}
@@ -118,27 +133,25 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
     <View className="bg-background" style={{ paddingTop: insets.top }}>
       <ScreenHeader
         action={
-          <View>
-            {actions.map((one, at) => (
-              <View key={one.key}>
-                {stacked(at === 0, one.node, one.share)}
-              </View>
-            ))}
+          <View className="items-end justify-center">
+            {actions.map((one, at) =>
+              stacked(one.key, at === 0, one.node, one.share, 'right'),
+            )}
           </View>
         }
         titleSlot={
-          <View>
-            {titles.map((one) => (
-              <View key={one.node} pointerEvents="none">
-                {stacked(
-                  one.node === (onFolder ? HOME_NODE : here),
-                  <Text variant="title" numberOfLines={1}>
-                    {t(TITLES[one.node] ?? DASHBOARD_TITLE_KEY)}
-                  </Text>,
-                  one.share,
-                )}
-              </View>
-            ))}
+          <View className="justify-center">
+            {titles.map((one, at) =>
+              stacked(
+                one.node,
+                at === 1,
+                <Text variant="title" numberOfLines={1}>
+                  {t(TITLES[one.node] ?? DASHBOARD_TITLE_KEY)}
+                </Text>,
+                one.share,
+                'left',
+              ),
+            )}
           </View>
         }
       />
@@ -162,18 +175,18 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
             />
 
             <View>
-              {folders.map((name, at) => (
-                <View key={name}>
-                  {stacked(
-                    name === here,
-                    <View className="gap-3">
-                      {parts[name]?.above}
-                      {parts[name]?.below}
-                    </View>,
-                    shareOf(at + 1, at + 1),
-                  )}
-                </View>
-              ))}
+              {folders.map((name, at) =>
+                stacked(
+                  name,
+                  name === here,
+                  <View className="gap-3">
+                    {parts[name]?.above}
+                    {parts[name]?.below}
+                  </View>,
+                  shareOf(at + 1, at + 1),
+                  'left',
+                ),
+              )}
             </View>
           </Animated.View>
         </View>

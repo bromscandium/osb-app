@@ -35,7 +35,7 @@ export const FolderChips = ({ folders, active, onPick }: Props) => {
             )}
           >
             <Text
-              variant="caption"
+              variant="label"
               numberOfLines={1}
               className="text-center"
               tone={chosen ? 'primary' : 'muted'}
