@@ -6,26 +6,57 @@ import { Icon } from '@/components/icons/Icon';
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import type { NodeDefinition } from '@/config/hub-config';
+import type { Position } from '@/store/tabs';
 import { useTheme } from '@/lib/theme';
 
 const ISLAND_LIFT = 34;
+const GONE = 180;
 
 interface Props {
   entries: readonly NodeDefinition[];
   active: string;
+  away: boolean;
+  position: Position | null;
   onPick: (name: string) => void;
 }
 
-export const BottomTabBar = ({ entries, active, onPick }: Props) => {
+export const BottomTabBar = ({
+  entries,
+  active,
+  away,
+  position,
+  onPick,
+}: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
 
+  const share =
+    position?.interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    }) ?? null;
+
+  const sliding = share
+    ? {
+        opacity: share,
+        transform: [
+          {
+            translateY: share.interpolate({
+              inputRange: [0, 1],
+              outputRange: [GONE, 0],
+            }),
+          },
+        ],
+      }
+    : null;
+
   return (
     <Animated.View
-      pointerEvents="box-none"
+      pointerEvents={away ? 'none' : 'box-none'}
       className="absolute inset-x-0 bottom-0 items-center px-4"
-      style={{ paddingBottom: insets.bottom + ISLAND_LIFT }}
+      style={[{ paddingBottom: insets.bottom + ISLAND_LIFT }, sliding]}
     >
       <View
         className="flex-row items-center rounded-xl border border-border px-1.5 py-1.5"
