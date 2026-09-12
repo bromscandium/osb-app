@@ -809,7 +809,7 @@ export const ChatPanel = () => {
 
       <Animated.View
         pointerEvents={pickingMode ? 'auto' : 'none'}
-        className="absolute inset-0 bg-black/40"
+        className="absolute inset-0"
         style={{ zIndex: 10, opacity: menuFade }}
       >
         <Pressable

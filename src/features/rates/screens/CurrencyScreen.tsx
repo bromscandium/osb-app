@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { HelpButton } from '@/features/help/components/HelpButton';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -108,7 +107,6 @@ const CurrencyScreen = () => {
     <DrawerScreen
       padded={false}
       title={t('currency.title')}
-      action={<HelpButton section="currency" />}
       headerBelow={
         <Segmented
           value={kind}

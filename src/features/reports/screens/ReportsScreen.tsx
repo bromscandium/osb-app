@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { HelpButton } from '@/features/help/components/HelpButton';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
@@ -68,7 +67,7 @@ const ReportsScreen = () => {
 
   const accountIds = accountId ? [accountId] : undefined;
 
-  useFolderChrome(<HelpButton section="reports" />);
+  useFolderChrome(null);
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
@@ -87,7 +86,7 @@ const ReportsScreen = () => {
           <Loader />
         </View>
       ) : (
-        <View className="flex-1 flex-row">
+        <View className="flex-1 flex-row border-t border-border">
           <SideRail
             options={reportTabList.map((entry) => ({
               value: entry.key,
@@ -98,10 +97,7 @@ const ReportsScreen = () => {
             onChange={setTab}
           />
 
-          <TabPager
-            index={reportTabs.indexOf(tab)}
-            onIndexChange={(at) => setTab(reportTabs[at] ?? 'overview')}
-          >
+          <TabPager index={reportTabs.indexOf(tab)}>
             <ScrollArea contentContainerClassName={LAYOUT.screen}>
               <OverviewPanel
                 highlights={highlights}

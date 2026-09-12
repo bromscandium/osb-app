@@ -76,13 +76,7 @@ const CategoriesScreen = () => {
         />
       }
     >
-      <TabPager
-        index={categoryKinds.indexOf(kind)}
-        onIndexChange={(at) => {
-          const next = categoryKinds[at];
-          if (next) setKind(next);
-        }}
-      >
+      <TabPager index={categoryKinds.indexOf(kind)}>
         {byKind.map((sections, index) => (
           <View key={categoryKinds[index]} className="flex-1">
             {sections.length === 0 ? (

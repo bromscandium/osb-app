@@ -1,5 +1,4 @@
 import { useLiveQuery } from '@/lib/db/live';
-import { HelpButton } from '@/features/help/components/HelpButton';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -67,7 +66,6 @@ const RecurringScreen = () => {
   const draft = editor.shown;
 
   useFolderChrome(
-    <HelpButton section="rhythm" />,
     null,
     <SearchBar
       inline

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { HelpButton } from '@/features/help/components/HelpButton';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -26,7 +25,6 @@ const DataScreen = () => {
     <DrawerScreen
       padded={false}
       title={t('data.title')}
-      action={<HelpButton section="data" />}
       headerBelow={
         <Segmented
           value={view}
@@ -38,10 +36,7 @@ const DataScreen = () => {
         />
       }
     >
-      <TabPager
-        index={views.indexOf(view)}
-        onIndexChange={(at) => setView(views[at] ?? 'backups')}
-      >
+      <TabPager index={views.indexOf(view)}>
         <View className={`flex-1 ${LAYOUT.screen} ${LAYOUT.sectionGap}`}>
           <BackupsPanel />
           <RhythmSection />

@@ -1,5 +1,4 @@
 import { useRouter } from 'expo-router';
-import { HelpButton } from '@/features/help/components/HelpButton';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -107,8 +106,6 @@ const AccountsScreen = () => {
       title={t('tabs.accounts')}
       action={
         <View className="flex-row items-center gap-2">
-          <HelpButton section="accounts" />
-
           <IconButton
             icon="Shapes"
             label={t('accounts.typeTitle')}

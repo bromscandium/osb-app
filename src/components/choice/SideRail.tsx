@@ -4,7 +4,6 @@ import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
-import { cn } from '@/lib/cn';
 import { useTheme } from '@/lib/theme';
 
 export interface RailOption<T extends string> {
@@ -29,7 +28,10 @@ export const SideRail = <T extends string>({
   const theme = useTheme();
 
   return (
-    <View className="gap-1 py-1" style={{ width: WIDTH }}>
+    <View
+      className="gap-1 border-r border-border py-1 pr-1"
+      style={{ width: WIDTH }}
+    >
       {options.map((option) => {
         const chosen = option.value === value;
 
@@ -39,10 +41,10 @@ export const SideRail = <T extends string>({
             accessibilityRole="tab"
             accessibilityState={{ selected: chosen }}
             onPress={() => onChange(option.value)}
-            className={cn(
-              'items-center gap-1 rounded-lg px-1 py-2.5',
-              chosen ? 'bg-secondary' : 'bg-transparent',
-            )}
+            className="items-center gap-1 rounded-lg px-1 py-2.5"
+            style={
+              chosen ? { backgroundColor: `${theme.primary}1F` } : undefined
+            }
           >
             {option.icon ? (
               <Icon

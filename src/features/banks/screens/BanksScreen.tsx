@@ -1,5 +1,4 @@
 import { useLiveQuery } from '@/lib/db/live';
-import { HelpButton } from '@/features/help/components/HelpButton';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
@@ -29,11 +28,7 @@ const BanksScreen = () => {
     null;
 
   return (
-    <DrawerScreen
-      scroll
-      title={t('tabs.banks')}
-      action={<HelpButton section="notices" />}
-    >
+    <DrawerScreen scroll title={t('tabs.banks')}>
       <Stack>
         {OPEN.map((institution) => {
           const connection = connectionFor(institution.id);

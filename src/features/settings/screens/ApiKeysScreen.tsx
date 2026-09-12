@@ -66,13 +66,7 @@ const ApiKeysScreen = () => {
         </Stack>
       </Overlay>
 
-      <TabPager
-        index={keyTabs.indexOf(tab)}
-        onIndexChange={(at) => {
-          const next = keyTabs[at];
-          if (next) setTab(next);
-        }}
-      >
+      <TabPager index={keyTabs.indexOf(tab)}>
         {keyTabs.map((value) =>
           value === 'banking' ? (
             <ScrollArea key={value} contentContainerClassName={LAYOUT.screen}>

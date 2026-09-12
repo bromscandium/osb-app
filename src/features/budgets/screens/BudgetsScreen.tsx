@@ -1,5 +1,4 @@
 import { useLiveQuery } from '@/lib/db/live';
-import { HelpButton } from '@/features/help/components/HelpButton';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -94,7 +93,6 @@ const BudgetsScreen = () => {
   }, [rows, query]);
 
   useFolderChrome(
-    <HelpButton section="budgets" />,
     null,
     <SearchBar
       inline

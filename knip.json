@@ -1,6 +1,9 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["src/app/**/*.{ts,tsx}", "tests/**/*.test.ts"],
+  "entry": [
+    "src/app/**/*.{ts,tsx}",
+    "tests/**/*.test.ts"
+  ],
   "project": [
     "src/app/**/*.{ts,tsx}",
     "src/**/*.{ts,tsx}",
@@ -11,6 +14,7 @@
     "@expo/ngrok",
     "babel-plugin-transform-remove-console",
     "expo-updates",
+    "react-native-pager-view",
     "react-native-tab-view"
   ],
   "ignoreExportsUsedInFile": true
