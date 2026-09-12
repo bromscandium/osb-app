@@ -19,8 +19,7 @@ import type { TranslationKey } from '@/lib/i18n/keys';
 import { useChromeStore } from '@/store/chrome';
 import { useTabsStore, type Position } from '@/store/tabs';
 
-const SETTLE = 220;
-const EASE = Easing.bezier(0.32, 0.72, 0, 1);
+const SETTLE = { duration: 220, easing: Easing.bezier(0.32, 0.72, 0, 1) };
 
 interface Props {
   folders: readonly string[];
@@ -45,29 +44,23 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   const onFolder = folders.includes(here);
   const last = folders.length;
 
-  const [span, setSpan] = useState(0);
+  const [head, setHead] = useState(0);
+  const [spans, setSpans] = useState<Record<string, number>>({});
+
+  const wanted = onFolder ? head + (spans[here] ?? 0) : 0;
+
   const tall = useSharedValue(0);
-  const open = useSharedValue(onFolder ? 1 : 0);
 
   useEffect(() => {
-    open.value = withTiming(onFolder ? 1 : 0, {
-      duration: SETTLE,
-      easing: EASE,
-    });
-  }, [onFolder, open]);
+    tall.value = tall.value === 0 ? wanted : withTiming(wanted, SETTLE);
+  }, [wanted, tall]);
 
-  useEffect(() => {
-    if (span === 0) return;
+  const box = useAnimatedStyle(() =>
+    head === 0 ? {} : { height: tall.value },
+  );
 
-    tall.value =
-      tall.value === 0
-        ? span
-        : withTiming(span, { duration: SETTLE, easing: EASE });
-  }, [span, tall]);
-
-  const box = useAnimatedStyle(
-    () => (span === 0 ? {} : { height: tall.value * open.value }),
-    [span],
+  const partsBox = useAnimatedStyle(() =>
+    head === 0 ? {} : { height: Math.max(0, tall.value - head) },
   );
 
   useEffect(() => {
@@ -87,6 +80,19 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
     { node: ASSISTANT_NODE, share: shareOf(0, 0) },
     { node: HOME_NODE, share: folderShare },
     { node: SETTINGS_NODE, share: shareOf(last + 1, last + 1) },
+  ];
+
+  const actions = [
+    ...folders.map((name, at) => ({
+      key: name,
+      node: parts[name]?.action ?? null,
+      share: shareOf(at + 1, at + 1),
+    })),
+    {
+      key: ASSISTANT_NODE,
+      node: parts[ASSISTANT_NODE]?.action ?? null,
+      share: shareOf(0, 0),
+    },
   ];
 
   const stacked = (
@@ -116,19 +122,6 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
     </Animated.View>
   );
 
-  const actions = [
-    ...folders.map((name, at) => ({
-      key: name,
-      node: parts[name]?.action ?? null,
-      share: shareOf(at + 1, at + 1),
-    })),
-    {
-      key: ASSISTANT_NODE,
-      node: parts[ASSISTANT_NODE]?.action ?? null,
-      share: shareOf(0, 0),
-    },
-  ];
-
   return (
     <View className="bg-background" style={{ paddingTop: insets.top }}>
       <ScreenHeader
@@ -157,39 +150,54 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
       />
 
       <Reanimated.View style={box} className="overflow-hidden">
-        <View
-          onLayout={(event) => {
-            const measured = event.nativeEvent.layout.height;
-
-            if (measured > 0) setSpan(measured);
-          }}
+        <Animated.View
+          style={{ opacity: folderShare }}
+          className="border-b border-border"
         >
-          <Animated.View
-            style={{ opacity: folderShare }}
-            className={`gap-3 border-b border-border pb-3 ${LAYOUT.screenX}`}
+          <View
+            onLayout={(event) => {
+              const measured = event.nativeEvent.layout.height;
+
+              if (measured > 0) setHead(measured);
+            }}
+            className={`pb-3 ${LAYOUT.screenX}`}
           >
             <FolderChips
               folders={folders}
               active={here}
               onPick={(name) => navigation.jumpTo(name)}
             />
+          </View>
 
-            <View>
-              {folders.map((name, at) =>
-                stacked(
-                  name,
-                  name === here,
-                  <View className="gap-3">
-                    {parts[name]?.above}
-                    {parts[name]?.below}
-                  </View>,
-                  shareOf(at + 1, at + 1),
-                  'left',
-                ),
-              )}
-            </View>
-          </Animated.View>
-        </View>
+          <Reanimated.View style={partsBox} className="overflow-hidden">
+            {folders.map((name, at) => (
+              <Animated.View
+                key={name}
+                pointerEvents={name === here ? 'box-none' : 'none'}
+                style={[
+                  { opacity: shareOf(at + 1, at + 1) },
+                  { position: 'absolute', left: 0, right: 0, top: 0 },
+                ]}
+              >
+                <View
+                  onLayout={(event) => {
+                    const measured = event.nativeEvent.layout.height;
+
+                    setSpans((held) =>
+                      held[name] === measured
+                        ? held
+                        : { ...held, [name]: measured },
+                    );
+                  }}
+                  className={`gap-3 pb-3 ${LAYOUT.screenX}`}
+                >
+                  {parts[name]?.above}
+                  {parts[name]?.below}
+                </View>
+              </Animated.View>
+            ))}
+          </Reanimated.View>
+        </Animated.View>
       </Reanimated.View>
     </View>
   );

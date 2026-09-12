@@ -93,7 +93,19 @@ const BudgetsScreen = () => {
     );
   }, [rows, query]);
 
-  useFolderChrome(<HelpButton section="budgets" />);
+  useFolderChrome(
+    <HelpButton section="budgets" />,
+    null,
+    <SearchBar
+      inline
+      value={query}
+      placeholder={t('common.search')}
+      clearLabel={t('common.close')}
+      createLabel={t('budgets.new')}
+      onChange={setQuery}
+      onCreate={() => editor.open(emptyDraft(baseCurrency))}
+    />,
+  );
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
@@ -134,15 +146,6 @@ const BudgetsScreen = () => {
           )}
         />
       )}
-
-      <SearchBar
-        value={query}
-        placeholder={t('common.search')}
-        clearLabel={t('common.close')}
-        createLabel={t('budgets.new')}
-        onChange={setQuery}
-        onCreate={() => editor.open(emptyDraft(baseCurrency))}
-      />
 
       {draft ? (
         <BudgetEditor

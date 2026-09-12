@@ -66,7 +66,19 @@ const RecurringScreen = () => {
   const editor = useClosable<RecurrenceDraft>();
   const draft = editor.shown;
 
-  useFolderChrome(<HelpButton section="rhythm" />);
+  useFolderChrome(
+    <HelpButton section="rhythm" />,
+    null,
+    <SearchBar
+      inline
+      value={query}
+      placeholder={t('common.search')}
+      clearLabel={t('common.close')}
+      createLabel={t('recurring.new')}
+      onChange={setQuery}
+      onCreate={() => editor.open(emptyDraft())}
+    />,
+  );
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
@@ -157,15 +169,6 @@ const RecurringScreen = () => {
           }}
         />
       )}
-
-      <SearchBar
-        value={query}
-        placeholder={t('common.search')}
-        clearLabel={t('common.close')}
-        createLabel={t('recurring.new')}
-        onChange={setQuery}
-        onCreate={() => editor.open(emptyDraft())}
-      />
 
       {draft ? (
         <RecurrenceEditor
