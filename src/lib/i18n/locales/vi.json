@@ -478,8 +478,6 @@
     "preview2": "Xem thử",
     "tabs": "Thẻ dưới cùng",
     "tabsHint": "Chọn thẻ nào hiện ra và theo thứ tự nào. Thẻ ẩn vẫn mở được từ menu.",
-    "moveUp": "Đưa lên trước",
-    "moveDown": "Đưa xuống sau",
     "openPreview": "Mở phần xem thử",
     "themeHint": "Ứng dụng theo chế độ sáng và tối ra sao.",
     "accentHint": "Màu dùng cho phần nổi bật và các thao tác.",
@@ -532,7 +530,8 @@
     "moneyColorDefault": "Màu bảng màu",
     "lightDay": "Ban ngày",
     "lightFrom": "Từ",
-    "lightTo": "Đến"
+    "lightTo": "Đến",
+    "reorder": "Kéo để sắp xếp lại"
   },
   "ai": {
     "view": {

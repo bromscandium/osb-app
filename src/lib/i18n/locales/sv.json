@@ -483,8 +483,6 @@
     "preview2": "Förhandsvisning",
     "tabs": "Flikar längst ned",
     "tabsHint": "Välj vilka flikar som visas och i vilken ordning. Dolda går fortfarande att nå från menyn.",
-    "moveUp": "Flytta tidigare",
-    "moveDown": "Flytta senare",
     "openPreview": "Öppna förhandsvisningen",
     "themeHint": "Hur appen följer ljust och mörkt.",
     "accentHint": "Färgen för markeringar och åtgärder.",
@@ -537,7 +535,8 @@
     "moneyColorDefault": "Palettens färg",
     "lightDay": "Dagsljus",
     "lightFrom": "Från",
-    "lightTo": "Till"
+    "lightTo": "Till",
+    "reorder": "Dra för att ändra ordning"
   },
   "ai": {
     "view": {

@@ -478,8 +478,6 @@
     "preview2": "预览",
     "tabs": "底部标签",
     "tabsHint": "选择显示哪些标签、以什么顺序。隐藏的仍可从菜单打开。",
-    "moveUp": "往前移",
-    "moveDown": "往后移",
     "openPreview": "打开预览",
     "themeHint": "应用如何跟随浅色和深色。",
     "accentHint": "用于高亮和操作的颜色。",
@@ -532,7 +530,8 @@
     "moneyColorDefault": "调色板颜色",
     "lightDay": "白天",
     "lightFrom": "开始",
-    "lightTo": "结束"
+    "lightTo": "结束",
+    "reorder": "拖动以重新排序"
   },
   "ai": {
     "view": {

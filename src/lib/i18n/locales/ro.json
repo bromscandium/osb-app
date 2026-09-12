@@ -488,8 +488,6 @@
     "preview2": "Previzualizare",
     "tabs": "File de jos",
     "tabsHint": "Alege ce file apar și în ce ordine. Cele ascunse rămân în meniu.",
-    "moveUp": "Mută mai devreme",
-    "moveDown": "Mută mai târziu",
     "openPreview": "Deschide previzualizarea",
     "themeHint": "Cum urmează aplicația modul deschis și întunecat.",
     "accentHint": "Culoarea evidențierilor și a acțiunilor.",
@@ -542,7 +540,8 @@
     "moneyColorDefault": "Culoarea paletei",
     "lightDay": "Lumina zilei",
     "lightFrom": "De la",
-    "lightTo": "Până la"
+    "lightTo": "Până la",
+    "reorder": "Trage pentru a reordona"
   },
   "ai": {
     "view": {

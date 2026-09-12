@@ -483,8 +483,6 @@
     "preview2": "Önizleme",
     "tabs": "Alt sekmeler",
     "tabsHint": "Hangi sekmelerin hangi sırayla görüneceğini seçin. Gizlenenler menüden erişilebilir kalır.",
-    "moveUp": "Öne al",
-    "moveDown": "Geriye al",
     "openPreview": "Önizlemeyi aç",
     "themeHint": "Uygulamanın açık ve koyu modu nasıl izlediği.",
     "accentHint": "Vurguların ve eylemlerin rengi.",
@@ -537,7 +535,8 @@
     "moneyColorDefault": "Palet rengi",
     "lightDay": "Gündüz",
     "lightFrom": "Başlangıç",
-    "lightTo": "Bitiş"
+    "lightTo": "Bitiş",
+    "reorder": "Sıralamak için sürükleyin"
   },
   "ai": {
     "view": {

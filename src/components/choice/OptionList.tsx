@@ -1,10 +1,10 @@
-import Check from 'lucide-react-native/icons/check';
 import { Pressable, View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
 import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { CurrencyMark } from '@/components/icons/currency/CurrencyMark';
+import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
@@ -109,9 +109,7 @@ export const OptionList = <T extends string>({
                 <Text variant="caption">{option.trailing}</Text>
               ) : null}
 
-              {option.value === selected ? (
-                <Check color={theme.primary} size={18} strokeWidth={2} />
-              ) : null}
+              <Choice checked={option.value === selected} />
             </Pressable>
           ))}
         </View>

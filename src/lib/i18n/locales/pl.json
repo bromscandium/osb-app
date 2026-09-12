@@ -493,8 +493,6 @@
     "preview2": "Podgląd",
     "tabs": "Dolne zakładki",
     "tabsHint": "Wybierz, które zakładki się pokazują i w jakiej kolejności. Ukryte zostają dostępne z menu.",
-    "moveUp": "Przesuń wcześniej",
-    "moveDown": "Przesuń później",
     "openPreview": "Otwórz podgląd",
     "themeHint": "Jak aplikacja podąża za jasnym i ciemnym.",
     "accentHint": "Kolor wyróżnień i działań.",
@@ -547,7 +545,8 @@
     "moneyColorDefault": "Kolor palety",
     "lightDay": "Dzień",
     "lightFrom": "Od",
-    "lightTo": "Do"
+    "lightTo": "Do",
+    "reorder": "Przeciągnij, aby zmienić kolejność"
   },
   "ai": {
     "view": {

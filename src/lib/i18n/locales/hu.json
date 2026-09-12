@@ -483,8 +483,6 @@
     "preview2": "Előnézet",
     "tabs": "Alsó fülek",
     "tabsHint": "Válaszd ki, mely fülek látszanak és milyen sorrendben. A rejtettek a menüből elérhetők maradnak.",
-    "moveUp": "Előbbre",
-    "moveDown": "Hátrébb",
     "openPreview": "Előnézet megnyitása",
     "themeHint": "Hogyan követi az alkalmazás a világos és sötét módot.",
     "accentHint": "A kiemelések és műveletek színe.",
@@ -537,7 +535,8 @@
     "moneyColorDefault": "Paletta színe",
     "lightDay": "Nappal",
     "lightFrom": "Ettől",
-    "lightTo": "Eddig"
+    "lightTo": "Eddig",
+    "reorder": "Húzza az átrendezéshez"
   },
   "ai": {
     "view": {

@@ -483,8 +483,6 @@
     "preview2": "Vorschau",
     "tabs": "Untere Reiter",
     "tabsHint": "Wähle, welche Reiter erscheinen und in welcher Reihenfolge. Ausgeblendete bleiben über das Menü erreichbar.",
-    "moveUp": "Nach vorn",
-    "moveDown": "Nach hinten",
     "openPreview": "Vorschau öffnen",
     "themeHint": "Wie die App hell und dunkel folgt.",
     "accentHint": "Die Farbe für Hervorhebungen und Aktionen.",
@@ -537,7 +535,8 @@
     "moneyColorDefault": "Palettenfarbe",
     "lightDay": "Tageslicht",
     "lightFrom": "Von",
-    "lightTo": "Bis"
+    "lightTo": "Bis",
+    "reorder": "Zum Umsortieren ziehen"
   },
   "ai": {
     "view": {

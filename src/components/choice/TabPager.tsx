@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, View } from 'react-native';
 
-const OUT_MS = 90;
-const IN_MS = 150;
-const SHIFT = 16;
+const SWAP_MS = 180;
+const SHIFT = 20;
 
 interface Props {
   index: number;
@@ -11,55 +10,81 @@ interface Props {
 }
 
 export const TabPager = ({ index, children }: Props) => {
-  const [shown, setShown] = useState(index);
-  const wanted = useRef(index);
-  const [progress] = useState(() => new Animated.Value(1));
-  const [side] = useState(() => new Animated.Value(0));
+  const [leaving, setLeaving] = useState<{ at: number; forward: boolean }>();
+  const previous = useRef(index);
+  const [travel] = useState(() => new Animated.Value(1));
 
   useEffect(() => {
-    if (wanted.current === index) return;
+    if (previous.current === index) return;
 
-    const forward = index > wanted.current;
-    wanted.current = index;
+    const from = previous.current;
+    previous.current = index;
 
-    Animated.timing(progress, {
-      toValue: 0,
-      duration: OUT_MS,
-      easing: Easing.in(Easing.quad),
+    setLeaving({ at: from, forward: index > from });
+    travel.setValue(0);
+
+    const run = Animated.timing(travel, {
+      toValue: 1,
+      duration: SWAP_MS,
+      easing: Easing.out(Easing.cubic),
       useNativeDriver: true,
-    }).start(({ finished }) => {
-      if (!finished) return;
-
-      setShown(index);
-      side.setValue(forward ? SHIFT : -SHIFT);
-
-      Animated.parallel([
-        Animated.timing(progress, {
-          toValue: 1,
-          duration: IN_MS,
-          easing: Easing.out(Easing.cubic),
-          useNativeDriver: true,
-        }),
-        Animated.timing(side, {
-          toValue: 0,
-          duration: IN_MS,
-          easing: Easing.out(Easing.cubic),
-          useNativeDriver: true,
-        }),
-      ]).start();
     });
-  }, [index, progress, side]);
+
+    run.start(({ finished }) => {
+      if (finished) setLeaving(undefined);
+    });
+
+    return () => run.stop();
+  }, [index, travel]);
+
+  const forward = leaving?.forward ?? true;
+  const away = forward ? -SHIFT : SHIFT;
+  const toward = forward ? SHIFT : -SHIFT;
 
   return (
     <View className="flex-1 overflow-hidden">
+      {leaving === undefined ? null : (
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: 0,
+            bottom: 0,
+            opacity: travel.interpolate({
+              inputRange: [0, 1],
+              outputRange: [1, 0],
+            }),
+            transform: [
+              {
+                translateX: travel.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0, away],
+                }),
+              },
+            ],
+          }}
+        >
+          {children[leaving.at]}
+        </Animated.View>
+      )}
+
       <Animated.View
         style={{
           flex: 1,
-          opacity: progress,
-          transform: [{ translateX: side }],
+          opacity: travel,
+          transform: [
+            {
+              translateX: travel.interpolate({
+                inputRange: [0, 1],
+                outputRange: [toward, 0],
+              }),
+            },
+          ],
         }}
       >
-        {children[shown]}
+        {children[index]}
       </Animated.View>
     </View>
   );

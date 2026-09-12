@@ -478,8 +478,6 @@
     "preview2": "Pratinjau",
     "tabs": "Tab bawah",
     "tabsHint": "Pilih tab mana yang muncul dan dalam urutan apa. Yang tersembunyi tetap bisa dibuka dari menu.",
-    "moveUp": "Geser ke depan",
-    "moveDown": "Geser ke belakang",
     "openPreview": "Buka pratinjau",
     "themeHint": "Bagaimana aplikasi mengikuti mode terang dan gelap.",
     "accentHint": "Warna untuk sorotan dan tindakan.",
@@ -532,7 +530,8 @@
     "moneyColorDefault": "Warna palet",
     "lightDay": "Waktu terang",
     "lightFrom": "Dari",
-    "lightTo": "Sampai"
+    "lightTo": "Sampai",
+    "reorder": "Seret untuk mengurutkan ulang"
   },
   "ai": {
     "view": {

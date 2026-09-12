@@ -478,8 +478,6 @@
     "preview2": "プレビュー",
     "tabs": "下部のタブ",
     "tabsHint": "どのタブをどの順で出すか選びます。隠したものもメニューから開けます。",
-    "moveUp": "前へ",
-    "moveDown": "後ろへ",
     "openPreview": "プレビューを開く",
     "themeHint": "アプリがライトとダークにどう従うか。",
     "accentHint": "強調と操作に使う色。",
@@ -532,7 +530,8 @@
     "moneyColorDefault": "パレットの色",
     "lightDay": "日中",
     "lightFrom": "開始",
-    "lightTo": "終了"
+    "lightTo": "終了",
+    "reorder": "ドラッグして並べ替え"
   },
   "ai": {
     "view": {

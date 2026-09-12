@@ -483,8 +483,6 @@
     "preview2": "Voorbeeld",
     "tabs": "Tabbladen onderaan",
     "tabsHint": "Kies welke tabbladen verschijnen en in welke volgorde. Verborgen blijven bereikbaar via het menu.",
-    "moveUp": "Naar voren",
-    "moveDown": "Naar achteren",
     "openPreview": "Voorbeeld openen",
     "themeHint": "Hoe de app licht en donker volgt.",
     "accentHint": "De kleur voor accenten en acties.",
@@ -537,7 +535,8 @@
     "moneyColorDefault": "Paletkleur",
     "lightDay": "Daglicht",
     "lightFrom": "Van",
-    "lightTo": "Tot"
+    "lightTo": "Tot",
+    "reorder": "Sleep om te herschikken"
   },
   "ai": {
     "view": {

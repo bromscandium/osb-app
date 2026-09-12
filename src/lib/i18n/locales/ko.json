@@ -478,8 +478,6 @@
     "preview2": "미리보기",
     "tabs": "아래 탭",
     "tabsHint": "어떤 탭을 어떤 차례로 보일지 고르세요. 숨긴 것도 메뉴에서 열립니다.",
-    "moveUp": "앞으로",
-    "moveDown": "뒤로",
     "openPreview": "미리보기 열기",
     "themeHint": "앱이 밝음과 어둠을 어떻게 따르는지.",
     "accentHint": "강조와 동작에 쓰이는 색.",
@@ -532,7 +530,8 @@
     "moneyColorDefault": "팔레트 색",
     "lightDay": "낮 시간",
     "lightFrom": "시작",
-    "lightTo": "종료"
+    "lightTo": "종료",
+    "reorder": "드래그하여 순서 변경"
   },
   "ai": {
     "view": {

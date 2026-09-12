@@ -488,8 +488,6 @@
     "preview2": "Pré-visualização",
     "tabs": "Separadores de baixo",
     "tabsHint": "Escolha que separadores aparecem e por que ordem. Os ocultos continuam no menu.",
-    "moveUp": "Mover para antes",
-    "moveDown": "Mover para depois",
     "openPreview": "Abrir a pré-visualização",
     "themeHint": "Como a aplicação segue o claro e o escuro.",
     "accentHint": "A cor dos destaques e das ações.",
@@ -542,7 +540,8 @@
     "moneyColorDefault": "Cor da paleta",
     "lightDay": "Luz do dia",
     "lightFrom": "De",
-    "lightTo": "Até"
+    "lightTo": "Até",
+    "reorder": "Arraste para reordenar"
   },
   "ai": {
     "view": {

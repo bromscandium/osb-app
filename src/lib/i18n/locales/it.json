@@ -488,8 +488,6 @@
     "preview2": "Anteprima",
     "tabs": "Schede in basso",
     "tabsHint": "Scegli quali schede compaiono e in che ordine. Quelle nascoste restano nel menu.",
-    "moveUp": "Sposta prima",
-    "moveDown": "Sposta dopo",
     "openPreview": "Apri l’anteprima",
     "themeHint": "Come l’app segue chiaro e scuro.",
     "accentHint": "Il colore di evidenziazioni e azioni.",
@@ -542,7 +540,8 @@
     "moneyColorDefault": "Colore della palette",
     "lightDay": "Luce del giorno",
     "lightFrom": "Dalle",
-    "lightTo": "Alle"
+    "lightTo": "Alle",
+    "reorder": "Trascina per riordinare"
   },
   "ai": {
     "view": {

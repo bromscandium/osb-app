@@ -488,8 +488,6 @@
     "preview2": "Aperçu",
     "tabs": "Onglets du bas",
     "tabsHint": "Choisissez les onglets affichés et leur ordre. Les masqués restent accessibles depuis le menu.",
-    "moveUp": "Déplacer avant",
-    "moveDown": "Déplacer après",
     "openPreview": "Ouvrir l’aperçu",
     "themeHint": "Comment l’application suit le clair et le sombre.",
     "accentHint": "La couleur des mises en avant et des actions.",
@@ -542,7 +540,8 @@
     "moneyColorDefault": "Couleur de la palette",
     "lightDay": "Jour",
     "lightFrom": "De",
-    "lightTo": "À"
+    "lightTo": "À",
+    "reorder": "Faites glisser pour réorganiser"
   },
   "ai": {
     "view": {

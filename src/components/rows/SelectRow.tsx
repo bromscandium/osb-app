@@ -1,10 +1,9 @@
-import Check from 'lucide-react-native/icons/check';
 import { Pressable, View } from 'react-native';
 
+import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
-import { useTheme } from '@/lib/theme';
 
 interface Props {
   name: string;
@@ -23,14 +22,12 @@ export const SelectRow = ({
   subtitle,
   trailing,
   leading,
-  selected = false,
+  selected,
   divided = true,
   tag,
   action,
   onPress,
 }: Props) => {
-  const theme = useTheme();
-
   return (
     <Pressable
       accessibilityRole="button"
@@ -71,9 +68,7 @@ export const SelectRow = ({
 
       {action}
 
-      {selected ? (
-        <Check color={theme.primary} size={18} strokeWidth={2.2} />
-      ) : null}
+      {selected === undefined ? null : <Choice checked={selected} />}
     </Pressable>
   );
 };

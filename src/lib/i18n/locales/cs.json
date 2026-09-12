@@ -493,8 +493,6 @@
     "preview2": "Náhled",
     "tabs": "Spodní záložky",
     "tabsHint": "Vyberte, které záložky se zobrazí a v jakém pořadí. Skryté zůstanou dostupné z nabídky.",
-    "moveUp": "Posunout dřív",
-    "moveDown": "Posunout později",
     "openPreview": "Otevřít náhled",
     "themeHint": "Jak se aplikace řídí světlým a tmavým režimem.",
     "accentHint": "Barva zvýraznění a akcí.",
@@ -547,7 +545,8 @@
     "moneyColorDefault": "Barva palety",
     "lightDay": "Denní světlo",
     "lightFrom": "Od",
-    "lightTo": "Do"
+    "lightTo": "Do",
+    "reorder": "Přetažením změníte pořadí"
   },
   "ai": {
     "view": {

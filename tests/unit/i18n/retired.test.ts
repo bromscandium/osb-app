@@ -30,6 +30,8 @@ const RETIRED = [
   'settings.aiKey',
   'rates.title',
   'rates.mode',
+  'appearance.moveUp',
+  'appearance.moveDown',
 ];
 
 describe('strings whose screens are gone', () => {

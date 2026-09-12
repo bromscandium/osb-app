@@ -483,8 +483,6 @@
     "preview2": "Preview",
     "tabs": "Bottom tabs",
     "tabsHint": "Choose which tabs appear and in what order. Hidden ones stay reachable from the menu.",
-    "moveUp": "Move earlier",
-    "moveDown": "Move later",
     "openPreview": "Open preview",
     "themeHint": "How the app follows light and dark.",
     "accentHint": "The colour used for highlights and actions.",
@@ -537,7 +535,8 @@
     "moneyColorDefault": "Palette colour",
     "lightDay": "Daylight",
     "lightFrom": "From",
-    "lightTo": "Until"
+    "lightTo": "Until",
+    "reorder": "Drag to reorder"
   },
   "ai": {
     "view": {

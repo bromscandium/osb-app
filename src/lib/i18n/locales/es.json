@@ -488,8 +488,6 @@
     "preview2": "Vista previa",
     "tabs": "Pestañas inferiores",
     "tabsHint": "Elige qué pestañas aparecen y en qué orden. Las ocultas siguen estando en el menú.",
-    "moveUp": "Mover antes",
-    "moveDown": "Mover después",
     "openPreview": "Abrir la vista previa",
     "themeHint": "Cómo sigue la aplicación al modo claro y oscuro.",
     "accentHint": "El color de los resaltes y las acciones.",
@@ -542,7 +540,8 @@
     "moneyColorDefault": "Color de la paleta",
     "lightDay": "Luz del día",
     "lightFrom": "Desde",
-    "lightTo": "Hasta"
+    "lightTo": "Hasta",
+    "reorder": "Arrastra para reordenar"
   },
   "ai": {
     "view": {

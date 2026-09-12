@@ -1,6 +1,6 @@
 import { Pressable, View } from 'react-native';
 
-import { Switch } from '@/components/ui/Switch';
+import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 
 interface Props {
@@ -36,7 +36,7 @@ export const ToggleRow = ({
       accessible={false}
       importantForAccessibility="no-hide-descendants"
     >
-      <Switch value={value} disabled={disabled} onValueChange={onValueChange} />
+      <Choice checked={value} disabled={disabled} />
     </View>
   </Pressable>
 );
