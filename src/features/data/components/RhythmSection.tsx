@@ -3,11 +3,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { OptionList } from '@/components/choice/OptionList';
+import { Segmented } from '@/components/choice/Segmented';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { Input } from '@/components/ui/Input';
-import { Switch } from '@/components/ui/Switch';
+import { Choice } from '@/components/ui/Choice';
+import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import {
   clampEvery,
@@ -74,19 +75,24 @@ export const RhythmSection = () => {
             />
           </View>
 
-          <Switch
-            value={on}
-            onValueChange={(value) =>
-              value
-                ? keep(asEvery(shown, unit), unit)
-                : keep(RHYTHM_OFF.every, unit)
+          <Press
+            accessibilityRole="checkbox"
+            accessibilityLabel={t(UNIT_LABELS[unit])}
+            accessibilityState={{ checked: on }}
+            onPress={() =>
+              on
+                ? keep(RHYTHM_OFF.every, unit)
+                : keep(asEvery(shown, unit), unit)
             }
-          />
+            className="h-9 w-9 items-center justify-center"
+          >
+            <Choice checked={on} />
+          </Press>
         </View>
 
-        <OptionList
-          selected={unit}
-          onSelect={(chosen) => {
+        <Segmented
+          value={unit}
+          onChange={(chosen) => {
             if (on) keep(asEvery(shown, chosen), chosen);
           }}
           options={rhythmUnits.map((value) => ({

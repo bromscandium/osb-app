@@ -44,18 +44,34 @@ export const LockGate = ({ children }: Props) => {
       useNativeDriver: true,
     });
 
-    run.start();
+    let settling = requestAnimationFrame(() => {
+      settling = requestAnimationFrame(() => run.start());
+    });
 
-    return () => run.stop();
+    return () => {
+      cancelAnimationFrame(settling);
+      run.stop();
+    };
   }, [locked, open]);
 
   if (settings === null) return null;
 
   if (!locked)
     return (
-      <Animated.View style={{ flex: 1, opacity: open }}>
+      <View className="flex-1">
         {children}
-      </Animated.View>
+
+        <Animated.View
+          pointerEvents="none"
+          className="absolute bottom-0 left-0 right-0 top-0 bg-background"
+          style={{
+            opacity: open.interpolate({
+              inputRange: [0, 1],
+              outputRange: [1, 0],
+            }),
+          }}
+        />
+      </View>
     );
 
   const numeric = settings.kind === 'pin';
