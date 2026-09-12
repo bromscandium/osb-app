@@ -165,6 +165,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
             <FolderChips
               folders={folders}
               active={here}
+              position={position}
               onPick={(name) => navigation.jumpTo(name)}
             />
           </View>
