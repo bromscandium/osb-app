@@ -426,11 +426,7 @@
     "loadAccounts": "Charger les comptes",
     "banksTab": "Banques",
     "cryptosTab": "Cryptos",
-    "draftFirst": "Enregistrer en brouillon",
-    "wroteTitle": "Du nouveau de la banque",
-    "wroteBody_one": "{{count}} opération en attente",
-    "wroteBody_many": "{{count}} d’opérations en attente",
-    "wroteBody_other": "{{count}} opérations en attente"
+    "draftFirst": "Enregistrer en brouillon"
   },
   "appearance": {
     "empty": "Suit le thème du système",
@@ -1188,8 +1184,6 @@
     "atTime": "À",
     "daysBefore": "Jours avant",
     "allow": "Autoriser",
-    "bankWrote": "De la banque",
-    "bankWroteHint": "Quand une synchronisation ramène de nouvelles opérations.",
     "channelLimits": "Limites",
     "channelLimitsHint": "Un budget que vous avez déjà dépassé.",
     "channelReminders": "Rappels",

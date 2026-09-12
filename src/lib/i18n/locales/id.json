@@ -416,9 +416,7 @@
     "loadAccounts": "Muat akun",
     "banksTab": "Bank",
     "cryptosTab": "Kripto",
-    "draftFirst": "Simpan sebagai draf",
-    "wroteTitle": "Baru dari bank",
-    "wroteBody_other": "{{count}} transaksi menunggu"
+    "draftFirst": "Simpan sebagai draf"
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",
@@ -1162,8 +1160,6 @@
     "atTime": "Pukul",
     "daysBefore": "Berapa hari sebelum",
     "allow": "Izinkan",
-    "bankWrote": "Dari bank",
-    "bankWroteHint": "Saat sinkronisasi membawa transaksi baru.",
     "channelLimits": "Batas",
     "channelLimitsHint": "Anggaran yang sudah Anda lewati.",
     "channelReminders": "Pengingat",

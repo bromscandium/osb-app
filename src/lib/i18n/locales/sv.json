@@ -421,10 +421,7 @@
     "loadAccounts": "Ladda konton",
     "banksTab": "Banker",
     "cryptosTab": "Kryptovalutor",
-    "draftFirst": "Spara som utkast",
-    "wroteTitle": "Nytt från banken",
-    "wroteBody_one": "{{count}} transaktion väntar",
-    "wroteBody_other": "{{count}} transaktioner väntar"
+    "draftFirst": "Spara som utkast"
   },
   "appearance": {
     "empty": "Följer systemets tema",
@@ -1175,8 +1172,6 @@
     "atTime": "Klockan",
     "daysBefore": "Dagar innan",
     "allow": "Tillåt",
-    "bankWrote": "Från banken",
-    "bankWroteHint": "När en synkronisering hämtar nya transaktioner.",
     "channelLimits": "Gränser",
     "channelLimitsHint": "En budget du redan passerat.",
     "channelReminders": "Påminnelser",

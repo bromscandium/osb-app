@@ -431,12 +431,7 @@
     "loadAccounts": "Wczytaj konta",
     "banksTab": "Banki",
     "cryptosTab": "Kryptowaluty",
-    "draftFirst": "Zapisuj jako szkic",
-    "wroteTitle": "Nowe z banku",
-    "wroteBody_one": "Czeka {{count}} operacja",
-    "wroteBody_few": "Czekają {{count}} operacje",
-    "wroteBody_many": "Czeka {{count}} operacji",
-    "wroteBody_other": "Czeka {{count}} operacji"
+    "draftFirst": "Zapisuj jako szkic"
   },
   "appearance": {
     "empty": "Zgodnie z motywem systemu",
@@ -1201,8 +1196,6 @@
     "atTime": "O godzinie",
     "daysBefore": "Ile dni wcześniej",
     "allow": "Zezwól",
-    "bankWrote": "Z banku",
-    "bankWroteHint": "Gdy synchronizacja przynosi nowe operacje.",
     "channelLimits": "Limity",
     "channelLimitsHint": "Budżet, który już przekroczyłeś.",
     "channelReminders": "Przypomnienia",

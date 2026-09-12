@@ -41,7 +41,6 @@ const BY_KIND: Record<NoticeKind, NoticeChannelId> = {
   recurringDue: 'reminders',
   vaultExpiry: 'reminders',
   draftsWaiting: 'reminders',
-  bankWrote: 'sync',
 };
 
 export const channelFor = (kind: NoticeKind): NoticeChannelId => BY_KIND[kind];

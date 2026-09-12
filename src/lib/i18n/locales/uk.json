@@ -431,12 +431,7 @@
     "loadAccounts": "Завантажити рахунки",
     "banksTab": "Банки",
     "cryptosTab": "Криптовалюти",
-    "draftFirst": "Зберігати чернеткою",
-    "wroteTitle": "Нове з банку",
-    "wroteBody_one": "Чекає {{count}} операція",
-    "wroteBody_few": "Чекають {{count}} операції",
-    "wroteBody_many": "Чекає {{count}} операцій",
-    "wroteBody_other": "Чекає {{count}} операції"
+    "draftFirst": "Зберігати чернеткою"
   },
   "appearance": {
     "empty": "Слідує темі системи",
@@ -1201,8 +1196,6 @@
     "atTime": "О годині",
     "daysBefore": "За скільки днів",
     "allow": "Дозволити",
-    "bankWrote": "З банку",
-    "bankWroteHint": "Коли синхронізація приносить нові операції.",
     "channelLimits": "Ліміти",
     "channelLimitsHint": "Бюджет, який уже перевищено.",
     "channelReminders": "Нагадування",

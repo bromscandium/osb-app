@@ -426,11 +426,7 @@
     "loadAccounts": "Carregar contas",
     "banksTab": "Bancos",
     "cryptosTab": "Cripto",
-    "draftFirst": "Guardar como rascunho",
-    "wroteTitle": "Novidades do banco",
-    "wroteBody_one": "{{count}} operação à espera",
-    "wroteBody_many": "{{count}} de operações à espera",
-    "wroteBody_other": "{{count}} operações à espera"
+    "draftFirst": "Guardar como rascunho"
   },
   "appearance": {
     "empty": "Segue o tema do sistema",
@@ -1188,8 +1184,6 @@
     "atTime": "Às",
     "daysBefore": "Dias antes",
     "allow": "Permitir",
-    "bankWrote": "Do banco",
-    "bankWroteHint": "Quando uma sincronização traz novas operações.",
     "channelLimits": "Limites",
     "channelLimitsHint": "Um orçamento que já ultrapassou.",
     "channelReminders": "Lembretes",

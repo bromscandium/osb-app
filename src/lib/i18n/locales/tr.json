@@ -421,10 +421,7 @@
     "loadAccounts": "Hesapları yükle",
     "banksTab": "Bankalar",
     "cryptosTab": "Kriptolar",
-    "draftFirst": "Taslak olarak kaydet",
-    "wroteTitle": "Bankadan yeni",
-    "wroteBody_one": "{{count}} işlem bekliyor",
-    "wroteBody_other": "{{count}} işlem bekliyor"
+    "draftFirst": "Taslak olarak kaydet"
   },
   "appearance": {
     "empty": "Sistem temasını izler",
@@ -1175,8 +1172,6 @@
     "atTime": "Saat",
     "daysBefore": "Kaç gün önce",
     "allow": "İzin ver",
-    "bankWrote": "Bankadan",
-    "bankWroteHint": "Bir eşitleme yeni işlemler getirdiğinde.",
     "channelLimits": "Limitler",
     "channelLimitsHint": "Zaten aştığınız bir bütçe.",
     "channelReminders": "Hatırlatmalar",

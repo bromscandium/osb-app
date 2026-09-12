@@ -421,10 +421,7 @@
     "loadAccounts": "Φόρτωση λογαριασμών",
     "banksTab": "Τράπεζες",
     "cryptosTab": "Κρυπτονομίσματα",
-    "draftFirst": "Αποθήκευση ως πρόχειρο",
-    "wroteTitle": "Νέα από την τράπεζα",
-    "wroteBody_one": "{{count}} κίνηση περιμένει",
-    "wroteBody_other": "{{count}} κινήσεις περιμένουν"
+    "draftFirst": "Αποθήκευση ως πρόχειρο"
   },
   "appearance": {
     "empty": "Ακολουθεί το θέμα του συστήματος",
@@ -1175,8 +1172,6 @@
     "atTime": "Στις",
     "daysBefore": "Ημέρες πριν",
     "allow": "Να επιτραπεί",
-    "bankWrote": "Από την τράπεζα",
-    "bankWroteHint": "Όταν ένας συγχρονισμός φέρνει νέες κινήσεις.",
     "channelLimits": "Όρια",
     "channelLimitsHint": "Ένας προϋπολογισμός που ήδη ξεπεράσατε.",
     "channelReminders": "Υπενθυμίσεις",

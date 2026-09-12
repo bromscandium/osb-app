@@ -431,12 +431,7 @@
     "loadAccounts": "Загрузіць рахункі",
     "banksTab": "Банкі",
     "cryptosTab": "Крыпта",
-    "draftFirst": "Захоўваць чарнавіком",
-    "wroteTitle": "Новае з банка",
-    "wroteBody_one": "Чакае {{count}} аперацыя",
-    "wroteBody_few": "Чакаюць {{count}} аперацыі",
-    "wroteBody_many": "Чакае {{count}} аперацый",
-    "wroteBody_other": "Чакае {{count}} аперацыі"
+    "draftFirst": "Захоўваць чарнавіком"
   },
   "appearance": {
     "empty": "Ідзе за тэмай сістэмы",
@@ -1201,8 +1196,6 @@
     "atTime": "А гадзіне",
     "daysBefore": "За колькі дзён",
     "allow": "Дазволіць",
-    "bankWrote": "З банка",
-    "bankWroteHint": "Калі сінхранізацыя прыносіць новыя аперацыі.",
     "channelLimits": "Ліміты",
     "channelLimitsHint": "Бюджет, які ўжо перавышаны.",
     "channelReminders": "Нагадванні",

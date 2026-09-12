@@ -421,10 +421,7 @@
     "loadAccounts": "Load accounts",
     "banksTab": "Banks",
     "cryptosTab": "Cryptos",
-    "draftFirst": "Save as draft",
-    "wroteTitle": "New from the bank",
-    "wroteBody_one": "{{count}} operation is waiting",
-    "wroteBody_other": "{{count}} operations are waiting"
+    "draftFirst": "Save as draft"
   },
   "appearance": {
     "empty": "Follows the system theme",
@@ -1175,8 +1172,6 @@
     "atTime": "At",
     "daysBefore": "Days before",
     "allow": "Allow",
-    "bankWrote": "From the bank",
-    "bankWroteHint": "When a sync brings in new operations.",
     "channelLimits": "Limits",
     "channelLimitsHint": "A budget you have already gone past.",
     "channelReminders": "Reminders",

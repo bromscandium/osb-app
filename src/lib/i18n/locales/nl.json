@@ -421,10 +421,7 @@
     "loadAccounts": "Rekeningen laden",
     "banksTab": "Banken",
     "cryptosTab": "Crypto's",
-    "draftFirst": "Opslaan als concept",
-    "wroteTitle": "Nieuw van de bank",
-    "wroteBody_one": "{{count}} transactie wacht",
-    "wroteBody_other": "{{count}} transacties wachten"
+    "draftFirst": "Opslaan als concept"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",
@@ -1175,8 +1172,6 @@
     "atTime": "Om",
     "daysBefore": "Dagen ervoor",
     "allow": "Toestaan",
-    "bankWrote": "Van de bank",
-    "bankWroteHint": "Wanneer een synchronisatie nieuwe transacties oplevert.",
     "channelLimits": "Limieten",
     "channelLimitsHint": "Een budget dat je al bent gepasseerd.",
     "channelReminders": "Herinneringen",

@@ -426,11 +426,7 @@
     "loadAccounts": "Încarcă conturile",
     "banksTab": "Bănci",
     "cryptosTab": "Cripto",
-    "draftFirst": "Salvează ca ciornă",
-    "wroteTitle": "Noutăți de la bancă",
-    "wroteBody_one": "{{count}} operațiune în așteptare",
-    "wroteBody_few": "{{count}} operațiuni în așteptare",
-    "wroteBody_other": "{{count}} de operațiuni în așteptare"
+    "draftFirst": "Salvează ca ciornă"
   },
   "appearance": {
     "empty": "Urmează tema sistemului",
@@ -1188,8 +1184,6 @@
     "atTime": "La ora",
     "daysBefore": "Cu câte zile înainte",
     "allow": "Permite",
-    "bankWrote": "De la bancă",
-    "bankWroteHint": "Când o sincronizare aduce operațiuni noi.",
     "channelLimits": "Limite",
     "channelLimitsHint": "Un buget pe care deja l-ai depășit.",
     "channelReminders": "Memento-uri",

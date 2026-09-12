@@ -416,9 +416,7 @@
     "loadAccounts": "口座を読み込む",
     "banksTab": "銀行",
     "cryptosTab": "暗号資産",
-    "draftFirst": "下書きとして保存",
-    "wroteTitle": "銀行から新着",
-    "wroteBody_other": "{{count}} 件の取引が待っています"
+    "draftFirst": "下書きとして保存"
   },
   "appearance": {
     "empty": "システムのテーマに従います",
@@ -1162,8 +1160,6 @@
     "atTime": "時刻",
     "daysBefore": "何日前",
     "allow": "許可",
-    "bankWrote": "銀行から",
-    "bankWroteHint": "同期で新しい取引が届いたとき。",
     "channelLimits": "上限",
     "channelLimitsHint": "すでに超えた予算。",
     "channelReminders": "リマインダー",
