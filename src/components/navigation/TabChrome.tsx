@@ -144,7 +144,13 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
       />
 
       <Reanimated.View style={box} className="overflow-hidden">
-        <View onLayout={(event) => setSpan(event.nativeEvent.layout.height)}>
+        <View
+          onLayout={(event) => {
+            const measured = event.nativeEvent.layout.height;
+
+            if (measured > 0) setSpan(measured);
+          }}
+        >
           <Animated.View
             style={{ opacity: folderShare }}
             className={`gap-3 border-b border-border pb-3 ${LAYOUT.screenX}`}
