@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Easing, Keyboard, View } from 'react-native';
 
@@ -11,6 +11,8 @@ import { pressed, readyToSubmit, type PadKey } from '../domain/keypad';
 import { useLockState } from '../hooks/useLockState';
 import { useScreenPrivacy } from '../hooks/useScreenPrivacy';
 import { PinPad } from './PinPad';
+
+const OPEN_MS = 260;
 
 interface Props {
   children: React.ReactNode;
@@ -25,11 +27,36 @@ export const LockGate = ({ children }: Props) => {
   const toast = useToast();
   const [secret, setSecret] = useState('');
   const [reveal] = useState(() => new Animated.Value(0));
+  const [open] = useState(() => new Animated.Value(0));
 
   useScreenPrivacy();
 
+  useEffect(() => {
+    if (locked) {
+      open.setValue(0);
+      return;
+    }
+
+    const run = Animated.timing(open, {
+      toValue: 1,
+      duration: OPEN_MS,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    });
+
+    run.start();
+
+    return () => run.stop();
+  }, [locked, open]);
+
   if (settings === null) return null;
-  if (!locked) return <>{children}</>;
+
+  if (!locked)
+    return (
+      <Animated.View style={{ flex: 1, opacity: open }}>
+        {children}
+      </Animated.View>
+    );
 
   const numeric = settings.kind === 'pin';
   const busy = share !== null;
