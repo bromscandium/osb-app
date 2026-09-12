@@ -1,7 +1,9 @@
 import { useLiveQuery } from '@/lib/db/live';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
+import { Loader } from '@/components/feedback/Loader';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
@@ -21,11 +23,20 @@ const BanksScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
 
-  const { data: connections } = useLiveQuery(connectionListQuery());
+  const { data: connections, ready } = useLiveQuery(connectionListQuery());
 
   const connectionFor = (institutionId: string) =>
     (connections ?? []).find((row) => row.institutionId === institutionId) ??
     null;
+
+  if (!ready)
+    return (
+      <DrawerScreen title={t('tabs.banks')}>
+        <View className="flex-1 items-center justify-center py-10">
+          <Loader />
+        </View>
+      </DrawerScreen>
+    );
 
   return (
     <DrawerScreen scroll title={t('tabs.banks')}>

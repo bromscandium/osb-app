@@ -8,7 +8,7 @@ import { definitionFor } from '@/config/tab-config';
 import { useTheme } from '@/lib/theme';
 import type { Position } from '@/store/tabs';
 
-const HEIGHT = 36;
+const HEIGHT = 48;
 
 interface Props {
   folders: readonly string[];
@@ -70,7 +70,7 @@ export const FolderChips = ({ folders, active, position, onPick }: Props) => {
             >
               <Text
                 variant="label"
-                numberOfLines={1}
+                numberOfLines={2}
                 className="text-center"
                 tone={chosen ? 'primary' : 'muted'}
               >

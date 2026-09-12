@@ -7,10 +7,7 @@ import { Section } from '@/components/rows/Section';
 import { EmptyState } from '@/components/states/EmptyState';
 import type { CategorySection } from '@/features/calendar/domain/by-category';
 import { AmountBar } from './AmountBar';
-import { CategoryRing } from './CategoryRing';
 import { shareOf, widestOf } from '../domain/panels';
-
-const RING_SLICES = 8;
 
 export type CategoryKind = 'expense' | 'income';
 
@@ -57,16 +54,6 @@ export const CategoriesPanel = ({
         </View>
       ) : (
         <Section title={t('reports.spendingByCategory')}>
-          <View className="items-center py-2">
-            <CategoryRing
-              data={entries.slice(0, RING_SLICES).map((entry) => ({
-                name: entry.name,
-                color: entry.color,
-                total: Number(entry.total),
-              }))}
-            />
-          </View>
-
           {entries.map((entry) => (
             <AmountBar
               key={entry.key}

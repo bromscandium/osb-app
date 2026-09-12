@@ -18,7 +18,7 @@ interface Props<T extends string> {
   onChange: (value: T) => void;
 }
 
-const WIDTH = 74;
+export const RAIL_WIDTH = 74;
 
 export const SideRail = <T extends string>({
   options,
@@ -30,7 +30,7 @@ export const SideRail = <T extends string>({
   return (
     <View
       className="gap-1 border-r border-border py-1 pr-1"
-      style={{ width: WIDTH }}
+      style={{ width: RAIL_WIDTH }}
     >
       {options.map((option) => {
         const chosen = option.value === value;

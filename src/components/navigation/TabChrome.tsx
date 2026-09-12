@@ -101,10 +101,11 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
     node: React.ReactNode,
     share: unknown,
     pin: 'left' | 'right',
+    live = false,
   ) => (
     <Animated.View
       key={key}
-      pointerEvents={flow ? 'box-none' : 'none'}
+      pointerEvents={live ? 'box-none' : 'none'}
       style={[
         { opacity: share as never },
         flow
@@ -128,7 +129,14 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
         action={
           <View className="items-end justify-center">
             {actions.map((one, at) =>
-              stacked(one.key, at === 0, one.node, one.share, 'right'),
+              stacked(
+                one.key,
+                at === 0,
+                one.node,
+                one.share,
+                'right',
+                one.key === here,
+              ),
             )}
           </View>
         }

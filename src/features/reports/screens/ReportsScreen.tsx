@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
-import { SideRail } from '@/components/choice/SideRail';
+import { RAIL_WIDTH, SideRail } from '@/components/choice/SideRail';
 import { asIconName } from '@/components/icons/names';
 import { TabPager } from '@/components/choice/TabPager';
 import { ScrollArea } from '@/components/layout/ScrollArea';
@@ -39,13 +39,15 @@ import { useReportData } from '@/features/reports/hooks/useReportData';
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 
 const CARD_PADDING = 16;
+const RAIL_BORDER = 1;
 
 const ReportsScreen = () => {
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
 
   const { width } = useWindowDimensions();
-  const chartWidth = width - SPACE.screenX * 2 - CARD_PADDING * 2;
+  const chartWidth =
+    width - RAIL_WIDTH - RAIL_BORDER - SPACE.screenX * 2 - CARD_PADDING * 2;
 
   const [tab, setTab] = useState<ReportTab>('overview');
   const [cursor, setCursor] = useState<PeriodCursor>(() => newCursor('month'));
