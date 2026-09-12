@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
-import { useIsFocused } from 'expo-router';
+import { useRoute } from 'expo-router';
 
 import { useChromeStore } from '@/store/chrome';
 
@@ -9,11 +9,17 @@ export const useFolderChrome = (
   below: ReactNode = null,
   above: ReactNode = null,
 ): void => {
-  const focused = useIsFocused();
+  const { name } = useRoute();
 
   useEffect(() => {
-    if (!focused) return;
+    useChromeStore.getState().set(name, { action, above, below });
+  }, [name, action, above, below]);
 
-    useChromeStore.getState().set({ action, above, below });
-  }, [focused, action, above, below]);
+  useEffect(() => {
+    const { clear } = useChromeStore.getState();
+
+    return () => {
+      clear(name);
+    };
+  }, [name]);
 };

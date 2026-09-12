@@ -15,6 +15,7 @@ import { useChromeStore } from '@/store/chrome';
 import { useTabsStore, type Position } from '@/store/tabs';
 
 const SETTLE = 220;
+const EASE = Easing.bezier(0.32, 0.72, 0, 1);
 const RISE = 18;
 
 interface Props {
@@ -34,9 +35,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
 
-  const action = useChromeStore((store) => store.action);
-  const above = useChromeStore((store) => store.above);
-  const below = useChromeStore((store) => store.below);
+  const parts = useChromeStore((store) => store.parts);
 
   const here = state.routeNames[state.index] ?? '';
   const onFolder = folders.includes(here);
@@ -46,50 +45,74 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
     useTabsStore.getState().report(here, navigation.jumpTo, position);
   }, [here, navigation, position]);
 
-  const folderShare = position.interpolate({
-    inputRange: [0, 1, last, last + 1],
-    outputRange: [0, 1, 1, 0],
-    extrapolate: 'clamp',
-  });
-
-  const titleShare = (at: number, until: number) =>
+  const shareOf = (at: number, until: number) =>
     position.interpolate({
       inputRange: [at - 1, at, until, until + 1],
       outputRange: [0, 1, 1, 0],
       extrapolate: 'clamp',
     });
 
+  const folderShare = shareOf(1, last);
+
   const titles = [
-    { node: ASSISTANT_NODE, share: titleShare(0, 0) },
-    { node: HOME_NODE, share: titleShare(1, last) },
-    { node: SETTINGS_NODE, share: titleShare(last + 1, last + 1) },
+    { node: ASSISTANT_NODE, share: shareOf(0, 0) },
+    { node: HOME_NODE, share: folderShare },
+    { node: SETTINGS_NODE, share: shareOf(last + 1, last + 1) },
+  ];
+
+  const stacked = (flow: boolean, node: React.ReactNode, share: unknown) => (
+    <Animated.View
+      pointerEvents={flow ? 'box-none' : 'none'}
+      style={[
+        { opacity: share as never },
+        flow ? null : { position: 'absolute', inset: 0 },
+      ]}
+    >
+      {node}
+    </Animated.View>
+  );
+
+  const actions = [
+    ...folders.map((name, at) => ({
+      key: name,
+      node: parts[name]?.action ?? null,
+      share: shareOf(at + 1, at + 1),
+    })),
+    {
+      key: ASSISTANT_NODE,
+      node: parts[ASSISTANT_NODE]?.action ?? null,
+      share: shareOf(0, 0),
+    },
   ];
 
   return (
     <Reanimated.View
-      layout={LinearTransition.duration(SETTLE).easing(
-        Easing.bezier(0.32, 0.72, 0, 1),
-      )}
+      layout={LinearTransition.duration(SETTLE).easing(EASE)}
       className="bg-background"
       style={{ paddingTop: insets.top }}
     >
       <ScreenHeader
-        action={action}
+        action={
+          <View>
+            {actions.map((one) => (
+              <View key={one.key}>
+                {stacked(one.key === here, one.node, one.share)}
+              </View>
+            ))}
+          </View>
+        }
         titleSlot={
           <View>
-            {titles.map((one, at) => (
-              <Animated.View
-                key={one.node}
-                pointerEvents="none"
-                style={[
-                  { opacity: one.share },
-                  at === 0 ? null : { position: 'absolute', inset: 0 },
-                ]}
-              >
-                <Text variant="title" numberOfLines={1}>
-                  {t(TITLES[one.node] ?? DASHBOARD_TITLE_KEY)}
-                </Text>
-              </Animated.View>
+            {titles.map((one) => (
+              <View key={one.node} pointerEvents="none">
+                {stacked(
+                  one.node === (onFolder ? HOME_NODE : here),
+                  <Text variant="title" numberOfLines={1}>
+                    {t(TITLES[one.node] ?? DASHBOARD_TITLE_KEY)}
+                  </Text>,
+                  one.share,
+                )}
+              </View>
             ))}
           </View>
         }
@@ -115,8 +138,21 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
             active={here}
             onPick={(name) => navigation.jumpTo(name)}
           />
-          {above}
-          {below}
+
+          <View>
+            {folders.map((name, at) => (
+              <View key={name}>
+                {stacked(
+                  name === here,
+                  <View className="gap-3">
+                    {parts[name]?.above}
+                    {parts[name]?.below}
+                  </View>,
+                  shareOf(at + 1, at + 1),
+                )}
+              </View>
+            ))}
+          </View>
         </Animated.View>
       ) : null}
     </Reanimated.View>
