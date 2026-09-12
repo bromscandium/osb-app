@@ -12,7 +12,6 @@ interface Props {
   titleSlot?: React.ReactNode;
   subtitle?: string;
   action?: React.ReactNode;
-  below?: React.ReactNode;
 }
 
 export const ScreenHeader = ({
@@ -21,7 +20,6 @@ export const ScreenHeader = ({
   titleSlot,
   subtitle,
   action,
-  below,
 }: Props) => (
   <View className={cn(LAYOUT.screenX, 'bg-background pb-4 pt-4')}>
     <View
@@ -39,7 +37,5 @@ export const ScreenHeader = ({
       </View>
       {action}
     </View>
-
-    {below ? <View className="pt-4">{below}</View> : null}
   </View>
 );

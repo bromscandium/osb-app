@@ -84,8 +84,11 @@ const ScreenBody = ({
           }
           title={title}
           action={action}
-          below={headerBelow}
         />
+      ) : null}
+
+      {headerBelow ? (
+        <View className={`pb-3 ${LAYOUT.screenX}`}>{headerBelow}</View>
       ) : null}
 
       <Body
