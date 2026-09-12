@@ -37,7 +37,7 @@ export const CategoriesPanel = ({
   const widest = widestOf(entries);
 
   return (
-    <Stack>
+    <Stack className="flex-1">
       <Segmented
         value={kind}
         onChange={onKindChange}
@@ -48,11 +48,13 @@ export const CategoriesPanel = ({
       />
 
       {entries.length === 0 ? (
-        <EmptyState
-          icon="ChartPie"
-          title={t('reports.empty')}
-          hint={t('reports.emptyHint')}
-        />
+        <View className="flex-1">
+          <EmptyState
+            icon="ChartPie"
+            title={t('reports.empty')}
+            hint={t('reports.emptyHint')}
+          />
+        </View>
       ) : (
         <Section title={t('reports.spendingByCategory')}>
           <View className="items-center py-2">
