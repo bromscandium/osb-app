@@ -1,6 +1,6 @@
 import { TopTabs } from 'expo-router/js-top-tabs';
 import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -25,6 +25,7 @@ import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences'
 import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
 import { useAppearanceStore } from '@/store/appearance';
 import { useTheme } from '@/lib/theme';
+import { warmRoutes } from '@/lib/warm-routes';
 import { useNavigationStore } from '@/store/navigation';
 import { useTabsStore, type Position } from '@/store/tabs';
 
@@ -82,6 +83,8 @@ const TabsLayout = () => {
 
   useDailyRates(true);
   useDueRecurrences();
+
+  useEffect(warmRoutes, []);
 
   const folders = useMemo(
     () => visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name)),

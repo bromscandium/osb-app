@@ -10,7 +10,6 @@ import { LAYOUT } from '@/config/spacing';
 import { pressed, readyToSubmit, type PadKey } from '../domain/keypad';
 import { useLockState } from '../hooks/useLockState';
 import { useScreenPrivacy } from '../hooks/useScreenPrivacy';
-import { PinDots } from './PinDots';
 import { PinPad } from './PinPad';
 
 interface Props {
@@ -87,9 +86,7 @@ export const LockGate = ({ children }: Props) => {
           className={`w-full max-w-sm items-center ${LAYOUT.sectionGap}`}
         >
           <View className={`w-full items-center ${LAYOUT.fieldGap}`}>
-            {numeric ? (
-              <PinDots entered={secret.length} />
-            ) : (
+            {numeric ? null : (
               <SecretField
                 revealLabel={t('security.reveal')}
                 hideLabel={t('security.hide')}
