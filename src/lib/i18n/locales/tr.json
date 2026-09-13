@@ -783,7 +783,8 @@
     "mapSkip": "Atla",
     "mapChoose": "Nereye",
     "mapStart": "İçe aktar",
-    "mapExisting": "Mevcut"
+    "mapExisting": "Mevcut",
+    "folderNoChoice": "Klasör seçilmedi."
   },
   "calendar": {
     "title": "Takvim",

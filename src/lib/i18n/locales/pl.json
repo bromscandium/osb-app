@@ -803,7 +803,8 @@
     "mapSkip": "Pomiń",
     "mapChoose": "Dokąd",
     "mapStart": "Importuj",
-    "mapExisting": "Istniejące"
+    "mapExisting": "Istniejące",
+    "folderNoChoice": "Nie wybrano folderu."
   },
   "calendar": {
     "title": "Kalendarz",

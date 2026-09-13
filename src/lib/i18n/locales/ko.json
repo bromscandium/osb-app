@@ -773,7 +773,8 @@
     "mapSkip": "건너뛰기",
     "mapChoose": "어디로",
     "mapStart": "가져오기",
-    "mapExisting": "기존"
+    "mapExisting": "기존",
+    "folderNoChoice": "폴더를 선택하지 않았습니다."
   },
   "calendar": {
     "title": "달력",

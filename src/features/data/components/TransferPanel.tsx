@@ -16,12 +16,10 @@ import {
   exportJson,
 } from '@/features/data/domain/exporter';
 import {
-  exportDestinations,
   type ExportDestination,
   type ExportOutcome,
 } from '@/features/data/domain/destination';
-import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { DestinationSheet } from '@/features/data/components/DestinationSheet';
 import { pickDatabase, stageImport } from '@/features/data/domain/staging';
 import {
   eraseEverything,
@@ -86,7 +84,9 @@ export const TransferPanel = () => {
       throw new Error(t('data.folderRefused', { why: outcome.why }));
     }
 
-    return outcome.kind === 'shared' ? t('data.exportShared') : null;
+    if (outcome.kind === 'shared') return t('data.exportShared');
+
+    return t('data.folderNoChoice');
   };
 
   const exportTo = (destination: ExportDestination) => {
@@ -117,24 +117,11 @@ export const TransferPanel = () => {
 
   return (
     <>
-      <Overlay visible={pending !== null} onClose={() => setPending(null)}>
-        <OverlayTitle>{t('data.exportDestination')}</OverlayTitle>
-
-        <Stack gap="field">
-          {exportDestinations.map((destination) => (
-            <Button
-              key={destination}
-              variant={destination === 'folder' ? 'primary' : 'outline'}
-              label={t(
-                destination === 'folder'
-                  ? 'data.saveToFolder'
-                  : 'data.shareFile',
-              )}
-              onPress={() => exportTo(destination)}
-            />
-          ))}
-        </Stack>
-      </Overlay>
+      <DestinationSheet
+        visible={pending !== null}
+        onClose={() => setPending(null)}
+        onPick={exportTo}
+      />
 
       <CustomGuard
         visible={erasing}

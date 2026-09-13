@@ -773,7 +773,8 @@
     "mapSkip": "Lewati",
     "mapChoose": "Ke mana",
     "mapStart": "Impor",
-    "mapExisting": "Yang ada"
+    "mapExisting": "Yang ada",
+    "folderNoChoice": "Tidak ada folder yang dipilih."
   },
   "calendar": {
     "title": "Kalender",

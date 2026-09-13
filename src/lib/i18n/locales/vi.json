@@ -773,7 +773,8 @@
     "mapSkip": "Bỏ qua",
     "mapChoose": "Vào đâu",
     "mapStart": "Nhập",
-    "mapExisting": "Hiện có"
+    "mapExisting": "Hiện có",
+    "folderNoChoice": "Chưa chọn thư mục nào."
   },
   "calendar": {
     "title": "Lịch",

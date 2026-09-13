@@ -803,7 +803,8 @@
     "mapSkip": "Vynechat",
     "mapChoose": "Kam",
     "mapStart": "Importovat",
-    "mapExisting": "Existující"
+    "mapExisting": "Existující",
+    "folderNoChoice": "Nebyla vybrána žádná složka."
   },
   "calendar": {
     "title": "Kalendář",

@@ -793,7 +793,8 @@
     "mapSkip": "Omitir",
     "mapChoose": "Adónde",
     "mapStart": "Importar",
-    "mapExisting": "Existentes"
+    "mapExisting": "Existentes",
+    "folderNoChoice": "No se eligió ninguna carpeta."
   },
   "calendar": {
     "title": "Calendario",

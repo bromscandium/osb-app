@@ -783,7 +783,8 @@
     "mapSkip": "Auslassen",
     "mapChoose": "Wohin",
     "mapStart": "Importieren",
-    "mapExisting": "Vorhanden"
+    "mapExisting": "Vorhanden",
+    "folderNoChoice": "Es wurde kein Ordner ausgewählt."
   },
   "calendar": {
     "title": "Kalender",

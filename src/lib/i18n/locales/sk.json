@@ -803,7 +803,8 @@
     "mapSkip": "Preskočiť",
     "mapChoose": "Kam",
     "mapStart": "Importovať",
-    "mapExisting": "Existujúce"
+    "mapExisting": "Existujúce",
+    "folderNoChoice": "Nebol vybraný žiadny priečinok."
   },
   "calendar": {
     "title": "Kalendár",

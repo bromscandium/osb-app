@@ -4,8 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { BusyOverlay } from '@/components/overlays/BusyOverlay';
-import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { useToast } from '@/components/overlays/Toast';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
@@ -25,9 +23,9 @@ import {
 } from '@/features/data/domain/backups';
 import {
   deliver,
-  exportDestinations,
   type ExportDestination,
 } from '@/features/data/domain/destination';
+import { DestinationSheet } from '@/features/data/components/DestinationSheet';
 import {
   reloadAfterRestore,
   restoreBackup,
@@ -153,7 +151,9 @@ export const BackupsPanel = () => {
         throw new Error(t('data.folderRefused', { why: outcome.why }));
       }
 
-      return outcome.kind === 'shared' ? t('data.exportShared') : null;
+      if (outcome.kind === 'shared') return t('data.exportShared');
+
+      return t('data.folderNoChoice');
     });
   };
 
@@ -174,24 +174,11 @@ export const BackupsPanel = () => {
         onConfirm={answered}
       />
 
-      <Overlay visible={sharing !== null} onClose={() => setSharing(null)}>
-        <OverlayTitle>{t('data.exportDestination')}</OverlayTitle>
-
-        <Stack gap="field">
-          {exportDestinations.map((destination) => (
-            <Button
-              key={destination}
-              variant={destination === 'folder' ? 'primary' : 'outline'}
-              label={t(
-                destination === 'folder'
-                  ? 'data.saveToFolder'
-                  : 'data.shareFile',
-              )}
-              onPress={() => saveCopy(destination)}
-            />
-          ))}
-        </Stack>
-      </Overlay>
+      <DestinationSheet
+        visible={sharing !== null}
+        onClose={() => setSharing(null)}
+        onPick={saveCopy}
+      />
 
       <View className="flex-1 gap-4">
         <Button

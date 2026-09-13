@@ -783,7 +783,8 @@
     "mapSkip": "छोड़ें",
     "mapChoose": "कहाँ",
     "mapStart": "आयात करें",
-    "mapExisting": "मौजूदा"
+    "mapExisting": "मौजूदा",
+    "folderNoChoice": "कोई फ़ोल्डर नहीं चुना गया।"
   },
   "calendar": {
     "title": "कैलेंडर",

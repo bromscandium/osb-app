@@ -783,7 +783,8 @@
     "mapSkip": "Overslaan",
     "mapChoose": "Waarheen",
     "mapStart": "Importeren",
-    "mapExisting": "Bestaand"
+    "mapExisting": "Bestaand",
+    "folderNoChoice": "Er is geen map gekozen."
   },
   "calendar": {
     "title": "Agenda",

@@ -783,7 +783,8 @@
     "mapSkip": "Hoppa över",
     "mapChoose": "Vart",
     "mapStart": "Importera",
-    "mapExisting": "Befintliga"
+    "mapExisting": "Befintliga",
+    "folderNoChoice": "Ingen mapp valdes."
   },
   "calendar": {
     "title": "Kalender",

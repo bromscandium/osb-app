@@ -783,7 +783,8 @@
     "mapSkip": "Kihagyás",
     "mapChoose": "Hová",
     "mapStart": "Importálás",
-    "mapExisting": "Meglévő"
+    "mapExisting": "Meglévő",
+    "folderNoChoice": "Nem lett mappa kiválasztva."
   },
   "calendar": {
     "title": "Naptár",

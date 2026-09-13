@@ -803,7 +803,8 @@
     "mapSkip": "Пропустити",
     "mapChoose": "Куди",
     "mapStart": "Імпортувати",
-    "mapExisting": "Наявні"
+    "mapExisting": "Наявні",
+    "folderNoChoice": "Теку не вибрано."
   },
   "calendar": {
     "title": "Календар",

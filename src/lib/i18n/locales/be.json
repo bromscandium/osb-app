@@ -803,7 +803,8 @@
     "mapSkip": "Прапусціць",
     "mapChoose": "Куды",
     "mapStart": "Імпартаваць",
-    "mapExisting": "Наяўныя"
+    "mapExisting": "Наяўныя",
+    "folderNoChoice": "Тэка не выбрана."
   },
   "calendar": {
     "title": "Каляндар",

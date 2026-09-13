@@ -793,7 +793,8 @@
     "mapSkip": "Sari peste",
     "mapChoose": "Unde",
     "mapStart": "Importă",
-    "mapExisting": "Existente"
+    "mapExisting": "Existente",
+    "folderNoChoice": "Nu a fost aleasă nicio mapă."
   },
   "calendar": {
     "title": "Calendar",

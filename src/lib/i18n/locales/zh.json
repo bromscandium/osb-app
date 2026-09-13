@@ -773,7 +773,8 @@
     "mapSkip": "跳过",
     "mapChoose": "导入到",
     "mapStart": "导入",
-    "mapExisting": "已有"
+    "mapExisting": "已有",
+    "folderNoChoice": "未选择文件夹。"
   },
   "calendar": {
     "title": "日历",

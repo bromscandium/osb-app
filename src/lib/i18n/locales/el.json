@@ -783,7 +783,8 @@
     "mapSkip": "Παράλειψη",
     "mapChoose": "Πού",
     "mapStart": "Εισαγωγή",
-    "mapExisting": "Υπάρχοντα"
+    "mapExisting": "Υπάρχοντα",
+    "folderNoChoice": "Δεν επιλέχθηκε φάκελος."
   },
   "calendar": {
     "title": "Ημερολόγιο",

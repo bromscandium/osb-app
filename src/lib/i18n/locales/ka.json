@@ -783,7 +783,8 @@
     "mapSkip": "გამოტოვება",
     "mapChoose": "სად",
     "mapStart": "იმპორტი",
-    "mapExisting": "არსებული"
+    "mapExisting": "არსებული",
+    "folderNoChoice": "საქაღალდე არ არის არჩეული."
   },
   "calendar": {
     "title": "კალენდარი",

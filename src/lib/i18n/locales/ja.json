@@ -773,7 +773,8 @@
     "mapSkip": "取り込まない",
     "mapChoose": "取り込み先",
     "mapStart": "取り込む",
-    "mapExisting": "既存"
+    "mapExisting": "既存",
+    "folderNoChoice": "フォルダが選択されませんでした。"
   },
   "calendar": {
     "title": "カレンダー",

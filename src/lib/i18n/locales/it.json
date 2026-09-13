@@ -793,7 +793,8 @@
     "mapSkip": "Salta",
     "mapChoose": "Dove",
     "mapStart": "Importa",
-    "mapExisting": "Esistenti"
+    "mapExisting": "Esistenti",
+    "folderNoChoice": "Nessuna cartella selezionata."
   },
   "calendar": {
     "title": "Calendario",
