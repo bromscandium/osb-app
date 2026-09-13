@@ -129,5 +129,13 @@ export const noticeBanks: readonly BankApp[] = [
   bank('sebee', ['se.seb.estonia'], 'EUR'),
   bank('seblt', ['se.seb.lithuania'], 'EUR'),
   bank('procreditua', ['com.quipugmbh.mba.ukraine'], 'UAH'),
+  bank(
+    'googlepay',
+    [
+      'com.google.android.apps.nbu.paisa.user',
+      'com.google.android.apps.walletnfcrel',
+    ],
+    'UAH',
+  ),
   bank(GENERIC_ID, [], 'UAH'),
 ];

@@ -11,6 +11,7 @@ import {
 } from '@/lib/db/repositories/notices';
 import {
   createTransaction,
+  draftsSinceQuery,
   syncedSinceQuery,
 } from '@/lib/db/repositories/transactions';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
@@ -29,9 +30,12 @@ export const draftFromNotices = async (now: Date): Promise<number> => {
   const rows = await noticeListQuery();
   if (rows.length === 0) return 0;
 
-  const synced = await syncedSinceQuery(
-    new Date(now.getTime() - TWIN_WINDOW_MS).toISOString(),
-  );
+  const since = new Date(now.getTime() - TWIN_WINDOW_MS).toISOString();
+
+  const seen = [
+    ...(await syncedSinceQuery(since)),
+    ...(await draftsSinceQuery(since)),
+  ];
 
   const accounts = await accountListQuery();
   const table = useRatesStore.getState().table;
@@ -68,7 +72,7 @@ export const draftFromNotices = async (now: Date): Promise<number> => {
       occurredAt: parsed.occurredAt,
     };
 
-    const twin = twinOf(movement, synced);
+    const twin = twinOf(movement, seen);
 
     if (twin) {
       await markNoticeHandled(row.id, twin.id);
@@ -97,6 +101,15 @@ export const draftFromNotices = async (now: Date): Promise<number> => {
       baseCurrency,
       'draft',
     );
+
+    seen.push({
+      id,
+      amount: toMicros(
+        parsed.direction === 'expense' ? -parsed.amount : parsed.amount,
+      ),
+      currency: parsed.currency,
+      occurredAt: parsed.occurredAt,
+    });
 
     await markNoticeHandled(row.id, id);
     written += 1;

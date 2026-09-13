@@ -77,6 +77,7 @@ export const institutions: readonly Institution[] = [
   { ...reads('wise', 'Wise', 'EU'), icon: 'Wise' as const },
   { ...reads('n26', 'N26', 'EU'), icon: 'N26' as const },
   { ...reads('paypal', 'PayPal', 'EU'), icon: 'PayPal' as const },
+  { ...reads('googlepay', 'Google Pay', 'XX'), icon: 'Wallet' as const },
   {
     id: 'binance',
     name: 'Binance',
