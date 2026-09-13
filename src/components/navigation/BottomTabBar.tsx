@@ -1,56 +1,56 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, View } from 'react-native';
+import { Animated, Easing, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icons/Icon';
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import type { NodeDefinition } from '@/config/hub-config';
-import type { Position } from '@/store/tabs';
 import { useTheme } from '@/lib/theme';
 
 const ISLAND_LIFT = 34;
 const GONE = 180;
+const SETTLE_MS = 200;
 
 interface Props {
   entries: readonly NodeDefinition[];
   active: string;
   away: boolean;
-  position: Position | null;
   onPick: (name: string) => void;
 }
 
-export const BottomTabBar = ({
-  entries,
-  active,
-  away,
-  position,
-  onPick,
-}: Props) => {
+export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
 
-  const share =
-    position?.interpolate({
-      inputRange: [0, 1],
-      outputRange: [0, 1],
-      extrapolate: 'clamp',
-    }) ?? null;
+  const [shown] = useState(() => new Animated.Value(away ? 0 : 1));
 
-  const sliding = share
-    ? {
-        opacity: share,
-        transform: [
-          {
-            translateY: share.interpolate({
-              inputRange: [0, 1],
-              outputRange: [GONE, 0],
-            }),
-          },
-        ],
-      }
-    : null;
+  useEffect(() => {
+    const run = Animated.timing(shown, {
+      toValue: away ? 0 : 1,
+      duration: SETTLE_MS,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    });
+
+    run.start();
+
+    return () => run.stop();
+  }, [away, shown]);
+
+  const sliding = {
+    opacity: shown,
+    transform: [
+      {
+        translateY: shown.interpolate({
+          inputRange: [0, 1],
+          outputRange: [GONE, 0],
+        }),
+      },
+    ],
+  };
 
   return (
     <Animated.View
