@@ -36,22 +36,35 @@ export const TabSettings = ({ visible, onChange }: Props) => {
   const theme = useTheme();
 
   const [held, setHeld] = useState<string | null>(null);
+  const [dragged, setDragged] = useState<string[] | null>(null);
 
   const lift = useSharedValue(0);
   const slid = useSharedValue(0);
   const base = useSharedValue<string[]>([]);
 
+  const live = dragged ?? visible;
+
   const place = useCallback(
     (name: string, delta: number) => {
-      onChange(moveTab(base.value, name, delta));
+      setDragged(moveTab(base.value, name, delta));
     },
-    [base, onChange],
+    [base],
   );
 
+  const settle = useCallback(() => {
+    setHeld(null);
+
+    setDragged((order) => {
+      if (order) onChange(order);
+
+      return null;
+    });
+  }, [onChange]);
+
   const ordered = [
-    ...visible,
+    ...live,
     ...TAB_DEFINITIONS.map((tab) => tab.name).filter(
-      (name) => !visible.includes(name),
+      (name) => !live.includes(name),
     ),
   ];
 
@@ -80,7 +93,7 @@ export const TabSettings = ({ visible, onChange }: Props) => {
       })
       .onFinalize(() => {
         lift.value = withTiming(0, { duration: 120 });
-        scheduleOnRN(setHeld, null);
+        scheduleOnRN(settle);
       });
 
   return (
@@ -89,23 +102,23 @@ export const TabSettings = ({ visible, onChange }: Props) => {
         const definition = TAB_DEFINITIONS.find((tab) => tab.name === name);
         if (!definition) return null;
 
-        const shown = visible.includes(name);
-        const switchEnabled = shown ? canHide(name, visible) : canShow(visible);
+        const on = live.includes(name);
+        const switchEnabled = on ? canHide(name, live) : canShow(live);
 
         return (
           <TabRow
             key={name}
             label={t(definition.labelKey)}
             icon={definition.icon}
-            shown={shown}
+            shown={on}
             dragging={held === name}
             lift={lift}
-            gesture={shown ? dragOf(name, visible) : Gesture.Pan()}
-            draggable={shown && visible.length > 1}
+            gesture={on ? dragOf(name, live) : Gesture.Pan()}
+            draggable={on && live.length > 1}
             dragLabel={t('appearance.reorder')}
             checkable={switchEnabled}
             theme={theme}
-            onToggle={() => onChange(toggleTab(visible, name))}
+            onToggle={() => onChange(toggleTab(live, name))}
           />
         );
       })}
@@ -148,10 +161,7 @@ const TabRow = ({
 
   return (
     <Reanimated.View style={float}>
-      <View
-        className="flex-row items-center gap-3"
-        style={{ height: ROW, backgroundColor: theme.background }}
-      >
+      <View className="flex-row items-center gap-3" style={{ height: ROW }}>
         {draggable ? (
           <GestureDetector gesture={gesture}>
             <View
