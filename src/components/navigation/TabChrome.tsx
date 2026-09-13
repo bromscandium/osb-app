@@ -105,7 +105,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   ) => (
     <Animated.View
       key={key}
-      pointerEvents={live ? 'box-none' : 'none'}
+      pointerEvents="box-none"
       style={[
         { opacity: share as never },
         flow
@@ -119,7 +119,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
             },
       ]}
     >
-      {node}
+      <View pointerEvents={live ? 'box-none' : 'none'}>{node}</View>
     </Animated.View>
   );
 
@@ -182,13 +182,14 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
             {folders.map((name, at) => (
               <Animated.View
                 key={name}
-                pointerEvents={name === here ? 'box-none' : 'none'}
+                pointerEvents="box-none"
                 style={[
                   { opacity: shareOf(at + 1, at + 1) },
                   { position: 'absolute', left: 0, right: 0, top: 0 },
                 ]}
               >
                 <View
+                  pointerEvents={name === here ? 'box-none' : 'none'}
                   onLayout={(event) => {
                     const measured = event.nativeEvent.layout.height;
 

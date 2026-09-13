@@ -54,11 +54,12 @@ export const BottomTabBar = ({
 
   return (
     <Animated.View
-      pointerEvents={away ? 'none' : 'box-none'}
+      pointerEvents="box-none"
       className="absolute inset-x-0 bottom-0 items-center px-4"
       style={[{ paddingBottom: insets.bottom + ISLAND_LIFT }, sliding]}
     >
       <View
+        pointerEvents={away ? 'none' : 'auto'}
         className="flex-row items-center rounded-xl border border-border px-1.5 py-1.5"
         style={{ backgroundColor: theme.card }}
       >
