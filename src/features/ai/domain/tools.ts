@@ -1,5 +1,6 @@
 export const toolNames = [
   'searchTransactions',
+  'largestTransactions',
   'spendingBy',
   'accountBalances',
   'budgetStatus',
@@ -30,6 +31,12 @@ export const TOOLS: readonly ToolSpec[] = [
       'Find transactions whose payee, note or category contains a word. Returns each one and their total.',
     params:
       '{"text": "pizza", "from": "2026-01-01", "to": "2026-12-31", "account": "Monobank"}',
+  },
+  {
+    name: 'largestTransactions',
+    purpose:
+      'The biggest single purchases, largest first. Takes no word to match, so use it whenever the question is about the largest, dearest or biggest spending itself.',
+    params: '{"from": "2026-01-01", "to": "2026-12-31", "account": "Cash"}',
   },
   {
     name: 'spendingBy',
@@ -191,7 +198,11 @@ export const toolRules = (): string =>
     'You may ask for data before answering. To ask, reply with only JSON:',
     '{"ask": "<name>", ...arguments}',
     'When you have enough, reply with only JSON: {"answer": "<your answer>"}',
-    'Never write both in one reply. Never invent a figure you were not given.',
+    'Each reply is one or the other. Every figure you write came from a tool.',
+    'Read each question on its own terms. Take the word you search for from',
+    'the question in front of you. A question that points back — "and of',
+    'those", "that purchase" — keeps the earlier word; a question that names',
+    'nothing to search for wants a tool that needs no word.',
     '',
     'Names you may ask for:',
     ...TOOLS.map((tool) => `${tool.name} ${tool.params} — ${tool.purpose}`),

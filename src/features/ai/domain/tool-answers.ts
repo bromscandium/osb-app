@@ -108,6 +108,42 @@ const namesFor = (
   return [row.categoryName ?? settings.uncategorised];
 };
 
+const biggest = (
+  call: ToolCall,
+  ledger: Ledger,
+  settings: ToolSettings,
+): ToolAnswer => {
+  const matching = ledger.rows.filter(
+    (row) => spending(row) && within(row, call) && onAccount(row, call),
+  );
+
+  const found = matching
+    .map((row) => ({
+      id: row.id,
+      when: row.occurredAt.slice(0, 10),
+      name: row.payeeName ?? row.categoryName ?? row.note ?? '—',
+      value: Math.abs(fromMicros(baseAmount(row, settings.baseCurrency))),
+    }))
+    .sort((one, other) => other.value - one.value)
+    .slice(0, MOST_ROWS);
+
+  if (found.length === 0) {
+    return { text: 'No spending in that period.', cited: [] };
+  }
+
+  return {
+    text: [
+      `The ${found.length} biggest purchases, largest first.`,
+      ...(ledger.capped ? [CAPPED] : []),
+      ...found.map(
+        (row) =>
+          `${row.when} ${row.name}: ${money(row.value, settings.baseCurrency)}`,
+      ),
+    ].join('\n'),
+    cited: found.map((row) => row.id),
+  };
+};
+
 const searched = (
   call: ToolCall,
   ledger: Ledger,
@@ -346,6 +382,9 @@ export const runTool = (
   if (call.tool === 'searchTransactions')
     return searched(call, ledger, settings);
 
+  if (call.tool === 'largestTransactions')
+    return biggest(call, ledger, settings);
+
   return { text: spoken(call, ledger, settings), cited: [] };
 };
 
@@ -357,6 +396,8 @@ const spoken = (
   switch (call.tool) {
     case 'searchTransactions':
       return searched(call, ledger, settings).text;
+    case 'largestTransactions':
+      return biggest(call, ledger, settings).text;
     case 'spendingBy':
       return grouped(call, ledger, settings);
     case 'accountBalances':
