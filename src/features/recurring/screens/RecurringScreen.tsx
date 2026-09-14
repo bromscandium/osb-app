@@ -76,6 +76,8 @@ const RecurringScreen = () => {
       onChange={setQuery}
       onCreate={() => editor.open(emptyDraft())}
     />,
+    null,
+    'search',
   );
 
   return (

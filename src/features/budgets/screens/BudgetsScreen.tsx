@@ -103,6 +103,8 @@ const BudgetsScreen = () => {
       onChange={setQuery}
       onCreate={() => editor.open(emptyDraft(baseCurrency))}
     />,
+    null,
+    'search',
   );
 
   return (

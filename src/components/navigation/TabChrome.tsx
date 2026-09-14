@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, View } from 'react-native';
+import { Animated, Easing as RNEasing, View } from 'react-native';
 import Reanimated, {
   Easing,
   useAnimatedStyle,
@@ -20,6 +20,7 @@ import { useChromeStore } from '@/store/chrome';
 import { useTabsStore, type Position } from '@/store/tabs';
 
 const SETTLE = { duration: 220, easing: Easing.bezier(0.32, 0.72, 0, 1) };
+const FADE_MS = 140;
 
 interface Props {
   folders: readonly string[];
@@ -47,7 +48,10 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   const [head, setHead] = useState(0);
   const [spans, setSpans] = useState<Record<string, number>>({});
 
-  const wanted = onFolder ? head + (spans[here] ?? 0) : 0;
+  const [showing, setShowing] = useState(here);
+
+  const wanted =
+    onFolder && folders.includes(showing) ? head + (spans[showing] ?? 0) : 0;
 
   const tall = useSharedValue(0);
 
@@ -62,6 +66,44 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   const partsBox = useAnimatedStyle(() =>
     head === 0 ? {} : { height: Math.max(0, tall.value - head) },
   );
+
+  const [lit] = useState(() => new Animated.Value(1));
+
+  const alike =
+    showing !== here &&
+    (parts[showing]?.shape || showing) === (parts[here]?.shape || here);
+
+  useEffect(() => {
+    if (showing === here) return;
+
+    const out = Animated.timing(lit, {
+      toValue: alike ? 1 : 0,
+      duration: alike ? 0 : FADE_MS,
+      easing: RNEasing.in(RNEasing.quad),
+      useNativeDriver: true,
+    });
+
+    out.start(({ finished }) => {
+      if (finished) setShowing(here);
+    });
+
+    return () => out.stop();
+  }, [alike, here, lit, showing]);
+
+  useEffect(() => {
+    if (showing !== here) return;
+
+    const back = Animated.timing(lit, {
+      toValue: 1,
+      duration: FADE_MS,
+      easing: RNEasing.out(RNEasing.quad),
+      useNativeDriver: true,
+    });
+
+    back.start();
+
+    return () => back.stop();
+  }, [here, lit, showing]);
 
   useEffect(() => {
     useTabsStore.getState().report(here, navigation.jumpTo, position);
@@ -177,17 +219,19 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
           </View>
 
           <Reanimated.View style={partsBox} className="overflow-hidden">
-            {folders.map((name, at) => (
+            {folders.map((name) => (
               <Animated.View
                 key={name}
                 pointerEvents="box-none"
                 style={[
-                  { opacity: shareOf(at + 1, at + 1) },
+                  { opacity: name === showing ? lit : 0 },
                   { position: 'absolute', left: 0, right: 0, top: 0 },
                 ]}
               >
                 <View
-                  pointerEvents={name === here ? 'box-none' : 'none'}
+                  pointerEvents={
+                    name === showing && name === here ? 'box-none' : 'none'
+                  }
                   onLayout={(event) => {
                     const measured = event.nativeEvent.layout.height;
 
