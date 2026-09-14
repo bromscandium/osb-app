@@ -51,6 +51,7 @@ interface DetailSpec {
 }
 
 const SPECS: readonly DetailSpec[] = [
+  { id: 'category', label: 'transactions.category', icon: 'Shapes' },
   { id: 'ownAmount', label: 'transactions.amount', icon: 'Coins' },
   { id: 'baseAmount', label: 'transactions.baseRate', icon: 'Globe' },
   { id: 'received', label: 'transactions.received', icon: 'ArrowDownLeft' },
@@ -61,18 +62,17 @@ const SPECS: readonly DetailSpec[] = [
     label: 'transactions.counterAccount',
     icon: 'ArrowLeftRight',
   },
-  { id: 'category', label: 'transactions.category', icon: 'Shapes' },
   { id: 'payee', label: 'transactions.item', icon: 'ShoppingBag' },
   { id: 'tags', label: 'transactions.tags', icon: 'Tags' },
   { id: 'when', label: 'transactions.date', icon: 'CalendarDays' },
   { id: 'type', label: 'transactions.type.title', icon: 'Receipt' },
-  { id: 'status', label: 'transactions.status', icon: 'Check' },
   { id: 'origin', label: 'transactions.source', icon: 'FileUp' },
   { id: 'connection', label: 'transactions.connection', icon: 'Landmark' },
   { id: 'recurrence', label: 'transactions.recurrence', icon: 'RefreshCw' },
   { id: 'reference', label: 'transactions.reference', icon: 'Copy' },
   { id: 'created', label: 'transactions.created', icon: 'CalendarDays' },
   { id: 'note', label: 'transactions.note', icon: 'BookOpen' },
+  { id: 'status', label: 'transactions.status', icon: 'Check' },
 ];
 
 export const detailsOf = (from: DetailSource): readonly DetailRow[] =>

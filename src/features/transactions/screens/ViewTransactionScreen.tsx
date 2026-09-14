@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useState } from 'react';
 
-import { Icon } from '@/components/icons/Icon';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
@@ -16,12 +15,10 @@ import { PickerSheet } from '@/components/choice/PickerSheet';
 import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
 import { STATUS_MARKS } from '@/features/transactions/domain/status';
 import { asIconName } from '@/components/icons/names';
-import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { detailsOf, rateLine } from '@/features/transactions/domain/details';
 import { allItemsIn } from '@/features/transactions/domain/items';
 import {
-  badgeFallbackFor,
   directionOf,
   isNamedByType,
   SPLIT_ICON,
@@ -198,6 +195,15 @@ const ViewTransactionScreen = () => {
     if (detail.id === 'status' && mark)
       return { ...detail, icon: mark.icon, tint: theme[mark.tone] };
 
+    if (detail.id === 'category')
+      return {
+        ...detail,
+        icon: split
+          ? SPLIT_ICON
+          : (asIconName(row.categoryIcon) ?? detail.icon),
+        tint: split ? theme.primary : (row.categoryColor ?? undefined),
+      };
+
     return AMOUNT_ROWS.includes(detail.id)
       ? { ...detail, tint: theme[directionOf(row.type, row.amount).tone] }
       : detail;
@@ -291,72 +297,31 @@ const ViewTransactionScreen = () => {
       />
 
       <Stack>
-        <Card>
-          <View className="flex-row items-center gap-3">
-            {split ? (
-              <View className="h-11 w-11 items-center justify-center rounded-full bg-muted">
-                <Icon name={SPLIT_ICON} size={22} color={theme.primary} />
-              </View>
-            ) : (
-              <EntityBadge
-                name={row.categoryName ?? t('transactions.view')}
-                icon={asIconName(row.categoryIcon)}
-                color={row.categoryColor}
-                fallback={badgeFallbackFor(row.type)}
-                size={44}
-              />
-            )}
-
-            <Text variant="label" numberOfLines={2} className="flex-1">
-              {category ??
-                (isNamedByType(row.type)
-                  ? t(`transactions.type.${row.type}`)
-                  : t('transactions.view'))}
-            </Text>
-          </View>
-
-          {split ? (
-            <View className="pt-3">
-              <DraftParts
-                parts={parts.map((part) => ({
-                  amount: Math.abs(fromMicros(microsFromRaw(part.amount))),
-                  income: part.amount > 0,
-                  categoryId: part.categoryId,
-                  accountId: part.accountId,
-                  note: part.note,
-                }))}
-                faces={parts.map((part) => ({
-                  accountCurrency: part.accountCurrency,
-                  rate:
-                    part.accountAmount === null || part.amount === 0
-                      ? 1
-                      : Math.abs(part.accountAmount / part.amount),
-                  categoryName: part.categoryName,
-                  categoryIcon: part.categoryIcon,
-                  categoryColor: part.categoryColor,
-                  accountName: part.accountName,
-                }))}
-                total={Math.abs(fromMicros(microsFromRaw(groupTotal)))}
-                currency={row.currency}
-                locale={i18n.language}
-              />
-            </View>
-          ) : null}
-        </Card>
-
-        {bought.length > 0 ? (
+        {split ? (
           <Card>
-            <View className="gap-2">
-              {bought.map((item, at) => (
-                <View
-                  key={`bought-${String(at)}`}
-                  className="flex-row items-start gap-2"
-                >
-                  <Text variant="caption">•</Text>
-                  <Text className="flex-1">{item}</Text>
-                </View>
-              ))}
-            </View>
+            <DraftParts
+              parts={parts.map((part) => ({
+                amount: Math.abs(fromMicros(microsFromRaw(part.amount))),
+                income: part.amount > 0,
+                categoryId: part.categoryId,
+                accountId: part.accountId,
+                note: part.note,
+              }))}
+              faces={parts.map((part) => ({
+                accountCurrency: part.accountCurrency,
+                rate:
+                  part.accountAmount === null || part.amount === 0
+                    ? 1
+                    : Math.abs(part.accountAmount / part.amount),
+                categoryName: part.categoryName,
+                categoryIcon: part.categoryIcon,
+                categoryColor: part.categoryColor,
+                accountName: part.accountName,
+              }))}
+              total={Math.abs(fromMicros(microsFromRaw(groupTotal)))}
+              currency={row.currency}
+              locale={i18n.language}
+            />
           </Card>
         ) : null}
 
@@ -369,6 +334,27 @@ const ViewTransactionScreen = () => {
             }}
           />
         </Card>
+
+        {bought.length > 0 ? (
+          <Card>
+            <View className="gap-3">
+              {bought.map((item, at) => (
+                <View
+                  key={`bought-${String(at)}`}
+                  className="flex-row items-center gap-3"
+                >
+                  <View
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: theme.primary }}
+                  />
+                  <Text variant="label" className="flex-1">
+                    {item}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          </Card>
+        ) : null}
       </Stack>
     </Screen>
   );

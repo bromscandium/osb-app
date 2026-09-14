@@ -6,6 +6,7 @@ import { Keyboard, Pressable, View } from 'react-native';
 
 import { Field } from '@/components/fields/Field';
 import { ScrollArea } from '@/components/layout/ScrollArea';
+import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
@@ -54,77 +55,22 @@ export const TransactionItemField = ({
   const canAdd = separate && typing.trim().length > 0;
 
   return (
-    <View className="gap-1" style={{ zIndex: 20, elevation: 20 }}>
-      {held.length > 0 ? (
-        <View className="gap-2 pb-2">
-          {held.map((item, at) => (
-            <View
-              key={`item-${String(at)}`}
-              className="flex-row items-center gap-2"
-            >
-              <Text variant="caption" className="w-5 text-right">
-                {`${String(at + 1)}.`}
-              </Text>
-
-              <View className="flex-1">
-                <Input
-                  value={item}
-                  onChangeText={(text) =>
-                    onChange(itemChanged(value, at, text))
-                  }
-                  onBlur={onBlur}
-                />
-              </View>
-
-              <Press
-                accessibilityRole="button"
-                accessibilityLabel={`${item} · ${t('common.delete')}`}
-                onPress={() => onChange(itemDropped(value, at))}
-                className="h-11 w-11 items-center justify-center rounded-lg border border-border"
-              >
-                <X size={16} strokeWidth={2.5} color={theme.mutedForeground} />
-              </Press>
-            </View>
-          ))}
-        </View>
-      ) : null}
-
-      <View className="flex-row items-end gap-2">
-        <View className="flex-1">
-          <Field
-            label={t('transactions.item')}
-            value={typing}
-            placeholder={t('transactions.item')}
-            onChangeText={(text) =>
-              onChange(separate ? asItems(held, text) : text)
-            }
-            onFocus={() => setFocused(true)}
-            onBlur={() => {
-              setFocused(false);
-              onBlur();
-            }}
-            returnKeyType={separate ? 'next' : undefined}
-            submitBehavior={separate ? 'submit' : 'blurAndSubmit'}
-            onSubmitEditing={
-              canAdd ? () => onChange(itemAdded(value)) : undefined
-            }
-            error={error}
-          />
-        </View>
-
-        {separate ? (
-          <Press
-            accessibilityRole="button"
-            accessibilityLabel={t('transactions.addItem')}
-            disabled={!canAdd}
-            onPress={() => onChange(itemAdded(value))}
-            className="h-11 w-11 items-center justify-center rounded-lg border border-border"
-            style={{ opacity: canAdd ? 1 : 0.5 }}
-          >
-            <Plus size={18} strokeWidth={2.2} color={theme.foreground} />
-          </Press>
-        ) : null}
-      </View>
+    <View className="gap-2" style={{ zIndex: 20, elevation: 20 }}>
+      <Field
+        label={t('transactions.item')}
+        value={typing}
+        placeholder={t('transactions.item')}
+        onChangeText={(text) => onChange(separate ? asItems(held, text) : text)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => {
+          setFocused(false);
+          onBlur();
+        }}
+        returnKeyType={separate ? 'next' : undefined}
+        submitBehavior={separate ? 'submit' : 'blurAndSubmit'}
+        onSubmitEditing={canAdd ? () => onChange(itemAdded(value)) : undefined}
+        error={error}
+      />
 
       {showing ? (
         <View style={{ zIndex: 20 }}>
@@ -169,6 +115,42 @@ export const TransactionItemField = ({
           </ScrollArea>
         </View>
       ) : null}
+
+      {separate ? (
+        <Button
+          variant="outline"
+          accessibilityLabel={t('transactions.addItem')}
+          disabled={!canAdd}
+          onPress={() => onChange(itemAdded(value))}
+        >
+          <Plus size={18} strokeWidth={2.2} color={theme.foreground} />
+          <Text variant="label">{t('transactions.addItem')}</Text>
+        </Button>
+      ) : null}
+
+      {held.map((item, at) => (
+        <View
+          key={`item-${String(at)}`}
+          className="flex-row items-center gap-2"
+        >
+          <View className="flex-1">
+            <Input
+              value={item}
+              onChangeText={(text) => onChange(itemChanged(value, at, text))}
+              onBlur={onBlur}
+            />
+          </View>
+
+          <Press
+            accessibilityRole="button"
+            accessibilityLabel={`${item} · ${t('common.delete')}`}
+            onPress={() => onChange(itemDropped(value, at))}
+            className="h-11 w-11 items-center justify-center rounded-lg border border-border"
+          >
+            <X size={16} strokeWidth={2.5} color={theme.mutedForeground} />
+          </Press>
+        </View>
+      ))}
     </View>
   );
 };
