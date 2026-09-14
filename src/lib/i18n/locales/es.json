@@ -183,7 +183,9 @@
     "leaveHint": "Todavía no has guardado esto.",
     "leaveDraft": "Guardar como borrador",
     "acceptChosen": "Confirmar",
-    "acceptedChosen": "Borradores confirmados"
+    "acceptedChosen": "Borradores confirmados",
+    "separateItems": "Añadir artículos uno a uno",
+    "addItem": "Añadir artículo"
   },
   "accounts": {
     "title": "Cuentas",

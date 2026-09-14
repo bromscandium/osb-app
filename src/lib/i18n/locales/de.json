@@ -181,7 +181,9 @@
     "leaveHint": "Du hast das noch nicht gespeichert.",
     "leaveDraft": "Als Entwurf speichern",
     "acceptChosen": "Bestätigen",
-    "acceptedChosen": "Entwürfe bestätigt"
+    "acceptedChosen": "Entwürfe bestätigt",
+    "separateItems": "Posten einzeln hinzufügen",
+    "addItem": "Posten hinzufügen"
   },
   "accounts": {
     "title": "Konten",

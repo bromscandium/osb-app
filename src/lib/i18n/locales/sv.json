@@ -181,7 +181,9 @@
     "leaveHint": "Du har inte sparat det här än.",
     "leaveDraft": "Spara som utkast",
     "acceptChosen": "Bekräfta",
-    "acceptedChosen": "Utkast bekräftade"
+    "acceptedChosen": "Utkast bekräftade",
+    "separateItems": "Lägg till poster en i taget",
+    "addItem": "Lägg till posten"
   },
   "accounts": {
     "title": "Konton",

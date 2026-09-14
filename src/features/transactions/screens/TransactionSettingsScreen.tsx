@@ -34,6 +34,12 @@ const TransactionSettingsScreen = () => {
             value={prefs.fromLast}
             onValueChange={(value) => void change('fromLast', value)}
           />
+
+          <ToggleRow
+            label={t('transactions.separateItems')}
+            value={prefs.separateItems}
+            onValueChange={(value) => void change('separateItems', value)}
+          />
         </Section>
 
         <Section title={t('connections.banksTitle')}>

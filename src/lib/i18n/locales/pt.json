@@ -183,7 +183,9 @@
     "leaveHint": "Ainda não guardaste isto.",
     "leaveDraft": "Guardar como rascunho",
     "acceptChosen": "Confirmar",
-    "acceptedChosen": "Rascunhos confirmados"
+    "acceptedChosen": "Rascunhos confirmados",
+    "separateItems": "Adicionar itens um a um",
+    "addItem": "Adicionar item"
   },
   "accounts": {
     "title": "Contas",

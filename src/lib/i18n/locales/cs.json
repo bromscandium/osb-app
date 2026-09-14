@@ -185,7 +185,9 @@
     "leaveHint": "Zatím jsi to neuložil.",
     "leaveDraft": "Uložit jako koncept",
     "acceptChosen": "Potvrdit",
-    "acceptedChosen": "Koncepty potvrzeny"
+    "acceptedChosen": "Koncepty potvrzeny",
+    "separateItems": "Přidávat položky po jedné",
+    "addItem": "Přidat položku"
   },
   "accounts": {
     "title": "Účty",

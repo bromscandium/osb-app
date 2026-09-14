@@ -179,7 +179,9 @@
     "leaveHint": "아직 저장하지 않았습니다.",
     "leaveDraft": "초안으로 저장",
     "acceptChosen": "확정",
-    "acceptedChosen": "임시 항목을 확정했습니다"
+    "acceptedChosen": "임시 항목을 확정했습니다",
+    "separateItems": "항목을 하나씩 추가",
+    "addItem": "항목 추가"
   },
   "accounts": {
     "title": "계정",

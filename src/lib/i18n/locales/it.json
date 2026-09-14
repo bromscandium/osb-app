@@ -183,7 +183,9 @@
     "leaveHint": "Non l’hai ancora salvato.",
     "leaveDraft": "Salva come bozza",
     "acceptChosen": "Conferma",
-    "acceptedChosen": "Bozze confermate"
+    "acceptedChosen": "Bozze confermate",
+    "separateItems": "Aggiungi le voci una alla volta",
+    "addItem": "Aggiungi la voce"
   },
   "accounts": {
     "title": "Conti",

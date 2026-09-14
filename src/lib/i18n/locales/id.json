@@ -179,7 +179,9 @@
     "leaveHint": "Kamu belum menyimpan ini.",
     "leaveDraft": "Simpan sebagai draf",
     "acceptChosen": "Terima",
-    "acceptedChosen": "Draf diterima"
+    "acceptedChosen": "Draf diterima",
+    "separateItems": "Tambahkan item satu per satu",
+    "addItem": "Tambah item"
   },
   "accounts": {
     "title": "Akun",

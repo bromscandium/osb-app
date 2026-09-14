@@ -183,7 +183,9 @@
     "leaveHint": "Încă nu ai salvat asta.",
     "leaveDraft": "Salvează ca ciornă",
     "acceptChosen": "Confirmă",
-    "acceptedChosen": "Ciorne confirmate"
+    "acceptedChosen": "Ciorne confirmate",
+    "separateItems": "Adaugă articolele pe rând",
+    "addItem": "Adaugă articolul"
   },
   "accounts": {
     "title": "Conturi",

@@ -185,7 +185,9 @@
     "leaveHint": "Вы яшчэ не захавалі гэта.",
     "leaveDraft": "Захаваць чарнавіком",
     "acceptChosen": "Пацвердзіць",
-    "acceptedChosen": "Чарнавікі пацверджаны"
+    "acceptedChosen": "Чарнавікі пацверджаны",
+    "separateItems": "Дадаваць пазіцыі па адной",
+    "addItem": "Дадаць пазіцыю"
   },
   "accounts": {
     "title": "Рахункі",

@@ -181,7 +181,9 @@
     "leaveHint": "Bunu henüz kaydetmedin.",
     "leaveDraft": "Taslak olarak kaydet",
     "acceptChosen": "Onayla",
-    "acceptedChosen": "Taslaklar onaylandı"
+    "acceptedChosen": "Taslaklar onaylandı",
+    "separateItems": "Kalemleri tek tek ekle",
+    "addItem": "Kalemi ekle"
   },
   "accounts": {
     "title": "Hesaplar",

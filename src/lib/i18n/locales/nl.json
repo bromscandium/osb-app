@@ -181,7 +181,9 @@
     "leaveHint": "Je hebt dit nog niet opgeslagen.",
     "leaveDraft": "Opslaan als concept",
     "acceptChosen": "Bevestigen",
-    "acceptedChosen": "Concepten bevestigd"
+    "acceptedChosen": "Concepten bevestigd",
+    "separateItems": "Items één voor één toevoegen",
+    "addItem": "Item toevoegen"
   },
   "accounts": {
     "title": "Rekeningen",

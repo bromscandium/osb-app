@@ -179,7 +179,9 @@
     "leaveHint": "你还没有保存。",
     "leaveDraft": "保存为草稿",
     "acceptChosen": "确认",
-    "acceptedChosen": "草稿已确认"
+    "acceptedChosen": "草稿已确认",
+    "separateItems": "逐项添加",
+    "addItem": "添加项目"
   },
   "accounts": {
     "title": "账户",

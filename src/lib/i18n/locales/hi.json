@@ -181,7 +181,9 @@
     "leaveHint": "आपने इसे अभी सहेजा नहीं है।",
     "leaveDraft": "मसौदे में सहेजें",
     "acceptChosen": "स्वीकारें",
-    "acceptedChosen": "ड्राफ़्ट स्वीकार किए गए"
+    "acceptedChosen": "ड्राफ़्ट स्वीकार किए गए",
+    "separateItems": "वस्तुएँ एक-एक करके जोड़ें",
+    "addItem": "वस्तु जोड़ें"
   },
   "accounts": {
     "title": "खाते",

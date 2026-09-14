@@ -183,7 +183,9 @@
     "leaveHint": "Vous ne l’avez pas encore enregistré.",
     "leaveDraft": "Enregistrer en brouillon",
     "acceptChosen": "Confirmer",
-    "acceptedChosen": "Brouillons confirmés"
+    "acceptedChosen": "Brouillons confirmés",
+    "separateItems": "Ajouter les articles un par un",
+    "addItem": "Ajouter l’article"
   },
   "accounts": {
     "title": "Comptes",

@@ -181,7 +181,9 @@
     "leaveHint": "You have not saved this yet.",
     "leaveDraft": "Save as draft",
     "acceptChosen": "Accept",
-    "acceptedChosen": "Drafts accepted"
+    "acceptedChosen": "Drafts accepted",
+    "separateItems": "Add items one by one",
+    "addItem": "Add the item"
   },
   "accounts": {
     "title": "Accounts",

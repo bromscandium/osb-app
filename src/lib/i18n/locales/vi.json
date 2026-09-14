@@ -179,7 +179,9 @@
     "leaveHint": "Bạn chưa lưu cái này.",
     "leaveDraft": "Lưu dưới dạng bản nháp",
     "acceptChosen": "Xác nhận",
-    "acceptedChosen": "Đã xác nhận bản nháp"
+    "acceptedChosen": "Đã xác nhận bản nháp",
+    "separateItems": "Thêm từng mục một",
+    "addItem": "Thêm mục"
   },
   "accounts": {
     "title": "Tài khoản",

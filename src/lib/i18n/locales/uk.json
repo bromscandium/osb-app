@@ -185,7 +185,9 @@
     "leaveHint": "Ви ще не зберегли цю транзакцію.",
     "leaveDraft": "Зберегти чернеткою",
     "acceptChosen": "Підтвердити",
-    "acceptedChosen": "Чернетки підтверджено"
+    "acceptedChosen": "Чернетки підтверджено",
+    "separateItems": "Додавати айтеми по одному",
+    "addItem": "Додати айтем"
   },
   "accounts": {
     "title": "Рахунки",

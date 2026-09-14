@@ -179,7 +179,9 @@
     "leaveHint": "まだ保存していません。",
     "leaveDraft": "下書きとして保存",
     "acceptChosen": "確定",
-    "acceptedChosen": "下書きを確定しました"
+    "acceptedChosen": "下書きを確定しました",
+    "separateItems": "項目を 1 つずつ追加",
+    "addItem": "項目を追加"
   },
   "accounts": {
     "title": "口座",

@@ -4,6 +4,7 @@ import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 
 const KEYS = {
   suggestItems: 'transactions.suggestItems',
+  separateItems: 'transactions.separateItems',
   fillsAmount: 'transactions.fillsAmount',
   fillsCurrency: 'transactions.fillsCurrency',
   fillsAccount: 'transactions.fillsAccount',
@@ -21,6 +22,7 @@ export type TransactionPref = keyof typeof KEYS;
 
 const DEFAULTS: Record<TransactionPref, boolean> = {
   suggestItems: true,
+  separateItems: false,
   fillsAmount: true,
   fillsCurrency: true,
   fillsAccount: true,

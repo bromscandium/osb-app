@@ -434,6 +434,7 @@ export const TransactionForm = ({
           <TransactionItemField
             value={form.payeeName}
             error={errors.payeeName}
+            separate={prefs.separateItems}
             suggestions={suggestions}
             onChange={(value) => update('payeeName', value)}
             onBlur={() => applyPayeeDefault(form.payeeName)}

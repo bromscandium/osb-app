@@ -181,7 +181,9 @@
     "leaveHint": "Ezt még nem mentetted el.",
     "leaveDraft": "Mentés piszkozatként",
     "acceptChosen": "Megerősítés",
-    "acceptedChosen": "Piszkozatok megerősítve"
+    "acceptedChosen": "Piszkozatok megerősítve",
+    "separateItems": "Tételek egyenkénti hozzáadása",
+    "addItem": "Tétel hozzáadása"
   },
   "accounts": {
     "title": "Számlák",

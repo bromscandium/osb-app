@@ -1,11 +1,22 @@
+import Plus from 'lucide-react-native/icons/plus';
+import X from 'lucide-react-native/icons/x';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, Pressable, View } from 'react-native';
 
 import { Field } from '@/components/fields/Field';
 import { ScrollArea } from '@/components/layout/ScrollArea';
+import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
+import { useTheme } from '@/lib/theme';
 import { formatUnsigned, microsFromRaw } from '@/lib/money';
+import {
+  asItems,
+  itemAdded,
+  itemDropped,
+  itemsIn,
+  typingIn,
+} from '../domain/items';
 import type { Suggestion } from '../domain/suggestions';
 
 const SUGGESTION_BOX_HEIGHT = 200;
@@ -13,6 +24,7 @@ const SUGGESTION_BOX_HEIGHT = 200;
 interface Props {
   value: string;
   error?: string;
+  separate?: boolean;
   suggestions: readonly Suggestion[];
   onChange: (value: string) => void;
   onBlur: () => void;
@@ -22,31 +34,78 @@ interface Props {
 export const TransactionItemField = ({
   value,
   error,
+  separate = false,
   suggestions,
   onChange,
   onBlur,
   onSuggestion,
 }: Props) => {
   const { t, i18n } = useTranslation();
+  const theme = useTheme();
   const [focused, setFocused] = useState(false);
   const [taken, setTaken] = useState<string | null>(null);
 
   const showing = focused && taken !== value && suggestions.length > 0;
 
+  const held = separate ? itemsIn(value) : [];
+  const typing = separate ? typingIn(value) : value;
+  const canAdd = separate && typing.trim().length > 0;
+
   return (
     <View className="gap-1" style={{ zIndex: 20, elevation: 20 }}>
-      <Field
-        label={t('transactions.item')}
-        value={value}
-        placeholder={t('transactions.item')}
-        onChangeText={onChange}
-        onFocus={() => setFocused(true)}
-        onBlur={() => {
-          setFocused(false);
-          onBlur();
-        }}
-        error={error}
-      />
+      {held.length > 0 ? (
+        <View className="flex-row flex-wrap gap-2 pb-2">
+          {held.map((item, at) => (
+            <Pressable
+              key={`${item}-${String(at)}`}
+              accessibilityRole="button"
+              accessibilityLabel={`${item} · ${t('common.delete')}`}
+              onPress={() => onChange(itemDropped(value, at))}
+              className="flex-row items-center gap-1 rounded-lg border border-border px-2 py-1 active:opacity-70"
+            >
+              <Text variant="caption">{item}</Text>
+              <X size={12} strokeWidth={2.5} color={theme.mutedForeground} />
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
+
+      <View className="flex-row items-end gap-2">
+        <View className="flex-1">
+          <Field
+            label={t('transactions.item')}
+            value={typing}
+            placeholder={t('transactions.item')}
+            onChangeText={(text) =>
+              onChange(separate ? asItems(held, text) : text)
+            }
+            onFocus={() => setFocused(true)}
+            onBlur={() => {
+              setFocused(false);
+              onBlur();
+            }}
+            returnKeyType={separate ? 'next' : undefined}
+            submitBehavior={separate ? 'submit' : 'blurAndSubmit'}
+            onSubmitEditing={
+              canAdd ? () => onChange(itemAdded(value)) : undefined
+            }
+            error={error}
+          />
+        </View>
+
+        {separate ? (
+          <Press
+            accessibilityRole="button"
+            accessibilityLabel={t('transactions.addItem')}
+            disabled={!canAdd}
+            onPress={() => onChange(itemAdded(value))}
+            className="h-11 w-11 items-center justify-center rounded-lg border border-border"
+            style={{ opacity: canAdd ? 1 : 0.5 }}
+          >
+            <Plus size={18} strokeWidth={2.2} color={theme.foreground} />
+          </Press>
+        ) : null}
+      </View>
 
       {showing ? (
         <View style={{ zIndex: 20 }}>

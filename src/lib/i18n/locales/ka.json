@@ -181,7 +181,9 @@
     "leaveHint": "ეს ჯერ არ შეგინახავთ.",
     "leaveDraft": "შენახვა მონახაზად",
     "acceptChosen": "დადასტურება",
-    "acceptedChosen": "მონახაზები დადასტურდა"
+    "acceptedChosen": "მონახაზები დადასტურდა",
+    "separateItems": "ერთეულების სათითაოდ დამატება",
+    "addItem": "ერთეულის დამატება"
   },
   "accounts": {
     "title": "ანგარიშები",

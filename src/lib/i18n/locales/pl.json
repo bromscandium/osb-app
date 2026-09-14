@@ -185,7 +185,9 @@
     "leaveHint": "Jeszcze tego nie zapisałeś.",
     "leaveDraft": "Zapisz jako szkic",
     "acceptChosen": "Zatwierdź",
-    "acceptedChosen": "Wersje robocze zatwierdzone"
+    "acceptedChosen": "Wersje robocze zatwierdzone",
+    "separateItems": "Dodawaj pozycje pojedynczo",
+    "addItem": "Dodaj pozycję"
   },
   "accounts": {
     "title": "Konta",
