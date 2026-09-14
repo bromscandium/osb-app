@@ -187,7 +187,8 @@
     "acceptChosen": "Potvrdiť",
     "acceptedChosen": "Koncepty potvrdené",
     "separateItems": "Pridávať položky po jednej",
-    "addItem": "Pridať položku"
+    "addItem": "Pridať položku",
+    "itemsTitle": "Položky"
   },
   "accounts": {
     "title": "Účty",
@@ -476,7 +477,6 @@
       "muted": "Tlmená"
     },
     "colorVision": "Vnímanie farieb",
-    "colorVisionHint": "Nahradí farby príjmu, výdavku a prevodu paletou, ktorá zostane rozlíšiteľná.",
     "colorVisions": {
       "default": "Predvolené",
       "deuteranopia": "Deuteranopia (slabá zelená)",
@@ -485,26 +485,17 @@
       "achromatopsia": "Achromatopsia"
     },
     "surface": "Podklad",
-    "surfaceHint": "Tónovaný sa drží odtieňa zvýraznenia. Jednofarebný používa čiernu a sivú, farba zostane len pri sumách a ovládaní.",
     "surfaces": {
       "tinted": "Tónovaný",
       "monochrome": "Jednofarebný"
     },
     "customHue": "Vlastná farba",
-    "customHueHint": "Vyberte ľubovoľný odtieň z kruhu.",
     "preview2": "Náhľad",
     "tabs": "Karty",
-    "tabsHint": "Vyberte, ktoré karty sa zobrazia a v akom poradí.",
     "openPreview": "Otvoriť náhľad",
-    "themeHint": "Ako sa aplikácia riadi svetlým a tmavým režimom.",
-    "accentHint": "Farba zvýraznení a akcií.",
-    "saturationHint": "Aké silné sú farby v celej aplikácii.",
-    "textSizeHint": "Veľkosť každého popisu a každej sumy.",
-    "previewHint": "Pozrite si súčasný motív na skutočných prvkoch.",
     "baseCurrency": "Základná mena",
     "baseCurrencyHint": "Súčty a prehľady sa ukazujú v tejto mene.",
     "appIcon": "Ikona aplikácie",
-    "appIconHint": "Ikona na ploche sa určí pri zostavení, takže sa nemôže riadiť zvýraznením.",
     "icons": {
       "default": "Čierna na bielej",
       "inverted": "Biela na čiernej",
@@ -526,7 +517,6 @@
       "redFillLight": "Biela na červenej"
     },
     "clock": "Čas",
-    "clockHint": "Ako sa zobrazujú časy a v akom pásme.",
     "clocks": {
       "system": "Systémový",
       "h12": "12-hodinový",
@@ -543,12 +533,12 @@
       "long": "Slovami"
     },
     "moneyColors": "Farby súm",
-    "moneyColorsHint": "Príjmy, výdavky a prevody. Ktorúkoľvek možno nechať na farbe palety.",
     "moneyColorDefault": "Farba palety",
     "lightDay": "Denné svetlo",
     "lightFrom": "Od",
     "lightTo": "Do",
-    "reorder": "Presunutím zmeníte poradie"
+    "reorder": "Presunutím zmeníte poradie",
+    "startNode": "Prvá obrazovka"
   },
   "ai": {
     "view": {

@@ -181,7 +181,8 @@
     "acceptChosen": "Xác nhận",
     "acceptedChosen": "Đã xác nhận bản nháp",
     "separateItems": "Thêm từng mục một",
-    "addItem": "Thêm mục"
+    "addItem": "Thêm mục",
+    "itemsTitle": "Mục"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -461,7 +462,6 @@
       "muted": "Dịu"
     },
     "colorVision": "Thị giác màu",
-    "colorVisionHint": "Thay màu của thu, chi và chuyển khoản bằng bảng màu vẫn phân biệt được.",
     "colorVisions": {
       "default": "Mặc định",
       "deuteranopia": "Mù màu lục (yếu xanh lá)",
@@ -470,26 +470,17 @@
       "achromatopsia": "Mù màu hoàn toàn"
     },
     "surface": "Nền",
-    "surfaceHint": "Nền ngả màu theo sắc của màu nhấn. Nền đơn sắc dùng đen và xám, màu chỉ còn ở số tiền và các nút.",
     "surfaces": {
       "tinted": "Ngả màu",
       "monochrome": "Đơn sắc"
     },
     "customHue": "Màu riêng",
-    "customHueHint": "Chọn bất kỳ sắc nào trên vòng màu.",
     "preview2": "Xem thử",
     "tabs": "Thẻ",
-    "tabsHint": "Chọn thẻ nào hiển thị và theo thứ tự nào.",
     "openPreview": "Mở phần xem thử",
-    "themeHint": "Ứng dụng theo chế độ sáng và tối ra sao.",
-    "accentHint": "Màu dùng cho phần nổi bật và các thao tác.",
-    "saturationHint": "Màu đậm đến đâu trong toàn ứng dụng.",
-    "textSizeHint": "Cỡ của mọi nhãn và mọi số tiền.",
-    "previewHint": "Xem giao diện hiện tại trên những thành phần thật.",
     "baseCurrency": "Tiền tệ gốc",
     "baseCurrencyHint": "Tổng và báo cáo hiện theo tiền tệ này.",
     "appIcon": "Biểu tượng ứng dụng",
-    "appIconHint": "Biểu tượng ngoài màn hình chính được chốt khi dựng bản, nên không theo được màu nhấn.",
     "icons": {
       "default": "Đen trên trắng",
       "inverted": "Trắng trên đen",
@@ -511,7 +502,6 @@
       "redFillLight": "Trắng trên đỏ"
     },
     "clock": "Giờ",
-    "clockHint": "Giờ hiện ra thế nào, và theo múi nào.",
     "clocks": {
       "system": "Hệ thống",
       "h12": "12 giờ",
@@ -528,12 +518,12 @@
       "long": "Viết đầy đủ"
     },
     "moneyColors": "Màu số tiền",
-    "moneyColorsHint": "Thu, chi và chuyển khoản. Mỗi loại có thể giữ màu của bảng màu.",
     "moneyColorDefault": "Màu bảng màu",
     "lightDay": "Ban ngày",
     "lightFrom": "Từ",
     "lightTo": "Đến",
-    "reorder": "Kéo để sắp xếp lại"
+    "reorder": "Kéo để sắp xếp lại",
+    "startNode": "Màn hình đầu"
   },
   "ai": {
     "view": {

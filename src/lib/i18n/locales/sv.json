@@ -183,7 +183,8 @@
     "acceptChosen": "Bekräfta",
     "acceptedChosen": "Utkast bekräftade",
     "separateItems": "Lägg till poster en i taget",
-    "addItem": "Lägg till posten"
+    "addItem": "Lägg till posten",
+    "itemsTitle": "Poster"
   },
   "accounts": {
     "title": "Konton",
@@ -466,7 +467,6 @@
       "muted": "Dämpad"
     },
     "colorVision": "Färgseende",
-    "colorVisionHint": "Byter färgerna för inkomst, utgift och överföring mot en palett som förblir urskiljbar.",
     "colorVisions": {
       "default": "Standard",
       "deuteranopia": "Deuteranopi (svag grön)",
@@ -475,26 +475,17 @@
       "achromatopsia": "Akromatopsi"
     },
     "surface": "Yta",
-    "surfaceHint": "Tonad följer accentens nyans. Monokrom använder svart och grått, och färgen finns bara kvar på belopp och kontroller.",
     "surfaces": {
       "tinted": "Tonad",
       "monochrome": "Monokrom"
     },
     "customHue": "Egen färg",
-    "customHueHint": "Välj vilken nyans som helst från hjulet.",
     "preview2": "Förhandsvisning",
     "tabs": "Flikar",
-    "tabsHint": "Välj vilka flikar som visas och i vilken ordning.",
     "openPreview": "Öppna förhandsvisningen",
-    "themeHint": "Hur appen följer ljust och mörkt.",
-    "accentHint": "Färgen för markeringar och åtgärder.",
-    "saturationHint": "Hur starka färgerna är i hela appen.",
-    "textSizeHint": "Storleken på varje etikett och varje belopp.",
-    "previewHint": "Se det nuvarande temat på riktiga komponenter.",
     "baseCurrency": "Basvaluta",
     "baseCurrencyHint": "Summor och rapporter visas i den här valutan.",
     "appIcon": "Appikon",
-    "appIconHint": "Ikonen på hemskärmen låses vid bygget, så den kan inte följa accenten.",
     "icons": {
       "default": "Svart på vitt",
       "inverted": "Vitt på svart",
@@ -516,7 +507,6 @@
       "redFillLight": "Vitt på rött"
     },
     "clock": "Tid",
-    "clockHint": "Hur tider visas, och i vilken zon.",
     "clocks": {
       "system": "System",
       "h12": "12-timmars",
@@ -533,12 +523,12 @@
       "long": "Utskrivet"
     },
     "moneyColors": "Färger på belopp",
-    "moneyColorsHint": "Inkomster, utgifter och överföringar. Var och en kan behålla palettens färg.",
     "moneyColorDefault": "Palettens färg",
     "lightDay": "Dagsljus",
     "lightFrom": "Från",
     "lightTo": "Till",
-    "reorder": "Dra för att ändra ordning"
+    "reorder": "Dra för att ändra ordning",
+    "startNode": "Första skärmen"
   },
   "ai": {
     "view": {

@@ -185,7 +185,8 @@
     "acceptChosen": "Confirmar",
     "acceptedChosen": "Rascunhos confirmados",
     "separateItems": "Adicionar itens um a um",
-    "addItem": "Adicionar item"
+    "addItem": "Adicionar item",
+    "itemsTitle": "Itens"
   },
   "accounts": {
     "title": "Contas",
@@ -471,7 +472,6 @@
       "muted": "Suave"
     },
     "colorVision": "Visão das cores",
-    "colorVisionHint": "Substitui as cores de receita, despesa e transferência por uma paleta que continua distinguível.",
     "colorVisions": {
       "default": "Predefinida",
       "deuteranopia": "Deuteranopia (verde fraco)",
@@ -480,26 +480,17 @@
       "achromatopsia": "Acromatopsia"
     },
     "surface": "Superfície",
-    "surfaceHint": "Matizada segue o tom do destaque. Monocromática usa preto e cinzento, deixando a cor só para valores e controlos.",
     "surfaces": {
       "tinted": "Matizada",
       "monochrome": "Monocromática"
     },
     "customHue": "Cor própria",
-    "customHueHint": "Escolha qualquer tom na roda.",
     "preview2": "Pré-visualização",
     "tabs": "Separadores",
-    "tabsHint": "Escolha que separadores aparecem e por que ordem.",
     "openPreview": "Abrir a pré-visualização",
-    "themeHint": "Como a aplicação segue o claro e o escuro.",
-    "accentHint": "A cor dos destaques e das ações.",
-    "saturationHint": "Que força têm as cores por toda a aplicação.",
-    "textSizeHint": "O tamanho de cada rótulo e de cada valor.",
-    "previewHint": "Ver o tema atual aplicado a componentes reais.",
     "baseCurrency": "Moeda base",
     "baseCurrencyHint": "Os totais e relatórios são mostrados nesta moeda.",
     "appIcon": "Ícone da aplicação",
-    "appIconHint": "O ícone do ecrã inicial fica fixo ao compilar, por isso não pode seguir o destaque.",
     "icons": {
       "default": "Preto sobre branco",
       "inverted": "Branco sobre preto",
@@ -521,7 +512,6 @@
       "redFillLight": "Branco sobre vermelho"
     },
     "clock": "Hora",
-    "clockHint": "Como as horas são mostradas, e em que fuso.",
     "clocks": {
       "system": "Sistema",
       "h12": "12 horas",
@@ -538,12 +528,12 @@
       "long": "Por extenso"
     },
     "moneyColors": "Cores dos valores",
-    "moneyColorsHint": "Receitas, despesas e transferências. Qualquer uma pode ficar na cor da paleta.",
     "moneyColorDefault": "Cor da paleta",
     "lightDay": "Luz do dia",
     "lightFrom": "De",
     "lightTo": "Até",
-    "reorder": "Arraste para reordenar"
+    "reorder": "Arraste para reordenar",
+    "startNode": "Primeiro ecrã"
   },
   "ai": {
     "view": {

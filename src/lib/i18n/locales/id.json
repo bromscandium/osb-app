@@ -181,7 +181,8 @@
     "acceptChosen": "Terima",
     "acceptedChosen": "Draf diterima",
     "separateItems": "Tambahkan item satu per satu",
-    "addItem": "Tambah item"
+    "addItem": "Tambah item",
+    "itemsTitle": "Item"
   },
   "accounts": {
     "title": "Akun",
@@ -461,7 +462,6 @@
       "muted": "Redup"
     },
     "colorVision": "Penglihatan warna",
-    "colorVisionHint": "Mengganti warna pemasukan, pengeluaran, dan transfer dengan palet yang tetap bisa dibedakan.",
     "colorVisions": {
       "default": "Bawaan",
       "deuteranopia": "Deuteranopia (hijau lemah)",
@@ -470,26 +470,17 @@
       "achromatopsia": "Akromatopsia"
     },
     "surface": "Permukaan",
-    "surfaceHint": "Bersemu mengikuti rona aksen. Satu warna memakai hitam dan kelabu, warna hanya tersisa pada jumlah dan kendali.",
     "surfaces": {
       "tinted": "Bersemu",
       "monochrome": "Satu warna"
     },
     "customHue": "Warna sendiri",
-    "customHueHint": "Pilih rona mana pun dari roda.",
     "preview2": "Pratinjau",
     "tabs": "Tab",
-    "tabsHint": "Pilih tab mana yang tampil dan dalam urutan apa.",
     "openPreview": "Buka pratinjau",
-    "themeHint": "Bagaimana aplikasi mengikuti mode terang dan gelap.",
-    "accentHint": "Warna untuk sorotan dan tindakan.",
-    "saturationHint": "Seberapa kuat warna tampak di seluruh aplikasi.",
-    "textSizeHint": "Ukuran setiap label dan setiap jumlah.",
-    "previewHint": "Lihat tema saat ini pada komponen sungguhan.",
     "baseCurrency": "Mata uang dasar",
     "baseCurrencyHint": "Total dan laporan ditampilkan dalam mata uang ini.",
     "appIcon": "Ikon aplikasi",
-    "appIconHint": "Ikon peluncur ditetapkan saat aplikasi dibangun, jadi tidak bisa mengikuti aksen.",
     "icons": {
       "default": "Hitam di atas putih",
       "inverted": "Putih di atas hitam",
@@ -511,7 +502,6 @@
       "redFillLight": "Putih di atas merah"
     },
     "clock": "Waktu",
-    "clockHint": "Bagaimana waktu ditampilkan, dan di zona mana.",
     "clocks": {
       "system": "Sistem",
       "h12": "12 jam",
@@ -528,12 +518,12 @@
       "long": "Ditulis lengkap"
     },
     "moneyColors": "Warna jumlah",
-    "moneyColorsHint": "Pemasukan, pengeluaran, dan transfer. Salah satunya bisa tetap warna palet.",
     "moneyColorDefault": "Warna palet",
     "lightDay": "Waktu terang",
     "lightFrom": "Dari",
     "lightTo": "Sampai",
-    "reorder": "Seret untuk mengurutkan ulang"
+    "reorder": "Seret untuk mengurutkan ulang",
+    "startNode": "Layar pertama"
   },
   "ai": {
     "view": {

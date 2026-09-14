@@ -19,10 +19,7 @@ export const TextSizeSection = () => {
     useAppearanceStore();
 
   return (
-    <Section
-      title={t('appearance.textSize')}
-      hint={t('appearance.textSizeHint')}
-    >
+    <Section title={t('appearance.textSize')}>
       <ToggleRow
         label={t('appearance.useSystemTextSize')}
         hint={t('appearance.useSystemTextSizeHint')}

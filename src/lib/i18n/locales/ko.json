@@ -181,7 +181,8 @@
     "acceptChosen": "확정",
     "acceptedChosen": "임시 항목을 확정했습니다",
     "separateItems": "항목을 하나씩 추가",
-    "addItem": "항목 추가"
+    "addItem": "항목 추가",
+    "itemsTitle": "항목"
   },
   "accounts": {
     "title": "계정",
@@ -461,7 +462,6 @@
       "muted": "차분"
     },
     "colorVision": "색각",
-    "colorVisionHint": "수입·지출·이체의 색을 구별이 남는 배색으로 바꿉니다.",
     "colorVisions": {
       "default": "기본",
       "deuteranopia": "제2색각(초록 약함)",
@@ -470,26 +470,17 @@
       "achromatopsia": "전색맹"
     },
     "surface": "바탕",
-    "surfaceHint": "색조 바탕은 강조 색의 색조를 따릅니다. 단색 바탕은 검정과 회색을 쓰고, 색은 금액과 조작부에만 남습니다.",
     "surfaces": {
       "tinted": "색조",
       "monochrome": "단색"
     },
     "customHue": "내 색",
-    "customHueHint": "색상환에서 아무 색조나 고르세요.",
     "preview2": "미리보기",
     "tabs": "탭",
-    "tabsHint": "어떤 탭을 어떤 순서로 표시할지 선택하세요.",
     "openPreview": "미리보기 열기",
-    "themeHint": "앱이 밝음과 어둠을 어떻게 따르는지.",
-    "accentHint": "강조와 동작에 쓰이는 색.",
-    "saturationHint": "앱 전체에서 색이 얼마나 진하게 보이는지.",
-    "textSizeHint": "모든 이름표와 금액의 크기.",
-    "previewHint": "지금 테마를 실제 구성 요소에서 봅니다.",
     "baseCurrency": "기준 통화",
     "baseCurrencyHint": "합계와 보고서는 이 통화로 보입니다.",
     "appIcon": "앱 아이콘",
-    "appIconHint": "런처 아이콘은 빌드할 때 정해지므로 강조 색을 따를 수 없습니다.",
     "icons": {
       "default": "흰 바탕에 검정",
       "inverted": "검은 바탕에 흰색",
@@ -511,7 +502,6 @@
       "redFillLight": "빨간 바탕에 흰색"
     },
     "clock": "시각",
-    "clockHint": "시각을 어떻게, 어느 시간대로 보일지.",
     "clocks": {
       "system": "시스템",
       "h12": "12시간",
@@ -528,12 +518,12 @@
       "long": "풀어 쓰기"
     },
     "moneyColors": "금액 색상",
-    "moneyColorsHint": "수입, 지출, 이체. 각각 팔레트 색을 그대로 둘 수 있습니다.",
     "moneyColorDefault": "팔레트 색",
     "lightDay": "낮 시간",
     "lightFrom": "시작",
     "lightTo": "종료",
-    "reorder": "드래그하여 순서 변경"
+    "reorder": "드래그하여 순서 변경",
+    "startNode": "첫 화면"
   },
   "ai": {
     "view": {

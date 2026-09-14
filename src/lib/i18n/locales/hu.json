@@ -183,7 +183,8 @@
     "acceptChosen": "Megerősítés",
     "acceptedChosen": "Piszkozatok megerősítve",
     "separateItems": "Tételek egyenkénti hozzáadása",
-    "addItem": "Tétel hozzáadása"
+    "addItem": "Tétel hozzáadása",
+    "itemsTitle": "Tételek"
   },
   "accounts": {
     "title": "Számlák",
@@ -466,7 +467,6 @@
       "muted": "Tompa"
     },
     "colorVision": "Színlátás",
-    "colorVisionHint": "A bevétel, kiadás és átvezetés színeit olyan palettára cseréli, amely megkülönböztethető marad.",
     "colorVisions": {
       "default": "Alapértelmezett",
       "deuteranopia": "Deuteranópia (gyenge zöld)",
@@ -475,26 +475,17 @@
       "achromatopsia": "Akromatopszia"
     },
     "surface": "Felület",
-    "surfaceHint": "A árnyalt a kiemelőszínt követi. Az egyszínű feketét és szürkét használ, a szín csak az összegeknél és a vezérlőknél marad.",
     "surfaces": {
       "tinted": "Árnyalt",
       "monochrome": "Egyszínű"
     },
     "customHue": "Egyéni szín",
-    "customHueHint": "Válassz bármilyen árnyalatot a körből.",
     "preview2": "Előnézet",
     "tabs": "Lapok",
-    "tabsHint": "Válassza ki, mely lapok jelenjenek meg és milyen sorrendben.",
     "openPreview": "Előnézet megnyitása",
-    "themeHint": "Hogyan követi az alkalmazás a világos és sötét módot.",
-    "accentHint": "A kiemelések és műveletek színe.",
-    "saturationHint": "Milyen erősek a színek az egész alkalmazásban.",
-    "textSizeHint": "Minden felirat és összeg mérete.",
-    "previewHint": "Nézd meg a jelenlegi témát valódi elemeken.",
     "baseCurrency": "Alappénznem",
     "baseCurrencyHint": "Az összesítések és jelentések ebben a pénznemben látszanak.",
     "appIcon": "Alkalmazásikon",
-    "appIconHint": "Az indítóikon a fordításkor rögzül, így nem tudja követni a kiemelőszínt.",
     "icons": {
       "default": "Fekete fehéren",
       "inverted": "Fehér feketén",
@@ -516,7 +507,6 @@
       "redFillLight": "Fehér piroson"
     },
     "clock": "Idő",
-    "clockHint": "Hogyan jelennek meg az időpontok, és melyik időzónában.",
     "clocks": {
       "system": "Rendszer",
       "h12": "12 órás",
@@ -533,12 +523,12 @@
       "long": "Kiírva"
     },
     "moneyColors": "Összegek színei",
-    "moneyColorsHint": "Bevételek, kiadások és átvezetések. Bármelyik maradhat a paletta színén.",
     "moneyColorDefault": "Paletta színe",
     "lightDay": "Nappal",
     "lightFrom": "Ettől",
     "lightTo": "Eddig",
-    "reorder": "Húzza az átrendezéshez"
+    "reorder": "Húzza az átrendezéshez",
+    "startNode": "Első képernyő"
   },
   "ai": {
     "view": {

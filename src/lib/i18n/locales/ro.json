@@ -185,7 +185,8 @@
     "acceptChosen": "Confirmă",
     "acceptedChosen": "Ciorne confirmate",
     "separateItems": "Adaugă articolele pe rând",
-    "addItem": "Adaugă articolul"
+    "addItem": "Adaugă articolul",
+    "itemsTitle": "Articole"
   },
   "accounts": {
     "title": "Conturi",
@@ -471,7 +472,6 @@
       "muted": "Estompată"
     },
     "colorVision": "Vederea culorilor",
-    "colorVisionHint": "Înlocuiește culorile de venit, cheltuială și transfer cu o paletă care rămâne distingibilă.",
     "colorVisions": {
       "default": "Implicită",
       "deuteranopia": "Deuteranopie (verde slab)",
@@ -480,26 +480,17 @@
       "achromatopsia": "Acromatopsie"
     },
     "surface": "Suprafață",
-    "surfaceHint": "Nuanțată urmează tonul accentului. Monocromă folosește negru și gri, culoarea rămânând doar pentru sume și comenzi.",
     "surfaces": {
       "tinted": "Nuanțată",
       "monochrome": "Monocromă"
     },
     "customHue": "Culoare proprie",
-    "customHueHint": "Alege orice nuanță de pe roată.",
     "preview2": "Previzualizare",
     "tabs": "File",
-    "tabsHint": "Alege ce file apar și în ce ordine.",
     "openPreview": "Deschide previzualizarea",
-    "themeHint": "Cum urmează aplicația modul deschis și întunecat.",
-    "accentHint": "Culoarea evidențierilor și a acțiunilor.",
-    "saturationHint": "Cât de puternice sunt culorile în toată aplicația.",
-    "textSizeHint": "Mărimea fiecărei etichete și a fiecărei sume.",
-    "previewHint": "Vezi tema curentă aplicată pe componente reale.",
     "baseCurrency": "Monedă de bază",
     "baseCurrencyHint": "Totalurile și rapoartele se arată în această monedă.",
     "appIcon": "Pictograma aplicației",
-    "appIconHint": "Pictograma din lansator se fixează la compilare, deci nu poate urma accentul.",
     "icons": {
       "default": "Negru pe alb",
       "inverted": "Alb pe negru",
@@ -521,7 +512,6 @@
       "redFillLight": "Alb pe roșu"
     },
     "clock": "Oră",
-    "clockHint": "Cum se arată orele și în ce fus.",
     "clocks": {
       "system": "Sistem",
       "h12": "12 ore",
@@ -538,12 +528,12 @@
       "long": "În litere"
     },
     "moneyColors": "Culorile sumelor",
-    "moneyColorsHint": "Venituri, cheltuieli și transferuri. Oricare poate rămâne pe culoarea paletei.",
     "moneyColorDefault": "Culoarea paletei",
     "lightDay": "Lumina zilei",
     "lightFrom": "De la",
     "lightTo": "Până la",
-    "reorder": "Trage pentru a reordona"
+    "reorder": "Trage pentru a reordona",
+    "startNode": "Primul ecran"
   },
   "ai": {
     "view": {

@@ -187,7 +187,8 @@
     "acceptChosen": "Zatwierdź",
     "acceptedChosen": "Wersje robocze zatwierdzone",
     "separateItems": "Dodawaj pozycje pojedynczo",
-    "addItem": "Dodaj pozycję"
+    "addItem": "Dodaj pozycję",
+    "itemsTitle": "Pozycje"
   },
   "accounts": {
     "title": "Konta",
@@ -476,7 +477,6 @@
       "muted": "Stonowane"
     },
     "colorVision": "Widzenie barw",
-    "colorVisionHint": "Zastępuje kolory przychodu, wydatku i przelewu paletą, która pozostaje rozróżnialna.",
     "colorVisions": {
       "default": "Domyślne",
       "deuteranopia": "Deuteranopia (słaba zieleń)",
@@ -485,26 +485,17 @@
       "achromatopsia": "Achromatopsja"
     },
     "surface": "Tło",
-    "surfaceHint": "Barwione trzyma się odcienia akcentu. Monochromatyczne używa czerni i szarości, a kolor zostaje tylko przy kwotach i przyciskach.",
     "surfaces": {
       "tinted": "Barwione",
       "monochrome": "Monochromatyczne"
     },
     "customHue": "Własny kolor",
-    "customHueHint": "Wybierz dowolny odcień z koła.",
     "preview2": "Podgląd",
     "tabs": "Karty",
-    "tabsHint": "Wybierz, które karty mają się pojawiać i w jakiej kolejności.",
     "openPreview": "Otwórz podgląd",
-    "themeHint": "Jak aplikacja podąża za jasnym i ciemnym.",
-    "accentHint": "Kolor wyróżnień i działań.",
-    "saturationHint": "Jak mocne są kolory w całej aplikacji.",
-    "textSizeHint": "Wielkość każdej etykiety i kwoty.",
-    "previewHint": "Zobacz bieżący motyw na prawdziwych elementach.",
     "baseCurrency": "Waluta bazowa",
     "baseCurrencyHint": "Sumy i raporty pokazują się w tej walucie.",
     "appIcon": "Ikona aplikacji",
-    "appIconHint": "Ikona w launcherze jest ustalana przy budowaniu, więc nie może podążać za akcentem.",
     "icons": {
       "default": "Czarne na białym",
       "inverted": "Białe na czarnym",
@@ -526,7 +517,6 @@
       "redFillLight": "Białe na czerwonym"
     },
     "clock": "Czas",
-    "clockHint": "Jak pokazywane są godziny i w jakiej strefie.",
     "clocks": {
       "system": "Systemowy",
       "h12": "12-godzinny",
@@ -543,12 +533,12 @@
       "long": "Słownie"
     },
     "moneyColors": "Kolory kwot",
-    "moneyColorsHint": "Przychody, wydatki i przelewy. Każdy może zostać w kolorze palety.",
     "moneyColorDefault": "Kolor palety",
     "lightDay": "Dzień",
     "lightFrom": "Od",
     "lightTo": "Do",
-    "reorder": "Przeciągnij, aby zmienić kolejność"
+    "reorder": "Przeciągnij, aby zmienić kolejność",
+    "startNode": "Pierwszy ekran"
   },
   "ai": {
     "view": {

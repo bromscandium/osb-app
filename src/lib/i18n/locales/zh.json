@@ -181,7 +181,8 @@
     "acceptChosen": "确认",
     "acceptedChosen": "草稿已确认",
     "separateItems": "逐项添加",
-    "addItem": "添加项目"
+    "addItem": "添加项目",
+    "itemsTitle": "项目"
   },
   "accounts": {
     "title": "账户",
@@ -461,7 +462,6 @@
       "muted": "柔和"
     },
     "colorVision": "色觉",
-    "colorVisionHint": "把收入、支出、转账的颜色换成仍能分辨的配色。",
     "colorVisions": {
       "default": "默认",
       "deuteranopia": "绿色弱（第二型）",
@@ -470,26 +470,17 @@
       "achromatopsia": "全色盲"
     },
     "surface": "背景",
-    "surfaceHint": "带色背景跟随强调色的色相。单色背景用黑与灰，颜色只留在金额和控件上。",
     "surfaces": {
       "tinted": "带色",
       "monochrome": "单色"
     },
     "customHue": "自选颜色",
-    "customHueHint": "在色环上挑任意色相。",
     "preview2": "预览",
     "tabs": "标签页",
-    "tabsHint": "选择显示哪些标签页以及顺序。",
     "openPreview": "打开预览",
-    "themeHint": "应用如何跟随浅色和深色。",
-    "accentHint": "用于高亮和操作的颜色。",
-    "saturationHint": "整个应用里颜色有多浓。",
-    "textSizeHint": "每个标签和金额的大小。",
-    "previewHint": "在真实组件上看看当前主题。",
     "baseCurrency": "基准货币",
     "baseCurrencyHint": "合计和报表都用这个货币显示。",
     "appIcon": "应用图标",
-    "appIconHint": "启动器图标在构建时就定下了，所以跟不了强调色。",
     "icons": {
       "default": "白底黑字",
       "inverted": "黑底白字",
@@ -511,7 +502,6 @@
       "redFillLight": "红底白"
     },
     "clock": "时间",
-    "clockHint": "时间如何显示，用哪个时区。",
     "clocks": {
       "system": "系统",
       "h12": "12 小时制",
@@ -528,12 +518,12 @@
       "long": "写全"
     },
     "moneyColors": "金额颜色",
-    "moneyColorsHint": "收入、支出和转账。任意一项都可以保留调色板的颜色。",
     "moneyColorDefault": "调色板颜色",
     "lightDay": "白天",
     "lightFrom": "开始",
     "lightTo": "结束",
-    "reorder": "拖动以重新排序"
+    "reorder": "拖动以重新排序",
+    "startNode": "启动页面"
   },
   "ai": {
     "view": {

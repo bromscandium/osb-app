@@ -9,7 +9,7 @@ export const AppIconSection = () => {
   const { appIcon, changingIcon, setAppIcon } = useAppearanceStore();
 
   return (
-    <Section title={t('appearance.appIcon')} hint={t('appearance.appIconHint')}>
+    <Section title={t('appearance.appIcon')}>
       <AppIconField
         value={appIcon}
         busy={changingIcon}

@@ -183,7 +183,8 @@
     "acceptChosen": "Bestätigen",
     "acceptedChosen": "Entwürfe bestätigt",
     "separateItems": "Posten einzeln hinzufügen",
-    "addItem": "Posten hinzufügen"
+    "addItem": "Posten hinzufügen",
+    "itemsTitle": "Posten"
   },
   "accounts": {
     "title": "Konten",
@@ -466,7 +467,6 @@
       "muted": "Gedämpft"
     },
     "colorVision": "Farbsehen",
-    "colorVisionHint": "Ersetzt die Farben für Einnahmen, Ausgaben und Umbuchungen durch eine Palette, die unterscheidbar bleibt.",
     "colorVisions": {
       "default": "Standard",
       "deuteranopia": "Deuteranopie (Grünschwäche)",
@@ -475,26 +475,17 @@
       "achromatopsia": "Achromatopsie"
     },
     "surface": "Oberfläche",
-    "surfaceHint": "Getönt folgt dem Akzentton. Monochrom nutzt Schwarz und Grau, Farbe bleibt nur Beträgen und Bedienelementen.",
     "surfaces": {
       "tinted": "Getönt",
       "monochrome": "Monochrom"
     },
     "customHue": "Eigene Farbe",
-    "customHueHint": "Wähle einen beliebigen Farbton aus dem Kreis.",
     "preview2": "Vorschau",
     "tabs": "Reiter",
-    "tabsHint": "Wählen Sie, welche Tabs erscheinen und in welcher Reihenfolge.",
     "openPreview": "Vorschau öffnen",
-    "themeHint": "Wie die App hell und dunkel folgt.",
-    "accentHint": "Die Farbe für Hervorhebungen und Aktionen.",
-    "saturationHint": "Wie kräftig Farben in der App wirken.",
-    "textSizeHint": "Die Größe jeder Beschriftung und jedes Betrags.",
-    "previewHint": "Das aktuelle Thema an echten Komponenten sehen.",
     "baseCurrency": "Basiswährung",
     "baseCurrencyHint": "Summen und Berichte werden in dieser Währung gezeigt.",
     "appIcon": "App-Symbol",
-    "appIconHint": "Ein Launcher-Symbol wird beim Bauen festgelegt und kann dem Akzent nicht folgen.",
     "icons": {
       "default": "Schwarz auf Weiß",
       "inverted": "Weiß auf Schwarz",
@@ -516,7 +507,6 @@
       "redFillLight": "Weiß auf Rot"
     },
     "clock": "Uhrzeit",
-    "clockHint": "Wie Uhrzeiten gezeigt werden und in welcher Zone.",
     "clocks": {
       "system": "System",
       "h12": "12 Stunden",
@@ -533,12 +523,12 @@
       "long": "Ausgeschrieben"
     },
     "moneyColors": "Farben der Beträge",
-    "moneyColorsHint": "Einnahmen, Ausgaben und Umbuchungen. Jede kann auf der Palettenfarbe bleiben.",
     "moneyColorDefault": "Palettenfarbe",
     "lightDay": "Tageslicht",
     "lightFrom": "Von",
     "lightTo": "Bis",
-    "reorder": "Zum Umsortieren ziehen"
+    "reorder": "Zum Umsortieren ziehen",
+    "startNode": "Erster Bildschirm"
   },
   "ai": {
     "view": {

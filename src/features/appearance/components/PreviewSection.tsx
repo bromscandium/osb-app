@@ -15,10 +15,7 @@ export const PreviewSection = () => {
 
   return (
     <>
-      <Section
-        title={t('appearance.preview')}
-        hint={t('appearance.previewHint')}
-      >
+      <Section title={t('appearance.preview')}>
         <Button
           variant="outline"
           label={t('appearance.openPreview')}

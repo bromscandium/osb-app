@@ -183,7 +183,8 @@
     "acceptChosen": "Onayla",
     "acceptedChosen": "Taslaklar onaylandı",
     "separateItems": "Kalemleri tek tek ekle",
-    "addItem": "Kalemi ekle"
+    "addItem": "Kalemi ekle",
+    "itemsTitle": "Kalemler"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -466,7 +467,6 @@
       "muted": "Soluk"
     },
     "colorVision": "Renk görüşü",
-    "colorVisionHint": "Gelir, gider ve transfer renklerini ayırt edilebilir kalan bir paletle değiştirir.",
     "colorVisions": {
       "default": "Varsayılan",
       "deuteranopia": "Döteranopi (yeşil zayıf)",
@@ -475,26 +475,17 @@
       "achromatopsia": "Akromatopsi"
     },
     "surface": "Yüzey",
-    "surfaceHint": "Renkli yüzey vurgu tonunu izler. Tek renkli siyah ve gri kullanır, renk yalnızca tutarlarda ve denetimlerde kalır.",
     "surfaces": {
       "tinted": "Renkli",
       "monochrome": "Tek renkli"
     },
     "customHue": "Kendi renginiz",
-    "customHueHint": "Çemberden istediğiniz tonu seçin.",
     "preview2": "Önizleme",
     "tabs": "Sekmeler",
-    "tabsHint": "Hangi sekmelerin, hangi sırayla görüneceğini seçin.",
     "openPreview": "Önizlemeyi aç",
-    "themeHint": "Uygulamanın açık ve koyu modu nasıl izlediği.",
-    "accentHint": "Vurguların ve eylemlerin rengi.",
-    "saturationHint": "Renklerin uygulama boyunca ne kadar güçlü göründüğü.",
-    "textSizeHint": "Her etiketin ve her tutarın boyutu.",
-    "previewHint": "Şimdiki temayı gerçek bileşenler üzerinde görün.",
     "baseCurrency": "Temel para birimi",
     "baseCurrencyHint": "Toplamlar ve raporlar bu para biriminde gösterilir.",
     "appIcon": "Uygulama simgesi",
-    "appIconHint": "Başlatıcı simgesi derleme sırasında sabitlenir, bu yüzden vurgu rengini izleyemez.",
     "icons": {
       "default": "Beyaz üstüne siyah",
       "inverted": "Siyah üstüne beyaz",
@@ -516,7 +507,6 @@
       "redFillLight": "Kırmızı üstüne beyaz"
     },
     "clock": "Saat",
-    "clockHint": "Saatlerin nasıl ve hangi dilimde gösterildiği.",
     "clocks": {
       "system": "Sistem",
       "h12": "12 saatlik",
@@ -533,12 +523,12 @@
       "long": "Yazıyla"
     },
     "moneyColors": "Tutar renkleri",
-    "moneyColorsHint": "Gelir, gider ve transferler. Herhangi biri palet renginde kalabilir.",
     "moneyColorDefault": "Palet rengi",
     "lightDay": "Gündüz",
     "lightFrom": "Başlangıç",
     "lightTo": "Bitiş",
-    "reorder": "Sıralamak için sürükleyin"
+    "reorder": "Sıralamak için sürükleyin",
+    "startNode": "İlk ekran"
   },
   "ai": {
     "view": {

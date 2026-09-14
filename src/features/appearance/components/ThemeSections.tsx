@@ -46,7 +46,7 @@ export const ThemeSections = () => {
 
   return (
     <>
-      <Section title={t('settings.theme')} hint={t('appearance.themeHint')}>
+      <Section title={t('settings.theme')}>
         <OptionList
           selected={themeMode}
           onSelect={(value) => void setThemeMode(value)}
@@ -93,10 +93,7 @@ export const ThemeSections = () => {
         ) : null}
       </Section>
 
-      <Section
-        title={t('appearance.surface')}
-        hint={t('appearance.surfaceHint')}
-      >
+      <Section title={t('appearance.surface')}>
         <OptionList
           selected={surfaceMode}
           onSelect={(value) => void setSurfaceMode(value)}
@@ -107,10 +104,7 @@ export const ThemeSections = () => {
         />
       </Section>
 
-      <Section
-        title={t('appearance.saturation')}
-        hint={t('appearance.saturationHint')}
-      >
+      <Section title={t('appearance.saturation')}>
         <OptionList
           selected={saturation}
           onSelect={(value) => void setSaturation(value)}
@@ -121,14 +115,7 @@ export const ThemeSections = () => {
         />
       </Section>
 
-      <Section
-        title={t('appearance.accent')}
-        hint={
-          accent === 'custom'
-            ? t('appearance.customHueHint')
-            : t('appearance.accentHint')
-        }
-      >
+      <Section title={t('appearance.accent')}>
         <AccentGrid
           scheme={scheme}
           accent={accent}
@@ -142,10 +129,7 @@ export const ThemeSections = () => {
         />
       </Section>
 
-      <Section
-        title={t('appearance.colorVision')}
-        hint={t('appearance.colorVisionHint')}
-      >
+      <Section title={t('appearance.colorVision')}>
         <OptionList
           selected={colorVision}
           onSelect={(value) => void setColorVision(value)}

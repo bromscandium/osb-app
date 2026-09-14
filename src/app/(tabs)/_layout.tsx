@@ -1,6 +1,6 @@
 import { TopTabs } from 'expo-router/js-top-tabs';
 import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -83,6 +83,19 @@ const TabsLayout = () => {
   useDueRecurrences();
 
   useEffect(warmRoutes, []);
+
+  const startNode = useNavigationStore((state) => state.startNode);
+  const hydrated = useNavigationStore((state) => state.hydrated);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (started.current || !hydrated) return;
+
+    started.current = true;
+
+    if (startNode === 'assistant')
+      useTabsStore.getState().jumpTo(ASSISTANT_NODE);
+  }, [hydrated, startNode]);
 
   const folders = useMemo(
     () => visibleTabs.filter((name) => ALL_TAB_NAMES.includes(name)),

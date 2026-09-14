@@ -181,7 +181,8 @@
     "acceptChosen": "確定",
     "acceptedChosen": "下書きを確定しました",
     "separateItems": "項目を 1 つずつ追加",
-    "addItem": "項目を追加"
+    "addItem": "項目を追加",
+    "itemsTitle": "項目"
   },
   "accounts": {
     "title": "口座",
@@ -461,7 +462,6 @@
       "muted": "控えめ"
     },
     "colorVision": "色覚",
-    "colorVisionHint": "収入・支出・振替の色を、見分けのつく配色に置き換えます。",
     "colorVisions": {
       "default": "既定",
       "deuteranopia": "第二色覚(緑が弱い)",
@@ -470,26 +470,17 @@
       "achromatopsia": "全色盲"
     },
     "surface": "背景",
-    "surfaceHint": "色付きはアクセントの色相に従います。単色は黒と灰色を使い、色は金額と操作部にだけ残ります。",
     "surfaces": {
       "tinted": "色付き",
       "monochrome": "単色"
     },
     "customHue": "自分の色",
-    "customHueHint": "色相環から好きな色を選んでください。",
     "preview2": "プレビュー",
     "tabs": "タブ",
-    "tabsHint": "表示するタブとその順序を選びます。",
     "openPreview": "プレビューを開く",
-    "themeHint": "アプリがライトとダークにどう従うか。",
-    "accentHint": "強調と操作に使う色。",
-    "saturationHint": "アプリ全体で色がどれだけ強く見えるか。",
-    "textSizeHint": "すべてのラベルと金額の大きさ。",
-    "previewHint": "実際の部品で今のテーマを見ます。",
     "baseCurrency": "基準通貨",
     "baseCurrencyHint": "合計とレポートはこの通貨で表示されます。",
     "appIcon": "アプリのアイコン",
-    "appIconHint": "ホーム画面のアイコンはビルド時に決まるため、アクセントには従えません。",
     "icons": {
       "default": "白地に黒",
       "inverted": "黒地に白",
@@ -511,7 +502,6 @@
       "redFillLight": "赤地に白"
     },
     "clock": "時刻",
-    "clockHint": "時刻の表示方法と、どの時間帯で示すか。",
     "clocks": {
       "system": "システム",
       "h12": "12時間制",
@@ -528,12 +518,12 @@
       "long": "書き下し"
     },
     "moneyColors": "金額の色",
-    "moneyColorsHint": "収入・支出・振替。それぞれパレットの色のままにもできます。",
     "moneyColorDefault": "パレットの色",
     "lightDay": "日中",
     "lightFrom": "開始",
     "lightTo": "終了",
-    "reorder": "ドラッグして並べ替え"
+    "reorder": "ドラッグして並べ替え",
+    "startNode": "最初の画面"
   },
   "ai": {
     "view": {

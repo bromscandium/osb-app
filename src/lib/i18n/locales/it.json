@@ -185,7 +185,8 @@
     "acceptChosen": "Conferma",
     "acceptedChosen": "Bozze confermate",
     "separateItems": "Aggiungi le voci una alla volta",
-    "addItem": "Aggiungi la voce"
+    "addItem": "Aggiungi la voce",
+    "itemsTitle": "Voci"
   },
   "accounts": {
     "title": "Conti",
@@ -471,7 +472,6 @@
       "muted": "Smorzata"
     },
     "colorVision": "Visione dei colori",
-    "colorVisionHint": "Sostituisce i colori di entrata, uscita e giroconto con una tavolozza che resta distinguibile.",
     "colorVisions": {
       "default": "Predefinita",
       "deuteranopia": "Deuteranopia (verde debole)",
@@ -480,26 +480,17 @@
       "achromatopsia": "Acromatopsia"
     },
     "surface": "Superficie",
-    "surfaceHint": "Tinta segue la tonalità dell’accento. Monocromatica usa nero e grigio, lasciando il colore solo a importi e comandi.",
     "surfaces": {
       "tinted": "Tinta",
       "monochrome": "Monocromatica"
     },
     "customHue": "Colore personale",
-    "customHueHint": "Scegli qualsiasi tonalità dalla ruota.",
     "preview2": "Anteprima",
     "tabs": "Schede",
-    "tabsHint": "Scegli quali schede appaiono e in quale ordine.",
     "openPreview": "Apri l’anteprima",
-    "themeHint": "Come l’app segue chiaro e scuro.",
-    "accentHint": "Il colore di evidenziazioni e azioni.",
-    "saturationHint": "Quanto sono intensi i colori in tutta l’app.",
-    "textSizeHint": "La dimensione di ogni etichetta e importo.",
-    "previewHint": "Vedi il tema attuale applicato a componenti reali.",
     "baseCurrency": "Valuta di riferimento",
     "baseCurrencyHint": "Totali e rapporti sono mostrati in questa valuta.",
     "appIcon": "Icona dell’app",
-    "appIconHint": "L’icona del launcher si fissa alla compilazione, quindi non può seguire l’accento.",
     "icons": {
       "default": "Nero su bianco",
       "inverted": "Bianco su nero",
@@ -521,7 +512,6 @@
       "redFillLight": "Bianco su rosso"
     },
     "clock": "Ora",
-    "clockHint": "Come si mostrano le ore e in quale fuso.",
     "clocks": {
       "system": "Sistema",
       "h12": "12 ore",
@@ -538,12 +528,12 @@
       "long": "Per esteso"
     },
     "moneyColors": "Colori degli importi",
-    "moneyColorsHint": "Entrate, uscite e trasferimenti. Ognuno può restare sul colore della palette.",
     "moneyColorDefault": "Colore della palette",
     "lightDay": "Luce del giorno",
     "lightFrom": "Dalle",
     "lightTo": "Alle",
-    "reorder": "Trascina per riordinare"
+    "reorder": "Trascina per riordinare",
+    "startNode": "Prima schermata"
   },
   "ai": {
     "view": {

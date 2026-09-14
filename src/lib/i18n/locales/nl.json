@@ -183,7 +183,8 @@
     "acceptChosen": "Bevestigen",
     "acceptedChosen": "Concepten bevestigd",
     "separateItems": "Items één voor één toevoegen",
-    "addItem": "Item toevoegen"
+    "addItem": "Item toevoegen",
+    "itemsTitle": "Artikelen"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -466,7 +467,6 @@
       "muted": "Gedempt"
     },
     "colorVision": "Kleurwaarneming",
-    "colorVisionHint": "Vervangt de kleuren voor inkomsten, uitgaven en overboekingen door een palet dat onderscheidbaar blijft.",
     "colorVisions": {
       "default": "Standaard",
       "deuteranopia": "Deuteranopie (groenzwak)",
@@ -475,26 +475,17 @@
       "achromatopsia": "Achromatopsie"
     },
     "surface": "Oppervlak",
-    "surfaceHint": "Getint volgt de accenttint. Monochroom gebruikt zwart en grijs, kleur blijft alleen voor bedragen en bediening.",
     "surfaces": {
       "tinted": "Getint",
       "monochrome": "Monochroom"
     },
     "customHue": "Eigen kleur",
-    "customHueHint": "Kies een willekeurige tint uit de cirkel.",
     "preview2": "Voorbeeld",
     "tabs": "Tabbladen",
-    "tabsHint": "Kies welke tabbladen verschijnen en in welke volgorde.",
     "openPreview": "Voorbeeld openen",
-    "themeHint": "Hoe de app licht en donker volgt.",
-    "accentHint": "De kleur voor accenten en acties.",
-    "saturationHint": "Hoe sterk kleuren in de hele app overkomen.",
-    "textSizeHint": "De grootte van elk label en elk bedrag.",
-    "previewHint": "Zie het huidige thema op echte componenten.",
     "baseCurrency": "Basisvaluta",
     "baseCurrencyHint": "Totalen en rapporten worden in deze valuta getoond.",
     "appIcon": "App-pictogram",
-    "appIconHint": "Een startpictogram ligt vast bij het bouwen en kan het accent dus niet volgen.",
     "icons": {
       "default": "Zwart op wit",
       "inverted": "Wit op zwart",
@@ -516,7 +507,6 @@
       "redFillLight": "Wit op rood"
     },
     "clock": "Tijd",
-    "clockHint": "Hoe tijden worden getoond, en in welke zone.",
     "clocks": {
       "system": "Systeem",
       "h12": "12-uurs",
@@ -533,12 +523,12 @@
       "long": "Voluit"
     },
     "moneyColors": "Kleuren van bedragen",
-    "moneyColorsHint": "Inkomsten, uitgaven en overboekingen. Elk mag de paletkleur houden.",
     "moneyColorDefault": "Paletkleur",
     "lightDay": "Daglicht",
     "lightFrom": "Van",
     "lightTo": "Tot",
-    "reorder": "Sleep om te herschikken"
+    "reorder": "Sleep om te herschikken",
+    "startNode": "Eerste scherm"
   },
   "ai": {
     "view": {

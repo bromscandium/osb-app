@@ -18,10 +18,7 @@ export const MoneyColorSection = () => {
   const setMoneyColor = useAppearanceStore((state) => state.setMoneyColor);
 
   return (
-    <Section
-      title={t('appearance.moneyColors')}
-      hint={t('appearance.moneyColorsHint')}
-    >
+    <Section title={t('appearance.moneyColors')}>
       {moneyRoles.map((role) => (
         <ColorField
           key={role}

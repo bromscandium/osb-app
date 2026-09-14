@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { TransactionAmountFields } from './TransactionAmountFields';
 import { TransactionDetailFields } from './TransactionDetailFields';
+import { asItems, itemsIn } from '../domain/items';
 import { TransactionItemField } from './TransactionItemField';
 import { useTranslation } from 'react-i18next';
 import { Animated, View } from 'react-native';
@@ -217,7 +218,12 @@ export const TransactionForm = ({
   );
 
   const takeSuggestion = (suggestion: Suggestion) => {
-    update('payeeName', suggestion.name);
+    update(
+      'payeeName',
+      prefs.separateItems
+        ? asItems(itemsIn(form.payeeName), suggestion.name)
+        : suggestion.name,
+    );
 
     if (prefs.fillsAmount) {
       update('amount', String(fromMicros(microsFromRaw(suggestion.amount))));

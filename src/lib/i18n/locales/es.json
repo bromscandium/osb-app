@@ -185,7 +185,8 @@
     "acceptChosen": "Confirmar",
     "acceptedChosen": "Borradores confirmados",
     "separateItems": "Añadir artículos uno a uno",
-    "addItem": "Añadir artículo"
+    "addItem": "Añadir artículo",
+    "itemsTitle": "Artículos"
   },
   "accounts": {
     "title": "Cuentas",
@@ -471,7 +472,6 @@
       "muted": "Apagada"
     },
     "colorVision": "Visión del color",
-    "colorVisionHint": "Sustituye los colores de ingreso, gasto y transferencia por una paleta que sigue distinguiéndose.",
     "colorVisions": {
       "default": "Predeterminada",
       "deuteranopia": "Deuteranopía (débil al verde)",
@@ -480,26 +480,17 @@
       "achromatopsia": "Acromatopsia"
     },
     "surface": "Superficie",
-    "surfaceHint": "Teñida sigue el tono del acento. Monocroma usa negro y gris, y deja el color solo para importes y controles.",
     "surfaces": {
       "tinted": "Teñida",
       "monochrome": "Monocroma"
     },
     "customHue": "Color propio",
-    "customHueHint": "Elige cualquier tono de la rueda.",
     "preview2": "Vista previa",
     "tabs": "Pestañas",
-    "tabsHint": "Elige qué pestañas aparecen y en qué orden.",
     "openPreview": "Abrir la vista previa",
-    "themeHint": "Cómo sigue la aplicación al modo claro y oscuro.",
-    "accentHint": "El color de los resaltes y las acciones.",
-    "saturationHint": "Cuánta fuerza tienen los colores en toda la aplicación.",
-    "textSizeHint": "El tamaño de cada etiqueta y cada importe.",
-    "previewHint": "Ver el tema actual aplicado a componentes reales.",
     "baseCurrency": "Moneda base",
     "baseCurrencyHint": "Los totales y los informes se muestran en esta moneda.",
     "appIcon": "Icono de la aplicación",
-    "appIconHint": "El icono del lanzador se fija al compilar, así que no puede seguir al acento.",
     "icons": {
       "default": "Negro sobre blanco",
       "inverted": "Blanco sobre negro",
@@ -521,7 +512,6 @@
       "redFillLight": "Blanco sobre rojo"
     },
     "clock": "Hora",
-    "clockHint": "Cómo se muestran las horas y en qué zona.",
     "clocks": {
       "system": "Sistema",
       "h12": "12 horas",
@@ -538,12 +528,12 @@
       "long": "Escrita"
     },
     "moneyColors": "Colores de importes",
-    "moneyColorsHint": "Ingresos, gastos y transferencias. Cualquiera puede quedarse con el color de la paleta.",
     "moneyColorDefault": "Color de la paleta",
     "lightDay": "Luz del día",
     "lightFrom": "Desde",
     "lightTo": "Hasta",
-    "reorder": "Arrastra para reordenar"
+    "reorder": "Arrastra para reordenar",
+    "startNode": "Pantalla inicial"
   },
   "ai": {
     "view": {

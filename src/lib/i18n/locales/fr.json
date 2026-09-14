@@ -185,7 +185,8 @@
     "acceptChosen": "Confirmer",
     "acceptedChosen": "Brouillons confirmés",
     "separateItems": "Ajouter les articles un par un",
-    "addItem": "Ajouter l’article"
+    "addItem": "Ajouter l’article",
+    "itemsTitle": "Articles"
   },
   "accounts": {
     "title": "Comptes",
@@ -471,7 +472,6 @@
       "muted": "Douce"
     },
     "colorVision": "Vision des couleurs",
-    "colorVisionHint": "Remplace les couleurs des recettes, dépenses et virements par une palette qui reste distinguable.",
     "colorVisions": {
       "default": "Par défaut",
       "deuteranopia": "Deutéranopie (vert affaibli)",
@@ -480,26 +480,17 @@
       "achromatopsia": "Achromatopsie"
     },
     "surface": "Surface",
-    "surfaceHint": "Teintée suit la teinte de l’accent. Monochrome utilise le noir et le gris, la couleur restant aux montants et aux commandes.",
     "surfaces": {
       "tinted": "Teintée",
       "monochrome": "Monochrome"
     },
     "customHue": "Couleur personnalisée",
-    "customHueHint": "Choisissez n’importe quelle teinte sur la roue.",
     "preview2": "Aperçu",
     "tabs": "Onglets",
-    "tabsHint": "Choisissez les onglets à afficher et leur ordre.",
     "openPreview": "Ouvrir l’aperçu",
-    "themeHint": "Comment l’application suit le clair et le sombre.",
-    "accentHint": "La couleur des mises en avant et des actions.",
-    "saturationHint": "L’intensité des couleurs dans toute l’application.",
-    "textSizeHint": "La taille de chaque libellé et de chaque montant.",
-    "previewHint": "Voir le thème actuel appliqué à de vrais composants.",
     "baseCurrency": "Devise de référence",
     "baseCurrencyHint": "Les totaux et les rapports sont affichés dans cette devise.",
     "appIcon": "Icône de l’application",
-    "appIconHint": "L’icône du lanceur est figée à la compilation, elle ne peut donc pas suivre l’accent.",
     "icons": {
       "default": "Noir sur blanc",
       "inverted": "Blanc sur noir",
@@ -521,7 +512,6 @@
       "redFillLight": "Blanc sur rouge"
     },
     "clock": "Heure",
-    "clockHint": "Comment les heures sont affichées, et dans quel fuseau.",
     "clocks": {
       "system": "Système",
       "h12": "12 heures",
@@ -538,12 +528,12 @@
       "long": "En toutes lettres"
     },
     "moneyColors": "Couleurs des montants",
-    "moneyColorsHint": "Revenus, dépenses et virements. Chacun peut garder la couleur de la palette.",
     "moneyColorDefault": "Couleur de la palette",
     "lightDay": "Jour",
     "lightFrom": "De",
     "lightTo": "À",
-    "reorder": "Faites glisser pour réorganiser"
+    "reorder": "Faites glisser pour réorganiser",
+    "startNode": "Écran de départ"
   },
   "ai": {
     "view": {

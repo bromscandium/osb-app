@@ -183,7 +183,8 @@
     "acceptChosen": "Accept",
     "acceptedChosen": "Drafts accepted",
     "separateItems": "Add items one by one",
-    "addItem": "Add the item"
+    "addItem": "Add the item",
+    "itemsTitle": "Items"
   },
   "accounts": {
     "title": "Accounts",
@@ -466,7 +467,6 @@
       "muted": "Muted"
     },
     "colorVision": "Colour vision",
-    "colorVisionHint": "Replaces the income, expense and transfer colours with a palette that stays distinguishable.",
     "colorVisions": {
       "default": "Default",
       "deuteranopia": "Deuteranopia (green-weak)",
@@ -475,26 +475,17 @@
       "achromatopsia": "Achromatopsia"
     },
     "surface": "Surface",
-    "surfaceHint": "Tinted follows the accent hue. Monochrome uses black and grey, with colour kept only for amounts and controls.",
     "surfaces": {
       "tinted": "Tinted",
       "monochrome": "Monochrome"
     },
     "customHue": "Custom colour",
-    "customHueHint": "Pick any hue from the wheel.",
     "preview2": "Preview",
     "tabs": "Tabs",
-    "tabsHint": "Choose which tabs appear and in what order.",
     "openPreview": "Open preview",
-    "themeHint": "How the app follows light and dark.",
-    "accentHint": "The colour used for highlights and actions.",
-    "saturationHint": "How strong colours appear throughout the app.",
-    "textSizeHint": "The size of every label and amount.",
-    "previewHint": "See the current theme applied to real components.",
     "baseCurrency": "Base currency",
     "baseCurrencyHint": "Totals and reports are shown in this currency.",
     "appIcon": "App icon",
-    "appIconHint": "A launcher icon is fixed when the app is built, so it cannot follow the accent.",
     "icons": {
       "default": "Black and white",
       "inverted": "White and black",
@@ -516,7 +507,6 @@
       "redFillLight": "White on red"
     },
     "clock": "Time",
-    "clockHint": "How times are shown, and which zone they are shown in.",
     "clocks": {
       "system": "System",
       "h12": "12-hour",
@@ -533,12 +523,12 @@
       "long": "Written out"
     },
     "moneyColors": "Amount colours",
-    "moneyColorsHint": "Income, expenses and transfers. Leave any of them on the palette's own colour.",
     "moneyColorDefault": "Palette colour",
     "lightDay": "Daylight",
     "lightFrom": "From",
     "lightTo": "Until",
-    "reorder": "Drag to reorder"
+    "reorder": "Drag to reorder",
+    "startNode": "First screen"
   },
   "ai": {
     "view": {

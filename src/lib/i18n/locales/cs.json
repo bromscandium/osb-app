@@ -187,7 +187,8 @@
     "acceptChosen": "Potvrdit",
     "acceptedChosen": "Koncepty potvrzeny",
     "separateItems": "Přidávat položky po jedné",
-    "addItem": "Přidat položku"
+    "addItem": "Přidat položku",
+    "itemsTitle": "Položky"
   },
   "accounts": {
     "title": "Účty",
@@ -476,7 +477,6 @@
       "muted": "Tlumená"
     },
     "colorVision": "Vnímání barev",
-    "colorVisionHint": "Nahradí barvy příjmu, výdaje a převodu paletou, která zůstane rozlišitelná.",
     "colorVisions": {
       "default": "Výchozí",
       "deuteranopia": "Deuteranopie (slabá zelená)",
@@ -485,26 +485,17 @@
       "achromatopsia": "Achromatopsie"
     },
     "surface": "Podklad",
-    "surfaceHint": "Tónovaný se drží odstínu zvýraznění. Jednobarevný používá černou a šedou, barva zůstane jen u částek a ovládání.",
     "surfaces": {
       "tinted": "Tónovaný",
       "monochrome": "Jednobarevný"
     },
     "customHue": "Vlastní barva",
-    "customHueHint": "Vyberte libovolný odstín z kruhu.",
     "preview2": "Náhled",
     "tabs": "Záložky",
-    "tabsHint": "Vyberte, které záložky se zobrazí a v jakém pořadí.",
     "openPreview": "Otevřít náhled",
-    "themeHint": "Jak se aplikace řídí světlým a tmavým režimem.",
-    "accentHint": "Barva zvýraznění a akcí.",
-    "saturationHint": "Jak silné jsou barvy v celé aplikaci.",
-    "textSizeHint": "Velikost každého popisku a každé částky.",
-    "previewHint": "Podívejte se na současný motiv na skutečných prvcích.",
     "baseCurrency": "Základní měna",
     "baseCurrencyHint": "Součty a přehledy se ukazují v této měně.",
     "appIcon": "Ikona aplikace",
-    "appIconHint": "Ikona na ploše se určí při sestavení, takže se nemůže řídit zvýrazněním.",
     "icons": {
       "default": "Černá na bílé",
       "inverted": "Bílá na černé",
@@ -526,7 +517,6 @@
       "redFillLight": "Bílá na červené"
     },
     "clock": "Čas",
-    "clockHint": "Jak se zobrazují časy a v jakém pásmu.",
     "clocks": {
       "system": "Systémový",
       "h12": "12hodinový",
@@ -543,12 +533,12 @@
       "long": "Slovy"
     },
     "moneyColors": "Barvy částek",
-    "moneyColorsHint": "Příjmy, výdaje a převody. Kteroukoli lze nechat na barvě palety.",
     "moneyColorDefault": "Barva palety",
     "lightDay": "Denní světlo",
     "lightFrom": "Od",
     "lightTo": "Do",
-    "reorder": "Přetažením změníte pořadí"
+    "reorder": "Přetažením změníte pořadí",
+    "startNode": "První obrazovka"
   },
   "ai": {
     "view": {
