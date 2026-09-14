@@ -6,6 +6,7 @@ import { Keyboard, Pressable, View } from 'react-native';
 
 import { Field } from '@/components/fields/Field';
 import { ScrollArea } from '@/components/layout/ScrollArea';
+import { Input } from '@/components/ui/Input';
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
@@ -13,6 +14,7 @@ import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import {
   asItems,
   itemAdded,
+  itemChanged,
   itemDropped,
   itemsIn,
   typingIn,
@@ -54,18 +56,35 @@ export const TransactionItemField = ({
   return (
     <View className="gap-1" style={{ zIndex: 20, elevation: 20 }}>
       {held.length > 0 ? (
-        <View className="flex-row flex-wrap gap-2 pb-2">
+        <View className="gap-2 pb-2">
           {held.map((item, at) => (
-            <Pressable
-              key={`${item}-${String(at)}`}
-              accessibilityRole="button"
-              accessibilityLabel={`${item} · ${t('common.delete')}`}
-              onPress={() => onChange(itemDropped(value, at))}
-              className="flex-row items-center gap-1 rounded-lg border border-border px-2 py-1 active:opacity-70"
+            <View
+              key={`item-${String(at)}`}
+              className="flex-row items-center gap-2"
             >
-              <Text variant="caption">{item}</Text>
-              <X size={12} strokeWidth={2.5} color={theme.mutedForeground} />
-            </Pressable>
+              <Text variant="caption" className="w-5 text-right">
+                {`${String(at + 1)}.`}
+              </Text>
+
+              <View className="flex-1">
+                <Input
+                  value={item}
+                  onChangeText={(text) =>
+                    onChange(itemChanged(value, at, text))
+                  }
+                  onBlur={onBlur}
+                />
+              </View>
+
+              <Press
+                accessibilityRole="button"
+                accessibilityLabel={`${item} · ${t('common.delete')}`}
+                onPress={() => onChange(itemDropped(value, at))}
+                className="h-11 w-11 items-center justify-center rounded-lg border border-border"
+              >
+                <X size={16} strokeWidth={2.5} color={theme.mutedForeground} />
+              </Press>
+            </View>
           ))}
         </View>
       ) : null}

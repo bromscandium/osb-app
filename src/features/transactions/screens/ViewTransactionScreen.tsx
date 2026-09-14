@@ -15,9 +15,14 @@ import { DetailList } from '@/features/transactions/components/DetailList';
 import { PickerSheet } from '@/components/choice/PickerSheet';
 import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
 import { STATUS_MARKS } from '@/features/transactions/domain/status';
-import { TransactionCard } from '@/features/transactions/components/TransactionCard';
+import { asIconName } from '@/components/icons/names';
+import { EntityBadge } from '@/components/rows/EntityBadge';
+import { Text } from '@/components/ui/Text';
 import { detailsOf, rateLine } from '@/features/transactions/domain/details';
+import { allItemsIn } from '@/features/transactions/domain/items';
 import {
+  badgeFallbackFor,
+  directionOf,
   isNamedByType,
   SPLIT_ICON,
 } from '@/features/transactions/domain/direction';
@@ -40,6 +45,8 @@ import { formatUnsigned, fromMicros, microsFromRaw } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
+
+const AMOUNT_ROWS: readonly string[] = ['ownAmount', 'baseAmount'];
 
 const ViewTransactionScreen = () => {
   const { t, i18n } = useTranslation();
@@ -131,6 +138,8 @@ const ViewTransactionScreen = () => {
 
   const tagNames = (tagRows ?? []).map((entry) => entry.name).join(', ');
 
+  const bought = split ? [] : allItemsIn(row.payeeName ?? '');
+
   const accountCurrency =
     (accounts ?? []).find((account) => account.id === row.accountId)
       ?.currency ?? null;
@@ -170,7 +179,7 @@ const ViewTransactionScreen = () => {
     account: named(row.accountId),
     counterAccount: named(row.counterAccountId),
     category,
-    payee: row.payeeName,
+    payee: null,
     tags: tagNames,
     when: dates(row.occurredAt, true),
     type: t(`transactions.type.${row.type}`),
@@ -186,8 +195,11 @@ const ViewTransactionScreen = () => {
   }).map((detail) => {
     const mark = STATUS_MARKS.find((one) => one.status === row.status);
 
-    return detail.id === 'status' && mark
-      ? { ...detail, icon: mark.icon, tint: theme[mark.tone] }
+    if (detail.id === 'status' && mark)
+      return { ...detail, icon: mark.icon, tint: theme[mark.tone] };
+
+    return AMOUNT_ROWS.includes(detail.id)
+      ? { ...detail, tint: theme[directionOf(row.type, row.amount).tone] }
       : detail;
   });
 
@@ -280,35 +292,28 @@ const ViewTransactionScreen = () => {
 
       <Stack>
         <Card>
-          <TransactionCard
-            locale={i18n.language}
-            badge={
-              split ? (
-                <View className="h-11 w-11 items-center justify-center rounded-full bg-muted">
-                  <Icon name={SPLIT_ICON} size={22} color={theme.primary} />
-                </View>
-              ) : undefined
-            }
-            face={{
-              type: row.type,
-              draft: row.status === 'draft',
-              title:
-                row.payeeName ??
-                row.categoryName ??
+          <View className="flex-row items-center gap-3">
+            {split ? (
+              <View className="h-11 w-11 items-center justify-center rounded-full bg-muted">
+                <Icon name={SPLIT_ICON} size={22} color={theme.primary} />
+              </View>
+            ) : (
+              <EntityBadge
+                name={row.categoryName ?? t('transactions.view')}
+                icon={asIconName(row.categoryIcon)}
+                color={row.categoryColor}
+                fallback={badgeFallbackFor(row.type)}
+                size={44}
+              />
+            )}
+
+            <Text variant="label" numberOfLines={2} className="flex-1">
+              {category ??
                 (isNamedByType(row.type)
                   ? t(`transactions.type.${row.type}`)
-                  : t('transactions.view')),
-              categoryName: split ? null : row.categoryName,
-              categoryIcon: split ? SPLIT_ICON : row.categoryIcon,
-              categoryColor: split ? null : row.categoryColor,
-              accountName: split ? null : named(row.accountId),
-              counterAccountName: split ? null : named(row.counterAccountId),
-              amount: inBase,
-              currency: baseCurrency,
-              ownAmount: own,
-              ownCurrency: row.currency,
-            }}
-          />
+                  : t('transactions.view'))}
+            </Text>
+          </View>
 
           {split ? (
             <View className="pt-3">
@@ -338,6 +343,22 @@ const ViewTransactionScreen = () => {
             </View>
           ) : null}
         </Card>
+
+        {bought.length > 0 ? (
+          <Card>
+            <View className="gap-2">
+              {bought.map((item, at) => (
+                <View
+                  key={`bought-${String(at)}`}
+                  className="flex-row items-start gap-2"
+                >
+                  <Text variant="caption">•</Text>
+                  <Text className="flex-1">{item}</Text>
+                </View>
+              ))}
+            </View>
+          </Card>
+        ) : null}
 
         <Card>
           <DetailList

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 
 import {
+  allItemsIn,
   asItems,
   itemAdded,
+  itemChanged,
   itemDropped,
   itemsIn,
   typingIn,
@@ -56,5 +58,33 @@ describe('a purchase written as one line', () => {
 
   it('keeps no empty item when commas are doubled', () => {
     expect(itemsIn('water,, coffee')).toEqual(['water']);
+  });
+
+  it('reads every piece as an item when the line is shown', () => {
+    expect(allItemsIn('water, tomatoes, coffee')).toEqual([
+      'water',
+      'tomatoes',
+      'coffee',
+    ]);
+    expect(allItemsIn('')).toEqual([]);
+  });
+
+  it('rewrites the row that was edited and leaves the rest', () => {
+    const held = itemChanged('water, tomatoes, coffee', 1, 'bread');
+
+    expect(itemsIn(held)).toEqual(['water', 'bread']);
+    expect(typingIn(held)).toBe('coffee');
+  });
+
+  it('splits a row in two when a comma is typed inside it', () => {
+    const held = itemChanged('water, tomatoes, coffee', 0, 'water, salt');
+
+    expect(itemsIn(held)).toEqual(['water', 'salt', 'tomatoes']);
+  });
+
+  it('drops a row that was emptied', () => {
+    expect(itemsIn(itemChanged('water, tomatoes, coffee', 0, ''))).toEqual([
+      'tomatoes',
+    ]);
   });
 });
