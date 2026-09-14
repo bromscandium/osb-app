@@ -104,12 +104,6 @@ const HELP_ENTRIES: HubEntry[] = [
     tint: '#3A7DF0',
   },
   {
-    href: '/donate',
-    labelKey: 'about.donate',
-    icon: 'HandCoins',
-    tint: '#D9A03A',
-  },
-  {
     href: '/about',
     labelKey: 'settings.about',
     icon: 'Info',

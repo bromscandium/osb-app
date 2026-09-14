@@ -16,6 +16,7 @@ import {
   AUTHOR_URL,
   AUTHOR_SITE_URL,
   CONTACT_EMAIL,
+  ISSUES_URL,
 } from '@/config/project';
 
 const AboutScreen = () => {
@@ -47,20 +48,20 @@ const AboutScreen = () => {
           <Text variant="caption">{t('about.authorHint')}</Text>
         </Section>
 
-        <Section title={t('about.contact')} hint={CONTACT_EMAIL}>
+        <Section title={t('about.donate')} hint={t('about.donateHint')}>
           <Button
             variant="outline"
-            label={t('about.writeToAuthor')}
-            onPress={() => void Linking.openURL(`mailto:${CONTACT_EMAIL}`)}
+            label={t('about.openIssues')}
+            onPress={() => void Linking.openURL(ISSUES_URL)}
           />
         </Section>
 
-        <Section title={t('about.source')} hint={t('about.sourceHint')}>
+        <Section title={t('about.contact')} hint={CONTACT_EMAIL}>
           <View className="gap-2 pt-2">
             <Button
               variant="outline"
-              label={t('about.openRepository')}
-              onPress={() => void Linking.openURL(REPOSITORY_URL)}
+              label={t('about.writeToAuthor')}
+              onPress={() => void Linking.openURL(`mailto:${CONTACT_EMAIL}`)}
             />
             <Button
               variant="outline"
@@ -75,8 +76,12 @@ const AboutScreen = () => {
           </View>
         </Section>
 
-        <Section title={t('about.licence')}>
-          <Text variant="caption">{t('about.licenceHint')}</Text>
+        <Section title={t('about.source')} hint={t('about.sourceHint')}>
+          <Button
+            variant="outline"
+            label={t('about.openRepository')}
+            onPress={() => void Linking.openURL(REPOSITORY_URL)}
+          />
         </Section>
       </Stack>
     </DrawerScreen>

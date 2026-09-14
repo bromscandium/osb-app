@@ -30,6 +30,12 @@ const RETIRED = [
   'settings.aiKey',
   'rates.title',
   'rates.mode',
+  'about.licence',
+  'about.licenceHint',
+  'about.donateHow',
+  'about.donateWhere',
+  'about.donateWhy',
+  'about.donateNone',
   'appearance.moveUp',
   'appearance.moveDown',
 ];
