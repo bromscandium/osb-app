@@ -2,6 +2,7 @@ import Check from 'lucide-react-native/icons/check';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, View } from 'react-native';
 
+import { Loader } from '@/components/feedback/Loader';
 import { BrandMark } from '@/components/navigation/BrandMark';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
@@ -11,12 +12,13 @@ import { APP_ICONS, type AppIconName } from '../domain/app-icons';
 
 interface Props {
   value: AppIconName;
+  busy: boolean;
   onChange: (name: AppIconName) => void;
 }
 
 const TILE = 92;
 
-export const AppIconField = ({ value, onChange }: Props) => {
+export const AppIconField = ({ value, busy, onChange }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
 
@@ -38,6 +40,7 @@ export const AppIconField = ({ value, onChange }: Props) => {
             accessibilityRole="button"
             accessibilityLabel={t(option.labelKey)}
             accessibilityState={{ selected: active }}
+            disabled={busy}
             onPress={() => onChange(option.name)}
             style={{ width: TILE }}
             className="items-center gap-2 active:opacity-70"
@@ -56,7 +59,13 @@ export const AppIconField = ({ value, onChange }: Props) => {
             >
               <BrandMark size={TILE * 0.5} color={chart} />
 
-              {active ? (
+              {active && busy ? (
+                <View className="absolute inset-0 items-center justify-center">
+                  <Loader size={28} />
+                </View>
+              ) : null}
+
+              {active && !busy ? (
                 <View
                   className="absolute right-1 top-1 h-6 w-6 items-center justify-center rounded-full bg-primary"
                   accessibilityElementsHidden

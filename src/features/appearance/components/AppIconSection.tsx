@@ -6,12 +6,13 @@ import { AppIconField } from './AppIconField';
 
 export const AppIconSection = () => {
   const { t } = useTranslation();
-  const { appIcon, setAppIcon } = useAppearanceStore();
+  const { appIcon, changingIcon, setAppIcon } = useAppearanceStore();
 
   return (
     <Section title={t('appearance.appIcon')} hint={t('appearance.appIconHint')}>
       <AppIconField
         value={appIcon}
+        busy={changingIcon}
         onChange={(name) => void setAppIcon(name)}
       />
     </Section>

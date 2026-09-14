@@ -1,25 +1,10 @@
+import { wearIcon } from '@modules/osb-icons';
 import { appIconFor } from './app-icons';
 
-interface AlternateIcons {
-  supportsAlternateIcons: boolean;
-  setAlternateAppIcon: (name: string | null) => Promise<string>;
-}
+const ACTIVITY = 'MainActivity';
 
-export const applyAppIcon = async (name: string): Promise<boolean> => {
-  let icons: AlternateIcons;
+export const aliasFor = (name: string): string =>
+  `${ACTIVITY}${appIconFor(name).alternate ?? ''}`;
 
-  try {
-    icons = (await import('expo-alternate-app-icons')) as AlternateIcons;
-  } catch {
-    return false;
-  }
-
-  if (!icons.supportsAlternateIcons) return false;
-
-  try {
-    await icons.setAlternateAppIcon(appIconFor(name).alternate);
-    return true;
-  } catch {
-    return false;
-  }
-};
+export const applyAppIcon = (name: string): boolean =>
+  wearIcon(aliasFor(name)) !== null;

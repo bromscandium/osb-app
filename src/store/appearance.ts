@@ -86,6 +86,7 @@ interface AppearanceState {
   customSaturation: number;
   customLightness: number;
   appIcon: AppIconName;
+  changingIcon: boolean;
   moneyColors: MoneyColors;
   hydrate: () => Promise<void>;
   setThemeMode: (mode: ThemeMode) => Promise<void>;
@@ -102,7 +103,7 @@ interface AppearanceState {
   setMoneyColor: (role: MoneyRole, color: string | null) => Promise<void>;
 }
 
-export const useAppearanceStore = create<AppearanceState>((set) => ({
+export const useAppearanceStore = create<AppearanceState>((set, get) => ({
   hydrated: false,
   themeMode: 'system',
   lightFrom: DEFAULT_LIGHT_WINDOW.from,
@@ -117,6 +118,7 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
   customSaturation: 70,
   customLightness: 40,
   appIcon: 'default',
+  changingIcon: false,
   moneyColors: emptyMoneyColors(),
 
   hydrate: async () => {
@@ -237,8 +239,15 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
   },
 
   setAppIcon: async (appIcon) => {
-    set({ appIcon });
-    await writeSetting(KEYS.appIcon, appIcon);
-    await applyAppIcon(appIcon);
+    if (get().changingIcon) return;
+
+    set({ appIcon, changingIcon: true });
+
+    try {
+      applyAppIcon(appIcon);
+      await writeSetting(KEYS.appIcon, appIcon);
+    } finally {
+      set({ changingIcon: false });
+    }
   },
 }));
