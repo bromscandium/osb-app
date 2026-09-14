@@ -19,6 +19,7 @@ import {
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
 import { ScreenList, ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
+import { ToolBar } from '@/components/layout/ToolBar';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
 import {
@@ -107,7 +108,7 @@ const CalendarScreen = () => {
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
-      <View className={`pb-3 pt-3 ${LAYOUT.screenX}`}>
+      <ToolBar>
         <MonthPicker
           month={month}
           locale={locale}
@@ -118,7 +119,7 @@ const CalendarScreen = () => {
           )}`}
           onMonthChange={setMonth}
         />
-      </View>
+      </ToolBar>
 
       <View
         className={`border-b border-t border-border py-3 ${LAYOUT.screenX}`}

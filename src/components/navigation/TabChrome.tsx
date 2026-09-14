@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { FolderChips } from '@/components/navigation/FolderChips';
 import { ASSISTANT_NODE, HOME_NODE, SETTINGS_NODE } from '@/config/hub-config';
-import { LAYOUT } from '@/config/spacing';
+import { ToolBar } from '@/components/layout/ToolBar';
 import { DASHBOARD_TITLE_KEY } from '@/config/tab-config';
 import { Text } from '@/components/ui/Text';
 import type { TranslationKey } from '@/lib/i18n/keys';
@@ -158,24 +158,22 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
       />
 
       <Reanimated.View style={box} className="overflow-hidden">
-        <Animated.View
-          style={{ opacity: folderShare }}
-          className="border-b border-border"
-        >
+        <Animated.View style={{ opacity: folderShare }}>
           <View
             onLayout={(event) => {
               const measured = event.nativeEvent.layout.height;
 
               if (measured > 0) setHead(measured);
             }}
-            className={`pb-3 ${LAYOUT.screenX}`}
           >
-            <FolderChips
-              folders={folders}
-              active={here}
-              position={position}
-              onPick={(name) => navigation.jumpTo(name)}
-            />
+            <View className="border-y border-border">
+              <FolderChips
+                folders={folders}
+                active={here}
+                position={position}
+                onPick={(name) => navigation.jumpTo(name)}
+              />
+            </View>
           </View>
 
           <Reanimated.View style={partsBox} className="overflow-hidden">
@@ -199,10 +197,11 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
                         : { ...held, [name]: measured },
                     );
                   }}
-                  className={`gap-3 pb-3 ${LAYOUT.screenX}`}
                 >
-                  {parts[name]?.above}
-                  {parts[name]?.below}
+                  <ToolBar>
+                    {parts[name]?.above}
+                    {parts[name]?.below}
+                  </ToolBar>
                 </View>
               </Animated.View>
             ))}

@@ -129,6 +129,17 @@ const AccountsScreen = () => {
           />
         </View>
       }
+      headerBelow={
+        <SearchBar
+          inline
+          value={query}
+          placeholder={t('common.search')}
+          clearLabel={t('common.close')}
+          createLabel={t('accounts.new')}
+          onChange={setQuery}
+          onCreate={() => router.push('/account/new')}
+        />
+      }
     >
       <FadeIn key={showArchived ? 'archived' : 'open'} from={0} style={FILL}>
         {rows.length === 0 ? (
@@ -207,15 +218,6 @@ const AccountsScreen = () => {
           />
         )}
       </FadeIn>
-
-      <SearchBar
-        value={query}
-        placeholder={t('common.search')}
-        clearLabel={t('common.close')}
-        createLabel={t('accounts.new')}
-        onChange={setQuery}
-        onCreate={() => router.push('/account/new')}
-      />
     </Screen>
   );
 };

@@ -74,7 +74,24 @@ const TagsScreen = () => {
   };
 
   return (
-    <DrawerScreen padded={false} title={t('settings.tags')}>
+    <DrawerScreen
+      padded={false}
+      title={t('settings.tags')}
+      headerBelow={
+        <SearchBar
+          inline
+          value={query}
+          placeholder={t('common.search')}
+          clearLabel={t('common.close')}
+          createLabel={t('tags.new')}
+          onChange={setQuery}
+          onCreate={() => {
+            setError('');
+            setDraft(emptyTagDraft());
+          }}
+        />
+      }
+    >
       {rows.length === 0 ? (
         <EmptyState
           icon="Tags"
@@ -106,18 +123,6 @@ const TagsScreen = () => {
           )}
         />
       )}
-
-      <SearchBar
-        value={query}
-        placeholder={t('common.search')}
-        clearLabel={t('common.close')}
-        createLabel={t('tags.new')}
-        onChange={setQuery}
-        onCreate={() => {
-          setError('');
-          setDraft(emptyTagDraft());
-        }}
-      />
 
       <TagEditor
         draft={draft}

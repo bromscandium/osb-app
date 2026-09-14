@@ -100,7 +100,7 @@ export const PickerSheet = <T extends string>({
                     onChange(option.value);
                     close();
                   }}
-                  className="w-1/4 items-center gap-1 rounded-lg px-1 py-2 active:opacity-70"
+                  className="w-1/3 items-center gap-1 rounded-lg px-1 py-2 active:opacity-70"
                   style={
                     option.value === value
                       ? { backgroundColor: theme.muted }

@@ -45,7 +45,6 @@ export const FolderChips = ({ folders, active, position, onPick }: Props) => {
             left: 0,
             width: cell,
             height: HEIGHT,
-            borderRadius: 10,
             backgroundColor: `${theme.primary}1F`,
             transform: [{ translateX: slide }],
           }}

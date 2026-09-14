@@ -13,6 +13,7 @@ import {
 } from '@/components/layout/FloatingChrome';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { BackButton } from '@/components/navigation/BackButton';
+import { ToolBar } from '@/components/layout/ToolBar';
 import { LAYOUT, SPACE } from '@/config/spacing';
 import { useBackSlide } from '@/features/navigation/hooks/useBackSlide';
 import { cn } from '@/lib/cn';
@@ -87,9 +88,7 @@ const ScreenBody = ({
         />
       ) : null}
 
-      {headerBelow ? (
-        <View className={`pb-3 ${LAYOUT.screenX}`}>{headerBelow}</View>
-      ) : null}
+      {headerBelow ? <ToolBar>{headerBelow}</ToolBar> : null}
 
       <Body
         ref={scroll ? bodyRef : undefined}

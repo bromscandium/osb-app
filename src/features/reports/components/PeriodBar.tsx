@@ -8,6 +8,7 @@ interface Props {
   label: string;
   previousLabel: string;
   nextLabel: string;
+  latest?: boolean;
   onStep: (delta: number) => void;
   onPress: () => void;
 }
@@ -16,6 +17,7 @@ export const PeriodBar = ({
   label,
   previousLabel,
   nextLabel,
+  latest = false,
   onStep,
   onPress,
 }: Props) => {
@@ -44,10 +46,17 @@ export const PeriodBar = ({
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={nextLabel}
+        accessibilityState={{ disabled: latest }}
+        disabled={latest}
         onPress={() => onStep(1)}
         className="h-10 w-10 items-center justify-center rounded-full border border-border active:opacity-70"
+        style={{ opacity: latest ? 0.4 : 1 }}
       >
-        <Icon name="ChevronRight" color={theme.foreground} size={18} />
+        <Icon
+          name="ChevronRight"
+          color={latest ? theme.mutedForeground : theme.foreground}
+          size={18}
+        />
       </Pressable>
     </View>
   );

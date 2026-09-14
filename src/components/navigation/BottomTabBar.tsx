@@ -60,7 +60,7 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
     >
       <View
         pointerEvents={away ? 'none' : 'auto'}
-        className="flex-row items-center rounded-xl border border-border px-1.5 py-1.5"
+        className="flex-row items-center overflow-hidden rounded-lg border border-border"
         style={{ backgroundColor: theme.card }}
       >
         {entries.map((entry) => {
@@ -74,7 +74,7 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
               accessibilityState={{ selected: chosen }}
               accessibilityLabel={t(entry.labelKey)}
               onPress={() => onPick(entry.name)}
-              className="items-center gap-0.5 rounded-lg px-7 py-1.5"
+              className="items-center gap-0.5 px-7 py-2.5"
               style={
                 chosen ? { backgroundColor: `${theme.primary}1F` } : undefined
               }

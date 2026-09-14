@@ -106,7 +106,27 @@ const PayeesScreen = () => {
   };
 
   return (
-    <DrawerScreen padded={false} title={t('settings.payees')}>
+    <DrawerScreen
+      padded={false}
+      title={t('settings.payees')}
+      headerBelow={
+        <SearchBar
+          inline
+          value={query}
+          placeholder={t('common.search')}
+          clearLabel={t('common.close')}
+          createLabel={t('payees.new')}
+          filterCount={activePayeeFilterCount(filter)}
+          filterLabel={t('transactions.filters')}
+          onOpenFilters={() => setFiltering(true)}
+          onChange={setQuery}
+          onCreate={() => {
+            setError('');
+            setDraft(emptyPayeeDraft());
+          }}
+        />
+      }
+    >
       {rows.length === 0 ? (
         <EmptyState
           icon="Users"
@@ -147,21 +167,6 @@ const PayeesScreen = () => {
           )}
         />
       )}
-
-      <SearchBar
-        value={query}
-        placeholder={t('common.search')}
-        clearLabel={t('common.close')}
-        createLabel={t('payees.new')}
-        filterCount={activePayeeFilterCount(filter)}
-        filterLabel={t('transactions.filters')}
-        onOpenFilters={() => setFiltering(true)}
-        onChange={setQuery}
-        onCreate={() => {
-          setError('');
-          setDraft(emptyPayeeDraft());
-        }}
-      />
 
       <PayeeFilterSheet
         visible={filtering}

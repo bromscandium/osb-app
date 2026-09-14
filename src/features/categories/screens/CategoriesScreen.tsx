@@ -66,14 +66,26 @@ const CategoriesScreen = () => {
         />
       }
       headerBelow={
-        <Segmented
-          value={kind}
-          onChange={setKind}
-          options={categoryKinds.map((value) => ({
-            value,
-            label: t(`categories.kinds.${value}`),
-          }))}
-        />
+        <View className="gap-3">
+          <SearchBar
+            inline
+            value={query}
+            placeholder={t('common.search')}
+            clearLabel={t('common.close')}
+            createLabel={t('categories.new')}
+            onChange={setQuery}
+            onCreate={() => router.push('/category/new')}
+          />
+
+          <Segmented
+            value={kind}
+            onChange={setKind}
+            options={categoryKinds.map((value) => ({
+              value,
+              label: t(`categories.kinds.${value}`),
+            }))}
+          />
+        </View>
       }
     >
       <TabPager index={categoryKinds.indexOf(kind)}>
@@ -124,15 +136,6 @@ const CategoriesScreen = () => {
           </View>
         ))}
       </TabPager>
-
-      <SearchBar
-        value={query}
-        placeholder={t('common.search')}
-        clearLabel={t('common.close')}
-        createLabel={t('categories.new')}
-        onChange={setQuery}
-        onCreate={() => router.push('/category/new')}
-      />
     </DrawerScreen>
   );
 };

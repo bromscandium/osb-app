@@ -136,6 +136,9 @@ export const stepBy = (cursor: PeriodCursor, delta: number): PeriodCursor => {
   }
 };
 
+export const atLatest = (cursor: PeriodCursor, today = new Date()): boolean =>
+  Date.parse(rangeOf(cursor).to) >= today.getTime();
+
 export const newCursor = (span: Span, today = new Date()): PeriodCursor => ({
   span,
   anchor: today.toISOString(),

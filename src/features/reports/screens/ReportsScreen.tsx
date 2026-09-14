@@ -6,6 +6,7 @@ import { RAIL_WIDTH, SideRail } from '@/components/choice/SideRail';
 import { asIconName } from '@/components/icons/names';
 import { TabPager } from '@/components/choice/TabPager';
 import { ScrollArea } from '@/components/layout/ScrollArea';
+import { ToolBar } from '@/components/layout/ToolBar';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
@@ -25,6 +26,7 @@ import {
 import type { ReportTab } from '@/features/reports/domain/tabs';
 import type { Grain } from '@/features/reports/domain/cash-flow';
 import {
+  atLatest,
   bucketRange,
   grainOf,
   labelOf,
@@ -73,15 +75,20 @@ const ReportsScreen = () => {
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
-      <View className={`pb-3 ${LAYOUT.screenX}`}>
+      <ToolBar>
         <PeriodBar
           label={labelOf(cursor, locale)}
           previousLabel={t('reports.previousPeriod')}
           nextLabel={t('reports.nextPeriod')}
-          onStep={(delta) => setCursor((current) => stepBy(current, delta))}
+          latest={atLatest(cursor)}
+          onStep={(delta) =>
+            setCursor((current) =>
+              delta > 0 && atLatest(current) ? current : stepBy(current, delta),
+            )
+          }
           onPress={() => setSettingsOpen(true)}
         />
-      </View>
+      </ToolBar>
 
       {loading ? (
         <View className="flex-1 items-center justify-center py-10">
