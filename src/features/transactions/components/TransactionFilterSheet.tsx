@@ -198,8 +198,12 @@ export const TransactionFilterSheet = ({
           <Button
             variant="outline"
             label={t('transactions.reset')}
-            disabled={count === 0}
-            onPress={() => onChange({ ...emptyFilter(), query: filter.query })}
+            style={{ opacity: count === 0 ? 0.4 : 1 }}
+            onPress={() => {
+              if (count === 0) return;
+
+              onChange({ ...emptyFilter(), query: filter.query });
+            }}
           />
         </View>
         <View className="flex-1">

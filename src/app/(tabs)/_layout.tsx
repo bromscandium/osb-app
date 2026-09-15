@@ -1,6 +1,6 @@
 import { TopTabs } from 'expo-router/js-top-tabs';
 import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -73,6 +73,8 @@ const Island = ({ folders }: { folders: readonly string[] }) => {
   );
 };
 
+let started = false;
+
 const TabsLayout = () => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -86,12 +88,11 @@ const TabsLayout = () => {
 
   const startNode = useNavigationStore((state) => state.startNode);
   const hydrated = useNavigationStore((state) => state.hydrated);
-  const started = useRef(false);
 
   useEffect(() => {
-    if (started.current || !hydrated) return;
+    if (started || !hydrated) return;
 
-    started.current = true;
+    started = true;
 
     if (startNode === 'assistant')
       useTabsStore.getState().jumpTo(ASSISTANT_NODE);
