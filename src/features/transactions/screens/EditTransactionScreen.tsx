@@ -43,6 +43,10 @@ import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
+import { ReceiptButton } from '@/features/ai/components/ReceiptButton';
+import type { ReceiptItem } from '@/features/ai/domain/receipt';
+import { attachPhoto } from '@/features/attachments/domain/store';
+import { Card } from '@/components/ui/Card';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
@@ -66,6 +70,9 @@ const EditTransactionScreen = () => {
   const watchBudgets = useBudgetWatch();
   const photos = useAttachments(id);
   const fillRef = useRef<((draft: EntryReply) => void) | null>(null);
+  const appendRef = useRef<((items: readonly ReceiptItem[]) => void) | null>(
+    null,
+  );
   const body = useRef<ScrollView | null>(null);
 
   const reachComposer = useCallback(() => {
@@ -286,6 +293,9 @@ const EditTransactionScreen = () => {
         bindFill={(run) => {
           fillRef.current = run;
         }}
+        bindAppend={(run) => {
+          appendRef.current = run;
+        }}
         below={
           <Stack gap="field">
             {photos.photos.length > 0 ? (
@@ -295,17 +305,35 @@ const EditTransactionScreen = () => {
               />
             ) : null}
 
-            {prefs.assistantButton ? (
-              <AssistantComposer
-                onFocus={reachComposer}
-                context={context}
-                past={past ?? []}
-                listensFirst={prefs.assistantVoiceFirst}
-                onFilled={(draft) => {
-                  fillRef.current?.(draft);
-                  if (prefs.assistantAutoSave) void submitRef.current?.();
-                }}
-              />
+            {prefs.assistantButton || prefs.receiptButton ? (
+              <Card>
+                <Stack gap="field">
+                  {prefs.assistantButton ? (
+                    <AssistantComposer
+                      onFocus={reachComposer}
+                      context={context}
+                      past={past ?? []}
+                      listensFirst={prefs.assistantVoiceFirst}
+                      onFilled={(draft) => {
+                        fillRef.current?.(draft);
+
+                        if (prefs.assistantAutoSave)
+                          void submitRef.current?.();
+                      }}
+                    />
+                  ) : null}
+
+                  {prefs.receiptButton ? (
+                    <ReceiptButton
+                      onRead={(receipt, uri) => {
+                        appendRef.current?.(receipt.items);
+
+                        if (prefs.receiptAttach) void attachPhoto(id, uri);
+                      }}
+                    />
+                  ) : null}
+                </Stack>
+              </Card>
             ) : null}
           </Stack>
         }

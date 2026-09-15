@@ -30,6 +30,7 @@ interface Props {
   error?: string;
   separate?: boolean;
   prices: readonly string[];
+  scanned?: readonly number[];
   onPrices: (prices: string[]) => void;
   suggestions: readonly Suggestion[];
   onChange: (value: string) => void;
@@ -42,6 +43,7 @@ export const TransactionItemField = ({
   error,
   separate = false,
   prices,
+  scanned = [],
   onPrices,
   suggestions,
   onChange,
@@ -145,6 +147,9 @@ export const TransactionItemField = ({
           <View className="flex-1">
             <Input
               value={item}
+              style={
+                scanned.includes(at) ? { borderColor: theme.primary } : undefined
+              }
               onChangeText={(text) => onChange(itemChanged(value, at, text))}
               onBlur={onBlur}
             />

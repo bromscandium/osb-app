@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { TransactionAmountFields } from './TransactionAmountFields';
 import { TransactionDetailFields } from './TransactionDetailFields';
-import { asItems, itemsIn, tidyItems } from '../domain/items';
+import { allItemsIn, asItems, itemsIn, tidyItems } from '../domain/items';
 import { pricesAsMicros } from '../domain/item-prices';
 import { TransactionItemField } from './TransactionItemField';
 import { useTranslation } from 'react-i18next';
@@ -51,6 +51,7 @@ import { transactionTypes, type TransactionType } from '@/lib/db';
 import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { sameParts, sameValues } from '@/features/transactions/domain/dirty';
 import type { EntryReply } from '@/features/ai/domain/entry';
+import type { ReceiptItem } from '@/features/ai/domain/receipt';
 import { rateBetween } from '@/features/rates/domain/api';
 import { asOneChange } from '@/lib/db/changes';
 import { Saving } from '@/components/feedback/Saving';
@@ -96,6 +97,7 @@ interface Props {
   onDirtyChange?: (dirty: boolean) => void;
   onSaved?: () => void;
   bindFill?: (fill: (draft: EntryReply) => void) => void;
+  bindAppend?: (append: (items: readonly ReceiptItem[]) => void) => void;
   below?: React.ReactNode;
   onSubmitSplit?: (
     values: ReturnType<typeof toTransactionValues>,
@@ -135,10 +137,12 @@ export const TransactionForm = ({
   bindSubmit,
   onDirtyChange,
   bindFill,
+  bindAppend,
 }: Props) => {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
 
+  const [scanned, setScanned] = useState<number[]>([]);
   const [split, setSplit] = useState(initialSplit);
   const [parts, setParts] = useState<SplitPart[]>(() => [
     ...(initialParts ?? [
@@ -405,6 +409,36 @@ export const TransactionForm = ({
 
   bindSubmit?.(submit);
 
+  bindAppend?.((items) => {
+    if (items.length === 0) return;
+
+    setForm((current) => {
+      const held = allItemsIn(current.itemsLine);
+      const prices = [...current.itemPrices];
+
+      while (prices.length < held.length) prices.push('');
+
+      for (const item of items) {
+        prices.push(item.amount === null ? '' : String(item.amount));
+      }
+
+      return {
+        ...current,
+        itemsLine: asItems([...held, ...items.map((one) => one.name)], ''),
+        itemPrices: prices,
+      };
+    });
+
+    setScanned((at) => {
+      const held = allItemsIn(form.itemsLine).length;
+
+      return [
+        ...at,
+        ...items.map((_, index) => held + index),
+      ];
+    });
+  });
+
   bindFill?.((draft) =>
     setForm((current) => ({
       ...current,
@@ -448,6 +482,7 @@ export const TransactionForm = ({
           <TransactionItemField
             value={form.itemsLine}
             prices={form.itemPrices}
+            scanned={scanned}
             onPrices={(itemPrices) => update('itemPrices', itemPrices)}
             error={errors.itemsLine}
             separate={prefs.separateItems}
