@@ -19,6 +19,7 @@ import m0014 from './0014_shallow_ironclad.sql';
 import m0015 from './0015_hesitant_maginty.sql';
 import m0016 from './0016_melodic_magneto.sql';
 import m0017 from './0017_early_paper_doll.sql';
+import m0018 from './0018_safe_tinkerer.sql';
 
   export default {
     journal,
@@ -40,7 +41,8 @@ m0013,
 m0014,
 m0015,
 m0016,
-m0017
+m0017,
+m0018
     }
   }
   

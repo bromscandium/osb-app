@@ -25,7 +25,7 @@ const draft = (
   baseRate: null,
   received: null,
   categoryId: 'category-1',
-  payeeName: null,
+  itemsLine: null,
   note: null,
   counted: true,
   negative: true,

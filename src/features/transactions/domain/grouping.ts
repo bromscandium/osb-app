@@ -15,7 +15,7 @@ export interface TransactionRow {
   categoryName: string | null;
   categoryIcon?: string | null;
   categoryColor?: string | null;
-  payeeName: string | null;
+  itemsLine: string | null;
 }
 
 export interface DaySection<Row extends TransactionRow = TransactionRow> {

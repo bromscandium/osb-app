@@ -69,7 +69,7 @@ export const matchesQuery = (
 
   const haystack = normalise(
     [
-      row.payeeName,
+      row.itemsLine,
       row.categoryName,
       row.accountName,
       row.note,

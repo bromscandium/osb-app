@@ -44,3 +44,6 @@ export const itemDropped = (value: string, at: number): string =>
     itemsIn(value).filter((_, index) => index !== at),
     typingIn(value),
   );
+
+export const tidyItems = (value: string): string =>
+  allItemsIn(value).join(SEPARATOR);

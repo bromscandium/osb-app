@@ -10,13 +10,21 @@ import {
   sql,
 } from 'drizzle-orm';
 
-import { accounts, categories, connections, db, transactions } from '@/lib/db';
+import {
+  accounts,
+  categories,
+  connections,
+  db,
+  transactionItems,
+  transactions,
+} from '@/lib/db';
 import { newId } from '@/lib/id';
 import { nowIso } from '@/lib/time';
 import type { ExternalTx } from '@/lib/providers/types';
 import type { AutoStatus } from '@/lib/db/schema/connections';
 import type { RateTable } from '@/features/rates/domain/api';
-import { heldAmounts, resolvePayee } from './transactions';
+import { heldAmounts } from './transactions';
+import { resolveItem, setTransactionItems } from './items';
 import { mccNames } from '@/lib/providers/mcc';
 import type { CategoryKind } from '@/lib/db/schema/categories';
 import { TWIN_WINDOW_MS } from '@/features/notifications/domain/twin';
@@ -287,17 +295,21 @@ const chargedRate = (entry: ExternalTx): number | null => {
 };
 
 const categoryFor = async (
-  payeeId: string | null,
+  itemId: string | null,
   entry: ExternalTx,
   kind: CategoryKind,
 ): Promise<string | null> => {
-  if (payeeId) {
+  if (itemId) {
     const [last] = await db
       .select({ id: transactions.categoryId })
       .from(transactions)
+      .innerJoin(
+        transactionItems,
+        eq(transactionItems.transactionId, transactions.id),
+      )
       .where(
         and(
-          eq(transactions.payeeId, payeeId),
+          eq(transactionItems.itemId, itemId),
           isNotNull(transactions.categoryId),
         ),
       )
@@ -378,7 +390,8 @@ export const recordExternal = async (
     }
 
     const kind = entry.amount < 0 ? ('expense' as const) : ('income' as const);
-    const payeeId = await resolvePayee(entry.merchant ?? entry.description);
+    const named = entry.merchant ?? entry.description;
+    const itemId = named ? await resolveItem(named) : null;
 
     const values = {
       type: kind,
@@ -387,7 +400,7 @@ export const recordExternal = async (
       occurredAt: entry.occurredAt,
       accountId,
       counterAccountId: null,
-      categoryId: await categoryFor(payeeId, entry, kind),
+      categoryId: await categoryFor(itemId, entry, kind),
       note: entry.comment ?? null,
       counted: true,
       rate: chargedRate(entry),
@@ -401,7 +414,6 @@ export const recordExternal = async (
         id: newId(),
         ...values,
         ...(await heldAmounts(values, table, baseCurrency)),
-        payeeId,
         pending: entry.pending === true,
         status: entry.pending ? 'draft' : writeAs,
         source: 'provider',
@@ -410,6 +422,9 @@ export const recordExternal = async (
       })
       .onConflictDoNothing()
       .returning({ id: transactions.id });
+
+    const kept = written[0]?.id;
+    if (kept) await setTransactionItems(kept, named ?? null);
 
     if (written.length > 0) outcome.written += 1;
     else outcome.skipped += 1;

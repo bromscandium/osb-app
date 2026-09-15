@@ -6,7 +6,7 @@ export interface SplitRow {
   categoryIcon?: string | null;
   categoryColor?: string | null;
   accountName?: string | null;
-  payeeName?: string | null;
+  itemsLine?: string | null;
   note?: string | null;
 }
 

@@ -255,7 +255,7 @@ const NewTransactionScreen = () => {
           accountId: prefill.accountId,
           counterAccountId: prefill.counterAccountId,
           categoryId: prefill.categoryId,
-          payeeName: prefill.payeeName,
+          itemsLine: prefill.itemsLine,
           note: prefill.note,
           counted: true,
           negative: defaultNegative(prefill.type ?? 'expense'),
@@ -263,10 +263,10 @@ const NewTransactionScreen = () => {
           baseRate: '',
           received: prefill.received,
         }}
-        onSubmitSplit={async (values, payeeName, parts, status) => {
+        onSubmitSplit={async (values, itemsLine, parts, status) => {
           const groupId = await createSplitTransaction(
             values,
-            payeeName,
+            itemsLine,
             parts.map((part) => ({
               categoryId: part.categoryId,
               accountId: part.accountId,
@@ -287,10 +287,10 @@ const NewTransactionScreen = () => {
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}
-        onSubmit={async (values, payeeName, status) => {
+        onSubmit={async (values, itemsLine, status) => {
           const id = await createTransaction(
             values,
-            payeeName,
+            itemsLine,
             useRatesStore.getState().table,
             baseCurrency,
             status,

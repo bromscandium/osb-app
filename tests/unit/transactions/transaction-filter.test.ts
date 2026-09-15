@@ -49,7 +49,7 @@ describe('matchesQuery', () => {
   it('does not fall over on null fields', () => {
     expect(
       matchesQuery(
-        row({ payeeName: null, categoryName: null, note: null }),
+        row({ itemsLine: null, categoryName: null, note: null }),
         'mono',
       ),
     ).toBe(true);

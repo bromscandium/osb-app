@@ -75,7 +75,7 @@ const onAccount = (row: CategoryRow, call: ToolCall): boolean =>
     .includes(call.account.toLocaleLowerCase());
 
 const haystack = (row: CategoryRow): string =>
-  [row.payeeName, row.categoryName, row.note]
+  [row.itemsLine, row.categoryName, row.note]
     .filter(Boolean)
     .join(' ')
     .toLocaleLowerCase();
@@ -98,7 +98,7 @@ const namesFor = (
   settings: ToolSettings,
 ): readonly string[] => {
   if (by === 'account') return [row.accountName ?? settings.uncategorised];
-  if (by === 'payee') return [row.payeeName ?? settings.uncategorised];
+  if (by === 'payee') return [row.itemsLine ?? settings.uncategorised];
   if (by === 'tag') {
     const tags = ledger.tags[row.id] ?? [];
 
@@ -121,7 +121,7 @@ const biggest = (
     .map((row) => ({
       id: row.id,
       when: row.occurredAt.slice(0, 10),
-      name: row.payeeName ?? row.categoryName ?? row.note ?? '—',
+      name: row.itemsLine ?? row.categoryName ?? row.note ?? '—',
       value: Math.abs(fromMicros(baseAmount(row, settings.baseCurrency))),
     }))
     .sort((one, other) => other.value - one.value)
@@ -167,7 +167,7 @@ const searched = (
 
   const found = matching.map((row) => ({
     when: row.occurredAt.slice(0, 10),
-    name: row.payeeName ?? row.categoryName ?? row.note ?? '—',
+    name: row.itemsLine ?? row.categoryName ?? row.note ?? '—',
     value: fromMicros(baseAmount(row, settings.baseCurrency)),
   }));
 

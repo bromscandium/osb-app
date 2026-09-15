@@ -5,6 +5,7 @@ import { accounts } from './accounts';
 import { attachments } from './attachments';
 import { budgets } from './budgets';
 import { categories } from './categories';
+import { items, transactionItems } from './items';
 import { payees } from './payees';
 import { tags } from './tags';
 import { transactionTags, transactions } from './transactions';
@@ -50,10 +51,29 @@ export const transactionsRelations = relations(
       fields: [transactions.payeeId],
       references: [payees.id],
     }),
+    items: many(transactionItems),
     attachments: many(attachments),
     tags: many(transactionTags),
   }),
 );
+
+export const transactionItemsRelations = relations(
+  transactionItems,
+  ({ one }) => ({
+    transaction: one(transactions, {
+      fields: [transactionItems.transactionId],
+      references: [transactions.id],
+    }),
+    item: one(items, {
+      fields: [transactionItems.itemId],
+      references: [items.id],
+    }),
+  }),
+);
+
+export const itemsRelations = relations(items, ({ many }) => ({
+  entries: many(transactionItems),
+}));
 
 export const transactionTagsRelations = relations(
   transactionTags,

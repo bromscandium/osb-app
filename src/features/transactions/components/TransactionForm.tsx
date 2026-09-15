@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { TransactionAmountFields } from './TransactionAmountFields';
 import { TransactionDetailFields } from './TransactionDetailFields';
-import { asItems, itemsIn } from '../domain/items';
+import { asItems, itemsIn, tidyItems } from '../domain/items';
 import { TransactionItemField } from './TransactionItemField';
 import { useTranslation } from 'react-i18next';
 import { Animated, View } from 'react-native';
@@ -64,7 +64,7 @@ export interface FormState {
   accountId: string | null;
   counterAccountId: string | null;
   categoryId: string | null;
-  payeeName: string;
+  itemsLine: string;
   note: string;
   counted: boolean;
   negative: boolean;
@@ -78,7 +78,7 @@ interface Props {
   initial: FormState;
   onSubmit: (
     values: ReturnType<typeof toTransactionValues>,
-    payeeName: string | null,
+    itemsLine: string | null,
     status: TransactionStatus,
   ) => Promise<void>;
   tagIds?: readonly string[];
@@ -97,7 +97,7 @@ interface Props {
   below?: React.ReactNode;
   onSubmitSplit?: (
     values: ReturnType<typeof toTransactionValues>,
-    payeeName: string | null,
+    itemsLine: string | null,
     parts: readonly SplitPart[],
     status: TransactionStatus,
   ) => Promise<void>;
@@ -213,15 +213,15 @@ export const TransactionForm = ({
   const prefs = useTransactionPrefs();
 
   const suggestions = useMemo(
-    () => (prefs.suggestItems ? suggestionsFor(form.payeeName, past) : []),
-    [prefs.suggestItems, form.payeeName, past],
+    () => (prefs.suggestItems ? suggestionsFor(form.itemsLine, past) : []),
+    [prefs.suggestItems, form.itemsLine, past],
   );
 
   const takeSuggestion = (suggestion: Suggestion) => {
     update(
-      'payeeName',
+      'itemsLine',
       prefs.separateItems
-        ? asItems(itemsIn(form.payeeName), suggestion.name)
+        ? asItems(itemsIn(form.itemsLine), suggestion.name)
         : suggestion.name,
     );
 
@@ -304,8 +304,8 @@ export const TransactionForm = ({
       return;
     }
 
-    if (!form.payeeName.trim()) {
-      setErrors({ payeeName: t('transactions.errors.item') });
+    if (!form.itemsLine.trim()) {
+      setErrors({ itemsLine: t('transactions.errors.item') });
       return;
     }
 
@@ -322,7 +322,7 @@ export const TransactionForm = ({
       accountId: held,
       counterAccountId: form.counterAccountId,
       categoryId: form.categoryId,
-      payeeName: form.payeeName || null,
+      itemsLine: tidyItems(form.itemsLine) || null,
       note: form.note || null,
       counted: form.counted,
       negative: form.negative,
@@ -365,7 +365,7 @@ export const TransactionForm = ({
         await asOneChange(() =>
           onSubmitSplit(
             values,
-            form.payeeName || null,
+            tidyItems(form.itemsLine) || null,
             chosen,
             asStatus ?? form.status,
           ),
@@ -383,7 +383,7 @@ export const TransactionForm = ({
 
     try {
       await asOneChange(() =>
-        onSubmit(values, form.payeeName || null, asStatus ?? form.status),
+        onSubmit(values, tidyItems(form.itemsLine) || null, asStatus ?? form.status),
       );
     } finally {
       setSaving(false);
@@ -413,7 +413,7 @@ export const TransactionForm = ({
       rate: draft.rate === null ? current.rate : String(draft.rate),
       received:
         draft.received === null ? current.received : String(draft.received),
-      payeeName: draft.payee ?? current.payeeName,
+      itemsLine: draft.payee ?? current.itemsLine,
       note: draft.note ?? current.note,
     })),
   );
@@ -438,12 +438,12 @@ export const TransactionForm = ({
       <Section>
         <Stack gap="field">
           <TransactionItemField
-            value={form.payeeName}
-            error={errors.payeeName}
+            value={form.itemsLine}
+            error={errors.itemsLine}
             separate={prefs.separateItems}
             suggestions={suggestions}
-            onChange={(value) => update('payeeName', value)}
-            onBlur={() => applyPayeeDefault(form.payeeName)}
+            onChange={(value) => update('itemsLine', value)}
+            onBlur={() => applyPayeeDefault(form.itemsLine)}
             onSuggestion={takeSuggestion}
           />
 

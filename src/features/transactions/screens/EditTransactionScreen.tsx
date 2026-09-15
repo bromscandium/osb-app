@@ -255,7 +255,7 @@ const EditTransactionScreen = () => {
           accountId: data.accountId,
           counterAccountId: data.counterAccountId,
           categoryId: data.categoryId,
-          payeeName: data.payeeName ?? '',
+          itemsLine: data.itemsLine ?? '',
           note: data.note ?? '',
           counted: data.counted,
           negative: data.amount < 0,
@@ -297,7 +297,7 @@ const EditTransactionScreen = () => {
             ) : null}
           </Stack>
         }
-        onSubmitSplit={async (values, payeeName, chosen, status) => {
+        onSubmitSplit={async (values, itemsLine, chosen, status) => {
           const rows = chosen.map((part) => ({
             categoryId: part.categoryId,
             accountId: part.accountId,
@@ -310,7 +310,7 @@ const EditTransactionScreen = () => {
             await replaceSplitTransaction(
               groupId,
               values,
-              payeeName,
+              itemsLine,
               rows,
               useRatesStore.getState().table,
               baseCurrency,
@@ -320,7 +320,7 @@ const EditTransactionScreen = () => {
             await splitIntoGroup(
               data.id,
               values,
-              payeeName,
+              itemsLine,
               rows,
               useRatesStore.getState().table,
               baseCurrency,
@@ -328,11 +328,11 @@ const EditTransactionScreen = () => {
 
           await watchBudgets();
         }}
-        onSubmit={async (values, payeeName, status) => {
+        onSubmit={async (values, itemsLine, status) => {
           await updateTransaction(
             data.id,
             values,
-            payeeName,
+            itemsLine,
             useRatesStore.getState().table,
             baseCurrency,
             status,

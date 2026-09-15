@@ -28,7 +28,7 @@ const row = (over: Record<string, unknown>) =>
     categoryIcon: null,
     categoryColor: null,
     accountName: 'Cash',
-    payeeName: null,
+    itemsLine: null,
     note: null,
     tagNames: [],
     ...over,
@@ -37,10 +37,10 @@ const row = (over: Record<string, unknown>) =>
 const ledger: Ledger = {
   capped: false,
   rows: [
-    row({ payeeName: 'Pizza Day', amount: toMicros(-12) }),
-    row({ payeeName: "Domino's", amount: toMicros(-25), note: 'pizza night' }),
+    row({ itemsLine: 'Pizza Day', amount: toMicros(-12) }),
+    row({ itemsLine: "Domino's", amount: toMicros(-25), note: 'pizza night' }),
     row({
-      payeeName: 'Silpo',
+      itemsLine: 'Silpo',
       categoryName: 'Groceries',
       amount: toMicros(-40),
     }),

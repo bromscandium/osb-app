@@ -14,7 +14,7 @@ export const searchableRow = Factory.define<SearchableRow>(({ sequence }) => ({
   note: null,
   accountName: 'Mono black',
   categoryName: 'Coffee',
-  payeeName: 'Aroma Kava',
+  itemsLine: 'Aroma Kava',
   accountId: 'account-1',
   categoryId: 'category-1',
   tagNames: [],

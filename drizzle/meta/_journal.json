@@ -127,6 +127,13 @@
       "when": 1787713227730,
       "tag": "0017_early_paper_doll",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1789442209369,
+      "tag": "0018_safe_tinkerer",
+      "breakpoints": true
     }
   ]
 }

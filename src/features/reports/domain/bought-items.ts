@@ -1,5 +1,8 @@
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
-import { allItemsIn } from '@/features/transactions/domain/items';
+import {
+  allItemsIn,
+  tidyItems,
+} from '@/features/transactions/domain/items';
 import { baseAmount } from '@/lib/money/base-amount';
 import { microsFromRaw, type Micros } from '@/lib/money';
 
@@ -21,7 +24,7 @@ export const boughtItems = (
   for (const row of rows) {
     if (row.type !== 'expense') continue;
 
-    const items = allItemsIn(row.payeeName ?? '');
+    const items = allItemsIn(row.itemsLine ?? '');
     if (items.length === 0) continue;
 
     const each = Number(baseAmount(row, baseCurrency)) / items.length;
@@ -89,6 +92,36 @@ export const taggedTotals = (
         total: microsFromRaw(held.total + each),
       });
     }
+  }
+
+  return [...totals.values()].sort((a, b) => a.total - b.total);
+};
+
+export const wholeLines = (
+  rows: readonly CategoryRow[],
+  baseCurrency: string,
+): ItemTotal[] => {
+  const totals = new Map<string, ItemTotal>();
+
+  for (const row of rows) {
+    if (row.type !== 'expense') continue;
+
+    const line = tidyItems(row.itemsLine ?? '');
+    if (line.length === 0) continue;
+
+    const key = folded(line);
+    const held = totals.get(key) ?? {
+      key,
+      name: line,
+      count: 0,
+      total: microsFromRaw(0),
+    };
+
+    totals.set(key, {
+      ...held,
+      count: held.count + 1,
+      total: microsFromRaw(held.total + Number(baseAmount(row, baseCurrency))),
+    });
   }
 
   return [...totals.values()].sort((a, b) => a.total - b.total);

@@ -118,7 +118,7 @@ export const exportCsv = async (
       currency: transactions.currency,
       accountName: accounts.name,
       categoryName: categories.name,
-      payeeName: payees.name,
+      itemsLine: payees.name,
       note: transactions.note,
     })
     .from(transactions)
@@ -134,7 +134,7 @@ export const exportCsv = async (
     account: row.accountName ?? '',
     counterAccount: '',
     category: row.categoryName ?? '',
-    payee: row.payeeName ?? '',
+    payee: row.itemsLine ?? '',
     note: row.note ?? '',
   }));
 

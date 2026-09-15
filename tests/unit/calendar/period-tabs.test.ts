@@ -174,7 +174,7 @@ const base = searchableRow.params({
   occurredAt: '2026-08-03T10:00:00.000Z',
   accountName: 'Cash',
   categoryName: null,
-  payeeName: null,
+  itemsLine: null,
   accountId: 'a',
   categoryId: null,
 });

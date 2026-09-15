@@ -7,6 +7,7 @@ import {
   itemChanged,
   itemDropped,
   itemsIn,
+  tidyItems,
   typingIn,
 } from '@/features/transactions/domain/items';
 
@@ -86,5 +87,21 @@ describe('a purchase written as one line', () => {
     expect(itemsIn(itemChanged('water, tomatoes, coffee', 0, ''))).toEqual([
       'tomatoes',
     ]);
+  });
+});
+
+describe('a line on its way into the ledger', () => {
+  it('drops the comma left hanging at the end', () => {
+    expect(tidyItems('water, coffee, ')).toBe('water, coffee');
+    expect(tidyItems('water,')).toBe('water');
+  });
+
+  it('tidies the spacing and the doubled commas with it', () => {
+    expect(tidyItems('water ,,  coffee ')).toBe('water, coffee');
+  });
+
+  it('leaves a clean line exactly as it was', () => {
+    expect(tidyItems('water, coffee')).toBe('water, coffee');
+    expect(tidyItems('')).toBe('');
   });
 });

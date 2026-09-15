@@ -8,7 +8,7 @@ import {
 
 const row = (over: Partial<PastTransaction> = {}): PastTransaction => ({
   id: 'one',
-  payeeName: 'Silpo',
+  itemsLine: 'Silpo',
   note: null,
   amount: -100,
   currency: 'UAH',
@@ -54,34 +54,34 @@ describe('suggesting an item that was written before', () => {
 
   it('puts a name that starts with what was typed above one that merely contains it', () => {
     const found = suggestionsFor('mono', [
-      row({ payeeName: 'Old Monobank fee' }),
-      row({ payeeName: 'Monobank' }),
+      row({ itemsLine: 'Old Monobank fee' }),
+      row({ itemsLine: 'Monobank' }),
     ]);
 
     expect(found[0]?.name).toBe('Monobank');
   });
 
   it('ignores a transaction with no name at all', () => {
-    expect(suggestionsFor('sil', [row({ payeeName: null })])).toEqual([]);
+    expect(suggestionsFor('sil', [row({ itemsLine: null })])).toEqual([]);
   });
 
   it('offers a list worth scrolling but not an endless one', () => {
     const many = Array.from({ length: 12 }, (_, at) =>
-      row({ payeeName: `Shop ${at}` }),
+      row({ itemsLine: `Shop ${at}` }),
     );
 
     expect(suggestionsFor('shop', many)).toHaveLength(12);
   });
 
   it('keeps offering a name that has been typed out in full', () => {
-    const [first] = suggestionsFor('atb', [row({ payeeName: 'ATB' })]);
+    const [first] = suggestionsFor('atb', [row({ itemsLine: 'ATB' })]);
 
     expect(first?.name).toBe('ATB');
   });
 
   it('holds every match, however many there are', () => {
     const crowd = Array.from({ length: 200 }, (_, at) =>
-      row({ payeeName: `Shop ${at}` }),
+      row({ itemsLine: `Shop ${at}` }),
     );
 
     expect(suggestionsFor('shop', crowd)).toHaveLength(200);

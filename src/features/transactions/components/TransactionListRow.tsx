@@ -90,7 +90,7 @@ const TransactionRowView = ({
         />
       ) : (
         <EntityBadge
-          name={row.categoryName ?? row.payeeName ?? row.accountName ?? '—'}
+          name={row.categoryName ?? row.itemsLine ?? row.accountName ?? '—'}
           icon={asIconName(row.categoryIcon ?? null)}
           color={
             pending === 'draft'
@@ -104,7 +104,7 @@ const TransactionRowView = ({
 
       <View className="flex-1 gap-0.5">
         <Text numberOfLines={1}>
-          {row.payeeName ??
+          {row.itemsLine ??
             row.categoryName ??
             row.note ??
             (isNamedByType(row.type)

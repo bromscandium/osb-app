@@ -11,6 +11,7 @@ import {
 import {
   boughtItems,
   taggedTotals,
+  wholeLines,
 } from '@/features/reports/domain/bought-items';
 import {
   budgetLines,
@@ -119,6 +120,10 @@ export const useReportData = (
       [rows, before, baseCurrency, t],
     ),
     items: useMemo(() => boughtItems(rows, baseCurrency), [rows, baseCurrency]),
+    purchases: useMemo(
+      () => wholeLines(rows, baseCurrency),
+      [rows, baseCurrency],
+    ),
     tagged: useMemo(
       () => taggedTotals(rows, tagLinks ?? [], baseCurrency),
       [rows, tagLinks, baseCurrency],

@@ -74,6 +74,7 @@ const ReportsScreen = () => {
     highlights,
     categories,
     items,
+    purchases,
     tagged,
     budgetLines,
     flow,
@@ -140,6 +141,17 @@ const ReportsScreen = () => {
         title="reports.spendingByItem"
         counter="reports.timesBought"
         icon="ShoppingBag"
+        baseCurrency={baseCurrency}
+        locale={locale}
+        onEntry={(name) => drillDown({ range, accountIds, query: name })}
+      />
+    ),
+    purchases: (
+      <TotalsPanel
+        entries={purchases}
+        title="settings.payees"
+        counter="tags.usage"
+        icon="Receipt"
         baseCurrency={baseCurrency}
         locale={locale}
         onEntry={(name) => drillDown({ range, accountIds, query: name })}

@@ -166,7 +166,7 @@ export const ChatPanel = () => {
         {
           id: row.id,
           type: row.type,
-          title: row.payeeName ?? row.categoryName ?? row.note ?? '—',
+          title: row.itemsLine ?? row.categoryName ?? row.note ?? '—',
           categoryName: row.categoryName,
           categoryIcon: row.categoryIcon,
           categoryColor: row.categoryColor,

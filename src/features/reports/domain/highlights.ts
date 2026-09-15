@@ -66,7 +66,7 @@ const largest = (
     .filter(isSpending)
     .map((row) => ({
       key: row.id,
-      name: row.payeeName ?? row.categoryName ?? row.note ?? unnamed,
+      name: row.itemsLine ?? row.categoryName ?? row.note ?? unnamed,
       icon: row.categoryIcon ?? null,
       color: row.categoryColor ?? null,
       total: baseAmount(row, baseCurrency),

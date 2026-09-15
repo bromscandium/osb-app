@@ -135,7 +135,7 @@ describe('groupByDay', () => {
       note: null,
       accountName: 'Cash',
       categoryName: null,
-      payeeName: null,
+      itemsLine: null,
     }) as Parameters<typeof groupByDay>[0][number];
 
   it('returns nothing for an empty list', () => {

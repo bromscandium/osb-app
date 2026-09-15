@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import {
   boughtItems,
   taggedTotals,
+  wholeLines,
 } from '@/features/reports/domain/bought-items';
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
 
@@ -20,13 +21,13 @@ const row = (over: Partial<CategoryRow> = {}): CategoryRow =>
     categoryId: 'category',
     accountName: 'Mono',
     categoryName: 'Food',
-    payeeName: null,
+    itemsLine: null,
     ...over,
   }) as CategoryRow;
 
 describe('what was bought', () => {
   it('splits a line into items and shares the amount between them', () => {
-    const totals = boughtItems([row({ payeeName: 'water, coffee' })], 'UAH');
+    const totals = boughtItems([row({ itemsLine: 'water, coffee' })], 'UAH');
 
     expect(totals.map((one) => one.name).sort()).toEqual(['coffee', 'water']);
     expect(Number(totals[0]?.total)).toBe(-50_000_000);
@@ -36,8 +37,8 @@ describe('what was bought', () => {
   it('counts the same item bought twice', () => {
     const totals = boughtItems(
       [
-        row({ id: 'a', payeeName: 'coffee' }),
-        row({ id: 'b', payeeName: 'Coffee' }),
+        row({ id: 'a', itemsLine: 'coffee' }),
+        row({ id: 'b', itemsLine: 'Coffee' }),
       ],
       'UAH',
     );
@@ -48,9 +49,9 @@ describe('what was bought', () => {
 
   it('leaves income and untitled rows out', () => {
     expect(
-      boughtItems([row({ type: 'income', payeeName: 'pay' })], 'UAH'),
+      boughtItems([row({ type: 'income', itemsLine: 'pay' })], 'UAH'),
     ).toHaveLength(0);
-    expect(boughtItems([row({ payeeName: null })], 'UAH')).toHaveLength(0);
+    expect(boughtItems([row({ itemsLine: null })], 'UAH')).toHaveLength(0);
   });
 });
 
@@ -71,5 +72,28 @@ describe('what was tagged', () => {
 
   it('holds its ground when a row carries no links at all', () => {
     expect(taggedTotals([row()], [], 'UAH')).toEqual([]);
+  });
+});
+
+describe('what a whole purchase was', () => {
+  it('keeps the line together instead of splitting it on commas', () => {
+    const totals = wholeLines([row({ itemsLine: 'water, coffee' })], 'UAH');
+
+    expect(totals).toHaveLength(1);
+    expect(totals[0]?.name).toBe('water, coffee');
+    expect(Number(totals[0]?.total)).toBe(-100_000_000);
+  });
+
+  it('counts the same basket bought again, spacing aside', () => {
+    const totals = wholeLines(
+      [
+        row({ id: 'a', itemsLine: 'water, coffee' }),
+        row({ id: 'b', itemsLine: 'water ,coffee,' }),
+      ],
+      'UAH',
+    );
+
+    expect(totals).toHaveLength(1);
+    expect(totals[0]?.count).toBe(2);
   });
 });

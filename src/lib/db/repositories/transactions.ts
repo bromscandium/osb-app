@@ -18,7 +18,6 @@ import {
   categories,
   connections,
   db,
-  payees,
   recurrences,
   transactions,
   type NewTransaction,
@@ -32,6 +31,7 @@ import { searchesByName } from '@/features/transactions/domain/filter';
 import type { TransactionValues } from '@/features/transactions/domain/draft';
 import { microsFromRaw, type Micros } from '@/lib/money';
 import { newId } from '@/lib/id';
+import { setTransactionItems } from '@/lib/db/repositories/items';
 import {
   frozenMoney,
   type FrozenMoney,
@@ -77,7 +77,16 @@ export const heldAmounts = async (
 
 const ON_ACCOUNT = eq(transactions.accountId, accounts.id);
 const ON_CATEGORY = eq(transactions.categoryId, categories.id);
-const ON_PAYEE = eq(transactions.payeeId, payees.id);
+const ITEMS_LINE = sql<string | null>`(
+  SELECT group_concat(name, ', ')
+  FROM (
+    SELECT i.name AS name
+    FROM transaction_items ti
+    JOIN items i ON i.id = ti.item_id
+    WHERE ti.transaction_id = ${transactions.id}
+    ORDER BY ti.sort_order
+  )
+)`;
 
 const SUMMARY_COLUMNS = {
   id: transactions.id,
@@ -94,7 +103,7 @@ const SUMMARY_COLUMNS = {
   categoryName: categories.name,
   categoryIcon: categories.icon,
   categoryColor: categories.color,
-  payeeName: payees.name,
+  itemsLine: ITEMS_LINE,
 };
 
 const LIST_COLUMNS = {
@@ -124,7 +133,6 @@ export const transactionPageQuery = ({ filter, limit, offset = 0 }: Page) =>
     .from(transactions)
     .leftJoin(accounts, ON_ACCOUNT)
     .leftJoin(categories, ON_CATEGORY)
-    .leftJoin(payees, ON_PAYEE)
     .where(filterWhere(filter))
     .orderBy(orderFor(filter))
     .limit(limit)
@@ -140,7 +148,6 @@ export const transactionCountQuery = (filter: TransactionFilter) => {
   return counted
     .leftJoin(accounts, ON_ACCOUNT)
     .leftJoin(categories, ON_CATEGORY)
-    .leftJoin(payees, ON_PAYEE)
     .where(filterWhere(filter));
 };
 
@@ -165,7 +172,6 @@ export const transactionSummaryQuery = (limit = SUGGESTION_DEPTH) =>
     .from(transactions)
     .leftJoin(accounts, ON_ACCOUNT)
     .leftJoin(categories, ON_CATEGORY)
-    .leftJoin(payees, ON_PAYEE)
     .where(COUNTED)
     .orderBy(desc(transactions.occurredAt))
     .limit(limit);
@@ -176,7 +182,6 @@ export const transactionsBetweenQuery = (from: string, to: string) =>
     .from(transactions)
     .leftJoin(accounts, ON_ACCOUNT)
     .leftJoin(categories, ON_CATEGORY)
-    .leftJoin(payees, ON_PAYEE)
     .where(and(between(transactions.occurredAt, from, to), IN_STATISTICS))
     .orderBy(desc(transactions.occurredAt));
 
@@ -219,7 +224,7 @@ export const transactionQuery = (id: string) =>
       accountId: transactions.accountId,
       counterAccountId: transactions.counterAccountId,
       categoryId: transactions.categoryId,
-      payeeName: payees.name,
+      itemsLine: ITEMS_LINE,
       status: transactions.status,
       source: transactions.source,
       externalId: transactions.externalId,
@@ -234,7 +239,6 @@ export const transactionQuery = (id: string) =>
       recurrenceFrequency: recurrences.frequency,
     })
     .from(transactions)
-    .leftJoin(payees, ON_PAYEE)
     .leftJoin(categories, ON_CATEGORY)
     .leftJoin(parentCategories, eq(categories.parentId, parentCategories.id))
     .leftJoin(connections, eq(transactions.connectionId, connections.id))
@@ -242,28 +246,9 @@ export const transactionQuery = (id: string) =>
     .where(eq(transactions.id, id))
     .limit(1);
 
-export const resolvePayee = async (
-  name: string | null,
-): Promise<string | null> => {
-  const trimmed = name?.trim();
-  if (!trimmed) return null;
-
-  const existing = await db
-    .select()
-    .from(payees)
-    .where(sql`lower(${payees.name}) = lower(${trimmed})`)
-    .limit(1);
-
-  if (existing[0]) return existing[0].id;
-
-  const id = newId();
-  await db.insert(payees).values({ id, name: trimmed });
-  return id;
-};
-
 export const createTransaction = async (
   values: TransactionValues,
-  payeeName: string | null,
+  itemsLine: string | null,
   table: RateTable | null,
   baseCurrency: string,
   status: TransactionStatus = 'accepted',
@@ -280,7 +265,6 @@ export const createTransaction = async (
     accountId: values.accountId,
     counterAccountId: values.counterAccountId,
     categoryId: values.categoryId,
-    payeeId: await resolvePayee(payeeName),
     note: values.note,
     counted: values.counted,
     status,
@@ -289,6 +273,8 @@ export const createTransaction = async (
   };
 
   await db.insert(transactions).values(row);
+  await setTransactionItems(id, itemsLine);
+
   return id;
 };
 
@@ -338,7 +324,7 @@ export interface SplitRow {
 
 export const createSplitTransaction = async (
   values: TransactionValues,
-  payeeName: string | null,
+  itemsLine: string | null,
   parts: readonly SplitRow[],
   table: RateTable | null,
   baseCurrency: string,
@@ -346,7 +332,6 @@ export const createSplitTransaction = async (
   group?: string,
 ): Promise<string> => {
   const splitGroupId = group ?? newId();
-  const payeeId = await resolvePayee(payeeName);
 
   const rows: NewTransaction[] = [];
   for (const part of parts) {
@@ -368,7 +353,6 @@ export const createSplitTransaction = async (
       accountId,
       counterAccountId: values.counterAccountId,
       categoryId: part.categoryId,
-      payeeId,
       note: part.note || values.note,
       counted: values.counted,
       status,
@@ -378,6 +362,10 @@ export const createSplitTransaction = async (
   }
 
   await db.insert(transactions).values(rows);
+
+  for (const part of rows) {
+    await setTransactionItems(part.id as string, itemsLine);
+  }
 
   return splitGroupId;
 };
@@ -407,7 +395,7 @@ export const splitGroupQuery = (groupId: string) =>
 export const replaceSplitTransaction = async (
   groupId: string,
   values: TransactionValues,
-  payeeName: string | null,
+  itemsLine: string | null,
   parts: readonly SplitRow[],
   table: RateTable | null,
   baseCurrency: string,
@@ -417,7 +405,7 @@ export const replaceSplitTransaction = async (
 
   return createSplitTransaction(
     values,
-    payeeName,
+    itemsLine,
     parts,
     table,
     baseCurrency,
@@ -429,20 +417,20 @@ export const replaceSplitTransaction = async (
 export const splitIntoGroup = async (
   id: string,
   values: TransactionValues,
-  payeeName: string | null,
+  itemsLine: string | null,
   parts: readonly SplitRow[],
   table: RateTable | null,
   baseCurrency: string,
 ): Promise<string> => {
   await db.delete(transactions).where(eq(transactions.id, id));
 
-  return createSplitTransaction(values, payeeName, parts, table, baseCurrency);
+  return createSplitTransaction(values, itemsLine, parts, table, baseCurrency);
 };
 
 export const updateTransaction = async (
   id: string,
   values: TransactionValues,
-  payeeName: string | null,
+  itemsLine: string | null,
   table: RateTable | null,
   baseCurrency: string,
   status: TransactionStatus = 'accepted',
@@ -458,12 +446,13 @@ export const updateTransaction = async (
       accountId: values.accountId,
       counterAccountId: values.counterAccountId,
       categoryId: values.categoryId,
-      payeeId: await resolvePayee(payeeName),
       note: values.note,
       counted: values.counted,
       status,
     })
     .where(eq(transactions.id, id));
+
+  await setTransactionItems(id, itemsLine);
 };
 
 export const deleteTransaction = async (id: string): Promise<void> => {

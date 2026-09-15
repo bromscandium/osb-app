@@ -12,7 +12,7 @@ export const draftSchema = z
     accountId: z.string().min(1),
     counterAccountId: z.string().nullable(),
     categoryId: z.string().nullable(),
-    payeeName: z.string().nullable(),
+    itemsLine: z.string().nullable(),
     note: z.string().nullable(),
     counted: z.boolean(),
     negative: z.boolean(),

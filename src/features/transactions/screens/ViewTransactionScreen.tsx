@@ -135,7 +135,7 @@ const ViewTransactionScreen = () => {
 
   const tagNames = (tagRows ?? []).map((entry) => entry.name).join(', ');
 
-  const bought = split ? [] : allItemsIn(row.payeeName ?? '');
+  const bought = split ? [] : allItemsIn(row.itemsLine ?? '');
 
   const accountCurrency =
     (accounts ?? []).find((account) => account.id === row.accountId)
