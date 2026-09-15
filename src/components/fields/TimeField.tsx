@@ -18,7 +18,6 @@ interface Props {
   locale: string;
   nowLabel: string;
   closeLabel: string;
-  saveLabel: string;
   onChange: (isoTimestamp: string) => void;
 }
 
@@ -35,7 +34,6 @@ export const TimeField = ({
   locale,
   nowLabel,
   closeLabel,
-  saveLabel,
   onChange,
 }: Props) => {
   const clock = useFormattingStore((state) => state.clock);
@@ -57,7 +55,9 @@ export const TimeField = ({
   const move = (hours: number, minutes: number) => {
     const next = new Date(chosen);
     next.setHours(hours, minutes, 0, 0);
+
     setDraft(next.toISOString());
+    onChange(next.toISOString());
   };
 
   const halfLabel = (afternoon: boolean) =>
@@ -169,15 +169,6 @@ export const TimeField = ({
             />
           </View>
 
-          <View className="flex-1">
-            <Button
-              label={saveLabel}
-              onPress={() => {
-                onChange(draft);
-                setOpen(false);
-              }}
-            />
-          </View>
         </View>
       </Overlay>
     </View>

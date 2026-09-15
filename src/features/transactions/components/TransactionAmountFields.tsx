@@ -82,7 +82,6 @@ export const TransactionAmountFields = ({
             value={form.occurredAt}
             locale={i18n.language}
             nowLabel={t('common.now')}
-            saveLabel={t('common.save')}
             closeLabel={t('common.close')}
             onChange={(value) => onChange('occurredAt', value)}
           />

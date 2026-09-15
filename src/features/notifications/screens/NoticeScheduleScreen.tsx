@@ -59,7 +59,6 @@ const NoticeScheduleScreen = () => {
                       locale={i18n.language}
                       nowLabel={t('common.now')}
                       closeLabel={t('common.close')}
-                      saveLabel={t('common.save')}
                       onChange={(iso) => {
                         const held = new Date(iso);
 

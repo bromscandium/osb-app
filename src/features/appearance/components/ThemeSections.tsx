@@ -68,7 +68,6 @@ export const ThemeSections = () => {
                   locale={i18n.language}
                   nowLabel={t('common.now')}
                   closeLabel={t('common.close')}
-                  saveLabel={t('common.save')}
                   onChange={(iso) =>
                     void setLightWindow(minutesOf(new Date(iso)), lightTo)
                   }
@@ -82,7 +81,6 @@ export const ThemeSections = () => {
                   locale={i18n.language}
                   nowLabel={t('common.now')}
                   closeLabel={t('common.close')}
-                  saveLabel={t('common.save')}
                   onChange={(iso) =>
                     void setLightWindow(lightFrom, minutesOf(new Date(iso)))
                   }
