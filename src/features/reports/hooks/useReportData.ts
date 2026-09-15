@@ -17,6 +17,7 @@ import {
   type BudgetSetting,
 } from '@/features/reports/domain/budget-report';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
+import { tagLinkQuery } from '@/lib/db/repositories/tag-links';
 import { highlightsOf } from '@/features/reports/domain/highlights';
 import type { DayRange } from '@/features/reports/domain/report-period';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -84,6 +85,11 @@ export const useReportData = (
     [accounts, accountId, baseCurrency, table],
   );
 
+  const { data: tagLinks } = useLiveData(
+    () => tagLinkQuery(),
+    ['transaction_tags', 'tags'],
+  );
+
   const { data: budgetRows } = useLiveData(
     () => budgetListQuery(),
     ['budgets', 'categories', 'accounts'],
@@ -128,8 +134,8 @@ export const useReportData = (
     ),
     items: useMemo(() => boughtItems(rows, baseCurrency), [rows, baseCurrency]),
     tagged: useMemo(
-      () => taggedTotals(rows, baseCurrency),
-      [rows, baseCurrency],
+      () => taggedTotals(rows, tagLinks ?? [], baseCurrency),
+      [rows, tagLinks, baseCurrency],
     ),
     budgetLines: useMemo(
       () =>

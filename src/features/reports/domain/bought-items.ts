@@ -46,19 +46,35 @@ export const boughtItems = (
   return [...totals.values()].sort((a, b) => a.total - b.total);
 };
 
+export interface TagLink {
+  transactionId: string;
+  name: string;
+}
+
 export const taggedTotals = (
   rows: readonly CategoryRow[],
+  links: readonly TagLink[],
   baseCurrency: string,
 ): ItemTotal[] => {
+  const byTransaction = new Map<string, string[]>();
+
+  for (const link of links) {
+    const held = byTransaction.get(link.transactionId) ?? [];
+    held.push(link.name);
+    byTransaction.set(link.transactionId, held);
+  }
+
   const totals = new Map<string, ItemTotal>();
 
   for (const row of rows) {
     if (row.type !== 'expense') continue;
-    if (row.tagNames.length === 0) continue;
 
-    const each = Number(baseAmount(row, baseCurrency)) / row.tagNames.length;
+    const names = byTransaction.get(row.id) ?? [];
+    if (names.length === 0) continue;
 
-    for (const tag of row.tagNames) {
+    const each = Number(baseAmount(row, baseCurrency)) / names.length;
+
+    for (const tag of names) {
       const key = folded(tag);
       const held = totals.get(key) ?? {
         key,
