@@ -186,7 +186,7 @@ const ViewTransactionScreen = () => {
     account: named(row.accountId),
     counterAccount: named(row.counterAccountId),
     category,
-    payee: bought.length > 0 ? bought.map((one) => one.name).join(', ') : null,
+    payee: null,
     tags: tagNames,
     when: dates(row.occurredAt, true),
     type: t(`transactions.type.${row.type}`),
