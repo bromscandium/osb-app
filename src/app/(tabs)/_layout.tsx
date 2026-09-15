@@ -25,6 +25,7 @@ import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences'
 import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
 import { useAppearanceStore } from '@/store/appearance';
 import { useTheme } from '@/lib/theme';
+import { warmQueries } from '@/lib/warm-queries';
 import { warmRoutes } from '@/lib/warm-routes';
 import { useNavigationStore } from '@/store/navigation';
 import { useTabsStore, type Position } from '@/store/tabs';
@@ -85,6 +86,7 @@ const TabsLayout = () => {
   useDueRecurrences();
 
   useEffect(warmRoutes, []);
+  useEffect(warmQueries, []);
 
   const startNode = useNavigationStore((state) => state.startNode);
   const hydrated = useNavigationStore((state) => state.hydrated);

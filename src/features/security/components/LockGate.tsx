@@ -56,24 +56,6 @@ export const LockGate = ({ children }: Props) => {
 
   if (settings === null) return null;
 
-  if (!locked)
-    return (
-      <View className="flex-1">
-        {children}
-
-        <Animated.View
-          pointerEvents="none"
-          className="absolute bottom-0 left-0 right-0 top-0 bg-background"
-          style={{
-            opacity: open.interpolate({
-              inputRange: [0, 1],
-              outputRange: [1, 0],
-            }),
-          }}
-        />
-      </View>
-    );
-
   const numeric = settings.kind === 'pin';
   const busy = share !== null;
 
@@ -104,8 +86,26 @@ export const LockGate = ({ children }: Props) => {
   };
 
   return (
-    <View className={`flex-1 bg-background ${LAYOUT.screenX}`}>
-      <View className="flex-1 items-center justify-center">
+    <View className="flex-1">
+      <View pointerEvents={locked ? 'none' : 'auto'} className="flex-1">
+        {children}
+      </View>
+
+      <Animated.View
+        pointerEvents="none"
+        className="absolute bottom-0 left-0 right-0 top-0 bg-background"
+        style={{
+          opacity: locked
+            ? 1
+            : open.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
+        }}
+      />
+
+      {!locked ? null : (
+        <View
+          className={`absolute bottom-0 left-0 right-0 top-0 bg-background ${LAYOUT.screenX}`}
+        >
+          <View className="flex-1 items-center justify-center">
         <Animated.View
           onLayout={() =>
             Animated.timing(reveal, {
@@ -163,9 +163,11 @@ export const LockGate = ({ children }: Props) => {
                 onPress={() => void tryBiometrics()}
               />
             ) : null}
+            </View>
+          </Animated.View>
           </View>
-        </Animated.View>
-      </View>
+        </View>
+      )}
     </View>
   );
 };
