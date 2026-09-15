@@ -25,3 +25,13 @@ export const pricedItems = (
     return Math.abs(b.amount) - Math.abs(a.amount);
   });
 };
+
+export const pricedTotal = (
+  lines: readonly BoughtItem[],
+): number | null => {
+  const priced = lines.filter((one) => one.amount !== null);
+
+  if (lines.length < 2 || priced.length === 0) return null;
+
+  return priced.reduce((sum, one) => sum + Math.abs(one.amount ?? 0), 0);
+};

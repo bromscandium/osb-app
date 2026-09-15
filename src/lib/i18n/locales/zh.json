@@ -154,7 +154,9 @@
       "ai": "助手",
       "import": "导入",
       "provider": "银行同步",
-      "recurring": "计划"
+      "recurring": "计划",
+      "receipt": "小票",
+      "notice": "通知"
     },
     "connection": "银行",
     "recurrence": "重复",
@@ -181,8 +183,13 @@
     "acceptChosen": "确认",
     "acceptedChosen": "草稿已确认",
     "separateItems": "逐项添加",
-    "addItem": "添加项目",
-    "itemsTitle": "项目"
+    "addItem": "添加商品",
+    "itemsTitle": "商品",
+    "itemsList": "清单",
+    "position": "商品",
+    "receiptTitle": "小票",
+    "receiptButton": "扫描小票",
+    "receiptAttach": "将照片保存在交易中"
   },
   "accounts": {
     "title": "账户",
@@ -265,6 +272,7 @@
     "emptyHint": "有了交易，报表就会出现。",
     "spendingByCategory": "按分类的支出",
     "spendingByItem": "按商品支出",
+    "spendingByList": "按清单支出",
     "cashFlow": "现金流",
     "netWorthOverTime": "净资产变化",
     "spentThisPeriod": "本期支出",
@@ -284,6 +292,7 @@
     "tabOverview": "概览",
     "tabCategories": "分类",
     "tabItems": "商品",
+    "tabLists": "清单",
     "tabFlow": "流水",
     "tabWorth": "资产",
     "period": "期间",

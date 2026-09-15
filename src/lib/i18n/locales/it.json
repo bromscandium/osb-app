@@ -154,7 +154,9 @@
       "ai": "Assistente",
       "import": "Importazione",
       "provider": "Sincronizzazione bancaria",
-      "recurring": "Pianificazione"
+      "recurring": "Pianificazione",
+      "receipt": "Scontrino",
+      "notice": "Notifica"
     },
     "connection": "Banca",
     "recurrence": "Si ripete",
@@ -185,8 +187,13 @@
     "acceptChosen": "Conferma",
     "acceptedChosen": "Bozze confermate",
     "separateItems": "Aggiungi le voci una alla volta",
-    "addItem": "Aggiungi la voce",
-    "itemsTitle": "Voci"
+    "addItem": "Aggiungi articolo",
+    "itemsTitle": "Articoli",
+    "itemsList": "Elenco",
+    "position": "Articolo",
+    "receiptTitle": "Scontrini",
+    "receiptButton": "Scansiona scontrino",
+    "receiptAttach": "Conserva la foto con la transazione"
   },
   "accounts": {
     "title": "Conti",
@@ -271,6 +278,7 @@
     "emptyHint": "I rapporti compaiono quando ci sono movimenti.",
     "spendingByCategory": "Spesa per categoria",
     "spendingByItem": "Spese per articolo",
+    "spendingByList": "Spese per elenco",
     "cashFlow": "Flusso di cassa",
     "netWorthOverTime": "Patrimonio netto nel tempo",
     "spentThisPeriod": "Speso nel periodo",
@@ -290,6 +298,7 @@
     "tabOverview": "Panoramica",
     "tabCategories": "Categorie",
     "tabItems": "Articoli",
+    "tabLists": "Elenchi",
     "tabFlow": "Flusso",
     "tabWorth": "Patrimonio",
     "period": "Periodo",

@@ -154,7 +154,9 @@
       "ai": "Помічник",
       "import": "Імпорт",
       "provider": "Синхронізація банку",
-      "recurring": "Розклад"
+      "recurring": "Розклад",
+      "receipt": "Чек",
+      "notice": "Сповіщення"
     },
     "connection": "Банк",
     "recurrence": "Повторюється",
@@ -187,8 +189,13 @@
     "acceptChosen": "Підтвердити",
     "acceptedChosen": "Чернетки підтверджено",
     "separateItems": "Додавати айтеми по одному",
-    "addItem": "Додати айтем",
-    "itemsTitle": "Айтеми"
+    "addItem": "Додати позицію",
+    "itemsTitle": "Позиції",
+    "itemsList": "Список",
+    "position": "Позиція",
+    "receiptTitle": "Чеки",
+    "receiptButton": "Сканувати чек",
+    "receiptAttach": "Зберігати фото в транзакції"
   },
   "accounts": {
     "title": "Рахунки",
@@ -274,6 +281,7 @@
     "emptyHint": "Звіти з'являться, коли будуть транзакції.",
     "spendingByCategory": "Витрати за категоріями",
     "spendingByItem": "Витрати за товарами",
+    "spendingByList": "Витрати за списками",
     "cashFlow": "Грошовий потік",
     "netWorthOverTime": "Чисті активи в часі",
     "spentThisPeriod": "Витрачено за період",
@@ -293,6 +301,7 @@
     "tabOverview": "Огляд",
     "tabCategories": "Категорії",
     "tabItems": "Товари",
+    "tabLists": "Списки",
     "tabFlow": "Потік",
     "tabWorth": "Активи",
     "period": "Період",

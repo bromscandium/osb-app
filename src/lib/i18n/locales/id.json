@@ -154,7 +154,9 @@
       "ai": "Asisten",
       "import": "Impor",
       "provider": "Sinkronisasi bank",
-      "recurring": "Jadwal"
+      "recurring": "Jadwal",
+      "receipt": "Struk",
+      "notice": "Notifikasi"
     },
     "connection": "Bank",
     "recurrence": "Berulang",
@@ -181,8 +183,13 @@
     "acceptChosen": "Terima",
     "acceptedChosen": "Draf diterima",
     "separateItems": "Tambahkan item satu per satu",
-    "addItem": "Tambah item",
-    "itemsTitle": "Item"
+    "addItem": "Tambah barang",
+    "itemsTitle": "Barang",
+    "itemsList": "Daftar",
+    "position": "Barang",
+    "receiptTitle": "Struk",
+    "receiptButton": "Pindai struk",
+    "receiptAttach": "Simpan foto bersama transaksi"
   },
   "accounts": {
     "title": "Akun",
@@ -265,6 +272,7 @@
     "emptyHint": "Laporan muncul begitu ada transaksi.",
     "spendingByCategory": "Pengeluaran per kategori",
     "spendingByItem": "Pengeluaran per barang",
+    "spendingByList": "Pengeluaran per daftar",
     "cashFlow": "Arus kas",
     "netWorthOverTime": "Kekayaan bersih dari waktu ke waktu",
     "spentThisPeriod": "Pengeluaran periode ini",
@@ -284,6 +292,7 @@
     "tabOverview": "Ringkasan",
     "tabCategories": "Kategori",
     "tabItems": "Barang",
+    "tabLists": "Daftar",
     "tabFlow": "Arus",
     "tabWorth": "Kekayaan",
     "period": "Periode",

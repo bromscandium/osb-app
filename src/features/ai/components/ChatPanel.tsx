@@ -861,7 +861,11 @@ export const ChatPanel = () => {
               multiline
               editable={ready}
               placeholder={t(ready ? 'ai.ask' : 'ai.needsKey')}
-              className={cn(!ready && 'border-transparent bg-muted opacity-60')}
+              className={cn(
+                'border-transparent bg-transparent px-0',
+                !ready && 'opacity-60',
+              )}
+              style={{ textAlignVertical: 'center' }}
               onChangeText={setSaid}
             />
           </View>

@@ -21,6 +21,7 @@ import { itemsForQuery } from '@/lib/db/repositories/items';
 import {
   NO_PRICE,
   pricedItems,
+  pricedTotal,
 } from '@/features/transactions/domain/priced-items';
 import {
   directionOf,
@@ -146,6 +147,7 @@ const ViewTransactionScreen = () => {
   const tagNames = (tagRows ?? []).map((entry) => entry.name).join(', ');
 
   const bought = split ? [] : pricedItems(lines ?? [], own);
+  const countedUp = pricedTotal(bought);
 
   const accountCurrency =
     (accounts ?? []).find((account) => account.id === row.accountId)
@@ -351,6 +353,16 @@ const ViewTransactionScreen = () => {
           <Card>
             <View className="gap-3">
               <Text variant="subheading">{t('settings.items')}</Text>
+
+              {countedUp === null ? null : (
+                <Text variant="caption">
+                  {`${formatUnsigned(microsFromRaw(countedUp), row.currency, {
+                    locale: i18n.language,
+                  })} / ${formatUnsigned(own, row.currency, {
+                    locale: i18n.language,
+                  })}`}
+                </Text>
+              )}
 
               {bought.map((item, at) => (
                 <View

@@ -154,7 +154,9 @@
       "ai": "Asystent",
       "import": "Import",
       "provider": "Synchronizacja banku",
-      "recurring": "Harmonogram"
+      "recurring": "Harmonogram",
+      "receipt": "Paragon",
+      "notice": "Powiadomienie"
     },
     "connection": "Bank",
     "recurrence": "Powtarza się",
@@ -188,7 +190,12 @@
     "acceptedChosen": "Wersje robocze zatwierdzone",
     "separateItems": "Dodawaj pozycje pojedynczo",
     "addItem": "Dodaj pozycję",
-    "itemsTitle": "Pozycje"
+    "itemsTitle": "Pozycje",
+    "itemsList": "Lista",
+    "position": "Pozycja",
+    "receiptTitle": "Paragony",
+    "receiptButton": "Zeskanuj paragon",
+    "receiptAttach": "Zachowaj zdjęcie przy transakcji"
   },
   "accounts": {
     "title": "Konta",
@@ -274,6 +281,7 @@
     "emptyHint": "Raporty pojawią się, gdy będą transakcje.",
     "spendingByCategory": "Wydatki według kategorii",
     "spendingByItem": "Wydatki według pozycji",
+    "spendingByList": "Wydatki według list",
     "cashFlow": "Przepływ gotówki",
     "netWorthOverTime": "Wartość netto w czasie",
     "spentThisPeriod": "Wydano w okresie",
@@ -293,6 +301,7 @@
     "tabOverview": "Przegląd",
     "tabCategories": "Kategorie",
     "tabItems": "Pozycje",
+    "tabLists": "Listy",
     "tabFlow": "Przepływ",
     "tabWorth": "Majątek",
     "period": "Okres",

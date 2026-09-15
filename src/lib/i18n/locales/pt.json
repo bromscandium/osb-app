@@ -154,7 +154,9 @@
       "ai": "Assistente",
       "import": "Importação",
       "provider": "Sincronização bancária",
-      "recurring": "Agendamento"
+      "recurring": "Agendamento",
+      "receipt": "Recibo",
+      "notice": "Notificação"
     },
     "connection": "Banco",
     "recurrence": "Repete",
@@ -186,7 +188,12 @@
     "acceptedChosen": "Rascunhos confirmados",
     "separateItems": "Adicionar itens um a um",
     "addItem": "Adicionar item",
-    "itemsTitle": "Itens"
+    "itemsTitle": "Itens",
+    "itemsList": "Lista",
+    "position": "Item",
+    "receiptTitle": "Recibos",
+    "receiptButton": "Digitalizar recibo",
+    "receiptAttach": "Guardar a foto com a transação"
   },
   "accounts": {
     "title": "Contas",
@@ -271,6 +278,7 @@
     "emptyHint": "Os relatórios aparecem assim que houver movimentos.",
     "spendingByCategory": "Despesa por categoria",
     "spendingByItem": "Gastos por item",
+    "spendingByList": "Gastos por lista",
     "cashFlow": "Fluxo de caixa",
     "netWorthOverTime": "Património líquido ao longo do tempo",
     "spentThisPeriod": "Gasto no período",
@@ -290,6 +298,7 @@
     "tabOverview": "Resumo",
     "tabCategories": "Categorias",
     "tabItems": "Itens",
+    "tabLists": "Listas",
     "tabFlow": "Fluxo",
     "tabWorth": "Património",
     "period": "Período",

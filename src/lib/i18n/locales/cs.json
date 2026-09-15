@@ -154,7 +154,9 @@
       "ai": "Asistent",
       "import": "Importovat",
       "provider": "Synchronizace banky",
-      "recurring": "Plán"
+      "recurring": "Plán",
+      "receipt": "Účtenka",
+      "notice": "Oznámení"
     },
     "connection": "Banka",
     "recurrence": "Opakuje se",
@@ -188,7 +190,12 @@
     "acceptedChosen": "Koncepty potvrzeny",
     "separateItems": "Přidávat položky po jedné",
     "addItem": "Přidat položku",
-    "itemsTitle": "Položky"
+    "itemsTitle": "Položky",
+    "itemsList": "Seznam",
+    "position": "Položka",
+    "receiptTitle": "Účtenky",
+    "receiptButton": "Naskenovat účtenku",
+    "receiptAttach": "Ponechat fotku u transakce"
   },
   "accounts": {
     "title": "Účty",
@@ -274,6 +281,7 @@
     "emptyHint": "Přehledy se objeví, jakmile budou transakce.",
     "spendingByCategory": "Výdaje podle kategorie",
     "spendingByItem": "Výdaje podle položek",
+    "spendingByList": "Výdaje podle seznamů",
     "cashFlow": "Tok peněz",
     "netWorthOverTime": "Čisté jmění v čase",
     "spentThisPeriod": "Výdaje za období",
@@ -293,6 +301,7 @@
     "tabOverview": "Přehled",
     "tabCategories": "Kategorie",
     "tabItems": "Položky",
+    "tabLists": "Seznamy",
     "tabFlow": "Tok",
     "tabWorth": "Majetek",
     "period": "Období",

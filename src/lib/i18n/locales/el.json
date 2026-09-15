@@ -154,7 +154,9 @@
       "ai": "Βοηθός",
       "import": "Εισαγωγή",
       "provider": "Συγχρονισμός τράπεζας",
-      "recurring": "Πρόγραμμα"
+      "recurring": "Πρόγραμμα",
+      "receipt": "Απόδειξη",
+      "notice": "Ειδοποίηση"
     },
     "connection": "Τράπεζα",
     "recurrence": "Επαναλαμβάνεται",
@@ -184,7 +186,12 @@
     "acceptedChosen": "Τα προσχέδια επιβεβαιώθηκαν",
     "separateItems": "Προσθήκη ειδών ένα προς ένα",
     "addItem": "Προσθήκη είδους",
-    "itemsTitle": "Είδη"
+    "itemsTitle": "Είδη",
+    "itemsList": "Λίστα",
+    "position": "Είδος",
+    "receiptTitle": "Αποδείξεις",
+    "receiptButton": "Σάρωση απόδειξης",
+    "receiptAttach": "Διατήρηση φωτογραφίας στη συναλλαγή"
   },
   "accounts": {
     "title": "Λογαριασμοί",
@@ -268,6 +275,7 @@
     "emptyHint": "Οι αναφορές εμφανίζονται μόλις υπάρξουν κινήσεις.",
     "spendingByCategory": "Δαπάνες ανά κατηγορία",
     "spendingByItem": "Δαπάνες ανά είδος",
+    "spendingByList": "Δαπάνες ανά λίστα",
     "cashFlow": "Ταμειακή ροή",
     "netWorthOverTime": "Καθαρή θέση στον χρόνο",
     "spentThisPeriod": "Δαπάνες περιόδου",
@@ -287,6 +295,7 @@
     "tabOverview": "Επισκόπηση",
     "tabCategories": "Κατηγορίες",
     "tabItems": "Είδη",
+    "tabLists": "Λίστες",
     "tabFlow": "Ροή",
     "tabWorth": "Περιουσία",
     "period": "Περίοδος",

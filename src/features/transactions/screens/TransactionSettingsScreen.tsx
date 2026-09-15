@@ -36,6 +36,22 @@ const TransactionSettingsScreen = () => {
           />
         </Section>
 
+        <Section title={t('transactions.receiptTitle')}>
+          <ToggleRow
+            label={t('transactions.receiptButton')}
+            value={prefs.receiptButton}
+            onValueChange={(value) => void change('receiptButton', value)}
+          />
+
+          {prefs.receiptButton ? (
+            <ToggleRow
+              label={t('transactions.receiptAttach')}
+              value={prefs.receiptAttach}
+              onValueChange={(value) => void change('receiptAttach', value)}
+            />
+          ) : null}
+        </Section>
+
         <Section title={t('transactions.itemsTitle')}>
           <ToggleRow
             label={t('transactions.separateItems')}

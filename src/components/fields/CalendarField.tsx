@@ -75,17 +75,13 @@ export const CalendarField = ({
         <View className={`flex-row pt-3 ${LAYOUT.inlineGap}`}>
           <View className="flex-1">
             <Button
-              variant="outline"
-              label={todayLabel}
-              onPress={() => pick(new Date())}
-            />
-          </View>
-          <View className="flex-1">
-            <Button
-              variant="ghost"
+              variant="destructive"
               label={closeLabel}
               onPress={() => setOpen(false)}
             />
+          </View>
+          <View className="flex-1">
+            <Button label={todayLabel} onPress={() => pick(new Date())} />
           </View>
         </View>
       </Overlay>

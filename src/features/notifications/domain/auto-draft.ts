@@ -100,6 +100,7 @@ export const draftFromNotices = async (now: Date): Promise<number> => {
       table,
       baseCurrency,
       'draft',
+      'notice',
     );
 
     seen.push({

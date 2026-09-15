@@ -48,7 +48,16 @@ export const Overlay = ({
   const share = anchor === 'bottom' ? BOTTOM_SHARE : CENTRED_SHARE;
   const standing = height * share - insets.top - insets.bottom;
 
-  const room = Animated.subtract(standing, keyboard);
+  const free = Animated.subtract(
+    height - insets.top - insets.bottom - SPACE.section,
+    keyboard,
+  );
+
+  const room = free.interpolate({
+    inputRange: [0, standing],
+    outputRange: [0, standing],
+    extrapolate: 'clamp',
+  });
 
   useEffect(() => {
     const animation = Animated.timing(progress, {

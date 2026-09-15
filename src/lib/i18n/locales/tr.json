@@ -154,7 +154,9 @@
       "ai": "Asistan",
       "import": "İçe aktarma",
       "provider": "Banka eşitleme",
-      "recurring": "Zamanlama"
+      "recurring": "Zamanlama",
+      "receipt": "Fiş",
+      "notice": "Bildirim"
     },
     "connection": "Banka",
     "recurrence": "Yineleme",
@@ -183,8 +185,13 @@
     "acceptChosen": "Onayla",
     "acceptedChosen": "Taslaklar onaylandı",
     "separateItems": "Kalemleri tek tek ekle",
-    "addItem": "Kalemi ekle",
-    "itemsTitle": "Kalemler"
+    "addItem": "Ürün ekle",
+    "itemsTitle": "Ürünler",
+    "itemsList": "Liste",
+    "position": "Ürün",
+    "receiptTitle": "Fişler",
+    "receiptButton": "Fiş tara",
+    "receiptAttach": "Fotoğrafı işlemle birlikte sakla"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -268,6 +275,7 @@
     "emptyHint": "İşlemler oldukça raporlar belirir.",
     "spendingByCategory": "Kategoriye göre harcama",
     "spendingByItem": "Ürüne göre harcama",
+    "spendingByList": "Listeye göre harcama",
     "cashFlow": "Nakit akışı",
     "netWorthOverTime": "Zaman içinde net varlık",
     "spentThisPeriod": "Bu dönemde harcanan",
@@ -287,6 +295,7 @@
     "tabOverview": "Genel bakış",
     "tabCategories": "Kategoriler",
     "tabItems": "Ürünler",
+    "tabLists": "Listeler",
     "tabFlow": "Akış",
     "tabWorth": "Varlık",
     "period": "Dönem",

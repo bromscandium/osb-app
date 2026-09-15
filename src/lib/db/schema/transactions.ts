@@ -34,6 +34,8 @@ export const transactionSources = [
   'import',
   'provider',
   'recurring',
+  'receipt',
+  'notice',
 ] as const;
 export type TransactionSource = (typeof transactionSources)[number];
 

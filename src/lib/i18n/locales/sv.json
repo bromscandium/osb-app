@@ -154,7 +154,9 @@
       "ai": "Assistent",
       "import": "Importera",
       "provider": "Banksynk",
-      "recurring": "Schema"
+      "recurring": "Schema",
+      "receipt": "Kvitto",
+      "notice": "Avisering"
     },
     "connection": "Bank",
     "recurrence": "Upprepas",
@@ -183,8 +185,13 @@
     "acceptChosen": "Bekräfta",
     "acceptedChosen": "Utkast bekräftade",
     "separateItems": "Lägg till poster en i taget",
-    "addItem": "Lägg till posten",
-    "itemsTitle": "Poster"
+    "addItem": "Lägg till vara",
+    "itemsTitle": "Varor",
+    "itemsList": "Lista",
+    "position": "Vara",
+    "receiptTitle": "Kvitton",
+    "receiptButton": "Skanna kvitto",
+    "receiptAttach": "Behåll fotot med transaktionen"
   },
   "accounts": {
     "title": "Konton",
@@ -268,6 +275,7 @@
     "emptyHint": "Rapporter dyker upp så snart det finns transaktioner.",
     "spendingByCategory": "Utgifter per kategori",
     "spendingByItem": "Utgifter per vara",
+    "spendingByList": "Utgifter per lista",
     "cashFlow": "Kassaflöde",
     "netWorthOverTime": "Nettoförmögenhet över tid",
     "spentThisPeriod": "Spenderat denna period",
@@ -287,6 +295,7 @@
     "tabOverview": "Översikt",
     "tabCategories": "Kategorier",
     "tabItems": "Varor",
+    "tabLists": "Listor",
     "tabFlow": "Flöde",
     "tabWorth": "Förmögenhet",
     "period": "Period",

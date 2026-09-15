@@ -154,7 +154,9 @@
       "ai": "アシスタント",
       "import": "インポート",
       "provider": "銀行同期",
-      "recurring": "スケジュール"
+      "recurring": "スケジュール",
+      "receipt": "レシート",
+      "notice": "通知"
     },
     "connection": "銀行",
     "recurrence": "繰り返し",
@@ -181,8 +183,13 @@
     "acceptChosen": "確定",
     "acceptedChosen": "下書きを確定しました",
     "separateItems": "項目を 1 つずつ追加",
-    "addItem": "項目を追加",
-    "itemsTitle": "項目"
+    "addItem": "品目を追加",
+    "itemsTitle": "品目",
+    "itemsList": "リスト",
+    "position": "品目",
+    "receiptTitle": "レシート",
+    "receiptButton": "レシートを読み取る",
+    "receiptAttach": "写真を取引と一緒に保存"
   },
   "accounts": {
     "title": "口座",
@@ -265,6 +272,7 @@
     "emptyHint": "取引ができるとレポートが出ます。",
     "spendingByCategory": "カテゴリ別の支出",
     "spendingByItem": "品目別の支出",
+    "spendingByList": "リスト別の支出",
     "cashFlow": "資金の流れ",
     "netWorthOverTime": "純資産の推移",
     "spentThisPeriod": "この期間の支出",
@@ -284,6 +292,7 @@
     "tabOverview": "概要",
     "tabCategories": "カテゴリ",
     "tabItems": "品目",
+    "tabLists": "リスト",
     "tabFlow": "収支",
     "tabWorth": "資産",
     "period": "期間",

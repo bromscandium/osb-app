@@ -154,7 +154,9 @@
       "ai": "Asistent",
       "import": "Import",
       "provider": "Sincronizare bancară",
-      "recurring": "Programare"
+      "recurring": "Programare",
+      "receipt": "Bon",
+      "notice": "Notificare"
     },
     "connection": "Bancă",
     "recurrence": "Se repetă",
@@ -185,8 +187,13 @@
     "acceptChosen": "Confirmă",
     "acceptedChosen": "Ciorne confirmate",
     "separateItems": "Adaugă articolele pe rând",
-    "addItem": "Adaugă articolul",
-    "itemsTitle": "Articole"
+    "addItem": "Adaugă articol",
+    "itemsTitle": "Articole",
+    "itemsList": "Listă",
+    "position": "Articol",
+    "receiptTitle": "Bonuri",
+    "receiptButton": "Scanează bonul",
+    "receiptAttach": "Păstrează fotografia cu tranzacția"
   },
   "accounts": {
     "title": "Conturi",
@@ -271,6 +278,7 @@
     "emptyHint": "Rapoartele apar de îndată ce există tranzacții.",
     "spendingByCategory": "Cheltuieli pe categorii",
     "spendingByItem": "Cheltuieli pe articol",
+    "spendingByList": "Cheltuieli pe listă",
     "cashFlow": "Flux de numerar",
     "netWorthOverTime": "Averea netă în timp",
     "spentThisPeriod": "Cheltuit în perioadă",
@@ -290,6 +298,7 @@
     "tabOverview": "Prezentare",
     "tabCategories": "Categorii",
     "tabItems": "Articole",
+    "tabLists": "Liste",
     "tabFlow": "Flux",
     "tabWorth": "Avere",
     "period": "Perioadă",

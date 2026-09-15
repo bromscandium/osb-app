@@ -154,7 +154,9 @@
       "ai": "Assistant",
       "import": "Importer",
       "provider": "Synchronisation bancaire",
-      "recurring": "Planification"
+      "recurring": "Planification",
+      "receipt": "Reçu",
+      "notice": "Avis"
     },
     "connection": "Banque",
     "recurrence": "Répétition",
@@ -185,8 +187,13 @@
     "acceptChosen": "Confirmer",
     "acceptedChosen": "Brouillons confirmés",
     "separateItems": "Ajouter les articles un par un",
-    "addItem": "Ajouter l’article",
-    "itemsTitle": "Articles"
+    "addItem": "Ajouter un article",
+    "itemsTitle": "Articles",
+    "itemsList": "Liste",
+    "position": "Article",
+    "receiptTitle": "Reçus",
+    "receiptButton": "Scanner un reçu",
+    "receiptAttach": "Garder la photo avec la transaction"
   },
   "accounts": {
     "title": "Comptes",
@@ -271,6 +278,7 @@
     "emptyHint": "Les rapports apparaissent dès qu’il y a des opérations.",
     "spendingByCategory": "Dépenses par catégorie",
     "spendingByItem": "Dépenses par article",
+    "spendingByList": "Dépenses par liste",
     "cashFlow": "Flux de trésorerie",
     "netWorthOverTime": "Patrimoine net dans le temps",
     "spentThisPeriod": "Dépensé sur la période",
@@ -290,6 +298,7 @@
     "tabOverview": "Aperçu",
     "tabCategories": "Catégories",
     "tabItems": "Articles",
+    "tabLists": "Listes",
     "tabFlow": "Flux",
     "tabWorth": "Patrimoine",
     "period": "Période",

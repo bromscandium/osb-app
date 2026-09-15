@@ -138,7 +138,7 @@ export const TransactionItemField = ({
 
   return (
     <View className="gap-2" style={{ zIndex: 20, elevation: 20 }}>
-      <Text variant="label">{t('transactions.item')}</Text>
+      <Text variant="label">{t('transactions.itemsList')}</Text>
 
       {held.map((item, at) => (
         <View key={`item-${String(at)}`} className="flex-row items-center gap-2">
@@ -170,7 +170,7 @@ export const TransactionItemField = ({
         <View className="flex-1">
           <Input
             value={typing}
-            placeholder={t('transactions.item')}
+            placeholder={t('transactions.position')}
             onChangeText={(text) => onChange(asItems(held, text))}
             onFocus={() => setFocused(true)}
             onBlur={() => {

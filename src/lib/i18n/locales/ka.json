@@ -154,7 +154,9 @@
       "ai": "ასისტენტი",
       "import": "იმპორტი",
       "provider": "ბანკის სინქრონიზაცია",
-      "recurring": "განრიგი"
+      "recurring": "განრიგი",
+      "receipt": "ქვითარი",
+      "notice": "შეტყობინება"
     },
     "connection": "ბანკი",
     "recurrence": "მეორდება",
@@ -183,8 +185,13 @@
     "acceptChosen": "დადასტურება",
     "acceptedChosen": "მონახაზები დადასტურდა",
     "separateItems": "ერთეულების სათითაოდ დამატება",
-    "addItem": "ერთეულის დამატება",
-    "itemsTitle": "ერთეულები"
+    "addItem": "ნივთის დამატება",
+    "itemsTitle": "ნივთები",
+    "itemsList": "სია",
+    "position": "ნივთი",
+    "receiptTitle": "ქვითრები",
+    "receiptButton": "ქვითრის სკანირება",
+    "receiptAttach": "ფოტოს შენახვა ტრანზაქციასთან"
   },
   "accounts": {
     "title": "ანგარიშები",
@@ -268,6 +275,7 @@
     "emptyHint": "ანგარიშგება გამოჩნდება, როცა ტრანზაქციები გექნებათ.",
     "spendingByCategory": "ხარჯი კატეგორიების მიხედვით",
     "spendingByItem": "ხარჯები ნივთების მიხედვით",
+    "spendingByList": "ხარჯები სიების მიხედვით",
     "cashFlow": "ფულადი ნაკადი",
     "netWorthOverTime": "წმინდა აქტივები დროში",
     "spentThisPeriod": "დაიხარჯა პერიოდში",
@@ -287,6 +295,7 @@
     "tabOverview": "მიმოხილვა",
     "tabCategories": "კატეგორიები",
     "tabItems": "ნივთები",
+    "tabLists": "სიები",
     "tabFlow": "ნაკადი",
     "tabWorth": "აქტივები",
     "period": "პერიოდი",

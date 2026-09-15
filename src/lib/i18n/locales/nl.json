@@ -154,7 +154,9 @@
       "ai": "Assistent",
       "import": "Importeren",
       "provider": "Banksynchronisatie",
-      "recurring": "Planning"
+      "recurring": "Planning",
+      "receipt": "Bon",
+      "notice": "Melding"
     },
     "connection": "Bank",
     "recurrence": "Herhaling",
@@ -183,8 +185,13 @@
     "acceptChosen": "Bevestigen",
     "acceptedChosen": "Concepten bevestigd",
     "separateItems": "Items één voor één toevoegen",
-    "addItem": "Item toevoegen",
-    "itemsTitle": "Artikelen"
+    "addItem": "Artikel toevoegen",
+    "itemsTitle": "Artikelen",
+    "itemsList": "Lijst",
+    "position": "Artikel",
+    "receiptTitle": "Bonnen",
+    "receiptButton": "Bon scannen",
+    "receiptAttach": "Foto bij de transactie bewaren"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -268,6 +275,7 @@
     "emptyHint": "Rapporten verschijnen zodra er boekingen zijn.",
     "spendingByCategory": "Uitgaven per categorie",
     "spendingByItem": "Uitgaven per artikel",
+    "spendingByList": "Uitgaven per lijst",
     "cashFlow": "Geldstroom",
     "netWorthOverTime": "Nettovermogen in de tijd",
     "spentThisPeriod": "Uitgegeven deze periode",
@@ -287,6 +295,7 @@
     "tabOverview": "Overzicht",
     "tabCategories": "Categorieën",
     "tabItems": "Artikelen",
+    "tabLists": "Lijsten",
     "tabFlow": "Stroom",
     "tabWorth": "Vermogen",
     "period": "Periode",

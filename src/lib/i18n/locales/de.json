@@ -154,7 +154,9 @@
       "ai": "Assistent",
       "import": "Import",
       "provider": "Bankabgleich",
-      "recurring": "Zeitplan"
+      "recurring": "Zeitplan",
+      "receipt": "Beleg",
+      "notice": "Benachrichtigung"
     },
     "connection": "Bank",
     "recurrence": "Wiederholung",
@@ -183,8 +185,13 @@
     "acceptChosen": "Bestätigen",
     "acceptedChosen": "Entwürfe bestätigt",
     "separateItems": "Posten einzeln hinzufügen",
-    "addItem": "Posten hinzufügen",
-    "itemsTitle": "Posten"
+    "addItem": "Artikel hinzufügen",
+    "itemsTitle": "Artikel",
+    "itemsList": "Liste",
+    "position": "Artikel",
+    "receiptTitle": "Belege",
+    "receiptButton": "Beleg scannen",
+    "receiptAttach": "Foto bei der Buchung behalten"
   },
   "accounts": {
     "title": "Konten",
@@ -268,6 +275,7 @@
     "emptyHint": "Berichte erscheinen, sobald es Buchungen gibt.",
     "spendingByCategory": "Ausgaben nach Kategorie",
     "spendingByItem": "Ausgaben nach Artikel",
+    "spendingByList": "Ausgaben nach Liste",
     "cashFlow": "Geldfluss",
     "netWorthOverTime": "Reinvermögen im Zeitverlauf",
     "spentThisPeriod": "Ausgaben im Zeitraum",
@@ -287,6 +295,7 @@
     "tabOverview": "Überblick",
     "tabCategories": "Kategorien",
     "tabItems": "Artikel",
+    "tabLists": "Listen",
     "tabFlow": "Fluss",
     "tabWorth": "Vermögen",
     "period": "Zeitraum",

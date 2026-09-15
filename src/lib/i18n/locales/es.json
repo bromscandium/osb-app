@@ -154,7 +154,9 @@
       "ai": "Asistente",
       "import": "Importación",
       "provider": "Sincronización bancaria",
-      "recurring": "Programación"
+      "recurring": "Programación",
+      "receipt": "Recibo",
+      "notice": "Notificación"
     },
     "connection": "Banco",
     "recurrence": "Se repite",
@@ -186,7 +188,12 @@
     "acceptedChosen": "Borradores confirmados",
     "separateItems": "Añadir artículos uno a uno",
     "addItem": "Añadir artículo",
-    "itemsTitle": "Artículos"
+    "itemsTitle": "Artículos",
+    "itemsList": "Lista",
+    "position": "Artículo",
+    "receiptTitle": "Recibos",
+    "receiptButton": "Escanear recibo",
+    "receiptAttach": "Guardar la foto con la transacción"
   },
   "accounts": {
     "title": "Cuentas",
@@ -271,6 +278,7 @@
     "emptyHint": "Los informes aparecen cuando haya movimientos.",
     "spendingByCategory": "Gasto por categoría",
     "spendingByItem": "Gastos por artículo",
+    "spendingByList": "Gastos por lista",
     "cashFlow": "Flujo de caja",
     "netWorthOverTime": "Patrimonio neto en el tiempo",
     "spentThisPeriod": "Gastado en el periodo",
@@ -290,6 +298,7 @@
     "tabOverview": "Resumen",
     "tabCategories": "Categorías",
     "tabItems": "Artículos",
+    "tabLists": "Listas",
     "tabFlow": "Flujo",
     "tabWorth": "Patrimonio",
     "period": "Periodo",

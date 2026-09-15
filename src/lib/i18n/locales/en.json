@@ -154,7 +154,9 @@
       "ai": "Assistant",
       "import": "Import",
       "provider": "Bank sync",
-      "recurring": "Schedule"
+      "recurring": "Schedule",
+      "receipt": "Receipt",
+      "notice": "Notification"
     },
     "connection": "Bank",
     "recurrence": "Repeats",
@@ -183,8 +185,13 @@
     "acceptChosen": "Accept",
     "acceptedChosen": "Drafts accepted",
     "separateItems": "Add items one by one",
-    "addItem": "Add the item",
-    "itemsTitle": "Items"
+    "addItem": "Add an item",
+    "itemsTitle": "Items",
+    "itemsList": "List",
+    "position": "Item",
+    "receiptTitle": "Receipts",
+    "receiptButton": "Scan a receipt",
+    "receiptAttach": "Keep the photo with the transaction"
   },
   "accounts": {
     "title": "Accounts",
@@ -268,6 +275,7 @@
     "emptyHint": "Reports appear once you have transactions.",
     "spendingByCategory": "Spending by category",
     "spendingByItem": "Spending by item",
+    "spendingByList": "Spending by list",
     "cashFlow": "Cash flow",
     "netWorthOverTime": "Net worth over time",
     "spentThisPeriod": "Spent this period",
@@ -287,6 +295,7 @@
     "tabOverview": "Overview",
     "tabCategories": "Categories",
     "tabItems": "Items",
+    "tabLists": "Lists",
     "tabFlow": "Flow",
     "tabWorth": "Worth",
     "period": "Period",

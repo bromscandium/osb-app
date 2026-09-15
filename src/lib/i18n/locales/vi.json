@@ -154,7 +154,9 @@
       "ai": "Trợ lý",
       "import": "Nhập",
       "provider": "Đồng bộ ngân hàng",
-      "recurring": "Lịch trình"
+      "recurring": "Lịch trình",
+      "receipt": "Hóa đơn",
+      "notice": "Thông báo"
     },
     "connection": "Ngân hàng",
     "recurrence": "Lặp lại",
@@ -181,8 +183,13 @@
     "acceptChosen": "Xác nhận",
     "acceptedChosen": "Đã xác nhận bản nháp",
     "separateItems": "Thêm từng mục một",
-    "addItem": "Thêm mục",
-    "itemsTitle": "Mục"
+    "addItem": "Thêm mặt hàng",
+    "itemsTitle": "Mặt hàng",
+    "itemsList": "Danh sách",
+    "position": "Mặt hàng",
+    "receiptTitle": "Hóa đơn",
+    "receiptButton": "Quét hóa đơn",
+    "receiptAttach": "Giữ ảnh cùng giao dịch"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -265,6 +272,7 @@
     "emptyHint": "Báo cáo sẽ hiện ra khi đã có giao dịch.",
     "spendingByCategory": "Chi tiêu theo hạng mục",
     "spendingByItem": "Chi tiêu theo mặt hàng",
+    "spendingByList": "Chi tiêu theo danh sách",
     "cashFlow": "Dòng tiền",
     "netWorthOverTime": "Giá trị ròng theo thời gian",
     "spentThisPeriod": "Chi trong kỳ này",
@@ -284,6 +292,7 @@
     "tabOverview": "Tổng quan",
     "tabCategories": "Danh mục",
     "tabItems": "Mặt hàng",
+    "tabLists": "Danh sách",
     "tabFlow": "Dòng tiền",
     "tabWorth": "Tài sản",
     "period": "Kỳ",

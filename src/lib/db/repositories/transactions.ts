@@ -22,7 +22,10 @@ import {
   transactions,
   type NewTransaction,
 } from '@/lib/db';
-import type { TransactionStatus } from '@/lib/db/schema/transactions';
+import type {
+  TransactionSource,
+  TransactionStatus,
+} from '@/lib/db/schema/transactions';
 import { nowIso } from '@/lib/time';
 import { transactionTags, tags } from '@/lib/db';
 import type { TransactionFilter } from '@/features/transactions/domain/filter';
@@ -252,6 +255,7 @@ export const createTransaction = async (
   table: RateTable | null,
   baseCurrency: string,
   status: TransactionStatus = 'accepted',
+  source: TransactionSource = 'manual',
 ): Promise<string> => {
   const id = newId();
 
@@ -268,7 +272,7 @@ export const createTransaction = async (
     note: values.note,
     counted: values.counted,
     status,
-    source: 'manual',
+    source,
     transferGroupId: values.type === 'transfer' ? newId() : null,
   };
 

@@ -154,7 +154,9 @@
       "ai": "Asszisztens",
       "import": "Importálás",
       "provider": "Banki szinkron",
-      "recurring": "Ütemezés"
+      "recurring": "Ütemezés",
+      "receipt": "Nyugta",
+      "notice": "Értesítés"
     },
     "connection": "Bank",
     "recurrence": "Ismétlődés",
@@ -184,7 +186,12 @@
     "acceptedChosen": "Piszkozatok megerősítve",
     "separateItems": "Tételek egyenkénti hozzáadása",
     "addItem": "Tétel hozzáadása",
-    "itemsTitle": "Tételek"
+    "itemsTitle": "Tételek",
+    "itemsList": "Lista",
+    "position": "Tétel",
+    "receiptTitle": "Nyugták",
+    "receiptButton": "Nyugta beolvasása",
+    "receiptAttach": "Fotó megtartása a tranzakcióval"
   },
   "accounts": {
     "title": "Számlák",
@@ -268,6 +275,7 @@
     "emptyHint": "A jelentések akkor jelennek meg, ha vannak tételek.",
     "spendingByCategory": "Kiadás kategóriánként",
     "spendingByItem": "Kiadások tételenként",
+    "spendingByList": "Kiadások listánként",
     "cashFlow": "Pénzáramlás",
     "netWorthOverTime": "Nettó vagyon az időben",
     "spentThisPeriod": "Az időszak kiadásai",
@@ -287,6 +295,7 @@
     "tabOverview": "Áttekintés",
     "tabCategories": "Kategóriák",
     "tabItems": "Tételek",
+    "tabLists": "Listák",
     "tabFlow": "Áramlás",
     "tabWorth": "Vagyon",
     "period": "Időszak",

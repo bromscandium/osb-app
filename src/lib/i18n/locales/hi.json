@@ -154,7 +154,9 @@
       "ai": "सहायक",
       "import": "आयात",
       "provider": "बैंक सिंक",
-      "recurring": "अनुसूची"
+      "recurring": "अनुसूची",
+      "receipt": "रसीद",
+      "notice": "सूचना"
     },
     "connection": "बैंक",
     "recurrence": "दोहराव",
@@ -184,7 +186,12 @@
     "acceptedChosen": "ड्राफ़्ट स्वीकार किए गए",
     "separateItems": "वस्तुएँ एक-एक करके जोड़ें",
     "addItem": "वस्तु जोड़ें",
-    "itemsTitle": "वस्तुएँ"
+    "itemsTitle": "वस्तुएँ",
+    "itemsList": "सूची",
+    "position": "वस्तु",
+    "receiptTitle": "रसीदें",
+    "receiptButton": "रसीद स्कैन करें",
+    "receiptAttach": "फ़ोटो लेनदेन के साथ रखें"
   },
   "accounts": {
     "title": "खाते",
@@ -268,6 +275,7 @@
     "emptyHint": "लेन-देन होते ही रिपोर्ट दिखने लगेंगी।",
     "spendingByCategory": "श्रेणी के हिसाब से खर्च",
     "spendingByItem": "वस्तु के अनुसार खर्च",
+    "spendingByList": "सूची के अनुसार खर्च",
     "cashFlow": "नकदी का प्रवाह",
     "netWorthOverTime": "समय के साथ कुल संपत्ति",
     "spentThisPeriod": "इस अवधि में खर्च",
@@ -287,6 +295,7 @@
     "tabOverview": "अवलोकन",
     "tabCategories": "श्रेणियाँ",
     "tabItems": "वस्तुएँ",
+    "tabLists": "सूचियाँ",
     "tabFlow": "प्रवाह",
     "tabWorth": "संपत्ति",
     "period": "अवधि",
