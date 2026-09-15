@@ -69,6 +69,7 @@ export const TransactionItemField = ({
         onFocus={() => setFocused(true)}
         onBlur={() => {
           setFocused(false);
+          if (canAdd) onChange(itemAdded(value));
           onBlur();
         }}
         returnKeyType={separate ? 'next' : undefined}
@@ -163,7 +164,7 @@ export const TransactionItemField = ({
               onChange(itemDropped(value, at));
               onPrices(priceDropped(prices, at));
             }}
-            className="h-11 w-11 items-center justify-center rounded-lg border border-border"
+            className="h-13 w-13 items-center justify-center rounded-lg border border-input"
           >
             <X size={16} strokeWidth={2.5} color={theme.mutedForeground} />
           </Press>

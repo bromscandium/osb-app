@@ -19,6 +19,10 @@ import { Text } from '@/components/ui/Text';
 import { detailsOf, rateLine } from '@/features/transactions/domain/details';
 import { itemsForQuery } from '@/lib/db/repositories/items';
 import {
+  NO_PRICE,
+  pricedItems,
+} from '@/features/transactions/domain/priced-items';
+import {
   directionOf,
   isNamedByType,
   SPLIT_ICON,
@@ -141,7 +145,7 @@ const ViewTransactionScreen = () => {
 
   const tagNames = (tagRows ?? []).map((entry) => entry.name).join(', ');
 
-  const bought = split ? [] : (lines ?? []);
+  const bought = split ? [] : pricedItems(lines ?? [], own);
 
   const accountCurrency =
     (accounts ?? []).find((account) => account.id === row.accountId)
@@ -346,27 +350,27 @@ const ViewTransactionScreen = () => {
         {bought.length > 0 ? (
           <Card>
             <View className="gap-3">
+              <Text variant="subheading">{t('settings.items')}</Text>
+
               {bought.map((item, at) => (
                 <View
                   key={`bought-${String(at)}`}
                   className="flex-row items-center gap-3"
                 >
                   <View
-                    className="h-1.5 w-1.5 rounded-full"
+                    className="h-2.5 w-2.5 rounded-full"
                     style={{ backgroundColor: theme.primary }}
                   />
                   <Text variant="label" className="flex-1">
                     {item.name}
                   </Text>
-                  {item.amount === null ? null : (
-                    <Text variant="caption">
-                      {formatUnsigned(
-                        microsFromRaw(item.amount),
-                        row.currency,
-                        { locale: i18n.language },
-                      )}
-                    </Text>
-                  )}
+                  <Text variant="label" tone={item.amount === null ? 'muted' : undefined}>
+                    {item.amount === null
+                      ? NO_PRICE
+                      : formatUnsigned(microsFromRaw(item.amount), row.currency, {
+                          locale: i18n.language,
+                        })}
+                  </Text>
                 </View>
               ))}
             </View>
