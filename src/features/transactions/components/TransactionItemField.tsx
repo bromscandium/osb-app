@@ -20,6 +20,7 @@ import {
   itemsIn,
   typingIn,
 } from '../domain/items';
+import { priceDropped, pricedAt } from '../domain/item-prices';
 import type { Suggestion } from '../domain/suggestions';
 
 const SUGGESTION_BOX_HEIGHT = 200;
@@ -28,6 +29,8 @@ interface Props {
   value: string;
   error?: string;
   separate?: boolean;
+  prices: readonly string[];
+  onPrices: (prices: string[]) => void;
   suggestions: readonly Suggestion[];
   onChange: (value: string) => void;
   onBlur: () => void;
@@ -38,6 +41,8 @@ export const TransactionItemField = ({
   value,
   error,
   separate = false,
+  prices,
+  onPrices,
   suggestions,
   onChange,
   onBlur,
@@ -141,10 +146,23 @@ export const TransactionItemField = ({
             />
           </View>
 
+          <View className="w-24">
+            <Input
+              value={prices[at] ?? ''}
+              placeholder={t('transactions.amount')}
+              keyboardType="decimal-pad"
+              onChangeText={(price) => onPrices(pricedAt(prices, at, price))}
+              onBlur={onBlur}
+            />
+          </View>
+
           <Press
             accessibilityRole="button"
             accessibilityLabel={`${item} · ${t('common.delete')}`}
-            onPress={() => onChange(itemDropped(value, at))}
+            onPress={() => {
+              onChange(itemDropped(value, at));
+              onPrices(priceDropped(prices, at));
+            }}
             className="h-11 w-11 items-center justify-center rounded-lg border border-border"
           >
             <X size={16} strokeWidth={2.5} color={theme.mutedForeground} />

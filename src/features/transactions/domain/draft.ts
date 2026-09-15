@@ -45,6 +45,7 @@ export interface TransactionValues {
   rate: number | null;
   baseRate: number | null;
   received: Micros | null;
+  itemPrices?: readonly (number | null)[];
 }
 
 export const defaultNegative = (type: TransactionType): boolean =>
@@ -78,6 +79,7 @@ export const toTransactionValues = (
     draft.type === 'transfer' && draft.received !== null
       ? toMicros(Math.abs(draft.received))
       : null,
+
 });
 
 export const requiresCategory = (type: TransactionType): boolean =>

@@ -256,6 +256,7 @@ const NewTransactionScreen = () => {
           counterAccountId: prefill.counterAccountId,
           categoryId: prefill.categoryId,
           itemsLine: prefill.itemsLine,
+          itemPrices: [],
           note: prefill.note,
           counted: true,
           negative: defaultNegative(prefill.type ?? 'expense'),

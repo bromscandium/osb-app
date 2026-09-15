@@ -30,6 +30,7 @@ import {
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
+import { itemsForQuery } from '@/lib/db/repositories/items';
 import { heldRow } from '@/features/transactions/domain/held-row';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
@@ -124,6 +125,12 @@ const EditTransactionScreen = () => {
     true,
     heldRow(id),
   );
+  const { data: lines } = useLiveData(
+    () => itemsForQuery([id]),
+    ['transaction_items', 'items'],
+    [id],
+  );
+
   const data = rows?.[0] ?? null;
   const groupId = data?.splitGroupId ?? null;
 
@@ -256,6 +263,11 @@ const EditTransactionScreen = () => {
           counterAccountId: data.counterAccountId,
           categoryId: data.categoryId,
           itemsLine: data.itemsLine ?? '',
+          itemPrices: (lines ?? []).map((line) =>
+            line.amount === null
+              ? ''
+              : String(fromMicros(microsFromRaw(line.amount))),
+          ),
           note: data.note ?? '',
           counted: data.counted,
           negative: data.amount < 0,

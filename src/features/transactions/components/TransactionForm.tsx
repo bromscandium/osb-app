@@ -4,6 +4,7 @@ import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { TransactionAmountFields } from './TransactionAmountFields';
 import { TransactionDetailFields } from './TransactionDetailFields';
 import { asItems, itemsIn, tidyItems } from '../domain/items';
+import { pricesAsMicros } from '../domain/item-prices';
 import { TransactionItemField } from './TransactionItemField';
 import { useTranslation } from 'react-i18next';
 import { Animated, View } from 'react-native';
@@ -65,6 +66,7 @@ export interface FormState {
   counterAccountId: string | null;
   categoryId: string | null;
   itemsLine: string;
+  itemPrices: string[];
   note: string;
   counted: boolean;
   negative: boolean;
@@ -344,7 +346,10 @@ export const TransactionForm = ({
       return;
     }
 
-    const values = toTransactionValues(parsed.data);
+    const values = {
+      ...toTransactionValues(parsed.data),
+      itemPrices: pricesAsMicros(form.itemPrices),
+    };
 
     if (splitting && onSubmitSplit) {
       const chosen = usableParts(parts);
@@ -439,6 +444,8 @@ export const TransactionForm = ({
         <Stack gap="field">
           <TransactionItemField
             value={form.itemsLine}
+            prices={form.itemPrices}
+            onPrices={(itemPrices) => update('itemPrices', itemPrices)}
             error={errors.itemsLine}
             separate={prefs.separateItems}
             suggestions={suggestions}

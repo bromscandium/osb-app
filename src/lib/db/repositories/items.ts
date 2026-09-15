@@ -181,6 +181,7 @@ export const resolveItem = async (name: string): Promise<string | null> => {
 export const setTransactionItems = async (
   transactionId: string,
   line: string | null,
+  prices: readonly (number | null)[] = [],
 ): Promise<void> => {
   await db
     .delete(transactionItems)
@@ -199,7 +200,13 @@ export const setTransactionItems = async (
 
     await db
       .insert(transactionItems)
-      .values({ id: newId(), transactionId, itemId, position });
+      .values({
+        id: newId(),
+        transactionId,
+        itemId,
+        amount: prices[position] ?? null,
+        position,
+      });
   }
 };
 

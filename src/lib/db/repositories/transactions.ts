@@ -273,7 +273,7 @@ export const createTransaction = async (
   };
 
   await db.insert(transactions).values(row);
-  await setTransactionItems(id, itemsLine);
+  await setTransactionItems(id, itemsLine, values.itemPrices);
 
   return id;
 };
@@ -364,7 +364,7 @@ export const createSplitTransaction = async (
   await db.insert(transactions).values(rows);
 
   for (const part of rows) {
-    await setTransactionItems(part.id as string, itemsLine);
+    await setTransactionItems(part.id as string, itemsLine, values.itemPrices);
   }
 
   return splitGroupId;
@@ -452,7 +452,7 @@ export const updateTransaction = async (
     })
     .where(eq(transactions.id, id));
 
-  await setTransactionItems(id, itemsLine);
+  await setTransactionItems(id, itemsLine, values.itemPrices);
 };
 
 export const deleteTransaction = async (id: string): Promise<void> => {
