@@ -692,7 +692,7 @@
     "about": "À propos",
     "version": "Version",
     "faq": "FAQ",
-    "payees": "Articles",
+    "items": "Articles",
     "recurring": "Récurrents",
     "cloud": "Nuage",
     "translationNotice": "Ces traductions ont été faites avec l’aide de l’IA. Si vous repérez une erreur, écrivez-nous.",
@@ -1047,7 +1047,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Nouvel article",
     "edit": "Modifier l’article",
     "name": "Nom",

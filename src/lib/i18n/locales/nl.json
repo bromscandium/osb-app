@@ -682,7 +682,7 @@
     "about": "Over",
     "version": "Versie",
     "faq": "Veelgestelde vragen",
-    "payees": "Artikelen",
+    "items": "Artikelen",
     "recurring": "Terugkerend",
     "cloud": "Cloud",
     "translationNotice": "Deze vertalingen zijn met hulp van AI gemaakt. Zie je een fout, schrijf ons dan.",
@@ -1036,7 +1036,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Nieuw artikel",
     "edit": "Artikel bewerken",
     "name": "Naam",

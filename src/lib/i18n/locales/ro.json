@@ -692,7 +692,7 @@
     "about": "Despre",
     "version": "Versiune",
     "faq": "Întrebări frecvente",
-    "payees": "Articole",
+    "items": "Articole",
     "recurring": "Recurente",
     "cloud": "Cloud",
     "translationNotice": "Aceste traduceri au fost făcute cu ajutorul inteligenței artificiale. Dacă observi o greșeală, scrie-ne.",
@@ -1047,7 +1047,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Articol nou",
     "edit": "Editează articolul",
     "name": "Nume",

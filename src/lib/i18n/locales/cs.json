@@ -702,7 +702,7 @@
     "about": "O aplikaci",
     "version": "Verze",
     "faq": "Časté dotazy",
-    "payees": "Položky",
+    "items": "Položky",
     "recurring": "Opakované",
     "cloud": "Cloud",
     "translationNotice": "Tyto překlady vznikly s pomocí umělé inteligence. Když si všimnete chyby, napište nám.",
@@ -1058,7 +1058,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Nová položka",
     "edit": "Upravit položku",
     "name": "Název",

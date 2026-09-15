@@ -672,7 +672,7 @@
     "about": "Giới thiệu",
     "version": "Phiên bản",
     "faq": "Câu hỏi thường gặp",
-    "payees": "Món hàng",
+    "items": "Món hàng",
     "recurring": "Định kỳ",
     "cloud": "Đám mây",
     "translationNotice": "Bản dịch này được làm với sự trợ giúp của AI. Nếu bạn thấy chỗ nào chưa đúng, xin hãy viết cho chúng tôi.",
@@ -1025,7 +1025,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Món hàng mới",
     "edit": "Sửa món hàng",
     "name": "Tên",

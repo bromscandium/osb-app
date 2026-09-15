@@ -672,7 +672,7 @@
     "about": "Tentang",
     "version": "Versi",
     "faq": "Tanya jawab",
-    "payees": "Barang",
+    "items": "Barang",
     "recurring": "Berulang",
     "cloud": "Awan",
     "translationNotice": "Terjemahan ini dibuat dengan bantuan AI. Jika Anda menemukan kekeliruan, silakan tulis kepada kami.",
@@ -1025,7 +1025,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Barang baru",
     "edit": "Ubah barang",
     "name": "Nama",

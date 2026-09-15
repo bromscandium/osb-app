@@ -60,7 +60,7 @@ describe('plural keys', () => {
       'budgets.daysLeft',
       'categories.childCount',
       'data.importSkipped',
-      'payees.usage',
+      'items.usage',
       'recurring.posted',
       'reports.timesBought',
       'security.errors.tooShort',

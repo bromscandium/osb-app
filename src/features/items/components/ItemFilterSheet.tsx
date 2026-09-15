@@ -10,28 +10,28 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { SECTION_KINDS } from '@/features/transactions/domain/kind-sections';
 import {
-  activePayeeFilterCount,
-  emptyPayeeFilter,
+  activeItemFilterCount,
+  emptyItemFilter,
   readAtLeast,
-  type PayeeFilter,
+  type ItemFilter,
 } from '../domain/filter';
-import { PAYEE_ORDER_LABELS, payeeOrders } from '../domain/order';
+import { ITEM_ORDER_LABELS, itemOrders } from '../domain/order';
 
 interface Props {
   visible: boolean;
-  filter: PayeeFilter;
-  onChange: (filter: PayeeFilter) => void;
+  filter: ItemFilter;
+  onChange: (filter: ItemFilter) => void;
   onClose: () => void;
 }
 
-export const PayeeFilterSheet = ({
+export const ItemFilterSheet = ({
   visible,
   filter,
   onChange,
   onClose,
 }: Props) => {
   const { t } = useTranslation();
-  const count = activePayeeFilterCount(filter);
+  const count = activeItemFilterCount(filter);
 
   return (
     <Overlay visible={visible} onClose={onClose}>
@@ -61,9 +61,9 @@ export const PayeeFilterSheet = ({
             <Segmented
               value={filter.order}
               onChange={(order) => onChange({ ...filter, order })}
-              options={payeeOrders.map((value) => ({
+              options={itemOrders.map((value) => ({
                 value,
-                label: t(PAYEE_ORDER_LABELS[value]),
+                label: t(ITEM_ORDER_LABELS[value]),
               }))}
             />
           </Stack>
@@ -83,7 +83,7 @@ export const PayeeFilterSheet = ({
           </Stack>
 
           <Field
-            label={t('payees.atLeast')}
+            label={t('items.atLeast')}
             keyboardType="numeric"
             value={filter.atLeast === 0 ? '' : String(filter.atLeast)}
             onChangeText={(typed) =>
@@ -99,7 +99,7 @@ export const PayeeFilterSheet = ({
             variant="outline"
             label={t('transactions.reset')}
             disabled={count === 0}
-            onPress={() => onChange(emptyPayeeFilter())}
+            onPress={() => onChange(emptyItemFilter())}
           />
         </View>
         <View className="flex-1">

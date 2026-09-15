@@ -23,7 +23,7 @@ export const reportTabList: ReportTabEntry[] = [
   { key: 'overview', titleKey: 'reports.tabOverview', icon: 'LayoutDashboard' },
   { key: 'categories', titleKey: 'reports.tabCategories', icon: 'ChartPie' },
   { key: 'items', titleKey: 'reports.tabItems', icon: 'ShoppingBag' },
-  { key: 'purchases', titleKey: 'settings.payees', icon: 'Receipt' },
+  { key: 'purchases', titleKey: 'settings.items', icon: 'Receipt' },
   { key: 'tags', titleKey: 'settings.tags', icon: 'Tags' },
   { key: 'budgets', titleKey: 'tabs.budgets', icon: 'Target' },
   { key: 'flow', titleKey: 'reports.tabFlow', icon: 'ArrowLeftRight' },

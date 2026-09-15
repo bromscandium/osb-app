@@ -9,15 +9,15 @@ import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { EntityFormActions } from '@/components/rows/EntityFormActions';
 import type { OptionSection } from '@/components/choice/OptionList';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
-import { NO_CATEGORY, type PayeeDraft } from '../domain/draft';
+import { NO_CATEGORY, type ItemDraft } from '../domain/draft';
 
 interface Props {
-  draft: PayeeDraft | null;
+  draft: ItemDraft | null;
   kind: CategoryKind;
   categorySections: readonly OptionSection<string>[];
   error: string;
   onKindChange: (kind: CategoryKind) => void;
-  onChange: (patch: Partial<PayeeDraft>) => void;
+  onChange: (patch: Partial<ItemDraft>) => void;
   onClose: () => void;
   onSubmit: () => void;
   onArchive: () => void;
@@ -25,7 +25,7 @@ interface Props {
   onDelete: () => void;
 }
 
-export const PayeeEditor = ({
+export const ItemEditor = ({
   draft,
   kind,
   categorySections,
@@ -45,14 +45,21 @@ export const PayeeEditor = ({
       {draft ? (
         <Stack gap="field">
           <OverlayTitle>
-            {draft.id ? t('payees.edit') : t('payees.new')}
+            {draft.id ? t('items.edit') : t('items.new')}
           </OverlayTitle>
 
           <Field
-            label={t('payees.name')}
+            label={t('items.name')}
             value={draft.name}
             autoFocus
             onChangeText={(name) => onChange({ name })}
+          />
+
+          <Field
+            label={t('transactions.amount')}
+            value={draft.amount}
+            keyboardType="decimal-pad"
+            onChangeText={(amount) => onChange({ amount })}
           />
 
           <Segmented
@@ -65,8 +72,8 @@ export const PayeeEditor = ({
           />
 
           <GridPickerField
-            label={t('payees.defaultCategory')}
-            placeholder={t('payees.noCategory')}
+            label={t('items.defaultCategory')}
+            placeholder={t('items.noCategory')}
             searchPlaceholder={t('common.search')}
             fallbackIcon="Shapes"
             sections={categorySections}

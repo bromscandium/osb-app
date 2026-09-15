@@ -672,7 +672,7 @@
     "about": "정보",
     "version": "버전",
     "faq": "자주 묻는 질문",
-    "payees": "품목",
+    "items": "품목",
     "recurring": "반복",
     "cloud": "클라우드",
     "translationNotice": "이 번역은 AI의 도움으로 만들었습니다. 어색한 부분을 보시면 저희에게 알려 주세요.",
@@ -1025,7 +1025,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "새 품목",
     "edit": "품목 수정",
     "name": "이름",

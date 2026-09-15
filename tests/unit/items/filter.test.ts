@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'bun:test';
 
 import {
-  activePayeeFilterCount,
-  emptyPayeeFilter,
+  activeItemFilterCount,
+  emptyItemFilter,
   MOST_AT_LEAST,
   readAtLeast,
-} from '@/features/payees/domain/filter';
+} from '@/features/items/domain/filter';
 
 describe('the item filter', () => {
   it('starts on expenses, most used first, counting nothing out', () => {
-    expect(emptyPayeeFilter()).toEqual({
+    expect(emptyItemFilter()).toEqual({
       order: 'most',
       kind: 'expense',
       atLeast: 0,
@@ -17,15 +17,15 @@ describe('the item filter', () => {
   });
 
   it('counts only what was moved off its default', () => {
-    const empty = emptyPayeeFilter();
+    const empty = emptyItemFilter();
 
-    expect(activePayeeFilterCount(empty)).toBe(0);
-    expect(activePayeeFilterCount({ ...empty, order: 'az' })).toBe(1);
+    expect(activeItemFilterCount(empty)).toBe(0);
+    expect(activeItemFilterCount({ ...empty, order: 'az' })).toBe(1);
     expect(
-      activePayeeFilterCount({ ...empty, order: 'az', kind: 'income' }),
+      activeItemFilterCount({ ...empty, order: 'az', kind: 'income' }),
     ).toBe(2);
     expect(
-      activePayeeFilterCount({
+      activeItemFilterCount({
         ...empty,
         order: 'az',
         kind: 'income',

@@ -682,7 +682,7 @@
     "about": "Om",
     "version": "Version",
     "faq": "Vanliga frågor",
-    "payees": "Varor",
+    "items": "Varor",
     "recurring": "Återkommande",
     "cloud": "Moln",
     "translationNotice": "Översättningen är gjord med hjälp av AI. Om du hittar ett fel, skriv gärna till oss.",
@@ -1036,7 +1036,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Ny vara",
     "edit": "Redigera vara",
     "name": "Namn",

@@ -682,7 +682,7 @@
     "about": "About",
     "version": "Version",
     "faq": "FAQ",
-    "payees": "Items",
+    "items": "Items",
     "recurring": "Recurring",
     "cloud": "Cloud",
     "translationNotice": "These translations were made with the help of AI. If you spot a mistake, please write to us.",
@@ -1036,7 +1036,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "New item",
     "edit": "Edit item",
     "name": "Name",

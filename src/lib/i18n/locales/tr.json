@@ -682,7 +682,7 @@
     "about": "Hakkında",
     "version": "Sürüm",
     "faq": "Sık sorulanlar",
-    "payees": "Ürünler",
+    "items": "Ürünler",
     "recurring": "Yinelenen",
     "cloud": "Bulut",
     "translationNotice": "Çeviri yapay zekâ yardımıyla yapıldı. Bir hata görürseniz lütfen bize yazın.",
@@ -1036,7 +1036,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Yeni ürün",
     "edit": "Ürünü düzenle",
     "name": "Ad",

@@ -702,7 +702,7 @@
     "about": "O aplikacji",
     "version": "Wersja",
     "faq": "Częste pytania",
-    "payees": "Rzeczy",
+    "items": "Rzeczy",
     "recurring": "Cykliczne",
     "cloud": "Chmura",
     "translationNotice": "Te tłumaczenia powstały z pomocą sztucznej inteligencji. Jeśli zauważysz błąd, napisz do nas.",
@@ -1058,7 +1058,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Nowa rzecz",
     "edit": "Edytuj rzecz",
     "name": "Nazwa",

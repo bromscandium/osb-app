@@ -682,7 +682,7 @@
     "about": "Névjegy",
     "version": "Verzió",
     "faq": "Gyakori kérdések",
-    "payees": "Tárgyak",
+    "items": "Tárgyak",
     "recurring": "Ismétlődő",
     "cloud": "Felhő",
     "translationNotice": "A fordítás mesterséges intelligencia segítségével készült. Ha hibát találsz, kérjük, írj nekünk.",
@@ -1036,7 +1036,7 @@
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Új tárgy",
     "edit": "Tárgy szerkesztése",
     "name": "Név",

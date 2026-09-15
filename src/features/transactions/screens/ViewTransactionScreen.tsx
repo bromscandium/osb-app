@@ -17,7 +17,7 @@ import { STATUS_MARKS } from '@/features/transactions/domain/status';
 import { asIconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
 import { detailsOf, rateLine } from '@/features/transactions/domain/details';
-import { allItemsIn } from '@/features/transactions/domain/items';
+import { itemsForQuery } from '@/lib/db/repositories/items';
 import {
   directionOf,
   isNamedByType,
@@ -75,6 +75,12 @@ const ViewTransactionScreen = () => {
     () => accountListQuery(),
     ['accounts'],
   );
+  const { data: lines } = useLiveData(
+    () => itemsForQuery([id]),
+    ['transaction_items', 'items'],
+    [id],
+  );
+
   const { data: tagRows } = useLiveData(
     () => tagNamesForQuery([id]),
     ['transaction_tags'],
@@ -135,7 +141,7 @@ const ViewTransactionScreen = () => {
 
   const tagNames = (tagRows ?? []).map((entry) => entry.name).join(', ');
 
-  const bought = split ? [] : allItemsIn(row.itemsLine ?? '');
+  const bought = split ? [] : (lines ?? []);
 
   const accountCurrency =
     (accounts ?? []).find((account) => account.id === row.accountId)
@@ -176,7 +182,7 @@ const ViewTransactionScreen = () => {
     account: named(row.accountId),
     counterAccount: named(row.counterAccountId),
     category,
-    payee: bought.length > 0 ? bought.join(', ') : null,
+    payee: bought.length > 0 ? bought.map((one) => one.name).join(', ') : null,
     tags: tagNames,
     when: dates(row.occurredAt, true),
     type: t(`transactions.type.${row.type}`),
@@ -350,8 +356,17 @@ const ViewTransactionScreen = () => {
                     style={{ backgroundColor: theme.primary }}
                   />
                   <Text variant="label" className="flex-1">
-                    {item}
+                    {item.name}
                   </Text>
+                  {item.amount === null ? null : (
+                    <Text variant="caption">
+                      {formatUnsigned(
+                        microsFromRaw(item.amount),
+                        row.currency,
+                        { locale: i18n.language },
+                      )}
+                    </Text>
+                  )}
                 </View>
               ))}
             </View>

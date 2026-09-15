@@ -44,8 +44,8 @@ export const ORGANISE_ENTRIES: HubEntry[] = [
     tint: '#3FA46A',
   },
   {
-    href: '/payees',
-    labelKey: 'settings.payees',
+    href: '/items',
+    labelKey: 'settings.items',
     icon: 'Users',
     tint: '#8A63D2',
   },

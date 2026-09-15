@@ -1,22 +1,22 @@
 import type { SectionKind } from '@/features/transactions/domain/kind-sections';
-import type { PayeeOrder } from './order';
+import type { ItemOrder } from './order';
 
-export interface PayeeFilter {
-  order: PayeeOrder;
+export interface ItemFilter {
+  order: ItemOrder;
   kind: SectionKind;
   atLeast: number;
 }
 
 export const MOST_AT_LEAST = 999;
 
-export const emptyPayeeFilter = (): PayeeFilter => ({
+export const emptyItemFilter = (): ItemFilter => ({
   order: 'most',
   kind: 'expense',
   atLeast: 0,
 });
 
-export const activePayeeFilterCount = (filter: PayeeFilter): number => {
-  const empty = emptyPayeeFilter();
+export const activeItemFilterCount = (filter: ItemFilter): number => {
+  const empty = emptyItemFilter();
 
   return (
     Number(filter.order !== empty.order) +

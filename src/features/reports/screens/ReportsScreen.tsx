@@ -149,7 +149,7 @@ const ReportsScreen = () => {
     purchases: (
       <TotalsPanel
         entries={purchases}
-        title="settings.payees"
+        title="settings.items"
         counter="tags.usage"
         icon="Receipt"
         baseCurrency={baseCurrency}
