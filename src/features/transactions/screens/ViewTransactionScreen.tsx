@@ -220,7 +220,6 @@ const ViewTransactionScreen = () => {
         ...detail,
         icon: asIconName(standing?.icon ?? null) ?? detail.icon,
         tint: standing?.color ?? theme.primary,
-        filled: true,
       };
 
     if (detail.id === 'ownAmount') {

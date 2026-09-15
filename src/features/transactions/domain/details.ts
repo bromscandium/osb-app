@@ -42,7 +42,6 @@ export interface DetailRow {
   value: string;
   icon: IconName;
   tint?: string;
-  filled?: boolean;
   mark?: IconName;
   lead?: boolean;
 }

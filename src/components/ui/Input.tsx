@@ -19,6 +19,7 @@ export const Input = ({ className, style, multiline, ...props }: Props) => {
       multiline={multiline}
       style={[
         scaledFont('body', fontScale),
+        { includeFontPadding: false },
         { color: palette.foreground },
         { textAlignVertical: multiline ? ('top' as const) : ('center' as const) },
         multiline ? null : { paddingVertical: 0 },

@@ -188,7 +188,19 @@ export const TransactionItemField = ({
 
         {priceField(held.length, held.length === 0)}
 
-        {held.length === 0 ? null : <View className="h-13 w-13" />}
+        {held.length === 0 ? null : (
+          <Press
+            accessibilityRole="button"
+            accessibilityLabel={t('common.delete')}
+            onPress={() => {
+              onChange(asItems(held, ''));
+              onPrices(priceDropped(prices, held.length));
+            }}
+            className="h-13 w-13 items-center justify-center rounded-lg border border-input"
+          >
+            <X size={16} strokeWidth={2.5} color={theme.mutedForeground} />
+          </Press>
+        )}
       </View>
 
       {error ? (

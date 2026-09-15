@@ -853,7 +853,7 @@ export const ChatPanel = () => {
           LAYOUT.screenX,
         )}
       >
-        <View className="flex-row items-end gap-2 rounded-lg border border-input bg-card px-3 py-1">
+        <View className="flex-row items-end gap-2">
           <View className="flex-1">
             <Input
               value={said}

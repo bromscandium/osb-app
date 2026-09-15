@@ -68,7 +68,8 @@ export const TagField = ({
           setQuery('');
           setOpen(true);
         }}
-        className="min-h-13 flex-row flex-wrap items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 active:opacity-70"
+        style={{ minHeight: 52 }}
+        className="flex-row flex-wrap items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 active:opacity-70"
       >
         {chosen.length === 0 ? (
           <Text tone="muted">{placeholder}</Text>
