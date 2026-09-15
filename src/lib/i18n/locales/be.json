@@ -273,6 +273,7 @@
     "empty": "Пакуль няма пра што казаць",
     "emptyHint": "Справаздачы з'явяцца, калі будуць транзакцыі.",
     "spendingByCategory": "Выдаткі паводле катэгорый",
+    "spendingByItem": "Выдаткі па таварах",
     "cashFlow": "Рух грошай",
     "netWorthOverTime": "Чыстыя актывы ў часе",
     "spentThisPeriod": "Выдаткі за перыяд",
@@ -291,9 +292,9 @@
     "step": "Крок",
     "tabOverview": "Агляд",
     "tabCategories": "Катэгорыі",
+    "tabItems": "Тавары",
     "tabFlow": "Паток",
     "tabWorth": "Актывы",
-    "allCategories": "Усе катэгорыі →",
     "period": "Перыяд",
     "from": "Ад",
     "to": "Да",
@@ -306,7 +307,11 @@
     "spanYear": "Год",
     "spanCustom": "Свой",
     "previousPeriod": "Папярэдні перыяд",
-    "nextPeriod": "Наступны перыяд"
+    "nextPeriod": "Наступны перыяд",
+    "timesBought_one": "куплена {{count}} раз",
+    "timesBought_few": "куплена {{count}} разы",
+    "timesBought_many": "куплена {{count}} разоў",
+    "timesBought_other": "куплена {{count}} разу"
   },
   "categories": {
     "empty": "Катэгорый пакуль няма",

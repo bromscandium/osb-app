@@ -264,6 +264,7 @@
     "empty": "まだ示せるものがありません",
     "emptyHint": "取引ができるとレポートが出ます。",
     "spendingByCategory": "カテゴリ別の支出",
+    "spendingByItem": "品目別の支出",
     "cashFlow": "資金の流れ",
     "netWorthOverTime": "純資産の推移",
     "spentThisPeriod": "この期間の支出",
@@ -282,9 +283,9 @@
     "step": "刻み",
     "tabOverview": "概要",
     "tabCategories": "カテゴリ",
+    "tabItems": "品目",
     "tabFlow": "収支",
     "tabWorth": "資産",
-    "allCategories": "すべてのカテゴリ →",
     "period": "期間",
     "from": "開始",
     "to": "終了",
@@ -297,7 +298,8 @@
     "spanYear": "年",
     "spanCustom": "カスタム",
     "previousPeriod": "前の期間",
-    "nextPeriod": "次の期間"
+    "nextPeriod": "次の期間",
+    "timesBought_other": "{{count}} 回購入"
   },
   "categories": {
     "empty": "まだカテゴリがありません",

@@ -6,7 +6,6 @@ import { RAIL_WIDTH, SideRail } from '@/components/choice/SideRail';
 import { asIconName } from '@/components/icons/names';
 import { TabPager } from '@/components/choice/TabPager';
 import { ScrollArea } from '@/components/layout/ScrollArea';
-import { ToolBar } from '@/components/layout/ToolBar';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
@@ -14,15 +13,13 @@ import { LAYOUT, SPACE } from '@/config/spacing';
 import { CategoriesPanel } from '@/features/reports/components/CategoriesPanel';
 import type { CategoryKind } from '@/features/reports/components/CategoriesPanel';
 import { FlowPanel } from '@/features/reports/components/FlowPanel';
+import { BudgetsPanel } from '@/features/reports/components/BudgetsPanel';
+import { TotalsPanel } from '@/features/reports/components/TotalsPanel';
 import { OverviewPanel } from '@/features/reports/components/OverviewPanel';
 import { PeriodBar } from '@/features/reports/components/PeriodBar';
 import { ReportSettingsSheet } from '@/features/reports/components/ReportSettingsSheet';
 import { WorthPanel } from '@/features/reports/components/WorthPanel';
-import {
-  reportTabList,
-  reportTabs,
-  showsGrain,
-} from '@/features/reports/domain/tabs';
+import { reportTabList, showsGrain } from '@/features/reports/domain/tabs';
 import type { ReportTab } from '@/features/reports/domain/tabs';
 import type { Grain } from '@/features/reports/domain/cash-flow';
 import {
@@ -32,6 +29,7 @@ import {
   labelOf,
   newCursor,
   rangeOf,
+  spanDays,
   stepBy,
   type PeriodCursor,
   type Span,
@@ -39,6 +37,7 @@ import {
 import { useDrillDown } from '@/features/reports/hooks/useDrillDown';
 import { useReportData } from '@/features/reports/hooks/useReportData';
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
+import { useNavigationStore } from '@/store/navigation';
 
 const CARD_PADDING = 16;
 const RAIL_BORDER = 1;
@@ -50,6 +49,9 @@ const ReportsScreen = () => {
   const { width } = useWindowDimensions();
   const chartWidth =
     width - RAIL_WIDTH - RAIL_BORDER - SPACE.screenX * 2 - CARD_PADDING * 2;
+
+  const reportOrder = useNavigationStore((state) => state.reportOrder);
+  const setReportOrder = useNavigationStore((state) => state.setReportOrder);
 
   const [tab, setTab] = useState<ReportTab>('overview');
   const [cursor, setCursor] = useState<PeriodCursor>(() => newCursor('month'));
@@ -66,30 +68,129 @@ const ReportsScreen = () => {
   });
   const drillDown = useDrillDown();
 
-  const { loading, baseCurrency, highlights, categories, flow, worth } =
-    useReportData(range, grain, accountId);
+  const {
+    loading,
+    baseCurrency,
+    highlights,
+    categories,
+    items,
+    tagged,
+    budgetLines,
+    flow,
+    worth,
+  } = useReportData(range, grain, accountId);
 
   const accountIds = accountId ? [accountId] : undefined;
 
-  useFolderChrome(null);
+  useFolderChrome(
+    null,
+    <PeriodBar
+      label={labelOf(cursor, locale)}
+      previousLabel={t('reports.previousPeriod')}
+      nextLabel={t('reports.nextPeriod')}
+      latest={atLatest(cursor)}
+      onStep={(delta) =>
+        setCursor((current) =>
+          delta > 0 && atLatest(current) ? current : stepBy(current, delta),
+        )
+      }
+      onPress={() => setSettingsOpen(true)}
+    />,
+    null,
+    'period',
+  );
+
+  const panels: Record<ReportTab, React.ReactNode> = {
+    overview: (
+      <OverviewPanel
+        highlights={highlights}
+        baseCurrency={baseCurrency}
+        locale={locale}
+        onCategory={(entry) =>
+          drillDown({
+            range,
+            accountIds,
+            categoryIds: [entry.key],
+            types: ['expense'],
+          })
+        }
+        onExpense={() => drillDown({ range, accountIds, types: ['expense'] })}
+      />
+    ),
+    categories: (
+      <CategoriesPanel
+        sections={categories}
+        kind={kind}
+        onKindChange={setKind}
+        baseCurrency={baseCurrency}
+        locale={locale}
+        onCategory={(categoryId, chosen) =>
+          drillDown({
+            range,
+            accountIds,
+            categoryIds: [categoryId],
+            types: [chosen],
+          })
+        }
+      />
+    ),
+    items: (
+      <TotalsPanel
+        entries={items}
+        title="reports.spendingByItem"
+        counter="reports.timesBought"
+        icon="ShoppingBag"
+        baseCurrency={baseCurrency}
+        locale={locale}
+        onEntry={(name) => drillDown({ range, accountIds, query: name })}
+      />
+    ),
+    tags: (
+      <TotalsPanel
+        entries={tagged}
+        title="settings.tags"
+        counter="tags.usage"
+        icon="Tags"
+        baseCurrency={baseCurrency}
+        locale={locale}
+        onEntry={(name) => drillDown({ range, accountIds, query: name })}
+      />
+    ),
+    budgets: (
+      <BudgetsPanel
+        lines={budgetLines}
+        days={spanDays(range)}
+        baseCurrency={baseCurrency}
+        locale={locale}
+        onLine={() => drillDown({ range, accountIds, types: ['expense'] })}
+      />
+    ),
+    flow: (
+      <FlowPanel
+        flow={flow}
+        width={chartWidth}
+        baseCurrency={baseCurrency}
+        locale={locale}
+        onBucket={(bucket) =>
+          drillDown({ range: bucketRange(bucket, grain), accountIds })
+        }
+      />
+    ),
+    worth: (
+      <WorthPanel
+        worth={worth}
+        width={chartWidth}
+        baseCurrency={baseCurrency}
+        locale={locale}
+        onBucket={(bucket) =>
+          drillDown({ range: bucketRange(bucket, grain), accountIds })
+        }
+      />
+    ),
+  };
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
-      <ToolBar>
-        <PeriodBar
-          label={labelOf(cursor, locale)}
-          previousLabel={t('reports.previousPeriod')}
-          nextLabel={t('reports.nextPeriod')}
-          latest={atLatest(cursor)}
-          onStep={(delta) =>
-            setCursor((current) =>
-              delta > 0 && atLatest(current) ? current : stepBy(current, delta),
-            )
-          }
-          onPress={() => setSettingsOpen(true)}
-        />
-      </ToolBar>
-
       {loading ? (
         <View className="flex-1 items-center justify-center py-10">
           <Loader />
@@ -97,77 +198,26 @@ const ReportsScreen = () => {
       ) : (
         <View className="flex-1 flex-row border-t border-border">
           <SideRail
-            options={reportTabList.map((entry) => ({
-              value: entry.key,
-              label: t(entry.titleKey),
-              icon: asIconName(entry.icon) ?? undefined,
-            }))}
+            options={reportOrder.map((key) => {
+              const entry = reportTabList.find((one) => one.key === key);
+
+              return {
+                value: key,
+                label: t(entry?.titleKey ?? 'reports.title'),
+                icon: asIconName(entry?.icon ?? null) ?? undefined,
+              };
+            })}
             value={tab}
             onChange={setTab}
+            onReorder={(order) => void setReportOrder(order)}
           />
 
-          <TabPager index={reportTabs.indexOf(tab)}>
-            <ScrollArea contentContainerClassName={LAYOUT.screen}>
-              <OverviewPanel
-                highlights={highlights}
-                baseCurrency={baseCurrency}
-                locale={locale}
-                onCategory={(entry) =>
-                  drillDown({
-                    range,
-                    accountIds,
-                    categoryIds: [entry.key],
-                    types: ['expense'],
-                  })
-                }
-                onExpense={() =>
-                  drillDown({ range, accountIds, types: ['expense'] })
-                }
-                onSeeAll={() => setTab('categories')}
-              />
-            </ScrollArea>
-
-            <ScrollArea contentContainerClassName={LAYOUT.screen}>
-              <CategoriesPanel
-                sections={categories}
-                kind={kind}
-                onKindChange={setKind}
-                baseCurrency={baseCurrency}
-                locale={locale}
-                onCategory={(categoryId, chosen) =>
-                  drillDown({
-                    range,
-                    accountIds,
-                    categoryIds: [categoryId],
-                    types: [chosen],
-                  })
-                }
-              />
-            </ScrollArea>
-
-            <ScrollArea contentContainerClassName={LAYOUT.screen}>
-              <FlowPanel
-                flow={flow}
-                width={chartWidth}
-                baseCurrency={baseCurrency}
-                locale={locale}
-                onBucket={(bucket) =>
-                  drillDown({ range: bucketRange(bucket, grain), accountIds })
-                }
-              />
-            </ScrollArea>
-
-            <ScrollArea contentContainerClassName={LAYOUT.screen}>
-              <WorthPanel
-                worth={worth}
-                width={chartWidth}
-                baseCurrency={baseCurrency}
-                locale={locale}
-                onBucket={(bucket) =>
-                  drillDown({ range: bucketRange(bucket, grain), accountIds })
-                }
-              />
-            </ScrollArea>
+          <TabPager index={Math.max(0, reportOrder.indexOf(tab))}>
+            {reportOrder.map((key) => (
+              <ScrollArea key={key} contentContainerClassName={LAYOUT.screen}>
+                {panels[key]}
+              </ScrollArea>
+            ))}
           </TabPager>
         </View>
       )}

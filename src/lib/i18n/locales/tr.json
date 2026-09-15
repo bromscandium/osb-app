@@ -267,6 +267,7 @@
     "empty": "Henüz raporlanacak bir şey yok",
     "emptyHint": "İşlemler oldukça raporlar belirir.",
     "spendingByCategory": "Kategoriye göre harcama",
+    "spendingByItem": "Ürüne göre harcama",
     "cashFlow": "Nakit akışı",
     "netWorthOverTime": "Zaman içinde net varlık",
     "spentThisPeriod": "Bu dönemde harcanan",
@@ -285,9 +286,9 @@
     "step": "Adım",
     "tabOverview": "Genel bakış",
     "tabCategories": "Kategoriler",
+    "tabItems": "Ürünler",
     "tabFlow": "Akış",
     "tabWorth": "Varlık",
-    "allCategories": "Tüm kategoriler →",
     "period": "Dönem",
     "from": "Başlangıç",
     "to": "Bitiş",
@@ -300,7 +301,9 @@
     "spanYear": "Yıl",
     "spanCustom": "Özel",
     "previousPeriod": "Önceki dönem",
-    "nextPeriod": "Sonraki dönem"
+    "nextPeriod": "Sonraki dönem",
+    "timesBought_one": "{{count}} kez alındı",
+    "timesBought_other": "{{count}} kez alındı"
   },
   "categories": {
     "empty": "Henüz kategori yok",

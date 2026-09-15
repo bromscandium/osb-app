@@ -16,6 +16,7 @@ interface Props {
   share: number;
   currency: string;
   locale: string;
+  trailing?: string;
   onPress?: () => void;
 }
 
@@ -27,6 +28,7 @@ export const AmountBar = ({
   share,
   currency,
   locale,
+  trailing,
   onPress,
 }: Props) => {
   const theme = useTheme();
@@ -47,9 +49,10 @@ export const AmountBar = ({
           size={28}
         />
 
-        <Text className="flex-1" numberOfLines={1}>
-          {name}
-        </Text>
+        <View className="flex-1">
+          <Text numberOfLines={1}>{name}</Text>
+          {trailing ? <Text variant="caption">{trailing}</Text> : null}
+        </View>
 
         <Text tone={balanceTone(amount)}>
           {formatMoney(amount, currency, { locale })}

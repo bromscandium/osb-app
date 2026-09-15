@@ -273,6 +273,7 @@
     "empty": "Nie ma jeszcze czego raportować",
     "emptyHint": "Raporty pojawią się, gdy będą transakcje.",
     "spendingByCategory": "Wydatki według kategorii",
+    "spendingByItem": "Wydatki według pozycji",
     "cashFlow": "Przepływ gotówki",
     "netWorthOverTime": "Wartość netto w czasie",
     "spentThisPeriod": "Wydano w okresie",
@@ -291,9 +292,9 @@
     "step": "Krok",
     "tabOverview": "Przegląd",
     "tabCategories": "Kategorie",
+    "tabItems": "Pozycje",
     "tabFlow": "Przepływ",
     "tabWorth": "Majątek",
-    "allCategories": "Wszystkie kategorie →",
     "period": "Okres",
     "from": "Od",
     "to": "Do",
@@ -306,7 +307,11 @@
     "spanYear": "Rok",
     "spanCustom": "Własny",
     "previousPeriod": "Poprzedni okres",
-    "nextPeriod": "Następny okres"
+    "nextPeriod": "Następny okres",
+    "timesBought_one": "kupiono {{count}} raz",
+    "timesBought_few": "kupiono {{count}} razy",
+    "timesBought_many": "kupiono {{count}} razy",
+    "timesBought_other": "kupiono {{count}} razy"
   },
   "categories": {
     "empty": "Nie ma jeszcze kategorii",

@@ -264,6 +264,7 @@
     "empty": "Belum ada yang bisa dilaporkan",
     "emptyHint": "Laporan muncul begitu ada transaksi.",
     "spendingByCategory": "Pengeluaran per kategori",
+    "spendingByItem": "Pengeluaran per barang",
     "cashFlow": "Arus kas",
     "netWorthOverTime": "Kekayaan bersih dari waktu ke waktu",
     "spentThisPeriod": "Pengeluaran periode ini",
@@ -282,9 +283,9 @@
     "step": "Langkah",
     "tabOverview": "Ringkasan",
     "tabCategories": "Kategori",
+    "tabItems": "Barang",
     "tabFlow": "Arus",
     "tabWorth": "Kekayaan",
-    "allCategories": "Semua kategori →",
     "period": "Periode",
     "from": "Dari",
     "to": "Sampai",
@@ -297,7 +298,8 @@
     "spanYear": "Tahun",
     "spanCustom": "Sendiri",
     "previousPeriod": "Periode sebelumnya",
-    "nextPeriod": "Periode berikutnya"
+    "nextPeriod": "Periode berikutnya",
+    "timesBought_other": "dibeli {{count}} kali"
   },
   "categories": {
     "empty": "Belum ada kategori",

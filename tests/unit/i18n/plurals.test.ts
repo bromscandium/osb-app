@@ -62,6 +62,7 @@ describe('plural keys', () => {
       'data.importSkipped',
       'payees.usage',
       'recurring.posted',
+      'reports.timesBought',
       'security.errors.tooShort',
       'security.methodHints.password',
       'security.methodHints.pin',

@@ -264,6 +264,7 @@
     "empty": "暂时没有可看的内容",
     "emptyHint": "有了交易，报表就会出现。",
     "spendingByCategory": "按分类的支出",
+    "spendingByItem": "按商品支出",
     "cashFlow": "现金流",
     "netWorthOverTime": "净资产变化",
     "spentThisPeriod": "本期支出",
@@ -282,9 +283,9 @@
     "step": "步长",
     "tabOverview": "概览",
     "tabCategories": "分类",
+    "tabItems": "商品",
     "tabFlow": "流水",
     "tabWorth": "资产",
-    "allCategories": "全部分类 →",
     "period": "期间",
     "from": "从",
     "to": "到",
@@ -297,7 +298,8 @@
     "spanYear": "年",
     "spanCustom": "自定义",
     "previousPeriod": "上一期",
-    "nextPeriod": "下一期"
+    "nextPeriod": "下一期",
+    "timesBought_other": "购买 {{count}} 次"
   },
   "categories": {
     "empty": "还没有分类",

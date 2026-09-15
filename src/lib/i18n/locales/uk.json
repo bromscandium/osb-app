@@ -273,6 +273,7 @@
     "empty": "Поки нема про що звітувати",
     "emptyHint": "Звіти з'являться, коли будуть транзакції.",
     "spendingByCategory": "Витрати за категоріями",
+    "spendingByItem": "Витрати за товарами",
     "cashFlow": "Грошовий потік",
     "netWorthOverTime": "Чисті активи в часі",
     "spentThisPeriod": "Витрачено за період",
@@ -291,9 +292,9 @@
     "step": "Крок",
     "tabOverview": "Огляд",
     "tabCategories": "Категорії",
+    "tabItems": "Товари",
     "tabFlow": "Потік",
     "tabWorth": "Активи",
-    "allCategories": "Усі категорії →",
     "period": "Період",
     "from": "Від",
     "to": "До",
@@ -306,7 +307,11 @@
     "spanYear": "Рік",
     "spanCustom": "Власний",
     "previousPeriod": "Попередній період",
-    "nextPeriod": "Наступний період"
+    "nextPeriod": "Наступний період",
+    "timesBought_one": "куплено {{count}} раз",
+    "timesBought_few": "куплено {{count}} рази",
+    "timesBought_many": "куплено {{count}} разів",
+    "timesBought_other": "куплено {{count}} разу"
   },
   "categories": {
     "empty": "Категорій ще немає",

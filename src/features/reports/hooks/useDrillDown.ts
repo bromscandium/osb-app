@@ -10,6 +10,7 @@ export interface DrillDown {
   accountIds?: string[];
   categoryIds?: string[];
   types?: TransactionType[];
+  query?: string;
 }
 
 export const useDrillDown = () => {
@@ -24,6 +25,7 @@ export const useDrillDown = () => {
       accountIds: into.accountIds ?? [],
       categoryIds: into.categoryIds ?? [],
       types: into.types ?? [],
+      query: into.query ?? '',
     });
 
     router.push('/');

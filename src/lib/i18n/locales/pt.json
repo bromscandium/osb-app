@@ -270,6 +270,7 @@
     "empty": "Ainda não há nada a relatar",
     "emptyHint": "Os relatórios aparecem assim que houver movimentos.",
     "spendingByCategory": "Despesa por categoria",
+    "spendingByItem": "Gastos por item",
     "cashFlow": "Fluxo de caixa",
     "netWorthOverTime": "Património líquido ao longo do tempo",
     "spentThisPeriod": "Gasto no período",
@@ -288,9 +289,9 @@
     "step": "Passo",
     "tabOverview": "Resumo",
     "tabCategories": "Categorias",
+    "tabItems": "Itens",
     "tabFlow": "Fluxo",
     "tabWorth": "Património",
-    "allCategories": "Todas as categorias →",
     "period": "Período",
     "from": "De",
     "to": "Até",
@@ -303,7 +304,10 @@
     "spanYear": "Ano",
     "spanCustom": "Próprio",
     "previousPeriod": "Período anterior",
-    "nextPeriod": "Período seguinte"
+    "nextPeriod": "Período seguinte",
+    "timesBought_one": "comprado {{count}} vez",
+    "timesBought_many": "comprado {{count}} vezes",
+    "timesBought_other": "comprado {{count}} vezes"
   },
   "categories": {
     "empty": "Ainda não há categorias",

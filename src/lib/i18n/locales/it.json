@@ -270,6 +270,7 @@
     "empty": "Ancora nulla da riportare",
     "emptyHint": "I rapporti compaiono quando ci sono movimenti.",
     "spendingByCategory": "Spesa per categoria",
+    "spendingByItem": "Spese per articolo",
     "cashFlow": "Flusso di cassa",
     "netWorthOverTime": "Patrimonio netto nel tempo",
     "spentThisPeriod": "Speso nel periodo",
@@ -288,9 +289,9 @@
     "step": "Passo",
     "tabOverview": "Panoramica",
     "tabCategories": "Categorie",
+    "tabItems": "Articoli",
     "tabFlow": "Flusso",
     "tabWorth": "Patrimonio",
-    "allCategories": "Tutte le categorie →",
     "period": "Periodo",
     "from": "Da",
     "to": "A",
@@ -303,7 +304,10 @@
     "spanYear": "Anno",
     "spanCustom": "Personalizzato",
     "previousPeriod": "Periodo precedente",
-    "nextPeriod": "Periodo successivo"
+    "nextPeriod": "Periodo successivo",
+    "timesBought_one": "acquistato {{count}} volta",
+    "timesBought_many": "acquistato {{count}} volte",
+    "timesBought_other": "acquistato {{count}} volte"
   },
   "categories": {
     "empty": "Ancora nessuna categoria",

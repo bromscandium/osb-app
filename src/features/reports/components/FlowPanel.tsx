@@ -59,7 +59,7 @@ export const FlowPanel = ({
             onPress={() => onBucket(bucket.month)}
             className="flex-row items-center gap-3 border-b border-border py-2 active:opacity-70"
           >
-            <Text className="flex-1">{bucket.month}</Text>
+            <View className="flex-1" />
             <Text variant="caption" tone="income">
               {money(Number(bucket.earned))}
             </Text>

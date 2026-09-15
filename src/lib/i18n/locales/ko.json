@@ -264,6 +264,7 @@
     "empty": "아직 보여 줄 것이 없습니다",
     "emptyHint": "거래가 생기면 보고서가 나타납니다.",
     "spendingByCategory": "분류별 지출",
+    "spendingByItem": "품목별 지출",
     "cashFlow": "현금 흐름",
     "netWorthOverTime": "기간별 순자산",
     "spentThisPeriod": "이 기간 지출",
@@ -282,9 +283,9 @@
     "step": "단위",
     "tabOverview": "개요",
     "tabCategories": "카테고리",
+    "tabItems": "품목",
     "tabFlow": "흐름",
     "tabWorth": "자산",
-    "allCategories": "모든 카테고리 →",
     "period": "기간",
     "from": "시작",
     "to": "종료",
@@ -297,7 +298,8 @@
     "spanYear": "연",
     "spanCustom": "사용자 지정",
     "previousPeriod": "이전 기간",
-    "nextPeriod": "다음 기간"
+    "nextPeriod": "다음 기간",
+    "timesBought_other": "{{count}}회 구매"
   },
   "categories": {
     "empty": "아직 분류가 없습니다",

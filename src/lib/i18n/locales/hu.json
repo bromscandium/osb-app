@@ -267,6 +267,7 @@
     "empty": "Még nincs miről beszámolni",
     "emptyHint": "A jelentések akkor jelennek meg, ha vannak tételek.",
     "spendingByCategory": "Kiadás kategóriánként",
+    "spendingByItem": "Kiadások tételenként",
     "cashFlow": "Pénzáramlás",
     "netWorthOverTime": "Nettó vagyon az időben",
     "spentThisPeriod": "Az időszak kiadásai",
@@ -285,9 +286,9 @@
     "step": "Lépés",
     "tabOverview": "Áttekintés",
     "tabCategories": "Kategóriák",
+    "tabItems": "Tételek",
     "tabFlow": "Áramlás",
     "tabWorth": "Vagyon",
-    "allCategories": "Összes kategória →",
     "period": "Időszak",
     "from": "Ettől",
     "to": "Eddig",
@@ -300,7 +301,9 @@
     "spanYear": "Év",
     "spanCustom": "Egyéni",
     "previousPeriod": "Előző időszak",
-    "nextPeriod": "Következő időszak"
+    "nextPeriod": "Következő időszak",
+    "timesBought_one": "{{count}} alkalommal vásárolva",
+    "timesBought_other": "{{count}} alkalommal vásárolva"
   },
   "categories": {
     "empty": "Még nincsenek kategóriák",

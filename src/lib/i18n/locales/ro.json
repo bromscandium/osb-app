@@ -270,6 +270,7 @@
     "empty": "Încă nu e nimic de raportat",
     "emptyHint": "Rapoartele apar de îndată ce există tranzacții.",
     "spendingByCategory": "Cheltuieli pe categorii",
+    "spendingByItem": "Cheltuieli pe articol",
     "cashFlow": "Flux de numerar",
     "netWorthOverTime": "Averea netă în timp",
     "spentThisPeriod": "Cheltuit în perioadă",
@@ -288,9 +289,9 @@
     "step": "Pas",
     "tabOverview": "Prezentare",
     "tabCategories": "Categorii",
+    "tabItems": "Articole",
     "tabFlow": "Flux",
     "tabWorth": "Avere",
-    "allCategories": "Toate categoriile →",
     "period": "Perioadă",
     "from": "De la",
     "to": "Până la",
@@ -303,7 +304,10 @@
     "spanYear": "An",
     "spanCustom": "Propriu",
     "previousPeriod": "Perioada anterioară",
-    "nextPeriod": "Perioada următoare"
+    "nextPeriod": "Perioada următoare",
+    "timesBought_one": "cumpărat de {{count}} dată",
+    "timesBought_few": "cumpărat de {{count}} ori",
+    "timesBought_other": "cumpărat de {{count}} de ori"
   },
   "categories": {
     "empty": "Încă nu există categorii",

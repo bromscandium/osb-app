@@ -273,6 +273,7 @@
     "empty": "Zatím není co ukázat",
     "emptyHint": "Přehledy se objeví, jakmile budou transakce.",
     "spendingByCategory": "Výdaje podle kategorie",
+    "spendingByItem": "Výdaje podle položek",
     "cashFlow": "Tok peněz",
     "netWorthOverTime": "Čisté jmění v čase",
     "spentThisPeriod": "Výdaje za období",
@@ -291,9 +292,9 @@
     "step": "Krok",
     "tabOverview": "Přehled",
     "tabCategories": "Kategorie",
+    "tabItems": "Položky",
     "tabFlow": "Tok",
     "tabWorth": "Majetek",
-    "allCategories": "Všechny kategorie →",
     "period": "Období",
     "from": "Od",
     "to": "Do",
@@ -306,7 +307,11 @@
     "spanYear": "Rok",
     "spanCustom": "Vlastní",
     "previousPeriod": "Předchozí období",
-    "nextPeriod": "Další období"
+    "nextPeriod": "Další období",
+    "timesBought_one": "koupeno {{count}}×",
+    "timesBought_few": "koupeno {{count}}×",
+    "timesBought_many": "koupeno {{count}}×",
+    "timesBought_other": "koupeno {{count}}×"
   },
   "categories": {
     "empty": "Zatím žádné kategorie",

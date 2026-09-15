@@ -19,6 +19,7 @@ const held = (path: string): boolean => {
 };
 
 const RETIRED = [
+  'reports.allCategories',
   'connections.syncNow',
   'connections.syncedSome',
   'connections.rangeDays',

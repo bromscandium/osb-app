@@ -2,6 +2,7 @@ import { Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Icon } from '@/components/icons/Icon';
+import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 import type { DetailRow } from '@/features/transactions/domain/details';
@@ -28,12 +29,13 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
           } ${index === 0 ? '' : 'border-t border-border'}`}
         >
           {row.filled ? (
-            <View
-              className="h-10 w-10 items-center justify-center rounded-full"
-              style={{ backgroundColor: row.tint ?? theme.muted }}
-            >
-              <Icon name={row.icon} size={20} color={theme.background} />
-            </View>
+            <EntityBadge
+              name={row.value}
+              icon={row.icon}
+              color={row.tint ?? null}
+              fallback={row.icon}
+              size={40}
+            />
           ) : (
             <Icon
               name={row.icon}
@@ -47,7 +49,7 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
           </Text>
 
           <Text
-            variant={row.lead ? 'label' : undefined}
+            variant={row.lead ? 'subheading' : undefined}
             className="flex-1 text-right"
             style={
               row.filled

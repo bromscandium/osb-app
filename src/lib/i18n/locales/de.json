@@ -267,6 +267,7 @@
     "empty": "Noch nichts zu berichten",
     "emptyHint": "Berichte erscheinen, sobald es Buchungen gibt.",
     "spendingByCategory": "Ausgaben nach Kategorie",
+    "spendingByItem": "Ausgaben nach Artikel",
     "cashFlow": "Geldfluss",
     "netWorthOverTime": "Reinvermögen im Zeitverlauf",
     "spentThisPeriod": "Ausgaben im Zeitraum",
@@ -285,9 +286,9 @@
     "step": "Schritt",
     "tabOverview": "Überblick",
     "tabCategories": "Kategorien",
+    "tabItems": "Artikel",
     "tabFlow": "Fluss",
     "tabWorth": "Vermögen",
-    "allCategories": "Alle Kategorien →",
     "period": "Zeitraum",
     "from": "Von",
     "to": "Bis",
@@ -300,7 +301,9 @@
     "spanYear": "Jahr",
     "spanCustom": "Eigener",
     "previousPeriod": "Vorheriger Zeitraum",
-    "nextPeriod": "Nächster Zeitraum"
+    "nextPeriod": "Nächster Zeitraum",
+    "timesBought_one": "{{count}}-mal gekauft",
+    "timesBought_other": "{{count}}-mal gekauft"
   },
   "categories": {
     "empty": "Noch keine Kategorien",

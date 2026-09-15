@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -7,6 +8,7 @@ import { Section } from '@/components/rows/Section';
 import { EmptyState } from '@/components/states/EmptyState';
 import type { CategorySection } from '@/features/calendar/domain/by-category';
 import { AmountBar } from './AmountBar';
+import { CategoryStack } from './CategoryStack';
 import { shareOf, widestOf } from '../domain/panels';
 
 export type CategoryKind = 'expense' | 'income';
@@ -29,15 +31,26 @@ export const CategoriesPanel = ({
   onCategory,
 }: Props) => {
   const { t } = useTranslation();
+  const [chosen, setChosen] = useState<string | null>(null);
 
   const entries = sections.find((section) => section.key === kind)?.data ?? [];
   const widest = widestOf(entries);
+
+  const shown =
+    chosen === null
+      ? entries
+      : [...entries].sort((a, b) =>
+          a.key === chosen ? -1 : b.key === chosen ? 1 : 0,
+        );
 
   return (
     <Stack className="flex-1">
       <Segmented
         value={kind}
-        onChange={onKindChange}
+        onChange={(next) => {
+          setChosen(null);
+          onKindChange(next);
+        }}
         options={[
           { value: 'expense' as const, label: t('transactions.type.expense') },
           { value: 'income' as const, label: t('transactions.type.income') },
@@ -54,7 +67,20 @@ export const CategoriesPanel = ({
         </View>
       ) : (
         <Section title={t('reports.spendingByCategory')}>
-          {entries.map((entry) => (
+          <View className="pb-2">
+            <CategoryStack
+              data={entries.map((entry) => ({
+                key: entry.key,
+                name: entry.name,
+                color: entry.color,
+                total: Number(entry.total),
+              }))}
+              chosen={chosen}
+              onPick={(key) => setChosen((held) => (held === key ? null : key))}
+            />
+          </View>
+
+          {shown.map((entry) => (
             <AmountBar
               key={entry.key}
               name={entry.name}

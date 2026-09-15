@@ -267,6 +267,7 @@
     "empty": "अभी बताने को कुछ नहीं",
     "emptyHint": "लेन-देन होते ही रिपोर्ट दिखने लगेंगी।",
     "spendingByCategory": "श्रेणी के हिसाब से खर्च",
+    "spendingByItem": "वस्तु के अनुसार खर्च",
     "cashFlow": "नकदी का प्रवाह",
     "netWorthOverTime": "समय के साथ कुल संपत्ति",
     "spentThisPeriod": "इस अवधि में खर्च",
@@ -285,9 +286,9 @@
     "step": "चरण",
     "tabOverview": "अवलोकन",
     "tabCategories": "श्रेणियाँ",
+    "tabItems": "वस्तुएँ",
     "tabFlow": "प्रवाह",
     "tabWorth": "संपत्ति",
-    "allCategories": "सभी श्रेणियाँ →",
     "period": "अवधि",
     "from": "से",
     "to": "तक",
@@ -300,7 +301,9 @@
     "spanYear": "वर्ष",
     "spanCustom": "अपना",
     "previousPeriod": "पिछली अवधि",
-    "nextPeriod": "अगली अवधि"
+    "nextPeriod": "अगली अवधि",
+    "timesBought_one": "{{count}} बार खरीदा",
+    "timesBought_other": "{{count}} बार खरीदा"
   },
   "categories": {
     "empty": "अभी कोई श्रेणी नहीं",

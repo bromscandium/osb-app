@@ -8,6 +8,15 @@ import {
   netWorthOverTime,
   type Grain,
 } from '@/features/reports/domain/cash-flow';
+import {
+  boughtItems,
+  taggedTotals,
+} from '@/features/reports/domain/bought-items';
+import {
+  budgetLines,
+  type BudgetSetting,
+} from '@/features/reports/domain/budget-report';
+import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { highlightsOf } from '@/features/reports/domain/highlights';
 import type { DayRange } from '@/features/reports/domain/report-period';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -75,6 +84,11 @@ export const useReportData = (
     [accounts, accountId, baseCurrency, table],
   );
 
+  const { data: budgetRows } = useLiveData(
+    () => budgetListQuery(),
+    ['budgets', 'categories', 'accounts'],
+  );
+
   const { data: carried } = useLiveData(
     () => carriedBeforeQuery(from, baseCurrency, accountId),
     LEDGER,
@@ -111,6 +125,22 @@ export const useReportData = (
           unnamed: t('reports.unnamed'),
         }),
       [rows, before, baseCurrency, t],
+    ),
+    items: useMemo(() => boughtItems(rows, baseCurrency), [rows, baseCurrency]),
+    tagged: useMemo(
+      () => taggedTotals(rows, baseCurrency),
+      [rows, baseCurrency],
+    ),
+    budgetLines: useMemo(
+      () =>
+        budgetLines(
+          (budgetRows ?? []) as BudgetSetting[],
+          rows,
+          baseCurrency,
+          (currency) => rateBetween(currency, baseCurrency, table),
+          t('categories.other'),
+        ),
+      [budgetRows, rows, baseCurrency, table, t],
     ),
     categories: useMemo(
       () => summariseByCategory(rows, baseCurrency, t('categories.other')),

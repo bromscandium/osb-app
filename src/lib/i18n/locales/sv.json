@@ -267,6 +267,7 @@
     "empty": "Inget att rapportera ännu",
     "emptyHint": "Rapporter dyker upp så snart det finns transaktioner.",
     "spendingByCategory": "Utgifter per kategori",
+    "spendingByItem": "Utgifter per vara",
     "cashFlow": "Kassaflöde",
     "netWorthOverTime": "Nettoförmögenhet över tid",
     "spentThisPeriod": "Spenderat denna period",
@@ -285,9 +286,9 @@
     "step": "Steg",
     "tabOverview": "Översikt",
     "tabCategories": "Kategorier",
+    "tabItems": "Varor",
     "tabFlow": "Flöde",
     "tabWorth": "Förmögenhet",
-    "allCategories": "Alla kategorier →",
     "period": "Period",
     "from": "Från",
     "to": "Till",
@@ -300,7 +301,9 @@
     "spanYear": "År",
     "spanCustom": "Egen",
     "previousPeriod": "Föregående period",
-    "nextPeriod": "Nästa period"
+    "nextPeriod": "Nästa period",
+    "timesBought_one": "köpt {{count}} gång",
+    "timesBought_other": "köpt {{count}} gånger"
   },
   "categories": {
     "empty": "Inga kategorier ännu",

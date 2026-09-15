@@ -267,6 +267,7 @@
     "empty": "Nothing to report yet",
     "emptyHint": "Reports appear once you have transactions.",
     "spendingByCategory": "Spending by category",
+    "spendingByItem": "Spending by item",
     "cashFlow": "Cash flow",
     "netWorthOverTime": "Net worth over time",
     "spentThisPeriod": "Spent this period",
@@ -285,9 +286,9 @@
     "step": "Step",
     "tabOverview": "Overview",
     "tabCategories": "Categories",
+    "tabItems": "Items",
     "tabFlow": "Flow",
     "tabWorth": "Worth",
-    "allCategories": "All categories →",
     "period": "Period",
     "from": "From",
     "to": "To",
@@ -300,7 +301,9 @@
     "spanYear": "Year",
     "spanCustom": "Chosen",
     "previousPeriod": "Previous period",
-    "nextPeriod": "Next period"
+    "nextPeriod": "Next period",
+    "timesBought_one": "bought {{count}} time",
+    "timesBought_other": "bought {{count}} times"
   },
   "categories": {
     "empty": "No categories yet",

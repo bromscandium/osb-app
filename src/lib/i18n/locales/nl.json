@@ -267,6 +267,7 @@
     "empty": "Nog niets te rapporteren",
     "emptyHint": "Rapporten verschijnen zodra er boekingen zijn.",
     "spendingByCategory": "Uitgaven per categorie",
+    "spendingByItem": "Uitgaven per artikel",
     "cashFlow": "Geldstroom",
     "netWorthOverTime": "Nettovermogen in de tijd",
     "spentThisPeriod": "Uitgegeven deze periode",
@@ -285,9 +286,9 @@
     "step": "Stap",
     "tabOverview": "Overzicht",
     "tabCategories": "Categorieën",
+    "tabItems": "Artikelen",
     "tabFlow": "Stroom",
     "tabWorth": "Vermogen",
-    "allCategories": "Alle categorieën →",
     "period": "Periode",
     "from": "Van",
     "to": "Tot",
@@ -300,7 +301,9 @@
     "spanYear": "Jaar",
     "spanCustom": "Eigen",
     "previousPeriod": "Vorige periode",
-    "nextPeriod": "Volgende periode"
+    "nextPeriod": "Volgende periode",
+    "timesBought_one": "{{count}} keer gekocht",
+    "timesBought_other": "{{count}} keer gekocht"
   },
   "categories": {
     "empty": "Nog geen categorieën",

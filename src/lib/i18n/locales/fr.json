@@ -270,6 +270,7 @@
     "empty": "Rien à rapporter pour l’instant",
     "emptyHint": "Les rapports apparaissent dès qu’il y a des opérations.",
     "spendingByCategory": "Dépenses par catégorie",
+    "spendingByItem": "Dépenses par article",
     "cashFlow": "Flux de trésorerie",
     "netWorthOverTime": "Patrimoine net dans le temps",
     "spentThisPeriod": "Dépensé sur la période",
@@ -288,9 +289,9 @@
     "step": "Pas",
     "tabOverview": "Aperçu",
     "tabCategories": "Catégories",
+    "tabItems": "Articles",
     "tabFlow": "Flux",
     "tabWorth": "Patrimoine",
-    "allCategories": "Toutes les catégories →",
     "period": "Période",
     "from": "Du",
     "to": "Au",
@@ -303,7 +304,10 @@
     "spanYear": "Année",
     "spanCustom": "Personnalisée",
     "previousPeriod": "Période précédente",
-    "nextPeriod": "Période suivante"
+    "nextPeriod": "Période suivante",
+    "timesBought_one": "acheté {{count}} fois",
+    "timesBought_many": "acheté {{count}} fois",
+    "timesBought_other": "acheté {{count}} fois"
   },
   "categories": {
     "empty": "Aucune catégorie pour l’instant",

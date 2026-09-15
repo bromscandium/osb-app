@@ -264,6 +264,7 @@
     "empty": "Chưa có gì để báo cáo",
     "emptyHint": "Báo cáo sẽ hiện ra khi đã có giao dịch.",
     "spendingByCategory": "Chi tiêu theo hạng mục",
+    "spendingByItem": "Chi tiêu theo mặt hàng",
     "cashFlow": "Dòng tiền",
     "netWorthOverTime": "Giá trị ròng theo thời gian",
     "spentThisPeriod": "Chi trong kỳ này",
@@ -282,9 +283,9 @@
     "step": "Bước",
     "tabOverview": "Tổng quan",
     "tabCategories": "Danh mục",
+    "tabItems": "Mặt hàng",
     "tabFlow": "Dòng tiền",
     "tabWorth": "Tài sản",
-    "allCategories": "Tất cả danh mục →",
     "period": "Kỳ",
     "from": "Từ",
     "to": "Đến",
@@ -297,7 +298,8 @@
     "spanYear": "Năm",
     "spanCustom": "Tùy chọn",
     "previousPeriod": "Kỳ trước",
-    "nextPeriod": "Kỳ sau"
+    "nextPeriod": "Kỳ sau",
+    "timesBought_other": "mua {{count}} lần"
   },
   "categories": {
     "empty": "Chưa có hạng mục nào",

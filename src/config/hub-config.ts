@@ -59,6 +59,12 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
     tint: '#3A7DF0',
   },
   {
+    href: '/ai/setup',
+    labelKey: 'settings.ai',
+    icon: 'Bot',
+    tint: '#8A63D2',
+  },
+  {
     href: '/currency',
     labelKey: 'currency.title',
     icon: 'Coins',

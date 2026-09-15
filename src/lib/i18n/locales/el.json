@@ -267,6 +267,7 @@
     "empty": "Δεν υπάρχει ακόμη κάτι να δείξουμε",
     "emptyHint": "Οι αναφορές εμφανίζονται μόλις υπάρξουν κινήσεις.",
     "spendingByCategory": "Δαπάνες ανά κατηγορία",
+    "spendingByItem": "Δαπάνες ανά είδος",
     "cashFlow": "Ταμειακή ροή",
     "netWorthOverTime": "Καθαρή θέση στον χρόνο",
     "spentThisPeriod": "Δαπάνες περιόδου",
@@ -285,9 +286,9 @@
     "step": "Βήμα",
     "tabOverview": "Επισκόπηση",
     "tabCategories": "Κατηγορίες",
+    "tabItems": "Είδη",
     "tabFlow": "Ροή",
     "tabWorth": "Περιουσία",
-    "allCategories": "Όλες οι κατηγορίες →",
     "period": "Περίοδος",
     "from": "Από",
     "to": "Έως",
@@ -300,7 +301,9 @@
     "spanYear": "Έτος",
     "spanCustom": "Δική μου",
     "previousPeriod": "Προηγούμενη περίοδος",
-    "nextPeriod": "Επόμενη περίοδος"
+    "nextPeriod": "Επόμενη περίοδος",
+    "timesBought_one": "αγοράστηκε {{count}} φορά",
+    "timesBought_other": "αγοράστηκε {{count}} φορές"
   },
   "categories": {
     "empty": "Δεν υπάρχουν ακόμη κατηγορίες",

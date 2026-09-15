@@ -267,6 +267,7 @@
     "empty": "ჯერ არაფერია საჩვენებელი",
     "emptyHint": "ანგარიშგება გამოჩნდება, როცა ტრანზაქციები გექნებათ.",
     "spendingByCategory": "ხარჯი კატეგორიების მიხედვით",
+    "spendingByItem": "ხარჯები ნივთების მიხედვით",
     "cashFlow": "ფულადი ნაკადი",
     "netWorthOverTime": "წმინდა აქტივები დროში",
     "spentThisPeriod": "დაიხარჯა პერიოდში",
@@ -285,9 +286,9 @@
     "step": "ბიჯი",
     "tabOverview": "მიმოხილვა",
     "tabCategories": "კატეგორიები",
+    "tabItems": "ნივთები",
     "tabFlow": "ნაკადი",
     "tabWorth": "აქტივები",
-    "allCategories": "ყველა კატეგორია →",
     "period": "პერიოდი",
     "from": "დან",
     "to": "მდე",
@@ -300,7 +301,9 @@
     "spanYear": "წელი",
     "spanCustom": "საკუთარი",
     "previousPeriod": "წინა პერიოდი",
-    "nextPeriod": "შემდეგი პერიოდი"
+    "nextPeriod": "შემდეგი პერიოდი",
+    "timesBought_one": "ნაყიდია {{count}}-ჯერ",
+    "timesBought_other": "ნაყიდია {{count}}-ჯერ"
   },
   "categories": {
     "empty": "კატეგორიები ჯერ არ არის",
