@@ -44,9 +44,9 @@ import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
 import { ReceiptButton } from '@/features/ai/components/ReceiptButton';
+import { Section } from '@/components/rows/Section';
 import type { ReceiptItem } from '@/features/ai/domain/receipt';
 import { attachPhoto } from '@/features/attachments/domain/store';
-import { Card } from '@/components/ui/Card';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
@@ -305,35 +305,32 @@ const EditTransactionScreen = () => {
               />
             ) : null}
 
-            {prefs.assistantButton || prefs.receiptButton ? (
-              <Card>
-                <Stack gap="field">
-                  {prefs.assistantButton ? (
-                    <AssistantComposer
-                      onFocus={reachComposer}
-                      context={context}
-                      past={past ?? []}
-                      listensFirst={prefs.assistantVoiceFirst}
-                      onFilled={(draft) => {
-                        fillRef.current?.(draft);
+            {prefs.assistantButton ? (
+              <Section title={t('settings.ai')}>
+                <AssistantComposer
+                  onFocus={reachComposer}
+                  context={context}
+                  past={past ?? []}
+                  listensFirst={prefs.assistantVoiceFirst}
+                  onFilled={(draft) => {
+                    fillRef.current?.(draft);
 
-                        if (prefs.assistantAutoSave)
-                          void submitRef.current?.();
-                      }}
-                    />
-                  ) : null}
+                    if (prefs.assistantAutoSave) void submitRef.current?.();
+                  }}
+                />
+              </Section>
+            ) : null}
 
-                  {prefs.receiptButton ? (
-                    <ReceiptButton
-                      onRead={(receipt, uri) => {
-                        appendRef.current?.(receipt.items);
+            {prefs.receiptButton ? (
+              <Section title={t('transactions.receiptTitle')}>
+                <ReceiptButton
+                  onRead={(receipt, uri) => {
+                    appendRef.current?.(receipt.items);
 
-                        if (prefs.receiptAttach) void attachPhoto(id, uri);
-                      }}
-                    />
-                  ) : null}
-                </Stack>
-              </Card>
+                    if (prefs.receiptAttach) void attachPhoto(id, uri);
+                  }}
+                />
+              </Section>
             ) : null}
           </Stack>
         }
