@@ -23,23 +23,39 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
           disabled={!onPressRow}
           accessibilityRole={onPressRow ? 'button' : undefined}
           onPress={() => onPressRow?.(row.id)}
-          className={`flex-row items-start gap-3 py-3 ${
-            index === 0 ? '' : 'border-t border-border'
-          }`}
+          className={`flex-row items-center gap-3 ${
+            row.lead ? 'py-4' : 'py-3'
+          } ${index === 0 ? '' : 'border-t border-border'}`}
         >
-          <Icon
-            name={row.icon}
-            size={18}
-            color={row.tint ?? theme.mutedForeground}
-          />
+          {row.filled ? (
+            <View
+              className="h-10 w-10 items-center justify-center rounded-full"
+              style={{ backgroundColor: row.tint ?? theme.muted }}
+            >
+              <Icon name={row.icon} size={20} color={theme.background} />
+            </View>
+          ) : (
+            <Icon
+              name={row.icon}
+              size={18}
+              color={row.tint ?? theme.mutedForeground}
+            />
+          )}
 
           <Text variant="caption" className="w-28">
             {t(row.label)}
           </Text>
 
           <Text
+            variant={row.lead ? 'label' : undefined}
             className="flex-1 text-right"
-            style={row.tint ? { color: row.tint } : undefined}
+            style={
+              row.filled
+                ? undefined
+                : row.tint
+                  ? { color: row.tint }
+                  : undefined
+            }
           >
             {row.value}
           </Text>

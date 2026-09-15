@@ -176,7 +176,7 @@ const ViewTransactionScreen = () => {
     account: named(row.accountId),
     counterAccount: named(row.counterAccountId),
     category,
-    payee: null,
+    payee: bought.length > 0 ? bought.join(', ') : null,
     tags: tagNames,
     when: dates(row.occurredAt, true),
     type: t(`transactions.type.${row.type}`),
@@ -201,7 +201,9 @@ const ViewTransactionScreen = () => {
         icon: split
           ? SPLIT_ICON
           : (asIconName(row.categoryIcon) ?? detail.icon),
-        tint: split ? theme.primary : (row.categoryColor ?? undefined),
+        tint: split ? theme.primary : (row.categoryColor ?? theme.primary),
+        filled: true,
+        lead: true,
       };
 
     return AMOUNT_ROWS.includes(detail.id)

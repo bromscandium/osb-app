@@ -169,7 +169,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
     <View className="bg-background" style={{ paddingTop: insets.top }}>
       <ScreenHeader
         action={
-          <View className="items-end justify-center">
+          <View className="items-end justify-center" style={{ minHeight: 44 }}>
             {actions.map((one, at) =>
               stacked(
                 one.key,

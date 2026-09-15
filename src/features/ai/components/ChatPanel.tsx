@@ -15,13 +15,11 @@ import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { READY, readReady } from '@/features/ai/domain/choice';
 import {
-  chatModes,
   draftSummary,
-  MODE_ICONS,
-  MODE_LABELS,
   sendsDigest,
   type ChatMode,
 } from '@/features/ai/domain/chat';
+import { ChatModeMenu } from '@/features/ai/components/ChatModePicker';
 import { missingIn, readEntryReply } from '@/features/ai/domain/entry';
 import { clockOf } from '@/features/ai/domain/clock';
 import { fillGaps } from '@/features/ai/domain/fill-gaps';
@@ -43,6 +41,7 @@ import { newId } from '@/lib/id';
 import { nowIso } from '@/lib/time';
 import { cn } from '@/lib/cn';
 import { useTheme } from '@/lib/theme';
+import { useChatModeStore } from '@/store/chat-mode';
 import { useChatStore } from '@/store/chat';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useFormattingStore } from '@/store/formatting';
@@ -116,10 +115,12 @@ export const ChatPanel = () => {
   );
   const table = useRatesStore((store) => store.table);
 
-  const [mode, setMode] = useState<ChatMode>('read');
+  const mode = useChatModeStore((state) => state.mode);
+  const setMode = useChatModeStore((state) => state.setMode);
   const [said, setSaid] = useState('');
   const [busy, setBusy] = useState(false);
-  const [pickingMode, setPickingMode] = useState(false);
+  const pickingMode = useChatModeStore((state) => state.picking);
+  const setPickingMode = useChatModeStore((state) => state.setPicking);
   const messages = useChatStore((state) => state.messages);
   const setMessages = useChatStore((state) => state.setMessages);
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
@@ -822,37 +823,13 @@ export const ChatPanel = () => {
 
       <View
         className={cn(
-          'absolute left-0 right-0 top-3 items-start',
+          'absolute left-0 right-0 top-0 items-end',
           LAYOUT.screenX,
         )}
         style={{ zIndex: 20, elevation: 8 }}
       >
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t(MODE_LABELS[mode])}
-          disabled={!ready}
-          onPress={() => setPickingMode((was) => !was)}
-          className={cn(
-            'h-10 flex-row items-center gap-2 rounded-full border border-border bg-card px-3 active:opacity-70',
-            !ready && 'opacity-60',
-          )}
-        >
-          <Icon
-            name={MODE_ICONS[mode]}
-            size={16}
-            color={ready ? theme.primary : theme.mutedForeground}
-          />
-          <Text variant="label">{t(MODE_LABELS[mode])}</Text>
-          <Icon
-            name={pickingMode ? 'ChevronUp' : 'ChevronDown'}
-            size={16}
-            color={theme.mutedForeground}
-          />
-        </Pressable>
-
         <Animated.View
           pointerEvents={pickingMode ? 'auto' : 'none'}
-          className="mt-2"
           style={{
             opacity: menuFade,
             transform: [
@@ -865,32 +842,7 @@ export const ChatPanel = () => {
             ],
           }}
         >
-          <View className="overflow-hidden rounded-lg border border-border bg-card">
-            {chatModes.map((value) => (
-              <Pressable
-                key={value}
-                accessibilityRole="button"
-                accessibilityState={{ selected: value === mode }}
-                onPress={() => {
-                  setMode(value);
-                  setPickingMode(false);
-                }}
-                className="flex-row items-center gap-3 px-4 py-3 active:opacity-70"
-              >
-                <Icon
-                  name={MODE_ICONS[value]}
-                  size={16}
-                  color={value === mode ? theme.primary : theme.mutedForeground}
-                />
-                <Text
-                  variant="label"
-                  tone={value === mode ? 'primary' : undefined}
-                >
-                  {t(MODE_LABELS[value])}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
+          <ChatModeMenu />
         </Animated.View>
       </View>
 
