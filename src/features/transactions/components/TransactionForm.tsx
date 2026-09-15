@@ -419,6 +419,9 @@ export const TransactionForm = ({
       received:
         draft.received === null ? current.received : String(draft.received),
       itemsLine: draft.payee ?? current.itemsLine,
+      itemPrices: draft.itemPrices
+        ? [...draft.itemPrices]
+        : current.itemPrices,
       note: draft.note ?? current.note,
     })),
   );

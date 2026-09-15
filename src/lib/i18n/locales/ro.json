@@ -193,7 +193,9 @@
     "position": "Articol",
     "receiptTitle": "Bonuri",
     "receiptButton": "Scanează bonul",
-    "receiptAttach": "Păstrează fotografia cu tranzacția"
+    "receiptAttach": "Păstrează fotografia cu tranzacția",
+    "receiptAsk": "Citește acest bon.",
+    "receiptUnread": "Bonul nu a putut fi citit"
   },
   "accounts": {
     "title": "Conturi",

@@ -191,7 +191,9 @@
     "position": "Artikel",
     "receiptTitle": "Belege",
     "receiptButton": "Beleg scannen",
-    "receiptAttach": "Foto bei der Buchung behalten"
+    "receiptAttach": "Foto bei der Buchung behalten",
+    "receiptAsk": "Lies diesen Beleg.",
+    "receiptUnread": "Beleg konnte nicht gelesen werden"
   },
   "accounts": {
     "title": "Konten",

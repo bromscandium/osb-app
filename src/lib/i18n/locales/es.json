@@ -193,7 +193,9 @@
     "position": "Artículo",
     "receiptTitle": "Recibos",
     "receiptButton": "Escanear recibo",
-    "receiptAttach": "Guardar la foto con la transacción"
+    "receiptAttach": "Guardar la foto con la transacción",
+    "receiptAsk": "Lee este recibo.",
+    "receiptUnread": "No se pudo leer el recibo"
   },
   "accounts": {
     "title": "Cuentas",

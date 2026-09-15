@@ -20,7 +20,8 @@ export const Input = ({ className, style, multiline, ...props }: Props) => {
       style={[
         scaledFont('body', fontScale),
         { color: palette.foreground },
-        multiline ? { textAlignVertical: 'top' as const } : null,
+        { textAlignVertical: multiline ? ('top' as const) : ('center' as const) },
+        multiline ? null : { paddingVertical: 0 },
         style,
       ]}
       className={cn(

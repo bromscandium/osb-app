@@ -64,7 +64,22 @@ export const gemini: AiVendor = {
       { 'x-goog-api-key': key },
       {
         systemInstruction: { parts: [{ text: request.system }] },
-        contents: [{ role: 'user', parts: [{ text: request.user }] }],
+        contents: [
+          {
+            role: 'user',
+            parts: request.picture
+              ? [
+                  {
+                    inline_data: {
+                      mime_type: request.picture.mime,
+                      data: request.picture.base64,
+                    },
+                  },
+                  { text: request.user },
+                ]
+              : [{ text: request.user }],
+          },
+        ],
         generationConfig: { maxOutputTokens: request.maxTokens },
         ...(request.tools && request.tools.length > 0
           ? {

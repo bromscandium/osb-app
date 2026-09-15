@@ -193,7 +193,9 @@
     "position": "Articolo",
     "receiptTitle": "Scontrini",
     "receiptButton": "Scansiona scontrino",
-    "receiptAttach": "Conserva la foto con la transazione"
+    "receiptAttach": "Conserva la foto con la transazione",
+    "receiptAsk": "Leggi questo scontrino.",
+    "receiptUnread": "Impossibile leggere lo scontrino"
   },
   "accounts": {
     "title": "Conti",

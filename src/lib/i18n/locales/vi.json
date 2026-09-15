@@ -189,7 +189,9 @@
     "position": "Mặt hàng",
     "receiptTitle": "Hóa đơn",
     "receiptButton": "Quét hóa đơn",
-    "receiptAttach": "Giữ ảnh cùng giao dịch"
+    "receiptAttach": "Giữ ảnh cùng giao dịch",
+    "receiptAsk": "Đọc hóa đơn này.",
+    "receiptUnread": "Không đọc được hóa đơn"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -681,7 +683,7 @@
     "about": "Giới thiệu",
     "version": "Phiên bản",
     "faq": "Câu hỏi thường gặp",
-    "items": "Món hàng",
+    "items": "Mặt hàng",
     "recurring": "Định kỳ",
     "cloud": "Đám mây",
     "translationNotice": "Bản dịch này được làm với sự trợ giúp của AI. Nếu bạn thấy chỗ nào chưa đúng, xin hãy viết cho chúng tôi.",

@@ -48,7 +48,6 @@ import { baseAmount } from '@/lib/money/base-amount';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 
-const AMOUNT_ROWS: readonly string[] = ['ownAmount', 'baseAmount'];
 
 const ViewTransactionScreen = () => {
   const { t, i18n } = useTranslation();
@@ -214,7 +213,6 @@ const ViewTransactionScreen = () => {
           ? SPLIT_ICON
           : (asIconName(row.categoryIcon) ?? detail.icon),
         tint: split ? theme.primary : (row.categoryColor ?? theme.primary),
-        filled: true,
       };
 
     if (detail.id === 'account')
@@ -225,9 +223,13 @@ const ViewTransactionScreen = () => {
         filled: true,
       };
 
-    return AMOUNT_ROWS.includes(detail.id)
-      ? { ...detail, tint: theme[directionOf(row.type, row.amount).tone] }
-      : detail;
+    if (detail.id === 'ownAmount') {
+      const way = directionOf(row.type, row.amount);
+
+      return { ...detail, tint: theme[way.tone], mark: way.icon };
+    }
+
+    return detail;
   });
 
   return (

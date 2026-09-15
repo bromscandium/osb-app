@@ -191,7 +191,9 @@
     "position": "वस्तु",
     "receiptTitle": "रसीदें",
     "receiptButton": "रसीद स्कैन करें",
-    "receiptAttach": "फ़ोटो लेनदेन के साथ रखें"
+    "receiptAttach": "फ़ोटो लेनदेन के साथ रखें",
+    "receiptAsk": "यह रसीद पढ़ें।",
+    "receiptUnread": "रसीद पढ़ी नहीं जा सकी"
   },
   "accounts": {
     "title": "खाते",

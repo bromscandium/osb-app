@@ -37,6 +37,8 @@ import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
+import { ReceiptButton } from '@/features/ai/components/ReceiptButton';
+import { fromReceipt } from '@/features/ai/domain/receipt';
 import { attachPhoto, pickPhoto } from '@/features/attachments/domain/store';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
 import { leaveApp } from '@/features/navigation/hooks/useSystemBack';
@@ -232,6 +234,15 @@ const NewTransactionScreen = () => {
         }
         below={
           <Stack gap="field">
+            {prefs.receiptButton ? (
+              <ReceiptButton
+                onRead={(receipt, uri) => {
+                  fillRef.current?.(fromReceipt(receipt));
+                  if (prefs.receiptAttach) setWaiting((held) => [...held, uri]);
+                }}
+              />
+            ) : null}
+
             {prefs.assistantButton ? (
               <AssistantComposer
                 onFocus={reachComposer}

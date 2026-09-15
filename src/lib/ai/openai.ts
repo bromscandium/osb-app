@@ -16,7 +16,20 @@ export const openai: AiVendor = {
         max_completion_tokens: request.maxTokens,
         messages: [
           { role: 'system', content: request.system },
-          { role: 'user', content: request.user },
+          {
+            role: 'user',
+            content: request.picture
+              ? [
+                  { type: 'text', text: request.user },
+                  {
+                    type: 'image_url',
+                    image_url: {
+                      url: `data:${request.picture.mime};base64,${request.picture.base64}`,
+                    },
+                  },
+                ]
+              : request.user,
+          },
         ],
       },
     );

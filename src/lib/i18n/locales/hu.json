@@ -191,7 +191,9 @@
     "position": "Tétel",
     "receiptTitle": "Nyugták",
     "receiptButton": "Nyugta beolvasása",
-    "receiptAttach": "Fotó megtartása a tranzakcióval"
+    "receiptAttach": "Fotó megtartása a tranzakcióval",
+    "receiptAsk": "Olvasd el ezt a nyugtát.",
+    "receiptUnread": "A nyugtát nem sikerült beolvasni"
   },
   "accounts": {
     "title": "Számlák",
@@ -691,7 +693,7 @@
     "about": "Névjegy",
     "version": "Verzió",
     "faq": "Gyakori kérdések",
-    "items": "Tárgyak",
+    "items": "Tételek",
     "recurring": "Ismétlődő",
     "cloud": "Felhő",
     "translationNotice": "A fordítás mesterséges intelligencia segítségével készült. Ha hibát találsz, kérjük, írj nekünk.",

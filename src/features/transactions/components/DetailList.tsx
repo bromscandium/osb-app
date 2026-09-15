@@ -61,6 +61,14 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
           >
             {row.value}
           </Text>
+
+          {row.mark ? (
+            <Icon
+              name={row.mark}
+              size={16}
+              color={row.tint ?? theme.mutedForeground}
+            />
+          ) : null}
         </Pressable>
       ))}
     </View>

@@ -54,3 +54,16 @@ export const detachPhoto = async (id: string, uri: string): Promise<void> => {
 
   await db.delete(attachments).where(eq(attachments.id, id));
 };
+
+export const photoAsPicture = async (
+  uri: string,
+): Promise<{ base64: string; mime: string } | null> => {
+  const file = new File(uri);
+  if (!file.exists) return null;
+
+  const base64 = await file.base64();
+
+  return base64
+    ? { base64, mime: file.type ?? 'image/jpeg' }
+    : null;
+};

@@ -203,12 +203,7 @@ const ReportsScreen = () => {
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
-      {loading ? (
-        <View className="flex-1 items-center justify-center py-10">
-          <Loader />
-        </View>
-      ) : (
-        <View className="flex-1 flex-row border-t border-border">
+      <View className="flex-1 flex-row border-t border-border">
           <SideRail
             options={reportOrder.map((key) => {
               const entry = reportTabList.find((one) => one.key === key);
@@ -224,15 +219,20 @@ const ReportsScreen = () => {
             onReorder={(order) => void setReportOrder(order)}
           />
 
-          <TabPager index={Math.max(0, reportOrder.indexOf(tab))}>
-            {reportOrder.map((key) => (
-              <ScrollArea key={key} contentContainerClassName={LAYOUT.screen}>
-                {panels[key]}
-              </ScrollArea>
-            ))}
-          </TabPager>
+          {loading ? (
+            <View className="flex-1 items-center justify-center py-10">
+              <Loader />
+            </View>
+          ) : (
+            <TabPager index={Math.max(0, reportOrder.indexOf(tab))}>
+              {reportOrder.map((key) => (
+                <ScrollArea key={key} contentContainerClassName={LAYOUT.screen}>
+                  {panels[key]}
+                </ScrollArea>
+              ))}
+            </TabPager>
+          )}
         </View>
-      )}
 
       <ReportSettingsSheet
         visible={settingsOpen}

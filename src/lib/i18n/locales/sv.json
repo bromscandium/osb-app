@@ -191,7 +191,9 @@
     "position": "Vara",
     "receiptTitle": "Kvitton",
     "receiptButton": "Skanna kvitto",
-    "receiptAttach": "Behåll fotot med transaktionen"
+    "receiptAttach": "Behåll fotot med transaktionen",
+    "receiptAsk": "Läs det här kvittot.",
+    "receiptUnread": "Kvittot kunde inte läsas"
   },
   "accounts": {
     "title": "Konton",

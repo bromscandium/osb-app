@@ -186,7 +186,9 @@ export const TransactionItemField = ({
           />
         </View>
 
-        {priceField(held.length, true)}
+        {priceField(held.length, held.length === 0)}
+
+        {held.length === 0 ? null : <View className="h-13 w-13" />}
       </View>
 
       {error ? (

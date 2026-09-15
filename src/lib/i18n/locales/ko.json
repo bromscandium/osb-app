@@ -189,7 +189,9 @@
     "position": "품목",
     "receiptTitle": "영수증",
     "receiptButton": "영수증 스캔",
-    "receiptAttach": "사진을 거래와 함께 보관"
+    "receiptAttach": "사진을 거래와 함께 보관",
+    "receiptAsk": "이 영수증을 읽어 줘.",
+    "receiptUnread": "영수증을 읽지 못했습니다"
   },
   "accounts": {
     "title": "계정",

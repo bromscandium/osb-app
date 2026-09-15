@@ -189,7 +189,9 @@
     "position": "商品",
     "receiptTitle": "小票",
     "receiptButton": "扫描小票",
-    "receiptAttach": "将照片保存在交易中"
+    "receiptAttach": "将照片保存在交易中",
+    "receiptAsk": "读取这张小票。",
+    "receiptUnread": "无法读取小票"
   },
   "accounts": {
     "title": "账户",
@@ -681,7 +683,7 @@
     "about": "关于",
     "version": "版本",
     "faq": "常见问题",
-    "items": "物品",
+    "items": "商品",
     "recurring": "周期",
     "cloud": "云",
     "translationNotice": "本翻译由人工智能协助完成。若发现不妥之处，请写信告诉我们。",

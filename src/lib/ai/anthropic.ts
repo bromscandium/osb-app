@@ -23,7 +23,24 @@ export const anthropic: AiVendor = {
         model,
         max_tokens: request.maxTokens,
         system: request.system,
-        messages: [{ role: 'user', content: request.user }],
+        messages: [
+          {
+            role: 'user',
+            content: request.picture
+              ? [
+                  {
+                    type: 'image',
+                    source: {
+                      type: 'base64',
+                      media_type: request.picture.mime,
+                      data: request.picture.base64,
+                    },
+                  },
+                  { type: 'text', text: request.user },
+                ]
+              : request.user,
+          },
+        ],
       },
     );
 

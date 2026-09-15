@@ -195,7 +195,9 @@
     "position": "Pozycja",
     "receiptTitle": "Paragony",
     "receiptButton": "Zeskanuj paragon",
-    "receiptAttach": "Zachowaj zdjęcie przy transakcji"
+    "receiptAttach": "Zachowaj zdjęcie przy transakcji",
+    "receiptAsk": "Odczytaj ten paragon.",
+    "receiptUnread": "Nie udało się odczytać paragonu"
   },
   "accounts": {
     "title": "Konta",
@@ -711,7 +713,7 @@
     "about": "O aplikacji",
     "version": "Wersja",
     "faq": "Częste pytania",
-    "items": "Rzeczy",
+    "items": "Pozycje",
     "recurring": "Cykliczne",
     "cloud": "Chmura",
     "translationNotice": "Te tłumaczenia powstały z pomocą sztucznej inteligencji. Jeśli zauważysz błąd, napisz do nas.",

@@ -193,7 +193,9 @@
     "position": "Article",
     "receiptTitle": "Reçus",
     "receiptButton": "Scanner un reçu",
-    "receiptAttach": "Garder la photo avec la transaction"
+    "receiptAttach": "Garder la photo avec la transaction",
+    "receiptAsk": "Lis ce reçu.",
+    "receiptUnread": "Impossible de lire le reçu"
   },
   "accounts": {
     "title": "Comptes",

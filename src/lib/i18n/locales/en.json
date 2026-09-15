@@ -191,7 +191,9 @@
     "position": "Item",
     "receiptTitle": "Receipts",
     "receiptButton": "Scan a receipt",
-    "receiptAttach": "Keep the photo with the transaction"
+    "receiptAttach": "Keep the photo with the transaction",
+    "receiptAsk": "Read this receipt.",
+    "receiptUnread": "Could not read the receipt"
   },
   "accounts": {
     "title": "Accounts",

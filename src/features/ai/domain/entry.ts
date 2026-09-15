@@ -34,6 +34,7 @@ export interface EntryReply {
   counterAccountId: string | null;
   rate: number | null;
   received: number | null;
+  itemPrices?: readonly string[];
   parts: readonly EntryPart[];
 }
 

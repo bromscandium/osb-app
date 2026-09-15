@@ -38,7 +38,6 @@ export const TextSizeSection = () => {
           min={FONT_SCALE_MIN}
           max={FONT_SCALE_MAX}
           step={FONT_SCALE_STEP}
-          disabled={useSystemFontScale}
           onChange={(scale) => void setFontScale(scale)}
         />
       </View>

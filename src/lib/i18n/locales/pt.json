@@ -193,7 +193,9 @@
     "position": "Item",
     "receiptTitle": "Recibos",
     "receiptButton": "Digitalizar recibo",
-    "receiptAttach": "Guardar a foto com a transação"
+    "receiptAttach": "Guardar a foto com a transação",
+    "receiptAsk": "Lê este recibo.",
+    "receiptUnread": "Não foi possível ler o recibo"
   },
   "accounts": {
     "title": "Contas",
@@ -701,7 +703,7 @@
     "about": "Acerca",
     "version": "Versão",
     "faq": "Perguntas frequentes",
-    "items": "Artigos",
+    "items": "Itens",
     "recurring": "Recorrentes",
     "cloud": "Nuvem",
     "translationNotice": "Estas traduções foram feitas com a ajuda de IA. Se notar um erro, escreva-nos.",

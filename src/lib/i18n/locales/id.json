@@ -189,7 +189,9 @@
     "position": "Barang",
     "receiptTitle": "Struk",
     "receiptButton": "Pindai struk",
-    "receiptAttach": "Simpan foto bersama transaksi"
+    "receiptAttach": "Simpan foto bersama transaksi",
+    "receiptAsk": "Baca struk ini.",
+    "receiptUnread": "Struk tidak terbaca"
   },
   "accounts": {
     "title": "Akun",

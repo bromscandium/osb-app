@@ -195,7 +195,9 @@
     "position": "Položka",
     "receiptTitle": "Účtenky",
     "receiptButton": "Naskenovat účtenku",
-    "receiptAttach": "Ponechat fotku u transakce"
+    "receiptAttach": "Ponechat fotku u transakce",
+    "receiptAsk": "Přečti tuto účtenku.",
+    "receiptUnread": "Účtenku se nepodařilo přečíst"
   },
   "accounts": {
     "title": "Účty",

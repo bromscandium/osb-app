@@ -191,7 +191,9 @@
     "position": "Ürün",
     "receiptTitle": "Fişler",
     "receiptButton": "Fiş tara",
-    "receiptAttach": "Fotoğrafı işlemle birlikte sakla"
+    "receiptAttach": "Fotoğrafı işlemle birlikte sakla",
+    "receiptAsk": "Bu fişi oku.",
+    "receiptUnread": "Fiş okunamadı"
   },
   "accounts": {
     "title": "Hesaplar",
