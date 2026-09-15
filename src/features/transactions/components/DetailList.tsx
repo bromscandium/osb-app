@@ -34,7 +34,7 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
               icon={row.icon}
               color={row.tint ?? null}
               fallback={row.icon}
-              size={40}
+              size={28}
             />
           ) : (
             <Icon

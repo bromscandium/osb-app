@@ -54,11 +54,11 @@ interface DetailSpec {
 
 const SPECS: readonly DetailSpec[] = [
   { id: 'category', label: 'transactions.category', icon: 'Shapes' },
+  { id: 'account', label: 'transactions.account', icon: 'Wallet' },
   { id: 'ownAmount', label: 'transactions.amount', icon: 'Coins' },
   { id: 'baseAmount', label: 'transactions.baseRate', icon: 'Globe' },
   { id: 'received', label: 'transactions.received', icon: 'ArrowDownLeft' },
   { id: 'rate', label: 'transactions.rate', icon: 'Repeat' },
-  { id: 'account', label: 'transactions.account', icon: 'Wallet' },
   {
     id: 'counterAccount',
     label: 'transactions.counterAccount',

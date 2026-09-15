@@ -858,7 +858,6 @@ export const ChatPanel = () => {
             <Input
               value={said}
               autoFocus={false}
-              multiline
               editable={ready}
               placeholder={t(ready ? 'ai.ask' : 'ai.needsKey')}
               className={cn(

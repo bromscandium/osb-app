@@ -215,7 +215,14 @@ const ViewTransactionScreen = () => {
           : (asIconName(row.categoryIcon) ?? detail.icon),
         tint: split ? theme.primary : (row.categoryColor ?? theme.primary),
         filled: true,
-        lead: true,
+      };
+
+    if (detail.id === 'account')
+      return {
+        ...detail,
+        icon: asIconName(standing?.icon ?? null) ?? detail.icon,
+        tint: standing?.color ?? theme.primary,
+        filled: true,
       };
 
     return AMOUNT_ROWS.includes(detail.id)
@@ -311,44 +318,6 @@ const ViewTransactionScreen = () => {
       />
 
       <Stack>
-        {split ? (
-          <Card>
-            <DraftParts
-              parts={parts.map((part) => ({
-                amount: Math.abs(fromMicros(microsFromRaw(part.amount))),
-                income: part.amount > 0,
-                categoryId: part.categoryId,
-                accountId: part.accountId,
-                note: part.note,
-              }))}
-              faces={parts.map((part) => ({
-                accountCurrency: part.accountCurrency,
-                rate:
-                  part.accountAmount === null || part.amount === 0
-                    ? 1
-                    : Math.abs(part.accountAmount / part.amount),
-                categoryName: part.categoryName,
-                categoryIcon: part.categoryIcon,
-                categoryColor: part.categoryColor,
-                accountName: part.accountName,
-              }))}
-              total={Math.abs(fromMicros(microsFromRaw(groupTotal)))}
-              currency={row.currency}
-              locale={i18n.language}
-            />
-          </Card>
-        ) : null}
-
-        <Card>
-          <DetailList
-            rows={details}
-            onPressRow={(rowId) => {
-              if (rowId === 'rate') setFlipped((was) => !was);
-              if (rowId === 'status') setStaging(true);
-            }}
-          />
-        </Card>
-
         {bought.length > 0 ? (
           <Card>
             <View className="gap-3">
@@ -388,6 +357,44 @@ const ViewTransactionScreen = () => {
             </View>
           </Card>
         ) : null}
+        {split ? (
+          <Card>
+            <DraftParts
+              parts={parts.map((part) => ({
+                amount: Math.abs(fromMicros(microsFromRaw(part.amount))),
+                income: part.amount > 0,
+                categoryId: part.categoryId,
+                accountId: part.accountId,
+                note: part.note,
+              }))}
+              faces={parts.map((part) => ({
+                accountCurrency: part.accountCurrency,
+                rate:
+                  part.accountAmount === null || part.amount === 0
+                    ? 1
+                    : Math.abs(part.accountAmount / part.amount),
+                categoryName: part.categoryName,
+                categoryIcon: part.categoryIcon,
+                categoryColor: part.categoryColor,
+                accountName: part.accountName,
+              }))}
+              total={Math.abs(fromMicros(microsFromRaw(groupTotal)))}
+              currency={row.currency}
+              locale={i18n.language}
+            />
+          </Card>
+        ) : null}
+
+        <Card>
+          <DetailList
+            rows={details}
+            onPressRow={(rowId) => {
+              if (rowId === 'rate') setFlipped((was) => !was);
+              if (rowId === 'status') setStaging(true);
+            }}
+          />
+        </Card>
+
       </Stack>
     </Screen>
   );

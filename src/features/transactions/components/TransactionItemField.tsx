@@ -124,8 +124,8 @@ export const TransactionItemField = ({
       </View>
     );
 
-  const priceField = (at: number) => (
-    <View className="w-24">
+  const priceField = (at: number, wide = false) => (
+    <View style={{ width: wide ? 160 : 96 }}>
       <Input
         value={prices[at] ?? ''}
         placeholder={t('transactions.amount')}
@@ -186,9 +186,7 @@ export const TransactionItemField = ({
           />
         </View>
 
-        {priceField(held.length)}
-
-        <View className="h-13 w-13" />
+        {priceField(held.length, true)}
       </View>
 
       {error ? (
