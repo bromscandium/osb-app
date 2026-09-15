@@ -47,7 +47,6 @@ export const FlowPanel = ({
       <Section title={t('reports.cashFlow')}>
         <MonthBars
           width={width}
-          labels={flow.map((bucket) => bucket.month.slice(5))}
           earned={flow.map((bucket) => Number(bucket.earned))}
           spent={flow.map((bucket) => Number(bucket.spent))}
         />
@@ -59,7 +58,7 @@ export const FlowPanel = ({
             onPress={() => onBucket(bucket.month)}
             className="flex-row items-center gap-3 border-b border-border py-2 active:opacity-70"
           >
-            <View className="flex-1" />
+            <Text className="flex-1">{bucket.month}</Text>
             <Text variant="caption" tone="income">
               {money(Number(bucket.earned))}
             </Text>

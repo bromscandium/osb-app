@@ -21,13 +21,11 @@ import { tagLinkQuery } from '@/lib/db/repositories/tag-links';
 import { highlightsOf } from '@/features/reports/domain/highlights';
 import type { DayRange } from '@/features/reports/domain/report-period';
 import { useLiveData } from '@/hooks/useLiveData';
+import { useRangeRows } from '@/features/reports/hooks/useRangeRows';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
-import {
-  carriedBeforeQuery,
-  transactionsBetweenQuery,
-} from '@/lib/db/repositories/transactions';
+import { carriedBeforeQuery } from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
 
 const LEDGER = ['transactions', 'accounts', 'categories', 'payees'];
@@ -59,11 +57,7 @@ export const useReportData = (
   const { from, to } = range;
   const previous = useMemo(() => shifted(from, to), [from, to]);
 
-  const { data } = useLiveData(
-    () => transactionsBetweenQuery(from, to),
-    LEDGER,
-    [from, to],
-  );
+  const data = useRangeRows(from, to);
 
   const table = useRatesStore((state) => state.table);
   const { data: accounts } = useLiveData(
@@ -101,23 +95,15 @@ export const useReportData = (
     [from, baseCurrency, accountId],
   );
 
-  const { data: earlier } = useLiveData(
-    () => transactionsBetweenQuery(previous.from, previous.to),
-    LEDGER,
-    [previous.from, previous.to],
-  );
+  const earlier = useRangeRows(previous.from, previous.to);
 
   const rows = useMemo(
-    () =>
-      ((data ?? []) as CategoryRow[]).filter((row) => touches(row, accountId)),
+    () => (data ?? []).filter((row) => touches(row, accountId)),
     [data, accountId],
   );
 
   const before = useMemo(
-    () =>
-      ((earlier ?? []) as CategoryRow[]).filter((row) =>
-        touches(row, accountId),
-      ),
+    () => (earlier ?? []).filter((row) => touches(row, accountId)),
     [earlier, accountId],
   );
 

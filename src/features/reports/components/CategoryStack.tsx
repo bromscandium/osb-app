@@ -17,12 +17,17 @@ export interface StackSlice {
 
 interface Props {
   data: readonly StackSlice[];
-  chosen: string | null;
+  chosen: readonly string[];
   onPick: (key: string) => void;
 }
 
 export const CategoryStack = ({ data, chosen, onPick }: Props) => {
-  const whole = data.reduce((sum, slice) => sum + Math.abs(slice.total), 0);
+  const shown =
+    chosen.length === 0
+      ? data
+      : data.filter((slice) => chosen.includes(slice.key));
+
+  const whole = shown.reduce((sum, slice) => sum + Math.abs(slice.total), 0);
 
   if (whole === 0) return null;
 
@@ -31,7 +36,7 @@ export const CategoryStack = ({ data, chosen, onPick }: Props) => {
       className="flex-row overflow-hidden rounded-lg"
       style={{ height: BAR_HEIGHT }}
     >
-      {data.map((slice) => {
+      {shown.map((slice) => {
         const share = Math.max(LEAST_SHARE, Math.abs(slice.total) / whole);
         const paint = isEntityColor(slice.color)
           ? slice.color
@@ -42,13 +47,12 @@ export const CategoryStack = ({ data, chosen, onPick }: Props) => {
             key={slice.key}
             accessibilityRole="button"
             accessibilityLabel={slice.name}
-            accessibilityState={{ selected: slice.key === chosen }}
+            accessibilityState={{ selected: chosen.includes(slice.key) }}
             onPress={() => onPick(slice.key)}
             style={{
               flexGrow: share,
               flexBasis: 0,
               backgroundColor: paint,
-              opacity: chosen === null || chosen === slice.key ? 1 : 0.4,
             }}
           />
         );

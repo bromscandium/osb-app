@@ -30,7 +30,9 @@ interface Props<T extends string> {
 export const RAIL_WIDTH = 74;
 
 const SWIPE = 40;
-const CELL = 58;
+const BUTTON = 54;
+const GAP = 4;
+const CELL = BUTTON + GAP;
 const HOLD_MS = 220;
 
 const moved = <T,>(order: readonly T[], one: T, delta: number): T[] => {
@@ -140,25 +142,27 @@ export const SideRail = <T extends string>({
   const keys = live.map((option) => option.value);
 
   return (
-    <GestureDetector gesture={slide}>
-      <View
-        className="gap-1 border-r border-border"
-        style={{ width: RAIL_WIDTH }}
-      >
-        {live.map((option) => (
-          <RailButton
-            key={option.value}
-            option={option}
-            chosen={option.value === value}
-            dragging={held === option.value}
-            lift={lift}
-            gesture={onReorder ? dragOf(option.value, keys) : undefined}
-            theme={theme}
-            onPress={() => onChange(option.value)}
-          />
-        ))}
-      </View>
-    </GestureDetector>
+    <View
+      className="gap-1 border-r border-border"
+      style={{ width: RAIL_WIDTH }}
+    >
+      {live.map((option) => (
+        <RailButton
+          key={option.value}
+          option={option}
+          chosen={option.value === value}
+          dragging={held === option.value}
+          lift={lift}
+          gesture={
+            onReorder
+              ? Gesture.Exclusive(dragOf(option.value, keys), slide)
+              : slide
+          }
+          theme={theme}
+          onPress={() => onChange(option.value)}
+        />
+      ))}
+    </View>
   );
 };
 
@@ -167,7 +171,8 @@ interface ButtonProps<T extends string> {
   chosen: boolean;
   dragging: boolean;
   lift: ReturnType<typeof useSharedValue<number>>;
-  gesture?: ReturnType<typeof Gesture.Pan>;
+  gesture:
+    ReturnType<typeof Gesture.Exclusive> | ReturnType<typeof Gesture.Pan>;
   theme: ReturnType<typeof useTheme>;
   onPress: () => void;
 }
@@ -196,8 +201,9 @@ const RailButton = <T extends string>({
       accessibilityRole="tab"
       accessibilityState={{ selected: chosen }}
       onPress={onPress}
-      className="items-center justify-center gap-1 px-1 py-2.5"
+      className="items-center justify-center gap-1 px-1"
       style={[
+        { height: BUTTON },
         chosen ? { backgroundColor: `${theme.primary}1F` } : undefined,
         dragging ? { backgroundColor: theme.muted } : undefined,
       ]}
@@ -224,11 +230,7 @@ const RailButton = <T extends string>({
 
   return (
     <Reanimated.View style={float}>
-      {gesture ? (
-        <GestureDetector gesture={gesture}>{button}</GestureDetector>
-      ) : (
-        button
-      )}
+      <GestureDetector gesture={gesture}>{button}</GestureDetector>
     </Reanimated.View>
   );
 };

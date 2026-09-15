@@ -67,6 +67,10 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
     head === 0 ? {} : { height: Math.max(0, tall.value - head) },
   );
 
+  const fading = useAnimatedStyle(() => ({
+    opacity: head === 0 ? 1 : Math.min(1, tall.value / head),
+  }));
+
   const [lit] = useState(() => new Animated.Value(1));
 
   const alike =
@@ -200,7 +204,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
       />
 
       <Reanimated.View style={box} className="overflow-hidden">
-        <Animated.View style={{ opacity: folderShare }}>
+        <Reanimated.View style={fading}>
           <View
             onLayout={(event) => {
               const measured = event.nativeEvent.layout.height;
@@ -250,7 +254,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
               </Animated.View>
             ))}
           </Reanimated.View>
-        </Animated.View>
+        </Reanimated.View>
       </Reanimated.View>
     </View>
   );

@@ -31,24 +31,23 @@ export const CategoriesPanel = ({
   onCategory,
 }: Props) => {
   const { t } = useTranslation();
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string[]>([]);
 
   const entries = sections.find((section) => section.key === kind)?.data ?? [];
-  const widest = widestOf(entries);
 
   const shown =
-    chosen === null
+    chosen.length === 0
       ? entries
-      : [...entries].sort((a, b) =>
-          a.key === chosen ? -1 : b.key === chosen ? 1 : 0,
-        );
+      : entries.filter((entry) => chosen.includes(entry.key));
+
+  const tallest = widestOf(shown);
 
   return (
     <Stack className="flex-1">
       <Segmented
         value={kind}
         onChange={(next) => {
-          setChosen(null);
+          setChosen([]);
           onKindChange(next);
         }}
         options={[
@@ -76,7 +75,13 @@ export const CategoriesPanel = ({
                 total: Number(entry.total),
               }))}
               chosen={chosen}
-              onPick={(key) => setChosen((held) => (held === key ? null : key))}
+              onPick={(key) =>
+                setChosen((held) =>
+                  held.includes(key)
+                    ? held.filter((one) => one !== key)
+                    : [...held, key],
+                )
+              }
             />
           </View>
 
@@ -87,7 +92,7 @@ export const CategoriesPanel = ({
               icon={entry.icon}
               color={entry.color}
               amount={entry.total}
-              share={shareOf(entry, widest)}
+              share={shareOf(entry, tallest)}
               currency={baseCurrency}
               locale={locale}
               onPress={() => onCategory(entry.key, kind)}
