@@ -305,39 +305,27 @@ const EditTransactionScreen = () => {
             ) : null}
 
             {prefs.assistantButton ? (
-              <View className="gap-2">
-                <Text variant="label" tone="muted">
-                  {t('settings.ai')}
-                </Text>
+              <AssistantComposer
+                onFocus={reachComposer}
+                context={context}
+                past={past ?? []}
+                listensFirst={prefs.assistantVoiceFirst}
+                onFilled={(draft) => {
+                  fillRef.current?.(draft);
 
-                <AssistantComposer
-                  onFocus={reachComposer}
-                  context={context}
-                  past={past ?? []}
-                  listensFirst={prefs.assistantVoiceFirst}
-                  onFilled={(draft) => {
-                    fillRef.current?.(draft);
-
-                    if (prefs.assistantAutoSave) void submitRef.current?.();
-                  }}
-                />
-              </View>
+                  if (prefs.assistantAutoSave) void submitRef.current?.();
+                }}
+              />
             ) : null}
 
             {prefs.receiptButton ? (
-              <View className="gap-2">
-                <Text variant="label" tone="muted">
-                  {t('transactions.receiptTitle')}
-                </Text>
+              <ReceiptButton
+                onRead={(receipt, uri) => {
+                  appendRef.current?.(receipt.items);
 
-                <ReceiptButton
-                  onRead={(receipt, uri) => {
-                    appendRef.current?.(receipt.items);
-
-                    if (prefs.receiptAttach) void attachPhoto(id, uri);
-                  }}
-                />
-              </View>
+                  if (prefs.receiptAttach) void attachPhoto(id, uri);
+                }}
+              />
             ) : null}
           </Stack>
         }
