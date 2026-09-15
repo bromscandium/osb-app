@@ -134,6 +134,13 @@
       "when": 1789442209369,
       "tag": "0018_safe_tinkerer",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1789443280406,
+      "tag": "0019_robust_wolfsbane",
+      "breakpoints": true
     }
   ]
 }

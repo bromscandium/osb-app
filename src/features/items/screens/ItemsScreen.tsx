@@ -52,7 +52,7 @@ const ItemsScreen = () => {
 
   const { data } = useLiveData(
     () => itemPageQuery(filter, query, shown + 1),
-    ['payees', 'transactions', 'categories'],
+    ['items', 'transaction_items', 'transactions', 'categories'],
     [narrowing, shown],
   );
 

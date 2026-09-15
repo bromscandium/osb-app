@@ -10,7 +10,7 @@ import {
   words,
 } from '@/lib/db/filters';
 import { transactions } from '@/lib/db/schema/transactions';
-import { payees } from '@/lib/db/schema/payees';
+import { items } from '@/lib/db/schema/items';
 
 describe('oneOf', () => {
   it('constrains nothing when nothing is chosen', () => {
@@ -38,11 +38,11 @@ describe('words', () => {
 
 describe('search', () => {
   it('asks for every word separately, so all must match', () => {
-    expect(search([payees.name], 'aroma kava')).toHaveLength(2);
+    expect(search([items.name], 'aroma kava')).toHaveLength(2);
   });
 
   it('asks for nothing when there is nothing to search for', () => {
-    expect(search([payees.name], '')).toHaveLength(0);
+    expect(search([items.name], '')).toHaveLength(0);
   });
 
   it('asks for nothing when there is nowhere to look', () => {

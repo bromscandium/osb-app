@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { File, Paths } from 'expo-file-system';
 
 import {
@@ -8,7 +8,8 @@ import {
   currencies,
   DATABASE_NAME,
   db,
-  payees,
+  items,
+  transactionItems,
   tags,
   transactions,
 } from '@/lib/db';
@@ -35,7 +36,8 @@ export const buildBundle = async (): Promise<ExportBundle> => {
     typeRows,
     accountRows,
     categoryRows,
-    payeeRows,
+    itemRows,
+    linkRows,
     tagRows,
     transactionRows,
   ] = await Promise.all([
@@ -43,10 +45,19 @@ export const buildBundle = async (): Promise<ExportBundle> => {
     db.select().from(accountTypes),
     db.select().from(accounts),
     db.select().from(categories),
-    db.select().from(payees),
+    db.select().from(items),
+    db.select().from(transactionItems),
     db.select().from(tags),
     db.select().from(transactions),
   ]);
+
+  const linksFor = new Map<string, string[]>();
+
+  for (const link of linkRows) {
+    const held = linksFor.get(link.transactionId) ?? [];
+    held.push(link.itemId);
+    linksFor.set(link.transactionId, held);
+  }
 
   return {
     format: EXPORT_FORMAT,
@@ -75,7 +86,11 @@ export const buildBundle = async (): Promise<ExportBundle> => {
       kind: row.kind,
       parentId: row.parentId,
     })),
-    payees: payeeRows.map((row) => ({ id: row.id, name: row.name })),
+    items: itemRows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      amount: row.amount,
+    })),
     tags: tagRows.map((row) => ({ id: row.id, name: row.name })),
     transactions: transactionRows.map((row) => ({
       id: row.id,
@@ -87,7 +102,7 @@ export const buildBundle = async (): Promise<ExportBundle> => {
       accountId: row.accountId,
       counterAccountId: row.counterAccountId,
       categoryId: row.categoryId,
-      payeeId: row.payeeId,
+      itemIds: linksFor.get(row.id) ?? [],
       note: row.note,
       status: row.status,
       source: row.source,
@@ -118,13 +133,22 @@ export const exportCsv = async (
       currency: transactions.currency,
       accountName: accounts.name,
       categoryName: categories.name,
-      itemsLine: payees.name,
+      itemsLine: sql<string | null>`(
+        SELECT group_concat(name, ', ')
+        FROM (
+          SELECT i.name AS name
+          FROM transaction_items ti
+          JOIN items i ON i.id = ti.item_id
+          WHERE ti.transaction_id = ${transactions.id}
+          ORDER BY ti.sort_order
+        )
+      )`,
       note: transactions.note,
     })
     .from(transactions)
     .leftJoin(accounts, eq(transactions.accountId, accounts.id))
     .leftJoin(categories, eq(transactions.categoryId, categories.id))
-    .leftJoin(payees, eq(transactions.payeeId, payees.id));
+    .leftJoin(categories, eq(transactions.categoryId, categories.id));
 
   const csvRows: CsvRow[] = rows.map((row) => ({
     date: row.occurredAt,

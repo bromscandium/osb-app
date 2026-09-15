@@ -6,12 +6,14 @@ import {
   categories,
   currencies,
   db,
-  payees,
+  items,
+  transactionItems,
   tags,
   transactionTags,
   transactions,
   type CategoryKind,
   type NewTransaction,
+  type NewTransactionItem,
   type TransactionType,
 } from '@/lib/db';
 import { accountTypeIcon } from '@/features/accounts/domain/type-icon';
@@ -39,7 +41,7 @@ import {
 import { newId } from '@/lib/id';
 import { batchSize, chunk } from './batching';
 
-type NamedTable = typeof payees | typeof tags;
+type NamedTable = typeof items | typeof tags;
 
 const existingNames = async (table: NamedTable): Promise<Map<string, string>> =>
   new Map(
@@ -209,11 +211,11 @@ export const importBluecoins = async (
       summary.accounts += 1;
     }
 
-    const knownPayees = await existingNames(payees);
+    const knownItems = await existingNames(items);
     const knownTags = await existingNames(tags);
     const knownCategories = await existingCategories();
 
-    const newPayees: { id: string; name: string }[] = [];
+    const newItems: { id: string; name: string }[] = [];
     const newTags: { id: string; name: string }[] = [];
     const newCategories: {
       id: string;
@@ -297,15 +299,15 @@ export const importBluecoins = async (
       summary.categories += 1;
     }
 
-    const payeeIds = new Map<number, string>();
+    const itemIds = new Map<number, string>();
     for (const row of query<{ itemTableID: number; itemName: string }>(
       'SELECT * FROM ITEMTABLE WHERE itemName IS NOT NULL AND itemName <> ""',
     )) {
-      const id = takeNamed(knownPayees, newPayees, row.itemName);
+      const id = takeNamed(knownItems, newItems, row.itemName);
       if (!id) continue;
 
-      payeeIds.set(row.itemTableID, id);
-      summary.payees += 1;
+      itemIds.set(row.itemTableID, id);
+      summary.items += 1;
     }
 
     const tagIds = new Map<string, string>();
@@ -323,8 +325,8 @@ export const importBluecoins = async (
       await db.insert(categories).values(batch);
     }
 
-    for (const batch of chunk(newPayees, NARROW_BATCH)) {
-      await db.insert(payees).values(batch);
+    for (const batch of chunk(newItems, NARROW_BATCH)) {
+      await db.insert(items).values(batch);
     }
 
     for (const batch of chunk(newTags, NARROW_BATCH)) {
@@ -333,6 +335,7 @@ export const importBluecoins = async (
 
     const transactionIds = new Map<number, string>();
     const pending: NewTransaction[] = [];
+    const itemLinks: NewTransactionItem[] = [];
 
     for (const row of query<{
       transactionsTableID: number;
@@ -406,16 +409,22 @@ export const importBluecoins = async (
         categoryId: row.categoryID
           ? (categoryIds.get(row.categoryID) ?? null)
           : null,
-        payeeId: row.itemID ? (payeeIds.get(row.itemID) ?? null) : null,
         note: row.notes,
         source: 'import' as const,
       });
+
+      const itemId = row.itemID ? (itemIds.get(row.itemID) ?? null) : null;
+      if (itemId) itemLinks.push({ id: newId(), transactionId: id, itemId });
 
       summary.transactions += 1;
     }
 
     for (const batch of chunk(pending, TRANSACTION_BATCH)) {
       await db.insert(transactions).values(batch);
+    }
+
+    for (const batch of chunk(itemLinks, TRANSACTION_BATCH)) {
+      await db.insert(transactionItems).values(batch);
     }
 
     const links: { transactionId: string; tagId: string }[] = [];

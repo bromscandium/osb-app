@@ -22,7 +22,7 @@ export interface ExportBundle {
     kind: string;
     parentId: string | null;
   }[];
-  payees: { id: string; name: string }[];
+  items: { id: string; name: string; amount: number | null }[];
   tags: { id: string; name: string }[];
   transactions: {
     id: string;
@@ -34,7 +34,7 @@ export interface ExportBundle {
     accountId: string;
     counterAccountId: string | null;
     categoryId: string | null;
-    payeeId: string | null;
+    itemIds: string[];
     note: string | null;
     status: string;
     source: string;

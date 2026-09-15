@@ -6,7 +6,6 @@ import { attachments } from './attachments';
 import { budgets } from './budgets';
 import { categories } from './categories';
 import { items, transactionItems } from './items';
-import { payees } from './payees';
 import { tags } from './tags';
 import { transactionTags, transactions } from './transactions';
 
@@ -46,10 +45,6 @@ export const transactionsRelations = relations(
     category: one(categories, {
       fields: [transactions.categoryId],
       references: [categories.id],
-    }),
-    payee: one(payees, {
-      fields: [transactions.payeeId],
-      references: [payees.id],
     }),
     items: many(transactionItems),
     attachments: many(attachments),

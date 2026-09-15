@@ -11,7 +11,6 @@ import { accounts } from './accounts';
 import { categories } from './categories';
 import { connections } from './connections';
 import { currencies } from './currencies';
-import { payees } from './payees';
 import { recurrences } from './recurrences';
 import { createdAt, primaryId } from './shared';
 import { tags } from './tags';
@@ -62,9 +61,6 @@ export const transactions = sqliteTable(
     categoryId: text('category_id').references(() => categories.id, {
       onDelete: 'set null',
     }),
-    payeeId: text('payee_id').references(() => payees.id, {
-      onDelete: 'set null',
-    }),
     note: text('note'),
     pending: integer('pending', { mode: 'boolean' }).notNull().default(false),
     counted: integer('counted', { mode: 'boolean' }).notNull().default(true),
@@ -98,7 +94,6 @@ export const transactions = sqliteTable(
       table.occurredAt,
     ),
     index('transactions_category_idx').on(table.categoryId),
-    index('transactions_payee_idx').on(table.payeeId),
     index('transactions_counter_account_idx').on(table.counterAccountId),
     index('transactions_transfer_group_idx').on(table.transferGroupId),
     index('transactions_split_group_idx').on(table.splitGroupId),

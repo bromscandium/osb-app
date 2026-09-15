@@ -7,7 +7,6 @@ export * from './connections';
 export * from './currencies';
 export * from './notices';
 export * from './items';
-export * from './payees';
 export * from './recurrences';
 export * from './relations';
 export * from './settings';

@@ -9,14 +9,14 @@ import {
 } from '@/lib/db/filters';
 import { accounts } from '@/lib/db/schema/accounts';
 import { categories } from '@/lib/db/schema/categories';
-import { payees } from '@/lib/db/schema/payees';
+import { items } from '@/lib/db/schema/items';
 import { transactions } from '@/lib/db/schema/transactions';
 import { toMicros } from '@/lib/money';
 import type { TransactionFilter } from './filter';
 import { resolvePeriod } from './period';
 
 const SEARCHED = [
-  payees.name,
+  items.name,
   categories.name,
   accounts.name,
   transactions.note,

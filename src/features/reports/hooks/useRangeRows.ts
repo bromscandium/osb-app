@@ -11,7 +11,7 @@ import { useLiveData } from '@/hooks/useLiveData';
 import { onTableChange } from '@/lib/db/changes';
 import { transactionsBetweenQuery } from '@/lib/db/repositories/transactions';
 
-const LEDGER = ['transactions', 'accounts', 'categories', 'payees'];
+const LEDGER = ['transactions', 'accounts', 'categories', 'items', 'transaction_items'];
 
 interface Stamped {
   key: string;

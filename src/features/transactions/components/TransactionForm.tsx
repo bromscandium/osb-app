@@ -165,7 +165,7 @@ export const TransactionForm = ({
     categorySections,
     currencyOptions,
     tagOptions,
-    payees,
+    items,
   } = useLedgerOptions({
     kind: form.type === 'income' ? 'income' : 'expense',
   });
@@ -203,7 +203,7 @@ export const TransactionForm = ({
   const applyPayeeDefault = (name: string) => {
     if (form.categoryId) return;
 
-    const match = payees.find(
+    const match = items.find(
       (payee) => payee.name.toLowerCase() === name.trim().toLowerCase(),
     );
 

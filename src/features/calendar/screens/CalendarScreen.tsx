@@ -65,7 +65,7 @@ const CalendarScreen = () => {
 
   const { data } = useLiveData(
     () => transactionsBetweenQuery(bounds.from, bounds.to),
-    ['transactions', 'accounts', 'categories', 'payees'],
+    ['transactions', 'accounts', 'categories', 'items', 'transaction_items'],
     [bounds.from, bounds.to],
   );
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);

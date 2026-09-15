@@ -82,7 +82,7 @@ export const useTagOptions = (): TagOption[] => {
   );
 };
 
-export const usePayees = () => {
+export const useItems = () => {
   const { data } = useLiveQuery(itemListQuery());
 
   return data ?? [];
@@ -143,6 +143,6 @@ export const useLedgerOptions = ({
     categorySections,
     currencyOptions: useCurrencyOptions(),
     tagOptions: useTagOptions(),
-    payees: usePayees(),
+    items: useItems(),
   };
 };

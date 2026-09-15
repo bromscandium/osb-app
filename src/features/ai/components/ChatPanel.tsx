@@ -99,7 +99,7 @@ export const ChatPanel = () => {
   );
   const { data: rows } = useLiveData(
     () => transactionSummaryQuery(LEDGER_DEPTH),
-    ['transactions', 'accounts', 'categories', 'payees'],
+    ['transactions', 'accounts', 'categories', 'items', 'transaction_items'],
   );
   const { data: budgets } = useLiveData(
     () => budgetListQuery(),
