@@ -193,7 +193,9 @@
     "receiptButton": "Nyugta beolvasása",
     "receiptAttach": "Fotó megtartása a tranzakcióval",
     "receiptAsk": "Olvasd el ezt a nyugtát.",
-    "receiptUnread": "A nyugtát nem sikerült beolvasni"
+    "receiptUnread": "A nyugtát nem sikerült beolvasni",
+    "receiptShoot": "Fotó készítése",
+    "receiptPick": "Fotó kiválasztása"
   },
   "accounts": {
     "title": "Számlák",

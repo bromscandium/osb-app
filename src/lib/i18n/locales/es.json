@@ -195,7 +195,9 @@
     "receiptButton": "Escanear recibo",
     "receiptAttach": "Guardar la foto con la transacción",
     "receiptAsk": "Lee este recibo.",
-    "receiptUnread": "No se pudo leer el recibo"
+    "receiptUnread": "No se pudo leer el recibo",
+    "receiptShoot": "Hacer una foto",
+    "receiptPick": "Elegir una foto"
   },
   "accounts": {
     "title": "Cuentas",

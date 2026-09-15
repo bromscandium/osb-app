@@ -197,7 +197,9 @@
     "receiptButton": "Zeskanuj paragon",
     "receiptAttach": "Zachowaj zdjęcie przy transakcji",
     "receiptAsk": "Odczytaj ten paragon.",
-    "receiptUnread": "Nie udało się odczytać paragonu"
+    "receiptUnread": "Nie udało się odczytać paragonu",
+    "receiptShoot": "Zrób zdjęcie",
+    "receiptPick": "Wybierz zdjęcie"
   },
   "accounts": {
     "title": "Konta",

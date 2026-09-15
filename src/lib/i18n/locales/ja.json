@@ -191,7 +191,9 @@
     "receiptButton": "レシートを読み取る",
     "receiptAttach": "写真を取引と一緒に保存",
     "receiptAsk": "このレシートを読み取って。",
-    "receiptUnread": "レシートを読み取れませんでした"
+    "receiptUnread": "レシートを読み取れませんでした",
+    "receiptShoot": "写真を撮る",
+    "receiptPick": "写真を選ぶ"
   },
   "accounts": {
     "title": "口座",

@@ -193,7 +193,9 @@
     "receiptButton": "Bon scannen",
     "receiptAttach": "Foto bij de transactie bewaren",
     "receiptAsk": "Lees deze bon.",
-    "receiptUnread": "De bon kon niet gelezen worden"
+    "receiptUnread": "De bon kon niet gelezen worden",
+    "receiptShoot": "Foto maken",
+    "receiptPick": "Foto kiezen"
   },
   "accounts": {
     "title": "Rekeningen",

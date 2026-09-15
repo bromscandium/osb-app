@@ -193,7 +193,9 @@
     "receiptButton": "Fiş tara",
     "receiptAttach": "Fotoğrafı işlemle birlikte sakla",
     "receiptAsk": "Bu fişi oku.",
-    "receiptUnread": "Fiş okunamadı"
+    "receiptUnread": "Fiş okunamadı",
+    "receiptShoot": "Fotoğraf çek",
+    "receiptPick": "Fotoğraf seç"
   },
   "accounts": {
     "title": "Hesaplar",

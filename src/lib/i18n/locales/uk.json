@@ -197,7 +197,9 @@
     "receiptButton": "Сканувати чек",
     "receiptAttach": "Зберігати фото в транзакції",
     "receiptAsk": "Прочитай цей чек.",
-    "receiptUnread": "Не вдалося прочитати чек"
+    "receiptUnread": "Не вдалося прочитати чек",
+    "receiptShoot": "Зняти",
+    "receiptPick": "Обрати з галереї"
   },
   "accounts": {
     "title": "Рахунки",

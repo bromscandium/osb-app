@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Animated, View } from 'react-native';
 
 interface Props {
@@ -9,9 +9,17 @@ interface Props {
 
 export const Collapsible = ({ open, duration = 200, children }: Props) => {
   const [height, setHeight] = useState(0);
-  const [shown] = useState(() => new Animated.Value(0));
+  const [shown] = useState(() => new Animated.Value(open ? 1 : 0));
+  const first = useRef(true);
 
   useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      shown.setValue(open ? 1 : 0);
+
+      return;
+    }
+
     const moving = Animated.timing(shown, {
       toValue: open ? 1 : 0,
       duration,

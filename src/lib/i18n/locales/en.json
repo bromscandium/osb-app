@@ -193,7 +193,9 @@
     "receiptButton": "Scan a receipt",
     "receiptAttach": "Keep the photo with the transaction",
     "receiptAsk": "Read this receipt.",
-    "receiptUnread": "Could not read the receipt"
+    "receiptUnread": "Could not read the receipt",
+    "receiptShoot": "Take a photo",
+    "receiptPick": "Choose a photo"
   },
   "accounts": {
     "title": "Accounts",

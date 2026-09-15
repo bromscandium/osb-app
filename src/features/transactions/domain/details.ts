@@ -56,6 +56,7 @@ const SPECS: readonly DetailSpec[] = [
   { id: 'category', label: 'transactions.category', icon: 'Shapes' },
   { id: 'account', label: 'transactions.account', icon: 'Wallet' },
   { id: 'ownAmount', label: 'transactions.amount', icon: 'Coins' },
+  { id: 'status', label: 'transactions.status', icon: 'Check' },
   { id: 'baseAmount', label: 'transactions.baseRate', icon: 'Globe' },
   { id: 'received', label: 'transactions.received', icon: 'ArrowDownLeft' },
   { id: 'rate', label: 'transactions.rate', icon: 'Repeat' },
@@ -74,7 +75,6 @@ const SPECS: readonly DetailSpec[] = [
   { id: 'reference', label: 'transactions.reference', icon: 'Copy' },
   { id: 'created', label: 'transactions.created', icon: 'CalendarDays' },
   { id: 'note', label: 'transactions.note', icon: 'BookOpen' },
-  { id: 'status', label: 'transactions.status', icon: 'Check' },
 ];
 
 export const detailsOf = (from: DetailSource): readonly DetailRow[] =>

@@ -193,7 +193,9 @@
     "receiptButton": "रसीद स्कैन करें",
     "receiptAttach": "फ़ोटो लेनदेन के साथ रखें",
     "receiptAsk": "यह रसीद पढ़ें।",
-    "receiptUnread": "रसीद पढ़ी नहीं जा सकी"
+    "receiptUnread": "रसीद पढ़ी नहीं जा सकी",
+    "receiptShoot": "फ़ोटो लें",
+    "receiptPick": "फ़ोटो चुनें"
   },
   "accounts": {
     "title": "खाते",

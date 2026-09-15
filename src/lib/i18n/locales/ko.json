@@ -191,7 +191,9 @@
     "receiptButton": "영수증 스캔",
     "receiptAttach": "사진을 거래와 함께 보관",
     "receiptAsk": "이 영수증을 읽어 줘.",
-    "receiptUnread": "영수증을 읽지 못했습니다"
+    "receiptUnread": "영수증을 읽지 못했습니다",
+    "receiptShoot": "사진 찍기",
+    "receiptPick": "사진 선택"
   },
   "accounts": {
     "title": "계정",

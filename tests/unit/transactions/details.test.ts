@@ -43,11 +43,12 @@ describe('the fields shown for one transaction', () => {
     expect(ids).not.toContain('note');
   });
 
-  it('opens on the category and closes on the status', () => {
+  it('opens on the category and puts the status under the sum', () => {
     const rows = detailsOf(source());
+    const ids = rows.map((one) => one.id);
 
-    expect(rows[0]?.id).toBe('category');
-    expect(rows.at(-1)?.id).toBe('status');
+    expect(ids[0]).toBe('category');
+    expect(ids.indexOf('status')).toBe(ids.indexOf('ownAmount') + 1);
   });
 
   it('shows what a foreign transfer carries and a plain one does not', () => {

@@ -193,7 +193,9 @@
     "receiptButton": "ქვითრის სკანირება",
     "receiptAttach": "ფოტოს შენახვა ტრანზაქციასთან",
     "receiptAsk": "წაიკითხე ეს ქვითარი.",
-    "receiptUnread": "ქვითრის წაკითხვა ვერ მოხერხდა"
+    "receiptUnread": "ქვითრის წაკითხვა ვერ მოხერხდა",
+    "receiptShoot": "ფოტოს გადაღება",
+    "receiptPick": "ფოტოს არჩევა"
   },
   "accounts": {
     "title": "ანგარიშები",

@@ -195,7 +195,9 @@
     "receiptButton": "Scansiona scontrino",
     "receiptAttach": "Conserva la foto con la transazione",
     "receiptAsk": "Leggi questo scontrino.",
-    "receiptUnread": "Impossibile leggere lo scontrino"
+    "receiptUnread": "Impossibile leggere lo scontrino",
+    "receiptShoot": "Scatta una foto",
+    "receiptPick": "Scegli una foto"
   },
   "accounts": {
     "title": "Conti",

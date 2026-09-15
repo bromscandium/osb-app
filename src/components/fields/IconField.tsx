@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { readableIconName, type IconName } from '@/components/icons/names';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SearchInput } from '@/components/choice/SearchInput';
-import { Segmented } from '@/components/choice/Segmented';
 import { groupedIcons, ungrouped } from '@/components/icons/groups';
 import { iconsMatching } from '@/components/icons/keywords';
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
+import { useTheme } from '@/lib/theme';
 import { useDebounced } from '@/hooks/useDebounced';
 
 const ICON_LIST_HEIGHT = 380;
@@ -36,6 +36,7 @@ export const IconField = ({
   onChange,
 }: Props) => {
   const { t } = useTranslation();
+  const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const settled = useDebounced(query);
@@ -117,16 +118,37 @@ export const IconField = ({
         </View>
 
         {settled.trim() || groups.length < 2 ? null : (
-          <View className="pb-3">
-            <Segmented
-              value={group}
-              onChange={setGroup}
-              options={groups.map((one) => ({
-                value: one.id,
-                label: t(one.labelKey),
-              }))}
-            />
-          </View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            className="pb-3"
+            contentContainerStyle={{ gap: 8 }}
+            keyboardShouldPersistTaps="handled"
+          >
+            {groups.map((one) => {
+              const picked = one.id === group;
+
+              return (
+                <Pressable
+                  key={one.id}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: picked }}
+                  onPress={() => setGroup(one.id)}
+                  className="rounded-full border px-4 py-2 active:opacity-70"
+                  style={{
+                    borderColor: picked ? theme.primary : theme.border,
+                    backgroundColor: picked
+                      ? `${theme.primary}1F`
+                      : 'transparent',
+                  }}
+                >
+                  <Text variant="label" tone={picked ? 'primary' : 'muted'}>
+                    {t(one.labelKey)}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
         )}
 
         <View

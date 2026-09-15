@@ -195,7 +195,9 @@
     "receiptButton": "Digitalizar recibo",
     "receiptAttach": "Guardar a foto com a transação",
     "receiptAsk": "Lê este recibo.",
-    "receiptUnread": "Não foi possível ler o recibo"
+    "receiptUnread": "Não foi possível ler o recibo",
+    "receiptShoot": "Tirar uma foto",
+    "receiptPick": "Escolher uma foto"
   },
   "accounts": {
     "title": "Contas",

@@ -191,7 +191,9 @@
     "receiptButton": "扫描小票",
     "receiptAttach": "将照片保存在交易中",
     "receiptAsk": "读取这张小票。",
-    "receiptUnread": "无法读取小票"
+    "receiptUnread": "无法读取小票",
+    "receiptShoot": "拍照",
+    "receiptPick": "选择照片"
   },
   "accounts": {
     "title": "账户",

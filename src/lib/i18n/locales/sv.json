@@ -193,7 +193,9 @@
     "receiptButton": "Skanna kvitto",
     "receiptAttach": "Behåll fotot med transaktionen",
     "receiptAsk": "Läs det här kvittot.",
-    "receiptUnread": "Kvittot kunde inte läsas"
+    "receiptUnread": "Kvittot kunde inte läsas",
+    "receiptShoot": "Ta ett foto",
+    "receiptPick": "Välj ett foto"
   },
   "accounts": {
     "title": "Konton",

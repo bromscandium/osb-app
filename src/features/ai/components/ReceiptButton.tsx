@@ -5,11 +5,18 @@ import { useTranslation } from 'react-i18next';
 import { Loader } from '@/components/feedback/Loader';
 import { useToast } from '@/components/overlays/Toast';
 import { Button } from '@/components/ui/Button';
+import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { Stack } from '@/components/layout/Stack';
 import { Text } from '@/components/ui/Text';
 import { readReceipt, receiptSystem } from '@/features/ai/domain/receipt';
 import type { Receipt } from '@/features/ai/domain/receipt';
 import { readReady } from '@/features/ai/domain/choice';
-import { photoAsPicture, pickPhoto } from '@/features/attachments/domain/store';
+import {
+  photoAsPicture,
+  pickPhoto,
+  takePhoto,
+} from '@/features/attachments/domain/store';
 import { useTheme } from '@/lib/theme';
 
 const MOST_TOKENS = 1200;
@@ -24,9 +31,12 @@ export const ReceiptButton = ({ onRead }: Props) => {
   const toast = useToast();
 
   const [busy, setBusy] = useState(false);
+  const [asking, setAsking] = useState(false);
 
-  const scan = async () => {
-    const uri = await pickPhoto();
+  const scan = async (shot: boolean) => {
+    setAsking(false);
+
+    const uri = shot ? await takePhoto() : await pickPhoto();
 
     if (!uri) {
       toast(t('transactions.noPhotoAccess'), 'info');
@@ -71,14 +81,43 @@ export const ReceiptButton = ({ onRead }: Props) => {
   };
 
   return (
-    <Button variant="outline" disabled={busy} onPress={() => void scan()}>
-      {busy ? (
-        <Loader size={18} />
-      ) : (
-        <ScanLine size={18} strokeWidth={2.2} color={theme.foreground} />
-      )}
+    <>
+      <Button
+        variant="outline"
+        disabled={busy}
+        onPress={() => setAsking(true)}
+      >
+        {busy ? (
+          <Loader size={18} />
+        ) : (
+          <ScanLine size={18} strokeWidth={2.2} color={theme.foreground} />
+        )}
 
-      <Text variant="label">{t('transactions.receiptButton')}</Text>
-    </Button>
+        <Text variant="label">{t('transactions.receiptButton')}</Text>
+      </Button>
+
+      <Overlay visible={asking} onClose={() => setAsking(false)}>
+        <OverlayTitle>{t('transactions.receiptButton')}</OverlayTitle>
+
+        <Stack gap="field">
+          <Button
+            label={t('transactions.receiptShoot')}
+            onPress={() => void scan(true)}
+          />
+
+          <Button
+            variant="outline"
+            label={t('transactions.receiptPick')}
+            onPress={() => void scan(false)}
+          />
+
+          <Button
+            variant="ghost"
+            label={t('common.cancel')}
+            onPress={() => setAsking(false)}
+          />
+        </Stack>
+      </Overlay>
+    </>
   );
 };

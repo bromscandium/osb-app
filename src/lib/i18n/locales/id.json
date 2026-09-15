@@ -191,7 +191,9 @@
     "receiptButton": "Pindai struk",
     "receiptAttach": "Simpan foto bersama transaksi",
     "receiptAsk": "Baca struk ini.",
-    "receiptUnread": "Struk tidak terbaca"
+    "receiptUnread": "Struk tidak terbaca",
+    "receiptShoot": "Ambil foto",
+    "receiptPick": "Pilih foto"
   },
   "accounts": {
     "title": "Akun",

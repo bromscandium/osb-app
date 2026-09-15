@@ -191,7 +191,9 @@
     "receiptButton": "Quét hóa đơn",
     "receiptAttach": "Giữ ảnh cùng giao dịch",
     "receiptAsk": "Đọc hóa đơn này.",
-    "receiptUnread": "Không đọc được hóa đơn"
+    "receiptUnread": "Không đọc được hóa đơn",
+    "receiptShoot": "Chụp ảnh",
+    "receiptPick": "Chọn ảnh"
   },
   "accounts": {
     "title": "Tài khoản",

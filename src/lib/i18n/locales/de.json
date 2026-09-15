@@ -193,7 +193,9 @@
     "receiptButton": "Beleg scannen",
     "receiptAttach": "Foto bei der Buchung behalten",
     "receiptAsk": "Lies diesen Beleg.",
-    "receiptUnread": "Beleg konnte nicht gelesen werden"
+    "receiptUnread": "Beleg konnte nicht gelesen werden",
+    "receiptShoot": "Foto aufnehmen",
+    "receiptPick": "Foto auswählen"
   },
   "accounts": {
     "title": "Konten",

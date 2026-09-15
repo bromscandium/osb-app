@@ -195,7 +195,9 @@
     "receiptButton": "Scanează bonul",
     "receiptAttach": "Păstrează fotografia cu tranzacția",
     "receiptAsk": "Citește acest bon.",
-    "receiptUnread": "Bonul nu a putut fi citit"
+    "receiptUnread": "Bonul nu a putut fi citit",
+    "receiptShoot": "Fă o poză",
+    "receiptPick": "Alege o poză"
   },
   "accounts": {
     "title": "Conturi",

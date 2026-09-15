@@ -163,7 +163,11 @@ const EditTransactionScreen = () => {
     void tagIdsForTransaction(id).then(setTagIds);
   }, [id]);
 
-  if (rows === undefined || (groupId !== null && siblings === undefined)) {
+  if (
+    rows === undefined ||
+    lines === undefined ||
+    (groupId !== null && siblings === undefined)
+  ) {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">

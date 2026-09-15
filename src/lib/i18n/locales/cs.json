@@ -197,7 +197,9 @@
     "receiptButton": "Naskenovat účtenku",
     "receiptAttach": "Ponechat fotku u transakce",
     "receiptAsk": "Přečti tuto účtenku.",
-    "receiptUnread": "Účtenku se nepodařilo přečíst"
+    "receiptUnread": "Účtenku se nepodařilo přečíst",
+    "receiptShoot": "Vyfotit",
+    "receiptPick": "Vybrat fotku"
   },
   "accounts": {
     "title": "Účty",

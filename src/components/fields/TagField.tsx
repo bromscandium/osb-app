@@ -8,6 +8,10 @@ import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
+import {
+  colorForName,
+  isEntityColor,
+} from '@/features/appearance/domain/entity-colors';
 
 export interface TagOption {
   id: string;
@@ -25,6 +29,9 @@ interface Props {
   onChange: (ids: string[]) => void;
   onCreate: (name: string) => Promise<string>;
 }
+
+const paintOf = (tag: TagOption): string =>
+  isEntityColor(tag.color) ? tag.color : colorForName(tag.name);
 
 export const TagField = ({
   label,
@@ -68,7 +75,7 @@ export const TagField = ({
           setQuery('');
           setOpen(true);
         }}
-        style={{ minHeight: 52 }}
+        style={{ minHeight: 52, alignContent: 'center' }}
         className="flex-row flex-wrap items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 active:opacity-70"
       >
         {chosen.length === 0 ? (
@@ -77,9 +84,15 @@ export const TagField = ({
           chosen.map((tag) => (
             <View
               key={tag.id}
-              className="rounded-full border border-border px-3 py-1"
+              className="rounded-full border px-3 py-1"
+              style={{
+                borderColor: paintOf(tag),
+                backgroundColor: `${paintOf(tag)}1F`,
+              }}
             >
-              <Text variant="caption">{tag.name}</Text>
+              <Text variant="caption" style={{ color: paintOf(tag) }}>
+                {tag.name}
+              </Text>
             </View>
           ))
         )}
@@ -109,12 +122,15 @@ export const TagField = ({
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
                   onPress={() => toggle(option.id)}
-                  className={cn(
-                    'rounded-full border px-4 py-2 active:opacity-70',
-                    active ? 'border-primary bg-secondary' : 'border-border',
-                  )}
+                  className="rounded-full border px-4 py-2 active:opacity-70"
+                  style={{
+                    borderColor: paintOf(option),
+                    backgroundColor: active
+                      ? `${paintOf(option)}1F`
+                      : 'transparent',
+                  }}
                 >
-                  <Text variant="label" tone={active ? 'primary' : 'muted'}>
+                  <Text variant="label" style={{ color: paintOf(option) }}>
                     {option.name}
                   </Text>
                 </Pressable>

@@ -67,3 +67,15 @@ export const photoAsPicture = async (
     ? { base64, mime: file.type ?? 'image/jpeg' }
     : null;
 };
+
+export const takePhoto = async (): Promise<string | null> => {
+  const permission = await ImagePicker.requestCameraPermissionsAsync();
+  if (!permission.granted) return null;
+
+  const taken = await ImagePicker.launchCameraAsync({
+    mediaTypes: ['images'],
+    quality: 0.8,
+  });
+
+  return taken.canceled ? null : (taken.assets[0]?.uri ?? null);
+};
