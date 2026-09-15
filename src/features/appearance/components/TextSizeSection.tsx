@@ -35,6 +35,7 @@ export const TextSizeSection = () => {
         <Slider
           label={t('appearance.textSize')}
           value={fontScale}
+          disabled={useSystemFontScale}
           min={FONT_SCALE_MIN}
           max={FONT_SCALE_MAX}
           step={FONT_SCALE_STEP}
