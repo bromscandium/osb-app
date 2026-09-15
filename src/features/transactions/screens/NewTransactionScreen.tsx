@@ -38,7 +38,6 @@ import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
 import { ReceiptButton } from '@/features/ai/components/ReceiptButton';
-import { Section } from '@/components/rows/Section';
 import { fromReceipt } from '@/features/ai/domain/receipt';
 import { attachPhoto, pickPhoto } from '@/features/attachments/domain/store';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
@@ -236,7 +235,11 @@ const NewTransactionScreen = () => {
         below={
           <Stack gap="field">
             {prefs.assistantButton ? (
-              <Section title={t('settings.ai')}>
+              <View className="gap-2">
+                <Text variant="label" tone="muted">
+                  {t('settings.ai')}
+                </Text>
+
                 <AssistantComposer
                   onFocus={reachComposer}
                   context={context}
@@ -248,11 +251,15 @@ const NewTransactionScreen = () => {
                     if (prefs.assistantAutoSave) void submitRef.current?.();
                   }}
                 />
-              </Section>
+              </View>
             ) : null}
 
             {prefs.receiptButton ? (
-              <Section title={t('transactions.receiptTitle')}>
+              <View className="gap-2">
+                <Text variant="label" tone="muted">
+                  {t('transactions.receiptTitle')}
+                </Text>
+
                 <ReceiptButton
                   onRead={(receipt, uri) => {
                     fillRef.current?.(fromReceipt(receipt));
@@ -261,7 +268,7 @@ const NewTransactionScreen = () => {
                       setWaiting((held) => [...held, uri]);
                   }}
                 />
-              </Section>
+              </View>
             ) : null}
           </Stack>
         }

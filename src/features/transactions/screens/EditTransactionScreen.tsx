@@ -44,7 +44,6 @@ import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
 import { ReceiptButton } from '@/features/ai/components/ReceiptButton';
-import { Section } from '@/components/rows/Section';
 import type { ReceiptItem } from '@/features/ai/domain/receipt';
 import { attachPhoto } from '@/features/attachments/domain/store';
 import type { EntryReply } from '@/features/ai/domain/entry';
@@ -306,7 +305,11 @@ const EditTransactionScreen = () => {
             ) : null}
 
             {prefs.assistantButton ? (
-              <Section title={t('settings.ai')}>
+              <View className="gap-2">
+                <Text variant="label" tone="muted">
+                  {t('settings.ai')}
+                </Text>
+
                 <AssistantComposer
                   onFocus={reachComposer}
                   context={context}
@@ -318,11 +321,15 @@ const EditTransactionScreen = () => {
                     if (prefs.assistantAutoSave) void submitRef.current?.();
                   }}
                 />
-              </Section>
+              </View>
             ) : null}
 
             {prefs.receiptButton ? (
-              <Section title={t('transactions.receiptTitle')}>
+              <View className="gap-2">
+                <Text variant="label" tone="muted">
+                  {t('transactions.receiptTitle')}
+                </Text>
+
                 <ReceiptButton
                   onRead={(receipt, uri) => {
                     appendRef.current?.(receipt.items);
@@ -330,7 +337,7 @@ const EditTransactionScreen = () => {
                     if (prefs.receiptAttach) void attachPhoto(id, uri);
                   }}
                 />
-              </Section>
+              </View>
             ) : null}
           </Stack>
         }
