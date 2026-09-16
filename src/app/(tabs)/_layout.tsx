@@ -127,7 +127,7 @@ const TabsLayout = () => {
           screenOptions={{
             sceneStyle: { backgroundColor: theme.background },
             swipeEnabled: true,
-            lazy: true,
+            lazy: false,
           }}
         >
           {order.map((name) => (
