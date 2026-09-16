@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import type { HelpArticle } from '@/features/help/domain/articles';
+import { colorForName } from '@/features/appearance/domain/entity-colors';
 import { useTheme } from '@/lib/theme';
 
 const TILE = 32;
@@ -32,7 +33,7 @@ export const ArticleList = ({ articles, onOpen }: Props) => {
             style={{
               width: TILE,
               height: TILE,
-              backgroundColor: `${theme.primary}D0`,
+              backgroundColor: `${colorForName(article.id)}D0`,
             }}
           >
             <Icon

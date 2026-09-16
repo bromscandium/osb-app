@@ -47,6 +47,9 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
       article('money', 'split', 'ChartPie'),
       article('money', 'transfer', 'ArrowLeftRight'),
       article('money', 'names', 'Tags'),
+      article('money', 'items', 'ShoppingBag'),
+      article('money', 'receipts', 'Camera'),
+      article('money', 'sources', 'FileUp'),
     ],
   },
   {
@@ -119,6 +122,7 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
     articles: [
       article('reports', 'period', 'CalendarDays'),
       article('reports', 'counts', 'ChartPie'),
+      article('reports', 'tabs', 'LayoutDashboard'),
     ],
   },
   {

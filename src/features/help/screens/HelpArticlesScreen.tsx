@@ -8,6 +8,7 @@ import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import { sectionById } from '@/features/help/domain/articles';
 import { articleLink, inTopicBranch } from '@/features/help/domain/entry';
+import { colorForName } from '@/features/appearance/domain/entity-colors';
 import { useTheme } from '@/lib/theme';
 
 const HelpArticlesScreen = () => {
@@ -39,7 +40,11 @@ const HelpArticlesScreen = () => {
             }
             className="flex-row items-start gap-3 py-3 active:opacity-70"
           >
-            <Icon name={article.icon} size={20} color={theme.mutedForeground} />
+            <Icon
+              name={article.icon}
+              size={20}
+              color={colorForName(article.id)}
+            />
 
             <View className="flex-1">
               <Text variant="label">{t(article.title)}</Text>
