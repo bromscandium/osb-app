@@ -46,10 +46,7 @@ const Line = ({ block, tint }: { block: Block; tint: string }) => {
   if (block.kind === 'quote') {
     return (
       <View className="flex-row gap-3 rounded-lg bg-muted p-3">
-        <View
-          className="w-1 rounded-full"
-          style={{ backgroundColor: tint }}
-        />
+        <View className="w-1 rounded-full" style={{ backgroundColor: tint }} />
         <Text variant="caption" className="flex-1">
           <Rich text={block.text} />
         </Text>

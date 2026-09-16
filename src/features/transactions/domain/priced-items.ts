@@ -26,9 +26,7 @@ export const pricedItems = (
   });
 };
 
-export const pricedTotal = (
-  lines: readonly BoughtItem[],
-): number | null => {
+export const pricedTotal = (lines: readonly BoughtItem[]): number | null => {
   const priced = lines.filter((one) => one.amount !== null);
 
   if (lines.length < 2 || priced.length === 0) return null;

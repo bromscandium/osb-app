@@ -75,7 +75,13 @@ export const SideRail = <T extends string>({
       setHeld(null);
 
       if (by !== 0)
-        onReorder?.(moved(options.map((one) => one.value), at, at + by));
+        onReorder?.(
+          moved(
+            options.map((one) => one.value),
+            at,
+            at + by,
+          ),
+        );
     },
     [options, onReorder],
   );
@@ -126,7 +132,10 @@ export const SideRail = <T extends string>({
   const last = options.length - 1;
 
   return (
-    <View className="gap-1 border-r border-border" style={{ width: RAIL_WIDTH }}>
+    <View
+      className="gap-1 border-r border-border"
+      style={{ width: RAIL_WIDTH }}
+    >
       {options.map((option, at) => (
         <RailButton
           key={option.value}
@@ -156,7 +165,8 @@ interface ButtonProps<T extends string> {
   lift: ReturnType<typeof useSharedValue<number>>;
   slid: ReturnType<typeof useSharedValue<number>>;
   from: ReturnType<typeof useSharedValue<number>>;
-  gesture: ReturnType<typeof Gesture.Exclusive> | ReturnType<typeof Gesture.Pan>;
+  gesture:
+    ReturnType<typeof Gesture.Exclusive> | ReturnType<typeof Gesture.Pan>;
   theme: ReturnType<typeof useTheme>;
   onPress: () => void;
 }
@@ -190,7 +200,12 @@ const RailButton = <T extends string>({
 
     return {
       transform: [
-        { translateY: withTiming(shifted ? (at > from.value ? -CELL : CELL) : 0, { duration: 120 }) },
+        {
+          translateY: withTiming(
+            shifted ? (at > from.value ? -CELL : CELL) : 0,
+            { duration: 120 },
+          ),
+        },
       ],
     };
   });

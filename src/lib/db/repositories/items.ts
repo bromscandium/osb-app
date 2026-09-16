@@ -31,7 +31,10 @@ const usageByItem = () =>
         ),
     })
     .from(transactionItems)
-    .innerJoin(transactions, eq(transactions.id, transactionItems.transactionId))
+    .innerJoin(
+      transactions,
+      eq(transactions.id, transactionItems.transactionId),
+    )
     .groupBy(transactionItems.itemId)
     .as('usage_by_item');
 
@@ -198,15 +201,13 @@ export const setTransactionItems = async (
 
     seen.add(itemId);
 
-    await db
-      .insert(transactionItems)
-      .values({
-        id: newId(),
-        transactionId,
-        itemId,
-        amount: prices[position] ?? null,
-        position,
-      });
+    await db.insert(transactionItems).values({
+      id: newId(),
+      transactionId,
+      itemId,
+      amount: prices[position] ?? null,
+      position,
+    });
   }
 };
 

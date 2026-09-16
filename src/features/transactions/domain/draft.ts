@@ -79,7 +79,6 @@ export const toTransactionValues = (
     draft.type === 'transfer' && draft.received !== null
       ? toMicros(Math.abs(draft.received))
       : null,
-
 });
 
 export const requiresCategory = (type: TransactionType): boolean =>

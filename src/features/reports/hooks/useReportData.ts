@@ -29,7 +29,13 @@ import { useRatesStore } from '@/store/rates';
 import { carriedBeforeQuery } from '@/lib/db/repositories/transactions';
 import { useFormattingStore } from '@/store/formatting';
 
-const LEDGER = ['transactions', 'accounts', 'categories', 'items', 'transaction_items'];
+const LEDGER = [
+  'transactions',
+  'accounts',
+  'categories',
+  'items',
+  'transaction_items',
+];
 
 const shifted = (from: string, to: string): { from: string; to: string } => {
   const start = Date.parse(from);

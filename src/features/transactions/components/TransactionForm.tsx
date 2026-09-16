@@ -392,7 +392,11 @@ export const TransactionForm = ({
 
     try {
       await asOneChange(() =>
-        onSubmit(values, tidyItems(form.itemsLine) || null, asStatus ?? form.status),
+        onSubmit(
+          values,
+          tidyItems(form.itemsLine) || null,
+          asStatus ?? form.status,
+        ),
       );
     } finally {
       setSaving(false);
@@ -432,10 +436,7 @@ export const TransactionForm = ({
     setScanned((at) => {
       const held = allItemsIn(form.itemsLine).length;
 
-      return [
-        ...at,
-        ...items.map((_, index) => held + index),
-      ];
+      return [...at, ...items.map((_, index) => held + index)];
     });
   });
 
@@ -453,9 +454,7 @@ export const TransactionForm = ({
       received:
         draft.received === null ? current.received : String(draft.received),
       itemsLine: draft.payee ?? current.itemsLine,
-      itemPrices: draft.itemPrices
-        ? [...draft.itemPrices]
-        : current.itemPrices,
+      itemPrices: draft.itemPrices ? [...draft.itemPrices] : current.itemPrices,
       note: draft.note ?? current.note,
     })),
   );

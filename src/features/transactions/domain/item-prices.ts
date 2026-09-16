@@ -13,14 +13,10 @@ export const pricedAt = (
   return held;
 };
 
-export const priceDropped = (
-  prices: readonly string[],
-  at: number,
-): string[] => prices.filter((_, index) => index !== at);
+export const priceDropped = (prices: readonly string[], at: number): string[] =>
+  prices.filter((_, index) => index !== at);
 
-export const pricesAsMicros = (
-  prices: readonly string[],
-): (number | null)[] =>
+export const pricesAsMicros = (prices: readonly string[]): (number | null)[] =>
   prices.map((typed) => {
     const held = typed.trim().replace(',', '.');
     if (held.length === 0) return null;

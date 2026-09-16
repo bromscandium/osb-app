@@ -106,65 +106,65 @@ export const LockGate = ({ children }: Props) => {
           className={`absolute bottom-0 left-0 right-0 top-0 bg-background ${LAYOUT.screenX}`}
         >
           <View className="flex-1 items-center justify-center">
-        <Animated.View
-          onLayout={() =>
-            Animated.timing(reveal, {
-              toValue: 1,
-              duration: 260,
-              easing: Easing.out(Easing.cubic),
-              useNativeDriver: true,
-            }).start()
-          }
-          style={{
-            opacity: reveal,
-            transform: [
-              {
-                translateY: reveal.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [16, 0],
-                }),
-              },
-            ],
-          }}
-          className={`w-full max-w-sm items-center ${LAYOUT.sectionGap}`}
-        >
-          <View className={`w-full items-center ${LAYOUT.fieldGap}`}>
-            {numeric ? null : (
-              <SecretField
-                revealLabel={t('security.reveal')}
-                hideLabel={t('security.hide')}
-                value={secret}
-                onChangeText={setSecret}
-                placeholder={t('security.enterSecret')}
-                autoFocus={!settings.biometricsEnabled}
-                returnKeyType="go"
-                onSubmitEditing={() => void submit(secret)}
-              />
-            )}
+            <Animated.View
+              onLayout={() =>
+                Animated.timing(reveal, {
+                  toValue: 1,
+                  duration: 260,
+                  easing: Easing.out(Easing.cubic),
+                  useNativeDriver: true,
+                }).start()
+              }
+              style={{
+                opacity: reveal,
+                transform: [
+                  {
+                    translateY: reveal.interpolate({
+                      inputRange: [0, 1],
+                      outputRange: [16, 0],
+                    }),
+                  },
+                ],
+              }}
+              className={`w-full max-w-sm items-center ${LAYOUT.sectionGap}`}
+            >
+              <View className={`w-full items-center ${LAYOUT.fieldGap}`}>
+                {numeric ? null : (
+                  <SecretField
+                    revealLabel={t('security.reveal')}
+                    hideLabel={t('security.hide')}
+                    value={secret}
+                    onChangeText={setSecret}
+                    placeholder={t('security.enterSecret')}
+                    autoFocus={!settings.biometricsEnabled}
+                    returnKeyType="go"
+                    onSubmitEditing={() => void submit(secret)}
+                  />
+                )}
 
-            {wait > 0 ? (
-              <Text variant="caption" tone="destructive">
-                {t('security.lockedOut', { seconds: wait })}
-              </Text>
-            ) : null}
+                {wait > 0 ? (
+                  <Text variant="caption" tone="destructive">
+                    {t('security.lockedOut', { seconds: wait })}
+                  </Text>
+                ) : null}
 
-            {numeric ? (
-              <PinPad
-                biometrics={settings.biometricsEnabled}
-                disabled={busy || wait > 0}
-                eraseLabel={t('security.erase')}
-                biometricsLabel={t('security.useBiometrics')}
-                onKey={press}
-              />
-            ) : settings.biometricsEnabled ? (
-              <Button
-                variant="outline"
-                label={t('security.useBiometrics')}
-                onPress={() => void tryBiometrics()}
-              />
-            ) : null}
-            </View>
-          </Animated.View>
+                {numeric ? (
+                  <PinPad
+                    biometrics={settings.biometricsEnabled}
+                    disabled={busy || wait > 0}
+                    eraseLabel={t('security.erase')}
+                    biometricsLabel={t('security.useBiometrics')}
+                    onKey={press}
+                  />
+                ) : settings.biometricsEnabled ? (
+                  <Button
+                    variant="outline"
+                    label={t('security.useBiometrics')}
+                    onPress={() => void tryBiometrics()}
+                  />
+                ) : null}
+              </View>
+            </Animated.View>
           </View>
         </View>
       )}

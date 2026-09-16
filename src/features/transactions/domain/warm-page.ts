@@ -3,7 +3,13 @@ import { transactionPageQuery } from '@/lib/db/repositories/transactions';
 import { emptyFilter, type TransactionFilter } from './filter';
 
 const WARM_ROWS = 15;
-const WATCHED = ['transactions', 'accounts', 'categories', 'items', 'transaction_items'];
+const WATCHED = [
+  'transactions',
+  'accounts',
+  'categories',
+  'items',
+  'transaction_items',
+];
 
 type WarmRows = Awaited<ReturnType<typeof transactionPageQuery>>;
 

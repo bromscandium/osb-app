@@ -22,7 +22,13 @@ export interface AccountFace {
   color: string | null;
 }
 
-const NAMED_TABLES = ['transactions', 'accounts', 'categories', 'items', 'transaction_items'];
+const NAMED_TABLES = [
+  'transactions',
+  'accounts',
+  'categories',
+  'items',
+  'transaction_items',
+];
 const COUNTED_TABLES = ['transactions'];
 
 export interface TransactionPage {

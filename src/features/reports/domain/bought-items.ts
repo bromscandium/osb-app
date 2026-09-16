@@ -1,8 +1,5 @@
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
-import {
-  allItemsIn,
-  tidyItems,
-} from '@/features/transactions/domain/items';
+import { allItemsIn, tidyItems } from '@/features/transactions/domain/items';
 import { baseAmount } from '@/lib/money/base-amount';
 import { microsFromRaw, type Micros } from '@/lib/money';
 

@@ -143,12 +143,17 @@ export const TransactionItemField = ({
       <Text variant="label">{t('transactions.itemsList')}</Text>
 
       {held.map((item, at) => (
-        <View key={`item-${String(at)}`} className="flex-row items-center gap-2">
+        <View
+          key={`item-${String(at)}`}
+          className="flex-row items-center gap-2"
+        >
           <View className="flex-1">
             <Input
               value={item}
               style={
-                scanned.includes(at) ? { borderColor: theme.primary } : undefined
+                scanned.includes(at)
+                  ? { borderColor: theme.primary }
+                  : undefined
               }
               onChangeText={(text) => onChange(itemChanged(value, at, text))}
               onBlur={onBlur}

@@ -204,35 +204,35 @@ const ReportsScreen = () => {
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
       <View className="flex-1 flex-row border-t border-border">
-          <SideRail
-            options={reportOrder.map((key) => {
-              const entry = reportTabList.find((one) => one.key === key);
+        <SideRail
+          options={reportOrder.map((key) => {
+            const entry = reportTabList.find((one) => one.key === key);
 
-              return {
-                value: key,
-                label: t(entry?.titleKey ?? 'reports.title'),
-                icon: asIconName(entry?.icon ?? null) ?? undefined,
-              };
-            })}
-            value={tab}
-            onChange={setTab}
-            onReorder={(order) => void setReportOrder(order)}
-          />
+            return {
+              value: key,
+              label: t(entry?.titleKey ?? 'reports.title'),
+              icon: asIconName(entry?.icon ?? null) ?? undefined,
+            };
+          })}
+          value={tab}
+          onChange={setTab}
+          onReorder={(order) => void setReportOrder(order)}
+        />
 
-          {loading ? (
-            <View className="flex-1 items-center justify-center py-10">
-              <Loader />
-            </View>
-          ) : (
-            <TabPager index={Math.max(0, reportOrder.indexOf(tab))}>
-              {reportOrder.map((key) => (
-                <ScrollArea key={key} contentContainerClassName={LAYOUT.screen}>
-                  {panels[key]}
-                </ScrollArea>
-              ))}
-            </TabPager>
-          )}
-        </View>
+        {loading ? (
+          <View className="flex-1 items-center justify-center py-10">
+            <Loader />
+          </View>
+        ) : (
+          <TabPager index={Math.max(0, reportOrder.indexOf(tab))}>
+            {reportOrder.map((key) => (
+              <ScrollArea key={key} contentContainerClassName={LAYOUT.screen}>
+                {panels[key]}
+              </ScrollArea>
+            ))}
+          </TabPager>
+        )}
+      </View>
 
       <ReportSettingsSheet
         visible={settingsOpen}

@@ -168,7 +168,6 @@ export const TimeField = ({
               }}
             />
           </View>
-
         </View>
       </Overlay>
     </View>

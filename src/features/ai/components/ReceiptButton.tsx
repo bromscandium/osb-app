@@ -60,12 +60,16 @@ export const ReceiptButton = ({ onRead }: Props) => {
         return;
       }
 
-      const said = await ready.choice.vendor.ask(ready.key, ready.choice.model, {
-        system: receiptSystem(),
-        user: t('transactions.receiptAsk'),
-        maxTokens: MOST_TOKENS,
-        picture,
-      });
+      const said = await ready.choice.vendor.ask(
+        ready.key,
+        ready.choice.model,
+        {
+          system: receiptSystem(),
+          user: t('transactions.receiptAsk'),
+          maxTokens: MOST_TOKENS,
+          picture,
+        },
+      );
 
       const receipt = said.ok ? readReceipt(said.value) : null;
 
@@ -82,11 +86,7 @@ export const ReceiptButton = ({ onRead }: Props) => {
 
   return (
     <>
-      <Button
-        variant="outline"
-        disabled={busy}
-        onPress={() => setAsking(true)}
-      >
+      <Button variant="outline" disabled={busy} onPress={() => setAsking(true)}>
         {busy ? (
           <Loader size={18} />
         ) : (

@@ -51,13 +51,13 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
               </Text>
             </View>
           ) : (
-          <Text
-            variant={row.lead ? 'subheading' : undefined}
-            className="flex-1 text-right"
-            style={row.tint ? { color: row.tint } : undefined}
-          >
-            {row.value}
-          </Text>
+            <Text
+              variant={row.lead ? 'subheading' : undefined}
+              className="flex-1 text-right"
+              style={row.tint ? { color: row.tint } : undefined}
+            >
+              {row.value}
+            </Text>
           )}
         </Pressable>
       ))}

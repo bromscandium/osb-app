@@ -63,9 +63,7 @@ export const photoAsPicture = async (
 
   const base64 = await file.base64();
 
-  return base64
-    ? { base64, mime: file.type ?? 'image/jpeg' }
-    : null;
+  return base64 ? { base64, mime: file.type ?? 'image/jpeg' } : null;
 };
 
 export const takePhoto = async (): Promise<string | null> => {

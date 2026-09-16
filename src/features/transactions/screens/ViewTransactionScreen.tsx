@@ -48,7 +48,6 @@ import { baseAmount } from '@/lib/money/base-amount';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 
-
 const ViewTransactionScreen = () => {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -346,12 +345,19 @@ const ViewTransactionScreen = () => {
                   <Text variant="label" className="flex-1">
                     {item.name}
                   </Text>
-                  <Text variant="label" tone={item.amount === null ? 'muted' : undefined}>
+                  <Text
+                    variant="label"
+                    tone={item.amount === null ? 'muted' : undefined}
+                  >
                     {item.amount === null
                       ? NO_PRICE
-                      : formatUnsigned(microsFromRaw(item.amount), row.currency, {
-                          locale: i18n.language,
-                        })}
+                      : formatUnsigned(
+                          microsFromRaw(item.amount),
+                          row.currency,
+                          {
+                            locale: i18n.language,
+                          },
+                        )}
                   </Text>
                 </View>
               ))}
@@ -395,7 +401,6 @@ const ViewTransactionScreen = () => {
             }}
           />
         </Card>
-
       </Stack>
     </Screen>
   );
