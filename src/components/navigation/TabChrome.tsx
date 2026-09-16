@@ -1,12 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, useWindowDimensions, View } from 'react-native';
+import { Animated, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
-import { FolderChips } from '@/components/navigation/FolderChips';
 import { ASSISTANT_NODE, HOME_NODE, SETTINGS_NODE } from '@/config/hub-config';
-import { ToolBar } from '@/components/layout/ToolBar';
 import { DASHBOARD_TITLE_KEY } from '@/config/tab-config';
 import { Text } from '@/components/ui/Text';
 import type { TranslationKey } from '@/lib/i18n/keys';
@@ -29,44 +27,11 @@ const TITLES: Record<string, TranslationKey> = {
 export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
 
   const parts = useChromeStore((store) => store.parts);
 
   const here = state.routeNames[state.index] ?? '';
   const last = folders.length;
-
-  const order = [ASSISTANT_NODE, ...folders, SETTINGS_NODE];
-
-  const [head, setHead] = useState(0);
-  const [spans, setSpans] = useState<Record<string, number>>({});
-
-  const heights = order.map(
-    (name) => (folders.includes(name) ? head : 0) + (spans[name] ?? 0),
-  );
-
-  const stops = order.map((_, at) => at);
-
-  const box =
-    order.length > 1
-      ? position.interpolate({
-          inputRange: stops,
-          outputRange: heights,
-          extrapolate: 'clamp',
-        })
-      : heights[0];
-
-  const chipsShift = position.interpolate({
-    inputRange: last > 1 ? [0, 1, last, last + 1] : [0, 1, 2],
-    outputRange: last > 1 ? [width, 0, 0, -width] : [width, 0, -width],
-    extrapolate: 'clamp',
-  });
-
-  const barsShift = position.interpolate({
-    inputRange: stops,
-    outputRange: stops.map((at) => -at * width),
-    extrapolate: 'clamp',
-  });
 
   useEffect(() => {
     useTabsStore.getState().report(here, navigation.jumpTo, position);
@@ -159,71 +124,6 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
           </View>
         }
       />
-
-      <Animated.View style={{ height: box }} className="overflow-hidden">
-        <Animated.View
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            transform: [{ translateX: chipsShift }],
-          }}
-          onLayout={(event) => {
-            const measured = event.nativeEvent.layout.height;
-
-            if (measured > 0) setHead(measured);
-          }}
-        >
-          <View className="border-y border-border">
-            <FolderChips
-              folders={folders}
-              active={here}
-              position={position}
-              onPick={(name) => navigation.jumpTo(name)}
-            />
-          </View>
-        </Animated.View>
-
-        <Animated.View
-          pointerEvents="box-none"
-          style={{
-            position: 'absolute',
-            left: 0,
-            width: width * order.length,
-            flexDirection: 'row',
-            top: head,
-            transform: [{ translateX: barsShift }],
-          }}
-        >
-          {order.map((name) => (
-            <View
-              key={name}
-              style={{ width }}
-              pointerEvents={name === here ? 'box-none' : 'none'}
-            >
-              <View
-                onLayout={(event) => {
-                  const measured = event.nativeEvent.layout.height;
-
-                  setSpans((held) =>
-                    held[name] === measured
-                      ? held
-                      : { ...held, [name]: measured },
-                  );
-                }}
-              >
-                {parts[name]?.above || parts[name]?.below ? (
-                  <ToolBar>
-                    {parts[name]?.above}
-                    {parts[name]?.below}
-                  </ToolBar>
-                ) : null}
-              </View>
-            </View>
-          ))}
-        </Animated.View>
-      </Animated.View>
     </View>
   );
 };

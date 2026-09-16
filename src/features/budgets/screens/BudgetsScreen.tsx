@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
+import { FolderBar } from '@/components/navigation/FolderBar';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
 import {
@@ -92,23 +93,22 @@ const BudgetsScreen = () => {
     );
   }, [rows, query]);
 
-  useFolderChrome(
-    null,
-    <SearchBar
-      inline
-      value={query}
-      placeholder={t('common.search')}
-      clearLabel={t('common.close')}
-      createLabel={t('budgets.new')}
-      onChange={setQuery}
-      onCreate={() => editor.open(emptyDraft(baseCurrency))}
-    />,
-    null,
-    'search',
-  );
+  useFolderChrome(null);
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
+      <FolderBar>
+        <SearchBar
+          inline
+          value={query}
+          placeholder={t('common.search')}
+          clearLabel={t('common.close')}
+          createLabel={t('budgets.new')}
+          onChange={setQuery}
+          onCreate={() => editor.open(emptyDraft(baseCurrency))}
+        />
+      </FolderBar>
+
       {shown.length === 0 ? (
         <EmptyState
           icon="Target"

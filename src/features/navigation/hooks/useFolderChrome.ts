@@ -4,17 +4,12 @@ import { useRoute } from 'expo-router';
 
 import { useChromeStore } from '@/store/chrome';
 
-export const useFolderChrome = (
-  action: ReactNode,
-  below: ReactNode = null,
-  above: ReactNode = null,
-  shape = '',
-): void => {
+export const useFolderChrome = (action: ReactNode): void => {
   const { name } = useRoute();
 
   useEffect(() => {
-    useChromeStore.getState().set(name, { action, above, below, shape });
-  }, [name, action, above, below, shape]);
+    useChromeStore.getState().set(name, { action });
+  }, [name, action]);
 
   useEffect(() => {
     const { clear } = useChromeStore.getState();

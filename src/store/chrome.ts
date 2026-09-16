@@ -3,9 +3,6 @@ import { create } from 'zustand';
 
 export interface ChromeParts {
   action: ReactNode;
-  above: ReactNode;
-  below: ReactNode;
-  shape: string;
 }
 
 interface ChromeState {

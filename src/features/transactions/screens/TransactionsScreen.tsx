@@ -15,6 +15,7 @@ import { TransactionListRow } from '@/features/transactions/components/Transacti
 import { DraftChip } from '@/features/transactions/components/DraftChip';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
+import { FolderBar } from '@/components/navigation/FolderBar';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { Loader } from '@/components/feedback/Loader';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -206,25 +207,28 @@ const TransactionsScreen = () => {
         />
       </View>
     ),
-    choosing(chosen) ? <SelectionCount count={chosen.length} /> : null,
-    choosing(chosen) ? null : (
-      <SearchBar
-        inline
-        value={filter.query}
-        placeholder={t('transactions.search')}
-        clearLabel={t('common.close')}
-        filterCount={filterCount}
-        filterLabel={t('transactions.filters')}
-        createLabel={t('transactions.new')}
-        onChange={(query) => patchFilter({ query })}
-        onOpenFilters={() => setFiltersOpen(true)}
-        onCreate={() => router.push('/transaction/new')}
-      />
-    ),
   );
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
+      <FolderBar>
+        {choosing(chosen) ? null : (
+          <SearchBar
+            inline
+            value={filter.query}
+            placeholder={t('transactions.search')}
+            clearLabel={t('common.close')}
+            filterCount={filterCount}
+            filterLabel={t('transactions.filters')}
+            createLabel={t('transactions.new')}
+            onChange={(query) => patchFilter({ query })}
+            onOpenFilters={() => setFiltersOpen(true)}
+            onCreate={() => router.push('/transaction/new')}
+          />
+        )}
+        {choosing(chosen) ? <SelectionCount count={chosen.length} /> : null}
+      </FolderBar>
+
       {loading ? (
         <View className="flex-1 items-center justify-center">
           <Loader />

@@ -8,6 +8,7 @@ import { TabPager } from '@/components/choice/TabPager';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
+import { FolderBar } from '@/components/navigation/FolderBar';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { LAYOUT, SPACE } from '@/config/spacing';
 import { CategoriesPanel } from '@/features/reports/components/CategoriesPanel';
@@ -83,23 +84,7 @@ const ReportsScreen = () => {
 
   const accountIds = accountId ? [accountId] : undefined;
 
-  useFolderChrome(
-    null,
-    <PeriodBar
-      label={labelOf(cursor, locale)}
-      previousLabel={t('reports.previousPeriod')}
-      nextLabel={t('reports.nextPeriod')}
-      latest={atLatest(cursor)}
-      onStep={(delta) =>
-        setCursor((current) =>
-          delta > 0 && atLatest(current) ? current : stepBy(current, delta),
-        )
-      }
-      onPress={() => setSettingsOpen(true)}
-    />,
-    null,
-    'period',
-  );
+  useFolderChrome(null);
 
   const panels: Record<ReportTab, React.ReactNode> = {
     overview: (
@@ -203,6 +188,21 @@ const ReportsScreen = () => {
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
+      <FolderBar>
+        <PeriodBar
+          label={labelOf(cursor, locale)}
+          previousLabel={t('reports.previousPeriod')}
+          nextLabel={t('reports.nextPeriod')}
+          latest={atLatest(cursor)}
+          onStep={(delta) =>
+            setCursor((current) =>
+              delta > 0 && atLatest(current) ? current : stepBy(current, delta),
+            )
+          }
+          onPress={() => setSettingsOpen(true)}
+        />
+      </FolderBar>
+
       <View className="flex-1 flex-row border-t border-border">
         <SideRail
           options={reportOrder.map((key) => {

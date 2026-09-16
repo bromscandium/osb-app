@@ -19,6 +19,7 @@ import {
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
 import { ScreenList, ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
+import { FolderBar } from '@/components/navigation/FolderBar';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
 import {
@@ -103,24 +104,23 @@ const CalendarScreen = () => {
     [dayRows, baseCurrency, t],
   );
 
-  useFolderChrome(
-    null,
-    <MonthPicker
-      month={month}
-      locale={locale}
-      subtitle={`${t('calendar.monthTotal')}: ${formatMoney(
-        monthTotal(summaries, month),
-        baseCurrency,
-        { locale },
-      )}`}
-      onMonthChange={setMonth}
-    />,
-    null,
-    'period',
-  );
+  useFolderChrome(null);
 
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
+      <FolderBar>
+        <MonthPicker
+          month={month}
+          locale={locale}
+          subtitle={`${t('calendar.monthTotal')}: ${formatMoney(
+            monthTotal(summaries, month),
+            baseCurrency,
+            { locale },
+          )}`}
+          onMonthChange={setMonth}
+        />
+      </FolderBar>
+
       <View
         className={`border-b border-t border-border py-3 ${LAYOUT.screenX}`}
       >
