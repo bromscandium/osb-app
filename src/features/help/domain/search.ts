@@ -20,7 +20,8 @@ export const matchingSections = (
       articles: section.articles.filter(
         (article) =>
           folded(read(article.title)).includes(needle) ||
-          folded(read(article.summary)).includes(needle),
+          folded(read(article.summary)).includes(needle) ||
+          folded(read(article.body)).includes(needle),
       ),
     }))
     .filter((section) => section.articles.length > 0);

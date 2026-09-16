@@ -29,8 +29,13 @@ const LanguageScreen = () => {
           ? `${option.label} ${option.code}`.toLowerCase().includes(needle)
           : true,
       )
-      .sort((a, b) => a.label.localeCompare(b.label));
-  }, [query]);
+      .sort((a, b) => {
+        if (a.code === language) return -1;
+        if (b.code === language) return 1;
+
+        return a.label.localeCompare(b.label);
+      });
+  }, [query, language]);
 
   return (
     <DrawerScreen

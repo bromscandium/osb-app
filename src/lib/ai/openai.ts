@@ -5,7 +5,7 @@ export const openai: AiVendor = {
   id: 'openai',
   displayName: 'OpenAI',
   keySlot: 'ai.openai',
-  models: ['gpt-5.2-mini', 'gpt-5.2-chat-latest', 'gpt-5.2-nano'],
+  models: ['gpt-5.6-luna'],
 
   ask: async (key, model, request) => {
     const result = await postJson(

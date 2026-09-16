@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Segmented } from '@/components/choice/Segmented';
-import { TabPager } from '@/components/choice/TabPager';
+import { SlideTabs } from '@/components/choice/SlideTabs';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
@@ -21,23 +20,11 @@ const DataScreen = () => {
   const [view, setView] = useState<DataView>('backups');
 
   return (
-    <DrawerScreen
-      padded={false}
-      title={t('data.title')}
-      headerBelow={
-        <Segmented
-          value={view}
-          onChange={setView}
-          options={views.map((value) => ({
-            value,
-            label: t(`data.view.${value}`),
-          }))}
-        />
-      }
-    >
-      <TabPager
-        index={views.indexOf(view)}
-        onIndex={(at) => setView(views[at] ?? 'backups')}
+    <DrawerScreen padded={false} title={t('data.title')}>
+      <SlideTabs
+        value={view}
+        onChange={setView}
+        tabs={views.map((value) => ({ value, label: t(`data.view.${value}`) }))}
       >
         <View className={`flex-1 ${LAYOUT.screen} ${LAYOUT.sectionGap}`}>
           <BackupsPanel />
@@ -50,8 +37,7 @@ const DataScreen = () => {
             <TransferPanel />
           </Stack>
         </ScrollArea>
-
-      </TabPager>
+      </SlideTabs>
     </DrawerScreen>
   );
 };

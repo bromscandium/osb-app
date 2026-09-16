@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Collapsible } from '@/components/motion/Collapsible';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Button } from '@/components/ui/Button';
@@ -36,23 +35,9 @@ export const VendorSection = () => {
             <View key={vendor.id}>
               <SelectRow
                 name={vendor.displayName}
-                subtitle={picked ? chosen.model : (vendor.models[0] ?? '')}
                 selected={picked}
                 onPress={() => choose(vendor.id, vendor.models[0] ?? '')}
               />
-
-              <Collapsible open={picked && vendor.models.length > 1}>
-                <View className="pl-4">
-                  {vendor.models.map((model) => (
-                    <SelectRow
-                      key={model}
-                      name={model}
-                      selected={picked && chosen.model === model}
-                      onPress={() => choose(vendor.id, model)}
-                    />
-                  ))}
-                </View>
-              </Collapsible>
             </View>
           );
         })}
