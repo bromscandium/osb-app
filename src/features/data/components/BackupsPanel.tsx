@@ -10,10 +10,11 @@ import { Stack } from '@/components/layout/Stack';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
+import { IconButton } from '@/components/ui/IconButton';
+import { useTheme } from '@/lib/theme';
 import { Text } from '@/components/ui/Text';
 import { PassphrasePrompt } from '@/features/data/components/PassphrasePrompt';
 import {
-  backupBundle,
   createBackup,
   deleteBackup,
   ledgerOf,
@@ -21,11 +22,6 @@ import {
   restorePhotos,
   type BackupEntry,
 } from '@/features/data/domain/backups';
-import {
-  deliver,
-  type ExportDestination,
-} from '@/features/data/domain/destination';
-import { DestinationSheet } from '@/features/data/components/DestinationSheet';
 import {
   reloadAfterRestore,
   restoreBackup,
@@ -41,6 +37,7 @@ type Asking = { entry: BackupEntry | null } | null;
 
 export const BackupsPanel = () => {
   const { t, i18n } = useTranslation();
+  const theme = useTheme();
   const toast = useToast();
 
   const [entries, setEntries] = useState<BackupEntry[]>(() => listBackups());
@@ -51,7 +48,6 @@ export const BackupsPanel = () => {
   });
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState<Asking>(null);
-  const [sharing, setSharing] = useState<BackupEntry | null>(null);
 
   const run = async (task: () => Promise<string | null>) => {
     setBusy(true);
@@ -132,31 +128,6 @@ export const BackupsPanel = () => {
       return bringBack(entry, held);
     });
 
-  const saveCopy = (destination: ExportDestination) => {
-    const entry = sharing;
-    setSharing(null);
-    if (!entry) return;
-
-    void run(async () => {
-      const bundle = await backupBundle(entry);
-      if (!bundle) return null;
-
-      const outcome = await deliver(bundle, 'application/zip', destination);
-
-      if (outcome.kind === 'saved') {
-        return t('data.savedTo', { where: outcome.where });
-      }
-
-      if (outcome.kind === 'refused') {
-        throw new Error(t('data.folderRefused', { why: outcome.why }));
-      }
-
-      if (outcome.kind === 'shared') return t('data.exportShared');
-
-      return t('data.folderNoChoice');
-    });
-  };
-
   const when = (entry: BackupEntry) =>
     new Intl.DateTimeFormat(i18n.language, {
       dateStyle: 'medium',
@@ -172,12 +143,6 @@ export const BackupsPanel = () => {
         confirming={asking?.entry === null}
         onCancel={() => setAsking(null)}
         onConfirm={answered}
-      />
-
-      <DestinationSheet
-        visible={sharing !== null}
-        onClose={() => setSharing(null)}
-        onPick={saveCopy}
       />
 
       <View className="flex-1 gap-4">
@@ -198,35 +163,20 @@ export const BackupsPanel = () => {
             <Stack gap="field">
               {entries.map((entry) => (
                 <Card key={entry.name}>
-                  <Text variant="label">{when(entry)}</Text>
-                  <Text variant="caption">
-                    {formatBytes(entry.size, i18n.language)}
-                    {entry.sealed ? ` · ${t('backup.sealed')}` : ''}
-                  </Text>
-
-                  <View className="flex-row gap-2 pt-3">
+                  <View className="flex-row items-center gap-3">
                     <View className="flex-1">
-                      <Button
-                        variant="outline"
-                        disabled={busy}
-                        label={t('backup.restoreThis')}
-                        onPress={() => open(entry)}
-                      />
+                      <Text variant="label">{when(entry)}</Text>
+                      <Text variant="caption">
+                        {formatBytes(entry.size, i18n.language)}
+                        {entry.sealed ? ` · ${t('backup.sealed')}` : ''}
+                      </Text>
                     </View>
 
-                    <View className="flex-1">
-                      <Button
-                        variant="outline"
-                        disabled={busy}
-                        label={t('backup.saveCopy')}
-                        onPress={() => setSharing(entry)}
-                      />
-                    </View>
-
-                    <Button
-                      variant="destructive"
-                      disabled={busy}
+                    <IconButton
+                      icon="Trash2"
                       label={t('common.delete')}
+                      tone={theme.destructive}
+                      disabled={busy}
                       onPress={() =>
                         void run(() => {
                           deleteBackup(entry.name);
@@ -234,6 +184,15 @@ export const BackupsPanel = () => {
                           return Promise.resolve(t('backup.deleted'));
                         })
                       }
+                    />
+                  </View>
+
+                  <View className="pt-3">
+                    <Button
+                      variant="outline"
+                      disabled={busy}
+                      label={t('backup.restoreThis')}
+                      onPress={() => open(entry)}
                     />
                   </View>
                 </Card>

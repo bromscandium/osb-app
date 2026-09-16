@@ -781,8 +781,7 @@
     "title": "Dane",
     "view": {
       "backups": "Kopie zapasowe",
-      "transfer": "Import i eksport",
-      "cloud": "Chmura"
+      "transfer": "Import i eksport"
     },
     "folderTitle": "Folder kopii",
     "folderChosen": "Zapisano w „{{name}}”",
@@ -983,23 +982,6 @@
         "body": "Kopia zapasowa to kompletna kopia wszystkiego, co zostało kiedykolwiek zapisane. W telefonie, w folderze w chmurze, w czacie z samym sobą — to plik, a pliki wędrują.\n\n---\n\n## Co robi szyfrowanie\n\nKopia jest szyfrowana przed opuszczeniem aplikacji, przy użyciu wybranego hasła. Bez tego hasła plik to tylko ciąg bajtów. Z nim aplikacja odczytuje go dokładnie w takim stanie, w jakim był.\n\n## Własne hasło\n\nHasło kopii zapasowej to nie PIN aplikacji. PIN chroni telefon w kieszeni, do tego wystarczy sześć cyfr i można go zmienić w każdej chwili, gdy zajdzie podejrzenie. Plik w chmurze może być kopiowany i atakowany tak długo, jak ktoś sobie życzy, dlatego potrzebuje prawdziwego hasła.\n\n## Co z nim zrobić\n\nZapisz je w miejscu innym niż telefon. Nie ma możliwości odzyskania: aplikacja nie otworzy zaszyfrowanej kopii bez hasła i nikt inny też tego nie zrobi. O to właśnie chodzi.\n\n> Kopie automatyczne również mogą być szyfrowane. Ustaw hasło raz, a każda kolejna kopia utworzona przez aplikację będzie nim zabezpieczona."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Co jest przesyłane",
-        "summary": "Jeden plik, na żądanie, i nic więcej.",
-        "body": "Połączenie usługi w chmurze robi jedną rzecz: daje aplikacji folder, w którym umieszcza kopię zapasową.\n\n---\n\n## Co trafia do chmury\n\nNajnowszy plik kopii zapasowej, i to tylko wtedy, gdy kopia jest tworzona — ręcznie lub zgodnie z ustawionym harmonogramem. To ten sam plik, który aplikacja zapisuje w telefonie.\n\n## Czego nigdy nie wysyła\n\n- Transakcji jako transakcji. Nic nie jest synchronizowane wiersz po wierszu.\n- Kluczy i tokenów bankowych. Znajdują się one w bezpiecznej pamięci telefonu i nie są częścią kopii zapasowej.\n- Czegokolwiek, jeśli nie połączono usługi.\n\n## Gdzie trafia plik\n\nDo dedykowanego folderu aplikacji na Twoim koncie. Aplikacja widzi tylko to, co sama tam umieściła — nie ma uprawnień do pozostałych plików.\n\n> Zaszyfruj kopie zapasowe przed włączeniem przesyłania. Konto w chmurze dzieli jedno hasło od dostępu przez kogoś innego, a zaszyfrowany plik jest dla niego bezużyteczny."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Trzy usługi, jeden interfejs, jedna różnica między nimi.",
-        "body": "Wszystkie trzy wykonują to samo zadanie i są łączone w ten sam sposób: logujesz się, aplikacja otrzymuje folder, a kopie zapasowe trafiają tam.\n\n---\n\n## Czego wymaga każda z nich\n\n- **Dropbox** — logowanie i folder. Bez rejestracji, bez konfiguracji.\n- **Google Drive** — logowanie Google i dostęp ograniczony do własnego folderu aplikacji.\n- **OneDrive** — logowanie Microsoft na tych samych zasadach.\n\n## Odłączenie\n\nOdłączenie usuwa połączenie i zatrzymuje przesyłanie. Pliki już przesłane pozostają na swoim miejscu; aplikacja nie może usunąć tego, do czego nie ma już dostępu, i nie zrobi tego bez żądania.\n\n## Dodawanie kolejnej\n\nUsługa to jeden plik implementujący jeden interfejs. Nic w aplikacji nie odróżnia ich od siebie, dlatego dodanie trzeciej zajęło popołudnie, a nie przebudowę kodu.\n\n> W danym momencie połączona jest tylko jedna usługa. Wybór innej zastępuje pierwszą."
-      },
-      "auto": {
-        "title": "Automatyczne przesyłanie",
-        "summary": "Kiedy się uruchamiają i co się dzieje, gdy jest to niemożliwe.",
-        "body": "Automatyczne przesyłanie wysyła każdą nową kopię zapasową do połączonej usługi bez pytania.\n\n---\n\n## Kiedy to działa\n\nPo utworzeniu kopii zapasowej – zgodnie z ustawionym harmonogramem lub ręcznie. Nie ma osobnego harmonogramu przesyłania: kopia jest tworzona, a następnie wysyłana.\n\n## Kiedy jest to niemożliwe\n\nPrzesyłanie zostaje pominięte, o czym aplikacja informuje. W folderze nie pozostaje niekompletny plik, a kopia w telefonie nie ulega zmianie. Kolejna kopia zapasowa podejmie próbę ponownego wysłania.\n\nNajczęstsze przyczyny:\n\n1. Brak połączenia.\n2. Usługa została odłączona lub cofnięto jej uprawnienia.\n3. Klucze są zablokowane i nie można zapisać zaszyfrowanej kopii.\n\n## Sprawdzanie\n\nEkran chmury pokazuje, kiedy miało miejsce ostatnie przesyłanie. Jeśli ta data jest starsza niż ostatnia kopia zapasowa, przesyłanie nie powiodło się.\n\n> Przesyłanie nigdy nie odbywa się potajemnie w sieci komórkowej bez wcześniejszego utworzenia kopii zapasowej – poza samym przesłaniem pliku nie generuje się żaden ruch w tle."
-      }
-    },
     "security": {
       "lock": {
         "title": "Blokada i miejsce przechowywania kluczy",
@@ -1140,32 +1122,6 @@
     "posted_few": "Zapisano {{count}} transakcje",
     "posted_many": "Zapisano {{count}} transakcji",
     "posted_other": "Zapisano {{count}} transakcji"
-  },
-  "cloud": {
-    "connect": "Połącz",
-    "backup": "Kopia zapasowa",
-    "fieldToken": "Token dostępu",
-    "hintDropbox": "Token, który tworzysz sobie w Dropbox App Console. Sięga tylko do własnego folderu.",
-    "hintDrive": "Token dostępu, który generujesz samodzielnie. Sięga tylko do folderu, który Drive prowadzi dla tej aplikacji.",
-    "services": "Gdzie przechowywać",
-    "chooseService": "Wybierz usługę",
-    "linked": "Połączono z {{name}}",
-    "notLinked": "Niepołączono",
-    "uploadNow": "Wyślij najnowszą kopię",
-    "uploading": "Wysyłanie…",
-    "uploaded": "Wysłano {{name}}",
-    "uploadNothing": "Nie ma jeszcze kopii do wysłania",
-    "uploadOff": "Żadna usługa nie jest połączona",
-    "autoUpload": "Wysyłaj każdą kopię",
-    "autoUploadHint": "Każda automatyczna kopia wyrusza, gdy tylko powstanie.",
-    "lastUpload": "Ostatnio {{when}}",
-    "neverUploaded": "Jeszcze nic nie wysłano",
-    "errorCredentials": "Usługa odrzuciła te dane",
-    "errorNetwork": "Nie udało się połączyć z usługą",
-    "errorRateLimited": "Usługa prosi o przerwę",
-    "errorMalformed": "Usługa odpowiedziała czymś nieczytelnym",
-    "errorUnsupported": "Ta usługa jeszcze tego nie potrafi",
-    "hintOnedrive": "Wklej token dostępu OneDrive."
   },
   "apiKeys": {
     "banking": "Bankowość",

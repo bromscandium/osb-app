@@ -759,8 +759,7 @@
     "title": "Adatok",
     "view": {
       "backups": "Biztonsági mentések",
-      "transfer": "Importálás és exportálás",
-      "cloud": "Felhő"
+      "transfer": "Importálás és exportálás"
     },
     "folderTitle": "Mappa a mentésekhez",
     "folderChosen": "Mentve ide: „{{name}}”",
@@ -961,23 +960,6 @@
         "body": "A biztonsági mentés a rögzített adatok teljes másolata. Egy telefonon, egy felhőmappában, egy saját magával folytatott csetben — ez egy fájl, a fájlok pedig utaznak.\n\n---\n\n## Mit csinál a titkosítás\n\nA másolat az alkalmazás elhagyása előtt titkosításra kerül egy ön által választott jelszóval. E jelszó nélkül a fájl csak bájtok összessége. Ezzel a jelszóval az alkalmazás pontosan úgy olvassa vissza, amilyen volt.\n\n## Saját jelszó\n\nA biztonsági mentés jelszava nem az alkalmazás PIN-kódja. A PIN-kód a zsebben lévő telefon védelmére szolgál, arra elég hat számjegy is, és azonnal megváltoztatható, ha gyanú merül fel. Egy felhőben lévő fájl másolható és tetszőleges ideig támadható, ahhoz igazi jelszó kell.\n\n## Mit kell vele tenni\n\nÍrja le valahova, ami nem a telefon. Nincs helyreállítás: az alkalmazás sem tudja megnyitni a titkosított másolatot a jelszó nélkül, és senki más sem. Ez a lényege.\n\n> Az automatikus másolatok is titkosíthatók. Állítsa be a jelszót egyszer, és az alkalmazás minden további másolata ezzel lesz levédve."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Mi kerül feltöltésre",
-        "summary": "Egyetlen fájl, amikor kéri, és semmi más.",
-        "body": "Egy felhőszolgáltatás összekapcsolása egy dolgot tesz: ad az alkalmazásnak egy mappát a biztonsági mentés számára.\n\n---\n\n## Mi megy fel\n\nA legújabb biztonsági mentési fájl, és csak akkor, amikor mentés készül — kézzel, vagy az Ön által megadott ütemben. Ez ugyanaz a fájl, amit az alkalmazás a telefonra ír.\n\n## Mi nem megy fel soha\n\n- A tranzakciói, mint tranzakciók. Semmi sem szinkronizálódik soronként, sehol.\n- A kulcsai és banki tokenjei. A telefon biztonságos tárolójában élnek, és nem részei a biztonsági mentésnek.\n- Semmi sem, ha nem kapcsolt össze szolgáltatást.\n\n## Hová kerül\n\nAz alkalmazás saját mappájába az Ön fiókján belül. Az alkalmazás csak azt látja, amit ő tett oda, semmi mást — nincsenek jogai a többi fájljához.\n\n> Titkosítsa a biztonsági mentéseket a feltöltések bekapcsolása előtt. Egy felhőfiók egyetlen jelszóra van attól, hogy másé legyen, a titkosított fájl meg semmit sem ér nekik."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Három szolgáltatás, egy felület, egyetlen különbség közöttük.",
-        "body": "Mindhárom ugyanazt a feladatot látja el, és ugyanúgy kapcsolódik: bejelentkezik, az alkalmazás kap egy mappát, a mentések pedig oda kerülnek.\n\n---\n\n## Mit kér Önnel szemben mindegyik\n\n- **Dropbox** — egy bejelentkezés és egy mappa. Semmit sem kell regisztrálni, semmit sem kell konfigurálni.\n- **Google Drive** — egy Google-bejelentkezés, és a hozzáférés az alkalmazás saját mappájára korlátozva.\n- **OneDrive** — egy Microsoft-bejelentkezés, ugyanezen feltételekkel.\n\n## Leválasztás\n\nA leválasztás elfelejti a kapcsolatot és leállítja a feltöltéseket. A már feltöltött fájlok ott maradnak, ahol vannak; az alkalmazás nem tudja törölni azt, amihez már nincs hozzáférése, és kérés nélkül nem is tenné.\n\n## Új hozzáadása\n\nA szolgáltatás egy fájl, amely egy felületet valósít meg. Az alkalmazásban semmi sem tudja a különbséget közöttük, ezért tartott a harmadik egy délutánig ahelyett, hogy újra kellett volna írni.\n\n> Egyszerre csak egy szolgáltatás kapcsolható össze. Egy másik kiválasztása felülírja az elsőt."
-      },
-      "auto": {
-        "title": "Automatikus feltöltések",
-        "summary": "Mikor futnak le, és mi történik, ha nem sikerülnek.",
-        "body": "Az automatikus feltöltés minden új biztonsági mentést elküld a csatlakoztatott szolgáltatásnak anélkül, hogy külön kérné.\n\n---\n\n## Mikor fut\n\nMiután a biztonsági mentés elkészült – az Ön által beállított ütemben vagy kézzel. Nincs külön feltöltési ütemezés: egy másolat készül, és az a másolat felkerül a felhőbe.\n\n## Ha nem sikerül\n\nA feltöltés kihagyásra kerül, és az alkalmazás jelzi ezt. A mappában nem marad félig elkészült fájl, és a telefonon lévő másolatot sem érinti a hiba. A következő mentés újra megpróbálja.\n\nA leggyakoribb okok:\n\n1. Nincs kapcsolat.\n2. A szolgáltatás kapcsolata megszakadt, vagy a jogosultsága visszavonásra került.\n3. A kulcsok zárolva vannak, így a titkosított másolatot nem lehetírni.\n\n## Ellenőrzés\n\nA felhő képernyőn látható, mikor történt az utolsó feltöltés. Ha ez a dátum régebbi, mint az utolsó biztonsági mentés, a feltöltés nem ment végbe.\n\n> Feltöltés soha nem történik csendben mobilneten anélkül, hogy előtte biztonsági mentés készült volna – a másoláson kívül nincs háttérforgalom."
-      }
-    },
     "security": {
       "lock": {
         "title": "A zár és a kulcsok helye",
@@ -1114,32 +1096,6 @@
     },
     "posted_one": "{{count}} tétel rögzítve",
     "posted_other": "{{count}} tétel rögzítve"
-  },
-  "cloud": {
-    "connect": "Csatlakozás",
-    "backup": "Mentés",
-    "fieldToken": "Hozzáférési token",
-    "hintDropbox": "Egy token, amit magadnak hozol létre a Dropbox App Console-ban. Csak a saját mappáját éri el.",
-    "hintDrive": "Egy hozzáférési token, amit magadnak hozol létre. Csak ahhoz a mappához fér hozzá, amelyet a Drive ehhez az alkalmazáshoz tart fenn.",
-    "services": "Hol tartsuk",
-    "chooseService": "Válassz szolgáltatást",
-    "linked": "Csatlakoztatva ehhez: {{name}}",
-    "notLinked": "Nincs csatlakoztatva",
-    "uploadNow": "A legfrissebb másolat feltöltése",
-    "uploading": "Feltöltés…",
-    "uploaded": "{{name}} feltöltve",
-    "uploadNothing": "Még nincs feltöltendő másolat",
-    "uploadOff": "Nincs csatlakoztatott szolgáltatás",
-    "autoUpload": "Minden másolat feltöltése",
-    "autoUploadHint": "Minden automatikus másolat elindul, amint elkészül.",
-    "lastUpload": "Legutóbb {{when}}",
-    "neverUploaded": "Még semmi nem lett feltöltve",
-    "errorCredentials": "A szolgáltatás elutasította ezeket az adatokat",
-    "errorNetwork": "A szolgáltatás nem volt elérhető",
-    "errorRateLimited": "A szolgáltatás szünetet kér",
-    "errorMalformed": "A szolgáltatás olvashatatlan választ adott",
-    "errorUnsupported": "Ezt ez a szolgáltatás még nem tudja",
-    "hintOnedrive": "Illessz be egy OneDrive hozzáférési tokent."
   },
   "apiKeys": {
     "banking": "Bank",

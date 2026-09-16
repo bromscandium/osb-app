@@ -759,8 +759,7 @@
     "title": "Data",
     "view": {
       "backups": "Backups",
-      "transfer": "Import and export",
-      "cloud": "Cloud"
+      "transfer": "Import and export"
     },
     "folderTitle": "Folder for copies",
     "folderChosen": "Written to “{{name}}”",
@@ -961,23 +960,6 @@
         "body": "A backup is a complete copy of everything you have ever recorded. On a phone, in a cloud folder, in a chat with yourself — it is a file, and files travel.\n\n---\n\n## What sealing does\n\nThe copy is encrypted before it leaves the app, with a password you choose. Without that password the file is bytes. With it, the app reads it back exactly as it was.\n\n## Its own password\n\nThe backup password is not the app's PIN. The PIN guards a phone in your pocket, six digits are enough for that, and it can be changed the moment you suspect it. A file in a cloud can be copied and attacked for as long as somebody likes, and it needs a real password.\n\n## What to do with it\n\nWrite it down somewhere that is not the phone. There is no recovery: the app cannot open a sealed copy without the password, and neither can anyone else. That is the entire point.\n\n> Automatic copies can be sealed too. Set the password once, and every copy the app makes afterwards is sealed with it."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "What is uploaded",
-        "summary": "One file, when you ask for it, and nothing else.",
-        "body": "Linking a cloud service does one thing: it gives the app a folder to put a backup in.\n\n---\n\n## What goes up\n\nThe newest backup file, and only when a backup is made — by hand, or on the rhythm you set. It is the same file the app writes to the phone.\n\n## What never goes up\n\n- Your transactions, as transactions. Nothing is synced, row by row, anywhere.\n- Your keys and bank tokens. They live in the phone's secure storage and are not part of a backup.\n- Anything at all if you have not linked a service.\n\n## Where it lands\n\nIn a folder of the app's own inside your account. The app can see what it put there and nothing else — it has no permission over the rest of your files.\n\n> Seal the backups before turning uploads on. A cloud account is one password away from someone else, and a sealed file is worth nothing to them."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Three services, one interface, one difference between them.",
-        "body": "All three do the same job and are linked the same way: you sign in, the app gets a folder, and backups go there.\n\n---\n\n## What each asks of you\n\n- **Dropbox** — a sign-in and a folder. Nothing to register, nothing to configure.\n- **Google Drive** — a Google sign-in, and access limited to the app's own folder.\n- **OneDrive** — a Microsoft sign-in, on the same terms.\n\n## Unlinking\n\nUnlinking forgets the connection and stops uploads. Files already uploaded stay where they are; the app cannot delete what it no longer has access to, and would not without being asked.\n\n## Adding another\n\nA service is one file implementing one interface. Nothing in the app knows the difference between them, which is why the third took an afternoon rather than a rewrite.\n\n> Only one service is linked at a time. Choosing another replaces the first."
-      },
-      "auto": {
-        "title": "Automatic uploads",
-        "summary": "When they run, and what happens when they cannot.",
-        "body": "Automatic upload sends each new backup to the linked service without being asked.\n\n---\n\n## When it runs\n\nAfter a backup is made — on the rhythm you set, or by hand. There is no separate upload schedule: a copy is made, and the copy goes up.\n\n## When it cannot\n\nThe upload is skipped and the app says so. No half file is left in the folder, and the copy on the phone is not affected. The next backup tries again.\n\nThe usual reasons:\n\n1. No connection.\n2. The service was unlinked or its permission was withdrawn.\n3. The keys are locked and a sealed copy cannot be written.\n\n## Checking\n\nThe cloud screen shows when the last upload happened. If that date is older than the last backup, an upload did not go through.\n\n> An upload never happens quietly on mobile data without a backup being made first — there is no background traffic beyond the copy itself."
-      }
-    },
     "security": {
       "lock": {
         "title": "The lock and where keys live",
@@ -1114,32 +1096,6 @@
     },
     "posted_one": "{{count}} transaction written",
     "posted_other": "{{count}} transactions written"
-  },
-  "cloud": {
-    "connect": "Connect",
-    "backup": "Backup",
-    "fieldToken": "Access token",
-    "hintDropbox": "A token you generate for yourself in the Dropbox App Console. It only reaches the app folder.",
-    "hintDrive": "An access token you generate for yourself. It only reaches the folder Drive keeps for this app.",
-    "services": "Where to keep it",
-    "chooseService": "Choose a service",
-    "linked": "Connected to {{name}}",
-    "notLinked": "Not connected",
-    "uploadNow": "Upload the newest copy",
-    "uploading": "Uploading…",
-    "uploaded": "Uploaded {{name}}",
-    "uploadNothing": "There is no copy to upload yet",
-    "uploadOff": "No service is connected",
-    "autoUpload": "Upload every copy",
-    "autoUploadHint": "Each automatic copy is sent as soon as it is made.",
-    "lastUpload": "Last upload {{when}}",
-    "neverUploaded": "Nothing uploaded yet",
-    "errorCredentials": "The service refused those details",
-    "errorNetwork": "Could not reach the service",
-    "errorRateLimited": "The service is asking for a pause",
-    "errorMalformed": "The service replied with something unreadable",
-    "errorUnsupported": "This service cannot do that yet",
-    "hintOnedrive": "Paste a OneDrive access token."
   },
   "apiKeys": {
     "banking": "Banking",

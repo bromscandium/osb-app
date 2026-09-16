@@ -770,8 +770,7 @@
     "title": "Dati",
     "view": {
       "backups": "Backup",
-      "transfer": "Importa ed esporta",
-      "cloud": "Cloud"
+      "transfer": "Importa ed esporta"
     },
     "folderTitle": "Cartella per le copie",
     "folderChosen": "Salvato in “{{name}}”",
@@ -972,23 +971,6 @@
         "body": "Un backup è una copia completa di tutto ciò che hai registrato. Su un telefono, in una cartella cloud, in una chat con te stesso: è un file, e i file viaggiano.\n\n---\n\n## Cosa fa la protezione\n\nLa copia viene cifrata prima di lasciare l'app, tramite una password a tua scelta. Senza quella password, il file è solo una serie di byte. Con essa, l'app lo legge esattamente com'era.\n\n## Una password dedicata\n\nLa password di backup non è il PIN dell'app. Il PIN protegge il telefono in tasca, sei cifre bastano a questo scopo e può essere cambiato non appena si hanno dei sospetti. Un file nel cloud può essere copiato e attaccato a lungo, perciò richiede una vera password.\n\n## Come gestirla\n\nAnnotala in un luogo che non sia il telefono. Non esiste alcuna funzione di recupero: l'app non può aprire una copia protetta senza la password, e nessun altro può farlo. Questo è l'obiettivo principale.\n\n> Le copie automatiche possono essere protette allo stesso modo. Imposta la password una sola volta e ogni copia creata successivamente sarà protetta."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Cosa viene caricato",
-        "summary": "Un singolo file, solo su richiesta, e nient'altro.",
-        "body": "Collegare un servizio cloud serve a una sola cosa: fornire all'app una cartella in cui posizionare un backup.\n\n---\n\n## Cosa viene caricato\n\nIl file di backup più recente, e solo quando viene eseguito un backup (manualmente o secondo la frequenza impostata). È lo stesso file che l'app salva sul telefono.\n\n## Cosa non viene mai caricato\n\n- Le tue transazioni, come singole transazioni. Nulla viene sincronizzato riga per riga da nessuna parte.\n- Le tue chiavi e i token bancari. Rimangono nell'archiviazione sicura del telefono e non fanno parte di un backup.\n- Assolutamente nulla se non hai collegato alcun servizio.\n\n## Dove viene salvato\n\nIn una cartella dedicata all'interno del tuo account. L'app può vedere solo ciò che ha inserito lì e non ha accesso al resto dei tuoi file.\n\n> Proteggi i backup prima di attivare i caricamenti. Un account cloud è protetto da una sola password, e un file cifrato risulta inutile a chiunque altro."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Tre servizi, un'interfaccia, una sola differenza tra loro.",
-        "body": "Tutti e tre fanno lo stesso lavoro e si collegano nello stesso modo: accedi, l'app ottiene una cartella e i backup vanno lì.\n\n---\n\n## Cosa richiede ciascuno\n\n- **Dropbox** — un accesso e una cartella. Nessuna registrazione, nessuna configurazione.\n- **Google Drive** — un accesso Google e accesso limitato alla cartella dell'app.\n- **OneDrive** — un accesso Microsoft, alle stesse condizioni.\n\n## Scollegamento\n\nScollegare elimina la connessione e interrompe i caricamenti. I file già caricati rimangono dove sono; l'app non può eliminare ciò a cui non ha più accesso e non lo farebbe senza che le venga chiesto.\n\n## Aggiunta di un altro\n\nUn servizio è un singolo file che implementa un'interfaccia. Nessun elemento nell'app percepisce la differenza tra loro, motivo per cui il terzo ha richiesto un pomeriggio anziché una riscrittura.\n\n> È collegato un solo servizio alla volta. La scelta di un altro sostituisce il primo."
-      },
-      "auto": {
-        "title": "Caricamenti automatici",
-        "summary": "Quando si avviano e cosa succede quando non possono farlo.",
-        "body": "Il caricamento automatico invia ogni nuovo backup al servizio collegato senza che venga richiesto.\n\n---\n\n## Quando si avvia\n\nDopo che è stato creato un backup, secondo la frequenza impostata o manualmente. Non esiste una pianificazione dei caricamenti separata: viene fatta una copia e la copia viene caricata.\n\n## Quando non può farlo\n\nIl caricamento viene saltato e l'app lo segnala. Nella cartella non rimane alcun file incompleto e la copia sul telefono non viene intaccata. Il backup successivo riprova.\n\nI motivi più comuni:\n\n1. Assenza di connessione.\n2. Il servizio è stato scollegato o la sua autorizzazione è stata revocata.\n3. Le chiavi sono bloccate e non è possibile scrivere una copia protetta.\n\n## Verifica\n\nLa schermata cloud mostra quando è avvenuto l'ultimo caricamento. Se quella data è precedente all'ultimo backup, significa che un caricamento non è andato a buon fine.\n\n> Un caricamento non avviene mai silenziosamente su rete mobile senza che prima venga creato un backup; non c'è traffico in background al di là della copia stessa."
-      }
-    },
     "security": {
       "lock": {
         "title": "Il blocco e dove risiedono le chiavi",
@@ -1127,32 +1109,6 @@
     "posted_one": "{{count}} movimento scritto",
     "posted_many": "{{count}} movimenti scritti",
     "posted_other": "{{count}} movimenti scritti"
-  },
-  "cloud": {
-    "connect": "Collega",
-    "backup": "Backup",
-    "fieldToken": "Token di accesso",
-    "hintDropbox": "Un token che generi tu stesso nella App Console di Dropbox. Raggiunge solo la propria cartella.",
-    "hintDrive": "Un token di accesso che generi tu stesso. Raggiunge solo la cartella che Drive tiene per questa app.",
-    "services": "Dove tenerlo",
-    "chooseService": "Scegli un servizio",
-    "linked": "Collegato a {{name}}",
-    "notLinked": "Non collegato",
-    "uploadNow": "Carica la copia più recente",
-    "uploading": "Caricamento…",
-    "uploaded": "Caricato {{name}}",
-    "uploadNothing": "Non c’è ancora una copia da caricare",
-    "uploadOff": "Nessun servizio collegato",
-    "autoUpload": "Carica ogni copia",
-    "autoUploadHint": "Ogni copia automatica parte appena viene fatta.",
-    "lastUpload": "Ultima volta {{when}}",
-    "neverUploaded": "Non è stato ancora caricato nulla",
-    "errorCredentials": "Il servizio ha rifiutato questi dati",
-    "errorNetwork": "Non è stato possibile raggiungere il servizio",
-    "errorRateLimited": "Il servizio chiede una pausa",
-    "errorMalformed": "Il servizio ha risposto con qualcosa di illeggibile",
-    "errorUnsupported": "Questo servizio non sa ancora farlo",
-    "hintOnedrive": "Incolla un token di accesso OneDrive."
   },
   "apiKeys": {
     "banking": "Banca",

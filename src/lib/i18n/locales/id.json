@@ -748,8 +748,7 @@
     "title": "Data",
     "view": {
       "backups": "Cadangan",
-      "transfer": "Impor dan ekspor",
-      "cloud": "Awan"
+      "transfer": "Impor dan ekspor"
     },
     "folderTitle": "Folder untuk salinan",
     "folderChosen": "Disimpan ke “{{name}}”",
@@ -950,23 +949,6 @@
         "body": "Cadangan adalah salinan lengkap dari semua yang pernah Anda catat. Di ponsel, di folder cloud, dalam obrolan dengan diri sendiri — itu adalah berkas, dan berkas dapat berpindah.\n\n---\n\n## Yang dilakukan penyegelan\n\nSalinan dienkripsi sebelum keluar dari aplikasi, dengan kata sandi yang Anda pilih. Tanpa kata sandi tersebut, berkas hanyalah sekumpulan bita. Dengan kata sandi itu, aplikasi membacanya kembali persis seperti semula.\n\n## Kata sandinya sendiri\n\nKata sandi cadangan bukanlah PIN aplikasi. PIN melindungi ponsel di saku Anda, enam digit sudah cukup untuk itu, dan dapat diubah seketika saat Anda curiga. Berkas di cloud dapat disalin dan diserang selama yang diinginkan seseorang, sehingga memerlukan kata sandi yang sebenarnya.\n\n## Yang harus dilakukan dengannya\n\nTuliskan di suatu tempat yang bukan di ponsel. Tidak ada pemulihan: aplikasi tidak dapat membuka salinan yang disegel tanpa kata sandi, begitu pula orang lain. Itulah inti utamanya.\n\n> Salinan otomatis juga dapat disegel. Atur kata sandi sekali, dan setiap salinan yang dibuat aplikasi setelahnya akan disegel dengannya."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Apa yang diunggah",
-        "summary": "Satu berkas, saat Anda memintanya, dan tidak ada yang lain.",
-        "body": "Menautkan layanan cloud melakukan satu hal: memberi aplikasi folder untuk menempatkan cadangan.\n\n---\n\n## Apa yang diunggah\n\nBerkas cadangan terbaru, dan hanya saat cadangan dibuat — secara manual, atau sesuai jadwal yang Anda tentukan. Itu adalah berkas yang sama yang ditulis aplikasi ke ponsel.\n\n## Apa yang tidak pernah diunggah\n\n- Transaksi Anda, sebagai transaksi. Tidak ada yang disinkronkan, baris demi baris, ke mana pun.\n- Kunci dan token bank Anda. Semuanya disimpan di penyimpanan aman ponsel dan bukan bagian dari cadangan.\n- Apa pun sama sekali jika Anda belum menautkan layanan.\n\n## Tempat penyimpanan\n\nDi dalam folder khusus aplikasi di akun Anda. Aplikasi hanya dapat melihat apa yang ditempatkannya di sana dan tidak ada yang lain — aplikasi tidak memiliki izin atas berkas Anda yang lain.\n\n> Segel cadangan sebelum mengaktifkan pengunggahan. Akun cloud hanya berjarak satu kata sandi dari orang lain, dan berkas yang disegel tidak ada artinya bagi mereka."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Tiga layanan, satu antarmuka, satu perbedaan di antaranya.",
-        "body": "Ketiganya melakukan pekerjaan yang sama dan ditautkan dengan cara yang sama: Anda masuk, aplikasi mendapatkan folder, dan cadangan masuk ke sana.\n\n---\n\n## Persyaratan masing-masing\n\n- **Dropbox** — masuk dan sebuah folder. Tidak ada yang perlu didaftarkan, tidak ada yang perlu dikonfigurasi.\n- **Google Drive** — masuk dengan Google, dan akses terbatas ke folder aplikasi itu sendiri.\n- **OneDrive** — masuk dengan Microsoft, dengan ketentuan yang sama.\n\n## Membatalkan tautan\n\nMembatalkan tautan akan menghapus memori koneksi dan menghentikan pengunggahan. File yang sudah diunggah tetap berada di tempatnya; aplikasi tidak dapat menghapus apa yang tidak lagi dapat diaksesnya, dan tidak akan melakukannya tanpa diminta.\n\n## Menambahkan layanan lain\n\nSebuah layanan adalah satu file yang menerapkan satu antarmuka. Tidak ada bagian dalam aplikasi yang membedakan keduanya, itulah sebabnya penambahan layanan ketiga hanya butuh waktu se sore bukan menulis ulang kode.\n\n> Hanya satu layanan yang ditautkan dalam satu waktu. Memilih layanan lain akan menggantikan yang pertama."
-      },
-      "auto": {
-        "title": "Pengunggahan otomatis",
-        "summary": "Kapan proses ini berjalan, dan apa yang terjadi jika gagal.",
-        "body": "Pengunggahan otomatis mengirimkan setiap cadangan baru ke layanan tertaut tanpa perlu diminta.\n\n---\n\n## Kapan ini berjalan\n\nSetelah cadangan dibuat — sesuai jadwal yang Anda tetapkan, atau secara manual. Tidak ada jadwal pengunggahan terpisah: salinan dibuat, lalu salinan tersebut diunggah.\n\n## Saat gagal\n\nPengunggahan dilewati dan aplikasi akan memberitahukannya. Tidak ada file setengah jadi yang tertinggal di dalam folder, dan salinan di ponsel tidak terpengaruh. Cadangan berikutnya akan mencoba lagi.\n\nAlasan umum:\n\n1. Tidak ada koneksi.\n2. Layanan dibatalkan tautannya atau izinnya dicabut.\n3. Kunci dikunci dan salinan tersegel tidak dapat ditulis.\n\n## Memeriksa\n\nLayar cloud menampilkan kapan pengunggahan terakhir terjadi. Jika tanggal tersebut lebih lama dari cadangan terakhir, berarti pengunggahan gagal.\n\n> Pengunggahan tidak pernah terjadi diam-diam di data seluler tanpa adanya cadangan yang dibuat terlebih dahulu — tidak ada lalu lintas latar belakang selain salinan itu sendiri."
-      }
-    },
     "security": {
       "lock": {
         "title": "Kunci dan tempat penyimpanan kunci",
@@ -1101,32 +1083,6 @@
       "amount": "Jumlahnya harus di atas nol."
     },
     "posted_other": "{{count}} transaksi ditulis"
-  },
-  "cloud": {
-    "connect": "Hubungkan",
-    "backup": "Cadangan",
-    "fieldToken": "Token akses",
-    "hintDropbox": "Token yang Anda buat sendiri di Dropbox App Console. Ia hanya menjangkau foldernya sendiri.",
-    "hintDrive": "Token akses yang kamu buat sendiri. Hanya menjangkau folder yang disimpan Drive untuk aplikasi ini.",
-    "services": "Disimpan di mana",
-    "chooseService": "Pilih layanan",
-    "linked": "Terhubung ke {{name}}",
-    "notLinked": "Belum terhubung",
-    "uploadNow": "Unggah salinan terbaru",
-    "uploading": "Mengunggah…",
-    "uploaded": "{{name}} terunggah",
-    "uploadNothing": "Belum ada salinan untuk diunggah",
-    "uploadOff": "Tidak ada layanan yang terhubung",
-    "autoUpload": "Unggah setiap salinan",
-    "autoUploadHint": "Setiap salinan otomatis dikirim begitu dibuat.",
-    "lastUpload": "Terakhir {{when}}",
-    "neverUploaded": "Belum ada yang diunggah",
-    "errorCredentials": "Layanan menolak data itu",
-    "errorNetwork": "Layanan tidak dapat dihubungi",
-    "errorRateLimited": "Layanan meminta jeda",
-    "errorMalformed": "Layanan menjawab dengan sesuatu yang tak terbaca",
-    "errorUnsupported": "Layanan ini belum bisa melakukannya",
-    "hintOnedrive": "Tempel token akses OneDrive."
   },
   "apiKeys": {
     "banking": "Perbankan",

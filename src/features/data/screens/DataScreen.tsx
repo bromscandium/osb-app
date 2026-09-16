@@ -12,9 +12,8 @@ import { BackupsPanel } from '@/features/data/components/BackupsPanel';
 import { FolderSection } from '@/features/data/components/FolderSection';
 import { RhythmSection } from '@/features/data/components/RhythmSection';
 import { TransferPanel } from '@/features/data/components/TransferPanel';
-import { CloudPanel } from '@/features/cloud/components/CloudPanel';
 
-const views = ['backups', 'transfer', 'cloud'] as const;
+const views = ['backups', 'transfer'] as const;
 type DataView = (typeof views)[number];
 
 const DataScreen = () => {
@@ -36,7 +35,10 @@ const DataScreen = () => {
         />
       }
     >
-      <TabPager index={views.indexOf(view)}>
+      <TabPager
+        index={views.indexOf(view)}
+        onIndex={(at) => setView(views[at] ?? 'backups')}
+      >
         <View className={`flex-1 ${LAYOUT.screen} ${LAYOUT.sectionGap}`}>
           <BackupsPanel />
           <RhythmSection />
@@ -49,11 +51,6 @@ const DataScreen = () => {
           </Stack>
         </ScrollArea>
 
-        <ScrollArea contentContainerClassName={LAYOUT.screen}>
-          <Stack>
-            <CloudPanel />
-          </Stack>
-        </ScrollArea>
       </TabPager>
     </DrawerScreen>
   );

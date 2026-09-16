@@ -759,8 +759,7 @@
     "title": "Gegevens",
     "view": {
       "backups": "Back-ups",
-      "transfer": "Importeren en exporteren",
-      "cloud": "Cloud"
+      "transfer": "Importeren en exporteren"
     },
     "folderTitle": "Map voor kopieën",
     "folderChosen": "Weggeschreven naar “{{name}}”",
@@ -961,23 +960,6 @@
         "body": "Een back-up is een volledige kopie van alles wat je hebt vastgelegd. Op een telefoon, in een cloudfmap of in een chat met jezelf: het is een bestand, en bestanden zwerven rond.\n\n---\n\n## Wat versleuteling doet\n\nDe kopie wordt versleuteld voordat deze de app verlaat, met een wachtwoord naar keuze. Zonder dat wachtwoord is het bestand slechts een reeks bytes. Met het wachtwoord leest de app het weer exact zo in.\n\n## Een eigen wachtwoord\n\nHet back-upwachtwoord is niet de PIN van de app. De PIN beveiligt de telefoon in je zak, daar zijn zes cijfers genoeg voor, en die kun je direct wijzigen als dat nodig is. Een bestand in de cloud kan worden gekopieerd en eindeloos worden aangevallen, dus daar is een echt wachtwoord voor nodig.\n\n## Wat je ermee doet\n\nSchrijf het ergens op waar het niet op de telefoon staat. Er is geen herstelmogelijkheid: de app kan een versleutelde kopie niet openen zonder het wachtwoord, en niemand anders kan dat ook. Dat is precies de bedoeling.\n\n> Automatische kopieën kunnen ook worden versleuteld. Stel het wachtwoord eenmalig in, en elke volgende kopie die de app maakt wordt daarmee versleuteld."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Wat er wordt geüpload",
-        "summary": "Eén bestand, wanneer je erom vraagt, en verder niets.",
-        "body": "Het koppelen van een clouddienst doet één ding: het geeft de app een map om een back-up in te zetten.\n\n---\n\n## Wat er wordt geüpload\n\nHet nieuwste back-upbestand, en alleen wanneer er een back-up wordt gemaakt — handmatig of volgens het ingestelde schema. Dit is dezelfde bestand dat de app op de telefoon opslaat.\n\n## Wat nooit wordt geüpload\n\n- Je transacties als transacties. Er wordt nergens rij voor rij iets gesynchroniseerd.\n- Je sleutels en banktokens. Deze staan in de beveiligde opslag van de telefoon en maken geen deel uit van een back-up.\n- Helemaal niets als je geen dienst hebt gekoppeld.\n\n## Waar het terechtkomt\n\nIn een eigen map van de app in je account. De app kan alleen zien wat het daar zelf heeft geplaatst en heeft geen toegang tot de rest van je bestanden.\n\n> Versleutel de back-ups voordat je uploads inschakelt. Een cloudaccount is slechts één wachtwoord verwijderd van iemand anders, en een versleuteld bestand is voor hen waardeloos."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Drie diensten, één interface, één verschil daartussen.",
-        "body": "Alle drie doen hetzelfde werk en worden op dezelfde manier gekoppeld: je logt in, de app krijgt een map en back-ups gaan daarheen.\n\n---\n\n## Wat elke dienst van je vraagt\n\n- **Dropbox** — een login en een map. Niets te registreren, niets te configureren.\n- **Google Drive** — een Google-login en toegang die beperkt is tot de eigen map van de app.\n- **OneDrive** — een Microsoft-login, onder dezelfde voorwaarden.\n\n## Ontkoppelen\n\nOntkoppelen vergeet de verbinding en stopt uploads. Bestanden die al zijn geüpload, blijven staan; de app kan niet verwijderen waartoe hij geen toegang meer heeft, en zou dat ook niet doen zonder te worden gevraagd.\n\n## Een andere toevoegen\n\nEen dienst is één bestand dat één interface implementeert. Niets in de app weet het verschil daartussen, wat de reden is dat de derde een middag koste in plaats van een herschrijving.\n\n> Er is tegelijkertijd slechts één dienst gekoppeld. Een andere kiezen vervangt de eerste."
-      },
-      "auto": {
-        "title": "Automatische uploads",
-        "summary": "Wanneer ze worden uitgevoerd en wat er gebeurt als dat niet lukt.",
-        "body": "Automatische upload stuurt elke nieuwe back-up naar de gekoppelde dienst zonder dat dit wordt gevraagd.\n\n---\n\n## Wanneer deze wordt uitgevoerd\n\nNadat er een back-up is gemaakt — op het door jou ingestelde ritme of handmatig. Er is geen apart uploadschema: er wordt een kopie gemaakt en de kopie gaat omhoog.\n\n## Wanneer dat niet lukt\n\nDe upload wordt overgeslagen en de app meldt dit. Er achterblijft geen half bestand in de map en de kopie op de telefoon wordt niet beïnvloed. De volgende back-up probeert het opnieuw.\n\nDe gebruikelijke redenen:\n\n1. Geen verbinding.\n2. De dienst is ontkoppeld of de toestemming is ingetrokken.\n3. De sleutels zijn vergrendeld en er kan geen verzegelde kopie worden geschreven.\n\n## Controleren\n\nHet cloud-scherm toont wanneer de laatste upload plaatsvond. Als die datum ouder is dan de laatste back-up, is er geen upload doorgekomen.\n\n> Een upload gebeurt nooit ongemerkt via mobiele data zonder dat er eerst een back-up is gemaakt — er is geen achtergrondverkeer behalve de kopie zelf."
-      }
-    },
     "security": {
       "lock": {
         "title": "Het slot en waar sleutels zich bevinden",
@@ -1114,32 +1096,6 @@
     },
     "posted_one": "{{count}} boeking geschreven",
     "posted_other": "{{count}} boekingen geschreven"
-  },
-  "cloud": {
-    "connect": "Verbinden",
-    "backup": "Reservekopie",
-    "fieldToken": "Toegangstoken",
-    "hintDropbox": "Een token dat je zelf maakt in de Dropbox App Console. Het bereikt alleen de eigen map.",
-    "hintDrive": "Een toegangstoken dat je zelf aanmaakt. Het komt alleen bij de map die Drive voor deze app bijhoudt.",
-    "services": "Waar het moet staan",
-    "chooseService": "Kies een dienst",
-    "linked": "Verbonden met {{name}}",
-    "notLinked": "Niet verbonden",
-    "uploadNow": "Nieuwste kopie uploaden",
-    "uploading": "Uploaden…",
-    "uploaded": "{{name}} geüpload",
-    "uploadNothing": "Er is nog geen kopie om te uploaden",
-    "uploadOff": "Er is geen dienst verbonden",
-    "autoUpload": "Elke kopie uploaden",
-    "autoUploadHint": "Elke automatische kopie gaat weg zodra ze gemaakt is.",
-    "lastUpload": "Laatst {{when}}",
-    "neverUploaded": "Er is nog niets geüpload",
-    "errorCredentials": "De dienst weigerde deze gegevens",
-    "errorNetwork": "De dienst was niet bereikbaar",
-    "errorRateLimited": "De dienst vraagt om een pauze",
-    "errorMalformed": "De dienst antwoordde met iets onleesbaars",
-    "errorUnsupported": "Dat kan deze dienst nog niet",
-    "hintOnedrive": "Plak een OneDrive-toegangstoken."
   },
   "apiKeys": {
     "banking": "Bankieren",

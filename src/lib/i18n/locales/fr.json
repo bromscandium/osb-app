@@ -770,8 +770,7 @@
     "title": "Données",
     "view": {
       "backups": "Sauvegardes",
-      "transfer": "Importer et exporter",
-      "cloud": "Nuage"
+      "transfer": "Importer et exporter"
     },
     "folderTitle": "Dossier des copies",
     "folderChosen": "Enregistré dans « {{name}} »",
@@ -972,23 +971,6 @@
         "body": "Une sauvegarde est une copie complète de tout ce que vous avez enregistré. Sur un téléphone, dans un dossier cloud, dans une discussion avec vous-même — c'est un fichier, et les fichiers circulent.\n\n---\n\n## Ce que fait le chiffrement\n\nLa copie est chiffrée avant de quitter l'application, à l'aide d'un mot de passe de votre choix. Sans ce mot de passe, le fichier n'est qu'une suite d'octets. Avec, l'application le lit exactement tel qu'il était.\n\n## Son propre mot de passe\n\nLe mot de passe de sauvegarde n'est pas le code PIN de l'application. Le PIN protège un téléphone dans votre poche, six chiffres suffisent pour cela, et il peut être modifié dès que vous le suspectez. Un fichier dans un cloud peut être copié et attaqué aussi longtemps qu'on le souhaite, il requiert un vrai mot de passe.\n\n## Que faire avec\n\nNotez-le quelque part en dehors du téléphone. Il n'y a pas de récupération possible : l'application ne peut pas ouvrir une copie chiffrée sans le mot de passe, et personne d'autre ne le peut non plus. C'est précisément le but.\n\n> Les copies automatiques peuvent aussi être chiffrées. Définissez le mot de passe une fois, et chaque copie effectuée par la suite sera chiffrée avec."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Ce qui est téléversé",
-        "summary": "Un seul fichier à la demande, rien d'autre.",
-        "body": "Lier un service cloud sert à une seule chose : donner à l'application un dossier où enregistrer une sauvegarde.\n\n---\n\n## Ce qui est envoyé\n\nLe fichier de sauvegarde le plus récent, et uniquement lors d'une sauvegarde (effectuée manuellement ou selon le rythme défini). Il s'agit du même fichier que l'application écrit sur le téléphone.\n\n## Ce qui ne l'est jamais\n\n- Vos transactions, en tant que telles. Aucune synchronisation ligne par ligne n'a lieu.\n- Vos clés et jetons bancaires. Ils résident dans le stockage sécurisé du téléphone et ne font pas partie d'une sauvegarde.\n- Absolument rien si vous n'avez lié aucun service.\n\n## Où il atterrit\n\nDans un dossier propre à l'application au sein de votre compte. L'application ne peut voir que ce qu'elle y a déposé et n'a aucun droit sur le reste de vos fichiers.\n\n> Chiffrez les sauvegardes avant d'activer les envois. Un compte cloud n'est qu'à un mot de passe d'une tierce personne, et un fichier chiffré lui sera inutile."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Trois services, une interface, une seule nuance entre eux.",
-        "body": "Tous trois remplissent le même rôle et se lient de la même manière : vous vous connectez, l'application obtient un dossier et les sauvegardes y sont envoyées.\n\n---\n\n## Ce que chacun requiert\n\n- **Dropbox** — une connexion et un dossier. Rien à enregistrer, rien à configurer.\n- **Google Drive** — une connexion Google et un accès limité au dossier propre de l'application.\n- **OneDrive** — une connexion Microsoft selon les mêmes conditions.\n\n## Dissociation\n\nDissocier un service supprime la connexion et arrête les envois. Les fichiers déjà envoyés restent où ils sont ; l'application ne peut pas supprimer ce qu'elle ne peut plus atteindre et ne le ferait pas sans qu'on le lui demande.\n\n## En ajouter un autre\n\nUn service correspond à un fichier implémentant une interface. Rien dans l'application ne fait de distinction entre eux, c'est pourquoi l'intégration du troisième a pris un après-midi plutôt qu'une réécriture.\n\n> Un seul service peut être lié à la fois. En choisir un autre remplace le précédent."
-      },
-      "auto": {
-        "title": "Envois automatiques",
-        "summary": "Quand ils s'exécutent et ce qui se passe en cas d'échec.",
-        "body": "L'envoi automatique transmet chaque nouvelle sauvegarde au service lié sans intervention.\n\n---\n\n## Quand il s'exécute\n\nAprès qu'une sauvegarde a été effectuée — selon le rythme défini ou manuellement. Il n'y a pas de calendrier d'envoi distinct : une copie est créée, puis cette copie est envoyée.\n\n## En cas d'échec\n\nL'envoi est ignoré et l'application le signale. Aucun fichier partiel n'est laissé dans le dossier et la copie sur le téléphone n'est pas affectée. La tentative suivante aura lieu à la prochaine sauvegarde.\n\nLes raisons les plus fréquentes :\n\n1. Aucune connexion.\n2. Le service a été dissocié ou son autorisation a été retirée.\n3. Les clés sont verrouillées et une copie chiffrée ne peut pas être écrite.\n\n## Vérification\n\nL'écran du cloud indique la date du dernier envoi. Si cette date est antérieure à la dernière sauvegarde, un envoi n'a pas pu aboutir.\n\n> Aucun envoi ne se fait discrètement en données mobiles sans qu'une sauvegarde n'ait été réalisée au préalable — il n'y a aucun trafic en arrière-plan en dehors de la copie elle-même."
-      }
-    },
     "security": {
       "lock": {
         "title": "Le verrou et l'emplacement des clés",
@@ -1127,32 +1109,6 @@
     "posted_one": "{{count}} opération écrite",
     "posted_many": "{{count}} opérations écrites",
     "posted_other": "{{count}} opérations écrites"
-  },
-  "cloud": {
-    "connect": "Connecter",
-    "backup": "Sauvegarde",
-    "fieldToken": "Jeton d’accès",
-    "hintDropbox": "Un jeton que vous créez vous-même dans la console Dropbox. Il n’atteint que son propre dossier.",
-    "hintDrive": "Un jeton d’accès que vous générez vous-même. Il n’atteint que le dossier que Drive réserve à cette application.",
-    "services": "Où le garder",
-    "chooseService": "Choisir un service",
-    "linked": "Connecté à {{name}}",
-    "notLinked": "Non connecté",
-    "uploadNow": "Envoyer la copie la plus récente",
-    "uploading": "Envoi…",
-    "uploaded": "{{name}} envoyé",
-    "uploadNothing": "Il n’y a pas encore de copie à envoyer",
-    "uploadOff": "Aucun service n’est connecté",
-    "autoUpload": "Envoyer chaque copie",
-    "autoUploadHint": "Chaque copie automatique part dès qu’elle est faite.",
-    "lastUpload": "Dernière fois {{when}}",
-    "neverUploaded": "Rien n’a encore été envoyé",
-    "errorCredentials": "Le service a refusé ces informations",
-    "errorNetwork": "Impossible de joindre le service",
-    "errorRateLimited": "Le service demande une pause",
-    "errorMalformed": "Le service a répondu quelque chose d’illisible",
-    "errorUnsupported": "Ce service ne sait pas encore faire ça",
-    "hintOnedrive": "Collez un jeton d'accès OneDrive."
   },
   "apiKeys": {
     "banking": "Banque",

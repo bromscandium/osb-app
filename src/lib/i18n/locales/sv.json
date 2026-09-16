@@ -759,8 +759,7 @@
     "title": "Data",
     "view": {
       "backups": "Säkerhetskopior",
-      "transfer": "Import och export",
-      "cloud": "Moln"
+      "transfer": "Import och export"
     },
     "folderTitle": "Mapp för kopior",
     "folderChosen": "Skriven till ”{{name}}”",
@@ -961,23 +960,6 @@
         "body": "En säkerhetskopia är en fullständig kopia av allt du någonsin har registrerat. På en telefon, i en molnmapp, i en chatt med dig själv – det är en fil, och filer flyttar på sig.\n\n---\n\n## Vad försegling gör\n\nKopian krypteras innan den lämnar appen med ett lösenord du väljer. Utan det lösenordet är filen bara byte. Med det läser appen in den exakt som den var.\n\n## Ett eget lösenord\n\nSäkerhetskopians lösenord är inte appens PIN-kod. PIN-koden skyddar en telefon i fickan, sex siffror räcker till det och den kan bytas så fort du misstänker att den är röjd. En fil i molnet kan kopieras och utsättas för angrepp hur länge som helst, och den kräver ett riktigt lösenord.\n\n## Vad du bör göra med den\n\nSkriv ner det någon annanstans än på telefonen. Det finns ingen återställning: appen kan inte öppna en förseglad kopia utan lösenordet, och det kan inte någon annan heller. Det är hela poängen.\n\n> Automatiska kopior kan också förseglas. Ställ in lösenordet en gång, så förseglas varje kopia som appen skapar därefter med det."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Vad som laddas upp",
-        "summary": "En fil, när du ber om det, och inget annat.",
-        "body": "Att koppla en molntjänst gör en enda sak: det ger appen en mapp att lägga en säkerhetskopia i.\n\n---\n\n## Vad som laddas upp\n\nDen senaste säkerhetskopian, och endast när en kopia skapas – för hand eller enligt det schema du ställer in. Det är samma fil som appen sparar på telefonen.\n\n## Vad som aldrig laddas upp\n\n- Dina transaktioner, som transaktioner. Ingenting synkroniseras, rad för rad, någon annanstans.\n- Dina nycklar och banktoken. De lagras i telefonens säkra lagringsutrymme och ingår inte i en säkerhetskopia.\n- Ingenting alls om du inte har kopplat en tjänst.\n\n## Var den hamnar\n\nI en egen mapp som tillhör appen i ditt konto. Appen kan se det den lagt där och inget annat – den har inga behörigheter till resten av dina filer.\n\n> Lås in säkerhetskopiorna innan du slår på uppladdning. Ett molnkonto är ett lösenord bort från någon annan, och en låst fil är värdelös för dem."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Tre tjänster, ett gränssnitt, en skillnad dem emellan.",
-        "body": "Alla tre gör samma jobb och kopplas på samma sätt: du loggar in, appen får en mapp och säkerhetskopior hamnar där.\n\n---\n\n## Vad som krävs av dig\n\n- **Dropbox** – en inloggning och en mapp. Inget att registrera, inget att konfigurera.\n- **Google Drive** – en Google-inloggning och begränsad åtkomst till appens egen mapp.\n- **OneDrive** – en Microsoft-inloggning på samma villkor.\n\n## Bortkoppling\n\nBortkoppling raderar anslutningen och stoppar uppladdningar. Filer som redan har laddats upp ligger kvar; appen kan inte ta bort det den inte längre har åtkomst till, och skulle inte göra det utan att bli ombedd.\n\n## Lägga till en till\n\nEn tjänst är en fil som implementerar ett gränssnitt. Ingenting i appen känner till skillnaden mellan dem, vilket är varför den tredje tog en eftermiddag snarare än en omskrivning.\n\n> Endast en tjänst är kopplad i taget. Att välja en annan ersätter den första."
-      },
-      "auto": {
-        "title": "Automatiska uppladdningar",
-        "summary": "När de körs, och vad som händer när de inte kan det.",
-        "body": "Automatisk uppladdning skickar varje ny säkerhetskopia till den länkade tjänsten utan att fråga.\n\n---\n\n## När den körs\n\nEfter att en säkerhetskopia har skapats – enligt det schema du har ställt in, eller manuellt. Det finns inget separat uppladdningsschema: en kopia skapas, och kopian laddas upp.\n\n## När den inte kan\n\nUppladdningen hoppas över och appen meddelar detta. Ingen ofullständig fil lämnas i mappen, och kopian på telefonen påverkas inte. Nästa säkerhetskopia gör ett nytt försök.\n\nDe vanliga orsakerna:\n\n1. Ingen anslutning.\n2. Tjänsten har avlänkats eller dess behörighet har dragits tillbaka.\n3. Nycklarna är låsta och en förseglad kopia kan inte skrivas.\n\n## Kontroll\n\nMolnskärmen visar när den senaste uppladdningen skedde. Om det datumet är äldre än den senaste säkerhetskopian har en uppladdning inte gått igenom.\n\n> En uppladdning sker aldrig i tysthet över mobildata utan att en säkerhetskopia skapas först – det finns ingen bakgrundstrafik utöver själva kopian."
-      }
-    },
     "security": {
       "lock": {
         "title": "Låset och var nycklarna finns",
@@ -1114,32 +1096,6 @@
     },
     "posted_one": "{{count}} transaktion bokförd",
     "posted_other": "{{count}} transaktioner bokförda"
-  },
-  "cloud": {
-    "connect": "Anslut",
-    "backup": "Säkerhetskopia",
-    "fieldToken": "Åtkomsttoken",
-    "hintDropbox": "En token du skapar åt dig själv i Dropbox App Console. Den når bara sin egen mapp.",
-    "hintDrive": "En åtkomsttoken du skapar själv. Den når bara mappen som Drive håller för den här appen.",
-    "services": "Var det ska ligga",
-    "chooseService": "Välj en tjänst",
-    "linked": "Ansluten till {{name}}",
-    "notLinked": "Inte ansluten",
-    "uploadNow": "Ladda upp senaste kopian",
-    "uploading": "Laddar upp…",
-    "uploaded": "{{name}} uppladdad",
-    "uploadNothing": "Det finns ingen kopia att ladda upp än",
-    "uploadOff": "Ingen tjänst är ansluten",
-    "autoUpload": "Ladda upp varje kopia",
-    "autoUploadHint": "Varje automatisk kopia skickas så snart den är gjord.",
-    "lastUpload": "Senast {{when}}",
-    "neverUploaded": "Inget uppladdat än",
-    "errorCredentials": "Tjänsten nekade de uppgifterna",
-    "errorNetwork": "Tjänsten gick inte att nå",
-    "errorRateLimited": "Tjänsten ber om en paus",
-    "errorMalformed": "Tjänsten svarade med något oläsligt",
-    "errorUnsupported": "Det klarar den här tjänsten inte än",
-    "hintOnedrive": "Klistra in en OneDrive-åtkomsttoken."
   },
   "apiKeys": {
     "banking": "Bank",

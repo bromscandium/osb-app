@@ -759,8 +759,7 @@
     "title": "Veri",
     "view": {
       "backups": "Yedekler",
-      "transfer": "İçe ve dışa aktar",
-      "cloud": "Bulut"
+      "transfer": "İçe ve dışa aktar"
     },
     "folderTitle": "Kopya klasörü",
     "folderChosen": "“{{name}}” konumuna yazıldı",
@@ -961,23 +960,6 @@
         "body": "Yedekleme, kaydettiğiniz her şeyin tam bir kopyasıdır. Telefonda, bulut klasöründe, kendi kendinizle yaptığınız sohbette — o bir dosyadır ve dosyalar dolaşır.\n\n---\n\n## Şifreleme ne yapar?\n\nKopya, uygulama dışına çıkmadan önce seçtiğiniz bir parola ile şifrelenir. O parola olmadan dosya yalnızca baytlardan ibarettir. Parola olduğunda ise uygulama onu tam olarak olduğu gibi okur.\n\n## Kendi parolası\n\nYedekleme parolası uygulamanın PIN kodu değildir. PIN cebinizdeki telefonu korur, bunun için altı hane yeterlidir ve şüphelendiğiniz anda değiştirilebilir. Buluttaki bir dosya kopyalanabilir ve birisi dilediği süre boyunca saldırıya uğrayabilir, bu nedenle gerçek bir parola gerekir.\n\n## Onunla ne yapılmalı?\n\nTelefonun dışındaki bir yere not edin. Kurtarma seçeneği yoktur: uygulama parolası olmadan şifrelenmiş bir kopyayı açamaz, başkası da açamaz. Bütün amaç da budur.\n\n> Otomatik kopyalar da şifrelenebilir. Parolayı bir kez ayarlayın, uygulamanın bundan sonra yaptığı her kopya bu parolayla şifrelenir."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Ne yüklenir?",
-        "summary": "İstediğinizde tek bir dosya, başka bir şey değil.",
-        "body": "Bir bulut hizmetini bağlamak tek bir şey yapar: uygulamaya içine yedek koyacağı bir klasör sağlar.\n\n---\n\n## Ne yüklenir?\n\nEn yeni yedek dosyası ve yalnızca siz yedekleme yaptığınızda — elinizle veya belirlediğiniz sıklıkta. Bu, uygulamanın telefona yazdığı dosyanın aynısıdır.\n\n## Asla ne yüklenmez?\n\n- İşlemleriniz, işlem olarak. Hiçbir şey satır satır hiçbir yere senkronize edilmez.\n- Anahtarlarınız ve banka token'larınız. Bunlar telefonun güvenli depolama alanında yaşar ve yedeğin parçası değildir.\n- Bir hizmet bağlamadıysanız hiçbir şey.\n\n## Nereye gider?\n\nHesabınızın içindeki uygulamanın kendi klasörüne. Uygulama oraya koyduğunu görür ve başka hiçbir şeyi göremez; dosyalarınızın geri kalanı üzerinde izni yoktur.\n\n> Yüklemeleri açmadan önce yedekleri şifreleyin. Bir bulut hesabı başkasının eline geçmekten bir parola uzaktadır ve şifrelenmiş bir dosyanın onlar için hiçbir değeri yoktur."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Üç servis, tek arayüz, aralarındaki tek fark.",
-        "body": "Üçü de aynı işi yapar ve aynı şekilde bağlanır: oturum açarsınız, uygulama bir klasör alır ve yedeklemeler oraya gider.\n\n---\n\n## Her birinin sizden istedikleri\n\n- **Dropbox** — bir oturum açma ve bir klasör. Kaydolacak bir şey yok, yapılandırılacak bir şey yok.\n- **Google Drive** — bir Google oturumu ve uygulamanın kendi klasörüyle sınırlı erişim.\n- **OneDrive** — aynı koşullarda bir Microsoft oturumu.\n\n## Bağlantıyı kesme\n\nBağlantıyı kesmek, bağlantıyı unutur ve yüklemeleri durdurur. Zaten yüklenmiş dosyalar olduğu yerde kalır; uygulama artık erişemediği bir şeyi silemez ve istenmeden silmez.\n\n## Başka birini ekleme\n\nBir servis, tek bir arayüzü uygulayan tek bir dosyadır. Uygulamada hiç kimse aralarındaki farkı bilmez, bu yüzden üçüncüsü yeniden yazılmak yerine bir öğleden sonrayı almıştır.\n\n> Aynı anda yalnızca bir servis bağlanır. Başka birinin seçilmesi, ilkini değiştirir."
-      },
-      "auto": {
-        "title": "Otomatik yüklemeler",
-        "summary": "Ne zaman çalıştıkları ve çalışamadıklarında ne olduğu.",
-        "body": "Otomatik yükleme, sorulmadan her yeni yedeği bağlı servise gönderir.\n\n---\n\n## Ne zaman çalışır\n\nBir yedekleme yapıldıktan sonra — belirlediğiniz sıklıkta veya elle. Ayrı bir yükleme takvimi yoktur: bir kopya oluşturulur ve bu kopya yüklenir.\n\n## Çalışamadığında\n\nYükleme atlanır ve uygulama bunu belirtir. Klasörde yarım dosya bırakılmaz ve telefondaki kopya bundan etkilenmez. Sonraki yedekleme tekrar dener.\n\nOlası nedenler:\n\n1. Bağlantı yok.\n2. Servis bağlantısı kesilmiş veya izni geri alınmış.\n3. Anahtarlar kilitli ve mühürlü bir kopya yazılamıyor.\n\n## Kontrol etme\n\nBulut ekranı son yüklemenin ne zaman gerçekleştiğini gösterir. Bu tarih son yedeklemeden eskiyse, yükleme gerçekleşmemiştir.\n\n> Mobil veride, önce bir yedekleme yapılmadan asla arka planda yükleme gerçekleşmez — kopyanın kendisi dışında arka plan trafiği yoktur."
-      }
-    },
     "security": {
       "lock": {
         "title": "Kilit ve anahtarların bulunduğu yer",
@@ -1114,32 +1096,6 @@
     },
     "posted_one": "{{count}} işlem yazıldı",
     "posted_other": "{{count}} işlem yazıldı"
-  },
-  "cloud": {
-    "connect": "Bağlan",
-    "backup": "Yedek",
-    "fieldToken": "Erişim belirteci",
-    "hintDropbox": "Dropbox App Console’da kendinize oluşturduğunuz bir belirteç. Yalnızca kendi klasörüne ulaşır.",
-    "hintDrive": "Kendin oluşturduğun bir erişim jetonu. Yalnızca Drive’ın bu uygulama için tuttuğu klasöre ulaşır.",
-    "services": "Nerede duracak",
-    "chooseService": "Bir hizmet seçin",
-    "linked": "{{name}} ile bağlı",
-    "notLinked": "Bağlı değil",
-    "uploadNow": "En yeni kopyayı yükle",
-    "uploading": "Yükleniyor…",
-    "uploaded": "{{name}} yüklendi",
-    "uploadNothing": "Henüz yüklenecek bir kopya yok",
-    "uploadOff": "Bağlı hizmet yok",
-    "autoUpload": "Her kopyayı yükle",
-    "autoUploadHint": "Her otomatik kopya alınır alınmaz yola çıkar.",
-    "lastUpload": "Son olarak {{when}}",
-    "neverUploaded": "Henüz hiçbir şey yüklenmedi",
-    "errorCredentials": "Hizmet bu bilgileri kabul etmedi",
-    "errorNetwork": "Hizmete ulaşılamadı",
-    "errorRateLimited": "Hizmet bir mola istiyor",
-    "errorMalformed": "Hizmet okunamayan bir şeyle yanıt verdi",
-    "errorUnsupported": "Bu hizmet bunu henüz yapamıyor",
-    "hintOnedrive": "Bir OneDrive erişim belirteci yapıştırın."
   },
   "apiKeys": {
     "banking": "Bankacılık",

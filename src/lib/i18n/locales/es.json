@@ -770,8 +770,7 @@
     "title": "Datos",
     "view": {
       "backups": "Copias de seguridad",
-      "transfer": "Importar y exportar",
-      "cloud": "Nube"
+      "transfer": "Importar y exportar"
     },
     "folderTitle": "Carpeta para copias",
     "folderChosen": "Guardado en “{{name}}”",
@@ -972,23 +971,6 @@
         "body": "Una copia de seguridad es una copia completa de todo lo que has registrado. En un teléfono, en una carpeta en la nube, en un chat contigo mismo: es un archivo y los archivos viajan.\n\n---\n\n## Qué hace el cifrado\n\nLa copia se cifra antes de salir de la aplicación, con una contraseña que tú eliges. Sin esa contraseña, el archivo es solo una serie de bytes. Con ella, la aplicación lo lee exactamente como era.\n\n## Su propia contraseña\n\nLa contraseña de la copia de seguridad no es el PIN de la aplicación. El PIN protege un teléfono en tu bolsillo, seis dígitos son suficientes para eso y se puede cambiar en cuanto sospeches. Un archivo en la nube puede ser copiado y atacado durante el tiempo que alguien desee, por lo que necesita una contraseña real.\n\n## Qué hacer con ella\n\nEscríbela en algún lugar que no sea el teléfono. No hay recuperación posible: la aplicación no puede abrir una copia cifrada sin la contraseña, y nadie más tampoco. De eso se trata exactamente.\n\n> Las copias automáticas también se pueden cifrar. Configura la contraseña una vez y cada copia que la aplicación haga a partir de entonces estará cifrada con ella."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Qué se sube",
-        "summary": "Un archivo, cuando tú lo pides, y nada más.",
-        "body": "Vincular un servicio en la nube hace una sola cosa: le da a la aplicación una carpeta donde guardar una copia de seguridad.\n\n---\n\n## Qué se sube\n\nEl archivo de copia de seguridad más reciente, y solo cuando se realiza una copia (manualmente o según la frecuencia que hayas establecido). Es el mismo archivo que la aplicación guarda en el teléfono.\n\n## Qué no se sube nunca\n\n- Tus transacciones, como transacciones. Nada se sincroniza, fila por fila, en ningún sitio.\n- Tus claves y tokens bancarios. Viven en el almacenamiento seguro del teléfono y no forman parte de una copia de seguridad.\n- Absolutamente nada si no has vinculado un servicio.\n\n## Dónde se guarda\n\nEn una carpeta propia de la aplicación dentro de tu cuenta. La aplicación puede ver lo que ha puesto allí y nada más; no tiene permisos sobre el resto de tus archivos.\n\n> Cifra las copias de seguridad antes de activar las subidas. Una cuenta en la nube está a solo una contraseña de distancia de otra persona, y un archivo cifrado no le sirve de nada."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Tres servicios, una interfaz y una sola diferencia entre ellos.",
-        "body": "Los tres hacen el mismo trabajo y se vinculan de la misma forma: inicias sesión, la aplicación obtiene una carpeta y las copias de seguridad van allí.\n\n---\n\n## Lo que cada uno te pide\n\n- **Dropbox** — inicio de sesión y una carpeta. Nada que registrar, nada que configurar.\n- **Google Drive** — inicio de sesión de Google y acceso limitado a la propia carpeta de la aplicación.\n- **OneDrive** — inicio de sesión de Microsoft, bajo los mismos términos.\n\n## Desvinculación\n\nDesvincular olvida la conexión y detiene las subidas. Los archivos ya subidos permanecen donde están; la aplicación no puede eliminar lo que ya no tiene acceso, ni lo haría sin que se le pida.\n\n## Añadir otro\n\nUn servicio es un archivo que implementa una interfaz. Nada en la aplicación conoce la diferencia entre ellos, por lo que el tercero tomó una tarde en vez de una reescritura.\n\n> Solo un servicio está vinculado a la vez. Elegir otro reemplaza al primero."
-      },
-      "auto": {
-        "title": "Subidas automáticas",
-        "summary": "Cuándo se ejecutan y qué ocurre cuando no pueden hacerlo.",
-        "body": "La subida automática envía cada nueva copia de seguridad al servicio vinculado sin que se le pida.\n\n---\n\n## Cuándo se ejecuta\n\nDespués de crear una copia de seguridad, con la frecuencia que hayas configurado o manualmente. No hay un horario de subida independiente: se hace una copia y la copia se sube.\n\n## Cuándo no puede\n\nLa subida se omite y la aplicación lo indica. No queda ningún archivo incompleto en la carpeta y la copia en el teléfono no se ve afectada. La siguiente copia de seguridad lo intentará de nuevo.\n\nLas razones habituales:\n\n1. Sin conexión.\n2. El servicio se desvinculó o se retiró su permiso.\n3. Las claves están bloqueadas y no se puede escribir una copia cifrada.\n\n## Comprobación\n\nLa pantalla de la nube muestra cuándo ocurrió la última subida. Si esa fecha es anterior a la última copia de seguridad, la subida no se completó.\n\n> Una subida nunca ocurre de forma silenciosa con datos móviles sin que antes se cree una copia de seguridad; no hay tráfico en segundo plano más allá de la copia en sí."
-      }
-    },
     "security": {
       "lock": {
         "title": "El bloqueo y dónde viven las claves",
@@ -1127,32 +1109,6 @@
     "posted_one": "{{count}} movimiento escrito",
     "posted_many": "{{count}} movimientos escritos",
     "posted_other": "{{count}} movimientos escritos"
-  },
-  "cloud": {
-    "connect": "Conectar",
-    "backup": "Copia de seguridad",
-    "fieldToken": "Token de acceso",
-    "hintDropbox": "Un token que te generas en la App Console de Dropbox. Solo alcanza su propia carpeta.",
-    "hintDrive": "Un token de acceso que generas tú mismo. Solo llega a la carpeta que Drive guarda para esta app.",
-    "services": "Dónde guardarlo",
-    "chooseService": "Elige un servicio",
-    "linked": "Conectado a {{name}}",
-    "notLinked": "Sin conectar",
-    "uploadNow": "Subir la copia más reciente",
-    "uploading": "Subiendo…",
-    "uploaded": "Subido {{name}}",
-    "uploadNothing": "Todavía no hay copia que subir",
-    "uploadOff": "No hay ningún servicio conectado",
-    "autoUpload": "Subir cada copia",
-    "autoUploadHint": "Cada copia automática sale en cuanto se hace.",
-    "lastUpload": "Última vez {{when}}",
-    "neverUploaded": "Aún no se ha subido nada",
-    "errorCredentials": "El servicio rechazó esos datos",
-    "errorNetwork": "No se pudo contactar con el servicio",
-    "errorRateLimited": "El servicio pide una pausa",
-    "errorMalformed": "El servicio respondió con algo ilegible",
-    "errorUnsupported": "Este servicio aún no puede hacer eso",
-    "hintOnedrive": "Pega un token de acceso de OneDrive."
   },
   "apiKeys": {
     "banking": "Banca",

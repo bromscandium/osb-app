@@ -770,8 +770,7 @@
     "title": "Date",
     "view": {
       "backups": "Copii de rezervă",
-      "transfer": "Import și export",
-      "cloud": "Cloud"
+      "transfer": "Import și export"
     },
     "folderTitle": "Dosar pentru copii",
     "folderChosen": "Salvat în „{{name}}”",
@@ -972,23 +971,6 @@
         "body": "O copie de rezervă este o copie completă a tot ceea ce ai înregistrat vreodată. Pe un telefon, într-un dosar în cloud, într-o conversație cu tine însuți — este un fișier, iar fișierele circulă.\n\n---\n\n## Ce face criptarea\n\nCopia este criptată înainte de a părăsi aplicația, folosind o parolă aleasă de tine. Fără acea parolă, fișierul este doar o înșiruire de octeți. Cu ea, aplicația îl citește exact așa cum a fost.\n\n## Propria parolă\n\nParola pentru copia de rezervă nu este codul PIN al aplicației. PIN-ul protejează un telefon din buzunarul tău, șase cifre sunt suficiente pentru asta și poate fi schimbat în momentul în care ai suspiciuni. Un fișier din cloud poate fi copiat și atacat oricât de mult dorește cineva, așa că are nevoie de o parolă adevărată.\n\n## Ce să faci cu ea\n\nNotează-o undeva care nu este telefonul. Nu există nicio metodă de recuperare: aplicația nu poate deschide o copie criptată fără parolă, și nici altcineva. Acesta este întregul scop.\n\n> Copiile automate pot fi criptate de asemenea. Setează parola o singură dată, iar fiecare copie pe care aplicația o face ulterior va fi criptată cu aceasta."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Ce se încarcă",
-        "summary": "Un singur fișier, atunci când soliciți acest lucru, și nimic altceva.",
-        "body": "Conectarea unui serviciu de cloud face un singur lucru: oferă aplicației un dosar în care să plaseze o copie de rezervaj.\n\n---\n\n## Ce se urcă în cloud\n\nCel mai nou fișier de rezervă, și doar atunci când se face o copie — manual sau la intervalul stabilit de tine. Este același fișier pe care aplicația îl scrie pe telefon.\n\n## Ce nu se urcă niciodată\n\n- Tranzacțiile tale, ca tranzacții. Nimic nu este sincronizat, rând cu rând, nicăieri.\n- Cheile și jetoanele bancare. Ele locuiesc în stocarea securizată a telefonului și nu fac parte dintr-o copie de rezervă.\n- Absolut nimic dacă nu ai conectat un serviciu.\n\n## Unde ajunge\n\nÎntr-un dosar propriu al aplicației din contul tău. Aplicația poate vedea ce a pus acolo și nimic altceva — nu are permisiuni asupra restului fișierelor tale.\n\n> Criptează copiile de rezervă înainte de a activa încărcările. Un cont în cloud este la o singură parolă distanță de altcineva, iar un fișier criptat nu valorează nimic pentru el."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Trei servicii, o singură interfață, o singură diferență între ele.",
-        "body": "Toate trei fac aceeași treabă și sunt conectate la fel: te autentifici, aplicația primește un dosar, iar copiile de rezervă merg acolo.\n\n---\n\n## Ce îți cere fiecare\n\n- **Dropbox** — o autentificare și un dosar. Nimic de înregistrat, nimic de configurat.\n- **Google Drive** — o autentificare Google și acces limitat la propriul dosar al aplicației.\n- **OneDrive** — o autentificare Microsoft, în aceleași condiții.\n\n## Deconectarea\n\nDeconectarea uită legătura și oprește încărcările. Fișierele deja încărcate rămân acolo unde sunt; aplicația nu poate șterge ceea ce nu mai are acces și nu ar face-o fără să i se ceară.\n\n## Adăugarea altuia\n\nUn serviciu este un fișier care implementează o interfață. Nimic din aplicație nu știe diferența dintre ele, motiv pentru care al treilea a durat o după-amiază în loc de o rescriere.\n\n> Un singur serviciu este conectat la un moment dat. Alegerea altuia îl înlocuiește pe primul."
-      },
-      "auto": {
-        "title": "Încărcări automate",
-        "summary": "Când rulează și ce se întâmplă când nu pot rula.",
-        "body": "Încărcarea automată trimite fiecare copie de rezervă nouă către serviciul asociat fără nicio solicitare.\n\n---\n\n## Când rulează\n\nDupă efectuarea unei copii de rezervă — la intervalul setat de tine sau manual. Nu există un program de încărcare separat: se face o copie, iar copia este trimisă.\n\n## Când nu poate rula\n\nÎncărcarea este omisă, iar aplicația afișează un mesaj în acest sens. Nu rămâne niciun fișier incomplet în folder, iar copia de pe telefon nu este afectată. Următoarea copie de rezervă va încerca din nou.\n\nMotivele obișnuite:\n\n1. Fără conexiune.\n2. Serviciul a fost deconectat sau permisiunea i-a fost retrasă.\n3. Cheile sunt blocate și nu se poate scrie o copie criptată.\n\n## Verificare\n\nEcranul cloud arată când a avut loc ultima încărcare. Dacă acea dată este mai veche decât ultima copie de rezervă, înseamnă că o încărcare nu a fost finalizată.\n\n> O încărcare nu se efectuează niciodată în tăcere pe date mobile fără a fi creată mai întâi o copie de rezervă — nu există trafic de fundal în afara copiei în sine."
-      }
-    },
     "security": {
       "lock": {
         "title": "Blocarea și locul unde sunt stocate cheile",
@@ -1127,32 +1109,6 @@
     "posted_one": "S-a scris {{count}} tranzacție",
     "posted_few": "S-au scris {{count}} tranzacții",
     "posted_other": "S-au scris {{count}} de tranzacții"
-  },
-  "cloud": {
-    "connect": "Conectează",
-    "backup": "Copie de siguranță",
-    "fieldToken": "Token de acces",
-    "hintDropbox": "Un token pe care ți-l creezi singur în Dropbox App Console. Ajunge doar la propriul folder.",
-    "hintDrive": "Un token de acces pe care ți-l generezi singur. Ajunge doar la folderul pe care Drive îl ține pentru această aplicație.",
-    "services": "Unde să stea",
-    "chooseService": "Alege un serviciu",
-    "linked": "Conectat la {{name}}",
-    "notLinked": "Neconectat",
-    "uploadNow": "Încarcă cea mai nouă copie",
-    "uploading": "Se încarcă…",
-    "uploaded": "{{name}} încărcat",
-    "uploadNothing": "Încă nu există o copie de încărcat",
-    "uploadOff": "Niciun serviciu nu e conectat",
-    "autoUpload": "Încarcă fiecare copie",
-    "autoUploadHint": "Fiecare copie automată pleacă imediat ce e făcută.",
-    "lastUpload": "Ultima dată {{when}}",
-    "neverUploaded": "Nu s-a încărcat încă nimic",
-    "errorCredentials": "Serviciul a refuzat aceste date",
-    "errorNetwork": "Serviciul nu a putut fi contactat",
-    "errorRateLimited": "Serviciul cere o pauză",
-    "errorMalformed": "Serviciul a răspuns cu ceva ilizibil",
-    "errorUnsupported": "Serviciul acesta încă nu poate face asta",
-    "hintOnedrive": "Lipește un token de acces OneDrive."
   },
   "apiKeys": {
     "banking": "Bancar",

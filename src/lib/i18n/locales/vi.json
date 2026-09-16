@@ -748,8 +748,7 @@
     "title": "Dữ liệu",
     "view": {
       "backups": "Bản sao lưu",
-      "transfer": "Nhập và xuất",
-      "cloud": "Đám mây"
+      "transfer": "Nhập và xuất"
     },
     "folderTitle": "Thư mục chứa bản sao",
     "folderChosen": "Đã ghi vào “{{name}}”",
@@ -950,23 +949,6 @@
         "body": "Bản sao lưu là một bản sao hoàn chỉnh của mọi thứ bạn từng ghi lại. Trên điện thoại, trong thư mục đám mây, trong đoạn chat với chính bạn — đó là một tệp, và các tệp có thể dịch chuyển.\n\n---\n\n## Việc niêm phong làm gì\n\nBản sao được mã hóa trước khi rời khỏi ứng dụng, bằng một mật khẩu do bạn chọn. Không có mật khẩu đó, tệp chỉ là các byte dữ liệu. Có nó, ứng dụng đọc lại chính xác như cũ.\n\n## Mật khẩu riêng\n\nMật khẩu sao lưu không phải là mã PIN của ứng dụng. Mã PIN bảo vệ điện thoại trong túi bạn, sáu chữ số là đủ cho việc đó, và có thể đổi ngay khi bạn nghi ngờ. Một tệp trên đám mây có thể bị sao lưu và tấn công chừng nào người ta còn muốn, và nó cần một mật khẩu thực sự.\n\n## Phải làm gì với nó\n\nHãy viết ra ở một nơi không phải điện thoại. Không có tính năng khôi phục: ứng dụng không thể mở bản niêm phong mà không có mật khẩu, và bất kỳ ai khác cũng vậy. Đó chính là mục đích.\n\n> Các bản sao tự động cũng có thể được niêm phong. Đặt mật khẩu một lần, và mọi bản sao ứng dụng tạo ra sau đó đều được niêm phong bằng mật khẩu đó."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Những gì được tải lên",
-        "summary": "Một tệp, khi bạn yêu cầu, và không có gì khác.",
-        "body": "Liên kết một dịch vụ đám mây chỉ làm một việc: cung cấp cho ứng dụng một thư mục để đặt tệp sao lưu.\n\n---\n\n## Những gì được đưa lên\n\nTệp sao lưu mới nhất, và chỉ khi có bản sao lưu được thực hiện — thủ công, hoặc theo lịch trình bạn đặt. Đó chính là tệp mà ứng dụng ghi vào điện thoại.\n\n## Những gì không bao giờ được đưa lên\n\n- Các giao dịch của bạn, dưới dạng giao dịch. Không có gì được đồng bộ, theo từng dòng, ở bất kỳ đâu.\n- Khóa và mã thông báo ngân hàng của bạn. Chúng nằm trong bộ nhớ bảo mật của điện thoại và không nằm trong bản sao lưu.\n- Không có bất kỳ thứ gì nếu bạn chưa liên kết dịch vụ.\n\n## Nó nằm ở đâu\n\nTrong một thư mục riêng của ứng dụng bên trong tài khoản của bạn. Ứng dụng chỉ có thể thấy những gì nó đặt ở đó và không có gì khác — nó không có quyền truy cập vào các tệp còn lại của bạn.\n\n> Hãy niêm phong các bản sao lưu trước khi bật tính năng tải lên. Tài khoản đám mây chỉ cách một mật khẩu là rơi vào tay người khác, và tệp đã niêm phong sẽ vô giá trị đối với họ."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Ba dịch vụ, một giao diện, một điểm khác biệt giữa chúng.",
-        "body": "Cả ba dịch vụ đều thực hiện cùng một chức năng và được liên kết theo cùng một cách: bạn đăng nhập, ứng dụng nhận một thư mục và các bản sao lưu được gửi đến đó.\n\n---\n\n## Yêu cầu của từng dịch vụ\n\n- **Dropbox** — đăng nhập và chọn thư mục. Không cần đăng ký, không cần cấu hình.\n- **Google Drive** — đăng nhập tài khoản Google và quyền truy cập chỉ giới hạn trong thư mục riêng của ứng dụng.\n- **OneDrive** — đăng nhập tài khoản Microsoft với các điều kiện tương tự.\n\n## Hủy liên kết\n\nHủy liên kết sẽ xóa kết nối và dừng việc tải lên. Các tệp đã tải lên vẫn giữ nguyên; ứng dụng không thể xóa những gì đã mất quyền truy cập và sẽ không xóa nếu không có yêu cầu.\n\n## Thêm dịch vụ khác\n\nMột dịch vụ là một tệp thực thi một giao diện. Ứng dụng không phân biệt sự khác nhau giữa chúng, đó là lý do việc thêm dịch vụ thứ ba chỉ mất một buổi chiều thay vì phải viết lại mã nguồn.\n\n> Chỉ một dịch vụ được liên kết tại một thời điểm. Việc chọn dịch vụ khác sẽ thay thế dịch vụ đầu tiên."
-      },
-      "auto": {
-        "title": "Tự động tải lên",
-        "summary": "Thời điểm chạy và điều gì xảy ra khi không thể tải lên.",
-        "body": "Tính năng tự động tải lên sẽ gửi mỗi bản sao lưu mới đến dịch vụ đã liên kết mà không cần hỏi lại.\n\n---\n\n## Thời điểm chạy\n\nSau khi tạo bản sao lưu — theo lịch trình bạn thiết lập hoặc làm thủ công. Không có lịch tải lên riêng biệt: bản sao được tạo và được tải lên ngay.\n\n## Khi không thể tải lên\n\nQuá trình tải lên bị bỏ qua và ứng dụng sẽ thông báo. Không có tệp dở dang nào trong thư mục và bản sao trên điện thoại không bị ảnh hưởng. Bản sao lưu tiếp theo sẽ thử lại.\n\nCác lý do thường gặp:\n\n1. Không có kết nối mạng.\n2. Dịch vụ đã bị hủy liên kết hoặc quyền truy cập đã bị thu hồi.\n3. Khóa bị khóa và không thể ghi bản sao được mã hóa.\n\n## Kiểm tra\n\nMàn hình đám mây hiển thị thời điểm tải lên lần cuối. Nếu ngày đó cũ hơn bản sao lưu gần nhất, quá trình tải lên đã không thành công.\n\n> Việc tải lên không bao giờ diễn ra ngầm qua dữ liệu di động mà không có bản sao lưu được tạo trước — không có lưu lượng truy cập nền nào ngoài bản sao lưu đó."
-      }
-    },
     "security": {
       "lock": {
         "title": "Khóa và nơi lưu trữ khóa",
@@ -1101,32 +1083,6 @@
       "amount": "Số tiền phải lớn hơn không."
     },
     "posted_other": "Đã ghi {{count}} giao dịch"
-  },
-  "cloud": {
-    "connect": "Kết nối",
-    "backup": "Sao lưu",
-    "fieldToken": "Token truy cập",
-    "hintDropbox": "Một token bạn tự tạo trong Dropbox App Console. Nó chỉ chạm tới thư mục của chính nó.",
-    "hintDrive": "Mã truy cập bạn tự tạo. Nó chỉ tới được thư mục mà Drive giữ cho ứng dụng này.",
-    "services": "Cất ở đâu",
-    "chooseService": "Chọn một dịch vụ",
-    "linked": "Đã kết nối với {{name}}",
-    "notLinked": "Chưa kết nối",
-    "uploadNow": "Tải lên bản sao mới nhất",
-    "uploading": "Đang tải lên…",
-    "uploaded": "Đã tải lên {{name}}",
-    "uploadNothing": "Chưa có bản sao nào để tải lên",
-    "uploadOff": "Chưa có dịch vụ nào được kết nối",
-    "autoUpload": "Tải lên mọi bản sao",
-    "autoUploadHint": "Mỗi bản sao tự động đều được gửi đi ngay khi được tạo.",
-    "lastUpload": "Lần cuối {{when}}",
-    "neverUploaded": "Chưa tải lên thứ gì",
-    "errorCredentials": "Dịch vụ từ chối những thông tin đó",
-    "errorNetwork": "Không liên lạc được với dịch vụ",
-    "errorRateLimited": "Dịch vụ xin tạm dừng",
-    "errorMalformed": "Dịch vụ trả lời bằng thứ không đọc được",
-    "errorUnsupported": "Dịch vụ này chưa làm được điều đó",
-    "hintOnedrive": "Dán mã truy cập OneDrive."
   },
   "apiKeys": {
     "banking": "Ngân hàng",

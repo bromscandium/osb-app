@@ -781,8 +781,7 @@
     "title": "Data",
     "view": {
       "backups": "Zálohy",
-      "transfer": "Import a export",
-      "cloud": "Cloud"
+      "transfer": "Import a export"
     },
     "folderTitle": "Složka pro zálohy",
     "folderChosen": "Uloženo do „{{name}}“",
@@ -983,23 +982,6 @@
         "body": "Záloha je kompletní kopie všeho, co jste kdy zaznamenali. V telefonu, ve složce na cloudu, v chatu se sebou samými – je to soubor a soubory cestují.\n\n---\n\n## Co šifrování dělá\n\nKopie je zašifrována ještě předtím, než opustí aplikaci, pomocí hesla, které si zvolíte. Bez tohoto hesla je soubor jen sled bajtů. S ním ho aplikace načte přesně v takovém stavu, v jakém byl.\n\n## Vlastní heslo\n\nHeslo zálohy není PINem aplikace. PIN chrání telefon v kapse, na to šest číslic stačí a lze ho změnit v okamžiku, kdy pojmete podezření. Soubor v cloudu však může být zkopírován a napadán tak dlouho, jak si kdokoli usmyslí, a proto potřebuje skutečné heslo.\n\n## Co s ním\n\nZapište si ho někam mimo telefon. Neexistuje žádná obnova: aplikace nedokáže otevřít zašifrovanou kopii bez hesla a nikdo jiný také ne. To je celý smysl.\n\n> Automatické kopie lze také šifrovat. Nastavte heslo jednou a každá kopie, kterou aplikace poté vytvoří, jím bude zabezpečena."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Co se odesílá",
-        "summary": "Jeden soubor, když o něj požádáte, a nic jiného.",
-        "body": "Propojení cloudové služby dělá jedinou věc: dává aplikaci složku, kam může uložit zálohu.\n\n---\n\n## Co se odesílá nahoru\n\nNejnovější soubor zálohy, a to pouze při vytvoření zálohy – ručně nebo v nastaveném intervalu. Jde o stejný soubor, jaký aplikace zapisuje do telefonu.\n\n## Co se nikdy neodesílá\n\n- Vaše transakce jakožto transakce. Nic se nesynchronizuje řádek po řádku nikam jinam.\n- Vaše klíče a bankovní tokeny. Ty žijí v zabezpečeném úložišti telefonu a nejsou součástí zálohy.\n- Vůbec nic, pokud jste nepropojili žádnou službu.\n\n## Kam to putuje\n\nDo vlastní složky aplikace ve vašem účtu. Aplikace vidí pouze to, co sem sama uložila – nemá oprávnění k žádným dalším souborům.\n\n> Před zapnutím nahrávání zálohy zašifrujte. Cloudový účet je jedno heslo od cizích očí a zašifrovaný soubor je pro ně bezcenný."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Tři služby, jedno rozhraní, jeden rozdíl mezi nimi.",
-        "body": "Všechny tři služby dělají totéž a připojují se stejně: přihlásíte se, aplikace získá složku a zálohy se ukládají tam.\n\n---\n\n## Co která služba vyžaduje\n\n- **Dropbox** — přihlášení a složku. Není třeba nic registrovat ani nastavovat.\n- **Google Drive** — přihlášení k účtu Google a přístup omezený pouze na vlastní složku aplikace.\n- **OneDrive** — přihlášení k účtu Microsoft za stejných podmínek.\n\n## Odpojení\n\nOdpojení zruší propojení a zastaví nahrávání. Již nahrané soubory zůstanou na svém místě; aplikace nemůže smazat to, k čemu již nemá přístup, a bez vyžádání by to ani neudělala.\n\n## Přidání další služby\n\nKaždá služba představuje jeden soubor implementující jedno rozhraní. Aplikace nerozpozná rozdíl mezi nimi, a proto vývoj třetí služby zabral jen odpoledne místo přepisování kódu.\n\n> V jeden okamžik může být připojena pouze jedna služba. Výběr jiné služby nahradí tu předchozí."
-      },
-      "auto": {
-        "title": "Automatické nahrávání",
-        "summary": "Kdy probíhá a co se stane, když se to nezdaří.",
-        "body": "Automatické nahrávání odešle každou novou zálohu do propojené služby bez vyžádání.\n\n---\n\n## Kdy probíhá\n\nPo vytvoření zálohy – podle nastaveného intervalu nebo ručně. Neexistuje žádný samostatný plán nahrávání: vytvoří se kopie a ta se odešle.\n\n## Když to nelze\n\nNahrávání se přeskočí a aplikace na to upozorní. Ve složce nezůstane žádný neúplný soubor a kopie v telefonu zůstane nedotčena. Další záloha se o to pokusí znovu.\n\nObvyklé důvody:\n\n1. Žádné připojení.\n2. Služba byla odpojena nebo byla odebrána její oprávnění.\n3. Klíče jsou uzamčeny a nelze vytvořit šifrovanou kopii.\n\n## Kontrola\n\nObrazovka cloudu ukazuje, kdy proběhlo poslední nahrávání. Pokud je toto datum starší než datum poslední zálohy, nahrávání neprošlo.\n\n> Nahrávání neprobíhá tiše na pozadí přes mobilní data bez předchozího vytvoření zálohy – kromě samotné kopie nevzniká žádný další síťový provoz."
-      }
-    },
     "security": {
       "lock": {
         "title": "Zámek a úložiště klíčů",
@@ -1140,32 +1122,6 @@
     "posted_few": "Zapsány {{count}} transakce",
     "posted_many": "Zapsáno {{count}} transakce",
     "posted_other": "Zapsáno {{count}} transakcí"
-  },
-  "cloud": {
-    "connect": "Připojit",
-    "backup": "Záloha",
-    "fieldToken": "Přístupový token",
-    "hintDropbox": "Token, který si vytvoříte v Dropbox App Console. Dosáhne jen na vlastní složku.",
-    "hintDrive": "Přístupový token, který si vygeneruješ sám. Dosáhne jen na složku, kterou pro tuto aplikaci vede Drive.",
-    "services": "Kam ukládat",
-    "chooseService": "Vyberte službu",
-    "linked": "Připojeno k {{name}}",
-    "notLinked": "Nepřipojeno",
-    "uploadNow": "Nahrát poslední kopii",
-    "uploading": "Nahrávám…",
-    "uploaded": "Nahráno {{name}}",
-    "uploadNothing": "Zatím není co nahrát",
-    "uploadOff": "Není připojena žádná služba",
-    "autoUpload": "Nahrávat každou kopii",
-    "autoUploadHint": "Každá automatická kopie odejde, jakmile vznikne.",
-    "lastUpload": "Naposledy {{when}}",
-    "neverUploaded": "Zatím nic nenahráno",
-    "errorCredentials": "Služba tyto údaje odmítla",
-    "errorNetwork": "Službu se nepodařilo kontaktovat",
-    "errorRateLimited": "Služba žádá o pauzu",
-    "errorMalformed": "Služba odpověděla něčím nečitelným",
-    "errorUnsupported": "To tato služba zatím neumí",
-    "hintOnedrive": "Vložte přístupový token OneDrive."
   },
   "apiKeys": {
     "banking": "Bankovnictví",

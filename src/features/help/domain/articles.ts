@@ -80,9 +80,6 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
       article('data', 'import', 'ArrowDownLeft'),
       article('data', 'formats', 'FileText'),
       article('data', 'sealed', 'KeyRound'),
-      article('cloud', 'what', 'ArrowUpRight'),
-      article('cloud', 'services', 'Cloud'),
-      article('cloud', 'auto', 'RefreshCw'),
     ],
   },
   {

@@ -181,24 +181,3 @@ export const restorePhotos = async (
     file.write(bytes);
   }
 };
-
-export const backupBundle = async (
-  entry: BackupEntry,
-): Promise<File | null> => {
-  const files = filesIn(entry.folder);
-  if (files.length === 0) return null;
-
-  const packed: Record<string, Uint8Array> = {};
-
-  for (const file of files) {
-    packed[file.name] = await file.bytes();
-  }
-
-  const bundle = new File(Paths.cache, `${entry.name}.zip`);
-  if (bundle.exists) bundle.delete();
-
-  bundle.create();
-  bundle.write(zipSync(packed, { level: 6 }));
-
-  return bundle;
-};

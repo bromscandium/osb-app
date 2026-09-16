@@ -770,8 +770,7 @@
     "title": "Dados",
     "view": {
       "backups": "Cópias de segurança",
-      "transfer": "Importar e exportar",
-      "cloud": "Nuvem"
+      "transfer": "Importar e exportar"
     },
     "folderTitle": "Pasta para cópias",
     "folderChosen": "Guardado em “{{name}}”",
@@ -972,23 +971,6 @@
         "body": "Um backup é uma cópia completa de tudo o que registou. Num telefone, numa pasta na nuvem, numa conversa consigo próprio — é um ficheiro, e os ficheiros circulam.\n\n---\n\n## O que a encriptação faz\n\nA cópia é encriptada antes de sair do aplicativo, com uma palavra-passe escolhida por si. Sem essa palavra-passe, o ficheiro são apenas bytes. Com ela, o aplicativo lê-o exatamente como estava.\n\n## Uma palavra-passe própria\n\nA palavra-passe do backup não é o PIN do aplicativo. O PIN protege um telefone no bolso, seis dígitos bastam para isso, e pode ser alterado se suspeitar de algo. Um ficheiro na nuvem pode ser copiado e alvo de ataques durante o tempo que for necessário, exigindo uma palavra-passe real.\n\n## O que fazer com ela\n\nAnote-a num local que não seja o telefone. Não existe recuperação: o aplicativo não consegue abrir uma cópia encriptada sem a palavra-passe, nem mais ninguém. Esse é o objetivo principal.\n\n> As cópias automáticas também podem ser encriptadas. Defina a palavra-passe uma vez e todas as cópias seguintes criadas pelo aplicativo serão encriptadas com ela."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "O que é enviado",
-        "summary": "Um ficheiro, quando o solicita, e mais nada.",
-        "body": "Vincular um serviço de nuvem faz apenas uma coisa: dá ao aplicativo uma pasta para colocar um backup.\n\n---\n\n## O que é enviado\n\nO arquivo de backup mais recente, e apenas quando um backup é feito — manualmente ou na frequência definida por você. É o mesmo arquivo que o aplicativo grava no telefone.\n\n## O que nunca é enviado\n\n- Suas transações, como transações. Nada é sincronizado, linha por linha, em lugar nenhum.\n- Suas chaves e tokens bancários. Eles ficam no armazenamento seguro do telefone e não fazem parte de um backup.\n- Absolutamente nada se você não tiver vinculado um serviço.\n\n## Onde ele vai parar\n\nEm uma pasta própria do aplicativo dentro da sua conta. O aplicativo pode ver o que colocou lá e mais nada — ele não tem permissão sobre o resto dos seus arquivos.\n\n> Proteja os backups com senha antes de ativar os uploads. Uma conta de nuvem está a uma senha de distância de outra pessoa, e um arquivo protegido não tem valor para ela."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Três serviços, uma interface, uma única diferença entre eles.",
-        "body": "Todos os três fazem o mesmo trabalho e são vinculados da mesma forma: você entra, o aplicativo obtém uma pasta e os backups vão para lá.\n\n---\n\n## O que cada um pede a você\n\n- **Dropbox** — um login e uma pasta. Nada para registrar, nada para configurar.\n- **Google Drive** — um login do Google e acesso limitado à pasta própria do aplicativo.\n- **OneDrive** — um login da Microsoft, nos mesmos termos.\n\n## Desvinculação\n\nDesvincular esquece a conexão e interrompe os uploads. Os arquivos já enviados ficam onde estão; o aplicativo não pode excluir o que não tem mais acesso e não faria isso sem ser solicitado.\n\n## Adicionando outro\n\nUm serviço é um arquivo implementando uma interface. Nada no aplicativo sabe a diferença entre eles, e é por isso que o terceiro levou uma tarde em vez de uma reescrita.\n\n> Apenas um serviço fica vinculado por vez. Escolher outro substitui o primeiro."
-      },
-      "auto": {
-        "title": "Uploads automáticos",
-        "summary": "Quando eles são executados e o que acontece quando não conseguem.",
-        "body": "O upload automático envia cada novo backup para o serviço vinculado sem que seja necessário pedir.\n\n---\n\n## Quando é executado\n\nApós a realização de um backup — na frequência definida por você ou manualmente. Não há um agendamento de upload separado: uma cópia é feita e a cópia é enviada.\n\n## Quando não é possível\n\nO upload é ignorado e o aplicativo avisa. Nenhum arquivo incompleto é deixado na pasta, e a cópia no telefone não é afetada. O próximo backup tenta novamente.\n\nOs motivos comuns:\n\n1. Sem conexão.\n2. O serviço foi desvinculado ou sua permissão foi revogada.\n3. As chaves estão bloqueadas e uma cópia protegida não pode ser gravada.\n\n## Verificação\n\nA tela de nuvem mostra quando ocorreu o último upload. Se essa data for anterior ao último backup, o upload não foi concluído.\n\n> Um upload nunca acontece silenciosamente em dados móveis sem que um backup seja feito primeiro — não há tráfego em segundo plano além da própria cópia."
-      }
-    },
     "security": {
       "lock": {
         "title": "O bloqueio e onde as chaves ficam",
@@ -1127,32 +1109,6 @@
     "posted_one": "{{count}} movimento escrito",
     "posted_many": "{{count}} movimentos escritos",
     "posted_other": "{{count}} movimentos escritos"
-  },
-  "cloud": {
-    "connect": "Ligar",
-    "backup": "Cópia de segurança",
-    "fieldToken": "Token de acesso",
-    "hintDropbox": "Um token que gera para si na App Console da Dropbox. Só alcança a sua própria pasta.",
-    "hintDrive": "Um token de acesso que geras tu próprio. Só chega à pasta que o Drive mantém para esta aplicação.",
-    "services": "Onde guardar",
-    "chooseService": "Escolha um serviço",
-    "linked": "Ligado a {{name}}",
-    "notLinked": "Não ligado",
-    "uploadNow": "Enviar a cópia mais recente",
-    "uploading": "A enviar…",
-    "uploaded": "{{name}} enviado",
-    "uploadNothing": "Ainda não há cópia para enviar",
-    "uploadOff": "Nenhum serviço está ligado",
-    "autoUpload": "Enviar todas as cópias",
-    "autoUploadHint": "Cada cópia automática parte assim que é feita.",
-    "lastUpload": "Última vez {{when}}",
-    "neverUploaded": "Ainda não foi enviado nada",
-    "errorCredentials": "O serviço recusou esses dados",
-    "errorNetwork": "Não foi possível contactar o serviço",
-    "errorRateLimited": "O serviço pede uma pausa",
-    "errorMalformed": "O serviço respondeu com algo ilegível",
-    "errorUnsupported": "Este serviço ainda não sabe fazer isso",
-    "hintOnedrive": "Cola um token de acesso do OneDrive."
   },
   "apiKeys": {
     "banking": "Banca",

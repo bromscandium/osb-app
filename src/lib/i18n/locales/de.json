@@ -759,8 +759,7 @@
     "title": "Daten",
     "view": {
       "backups": "Backups",
-      "transfer": "Import und Export",
-      "cloud": "Cloud"
+      "transfer": "Import und Export"
     },
     "folderTitle": "Ordner für Sicherungen",
     "folderChosen": "Gespeichert unter „{{name}}“",
@@ -961,23 +960,6 @@
         "body": "Ein Backup ist eine vollständige Kopie von allem, was Sie jemals erfasst haben. Auf dem Telefon, in einem Cloud-Ordner, in einem Chat mit sich selbst – es ist eine Datei, und Dateien wandern.\n\n---\n\n## Was das Verschlüsseln bewirkt\n\nDie Kopie wird vor dem Verlassen der App mit einem von Ihnen gewählten Passwort verschlüsselt. Ohne dieses Passwort ist die Datei nur eine Ansammlung von Bytes. Mit ihm liest die App sie genau so ein, wie sie war.\n\n## Ein eigenes Passwort\n\nDas Backup-Passwort ist nicht die PIN der App. Die PIN schützt ein Telefon in Ihrer Tasche, dafür reichen sechs Ziffern, und sie kann sofort geändert werden, wenn Sie einen Verdacht haben. Eine Datei in der Cloud kann kopiert und beliebig lange angegriffen werden, dafür ist ein echtes Passwort erforderlich.\n\n## Was damit zu tun ist\n\nNotieren Sie es an einem Ort, der nicht das Telefon ist. Es gibt keine Wiederherstellung: Die App kann eine verschlüsselte Kopie ohne das Passwort nicht öffnen, und niemand sonst kann das auch. Genau das ist der Sinn.\n\n> Automatische Kopien können ebenfalls verschlüsselt werden. Legen Sie das Passwort einmal fest, und jede Kopie, die die App danach erstellt, wird damit verschlüsselt."
       }
     },
-    "cloud": {
-      "what": {
-        "title": "Was hochgeladen wird",
-        "summary": "Eine Datei, wenn Sie darum bitten, und sonst nichts.",
-        "body": "Das Verknüpfen eines Cloud-Dienstes bewirkt genau eines: Es gibt der App einen Ordner, in den sie ein Backup ablegen kann.\n\n---\n\n## Was hochgeladen wird\n\nDie neueste Backup-Datei, und das auch nur, wenn ein Backup erstellt wird – manuell oder im von Ihnen festgelegten Rhythmus. Es ist dieselbe Datei, die die App auf das Telefon schreibt.\n\n## Was niemals hochgeladen wird\n\n- Ihre Transaktionen als Transaktionen. Nichts wird Zeile für Zeile irgendwo synchronisiert.\n- Ihre Schlüssel und Bank-Token. Sie befinden sich im sicheren Speicher des Telefons und sind nicht Teil eines Backups.\n- Überhaupt nichts, wenn Sie keinen Dienst verknüpft haben.\n\n## Wo es landet\n\nIn einem eigenen Ordner der App in Ihrem Konto. Die App kann sehen, was sie dort abgelegt hat, und sonst nichts – sie hat keine Berechtigung für den Rest Ihrer Dateien.\n\n> Verschlüsseln Sie die Backups, bevor Sie Uploads aktivieren. Ein Cloud-Konto ist nur ein Passwort von einer anderen Person entfernt, und eine verschlüsselte Datei ist für diese wertlos."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Drei Dienste, eine Benutzeroberfläche, ein Unterschied zwischen ihnen.",
-        "body": "Alle drei erledigen dieselbe Aufgabe und werden auf dieselbe Weise verknüpft: Sie melden sich an, die App erhält einen Ordner, und die Backups wandern dorthin.\n\n---\n\n## Was jeder von Ihnen verlangt\n\n- **Dropbox** – eine Anmeldung und ein Ordner. Nichts zu registrieren, nichts zu konfigurieren.\n- **Google Drive** – eine Google-Anmeldung und ein auf den eigenen Ordner der App beschränkter Zugriff.\n- **OneDrive** – eine Microsoft-Anmeldung zu denselben Bedingungen.\n\n## Trennung der Verknüpfung\n\nDas Trennen der Verknüpfung löscht die Verbindung aus dem Gedächtnis und stoppt Uploads. Bereits hochgeladene Dateien bleiben an ihrem Platz; die App kann nichts löschen, worauf sie keinen Zugriff mehr hat, und würde dies auch nicht tun, ohne darum gebeten zu werden.\n\n## Hinzufügen eines weiteren\n\nEin Dienst ist eine Datei, die eine Schnittstelle implementiert. Nichts in der App kennt den Unterschied zwischen ihnen, weshalb der dritte nur einen Nachmittag statt einer Neuentwicklung gekostet hat.\n\n> Es ist jeweils nur ein Dienst verknüpft. Die Auswahl eines anderen ersetzt den ersten."
-      },
-      "auto": {
-        "title": "Automatische Uploads",
-        "summary": "Wann sie ausgeführt werden und was passiert, wenn dies fehlschlägt.",
-        "body": "Der automatische Upload sendet jedes neue Backup unaufgefordert an den verknüpften Dienst.\n\n---\n\n## Wann er ausgeführt wird\n\nNachdem ein Backup erstellt wurde – im von Ihnen festgelegten Takt oder manuell. Es gibt keinen separaten Upload-Zeitplan: Eine Kopie wird erstellt, und diese Kopie wird hochgeladen.\n\n## Wann er nicht ausgeführt werden kann\n\nDer Upload wird übersprungen und die App zeigt dies an. Es verbleibt keine unvollständige Datei im Ordner und die Kopie auf dem Telefon bleibt unberührt. Das nächste Backup versucht es erneut.\n\nDie üblichen Gründe:\n\n1. Keine Verbindung.\n2. Der Dienst wurde getrennt oder die Berechtigung wurde entzogen.\n3. Die Schlüssel sind gesperrt und es kann keine verschlüsselte Kopie geschrieben werden.\n\n## Überprüfung\n\nDer Cloud-Bildschirm zeigt an, wann der letzte Upload stattgefunden hat. Wenn dieses Datum älter ist als das letzte Backup, wurde kein Upload durchgeführt.\n\n> Ein Upload findet niemals heimlich über mobile Daten statt, ohne dass zuvor ein Backup erstellt wurde – es gibt keinen Hintergrund-Datenverkehr außer der Kopie selbst."
-      }
-    },
     "security": {
       "lock": {
         "title": "Die Sperre und wo Schlüssel gespeichert werden",
@@ -1114,32 +1096,6 @@
     },
     "posted_one": "{{count}} Buchung geschrieben",
     "posted_other": "{{count}} Buchungen geschrieben"
-  },
-  "cloud": {
-    "connect": "Verbinden",
-    "backup": "Sicherung",
-    "fieldToken": "Zugriffstoken",
-    "hintDropbox": "Ein Token, das Sie sich selbst in der Dropbox App Console erstellen. Es erreicht nur den eigenen Ordner.",
-    "hintDrive": "Ein Zugriffstoken, das du dir selbst erzeugst. Es erreicht nur den Ordner, den Drive für diese App führt.",
-    "services": "Wo es liegen soll",
-    "chooseService": "Dienst wählen",
-    "linked": "Verbunden mit {{name}}",
-    "notLinked": "Nicht verbunden",
-    "uploadNow": "Neueste Kopie hochladen",
-    "uploading": "Wird hochgeladen …",
-    "uploaded": "{{name}} hochgeladen",
-    "uploadNothing": "Es gibt noch keine Kopie zum Hochladen",
-    "uploadOff": "Es ist kein Dienst verbunden",
-    "autoUpload": "Jede Kopie hochladen",
-    "autoUploadHint": "Jede automatische Kopie geht raus, sobald sie entstanden ist.",
-    "lastUpload": "Zuletzt {{when}}",
-    "neverUploaded": "Noch nichts hochgeladen",
-    "errorCredentials": "Der Dienst hat diese Angaben abgelehnt",
-    "errorNetwork": "Der Dienst war nicht erreichbar",
-    "errorRateLimited": "Der Dienst bittet um eine Pause",
-    "errorMalformed": "Der Dienst hat etwas Unlesbares geantwortet",
-    "errorUnsupported": "Das kann dieser Dienst noch nicht",
-    "hintOnedrive": "Füge ein OneDrive-Zugriffstoken ein."
   },
   "apiKeys": {
     "banking": "Banking",

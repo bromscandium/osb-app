@@ -20,6 +20,15 @@ const held = (path: string): boolean => {
 
 const RETIRED = [
   'reports.allCategories',
+  'cloud.connect',
+  'cloud.fieldToken',
+  'cloud.services',
+  'cloud.autoUpload',
+  'cloud.lastUpload',
+  'faq.cloud.what',
+  'faq.cloud.services',
+  'faq.cloud.auto',
+  'data.view.cloud',
   'connections.syncNow',
   'connections.syncedSome',
   'connections.rangeDays',
@@ -55,7 +64,6 @@ describe('strings whose screens are gone', () => {
   it('did not take the living ones with them', () => {
     const alive = [
       'connections.lastSynced',
-      'cloud.fieldToken',
       'currency.current',
       'currency.title',
       'rates.refresh',
