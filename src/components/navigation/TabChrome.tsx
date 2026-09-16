@@ -1,12 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Easing as RNEasing, View } from 'react-native';
-import Reanimated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
+import { Animated, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
@@ -18,9 +12,6 @@ import { Text } from '@/components/ui/Text';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import { useChromeStore } from '@/store/chrome';
 import { useTabsStore, type Position } from '@/store/tabs';
-
-const SETTLE = { duration: 220, easing: Easing.bezier(0.32, 0.72, 0, 1) };
-const FADE_MS = 140;
 
 interface Props {
   folders: readonly string[];
@@ -38,76 +29,44 @@ const TITLES: Record<string, TranslationKey> = {
 export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
 
   const parts = useChromeStore((store) => store.parts);
 
   const here = state.routeNames[state.index] ?? '';
-  const onFolder = folders.includes(here);
   const last = folders.length;
+
+  const order = [ASSISTANT_NODE, ...folders, SETTINGS_NODE];
 
   const [head, setHead] = useState(0);
   const [spans, setSpans] = useState<Record<string, number>>({});
 
-  const [showing, setShowing] = useState(here);
-
-  const wanted =
-    onFolder && folders.includes(showing) ? head + (spans[showing] ?? 0) : 0;
-
-  const tall = useSharedValue(0);
-
-  useEffect(() => {
-    tall.value = tall.value === 0 ? wanted : withTiming(wanted, SETTLE);
-  }, [wanted, tall]);
-
-  const box = useAnimatedStyle(() =>
-    head === 0 ? {} : { height: tall.value },
+  const heights = order.map(
+    (name) => (folders.includes(name) ? head : 0) + (spans[name] ?? 0),
   );
 
-  const partsBox = useAnimatedStyle(() =>
-    head === 0 ? {} : { height: Math.max(0, tall.value - head) },
-  );
+  const stops = order.map((_, at) => at);
 
-  const fading = useAnimatedStyle(() => ({
-    opacity: head === 0 ? 1 : Math.min(1, tall.value / head),
-  }));
+  const box =
+    order.length > 1
+      ? position.interpolate({
+          inputRange: stops,
+          outputRange: heights,
+          extrapolate: 'clamp',
+        })
+      : heights[0];
 
-  const [lit] = useState(() => new Animated.Value(1));
+  const chipsShift = position.interpolate({
+    inputRange: last > 1 ? [0, 1, last, last + 1] : [0, 1, 2],
+    outputRange: last > 1 ? [width, 0, 0, -width] : [width, 0, -width],
+    extrapolate: 'clamp',
+  });
 
-  const alike =
-    showing !== here &&
-    (parts[showing]?.shape || showing) === (parts[here]?.shape || here);
-
-  useEffect(() => {
-    if (showing === here) return;
-
-    const out = Animated.timing(lit, {
-      toValue: alike ? 1 : 0,
-      duration: alike ? 0 : FADE_MS,
-      easing: RNEasing.in(RNEasing.quad),
-      useNativeDriver: true,
-    });
-
-    out.start(({ finished }) => {
-      if (finished) setShowing(here);
-    });
-
-    return () => out.stop();
-  }, [alike, here, lit, showing]);
-
-  useEffect(() => {
-    if (showing !== here) return;
-
-    const back = Animated.timing(lit, {
-      toValue: 1,
-      duration: FADE_MS,
-      easing: RNEasing.out(RNEasing.quad),
-      useNativeDriver: true,
-    });
-
-    back.start();
-
-    return () => back.stop();
-  }, [here, lit, showing]);
+  const barsShift = position.interpolate({
+    inputRange: stops,
+    outputRange: stops.map((at) => -at * width),
+    extrapolate: 'clamp',
+  });
 
   useEffect(() => {
     useTabsStore.getState().report(here, navigation.jumpTo, position);
@@ -120,11 +79,9 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
       extrapolate: 'clamp',
     });
 
-  const folderShare = shareOf(1, last);
-
   const titles = [
     { node: ASSISTANT_NODE, share: shareOf(0, 0) },
-    { node: HOME_NODE, share: folderShare },
+    { node: HOME_NODE, share: shareOf(1, last) },
     { node: SETTINGS_NODE, share: shareOf(last + 1, last + 1) },
   ];
 
@@ -203,59 +160,70 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
         }
       />
 
-      <Reanimated.View style={box} className="overflow-hidden">
-        <Reanimated.View style={fading}>
-          <View
-            onLayout={(event) => {
-              const measured = event.nativeEvent.layout.height;
+      <Animated.View style={{ height: box }} className="overflow-hidden">
+        <Animated.View
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            transform: [{ translateX: chipsShift }],
+          }}
+          onLayout={(event) => {
+            const measured = event.nativeEvent.layout.height;
 
-              if (measured > 0) setHead(measured);
-            }}
-          >
-            <View className="border-y border-border">
-              <FolderChips
-                folders={folders}
-                active={here}
-                position={position}
-                onPick={(name) => navigation.jumpTo(name)}
-              />
-            </View>
+            if (measured > 0) setHead(measured);
+          }}
+        >
+          <View className="border-y border-border">
+            <FolderChips
+              folders={folders}
+              active={here}
+              position={position}
+              onPick={(name) => navigation.jumpTo(name)}
+            />
           </View>
+        </Animated.View>
 
-          <Reanimated.View style={partsBox} className="overflow-hidden">
-            {folders.map((name) => (
-              <Animated.View
-                key={name}
-                pointerEvents="box-none"
-                style={[
-                  { opacity: name === showing ? lit : 0 },
-                  { position: 'absolute', left: 0, right: 0, top: 0 },
-                ]}
+        <Animated.View
+          pointerEvents="box-none"
+          style={{
+            position: 'absolute',
+            left: 0,
+            width: width * order.length,
+            flexDirection: 'row',
+            top: head,
+            transform: [{ translateX: barsShift }],
+          }}
+        >
+          {order.map((name) => (
+            <View
+              key={name}
+              style={{ width }}
+              pointerEvents={name === here ? 'box-none' : 'none'}
+            >
+              <View
+                onLayout={(event) => {
+                  const measured = event.nativeEvent.layout.height;
+
+                  setSpans((held) =>
+                    held[name] === measured
+                      ? held
+                      : { ...held, [name]: measured },
+                  );
+                }}
               >
-                <View
-                  pointerEvents={
-                    name === showing && name === here ? 'box-none' : 'none'
-                  }
-                  onLayout={(event) => {
-                    const measured = event.nativeEvent.layout.height;
-
-                    setSpans((held) =>
-                      held[name] === measured
-                        ? held
-                        : { ...held, [name]: measured },
-                    );
-                  }}
-                >
+                {parts[name]?.above || parts[name]?.below ? (
                   <ToolBar>
                     {parts[name]?.above}
                     {parts[name]?.below}
                   </ToolBar>
-                </View>
-              </Animated.View>
-            ))}
-          </Reanimated.View>
-        </Reanimated.View>
-      </Reanimated.View>
+                ) : null}
+              </View>
+            </View>
+          ))}
+        </Animated.View>
+      </Animated.View>
     </View>
   );
 };
