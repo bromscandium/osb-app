@@ -43,7 +43,7 @@ const HelpArticlesScreen = () => {
             <Icon
               name={article.icon}
               size={20}
-              color={colorForName(article.id)}
+              color={colorForName(section.id)}
             />
 
             <View className="flex-1">

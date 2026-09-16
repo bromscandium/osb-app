@@ -8,6 +8,7 @@ import { Screen } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import { ArticleList } from '@/features/help/components/ArticleList';
+import { colorForName } from '@/features/appearance/domain/entity-colors';
 import { HELP_SECTIONS } from '@/features/help/domain/articles';
 import { matchingSections } from '@/features/help/domain/search';
 
@@ -48,6 +49,7 @@ const HelpSectionsScreen = () => {
 
               <ArticleList
                 articles={section.articles}
+                tint={colorForName(section.id)}
                 onOpen={(article) =>
                   router.push(`/faq/${section.id}/${article.id}`)
                 }

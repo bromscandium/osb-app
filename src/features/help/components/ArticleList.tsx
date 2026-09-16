@@ -4,17 +4,17 @@ import { Pressable, View } from 'react-native';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import type { HelpArticle } from '@/features/help/domain/articles';
-import { colorForName } from '@/features/appearance/domain/entity-colors';
 import { useTheme } from '@/lib/theme';
 
 const TILE = 32;
 
 interface Props {
   articles: readonly HelpArticle[];
+  tint: string;
   onOpen: (article: HelpArticle) => void;
 }
 
-export const ArticleList = ({ articles, onOpen }: Props) => {
+export const ArticleList = ({ articles, tint, onOpen }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
 
@@ -33,7 +33,7 @@ export const ArticleList = ({ articles, onOpen }: Props) => {
             style={{
               width: TILE,
               height: TILE,
-              backgroundColor: `${colorForName(article.id)}D0`,
+              backgroundColor: `${tint}D0`,
             }}
           >
             <Icon
