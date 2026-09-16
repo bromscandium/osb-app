@@ -1,21 +1,23 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Animated, View } from 'react-native';
 
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { definitionFor } from '@/config/tab-config';
 import { useTheme } from '@/lib/theme';
+import type { Position } from '@/store/tabs';
 
 const HEIGHT = 48;
 
 interface Props {
   folders: readonly string[];
   active: string;
+  position: Position | null;
   onPick: (name: string) => void;
 }
 
-export const FolderChips = ({ folders, active, onPick }: Props) => {
+export const FolderChips = ({ folders, active, position, onPick }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const [span, setSpan] = useState(0);
@@ -24,21 +26,30 @@ export const FolderChips = ({ folders, active, onPick }: Props) => {
   const cell = span / count;
   const at = Math.max(0, folders.indexOf(active));
 
+  const slide = position
+    ? position.interpolate({
+        inputRange: [1, Math.max(2, count)],
+        outputRange: [0, cell * (count - 1)],
+        extrapolate: 'clamp',
+      })
+    : cell * at;
+
   return (
     <View
       onLayout={(event) => setSpan(event.nativeEvent.layout.width)}
       style={{ height: HEIGHT }}
     >
       {span > 0 ? (
-        <View
+        <Animated.View
           pointerEvents="none"
           style={{
             position: 'absolute',
             top: 0,
-            left: at * cell,
+            left: 0,
             width: cell,
             height: HEIGHT,
             backgroundColor: `${theme.primary}1F`,
+            transform: [{ translateX: slide }],
           }}
         />
       ) : null}
