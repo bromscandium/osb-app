@@ -42,7 +42,6 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   const parts = useChromeStore((store) => store.parts);
 
   const here = state.routeNames[state.index] ?? '';
-  const onFolder = folders.includes(here);
   const last = folders.length;
 
   const [head, setHead] = useState(0);
@@ -50,8 +49,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
 
   const [showing, setShowing] = useState(here);
 
-  const wanted =
-    onFolder && folders.includes(showing) ? head + (spans[showing] ?? 0) : 0;
+  const wanted = head + (spans[showing] ?? 0);
 
   const tall = useSharedValue(0);
 
@@ -66,10 +64,6 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
   const partsBox = useAnimatedStyle(() =>
     head === 0 ? {} : { height: Math.max(0, tall.value - head) },
   );
-
-  const fading = useAnimatedStyle(() => ({
-    opacity: head === 0 ? 1 : Math.min(1, tall.value / head),
-  }));
 
   const [lit] = useState(() => new Animated.Value(1));
 
@@ -204,7 +198,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
       />
 
       <Reanimated.View style={box} className="overflow-hidden">
-        <Reanimated.View style={fading}>
+        <View>
           <View
             onLayout={(event) => {
               const measured = event.nativeEvent.layout.height;
@@ -254,7 +248,7 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
               </Animated.View>
             ))}
           </Reanimated.View>
-        </Reanimated.View>
+        </View>
       </Reanimated.View>
     </View>
   );
