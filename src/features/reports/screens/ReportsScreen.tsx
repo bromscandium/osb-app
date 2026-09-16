@@ -203,7 +203,7 @@ const ReportsScreen = () => {
         />
       </FolderBar>
 
-      <View className="flex-1 flex-row border-t border-border">
+      <View className="flex-1 flex-row">
         <SideRail
           options={reportOrder.map((key) => {
             const entry = reportTabList.find((one) => one.key === key);

@@ -26,6 +26,7 @@ interface Props {
   title?: string;
   action?: React.ReactNode;
   headerBelow?: React.ReactNode;
+  footer?: React.ReactNode;
   scroll?: boolean;
   anchored?: boolean;
   padded?: boolean;
@@ -44,6 +45,7 @@ const ScreenBody = ({
   title,
   action,
   headerBelow,
+  footer,
   scroll = false,
   anchored = false,
   padded = true,
@@ -108,6 +110,15 @@ const ScreenBody = ({
       >
         {children}
       </Body>
+
+      {footer ? (
+        <View
+          className={cn('border-t border-border', LAYOUT.screenX, 'py-3')}
+          style={{ paddingBottom: padding.paddingBottom || SPACE.screenY }}
+        >
+          {footer}
+        </View>
+      ) : null}
     </Animated.View>
   );
 };

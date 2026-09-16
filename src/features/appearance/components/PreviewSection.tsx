@@ -4,7 +4,6 @@ import { useWindowDimensions, View } from 'react-native';
 
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Overlay } from '@/components/overlays/Overlay';
-import { Section } from '@/components/rows/Section';
 import { Button } from '@/components/ui/Button';
 import { ThemePreview } from './ThemePreview';
 
@@ -15,13 +14,11 @@ export const PreviewSection = () => {
 
   return (
     <>
-      <Section title={t('appearance.preview')}>
-        <Button
-          variant="outline"
-          label={t('appearance.openPreview')}
-          onPress={() => setOpen(true)}
-        />
-      </Section>
+      <Button
+        variant="outline"
+        label={t('appearance.openPreview')}
+        onPress={() => setOpen(true)}
+      />
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <ScrollArea style={{ height }}>

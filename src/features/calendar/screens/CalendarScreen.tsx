@@ -121,9 +121,7 @@ const CalendarScreen = () => {
         />
       </FolderBar>
 
-      <View
-        className={`border-b border-t border-border py-3 ${LAYOUT.screenX}`}
-      >
+      <View className={`border-b border-border py-3 ${LAYOUT.screenX}`}>
         <MonthGrid
           month={month}
           locale={locale}

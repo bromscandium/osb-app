@@ -14,7 +14,12 @@ const AppearanceScreen = () => {
   const { t } = useTranslation();
 
   return (
-    <DrawerScreen scroll anchored title={t('settings.appearance')}>
+    <DrawerScreen
+      scroll
+      anchored
+      title={t('settings.appearance')}
+      footer={<PreviewSection />}
+    >
       <Stack>
         <ThemeSections />
         <MoneyColorSection />
@@ -22,7 +27,6 @@ const AppearanceScreen = () => {
         <AppIconSection />
         <NavigationSections />
         <TextSizeSection />
-        <PreviewSection />
       </Stack>
     </DrawerScreen>
   );
