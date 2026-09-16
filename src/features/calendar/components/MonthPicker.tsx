@@ -35,7 +35,7 @@ export const MonthPicker = ({
         <ChevronLeft color={theme.foreground} size={18} />
       </Pressable>
 
-      <View className="min-h-10 flex-1 items-center justify-center rounded-full border border-border px-3 py-1.5">
+      <View className="h-10 flex-1 items-center justify-center rounded-full border border-border px-3">
         <Text variant="label" numberOfLines={1}>
           {title}
         </Text>

@@ -39,14 +39,6 @@ export const FolderBar = ({ children }: Props) => {
       })
     : 0;
 
-  const lit = position
-    ? position.interpolate({
-        inputRange: [at - 1, at, at + 1],
-        outputRange: [0, 1, 0],
-        extrapolate: 'clamp',
-      })
-    : 1;
-
   return (
     <Animated.View style={{ transform: [{ translateX: held }] }}>
       <View className="border-y border-border">
@@ -58,11 +50,7 @@ export const FolderBar = ({ children }: Props) => {
         />
       </View>
 
-      {children ? (
-        <Animated.View style={{ opacity: lit }}>
-          <ToolBar>{children}</ToolBar>
-        </Animated.View>
-      ) : null}
+      <ToolBar>{name === here ? children : null}</ToolBar>
     </Animated.View>
   );
 };
