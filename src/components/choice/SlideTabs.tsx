@@ -1,6 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Animated, Easing, useWindowDimensions, View } from 'react-native';
+import { useEffect, useMemo } from 'react';
+import { useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import Reanimated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { Press } from '@/components/ui/Press';
@@ -8,7 +14,7 @@ import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
 const HEIGHT = 48;
-const SETTLE_MS = 260;
+const SETTLE = { duration: 260, easing: Easing.out(Easing.cubic) };
 const SWIPE = 60;
 
 export interface SlideTab<T extends string> {
@@ -40,20 +46,13 @@ export const SlideTabs = <T extends string>({
   const count = Math.max(1, tabs.length);
   const cell = width / count;
 
-  const [slid] = useState(() => new Animated.Value(at));
+  const slid = useSharedValue(0);
+  const last = useSharedValue(0);
 
   useEffect(() => {
-    const run = Animated.timing(slid, {
-      toValue: at,
-      duration: SETTLE_MS,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
-    });
-
-    run.start();
-
-    return () => run.stop();
-  }, [at, slid]);
+    last.value = at;
+    slid.value = withTiming(at, SETTLE);
+  }, [at, last, slid]);
 
   const step = useMemo(
     () => (delta: number) => {
@@ -64,54 +63,58 @@ export const SlideTabs = <T extends string>({
     [at, tabs, onChange],
   );
 
-  const swipe = useMemo(
-    () =>
-      Gesture.Pan()
-        .activeOffsetX([-SWIPE / 4, SWIPE / 4])
-        .failOffsetY([-SWIPE / 2, SWIPE / 2])
-        .onUpdate((event) => {
-          'worklet';
-          slid.setValue(at - event.translationX / width);
-        })
-        .onEnd((event) => {
-          'worklet';
-          const far = Math.abs(event.translationX) >= SWIPE;
-          const delta = event.translationX < 0 ? 1 : -1;
+  const reach = tabs.length - 1;
 
-          if (far && tabs[at + delta]) {
-            scheduleOnRN(step, delta);
-            return;
-          }
+  const swipeOf = () =>
+    Gesture.Pan()
+      .activeOffsetX([-SWIPE / 4, SWIPE / 4])
+      .failOffsetY([-SWIPE / 2, SWIPE / 2])
+      .onUpdate((event) => {
+        'worklet';
+        const raw = last.value - event.translationX / width;
 
-          slid.setValue(at);
-        }),
-    [at, step, slid, tabs, width],
-  );
+        slid.value = Math.min(reach, Math.max(0, raw));
+      })
+      .onEnd((event) => {
+        'worklet';
+        const far = Math.abs(event.translationX) >= SWIPE;
+        const delta = event.translationX < 0 ? 1 : -1;
+        const target = last.value + delta;
 
-  const shift = slid.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, -width],
-  });
+        if (far && target >= 0 && target <= reach) {
+          scheduleOnRN(step, delta);
+          return;
+        }
 
-  const mark = slid.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, cell],
-  });
+        slid.value = withTiming(last.value, SETTLE);
+      });
+
+  const swipe = swipeOf();
+
+  const pages = useAnimatedStyle(() => ({
+    transform: [{ translateX: -slid.value * width }],
+  }));
+
+  const mark = useAnimatedStyle(() => ({
+    transform: [{ translateX: slid.value * cell }],
+  }));
 
   return (
     <View className="flex-1">
       <View className="border-y border-border" style={{ height: HEIGHT }}>
-        <Animated.View
+        <Reanimated.View
           pointerEvents="none"
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: cell,
-            height: HEIGHT,
-            backgroundColor: `${theme.primary}1F`,
-            transform: [{ translateX: mark }],
-          }}
+          style={[
+            {
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: cell,
+              height: HEIGHT,
+              backgroundColor: `${theme.primary}1F`,
+            },
+            mark,
+          ]}
         />
 
         <View className="flex-row">
@@ -143,19 +146,16 @@ export const SlideTabs = <T extends string>({
 
       <GestureDetector gesture={swipe}>
         <View className="flex-1 overflow-hidden">
-          <Animated.View
+          <Reanimated.View
             className="flex-1 flex-row"
-            style={{
-              width: width * count,
-              transform: [{ translateX: shift }],
-            }}
+            style={[{ width: width * count }, pages]}
           >
             {children.map((page, index) => (
               <View key={tabs[index]?.value ?? index} style={{ width }}>
                 {page}
               </View>
             ))}
-          </Animated.View>
+          </Reanimated.View>
         </View>
       </GestureDetector>
     </View>

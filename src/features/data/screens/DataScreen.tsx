@@ -1,7 +1,5 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
-
 import { SlideTabs } from '@/components/choice/SlideTabs';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { ScrollArea } from '@/components/layout/ScrollArea';
@@ -26,11 +24,13 @@ const DataScreen = () => {
         onChange={setView}
         tabs={views.map((value) => ({ value, label: t(`data.view.${value}`) }))}
       >
-        <View className={`flex-1 ${LAYOUT.screen} ${LAYOUT.sectionGap}`}>
-          <BackupsPanel />
-          <RhythmSection />
-          <FolderSection />
-        </View>
+        <ScrollArea contentContainerClassName={LAYOUT.screen}>
+          <Stack>
+            <BackupsPanel />
+            <RhythmSection />
+            <FolderSection />
+          </Stack>
+        </ScrollArea>
 
         <ScrollArea contentContainerClassName={LAYOUT.screen}>
           <Stack>
