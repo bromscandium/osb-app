@@ -9,7 +9,6 @@ import { IconButton } from '@/components/ui/IconButton';
 import { Screen } from '@/components/layout/Screen';
 import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { useToast } from '@/components/overlays/Toast';
-import { FROM_WIDGET } from '@/config/links';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import { partAmount } from '@/features/transactions/domain/split';
@@ -95,7 +94,8 @@ const NewTransactionScreen = () => {
   );
 
   const params = useLocalSearchParams();
-  const cameFromWidget = params.from === FROM_WIDGET;
+  const cameFromWidget =
+    typeof params.from === 'string' && params.from.length > 0;
   const prefill = readPrefill(params);
 
   const keepPhoto = async () => {

@@ -1,5 +1,7 @@
 import * as Crypto from 'expo-crypto';
 import * as LocalAuthentication from 'expo-local-authentication';
+import { randomUUID } from 'expo-crypto';
+
 import { dropSecret, putSecret, readSecret, wipeKeys } from '@/lib/secrets';
 import {
   keyFromPassword,
@@ -36,6 +38,7 @@ const KEYS = {
   screenshots: 'security.screenshots',
   length: 'security.secretLength',
   lockAfter: 'security.lockAfter',
+  widgetPass: 'security.widgetPass',
 } as const;
 
 export interface LockSettings {
@@ -303,3 +306,17 @@ export const setWipeOnFailures = (value: boolean): Promise<void> =>
 
 export const setLockAfter = (delay: LockDelay): Promise<void> =>
   putSecret(KEYS.lockAfter, String(delay));
+
+export const widgetPass = async (): Promise<string> => {
+  const held = await readSecret(KEYS.widgetPass);
+
+  if (held !== null && held.length > 0) return held;
+
+  const minted = randomUUID();
+  await putSecret(KEYS.widgetPass, minted);
+
+  return minted;
+};
+
+export const readWidgetPass = (): Promise<string | null> =>
+  readSecret(KEYS.widgetPass);

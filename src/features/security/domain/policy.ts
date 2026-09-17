@@ -71,10 +71,11 @@ export const capturesAllowed = (
   return !guarded;
 };
 
-export const FROM_WIDGET_MARK = 'from=widget';
-
-export const openedByWidget = (url: string | null): boolean =>
-  url !== null && url.includes(FROM_WIDGET_MARK);
+export const openedByWidget = (
+  url: string | null,
+  pass: string | null,
+): boolean =>
+  url !== null && pass !== null && pass.length > 0 && url.includes(pass);
 
 export const guardedAtLaunch = (
   lockEnabled: boolean,

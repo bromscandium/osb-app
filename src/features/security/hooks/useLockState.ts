@@ -6,6 +6,7 @@ import {
   authenticate,
   getLockSettings,
   readAttempts,
+  readWidgetPass,
   rememberSecretLength,
   verifySecret,
   type LockSettings,
@@ -39,6 +40,7 @@ export const useLockState = (): LockState => {
   const { t } = useTranslation();
 
   const [settings, setSettings] = useState<LockSettings | null>(null);
+  const [pass, setPass] = useState<string | null>(null);
   const [locked, setLocked] = useState(true);
   const [error, setError] = useState(false);
   const [wait, setWait] = useState(0);
@@ -53,8 +55,10 @@ export const useLockState = (): LockState => {
       }
     };
 
-    void Promise.all([getLockSettings(), launchUrl()]).then(
-      ([value, url]) => {
+    void Promise.all([getLockSettings(), launchUrl(), readWidgetPass()]).then(
+      ([value, url, minted]) => {
+        setPass(minted);
+
         const stale =
           !openedInThisRun || lockedAfter(leftAt, Date.now(), value.lockAfter);
 
@@ -64,7 +68,7 @@ export const useLockState = (): LockState => {
             value.lockEnabled,
             value.hasSecret,
             value.widgetLock,
-            openedByWidget(url),
+            openedByWidget(url, minted),
           );
 
         if (guarded) openedInThisRun = false;
@@ -103,14 +107,14 @@ export const useLockState = (): LockState => {
     }
 
     const watch = Linking.addEventListener('url', ({ url }) => {
-      if (!openedByWidget(url)) return;
+      if (!openedByWidget(url, pass)) return;
 
       openedInThisRun = false;
       setLocked(true);
     });
 
     return () => watch.remove();
-  }, [settings?.lockEnabled, settings?.hasSecret, settings?.widgetLock]);
+  }, [pass, settings?.lockEnabled, settings?.hasSecret, settings?.widgetLock]);
 
   useEffect(() => {
     const onChange = (state: AppStateStatus) => {

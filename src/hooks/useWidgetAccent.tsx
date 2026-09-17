@@ -7,7 +7,8 @@ import {
 
 import { ON_ACCENT, widgetAccent } from '@/features/widgets/domain/accent';
 import { QuickAddWidget } from '@/features/widgets/components/QuickAddWidget';
-import { DEEP_LINKS } from '@/config/links';
+import { quickAddLink } from '@/config/links';
+import { widgetPass } from '@/features/security/domain/lock';
 import { useAppearanceStore } from '@/store/appearance';
 
 export const useWidgetAccent = (ready: boolean): void => {
@@ -20,14 +21,14 @@ export const useWidgetAccent = (ready: boolean): void => {
     if (!ready) return;
 
     const draw = () => {
-      void widgetAccent().then((colour) =>
+      void Promise.all([widgetAccent(), widgetPass()]).then(([colour, pass]) =>
         requestWidgetUpdate({
           widgetName: 'QuickAdd',
           renderWidget: () => (
             <QuickAddWidget
               accent={colour as ColorProp}
               onAccent={ON_ACCENT}
-              uri={DEEP_LINKS.newTransaction}
+              uri={quickAddLink(pass)}
             />
           ),
         }),
