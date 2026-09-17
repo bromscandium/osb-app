@@ -22,10 +22,14 @@ export const openLedger = (encryptionKey?: string): void => {
     ...(encryptionKey ? { encryptionKey } : {}),
   });
 
-  handle.executeSync('PRAGMA foreign_keys = ON;');
+  handle.executeSync('PRAGMA foreign_keys = OFF;');
   handle.updateHook(({ table }) => announceChange(table));
 
   ledger = drizzle(handle, { schema });
+};
+
+export const armLedger = (): void => {
+  handle?.executeSync('PRAGMA foreign_keys = ON;');
 };
 
 export const closeLedger = (): void => {

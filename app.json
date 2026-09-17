@@ -60,7 +60,7 @@
         }
       ],
       "./plugins/with-splash-variants",
-      "./plugins/with-alias-deep-links",
+      "./plugins/with-icon-aliases",
       [
         "expo-alternate-app-icons",
         [

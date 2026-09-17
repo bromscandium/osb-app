@@ -1,5 +1,4 @@
 DROP TABLE `payees`;--> statement-breakpoint
-PRAGMA foreign_keys=OFF;--> statement-breakpoint
 CREATE TABLE `__new_transactions` (
 	`id` text PRIMARY KEY NOT NULL,
 	`type` text NOT NULL,
@@ -29,12 +28,10 @@ CREATE TABLE `__new_transactions` (
 	FOREIGN KEY (`category_id`) REFERENCES `categories`(`id`) ON UPDATE no action ON DELETE set null,
 	FOREIGN KEY (`connection_id`) REFERENCES `connections`(`id`) ON UPDATE no action ON DELETE set null,
 	FOREIGN KEY (`recurrence_id`) REFERENCES `recurrences`(`id`) ON UPDATE no action ON DELETE set null
-);
---> statement-breakpoint
+);--> statement-breakpoint
 INSERT INTO `__new_transactions`("id", "type", "amount", "currency", "fx_rate", "account_amount", "counter_amount", "occurred_at", "account_id", "counter_account_id", "transfer_group_id", "split_group_id", "category_id", "note", "pending", "counted", "status", "source", "external_id", "connection_id", "recurrence_id", "created_at") SELECT "id", "type", "amount", "currency", "fx_rate", "account_amount", "counter_amount", "occurred_at", "account_id", "counter_account_id", "transfer_group_id", "split_group_id", "category_id", "note", "pending", "counted", "status", "source", "external_id", "connection_id", "recurrence_id", "created_at" FROM `transactions`;--> statement-breakpoint
 DROP TABLE `transactions`;--> statement-breakpoint
 ALTER TABLE `__new_transactions` RENAME TO `transactions`;--> statement-breakpoint
-PRAGMA foreign_keys=ON;--> statement-breakpoint
 CREATE INDEX `transactions_occurred_idx` ON `transactions` (`occurred_at`);--> statement-breakpoint
 CREATE INDEX `transactions_status_idx` ON `transactions` (`status`);--> statement-breakpoint
 CREATE INDEX `transactions_status_occurred_idx` ON `transactions` (`status`,`occurred_at`);--> statement-breakpoint

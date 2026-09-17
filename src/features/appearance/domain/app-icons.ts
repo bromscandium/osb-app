@@ -1,5 +1,8 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
 
+const ACTIVITY = 'MainActivity';
+const PLAIN = 'IconDefault';
+
 export const appIconNames = [
   'default',
   'inverted',
@@ -162,3 +165,6 @@ export const APP_ICONS: AppIconOption[] = [
 
 export const appIconFor = (name: string): AppIconOption =>
   APP_ICONS.find((icon) => icon.name === name) ?? APP_ICONS[0]!;
+
+export const aliasFor = (name: string): string =>
+  `${ACTIVITY}${appIconFor(name).alternate ?? PLAIN}`;

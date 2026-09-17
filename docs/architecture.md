@@ -407,18 +407,18 @@ calls the one registered before it, so a plugin listed later in `app.json` runs
 _earlier_. `with-splash-variants` must therefore be listed **before**
 `expo-alternate-app-icons`, or it looks for aliases that do not exist yet.
 
-## Alternate icons disable MainActivity
+## Alternate icons never touch MainActivity
 
-Choosing another app icon enables an `activity-alias` and **disables
-`.MainActivity`**. The alias the icon plugin writes carries only
-`MAIN`/`LAUNCHER`, so every other intent filter goes with it: after an icon
-change no `osb://` link resolved at all, and the home-screen widget pressed
-into nothing.
+`.MainActivity` stays enabled for the life of the install. It is the only
+component carrying the `osb://` and `exp+osbapp` `VIEW` filters, and every
+alias targets it, so disabling it would take the deep links, the widget and the
+launcher entry with it — and leave no way back in to choose another icon.
 
-`plugins/with-alias-deep-links.js` copies `MainActivity`'s `VIEW` filters onto
-every alias, so whichever one is enabled still answers a deep link. It must run
-after the icon plugin — which, mods being last-registered-first, means it is
-listed **before** it in `app.json`.
+`plugins/with-icon-aliases.js` moves the `MAIN`/`LAUNCHER` filter off
+`MainActivity` onto an alias of its own, `.MainActivityIconDefault`. Every icon
+is then an alias among equals, and `modules/osb-icons` enables exactly one of
+them and disables the rest. It must run after the icon plugin — which, mods
+being last-registered-first, means it is listed **before** it in `app.json`.
 
 ## Telling a person something
 

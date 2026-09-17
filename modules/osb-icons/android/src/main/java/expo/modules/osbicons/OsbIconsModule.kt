@@ -6,7 +6,8 @@ import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
-private const val MAIN_ACTIVITY = "MainActivity"
+private const val ALIAS_PREFIX = "MainActivityIcon"
+private const val DEFAULT_ALIAS = "MainActivityIconDefault"
 
 class OsbIconsModule : Module() {
   override fun definition() = ModuleDefinition {
@@ -19,7 +20,7 @@ class OsbIconsModule : Module() {
 
       val wanted =
         aliases.firstOrNull { it.substringAfterLast('.') == alias }
-          ?: aliases.firstOrNull { it.substringAfterLast('.') == MAIN_ACTIVITY }
+          ?: aliases.firstOrNull { it.substringAfterLast('.') == DEFAULT_ALIAS }
           ?: return@Function null
 
       for (one in aliases) {
@@ -58,6 +59,6 @@ class OsbIconsModule : Module() {
 
     return activities
       .map { it.name }
-      .filter { it.substringAfterLast('.').startsWith(MAIN_ACTIVITY) }
+      .filter { it.substringAfterLast('.').startsWith(ALIAS_PREFIX) }
   }
 }

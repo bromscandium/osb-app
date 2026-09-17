@@ -5,6 +5,7 @@ const {
 } = require('@expo/config-plugins');
 
 const BASE = 'Theme.App.SplashScreen';
+const DEFAULT_ALIAS = '.MainActivityIconDefault';
 
 const variantsFrom = (config) => {
   const entry = (config.plugins ?? []).find(
@@ -51,7 +52,11 @@ const withVariantThemes = (config) =>
 
     for (const alias of application['activity-alias'] ?? []) {
       const name = alias.$['android:name'] ?? '';
-      if (!name.startsWith('.MainActivity') || name === '.MainActivity') {
+      if (
+        !name.startsWith('.MainActivity') ||
+        name === '.MainActivity' ||
+        name === DEFAULT_ALIAS
+      ) {
         continue;
       }
 

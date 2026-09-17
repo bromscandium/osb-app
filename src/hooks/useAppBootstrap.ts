@@ -4,7 +4,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import { ensureLookupData } from '@/lib/db';
-import { db, openLedger } from '@/lib/db/client';
+import { armLedger, db, openLedger } from '@/lib/db/client';
 import { syncBackgroundTask } from '@/features/background/register';
 import { useTheme } from '@/lib/theme';
 import { useAppearanceStore } from '@/store/appearance';
@@ -53,6 +53,9 @@ export const useAppBootstrap = (): AppBootstrap => {
 
   useEffect(() => {
     if (!success) return;
+
+    armLedger();
+
     void ensureLookupData()
       .then(() =>
         Promise.all([
