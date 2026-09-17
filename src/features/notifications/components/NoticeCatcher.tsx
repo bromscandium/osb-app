@@ -32,14 +32,19 @@ import {
   markNoticeHandled,
   noticeListQuery,
 } from '@/lib/db/repositories/notices';
-import { parseNotice } from '@/lib/providers/notices/parse';
+import {
+  LAST_RESORT_CURRENCY,
+  parseNotice,
+} from '@/lib/providers/notices/parse';
 import { noticeBanks } from '@/lib/providers/notices/banks';
 import { syncedSinceQuery } from '@/lib/db/repositories/transactions';
 import { TWIN_WINDOW_MS, twinOf } from '@/features/notifications/domain/twin';
 import {
   accountFor,
   type NoticeLink,
+  currencyFor,
 } from '@/features/notifications/domain/links';
+import { useFormattingStore } from '@/store/formatting';
 
 const SYNC_LOOKBACK_MS = 604_800_000;
 
@@ -55,6 +60,7 @@ export const NoticeCatcher = () => {
   const { data: caught } = useLiveQuery(noticeListQuery());
   const [since, setSince] = useState('');
   const [links, setLinks] = useState<NoticeLink[]>([]);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const { data: synced } = useLiveQuery(syncedSinceQuery(since));
 
   const look = useCallback(() => {
@@ -152,6 +158,8 @@ export const NoticeCatcher = () => {
                 postedAt: notice.postedAt,
               },
               noticeBanks,
+              currencyFor(links, notice.packageName, [], baseCurrency) ??
+                LAST_RESORT_CURRENCY,
             );
 
             const twin = parsed

@@ -7,8 +7,18 @@ export const appFor = (
 ): BankApp | null =>
   apps.find((app) => app.packages.includes(notice.packageName)) ?? null;
 
-const readWith = (notice: Notice, app: BankApp): ParsedNotice | null => {
-  const held = readNotice(notice.title, notice.text, app.defaultCurrency);
+export const LAST_RESORT_CURRENCY = 'USD';
+
+const readWith = (
+  notice: Notice,
+  app: BankApp,
+  fallback: string,
+): ParsedNotice | null => {
+  const held = readNotice(
+    notice.title,
+    notice.text,
+    app.defaultCurrency ?? fallback,
+  );
   if (!held) return null;
 
   return {
@@ -22,11 +32,12 @@ const readWith = (notice: Notice, app: BankApp): ParsedNotice | null => {
 export const parseNotice = (
   notice: Notice,
   apps: readonly BankApp[],
+  fallback: string = LAST_RESORT_CURRENCY,
 ): ParsedNotice | null => {
   const app = appFor(notice, apps);
-  if (app) return readWith(notice, app);
+  if (app) return readWith(notice, app, fallback);
 
   const generic = apps.find((one) => one.packages.length === 0);
 
-  return generic ? readWith(notice, generic) : null;
+  return generic ? readWith(notice, generic, fallback) : null;
 };

@@ -1,7 +1,10 @@
 import { collectNotices, noticeLinks } from './catcher';
-import { accountFor } from './links';
+import { accountFor, currencyFor } from './links';
 import { twinOf, TWIN_WINDOW_MS } from './twin';
-import { parseNotice } from '@/lib/providers/notices/parse';
+import {
+  LAST_RESORT_CURRENCY,
+  parseNotice,
+} from '@/lib/providers/notices/parse';
 import { noticeBanks } from '@/lib/providers/notices/banks';
 import { toMicros } from '@/lib/money';
 import { readSetting } from '@/lib/db/repositories/settings';
@@ -52,6 +55,8 @@ export const draftFromNotices = async (now: Date): Promise<number> => {
         postedAt: row.postedAt,
       },
       noticeBanks,
+      currencyFor(links, row.packageName, accounts, baseCurrency) ??
+        LAST_RESORT_CURRENCY,
     );
 
     if (!parsed) continue;

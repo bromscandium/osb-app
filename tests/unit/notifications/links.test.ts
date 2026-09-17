@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 
 import {
   accountFor,
+  currencyFor,
   readLinks,
   withLink,
   withoutLink,
@@ -78,5 +79,44 @@ describe('keeping the links', () => {
 
     expect(held).toHaveLength(2);
     expect(accountFor(held, mono, '1234')).toBe('the-black-card');
+  });
+});
+
+describe('the currency a worldwide app falls back to', () => {
+  const accounts = [
+    { id: 'usd', currency: 'USD' },
+    { id: 'eur', currency: 'EUR' },
+  ];
+
+  it('takes it from the account the app is linked to', () => {
+    const links = [
+      {
+        packageName: 'com.google.android.apps.walletnfcrel',
+        card: null,
+        accountId: 'eur',
+      },
+    ];
+
+    expect(
+      currencyFor(
+        links,
+        'com.google.android.apps.walletnfcrel',
+        accounts,
+        'UAH',
+      ),
+    ).toBe('EUR');
+  });
+
+  it('falls back to the base currency when the links disagree', () => {
+    const links = [
+      { packageName: 'com.pay', card: '1111', accountId: 'usd' },
+      { packageName: 'com.pay', card: '2222', accountId: 'eur' },
+    ];
+
+    expect(currencyFor(links, 'com.pay', accounts, 'UAH')).toBe('UAH');
+  });
+
+  it('holds nothing when there is no account and no base currency', () => {
+    expect(currencyFor([], 'com.pay', accounts, null)).toBe(null);
   });
 });

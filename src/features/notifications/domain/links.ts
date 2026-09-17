@@ -120,3 +120,20 @@ export const accountFor = (
 
   return found?.accountId ?? null;
 };
+
+export const currencyFor = (
+  links: readonly NoticeLink[],
+  packageName: string,
+  accounts: readonly LinkedAccount[],
+  baseCurrency: string | null,
+): string | null => {
+  const currencyOf = new Map(accounts.map((one) => [one.id, one.currency]));
+
+  const held = linksFor(links, packageName)
+    .map((one) => currencyOf.get(one.accountId))
+    .filter((one): one is string => Boolean(one));
+
+  const only = held.every((one) => one === held[0]) ? held[0] : undefined;
+
+  return only ?? baseCurrency ?? null;
+};

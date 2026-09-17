@@ -20,7 +20,7 @@ export interface Reading {
 export interface BankApp {
   institutionId: string;
   packages: readonly string[];
-  defaultCurrency: string;
+  defaultCurrency: string | null;
 }
 
 export interface ParsedNotice extends Reading {
