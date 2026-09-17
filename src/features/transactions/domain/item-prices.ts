@@ -25,3 +25,19 @@ export const pricesAsMicros = (prices: readonly string[]): (number | null)[] =>
 
     return Number.isFinite(amount) && amount > 0 ? toMicros(amount) : null;
   });
+
+export const pricesReshaped = (
+  prices: readonly string[],
+  at: number,
+  count: number,
+): string[] => {
+  const held = [...prices];
+
+  while (held.length <= at) held.push('');
+
+  const grown = Array.from({ length: count }, (_, index) =>
+    index === 0 ? (held[at] ?? '') : '',
+  );
+
+  return [...held.slice(0, at), ...grown, ...held.slice(at + 1)];
+};

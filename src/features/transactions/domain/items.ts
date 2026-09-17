@@ -2,6 +2,9 @@ const SEPARATOR = ', ';
 
 const pieces = (value: string): string[] => value.split(',');
 
+export const safeName = (value: string): string =>
+  value.replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+
 export const itemsIn = (value: string): string[] =>
   pieces(value)
     .slice(0, -1)
@@ -47,3 +50,6 @@ export const itemDropped = (value: string, at: number): string =>
 
 export const tidyItems = (value: string): string =>
   allItemsIn(value).join(SEPARATOR);
+
+export const piecesWritten = (text: string): number =>
+  text.split(',').filter((one) => one.trim().length > 0).length;

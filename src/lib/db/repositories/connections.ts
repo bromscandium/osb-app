@@ -28,6 +28,7 @@ import { resolveItem, setTransactionItems } from './items';
 import { mccNames } from '@/lib/providers/mcc';
 import type { CategoryKind } from '@/lib/db/schema/categories';
 import { TWIN_WINDOW_MS } from '@/features/notifications/domain/twin';
+import { safeName } from '@/features/transactions/domain/items';
 
 export const connectionListQuery = () =>
   db
@@ -390,7 +391,8 @@ export const recordExternal = async (
     }
 
     const kind = entry.amount < 0 ? ('expense' as const) : ('income' as const);
-    const named = entry.merchant ?? entry.description;
+    const plain = entry.merchant ?? entry.description;
+    const named = plain ? safeName(plain) || null : null;
     const itemId = named ? await resolveItem(named) : null;
 
     const values = {

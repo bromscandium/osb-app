@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import type { EntryReply } from '@/features/ai/domain/entry';
+import { safeName } from '@/features/transactions/domain/items';
 import { nowIso } from '@/lib/time';
 
 export const receiptSystem = (): string =>
@@ -75,7 +76,7 @@ export const fromReceipt = (receipt: Receipt): EntryReply => ({
   type: 'expense',
   amount: receipt.total ?? 0,
   currency: receipt.currency ?? '',
-  payee: receipt.items.map((one) => one.name).join(', '),
+  payee: receipt.items.map((one) => safeName(one.name)).join(', '),
   itemPrices: receipt.items.map((one) =>
     one.amount === null ? '' : String(one.amount),
   ),

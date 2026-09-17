@@ -1,4 +1,5 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
+import { safeName } from '@/features/transactions/domain/items';
 
 export interface NamedThing {
   id: string;
@@ -101,6 +102,9 @@ export const stripFence = (text: string): string => {
   return opens !== -1 && closes > opens ? body.slice(opens, closes + 1) : body;
 };
 
+const named = (value: string | null): string | null =>
+  value === null ? null : safeName(value) || null;
+
 const asText = (value: unknown): string | null =>
   typeof value === 'string' && value.trim().length > 0 ? value.trim() : null;
 
@@ -181,7 +185,7 @@ export const readEntryReply = (
     type: entryType(row.type, counterAccountId),
     amount,
     currency: /^[A-Z]{3}$/.test(currency) ? currency : context.baseCurrency,
-    payee: asText(row.payee) ?? asText(row.note),
+    payee: named(asText(row.payee) ?? asText(row.note)),
     note: asText(row.payee) === null ? null : asText(row.note),
     occurredAt: Number.isFinite(parsed)
       ? new Date(parsed).toISOString()

@@ -18,9 +18,10 @@ import {
   itemChanged,
   itemDropped,
   itemsIn,
+  piecesWritten,
   typingIn,
 } from '../domain/items';
-import { priceDropped, pricedAt } from '../domain/item-prices';
+import { priceDropped, pricedAt, pricesReshaped } from '../domain/item-prices';
 import type { Suggestion } from '../domain/suggestions';
 
 const SUGGESTION_BOX_HEIGHT = 200;
@@ -155,7 +156,10 @@ export const TransactionItemField = ({
                   ? { borderColor: theme.primary }
                   : undefined
               }
-              onChangeText={(text) => onChange(itemChanged(value, at, text))}
+              onChangeText={(text) => {
+                onChange(itemChanged(value, at, text));
+                onPrices(pricesReshaped(prices, at, piecesWritten(text)));
+              }}
               onBlur={onBlur}
             />
           </View>

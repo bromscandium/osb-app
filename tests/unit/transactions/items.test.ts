@@ -7,9 +7,11 @@ import {
   itemChanged,
   itemDropped,
   itemsIn,
+  safeName,
   tidyItems,
   typingIn,
 } from '@/features/transactions/domain/items';
+import { pricesReshaped } from '@/features/transactions/domain/item-prices';
 
 describe('a purchase written as one line', () => {
   it('shows everything before the last comma as settled items', () => {
@@ -103,5 +105,33 @@ describe('a line on its way into the ledger', () => {
   it('leaves a clean line exactly as it was', () => {
     expect(tidyItems('water, coffee')).toBe('water, coffee');
     expect(tidyItems('')).toBe('');
+  });
+});
+
+describe('a name that carries a comma', () => {
+  it('is folded into one piece before it joins the line', () => {
+    expect(safeName('Milk, 1L')).toBe('Milk 1L');
+    expect(safeName('  SILPO,  Kyiv ')).toBe('SILPO Kyiv');
+    expect(allItemsIn([safeName('Milk, 1L'), 'Bread'].join(', '))).toEqual([
+      'Milk 1L',
+      'Bread',
+    ]);
+  });
+});
+
+describe('prices when a row is retyped', () => {
+  it('follow the item they belong to', () => {
+    expect(pricesReshaped(['1.50', '2.50', ''], 0, 0)).toEqual(['2.50', '']);
+    expect(pricesReshaped(['1.50', '2.50', ''], 0, 1)).toEqual([
+      '1.50',
+      '2.50',
+      '',
+    ]);
+    expect(pricesReshaped(['1.50', '2.50', ''], 0, 2)).toEqual([
+      '1.50',
+      '',
+      '2.50',
+      '',
+    ]);
   });
 });
