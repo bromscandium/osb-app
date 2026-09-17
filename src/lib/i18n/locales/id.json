@@ -79,15 +79,6 @@
     "currency": "Mata uang",
     "search": "Cari transaksi",
     "filters": "Filter",
-    "sort": "Urutan",
-    "sortBy": {
-      "date": "Tanggal",
-      "amount": "Jumlah"
-    },
-    "sortDirection": {
-      "asc": "Menaik",
-      "desc": "Menurun"
-    },
     "reset": "Setel ulang",
     "apply": "Terapkan",
     "noMatches": "Tidak ada yang cocok",
@@ -1058,7 +1049,8 @@
     "orderLeast": "Paling jarang",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Setidaknya sebanyak ini"
+    "atLeast": "Setidaknya sebanyak ini",
+    "sort": "Urutan"
   },
   "recurring": {
     "new": "Jadwal baru",

@@ -171,20 +171,12 @@ describe('applyFilter', () => {
     ]);
   });
 
-  it('sorts by date ascending', () => {
-    expect(
-      applyFilter(rows, { ...emptyFilter(), sortDirection: 'asc' }).map(
-        (r) => r.id,
-      ),
-    ).toEqual(['a', 'c', 'b']);
-  });
-
-  it('sorts by amount, remembering expenses are negative', () => {
-    expect(
-      applyFilter(rows, { ...emptyFilter(), sortField: 'amount' }).map(
-        (r) => r.id,
-      ),
-    ).toEqual(['a', 'c', 'b']);
+  it('puts the newest first, with nothing to choose', () => {
+    expect(applyFilter(rows, emptyFilter()).map((r) => r.id)).toEqual([
+      'b',
+      'c',
+      'a',
+    ]);
   });
 
   it('does not mutate the input', () => {

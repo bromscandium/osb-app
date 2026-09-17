@@ -79,15 +79,6 @@
     "currency": "Moneda",
     "search": "Buscar movimientos",
     "filters": "Filtros",
-    "sort": "Orden",
-    "sortBy": {
-      "date": "Fecha",
-      "amount": "Importe"
-    },
-    "sortDirection": {
-      "asc": "Ascendente",
-      "desc": "Descendente"
-    },
     "reset": "Restablecer",
     "apply": "Aplicar",
     "noMatches": "Nada coincide",
@@ -1082,7 +1073,8 @@
     "orderLeast": "Menos usados",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Al menos esta cantidad"
+    "atLeast": "Al menos esta cantidad",
+    "sort": "Orden"
   },
   "recurring": {
     "new": "Nueva programación",

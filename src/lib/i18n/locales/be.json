@@ -79,15 +79,6 @@
     "currency": "Валюта",
     "search": "Пошук транзакцый",
     "filters": "Фільтры",
-    "sort": "Сартаванне",
-    "sortBy": {
-      "date": "Дата",
-      "amount": "Сума"
-    },
-    "sortDirection": {
-      "asc": "Па нарастанні",
-      "desc": "Па спаданні"
-    },
     "reset": "Скінуць",
     "apply": "Ужыць",
     "noMatches": "Нічога не супадае",
@@ -1094,7 +1085,8 @@
     "orderLeast": "Найрэдкія",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Не менш чым"
+    "atLeast": "Не менш чым",
+    "sort": "Сартаванне"
   },
   "recurring": {
     "new": "Новы расклад",

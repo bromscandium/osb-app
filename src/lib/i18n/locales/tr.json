@@ -79,15 +79,6 @@
     "currency": "Para birimi",
     "search": "İşlemlerde ara",
     "filters": "Filtreler",
-    "sort": "Sıralama",
-    "sortBy": {
-      "date": "Tarih",
-      "amount": "Tutar"
-    },
-    "sortDirection": {
-      "asc": "Artan",
-      "desc": "Azalan"
-    },
     "reset": "Sıfırla",
     "apply": "Uygula",
     "noMatches": "Eşleşen bir şey yok",
@@ -1070,7 +1061,8 @@
     "orderLeast": "En az kullanılan",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "En az bu kadar"
+    "atLeast": "En az bu kadar",
+    "sort": "Sıralama"
   },
   "recurring": {
     "new": "Yeni program",

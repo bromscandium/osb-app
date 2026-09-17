@@ -121,14 +121,7 @@ export interface Page {
   offset?: number;
 }
 
-const orderFor = (filter: TransactionFilter) => {
-  const column =
-    filter.sortField === 'amount'
-      ? transactions.amount
-      : transactions.occurredAt;
-
-  return filter.sortDirection === 'asc' ? asc(column) : desc(column);
-};
+const orderFor = () => desc(transactions.occurredAt);
 
 export const transactionPageQuery = ({ filter, limit, offset = 0 }: Page) =>
   db
@@ -137,7 +130,7 @@ export const transactionPageQuery = ({ filter, limit, offset = 0 }: Page) =>
     .leftJoin(accounts, ON_ACCOUNT)
     .leftJoin(categories, ON_CATEGORY)
     .where(filterWhere(filter))
-    .orderBy(orderFor(filter))
+    .orderBy(orderFor())
     .limit(limit)
     .offset(offset);
 

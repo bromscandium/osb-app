@@ -5,12 +5,6 @@ import type {
 import { resolvePeriod, type DatePeriod, type DateRange } from './period';
 import type { TransactionRow } from './grouping';
 
-export const sortFields = ['date', 'amount'] as const;
-export type SortField = (typeof sortFields)[number];
-
-export const sortDirections = ['desc', 'asc'] as const;
-export type SortDirection = (typeof sortDirections)[number];
-
 export interface TransactionFilter {
   query: string;
   types: TransactionType[];
@@ -24,8 +18,6 @@ export interface TransactionFilter {
 
   minAmount: number | null;
   maxAmount: number | null;
-  sortField: SortField;
-  sortDirection: SortDirection;
 }
 
 export const emptyFilter = (): TransactionFilter => ({
@@ -40,8 +32,6 @@ export const emptyFilter = (): TransactionFilter => ({
   custom: { from: null, to: null },
   minAmount: null,
   maxAmount: null,
-  sortField: 'date',
-  sortDirection: 'desc',
 });
 
 export interface SearchableRow extends TransactionRow {
@@ -154,14 +144,8 @@ export const matchesFilter = (
   return matchesQuery(row, filter.query, prepared?.words);
 };
 
-const compare = (
-  a: SearchableRow,
-  b: SearchableRow,
-  field: SortField,
-): number =>
-  field === 'amount'
-    ? a.amount - b.amount
-    : a.occurredAt.localeCompare(b.occurredAt);
+const newestFirst = (a: SearchableRow, b: SearchableRow): number =>
+  b.occurredAt.localeCompare(a.occurredAt);
 
 export const applyFilter = (
   rows: readonly SearchableRow[],
@@ -174,9 +158,8 @@ export const applyFilter = (
   const matched = rows.filter((row) =>
     matchesFilter(row, filter, today, { words, range }),
   );
-  const direction = filter.sortDirection === 'asc' ? 1 : -1;
 
-  return matched.sort((a, b) => compare(a, b, filter.sortField) * direction);
+  return matched.sort(newestFirst);
 };
 
 export const searchesByName = (filter: TransactionFilter): boolean =>

@@ -79,15 +79,6 @@
     "currency": "Měna",
     "search": "Hledat transakce",
     "filters": "Filtry",
-    "sort": "Řazení",
-    "sortBy": {
-      "date": "Datum",
-      "amount": "Částka"
-    },
-    "sortDirection": {
-      "asc": "Vzestupně",
-      "desc": "Sestupně"
-    },
     "reset": "Vymazat",
     "apply": "Použít",
     "noMatches": "Nic neodpovídá",
@@ -1094,7 +1085,8 @@
     "orderLeast": "Nejméně časté",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Alespoň tolik"
+    "atLeast": "Alespoň tolik",
+    "sort": "Řazení"
   },
   "recurring": {
     "new": "Nový rozvrh",

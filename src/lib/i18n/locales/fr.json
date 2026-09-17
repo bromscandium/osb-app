@@ -79,15 +79,6 @@
     "currency": "Devise",
     "search": "Rechercher des opérations",
     "filters": "Filtres",
-    "sort": "Tri",
-    "sortBy": {
-      "date": "Date",
-      "amount": "Montant"
-    },
-    "sortDirection": {
-      "asc": "Croissant",
-      "desc": "Décroissant"
-    },
     "reset": "Réinitialiser",
     "apply": "Appliquer",
     "noMatches": "Rien ne correspond",
@@ -1082,7 +1073,8 @@
     "orderLeast": "Les moins utilisés",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Au moins autant"
+    "atLeast": "Au moins autant",
+    "sort": "Tri"
   },
   "recurring": {
     "new": "Nouvelle planification",

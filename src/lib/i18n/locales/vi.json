@@ -79,15 +79,6 @@
     "currency": "Tiền tệ",
     "search": "Tìm giao dịch",
     "filters": "Bộ lọc",
-    "sort": "Sắp xếp",
-    "sortBy": {
-      "date": "Ngày",
-      "amount": "Số tiền"
-    },
-    "sortDirection": {
-      "asc": "Tăng dần",
-      "desc": "Giảm dần"
-    },
     "reset": "Đặt lại",
     "apply": "Áp dụng",
     "noMatches": "Không có gì khớp",
@@ -1058,7 +1049,8 @@
     "orderLeast": "Dùng ít nhất",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Ít nhất bấy nhiêu"
+    "atLeast": "Ít nhất bấy nhiêu",
+    "sort": "Sắp xếp"
   },
   "recurring": {
     "new": "Lịch mới",

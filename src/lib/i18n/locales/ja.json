@@ -79,15 +79,6 @@
     "currency": "通貨",
     "search": "取引を検索",
     "filters": "絞り込み",
-    "sort": "並び順",
-    "sortBy": {
-      "date": "日付",
-      "amount": "金額"
-    },
-    "sortDirection": {
-      "asc": "昇順",
-      "desc": "降順"
-    },
     "reset": "リセット",
     "apply": "適用",
     "noMatches": "一致するものがありません",
@@ -1058,7 +1049,8 @@
     "orderLeast": "あまり使わない順",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "最低件数"
+    "atLeast": "最低件数",
+    "sort": "並び順"
   },
   "recurring": {
     "new": "新しい予定",

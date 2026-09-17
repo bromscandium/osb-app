@@ -8,15 +8,12 @@ import { ChipGroup } from '@/components/choice/ChipGroup';
 import { AmountBoundField } from './AmountBoundField';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { transactionStatuses, transactionTypes } from '@/lib/db';
 import {
   activeFilterCount,
   emptyFilter,
-  sortDirections,
-  sortFields,
   toggle,
   type TransactionFilter,
 } from '../domain/filter';
@@ -61,30 +58,6 @@ export const TransactionFilterSheet = ({
         keyboardShouldPersistTaps="handled"
       >
         <View className="gap-6">
-          <Stack gap="inline">
-            <Text variant="label" tone="muted">
-              {t('transactions.sort')}
-            </Text>
-            <Segmented
-              value={filter.sortField}
-              onChange={(sortField) => onChange({ ...filter, sortField })}
-              options={sortFields.map((field) => ({
-                value: field,
-                label: t(`transactions.sortBy.${field}`),
-              }))}
-            />
-            <Segmented
-              value={filter.sortDirection}
-              onChange={(sortDirection) =>
-                onChange({ ...filter, sortDirection })
-              }
-              options={sortDirections.map((direction) => ({
-                value: direction,
-                label: t(`transactions.sortDirection.${direction}`),
-              }))}
-            />
-          </Stack>
-
           <ChipGroup
             title={t('transactions.period')}
             options={datePeriods

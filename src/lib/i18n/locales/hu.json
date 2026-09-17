@@ -79,15 +79,6 @@
     "currency": "Pénznem",
     "search": "Tételek keresése",
     "filters": "Szűrők",
-    "sort": "Rendezés",
-    "sortBy": {
-      "date": "Dátum",
-      "amount": "Összeg"
-    },
-    "sortDirection": {
-      "asc": "Növekvő",
-      "desc": "Csökkenő"
-    },
     "reset": "Alaphelyzet",
     "apply": "Alkalmaz",
     "noMatches": "Semmi sem illik rá",
@@ -1070,7 +1061,8 @@
     "orderLeast": "Legritkább",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Legalább ennyi"
+    "atLeast": "Legalább ennyi",
+    "sort": "Rendezés"
   },
   "recurring": {
     "new": "Új ütemezés",

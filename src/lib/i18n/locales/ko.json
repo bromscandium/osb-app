@@ -79,15 +79,6 @@
     "currency": "통화",
     "search": "거래 검색",
     "filters": "필터",
-    "sort": "정렬",
-    "sortBy": {
-      "date": "날짜",
-      "amount": "금액"
-    },
-    "sortDirection": {
-      "asc": "오름차순",
-      "desc": "내림차순"
-    },
     "reset": "초기화",
     "apply": "적용",
     "noMatches": "맞는 것이 없습니다",
@@ -1058,7 +1049,8 @@
     "orderLeast": "적게 쓴 순",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "최소 건수"
+    "atLeast": "최소 건수",
+    "sort": "정렬"
   },
   "recurring": {
     "new": "새 일정",

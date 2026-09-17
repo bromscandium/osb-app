@@ -79,15 +79,6 @@
     "currency": "मुद्रा",
     "search": "लेन-देन खोजें",
     "filters": "फ़िल्टर",
-    "sort": "क्रम",
-    "sortBy": {
-      "date": "तारीख",
-      "amount": "रकम"
-    },
-    "sortDirection": {
-      "asc": "बढ़ते क्रम में",
-      "desc": "घटते क्रम में"
-    },
     "reset": "रीसेट",
     "apply": "लागू करें",
     "noMatches": "कुछ मेल नहीं खाता",
@@ -1070,7 +1061,8 @@
     "orderLeast": "सबसे कम प्रयुक्त",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "कम से कम इतने"
+    "atLeast": "कम से कम इतने",
+    "sort": "क्रम"
   },
   "recurring": {
     "new": "नई अनुसूची",

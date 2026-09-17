@@ -79,15 +79,6 @@
     "currency": "Moeda",
     "search": "Procurar movimentos",
     "filters": "Filtros",
-    "sort": "Ordenação",
-    "sortBy": {
-      "date": "Data",
-      "amount": "Valor"
-    },
-    "sortDirection": {
-      "asc": "Crescente",
-      "desc": "Decrescente"
-    },
     "reset": "Repor",
     "apply": "Aplicar",
     "noMatches": "Nada corresponde",
@@ -1082,7 +1073,8 @@
     "orderLeast": "Menos usados",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Pelo menos esta quantidade"
+    "atLeast": "Pelo menos esta quantidade",
+    "sort": "Ordenação"
   },
   "recurring": {
     "new": "Novo agendamento",

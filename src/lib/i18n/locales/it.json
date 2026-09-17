@@ -79,15 +79,6 @@
     "currency": "Valuta",
     "search": "Cerca movimenti",
     "filters": "Filtri",
-    "sort": "Ordine",
-    "sortBy": {
-      "date": "Data",
-      "amount": "Importo"
-    },
-    "sortDirection": {
-      "asc": "Crescente",
-      "desc": "Decrescente"
-    },
     "reset": "Reimposta",
     "apply": "Applica",
     "noMatches": "Nessuna corrispondenza",
@@ -1082,7 +1073,8 @@
     "orderLeast": "Meno usati",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Almeno questo numero"
+    "atLeast": "Almeno questo numero",
+    "sort": "Ordine"
   },
   "recurring": {
     "new": "Nuova pianificazione",

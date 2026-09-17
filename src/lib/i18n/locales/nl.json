@@ -79,15 +79,6 @@
     "currency": "Valuta",
     "search": "Boekingen zoeken",
     "filters": "Filters",
-    "sort": "Sortering",
-    "sortBy": {
-      "date": "Datum",
-      "amount": "Bedrag"
-    },
-    "sortDirection": {
-      "asc": "Oplopend",
-      "desc": "Aflopend"
-    },
     "reset": "Herstellen",
     "apply": "Toepassen",
     "noMatches": "Niets komt overeen",
@@ -1070,7 +1061,8 @@
     "orderLeast": "Minst gebruikt",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Minstens zoveel"
+    "atLeast": "Minstens zoveel",
+    "sort": "Sortering"
   },
   "recurring": {
     "new": "Nieuw schema",

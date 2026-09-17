@@ -79,15 +79,6 @@
     "currency": "Mena",
     "search": "Hľadať transakcie",
     "filters": "Filtre",
-    "sort": "Zoradenie",
-    "sortBy": {
-      "date": "Dátum",
-      "amount": "Suma"
-    },
-    "sortDirection": {
-      "asc": "Vzostupne",
-      "desc": "Zostupne"
-    },
     "reset": "Vymazať",
     "apply": "Použiť",
     "noMatches": "Nič nezodpovedá",
@@ -1094,7 +1085,8 @@
     "orderLeast": "Najmenej časté",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Aspoň tolko"
+    "atLeast": "Aspoň tolko",
+    "sort": "Zoradenie"
   },
   "recurring": {
     "new": "Nový rozvrh",

@@ -79,15 +79,6 @@
     "currency": "Валюта",
     "search": "Пошук транзакцій",
     "filters": "Фільтри",
-    "sort": "Сортування",
-    "sortBy": {
-      "date": "Дата",
-      "amount": "Сума"
-    },
-    "sortDirection": {
-      "asc": "Зростання",
-      "desc": "Спадання"
-    },
     "reset": "Скинути",
     "apply": "Застосувати",
     "noMatches": "Нічого не знайдено",
@@ -1094,7 +1085,8 @@
     "orderLeast": "Найрідші",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Не менше ніж"
+    "atLeast": "Не менше ніж",
+    "sort": "Сортування"
   },
   "recurring": {
     "new": "Новий графік",

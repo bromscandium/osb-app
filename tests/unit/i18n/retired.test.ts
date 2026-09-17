@@ -54,6 +54,9 @@ const RETIRED = [
   'about.donateNone',
   'appearance.moveUp',
   'appearance.moveDown',
+  'transactions.sort',
+  'transactions.sortBy',
+  'transactions.sortDirection',
 ];
 
 describe('strings whose screens are gone', () => {

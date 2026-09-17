@@ -56,7 +56,7 @@ export const ItemFilterSheet = ({
         <View className="gap-6">
           <Stack gap="inline">
             <Text variant="label" tone="muted">
-              {t('transactions.sort')}
+              {t('items.sort')}
             </Text>
             <Segmented
               value={filter.order}

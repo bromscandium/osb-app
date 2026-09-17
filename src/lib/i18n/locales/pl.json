@@ -79,15 +79,6 @@
     "currency": "Waluta",
     "search": "Szukaj transakcji",
     "filters": "Filtry",
-    "sort": "Sortowanie",
-    "sortBy": {
-      "date": "Data",
-      "amount": "Kwota"
-    },
-    "sortDirection": {
-      "asc": "Rosnąco",
-      "desc": "Malejąco"
-    },
     "reset": "Wyczyść",
     "apply": "Zastosuj",
     "noMatches": "Nic nie pasuje",
@@ -1094,7 +1085,8 @@
     "orderLeast": "Najrzadsze",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Nie mniej niż"
+    "atLeast": "Nie mniej niż",
+    "sort": "Sortowanie"
   },
   "recurring": {
     "new": "Nowy harmonogram",

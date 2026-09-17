@@ -79,15 +79,6 @@
     "currency": "Monedă",
     "search": "Caută tranzacții",
     "filters": "Filtre",
-    "sort": "Sortare",
-    "sortBy": {
-      "date": "Dată",
-      "amount": "Sumă"
-    },
-    "sortDirection": {
-      "asc": "Crescător",
-      "desc": "Descrescător"
-    },
     "reset": "Resetează",
     "apply": "Aplică",
     "noMatches": "Nimic nu se potrivește",
@@ -1082,7 +1073,8 @@
     "orderLeast": "Cele mai puțin folosite",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Cel puțin atâtea"
+    "atLeast": "Cel puțin atâtea",
+    "sort": "Sortare"
   },
   "recurring": {
     "new": "Programare nouă",

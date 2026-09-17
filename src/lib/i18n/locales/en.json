@@ -79,15 +79,6 @@
     "currency": "Currency",
     "search": "Search transactions",
     "filters": "Filters",
-    "sort": "Sort",
-    "sortBy": {
-      "date": "Date",
-      "amount": "Amount"
-    },
-    "sortDirection": {
-      "asc": "Ascending",
-      "desc": "Descending"
-    },
     "reset": "Reset",
     "apply": "Apply",
     "noMatches": "Nothing matches",
@@ -1070,7 +1061,8 @@
     "orderLeast": "Least used",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "At least this many"
+    "atLeast": "At least this many",
+    "sort": "Sort"
   },
   "recurring": {
     "new": "New schedule",

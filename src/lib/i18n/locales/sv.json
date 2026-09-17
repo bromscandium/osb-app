@@ -79,15 +79,6 @@
     "currency": "Valuta",
     "search": "Sök transaktioner",
     "filters": "Filter",
-    "sort": "Sortering",
-    "sortBy": {
-      "date": "Datum",
-      "amount": "Belopp"
-    },
-    "sortDirection": {
-      "asc": "Stigande",
-      "desc": "Fallande"
-    },
     "reset": "Återställ",
     "apply": "Använd",
     "noMatches": "Inget matchar",
@@ -1070,7 +1061,8 @@
     "orderLeast": "Ovanligast",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Minst så många"
+    "atLeast": "Minst så många",
+    "sort": "Sortering"
   },
   "recurring": {
     "new": "Nytt schema",

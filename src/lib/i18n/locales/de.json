@@ -79,15 +79,6 @@
     "currency": "Währung",
     "search": "Buchungen durchsuchen",
     "filters": "Filter",
-    "sort": "Sortierung",
-    "sortBy": {
-      "date": "Datum",
-      "amount": "Betrag"
-    },
-    "sortDirection": {
-      "asc": "Aufsteigend",
-      "desc": "Absteigend"
-    },
     "reset": "Zurücksetzen",
     "apply": "Anwenden",
     "noMatches": "Nichts passt dazu",
@@ -1070,7 +1061,8 @@
     "orderLeast": "Seltenste",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Mindestens so viele"
+    "atLeast": "Mindestens so viele",
+    "sort": "Sortierung"
   },
   "recurring": {
     "new": "Neuer Zeitplan",
