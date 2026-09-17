@@ -405,11 +405,14 @@ export const TransactionForm = ({
     onSaved?.();
   };
 
-  onDirtyChange?.(
+  const dirty =
     !sameValues(form, pristine.form) ||
-      split !== pristine.split ||
-      (split && !sameParts(parts, pristine.parts)),
-  );
+    split !== pristine.split ||
+    (split && !sameParts(parts, pristine.parts));
+
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
 
   bindSubmit?.(submit);
 
