@@ -1,10 +1,9 @@
 import { useState } from 'react';
+import { SlideTabs } from '@/components/choice/SlideTabs';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
-import { Segmented } from '@/components/choice/Segmented';
-import { TabPager } from '@/components/choice/TabPager';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { Overlay } from '@/components/overlays/Overlay';
@@ -48,16 +47,6 @@ const ApiKeysScreen = () => {
           onPress={() => setExplaining(true)}
         />
       }
-      headerBelow={
-        <Segmented
-          value={tab}
-          onChange={setTab}
-          options={keyTabs.map((value) => ({
-            value,
-            label: t(TAB_TITLES[value]),
-          }))}
-        />
-      }
     >
       <Overlay visible={explaining} onClose={() => setExplaining(false)}>
         <Stack gap="inline">
@@ -66,7 +55,14 @@ const ApiKeysScreen = () => {
         </Stack>
       </Overlay>
 
-      <TabPager index={keyTabs.indexOf(tab)}>
+      <SlideTabs
+        value={tab}
+        onChange={setTab}
+        tabs={keyTabs.map((value) => ({
+          value,
+          label: t(TAB_TITLES[value]),
+        }))}
+      >
         {keyTabs.map((value) =>
           value === 'banking' ? (
             <ScrollArea key={value} contentContainerClassName={LAYOUT.screen}>
@@ -99,7 +95,7 @@ const ApiKeysScreen = () => {
             </View>
           ),
         )}
-      </TabPager>
+      </SlideTabs>
 
       <View className={`pb-3 ${LAYOUT.screenX}`}>
         <VaultPanel />

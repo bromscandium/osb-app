@@ -1,4 +1,5 @@
 import { useLiveQuery } from '@/lib/db/live';
+import { SlideTabs } from '@/components/choice/SlideTabs';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,8 +8,6 @@ import { CategoryTreeRow } from '../components/CategoryTreeRow';
 import { View } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
-import { Segmented } from '@/components/choice/Segmented';
-import { TabPager } from '@/components/choice/TabPager';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
@@ -66,29 +65,25 @@ const CategoriesScreen = () => {
         />
       }
       headerBelow={
-        <View className="gap-3">
-          <SearchBar
-            inline
-            value={query}
-            placeholder={t('common.search')}
-            clearLabel={t('common.close')}
-            createLabel={t('categories.new')}
-            onChange={setQuery}
-            onCreate={() => router.push('/category/new')}
-          />
-
-          <Segmented
-            value={kind}
-            onChange={setKind}
-            options={categoryKinds.map((value) => ({
-              value,
-              label: t(`categories.kinds.${value}`),
-            }))}
-          />
-        </View>
+        <SearchBar
+          inline
+          value={query}
+          placeholder={t('common.search')}
+          clearLabel={t('common.close')}
+          createLabel={t('categories.new')}
+          onChange={setQuery}
+          onCreate={() => router.push('/category/new')}
+        />
       }
     >
-      <TabPager index={categoryKinds.indexOf(kind)}>
+      <SlideTabs
+        value={kind}
+        onChange={setKind}
+        tabs={categoryKinds.map((value) => ({
+          value,
+          label: t(`categories.kinds.${value}`),
+        }))}
+      >
         {byKind.map((sections, index) => (
           <View key={categoryKinds[index]} className="flex-1">
             {sections.length === 0 ? (
@@ -135,7 +130,7 @@ const CategoriesScreen = () => {
             )}
           </View>
         ))}
-      </TabPager>
+      </SlideTabs>
     </DrawerScreen>
   );
 };
