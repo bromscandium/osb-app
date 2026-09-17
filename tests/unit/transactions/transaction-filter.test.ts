@@ -98,11 +98,20 @@ describe('matchesFilter', () => {
     ).toBe(false);
   });
 
-  it('filters by tag', () => {
+  it('filters by tag when the row knows which tags it carries', () => {
     expect(
-      matchesFilter(row({ tagNames: ['work'] }), { ...base, tagIds: ['work'] }),
+      matchesFilter(row({ tagIds: ['tag-work'] }), {
+        ...base,
+        tagIds: ['tag-work'],
+      }),
     ).toBe(true);
-    expect(matchesFilter(row(), { ...base, tagIds: ['work'] })).toBe(false);
+    expect(
+      matchesFilter(row({ tagIds: [] }), { ...base, tagIds: ['tag-work'] }),
+    ).toBe(false);
+  });
+
+  it('leaves a row alone when it carries no tag of its own', () => {
+    expect(matchesFilter(row(), { ...base, tagIds: ['tag-work'] })).toBe(true);
   });
 
   it('filters by a custom date range, inclusive of the bounds', () => {

@@ -1,4 +1,4 @@
-import type { SQL } from 'drizzle-orm';
+import { and, eq, inArray, sql, type SQL } from 'drizzle-orm';
 
 import {
   every,
@@ -10,7 +10,7 @@ import {
 import { accounts } from '@/lib/db/schema/accounts';
 import { categories } from '@/lib/db/schema/categories';
 import { items } from '@/lib/db/schema/items';
-import { transactions } from '@/lib/db/schema/transactions';
+import { transactionTags, transactions } from '@/lib/db/schema/transactions';
 import { toMicros } from '@/lib/money';
 import type { TransactionFilter } from './filter';
 import { resolvePeriod } from './period';
@@ -21,6 +21,14 @@ const SEARCHED = [
   accounts.name,
   transactions.note,
 ];
+
+const taggedWith = (tagIds: readonly string[]): SQL | undefined =>
+  tagIds.length === 0
+    ? undefined
+    : sql`exists (select 1 from ${transactionTags} where ${and(
+        eq(transactionTags.transactionId, transactions.id),
+        inArray(transactionTags.tagId, [...tagIds]),
+      )})`;
 
 export const filterConditions = (
   filter: TransactionFilter,
@@ -40,6 +48,7 @@ export const filterConditions = (
       filter.minAmount === null ? null : Number(toMicros(filter.minAmount)),
       filter.maxAmount === null ? null : Number(toMicros(filter.maxAmount)),
     ),
+    taggedWith(filter.tagIds),
     ...search(SEARCHED, filter.query),
   ];
 

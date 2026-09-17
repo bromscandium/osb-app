@@ -7,12 +7,14 @@ import { categoryOptions as toCategoryOptions } from '@/features/categories/doma
 import { categoryKinds } from '@/lib/db';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
+import { tagListQuery } from '@/lib/db/repositories/tags';
 
 export const useFilterOptions = () => {
   const { t } = useTranslation();
 
   const { data: accountRows } = useLiveQuery(accountListQuery());
   const { data: categoryRows } = useLiveQuery(categoryListQuery());
+  const { data: tagRows } = useLiveQuery(tagListQuery());
 
   const accounts = useMemo(
     () =>
@@ -38,5 +40,18 @@ export const useFilterOptions = () => {
     [categoryRows, t],
   );
 
-  return { accounts, categoriesByKind };
+  const tags = useMemo(
+    () =>
+      (tagRows ?? [])
+        .filter((tag) => !tag.archived)
+        .map((tag) => ({
+          value: tag.id,
+          label: tag.name,
+          icon: tag.icon ?? undefined,
+          color: tag.color,
+        })),
+    [tagRows],
+  );
+
+  return { accounts, categoriesByKind, tags };
 };

@@ -33,7 +33,7 @@ export const TransactionFilterSheet = ({
   onClose,
 }: Props) => {
   const { t } = useTranslation();
-  const { accounts, categoriesByKind } = useFilterOptions();
+  const { accounts, categoriesByKind, tags } = useFilterOptions();
 
   const count = activeFilterCount(filter);
 
@@ -148,6 +148,18 @@ export const TransactionFilterSheet = ({
               />
             ) : null,
           )}
+
+          {tags.length > 0 ? (
+            <ChipGroup
+              title={t('transactions.tags')}
+              badges
+              options={tags}
+              selected={filter.tagIds}
+              onToggle={(id) =>
+                onChange({ ...filter, tagIds: toggle(filter.tagIds, id) })
+              }
+            />
+          ) : null}
 
           {accounts.length > 0 ? (
             <ChipGroup

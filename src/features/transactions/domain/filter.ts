@@ -39,6 +39,7 @@ export interface SearchableRow extends TransactionRow {
   counterAccountId: string | null;
   categoryId: string | null;
   tagNames: string[];
+  tagIds?: string[];
   status?: TransactionStatus;
 }
 
@@ -127,7 +128,8 @@ export const matchesFilter = (
 
   if (
     filter.tagIds.length > 0 &&
-    !row.tagNames.some((tag) => filter.tagIds.includes(tag))
+    row.tagIds !== undefined &&
+    !row.tagIds.some((id) => filter.tagIds.includes(id))
   ) {
     return false;
   }
