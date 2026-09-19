@@ -186,7 +186,8 @@
     "receiptAsk": "წაიკითხე ეს ქვითარი.",
     "receiptUnread": "ქვითრის წაკითხვა ვერ მოხერხდა",
     "receiptShoot": "ფოტოს გადაღება",
-    "receiptPick": "ფოტოს არჩევა"
+    "receiptPick": "ფოტოს არჩევა",
+    "itemsTotal": "ერთეულების ჯამი"
   },
   "accounts": {
     "title": "ანგარიშები",

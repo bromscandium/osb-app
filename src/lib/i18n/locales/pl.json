@@ -190,7 +190,8 @@
     "receiptAsk": "Odczytaj ten paragon.",
     "receiptUnread": "Nie udało się odczytać paragonu",
     "receiptShoot": "Zrób zdjęcie",
-    "receiptPick": "Wybierz zdjęcie"
+    "receiptPick": "Wybierz zdjęcie",
+    "itemsTotal": "Razem pozycje"
   },
   "accounts": {
     "title": "Konta",

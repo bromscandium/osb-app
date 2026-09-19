@@ -184,7 +184,8 @@
     "receiptAsk": "读取这张小票。",
     "receiptUnread": "无法读取小票",
     "receiptShoot": "拍照",
-    "receiptPick": "选择照片"
+    "receiptPick": "选择照片",
+    "itemsTotal": "项目合计"
   },
   "accounts": {
     "title": "账户",

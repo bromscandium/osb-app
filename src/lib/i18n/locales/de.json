@@ -186,7 +186,8 @@
     "receiptAsk": "Lies diesen Beleg.",
     "receiptUnread": "Beleg konnte nicht gelesen werden",
     "receiptShoot": "Foto aufnehmen",
-    "receiptPick": "Foto auswählen"
+    "receiptPick": "Foto auswählen",
+    "itemsTotal": "Summe der Posten"
   },
   "accounts": {
     "title": "Konten",

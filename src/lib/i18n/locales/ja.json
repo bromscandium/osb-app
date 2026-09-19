@@ -184,7 +184,8 @@
     "receiptAsk": "このレシートを読み取って。",
     "receiptUnread": "レシートを読み取れませんでした",
     "receiptShoot": "写真を撮る",
-    "receiptPick": "写真を選ぶ"
+    "receiptPick": "写真を選ぶ",
+    "itemsTotal": "品目の合計"
   },
   "accounts": {
     "title": "口座",

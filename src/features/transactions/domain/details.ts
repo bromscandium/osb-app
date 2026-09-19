@@ -12,7 +12,6 @@ export interface DetailSource {
   payee: string | null;
   tags: string | null;
   when: string;
-  type: string;
   status: string;
   origin: string | null;
   connection: string | null;
@@ -67,7 +66,6 @@ const SPECS: readonly DetailSpec[] = [
   },
   { id: 'payee', label: 'transactions.item', icon: 'ShoppingBag' },
   { id: 'tags', label: 'transactions.tags', icon: 'Tags' },
-  { id: 'type', label: 'transactions.type.title', icon: 'Receipt' },
   { id: 'recurrence', label: 'transactions.recurrence', icon: 'RefreshCw' },
   { id: 'note', label: 'transactions.note', icon: 'BookOpen' },
   { id: 'when', label: 'transactions.date', icon: 'CalendarDays' },

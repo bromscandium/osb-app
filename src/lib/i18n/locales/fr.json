@@ -188,7 +188,8 @@
     "receiptAsk": "Lis ce reçu.",
     "receiptUnread": "Impossible de lire le reçu",
     "receiptShoot": "Prendre une photo",
-    "receiptPick": "Choisir une photo"
+    "receiptPick": "Choisir une photo",
+    "itemsTotal": "Total des articles"
   },
   "accounts": {
     "title": "Comptes",

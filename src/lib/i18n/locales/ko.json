@@ -184,7 +184,8 @@
     "receiptAsk": "이 영수증을 읽어 줘.",
     "receiptUnread": "영수증을 읽지 못했습니다",
     "receiptShoot": "사진 찍기",
-    "receiptPick": "사진 선택"
+    "receiptPick": "사진 선택",
+    "itemsTotal": "항목 합계"
   },
   "accounts": {
     "title": "계정",

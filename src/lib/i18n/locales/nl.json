@@ -186,7 +186,8 @@
     "receiptAsk": "Lees deze bon.",
     "receiptUnread": "De bon kon niet gelezen worden",
     "receiptShoot": "Foto maken",
-    "receiptPick": "Foto kiezen"
+    "receiptPick": "Foto kiezen",
+    "itemsTotal": "Totaal artikelen"
   },
   "accounts": {
     "title": "Rekeningen",

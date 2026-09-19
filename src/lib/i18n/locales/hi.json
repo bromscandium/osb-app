@@ -186,7 +186,8 @@
     "receiptAsk": "यह रसीद पढ़ें।",
     "receiptUnread": "रसीद पढ़ी नहीं जा सकी",
     "receiptShoot": "फ़ोटो लें",
-    "receiptPick": "फ़ोटो चुनें"
+    "receiptPick": "फ़ोटो चुनें",
+    "itemsTotal": "वस्तुओं का कुल"
   },
   "accounts": {
     "title": "खाते",

@@ -186,7 +186,8 @@
     "receiptAsk": "Olvasd el ezt a nyugtát.",
     "receiptUnread": "A nyugtát nem sikerült beolvasni",
     "receiptShoot": "Fotó készítése",
-    "receiptPick": "Fotó kiválasztása"
+    "receiptPick": "Fotó kiválasztása",
+    "itemsTotal": "Tételek összesen"
   },
   "accounts": {
     "title": "Számlák",

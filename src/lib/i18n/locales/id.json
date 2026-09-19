@@ -184,7 +184,8 @@
     "receiptAsk": "Baca struk ini.",
     "receiptUnread": "Struk tidak terbaca",
     "receiptShoot": "Ambil foto",
-    "receiptPick": "Pilih foto"
+    "receiptPick": "Pilih foto",
+    "itemsTotal": "Total item"
   },
   "accounts": {
     "title": "Akun",

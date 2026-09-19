@@ -190,7 +190,8 @@
     "receiptAsk": "Prečítaj túto účtenku.",
     "receiptUnread": "Účtenku sa nepodarilo prečítať",
     "receiptShoot": "Odfotiť",
-    "receiptPick": "Vybrať fotku"
+    "receiptPick": "Vybrať fotku",
+    "itemsTotal": "Spolu za položky"
   },
   "accounts": {
     "title": "Účty",

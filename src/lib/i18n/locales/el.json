@@ -186,7 +186,8 @@
     "receiptAsk": "Διάβασε αυτή την απόδειξη.",
     "receiptUnread": "Η απόδειξη δεν διαβάστηκε",
     "receiptShoot": "Λήψη φωτογραφίας",
-    "receiptPick": "Επιλογή φωτογραφίας"
+    "receiptPick": "Επιλογή φωτογραφίας",
+    "itemsTotal": "Σύνολο ειδών"
   },
   "accounts": {
     "title": "Λογαριασμοί",

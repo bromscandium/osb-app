@@ -71,7 +71,6 @@ export const ThemePreview = () => {
     when: new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(
       new Date(),
     ),
-    type: t('transactions.type.expense'),
     status: t('transactions.statuses.accepted'),
     origin: t('transactions.sources.manual'),
     connection: null,

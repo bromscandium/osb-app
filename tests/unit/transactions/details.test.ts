@@ -17,7 +17,6 @@ const source = (over: Partial<DetailSource> = {}): DetailSource => ({
   payee: null,
   tags: null,
   when: '12 August 2026',
-  type: 'Expense',
   status: 'Cleared',
   origin: 'By hand',
   connection: null,

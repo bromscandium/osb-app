@@ -186,7 +186,8 @@
     "receiptAsk": "Bu fişi oku.",
     "receiptUnread": "Fiş okunamadı",
     "receiptShoot": "Fotoğraf çek",
-    "receiptPick": "Fotoğraf seç"
+    "receiptPick": "Fotoğraf seç",
+    "itemsTotal": "Kalemler toplamı"
   },
   "accounts": {
     "title": "Hesaplar",

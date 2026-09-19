@@ -186,7 +186,8 @@
     "receiptAsk": "Read this receipt.",
     "receiptUnread": "Could not read the receipt",
     "receiptShoot": "Take a photo",
-    "receiptPick": "Choose a photo"
+    "receiptPick": "Choose a photo",
+    "itemsTotal": "Items total"
   },
   "accounts": {
     "title": "Accounts",

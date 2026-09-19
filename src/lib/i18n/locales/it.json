@@ -188,7 +188,8 @@
     "receiptAsk": "Leggi questo scontrino.",
     "receiptUnread": "Impossibile leggere lo scontrino",
     "receiptShoot": "Scatta una foto",
-    "receiptPick": "Scegli una foto"
+    "receiptPick": "Scegli una foto",
+    "itemsTotal": "Totale voci"
   },
   "accounts": {
     "title": "Conti",

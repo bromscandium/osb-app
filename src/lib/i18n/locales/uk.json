@@ -190,7 +190,8 @@
     "receiptAsk": "Прочитай цей чек.",
     "receiptUnread": "Не вдалося прочитати чек",
     "receiptShoot": "Зняти",
-    "receiptPick": "Обрати з галереї"
+    "receiptPick": "Обрати з галереї",
+    "itemsTotal": "Разом за позиціями"
   },
   "accounts": {
     "title": "Рахунки",

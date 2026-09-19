@@ -190,7 +190,8 @@
     "receiptAsk": "Прачытай гэты чэк.",
     "receiptUnread": "Не ўдалося прачытаць чэк",
     "receiptShoot": "Зрабіць фота",
-    "receiptPick": "Выбраць з галерэі"
+    "receiptPick": "Выбраць з галерэі",
+    "itemsTotal": "Разам за пазіцыямі"
   },
   "accounts": {
     "title": "Рахункі",

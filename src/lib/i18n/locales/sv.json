@@ -186,7 +186,8 @@
     "receiptAsk": "Läs det här kvittot.",
     "receiptUnread": "Kvittot kunde inte läsas",
     "receiptShoot": "Ta ett foto",
-    "receiptPick": "Välj ett foto"
+    "receiptPick": "Välj ett foto",
+    "itemsTotal": "Summa poster"
   },
   "accounts": {
     "title": "Konton",

@@ -184,7 +184,8 @@
     "receiptAsk": "Đọc hóa đơn này.",
     "receiptUnread": "Không đọc được hóa đơn",
     "receiptShoot": "Chụp ảnh",
-    "receiptPick": "Chọn ảnh"
+    "receiptPick": "Chọn ảnh",
+    "itemsTotal": "Tổng các mục"
   },
   "accounts": {
     "title": "Tài khoản",

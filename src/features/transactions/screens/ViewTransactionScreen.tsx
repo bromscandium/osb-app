@@ -195,7 +195,6 @@ const ViewTransactionScreen = () => {
     payee: null,
     tags: tagNames,
     when: dates(row.occurredAt, true),
-    type: t(`transactions.type.${row.type}`),
     status: t(`transactions.statuses.${row.status}`),
     origin: t(`transactions.sources.${row.source}`),
     connection: row.connectionLabel,
@@ -336,16 +335,6 @@ const ViewTransactionScreen = () => {
             <View className="gap-3">
               <Text variant="subheading">{t('settings.items')}</Text>
 
-              {countedUp === null ? null : (
-                <Text variant="caption">
-                  {`${formatUnsigned(microsFromRaw(countedUp), row.currency, {
-                    locale: i18n.language,
-                  })} / ${formatUnsigned(own, row.currency, {
-                    locale: i18n.language,
-                  })}`}
-                </Text>
-              )}
-
               {bought.map((item, at) => (
                 <View
                   key={`bought-${String(at)}`}
@@ -374,6 +363,34 @@ const ViewTransactionScreen = () => {
                   </Text>
                 </View>
               ))}
+
+              {countedUp === null ? null : (
+                <View className="gap-2 border-t border-border pt-3">
+                  <View className="flex-row items-center gap-3">
+                    <Text variant="label" tone="muted" className="flex-1">
+                      {t('transactions.itemsTotal')}
+                    </Text>
+                    <Text variant="label">
+                      {formatUnsigned(microsFromRaw(countedUp), row.currency, {
+                        locale: i18n.language,
+                      })}
+                    </Text>
+                  </View>
+
+                  {countedUp === Math.abs(own) ? null : (
+                    <View className="flex-row items-center gap-3">
+                      <Text variant="caption" className="flex-1">
+                        {t('transactions.amount')}
+                      </Text>
+                      <Text variant="caption">
+                        {formatUnsigned(own, row.currency, {
+                          locale: i18n.language,
+                        })}
+                      </Text>
+                    </View>
+                  )}
+                </View>
+              )}
             </View>
           </Card>
         ) : null}

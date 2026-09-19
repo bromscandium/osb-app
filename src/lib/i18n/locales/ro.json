@@ -188,7 +188,8 @@
     "receiptAsk": "Citește acest bon.",
     "receiptUnread": "Bonul nu a putut fi citit",
     "receiptShoot": "Fă o poză",
-    "receiptPick": "Alege o poză"
+    "receiptPick": "Alege o poză",
+    "itemsTotal": "Total articole"
   },
   "accounts": {
     "title": "Conturi",
