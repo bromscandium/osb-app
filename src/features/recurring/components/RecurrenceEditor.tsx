@@ -96,7 +96,7 @@ export const RecurrenceEditor = ({
         accountId: account.value,
         counterAccountId: null,
         categoryId: form.categoryId,
-        payeeId: null,
+        itemsLine: null,
         note: form.note || null,
       },
     });

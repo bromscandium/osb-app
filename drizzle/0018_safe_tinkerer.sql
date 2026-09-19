@@ -44,15 +44,17 @@ WITH RECURSIVE split(`payee_id`, `head`, `rest`, `position`) AS (
 	WHERE length(`rest`) > 0
 )
 SELECT `payee_id`, `head`, `position` FROM split WHERE length(`head`) > 0;--> statement-breakpoint
+CREATE INDEX `migrated_pieces_payee_idx` ON `migrated_pieces` (`payee_id`);--> statement-breakpoint
+CREATE INDEX `migrated_pieces_name_idx` ON `migrated_pieces` (lower(`name`));--> statement-breakpoint
 INSERT INTO `items` (`id`, `name`, `default_category_id`, `archived`)
 SELECT
 	lower(hex(randomblob(16))),
-	`piece`.`name`,
+	`piece`.`display`,
 	(
 		SELECT `p`.`default_category_id`
 		FROM `migrated_pieces` `mine`
 		JOIN `payees` `p` ON `p`.`id` = `mine`.`payee_id`
-		WHERE `mine`.`name` = `piece`.`name`
+		WHERE lower(`mine`.`name`) = `piece`.`folded`
 			AND `p`.`default_category_id` IS NOT NULL
 			AND (
 				SELECT count(*) FROM `migrated_pieces` `lone`
@@ -60,16 +62,33 @@ SELECT
 			) = 1
 		LIMIT 1
 	),
-	0
-FROM (SELECT DISTINCT `name` FROM `migrated_pieces`) AS `piece`;--> statement-breakpoint
+	`piece`.`archived`
+FROM (
+	SELECT
+		lower(`mp`.`name`) AS `folded`,
+		min(`mp`.`name`) AS `display`,
+		min(`p`.`archived`) AS `archived`
+	FROM `migrated_pieces` `mp`
+	JOIN `payees` `p` ON `p`.`id` = `mp`.`payee_id`
+	GROUP BY lower(`mp`.`name`)
+) AS `piece`;--> statement-breakpoint
 INSERT INTO `transaction_items` (`id`, `transaction_id`, `item_id`, `sort_order`)
 SELECT
 	lower(hex(randomblob(16))),
-	`t`.`id`,
-	`i`.`id`,
-	min(`piece`.`position`)
-FROM `transactions` `t`
-JOIN `migrated_pieces` `piece` ON `piece`.`payee_id` = `t`.`payee_id`
-JOIN `items` `i` ON `i`.`name` = `piece`.`name`
-GROUP BY `t`.`id`, `i`.`id`;--> statement-breakpoint
+	`paired`.`transaction_id`,
+	`paired`.`item_id`,
+	row_number() OVER (
+		PARTITION BY `paired`.`transaction_id`
+		ORDER BY `paired`.`at`, `paired`.`item_id`
+	) - 1
+FROM (
+	SELECT
+		`t`.`id` AS `transaction_id`,
+		`i`.`id` AS `item_id`,
+		min(`piece`.`position`) AS `at`
+	FROM `transactions` `t`
+	JOIN `migrated_pieces` `piece` ON `piece`.`payee_id` = `t`.`payee_id`
+	JOIN `items` `i` ON lower(`i`.`name`) = lower(`piece`.`name`)
+	GROUP BY `t`.`id`, `i`.`id`
+) AS `paired`;--> statement-breakpoint
 DROP TABLE `migrated_pieces`;

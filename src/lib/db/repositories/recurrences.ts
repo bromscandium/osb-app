@@ -1,4 +1,5 @@
 import { asc, eq } from 'drizzle-orm';
+import { setTransactionItems } from '@/lib/db/repositories/items';
 
 import {
   db,
@@ -25,7 +26,7 @@ export interface RecurrenceTemplate {
   accountId: string;
   counterAccountId: string | null;
   categoryId: string | null;
-  payeeId: string | null;
+  itemsLine: string | null;
   note: string | null;
 }
 
@@ -126,23 +127,26 @@ export const postDueRecurrences = async (
       baseCurrency,
     );
 
-    await db.insert(transactions).values(
-      runs.map((run) => ({
-        id: newId(),
-        type: template.type,
-        amount: template.amount,
-        currency: template.currency,
-        ...held,
-        occurredAt: run.toISOString(),
-        accountId: template.accountId,
-        counterAccountId: template.counterAccountId,
-        categoryId: template.categoryId,
-        payeeId: template.payeeId,
-        note: template.note,
-        source: 'recurring' as const,
-        recurrenceId: row.id,
-      })),
-    );
+    const written = runs.map((run) => ({
+      id: newId(),
+      type: template.type,
+      amount: template.amount,
+      currency: template.currency,
+      ...held,
+      occurredAt: run.toISOString(),
+      accountId: template.accountId,
+      counterAccountId: template.counterAccountId,
+      categoryId: template.categoryId,
+      note: template.note,
+      source: 'recurring' as const,
+      recurrenceId: row.id,
+    }));
+
+    await db.insert(transactions).values(written);
+
+    for (const one of written) {
+      await setTransactionItems(one.id, template.itemsLine ?? null);
+    }
 
     const next = nextRunAfter(asSchedule(row), now);
 
