@@ -1,5 +1,5 @@
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
-import { microsFromRaw, type Micros } from '@/lib/money';
+import { convertMicros, microsFromRaw, type Micros } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 
 export interface BudgetLine {
@@ -50,7 +50,10 @@ export const budgetLines = (
         icon: setting.categoryIcon,
         color: setting.categoryColor,
         accountName: setting.accountName,
-        limit: microsFromRaw(setting.amount * rateTo(setting.currency)),
+        limit: convertMicros(
+          microsFromRaw(setting.amount),
+          rateTo(setting.currency),
+        ),
         spent: microsFromRaw(spent),
       };
     })

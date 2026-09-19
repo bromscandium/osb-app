@@ -360,8 +360,10 @@ export const createSplitTransaction = async (
 
   await db.insert(transactions).values(rows);
 
-  for (const part of rows) {
-    await setTransactionItems(part.id as string, itemsLine, values.itemPrices);
+  const first = rows[0]?.id;
+
+  if (first) {
+    await setTransactionItems(first, itemsLine, values.itemPrices);
   }
 
   return splitGroupId;

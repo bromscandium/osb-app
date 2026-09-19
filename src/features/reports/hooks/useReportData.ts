@@ -19,6 +19,7 @@ import {
 } from '@/features/reports/domain/budget-report';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { tagLinkQuery } from '@/lib/db/repositories/tag-links';
+import { itemLinkQuery } from '@/lib/db/repositories/item-links';
 import { highlightsOf } from '@/features/reports/domain/highlights';
 import type { DayRange } from '@/features/reports/domain/report-period';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -91,6 +92,11 @@ export const useReportData = (
     ['transaction_tags', 'tags'],
   );
 
+  const { data: itemLinks } = useLiveData(
+    () => itemLinkQuery(),
+    ['transaction_items', 'items'],
+  );
+
   const { data: budgetRows } = useLiveData(
     () => budgetListQuery(),
     ['budgets', 'categories', 'accounts'],
@@ -125,7 +131,10 @@ export const useReportData = (
         }),
       [rows, before, baseCurrency, t],
     ),
-    items: useMemo(() => boughtItems(rows, baseCurrency), [rows, baseCurrency]),
+    items: useMemo(
+      () => boughtItems(rows, itemLinks ?? [], baseCurrency),
+      [rows, itemLinks, baseCurrency],
+    ),
     purchases: useMemo(
       () => wholeLines(rows, baseCurrency),
       [rows, baseCurrency],
