@@ -1,4 +1,5 @@
 import { Directory, File, Paths } from 'expo-file-system';
+import { migrate } from 'drizzle-orm/op-sqlite/migrator';
 import { openDatabaseSync } from 'expo-sqlite';
 import { DevSettings } from 'react-native';
 
@@ -6,14 +7,17 @@ import { backupDirectory } from '@/features/data/domain/backups';
 import { wipeKeys } from '@/lib/secrets';
 import { clearAttempts, clearSecret } from '@/features/security/domain/lock';
 import {
+  armLedger,
   closeLedger,
   DATABASE_NAME,
+  db,
   ledgerHandle,
   openLedger,
 } from '@/lib/db/client';
 import { ensureLookupData } from '@/lib/db/repositories/defaults';
 import { erasableTables } from '@/lib/db/tables';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
+import migrations from '../../../../drizzle/migrations';
 
 const STAGED = `restore-${DATABASE_NAME}`;
 const PREVIOUS = `previous-${DATABASE_NAME}`;
@@ -93,6 +97,8 @@ export const restoreBackup = async (picked: File): Promise<void> => {
   });
 
   await step('reopen', openLedger);
+  await step('migrate', () => migrate(db, migrations));
+  await step('arm', armLedger);
 };
 
 export const reloadAfterRestore = (): boolean => {
