@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { sql } from 'drizzle-orm';
 
 import * as schema from '@/lib/db/schema';
 import { createTestDb } from './helpers';
@@ -45,5 +46,37 @@ describe('two items that read the same', () => {
       .get('  ACME  '.trim()) as { id: string } | null;
 
     expect(found?.id).toBe('a');
+  });
+});
+
+const likeShape = (shape: string) =>
+  sql`${schema.items.name} like ${shape} escape '\\'`;
+
+describe('the escape clause the item search builds', () => {
+  it('reaches sqlite as a single character', async () => {
+    const { db } = createTestDb();
+
+    await db.insert(schema.items).values(named('a', 'Milk'));
+
+    const found = await db
+      .select({ id: schema.items.id })
+      .from(schema.items)
+      .where(likeShape('%milk%'));
+
+    expect(found.map((row) => row.id)).toEqual(['a']);
+  });
+
+  it('treats an escaped wildcard as a plain character', async () => {
+    const { db } = createTestDb();
+
+    await db.insert(schema.items).values(named('a', '100% juice'));
+    await db.insert(schema.items).values(named('b', 'Bread'));
+
+    const found = await db
+      .select({ id: schema.items.id })
+      .from(schema.items)
+      .where(likeShape('%100\\%%'));
+
+    expect(found.map((row) => row.id)).toEqual(['a']);
   });
 });

@@ -90,7 +90,7 @@ export const itemPageQuery = (
   ].map((one) => `%${one}%`);
 
   const matches = (column: SQL | AnyColumn): SQL =>
-    or(...shapes.map((shape) => sql`${column} like ${shape} escape '\'`)) ??
+    or(...shapes.map((shape) => sql`${column} like ${shape} escape '\\'`)) ??
     sql`1 = 1`;
 
   return db

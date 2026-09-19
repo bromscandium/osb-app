@@ -147,7 +147,6 @@ export const exportCsv = async (
     })
     .from(transactions)
     .leftJoin(accounts, eq(transactions.accountId, accounts.id))
-    .leftJoin(categories, eq(transactions.categoryId, categories.id))
     .leftJoin(categories, eq(transactions.categoryId, categories.id));
 
   const csvRows: CsvRow[] = rows.map((row) => ({
