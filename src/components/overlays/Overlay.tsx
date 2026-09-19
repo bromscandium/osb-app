@@ -12,6 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { cn } from '@/lib/cn';
 import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
 import { LAYOUT, SPACE } from '@/config/spacing';
+import { useLockUi } from '@/store/lock-ui';
 
 interface Props {
   visible: boolean;
@@ -35,6 +36,7 @@ export const Overlay = ({
   className,
 }: Props) => {
   const [progress] = useState(() => new Animated.Value(0));
+  const away = useLockUi((state) => state.locked);
   const [mounted, setMounted] = useState(visible);
   const [shown, setShown] = useState(children);
 
@@ -111,7 +113,7 @@ export const Overlay = ({
 
   return (
     <Modal
-      visible={mounted}
+      visible={mounted && !away}
       animationType="none"
       transparent
       statusBarTranslucent

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLockUi } from '@/store/lock-ui';
 import { useTranslation } from 'react-i18next';
 import { Animated, Easing, Keyboard, View } from 'react-native';
 
@@ -30,6 +31,10 @@ export const LockGate = ({ children }: Props) => {
   const [open] = useState(() => new Animated.Value(0));
 
   useScreenPrivacy();
+
+  useEffect(() => {
+    useLockUi.getState().hold(locked);
+  }, [locked]);
 
   useEffect(() => {
     if (locked) {
@@ -87,7 +92,12 @@ export const LockGate = ({ children }: Props) => {
 
   return (
     <View className="flex-1">
-      <View pointerEvents={locked ? 'none' : 'auto'} className="flex-1">
+      <View
+        pointerEvents={locked ? 'none' : 'auto'}
+        accessibilityElementsHidden={locked}
+        importantForAccessibility={locked ? 'no-hide-descendants' : 'auto'}
+        className="flex-1"
+      >
         {children}
       </View>
 
