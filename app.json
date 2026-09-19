@@ -61,6 +61,7 @@
       ],
       "./plugins/with-splash-variants",
       "./plugins/with-icon-aliases",
+      "./plugins/with-apk-name",
       [
         "expo-alternate-app-icons",
         [
