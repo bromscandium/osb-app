@@ -244,6 +244,7 @@
     "platforms": ["android", "ios"],
     "extra": {
       "author": "bromscandium",
+      "codename": "novy",
       "license": "MIT",
       "repository": "https://github.com/bromscandium/osb-app",
       "router": {},
