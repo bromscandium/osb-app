@@ -50,7 +50,7 @@ export const groupByDay = <Row extends TransactionRow>(
       key,
       date: key,
       total: totalInBase(
-        data.filter((row) => row.type !== 'opening'),
+        data.filter((row) => row.type !== 'opening' && row.type !== 'transfer'),
         baseCurrency,
       ),
       count: data.length,

@@ -232,3 +232,36 @@ describe('groupByDay', () => {
     expect(fromMicros(sections[0]?.total ?? toMicros(0))).toBe(-20);
   });
 });
+
+describe('a day that holds a transfer', () => {
+  const row = (
+    id: string,
+    occurredAt: string,
+    amount: number,
+    type = 'expense',
+  ) =>
+    ({
+      id,
+      type,
+      amount,
+      currency: 'UAH',
+      occurredAt,
+      note: null,
+      accountName: 'Cash',
+      categoryName: null,
+      itemsLine: null,
+    }) as Parameters<typeof groupByDay>[0][number];
+
+  it('counts the transfer but leaves it out of the total', () => {
+    const sections = groupByDay(
+      [
+        row('spent', '2026-08-03T10:00:00.000Z', toMicros(-20)),
+        row('moved', '2026-08-03T11:00:00.000Z', toMicros(-500), 'transfer'),
+      ],
+      'UAH',
+    );
+
+    expect(sections[0]?.count).toBe(2);
+    expect(Number(sections[0]?.total)).toBe(toMicros(-20));
+  });
+});
