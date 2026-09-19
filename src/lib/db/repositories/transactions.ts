@@ -91,6 +91,17 @@ const ITEMS_LINE = sql<string | null>`(
   )
 )`;
 
+const TAG_NAMES = sql<string | null>`(
+  SELECT group_concat(name, char(31))
+  FROM (
+    SELECT tg.name AS name
+    FROM transaction_tags tt
+    JOIN tags tg ON tg.id = tt.tag_id
+    WHERE tt.transaction_id = ${transactions.id}
+    ORDER BY tg.name
+  )
+)`;
+
 const SUMMARY_COLUMNS = {
   id: transactions.id,
   type: transactions.type,
@@ -113,6 +124,7 @@ const LIST_COLUMNS = {
   ...SUMMARY_COLUMNS,
   splitGroupId: transactions.splitGroupId,
   status: transactions.status,
+  tagLine: TAG_NAMES,
 };
 
 export interface Page {

@@ -14,7 +14,7 @@ export interface DetailSource {
   when: string;
   type: string;
   status: string;
-  origin: string;
+  origin: string | null;
   connection: string | null;
   recurrence: string | null;
   reference: string | null;
@@ -67,18 +67,24 @@ const SPECS: readonly DetailSpec[] = [
   },
   { id: 'payee', label: 'transactions.item', icon: 'ShoppingBag' },
   { id: 'tags', label: 'transactions.tags', icon: 'Tags' },
-  { id: 'when', label: 'transactions.date', icon: 'CalendarDays' },
   { id: 'type', label: 'transactions.type.title', icon: 'Receipt' },
-  { id: 'origin', label: 'transactions.source', icon: 'FileUp' },
-  { id: 'connection', label: 'transactions.connection', icon: 'Landmark' },
   { id: 'recurrence', label: 'transactions.recurrence', icon: 'RefreshCw' },
-  { id: 'reference', label: 'transactions.reference', icon: 'Copy' },
-  { id: 'created', label: 'transactions.created', icon: 'CalendarDays' },
   { id: 'note', label: 'transactions.note', icon: 'BookOpen' },
+  { id: 'when', label: 'transactions.date', icon: 'CalendarDays' },
 ];
 
-export const detailsOf = (from: DetailSource): readonly DetailRow[] =>
-  SPECS.reduce<DetailRow[]>((held, spec) => {
+const SYNC_SPECS: readonly DetailSpec[] = [
+  { id: 'connection', label: 'transactions.connection', icon: 'Landmark' },
+  { id: 'origin', label: 'transactions.source', icon: 'FileUp' },
+  { id: 'reference', label: 'transactions.reference', icon: 'Copy' },
+  { id: 'created', label: 'transactions.created', icon: 'CalendarDays' },
+];
+
+const listed = (
+  specs: readonly DetailSpec[],
+  from: DetailSource,
+): readonly DetailRow[] =>
+  specs.reduce<DetailRow[]>((held, spec) => {
     const value = from[spec.id];
 
     if (value !== null && value.trim().length > 0) {
@@ -87,3 +93,9 @@ export const detailsOf = (from: DetailSource): readonly DetailRow[] =>
 
     return held;
   }, []);
+
+export const detailsOf = (from: DetailSource): readonly DetailRow[] =>
+  listed(SPECS, from);
+
+export const syncDetailsOf = (from: DetailSource): readonly DetailRow[] =>
+  listed(SYNC_SPECS, from);

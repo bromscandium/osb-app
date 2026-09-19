@@ -9,6 +9,8 @@ const WATCHED = [
   'categories',
   'items',
   'transaction_items',
+  'transaction_tags',
+  'tags',
 ];
 
 type WarmRows = Awaited<ReturnType<typeof transactionPageQuery>>;

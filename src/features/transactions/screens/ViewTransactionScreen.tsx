@@ -16,7 +16,11 @@ import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOver
 import { STATUS_MARKS } from '@/features/transactions/domain/status';
 import { asIconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
-import { detailsOf, rateLine } from '@/features/transactions/domain/details';
+import {
+  detailsOf,
+  rateLine,
+  syncDetailsOf,
+} from '@/features/transactions/domain/details';
 import { itemsForQuery } from '@/lib/db/repositories/items';
 import {
   NO_PRICE,
@@ -162,7 +166,9 @@ const ViewTransactionScreen = () => {
       ? null
       : charged / spent;
 
-  const details = detailsOf({
+  const synced = row.connectionLabel !== null;
+
+  const source = {
     ownAmount: formatUnsigned(own, row.currency, { locale: i18n.language }),
     baseAmount:
       row.currency === baseCurrency
@@ -197,8 +203,15 @@ const ViewTransactionScreen = () => {
       ? t(`recurring.frequencies.${row.recurrenceFrequency}`)
       : null,
     reference: row.externalId,
-    created: row.createdAt ? dates(row.createdAt, true) : null,
+    created: synced && row.createdAt ? dates(row.createdAt, true) : null,
     note: row.note,
+  };
+
+  const bankRows = syncDetailsOf(source);
+
+  const details = detailsOf({
+    ...source,
+    origin: synced ? null : source.origin,
   }).map((detail) => {
     const mark = STATUS_MARKS.find((one) => one.status === row.status);
 
@@ -401,6 +414,12 @@ const ViewTransactionScreen = () => {
             }}
           />
         </Card>
+
+        {bankRows.length > 0 ? (
+          <Card>
+            <DetailList rows={bankRows} />
+          </Card>
+        ) : null}
       </Stack>
     </Screen>
   );
