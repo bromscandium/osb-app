@@ -27,6 +27,7 @@ interface Stamped {
 export const useRangeRows = (
   from: string,
   to: string,
+  enabled = true,
 ): CategoryRow[] | undefined => {
   const key = rangeKey(from, to);
 
@@ -38,6 +39,7 @@ export const useRangeRows = (
       })),
     LEDGER,
     [from, to],
+    enabled,
   );
 
   useEffect(() => {

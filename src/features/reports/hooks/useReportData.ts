@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useOnceSeen } from '@/hooks/useOnceSeen';
 import { useTranslation } from 'react-i18next';
 
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
@@ -62,10 +63,12 @@ export const useReportData = (
   const { t } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
+  const awake = useOnceSeen();
+
   const { from, to } = range;
   const previous = useMemo(() => shifted(from, to), [from, to]);
 
-  const data = useRangeRows(from, to);
+  const data = useRangeRows(from, to, awake);
 
   const table = useRatesStore((state) => state.table);
   const { data: accounts } = useLiveData(
@@ -88,27 +91,34 @@ export const useReportData = (
   );
 
   const { data: tagLinks } = useLiveData(
-    () => tagLinkQuery(),
-    ['transaction_tags', 'tags'],
+    () => tagLinkQuery(from, to),
+    ['transaction_tags', 'tags', 'transactions'],
+    [from, to],
+    awake,
   );
 
   const { data: itemLinks } = useLiveData(
-    () => itemLinkQuery(),
-    ['transaction_items', 'items'],
+    () => itemLinkQuery(from, to),
+    ['transaction_items', 'items', 'transactions'],
+    [from, to],
+    awake,
   );
 
   const { data: budgetRows } = useLiveData(
     () => budgetListQuery(),
     ['budgets', 'categories', 'accounts'],
+    [],
+    awake,
   );
 
   const { data: carried } = useLiveData(
     () => carriedBeforeQuery(from, baseCurrency, accountId),
     LEDGER,
     [from, baseCurrency, accountId],
+    awake,
   );
 
-  const earlier = useRangeRows(previous.from, previous.to);
+  const earlier = useRangeRows(previous.from, previous.to, awake);
 
   const rows = useMemo(
     () => (data ?? []).filter((row) => touches(row, accountId)),
