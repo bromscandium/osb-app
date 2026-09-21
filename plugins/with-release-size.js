@@ -1,7 +1,7 @@
 const { withGradleProperties } = require('@expo/config-plugins');
 
 const SETTINGS = {
-  reactNativeArchitectures: 'arm64-v8a',
+  reactNativeArchitectures: 'armeabi-v7a,arm64-v8a,x86_64',
   'android.enableMinifyInReleaseBuilds': 'true',
   'android.enableShrinkResourcesInReleaseBuilds': 'true',
 };

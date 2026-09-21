@@ -151,7 +151,6 @@ jobs:
           KEY_PASSWORD: ${{ secrets.OSB_KEY_PASSWORD }}
         run: |
           ./android/gradlew -p android assembleRelease \
-            -PreactNativeArchitectures=arm64-v8a \
             -POSB_KEYSTORE_FILE="$RUNNER_TEMP/osb-upload.jks" \
             -POSB_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD" \
             -POSB_KEY_ALIAS="$KEY_ALIAS" \

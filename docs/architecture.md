@@ -240,6 +240,20 @@ breaks the build.
 Cost: `NotificationListenerService` does not run under Expo Go. Enabling push
 providers requires a real build (`bun run build:apk`), installed once.
 
+## Two builds, told apart by their name
+
+`bun run build:release` is the build for other people: it carries
+`armeabi-v7a`, `arm64-v8a` and `x86_64`, so it installs on a 32-bit phone and
+on an emulator, and lands as `osb-app-<version>-<codename>.apk`. CI builds this
+one. `bun run build:apk` is the build for this machine: `arm64-v8a` only, half
+the size, and named `osb-app-<version>-<codename>-arm64.apk` so the two are
+never confused. A phone that answers **"not compatible with your device"** was
+handed the arm64-only build.
+
+The codename lives in `app.json` under `expo.extra.codename`;
+`plugins/with-apk-name.js` writes the naming rule into the generated
+`build.gradle`.
+
 **SMS parsing is not implemented and will not be.** Expo exposes no SMS
 reading API, and Google Play restricts SMS permissions to apps registered as
 the default SMS handler. The path is closed regardless of effort.

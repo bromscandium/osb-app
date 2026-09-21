@@ -8,8 +8,13 @@ android.applicationVariants.all { variant ->
     variant.outputs.all { output ->
         def name = android.defaultConfig.versionName
         def kind = variant.buildType.name
+        def built = project.hasProperty("reactNativeArchitectures")
+            ? project.property("reactNativeArchitectures").split(",").findAll { it }
+            : []
+        def tag = built.size() == 1 ? (built[0] == "arm64-v8a" ? "arm64" : built[0]) : ""
+        def lone = tag ? "-\${tag}" : ""
         def suffix = kind == "release" ? "" : "-\${kind}"
-        outputFileName = "osb-app-\${name}-${codename}\${suffix}.apk"
+        outputFileName = "osb-app-\${name}-${codename}\${lone}\${suffix}.apk"
     }
 }
 `;
