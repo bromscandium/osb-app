@@ -133,9 +133,6 @@ const CurrencyScreen = () => {
                   .catch(() => toast(t('rates.unavailable'), 'error'));
               }}
             />
-
-            <RefreshSection direction={direction} onDirection={setDirection} />
-            <Text variant="caption">{updated}</Text>
           </View>
         }
       >
@@ -151,6 +148,11 @@ const CurrencyScreen = () => {
           />
         ))}
       </SlideTabs>
+
+      <View className={`gap-2 pt-3 ${LAYOUT.screenX}`}>
+        <RefreshSection direction={direction} onDirection={setDirection} />
+        <Text variant="caption">{updated}</Text>
+      </View>
     </DrawerScreen>
   );
 };
