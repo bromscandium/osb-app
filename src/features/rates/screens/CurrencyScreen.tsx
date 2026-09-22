@@ -106,34 +106,7 @@ const CurrencyScreen = () => {
         : t('currency.noRates');
 
   return (
-    <DrawerScreen
-      padded={false}
-      title={t('currency.title')}
-      headerBelow={
-        <SearchBar
-          inline
-          value={query}
-          placeholder={t('common.search')}
-          filterCount={0}
-          filterLabel={t('rates.refresh')}
-          filterIcon="RefreshCw"
-          clearLabel={t('common.close')}
-          onChange={setQuery}
-          onOpenFilters={() => {
-            if (refreshing) return;
-
-            void refresh(baseCurrency)
-              .then(() => toast(t('rates.updated'), 'success'))
-              .catch(() => toast(t('rates.unavailable'), 'error'));
-          }}
-        />
-      }
-    >
-      <View className={`gap-2 pb-3 ${LAYOUT.screenX}`}>
-        <RefreshSection direction={direction} onDirection={setDirection} />
-        <Text variant="caption">{updated}</Text>
-      </View>
-
+    <DrawerScreen padded={false} title={t('currency.title')}>
       <SlideTabs
         value={kind}
         onChange={setKind}
@@ -141,6 +114,30 @@ const CurrencyScreen = () => {
           value,
           label: t(`currency.kinds.${value}`),
         }))}
+        above={
+          <View className={`gap-3 py-3 ${LAYOUT.screenX}`}>
+            <SearchBar
+              inline
+              value={query}
+              placeholder={t('common.search')}
+              filterCount={0}
+              filterLabel={t('rates.refresh')}
+              filterIcon="RefreshCw"
+              clearLabel={t('common.close')}
+              onChange={setQuery}
+              onOpenFilters={() => {
+                if (refreshing) return;
+
+                void refresh(baseCurrency)
+                  .then(() => toast(t('rates.updated'), 'success'))
+                  .catch(() => toast(t('rates.unavailable'), 'error'));
+              }}
+            />
+
+            <RefreshSection direction={direction} onDirection={setDirection} />
+            <Text variant="caption">{updated}</Text>
+          </View>
+        }
       >
         {assetKinds.map((one, at) => (
           <CurrencyList

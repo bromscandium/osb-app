@@ -26,6 +26,7 @@ interface Props<T extends string> {
   tabs: readonly SlideTab<T>[];
   value: T;
   onChange: (value: T) => void;
+  above?: React.ReactNode;
   children: React.ReactNode[];
 }
 
@@ -33,6 +34,7 @@ export const SlideTabs = <T extends string>({
   tabs,
   value,
   onChange,
+  above,
   children,
 }: Props<T>) => {
   const theme = useTheme();
@@ -143,6 +145,8 @@ export const SlideTabs = <T extends string>({
           })}
         </View>
       </View>
+
+      {above}
 
       <GestureDetector gesture={swipe}>
         <View className="flex-1 overflow-hidden">
