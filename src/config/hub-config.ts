@@ -65,6 +65,12 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
     tint: '#8A63D2',
   },
   {
+    href: '/banks',
+    labelKey: 'connections.banksTitle',
+    icon: 'Landmark',
+    tint: '#2FA8A0',
+  },
+  {
     href: '/currency',
     labelKey: 'currency.title',
     icon: 'Coins',

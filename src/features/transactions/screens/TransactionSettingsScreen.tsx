@@ -1,20 +1,14 @@
-import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@/components/ui/Button';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { PREFILL_FIELDS } from '@/features/transactions/domain/prefill-fields';
-import { useAutoDraft } from '@/features/notifications/hooks/useAutoDraft';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 
 const TransactionSettingsScreen = () => {
   const { t } = useTranslation();
-
-  const router = useRouter();
-  const [autoDraft, setAutoDraft] = useAutoDraft();
 
   const prefs = useTransactionPrefs();
   const change = useTransactionPrefs((state) => state.set);
@@ -57,27 +51,6 @@ const TransactionSettingsScreen = () => {
             label={t('transactions.separateItems')}
             value={prefs.separateItems}
             onValueChange={(value) => void change('separateItems', value)}
-          />
-        </Section>
-
-        <Section title={t('connections.banksTitle')}>
-          <ToggleRow
-            label={t('transactions.bankDraftFirst')}
-            value={prefs.bankDraftFirst}
-            onValueChange={(value) => void change('bankDraftFirst', value)}
-          />
-
-          <ToggleRow
-            label={t('notices.autoDraft')}
-            hint={t('notices.autoDraftHint')}
-            value={autoDraft}
-            onValueChange={(value) => void setAutoDraft(value)}
-          />
-
-          <Button
-            variant="outline"
-            label={t('tabs.banks')}
-            onPress={() => router.push('/banks')}
           />
         </Section>
 

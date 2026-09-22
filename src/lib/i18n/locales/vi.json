@@ -780,7 +780,6 @@
   },
   "currency": {
     "title": "Tiền tệ",
-    "current": "Tiền tệ hiện tại",
     "noRates": "Chưa có tỷ giá nào. Hãy cập nhật để thấy phần quy đổi.",
     "kinds": {
       "fiat": "Tiền tệ",

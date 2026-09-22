@@ -813,7 +813,6 @@
   },
   "currency": {
     "title": "Waluta",
-    "current": "Bieżąca waluta",
     "noRates": "Nie ma jeszcze kursów. Zaktualizuj je, żeby zobaczyć przeliczenia.",
     "kinds": {
       "fiat": "Waluty",

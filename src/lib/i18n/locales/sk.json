@@ -813,7 +813,6 @@
   },
   "currency": {
     "title": "Mena",
-    "current": "Súčasná mena",
     "noRates": "Zatiaľ žiadne kurzy. Aktualizujte ich a uvidíte prepočty.",
     "kinds": {
       "fiat": "Meny",

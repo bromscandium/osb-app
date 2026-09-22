@@ -791,7 +791,6 @@
   },
   "currency": {
     "title": "Pénznem",
-    "current": "Jelenlegi pénznem",
     "noRates": "Még nincsenek árfolyamok. Frissítsd őket az átváltásokhoz.",
     "kinds": {
       "fiat": "Pénznemek",

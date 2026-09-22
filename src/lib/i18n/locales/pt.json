@@ -802,7 +802,6 @@
   },
   "currency": {
     "title": "Moeda",
-    "current": "Moeda atual",
     "noRates": "Ainda não há taxas. Atualize-as para ver as conversões.",
     "kinds": {
       "fiat": "Moedas",

@@ -802,7 +802,6 @@
   },
   "currency": {
     "title": "Valuta",
-    "current": "Valuta attuale",
     "noRates": "Ancora nessun tasso. Aggiornali per vedere le conversioni.",
     "kinds": {
       "fiat": "Valute",

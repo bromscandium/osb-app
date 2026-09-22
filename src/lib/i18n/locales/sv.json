@@ -791,7 +791,6 @@
   },
   "currency": {
     "title": "Valuta",
-    "current": "Nuvarande valuta",
     "noRates": "Inga kurser ännu. Uppdatera dem för att se omräkningar.",
     "kinds": {
       "fiat": "Valutor",

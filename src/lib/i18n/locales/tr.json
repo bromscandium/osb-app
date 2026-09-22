@@ -791,7 +791,6 @@
   },
   "currency": {
     "title": "Para birimi",
-    "current": "Şimdiki para birimi",
     "noRates": "Henüz kur yok. Çevrimleri görmek için güncelleyin.",
     "kinds": {
       "fiat": "Para birimleri",

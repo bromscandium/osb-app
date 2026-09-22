@@ -802,7 +802,6 @@
   },
   "currency": {
     "title": "Devise",
-    "current": "Devise actuelle",
     "noRates": "Aucun taux pour l’instant. Mettez-les à jour pour voir les conversions.",
     "kinds": {
       "fiat": "Devises",

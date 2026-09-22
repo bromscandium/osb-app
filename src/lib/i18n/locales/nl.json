@@ -791,7 +791,6 @@
   },
   "currency": {
     "title": "Valuta",
-    "current": "Huidige valuta",
     "noRates": "Nog geen koersen. Werk ze bij om omrekeningen te zien.",
     "kinds": {
       "fiat": "Valuta",

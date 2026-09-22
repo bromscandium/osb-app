@@ -791,7 +791,6 @@
   },
   "currency": {
     "title": "Währung",
-    "current": "Aktuelle Währung",
     "noRates": "Noch keine Kurse. Aktualisiere sie, um Umrechnungen zu sehen.",
     "kinds": {
       "fiat": "Währungen",

@@ -67,7 +67,6 @@ describe('strings whose screens are gone', () => {
   it('did not take the living ones with them', () => {
     const alive = [
       'connections.lastSynced',
-      'currency.current',
       'currency.title',
       'rates.refresh',
       'rates.lastUpdated',

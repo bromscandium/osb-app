@@ -780,7 +780,6 @@
   },
   "currency": {
     "title": "통화",
-    "current": "현재 통화",
     "noRates": "아직 환율이 없습니다. 갱신하면 환산이 보입니다.",
     "kinds": {
       "fiat": "통화",

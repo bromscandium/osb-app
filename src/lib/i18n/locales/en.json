@@ -791,7 +791,6 @@
   },
   "currency": {
     "title": "Currency",
-    "current": "Current currency",
     "noRates": "No rates yet. Update them to see conversions.",
     "kinds": {
       "fiat": "Currencies",

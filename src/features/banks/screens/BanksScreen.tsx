@@ -13,6 +13,9 @@ import {
   connectableNow,
   institutions,
 } from '@/features/banks/domain/institutions';
+import { ToggleRow } from '@/components/rows/ToggleRow';
+import { useAutoDraft } from '@/features/notifications/hooks/useAutoDraft';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { NoticeCatcher } from '@/features/notifications/components/NoticeCatcher';
 import { BankLinks } from '@/features/notifications/components/BankLinks';
 import { connectionListQuery } from '@/lib/db/repositories/connections';
@@ -24,6 +27,10 @@ const BanksScreen = () => {
   const router = useRouter();
 
   const { data: connections, ready } = useLiveQuery(connectionListQuery());
+  const [autoDraft, setAutoDraft] = useAutoDraft();
+
+  const prefs = useTransactionPrefs();
+  const change = useTransactionPrefs((state) => state.set);
 
   const connectionFor = (institutionId: string) =>
     (connections ?? []).find((row) => row.institutionId === institutionId) ??
@@ -41,6 +48,21 @@ const BanksScreen = () => {
   return (
     <DrawerScreen scroll title={t('tabs.banks')}>
       <Stack>
+        <Section title={t('connections.banksTitle')}>
+          <ToggleRow
+            label={t('transactions.bankDraftFirst')}
+            value={prefs.bankDraftFirst}
+            onValueChange={(value) => void change('bankDraftFirst', value)}
+          />
+
+          <ToggleRow
+            label={t('notices.autoDraft')}
+            hint={t('notices.autoDraftHint')}
+            value={autoDraft}
+            onValueChange={(value) => void setAutoDraft(value)}
+          />
+        </Section>
+
         {OPEN.map((institution) => {
           const connection = connectionFor(institution.id);
 

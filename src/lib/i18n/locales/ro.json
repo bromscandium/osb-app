@@ -802,7 +802,6 @@
   },
   "currency": {
     "title": "Monedă",
-    "current": "Moneda curentă",
     "noRates": "Încă nu există cursuri. Actualizează-le ca să vezi conversiile.",
     "kinds": {
       "fiat": "Monede",

@@ -813,7 +813,6 @@
   },
   "currency": {
     "title": "Měna",
-    "current": "Současná měna",
     "noRates": "Zatím žádné kurzy. Aktualizujte je a uvidíte přepočty.",
     "kinds": {
       "fiat": "Měny",

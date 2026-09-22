@@ -780,7 +780,6 @@
   },
   "currency": {
     "title": "货币",
-    "current": "当前货币",
     "noRates": "还没有汇率。更新之后就能看到换算。",
     "kinds": {
       "fiat": "货币",

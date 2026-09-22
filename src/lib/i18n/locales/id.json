@@ -780,7 +780,6 @@
   },
   "currency": {
     "title": "Mata uang",
-    "current": "Mata uang saat ini",
     "noRates": "Belum ada kurs. Perbarui untuk melihat konversinya.",
     "kinds": {
       "fiat": "Mata uang",
