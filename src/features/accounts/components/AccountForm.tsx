@@ -47,6 +47,9 @@ interface Props {
   onArchive?: () => Promise<void>;
   onRestore?: () => Promise<void>;
   onDelete?: () => void;
+  bindSubmit?: (run: () => void) => void;
+  actions?: boolean;
+  footer?: React.ReactNode;
 }
 
 export const AccountForm = ({
@@ -56,6 +59,9 @@ export const AccountForm = ({
   onArchive,
   onRestore,
   onDelete,
+  bindSubmit,
+  actions = true,
+  footer,
 }: Props) => {
   const { t } = useTranslation();
   const [form, setForm] = useState<AccountFormState>(initial);
@@ -120,6 +126,8 @@ export const AccountForm = ({
     });
   };
 
+  bindSubmit?.(() => void submit());
+
   return (
     <Stack>
       <Section>
@@ -175,17 +183,21 @@ export const AccountForm = ({
         </Stack>
       </Section>
 
-      <FormActions
-        submitLabel={submitLabel}
-        onSubmit={() => void submit()}
-        archived={initial.archived}
-        archiveLabel={t('accounts.archive')}
-        restoreLabel={t('common.restore')}
-        deleteLabel={initial.archived ? t('common.delete') : undefined}
-        onArchive={onArchive ? () => void onArchive() : undefined}
-        onRestore={onRestore ? () => void onRestore() : undefined}
-        onDelete={initial.archived ? onDelete : undefined}
-      />
+      {actions ? (
+        <FormActions
+          submitLabel={submitLabel}
+          onSubmit={() => void submit()}
+          archived={initial.archived}
+          archiveLabel={t('accounts.archive')}
+          restoreLabel={t('common.restore')}
+          deleteLabel={initial.archived ? t('common.delete') : undefined}
+          onArchive={onArchive ? () => void onArchive() : undefined}
+          onRestore={onRestore ? () => void onRestore() : undefined}
+          onDelete={initial.archived ? onDelete : undefined}
+        />
+      ) : null}
+
+      {footer}
     </Stack>
   );
 };

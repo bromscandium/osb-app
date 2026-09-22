@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -8,10 +8,11 @@ import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Confirm } from '@/components/overlays/Confirm';
 import { Button } from '@/components/ui/Button';
+import { IconButton } from '@/components/ui/IconButton';
+import { useTheme } from '@/lib/theme';
 import { useFilterStore } from '@/store/filters';
 import { EmptyState } from '@/components/states/EmptyState';
 import { AccountForm } from '@/features/accounts/components/AccountForm';
-import { ConnectionRow } from '@/features/accounts/components/ConnectionRow';
 import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
 import {
   accountListQuery,
@@ -30,6 +31,8 @@ const EditAccountScreen = () => {
   const patchFilter = useFilterStore((state) => state.patch);
   const [removing, setRemoving] = useState(false);
   const [correcting, setCorrecting] = useState(false);
+  const save = useRef<(() => void) | null>(null);
+  const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const { data: rows } = useLiveData(
@@ -64,27 +67,44 @@ const EditAccountScreen = () => {
     );
   }
 
+  const archived = Boolean(data.archived);
+
   return (
-    <Screen scroll back title={t('accounts.edit')}>
-      <View className="pb-3 pt-3">
-        <Button
-          variant="outline"
-          label={t('common.viewTransactions')}
-          onPress={() => {
-            patchFilter({ accountIds: [data.id] });
-            router.push('/');
-          }}
-        />
-      </View>
+    <Screen
+      scroll
+      back
+      title={t('accounts.edit')}
+      action={
+        <View className="flex-row items-center gap-1">
+          <IconButton
+            icon="Check"
+            label={t('common.save')}
+            tone={theme.primary}
+            onPress={() => save.current?.()}
+          />
 
-      <View className="pb-3">
-        <Button
-          variant="outline"
-          label={t('accounts.correction')}
-          onPress={() => setCorrecting(true)}
-        />
-      </View>
+          <IconButton
+            icon={archived ? 'ArchiveRestore' : 'Archive'}
+            label={archived ? t('common.restore') : t('accounts.archive')}
+            tone={theme.mutedForeground}
+            onPress={() => {
+              void (
+                archived ? restoreAccount(data.id) : archiveAccount(data.id)
+              ).then(() => router.back());
+            }}
+          />
 
+          {archived ? (
+            <IconButton
+              icon="Trash2"
+              label={t('common.delete')}
+              tone={theme.destructive}
+              onPress={() => setRemoving(true)}
+            />
+          ) : null}
+        </View>
+      }
+    >
       <CorrectionOverlay
         visible={correcting}
         accountId={data.id}
@@ -94,11 +114,33 @@ const EditAccountScreen = () => {
         onClose={() => setCorrecting(false)}
       />
 
-      <View className="pb-3">
-        <ConnectionRow accountId={data.id} connectionId={data.connectionId} />
-      </View>
-
       <AccountForm
+        actions={false}
+        bindSubmit={(run) => {
+          save.current = run;
+        }}
+        footer={
+          <View className="flex-row gap-3">
+            <View className="flex-1">
+              <Button
+                variant="outline"
+                label={t('common.viewTransactions')}
+                onPress={() => {
+                  patchFilter({ accountIds: [data.id] });
+                  router.push('/');
+                }}
+              />
+            </View>
+
+            <View className="flex-1">
+              <Button
+                variant="outline"
+                label={t('accounts.correction')}
+                onPress={() => setCorrecting(true)}
+              />
+            </View>
+          </View>
+        }
         submitLabel={t('common.save')}
         initial={{
           archived: Boolean(data.archived),
@@ -116,15 +158,6 @@ const EditAccountScreen = () => {
           await updateAccount(data.id, values);
           router.back();
         }}
-        onRestore={async () => {
-          await restoreAccount(data.id);
-          router.back();
-        }}
-        onArchive={async () => {
-          await archiveAccount(data.id);
-          router.back();
-        }}
-        onDelete={() => setRemoving(true)}
       />
 
       <Confirm
