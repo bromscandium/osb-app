@@ -50,6 +50,7 @@ export const BackupsPanel = () => {
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState<Asking>(null);
   const [confirming, setConfirming] = useState<BackupEntry | null>(null);
+  const [removing, setRemoving] = useState<BackupEntry | null>(null);
 
   const run = async (task: () => Promise<string | null>) => {
     setBusy(true);
@@ -139,6 +140,27 @@ export const BackupsPanel = () => {
   return (
     <>
       <Confirm
+        visible={removing !== null}
+        title={removing?.name ?? ''}
+        confirmLabel={t('common.delete')}
+        cancelLabel={t('common.cancel')}
+        destructive
+        onCancel={() => setRemoving(null)}
+        onConfirm={() => {
+          const chosen = removing;
+          setRemoving(null);
+
+          if (!chosen) return;
+
+          void run(() => {
+            deleteBackup(chosen.name);
+
+            return Promise.resolve(t('backup.deleted'));
+          });
+        }}
+      />
+
+      <Confirm
         visible={confirming !== null}
         title={t('data.restoreConfirm')}
         confirmLabel={t('common.restore')}
@@ -193,13 +215,7 @@ export const BackupsPanel = () => {
                       label={t('common.delete')}
                       tone={theme.destructive}
                       disabled={busy}
-                      onPress={() =>
-                        void run(() => {
-                          deleteBackup(entry.name);
-
-                          return Promise.resolve(t('backup.deleted'));
-                        })
-                      }
+                      onPress={() => setRemoving(entry)}
                     />
                   </View>
 
