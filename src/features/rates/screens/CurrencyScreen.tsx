@@ -8,7 +8,6 @@ import { SlideTabs } from '@/components/choice/SlideTabs';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { useToast } from '@/components/overlays/Toast';
-import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import {
   assetKinds,
@@ -89,15 +88,6 @@ const CurrencyScreen = () => {
     );
   }, [table, options, named, baseCurrency, query, i18n.language]);
 
-  const updated = table
-    ? t('rates.lastUpdated', {
-        when: new Intl.DateTimeFormat(i18n.language, {
-          dateStyle: 'medium',
-          timeStyle: 'short',
-        }).format(new Date(table.fetchedAt)),
-      })
-    : t('rates.never');
-
   const emptyTitle = (one: AssetKind) =>
     query.trim()
       ? t('common.noResults')
@@ -149,9 +139,8 @@ const CurrencyScreen = () => {
         ))}
       </SlideTabs>
 
-      <View className={`gap-2 pt-3 ${LAYOUT.screenX}`}>
+      <View className={`pt-3 ${LAYOUT.screenX}`}>
         <RefreshSection direction={direction} onDirection={setDirection} />
-        <Text variant="caption">{updated}</Text>
       </View>
     </DrawerScreen>
   );
