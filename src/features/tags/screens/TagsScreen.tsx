@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSettled } from '@/hooks/useSettled';
 import { useTranslation } from 'react-i18next';
 
 import { SearchBar } from '@/components/choice/SearchBar';
@@ -28,9 +29,13 @@ const TagsScreen = () => {
 
   const draftId = draft?.id ?? null;
 
+  const settled = useSettled();
+
   const { data } = useLiveData(
     () => tagListQuery(),
     ['tags', 'transaction_tags'],
+    [],
+    settled,
   );
 
   const { data: linkedRows } = useLiveData(

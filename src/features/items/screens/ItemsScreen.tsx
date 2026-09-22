@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useSettled } from '@/hooks/useSettled';
 import { useTranslation } from 'react-i18next';
 
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
@@ -35,9 +36,13 @@ import { priceOf, shownPrice } from '../domain/price';
 const ItemsScreen = () => {
   const { t } = useTranslation();
 
+  const settled = useSettled();
+
   const { data: categoryRows } = useLiveData(
     () => categoryListQuery(),
     ['categories'],
+    [],
+    settled,
   );
 
   const [query, setQuery] = useState('');
@@ -54,6 +59,7 @@ const ItemsScreen = () => {
     () => itemPageQuery(filter, query, shown + 1),
     ['items', 'transaction_items', 'transactions', 'categories'],
     [narrowing, shown],
+    settled,
   );
 
   const held = data ?? [];

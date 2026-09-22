@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useSettled } from '@/hooks/useSettled';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -42,9 +43,13 @@ const AccountsScreen = () => {
   const table = useRatesStore((state) => state.table);
   const router = useRouter();
   const locale = i18n.language;
+  const settled = useSettled();
+
   const { data } = useLiveData(
     () => accountListQuery(),
     ['accounts', 'account_types', 'transactions'],
+    [],
+    settled,
   );
 
   const rows = useMemo(

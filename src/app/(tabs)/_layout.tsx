@@ -111,6 +111,11 @@ const TabsLayout = () => {
     [folders],
   );
 
+  const hidden = useMemo(
+    () => ALL_TAB_NAMES.filter((name) => !folders.includes(name)),
+    [folders],
+  );
+
   return (
     <BottomSpaceProvider
       extra={
@@ -134,6 +139,12 @@ const TabsLayout = () => {
           {order.map((name) => (
             <TopTabs.Screen key={name} name={name} />
           ))}
+
+          <TopTabs.Protected guard={false}>
+            {hidden.map((name) => (
+              <TopTabs.Screen key={name} name={name} />
+            ))}
+          </TopTabs.Protected>
         </TopTabs>
 
         <Island folders={folders} />

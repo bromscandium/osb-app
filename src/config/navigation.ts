@@ -1,6 +1,6 @@
 export const SCREEN_ANIMATION = 'slide_from_right' as const;
 
-export const SCREEN_ANIMATION_MS = 220;
+export const SCREEN_ANIMATION_MS = 180;
 
 export const SCREEN_GESTURE = {
   animation: SCREEN_ANIMATION,

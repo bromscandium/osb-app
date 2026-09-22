@@ -11,6 +11,7 @@ import {
   FloatingChromeProvider,
   useFloatingChrome,
 } from '@/components/layout/FloatingChrome';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
 import { BackButton } from '@/components/navigation/BackButton';
 import { ToolBar } from '@/components/layout/ToolBar';
@@ -60,12 +61,16 @@ const ScreenBody = ({
   const sliding = useBackSlide(focused);
   const resolved = { ...DEFAULT_EDGES, ...edges };
 
+  const chrome = useBottomSpace() ?? 0;
+
   const padding = {
     paddingTop: resolved.top ? insets.top : 0,
     paddingBottom:
       floating > 0 || !resolved.bottom
         ? 0
-        : bottomPadding(insets.bottom, SPACE.screenY),
+        : chrome > 0
+          ? chrome
+          : bottomPadding(insets.bottom, SPACE.screenY),
   };
 
   const Body = scroll ? ScrollView : View;
