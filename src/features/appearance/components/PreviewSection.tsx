@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useWindowDimensions, View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 
-import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/Button';
 import { ThemePreview } from './ThemePreview';
@@ -21,9 +20,14 @@ export const PreviewSection = () => {
       />
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
-        <ScrollArea style={{ height }}>
+        <ScrollView
+          style={{ maxHeight: height }}
+          nestedScrollEnabled
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
           <ThemePreview />
-        </ScrollArea>
+        </ScrollView>
 
         <View className="pt-3">
           <Button
