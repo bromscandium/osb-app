@@ -141,10 +141,8 @@ export const BackupsPanel = () => {
       <Confirm
         visible={confirming !== null}
         title={t('data.restoreConfirm')}
-        hint={t('data.restoreConfirmHint')}
         confirmLabel={t('common.restore')}
         cancelLabel={t('common.cancel')}
-        destructive
         onCancel={() => setConfirming(null)}
         onConfirm={() => {
           const chosen = confirming;

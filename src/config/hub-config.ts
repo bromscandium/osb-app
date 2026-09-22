@@ -86,7 +86,7 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
     href: '/api-keys',
     labelKey: 'settings.apiKeys',
     icon: 'KeyRound',
-    tint: '#C7543F',
+    tint: '#B8478F',
   },
   {
     href: '/notifications',
@@ -98,19 +98,19 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
     href: '/appearance',
     labelKey: 'settings.appearance',
     icon: 'Palette',
-    tint: '#8A63D2',
+    tint: '#E0793A',
   },
   {
     href: '/language',
     labelKey: 'settings.language',
     icon: 'Globe',
-    tint: '#2FA8A0',
+    tint: '#4FA3D9',
   },
   {
     href: '/storage',
     labelKey: 'data.title',
     icon: 'DatabaseBackup',
-    tint: '#C7543F',
+    tint: '#6B7A8F',
   },
 ];
 
