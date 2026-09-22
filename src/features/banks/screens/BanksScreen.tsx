@@ -48,7 +48,7 @@ const BanksScreen = () => {
   return (
     <DrawerScreen scroll title={t('tabs.banks')}>
       <Stack>
-        <Section title={t('connections.banksTitle')}>
+        <Section>
           <ToggleRow
             label={t('transactions.bankDraftFirst')}
             value={prefs.bankDraftFirst}
