@@ -8,6 +8,7 @@ import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import type { NodeDefinition } from '@/config/hub-config';
 import { useTheme } from '@/lib/theme';
+import { useTabsStore } from '@/store/tabs';
 
 const ISLAND_LIFT = 34;
 const GONE = 180;
@@ -25,6 +26,7 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
 
+  const position = useTabsStore((state) => state.position);
   const [shown] = useState(() => new Animated.Value(away ? 0 : 1));
 
   useEffect(() => {
@@ -40,11 +42,19 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
     return () => run.stop();
   }, [away, shown]);
 
+  const follow = position
+    ? position.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0, 1],
+        extrapolate: 'clamp',
+      })
+    : shown;
+
   const sliding = {
-    opacity: shown,
+    opacity: follow,
     transform: [
       {
-        translateY: shown.interpolate({
+        translateY: follow.interpolate({
           inputRange: [0, 1],
           outputRange: [GONE, 0],
         }),
