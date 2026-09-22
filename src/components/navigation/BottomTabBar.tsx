@@ -14,17 +14,25 @@ import { useTabsStore } from '@/store/tabs';
 
 const ISLAND_LIFT = 34;
 const GONE = 180;
+const CELL = 96;
 const SETTLE_MS = 320;
 const SWIPE = 48;
 
 interface Props {
   entries: readonly NodeDefinition[];
   active: string;
+  span: number;
   away: boolean;
   onPick: (name: string) => void;
 }
 
-export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
+export const BottomTabBar = ({
+  entries,
+  active,
+  span,
+  away,
+  onPick,
+}: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -32,19 +40,15 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
   const position = useTabsStore((state) => state.position);
   const [shown] = useState(() => new Animated.Value(away ? 0 : 1));
 
-  useEffect(() => {
-    if (!position) return;
-
-    const id = position.addListener((state: { value: number }) => {
-      shown.setValue(Math.min(1, Math.max(0, state.value)));
-    });
-
-    return () => position.removeListener(id);
-  }, [position, shown]);
+  const follow = position
+    ? position.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0, 1],
+        extrapolate: 'clamp',
+      })
+    : shown;
 
   useEffect(() => {
-    if (position) return;
-
     const run = Animated.timing(shown, {
       toValue: away ? 0 : 1,
       duration: SETTLE_MS,
@@ -55,13 +59,13 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
     run.start();
 
     return () => run.stop();
-  }, [away, position, shown]);
+  }, [away, shown]);
 
-  const sliding = {
-    opacity: shown,
+  const fading = {
+    opacity: follow,
     transform: [
       {
-        translateY: shown.interpolate({
+        translateY: follow.interpolate({
           inputRange: [0, 1],
           outputRange: [GONE, 0],
         }),
@@ -69,7 +73,42 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
     ],
   };
 
-  const at = entries.findIndex((entry) => entry.name === active);
+  const dropping = {};
+
+  const at = Math.max(
+    0,
+    entries.findIndex((entry) => entry.name === active),
+  );
+
+  const [slid] = useState(() => new Animated.Value(at));
+
+  useEffect(() => {
+    if (position) return;
+
+    const run = Animated.timing(slid, {
+      toValue: at,
+      duration: SETTLE_MS,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    });
+
+    run.start();
+
+    return () => run.stop();
+  }, [at, position, slid]);
+
+  const far = Math.max(2, span);
+
+  const marking = position
+    ? position.interpolate({
+        inputRange: [0, 1, far, far + 1],
+        outputRange: [0, CELL, CELL, CELL * 2],
+        extrapolate: 'clamp',
+      })
+    : slid.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0, CELL],
+      });
 
   const step = (delta: number) => {
     const next = entries[at + delta];
@@ -91,49 +130,62 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
     <Animated.View
       pointerEvents="box-none"
       className="absolute inset-x-0 bottom-0 items-center px-4"
-      style={[{ paddingBottom: insets.bottom + ISLAND_LIFT }, sliding]}
+      style={[{ paddingBottom: insets.bottom + ISLAND_LIFT }, fading]}
     >
-      <GestureDetector gesture={swipe}>
-        <View
-          pointerEvents={away ? 'none' : 'auto'}
-          className="flex-row items-stretch overflow-hidden rounded-lg border border-border"
-          style={{ backgroundColor: theme.card }}
-        >
-          {entries.map((entry) => {
-            const chosen = entry.name === active;
-            const color = chosen ? theme.primary : theme.mutedForeground;
+      <Animated.View pointerEvents="box-none" style={dropping}>
+        <GestureDetector gesture={swipe}>
+          <View
+            pointerEvents={away ? 'none' : 'auto'}
+            className="flex-row items-stretch overflow-hidden rounded-lg border border-border"
+            style={{ backgroundColor: theme.card }}
+          >
+            <Animated.View
+              pointerEvents="none"
+              style={{
+                position: 'absolute',
+                top: 0,
+                bottom: 0,
+                left: 0,
+                width: CELL,
+                backgroundColor: `${theme.primary}1F`,
+                transform: [{ translateX: marking }],
+              }}
+            />
 
-            return (
-              <Press
-                key={entry.name}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: chosen }}
-                accessibilityLabel={t(entry.labelKey)}
-                onPress={() => onPick(entry.name)}
-                className="w-24 items-center justify-center gap-0.5 py-2.5"
-                style={
-                  chosen ? { backgroundColor: `${theme.primary}1F` } : undefined
-                }
-              >
-                <Icon
-                  name={entry.icon}
-                  size={20}
-                  color={color}
-                  strokeWidth={chosen ? 2.2 : 1.8}
-                />
-                <Text
-                  variant="caption"
-                  numberOfLines={1}
-                  className="text-center"
-                  style={{ color, fontSize: 10 }}
+            {entries.map((entry) => {
+              const chosen = entry.name === active;
+              const color = chosen ? theme.primary : theme.mutedForeground;
+
+              return (
+                <Press
+                  key={entry.name}
+                  accessibilityRole="tab"
+                  accessibilityState={{ selected: chosen }}
+                  accessibilityLabel={t(entry.labelKey)}
+                  onPress={() => onPick(entry.name)}
+                  className="items-center justify-center gap-0.5 py-2.5"
+                  style={{ width: CELL }}
                 >
-                  {t(entry.labelKey)}
-                </Text>
-              </Press>
-            );
-          })}
-        </View>
-      </GestureDetector>
+                  <Icon
+                    name={entry.icon}
+                    size={20}
+                    color={color}
+                    strokeWidth={chosen ? 2.2 : 1.8}
+                  />
+                  <Text
+                    variant="caption"
+                    numberOfLines={1}
+                    className="text-center"
+                    style={{ color, fontSize: 10 }}
+                  >
+                    {t(entry.labelKey)}
+                  </Text>
+                </Press>
+              );
+            })}
+          </View>
+        </GestureDetector>
+      </Animated.View>
     </Animated.View>
   );
 };
