@@ -83,6 +83,12 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
     tint: '#3FA46A',
   },
   {
+    href: '/api-keys',
+    labelKey: 'settings.apiKeys',
+    icon: 'KeyRound',
+    tint: '#C7543F',
+  },
+  {
     href: '/notifications',
     labelKey: 'notifications.title',
     icon: 'Bell',

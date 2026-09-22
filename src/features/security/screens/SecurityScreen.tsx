@@ -30,11 +30,6 @@ import {
   securityToggles,
   type SecurityToggle,
 } from '@/features/security/domain/toggles';
-import {
-  forgetPassword,
-  heldPassword,
-} from '@/features/data/domain/backup-password';
-import { sealsBackups, setSealsBackups } from '@/features/data/domain/sealing';
 
 const SETTERS = {
   biometrics: setBiometricsEnabled,
@@ -61,16 +56,6 @@ const SecurityScreen = () => {
   const { data: settings } = useQuery({
     queryKey: SETTINGS_KEY,
     queryFn: getLockSettings,
-  });
-
-  const { data: sealing } = useQuery({
-    queryKey: ['backup', 'sealing'],
-    queryFn: sealsBackups,
-  });
-
-  const { data: held } = useQuery({
-    queryKey: ['backup', 'password'],
-    queryFn: heldPassword,
   });
 
   const { data: biometrics } = useQuery({
@@ -215,51 +200,6 @@ const SecurityScreen = () => {
             />
           </Section>
         ))}
-
-        <Section title={t('settings.apiKeys')} hint={t('settings.apiKeysHint')}>
-          <Button
-            variant="outline"
-            label={t('settings.apiKeys')}
-            onPress={() => router.push('/api-keys')}
-          />
-        </Section>
-
-        <Section title={t('security.backupEncryption')}>
-          <Stack gap="field">
-            <ToggleRow
-              label={t('security.backupSealing')}
-              hint={t('security.backupSealingHint')}
-              value={sealing ?? false}
-              onValueChange={(value) => {
-                void setSealsBackups(value).then(() =>
-                  queryClient.invalidateQueries({ queryKey: ['backup'] }),
-                );
-              }}
-            />
-
-            <Text variant="caption">
-              {held ? t('data.passwordHint') : t('data.passwordMissing')}
-            </Text>
-
-            {held ? (
-              <Button
-                variant="ghost"
-                label={t('data.passwordForget')}
-                onPress={() => {
-                  void forgetPassword().then(() =>
-                    queryClient.invalidateQueries({ queryKey: ['backup'] }),
-                  );
-                }}
-              />
-            ) : null}
-
-            <Button
-              variant="outline"
-              label={t('data.title')}
-              onPress={() => router.push('/storage')}
-            />
-          </Stack>
-        </Section>
       </Stack>
     </DrawerScreen>
   );

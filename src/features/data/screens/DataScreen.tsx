@@ -10,6 +10,7 @@ import { LAYOUT } from '@/config/spacing';
 import { BackupsPanel } from '@/features/data/components/BackupsPanel';
 import { FolderSection } from '@/features/data/components/FolderSection';
 import { RhythmSection } from '@/features/data/components/RhythmSection';
+import { SealingSection } from '@/features/data/components/SealingSection';
 import { TransferPanel } from '@/features/data/components/TransferPanel';
 
 const views = ['backups', 'transfer'] as const;
@@ -35,6 +36,7 @@ const DataScreen = () => {
         <ScrollArea contentContainerClassName={LAYOUT.screen}>
           <Stack>
             <TransferPanel />
+            <SealingSection />
           </Stack>
         </ScrollArea>
       </SlideTabs>
