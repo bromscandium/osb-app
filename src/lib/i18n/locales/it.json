@@ -764,10 +764,9 @@
       "backups": "Backup",
       "transfer": "Importa ed esporta"
     },
-    "folderTitle": "Cartella per le copie",
     "folderChosen": "Salvato in “{{name}}”",
-    "folderChoose": "Scegli una cartella",
-    "folderChange": "Cambia cartella",
+    "folderChoose": "Scegli una cartella per le copie",
+    "folderChange": "Cambia la cartella delle copie",
     "folderForget": "Dimentica la cartella",
     "folderRefused": "La cartella ha rifiutato: {{why}}",
     "passwordTitle": "Password di backup",

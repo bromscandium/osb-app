@@ -775,10 +775,9 @@
       "backups": "Zálohy",
       "transfer": "Import a export"
     },
-    "folderTitle": "Priečinok pre kópie",
     "folderChosen": "Uložené do „{{name}}“",
-    "folderChoose": "Vybrať priečinok",
-    "folderChange": "Zmeniť priečinok",
+    "folderChoose": "Vybrať priečinok pre kópie",
+    "folderChange": "Zmeniť priečinok pre kópie",
     "folderForget": "Zabudnúť priečinok",
     "folderRefused": "Priečinok odmietol: {{why}}",
     "passwordTitle": "Heslo zálohy",

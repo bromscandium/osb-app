@@ -764,10 +764,9 @@
       "backups": "Copias de seguridad",
       "transfer": "Importar y exportar"
     },
-    "folderTitle": "Carpeta para copias",
     "folderChosen": "Guardado en “{{name}}”",
-    "folderChoose": "Elegir carpeta",
-    "folderChange": "Cambiar carpeta",
+    "folderChoose": "Elegir carpeta para las copias",
+    "folderChange": "Cambiar la carpeta de las copias",
     "folderForget": "Olvidar carpeta",
     "folderRefused": "La carpeta se negó: {{why}}",
     "passwordTitle": "Contraseña de copia de seguridad",

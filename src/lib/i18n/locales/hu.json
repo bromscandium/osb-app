@@ -753,10 +753,9 @@
       "backups": "Biztonsági mentések",
       "transfer": "Importálás és exportálás"
     },
-    "folderTitle": "Mappa a mentésekhez",
     "folderChosen": "Mentve ide: „{{name}}”",
-    "folderChoose": "Mappa kiválasztása",
-    "folderChange": "Mappa módosítása",
+    "folderChoose": "Mappa választása a másolatoknak",
+    "folderChange": "Másolatok mappájának módosítása",
     "folderForget": "Mappa elfelejtése",
     "folderRefused": "A mappa elutasította: {{why}}",
     "passwordTitle": "Biztonsági mentés jelszava",

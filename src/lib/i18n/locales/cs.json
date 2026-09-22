@@ -775,10 +775,9 @@
       "backups": "Zálohy",
       "transfer": "Import a export"
     },
-    "folderTitle": "Složka pro zálohy",
     "folderChosen": "Uloženo do „{{name}}“",
-    "folderChoose": "Vybrat složku",
-    "folderChange": "Změnit složku",
+    "folderChoose": "Zvolit složku pro kopie",
+    "folderChange": "Změnit složku pro kopie",
     "folderForget": "Zapomenout složku",
     "folderRefused": "Složka odmítla: {{why}}",
     "passwordTitle": "Heslo k zálohám",

@@ -23,7 +23,7 @@ export const FolderSection = () => {
   const refresh = () => queryClient.invalidateQueries({ queryKey: KEY });
 
   return (
-    <Section title={t('data.folderTitle')}>
+    <Section>
       <Stack gap="field">
         {folder ? (
           <Text variant="caption">

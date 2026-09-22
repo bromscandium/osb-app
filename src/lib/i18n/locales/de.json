@@ -753,10 +753,9 @@
       "backups": "Backups",
       "transfer": "Import und Export"
     },
-    "folderTitle": "Ordner für Sicherungen",
     "folderChosen": "Gespeichert unter „{{name}}“",
-    "folderChoose": "Ordner auswählen",
-    "folderChange": "Ordner ändern",
+    "folderChoose": "Ordner für Kopien wählen",
+    "folderChange": "Ordner für Kopien ändern",
     "folderForget": "Ordner vergessen",
     "folderRefused": "Der Ordner hat abgelehnt: {{why}}",
     "passwordTitle": "Sicherungspasswort",

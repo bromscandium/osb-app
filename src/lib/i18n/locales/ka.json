@@ -753,10 +753,9 @@
       "backups": "სარეზერვო ასლები",
       "transfer": "შემოტანა და გატანა"
     },
-    "folderTitle": "საქაღალდე ასლებისთვის",
     "folderChosen": "იწერება „{{name}}“-ში",
-    "folderChoose": "საქაღალდის არჩევა",
-    "folderChange": "საქაღალდის შეცვლა",
+    "folderChoose": "აირჩიეთ საქაღალდე ასლებისთვის",
+    "folderChange": "ასლების საქაღალდის შეცვლა",
     "folderForget": "საქაღალდის დავიწყება",
     "folderRefused": "საქაღალდემ უარი თქვა: {{why}}",
     "passwordTitle": "ასლის პაროლი",

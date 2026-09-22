@@ -753,10 +753,9 @@
       "backups": "Säkerhetskopior",
       "transfer": "Import och export"
     },
-    "folderTitle": "Mapp för kopior",
     "folderChosen": "Skriven till ”{{name}}”",
-    "folderChoose": "Välj en mapp",
-    "folderChange": "Byt mapp",
+    "folderChoose": "Välj mapp för kopior",
+    "folderChange": "Byt mapp för kopior",
     "folderForget": "Glöm mappen",
     "folderRefused": "Mappen nekade: {{why}}",
     "passwordTitle": "Lösenord för säkerhetskopia",

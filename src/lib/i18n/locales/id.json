@@ -742,10 +742,9 @@
       "backups": "Cadangan",
       "transfer": "Impor dan ekspor"
     },
-    "folderTitle": "Folder untuk salinan",
     "folderChosen": "Disimpan ke “{{name}}”",
-    "folderChoose": "Pilih folder",
-    "folderChange": "Ubah folder",
+    "folderChoose": "Pilih folder untuk salinan",
+    "folderChange": "Ubah folder untuk salinan",
     "folderForget": "Lupakan folder",
     "folderRefused": "Folder menolak: {{why}}",
     "passwordTitle": "Kata sandi cadangan",

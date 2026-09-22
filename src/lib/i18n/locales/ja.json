@@ -742,10 +742,9 @@
       "backups": "バックアップ",
       "transfer": "インポートとエクスポート"
     },
-    "folderTitle": "バックアップ用フォルダ",
     "folderChosen": "「{{name}}」に保存しました",
-    "folderChoose": "フォルダを選択",
-    "folderChange": "フォルダを変更",
+    "folderChoose": "コピーの保存先を選ぶ",
+    "folderChange": "コピーの保存先を変える",
     "folderForget": "フォルダの割り当てを解除",
     "folderRefused": "フォルダーに拒否されました: {{why}}",
     "passwordTitle": "バックアップのパスワード",

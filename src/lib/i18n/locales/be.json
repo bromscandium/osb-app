@@ -775,10 +775,9 @@
       "backups": "Рэзервовыя копіі",
       "transfer": "Імпарт і экспарт"
     },
-    "folderTitle": "Папка для копій",
     "folderChosen": "Запісана ў «{{name}}»",
-    "folderChoose": "Выбраць папку",
-    "folderChange": "Змяніць папку",
+    "folderChoose": "Абраць тэчку для копій",
+    "folderChange": "Змяніць тэчку для копій",
     "folderForget": "Забыць папку",
     "folderRefused": "Тэчка адмовіла: {{why}}",
     "passwordTitle": "Пароль рэзервовай копіі",

@@ -742,10 +742,9 @@
       "backups": "Bản sao lưu",
       "transfer": "Nhập và xuất"
     },
-    "folderTitle": "Thư mục chứa bản sao",
     "folderChosen": "Đã ghi vào “{{name}}”",
-    "folderChoose": "Chọn thư mục",
-    "folderChange": "Đổi thư mục",
+    "folderChoose": "Chọn thư mục cho bản sao",
+    "folderChange": "Đổi thư mục cho bản sao",
     "folderForget": "Quên thư mục",
     "folderRefused": "Thư mục đã từ chối: {{why}}",
     "passwordTitle": "Mật khẩu sao lưu",

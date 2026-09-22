@@ -764,10 +764,9 @@
       "backups": "Cópias de segurança",
       "transfer": "Importar e exportar"
     },
-    "folderTitle": "Pasta para cópias",
     "folderChosen": "Guardado em “{{name}}”",
-    "folderChoose": "Escolher pasta",
-    "folderChange": "Alterar pasta",
+    "folderChoose": "Escolher pasta para as cópias",
+    "folderChange": "Alterar a pasta das cópias",
     "folderForget": "Esquecer pasta",
     "folderRefused": "A pasta recusou: {{why}}",
     "passwordTitle": "Palavra-passe de cópia de segurança",

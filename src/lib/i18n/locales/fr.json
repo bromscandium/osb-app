@@ -764,10 +764,9 @@
       "backups": "Sauvegardes",
       "transfer": "Importer et exporter"
     },
-    "folderTitle": "Dossier des copies",
     "folderChosen": "Enregistré dans « {{name}} »",
-    "folderChoose": "Choisir un dossier",
-    "folderChange": "Changer de dossier",
+    "folderChoose": "Choisir un dossier pour les copies",
+    "folderChange": "Changer le dossier des copies",
     "folderForget": "Oublier le dossier",
     "folderRefused": "Le dossier a refusé : {{why}}",
     "passwordTitle": "Mot de passe de sauvegarde",

@@ -753,10 +753,9 @@
       "backups": "बैकअप",
       "transfer": "आयात और निर्यात"
     },
-    "folderTitle": "कॉपी के लिए फ़ोल्डर",
     "folderChosen": "“{{name}}” में लिखा गया",
-    "folderChoose": "फ़ोल्डर चुनें",
-    "folderChange": "फ़ोल्डर बदलें",
+    "folderChoose": "प्रतियों के लिए फ़ोल्डर चुनें",
+    "folderChange": "प्रतियों का फ़ोल्डर बदलें",
     "folderForget": "फ़ोल्डर भूल जाएं",
     "folderRefused": "फ़ोल्डर ने मना कर दिया: {{why}}",
     "passwordTitle": "बैकअप पासवर्ड",

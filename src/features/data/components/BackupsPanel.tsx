@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { BusyOverlay } from '@/components/overlays/BusyOverlay';
+import { Confirm } from '@/components/overlays/Confirm';
 import { useToast } from '@/components/overlays/Toast';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
@@ -48,6 +49,7 @@ export const BackupsPanel = () => {
   });
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState<Asking>(null);
+  const [confirming, setConfirming] = useState<BackupEntry | null>(null);
 
   const run = async (task: () => Promise<string | null>) => {
     setBusy(true);
@@ -136,6 +138,22 @@ export const BackupsPanel = () => {
 
   return (
     <>
+      <Confirm
+        visible={confirming !== null}
+        title={t('data.restoreConfirm')}
+        hint={t('data.restoreConfirmHint')}
+        confirmLabel={t('common.restore')}
+        cancelLabel={t('common.cancel')}
+        destructive
+        onCancel={() => setConfirming(null)}
+        onConfirm={() => {
+          const chosen = confirming;
+          setConfirming(null);
+
+          if (chosen) open(chosen);
+        }}
+      />
+
       <BusyOverlay visible={busy} />
 
       <PassphrasePrompt
@@ -192,7 +210,7 @@ export const BackupsPanel = () => {
                       variant="outline"
                       disabled={busy}
                       label={t('backup.restoreThis')}
-                      onPress={() => open(entry)}
+                      onPress={() => setConfirming(entry)}
                     />
                   </View>
                 </Card>

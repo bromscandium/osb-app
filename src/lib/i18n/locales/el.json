@@ -753,10 +753,9 @@
       "backups": "Αντίγραφα ασφαλείας",
       "transfer": "Εισαγωγή και εξαγωγή"
     },
-    "folderTitle": "Φάκελος αντιγράφων",
     "folderChosen": "Αποθηκεύτηκε στο «{{name}}»",
-    "folderChoose": "Επιλογή φακέλου",
-    "folderChange": "Αλλαγή φακέλου",
+    "folderChoose": "Επιλογή φακέλου για αντίγραφα",
+    "folderChange": "Αλλαγή φακέλου για αντίγραφα",
     "folderForget": "Κατάργηση φακέλου",
     "folderRefused": "Ο φάκελος αρνήθηκε: {{why}}",
     "passwordTitle": "Κωδικός αντιγράφων ασφαλείας",

@@ -764,10 +764,9 @@
       "backups": "Copii de rezervă",
       "transfer": "Import și export"
     },
-    "folderTitle": "Dosar pentru copii",
     "folderChosen": "Salvat în „{{name}}”",
-    "folderChoose": "Alege un dosar",
-    "folderChange": "Schimbă dosarul",
+    "folderChoose": "Alege folderul pentru copii",
+    "folderChange": "Schimbă folderul pentru copii",
     "folderForget": "Elimină dosarul",
     "folderRefused": "Dosarul a refuzat: {{why}}",
     "passwordTitle": "Parolă pentru copii",

@@ -775,10 +775,9 @@
       "backups": "Kopie zapasowe",
       "transfer": "Import i eksport"
     },
-    "folderTitle": "Folder kopii",
     "folderChosen": "Zapisano w „{{name}}”",
-    "folderChoose": "Wybierz folder",
-    "folderChange": "Zmień folder",
+    "folderChoose": "Wybierz folder na kopie",
+    "folderChange": "Zmień folder na kopie",
     "folderForget": "Zapomnij folder",
     "folderRefused": "Folder odmówił: {{why}}",
     "passwordTitle": "Hasło kopii zapasowej",

@@ -753,10 +753,9 @@
       "backups": "Back-ups",
       "transfer": "Importeren en exporteren"
     },
-    "folderTitle": "Map voor kopieën",
     "folderChosen": "Weggeschreven naar “{{name}}”",
-    "folderChoose": "Kies een map",
-    "folderChange": "Map wijzigen",
+    "folderChoose": "Map voor kopieën kiezen",
+    "folderChange": "Map voor kopieën wijzigen",
     "folderForget": "Vergeet de map",
     "folderRefused": "De map weigerde: {{why}}",
     "passwordTitle": "Back-upwachtwoord",

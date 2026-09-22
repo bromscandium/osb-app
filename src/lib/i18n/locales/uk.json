@@ -775,10 +775,9 @@
       "backups": "Резервні копії",
       "transfer": "Імпорт та експорт"
     },
-    "folderTitle": "Тека для копій",
     "folderChosen": "Пишеться в «{{name}}»",
-    "folderChoose": "Обрати теку",
-    "folderChange": "Змінити теку",
+    "folderChoose": "Обрати теку для копій",
+    "folderChange": "Змінити теку для копій",
     "folderForget": "Забути теку",
     "folderRefused": "Тека відмовила: {{why}}",
     "passwordTitle": "Пароль копій",

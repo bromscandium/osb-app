@@ -753,10 +753,9 @@
       "backups": "Backups",
       "transfer": "Import and export"
     },
-    "folderTitle": "Folder for copies",
     "folderChosen": "Written to “{{name}}”",
-    "folderChoose": "Choose a folder",
-    "folderChange": "Change folder",
+    "folderChoose": "Choose a folder for copies",
+    "folderChange": "Change the folder for copies",
     "folderForget": "Forget the folder",
     "folderRefused": "The folder refused: {{why}}",
     "passwordTitle": "Backup password",

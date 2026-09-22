@@ -742,10 +742,9 @@
       "backups": "백업",
       "transfer": "가져오기 및 내보내기"
     },
-    "folderTitle": "사본 저장 폴더",
     "folderChosen": "{{name}}에 저장됨",
-    "folderChoose": "폴더 선택",
-    "folderChange": "폴더 변경",
+    "folderChoose": "사본 폴더 선택",
+    "folderChange": "사본 폴더 변경",
     "folderForget": "폴더 연결 해제",
     "folderRefused": "폴더가 거부했습니다: {{why}}",
     "passwordTitle": "백업 비밀번호",

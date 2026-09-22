@@ -753,10 +753,9 @@
       "backups": "Yedekler",
       "transfer": "İçe ve dışa aktar"
     },
-    "folderTitle": "Kopya klasörü",
     "folderChosen": "“{{name}}” konumuna yazıldı",
-    "folderChoose": "Klasör seç",
-    "folderChange": "Klasörü değiştir",
+    "folderChoose": "Kopyalar için klasör seç",
+    "folderChange": "Kopyalar klasörünü değiştir",
     "folderForget": "Klasörü unut",
     "folderRefused": "Klasör kabul etmedi: {{why}}",
     "passwordTitle": "Yedek parolası",

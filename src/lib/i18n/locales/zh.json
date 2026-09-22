@@ -742,10 +742,9 @@
       "backups": "备份",
       "transfer": "导入与导出"
     },
-    "folderTitle": "备份文件夹",
     "folderChosen": "已写入“{{name}}”",
-    "folderChoose": "选择文件夹",
-    "folderChange": "更改文件夹",
+    "folderChoose": "选择备份文件夹",
+    "folderChange": "更改备份文件夹",
     "folderForget": "忘掉此文件夹",
     "folderRefused": "该文件夹拒绝了：{{why}}",
     "passwordTitle": "备份密码",
