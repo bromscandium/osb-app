@@ -486,6 +486,13 @@ export const TransactionForm = ({
             prices={form.itemPrices}
             scanned={scanned}
             onPrices={(itemPrices) => update('itemPrices', itemPrices)}
+            onDropped={(gone) =>
+              setScanned((at) =>
+                at
+                  .filter((one) => one !== gone)
+                  .map((one) => (one > gone ? one - 1 : one)),
+              )
+            }
             error={errors.itemsLine}
             separate={prefs.separateItems}
             suggestions={suggestions}

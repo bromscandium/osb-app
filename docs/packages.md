@@ -103,6 +103,13 @@ Navigation and gesture substrate. Reanimated 4 requires
 `react-native-worklets/plugin` in `babel.config.js` — it is listed last, as the
 plugin requires.
 
+### react-native-keyboard-controller
+
+Reports the keyboard height frame by frame, inside a `Modal` too, so content
+follows the keyboard instead of jumping when Android's `keyboardDidHide`
+arrives after it has already gone. `useKeyboardHeight` is its only consumer;
+Reanimated's `useAnimatedKeyboard` is deprecated in its favour.
+
 ---
 
 ## Platform

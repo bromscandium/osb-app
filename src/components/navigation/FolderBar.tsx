@@ -39,8 +39,13 @@ export const FolderBar = ({ children }: Props) => {
       })
     : 0;
 
+  const mine = name === here;
+
   return (
-    <Animated.View style={{ transform: [{ translateX: held }] }}>
+    <Animated.View
+      pointerEvents={mine ? 'box-none' : 'none'}
+      style={{ transform: [{ translateX: held }], opacity: mine ? 1 : 0 }}
+    >
       <View className="border-y border-border">
         <FolderChips
           folders={folders}

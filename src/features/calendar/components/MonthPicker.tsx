@@ -1,8 +1,9 @@
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useMemo } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { addMonths, monthTitle } from '@/features/calendar/domain/month';
 import { useTheme } from '@/lib/theme';
@@ -26,16 +27,16 @@ export const MonthPicker = ({
 
   return (
     <View className="flex-row items-center gap-2">
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel="<"
         onPress={() => onMonthChange(addMonths(month, -1))}
-        className="h-10 w-10 items-center justify-center rounded-full border border-border active:opacity-70"
+        className="h-10 w-10 items-center justify-center rounded-full border border-border"
       >
         <ChevronLeft color={theme.foreground} size={18} />
-      </Pressable>
+      </Press>
 
-      <View className="h-10 flex-1 items-center justify-center rounded-full border border-border px-3">
+      <View className="h-12 flex-1 items-center justify-center rounded-full border border-border px-3">
         <Text variant="label" numberOfLines={1}>
           {title}
         </Text>
@@ -46,14 +47,14 @@ export const MonthPicker = ({
         ) : null}
       </View>
 
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel=">"
         onPress={() => onMonthChange(addMonths(month, 1))}
-        className="h-10 w-10 items-center justify-center rounded-full border border-border active:opacity-70"
+        className="h-10 w-10 items-center justify-center rounded-full border border-border"
       >
         <ChevronRight color={theme.foreground} size={18} />
-      </Pressable>
+      </Press>
     </View>
   );
 };

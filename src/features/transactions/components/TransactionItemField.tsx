@@ -33,6 +33,7 @@ interface Props {
   prices: readonly string[];
   scanned?: readonly number[];
   onPrices: (prices: string[]) => void;
+  onDropped?: (at: number) => void;
   suggestions: readonly Suggestion[];
   onChange: (value: string) => void;
   onBlur: () => void;
@@ -46,6 +47,7 @@ export const TransactionItemField = ({
   prices,
   scanned = [],
   onPrices,
+  onDropped,
   suggestions,
   onChange,
   onBlur,
@@ -172,6 +174,7 @@ export const TransactionItemField = ({
             onPress={() => {
               onChange(itemDropped(value, at));
               onPrices(priceDropped(prices, at));
+              onDropped?.(at);
             }}
             className="h-13 w-13 items-center justify-center rounded-lg border border-input"
           >

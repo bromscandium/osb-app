@@ -159,7 +159,7 @@ jobs:
       - name: Find the APK
         id: apk
         run: |
-          out="osb-app-${{ steps.version.outputs.version }}-${{ steps.version.outputs.codename }}.apk"
+          out="osb-app-${{ steps.version.outputs.version }}-${{ steps.version.outputs.codename }}-universal.apk"
           src="android/app/build/outputs/apk/release/$out"
           if [ ! -f "$src" ]; then
             echo "::error::assembleRelease produced no $out."

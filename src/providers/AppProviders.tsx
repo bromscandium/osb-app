@@ -3,6 +3,7 @@ import { ThemeProvider } from 'expo-router';
 import { useMemo } from 'react';
 import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { vars } from 'nativewind';
 
@@ -44,15 +45,17 @@ export const AppProviders = ({ children }: Props) => {
         className={scheme === 'dark' ? 'dark' : ''}
       >
         <SafeAreaProvider>
-          <ThemeProvider value={navigationTheme}>
-            <QueryClientProvider client={queryClient}>
-              <ToastProvider>
-                <NoticeProvider>
-                  <LockGate>{children}</LockGate>
-                </NoticeProvider>
-              </ToastProvider>
-            </QueryClientProvider>
-          </ThemeProvider>
+          <KeyboardProvider>
+            <ThemeProvider value={navigationTheme}>
+              <QueryClientProvider client={queryClient}>
+                <ToastProvider>
+                  <NoticeProvider>
+                    <LockGate>{children}</LockGate>
+                  </NoticeProvider>
+                </ToastProvider>
+              </QueryClientProvider>
+            </ThemeProvider>
+          </KeyboardProvider>
         </SafeAreaProvider>
       </View>
     </GestureHandlerRootView>

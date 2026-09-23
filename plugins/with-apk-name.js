@@ -11,10 +11,10 @@ android.applicationVariants.all { variant ->
         def built = project.hasProperty("reactNativeArchitectures")
             ? project.property("reactNativeArchitectures").split(",").findAll { it }
             : []
-        def tag = built.size() == 1 ? (built[0] == "arm64-v8a" ? "arm64" : built[0]) : ""
-        def lone = tag ? "-\${tag}" : ""
+        def shorten = { abi -> abi == "arm64-v8a" ? "arm64" : abi == "armeabi-v7a" ? "arm32" : abi }
+        def tag = built.size() == 1 ? shorten(built[0]) : "universal"
         def suffix = kind == "release" ? "" : "-\${kind}"
-        outputFileName = "osb-app-\${name}-${codename}\${lone}\${suffix}.apk"
+        outputFileName = "osb-app-\${name}-${codename}-\${tag}\${suffix}.apk"
     }
 }
 `;

@@ -244,7 +244,7 @@ providers requires a real build (`bun run build:apk`), installed once.
 
 `bun run build:release` is the build for other people: it carries
 `armeabi-v7a`, `arm64-v8a` and `x86_64`, so it installs on a 32-bit phone and
-on an emulator, and lands as `osb-app-<version>-<codename>.apk`. CI builds this
+on an emulator, and lands as `osb-app-<version>-<codename>-universal.apk`. CI builds this
 one. `bun run build:apk` is the build for this machine: `arm64-v8a` only, half
 the size, and named `osb-app-<version>-<codename>-arm64.apk` so the two are
 never confused. A phone that answers **"not compatible with your device"** was
