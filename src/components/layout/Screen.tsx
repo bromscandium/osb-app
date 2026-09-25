@@ -66,13 +66,11 @@ const ScreenBody = ({
   const padding = {
     paddingTop: resolved.top ? insets.top : 0,
     paddingBottom:
-      floating > 0
+      floating > 0 || !resolved.bottom
         ? 0
         : chrome > 0
           ? chrome
-          : resolved.bottom
-            ? bottomPadding(insets.bottom, SPACE.screenY)
-            : 0,
+          : bottomPadding(insets.bottom, SPACE.screenY),
   };
 
   const Body = scroll ? ScrollView : View;

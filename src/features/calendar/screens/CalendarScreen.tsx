@@ -107,7 +107,7 @@ const CalendarScreen = () => {
   useFolderChrome(null);
 
   return (
-    <Screen padded={false} edges={{ top: false, bottom: false }}>
+    <Screen padded={false} edges={{ top: false }}>
       <FolderBar>
         <MonthPicker
           month={month}

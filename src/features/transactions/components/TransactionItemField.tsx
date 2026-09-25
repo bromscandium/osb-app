@@ -1,5 +1,4 @@
 import Plus from 'lucide-react-native/icons/plus';
-import X from 'lucide-react-native/icons/x';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, Pressable, View } from 'react-native';
@@ -7,8 +6,8 @@ import { Keyboard, Pressable, View } from 'react-native';
 import { Field } from '@/components/fields/Field';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Button } from '@/components/ui/Button';
+import { SquareButton } from '@/components/ui/SquareButton';
 import { Input } from '@/components/ui/Input';
-import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 import { formatUnsigned, microsFromRaw } from '@/lib/money';
@@ -168,18 +167,20 @@ export const TransactionItemField = ({
 
           {priceField(at)}
 
-          <Press
-            accessibilityRole="button"
-            accessibilityLabel={`${item} · ${t('common.delete')}`}
+          <SquareButton
+            icon="X"
+            label={`${item} · ${t('common.delete')}`}
+            side={52}
+            look="field"
+            tone={theme.mutedForeground}
+            iconSize={16}
+            strokeWidth={2.5}
             onPress={() => {
               onChange(itemDropped(value, at));
               onPrices(priceDropped(prices, at));
               onDropped?.(at);
             }}
-            className="h-13 w-13 items-center justify-center rounded-lg border border-input"
-          >
-            <X size={16} strokeWidth={2.5} color={theme.mutedForeground} />
-          </Press>
+          />
         </View>
       ))}
 
@@ -206,17 +207,23 @@ export const TransactionItemField = ({
         {priceField(held.length, held.length === 0)}
 
         {held.length === 0 ? null : (
-          <Press
-            accessibilityRole="button"
-            accessibilityLabel={t('common.delete')}
+          <SquareButton
+            icon="X"
+            label={t('common.delete')}
+            side={52}
+            look="field"
+            tone={theme.mutedForeground}
+            iconSize={16}
+            strokeWidth={2.5}
             onPress={() => {
-              onChange(asItems(held, ''));
+              onChange(
+                typing.trim().length > 0
+                  ? asItems(held, '')
+                  : asItems(held.slice(0, -1), held.at(-1) ?? ''),
+              );
               onPrices(priceDropped(prices, held.length));
             }}
-            className="h-13 w-13 items-center justify-center rounded-lg border border-input"
-          >
-            <X size={16} strokeWidth={2.5} color={theme.mutedForeground} />
-          </Press>
+          />
         )}
       </View>
 

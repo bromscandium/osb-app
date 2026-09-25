@@ -132,13 +132,16 @@ export const AmountField = ({
           setExpression(value);
           setOpen(true);
         }}
-        className="h-14 flex-row items-center gap-3 rounded-lg border border-input bg-background px-3 active:opacity-70"
+        className="min-h-14 flex-row items-center gap-3 rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         {leading}
 
         <Text
           variant="title"
           className="flex-1"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          style={{ includeFontPadding: false, textAlignVertical: 'center' }}
           tone={value ? 'default' : 'muted'}
         >
           {value || '0'}

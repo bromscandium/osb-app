@@ -1,6 +1,8 @@
 import type { LucideProps } from 'lucide-react-native';
 import { createElement } from 'react';
 
+import { useUiScale } from '@/hooks/useSquare';
+
 import { ICONS } from './registry';
 import { CurrencyGlyph } from './currency/CurrencyGlyph';
 import { isCurrencyIcon } from './currency/marks';
@@ -12,7 +14,13 @@ interface Props extends LucideProps {
 
 const FALLBACK = 'Shapes' as const;
 
-export const Icon = ({ name, ...props }: Props) => {
+export const Icon = ({ name, size, ...rest }: Props) => {
+  const scale = useUiScale();
+  const props = {
+    ...rest,
+    size: typeof size === 'number' ? Math.round(size * scale) : size,
+  };
+
   if (isCurrencyIcon(name)) {
     return (
       <CurrencyGlyph

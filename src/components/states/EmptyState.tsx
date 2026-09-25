@@ -29,7 +29,7 @@ export const EmptyState = ({ icon, title, hint, children }: Props) => {
         />
       </View>
 
-      <View className="w-full max-w-sm gap-2">
+      <View className="w-full gap-2">
         <Text variant="heading" className="w-full text-center">
           {title}
         </Text>

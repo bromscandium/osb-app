@@ -6,9 +6,10 @@ import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { definitionFor } from '@/config/tab-config';
 import { useTheme } from '@/lib/theme';
+import { useUiScale } from '@/hooks/useSquare';
 import type { Position } from '@/store/tabs';
 
-const HEIGHT = 48;
+export const FOLDER_CHIPS_HEIGHT = 48;
 
 interface Props {
   folders: readonly string[];
@@ -21,6 +22,7 @@ export const FolderChips = ({ folders, active, position, onPick }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const [span, setSpan] = useState(0);
+  const HEIGHT = Math.round(FOLDER_CHIPS_HEIGHT * useUiScale());
 
   const count = Math.max(1, folders.length);
   const cell = span / count;

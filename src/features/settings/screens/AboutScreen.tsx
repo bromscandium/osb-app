@@ -3,6 +3,8 @@ import * as Linking from 'expo-linking';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
+import { buildLine } from '@/features/settings/domain/build-line';
+import { readBuild } from '@modules/osb-build';
 
 import { Section } from '@/components/rows/Section';
 import { OsbLogo } from '@/components/brand/OsbLogo';
@@ -21,6 +23,7 @@ import {
 
 const AboutScreen = () => {
   const { t } = useTranslation();
+  const build = buildLine(readBuild(), Constants.expoConfig?.extra?.codename);
 
   return (
     <DrawerScreen scroll title={t('settings.about')}>
@@ -37,6 +40,12 @@ const AboutScreen = () => {
               {Constants.expoConfig?.version ?? '1.0.0'}
             </Text>
           </View>
+          {build ? (
+            <View className="flex-row items-center">
+              <Text className="flex-1">{t('settings.build')}</Text>
+              <Text variant="caption">{build}</Text>
+            </View>
+          ) : null}
         </Section>
 
         <Section title={t('about.author')}>
@@ -56,7 +65,7 @@ const AboutScreen = () => {
           />
         </Section>
 
-        <Section title={t('about.contact')} hint={CONTACT_EMAIL}>
+        <Section title={t('about.contact')}>
           <View className="gap-2 pt-2">
             <Button
               variant="outline"

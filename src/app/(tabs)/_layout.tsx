@@ -1,11 +1,12 @@
 import { TopTabs } from 'expo-router/js-top-tabs';
 import type { MaterialTopTabBarProps } from 'expo-router/js-top-tabs';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomSpaceProvider } from '@/components/navigation/BottomSpace';
 import { BottomTabBar } from '@/components/navigation/BottomTabBar';
+import { FolderStrip } from '@/components/navigation/FolderStrip';
 import { TabChrome } from '@/components/navigation/TabChrome';
 import { ISLAND_GAP, tabBarHeight } from '@/config/layout';
 import {
@@ -37,18 +38,27 @@ interface ChromeProps {
   state: NodeState;
   navigation: NodeNavigation;
   position: Position;
+  onHeight: (height: number) => void;
 }
 
-const Chrome = ({ folders, state, navigation, position }: ChromeProps) => {
+const Chrome = ({
+  folders,
+  state,
+  navigation,
+  position,
+  onHeight,
+}: ChromeProps) => {
   useNodeBack(state, navigation, folders);
 
   return (
-    <TabChrome
-      folders={folders}
-      state={state}
-      navigation={navigation}
-      position={position}
-    />
+    <View onLayout={(event) => onHeight(event.nativeEvent.layout.height)}>
+      <TabChrome
+        folders={folders}
+        state={state}
+        navigation={navigation}
+        position={position}
+      />
+    </View>
   );
 };
 
@@ -81,6 +91,7 @@ const TabsLayout = () => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const fontScale = useAppearanceStore((state) => state.fontScale);
+  const [top, setTop] = useState(0);
   const visibleTabs = useNavigationStore((state) => state.visibleTabs);
 
   useDailyRates(true);
@@ -128,7 +139,7 @@ const TabsLayout = () => {
         <TopTabs
           tabBarPosition="top"
           tabBar={(props: MaterialTopTabBarProps) => (
-            <Chrome folders={folders} {...props} />
+            <Chrome folders={folders} onHeight={setTop} {...props} />
           )}
           screenOptions={{
             sceneStyle: { backgroundColor: theme.background },
@@ -146,6 +157,8 @@ const TabsLayout = () => {
             ))}
           </TopTabs.Protected>
         </TopTabs>
+
+        {top > 0 ? <FolderStrip folders={folders} top={top} /> : null}
 
         <Island folders={folders} />
       </View>

@@ -41,6 +41,7 @@ import { newId } from '@/lib/id';
 import { nowIso } from '@/lib/time';
 import { cn } from '@/lib/cn';
 import { useTheme } from '@/lib/theme';
+import { useSquare } from '@/hooks/useSquare';
 import { useChatModeStore } from '@/store/chat-mode';
 import { useChatStore } from '@/store/chat';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
@@ -68,6 +69,8 @@ import { useDictation } from '@/features/ai/hooks/useDictation';
 import { MicButton } from '@/features/ai/components/MicButton';
 import { DraftParts } from '@/features/ai/components/DraftParts';
 
+const STEP_DELAY = 180;
+const REPLY_DELAY = 120;
 const MAX_TOKENS = 600;
 
 const TROUBLE_LABELS = {
@@ -88,6 +91,7 @@ export const ChatPanel = () => {
   const toast = useToast();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const theme = useTheme();
+  const square = useSquare();
 
   const { data: accounts } = useLiveData(
     () => accountListQuery(),
@@ -547,6 +551,7 @@ export const ChatPanel = () => {
         {messages.map((message) => (
           <FadeIn
             key={message.id}
+            delay={message.from === 'assistant' ? REPLY_DELAY : 0}
             style={{
               alignSelf: 'flex-start',
               maxWidth:
@@ -786,16 +791,18 @@ export const ChatPanel = () => {
         ))}
 
         {step ? (
-          <View className="mb-2 max-w-[85%] self-start">
-            <Card>
-              <View className="flex-row items-center gap-3">
-                <Loader size={22} />
-                <Text variant="caption">
-                  {t(step === 'looking' ? 'ai.looking' : 'ai.thinking')}
-                </Text>
-              </View>
-            </Card>
-          </View>
+          <FadeIn delay={STEP_DELAY}>
+            <View className="mb-2 max-w-[85%] self-start">
+              <Card>
+                <View className="flex-row items-center gap-3">
+                  <Loader size={22} />
+                  <Text variant="caption">
+                    {t(step === 'looking' ? 'ai.looking' : 'ai.thinking')}
+                  </Text>
+                </View>
+              </Card>
+            </View>
+          </FadeIn>
         ) : null}
 
         {messages.length === 0 ? (
@@ -889,8 +896,9 @@ export const ChatPanel = () => {
             accessibilityLabel={t('ai.send')}
             disabled={!ready || busy || said.trim().length === 0}
             onPress={() => void send()}
+            style={square(52)}
             className={cn(
-              'h-13 w-13 items-center justify-center rounded-lg active:opacity-70',
+              'items-center justify-center rounded-lg active:opacity-70',
               busy || said.trim().length === 0 || !ready
                 ? 'bg-muted'
                 : 'bg-primary',

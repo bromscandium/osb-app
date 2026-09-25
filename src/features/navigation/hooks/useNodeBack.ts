@@ -1,8 +1,9 @@
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { useEffect, useRef } from 'react';
 
 import { backOutcome } from '../domain/leaving';
-import { holdBase } from '../domain/back-stack';
+import { backDepth, holdBase, onBackStackChange } from '../domain/back-stack';
+import { listenToBackGesture } from '@modules/osb-back';
 import { leaveApp } from './useSystemBack';
 
 export interface NodeState {
@@ -20,10 +21,24 @@ export const useNodeBack = (
   folders: readonly string[],
 ): void => {
   const held = useRef({ state, navigation, folders });
+  const path = usePathname();
+  const here = state.routeNames[state.index] ?? '';
+  const home = folders[0] ?? 'index';
 
   useEffect(() => {
     held.current = { state, navigation, folders };
   });
+
+  useEffect(() => {
+    const decide = () =>
+      listenToBackGesture(
+        here !== home || router.canDismiss() || backDepth() > 0,
+      );
+
+    decide();
+
+    return onBackStackChange(decide);
+  }, [here, home, path]);
 
   useEffect(
     () =>

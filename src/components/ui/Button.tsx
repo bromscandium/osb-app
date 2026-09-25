@@ -3,6 +3,7 @@ import { Pressable } from 'react-native';
 
 import { Text, type TextTone } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
+import { useUiScale } from '@/hooks/useSquare';
 
 const buttonVariants = cva(
   'flex-row items-center justify-center gap-2 rounded-lg active:opacity-80',
@@ -16,15 +17,17 @@ const buttonVariants = cva(
         destructive: 'bg-destructive',
       },
       size: {
-        sm: 'h-9 px-3',
-        md: 'h-11 px-4',
-        lg: 'h-13 px-6',
-        icon: 'h-11 w-11 px-0',
+        sm: 'px-3',
+        md: 'px-4',
+        lg: 'px-6',
+        icon: 'px-0',
       },
     },
     defaultVariants: { variant: 'primary', size: 'md' },
   },
 );
+
+const HEIGHTS = { sm: 36, md: 44, lg: 52, icon: 44 } as const;
 
 const LABEL_TONES: Record<string, TextTone> = {
   primary: 'onPrimary',
@@ -48,29 +51,39 @@ export const Button = ({
   label,
   disabled,
   children,
+  style,
   ...props
-}: Props) => (
-  <Pressable
-    accessibilityRole="button"
-    disabled={disabled}
-    className={cn(
-      buttonVariants({ variant, size }),
-      disabled && 'opacity-40',
-      className,
-    )}
-    {...props}
-  >
-    {label ? (
-      <Text
-        variant="label"
-        numberOfLines={1}
-        className="text-center"
-        tone={LABEL_TONES[variant ?? 'primary']}
-      >
-        {label}
-      </Text>
-    ) : (
-      children
-    )}
-  </Pressable>
-);
+}: Props) => {
+  const side = Math.round(HEIGHTS[size ?? 'md'] * useUiScale());
+
+  return (
+    <Pressable
+      style={[
+        { minHeight: side },
+        size === 'icon' ? { width: side } : null,
+        typeof style === 'function' ? null : style,
+      ]}
+      accessibilityRole="button"
+      disabled={disabled}
+      className={cn(
+        buttonVariants({ variant, size }),
+        disabled && 'opacity-40',
+        className,
+      )}
+      {...props}
+    >
+      {label ? (
+        <Text
+          variant="label"
+          numberOfLines={1}
+          className="text-center"
+          tone={LABEL_TONES[variant ?? 'primary']}
+        >
+          {label}
+        </Text>
+      ) : (
+        children
+      )}
+    </Pressable>
+  );
+};

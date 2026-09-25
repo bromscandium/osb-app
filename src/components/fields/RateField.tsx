@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
 import { Input } from '@/components/ui/Input';
+import { SquareButton } from '@/components/ui/SquareButton';
 import { Text } from '@/components/ui/Text';
 import { invertText } from '@/features/transactions/domain/rate-fields';
-import { useTheme } from '@/lib/theme';
 
 interface Props {
   label: string;
@@ -34,7 +33,6 @@ export const RateField = ({
   hintFor,
   swapLabel,
 }: Props) => {
-  const theme = useTheme();
   const [flipped, setFlipped] = useState(false);
   const [draft, setDraft] = useState(value);
   const [pushed, setPushed] = useState(value);
@@ -76,24 +74,20 @@ export const RateField = ({
         />
 
         {swappable ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={swapLabel}
+          <SquareButton
+            icon="ArrowLeftRight"
+            label={swapLabel ?? ''}
+            side={44}
             onPress={flip}
-            className="h-11 w-11 items-center justify-center rounded-lg border border-border active:opacity-70"
-          >
-            <Icon name="ArrowLeftRight" color={theme.foreground} size={18} />
-          </Pressable>
+          />
         ) : null}
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={fetchLabel}
+        <SquareButton
+          icon="RefreshCw"
+          label={fetchLabel}
+          side={44}
           onPress={onFetch}
-          className="h-11 w-11 items-center justify-center rounded-lg border border-border active:opacity-70"
-        >
-          <Icon name="RefreshCw" color={theme.foreground} size={18} />
-        </Pressable>
+        />
       </View>
 
       <Text variant="caption">

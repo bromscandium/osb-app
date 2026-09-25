@@ -52,8 +52,6 @@ export const useSystemBack = (): void => {
       };
     }
 
-    listenToBackGesture(true);
-
     let sliding = false;
 
     const stop = onBackGesture({

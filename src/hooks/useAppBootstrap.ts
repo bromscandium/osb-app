@@ -13,7 +13,6 @@ import { useChatStore } from '@/store/chat';
 import { useNoticeUi } from '@/store/notices';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useNavigationStore } from '@/store/navigation';
-import { seedDevKeys } from '@/features/settings/domain/dev-keys';
 import { warmFirstPage } from '@/features/transactions/domain/warm-page';
 import { useDraftReminder } from '@/features/notifications/hooks/useDraftReminder';
 import { useNoticeChannels } from '@/features/notifications/hooks/useNoticeChannels';
@@ -67,7 +66,7 @@ export const useAppBootstrap = (): AppBootstrap => {
           useTransactionPrefs.getState().hydrate(),
         ]),
       )
-      .then(() => Promise.all([seedDevKeys(), warmFirstPage()]))
+      .then(() => warmFirstPage())
       .then(() => syncBackgroundTask());
   }, [success, hydrateAppearance, hydrateFormatting, hydrateNavigation]);
 

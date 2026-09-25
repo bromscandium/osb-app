@@ -15,6 +15,7 @@ private const val ANIMATED_FROM = 34
 
 class OsbBackModule : Module() {
   private var held: OnBackInvokedCallback? = null
+  private var wanted = false
 
   override fun definition() = ModuleDefinition {
     Name("OsbBack")
@@ -34,6 +35,8 @@ class OsbBackModule : Module() {
     Function("listen") { on: Boolean ->
       if (Build.VERSION.SDK_INT < ANIMATED_FROM) return@Function false
 
+      wanted = on
+
       val activity = appContext.currentActivity ?: return@Function false
 
       activity.runOnUiThread { if (on) attach(activity) else detach(activity) }
@@ -43,6 +46,8 @@ class OsbBackModule : Module() {
 
     OnActivityEntersForeground {
       if (Build.VERSION.SDK_INT < ANIMATED_FROM) return@OnActivityEntersForeground
+
+      if (!wanted) return@OnActivityEntersForeground
 
       appContext.currentActivity?.let { activity ->
         activity.runOnUiThread { attach(activity) }

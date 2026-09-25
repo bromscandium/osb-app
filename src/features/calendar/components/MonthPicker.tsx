@@ -1,12 +1,9 @@
-import ChevronLeft from 'lucide-react-native/icons/chevron-left';
-import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useMemo } from 'react';
 import { View } from 'react-native';
 
-import { Press } from '@/components/ui/Press';
+import { SquareButton } from '@/components/ui/SquareButton';
 import { Text } from '@/components/ui/Text';
 import { addMonths, monthTitle } from '@/features/calendar/domain/month';
-import { useTheme } from '@/lib/theme';
 
 interface Props {
   month: Date;
@@ -21,22 +18,19 @@ export const MonthPicker = ({
   subtitle,
   onMonthChange,
 }: Props) => {
-  const theme = useTheme();
-
   const title = useMemo(() => monthTitle(month, locale), [month, locale]);
 
   return (
     <View className="flex-row items-center gap-2">
-      <Press
-        accessibilityRole="button"
-        accessibilityLabel="<"
+      <SquareButton
+        icon="ChevronLeft"
+        label="<"
+        side={40}
+        round
         onPress={() => onMonthChange(addMonths(month, -1))}
-        className="h-10 w-10 items-center justify-center rounded-full border border-border"
-      >
-        <ChevronLeft color={theme.foreground} size={18} />
-      </Press>
+      />
 
-      <View className="h-12 flex-1 items-center justify-center rounded-full border border-border px-3">
+      <View className="min-h-12 flex-1 items-center justify-center rounded-full border border-border px-3">
         <Text variant="label" numberOfLines={1}>
           {title}
         </Text>
@@ -47,14 +41,13 @@ export const MonthPicker = ({
         ) : null}
       </View>
 
-      <Press
-        accessibilityRole="button"
-        accessibilityLabel=">"
+      <SquareButton
+        icon="ChevronRight"
+        label=">"
+        side={40}
+        round
         onPress={() => onMonthChange(addMonths(month, 1))}
-        className="h-10 w-10 items-center justify-center rounded-full border border-border"
-      >
-        <ChevronRight color={theme.foreground} size={18} />
-      </Press>
+      />
     </View>
   );
 };

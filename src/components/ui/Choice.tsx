@@ -2,6 +2,7 @@ import Check from 'lucide-react-native/icons/check';
 import { View } from 'react-native';
 
 import { useTheme } from '@/lib/theme';
+import { useUiScale } from '@/hooks/useSquare';
 
 interface Props {
   checked: boolean;
@@ -9,8 +10,13 @@ interface Props {
   size?: number;
 }
 
-export const Choice = ({ checked, disabled = false, size = 22 }: Props) => {
+export const Choice = ({
+  checked,
+  disabled = false,
+  size: base = 22,
+}: Props) => {
   const theme = useTheme();
+  const size = Math.round(base * useUiScale());
 
   const edge = disabled ? theme.border : theme.mutedForeground;
   const fill = disabled ? theme.muted : theme.primary;

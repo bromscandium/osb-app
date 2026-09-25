@@ -11,6 +11,16 @@ const held: Entry[] = [];
 
 let base: BackPress | null = null;
 
+let changed: (() => void) | null = null;
+
+export const onBackStackChange = (listener: () => void): (() => void) => {
+  changed = listener;
+
+  return () => {
+    if (changed === listener) changed = null;
+  };
+};
+
 export const pushBack = (
   press: BackPress,
   guards: BackGuard | null = null,
@@ -18,11 +28,13 @@ export const pushBack = (
   const entry: Entry = { press, guards };
 
   held.push(entry);
+  changed?.();
 
   return () => {
     const at = held.lastIndexOf(entry);
 
     if (at >= 0) held.splice(at, 1);
+    changed?.();
   };
 };
 

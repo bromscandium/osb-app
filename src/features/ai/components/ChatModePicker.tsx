@@ -5,6 +5,7 @@ import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import { chatModes, MODE_ICONS, MODE_LABELS } from '@/features/ai/domain/chat';
 import { cn } from '@/lib/cn';
+import { useUiScale } from '@/hooks/useSquare';
 import { useTheme } from '@/lib/theme';
 import { useChatModeStore } from '@/store/chat-mode';
 
@@ -15,6 +16,7 @@ export const ChatModeButton = ({ ready }: { ready: boolean }) => {
   const mode = useChatModeStore((state) => state.mode);
   const picking = useChatModeStore((state) => state.picking);
   const setPicking = useChatModeStore((state) => state.setPicking);
+  const scale = useUiScale();
 
   return (
     <Pressable
@@ -22,8 +24,9 @@ export const ChatModeButton = ({ ready }: { ready: boolean }) => {
       accessibilityLabel={t(MODE_LABELS[mode])}
       disabled={!ready}
       onPress={() => setPicking(!picking)}
+      style={{ minHeight: Math.round(44 * scale) }}
       className={cn(
-        'h-11 flex-row items-center gap-2 rounded-full border border-border px-3 active:opacity-70',
+        'flex-row items-center gap-2 rounded-full border border-border px-3 active:opacity-70',
         !ready && 'opacity-60',
       )}
     >

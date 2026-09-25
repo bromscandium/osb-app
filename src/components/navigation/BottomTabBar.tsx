@@ -7,18 +7,20 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { Icon } from '@/components/icons/Icon';
-import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import type { NodeDefinition } from '@/config/hub-config';
 import { useTheme } from '@/lib/theme';
+import { useUiScale } from '@/hooks/useSquare';
+import { useTextScale } from '@/hooks/useTextScale';
 import { useTabsStore } from '@/store/tabs';
 
 const ISLAND_LIFT = 34;
 const GONE = 180;
-const CELL = 96;
+const CELL_BASE = 96;
+const LABEL_SIZE = 10;
 const SETTLE_MS = 320;
 const SWIPE = 48;
-const SHADE = 140;
+const SHADE = 120;
 
 interface Props {
   entries: readonly NodeDefinition[];
@@ -40,6 +42,9 @@ export const BottomTabBar = ({
   const insets = useSafeAreaInsets();
 
   const position = useTabsStore((state) => state.position);
+  const scale = useUiScale();
+  const textScale = useTextScale().scale;
+  const CELL = Math.round(CELL_BASE * scale);
   const [shown] = useState(() => new Animated.Value(away ? 0 : 1));
 
   const follow = position
@@ -137,12 +142,12 @@ export const BottomTabBar = ({
       >
         <Svg width="100%" height="100%">
           <Defs>
-            <LinearGradient id="island-shade" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor={theme.background} stopOpacity={0} />
-              <Stop offset="1" stopColor={theme.background} stopOpacity={0.9} />
+            <LinearGradient id="screen-shade" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor="black" stopOpacity={0} />
+              <Stop offset="1" stopColor="black" stopOpacity={0.35} />
             </LinearGradient>
           </Defs>
-          <Rect width="100%" height="100%" fill="url(#island-shade)" />
+          <Rect width="100%" height="100%" fill="url(#screen-shade)" />
         </Svg>
       </Animated.View>
 
@@ -176,30 +181,38 @@ export const BottomTabBar = ({
                 const color = chosen ? theme.primary : theme.mutedForeground;
 
                 return (
-                  <Press
+                  <GestureDetector
                     key={entry.name}
-                    accessibilityRole="tab"
-                    accessibilityState={{ selected: chosen }}
-                    accessibilityLabel={t(entry.labelKey)}
-                    onPress={() => onPick(entry.name)}
-                    className="items-center justify-center gap-0.5 py-2.5"
-                    style={{ width: CELL }}
+                    gesture={Gesture.Tap().onEnd((_, done) => {
+                      'worklet';
+                      if (done) scheduleOnRN(onPick, entry.name);
+                    })}
                   >
-                    <Icon
-                      name={entry.icon}
-                      size={20}
-                      color={color}
-                      strokeWidth={chosen ? 2.2 : 1.8}
-                    />
-                    <Text
-                      variant="caption"
-                      numberOfLines={1}
-                      className="text-center"
-                      style={{ color, fontSize: 10 }}
+                    <View
+                      accessible
+                      accessibilityRole="tab"
+                      accessibilityState={{ selected: chosen }}
+                      accessibilityLabel={t(entry.labelKey)}
+                      onAccessibilityTap={() => onPick(entry.name)}
+                      className="items-center justify-center gap-0.5 py-2.5"
+                      style={{ width: CELL }}
                     >
-                      {t(entry.labelKey)}
-                    </Text>
-                  </Press>
+                      <Icon
+                        name={entry.icon}
+                        size={20}
+                        color={color}
+                        strokeWidth={chosen ? 2.2 : 1.8}
+                      />
+                      <Text
+                        variant="caption"
+                        numberOfLines={1}
+                        className="text-center"
+                        style={{ color, fontSize: LABEL_SIZE * textScale }}
+                      >
+                        {t(entry.labelKey)}
+                      </Text>
+                    </View>
+                  </GestureDetector>
                 );
               })}
             </View>
