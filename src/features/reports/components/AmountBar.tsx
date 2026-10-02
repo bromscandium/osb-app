@@ -5,7 +5,7 @@ import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { balanceTone } from '@/features/accounts/domain/balance-tone';
-import { formatMoney, type Micros } from '@/lib/money';
+import { formatUnsigned, type Micros } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -55,7 +55,7 @@ export const AmountBar = ({
         </View>
 
         <Text tone={balanceTone(amount)}>
-          {formatMoney(amount, currency, { locale })}
+          {formatUnsigned(amount, currency, { locale })}
         </Text>
 
         {onPress ? (

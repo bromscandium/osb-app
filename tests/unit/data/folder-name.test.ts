@@ -11,12 +11,12 @@ describe('folderName', () => {
     ).toBe('Download');
   });
 
-  it('reads a nested folder through its encoding', () => {
+  it('shows a nested folder with the folders that hold it', () => {
     expect(
       folderName(
         'content://com.android.externalstorage.documents/tree/primary%3ADocuments%2FOSB',
       ),
-    ).toBe('OSB');
+    ).toBe('Documents/OSB');
   });
 
   it('says something rather than nothing for a shape it cannot read', () => {

@@ -13,7 +13,12 @@ class NoticeListener : NotificationListenerService() {
 
     if (!known && !NoticeStore.learning(applicationContext)) return
 
-    val extras = posted.notification?.extras ?: return
+    val shown = posted.notification ?: return
+    val skipped = Notification.FLAG_GROUP_SUMMARY or Notification.FLAG_ONGOING_EVENT
+
+    if (shown.flags and skipped != 0) return
+
+    val extras = shown.extras ?: return
     val title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString() ?: ""
 
     val text =

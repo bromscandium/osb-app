@@ -8,6 +8,7 @@ import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
 import { LAYOUT } from '@/config/spacing';
 import { BackupsPanel } from '@/features/data/components/BackupsPanel';
+import { EraseSection } from '@/features/data/components/EraseSection';
 import { FolderSection } from '@/features/data/components/FolderSection';
 import { RhythmSection } from '@/features/data/components/RhythmSection';
 import { SealingSection } from '@/features/data/components/SealingSection';
@@ -29,7 +30,6 @@ const DataScreen = () => {
       >
         <View className={`flex-1 ${LAYOUT.screen} ${LAYOUT.sectionGap}`}>
           <BackupsPanel />
-          <RhythmSection />
           <FolderSection />
         </View>
 
@@ -37,6 +37,8 @@ const DataScreen = () => {
           <Stack>
             <TransferPanel />
             <SealingSection />
+            <RhythmSection />
+            <EraseSection />
           </Stack>
         </ScrollArea>
       </SlideTabs>

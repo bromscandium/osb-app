@@ -19,12 +19,14 @@ import {
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
 import { ScreenList, ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
+import { ScrollArea } from '@/components/layout/ScrollArea';
 import { FolderBar } from '@/components/navigation/FolderBar';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
 import {
   isoDay,
   monthBounds,
+  periodTitle,
   startOfMonth,
 } from '@/features/calendar/domain/month';
 import {
@@ -119,6 +121,9 @@ const CalendarScreen = () => {
           )}`}
           onMonthChange={setMonth}
         />
+        <Text variant="caption" className="pt-1 text-center" numberOfLines={1}>
+          {periodTitle(selected, rangeEnd, locale)}
+        </Text>
       </FolderBar>
 
       <View className={`border-b border-border py-3 ${LAYOUT.screenX}`}>
@@ -159,11 +164,13 @@ const CalendarScreen = () => {
       </View>
 
       {dayRows.length === 0 ? (
-        <EmptyState
-          icon="CalendarDays"
-          title={t('calendar.empty')}
-          hint={t('calendar.emptyHint')}
-        />
+        <ScrollArea className="flex-1">
+          <EmptyState
+            icon="CalendarDays"
+            title={t('calendar.empty')}
+            hint={t('calendar.emptyHint')}
+          />
+        </ScrollArea>
       ) : view === 'time' ? (
         <ScreenList
           data={dayRows}

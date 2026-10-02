@@ -24,7 +24,7 @@ import {
 import { useDailyRates } from '@/features/rates/hooks/useDailyRates';
 import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences';
 import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
-import { useAppearanceStore } from '@/store/appearance';
+import { useUiScale } from '@/hooks/useSquare';
 import { useTheme } from '@/lib/theme';
 import { warmQueries } from '@/lib/warm-queries';
 import { warmRoutes } from '@/lib/warm-routes';
@@ -90,7 +90,7 @@ let started = false;
 const TabsLayout = () => {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const fontScale = useAppearanceStore((state) => state.fontScale);
+  const uiScale = useUiScale();
   const [top, setTop] = useState(0);
   const visibleTabs = useNavigationStore((state) => state.visibleTabs);
 
@@ -130,7 +130,7 @@ const TabsLayout = () => {
   return (
     <BottomSpaceProvider
       extra={
-        tabBarHeight(fontScale, FONT_SIZES.caption * LINE_HEIGHT_RATIO) +
+        tabBarHeight(uiScale, FONT_SIZES.caption * LINE_HEIGHT_RATIO) +
         insets.bottom +
         ISLAND_GAP
       }

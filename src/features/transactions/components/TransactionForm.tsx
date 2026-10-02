@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { TransactionAmountFields } from './TransactionAmountFields';
@@ -37,6 +37,8 @@ import {
 
 import { Segmented } from '@/components/choice/Segmented';
 import { useTheme } from '@/lib/theme';
+import { useSquare } from '@/hooks/useSquare';
+import { STATUS_MARKS } from '../domain/status';
 import { isSectionKind } from '../domain/kind-sections';
 import { Section } from '@/components/rows/Section';
 import {
@@ -99,6 +101,7 @@ interface Props {
   bindFill?: (fill: (draft: EntryReply) => void) => void;
   bindAppend?: (append: (items: readonly ReceiptItem[]) => void) => void;
   below?: React.ReactNode;
+  after?: React.ReactNode;
   onSubmitSplit?: (
     values: ReturnType<typeof toTransactionValues>,
     itemsLine: string | null,
@@ -123,6 +126,7 @@ export const TransactionForm = ({
   initial,
   onSubmit,
   below,
+  after,
   onSubmitSplit,
   onSaved,
   tagIds = [],
@@ -141,6 +145,7 @@ export const TransactionForm = ({
 }: Props) => {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
+  const square = useSquare();
 
   const [scanned, setScanned] = useState<number[]>([]);
   const [split, setSplit] = useState(initialSplit);
@@ -151,6 +156,27 @@ export const TransactionForm = ({
     ]),
   ]);
   const [form, setForm] = useState<FormState>(initial);
+  const [even, setEven] = useState(false);
+  const beforeEven = useRef<Map<string, string>>(new Map());
+
+  const changeEven = (wanted: boolean) => {
+    if (wanted) {
+      beforeEven.current = new Map(
+        parts.map((part) => [part.key, part.amount]),
+      );
+      setEven(true);
+
+      return;
+    }
+
+    setEven(false);
+    setParts((held) =>
+      held.map((part) => ({
+        ...part,
+        amount: beforeEven.current.get(part.key) ?? '',
+      })),
+    );
+  };
   const [pristine] = useState(() => ({ form: initial, split, parts }));
   const { height: keyboardHeight } = useKeyboardLift(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -466,41 +492,60 @@ export const TransactionForm = ({
     <Stack>
       <Saving visible={saving} />
 
-      <Segmented
-        value={form.type}
-        onChange={(value) => {
-          update('type', value);
-          update('negative', defaultNegative(value));
-        }}
-        options={EDITABLE_TYPES.map((type) => ({
-          value: type,
-          label: t(`transactions.type.${type}`),
-          tint: isSectionKind(type) ? theme[type] : undefined,
-        }))}
-      />
+      <View className="flex-row gap-2">
+        <View className="flex-1">
+          <Segmented
+            value={form.type}
+            onChange={(value) => {
+              update('type', value);
+              update('negative', defaultNegative(value));
+            }}
+            options={EDITABLE_TYPES.map((type) => ({
+              value: type,
+              label: t(`transactions.type.${type}`),
+              tint: isSectionKind(type) ? theme[type] : undefined,
+            }))}
+          />
+        </View>
+
+        <View style={{ width: square(120).width }}>
+          <Segmented
+            value={form.status}
+            onChange={(status) => update('status', status)}
+            options={STATUS_MARKS.map((mark) => ({
+              value: mark.status,
+              label: t(mark.labelKey),
+              icon: mark.icon,
+              tint: theme[mark.tone],
+            }))}
+          />
+        </View>
+      </View>
+
+      <Section>
+        <TransactionItemField
+          value={form.itemsLine}
+          prices={form.itemPrices}
+          scanned={scanned}
+          onPrices={(itemPrices) => update('itemPrices', itemPrices)}
+          onDropped={(gone) =>
+            setScanned((at) =>
+              at
+                .filter((one) => one !== gone)
+                .map((one) => (one > gone ? one - 1 : one)),
+            )
+          }
+          error={errors.itemsLine}
+          separate={prefs.separateItems}
+          suggestions={suggestions}
+          onChange={(value) => update('itemsLine', value)}
+          onBlur={() => applyPayeeDefault(form.itemsLine)}
+          onSuggestion={takeSuggestion}
+        />
+      </Section>
 
       <Section>
         <Stack gap="field">
-          <TransactionItemField
-            value={form.itemsLine}
-            prices={form.itemPrices}
-            scanned={scanned}
-            onPrices={(itemPrices) => update('itemPrices', itemPrices)}
-            onDropped={(gone) =>
-              setScanned((at) =>
-                at
-                  .filter((one) => one !== gone)
-                  .map((one) => (one > gone ? one - 1 : one)),
-              )
-            }
-            error={errors.itemsLine}
-            separate={prefs.separateItems}
-            suggestions={suggestions}
-            onChange={(value) => update('itemsLine', value)}
-            onBlur={() => applyPayeeDefault(form.itemsLine)}
-            onSuggestion={takeSuggestion}
-          />
-
           <TransactionAmountFields
             form={form}
             signable={!split && form.type !== 'transfer'}
@@ -557,9 +602,11 @@ export const TransactionForm = ({
                   }
                 : undefined
             }
+            even={even}
+            onEvenChange={changeEven}
             splitBelow={
               split ? (
-                <View className="overflow-hidden rounded-lg border border-border">
+                <View>
                   <SplitEditor
                     parts={parts}
                     total={signedAmount}
@@ -568,6 +615,7 @@ export const TransactionForm = ({
                     categorySections={categorySections}
                     accountSections={accountSections}
                     onChange={setParts}
+                    even={even}
                     onAdd={() =>
                       setParts([
                         ...parts,
@@ -582,7 +630,9 @@ export const TransactionForm = ({
         </Stack>
       </Section>
 
-      {below ? <Section>{below}</Section> : null}
+      {after}
+
+      {below}
 
       <Animated.View style={{ height: keyboardHeight }} />
     </Stack>

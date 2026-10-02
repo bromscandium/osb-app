@@ -93,6 +93,10 @@ const bundleFor = (code: SupportedLanguage): Bundle => {
   }
 };
 
+export const inEveryLanguage = (pick: (bundle: Bundle) => string): string[] => [
+  ...new Set(supportedLanguages.map((code) => pick(bundleFor(code)))),
+];
+
 const equipped = new Set<SupportedLanguage>(['en']);
 
 export const equipLanguage = (code: SupportedLanguage): void => {

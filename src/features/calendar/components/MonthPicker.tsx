@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { SquareButton } from '@/components/ui/SquareButton';
@@ -18,13 +19,14 @@ export const MonthPicker = ({
   subtitle,
   onMonthChange,
 }: Props) => {
+  const { t } = useTranslation();
   const title = useMemo(() => monthTitle(month, locale), [month, locale]);
 
   return (
     <View className="flex-row items-center gap-2">
       <SquareButton
         icon="ChevronLeft"
-        label="<"
+        label={t('reports.previousPeriod')}
         side={40}
         round
         onPress={() => onMonthChange(addMonths(month, -1))}
@@ -43,7 +45,7 @@ export const MonthPicker = ({
 
       <SquareButton
         icon="ChevronRight"
-        label=">"
+        label={t('reports.nextPeriod')}
         side={40}
         round
         onPress={() => onMonthChange(addMonths(month, 1))}

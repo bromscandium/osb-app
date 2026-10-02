@@ -253,6 +253,7 @@ const TransactionsScreen = () => {
               onRefresh={() => void sync()}
               tintColor={theme.primary}
               colors={[theme.primary]}
+              progressBackgroundColor={theme.cardElevated}
             />
           }
           keyExtractor={(item) => item.id}

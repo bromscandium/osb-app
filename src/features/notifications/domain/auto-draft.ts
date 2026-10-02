@@ -22,7 +22,17 @@ import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import { autoDrafting, AUTO_DRAFT_KEY } from './auto-draft-pref';
 
-export const draftFromNotices = async (now: Date): Promise<number> => {
+let running: Promise<number> | null = null;
+
+export const draftFromNotices = (now: Date): Promise<number> => {
+  running ??= draftOnce(now).finally(() => {
+    running = null;
+  });
+
+  return running;
+};
+
+const draftOnce = async (now: Date): Promise<number> => {
   await collectNotices();
 
   if (!autoDrafting(await readSetting(AUTO_DRAFT_KEY))) return 0;
@@ -33,7 +43,11 @@ export const draftFromNotices = async (now: Date): Promise<number> => {
   const rows = await noticeListQuery();
   if (rows.length === 0) return 0;
 
-  const since = new Date(now.getTime() - TWIN_WINDOW_MS).toISOString();
+  const earliest = Math.min(
+    now.getTime(),
+    ...rows.map((row) => Date.parse(row.postedAt)).filter(Number.isFinite),
+  );
+  const since = new Date(earliest - TWIN_WINDOW_MS).toISOString();
 
   const seen = [
     ...(await syncedSinceQuery(since)),
@@ -83,6 +97,8 @@ export const draftFromNotices = async (now: Date): Promise<number> => {
       await markNoticeHandled(row.id, twin.id);
       continue;
     }
+
+    await markNoticeHandled(row.id);
 
     const id = await createTransaction(
       {

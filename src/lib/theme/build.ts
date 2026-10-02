@@ -56,6 +56,7 @@ export interface Palette {
   income: string;
   expense: string;
   transfer: string;
+  shade: string;
 }
 
 export type ThemeColor = keyof Palette;
@@ -102,6 +103,7 @@ const MONOCHROME: Record<
     | 'transfer'
     | 'destructive'
     | 'warning'
+    | 'shade'
   >
 > = {
   light: {
@@ -177,5 +179,9 @@ export const buildPalette = (
     income: chosen.income ?? shade(triad.income),
     expense: chosen.expense ?? shade(triad.expense),
     transfer: chosen.transfer ?? shade(triad.transfer),
+    shade:
+      scheme === 'dark'
+        ? '#000000'
+        : (achromatic ? MONOCHROME[scheme] : surfaces).foreground,
   };
 };

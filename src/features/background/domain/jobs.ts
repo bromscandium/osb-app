@@ -1,5 +1,3 @@
-import type { TranslationKey } from '@/lib/i18n/keys';
-
 export const backgroundJobs = [
   'recurring',
   'budgets',
@@ -26,12 +24,6 @@ export const UNIT_MS: Record<RhythmUnit, number> = {
   hour: HOUR_MS,
   day: 24 * HOUR_MS,
   week: 7 * 24 * HOUR_MS,
-};
-
-export const UNIT_LABELS: Record<RhythmUnit, TranslationKey> = {
-  hour: 'backup.everyHour',
-  day: 'backup.everyDay',
-  week: 'backup.everyWeek',
 };
 
 const MOST: Record<RhythmUnit, number> = { hour: 24 * 7, day: 365, week: 52 };

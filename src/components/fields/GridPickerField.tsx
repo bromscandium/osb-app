@@ -1,5 +1,4 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
-import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -77,17 +76,13 @@ export const GridPickerField = <T extends string>({
             size={26}
           />
 
-          <Text variant="caption">{label}</Text>
-
           <Text
-            className="flex-1 text-right"
+            className="flex-1"
             numberOfLines={1}
             tone={selected ? 'default' : 'muted'}
           >
             {selected?.label ?? placeholder}
           </Text>
-
-          <ChevronRight color={theme.mutedForeground} size={16} />
         </Pressable>
 
         {error ? (

@@ -19,6 +19,7 @@ import {
   sealWithPassword,
 } from './backup-crypto';
 import { sqliteDirectory } from './staging';
+import { mirrorIntoFolder } from './destination';
 
 export const BACKUP_FOLDER = 'backups';
 
@@ -119,6 +120,8 @@ export const createBackup = async (
   }
 
   pruneBackups(KEEP);
+
+  await mirrorIntoFolder(filesIn(folder), folder.name).catch(() => undefined);
 
   return entryFor(folder);
 };

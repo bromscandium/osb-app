@@ -2,6 +2,7 @@ import { View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { asIconName, type IconName } from '@/components/icons/names';
+import { useUiScale } from '@/hooks/useSquare';
 import {
   colorForName,
   isEntityColor,
@@ -23,9 +24,10 @@ interface Props {
 const tintOf = (side: BadgeSide): string =>
   isEntityColor(side.color) ? side.color : colorForName(side.name);
 
-export const PairBadge = ({ from, to, fallback, size = 32 }: Props) => {
+export const PairBadge = ({ from, to, fallback, size: base = 32 }: Props) => {
+  const size = Math.round(base * useUiScale());
   const half = size / 2;
-  const glyph = size * 0.44;
+  const glyph = base * 0.44;
 
   const side = (one: BadgeSide, left: boolean) => {
     const tint = tintOf(one);

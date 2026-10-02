@@ -2,6 +2,7 @@ import { View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { asIconName, type IconName } from '@/components/icons/names';
+import { useUiScale } from '@/hooks/useSquare';
 import {
   colorForName,
   isEntityColor,
@@ -20,8 +21,9 @@ export const EntityBadge = ({
   icon,
   color,
   fallback,
-  size = 36,
+  size: base = 36,
 }: Props) => {
+  const size = Math.round(base * useUiScale());
   const resolved = isEntityColor(color) ? color : colorForName(name);
 
   return (
@@ -35,7 +37,7 @@ export const EntityBadge = ({
     >
       <Icon
         name={asIconName(icon) ?? fallback}
-        size={size * 0.5}
+        size={base * 0.5}
         color="#FFFFFFE6"
         strokeWidth={2}
       />

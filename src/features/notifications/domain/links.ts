@@ -113,7 +113,9 @@ export const accountFor = (
   const pool = byCard.length > 0 ? byCard : mine;
 
   if (currency !== null && pool.some((one) => currencyOf.has(one.accountId))) {
-    return pool.find(inCurrency)?.accountId ?? null;
+    const matched = pool.find(inCurrency)?.accountId ?? null;
+
+    return matched ?? (mine.length === 1 ? (mine[0]?.accountId ?? null) : null);
   }
 
   const found = byCard[0] ?? mine.find((one) => one.card === null) ?? null;

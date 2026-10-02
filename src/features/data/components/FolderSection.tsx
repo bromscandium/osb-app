@@ -32,14 +32,14 @@ export const FolderSection = () => {
         ) : null}
 
         <Button
-          variant="outline"
+          variant="primary"
           label={t(folder ? 'data.folderChange' : 'data.folderChoose')}
           onPress={() => void chooseFolder().then(refresh)}
         />
 
         {folder ? (
           <Button
-            variant="ghost"
+            variant="destructive"
             label={t('data.folderForget')}
             onPress={() => void forgetFolder().then(refresh)}
           />

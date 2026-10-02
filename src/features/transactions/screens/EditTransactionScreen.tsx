@@ -300,38 +300,41 @@ const EditTransactionScreen = () => {
           appendRef.current = run;
         }}
         below={
-          <Stack gap="field">
-            {photos.photos.length > 0 ? (
-              <AttachmentStrip
-                photos={photos.photos}
-                onRemove={photos.remove}
-              />
-            ) : null}
+          photos.photos.length > 0 || prefs.assistantButton ? (
+            <Stack gap="field">
+              {photos.photos.length > 0 ? (
+                <AttachmentStrip
+                  photos={photos.photos}
+                  onRemove={photos.remove}
+                />
+              ) : null}
 
-            {prefs.assistantButton ? (
-              <AssistantComposer
-                onFocus={reachComposer}
-                context={context}
-                past={past ?? []}
-                listensFirst={prefs.assistantVoiceFirst}
-                onFilled={(draft) => {
-                  fillRef.current?.(draft);
+              {prefs.assistantButton ? (
+                <AssistantComposer
+                  onFocus={reachComposer}
+                  context={context}
+                  past={past ?? []}
+                  listensFirst={prefs.assistantVoiceFirst}
+                  onFilled={(draft) => {
+                    fillRef.current?.(draft);
 
-                  if (prefs.assistantAutoSave) void submitRef.current?.();
-                }}
-              />
-            ) : null}
+                    if (prefs.assistantAutoSave) void submitRef.current?.();
+                  }}
+                />
+              ) : null}
+            </Stack>
+          ) : undefined
+        }
+        after={
+          prefs.receiptButton ? (
+            <ReceiptButton
+              onRead={(receipt, uri) => {
+                appendRef.current?.(receipt.items);
 
-            {prefs.receiptButton ? (
-              <ReceiptButton
-                onRead={(receipt, uri) => {
-                  appendRef.current?.(receipt.items);
-
-                  if (prefs.receiptAttach) void attachPhoto(id, uri);
-                }}
-              />
-            ) : null}
-          </Stack>
+                if (prefs.receiptAttach) void attachPhoto(id, uri);
+              }}
+            />
+          ) : undefined
         }
         onSubmitSplit={async (values, itemsLine, chosen, status) => {
           const rows = chosen.map((part) => ({

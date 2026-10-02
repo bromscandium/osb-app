@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
+import { useSquare } from '@/hooks/useSquare';
 import {
   colorForName,
   isEntityColor,
@@ -57,6 +58,8 @@ export const TagField = ({
 
   const chosen = options.filter((option) => selected.includes(option.id));
 
+  const square = useSquare();
+
   const toggle = (id: string) =>
     onChange(
       selected.includes(id)
@@ -66,8 +69,6 @@ export const TagField = ({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
-
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
@@ -75,7 +76,7 @@ export const TagField = ({
           setQuery('');
           setOpen(true);
         }}
-        style={{ minHeight: 52, alignContent: 'center' }}
+        style={{ minHeight: square(52).height, alignContent: 'center' }}
         className="flex-row flex-wrap items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 active:opacity-70"
       >
         {chosen.length === 0 ? (

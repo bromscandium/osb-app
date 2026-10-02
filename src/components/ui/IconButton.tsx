@@ -11,6 +11,7 @@ interface Props {
   label: string;
   tone?: string;
   size?: number;
+  side?: number;
   plain?: boolean;
   selected?: boolean;
   disabled?: boolean;
@@ -22,6 +23,7 @@ export const IconButton = ({
   label,
   tone,
   size = 20,
+  side = 44,
   plain = false,
   selected,
   disabled = false,
@@ -40,7 +42,7 @@ export const IconButton = ({
       hitSlop={8}
       onPress={onPress}
       style={[
-        square(44),
+        square(side),
         plain ? undefined : { backgroundColor: `${colour}${TINT}` },
       ]}
       className="items-center justify-center rounded-lg"

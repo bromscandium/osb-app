@@ -84,7 +84,7 @@ export const PickerSheet = <T extends string>({
         {matching.map((section) => (
           <View key={section.key} className="pb-3">
             <View className="flex-row items-center gap-2 pb-2">
-              <Text variant="caption" className="flex-1">
+              <Text variant="label" className="flex-1 text-center">
                 {section.title}
               </Text>
             </View>
@@ -128,6 +128,7 @@ export const PickerSheet = <T extends string>({
                   )}
                   <Text
                     variant="caption"
+                    tone="default"
                     numberOfLines={2}
                     className="text-center"
                   >
@@ -141,7 +142,7 @@ export const PickerSheet = <T extends string>({
       </ScrollView>
 
       {searchPlaceholder ? (
-        <View className="border-t border-border pt-2">
+        <View className="pt-2">
           <SearchInput
             value={query}
             onChange={setQuery}

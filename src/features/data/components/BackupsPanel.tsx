@@ -1,19 +1,18 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
 import { BusyOverlay } from '@/components/overlays/BusyOverlay';
 import { Confirm } from '@/components/overlays/Confirm';
 import { useToast } from '@/components/overlays/Toast';
-import { ScrollArea } from '@/components/layout/ScrollArea';
-import { Stack } from '@/components/layout/Stack';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { useTheme } from '@/lib/theme';
 import { Text } from '@/components/ui/Text';
+import { RestoreFileButton } from '@/features/data/components/RestoreFileButton';
 import { PassphrasePrompt } from '@/features/data/components/PassphrasePrompt';
 import {
   createBackup,
@@ -36,6 +35,10 @@ import { formatBytes } from '@/lib/format/bytes';
 
 type Asking = { entry: BackupEntry | null } | null;
 
+const PAGE = 10;
+
+const Gap = () => <View className="h-3" />;
+
 export const BackupsPanel = () => {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -51,6 +54,8 @@ export const BackupsPanel = () => {
   const [asking, setAsking] = useState<Asking>(null);
   const [confirming, setConfirming] = useState<BackupEntry | null>(null);
   const [removing, setRemoving] = useState<BackupEntry | null>(null);
+  const [count, setCount] = useState(PAGE);
+  const visible = entries.slice(0, count);
 
   const run = async (task: () => Promise<string | null>) => {
     setBusy(true);
@@ -190,6 +195,8 @@ export const BackupsPanel = () => {
           onPress={make}
         />
 
+        <RestoreFileButton />
+
         {entries.length === 0 ? (
           <EmptyState
             icon="DatabaseBackup"
@@ -197,40 +204,47 @@ export const BackupsPanel = () => {
             hint={t('backup.emptyHint')}
           />
         ) : (
-          <ScrollArea className="flex-1">
-            <Stack gap="field">
-              {entries.map((entry) => (
-                <Card key={entry.name}>
-                  <View className="flex-row items-center gap-3">
-                    <View className="flex-1">
-                      <Text variant="label">{when(entry)}</Text>
-                      <Text variant="caption">
-                        {formatBytes(entry.size, i18n.language)}
-                        {entry.sealed ? ` · ${t('backup.sealed')}` : ''}
-                      </Text>
-                    </View>
-
-                    <IconButton
-                      icon="Trash2"
-                      label={t('common.delete')}
-                      tone={theme.destructive}
-                      disabled={busy}
-                      onPress={() => setRemoving(entry)}
-                    />
+          <FlatList
+            className="flex-1"
+            data={visible}
+            keyExtractor={(entry) => entry.name}
+            showsVerticalScrollIndicator={false}
+            ItemSeparatorComponent={Gap}
+            onEndReachedThreshold={0.4}
+            onEndReached={() => {
+              if (count < entries.length) setCount(count + PAGE);
+            }}
+            renderItem={({ item: entry }) => (
+              <Card>
+                <View className="flex-row items-center gap-3">
+                  <View className="flex-1">
+                    <Text variant="label">{when(entry)}</Text>
+                    <Text variant="caption">
+                      {formatBytes(entry.size, i18n.language)}
+                      {entry.sealed ? ` · ${t('backup.sealed')}` : ''}
+                    </Text>
                   </View>
 
-                  <View className="pt-3">
-                    <Button
-                      variant="outline"
-                      disabled={busy}
-                      label={t('backup.restoreThis')}
-                      onPress={() => setConfirming(entry)}
-                    />
-                  </View>
-                </Card>
-              ))}
-            </Stack>
-          </ScrollArea>
+                  <IconButton
+                    icon="Trash2"
+                    label={t('common.delete')}
+                    tone={theme.destructive}
+                    disabled={busy}
+                    onPress={() => setRemoving(entry)}
+                  />
+                </View>
+
+                <View className="pt-3">
+                  <Button
+                    variant="outline"
+                    disabled={busy}
+                    label={t('backup.restoreThis')}
+                    onPress={() => setConfirming(entry)}
+                  />
+                </View>
+              </Card>
+            )}
+          />
         )}
       </View>
     </>

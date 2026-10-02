@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect } from 'react';
-import { BackHandler, useWindowDimensions } from 'react-native';
+import { BackHandler, Keyboard, useWindowDimensions } from 'react-native';
 import { Easing, withSpring, withTiming } from 'react-native-reanimated';
 
 import {
@@ -22,8 +22,16 @@ export const leaveApp = (): void => {
   if (!finishActivity()) BackHandler.exitApp();
 };
 
+const closeKeyboard = (): boolean => {
+  if (!Keyboard.isVisible()) return false;
+
+  Keyboard.dismiss();
+
+  return true;
+};
+
 const leave = (): void => {
-  if (pressBack()) return;
+  if (closeKeyboard() || pressBack()) return;
 
   if (router.canDismiss()) {
     router.back();
@@ -42,15 +50,23 @@ export const useSystemBack = (): void => {
   }, [width]);
 
   useEffect(() => {
-    if (!backGestureSupported()) {
-      const held = BackHandler.addEventListener('hardwareBackPress', () =>
-        pressBack(),
-      );
+    let held: { remove: () => void } | undefined;
 
-      return () => {
-        held.remove();
-      };
-    }
+    const after = setTimeout(() => {
+      held = BackHandler.addEventListener(
+        'hardwareBackPress',
+        () => closeKeyboard() || pressBack(),
+      );
+    });
+
+    return () => {
+      clearTimeout(after);
+      held?.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!backGestureSupported()) return;
 
     let sliding = false;
 

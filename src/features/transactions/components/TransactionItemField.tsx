@@ -142,8 +142,6 @@ export const TransactionItemField = ({
 
   return (
     <View className="gap-2" style={{ zIndex: 20, elevation: 20 }}>
-      <Text variant="label">{t('transactions.itemsList')}</Text>
-
       {held.map((item, at) => (
         <View
           key={`item-${String(at)}`}

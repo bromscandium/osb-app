@@ -233,31 +233,30 @@ const NewTransactionScreen = () => {
           ) : null
         }
         below={
-          <Stack gap="field">
-            {prefs.assistantButton ? (
-              <AssistantComposer
-                onFocus={reachComposer}
-                context={context}
-                past={past ?? []}
-                listensFirst={prefs.assistantVoiceFirst}
-                onFilled={(draft) => {
-                  fillRef.current?.(draft);
+          prefs.assistantButton ? (
+            <AssistantComposer
+              onFocus={reachComposer}
+              context={context}
+              past={past ?? []}
+              listensFirst={prefs.assistantVoiceFirst}
+              onFilled={(draft) => {
+                fillRef.current?.(draft);
 
-                  if (prefs.assistantAutoSave) void submitRef.current?.();
-                }}
-              />
-            ) : null}
+                if (prefs.assistantAutoSave) void submitRef.current?.();
+              }}
+            />
+          ) : undefined
+        }
+        after={
+          prefs.receiptButton ? (
+            <ReceiptButton
+              onRead={(receipt, uri) => {
+                fillRef.current?.(fromReceipt(receipt));
 
-            {prefs.receiptButton ? (
-              <ReceiptButton
-                onRead={(receipt, uri) => {
-                  fillRef.current?.(fromReceipt(receipt));
-
-                  if (prefs.receiptAttach) setWaiting((held) => [...held, uri]);
-                }}
-              />
-            ) : null}
-          </Stack>
+                if (prefs.receiptAttach) setWaiting((held) => [...held, uri]);
+              }}
+            />
+          ) : undefined
         }
         initial={{
           status: 'accepted',

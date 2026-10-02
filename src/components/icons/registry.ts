@@ -95,6 +95,7 @@ import ArrowLeftRight from 'lucide-react-native/icons/arrow-left-right';
 import ArrowUpRight from 'lucide-react-native/icons/arrow-up-right';
 import Baby from 'lucide-react-native/icons/baby';
 import Ban from 'lucide-react-native/icons/ban';
+import BadgeCheck from 'lucide-react-native/icons/badge-check';
 import Banknote from 'lucide-react-native/icons/banknote';
 import Bell from 'lucide-react-native/icons/bell';
 import Bitcoin from 'lucide-react-native/icons/bitcoin';
@@ -244,6 +245,7 @@ export const ICONS = {
   ChevronRight,
   ChevronUp,
   Ban,
+  BadgeCheck,
   Check,
   Copy,
   X,

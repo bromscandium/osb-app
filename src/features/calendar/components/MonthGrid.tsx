@@ -7,6 +7,7 @@ import {
   weekdayLabels,
   type CalendarDay,
 } from '@/features/calendar/domain/month';
+import { useSquare } from '@/hooks/useSquare';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -30,6 +31,8 @@ export const MonthGrid = ({
   markFor,
 }: Props) => {
   const theme = useTheme();
+  const square = useSquare();
+  const cell = square(CELL);
 
   const weeks = useMemo(() => buildMonth(month), [month]);
   const labels = useMemo(() => weekdayLabels(locale), [locale]);
@@ -68,13 +71,12 @@ export const MonthGrid = ({
                   <View
                     className="items-center justify-center"
                     style={{
-                      width: CELL,
-                      height: CELL,
-                      borderRadius: CELL / 2,
+                      ...cell,
+                      borderRadius: cell.width / 2,
                       backgroundColor: isSelected
                         ? theme.primary
                         : inRange
-                          ? theme.muted
+                          ? `${theme.primary}40`
                           : 'transparent',
                       borderWidth: day.isToday && !isSelected ? 1 : 0,
                       borderColor: theme.primary,

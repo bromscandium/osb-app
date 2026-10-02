@@ -21,9 +21,10 @@ import {
   ISSUES_URL,
 } from '@/config/project';
 
+const BUILD = buildLine(readBuild(), Constants.expoConfig?.extra?.codename);
+
 const AboutScreen = () => {
   const { t } = useTranslation();
-  const build = buildLine(readBuild(), Constants.expoConfig?.extra?.codename);
 
   return (
     <DrawerScreen scroll title={t('settings.about')}>
@@ -40,10 +41,10 @@ const AboutScreen = () => {
               {Constants.expoConfig?.version ?? '1.0.0'}
             </Text>
           </View>
-          {build ? (
+          {BUILD ? (
             <View className="flex-row items-center">
               <Text className="flex-1">{t('settings.build')}</Text>
-              <Text variant="caption">{build}</Text>
+              <Text variant="caption">{BUILD}</Text>
             </View>
           ) : null}
         </Section>

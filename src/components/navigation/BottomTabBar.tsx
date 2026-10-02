@@ -143,8 +143,8 @@ export const BottomTabBar = ({
         <Svg width="100%" height="100%">
           <Defs>
             <LinearGradient id="screen-shade" x1="0" y1="0" x2="0" y2="1">
-              <Stop offset="0" stopColor="black" stopOpacity={0} />
-              <Stop offset="1" stopColor="black" stopOpacity={0.35} />
+              <Stop offset="0" stopColor={theme.shade} stopOpacity={0} />
+              <Stop offset="1" stopColor={theme.shade} stopOpacity={0.35} />
             </LinearGradient>
           </Defs>
           <Rect width="100%" height="100%" fill="url(#screen-shade)" />
@@ -193,7 +193,8 @@ export const BottomTabBar = ({
                       accessibilityRole="tab"
                       accessibilityState={{ selected: chosen }}
                       accessibilityLabel={t(entry.labelKey)}
-                      onAccessibilityTap={() => onPick(entry.name)}
+                      accessibilityActions={[{ name: 'activate' }]}
+                      onAccessibilityAction={() => onPick(entry.name)}
                       className="items-center justify-center gap-0.5 py-2.5"
                       style={{ width: CELL }}
                     >

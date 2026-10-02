@@ -121,6 +121,7 @@ export const AssistantComposer = ({
         <Input
           value={said}
           multiline
+          style={{ textAlignVertical: 'center' }}
           placeholder={t('ai.ask')}
           onChangeText={setSaid}
           onFocus={onFocus}

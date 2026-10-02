@@ -31,20 +31,46 @@ export const chooseFolder = async (): Promise<string | null> => {
   return permission.directoryUri;
 };
 
+const placeInto = async (
+  directoryUri: string,
+  file: File,
+  mimeType: string,
+  name: string = file.name,
+): Promise<void> => {
+  const target = await StorageAccessFramework.createFileAsync(
+    directoryUri,
+    name,
+    mimeType,
+  );
+
+  new SystemFile(target).write(await file.bytes());
+};
+
 const writeInto = async (
   directoryUri: string,
   file: File,
   mimeType: string,
 ): Promise<ExportOutcome> => {
-  const target = await StorageAccessFramework.createFileAsync(
-    directoryUri,
-    file.name,
-    mimeType,
-  );
-
-  await file.copy(new SystemFile(target));
+  await placeInto(directoryUri, file, mimeType);
 
   return { kind: 'saved', where: folderName(directoryUri) };
+};
+
+export const mirrorIntoFolder = async (
+  files: readonly File[],
+  prefix: string,
+): Promise<void> => {
+  const remembered = await chosenFolder();
+  if (!remembered) return;
+
+  for (const file of files) {
+    await placeInto(
+      remembered,
+      file,
+      'application/octet-stream',
+      `${prefix}-${file.name}`,
+    );
+  }
 };
 
 const reasonOf = (failure: unknown): string =>
