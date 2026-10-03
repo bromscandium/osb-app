@@ -1,10 +1,26 @@
 import { FlashList, type FlashListProps } from '@shopify/flash-list';
-import { useMemo, type ReactElement } from 'react';
+import {
+  isValidElement,
+  useMemo,
+  type ComponentType,
+  type ReactElement,
+} from 'react';
+import { FlatList, View } from 'react-native';
 
 import { useFloatingChrome } from '@/components/layout/FloatingChrome';
 import { SPACE } from '@/config/spacing';
 
 const inset = { paddingHorizontal: SPACE.screenX };
+
+const padded = (
+  part: ComponentType | ReactElement | null | undefined,
+): ReactElement | undefined => {
+  if (!part) return undefined;
+
+  const Part = part as ComponentType;
+
+  return <View style={inset}>{isValidElement(part) ? part : <Part />}</View>;
+};
 
 export const ScreenList = <Item,>(props: FlashListProps<Item>) => {
   const chrome = useFloatingChrome();
@@ -15,6 +31,21 @@ export const ScreenList = <Item,>(props: FlashListProps<Item>) => {
       {...props}
       style={{ marginBottom: chrome, ...props.style }}
       contentContainerStyle={{ ...inset, ...props.contentContainerStyle }}
+    />
+  );
+};
+
+type FlatProps<Item> = React.ComponentProps<typeof FlatList<Item>>;
+
+export const ScreenFlatList = <Item,>(props: FlatProps<Item>) => {
+  const chrome = useFloatingChrome();
+
+  return (
+    <FlatList
+      showsVerticalScrollIndicator={false}
+      {...props}
+      style={[{ marginBottom: chrome }, props.style]}
+      contentContainerStyle={[inset, props.contentContainerStyle]}
     />
   );
 };
@@ -83,6 +114,12 @@ export const ScreenSectionList = <Section extends SectionShape<unknown>>({
   return (
     <ScreenList<Entry<Item, Section>>
       {...rest}
+      contentContainerStyle={{
+        ...rest.contentContainerStyle,
+        paddingHorizontal: 0,
+      }}
+      ListHeaderComponent={padded(rest.ListHeaderComponent)}
+      ListFooterComponent={padded(rest.ListFooterComponent)}
       data={entries}
       stickyHeaderIndices={
         stickySectionHeadersEnabled && renderSectionHeader ? headers : undefined
@@ -94,13 +131,19 @@ export const ScreenSectionList = <Section extends SectionShape<unknown>>({
           : keyExtractor(entry.item, entry.index)
       }
       renderItem={({ item: entry }) =>
-        entry.kind === 'header'
-          ? (renderSectionHeader?.({ section: entry.section }) ?? null)
-          : renderItem({
+        entry.kind === 'header' ? (
+          <View className="bg-background" style={inset}>
+            {renderSectionHeader?.({ section: entry.section }) ?? null}
+          </View>
+        ) : (
+          <View style={inset}>
+            {renderItem({
               item: entry.item,
               index: entry.index,
               section: entry.section,
-            })
+            })}
+          </View>
+        )
       }
     />
   );

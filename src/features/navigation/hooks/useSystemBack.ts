@@ -49,15 +49,27 @@ const leave = (): void => {
   leaveApp();
 };
 
-const SETTLE_MS = 400;
-
 const leaveAndSettle = (): void => {
   leave();
 
-  setTimeout(() => {
+  requestAnimationFrame(() => {
     backPull.value = 0;
     backOwner.value = '';
-  }, SETTLE_MS);
+  });
+};
+
+export const slideBack = (): void => {
+  if (backGuarded() || !router.canDismiss()) {
+    leave();
+    return;
+  }
+
+  backSide.value = 1;
+  backPull.value = 0;
+  backOwner.value = focusedPage.value;
+  backPull.value = withTiming(1, PART, (finished) => {
+    if (finished) scheduleOnRN(leaveAndSettle);
+  });
 };
 
 export const useSystemBack = (): void => {

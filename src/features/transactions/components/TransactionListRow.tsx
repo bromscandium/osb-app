@@ -69,7 +69,7 @@ const TransactionRowView = ({
       delayLongPress={SELECT_AFTER_MS}
       className={cn(
         'flex-row items-center py-3 active:opacity-70',
-        drafted && 'bg-secondary/40',
+        drafted && '-mx-4 bg-secondary/40 px-4',
         LAYOUT.inlineGap,
       )}
     >

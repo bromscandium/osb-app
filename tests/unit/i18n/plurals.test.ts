@@ -61,6 +61,7 @@ describe('plural keys', () => {
       'categories.childCount',
       'data.importSkipped',
       'items.usage',
+      'notifications.draftsCount',
       'recurring.posted',
       'reports.timesBought',
       'security.errors.tooShort',

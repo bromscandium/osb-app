@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 
 import { CurrencyMark } from '@/components/icons/currency/CurrencyMark';
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
-import { ScreenList } from '@/components/layout/ScreenList';
+import { ScreenFlatList } from '@/components/layout/ScreenList';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { EmptyState } from '@/components/states/EmptyState';
 import {
@@ -44,7 +44,7 @@ export const CurrencyList = ({
   const { shown, showMore } = useVisibleCount(countKey);
 
   return (
-    <ScreenList
+    <ScreenFlatList
       data={rows.slice(0, shown)}
       contentContainerStyle={rows.length === 0 ? { flexGrow: 1 } : undefined}
       keyExtractor={(item) => item.code}

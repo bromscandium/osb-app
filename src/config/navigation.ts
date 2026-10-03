@@ -10,6 +10,11 @@ const TIMING = {
   config: { duration: SCREEN_ANIMATION_MS },
 };
 
+const INSTANT = {
+  animation: 'timing' as const,
+  config: { duration: 0 },
+};
+
 const slideOver = ({
   current,
   layouts,
@@ -31,5 +36,5 @@ export const SCREEN_GESTURE = {
   detachPreviousScreen: false,
   cardStyle: { backgroundColor: 'transparent' },
   cardStyleInterpolator: slideOver,
-  transitionSpec: { open: TIMING, close: TIMING },
+  transitionSpec: { open: TIMING, close: INSTANT },
 };

@@ -1081,7 +1081,7 @@
     "recurringDueBody": "{{name}} đã đến hạn",
     "draftsWaiting": "Bản nháp đang chờ",
     "draftsWaitingHint": "Một số ghi chép vẫn là bản nháp.",
-    "draftsBody": "Hãy điền nốt những bản nháp đang chờ.",
+    "draftsCount_other": "{{count}} bản nháp đang chờ được điền.",
     "systemHint": "Gửi qua Android, xuất hiện khi ứng dụng đóng.",
     "inAppHint": "Hiển thị dạng thông báo nổi khi ứng dụng đang mở.",
     "permission": "Thông báo đang tắt trong Android.",

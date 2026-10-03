@@ -4,7 +4,6 @@ import { Pressable, View } from 'react-native';
 
 import { PickerSheet } from '@/components/choice/PickerSheet';
 import { Segmented } from '@/components/choice/Segmented';
-import { Loader } from '@/components/feedback/Loader';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Text } from '@/components/ui/Text';
@@ -50,7 +49,11 @@ const KINDS: readonly Kind[] = [
   { holds: 'crypto', labelKey: 'connections.cryptosTab' },
 ];
 
-export const BankLinks = () => {
+interface Props {
+  onReady: () => void;
+}
+
+export const BankLinks = ({ onReady }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const [apps, setApps] = useState<string[] | null>(null);
@@ -74,6 +77,10 @@ export const BankLinks = () => {
 
     return () => clearTimeout(timer);
   }, [look]);
+
+  useEffect(() => {
+    if (apps !== null) onReady();
+  }, [apps, onReady]);
 
   const held = (kind: Holding): string[] =>
     (apps ?? []).filter(
@@ -130,11 +137,7 @@ export const BankLinks = () => {
         />
       ) : null}
 
-      {apps === null ? (
-        <View className="items-center py-4">
-          <Loader />
-        </View>
-      ) : mine.length === 0 ? (
+      {mine.length === 0 ? (
         <Text variant="caption">{t('notices.noApps')}</Text>
       ) : (
         <View>

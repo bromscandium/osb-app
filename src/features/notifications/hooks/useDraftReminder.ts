@@ -22,7 +22,8 @@ export const useDraftReminder = (ready: boolean): void => {
   const { t } = useTranslation();
   const { data } = useLiveData(() => draftCountQuery(), ['transactions']);
 
-  const waiting = ready && (data?.[0]?.total ?? 0) > 0;
+  const count = ready ? (data?.[0]?.total ?? 0) : 0;
+  const waiting = count > 0;
 
   useEffect(() => {
     const settle = async () => {
@@ -42,7 +43,7 @@ export const useDraftReminder = (ready: boolean): void => {
       }
 
       const id = await scheduleEvery(
-        { title, body: t('notifications.draftsBody') },
+        { title, body: t('notifications.draftsCount', { count }) },
         timingOf(await loadNoticeSchedule(), 'draftsWaiting'),
         channelFor('draftsWaiting'),
         IDENTIFIER,
@@ -52,5 +53,5 @@ export const useDraftReminder = (ready: boolean): void => {
     };
 
     settling = settling.then(settle).catch(() => undefined);
-  }, [waiting, t]);
+  }, [waiting, count, t]);
 };

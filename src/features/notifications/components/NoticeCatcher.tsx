@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { AppState, Pressable, View } from 'react-native';
 
 import { useLiveQuery } from '@/lib/db/live';
-import { Loader } from '@/components/feedback/Loader';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
@@ -52,7 +51,11 @@ const SYNC_LOOKBACK_MS = 604_800_000;
 
 const PAGE = 20;
 
-export const NoticeCatcher = () => {
+interface Props {
+  onReady: () => void;
+}
+
+export const NoticeCatcher = ({ onReady }: Props) => {
   const { t } = useTranslation();
   const [shown, setShown] = useState(PAGE);
   const router = useRouter();
@@ -63,6 +66,10 @@ export const NoticeCatcher = () => {
   const [teaching, setTeaching] = useState(false);
   const [known, setKnown] = useState<string[]>([]);
   const { data: caught, ready: caughtReady } = useLiveQuery(noticeListQuery());
+
+  useEffect(() => {
+    if (caughtReady || !catcherReady()) onReady();
+  }, [caughtReady, onReady]);
   const [since, setSince] = useState('');
   const [links, setLinks] = useState<NoticeLink[]>([]);
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
@@ -150,11 +157,7 @@ export const NoticeCatcher = () => {
         </View>
       )}
 
-      {!caughtReady ? (
-        <View className="items-center py-4">
-          <Loader />
-        </View>
-      ) : mine.length === 0 ? (
+      {mine.length === 0 ? (
         <EmptyState icon="Bell" title={t('notices.empty')} />
       ) : (
         <View>

@@ -45,9 +45,10 @@ export interface ConnectionRow {
 
 interface Props {
   connection: ConnectionRow;
+  onReady: (connectionId: string) => void;
 }
 
-export const ConnectionCard = ({ connection }: Props) => {
+export const ConnectionCard = ({ connection, onReady }: Props) => {
   const { t } = useTranslation();
   const toast = useToast();
   const theme = useTheme();
@@ -60,6 +61,11 @@ export const ConnectionCard = ({ connection }: Props) => {
   const [reported, setReported] = useState<ExternalAccount[] | null>(null);
   const [linking, setLinking] = useState<ExternalAccount | null>(null);
   const [removing, setRemoving] = useState(false);
+  const [tried, setTried] = useState(false);
+
+  useEffect(() => {
+    if (tried) onReady(connection.id);
+  }, [tried, onReady, connection.id]);
 
   const credentials = async (): Promise<Record<string, string> | null> => {
     const state = await readCredentials(connection.id, connection.providerId);
@@ -102,8 +108,13 @@ export const ConnectionCard = ({ connection }: Props) => {
 
     void readReported(connection.id).then((held) => {
       if (!alive) return;
-      if (held && held.length > 0) setReported(held);
-      else void load();
+      if (held && held.length > 0) {
+        setReported(held);
+        setTried(true);
+        return;
+      }
+
+      void load().finally(() => setTried(true));
     });
 
     return () => {

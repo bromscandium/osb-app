@@ -9,7 +9,6 @@ import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { OptionList } from '@/components/choice/OptionList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
-import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
   getBiometricSupport,
@@ -145,18 +144,6 @@ const SecurityScreen = () => {
                 onSelect={(value) => delayTo(Number(value) as LockDelay)}
               />
 
-              <Field
-                label={t('apiKeys.attempts')}
-                value={attempts}
-                keyboardType="number-pad"
-                onChangeText={setAttempts}
-                onBlur={() => {
-                  const value = clampWipeAfter(Number(attempts));
-                  setAttempts(String(value));
-                  void setWipeAfter(value);
-                }}
-              />
-
               <ToggleRow
                 label={t('apiKeys.eraseAfter')}
                 value={wipeOn}
@@ -166,11 +153,19 @@ const SecurityScreen = () => {
                 }}
               />
 
-              <Button
-                variant="outline"
-                label={t('security.changeSecret')}
-                onPress={() => router.push('/lock')}
-              />
+              {wipeOn ? (
+                <Field
+                  label={t('apiKeys.attempts')}
+                  value={attempts}
+                  keyboardType="number-pad"
+                  onChangeText={setAttempts}
+                  onBlur={() => {
+                    const value = clampWipeAfter(Number(attempts));
+                    setAttempts(String(value));
+                    void setWipeAfter(value);
+                  }}
+                />
+              ) : null}
             </>
           ) : null}
         </Section>

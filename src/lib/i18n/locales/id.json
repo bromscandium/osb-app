@@ -1081,7 +1081,7 @@
     "recurringDueBody": "{{name}} sudah jatuh tempo",
     "draftsWaiting": "Ada draf menunggu",
     "draftsWaitingHint": "Sebagian catatan masih berupa draf.",
-    "draftsBody": "Lengkapi draf yang menunggu.",
+    "draftsCount_other": "{{count}} draf menunggu untuk dilengkapi.",
     "systemHint": "Dikirim oleh Android, diterima saat aplikasi ditutup.",
     "inAppHint": "Ditampilkan sebagai toast saat aplikasi terbuka.",
     "permission": "Notifikasi dimatikan di Android.",

@@ -1081,7 +1081,7 @@
     "recurringDueBody": "{{name}}の支払期限です",
     "draftsWaiting": "下書きが待っています",
     "draftsWaitingHint": "いくつかの記録はまだ下書きです。",
-    "draftsBody": "待っている下書きを埋めてください。",
+    "draftsCount_other": "{{count}} 件の下書きが入力を待っています。",
     "systemHint": "Androidから送信され、アプリを閉じていても届きます。",
     "inAppHint": "アプリを開いている間にトースト通知として表示されます。",
     "permission": "Android で通知がオフになっています。",

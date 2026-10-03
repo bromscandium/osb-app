@@ -1081,7 +1081,7 @@
     "recurringDueBody": "{{name}} 已到期",
     "draftsWaiting": "有草稿在等你",
     "draftsWaitingHint": "有些记录仍是草稿。",
-    "draftsBody": "把等着的草稿填完。",
+    "draftsCount_other": "有 {{count}} 条草稿等待填写。",
     "systemHint": "由 Android 发送，应用关闭时也会送达。",
     "inAppHint": "应用打开时以浮动提示显示。",
     "permission": "Android 中已关闭通知。",
