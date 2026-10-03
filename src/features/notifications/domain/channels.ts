@@ -39,7 +39,6 @@ const BY_KIND: Record<NoticeKind, NoticeChannelId> = {
   budgetOver: 'limits',
   budgetNear: 'reminders',
   recurringDue: 'reminders',
-  vaultExpiry: 'reminders',
   draftsWaiting: 'reminders',
 };
 

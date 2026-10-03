@@ -48,7 +48,7 @@ interface Props {
 }
 
 export const ConnectionCard = ({ connection }: Props) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const toast = useToast();
   const theme = useTheme();
   const institution = institutionById(connection.institutionId);
@@ -66,14 +66,7 @@ export const ConnectionCard = ({ connection }: Props) => {
 
     if (state.kind === 'open') return { ...state.values };
 
-    toast(
-      t(
-        state.kind === 'locked'
-          ? 'security.keysLocked'
-          : 'connections.errorCredentials',
-      ),
-      'error',
-    );
+    toast(t('connections.errorCredentials'), 'error');
 
     return null;
   };
@@ -119,10 +112,6 @@ export const ConnectionCard = ({ connection }: Props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [connection.id]);
 
-  const when = connection.lastCheckedAt
-    ? new Date(connection.lastCheckedAt).toLocaleString(i18n.language)
-    : null;
-
   const linkedFor = (externalId: string) =>
     (linked ?? []).find((row) => row.externalId === externalId) ?? null;
 
@@ -135,11 +124,6 @@ export const ConnectionCard = ({ connection }: Props) => {
           size={18}
           color={theme.primary}
         />
-      }
-      hint={
-        when
-          ? t('connections.lastSynced', { when })
-          : t('connections.linkAccountsHint')
       }
       action={
         <View className="flex-row items-center">
@@ -170,12 +154,13 @@ export const ConnectionCard = ({ connection }: Props) => {
     >
       {reported === null ? null : (
         <View className="pt-2">
-          {reported.map((account) => {
+          {reported.map((account, at) => {
             const match = linkedFor(account.externalId);
 
             return (
               <SelectRow
                 key={account.externalId}
+                divided={at < reported.length - 1}
                 name={`${account.name} · ${account.currency}`}
                 subtitle={
                   match

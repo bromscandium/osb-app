@@ -1,11 +1,10 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
-import { SecretPrompt } from '@/features/security/components/SecretPrompt';
-import { useToast } from '@/components/overlays/Toast';
+import { Field } from '@/components/fields/Field';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { OptionList } from '@/components/choice/OptionList';
@@ -13,10 +12,10 @@ import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
-  authenticate,
-  clearSecret,
   getBiometricSupport,
   getLockSettings,
+  getWipeAfter,
+  getWipeOnFailures,
   setLockAfter,
   lockDelays,
   LOCK_DELAY_LABELS,
@@ -25,7 +24,10 @@ import {
   setBiometricsEnabled,
   setScreenshots,
   setWidgetLock,
+  setWipeAfter,
+  setWipeOnFailures,
 } from '@/features/security/domain/lock';
+import { clampWipeAfter } from '@/features/security/domain/policy';
 import {
   securityToggles,
   type SecurityToggle,
@@ -48,9 +50,6 @@ const SETTINGS_KEY = ['security', 'settings'];
 const SecurityScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const [removing, setRemoving] = useState(false);
-  const [dropping, setDropping] = useState(false);
-  const toast = useToast();
   const queryClient = useQueryClient();
 
   const { data: settings } = useQuery({
@@ -62,6 +61,23 @@ const SecurityScreen = () => {
     queryKey: ['security', 'biometrics'],
     queryFn: getBiometricSupport,
   });
+
+  const [attempts, setAttempts] = useState('');
+  const [wipeOn, setWipeOn] = useState(false);
+
+  useEffect(() => {
+    const load = async () => {
+      const [after, on] = await Promise.all([
+        getWipeAfter(),
+        getWipeOnFailures(),
+      ]);
+
+      setAttempts(String(after));
+      setWipeOn(on);
+    };
+
+    void load();
+  }, []);
 
   const invalidate = () =>
     queryClient.invalidateQueries({ queryKey: ['security'] });
@@ -96,54 +112,11 @@ const SecurityScreen = () => {
     });
   };
 
-  const drop = async () => {
-    if (dropping) return;
-
-    setDropping(true);
-
-    try {
-      const byFinger =
-        (settings?.biometricsEnabled ?? false) &&
-        (biometrics?.available ?? false) &&
-        (biometrics?.enrolled ?? false);
-
-      if (byFinger && (await authenticate(t('security.removeReason')))) {
-        await clearSecret();
-        await invalidate();
-
-        toast(t('security.lockRemoved'), 'success');
-
-        return;
-      }
-
-      setRemoving(true);
-    } catch {
-      setRemoving(true);
-    } finally {
-      setDropping(false);
-    }
-  };
-
   const lockEnabled = settings?.lockEnabled ?? false;
   const toggles = securityToggles(settings, biometrics);
 
   return (
     <DrawerScreen scroll title={t('settings.security')}>
-      <SecretPrompt
-        visible={removing}
-        title={t('security.removeTitle')}
-        hint={t('security.removeHint')}
-        confirmLabel={t('security.remove')}
-        destructive
-        onCancel={() => setRemoving(false)}
-        onConfirm={async () => {
-          await clearSecret();
-          await invalidate();
-
-          setRemoving(false);
-        }}
-      />
-
       <Stack>
         <Section title={t('security.appLock')}>
           <ToggleRow
@@ -153,16 +126,8 @@ const SecurityScreen = () => {
                 ? t(`security.currentMethod.${settings.kind}`)
                 : t('security.requirePinHint')
             }
-            disabled={dropping}
             value={lockEnabled}
-            onValueChange={(value) => {
-              if (value) {
-                router.push('/lock');
-                return;
-              }
-
-              void drop();
-            }}
+            onValueChange={() => router.push('/lock')}
           />
 
           {lockEnabled ? (
@@ -178,6 +143,27 @@ const SecurityScreen = () => {
                 }))}
                 selected={String(settings?.lockAfter ?? 30)}
                 onSelect={(value) => delayTo(Number(value) as LockDelay)}
+              />
+
+              <Field
+                label={t('apiKeys.attempts')}
+                value={attempts}
+                keyboardType="number-pad"
+                onChangeText={setAttempts}
+                onBlur={() => {
+                  const value = clampWipeAfter(Number(attempts));
+                  setAttempts(String(value));
+                  void setWipeAfter(value);
+                }}
+              />
+
+              <ToggleRow
+                label={t('apiKeys.eraseAfter')}
+                value={wipeOn}
+                onValueChange={(value) => {
+                  setWipeOn(value);
+                  void setWipeOnFailures(value);
+                }}
               />
 
               <Button

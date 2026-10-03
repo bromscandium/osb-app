@@ -102,6 +102,7 @@
     "minAmount": "Od",
     "maxAmount": "Do",
     "split": "Podziel",
+    "splitKind": "Podzielona",
     "splitHint": "Rozłóż jedną płatność na kilka kategorii.",
     "splitEnable": "Podziel tę transakcję",
     "splitAdd": "Dodaj część",
@@ -549,11 +550,9 @@
       "chat": "Czat"
     },
     "vendor": "Kto odpowiada",
-    "vendorHint": "Twój klucz, Twoje konto, Twój rachunek. Nic nie wychodzi, dopóki nie naciśniesz przycisku.",
     "model": "Model",
     "modelHint": "Mniejszy model jest tańszy i zwykle wystarcza na jedno zdanie.",
     "needsKey": "Do tego brakuje klucza",
-    "needsKeyHint": "Dodaj klucz wybranego dostawcy i zacznie działać.",
     "noVendor": "Najpierw wybierz, kto odpowiada",
     "entryPlaceholder": "kawa 45 w lokalu na rogu wczoraj",
     "thinking": "Myśli…",
@@ -649,18 +648,7 @@
     "widgetLock": "Zablokuj widżety",
     "widgetLockHint": "Widżet szybkiego dodawania otwiera najpierw ekran blokady, zamiast iść wprost do nowej transakcji.",
     "widgetLockNeedsLock": "Najpierw ustaw blokadę aplikacji.",
-    "keyVault": "Szyfrowanie kluczy",
-    "keyVaultHint": "Twoje hasło zamyka klucze API. Po upływie okna będzie potrzebne znowu.",
-    "keysUnlocked": "Otwarte jeszcze {{hours}} h",
-    "keysLocked": "Zamknięte",
-    "unlockKeys": "Odblokuj",
-    "lockKeys": "Zamknij teraz",
-    "wipeKeys": "Skasuj klucze",
-    "wipeKeysHint": "Celowo nie pyta o hasło: jeśli telefon przepadł, palić trzeba szybko.",
-    "wipeKeysConfirm": "Skasować wszystkie klucze API?",
     "keyWindow": "Pytaj o hasło co",
-    "reminderTitle": "OSB: klucze wkrótce się zamkną",
-    "reminderBody": "Wpisz hasło, żeby synchronizacja się nie zatrzymała.",
     "screenshots": "Zrzuty ekranu",
     "allowScreenshots": "Zezwalaj na zrzuty ekranu",
     "allowScreenshotsHint": "Z blokadą aplikacja ukrywa się przed zrzutami i na liście ostatnich. Włącz, aby mimo to je dopuścić.",
@@ -678,7 +666,11 @@
     "lockAfterQuarterHour": "15 minutach",
     "changeReason": "Potwierdź zmianę kodu",
     "removeReason": "Potwierdź usunięcie blokady",
-    "lockRemoved": "Blokada jest wyłączona"
+    "lockRemoved": "Blokada jest wyłączona",
+    "rules": {
+      "digits": "Tylko cyfry",
+      "anything": "Dowolne znaki"
+    }
   },
   "settings": {
     "title": "Ustawienia",
@@ -704,8 +696,7 @@
     "recurring": "Cykliczne",
     "cloud": "Chmura",
     "translationNotice": "Te tłumaczenia powstały z pomocą sztucznej inteligencji. Jeśli zauważysz błąd, napisz do nas.",
-    "apiKeys": "Klucze API",
-    "apiKeysHint": "Wszystkie klucze, z których aplikacja może korzystać, leżą tutaj, w magazynie kluczy urządzenia. Żaden nie jedzie razem z nią.",
+    "apiKeys": "Połączenia",
     "help": "Pomoc"
   },
   "about": {
@@ -803,14 +794,11 @@
       "metal": "Metale"
     },
     "noMetals": "Dodaj klucz, żeby zobaczyć ceny metali.",
+    "rateUpdates": "Aktualizacja kursów",
     "modes": {
       "manual": "Ręcznie",
       "daily": "Codziennie",
       "launch": "Przy otwarciu"
-    },
-    "directions": {
-      "fromBase": "Za 1 {{code}}",
-      "toBase": "W {{code}}"
     }
   },
   "errors": {
@@ -960,7 +948,7 @@
       "lock": {
         "title": "Blokada i miejsce przechowywania kluczy",
         "summary": "Co chroni kod PIN i co chroni klucze.",
-        "body": "Ochronie podlegają dwie różne rzeczy, na dwa różne sposoby.\n\n---\n\n## Blokada aplikacji\n\nKod PIN lub własna biometria telefonu, wymagane przy otwieraniu aplikacji. Uniemożliwia to osobie trzymającej Twój odblokowany telefon przeglądanie Twojej księgi. Nie jest to szyfrowanie: baza danych w obu przypadkach znajduje się w telefonie.\n\n## Klucze\n\nKlucze API i tokeny bankowe nie znajdują się w bazie danych. Są przechowywane w bezpiecznej pamięci telefonu, która w nowszych wersjach systemu Android jest wspierana sprzętowo, i są odczytywane wyłącznie w momencie użycia.\n\nGdy sejf jest zablokowany, asystent i banki informują o tym wprost, zamiast zgłaszać błąd w inny sposób.\n\n## Co warto włączyć\n\n- Blokadę, jeśli ktokolwiek inny kiedykolwiek bierze Twój telefon do ręki.\n- Zaszyfrowane kopie zapasowe, jeśli kopia kiedykolwiek opuszcza telefon.\n- Obie te opcje, jeśli nosisz telefon poza domem.\n\n> Blokady można również wymagać przed otwarciem formularza z poziomu widżetu, dzięki czemu zablokowany telefon nie pozwala na dodawanie transakcji z ekranu głównego."
+        "body": "Ochronie podlegają dwie różne rzeczy, na dwa różne sposoby.\n\n---\n\n## Blokada aplikacji\n\nKod PIN lub własna biometria telefonu, wymagane przy otwieraniu aplikacji. Uniemożliwia to osobie trzymającej Twój odblokowany telefon przeglądanie Twojej księgi. Nie jest to szyfrowanie: baza danych w obu przypadkach znajduje się w telefonie.\n\n## Klucze\n\nKlucze API i tokeny bankowe nie znajdują się w bazie danych. Są przechowywane w bezpiecznej pamięci telefonu, która w nowszych wersjach systemu Android jest wspierana sprzętowo, i są odczytywane wyłącznie w momencie użycia.\n\n## Co warto włączyć\n\n- Blokadę, jeśli ktokolwiek inny kiedykolwiek bierze Twój telefon do ręki.\n- Zaszyfrowane kopie zapasowe, jeśli kopia kiedykolwiek opuszcza telefon.\n- Obie te opcje, jeśli nosisz telefon poza domem.\n\n> Blokady można również wymagać przed otwarciem formularza z poziomu widżetu, dzięki czemu zablokowany telefon nie pozwala na dodawanie transakcji z ekranu głównego."
       },
       "apk": {
         "title": "Co ujawnia wersja instalacyjna",
@@ -1042,8 +1030,8 @@
       },
       "security": {
         "title": "Jak to zamknąć na klucz",
-        "summary": "PIN, biometria, sejf na klucze i zapieczętowane kopie.",
-        "body": "Bezpieczeństwo to jeden ekran, a trzyma cztery różne rzeczy.\n\n---\n\n## Blokada aplikacji\n\nPIN, a jeśli chcesz — biometria telefonu. Pytana przy otwarciu. Powstrzymuje tego, kto trzyma twój odblokowany telefon, przed czytaniem twojej księgi.\n\n## Blokada widżetu\n\nDodanie transakcji z ekranu głównego może najpierw wymagać PIN-u. Nie da się tego włączyć, zanim istnieje blokada aplikacji — nie byłoby o co pytać.\n\n## Sejf\n\nKlucze API i tokeny bankowe nie leżą w bazie. Są w zabezpieczonym magazynie telefonu, a aplikacja mówi wprost, gdy są zamknięte, zamiast psuć się w inny sposób.\n\n## Zapieczętowane kopie\n\nWłasne hasło kopii, inne niż PIN, szyfruje każdą kopię, zanim opuści aplikację. Sześć cyfr wystarczy telefonowi w kieszeni; plik w chmurze potrzebuje prawdziwego hasła.\n\n---\n\n> Nie ma tu konta ani serwera. Nic na tym ekranie nie chroni danych przed nami, bo nigdy ich nie mamy — chroni telefon i pliki, które zapisuje."
+        "summary": "PIN, biometria, bezpieczny magazyn na klucze i zapieczętowane kopie.",
+        "body": "Bezpieczeństwo to jeden ekran, a trzyma cztery różne rzeczy.\n\n---\n\n## Blokada aplikacji\n\nPIN, a jeśli chcesz — biometria telefonu. Pytana przy otwarciu. Powstrzymuje tego, kto trzyma twój odblokowany telefon, przed czytaniem twojej księgi.\n\n## Blokada widżetu\n\nDodanie transakcji z ekranu głównego może najpierw wymagać PIN-u. Nie da się tego włączyć, zanim istnieje blokada aplikacji — nie byłoby o co pytać.\n\n## Klucze\n\nKlucze API i tokeny bankowe nie leżą w bazie. Są w zabezpieczonym magazynie telefonu i są odczytywane tylko w chwili, gdy są potrzebne.\n\n## Zapieczętowane kopie\n\nWłasne hasło kopii, inne niż PIN, szyfruje każdą kopię, zanim opuści aplikację. Sześć cyfr wystarczy telefonowi w kieszeni; plik w chmurze potrzebuje prawdziwego hasła.\n\n---\n\n> Nie ma tu konta ani serwera. Nic na tym ekranie nie chroni danych przed nami, bo nigdy ich nie mamy — chroni telefon i pliki, które zapisuje."
       }
     }
   },
@@ -1110,14 +1098,12 @@
     "fiatHint": "Kursy walut.",
     "cryptoHint": "Kursy kryptowalut.",
     "check": "Sprawdź",
+    "keyPlaceholder": "Wklej klucz",
     "keyValid": "Klucz działa",
     "keyInvalid": "Klucz odrzucony",
     "keyUnknown": "Nie udało się sprawdzić",
     "currencies": "Waluty",
     "aiShort": "AI",
-    "about": "Jak to działa",
-    "aboutBody": "Klucze leżą zaszyfrowane. Twoje hasło otwiera je na wybraną liczbę dni, potem zamykają się same. Skasowanie nie wymaga hasła — celowo, bo jeśli telefon przepadł, palić trzeba szybko.",
-    "days": "Dni",
     "attempts": "Prób",
     "eraseAfter": "Skasuj po błędach"
   },
@@ -1132,8 +1118,6 @@
     "recurringDue": "Nadchodząca płatność cykliczna",
     "recurringDueHint": "Pół dnia przed płatnością dodawaną ręcznie.",
     "recurringDueBody": "Termin płatności: {{name}}",
-    "vaultExpiry": "Wygaśnięcie skarbca kluczy",
-    "vaultExpiryHint": "Zanim skarbiec zapomni klucz i ponownie poprosi o hasło.",
     "draftsWaiting": "Szkice czekają",
     "draftsWaitingHint": "Część wpisów wciąż jest szkicami.",
     "draftsBody": "Uzupełnij szkice, które czekają.",
@@ -1148,7 +1132,7 @@
     "channelLimits": "Limity",
     "channelLimitsHint": "Budżet, który już przekroczyłeś.",
     "channelReminders": "Przypomnienia",
-    "channelRemindersHint": "Płatności, wersje robocze, sejf przed zamknięciem.",
+    "channelRemindersHint": "Płatności, czekające wersje robocze.",
     "channelSync": "Synchronizacja",
     "channelSyncHint": "Co bank zapisał do księgi sam.",
     "confirmations": "Pokazuj potwierdzenia w aplikacji",

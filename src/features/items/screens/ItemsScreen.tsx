@@ -13,6 +13,7 @@ import {
 } from '@/features/items/domain/filter';
 import { ItemFilterSheet } from '../components/ItemFilterSheet';
 import { EmptyState } from '@/components/states/EmptyState';
+import { LoadingState } from '@/components/states/LoadingState';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { categoryLabel } from '@/features/categories/domain/system';
 import { categoryPickerSections as toCategorySections } from '@/features/categories/domain/tree';
@@ -135,7 +136,9 @@ const ItemsScreen = () => {
         />
       }
     >
-      {rows.length === 0 ? (
+      {data === undefined ? (
+        <LoadingState />
+      ) : rows.length === 0 ? (
         <EmptyState
           icon="Users"
           title={t('items.empty')}

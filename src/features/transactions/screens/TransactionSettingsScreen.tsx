@@ -6,12 +6,14 @@ import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { PREFILL_FIELDS } from '@/features/transactions/domain/prefill-fields';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
+import { useAutoDraft } from '@/features/notifications/hooks/useAutoDraft';
 
 const TransactionSettingsScreen = () => {
   const { t } = useTranslation();
 
   const prefs = useTransactionPrefs();
   const change = useTransactionPrefs((state) => state.set);
+  const [autoDraft, setAutoDraft] = useAutoDraft();
 
   return (
     <DrawerScreen scroll title={t('transactions.settings')}>
@@ -27,6 +29,20 @@ const TransactionSettingsScreen = () => {
             label={t('transactions.fromLast')}
             value={prefs.fromLast}
             onValueChange={(value) => void change('fromLast', value)}
+          />
+        </Section>
+
+        <Section title={t('tabs.banks')}>
+          <ToggleRow
+            label={t('transactions.bankDraftFirst')}
+            value={prefs.bankDraftFirst}
+            onValueChange={(value) => void change('bankDraftFirst', value)}
+          />
+
+          <ToggleRow
+            label={t('notices.autoDraft')}
+            value={autoDraft}
+            onValueChange={(value) => void setAutoDraft(value)}
           />
         </Section>
 

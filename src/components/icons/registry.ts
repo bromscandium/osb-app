@@ -191,6 +191,18 @@ import { Binance } from './brands/Binance';
 import { Dropbox } from './brands/Dropbox';
 import { GoogleDrive } from './brands/GoogleDrive';
 import { Monobank } from './brands/Monobank';
+import { Mastercard } from './brands/Mastercard';
+import { Visa } from './brands/Visa';
+import { DeutscheBank } from './brands/DeutscheBank';
+import { Commerzbank } from './brands/Commerzbank';
+import { CaixaBank } from './brands/CaixaBank';
+import { Hsbc } from './brands/Hsbc';
+import { Barclays } from './brands/Barclays';
+import { Bunq } from './brands/Bunq';
+import { Monzo } from './brands/Monzo';
+import { ApplePay } from './brands/ApplePay';
+import { GooglePay } from './brands/GooglePay';
+import { Google } from './brands/Google';
 import { OneDrive } from './brands/OneDrive';
 import { Revolut } from './brands/Revolut';
 import { N26 } from './brands/N26';
@@ -204,6 +216,18 @@ export type IconComponent = LucideIcon | typeof Binance;
 export const ICONS = {
   Binance,
   Monobank,
+  Mastercard,
+  Visa,
+  DeutscheBank,
+  Commerzbank,
+  CaixaBank,
+  Hsbc,
+  Barclays,
+  Bunq,
+  Monzo,
+  ApplePay,
+  GooglePay,
+  Google,
   GoogleDrive,
   Dropbox,
   OneDrive,

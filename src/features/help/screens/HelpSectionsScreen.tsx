@@ -6,6 +6,8 @@ import { View } from 'react-native';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { Screen } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/states/EmptyState';
+import { LoadingState } from '@/components/states/LoadingState';
+import { useSettled } from '@/hooks/useSettled';
 import { Text } from '@/components/ui/Text';
 import { ArticleList } from '@/features/help/components/ArticleList';
 import { colorForName } from '@/features/appearance/domain/entity-colors';
@@ -16,6 +18,7 @@ const HelpSectionsScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const [query, setQuery] = useState('');
+  const settled = useSettled();
 
   const sections = useMemo(
     () => matchingSections(HELP_SECTIONS, query, (key) => t(key)),
@@ -37,7 +40,9 @@ const HelpSectionsScreen = () => {
         />
       }
     >
-      {sections.length === 0 ? (
+      {!settled ? (
+        <LoadingState />
+      ) : sections.length === 0 ? (
         <EmptyState icon="BookOpen" title={t('common.noResults')} />
       ) : (
         <View className="gap-5">

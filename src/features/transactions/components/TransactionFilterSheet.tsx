@@ -18,6 +18,30 @@ import {
   type TransactionFilter,
 } from '../domain/filter';
 import { datePeriods } from '../domain/period';
+import { CalendarField } from '@/components/fields/CalendarField';
+
+const SPLIT = 'split' as const;
+
+const dayStart = (iso: string): string => {
+  const day = new Date(iso);
+  day.setHours(0, 0, 0, 0);
+
+  return day.toISOString();
+};
+
+const dayEnd = (iso: string): string => {
+  const day = new Date(iso);
+  day.setHours(23, 59, 59, 999);
+
+  return day.toISOString();
+};
+
+const monthSoFar = (today: Date) => ({
+  from: dayStart(
+    new Date(today.getFullYear(), today.getMonth(), 1).toISOString(),
+  ),
+  to: dayEnd(today.toISOString()),
+});
 
 interface Props {
   visible: boolean;
@@ -32,7 +56,7 @@ export const TransactionFilterSheet = ({
   onChange,
   onClose,
 }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { accounts, categoriesByKind, tags } = useFilterOptions();
 
   const count = activeFilterCount(filter);
@@ -60,15 +84,58 @@ export const TransactionFilterSheet = ({
         <View className="gap-6">
           <ChipGroup
             title={t('transactions.period')}
-            options={datePeriods
-              .filter((period) => period !== 'custom')
-              .map((period) => ({
-                value: period,
-                label: t(`transactions.periods.${period}`),
-              }))}
+            options={datePeriods.map((period) => ({
+              value: period,
+              label: t(`transactions.periods.${period}`),
+            }))}
             selected={[filter.period]}
-            onToggle={(period) => onChange({ ...filter, period })}
+            onToggle={(period) =>
+              onChange({
+                ...filter,
+                period,
+                custom:
+                  period === 'custom' && filter.custom.from === null
+                    ? monthSoFar(new Date())
+                    : filter.custom,
+              })
+            }
           />
+
+          {filter.period === 'custom' ? (
+            <View className="flex-row gap-2">
+              <View className="flex-1">
+                <CalendarField
+                  label={t('reports.from')}
+                  value={filter.custom.from ?? new Date().toISOString()}
+                  locale={i18n.language}
+                  todayLabel={t('common.today')}
+                  closeLabel={t('common.close')}
+                  onChange={(from) =>
+                    onChange({
+                      ...filter,
+                      custom: { ...filter.custom, from: dayStart(from) },
+                    })
+                  }
+                />
+              </View>
+
+              <View className="flex-1">
+                <CalendarField
+                  label={t('reports.to')}
+                  value={filter.custom.to ?? new Date().toISOString()}
+                  locale={i18n.language}
+                  todayLabel={t('common.today')}
+                  closeLabel={t('common.close')}
+                  onChange={(to) =>
+                    onChange({
+                      ...filter,
+                      custom: { ...filter.custom, to: dayEnd(to) },
+                    })
+                  }
+                />
+              </View>
+            </View>
+          ) : null}
 
           <Stack gap="inline">
             <Text variant="label" tone="muted">
@@ -94,13 +161,18 @@ export const TransactionFilterSheet = ({
 
           <ChipGroup
             title={t('transactions.filterTypes')}
-            options={transactionTypes.map((type) => ({
-              value: type,
-              label: t(`transactions.type.${type}`),
-            }))}
-            selected={filter.types}
+            options={[
+              ...transactionTypes.map((type) => ({
+                value: type,
+                label: t(`transactions.type.${type}`),
+              })),
+              { value: SPLIT, label: t('transactions.splitKind') },
+            ]}
+            selected={[...filter.types, ...(filter.split ? [SPLIT] : [])]}
             onToggle={(type) =>
-              onChange({ ...filter, types: toggle(filter.types, type) })
+              type === SPLIT
+                ? onChange({ ...filter, split: !filter.split })
+                : onChange({ ...filter, types: toggle(filter.types, type) })
             }
           />
 

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { BackHandler, Keyboard, useWindowDimensions } from 'react-native';
 import { Easing, withSpring, withTiming } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import {
   backGestureSupported,
@@ -10,7 +11,13 @@ import {
   onBackGesture,
 } from '@modules/osb-back';
 import { backGuarded, pressBack } from '../domain/back-stack';
-import { backPull, backSide, backSpan } from '../domain/back-slide';
+import {
+  backOwner,
+  backPull,
+  backSide,
+  backSpan,
+  focusedPage,
+} from '../domain/back-slide';
 
 const SETTLE = { damping: 28, stiffness: 170, mass: 0.9 };
 const PART = {
@@ -40,6 +47,17 @@ const leave = (): void => {
   }
 
   leaveApp();
+};
+
+const SETTLE_MS = 400;
+
+const leaveAndSettle = (): void => {
+  leave();
+
+  setTimeout(() => {
+    backPull.value = 0;
+    backOwner.value = '';
+  }, SETTLE_MS);
 };
 
 export const useSystemBack = (): void => {
@@ -78,6 +96,7 @@ export const useSystemBack = (): void => {
 
         backSide.value = move.edge === 0 ? 1 : -1;
         backPull.value = 0;
+        backOwner.value = focusedPage.value;
       },
 
       progressed: (move) => {
@@ -91,9 +110,15 @@ export const useSystemBack = (): void => {
       },
 
       invoked: () => {
-        backPull.value = withTiming(0, PART);
+        if (!sliding) {
+          leave();
+          return;
+        }
+
         sliding = false;
-        leave();
+        backPull.value = withTiming(1, PART, (finished) => {
+          if (finished) scheduleOnRN(leaveAndSettle);
+        });
       },
     });
 

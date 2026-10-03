@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 
 import { PickerSheet } from '@/components/choice/PickerSheet';
 import { Segmented } from '@/components/choice/Segmented';
+import { Loader } from '@/components/feedback/Loader';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Text } from '@/components/ui/Text';
@@ -52,7 +53,7 @@ const KINDS: readonly Kind[] = [
 export const BankLinks = () => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const [apps, setApps] = useState<string[]>([]);
+  const [apps, setApps] = useState<string[] | null>(null);
   const [links, setLinks] = useState<NoticeLink[]>([]);
   const [picking, setPicking] = useState<string | null>(null);
   const [own, setOwn] = useState<string[]>([]);
@@ -75,7 +76,7 @@ export const BankLinks = () => {
   }, [look]);
 
   const held = (kind: Holding): string[] =>
-    apps.filter(
+    (apps ?? []).filter(
       (packageName) => holdingOf(institutionFor(packageName)) === kind,
     );
 
@@ -129,7 +130,11 @@ export const BankLinks = () => {
         />
       ) : null}
 
-      {mine.length === 0 ? (
+      {apps === null ? (
+        <View className="items-center py-4">
+          <Loader />
+        </View>
+      ) : mine.length === 0 ? (
         <Text variant="caption">{t('notices.noApps')}</Text>
       ) : (
         <View>

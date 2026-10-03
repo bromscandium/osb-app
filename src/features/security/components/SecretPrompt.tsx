@@ -99,7 +99,7 @@ export const SecretPrompt = ({
         />
 
         <Button
-          variant="ghost"
+          variant="outline"
           label={t('common.cancel')}
           disabled={checking}
           onPress={() => {

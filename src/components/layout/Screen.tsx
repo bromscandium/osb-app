@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { ScrollView, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useIsFocused } from 'expo-router';
@@ -58,7 +59,8 @@ const ScreenBody = ({
   const insets = useSafeAreaInsets();
   const floating = useFloatingChrome();
   const focused = useIsFocused();
-  const sliding = useBackSlide(focused);
+  const page = useId();
+  const sliding = useBackSlide(page, focused);
   const resolved = { ...DEFAULT_EDGES, ...edges };
 
   const chrome = useBottomSpace() ?? 0;

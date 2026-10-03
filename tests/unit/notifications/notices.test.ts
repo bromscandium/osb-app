@@ -32,7 +32,12 @@ describe('notice preferences', () => {
   });
 
   it('reads back what it wrote', () => {
-    const next = withChannel(allowedByDefault(), 'vaultExpiry', 'inApp', false);
+    const next = withChannel(
+      allowedByDefault(),
+      'draftsWaiting',
+      'inApp',
+      false,
+    );
 
     expect(readPrefs(JSON.stringify(next))).toEqual(next);
   });

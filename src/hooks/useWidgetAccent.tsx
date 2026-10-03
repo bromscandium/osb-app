@@ -5,7 +5,8 @@ import {
   type ColorProp,
 } from 'react-native-android-widget';
 
-import { ON_ACCENT, widgetAccent } from '@/features/widgets/domain/accent';
+import { ON_ACCENT } from '@/features/widgets/domain/accent';
+import { accentPairFor } from '@/lib/theme/build';
 import { QuickAddWidget } from '@/features/widgets/components/QuickAddWidget';
 import { quickAddLink } from '@/config/links';
 import { widgetPass } from '@/features/security/domain/lock';
@@ -21,7 +22,15 @@ export const useWidgetAccent = (ready: boolean): void => {
     if (!ready) return;
 
     const draw = () => {
-      void Promise.all([widgetAccent(), widgetPass()]).then(([colour, pass]) =>
+      const colour = accentPairFor(
+        accent,
+        'dark',
+        hue,
+        saturation,
+        lightness,
+      ).accent;
+
+      void widgetPass().then((pass) =>
         requestWidgetUpdate({
           widgetName: 'QuickAdd',
           renderWidget: () => (

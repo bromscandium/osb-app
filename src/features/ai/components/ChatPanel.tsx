@@ -321,13 +321,7 @@ export const ChatPanel = () => {
           id: newId(),
           at: nowIso(),
           from: 'trouble',
-          text: t(
-            state.kind === 'noVendor'
-              ? 'ai.noVendor'
-              : state.kind === 'locked'
-                ? 'security.keysLocked'
-                : 'ai.needsKey',
-          ),
+          text: t(state.kind === 'noVendor' ? 'ai.noVendor' : 'ai.needsKey'),
         },
       ]);
 

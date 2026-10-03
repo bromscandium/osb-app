@@ -102,6 +102,7 @@
     "minAmount": "Od",
     "maxAmount": "Do",
     "split": "Rozdělit",
+    "splitKind": "Rozdělená",
     "splitHint": "Rozdělte jednu platbu mezi několik kategorií.",
     "splitEnable": "Rozdělit tuto transakci",
     "splitAdd": "Přidat část",
@@ -549,11 +550,9 @@
       "chat": "Chat"
     },
     "vendor": "Kdo odpovídá",
-    "vendorHint": "Váš klíč, váš účet, váš účet za to. Nic neodejde, dokud nestisknete tlačítko.",
     "model": "Model",
     "modelHint": "Menší model je levnější a na jednu větu obvykle stačí.",
     "needsKey": "Na tohle chybí klíč",
-    "needsKeyHint": "Přidejte klíč zvoleného poskytovatele a začne to fungovat.",
     "noVendor": "Nejdřív vyberte, kdo odpovídá",
     "entryPlaceholder": "káva 45 v podniku na rohu včera",
     "thinking": "Přemýšlí…",
@@ -649,18 +648,7 @@
     "widgetLock": "Zamknout widgety",
     "widgetLockHint": "Widget rychlého přidání otevře nejdřív zamykací obrazovku místo toho, aby šel rovnou na novou transakci.",
     "widgetLockNeedsLock": "Nejdřív nastavte zámek aplikace.",
-    "keyVault": "Šifrování klíčů",
-    "keyVaultHint": "API klíče zamyká tvé heslo. Po vypršení ho bude potřeba znovu.",
-    "keysUnlocked": "Otevřeno ještě {{hours}} h",
-    "keysLocked": "Zamčeno",
-    "unlockKeys": "Odemknout",
-    "lockKeys": "Zamknout hned",
-    "wipeKeys": "Smazat klíče",
-    "wipeKeysHint": "Heslo se schválně nežádá: když je telefon pryč, pálit se musí rychle.",
-    "wipeKeysConfirm": "Smazat všechny API klíče?",
     "keyWindow": "Ptát se na heslo jednou za",
-    "reminderTitle": "OSB: klíče se brzy zamknou",
-    "reminderBody": "Zadej heslo, aby se synchronizace nezastavila.",
     "screenshots": "Snímky obrazovky",
     "allowScreenshots": "Povolit snímky obrazovky",
     "allowScreenshotsHint": "Se zámkem se aplikace skrývá před snímky i v seznamu spuštěných. Zapni, pokud je chceš povolit.",
@@ -678,7 +666,11 @@
     "lockAfterQuarterHour": "15 minutách",
     "changeReason": "Potvrďte změnu kódu",
     "removeReason": "Potvrďte zrušení zámku",
-    "lockRemoved": "Zámek je vypnutý"
+    "lockRemoved": "Zámek je vypnutý",
+    "rules": {
+      "digits": "Pouze číslice",
+      "anything": "Libovolné znaky"
+    }
   },
   "settings": {
     "title": "Nastavení",
@@ -704,8 +696,7 @@
     "recurring": "Opakované",
     "cloud": "Cloud",
     "translationNotice": "Tyto překlady vznikly s pomocí umělé inteligence. Když si všimnete chyby, napište nám.",
-    "apiKeys": "Klíče API",
-    "apiKeysHint": "Všechny klíče, které aplikace může použít, leží tady, v úložišti klíčů zařízení. Žádný se s ní nedodává.",
+    "apiKeys": "Připojení",
     "help": "Nápověda"
   },
   "about": {
@@ -803,14 +794,11 @@
       "metal": "Kovy"
     },
     "noMetals": "Přidejte klíč a uvidíte ceny kovů.",
+    "rateUpdates": "Aktualizace kurzů",
     "modes": {
       "manual": "Ručně",
       "daily": "Denně",
       "launch": "Při otevření"
-    },
-    "directions": {
-      "fromBase": "Za 1 {{code}}",
-      "toBase": "V {{code}}"
     }
   },
   "errors": {
@@ -960,7 +948,7 @@
       "lock": {
         "title": "Zámek a úložiště klíčů",
         "summary": "Co chrání PIN a co chrání klíče.",
-        "body": "Chrání se dvě různé věci dvěma různými způsoby.\n\n---\n\n## Zámek aplikace\n\nPIN nebo biometrické ověření telefonu, které se vyžaduje při otevření aplikace. Zabraňuje tomu, aby kdokoli, kdo drží váš odemčený telefon, četl vaše záznamy. Nejedná se o šifrování: databáze je v telefonu uložena tak jako tak.\n\n## Klíče\n\nKlíče API a bankovní tokeny nejsou uloženy v databázi. Nacházejí se v zabezpečeném úložišti telefonu, které je u moderních zařízení Android chráněno hardwarem, a čtou se pouze v okamžiku použití.\n\nKdyž je trezor uzamčen, asistent a banky to jasně oznámí, namísto selhání jiným způsobem.\n\n## Co zapnout\n\n- Zámek, pokud váš telefon občas drží někdo jiný.\n- Šifrované zálohy, pokud kopie opouští telefon.\n- Obojí, pokud nosíte telefon mimo domov.\n\n> Zámek lze vyžadovat i před otevřením widgetu, takže uzamčený telefon nepřidává transakce z domovské obrazovky."
+        "body": "Chrání se dvě různé věci dvěma různými způsoby.\n\n---\n\n## Zámek aplikace\n\nPIN nebo biometrické ověření telefonu, které se vyžaduje při otevření aplikace. Zabraňuje tomu, aby kdokoli, kdo drží váš odemčený telefon, četl vaše záznamy. Nejedná se o šifrování: databáze je v telefonu uložena tak jako tak.\n\n## Klíče\n\nKlíče API a bankovní tokeny nejsou uloženy v databázi. Nacházejí se v zabezpečeném úložišti telefonu, které je u moderních zařízení Android chráněno hardwarem, a čtou se pouze v okamžiku použití.\n\n## Co zapnout\n\n- Zámek, pokud váš telefon občas drží někdo jiný.\n- Šifrované zálohy, pokud kopie opouští telefon.\n- Obojí, pokud nosíte telefon mimo domov.\n\n> Zámek lze vyžadovat i před otevřením widgetu, takže uzamčený telefon nepřidává transakce z domovské obrazovky."
       },
       "apk": {
         "title": "Co odhaluje instalační balíček",
@@ -1042,8 +1030,8 @@
       },
       "security": {
         "title": "Jak to zamknout",
-        "summary": "PIN, biometrika, trezor na klíče a zapečetěné zálohy.",
-        "body": "Zabezpečení je jedna obrazovka a drží čtyři různé věci.\n\n---\n\n## Zámek aplikace\n\nPIN a případně biometrika telefonu. Ptá se při otevření. Zabrání tomu, kdo drží tvůj odemčený telefon, číst tvou knihu.\n\n## Zámek widgetu\n\nPřidání transakce z plochy může nejdřív chtít PIN. Zapnout to dřív, než existuje zámek aplikace, nejde — nebylo by se na co ptát.\n\n## Trezor\n\nAPI klíče a bankovní tokeny nejsou v databázi. Leží v zabezpečeném úložišti telefonu a aplikace řekne rovnou, když jsou zamčené, místo aby selhala jinak.\n\n## Zapečetěné zálohy\n\nVlastní heslo záloh, jiné než PIN, zašifruje každou kopii ještě předtím, než opustí aplikaci. Šest číslic stačí na telefon v kapse; soubor v cloudu chce skutečné heslo.\n\n---\n\n> Není tu účet ani server. Nic na této obrazovce nechrání data před námi, protože je nikdy nemáme — chrání telefon a soubory, které píše."
+        "summary": "PIN, biometrika, zabezpečené úložiště pro klíče a zapečetěné zálohy.",
+        "body": "Zabezpečení je jedna obrazovka a drží čtyři různé věci.\n\n---\n\n## Zámek aplikace\n\nPIN a případně biometrika telefonu. Ptá se při otevření. Zabrání tomu, kdo drží tvůj odemčený telefon, číst tvou knihu.\n\n## Zámek widgetu\n\nPřidání transakce z plochy může nejdřív chtít PIN. Zapnout to dřív, než existuje zámek aplikace, nejde — nebylo by se na co ptát.\n\n## Klíče\n\nAPI klíče a bankovní tokeny nejsou v databázi. Leží v zabezpečeném úložišti telefonu a čtou se jen ve chvíli, kdy jsou potřeba.\n\n## Zapečetěné zálohy\n\nVlastní heslo záloh, jiné než PIN, zašifruje každou kopii ještě předtím, než opustí aplikaci. Šest číslic stačí na telefon v kapse; soubor v cloudu chce skutečné heslo.\n\n---\n\n> Není tu účet ani server. Nic na této obrazovce nechrání data před námi, protože je nikdy nemáme — chrání telefon a soubory, které píše."
       }
     }
   },
@@ -1110,14 +1098,12 @@
     "fiatHint": "Kurzy měn.",
     "cryptoHint": "Kurzy kryptoměn.",
     "check": "Ověřit",
+    "keyPlaceholder": "Vložte klíč",
     "keyValid": "Klíč funguje",
     "keyInvalid": "Klíč nebyl přijat",
     "keyUnknown": "Nepodařilo se ověřit",
     "currencies": "Měny",
     "aiShort": "AI",
-    "about": "Jak to funguje",
-    "aboutBody": "Klíče leží zašifrované. Tvé heslo je odemkne na zvolený počet dní, pak se samy zamknou. Smazat je lze bez hesla — schválně, protože když je telefon pryč, pálit se musí rychle.",
-    "days": "Dní",
     "attempts": "Pokusů",
     "eraseAfter": "Smazat po chybách"
   },
@@ -1132,8 +1118,6 @@
     "recurringDue": "Splatnost opakované platby",
     "recurringDueHint": "Půl dne před platbou, kterou zadáváte ručně.",
     "recurringDueBody": "Splatnost platby {{name}}",
-    "vaultExpiry": "Zamykání trezoru klíčů",
-    "vaultExpiryHint": "Než trezor zapomene váš klíč a znovu požádá o heslo.",
     "draftsWaiting": "Koncepty čekají",
     "draftsWaitingHint": "Část záznamů jsou stále koncepty.",
     "draftsBody": "Doplňte koncepty, které čekají.",
@@ -1148,7 +1132,7 @@
     "channelLimits": "Limity",
     "channelLimitsHint": "Rozpočet, který jste už překročili.",
     "channelReminders": "Připomínky",
-    "channelRemindersHint": "Splatné platby, koncepty, trezor před uzavřením.",
+    "channelRemindersHint": "Splatné platby, čekající koncepty.",
     "channelSync": "Synchronizace",
     "channelSyncHint": "Co banka zapsala do knihy sama.",
     "confirmations": "Zobrazovat potvrzení v aplikaci",

@@ -102,6 +102,7 @@
     "minAmount": "Desde",
     "maxAmount": "Hasta",
     "split": "Dividir",
+    "splitKind": "Dividida",
     "splitHint": "Reparte un pago entre varias categorías.",
     "splitEnable": "Dividir este movimiento",
     "splitAdd": "Añadir una parte",
@@ -543,11 +544,9 @@
       "chat": "Chat"
     },
     "vendor": "Quién responde",
-    "vendorHint": "Tu clave, tu cuenta, tu factura. No sale nada hasta que pulsas un botón.",
     "model": "Modelo",
     "modelHint": "Un modelo más pequeño es más barato y suele bastar para una frase.",
     "needsKey": "Para esto falta una clave",
-    "needsKeyHint": "Añade la clave del proveedor elegido y esto empieza a funcionar.",
     "noVendor": "Elige primero quién responde",
     "entryPlaceholder": "café 45 en el sitio de la esquina ayer",
     "thinking": "Pensando…",
@@ -639,18 +638,7 @@
     "widgetLock": "Bloquear los widgets",
     "widgetLockHint": "El widget de añadir rápido abre primero la pantalla de bloqueo en vez de ir directo a un movimiento nuevo.",
     "widgetLockNeedsLock": "Configura antes un bloqueo de la aplicación.",
-    "keyVault": "Cifrado de claves",
-    "keyVaultHint": "Tu contraseña cierra las claves de API. Al terminar el plazo hará falta de nuevo.",
-    "keysUnlocked": "Abierto {{hours}} h",
-    "keysLocked": "Cerrado",
-    "unlockKeys": "Desbloquear",
-    "lockKeys": "Cerrar ahora",
-    "wipeKeys": "Borrar las claves",
-    "wipeKeysHint": "No se pide contraseña a propósito: si el teléfono se perdió, quemar debe ser rápido.",
-    "wipeKeysConfirm": "¿Borrar todas las claves de API?",
     "keyWindow": "Pedir la contraseña cada",
-    "reminderTitle": "OSB: las claves se cerrarán pronto",
-    "reminderBody": "Introduce la contraseña para que la sincronización no se detenga.",
     "screenshots": "Capturas de pantalla",
     "allowScreenshots": "Permitir capturas",
     "allowScreenshotsHint": "Con bloqueo, la app se oculta de las capturas y de las apps recientes. Actívalo para permitirlas igualmente.",
@@ -668,7 +656,11 @@
     "lockAfterQuarterHour": "15 minutos",
     "changeReason": "Confirma el cambio de código",
     "removeReason": "Confirma la retirada del bloqueo",
-    "lockRemoved": "El bloqueo está desactivado"
+    "lockRemoved": "El bloqueo está desactivado",
+    "rules": {
+      "digits": "Solo dígitos",
+      "anything": "Cualquier carácter"
+    }
   },
   "settings": {
     "title": "Ajustes",
@@ -694,8 +686,7 @@
     "recurring": "Recurrentes",
     "cloud": "Nube",
     "translationNotice": "Estas traducciones se hicieron con ayuda de IA. Si detectas un error, escríbenos.",
-    "apiKeys": "Claves de API",
-    "apiKeysHint": "Todas las claves que la aplicación puede usar están aquí, en el almacén del dispositivo. Ninguna viaja con la aplicación.",
+    "apiKeys": "Conexiones",
     "help": "Ayuda"
   },
   "about": {
@@ -792,14 +783,11 @@
       "metal": "Metales"
     },
     "noMetals": "Añade una clave para ver los precios de los metales.",
+    "rateUpdates": "Actualización de tipos",
     "modes": {
       "manual": "Manual",
       "daily": "Diario",
       "launch": "Al abrir"
-    },
-    "directions": {
-      "fromBase": "Por 1 {{code}}",
-      "toBase": "En {{code}}"
     }
   },
   "errors": {
@@ -949,7 +937,7 @@
       "lock": {
         "title": "El bloqueo y dónde viven las claves",
         "summary": "Qué protege el PIN y qué protege las claves.",
-        "body": "Se protegen dos cosas distintas, de dos formas distintas.\n\n---\n\n## El bloqueo de la aplicación\n\nUn PIN o los datos biométricos del teléfono, solicitados al abrir la aplicación. Evita que quien tenga tu teléfono desbloqueado lea tus registros. No es cifrado: la base de datos está en el teléfono en ambos casos.\n\n## Las claves\n\nLas claves API y los tokens bancarios no están en la base de datos. Se encuentran en el almacenamiento seguro del teléfono, respaldado por hardware en los dispositivos Android modernos, y solo se leen en el momento de usarse.\n\nCuando la bóveda está bloqueada, el asistente y los bancos lo indican claramente en lugar de fallar de otra forma.\n\n## Qué activar\n\n- Un bloqueo, si alguna vez otra persona tiene tu teléfono.\n- Copias de seguridad cifradas, si alguna vez sale una copia del teléfono.\n- Ambos, si llevas el teléfono fuera de casa.\n\n> También se puede solicitar el bloqueo antes de que un widget abra el formulario, para que un teléfono bloqueado no añada transacciones desde la pantalla de inicio."
+        "body": "Se protegen dos cosas distintas, de dos formas distintas.\n\n---\n\n## El bloqueo de la aplicación\n\nUn PIN o los datos biométricos del teléfono, solicitados al abrir la aplicación. Evita que quien tenga tu teléfono desbloqueado lea tus registros. No es cifrado: la base de datos está en el teléfono en ambos casos.\n\n## Las claves\n\nLas claves API y los tokens bancarios no están en la base de datos. Se encuentran en el almacenamiento seguro del teléfono, respaldado por hardware en los dispositivos Android modernos, y solo se leen en el momento de usarse.\n\n## Qué activar\n\n- Un bloqueo, si alguna vez otra persona tiene tu teléfono.\n- Copias de seguridad cifradas, si alguna vez sale una copia del teléfono.\n- Ambos, si llevas el teléfono fuera de casa.\n\n> También se puede solicitar el bloqueo antes de que un widget abra el formulario, para que un teléfono bloqueado no añada transacciones desde la pantalla de inicio."
       },
       "apk": {
         "title": "Lo que revela la compilación",
@@ -1031,8 +1019,8 @@
       },
       "security": {
         "title": "Cómo cerrarlo con llave",
-        "summary": "PIN, biometría, una caja fuerte para las claves y copias selladas.",
-        "body": "La seguridad es una pantalla y sostiene cuatro cosas distintas.\n\n---\n\n## El bloqueo de la app\n\nUn PIN y, si quieres, la biometría del teléfono. Se pide al abrir. Impide que quien tenga tu teléfono desbloqueado lea tus cuentas.\n\n## El bloqueo del widget\n\nAñadir una transacción desde la pantalla de inicio puede pedir antes el PIN. No se activa sin un bloqueo de app: no habría nada que preguntar.\n\n## La caja fuerte\n\nLas claves de API y los tokens bancarios no están en la base de datos. Viven en el almacén seguro del teléfono, y la app dice claramente cuándo están cerrados, en vez de fallar de otro modo.\n\n## Copias selladas\n\nUna contraseña de copia propia, distinta del PIN, cifra cada copia antes de que salga de la app. Seis dígitos bastan para un teléfono en el bolsillo; un archivo en la nube pide una contraseña de verdad.\n\n---\n\n> No hay cuenta ni servidor. Nada de esto protege los datos de nosotros, porque nunca los tenemos: protege un teléfono y los archivos que escribe."
+        "summary": "PIN, biometría, almacén seguro para las claves y copias selladas.",
+        "body": "La seguridad es una pantalla y sostiene cuatro cosas distintas.\n\n---\n\n## El bloqueo de la app\n\nUn PIN y, si quieres, la biometría del teléfono. Se pide al abrir. Impide que quien tenga tu teléfono desbloqueado lea tus cuentas.\n\n## El bloqueo del widget\n\nAñadir una transacción desde la pantalla de inicio puede pedir antes el PIN. No se activa sin un bloqueo de app: no habría nada que preguntar.\n\n## Las claves\n\nLas claves de API y los tokens bancarios no están en la base de datos. Viven en el almacén seguro del teléfono y solo se leen en el momento en que se usan.\n\n## Copias selladas\n\nUna contraseña de copia propia, distinta del PIN, cifra cada copia antes de que salga de la app. Seis dígitos bastan para un teléfono en el bolsillo; un archivo en la nube pide una contraseña de verdad.\n\n---\n\n> No hay cuenta ni servidor. Nada de esto protege los datos de nosotros, porque nunca los tenemos: protege un teléfono y los archivos que escribe."
       }
     }
   },
@@ -1097,14 +1085,12 @@
     "fiatHint": "Tipos de cambio.",
     "cryptoHint": "Tipos de criptomonedas.",
     "check": "Comprobar",
+    "keyPlaceholder": "Pega la clave",
     "keyValid": "La clave funciona",
     "keyInvalid": "La clave fue rechazada",
     "keyUnknown": "No se pudo comprobar",
     "currencies": "Monedas",
     "aiShort": "IA",
-    "about": "Cómo funciona",
-    "aboutBody": "Las claves están cifradas. Tu contraseña las abre los días que elijas y luego se cierran solas. Borrarlas no pide contraseña, a propósito: si el teléfono se perdió, quemar debe ser rápido.",
-    "days": "Días",
     "attempts": "Intentos",
     "eraseAfter": "Borrar tras intentos fallidos"
   },
@@ -1119,8 +1105,6 @@
     "recurringDue": "Pago recurrente por vencer",
     "recurringDueHint": "Medio día antes de un pago que registras manualmente.",
     "recurringDueBody": "Vence {{name}}",
-    "vaultExpiry": "Cierre de la bóveda de claves",
-    "vaultExpiryHint": "Antes de que la bóveda olvide su clave y vuelva a pedir la contraseña.",
     "draftsWaiting": "Hay borradores esperando",
     "draftsWaitingHint": "Algunos apuntes siguen siendo borradores.",
     "draftsBody": "Complete los borradores que esperan.",
@@ -1135,7 +1119,7 @@
     "channelLimits": "Límites",
     "channelLimitsHint": "Un presupuesto que ya has superado.",
     "channelReminders": "Recordatorios",
-    "channelRemindersHint": "Pagos, borradores, una caja a punto de cerrarse.",
+    "channelRemindersHint": "Pagos, borradores pendientes.",
     "channelSync": "Sincronización",
     "channelSyncHint": "Lo que el banco escribió en el libro por su cuenta.",
     "confirmations": "Mostrar confirmaciones en la app",

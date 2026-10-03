@@ -4,7 +4,6 @@ export const noticeKinds = [
   'budgetNear',
   'budgetOver',
   'recurringDue',
-  'vaultExpiry',
   'draftsWaiting',
 ] as const;
 
@@ -46,13 +45,6 @@ export const noticeList: NoticeEntry[] = [
     labelKey: 'notifications.draftsWaiting',
     hintKey: 'notifications.draftsWaitingHint',
     scheduled: true,
-  },
-  {
-    key: 'vaultExpiry',
-    labelKey: 'notifications.vaultExpiry',
-    hintKey: 'notifications.vaultExpiryHint',
-    scheduled: true,
-    daysKey: 'notifications.daysBefore',
   },
 ];
 

@@ -8,6 +8,7 @@ import type { TransactionRow } from './grouping';
 export interface TransactionFilter {
   query: string;
   types: TransactionType[];
+  split: boolean;
   statuses: TransactionStatus[];
   accountIds: string[];
   categoryIds: string[];
@@ -23,6 +24,7 @@ export interface TransactionFilter {
 export const emptyFilter = (): TransactionFilter => ({
   query: '',
   types: [],
+  split: false,
   statuses: [],
   accountIds: [],
   categoryIds: [],
@@ -41,6 +43,7 @@ export interface SearchableRow extends TransactionRow {
   tagNames: string[];
   tagIds?: string[];
   status?: TransactionStatus;
+  splitGroupId?: string | null;
 }
 
 const normalise = (value: string): string =>
@@ -116,6 +119,7 @@ export const matchesFilter = (
   prepared?: PreparedFilter,
 ): boolean => {
   if (filter.types.length > 0 && !filter.types.includes(row.type)) return false;
+  if (filter.split && !row.splitGroupId) return false;
   if (
     filter.statuses.length > 0 &&
     (row.status === undefined || !filter.statuses.includes(row.status))
@@ -169,7 +173,7 @@ export const searchesByName = (filter: TransactionFilter): boolean =>
 
 export const activeFilterCount = (filter: TransactionFilter): number =>
   [
-    filter.types.length > 0,
+    filter.types.length > 0 || filter.split,
     filter.statuses.length > 0,
     filter.accountIds.length > 0,
     filter.categoryIds.length > 0,

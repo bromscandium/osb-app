@@ -102,6 +102,7 @@
     "minAmount": "Från",
     "maxAmount": "Till",
     "split": "Dela",
+    "splitKind": "Delad",
     "splitHint": "Fördela en betalning på flera kategorier.",
     "splitEnable": "Dela den här transaktionen",
     "splitAdd": "Lägg till en del",
@@ -537,11 +538,9 @@
       "chat": "Chatt"
     },
     "vendor": "Vem som svarar",
-    "vendorHint": "Din nyckel, ditt konto, din räkning. Inget skickas förrän du trycker på en knapp.",
     "model": "Modell",
     "modelHint": "En mindre modell är billigare och räcker oftast för en mening.",
     "needsKey": "Här saknas en nyckel",
-    "needsKeyHint": "Lägg in nyckeln för den valda leverantören så börjar det fungera.",
     "noVendor": "Välj först vem som svarar",
     "entryPlaceholder": "kaffe 45 på stället i hörnet igår",
     "thinking": "Tänker…",
@@ -629,18 +628,7 @@
     "widgetLock": "Lås widgetarna",
     "widgetLockHint": "Snabbwidgeten öppnar låsskärmen först i stället för att gå rakt till en ny transaktion.",
     "widgetLockNeedsLock": "Ställ in ett applås först.",
-    "keyVault": "Nyckelkryptering",
-    "keyVaultHint": "Ditt lösenord låser API-nycklarna. När fönstret tar slut behövs det igen.",
-    "keysUnlocked": "Öppet {{hours}} h till",
-    "keysLocked": "Låst",
-    "unlockKeys": "Lås upp",
-    "lockKeys": "Lås nu",
-    "wipeKeys": "Radera nycklarna",
-    "wipeKeysHint": "Inget lösenord krävs, med flit. Är telefonen borta måste det gå fort.",
-    "wipeKeysConfirm": "Radera alla API-nycklar?",
     "keyWindow": "Fråga efter lösenordet var",
-    "reminderTitle": "OSB: nycklarna låses snart",
-    "reminderBody": "Ange lösenordet så att synkningen inte stannar.",
     "screenshots": "Skärmbilder",
     "allowScreenshots": "Tillåt skärmbilder",
     "allowScreenshotsHint": "Med lås döljer sig appen för skärmbilder och i listan över senaste appar. Slå på för att tillåta dem ändå.",
@@ -658,7 +646,11 @@
     "lockAfterQuarterHour": "15 minuter",
     "changeReason": "Bekräfta att koden ändras",
     "removeReason": "Bekräfta att låset tas bort",
-    "lockRemoved": "Låset är av"
+    "lockRemoved": "Låset är av",
+    "rules": {
+      "digits": "Endast siffror",
+      "anything": "Valfria tecken"
+    }
   },
   "settings": {
     "title": "Inställningar",
@@ -684,8 +676,7 @@
     "recurring": "Återkommande",
     "cloud": "Moln",
     "translationNotice": "Översättningen är gjord med hjälp av AI. Om du hittar ett fel, skriv gärna till oss.",
-    "apiKeys": "API-nycklar",
-    "apiKeysHint": "Varje nyckel appen kan använda ligger här, i enhetens nyckelförvar. Ingen följer med appen.",
+    "apiKeys": "Anslutningar",
     "help": "Hjälp"
   },
   "about": {
@@ -781,14 +772,11 @@
       "metal": "Metaller"
     },
     "noMetals": "Lägg till en nyckel för att se metallpriser.",
+    "rateUpdates": "Kursuppdatering",
     "modes": {
       "manual": "Manuellt",
       "daily": "Dagligen",
       "launch": "Vid öppning"
-    },
-    "directions": {
-      "fromBase": "Per 1 {{code}}",
-      "toBase": "I {{code}}"
     }
   },
   "errors": {
@@ -938,7 +926,7 @@
       "lock": {
         "title": "Låset och var nycklarna finns",
         "summary": "Vad PIN-koden skyddar, och vad som skyddar nycklarna.",
-        "body": "Två olika saker skyddas på två olika sätt.\n\n---\n\n## Applåset\n\nEn PIN-kod eller telefonens egen biometri, som efterfrågas när appen öppnas. Det hindrar personen som håller din upplåsta telefon från att läsa din reskontra. Det är inte kryptering: databasen finns på telefonen i båda fallen.\n\n## Nycklarna\n\nAPI-nycklar och banktoken finns inte i databasen. De finns i telefonens säkra lagring, som har hårdvarubaserat skydd på modern Android, och de läses endast i det ögonblick de används.\n\nNär valvet är låst säger assistenten och bankerna ifrån tydligt i stället för att misslyckas på något annat sätt.\n\n## Vad du bör aktivera\n\n- Ett lås, om någon annan någonsin håller i din telefon.\n- Förseglade säkerhetskopior, om en kopia någonsin lämnar telefonen.\n- Båda, om du bär med dig telefonen utanför hemmet.\n\n> Låset kan också krävas innan en widget öppnar formuläret, så att en låst telefon inte lägger till transaktioner från startskärmen."
+        "body": "Två olika saker skyddas på två olika sätt.\n\n---\n\n## Applåset\n\nEn PIN-kod eller telefonens egen biometri, som efterfrågas när appen öppnas. Det hindrar personen som håller din upplåsta telefon från att läsa din reskontra. Det är inte kryptering: databasen finns på telefonen i båda fallen.\n\n## Nycklarna\n\nAPI-nycklar och banktoken finns inte i databasen. De finns i telefonens säkra lagring, som har hårdvarubaserat skydd på modern Android, och de läses endast i det ögonblick de används.\n\n## Vad du bör aktivera\n\n- Ett lås, om någon annan någonsin håller i din telefon.\n- Förseglade säkerhetskopior, om en kopia någonsin lämnar telefonen.\n- Båda, om du bär med dig telefonen utanför hemmet.\n\n> Låset kan också krävas innan en widget öppnar formuläret, så att en låst telefon inte lägger till transaktioner från startskärmen."
       },
       "apk": {
         "title": "Vad bygget avslöjar",
@@ -1020,8 +1008,8 @@
       },
       "security": {
         "title": "Så låser du allt",
-        "summary": "PIN, biometri, ett valv för nycklar och förseglade kopior.",
-        "body": "Säkerhet är en skärm, och den bär fyra olika saker.\n\n---\n\n## Applåset\n\nEn PIN-kod och, om du vill, telefonens biometri. Frågas vid öppning. Det hindrar den som håller din olåsta telefon från att läsa din bokföring.\n\n## Widgetlåset\n\nAtt lägga till en transaktion från startskärmen kan kräva PIN-koden först. Det går inte att slå på innan ett applås finns: det vore inget att fråga om.\n\n## Valvet\n\nAPI-nycklar och banktoken ligger inte i databasen. De bor i telefonens säkra lagring, och appen säger rakt ut när de är låsta i stället för att fallera på annat sätt.\n\n## Förseglade kopior\n\nEtt eget säkerhetskopielösenord, inte PIN-koden, krypterar varje kopia innan den lämnar appen. Sex siffror räcker för en telefon i fickan; en fil i ett moln kräver ett riktigt lösenord.\n\n---\n\n> Det finns varken konto eller server. Inget här skyddar data från oss, eftersom vi aldrig har dem: det skyddar en telefon och de filer den skriver."
+        "summary": "PIN, biometri, säker lagring för nycklar och förseglade kopior.",
+        "body": "Säkerhet är en skärm, och den bär fyra olika saker.\n\n---\n\n## Applåset\n\nEn PIN-kod och, om du vill, telefonens biometri. Frågas vid öppning. Det hindrar den som håller din olåsta telefon från att läsa din bokföring.\n\n## Widgetlåset\n\nAtt lägga till en transaktion från startskärmen kan kräva PIN-koden först. Det går inte att slå på innan ett applås finns: det vore inget att fråga om.\n\n## Nycklarna\n\nAPI-nycklar och banktoken ligger inte i databasen. De bor i telefonens säkra lagring och läses bara i det ögonblick de används.\n\n## Förseglade kopior\n\nEtt eget säkerhetskopielösenord, inte PIN-koden, krypterar varje kopia innan den lämnar appen. Sex siffror räcker för en telefon i fickan; en fil i ett moln kräver ett riktigt lösenord.\n\n---\n\n> Det finns varken konto eller server. Inget här skyddar data från oss, eftersom vi aldrig har dem: det skyddar en telefon och de filer den skriver."
       }
     }
   },
@@ -1084,14 +1072,12 @@
     "fiatHint": "Valutakurser.",
     "cryptoHint": "Kryptokurser.",
     "check": "Kontrollera",
+    "keyPlaceholder": "Klistra in nyckeln",
     "keyValid": "Nyckeln fungerar",
     "keyInvalid": "Nyckeln avvisades",
     "keyUnknown": "Kunde inte kontrollera",
     "currencies": "Valutor",
     "aiShort": "AI",
-    "about": "Så fungerar det",
-    "aboutBody": "Nycklarna ligger krypterade. Ditt lösenord öppnar dem så många dagar du väljer, sedan låses de av sig själva. Att radera dem kräver inget lösenord — med flit, för är telefonen borta måste det gå fort.",
-    "days": "Dagar",
     "attempts": "Försök",
     "eraseAfter": "Radera efter felförsök"
   },
@@ -1106,8 +1092,6 @@
     "recurringDue": "Återkommande betalning förfaller",
     "recurringDueHint": "En halv dag före en betalning du bokför manuellt.",
     "recurringDueBody": "{{name}} förfaller",
-    "vaultExpiry": "Nyckelvalvet stängs",
-    "vaultExpiryHint": "Innan valvet glömmer din nyckel och frågar efter lösenordet igen.",
     "draftsWaiting": "Utkast väntar",
     "draftsWaitingHint": "Vissa poster är fortfarande utkast.",
     "draftsBody": "Fyll i utkasten som väntar.",
@@ -1122,7 +1106,7 @@
     "channelLimits": "Gränser",
     "channelLimitsHint": "En budget du redan passerat.",
     "channelReminders": "Påminnelser",
-    "channelRemindersHint": "Betalningar, utkast, ett valv som snart stängs.",
+    "channelRemindersHint": "Betalningar, väntande utkast.",
     "channelSync": "Synkronisering",
     "channelSyncHint": "Vad en bank skrev in i boken på egen hand.",
     "confirmations": "Visa bekräftelser i appen",

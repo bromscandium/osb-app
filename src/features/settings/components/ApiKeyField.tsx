@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
 import { SecretField } from '@/components/fields/SecretField';
 import { Stack } from '@/components/layout/Stack';
@@ -31,14 +32,12 @@ export const ApiKeyField = ({ slot }: Props) => {
   const toast = useToast();
 
   const [value, setValue] = useState('');
-  const [locked, setLocked] = useState(false);
   const [checking, setChecking] = useState(false);
 
   useEffect(() => {
     const load = async () => {
       const state = await readKey(slot.id);
 
-      setLocked(state.kind === 'locked');
       setValue(state.kind === 'open' ? state.value : '');
     };
 
@@ -46,8 +45,7 @@ export const ApiKeyField = ({ slot }: Props) => {
   }, [slot.id]);
 
   const store = async () => {
-    if (locked) return;
-    if ((await writeApiKey(slot.id, value)) === 'locked') setLocked(true);
+    await writeApiKey(slot.id, value);
   };
 
   const verify = async () => {
@@ -66,28 +64,27 @@ export const ApiKeyField = ({ slot }: Props) => {
     <Stack gap="inline">
       <Text variant="label">{slot.name}</Text>
 
-      <SecretField
-        editable={!locked}
-        revealLabel={t('security.reveal')}
-        hideLabel={t('security.hide')}
-        value={value}
-        onChangeText={setValue}
-        onBlur={() => void store()}
-        placeholder={slot.name}
-      />
+      <View className="flex-row items-stretch gap-2">
+        <View className="flex-1">
+          <SecretField
+            revealLabel={t('security.reveal')}
+            hideLabel={t('security.hide')}
+            value={value}
+            onChangeText={setValue}
+            onBlur={() => void store()}
+            placeholder={t('apiKeys.keyPlaceholder')}
+          />
+        </View>
 
-      <Text variant="caption">
-        {locked ? t('security.keysLocked') : t(slot.hintKey)}
-      </Text>
-
-      {canCheck(slot.id) ? (
-        <Button
-          variant="outline"
-          disabled={locked || checking || value.trim().length === 0}
-          label={t('apiKeys.check')}
-          onPress={() => void verify()}
-        />
-      ) : null}
+        {canCheck(slot.id) ? (
+          <Button
+            variant="outline"
+            disabled={checking || value.trim().length === 0}
+            label={t('apiKeys.check')}
+            onPress={() => void verify()}
+          />
+        ) : null}
+      </View>
     </Stack>
   );
 };

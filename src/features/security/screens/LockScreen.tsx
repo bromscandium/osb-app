@@ -9,15 +9,17 @@ import { OptionList } from '@/components/choice/OptionList';
 import { useToast } from '@/components/overlays/Toast';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
 import { SecretField } from '@/components/fields/SecretField';
 import { Section } from '@/components/rows/Section';
+import { SecretPrompt } from '@/features/security/components/SecretPrompt';
+import { SecretRules } from '@/features/security/components/SecretRules';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import {
+  clearSecret,
   getLockSettings,
-  authenticate,
   minimumLength,
+  authenticate,
   secretKinds,
   secretMatches,
   setSecret,
@@ -44,6 +46,22 @@ const LockScreen = () => {
   const [confirmation, setConfirmation] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [share, setShare] = useState<number | null>(null);
+  const [removing, setRemoving] = useState(false);
+
+  const remove = async (entered: string) => {
+    setRemoving(false);
+
+    if (!(await secretMatches(entered))) {
+      setError(t('security.errors.wrongCurrent'));
+      return;
+    }
+
+    await clearSecret();
+    await queryClient.invalidateQueries({ queryKey: ['security'] });
+
+    toast(t('security.lockRemoved'), 'success');
+    router.back();
+  };
 
   const byFinger = changing && (settings?.biometricsEnabled ?? false);
 
@@ -96,6 +114,15 @@ const LockScreen = () => {
       back
       title={t(changing ? 'security.changeSecret' : 'security.setUpTitle')}
     >
+      <SecretPrompt
+        visible={removing}
+        title={t('security.removeTitle')}
+        confirmLabel={t('security.remove')}
+        destructive
+        onCancel={() => setRemoving(false)}
+        onConfirm={(entered) => void remove(entered)}
+      />
+
       <View className={`flex-1 ${LAYOUT.sectionGap} ${LAYOUT.screenX}`}>
         <Section title={t('security.method')}>
           <OptionList
@@ -112,6 +139,8 @@ const LockScreen = () => {
             }))}
           />
         </Section>
+
+        <SecretRules kind={kind} minimum={minimumLength(kind)} />
 
         <Section>
           <Stack gap="field">
@@ -178,26 +207,15 @@ const LockScreen = () => {
             disabled={!ready}
             onPress={() => void submit()}
           />
-          <Button
-            variant="outline"
-            label={t('common.cancel')}
-            disabled={share !== null}
-            onPress={() => router.back()}
-          />
+          {changing ? (
+            <Button
+              variant="destructive"
+              label={t('security.remove')}
+              disabled={share !== null}
+              onPress={() => setRemoving(true)}
+            />
+          ) : null}
         </Stack>
-
-        <View className="mt-auto pb-2 pt-4">
-          <Card>
-            <Stack gap="inline">
-              <Text variant="caption">
-                {t(`security.methodHints.${kind}`, {
-                  count: minimumLength(kind),
-                })}
-              </Text>
-              <Text variant="caption">{t('security.slowHint')}</Text>
-            </Stack>
-          </Card>
-        </View>
       </View>
     </Screen>
   );

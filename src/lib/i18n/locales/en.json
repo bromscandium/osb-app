@@ -102,6 +102,7 @@
     "minAmount": "From",
     "maxAmount": "To",
     "split": "Split",
+    "splitKind": "Split",
     "splitHint": "Divide one payment between several categories.",
     "splitEnable": "Split this transaction",
     "splitAdd": "Add a part",
@@ -537,11 +538,9 @@
       "chat": "Chat"
     },
     "vendor": "Who answers",
-    "vendorHint": "Your key, your account, your bill. Nothing is sent until you press a button.",
     "model": "Model",
     "modelHint": "A smaller model is cheaper and usually enough for one sentence.",
     "needsKey": "No key for this one",
-    "needsKeyHint": "Add the key for the chosen provider and this starts working.",
     "noVendor": "Choose who answers first",
     "entryPlaceholder": "coffee 45 at the corner place yesterday",
     "thinking": "Thinking…",
@@ -629,18 +628,7 @@
     "widgetLock": "Lock widgets",
     "widgetLockHint": "The quick-add widget opens the lock screen first instead of going straight to a new transaction.",
     "widgetLockNeedsLock": "Set an app lock first.",
-    "keyVault": "Key encryption",
-    "keyVaultHint": "Your password locks the API keys. When the window ends it is needed again.",
-    "keysUnlocked": "Open for {{hours}} h",
-    "keysLocked": "Locked",
-    "unlockKeys": "Unlock",
-    "lockKeys": "Lock now",
-    "wipeKeys": "Erase the keys",
-    "wipeKeysHint": "No password is asked, deliberately. If the phone is gone, burning must be quick.",
-    "wipeKeysConfirm": "Erase every API key?",
     "keyWindow": "Ask for the password every",
-    "reminderTitle": "OSB: the keys lock soon",
-    "reminderBody": "Enter the password so syncing does not stop.",
     "screenshots": "Screenshots",
     "allowScreenshots": "Allow screenshots",
     "allowScreenshotsHint": "On with a lock set, the app hides itself from screenshots and the recent apps list. Turn this on to allow them anyway.",
@@ -658,7 +646,11 @@
     "lockAfterQuarterHour": "15 minutes",
     "changeReason": "Confirm to change the code",
     "removeReason": "Confirm to remove the lock",
-    "lockRemoved": "The lock is off"
+    "lockRemoved": "The lock is off",
+    "rules": {
+      "digits": "Digits only",
+      "anything": "Any characters"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -684,8 +676,7 @@
     "recurring": "Recurring",
     "cloud": "Cloud",
     "translationNotice": "These translations were made with the help of AI. If you spot a mistake, please write to us.",
-    "apiKeys": "API keys",
-    "apiKeysHint": "Every key the app can use lives here, in the device keystore. None ships with the app.",
+    "apiKeys": "Connections",
     "help": "Help"
   },
   "about": {
@@ -781,14 +772,11 @@
       "metal": "Metals"
     },
     "noMetals": "Add a key to see metal prices.",
+    "rateUpdates": "Rate updates",
     "modes": {
       "manual": "By hand",
       "daily": "Daily",
       "launch": "On opening"
-    },
-    "directions": {
-      "fromBase": "Per 1 {{code}}",
-      "toBase": "In {{code}}"
     }
   },
   "errors": {
@@ -938,7 +926,7 @@
       "lock": {
         "title": "The lock and where keys live",
         "summary": "What the PIN protects, and what protects the keys.",
-        "body": "Two different things are guarded, in two different ways.\n\n---\n\n## The app lock\n\nA PIN or the phone's own biometrics, asked for when the app opens. It stops the person holding your unlocked phone from reading your ledger. It is not encryption: the database is on the phone either way.\n\n## The keys\n\nAPI keys and bank tokens are not in the database. They are in the phone's secure storage, which is hardware-backed on modern Android, and they are read only at the moment they are used.\n\nWhen the vault is locked, the assistant and the banks say so plainly rather than failing in some other way.\n\n## What to turn on\n\n- A lock, if anyone else ever holds your phone.\n- Sealed backups, if a copy ever leaves the phone.\n- Both, if you carry the phone outside your home.\n\n> The lock can also be required before a widget opens the form, so a locked phone does not add transactions from the home screen."
+        "body": "Two different things are guarded, in two different ways.\n\n---\n\n## The app lock\n\nA PIN or the phone's own biometrics, asked for when the app opens. It stops the person holding your unlocked phone from reading your ledger. It is not encryption: the database is on the phone either way.\n\n## The keys\n\nAPI keys and bank tokens are not in the database. They are in the phone's secure storage, which is hardware-backed on modern Android, and they are read only at the moment they are used.\n\n## What to turn on\n\n- A lock, if anyone else ever holds your phone.\n- Sealed backups, if a copy ever leaves the phone.\n- Both, if you carry the phone outside your home.\n\n> The lock can also be required before a widget opens the form, so a locked phone does not add transactions from the home screen."
       },
       "apk": {
         "title": "What the build gives away",
@@ -1020,8 +1008,8 @@
       },
       "security": {
         "title": "Locking it down",
-        "summary": "A PIN, biometrics, a vault for keys, and sealed backups.",
-        "body": "Security is one screen, and it holds four separate things.\n\n---\n\n## The app lock\n\nA PIN, and the phone's own biometrics if you want them. Asked for when the app opens. It stops the person holding your unlocked phone from reading your ledger.\n\n## The widget lock\n\nAdding a transaction from the home screen can require the PIN first. It cannot be turned on before an app lock exists, since there would be nothing to ask for.\n\n## The vault\n\nAPI keys and bank tokens are not in the database. They live in the phone's secure storage, and the app says plainly when they are locked rather than failing some other way.\n\n## Sealed backups\n\nA backup password of its own, separate from the PIN, encrypts every copy before it leaves the app. Six digits are enough for a phone in your pocket; a file in a cloud folder needs a real password.\n\n---\n\n> There is no account and no server. Nothing here protects data from us, because we never have it — it protects a phone and the files it writes."
+        "summary": "A PIN, biometrics, secure storage for keys, and sealed backups.",
+        "body": "Security is one screen, and it holds four separate things.\n\n---\n\n## The app lock\n\nA PIN, and the phone's own biometrics if you want them. Asked for when the app opens. It stops the person holding your unlocked phone from reading your ledger.\n\n## The widget lock\n\nAdding a transaction from the home screen can require the PIN first. It cannot be turned on before an app lock exists, since there would be nothing to ask for.\n\n## The keys\n\nAPI keys and bank tokens are not in the database. They live in the phone's secure storage and are read only at the moment they are used.\n\n## Sealed backups\n\nA backup password of its own, separate from the PIN, encrypts every copy before it leaves the app. Six digits are enough for a phone in your pocket; a file in a cloud folder needs a real password.\n\n---\n\n> There is no account and no server. Nothing here protects data from us, because we never have it — it protects a phone and the files it writes."
       }
     }
   },
@@ -1084,14 +1072,12 @@
     "fiatHint": "Currency rates.",
     "cryptoHint": "Cryptocurrency rates.",
     "check": "Check",
+    "keyPlaceholder": "Paste the key",
     "keyValid": "The key works",
     "keyInvalid": "The key was refused",
     "keyUnknown": "Could not check",
     "currencies": "Currencies",
     "aiShort": "AI",
-    "about": "How this works",
-    "aboutBody": "The keys sit encrypted. Your password opens them for as many days as you choose, then they shut on their own. Erasing them takes no password, deliberately: if the phone is gone, burning must be quick.",
-    "days": "Days",
     "attempts": "Attempts",
     "eraseAfter": "Erase after wrong attempts"
   },
@@ -1106,8 +1092,6 @@
     "recurringDue": "Recurring payment due",
     "recurringDueHint": "Half a day before a payment you post by hand.",
     "recurringDueBody": "{{name}} is due",
-    "vaultExpiry": "Key vault closing",
-    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
     "draftsWaiting": "Drafts are waiting",
     "draftsWaitingHint": "Some entries are still drafts.",
     "draftsBody": "Fill in the drafts that are waiting.",
@@ -1122,7 +1106,7 @@
     "channelLimits": "Limits",
     "channelLimitsHint": "A budget you have already gone past.",
     "channelReminders": "Reminders",
-    "channelRemindersHint": "Bills due, drafts waiting, a vault about to close.",
+    "channelRemindersHint": "Bills due, drafts waiting.",
     "channelSync": "Sync",
     "channelSyncHint": "What a bank wrote into the ledger on its own.",
     "confirmations": "Show confirmations in the app",

@@ -102,6 +102,7 @@
     "minAmount": "Von",
     "maxAmount": "Bis",
     "split": "Aufteilen",
+    "splitKind": "Aufgeteilt",
     "splitHint": "Eine Zahlung auf mehrere Kategorien verteilen.",
     "splitEnable": "Diese Buchung aufteilen",
     "splitAdd": "Teil hinzufügen",
@@ -537,11 +538,9 @@
       "chat": "Chat"
     },
     "vendor": "Wer antwortet",
-    "vendorHint": "Ihr Schlüssel, Ihr Konto, Ihre Rechnung. Nichts geht raus, bevor Sie eine Taste drücken.",
     "model": "Modell",
     "modelHint": "Ein kleineres Modell ist günstiger und für einen Satz meist genug.",
     "needsKey": "Dafür fehlt ein Schlüssel",
-    "needsKeyHint": "Tragen Sie den Schlüssel des gewählten Anbieters ein, dann läuft es.",
     "noVendor": "Wählen Sie zuerst, wer antwortet",
     "entryPlaceholder": "kaffee 45 im laden an der ecke gestern",
     "thinking": "Denkt nach …",
@@ -629,18 +628,7 @@
     "widgetLock": "Widgets sperren",
     "widgetLockHint": "Das Schnellerfassungs-Widget öffnet erst den Sperrbildschirm, statt direkt zu einer neuen Buchung zu gehen.",
     "widgetLockNeedsLock": "Richte zuerst eine App-Sperre ein.",
-    "keyVault": "Schlüssel verschlüsseln",
-    "keyVaultHint": "Dein Passwort verschließt die API-Schlüssel. Nach Ablauf wird es erneut gebraucht.",
-    "keysUnlocked": "Noch {{hours}} h offen",
-    "keysLocked": "Verschlossen",
-    "unlockKeys": "Aufschließen",
-    "lockKeys": "Jetzt verschließen",
-    "wipeKeys": "Schlüssel löschen",
-    "wipeKeysHint": "Es wird bewusst kein Passwort verlangt: Ist das Telefon weg, muss es schnell gehen.",
-    "wipeKeysConfirm": "Alle API-Schlüssel löschen?",
     "keyWindow": "Passwort erneut fragen alle",
-    "reminderTitle": "OSB: Die Schlüssel schließen bald",
-    "reminderBody": "Gib das Passwort ein, damit die Synchronisierung weiterläuft.",
     "screenshots": "Bildschirmfotos",
     "allowScreenshots": "Bildschirmfotos erlauben",
     "allowScreenshotsHint": "Mit Sperre verbirgt sich die App vor Screenshots und der App-Übersicht. Einschalten, um sie trotzdem zu erlauben.",
@@ -658,7 +646,11 @@
     "lockAfterQuarterHour": "15 Minuten",
     "changeReason": "Änderung des Codes bestätigen",
     "removeReason": "Aufheben der Sperre bestätigen",
-    "lockRemoved": "Die Sperre ist aus"
+    "lockRemoved": "Die Sperre ist aus",
+    "rules": {
+      "digits": "Nur Ziffern",
+      "anything": "Beliebige Zeichen"
+    }
   },
   "settings": {
     "title": "Einstellungen",
@@ -684,8 +676,7 @@
     "recurring": "Wiederkehrend",
     "cloud": "Cloud",
     "translationNotice": "Diese Übersetzungen sind mit Hilfe von KI entstanden. Wenn dir ein Fehler auffällt, schreib uns bitte.",
-    "apiKeys": "API-Schlüssel",
-    "apiKeysHint": "Jeder Schlüssel, den die App nutzen kann, liegt hier im Schlüsselspeicher des Geräts. Keiner wird mitgeliefert.",
+    "apiKeys": "Verbindungen",
     "help": "Hilfe"
   },
   "about": {
@@ -781,14 +772,11 @@
       "metal": "Metalle"
     },
     "noMetals": "Füge einen Schlüssel hinzu, um Metallpreise zu sehen.",
+    "rateUpdates": "Kursaktualisierung",
     "modes": {
       "manual": "Manuell",
       "daily": "Täglich",
       "launch": "Beim Öffnen"
-    },
-    "directions": {
-      "fromBase": "Für 1 {{code}}",
-      "toBase": "In {{code}}"
     }
   },
   "errors": {
@@ -938,7 +926,7 @@
       "lock": {
         "title": "Die Sperre und wo Schlüssel gespeichert werden",
         "summary": "Was die PIN schützt und was die Schlüssel schützt.",
-        "body": "Zwei verschiedene Dinge werden auf zwei verschiedene Arten geschützt.\n\n---\n\n## Die App-Sperre\n\nEine PIN oder die biometrischen Daten des Telefons, die beim Öffnen der App abgefragt werden. Sie verhindert, dass jemand, der Ihr entsperrtes Telefon hält, Ihr Kassenbuch liest. Dies ist keine Verschlüsselung: Die Datenbank befindet sich in jedem Fall auf dem Telefon.\n\n## Die Schlüssel\n\nAPI-Schlüssel und Bank-Token befinden sich nicht in der Datenbank. Sie liegen im sicheren Speicher des Telefons, der bei moderneren Android-Geräten hardwarebasiert ist, und werden nur zum Zeitpunkt ihrer Verwendung gelesen.\n\nWenn der Tresor gesperrt ist, teilen der Assistent und die Banken dies deutlich mit, anstatt auf andere Weise fehlzuschlagen.\n\n## Was aktiviert werden sollte\n\n- Eine Sperre, falls jemals jemand anderes Ihr Telefon in der Hand hat.\n- Verschlüsselte Backups, falls jemals eine Kopie das Telefon verlässt.\n- Beides, wenn Sie das Telefon außerhalb Ihres Zuhauses mit sich führen.\n\n> Die Sperre kann auch vor dem Öffnen eines Widgets verlangt werden, damit ein gesperrtes Telefon keine Transaktionen über den Startbildschirm hinzufügt."
+        "body": "Zwei verschiedene Dinge werden auf zwei verschiedene Arten geschützt.\n\n---\n\n## Die App-Sperre\n\nEine PIN oder die biometrischen Daten des Telefons, die beim Öffnen der App abgefragt werden. Sie verhindert, dass jemand, der Ihr entsperrtes Telefon hält, Ihr Kassenbuch liest. Dies ist keine Verschlüsselung: Die Datenbank befindet sich in jedem Fall auf dem Telefon.\n\n## Die Schlüssel\n\nAPI-Schlüssel und Bank-Token befinden sich nicht in der Datenbank. Sie liegen im sicheren Speicher des Telefons, der bei moderneren Android-Geräten hardwarebasiert ist, und werden nur zum Zeitpunkt ihrer Verwendung gelesen.\n\n## Was aktiviert werden sollte\n\n- Eine Sperre, falls jemals jemand anderes Ihr Telefon in der Hand hat.\n- Verschlüsselte Backups, falls jemals eine Kopie das Telefon verlässt.\n- Beides, wenn Sie das Telefon außerhalb Ihres Zuhauses mit sich führen.\n\n> Die Sperre kann auch vor dem Öffnen eines Widgets verlangt werden, damit ein gesperrtes Telefon keine Transaktionen über den Startbildschirm hinzufügt."
       },
       "apk": {
         "title": "Was die Installationsdatei preisgibt",
@@ -1020,8 +1008,8 @@
       },
       "security": {
         "title": "Alles abschließen",
-        "summary": "PIN, Biometrie, ein Tresor für Schlüssel und versiegelte Kopien.",
-        "body": "Sicherheit ist ein Bildschirm, und er hält vier verschiedene Dinge.\n\n---\n\n## Die App-Sperre\n\nEine PIN und, wenn du willst, die Biometrie des Telefons. Wird beim Öffnen verlangt. Sie hält den ab, der dein entsperrtes Telefon in der Hand hält.\n\n## Die Widget-Sperre\n\nEine Buchung vom Startbildschirm kann zuerst die PIN verlangen. Vor einer App-Sperre lässt sie sich nicht einschalten, denn es gäbe nichts zu fragen.\n\n## Der Tresor\n\nAPI-Schlüssel und Bank-Token liegen nicht in der Datenbank. Sie liegen im gesicherten Speicher des Telefons, und die App sagt klar, wenn sie verschlossen sind, statt anders zu scheitern.\n\n## Versiegelte Kopien\n\nEin eigenes Sicherungspasswort, nicht die PIN, verschlüsselt jede Kopie, bevor sie die App verlässt. Sechs Ziffern reichen für ein Telefon in der Tasche; eine Datei in einer Cloud braucht ein echtes Passwort.\n\n---\n\n> Es gibt kein Konto und keinen Server. Nichts hier schützt Daten vor uns, weil wir sie nie haben — es schützt ein Telefon und die Dateien, die es schreibt."
+        "summary": "PIN, Biometrie, sicherer Speicher für Schlüssel und versiegelte Kopien.",
+        "body": "Sicherheit ist ein Bildschirm, und er hält vier verschiedene Dinge.\n\n---\n\n## Die App-Sperre\n\nEine PIN und, wenn du willst, die Biometrie des Telefons. Wird beim Öffnen verlangt. Sie hält den ab, der dein entsperrtes Telefon in der Hand hält.\n\n## Die Widget-Sperre\n\nEine Buchung vom Startbildschirm kann zuerst die PIN verlangen. Vor einer App-Sperre lässt sie sich nicht einschalten, denn es gäbe nichts zu fragen.\n\n## Die Schlüssel\n\nAPI-Schlüssel und Bank-Token liegen nicht in der Datenbank. Sie liegen im gesicherten Speicher des Telefons und werden nur in dem Moment gelesen, in dem sie gebraucht werden.\n\n## Versiegelte Kopien\n\nEin eigenes Sicherungspasswort, nicht die PIN, verschlüsselt jede Kopie, bevor sie die App verlässt. Sechs Ziffern reichen für ein Telefon in der Tasche; eine Datei in einer Cloud braucht ein echtes Passwort.\n\n---\n\n> Es gibt kein Konto und keinen Server. Nichts hier schützt Daten vor uns, weil wir sie nie haben — es schützt ein Telefon und die Dateien, die es schreibt."
       }
     }
   },
@@ -1084,14 +1072,12 @@
     "fiatHint": "Währungskurse.",
     "cryptoHint": "Kryptokurse.",
     "check": "Prüfen",
+    "keyPlaceholder": "Schlüssel einfügen",
     "keyValid": "Der Schlüssel funktioniert",
     "keyInvalid": "Der Schlüssel wurde abgelehnt",
     "keyUnknown": "Konnte nicht geprüft werden",
     "currencies": "Währungen",
     "aiShort": "KI",
-    "about": "Wie das funktioniert",
-    "aboutBody": "Die Schlüssel liegen verschlüsselt. Dein Passwort öffnet sie für die gewählte Zahl an Tagen, danach schließen sie sich von selbst. Löschen geht ohne Passwort — mit Absicht, denn ist das Telefon weg, muss es schnell gehen.",
-    "days": "Tage",
     "attempts": "Versuche",
     "eraseAfter": "Nach Fehlversuchen löschen"
   },
@@ -1106,8 +1092,6 @@
     "recurringDue": "Wiederkehrende Zahlung fällig",
     "recurringDueHint": "Einen halben Tag vor einer manuell zu buchenden Zahlung.",
     "recurringDueBody": "{{name}} ist fällig",
-    "vaultExpiry": "Schlüsselspeicher schließt",
-    "vaultExpiryHint": "Bevor der Speicher den Schlüssel verwirft und das Passwort erneut abfragt.",
     "draftsWaiting": "Entwürfe warten",
     "draftsWaitingHint": "Einige Einträge sind noch Entwürfe.",
     "draftsBody": "Vervollständigen Sie die wartenden Entwürfe.",
@@ -1122,7 +1106,7 @@
     "channelLimits": "Limits",
     "channelLimitsHint": "Ein Budget, das Sie bereits überschritten haben.",
     "channelReminders": "Erinnerungen",
-    "channelRemindersHint": "Fällige Zahlungen, Entwürfe, ein Tresor vor dem Schließen.",
+    "channelRemindersHint": "Fällige Zahlungen, wartende Entwürfe.",
     "channelSync": "Synchronisierung",
     "channelSyncHint": "Was eine Bank selbst ins Buch geschrieben hat.",
     "confirmations": "Bestätigungen in der App zeigen",

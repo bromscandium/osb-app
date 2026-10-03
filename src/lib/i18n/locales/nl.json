@@ -102,6 +102,7 @@
     "minAmount": "Van",
     "maxAmount": "Tot",
     "split": "Splitsen",
+    "splitKind": "Gesplitst",
     "splitHint": "Verdeel één betaling over meerdere categorieën.",
     "splitEnable": "Deze boeking splitsen",
     "splitAdd": "Deel toevoegen",
@@ -537,11 +538,9 @@
       "chat": "Chat"
     },
     "vendor": "Wie antwoordt",
-    "vendorHint": "Jouw sleutel, jouw account, jouw rekening. Er gaat niets weg tot je op een knop drukt.",
     "model": "Model",
     "modelHint": "Een kleiner model is goedkoper en is voor één zin meestal genoeg.",
     "needsKey": "Hiervoor ontbreekt een sleutel",
-    "needsKeyHint": "Voeg de sleutel van de gekozen aanbieder toe en dit gaat werken.",
     "noVendor": "Kies eerst wie antwoordt",
     "entryPlaceholder": "koffie 45 in de tent op de hoek gisteren",
     "thinking": "Denkt na…",
@@ -629,18 +628,7 @@
     "widgetLock": "Widgets vergrendelen",
     "widgetLockHint": "De widget voor snel toevoegen opent eerst het vergrendelscherm in plaats van meteen naar een nieuwe boeking te gaan.",
     "widgetLockNeedsLock": "Stel eerst een appvergrendeling in.",
-    "keyVault": "Sleutelversleuteling",
-    "keyVaultHint": "Je wachtwoord sluit de API-sleutels af. Na afloop is het weer nodig.",
-    "keysUnlocked": "Nog {{hours}} u open",
-    "keysLocked": "Vergrendeld",
-    "unlockKeys": "Ontgrendelen",
-    "lockKeys": "Nu vergrendelen",
-    "wipeKeys": "Sleutels wissen",
-    "wipeKeysHint": "Bewust geen wachtwoord: is de telefoon weg, dan moet wissen snel gaan.",
-    "wipeKeysConfirm": "Alle API-sleutels wissen?",
     "keyWindow": "Wachtwoord vragen elke",
-    "reminderTitle": "OSB: de sleutels sluiten binnenkort",
-    "reminderBody": "Voer het wachtwoord in zodat het synchroniseren doorgaat.",
     "screenshots": "Schermafbeeldingen",
     "allowScreenshots": "Schermafbeeldingen toestaan",
     "allowScreenshotsHint": "Met een vergrendeling verbergt de app zich voor schermafbeeldingen en recente apps. Zet dit aan om ze toch toe te staan.",
@@ -658,7 +646,11 @@
     "lockAfterQuarterHour": "15 minuten",
     "changeReason": "Bevestig de codewijziging",
     "removeReason": "Bevestig het opheffen van de vergrendeling",
-    "lockRemoved": "De vergrendeling staat uit"
+    "lockRemoved": "De vergrendeling staat uit",
+    "rules": {
+      "digits": "Alleen cijfers",
+      "anything": "Willekeurige tekens"
+    }
   },
   "settings": {
     "title": "Instellingen",
@@ -684,8 +676,7 @@
     "recurring": "Terugkerend",
     "cloud": "Cloud",
     "translationNotice": "Deze vertalingen zijn met hulp van AI gemaakt. Zie je een fout, schrijf ons dan.",
-    "apiKeys": "API-sleutels",
-    "apiKeysHint": "Elke sleutel die de app kan gebruiken staat hier, in de sleutelopslag van het toestel. Geen enkele gaat mee met de app.",
+    "apiKeys": "Verbindingen",
     "help": "Help"
   },
   "about": {
@@ -781,14 +772,11 @@
       "metal": "Metalen"
     },
     "noMetals": "Voeg een sleutel toe om metaalprijzen te zien.",
+    "rateUpdates": "Koersupdates",
     "modes": {
       "manual": "Handmatig",
       "daily": "Dagelijks",
       "launch": "Bij openen"
-    },
-    "directions": {
-      "fromBase": "Per 1 {{code}}",
-      "toBase": "In {{code}}"
     }
   },
   "errors": {
@@ -938,7 +926,7 @@
       "lock": {
         "title": "Het slot en waar sleutels zich bevinden",
         "summary": "Wat de pincode beschermt en wat de sleutels beschermt.",
-        "body": "Twee verschillende dingen worden op twee verschillende manieren beveiligd.\n\n---\n\n## Het app-slot\n\nEen pincode of de biometrie van de telefoon zelf, gevraagd wanneer de app wordt geopend. Dit voorkomt dat iemand die je ontgrendelde telefoon vasthoudt je grootboek leest. Het is geen versleuteling: de database staat hoe dan ook op de telefoon.\n\n## De sleutels\n\nAPI-sleutels en banktokens bevinden zich niet in de database. Ze staan in de beveiligde opslag van de telefoon, die op moderne Android-apparaten hardware-matig wordt ondersteund, en worden alleen gelezen op het moment dat ze worden gebruikt.\n\nWanneer de kluis is vergrendeld, melden de assistent en de banken dit duidelijk in plaats van op een andere manier te falen.\n\n## Wat in te schakelen\n\n- Een slot, als iemand anders ooit je telefoon vasthoudt.\n- Verzegelde back-ups, als er ooit een kopie de telefoon verlaat.\n- Beide, als je de telefoon buiten je huis bij je draagt.\n\n> Het slot kan ook worden vereist voordat een widget het formulier opent, zodat een vergrendelde telefoon geen transacties toevoegt vanaf het startscherm."
+        "body": "Twee verschillende dingen worden op twee verschillende manieren beveiligd.\n\n---\n\n## Het app-slot\n\nEen pincode of de biometrie van de telefoon zelf, gevraagd wanneer de app wordt geopend. Dit voorkomt dat iemand die je ontgrendelde telefoon vasthoudt je grootboek leest. Het is geen versleuteling: de database staat hoe dan ook op de telefoon.\n\n## De sleutels\n\nAPI-sleutels en banktokens bevinden zich niet in de database. Ze staan in de beveiligde opslag van de telefoon, die op moderne Android-apparaten hardware-matig wordt ondersteund, en worden alleen gelezen op het moment dat ze worden gebruikt.\n\n## Wat in te schakelen\n\n- Een slot, als iemand anders ooit je telefoon vasthoudt.\n- Verzegelde back-ups, als er ooit een kopie de telefoon verlaat.\n- Beide, als je de telefoon buiten je huis bij je draagt.\n\n> Het slot kan ook worden vereist voordat een widget het formulier opent, zodat een vergrendelde telefoon geen transacties toevoegt vanaf het startscherm."
       },
       "apk": {
         "title": "Wat de build prijsgeeft",
@@ -1020,8 +1008,8 @@
       },
       "security": {
         "title": "Alles op slot",
-        "summary": "Pincode, biometrie, een kluis voor sleutels en verzegelde kopieën.",
-        "body": "Beveiliging is één scherm, en het draagt vier verschillende dingen.\n\n---\n\n## De appvergrendeling\n\nEen pincode en, als je wilt, de biometrie van de telefoon. Gevraagd bij het openen. Het weerhoudt degene die je ontgrendelde telefoon vasthoudt van het lezen van je boekhouding.\n\n## De widgetvergrendeling\n\nEen transactie toevoegen vanaf het startscherm kan eerst om de pincode vragen. Aanzetten kan niet voordat er een appvergrendeling is: er zou niets te vragen zijn.\n\n## De kluis\n\nAPI-sleutels en banktokens staan niet in de database. Ze liggen in de beveiligde opslag van de telefoon, en de app zegt gewoon wanneer ze op slot zitten, in plaats van op een andere manier te falen.\n\n## Verzegelde kopieën\n\nEen eigen back-upwachtwoord, niet de pincode, versleutelt elke kopie voordat die de app verlaat. Zes cijfers volstaan voor een telefoon in je zak; een bestand in een cloud vraagt om een echt wachtwoord.\n\n---\n\n> Er is geen account en geen server. Niets hier beschermt gegevens tegen ons, want we hebben ze nooit: het beschermt een telefoon en de bestanden die hij schrijft."
+        "summary": "Pincode, biometrie, beveiligde opslag voor sleutels en verzegelde kopieën.",
+        "body": "Beveiliging is één scherm, en het draagt vier verschillende dingen.\n\n---\n\n## De appvergrendeling\n\nEen pincode en, als je wilt, de biometrie van de telefoon. Gevraagd bij het openen. Het weerhoudt degene die je ontgrendelde telefoon vasthoudt van het lezen van je boekhouding.\n\n## De widgetvergrendeling\n\nEen transactie toevoegen vanaf het startscherm kan eerst om de pincode vragen. Aanzetten kan niet voordat er een appvergrendeling is: er zou niets te vragen zijn.\n\n## De sleutels\n\nAPI-sleutels en banktokens staan niet in de database. Ze liggen in de beveiligde opslag van de telefoon en worden alleen gelezen op het moment dat ze nodig zijn.\n\n## Verzegelde kopieën\n\nEen eigen back-upwachtwoord, niet de pincode, versleutelt elke kopie voordat die de app verlaat. Zes cijfers volstaan voor een telefoon in je zak; een bestand in een cloud vraagt om een echt wachtwoord.\n\n---\n\n> Er is geen account en geen server. Niets hier beschermt gegevens tegen ons, want we hebben ze nooit: het beschermt een telefoon en de bestanden die hij schrijft."
       }
     }
   },
@@ -1084,14 +1072,12 @@
     "fiatHint": "Valutakoersen.",
     "cryptoHint": "Cryptokoersen.",
     "check": "Controleren",
+    "keyPlaceholder": "Plak de sleutel",
     "keyValid": "De sleutel werkt",
     "keyInvalid": "De sleutel werd geweigerd",
     "keyUnknown": "Kon niet controleren",
     "currencies": "Valuta",
     "aiShort": "AI",
-    "about": "Hoe dit werkt",
-    "aboutBody": "De sleutels liggen versleuteld. Je wachtwoord opent ze voor het aantal dagen dat je kiest, daarna sluiten ze vanzelf. Wissen vraagt geen wachtwoord — bewust, want is de telefoon weg, dan moet het snel.",
-    "days": "Dagen",
     "attempts": "Pogingen",
     "eraseAfter": "Wissen na foute pogingen"
   },
@@ -1106,8 +1092,6 @@
     "recurringDue": "Terugkerende betaling verschuldigd",
     "recurringDueHint": "Een halve dag voor een betaling die je handmatig plaatst.",
     "recurringDueBody": "{{name}} is verschuldigd",
-    "vaultExpiry": "Sleutelkluis sluit",
-    "vaultExpiryHint": "Voordat de kluis je sleutel vergeet en opnieuw om het wachtwoord vraagt.",
     "draftsWaiting": "Concepten wachten",
     "draftsWaitingHint": "Sommige boekingen zijn nog concept.",
     "draftsBody": "Vul de wachtende concepten aan.",
@@ -1122,7 +1106,7 @@
     "channelLimits": "Limieten",
     "channelLimitsHint": "Een budget dat je al bent gepasseerd.",
     "channelReminders": "Herinneringen",
-    "channelRemindersHint": "Betalingen, concepten, een kluis die bijna sluit.",
+    "channelRemindersHint": "Betalingen, wachtende concepten.",
     "channelSync": "Synchronisatie",
     "channelSyncHint": "Wat een bank zelf in het boek schreef.",
     "confirmations": "Bevestigingen in de app tonen",

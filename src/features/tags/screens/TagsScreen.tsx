@@ -6,6 +6,7 @@ import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
+import { LoadingState } from '@/components/states/LoadingState';
 import { asIconName } from '@/components/icons/names';
 import { useLiveData } from '@/hooks/useLiveData';
 import {
@@ -97,7 +98,9 @@ const TagsScreen = () => {
         />
       }
     >
-      {rows.length === 0 ? (
+      {data === undefined ? (
+        <LoadingState />
+      ) : rows.length === 0 ? (
         <EmptyState
           icon="Tags"
           title={t('tags.empty')}

@@ -210,11 +210,13 @@
             {
               "name": "QuickAdd",
               "label": "OSB add",
-              "minWidth": "72dp",
-              "minHeight": "72dp",
+              "minWidth": "40dp",
+              "minHeight": "40dp",
+              "targetCellWidth": 1,
+              "targetCellHeight": 1,
               "description": "Add a transaction",
               "previewImage": "./assets/icon.png",
-              "resizeMode": "none",
+              "resizeMode": "horizontal|vertical",
               "updatePeriodMillis": 0
             }
           ]

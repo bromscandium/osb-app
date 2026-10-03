@@ -102,6 +102,7 @@
     "minAmount": "Şundan",
     "maxAmount": "Şuna",
     "split": "Böl",
+    "splitKind": "Bölünmüş",
     "splitHint": "Bir ödemeyi birkaç kategoriye dağıtın.",
     "splitEnable": "Bu işlemi böl",
     "splitAdd": "Parça ekle",
@@ -537,11 +538,9 @@
       "chat": "Sohbet"
     },
     "vendor": "Kim yanıtlıyor",
-    "vendorHint": "Sizin anahtarınız, sizin hesabınız, sizin faturanız. Bir düğmeye basana dek hiçbir şey gitmez.",
     "model": "Model",
     "modelHint": "Daha küçük bir model daha ucuzdur ve bir cümle için genellikle yeter.",
     "needsKey": "Bunun için anahtar eksik",
-    "needsKeyHint": "Seçtiğiniz sağlayıcının anahtarını ekleyin, çalışmaya başlar.",
     "noVendor": "Önce kimin yanıtlayacağını seçin",
     "entryPlaceholder": "kahve 45 köşedeki yerde dün",
     "thinking": "Düşünüyor…",
@@ -629,18 +628,7 @@
     "widgetLock": "Widget'ları kilitle",
     "widgetLockHint": "Hızlı ekleme widget'ı doğrudan yeni işleme gitmek yerine önce kilit ekranını açar.",
     "widgetLockNeedsLock": "Önce bir uygulama kilidi kurun.",
-    "keyVault": "Anahtar şifreleme",
-    "keyVaultHint": "Parolan API anahtarlarını kilitler. Süre dolunca yeniden gerekir.",
-    "keysUnlocked": "{{hours}} saat açık",
-    "keysLocked": "Kilitli",
-    "unlockKeys": "Kilidi aç",
-    "lockKeys": "Şimdi kilitle",
-    "wipeKeys": "Anahtarları sil",
-    "wipeKeysHint": "Bilerek parola sormuyor: telefon gittiyse yakmak hızlı olmalı.",
-    "wipeKeysConfirm": "Tüm API anahtarları silinsin mi?",
     "keyWindow": "Parolayı şu sıklıkla sor",
-    "reminderTitle": "OSB: anahtarlar yakında kilitlenecek",
-    "reminderBody": "Eşitleme durmasın diye parolayı gir.",
     "screenshots": "Ekran görüntüleri",
     "allowScreenshots": "Ekran görüntülerine izin ver",
     "allowScreenshotsHint": "Kilit açıkken uygulama ekran görüntülerinden ve son uygulamalardan gizlenir. Yine de izin vermek için aç.",
@@ -658,7 +646,11 @@
     "lockAfterQuarterHour": "15 dakika",
     "changeReason": "Kod değişikliğini onayla",
     "removeReason": "Kilidin kaldırılmasını onayla",
-    "lockRemoved": "Kilit kapalı"
+    "lockRemoved": "Kilit kapalı",
+    "rules": {
+      "digits": "Yalnızca rakamlar",
+      "anything": "Herhangi bir karakter"
+    }
   },
   "settings": {
     "title": "Ayarlar",
@@ -684,8 +676,7 @@
     "recurring": "Yinelenen",
     "cloud": "Bulut",
     "translationNotice": "Çeviri yapay zekâ yardımıyla yapıldı. Bir hata görürseniz lütfen bize yazın.",
-    "apiKeys": "API anahtarları",
-    "apiKeysHint": "Uygulamanın kullanabileceği her anahtar burada, cihazın anahtar deposunda. Hiçbiri uygulamayla gelmez.",
+    "apiKeys": "Bağlantılar",
     "help": "Yardım"
   },
   "about": {
@@ -781,14 +772,11 @@
       "metal": "Metaller"
     },
     "noMetals": "Metal fiyatlarını görmek için bir anahtar ekleyin.",
+    "rateUpdates": "Kur güncelleme",
     "modes": {
       "manual": "El ile",
       "daily": "Günlük",
       "launch": "Açılışta"
-    },
-    "directions": {
-      "fromBase": "1 {{code}} başına",
-      "toBase": "{{code}} cinsinden"
     }
   },
   "errors": {
@@ -938,7 +926,7 @@
       "lock": {
         "title": "Kilit ve anahtarların bulunduğu yer",
         "summary": "PIN'in neyi koruduğu ve anahtarları neyin koruduğu.",
-        "body": "İki farklı şey, iki farklı şekilde korunur.\n\n---\n\n## Uygulama kilidi\n\nUygulama açıldığında sorulan bir PIN veya telefonun kendi biyometrik doğrulaması. Kilidi açık telefonunuzu tutan kişinin defterinizi okumasını engeller. Bu bir şifreleme değildir: veritabanı her iki durumda da telefondadır.\n\n## Anahtarlar\n\nAPI anahtarları ve banka token'ları veritabanında değildir. Modern Android'de donanım tabanlı olan telefonun güvenli depolama alanında tutulurlar ve yalnızca kullanıldıkları anda okunurlar.\n\nKasa kilitli olduğunda, asistan ve bankalar başka bir şekilde hata vermek yerine bunu açıkça belirtir.\n\n## Ne açılmalı\n\n- Başkası telefonunuzu eline alıyorsa bir kilit.\n- Telefondan bir kopya çıkacaksa mühürlü yedeklemeler.\n- Telefonu evinizin dışında taşıyorsanız her ikisi.\n\n> Kilit, bir widget form açmadan önce de zorunlu kılınabilir; böylece kilitli bir telefon ana ekrandan işlem eklemez."
+        "body": "İki farklı şey, iki farklı şekilde korunur.\n\n---\n\n## Uygulama kilidi\n\nUygulama açıldığında sorulan bir PIN veya telefonun kendi biyometrik doğrulaması. Kilidi açık telefonunuzu tutan kişinin defterinizi okumasını engeller. Bu bir şifreleme değildir: veritabanı her iki durumda da telefondadır.\n\n## Anahtarlar\n\nAPI anahtarları ve banka token'ları veritabanında değildir. Modern Android'de donanım tabanlı olan telefonun güvenli depolama alanında tutulurlar ve yalnızca kullanıldıkları anda okunurlar.\n\n## Ne açılmalı\n\n- Başkası telefonunuzu eline alıyorsa bir kilit.\n- Telefondan bir kopya çıkacaksa mühürlü yedeklemeler.\n- Telefonu evinizin dışında taşıyorsanız her ikisi.\n\n> Kilit, bir widget form açmadan önce de zorunlu kılınabilir; böylece kilitli bir telefon ana ekrandan işlem eklemez."
       },
       "apk": {
         "title": "Derlemenin açığa çıkardığı şeyler",
@@ -1020,8 +1008,8 @@
       },
       "security": {
         "title": "Nasıl kilitlenir",
-        "summary": "PIN, biyometri, anahtarlar için bir kasa ve mühürlü kopyalar.",
-        "body": "Güvenlik tek bir ekrandır ve dört ayrı şeyi taşır.\n\n---\n\n## Uygulama kilidi\n\nBir PIN ve istersen telefonun biyometrisi. Açılışta sorulur. Kilidi açık telefonunu elinde tutan kişinin defterini okumasını engeller.\n\n## Widget kilidi\n\nAna ekrandan işlem eklemek önce PIN isteyebilir. Uygulama kilidi yokken açılamaz: sorulacak bir şey olmazdı.\n\n## Kasa\n\nAPI anahtarları ve banka jetonları veritabanında değildir. Telefonun güvenli deposunda dururlar ve uygulama kilitli olduklarını açıkça söyler, başka türlü başarısız olmaz.\n\n## Mühürlü kopyalar\n\nPIN'den ayrı bir yedek parolası, her kopyayı uygulamadan çıkmadan önce şifreler. Cepteki telefon için altı hane yeter; buluttaki dosya gerçek bir parola ister.\n\n---\n\n> Ne hesap var ne sunucu. Buradaki hiçbir şey veriyi bizden korumaz, çünkü veri hiçbir zaman bizde olmaz: telefonu ve yazdığı dosyaları korur."
+        "summary": "PIN, biyometri, anahtarlar için güvenli depo ve mühürlü kopyalar.",
+        "body": "Güvenlik tek bir ekrandır ve dört ayrı şeyi taşır.\n\n---\n\n## Uygulama kilidi\n\nBir PIN ve istersen telefonun biyometrisi. Açılışta sorulur. Kilidi açık telefonunu elinde tutan kişinin defterini okumasını engeller.\n\n## Widget kilidi\n\nAna ekrandan işlem eklemek önce PIN isteyebilir. Uygulama kilidi yokken açılamaz: sorulacak bir şey olmazdı.\n\n## Anahtarlar\n\nAPI anahtarları ve banka jetonları veritabanında değildir. Telefonun güvenli deposunda dururlar ve yalnızca kullanıldıkları anda okunurlar.\n\n## Mühürlü kopyalar\n\nPIN'den ayrı bir yedek parolası, her kopyayı uygulamadan çıkmadan önce şifreler. Cepteki telefon için altı hane yeter; buluttaki dosya gerçek bir parola ister.\n\n---\n\n> Ne hesap var ne sunucu. Buradaki hiçbir şey veriyi bizden korumaz, çünkü veri hiçbir zaman bizde olmaz: telefonu ve yazdığı dosyaları korur."
       }
     }
   },
@@ -1084,14 +1072,12 @@
     "fiatHint": "Döviz kurları.",
     "cryptoHint": "Kripto kurları.",
     "check": "Denetle",
+    "keyPlaceholder": "Anahtarı yapıştırın",
     "keyValid": "Anahtar çalışıyor",
     "keyInvalid": "Anahtar reddedildi",
     "keyUnknown": "Denetlenemedi",
     "currencies": "Para birimleri",
     "aiShort": "AI",
-    "about": "Nasıl çalışır",
-    "aboutBody": "Anahtarlar şifreli durur. Parolan onları seçtiğin gün sayısı kadar açar, sonra kendiliğinden kilitlenir. Silmek parola istemez — bilerek, çünkü telefon gittiyse yakmak hızlı olmalı.",
-    "days": "Gün",
     "attempts": "Deneme",
     "eraseAfter": "Yanlış denemelerden sonra sil"
   },
@@ -1106,8 +1092,6 @@
     "recurringDue": "Düzenli ödeme vakti",
     "recurringDueHint": "El ile girdiğiniz bir ödemeden yarım gün önce.",
     "recurringDueBody": "{{name}} ödemesinin vakti geldi",
-    "vaultExpiry": "Anahtar kasası kapanıyor",
-    "vaultExpiryHint": "Kasa anahtarınızı unutup yeniden parola sormadan önce.",
     "draftsWaiting": "Taslaklar bekliyor",
     "draftsWaitingHint": "Bazı kayıtlar hâlâ taslak.",
     "draftsBody": "Bekleyen taslakları doldurun.",
@@ -1122,7 +1106,7 @@
     "channelLimits": "Limitler",
     "channelLimitsHint": "Zaten aştığınız bir bütçe.",
     "channelReminders": "Hatırlatmalar",
-    "channelRemindersHint": "Ödemeler, taslaklar, kapanmak üzere olan kasa.",
+    "channelRemindersHint": "Ödemeler, bekleyen taslaklar.",
     "channelSync": "Eşitleme",
     "channelSyncHint": "Bankanın deftere kendi yazdıkları.",
     "confirmations": "Onayları uygulamada göster",

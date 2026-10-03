@@ -1,19 +1,29 @@
+import { useEffect } from 'react';
 import { useAnimatedStyle } from 'react-native-reanimated';
 import type { ViewStyle } from 'react-native';
 import type { AnimatedStyle } from 'react-native-reanimated';
 
 import {
+  backOwner,
   backPull,
   backSide,
   backSpan,
   CORNER,
+  focusedPage,
   SHIFT,
   SHRINK,
 } from '../domain/back-slide';
 
-export const useBackSlide = (on: boolean): AnimatedStyle<ViewStyle> =>
-  useAnimatedStyle(() => {
-    if (!on) return {};
+export const useBackSlide = (
+  page: string,
+  focused: boolean,
+): AnimatedStyle<ViewStyle> => {
+  useEffect(() => {
+    if (focused) focusedPage.value = page;
+  }, [focused, page]);
+
+  return useAnimatedStyle(() => {
+    if (backOwner.value !== page) return {};
 
     return {
       transform: [
@@ -25,4 +35,5 @@ export const useBackSlide = (on: boolean): AnimatedStyle<ViewStyle> =>
       borderRadius: backPull.value * CORNER,
       overflow: 'hidden',
     };
-  }, [on]);
+  }, [page]);
+};

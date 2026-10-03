@@ -40,11 +40,6 @@ const CHECKS: Record<string, (key: string) => Promise<KeyVerdict>> = {
       'anthropic-version': '2023-06-01',
     }),
 
-  'ai.openrouter': (key) =>
-    ask('https://openrouter.ai/api/v1/key', {
-      Authorization: `Bearer ${key}`,
-    }),
-
   'rates.fiat': (key) =>
     ask(
       `https://v6.exchangerate-api.com/v6/${encodeURIComponent(key)}/latest/EUR`,

@@ -6,7 +6,6 @@ import { View } from 'react-native';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Button } from '@/components/ui/Button';
-import { Text } from '@/components/ui/Text';
 import { READY, readReady, setChoice } from '@/features/ai/domain/choice';
 import { aiVendors } from '@/lib/ai/registry';
 
@@ -27,8 +26,8 @@ export const VendorSection = () => {
 
   return (
     <>
-      <Section title={t('ai.vendor')} hint={t('ai.vendorHint')}>
-        {aiVendors.map((vendor) => {
+      <Section title={t('ai.vendor')}>
+        {aiVendors.map((vendor, at) => {
           const picked = chosen?.vendor.id === vendor.id;
 
           return (
@@ -36,6 +35,7 @@ export const VendorSection = () => {
               <SelectRow
                 name={vendor.displayName}
                 selected={picked}
+                divided={at < aiVendors.length - 1}
                 onPress={() => choose(vendor.id, vendor.models[0] ?? '')}
               />
             </View>
@@ -43,13 +43,8 @@ export const VendorSection = () => {
         })}
       </Section>
 
-      {state?.kind === 'noKey' || state?.kind === 'locked' ? (
-        <Section
-          title={t(
-            state.kind === 'locked' ? 'security.keysLocked' : 'ai.needsKey',
-          )}
-        >
-          <Text variant="caption">{t('ai.needsKeyHint')}</Text>
+      {state?.kind === 'noKey' ? (
+        <Section title={t('ai.needsKey')}>
           <Button
             variant="outline"
             label={t('settings.apiKeys')}

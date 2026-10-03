@@ -21,7 +21,6 @@ import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import { CurrencyList } from '@/features/rates/components/CurrencyList';
 import { RefreshSection } from '@/features/rates/components/RefreshSection';
-import type { RateDirection } from '@/features/rates/domain/direction';
 
 const CRYPTO_CODES = new Set(TRACKED_CRYPTO.map((asset) => asset.code));
 const METAL_CODES = new Set(METALS.map((metal) => metal.code));
@@ -44,7 +43,6 @@ const CurrencyScreen = () => {
   const options = useCurrencyOptions();
 
   const [kind, setKind] = useState<AssetKind>('fiat');
-  const [direction, setDirection] = useState<RateDirection>('fromBase');
   const [query, setQuery] = useState('');
 
   const named = useMemo(
@@ -131,7 +129,7 @@ const CurrencyScreen = () => {
             key={one}
             rows={byKind[at] ?? []}
             baseCurrency={baseCurrency}
-            direction={direction}
+            direction="fromBase"
             emptyTitle={emptyTitle(one)}
             countKey={`${query}|${one}`}
             onPick={(code) => void setBaseCurrency(code)}
@@ -139,8 +137,8 @@ const CurrencyScreen = () => {
         ))}
       </SlideTabs>
 
-      <View className={`pt-3 ${LAYOUT.screenX}`}>
-        <RefreshSection direction={direction} onDirection={setDirection} />
+      <View className={`border-t border-border pt-3 ${LAYOUT.screenX}`}>
+        <RefreshSection />
       </View>
     </DrawerScreen>
   );

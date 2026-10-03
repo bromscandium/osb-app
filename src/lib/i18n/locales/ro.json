@@ -102,6 +102,7 @@
     "minAmount": "De la",
     "maxAmount": "Până la",
     "split": "Împarte",
+    "splitKind": "Împărțită",
     "splitHint": "Împarte o plată între mai multe categorii.",
     "splitEnable": "Împarte această tranzacție",
     "splitAdd": "Adaugă o parte",
@@ -543,11 +544,9 @@
       "chat": "Chat"
     },
     "vendor": "Cine răspunde",
-    "vendorHint": "Cheia ta, contul tău, factura ta. Nu pleacă nimic până nu apeși un buton.",
     "model": "Model",
     "modelHint": "Un model mai mic e mai ieftin și de obicei ajunge pentru o propoziție.",
     "needsKey": "Pentru asta lipsește o cheie",
-    "needsKeyHint": "Adaugă cheia furnizorului ales și începe să meargă.",
     "noVendor": "Alege întâi cine răspunde",
     "entryPlaceholder": "cafea 45 la localul din colț ieri",
     "thinking": "Se gândește…",
@@ -639,18 +638,7 @@
     "widgetLock": "Blochează widgeturile",
     "widgetLockHint": "Widgetul de adăugare rapidă deschide întâi ecranul de blocare în loc să meargă direct la o tranzacție nouă.",
     "widgetLockNeedsLock": "Configurează mai întâi o blocare a aplicației.",
-    "keyVault": "Criptarea cheilor",
-    "keyVaultHint": "Parola ta închide cheile API. La expirare e nevoie de ea din nou.",
-    "keysUnlocked": "Deschis încă {{hours}} h",
-    "keysLocked": "Blocat",
-    "unlockKeys": "Deblochează",
-    "lockKeys": "Blochează acum",
-    "wipeKeys": "Șterge cheile",
-    "wipeKeysHint": "Nu cere parolă intenționat: dacă telefonul s-a dus, arderea trebuie să fie rapidă.",
-    "wipeKeysConfirm": "Ștergem toate cheile API?",
     "keyWindow": "Cere parola la fiecare",
-    "reminderTitle": "OSB: cheile se blochează curând",
-    "reminderBody": "Introdu parola ca sincronizarea să nu se oprească.",
     "screenshots": "Capturi de ecran",
     "allowScreenshots": "Permite capturile de ecran",
     "allowScreenshotsHint": "Cu blocare, aplicația se ascunde de capturi și din lista recentelor. Activează pentru a le permite totuși.",
@@ -668,7 +656,11 @@
     "lockAfterQuarterHour": "15 minute",
     "changeReason": "Confirmă schimbarea codului",
     "removeReason": "Confirmă eliminarea blocării",
-    "lockRemoved": "Blocarea este dezactivată"
+    "lockRemoved": "Blocarea este dezactivată",
+    "rules": {
+      "digits": "Doar cifre",
+      "anything": "Orice caractere"
+    }
   },
   "settings": {
     "title": "Setări",
@@ -694,8 +686,7 @@
     "recurring": "Recurente",
     "cloud": "Cloud",
     "translationNotice": "Aceste traduceri au fost făcute cu ajutorul inteligenței artificiale. Dacă observi o greșeală, scrie-ne.",
-    "apiKeys": "Chei API",
-    "apiKeysHint": "Toate cheile pe care aplicația le poate folosi stau aici, în depozitul de chei al dispozitivului. Niciuna nu pleacă odată cu ea.",
+    "apiKeys": "Conexiuni",
     "help": "Ajutor"
   },
   "about": {
@@ -792,14 +783,11 @@
       "metal": "Metale"
     },
     "noMetals": "Adaugă o cheie ca să vezi prețurile metalelor.",
+    "rateUpdates": "Actualizarea cursurilor",
     "modes": {
       "manual": "Manual",
       "daily": "Zilnic",
       "launch": "La deschidere"
-    },
-    "directions": {
-      "fromBase": "Pentru 1 {{code}}",
-      "toBase": "În {{code}}"
     }
   },
   "errors": {
@@ -949,7 +937,7 @@
       "lock": {
         "title": "Blocarea și locul unde sunt stocate cheile",
         "summary": "Ce protejează PIN-ul și ce protejează cheile.",
-        "body": "Două lucruri diferite sunt protejate în două moduri diferite.\n\n---\n\n## Blocarea aplicației\n\nUn PIN sau datele biometrice ale telefonului, cerute la deschiderea aplicației. Împiedică persoana care ține telefonul tău deblocat să îți citească registrul. Nu este vorba despre criptare: baza de date rămâne pe telefon în ambele cazuri.\n\n## Cheile\n\nCheile API și jetoanele bancare nu se află în baza de date. Ele se află în stocarea securizată a telefonului, care beneficiază de protecție hardware pe dispozitivele Android moderne, și sunt citite doar în momentul utilizării.\n\nCât timp seiful este blocat, asistentul și băncile menționează acest lucru în mod clar, în loc să eșueze în alt mod.\n\n## Ce să activezi\n\n- O blocare, dacă altcineva îți folosește vreodată telefonul.\n- Copii de rezervă criptate, dacă o copie părăsește vreodată telefonul.\n- Pe ambele, dacă scoți telefonul din locuință.\n\n> Blocarea poate fi cerută și înainte ca un widget să deschidă formularul, astfel încât un telefon blocat să nu permită adăugarea de tranzacții de pe ecranul de pornire."
+        "body": "Două lucruri diferite sunt protejate în două moduri diferite.\n\n---\n\n## Blocarea aplicației\n\nUn PIN sau datele biometrice ale telefonului, cerute la deschiderea aplicației. Împiedică persoana care ține telefonul tău deblocat să îți citească registrul. Nu este vorba despre criptare: baza de date rămâne pe telefon în ambele cazuri.\n\n## Cheile\n\nCheile API și jetoanele bancare nu se află în baza de date. Ele se află în stocarea securizată a telefonului, care beneficiază de protecție hardware pe dispozitivele Android moderne, și sunt citite doar în momentul utilizării.\n\n## Ce să activezi\n\n- O blocare, dacă altcineva îți folosește vreodată telefonul.\n- Copii de rezervă criptate, dacă o copie părăsește vreodată telefonul.\n- Pe ambele, dacă scoți telefonul din locuință.\n\n> Blocarea poate fi cerută și înainte ca un widget să deschidă formularul, astfel încât un telefon blocat să nu permită adăugarea de tranzacții de pe ecranul de pornire."
       },
       "apk": {
         "title": "Ce dezvăluie pachetul de instalare",
@@ -1031,8 +1019,8 @@
       },
       "security": {
         "title": "Cum încui totul",
-        "summary": "PIN, biometrie, un seif pentru chei și copii sigilate.",
-        "body": "Securitatea e un singur ecran și ține patru lucruri diferite.\n\n---\n\n## Blocarea aplicației\n\nUn PIN și, dacă vrei, biometria telefonului. Cerut la deschidere. Îl oprește pe cel care îți ține telefonul deblocat să-ți citească registrul.\n\n## Blocarea widgetului\n\nAdăugarea unei tranzacții din ecranul principal poate cere întâi PIN-ul. Nu se poate porni înainte să existe o blocare a aplicației: n-ar fi ce să întrebe.\n\n## Seiful\n\nCheile API și tokenurile bancare nu stau în bază. Stau în stocarea securizată a telefonului, iar aplicația spune limpede când sunt încuiate, în loc să cadă altfel.\n\n## Copii sigilate\n\nO parolă de copie proprie, alta decât PIN-ul, criptează fiecare copie înainte să părăsească aplicația. Șase cifre ajung pentru un telefon din buzunar; un fișier într-un nor cere o parolă adevărată.\n\n---\n\n> Nu există cont și nici server. Nimic de aici nu apără datele de noi, fiindcă nu le avem niciodată: apără un telefon și fișierele pe care le scrie."
+        "summary": "PIN, biometrie, stocare securizată pentru chei și copii sigilate.",
+        "body": "Securitatea e un singur ecran și ține patru lucruri diferite.\n\n---\n\n## Blocarea aplicației\n\nUn PIN și, dacă vrei, biometria telefonului. Cerut la deschidere. Îl oprește pe cel care îți ține telefonul deblocat să-ți citească registrul.\n\n## Blocarea widgetului\n\nAdăugarea unei tranzacții din ecranul principal poate cere întâi PIN-ul. Nu se poate porni înainte să existe o blocare a aplicației: n-ar fi ce să întrebe.\n\n## Cheile\n\nCheile API și tokenurile bancare nu stau în bază. Stau în stocarea securizată a telefonului și sunt citite doar în clipa în care sunt folosite.\n\n## Copii sigilate\n\nO parolă de copie proprie, alta decât PIN-ul, criptează fiecare copie înainte să părăsească aplicația. Șase cifre ajung pentru un telefon din buzunar; un fișier într-un nor cere o parolă adevărată.\n\n---\n\n> Nu există cont și nici server. Nimic de aici nu apără datele de noi, fiindcă nu le avem niciodată: apără un telefon și fișierele pe care le scrie."
       }
     }
   },
@@ -1097,14 +1085,12 @@
     "fiatHint": "Cursuri valutare.",
     "cryptoHint": "Cursuri cripto.",
     "check": "Verifică",
+    "keyPlaceholder": "Lipiți cheia",
     "keyValid": "Cheia funcționează",
     "keyInvalid": "Cheia a fost refuzată",
     "keyUnknown": "Nu s-a putut verifica",
     "currencies": "Valute",
     "aiShort": "AI",
-    "about": "Cum funcționează",
-    "aboutBody": "Cheile stau criptate. Parola ta le deschide pentru câte zile alegi, apoi se închid singure. Ștergerea nu cere parolă — intenționat, fiindcă dacă telefonul s-a dus, arderea trebuie să fie rapidă.",
-    "days": "Zile",
     "attempts": "Încercări",
     "eraseAfter": "Șterge după încercări greșite"
   },
@@ -1119,8 +1105,6 @@
     "recurringDue": "Plată recurentă scadentă",
     "recurringDueHint": "Cu jumătate de zi înainte de o plată efectuată manual.",
     "recurringDueBody": "{{name}} are scadența",
-    "vaultExpiry": "Închidere seif chei",
-    "vaultExpiryHint": "Înainte ca seiful să uite cheia și să ceară din nou parola.",
     "draftsWaiting": "Ciornele așteaptă",
     "draftsWaitingHint": "O parte dintre înregistrări sunt încă ciorne.",
     "draftsBody": "Completați ciornele care așteaptă.",
@@ -1135,7 +1119,7 @@
     "channelLimits": "Limite",
     "channelLimitsHint": "Un buget pe care deja l-ai depășit.",
     "channelReminders": "Memento-uri",
-    "channelRemindersHint": "Plăți, ciorne, un seif care se închide curând.",
+    "channelRemindersHint": "Plăți, ciorne în așteptare.",
     "channelSync": "Sincronizare",
     "channelSyncHint": "Ce a scris banca în registru singură.",
     "confirmations": "Arată confirmările în aplicație",

@@ -8,10 +8,10 @@ import { CategoryTreeRow } from '../components/CategoryTreeRow';
 import { View } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
-import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
+import { LoadingState } from '@/components/states/LoadingState';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { categoryLabel } from '@/features/categories/domain/system';
 import { toCategorySections } from '@/features/categories/domain/tree';
@@ -25,55 +25,38 @@ const CategoriesScreen = () => {
 
   const [kind, setKind] = useState<CategoryKind>('expense');
   const [showArchived, setShowArchived] = useState(false);
-  const [query, setQuery] = useState('');
 
-  const { data } = useLiveQuery(categoryListQuery());
+  const { data, ready } = useLiveQuery(categoryListQuery());
 
-  const byKind = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-
-    return categoryKinds.map((value) => {
-      const sections = toCategorySections(data ?? [], value, showArchived);
-      if (!needle) return sections;
-
-      return sections
-        .map((section) => ({
-          ...section,
-          data: section.data.filter((row) =>
-            row.category.name.toLowerCase().includes(needle),
-          ),
-        }))
-        .filter(
-          (section) =>
-            section.data.length > 0 ||
-            section.title.toLowerCase().includes(needle),
-        );
-    });
-  }, [data, showArchived, query]);
+  const byKind = useMemo(
+    () =>
+      categoryKinds.map((value) =>
+        toCategorySections(data ?? [], value, showArchived),
+      ),
+    [data, showArchived],
+  );
 
   return (
     <DrawerScreen
       padded={false}
       title={t('settings.categories')}
       action={
-        <IconButton
-          icon="Archive"
-          label={t('common.archived')}
-          tone={showArchived ? theme.primary : theme.mutedForeground}
-          selected={showArchived}
-          onPress={() => setShowArchived((current) => !current)}
-        />
-      }
-      headerBelow={
-        <SearchBar
-          inline
-          value={query}
-          placeholder={t('common.search')}
-          clearLabel={t('common.close')}
-          createLabel={t('categories.new')}
-          onChange={setQuery}
-          onCreate={() => router.push('/category/new')}
-        />
+        <View className="flex-row items-center gap-2">
+          <IconButton
+            icon="Archive"
+            label={t('common.archived')}
+            tone={showArchived ? theme.primary : theme.mutedForeground}
+            selected={showArchived}
+            onPress={() => setShowArchived((current) => !current)}
+          />
+
+          <IconButton
+            icon="Plus"
+            label={t('categories.new')}
+            tone={theme.primary}
+            onPress={() => router.push('/category/new')}
+          />
+        </View>
       }
     >
       <SlideTabs
@@ -86,7 +69,9 @@ const CategoriesScreen = () => {
       >
         {byKind.map((sections, index) => (
           <View key={categoryKinds[index]} className="flex-1">
-            {sections.length === 0 ? (
+            {!ready ? (
+              <LoadingState />
+            ) : sections.length === 0 ? (
               <EmptyState
                 icon="Shapes"
                 title={t('categories.empty')}

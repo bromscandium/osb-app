@@ -3,58 +3,27 @@ import { SlideTabs } from '@/components/choice/SlideTabs';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { IconButton } from '@/components/ui/IconButton';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
-import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Stack } from '@/components/layout/Stack';
-import { Card } from '@/components/ui/Card';
-import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { ApiKeyField } from '@/features/settings/components/ApiKeyField';
 import { ConnectPanel } from '@/features/banks/components/ConnectPanel';
 import { ScrollArea } from '@/components/layout/ScrollArea';
-import { VaultPanel } from '@/features/settings/components/VaultPanel';
 import {
   keyTabs,
   sectionsIn,
   slotsIn,
-  SECTION_HINTS,
-  SECTION_TITLES,
   TAB_TITLES,
   type KeyTab,
 } from '@/features/settings/domain/api-keys';
-import { useTheme } from '@/lib/theme';
 
 const ApiKeysScreen = () => {
   const { t } = useTranslation();
-  const theme = useTheme();
 
   const [tab, setTab] = useState<KeyTab>('currencies');
-  const [explaining, setExplaining] = useState(false);
 
   return (
-    <Screen
-      back
-      padded={false}
-      title={t('settings.apiKeys')}
-      action={
-        <IconButton
-          icon="Info"
-          label={t('apiKeys.about')}
-          tone={theme.mutedForeground}
-          onPress={() => setExplaining(true)}
-        />
-      }
-    >
-      <Overlay visible={explaining} onClose={() => setExplaining(false)}>
-        <Stack gap="inline">
-          <OverlayTitle>{t('apiKeys.about')}</OverlayTitle>
-          <Text variant="caption">{t('apiKeys.aboutBody')}</Text>
-        </Stack>
-      </Overlay>
-
+    <Screen back padded={false} title={t('settings.apiKeys')}>
       <SlideTabs
         value={tab}
         onChange={setTab}
@@ -71,35 +40,15 @@ const ApiKeysScreen = () => {
           ) : (
             <View key={value} className="flex-1">
               <ScreenList
-                data={sectionsIn(value)}
-                keyExtractor={(section) => section}
-                renderItem={({ item: section }) => (
-                  <Card className="mb-3 mt-3">
-                    <Stack gap="field">
-                      <Stack gap="inline">
-                        <Text variant="label">
-                          {t(SECTION_TITLES[section])}
-                        </Text>
-                        <Text variant="caption">
-                          {t(SECTION_HINTS[section])}
-                        </Text>
-                      </Stack>
-
-                      {slotsIn(section).map((slot) => (
-                        <ApiKeyField key={slot.id} slot={slot} />
-                      ))}
-                    </Stack>
-                  </Card>
-                )}
+                data={sectionsIn(value).flatMap((section) => slotsIn(section))}
+                keyExtractor={(slot) => slot.id}
+                contentContainerStyle={{ gap: 16, paddingVertical: 12 }}
+                renderItem={({ item: slot }) => <ApiKeyField slot={slot} />}
               />
             </View>
           ),
         )}
       </SlideTabs>
-
-      <View className={`pb-3 ${LAYOUT.screenX}`}>
-        <VaultPanel />
-      </View>
     </Screen>
   );
 };

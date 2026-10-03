@@ -102,6 +102,7 @@
     "minAmount": "Dari",
     "maxAmount": "Sampai",
     "split": "Pecah",
+    "splitKind": "Terbagi",
     "splitHint": "Bagi satu pembayaran ke beberapa kategori.",
     "splitEnable": "Pecah transaksi ini",
     "splitAdd": "Tambah bagian",
@@ -531,11 +532,9 @@
       "chat": "Obrolan"
     },
     "vendor": "Siapa yang menjawab",
-    "vendorHint": "Kunci Anda, akun Anda, tagihan Anda. Tidak ada yang dikirim sebelum Anda menekan tombol.",
     "model": "Model",
     "modelHint": "Model yang lebih kecil lebih murah dan biasanya cukup untuk satu kalimat.",
     "needsKey": "Untuk ini kuncinya belum ada",
-    "needsKeyHint": "Tambahkan kunci penyedia yang dipilih dan ini mulai bekerja.",
     "noVendor": "Pilih dulu siapa yang menjawab",
     "entryPlaceholder": "kopi 45 di tempat sudut jalan kemarin",
     "thinking": "Sedang berpikir…",
@@ -619,18 +618,7 @@
     "widgetLock": "Kunci widget",
     "widgetLockHint": "Widget tambah cepat membuka layar kunci dulu alih-alih langsung ke transaksi baru.",
     "widgetLockNeedsLock": "Siapkan dulu kunci aplikasi.",
-    "keyVault": "Enkripsi kunci",
-    "keyVaultHint": "Kata sandimu mengunci kunci API. Setelah jendela habis, ia diperlukan lagi.",
-    "keysUnlocked": "Terbuka {{hours}} jam",
-    "keysLocked": "Terkunci",
-    "unlockKeys": "Buka",
-    "lockKeys": "Kunci sekarang",
-    "wipeKeys": "Hapus kunci",
-    "wipeKeysHint": "Sengaja tidak meminta kata sandi: kalau ponsel hilang, membakar harus cepat.",
-    "wipeKeysConfirm": "Hapus semua kunci API?",
     "keyWindow": "Minta kata sandi setiap",
-    "reminderTitle": "OSB: kunci segera terkunci",
-    "reminderBody": "Masukkan kata sandi agar sinkronisasi tidak berhenti.",
     "screenshots": "Tangkapan layar",
     "allowScreenshots": "Izinkan tangkapan layar",
     "allowScreenshotsHint": "Dengan kunci aktif, aplikasi bersembunyi dari tangkapan layar dan daftar aplikasi terbaru. Nyalakan untuk tetap mengizinkan.",
@@ -648,7 +636,11 @@
     "lockAfterQuarterHour": "15 menit",
     "changeReason": "Konfirmasi penggantian kode",
     "removeReason": "Konfirmasi penghapusan kunci",
-    "lockRemoved": "Kunci dimatikan"
+    "lockRemoved": "Kunci dimatikan",
+    "rules": {
+      "digits": "Hanya angka",
+      "anything": "Karakter apa pun"
+    }
   },
   "settings": {
     "title": "Pengaturan",
@@ -674,8 +666,7 @@
     "recurring": "Berulang",
     "cloud": "Awan",
     "translationNotice": "Terjemahan ini dibuat dengan bantuan AI. Jika Anda menemukan kekeliruan, silakan tulis kepada kami.",
-    "apiKeys": "Kunci API",
-    "apiKeysHint": "Setiap kunci yang bisa dipakai aplikasi ada di sini, di brankas kunci perangkat. Tidak ada yang ikut dalam aplikasi.",
+    "apiKeys": "Koneksi",
     "help": "Bantuan"
   },
   "about": {
@@ -770,14 +761,11 @@
       "metal": "Logam"
     },
     "noMetals": "Tambahkan kunci untuk melihat harga logam.",
+    "rateUpdates": "Pembaruan kurs",
     "modes": {
       "manual": "Manual",
       "daily": "Harian",
       "launch": "Saat dibuka"
-    },
-    "directions": {
-      "fromBase": "Per 1 {{code}}",
-      "toBase": "Dalam {{code}}"
     }
   },
   "errors": {
@@ -927,7 +915,7 @@
       "lock": {
         "title": "Kunci dan tempat penyimpanan kunci",
         "summary": "Apa yang dilindungi oleh PIN, dan apa yang melindungi kunci.",
-        "body": "Ada dua hal berbeda yang dilindungi, dengan dua cara berbeda.\n\n---\n\n## Kunci aplikasi\n\nPIN atau biometrik ponsel, diminta saat aplikasi dibuka. Ini mencegah orang yang memegang ponsel Anda yang tidak terkunci membaca buku besar Anda. Ini bukan enkripsi: basis data tetap berada di ponsel.\n\n## Kunci\n\nKunci API dan token bank tidak ada di dalam basis data. Kunci tersebut berada di penyimpanan aman ponsel, yang didukung perangkat keras pada Android modern, dan dibaca hanya saat digunakan.\n\nSaat brankas dikunci, asisten dan bank akan memberi tahu dengan jelas alih-alih gagal dengan cara lain.\n\n## Hal yang perlu diaktifkan\n\n- Kunci, jika ada orang lain yang memegang ponsel Anda.\n- Cadangan tersegel, jika salinan keluar dari ponsel.\n- Keduanya, jika Anda membawa ponsel di luar rumah.\n\n> Kunci juga dapat diwajibkan sebelum widget membuka formulir, sehingga ponsel yang terkunci tidak menambahkan transaksi dari layar utama."
+        "body": "Ada dua hal berbeda yang dilindungi, dengan dua cara berbeda.\n\n---\n\n## Kunci aplikasi\n\nPIN atau biometrik ponsel, diminta saat aplikasi dibuka. Ini mencegah orang yang memegang ponsel Anda yang tidak terkunci membaca buku besar Anda. Ini bukan enkripsi: basis data tetap berada di ponsel.\n\n## Kunci\n\nKunci API dan token bank tidak ada di dalam basis data. Kunci tersebut berada di penyimpanan aman ponsel, yang didukung perangkat keras pada Android modern, dan dibaca hanya saat digunakan.\n\n## Hal yang perlu diaktifkan\n\n- Kunci, jika ada orang lain yang memegang ponsel Anda.\n- Cadangan tersegel, jika salinan keluar dari ponsel.\n- Keduanya, jika Anda membawa ponsel di luar rumah.\n\n> Kunci juga dapat diwajibkan sebelum widget membuka formulir, sehingga ponsel yang terkunci tidak menambahkan transaksi dari layar utama."
       },
       "apk": {
         "title": "Apa yang diungkapkan oleh rilis ini",
@@ -1009,8 +997,8 @@
       },
       "security": {
         "title": "Cara menguncinya",
-        "summary": "PIN, biometrik, brankas untuk kunci, dan salinan tersegel.",
-        "body": "Keamanan adalah satu layar, dan ia memegang empat hal berbeda.\n\n---\n\n## Kunci aplikasi\n\nPIN, dan biometrik ponsel bila kamu mau. Ditanyakan saat dibuka. Ia menghalangi orang yang memegang ponselmu yang tak terkunci membaca catatanmu.\n\n## Kunci widget\n\nMenambah transaksi dari layar utama bisa meminta PIN lebih dulu. Tak bisa dinyalakan sebelum ada kunci aplikasi: tak akan ada yang ditanyakan.\n\n## Brankas\n\nKunci API dan token bank tidak berada di basis data. Mereka tinggal di penyimpanan aman ponsel, dan aplikasi mengatakan terus terang saat mereka terkunci, alih-alih gagal dengan cara lain.\n\n## Salinan tersegel\n\nKata sandi cadangan tersendiri, bukan PIN, mengenkripsi tiap salinan sebelum ia meninggalkan aplikasi. Enam digit cukup untuk ponsel di saku; berkas di awan butuh kata sandi sungguhan.\n\n---\n\n> Tidak ada akun dan tidak ada server. Tak ada di sini yang melindungi data dari kami, karena kami tak pernah memilikinya: yang dilindungi adalah ponsel dan berkas yang ia tulis."
+        "summary": "PIN, biometrik, penyimpanan aman untuk kunci, dan salinan tersegel.",
+        "body": "Keamanan adalah satu layar, dan ia memegang empat hal berbeda.\n\n---\n\n## Kunci aplikasi\n\nPIN, dan biometrik ponsel bila kamu mau. Ditanyakan saat dibuka. Ia menghalangi orang yang memegang ponselmu yang tak terkunci membaca catatanmu.\n\n## Kunci widget\n\nMenambah transaksi dari layar utama bisa meminta PIN lebih dulu. Tak bisa dinyalakan sebelum ada kunci aplikasi: tak akan ada yang ditanyakan.\n\n## Kunci\n\nKunci API dan token bank tidak berada di basis data. Mereka tinggal di penyimpanan aman ponsel dan hanya dibaca saat dipakai.\n\n## Salinan tersegel\n\nKata sandi cadangan tersendiri, bukan PIN, mengenkripsi tiap salinan sebelum ia meninggalkan aplikasi. Enam digit cukup untuk ponsel di saku; berkas di awan butuh kata sandi sungguhan.\n\n---\n\n> Tidak ada akun dan tidak ada server. Tak ada di sini yang melindungi data dari kami, karena kami tak pernah memilikinya: yang dilindungi adalah ponsel dan berkas yang ia tulis."
       }
     }
   },
@@ -1071,14 +1059,12 @@
     "fiatHint": "Kurs mata uang.",
     "cryptoHint": "Kurs kripto.",
     "check": "Periksa",
+    "keyPlaceholder": "Tempel kunci",
     "keyValid": "Kunci berfungsi",
     "keyInvalid": "Kunci ditolak",
     "keyUnknown": "Tidak bisa diperiksa",
     "currencies": "Mata uang",
     "aiShort": "AI",
-    "about": "Cara kerjanya",
-    "aboutBody": "Kunci tersimpan terenkripsi. Kata sandimu membukanya selama hari yang kamu pilih, lalu terkunci sendiri. Menghapusnya tak perlu kata sandi — sengaja, sebab kalau ponsel hilang, membakar harus cepat.",
-    "days": "Hari",
     "attempts": "Percobaan",
     "eraseAfter": "Hapus setelah percobaan salah"
   },
@@ -1093,8 +1079,6 @@
     "recurringDue": "Jatuh tempo pembayaran berulang",
     "recurringDueHint": "Setengah hari sebelum pembayaran yang Anda catat secara manual.",
     "recurringDueBody": "{{name}} sudah jatuh tempo",
-    "vaultExpiry": "Kunci brankas kedaluwarsa",
-    "vaultExpiryHint": "Sebelum brankas melupakan kunci Anda dan meminta kata sandi lagi.",
     "draftsWaiting": "Ada draf menunggu",
     "draftsWaitingHint": "Sebagian catatan masih berupa draf.",
     "draftsBody": "Lengkapi draf yang menunggu.",
@@ -1109,7 +1093,7 @@
     "channelLimits": "Batas",
     "channelLimitsHint": "Anggaran yang sudah Anda lewati.",
     "channelReminders": "Pengingat",
-    "channelRemindersHint": "Tagihan, draf, brankas yang segera ditutup.",
+    "channelRemindersHint": "Tagihan, draf yang menunggu.",
     "channelSync": "Sinkronisasi",
     "channelSyncHint": "Apa yang ditulis bank sendiri ke dalam buku.",
     "confirmations": "Tampilkan konfirmasi di aplikasi",

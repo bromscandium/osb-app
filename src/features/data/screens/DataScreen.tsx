@@ -30,7 +30,9 @@ const DataScreen = () => {
       >
         <View className={`flex-1 ${LAYOUT.screen} ${LAYOUT.sectionGap}`}>
           <BackupsPanel />
-          <FolderSection />
+          <View className="-mx-4 border-t border-border px-4 pt-3">
+            <FolderSection />
+          </View>
         </View>
 
         <ScrollArea contentContainerClassName={LAYOUT.screen}>

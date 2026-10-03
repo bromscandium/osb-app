@@ -102,6 +102,7 @@
     "minAmount": "Ettől",
     "maxAmount": "Eddig",
     "split": "Felosztás",
+    "splitKind": "Felosztott",
     "splitHint": "Ossz szét egy fizetést több kategória között.",
     "splitEnable": "Oszd fel ezt a tételt",
     "splitAdd": "Rész hozzáadása",
@@ -537,11 +538,9 @@
       "chat": "Csevegés"
     },
     "vendor": "Ki válaszol",
-    "vendorHint": "A te kulcsod, a te fiókod, a te számlád. Semmi nem indul el, amíg meg nem nyomsz egy gombot.",
     "model": "Modell",
     "modelHint": "A kisebb modell olcsóbb, és egy mondathoz általában elég.",
     "needsKey": "Ehhez hiányzik egy kulcs",
-    "needsKeyHint": "Add hozzá a választott szolgáltató kulcsát, és működni kezd.",
     "noVendor": "Előbb válaszd ki, ki válaszol",
     "entryPlaceholder": "kávé 45 a sarki helyen tegnap",
     "thinking": "Gondolkodik…",
@@ -629,18 +628,7 @@
     "widgetLock": "Modulok zárolása",
     "widgetLockHint": "A gyors felvitel modulja előbb a zárképernyőt nyitja meg, ahelyett hogy egyenest az új tételhez menne.",
     "widgetLockNeedsLock": "Előbb állíts be alkalmazászárat.",
-    "keyVault": "Kulcsok titkosítása",
-    "keyVaultHint": "A jelszavad zárja az API-kulcsokat. Az időszak végén újra kell.",
-    "keysUnlocked": "Még {{hours}} óráig nyitva",
-    "keysLocked": "Zárva",
-    "unlockKeys": "Feloldás",
-    "lockKeys": "Zárás most",
-    "wipeKeys": "Kulcsok törlése",
-    "wipeKeysHint": "Szándékosan nem kér jelszót: ha a telefon oda, gyorsan kell égetni.",
-    "wipeKeysConfirm": "Töröljük az összes API-kulcsot?",
     "keyWindow": "Jelszó kérése ennyi naponta",
-    "reminderTitle": "OSB: a kulcsok hamarosan zárnak",
-    "reminderBody": "Add meg a jelszót, hogy a szinkron ne álljon le.",
     "screenshots": "Képernyőképek",
     "allowScreenshots": "Képernyőképek engedélyezése",
     "allowScreenshotsHint": "Zárral az alkalmazás elrejtőzik a képernyőképek és a legutóbbiak elől. Kapcsold be, ha mégis engedélyezed.",
@@ -658,7 +646,11 @@
     "lockAfterQuarterHour": "15 perc",
     "changeReason": "Erősítse meg a kód módosítását",
     "removeReason": "Erősítse meg a zár feloldását",
-    "lockRemoved": "A zár ki van kapcsolva"
+    "lockRemoved": "A zár ki van kapcsolva",
+    "rules": {
+      "digits": "Csak számjegyek",
+      "anything": "Bármilyen karakter"
+    }
   },
   "settings": {
     "title": "Beállítások",
@@ -684,8 +676,7 @@
     "recurring": "Ismétlődő",
     "cloud": "Felhő",
     "translationNotice": "A fordítás mesterséges intelligencia segítségével készült. Ha hibát találsz, kérjük, írj nekünk.",
-    "apiKeys": "API-kulcsok",
-    "apiKeysHint": "Minden kulcs, amit az alkalmazás használhat, itt van, az eszköz kulcstárolójában. Egyik sem utazik vele.",
+    "apiKeys": "Kapcsolatok",
     "help": "Súgó"
   },
   "about": {
@@ -781,14 +772,11 @@
       "metal": "Fémek"
     },
     "noMetals": "Adj meg egy kulcsot a fémárakhoz.",
+    "rateUpdates": "Árfolyamfrissítés",
     "modes": {
       "manual": "Kézi",
       "daily": "Napi",
       "launch": "Megnyitáskor"
-    },
-    "directions": {
-      "fromBase": "1 {{code}}-ért",
-      "toBase": "{{code}}-ben"
     }
   },
   "errors": {
@@ -938,7 +926,7 @@
       "lock": {
         "title": "A zár és a kulcsok helye",
         "summary": "Mit véd a PIN-kód, és mi védi a kulcsokat.",
-        "body": "Két különböző dolog védelme történik két különböző módon.\n\n---\n\n## Az alkalmazászár\n\nPIN-kód vagy a telefon saját biometrikus azonosítója, amelyet az alkalmazás megnyitásakor kér a rendszer. Megakadályozza, hogy aki kézbe veszi a feloldott telefont, elolvashassa a naplóját. Ez nem titkosítás: az adatbázis mindkét esetben a telefonon van.\n\n## A kulcsok\n\nAz API-kulcsok és a banki tokenek nincsenek benne az adatbázisban. A telefon biztonságos tárhelyén találhatók, amelyet a modern Android rendszerek hardveresen védenek, és csak a használatuk pillanatában olvassa ki őket a rendszer.\n\nHa a trezor le van zárva, az asszisztens és a bankok ezt egyértelműen jelzik ahelyett, hogy más módon hiúsulnának meg.\n\n## Mit érdemes bekapcsolni\n\n- Zárat, ha bárki más is kézbe veszi a telefonját.\n- Titkosított biztonsági mentéseket, ha a másolat elhagyja a telefont.\n- Mindkettőt, ha otthonán kívül is hordja a telefont.\n\n> A zár megkövetelhető a widget űrlapjának megnyitása előtt is, így a le zárolt telefonról sem lehet tranzakciókat hozzáadni a kezdőképernyőről."
+        "body": "Két különböző dolog védelme történik két különböző módon.\n\n---\n\n## Az alkalmazászár\n\nPIN-kód vagy a telefon saját biometrikus azonosítója, amelyet az alkalmazás megnyitásakor kér a rendszer. Megakadályozza, hogy aki kézbe veszi a feloldott telefont, elolvashassa a naplóját. Ez nem titkosítás: az adatbázis mindkét esetben a telefonon van.\n\n## A kulcsok\n\nAz API-kulcsok és a banki tokenek nincsenek benne az adatbázisban. A telefon biztonságos tárhelyén találhatók, amelyet a modern Android rendszerek hardveresen védenek, és csak a használatuk pillanatában olvassa ki őket a rendszer.\n\n## Mit érdemes bekapcsolni\n\n- Zárat, ha bárki más is kézbe veszi a telefonját.\n- Titkosított biztonsági mentéseket, ha a másolat elhagyja a telefont.\n- Mindkettőt, ha otthonán kívül is hordja a telefont.\n\n> A zár megkövetelhető a widget űrlapjának megnyitása előtt is, így a le zárolt telefonról sem lehet tranzakciókat hozzáadni a kezdőképernyőről."
       },
       "apk": {
         "title": "Mit árul el a telepítőcsomag",
@@ -1020,8 +1008,8 @@
       },
       "security": {
         "title": "Hogyan zárd le",
-        "summary": "PIN, biometria, széf a kulcsoknak és lepecsételt másolatok.",
-        "body": "A biztonság egyetlen képernyő, és négy különböző dolgot tart.\n\n---\n\n## Az alkalmazászár\n\nEgy PIN, és ha kéred, a telefon biometriája. Nyitáskor kérdez. Megakadályozza, hogy aki a feloldott telefonodat tartja, elolvassa a könyvelésedet.\n\n## A widgetzár\n\nA kezdőképernyőről indított rögzítés kérheti előbb a PIN-t. Alkalmazászár nélkül nem kapcsolható be: nem volna mit kérdezni.\n\n## A széf\n\nAz API-kulcsok és a banki tokenek nincsenek az adatbázisban. A telefon biztonságos tárolójában laknak, és az alkalmazás kimondja, ha zárva vannak, ahelyett hogy máshogy hibázna.\n\n## Lepecsételt másolatok\n\nSaját mentési jelszó, nem a PIN, titkosít minden másolatot, mielőtt az elhagyja az alkalmazást. Hat számjegy elég a zsebben lévő telefonhoz; a felhőbeli fájlhoz igazi jelszó kell.\n\n---\n\n> Nincs sem fiók, sem kiszolgáló. Itt semmi nem véd meg minket az adatoktól, mert soha nincsenek nálunk: a telefont védi és azokat a fájlokat, amelyeket ír."
+        "summary": "PIN, biometria, biztonságos tároló a kulcsoknak és lepecsételt másolatok.",
+        "body": "A biztonság egyetlen képernyő, és négy különböző dolgot tart.\n\n---\n\n## Az alkalmazászár\n\nEgy PIN, és ha kéred, a telefon biometriája. Nyitáskor kérdez. Megakadályozza, hogy aki a feloldott telefonodat tartja, elolvassa a könyvelésedet.\n\n## A widgetzár\n\nA kezdőképernyőről indított rögzítés kérheti előbb a PIN-t. Alkalmazászár nélkül nem kapcsolható be: nem volna mit kérdezni.\n\n## A kulcsok\n\nAz API-kulcsok és a banki tokenek nincsenek az adatbázisban. A telefon biztonságos tárolójában laknak, és csak abban a pillanatban olvassa ki őket az alkalmazás, amikor szükség van rájuk.\n\n## Lepecsételt másolatok\n\nSaját mentési jelszó, nem a PIN, titkosít minden másolatot, mielőtt az elhagyja az alkalmazást. Hat számjegy elég a zsebben lévő telefonhoz; a felhőbeli fájlhoz igazi jelszó kell.\n\n---\n\n> Nincs sem fiók, sem kiszolgáló. Itt semmi nem véd meg minket az adatoktól, mert soha nincsenek nálunk: a telefont védi és azokat a fájlokat, amelyeket ír."
       }
     }
   },
@@ -1084,14 +1072,12 @@
     "fiatHint": "Devizaárfolyamok.",
     "cryptoHint": "Kriptoárfolyamok.",
     "check": "Ellenőrzés",
+    "keyPlaceholder": "Illeszd be a kulcsot",
     "keyValid": "A kulcs működik",
     "keyInvalid": "A kulcsot elutasították",
     "keyUnknown": "Nem sikerült ellenőrizni",
     "currencies": "Pénznemek",
     "aiShort": "AI",
-    "about": "Hogyan működik",
-    "aboutBody": "A kulcsok titkosítva vannak. A jelszavad a választott napokra nyitja őket, aztán maguktól zárnak. A törléshez nem kell jelszó — szándékosan, mert ha a telefon oda, gyorsan kell égetni.",
-    "days": "Nap",
     "attempts": "Kísérlet",
     "eraseAfter": "Törlés hibás kísérletek után"
   },
@@ -1106,8 +1092,6 @@
     "recurringDue": "Ismétlődő fizetés esedékes",
     "recurringDueHint": "Fél nappal egy kézzel rögzítendő fizetés előtt.",
     "recurringDueBody": "A(z) {{name}} esedékes",
-    "vaultExpiry": "Kulcstároló lejárata",
-    "vaultExpiryHint": "Mielőtt a tároló elfelejtené a kulcsot, és újra a jelszót kérné.",
     "draftsWaiting": "Piszkozatok várnak",
     "draftsWaitingHint": "Néhány tétel még piszkozat.",
     "draftsBody": "Töltse ki a várakozó piszkozatokat.",
@@ -1122,7 +1106,7 @@
     "channelLimits": "Korlátok",
     "channelLimitsHint": "Egy keret, amelyet már túlléptél.",
     "channelReminders": "Emlékeztetők",
-    "channelRemindersHint": "Fizetések, piszkozatok, hamarosan záró széf.",
+    "channelRemindersHint": "Fizetések, váró piszkozatok.",
     "channelSync": "Szinkronizálás",
     "channelSyncHint": "Amit a bank magától írt a könyvbe.",
     "confirmations": "Visszajelzések mutatása az appban",

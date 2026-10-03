@@ -2,7 +2,7 @@ import 'react-native-get-random-values';
 import '@/lib/i18n';
 import '../../global.css';
 
-import { Stack } from 'expo-router';
+import Stack from 'expo-router/js-stack';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useTranslation } from 'react-i18next';
@@ -62,7 +62,6 @@ const RootLayout = () => {
           screenOptions={{
             headerShown: false,
             ...SCREEN_GESTURE,
-            contentStyle: { backgroundColor: 'transparent' },
           }}
         >
           <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />

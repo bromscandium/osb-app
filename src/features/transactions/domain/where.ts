@@ -1,4 +1,4 @@
-import { and, eq, inArray, or, sql, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, or, sql, type SQL } from 'drizzle-orm';
 
 import {
   every,
@@ -48,6 +48,7 @@ export const filterConditions = (
 
   const conditions = [
     oneOf(transactions.type, filter.types),
+    filter.split ? isNotNull(transactions.splitGroupId) : undefined,
     oneOf(transactions.status, filter.statuses),
     oneOf(transactions.accountId, filter.accountIds),
     oneOf(transactions.categoryId, filter.categoryIds),

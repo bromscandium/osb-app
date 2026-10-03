@@ -102,6 +102,7 @@
     "minAmount": "Từ",
     "maxAmount": "Đến",
     "split": "Tách",
+    "splitKind": "Đã chia",
     "splitHint": "Chia một khoản thanh toán cho nhiều hạng mục.",
     "splitEnable": "Tách giao dịch này",
     "splitAdd": "Thêm một phần",
@@ -531,11 +532,9 @@
       "chat": "Trò chuyện"
     },
     "vendor": "Ai trả lời",
-    "vendorHint": "Khoá của bạn, tài khoản của bạn, hoá đơn của bạn. Không có gì được gửi đi cho tới khi bạn bấm nút.",
     "model": "Mô hình",
     "modelHint": "Mô hình nhỏ hơn thì rẻ hơn và với một câu thì thường là đủ.",
     "needsKey": "Chỗ này còn thiếu khoá",
-    "needsKeyHint": "Thêm khoá của nhà cung cấp đã chọn thì nó sẽ chạy.",
     "noVendor": "Hãy chọn trước ai sẽ trả lời",
     "entryPlaceholder": "cà phê 45 ở quán góc phố hôm qua",
     "thinking": "Đang nghĩ…",
@@ -619,18 +618,7 @@
     "widgetLock": "Khoá tiện ích",
     "widgetLockHint": "Tiện ích thêm nhanh sẽ mở màn hình khoá trước, thay vì vào thẳng giao dịch mới.",
     "widgetLockNeedsLock": "Hãy đặt khoá ứng dụng trước.",
-    "keyVault": "Mã hóa khóa",
-    "keyVaultHint": "Mật khẩu của bạn khóa các khóa API. Hết hạn thì cần nhập lại.",
-    "keysUnlocked": "Còn mở {{hours}} giờ",
-    "keysLocked": "Đã khóa",
-    "unlockKeys": "Mở khóa",
-    "lockKeys": "Khóa ngay",
-    "wipeKeys": "Xóa các khóa",
-    "wipeKeysHint": "Cố ý không hỏi mật khẩu: nếu mất điện thoại thì phải xóa thật nhanh.",
-    "wipeKeysConfirm": "Xóa mọi khóa API?",
     "keyWindow": "Hỏi mật khẩu mỗi",
-    "reminderTitle": "OSB: các khóa sắp bị khóa",
-    "reminderBody": "Nhập mật khẩu để việc đồng bộ không dừng.",
     "screenshots": "Ảnh màn hình",
     "allowScreenshots": "Cho phép chụp màn hình",
     "allowScreenshotsHint": "Khi có khoá, ứng dụng tự ẩn khỏi ảnh chụp và danh sách gần đây. Bật để vẫn cho phép.",
@@ -648,7 +636,11 @@
     "lockAfterQuarterHour": "15 phút",
     "changeReason": "Xác nhận đổi mã",
     "removeReason": "Xác nhận gỡ khoá",
-    "lockRemoved": "Đã tắt khoá"
+    "lockRemoved": "Đã tắt khoá",
+    "rules": {
+      "digits": "Chỉ chữ số",
+      "anything": "Ký tự bất kỳ"
+    }
   },
   "settings": {
     "title": "Cài đặt",
@@ -674,8 +666,7 @@
     "recurring": "Định kỳ",
     "cloud": "Đám mây",
     "translationNotice": "Bản dịch này được làm với sự trợ giúp của AI. Nếu bạn thấy chỗ nào chưa đúng, xin hãy viết cho chúng tôi.",
-    "apiKeys": "Khoá API",
-    "apiKeysHint": "Mọi khoá mà ứng dụng có thể dùng đều ở đây, trong kho khoá của máy. Không khoá nào đi kèm ứng dụng.",
+    "apiKeys": "Kết nối",
     "help": "Trợ giúp"
   },
   "about": {
@@ -770,14 +761,11 @@
       "metal": "Kim loại"
     },
     "noMetals": "Thêm một khoá để thấy giá kim loại.",
+    "rateUpdates": "Cập nhật tỷ giá",
     "modes": {
       "manual": "Thủ công",
       "daily": "Hàng ngày",
       "launch": "Khi mở ứng dụng"
-    },
-    "directions": {
-      "fromBase": "Trên 1 {{code}}",
-      "toBase": "Theo {{code}}"
     }
   },
   "errors": {
@@ -927,7 +915,7 @@
       "lock": {
         "title": "Khóa và nơi lưu trữ khóa",
         "summary": "Mã PIN bảo vệ những gì và điều gì bảo vệ các khóa.",
-        "body": "Hai thành phần khác nhau được bảo vệ bằng hai cách khác nhau.\n\n---\n\n## Khóa ứng dụng\n\nMã PIN hoặc sinh trắc học của điện thoại, được yêu cầu khi mở ứng dụng. Tính năng này ngăn người khác đọc sổ cái khi đang cầm điện thoại đã mở khóa của bạn. Đây không phải là mã hóa: cơ sở dữ liệu vẫn nằm trên điện thoại trong mọi trường hợp.\n\n## Các khóa\n\nKhóa API và mã thông báo ngân hàng không nằm trong cơ sở dữ liệu. Chúng nằm trong bộ nhớ bảo mật của điện thoại, được hỗ trợ bởi phần cứng trên các thiết bị Android hiện đại và chỉ được đọc tại thời điểm sử dụng.\n\nKhi kho tiền bị khóa, trợ lý và các ngân hàng sẽ thông báo rõ ràng thay vì gặp lỗi bất thường.\n\n## Các tính năng nên bật\n\n- Khóa ứng dụng, nếu có ai khác cầm điện thoại của bạn.\n- Bản sao lưu được niêm phong, nếu bản sao rời khỏi điện thoại.\n- Cả hai, nếu bạn mang điện thoại ra ngoài.\n\n> Bạn cũng có thể yêu cầu nhập khóa trước khi tiện ích mở biểu mẫu, giúp điện thoại đã khóa không thể thêm giao dịch từ màn hình chính."
+        "body": "Hai thành phần khác nhau được bảo vệ bằng hai cách khác nhau.\n\n---\n\n## Khóa ứng dụng\n\nMã PIN hoặc sinh trắc học của điện thoại, được yêu cầu khi mở ứng dụng. Tính năng này ngăn người khác đọc sổ cái khi đang cầm điện thoại đã mở khóa của bạn. Đây không phải là mã hóa: cơ sở dữ liệu vẫn nằm trên điện thoại trong mọi trường hợp.\n\n## Các khóa\n\nKhóa API và mã thông báo ngân hàng không nằm trong cơ sở dữ liệu. Chúng nằm trong bộ nhớ bảo mật của điện thoại, được hỗ trợ bởi phần cứng trên các thiết bị Android hiện đại và chỉ được đọc tại thời điểm sử dụng.\n\n## Các tính năng nên bật\n\n- Khóa ứng dụng, nếu có ai khác cầm điện thoại của bạn.\n- Bản sao lưu được niêm phong, nếu bản sao rời khỏi điện thoại.\n- Cả hai, nếu bạn mang điện thoại ra ngoài.\n\n> Bạn cũng có thể yêu cầu nhập khóa trước khi tiện ích mở biểu mẫu, giúp điện thoại đã khóa không thể thêm giao dịch từ màn hình chính."
       },
       "apk": {
         "title": "Nội dung phiên bản cài đặt cung cấp",
@@ -1009,8 +997,8 @@
       },
       "security": {
         "title": "Cách khóa lại",
-        "summary": "Mã PIN, sinh trắc học, két cho khóa và bản sao niêm phong.",
-        "body": "Bảo mật là một màn hình, và nó giữ bốn thứ khác nhau.\n\n---\n\n## Khóa ứng dụng\n\nMột mã PIN và, nếu bạn muốn, sinh trắc học của điện thoại. Hỏi khi mở. Nó ngăn người đang cầm điện thoại đã mở khóa của bạn đọc sổ sách.\n\n## Khóa tiện ích\n\nThêm giao dịch từ màn hình chính có thể đòi mã PIN trước. Không bật được khi chưa có khóa ứng dụng: sẽ chẳng có gì để hỏi.\n\n## Két\n\nKhóa API và token ngân hàng không nằm trong cơ sở dữ liệu. Chúng ở trong kho lưu trữ an toàn của điện thoại, và ứng dụng nói thẳng khi chúng đang khóa, thay vì hỏng theo cách khác.\n\n## Bản sao niêm phong\n\nMật khẩu sao lưu riêng, khác mã PIN, mã hóa từng bản sao trước khi rời ứng dụng. Sáu chữ số là đủ cho chiếc điện thoại trong túi; một tệp trên đám mây cần mật khẩu thật sự.\n\n---\n\n> Không có tài khoản và không có máy chủ. Không gì ở đây bảo vệ dữ liệu khỏi chúng tôi, vì chúng tôi chưa bao giờ có nó: nó bảo vệ một chiếc điện thoại và những tệp mà máy ghi ra."
+        "summary": "Mã PIN, sinh trắc học, kho lưu trữ an toàn cho khóa và bản sao niêm phong.",
+        "body": "Bảo mật là một màn hình, và nó giữ bốn thứ khác nhau.\n\n---\n\n## Khóa ứng dụng\n\nMột mã PIN và, nếu bạn muốn, sinh trắc học của điện thoại. Hỏi khi mở. Nó ngăn người đang cầm điện thoại đã mở khóa của bạn đọc sổ sách.\n\n## Khóa tiện ích\n\nThêm giao dịch từ màn hình chính có thể đòi mã PIN trước. Không bật được khi chưa có khóa ứng dụng: sẽ chẳng có gì để hỏi.\n\n## Các khóa\n\nKhóa API và token ngân hàng không nằm trong cơ sở dữ liệu. Chúng ở trong kho lưu trữ an toàn của điện thoại và chỉ được đọc vào đúng lúc cần dùng.\n\n## Bản sao niêm phong\n\nMật khẩu sao lưu riêng, khác mã PIN, mã hóa từng bản sao trước khi rời ứng dụng. Sáu chữ số là đủ cho chiếc điện thoại trong túi; một tệp trên đám mây cần mật khẩu thật sự.\n\n---\n\n> Không có tài khoản và không có máy chủ. Không gì ở đây bảo vệ dữ liệu khỏi chúng tôi, vì chúng tôi chưa bao giờ có nó: nó bảo vệ một chiếc điện thoại và những tệp mà máy ghi ra."
       }
     }
   },
@@ -1071,14 +1059,12 @@
     "fiatHint": "Tỷ giá tiền tệ.",
     "cryptoHint": "Tỷ giá tiền mã hóa.",
     "check": "Kiểm tra",
+    "keyPlaceholder": "Dán khóa",
     "keyValid": "Khóa hoạt động",
     "keyInvalid": "Khóa bị từ chối",
     "keyUnknown": "Không kiểm tra được",
     "currencies": "Tiền tệ",
     "aiShort": "AI",
-    "about": "Cách hoạt động",
-    "aboutBody": "Các khóa được mã hóa. Mật khẩu mở chúng trong số ngày bạn chọn, sau đó tự khóa lại. Xóa thì không cần mật khẩu — cố ý, vì mất điện thoại thì phải xóa thật nhanh.",
-    "days": "Ngày",
     "attempts": "Lần thử",
     "eraseAfter": "Xóa sau khi nhập sai"
   },
@@ -1093,8 +1079,6 @@
     "recurringDue": "Đến hạn thanh toán định kỳ",
     "recurringDueHint": "Nửa ngày trước khoản thanh toán bạn nhập thủ công.",
     "recurringDueBody": "{{name}} đã đến hạn",
-    "vaultExpiry": "Kho lưu khóa sắp đóng",
-    "vaultExpiryHint": "Trước khi kho lưu quên khóa của bạn và yêu cầu nhập lại mật khẩu.",
     "draftsWaiting": "Bản nháp đang chờ",
     "draftsWaitingHint": "Một số ghi chép vẫn là bản nháp.",
     "draftsBody": "Hãy điền nốt những bản nháp đang chờ.",
@@ -1109,7 +1093,7 @@
     "channelLimits": "Giới hạn",
     "channelLimitsHint": "Ngân sách bạn đã vượt qua.",
     "channelReminders": "Nhắc nhở",
-    "channelRemindersHint": "Khoản phải trả, bản nháp, két sắp đóng.",
+    "channelRemindersHint": "Khoản phải trả, bản nháp đang chờ.",
     "channelSync": "Đồng bộ",
     "channelSyncHint": "Những gì ngân hàng tự ghi vào sổ.",
     "confirmations": "Hiện xác nhận trong ứng dụng",

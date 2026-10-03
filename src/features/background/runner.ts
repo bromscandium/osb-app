@@ -127,7 +127,7 @@ export const runBackgroundWork = async (
   const swept = await within(
     SWEEP_MS,
     () => sweepConnections(now, table, baseCurrency),
-    { written: 0, synced: 0, failed: 0, locked: 0 },
+    { written: 0, synced: 0, failed: 0 },
   );
 
   const backedUp = await within(BACKUP_MS, () => keepACopy(now), false);

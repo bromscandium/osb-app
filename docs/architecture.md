@@ -285,8 +285,7 @@ A backup is a folder holding `ledger.osb` and, when there are receipts,
 `photos.zip`. Both are sealed with the backup password when one is set, and
 the sealed file names itself: three magic bytes, a version, and the scrypt
 cost it was written at, so the cost can be raised later without stranding an
-older copy. The same header wraps the vault key — `lib/secrets/sealed` is the
-one implementation.
+older copy. `lib/secrets/sealed` is the one implementation.
 
 The automatic copy runs on a rhythm of hours, days or weeks. Android decides
 when the app actually wakes, never more often than every fifteen minutes and
@@ -306,8 +305,8 @@ automatic copy, so there is one schedule, not two.
 
 ## The assistant
 
-Four vendors, one file each, behind one `ask()`: Gemini, OpenAI, Anthropic and
-OpenRouter. The key is the user's own, read from the vault at the moment of
+Three vendors, one file each, behind one `ask()`: Gemini, OpenAI and
+Anthropic. The key is the user's own, read from the keystore at the moment of
 asking. Nothing leaves the device until a button is pressed.
 
 **Writing a transaction** hands the model the category and account ids it is
@@ -438,7 +437,7 @@ being last-registered-first, means it is listed **before** it in `app.json`.
 
 `NoticeProvider` is the only way the app speaks. It picks the channel itself: a
 toast while the app is in the foreground, a system notification when it is not.
-Two separate paths existed before it — the toast and the vault reminder — and
+Two separate paths existed before it — the toast and a scheduled reminder — and
 they knew nothing of each other.
 
 `lib/notify/local` holds the mechanism: one permission request, one channel,

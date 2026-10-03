@@ -9,7 +9,6 @@ export interface SweepReport {
   synced: number;
   written: number;
   failed: number;
-  locked: number;
 }
 
 export const anythingToSync = async (): Promise<boolean> =>
@@ -20,7 +19,7 @@ export const sweepConnections = async (
   table: RateTable | null,
   baseCurrency: string,
 ): Promise<SweepReport> => {
-  const report: SweepReport = { synced: 0, written: 0, failed: 0, locked: 0 };
+  const report: SweepReport = { synced: 0, written: 0, failed: 0 };
   const writeAs = draftFirst(await readSetting(DRAFT_FIRST_KEY))
     ? 'draft'
     : 'accepted';
@@ -30,10 +29,7 @@ export const sweepConnections = async (
 
     const held = await readCredentials(connection.id, connection.providerId);
 
-    if (held.kind !== 'open') {
-      if (held.kind === 'locked') report.locked += 1;
-      continue;
-    }
+    if (held.kind !== 'open') continue;
 
     const outcome = await syncConnection(
       {

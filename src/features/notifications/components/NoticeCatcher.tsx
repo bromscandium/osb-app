@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { AppState, Pressable, View } from 'react-native';
 
 import { useLiveQuery } from '@/lib/db/live';
+import { Loader } from '@/components/feedback/Loader';
+import { EmptyState } from '@/components/states/EmptyState';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Button } from '@/components/ui/Button';
@@ -48,8 +50,11 @@ import { useFormattingStore } from '@/store/formatting';
 
 const SYNC_LOOKBACK_MS = 604_800_000;
 
+const PAGE = 20;
+
 export const NoticeCatcher = () => {
   const { t } = useTranslation();
+  const [shown, setShown] = useState(PAGE);
   const router = useRouter();
   const theme = useTheme();
   const toast = useToast();
@@ -57,7 +62,7 @@ export const NoticeCatcher = () => {
   const [granted, setGranted] = useState(false);
   const [teaching, setTeaching] = useState(false);
   const [known, setKnown] = useState<string[]>([]);
-  const { data: caught } = useLiveQuery(noticeListQuery());
+  const { data: caught, ready: caughtReady } = useLiveQuery(noticeListQuery());
   const [since, setSince] = useState('');
   const [links, setLinks] = useState<NoticeLink[]>([]);
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
@@ -108,7 +113,7 @@ export const NoticeCatcher = () => {
   };
 
   return (
-    <Section title={t('notices.title')} hint={t('notices.hint')}>
+    <Section title={t('notices.title')}>
       {granted ? null : (
         <Button
           variant="outline"
@@ -145,11 +150,15 @@ export const NoticeCatcher = () => {
         </View>
       )}
 
-      {mine.length === 0 ? (
-        <Text variant="caption">{t('notices.empty')}</Text>
+      {!caughtReady ? (
+        <View className="items-center py-4">
+          <Loader />
+        </View>
+      ) : mine.length === 0 ? (
+        <EmptyState icon="Bell" title={t('notices.empty')} />
       ) : (
         <View>
-          {mine.map((notice) => {
+          {mine.slice(0, shown).map((notice) => {
             const parsed = parseNotice(
               {
                 packageName: notice.packageName,
@@ -231,6 +240,14 @@ export const NoticeCatcher = () => {
               />
             );
           })}
+
+          {mine.length > shown ? (
+            <Button
+              variant="outline"
+              label={t('common.showAll')}
+              onPress={() => setShown(mine.length)}
+            />
+          ) : null}
         </View>
       )}
 
