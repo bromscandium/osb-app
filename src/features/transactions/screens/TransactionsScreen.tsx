@@ -259,9 +259,6 @@ const TransactionsScreen = () => {
             />
           }
           keyExtractor={(item) => item.id}
-          initialNumToRender={12}
-          maxToRenderPerBatch={12}
-          windowSize={7}
           onEndReachedThreshold={0.4}
           onMomentumScrollBegin={() => {
             canLoadMore.current = true;

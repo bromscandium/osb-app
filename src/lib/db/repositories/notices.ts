@@ -53,11 +53,12 @@ export const forgetStrangers = async (
     .from(notices)
     .where(isNull(notices.handledAt));
 
-  const strangers = rows.filter((row) => !known.includes(row.packageName));
+  const strangers = rows
+    .filter((row) => !known.includes(row.packageName))
+    .map((row) => row.id);
 
-  for (const row of strangers) {
-    await db.delete(notices).where(eq(notices.id, row.id));
-  }
+  if (strangers.length > 0)
+    await db.delete(notices).where(inArray(notices.id, strangers));
 };
 
 export const forgetUnread = async (

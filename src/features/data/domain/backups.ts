@@ -3,7 +3,7 @@ import { zipSync } from 'fflate';
 
 import { attachmentDirectory } from '@/features/attachments/domain/store';
 import { isPhoto } from '@/features/attachments/domain/names';
-import { DATABASE_NAME } from '@/lib/db';
+import { snapshotLedger } from '@/lib/db';
 import { nowIso } from '@/lib/time';
 import {
   backupFolderName,
@@ -18,7 +18,6 @@ import {
   sealedName,
   sealWithPassword,
 } from './backup-crypto';
-import { sqliteDirectory } from './staging';
 import { mirrorIntoFolder } from './destination';
 
 export const BACKUP_FOLDER = 'backups';
@@ -109,8 +108,15 @@ export const createBackup = async (
   };
 
   try {
-    const ledger = new File(sqliteDirectory(), DATABASE_NAME);
-    write(LEDGER_FILE, await ledger.bytes());
+    const snapshot = new File(Paths.cache, `osb-snapshot-${Date.now()}.db`);
+    if (snapshot.exists) snapshot.delete();
+
+    try {
+      await snapshotLedger(snapshot.uri);
+      write(LEDGER_FILE, await snapshot.bytes());
+    } finally {
+      if (snapshot.exists) snapshot.delete();
+    }
 
     const photos = await photoArchive();
     if (photos) write(PHOTOS_FILE, photos);

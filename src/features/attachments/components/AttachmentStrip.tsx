@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, ScrollView, View } from 'react-native';
+import { Image } from 'expo-image';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
@@ -32,6 +33,8 @@ export const AttachmentStrip = ({ photos, onRemove }: Props) => {
               <View key={photo.id}>
                 <Image
                   source={{ uri: photo.uri }}
+                  cachePolicy="memory"
+                  contentFit="cover"
                   style={{ width: TILE, height: TILE, borderRadius: 8 }}
                 />
 

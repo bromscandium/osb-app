@@ -13,6 +13,7 @@ import { useChatStore } from '@/store/chat';
 import { useNoticeUi } from '@/store/notices';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useNavigationStore } from '@/store/navigation';
+import { refreshSettingsMirror } from '@/lib/db/repositories/settings';
 import { warmFirstPage } from '@/features/transactions/domain/warm-page';
 import { useDraftReminder } from '@/features/notifications/hooks/useDraftReminder';
 import { useNoticeChannels } from '@/features/notifications/hooks/useNoticeChannels';
@@ -64,6 +65,7 @@ export const useAppBootstrap = (): AppBootstrap => {
           useChatStore.getState().hydrate(),
           useNoticeUi.getState().hydrate(),
           useTransactionPrefs.getState().hydrate(),
+          refreshSettingsMirror(),
         ]),
       )
       .then(() => warmFirstPage())

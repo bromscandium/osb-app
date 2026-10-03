@@ -181,6 +181,9 @@ export const resolveItem = async (name: string): Promise<string | null> => {
   return id;
 };
 
+const sqliteLower = (name: string): string =>
+  name.replace(/[A-Z]/gu, (letter) => letter.toLowerCase());
+
 export const setTransactionItems = async (
   transactionId: string,
   line: string | null,
@@ -193,15 +196,38 @@ export const setTransactionItems = async (
   const names = allItemsIn(line ?? '');
   if (names.length === 0) return;
 
+  const keys = [...new Set(names.map(sqliteLower))];
+
+  const held = await db
+    .select({ id: items.id, key: sql<string>`lower(${items.name})` })
+    .from(items)
+    .where(inArray(sql`lower(${items.name})`, keys));
+
+  const idOf = new Map<string, string>();
+  for (const row of held) if (!idOf.has(row.key)) idOf.set(row.key, row.id);
+
+  const fresh: { id: string; name: string }[] = [];
+
+  for (const name of names) {
+    const key = sqliteLower(name);
+    if (idOf.has(key)) continue;
+
+    const id = newId();
+    idOf.set(key, id);
+    fresh.push({ id, name });
+  }
+
+  if (fresh.length > 0) await db.insert(items).values(fresh);
+
   const seen = new Set<string>();
+  const links: (typeof transactionItems.$inferInsert)[] = [];
 
   for (const [position, name] of names.entries()) {
-    const itemId = await resolveItem(name);
+    const itemId = idOf.get(sqliteLower(name));
     if (!itemId || seen.has(itemId)) continue;
 
     seen.add(itemId);
-
-    await db.insert(transactionItems).values({
+    links.push({
       id: newId(),
       transactionId,
       itemId,
@@ -209,6 +235,8 @@ export const setTransactionItems = async (
       position,
     });
   }
+
+  if (links.length > 0) await db.insert(transactionItems).values(links);
 };
 
 export const createItem = async (values: ItemValues): Promise<string> => {

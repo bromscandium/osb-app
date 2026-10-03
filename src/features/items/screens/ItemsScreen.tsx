@@ -148,10 +148,6 @@ const ItemsScreen = () => {
         <ScreenList
           data={rows}
           keyExtractor={(item) => item.id}
-          initialNumToRender={12}
-          maxToRenderPerBatch={12}
-          windowSize={7}
-          removeClippedSubviews
           onEndReachedThreshold={0.4}
           onEndReached={showMore}
           ListFooterComponent={<ListFooterLoader visible={more} />}

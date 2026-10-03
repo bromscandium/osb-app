@@ -1,3 +1,4 @@
+import { isNull } from 'drizzle-orm';
 import { index, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 
 import { transactions } from './transactions';
@@ -19,6 +20,9 @@ export const notices = sqliteTable(
   },
   (table) => [
     index('notices_posted_idx').on(table.postedAt),
+    index('notices_unhandled_posted_idx')
+      .on(table.postedAt)
+      .where(isNull(table.handledAt)),
     uniqueIndex('notices_unique').on(
       table.packageName,
       table.postedAt,

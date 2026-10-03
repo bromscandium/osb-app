@@ -15,6 +15,7 @@ import {
   categories,
   connections,
   db,
+  inOneCommit,
   transactionItems,
   transactions,
 } from '@/lib/db';
@@ -346,91 +347,98 @@ export const recordExternal = async (
   table: RateTable | null,
   baseCurrency: string,
   writeAs: AutoStatus = 'draft',
-): Promise<RecordOutcome> => {
-  const outcome: RecordOutcome = {
-    written: 0,
-    skipped: 0,
-    unlinked: 0,
-    adopted: 0,
-    settled: 0,
-  };
-  const resolved = new Map<string, string | null>();
-
-  for (const entry of incoming) {
-    if (!resolved.has(entry.accountExternalId)) {
-      resolved.set(
-        entry.accountExternalId,
-        await accountForExternal(connectionId, entry.accountExternalId),
-      );
-    }
-
-    const accountId = resolved.get(entry.accountExternalId) ?? null;
-
-    if (!accountId) {
-      outcome.unlinked += 1;
-      continue;
-    }
-
-    const settled = await settleHeld(connectionId, entry, table, baseCurrency);
-
-    if (settled) {
-      outcome.settled += 1;
-      continue;
-    }
-
-    const mine = await alreadyWritten(accountId, entry);
-
-    if (mine) {
-      await db
-        .update(transactions)
-        .set({ externalId: entry.externalId, connectionId })
-        .where(eq(transactions.id, mine));
-
-      outcome.adopted += 1;
-      continue;
-    }
-
-    const kind = entry.amount < 0 ? ('expense' as const) : ('income' as const);
-    const plain = entry.merchant ?? entry.description;
-    const named = plain ? safeName(plain) || null : null;
-    const itemId = named ? await resolveItem(named) : null;
-
-    const values = {
-      type: kind,
-      amount: entry.amount,
-      currency: entry.currency,
-      occurredAt: entry.occurredAt,
-      accountId,
-      counterAccountId: null,
-      categoryId: await categoryFor(itemId, entry, kind),
-      note: entry.comment ?? null,
-      counted: true,
-      rate: chargedRate(entry),
-      baseRate: null,
-      received: null,
+): Promise<RecordOutcome> =>
+  inOneCommit(async () => {
+    const outcome: RecordOutcome = {
+      written: 0,
+      skipped: 0,
+      unlinked: 0,
+      adopted: 0,
+      settled: 0,
     };
+    const resolved = new Map<string, string | null>();
 
-    const written = await db
-      .insert(transactions)
-      .values({
-        id: newId(),
-        ...values,
-        ...(await heldAmounts(values, table, baseCurrency)),
-        pending: entry.pending === true,
-        status: entry.pending ? 'draft' : writeAs,
-        source: 'provider',
-        externalId: entry.externalId,
+    for (const entry of incoming) {
+      if (!resolved.has(entry.accountExternalId)) {
+        resolved.set(
+          entry.accountExternalId,
+          await accountForExternal(connectionId, entry.accountExternalId),
+        );
+      }
+
+      const accountId = resolved.get(entry.accountExternalId) ?? null;
+
+      if (!accountId) {
+        outcome.unlinked += 1;
+        continue;
+      }
+
+      const settled = await settleHeld(
         connectionId,
-      })
-      .onConflictDoNothing()
-      .returning({ id: transactions.id });
+        entry,
+        table,
+        baseCurrency,
+      );
 
-    const kept = written[0]?.id;
-    if (kept) await setTransactionItems(kept, named ?? null);
+      if (settled) {
+        outcome.settled += 1;
+        continue;
+      }
 
-    if (written.length > 0) outcome.written += 1;
-    else outcome.skipped += 1;
-  }
+      const mine = await alreadyWritten(accountId, entry);
 
-  return outcome;
-};
+      if (mine) {
+        await db
+          .update(transactions)
+          .set({ externalId: entry.externalId, connectionId })
+          .where(eq(transactions.id, mine));
+
+        outcome.adopted += 1;
+        continue;
+      }
+
+      const kind =
+        entry.amount < 0 ? ('expense' as const) : ('income' as const);
+      const plain = entry.merchant ?? entry.description;
+      const named = plain ? safeName(plain) || null : null;
+      const itemId = named ? await resolveItem(named) : null;
+
+      const values = {
+        type: kind,
+        amount: entry.amount,
+        currency: entry.currency,
+        occurredAt: entry.occurredAt,
+        accountId,
+        counterAccountId: null,
+        categoryId: await categoryFor(itemId, entry, kind),
+        note: entry.comment ?? null,
+        counted: true,
+        rate: chargedRate(entry),
+        baseRate: null,
+        received: null,
+      };
+
+      const written = await db
+        .insert(transactions)
+        .values({
+          id: newId(),
+          ...values,
+          ...(await heldAmounts(values, table, baseCurrency)),
+          pending: entry.pending === true,
+          status: entry.pending ? 'draft' : writeAs,
+          source: 'provider',
+          externalId: entry.externalId,
+          connectionId,
+        })
+        .onConflictDoNothing()
+        .returning({ id: transactions.id });
+
+      const kept = written[0]?.id;
+      if (kept) await setTransactionItems(kept, named ?? null);
+
+      if (written.length > 0) outcome.written += 1;
+      else outcome.skipped += 1;
+    }
+
+    return outcome;
+  });

@@ -18,6 +18,7 @@ import {
   categories,
   connections,
   db,
+  inOneCommit,
   recurrences,
   transactions,
   type NewTransaction,
@@ -42,21 +43,38 @@ import {
 import { rateBetween, type RateTable } from '@/features/rates/domain/api';
 import { rateResolver } from '@/features/transactions/domain/rate-fields';
 
-export const heldAmounts = async (
-  values: TransactionValues,
-  table: RateTable | null,
-  baseCurrency: string,
-): Promise<FrozenMoney> => {
-  const ids = [values.accountId, values.counterAccountId].filter(
-    (id): id is string => Boolean(id),
-  );
+const accountCurrencies = async (
+  ids: readonly (string | null)[],
+): Promise<ReadonlyMap<string, string>> => {
+  const wanted = [...new Set(ids.filter((id): id is string => Boolean(id)))];
+  if (wanted.length === 0) return new Map();
 
   const held = await db
     .select({ id: accounts.id, currency: accounts.currency })
     .from(accounts)
-    .where(inArray(accounts.id, ids));
+    .where(inArray(accounts.id, wanted));
 
-  const currencyOf = new Map(held.map((row) => [row.id, row.currency]));
+  return new Map(held.map((row) => [row.id, row.currency]));
+};
+
+export const heldAmounts = async (
+  values: TransactionValues,
+  table: RateTable | null,
+  baseCurrency: string,
+): Promise<FrozenMoney> =>
+  amountsHeld(
+    values,
+    await accountCurrencies([values.accountId, values.counterAccountId]),
+    table,
+    baseCurrency,
+  );
+
+const amountsHeld = (
+  values: TransactionValues,
+  currencyOf: ReadonlyMap<string, string>,
+  table: RateTable | null,
+  baseCurrency: string,
+): FrozenMoney => {
   const own = currencyOf.get(values.accountId) ?? values.currency;
 
   return frozenMoney({
@@ -261,31 +279,32 @@ export const createTransaction = async (
   baseCurrency: string,
   status: TransactionStatus = 'accepted',
   source: TransactionSource = 'manual',
-): Promise<string> => {
-  const id = newId();
+): Promise<string> =>
+  inOneCommit(async () => {
+    const id = newId();
 
-  const row: NewTransaction = {
-    id,
-    type: values.type,
-    amount: values.amount,
-    ...(await heldAmounts(values, table, baseCurrency)),
-    currency: values.currency,
-    occurredAt: values.occurredAt,
-    accountId: values.accountId,
-    counterAccountId: values.counterAccountId,
-    categoryId: values.categoryId,
-    note: values.note,
-    counted: values.counted,
-    status,
-    source,
-    transferGroupId: values.type === 'transfer' ? newId() : null,
-  };
+    const row: NewTransaction = {
+      id,
+      type: values.type,
+      amount: values.amount,
+      ...(await heldAmounts(values, table, baseCurrency)),
+      currency: values.currency,
+      occurredAt: values.occurredAt,
+      accountId: values.accountId,
+      counterAccountId: values.counterAccountId,
+      categoryId: values.categoryId,
+      note: values.note,
+      counted: values.counted,
+      status,
+      source,
+      transferGroupId: values.type === 'transfer' ? newId() : null,
+    };
 
-  await db.insert(transactions).values(row);
-  await setTransactionItems(id, itemsLine, values.itemPrices);
+    await db.insert(transactions).values(row);
+    await setTransactionItems(id, itemsLine, values.itemPrices);
 
-  return id;
-};
+    return id;
+  });
 
 export const duplicateTransaction = async (
   id: string,
@@ -331,16 +350,21 @@ export interface SplitRow {
   income: boolean;
 }
 
-export const createSplitTransaction = async (
+const writeSplit = async (
   values: TransactionValues,
   itemsLine: string | null,
   parts: readonly SplitRow[],
   table: RateTable | null,
   baseCurrency: string,
-  status: TransactionStatus = 'accepted',
+  status: TransactionStatus,
   group?: string,
 ): Promise<string> => {
   const splitGroupId = group ?? newId();
+  const currencyOf = await accountCurrencies([
+    values.counterAccountId,
+    values.accountId,
+    ...parts.map((part) => part.accountId),
+  ]);
 
   const rows: NewTransaction[] = [];
   for (const part of parts) {
@@ -352,11 +376,12 @@ export const createSplitTransaction = async (
       id: newId(),
       type: part.income ? 'income' : 'expense',
       amount,
-      ...(await heldAmounts(
+      ...amountsHeld(
         { ...values, amount, accountId },
+        currencyOf,
         table,
         baseCurrency,
-      )),
+      ),
       currency: values.currency,
       occurredAt: values.occurredAt,
       accountId,
@@ -380,6 +405,18 @@ export const createSplitTransaction = async (
 
   return splitGroupId;
 };
+
+export const createSplitTransaction = (
+  values: TransactionValues,
+  itemsLine: string | null,
+  parts: readonly SplitRow[],
+  table: RateTable | null,
+  baseCurrency: string,
+  status: TransactionStatus = 'accepted',
+): Promise<string> =>
+  inOneCommit(() =>
+    writeSplit(values, itemsLine, parts, table, baseCurrency, status),
+  );
 
 export const splitGroupQuery = (groupId: string) =>
   db
@@ -411,19 +448,20 @@ export const replaceSplitTransaction = async (
   table: RateTable | null,
   baseCurrency: string,
   status: TransactionStatus = 'accepted',
-): Promise<string> => {
-  await db.delete(transactions).where(eq(transactions.splitGroupId, groupId));
+): Promise<string> =>
+  inOneCommit(async () => {
+    await db.delete(transactions).where(eq(transactions.splitGroupId, groupId));
 
-  return createSplitTransaction(
-    values,
-    itemsLine,
-    parts,
-    table,
-    baseCurrency,
-    status,
-    groupId,
-  );
-};
+    return writeSplit(
+      values,
+      itemsLine,
+      parts,
+      table,
+      baseCurrency,
+      status,
+      groupId,
+    );
+  });
 
 export const splitIntoGroup = async (
   id: string,
@@ -432,11 +470,19 @@ export const splitIntoGroup = async (
   parts: readonly SplitRow[],
   table: RateTable | null,
   baseCurrency: string,
-): Promise<string> => {
-  await db.delete(transactions).where(eq(transactions.id, id));
+): Promise<string> =>
+  inOneCommit(async () => {
+    await db.delete(transactions).where(eq(transactions.id, id));
 
-  return createSplitTransaction(values, itemsLine, parts, table, baseCurrency);
-};
+    return writeSplit(
+      values,
+      itemsLine,
+      parts,
+      table,
+      baseCurrency,
+      'accepted',
+    );
+  });
 
 export const updateTransaction = async (
   id: string,
@@ -445,26 +491,27 @@ export const updateTransaction = async (
   table: RateTable | null,
   baseCurrency: string,
   status: TransactionStatus = 'accepted',
-): Promise<void> => {
-  await db
-    .update(transactions)
-    .set({
-      type: values.type,
-      amount: values.amount,
-      ...(await heldAmounts(values, table, baseCurrency)),
-      currency: values.currency,
-      occurredAt: values.occurredAt,
-      accountId: values.accountId,
-      counterAccountId: values.counterAccountId,
-      categoryId: values.categoryId,
-      note: values.note,
-      counted: values.counted,
-      status,
-    })
-    .where(eq(transactions.id, id));
+): Promise<void> =>
+  inOneCommit(async () => {
+    await db
+      .update(transactions)
+      .set({
+        type: values.type,
+        amount: values.amount,
+        ...(await heldAmounts(values, table, baseCurrency)),
+        currency: values.currency,
+        occurredAt: values.occurredAt,
+        accountId: values.accountId,
+        counterAccountId: values.counterAccountId,
+        categoryId: values.categoryId,
+        note: values.note,
+        counted: values.counted,
+        status,
+      })
+      .where(eq(transactions.id, id));
 
-  await setTransactionItems(id, itemsLine, values.itemPrices);
-};
+    await setTransactionItems(id, itemsLine, values.itemPrices);
+  });
 
 export const deleteTransaction = async (id: string): Promise<void> => {
   await db.delete(transactions).where(eq(transactions.id, id));

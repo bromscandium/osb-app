@@ -15,6 +15,7 @@ import {
   openLedger,
 } from '@/lib/db/client';
 import { ensureLookupData } from '@/lib/db/repositories/defaults';
+import { refreshSettingsMirror } from '@/lib/db/repositories/settings';
 import { erasableTables } from '@/lib/db/tables';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
 import migrations from '../../../../drizzle/migrations';
@@ -99,6 +100,7 @@ export const restoreBackup = async (picked: File): Promise<void> => {
   await step('reopen', openLedger);
   await step('migrate', () => migrate(db, migrations));
   await step('arm', armLedger);
+  await step('mirror', refreshSettingsMirror);
 };
 
 export const reloadAfterRestore = (): boolean => {
@@ -143,4 +145,5 @@ export const eraseEverything = async (): Promise<void> => {
   await clearAttempts();
   await wipeKeys();
   await ensureLookupData();
+  await refreshSettingsMirror();
 };

@@ -43,8 +43,8 @@ export const useRangeRows = (
   );
 
   useEffect(() => {
-    const stop = onTableChange((table) => {
-      if (LEDGER.includes(table)) forgetRanges();
+    const stop = onTableChange((tables) => {
+      if (LEDGER.some((table) => tables.has(table))) forgetRanges();
     });
 
     return stop;

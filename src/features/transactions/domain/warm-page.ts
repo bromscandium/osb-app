@@ -34,8 +34,8 @@ export const warmFirstPage = async (): Promise<void> => {
       limit: WARM_ROWS,
     });
 
-    stop = onTableChange((table) => {
-      if (WATCHED.includes(table)) forget();
+    stop = onTableChange((tables) => {
+      if (WATCHED.some((table) => tables.has(table))) forget();
     });
   } catch {
     forget();

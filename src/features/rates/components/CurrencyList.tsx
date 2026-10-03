@@ -48,10 +48,6 @@ export const CurrencyList = ({
       data={rows.slice(0, shown)}
       contentContainerStyle={rows.length === 0 ? { flexGrow: 1 } : undefined}
       keyExtractor={(item) => item.code}
-      initialNumToRender={12}
-      maxToRenderPerBatch={12}
-      windowSize={7}
-      removeClippedSubviews
       onEndReachedThreshold={0.4}
       onEndReached={showMore}
       ListFooterComponent={<ListFooterLoader visible={rows.length > shown} />}

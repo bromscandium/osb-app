@@ -9,6 +9,7 @@
   ],
   "ignoreDependencies": [
     "@expo/ngrok",
+    "babel-plugin-react-compiler",
     "babel-plugin-transform-remove-console",
     "expo-updates",
     "react-native-pager-view",

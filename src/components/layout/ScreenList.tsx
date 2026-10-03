@@ -1,40 +1,107 @@
-import { FlatList, SectionList } from 'react-native';
+import { FlashList, type FlashListProps } from '@shopify/flash-list';
+import { useMemo, type ReactElement } from 'react';
 
 import { useFloatingChrome } from '@/components/layout/FloatingChrome';
 import { SPACE } from '@/config/spacing';
 
-type FlatProps<Item> = React.ComponentProps<typeof FlatList<Item>>;
-type SectionProps<Item, Section> = React.ComponentProps<
-  typeof SectionList<Item, Section>
->;
-
 const inset = { paddingHorizontal: SPACE.screenX };
 
-export const ScreenList = <Item,>(props: FlatProps<Item>) => {
+export const ScreenList = <Item,>(props: FlashListProps<Item>) => {
   const chrome = useFloatingChrome();
 
   return (
-    <FlatList
+    <FlashList
       showsVerticalScrollIndicator={false}
       {...props}
-      style={[{ marginBottom: chrome }, props.style]}
-      contentContainerStyle={[inset, props.contentContainerStyle]}
+      style={{ marginBottom: chrome, ...props.style }}
+      contentContainerStyle={{ ...inset, ...props.contentContainerStyle }}
     />
   );
 };
 
-export const ScreenSectionList = <Item, Section>(
-  props: SectionProps<Item, Section>,
+type SectionShape<Item> = { readonly data: readonly Item[] };
+
+type Entry<Item, Section> =
+  | { kind: 'header'; section: Section; sectionIndex: number }
+  | { kind: 'row'; item: Item; index: number; section: Section };
+
+type SectionItem<Section> =
+  Section extends SectionShape<infer Item> ? Item : never;
+
+type SectionListProps<
+  Section extends SectionShape<unknown>,
+  Item = SectionItem<Section>,
+> = Omit<
+  FlashListProps<Entry<Item, Section>>,
+  'data' | 'renderItem' | 'keyExtractor' | 'getItemType' | 'stickyHeaderIndices'
+> & {
+  sections: readonly Section[];
+  renderItem: (info: {
+    item: Item;
+    index: number;
+    section: Section;
+  }) => ReactElement | null;
+  renderSectionHeader?: (info: { section: Section }) => ReactElement | null;
+  keyExtractor: (item: Item, index: number) => string;
+  stickySectionHeadersEnabled?: boolean;
+};
+
+const flatten = <Item, Section extends SectionShape<Item>>(
+  sections: readonly Section[],
 ) => {
-  const chrome = useFloatingChrome();
+  const entries: Entry<Item, Section>[] = [];
+  const headers: number[] = [];
+
+  sections.forEach((section, sectionIndex) => {
+    headers.push(entries.length);
+    entries.push({ kind: 'header', section, sectionIndex });
+    section.data.forEach((item, index) => {
+      entries.push({ kind: 'row', item, index, section });
+    });
+  });
+
+  return { entries, headers };
+};
+
+export const ScreenSectionList = <Section extends SectionShape<unknown>>({
+  sections,
+  renderItem,
+  renderSectionHeader,
+  keyExtractor,
+  stickySectionHeadersEnabled = true,
+  ...rest
+}: SectionListProps<Section>) => {
+  type Item = SectionItem<Section>;
+  const { entries, headers } = useMemo(
+    () =>
+      flatten<Item, Section & SectionShape<Item>>(
+        sections as readonly (Section & SectionShape<Item>)[],
+      ),
+    [sections],
+  );
 
   return (
-    <SectionList
-      showsVerticalScrollIndicator={false}
-      stickySectionHeadersEnabled
-      {...props}
-      style={[{ marginBottom: chrome }, props.style]}
-      contentContainerStyle={[inset, props.contentContainerStyle]}
+    <ScreenList<Entry<Item, Section>>
+      {...rest}
+      data={entries}
+      stickyHeaderIndices={
+        stickySectionHeadersEnabled && renderSectionHeader ? headers : undefined
+      }
+      getItemType={(entry) => entry.kind}
+      keyExtractor={(entry) =>
+        entry.kind === 'header'
+          ? `section:${String(entry.sectionIndex)}`
+          : keyExtractor(entry.item, entry.index)
+      }
+      renderItem={({ item: entry }) =>
+        entry.kind === 'header'
+          ? (renderSectionHeader?.({ section: entry.section }) ?? null)
+          : renderItem({
+              item: entry.item,
+              index: entry.index,
+              section: entry.section,
+            })
+      }
     />
   );
 };

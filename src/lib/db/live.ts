@@ -85,8 +85,8 @@ export const useLiveQuery = <T>(query: LiveQuery<T>): LiveResult<T | []> => {
     const stop =
       watched === null
         ? null
-        : onTableChange((table) => {
-            if (table === watched) schedule();
+        : onTableChange((tables) => {
+            if (tables.has(watched)) schedule();
           });
 
     return () => {

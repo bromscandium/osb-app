@@ -90,6 +90,17 @@ export const transactions = sqliteTable(
       table.status,
       table.occurredAt,
     ),
+    index('transactions_carried_idx').on(
+      table.status,
+      table.counted,
+      table.occurredAt,
+      table.type,
+      table.amount,
+      table.currency,
+      table.fxRate,
+      table.accountId,
+      table.counterAccountId,
+    ),
     index('transactions_account_idx').on(table.accountId),
     index('transactions_account_occurred_idx').on(
       table.accountId,

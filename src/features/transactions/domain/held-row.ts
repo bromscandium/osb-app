@@ -33,8 +33,8 @@ export const forgetRow = (): void => {
 const watch = (): void => {
   stop?.();
 
-  stop = onTableChange((table) => {
-    if (WATCHED.includes(table)) forgetRow();
+  stop = onTableChange((tables) => {
+    if (WATCHED.some((table) => tables.has(table))) forgetRow();
   });
 };
 

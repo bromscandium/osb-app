@@ -19,12 +19,13 @@ import { resolvePeriod } from './period';
 const SEARCHED = [categories.name, accounts.name, transactions.note];
 
 const boughtLike = (word: string): SQL =>
-  sql`exists (
-    select 1
+  sql`${transactions.id} in (
+    select line.transaction_id
     from ${transactionItems} as line
-    join ${items} as item on item.id = line.item_id
-    where line.transaction_id = ${transactions.id}
-      and lower(item.name) like ${`%${word}%`}
+    where line.item_id in (
+      select item.id from ${items} as item
+      where lower(item.name) like ${`%${word}%`}
+    )
   )`;
 
 const readsLike = (query: string): SQL[] =>

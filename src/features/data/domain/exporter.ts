@@ -6,8 +6,8 @@ import {
   accounts,
   categories,
   currencies,
-  DATABASE_NAME,
   db,
+  snapshotLedger,
   items,
   transactionItems,
   tags,
@@ -26,7 +26,6 @@ import {
   type ExportOutcome,
 } from './destination';
 import { nowIso } from '@/lib/time';
-import { sqliteDirectory } from './staging';
 
 const stamp = (): string => nowIso().slice(0, 19).replace(/[:T]/g, '-');
 
@@ -171,11 +170,10 @@ export const exportCsv = async (
 export const exportBackup = async (
   destination: ExportDestination,
 ): Promise<ExportOutcome> => {
-  const source = new File(sqliteDirectory(), DATABASE_NAME);
   const target = new File(Paths.cache, `osb-${stamp()}.osb`);
 
   if (target.exists) target.delete();
-  await source.copy(target);
+  await snapshotLedger(target.uri);
 
   return deliver(target, 'application/octet-stream', destination);
 };

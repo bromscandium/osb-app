@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLiveData } from '@/hooks/useLiveData';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Keyboard, Pressable, ScrollView, View } from 'react-native';
@@ -92,6 +92,7 @@ export const ChatPanel = () => {
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const theme = useTheme();
   const square = useSquare();
+  const focused = useIsFocused();
 
   const { data: accounts } = useLiveData(
     () => accountListQuery(),
@@ -104,6 +105,8 @@ export const ChatPanel = () => {
   const { data: rows } = useLiveData(
     () => transactionSummaryQuery(LEDGER_DEPTH),
     ['transactions', 'accounts', 'categories', 'items', 'transaction_items'],
+    [],
+    focused,
   );
   const { data: budgets } = useLiveData(
     () => budgetListQuery(),

@@ -235,10 +235,12 @@
         }
       ],
       "expo-background-task",
-      "expo-audio"
+      "expo-audio",
+      "expo-image"
     ],
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true,
+      "reactCompiler": true
     },
     "description": "Open source personal finance tracker. Local-first SQLite, real bank APIs instead of notification parsing, voice entry and bring-your-own-key AI.",
     "primaryColor": "#0A0A0A",

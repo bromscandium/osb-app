@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
+import { readMirrored } from '@/lib/db/settings-mirror';
 
 const KEYS = {
   suggestItems: 'transactions.suggestItems',
@@ -51,8 +52,16 @@ const asBoolean = (stored: string | null, fallback: boolean): boolean =>
 
 const NAMES = Object.keys(KEYS) as TransactionPref[];
 
+const prefsFrom = (stored: readonly (string | null)[]) =>
+  Object.fromEntries(
+    NAMES.map((name, at) => [
+      name,
+      asBoolean(stored[at] ?? null, DEFAULTS[name]),
+    ]),
+  ) as Record<TransactionPref, boolean>;
+
 export const useTransactionPrefs = create<TransactionPrefsState>((set) => ({
-  ...DEFAULTS,
+  ...prefsFrom(NAMES.map((name) => readMirrored(KEYS[name]))),
   hydrated: false,
 
   hydrate: async () => {
@@ -60,14 +69,7 @@ export const useTransactionPrefs = create<TransactionPrefsState>((set) => ({
       NAMES.map((name) => readSetting(KEYS[name])),
     );
 
-    const held = Object.fromEntries(
-      NAMES.map((name, at) => [
-        name,
-        asBoolean(stored[at] ?? null, DEFAULTS[name]),
-      ]),
-    ) as Record<TransactionPref, boolean>;
-
-    set({ ...held, hydrated: true });
+    set({ ...prefsFrom(stored), hydrated: true });
   },
 
   set: async (key, value) => {

@@ -1,4 +1,4 @@
-export type TableListener = (table: string) => void;
+export type TableListener = (tables: ReadonlySet<string>) => void;
 
 const listeners = new Set<TableListener>();
 const pending = new Set<string>();
@@ -9,14 +9,10 @@ let held = 0;
 const flush = (): void => {
   scheduled = false;
 
-  const tables = [...pending];
+  const tables: ReadonlySet<string> = new Set(pending);
   pending.clear();
 
-  const heard = [...listeners];
-
-  for (const table of tables) {
-    for (const listener of heard) listener(table);
-  }
+  for (const listener of [...listeners]) listener(tables);
 };
 
 const raise = (): void => {

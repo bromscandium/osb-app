@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm';
 import {
   index,
   integer,
@@ -22,7 +23,10 @@ export const items = sqliteTable(
     ),
     archived: boolean('archived'),
   },
-  (table) => [uniqueIndex('items_name_unique').on(table.name)],
+  (table) => [
+    uniqueIndex('items_name_unique').on(table.name),
+    index('items_lower_name_idx').on(sql`lower(${table.name})`),
+  ],
 );
 
 export const transactionItems = sqliteTable(
