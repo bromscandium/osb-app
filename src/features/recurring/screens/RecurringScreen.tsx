@@ -1,4 +1,5 @@
 import { useLiveQuery } from '@/lib/db/live';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -46,6 +47,7 @@ const emptyDraft = (): RecurrenceDraft => ({
 });
 
 const RecurringScreen = () => {
+  const bottomSpace = useBottomSpace() ?? 0;
   const { t, i18n } = useTranslation();
   const toast = useToast();
 
@@ -91,6 +93,7 @@ const RecurringScreen = () => {
       ) : (
         <ScreenList
           data={rows}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => {
             const template = item.template as RecurrenceTemplate;

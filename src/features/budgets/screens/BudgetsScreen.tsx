@@ -1,4 +1,5 @@
 import { useLiveQuery } from '@/lib/db/live';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -42,6 +43,7 @@ const emptyDraft = (currency: string): BudgetDraft => ({
 });
 
 const BudgetsScreen = () => {
+  const bottomSpace = useBottomSpace() ?? 0;
   const { t, i18n } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
@@ -118,6 +120,7 @@ const BudgetsScreen = () => {
       ) : (
         <ScreenList
           data={shown}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <BudgetRow

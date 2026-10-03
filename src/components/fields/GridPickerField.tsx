@@ -1,6 +1,7 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useSquare } from '@/hooks/useSquare';
 
 import type { OptionSection } from '@/components/choice/OptionList';
 import { PickerSheet } from '@/components/choice/PickerSheet';
@@ -21,6 +22,7 @@ interface Props<T extends string> {
   createLabel?: string;
   fallbackIcon: IconName;
   compact?: boolean;
+  bare?: boolean;
   onCreate?: () => void;
 }
 
@@ -35,8 +37,10 @@ export const GridPickerField = <T extends string>({
   createLabel,
   fallbackIcon,
   compact = false,
+  bare = false,
   onCreate,
 }: Props<T>) => {
+  const square = useSquare();
   const theme = useTheme();
   const [open, setOpen] = useState(false);
 
@@ -100,13 +104,14 @@ export const GridPickerField = <T extends string>({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
+      {bare ? null : <Text variant="label">{label}</Text>}
 
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={() => setOpen(true)}
-        className="h-11 flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
+        style={{ height: square(52).height }}
+        className="flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <Text className="flex-1" tone={selected ? 'default' : 'muted'}>
           {selected?.label ?? placeholder}

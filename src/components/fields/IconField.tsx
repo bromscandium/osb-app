@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { readableIconName, type IconName } from '@/components/icons/names';
+import { Loader } from '@/components/feedback/Loader';
 import { Overlay } from '@/components/overlays/Overlay';
+import { useSquare } from '@/hooks/useSquare';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SearchInput } from '@/components/choice/SearchInput';
 import { groupedIcons, ungrouped } from '@/components/icons/groups';
@@ -66,6 +68,24 @@ export const IconField = ({
 
   const [group, setGroup] = useState(groups[0]?.id ?? '');
   const [room, setRoom] = useState(0);
+  const [drawn, setDrawn] = useState('');
+  const square = useSquare();
+
+  const showing = `${String(open)}|${group}|${settled}`;
+
+  useEffect(() => {
+    if (!open) return;
+
+    let outer = 0;
+    const inner = requestAnimationFrame(() => {
+      outer = requestAnimationFrame(() => setDrawn(showing));
+    });
+
+    return () => {
+      cancelAnimationFrame(inner);
+      cancelAnimationFrame(outer);
+    };
+  }, [open, showing]);
 
   const cell =
     room > 0 ? (room - CELL_GAP * (COLUMNS - 1)) / COLUMNS : undefined;
@@ -89,7 +109,8 @@ export const IconField = ({
           setQuery('');
           setOpen(true);
         }}
-        className="h-11 flex-row items-center gap-3 rounded-lg border border-input bg-background px-3 active:opacity-70"
+        style={{ height: square(52).height }}
+        className="flex-row items-center gap-3 rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <View
           className="h-7 w-7 items-center justify-center rounded-full"
@@ -155,7 +176,11 @@ export const IconField = ({
           style={{ height: ICON_LIST_HEIGHT }}
           onLayout={(event) => setRoom(event.nativeEvent.layout.width)}
         >
-          {cell === undefined ? null : (
+          {cell === undefined ? null : drawn !== showing ? (
+            <View className="flex-1 items-center justify-center">
+              <Loader />
+            </View>
+          ) : (
             <FlatList
               data={[...matching]}
               keyExtractor={(name) => name}

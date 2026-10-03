@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
@@ -44,6 +45,7 @@ const CARD_PADDING = 16;
 const RAIL_BORDER = 1;
 
 const ReportsScreen = () => {
+  const bottomSpace = useBottomSpace() ?? 0;
   const { t, i18n } = useTranslation();
   const locale = i18n.language;
 
@@ -226,7 +228,11 @@ const ReportsScreen = () => {
         ) : (
           <TabPager index={Math.max(0, reportOrder.indexOf(tab))}>
             {reportOrder.map((key) => (
-              <ScrollArea key={key} contentContainerClassName={LAYOUT.screen}>
+              <ScrollArea
+                key={key}
+                contentContainerClassName={LAYOUT.screen}
+                contentContainerStyle={{ paddingBottom: bottomSpace }}
+              >
                 {panels[key]}
               </ScrollArea>
             ))}

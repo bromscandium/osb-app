@@ -141,6 +141,7 @@ export const AccountForm = ({
 
           <GridPickerField
             label={t('accounts.type')}
+            bare
             placeholder={t('accounts.type')}
             sections={typeSections}
             value={typeId}

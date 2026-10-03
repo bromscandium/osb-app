@@ -138,11 +138,12 @@ export const Overlay = ({
             <Animated.View style={contentStyle} className="w-full">
               <Animated.View
                 style={{ maxHeight: room, marginBottom: keyboard }}
-                className="w-full"
+                className="w-full overflow-hidden"
               >
                 <Pressable
                   onPress={(event) => event.stopPropagation()}
                   style={{
+                    flexShrink: 1,
                     paddingBottom:
                       anchor === 'bottom'
                         ? insets.bottom + SPACE.section

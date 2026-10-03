@@ -13,6 +13,7 @@ import { TransactionAmount } from '@/features/transactions/components/Transactio
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
 import { DraftChip } from '@/features/transactions/components/DraftChip';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { Screen } from '@/components/layout/Screen';
 import { FolderBar } from '@/components/navigation/FolderBar';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
@@ -49,6 +50,7 @@ const TransactionsScreen = () => {
   const locale = i18n.language;
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const theme = useTheme();
+  const bottomSpace = useBottomSpace() ?? 0;
   const { syncing, sync } = useManualSweep();
 
   const filter = useFilterStore((state) => state.filter);
@@ -274,6 +276,7 @@ const TransactionsScreen = () => {
           ListFooterComponent={
             <ListFooterLoader visible={total > visible.length} />
           }
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
           renderSectionHeader={({ section }) => {

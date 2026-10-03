@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useSquare } from '@/hooks/useSquare';
 
 import { MonthGrid } from '@/features/calendar/components/MonthGrid';
 import { MonthPicker } from '@/features/calendar/components/MonthPicker';
@@ -30,6 +31,7 @@ export const CalendarField = ({
   closeLabel,
   onChange,
 }: Props) => {
+  const square = useSquare();
   const selected = useMemo(() => new Date(value), [value]);
 
   const [open, setOpen] = useState(false);
@@ -51,7 +53,8 @@ export const CalendarField = ({
           setMonth(startOfMonth(selected));
           setOpen(true);
         }}
-        className="h-11 flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
+        style={{ height: square(52).height }}
+        className="flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <Text className="flex-1" numberOfLines={1}>
           {new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(

@@ -2,6 +2,7 @@ import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import Plus from 'lucide-react-native/icons/plus';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import { useSquare } from '@/hooks/useSquare';
 
 import {
   OptionList,
@@ -39,6 +40,7 @@ export const PickerField = <T extends string>({
   createLabel,
   onCreate,
 }: Props<T>) => {
+  const square = useSquare();
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -64,7 +66,8 @@ export const PickerField = <T extends string>({
           setQuery('');
           setOpen(true);
         }}
-        className="h-11 flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
+        style={{ height: square(52).height }}
+        className="flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <Text className="flex-1" tone={selected ? 'default' : 'muted'}>
           {selected?.label ?? placeholder}
@@ -107,7 +110,7 @@ export const PickerField = <T extends string>({
         </ScrollView>
 
         {searchPlaceholder ? (
-          <View className="border-t border-border pt-2">
+          <View className="pt-2">
             <SearchInput
               value={query}
               onChange={setQuery}
