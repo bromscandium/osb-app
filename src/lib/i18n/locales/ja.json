@@ -184,7 +184,8 @@
     "receiptUnread": "レシートを読み取れませんでした",
     "receiptShoot": "写真を撮る",
     "receiptPick": "写真を選ぶ",
-    "itemsTotal": "品目の合計"
+    "itemsTotal": "品目の合計",
+    "fee": "手数料"
   },
   "accounts": {
     "title": "口座",
@@ -303,7 +304,11 @@
     "spanCustom": "カスタム",
     "previousPeriod": "前の期間",
     "nextPeriod": "次の期間",
-    "timesBought_other": "{{count}} 回購入"
+    "timesBought_other": "{{count}} 回購入",
+    "tabFees": "手数料",
+    "feesTotal": "期間の手数料",
+    "feesByAccount": "口座別",
+    "feesByType": "種類別"
   },
   "categories": {
     "empty": "まだカテゴリがありません",
@@ -524,7 +529,8 @@
     "lightFrom": "開始",
     "lightTo": "終了",
     "reorder": "ドラッグして並べ替え",
-    "startNode": "最初の画面"
+    "startNode": "最初の画面",
+    "reportPanels": "レポートパネル"
   },
   "ai": {
     "view": {

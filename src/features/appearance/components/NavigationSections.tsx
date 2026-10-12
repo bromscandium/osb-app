@@ -5,6 +5,9 @@ import { OptionList } from '@/components/choice/OptionList';
 import { Section } from '@/components/rows/Section';
 import { startNodes, useNavigationStore } from '@/store/navigation';
 import type { TranslationKey } from '@/lib/i18n/keys';
+import { canHide, canShow, TAB_DEFINITIONS } from '@/config/tab-config';
+import { reportTabList, shownTabs } from '@/features/reports/domain/tabs';
+import { asIconName } from '@/components/icons/names';
 import { TabSettings } from './TabSettings';
 
 const START_LABELS: Record<string, TranslationKey> = {
@@ -15,8 +18,15 @@ const START_LABELS: Record<string, TranslationKey> = {
 export const NavigationSections = () => {
   const { t } = useTranslation();
 
-  const { visibleTabs, setVisibleTabs, startNode, setStartNode } =
-    useNavigationStore();
+  const {
+    visibleTabs,
+    setVisibleTabs,
+    startNode,
+    setStartNode,
+    reportOrder,
+    hiddenReports,
+    setReportPanels,
+  } = useNavigationStore();
 
   return (
     <>
@@ -34,8 +44,31 @@ export const NavigationSections = () => {
       <Section title={t('appearance.tabs')}>
         <View className="pt-1">
           <TabSettings
+            entries={TAB_DEFINITIONS.map((tab) => ({
+              name: tab.name,
+              label: t(tab.labelKey),
+              icon: tab.icon,
+            }))}
             visible={visibleTabs}
             onChange={(tabs) => void setVisibleTabs(tabs)}
+            canHide={canHide}
+            canShow={canShow}
+          />
+        </View>
+      </Section>
+
+      <Section title={t('appearance.reportPanels')}>
+        <View className="pt-1">
+          <TabSettings
+            entries={reportTabList.map((tab) => ({
+              name: tab.key,
+              label: t(tab.titleKey),
+              icon: asIconName(tab.icon) ?? 'LayoutDashboard',
+            }))}
+            visible={shownTabs(reportOrder, hiddenReports)}
+            onChange={(panels) => void setReportPanels(panels)}
+            canHide={(_name, shown) => shown.length > 1}
+            canShow={() => true}
           />
         </View>
       </Section>

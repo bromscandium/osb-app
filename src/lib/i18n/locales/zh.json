@@ -184,7 +184,8 @@
     "receiptUnread": "无法读取小票",
     "receiptShoot": "拍照",
     "receiptPick": "选择照片",
-    "itemsTotal": "项目合计"
+    "itemsTotal": "项目合计",
+    "fee": "手续费"
   },
   "accounts": {
     "title": "账户",
@@ -303,7 +304,11 @@
     "spanCustom": "自定义",
     "previousPeriod": "上一期",
     "nextPeriod": "下一期",
-    "timesBought_other": "购买 {{count}} 次"
+    "timesBought_other": "购买 {{count}} 次",
+    "tabFees": "手续费",
+    "feesTotal": "本期手续费",
+    "feesByAccount": "按账户",
+    "feesByType": "按类型"
   },
   "categories": {
     "empty": "还没有分类",
@@ -524,7 +529,8 @@
     "lightFrom": "开始",
     "lightTo": "结束",
     "reorder": "拖动以重新排序",
-    "startNode": "启动页面"
+    "startNode": "启动页面",
+    "reportPanels": "报表面板"
   },
   "ai": {
     "view": {

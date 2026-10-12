@@ -241,6 +241,8 @@ const settleHeld = async (
     rate: chargedRate(entry),
     baseRate: null,
     received: null,
+    fee: entry.fee ?? null,
+    feeCurrency: null,
   };
 
   await db
@@ -416,6 +418,8 @@ export const recordExternal = async (
         rate: chargedRate(entry),
         baseRate: null,
         received: null,
+        fee: entry.fee ?? null,
+        feeCurrency: null,
       };
 
       const written = await db

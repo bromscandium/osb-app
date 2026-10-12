@@ -5,6 +5,7 @@ import type { AccountGroup } from '@/lib/db/schema/account-types';
 import type { IconName } from '@/components/icons/names';
 import { toMicros } from '@/lib/money';
 import { newId } from '@/lib/id';
+import { ACCOUNT_MOVEMENT, COUNTER_MOVEMENT } from '@/lib/db/ledger-sql';
 
 export const accountListQuery = () =>
   db
@@ -22,14 +23,8 @@ export const accountListQuery = () =>
       typeName: accountTypes.name,
       typeIcon: accountTypes.icon,
       group: accountTypes.group,
-      movement: sql<number>`coalesce((
-      select sum(t.account_amount) from transactions t
-      where t.account_id = ${accounts.id} and t.status = 'accepted'
-    ), 0)`,
-      counterMovement: sql<number>`coalesce((
-      select sum(t.counter_amount) from transactions t
-      where t.counter_account_id = ${accounts.id} and t.status = 'accepted'
-    ), 0)`,
+      movement: ACCOUNT_MOVEMENT,
+      counterMovement: COUNTER_MOVEMENT,
     })
     .from(accounts)
     .leftJoin(accountTypes, eq(accounts.typeId, accountTypes.id));

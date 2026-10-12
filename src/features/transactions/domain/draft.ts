@@ -19,6 +19,8 @@ export const draftSchema = z
     rate: z.number().positive().nullable(),
     baseRate: z.number().positive().nullable(),
     received: z.number().positive().nullable(),
+    fee: z.number().nonnegative().nullable(),
+    feeCurrency: z.string().length(3).nullable(),
   })
   .refine(
     (draft) => draft.type !== 'transfer' || draft.counterAccountId !== null,
@@ -45,6 +47,8 @@ export interface TransactionValues {
   rate: number | null;
   baseRate: number | null;
   received: Micros | null;
+  fee?: Micros | null;
+  feeCurrency?: string | null;
   itemPrices?: readonly (number | null)[];
 }
 
@@ -78,6 +82,14 @@ export const toTransactionValues = (
   received:
     draft.type === 'transfer' && draft.received !== null
       ? toMicros(Math.abs(draft.received))
+      : null,
+  fee:
+    draft.fee !== null && draft.fee !== 0
+      ? toMicros(Math.abs(draft.fee))
+      : null,
+  feeCurrency:
+    draft.fee !== null && draft.fee !== 0
+      ? (draft.feeCurrency ?? draft.currency)
       : null,
 });
 

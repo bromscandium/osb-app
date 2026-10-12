@@ -138,6 +138,7 @@ const TabsLayout = () => {
       <View className="flex-1">
         <TopTabs
           tabBarPosition="top"
+          backBehavior="none"
           tabBar={(props: MaterialTopTabBarProps) => (
             <Chrome folders={folders} onHeight={setTop} {...props} />
           )}

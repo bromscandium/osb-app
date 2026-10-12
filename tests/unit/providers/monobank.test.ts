@@ -298,3 +298,51 @@ describe('what a statement line carries beyond the amount', () => {
     expect(readStatement([spend], 'acc-1', 'UAH')[0]?.pending).toBeUndefined();
   });
 });
+
+describe('a monobank commission', () => {
+  const withdrawal = {
+    id: 'op-2',
+    time: 1786000000,
+    description: 'ATM',
+    amount: -10100,
+    operationAmount: -10000,
+    currencyCode: 980,
+    commissionRate: 100,
+  };
+
+  it('becomes the fee and leaves the amount without it', () => {
+    const [row] = readStatement([withdrawal], 'acc-1', 'UAH');
+
+    expect(fromMicros(row?.fee ?? fromMinorUnits(0, 'UAH'))).toBe(1);
+    expect(fromMicros(row?.amount ?? fromMinorUnits(0, 'UAH'))).toBe(-100);
+  });
+
+  it('keeps the account side net of the fee when spent abroad', () => {
+    const [row] = readStatement(
+      [
+        {
+          ...withdrawal,
+          amount: -22515,
+          operationAmount: -500,
+          currencyCode: 840,
+        },
+      ],
+      'acc-1',
+      'UAH',
+    );
+
+    expect(row?.currency).toBe('USD');
+    expect(Number(row?.accountAmount)).toBe(-224150000);
+    expect(Number(row?.fee)).toBe(1000000);
+  });
+
+  it('adds no fee when the bank charged none', () => {
+    const [row] = readStatement(
+      [{ ...withdrawal, commissionRate: 0 }],
+      'acc-1',
+      'UAH',
+    );
+
+    expect(row?.fee).toBeUndefined();
+  });
+});

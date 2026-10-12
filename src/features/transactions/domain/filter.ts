@@ -44,6 +44,9 @@ export interface SearchableRow extends TransactionRow {
   tagIds?: string[];
   status?: TransactionStatus;
   splitGroupId?: string | null;
+  fee?: number | null;
+  feeCurrency?: string | null;
+  feeFxRate?: number | null;
 }
 
 const normalise = (value: string): string =>

@@ -19,6 +19,25 @@ export const baseAmount = (row: ConvertibleAmount, base: string): Micros => {
   return microsFromRaw(Math.round(row.amount * rate));
 };
 
+export interface FeeAmount {
+  fee?: number | null;
+  feeCurrency?: string | null;
+  feeFxRate?: number | null;
+}
+
+export const feeInBase = (row: FeeAmount, base: string): Micros => {
+  if (row.fee == null || row.fee === 0) return microsFromRaw(0);
+
+  return baseAmount(
+    {
+      amount: Math.abs(row.fee),
+      currency: row.feeCurrency ?? base,
+      fxRate: row.feeFxRate ?? 1,
+    },
+    base,
+  );
+};
+
 export const totalInBase = (
   rows: readonly ConvertibleAmount[],
   base: string,

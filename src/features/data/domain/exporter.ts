@@ -97,6 +97,8 @@ export const buildBundle = async (): Promise<ExportBundle> => {
       amount: row.amount,
       currency: row.currency,
       fxRate: row.fxRate,
+      fee: row.fee,
+      feeCurrency: row.feeCurrency,
       occurredAt: row.occurredAt,
       accountId: row.accountId,
       counterAccountId: row.counterAccountId,
@@ -143,6 +145,8 @@ export const exportCsv = async (
         )
       )`,
       note: transactions.note,
+      fee: transactions.fee,
+      feeCurrency: transactions.feeCurrency,
     })
     .from(transactions)
     .leftJoin(accounts, eq(transactions.accountId, accounts.id))
@@ -158,6 +162,8 @@ export const exportCsv = async (
     category: row.categoryName ?? '',
     payee: row.itemsLine ?? '',
     note: row.note ?? '',
+    fee: row.fee,
+    feeCurrency: row.feeCurrency ?? '',
   }));
 
   const file = new File(Paths.cache, `osb-${stamp()}.csv`);

@@ -9,10 +9,7 @@ import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
 import { useSquare } from '@/hooks/useSquare';
-import {
-  colorForName,
-  isEntityColor,
-} from '@/features/appearance/domain/entity-colors';
+import { paintOf } from '@/features/appearance/domain/entity-colors';
 
 export interface TagOption {
   id: string;
@@ -30,9 +27,6 @@ interface Props {
   onChange: (ids: string[]) => void;
   onCreate: (name: string) => Promise<string>;
 }
-
-const paintOf = (tag: TagOption): string =>
-  isEntityColor(tag.color) ? tag.color : colorForName(tag.name);
 
 export const TagField = ({
   label,

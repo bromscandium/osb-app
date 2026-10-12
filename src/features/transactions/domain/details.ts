@@ -5,6 +5,7 @@ export interface DetailSource {
   ownAmount: string;
   baseAmount: string | null;
   received: string | null;
+  fee: string | null;
   rate: string | null;
   account: string | null;
   counterAccount: string | null;
@@ -35,6 +36,12 @@ export const rateLine = (
   return `1 ${left} = ${Number(shown.toFixed(MOST_RATE_DIGITS))} ${right}`;
 };
 
+export interface DetailChip {
+  key: string;
+  label: string;
+  color: string;
+}
+
 export interface DetailRow {
   id: string;
   label: TranslationKey;
@@ -43,6 +50,7 @@ export interface DetailRow {
   tint?: string;
   mark?: IconName;
   lead?: boolean;
+  chips?: readonly DetailChip[];
 }
 
 interface DetailSpec {
@@ -58,6 +66,7 @@ const SPECS: readonly DetailSpec[] = [
   { id: 'status', label: 'transactions.status', icon: 'Check' },
   { id: 'baseAmount', label: 'transactions.baseRate', icon: 'Globe' },
   { id: 'received', label: 'transactions.received', icon: 'ArrowDownLeft' },
+  { id: 'fee', label: 'transactions.fee', icon: 'Percent' },
   { id: 'rate', label: 'transactions.rate', icon: 'Repeat' },
   {
     id: 'counterAccount',

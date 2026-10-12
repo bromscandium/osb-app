@@ -11,27 +11,37 @@ import Reanimated, {
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { Icon } from '@/components/icons/Icon';
+import type { IconName } from '@/components/icons/names';
 import { Press } from '@/components/ui/Press';
 import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
-import {
-  canHide,
-  canShow,
-  moveTab,
-  TAB_DEFINITIONS,
-  toggleTab,
-} from '@/config/tab-config';
+import { moveTab } from '@/config/tab-config';
 import { useTheme } from '@/lib/theme';
 
+export interface TabEntry {
+  name: string;
+  label: string;
+  icon: IconName;
+}
+
 interface Props {
+  entries: readonly TabEntry[];
   visible: string[];
   onChange: (tabs: string[]) => void;
+  canHide: (name: string, visible: readonly string[]) => boolean;
+  canShow: (visible: readonly string[]) => boolean;
 }
 
 const ROW = 48;
 const HOLD_MS = 180;
 
-export const TabSettings = ({ visible, onChange }: Props) => {
+export const TabSettings = ({
+  entries,
+  visible,
+  onChange,
+  canHide,
+  canShow,
+}: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
 
@@ -63,9 +73,7 @@ export const TabSettings = ({ visible, onChange }: Props) => {
 
   const ordered = [
     ...live,
-    ...TAB_DEFINITIONS.map((tab) => tab.name).filter(
-      (name) => !live.includes(name),
-    ),
+    ...entries.map((tab) => tab.name).filter((name) => !live.includes(name)),
   ];
 
   const dragOf = (name: string, order: readonly string[]) =>
@@ -99,7 +107,7 @@ export const TabSettings = ({ visible, onChange }: Props) => {
   return (
     <View>
       {ordered.map((name) => {
-        const definition = TAB_DEFINITIONS.find((tab) => tab.name === name);
+        const definition = entries.find((tab) => tab.name === name);
         if (!definition) return null;
 
         const on = live.includes(name);
@@ -108,7 +116,7 @@ export const TabSettings = ({ visible, onChange }: Props) => {
         return (
           <TabRow
             key={name}
-            label={t(definition.labelKey)}
+            label={definition.label}
             icon={definition.icon}
             shown={on}
             dragging={held === name}
@@ -118,7 +126,11 @@ export const TabSettings = ({ visible, onChange }: Props) => {
             dragLabel={t('appearance.reorder')}
             checkable={switchEnabled}
             theme={theme}
-            onToggle={() => onChange(toggleTab(live, name))}
+            onToggle={() =>
+              onChange(
+                on ? live.filter((tab) => tab !== name) : [...live, name],
+              )
+            }
           />
         );
       })}
@@ -128,7 +140,7 @@ export const TabSettings = ({ visible, onChange }: Props) => {
 
 interface RowProps {
   label: string;
-  icon: Parameters<typeof Icon>[0]['name'];
+  icon: IconName;
   shown: boolean;
   dragging: boolean;
   lift: ReturnType<typeof useSharedValue<number>>;

@@ -190,7 +190,8 @@
     "receiptUnread": "Účtenku se nepodařilo přečíst",
     "receiptShoot": "Vyfotit",
     "receiptPick": "Vybrat fotku",
-    "itemsTotal": "Celkem za položky"
+    "itemsTotal": "Celkem za položky",
+    "fee": "Poplatek"
   },
   "accounts": {
     "title": "Účty",
@@ -315,7 +316,11 @@
     "timesBought_one": "koupeno {{count}}×",
     "timesBought_few": "koupeno {{count}}×",
     "timesBought_many": "koupeno {{count}}×",
-    "timesBought_other": "koupeno {{count}}×"
+    "timesBought_other": "koupeno {{count}}×",
+    "tabFees": "Poplatky",
+    "feesTotal": "Poplatky za období",
+    "feesByAccount": "Podle účtu",
+    "feesByType": "Podle typu"
   },
   "categories": {
     "empty": "Zatím žádné kategorie",
@@ -542,7 +547,8 @@
     "lightFrom": "Od",
     "lightTo": "Do",
     "reorder": "Přetažením změníte pořadí",
-    "startNode": "První obrazovka"
+    "startNode": "První obrazovka",
+    "reportPanels": "Panely přehledů"
   },
   "ai": {
     "view": {

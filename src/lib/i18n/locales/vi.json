@@ -184,7 +184,8 @@
     "receiptUnread": "Không đọc được hóa đơn",
     "receiptShoot": "Chụp ảnh",
     "receiptPick": "Chọn ảnh",
-    "itemsTotal": "Tổng các mục"
+    "itemsTotal": "Tổng các mục",
+    "fee": "Phí"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -303,7 +304,11 @@
     "spanCustom": "Tùy chọn",
     "previousPeriod": "Kỳ trước",
     "nextPeriod": "Kỳ sau",
-    "timesBought_other": "mua {{count}} lần"
+    "timesBought_other": "mua {{count}} lần",
+    "tabFees": "Phí",
+    "feesTotal": "Phí trong kỳ",
+    "feesByAccount": "Theo tài khoản",
+    "feesByType": "Theo loại"
   },
   "categories": {
     "empty": "Chưa có hạng mục nào",
@@ -524,7 +529,8 @@
     "lightFrom": "Từ",
     "lightTo": "Đến",
     "reorder": "Kéo để sắp xếp lại",
-    "startNode": "Màn hình đầu"
+    "startNode": "Màn hình đầu",
+    "reportPanels": "Bảng báo cáo"
   },
   "ai": {
     "view": {

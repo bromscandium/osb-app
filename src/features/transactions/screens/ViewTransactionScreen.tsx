@@ -50,6 +50,7 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { formatUnsigned, fromMicros, microsFromRaw } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 import { useTheme } from '@/lib/theme';
+import { paintOf } from '@/features/appearance/domain/entity-colors';
 import { useFormattingStore } from '@/store/formatting';
 
 const ViewTransactionScreen = () => {
@@ -180,6 +181,25 @@ const ViewTransactionScreen = () => {
         : formatUnsigned(microsFromRaw(row.counterAmount), row.currency, {
             locale: i18n.language,
           }),
+    fee:
+      row.fee === null || row.feeCurrency === null
+        ? null
+        : [
+            formatUnsigned(microsFromRaw(row.fee), row.feeCurrency, {
+              locale: i18n.language,
+            }),
+            ...(accountCurrency === null ||
+            accountCurrency === row.feeCurrency ||
+            row.feeAccountAmount === null
+              ? []
+              : [
+                  formatUnsigned(
+                    microsFromRaw(row.feeAccountAmount),
+                    accountCurrency,
+                    { locale: i18n.language },
+                  ),
+                ]),
+          ].join(' · '),
     rate:
       accountRate === null
         ? null
@@ -231,6 +251,16 @@ const ViewTransactionScreen = () => {
         ...detail,
         icon: asIconName(standing?.icon ?? null) ?? detail.icon,
         tint: standing?.color ?? theme.primary,
+      };
+
+    if (detail.id === 'tags')
+      return {
+        ...detail,
+        chips: (tagRows ?? []).map((tag) => ({
+          key: tag.tagId,
+          label: tag.name,
+          color: paintOf(tag),
+        })),
       };
 
     if (detail.id === 'ownAmount') {

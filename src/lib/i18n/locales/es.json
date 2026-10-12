@@ -188,7 +188,8 @@
     "receiptUnread": "No se pudo leer el recibo",
     "receiptShoot": "Hacer una foto",
     "receiptPick": "Elegir una foto",
-    "itemsTotal": "Total de artículos"
+    "itemsTotal": "Total de artículos",
+    "fee": "Comisión"
   },
   "accounts": {
     "title": "Cuentas",
@@ -311,7 +312,11 @@
     "nextPeriod": "Periodo siguiente",
     "timesBought_one": "comprado {{count}} vez",
     "timesBought_many": "comprado {{count}} veces",
-    "timesBought_other": "comprado {{count}} veces"
+    "timesBought_other": "comprado {{count}} veces",
+    "tabFees": "Comisiones",
+    "feesTotal": "Comisiones del periodo",
+    "feesByAccount": "Por cuenta",
+    "feesByType": "Por tipo"
   },
   "categories": {
     "empty": "Todavía no hay categorías",
@@ -536,7 +541,8 @@
     "lightFrom": "Desde",
     "lightTo": "Hasta",
     "reorder": "Arrastra para reordenar",
-    "startNode": "Pantalla inicial"
+    "startNode": "Pantalla inicial",
+    "reportPanels": "Paneles de informes"
   },
   "ai": {
     "view": {

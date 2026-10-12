@@ -67,6 +67,8 @@ Human-readable, diffable, and the format to target when writing a converter.
       "amount": -85000000,
       "currency": "UAH",
       "fxRate": 1,
+      "fee": null,
+      "feeCurrency": null,
       "occurredAt": "2026-08-03T09:12:44.000Z",
       "accountId": "…",
       "categoryId": "…",
@@ -82,7 +84,7 @@ Human-readable, diffable, and the format to target when writing a converter.
 }
 ```
 
-Four rules that matter more than the rest:
+Five rules that matter more than the rest:
 
 - **`amount` is a signed integer in micro-units.** Real value is
   `amount / 1_000_000`. `-85000000` is `-85.00`. Not cents.
@@ -94,6 +96,9 @@ Four rules that matter more than the rest:
 - **`status` is one of `accepted`, `draft` or `cancelled`.** Only `accepted`
   counts towards balances and reports; the other two are kept and shown but
   totalled nowhere.
+- **`fee` is a positive integer in micro-units of `feeCurrency`, or `null`.**
+  It is charged on top of `amount` to the account the transaction is
+  booked on, whatever the type.
 - **`occurredAt` is ISO-8601 UTC.** Local timestamps without a zone are
   rejected on import rather than guessed.
 
@@ -110,8 +115,8 @@ tag relations, recurrence rules and split structure. Use JSON to migrate, CSV
 to look at.
 
 ```csv
-date,type,amount,currency,account,counter_account,category,payee,note,tags
-2026-08-03T09:12:44.000Z,expense,-85.00,UAH,Mono black,,Coffee,Aroma Kava,,
+date,type,amount,currency,account,counter_account,category,payee,note,fee,fee_currency
+2026-08-03T09:12:44.000Z,expense,-85.00,UAH,Mono black,,Coffee,Aroma Kava,,2.00,UAH
 ```
 
 Note the difference from JSON: **CSV amounts are decimal**, not micro-units,

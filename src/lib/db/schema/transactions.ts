@@ -51,6 +51,10 @@ export const transactions = sqliteTable(
     fxRate: real('fx_rate').notNull().default(1),
     accountAmount: integer('account_amount').notNull().default(0),
     counterAmount: integer('counter_amount'),
+    fee: integer('fee'),
+    feeCurrency: text('fee_currency').references(() => currencies.code),
+    feeAccountAmount: integer('fee_account_amount'),
+    feeFxRate: real('fee_fx_rate'),
     occurredAt: text('occurred_at').notNull(),
     accountId: text('account_id')
       .notNull()

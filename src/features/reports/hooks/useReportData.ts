@@ -21,6 +21,7 @@ import {
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { tagLinkQuery } from '@/lib/db/repositories/tag-links';
 import { itemLinkQuery } from '@/lib/db/repositories/item-links';
+import { feeReport } from '@/features/reports/domain/fees';
 import { highlightsOf } from '@/features/reports/domain/highlights';
 import type { DayRange } from '@/features/reports/domain/report-period';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -168,6 +169,7 @@ export const useReportData = (
       () => summariseByCategory(rows, baseCurrency, t('categories.other')),
       [rows, baseCurrency, t],
     ),
+    fees: useMemo(() => feeReport(rows, baseCurrency), [rows, baseCurrency]),
     flow: useMemo(
       () => cashFlow(rows, baseCurrency, grain),
       [rows, baseCurrency, grain],

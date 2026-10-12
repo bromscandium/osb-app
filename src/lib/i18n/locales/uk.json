@@ -190,7 +190,8 @@
     "receiptUnread": "Не вдалося прочитати чек",
     "receiptShoot": "Зняти",
     "receiptPick": "Обрати з галереї",
-    "itemsTotal": "Разом за позиціями"
+    "itemsTotal": "Разом за позиціями",
+    "fee": "Комісія"
   },
   "accounts": {
     "title": "Рахунки",
@@ -315,7 +316,11 @@
     "timesBought_one": "куплено {{count}} раз",
     "timesBought_few": "куплено {{count}} рази",
     "timesBought_many": "куплено {{count}} разів",
-    "timesBought_other": "куплено {{count}} разу"
+    "timesBought_other": "куплено {{count}} разу",
+    "tabFees": "Комісії",
+    "feesTotal": "Комісії за період",
+    "feesByAccount": "За рахунками",
+    "feesByType": "За типом"
   },
   "categories": {
     "empty": "Категорій ще немає",
@@ -542,7 +547,8 @@
     "lightFrom": "Від",
     "lightTo": "До",
     "reorder": "Перетягніть, щоб змінити порядок",
-    "startNode": "Початковий екран"
+    "startNode": "Початковий екран",
+    "reportPanels": "Панелі звітів"
   },
   "ai": {
     "view": {

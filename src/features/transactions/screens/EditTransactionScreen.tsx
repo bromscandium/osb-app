@@ -157,6 +157,8 @@ const EditTransactionScreen = () => {
     note: row.note ?? '',
   }));
 
+  const charged = held.find((row) => row.fee !== null) ?? data;
+
   const groupTotal = held.reduce((sum, row) => sum + Number(row.amount), 0);
 
   useEffect(() => {
@@ -290,6 +292,11 @@ const EditTransactionScreen = () => {
             data.counterAmount === null
               ? ''
               : String(fromMicros(microsFromRaw(data.counterAmount))),
+          fee:
+            charged?.fee == null
+              ? ''
+              : String(fromMicros(microsFromRaw(charged.fee))),
+          feeCurrency: charged?.feeCurrency ?? '',
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}

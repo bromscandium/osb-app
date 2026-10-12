@@ -188,7 +188,8 @@
     "receiptUnread": "Impossible de lire le reçu",
     "receiptShoot": "Prendre une photo",
     "receiptPick": "Choisir une photo",
-    "itemsTotal": "Total des articles"
+    "itemsTotal": "Total des articles",
+    "fee": "Frais"
   },
   "accounts": {
     "title": "Comptes",
@@ -311,7 +312,11 @@
     "nextPeriod": "Période suivante",
     "timesBought_one": "acheté {{count}} fois",
     "timesBought_many": "acheté {{count}} fois",
-    "timesBought_other": "acheté {{count}} fois"
+    "timesBought_other": "acheté {{count}} fois",
+    "tabFees": "Frais",
+    "feesTotal": "Frais de la période",
+    "feesByAccount": "Par compte",
+    "feesByType": "Par type"
   },
   "categories": {
     "empty": "Aucune catégorie pour l’instant",
@@ -536,7 +541,8 @@
     "lightFrom": "De",
     "lightTo": "À",
     "reorder": "Faites glisser pour réorganiser",
-    "startNode": "Écran de départ"
+    "startNode": "Écran de départ",
+    "reportPanels": "Panneaux de rapports"
   },
   "ai": {
     "view": {

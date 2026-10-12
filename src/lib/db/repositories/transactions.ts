@@ -1,16 +1,4 @@
-import {
-  and,
-  asc,
-  between,
-  desc,
-  eq,
-  gte,
-  inArray,
-  lt,
-  ne,
-  or,
-  sql,
-} from 'drizzle-orm';
+import { and, asc, between, desc, eq, gte, inArray, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 
 import {
@@ -37,11 +25,14 @@ import { microsFromRaw, type Micros } from '@/lib/money';
 import { newId } from '@/lib/id';
 import { setTransactionItems } from '@/lib/db/repositories/items';
 import {
+  frozenFee,
   frozenMoney,
+  type FrozenFee,
   type FrozenMoney,
 } from '@/features/transactions/domain/account-amount';
 import { rateBetween, type RateTable } from '@/features/rates/domain/api';
 import { rateResolver } from '@/features/transactions/domain/rate-fields';
+import { IN_STATISTICS, carriedTotal, carriedWhere } from '@/lib/db/ledger-sql';
 
 const accountCurrencies = async (
   ids: readonly (string | null)[],
@@ -61,7 +52,7 @@ export const heldAmounts = async (
   values: TransactionValues,
   table: RateTable | null,
   baseCurrency: string,
-): Promise<FrozenMoney> =>
+): Promise<FrozenMoney & FrozenFee> =>
   amountsHeld(
     values,
     await accountCurrencies([values.accountId, values.counterAccountId]),
@@ -74,10 +65,17 @@ const amountsHeld = (
   currencyOf: ReadonlyMap<string, string>,
   table: RateTable | null,
   baseCurrency: string,
-): FrozenMoney => {
+): FrozenMoney & FrozenFee => {
   const own = currencyOf.get(values.accountId) ?? values.currency;
+  const rateTo = rateResolver({
+    accountRate: values.rate,
+    baseRate: values.baseRate,
+    accountCurrency: own,
+    baseCurrency,
+    live: (currency) => rateBetween(values.currency, currency, table),
+  });
 
-  return frozenMoney({
+  const money = frozenMoney({
     received: values.received === null ? null : Number(values.received),
     amount: Number(values.amount),
     currency: values.currency,
@@ -86,14 +84,22 @@ const amountsHeld = (
     counterCurrency: values.counterAccountId
       ? (currencyOf.get(values.counterAccountId) ?? values.currency)
       : null,
-    rateTo: rateResolver({
-      accountRate: values.rate,
-      baseRate: values.baseRate,
-      accountCurrency: own,
-      baseCurrency,
-      live: (currency) => rateBetween(values.currency, currency, table),
-    }),
+    rateTo,
   });
+
+  return {
+    ...money,
+    ...frozenFee({
+      fee: values.fee == null ? null : Number(values.fee),
+      feeCurrency: values.feeCurrency ?? null,
+      baseCurrency,
+      accountCurrency: own,
+      rateTo: (from, to) =>
+        from.toUpperCase() === values.currency.toUpperCase()
+          ? rateTo(to)
+          : rateBetween(from, to, table),
+    }),
+  };
 };
 
 const ON_ACCOUNT = eq(transactions.accountId, accounts.id);
@@ -136,6 +142,9 @@ const SUMMARY_COLUMNS = {
   categoryIcon: categories.icon,
   categoryColor: categories.color,
   itemsLine: ITEMS_LINE,
+  fee: transactions.fee,
+  feeCurrency: transactions.feeCurrency,
+  feeFxRate: transactions.feeFxRate,
 };
 
 const LIST_COLUMNS = {
@@ -179,14 +188,17 @@ export const transactionCountQuery = (filter: TransactionFilter) => {
 
 export const tagNamesForQuery = (ids: readonly string[]) =>
   db
-    .select({ transactionId: transactionTags.transactionId, name: tags.name })
+    .select({
+      transactionId: transactionTags.transactionId,
+      tagId: tags.id,
+      name: tags.name,
+      color: tags.color,
+    })
     .from(transactionTags)
     .innerJoin(tags, eq(tags.id, transactionTags.tagId))
     .where(inArray(transactionTags.transactionId, [...ids]));
 
 export const COUNTED = eq(transactions.status, 'accepted');
-
-export const IN_STATISTICS = and(COUNTED, eq(transactions.counted, true));
 
 export const SUGGESTION_DEPTH = 50;
 
@@ -219,6 +231,8 @@ export const flowBetweenQuery = (from: string, to: string) =>
       type: transactions.type,
       amount: transactions.accountAmount,
       fxRate: transactions.fxRate,
+      fee: transactions.fee,
+      feeFxRate: transactions.feeFxRate,
       accountTypeId: accounts.typeId,
       accountSpendable: accounts.spendable,
       counterAccountTypeId: counterAccounts.typeId,
@@ -244,6 +258,9 @@ export const transactionQuery = (id: string) =>
       fxRate: transactions.fxRate,
       accountAmount: transactions.accountAmount,
       counterAmount: transactions.counterAmount,
+      fee: transactions.fee,
+      feeCurrency: transactions.feeCurrency,
+      feeAccountAmount: transactions.feeAccountAmount,
       occurredAt: transactions.occurredAt,
       note: transactions.note,
       counted: transactions.counted,
@@ -367,7 +384,7 @@ const writeSplit = async (
   ]);
 
   const rows: NewTransaction[] = [];
-  for (const part of parts) {
+  for (const [index, part] of parts.entries()) {
     const amount = microsFromRaw(
       (part.income ? 1 : -1) * Math.abs(Number(part.amount)),
     );
@@ -377,7 +394,13 @@ const writeSplit = async (
       type: part.income ? 'income' : 'expense',
       amount,
       ...amountsHeld(
-        { ...values, amount, accountId },
+        {
+          ...values,
+          amount,
+          accountId,
+          fee: index === 0 ? (values.fee ?? null) : null,
+          feeCurrency: index === 0 ? (values.feeCurrency ?? null) : null,
+        },
         currencyOf,
         table,
         baseCurrency,
@@ -433,6 +456,8 @@ export const splitGroupQuery = (groupId: string) =>
       accountName: accounts.name,
       accountCurrency: accounts.currency,
       note: transactions.note,
+      fee: transactions.fee,
+      feeCurrency: transactions.feeCurrency,
     })
     .from(transactions)
     .leftJoin(categories, ON_CATEGORY)
@@ -589,26 +614,6 @@ export const carriedBeforeQuery = (
   accountId: string | null,
 ) =>
   db
-    .select({
-      total: sql<number>`coalesce(sum(
-      round(${transactions.amount} * (case
-        when upper(${transactions.currency}) = upper(${baseCurrency}) then 1
-        when ${transactions.fxRate} is null or ${transactions.fxRate} = 0 then 1
-        else ${transactions.fxRate}
-      end))
-    ), 0)`,
-    })
+    .select({ total: carriedTotal(baseCurrency, accountId) })
     .from(transactions)
-    .where(
-      and(
-        lt(transactions.occurredAt, before),
-        ne(transactions.type, 'transfer'),
-        IN_STATISTICS,
-        accountId === null
-          ? undefined
-          : or(
-              eq(transactions.accountId, accountId),
-              eq(transactions.counterAccountId, accountId),
-            ),
-      ),
-    );
+    .where(carriedWhere(before, accountId));

@@ -10,6 +10,7 @@ const source = (over: Partial<DetailSource> = {}): DetailSource => ({
   ownAmount: '12.00 EUR',
   baseAmount: null,
   received: null,
+  fee: null,
   rate: null,
   account: 'Cash',
   counterAccount: null,

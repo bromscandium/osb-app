@@ -102,6 +102,43 @@ The branded type exists to make `amount: 25` fail to compile where
 `amount: toMicros(25)` is meant. Every boundary — import, provider, AI tool,
 manual entry — converts once, at the edge.
 
+### Fees
+
+Any transaction may carry a fee: `fee` is a positive magnitude in micro-units
+of `feeCurrency`, which defaults to the currency of the account the
+transaction is booked on (the paying account of an expense, the receiving
+account of an income, the source of a transfer) and can be any other.
+
+The fee is frozen at write time like the amount: `feeAccountAmount` holds it
+in the account's currency and `feeFxRate` holds the rate from `feeCurrency`
+to the base currency, both from the same rate machinery that converts the
+amount. A fee in the transaction's own currency reuses the rate entered for
+the amount; any other currency uses the rate table.
+
+A fee always comes out of the booking account on top of the amount:
+
+| Transaction           | Booking account | Counter account |
+| --------------------- | --------------- | --------------- |
+| expense 100, fee 2    | −102            | —               |
+| income 1000, fee 50   | +950            | —               |
+| transfer 1000, fee 15 | −1015           | +1000           |
+
+Every total that measures wealth subtracts it: the account balance
+(`accountAmount − feeAccountAmount`), the carried-in worth and the worth line
+of reports (a transfer fee included, since it leaves the ledger), and the
+wallet cash flow, where a fee leaves the wallet whenever the booking account
+is spendable. Income and expense totals by category do not include fees; the
+Fees report panel shows them on their own.
+
+A split transaction has one fee, held on its first part, because the bank
+charged it once for the whole payment. Editing any part loads it from the part
+that holds it.
+
+Monobank reports `commissionRate` in minor units of the account currency, and
+its `amount` already includes it. The provider maps a non-zero commission to
+the fee and adds it back to the account-side amount, so amount plus fee still
+equals what the bank took.
+
 ### Timestamps
 
 Stored as ISO-8601 UTC strings. The importer accepts the reference app's
@@ -119,7 +156,7 @@ Category       id, name, parentId?, icon, color
 Budget         id, categoryId, amount, period, startsOn, rollover
 Payee          id, name
 Tag            id, name
-Transaction    id, type, amount, currency, fxRate, occurredAt,
+Transaction    id, type, amount, currency, fxRate, fee?, feeCurrency?, occurredAt,
                accountId, counterAccountId?, categoryId?, payeeId?,
                note?, status, externalId?, source, transferGroupId?
 Attachment     id, transactionId, uri, kind

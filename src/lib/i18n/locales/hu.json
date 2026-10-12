@@ -186,7 +186,8 @@
     "receiptUnread": "A nyugtát nem sikerült beolvasni",
     "receiptShoot": "Fotó készítése",
     "receiptPick": "Fotó kiválasztása",
-    "itemsTotal": "Tételek összesen"
+    "itemsTotal": "Tételek összesen",
+    "fee": "Díj"
   },
   "accounts": {
     "title": "Számlák",
@@ -307,7 +308,11 @@
     "previousPeriod": "Előző időszak",
     "nextPeriod": "Következő időszak",
     "timesBought_one": "{{count}} alkalommal vásárolva",
-    "timesBought_other": "{{count}} alkalommal vásárolva"
+    "timesBought_other": "{{count}} alkalommal vásárolva",
+    "tabFees": "Díjak",
+    "feesTotal": "Díjak az időszakban",
+    "feesByAccount": "Számla szerint",
+    "feesByType": "Típus szerint"
   },
   "categories": {
     "empty": "Még nincsenek kategóriák",
@@ -530,7 +535,8 @@
     "lightFrom": "Ettől",
     "lightTo": "Eddig",
     "reorder": "Húzza az átrendezéshez",
-    "startNode": "Első képernyő"
+    "startNode": "Első képernyő",
+    "reportPanels": "Jelentéspanelek"
   },
   "ai": {
     "view": {

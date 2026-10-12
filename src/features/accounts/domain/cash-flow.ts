@@ -9,6 +9,8 @@ export interface FlowRow {
   accountSpendable: boolean | null;
   counterAccountTypeId: string | null;
   counterAccountSpendable: boolean | null;
+  fee?: number | null;
+  feeFxRate?: number | null;
 }
 
 export interface Flow {
@@ -44,6 +46,9 @@ export const flowOf = (
       row.counterAccountSpendable,
       spendable,
     );
+
+    if (from && row.fee != null)
+      outgoing += Math.abs(row.fee * (row.feeFxRate ?? 1));
 
     if (row.type === 'transfer') {
       if (from === to) continue;

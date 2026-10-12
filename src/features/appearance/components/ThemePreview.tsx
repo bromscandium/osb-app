@@ -62,6 +62,7 @@ export const ThemePreview = () => {
     ownAmount: formatUnsigned(spent, CURRENCY, { locale }),
     baseAmount: null,
     received: null,
+    fee: null,
     rate: null,
     account: t('tabs.accounts'),
     counterAccount: null,

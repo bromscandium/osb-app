@@ -4,7 +4,11 @@ import { View } from 'react-native';
 import { useToast } from '@/components/overlays/Toast';
 import { useTranslation } from 'react-i18next';
 
-import type { OptionSection } from '@/components/choice/OptionList';
+import type { Option, OptionSection } from '@/components/choice/OptionList';
+import { AmountField } from '@/components/fields/AmountField';
+import { PickerField } from '@/components/fields/PickerField';
+import { LAYOUT } from '@/config/spacing';
+import { cn } from '@/lib/cn';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import { Input } from '@/components/ui/Input';
@@ -30,6 +34,7 @@ interface Props {
   accountCurrency: string | null;
   counterCurrency: string | null;
   baseCurrency: string;
+  currencyOptions: Option<string>[];
   suggestedRate: number;
   suggestedBaseRate: number;
   suggestedCounterRate: number;
@@ -56,6 +61,7 @@ export const TransactionDetailFields = ({
   accountCurrency,
   counterCurrency,
   baseCurrency,
+  currencyOptions,
   suggestedRate,
   suggestedBaseRate,
   suggestedCounterRate,
@@ -77,7 +83,7 @@ export const TransactionDetailFields = ({
   const router = useRouter();
   const toast = useToast();
   const [openExtras, setOpenExtras] = useState(
-    Boolean(form.note || (tagIds?.length ?? 0) > 0),
+    Boolean(form.note || form.fee || (tagIds?.length ?? 0) > 0),
   );
   const [openRates, setOpenRates] = useState(false);
 
@@ -257,6 +263,31 @@ export const TransactionDetailFields = ({
         open={openExtras}
         onToggle={() => setOpenExtras((was) => !was)}
       />
+
+      {openExtras ? (
+        <View className={cn('flex-row items-end', LAYOUT.inlineGap)}>
+          <View className="flex-1">
+            <AmountField
+              label={t('transactions.fee')}
+              value={form.fee}
+              doneLabel={t('common.done')}
+              clearLabel={t('common.clear')}
+              onChange={(value) => onChange('fee', value)}
+            />
+          </View>
+
+          <View className="w-28">
+            <PickerField
+              label={t('transactions.currency')}
+              placeholder={t('transactions.currency')}
+              searchPlaceholder={t('common.search')}
+              options={currencyOptions}
+              value={form.feeCurrency || accountCurrency || form.currency}
+              onChange={(value) => onChange('feeCurrency', value)}
+            />
+          </View>
+        </View>
+      ) : null}
 
       {openExtras && onAttach ? (
         <Button variant="outline" onPress={onAttach}>

@@ -186,7 +186,8 @@
     "receiptUnread": "Kvittot kunde inte läsas",
     "receiptShoot": "Ta ett foto",
     "receiptPick": "Välj ett foto",
-    "itemsTotal": "Summa poster"
+    "itemsTotal": "Summa poster",
+    "fee": "Avgift"
   },
   "accounts": {
     "title": "Konton",
@@ -307,7 +308,11 @@
     "previousPeriod": "Föregående period",
     "nextPeriod": "Nästa period",
     "timesBought_one": "köpt {{count}} gång",
-    "timesBought_other": "köpt {{count}} gånger"
+    "timesBought_other": "köpt {{count}} gånger",
+    "tabFees": "Avgifter",
+    "feesTotal": "Avgifter under perioden",
+    "feesByAccount": "Per konto",
+    "feesByType": "Per typ"
   },
   "categories": {
     "empty": "Inga kategorier ännu",
@@ -530,7 +535,8 @@
     "lightFrom": "Från",
     "lightTo": "Till",
     "reorder": "Dra för att ändra ordning",
-    "startNode": "Första skärmen"
+    "startNode": "Första skärmen",
+    "reportPanels": "Rapportpaneler"
   },
   "ai": {
     "view": {

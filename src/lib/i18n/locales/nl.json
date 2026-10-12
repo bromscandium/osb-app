@@ -186,7 +186,8 @@
     "receiptUnread": "De bon kon niet gelezen worden",
     "receiptShoot": "Foto maken",
     "receiptPick": "Foto kiezen",
-    "itemsTotal": "Totaal artikelen"
+    "itemsTotal": "Totaal artikelen",
+    "fee": "Kosten"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -307,7 +308,11 @@
     "previousPeriod": "Vorige periode",
     "nextPeriod": "Volgende periode",
     "timesBought_one": "{{count}} keer gekocht",
-    "timesBought_other": "{{count}} keer gekocht"
+    "timesBought_other": "{{count}} keer gekocht",
+    "tabFees": "Kosten",
+    "feesTotal": "Kosten in deze periode",
+    "feesByAccount": "Per rekening",
+    "feesByType": "Per soort"
   },
   "categories": {
     "empty": "Nog geen categorieën",
@@ -530,7 +535,8 @@
     "lightFrom": "Van",
     "lightTo": "Tot",
     "reorder": "Sleep om te herschikken",
-    "startNode": "Eerste scherm"
+    "startNode": "Eerste scherm",
+    "reportPanels": "Rapportpanelen"
   },
   "ai": {
     "view": {

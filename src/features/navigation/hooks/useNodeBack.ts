@@ -52,7 +52,11 @@ export const useNodeBack = (
           atHome: here === home,
         });
 
-        if (outcome === 'pop') return false;
+        if (outcome === 'pop') {
+          router.dismiss();
+
+          return true;
+        }
 
         if (outcome === 'goHome') {
           go.jumpTo(home);

@@ -24,6 +24,8 @@ const draft = (
   rate: null,
   baseRate: null,
   received: null,
+  fee: null,
+  feeCurrency: null,
   categoryId: 'category-1',
   itemsLine: null,
   note: null,

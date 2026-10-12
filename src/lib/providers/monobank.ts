@@ -40,6 +40,7 @@ export interface MonobankStatementRow {
   mcc?: unknown;
   originalMcc?: unknown;
   hold?: unknown;
+  commissionRate?: unknown;
 }
 
 const text = (value: unknown): string | null =>
@@ -93,16 +94,21 @@ export const readStatement = (
   return payload.flatMap((entry: MonobankStatementRow): ExternalTx[] => {
     const id = text(entry.id);
     const seconds = number(entry.time);
-    const accountAmount = number(entry.amount);
+    const charged = number(entry.amount);
 
-    if (!id || seconds === null || accountAmount === null) return [];
+    if (!id || seconds === null || charged === null) return [];
+
+    const commission = Math.abs(number(entry.commissionRate) ?? 0);
+    const accountAmount = charged + commission;
 
     const code = number(entry.currencyCode);
     const operationCurrency = code === null ? null : alphaCode(code);
     const operationAmount = number(entry.operationAmount);
 
     const usesOperation =
-      operationCurrency !== null && operationAmount !== null;
+      operationCurrency !== null &&
+      operationAmount !== null &&
+      (commission === 0 || operationCurrency !== accountCurrency);
 
     const currency = usesOperation ? operationCurrency : accountCurrency;
     const amount = fromMinorUnits(
@@ -127,6 +133,9 @@ export const readStatement = (
         ...(usesOperation && operationCurrency !== accountCurrency
           ? { accountAmount: fromMinorUnits(accountAmount, accountCurrency) }
           : {}),
+        ...(commission === 0
+          ? {}
+          : { fee: fromMinorUnits(commission, accountCurrency) }),
         occurredAt: new Date(seconds * SECOND_MS).toISOString(),
         description: text(entry.description) ?? merchant ?? comment ?? id,
         ...(merchant ? { merchant } : {}),

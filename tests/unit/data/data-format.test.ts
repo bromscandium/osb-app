@@ -29,10 +29,28 @@ const csvRow = (overrides: Partial<CsvRow> = {}): CsvRow => ({
   category: 'Coffee',
   payee: 'Aroma Kava',
   note: '',
+  fee: null,
+  feeCurrency: '',
   ...overrides,
 });
 
 describe('CSV', () => {
+  it('writes the fee and its currency in the last two columns', () => {
+    const [, line] = toCsv([
+      csvRow({ fee: toMicros(2.5), feeCurrency: 'USD' }),
+    ]).split('\n');
+    const cells = parseCsvLine(line ?? '');
+
+    expect(cells.at(-2)).toBe('2.50');
+    expect(cells.at(-1)).toBe('USD');
+  });
+
+  it('leaves the fee columns empty without a fee', () => {
+    const [, line] = toCsv([csvRow()]).split('\n');
+
+    expect(parseCsvLine(line ?? '').slice(-2)).toEqual(['', '']);
+  });
+
   it('writes a header matching the documented columns', () => {
     expect(toCsv([]).trim()).toBe(CSV_COLUMNS.join(','));
   });

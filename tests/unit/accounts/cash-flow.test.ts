@@ -110,3 +110,28 @@ describe('what starts inside the wallet', () => {
     expect(spendableType('Other obligations', 'liability')).toBe(false);
   });
 });
+
+describe('a fee in the cash flow', () => {
+  it('sends the fee out of the wallet on top of the spend', () => {
+    const flow = flowOf([row({ fee: 2_000_000, feeFxRate: 1 })], WALLET);
+
+    expect(fromMicros(flow.outgoing)).toBe(102);
+  });
+
+  it('counts a transfer fee even when both sides are in the wallet', () => {
+    const flow = flowOf(
+      [
+        row({
+          type: 'transfer',
+          counterAccountTypeId: 'cash',
+          fee: 1_000_000,
+          feeFxRate: 40,
+        }),
+      ],
+      WALLET,
+    );
+
+    expect(fromMicros(flow.outgoing)).toBe(40);
+    expect(fromMicros(flow.net)).toBe(-40);
+  });
+});

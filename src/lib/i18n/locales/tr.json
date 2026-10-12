@@ -186,7 +186,8 @@
     "receiptUnread": "Fiş okunamadı",
     "receiptShoot": "Fotoğraf çek",
     "receiptPick": "Fotoğraf seç",
-    "itemsTotal": "Kalemler toplamı"
+    "itemsTotal": "Kalemler toplamı",
+    "fee": "Ücret"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -307,7 +308,11 @@
     "previousPeriod": "Önceki dönem",
     "nextPeriod": "Sonraki dönem",
     "timesBought_one": "{{count}} kez alındı",
-    "timesBought_other": "{{count}} kez alındı"
+    "timesBought_other": "{{count}} kez alındı",
+    "tabFees": "Ücretler",
+    "feesTotal": "Dönemin ücretleri",
+    "feesByAccount": "Hesaba göre",
+    "feesByType": "Türe göre"
   },
   "categories": {
     "empty": "Henüz kategori yok",
@@ -530,7 +535,8 @@
     "lightFrom": "Başlangıç",
     "lightTo": "Bitiş",
     "reorder": "Sıralamak için sürükleyin",
-    "startNode": "İlk ekran"
+    "startNode": "İlk ekran",
+    "reportPanels": "Rapor panelleri"
   },
   "ai": {
     "view": {

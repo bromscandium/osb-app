@@ -186,7 +186,8 @@
     "receiptUnread": "Could not read the receipt",
     "receiptShoot": "Take a photo",
     "receiptPick": "Choose a photo",
-    "itemsTotal": "Items total"
+    "itemsTotal": "Items total",
+    "fee": "Fee"
   },
   "accounts": {
     "title": "Accounts",
@@ -307,7 +308,11 @@
     "previousPeriod": "Previous period",
     "nextPeriod": "Next period",
     "timesBought_one": "bought {{count}} time",
-    "timesBought_other": "bought {{count}} times"
+    "timesBought_other": "bought {{count}} times",
+    "tabFees": "Fees",
+    "feesTotal": "Fees this period",
+    "feesByAccount": "By account",
+    "feesByType": "By type"
   },
   "categories": {
     "empty": "No categories yet",
@@ -530,7 +535,8 @@
     "lightFrom": "From",
     "lightTo": "Until",
     "reorder": "Drag to reorder",
-    "startNode": "First screen"
+    "startNode": "First screen",
+    "reportPanels": "Report panels"
   },
   "ai": {
     "view": {

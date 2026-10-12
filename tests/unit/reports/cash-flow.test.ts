@@ -248,3 +248,29 @@ describe('the height the line hangs at', () => {
     expect(fromMicros(points[0]?.total ?? toMicros(0))).toBe(700);
   });
 });
+
+describe('fees in net worth', () => {
+  it('takes every fee away, a transfer fee included', () => {
+    const points = netWorthOverTime(
+      [
+        row({
+          type: 'income',
+          amount: toMicros(1000),
+          fee: toMicros(50),
+          feeCurrency: 'EUR',
+          feeFxRate: 1,
+        }),
+        row({
+          type: 'transfer',
+          amount: toMicros(-300),
+          fee: toMicros(2),
+          feeCurrency: 'USD',
+          feeFxRate: 0.5,
+        }),
+      ],
+      'EUR',
+    );
+
+    expect(points.map((point) => fromMicros(point.total))).toEqual([949]);
+  });
+});

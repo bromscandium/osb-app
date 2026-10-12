@@ -186,7 +186,8 @@
     "receiptUnread": "ქვითრის წაკითხვა ვერ მოხერხდა",
     "receiptShoot": "ფოტოს გადაღება",
     "receiptPick": "ფოტოს არჩევა",
-    "itemsTotal": "ერთეულების ჯამი"
+    "itemsTotal": "ერთეულების ჯამი",
+    "fee": "საკომისიო"
   },
   "accounts": {
     "title": "ანგარიშები",
@@ -307,7 +308,11 @@
     "previousPeriod": "წინა პერიოდი",
     "nextPeriod": "შემდეგი პერიოდი",
     "timesBought_one": "ნაყიდია {{count}}-ჯერ",
-    "timesBought_other": "ნაყიდია {{count}}-ჯერ"
+    "timesBought_other": "ნაყიდია {{count}}-ჯერ",
+    "tabFees": "საკომისიოები",
+    "feesTotal": "პერიოდის საკომისიოები",
+    "feesByAccount": "ანგარიშის მიხედვით",
+    "feesByType": "ტიპის მიხედვით"
   },
   "categories": {
     "empty": "კატეგორიები ჯერ არ არის",
@@ -530,7 +535,8 @@
     "lightFrom": "დან",
     "lightTo": "მდე",
     "reorder": "გადაათრიეთ თანმიმდევრობის შესაცვლელად",
-    "startNode": "პირველი ეკრანი"
+    "startNode": "პირველი ეკრანი",
+    "reportPanels": "ანგარიშების პანელები"
   },
   "ai": {
     "view": {

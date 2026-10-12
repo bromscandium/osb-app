@@ -275,11 +275,6 @@ export const authenticate = async (reason: string): Promise<boolean> => {
   const { available, enrolled } = await getBiometricSupport();
   if (!available || !enrolled) return false;
 
-  const attempts = await readAttempts();
-  if (remainingLockout(attempts.failures, attempts.lastFailureAt, Date.now())) {
-    return false;
-  }
-
   const result = await LocalAuthentication.authenticateAsync({
     promptMessage: reason,
     disableDeviceFallback: true,

@@ -184,7 +184,8 @@
     "receiptUnread": "영수증을 읽지 못했습니다",
     "receiptShoot": "사진 찍기",
     "receiptPick": "사진 선택",
-    "itemsTotal": "항목 합계"
+    "itemsTotal": "항목 합계",
+    "fee": "수수료"
   },
   "accounts": {
     "title": "계정",
@@ -303,7 +304,11 @@
     "spanCustom": "사용자 지정",
     "previousPeriod": "이전 기간",
     "nextPeriod": "다음 기간",
-    "timesBought_other": "{{count}}회 구매"
+    "timesBought_other": "{{count}}회 구매",
+    "tabFees": "수수료",
+    "feesTotal": "기간 수수료",
+    "feesByAccount": "계좌별",
+    "feesByType": "유형별"
   },
   "categories": {
     "empty": "아직 분류가 없습니다",
@@ -524,7 +529,8 @@
     "lightFrom": "시작",
     "lightTo": "종료",
     "reorder": "드래그하여 순서 변경",
-    "startNode": "첫 화면"
+    "startNode": "첫 화면",
+    "reportPanels": "보고서 패널"
   },
   "ai": {
     "view": {

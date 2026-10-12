@@ -37,7 +37,24 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
             {t(row.label)}
           </Text>
 
-          {row.mark ? (
+          {row.chips ? (
+            <View className="flex-1 flex-row flex-wrap justify-end gap-2">
+              {row.chips.map((chip) => (
+                <View
+                  key={chip.key}
+                  className="rounded-full border px-3 py-1"
+                  style={{
+                    borderColor: chip.color,
+                    backgroundColor: `${chip.color}1F`,
+                  }}
+                >
+                  <Text variant="caption" style={{ color: chip.color }}>
+                    {chip.label}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          ) : row.mark ? (
             <View className="flex-1 flex-row items-center justify-end gap-1">
               <Icon
                 name={row.mark}

@@ -9,7 +9,7 @@ interface Entry {
 
 const held: Entry[] = [];
 
-let base: BackPress | null = null;
+const bases: BackPress[] = [];
 
 let changed: (() => void) | null = null;
 
@@ -39,10 +39,12 @@ export const pushBack = (
 };
 
 export const holdBase = (press: BackPress): (() => void) => {
-  base = press;
+  bases.push(press);
 
   return () => {
-    if (base === press) base = null;
+    const at = bases.lastIndexOf(press);
+
+    if (at >= 0) bases.splice(at, 1);
   };
 };
 
@@ -51,7 +53,7 @@ export const pressBack = (): boolean => {
     if (held[at]?.press()) return true;
   }
 
-  return base?.() ?? false;
+  return bases.at(-1)?.() ?? false;
 };
 
 export const backGuarded = (): boolean =>

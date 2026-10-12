@@ -22,6 +22,15 @@ import { Linking } from 'react-native';
 
 let openedInThisRun = false;
 let leftAt: number | null = null;
+let prompting: Promise<boolean> | null = null;
+
+const promptOnce = (reason: string): Promise<boolean> => {
+  prompting ??= authenticate(reason).finally(() => {
+    prompting = null;
+  });
+
+  return prompting;
+};
 
 export interface LockState {
   settings: LockSettings | null;
@@ -77,7 +86,7 @@ export const useLockState = (): LockState => {
         setLocked(guarded);
 
         if (guarded && value.biometricsEnabled) {
-          void authenticate(t('security.unlockReason')).then((passed) => {
+          void promptOnce(t('security.unlockReason')).then((passed) => {
             if (!passed) return;
 
             openedInThisRun = true;
@@ -95,7 +104,7 @@ export const useLockState = (): LockState => {
   const tryBiometrics = useCallback(async () => {
     if (!settings?.biometricsEnabled) return;
 
-    if (await authenticate(t('security.unlockReason'))) {
+    if (await promptOnce(t('security.unlockReason'))) {
       openedInThisRun = true;
       setLocked(false);
     }
@@ -118,6 +127,8 @@ export const useLockState = (): LockState => {
 
   useEffect(() => {
     const onChange = (state: AppStateStatus) => {
+      if (prompting) return;
+
       if (state !== 'active') {
         leftAt = Date.now();
         return;
@@ -129,12 +140,27 @@ export const useLockState = (): LockState => {
 
       openedInThisRun = false;
       setLocked(true);
+
+      if (!settings.biometricsEnabled) return;
+
+      void promptOnce(t('security.unlockReason')).then((passed) => {
+        if (!passed) return;
+
+        openedInThisRun = true;
+        setLocked(false);
+      });
     };
 
     const subscription = AppState.addEventListener('change', onChange);
 
     return () => subscription.remove();
-  }, [settings?.lockEnabled, settings?.hasSecret, settings?.lockAfter]);
+  }, [
+    settings?.lockEnabled,
+    settings?.hasSecret,
+    settings?.lockAfter,
+    settings?.biometricsEnabled,
+    t,
+  ]);
 
   useEffect(() => {
     if (!locked) return;

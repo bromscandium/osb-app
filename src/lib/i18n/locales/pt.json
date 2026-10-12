@@ -188,7 +188,8 @@
     "receiptUnread": "Não foi possível ler o recibo",
     "receiptShoot": "Tirar uma foto",
     "receiptPick": "Escolher uma foto",
-    "itemsTotal": "Total dos itens"
+    "itemsTotal": "Total dos itens",
+    "fee": "Taxa"
   },
   "accounts": {
     "title": "Contas",
@@ -311,7 +312,11 @@
     "nextPeriod": "Período seguinte",
     "timesBought_one": "comprado {{count}} vez",
     "timesBought_many": "comprado {{count}} vezes",
-    "timesBought_other": "comprado {{count}} vezes"
+    "timesBought_other": "comprado {{count}} vezes",
+    "tabFees": "Taxas",
+    "feesTotal": "Taxas do período",
+    "feesByAccount": "Por conta",
+    "feesByType": "Por tipo"
   },
   "categories": {
     "empty": "Ainda não há categorias",
@@ -536,7 +541,8 @@
     "lightFrom": "De",
     "lightTo": "Até",
     "reorder": "Arraste para reordenar",
-    "startNode": "Primeiro ecrã"
+    "startNode": "Primeiro ecrã",
+    "reportPanels": "Painéis de relatórios"
   },
   "ai": {
     "view": {

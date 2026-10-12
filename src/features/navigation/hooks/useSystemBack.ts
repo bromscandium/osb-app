@@ -10,6 +10,7 @@ import {
   listenToBackGesture,
   onBackGesture,
 } from '@modules/osb-back';
+import { SCREEN_ANIMATION_MS } from '@/config/navigation';
 import { backGuarded, pressBack } from '../domain/back-stack';
 import {
   backOwner,
@@ -41,7 +42,7 @@ const leave = (): void => {
   if (closeKeyboard() || pressBack()) return;
 
   if (router.canDismiss()) {
-    router.back();
+    router.dismiss();
 
     return;
   }
@@ -52,10 +53,10 @@ const leave = (): void => {
 const leaveAndSettle = (): void => {
   leave();
 
-  requestAnimationFrame(() => {
+  setTimeout(() => {
     backPull.value = 0;
     backOwner.value = '';
-  });
+  }, SCREEN_ANIMATION_MS);
 };
 
 export const slideBack = (): void => {

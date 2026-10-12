@@ -275,6 +275,8 @@ const NewTransactionScreen = () => {
           rate: prefill.rate,
           baseRate: '',
           received: prefill.received,
+          fee: '',
+          feeCurrency: '',
         }}
         onSubmitSplit={async (values, itemsLine, parts, status) => {
           const groupId = await createSplitTransaction(

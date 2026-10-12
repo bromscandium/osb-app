@@ -184,7 +184,8 @@
     "receiptUnread": "Struk tidak terbaca",
     "receiptShoot": "Ambil foto",
     "receiptPick": "Pilih foto",
-    "itemsTotal": "Total item"
+    "itemsTotal": "Total item",
+    "fee": "Biaya"
   },
   "accounts": {
     "title": "Akun",
@@ -303,7 +304,11 @@
     "spanCustom": "Sendiri",
     "previousPeriod": "Periode sebelumnya",
     "nextPeriod": "Periode berikutnya",
-    "timesBought_other": "dibeli {{count}} kali"
+    "timesBought_other": "dibeli {{count}} kali",
+    "tabFees": "Biaya",
+    "feesTotal": "Biaya periode ini",
+    "feesByAccount": "Per akun",
+    "feesByType": "Per jenis"
   },
   "categories": {
     "empty": "Belum ada kategori",
@@ -524,7 +529,8 @@
     "lightFrom": "Dari",
     "lightTo": "Sampai",
     "reorder": "Seret untuk mengurutkan ulang",
-    "startNode": "Layar pertama"
+    "startNode": "Layar pertama",
+    "reportPanels": "Panel laporan"
   },
   "ai": {
     "view": {

@@ -186,7 +186,8 @@
     "receiptUnread": "Beleg konnte nicht gelesen werden",
     "receiptShoot": "Foto aufnehmen",
     "receiptPick": "Foto auswählen",
-    "itemsTotal": "Summe der Posten"
+    "itemsTotal": "Summe der Posten",
+    "fee": "Gebühr"
   },
   "accounts": {
     "title": "Konten",
@@ -307,7 +308,11 @@
     "previousPeriod": "Vorheriger Zeitraum",
     "nextPeriod": "Nächster Zeitraum",
     "timesBought_one": "{{count}}-mal gekauft",
-    "timesBought_other": "{{count}}-mal gekauft"
+    "timesBought_other": "{{count}}-mal gekauft",
+    "tabFees": "Gebühren",
+    "feesTotal": "Gebühren im Zeitraum",
+    "feesByAccount": "Nach Konto",
+    "feesByType": "Nach Art"
   },
   "categories": {
     "empty": "Noch keine Kategorien",
@@ -530,7 +535,8 @@
     "lightFrom": "Von",
     "lightTo": "Bis",
     "reorder": "Zum Umsortieren ziehen",
-    "startNode": "Erster Bildschirm"
+    "startNode": "Erster Bildschirm",
+    "reportPanels": "Berichtsbereiche"
   },
   "ai": {
     "view": {

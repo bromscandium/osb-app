@@ -76,6 +76,8 @@ export interface FormState {
   rate: string;
   baseRate: string;
   received: string;
+  fee: string;
+  feeCurrency: string;
   status: TransactionStatus;
 }
 
@@ -361,6 +363,8 @@ export const TransactionForm = ({
       rate: parsedRate(form.rate),
       baseRate: parsedRate(form.baseRate),
       received: parsedRate(form.received),
+      fee: parseAmountInput(form.fee),
+      feeCurrency: form.feeCurrency || accountCurrency || form.currency,
     };
 
     const parsed = draftSchema.safeParse(draft);
@@ -567,6 +571,7 @@ export const TransactionForm = ({
             accountCurrency={accountCurrency}
             counterCurrency={counterCurrency}
             baseCurrency={baseCurrency}
+            currencyOptions={currencyOptions}
             suggestedRate={suggestedRate}
             suggestedBaseRate={suggestedBaseRate}
             suggestedCounterRate={suggestedCounterRate}

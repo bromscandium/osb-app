@@ -190,7 +190,8 @@
     "receiptUnread": "Nie udało się odczytać paragonu",
     "receiptShoot": "Zrób zdjęcie",
     "receiptPick": "Wybierz zdjęcie",
-    "itemsTotal": "Razem pozycje"
+    "itemsTotal": "Razem pozycje",
+    "fee": "Prowizja"
   },
   "accounts": {
     "title": "Konta",
@@ -315,7 +316,11 @@
     "timesBought_one": "kupiono {{count}} raz",
     "timesBought_few": "kupiono {{count}} razy",
     "timesBought_many": "kupiono {{count}} razy",
-    "timesBought_other": "kupiono {{count}} razy"
+    "timesBought_other": "kupiono {{count}} razy",
+    "tabFees": "Prowizje",
+    "feesTotal": "Prowizje w okresie",
+    "feesByAccount": "Według konta",
+    "feesByType": "Według typu"
   },
   "categories": {
     "empty": "Nie ma jeszcze kategorii",
@@ -542,7 +547,8 @@
     "lightFrom": "Od",
     "lightTo": "Do",
     "reorder": "Przeciągnij, aby zmienić kolejność",
-    "startNode": "Pierwszy ekran"
+    "startNode": "Pierwszy ekran",
+    "reportPanels": "Panele raportów"
   },
   "ai": {
     "view": {

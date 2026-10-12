@@ -190,7 +190,8 @@
     "receiptUnread": "Не ўдалося прачытаць чэк",
     "receiptShoot": "Зрабіць фота",
     "receiptPick": "Выбраць з галерэі",
-    "itemsTotal": "Разам за пазіцыямі"
+    "itemsTotal": "Разам за пазіцыямі",
+    "fee": "Камісія"
   },
   "accounts": {
     "title": "Рахункі",
@@ -315,7 +316,11 @@
     "timesBought_one": "куплена {{count}} раз",
     "timesBought_few": "куплена {{count}} разы",
     "timesBought_many": "куплена {{count}} разоў",
-    "timesBought_other": "куплена {{count}} разу"
+    "timesBought_other": "куплена {{count}} разу",
+    "tabFees": "Камісіі",
+    "feesTotal": "Камісіі за перыяд",
+    "feesByAccount": "Па рахунках",
+    "feesByType": "Па тыпе"
   },
   "categories": {
     "empty": "Катэгорый пакуль няма",
@@ -542,7 +547,8 @@
     "lightFrom": "Ад",
     "lightTo": "Да",
     "reorder": "Перацягніце, каб змяніць парадак",
-    "startNode": "Пачатковы экран"
+    "startNode": "Пачатковы экран",
+    "reportPanels": "Панэлі справаздач"
   },
   "ai": {
     "view": {

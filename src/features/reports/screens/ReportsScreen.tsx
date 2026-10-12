@@ -21,7 +21,12 @@ import { OverviewPanel } from '@/features/reports/components/OverviewPanel';
 import { PeriodBar } from '@/features/reports/components/PeriodBar';
 import { ReportSettingsSheet } from '@/features/reports/components/ReportSettingsSheet';
 import { WorthPanel } from '@/features/reports/components/WorthPanel';
-import { reportTabList, showsGrain } from '@/features/reports/domain/tabs';
+import {
+  reportTabList,
+  showsGrain,
+  shownTabs,
+} from '@/features/reports/domain/tabs';
+import { FeesPanel } from '@/features/reports/components/FeesPanel';
 import type { ReportTab } from '@/features/reports/domain/tabs';
 import type { Grain } from '@/features/reports/domain/cash-flow';
 import {
@@ -54,9 +59,14 @@ const ReportsScreen = () => {
     width - RAIL_WIDTH - RAIL_BORDER - SPACE.screenX * 2 - CARD_PADDING * 2;
 
   const reportOrder = useNavigationStore((state) => state.reportOrder);
-  const setReportOrder = useNavigationStore((state) => state.setReportOrder);
+  const hiddenReports = useNavigationStore((state) => state.hiddenReports);
+  const shown = useMemo(
+    () => shownTabs(reportOrder, hiddenReports),
+    [reportOrder, hiddenReports],
+  );
 
-  const [tab, setTab] = useState<ReportTab>('overview');
+  const [chosenTab, setTab] = useState<ReportTab>('overview');
+  const tab = shown.includes(chosenTab) ? chosenTab : (shown[0] ?? 'overview');
   const [cursor, setCursor] = useState<PeriodCursor>(() => newCursor('month'));
   const [accountId, setAccountId] = useState<string | null>(null);
   const [kind, setKind] = useState<CategoryKind>('expense');
@@ -82,6 +92,7 @@ const ReportsScreen = () => {
     budgetLines,
     flow,
     worth,
+    fees,
   } = useReportData(range, grain, accountId);
 
   const accountIds = accountId ? [accountId] : undefined;
@@ -175,6 +186,14 @@ const ReportsScreen = () => {
         }
       />
     ),
+    fees: (
+      <FeesPanel
+        report={fees}
+        baseCurrency={baseCurrency}
+        locale={locale}
+        onAccount={(id) => drillDown({ range, accountIds: [id] })}
+      />
+    ),
     worth: (
       <WorthPanel
         worth={worth}
@@ -207,7 +226,7 @@ const ReportsScreen = () => {
 
       <View className="flex-1 flex-row">
         <SideRail
-          options={reportOrder.map((key) => {
+          options={shown.map((key) => {
             const entry = reportTabList.find((one) => one.key === key);
 
             return {
@@ -218,7 +237,6 @@ const ReportsScreen = () => {
           })}
           value={tab}
           onChange={setTab}
-          onReorder={(order) => void setReportOrder(order)}
         />
 
         {loading ? (
@@ -226,8 +244,8 @@ const ReportsScreen = () => {
             <Loader />
           </View>
         ) : (
-          <TabPager index={Math.max(0, reportOrder.indexOf(tab))}>
-            {reportOrder.map((key) => (
+          <TabPager index={Math.max(0, shown.indexOf(tab))}>
+            {shown.map((key) => (
               <ScrollArea
                 key={key}
                 contentContainerClassName={LAYOUT.screen}

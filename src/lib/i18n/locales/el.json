@@ -186,7 +186,8 @@
     "receiptUnread": "Η απόδειξη δεν διαβάστηκε",
     "receiptShoot": "Λήψη φωτογραφίας",
     "receiptPick": "Επιλογή φωτογραφίας",
-    "itemsTotal": "Σύνολο ειδών"
+    "itemsTotal": "Σύνολο ειδών",
+    "fee": "Προμήθεια"
   },
   "accounts": {
     "title": "Λογαριασμοί",
@@ -307,7 +308,11 @@
     "previousPeriod": "Προηγούμενη περίοδος",
     "nextPeriod": "Επόμενη περίοδος",
     "timesBought_one": "αγοράστηκε {{count}} φορά",
-    "timesBought_other": "αγοράστηκε {{count}} φορές"
+    "timesBought_other": "αγοράστηκε {{count}} φορές",
+    "tabFees": "Χρεώσεις",
+    "feesTotal": "Χρεώσεις περιόδου",
+    "feesByAccount": "Ανά λογαριασμό",
+    "feesByType": "Ανά τύπο"
   },
   "categories": {
     "empty": "Δεν υπάρχουν ακόμη κατηγορίες",
@@ -530,7 +535,8 @@
     "lightFrom": "Από",
     "lightTo": "Έως",
     "reorder": "Σύρετε για αναδιάταξη",
-    "startNode": "Πρώτη οθόνη"
+    "startNode": "Πρώτη οθόνη",
+    "reportPanels": "Πίνακες αναφορών"
   },
   "ai": {
     "view": {

@@ -188,7 +188,8 @@
     "receiptUnread": "Bonul nu a putut fi citit",
     "receiptShoot": "Fă o poză",
     "receiptPick": "Alege o poză",
-    "itemsTotal": "Total articole"
+    "itemsTotal": "Total articole",
+    "fee": "Comision"
   },
   "accounts": {
     "title": "Conturi",
@@ -311,7 +312,11 @@
     "nextPeriod": "Perioada următoare",
     "timesBought_one": "cumpărat de {{count}} dată",
     "timesBought_few": "cumpărat de {{count}} ori",
-    "timesBought_other": "cumpărat de {{count}} de ori"
+    "timesBought_other": "cumpărat de {{count}} de ori",
+    "tabFees": "Comisioane",
+    "feesTotal": "Comisioane în perioadă",
+    "feesByAccount": "După cont",
+    "feesByType": "După tip"
   },
   "categories": {
     "empty": "Încă nu există categorii",
@@ -536,7 +541,8 @@
     "lightFrom": "De la",
     "lightTo": "Până la",
     "reorder": "Trage pentru a reordona",
-    "startNode": "Primul ecran"
+    "startNode": "Primul ecran",
+    "reportPanels": "Panouri de rapoarte"
   },
   "ai": {
     "view": {

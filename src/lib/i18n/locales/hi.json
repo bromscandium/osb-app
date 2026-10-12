@@ -186,7 +186,8 @@
     "receiptUnread": "रसीद पढ़ी नहीं जा सकी",
     "receiptShoot": "फ़ोटो लें",
     "receiptPick": "फ़ोटो चुनें",
-    "itemsTotal": "वस्तुओं का कुल"
+    "itemsTotal": "वस्तुओं का कुल",
+    "fee": "शुल्क"
   },
   "accounts": {
     "title": "खाते",
@@ -307,7 +308,11 @@
     "previousPeriod": "पिछली अवधि",
     "nextPeriod": "अगली अवधि",
     "timesBought_one": "{{count}} बार खरीदा",
-    "timesBought_other": "{{count}} बार खरीदा"
+    "timesBought_other": "{{count}} बार खरीदा",
+    "tabFees": "शुल्क",
+    "feesTotal": "इस अवधि के शुल्क",
+    "feesByAccount": "खाते के अनुसार",
+    "feesByType": "प्रकार के अनुसार"
   },
   "categories": {
     "empty": "अभी कोई श्रेणी नहीं",
@@ -530,7 +535,8 @@
     "lightFrom": "से",
     "lightTo": "तक",
     "reorder": "क्रम बदलने के लिए खींचें",
-    "startNode": "पहली स्क्रीन"
+    "startNode": "पहली स्क्रीन",
+    "reportPanels": "रिपोर्ट पैनल"
   },
   "ai": {
     "view": {
