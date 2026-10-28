@@ -28,6 +28,24 @@ const RISE = 28;
 const CENTRED_SHARE = 0.66;
 const BOTTOM_SHARE = 0.82;
 
+const PLACEMENTS: Record<
+  NonNullable<Props['anchor']>,
+  { share: number; outer: string; frame: string; padded: boolean }
+> = {
+  bottom: {
+    share: BOTTOM_SHARE,
+    outer: 'justify-end',
+    frame: 'rounded-t-xl border-b-0',
+    padded: true,
+  },
+  center: {
+    share: CENTRED_SHARE,
+    outer: `items-center justify-center ${LAYOUT.screenX}`,
+    frame: 'rounded-xl',
+    padded: false,
+  },
+};
+
 export const Overlay = ({
   visible,
   onClose,
@@ -47,7 +65,8 @@ export const Overlay = ({
   const insets = useSafeAreaInsets();
   const keyboard = useKeyboardHeight();
 
-  const share = anchor === 'bottom' ? BOTTOM_SHARE : CENTRED_SHARE;
+  const placement = PLACEMENTS[anchor];
+  const share = placement.share;
   const standing = height * share - insets.top - insets.bottom;
 
   const free = Animated.subtract(
@@ -127,12 +146,7 @@ export const Overlay = ({
 
         <View className="flex-1">
           <Pressable
-            className={cn(
-              'flex-1',
-              anchor === 'bottom'
-                ? 'justify-end'
-                : `items-center justify-center ${LAYOUT.screenX}`,
-            )}
+            className={cn('flex-1', placement.outer)}
             onPress={onClose}
           >
             <Animated.View style={contentStyle} className="w-full">
@@ -144,16 +158,13 @@ export const Overlay = ({
                   onPress={(event) => event.stopPropagation()}
                   style={{
                     flexShrink: 1,
-                    paddingBottom:
-                      anchor === 'bottom'
-                        ? insets.bottom + SPACE.section
-                        : undefined,
+                    paddingBottom: placement.padded
+                      ? insets.bottom + SPACE.section
+                      : undefined,
                   }}
                   className={cn(
                     'w-full border border-border bg-card p-4',
-                    anchor === 'bottom'
-                      ? 'rounded-t-xl border-b-0'
-                      : 'rounded-xl',
+                    placement.frame,
                     className,
                   )}
                 >

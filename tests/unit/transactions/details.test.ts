@@ -14,6 +14,7 @@ const source = (over: Partial<DetailSource> = {}): DetailSource => ({
   rate: null,
   account: 'Cash',
   counterAccount: null,
+  balanceAfter: null,
   category: 'Food',
   payee: null,
   tags: null,

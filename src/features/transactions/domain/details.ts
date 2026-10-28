@@ -9,6 +9,7 @@ export interface DetailSource {
   rate: string | null;
   account: string | null;
   counterAccount: string | null;
+  balanceAfter: string | null;
   category: string | null;
   payee: string | null;
   tags: string | null;
@@ -72,6 +73,11 @@ const SPECS: readonly DetailSpec[] = [
     id: 'counterAccount',
     label: 'transactions.counterAccount',
     icon: 'ArrowLeftRight',
+  },
+  {
+    id: 'balanceAfter',
+    label: 'transactions.balanceAfter',
+    icon: 'Scale',
   },
   { id: 'payee', label: 'transactions.item', icon: 'ShoppingBag' },
   { id: 'tags', label: 'transactions.tags', icon: 'Tags' },

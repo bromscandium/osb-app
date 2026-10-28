@@ -8,6 +8,7 @@
     "global.css"
   ],
   "ignoreDependencies": [
+    "@stryker-mutator/command-runner",
     "@expo/ngrok",
     "babel-plugin-react-compiler",
     "babel-plugin-transform-remove-console",

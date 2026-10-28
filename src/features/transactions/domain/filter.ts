@@ -115,31 +115,40 @@ export interface PreparedFilter {
   range: { from: string | null; to: string | null };
 }
 
+const matchesStatus = (
+  row: SearchableRow,
+  filter: TransactionFilter,
+): boolean =>
+  filter.statuses.length === 0 ||
+  (row.status !== undefined && filter.statuses.includes(row.status));
+
+const matchesTags = (row: SearchableRow, filter: TransactionFilter): boolean =>
+  filter.tagIds.length === 0 ||
+  row.tagIds === undefined ||
+  row.tagIds.some((id) => filter.tagIds.includes(id));
+
+const matchesFacets = (
+  row: SearchableRow,
+  filter: TransactionFilter,
+): boolean => {
+  if (filter.types.length > 0 && !filter.types.includes(row.type)) return false;
+  if (filter.split && !row.splitGroupId) return false;
+  if (!matchesStatus(row, filter)) return false;
+  if (!includesAny(filter.accountIds, row.accountId)) return false;
+  if (!includesAny(filter.categoryIds, row.categoryId)) return false;
+  if (!includesAny(filter.counterAccountIds, row.counterAccountId))
+    return false;
+
+  return matchesTags(row, filter);
+};
+
 export const matchesFilter = (
   row: SearchableRow,
   filter: TransactionFilter,
   today = new Date(),
   prepared?: PreparedFilter,
 ): boolean => {
-  if (filter.types.length > 0 && !filter.types.includes(row.type)) return false;
-  if (filter.split && !row.splitGroupId) return false;
-  if (
-    filter.statuses.length > 0 &&
-    (row.status === undefined || !filter.statuses.includes(row.status))
-  )
-    return false;
-  if (!includesAny(filter.accountIds, row.accountId)) return false;
-  if (!includesAny(filter.categoryIds, row.categoryId)) return false;
-  if (!includesAny(filter.counterAccountIds, row.counterAccountId))
-    return false;
-
-  if (
-    filter.tagIds.length > 0 &&
-    row.tagIds !== undefined &&
-    !row.tagIds.some((id) => filter.tagIds.includes(id))
-  ) {
-    return false;
-  }
+  if (!matchesFacets(row, filter)) return false;
 
   const range =
     prepared?.range ?? resolvePeriod(filter.period, today, filter.custom);

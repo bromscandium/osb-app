@@ -18,6 +18,88 @@ import { useSquare } from '@/hooks/useSquare';
 
 const LIFT_SPAN = 2000;
 
+const liftStyle = (
+  keyboardHeight: Animated.Value,
+  chrome: number,
+  bottom: number,
+) => {
+  const below = chrome > 0 ? chrome : bottom;
+  const resting = chrome > 0 ? 0 : bottom;
+
+  return {
+    paddingBottom: keyboardHeight.interpolate({
+      inputRange: [0, Math.max(1, below)],
+      outputRange: [SPACE.gutter + resting, SPACE.gutter],
+      extrapolate: 'clamp' as const,
+    }),
+    transform: [
+      {
+        translateY: keyboardHeight.interpolate({
+          inputRange: [0, below, below + LIFT_SPAN],
+          outputRange: [0, 0, -LIFT_SPAN],
+          extrapolate: 'clamp' as const,
+        }),
+      },
+    ],
+  };
+};
+
+const FilterButton = ({
+  icon,
+  label,
+  count,
+  onPress,
+}: {
+  icon: IconName;
+  label?: string;
+  count: number;
+  onPress: () => void;
+}) => {
+  const theme = useTheme();
+
+  return (
+    <SquareButton
+      icon={icon}
+      label={label ?? ''}
+      tone={count > 0 ? theme.primary : undefined}
+      onPress={onPress}
+    >
+      {count > 0 ? (
+        <View className="absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1">
+          <Text variant="caption" tone="onPrimary">
+            {count}
+          </Text>
+        </View>
+      ) : null}
+    </SquareButton>
+  );
+};
+
+const ClearButton = ({
+  shown,
+  label,
+  onPress,
+}: {
+  shown: boolean;
+  label: string;
+  onPress: () => void;
+}) => {
+  const theme = useTheme();
+
+  if (!shown) return null;
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      className="active:opacity-70"
+    >
+      <X color={theme.mutedForeground} size={18} />
+    </Pressable>
+  );
+};
+
 interface Props {
   value: string;
   placeholder: string;
@@ -52,44 +134,18 @@ export const SearchBar = ({
   const keyboardHeight = useKeyboardHeight();
   const report = useReportFloatingChrome();
   const chrome = useBottomSpace() ?? 0;
-  const below = chrome > 0 ? chrome : insets.bottom;
-  const resting = chrome > 0 ? 0 : insets.bottom;
   const create = useOnce(onCreate ?? (() => undefined));
-
-  const style = {
-    paddingBottom: keyboardHeight.interpolate({
-      inputRange: [0, Math.max(1, below)],
-      outputRange: [SPACE.gutter + resting, SPACE.gutter],
-      extrapolate: 'clamp' as const,
-    }),
-    transform: [
-      {
-        translateY: keyboardHeight.interpolate({
-          inputRange: [0, below, below + LIFT_SPAN],
-          outputRange: [0, 0, -LIFT_SPAN],
-          extrapolate: 'clamp' as const,
-        }),
-      },
-    ],
-  };
+  const style = liftStyle(keyboardHeight, chrome, insets.bottom);
 
   const row = (
     <View className="flex-row items-center gap-2">
       {onOpenFilters ? (
-        <SquareButton
+        <FilterButton
           icon={filterIcon}
-          label={filterLabel ?? ''}
-          tone={filterCount > 0 ? theme.primary : undefined}
+          label={filterLabel}
+          count={filterCount}
           onPress={onOpenFilters}
-        >
-          {filterCount > 0 ? (
-            <View className="absolute -right-1 -top-1 h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1">
-              <Text variant="caption" tone="onPrimary">
-                {filterCount}
-              </Text>
-            </View>
-          ) : null}
-        </SquareButton>
+        />
       ) : null}
       <View
         style={{ height: square(48).height }}
@@ -104,16 +160,11 @@ export const SearchBar = ({
           onChangeText={onChange}
           returnKeyType="search"
         />
-        {value ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={clearLabel}
-            onPress={() => onChange('')}
-            className="active:opacity-70"
-          >
-            <X color={theme.mutedForeground} size={18} />
-          </Pressable>
-        ) : null}
+        <ClearButton
+          shown={Boolean(value)}
+          label={clearLabel}
+          onPress={() => onChange('')}
+        />
       </View>
 
       {onCreate ? (

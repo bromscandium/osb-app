@@ -66,6 +66,7 @@
     "selectAccount": "Chọn một tài khoản",
     "selectCategory": "Chọn một hạng mục",
     "counterAccount": "Tài khoản nhận",
+    "balanceAfter": "Số dư sau",
     "notFound": "Giao dịch này không còn nữa",
     "errors": {
       "amount": "Hãy nhập số tiền lớn hơn không.",
@@ -690,7 +691,12 @@
     "writeToAuthor": "Viết cho tác giả",
     "donate": "Ủng hộ công việc này",
     "donateHint": "OSB miễn phí và không gửi gì đi đâu. Cách ủng hộ hữu ích nhất là mở issue trên GitHub — một ý tưởng, một lỗi, một bản sửa. Tôi đều đọc.",
-    "openIssues": "Mở issues trên GitHub"
+    "openIssues": "Mở issues trên GitHub",
+    "diagnostics": "Chẩn đoán",
+    "diagnosticsEmail": "Gửi qua email",
+    "diagnosticsSave": "Lưu vào Tải xuống",
+    "diagnosticsSubject": "Chẩn đoán OSB {{version}}",
+    "diagnosticsFailed": "Không thể xuất dữ liệu chẩn đoán."
   },
   "data": {
     "importTitle": "Nhập",

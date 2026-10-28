@@ -69,3 +69,35 @@ else sees it.
 One payment counted across a span of time: a yearly subscription paid once but
 shown as a monthly share in reports and budgets, or a large purchase spread over
 the months it is used.
+
+## iOS
+
+The owner moves to an iPhone 14, so the app has to run on iOS as well. It stays
+one codebase — Expo and React Native build both platforms from the same
+TypeScript — but several pieces are Android-only today and need an iOS
+counterpart or an honest absence:
+
+- **Building and signing.** iOS builds need Xcode on a Mac, or EAS Build in
+  the cloud from this Linux machine. Installing on a real iPhone needs an Apple
+  Developer account (paid yearly) for signing; TestFlight is the way to put a
+  build on the phone without the App Store.
+- **Native modules written for Android only** — `modules/osb-back` (predictive
+  back), `osb-notices` (reading bank notifications), `osb-build` (build facts on
+  the About page), `osb-icons` (alternate icons): each needs a Swift side or a
+  platform check.
+- **Reading bank notifications is impossible on iOS** — Apple gives no app
+  access to other apps' notifications. On iPhone the replacement is **Apple Pay
+  through Shortcuts**: the Shortcuts app has a personal automation triggered by a
+  Wallet transaction (tapping a card in Wallet). It hands over the merchant, the
+  amount and the card, and runs without asking. The shortcut passes them into
+  OSB — through an App Intent the app exposes, or an `osb://` deep link — and OSB
+  writes a draft, the same way the Android notification reader does. It only sees
+  payments made with Apple Pay; card-number and online payments still come from
+  bank APIs (Monobank, Binance) or statement import.
+- **The home-screen widget** is a separate WidgetKit extension written in
+  SwiftUI; the Android widget does not carry over.
+- **Back gesture** — iOS has its own edge swipe; the custom slide built for
+  Android's predictive back must not fight it.
+- **Everything else** — the ledger, SQLite, reports, assistant, backups,
+  secure storage (Keychain instead of Keystore) — works on iOS with little or
+  no change, but each screen has to be checked on the device.

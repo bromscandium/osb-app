@@ -66,6 +66,7 @@
     "selectAccount": "Konto wählen",
     "selectCategory": "Kategorie wählen",
     "counterAccount": "Zielkonto",
+    "balanceAfter": "Saldo danach",
     "notFound": "Diese Buchung gibt es nicht mehr",
     "errors": {
       "amount": "Gib einen Betrag über null ein.",
@@ -700,7 +701,12 @@
     "writeToAuthor": "Dem Autor schreiben",
     "donate": "Die Arbeit unterstützen",
     "donateHint": "OSB ist kostenlos und sendet nichts nach außen. Am hilfreichsten ist ein Issue auf GitHub — eine Idee, ein Fehler, eine Korrektur. Ich lese sie.",
-    "openIssues": "Issues auf GitHub öffnen"
+    "openIssues": "Issues auf GitHub öffnen",
+    "diagnostics": "Diagnose",
+    "diagnosticsEmail": "Per E-Mail senden",
+    "diagnosticsSave": "In Downloads speichern",
+    "diagnosticsSubject": "OSB-Diagnose {{version}}",
+    "diagnosticsFailed": "Die Diagnose konnte nicht exportiert werden."
   },
   "data": {
     "importTitle": "Importieren",

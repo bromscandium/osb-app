@@ -16,12 +16,11 @@ import {
   itemAdded,
   itemChanged,
   itemDropped,
-  itemsIn,
   piecesWritten,
-  typingIn,
 } from '../domain/items';
 import { priceDropped, pricedAt, pricesReshaped } from '../domain/item-prices';
 import type { Suggestion } from '../domain/suggestions';
+import { itemEntry } from '../domain/item-entry';
 
 const SUGGESTION_BOX_HEIGHT = 200;
 
@@ -38,6 +37,51 @@ interface Props {
   onBlur: () => void;
   onSuggestion?: (suggestion: Suggestion) => void;
 }
+
+interface BoxProps {
+  suggestions: readonly Suggestion[];
+  locale: string;
+  onTake: (suggestion: Suggestion) => void;
+}
+
+const SuggestionBox = ({ suggestions, locale, onTake }: BoxProps) => (
+  <View style={{ zIndex: 20 }}>
+    <ScrollArea
+      style={{
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        top: 0,
+        maxHeight: SUGGESTION_BOX_HEIGHT,
+        elevation: 8,
+      }}
+      className="overflow-hidden rounded-lg border border-border bg-card"
+    >
+      {suggestions.map((suggestion, at) => (
+        <Pressable
+          key={suggestion.name}
+          accessibilityRole="button"
+          onPress={() => onTake(suggestion)}
+          className={`flex-row items-center justify-between gap-3 px-3 py-3 active:opacity-70 ${
+            at === 0 ? '' : 'border-t border-border'
+          }`}
+        >
+          <Text numberOfLines={1} className="flex-1">
+            {suggestion.name}
+          </Text>
+
+          <Text variant="caption">
+            {formatUnsigned(
+              microsFromRaw(suggestion.amount),
+              suggestion.currency,
+              { locale },
+            )}
+          </Text>
+        </Pressable>
+      ))}
+    </ScrollArea>
+  </View>
+);
 
 export const TransactionItemField = ({
   value,
@@ -59,52 +103,19 @@ export const TransactionItemField = ({
 
   const showing = focused && taken !== value && suggestions.length > 0;
 
-  const held = separate ? itemsIn(value) : [];
-  const typing = separate ? typingIn(value) : value;
-  const canAdd = separate && typing.trim().length > 0;
+  const { held, typing, canAdd } = itemEntry(value, separate);
 
   const suggestionBox = showing ? (
-    <View style={{ zIndex: 20 }}>
-      <ScrollArea
-        style={{
-          position: 'absolute',
-          left: 0,
-          right: 0,
-          top: 0,
-          maxHeight: SUGGESTION_BOX_HEIGHT,
-          elevation: 8,
-        }}
-        className="overflow-hidden rounded-lg border border-border bg-card"
-      >
-        {suggestions.map((suggestion, at) => (
-          <Pressable
-            key={suggestion.name}
-            accessibilityRole="button"
-            onPress={() => {
-              Keyboard.dismiss();
-              setFocused(false);
-              setTaken(suggestion.name);
-              onSuggestion?.(suggestion);
-            }}
-            className={`flex-row items-center justify-between gap-3 px-3 py-3 active:opacity-70 ${
-              at === 0 ? '' : 'border-t border-border'
-            }`}
-          >
-            <Text numberOfLines={1} className="flex-1">
-              {suggestion.name}
-            </Text>
-
-            <Text variant="caption">
-              {formatUnsigned(
-                microsFromRaw(suggestion.amount),
-                suggestion.currency,
-                { locale: i18n.language },
-              )}
-            </Text>
-          </Pressable>
-        ))}
-      </ScrollArea>
-    </View>
+    <SuggestionBox
+      suggestions={suggestions}
+      locale={i18n.language}
+      onTake={(suggestion) => {
+        Keyboard.dismiss();
+        setFocused(false);
+        setTaken(suggestion.name);
+        onSuggestion?.(suggestion);
+      }}
+    />
   ) : null;
 
   if (!separate)

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 import { buildLine } from '@/features/settings/domain/build-line';
+import { DiagnosticsSection } from '@/features/settings/components/DiagnosticsSection';
 import { readBuild } from '@modules/osb-build';
 
 import { Section } from '@/components/rows/Section';
@@ -85,6 +86,8 @@ const AboutScreen = () => {
             />
           </View>
         </Section>
+
+        <DiagnosticsSection />
 
         <Section title={t('about.source')} hint={t('about.sourceHint')}>
           <Button

@@ -18,6 +18,7 @@ const formatterFor = (
 ): Intl.NumberFormat => {
   const key = `${locale}|${currency}|${signDisplay}|${maximumFractionDigits}`;
   const known = formatters.get(key);
+  // Stryker disable next-line ConditionalExpression: a cache hit and a fresh formatter format alike; the cache only spares rebuilding one per row
   if (known) return known;
 
   const made = new Intl.NumberFormat(locale, {
@@ -27,6 +28,7 @@ const formatterFor = (
     maximumFractionDigits,
   });
 
+  // Stryker disable next-line all: filling the cache changes speed, not output
   formatters.set(key, made);
 
   return made;
@@ -62,7 +64,7 @@ export const formatAmountInput = (amount: Micros): string =>
 
 export const parseAmountInput = (input: string): number | null => {
   const normalised = input.replace(',', '.').replace(/\s/g, '');
-  if (normalised === '' || normalised === '.') return null;
+  if (normalised === '') return null;
 
   const parsed = Number(normalised);
   return Number.isFinite(parsed) ? parsed : null;

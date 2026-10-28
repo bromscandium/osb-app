@@ -39,6 +39,24 @@ export const accountOptions = (
   ];
 };
 
+const sectionOf = (
+  account: AccountRow,
+  title: string,
+): OptionSection<string> => ({
+  key: title,
+  title,
+  icon: account.typeIcon ?? null,
+  data: [],
+});
+
+const optionOf = (account: AccountRow) => ({
+  value: account.id,
+  label: account.name,
+  hint: account.currency,
+  icon: account.icon ?? account.typeIcon ?? null,
+  color: account.color ?? null,
+});
+
 export const accountSections = (
   rows: readonly AccountRow[],
   fallbackTitle: string,
@@ -50,20 +68,9 @@ export const accountSections = (
     if (!settings.includeArchived && account.archived) continue;
 
     const title = account.typeName ?? fallbackTitle;
-    const section = byType.get(title) ?? {
-      key: title,
-      title,
-      icon: account.typeIcon ?? null,
-      data: [],
-    };
+    const section = byType.get(title) ?? sectionOf(account, title);
 
-    section.data.push({
-      value: account.id,
-      label: account.name,
-      hint: account.currency,
-      icon: account.icon ?? account.typeIcon ?? null,
-      color: account.color ?? null,
-    });
+    section.data.push(optionOf(account));
     byType.set(title, section);
   }
 

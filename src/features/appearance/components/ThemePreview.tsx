@@ -66,6 +66,7 @@ export const ThemePreview = () => {
     rate: null,
     account: t('tabs.accounts'),
     counterAccount: null,
+    balanceAfter: null,
     category: t('appearance.previewHeading'),
     payee: null,
     tags: null,

@@ -52,3 +52,7 @@ modules/*/android/build/
 
 # local reference shots
 /screens/
+
+# --- mutation testing output ---
+/reports/
+/.stryker-tmp/

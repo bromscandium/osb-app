@@ -11,6 +11,57 @@ interface Props {
   onPressRow?: (id: string) => void;
 }
 
+const tintStyle = (tint: string | undefined) =>
+  tint ? { color: tint } : undefined;
+
+const DetailValue = ({ row, muted }: { row: DetailRow; muted: string }) => {
+  if (row.chips) {
+    return (
+      <View className="flex-1 flex-row flex-wrap justify-end gap-2">
+        {row.chips.map((chip) => (
+          <View
+            key={chip.key}
+            className="rounded-full border px-3 py-1"
+            style={{
+              borderColor: chip.color,
+              backgroundColor: `${chip.color}1F`,
+            }}
+          >
+            <Text variant="caption" style={{ color: chip.color }}>
+              {chip.label}
+            </Text>
+          </View>
+        ))}
+      </View>
+    );
+  }
+
+  if (row.mark) {
+    return (
+      <View className="flex-1 flex-row items-center justify-end gap-1">
+        <Icon
+          name={row.mark}
+          size={16}
+          strokeWidth={2.4}
+          color={row.tint ?? muted}
+        />
+
+        <Text style={tintStyle(row.tint)}>{row.value}</Text>
+      </View>
+    );
+  }
+
+  return (
+    <Text
+      variant={row.lead ? 'subheading' : undefined}
+      className="flex-1 text-right"
+      style={tintStyle(row.tint)}
+    >
+      {row.value}
+    </Text>
+  );
+};
+
 export const DetailList = ({ rows, onPressRow }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -37,45 +88,7 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
             {t(row.label)}
           </Text>
 
-          {row.chips ? (
-            <View className="flex-1 flex-row flex-wrap justify-end gap-2">
-              {row.chips.map((chip) => (
-                <View
-                  key={chip.key}
-                  className="rounded-full border px-3 py-1"
-                  style={{
-                    borderColor: chip.color,
-                    backgroundColor: `${chip.color}1F`,
-                  }}
-                >
-                  <Text variant="caption" style={{ color: chip.color }}>
-                    {chip.label}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          ) : row.mark ? (
-            <View className="flex-1 flex-row items-center justify-end gap-1">
-              <Icon
-                name={row.mark}
-                size={16}
-                strokeWidth={2.4}
-                color={row.tint ?? theme.mutedForeground}
-              />
-
-              <Text style={row.tint ? { color: row.tint } : undefined}>
-                {row.value}
-              </Text>
-            </View>
-          ) : (
-            <Text
-              variant={row.lead ? 'subheading' : undefined}
-              className="flex-1 text-right"
-              style={row.tint ? { color: row.tint } : undefined}
-            >
-              {row.value}
-            </Text>
-          )}
+          <DetailValue row={row} muted={theme.mutedForeground} />
         </Pressable>
       ))}
     </View>

@@ -155,10 +155,7 @@ const entryType = (
   return value === 'income' ? 'income' : 'expense';
 };
 
-export const readEntryReply = (
-  text: string,
-  context: EntryContext,
-): EntryReply | null => {
+const readObject = (text: string): Record<string, unknown> | null => {
   let held: unknown;
 
   try {
@@ -171,25 +168,42 @@ export const readEntryReply = (
     return null;
   }
 
-  const row = held as Record<string, unknown>;
+  return held as Record<string, unknown>;
+};
+
+const readCurrency = (value: unknown, base: string): string => {
+  const currency = asText(value)?.toUpperCase() ?? base;
+
+  return /^[A-Z]{3}$/.test(currency) ? currency : base;
+};
+
+const readOccurredAt = (value: unknown, today: string): string => {
+  const when = asText(value);
+  const parsed = when === null ? NaN : Date.parse(when);
+
+  return Number.isFinite(parsed) ? new Date(parsed).toISOString() : today;
+};
+
+export const readEntryReply = (
+  text: string,
+  context: EntryContext,
+): EntryReply | null => {
+  const row = readObject(text);
+
+  if (row === null) return null;
+
   const counterAccountId = known(row.counterAccountId, context.accounts);
   const amount = Number(row.amount);
 
   if (!Number.isFinite(amount) || amount < 0) return null;
 
-  const currency = asText(row.currency)?.toUpperCase() ?? context.baseCurrency;
-  const when = asText(row.occurredAt);
-  const parsed = when === null ? NaN : Date.parse(when);
-
   return {
     type: entryType(row.type, counterAccountId),
     amount,
-    currency: /^[A-Z]{3}$/.test(currency) ? currency : context.baseCurrency,
+    currency: readCurrency(row.currency, context.baseCurrency),
     payee: named(asText(row.payee) ?? asText(row.note)),
     note: asText(row.payee) === null ? null : asText(row.note),
-    occurredAt: Number.isFinite(parsed)
-      ? new Date(parsed).toISOString()
-      : context.today,
+    occurredAt: readOccurredAt(row.occurredAt, context.today),
     categoryId:
       counterAccountId === null
         ? known(row.categoryId, context.categories)
@@ -203,24 +217,20 @@ export const readEntryReply = (
 };
 
 export const missingIn = (draft: EntryReply): TranslationKey[] => {
-  const gaps: TranslationKey[] = [];
   const parts = draft.parts ?? [];
   const partsHoldAccounts =
     parts.length > 0 && parts.every((part) => part.accountId !== null);
+  const transfer = draft.type === 'transfer';
+  const checks: readonly (readonly [boolean, TranslationKey])[] = [
+    [!draft.accountId && !partsHoldAccounts, 'transactions.account'],
+    [transfer && !draft.counterAccountId, 'transactions.counterAccount'],
+    [
+      !transfer && parts.length === 0 && !draft.categoryId,
+      'transactions.category',
+    ],
+  ];
 
-  if (!draft.accountId && !partsHoldAccounts) gaps.push('transactions.account');
-  if (draft.type === 'transfer' && !draft.counterAccountId) {
-    gaps.push('transactions.counterAccount');
-  }
-  if (
-    draft.type !== 'transfer' &&
-    (draft.parts ?? []).length === 0 &&
-    !draft.categoryId
-  ) {
-    gaps.push('transactions.category');
-  }
-
-  return gaps;
+  return checks.filter(([gap]) => gap).map(([, key]) => key);
 };
 
 export const partsLeft = (

@@ -2,16 +2,39 @@ import { and, eq, isNotNull, lt, ne, or, sql, type SQL } from 'drizzle-orm';
 
 import { transactions } from '@/lib/db/schema';
 
-export const ACCOUNT_MOVEMENT = sql<number>`coalesce((
+export interface LedgerPoint {
+  occurredAt: string;
+  createdAt: string;
+  id: string;
+}
+
+const upTo = (point: LedgerPoint | null): SQL =>
+  point === null
+    ? sql``
+    : sql`and t.occurred_at <= ${point.occurredAt} and (
+        t.occurred_at < ${point.occurredAt}
+        or t.created_at < ${point.createdAt}
+        or (t.created_at = ${point.createdAt} and t.id <= ${point.id})
+      )`;
+
+export const accountMovement = (
+  point: LedgerPoint | null,
+) => sql<number>`coalesce((
   select sum(t.account_amount - coalesce(t.fee_account_amount, 0))
   from transactions t
-  where t.account_id = accounts.id and t.status = 'accepted'
+  where t.account_id = accounts.id and t.status = 'accepted' ${upTo(point)}
 ), 0)`;
 
-export const COUNTER_MOVEMENT = sql<number>`coalesce((
+export const counterMovement = (
+  point: LedgerPoint | null,
+) => sql<number>`coalesce((
   select sum(t.counter_amount) from transactions t
-  where t.counter_account_id = accounts.id and t.status = 'accepted'
+  where t.counter_account_id = accounts.id and t.status = 'accepted' ${upTo(point)}
 ), 0)`;
+
+export const ACCOUNT_MOVEMENT = accountMovement(null);
+
+export const COUNTER_MOVEMENT = counterMovement(null);
 
 export const IN_STATISTICS = and(
   eq(transactions.status, 'accepted'),
@@ -41,6 +64,7 @@ export const carriedWhere = (
 ): SQL | undefined =>
   and(
     lt(transactions.occurredAt, before),
+    // Stryker disable next-line StringLiteral: a transfer without a fee adds nothing to carriedTotal; the clause only prunes rows
     or(ne(transactions.type, 'transfer'), isNotNull(transactions.fee)),
     IN_STATISTICS,
     accountId === null

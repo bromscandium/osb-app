@@ -337,6 +337,14 @@ is built from that list, so what the app can hold is one file to read.
 
 No key ships in any build. Everything here is entered by the person using it.
 
+## Logging
+
+Never `console` — ESLint refuses it outside `src/lib/log/sink.ts`, and a
+release build strips it anyway. Use `logger(namespace)` from `src/lib/log`
+and pass counts, durations, ids and failure kinds, never money, names, text or
+paths. What may and may not be logged, where the file lives and how it is
+exported is binding: see [specs/logging.md](../specs/logging.md).
+
 ## Help articles
 
 Help articles are **written in English and are not translated**. Everything

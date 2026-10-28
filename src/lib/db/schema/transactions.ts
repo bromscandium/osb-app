@@ -111,7 +111,10 @@ export const transactions = sqliteTable(
       table.occurredAt,
     ),
     index('transactions_category_idx').on(table.categoryId),
-    index('transactions_counter_account_idx').on(table.counterAccountId),
+    index('transactions_counter_account_occurred_idx').on(
+      table.counterAccountId,
+      table.occurredAt,
+    ),
     index('transactions_transfer_group_idx').on(table.transferGroupId),
     index('transactions_split_group_idx').on(table.splitGroupId),
     uniqueIndex('transactions_external_unique').on(

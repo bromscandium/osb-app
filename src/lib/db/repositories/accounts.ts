@@ -1,11 +1,17 @@
-import { eq, sql } from 'drizzle-orm';
+import { eq, inArray, sql } from 'drizzle-orm';
 
 import { accountTypes, accounts, db } from '@/lib/db';
 import type { AccountGroup } from '@/lib/db/schema/account-types';
 import type { IconName } from '@/components/icons/names';
 import { toMicros } from '@/lib/money';
 import { newId } from '@/lib/id';
-import { ACCOUNT_MOVEMENT, COUNTER_MOVEMENT } from '@/lib/db/ledger-sql';
+import {
+  ACCOUNT_MOVEMENT,
+  COUNTER_MOVEMENT,
+  accountMovement,
+  counterMovement,
+  type LedgerPoint,
+} from '@/lib/db/ledger-sql';
 
 export const accountListQuery = () =>
   db
@@ -159,3 +165,30 @@ export const setOpeningBalance = (
     .update(accounts)
     .set({ openingBalance: toMicros(opening) })
     .where(eq(accounts.id, id));
+
+export const accountFacesQuery = (ids: readonly string[]) =>
+  db
+    .select({
+      id: accounts.id,
+      name: accounts.name,
+      currency: accounts.currency,
+      icon: accounts.icon,
+      color: accounts.color,
+    })
+    .from(accounts)
+    .where(inArray(accounts.id, [...ids]));
+
+export const balancesAfterQuery = (
+  ids: readonly string[],
+  point: LedgerPoint,
+) =>
+  db
+    .select({
+      id: accounts.id,
+      currency: accounts.currency,
+      openingBalance: accounts.openingBalance,
+      movement: accountMovement(point),
+      counterMovement: counterMovement(point),
+    })
+    .from(accounts)
+    .where(inArray(accounts.id, [...ids]));

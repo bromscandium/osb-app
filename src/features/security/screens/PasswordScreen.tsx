@@ -29,6 +29,7 @@ import {
   secretKinds,
   type SecretKind,
 } from '@/features/security/domain/policy';
+import { passwordFormReady } from '@/features/security/domain/secret-form';
 
 const holdsPassword = async (): Promise<boolean> =>
   (await sealsBackups()) && (await heldPassword()) !== null;
@@ -51,12 +52,14 @@ const PasswordScreen = () => {
   const [busy, setBusy] = useState(false);
   const [removing, setRemoving] = useState(false);
 
-  const numeric = kind === 'password' || /^[0-9]*$/.test(secret);
-  const ready =
-    validatePassphrase(secret, confirmation) === null &&
-    numeric &&
-    (!changing || current.length > 0) &&
-    !busy;
+  const ready = passwordFormReady({
+    valid: validatePassphrase(secret, confirmation) === null,
+    kind,
+    secret,
+    changing,
+    current,
+    busy,
+  });
 
   const finish = async (message: string) => {
     await queryClient.invalidateQueries({ queryKey: ['backup'] });

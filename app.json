@@ -236,7 +236,8 @@
       ],
       "expo-background-task",
       "expo-audio",
-      "expo-image"
+      "expo-image",
+      "expo-mail-composer"
     ],
     "experiments": {
       "typedRoutes": true,

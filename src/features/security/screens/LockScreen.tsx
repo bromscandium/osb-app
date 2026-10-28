@@ -26,6 +26,37 @@ import {
   validateSecret,
   type SecretKind,
 } from '@/features/security/domain/lock';
+import {
+  lockFormReady,
+  lockMode,
+  pinKeyboard,
+} from '@/features/security/domain/secret-form';
+
+const FormErrors = ({
+  mismatch,
+  error,
+}: {
+  mismatch: boolean;
+  error: string | null;
+}) => {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      {mismatch ? (
+        <Text variant="caption" tone="destructive">
+          {t('security.errors.mismatch')}
+        </Text>
+      ) : null}
+
+      {error ? (
+        <Text variant="caption" tone="destructive">
+          {error}
+        </Text>
+      ) : null}
+    </>
+  );
+};
 
 const LockScreen = () => {
   const { t } = useTranslation();
@@ -38,7 +69,7 @@ const LockScreen = () => {
     queryFn: getLockSettings,
   });
 
-  const changing = settings?.hasSecret ?? false;
+  const { changing, byFinger, currentKeyboard } = lockMode(settings);
 
   const [kind, setKind] = useState<SecretKind>('pin');
   const [current, setCurrent] = useState('');
@@ -63,29 +94,29 @@ const LockScreen = () => {
     router.back();
   };
 
-  const byFinger = changing && (settings?.biometricsEnabled ?? false);
-
   const problem = validateSecret(kind, secret);
-  const ready =
-    !problem &&
-    secret === confirmation &&
-    (!changing || byFinger || current.length > 0) &&
-    share === null;
+  const ready = lockFormReady({
+    problem,
+    secret,
+    confirmation,
+    changing,
+    byFinger,
+    current,
+    share,
+  });
+
+  const provesCurrent = async (): Promise<boolean> => {
+    if (!changing) return true;
+    if (byFinger) return authenticate(t('security.changeReason'));
+    return secretMatches(current, setShare);
+  };
 
   const submit = async () => {
     setError(null);
     setShare(0);
 
     try {
-      if (changing && byFinger) {
-        const passed = await authenticate(t('security.changeReason'));
-
-        if (!passed) {
-          setShare(null);
-          setError(t('security.errors.wrongCurrent'));
-          return;
-        }
-      } else if (changing && !(await secretMatches(current, setShare))) {
+      if (!(await provesCurrent())) {
         setShare(null);
         setError(t('security.errors.wrongCurrent'));
         return;
@@ -102,12 +133,6 @@ const LockScreen = () => {
       setError(t('security.errors.wrongCurrent'));
     }
   };
-
-  const forKind = (value: SecretKind) => ({
-    keyboardType:
-      value === 'pin' ? ('number-pad' as const) : ('default' as const),
-    maxLength: value === 'pin' ? 12 : 64,
-  });
 
   return (
     <Screen
@@ -155,9 +180,7 @@ const LockScreen = () => {
                   setError(null);
                 }}
                 autoFocus
-                keyboardType={
-                  settings?.kind === 'pin' ? 'number-pad' : 'default'
-                }
+                keyboardType={currentKeyboard}
                 maxLength={64}
               />
             ) : null}
@@ -172,7 +195,7 @@ const LockScreen = () => {
                 setError(null);
               }}
               autoFocus={!changing}
-              {...forKind(kind)}
+              {...pinKeyboard(kind)}
             />
 
             <SecretField
@@ -184,20 +207,13 @@ const LockScreen = () => {
                 setConfirmation(value);
                 setError(null);
               }}
-              {...forKind(kind)}
+              {...pinKeyboard(kind)}
             />
 
-            {confirmation.length > 0 && secret !== confirmation ? (
-              <Text variant="caption" tone="destructive">
-                {t('security.errors.mismatch')}
-              </Text>
-            ) : null}
-
-            {error ? (
-              <Text variant="caption" tone="destructive">
-                {error}
-              </Text>
-            ) : null}
+            <FormErrors
+              mismatch={confirmation.length > 0 && secret !== confirmation}
+              error={error}
+            />
           </Stack>
         </Section>
 

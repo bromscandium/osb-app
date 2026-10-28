@@ -66,6 +66,7 @@
     "selectAccount": "选择账户",
     "selectCategory": "选择分类",
     "counterAccount": "转入账户",
+    "balanceAfter": "交易后余额",
     "notFound": "这笔交易已不存在",
     "errors": {
       "amount": "请填写大于零的金额。",
@@ -690,7 +691,12 @@
     "writeToAuthor": "写信给作者",
     "donate": "支持这项工作",
     "donateHint": "OSB 是免费的，不会把任何东西发往别处。最有用的支持是在 GitHub 上提一个 issue — 想法、缺陷或修正。我都会看。",
-    "openIssues": "在 GitHub 上打开 issues"
+    "openIssues": "在 GitHub 上打开 issues",
+    "diagnostics": "诊断信息",
+    "diagnosticsEmail": "通过邮件发送",
+    "diagnosticsSave": "保存到下载",
+    "diagnosticsSubject": "OSB 诊断信息 {{version}}",
+    "diagnosticsFailed": "无法导出诊断信息。"
   },
   "data": {
     "importTitle": "导入",

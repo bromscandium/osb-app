@@ -5,22 +5,52 @@ export const toIsoUtc = (date: Date): string => date.toISOString();
 
 export const nowIso = (): string => new Date().toISOString();
 
+type Fields = [number, number, number, number, number, number];
+
+const fieldsHold = (fields: Fields): boolean => {
+  const [year, month, day, hour, minute, second] = fields;
+  const probe = new Date(0);
+  probe.setUTCFullYear(year, month - 1, day);
+  probe.setUTCHours(hour, minute, second);
+  const read = [
+    probe.getUTCFullYear(),
+    probe.getUTCMonth() + 1,
+    probe.getUTCDate(),
+    probe.getUTCHours(),
+    probe.getUTCMinutes(),
+    probe.getUTCSeconds(),
+  ];
+  return read.every((value, at) => value === fields[at]);
+};
+
+const localDate = (match: RegExpExecArray): Date | null => {
+  const fields: Fields = [
+    Number(match[1]),
+    Number(match[2]),
+    Number(match[3]),
+    Number(match[4]),
+    Number(match[5]),
+    Number(match[6]),
+  ];
+  if (!fieldsHold(fields)) return null;
+  const [year, month, day, hour, minute, second] = fields;
+  const millis = match[7];
+  const date = new Date(0);
+  date.setFullYear(year, month - 1, day);
+  date.setHours(
+    hour,
+    minute,
+    second,
+    millis ? Number(millis.padEnd(3, '0')) : 0,
+  );
+  return date;
+};
+
 export const parseFlexibleDate = (input: string): Date | null => {
   const trimmed = input.trim();
 
   const zoneless = ZONELESS_DATETIME.exec(trimmed);
-  if (zoneless) {
-    const [, year, month, day, hour, minute, second, millis] = zoneless;
-    return new Date(
-      Number(year),
-      Number(month) - 1,
-      Number(day),
-      Number(hour),
-      Number(minute),
-      Number(second),
-      millis ? Number(millis.padEnd(3, '0')) : 0,
-    );
-  }
+  if (zoneless) return localDate(zoneless);
 
   const parsed = new Date(trimmed);
   return Number.isNaN(parsed.getTime()) ? null : parsed;

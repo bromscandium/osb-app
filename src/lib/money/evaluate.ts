@@ -8,130 +8,168 @@ const PRECEDENCE: Record<Operator, number> = {
   '/': 2,
 };
 
-const isOperator = (token: string): token is Operator =>
-  (OPERATORS as readonly string[]).includes(token);
+const isOperator = (token: string | undefined): token is Operator =>
+  (OPERATORS as readonly (string | undefined)[]).includes(token);
+
+interface TokenState {
+  tokens: string[];
+  number: string;
+  depth: number;
+  negated: Set<number>;
+}
+
+const flushNumber = (state: TokenState) => {
+  if (state.number !== '') {
+    state.tokens.push(state.number);
+  }
+  state.number = '';
+};
+
+const startsNegative = (state: TokenState, char: string): boolean => {
+  const before = state.tokens[state.tokens.length - 1];
+  return (
+    char === '-' &&
+    state.number === '' &&
+    (before === undefined || isOperator(before) || before === '(')
+  );
+};
+
+const onOperator = (state: TokenState, char: string) => {
+  if (startsNegative(state, char)) {
+    state.number = '-';
+    return;
+  }
+  flushNumber(state);
+  state.tokens.push(char);
+};
+
+const onOpen = (state: TokenState) => {
+  if (state.number === '-') {
+    state.tokens.push('(', '-1', '*');
+    state.negated.add(state.depth);
+    state.number = '';
+  } else flushNumber(state);
+  state.depth += 1;
+  state.tokens.push('(');
+};
+
+const onClose = (state: TokenState) => {
+  flushNumber(state);
+  state.depth -= 1;
+  state.tokens.push(')');
+  if (state.negated.delete(state.depth)) {
+    state.tokens.push(')');
+  }
+};
+
+const readChar = (state: TokenState, char: string): boolean => {
+  if (/[0-9.]/.test(char)) {
+    state.number += char;
+    return true;
+  }
+  if (isOperator(char)) {
+    onOperator(state, char);
+    return true;
+  }
+  if (char === '(') {
+    onOpen(state);
+    return true;
+  }
+  if (char === ')') {
+    onClose(state);
+    return true;
+  }
+  return false;
+};
 
 export const tokenize = (input: string): string[] => {
-  const tokens: string[] = [];
-  let number = '';
+  const state: TokenState = {
+    tokens: [],
+    number: '',
+    depth: 0,
+    negated: new Set(),
+  };
 
   for (const char of input.replace(/\s/g, '').replace(/,/g, '.')) {
-    if (/[0-9.]/.test(char)) {
-      number += char;
-      continue;
-    }
-
-    if (isOperator(char)) {
-      const before = tokens[tokens.length - 1] ?? '';
-
-      if (
-        char === '-' &&
-        number === '' &&
-        (tokens.length === 0 || isOperator(before) || before === '(')
-      ) {
-        number = '-';
-        continue;
-      }
-
-      if (number !== '' && number !== '-') tokens.push(number);
-      number = '';
-      tokens.push(char);
-      continue;
-    }
-
-    if (char === '(' || char === ')') {
-      if (number !== '' && number !== '-') tokens.push(number);
-      number = '';
-      tokens.push(char);
-      continue;
-    }
-
-    return [];
+    if (!readChar(state, char)) return [];
   }
 
-  if (number !== '' && number !== '-') tokens.push(number);
-  return tokens;
+  flushNumber(state);
+  return state.tokens;
+};
+
+const OPERATIONS: Record<Operator, (left: number, right: number) => number> = {
+  '+': (left, right) => left + right,
+  '-': (left, right) => left - right,
+  '*': (left, right) => left * right,
+  '/': (left, right) => (right === 0 ? NaN : left / right),
 };
 
 const applyOperator = (
-  operator: Operator,
+  operator: Operator | '(' | undefined,
   left: number,
   right: number,
-): number | null => {
-  switch (operator) {
-    case '+':
-      return left + right;
-    case '-':
-      return left - right;
-    case '*':
-      return left * right;
-    case '/':
-      return right === 0 ? null : left / right;
+): number => (isOperator(operator) ? OPERATIONS[operator](left, right) : NaN);
+
+interface Stacks {
+  values: number[];
+  operators: (Operator | '(')[];
+}
+
+const reduce = ({ values, operators }: Stacks) => {
+  const right = values.pop() ?? NaN;
+  const left = values.pop() ?? NaN;
+  values.push(applyOperator(operators.pop(), left, right));
+};
+
+const closeBracket = (stacks: Stacks): boolean => {
+  const { operators } = stacks;
+  while (operators.length > 0 && operators[operators.length - 1] !== '(') {
+    reduce(stacks);
   }
+  return operators.pop() === '(';
+};
+
+const pushOperator = (stacks: Stacks, token: Operator) => {
+  const { operators } = stacks;
+  while (operators.length > 0 && operators[operators.length - 1] !== '(') {
+    const above = operators[operators.length - 1] as Operator;
+    if (PRECEDENCE[above] < PRECEDENCE[token]) break;
+    reduce(stacks);
+  }
+  operators.push(token);
+};
+
+const pushValue = (stacks: Stacks, token: string) => {
+  const value = Number(token);
+  stacks.values.push(Number.isFinite(value) ? value : NaN);
+};
+
+const readToken = (stacks: Stacks, token: string): boolean => {
+  if (token === '(') {
+    stacks.operators.push(token);
+    return true;
+  }
+  if (token === ')') return closeBracket(stacks);
+  if (isOperator(token)) pushOperator(stacks, token);
+  else pushValue(stacks, token);
+  return true;
 };
 
 export const evaluate = (input: string): number | null => {
-  const tokens = tokenize(input);
-  if (tokens.length === 0) return null;
+  const stacks: Stacks = { values: [], operators: [] };
 
-  const values: number[] = [];
-  const operators: (Operator | '(')[] = [];
-
-  const reduce = () => {
-    const operator = operators.pop();
-    if (operator === '(') return false;
-    const right = values.pop();
-    const left = values.pop();
-
-    if (operator === undefined || right === undefined || left === undefined) {
-      return false;
-    }
-
-    const result = applyOperator(operator, left, right);
-    if (result === null) return false;
-
-    values.push(result);
-    return true;
-  };
-
-  for (const token of tokens) {
-    if (token === '(') {
-      operators.push(token);
-      continue;
-    }
-
-    if (token === ')') {
-      while (operators.length > 0 && operators[operators.length - 1] !== '(') {
-        if (!reduce()) return null;
-      }
-
-      if (operators.pop() !== '(') return null;
-      continue;
-    }
-
-    if (isOperator(token)) {
-      while (operators.length > 0 && operators[operators.length - 1] !== '(') {
-        const above = operators[operators.length - 1] as Operator;
-        if (PRECEDENCE[above] < PRECEDENCE[token]) break;
-        if (!reduce()) return null;
-      }
-      operators.push(token);
-      continue;
-    }
-
-    const value = Number(token);
-    if (!Number.isFinite(value)) return null;
-    values.push(value);
+  for (const token of tokenize(input)) {
+    if (!readToken(stacks, token)) return null;
   }
 
-  while (operators.length > 0) {
-    if (!reduce()) return null;
+  while (stacks.operators.length > 0) {
+    reduce(stacks);
   }
 
-  const result = values[0];
-  return values.length === 1 && result !== undefined && Number.isFinite(result)
-    ? result
-    : null;
+  const { values } = stacks;
+  const result = values.pop() ?? NaN;
+  return values.length === 0 && Number.isFinite(result) ? result : null;
 };
 
 export const nextBracket = (expression: string): '(' | ')' => {
@@ -141,44 +179,48 @@ export const nextBracket = (expression: string): '(' | ')' => {
   return opened > 0 && /[0-9.)]/.test(last) ? ')' : '(';
 };
 
-export const appendToExpression = (expression: string, key: string): string => {
-  if (key === 'clear') return '';
-  if (key === 'backspace') return expression.slice(0, -1);
+const appendPercent = (expression: string): string => {
+  const tail = /(\d+\.?\d*)$/.exec(expression);
+  if (!tail?.[1]) return expression;
 
-  if (key === '%') {
-    const tail = /(\d+\.?\d*)$/.exec(expression);
-    if (!tail?.[1]) return expression;
+  const hundredth = Number(tail[1]) / 100;
 
-    const hundredth = Number(tail[1]) / 100;
+  return expression.slice(0, -tail[1].length) + String(hundredth);
+};
 
-    return expression.slice(0, -tail[1].length) + String(hundredth);
-  }
-
-  const last = expression.slice(-1);
-
-  if (key === 'bracket') {
-    return expression + nextBracket(expression);
-  }
-
-  if (isOperator(key)) {
-    if (expression === '') return key === '-' ? key : expression;
-    if (isOperator(last)) return expression.slice(0, -1) + key;
-    return expression + key;
-  }
-
-  if (key === '.') {
-    const currentNumber = expression.split(/[+\-*/]/).pop() ?? '';
-    if (currentNumber.includes('.')) return expression;
-    return expression === '' || isOperator(last)
-      ? `${expression}0.`
-      : `${expression}.`;
-  }
-
-  if (/^[0-9]$/.test(key) && /(?:^|[+\-*/(])0$/.test(expression)) {
-    return expression.slice(0, -1) + key;
-  }
-
+const appendOperator = (expression: string, key: Operator): string => {
+  if (expression === '') return key === '-' ? key : expression;
+  if (isOperator(expression.slice(-1))) return expression.slice(0, -1) + key;
   return expression + key;
+};
+
+const appendDecimal = (expression: string): string => {
+  if (/\.[^+\-*/]*$/.test(expression)) return expression;
+  return expression === '' || isOperator(expression.slice(-1))
+    ? `${expression}0.`
+    : `${expression}.`;
+};
+
+const appendDigit = (expression: string, key: string): string =>
+  /[0-9]/.test(key) && /(?:^|[+\-*/(])0$/.test(expression)
+    ? expression.slice(0, -1) + key
+    : expression + key;
+
+const SPECIAL_KEYS: Record<string, (expression: string) => string> = {
+  clear: () => '',
+  backspace: (expression) => expression.slice(0, -1),
+  '%': appendPercent,
+  bracket: (expression) => expression + nextBracket(expression),
+  '.': appendDecimal,
+};
+
+export const appendToExpression = (expression: string, key: string): string => {
+  const special = Object.hasOwn(SPECIAL_KEYS, key)
+    ? SPECIAL_KEYS[key]
+    : undefined;
+  if (special) return special(expression);
+  if (isOperator(key)) return appendOperator(expression, key);
+  return appendDigit(expression, key);
 };
 
 export const isExpression = (input: string): boolean =>

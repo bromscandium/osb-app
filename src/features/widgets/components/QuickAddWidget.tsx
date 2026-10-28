@@ -1,3 +1,5 @@
+'use no memo';
+
 import { FlexWidget, SvgWidget } from 'react-native-android-widget';
 import type { ColorProp } from 'react-native-android-widget';
 

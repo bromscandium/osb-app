@@ -22,12 +22,12 @@ import {
   transactionSummaryQuery,
   updateTransaction,
 } from '@/lib/db/repositories/transactions';
+import { partAmount } from '@/features/transactions/domain/split';
 import {
-  emptyPart,
-  partAmount,
-  type SplitPart,
-} from '@/features/transactions/domain/split';
-import { fromMicros, microsFromRaw } from '@/lib/money';
+  editInitial,
+  groupTotalOf,
+  siblingParts,
+} from '@/features/transactions/domain/edit-initial';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
 import { itemsForQuery } from '@/lib/db/repositories/items';
@@ -53,10 +53,92 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
 import { useAttachments } from '@/features/attachments/hooks/useAttachments';
-import {
-  appliedRate,
-  rateText,
-} from '@/features/transactions/domain/rate-fields';
+
+const useAssistantContext = () => {
+  const { i18n } = useTranslation();
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const { data: allAccounts } = useLiveQuery(accountListQuery());
+  const { data: allCategories } = useLiveQuery(categoryListQuery());
+
+  return useMemo(
+    () => ({
+      today: new Date().toISOString(),
+      baseCurrency,
+      language: i18n.language,
+      categories: (allCategories ?? [])
+        .filter((row) => row.kind === 'expense' || row.kind === 'income')
+        .map((row) => ({ id: row.id, name: row.name })),
+      accounts: (allAccounts ?? [])
+        .filter((row) => !row.archived)
+        .map((row) => ({
+          id: row.id,
+          name: `${row.name} (${row.currency})`,
+          kind: row.typeName ?? undefined,
+        })),
+    }),
+    [allAccounts, allCategories, baseCurrency, i18n.language],
+  );
+};
+
+const stillLoading = (
+  reads: readonly unknown[],
+  groupId: string | null,
+  siblings: unknown,
+): boolean =>
+  reads.some((read) => read === undefined) ||
+  (groupId !== null && siblings === undefined);
+
+const useEditedRows = (id: string) => {
+  const { data: rows } = useLiveData(
+    () => transactionQuery(id),
+    ['transactions'],
+    [id],
+    true,
+    heldRow(id),
+  );
+  const { data: lines } = useLiveData(
+    () => itemsForQuery([id]),
+    ['transaction_items', 'items'],
+    [id],
+  );
+
+  const data = rows?.[0] ?? null;
+  const groupId = data?.splitGroupId ?? null;
+
+  const { data: siblings } = useLiveData(
+    () => splitGroupQuery(groupId ?? ''),
+    ['transactions'],
+    [groupId],
+    groupId !== null,
+  );
+
+  const loading = stillLoading([rows, lines], groupId, siblings);
+
+  return {
+    data,
+    groupId,
+    lines: lines ?? [],
+    held: groupId ? (siblings ?? []) : [],
+    loading,
+  };
+};
+
+interface BelowProps {
+  photos: ReturnType<typeof useAttachments>;
+  assistant: boolean;
+  composer: React.ReactNode;
+}
+
+const EditBelow = ({ photos, assistant, composer }: BelowProps) =>
+  photos.photos.length > 0 || assistant ? (
+    <Stack gap="field">
+      {photos.photos.length > 0 ? (
+        <AttachmentStrip photos={photos.photos} onRemove={photos.remove} />
+      ) : null}
+
+      {assistant ? composer : null}
+    </Stack>
+  ) : undefined;
 
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
@@ -95,28 +177,7 @@ const EditTransactionScreen = () => {
     },
     () => dirty,
   );
-  const { i18n } = useTranslation();
-  const { data: allAccounts } = useLiveQuery(accountListQuery());
-  const { data: allCategories } = useLiveQuery(categoryListQuery());
-
-  const context = useMemo(
-    () => ({
-      today: new Date().toISOString(),
-      baseCurrency,
-      language: i18n.language,
-      categories: (allCategories ?? [])
-        .filter((row) => row.kind === 'expense' || row.kind === 'income')
-        .map((row) => ({ id: row.id, name: row.name })),
-      accounts: (allAccounts ?? [])
-        .filter((row) => !row.archived)
-        .map((row) => ({
-          id: row.id,
-          name: `${row.name} (${row.currency})`,
-          kind: row.typeName ?? undefined,
-        })),
-    }),
-    [allAccounts, allCategories, baseCurrency, i18n.language],
-  );
+  const context = useAssistantContext();
 
   const [tagIds, setTagIds] = useState<string[]>([]);
   const { data: past } = useLiveData(
@@ -124,52 +185,18 @@ const EditTransactionScreen = () => {
     ['transactions'],
   );
 
-  const { data: rows } = useLiveData(
-    () => transactionQuery(id),
-    ['transactions'],
-    [id],
-    true,
-    heldRow(id),
-  );
-  const { data: lines } = useLiveData(
-    () => itemsForQuery([id]),
-    ['transaction_items', 'items'],
-    [id],
-  );
+  const { data, groupId, lines, held, loading } = useEditedRows(id);
 
-  const data = rows?.[0] ?? null;
-  const groupId = data?.splitGroupId ?? null;
-
-  const { data: siblings } = useLiveData(
-    () => splitGroupQuery(groupId ?? ''),
-    ['transactions'],
-    [groupId],
-    groupId !== null,
-  );
-
-  const held = groupId ? (siblings ?? []) : [];
-
-  const parts: SplitPart[] = held.map((row) => ({
-    ...emptyPart(row.id, Number(row.amount) > 0),
-    amount: Math.abs(fromMicros(microsFromRaw(row.amount))).toFixed(2),
-    categoryId: row.categoryId,
-    accountId: row.accountId,
-    note: row.note ?? '',
-  }));
+  const parts = siblingParts(held);
+  const splitting = parts.length > 1;
 
   const charged = held.find((row) => row.fee !== null) ?? data;
-
-  const groupTotal = held.reduce((sum, row) => sum + Number(row.amount), 0);
 
   useEffect(() => {
     void tagIdsForTransaction(id).then(setTagIds);
   }, [id]);
 
-  if (
-    rows === undefined ||
-    lines === undefined ||
-    (groupId !== null && siblings === undefined)
-  ) {
+  if (loading) {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">
@@ -259,45 +286,15 @@ const EditTransactionScreen = () => {
         }}
         onAttach={photos.add}
         attachmentCount={photos.photos.length}
-        initialSplit={parts.length > 1}
-        initialParts={parts.length > 1 ? parts : undefined}
-        initial={{
-          status: data.status,
-          type: data.type,
-          amount: Math.abs(
-            fromMicros(
-              microsFromRaw(parts.length > 1 ? groupTotal : data.amount),
-            ),
-          ).toFixed(2),
-          currency: data.currency,
-          occurredAt: data.occurredAt,
-          accountId: data.accountId,
-          counterAccountId: data.counterAccountId,
-          categoryId: data.categoryId,
-          itemsLine: data.itemsLine ?? '',
-          itemPrices: (lines ?? []).map((line) =>
-            line.amount === null
-              ? ''
-              : String(fromMicros(microsFromRaw(line.amount))),
-          ),
-          note: data.note ?? '',
-          counted: data.counted,
-          negative: data.amount < 0,
-          rate:
-            data.accountAmount === null || data.accountAmount === data.amount
-              ? ''
-              : rateText(appliedRate(data.amount, data.accountAmount)),
-          baseRate: data.fxRate === 1 ? '' : rateText(data.fxRate),
-          received:
-            data.counterAmount === null
-              ? ''
-              : String(fromMicros(microsFromRaw(data.counterAmount))),
-          fee:
-            charged?.fee == null
-              ? ''
-              : String(fromMicros(microsFromRaw(charged.fee))),
-          feeCurrency: charged?.feeCurrency ?? '',
-        }}
+        initialSplit={splitting}
+        initialParts={splitting ? parts : undefined}
+        initial={editInitial(
+          data,
+          lines,
+          splitting,
+          groupTotalOf(held),
+          charged,
+        )}
         tagIds={tagIds}
         onTagsChange={setTagIds}
         bindFill={(run) => {
@@ -307,30 +304,23 @@ const EditTransactionScreen = () => {
           appendRef.current = run;
         }}
         below={
-          photos.photos.length > 0 || prefs.assistantButton ? (
-            <Stack gap="field">
-              {photos.photos.length > 0 ? (
-                <AttachmentStrip
-                  photos={photos.photos}
-                  onRemove={photos.remove}
-                />
-              ) : null}
+          <EditBelow
+            photos={photos}
+            assistant={prefs.assistantButton}
+            composer={
+              <AssistantComposer
+                onFocus={reachComposer}
+                context={context}
+                past={past ?? []}
+                listensFirst={prefs.assistantVoiceFirst}
+                onFilled={(draft) => {
+                  fillRef.current?.(draft);
 
-              {prefs.assistantButton ? (
-                <AssistantComposer
-                  onFocus={reachComposer}
-                  context={context}
-                  past={past ?? []}
-                  listensFirst={prefs.assistantVoiceFirst}
-                  onFilled={(draft) => {
-                    fillRef.current?.(draft);
-
-                    if (prefs.assistantAutoSave) void submitRef.current?.();
-                  }}
-                />
-              ) : null}
-            </Stack>
-          ) : undefined
+                  if (prefs.assistantAutoSave) void submitRef.current?.();
+                }}
+              />
+            }
+          />
         }
         after={
           prefs.receiptButton ? (

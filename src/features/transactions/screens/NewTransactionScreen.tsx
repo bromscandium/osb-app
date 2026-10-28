@@ -12,9 +12,12 @@ import { useToast } from '@/components/overlays/Toast';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import { partAmount } from '@/features/transactions/domain/split';
-import { newId } from '@/lib/id';
 import { readPrefill } from '@/features/transactions/domain/prefill';
-import { defaultNegative } from '@/features/transactions/domain/draft';
+import {
+  formFromPrefill,
+  partsFromPrefill,
+  splitFromPrefill,
+} from '@/features/transactions/domain/prefill-form';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -199,19 +202,8 @@ const NewTransactionScreen = () => {
       <TransactionForm
         past={past ?? []}
         startsFromLast
-        initialSplit={prefill.parts.length > 1}
-        initialParts={
-          prefill.parts.length > 1
-            ? prefill.parts.map((part) => ({
-                key: newId(),
-                categoryId: part.categoryId,
-                accountId: part.accountId,
-                amount: part.amount,
-                note: part.note,
-                income: part.income,
-              }))
-            : undefined
-        }
+        initialSplit={splitFromPrefill(prefill)}
+        initialParts={partsFromPrefill(prefill)}
         onDirtyChange={setFilled}
         onSaved={leave}
         bindSubmit={(run) => {
@@ -258,26 +250,7 @@ const NewTransactionScreen = () => {
             />
           ) : undefined
         }
-        initial={{
-          status: 'accepted',
-          type: prefill.type,
-          amount: prefill.amount,
-          currency: prefill.currency ?? baseCurrency,
-          occurredAt: prefill.occurredAt ?? defaultOccurredAt(),
-          accountId: prefill.accountId,
-          counterAccountId: prefill.counterAccountId,
-          categoryId: prefill.categoryId,
-          itemsLine: prefill.itemsLine,
-          itemPrices: [],
-          note: prefill.note,
-          counted: true,
-          negative: defaultNegative(prefill.type ?? 'expense'),
-          rate: prefill.rate,
-          baseRate: '',
-          received: prefill.received,
-          fee: '',
-          feeCurrency: '',
-        }}
+        initial={formFromPrefill(prefill, baseCurrency, defaultOccurredAt)}
         onSubmitSplit={async (values, itemsLine, parts, status) => {
           const groupId = await createSplitTransaction(
             values,

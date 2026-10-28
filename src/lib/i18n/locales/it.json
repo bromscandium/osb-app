@@ -66,6 +66,7 @@
     "selectAccount": "Scegli un conto",
     "selectCategory": "Scegli una categoria",
     "counterAccount": "Conto di destinazione",
+    "balanceAfter": "Saldo dopo",
     "notFound": "Questo movimento non esiste più",
     "errors": {
       "amount": "Inserisci un importo maggiore di zero.",
@@ -710,7 +711,12 @@
     "writeToAuthor": "Scrivi all’autore",
     "donate": "Sostieni il lavoro",
     "donateHint": "OSB è gratuito e non invia nulla da nessuna parte. Il sostegno più utile è aprire una issue su GitHub: un’idea, un bug, una correzione. Le leggo.",
-    "openIssues": "Apri le issue su GitHub"
+    "openIssues": "Apri le issue su GitHub",
+    "diagnostics": "Diagnostica",
+    "diagnosticsEmail": "Invia per email",
+    "diagnosticsSave": "Salva in Download",
+    "diagnosticsSubject": "Diagnostica OSB {{version}}",
+    "diagnosticsFailed": "Impossibile esportare la diagnostica."
   },
   "data": {
     "importTitle": "Importa",

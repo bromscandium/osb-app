@@ -214,6 +214,22 @@ export const transactionSummaryQuery = (limit = SUGGESTION_DEPTH) =>
     .orderBy(desc(transactions.occurredAt))
     .limit(limit);
 
+export const spendingRowsQuery = (limit = SUGGESTION_DEPTH) =>
+  db
+    .select({
+      type: transactions.type,
+      amount: transactions.amount,
+      currency: transactions.currency,
+      fxRate: transactions.fxRate,
+      occurredAt: transactions.occurredAt,
+      accountId: transactions.accountId,
+      categoryId: transactions.categoryId,
+    })
+    .from(transactions)
+    .where(COUNTED)
+    .orderBy(desc(transactions.occurredAt))
+    .limit(limit);
+
 export const transactionsBetweenQuery = (from: string, to: string) =>
   db
     .select(SUMMARY_COLUMNS)
@@ -367,6 +383,51 @@ export interface SplitRow {
   income: boolean;
 }
 
+const splitRow = (
+  values: TransactionValues,
+  part: SplitRow,
+  first: boolean,
+  held: {
+    currencyOf: Awaited<ReturnType<typeof accountCurrencies>>;
+    table: RateTable | null;
+    baseCurrency: string;
+    status: TransactionStatus;
+    splitGroupId: string;
+  },
+): NewTransaction => {
+  const amount = microsFromRaw(
+    (part.income ? 1 : -1) * Math.abs(Number(part.amount)),
+  );
+  const accountId = part.accountId ?? values.accountId;
+  return {
+    id: newId(),
+    type: part.income ? 'income' : 'expense',
+    amount,
+    ...amountsHeld(
+      {
+        ...values,
+        amount,
+        accountId,
+        fee: first ? (values.fee ?? null) : null,
+        feeCurrency: first ? (values.feeCurrency ?? null) : null,
+      },
+      held.currencyOf,
+      held.table,
+      held.baseCurrency,
+    ),
+    currency: values.currency,
+    occurredAt: values.occurredAt,
+    accountId,
+    counterAccountId: values.counterAccountId,
+    categoryId: part.categoryId,
+    note: part.note || values.note,
+    counted: values.counted,
+    status: held.status,
+    source: 'manual',
+    splitGroupId: held.splitGroupId,
+  };
+};
+
 const writeSplit = async (
   values: TransactionValues,
   itemsLine: string | null,
@@ -383,40 +444,10 @@ const writeSplit = async (
     ...parts.map((part) => part.accountId),
   ]);
 
-  const rows: NewTransaction[] = [];
-  for (const [index, part] of parts.entries()) {
-    const amount = microsFromRaw(
-      (part.income ? 1 : -1) * Math.abs(Number(part.amount)),
-    );
-    const accountId = part.accountId ?? values.accountId;
-    rows.push({
-      id: newId(),
-      type: part.income ? 'income' : 'expense',
-      amount,
-      ...amountsHeld(
-        {
-          ...values,
-          amount,
-          accountId,
-          fee: index === 0 ? (values.fee ?? null) : null,
-          feeCurrency: index === 0 ? (values.feeCurrency ?? null) : null,
-        },
-        currencyOf,
-        table,
-        baseCurrency,
-      ),
-      currency: values.currency,
-      occurredAt: values.occurredAt,
-      accountId,
-      counterAccountId: values.counterAccountId,
-      categoryId: part.categoryId,
-      note: part.note || values.note,
-      counted: values.counted,
-      status,
-      source: 'manual',
-      splitGroupId,
-    });
-  }
+  const held = { currencyOf, table, baseCurrency, status, splitGroupId };
+  const rows: NewTransaction[] = parts.map((part, index) =>
+    splitRow(values, part, index === 0, held),
+  );
 
   await db.insert(transactions).values(rows);
 

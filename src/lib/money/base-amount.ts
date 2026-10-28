@@ -26,7 +26,7 @@ export interface FeeAmount {
 }
 
 export const feeInBase = (row: FeeAmount, base: string): Micros => {
-  if (row.fee == null || row.fee === 0) return microsFromRaw(0);
+  if (row.fee == null) return microsFromRaw(0);
 
   return baseAmount(
     {

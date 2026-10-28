@@ -19,6 +19,46 @@ interface Props {
   children: React.ReactNode;
 }
 
+interface ControlsProps {
+  numeric: boolean;
+  biometrics: boolean;
+  disabled: boolean;
+  onKey: (key: PadKey) => void;
+  onBiometrics: () => void;
+}
+
+const LockControls = ({
+  numeric,
+  biometrics,
+  disabled,
+  onKey,
+  onBiometrics,
+}: ControlsProps) => {
+  const { t } = useTranslation();
+
+  if (numeric) {
+    return (
+      <PinPad
+        biometrics={biometrics}
+        disabled={disabled}
+        eraseLabel={t('security.erase')}
+        biometricsLabel={t('security.useBiometrics')}
+        onKey={onKey}
+      />
+    );
+  }
+
+  if (!biometrics) return null;
+
+  return (
+    <Button
+      variant="outline"
+      label={t('security.useBiometrics')}
+      onPress={onBiometrics}
+    />
+  );
+};
+
 export const LockGate = ({ children }: Props) => {
   const { t } = useTranslation();
 
@@ -158,21 +198,13 @@ export const LockGate = ({ children }: Props) => {
                   </Text>
                 ) : null}
 
-                {numeric ? (
-                  <PinPad
-                    biometrics={settings.biometricsEnabled}
-                    disabled={busy || wait > 0}
-                    eraseLabel={t('security.erase')}
-                    biometricsLabel={t('security.useBiometrics')}
-                    onKey={press}
-                  />
-                ) : settings.biometricsEnabled ? (
-                  <Button
-                    variant="outline"
-                    label={t('security.useBiometrics')}
-                    onPress={() => void tryBiometrics()}
-                  />
-                ) : null}
+                <LockControls
+                  numeric={numeric}
+                  biometrics={settings.biometricsEnabled}
+                  disabled={busy || wait > 0}
+                  onKey={press}
+                  onBiometrics={() => void tryBiometrics()}
+                />
               </View>
             </Animated.View>
           </View>

@@ -388,41 +388,41 @@ export const runTool = (
   return { text: spoken(call, ledger, settings), cited: [] };
 };
 
+const balances = (ledger: Ledger): string =>
+  ledger.accounts.length === 0
+    ? 'No accounts.'
+    : ledger.accounts
+        .map(
+          (row) =>
+            `${row.name}: ${money(fromMicros(microsFromRaw(row.balance)), row.currency)}`,
+        )
+        .join('\n');
+
+type Speaker = (
+  call: ToolCall,
+  ledger: Ledger,
+  settings: ToolSettings,
+) => string;
+
+const SPEAKERS: Record<ToolCall['tool'], Speaker> = {
+  searchTransactions: (call, ledger, settings) =>
+    searched(call, ledger, settings).text,
+  largestTransactions: (call, ledger, settings) =>
+    biggest(call, ledger, settings).text,
+  spendingBy: grouped,
+  accountBalances: (_call, ledger) => balances(ledger),
+  budgetStatus: (_call, ledger, settings) => budgets(ledger, settings),
+  comparePeriods: compared,
+  upcoming: due,
+  netWorth: worth,
+  cashFlow: flow,
+  exchangeRate: rate,
+  categorise: proposed,
+  setBudget: proposed,
+};
+
 const spoken = (
   call: ToolCall,
   ledger: Ledger,
   settings: ToolSettings,
-): string => {
-  switch (call.tool) {
-    case 'searchTransactions':
-      return searched(call, ledger, settings).text;
-    case 'largestTransactions':
-      return biggest(call, ledger, settings).text;
-    case 'spendingBy':
-      return grouped(call, ledger, settings);
-    case 'accountBalances':
-      return ledger.accounts.length === 0
-        ? 'No accounts.'
-        : ledger.accounts
-            .map(
-              (row) =>
-                `${row.name}: ${money(fromMicros(microsFromRaw(row.balance)), row.currency)}`,
-            )
-            .join('\n');
-    case 'budgetStatus':
-      return budgets(ledger, settings);
-    case 'comparePeriods':
-      return compared(call, ledger, settings);
-    case 'upcoming':
-      return due(call, ledger, settings);
-    case 'netWorth':
-      return worth(call, ledger, settings);
-    case 'cashFlow':
-      return flow(call, ledger, settings);
-    case 'exchangeRate':
-      return rate(call, ledger, settings);
-    case 'categorise':
-    case 'setBudget':
-      return proposed(call, ledger, settings);
-  }
-};
+): string => SPEAKERS[call.tool](call, ledger, settings);

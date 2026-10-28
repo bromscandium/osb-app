@@ -48,6 +48,14 @@ interface Props {
 
 const NO_PARENT = '__none__';
 
+const lookOf = (
+  form: CategoryFormState,
+  suggested: string,
+): { color: string; icon: IconName } => ({
+  color: isEntityColor(form.color) ? form.color : suggested,
+  icon: form.icon ?? CATEGORY_ICON_NAMES[0] ?? 'Shapes',
+});
+
 export const CategoryForm = ({
   initial,
   submitLabel,
@@ -75,8 +83,7 @@ export const CategoryForm = ({
     [initial.name],
   );
 
-  const color = isEntityColor(form.color) ? form.color : suggested;
-  const icon = form.icon ?? CATEGORY_ICON_NAMES[0] ?? 'Shapes';
+  const { color, icon } = lookOf(form, suggested);
 
   const submit = async () => {
     if (!form.name.trim()) {

@@ -20,6 +20,20 @@ interface Props {
   swapLabel?: string;
 }
 
+const rateHint = ({
+  hint,
+  from,
+  to,
+  hintFor,
+  inverted,
+}: Pick<Props, 'hint' | 'from' | 'to' | 'hintFor'> & {
+  inverted: boolean;
+}): string | undefined => {
+  if (!hintFor || !from || !to) return hint;
+
+  return inverted ? hintFor(to, from) : hintFor(from, to);
+};
+
 export const RateField = ({
   label,
   value,
@@ -31,7 +45,7 @@ export const RateField = ({
   from,
   to,
   hintFor,
-  swapLabel,
+  swapLabel = '',
 }: Props) => {
   const [flipped, setFlipped] = useState(false);
   const [draft, setDraft] = useState(value);
@@ -76,7 +90,7 @@ export const RateField = ({
         {swappable ? (
           <SquareButton
             icon="ArrowLeftRight"
-            label={swapLabel ?? ''}
+            label={swapLabel}
             side={44}
             onPress={flip}
           />
@@ -91,11 +105,7 @@ export const RateField = ({
       </View>
 
       <Text variant="caption">
-        {hintFor && from && to
-          ? inverted
-            ? hintFor(to, from)
-            : hintFor(from, to)
-          : hint}
+        {rateHint({ hint, from, to, hintFor, inverted })}
       </Text>
     </View>
   );

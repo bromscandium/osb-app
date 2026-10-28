@@ -15,27 +15,47 @@ export interface SecurityToggle {
   disabled: boolean;
 }
 
+const biometricsHintFor = (
+  biometrics: BiometricSupport | undefined,
+  lockEnabled: boolean,
+): TranslationKey => {
+  if (biometrics?.available && !biometrics.enrolled) {
+    return 'security.biometricsNotEnrolled';
+  }
+
+  return lockEnabled
+    ? 'security.useBiometricsHint'
+    : 'security.biometricsNeedsLock';
+};
+
+const biometricsUsable = (
+  biometrics: BiometricSupport | undefined,
+  lockEnabled: boolean,
+): boolean =>
+  Boolean(biometrics?.available && biometrics.enrolled && lockEnabled);
+
+const settingsFlags = (settings: LockSettings | undefined) => ({
+  lockEnabled: settings?.lockEnabled ?? false,
+  biometricsEnabled: settings?.biometricsEnabled ?? false,
+  widgetLock: settings?.widgetLock ?? false,
+  screenshotsAllowed: settings?.screenshotsAllowed ?? true,
+});
+
 export const securityToggles = (
   settings: LockSettings | undefined,
   biometrics: BiometricSupport | undefined,
 ): SecurityToggle[] => {
-  const lockEnabled = settings?.lockEnabled ?? false;
-
-  const biometricsHint: TranslationKey =
-    biometrics?.available && !biometrics.enrolled
-      ? 'security.biometricsNotEnrolled'
-      : lockEnabled
-        ? 'security.useBiometricsHint'
-        : 'security.biometricsNeedsLock';
+  const flags = settingsFlags(settings);
+  const { lockEnabled } = flags;
 
   return [
     {
       key: 'biometrics',
       sectionKey: 'security.biometrics',
       labelKey: 'security.useBiometrics',
-      hintKey: biometricsHint,
-      value: settings?.biometricsEnabled ?? false,
-      disabled: !(biometrics?.available && biometrics.enrolled && lockEnabled),
+      hintKey: biometricsHintFor(biometrics, lockEnabled),
+      value: flags.biometricsEnabled,
+      disabled: !biometricsUsable(biometrics, lockEnabled),
     },
     {
       key: 'widgetLock',
@@ -44,7 +64,7 @@ export const securityToggles = (
       hintKey: lockEnabled
         ? 'security.widgetLockHint'
         : 'security.widgetLockNeedsLock',
-      value: settings?.widgetLock ?? false,
+      value: flags.widgetLock,
       disabled: !lockEnabled,
     },
     {
@@ -52,7 +72,7 @@ export const securityToggles = (
       sectionKey: 'security.screenshots',
       labelKey: 'security.allowScreenshots',
       hintKey: 'security.allowScreenshotsHint',
-      value: settings?.screenshotsAllowed ?? true,
+      value: flags.screenshotsAllowed,
       disabled: false,
     },
   ];

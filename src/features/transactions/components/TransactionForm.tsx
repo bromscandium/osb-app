@@ -3,8 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { TransactionAmountFields } from './TransactionAmountFields';
 import { TransactionDetailFields } from './TransactionDetailFields';
-import { allItemsIn, asItems, itemsIn, tidyItems } from '../domain/items';
-import { pricesAsMicros } from '../domain/item-prices';
+import { allItemsIn, asItems, itemsIn } from '../domain/items';
 import { TransactionItemField } from './TransactionItemField';
 import { useTranslation } from 'react-i18next';
 import { Animated, View } from 'react-native';
@@ -14,19 +13,9 @@ import { useKeyboardLift } from '@/hooks/useKeyboardLift';
 import { Stack } from '@/components/layout/Stack';
 
 import { SplitEditor } from './SplitEditor';
-import {
-  emptyPart,
-  isBalanced,
-  usableParts,
-  type SplitPart,
-} from '../domain/split';
+import { emptyPart, type SplitPart } from '../domain/split';
 import { newId } from '@/lib/id';
-import {
-  fromMicros,
-  microsFromRaw,
-  parseAmountInput,
-  toMicros,
-} from '@/lib/money';
+import { fromMicros, microsFromRaw } from '@/lib/money';
 import { tagIdsForTransaction } from '@/lib/db/repositories/tags';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import {
@@ -41,17 +30,17 @@ import { useSquare } from '@/hooks/useSquare';
 import { STATUS_MARKS } from '../domain/status';
 import { isSectionKind } from '../domain/kind-sections';
 import { Section } from '@/components/rows/Section';
+import { defaultNegative, type toTransactionValues } from '../domain/draft';
+import type { FormState } from '../domain/form-state';
+import { checkSubmission } from '../domain/submit-check';
 import {
-  draftSchema,
-  parsedRate,
-  requiresCategory,
-  toTransactionValues,
-  defaultNegative,
-  type TransactionDraft,
-} from '../domain/draft';
+  formDirty,
+  formSignedAmount,
+  withAppended,
+  withFilled,
+} from '../domain/form-fills';
 import { transactionTypes, type TransactionType } from '@/lib/db';
 import type { TransactionStatus } from '@/lib/db/schema/transactions';
-import { sameParts, sameValues } from '@/features/transactions/domain/dirty';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import type { ReceiptItem } from '@/features/ai/domain/receipt';
 import { rateBetween } from '@/features/rates/domain/api';
@@ -60,26 +49,7 @@ import { Saving } from '@/components/feedback/Saving';
 import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
 
-export interface FormState {
-  type: TransactionType;
-  amount: string;
-  currency: string;
-  occurredAt: string;
-  accountId: string | null;
-  counterAccountId: string | null;
-  categoryId: string | null;
-  itemsLine: string;
-  itemPrices: string[];
-  note: string;
-  counted: boolean;
-  negative: boolean;
-  rate: string;
-  baseRate: string;
-  received: string;
-  fee: string;
-  feeCurrency: string;
-  status: TransactionStatus;
-}
+export type { FormState };
 
 interface Props {
   initial: FormState;
@@ -114,37 +84,97 @@ interface Props {
 
 const HIDDEN_TYPES: readonly TransactionType[] = ['opening', 'correction'];
 
+const KIND_OF = {
+  expense: 'expense',
+  income: 'income',
+  transfer: 'expense',
+  opening: 'expense',
+  correction: 'expense',
+} as const satisfies Record<TransactionType, 'income' | 'expense'>;
+
 const EDITABLE_TYPES = transactionTypes.filter(
   (type) => !HIDDEN_TYPES.includes(type),
 );
 
-const ISSUE_KEYS = {
-  transferNeedsCounterAccount:
-    'transactions.errors.transferNeedsCounterAccount',
-  transferNeedsTwoAccounts: 'transactions.errors.transferNeedsTwoAccounts',
-} as const;
+const NO_PAST: readonly PastTransaction[] = [];
 
-export const TransactionForm = ({
-  initial,
-  onSubmit,
-  below,
-  after,
-  onSubmitSplit,
-  onSaved,
+const settled = ({
   tagIds = [],
-  onTagsChange,
-  onAttach,
-  attachments,
   attachmentCount = 0,
-  past = [],
+  past = NO_PAST,
   startsFromLast = false,
   initialSplit = false,
-  initialParts,
-  bindSubmit,
-  onDirtyChange,
-  bindFill,
-  bindAppend,
-}: Props) => {
+  ...rest
+}: Props) => ({
+  ...rest,
+  tagIds,
+  attachmentCount,
+  past,
+  startsFromLast,
+  initialSplit,
+});
+
+const hintOf = (
+  options: readonly { value: string; hint?: string | null }[],
+  value: string | null,
+): string | null =>
+  options.find((option) => option.value === value)?.hint ?? null;
+
+const useSuggestedRates = (
+  form: FormState,
+  accountCurrency: string | null,
+  counterCurrency: string | null,
+  baseCurrency: string,
+) => {
+  const table = useRatesStore((state) => state.table);
+
+  return {
+    suggestedRate: rateBetween(
+      form.currency,
+      accountCurrency ?? form.currency,
+      table,
+    ),
+    suggestedBaseRate: rateBetween(form.currency, baseCurrency, table),
+    suggestedCounterRate: rateBetween(
+      form.currency,
+      counterCurrency ?? form.currency,
+      table,
+    ),
+  };
+};
+
+const useSuggestions = (
+  enabled: boolean,
+  line: string,
+  past: readonly PastTransaction[],
+) =>
+  useMemo(
+    () => (enabled ? suggestionsFor(line, past) : []),
+    [enabled, line, past],
+  );
+
+export const TransactionForm = (props: Props) => {
+  const {
+    initial,
+    onSubmit,
+    below,
+    after,
+    onSubmitSplit,
+    onSaved,
+    tagIds,
+    onTagsChange,
+    onAttach,
+    attachments,
+    attachmentCount,
+    past,
+    startsFromLast,
+    initialSplit,
+    initialParts,
+    bindSubmit,
+    onDirtyChange,
+    bindFill,
+    bindAppend,
+  } = settled(props);
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const square = useSquare();
@@ -185,13 +215,7 @@ export const TransactionForm = ({
   const [saving, setSaving] = useState(false);
   const [touchedCurrency, setTouchedCurrency] = useState(false);
 
-  const parsedAmount = toMicros(
-    Math.abs(Number(form.amount.replace(',', '.'))) || 0,
-  );
-
-  const signedAmount = microsFromRaw(
-    (form.type === 'income' ? 1 : -1) * Number(parsedAmount),
-  );
+  const signedAmount = formSignedAmount(form);
 
   const {
     accountOptions,
@@ -201,33 +225,14 @@ export const TransactionForm = ({
     tagOptions,
     items,
   } = useLedgerOptions({
-    kind: form.type === 'income' ? 'income' : 'expense',
+    kind: KIND_OF[form.type],
   });
 
-  const accountCurrency =
-    accountOptions.find((option) => option.value === form.accountId)?.hint ??
-    null;
-
-  const counterCurrency =
-    accountOptions.find((option) => option.value === form.counterAccountId)
-      ?.hint ?? null;
-
-  const table = useRatesStore((state) => state.table);
+  const accountCurrency = hintOf(accountOptions, form.accountId);
+  const counterCurrency = hintOf(accountOptions, form.counterAccountId);
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
-
-  const suggestedRate = rateBetween(
-    form.currency,
-    accountCurrency ?? form.currency,
-    table,
-  );
-
-  const suggestedBaseRate = rateBetween(form.currency, baseCurrency, table);
-
-  const suggestedCounterRate = rateBetween(
-    form.currency,
-    counterCurrency ?? form.currency,
-    table,
-  );
+  const { suggestedRate, suggestedBaseRate, suggestedCounterRate } =
+    useSuggestedRates(form, accountCurrency, counterCurrency, baseCurrency);
 
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -246,10 +251,27 @@ export const TransactionForm = ({
 
   const prefs = useTransactionPrefs();
 
-  const suggestions = useMemo(
-    () => (prefs.suggestItems ? suggestionsFor(form.itemsLine, past) : []),
-    [prefs.suggestItems, form.itemsLine, past],
-  );
+  const suggestions = useSuggestions(prefs.suggestItems, form.itemsLine, past);
+
+  const takeSuggestionLinks = (suggestion: Suggestion) => {
+    if (prefs.fillsAccount && suggestion.accountId) {
+      update('accountId', suggestion.accountId);
+    }
+
+    if (prefs.fillsCategory && suggestion.categoryId) {
+      update('categoryId', suggestion.categoryId);
+    }
+
+    if (prefs.fillsNote && suggestion.note) {
+      update('note', suggestion.note);
+    }
+
+    if (prefs.fillsTags && onTagsChange) {
+      void tagIdsForTransaction(suggestion.id).then((ids) => {
+        if (ids.length > 0) onTagsChange([...ids]);
+      });
+    }
+  };
 
   const takeSuggestion = (suggestion: Suggestion) => {
     update(
@@ -268,23 +290,7 @@ export const TransactionForm = ({
       update('currency', suggestion.currency);
     }
 
-    if (prefs.fillsAccount && suggestion.accountId) {
-      update('accountId', suggestion.accountId);
-    }
-
-    if (prefs.fillsCategory && suggestion.categoryId) {
-      update('categoryId', suggestion.categoryId);
-    }
-
-    if (prefs.fillsNote && suggestion.note) {
-      update('note', suggestion.note);
-    }
-
-    if (prefs.fillsTags && onTagsChange) {
-      void tagIdsForTransaction(suggestion.id).then((ids) => {
-        if (ids.length > 0) onTagsChange([...ids]);
-      });
-    }
+    takeSuggestionLinks(suggestion);
   };
 
   const [seeded, setSeeded] = useState(false);
@@ -321,113 +327,36 @@ export const TransactionForm = ({
   const submit = async (asStatus?: TransactionStatus) => {
     if (saving) return;
 
-    const amount = parseAmountInput(form.amount);
-
-    if (amount === null || amount < 0) {
-      setErrors({ amount: t('transactions.errors.amount') });
-      return;
-    }
-
     const splitting = split && Boolean(onSubmitSplit);
-    const held = splitting
-      ? (usableParts(parts).find((part) => part.accountId)?.accountId ?? null)
-      : form.accountId;
+    const outcome = checkSubmission({
+      form,
+      splitting,
+      parts,
+      signedAmount,
+      accountCurrency,
+    });
 
-    if (!held) {
-      setErrors({ accountId: t('transactions.errors.account') });
+    if (!outcome.ok) {
+      setErrors({ [outcome.field]: t(outcome.key) });
       return;
     }
 
-    if (!form.itemsLine.trim()) {
-      setErrors({ itemsLine: t('transactions.errors.item') });
-      return;
-    }
-
-    if (!splitting && requiresCategory(form.type) && !form.categoryId) {
-      setErrors({ categoryId: t('transactions.errors.category') });
-      return;
-    }
-
-    const draft: TransactionDraft = {
-      type: form.type,
-      amount,
-      currency: form.currency,
-      occurredAt: form.occurredAt,
-      accountId: held,
-      counterAccountId: form.counterAccountId,
-      categoryId: form.categoryId,
-      itemsLine: tidyItems(form.itemsLine) || null,
-      note: form.note || null,
-      counted: form.counted,
-      negative: form.negative,
-      rate: parsedRate(form.rate),
-      baseRate: parsedRate(form.baseRate),
-      received: parsedRate(form.received),
-      fee: parseAmountInput(form.fee),
-      feeCurrency: form.feeCurrency || accountCurrency || form.currency,
-    };
-
-    const parsed = draftSchema.safeParse(draft);
-    if (!parsed.success) {
-      const issue = parsed.error.issues[0];
-      const key = ISSUE_KEYS[issue?.message as keyof typeof ISSUE_KEYS];
-
-      setErrors({
-        [String(issue?.path[0] ?? 'amount')]: key
-          ? t(key)
-          : t('transactions.errors.amount'),
-      });
-      return;
-    }
-
-    const values = {
-      ...toTransactionValues(parsed.data),
-      itemPrices: pricesAsMicros(form.itemPrices),
-    };
-
-    if (splitting && onSubmitSplit) {
-      const chosen = usableParts(parts);
-
-      if (chosen.length === 0 || !isBalanced(signedAmount, chosen)) {
-        setErrors({ amount: t('transactions.errors.split') });
-        return;
-      }
-
-      if (chosen.some((part) => !part.accountId)) {
-        setErrors({ accountId: t('transactions.errors.account') });
-        return;
-      }
-
-      setSaving(true);
-
-      try {
-        await asOneChange(() =>
-          onSubmitSplit(
-            values,
-            tidyItems(form.itemsLine) || null,
-            chosen,
-            asStatus ?? form.status,
-          ),
-        );
-      } finally {
-        setSaving(false);
-      }
-
-      onSaved?.();
-
-      return;
-    }
+    const status = asStatus ?? form.status;
+    const send =
+      splitting && onSubmitSplit
+        ? () =>
+            onSubmitSplit(
+              outcome.values,
+              outcome.itemsLine,
+              outcome.chosen,
+              status,
+            )
+        : () => onSubmit(outcome.values, outcome.itemsLine, status);
 
     setSaving(true);
 
     try {
-      await asOneChange(() =>
-        onSubmit(
-          values,
-          tidyItems(form.itemsLine) || null,
-          asStatus ?? form.status,
-        ),
-      );
+      await asOneChange(send);
     } finally {
       setSaving(false);
     }
@@ -435,10 +364,7 @@ export const TransactionForm = ({
     onSaved?.();
   };
 
-  const dirty =
-    !sameValues(form, pristine.form) ||
-    split !== pristine.split ||
-    (split && !sameParts(parts, pristine.parts));
+  const dirty = formDirty({ form, split, parts }, pristine);
 
   useEffect(() => {
     onDirtyChange?.(dirty);
@@ -449,22 +375,7 @@ export const TransactionForm = ({
   bindAppend?.((items) => {
     if (items.length === 0) return;
 
-    setForm((current) => {
-      const held = allItemsIn(current.itemsLine);
-      const prices = [...current.itemPrices];
-
-      while (prices.length < held.length) prices.push('');
-
-      for (const item of items) {
-        prices.push(item.amount === null ? '' : String(item.amount));
-      }
-
-      return {
-        ...current,
-        itemsLine: asItems([...held, ...items.map((one) => one.name)], ''),
-        itemPrices: prices,
-      };
-    });
+    setForm((current) => withAppended(current, items));
 
     setScanned((at) => {
       const held = allItemsIn(form.itemsLine).length;
@@ -473,24 +384,7 @@ export const TransactionForm = ({
     });
   });
 
-  bindFill?.((draft) =>
-    setForm((current) => ({
-      ...current,
-      type: draft.type,
-      amount: String(draft.amount),
-      currency: draft.currency,
-      occurredAt: draft.occurredAt,
-      accountId: draft.accountId ?? current.accountId,
-      counterAccountId: draft.counterAccountId ?? current.counterAccountId,
-      categoryId: draft.categoryId ?? current.categoryId,
-      rate: draft.rate === null ? current.rate : String(draft.rate),
-      received:
-        draft.received === null ? current.received : String(draft.received),
-      itemsLine: draft.payee ?? current.itemsLine,
-      itemPrices: draft.itemPrices ? [...draft.itemPrices] : current.itemPrices,
-      note: draft.note ?? current.note,
-    })),
-  );
+  bindFill?.((draft) => setForm((current) => withFilled(current, draft)));
 
   return (
     <Stack>

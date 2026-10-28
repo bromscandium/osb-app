@@ -66,6 +66,7 @@
     "selectAccount": "Επιλέξτε λογαριασμό",
     "selectCategory": "Επιλέξτε κατηγορία",
     "counterAccount": "Λογαριασμός προορισμού",
+    "balanceAfter": "Υπόλοιπο μετά",
     "notFound": "Αυτή η κίνηση δεν υπάρχει πια",
     "errors": {
       "amount": "Δώστε ποσό μεγαλύτερο από μηδέν.",
@@ -700,7 +701,12 @@
     "writeToAuthor": "Γράψτε στον δημιουργό",
     "donate": "Στηρίξτε τη δουλειά",
     "donateHint": "Το OSB είναι δωρεάν και δεν στέλνει τίποτα πουθενά. Η πιο χρήσιμη υποστήριξη είναι ένα issue στο GitHub — μια ιδέα, ένα σφάλμα, μια διόρθωση. Τα διαβάζω.",
-    "openIssues": "Άνοιγμα issues στο GitHub"
+    "openIssues": "Άνοιγμα issues στο GitHub",
+    "diagnostics": "Διαγνωστικά",
+    "diagnosticsEmail": "Αποστολή με email",
+    "diagnosticsSave": "Αποθήκευση στις Λήψεις",
+    "diagnosticsSubject": "Διαγνωστικά OSB {{version}}",
+    "diagnosticsFailed": "Δεν ήταν δυνατή η εξαγωγή των διαγνωστικών."
   },
   "data": {
     "importTitle": "Εισαγωγή",

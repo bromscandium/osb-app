@@ -66,6 +66,7 @@
     "selectAccount": "Select an account",
     "selectCategory": "Select a category",
     "counterAccount": "To account",
+    "balanceAfter": "Balance after",
     "notFound": "This transaction no longer exists",
     "errors": {
       "amount": "Enter an amount greater than zero.",
@@ -700,7 +701,12 @@
     "writeToAuthor": "Write to the author",
     "donate": "Support the work",
     "donateHint": "OSB is free and sends nothing anywhere. The useful way to support it is to open an issue on GitHub — an idea, a bug, a fix. I read them.",
-    "openIssues": "Open issues on GitHub"
+    "openIssues": "Open issues on GitHub",
+    "diagnostics": "Diagnostics",
+    "diagnosticsEmail": "Send by email",
+    "diagnosticsSave": "Save to Downloads",
+    "diagnosticsSubject": "OSB diagnostics {{version}}",
+    "diagnosticsFailed": "Diagnostics could not be exported."
   },
   "data": {
     "importTitle": "Import",

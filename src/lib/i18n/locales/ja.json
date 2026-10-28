@@ -66,6 +66,7 @@
     "selectAccount": "口座を選ぶ",
     "selectCategory": "カテゴリを選ぶ",
     "counterAccount": "振替先の口座",
+    "balanceAfter": "取引後の残高",
     "notFound": "この取引はもうありません",
     "errors": {
       "amount": "ゼロより大きい金額を入力してください。",
@@ -690,7 +691,12 @@
     "writeToAuthor": "作者に連絡する",
     "donate": "この仕事を支える",
     "donateHint": "OSB は無料で、どこにも何も送りません。いちばん役立つ支援は GitHub に issue を立てることです — 案、不具合、修正。すべて読みます。",
-    "openIssues": "GitHub の issues を開く"
+    "openIssues": "GitHub の issues を開く",
+    "diagnostics": "診断情報",
+    "diagnosticsEmail": "メールで送信",
+    "diagnosticsSave": "ダウンロードに保存",
+    "diagnosticsSubject": "OSB 診断情報 {{version}}",
+    "diagnosticsFailed": "診断情報を書き出せませんでした。"
   },
   "data": {
     "importTitle": "取り込み",

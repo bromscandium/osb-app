@@ -40,58 +40,34 @@ type Bundle = typeof en;
 const spoken = (code: string): code is SupportedLanguage =>
   (supportedLanguages as readonly string[]).includes(code);
 
-const bundleFor = (code: SupportedLanguage): Bundle => {
-  switch (code) {
-    case 'be':
-      return require('./locales/be.json') as Bundle;
-    case 'cs':
-      return require('./locales/cs.json') as Bundle;
-    case 'de':
-      return require('./locales/de.json') as Bundle;
-    case 'el':
-      return require('./locales/el.json') as Bundle;
-    case 'es':
-      return require('./locales/es.json') as Bundle;
-    case 'fr':
-      return require('./locales/fr.json') as Bundle;
-    case 'hi':
-      return require('./locales/hi.json') as Bundle;
-    case 'hu':
-      return require('./locales/hu.json') as Bundle;
-    case 'id':
-      return require('./locales/id.json') as Bundle;
-    case 'it':
-      return require('./locales/it.json') as Bundle;
-    case 'ja':
-      return require('./locales/ja.json') as Bundle;
-    case 'ka':
-      return require('./locales/ka.json') as Bundle;
-    case 'ko':
-      return require('./locales/ko.json') as Bundle;
-    case 'nl':
-      return require('./locales/nl.json') as Bundle;
-    case 'pl':
-      return require('./locales/pl.json') as Bundle;
-    case 'pt':
-      return require('./locales/pt.json') as Bundle;
-    case 'ro':
-      return require('./locales/ro.json') as Bundle;
-    case 'sk':
-      return require('./locales/sk.json') as Bundle;
-    case 'sv':
-      return require('./locales/sv.json') as Bundle;
-    case 'tr':
-      return require('./locales/tr.json') as Bundle;
-    case 'uk':
-      return require('./locales/uk.json') as Bundle;
-    case 'vi':
-      return require('./locales/vi.json') as Bundle;
-    case 'zh':
-      return require('./locales/zh.json') as Bundle;
-    default:
-      return en;
-  }
+const BUNDLES: Record<SupportedLanguage, () => Bundle> = {
+  be: () => require('./locales/be.json') as Bundle,
+  cs: () => require('./locales/cs.json') as Bundle,
+  de: () => require('./locales/de.json') as Bundle,
+  el: () => require('./locales/el.json') as Bundle,
+  en: () => en,
+  es: () => require('./locales/es.json') as Bundle,
+  fr: () => require('./locales/fr.json') as Bundle,
+  hi: () => require('./locales/hi.json') as Bundle,
+  hu: () => require('./locales/hu.json') as Bundle,
+  id: () => require('./locales/id.json') as Bundle,
+  it: () => require('./locales/it.json') as Bundle,
+  ja: () => require('./locales/ja.json') as Bundle,
+  ka: () => require('./locales/ka.json') as Bundle,
+  ko: () => require('./locales/ko.json') as Bundle,
+  nl: () => require('./locales/nl.json') as Bundle,
+  pl: () => require('./locales/pl.json') as Bundle,
+  pt: () => require('./locales/pt.json') as Bundle,
+  ro: () => require('./locales/ro.json') as Bundle,
+  sk: () => require('./locales/sk.json') as Bundle,
+  sv: () => require('./locales/sv.json') as Bundle,
+  tr: () => require('./locales/tr.json') as Bundle,
+  uk: () => require('./locales/uk.json') as Bundle,
+  vi: () => require('./locales/vi.json') as Bundle,
+  zh: () => require('./locales/zh.json') as Bundle,
 };
+
+const bundleFor = (code: SupportedLanguage): Bundle => BUNDLES[code]();
 
 export const inEveryLanguage = (pick: (bundle: Bundle) => string): string[] => [
   ...new Set(supportedLanguages.map((code) => pick(bundleFor(code)))),

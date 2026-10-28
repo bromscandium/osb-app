@@ -66,6 +66,7 @@
     "selectAccount": "Pilih akun",
     "selectCategory": "Pilih kategori",
     "counterAccount": "Ke akun",
+    "balanceAfter": "Saldo setelahnya",
     "notFound": "Transaksi ini sudah tidak ada",
     "errors": {
       "amount": "Masukkan jumlah di atas nol.",
@@ -690,7 +691,12 @@
     "writeToAuthor": "Tulis ke penulis",
     "donate": "Dukung pekerjaan ini",
     "donateHint": "OSB gratis dan tidak mengirim apa pun ke mana pun. Dukungan paling berguna adalah membuka issue di GitHub — ide, bug, atau perbaikan. Saya membacanya.",
-    "openIssues": "Buka issues di GitHub"
+    "openIssues": "Buka issues di GitHub",
+    "diagnostics": "Diagnostik",
+    "diagnosticsEmail": "Kirim lewat email",
+    "diagnosticsSave": "Simpan ke Unduhan",
+    "diagnosticsSubject": "Diagnostik OSB {{version}}",
+    "diagnosticsFailed": "Diagnostik tidak dapat diekspor."
   },
   "data": {
     "importTitle": "Impor",

@@ -2,6 +2,7 @@ import { useMigrations } from 'drizzle-orm/op-sqlite/migrator';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 
 import { ensureLookupData } from '@/lib/db';
 import { armLedger, db, openLedger } from '@/lib/db/client';
@@ -19,7 +20,11 @@ import { useDraftReminder } from '@/features/notifications/hooks/useDraftReminde
 import { useNoticeChannels } from '@/features/notifications/hooks/useNoticeChannels';
 import { useNoticeDrafts } from '@/features/notifications/hooks/useNoticeDrafts';
 import { useWidgetAccent } from './useWidgetAccent';
+import { errorName, logger } from '@/lib/log';
+import { flushLog } from '@/lib/log/sink';
 import migrations from '../../drizzle/migrations';
+
+const log = logger('db');
 
 export interface AppBootstrap {
   ready: boolean;
@@ -50,6 +55,23 @@ export const useAppBootstrap = (): AppBootstrap => {
 
   useNoticeChannels(ready);
   useNoticeDrafts(ready);
+
+  useEffect(() => {
+    if (success) {
+      log.info('migrations.applied', {
+        known: migrations.journal.entries.length,
+      });
+    }
+    if (error) log.error('migrations.failed', { error: errorName(error) });
+  }, [success, error]);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') flushLog();
+    });
+
+    return () => subscription.remove();
+  }, []);
 
   useEffect(() => {
     if (!success) return;

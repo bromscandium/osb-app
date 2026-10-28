@@ -18,6 +18,7 @@ import {
   backSide,
   backSpan,
   focusedPage,
+  FOLLOW,
 } from '../domain/back-slide';
 
 const SETTLE = { damping: 28, stiffness: 170, mass: 0.9 };
@@ -113,7 +114,7 @@ export const useSystemBack = (): void => {
       },
 
       progressed: (move) => {
-        if (sliding) backPull.value = move.progress;
+        if (sliding) backPull.value = move.progress * FOLLOW;
       },
 
       cancelled: () => {

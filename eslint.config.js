@@ -9,6 +9,8 @@ module.exports = defineConfig([
       'node_modules/',
       '.expo/',
       'dist/',
+      'reports/',
+      '.stryker-tmp/',
       'drizzle/',
       'init-app/',
       'expo-env.d.ts',
@@ -50,6 +52,7 @@ module.exports = defineConfig([
     },
     rules: {
       '@typescript-eslint/no-deprecated': 'error',
+      complexity: ['error', 10],
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/consistent-type-imports': [
         'error',
@@ -72,6 +75,11 @@ module.exports = defineConfig([
         },
       ],
     },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/lib/log/sink.ts'],
+    rules: { 'no-console': 'error' },
   },
   {
     files: ['tests/components/**/*.{ts,tsx}'],

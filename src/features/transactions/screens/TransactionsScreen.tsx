@@ -23,11 +23,13 @@ import { Text } from '@/components/ui/Text';
 import {
   activeFilterCount,
   isFilterActive,
+  type TransactionFilter,
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
 import { useLiveData } from '@/hooks/useLiveData';
 import { asOneChange } from '@/lib/db/changes';
 import { useTransactionPage } from '../hooks/useTransactionPage';
+import { useTopSnap } from '../hooks/useTopSnap';
 import { SelectionActions, SelectionCount } from '../components/Selection';
 import { choosing, isChosen, toggled, withAll } from '../domain/selection';
 import {
@@ -43,6 +45,22 @@ import { groupByDay } from '@/features/transactions/domain/grouping';
 import { mergeSplits } from '@/features/transactions/domain/merge-splits';
 
 const PAGE_SIZE = 100;
+
+interface DraftFilterProps {
+  drafts: readonly { total: number }[] | undefined;
+  statuses: TransactionFilter['statuses'];
+  onStatuses: (statuses: TransactionFilter['statuses']) => void;
+}
+
+const DraftFilter = ({ drafts, statuses, onStatuses }: DraftFilterProps) => (
+  <View className="flex-row items-center gap-2">
+    <DraftChip
+      count={drafts?.[0]?.total ?? 0}
+      showing={statuses.includes('draft')}
+      onPress={() => onStatuses(statuses.includes('draft') ? [] : ['draft'])}
+    />
+  </View>
+);
 
 const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
@@ -148,6 +166,8 @@ const TransactionsScreen = () => {
     [rows, baseCurrency],
   );
 
+  const { list, onScroll } = useTopSnap(rows);
+
   const filterCount = activeFilterCount(filter);
   const searching = isFilterActive(filter);
 
@@ -196,17 +216,11 @@ const TransactionsScreen = () => {
         onClear={() => setChosen([])}
       />
     ) : (
-      <View className="flex-row items-center gap-2">
-        <DraftChip
-          count={drafts?.[0]?.total ?? 0}
-          showing={filter.statuses.includes('draft')}
-          onPress={() =>
-            patchFilter({
-              statuses: filter.statuses.includes('draft') ? [] : ['draft'],
-            })
-          }
-        />
-      </View>
+      <DraftFilter
+        drafts={drafts}
+        statuses={filter.statuses}
+        onStatuses={(statuses) => patchFilter({ statuses })}
+      />
     ),
   );
 
@@ -249,6 +263,8 @@ const TransactionsScreen = () => {
       ) : (
         <ScreenSectionList
           sections={sections}
+          ref={list}
+          onScroll={onScroll}
           refreshControl={
             <RefreshControl
               refreshing={syncing}

@@ -4,6 +4,9 @@ import { draftFirst, DRAFT_FIRST_KEY } from './draft-first';
 import type { RateTable } from '@/features/rates/domain/api';
 import { readCredentials } from './credentials';
 import { syncConnection } from './sync';
+import { logger } from '@/lib/log';
+
+const log = logger('bank');
 
 export interface SweepReport {
   synced: number;
@@ -29,7 +32,13 @@ export const sweepConnections = async (
 
     const held = await readCredentials(connection.id, connection.providerId);
 
-    if (held.kind !== 'open') continue;
+    if (held.kind !== 'open') {
+      log.info('sweep.skipped', {
+        provider: connection.providerId,
+        reason: held.kind,
+      });
+      continue;
+    }
 
     const outcome = await syncConnection(
       {
@@ -45,10 +54,18 @@ export const sweepConnections = async (
     );
 
     if (!outcome.ok) {
+      log.warn('sweep.failed', {
+        provider: connection.providerId,
+        failure: outcome.failure,
+      });
       report.failed += 1;
       continue;
     }
 
+    log.info('sweep.synced', {
+      provider: connection.providerId,
+      written: outcome.outcome.written,
+    });
     report.synced += 1;
     report.written += outcome.outcome.written;
   }

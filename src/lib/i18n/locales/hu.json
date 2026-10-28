@@ -66,6 +66,7 @@
     "selectAccount": "Válassz számlát",
     "selectCategory": "Válassz kategóriát",
     "counterAccount": "Cél számla",
+    "balanceAfter": "Egyenleg utána",
     "notFound": "Ez a tétel már nem létezik",
     "errors": {
       "amount": "Adj meg nullánál nagyobb összeget.",
@@ -700,7 +701,12 @@
     "writeToAuthor": "Írj a szerzőnek",
     "donate": "Támogasd a munkát",
     "donateHint": "Az OSB ingyenes, és semmit nem küld sehová. A leghasznosabb támogatás egy issue a GitHubon — ötlet, hiba vagy javítás. Elolvasom őket.",
-    "openIssues": "Issues megnyitása a GitHubon"
+    "openIssues": "Issues megnyitása a GitHubon",
+    "diagnostics": "Diagnosztika",
+    "diagnosticsEmail": "Küldés e-mailben",
+    "diagnosticsSave": "Mentés a Letöltésekbe",
+    "diagnosticsSubject": "OSB diagnosztika {{version}}",
+    "diagnosticsFailed": "A diagnosztikát nem sikerült exportálni."
   },
   "data": {
     "importTitle": "Behozatal",

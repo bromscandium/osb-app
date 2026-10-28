@@ -66,6 +66,7 @@
     "selectAccount": "Välj ett konto",
     "selectCategory": "Välj en kategori",
     "counterAccount": "Till konto",
+    "balanceAfter": "Saldo efter",
     "notFound": "Den här transaktionen finns inte längre",
     "errors": {
       "amount": "Ange ett belopp över noll.",
@@ -700,7 +701,12 @@
     "writeToAuthor": "Skriv till upphovspersonen",
     "donate": "Stötta arbetet",
     "donateHint": "OSB är gratis och skickar ingenting någonstans. Det nyttigaste stödet är ett ärende på GitHub — en idé, ett fel, en rättelse. Jag läser dem.",
-    "openIssues": "Öppna ärenden på GitHub"
+    "openIssues": "Öppna ärenden på GitHub",
+    "diagnostics": "Diagnostik",
+    "diagnosticsEmail": "Skicka med e-post",
+    "diagnosticsSave": "Spara i Hämtade filer",
+    "diagnosticsSubject": "OSB-diagnostik {{version}}",
+    "diagnosticsFailed": "Diagnostiken kunde inte exporteras."
   },
   "data": {
     "importTitle": "Importera",

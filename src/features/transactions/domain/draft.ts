@@ -65,6 +65,30 @@ export const signedAmount = (
   return toMicros(negative ? -magnitude : magnitude);
 };
 
+const hasFee = (
+  draft: TransactionDraft,
+): draft is TransactionDraft & {
+  fee: number;
+} => draft.fee !== null && draft.fee !== 0;
+
+const feeOf = (
+  draft: TransactionDraft,
+): Pick<TransactionValues, 'fee' | 'feeCurrency'> =>
+  hasFee(draft)
+    ? {
+        fee: toMicros(Math.abs(draft.fee)),
+        feeCurrency: draft.feeCurrency ?? draft.currency,
+      }
+    : { fee: null, feeCurrency: null };
+
+const receivedOf = (draft: TransactionDraft): Micros | null =>
+  draft.type === 'transfer' && draft.received !== null
+    ? toMicros(Math.abs(draft.received))
+    : null;
+
+const noteOf = (draft: TransactionDraft): string | null =>
+  draft.note?.trim() ? draft.note.trim() : null;
+
 export const toTransactionValues = (
   draft: TransactionDraft,
 ): TransactionValues => ({
@@ -75,22 +99,12 @@ export const toTransactionValues = (
   accountId: draft.accountId,
   counterAccountId: draft.type === 'transfer' ? draft.counterAccountId : null,
   categoryId: draft.type === 'transfer' ? null : draft.categoryId,
-  note: draft.note?.trim() ? draft.note.trim() : null,
+  note: noteOf(draft),
   counted: draft.counted,
   rate: draft.rate,
   baseRate: draft.baseRate,
-  received:
-    draft.type === 'transfer' && draft.received !== null
-      ? toMicros(Math.abs(draft.received))
-      : null,
-  fee:
-    draft.fee !== null && draft.fee !== 0
-      ? toMicros(Math.abs(draft.fee))
-      : null,
-  feeCurrency:
-    draft.fee !== null && draft.fee !== 0
-      ? (draft.feeCurrency ?? draft.currency)
-      : null,
+  received: receivedOf(draft),
+  ...feeOf(draft),
 });
 
 export const requiresCategory = (type: TransactionType): boolean =>

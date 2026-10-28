@@ -260,6 +260,7 @@ export const TransactionFilterSheet = ({
               if (count === 0) return;
 
               onChange({ ...emptyFilter(), query: filter.query });
+              onClose();
             }}
           />
         </View>

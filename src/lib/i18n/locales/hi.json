@@ -66,6 +66,7 @@
     "selectAccount": "एक खाता चुनें",
     "selectCategory": "एक श्रेणी चुनें",
     "counterAccount": "किस खाते में",
+    "balanceAfter": "बाद में शेष",
     "notFound": "यह लेन-देन अब मौजूद नहीं है",
     "errors": {
       "amount": "शून्य से बड़ी रकम डालें।",
@@ -700,7 +701,12 @@
     "writeToAuthor": "रचयिता को लिखें",
     "donate": "इस काम को सहारा दीजिए",
     "donateHint": "OSB मुफ़्त है और कुछ भी कहीं नहीं भेजता। मदद का सबसे उपयोगी तरीका GitHub पर issue खोलना है — कोई विचार, बग या सुधार। मैं उन्हें पढ़ता हूँ।",
-    "openIssues": "GitHub पर issues खोलें"
+    "openIssues": "GitHub पर issues खोलें",
+    "diagnostics": "निदान",
+    "diagnosticsEmail": "ईमेल से भेजें",
+    "diagnosticsSave": "डाउनलोड में सहेजें",
+    "diagnosticsSubject": "OSB निदान {{version}}",
+    "diagnosticsFailed": "निदान निर्यात नहीं हो सका।"
   },
   "data": {
     "importTitle": "आयात",

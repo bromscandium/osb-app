@@ -66,6 +66,7 @@
     "selectAccount": "Оберіть рахунок",
     "selectCategory": "Оберіть категорію",
     "counterAccount": "На рахунок",
+    "balanceAfter": "Залишок після",
     "notFound": "Такої транзакції більше немає",
     "errors": {
       "amount": "Введіть суму більшу за нуль.",
@@ -720,7 +721,12 @@
     "writeToAuthor": "Написати автору",
     "donate": "Підтримати роботу",
     "donateHint": "OSB безкоштовний і нічого нікуди не надсилає. Найкорисніша підтримка — лишити issue на GitHub: ідею, баг або виправлення. Я їх переглядаю.",
-    "openIssues": "Відкрити issues на GitHub"
+    "openIssues": "Відкрити issues на GitHub",
+    "diagnostics": "Діагностика",
+    "diagnosticsEmail": "Надіслати поштою",
+    "diagnosticsSave": "Зберегти в Завантаження",
+    "diagnosticsSubject": "Діагностика OSB {{version}}",
+    "diagnosticsFailed": "Не вдалося експортувати діагностику."
   },
   "data": {
     "importTitle": "Імпорт",

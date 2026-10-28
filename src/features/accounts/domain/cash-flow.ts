@@ -31,6 +31,45 @@ const inWallet = (
   spendable: ReadonlySet<string>,
 ): boolean => own ?? (typeId !== null && spendable.has(typeId));
 
+const feeOut = (row: FlowRow, from: boolean): number =>
+  from && row.fee != null ? Math.abs(row.fee * (row.feeFxRate ?? 1)) : 0;
+
+const transferFlow = (
+  row: FlowRow,
+  from: boolean,
+  to: boolean,
+): readonly [number, number] => {
+  if (from === to) return [0, 0];
+
+  const moved = Math.abs(row.amount * row.fxRate);
+
+  return from ? [0, moved] : [moved, 0];
+};
+
+const ownFlow = (row: FlowRow, from: boolean): readonly [number, number] => {
+  if (!from) return [0, 0];
+
+  const moved = row.amount * row.fxRate;
+
+  return moved < 0 ? [0, Math.abs(moved)] : [moved, 0];
+};
+
+const rowFlow = (
+  row: FlowRow,
+  spendable: ReadonlySet<string>,
+): readonly [number, number] => {
+  const from = inWallet(row.accountTypeId, row.accountSpendable, spendable);
+  const to = inWallet(
+    row.counterAccountTypeId,
+    row.counterAccountSpendable,
+    spendable,
+  );
+  const [incoming, outgoing] =
+    row.type === 'transfer' ? transferFlow(row, from, to) : ownFlow(row, from);
+
+  return [incoming, outgoing + feeOut(row, from)];
+};
+
 export const flowOf = (
   rows: readonly FlowRow[],
   spendable: ReadonlySet<string>,
@@ -39,34 +78,10 @@ export const flowOf = (
   let outgoing = 0;
 
   for (const row of rows) {
-    const from = inWallet(row.accountTypeId, row.accountSpendable, spendable);
+    const [into, out] = rowFlow(row, spendable);
 
-    const to = inWallet(
-      row.counterAccountTypeId,
-      row.counterAccountSpendable,
-      spendable,
-    );
-
-    if (from && row.fee != null)
-      outgoing += Math.abs(row.fee * (row.feeFxRate ?? 1));
-
-    if (row.type === 'transfer') {
-      if (from === to) continue;
-
-      const moved = Math.abs(row.amount * row.fxRate);
-
-      if (from) outgoing += moved;
-      else incoming += moved;
-
-      continue;
-    }
-
-    if (!from) continue;
-
-    const moved = row.amount * row.fxRate;
-
-    if (moved < 0) outgoing += Math.abs(moved);
-    else incoming += moved;
+    incoming += into;
+    outgoing += out;
   }
 
   if (incoming === 0 && outgoing === 0) return EMPTY;

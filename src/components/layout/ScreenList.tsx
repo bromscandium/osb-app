@@ -1,9 +1,14 @@
-import { FlashList, type FlashListProps } from '@shopify/flash-list';
+import {
+  FlashList,
+  type FlashListProps,
+  type FlashListRef,
+} from '@shopify/flash-list';
 import {
   isValidElement,
   useMemo,
   type ComponentType,
   type ReactElement,
+  type Ref,
 } from 'react';
 import { FlatList, View } from 'react-native';
 
@@ -22,11 +27,17 @@ const padded = (
   return <View style={inset}>{isValidElement(part) ? part : <Part />}</View>;
 };
 
-export const ScreenList = <Item,>(props: FlashListProps<Item>) => {
+type ScrollHandle = Pick<FlashListRef<unknown>, 'scrollToOffset'>;
+
+export const ScreenList = <Item,>({
+  ref,
+  ...props
+}: FlashListProps<Item> & { ref?: Ref<FlashListRef<Item>> }) => {
   const chrome = useFloatingChrome();
 
   return (
     <FlashList
+      ref={ref}
       showsVerticalScrollIndicator={false}
       {...props}
       style={{ marginBottom: chrome, ...props.style }}
@@ -75,6 +86,7 @@ type SectionListProps<
   renderSectionHeader?: (info: { section: Section }) => ReactElement | null;
   keyExtractor: (item: Item, index: number) => string;
   stickySectionHeadersEnabled?: boolean;
+  ref?: Ref<ScrollHandle>;
 };
 
 const flatten = <Item, Section extends SectionShape<Item>>(
@@ -100,6 +112,7 @@ export const ScreenSectionList = <Section extends SectionShape<unknown>>({
   renderSectionHeader,
   keyExtractor,
   stickySectionHeadersEnabled = true,
+  ref,
   ...rest
 }: SectionListProps<Section>) => {
   type Item = SectionItem<Section>;
@@ -113,6 +126,10 @@ export const ScreenSectionList = <Section extends SectionShape<unknown>>({
 
   return (
     <ScreenList<Entry<Item, Section>>
+      ref={(node) => {
+        if (typeof ref === 'function') ref(node);
+        else if (ref) ref.current = node;
+      }}
       {...rest}
       contentContainerStyle={{
         ...rest.contentContainerStyle,

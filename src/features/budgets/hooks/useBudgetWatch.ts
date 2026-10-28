@@ -10,7 +10,7 @@ import {
 } from '@/features/budgets/domain/alerts';
 import { readBudgets } from '@/features/budgets/domain/state';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
-import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
+import { spendingRowsQuery } from '@/lib/db/repositories/transactions';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import { useNotify } from '@/providers/NoticeProvider';
 import { useFormattingStore } from '@/store/formatting';
@@ -36,7 +36,7 @@ export const useBudgetWatch = (): (() => Promise<void>) => {
   return useCallback(async () => {
     const [budgets, rows, seen] = await Promise.all([
       budgetListQuery(),
-      transactionSummaryQuery(),
+      spendingRowsQuery(),
       readSeen(),
     ]);
 

@@ -25,18 +25,11 @@ const SHADE = 120;
 interface Props {
   entries: readonly NodeDefinition[];
   active: string;
-  span: number;
   away: boolean;
   onPick: (name: string) => void;
 }
 
-export const BottomTabBar = ({
-  entries,
-  active,
-  span,
-  away,
-  onPick,
-}: Props) => {
+export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -90,8 +83,6 @@ export const BottomTabBar = ({
   const [slid] = useState(() => new Animated.Value(at));
 
   useEffect(() => {
-    if (position) return;
-
     const run = Animated.timing(slid, {
       toValue: at,
       duration: SETTLE_MS,
@@ -102,20 +93,12 @@ export const BottomTabBar = ({
     run.start();
 
     return () => run.stop();
-  }, [at, position, slid]);
+  }, [at, slid]);
 
-  const far = Math.max(2, span);
-
-  const marking = position
-    ? position.interpolate({
-        inputRange: [0, 1, far, far + 1],
-        outputRange: [0, CELL, CELL, CELL * 2],
-        extrapolate: 'clamp',
-      })
-    : slid.interpolate({
-        inputRange: [0, 1],
-        outputRange: [0, CELL],
-      });
+  const marking = slid.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, CELL],
+  });
 
   const step = (delta: number) => {
     const next = entries[at + delta];

@@ -15,6 +15,7 @@ import { typeLabel } from '@/features/accounts/domain/type-names';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { parseAmountInput } from '@/lib/money';
+import type { TranslationKey } from '@/lib/i18n/keys';
 import {
   iconChoices,
   ACCOUNT_ICON_NAMES,
@@ -51,6 +52,69 @@ interface Props {
   actions?: boolean;
   footer?: React.ReactNode;
 }
+
+const DEFAULT_ICON: IconName = ACCOUNT_ICON_NAMES[0] ?? 'Wallet';
+
+const firstChoice = (
+  chosen: string | null,
+  options: readonly { value: string }[] | undefined,
+): string | null => chosen ?? options?.[0]?.value ?? null;
+
+const colorOf = (form: AccountFormState) =>
+  isEntityColor(form.color) ? form.color : colorForName(form.name || 'account');
+
+const firstGap = (
+  name: string,
+  typeId: string | null,
+  currency: string | null,
+): readonly [keyof AccountFormState, TranslationKey] | undefined => {
+  const gaps: readonly (readonly [
+    boolean,
+    keyof AccountFormState,
+    TranslationKey,
+  ])[] = [
+    [!name.trim(), 'name', 'accounts.errors.name'],
+    [!typeId, 'typeId', 'accounts.errors.type'],
+    [!currency, 'currency', 'accounts.errors.currency'],
+  ];
+  const found = gaps.find(([missing]) => missing);
+
+  return found ? [found[1], found[2]] : undefined;
+};
+
+interface ActionsProps {
+  submitLabel: string;
+  archived: boolean;
+  onSubmit: () => void;
+  onArchive?: () => Promise<void>;
+  onRestore?: () => Promise<void>;
+  onDelete?: () => void;
+}
+
+const AccountActions = ({
+  submitLabel,
+  archived,
+  onSubmit,
+  onArchive,
+  onRestore,
+  onDelete,
+}: ActionsProps) => {
+  const { t } = useTranslation();
+
+  return (
+    <FormActions
+      submitLabel={submitLabel}
+      onSubmit={onSubmit}
+      archived={archived}
+      archiveLabel={t('accounts.archive')}
+      restoreLabel={t('common.restore')}
+      deleteLabel={archived ? t('common.delete') : undefined}
+      onArchive={onArchive ? () => void onArchive() : undefined}
+      onRestore={onRestore ? () => void onRestore() : undefined}
+      onDelete={archived ? onDelete : undefined}
+    />
+  );
+};
 
 export const AccountForm = ({
   initial,
@@ -94,26 +158,19 @@ export const AccountForm = ({
     setErrors((current) => ({ ...current, [key]: '' }));
   };
 
-  const typeId = form.typeId ?? typeSections[0]?.data[0]?.value ?? null;
-  const currency = form.currency ?? currencyOptions[0]?.value ?? null;
-  const color = isEntityColor(form.color)
-    ? form.color
-    : colorForName(form.name || 'account');
-  const icon = form.icon ?? ACCOUNT_ICON_NAMES[0] ?? 'Wallet';
+  const typeId = firstChoice(form.typeId, typeSections[0]?.data);
+  const currency = firstChoice(form.currency, currencyOptions);
+  const color = colorOf(form);
+  const icon = form.icon ?? DEFAULT_ICON;
 
   const submit = async () => {
-    if (!form.name.trim()) {
-      setErrors({ name: t('accounts.errors.name') });
+    const gap = firstGap(form.name, typeId, currency);
+
+    if (gap) {
+      setErrors({ [gap[0]]: t(gap[1]) });
       return;
     }
-    if (!typeId) {
-      setErrors({ typeId: t('accounts.errors.type') });
-      return;
-    }
-    if (!currency) {
-      setErrors({ currency: t('accounts.errors.currency') });
-      return;
-    }
+    if (!typeId || !currency) return;
 
     await onSubmit({
       name: form.name,
@@ -185,16 +242,13 @@ export const AccountForm = ({
       </Section>
 
       {actions ? (
-        <FormActions
+        <AccountActions
           submitLabel={submitLabel}
-          onSubmit={() => void submit()}
           archived={initial.archived}
-          archiveLabel={t('accounts.archive')}
-          restoreLabel={t('common.restore')}
-          deleteLabel={initial.archived ? t('common.delete') : undefined}
-          onArchive={onArchive ? () => void onArchive() : undefined}
-          onRestore={onRestore ? () => void onRestore() : undefined}
-          onDelete={initial.archived ? onDelete : undefined}
+          onSubmit={() => void submit()}
+          onArchive={onArchive}
+          onRestore={onRestore}
+          onDelete={onDelete}
         />
       ) : null}
 

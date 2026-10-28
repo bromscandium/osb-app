@@ -66,6 +66,7 @@
     "selectAccount": "Vyberte účet",
     "selectCategory": "Vyberte kategorii",
     "counterAccount": "Cílový účet",
+    "balanceAfter": "Zůstatek po",
     "notFound": "Tato transakce už neexistuje",
     "errors": {
       "amount": "Zadejte částku větší než nula.",
@@ -720,7 +721,12 @@
     "writeToAuthor": "Napsat autorovi",
     "donate": "Podpořit tuhle práci",
     "donateHint": "OSB je zdarma a nikam nic neposílá. Nejužitečnější podpora je založit issue na GitHubu — nápad, chybu, opravu. Čtu je.",
-    "openIssues": "Otevřít issues na GitHubu"
+    "openIssues": "Otevřít issues na GitHubu",
+    "diagnostics": "Diagnostika",
+    "diagnosticsEmail": "Odeslat e-mailem",
+    "diagnosticsSave": "Uložit do Stažených",
+    "diagnosticsSubject": "Diagnostika OSB {{version}}",
+    "diagnosticsFailed": "Diagnostiku se nepodařilo exportovat."
   },
   "data": {
     "importTitle": "Import",

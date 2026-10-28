@@ -21,7 +21,7 @@ import {
   updateBudget,
 } from '@/lib/db/repositories/budgets';
 import { categoryLabel } from '@/features/categories/domain/system';
-import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
+import { spendingRowsQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
 import { useClosable } from '@/hooks/useClosable';
@@ -53,7 +53,7 @@ const BudgetsScreen = () => {
 
   const table = useRatesStore((state) => state.table);
   const { data: budgets } = useLiveQuery(budgetListQuery());
-  const { data: transactions } = useLiveQuery(transactionSummaryQuery());
+  const { data: transactions } = useLiveQuery(spendingRowsQuery());
 
   const rows = useMemo(() => {
     const list = budgets ?? [];

@@ -66,6 +66,7 @@
     "selectAccount": "계정을 고르세요",
     "selectCategory": "분류를 고르세요",
     "counterAccount": "받는 계정",
+    "balanceAfter": "거래 후 잔액",
     "notFound": "이 거래는 더 이상 없습니다",
     "errors": {
       "amount": "0보다 큰 금액을 넣으세요.",
@@ -690,7 +691,12 @@
     "writeToAuthor": "만든이에게 쓰기",
     "donate": "이 작업을 후원하기",
     "donateHint": "OSB는 무료이며 아무것도 어디로도 보내지 않습니다. 가장 도움이 되는 지원은 GitHub에 issue를 남기는 것입니다 — 아이디어, 버그, 수정. 모두 읽습니다.",
-    "openIssues": "GitHub에서 issues 열기"
+    "openIssues": "GitHub에서 issues 열기",
+    "diagnostics": "진단 정보",
+    "diagnosticsEmail": "이메일로 보내기",
+    "diagnosticsSave": "다운로드에 저장",
+    "diagnosticsSubject": "OSB 진단 정보 {{version}}",
+    "diagnosticsFailed": "진단 정보를 내보내지 못했습니다."
   },
   "data": {
     "importTitle": "가져오기",

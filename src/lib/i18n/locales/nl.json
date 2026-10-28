@@ -66,6 +66,7 @@
     "selectAccount": "Kies een rekening",
     "selectCategory": "Kies een categorie",
     "counterAccount": "Naar rekening",
+    "balanceAfter": "Saldo erna",
     "notFound": "Deze boeking bestaat niet meer",
     "errors": {
       "amount": "Voer een bedrag boven nul in.",
@@ -700,7 +701,12 @@
     "writeToAuthor": "De auteur schrijven",
     "donate": "Steun het werk",
     "donateHint": "OSB is gratis en stuurt niets ergens heen. De nuttigste steun is een issue op GitHub — een idee, een bug, een correctie. Ik lees ze.",
-    "openIssues": "Issues op GitHub openen"
+    "openIssues": "Issues op GitHub openen",
+    "diagnostics": "Diagnose",
+    "diagnosticsEmail": "Per e-mail versturen",
+    "diagnosticsSave": "Opslaan in Downloads",
+    "diagnosticsSubject": "OSB-diagnose {{version}}",
+    "diagnosticsFailed": "De diagnose kon niet worden geëxporteerd."
   },
   "data": {
     "importTitle": "Importeren",

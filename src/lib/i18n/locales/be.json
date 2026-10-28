@@ -66,6 +66,7 @@
     "selectAccount": "Абярыце рахунак",
     "selectCategory": "Абярыце катэгорыю",
     "counterAccount": "Рахунак прызначэння",
+    "balanceAfter": "Рэшта пасля",
     "notFound": "Гэтай транзакцыі больш няма",
     "errors": {
       "amount": "Увядзіце суму большую за нуль.",
@@ -720,7 +721,12 @@
     "writeToAuthor": "Напісаць аўтару",
     "donate": "Падтрымаць працу",
     "donateHint": "OSB бясплатны і нічога нікуды не адсылае. Найкарысней падтрымаць — пакінуць issue на GitHub: ідэю, памылку або выпраўленне. Я іх чытаю.",
-    "openIssues": "Адкрыць issues на GitHub"
+    "openIssues": "Адкрыць issues на GitHub",
+    "diagnostics": "Дыягностыка",
+    "diagnosticsEmail": "Адправіць поштай",
+    "diagnosticsSave": "Захаваць у Спампоўкі",
+    "diagnosticsSubject": "Дыягностыка OSB {{version}}",
+    "diagnosticsFailed": "Не ўдалося экспартаваць дыягностыку."
   },
   "data": {
     "importTitle": "Імпарт",

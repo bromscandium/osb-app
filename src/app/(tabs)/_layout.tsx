@@ -76,7 +76,6 @@ const Island = ({ folders }: { folders: readonly string[] }) => {
     <BottomTabBar
       entries={NODES}
       active={node}
-      span={folders.length}
       away={here === ASSISTANT_NODE}
       onPick={(name) =>
         jumpTo(name === HOME_NODE ? (folders[0] ?? 'index') : name)

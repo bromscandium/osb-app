@@ -66,6 +66,7 @@
     "selectAccount": "აირჩიეთ ანგარიში",
     "selectCategory": "აირჩიეთ კატეგორია",
     "counterAccount": "ანგარიშზე",
+    "balanceAfter": "ნაშთი შემდეგ",
     "notFound": "ეს ტრანზაქცია აღარ არსებობს",
     "errors": {
       "amount": "შეიყვანეთ ნულზე მეტი თანხა.",
@@ -700,7 +701,12 @@
     "writeToAuthor": "მისწერეთ ავტორს",
     "donate": "მხარი დაუჭირეთ ამ საქმეს",
     "donateHint": "OSB უფასოა და არსად არაფერს აგზავნის. ყველაზე სასარგებლო მხარდაჭერა GitHub-ზე issue-ს გახსნაა — იდეა, შეცდომა, გასწორება. ვკითხულობ მათ.",
-    "openIssues": "issues-ის გახსნა GitHub-ზე"
+    "openIssues": "issues-ის გახსნა GitHub-ზე",
+    "diagnostics": "დიაგნოსტიკა",
+    "diagnosticsEmail": "ელფოსტით გაგზავნა",
+    "diagnosticsSave": "ჩამოტვირთვებში შენახვა",
+    "diagnosticsSubject": "OSB დიაგნოსტიკა {{version}}",
+    "diagnosticsFailed": "დიაგნოსტიკის ექსპორტი ვერ მოხერხდა."
   },
   "data": {
     "importTitle": "შემოტანა",

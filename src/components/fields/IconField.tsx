@@ -20,6 +20,53 @@ const ICON_LIST_HEIGHT = 380;
 const COLUMNS = 5;
 const CELL_GAP = 12;
 
+const iconGroups = (options: readonly IconName[]) => {
+  const held = groupedIcons(options);
+  const rest = ungrouped(options);
+
+  const all = { id: 'all', labelKey: 'icons.all' as const, icons: options };
+
+  if (rest.length === 0) return [all, ...held];
+
+  const other = held.find((one) => one.id === 'things');
+
+  return [
+    all,
+    ...(other
+      ? held.map((one) =>
+          one === other ? { ...one, icons: [...one.icons, ...rest] } : one,
+        )
+      : [
+          ...held,
+          { id: 'things', labelKey: 'icons.things' as const, icons: rest },
+        ]),
+  ];
+};
+
+const IconPreview = ({
+  value,
+  options,
+  color,
+  label,
+}: {
+  value: IconName | null;
+  options: readonly IconName[];
+  color: string;
+  label: string;
+}) => (
+  <>
+    <View
+      className="h-7 w-7 items-center justify-center rounded-full"
+      style={{ backgroundColor: `${color}33` }}
+    >
+      <Icon name={value ?? options[0] ?? 'Wallet'} size={16} color={color} />
+    </View>
+    <Text className="flex-1" tone={value ? 'default' : 'muted'}>
+      {value ? readableIconName(value) : label}
+    </Text>
+  </>
+);
+
 interface Props {
   label: string;
   searchPlaceholder: string;
@@ -43,28 +90,7 @@ export const IconField = ({
   const [query, setQuery] = useState('');
   const settled = useDebounced(query);
 
-  const groups = useMemo(() => {
-    const held = groupedIcons(options);
-    const rest = ungrouped(options);
-
-    const all = { id: 'all', labelKey: 'icons.all' as const, icons: options };
-
-    if (rest.length === 0) return [all, ...held];
-
-    const other = held.find((one) => one.id === 'things');
-
-    return [
-      all,
-      ...(other
-        ? held.map((one) =>
-            one === other ? { ...one, icons: [...one.icons, ...rest] } : one,
-          )
-        : [
-            ...held,
-            { id: 'things', labelKey: 'icons.things' as const, icons: rest },
-          ]),
-    ];
-  }, [options]);
+  const groups = useMemo(() => iconGroups(options), [options]);
 
   const [group, setGroup] = useState(groups[0]?.id ?? '');
   const [room, setRoom] = useState(0);
@@ -112,19 +138,12 @@ export const IconField = ({
         style={{ height: square(52).height }}
         className="flex-row items-center gap-3 rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
-        <View
-          className="h-7 w-7 items-center justify-center rounded-full"
-          style={{ backgroundColor: `${color}33` }}
-        >
-          <Icon
-            name={value ?? options[0] ?? 'Wallet'}
-            size={16}
-            color={color}
-          />
-        </View>
-        <Text className="flex-1" tone={value ? 'default' : 'muted'}>
-          {value ? readableIconName(value) : label}
-        </Text>
+        <IconPreview
+          value={value}
+          options={options}
+          color={color}
+          label={label}
+        />
       </Pressable>
 
       <Overlay visible={open} anchor="bottom" onClose={() => setOpen(false)}>

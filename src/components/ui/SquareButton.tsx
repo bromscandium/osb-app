@@ -30,6 +30,9 @@ const FRAMES: Record<Look, string> = {
   muted: 'bg-muted',
 };
 
+const lookColour = (look: Look, theme: ReturnType<typeof useTheme>): string =>
+  look === 'primary' ? theme.background : theme.foreground;
+
 export const SquareButton = ({
   icon,
   label,
@@ -49,8 +52,7 @@ export const SquareButton = ({
   const square = useSquare();
   const box = square(side);
 
-  const colour =
-    tone ?? (look === 'primary' ? theme.background : theme.foreground);
+  const colour = tone ?? lookColour(look, theme);
 
   return (
     <Press

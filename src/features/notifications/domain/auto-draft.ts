@@ -32,6 +32,95 @@ export const draftFromNotices = (now: Date): Promise<number> => {
   return running;
 };
 
+interface DraftContext {
+  links: Awaited<ReturnType<typeof noticeLinks>>;
+  seen: Parameters<typeof twinOf>[1][number][];
+  accounts: Awaited<ReturnType<typeof accountListQuery>>;
+  table: ReturnType<typeof useRatesStore.getState>['table'];
+  baseCurrency: ReturnType<typeof useFormattingStore.getState>['baseCurrency'];
+}
+
+const draftRow = async (
+  row: Awaited<ReturnType<typeof noticeListQuery>>[number],
+  { links, seen, accounts, table, baseCurrency }: DraftContext,
+): Promise<boolean> => {
+  const parsed = parseNotice(
+    {
+      packageName: row.packageName,
+      title: row.title,
+      text: row.body,
+      postedAt: row.postedAt,
+    },
+    noticeBanks,
+    currencyFor(links, row.packageName, accounts, baseCurrency) ??
+      LAST_RESORT_CURRENCY,
+  );
+
+  if (!parsed) return false;
+
+  const accountId = accountFor(
+    links,
+    row.packageName,
+    parsed.card,
+    parsed.accountCurrency ?? parsed.currency,
+    accounts,
+  );
+  if (!accountId) return false;
+
+  const movement = {
+    amount: parsed.amount,
+    currency: parsed.currency,
+    direction: parsed.direction,
+    occurredAt: parsed.occurredAt,
+  };
+
+  const twin = twinOf(movement, seen);
+
+  if (twin) {
+    await markNoticeHandled(row.id, twin.id);
+    return false;
+  }
+
+  await markNoticeHandled(row.id);
+
+  const id = await createTransaction(
+    {
+      type: parsed.direction,
+      amount: toMicros(
+        parsed.direction === 'expense' ? -parsed.amount : parsed.amount,
+      ),
+      currency: parsed.currency,
+      occurredAt: parsed.occurredAt,
+      accountId,
+      counterAccountId: null,
+      categoryId: null,
+      note: null,
+      counted: true,
+      rate: null,
+      baseRate: null,
+      received: null,
+    },
+    parsed.merchant,
+    table,
+    baseCurrency,
+    'draft',
+    'notice',
+  );
+
+  seen.push({
+    id,
+    amount: toMicros(
+      parsed.direction === 'expense' ? -parsed.amount : parsed.amount,
+    ),
+    currency: parsed.currency,
+    occurredAt: parsed.occurredAt,
+  });
+
+  await markNoticeHandled(row.id, id);
+
+  return true;
+};
+
 const draftOnce = async (now: Date): Promise<number> => {
   await collectNotices();
 
@@ -60,81 +149,10 @@ const draftOnce = async (now: Date): Promise<number> => {
 
   let written = 0;
 
+  const context = { links, seen, accounts, table, baseCurrency };
+
   for (const row of rows) {
-    const parsed = parseNotice(
-      {
-        packageName: row.packageName,
-        title: row.title,
-        text: row.body,
-        postedAt: row.postedAt,
-      },
-      noticeBanks,
-      currencyFor(links, row.packageName, accounts, baseCurrency) ??
-        LAST_RESORT_CURRENCY,
-    );
-
-    if (!parsed) continue;
-
-    const accountId = accountFor(
-      links,
-      row.packageName,
-      parsed.card,
-      parsed.accountCurrency ?? parsed.currency,
-      accounts,
-    );
-    if (!accountId) continue;
-
-    const movement = {
-      amount: parsed.amount,
-      currency: parsed.currency,
-      direction: parsed.direction,
-      occurredAt: parsed.occurredAt,
-    };
-
-    const twin = twinOf(movement, seen);
-
-    if (twin) {
-      await markNoticeHandled(row.id, twin.id);
-      continue;
-    }
-
-    await markNoticeHandled(row.id);
-
-    const id = await createTransaction(
-      {
-        type: parsed.direction,
-        amount: toMicros(
-          parsed.direction === 'expense' ? -parsed.amount : parsed.amount,
-        ),
-        currency: parsed.currency,
-        occurredAt: parsed.occurredAt,
-        accountId,
-        counterAccountId: null,
-        categoryId: null,
-        note: null,
-        counted: true,
-        rate: null,
-        baseRate: null,
-        received: null,
-      },
-      parsed.merchant,
-      table,
-      baseCurrency,
-      'draft',
-      'notice',
-    );
-
-    seen.push({
-      id,
-      amount: toMicros(
-        parsed.direction === 'expense' ? -parsed.amount : parsed.amount,
-      ),
-      currency: parsed.currency,
-      occurredAt: parsed.occurredAt,
-    });
-
-    await markNoticeHandled(row.id, id);
-    written += 1;
+    if (await draftRow(row, context)) written += 1;
   }
 
   return written;

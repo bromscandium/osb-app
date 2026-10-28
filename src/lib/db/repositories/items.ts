@@ -184,18 +184,9 @@ export const resolveItem = async (name: string): Promise<string | null> => {
 const sqliteLower = (name: string): string =>
   name.replace(/[A-Z]/gu, (letter) => letter.toLowerCase());
 
-export const setTransactionItems = async (
-  transactionId: string,
-  line: string | null,
-  prices: readonly (number | null)[] = [],
-): Promise<void> => {
-  await db
-    .delete(transactionItems)
-    .where(eq(transactionItems.transactionId, transactionId));
-
-  const names = allItemsIn(line ?? '');
-  if (names.length === 0) return;
-
+const heldIds = async (
+  names: readonly string[],
+): Promise<Map<string, string>> => {
   const keys = [...new Set(names.map(sqliteLower))];
 
   const held = await db
@@ -206,6 +197,13 @@ export const setTransactionItems = async (
   const idOf = new Map<string, string>();
   for (const row of held) if (!idOf.has(row.key)) idOf.set(row.key, row.id);
 
+  return idOf;
+};
+
+const freshItems = (
+  names: readonly string[],
+  idOf: Map<string, string>,
+): { id: string; name: string }[] => {
   const fresh: { id: string; name: string }[] = [];
 
   for (const name of names) {
@@ -217,8 +215,15 @@ export const setTransactionItems = async (
     fresh.push({ id, name });
   }
 
-  if (fresh.length > 0) await db.insert(items).values(fresh);
+  return fresh;
+};
 
+const itemLinks = (
+  transactionId: string,
+  names: readonly string[],
+  idOf: ReadonlyMap<string, string>,
+  prices: readonly (number | null)[],
+): (typeof transactionItems.$inferInsert)[] => {
   const seen = new Set<string>();
   const links: (typeof transactionItems.$inferInsert)[] = [];
 
@@ -235,6 +240,28 @@ export const setTransactionItems = async (
       position,
     });
   }
+
+  return links;
+};
+
+export const setTransactionItems = async (
+  transactionId: string,
+  line: string | null,
+  prices: readonly (number | null)[] = [],
+): Promise<void> => {
+  await db
+    .delete(transactionItems)
+    .where(eq(transactionItems.transactionId, transactionId));
+
+  const names = allItemsIn(line ?? '');
+  if (names.length === 0) return;
+
+  const idOf = await heldIds(names);
+  const fresh = freshItems(names, idOf);
+
+  if (fresh.length > 0) await db.insert(items).values(fresh);
+
+  const links = itemLinks(transactionId, names, idOf, prices);
 
   if (links.length > 0) await db.insert(transactionItems).values(links);
 };

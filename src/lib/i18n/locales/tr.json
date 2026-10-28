@@ -66,6 +66,7 @@
     "selectAccount": "Bir hesap seçin",
     "selectCategory": "Bir kategori seçin",
     "counterAccount": "Hedef hesap",
+    "balanceAfter": "Sonraki bakiye",
     "notFound": "Bu işlem artık yok",
     "errors": {
       "amount": "Sıfırdan büyük bir tutar girin.",
@@ -700,7 +701,12 @@
     "writeToAuthor": "Yazara yaz",
     "donate": "Emeği destekleyin",
     "donateHint": "OSB ücretsizdir ve hiçbir yere bir şey göndermez. En yararlı destek GitHub’da bir issue açmaktır — bir fikir, bir hata, bir düzeltme. Hepsini okuyorum.",
-    "openIssues": "GitHub’da issues’ı aç"
+    "openIssues": "GitHub’da issues’ı aç",
+    "diagnostics": "Tanılama",
+    "diagnosticsEmail": "E-postayla gönder",
+    "diagnosticsSave": "İndirilenler’e kaydet",
+    "diagnosticsSubject": "OSB tanılama {{version}}",
+    "diagnosticsFailed": "Tanılama dışa aktarılamadı."
   },
   "data": {
     "importTitle": "İçe aktarma",

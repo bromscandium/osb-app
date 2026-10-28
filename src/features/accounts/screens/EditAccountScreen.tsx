@@ -25,6 +25,57 @@ import {
 import { useLiveData } from '@/hooks/useLiveData';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 
+type Standing = Awaited<ReturnType<typeof accountListQuery>>[number] | null;
+
+const openingOf = (standing: Standing): number => standing?.openingBalance ?? 0;
+
+const movementOf = (standing: Standing): number =>
+  (standing?.movement ?? 0) + (standing?.counterMovement ?? 0);
+
+interface ActionsProps {
+  archived: boolean;
+  onSave: () => void;
+  onArchive: () => void;
+  onRemove: () => void;
+}
+
+const EditActions = ({
+  archived,
+  onSave,
+  onArchive,
+  onRemove,
+}: ActionsProps) => {
+  const { t } = useTranslation();
+  const theme = useTheme();
+
+  return (
+    <View className="flex-row items-center gap-1">
+      <IconButton
+        icon="Check"
+        label={t('common.save')}
+        tone={theme.primary}
+        onPress={onSave}
+      />
+
+      <IconButton
+        icon={archived ? 'ArchiveRestore' : 'Archive'}
+        label={archived ? t('common.restore') : t('accounts.archive')}
+        tone={theme.mutedForeground}
+        onPress={onArchive}
+      />
+
+      {archived ? (
+        <IconButton
+          icon="Trash2"
+          label={t('common.delete')}
+          tone={theme.destructive}
+          onPress={onRemove}
+        />
+      ) : null}
+    </View>
+  );
+};
+
 const EditAccountScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
@@ -32,7 +83,6 @@ const EditAccountScreen = () => {
   const [removing, setRemoving] = useState(false);
   const [correcting, setCorrecting] = useState(false);
   const save = useRef<(() => void) | null>(null);
-  const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const { data: rows } = useLiveData(
@@ -75,42 +125,24 @@ const EditAccountScreen = () => {
       back
       title={t('accounts.edit')}
       action={
-        <View className="flex-row items-center gap-1">
-          <IconButton
-            icon="Check"
-            label={t('common.save')}
-            tone={theme.primary}
-            onPress={() => save.current?.()}
-          />
-
-          <IconButton
-            icon={archived ? 'ArchiveRestore' : 'Archive'}
-            label={archived ? t('common.restore') : t('accounts.archive')}
-            tone={theme.mutedForeground}
-            onPress={() => {
-              void (
-                archived ? restoreAccount(data.id) : archiveAccount(data.id)
-              ).then(() => router.back());
-            }}
-          />
-
-          {archived ? (
-            <IconButton
-              icon="Trash2"
-              label={t('common.delete')}
-              tone={theme.destructive}
-              onPress={() => setRemoving(true)}
-            />
-          ) : null}
-        </View>
+        <EditActions
+          archived={archived}
+          onSave={() => save.current?.()}
+          onArchive={() => {
+            void (
+              archived ? restoreAccount(data.id) : archiveAccount(data.id)
+            ).then(() => router.back());
+          }}
+          onRemove={() => setRemoving(true)}
+        />
       }
     >
       <CorrectionOverlay
         visible={correcting}
         accountId={data.id}
         currency={data.currency}
-        opening={standing?.openingBalance ?? 0}
-        movement={(standing?.movement ?? 0) + (standing?.counterMovement ?? 0)}
+        opening={openingOf(standing)}
+        movement={movementOf(standing)}
         onClose={() => setCorrecting(false)}
       />
 

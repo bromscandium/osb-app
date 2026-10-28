@@ -66,6 +66,7 @@
     "selectAccount": "Wybierz konto",
     "selectCategory": "Wybierz kategorię",
     "counterAccount": "Konto docelowe",
+    "balanceAfter": "Saldo po",
     "notFound": "Ta transakcja już nie istnieje",
     "errors": {
       "amount": "Podaj kwotę większą od zera.",
@@ -720,7 +721,12 @@
     "writeToAuthor": "Napisz do autora",
     "donate": "Wesprzyj tę pracę",
     "donateHint": "OSB jest darmowy i nic nigdzie nie wysyła. Najbardziej przydatne wsparcie to zgłoszenie na GitHubie — pomysł, błąd, poprawka. Czytam je.",
-    "openIssues": "Otwórz zgłoszenia na GitHubie"
+    "openIssues": "Otwórz zgłoszenia na GitHubie",
+    "diagnostics": "Diagnostyka",
+    "diagnosticsEmail": "Wyślij e-mailem",
+    "diagnosticsSave": "Zapisz w Pobranych",
+    "diagnosticsSubject": "Diagnostyka OSB {{version}}",
+    "diagnosticsFailed": "Nie udało się wyeksportować diagnostyki."
   },
   "data": {
     "importTitle": "Import",
