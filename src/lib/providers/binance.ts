@@ -171,6 +171,10 @@ const call = async (
     );
   }
 
+  return parsed(response);
+};
+
+const parsed = async (response: Response): Promise<ProviderResult<unknown>> => {
   if (response.status === 401) return failed('credentials');
   if (response.status === 418 || response.status === 429) {
     return failed('rateLimited');

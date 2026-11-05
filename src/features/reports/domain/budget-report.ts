@@ -1,0 +1,60 @@
+import type { CategoryRow } from '@/features/calendar/domain/by-category';
+import { convertMicros, microsFromRaw, type Micros } from '@/lib/money';
+import { baseAmount } from '@/lib/money/base-amount';
+
+export interface BudgetLine {
+  id: string;
+  name: string;
+  icon: string | null;
+  color: string | null;
+  accountName: string | null;
+  limit: Micros;
+  spent: Micros;
+}
+
+export interface BudgetSetting {
+  id: string;
+  categoryId: string;
+  categoryName: string | null;
+  categoryIcon: string | null;
+  categoryColor: string | null;
+  accountId: string | null;
+  accountName: string | null;
+  amount: number;
+  currency: string;
+}
+
+export const budgetLines = (
+  settings: readonly BudgetSetting[],
+  rows: readonly CategoryRow[],
+  baseCurrency: string,
+  rateTo: (currency: string) => number,
+  unnamed: string,
+): BudgetLine[] =>
+  settings
+    .map((setting) => {
+      const spent = rows
+        .filter((row) => row.type === 'expense')
+        .filter((row) => row.categoryId === setting.categoryId)
+        .filter((row) =>
+          setting.accountId ? row.accountId === setting.accountId : true,
+        )
+        .reduce(
+          (total, row) => total + Number(baseAmount(row, baseCurrency)),
+          0,
+        );
+
+      return {
+        id: setting.id,
+        name: setting.categoryName ?? unnamed,
+        icon: setting.categoryIcon,
+        color: setting.categoryColor,
+        accountName: setting.accountName,
+        limit: convertMicros(
+          microsFromRaw(setting.amount),
+          rateTo(setting.currency),
+        ),
+        spent: microsFromRaw(spent),
+      };
+    })
+    .sort((a, b) => a.spent - b.spent);

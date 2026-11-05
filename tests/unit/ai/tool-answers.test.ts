@@ -24,7 +24,7 @@ const row = (overrides: Partial<CategoryRow> = {}): CategoryRow => ({
   categoryIcon: null,
   categoryColor: null,
   accountName: 'Cash',
-  payeeName: null,
+  itemsLine: null,
   note: null,
   tagNames: [],
   ...overrides,
@@ -62,9 +62,9 @@ const call = (overrides: Partial<ToolCall>): ToolCall => ({
 
 describe('searchTransactions', () => {
   const rows = [
-    row({ payeeName: 'Pizza Day', amount: toMicros(-12) }),
-    row({ payeeName: "Domino's", note: 'pizza night', amount: toMicros(-25) }),
-    row({ payeeName: 'Silpo', accountName: 'Mono', amount: toMicros(-40) }),
+    row({ itemsLine: 'Pizza Day', amount: toMicros(-12) }),
+    row({ itemsLine: "Domino's", note: 'pizza night', amount: toMicros(-25) }),
+    row({ itemsLine: 'Silpo', accountName: 'Mono', amount: toMicros(-40) }),
   ];
 
   it('counts and totals what the word touches', () => {
@@ -99,12 +99,12 @@ describe('spendingBy', () => {
   const rows = [
     row({
       categoryName: 'Rent',
-      payeeName: 'Landlord',
+      itemsLine: 'Landlord',
       amount: toMicros(-800),
     }),
     row({
       categoryName: 'Food',
-      payeeName: 'Silpo',
+      itemsLine: 'Silpo',
       accountName: 'Mono',
       amount: toMicros(-100),
     }),
@@ -346,9 +346,9 @@ describe('accountBalances', () => {
 
 describe('a change is proposed, never made', () => {
   const rows = [
-    row({ payeeName: 'Silpo' }),
-    row({ payeeName: 'Silpo' }),
-    row({ payeeName: 'Aroma' }),
+    row({ itemsLine: 'Silpo' }),
+    row({ itemsLine: 'Silpo' }),
+    row({ itemsLine: 'Aroma' }),
   ];
 
   it('counts what a recategorise would touch', () => {
@@ -398,8 +398,8 @@ describe('a change is proposed, never made', () => {
 describe('what the assistant can point at', () => {
   it('names the transactions a search matched', () => {
     const rows = [
-      row({ id: 'a', payeeName: 'Pizza Day' }),
-      row({ id: 'b', payeeName: 'Silpo' }),
+      row({ id: 'a', itemsLine: 'Pizza Day' }),
+      row({ id: 'b', itemsLine: 'Silpo' }),
       row({ id: 'c', note: 'pizza night' }),
     ];
 
@@ -429,7 +429,7 @@ describe('a ledger that did not fit', () => {
   it('the search says so rather than pretending it read everything', () => {
     const answer = runTool(
       call({ tool: 'searchTransactions', text: 'kava' }),
-      ledger({ rows: [row({ payeeName: 'Aroma Kava' })], capped: true }),
+      ledger({ rows: [row({ itemsLine: 'Aroma Kava' })], capped: true }),
       settings,
     );
 
@@ -439,7 +439,7 @@ describe('a ledger that did not fit', () => {
   it('a whole ledger says nothing of the sort', () => {
     const answer = runTool(
       call({ tool: 'searchTransactions', text: 'kava' }),
-      ledger({ rows: [row({ payeeName: 'Aroma Kava' })] }),
+      ledger({ rows: [row({ itemsLine: 'Aroma Kava' })] }),
       settings,
     );
 

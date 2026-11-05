@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
+import { useSquare } from '@/hooks/useSquare';
 import { useTheme } from '@/lib/theme';
 import { LAYOUT } from '@/config/spacing';
 
@@ -15,12 +16,16 @@ interface Props {
 
 export const EmptyState = ({ icon, title, hint, children }: Props) => {
   const theme = useTheme();
+  const square = useSquare();
 
   return (
     <View
-      className={`flex-1 items-center justify-center ${LAYOUT.sectionGap} ${LAYOUT.screenX}`}
+      className={`grow items-center justify-center ${LAYOUT.sectionGap} ${LAYOUT.screenX}`}
     >
-      <View className="h-20 w-20 items-center justify-center rounded-full bg-muted">
+      <View
+        className="items-center justify-center rounded-full bg-muted"
+        style={square(80)}
+      >
         <Icon
           name={icon}
           size={36}
@@ -29,7 +34,7 @@ export const EmptyState = ({ icon, title, hint, children }: Props) => {
         />
       </View>
 
-      <View className="w-full max-w-sm gap-2">
+      <View className="w-full gap-2">
         <Text variant="heading" className="w-full text-center">
           {title}
         </Text>

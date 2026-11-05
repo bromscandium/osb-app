@@ -1,26 +1,48 @@
 import { useTranslation } from 'react-i18next';
 
 import { useFilterOptions } from '../hooks/useFilterOptions';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 
 import { ChipGroup } from '@/components/choice/ChipGroup';
 import { AmountBoundField } from './AmountBoundField';
 import { Overlay } from '@/components/overlays/Overlay';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { transactionStatuses, transactionTypes } from '@/lib/db';
 import {
   activeFilterCount,
   emptyFilter,
-  sortDirections,
-  sortFields,
   toggle,
   type TransactionFilter,
 } from '../domain/filter';
 import { datePeriods } from '../domain/period';
+import { CalendarField } from '@/components/fields/CalendarField';
+
+const SPLIT = 'split' as const;
+
+const dayStart = (iso: string): string => {
+  const day = new Date(iso);
+  day.setHours(0, 0, 0, 0);
+
+  return day.toISOString();
+};
+
+const dayEnd = (iso: string): string => {
+  const day = new Date(iso);
+  day.setHours(23, 59, 59, 999);
+
+  return day.toISOString();
+};
+
+const monthSoFar = (today: Date) => ({
+  from: dayStart(
+    new Date(today.getFullYear(), today.getMonth(), 1).toISOString(),
+  ),
+  to: dayEnd(today.toISOString()),
+});
 
 interface Props {
   visible: boolean;
@@ -35,8 +57,8 @@ export const TransactionFilterSheet = ({
   onChange,
   onClose,
 }: Props) => {
-  const { t } = useTranslation();
-  const { accounts, categoriesByKind } = useFilterOptions();
+  const { t, i18n } = useTranslation();
+  const { accounts, categoriesByKind, tags } = useFilterOptions();
 
   const count = activeFilterCount(filter);
 
@@ -54,48 +76,65 @@ export const TransactionFilterSheet = ({
         {t('transactions.filters')}
       </OverlayTitle>
 
-      <ScrollView
+      <SheetScrollView
         style={{ flexShrink: 1 }}
-        contentContainerStyle={{ paddingBottom: 12 }}
+        contentContainerStyle={{ paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
         <View className="gap-6">
-          <Stack gap="inline">
-            <Text variant="label" tone="muted">
-              {t('transactions.sort')}
-            </Text>
-            <Segmented
-              value={filter.sortField}
-              onChange={(sortField) => onChange({ ...filter, sortField })}
-              options={sortFields.map((field) => ({
-                value: field,
-                label: t(`transactions.sortBy.${field}`),
-              }))}
-            />
-            <Segmented
-              value={filter.sortDirection}
-              onChange={(sortDirection) =>
-                onChange({ ...filter, sortDirection })
-              }
-              options={sortDirections.map((direction) => ({
-                value: direction,
-                label: t(`transactions.sortDirection.${direction}`),
-              }))}
-            />
-          </Stack>
-
           <ChipGroup
             title={t('transactions.period')}
-            options={datePeriods
-              .filter((period) => period !== 'custom')
-              .map((period) => ({
-                value: period,
-                label: t(`transactions.periods.${period}`),
-              }))}
+            options={datePeriods.map((period) => ({
+              value: period,
+              label: t(`transactions.periods.${period}`),
+            }))}
             selected={[filter.period]}
-            onToggle={(period) => onChange({ ...filter, period })}
+            onToggle={(period) =>
+              onChange({
+                ...filter,
+                period,
+                custom:
+                  period === 'custom' && filter.custom.from === null
+                    ? monthSoFar(new Date())
+                    : filter.custom,
+              })
+            }
           />
+
+          {filter.period === 'custom' ? (
+            <View className="flex-row gap-2">
+              <View className="flex-1">
+                <CalendarField
+                  label={t('reports.from')}
+                  value={filter.custom.from ?? new Date().toISOString()}
+                  locale={i18n.language}
+                  todayLabel={t('common.today')}
+                  onChange={(from) =>
+                    onChange({
+                      ...filter,
+                      custom: { ...filter.custom, from: dayStart(from) },
+                    })
+                  }
+                />
+              </View>
+
+              <View className="flex-1">
+                <CalendarField
+                  label={t('reports.to')}
+                  value={filter.custom.to ?? new Date().toISOString()}
+                  locale={i18n.language}
+                  todayLabel={t('common.today')}
+                  onChange={(to) =>
+                    onChange({
+                      ...filter,
+                      custom: { ...filter.custom, to: dayEnd(to) },
+                    })
+                  }
+                />
+              </View>
+            </View>
+          ) : null}
 
           <Stack gap="inline">
             <Text variant="label" tone="muted">
@@ -121,13 +160,18 @@ export const TransactionFilterSheet = ({
 
           <ChipGroup
             title={t('transactions.filterTypes')}
-            options={transactionTypes.map((type) => ({
-              value: type,
-              label: t(`transactions.type.${type}`),
-            }))}
-            selected={filter.types}
+            options={[
+              ...transactionTypes.map((type) => ({
+                value: type,
+                label: t(`transactions.type.${type}`),
+              })),
+              { value: SPLIT, label: t('transactions.splitKind') },
+            ]}
+            selected={[...filter.types, ...(filter.split ? [SPLIT] : [])]}
             onToggle={(type) =>
-              onChange({ ...filter, types: toggle(filter.types, type) })
+              type === SPLIT
+                ? onChange({ ...filter, split: !filter.split })
+                : onChange({ ...filter, types: toggle(filter.types, type) })
             }
           />
 
@@ -176,6 +220,18 @@ export const TransactionFilterSheet = ({
             ) : null,
           )}
 
+          {tags.length > 0 ? (
+            <ChipGroup
+              title={t('transactions.tags')}
+              badges
+              options={tags}
+              selected={filter.tagIds}
+              onToggle={(id) =>
+                onChange({ ...filter, tagIds: toggle(filter.tagIds, id) })
+              }
+            />
+          ) : null}
+
           {accounts.length > 0 ? (
             <ChipGroup
               title={t('transactions.filterTransfers')}
@@ -191,15 +247,20 @@ export const TransactionFilterSheet = ({
             />
           ) : null}
         </View>
-      </ScrollView>
+      </SheetScrollView>
 
       <View className="mt-5 flex-row gap-2">
         <View className="flex-1">
           <Button
             variant="outline"
             label={t('transactions.reset')}
-            disabled={count === 0}
-            onPress={() => onChange({ ...emptyFilter(), query: filter.query })}
+            style={{ opacity: count === 0 ? 0.4 : 1 }}
+            onPress={() => {
+              if (count === 0) return;
+
+              onChange({ ...emptyFilter(), query: filter.query });
+              onClose();
+            }}
           />
         </View>
         <View className="flex-1">

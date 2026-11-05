@@ -1,80 +1,208 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Animated, Easing, View } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
-import { definitionFor } from '@/config/tab-config';
-import { tabBarHeight } from '@/config/layout';
-import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
-import { useAppearanceStore } from '@/store/appearance';
+import type { NodeDefinition } from '@/config/hub-config';
 import { useTheme } from '@/lib/theme';
-import { useNavigationStore } from '@/store/navigation';
+import { useUiScale } from '@/hooks/useSquare';
+import { useTextScale } from '@/hooks/useTextScale';
+import { useTabsStore } from '@/store/tabs';
+
+const ISLAND_LIFT = 34;
+const GONE = 180;
+const CELL_BASE = 96;
+const LABEL_SIZE = 10;
+const SETTLE_MS = 320;
+const SWIPE = 48;
+const SHADE = 120;
 
 interface Props {
-  state: { routeNames: string[]; index: number };
-  navigation: { jumpTo: (name: string) => void };
+  entries: readonly NodeDefinition[];
+  active: string;
+  away: boolean;
+  onPick: (name: string) => void;
 }
 
-export const BottomTabBar = ({ state, navigation }: Props) => {
+export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const visibleTabs = useNavigationStore((store) => store.visibleTabs);
 
-  const activeName = state.routeNames[state.index];
-  const fontScale = useAppearanceStore((store) => store.fontScale);
-  const height = tabBarHeight(
-    fontScale,
-    FONT_SIZES.caption * LINE_HEIGHT_RATIO,
+  const position = useTabsStore((state) => state.position);
+  const scale = useUiScale();
+  const textScale = useTextScale().scale;
+  const CELL = Math.round(CELL_BASE * scale);
+  const [shown] = useState(() => new Animated.Value(away ? 0 : 1));
+
+  const follow = position
+    ? position.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0, 1],
+        extrapolate: 'clamp',
+      })
+    : shown;
+
+  useEffect(() => {
+    const run = Animated.timing(shown, {
+      toValue: away ? 0 : 1,
+      duration: SETTLE_MS,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    });
+
+    run.start();
+
+    return () => run.stop();
+  }, [away, shown]);
+
+  const fading = {
+    opacity: follow,
+    transform: [
+      {
+        translateY: follow.interpolate({
+          inputRange: [0, 1],
+          outputRange: [GONE, 0],
+        }),
+      },
+    ],
+  };
+
+  const dropping = {};
+
+  const at = Math.max(
+    0,
+    entries.findIndex((entry) => entry.name === active),
   );
 
+  const [slid] = useState(() => new Animated.Value(at));
+
+  useEffect(() => {
+    const run = Animated.timing(slid, {
+      toValue: at,
+      duration: SETTLE_MS,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    });
+
+    run.start();
+
+    return () => run.stop();
+  }, [at, slid]);
+
+  const marking = slid.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, CELL],
+  });
+
+  const step = (delta: number) => {
+    const next = entries[at + delta];
+
+    if (next) onPick(next.name);
+  };
+
+  const swipe = Gesture.Pan()
+    .activeOffsetX([-SWIPE / 3, SWIPE / 3])
+    .failOffsetY([-SWIPE, SWIPE])
+    .onEnd((event) => {
+      'worklet';
+      if (Math.abs(event.translationX) < SWIPE) return;
+
+      scheduleOnRN(step, event.translationX < 0 ? 1 : -1);
+    });
+
   return (
-    <View
-      className="flex-row border-t border-border bg-card"
-      style={{
-        height: height + insets.bottom,
-        paddingBottom: insets.bottom,
-      }}
-    >
-      {visibleTabs.map((name) => {
-        const definition = definitionFor(name);
-        if (!definition) return null;
+    <>
+      <Animated.View
+        pointerEvents="none"
+        className="absolute inset-x-0 bottom-0"
+        style={{ height: insets.bottom + SHADE, opacity: follow }}
+      >
+        <Svg width="100%" height="100%">
+          <Defs>
+            <LinearGradient id="screen-shade" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor={theme.shade} stopOpacity={0} />
+              <Stop offset="1" stopColor={theme.shade} stopOpacity={0.35} />
+            </LinearGradient>
+          </Defs>
+          <Rect width="100%" height="100%" fill="url(#screen-shade)" />
+        </Svg>
+      </Animated.View>
 
-        const active = name === activeName;
-        const color = active ? theme.primary : theme.mutedForeground;
-
-        return (
-          <Pressable
-            key={name}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: active }}
-            accessibilityLabel={t(definition.labelKey)}
-            onPress={() => navigation.jumpTo(name)}
-            android_ripple={{
-              color: `${theme.primary}22`,
-              borderless: true,
-              radius: 40,
-            }}
-            className="flex-1 items-center gap-1 py-2"
-          >
-            <Icon
-              name={definition.icon}
-              size={22}
-              color={color}
-              strokeWidth={1.9}
-            />
-            <Text
-              variant="caption"
-              numberOfLines={1}
-              className="w-full px-0.5 text-center"
-              style={{ color }}
+      <Animated.View
+        pointerEvents="box-none"
+        className="absolute inset-x-0 bottom-0 items-center px-4"
+        style={[{ paddingBottom: insets.bottom + ISLAND_LIFT }, fading]}
+      >
+        <Animated.View pointerEvents="box-none" style={dropping}>
+          <GestureDetector gesture={swipe}>
+            <View
+              pointerEvents={away ? 'none' : 'auto'}
+              className="flex-row items-stretch overflow-hidden rounded-lg border border-border"
+              style={{ backgroundColor: theme.card }}
             >
-              {t(definition.labelKey)}
-            </Text>
-          </Pressable>
-        );
-      })}
-    </View>
+              <Animated.View
+                pointerEvents="none"
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  bottom: 0,
+                  left: 0,
+                  width: CELL,
+                  backgroundColor: `${theme.primary}1F`,
+                  transform: [{ translateX: marking }],
+                }}
+              />
+
+              {entries.map((entry) => {
+                const chosen = entry.name === active;
+                const color = chosen ? theme.primary : theme.mutedForeground;
+
+                return (
+                  <GestureDetector
+                    key={entry.name}
+                    gesture={Gesture.Tap().onEnd((_, done) => {
+                      'worklet';
+                      if (done) scheduleOnRN(onPick, entry.name);
+                    })}
+                  >
+                    <View
+                      accessible
+                      accessibilityRole="tab"
+                      accessibilityState={{ selected: chosen }}
+                      accessibilityLabel={t(entry.labelKey)}
+                      accessibilityActions={[{ name: 'activate' }]}
+                      onAccessibilityAction={() => onPick(entry.name)}
+                      className="items-center justify-center gap-0.5 py-2.5"
+                      style={{ width: CELL }}
+                    >
+                      <Icon
+                        name={entry.icon}
+                        size={20}
+                        color={color}
+                        strokeWidth={chosen ? 2.2 : 1.8}
+                      />
+                      <Text
+                        variant="caption"
+                        numberOfLines={1}
+                        className="text-center"
+                        style={{ color, fontSize: LABEL_SIZE * textScale }}
+                      >
+                        {t(entry.labelKey)}
+                      </Text>
+                    </View>
+                  </GestureDetector>
+                );
+              })}
+            </View>
+          </GestureDetector>
+        </Animated.View>
+      </Animated.View>
+    </>
   );
 };

@@ -59,12 +59,6 @@ export const KEY_SLOTS: KeySlot[] = [
     hintKey: 'apiKeys.providerHint',
   },
   {
-    id: 'ai.openrouter',
-    section: 'ai',
-    name: 'OpenRouter',
-    hintKey: 'apiKeys.providerHint',
-  },
-  {
     id: 'rates.fiat',
     section: 'rates',
     name: 'Exchange rates',

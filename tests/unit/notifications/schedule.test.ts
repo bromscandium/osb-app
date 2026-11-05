@@ -2,56 +2,35 @@ import { describe, expect, it } from 'bun:test';
 
 import {
   aheadOf,
+  defaultTiming,
+  heldTiming,
   MOST_DAYS,
   nextOccurrence,
-  defaultTiming,
-  readSchedule,
-  timingOf,
-  withTiming,
 } from '@/features/notifications/domain/schedule';
 
-describe('reading a stored schedule', () => {
-  it('falls back to a daily reminder at noon', () => {
-    expect(timingOf(readSchedule(null), 'draftsWaiting')).toEqual(
-      defaultTiming(),
-    );
+describe('holding a timing in range', () => {
+  it('defaults to a day ahead at noon', () => {
+    expect(defaultTiming()).toEqual({ days: 1, hour: 12, minute: 0 });
   });
 
-  it('ignores anything that is not a schedule', () => {
-    expect(readSchedule('not json')).toEqual({});
-    expect(readSchedule('[]')).toEqual({});
-  });
-
-  it('keeps what was written', () => {
-    const stored = JSON.stringify(
-      withTiming({}, 'draftsWaiting', { days: 3, hour: 9, minute: 30 }),
-    );
-
-    expect(timingOf(readSchedule(stored), 'draftsWaiting')).toEqual({
+  it('keeps a sensible timing as it is', () => {
+    expect(heldTiming({ days: 3, hour: 9, minute: 30 })).toEqual({
       days: 3,
       hour: 9,
       minute: 30,
     });
   });
 
-  it('refuses a gap of no days and an impossible hour', () => {
-    const held = withTiming({}, 'draftsWaiting', {
+  it('refuses an impossible hour and minute', () => {
+    expect(heldTiming({ days: 0, hour: 40, minute: 99 })).toEqual({
       days: 0,
-      hour: 40,
-      minute: 99,
+      hour: 12,
+      minute: 0,
     });
-
-    expect(held.draftsWaiting).toEqual({ days: 1, hour: 12, minute: 0 });
   });
 
   it('will not stretch past the longest gap it offers', () => {
-    const held = withTiming({}, 'draftsWaiting', {
-      days: 900,
-      hour: 8,
-      minute: 0,
-    });
-
-    expect(held.draftsWaiting?.days).toBe(MOST_DAYS);
+    expect(heldTiming({ days: 900, hour: 8, minute: 0 }).days).toBe(MOST_DAYS);
   });
 });
 

@@ -41,6 +41,16 @@ object NoticeStore {
   fun keep(context: Context, notice: Notice) {
     val queue = read(context)
 
+    for (at in 0 until queue.length()) {
+      val held = queue.optJSONObject(at) ?: continue
+
+      if (
+        held.optString("packageName") == notice.packageName &&
+        held.optString("title") == notice.title &&
+        held.optString("text") == notice.text
+      ) return
+    }
+
     queue.put(
       JSONObject()
         .put("packageName", notice.packageName)

@@ -8,8 +8,6 @@ import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
 import { Confirm } from '@/components/overlays/Confirm';
-import { Button } from '@/components/ui/Button';
-import { useFilterStore } from '@/store/filters';
 import { EmptyState } from '@/components/states/EmptyState';
 import { CategoryForm } from '@/features/categories/components/CategoryForm';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -24,7 +22,6 @@ import {
 const EditCategoryScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const patchFilter = useFilterStore((state) => state.patch);
   const [removing, setRemoving] = useState(false);
   const { id } = useLocalSearchParams<{ id: string }>();
 
@@ -56,15 +53,6 @@ const EditCategoryScreen = () => {
   return (
     <Screen scroll back title={t('categories.edit')}>
       <Stack>
-        <Button
-          variant="outline"
-          label={t('common.viewTransactions')}
-          onPress={() => {
-            patchFilter({ categoryIds: [data.id] });
-            router.push('/');
-          }}
-        />
-
         <CategoryForm
           submitLabel={t('common.save')}
           excludeId={data.id}
@@ -95,10 +83,6 @@ const EditCategoryScreen = () => {
 
       <Confirm
         visible={removing}
-        title={data.name}
-        hint={t('categories.deleteHint')}
-        confirmLabel={t('common.delete')}
-        cancelLabel={t('common.cancel')}
         destructive
         onCancel={() => setRemoving(false)}
         onConfirm={async () => {

@@ -1,0 +1,69 @@
+import { router } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { Pressable, View } from 'react-native';
+
+import { Icon } from '@/components/icons/Icon';
+import { Text } from '@/components/ui/Text';
+import type { HubEntry } from '@/config/hub-config';
+import { useTheme } from '@/lib/theme';
+
+const TILE = 32;
+
+interface Props {
+  entries: readonly HubEntry[];
+}
+
+export const HubList = ({ entries }: Props) => {
+  const { t } = useTranslation();
+  const theme = useTheme();
+
+  return (
+    <View className="overflow-hidden rounded-2xl bg-card">
+      {entries.map((entry, at) => {
+        return (
+          <Pressable
+            key={entry.labelKey}
+            accessibilityRole="button"
+            accessibilityLabel={t(entry.labelKey)}
+            onPress={() => router.push(entry.href)}
+            className="flex-row items-center gap-3 px-3 py-3 active:opacity-70"
+          >
+            <View
+              className="items-center justify-center rounded-full"
+              style={{
+                width: TILE,
+                height: TILE,
+                backgroundColor: `${entry.tint}D0`,
+              }}
+            >
+              <Icon
+                name={entry.icon}
+                size={16}
+                color="#FFFFFFE6"
+                strokeWidth={2}
+              />
+            </View>
+
+            <Text className="flex-1" numberOfLines={1}>
+              {t(entry.labelKey)}
+            </Text>
+
+            <Icon
+              name="ChevronRight"
+              size={18}
+              color={theme.mutedForeground}
+              strokeWidth={1.75}
+            />
+
+            {at < entries.length - 1 ? (
+              <View
+                className="absolute bottom-0 right-0 h-px bg-border"
+                style={{ left: TILE + 24 }}
+              />
+            ) : null}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+};

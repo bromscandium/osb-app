@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
 import { Input } from '@/components/ui/Input';
+import { SquareButton } from '@/components/ui/SquareButton';
 import { Text } from '@/components/ui/Text';
-import { invertText } from '@/features/transactions/domain/rate-fields';
+import { Icon } from '@/components/icons/Icon';
 import { useTheme } from '@/lib/theme';
+import { invertText } from '@/features/transactions/domain/rate-fields';
 
 interface Props {
   label: string;
@@ -21,6 +22,40 @@ interface Props {
   swapLabel?: string;
 }
 
+const pairOf = (
+  from: string | undefined,
+  to: string | undefined,
+  swappable: boolean,
+  inverted: boolean,
+): [string, string] | null => {
+  if (!swappable || !from || !to) return null;
+
+  return inverted ? [to, from] : [from, to];
+};
+
+const RateLabel = ({
+  label,
+  pair,
+}: {
+  label: string;
+  pair: [string, string] | null;
+}) => {
+  const theme = useTheme();
+
+  if (!pair) return <Text variant="label">{label}</Text>;
+
+  return (
+    <View className="flex-row items-center gap-1.5">
+      <Text variant="label">{pair[0]}</Text>
+      <Icon name="ArrowLeftRight" size={14} color={theme.mutedForeground} />
+      <Text variant="label">{pair[1]}</Text>
+    </View>
+  );
+};
+
+const RateHint = ({ hint }: { hint: string | undefined }) =>
+  hint ? <Text variant="caption">{hint}</Text> : null;
+
 export const RateField = ({
   label,
   value,
@@ -32,9 +67,8 @@ export const RateField = ({
   from,
   to,
   hintFor,
-  swapLabel,
+  swapLabel = '',
 }: Props) => {
-  const theme = useTheme();
   const [flipped, setFlipped] = useState(false);
   const [draft, setDraft] = useState(value);
   const [pushed, setPushed] = useState(value);
@@ -64,7 +98,7 @@ export const RateField = ({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
+      <RateLabel label={label} pair={pairOf(from, to, swappable, inverted)} />
 
       <View className="flex-row items-center gap-2">
         <Input
@@ -76,33 +110,25 @@ export const RateField = ({
         />
 
         {swappable ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={swapLabel}
+          <SquareButton
+            icon="ArrowLeftRight"
+            label={swapLabel}
+            side={52}
+            look="field"
             onPress={flip}
-            className="h-11 w-11 items-center justify-center rounded-lg border border-border active:opacity-70"
-          >
-            <Icon name="ArrowLeftRight" color={theme.foreground} size={18} />
-          </Pressable>
+          />
         ) : null}
 
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={fetchLabel}
+        <SquareButton
+          icon="RefreshCw"
+          label={fetchLabel}
+          side={52}
+          look="field"
           onPress={onFetch}
-          className="h-11 w-11 items-center justify-center rounded-lg border border-border active:opacity-70"
-        >
-          <Icon name="RefreshCw" color={theme.foreground} size={18} />
-        </Pressable>
+        />
       </View>
 
-      <Text variant="caption">
-        {hintFor && from && to
-          ? inverted
-            ? hintFor(to, from)
-            : hintFor(from, to)
-          : hint}
-      </Text>
+      <RateHint hint={swappable ? undefined : hint} />
     </View>
   );
 };

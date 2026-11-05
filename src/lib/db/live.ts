@@ -18,6 +18,7 @@ const tableOf = (query: unknown): unknown =>
 
 export interface LiveResult<T> {
   data: T;
+  ready: boolean;
   error: Error | undefined;
 }
 
@@ -33,6 +34,7 @@ const nameOf = (entity: unknown): string | null => {
 
 export const useLiveQuery = <T>(query: LiveQuery<T>): LiveResult<T | []> => {
   const [data, setData] = useState<T | []>([]);
+  const [ready, setReady] = useState(false);
   const [error, setError] = useState<Error>();
 
   useEffect(() => {
@@ -45,10 +47,12 @@ export const useLiveQuery = <T>(query: LiveQuery<T>): LiveResult<T | []> => {
           if (!live) return;
 
           setData(rows);
+          setReady(true);
         },
         (failure: unknown) => {
           if (live) {
             setError(failure instanceof Error ? failure : new Error('failed'));
+            setReady(true);
           }
         },
       );
@@ -81,8 +85,8 @@ export const useLiveQuery = <T>(query: LiveQuery<T>): LiveResult<T | []> => {
     const stop =
       watched === null
         ? null
-        : onTableChange((table) => {
-            if (table === watched) schedule();
+        : onTableChange((tables) => {
+            if (tables.has(watched)) schedule();
           });
 
     return () => {
@@ -94,5 +98,5 @@ export const useLiveQuery = <T>(query: LiveQuery<T>): LiveResult<T | []> => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { data, error };
+  return { data, ready, error };
 };

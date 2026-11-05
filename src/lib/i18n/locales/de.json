@@ -14,6 +14,7 @@
     "retry": "Erneut versuchen",
     "tagline": "Open-Source-Haushaltsbuch",
     "confirm": "Bestätigen",
+    "areYouSure": "Möchtest du das wirklich tun?",
     "close": "Schließen",
     "none": "Keine",
     "all": "Alle",
@@ -27,7 +28,6 @@
     "now": "Jetzt",
     "archive": "Archivieren",
     "notImplemented": "Noch nicht gebaut",
-    "viewTransactions": "Zugehörige Buchungen ansehen",
     "selectAll": "Alle auswählen",
     "showAll": "Alle anzeigen",
     "clear": "Löschen"
@@ -66,6 +66,8 @@
     "selectAccount": "Konto wählen",
     "selectCategory": "Kategorie wählen",
     "counterAccount": "Zielkonto",
+    "balanceBefore": "Saldo davor",
+    "balanceAfter": "Saldo danach",
     "notFound": "Diese Buchung gibt es nicht mehr",
     "errors": {
       "amount": "Gib einen Betrag über null ein.",
@@ -79,15 +81,6 @@
     "currency": "Währung",
     "search": "Buchungen durchsuchen",
     "filters": "Filter",
-    "sort": "Sortierung",
-    "sortBy": {
-      "date": "Datum",
-      "amount": "Betrag"
-    },
-    "sortDirection": {
-      "asc": "Aufsteigend",
-      "desc": "Absteigend"
-    },
     "reset": "Zurücksetzen",
     "apply": "Anwenden",
     "noMatches": "Nichts passt dazu",
@@ -111,16 +104,16 @@
     "minAmount": "Von",
     "maxAmount": "Bis",
     "split": "Aufteilen",
+    "splitKind": "Aufgeteilt",
     "splitHint": "Eine Zahlung auf mehrere Kategorien verteilen.",
     "splitEnable": "Diese Buchung aufteilen",
     "splitAdd": "Teil hinzufügen",
     "splitPart": "Teil {{index}}",
-    "splitRemaining": "{{amount}} noch zuzuordnen",
     "splitRunning": "Laufende Summe",
+    "splitRemaining": "{{amount}} noch zuzuordnen",
     "filterTransfers": "Umgebucht auf",
     "time": "Uhrzeit",
     "tags": "Schlagwörter",
-    "tagsPlaceholder": "Keine Schlagwörter",
     "created": "Buchung hinzugefügt",
     "updated": "Buchung aktualisiert",
     "deleted": "Buchung gelöscht",
@@ -130,7 +123,6 @@
     "currencyChanged": "Währung ist jetzt {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "swapRate": "Richtung tauschen",
-    "attachments": "Belege",
     "addPhoto": "Foto hinzufügen",
     "removePhoto": "Foto entfernen",
     "noPhotoAccess": "Kein Zugriff auf die Galerie",
@@ -138,7 +130,6 @@
     "receivedHint": "Wie viel auf dem anderen Konto ankam — daraus ergibt sich der Kurs.",
     "duplicate": "Duplizieren",
     "duplicated": "Kopie erstellt",
-    "chosenCount": "Ausgewählt: {{count}}",
     "duplicateMark": "[DUPLIKAT]",
     "view": "Buchung",
     "status": "Status",
@@ -154,7 +145,9 @@
       "ai": "Assistent",
       "import": "Import",
       "provider": "Bankabgleich",
-      "recurring": "Zeitplan"
+      "recurring": "Zeitplan",
+      "receipt": "Beleg",
+      "notice": "Benachrichtigung"
     },
     "connection": "Bank",
     "recurrence": "Wiederholung",
@@ -163,25 +156,32 @@
     "settings": "Transaktionen",
     "addingTitle": "Erfassen",
     "suggestItems": "Positionen vorschlagen",
-    "fillsTitle": "Was übernommen wird",
-    "more": "Mehr",
+    "fillsTitle": "Beim Wählen eines Postens ausfüllen",
     "splitEven": "Gleichmäßig",
     "fromLast": "Mit der letzten Transaktion beginnen",
-    "assistantTitle": "Assistent",
     "assistantButton": "Assistentenknopf in der Buchung",
     "assistantVoiceFirst": "Sofort zuhören",
     "assistantAutoSave": "Änderungen des Assistenten ohne Rückfrage speichern",
-    "bankDraftFirst": "Als Entwurf speichern",
+    "bankDraftFirst": "Von verbundenen Banken — als Entwurf",
     "useAssistant": "Assistent nutzen",
     "deleteChosen_one": "{{count}} Buchung löschen?",
     "deleteChosen_other": "{{count}} Buchungen löschen?",
     "splitParts_one": "{{count}} Teil",
     "splitParts_other": "{{count}} Teile",
-    "leaveTitle": "Angefangenes behalten?",
-    "leaveHint": "Du hast das noch nicht gespeichert.",
-    "leaveDraft": "Als Entwurf speichern",
     "acceptChosen": "Bestätigen",
-    "acceptedChosen": "Entwürfe bestätigt"
+    "acceptedChosen": "Entwürfe bestätigt",
+    "separateItems": "Posten einzeln hinzufügen",
+    "addItem": "Artikel hinzufügen",
+    "itemsTitle": "Artikel",
+    "position": "Artikel",
+    "incomingTitle": "Eingehende Buchungen",
+    "receiptButton": "Beleg scannen",
+    "receiptAsk": "Lies diesen Beleg.",
+    "receiptUnread": "Beleg konnte nicht gelesen werden",
+    "receiptShoot": "Foto aufnehmen",
+    "receiptPick": "Foto auswählen",
+    "itemsTotal": "Summe der Posten",
+    "fee": "Gebühr"
   },
   "accounts": {
     "title": "Konten",
@@ -264,6 +264,8 @@
     "empty": "Noch nichts zu berichten",
     "emptyHint": "Berichte erscheinen, sobald es Buchungen gibt.",
     "spendingByCategory": "Ausgaben nach Kategorie",
+    "spendingByItem": "Ausgaben nach Artikel",
+    "spendingByList": "Ausgaben nach Liste",
     "cashFlow": "Geldfluss",
     "netWorthOverTime": "Reinvermögen im Zeitverlauf",
     "spentThisPeriod": "Ausgaben im Zeitraum",
@@ -282,9 +284,10 @@
     "step": "Schritt",
     "tabOverview": "Überblick",
     "tabCategories": "Kategorien",
+    "tabItems": "Artikel",
+    "tabLists": "Listen",
     "tabFlow": "Fluss",
     "tabWorth": "Vermögen",
-    "allCategories": "Alle Kategorien →",
     "period": "Zeitraum",
     "from": "Von",
     "to": "Bis",
@@ -297,7 +300,13 @@
     "spanYear": "Jahr",
     "spanCustom": "Eigener",
     "previousPeriod": "Vorheriger Zeitraum",
-    "nextPeriod": "Nächster Zeitraum"
+    "nextPeriod": "Nächster Zeitraum",
+    "timesBought_one": "{{count}}-mal gekauft",
+    "timesBought_other": "{{count}}-mal gekauft",
+    "tabFees": "Gebühren",
+    "feesTotal": "Gebühren im Zeitraum",
+    "feesByAccount": "Nach Konto",
+    "feesByType": "Nach Art"
   },
   "categories": {
     "empty": "Noch keine Kategorien",
@@ -324,9 +333,6 @@
     "topLevel": "Oberste Ebene",
     "inside": "In {{parent}}",
     "levelHint": "Legt eine Kategorie der Ebene {{level}} an",
-    "childCount_one": "{{count}} darin",
-    "childCount_other": "{{count}} darin",
-    "level": "Ebene {{level}}",
     "deleteHint": "Die Kategorie verschwindet für immer; die Buchungen bleiben ohne Kategorie."
   },
   "tags": {
@@ -338,14 +344,11 @@
     "errors": {
       "name": "Ein Schlagwort braucht einen Namen."
     },
-    "linked": "Verknüpfte Buchungen",
-    "noLinked": "Damit ist noch nichts versehen.",
     "usage_one": "{{count}} Buchung",
     "usage_other": "{{count}} Buchungen"
   },
   "backup": {
     "empty": "Noch keine Sicherungen",
-    "emptyHint": "Eine Sicherung ist eine einfache SQLite-Datenbank als .osb-Datei.",
     "now": "Jetzt sichern",
     "created": "Sicherung erstellt",
     "deleted": "Sicherung gelöscht",
@@ -364,21 +367,17 @@
     "rhythmTitle": "Automatische Kopie",
     "rhythmOn": "Kopie automatisch anlegen",
     "unit": {
-      "hour": "Stunden",
-      "day": "Tage",
-      "week": "Wochen"
-    },
-    "rhythmSealed": "Automatische Kopien werden mit dem Backup-Passwort verschlüsselt, sobald eines gesetzt ist. Ohne Passwort liegen sie im Klartext.",
-    "rhythmUnsealed": "Es ist kein Backup-Passwort gesetzt, die automatische Kopie liegt also unverschlüsselt im App-Speicher.",
-    "everyHour": "Alle, Stunden",
-    "everyDay": "Alle, Tage",
-    "everyWeek": "Alle, Wochen"
+      "hour": "Stunde",
+      "day": "Tag",
+      "week": "Woche"
+    }
   },
   "importExport": {
     "empty": "Noch nichts importiert",
     "emptyHint": "JSON behält alles; CSV öffnet sich überall, verliert aber Beziehungen."
   },
   "connections": {
+    "connected": "Verbunden",
     "empty": "Keine Bankverbindungen",
     "emptyHint": "Verbinde eine Bank mit API, um Buchungen automatisch zu holen.",
     "banksTitle": "Bankverbindungen",
@@ -397,7 +396,6 @@
     "institutionsHint": "Was jede kann, entscheidet das Institut, nicht OSB.",
     "add": "Verbinden",
     "connecting": "Verbindung wird hergestellt …",
-    "connected": "Verbunden",
     "disconnect": "Trennen",
     "disconnectHint": "Die Konten bleiben, samt allem, was schon erfasst ist. Nur die Verknüpfung geht.",
     "lastSynced": "Zuletzt {{when}}",
@@ -421,10 +419,7 @@
     "loadAccounts": "Konten laden",
     "banksTab": "Banken",
     "cryptosTab": "Kryptos",
-    "draftFirst": "Als Entwurf speichern",
-    "wroteTitle": "Neu von der Bank",
-    "wroteBody_one": "{{count}} Vorgang wartet",
-    "wroteBody_other": "{{count}} Vorgänge warten"
+    "draftFirst": "Als Entwurf speichern"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",
@@ -467,7 +462,6 @@
       "muted": "Gedämpft"
     },
     "colorVision": "Farbsehen",
-    "colorVisionHint": "Ersetzt die Farben für Einnahmen, Ausgaben und Umbuchungen durch eine Palette, die unterscheidbar bleibt.",
     "colorVisions": {
       "default": "Standard",
       "deuteranopia": "Deuteranopie (Grünschwäche)",
@@ -476,32 +470,18 @@
       "achromatopsia": "Achromatopsie"
     },
     "surface": "Oberfläche",
-    "surfaceHint": "Getönt folgt dem Akzentton. Monochrom nutzt Schwarz und Grau, Farbe bleibt nur Beträgen und Bedienelementen.",
     "surfaces": {
       "tinted": "Getönt",
       "monochrome": "Monochrom"
     },
     "customHue": "Eigene Farbe",
-    "customHueHint": "Wähle einen beliebigen Farbton aus dem Kreis.",
     "preview2": "Vorschau",
-    "tabs": "Untere Reiter",
-    "tabsHint": "Wähle, welche Reiter erscheinen und in welcher Reihenfolge. Ausgeblendete bleiben über das Menü erreichbar.",
-    "moveUp": "Nach vorn",
-    "moveDown": "Nach hinten",
+    "tabs": "Reiter",
+    "showIsland": "Untere Leiste anzeigen",
     "openPreview": "Vorschau öffnen",
-    "themeHint": "Wie die App hell und dunkel folgt.",
-    "accentHint": "Die Farbe für Hervorhebungen und Aktionen.",
-    "saturationHint": "Wie kräftig Farben in der App wirken.",
-    "textSizeHint": "Die Größe jeder Beschriftung und jedes Betrags.",
-    "previewHint": "Das aktuelle Thema an echten Komponenten sehen.",
     "baseCurrency": "Basiswährung",
     "baseCurrencyHint": "Summen und Berichte werden in dieser Währung gezeigt.",
-    "drawer": "Menü",
-    "drawerHint": "Wie sich das Seitenmenü beim Öffnen einer Seite verhält.",
-    "keepDrawerOpen": "Menü offen lassen",
-    "keepDrawerOpenHint": "Die Seite wechselt dahinter, statt dass das Menü zugeht.",
     "appIcon": "App-Symbol",
-    "appIconHint": "Ein Launcher-Symbol wird beim Bauen festgelegt und kann dem Akzent nicht folgen.",
     "icons": {
       "default": "Schwarz auf Weiß",
       "inverted": "Weiß auf Schwarz",
@@ -523,7 +503,6 @@
       "redFillLight": "Weiß auf Rot"
     },
     "clock": "Uhrzeit",
-    "clockHint": "Wie Uhrzeiten gezeigt werden und in welcher Zone.",
     "clocks": {
       "system": "System",
       "h12": "12 Stunden",
@@ -540,11 +519,13 @@
       "long": "Ausgeschrieben"
     },
     "moneyColors": "Farben der Beträge",
-    "moneyColorsHint": "Einnahmen, Ausgaben und Umbuchungen. Jede kann auf der Palettenfarbe bleiben.",
     "moneyColorDefault": "Palettenfarbe",
     "lightDay": "Tageslicht",
     "lightFrom": "Von",
-    "lightTo": "Bis"
+    "lightTo": "Bis",
+    "reorder": "Zum Umsortieren ziehen",
+    "startNode": "Erster Bildschirm",
+    "reportPanels": "Berichtsbereiche"
   },
   "ai": {
     "view": {
@@ -552,11 +533,9 @@
       "chat": "Chat"
     },
     "vendor": "Wer antwortet",
-    "vendorHint": "Ihr Schlüssel, Ihr Konto, Ihre Rechnung. Nichts geht raus, bevor Sie eine Taste drücken.",
     "model": "Modell",
     "modelHint": "Ein kleineres Modell ist günstiger und für einen Satz meist genug.",
     "needsKey": "Dafür fehlt ein Schlüssel",
-    "needsKeyHint": "Tragen Sie den Schlüssel des gewählten Anbieters ein, dann läuft es.",
     "noVendor": "Wählen Sie zuerst, wer antwortet",
     "entryPlaceholder": "kaffee 45 im laden an der ecke gestern",
     "thinking": "Denkt nach …",
@@ -635,28 +614,16 @@
     "locked": "OSB ist gesperrt",
     "enterSecret": "PIN oder Passwort",
     "wrongSecret": "Das stimmt nicht.",
-    "unlock": "Entsperren",
     "unlockReason": "OSB entsperren",
     "removeTitle": "Sperre entfernen",
-    "removeHint": "Gib deine PIN oder dein Passwort ein. Biometrie wird hier nicht akzeptiert.",
+    "removeHint": "Gib PIN oder Passwort ein oder bestätige mit dem Fingerabdruck.",
     "remove": "Entfernen",
     "lockedOut": "Zu viele Versuche. Versuche es in {{seconds}} s erneut.",
     "widgets": "Widgets",
     "widgetLock": "Widgets sperren",
     "widgetLockHint": "Das Schnellerfassungs-Widget öffnet erst den Sperrbildschirm, statt direkt zu einer neuen Buchung zu gehen.",
     "widgetLockNeedsLock": "Richte zuerst eine App-Sperre ein.",
-    "keyVault": "Schlüssel verschlüsseln",
-    "keyVaultHint": "Dein Passwort verschließt die API-Schlüssel. Nach Ablauf wird es erneut gebraucht.",
-    "keysUnlocked": "Noch {{hours}} h offen",
-    "keysLocked": "Verschlossen",
-    "unlockKeys": "Aufschließen",
-    "lockKeys": "Jetzt verschließen",
-    "wipeKeys": "Schlüssel löschen",
-    "wipeKeysHint": "Es wird bewusst kein Passwort verlangt: Ist das Telefon weg, muss es schnell gehen.",
-    "wipeKeysConfirm": "Alle API-Schlüssel löschen?",
     "keyWindow": "Passwort erneut fragen alle",
-    "reminderTitle": "OSB: Die Schlüssel schließen bald",
-    "reminderBody": "Gib das Passwort ein, damit die Synchronisierung weiterläuft.",
     "screenshots": "Bildschirmfotos",
     "allowScreenshots": "Bildschirmfotos erlauben",
     "allowScreenshotsHint": "Mit Sperre verbirgt sich die App vor Screenshots und der App-Übersicht. Einschalten, um sie trotzdem zu erlauben.",
@@ -664,19 +631,21 @@
     "slowHint": "Das dauert absichtlich ein paar Sekunden: Das Passwort wird mit scrypt gestreckt, also ist Raten auch langsam.",
     "erase": "Löschen",
     "backupSealing": "Versiegelte Backups",
-    "backupSealingHint": "Bei jeder Sicherung nach einem Passwort fragen. Ohne Passwort ist die Kopie ungeschützt.",
     "checking": "Wird überprüft…",
     "secretSaved": "App-Sperre ist aktiv",
-    "autoUnlock": "Entsperren, sobald die PIN vollständig ist",
-    "autoUnlockHint": "Ohne dies wird die PIN erst beim Antippen von Anmelden geprüft.",
-    "logIn": "Anmelden",
-    "pinPrompt": "PIN eingeben, um hineinzukommen",
     "lockAfterTitle": "Sperren nach",
     "lockAtOnce": "Sofort",
     "lockAfterHalfMinute": "30 Sekunden",
     "lockAfterMinute": "1 Minute",
     "lockAfterFiveMinutes": "5 Minuten",
-    "lockAfterQuarterHour": "15 Minuten"
+    "lockAfterQuarterHour": "15 Minuten",
+    "changeReason": "Änderung des Codes bestätigen",
+    "removeReason": "Aufheben der Sperre bestätigen",
+    "lockRemoved": "Die Sperre ist aus",
+    "rules": {
+      "digits": "Nur Ziffern",
+      "anything": "Beliebige Zeichen"
+    }
   },
   "settings": {
     "title": "Einstellungen",
@@ -696,13 +665,13 @@
     "ai": "Assistent",
     "about": "Über",
     "version": "Version",
+    "build": "Erstellung",
     "faq": "Häufige Fragen",
-    "payees": "Artikel",
+    "items": "Artikel",
     "recurring": "Wiederkehrend",
     "cloud": "Cloud",
     "translationNotice": "Diese Übersetzungen sind mit Hilfe von KI entstanden. Wenn dir ein Fehler auffällt, schreib uns bitte.",
-    "apiKeys": "API-Schlüssel",
-    "apiKeysHint": "Jeder Schlüssel, den die App nutzen kann, liegt hier im Schlüsselspeicher des Geräts. Keiner wird mitgeliefert.",
+    "apiKeys": "Verbindungen",
     "help": "Hilfe"
   },
   "about": {
@@ -712,26 +681,20 @@
     "source": "Quellcode",
     "sourceHint": "Jede Zeile ist öffentlich. Lies sie, baue sie, oder schicke eine Änderung.",
     "openRepository": "Repository öffnen",
-    "openProfile": "Autorenprofil öffnen",
-    "licence": "Lizenz",
-    "licenceHint": "Veröffentlicht unter der MIT-Lizenz.",
+    "openProfile": "Autorenprofil",
     "madeBy": "Erstellt von {{author}}",
     "madeByPrefix": "Erstellt von ",
     "openSite": "Portfolio",
     "contact": "Kontakt",
     "writeToAuthor": "Dem Autor schreiben",
     "donate": "Die Arbeit unterstützen",
-    "donateHint": "OSB ist kostenlos, hat keine Werbung und schickt nichts irgendwohin. Wenn es nützt, geht das so.",
-    "donateLocal": "Etwa {{local}} bei Ihnen",
-    "donateTypeIn": "Betrag auf deren Seite eingeben",
-    "donateCharged": "Abgerechnet wird in {{currency}}. Der lokale Betrag steht nur da, damit Sie ungefähr wissen, worum es geht.",
-    "donateHow": "Wie viel",
-    "donateWhere": "Wohin",
-    "donateWhy": "Warum es diese Seite gibt",
-    "donateWhyHint": "OSB hat keine Werbung, kein Abo und keinen Server, der laufen muss. Es kostet die Play-Console-Gebühr und die Abende, die hineingehen. Nichts in der App wird jemandem vorenthalten, der nicht zahlt.",
-    "donateNone": "Es ist noch kein Ziel eingerichtet.",
-    "donateCoffeeHint": "Karte oder PayPal. Den Betrag gibt man auf deren Seite ein.",
-    "donateMonobaseHint": "База von monobank. Zahlung per Karte, Google Pay oder Apple Pay."
+    "donateHint": "OSB ist kostenlos und sendet nichts nach außen. Am hilfreichsten ist ein Issue auf GitHub — eine Idee, ein Fehler, eine Korrektur. Ich lese sie.",
+    "openIssues": "Issues auf GitHub öffnen",
+    "diagnostics": "Diagnose",
+    "diagnosticsEmail": "Per E-Mail senden",
+    "diagnosticsSave": "In Ordner speichern",
+    "diagnosticsSubject": "OSB-Diagnose {{version}}",
+    "diagnosticsFailed": "Die Diagnose konnte nicht exportiert werden."
   },
   "data": {
     "importTitle": "Importieren",
@@ -739,11 +702,8 @@
     "importBluecoins": "Bluecoins-Sicherung importieren",
     "importBluecoinsHint": "Liest eine .fydb-Datei und übernimmt Konten, Kategorien und Buchungen.",
     "exportBackup": "Sicherung (.osb)",
-    "exportBackupHint": "Eine vollständige Kopie. Technisch eine SQLite-Datenbank.",
     "exportJson": "JSON exportieren",
-    "exportJsonHint": "Verlustfrei, und das Zielformat für einen eigenen Konverter.",
     "exportCsv": "CSV exportieren",
-    "exportCsvHint": "Öffnet sich überall, verliert aber Schlagwörter, Anhänge und Beziehungen.",
     "working": "Läuft…",
     "imported": "{{transactions}} Buchungen, {{accounts}} Konten, {{categories}} Kategorien importiert.",
     "importFailed": "Diese Datei ließ sich nicht als unterstützte Sicherung lesen.",
@@ -752,10 +712,8 @@
     "restore": "Aus einer Sicherung wiederherstellen",
     "restoreHint": "Ersetzt alles, was gerade in der App ist, durch den Inhalt einer .osb-Sicherung. Nichts wird zusammengeführt.",
     "restoreRestart": "Wiederhergestellt. Schließe die App und öffne sie erneut.",
+    "photosRestored": "Fotos wiederhergestellt",
     "exportHint": "Nimm deine Daten in der Form mit, die du brauchst.",
-    "exportWarning": "Ein Export ist eine einfache, unverschlüsselte Kopie von allem. Bewahre ihn sicher auf.",
-    "eraseTitle": "Alles löschen",
-    "eraseHint": "Löscht jedes Konto, jede Buchung, jede Kategorie und jede Einstellung auf diesem Gerät. Es gibt kein Zurück — exportiere vorher, falls du es je wiederhaben willst.",
     "erase": "Alle Daten löschen",
     "eraseConfirm": "Wirklich alles löschen?",
     "eraseConfirmHint": "Das lässt sich nicht rückgängig machen.",
@@ -772,28 +730,24 @@
     "title": "Daten",
     "view": {
       "backups": "Backups",
-      "transfer": "Import und Export",
-      "cloud": "Cloud"
+      "transfer": "Import und Export"
     },
-    "folderTitle": "Ordner für Sicherungen",
     "folderChosen": "Gespeichert unter „{{name}}“",
-    "folderChoose": "Ordner auswählen",
-    "folderChange": "Ordner ändern",
+    "folderChoose": "Ordner für Kopien wählen",
+    "folderChange": "Ordner für Kopien ändern",
     "folderForget": "Ordner vergessen",
     "folderRefused": "Der Ordner hat abgelehnt: {{why}}",
     "passwordTitle": "Sicherungspasswort",
-    "passwordHint": "Ein Passwort für jede Sicherung. Einmal abgefragt, werden Sicherungen automatisch damit verschlüsselt.",
     "passwordSet": "Passwort gespeichert",
-    "passwordMissing": "Kein Sicherungspasswort festgelegt",
     "passwordChange": "Sicherungspasswort ändern",
-    "passwordForget": "Sicherungspasswort vergessen",
     "mapTitle": "Was importiert wird",
     "mapAccounts": "Konten aus der Datei",
     "mapNew": "Neu",
     "mapSkip": "Auslassen",
     "mapChoose": "Wohin",
     "mapStart": "Importieren",
-    "mapExisting": "Vorhanden"
+    "mapExisting": "Vorhanden",
+    "folderNoChoice": "Es wurde kein Ordner ausgewählt."
   },
   "calendar": {
     "title": "Kalender",
@@ -812,7 +766,6 @@
   },
   "currency": {
     "title": "Währung",
-    "current": "Aktuelle Währung",
     "noRates": "Noch keine Kurse. Aktualisiere sie, um Umrechnungen zu sehen.",
     "kinds": {
       "fiat": "Währungen",
@@ -820,14 +773,11 @@
       "metal": "Metalle"
     },
     "noMetals": "Füge einen Schlüssel hinzu, um Metallpreise zu sehen.",
+    "rateUpdates": "Kursaktualisierung",
     "modes": {
       "manual": "Manuell",
       "daily": "Täglich",
       "launch": "Beim Öffnen"
-    },
-    "directions": {
-      "fromBase": "Für 1 {{code}}",
-      "toBase": "In {{code}}"
     }
   },
   "errors": {
@@ -879,6 +829,11 @@
         "summary": "Ein Schlüssel und ein Geheimnis, auf dem Telefon signiert, nur lesbar.",
         "body": "Binance stellt einer Privatperson einen API-Schlüssel und ein Geheimnis (Secret) zur Verfügung. Beides wird benötigt: Der Schlüssel benennt das Konto, das Geheimnis signiert die Anfrage.\n\n---\n\n## Nur lesbar und doppelt prüfen\n\nAktivieren Sie beim Erstellen des Schlüssels nur das Lesen und sonst nichts. Kein Handel, keine Auszahlungen. Die App fordert diese Berechtigungen niemals an und ruft niemals etwas auf, das sie verwenden würde – aber der Schlüssel gehört Ihnen und seine Berechtigungen werden auf der Seite von Binance festgelegt, nicht hier.\n\n## Was das Telefon mit dem Geheimnis macht\n\nJede Anfrage wird mit HMAC-SHA256 signiert, berechnet auf dem Telefon. Das Geheimnis wird niemals irgendwohin gesendet: Übertragen wird die Signatur, und diese ist nur für diese eine Anfrage innerhalb eines kurzen Fensters gültig.\n\n## Was zurückkommt\n\nSalden pro Asset und die Bewegungen dahinter in Zeitfenstern von bis zu 90 Tagen.\n\n> Preise werden nicht abgerufen. Ein Bestand wird in dem Asset aufgezeichnet, in dem er gehalten wird; was er heute wert ist, ist eine andere Frage als die, die diese App beantwortet."
       },
+      "background": {
+        "title": "Synchronisieren im Hintergrund",
+        "summary": "Verbundene Banken werden gelesen, während die App geschlossen ist.",
+        "body": "Eine verbundene Bank wartet nicht darauf, dass du die App öffnest. Ein Hintergrundjob liest sie von selbst, und die Buchungsliste nach unten zu ziehen, tut dasselbe auf Abruf.\n\n---\n\n## Wann er läuft\n\nAndroid entscheidet. Die App bittet darum, höchstens alle fünfzehn Minuten geweckt zu werden, und das System wählt den Moment selbst, der auch viel später sein kann. Der Job ist nur registriert, solange er etwas zu tun hat: eine aktive Verbindung, eine automatische Kopie, eine wiederkehrende Zahlung, die sich selbst bucht.\n\n## Was ein Lauf tut\n\n1. Jede aktive Verbindung wird gefragt, was seit ihrem letzten erfolgreichen Sync passiert ist, höchstens einunddreißig Tage zurück.\n2. Neue Zeilen werden als Entwürfe geschrieben, außer **Von verbundenen Banken — als Entwurf** ist unter **Einstellungen › Transaktionen › Eingehende Buchungen** ausgeschaltet.\n3. Eine Zeile, die die Bank schon geschickt hat, wird an ihrer Kennung erkannt und nicht doppelt geschrieben.\n\nEine gerade hinzugefügte Verbindung beginnt in diesem Moment; die Vergangenheit holt sie nicht.\n\n## Wenn es scheitert\n\nEine Bank, die ablehnt, nicht erreichbar ist oder um eine Pause bittet, wird übersprungen, und die anderen Verbindungen machen weiter. Von ihr wird nichts geschrieben, und ihr letzter Sync bleibt, wo er war, sodass der nächste Lauf dieselbe Strecke erneut abfragt und dazwischen nichts verloren geht. Der Grund landet im Diagnoseprotokoll.\n\n> Derselbe Job legt automatische Kopien an, bucht wiederkehrende Zahlungen und aktualisiert Kurse. Jedes davon folgt seiner eigenen Einstellung."
+      },
       "becomes": {
         "title": "Was aus einer Benachrichtigung wird",
         "summary": "Text auf dem Telefon, verarbeitet auf dem Telefon, danach verworfen.",
@@ -901,10 +856,30 @@
         "summary": "Was abgegangen ist, was angekommen ist und der Kurs dazwischen.",
         "body": "Eine Überweisung bewegt Geld zwischen zwei Ihrer eigenen Konten. Sie ist weder Einnahme noch Ausgabe und wird in keinem Bericht als solche gewertet.\n\n---\n\n## Zwei Beträge, nicht einer\n\nWenn beide Konten dieselbe Währung führen, reicht ein Betrag. Tun sie das nicht, fragt die App nach zwei:\n\n1. Was vom ersten Konto abgegangen ist.\n2. Was auf dem zweiten angekommen ist.\n\nDer Kurs ist das, was diese beiden Beträge ergeben – der echte Kurs dieser Überweisung, einschließlich Gebühren, nicht der Kurs aus einer Tabelle.\n\n## Warum er nicht für Sie berechnet wird\n\nWeil Ihre Bank nicht den Marktkurs verwendet hat. Sie hat ihren eigenen genutzt, eine Gebühr erhoben und gerundet. Wenn die App den zweiten Betrag aus einer Kurstabelle ausfüllen würde, bliebe das Zielkonto um diese Differenz falsch.\n\n## Währung kaufen\n\nEin Umtausch ist eine Überweisung zwischen zwei Konten in unterschiedlichen Währungen. Nichts weiter ist nötig: der abgegangene Betrag, der angekommene Betrag und die beiden Konten.\n\n> Eine Überweisung zwischen Konten verschiedener Inhaber ist keine Überweisung – sie ist eine Ausgabe auf der einen Seite. Überweisungen sind für Geld, das Ihnen gehört."
       },
+      "fees": {
+        "title": "Gebühren einer Buchung",
+        "summary": "Was die Bank obendrauf behalten hat, neben der Summe notiert.",
+        "body": "Eine Karte im Ausland, eine Überweisung zwischen Banken, eine Auszahlung von einer Börse — oft behält die Bank etwas über den Betrag hinaus. Das ist eine Gebühr, und eine Buchung trägt sie neben ihrer Summe.\n\n---\n\n## Eine eintragen\n\nÖffne **Weiteres** im Formular und fülle **Gebühr** aus. Sie hat eine eigene Währung, die Währung des Kontos, bis du eine andere wählst. Bleibt das Feld leer, hat die Buchung keine Gebühr.\n\n## Was sie ändert\n\n- Den Kontostand. Die Gebühr verlässt das Konto zusammen mit der Summe.\n- Sonst nichts. Die Summe bleibt, was du getippt hast, und ein Budget rechnet die Gebühr nicht seiner Kategorie an.\n\n## Wo sie steht\n\nÖffne eine Buchung, und die Gebühr steht in ihren Details. Ein verbundenes monobank-Konto meldet die Provision der Bank, sodass diese Buchungen schon mit eingetragener Gebühr ankommen.\n\n## Der Bericht Gebühren\n\nDie Berichte haben einen eigenen Bereich für Gebühren: die Summe im Zeitraum, dann dieselbe Summe nach Konto und nach Art der Buchung. Tippe auf ein Konto, um die Buchungen dahinter zu sehen.\n\n---\n\n> Eine Gebühr in anderer Währung wird wie alles andere zum Kurs umgerechnet, der an der Buchung hängt, sodass sich die Zahl vom letzten Monat nicht mit den heutigen Kursen bewegt."
+      },
       "names": {
-        "title": "Posten, Zahlungsempfänger, Kategorie, Tag",
-        "summary": "Vier Felder, die vier verschiedene Fragen beantworten.",
-        "body": "Vier Felder beschreiben eine Transaktion, und jedes beantwortet eine andere Frage.\n\n---\n\n## Posten – was Sie gekauft haben\n\nFreitext, eine Zeile. *Kaffee. Straßenbahnticket. Neue Reifen.* Tippen Sie einen Posten ein, den Sie schon einmal geschrieben haben, und die App füllt den Rest der Transaktion vom letzten Mal aus.\n\n## Zahlungsempfänger – an wen gezahlt wurde\n\nDas Geschäft, die Person, der Dienst. Empfänger bilden eine eigene Liste: derselbe Name ist ein Empfänger, egal wor neben er stand.\n\n## Kategorie – aus welchem Topf es stammt\n\nDas Feld, auf dem Berichte basieren. Kategorien verschachteln sich so tief Sie möchten: *Essen › Lebensmittel › Markt.* Eine Kategorie ist entweder eine Ausgabe- oder eine Einnahmenkategorie, niemals beides.\n\n## Tag – alles andere, was später wichtig ist\n\nEin Urlaub, ein Projekt, eine Person, mit der Sie Kosten teilen. Eine Transaktion trägt so viele Tags, wie Sie möchten; ein Filter findet sie.\n\n---\n\n> Nur nach der Kategorie wird gefragt. Der Rest ist da, wenn er gebraucht wird, und leer, wenn nicht."
+        "title": "Was eine Buchung beschreibt",
+        "summary": "Ein Betrag, eine Kategorie, ein Konto — und eine Liste des Gekauften.",
+        "body": "Vier Dinge beschreiben eine Buchung, und jedes beantwortet eine andere Frage.\n\n---\n\n## Der Betrag — wie viel ging oder kam\n\nDas einzige Feld, das immer nötig ist. Ausgaben sind negativ, Einnahmen positiv; das Vorzeichen setzt die App anhand der gewählten Art.\n\n## Die Kategorie — aus welcher Tasche\n\nDas Feld, auf dem die Berichte ruhen. Kategorien verschachteln sich beliebig tief: *Essen › Lebensmittel › Markt.* Eine Kategorie gehört entweder zu Ausgaben oder zu Einnahmen, nie zu beidem.\n\n## Das Konto — wo das Geld lag\n\nDie Karte, das Bargeld, das Sparkonto. Eine Umbuchung nennt zwei davon und zählt weder als Ausgabe noch als Einnahme.\n\n## Die Liste — was tatsächlich gekauft wurde\n\nEine Zeile je Artikel: *Kaffee, Brot, neue Reifen.* Jede Zeile darf ihren eigenen Preis tragen. Aus der Liste entstehen die Berichte Artikel und Listen.\n\n---\n\n> Neben diesen vier stehen die Schlagwörter, für alles, was eine Kategorie nicht beantwortet: ein Urlaub, eine Renovierung, jemand, mit dem du Kosten teilst."
+      },
+      "items": {
+        "title": "Artikel und ihre Preise",
+        "summary": "Eine Buchung trägt eine Liste, und jede Zeile darf einen Preis tragen.",
+        "body": "Ein Einkauf ist selten nur eine Sache, also hält eine Buchung eine Liste statt eines Namens.\n\n---\n\n## Die Liste schreiben\n\nTippe einen Posten und drücke **Artikel hinzufügen**, oder tippe einfach ein Komma — beides schließt die Zeile ab und öffnet die nächste. Jede Zeile lässt sich danach bearbeiten, und das Kreuz entfernt sie.\n\nWenn du lieber eine Zeile schreibst und fertig bist, schalte **Posten einzeln hinzufügen** unter **Einstellungen › Transaktionen › Artikel** aus, und das Feld wird wieder zu einfachem Text.\n\n## Der Preis neben einem Posten\n\nDas schmale Feld neben einem Posten ist, was diese Zeile gekostet hat. Es ist freiwillig und ändert nichts: Die Summe der Buchung bleibt, was du getippt hast. Es gibt es, damit ein Beleg vollständig festgehalten werden kann und der Bericht Artikel sagen kann, was ein Kaffee wirklich kostet.\n\nHält eine Buchung nur einen Posten, gehört ihm einfach die ganze Summe. Hält sie mehrere, zeigt die Karte über der Liste, wie viel der Summe die geschriebenen Preise abdecken.\n\n## Der Katalog\n\n**Einstellungen › Ordnung › Artikel** listet jeden Posten, den du je geschrieben hast, wie oft jeder gekauft wurde, und lässt dich einem einen üblichen Preis und eine übliche Kategorie geben.\n\n---\n\n> Posten werden ohne Rücksicht auf Groß- und Kleinschreibung abgeglichen: *Kaffee*, *kaffee* und *KAFFEE* sind ein Posten, geführt unter der Schreibweise, die du zuerst benutzt hast."
+      },
+      "receipts": {
+        "title": "Einen Beleg lesen",
+        "summary": "Fotografiere ihn, und Betrag, Währung und jede Zeile stehen da.",
+        "body": "Ein Beleg enthält schon alles, was eine Buchung braucht, also kann die App ihn statt deiner lesen.\n\n---\n\n## So geht es\n\nÖffne **Foto hinzufügen** und schalte oben **Beleg scannen** ein: Das Foto, das du dann hinzufügst, aus der Kamera oder der Galerie, liest das Modell und füllt Summe, Währung und jede Position mit ihrem Preis aus. Der Schalter ist bei jedem Öffnen aus, und ist er aus, wird das Foto nur angehängt.\n\nSo oder so bleibt das Foto als Anhang bei der Transaktion, der Zettel kann also weg.\n\n## Bei einer bestehenden Buchung\n\nScannen in einer geöffneten Buchung fügt nur Posten hinzu. Nichts Vorhandenes wird entfernt, Summe und Währung bleiben unberührt, und eine Buchung von der Bank bleibt eine Bankbuchung. Die Posten aus dem Beleg sind in der App-Farbe umrandet, damit du siehst, was der Scan gebracht hat.\n\n## Die Fotos und deine Backups\n\nJedes Backup, das die App anlegt, nimmt die Belegfotos mit, als `photos.zip` neben dem Kassenbuch, und das Wiederherstellen dieses Backups bringt sie zurück. Eine einzelne `photos.zip` lässt sich mit **Aus einer Sicherung wiederherstellen** auf dem Backup-Bildschirm zurückholen: Die Fotos kehren zurück, das Kassenbuch bleibt, wie es ist.\n\n## Was es braucht\n\nEinen Schlüssel für ein Modell, das sehen kann. Jeder der drei Anbieter genügt; richte ihn unter **Einstellungen › Assistent** ein. Ohne Schlüssel sagt die Schaltfläche das und tut sonst nichts.\n\n---\n\n> Das Bild geht an das gewählte Modell und an niemanden sonst. Was zurückkommt, ist ein Entwurf: Prüfe ihn vor dem Speichern."
+      },
+      "sources": {
+        "title": "Woher ein Eintrag kam",
+        "summary": "Jede Buchung merkt sich, wer sie geschrieben hat.",
+        "body": "Eine Buchung von Hand und eine von der Bank verdienen nicht dasselbe Vertrauen, also trägt jede ihre Herkunft.\n\n---\n\n## Die Herkünfte\n\n- **Von Hand** — du hast sie getippt.\n- **Sprache** — dem Widget oder dem Assistenten diktiert.\n- **Assistent** — der Assistent hat sie vorgeschlagen, und du hast angenommen.\n- **Beleg** — aus dem Foto eines Belegs gelesen.\n- **Benachrichtigung** — aus einer Bankbenachrichtigung auf deinem Telefon gebaut.\n- **Bank-Sync** — von einer verbundenen Bank geholt.\n- **Import** — aus einer anderen App übernommen.\n- **Zeitplan** — von einer wiederkehrenden Regel angelegt.\n\n## Wo sie steht\n\nÖffne eine Buchung, und die Herkunft steht in der Liste der Details. Eine von einer verbundenen Bank geholte Buchung zeigt dort stattdessen den Namen dieser Verbindung, mit dem Moment ihrer Ankunft. Die Herkunft ändert sich danach nie: Eine Bankbuchung zu bearbeiten oder einen Beleg hineinzuscannen, lässt sie, wie sie war.\n\n---\n\n> Eine Buchung von einer verbundenen Bank kommt als Entwurf an, außer **Von verbundenen Banken — als Entwurf** ist unter **Einstellungen › Transaktionen › Eingehende Buchungen** ausgeschaltet. Ein Entwurf ist deiner zum Annehmen, Bearbeiten oder Verwerfen, und er bleibt bis dahin aus den Berichten heraus."
       }
     },
     "accounts": {
@@ -942,6 +917,11 @@
       }
     },
     "data": {
+      "backups": {
+        "title": "Backups verwalten",
+        "summary": "Wo Kopien liegen, wie viele bleiben und wie eine zurückkommt.",
+        "body": "Ein Backup ist der einzige Teil der App, der das Telefon überleben soll, also lohnt es sich zu wissen, wo es liegt.\n\n---\n\n## Wo sie liegen\n\nJedes Backup ist ein Ordner im eigenen Speicher der App: das Kassenbuch und daneben die Belegfotos. Wird die App deinstalliert, verschwindet dieser Speicher und die Backups mit ihm.\n\nDie neuesten zwanzig bleiben. Ein einundzwanzigstes entfernt das älteste.\n\n## Ein eigener Ordner\n\nDrücke **Ordner für Kopien wählen** unter der Liste, und jedes neue Backup wird auch dorthin geschrieben. Dieser Ordner liegt außerhalb der App, also überstehen seine Kopien eine Deinstallation. **Ordner vergessen** beendet das.\n\n## Nach Zeitplan\n\nUnter **Import und Export** legt **Automatische Kopie** alle so und so viele Stunden, Tage oder Wochen eine an. Android führt sie im Hintergrund aus, wann es will, also verschiebt sich der genaue Zeitpunkt.\n\n## Eines zurückholen\n\n- **Hieraus wiederherstellen** neben einem Backup in der Liste ersetzt alles in der App durch dieses, Fotos inklusive.\n- **Aus einer Sicherung wiederherstellen** unter der Liste nimmt eine Datei von überall: ein `.osb`-Kassenbuch, eine `photos.zip` mit Belegen oder eines von beiden verschlüsselt als `.enc`. Ein Kassenbuch ersetzt alles; ein Fotoarchiv legt nur die Fotos zurück.\n\n## Alles löschen\n\n**Alle Daten löschen** am Ende von **Import und Export** leert das Kassenbuch und entfernt die App-Sperre und die gespeicherten Schlüssel.\n\n> Wiederherstellen und Löschen lassen sich nicht rückgängig machen, und beide fragen nach, bevor sie beginnen."
+      },
       "import": {
         "title": "Daten aus einer anderen App importieren",
         "summary": "Ein Bluecoins-Backup, von Ihnen zugeordnet, bevor etwas geschrieben wird.",
@@ -950,41 +930,29 @@
       "formats": {
         "title": "Was die einzelnen Formate enthalten",
         "summary": "Drei Exportwege und was bei jedem davon erhalten bleibt.",
-        "body": "Die App erstellt drei Arten von Dateien, die sich für drei verschiedene Zwecke eignen.\n\n---\n\n## .osb — das gesamte Hauptbuch\n\nEine einfache SQLite-Datenbank mit einem eigenen Namen. Alles ist darin enthalten: Konten, Kategorien, Budgets, Regeln, Anhänge und jede Transaktion. Dies ist ein Backup und stellt den exakten Zustand der App wieder her.\n\nDie Dateiendung dient dazu, dass das Telefon sie nicht mit einer anderen Anwendung öffnet. Der Inhalt ist nicht proprietär.\n\n## JSON — das Hauptbuch als Text\n\nJeder Datensatz in einer lesbaren Struktur, um ihn in ein anderes Tool zu übertragen oder einen Konverter zu schreiben. Sie enthält die Daten, nicht die App: Einstellungen, Anhänge und das Layout Ihrer Bildschirme sind nicht enthalten.\n\n## CSV – eine Tabelle der Transaktionen\n\nEine Zeile pro Transaktion, für eine Tabellenkalkulation. Datum, Typ, Betrag, Währung, Konto, Kategorie, Zahlungsempfänger, Notiz. Konten und Kategorien sind darin Namen und keine Verknüpfungen, daher ist eine CSV eher ein Bericht als ein Backup.\n\n---\n\n> Das Wiederherstellen einer `.osb`-Datei ersetzt die Daten auf dem Telefon. Das Importieren einer JSON-Datei fügt Daten hinzu."
+        "body": "Die App schreibt drei Arten von Datei, und sie taugen für drei verschiedene Dinge.\n\n---\n\n## .osb — das ganze Kassenbuch\n\nEine einfache SQLite-Datenbank mit eigenem Namen. Konten, Kategorien, Budgets, Regeln und jede Buchung stecken darin, und sie wiederherzustellen bringt die App genau dorthin zurück, wo sie war.\n\nEin Backup der App ist ein Ordner mit zwei Dateien: `ledger.osb`, also diese Datenbank, und `photos.zip`, die an deine Buchungen gehängten Belegfotos. **Sicherung (.osb)** unter Export speichert nur das Kassenbuch, ohne die Fotos.\n\nDie Endung gibt es, damit das Telefon die Datei nicht mit etwas anderem öffnet. Am Inhalt ist nichts proprietär.\n\n## JSON — das Kassenbuch als Text\n\nJede Einheit in lesbarer Struktur, um in ein anderes Werkzeug umzuziehen oder einen Konverter zu schreiben. Es trägt die Daten, nicht die App: Einstellungen, Anhänge und die Anordnung deiner Bildschirme sind nicht darin. Die App schreibt JSON, liest es aber nicht zurück.\n\n## CSV — eine Tabelle der Buchungen\n\nEine Zeile pro Buchung, für eine Tabellenkalkulation. Datum, Art, Betrag, Währung, Konto, Kategorie, Artikel, Notiz und Gebühr. Konten und Kategorien sind darin Namen, keine Verknüpfungen, also ist eine CSV eher ein Bericht als ein Backup.\n\n---\n\n> Eine `.osb` wiederherzustellen ersetzt, was auf dem Telefon ist. Nichts wird zusammengeführt."
       },
       "sealed": {
         "title": "Verschlüsselte Backups",
         "summary": "Eine Kopie, die für den Finder wertlos ist.",
-        "body": "Ein Backup ist eine vollständige Kopie von allem, was Sie jemals erfasst haben. Auf dem Telefon, in einem Cloud-Ordner, in einem Chat mit sich selbst – es ist eine Datei, und Dateien wandern.\n\n---\n\n## Was das Verschlüsseln bewirkt\n\nDie Kopie wird vor dem Verlassen der App mit einem von Ihnen gewählten Passwort verschlüsselt. Ohne dieses Passwort ist die Datei nur eine Ansammlung von Bytes. Mit ihm liest die App sie genau so ein, wie sie war.\n\n## Ein eigenes Passwort\n\nDas Backup-Passwort ist nicht die PIN der App. Die PIN schützt ein Telefon in Ihrer Tasche, dafür reichen sechs Ziffern, und sie kann sofort geändert werden, wenn Sie einen Verdacht haben. Eine Datei in der Cloud kann kopiert und beliebig lange angegriffen werden, dafür ist ein echtes Passwort erforderlich.\n\n## Was damit zu tun ist\n\nNotieren Sie es an einem Ort, der nicht das Telefon ist. Es gibt keine Wiederherstellung: Die App kann eine verschlüsselte Kopie ohne das Passwort nicht öffnen, und niemand sonst kann das auch. Genau das ist der Sinn.\n\n> Automatische Kopien können ebenfalls verschlüsselt werden. Legen Sie das Passwort einmal fest, und jede Kopie, die die App danach erstellt, wird damit verschlüsselt."
-      }
-    },
-    "cloud": {
-      "what": {
-        "title": "Was hochgeladen wird",
-        "summary": "Eine Datei, wenn Sie darum bitten, und sonst nichts.",
-        "body": "Das Verknüpfen eines Cloud-Dienstes bewirkt genau eines: Es gibt der App einen Ordner, in den sie ein Backup ablegen kann.\n\n---\n\n## Was hochgeladen wird\n\nDie neueste Backup-Datei, und das auch nur, wenn ein Backup erstellt wird – manuell oder im von Ihnen festgelegten Rhythmus. Es ist dieselbe Datei, die die App auf das Telefon schreibt.\n\n## Was niemals hochgeladen wird\n\n- Ihre Transaktionen als Transaktionen. Nichts wird Zeile für Zeile irgendwo synchronisiert.\n- Ihre Schlüssel und Bank-Token. Sie befinden sich im sicheren Speicher des Telefons und sind nicht Teil eines Backups.\n- Überhaupt nichts, wenn Sie keinen Dienst verknüpft haben.\n\n## Wo es landet\n\nIn einem eigenen Ordner der App in Ihrem Konto. Die App kann sehen, was sie dort abgelegt hat, und sonst nichts – sie hat keine Berechtigung für den Rest Ihrer Dateien.\n\n> Verschlüsseln Sie die Backups, bevor Sie Uploads aktivieren. Ein Cloud-Konto ist nur ein Passwort von einer anderen Person entfernt, und eine verschlüsselte Datei ist für diese wertlos."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Drei Dienste, eine Benutzeroberfläche, ein Unterschied zwischen ihnen.",
-        "body": "Alle drei erledigen dieselbe Aufgabe und werden auf dieselbe Weise verknüpft: Sie melden sich an, die App erhält einen Ordner, und die Backups wandern dorthin.\n\n---\n\n## Was jeder von Ihnen verlangt\n\n- **Dropbox** – eine Anmeldung und ein Ordner. Nichts zu registrieren, nichts zu konfigurieren.\n- **Google Drive** – eine Google-Anmeldung und ein auf den eigenen Ordner der App beschränkter Zugriff.\n- **OneDrive** – eine Microsoft-Anmeldung zu denselben Bedingungen.\n\n## Trennung der Verknüpfung\n\nDas Trennen der Verknüpfung löscht die Verbindung aus dem Gedächtnis und stoppt Uploads. Bereits hochgeladene Dateien bleiben an ihrem Platz; die App kann nichts löschen, worauf sie keinen Zugriff mehr hat, und würde dies auch nicht tun, ohne darum gebeten zu werden.\n\n## Hinzufügen eines weiteren\n\nEin Dienst ist eine Datei, die eine Schnittstelle implementiert. Nichts in der App kennt den Unterschied zwischen ihnen, weshalb der dritte nur einen Nachmittag statt einer Neuentwicklung gekostet hat.\n\n> Es ist jeweils nur ein Dienst verknüpft. Die Auswahl eines anderen ersetzt den ersten."
-      },
-      "auto": {
-        "title": "Automatische Uploads",
-        "summary": "Wann sie ausgeführt werden und was passiert, wenn dies fehlschlägt.",
-        "body": "Der automatische Upload sendet jedes neue Backup unaufgefordert an den verknüpften Dienst.\n\n---\n\n## Wann er ausgeführt wird\n\nNachdem ein Backup erstellt wurde – im von Ihnen festgelegten Takt oder manuell. Es gibt keinen separaten Upload-Zeitplan: Eine Kopie wird erstellt, und diese Kopie wird hochgeladen.\n\n## Wann er nicht ausgeführt werden kann\n\nDer Upload wird übersprungen und die App zeigt dies an. Es verbleibt keine unvollständige Datei im Ordner und die Kopie auf dem Telefon bleibt unberührt. Das nächste Backup versucht es erneut.\n\nDie üblichen Gründe:\n\n1. Keine Verbindung.\n2. Der Dienst wurde getrennt oder die Berechtigung wurde entzogen.\n3. Die Schlüssel sind gesperrt und es kann keine verschlüsselte Kopie geschrieben werden.\n\n## Überprüfung\n\nDer Cloud-Bildschirm zeigt an, wann der letzte Upload stattgefunden hat. Wenn dieses Datum älter ist als das letzte Backup, wurde kein Upload durchgeführt.\n\n> Ein Upload findet niemals heimlich über mobile Daten statt, ohne dass zuvor ein Backup erstellt wurde – es gibt keinen Hintergrund-Datenverkehr außer der Kopie selbst."
+        "body": "Ein Backup ist eine vollständige Kopie von allem, was du je erfasst hast. Auf einem Telefon, in einem Cloud-Ordner, in einem Chat mit dir selbst — es ist eine Datei, und Dateien wandern.\n\n---\n\n## Was das Verschlüsseln bewirkt\n\nEin verschlüsseltes Backup wird schon beim Schreiben mit einem Passwort deiner Wahl verschlüsselt. Beide Dateien werden versiegelt: Das Kassenbuch wird zu `ledger.osb.enc`, das Fotoarchiv zu `photos.zip.enc`. Ohne das Passwort sind sie nur Bytes. Mit ihm liest die App sie genau so, wie sie waren.\n\n## Ein eigenes Passwort\n\nDas Backup-Passwort ist nicht die PIN der App. Die PIN schützt ein Telefon in der Tasche, dafür reichen sechs Ziffern, und sie lässt sich ändern, sobald du einen Verdacht hast. Eine Datei in einer Cloud kann kopiert und angegriffen werden, so lange jemand will, und sie braucht ein echtes Passwort.\n\n## Was du damit tust\n\nSchreib es irgendwo auf, das nicht das Telefon ist. Es gibt keine Wiederherstellung: Die App kann eine verschlüsselte Kopie ohne das Passwort nicht öffnen, und niemand sonst kann es. Genau darum geht es.\n\n> Auch automatische Kopien werden verschlüsselt, sobald das Passwort gesetzt ist. Eine **Sicherung (.osb)** aus dem Export nicht: Sie ist das nackte Kassenbuch."
       }
     },
     "security": {
       "lock": {
         "title": "Die Sperre und wo Schlüssel gespeichert werden",
         "summary": "Was die PIN schützt und was die Schlüssel schützt.",
-        "body": "Zwei verschiedene Dinge werden auf zwei verschiedene Arten geschützt.\n\n---\n\n## Die App-Sperre\n\nEine PIN oder die biometrischen Daten des Telefons, die beim Öffnen der App abgefragt werden. Sie verhindert, dass jemand, der Ihr entsperrtes Telefon hält, Ihr Kassenbuch liest. Dies ist keine Verschlüsselung: Die Datenbank befindet sich in jedem Fall auf dem Telefon.\n\n## Die Schlüssel\n\nAPI-Schlüssel und Bank-Token befinden sich nicht in der Datenbank. Sie liegen im sicheren Speicher des Telefons, der bei moderneren Android-Geräten hardwarebasiert ist, und werden nur zum Zeitpunkt ihrer Verwendung gelesen.\n\nWenn der Tresor gesperrt ist, teilen der Assistent und die Banken dies deutlich mit, anstatt auf andere Weise fehlzuschlagen.\n\n## Was aktiviert werden sollte\n\n- Eine Sperre, falls jemals jemand anderes Ihr Telefon in der Hand hat.\n- Verschlüsselte Backups, falls jemals eine Kopie das Telefon verlässt.\n- Beides, wenn Sie das Telefon außerhalb Ihres Zuhauses mit sich führen.\n\n> Die Sperre kann auch vor dem Öffnen eines Widgets verlangt werden, damit ein gesperrtes Telefon keine Transaktionen über den Startbildschirm hinzufügt."
+        "body": "Zwei verschiedene Dinge werden auf zwei verschiedene Arten geschützt.\n\n---\n\n## Die App-Sperre\n\nEine PIN oder die biometrischen Daten des Telefons, die beim Öffnen der App abgefragt werden. Sie verhindert, dass jemand, der Ihr entsperrtes Telefon hält, Ihr Kassenbuch liest. Dies ist keine Verschlüsselung: Die Datenbank befindet sich in jedem Fall auf dem Telefon.\n\n## Die Schlüssel\n\nAPI-Schlüssel und Bank-Token befinden sich nicht in der Datenbank. Sie liegen im sicheren Speicher des Telefons, der bei moderneren Android-Geräten hardwarebasiert ist, und werden nur zum Zeitpunkt ihrer Verwendung gelesen.\n\n## Was aktiviert werden sollte\n\n- Eine Sperre, falls jemals jemand anderes Ihr Telefon in der Hand hat.\n- Verschlüsselte Backups, falls jemals eine Kopie das Telefon verlässt.\n- Beides, wenn Sie das Telefon außerhalb Ihres Zuhauses mit sich führen.\n\n> Die Sperre kann auch vor dem Öffnen eines Widgets verlangt werden, damit ein gesperrtes Telefon keine Transaktionen über den Startbildschirm hinzufügt."
       },
       "apk": {
         "title": "Was die Installationsdatei preisgibt",
         "summary": "Gemessen an der ausgelieferten Datei, nicht angenommen.",
         "body": "Eine APK ist eine ZIP-Datei. Jeder, der eine hat, kann sie entpacken, ihre Ressourcen lesen und ihren Code dekompilieren. Die Frage ist also nicht, ob sie gelesen werden kann – sondern was darin zu finden ist.\n\n---\n\n## Was sich nicht darin befindet\n\n- Kein API-Schlüssel. Weder Ihrer noch der des Entwicklers – es gibt keinen Server, kein Konto und nichts, was in Rechnung gestellt werden könnte.\n- Kein Token, kein Passwort, kein Seed.\n- Kein Kassenbuch. Ihre Daten verlassen niemals das Telefon, auf dem sie geschrieben wurden.\n\n## Was sich darin befindet\n\nDer Code, die Benutzeroberflächentexte in allen enthaltenen Sprachen und die Symbole. All das ist ohnehin auf GitHub verfügbar.\n\n## Warum es so aufgebaut ist\n\nWeil die Alternative ein Schlüssel in `strings.xml` wäre, nur einen `grep`-Befehl von jedem entfernt, und eine Rechnung auf Ihren Namen. Ein von Ihnen eingefügter Schlüssel ist ein Schlüssel, den nur Ihr Telefon besitzt.\n\n> Das Release-Build ist minimiert und bereinigt, was das Lesen mühsam statt unmöglich macht. Das ist die ehrliche Beschreibung dessen, was Verschleierung bewirkt."
+      },
+      "diagnostics": {
+        "title": "Diagnose senden",
+        "summary": "Ein Protokoll dessen, was die App tat, nie dessen, was du ausgegeben hast.",
+        "body": "Wenn etwas schiefgeht — ein Sync, der stehen bleibt, ein Import, der sich weigert —, führt die App ein kurzes Protokoll, das es hinterher erklären kann. Es bleibt auf dem Telefon, bis du es selbst schickst.\n\n---\n\n## Es senden\n\nÖffne **Über** und such **Diagnose**. Dort gibt es zwei Schaltflächen:\n\n- **Per E-Mail senden** — öffnet deine Mail-App mit angehängter Datei und ohne Empfänger. Ohne Mail-App öffnet sich stattdessen das Teilen-Menü.\n- **In Ordner speichern** — schreibt die Datei in den Ordner, den du für Kopien gewählt hast, oder bittet dich, einen auszuwählen.\n\n## Was im Protokoll steht\n\n- Ganz oben: App-Version und Build, Android-Version und Telefonmodell.\n- Was die App wann tat: ein Hintergrundlauf begann, ein Bank-Sync schrieb einige Zeilen, ein Import schlug fehl.\n- Anzahlen, Dauern und die Namen von Fehlern.\n\n## Was nie darin steht\n\n- Beträge, Kontostände, Notizen, Empfänger oder die Namen deiner Konten, Kategorien und Schlagwörter.\n- Der Text von Benachrichtigungen und was du den Assistenten gefragt hast.\n- Tokens, Schlüssel und Passwörter.\n\nLange Ziffernfolgen, IBANs, tokenartige Zeichenketten und E-Mail-Adressen werden als zweite Absicherung maskiert, bevor eine Zeile geschrieben wird.\n\n---\n\n> Nichts wird automatisch gesendet. Das Protokoll wächst auf dem Telefon nie über zwei kleine Dateien hinaus und verlässt es nur, wenn du eine dieser Schaltflächen drückst."
       },
       "widgets": {
         "title": "Widgets und die Sperre",
@@ -996,12 +964,12 @@
       "setting": {
         "title": "Ein Limit setzen",
         "summary": "Eine Kategorie, ein Betrag und wie oft alles neu beginnt.",
-        "body": "Ein Budget ist ein Limit für eine Kategorie. Es trägt einen Betrag, die Währung dieses Betrags und einen Zeitraum: wöchentlich, monatlich, vierteljährlich oder jährlich.\n\n---\n\n## Was ein Zeitraum bedeutet\n\nDer Zeitraum ist keine Spanne, für die Sie einen Anfang wählen; er ist ein Rhythmus. Ein monatliches Budget beginnt am Ersten jedes Monats neu, ein wöchentliches zu Beginn jeder Woche. Was vor dem Wechsel ausgegeben wurde, bleibt bei dem Zeitraum, zu dem es gehörte.\n\n## Eine Kategorie oder ein ganzer Zweig\n\nEin Limit auf einer übergeordneten Kategorie zählt alles darunter. Setzen Sie es auf Essen, und Kaffee und Einkäufe werden zusammen gezählt. Setzen Sie eines auch auf Kaffee, werden beide getrennt gezählt — das engere Limit wird nicht zweimal vom weiteren abgezogen.\n\n## Bindung an ein Konto\n\nEin Budget lässt sich auf ein einzelnes Konto begrenzen. Bleibt das offen, zählt es die Kategorie unabhängig davon, woher das Geld kam.\n\n> Ein Limit ist ein Maß, keine Regel. Beim Überschreiten wird nichts blockiert; die Zahl dreht sich einfach um und sagt es Ihnen."
+        "body": "Ein Budget ist ein Limit für eine Kategorie. Es trägt einen Betrag, die Währung dieses Betrags und einen Zeitraum — wöchentlich, monatlich, vierteljährlich oder jährlich.\n\n---\n\n## Was ein Zeitraum bedeutet\n\nDer Zeitraum ist keine Zeitspanne, deren Beginn du wählst; er ist ein Rhythmus. Ein Monatsbudget beginnt am Ersten jedes Monats neu, ein Wochenbudget zu Beginn jeder Woche. Was vor dem Wechsel ausgegeben wurde, bleibt beim Zeitraum, zu dem es gehörte.\n\n## Genau eine Kategorie\n\nEin Limit zählt die Kategorie, auf der es gesetzt ist, und nichts darunter. Ein Budget auf Essen hält, was unter Essen selbst geschrieben wurde; der Kaffee unter Kaffee braucht ein eigenes Budget.\n\n## Ein Budget an ein Konto binden\n\nEin Budget kann auf ein einziges Konto beschränkt werden. Ohne diese Angabe zählt es die Kategorie, egal woher das Geld kam.\n\n> Ein Limit ist ein Maß, keine Regel. Nichts wird blockiert, wenn es überschritten ist; die Zahl schlägt einfach um und sagt es dir."
       },
       "counting": {
         "title": "Was dagegen zählt",
-        "summary": "Angenommene Ausgaben der Kategorie, in die Währung des Budgets umgerechnet.",
-        "body": "Ein Budget zählt, was im laufenden Zeitraum tatsächlich in seiner Kategorie ausgegeben wurde.\n\n---\n\n## Was gezählt wird\n\n- Ausgaben in der Kategorie oder in jeder Kategorie darunter.\n- Nur angenommene Buchungen. Ein Entwurf wartet, bis Sie ihn annehmen, eine stornierte kommt nie an.\n- Nur Buchungen, die in der Statistik zählen sollen. Was Sie beiseitegelegt haben, liegt auch hier beiseite.\n\n## Was nicht\n\n- Einnahmen, welche Kategorie sie auch tragen.\n- Umbuchungen zwischen eigenen Konten — Geld zu verschieben ist kein Ausgeben.\n- Eine Saldokorrektur, sofern Sie sie nicht in der Statistik zählen lassen.\n\n## Währungen\n\nEine Buchung in anderer Währung wird zu dem Kurs umgerechnet, der auf der Buchung selbst festgehalten ist, nicht zum heutigen. Was das Budget für eine vergangene Woche zeigt, wandert nicht mit den Kursen.\n\n> Über dem Limit wird als der Betrag angezeigt, um den es überschritten wurde, nicht als negativer Rest — gefragt ist meist, wie weit darüber, nicht wie weit von null."
+        "summary": "Angenommene Ausgaben in genau dieser Kategorie, abzüglich dessen, was zurückkam.",
+        "body": "Ein Budget zählt, was im laufenden Zeitraum in seiner Kategorie wirklich ausgegeben wurde.\n\n---\n\n## Was gezählt wird\n\n- Ausgaben in genau dieser Kategorie. Eine Kategorie darunter gehört nicht dazu: Ein Budget auf Essen sieht nicht, was unter Lebensmittel geschrieben wurde.\n- Erstattungen in der Kategorie. Eine mit Plus geschriebene Ausgabe — Geld, das zurückkommt — zieht ihren Betrag vom Ausgegebenen ab.\n- Nur angenommene Buchungen. Ein Entwurf wartet, bis du ihn annimmst, und eine stornierte kommt nie an.\n\n## Was nicht\n\n- Einnahmen, welche Kategorie sie auch tragen.\n- Umbuchungen zwischen deinen eigenen Konten — Geld zu verschieben heißt nicht, es auszugeben.\n- Saldokorrekturen.\n\n## Wenn mehr zurückkam als hinausging\n\nEin Zeitraum, in dem Erstattungen die Ausgaben übersteigen, zählt als nichts ausgegeben. Das Budget zeigt sein ganzes Limit als übrig, nie mehr, und es gibt keinen Alarm.\n\n## Währungen\n\nEine Buchung in anderer Währung wird zum Kurs umgerechnet, der an der Buchung selbst hängt, nicht zum heutigen. Was das Budget für eine vergangene Woche zeigt, driftet nicht mit den Kursen.\n\n> Über dem Limit wird als der Betrag gezeigt, um den es überschritten wurde, nicht als negativer Rest — die Frage ist meist, wie weit drüber, nicht wie weit von null."
       }
     },
     "reports": {
@@ -1014,13 +982,18 @@
         "title": "Was die Berichte auslassen",
         "summary": "Transfers und alles, was laut Ihrer Einstellung nicht gezählt werden soll.",
         "body": "Ein Bericht ist eine Summe mit Regeln, und die Regeln sind wichtiger als die Summe.\n\n---\n\n## Umbettungen werden nie gezählt\n\nDas Verschieben von Geld von Bargeld auf eine Karte ist keine Ausgabe. Dies zu zählen würde einen Monat, in dem Geld verschoben wurde, wie einen Monat aussehen lassen, in dem es ausgegeben wurde. Beide Hälften einer Umbettung werden von beiden Gesamtsummen ausgeschlossen.\n\n## Nicht angerechnete Konten liegen außerhalb der Gesamtsumme\n\nEin Konto, dessen Typ zur Gruppe der nicht angerechneten Konten gehört, wird verfolgt, aber weder zu Ihrem Nettovermögen noch zu Ihrem verfügbaren Geld addiert. Nichts sonst daran ändert sich.\n\n## Was Einnahme und Ausgabe hier bedeuten\n\nDas Vorzeichen des Betrags und sonst nichts. Eine Rückerstattung ist eine Einnahme, da Geld angekommen ist; eine Kategorie für negative Einnahmen ist nicht erforderlich und existiert nicht.\n\n## Umgerechnet, dann addiert\n\nBeträge in anderen Währungen werden mit dem in jede Transaktion geschriebenen Kurs in die Basiswährung umgerechnet und erst dann summiert. Aus diesem Grund ändert sich der Bericht des letzten Jahres nicht, wenn sich der Kurs von heute ändert.\n\n> Eine Kategorie ohne Transaktionen im Zeitraum wird nicht angezeigt. Ein leeres Segment ist keine Information."
+      },
+      "tabs": {
+        "title": "Die neun Berichte",
+        "summary": "Ein Zeitraum, neun Blicke darauf.",
+        "body": "Die Leiste links hält jeden Bericht. Alle lesen denselben Zeitraum, oben einmal gewählt.\n\n---\n\n## Was jeder beantwortet\n\n- **Überblick** — was der Zeitraum gekostet hat und wie das gegen den vorigen steht.\n- **Kategorien** — wohin das Geld ging, als Balken, den du antippst, um nur die Kategorien zu behalten, die dich angehen.\n- **Artikel** — was gekauft wurde, Zeile für Zeile, wie oft und für wie viel.\n- **Listen** — dieselben Einkäufe als Ganzes, sodass ein wiederkehrender Korb als eines erscheint.\n- **Schlagwörter** — was jedes Schlagwort gekostet hat.\n- **Budgets** — jedes Budget gegen das, was der Zeitraum tatsächlich ausgegeben hat.\n- **Fluss** — Einnahmen gegen Ausgaben, Zeitraum für Zeitraum.\n- **Vermögen** — was du besitzt, über die Zeit.\n- **Gebühren** — was Banken und Börsen obendrauf berechnet haben, nach Konto und nach Art der Buchung.\n\n## Sie anordnen\n\n**Erscheinungsbild › Berichtsbereiche** legt fest, welche Berichte die Leiste hält und in welcher Reihenfolge; mindestens einer bleibt immer. Ein kurzes Wischen nach oben oder unten irgendwo auf der Leiste wechselt zum nächsten Bericht.\n\n## Die Buchungen hinter einer Zahl erreichen\n\nJede Zeile, jeder Balken und jedes Fach ist antippbar. Ein Tipp öffnet die Buchungsliste, schon gefiltert auf genau das, woraus die Zahl besteht.\n\n---\n\n> Artikel und Listen entstehen aus den Posten, die du schreibst. Eine Buchung ohne Liste wird in den Summen gezählt, hat in diesen beiden aber nichts zu zeigen."
       }
     },
     "rhythm": {
       "recurring": {
         "title": "Wiederkehrende Zahlungen",
         "summary": "Was erstellt wird, wann und was auf Sie wartet.",
-        "body": "Miete, ein Abonnement, ein Gehalt — Geld, das sich nach einem Zeitplan bewegt, kann einmal geschrieben werden und sich wiederholen.\n\n---\n\n## Was eine Wiederholung enthält\n\nEine vollständige Transaktion — Betrag, Konto, Kategorie, Zahlungsempfänger, Notiz — und ein Rhythmus: täglich, wöchentlich, monatlich oder jährlich, ab einem Datum Ihrer Wahl.\n\n## Wann sie ausgeführt wird\n\nDie App prüft dies bei jedem Start, und ein Hintergrundprozess prüft es, während sie geschlossen ist. Jeder fällig gewordene Lauf seit der letzten Prüfung wird erstellt, sodass ein Telefon, das eine Woche lang ausgeschaltet war, die Einträge nachholt, anstatt sie zu verlieren.\n\n## Erinnerungen\n\nEine Erinnerung kann vor einem Lauf eintreffen, zwölf Stunden im Voraus, damit eine Zahlung, die Sie manuell tätigen müssen, nicht erst am Tag danach in Erinnerung gerufen wird.\n\n## Sie anhalten\n\nEine Wiederholung kann angehalten oder gelöscht werden, ohne dass dies die bereits erstellten Transaktionen berührt. Sie sind jetzt gewöhnliche Zeilen.\n\n> Es wird nichts erraten. Eine Wiederholung erstellt genau das, was Sie hineingeschrieben haben, an dem Tag, an dem sie fällig ist, und passt niemals einen Betrag von sich aus an."
+        "body": "Miete, ein Abonnement, ein Gehalt — Geld, das sich nach einem Zeitplan bewegt, kann einmal geschrieben werden und sich wiederholen.\n\n---\n\n## Was eine Wiederholung enthält\n\nEine vollständige Transaktion — Betrag, Konto, Kategorie, Zahlungsempfänger, Notiz — und ein Rhythmus: täglich, wöchentlich, monatlich oder jährlich, ab einem Datum Ihrer Wahl.\n\n## Wann sie ausgeführt wird\n\nDie App prüft dies bei jedem Start, und ein Hintergrundprozess prüft es, während sie geschlossen ist. Jeder fällig gewordene Lauf seit der letzten Prüfung wird erstellt, sodass ein Telefon, das eine Woche lang ausgeschaltet war, die Einträge nachholt, anstatt sie zu verlieren.\n\n## Erinnerungen\n\nJede wiederkehrende Zahlung, die Sie manuell buchen, hat ihre eigene Erinnerung: standardmäßig einen Tag vor Fälligkeit um 12:00. In ihrem Editor legen Sie fest, wie viele Tage vorher und um welche Uhrzeit, oder schalten die Erinnerung aus. Eine Zahlung, die automatisch gebucht wird, braucht keine Erinnerung und bekommt keine.\n\n## Sie anhalten\n\nEine Wiederholung kann angehalten oder gelöscht werden, ohne dass dies die bereits erstellten Transaktionen berührt. Sie sind jetzt gewöhnliche Zeilen.\n\n> Es wird nichts erraten. Eine Wiederholung erstellt genau das, was Sie hineingeschrieben haben, an dem Tag, an dem sie fällig ist, und passt niemals einen Betrag von sich aus an."
       },
       "widget": {
         "title": "Das Widget und der Komposer",
@@ -1032,7 +1005,7 @@
       "writing": {
         "title": "Eine Buchung erfassen",
         "summary": "Das Plus, vier Felder, der Rest nach Bedarf.",
-        "body": "Das **Plus** am Fuß der Buchungsliste öffnet das Formular. Pflicht ist darin nur der Betrag.\n\n---\n\n## Die vier Felder, auf die es ankommt\n\n1. **Der Betrag.** Die Tastatur ist ein Rechner: schreibe `12+8`, `340/2`, `(50+30)*0.9`, und sie kommt zur Zahl. Das Vorzeichen setzt die Taste **−/+** im Feld, nicht ein getipptes Minus.\n2. **Die Art.** Ausgabe, Einnahme oder Umbuchung, oben. Eine Umbuchung fragt nach dem zweiten Konto und, wenn die Währungen sich unterscheiden, danach, was tatsächlich ankam.\n3. **Das Konto.** Woher das Geld ging. Es bleibt auf dem zuletzt benutzten.\n4. **Die Kategorie.** Was es war. Auswertungen stehen allein darauf.\n\n## Was bereitliegt, wenn du es brauchst\n\n- **Position** — was du gekauft hast, in deinen Worten. Schreibe eine, die du schon benutzt hast, und der Rest füllt sich wie beim letzten Mal.\n- **Empfänger** — an wen gezahlt wurde.\n- **Schlagwörter** — alles, wonach du später filtern willst.\n- **Ein Foto** — die Büroklammer heftet den Beleg an.\n- **Aufteilung** — teilt den Betrag in Teile, jeder mit eigener Kategorie und eigenem Konto.\n\n## Schnellere Wege hinein\n\nDas Widget auf dem Startbildschirm öffnet dasselbe Formular. Unter dem Formular liegt ein Feld mit Mikrofon: sage oder tippe *Kaffee 45 mit Karte*, und der Assistent füllt die Felder, du prüfst sie.\n\n> Eine Buchung zu ändern ist derselbe Bildschirm. Nichts Geschriebenes geht verloren, weil du sie noch einmal öffnest."
+        "body": "Das **Plus** unten in der Buchungsliste öffnet das Formular. Nichts darauf ist Pflicht außer einem Betrag.\n\n---\n\n## Die vier, auf die es ankommt\n\n1. **Der Betrag.** Die Tastatur ist ein Rechner: Tippe `12+8`, `340/2`, `(50+30)*0.9`, und sie landet bei der Zahl. Das Vorzeichen setzt die Taste **−/+** im Feld, nicht ein getipptes Minus.\n2. **Die Art.** Ausgabe, Einnahme oder Umbuchung, oben quer. Eine Umbuchung fragt nach einem zweiten Konto und, wenn die Währungen abweichen, nach dem, was wirklich angekommen ist.\n3. **Das Konto.** Wo sich das Geld bewegt hat. Es bleibt beim zuletzt benutzten.\n4. **Die Kategorie.** Was es war. Berichte bauen darauf und auf nichts anderem.\n\n## Was da ist, wenn du es brauchst\n\n- **Artikel** — was du gekauft hast, in deinen eigenen Worten. Nach zwei Buchstaben wird jeder passende Artikel angeboten, den du schon einmal geschrieben hast. Wählst du einen, übernimmt die Buchung Art und Vorzeichen vom letzten Mal; Betrag und Währung stammen ebenfalls von dort, Konto und Kategorie sind die, die du mit ihm am häufigsten benutzt hast. Was davon übernommen wird, legst du unter **Einstellungen › Transaktionen › Beim Wählen eines Postens ausfüllen** fest.\n- **Empfänger** — wer bezahlt wurde.\n- **Schlagwörter** — alles, wonach du später filtern willst.\n- **Ein Foto** — die Büroklammer hängt einen Beleg an.\n- **Aufteilen** — teilt den Betrag in Teile, jeder mit eigener Kategorie und eigenem Konto.\n\n## Was übernommen wird\n\nDie Schalter unter **Einstellungen › Transaktionen › Beim Wählen eines Postens ausfüllen** wirken an zwei Stellen: wenn du einen Artikel aus den Vorschlägen wählst, und wenn **Mit der letzten Transaktion beginnen** an ist und ein neues Formular schon mit der letzten Transaktion aufgeht. Jeder Schalter steht für ein Feld; ein Feld mit ausgeschaltetem Schalter bleibt, wie es war.\n\nDer Assistent hört nur auf zwei davon, Konto und Kategorie, und nur, wenn auch **Mit der letzten Transaktion beginnen** an ist: Was er deinen Worten nicht entnehmen konnte, kommt aus der letzten Transaktion. Tags und den Rest füllt der Assistent so nie aus.\n\n## Schnellere Wege hinein\n\nDas Widget auf dem Startbildschirm öffnet dasselbe Formular. Unter dem Formular gibt es ein Eingabefeld mit Mikrofon: Sag oder tippe *Kaffee 45 mit Karte*, und der Assistent füllt die Felder zum Prüfen aus.\n\n> Eine Buchung bearbeiten ist derselbe Bildschirm. Nichts Geschriebenes geht verloren, wenn du sie erneut öffnest."
       },
       "accounts": {
         "title": "Ein Konto anlegen",
@@ -1045,23 +1018,28 @@
         "body": "Kategorien sind das Einzige, worauf Auswertungen aufbauen, also lohnen sich zehn Minuten dafür.\n\n---\n\n## Ein Baum, keine Liste\n\nEine Kategorie kann unter einer anderen stehen: *Essen › Lebensmittel*, *Essen › Restaurant*. Die Auswertung liest Elternteil und Kind, also lässt sich Essen als eine Zahl oder in Teilen lesen.\n\n## Ausgabe oder Einnahme\n\nJede Kategorie ist das eine oder das andere, und das ändert sich nie. Eine Erstattung ist keine Einnahmekategorie — es ist Geld, das in eine Ausgabekategorie zurückkam, und das Vorzeichen sagt es.\n\n## Die Liste klein halten\n\nEine Kategorie, nach der du nie gefiltert hast, kostet dich bei jeder Buchung einen Tipp. Fange mit zehn an. Teile erst, wenn eine Zahl in der Auswertung zu grob für eine Frage ist, die du wirklich gestellt hast.\n\n## Symbol und Farbe\n\nBeides freiwillig. Eine Kategorie ohne beides wird aus ihrem Namen gezeichnet, jedes Mal in derselben Farbe, damit die Liste so oder so lesbar bleibt.\n\n> Eine gelöschte Kategorie lässt ihre Buchungen stehen, nur ohne Kategorie. Nichts geht verloren, und in der nächsten Auswertung erscheinen sie als nicht zugeordnet."
       },
       "tags": {
-        "title": "Schlagwörter, Empfänger und Positionen",
-        "summary": "Drei Listen, die sich beim Schreiben von selbst füllen.",
-        "body": "Drei Felder des Formulars führen eigene Listen, und alle drei wachsen dadurch, dass sie benutzt werden.\n\n---\n\n## Empfänger\n\nDer Laden oder die Person. Einmal geschrieben, danach vorgeschlagen. Der Bildschirm **Payees** zeigt, was dich jeder gekostet hat, und benennt einen überall auf einmal um.\n\n## Schlagwörter\n\nAlles, was eine Kategorie nicht beantwortet: ein Urlaub, ein Umbau, eine Person, mit der du Kosten teilst. Eine Buchung trägt mehrere. Der Bildschirm **Tags** zählt, wie oft jedes benutzt wird, und ein Filter findet sie.\n\n## Positionen\n\nWas du tatsächlich gekauft hast. Schreibe eine, die du schon benutzt hast, und der Rest der Buchung füllt sich vom letzten Mal — Betrag, Konto, Kategorie und Empfänger. Deshalb lohnt sich die Position.\n\n---\n\n> Keines der drei ist Pflicht. Sie sind da, damit die vierte Buchung derselben Art zwei Tipper kostet statt sechs."
+        "title": "Artikel und Schlagwörter",
+        "summary": "Zwei Listen, die sich beim Schreiben selbst füllen.",
+        "body": "Zwei Felder des Formulars führen eigene Listen, und beide wachsen durch Gebrauch.\n\n---\n\n## Artikel\n\nWas gekauft wurde. Fang an, einen schon benutzten zu tippen, und er wird angeboten; wählst du ihn, füllt sich der Rest der Buchung selbst — der Betrag vom letzten Mal, Konto und Kategorie, die du mit ihm am häufigsten benutzt hast. Genau darum lohnt sich ein Artikel.\n\nDer Bildschirm **Artikel** zeigt sie alle, wie oft jeder gekauft wurde, und lässt dich einem einen üblichen Preis und eine übliche Kategorie geben.\n\n## Schlagwörter\n\nAlles, was eine Kategorie nicht beantwortet: ein Urlaub, eine Renovierung, jemand, mit dem du Kosten teilst. Eine Buchung darf mehrere tragen, und jedes Schlagwort behält seine Farbe. Der Bildschirm **Schlagwörter** zählt, wie oft jedes benutzt wird, und ein Filter findet sie.\n\n---\n\n> Keins von beiden ist Pflicht. Sie sind dafür da, dass die vierte Buchung einer Sorte zwei Tipps statt sechs braucht."
       },
       "appearance": {
         "title": "Das Aussehen einstellen",
         "summary": "Thema, Akzent, Sättigung, Fläche und Farben, die lesbar bleiben.",
-        "body": "Alles zum Aussehen liegt unter **Appearance**, und jede Änderung ist sofort in der Vorschau über den Reglern zu sehen.\n\n---\n\n## Thema\n\nHell, dunkel oder was das Telefon tut. Alle drei sind vollständig gezeichnet — dunkel ist kein Filter über hell.\n\n## Akzent\n\nVierzehn Farben oder dein eigener Farbton aus dem Rad. Der Akzent entscheidet über Schaltflächen, Marken und den Unterton der Flächen.\n\n## Sättigung und Fläche\n\n- **Sättigung** — kräftig, normal oder gedämpft: wie laut die Farben sind.\n- **Fläche** — getönt folgt dem Akzentton, monochrom behält Schwarz und Grau und lässt Farbe nur dort, wo sie etwas bedeutet: Beträge und Bedienelemente.\n\n## Farbsehen\n\nDeuteranopie, Protanopie, Tritanopie und Achromatopsie ersetzen die Farben für Einnahme, Ausgabe und Umbuchung durch einen Satz, der unterscheidbar bleibt. Achromatopsie nimmt die Farbe auch aus den Flächen.\n\n## Textgröße\n\nFolgt der Größe aus den Bedienungshilfen von Android oder wird hier eigens gesetzt.\n\n> Auch die unteren Reiter sind einstellbar: welche fünf Bildschirme dort stehen, ist deine Wahl."
+        "body": "Alles am Aussehen liegt unter **Erscheinungsbild**, und jede Änderung ist in der Vorschau über den Reglern zu sehen.\n\n---\n\n## Design\n\nHell, dunkel oder wie das Telefon gerade eingestellt ist. Alle drei sind vollständig gezeichnet — dunkel ist kein Filter über hell.\n\n## Akzent\n\nVierzehn Farben oder dein eigener Farbton vom Rad. Der Akzent bestimmt Schaltflächen, Markierungen und die Tönung der Flächen.\n\n## Sättigung und Flächen\n\n- **Sättigung** — kräftig, normal oder gedämpft, je nachdem, wie laut die Farben sein sollen.\n- **Flächen** — getönt folgt dem Akzentton, monochrom bleibt bei Schwarz und Grau und lässt Farbe nur dort, wo sie etwas bedeutet: bei Beträgen und Bedienelementen.\n\n## Farbsehen\n\nDeuteranopie, Protanopie, Tritanopie und Achromatopsie ersetzen die Farben für Einnahmen, Ausgaben und Umbuchungen jeweils durch einen Satz, der unterscheidbar bleibt. Achromatopsie nimmt den Flächen die Farbe ganz.\n\n## Textgröße\n\nFolgt der Größe aus Androids Bedienungshilfen oder wird hier eigenständig gesetzt.\n\n## Die Bildschirme, die du behältst\n\nDie App beginnt mit **Buchungen** allein. Mit nur einem Bildschirm gibt es keine Reiterleiste, und der Bildschirm heißt einfach Buchungen. Unter **Reiter** kannst du Kalender, Budgets, Berichte und wiederkehrende Zahlungen hinzufügen — bis zu fünf Bildschirme, in der Reihenfolge, in die du sie ziehst. Buchungen bleibt immer. Ab zwei erscheint die Leiste, und der Bildschirm heißt Übersicht.\n\n> Auch die Berichte werden hier geordnet: **Berichtsbereiche** legt fest, welche davon die Leiste hält und in welcher Reihenfolge."
+      },
+      "sheets": {
+        "title": "Blätter und Rückfragen",
+        "summary": "Fenster kommen von unten, und ein riskanter Schritt fragt einmal nach.",
+        "body": "Auswahlen, Auswahllisten und kleine Formulare übernehmen nicht den Bildschirm. Sie steigen als Blatt von unten auf, und der Bildschirm dahinter bleibt, wo er war.\n\n---\n\n## Blätter\n\nEin Blatt gleitet vom unteren Rand herauf, mit einem kleinen Griff oben. Zum Schließen wischst du es nach unten.\n\n## Rückfragen\n\nAlles, was sich nicht zurücknehmen lässt — Löschen, ein Backup wiederherstellen, deine Daten löschen — fragt einmal: **Möchtest du das wirklich tun?**, mit **Abbrechen** und **Bestätigen**. Brich ab oder wisch das Blatt weg, und es passiert nichts.\n\n## Mit eingeschalteter App-Sperre\n\n**Aus einer Sicherung wiederherstellen** und **Alle Daten löschen** fragen statt einer einfachen Bestätigung nach der PIN, damit ein entsperrt liegen gelassenes Telefon nicht von irgendwem geleert werden kann.\n\n> Eine Frage, einmal. Nach dem Bestätigen gibt es keinen zweiten Schritt zum Durchklicken."
       },
       "security": {
         "title": "Alles abschließen",
-        "summary": "PIN, Biometrie, ein Tresor für Schlüssel und versiegelte Kopien.",
-        "body": "Sicherheit ist ein Bildschirm, und er hält vier verschiedene Dinge.\n\n---\n\n## Die App-Sperre\n\nEine PIN und, wenn du willst, die Biometrie des Telefons. Wird beim Öffnen verlangt. Sie hält den ab, der dein entsperrtes Telefon in der Hand hält.\n\n## Die Widget-Sperre\n\nEine Buchung vom Startbildschirm kann zuerst die PIN verlangen. Vor einer App-Sperre lässt sie sich nicht einschalten, denn es gäbe nichts zu fragen.\n\n## Der Tresor\n\nAPI-Schlüssel und Bank-Token liegen nicht in der Datenbank. Sie liegen im gesicherten Speicher des Telefons, und die App sagt klar, wenn sie verschlossen sind, statt anders zu scheitern.\n\n## Versiegelte Kopien\n\nEin eigenes Sicherungspasswort, nicht die PIN, verschlüsselt jede Kopie, bevor sie die App verlässt. Sechs Ziffern reichen für ein Telefon in der Tasche; eine Datei in einer Cloud braucht ein echtes Passwort.\n\n---\n\n> Es gibt kein Konto und keinen Server. Nichts hier schützt Daten vor uns, weil wir sie nie haben — es schützt ein Telefon und die Dateien, die es schreibt."
+        "summary": "PIN, Biometrie, sicherer Speicher für Schlüssel und versiegelte Kopien.",
+        "body": "Sicherheit ist ein Bildschirm, und er hält vier getrennte Dinge.\n\n---\n\n## Die App-Sperre\n\nEine PIN und, wenn du willst, die Biometrie des Telefons. Abgefragt beim Öffnen der App. Sie hält die Person, die dein entsperrtes Telefon hält, davon ab, dein Kassenbuch zu lesen.\n\n## Die Widget-Sperre\n\nEine Buchung vom Startbildschirm aus kann zuerst die PIN verlangen. Sie lässt sich nicht einschalten, bevor es eine App-Sperre gibt, denn es gäbe nichts abzufragen.\n\n## Die Schlüssel\n\nAPI-Schlüssel und Bank-Tokens liegen nicht in der Datenbank. Sie liegen im sicheren Speicher des Telefons und werden erst in dem Moment gelesen, in dem sie gebraucht werden.\n\n## Verschlüsselte Backups\n\nEin eigenes Backup-Passwort, getrennt von der PIN, verschlüsselt jedes Backup, das die App anlegt, auch die Kopien in deinem Ordner. Sechs Ziffern reichen für ein Telefon in der Tasche; eine Datei in einem Cloud-Ordner braucht ein echtes Passwort.\n\n---\n\n> Es gibt kein Konto und keinen Server. Nichts hier schützt Daten vor uns, denn wir haben sie nie — es schützt ein Telefon und die Dateien, die es schreibt."
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Neuer Artikel",
     "edit": "Artikel bearbeiten",
     "name": "Name",
@@ -1080,7 +1058,8 @@
     "orderLeast": "Seltenste",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Mindestens so viele"
+    "atLeast": "Mindestens so viele",
+    "sort": "Sortierung"
   },
   "recurring": {
     "new": "Neuer Zeitplan",
@@ -1091,6 +1070,7 @@
     "interval": "Alle",
     "autoPost": "Automatisch buchen",
     "autoPostHint": "Die Buchung am Fälligkeitstag ohne Nachfrage schreiben.",
+    "reminder": "Erinnerung",
     "skip": "Nächste überspringen",
     "runNow": "Fällige jetzt ausführen",
     "finished": "Beendet",
@@ -1107,32 +1087,6 @@
     "posted_one": "{{count}} Buchung geschrieben",
     "posted_other": "{{count}} Buchungen geschrieben"
   },
-  "cloud": {
-    "connect": "Verbinden",
-    "backup": "Sicherung",
-    "fieldToken": "Zugriffstoken",
-    "hintDropbox": "Ein Token, das Sie sich selbst in der Dropbox App Console erstellen. Es erreicht nur den eigenen Ordner.",
-    "hintDrive": "Ein Zugriffstoken, das du dir selbst erzeugst. Es erreicht nur den Ordner, den Drive für diese App führt.",
-    "services": "Wo es liegen soll",
-    "chooseService": "Dienst wählen",
-    "linked": "Verbunden mit {{name}}",
-    "notLinked": "Nicht verbunden",
-    "uploadNow": "Neueste Kopie hochladen",
-    "uploading": "Wird hochgeladen …",
-    "uploaded": "{{name}} hochgeladen",
-    "uploadNothing": "Es gibt noch keine Kopie zum Hochladen",
-    "uploadOff": "Es ist kein Dienst verbunden",
-    "autoUpload": "Jede Kopie hochladen",
-    "autoUploadHint": "Jede automatische Kopie geht raus, sobald sie entstanden ist.",
-    "lastUpload": "Zuletzt {{when}}",
-    "neverUploaded": "Noch nichts hochgeladen",
-    "errorCredentials": "Der Dienst hat diese Angaben abgelehnt",
-    "errorNetwork": "Der Dienst war nicht erreichbar",
-    "errorRateLimited": "Der Dienst bittet um eine Pause",
-    "errorMalformed": "Der Dienst hat etwas Unlesbares geantwortet",
-    "errorUnsupported": "Das kann dieser Dienst noch nicht",
-    "hintOnedrive": "Füge ein OneDrive-Zugriffstoken ein."
-  },
   "apiKeys": {
     "banking": "Banking",
     "ai": "KI-Anbieter",
@@ -1145,14 +1099,12 @@
     "fiatHint": "Währungskurse.",
     "cryptoHint": "Kryptokurse.",
     "check": "Prüfen",
+    "keyPlaceholder": "Schlüssel einfügen",
     "keyValid": "Der Schlüssel funktioniert",
     "keyInvalid": "Der Schlüssel wurde abgelehnt",
     "keyUnknown": "Konnte nicht geprüft werden",
     "currencies": "Währungen",
     "aiShort": "KI",
-    "about": "Wie das funktioniert",
-    "aboutBody": "Die Schlüssel liegen verschlüsselt. Dein Passwort öffnet sie für die gewählte Zahl an Tagen, danach schließen sie sich von selbst. Löschen geht ohne Passwort — mit Absicht, denn ist das Telefon weg, muss es schnell gehen.",
-    "days": "Tage",
     "attempts": "Versuche",
     "eraseAfter": "Nach Fehlversuchen löschen"
   },
@@ -1165,27 +1117,22 @@
     "budgetOver": "Budget überschritten",
     "budgetOverHint": "Wenn ein Budget sein Limit überschreitet.",
     "recurringDue": "Wiederkehrende Zahlung fällig",
-    "recurringDueHint": "Einen halben Tag vor einer manuell zu buchenden Zahlung.",
+    "recurringDueHint": "Jede manuell gebuchte Zahlung hat ihre eigene Erinnerung – einen Tag vorher um 12:00, sofern in ihrem Editor nichts anderes eingestellt ist.",
     "recurringDueBody": "{{name}} ist fällig",
-    "vaultExpiry": "Schlüsselspeicher schließt",
-    "vaultExpiryHint": "Bevor der Speicher den Schlüssel verwirft und das Passwort erneut abfragt.",
     "draftsWaiting": "Entwürfe warten",
     "draftsWaitingHint": "Einige Einträge sind noch Entwürfe.",
-    "draftsBody": "Vervollständigen Sie die wartenden Entwürfe.",
+    "draftsCount_one": "{{count}} Entwurf wartet darauf, ausgefüllt zu werden.",
+    "draftsCount_other": "{{count}} Entwürfe warten darauf, ausgefüllt zu werden.",
     "systemHint": "Von Android gesendet, erscheint auch bei geschlossener App.",
     "inAppHint": "Wird als Toast-Meldung bei geöffneter App angezeigt.",
     "permission": "Mitteilungen sind in Android aus.",
-    "scheduleTitle": "Zeitplan",
-    "everyDays": "Alle N Tage",
     "atTime": "Um",
     "daysBefore": "Tage vorher",
     "allow": "Erlauben",
-    "bankWrote": "Von der Bank",
-    "bankWroteHint": "Wenn eine Synchronisierung neue Vorgänge bringt.",
     "channelLimits": "Limits",
     "channelLimitsHint": "Ein Budget, das Sie bereits überschritten haben.",
     "channelReminders": "Erinnerungen",
-    "channelRemindersHint": "Fällige Zahlungen, Entwürfe, ein Tresor vor dem Schließen.",
+    "channelRemindersHint": "Fällige Zahlungen, wartende Entwürfe.",
     "channelSync": "Synchronisierung",
     "channelSyncHint": "Was eine Bank selbst ins Buch geschrieben hat.",
     "confirmations": "Bestätigungen in der App zeigen",
@@ -1207,7 +1154,7 @@
     "custom": "Eigene",
     "clearAll": "Alle Benachrichtigungen löschen",
     "cleared": "Benachrichtigungen gelöscht",
-    "autoDraft": "Entwurf selbst anlegen",
+    "autoDraft": "Aus Benachrichtigungen — Entwürfe selbst anlegen",
     "autoDraftHint": "Eine Meldung aus einer verknüpften App wird zum Buchungsentwurf."
   },
   "cashFlow": {

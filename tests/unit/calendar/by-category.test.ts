@@ -20,7 +20,7 @@ const row = (overrides: Partial<CategoryRow>): CategoryRow => ({
   categoryIcon: 'ShoppingCart',
   categoryColor: '#ff0000',
   accountName: 'Cash',
-  payeeName: null,
+  itemsLine: null,
   note: null,
   tagNames: [],
   ...overrides,

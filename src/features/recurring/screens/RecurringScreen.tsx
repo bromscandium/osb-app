@@ -1,5 +1,5 @@
 import { useLiveQuery } from '@/lib/db/live';
-import { HelpButton } from '@/features/help/components/HelpButton';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -10,8 +10,8 @@ import { useFormattingStore } from '@/store/formatting';
 import { useToast } from '@/components/overlays/Toast';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
-import { tabTitleKey } from '@/config/tab-config';
+import { FolderBar } from '@/components/navigation/FolderBar';
+import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -44,9 +44,14 @@ const emptyDraft = (): RecurrenceDraft => ({
   interval: '1',
   autoPost: true,
   startsOn: defaultStart(),
+  remindOn: true,
+  remindDays: '1',
+  remindHour: 12,
+  remindMinute: 0,
 });
 
 const RecurringScreen = () => {
+  const bottomSpace = useBottomSpace() ?? 0;
   const { t, i18n } = useTranslation();
   const toast = useToast();
 
@@ -67,14 +72,22 @@ const RecurringScreen = () => {
   const editor = useClosable<RecurrenceDraft>();
   const draft = editor.shown;
 
+  useFolderChrome(null);
+
   return (
-    <Screen
-      padded={false}
-      edges={{ bottom: false }}
-      leading={<DrawerButton label={t('common.menu')} />}
-      title={t(tabTitleKey('recurring'))}
-      action={<HelpButton section="rhythm" />}
-    >
+    <Screen padded={false} edges={{ top: false, bottom: false }}>
+      <FolderBar>
+        <SearchBar
+          inline
+          value={query}
+          placeholder={t('common.search')}
+          clearLabel={t('common.close')}
+          createLabel={t('recurring.new')}
+          onChange={setQuery}
+          onCreate={() => editor.open(emptyDraft())}
+        />
+      </FolderBar>
+
       {rows.length === 0 ? (
         <EmptyState
           icon="Repeat"
@@ -84,6 +97,7 @@ const RecurringScreen = () => {
       ) : (
         <ScreenList
           data={rows}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => {
             const template = item.template as RecurrenceTemplate;
@@ -104,6 +118,10 @@ const RecurringScreen = () => {
                     interval: String(item.interval),
                     autoPost: Boolean(item.autoPost),
                     startsOn: item.startsOn,
+                    remindOn: item.remindOn,
+                    remindDays: String(item.remindDays),
+                    remindHour: item.remindHour,
+                    remindMinute: item.remindMinute,
                   })
                 }
                 className="border-b border-border py-3 active:opacity-70"
@@ -162,15 +180,6 @@ const RecurringScreen = () => {
           }}
         />
       )}
-
-      <SearchBar
-        value={query}
-        placeholder={t('common.search')}
-        clearLabel={t('common.close')}
-        createLabel={t('recurring.new')}
-        onChange={setQuery}
-        onCreate={() => editor.open(emptyDraft())}
-      />
 
       {draft ? (
         <RecurrenceEditor

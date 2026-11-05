@@ -37,7 +37,7 @@ export interface Prefill {
   amount: string;
   currency: string | null;
   note: string;
-  payeeName: string;
+  itemsLine: string;
   occurredAt: string | null;
   accountId: string | null;
   counterAccountId: string | null;
@@ -110,7 +110,7 @@ export const readPrefill = (params: PrefillParams): Prefill => {
     amount: figure(params.amount),
     currency: /^[A-Z]{3}$/.test(currency) ? currency : null,
     note: one(params.note),
-    payeeName: one(params.payee),
+    itemsLine: one(params.payee),
     occurredAt: occurredAt ? normaliseToIso(occurredAt) : null,
     accountId: named(params.accountId),
     counterAccountId: named(params.counterAccountId),

@@ -25,6 +25,63 @@ interface Props {
   locale: string;
 }
 
+const BLANK: PartFace = {
+  accountCurrency: null,
+  rate: 1,
+  categoryName: null,
+  categoryIcon: null,
+  categoryColor: null,
+  accountName: null,
+};
+
+const signedAmount = (part: EntryPart, face: PartFace) =>
+  microsFromRaw(
+    (part.income ? 1 : -1) * Number(toMicros(part.amount * face.rate)),
+  );
+
+interface PartProps {
+  part: EntryPart;
+  face: PartFace;
+  currency: string;
+  locale: string;
+}
+
+const DraftPart = ({ part, face, currency, locale }: PartProps) => {
+  const { t } = useTranslation();
+
+  return (
+    <View className="flex-row items-center gap-3">
+      <EntityBadge
+        name={face.categoryName ?? t('transactions.category')}
+        icon={asIconName(face.categoryIcon)}
+        color={face.categoryColor}
+        fallback="Shapes"
+        size={26}
+      />
+
+      <View className="flex-1">
+        <Text numberOfLines={1}>
+          {face.categoryName ?? t('transactions.selectCategory')}
+        </Text>
+
+        {face.accountName ? (
+          <Text variant="caption" numberOfLines={1}>
+            {face.accountName}
+          </Text>
+        ) : null}
+      </View>
+
+      <Text tone={part.income ? 'income' : 'expense'}>
+        {formatMoney(
+          signedAmount(part, face),
+          face.accountCurrency ?? currency,
+          { locale },
+        )}
+      </Text>
+    </View>
+  );
+};
+
 export const DraftParts = ({
   parts,
   faces,
@@ -37,47 +94,15 @@ export const DraftParts = ({
 
   return (
     <View className="gap-2 rounded-lg border border-border p-3">
-      {parts.map((part, at) => {
-        const face = faces[at];
-
-        return (
-          <View
-            key={`${at}-${part.amount}`}
-            className="flex-row items-center gap-3"
-          >
-            <EntityBadge
-              name={face?.categoryName ?? t('transactions.category')}
-              icon={asIconName(face?.categoryIcon ?? null)}
-              color={face?.categoryColor ?? null}
-              fallback="Shapes"
-              size={26}
-            />
-
-            <View className="flex-1">
-              <Text numberOfLines={1}>
-                {face?.categoryName ?? t('transactions.selectCategory')}
-              </Text>
-
-              {face?.accountName ? (
-                <Text variant="caption" numberOfLines={1}>
-                  {face.accountName}
-                </Text>
-              ) : null}
-            </View>
-
-            <Text tone={part.income ? 'income' : 'expense'}>
-              {formatMoney(
-                microsFromRaw(
-                  (part.income ? 1 : -1) *
-                    Number(toMicros(part.amount * (face?.rate ?? 1))),
-                ),
-                face?.accountCurrency ?? currency,
-                { locale },
-              )}
-            </Text>
-          </View>
-        );
-      })}
+      {parts.map((part, at) => (
+        <DraftPart
+          key={`${at}-${part.amount}`}
+          part={part}
+          face={faces[at] ?? BLANK}
+          currency={currency}
+          locale={locale}
+        />
+      ))}
 
       {left === 0 ? null : (
         <Text variant="caption" tone="destructive">

@@ -49,7 +49,7 @@ describe('matchesQuery', () => {
   it('does not fall over on null fields', () => {
     expect(
       matchesQuery(
-        row({ payeeName: null, categoryName: null, note: null }),
+        row({ itemsLine: null, categoryName: null, note: null }),
         'mono',
       ),
     ).toBe(true);
@@ -98,11 +98,20 @@ describe('matchesFilter', () => {
     ).toBe(false);
   });
 
-  it('filters by tag', () => {
+  it('filters by tag when the row knows which tags it carries', () => {
     expect(
-      matchesFilter(row({ tagNames: ['work'] }), { ...base, tagIds: ['work'] }),
+      matchesFilter(row({ tagIds: ['tag-work'] }), {
+        ...base,
+        tagIds: ['tag-work'],
+      }),
     ).toBe(true);
-    expect(matchesFilter(row(), { ...base, tagIds: ['work'] })).toBe(false);
+    expect(
+      matchesFilter(row({ tagIds: [] }), { ...base, tagIds: ['tag-work'] }),
+    ).toBe(false);
+  });
+
+  it('leaves a row alone when it carries no tag of its own', () => {
+    expect(matchesFilter(row(), { ...base, tagIds: ['tag-work'] })).toBe(true);
   });
 
   it('filters by a custom date range, inclusive of the bounds', () => {
@@ -171,20 +180,12 @@ describe('applyFilter', () => {
     ]);
   });
 
-  it('sorts by date ascending', () => {
-    expect(
-      applyFilter(rows, { ...emptyFilter(), sortDirection: 'asc' }).map(
-        (r) => r.id,
-      ),
-    ).toEqual(['a', 'c', 'b']);
-  });
-
-  it('sorts by amount, remembering expenses are negative', () => {
-    expect(
-      applyFilter(rows, { ...emptyFilter(), sortField: 'amount' }).map(
-        (r) => r.id,
-      ),
-    ).toEqual(['a', 'c', 'b']);
+  it('puts the newest first, with nothing to choose', () => {
+    expect(applyFilter(rows, emptyFilter()).map((r) => r.id)).toEqual([
+      'b',
+      'c',
+      'a',
+    ]);
   });
 
   it('does not mutate the input', () => {

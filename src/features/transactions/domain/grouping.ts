@@ -15,7 +15,7 @@ export interface TransactionRow {
   categoryName: string | null;
   categoryIcon?: string | null;
   categoryColor?: string | null;
-  payeeName: string | null;
+  itemsLine: string | null;
 }
 
 export interface DaySection<Row extends TransactionRow = TransactionRow> {
@@ -50,10 +50,24 @@ export const groupByDay = <Row extends TransactionRow>(
       key,
       date: key,
       total: totalInBase(
-        data.filter((row) => row.type !== 'opening'),
+        data.filter((row) => row.type !== 'opening' && row.type !== 'transfer'),
         baseCurrency,
       ),
       count: data.length,
       data: [...data].sort(byNewestFirst),
     }));
+};
+
+export const dayHeading = (locale: string) => {
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short' });
+  const date = new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'long',
+  });
+
+  return (day: string): string => {
+    const at = new Date(`${day}T00:00:00`);
+
+    return `${weekday.format(at)}, ${date.format(at)}`;
+  };
 };

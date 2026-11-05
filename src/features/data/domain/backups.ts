@@ -3,7 +3,7 @@ import { zipSync } from 'fflate';
 
 import { attachmentDirectory } from '@/features/attachments/domain/store';
 import { isPhoto } from '@/features/attachments/domain/names';
-import { DATABASE_NAME } from '@/lib/db';
+import { snapshotLedger } from '@/lib/db';
 import { nowIso } from '@/lib/time';
 import {
   backupFolderName,
@@ -18,7 +18,8 @@ import {
   sealedName,
   sealWithPassword,
 } from './backup-crypto';
-import { sqliteDirectory } from './staging';
+import { mirrorIntoFolder } from './destination';
+import { unpackPhotos } from './restore-file';
 
 export const BACKUP_FOLDER = 'backups';
 
@@ -108,8 +109,15 @@ export const createBackup = async (
   };
 
   try {
-    const ledger = new File(sqliteDirectory(), DATABASE_NAME);
-    write(LEDGER_FILE, await ledger.bytes());
+    const snapshot = new File(Paths.cache, `osb-snapshot-${Date.now()}.db`);
+    if (snapshot.exists) snapshot.delete();
+
+    try {
+      await snapshotLedger(snapshot.uri);
+      write(LEDGER_FILE, await snapshot.bytes());
+    } finally {
+      if (snapshot.exists) snapshot.delete();
+    }
 
     const photos = await photoArchive();
     if (photos) write(PHOTOS_FILE, photos);
@@ -119,6 +127,8 @@ export const createBackup = async (
   }
 
   pruneBackups(KEEP);
+
+  await mirrorIntoFolder(filesIn(folder), folder.name).catch(() => undefined);
 
   return entryFor(folder);
 };
@@ -156,8 +166,6 @@ export const restorePhotos = async (
   entry: BackupEntry,
   password: string | null,
 ): Promise<void> => {
-  const { unzipSync } = await import('fflate');
-
   const sealed = new File(entry.folder, sealedName(PHOTOS_FILE));
   const plain = new File(entry.folder, PHOTOS_FILE);
 
@@ -171,34 +179,5 @@ export const restorePhotos = async (
 
   if (!archive) return;
 
-  const target = attachmentDirectory();
-
-  for (const [name, bytes] of Object.entries(unzipSync(archive))) {
-    const file = new File(target, name);
-    if (file.exists) file.delete();
-
-    file.create();
-    file.write(bytes);
-  }
-};
-
-export const backupBundle = async (
-  entry: BackupEntry,
-): Promise<File | null> => {
-  const files = filesIn(entry.folder);
-  if (files.length === 0) return null;
-
-  const packed: Record<string, Uint8Array> = {};
-
-  for (const file of files) {
-    packed[file.name] = await file.bytes();
-  }
-
-  const bundle = new File(Paths.cache, `${entry.name}.zip`);
-  if (bundle.exists) bundle.delete();
-
-  bundle.create();
-  bundle.write(zipSync(packed, { level: 6 }));
-
-  return bundle;
+  await unpackPhotos(archive);
 };

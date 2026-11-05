@@ -5,7 +5,7 @@ export const openai: AiVendor = {
   id: 'openai',
   displayName: 'OpenAI',
   keySlot: 'ai.openai',
-  models: ['gpt-5.2-mini', 'gpt-5.2-chat-latest', 'gpt-5.2-nano'],
+  models: ['gpt-5.6-luna'],
 
   ask: async (key, model, request) => {
     const result = await postJson(
@@ -16,7 +16,20 @@ export const openai: AiVendor = {
         max_completion_tokens: request.maxTokens,
         messages: [
           { role: 'system', content: request.system },
-          { role: 'user', content: request.user },
+          {
+            role: 'user',
+            content: request.picture
+              ? [
+                  { type: 'text', text: request.user },
+                  {
+                    type: 'image_url',
+                    image_url: {
+                      url: `data:${request.picture.mime};base64,${request.picture.base64}`,
+                    },
+                  },
+                ]
+              : request.user,
+          },
         ],
       },
     );

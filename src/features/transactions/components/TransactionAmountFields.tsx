@@ -28,7 +28,7 @@ export const TransactionAmountFields = ({
   onCurrencyChange,
   onChange,
 }: Props) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -36,6 +36,7 @@ export const TransactionAmountFields = ({
         <View className="flex-1">
           <AmountField
             label={t('transactions.amount')}
+            quiet
             value={form.amount}
             doneLabel={t('common.done')}
             clearLabel={t('common.clear')}
@@ -55,6 +56,7 @@ export const TransactionAmountFields = ({
         <View className="w-28">
           <PickerField
             label={t('transactions.currency')}
+            quiet
             placeholder={t('transactions.currency')}
             searchPlaceholder={t('common.search')}
             options={currencyOptions}
@@ -63,31 +65,39 @@ export const TransactionAmountFields = ({
           />
         </View>
       </View>
-
-      <View className={cn('flex-row', LAYOUT.inlineGap)}>
-        <View className="flex-1">
-          <CalendarField
-            label={t('transactions.date')}
-            value={form.occurredAt}
-            locale={i18n.language}
-            todayLabel={t('common.today')}
-            closeLabel={t('common.close')}
-            onChange={(value) => onChange('occurredAt', value)}
-          />
-        </View>
-
-        <View className="flex-1">
-          <TimeField
-            label={t('transactions.time')}
-            value={form.occurredAt}
-            locale={i18n.language}
-            nowLabel={t('common.now')}
-            saveLabel={t('common.save')}
-            closeLabel={t('common.close')}
-            onChange={(value) => onChange('occurredAt', value)}
-          />
-        </View>
-      </View>
     </>
+  );
+};
+
+export const TransactionDateFields = ({
+  form,
+  onChange,
+}: Pick<Props, 'form' | 'onChange'>) => {
+  const { t, i18n } = useTranslation();
+
+  return (
+    <View className={cn('flex-row', LAYOUT.inlineGap)}>
+      <View className="flex-1">
+        <CalendarField
+          label={t('transactions.date')}
+          quiet
+          value={form.occurredAt}
+          locale={i18n.language}
+          todayLabel={t('common.today')}
+          onChange={(value) => onChange('occurredAt', value)}
+        />
+      </View>
+
+      <View className="flex-1">
+        <TimeField
+          label={t('transactions.time')}
+          quiet
+          value={form.occurredAt}
+          locale={i18n.language}
+          nowLabel={t('common.now')}
+          onChange={(value) => onChange('occurredAt', value)}
+        />
+      </View>
+    </View>
   );
 };

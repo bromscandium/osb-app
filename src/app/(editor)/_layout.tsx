@@ -1,17 +1,13 @@
-import { Stack } from 'expo-router';
+import Stack from 'expo-router/js-stack';
 
 import { SCREEN_GESTURE } from '@/config/navigation';
-import { useTheme } from '@/lib/theme';
 
 const EditorLayout = () => {
-  const palette = useTheme();
-
   return (
     <Stack
       screenOptions={{
         headerShown: false,
         ...SCREEN_GESTURE,
-        contentStyle: { backgroundColor: palette.background },
       }}
     />
   );

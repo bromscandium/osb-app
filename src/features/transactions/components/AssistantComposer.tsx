@@ -19,6 +19,7 @@ import { fillGaps } from '@/features/ai/domain/fill-gaps';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { cn } from '@/lib/cn';
 import { useTheme } from '@/lib/theme';
+import { useSquare } from '@/hooks/useSquare';
 
 const TROUBLE_LABELS = {
   refused: 'ai.micRefused',
@@ -47,6 +48,7 @@ export const AssistantComposer = ({
   const { t } = useTranslation();
   const toast = useToast();
   const theme = useTheme();
+  const square = useSquare();
 
   const [said, setSaid] = useState('');
   const [busy, setBusy] = useState(false);
@@ -119,6 +121,7 @@ export const AssistantComposer = ({
         <Input
           value={said}
           multiline
+          style={{ textAlignVertical: 'center' }}
           placeholder={t('ai.ask')}
           onChangeText={setSaid}
           onFocus={onFocus}
@@ -145,8 +148,9 @@ export const AssistantComposer = ({
         accessibilityLabel={t('ai.send')}
         disabled={busy || empty}
         onPress={() => void ask()}
+        style={square(52)}
         className={cn(
-          'h-13 w-13 items-center justify-center rounded-lg active:opacity-70',
+          'items-center justify-center rounded-lg active:opacity-70',
           busy || empty ? 'bg-muted' : 'bg-primary',
         )}
       >

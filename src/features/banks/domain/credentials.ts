@@ -8,9 +8,7 @@ import type { Credentials } from '@/lib/providers/types';
 const slot = (connectionId: string): string => `connection.${connectionId}`;
 
 export type CredentialState =
-  | { kind: 'empty' }
-  | { kind: 'open'; values: Credentials }
-  | { kind: 'locked' };
+  { kind: 'empty' } | { kind: 'open'; values: Credentials };
 
 const parse = (text: string): Credentials => {
   try {
@@ -38,14 +36,12 @@ export const readCredentials = async (
 ): Promise<CredentialState> => {
   const state: KeyState = await readKey(slot(connectionId));
 
-  if (state.kind === 'locked') return { kind: 'locked' };
   if (state.kind !== 'empty')
     return { kind: 'open', values: parse(state.value) };
   if (!providerId) return { kind: 'empty' };
 
   const fallback: KeyState = await readKey(shared(providerId));
 
-  if (fallback.kind === 'locked') return { kind: 'locked' };
   if (fallback.kind === 'empty') return { kind: 'empty' };
 
   return { kind: 'open', values: { token: fallback.value } };
@@ -54,8 +50,7 @@ export const readCredentials = async (
 export const writeCredentials = (
   connectionId: string,
   values: Credentials,
-): Promise<'written' | 'locked'> =>
-  writeApiKey(slot(connectionId), JSON.stringify(values));
+): Promise<void> => writeApiKey(slot(connectionId), JSON.stringify(values));
 
-export const forgetCredentials = (connectionId: string): Promise<unknown> =>
+export const forgetCredentials = (connectionId: string): Promise<void> =>
   writeApiKey(slot(connectionId), '');

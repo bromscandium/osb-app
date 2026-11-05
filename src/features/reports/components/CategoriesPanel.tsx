@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -7,10 +8,8 @@ import { Section } from '@/components/rows/Section';
 import { EmptyState } from '@/components/states/EmptyState';
 import type { CategorySection } from '@/features/calendar/domain/by-category';
 import { AmountBar } from './AmountBar';
-import { CategoryRing } from './CategoryRing';
+import { CategoryStack } from './CategoryStack';
 import { shareOf, widestOf } from '../domain/panels';
-
-const RING_SLICES = 8;
 
 export type CategoryKind = 'expense' | 'income';
 
@@ -32,15 +31,25 @@ export const CategoriesPanel = ({
   onCategory,
 }: Props) => {
   const { t } = useTranslation();
+  const [chosen, setChosen] = useState<string[]>([]);
 
   const entries = sections.find((section) => section.key === kind)?.data ?? [];
-  const widest = widestOf(entries);
+
+  const shown =
+    chosen.length === 0
+      ? entries
+      : entries.filter((entry) => chosen.includes(entry.key));
+
+  const tallest = widestOf(shown);
 
   return (
-    <Stack>
+    <Stack className="flex-1">
       <Segmented
         value={kind}
-        onChange={onKindChange}
+        onChange={(next) => {
+          setChosen([]);
+          onKindChange(next);
+        }}
         options={[
           { value: 'expense' as const, label: t('transactions.type.expense') },
           { value: 'income' as const, label: t('transactions.type.income') },
@@ -48,31 +57,42 @@ export const CategoriesPanel = ({
       />
 
       {entries.length === 0 ? (
-        <EmptyState
-          icon="ChartPie"
-          title={t('reports.empty')}
-          hint={t('reports.emptyHint')}
-        />
+        <View className="flex-1">
+          <EmptyState
+            icon="ChartPie"
+            title={t('reports.empty')}
+            hint={t('reports.emptyHint')}
+          />
+        </View>
       ) : (
         <Section title={t('reports.spendingByCategory')}>
-          <View className="items-center py-2">
-            <CategoryRing
-              data={entries.slice(0, RING_SLICES).map((entry) => ({
+          <View className="pb-2">
+            <CategoryStack
+              data={entries.map((entry) => ({
+                key: entry.key,
                 name: entry.name,
                 color: entry.color,
                 total: Number(entry.total),
               }))}
+              chosen={chosen}
+              onPick={(key) =>
+                setChosen((held) =>
+                  held.includes(key)
+                    ? held.filter((one) => one !== key)
+                    : [...held, key],
+                )
+              }
             />
           </View>
 
-          {entries.map((entry) => (
+          {shown.map((entry) => (
             <AmountBar
               key={entry.key}
               name={entry.name}
               icon={entry.icon}
               color={entry.color}
               amount={entry.total}
-              share={shareOf(entry, widest)}
+              share={shareOf(entry, tallest)}
               currency={baseCurrency}
               locale={locale}
               onPress={() => onCategory(entry.key, kind)}

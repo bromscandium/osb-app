@@ -172,7 +172,7 @@ scale does not describe, and then only inside that component.
 Insets are applied in exactly three places, and nowhere else:
 
 - `components/layout/Screen` — top and bottom of a page
-- the tab bar, in `app/(drawer)/(tabs)/_layout.tsx`
+- the tab bar, in `src/app/(app)/(dashboard)/_layout.tsx`
 - `components/overlays/Overlay` — the bottom of every sheet
 
 A screen inside the tabs must not add the bottom inset itself: the tab bar
@@ -336,6 +336,14 @@ An identifier is namespaced by what the secret is for: `ai.gemini`,
 is built from that list, so what the app can hold is one file to read.
 
 No key ships in any build. Everything here is entered by the person using it.
+
+## Logging
+
+Never `console` — ESLint refuses it outside `src/lib/log/sink.ts`, and a
+release build strips it anyway. Use `logger(namespace)` from `src/lib/log`
+and pass counts, durations, ids and failure kinds, never money, names, text or
+paths. What may and may not be logged, where the file lives and how it is
+exported is binding: see [specs/logging.md](../specs/logging.md).
 
 ## Help articles
 

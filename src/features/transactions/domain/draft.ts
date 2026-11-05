@@ -12,13 +12,15 @@ export const draftSchema = z
     accountId: z.string().min(1),
     counterAccountId: z.string().nullable(),
     categoryId: z.string().nullable(),
-    payeeName: z.string().nullable(),
+    itemsLine: z.string().nullable(),
     note: z.string().nullable(),
     counted: z.boolean(),
     negative: z.boolean(),
     rate: z.number().positive().nullable(),
     baseRate: z.number().positive().nullable(),
     received: z.number().positive().nullable(),
+    fee: z.number().nonnegative().nullable(),
+    feeCurrency: z.string().length(3).nullable(),
   })
   .refine(
     (draft) => draft.type !== 'transfer' || draft.counterAccountId !== null,
@@ -45,6 +47,9 @@ export interface TransactionValues {
   rate: number | null;
   baseRate: number | null;
   received: Micros | null;
+  fee?: Micros | null;
+  feeCurrency?: string | null;
+  itemPrices?: readonly (number | null)[];
 }
 
 export const defaultNegative = (type: TransactionType): boolean =>
@@ -60,6 +65,30 @@ export const signedAmount = (
   return toMicros(negative ? -magnitude : magnitude);
 };
 
+const hasFee = (
+  draft: TransactionDraft,
+): draft is TransactionDraft & {
+  fee: number;
+} => draft.fee !== null && draft.fee !== 0;
+
+const feeOf = (
+  draft: TransactionDraft,
+): Pick<TransactionValues, 'fee' | 'feeCurrency'> =>
+  hasFee(draft)
+    ? {
+        fee: toMicros(Math.abs(draft.fee)),
+        feeCurrency: draft.feeCurrency ?? draft.currency,
+      }
+    : { fee: null, feeCurrency: null };
+
+const receivedOf = (draft: TransactionDraft): Micros | null =>
+  draft.type === 'transfer' && draft.received !== null
+    ? toMicros(Math.abs(draft.received))
+    : null;
+
+const noteOf = (draft: TransactionDraft): string | null =>
+  draft.note?.trim() ? draft.note.trim() : null;
+
 export const toTransactionValues = (
   draft: TransactionDraft,
 ): TransactionValues => ({
@@ -70,14 +99,12 @@ export const toTransactionValues = (
   accountId: draft.accountId,
   counterAccountId: draft.type === 'transfer' ? draft.counterAccountId : null,
   categoryId: draft.type === 'transfer' ? null : draft.categoryId,
-  note: draft.note?.trim() ? draft.note.trim() : null,
+  note: noteOf(draft),
   counted: draft.counted,
   rate: draft.rate,
   baseRate: draft.baseRate,
-  received:
-    draft.type === 'transfer' && draft.received !== null
-      ? toMicros(Math.abs(draft.received))
-      : null,
+  received: receivedOf(draft),
+  ...feeOf(draft),
 });
 
 export const requiresCategory = (type: TransactionType): boolean =>

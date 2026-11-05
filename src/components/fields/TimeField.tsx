@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useSquare } from '@/hooks/useSquare';
 
 import { Wheel, WHEEL_HEIGHT } from '@/components/fields/Wheel';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
+import { FieldLabel } from './FieldLabel';
 import { LAYOUT } from '@/config/spacing';
 import { formatTime } from '@/lib/time/display';
 import { fromTwelve, toTwelve, usesTwelve } from '@/lib/time/clock';
@@ -14,11 +16,10 @@ import { cn } from '@/lib/cn';
 
 interface Props {
   label: string;
+  quiet?: boolean;
   value: string;
   locale: string;
   nowLabel: string;
-  closeLabel: string;
-  saveLabel: string;
   onChange: (isoTimestamp: string) => void;
 }
 
@@ -31,13 +32,13 @@ const pad = (value: number): string => String(value).padStart(2, '0');
 
 export const TimeField = ({
   label,
+  quiet = false,
   value,
   locale,
   nowLabel,
-  closeLabel,
-  saveLabel,
   onChange,
 }: Props) => {
+  const square = useSquare();
   const clock = useFormattingStore((state) => state.clock);
   const timeZone = useFormattingStore((state) => state.timeZone);
 
@@ -57,7 +58,9 @@ export const TimeField = ({
   const move = (hours: number, minutes: number) => {
     const next = new Date(chosen);
     next.setHours(hours, minutes, 0, 0);
+
     setDraft(next.toISOString());
+    onChange(next.toISOString());
   };
 
   const halfLabel = (afternoon: boolean) =>
@@ -84,7 +87,7 @@ export const TimeField = ({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
+      <FieldLabel label={label} quiet={quiet} />
 
       <Pressable
         accessibilityRole="button"
@@ -93,7 +96,8 @@ export const TimeField = ({
           setDraft(value);
           setOpen(true);
         }}
-        className="h-11 flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
+        style={{ height: square(52).height }}
+        className="flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <Text className="flex-1" numberOfLines={1}>
           {formatTime(selected, locale, { clock, timeZone })}
@@ -102,10 +106,6 @@ export const TimeField = ({
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
-
-        <Text variant="caption" className="pb-3">
-          {formatTime(chosen, locale, { clock, timeZone })}
-        </Text>
 
         <View
           style={{ height: WHEEL_HEIGHT }}
@@ -150,35 +150,14 @@ export const TimeField = ({
             : null}
         </View>
 
-        <View className={cn('flex-row pt-3', LAYOUT.inlineGap)}>
-          <View className="flex-1">
-            <Button
-              variant="ghost"
-              label={closeLabel}
-              onPress={() => setOpen(false)}
-            />
-          </View>
-
-          <View className="flex-1">
-            <Button
-              variant="outline"
-              label={nowLabel}
-              onPress={() => {
-                const now = new Date();
-                move(now.getHours(), now.getMinutes());
-              }}
-            />
-          </View>
-
-          <View className="flex-1">
-            <Button
-              label={saveLabel}
-              onPress={() => {
-                onChange(draft);
-                setOpen(false);
-              }}
-            />
-          </View>
+        <View className="pt-3">
+          <Button
+            label={nowLabel}
+            onPress={() => {
+              const now = new Date();
+              move(now.getHours(), now.getMinutes());
+            }}
+          />
         </View>
       </Overlay>
     </View>

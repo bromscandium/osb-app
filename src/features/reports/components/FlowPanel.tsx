@@ -47,7 +47,6 @@ export const FlowPanel = ({
       <Section title={t('reports.cashFlow')}>
         <MonthBars
           width={width}
-          labels={flow.map((bucket) => bucket.month.slice(5))}
           earned={flow.map((bucket) => Number(bucket.earned))}
           spent={flow.map((bucket) => Number(bucket.spent))}
         />

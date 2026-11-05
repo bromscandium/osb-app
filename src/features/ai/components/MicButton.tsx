@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Pressable } from 'react-native';
+import { useUiScale } from '@/hooks/useSquare';
 
 import { Icon } from '@/components/icons/Icon';
 import { Loader } from '@/components/feedback/Loader';
@@ -26,6 +27,7 @@ export const MicButton = ({
   onPress,
 }: Props) => {
   const theme = useTheme();
+  const scale = useUiScale();
   const [pulse] = useState(() => new Animated.Value(0));
   const [room] = useState(() => new Animated.Value(shown ? 1 : 0));
 
@@ -70,11 +72,13 @@ export const MicButton = ({
     return () => beat.stop();
   }, [listening, pulse]);
 
+  const side = Math.round(SIDE * scale);
+
   return (
     <Animated.View
       pointerEvents={shown ? 'auto' : 'none'}
       style={{
-        width: room.interpolate({ inputRange: [0, 1], outputRange: [0, SIDE] }),
+        width: room.interpolate({ inputRange: [0, 1], outputRange: [0, side] }),
         opacity: room,
         overflow: 'hidden',
       }}
@@ -85,9 +89,9 @@ export const MicButton = ({
         accessibilityState={{ selected: listening }}
         disabled={hearing}
         onPress={onPress}
-        style={{ width: SIDE }}
+        style={{ width: side, height: side }}
         className={cn(
-          'h-13 items-center justify-center rounded-lg border border-input active:opacity-70',
+          'items-center justify-center rounded-lg border border-input active:opacity-70',
           listening && 'border-primary bg-secondary',
           hearing && 'opacity-60',
         )}

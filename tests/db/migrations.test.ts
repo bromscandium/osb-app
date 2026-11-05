@@ -10,10 +10,11 @@ const EXPECTED_TABLES = [
   'categories',
   'connections',
   'currencies',
-  'payees',
+  'items',
   'recurrences',
   'settings',
   'tags',
+  'transaction_items',
   'transaction_tags',
   'transactions',
 ];

@@ -14,6 +14,7 @@
     "retry": "Thử lại",
     "tagline": "Ứng dụng ngân sách mã nguồn mở",
     "confirm": "Xác nhận",
+    "areYouSure": "Bạn có chắc muốn làm điều này không?",
     "close": "Đóng",
     "none": "Không có",
     "all": "Tất cả",
@@ -27,7 +28,6 @@
     "now": "Bây giờ",
     "archive": "Lưu trữ",
     "notImplemented": "Chưa làm",
-    "viewTransactions": "Xem giao dịch của nó",
     "selectAll": "Chọn tất cả",
     "showAll": "Hiện tất cả",
     "clear": "Xoá"
@@ -66,6 +66,8 @@
     "selectAccount": "Chọn một tài khoản",
     "selectCategory": "Chọn một hạng mục",
     "counterAccount": "Tài khoản nhận",
+    "balanceBefore": "Số dư trước",
+    "balanceAfter": "Số dư sau",
     "notFound": "Giao dịch này không còn nữa",
     "errors": {
       "amount": "Hãy nhập số tiền lớn hơn không.",
@@ -79,15 +81,6 @@
     "currency": "Tiền tệ",
     "search": "Tìm giao dịch",
     "filters": "Bộ lọc",
-    "sort": "Sắp xếp",
-    "sortBy": {
-      "date": "Ngày",
-      "amount": "Số tiền"
-    },
-    "sortDirection": {
-      "asc": "Tăng dần",
-      "desc": "Giảm dần"
-    },
     "reset": "Đặt lại",
     "apply": "Áp dụng",
     "noMatches": "Không có gì khớp",
@@ -111,16 +104,16 @@
     "minAmount": "Từ",
     "maxAmount": "Đến",
     "split": "Tách",
+    "splitKind": "Đã chia",
     "splitHint": "Chia một khoản thanh toán cho nhiều hạng mục.",
     "splitEnable": "Tách giao dịch này",
     "splitAdd": "Thêm một phần",
     "splitPart": "Phần {{index}}",
-    "splitRemaining": "Còn {{amount}} chưa phân bổ",
     "splitRunning": "Tổng đang tính",
+    "splitRemaining": "Còn {{amount}} chưa phân bổ",
     "filterTransfers": "Chuyển sang",
     "time": "Giờ",
     "tags": "Thẻ",
-    "tagsPlaceholder": "Không có thẻ",
     "created": "Đã thêm giao dịch",
     "updated": "Đã cập nhật giao dịch",
     "deleted": "Đã xoá giao dịch",
@@ -130,7 +123,6 @@
     "currencyChanged": "Tiền tệ hiện là {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "swapRate": "Đổi chiều",
-    "attachments": "Hóa đơn",
     "addPhoto": "Thêm ảnh",
     "removePhoto": "Xóa ảnh",
     "noPhotoAccess": "Không truy cập được thư viện",
@@ -138,7 +130,6 @@
     "receivedHint": "Số tiền vào tài khoản kia — tỷ giá suy ra từ đó.",
     "duplicate": "Nhân bản",
     "duplicated": "Đã tạo bản sao",
-    "chosenCount": "Đã chọn: {{count}}",
     "duplicateMark": "[BẢN SAO]",
     "view": "Giao dịch",
     "status": "Trạng thái",
@@ -154,7 +145,9 @@
       "ai": "Trợ lý",
       "import": "Nhập",
       "provider": "Đồng bộ ngân hàng",
-      "recurring": "Lịch trình"
+      "recurring": "Lịch trình",
+      "receipt": "Hóa đơn",
+      "notice": "Thông báo"
     },
     "connection": "Ngân hàng",
     "recurrence": "Lặp lại",
@@ -163,23 +156,30 @@
     "settings": "Giao dịch",
     "addingTitle": "Thêm mới",
     "suggestItems": "Gợi ý mục",
-    "fillsTitle": "Điền những gì",
-    "more": "Thêm",
+    "fillsTitle": "Khi chọn mục, điền",
     "splitEven": "Chia đều",
     "fromLast": "Bắt đầu từ giao dịch gần nhất",
-    "assistantTitle": "Trợ lý",
     "assistantButton": "Nút trợ lý trong giao dịch",
     "assistantVoiceFirst": "Nghe ngay lập tức",
     "assistantAutoSave": "Lưu thay đổi của trợ lý mà không hỏi",
-    "bankDraftFirst": "Lưu dưới dạng bản nháp",
+    "bankDraftFirst": "Từ ngân hàng đã kết nối — dạng nháp",
     "useAssistant": "Dùng trợ lý",
     "deleteChosen_other": "Xoá {{count}} giao dịch?",
     "splitParts_other": "{{count}} phần",
-    "leaveTitle": "Giữ lại phần đã nhập?",
-    "leaveHint": "Bạn chưa lưu cái này.",
-    "leaveDraft": "Lưu dưới dạng bản nháp",
     "acceptChosen": "Xác nhận",
-    "acceptedChosen": "Đã xác nhận bản nháp"
+    "acceptedChosen": "Đã xác nhận bản nháp",
+    "separateItems": "Thêm từng mục một",
+    "addItem": "Thêm mặt hàng",
+    "itemsTitle": "Mặt hàng",
+    "position": "Mặt hàng",
+    "incomingTitle": "Giao dịch đến",
+    "receiptButton": "Quét hóa đơn",
+    "receiptAsk": "Đọc hóa đơn này.",
+    "receiptUnread": "Không đọc được hóa đơn",
+    "receiptShoot": "Chụp ảnh",
+    "receiptPick": "Chọn ảnh",
+    "itemsTotal": "Tổng các mục",
+    "fee": "Phí"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -261,6 +261,8 @@
     "empty": "Chưa có gì để báo cáo",
     "emptyHint": "Báo cáo sẽ hiện ra khi đã có giao dịch.",
     "spendingByCategory": "Chi tiêu theo hạng mục",
+    "spendingByItem": "Chi tiêu theo mặt hàng",
+    "spendingByList": "Chi tiêu theo danh sách",
     "cashFlow": "Dòng tiền",
     "netWorthOverTime": "Giá trị ròng theo thời gian",
     "spentThisPeriod": "Chi trong kỳ này",
@@ -279,9 +281,10 @@
     "step": "Bước",
     "tabOverview": "Tổng quan",
     "tabCategories": "Danh mục",
+    "tabItems": "Mặt hàng",
+    "tabLists": "Danh sách",
     "tabFlow": "Dòng tiền",
     "tabWorth": "Tài sản",
-    "allCategories": "Tất cả danh mục →",
     "period": "Kỳ",
     "from": "Từ",
     "to": "Đến",
@@ -294,7 +297,12 @@
     "spanYear": "Năm",
     "spanCustom": "Tùy chọn",
     "previousPeriod": "Kỳ trước",
-    "nextPeriod": "Kỳ sau"
+    "nextPeriod": "Kỳ sau",
+    "timesBought_other": "mua {{count}} lần",
+    "tabFees": "Phí",
+    "feesTotal": "Phí trong kỳ",
+    "feesByAccount": "Theo tài khoản",
+    "feesByType": "Theo loại"
   },
   "categories": {
     "empty": "Chưa có hạng mục nào",
@@ -321,8 +329,6 @@
     "topLevel": "Cấp cao nhất",
     "inside": "Trong {{parent}}",
     "levelHint": "Thêm hạng mục cấp {{level}}",
-    "childCount_other": "{{count}} bên trong",
-    "level": "Cấp {{level}}",
     "deleteHint": "Danh mục sẽ mất vĩnh viễn; các giao dịch còn lại sẽ không có danh mục."
   },
   "tags": {
@@ -334,13 +340,10 @@
     "errors": {
       "name": "Thẻ cần một cái tên."
     },
-    "linked": "Giao dịch liên quan",
-    "noLinked": "Chưa có gì mang thẻ này.",
     "usage_other": "{{count}} giao dịch"
   },
   "backup": {
     "empty": "Chưa có bản sao lưu nào",
-    "emptyHint": "Bản sao lưu là một cơ sở dữ liệu SQLite thường, lưu thành tệp .osb.",
     "now": "Sao lưu ngay",
     "created": "Đã tạo bản sao lưu",
     "deleted": "Đã xóa bản sao lưu",
@@ -362,18 +365,14 @@
       "hour": "Giờ",
       "day": "Ngày",
       "week": "Tuần"
-    },
-    "rhythmSealed": "Bản sao tự động được mã hoá bằng mật khẩu sao lưu ngay khi bạn đặt một mật khẩu. Không có mật khẩu thì chúng được ghi ở dạng đọc được.",
-    "rhythmUnsealed": "Chưa đặt mật khẩu sao lưu, nên bản sao tự động được ghi ở dạng đọc được trong bộ nhớ ứng dụng.",
-    "everyHour": "Mỗi, giờ",
-    "everyDay": "Mỗi, ngày",
-    "everyWeek": "Mỗi, tuần"
+    }
   },
   "importExport": {
     "empty": "Chưa nhập gì cả",
     "emptyHint": "JSON giữ lại mọi thứ; CSV mở được ở đâu cũng được nhưng mất liên kết."
   },
   "connections": {
+    "connected": "Đã kết nối",
     "empty": "Không có kết nối ngân hàng",
     "emptyHint": "Kết nối một ngân hàng có API để giao dịch tự về.",
     "banksTitle": "Kết nối ngân hàng",
@@ -392,7 +391,6 @@
     "institutionsHint": "Mỗi bên làm được gì là do tổ chức đó quyết định, không phải OSB.",
     "add": "Kết nối",
     "connecting": "Đang kết nối…",
-    "connected": "Đã kết nối",
     "disconnect": "Ngắt kết nối",
     "disconnectHint": "Các tài khoản vẫn còn, cùng mọi thứ đã ghi. Chỉ mối liên kết là mất.",
     "lastSynced": "Lần cuối {{when}}",
@@ -416,9 +414,7 @@
     "loadAccounts": "Tải tài khoản",
     "banksTab": "Ngân hàng",
     "cryptosTab": "Tiền mã hóa",
-    "draftFirst": "Lưu dưới dạng bản nháp",
-    "wroteTitle": "Mới từ ngân hàng",
-    "wroteBody_other": "{{count}} giao dịch đang chờ"
+    "draftFirst": "Lưu dưới dạng bản nháp"
   },
   "appearance": {
     "empty": "Theo giao diện của hệ thống",
@@ -461,7 +457,6 @@
       "muted": "Dịu"
     },
     "colorVision": "Thị giác màu",
-    "colorVisionHint": "Thay màu của thu, chi và chuyển khoản bằng bảng màu vẫn phân biệt được.",
     "colorVisions": {
       "default": "Mặc định",
       "deuteranopia": "Mù màu lục (yếu xanh lá)",
@@ -470,32 +465,18 @@
       "achromatopsia": "Mù màu hoàn toàn"
     },
     "surface": "Nền",
-    "surfaceHint": "Nền ngả màu theo sắc của màu nhấn. Nền đơn sắc dùng đen và xám, màu chỉ còn ở số tiền và các nút.",
     "surfaces": {
       "tinted": "Ngả màu",
       "monochrome": "Đơn sắc"
     },
     "customHue": "Màu riêng",
-    "customHueHint": "Chọn bất kỳ sắc nào trên vòng màu.",
     "preview2": "Xem thử",
-    "tabs": "Thẻ dưới cùng",
-    "tabsHint": "Chọn thẻ nào hiện ra và theo thứ tự nào. Thẻ ẩn vẫn mở được từ menu.",
-    "moveUp": "Đưa lên trước",
-    "moveDown": "Đưa xuống sau",
+    "tabs": "Thẻ",
+    "showIsland": "Hiện thanh dưới cùng",
     "openPreview": "Mở phần xem thử",
-    "themeHint": "Ứng dụng theo chế độ sáng và tối ra sao.",
-    "accentHint": "Màu dùng cho phần nổi bật và các thao tác.",
-    "saturationHint": "Màu đậm đến đâu trong toàn ứng dụng.",
-    "textSizeHint": "Cỡ của mọi nhãn và mọi số tiền.",
-    "previewHint": "Xem giao diện hiện tại trên những thành phần thật.",
     "baseCurrency": "Tiền tệ gốc",
     "baseCurrencyHint": "Tổng và báo cáo hiện theo tiền tệ này.",
-    "drawer": "Menu",
-    "drawerHint": "Menu bên hành xử thế nào khi bạn mở một trang.",
-    "keepDrawerOpen": "Giữ menu mở",
-    "keepDrawerOpenHint": "Trang đổi ở phía sau thay vì menu đóng lại.",
     "appIcon": "Biểu tượng ứng dụng",
-    "appIconHint": "Biểu tượng ngoài màn hình chính được chốt khi dựng bản, nên không theo được màu nhấn.",
     "icons": {
       "default": "Đen trên trắng",
       "inverted": "Trắng trên đen",
@@ -517,7 +498,6 @@
       "redFillLight": "Trắng trên đỏ"
     },
     "clock": "Giờ",
-    "clockHint": "Giờ hiện ra thế nào, và theo múi nào.",
     "clocks": {
       "system": "Hệ thống",
       "h12": "12 giờ",
@@ -534,11 +514,13 @@
       "long": "Viết đầy đủ"
     },
     "moneyColors": "Màu số tiền",
-    "moneyColorsHint": "Thu, chi và chuyển khoản. Mỗi loại có thể giữ màu của bảng màu.",
     "moneyColorDefault": "Màu bảng màu",
     "lightDay": "Ban ngày",
     "lightFrom": "Từ",
-    "lightTo": "Đến"
+    "lightTo": "Đến",
+    "reorder": "Kéo để sắp xếp lại",
+    "startNode": "Màn hình đầu",
+    "reportPanels": "Bảng báo cáo"
   },
   "ai": {
     "view": {
@@ -546,11 +528,9 @@
       "chat": "Trò chuyện"
     },
     "vendor": "Ai trả lời",
-    "vendorHint": "Khoá của bạn, tài khoản của bạn, hoá đơn của bạn. Không có gì được gửi đi cho tới khi bạn bấm nút.",
     "model": "Mô hình",
     "modelHint": "Mô hình nhỏ hơn thì rẻ hơn và với một câu thì thường là đủ.",
     "needsKey": "Chỗ này còn thiếu khoá",
-    "needsKeyHint": "Thêm khoá của nhà cung cấp đã chọn thì nó sẽ chạy.",
     "noVendor": "Hãy chọn trước ai sẽ trả lời",
     "entryPlaceholder": "cà phê 45 ở quán góc phố hôm qua",
     "thinking": "Đang nghĩ…",
@@ -625,28 +605,16 @@
     "locked": "OSB đang khoá",
     "enterSecret": "Mã PIN hoặc mật khẩu",
     "wrongSecret": "Không đúng.",
-    "unlock": "Mở khoá",
     "unlockReason": "Mở khoá OSB",
     "removeTitle": "Bỏ khoá",
-    "removeHint": "Nhập mã PIN hoặc mật khẩu của bạn. Ở đây không nhận sinh trắc học.",
+    "removeHint": "Nhập mã PIN hoặc mật khẩu, hoặc xác nhận bằng vân tay.",
     "remove": "Bỏ",
     "lockedOut": "Thử quá nhiều lần. Hãy thử lại sau {{seconds}} giây.",
     "widgets": "Tiện ích",
     "widgetLock": "Khoá tiện ích",
     "widgetLockHint": "Tiện ích thêm nhanh sẽ mở màn hình khoá trước, thay vì vào thẳng giao dịch mới.",
     "widgetLockNeedsLock": "Hãy đặt khoá ứng dụng trước.",
-    "keyVault": "Mã hóa khóa",
-    "keyVaultHint": "Mật khẩu của bạn khóa các khóa API. Hết hạn thì cần nhập lại.",
-    "keysUnlocked": "Còn mở {{hours}} giờ",
-    "keysLocked": "Đã khóa",
-    "unlockKeys": "Mở khóa",
-    "lockKeys": "Khóa ngay",
-    "wipeKeys": "Xóa các khóa",
-    "wipeKeysHint": "Cố ý không hỏi mật khẩu: nếu mất điện thoại thì phải xóa thật nhanh.",
-    "wipeKeysConfirm": "Xóa mọi khóa API?",
     "keyWindow": "Hỏi mật khẩu mỗi",
-    "reminderTitle": "OSB: các khóa sắp bị khóa",
-    "reminderBody": "Nhập mật khẩu để việc đồng bộ không dừng.",
     "screenshots": "Ảnh màn hình",
     "allowScreenshots": "Cho phép chụp màn hình",
     "allowScreenshotsHint": "Khi có khoá, ứng dụng tự ẩn khỏi ảnh chụp và danh sách gần đây. Bật để vẫn cho phép.",
@@ -654,19 +622,21 @@
     "slowHint": "Việc này cố ý mất vài giây: mật khẩu được kéo dài bằng scrypt nên dò đoán cũng chậm.",
     "erase": "Xoá",
     "backupSealing": "Niêm phong bản sao lưu",
-    "backupSealingHint": "Yêu cầu mật khẩu mỗi khi tạo bản sao. Nếu không, bản sao sẽ ở dạng mở.",
     "checking": "Đang kiểm tra…",
     "secretSaved": "Đã bật khóa ứng dụng",
-    "autoUnlock": "Mở khóa ngay khi nhập đủ mã PIN",
-    "autoUnlockHint": "Không bật thì mã PIN được kiểm tra khi bạn nhấn Đăng nhập.",
-    "logIn": "Đăng nhập",
-    "pinPrompt": "Nhập mã PIN để vào",
     "lockAfterTitle": "Khoá sau",
     "lockAtOnce": "Ngay lập tức",
     "lockAfterHalfMinute": "30 giây",
     "lockAfterMinute": "1 phút",
     "lockAfterFiveMinutes": "5 phút",
-    "lockAfterQuarterHour": "15 phút"
+    "lockAfterQuarterHour": "15 phút",
+    "changeReason": "Xác nhận đổi mã",
+    "removeReason": "Xác nhận gỡ khoá",
+    "lockRemoved": "Đã tắt khoá",
+    "rules": {
+      "digits": "Chỉ chữ số",
+      "anything": "Ký tự bất kỳ"
+    }
   },
   "settings": {
     "title": "Cài đặt",
@@ -686,13 +656,13 @@
     "ai": "Trợ lý",
     "about": "Giới thiệu",
     "version": "Phiên bản",
+    "build": "Bản dựng",
     "faq": "Câu hỏi thường gặp",
-    "payees": "Món hàng",
+    "items": "Mặt hàng",
     "recurring": "Định kỳ",
     "cloud": "Đám mây",
     "translationNotice": "Bản dịch này được làm với sự trợ giúp của AI. Nếu bạn thấy chỗ nào chưa đúng, xin hãy viết cho chúng tôi.",
-    "apiKeys": "Khoá API",
-    "apiKeysHint": "Mọi khoá mà ứng dụng có thể dùng đều ở đây, trong kho khoá của máy. Không khoá nào đi kèm ứng dụng.",
+    "apiKeys": "Kết nối",
     "help": "Trợ giúp"
   },
   "about": {
@@ -702,26 +672,20 @@
     "source": "Mã nguồn",
     "sourceHint": "Mọi dòng đều công khai. Hãy đọc, dựng, hoặc gửi một thay đổi.",
     "openRepository": "Mở kho mã",
-    "openProfile": "Mở trang tác giả",
-    "licence": "Giấy phép",
-    "licenceHint": "Phát hành theo giấy phép MIT.",
+    "openProfile": "Hồ sơ tác giả",
     "madeBy": "Làm bởi {{author}}",
     "madeByPrefix": "Làm bởi ",
     "openSite": "Hồ sơ tác phẩm",
     "contact": "Liên hệ",
     "writeToAuthor": "Viết cho tác giả",
     "donate": "Ủng hộ công việc này",
-    "donateHint": "OSB miễn phí, không quảng cáo và không gửi gì đi đâu cả. Nếu nó có ích, đây là cách để nói điều đó.",
-    "donateLocal": "Khoảng {{local}} ở chỗ bạn",
-    "donateTypeIn": "Hãy nhập số tiền trên trang của họ",
-    "donateCharged": "Việc thu tiền diễn ra bằng {{currency}}. Con số nội tệ chỉ để bạn ước chừng nó đáng bao nhiêu.",
-    "donateHow": "Bao nhiêu",
-    "donateWhere": "Tới đâu",
-    "donateWhy": "Vì sao có trang này",
-    "donateWhyHint": "OSB không có quảng cáo, không có thuê bao và không có máy chủ nào phải nuôi. Nó tốn phí Play Console và những buổi tối đổ vào đấy. Không có gì trong ứng dụng bị giữ lại với người không trả tiền.",
-    "donateNone": "Chưa đặt nơi nhận nào.",
-    "donateCoffeeHint": "Thẻ hoặc PayPal. Số tiền được nhập trên trang của họ.",
-    "donateMonobaseHint": "База của monobank. Thanh toán bằng thẻ, Google Pay hoặc Apple Pay."
+    "donateHint": "OSB miễn phí và không gửi gì đi đâu. Cách ủng hộ hữu ích nhất là mở issue trên GitHub — một ý tưởng, một lỗi, một bản sửa. Tôi đều đọc.",
+    "openIssues": "Mở issues trên GitHub",
+    "diagnostics": "Chẩn đoán",
+    "diagnosticsEmail": "Gửi qua email",
+    "diagnosticsSave": "Lưu vào thư mục",
+    "diagnosticsSubject": "Chẩn đoán OSB {{version}}",
+    "diagnosticsFailed": "Không thể xuất dữ liệu chẩn đoán."
   },
   "data": {
     "importTitle": "Nhập",
@@ -729,11 +693,8 @@
     "importBluecoins": "Nhập bản sao lưu Bluecoins",
     "importBluecoinsHint": "Đọc tệp .fydb rồi thêm tài khoản, hạng mục và giao dịch trong đó.",
     "exportBackup": "Bản sao lưu (.osb)",
-    "exportBackupHint": "Một bản sao đầy đủ. Về kỹ thuật là một cơ sở dữ liệu SQLite.",
     "exportJson": "Xuất JSON",
-    "exportJsonHint": "Không mất gì, và đây là định dạng nên nhắm tới khi viết bộ chuyển đổi.",
     "exportCsv": "Xuất CSV",
-    "exportCsvHint": "Mở được ở đâu cũng được, nhưng mất thẻ, tệp đính kèm và liên kết.",
     "working": "Đang làm…",
     "imported": "Đã nhập {{transactions}} giao dịch, {{accounts}} tài khoản, {{categories}} hạng mục.",
     "importFailed": "Không đọc được tệp đó như một bản sao lưu được hỗ trợ.",
@@ -742,10 +703,8 @@
     "restore": "Khôi phục từ bản sao lưu",
     "restoreHint": "Thay toàn bộ những gì đang có trong ứng dụng bằng nội dung của bản .osb. Không gộp gì cả.",
     "restoreRestart": "Đã khôi phục. Hãy đóng rồi mở lại ứng dụng để thấy.",
+    "photosRestored": "Đã khôi phục ảnh",
     "exportHint": "Mang dữ liệu của bạn đi theo dạng bạn cần.",
-    "exportWarning": "Bản xuất là một bản sao thường, không mã hoá, của tất cả. Hãy giữ ở nơi bạn tin được.",
-    "eraseTitle": "Xoá tất cả",
-    "eraseHint": "Xoá mọi tài khoản, giao dịch, hạng mục và cài đặt trên máy này. Không có đường lui — hãy xuất trước nếu sau này còn có thể cần.",
     "erase": "Xoá toàn bộ dữ liệu",
     "eraseConfirm": "Xoá tất cả?",
     "eraseConfirmHint": "Việc này không hoàn tác được.",
@@ -761,28 +720,24 @@
     "title": "Dữ liệu",
     "view": {
       "backups": "Bản sao lưu",
-      "transfer": "Nhập và xuất",
-      "cloud": "Đám mây"
+      "transfer": "Nhập và xuất"
     },
-    "folderTitle": "Thư mục chứa bản sao",
     "folderChosen": "Đã ghi vào “{{name}}”",
-    "folderChoose": "Chọn thư mục",
-    "folderChange": "Đổi thư mục",
+    "folderChoose": "Chọn thư mục cho bản sao",
+    "folderChange": "Đổi thư mục cho bản sao",
     "folderForget": "Quên thư mục",
     "folderRefused": "Thư mục đã từ chối: {{why}}",
     "passwordTitle": "Mật khẩu sao lưu",
-    "passwordHint": "Một mật khẩu cho mọi bản sao. Mật khẩu được hỏi một lần, sau đó các bản sao sẽ tự niêm phong.",
     "passwordSet": "Đã lưu mật khẩu",
-    "passwordMissing": "Chưa đặt mật khẩu sao lưu",
     "passwordChange": "Đổi mật khẩu sao lưu",
-    "passwordForget": "Quên mật khẩu sao lưu",
     "mapTitle": "Những gì được nhập",
     "mapAccounts": "Tài khoản trong tệp",
     "mapNew": "Mới",
     "mapSkip": "Bỏ qua",
     "mapChoose": "Vào đâu",
     "mapStart": "Nhập",
-    "mapExisting": "Hiện có"
+    "mapExisting": "Hiện có",
+    "folderNoChoice": "Chưa chọn thư mục nào."
   },
   "calendar": {
     "title": "Lịch",
@@ -801,7 +756,6 @@
   },
   "currency": {
     "title": "Tiền tệ",
-    "current": "Tiền tệ hiện tại",
     "noRates": "Chưa có tỷ giá nào. Hãy cập nhật để thấy phần quy đổi.",
     "kinds": {
       "fiat": "Tiền tệ",
@@ -809,14 +763,11 @@
       "metal": "Kim loại"
     },
     "noMetals": "Thêm một khoá để thấy giá kim loại.",
+    "rateUpdates": "Cập nhật tỷ giá",
     "modes": {
       "manual": "Thủ công",
       "daily": "Hàng ngày",
       "launch": "Khi mở ứng dụng"
-    },
-    "directions": {
-      "fromBase": "Trên 1 {{code}}",
-      "toBase": "Theo {{code}}"
     }
   },
   "errors": {
@@ -868,6 +819,11 @@
         "summary": "Một khóa và một mật khẩu bí mật, được ký trên điện thoại, chỉ đọc.",
         "body": "Binance cấp cho cá nhân một khóa API và một mã bí mật. Cần có cả hai: khóa để xác định tài khoản, mã bí mật để ký yêu cầu.\n\n---\n\n## Chỉ đọc, và kiểm tra kỹ\n\nKhi tạo khóa, chỉ bật quyền đọc và không bật gì khác. Không giao dịch, không rút tiền. Ứng dụng không bao giờ yêu cầu các quyền đó và không bao giờ gọi bất kỳ thứ gì sử dụng chúng — nhưng khóa là của bạn, và quyền của nó được thiết lập phía Binance chứ không phải ở đây.\n\n## Điện thoại xử lý mã bí mật thế nào\n\nMỗi yêu cầu đều được ký bằng HMAC-SHA256, tính toán trên điện thoại. Mã bí mật không bao giờ được gửi đi đâu: thứ di chuyển là chữ ký, và chữ ký chỉ hợp lệ cho yêu cầu đó trong một khoảng thời gian ngắn.\n\n## Những gì được trả về\n\nSố dư theo tài sản, và các biến động đằng sau trong khoảng thời gian tối đa 90 ngày.\n\n> Giá không được lấy về. Khoản nắm giữ được ghi nhận bằng tài sản đang giữ; giá trị của nó hôm nay là một câu hỏi khác với những gì ứng dụng này trả lời."
       },
+      "background": {
+        "title": "Đồng bộ trong nền",
+        "summary": "Ngân hàng đã kết nối được đọc khi ứng dụng đang đóng.",
+        "body": "Ngân hàng đã kết nối không chờ bạn mở ứng dụng. Một tác vụ nền tự đọc nó, và kéo danh sách giao dịch xuống cũng làm điều tương tự bất cứ khi nào bạn muốn.\n\n---\n\n## Khi nào chạy\n\nAndroid quyết định. Ứng dụng xin được đánh thức không dày hơn mười lăm phút một lần, rồi hệ thống tự chọn thời điểm, có thể muộn hơn nhiều. Tác vụ chỉ được đăng ký khi có việc để làm: một kết nối đang bật, một bản sao tự động, một khoản định kỳ tự ghi.\n\n## Một lượt chạy làm gì\n\n1. Mỗi kết nối đang bật được hỏi những gì đã xảy ra kể từ lần đồng bộ thành công gần nhất, lùi lại tối đa ba mươi mốt ngày.\n2. Các dòng mới được ghi dưới dạng bản nháp, trừ khi **Từ ngân hàng đã kết nối — dạng nháp** bị tắt trong **Cài đặt › Giao dịch › Giao dịch đến**.\n3. Dòng mà ngân hàng đã gửi trước đó được nhận ra qua mã định danh và không bị ghi hai lần.\n\nKết nối vừa được thêm bắt đầu từ thời điểm đó; nó không mang quá khứ vào.\n\n## Khi thất bại\n\nNgân hàng từ chối, không liên lạc được hoặc yêu cầu tạm dừng sẽ bị bỏ qua, và các kết nối khác vẫn tiếp tục. Không có gì từ nó được ghi, và lần đồng bộ gần nhất của nó giữ nguyên, nên lượt sau sẽ hỏi lại đúng khoảng đó và không mất gì ở giữa. Lý do được ghi vào nhật ký chẩn đoán.\n\n> Cùng tác vụ đó tạo bản sao tự động, ghi các khoản định kỳ và làm mới tỷ giá. Mỗi việc chạy theo cài đặt riêng của nó."
+      },
       "becomes": {
         "title": "Thông báo trở thành gì",
         "summary": "Văn bản trên điện thoại, phân tích trên điện thoại, rồi bị xóa.",
@@ -890,10 +846,30 @@
         "summary": "Số tiền đi đi, số tiền đến và tỷ giá giữa chúng.",
         "body": "Chuyển khoản di chuyển tiền giữa hai tài khoản của chính bạn. Đây không phải là thu nhập cũng không phải là chi phí, và không có báo cáo nào tính nó là cả hai.\n\n---\n\n## Hai con số, không phải một\n\nKhi cả hai tài khoản dùng chung một loại tiền tệ, một con số là đủ. Khi không, ứng dụng sẽ yêu cầu hai con số:\n\n1. Số tiền rời khỏi tài khoản thứ nhất.\n2. Số tiền đến tài khoản thứ hai.\n\nTỷ giá chính là những gì mà hai con số đó thể hiện — tỷ giá thực tế của lần chuyển khoản đó, đã bao gồm phí, không phải tỷ giá từ bảng niêm yết.\n\n## Tại sao tỷ giá không được tính tự động cho bạn\n\nVì ngân hàng của bạn không dùng tỷ giá thị trường. Họ dùng tỷ giá riêng, tính phí và làm tròn. Nếu ứng dụng tự điền con số thứ hai từ bảng tỷ giá, tài khoản nhận sẽ luôn bị lệch một khoản chênh lệch đó mãi mãi.\n\n## Mua ngoại tệ\n\nQuy đổi là giao dịch chuyển khoản giữa hai tài khoản bằng hai loại tiền tệ khác nhau. Không cần gì thêm: số tiền đi, số tiền đến và hai tài khoản.\n\n> Chuyển khoản giữa các tài khoản của người chủ khác nhau không phải là chuyển khoản — đó là chi phí ở một bên. Chuyển khoản chỉ dành cho số tiền vẫn là của bạn."
       },
+      "fees": {
+        "title": "Phí trên giao dịch",
+        "summary": "Khoản ngân hàng giữ thêm, ghi cạnh số tiền.",
+        "body": "Quẹt thẻ ở nước ngoài, chuyển khoản liên ngân hàng, rút tiền từ sàn — ngân hàng thường giữ thêm một khoản ngoài chính số tiền. Đó là phí, và giao dịch mang nó bên cạnh số tiền.\n\n---\n\n## Ghi phí\n\nMở **Bổ sung** trên biểu mẫu và điền **Phí**. Phí có tiền tệ riêng, là tiền tệ của tài khoản cho đến khi bạn chọn loại khác. Để trống thì giao dịch không có phí.\n\n## Nó thay đổi gì\n\n- Số dư tài khoản. Phí rời tài khoản cùng với số tiền.\n- Không gì khác. Số tiền vẫn là số bạn gõ, và ngân sách không tính phí vào danh mục của nó.\n\n## Hiện ở đâu\n\nMở một giao dịch và phí nằm trong phần chi tiết. Tài khoản monobank đã kết nối báo cáo hoa hồng của ngân hàng, nên những giao dịch đó đến với phí đã được ghi sẵn.\n\n## Báo cáo Phí\n\nBáo cáo có một bảng riêng cho phí: tổng đã bị thu trong kỳ, rồi cùng tổng đó theo tài khoản và theo loại giao dịch. Chạm vào một tài khoản để xem các giao dịch phía sau.\n\n---\n\n> Phí bằng tiền tệ khác được quy đổi theo tỷ giá lưu trên giao dịch, như mọi thứ khác, nên con số tháng trước không xê dịch theo tỷ giá hôm nay."
+      },
       "names": {
-        "title": "Mặt hàng, người nhận, danh mục, thẻ",
-        "summary": "Bốn trường trả lời cho bốn câu hỏi khác nhau.",
-        "body": "Bốn trường mô tả một giao dịch, và mỗi trường trả lời một câu hỏi khác nhau.\n\n---\n\n## Mặt hàng — thứ bạn đã mua\n\nNhập tự do, một dòng. *Cà phê. Vé xe điện. Lốp xe mới.* Nhập một mặt hàng bạn từng viết trước đó và ứng dụng sẽ tự điền phần còn lại của giao dịch giống lần gần nhất.\n\n## Người nhận — ai đã được trả tiền\n\nCửa hàng, cá nhân, dịch vụ. Người nhận là một danh sách riêng: cùng một tên là một người nhận, bất kể nó được ghi cạnh khoản nào.\n\n## Danh mục — khoản tiền đến từ đâu\n\nTrường duy nhất mà các báo cáo dựa vào. Danh mục có thể phân cấp sâu tùy ý: *Ăn uống › Thực phẩm › Chợ.* Một danh mục chỉ có thể là chi phí hoặc thu nhập, không bao giờ là cả hai.\n\n## Thẻ — bất kỳ thứ gì đáng chú ý để tìm lại sau\n\nMột chuyến đi, một dự án, một người chia tiền cùng bạn. Một giao dịch có thể gắn bao nhiêu thẻ tùy thích; bộ lọc sẽ tìm ra chúng.\n\n---\n\n> Chỉ có danh mục là bắt buộc. Các phần còn lại xuất hiện khi cần thiết và để trống khi không dùng đến."
+        "title": "Điều gì mô tả một giao dịch",
+        "summary": "Một số tiền, một hạng mục, một tài khoản — và danh sách những gì đã mua.",
+        "body": "Bốn thứ mô tả một giao dịch, và mỗi thứ trả lời một câu hỏi khác nhau.\n\n---\n\n## Số tiền — bao nhiêu đã ra hoặc vào\n\nTrường duy nhất luôn cần. Chi tiêu mang dấu âm, thu nhập mang dấu dương; dấu do ứng dụng đặt theo loại bạn chọn.\n\n## Hạng mục — từ túi nào\n\nTrường mà các báo cáo dựa vào. Hạng mục lồng sâu tùy ý: *Ăn uống › Đi chợ › Chợ.* Một hạng mục thuộc về chi tiêu hoặc thu nhập, không bao giờ cả hai.\n\n## Tài khoản — tiền nằm ở đâu\n\nThẻ, tiền mặt, sổ tiết kiệm. Một khoản chuyển gọi tên hai tài khoản và không tính là chi tiêu lẫn thu nhập.\n\n## Danh sách — thực ra đã mua gì\n\nMỗi mặt hàng một dòng: *cà phê, bánh mì, lốp mới.* Mỗi dòng có thể mang giá riêng. Báo cáo Mặt hàng và Danh sách được dựng từ đây.\n\n---\n\n> Bên cạnh bốn thứ ấy là các thẻ, dành cho điều hạng mục không trả lời được: một kỳ nghỉ, một lần sửa nhà, một người cùng chia chi phí với bạn."
+      },
+      "items": {
+        "title": "Mặt hàng và giá của chúng",
+        "summary": "Một giao dịch mang một danh sách, và mỗi dòng có thể mang một giá.",
+        "body": "Một lần mua hiếm khi chỉ là một thứ, nên giao dịch giữ một danh sách thay vì một cái tên.\n\n---\n\n## Viết danh sách\n\nGõ một mục rồi nhấn **Thêm mặt hàng**, hoặc chỉ cần gõ dấu phẩy — cả hai đều chốt dòng và mở dòng tiếp theo. Mỗi dòng có thể sửa sau, và dấu chéo xóa nó.\n\nNếu bạn muốn viết một dòng rồi thôi, hãy tắt **Thêm từng mục một** trong **Cài đặt › Giao dịch › Mặt hàng**, và ô sẽ trở lại thành văn bản thường.\n\n## Giá bên cạnh một mục\n\nÔ hẹp cạnh mỗi mục là giá của dòng đó. Nó không bắt buộc và không thay đổi gì: số tiền của giao dịch vẫn là số bạn đã gõ. Nó tồn tại để một hóa đơn có thể được giữ trọn vẹn, và để báo cáo Mặt hàng cho biết một ly cà phê thực sự tốn bao nhiêu.\n\nKhi giao dịch chỉ có một mục, mục đó nhận trọn số tiền. Khi có nhiều mục, thẻ phía trên danh sách cho thấy các giá đã ghi chiếm bao nhiêu trong tổng.\n\n## Danh mục hàng\n\n**Cài đặt › Sắp xếp › Mặt hàng** liệt kê mọi mục bạn từng viết, mỗi mục được mua bao lâu một lần, và cho phép đặt giá thường lệ và danh mục thường lệ.\n\n---\n\n> Các mục được so khớp không phân biệt hoa thường: *Cà phê*, *cà phê* và *CÀ PHÊ* là một mục, giữ theo cách viết bạn dùng đầu tiên."
+      },
+      "receipts": {
+        "title": "Đọc một hóa đơn",
+        "summary": "Chụp lại, rồi số tiền, tiền tệ và từng dòng tự điền vào.",
+        "body": "Một hóa đơn đã chứa mọi thứ giao dịch cần, nên ứng dụng có thể đọc nó thay bạn.\n\n---\n\n## Cách hoạt động\n\nMở **Thêm ảnh** và bật **Quét hóa đơn** ở trên cùng: ảnh bạn thêm sau đó, từ máy ảnh hay thư viện, sẽ được mô hình đọc và điền số tiền, tiền tệ và từng dòng với giá đã trả. Công tắc luôn tắt mỗi lần bảng mở ra, và khi tắt, ảnh chỉ được đính kèm.\n\nDù thế nào, ảnh vẫn ở lại với giao dịch dưới dạng tệp đính kèm, nên tờ giấy có thể vứt đi.\n\n## Trên giao dịch đã có\n\nQuét bên trong một giao dịch đang mở chỉ thêm mục. Không gì có sẵn bị xóa, số tiền và tiền tệ giữ nguyên, và giao dịch đến từ ngân hàng vẫn là giao dịch ngân hàng. Các mục đến từ hóa đơn được viền bằng màu ứng dụng, để bạn thấy lần quét mang lại gì.\n\n## Ảnh và bản sao lưu của bạn\n\nMọi bản sao lưu ứng dụng tạo ra đều mang theo ảnh hóa đơn, dưới dạng `photos.zip` bên cạnh sổ sách, và khôi phục bản sao lưu đó sẽ mang chúng trở lại. Một `photos.zip` riêng lẻ có thể được đưa về bằng **Khôi phục từ bản sao lưu** trên màn hình Bản sao lưu: ảnh trở lại còn sổ sách giữ nguyên.\n\n## Cần gì\n\nMột khóa cho mô hình có thể nhìn. Nhà cung cấp nào trong ba nhà cung cấp cũng được; thiết lập trong **Cài đặt › Trợ lý**. Không có khóa, nút sẽ báo vậy và không làm gì khác.\n\n---\n\n> Bức ảnh chỉ được gửi tới mô hình bạn chọn và không ai khác. Thứ trả về là bản nháp: hãy kiểm tra trước khi lưu."
+      },
+      "sources": {
+        "title": "Một bản ghi đến từ đâu",
+        "summary": "Mỗi giao dịch nhớ ai đã viết ra nó.",
+        "body": "Một bản ghi do tay viết và một bản ghi do ngân hàng tạo không đáng tin như nhau, nên mỗi bản ghi mang theo nguồn gốc của nó.\n\n---\n\n## Các nguồn gốc\n\n- **Thủ công** — bạn đã gõ.\n- **Giọng nói** — đọc cho tiện ích hoặc trợ lý.\n- **Trợ lý** — trợ lý đề xuất và bạn chấp nhận.\n- **Hóa đơn** — đọc từ ảnh chụp hóa đơn.\n- **Thông báo** — dựng từ thông báo ngân hàng điện thoại nhận được.\n- **Đồng bộ ngân hàng** — lấy từ ngân hàng bạn đã kết nối.\n- **Nhập** — mang vào từ ứng dụng khác.\n- **Lịch** — tạo bởi một quy tắc định kỳ.\n\n## Hiện ở đâu\n\nMở một giao dịch và nguồn gốc nằm trong danh sách chi tiết. Bản ghi lấy từ ngân hàng đã kết nối thì thay vào đó hiển thị tên của kết nối, cùng thời điểm nó đến. Nguồn gốc không bao giờ thay đổi về sau: sửa một bản ghi ngân hàng, hay quét hóa đơn vào đó, vẫn giữ nguyên nó.\n\n---\n\n> Bản ghi từ ngân hàng đã kết nối đến dưới dạng bản nháp trừ khi **Từ ngân hàng đã kết nối — dạng nháp** bị tắt trong **Cài đặt › Giao dịch › Giao dịch đến**. Bản nháp là của bạn để chấp nhận, sửa hay bỏ đi, và nó nằm ngoài báo cáo cho đến khi bạn làm vậy."
       }
     },
     "accounts": {
@@ -931,6 +907,11 @@
       }
     },
     "data": {
+      "backups": {
+        "title": "Quản lý bản sao lưu",
+        "summary": "Bản sao nằm đâu, giữ bao nhiêu, và đưa một bản trở lại thế nào.",
+        "body": "Bản sao lưu là phần duy nhất của ứng dụng được tạo ra để sống lâu hơn chiếc điện thoại, nên đáng để biết nó nằm ở đâu.\n\n---\n\n## Chúng nằm ở đâu\n\nMỗi bản sao lưu là một thư mục trong bộ nhớ riêng của ứng dụng: sổ sách, và ảnh hóa đơn bên cạnh. Gỡ cài đặt ứng dụng sẽ xóa bộ nhớ đó, cùng các bản sao lưu.\n\nHai mươi bản mới nhất được giữ lại. Tạo bản thứ hai mươi mốt sẽ xóa bản cũ nhất.\n\n## Thư mục của riêng bạn\n\nNhấn **Chọn thư mục cho bản sao** dưới danh sách, và mọi bản sao lưu mới cũng được ghi vào đó. Thư mục đó nằm ngoài ứng dụng, nên các bản sao trong đó vẫn còn sau khi gỡ cài đặt. **Quên thư mục** sẽ dừng việc này.\n\n## Theo lịch\n\nTrong **Nhập và xuất**, **Bản sao tự động** tạo một bản sau mỗi chừng ấy giờ, ngày hoặc tuần. Android chạy nó trong nền vào lúc nó chọn, nên thời điểm chính xác có thể lệch.\n\n## Đưa một bản trở lại\n\n- **Khôi phục từ bản này**, bên cạnh một bản sao lưu trong danh sách, thay mọi thứ trong ứng dụng bằng nó, kể cả ảnh.\n- **Khôi phục từ bản sao lưu**, dưới danh sách, nhận một tệp từ bất cứ đâu: sổ sách `.osb`, `photos.zip` chứa hóa đơn, hoặc một trong hai đã niêm phong dưới dạng `.enc`. Sổ sách thay thế mọi thứ; kho ảnh chỉ đưa ảnh trở lại.\n\n## Xóa sạch mọi thứ\n\n**Xoá toàn bộ dữ liệu**, ở cuối **Nhập và xuất**, làm trống sổ sách và xóa khóa ứng dụng cùng các khóa bạn đã lưu.\n\n> Khôi phục và xóa không thể hoàn tác, và cả hai đều hỏi trước khi bắt đầu."
+      },
       "import": {
         "title": "Nhập dữ liệu từ ứng dụng khác",
         "summary": "Bản sao lưu Bluecoins, được ánh xạ bởi bạn trước khi ghi nhận.",
@@ -939,41 +920,29 @@
       "formats": {
         "title": "Đặc điểm của từng định dạng",
         "summary": "Ba phương thức xuất dữ liệu và mức độ nguyên vẹn của thông tin.",
-        "body": "Ứng dụng hỗ trợ xuất ra ba loại tệp phục vụ cho các mục đích khác nhau.\n\n---\n\n## .osb — toàn bộ sổ kế toán\n\nMột cơ sở dữ liệu SQLite đơn giản với tên riêng. Mọi thứ đều nằm trong này: tài khoản, danh mục, ngân sách, quy tắc, tệp đính kèm và mọi giao dịch. Đây là bản sao lưu đầy đủ giúp khôi phục ứng dụng về đúng trạng thái ban đầu.\n\nPhần mở rộng giúp hệ thống không dùng ứng dụng khác để mở tệp. Nội dung bên trong không bị mã hóa độc quyền.\n\n## JSON — sổ kế toán dưới dạng văn bản\n\nMọi thực thể được cấu trúc dễ đọc, dùng để chuyển sang công cụ khác hoặc viết trình chuyển đổi. Định dạng này chứa dữ liệu chứ không lưu cấu hình ứng dụng, tệp đính kèm hay giao diện màn hình.\n\n## CSV — bảng dữ liệu giao dịch\n\nMỗi giao dịch là một dòng, phù hợp với các ứng dụng bảng tính. Gồm ngày, loại, số tiền, loại tiền tệ, tài khoản, danh mục, người nhận, ghi chú. Tên tài khoản và danh mục hiển thị dưới dạng văn bản thuần túy không có liên kết, do đó tệp CSV dùng để làm báo cáo hơn là sao lưu.\n\n---\n\n> Khôi phục tệp `.osb` sẽ thay thế dữ liệu hiện có trên điện thoại. Nhập tệp JSON sẽ cộng dồn dữ liệu vào hệ thống."
+        "body": "Ứng dụng ghi ra ba loại tệp, mỗi loại dùng cho một việc khác nhau.\n\n---\n\n## .osb — toàn bộ sổ sách\n\nMột cơ sở dữ liệu SQLite thông thường với cái tên riêng. Tài khoản, danh mục, ngân sách, quy tắc và mọi giao dịch đều ở trong đó, và khôi phục nó đưa ứng dụng về đúng chỗ cũ.\n\nBản sao lưu ứng dụng tạo ra là một thư mục gồm hai tệp: `ledger.osb`, chính là cơ sở dữ liệu này, và `photos.zip`, ảnh hóa đơn đính kèm giao dịch của bạn. **Bản sao lưu (.osb)** trong phần Xuất chỉ lưu sổ sách, không có ảnh.\n\nPhần mở rộng tồn tại để điện thoại không mở nó bằng thứ khác. Nội dung không có gì độc quyền.\n\n## JSON — sổ sách dưới dạng văn bản\n\nMọi thực thể trong một cấu trúc dễ đọc, để chuyển sang công cụ khác hoặc viết bộ chuyển đổi. Nó mang dữ liệu, không mang ứng dụng: cài đặt, tệp đính kèm và bố cục màn hình không có trong đó. Ứng dụng ghi JSON nhưng không đọc lại.\n\n## CSV — bảng giao dịch\n\nMỗi giao dịch một dòng, cho bảng tính. Ngày, loại, số tiền, tiền tệ, tài khoản, danh mục, mặt hàng, ghi chú và phí. Tài khoản và danh mục là tên, không phải liên kết, nên CSV là một báo cáo chứ không phải bản sao lưu.\n\n---\n\n> Khôi phục một `.osb` thay thế những gì trên điện thoại. Không có gì được gộp."
       },
       "sealed": {
         "title": "Sao lưu được niêm phong",
         "summary": "Một bản sao vô dụng đối với bất kỳ ai tìm thấy nó.",
-        "body": "Bản sao lưu là một bản sao hoàn chỉnh của mọi thứ bạn từng ghi lại. Trên điện thoại, trong thư mục đám mây, trong đoạn chat với chính bạn — đó là một tệp, và các tệp có thể dịch chuyển.\n\n---\n\n## Việc niêm phong làm gì\n\nBản sao được mã hóa trước khi rời khỏi ứng dụng, bằng một mật khẩu do bạn chọn. Không có mật khẩu đó, tệp chỉ là các byte dữ liệu. Có nó, ứng dụng đọc lại chính xác như cũ.\n\n## Mật khẩu riêng\n\nMật khẩu sao lưu không phải là mã PIN của ứng dụng. Mã PIN bảo vệ điện thoại trong túi bạn, sáu chữ số là đủ cho việc đó, và có thể đổi ngay khi bạn nghi ngờ. Một tệp trên đám mây có thể bị sao lưu và tấn công chừng nào người ta còn muốn, và nó cần một mật khẩu thực sự.\n\n## Phải làm gì với nó\n\nHãy viết ra ở một nơi không phải điện thoại. Không có tính năng khôi phục: ứng dụng không thể mở bản niêm phong mà không có mật khẩu, và bất kỳ ai khác cũng vậy. Đó chính là mục đích.\n\n> Các bản sao tự động cũng có thể được niêm phong. Đặt mật khẩu một lần, và mọi bản sao ứng dụng tạo ra sau đó đều được niêm phong bằng mật khẩu đó."
-      }
-    },
-    "cloud": {
-      "what": {
-        "title": "Những gì được tải lên",
-        "summary": "Một tệp, khi bạn yêu cầu, và không có gì khác.",
-        "body": "Liên kết một dịch vụ đám mây chỉ làm một việc: cung cấp cho ứng dụng một thư mục để đặt tệp sao lưu.\n\n---\n\n## Những gì được đưa lên\n\nTệp sao lưu mới nhất, và chỉ khi có bản sao lưu được thực hiện — thủ công, hoặc theo lịch trình bạn đặt. Đó chính là tệp mà ứng dụng ghi vào điện thoại.\n\n## Những gì không bao giờ được đưa lên\n\n- Các giao dịch của bạn, dưới dạng giao dịch. Không có gì được đồng bộ, theo từng dòng, ở bất kỳ đâu.\n- Khóa và mã thông báo ngân hàng của bạn. Chúng nằm trong bộ nhớ bảo mật của điện thoại và không nằm trong bản sao lưu.\n- Không có bất kỳ thứ gì nếu bạn chưa liên kết dịch vụ.\n\n## Nó nằm ở đâu\n\nTrong một thư mục riêng của ứng dụng bên trong tài khoản của bạn. Ứng dụng chỉ có thể thấy những gì nó đặt ở đó và không có gì khác — nó không có quyền truy cập vào các tệp còn lại của bạn.\n\n> Hãy niêm phong các bản sao lưu trước khi bật tính năng tải lên. Tài khoản đám mây chỉ cách một mật khẩu là rơi vào tay người khác, và tệp đã niêm phong sẽ vô giá trị đối với họ."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Ba dịch vụ, một giao diện, một điểm khác biệt giữa chúng.",
-        "body": "Cả ba dịch vụ đều thực hiện cùng một chức năng và được liên kết theo cùng một cách: bạn đăng nhập, ứng dụng nhận một thư mục và các bản sao lưu được gửi đến đó.\n\n---\n\n## Yêu cầu của từng dịch vụ\n\n- **Dropbox** — đăng nhập và chọn thư mục. Không cần đăng ký, không cần cấu hình.\n- **Google Drive** — đăng nhập tài khoản Google và quyền truy cập chỉ giới hạn trong thư mục riêng của ứng dụng.\n- **OneDrive** — đăng nhập tài khoản Microsoft với các điều kiện tương tự.\n\n## Hủy liên kết\n\nHủy liên kết sẽ xóa kết nối và dừng việc tải lên. Các tệp đã tải lên vẫn giữ nguyên; ứng dụng không thể xóa những gì đã mất quyền truy cập và sẽ không xóa nếu không có yêu cầu.\n\n## Thêm dịch vụ khác\n\nMột dịch vụ là một tệp thực thi một giao diện. Ứng dụng không phân biệt sự khác nhau giữa chúng, đó là lý do việc thêm dịch vụ thứ ba chỉ mất một buổi chiều thay vì phải viết lại mã nguồn.\n\n> Chỉ một dịch vụ được liên kết tại một thời điểm. Việc chọn dịch vụ khác sẽ thay thế dịch vụ đầu tiên."
-      },
-      "auto": {
-        "title": "Tự động tải lên",
-        "summary": "Thời điểm chạy và điều gì xảy ra khi không thể tải lên.",
-        "body": "Tính năng tự động tải lên sẽ gửi mỗi bản sao lưu mới đến dịch vụ đã liên kết mà không cần hỏi lại.\n\n---\n\n## Thời điểm chạy\n\nSau khi tạo bản sao lưu — theo lịch trình bạn thiết lập hoặc làm thủ công. Không có lịch tải lên riêng biệt: bản sao được tạo và được tải lên ngay.\n\n## Khi không thể tải lên\n\nQuá trình tải lên bị bỏ qua và ứng dụng sẽ thông báo. Không có tệp dở dang nào trong thư mục và bản sao trên điện thoại không bị ảnh hưởng. Bản sao lưu tiếp theo sẽ thử lại.\n\nCác lý do thường gặp:\n\n1. Không có kết nối mạng.\n2. Dịch vụ đã bị hủy liên kết hoặc quyền truy cập đã bị thu hồi.\n3. Khóa bị khóa và không thể ghi bản sao được mã hóa.\n\n## Kiểm tra\n\nMàn hình đám mây hiển thị thời điểm tải lên lần cuối. Nếu ngày đó cũ hơn bản sao lưu gần nhất, quá trình tải lên đã không thành công.\n\n> Việc tải lên không bao giờ diễn ra ngầm qua dữ liệu di động mà không có bản sao lưu được tạo trước — không có lưu lượng truy cập nền nào ngoài bản sao lưu đó."
+        "body": "Bản sao lưu là bản sao đầy đủ của mọi thứ bạn từng ghi. Trên điện thoại, trong thư mục đám mây, trong cuộc trò chuyện với chính mình — nó là một tệp, và tệp thì đi khắp nơi.\n\n---\n\n## Niêm phong làm gì\n\nBản sao lưu niêm phong được mã hóa ngay khi ghi, bằng mật khẩu bạn chọn. Cả hai tệp đều được niêm phong: sổ sách thành `ledger.osb.enc` và kho ảnh thành `photos.zip.enc`. Không có mật khẩu, chúng chỉ là byte. Có mật khẩu, ứng dụng đọc lại đúng như cũ.\n\n## Mật khẩu riêng\n\nMật khẩu sao lưu không phải PIN của ứng dụng. PIN bảo vệ chiếc điện thoại trong túi, sáu chữ số là đủ cho việc đó, và có thể đổi ngay khi bạn nghi ngờ. Một tệp trên đám mây có thể bị sao chép và tấn công bao lâu tùy ý, nên nó cần một mật khẩu thật sự.\n\n## Làm gì với nó\n\nGhi nó ở đâu đó không phải điện thoại. Không có cách khôi phục: ứng dụng không mở được bản niêm phong nếu thiếu mật khẩu, và người khác cũng vậy. Đó chính là mục đích.\n\n> Bản sao tự động cũng được niêm phong khi đã đặt mật khẩu. **Bản sao lưu (.osb)** lưu từ phần Xuất thì không: đó là sổ sách trần."
       }
     },
     "security": {
       "lock": {
         "title": "Khóa và nơi lưu trữ khóa",
         "summary": "Mã PIN bảo vệ những gì và điều gì bảo vệ các khóa.",
-        "body": "Hai thành phần khác nhau được bảo vệ bằng hai cách khác nhau.\n\n---\n\n## Khóa ứng dụng\n\nMã PIN hoặc sinh trắc học của điện thoại, được yêu cầu khi mở ứng dụng. Tính năng này ngăn người khác đọc sổ cái khi đang cầm điện thoại đã mở khóa của bạn. Đây không phải là mã hóa: cơ sở dữ liệu vẫn nằm trên điện thoại trong mọi trường hợp.\n\n## Các khóa\n\nKhóa API và mã thông báo ngân hàng không nằm trong cơ sở dữ liệu. Chúng nằm trong bộ nhớ bảo mật của điện thoại, được hỗ trợ bởi phần cứng trên các thiết bị Android hiện đại và chỉ được đọc tại thời điểm sử dụng.\n\nKhi kho tiền bị khóa, trợ lý và các ngân hàng sẽ thông báo rõ ràng thay vì gặp lỗi bất thường.\n\n## Các tính năng nên bật\n\n- Khóa ứng dụng, nếu có ai khác cầm điện thoại của bạn.\n- Bản sao lưu được niêm phong, nếu bản sao rời khỏi điện thoại.\n- Cả hai, nếu bạn mang điện thoại ra ngoài.\n\n> Bạn cũng có thể yêu cầu nhập khóa trước khi tiện ích mở biểu mẫu, giúp điện thoại đã khóa không thể thêm giao dịch từ màn hình chính."
+        "body": "Hai thành phần khác nhau được bảo vệ bằng hai cách khác nhau.\n\n---\n\n## Khóa ứng dụng\n\nMã PIN hoặc sinh trắc học của điện thoại, được yêu cầu khi mở ứng dụng. Tính năng này ngăn người khác đọc sổ cái khi đang cầm điện thoại đã mở khóa của bạn. Đây không phải là mã hóa: cơ sở dữ liệu vẫn nằm trên điện thoại trong mọi trường hợp.\n\n## Các khóa\n\nKhóa API và mã thông báo ngân hàng không nằm trong cơ sở dữ liệu. Chúng nằm trong bộ nhớ bảo mật của điện thoại, được hỗ trợ bởi phần cứng trên các thiết bị Android hiện đại và chỉ được đọc tại thời điểm sử dụng.\n\n## Các tính năng nên bật\n\n- Khóa ứng dụng, nếu có ai khác cầm điện thoại của bạn.\n- Bản sao lưu được niêm phong, nếu bản sao rời khỏi điện thoại.\n- Cả hai, nếu bạn mang điện thoại ra ngoài.\n\n> Bạn cũng có thể yêu cầu nhập khóa trước khi tiện ích mở biểu mẫu, giúp điện thoại đã khóa không thể thêm giao dịch từ màn hình chính."
       },
       "apk": {
         "title": "Nội dung phiên bản cài đặt cung cấp",
         "summary": "Được đo lường trên tệp thực tế, không phải phỏng đoán.",
         "body": "APK thực chất là một tệp zip. Bất kỳ ai có nó đều có thể giải nén, đọc tài nguyên và dịch ngược mã nguồn. Do đó, vấn đề không phải là việc nó có đọc được hay không — mà là bên trong có gì để tìm.\n\n---\n\n## Những gì không có bên trong\n\n- Không có API key. Không có của bạn, cũng không phải của nhà phát triển — không có máy chủ, không có tài khoản và không có hóa đơn nào.\n- Không có token, không có mật khẩu, không có chuỗi hạt giống (seed).\n- Không có sổ cái. Dữ liệu của bạn không bao giờ rời khỏi chiếc điện thoại đã ghi nhận nó.\n\n## Những gì có bên trong\n\nMã nguồn, các chuỗi giao diện của mọi ngôn ngữ đi kèm và các biểu tượng. Tất cả dù sao cũng đều có trên GitHub.\n\n## Lý do được thiết kế theo cách này\n\nVì phương án thay thế là một khóa nằm trong `strings.xml`, chỉ cách lệnh `grep` của bất kỳ ai một bước, cùng với một hóa đơn đứng tên bạn. Khóa bạn dán vào là khóa chỉ điện thoại của bạn mới có.\n\n> Bản phát hành chính thức đã được thu gọn và lược bỏ, khiến việc đọc trở nên tẻ nhạt hơn là bất khả thi. Đó là mô tả trung thực về những gì việc làm rối mã nguồn mang lại."
+      },
+      "diagnostics": {
+        "title": "Gửi chẩn đoán",
+        "summary": "Nhật ký về những gì ứng dụng đã làm, không bao giờ về những gì bạn đã tiêu.",
+        "body": "Khi có gì trục trặc — một lần đồng bộ dừng lại, một lần nhập bị từ chối — ứng dụng giữ một nhật ký ngắn có thể giải thích sau đó. Nó ở lại trên điện thoại cho đến khi chính bạn gửi đi.\n\n---\n\n## Gửi nó\n\nMở **Giới thiệu** và tìm **Chẩn đoán**. Có hai nút:\n\n- **Gửi qua email** — mở ứng dụng thư với tệp đính kèm và không điền người nhận. Nếu không có ứng dụng thư, bảng chia sẻ sẽ mở ra.\n- **Lưu vào thư mục** — ghi tệp vào thư mục bạn đã chọn cho bản sao, hoặc yêu cầu bạn chọn một thư mục.\n\n## Nhật ký chứa gì\n\n- Trên cùng: phiên bản và bản dựng ứng dụng, phiên bản Android và mẫu điện thoại.\n- Ứng dụng đã làm gì và khi nào: một lượt chạy nền bắt đầu, một lần đồng bộ ngân hàng ghi vài dòng, một lần nhập thất bại.\n- Số đếm, thời lượng và tên lỗi.\n\n## Những gì không bao giờ có\n\n- Số tiền, số dư, ghi chú, người nhận, hay tên tài khoản, danh mục và thẻ của bạn.\n- Nội dung thông báo, và những gì bạn hỏi trợ lý.\n- Mã thông báo, khóa và mật khẩu.\n\nCác chuỗi số dài, IBAN, chuỗi giống mã thông báo và địa chỉ email được che đi trước khi một dòng được ghi, như một lớp bảo vệ thứ hai.\n\n---\n\n> Không có gì được gửi tự động. Nhật ký không bao giờ vượt quá hai tệp nhỏ trên điện thoại, và chỉ rời đi khi bạn nhấn một trong hai nút đó."
       },
       "widgets": {
         "title": "Tiện ích (widget) và khóa",
@@ -985,12 +954,12 @@
       "setting": {
         "title": "Đặt một hạn mức",
         "summary": "Một danh mục, một số tiền, và mọi thứ bắt đầu lại bao lâu một lần.",
-        "body": "Ngân sách là hạn mức đặt lên một danh mục. Nó mang một số tiền, đơn vị tiền của số đó, và một chu kỳ: tuần, tháng, quý hoặc năm.\n\n---\n\n## Chu kỳ nghĩa là gì\n\nChu kỳ không phải một khoảng thời gian mà bạn chọn điểm bắt đầu; nó là một nhịp. Ngân sách tháng bắt đầu lại vào ngày đầu mỗi tháng, ngân sách tuần vào đầu mỗi tuần. Những gì đã tiêu trước lúc chuyển kỳ vẫn ở lại với chu kỳ mà nó thuộc về.\n\n## Một danh mục, hay cả một nhánh\n\nHạn mức đặt trên danh mục cha sẽ tính mọi thứ bên dưới nó. Đặt lên Ăn uống thì cà phê và đi chợ được tính chung. Đặt thêm một hạn mức lên Cà phê thì hai bên được tính riêng — hạn mức hẹp hơn không bị trừ hai lần khỏi hạn mức rộng hơn.\n\n## Buộc vào một tài khoản\n\nNgân sách có thể giới hạn ở một tài khoản duy nhất. Nếu để trống, nó tính danh mục bất kể tiền ra từ đâu.\n\n> Hạn mức là thước đo, không phải luật. Vượt qua thì chẳng có gì bị chặn; con số chỉ quay lại và nói cho bạn biết."
+        "body": "Ngân sách là một giới hạn cho một danh mục. Nó mang một số tiền, tiền tệ của số tiền đó, và một kỳ — hằng tuần, hằng tháng, hằng quý hoặc hằng năm.\n\n---\n\n## Kỳ nghĩa là gì\n\nKỳ không phải một khoảng thời gian bạn chọn điểm bắt đầu; nó là một nhịp. Ngân sách hằng tháng bắt đầu lại vào ngày đầu mỗi tháng, hằng tuần thì vào đầu mỗi tuần. Những gì đã tiêu trước lúc chuyển kỳ ở lại với kỳ của nó.\n\n## Đúng một danh mục\n\nGiới hạn tính danh mục mà nó được đặt vào, và không tính gì bên dưới. Ngân sách cho Ăn uống chỉ giữ những gì ghi trực tiếp vào Ăn uống; cà phê ghi vào Cà phê cần ngân sách riêng.\n\n## Gắn ngân sách với một tài khoản\n\nNgân sách có thể giới hạn trong một tài khoản. Nếu không đặt, nó tính danh mục bất kể tiền đến từ đâu.\n\n> Giới hạn là thước đo, không phải luật. Không gì bị chặn khi vượt qua; con số chỉ đổi màu và báo cho bạn."
       },
       "counting": {
         "title": "Những gì bị trừ vào nó",
-        "summary": "Chi tiêu đã chấp nhận trong danh mục, quy đổi sang tiền của ngân sách.",
-        "body": "Ngân sách tính những gì thực sự đã tiêu trong danh mục của nó trong chu kỳ hiện tại.\n\n---\n\n## Những gì được tính\n\n- Chi tiêu trong danh mục, hoặc trong bất kỳ danh mục nào bên dưới nó.\n- Chỉ những giao dịch đã chấp nhận. Bản nháp chờ đến khi bạn chấp nhận, còn giao dịch đã hủy thì không bao giờ đến.\n- Chỉ những giao dịch được đánh dấu tính vào thống kê. Thứ bạn đã để riêng ra thì ở đây cũng để riêng.\n\n## Những gì không\n\n- Thu nhập, dù mang danh mục nào.\n- Chuyển khoản giữa các tài khoản của chính bạn — dời tiền không phải là tiêu tiền.\n- Chỉnh sửa số dư, trừ khi bạn để nó tính vào thống kê.\n\n## Tiền tệ\n\nGiao dịch bằng đơn vị tiền khác được quy đổi theo tỷ giá lưu ngay trên giao dịch đó, không phải tỷ giá hôm nay. Con số ngân sách hiển thị cho một tuần đã qua không trôi theo tỷ giá.\n\n> Vượt hạn mức hiện ra là số tiền đã vượt, chứ không phải phần còn lại âm — câu hỏi thường là vượt bao xa, không phải cách số không bao xa."
+        "summary": "Khoản chi đã chấp nhận trong chính danh mục đó, trừ đi tiền được hoàn.",
+        "body": "Ngân sách tính những gì thực sự đã tiêu trong danh mục của nó trong kỳ hiện tại.\n\n---\n\n## Những gì được tính\n\n- Khoản chi trong chính danh mục đó. Danh mục con bên dưới không được tính: ngân sách cho Ăn uống không thấy những gì ghi vào Đi chợ.\n- Khoản hoàn tiền trong danh mục. Một khoản chi ghi với dấu cộng — tiền quay về — trừ số tiền của nó khỏi phần đã tiêu.\n- Chỉ những giao dịch đã chấp nhận. Bản nháp chờ đến khi bạn chấp nhận, còn giao dịch đã hủy thì không bao giờ đến.\n\n## Những gì không\n\n- Thu nhập, dù mang danh mục nào.\n- Chuyển khoản giữa các tài khoản của bạn — chuyển tiền không phải là tiêu tiền.\n- Điều chỉnh số dư.\n\n## Khi tiền về nhiều hơn tiền ra\n\nMột kỳ mà hoàn tiền vượt chi tiêu được tính là chưa tiêu gì. Ngân sách hiển thị toàn bộ giới hạn còn lại, không bao giờ hơn, và không có cảnh báo nào.\n\n## Tiền tệ\n\nGiao dịch bằng tiền tệ khác được quy đổi theo tỷ giá lưu trên chính giao dịch đó, không theo tỷ giá hôm nay. Con số ngân sách cho một tuần đã qua không trôi theo biến động tỷ giá.\n\n> Vượt giới hạn được hiển thị bằng phần đã vượt, không phải phần còn lại âm — câu hỏi thường là vượt bao xa, chứ không phải cách số không bao xa."
       }
     },
     "reports": {
@@ -1003,13 +972,18 @@
         "title": "Những gì báo cáo không tính",
         "summary": "Các khoản chuyển tiền và mọi thứ bạn đã yêu cầu không tính.",
         "body": "Báo cáo là một tổng số có quy tắc, và các quy tắc quan trọng hơn tổng số đó.\n\n---\n\n## Chuyển tiền không bao giờ được tính\n\nChuyển tiền từ tiền mặt vào thẻ không phải là chi tiêu. Việc tính khoản này sẽ khiến tháng bạn chuyển tiền trông giống như tháng bạn đã tiêu tiền. Cả hai chiều của một giao dịch chuyển tiền đều bị loại khỏi cả hai tổng.\n\n## Tài khoản không tính nằm ngoài tổng số\n\nMột tài khoản có loại nằm trong nhóm không tính sẽ được theo dõi nhưng không được cộng vào giá trị ròng hoặc số tiền có thể chi tiêu của bạn. Không có gì khác thay đổi về tài khoản đó.\n\n## Thu nhập và chi phí có nghĩa là gì ở đây\n\nDấu của số tiền và không có gì khác. Tiền hoàn lại là thu nhập vì tiền đã đến; không cần và không tồn tại danh mục thu nhập âm.\n\n## Chuyển đổi rồi mới cộng\n\nSố tiền bằng các loại tiền tệ khác được chuyển đổi sang tiền tệ cơ sở theo tỷ giá được ghi trong từng giao dịch, rồi mới được cộng lại. Đây là lý do tại sao báo cáo năm ngoái không thay đổi khi tỷ giá hôm nay thay đổi.\n\n> Một danh mục không có giao dịch trong kỳ sẽ không xuất hiện. Một phần trống không mang lại thông tin."
+      },
+      "tabs": {
+        "title": "Chín báo cáo",
+        "summary": "Một kỳ, chín cách nhìn.",
+        "body": "Thanh bên trái chứa mọi báo cáo. Tất cả đều đọc cùng một kỳ, chọn một lần ở trên cùng.\n\n---\n\n## Mỗi báo cáo trả lời điều gì\n\n- **Tổng quan** — kỳ này tốn bao nhiêu, và so với kỳ trước thế nào.\n- **Danh mục** — tiền đã đi đâu, dưới dạng một thanh bạn có thể chạm để chỉ giữ những danh mục bạn quan tâm.\n- **Mặt hàng** — bạn đã mua gì, từng dòng, đếm bao lâu một lần và bao nhiêu.\n- **Danh sách** — cùng những lần mua đó nhưng nguyên vẹn, nên một giỏ hàng lặp lại hiện ra như một thứ.\n- **Thẻ** — mỗi thẻ tốn của bạn bao nhiêu.\n- **Ngân sách** — mỗi ngân sách so với số thực tiêu trong kỳ.\n- **Dòng tiền** — thu so với chi, từng kỳ một.\n- **Tài sản** — những gì bạn sở hữu, theo thời gian.\n- **Phí** — những gì ngân hàng và sàn giao dịch thu thêm, theo tài khoản và theo loại giao dịch.\n\n## Sắp xếp chúng\n\n**Giao diện › Bảng báo cáo** quyết định thanh bên giữ những báo cáo nào và theo thứ tự nào; luôn có ít nhất một báo cáo ở lại. Một cú vuốt ngắn lên hoặc xuống ở bất kỳ đâu trên thanh sẽ chuyển sang báo cáo kế tiếp.\n\n## Đi tới giao dịch phía sau một con số\n\nMọi dòng, thanh và nhóm đều chạm được. Chạm vào một cái sẽ mở danh sách giao dịch đã được lọc đúng những gì tạo nên con số đó.\n\n---\n\n> Mặt hàng và Danh sách được dựng từ các mục bạn viết. Giao dịch không có danh sách vẫn được tính vào tổng, nhưng không có gì để hiển thị ở hai báo cáo đó."
       }
     },
     "rhythm": {
       "recurring": {
         "title": "Khoản thanh toán định kỳ",
         "summary": "Những gì được tạo, khi nào và những gì đang chờ bạn.",
-        "body": "Tiền thuê nhà, tiền thuê bao, tiền lương — tiền di chuyển theo lịch trình có thể được nhập một lần và lặp lại.\n\n---\n\n## Khoản định kỳ gồm những gì\n\nMột giao dịch hoàn chỉnh — số tiền, tài khoản, danh mục, người nhận, ghi chú — và lịch trình: hàng ngày, hàng tuần, hàng tháng hoặc hàng năm, bắt đầu từ ngày bạn chọn.\n\n## Khi nào giao dịch chạy\n\nỨng dụng kiểm tra mỗi khi khởi động và một tiến trình nền kiểm tra khi ứng dụng đóng. Mọi lượt chạy đến hạn kể từ lần kiểm tra trước đều được tạo, do đó điện thoại tắt nguồn trong một tuần vẫn cập nhật lại thay vì mất các mục nhập.\n\n## Nhắc nhở\n\nLời nhắc có thể đến trước khi chạy mười hai khoản giờ, để một khoản thanh toán bạn phải thực hiện thủ công không bị quên vào ngày hôm sau.\n\n## Dừng khoản định kỳ\n\nMột khoản định kỳ có thể bị tạm dừng hoặc xóa, và không thao tác nào ảnh hưởng đến các giao dịch đã được tạo trước đó. Chúng giờ là các dòng thông thường.\n\n> Không có sự phỏng đoán nào. Khoản định kỳ tạo chính xác những gì bạn đã nhập vào đó, vào ngày đến hạn và không bao giờ tự động điều chỉnh số tiền."
+        "body": "Tiền thuê nhà, tiền thuê bao, tiền lương — tiền di chuyển theo lịch trình có thể được nhập một lần và lặp lại.\n\n---\n\n## Khoản định kỳ gồm những gì\n\nMột giao dịch hoàn chỉnh — số tiền, tài khoản, danh mục, người nhận, ghi chú — và lịch trình: hàng ngày, hàng tuần, hàng tháng hoặc hàng năm, bắt đầu từ ngày bạn chọn.\n\n## Khi nào giao dịch chạy\n\nỨng dụng kiểm tra mỗi khi khởi động và một tiến trình nền kiểm tra khi ứng dụng đóng. Mọi lượt chạy đến hạn kể từ lần kiểm tra trước đều được tạo, do đó điện thoại tắt nguồn trong một tuần vẫn cập nhật lại thay vì mất các mục nhập.\n\n## Nhắc nhở\n\nMỗi khoản thanh toán định kỳ bạn nhập thủ công có lời nhắc riêng: mặc định trước ngày đến hạn một ngày, lúc 12:00. Trong trình chỉnh sửa của nó, bạn chọn nhắc trước bao nhiêu ngày và lúc mấy giờ, hoặc tắt lời nhắc. Khoản thanh toán tự động ghi không cần lời nhắc và sẽ không nhận lời nhắc.\n\n## Dừng khoản định kỳ\n\nMột khoản định kỳ có thể bị tạm dừng hoặc xóa, và không thao tác nào ảnh hưởng đến các giao dịch đã được tạo trước đó. Chúng giờ là các dòng thông thường.\n\n> Không có sự phỏng đoán nào. Khoản định kỳ tạo chính xác những gì bạn đã nhập vào đó, vào ngày đến hạn và không bao giờ tự động điều chỉnh số tiền."
       },
       "widget": {
         "title": "Tiện ích và công cụ nhập",
@@ -1021,7 +995,7 @@
       "writing": {
         "title": "Cách ghi một giao dịch",
         "summary": "Nút cộng, bốn ô, phần còn lại khi cần.",
-        "body": "Nút **cộng** dưới cùng danh sách giao dịch mở biểu mẫu. Chỉ số tiền là bắt buộc.\n\n---\n\n## Bốn ô quan trọng\n\n1. **Số tiền.** Bàn phím là máy tính: gõ `12+8`, `340/2`, `(50+30)*0.9` và nó dừng ở con số. Dấu do nút **−/+** trong ô quyết định, không phải dấu trừ gõ tay.\n2. **Loại.** Chi, thu hay chuyển khoản, ở trên cùng. Chuyển khoản hỏi tài khoản thứ hai và, nếu khác tiền tệ, hỏi thực nhận bao nhiêu.\n3. **Tài khoản.** Tiền đi từ đâu. Giữ nguyên tài khoản bạn dùng lần trước.\n4. **Danh mục.** Đó là gì. Báo cáo chỉ dựa vào nó.\n\n## Những thứ sẵn sàng khi cần\n\n- **Mục** — bạn đã mua gì, bằng lời của bạn. Gõ một mục đã dùng, phần còn lại của biểu mẫu tự điền như lần trước.\n- **Người nhận** — trả cho ai.\n- **Thẻ** — bất cứ điều gì bạn sẽ muốn lọc sau này.\n- **Ảnh** — cái kẹp giấy đính hóa đơn.\n- **Chia nhỏ** — tách số tiền thành các phần, mỗi phần có danh mục và tài khoản riêng.\n\n## Lối vào nhanh hơn\n\nTiện ích trên màn hình chính mở đúng biểu mẫu này. Dưới biểu mẫu có ô kèm micrô: nói hoặc gõ *cà phê 45 bằng thẻ*, trợ lý điền các ô, bạn kiểm lại.\n\n> Sửa một giao dịch cũng là màn hình đó. Không có gì đã viết bị mất vì bạn mở lại."
+        "body": "Nút **cộng** dưới cùng danh sách giao dịch mở biểu mẫu. Chỉ số tiền là bắt buộc.\n\n---\n\n## Bốn ô quan trọng\n\n1. **Số tiền.** Bàn phím là máy tính: gõ `12+8`, `340/2`, `(50+30)*0.9` và nó dừng ở con số. Dấu do nút **−/+** trong ô quyết định, không phải dấu trừ gõ tay.\n2. **Loại.** Chi, thu hay chuyển khoản, ở trên cùng. Chuyển khoản hỏi tài khoản thứ hai và, nếu khác tiền tệ, hỏi thực nhận bao nhiêu.\n3. **Tài khoản.** Tiền đi từ đâu. Giữ nguyên tài khoản bạn dùng lần trước.\n4. **Danh mục.** Đó là gì. Báo cáo chỉ dựa vào nó.\n\n## Những thứ sẵn sàng khi cần\n\n- **Mục** — bạn đã mua gì, bằng lời của bạn. Sau hai chữ cái, mọi mục bạn từng viết mà khớp đều được gợi ý. Chọn một mục sẽ đặt loại và dấu như lần gần nhất; số tiền và tiền tệ cũng lấy từ lần đó, còn tài khoản và danh mục là những cái bạn dùng với nó thường xuyên nhất. Những gì được sao chép do **Cài đặt › Giao dịch › Khi chọn mục, điền** quyết định.\n- **Người nhận** — trả cho ai.\n- **Thẻ** — bất cứ thứ gì bạn muốn lọc sau này.\n- **Ảnh** — kẹp giấy đính kèm một hóa đơn.\n- **Chia** — chia số tiền thành nhiều phần, mỗi phần có danh mục và tài khoản riêng.\n\n## Điền những gì\n\nCác công tắc trong **Cài đặt › Giao dịch › Khi chọn mục, điền** có tác dụng ở hai chỗ: khi bạn chọn một món từ gợi ý, và khi **Bắt đầu từ giao dịch gần nhất** đang bật và biểu mẫu mới mở ra sẵn với giao dịch gần nhất. Mỗi công tắc ứng với một trường; trường có công tắc tắt được giữ nguyên.\n\nTrợ lý chỉ nghe theo hai trong số đó, tài khoản và danh mục, và chỉ khi **Bắt đầu từ giao dịch gần nhất** cũng bật: những gì nó không hiểu được từ lời bạn sẽ lấy từ giao dịch gần nhất. Thẻ và phần còn lại trợ lý không bao giờ điền theo cách này.\n\n## Những cách nhanh hơn\n\nTiện ích trên màn hình chính mở đúng biểu mẫu này. Bên dưới biểu mẫu có một ô nhập kèm micrô: nói hoặc gõ *cà phê 45 bằng thẻ* và trợ lý điền các ô để bạn kiểm tra.\n\n> Sửa một giao dịch là cùng màn hình đó. Mở lại không làm mất gì bạn đã viết."
       },
       "accounts": {
         "title": "Cách thêm tài khoản",
@@ -1034,23 +1008,28 @@
         "body": "Danh mục là thứ duy nhất báo cáo dựa vào, nên mười phút cho chúng là đáng.\n\n---\n\n## Một cái cây, không phải danh sách\n\nMột danh mục có thể nằm dưới danh mục khác: *Ăn uống › Đi chợ*, *Ăn uống › Nhà hàng*. Báo cáo đọc cả cha lẫn con, nên ăn uống có thể xem bằng một con số hoặc theo từng phần.\n\n## Chi hay thu\n\nMỗi danh mục là một trong hai, và điều đó không đổi. Hoàn tiền không phải danh mục thu: đó là tiền quay lại một danh mục chi, và dấu của số tiền nói điều đó.\n\n## Giữ danh sách ngắn\n\nMột danh mục bạn chưa từng dùng để lọc khiến mỗi giao dịch tốn thêm một lần chạm. Bắt đầu với mười. Chỉ tách khi một con số trong báo cáo quá thô cho câu hỏi bạn thực sự đặt ra.\n\n## Biểu tượng và màu\n\nCả hai đều tùy chọn. Danh mục không có chúng được vẽ từ chính tên nó, luôn cùng một màu, nên danh sách vẫn dễ đọc.\n\n> Xóa một danh mục vẫn để giao dịch của nó tại chỗ, chỉ là không có danh mục. Không mất gì, và báo cáo kế tiếp hiển thị chúng là chưa phân loại."
       },
       "tags": {
-        "title": "Thẻ, người nhận và mục",
-        "summary": "Ba danh sách tự đầy lên trong lúc bạn viết.",
-        "body": "Ba ô của biểu mẫu giữ danh sách riêng, và cả ba lớn lên nhờ được dùng.\n\n---\n\n## Người nhận\n\nCửa hàng hoặc người. Viết một lần, sau đó được gợi ý. Màn hình **Payees** cho thấy mỗi người tốn của bạn bao nhiêu và đổi tên một người ở mọi nơi cùng lúc.\n\n## Thẻ\n\nMọi thứ danh mục không trả lời được: một kỳ nghỉ, một lần sửa nhà, người bạn chia chi phí cùng. Một giao dịch mang được nhiều thẻ. Màn hình **Tags** đếm mỗi thẻ được dùng bao nhiêu lần, và bộ lọc tìm ra chúng.\n\n## Mục\n\nThứ bạn thực sự đã mua. Gõ một mục đã dùng, phần còn lại của giao dịch tự điền từ lần trước — số tiền, tài khoản, danh mục và người nhận. Vì vậy mục đáng để viết.\n\n---\n\n> Không cái nào trong ba là bắt buộc. Chúng tồn tại để giao dịch thứ tư cùng loại chỉ tốn hai lần chạm thay vì sáu."
+        "title": "Mặt hàng và thẻ",
+        "summary": "Hai danh sách tự đầy lên trong lúc bạn viết.",
+        "body": "Hai ô trên biểu mẫu giữ danh sách riêng, và cả hai lớn dần nhờ được dùng.\n\n---\n\n## Mặt hàng\n\nThứ bạn đã mua. Bắt đầu gõ một mặt hàng bạn từng dùng và nó sẽ được gợi ý; chọn nó, phần còn lại của giao dịch tự điền — số tiền từ lần trước, tài khoản và danh mục bạn dùng với nó thường xuyên nhất. Đó là lý do một mặt hàng đáng được viết ra.\n\nMàn hình **Mặt hàng** hiển thị tất cả, mỗi thứ được mua bao lâu một lần, và cho phép bạn đặt giá thường lệ và danh mục thường lệ.\n\n## Thẻ\n\nNhững gì danh mục không trả lời được: một kỳ nghỉ, một lần sửa nhà, một người cùng bạn chia chi phí. Một giao dịch có thể mang nhiều thẻ, và mỗi thẻ giữ màu riêng. Màn hình **Thẻ** đếm mỗi thẻ được dùng bao nhiêu lần, và bộ lọc tìm ra chúng.\n\n---\n\n> Cả hai đều không bắt buộc. Chúng tồn tại để giao dịch thứ tư cùng loại chỉ cần hai lần chạm thay vì sáu."
       },
       "appearance": {
         "title": "Cách chỉnh giao diện",
         "summary": "Chủ đề, màu nhấn, độ bão hòa, bề mặt và những màu vẫn dễ đọc.",
-        "body": "Mọi thứ về giao diện nằm dưới **Appearance**, và mỗi thay đổi hiện ngay trên bản xem trước phía trên các nút.\n\n---\n\n## Chủ đề\n\nSáng, tối, hoặc theo điện thoại. Cả ba đều được vẽ đầy đủ: tối không phải một lớp lọc phủ lên sáng.\n\n## Màu nhấn\n\nMười bốn màu, hoặc sắc riêng bạn chọn từ vòng màu. Màu nhấn quyết định nút bấm, dấu hiệu và sắc nền của các bề mặt.\n\n## Độ bão hòa và bề mặt\n\n- **Độ bão hòa** — rực, thường hoặc dịu: màu nói to đến đâu.\n- **Bề mặt** — loại nhuốm màu đi theo sắc của màu nhấn; loại đơn sắc giữ đen và xám, chỉ để màu ở nơi có ý nghĩa: số tiền và các nút.\n\n## Thị giác màu\n\nMù màu lục, mù màu đỏ, mù màu lam và mù màu toàn phần thay các màu thu, chi và chuyển khoản bằng bộ vẫn phân biệt được. Mù màu toàn phần bỏ màu khỏi cả bề mặt.\n\n## Cỡ chữ\n\nĐi theo thiết lập trợ năng của Android, hoặc đặt riêng tại đây.\n\n> Các thẻ dưới cùng cũng chỉnh được: năm màn hình nào đứng ở đó là do bạn chọn."
+        "body": "Mọi thứ về vẻ ngoài nằm trong **Giao diện**, và mọi thay đổi hiện ngay trên bản xem trước phía trên các nút điều khiển.\n\n---\n\n## Chủ đề\n\nSáng, tối, hoặc theo điện thoại. Cả ba đều được vẽ trọn vẹn — tối không phải một bộ lọc phủ lên sáng.\n\n## Màu nhấn\n\nMười bốn màu, hoặc sắc độ riêng của bạn từ vòng màu. Màu nhấn quyết định nút, dấu và sắc của bề mặt.\n\n## Độ bão hòa và bề mặt\n\n- **Độ bão hòa** — rực, bình thường hoặc dịu, cho biết màu sắc nổi bật đến đâu.\n- **Bề mặt** — có sắc thì theo màu nhấn, đơn sắc giữ đen và xám và chỉ để màu ở nơi nó mang ý nghĩa: số tiền và nút điều khiển.\n\n## Thị giác màu\n\nDeuteranopia, protanopia, tritanopia và achromatopsia đều thay màu thu, chi và chuyển khoản bằng một bộ vẫn phân biệt được. Achromatopsia bỏ hoàn toàn màu khỏi bề mặt.\n\n## Cỡ chữ\n\nTheo cỡ chữ trong cài đặt trợ năng của Android, hoặc được đặt riêng ở đây.\n\n## Những màn hình bạn giữ\n\nỨng dụng bắt đầu chỉ với **Giao dịch**. Khi chỉ có một màn hình thì không có dải thẻ, và màn hình đơn giản mang tên Giao dịch. Trong **Thẻ** bạn có thể thêm lịch, ngân sách, báo cáo và khoản định kỳ — tối đa năm màn hình, theo thứ tự bạn kéo. Giao dịch luôn ở lại. Từ hai màn hình trở lên, dải thẻ xuất hiện và màn hình mang tên Tổng quan.\n\n> Báo cáo cũng được sắp xếp ở đây: **Bảng báo cáo** quyết định thanh bên giữ những báo cáo nào, và theo thứ tự nào."
+      },
+      "sheets": {
+        "title": "Bảng trượt và xác nhận",
+        "summary": "Cửa sổ bật lên từ bên dưới, và bước rủi ro chỉ hỏi một lần.",
+        "body": "Các lựa chọn, bộ chọn và biểu mẫu nhỏ không chiếm cả màn hình. Chúng trồi lên từ đáy dưới dạng một bảng trượt, và màn hình phía sau vẫn ở nguyên chỗ.\n\n---\n\n## Bảng trượt\n\nBảng trượt lướt lên từ mép dưới, có một tay nắm nhỏ ở trên. Để đóng, hãy vuốt nó xuống.\n\n## Xác nhận\n\nMọi thứ không thể hoàn tác — xóa, khôi phục bản sao lưu, xóa dữ liệu của bạn — hỏi một lần: **Bạn có chắc muốn làm điều này không?**, với **Huỷ** và **Xác nhận**. Huỷ, hoặc vuốt bảng đi, và không có gì xảy ra.\n\n## Khi bật khóa ứng dụng\n\n**Khôi phục từ bản sao lưu** và **Xoá toàn bộ dữ liệu** hỏi PIN thay cho xác nhận thông thường, để ai nhặt được chiếc điện thoại bị bỏ quên khi đang mở khóa cũng không thể xóa sạch nó.\n\n> Một câu hỏi, một lần. Không có bước thứ hai nào phải bấm qua sau khi bạn xác nhận."
       },
       "security": {
         "title": "Cách khóa lại",
-        "summary": "Mã PIN, sinh trắc học, két cho khóa và bản sao niêm phong.",
-        "body": "Bảo mật là một màn hình, và nó giữ bốn thứ khác nhau.\n\n---\n\n## Khóa ứng dụng\n\nMột mã PIN và, nếu bạn muốn, sinh trắc học của điện thoại. Hỏi khi mở. Nó ngăn người đang cầm điện thoại đã mở khóa của bạn đọc sổ sách.\n\n## Khóa tiện ích\n\nThêm giao dịch từ màn hình chính có thể đòi mã PIN trước. Không bật được khi chưa có khóa ứng dụng: sẽ chẳng có gì để hỏi.\n\n## Két\n\nKhóa API và token ngân hàng không nằm trong cơ sở dữ liệu. Chúng ở trong kho lưu trữ an toàn của điện thoại, và ứng dụng nói thẳng khi chúng đang khóa, thay vì hỏng theo cách khác.\n\n## Bản sao niêm phong\n\nMật khẩu sao lưu riêng, khác mã PIN, mã hóa từng bản sao trước khi rời ứng dụng. Sáu chữ số là đủ cho chiếc điện thoại trong túi; một tệp trên đám mây cần mật khẩu thật sự.\n\n---\n\n> Không có tài khoản và không có máy chủ. Không gì ở đây bảo vệ dữ liệu khỏi chúng tôi, vì chúng tôi chưa bao giờ có nó: nó bảo vệ một chiếc điện thoại và những tệp mà máy ghi ra."
+        "summary": "Mã PIN, sinh trắc học, kho lưu trữ an toàn cho khóa và bản sao niêm phong.",
+        "body": "Bảo mật là một màn hình, và nó chứa bốn thứ riêng biệt.\n\n---\n\n## Khóa ứng dụng\n\nMột mã PIN, và sinh trắc học của điện thoại nếu bạn muốn. Được hỏi khi mở ứng dụng. Nó ngăn người cầm chiếc điện thoại đang mở khóa của bạn đọc sổ sách.\n\n## Khóa tiện ích\n\nThêm giao dịch từ màn hình chính có thể yêu cầu PIN trước. Không bật được khi chưa có khóa ứng dụng, vì sẽ chẳng có gì để hỏi.\n\n## Các khóa\n\nKhóa API và mã thông báo ngân hàng không nằm trong cơ sở dữ liệu. Chúng ở trong bộ nhớ an toàn của điện thoại và chỉ được đọc đúng lúc dùng.\n\n## Bản sao lưu niêm phong\n\nMột mật khẩu sao lưu riêng, tách khỏi PIN, mã hóa mọi bản sao lưu ứng dụng tạo ra, kể cả các bản sao được ghi vào thư mục của bạn. Sáu chữ số là đủ cho chiếc điện thoại trong túi; một tệp trong thư mục đám mây cần một mật khẩu thật sự.\n\n---\n\n> Không có tài khoản, không có máy chủ. Không gì ở đây bảo vệ dữ liệu khỏi chúng tôi, vì chúng tôi chưa bao giờ có nó — nó bảo vệ một chiếc điện thoại và các tệp nó ghi ra."
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Món hàng mới",
     "edit": "Sửa món hàng",
     "name": "Tên",
@@ -1068,7 +1047,8 @@
     "orderLeast": "Dùng ít nhất",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Ít nhất bấy nhiêu"
+    "atLeast": "Ít nhất bấy nhiêu",
+    "sort": "Sắp xếp"
   },
   "recurring": {
     "new": "Lịch mới",
@@ -1079,6 +1059,7 @@
     "interval": "Mỗi",
     "autoPost": "Ghi sổ tự động",
     "autoPostHint": "Ghi giao dịch vào ngày đến hạn mà không hỏi.",
+    "reminder": "Nhắc nhở",
     "skip": "Bỏ qua lần tới",
     "runNow": "Chạy những khoản đến hạn",
     "finished": "Đã xong",
@@ -1094,32 +1075,6 @@
     },
     "posted_other": "Đã ghi {{count}} giao dịch"
   },
-  "cloud": {
-    "connect": "Kết nối",
-    "backup": "Sao lưu",
-    "fieldToken": "Token truy cập",
-    "hintDropbox": "Một token bạn tự tạo trong Dropbox App Console. Nó chỉ chạm tới thư mục của chính nó.",
-    "hintDrive": "Mã truy cập bạn tự tạo. Nó chỉ tới được thư mục mà Drive giữ cho ứng dụng này.",
-    "services": "Cất ở đâu",
-    "chooseService": "Chọn một dịch vụ",
-    "linked": "Đã kết nối với {{name}}",
-    "notLinked": "Chưa kết nối",
-    "uploadNow": "Tải lên bản sao mới nhất",
-    "uploading": "Đang tải lên…",
-    "uploaded": "Đã tải lên {{name}}",
-    "uploadNothing": "Chưa có bản sao nào để tải lên",
-    "uploadOff": "Chưa có dịch vụ nào được kết nối",
-    "autoUpload": "Tải lên mọi bản sao",
-    "autoUploadHint": "Mỗi bản sao tự động đều được gửi đi ngay khi được tạo.",
-    "lastUpload": "Lần cuối {{when}}",
-    "neverUploaded": "Chưa tải lên thứ gì",
-    "errorCredentials": "Dịch vụ từ chối những thông tin đó",
-    "errorNetwork": "Không liên lạc được với dịch vụ",
-    "errorRateLimited": "Dịch vụ xin tạm dừng",
-    "errorMalformed": "Dịch vụ trả lời bằng thứ không đọc được",
-    "errorUnsupported": "Dịch vụ này chưa làm được điều đó",
-    "hintOnedrive": "Dán mã truy cập OneDrive."
-  },
   "apiKeys": {
     "banking": "Ngân hàng",
     "ai": "Nhà cung cấp AI",
@@ -1132,14 +1087,12 @@
     "fiatHint": "Tỷ giá tiền tệ.",
     "cryptoHint": "Tỷ giá tiền mã hóa.",
     "check": "Kiểm tra",
+    "keyPlaceholder": "Dán khóa",
     "keyValid": "Khóa hoạt động",
     "keyInvalid": "Khóa bị từ chối",
     "keyUnknown": "Không kiểm tra được",
     "currencies": "Tiền tệ",
     "aiShort": "AI",
-    "about": "Cách hoạt động",
-    "aboutBody": "Các khóa được mã hóa. Mật khẩu mở chúng trong số ngày bạn chọn, sau đó tự khóa lại. Xóa thì không cần mật khẩu — cố ý, vì mất điện thoại thì phải xóa thật nhanh.",
-    "days": "Ngày",
     "attempts": "Lần thử",
     "eraseAfter": "Xóa sau khi nhập sai"
   },
@@ -1152,27 +1105,21 @@
     "budgetOver": "Vượt ngân sách",
     "budgetOverHint": "Khi ngân sách vượt quá giới hạn.",
     "recurringDue": "Đến hạn thanh toán định kỳ",
-    "recurringDueHint": "Nửa ngày trước khoản thanh toán bạn nhập thủ công.",
+    "recurringDueHint": "Mỗi khoản thanh toán bạn nhập thủ công có lời nhắc riêng — trước một ngày lúc 12:00, trừ khi bạn đặt khác trong trình chỉnh sửa của nó.",
     "recurringDueBody": "{{name}} đã đến hạn",
-    "vaultExpiry": "Kho lưu khóa sắp đóng",
-    "vaultExpiryHint": "Trước khi kho lưu quên khóa của bạn và yêu cầu nhập lại mật khẩu.",
     "draftsWaiting": "Bản nháp đang chờ",
     "draftsWaitingHint": "Một số ghi chép vẫn là bản nháp.",
-    "draftsBody": "Hãy điền nốt những bản nháp đang chờ.",
+    "draftsCount_other": "{{count}} bản nháp đang chờ được điền.",
     "systemHint": "Gửi qua Android, xuất hiện khi ứng dụng đóng.",
     "inAppHint": "Hiển thị dạng thông báo nổi khi ứng dụng đang mở.",
     "permission": "Thông báo đang tắt trong Android.",
-    "scheduleTitle": "Lịch",
-    "everyDays": "Mỗi N ngày",
     "atTime": "Lúc",
     "daysBefore": "Trước bao nhiêu ngày",
     "allow": "Cho phép",
-    "bankWrote": "Từ ngân hàng",
-    "bankWroteHint": "Khi đồng bộ mang về giao dịch mới.",
     "channelLimits": "Giới hạn",
     "channelLimitsHint": "Ngân sách bạn đã vượt qua.",
     "channelReminders": "Nhắc nhở",
-    "channelRemindersHint": "Khoản phải trả, bản nháp, két sắp đóng.",
+    "channelRemindersHint": "Khoản phải trả, bản nháp đang chờ.",
     "channelSync": "Đồng bộ",
     "channelSyncHint": "Những gì ngân hàng tự ghi vào sổ.",
     "confirmations": "Hiện xác nhận trong ứng dụng",
@@ -1194,7 +1141,7 @@
     "custom": "Tùy chỉnh",
     "clearAll": "Xóa tất cả thông báo",
     "cleared": "Đã xóa thông báo",
-    "autoDraft": "Tự tạo bản nháp",
+    "autoDraft": "Từ thông báo — tự tạo bản nháp",
     "autoDraftHint": "Thông báo từ ứng dụng đã liên kết trở thành bản nháp."
   },
   "cashFlow": {

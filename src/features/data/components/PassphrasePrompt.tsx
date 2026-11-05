@@ -96,15 +96,6 @@ export const PassphrasePrompt = ({
             void onConfirm(chosen);
           }}
         />
-
-        <Button
-          variant="ghost"
-          label={t('common.cancel')}
-          onPress={() => {
-            forget();
-            onCancel();
-          }}
-        />
       </Stack>
     </Overlay>
   );

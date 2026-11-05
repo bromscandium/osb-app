@@ -1,10 +1,14 @@
 import { useState } from 'react';
+import { View } from 'react-native';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
 import { Field } from '@/components/fields/Field';
+import { TimeField } from '@/components/fields/TimeField';
+import { LAYOUT } from '@/config/spacing';
+import { clockAt, daysBeforeFrom } from '../domain/reminders';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
@@ -32,6 +36,10 @@ export interface RecurrenceDraft {
   interval: string;
   autoPost: boolean;
   startsOn: string;
+  remindOn: boolean;
+  remindDays: string;
+  remindHour: number;
+  remindMinute: number;
 }
 
 interface Props {
@@ -51,7 +59,7 @@ export const RecurrenceEditor = ({
   onSubmit,
   onDelete,
 }: Props) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [form, setForm] = useState<RecurrenceDraft>(draft);
   const [error, setError] = useState('');
@@ -89,6 +97,10 @@ export const RecurrenceEditor = ({
       interval: Math.max(1, Number(form.interval) || 1),
       autoPost: form.autoPost,
       startsOn: form.startsOn,
+      remindOn: form.remindOn,
+      remindDays: daysBeforeFrom(form.remindDays),
+      remindHour: form.remindHour,
+      remindMinute: form.remindMinute,
       template: {
         type: form.type,
         amount: templateAmount(amount, form.type),
@@ -96,7 +108,7 @@ export const RecurrenceEditor = ({
         accountId: account.value,
         counterAccountId: null,
         categoryId: form.categoryId,
-        payeeId: null,
+        itemsLine: null,
         note: form.note || null,
       },
     });
@@ -190,6 +202,51 @@ export const RecurrenceEditor = ({
               setForm((current) => ({ ...current, autoPost }))
             }
           />
+
+          {form.autoPost ? null : (
+            <ToggleRow
+              label={t('recurring.reminder')}
+              value={form.remindOn}
+              onValueChange={(remindOn) =>
+                setForm((current) => ({ ...current, remindOn }))
+              }
+            />
+          )}
+
+          {form.remindOn && !form.autoPost ? (
+            <View className={`flex-row items-start ${LAYOUT.inlineGap}`}>
+              <View className="flex-1">
+                <Field
+                  label={t('notifications.daysBefore')}
+                  quiet
+                  value={form.remindDays}
+                  keyboardType="number-pad"
+                  onChangeText={(remindDays) =>
+                    setForm((current) => ({ ...current, remindDays }))
+                  }
+                />
+              </View>
+
+              <View className="flex-1">
+                <TimeField
+                  label={t('notifications.atTime')}
+                  quiet
+                  value={clockAt(form.remindHour, form.remindMinute)}
+                  locale={i18n.language}
+                  nowLabel={t('common.now')}
+                  onChange={(iso) => {
+                    const held = new Date(iso);
+
+                    setForm((current) => ({
+                      ...current,
+                      remindHour: held.getHours(),
+                      remindMinute: held.getMinutes(),
+                    }));
+                  }}
+                />
+              </View>
+            </View>
+          ) : null}
 
           {error ? (
             <Text variant="caption" tone="destructive">

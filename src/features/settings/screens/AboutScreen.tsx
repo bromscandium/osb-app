@@ -3,6 +3,9 @@ import * as Linking from 'expo-linking';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
+import { buildLine } from '@/features/settings/domain/build-line';
+import { DiagnosticsSection } from '@/features/settings/components/DiagnosticsSection';
+import { readBuild } from '@modules/osb-build';
 
 import { Section } from '@/components/rows/Section';
 import { OsbLogo } from '@/components/brand/OsbLogo';
@@ -16,7 +19,10 @@ import {
   AUTHOR_URL,
   AUTHOR_SITE_URL,
   CONTACT_EMAIL,
+  ISSUES_URL,
 } from '@/config/project';
+
+const BUILD = buildLine(readBuild(), Constants.expoConfig?.extra?.codename);
 
 const AboutScreen = () => {
   const { t } = useTranslation();
@@ -36,6 +42,12 @@ const AboutScreen = () => {
               {Constants.expoConfig?.version ?? '1.0.0'}
             </Text>
           </View>
+          {BUILD ? (
+            <View className="flex-row items-center">
+              <Text className="flex-1">{t('settings.build')}</Text>
+              <Text variant="caption">{BUILD}</Text>
+            </View>
+          ) : null}
         </Section>
 
         <Section title={t('about.author')}>
@@ -47,20 +59,20 @@ const AboutScreen = () => {
           <Text variant="caption">{t('about.authorHint')}</Text>
         </Section>
 
-        <Section title={t('about.contact')} hint={CONTACT_EMAIL}>
+        <Section title={t('about.donate')} hint={t('about.donateHint')}>
           <Button
             variant="outline"
-            label={t('about.writeToAuthor')}
-            onPress={() => void Linking.openURL(`mailto:${CONTACT_EMAIL}`)}
+            label={t('about.openIssues')}
+            onPress={() => void Linking.openURL(ISSUES_URL)}
           />
         </Section>
 
-        <Section title={t('about.source')} hint={t('about.sourceHint')}>
+        <Section title={t('about.contact')}>
           <View className="gap-2 pt-2">
             <Button
               variant="outline"
-              label={t('about.openRepository')}
-              onPress={() => void Linking.openURL(REPOSITORY_URL)}
+              label={t('about.writeToAuthor')}
+              onPress={() => void Linking.openURL(`mailto:${CONTACT_EMAIL}`)}
             />
             <Button
               variant="outline"
@@ -75,8 +87,14 @@ const AboutScreen = () => {
           </View>
         </Section>
 
-        <Section title={t('about.licence')}>
-          <Text variant="caption">{t('about.licenceHint')}</Text>
+        <DiagnosticsSection />
+
+        <Section title={t('about.source')} hint={t('about.sourceHint')}>
+          <Button
+            variant="outline"
+            label={t('about.openRepository')}
+            onPress={() => void Linking.openURL(REPOSITORY_URL)}
+          />
         </Section>
       </Stack>
     </DrawerScreen>

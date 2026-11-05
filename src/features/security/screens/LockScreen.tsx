@@ -9,20 +9,54 @@ import { OptionList } from '@/components/choice/OptionList';
 import { useToast } from '@/components/overlays/Toast';
 import { Screen } from '@/components/layout/Screen';
 import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
 import { SecretField } from '@/components/fields/SecretField';
 import { Section } from '@/components/rows/Section';
+import { SecretPrompt } from '@/features/security/components/SecretPrompt';
+import { SecretRules } from '@/features/security/components/SecretRules';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import {
+  clearSecret,
   getLockSettings,
   minimumLength,
+  authenticate,
   secretKinds,
   secretMatches,
   setSecret,
   validateSecret,
   type SecretKind,
 } from '@/features/security/domain/lock';
+import {
+  lockFormReady,
+  lockMode,
+  pinKeyboard,
+} from '@/features/security/domain/secret-form';
+
+const FormErrors = ({
+  mismatch,
+  error,
+}: {
+  mismatch: boolean;
+  error: string | null;
+}) => {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      {mismatch ? (
+        <Text variant="caption" tone="destructive">
+          {t('security.errors.mismatch')}
+        </Text>
+      ) : null}
+
+      {error ? (
+        <Text variant="caption" tone="destructive">
+          {error}
+        </Text>
+      ) : null}
+    </>
+  );
+};
 
 const LockScreen = () => {
   const { t } = useTranslation();
@@ -35,7 +69,7 @@ const LockScreen = () => {
     queryFn: getLockSettings,
   });
 
-  const changing = settings?.hasSecret ?? false;
+  const { changing, byFinger, currentKeyboard } = lockMode(settings);
 
   const [kind, setKind] = useState<SecretKind>('pin');
   const [current, setCurrent] = useState('');
@@ -43,43 +77,77 @@ const LockScreen = () => {
   const [confirmation, setConfirmation] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [share, setShare] = useState<number | null>(null);
+  const [removing, setRemoving] = useState(false);
+
+  const remove = async (entered: string) => {
+    setRemoving(false);
+
+    if (!(await secretMatches(entered))) {
+      setError(t('security.errors.wrongCurrent'));
+      return;
+    }
+
+    await clearSecret();
+    await queryClient.invalidateQueries({ queryKey: ['security'] });
+
+    toast(t('security.lockRemoved'), 'success');
+    router.back();
+  };
 
   const problem = validateSecret(kind, secret);
-  const ready =
-    !problem &&
-    secret === confirmation &&
-    (!changing || current.length > 0) &&
-    share === null;
+  const ready = lockFormReady({
+    problem,
+    secret,
+    confirmation,
+    changing,
+    byFinger,
+    current,
+    share,
+  });
+
+  const provesCurrent = async (): Promise<boolean> => {
+    if (!changing) return true;
+    if (byFinger) return authenticate(t('security.changeReason'));
+    return secretMatches(current, setShare);
+  };
 
   const submit = async () => {
     setError(null);
     setShare(0);
 
-    if (changing && !(await secretMatches(current, setShare))) {
+    try {
+      if (!(await provesCurrent())) {
+        setShare(null);
+        setError(t('security.errors.wrongCurrent'));
+        return;
+      }
+
+      await setSecret(kind, secret, setShare);
+      await queryClient.invalidateQueries({ queryKey: ['security'] });
+
+      setShare(null);
+      toast(t('security.secretSaved'), 'success');
+      router.back();
+    } catch {
       setShare(null);
       setError(t('security.errors.wrongCurrent'));
-      return;
     }
-
-    await setSecret(kind, secret, setShare);
-    await queryClient.invalidateQueries({ queryKey: ['security'] });
-
-    setShare(null);
-    toast(t('security.secretSaved'), 'success');
-    router.back();
   };
-
-  const forKind = (value: SecretKind) => ({
-    keyboardType:
-      value === 'pin' ? ('number-pad' as const) : ('default' as const),
-    maxLength: value === 'pin' ? 12 : 64,
-  });
 
   return (
     <Screen
       back
       title={t(changing ? 'security.changeSecret' : 'security.setUpTitle')}
     >
+      <SecretPrompt
+        visible={removing}
+        title={t('security.removeTitle')}
+        confirmLabel={t('security.remove')}
+        destructive
+        onCancel={() => setRemoving(false)}
+        onConfirm={(entered) => void remove(entered)}
+      />
+
       <View className={`flex-1 ${LAYOUT.sectionGap} ${LAYOUT.screenX}`}>
         <Section title={t('security.method')}>
           <OptionList
@@ -97,9 +165,11 @@ const LockScreen = () => {
           />
         </Section>
 
+        <SecretRules kind={kind} minimum={minimumLength(kind)} />
+
         <Section>
           <Stack gap="field">
-            {changing ? (
+            {changing && !byFinger ? (
               <SecretField
                 label={t('security.enterCurrent')}
                 revealLabel={t('security.reveal')}
@@ -110,9 +180,7 @@ const LockScreen = () => {
                   setError(null);
                 }}
                 autoFocus
-                keyboardType={
-                  settings?.kind === 'pin' ? 'number-pad' : 'default'
-                }
+                keyboardType={currentKeyboard}
                 maxLength={64}
               />
             ) : null}
@@ -127,7 +195,7 @@ const LockScreen = () => {
                 setError(null);
               }}
               autoFocus={!changing}
-              {...forKind(kind)}
+              {...pinKeyboard(kind)}
             />
 
             <SecretField
@@ -139,20 +207,13 @@ const LockScreen = () => {
                 setConfirmation(value);
                 setError(null);
               }}
-              {...forKind(kind)}
+              {...pinKeyboard(kind)}
             />
 
-            {confirmation.length > 0 && secret !== confirmation ? (
-              <Text variant="caption" tone="destructive">
-                {t('security.errors.mismatch')}
-              </Text>
-            ) : null}
-
-            {error ? (
-              <Text variant="caption" tone="destructive">
-                {error}
-              </Text>
-            ) : null}
+            <FormErrors
+              mismatch={confirmation.length > 0 && secret !== confirmation}
+              error={error}
+            />
           </Stack>
         </Section>
 
@@ -162,26 +223,15 @@ const LockScreen = () => {
             disabled={!ready}
             onPress={() => void submit()}
           />
-          <Button
-            variant="outline"
-            label={t('common.cancel')}
-            disabled={share !== null}
-            onPress={() => router.back()}
-          />
+          {changing ? (
+            <Button
+              variant="destructive"
+              label={t('security.remove')}
+              disabled={share !== null}
+              onPress={() => setRemoving(true)}
+            />
+          ) : null}
         </Stack>
-
-        <View className="mt-auto pb-2 pt-4">
-          <Card>
-            <Stack gap="inline">
-              <Text variant="caption">
-                {t(`security.methodHints.${kind}`, {
-                  count: minimumLength(kind),
-                })}
-              </Text>
-              <Text variant="caption">{t('security.slowHint')}</Text>
-            </Stack>
-          </Card>
-        </View>
       </View>
     </Screen>
   );

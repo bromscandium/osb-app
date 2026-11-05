@@ -6,6 +6,7 @@ import type {
   ProviderFailure,
   ProviderResult,
 } from '@/lib/providers/types';
+import { asOneChange } from '@/lib/db/changes';
 import { providerById } from '@/lib/providers/registry';
 import { LONGEST_WINDOW_MS, newestOf, rangeSince } from './range';
 import {
@@ -85,12 +86,14 @@ export const syncConnection = async (
     for (const entry of result.value) collected.set(entry.externalId, entry);
   }
 
-  const outcome = await recordExternal(
-    settings.connectionId,
-    [...collected.values()],
-    settings.table,
-    settings.baseCurrency,
-    settings.writeAs,
+  const outcome = await asOneChange(() =>
+    recordExternal(
+      settings.connectionId,
+      [...collected.values()],
+      settings.table,
+      settings.baseCurrency,
+      settings.writeAs,
+    ),
   );
 
   const newest = newestOf(

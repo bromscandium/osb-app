@@ -2,6 +2,7 @@ import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { Press } from '@/components/ui/Press';
 import { useTheme } from '@/lib/theme';
+import { useSquare } from '@/hooks/useSquare';
 
 const TINT = '26';
 
@@ -10,6 +11,7 @@ interface Props {
   label: string;
   tone?: string;
   size?: number;
+  side?: number;
   plain?: boolean;
   selected?: boolean;
   disabled?: boolean;
@@ -21,12 +23,14 @@ export const IconButton = ({
   label,
   tone,
   size = 20,
+  side = 44,
   plain = false,
   selected,
   disabled = false,
   onPress,
 }: Props) => {
   const theme = useTheme();
+  const square = useSquare();
   const colour = tone ?? theme.foreground;
 
   return (
@@ -37,8 +41,11 @@ export const IconButton = ({
       disabled={disabled}
       hitSlop={8}
       onPress={onPress}
-      style={plain ? undefined : { backgroundColor: `${colour}${TINT}` }}
-      className="h-11 w-11 items-center justify-center rounded-lg"
+      style={[
+        square(side),
+        plain ? undefined : { backgroundColor: `${colour}${TINT}` },
+      ]}
+      className="items-center justify-center rounded-lg"
     >
       <Icon name={icon} size={size} color={colour} />
     </Press>

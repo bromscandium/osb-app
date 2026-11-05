@@ -32,3 +32,9 @@ export const colorForName = (name: string): EntityColor => {
 
   return ENTITY_COLORS[hash % ENTITY_COLORS.length] ?? ENTITY_COLORS[0];
 };
+
+export const paintOf = (entity: {
+  name: string;
+  color: string | null;
+}): string =>
+  isEntityColor(entity.color) ? entity.color : colorForName(entity.name);

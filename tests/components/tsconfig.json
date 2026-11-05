@@ -3,7 +3,8 @@
   "compilerOptions": {
     "types": ["jest"],
     "paths": {
-      "@/*": ["../../src/*"]
+      "@/*": ["../../src/*"],
+      "@modules/*": ["../../modules/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx", "../../nativewind-env.d.ts"],

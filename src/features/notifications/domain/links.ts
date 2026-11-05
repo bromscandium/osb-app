@@ -91,6 +91,37 @@ export const linksFor = (
   packageName: string,
 ): NoticeLink[] => links.filter((held) => held.packageName === packageName);
 
+const soleAccount = (mine: readonly NoticeLink[]): string | null =>
+  mine.length === 1 ? (mine[0]?.accountId ?? null) : null;
+
+const byCurrency = (
+  pool: readonly NoticeLink[],
+  mine: readonly NoticeLink[],
+  currency: string | null,
+  accounts: readonly LinkedAccount[],
+): string | null | undefined => {
+  if (currency === null) return undefined;
+
+  const currencyOf = new Map(accounts.map((one) => [one.id, one.currency]));
+
+  if (!pool.some((one) => currencyOf.has(one.accountId))) return undefined;
+
+  const matched = pool.find(
+    (held) => currencyOf.get(held.accountId) === currency,
+  )?.accountId;
+
+  return matched ?? soleAccount(mine);
+};
+
+const byCardOrBare = (
+  byCard: readonly NoticeLink[],
+  mine: readonly NoticeLink[],
+): string | null => {
+  const found = byCard[0] ?? mine.find((one) => one.card === null) ?? null;
+
+  return found?.accountId ?? null;
+};
+
 export const accountFor = (
   links: readonly NoticeLink[],
   packageName: string,
@@ -102,21 +133,32 @@ export const accountFor = (
   const mine = linksFor(links, packageName);
   if (mine.length === 0) return null;
 
-  const currencyOf = new Map(accounts.map((one) => [one.id, one.currency]));
-
-  const inCurrency = (held: NoticeLink): boolean =>
-    currency !== null && currencyOf.get(held.accountId) === currency;
-
   const byCard =
     wanted === null ? [] : mine.filter((one) => one.card === wanted);
 
-  const pool = byCard.length > 0 ? byCard : mine;
+  const matched = byCurrency(
+    byCard.length > 0 ? byCard : mine,
+    mine,
+    currency,
+    accounts,
+  );
 
-  if (currency !== null && pool.some((one) => currencyOf.has(one.accountId))) {
-    return pool.find(inCurrency)?.accountId ?? null;
-  }
+  return matched === undefined ? byCardOrBare(byCard, mine) : matched;
+};
 
-  const found = byCard[0] ?? mine.find((one) => one.card === null) ?? null;
+export const currencyFor = (
+  links: readonly NoticeLink[],
+  packageName: string,
+  accounts: readonly LinkedAccount[],
+  baseCurrency: string | null,
+): string | null => {
+  const currencyOf = new Map(accounts.map((one) => [one.id, one.currency]));
 
-  return found?.accountId ?? null;
+  const held = linksFor(links, packageName)
+    .map((one) => currencyOf.get(one.accountId))
+    .filter((one): one is string => Boolean(one));
+
+  const only = held.every((one) => one === held[0]) ? held[0] : undefined;
+
+  return only ?? baseCurrency ?? null;
 };

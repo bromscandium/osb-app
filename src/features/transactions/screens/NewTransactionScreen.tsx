@@ -2,20 +2,21 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { View } from 'react-native';
 import type { ScrollView } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
 import { Screen } from '@/components/layout/Screen';
 import type { TransactionStatus } from '@/lib/db/schema/transactions';
 import { useToast } from '@/components/overlays/Toast';
-import { FROM_WIDGET } from '@/config/links';
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import { partAmount } from '@/features/transactions/domain/split';
-import { newId } from '@/lib/id';
 import { readPrefill } from '@/features/transactions/domain/prefill';
-import { defaultNegative } from '@/features/transactions/domain/draft';
+import {
+  formFromPrefill,
+  partsFromPrefill,
+  splitFromPrefill,
+} from '@/features/transactions/domain/prefill-form';
 import { setTransactionTags } from '@/lib/db/repositories/tags';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
@@ -31,13 +32,10 @@ import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
-import { Stack } from '@/components/layout/Stack';
-import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Button } from '@/components/ui/Button';
-import { Text } from '@/components/ui/Text';
-import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
-import { attachPhoto, pickPhoto } from '@/features/attachments/domain/store';
+import { Confirm } from '@/components/overlays/Confirm';
+import { PhotoButton } from '@/features/attachments/components/PhotoButton';
+import { fromReceipt } from '@/features/ai/domain/receipt';
+import { attachPhoto } from '@/features/attachments/domain/store';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
 import { leaveApp } from '@/features/navigation/hooks/useSystemBack';
 import { useLiveQuery } from '@/lib/db/live';
@@ -93,19 +91,9 @@ const NewTransactionScreen = () => {
   );
 
   const params = useLocalSearchParams();
-  const cameFromWidget = params.from === FROM_WIDGET;
+  const cameFromWidget =
+    typeof params.from === 'string' && params.from.length > 0;
   const prefill = readPrefill(params);
-
-  const keepPhoto = async () => {
-    const uri = await pickPhoto();
-
-    if (!uri) {
-      toast(t('transactions.noPhotoAccess'), 'info');
-      return;
-    }
-
-    setWaiting((held) => [...held, uri]);
-  };
 
   const keepWaiting = async (transactionId: string) => {
     for (const uri of waiting) await attachPhoto(transactionId, uri);
@@ -168,48 +156,21 @@ const NewTransactionScreen = () => {
         />
       }
     >
-      <Overlay visible={leaving} onClose={() => setLeaving(false)}>
-        <Stack gap="inline">
-          <OverlayTitle>{t('transactions.leaveTitle')}</OverlayTitle>
-
-          <Text variant="caption">{t('transactions.leaveHint')}</Text>
-
-          <View className="gap-2 pt-2">
-            <Button
-              label={t('transactions.leaveDraft')}
-              onPress={() => {
-                setLeaving(false);
-                void submitRef.current?.('draft');
-              }}
-            />
-            <Button
-              variant="outline"
-              label={t('common.cancel')}
-              onPress={() => {
-                setLeaving(false);
-                quit();
-              }}
-            />
-          </View>
-        </Stack>
-      </Overlay>
+      <Confirm
+        visible={leaving}
+        destructive
+        onCancel={() => setLeaving(false)}
+        onConfirm={() => {
+          setLeaving(false);
+          quit();
+        }}
+      />
 
       <TransactionForm
         past={past ?? []}
         startsFromLast
-        initialSplit={prefill.parts.length > 1}
-        initialParts={
-          prefill.parts.length > 1
-            ? prefill.parts.map((part) => ({
-                key: newId(),
-                categoryId: part.categoryId,
-                accountId: part.accountId,
-                amount: part.amount,
-                note: part.note,
-                income: part.income,
-              }))
-            : undefined
-        }
+        initialSplit={splitFromPrefill(prefill)}
+        initialParts={partsFromPrefill(prefill)}
         onDirtyChange={setFilled}
         onSaved={leave}
         bindSubmit={(run) => {
@@ -218,55 +179,36 @@ const NewTransactionScreen = () => {
         bindFill={(run) => {
           fillRef.current = run;
         }}
-        onAttach={() => void keepPhoto()}
-        attachmentCount={waiting.length}
-        attachments={
-          waiting.length > 0 ? (
-            <AttachmentStrip
-              photos={waiting.map((uri) => ({ id: uri, uri }))}
-              onRemove={(photo) =>
-                setWaiting((held) => held.filter((uri) => uri !== photo.uri))
-              }
-            />
-          ) : null
-        }
         below={
-          <Stack gap="field">
-            {prefs.assistantButton ? (
-              <AssistantComposer
-                onFocus={reachComposer}
-                context={context}
-                past={past ?? []}
-                listensFirst={prefs.assistantVoiceFirst}
-                onFilled={(draft) => {
-                  fillRef.current?.(draft);
-                  if (prefs.assistantAutoSave) void submitRef.current?.();
-                }}
-              />
-            ) : null}
-          </Stack>
+          prefs.assistantButton ? (
+            <AssistantComposer
+              onFocus={reachComposer}
+              context={context}
+              past={past ?? []}
+              listensFirst={prefs.assistantVoiceFirst}
+              onFilled={(draft) => {
+                fillRef.current?.(draft);
+
+                if (prefs.assistantAutoSave) void submitRef.current?.();
+              }}
+            />
+          ) : undefined
         }
-        initial={{
-          status: 'accepted',
-          type: prefill.type,
-          amount: prefill.amount,
-          currency: prefill.currency ?? baseCurrency,
-          occurredAt: prefill.occurredAt ?? defaultOccurredAt(),
-          accountId: prefill.accountId,
-          counterAccountId: prefill.counterAccountId,
-          categoryId: prefill.categoryId,
-          payeeName: prefill.payeeName,
-          note: prefill.note,
-          counted: true,
-          negative: defaultNegative(prefill.type ?? 'expense'),
-          rate: prefill.rate,
-          baseRate: '',
-          received: prefill.received,
-        }}
-        onSubmitSplit={async (values, payeeName, parts, status) => {
+        after={
+          <PhotoButton
+            photos={waiting.map((uri) => ({ id: uri, uri }))}
+            onAdd={(uri) => setWaiting((held) => [...held, uri])}
+            onRemove={(photo) =>
+              setWaiting((held) => held.filter((uri) => uri !== photo.uri))
+            }
+            onRead={(receipt) => fillRef.current?.(fromReceipt(receipt))}
+          />
+        }
+        initial={formFromPrefill(prefill, baseCurrency, defaultOccurredAt)}
+        onSubmitSplit={async (values, itemsLine, parts, status) => {
           const groupId = await createSplitTransaction(
             values,
-            payeeName,
+            itemsLine,
             parts.map((part) => ({
               categoryId: part.categoryId,
               accountId: part.accountId,
@@ -287,10 +229,10 @@ const NewTransactionScreen = () => {
         }}
         tagIds={tagIds}
         onTagsChange={setTagIds}
-        onSubmit={async (values, payeeName, status) => {
+        onSubmit={async (values, itemsLine, status) => {
           const id = await createTransaction(
             values,
-            payeeName,
+            itemsLine,
             useRatesStore.getState().table,
             baseCurrency,
             status,

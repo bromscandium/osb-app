@@ -19,10 +19,7 @@ export const TextSizeSection = () => {
     useAppearanceStore();
 
   return (
-    <Section
-      title={t('appearance.textSize')}
-      hint={t('appearance.textSizeHint')}
-    >
+    <Section title={t('appearance.textSize')}>
       <ToggleRow
         label={t('appearance.useSystemTextSize')}
         hint={t('appearance.useSystemTextSizeHint')}
@@ -38,10 +35,10 @@ export const TextSizeSection = () => {
         <Slider
           label={t('appearance.textSize')}
           value={fontScale}
+          disabled={useSystemFontScale}
           min={FONT_SCALE_MIN}
           max={FONT_SCALE_MAX}
           step={FONT_SCALE_STEP}
-          disabled={useSystemFontScale}
           onChange={(scale) => void setFontScale(scale)}
         />
       </View>

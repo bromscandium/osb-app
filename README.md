@@ -7,8 +7,8 @@
 A personal finance tracker for Android, built with React Native and Expo.
 Maintained by [bromscandium](https://github.com/bromscandium).
 
-> **Status: early development.** The app is being built in the open and is not
-> yet usable. Follow `develop` for progress.
+> **Status: in daily use.** Releases are cut from `main`; `develop` carries
+> what comes next.
 
 ## Why this exists
 
@@ -28,11 +28,9 @@ most day to day:
 
 ## Features
 
-Planned for the first release:
-
 - Accounts, categories, budgets and reports with **full multi-currency support**
-- **Bank sync** through a provider interface — Monobank, Coinbase and OKX via
-  their APIs; other institutions through notification parsing
+- **Bank sync** through a provider interface — Monobank and Binance via their
+  APIs; other institutions through notification parsing
 - **Voice and natural-language entry**, on-device transcription
 - **Optional AI queries** — bring your own key, disabled by default
 - **Import from Bluecoins** `.fydb` backups

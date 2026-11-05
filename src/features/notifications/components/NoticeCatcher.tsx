@@ -32,19 +32,31 @@ import {
   markNoticeHandled,
   noticeListQuery,
 } from '@/lib/db/repositories/notices';
-import { parseNotice } from '@/lib/providers/notices/parse';
+import {
+  LAST_RESORT_CURRENCY,
+  parseNotice,
+} from '@/lib/providers/notices/parse';
 import { noticeBanks } from '@/lib/providers/notices/banks';
 import { syncedSinceQuery } from '@/lib/db/repositories/transactions';
 import { TWIN_WINDOW_MS, twinOf } from '@/features/notifications/domain/twin';
 import {
   accountFor,
   type NoticeLink,
+  currencyFor,
 } from '@/features/notifications/domain/links';
+import { useFormattingStore } from '@/store/formatting';
 
 const SYNC_LOOKBACK_MS = 604_800_000;
 
-export const NoticeCatcher = () => {
+const PAGE = 20;
+
+interface Props {
+  onReady: () => void;
+}
+
+export const NoticeCatcher = ({ onReady }: Props) => {
   const { t } = useTranslation();
+  const [shown, setShown] = useState(PAGE);
   const router = useRouter();
   const theme = useTheme();
   const toast = useToast();
@@ -52,9 +64,14 @@ export const NoticeCatcher = () => {
   const [granted, setGranted] = useState(false);
   const [teaching, setTeaching] = useState(false);
   const [known, setKnown] = useState<string[]>([]);
-  const { data: caught } = useLiveQuery(noticeListQuery());
+  const { data: caught, ready: caughtReady } = useLiveQuery(noticeListQuery());
+
+  useEffect(() => {
+    if (caughtReady || !catcherReady()) onReady();
+  }, [caughtReady, onReady]);
   const [since, setSince] = useState('');
   const [links, setLinks] = useState<NoticeLink[]>([]);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const { data: synced } = useLiveQuery(syncedSinceQuery(since));
 
   const look = useCallback(() => {
@@ -102,7 +119,7 @@ export const NoticeCatcher = () => {
   };
 
   return (
-    <Section title={t('notices.title')} hint={t('notices.hint')}>
+    <Section title={t('notices.title')}>
       {granted ? null : (
         <Button
           variant="outline"
@@ -139,11 +156,9 @@ export const NoticeCatcher = () => {
         </View>
       )}
 
-      {mine.length === 0 ? (
-        <Text variant="caption">{t('notices.empty')}</Text>
-      ) : (
+      {mine.length === 0 ? null : (
         <View>
-          {mine.map((notice) => {
+          {mine.slice(0, shown).map((notice) => {
             const parsed = parseNotice(
               {
                 packageName: notice.packageName,
@@ -152,6 +167,8 @@ export const NoticeCatcher = () => {
                 postedAt: notice.postedAt,
               },
               noticeBanks,
+              currencyFor(links, notice.packageName, [], baseCurrency) ??
+                LAST_RESORT_CURRENCY,
             );
 
             const twin = parsed
@@ -223,6 +240,14 @@ export const NoticeCatcher = () => {
               />
             );
           })}
+
+          {mine.length > shown ? (
+            <Button
+              variant="outline"
+              label={t('common.showAll')}
+              onPress={() => setShown(mine.length)}
+            />
+          ) : null}
         </View>
       )}
 
@@ -237,9 +262,6 @@ export const NoticeCatcher = () => {
       <Confirm
         visible={clearing}
         destructive
-        title={t('notices.clearAll')}
-        confirmLabel={t('common.delete')}
-        cancelLabel={t('common.cancel')}
         onCancel={() => setClearing(false)}
         onConfirm={() => {
           setClearing(false);

@@ -6,12 +6,15 @@ import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
 import { PREFILL_FIELDS } from '@/features/transactions/domain/prefill-fields';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
+import { useAutoDraft } from '@/features/notifications/hooks/useAutoDraft';
+import { RefreshSection } from '@/features/rates/components/RefreshSection';
 
 const TransactionSettingsScreen = () => {
   const { t } = useTranslation();
 
   const prefs = useTransactionPrefs();
   const change = useTransactionPrefs((state) => state.set);
+  const [autoDraft, setAutoDraft] = useAutoDraft();
 
   return (
     <DrawerScreen scroll title={t('transactions.settings')}>
@@ -30,35 +33,27 @@ const TransactionSettingsScreen = () => {
           />
         </Section>
 
-        <Section title={t('connections.banksTitle')}>
+        <RefreshSection />
+
+        <Section title={t('transactions.incomingTitle')}>
           <ToggleRow
             label={t('transactions.bankDraftFirst')}
             value={prefs.bankDraftFirst}
             onValueChange={(value) => void change('bankDraftFirst', value)}
           />
+
+          <ToggleRow
+            label={t('notices.autoDraft')}
+            value={autoDraft}
+            onValueChange={(value) => void setAutoDraft(value)}
+          />
         </Section>
 
-        <Section title={t('transactions.assistantTitle')}>
+        <Section title={t('transactions.itemsTitle')}>
           <ToggleRow
-            label={t('transactions.assistantButton')}
-            value={prefs.assistantButton}
-            onValueChange={(value) => void change('assistantButton', value)}
-          />
-
-          {prefs.assistantButton ? (
-            <ToggleRow
-              label={t('transactions.assistantVoiceFirst')}
-              value={prefs.assistantVoiceFirst}
-              onValueChange={(value) =>
-                void change('assistantVoiceFirst', value)
-              }
-            />
-          ) : null}
-
-          <ToggleRow
-            label={t('transactions.assistantAutoSave')}
-            value={prefs.assistantAutoSave}
-            onValueChange={(value) => void change('assistantAutoSave', value)}
+            label={t('transactions.separateItems')}
+            value={prefs.separateItems}
+            onValueChange={(value) => void change('separateItems', value)}
           />
         </Section>
 

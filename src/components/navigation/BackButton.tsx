@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 
 import { IconButton } from '@/components/ui/IconButton';
+import { slideBack } from '@/features/navigation/hooks/useSystemBack';
 
 interface Props {
   label: string;
@@ -22,7 +23,7 @@ export const BackButton = ({ label, onPress }: Props) => {
           return;
         }
 
-        if (router.canGoBack()) router.back();
+        if (router.canGoBack()) slideBack();
       }}
     />
   );

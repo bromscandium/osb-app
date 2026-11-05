@@ -120,6 +120,16 @@ describe('which account a notice belongs to', () => {
     ).toBeNull();
   });
 
+  it('takes the only link when the bank names a foreign currency', () => {
+    const one = [
+      { packageName: 'com.revolut.revolut', card: null, accountId: 'eur' },
+    ];
+
+    expect(accountFor(one, 'com.revolut.revolut', null, 'CZK', accounts)).toBe(
+      'eur',
+    );
+  });
+
   it('takes the only link when the currency is unknown', () => {
     const one = [{ packageName: 'ua.izibank.app', card: null, accountId: 'a' }];
 

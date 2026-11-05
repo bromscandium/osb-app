@@ -14,6 +14,7 @@
     "retry": "Tentar de novo",
     "tagline": "Orçamento de código aberto",
     "confirm": "Confirmar",
+    "areYouSure": "Tem certeza de que quer fazer isso?",
     "close": "Fechar",
     "none": "Nenhuma",
     "all": "Tudo",
@@ -27,7 +28,6 @@
     "now": "Agora",
     "archive": "Arquivar",
     "notImplemented": "Ainda por fazer",
-    "viewTransactions": "Ver os seus movimentos",
     "selectAll": "Selecionar tudo",
     "showAll": "Mostrar tudo",
     "clear": "Limpar"
@@ -66,6 +66,8 @@
     "selectAccount": "Escolha uma conta",
     "selectCategory": "Escolha uma categoria",
     "counterAccount": "Conta de destino",
+    "balanceBefore": "Saldo antes",
+    "balanceAfter": "Saldo após",
     "notFound": "Este movimento já não existe",
     "errors": {
       "amount": "Introduza um valor maior que zero.",
@@ -79,15 +81,6 @@
     "currency": "Moeda",
     "search": "Procurar movimentos",
     "filters": "Filtros",
-    "sort": "Ordenação",
-    "sortBy": {
-      "date": "Data",
-      "amount": "Valor"
-    },
-    "sortDirection": {
-      "asc": "Crescente",
-      "desc": "Decrescente"
-    },
     "reset": "Repor",
     "apply": "Aplicar",
     "noMatches": "Nada corresponde",
@@ -111,16 +104,16 @@
     "minAmount": "De",
     "maxAmount": "Até",
     "split": "Dividir",
+    "splitKind": "Dividida",
     "splitHint": "Reparta um pagamento por várias categorias.",
     "splitEnable": "Dividir este movimento",
     "splitAdd": "Adicionar uma parte",
     "splitPart": "Parte {{index}}",
-    "splitRemaining": "Faltam {{amount}} por atribuir",
     "splitRunning": "Total acumulado",
+    "splitRemaining": "Faltam {{amount}} por atribuir",
     "filterTransfers": "Transferido para",
     "time": "Hora",
     "tags": "Etiquetas",
-    "tagsPlaceholder": "Sem etiquetas",
     "created": "Movimento adicionado",
     "updated": "Movimento atualizado",
     "deleted": "Movimento eliminado",
@@ -130,7 +123,6 @@
     "currencyChanged": "A moeda agora é {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "swapRate": "Inverter o sentido",
-    "attachments": "Recibos",
     "addPhoto": "Adicionar uma foto",
     "removePhoto": "Remover a foto",
     "noPhotoAccess": "Sem acesso à galeria",
@@ -138,7 +130,6 @@
     "receivedHint": "Quanto chegou à outra conta — a taxa sai daí.",
     "duplicate": "Duplicar",
     "duplicated": "Cópia criada",
-    "chosenCount": "Selecionados: {{count}}",
     "duplicateMark": "[DUPLICADO]",
     "view": "Transação",
     "status": "Estado",
@@ -154,7 +145,9 @@
       "ai": "Assistente",
       "import": "Importação",
       "provider": "Sincronização bancária",
-      "recurring": "Agendamento"
+      "recurring": "Agendamento",
+      "receipt": "Recibo",
+      "notice": "Notificação"
     },
     "connection": "Banco",
     "recurrence": "Repete",
@@ -163,15 +156,13 @@
     "settings": "Transações",
     "addingTitle": "Adicionar",
     "suggestItems": "Sugerir itens",
-    "fillsTitle": "O que é preenchido",
-    "more": "Mais",
+    "fillsTitle": "Ao escolher um item, preencher",
     "splitEven": "Por igual",
     "fromLast": "Começar pela última transação",
-    "assistantTitle": "Assistente",
     "assistantButton": "Botão do assistente na transação",
     "assistantVoiceFirst": "Começar a ouvir de imediato",
     "assistantAutoSave": "Guardar as alterações do assistente sem perguntar",
-    "bankDraftFirst": "Guardar como rascunho",
+    "bankDraftFirst": "De bancos ligados — como rascunhos",
     "useAssistant": "Usar o assistente",
     "deleteChosen_one": "Apagar {{count}} transação?",
     "deleteChosen_many": "Apagar {{count}} transações?",
@@ -179,11 +170,20 @@
     "splitParts_one": "{{count}} parte",
     "splitParts_many": "{{count}} partes",
     "splitParts_other": "{{count}} partes",
-    "leaveTitle": "Guardar o que começaste?",
-    "leaveHint": "Ainda não guardaste isto.",
-    "leaveDraft": "Guardar como rascunho",
     "acceptChosen": "Confirmar",
-    "acceptedChosen": "Rascunhos confirmados"
+    "acceptedChosen": "Rascunhos confirmados",
+    "separateItems": "Adicionar itens um a um",
+    "addItem": "Adicionar item",
+    "itemsTitle": "Itens",
+    "position": "Item",
+    "incomingTitle": "Transações recebidas",
+    "receiptButton": "Digitalizar recibo",
+    "receiptAsk": "Lê este recibo.",
+    "receiptUnread": "Não foi possível ler o recibo",
+    "receiptShoot": "Tirar uma foto",
+    "receiptPick": "Escolher uma foto",
+    "itemsTotal": "Total dos itens",
+    "fee": "Taxa"
   },
   "accounts": {
     "title": "Contas",
@@ -267,6 +267,8 @@
     "empty": "Ainda não há nada a relatar",
     "emptyHint": "Os relatórios aparecem assim que houver movimentos.",
     "spendingByCategory": "Despesa por categoria",
+    "spendingByItem": "Gastos por item",
+    "spendingByList": "Gastos por lista",
     "cashFlow": "Fluxo de caixa",
     "netWorthOverTime": "Património líquido ao longo do tempo",
     "spentThisPeriod": "Gasto no período",
@@ -285,9 +287,10 @@
     "step": "Passo",
     "tabOverview": "Resumo",
     "tabCategories": "Categorias",
+    "tabItems": "Itens",
+    "tabLists": "Listas",
     "tabFlow": "Fluxo",
     "tabWorth": "Património",
-    "allCategories": "Todas as categorias →",
     "period": "Período",
     "from": "De",
     "to": "Até",
@@ -300,7 +303,14 @@
     "spanYear": "Ano",
     "spanCustom": "Próprio",
     "previousPeriod": "Período anterior",
-    "nextPeriod": "Período seguinte"
+    "nextPeriod": "Período seguinte",
+    "timesBought_one": "comprado {{count}} vez",
+    "timesBought_many": "comprado {{count}} vezes",
+    "timesBought_other": "comprado {{count}} vezes",
+    "tabFees": "Taxas",
+    "feesTotal": "Taxas do período",
+    "feesByAccount": "Por conta",
+    "feesByType": "Por tipo"
   },
   "categories": {
     "empty": "Ainda não há categorias",
@@ -327,10 +337,6 @@
     "topLevel": "Primeiro nível",
     "inside": "Em {{parent}}",
     "levelHint": "Adiciona uma categoria de nível {{level}}",
-    "childCount_one": "{{count}} dentro",
-    "childCount_many": "{{count}} dentro",
-    "childCount_other": "{{count}} dentro",
-    "level": "Nível {{level}}",
     "deleteHint": "A categoria desaparece para sempre; as transações ficam sem categoria."
   },
   "tags": {
@@ -342,15 +348,12 @@
     "errors": {
       "name": "Uma etiqueta precisa de um nome."
     },
-    "linked": "Movimentos ligados",
-    "noLinked": "Ainda não há nada com esta etiqueta.",
     "usage_one": "{{count}} movimento",
     "usage_many": "{{count}} movimentos",
     "usage_other": "{{count}} movimentos"
   },
   "backup": {
     "empty": "Ainda não há cópias de segurança",
-    "emptyHint": "Uma cópia é uma base SQLite simples guardada como ficheiro .osb.",
     "now": "Fazer cópia agora",
     "created": "Cópia criada",
     "deleted": "Cópia eliminada",
@@ -369,21 +372,17 @@
     "rhythmTitle": "Cópia automática",
     "rhythmOn": "Fazer uma cópia automaticamente",
     "unit": {
-      "hour": "Horas",
-      "day": "Dias",
-      "week": "Semanas"
-    },
-    "rhythmSealed": "As cópias automáticas são cifradas com a palavra-passe das cópias assim que definir uma. Sem palavra-passe são escritas em claro.",
-    "rhythmUnsealed": "Não há palavra-passe das cópias, por isso a cópia automática é escrita em claro no armazenamento da aplicação.",
-    "everyHour": "A cada, horas",
-    "everyDay": "A cada, dias",
-    "everyWeek": "A cada, semanas"
+      "hour": "Hora",
+      "day": "Dia",
+      "week": "Semana"
+    }
   },
   "importExport": {
     "empty": "Ainda não foi importado nada",
     "emptyHint": "O JSON guarda tudo; o CSV abre em qualquer lado mas perde relações."
   },
   "connections": {
+    "connected": "Ligado",
     "empty": "Sem ligações bancárias",
     "emptyHint": "Ligue um banco com API para sincronizar movimentos automaticamente.",
     "banksTitle": "Ligações bancárias",
@@ -402,7 +401,6 @@
     "institutionsHint": "O que cada uma consegue fazer é decidido pela instituição, não pelo OSB.",
     "add": "Ligar",
     "connecting": "A ligar…",
-    "connected": "Ligado",
     "disconnect": "Desligar",
     "disconnectHint": "As contas ficam, com tudo o que já foi registado. Só a ligação desaparece.",
     "lastSynced": "Última vez {{when}}",
@@ -426,11 +424,7 @@
     "loadAccounts": "Carregar contas",
     "banksTab": "Bancos",
     "cryptosTab": "Cripto",
-    "draftFirst": "Guardar como rascunho",
-    "wroteTitle": "Novidades do banco",
-    "wroteBody_one": "{{count}} operação à espera",
-    "wroteBody_many": "{{count}} de operações à espera",
-    "wroteBody_other": "{{count}} operações à espera"
+    "draftFirst": "Guardar como rascunho"
   },
   "appearance": {
     "empty": "Segue o tema do sistema",
@@ -473,7 +467,6 @@
       "muted": "Suave"
     },
     "colorVision": "Visão das cores",
-    "colorVisionHint": "Substitui as cores de receita, despesa e transferência por uma paleta que continua distinguível.",
     "colorVisions": {
       "default": "Predefinida",
       "deuteranopia": "Deuteranopia (verde fraco)",
@@ -482,32 +475,18 @@
       "achromatopsia": "Acromatopsia"
     },
     "surface": "Superfície",
-    "surfaceHint": "Matizada segue o tom do destaque. Monocromática usa preto e cinzento, deixando a cor só para valores e controlos.",
     "surfaces": {
       "tinted": "Matizada",
       "monochrome": "Monocromática"
     },
     "customHue": "Cor própria",
-    "customHueHint": "Escolha qualquer tom na roda.",
     "preview2": "Pré-visualização",
-    "tabs": "Separadores de baixo",
-    "tabsHint": "Escolha que separadores aparecem e por que ordem. Os ocultos continuam no menu.",
-    "moveUp": "Mover para antes",
-    "moveDown": "Mover para depois",
+    "tabs": "Separadores",
+    "showIsland": "Mostrar a barra inferior",
     "openPreview": "Abrir a pré-visualização",
-    "themeHint": "Como a aplicação segue o claro e o escuro.",
-    "accentHint": "A cor dos destaques e das ações.",
-    "saturationHint": "Que força têm as cores por toda a aplicação.",
-    "textSizeHint": "O tamanho de cada rótulo e de cada valor.",
-    "previewHint": "Ver o tema atual aplicado a componentes reais.",
     "baseCurrency": "Moeda base",
     "baseCurrencyHint": "Os totais e relatórios são mostrados nesta moeda.",
-    "drawer": "Menu",
-    "drawerHint": "Como se comporta o menu lateral ao abrir uma página.",
-    "keepDrawerOpen": "Manter o menu aberto",
-    "keepDrawerOpenHint": "A página muda por trás em vez de o menu fechar.",
     "appIcon": "Ícone da aplicação",
-    "appIconHint": "O ícone do ecrã inicial fica fixo ao compilar, por isso não pode seguir o destaque.",
     "icons": {
       "default": "Preto sobre branco",
       "inverted": "Branco sobre preto",
@@ -529,7 +508,6 @@
       "redFillLight": "Branco sobre vermelho"
     },
     "clock": "Hora",
-    "clockHint": "Como as horas são mostradas, e em que fuso.",
     "clocks": {
       "system": "Sistema",
       "h12": "12 horas",
@@ -546,11 +524,13 @@
       "long": "Por extenso"
     },
     "moneyColors": "Cores dos valores",
-    "moneyColorsHint": "Receitas, despesas e transferências. Qualquer uma pode ficar na cor da paleta.",
     "moneyColorDefault": "Cor da paleta",
     "lightDay": "Luz do dia",
     "lightFrom": "De",
-    "lightTo": "Até"
+    "lightTo": "Até",
+    "reorder": "Arraste para reordenar",
+    "startNode": "Primeiro ecrã",
+    "reportPanels": "Painéis de relatórios"
   },
   "ai": {
     "view": {
@@ -558,11 +538,9 @@
       "chat": "Conversa"
     },
     "vendor": "Quem responde",
-    "vendorHint": "A sua chave, a sua conta, a sua fatura. Nada sai enquanto não carregar num botão.",
     "model": "Modelo",
     "modelHint": "Um modelo mais pequeno é mais barato e costuma chegar para uma frase.",
     "needsKey": "Falta uma chave para este",
-    "needsKeyHint": "Adicione a chave do fornecedor escolhido e isto começa a funcionar.",
     "noVendor": "Escolha primeiro quem responde",
     "entryPlaceholder": "café 45 no sítio da esquina ontem",
     "thinking": "A pensar…",
@@ -645,28 +623,16 @@
     "locked": "A OSB está bloqueada",
     "enterSecret": "PIN ou palavra-passe",
     "wrongSecret": "Não está certo.",
-    "unlock": "Desbloquear",
     "unlockReason": "Desbloquear a OSB",
     "removeTitle": "Retirar o bloqueio",
-    "removeHint": "Introduza o PIN ou a palavra-passe. Aqui a biometria não é aceite.",
+    "removeHint": "Introduz o PIN ou a palavra-passe, ou confirma com a impressão digital.",
     "remove": "Retirar",
     "lockedOut": "Demasiadas tentativas. Tente de novo daqui a {{seconds}} s.",
     "widgets": "Widgets",
     "widgetLock": "Bloquear os widgets",
     "widgetLockHint": "O widget de adição rápida abre primeiro o ecrã de bloqueio em vez de ir direto a um movimento novo.",
     "widgetLockNeedsLock": "Configure primeiro um bloqueio da aplicação.",
-    "keyVault": "Cifra das chaves",
-    "keyVaultHint": "A sua palavra-passe fecha as chaves de API. No fim do prazo é precisa outra vez.",
-    "keysUnlocked": "Aberto por {{hours}} h",
-    "keysLocked": "Fechado",
-    "unlockKeys": "Desbloquear",
-    "lockKeys": "Fechar agora",
-    "wipeKeys": "Apagar as chaves",
-    "wipeKeysHint": "Não pede palavra-passe de propósito: se o telefone se foi, queimar tem de ser rápido.",
-    "wipeKeysConfirm": "Apagar todas as chaves de API?",
     "keyWindow": "Pedir a palavra-passe a cada",
-    "reminderTitle": "OSB: as chaves fecham em breve",
-    "reminderBody": "Introduza a palavra-passe para a sincronização não parar.",
     "screenshots": "Capturas de ecrã",
     "allowScreenshots": "Permitir capturas de ecrã",
     "allowScreenshotsHint": "Com bloqueio, a app esconde-se das capturas e das apps recentes. Ativa para as permitir mesmo assim.",
@@ -674,19 +640,21 @@
     "slowHint": "Demora alguns segundos de propósito: a palavra-passe é esticada com scrypt, por isso adivinhá-la também é lento.",
     "erase": "Apagar",
     "backupSealing": "Cópias protegidas",
-    "backupSealingHint": "Pedir uma palavra-passe sempre que for feita uma cópia. Sem ela, a cópia fica vulnerável.",
     "checking": "A verificar…",
     "secretSaved": "O bloqueio está ativo",
-    "autoUnlock": "Desbloquear assim que o PIN estiver completo",
-    "autoUnlockHint": "Sem isto, o PIN é verificado ao tocar em Entrar.",
-    "logIn": "Entrar",
-    "pinPrompt": "Introduz o teu PIN para entrar",
     "lockAfterTitle": "Bloquear após",
     "lockAtOnce": "De imediato",
     "lockAfterHalfMinute": "30 segundos",
     "lockAfterMinute": "1 minuto",
     "lockAfterFiveMinutes": "5 minutos",
-    "lockAfterQuarterHour": "15 minutos"
+    "lockAfterQuarterHour": "15 minutos",
+    "changeReason": "Confirme a alteração do código",
+    "removeReason": "Confirme a remoção do bloqueio",
+    "lockRemoved": "O bloqueio está desativado",
+    "rules": {
+      "digits": "Apenas dígitos",
+      "anything": "Quaisquer caracteres"
+    }
   },
   "settings": {
     "title": "Definições",
@@ -706,13 +674,13 @@
     "ai": "Assistente",
     "about": "Acerca",
     "version": "Versão",
+    "build": "Compilação",
     "faq": "Perguntas frequentes",
-    "payees": "Artigos",
+    "items": "Itens",
     "recurring": "Recorrentes",
     "cloud": "Nuvem",
     "translationNotice": "Estas traduções foram feitas com a ajuda de IA. Se notar um erro, escreva-nos.",
-    "apiKeys": "Chaves de API",
-    "apiKeysHint": "Todas as chaves que a aplicação pode usar estão aqui, no armazém de chaves do dispositivo. Nenhuma viaja com ela.",
+    "apiKeys": "Ligações",
     "help": "Ajuda"
   },
   "about": {
@@ -722,26 +690,20 @@
     "source": "Código-fonte",
     "sourceHint": "Cada linha é pública. Leia-a, compile-a, ou mande uma alteração.",
     "openRepository": "Abrir o repositório",
-    "openProfile": "Abrir o perfil do autor",
-    "licence": "Licença",
-    "licenceHint": "Publicada sob a licença MIT.",
+    "openProfile": "Perfil do autor",
     "madeBy": "Feita por {{author}}",
     "madeByPrefix": "Feita por ",
     "openSite": "Portefólio",
     "contact": "Contacto",
     "writeToAuthor": "Escrever ao autor",
     "donate": "Apoiar o trabalho",
-    "donateHint": "O OSB é gratuito, não tem publicidade e não envia nada para lado nenhum. Se lhe é útil, é assim que se diz.",
-    "donateLocal": "Cerca de {{local}} onde está",
-    "donateTypeIn": "Escreva o valor na página deles",
-    "donateCharged": "A cobrança é em {{currency}}. O valor local está aqui apenas para lhe dar uma ideia.",
-    "donateHow": "Quanto",
-    "donateWhere": "Para onde",
-    "donateWhy": "Porque existe esta página",
-    "donateWhyHint": "O OSB não tem publicidade, não tem subscrição e não tem servidor para manter. Custa a taxa da Play Console e as noites que lhe são dadas. Nada na aplicação é negado a quem não paga.",
-    "donateNone": "Ainda não há nenhum destino configurado.",
-    "donateCoffeeHint": "Cartão ou PayPal. O valor escreve-se na página deles.",
-    "donateMonobaseHint": "База da monobank. Pagamento por cartão, Google Pay ou Apple Pay."
+    "donateHint": "O OSB é gratuito e não envia nada para lado nenhum. O apoio mais útil é abrir uma issue no GitHub — uma ideia, um erro, uma correção. Leio-as.",
+    "openIssues": "Abrir issues no GitHub",
+    "diagnostics": "Diagnóstico",
+    "diagnosticsEmail": "Enviar por e-mail",
+    "diagnosticsSave": "Salvar numa pasta",
+    "diagnosticsSubject": "Diagnóstico do OSB {{version}}",
+    "diagnosticsFailed": "Não foi possível exportar o diagnóstico."
   },
   "data": {
     "importTitle": "Importar",
@@ -749,11 +711,8 @@
     "importBluecoins": "Importar uma cópia do Bluecoins",
     "importBluecoinsHint": "Lê um ficheiro .fydb e adiciona as suas contas, categorias e movimentos.",
     "exportBackup": "Cópia (.osb)",
-    "exportBackupHint": "Uma cópia completa. Tecnicamente uma base SQLite.",
     "exportJson": "Exportar JSON",
-    "exportJsonHint": "Sem perdas, e o formato a visar se escrever um conversor.",
     "exportCsv": "Exportar CSV",
-    "exportCsvHint": "Abre em qualquer lado, mas perde etiquetas, anexos e relações.",
     "working": "A trabalhar…",
     "imported": "Importados {{transactions}} movimentos, {{accounts}} contas, {{categories}} categorias.",
     "importFailed": "Não foi possível ler esse ficheiro como uma cópia suportada.",
@@ -762,10 +721,8 @@
     "restore": "Restaurar a partir de uma cópia",
     "restoreHint": "Substitui tudo o que está agora na aplicação pelo conteúdo de uma cópia .osb. Nada é fundido.",
     "restoreRestart": "Restaurado. Feche e volte a abrir a aplicação para o ver.",
+    "photosRestored": "Fotos restauradas",
     "exportHint": "Leve os seus dados na forma de que precisar.",
-    "exportWarning": "Uma exportação é uma cópia simples e sem cifra de tudo. Guarde-a num sítio de confiança.",
-    "eraseTitle": "Apagar tudo",
-    "eraseHint": "Elimina todas as contas, movimentos, categorias e definições deste dispositivo. Não há volta atrás — exporte antes se puder vir a querer.",
     "erase": "Apagar todos os dados",
     "eraseConfirm": "Apagar tudo?",
     "eraseConfirmHint": "Isto não pode ser desfeito.",
@@ -783,28 +740,24 @@
     "title": "Dados",
     "view": {
       "backups": "Cópias de segurança",
-      "transfer": "Importar e exportar",
-      "cloud": "Nuvem"
+      "transfer": "Importar e exportar"
     },
-    "folderTitle": "Pasta para cópias",
     "folderChosen": "Guardado em “{{name}}”",
-    "folderChoose": "Escolher pasta",
-    "folderChange": "Alterar pasta",
+    "folderChoose": "Escolher pasta para as cópias",
+    "folderChange": "Alterar a pasta das cópias",
     "folderForget": "Esquecer pasta",
     "folderRefused": "A pasta recusou: {{why}}",
     "passwordTitle": "Palavra-passe de cópia de segurança",
-    "passwordHint": "Uma palavra-passe para todas as cópias. É pedida uma vez, depois as cópias protegem-se com ela.",
     "passwordSet": "Palavra-passe guardada",
-    "passwordMissing": "Sem palavra-passe de cópia definida",
     "passwordChange": "Alterar palavra-passe de cópia",
-    "passwordForget": "Esquecer palavra-passe de cópia",
     "mapTitle": "O que entra",
     "mapAccounts": "Contas do ficheiro",
     "mapNew": "Nova",
     "mapSkip": "Ignorar",
     "mapChoose": "Para onde",
     "mapStart": "Importar",
-    "mapExisting": "Existentes"
+    "mapExisting": "Existentes",
+    "folderNoChoice": "Nenhuma pasta foi escolhida."
   },
   "calendar": {
     "title": "Calendário",
@@ -823,7 +776,6 @@
   },
   "currency": {
     "title": "Moeda",
-    "current": "Moeda atual",
     "noRates": "Ainda não há taxas. Atualize-as para ver as conversões.",
     "kinds": {
       "fiat": "Moedas",
@@ -831,14 +783,11 @@
       "metal": "Metais"
     },
     "noMetals": "Adicione uma chave para ver os preços dos metais.",
+    "rateUpdates": "Atualização das taxas",
     "modes": {
       "manual": "Manualmente",
       "daily": "Diariamente",
       "launch": "Ao abrir"
-    },
-    "directions": {
-      "fromBase": "Por 1 {{code}}",
-      "toBase": "Em {{code}}"
     }
   },
   "errors": {
@@ -890,6 +839,11 @@
         "summary": "Uma chave e um segredo, assinados no telefone, apenas de leitura.",
         "body": "A Binance fornece a um indivíduo uma chave de API e um segredo. Ambos são necessários: a chave identifica a conta, o segredo assina a solicitação.\n\n---\n\n## Apenas de leitura, e verifique duas vezes\n\nAo criar a chave, habilite a leitura e nada mais. Sem negociação, sem saques. O aplicativo nunca pede essas permissões e nunca chama nada que as use — mas a chave é sua, e as permissões dela são definidas no lado da Binance, não aqui.\n\n## O que o telefone faz com o segredo\n\nCada solicitação é assinada com HMAC-SHA256, calculada no telefone. O segredo nunca é enviado para lugar nenhum: o que viaja é a assinatura, e ela é válida apenas para essa única solicitação dentro de uma janela curta.\n\n## O que retorna\n\nSaldos por ativo e os movimentos por trás deles em janelas de até 90 dias.\n\n## Preços\n\nOs preços não são buscados. Uma posse é registrada no ativo em que é mantida; o que ela vale hoje é uma pergunta diferente da que este aplicativo responde."
       },
+      "background": {
+        "title": "Sincronizar em segundo plano",
+        "summary": "Os bancos ligados são lidos com a app fechada.",
+        "body": "Um banco ligado não espera que abra a app. Uma tarefa em segundo plano lê-o por conta própria, e puxar a lista de movimentos para baixo faz o mesmo quando quiser.\n\n---\n\n## Quando corre\n\nQuem decide é o Android. A app pede para ser acordada no máximo a cada quinze minutos, e a partir daí o sistema escolhe o momento, que pode ser bem mais tarde. A tarefa só está registada enquanto tem algo para fazer: uma ligação ativa, uma cópia automática, um pagamento recorrente que se regista sozinho.\n\n## O que faz cada execução\n\n1. A cada ligação ativa é pedido o que aconteceu desde a última sincronização bem-sucedida, até trinta e um dias para trás.\n2. As linhas novas são escritas como rascunhos, a menos que **De bancos ligados — como rascunhos** esteja desligado em **Definições › Transações › Transações recebidas**.\n3. Uma linha que o banco já enviou é reconhecida pelo seu identificador e não é escrita duas vezes.\n\nUma ligação acabada de adicionar começa nesse momento; não traz o passado.\n\n## Quando falha\n\nUm banco que recusa, que não responde ou que pede uma pausa é saltado, e as outras ligações continuam. Nada dele é escrito, e a sua última sincronização fica onde estava, por isso a próxima execução pede de novo o mesmo intervalo e nada se perde pelo meio. O motivo fica no registo de diagnóstico.\n\n> A mesma tarefa faz as cópias automáticas, regista os pagamentos recorrentes e atualiza as cotações. Cada uma dessas coisas segue a sua própria definição."
+      },
       "becomes": {
         "title": "O que uma notificação se torna",
         "summary": "Texto no telefone, analisado no telefone, depois descartado.",
@@ -912,10 +866,30 @@
         "summary": "O que saiu e o que chegou, e a taxa entre eles.",
         "body": "Uma transferência move dinheiro entre duas contas suas. Não é um rendimento nem uma despesa, e nenhum relatório a conta como tal.\n\n---\n\n## Dois valores, não um\n\nQuando ambas as contas têm a mesma moeda, um valor é suficiente. Quando não têm, a aplicação pede dois:\n\n1. O que saiu da primeira conta.\n2. O que chegou à segunda.\n\nA taxa é o que esses dois valores indicam — a taxa real dessa transferência, taxas incluídas, e não a taxa que uma tabela indicaria.\n\n## Porque não é calculada por si\n\nPorque o seu banco não usou a taxa de mercado. Usou a sua própria taxa, cobrou uma comissão e arredondou. Se a aplicação preenchesse o segundo valor a partir de uma tabela de taxas, a conta recetora ficaria errada com essa diferença para sempre.\n\n## Comprar moeda\n\nUma troca é uma transferência entre duas contas em moedas diferentes. Nada mais é necessário: o montante que saiu, o montante que chegou e as duas contas.\n\n> Uma transferência entre contas de titulares diferentes não é uma transferência — é uma despesa de um lado. As transferências servem para dinheiro que continua a ser seu."
       },
+      "fees": {
+        "title": "Taxas num movimento",
+        "summary": "O que o banco ficou a mais, escrito ao lado da soma.",
+        "body": "Um cartão no estrangeiro, uma transferência entre bancos, um levantamento de uma exchange: o banco fica muitas vezes com algo além do próprio valor. Isso é uma taxa, e o movimento guarda-a ao lado da sua soma.\n\n---\n\n## Como se escreve\n\nAbra **Adicional** no formulário e preencha **Taxa**. Tem moeda própria, a da conta até escolher outra. Deixada em branco, o movimento não tem taxa.\n\n## O que muda\n\n- O saldo da conta. A taxa sai da conta juntamente com a soma.\n- Mais nada. A soma continua a ser a que escreveu, e um orçamento não conta a taxa contra a sua categoria.\n\n## Onde aparece\n\nAbra um movimento e a taxa está nos seus detalhes. Uma conta monobank ligada comunica a comissão do banco, por isso esses movimentos chegam com a taxa já escrita.\n\n## O relatório de taxas\n\nOs relatórios têm um painel próprio para as taxas: o total cobrado no período e depois esse mesmo total por conta e por tipo de movimento. Toque numa conta para ver os movimentos por trás.\n\n---\n\n> Uma taxa noutra moeda é convertida à taxa de câmbio guardada no movimento, como tudo o resto, por isso o valor do mês passado não muda com as cotações de hoje."
+      },
       "names": {
-        "title": "Item, beneficiário, categoria, etiqueta",
-        "summary": "Quatro campos que respondem a quatro perguntas diferentes.",
-        "body": "Quatro campos descrevem uma transação e cada um responde a uma pergunta diferente.\n\n---\n\n## Item — o que comprou\n\nTexto livre, uma linha. *Café. Bilhete de metro. Pneus novos.* Digite um item já escrito antes e a aplicação preenche o resto da transação da última vez.\n\n## Beneficiário — quem foi pago\n\nA loja, a pessoa, o serviço. Os beneficiários formam a sua própria lista: o mesmo nome é um beneficiário, independentemente do que estava escrito ao lado.\n\n## Categoria — de que bolso saiu\n\nO único campo em que os relatórios se baseiam. As categorias organizam-se em níveis tão fundos quanto quiser: *Alimentação › Supermercado › Mercado.* Uma categoria é de despesa ou de receita, nunca de ambos.\n\n## Etiqueta — qualquer outra coisa que valha a pena encontrar mais tarde\n\nUmas férias, um projeto, uma pessoa com quem divide custos. Uma transação tem tantas etiquetas quantas quiser; um filtro encontra-as.\n\n---\n\n> Apenas a categoria é obrigatória. Os restantes estão presentes quando fazem falta e ficam vazios quando não fazem."
+        "title": "O que descreve uma transação",
+        "summary": "Um valor, uma categoria, uma conta — e a lista do que foi comprado.",
+        "body": "Quatro coisas descrevem uma transação, e cada uma responde a uma pergunta diferente.\n\n---\n\n## O valor — quanto saiu ou entrou\n\nO único campo sempre necessário. As despesas são negativas e as receitas positivas; o sinal é posto pela aplicação conforme o tipo escolhido.\n\n## A categoria — de que bolso saiu\n\nO campo em que os relatórios se apoiam. As categorias encaixam-se tão fundo quanto quiser: *Comida › Compras › Mercado.* Uma categoria pertence ou às despesas ou às receitas, nunca às duas.\n\n## A conta — onde o dinheiro estava\n\nO cartão, o dinheiro vivo, o depósito. Uma transferência nomeia duas e não conta nem como despesa nem como receita.\n\n## A lista — o que foi realmente comprado\n\nUma linha por item: *café, pão, pneus novos.* Cada linha pode levar o seu próprio preço. É da lista que nascem os relatórios Itens e Listas.\n\n---\n\n> Ao lado dos quatro ficam as etiquetas, para aquilo a que uma categoria não responde: umas férias, umas obras, alguém com quem divide despesas."
+      },
+      "items": {
+        "title": "Os itens e os seus preços",
+        "summary": "Uma transação leva uma lista, e cada linha pode levar um preço.",
+        "body": "Uma compra raramente é uma só coisa, por isso um movimento guarda uma lista em vez de um nome.\n\n---\n\n## Escrever a lista\n\nEscreva um item e carregue em **Adicionar item**, ou simplesmente escreva uma vírgula: ambos fecham a linha e abrem a seguinte. Cada linha pode ser editada depois, e a cruz remove-a.\n\nSe preferir escrever uma linha e pronto, desative **Adicionar itens um a um** em **Definições › Transações › Itens**, e o campo volta a ser texto simples.\n\n## O preço ao lado de um item\n\nO campo estreito ao lado de um item é o que essa linha custou. É opcional e não muda nada: a soma do movimento continua a ser a que escreveu. Existe para que um recibo possa ser guardado por inteiro, e para que o relatório de Itens diga quanto custa realmente um café.\n\nQuando um movimento tem um só item, esse item fica com a soma toda. Quando tem vários, o cartão acima da lista mostra quanto do total os preços escritos cobrem.\n\n## O catálogo\n\n**Definições › Organização › Itens** lista cada item que alguma vez escreveu, quantas vezes cada um foi comprado, e deixa dar-lhe um preço habitual e uma categoria habitual.\n\n---\n\n> Os itens comparam-se sem olhar a maiúsculas: *Café*, *café* e *CAFÉ* são o mesmo item, guardado com a grafia que usou primeiro."
+      },
+      "receipts": {
+        "title": "Ler um recibo",
+        "summary": "Fotografe-o e o valor, a moeda e cada linha preenchem-se.",
+        "body": "Um recibo já tem tudo o que um movimento precisa, por isso a app pode lê-lo por si.\n\n---\n\n## Como funciona\n\nAbra **Adicionar uma foto** e ligue **Digitalizar recibo** no topo: a foto que adicionar a seguir, da câmara ou da galeria, é lida pelo modelo, que preenche a soma, a moeda e cada linha com o preço pago. O interruptor está desligado sempre que a folha abre e, desligado, a foto é apenas anexada.\n\nSeja como for, a foto fica com a transação como anexo, por isso o papel pode ir para o lixo.\n\n## Num movimento que já existe\n\nDigitalizar dentro de um movimento aberto só acrescenta itens. Nada do que lá estava é removido, a soma e a moeda ficam como estão, e um movimento que veio de um banco continua a ser do banco. Os itens que chegaram do recibo ficam contornados na cor da app, para ver o que a digitalização trouxe.\n\n## As fotos e as suas cópias\n\nCada cópia que a app faz leva consigo as fotos dos recibos, como `photos.zip` ao lado do livro, e restaurar essa cópia trá-las de volta. Um `photos.zip` sozinho pode ser recuperado com **Restaurar a partir de uma cópia** no ecrã das cópias: as fotos voltam e o livro fica como está.\n\n## Do que precisa\n\nUma chave para um modelo que veja imagens. Qualquer um dos três fornecedores serve; configure-a em **Definições › Assistente**. Sem chave, o botão di-lo e não faz mais nada.\n\n---\n\n> A imagem é enviada para o modelo que escolheu e para mais ninguém. O que volta é um rascunho: confira-o antes de guardar."
+      },
+      "sources": {
+        "title": "De onde veio um lançamento",
+        "summary": "Cada transação lembra-se de quem a escreveu.",
+        "body": "Um registo feito à mão e um registo feito por um banco não merecem a mesma confiança, por isso cada um guarda a sua origem.\n\n---\n\n## As origens\n\n- **À mão** — foi escrito por si.\n- **Voz** — ditado ao widget ou ao assistente.\n- **Assistente** — o assistente propôs e você aceitou.\n- **Recibo** — lido da fotografia de um recibo.\n- **Notificação** — construído a partir de uma notificação bancária que o telemóvel recebeu.\n- **Sincronização bancária** — trazido de um banco que ligou.\n- **Importação** — trazido de outra app.\n- **Agendamento** — criado por uma regra recorrente.\n\n## Onde aparece\n\nAbra um movimento e a origem está na lista de detalhes. Um registo trazido de um banco ligado mostra aí o nome dessa ligação, com o momento em que chegou. A origem nunca muda depois: editar um registo bancário, ou digitalizar um recibo para dentro dele, deixa-a como estava.\n\n---\n\n> Um registo de um banco ligado chega como rascunho, a menos que **De bancos ligados — como rascunhos** esteja desligado em **Definições › Transações › Transações recebidas**. Um rascunho é seu para aceitar, editar ou deitar fora, e fica fora dos relatórios até o fazer."
       }
     },
     "accounts": {
@@ -953,6 +927,11 @@
       }
     },
     "data": {
+      "backups": {
+        "title": "Gerir as cópias",
+        "summary": "Onde ficam, quantas se guardam e como se recupera uma.",
+        "body": "Uma cópia é a única parte da app feita para sobreviver ao telemóvel, por isso vale a pena saber onde está.\n\n---\n\n## Onde ficam\n\nCada cópia é uma pasta no armazenamento próprio da app: o livro, e as fotos dos recibos ao lado. Desinstalar a app apaga esse armazenamento, e as cópias com ele.\n\nGuardam-se as vinte mais recentes. Fazer a vigésima primeira apaga a mais antiga.\n\n## Uma pasta sua\n\nCarregue em **Escolher pasta para as cópias** por baixo da lista, e cada nova cópia é também escrita lá. Essa pasta está fora da app, por isso as suas cópias sobrevivem a uma desinstalação. **Esquecer pasta** para isso.\n\n## Com regularidade\n\nEm **Importar e exportar**, **Cópia automática** faz uma a cada tantas horas, dias ou semanas. O Android corre-a em segundo plano quando entende, por isso o momento exato varia.\n\n## Recuperar uma\n\n- **Restaurar a partir desta**, ao lado de uma cópia na lista, substitui tudo o que está na app por ela, fotos incluídas.\n- **Restaurar a partir de uma cópia**, por baixo da lista, aceita um ficheiro de qualquer lado: um livro `.osb`, um `photos.zip` de recibos, ou qualquer um deles selado como `.enc`. Um livro substitui tudo; um arquivo de fotos só devolve as fotos.\n\n## Apagar tudo\n\n**Apagar todos os dados**, no fim de **Importar e exportar**, esvazia o livro e retira o bloqueio da app e as chaves que guardou.\n\n> Restaurar e apagar não podem ser desfeitos, e ambos perguntam antes de começar."
+      },
       "import": {
         "title": "Importando dados de outro aplicativo",
         "summary": "Um backup do Bluecoins, mapeado por você antes que qualquer coisa seja gravada.",
@@ -961,41 +940,29 @@
       "formats": {
         "title": "O que cada formato transporta",
         "summary": "Três formas de exportação e o que sobrevive em cada uma.",
-        "body": "O aplicativo grava três tipos de arquivo, adequados para três finalidades diferentes.\n\n---\n\n## .osb — o razão completo\n\nUma base de dados SQLite simples com nome próprio. Tudo está nela: contas, categorias, orçamentos, regras, anexos e cada transação. É isto que constitui um backup e o que restaura um aplicativo exatamente ao estado anterior.\n\nA extensão existe para que o telefone não o abra com outro aplicativo. O conteúdo não tem formatos proprietários.\n\n## JSON — o razão em texto\n\nCada entidade numa estrutura legível, para transferir para outra ferramenta ou criar um conversor. Transporta os dados, e não o aplicativo: definições, anexos e o esquema dos ecrãs não estão incluídos.\n\n## CSV — uma tabela de transações\n\nUma linha por transação, para uma folha de cálculo. Data, tipo, montante, moeda, conta, categoria, beneficiário, nota. As contas e categorias são nomes e não hiperligações, pelo que um CSV é um relatório e não um backup.\n\n---\n\n> Restaurar um `.osb` substitui o conteúdo no telefone. Importar um JSON adiciona ao existente."
+        "body": "A app escreve três tipos de ficheiro, e servem para três coisas diferentes.\n\n---\n\n## .osb — o livro inteiro\n\nUma base de dados SQLite simples com um nome próprio. Tem as contas, as categorias, os orçamentos, as regras e cada movimento, e restaurá-la põe a app exatamente onde estava.\n\nUma cópia feita pela app é uma pasta com dois ficheiros: `ledger.osb`, que é esta base de dados, e `photos.zip`, as fotos dos recibos anexadas aos seus movimentos. **Cópia (.osb)** em Exportar guarda só o livro, sem as fotos.\n\nA extensão existe para que o telemóvel não a abra com outra coisa. Não há nada de proprietário no conteúdo.\n\n## JSON — o livro como texto\n\nCada entidade numa estrutura legível, para levar para outra ferramenta ou escrever um conversor. Leva os dados, não a app: as definições, os anexos e a disposição dos seus ecrãs não estão lá. A app escreve JSON mas não o volta a ler.\n\n## CSV — uma tabela de movimentos\n\nUma linha por movimento, para uma folha de cálculo. Data, tipo, valor, moeda, conta, categoria, itens, nota e taxa. As contas e as categorias vão como nomes, não como ligações, por isso um CSV é um relatório e não uma cópia.\n\n---\n\n> Restaurar um `.osb` substitui o que está no telemóvel. Nada é misturado."
       },
       "sealed": {
         "title": "Backups encriptados",
         "summary": "Uma cópia inútil para quem a encontrar.",
-        "body": "Um backup é uma cópia completa de tudo o que registou. Num telefone, numa pasta na nuvem, numa conversa consigo próprio — é um ficheiro, e os ficheiros circulam.\n\n---\n\n## O que a encriptação faz\n\nA cópia é encriptada antes de sair do aplicativo, com uma palavra-passe escolhida por si. Sem essa palavra-passe, o ficheiro são apenas bytes. Com ela, o aplicativo lê-o exatamente como estava.\n\n## Uma palavra-passe própria\n\nA palavra-passe do backup não é o PIN do aplicativo. O PIN protege um telefone no bolso, seis dígitos bastam para isso, e pode ser alterado se suspeitar de algo. Um ficheiro na nuvem pode ser copiado e alvo de ataques durante o tempo que for necessário, exigindo uma palavra-passe real.\n\n## O que fazer com ela\n\nAnote-a num local que não seja o telefone. Não existe recuperação: o aplicativo não consegue abrir uma cópia encriptada sem a palavra-passe, nem mais ninguém. Esse é o objetivo principal.\n\n> As cópias automáticas também podem ser encriptadas. Defina a palavra-passe uma vez e todas as cópias seguintes criadas pelo aplicativo serão encriptadas com ela."
-      }
-    },
-    "cloud": {
-      "what": {
-        "title": "O que é enviado",
-        "summary": "Um ficheiro, quando o solicita, e mais nada.",
-        "body": "Vincular um serviço de nuvem faz apenas uma coisa: dá ao aplicativo uma pasta para colocar um backup.\n\n---\n\n## O que é enviado\n\nO arquivo de backup mais recente, e apenas quando um backup é feito — manualmente ou na frequência definida por você. É o mesmo arquivo que o aplicativo grava no telefone.\n\n## O que nunca é enviado\n\n- Suas transações, como transações. Nada é sincronizado, linha por linha, em lugar nenhum.\n- Suas chaves e tokens bancários. Eles ficam no armazenamento seguro do telefone e não fazem parte de um backup.\n- Absolutamente nada se você não tiver vinculado um serviço.\n\n## Onde ele vai parar\n\nEm uma pasta própria do aplicativo dentro da sua conta. O aplicativo pode ver o que colocou lá e mais nada — ele não tem permissão sobre o resto dos seus arquivos.\n\n> Proteja os backups com senha antes de ativar os uploads. Uma conta de nuvem está a uma senha de distância de outra pessoa, e um arquivo protegido não tem valor para ela."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Três serviços, uma interface, uma única diferença entre eles.",
-        "body": "Todos os três fazem o mesmo trabalho e são vinculados da mesma forma: você entra, o aplicativo obtém uma pasta e os backups vão para lá.\n\n---\n\n## O que cada um pede a você\n\n- **Dropbox** — um login e uma pasta. Nada para registrar, nada para configurar.\n- **Google Drive** — um login do Google e acesso limitado à pasta própria do aplicativo.\n- **OneDrive** — um login da Microsoft, nos mesmos termos.\n\n## Desvinculação\n\nDesvincular esquece a conexão e interrompe os uploads. Os arquivos já enviados ficam onde estão; o aplicativo não pode excluir o que não tem mais acesso e não faria isso sem ser solicitado.\n\n## Adicionando outro\n\nUm serviço é um arquivo implementando uma interface. Nada no aplicativo sabe a diferença entre eles, e é por isso que o terceiro levou uma tarde em vez de uma reescrita.\n\n> Apenas um serviço fica vinculado por vez. Escolher outro substitui o primeiro."
-      },
-      "auto": {
-        "title": "Uploads automáticos",
-        "summary": "Quando eles são executados e o que acontece quando não conseguem.",
-        "body": "O upload automático envia cada novo backup para o serviço vinculado sem que seja necessário pedir.\n\n---\n\n## Quando é executado\n\nApós a realização de um backup — na frequência definida por você ou manualmente. Não há um agendamento de upload separado: uma cópia é feita e a cópia é enviada.\n\n## Quando não é possível\n\nO upload é ignorado e o aplicativo avisa. Nenhum arquivo incompleto é deixado na pasta, e a cópia no telefone não é afetada. O próximo backup tenta novamente.\n\nOs motivos comuns:\n\n1. Sem conexão.\n2. O serviço foi desvinculado ou sua permissão foi revogada.\n3. As chaves estão bloqueadas e uma cópia protegida não pode ser gravada.\n\n## Verificação\n\nA tela de nuvem mostra quando ocorreu o último upload. Se essa data for anterior ao último backup, o upload não foi concluído.\n\n> Um upload nunca acontece silenciosamente em dados móveis sem que um backup seja feito primeiro — não há tráfego em segundo plano além da própria cópia."
+        "body": "Uma cópia é um duplicado completo de tudo o que alguma vez registou. Num telemóvel, numa pasta na nuvem, numa conversa consigo mesmo: é um ficheiro, e os ficheiros viajam.\n\n---\n\n## O que faz a selagem\n\nUma cópia selada é cifrada ao ser escrita, com uma palavra-passe que escolhe. Os seus dois ficheiros ficam selados: o livro passa a `ledger.osb.enc` e o arquivo de fotos a `photos.zip.enc`. Sem a palavra-passe são apenas bytes. Com ela, a app lê-os exatamente como eram.\n\n## Uma palavra-passe própria\n\nA palavra-passe das cópias não é o PIN da app. O PIN guarda um telemóvel no seu bolso, seis dígitos chegam para isso, e pode ser trocado assim que desconfiar de algo. Um ficheiro na nuvem pode ser copiado e atacado durante o tempo que alguém quiser, e precisa de uma palavra-passe a sério.\n\n## O que fazer com ela\n\nEscreva-a num sítio que não seja o telemóvel. Não há recuperação: a app não consegue abrir uma cópia selada sem a palavra-passe, e mais ninguém consegue. É exatamente essa a ideia.\n\n> As cópias automáticas também são seladas, assim que a palavra-passe estiver definida. Uma **Cópia (.osb)** guardada a partir de Exportar não é: é o livro simples."
       }
     },
     "security": {
       "lock": {
         "title": "O bloqueio e onde as chaves ficam",
         "summary": "O que o PIN protege e o que protege as chaves.",
-        "body": "Duas coisas diferentes são protegidas de duas maneiras diferentes.\n\n---\n\n## O bloqueio do aplicativo\n\nUm PIN ou a biometria do próprio telefone, solicitada quando o aplicativo é aberto. Isso impede que a pessoa com o seu telefone desbloqueado leia o seu registro. Não é criptografia: o banco de dados está no telefone de qualquer maneira.\n\n## As chaves\n\nAs chaves de API e os tokens bancários não estão no banco de dados. Eles ficam no armazenamento seguro do telefone, que conta com suporte de hardware em aparelhos Android modernos, e são lidos apenas no momento em que são usados.\n\nQuando o cofre está bloqueado, o assistente e os bancos informam isso claramente, em vez de falhar de outra forma.\n\n## O que ativar\n\n- Um bloqueio, se outra pessoa chegar a segurar o seu telefone.\n- Backups lacrados, se uma cópia sair do telefone.\n- Ambos, se você levar o telefone para fora de casa.\n\n> O bloqueio também pode ser exigido antes que um widget abra o formulário, para que um telefone bloqueado não adicione transações a partir da tela inicial."
+        "body": "Duas coisas diferentes são protegidas de duas maneiras diferentes.\n\n---\n\n## O bloqueio do aplicativo\n\nUm PIN ou a biometria do próprio telefone, solicitada quando o aplicativo é aberto. Isso impede que a pessoa com o seu telefone desbloqueado leia o seu registro. Não é criptografia: o banco de dados está no telefone de qualquer maneira.\n\n## As chaves\n\nAs chaves de API e os tokens bancários não estão no banco de dados. Eles ficam no armazenamento seguro do telefone, que conta com suporte de hardware em aparelhos Android modernos, e são lidos apenas no momento em que são usados.\n\n## O que ativar\n\n- Um bloqueio, se outra pessoa chegar a segurar o seu telefone.\n- Backups lacrados, se uma cópia sair do telefone.\n- Ambos, se você levar o telefone para fora de casa.\n\n> O bloqueio também pode ser exigido antes que um widget abra o formulário, para que um telefone bloqueado não adicione transações a partir da tela inicial."
       },
       "apk": {
         "title": "O que a compilação revela",
         "summary": "Medido no arquivo distribuído, não suposto.",
         "body": "Um APK é um arquivo zip. Quem tiver um pode descompactá-lo, ler seus recursos e descompilar seu código. Portanto, a questão não é se ele pode ser lido — é o que há nele para ser encontrado.\n\n---\n\n## O que não está nele\n\n- Nenhuma chave de API. Nem a sua, nem a do desenvolvedor — não há servidor, nenhuma conta e nada a cobrar.\n- Nenhum token, nenhuma senha, nenhuma frase semente.\n- Nenhum registro. Seus dados nunca saem do telefone em que foram escritos.\n\n## O que está nele\n\nO código, as strings da interface em cada idioma fornecido e os ícones. Tudo isso já está no GitHub de qualquer forma.\n\n## Por que é construído assim\n\nPorque a alternativa é uma chave em `strings.xml`, a um comando `grep` de distância de qualquer pessoa, e uma cobrança em seu nome. Uma chave que você cola é uma chave que apenas o seu telefone possui.\n\n> A versão de lançamento é minimizada e limpa, o que torna a leitura entediante, mas não impossível. Essa é a descrição honesta do que a ofuscação proporciona."
+      },
+      "diagnostics": {
+        "title": "Enviar diagnóstico",
+        "summary": "Um registo do que a app fez, nunca do que gastou.",
+        "body": "Quando algo corre mal — uma sincronização que para, uma importação que recusa — a app guarda um registo curto que pode explicá-lo depois. Fica no telemóvel até ser você a enviá-lo.\n\n---\n\n## Como enviar\n\nAbra **Acerca** e procure **Diagnóstico**. Há dois botões:\n\n- **Enviar por e-mail** — abre a sua app de correio com o ficheiro anexado e sem destinatário. Sem app de correio, abre-se a folha de partilha.\n- **Salvar numa pasta** — escreve o ficheiro na pasta que escolheu para as cópias, ou pede-lhe que escolha uma.\n\n## O que o registo contém\n\n- No topo: a versão e a compilação da app, a versão do Android e o modelo do telemóvel.\n- O que a app fez e quando: começou uma tarefa em segundo plano, uma sincronização bancária escreveu algumas linhas, uma importação falhou.\n- Contagens, durações e os nomes dos erros.\n\n## O que nunca contém\n\n- Valores, saldos, notas, beneficiários, nem os nomes das suas contas, categorias e etiquetas.\n- O texto das notificações, nem o que perguntou ao assistente.\n- Tokens, chaves e palavras-passe.\n\nSequências longas de dígitos, IBAN, cadeias com aspeto de token e endereços de e-mail são mascarados antes de uma linha ser escrita, como segunda defesa.\n\n---\n\n> Nada é enviado automaticamente. O registo nunca passa de dois ficheiros pequenos no telemóvel, e só sai quando carrega num desses botões."
       },
       "widgets": {
         "title": "Widgets e o bloqueio",
@@ -1007,12 +974,12 @@
       "setting": {
         "title": "Definir um limite",
         "summary": "Uma categoria, um valor e a frequência com que tudo recomeça.",
-        "body": "Um orçamento é um limite sobre uma categoria. Traz um valor, a moeda desse valor e um período: semanal, mensal, trimestral ou anual.\n\n---\n\n## O que significa o período\n\nO período não é um intervalo para o qual se escolhe um início; é um ritmo. Um orçamento mensal recomeça no primeiro dia de cada mês, um semanal no início de cada semana. O que foi gasto antes da viragem fica com o período a que pertencia.\n\n## Uma categoria ou um ramo inteiro\n\nUm limite posto numa categoria acima conta tudo o que está por baixo. Ponha-o em Comida e o café e as compras contam juntos. Ponha outro também em Café e passam a contar em separado — o limite mais estreito não é subtraído duas vezes ao mais largo.\n\n## Prender a uma só conta\n\nUm orçamento pode ficar limitado a uma única conta. Se ficar por indicar, conta a categoria venha o dinheiro de onde vier.\n\n> Um limite é uma medida, não uma regra. Nada é bloqueado quando é ultrapassado; o número apenas se vira e diz-lho."
+        "body": "Um orçamento é um limite sobre uma categoria. Tem um valor, a moeda desse valor e um período: semanal, mensal, trimestral ou anual.\n\n---\n\n## O que significa um período\n\nO período não é um intervalo a que escolhe um início; é um ritmo. Um orçamento mensal recomeça no dia um de cada mês, um semanal no início de cada semana. O que foi gasto antes da viragem fica com o período a que pertencia.\n\n## Uma categoria, exatamente\n\nUm limite conta a categoria em que está definido, e nada abaixo dela. Um orçamento em Alimentação apanha o que foi escrito na própria Alimentação; o café escrito em Café precisa de um orçamento seu.\n\n## Ligar um orçamento a uma conta\n\nUm orçamento pode limitar-se a uma só conta. Sem isso, conta a categoria venha o dinheiro de onde vier.\n\n> Um limite é uma medida, não uma regra. Nada é bloqueado quando é ultrapassado; o valor simplesmente muda e avisa."
       },
       "counting": {
         "title": "O que conta contra ele",
-        "summary": "Despesas aceites da categoria, convertidas para a moeda do orçamento.",
-        "body": "Um orçamento conta o que foi realmente gasto na sua categoria durante o período em curso.\n\n---\n\n## O que conta\n\n- Despesas na categoria, ou em qualquer categoria abaixo dela.\n- Apenas transações aceites. Um rascunho espera que o aceite, e uma cancelada nunca chega.\n- Apenas transações marcadas para contar nas estatísticas. O que pôs de parte fica de parte também aqui.\n\n## O que não\n\n- As receitas, seja qual for a categoria que tragam.\n- As transferências entre contas próprias — mover dinheiro não é gastá-lo.\n- Uma correção de saldo, a não ser que a tenha deixado a contar nas estatísticas.\n\n## Moedas\n\nUma transação noutra moeda é convertida à taxa guardada na própria transação, não à de hoje. O que o orçamento mostra de uma semana passada não anda à deriva quando as taxas mexem.\n\n> Passar do limite é mostrado como o valor em que foi ultrapassado, não como um resto negativo — a pergunta costuma ser quanto acima, não quanto acima de zero."
+        "summary": "Despesas aceites nessa única categoria, menos o que voltou.",
+        "body": "Um orçamento conta o que foi realmente gasto na sua categoria durante o período atual.\n\n---\n\n## O que conta\n\n- As despesas dessa mesma categoria. Uma categoria abaixo dela não entra: um orçamento em Alimentação não vê o que foi escrito em Supermercado.\n- Os reembolsos na categoria. Uma despesa escrita com um mais — dinheiro que volta — tira o seu valor ao que foi gasto.\n- Só os movimentos aceites. Um rascunho espera até o aceitar, e um cancelado nunca chega.\n\n## O que não conta\n\n- As receitas, seja qual for a categoria.\n- As transferências entre as suas próprias contas: mover dinheiro não é gastá-lo.\n- As correções de saldo.\n\n## Quando voltou mais do que saiu\n\nUm período em que os reembolsos superam as despesas conta como nada gasto. O orçamento mostra todo o limite disponível, nunca mais do que isso, e não surge nenhum alerta.\n\n## Moedas\n\nUm movimento noutra moeda é convertido à taxa guardada no próprio movimento, não à de hoje. O que o orçamento mostra para uma semana passada não muda com as cotações.\n\n> Passar o limite mostra-se como o valor em que foi ultrapassado, não como um saldo negativo: a pergunta costuma ser quanto passou, não quanto falta para zero."
       }
     },
     "reports": {
@@ -1025,13 +992,18 @@
         "title": "O que os relatórios excluem",
         "summary": "Transferências e tudo o que indicou para não ser contado.",
         "body": "Um relatório é uma soma com regras, e as regras importam mais do que a soma.\n\n---\n\n## As transferências nunca são contadas\n\nMover dinheiro de numerário para um cartão não é despesa. Contá-lo faria com que um mês em que moveu dinheiro parecesse um mês em que o gastou. Ambas as metades de uma transferência são excluídas de ambos os totais.\n\n## Contas não contabilizadas ficam de fora do total\n\nUma conta cujo tipo está no grupo não contabilizado é monitorizada, mas não é adicionada ao seu património líquido nem ao seu dinheiro disponível. Mais nada nela se altera.\n\n## O que receita e despesa significam aqui\n\nO sinal do montante e nada mais. Um reembolso é receita porque o dinheiro chegou; uma categoria de receita negativa não é necessária e não existe.\n\n## Convertidas, depois somadas\n\nOs montantes noutras moedas são convertidos para a moeda base com a taxa registada em cada transação, e só então somados. É por isso que o relatório do ano passado não se altera quando a taxa de hoje muda.\n\n> Uma categoria sem transações no período não aparece. Uma fatia vazia não é informação."
+      },
+      "tabs": {
+        "title": "Os nove relatórios",
+        "summary": "Um período, nove maneiras de o ver.",
+        "body": "A barra à esquerda tem todos os relatórios. Todos leem o mesmo período, escolhido uma vez no topo.\n\n---\n\n## O que cada um responde\n\n- **Resumo** — quanto custou o período e como fica face ao anterior.\n- **Categorias** — para onde foi o dinheiro, numa barra que se toca para deixar só as categorias que interessam.\n- **Itens** — o que foi comprado, linha a linha, quantas vezes e por quanto.\n- **Listas** — as mesmas compras por inteiro, de modo que um cabaz repetido aparece como uma coisa só.\n- **Etiquetas** — quanto custou cada etiqueta.\n- **Orçamentos** — cada orçamento face ao que o período gastou de facto.\n- **Fluxo** — receitas contra despesas, período a período.\n- **Património** — o que tem, ao longo do tempo.\n- **Taxas** — o que bancos e exchanges cobraram a mais, por conta e por tipo de movimento.\n\n## Organizá-los\n\n**Aspeto › Painéis de relatórios** decide que relatórios a barra mostra e por que ordem; pelo menos um fica sempre. Um deslize curto para cima ou para baixo em qualquer ponto da barra passa ao relatório seguinte.\n\n## Chegar aos movimentos por trás de um valor\n\nCada linha, barra e grupo pode ser tocado. Ao tocar, abre-se a lista de movimentos já filtrada exatamente com o que formou esse valor.\n\n---\n\n> Itens e Listas são construídos com os itens que escreve. Um movimento sem lista conta nas somas, mas não tem nada para mostrar nesses dois."
       }
     },
     "rhythm": {
       "recurring": {
         "title": "Pagamentos recorrentes",
         "summary": "O que é criado, quando e o que o aguarda.",
-        "body": "Aluguel, uma assinatura, um salário — o dinheiro que se movimenta de forma programada pode ser registrado uma vez e se repetir.\n\n---\n\n## O que uma recorrência contém\n\nUma transação completa — valor, conta, categoria, beneficiário, observação — e uma frequência: diária, semanal, mensal ou anual, a partir de uma data escolhida.\n\n## Quando é executada\n\nO aplicativo verifica a cada inicialização, e um processo em segundo plano verifica enquanto ele está fechado. Cada execução que venceu desde a última verificação é criada, portanto, um telefone que ficou desligado por uma semana é atualizado em vez de perder os lançamentos.\n\n## Lembretes\n\nUm lembrete pode chegar antes de uma execução, com doze horas de antecedência, para que um pagamento que você precise fazer manualmente não seja lembrado no dia seguinte.\n\n## Como interromper\n\nUma recorrência pode ser pausada ou excluída, e nenhuma das ações afeta as transações que ela já criou. Agora elas são linhas comuns.\n\n> Nada é adivinhado. Uma recorrência cria exatamente o que você escreveu nela, na data de vencimento, e nunca ajusta um valor por conta própria."
+        "body": "Aluguel, uma assinatura, um salário — o dinheiro que se movimenta de forma programada pode ser registrado uma vez e se repetir.\n\n---\n\n## O que uma recorrência contém\n\nUma transação completa — valor, conta, categoria, beneficiário, observação — e uma frequência: diária, semanal, mensal ou anual, a partir de uma data escolhida.\n\n## Quando é executada\n\nO aplicativo verifica a cada inicialização, e um processo em segundo plano verifica enquanto ele está fechado. Cada execução que venceu desde a última verificação é criada, portanto, um telefone que ficou desligado por uma semana é atualizado em vez de perder os lançamentos.\n\n## Lembretes\n\nCada pagamento recorrente lançado manualmente tem o seu próprio lembrete: por padrão, um dia antes do vencimento, às 12:00. No editor dele você escolhe quantos dias antes e a que horas, ou desativa o lembrete. Um pagamento lançado automaticamente não precisa de lembrete e não recebe nenhum.\n\n## Como interromper\n\nUma recorrência pode ser pausada ou excluída, e nenhuma das ações afeta as transações que ela já criou. Agora elas são linhas comuns.\n\n> Nada é adivinhado. Uma recorrência cria exatamente o que você escreveu nela, na data de vencimento, e nunca ajusta um valor por conta própria."
       },
       "widget": {
         "title": "O widget e o criador",
@@ -1043,7 +1015,7 @@
       "writing": {
         "title": "Como registar uma transação",
         "summary": "O botão mais, quatro campos, o resto se for preciso.",
-        "body": "O **mais** no fundo da lista de transações abre o formulário. Só o montante é obrigatório.\n\n---\n\n## Os quatro campos que contam\n\n1. **O montante.** O teclado é uma calculadora: escreve `12+8`, `340/2`, `(50+30)*0.9` e ele fica com o número. O sinal vem do botão **−/+** dentro do campo, não de um menos escrito.\n2. **O tipo.** Despesa, receita ou transferência, no topo. Uma transferência pede a segunda conta e, se as moedas diferem, quanto chegou de facto.\n3. **A conta.** De onde saiu o dinheiro. Fica na última que usaste.\n4. **A categoria.** O que foi. Os relatórios assentam só nela.\n\n## O que está à mão quando é preciso\n\n- **Item** — o que compraste, nas tuas palavras. Escreve um já usado e o resto do formulário preenche-se como da última vez.\n- **Beneficiário** — a quem foi pago.\n- **Etiquetas** — tudo aquilo por que vais querer filtrar mais tarde.\n- **Uma foto** — o clipe anexa o recibo.\n- **Divisão** — reparte o montante em partes, cada uma com a sua categoria e a sua conta.\n\n## Entradas mais rápidas\n\nO widget do ecrã inicial abre este mesmo formulário. Por baixo do formulário há um campo com microfone: diz ou escreve *café 45 com cartão* e o assistente preenche os campos para tu confirmares.\n\n> Editar uma transação é o mesmo ecrã. Nada do que está escrito se perde por a abrires outra vez."
+        "body": "O **mais** no fundo da lista de movimentos abre o formulário. Nada nele é obrigatório, exceto o valor.\n\n---\n\n## Os quatro que contam\n\n1. **O valor.** O teclado é uma calculadora: escreva `12+8`, `340/2`, `(50+30)*0.9` e ele fica com o resultado. O sinal é dado pelo botão **−/+** dentro do campo, não por um menos escrito.\n2. **O tipo.** Despesa, receita ou transferência, no topo. Uma transferência pede uma segunda conta e, quando as moedas diferem, o que chegou de facto.\n3. **A conta.** Onde o dinheiro se moveu. Fica na última que usou.\n4. **A categoria.** O que foi. Os relatórios assentam nisto e em mais nada.\n\n## O que está lá quando precisa\n\n- **Item** — o que comprou, nas suas palavras. A partir de duas letras, é-lhe oferecido cada item que já escreveu e que corresponde. Ao escolher um, ficam o tipo e o sinal que teve da última vez; o valor e a moeda vêm também dessa vez, e a conta e a categoria são as que mais usou com ele. O que é copiado decide-se em **Definições › Transações › Ao escolher um item, preencher**.\n- **Beneficiário** — a quem se pagou.\n- **Etiquetas** — tudo o que vai querer filtrar mais tarde.\n- **Uma foto** — o clipe anexa um recibo.\n- **Dividir** — reparte o valor em partes, cada uma com a sua categoria e a sua conta.\n\n## O que é preenchido\n\nOs interruptores em **Definições › Transações › Ao escolher um item, preencher** atuam em dois sítios: quando escolhe um artigo das sugestões e quando **Começar pela última transação** está ligado e um formulário novo abre já com a última transação. Cada interruptor corresponde a um campo; um campo com o interruptor desligado fica como estava.\n\nO assistente só atende a dois deles, a conta e a categoria, e só quando **Começar pela última transação** também está ligado: o que não conseguiu tirar das suas palavras vem da última transação. As etiquetas e o resto nunca são preenchidos assim pelo assistente.\n\n## Caminhos mais rápidos\n\nO widget no ecrã inicial abre este mesmo formulário. Por baixo do formulário há um campo com microfone: diga ou escreva *café 45 com cartão* e o assistente preenche os campos para os confirmar.\n\n> Editar um movimento é o mesmo ecrã. Nada do que escreveu se perde ao abri-lo de novo."
       },
       "accounts": {
         "title": "Como adicionar uma conta",
@@ -1056,23 +1028,28 @@
         "body": "As categorias são a única coisa sobre a qual os relatórios se constroem, por isso dez minutos aqui valem a pena.\n\n---\n\n## Uma árvore, não uma lista\n\nUma categoria pode estar sob outra: *Comida › Supermercado*, *Comida › Restaurante*. O relatório lê o pai e o filho, por isso a comida vê-se num número só ou às partes.\n\n## Despesa ou receita\n\nCada categoria é uma das duas, e isso nunca muda. Um reembolso não é categoria de receita: é dinheiro que voltou a uma categoria de despesa, e o sinal do montante di-lo.\n\n## Manter a lista curta\n\nUma categoria pela qual nunca filtraste custa-te um toque a mais em cada transação. Começa com dez. Divide só quando um número do relatório for grosseiro demais para uma pergunta que fizeste mesmo.\n\n## Ícone e cor\n\nAmbos opcionais. Uma categoria sem eles desenha-se a partir do próprio nome, sempre da mesma cor, e a lista continua legível.\n\n> Apagar uma categoria deixa as suas transações onde estão, sem categoria. Nada se perde, e no relatório seguinte aparecem como não classificadas."
       },
       "tags": {
-        "title": "Etiquetas, beneficiários e itens",
-        "summary": "Três listas que se enchem sozinhas enquanto escreves.",
-        "body": "Três campos do formulário mantêm listas próprias, e as três crescem com o uso.\n\n---\n\n## Beneficiários\n\nA loja ou a pessoa. Escrito uma vez, sugerido depois. O ecrã **Payees** mostra quanto cada um te custou e muda o nome de um em todo o lado de uma vez.\n\n## Etiquetas\n\nTudo aquilo a que uma categoria não responde: umas férias, umas obras, a pessoa com quem divides despesas. Uma transação leva várias. O ecrã **Tags** conta com que frequência cada uma é usada, e um filtro encontra-as.\n\n## Itens\n\nO que compraste de facto. Escreve um já usado e o resto da transação completa-se como da última vez — montante, conta, categoria e beneficiário. É por isso que vale a pena escrever o item.\n\n---\n\n> Nenhum dos três é obrigatório. Existem para que a quarta transação do mesmo género custe dois toques em vez de seis."
+        "title": "Itens e etiquetas",
+        "summary": "Duas listas que se preenchem sozinhas enquanto escreve.",
+        "body": "Dois dos campos do formulário guardam listas próprias, e ambas crescem com o uso.\n\n---\n\n## Itens\n\nO que comprou. Comece a escrever um que já usou e ele é-lhe oferecido; escolha-o e o resto do movimento preenche-se sozinho: o valor da última vez, a conta e a categoria que mais usou com ele. É por isso que vale a pena escrever o item.\n\nO ecrã **Itens** mostra todos, quantas vezes cada um foi comprado, e deixa dar a cada um um preço habitual e uma categoria habitual.\n\n## Etiquetas\n\nTudo o que uma categoria não responde: umas férias, uma obra, uma pessoa com quem partilha despesas. Um movimento pode ter várias, e cada etiqueta guarda a sua cor. O ecrã **Etiquetas** conta quantas vezes cada uma é usada, e um filtro encontra-as.\n\n---\n\n> Nenhuma é obrigatória. Existem para que o quarto movimento do mesmo género custe dois toques em vez de seis."
       },
       "appearance": {
         "title": "Como acertar o aspeto",
         "summary": "Tema, cor de destaque, saturação, superfície e cores que continuam legíveis.",
-        "body": "Tudo o que é aspeto está em **Appearance**, e cada mudança vê-se logo na pré-visualização por cima dos controlos.\n\n---\n\n## Tema\n\nClaro, escuro ou o que o telefone fizer. Os três estão desenhados por inteiro: o escuro não é um filtro sobre o claro.\n\n## Cor de destaque\n\nCatorze cores, ou o teu próprio tom tirado da roda. O destaque decide os botões, as marcas e o subtom das superfícies.\n\n## Saturação e superfície\n\n- **Saturação** — viva, normal ou apagada: quão alto falam as cores.\n- **Superfície** — tingida segue o tom do destaque; monocromática fica com preto e cinzento e deixa cor só onde significa algo: montantes e controlos.\n\n## Visão das cores\n\nDeuteranopia, protanopia, tritanopia e acromatopsia trocam as cores de receita, despesa e transferência por um conjunto que continua distinguível. A acromatopsia tira a cor também das superfícies.\n\n## Tamanho do texto\n\nSegue a definição de acessibilidade do Android, ou define-se aqui à parte.\n\n> Os separadores de baixo também se configuram: que cinco ecrãs lá estão é escolha tua."
+        "body": "Tudo o que diz respeito ao visual está em **Aspeto**, e cada alteração vê-se na pré-visualização acima dos controlos.\n\n---\n\n## Tema\n\nClaro, escuro, ou o que o telemóvel estiver a fazer. Os três são desenhados de raiz: o escuro não é um filtro por cima do claro.\n\n## Destaque\n\nCatorze cores, ou o seu próprio tom tirado da roda. O destaque decide os botões, as marcas e o tom das superfícies.\n\n## Saturação e superfície\n\n- **Saturação** — viva, normal ou suave, conforme a força que quer nas cores.\n- **Superfície** — a tingida segue o tom do destaque; a monocromática fica em preto e cinzento e deixa a cor só onde ela significa algo: valores e controlos.\n\n## Visão das cores\n\nDeuteranopia, protanopia, tritanopia e acromatopsia substituem cada uma as cores de receita, despesa e transferência por um conjunto que continua distinguível. A acromatopsia retira a cor das superfícies por completo.\n\n## Tamanho do texto\n\nSegue o tamanho definido nas definições de acessibilidade do Android, ou é definido aqui à parte.\n\n## Os ecrãs que mantém\n\nA app começa só com **Movimentos**. Com um único ecrã não há faixa de separadores, e o ecrã chama-se simplesmente Movimentos. Em **Separadores** pode juntar o calendário, os orçamentos, os relatórios e os pagamentos recorrentes: até cinco ecrãs, na ordem em que os arrastar. Movimentos fica sempre. Com dois ou mais, a faixa aparece e o ecrã chama-se Painel.\n\n> Os relatórios também se organizam aqui: **Painéis de relatórios** decide quais deles a barra lateral mostra, e por que ordem."
+      },
+      "sheets": {
+        "title": "Painéis e confirmações",
+        "summary": "As janelas sobem de baixo, e um passo arriscado pergunta uma vez.",
+        "body": "Escolhas, seletores e pequenos formulários não ocupam o ecrã inteiro. Sobem de baixo como um painel, e o ecrã por trás fica onde estava.\n\n---\n\n## Painéis\n\nUm painel desliza a partir da margem inferior, com uma pequena pega no topo. Para o fechar, deslize-o para baixo.\n\n## Confirmações\n\nTudo o que não pode ser desfeito — apagar, restaurar uma cópia, apagar os seus dados — pergunta uma vez: **Tem certeza de que quer fazer isso?**, com **Cancelar** e **Confirmar**. Cancele, ou deslize o painel para fora, e nada acontece.\n\n## Com o bloqueio da app ligado\n\n**Restaurar a partir de uma cópia** e **Apagar todos os dados** pedem o PIN em vez de uma simples confirmação, para que um telemóvel deixado desbloqueado não possa ser apagado por quem lhe pegar.\n\n> Uma pergunta, uma vez. Depois de confirmar não há segundo passo para atravessar."
       },
       "security": {
         "title": "Como trancar tudo",
-        "summary": "PIN, biometria, um cofre para as chaves e cópias seladas.",
-        "body": "A segurança é um ecrã e sustenta quatro coisas diferentes.\n\n---\n\n## O bloqueio da aplicação\n\nUm PIN e, se quiseres, a biometria do telefone. Pedido ao abrir. Impede quem tem o teu telefone desbloqueado de ler as tuas contas.\n\n## O bloqueio do widget\n\nAcrescentar uma transação a partir do ecrã inicial pode pedir primeiro o PIN. Não se liga antes de existir um bloqueio da aplicação: não haveria nada a perguntar.\n\n## O cofre\n\nAs chaves de API e os tokens bancários não estão na base de dados. Vivem no armazenamento seguro do telefone, e a aplicação diz claramente quando estão trancados, em vez de falhar de outra maneira.\n\n## Cópias seladas\n\nUma palavra-passe de cópia própria, diferente do PIN, cifra cada cópia antes de sair da aplicação. Seis dígitos chegam para um telefone no bolso; um ficheiro numa nuvem pede uma palavra-passe a sério.\n\n---\n\n> Não há conta nem servidor. Nada aqui protege os dados de nós, porque nunca os temos: protege um telefone e os ficheiros que ele escreve."
+        "summary": "PIN, biometria, armazenamento seguro para as chaves e cópias seladas.",
+        "body": "A segurança é um só ecrã, e guarda quatro coisas distintas.\n\n---\n\n## O bloqueio da app\n\nUm PIN, e a biometria do próprio telemóvel se quiser. É pedido quando a app abre. Impede quem tem o seu telemóvel desbloqueado na mão de ler as suas contas.\n\n## O bloqueio do widget\n\nAdicionar um movimento a partir do ecrã inicial pode exigir primeiro o PIN. Não pode ser ativado antes de existir um bloqueio da app, porque não haveria nada para pedir.\n\n## As chaves\n\nAs chaves de API e os tokens bancários não estão na base de dados. Vivem no armazenamento seguro do telemóvel e só são lidos no momento em que são usados.\n\n## Cópias seladas\n\nUma palavra-passe própria para as cópias, separada do PIN, cifra cada cópia que a app faz, incluindo as que são escritas na sua pasta. Seis dígitos chegam para um telemóvel no bolso; um ficheiro numa pasta na nuvem precisa de uma palavra-passe a sério.\n\n---\n\n> Não há conta nem servidor. Nada aqui protege os dados de nós, porque nunca os temos: protege um telemóvel e os ficheiros que ele escreve."
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Novo artigo",
     "edit": "Editar artigo",
     "name": "Nome",
@@ -1092,7 +1069,8 @@
     "orderLeast": "Menos usados",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Pelo menos esta quantidade"
+    "atLeast": "Pelo menos esta quantidade",
+    "sort": "Ordenação"
   },
   "recurring": {
     "new": "Novo agendamento",
@@ -1103,6 +1081,7 @@
     "interval": "A cada",
     "autoPost": "Registar automaticamente",
     "autoPostHint": "Escrever o movimento no dia devido sem perguntar.",
+    "reminder": "Lembrete",
     "skip": "Saltar o próximo",
     "runNow": "Executar os que estão devidos",
     "finished": "Terminado",
@@ -1120,32 +1099,6 @@
     "posted_many": "{{count}} movimentos escritos",
     "posted_other": "{{count}} movimentos escritos"
   },
-  "cloud": {
-    "connect": "Ligar",
-    "backup": "Cópia de segurança",
-    "fieldToken": "Token de acesso",
-    "hintDropbox": "Um token que gera para si na App Console da Dropbox. Só alcança a sua própria pasta.",
-    "hintDrive": "Um token de acesso que geras tu próprio. Só chega à pasta que o Drive mantém para esta aplicação.",
-    "services": "Onde guardar",
-    "chooseService": "Escolha um serviço",
-    "linked": "Ligado a {{name}}",
-    "notLinked": "Não ligado",
-    "uploadNow": "Enviar a cópia mais recente",
-    "uploading": "A enviar…",
-    "uploaded": "{{name}} enviado",
-    "uploadNothing": "Ainda não há cópia para enviar",
-    "uploadOff": "Nenhum serviço está ligado",
-    "autoUpload": "Enviar todas as cópias",
-    "autoUploadHint": "Cada cópia automática parte assim que é feita.",
-    "lastUpload": "Última vez {{when}}",
-    "neverUploaded": "Ainda não foi enviado nada",
-    "errorCredentials": "O serviço recusou esses dados",
-    "errorNetwork": "Não foi possível contactar o serviço",
-    "errorRateLimited": "O serviço pede uma pausa",
-    "errorMalformed": "O serviço respondeu com algo ilegível",
-    "errorUnsupported": "Este serviço ainda não sabe fazer isso",
-    "hintOnedrive": "Cola um token de acesso do OneDrive."
-  },
   "apiKeys": {
     "banking": "Banca",
     "ai": "Fornecedores de IA",
@@ -1158,14 +1111,12 @@
     "fiatHint": "Taxas de câmbio.",
     "cryptoHint": "Cotações de cripto.",
     "check": "Verificar",
+    "keyPlaceholder": "Cole a chave",
     "keyValid": "A chave funciona",
     "keyInvalid": "A chave foi recusada",
     "keyUnknown": "Não foi possível verificar",
     "currencies": "Moedas",
     "aiShort": "IA",
-    "about": "Como funciona",
-    "aboutBody": "As chaves ficam cifradas. A sua palavra-passe abre-as pelos dias que escolher e depois fecham sozinhas. Apagá-las não pede palavra-passe, de propósito: se o telefone se foi, queimar tem de ser rápido.",
-    "days": "Dias",
     "attempts": "Tentativas",
     "eraseAfter": "Apagar após tentativas erradas"
   },
@@ -1178,27 +1129,23 @@
     "budgetOver": "Orçamento excedido",
     "budgetOverHint": "Quando um orçamento ultrapassa o seu limite.",
     "recurringDue": "Pagamento recorrente pendente",
-    "recurringDueHint": "Meio dia antes de um pagamento efetuado manualmente.",
+    "recurringDueHint": "Cada pagamento lançado manualmente tem o seu próprio lembrete — um dia antes, às 12:00, salvo outra definição no seu editor.",
     "recurringDueBody": "{{name}} está pendente",
-    "vaultExpiry": "Fecho do cofre de chaves",
-    "vaultExpiryHint": "Antes de o cofre esquecer a chave e pedir a palavra-passe novamente.",
     "draftsWaiting": "Há rascunhos à espera",
     "draftsWaitingHint": "Alguns registos ainda são rascunhos.",
-    "draftsBody": "Complete os rascunhos que estão à espera.",
+    "draftsCount_one": "{{count}} rascunho aguarda ser preenchido.",
+    "draftsCount_many": "{{count}} de rascunhos aguardam ser preenchidos.",
+    "draftsCount_other": "{{count}} rascunhos aguardam ser preenchidos.",
     "systemHint": "Enviado pelo Android, chega com a aplicação fechada.",
     "inAppHint": "Mostrado como aviso enquanto a aplicação está aberta.",
     "permission": "As notificações estão desativadas no Android.",
-    "scheduleTitle": "Horário",
-    "everyDays": "A cada N dias",
     "atTime": "Às",
     "daysBefore": "Dias antes",
     "allow": "Permitir",
-    "bankWrote": "Do banco",
-    "bankWroteHint": "Quando uma sincronização traz novas operações.",
     "channelLimits": "Limites",
     "channelLimitsHint": "Um orçamento que já ultrapassou.",
     "channelReminders": "Lembretes",
-    "channelRemindersHint": "Pagamentos, rascunhos, um cofre prestes a fechar.",
+    "channelRemindersHint": "Pagamentos, rascunhos à espera.",
     "channelSync": "Sincronização",
     "channelSyncHint": "O que o banco escreveu no livro sozinho.",
     "confirmations": "Mostrar confirmações na aplicação",
@@ -1220,7 +1167,7 @@
     "custom": "Personalizado",
     "clearAll": "Limpar todas as notificações",
     "cleared": "Notificações limpas",
-    "autoDraft": "Criar um rascunho sozinho",
+    "autoDraft": "De notificações — criar rascunhos sozinho",
     "autoDraftHint": "Um aviso de uma app ligada torna-se um rascunho."
   },
   "cashFlow": {

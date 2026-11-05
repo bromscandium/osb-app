@@ -1,12 +1,13 @@
 import { useLiveQuery } from '@/lib/db/live';
-import { HelpButton } from '@/features/help/components/HelpButton';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { FolderBar } from '@/components/navigation/FolderBar';
+import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
 import {
   BudgetEditor,
@@ -20,8 +21,7 @@ import {
   updateBudget,
 } from '@/lib/db/repositories/budgets';
 import { categoryLabel } from '@/features/categories/domain/system';
-import { tabTitleKey } from '@/config/tab-config';
-import { transactionSummaryQuery } from '@/lib/db/repositories/transactions';
+import { spendingRowsQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
 import { useClosable } from '@/hooks/useClosable';
@@ -43,6 +43,7 @@ const emptyDraft = (currency: string): BudgetDraft => ({
 });
 
 const BudgetsScreen = () => {
+  const bottomSpace = useBottomSpace() ?? 0;
   const { t, i18n } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
 
@@ -52,7 +53,7 @@ const BudgetsScreen = () => {
 
   const table = useRatesStore((state) => state.table);
   const { data: budgets } = useLiveQuery(budgetListQuery());
-  const { data: transactions } = useLiveQuery(transactionSummaryQuery());
+  const { data: transactions } = useLiveQuery(spendingRowsQuery());
 
   const rows = useMemo(() => {
     const list = budgets ?? [];
@@ -94,14 +95,22 @@ const BudgetsScreen = () => {
     );
   }, [rows, query]);
 
+  useFolderChrome(null);
+
   return (
-    <Screen
-      padded={false}
-      edges={{ bottom: false }}
-      leading={<DrawerButton label={t('common.menu')} />}
-      title={t(tabTitleKey('budgets'))}
-      action={<HelpButton section="budgets" />}
-    >
+    <Screen padded={false} edges={{ top: false, bottom: false }}>
+      <FolderBar>
+        <SearchBar
+          inline
+          value={query}
+          placeholder={t('common.search')}
+          clearLabel={t('common.close')}
+          createLabel={t('budgets.new')}
+          onChange={setQuery}
+          onCreate={() => editor.open(emptyDraft(baseCurrency))}
+        />
+      </FolderBar>
+
       {shown.length === 0 ? (
         <EmptyState
           icon="Target"
@@ -111,6 +120,7 @@ const BudgetsScreen = () => {
       ) : (
         <ScreenList
           data={shown}
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <BudgetRow
@@ -139,15 +149,6 @@ const BudgetsScreen = () => {
           )}
         />
       )}
-
-      <SearchBar
-        value={query}
-        placeholder={t('common.search')}
-        clearLabel={t('common.close')}
-        createLabel={t('budgets.new')}
-        onChange={setQuery}
-        onCreate={() => editor.open(emptyDraft(baseCurrency))}
-      />
 
       {draft ? (
         <BudgetEditor

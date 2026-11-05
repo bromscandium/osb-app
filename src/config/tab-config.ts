@@ -26,20 +26,10 @@ export const DASHBOARD_TITLE_KEY: TranslationKey = 'tabs.dashboard';
 
 export const ALL_TAB_NAMES = TAB_DEFINITIONS.map((tab) => tab.name);
 
-export const DEFAULT_VISIBLE_TABS = [
-  'index',
-  'calendar',
-  'budgets',
-  'recurring',
-  'reports',
-];
+export const DEFAULT_VISIBLE_TABS = ['index'];
 
 export const MAX_VISIBLE_TABS = 5;
-export const MIN_VISIBLE_TABS = 2;
-
-export const tabTitleKey = (name: string): TranslationKey =>
-  TAB_DEFINITIONS.find((tab) => tab.name === name)?.labelKey ??
-  DASHBOARD_TITLE_KEY;
+export const MIN_VISIBLE_TABS = 1;
 
 export const definitionFor = (name: string): TabDefinition | undefined =>
   TAB_DEFINITIONS.find((tab) => tab.name === name);

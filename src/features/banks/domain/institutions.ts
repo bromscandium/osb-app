@@ -77,6 +77,7 @@ export const institutions: readonly Institution[] = [
   { ...reads('wise', 'Wise', 'EU'), icon: 'Wise' as const },
   { ...reads('n26', 'N26', 'EU'), icon: 'N26' as const },
   { ...reads('paypal', 'PayPal', 'EU'), icon: 'PayPal' as const },
+  { ...reads('googlepay', 'Google Pay', 'XX'), icon: 'GooglePay' as const },
   {
     id: 'binance',
     name: 'Binance',
@@ -106,7 +107,7 @@ export const institutions: readonly Institution[] = [
   reads('banka365', '365.bank', 'SK'),
   reads('bankinter', 'Bankinter', 'ES'),
   reads('banknorwegian', 'Bank Norwegian', 'NO'),
-  reads('barclays', 'Barclays', 'GB'),
+  { ...reads('barclays', 'Barclays', 'GB'), icon: 'Barclays' as const },
   reads('bawag', 'BAWAG', 'AT'),
   reads('bbva', 'BBVA', 'ES'),
   reads('belfius', 'Belfius', 'BE'),
@@ -116,16 +117,22 @@ export const institutions: readonly Institution[] = [
   reads('boursorama', 'BoursoBank', 'FR'),
   reads('brd', 'BRD', 'RO'),
   reads('btpay', 'Banca Transilvania', 'RO'),
-  reads('bunq', 'bunq', 'NL'),
+  { ...reads('bunq', 'bunq', 'NL'), icon: 'Bunq' as const },
   reads('bybit', 'Bybit', 'AE', 'crypto'),
-  reads('caixabank', 'CaixaBank', 'ES'),
+  { ...reads('caixabank', 'CaixaBank', 'ES'), icon: 'CaixaBank' as const },
   reads('cgd', 'Caixa Geral de Depósitos', 'PT'),
   reads('comdirect', 'comdirect', 'DE'),
-  reads('commerzbank', 'Commerzbank', 'DE'),
+  {
+    ...reads('commerzbank', 'Commerzbank', 'DE'),
+    icon: 'Commerzbank' as const,
+  },
   reads('creditagricolefr', 'Credit Agricole', 'FR'),
   reads('danske', 'Danske Bank', 'DK'),
   reads('denizbank', 'DenizBank', 'TR'),
-  reads('deutschebank', 'Deutsche Bank', 'DE'),
+  {
+    ...reads('deutschebank', 'Deutsche Bank', 'DE'),
+    icon: 'DeutscheBank' as const,
+  },
   reads('dkb', 'DKB', 'DE'),
   reads('dnb', 'DNB', 'NO'),
   reads('dskbank', 'DSK Bank', 'BG'),
@@ -133,7 +140,7 @@ export const institutions: readonly Institution[] = [
   reads('forte', 'ForteBank', 'KZ'),
   reads('freedom', 'Freedom Bank', 'KZ'),
   reads('garanti', 'Garanti BBVA', 'TR'),
-  reads('hsbcuk', 'HSBC UK', 'GB'),
+  { ...reads('hsbcuk', 'HSBC UK', 'GB'), icon: 'Hsbc' as const },
   reads('idbank', 'IDBank', 'AM'),
   reads('iko', 'PKO Bank Polski', 'PL'),
   reads('ingde', 'ING', 'DE'),
@@ -152,7 +159,7 @@ export const institutions: readonly Institution[] = [
   reads('millenniumpl', 'Bank Millennium', 'PL'),
   reads('millenniumpt', 'Millennium bcp', 'PT'),
   reads('monese', 'Monese', 'GB'),
-  reads('monzo', 'Monzo', 'GB'),
+  { ...reads('monzo', 'Monzo', 'GB'), icon: 'Monzo' as const },
   reads('natwest', 'NatWest', 'GB'),
   reads('nlb', 'NLB', 'SI'),
   reads('nordea', 'Nordea', 'FI'),
@@ -189,12 +196,6 @@ export const institutions: readonly Institution[] = [
   reads('seblt', 'SEB', 'LT'),
   reads('procreditua', 'ProCredit Bank', 'UA'),
 ];
-
-export const ACCESS_LABELS: Record<Access, TranslationKey> = {
-  api: 'connections.accessApi',
-  notifications: 'connections.accessNotifications',
-  manual: 'connections.accessManual',
-};
 
 export const institutionById = (id: string): Institution | null =>
   institutions.find((entry) => entry.id === id) ?? null;

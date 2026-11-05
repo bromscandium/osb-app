@@ -1,0 +1,15 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.bromscandium.osbapp'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.osbicons"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+}

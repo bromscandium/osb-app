@@ -1,5 +1,7 @@
 import * as Crypto from 'expo-crypto';
 import * as LocalAuthentication from 'expo-local-authentication';
+import { randomUUID } from 'expo-crypto';
+
 import { dropSecret, putSecret, readSecret, wipeKeys } from '@/lib/secrets';
 import {
   keyFromPassword,
@@ -29,7 +31,6 @@ const KEYS = {
   lockEnabled: 'security.lockEnabled',
   biometrics: 'security.biometricsEnabled',
   widgetLock: 'security.widgetLock',
-  autoUnlock: 'security.autoUnlock',
   wipeOnFailures: 'security.wipeOnFailures',
   wipeAfter: 'security.wipeAfter',
   failures: 'security.failedAttempts',
@@ -37,13 +38,13 @@ const KEYS = {
   screenshots: 'security.screenshots',
   length: 'security.secretLength',
   lockAfter: 'security.lockAfter',
+  widgetPass: 'security.widgetPass',
 } as const;
 
 export interface LockSettings {
   lockEnabled: boolean;
   biometricsEnabled: boolean;
   widgetLock: boolean;
-  autoUnlock: boolean;
   hasSecret: boolean;
   kind: SecretKind | null;
   length: number | null;
@@ -127,7 +128,6 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     lockEnabled,
     biometricsEnabled,
     widgetLock,
-    autoUnlock,
     secret,
     kind,
     shots,
@@ -137,7 +137,6 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     readFlag(KEYS.lockEnabled),
     readFlag(KEYS.biometrics),
     readFlag(KEYS.widgetLock),
-    readFlag(KEYS.autoUnlock),
     readSecret(KEYS.secret),
     readSecret(KEYS.kind),
     readSecret(KEYS.screenshots),
@@ -152,7 +151,6 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     lockEnabled,
     biometricsEnabled,
     widgetLock,
-    autoUnlock,
     hasSecret,
     kind: kind === 'pin' || kind === 'password' ? kind : null,
     length: Number.isFinite(Number(length)) && length ? Number(length) : null,
@@ -170,11 +168,15 @@ export const setSecret = async (
   const salt = Crypto.randomUUID();
   const hashed = await hashSlowly(secret, salt, onProgress);
 
-  await putSecret(KEYS.salt, salt);
-  await putSecret(KEYS.secret, hashed);
-  await putSecret(KEYS.kind, kind);
-  await putSecret(KEYS.length, String(secret.length));
+  await Promise.all([
+    putSecret(KEYS.salt, salt),
+    putSecret(KEYS.secret, hashed),
+    putSecret(KEYS.kind, kind),
+    putSecret(KEYS.length, String(secret.length)),
+  ]);
+
   await writeFlag(KEYS.lockEnabled, true);
+  await clearAttempts();
 };
 
 export interface AttemptState {
@@ -260,6 +262,7 @@ export const clearSecret = async (): Promise<void> => {
   ]);
   await writeFlag(KEYS.lockEnabled, false);
   await writeFlag(KEYS.biometrics, false);
+  await clearAttempts();
 };
 
 export const setBiometricsEnabled = (value: boolean): Promise<void> =>
@@ -268,9 +271,6 @@ export const setBiometricsEnabled = (value: boolean): Promise<void> =>
 export const setWidgetLock = (value: boolean): Promise<void> =>
   writeFlag(KEYS.widgetLock, value);
 
-export const setAutoUnlock = (value: boolean): Promise<void> =>
-  writeFlag(KEYS.autoUnlock, value);
-
 export const authenticate = async (reason: string): Promise<boolean> => {
   const { available, enrolled } = await getBiometricSupport();
   if (!available || !enrolled) return false;
@@ -278,6 +278,7 @@ export const authenticate = async (reason: string): Promise<boolean> => {
   const result = await LocalAuthentication.authenticateAsync({
     promptMessage: reason,
     disableDeviceFallback: true,
+    biometricsSecurityLevel: 'strong',
   });
 
   return result.success;
@@ -300,3 +301,17 @@ export const setWipeOnFailures = (value: boolean): Promise<void> =>
 
 export const setLockAfter = (delay: LockDelay): Promise<void> =>
   putSecret(KEYS.lockAfter, String(delay));
+
+export const widgetPass = async (): Promise<string> => {
+  const held = await readSecret(KEYS.widgetPass);
+
+  if (held !== null && held.length > 0) return held;
+
+  const minted = randomUUID();
+  await putSecret(KEYS.widgetPass, minted);
+
+  return minted;
+};
+
+export const readWidgetPass = (): Promise<string | null> =>
+  readSecret(KEYS.widgetPass);

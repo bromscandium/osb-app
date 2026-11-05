@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { remainingLockout } from '@/features/security/domain/policy';
 import {
   asLockDelay,
   lockedAfter,
@@ -10,7 +11,6 @@ const settings = (patch = {}) => ({
   lockEnabled: false,
   biometricsEnabled: false,
   widgetLock: false,
-  autoUnlock: false,
   hasSecret: false,
   kind: null,
   length: null,
@@ -30,11 +30,11 @@ describe('securityToggles', () => {
   const lockBound = (toggles: ReturnType<typeof securityToggles>) =>
     toggles.filter((toggle) => toggle.key !== 'screenshots');
 
-  it('offers the same four switches whatever the state', () => {
-    expect(securityToggles(undefined, undefined)).toHaveLength(4);
+  it('offers the same three switches whatever the state', () => {
+    expect(securityToggles(undefined, undefined)).toHaveLength(3);
     expect(
       securityToggles(settings({ lockEnabled: true }), support()),
-    ).toHaveLength(4);
+    ).toHaveLength(3);
   });
 
   it('disables what needs a lock until a lock exists', () => {
@@ -78,29 +78,6 @@ describe('securityToggles', () => {
   });
 });
 
-describe('unlocking as soon as the code is complete', () => {
-  const auto = (patch = {}) =>
-    securityToggles(settings(patch), support()).find(
-      (toggle) => toggle.key === 'autoUnlock',
-    );
-
-  it('is offered once a PIN guards the app', () => {
-    expect(auto({ lockEnabled: true, kind: 'pin' })?.disabled).toBe(false);
-  });
-
-  it('is not offered for a password, which has no length to reach', () => {
-    expect(auto({ lockEnabled: true, kind: 'password' })?.disabled).toBe(true);
-  });
-
-  it('is not offered while nothing guards the app', () => {
-    expect(auto({ kind: 'pin' })?.disabled).toBe(true);
-  });
-
-  it('is off until it is asked for', () => {
-    expect(auto({ lockEnabled: true, kind: 'pin' })?.value).toBe(false);
-  });
-});
-
 describe('when the lock comes back', () => {
   it('stays open while nobody has left', () => {
     expect(lockedAfter(null, 1_000, 0)).toBe(false);
@@ -119,5 +96,19 @@ describe('when the lock comes back', () => {
     expect(asLockDelay(null)).toBe(30);
     expect(asLockDelay('nonsense')).toBe(30);
     expect(asLockDelay('900')).toBe(900);
+  });
+});
+
+describe('what a lockout blocks', () => {
+  it('holds a backoff open for the whole wait', () => {
+    expect(remainingLockout(6, 1_000, 1_500)).toBeGreaterThan(0);
+  });
+
+  it('lets go once the wait is spent', () => {
+    expect(remainingLockout(6, 1_000, 1_000 + 60_001)).toBe(0);
+  });
+
+  it('never holds while the free attempts remain', () => {
+    expect(remainingLockout(5, 1_000, 1_100)).toBe(0);
   });
 });

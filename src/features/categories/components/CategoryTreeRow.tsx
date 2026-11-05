@@ -9,7 +9,6 @@ const INDENT_PER_LEVEL = 18;
 interface Props {
   name: string;
   subtitle?: string | null;
-  trailing: string;
   icon: string | null;
   color: string | null;
   depth?: number;
@@ -20,7 +19,6 @@ interface Props {
 export const CategoryTreeRow = ({
   name,
   subtitle,
-  trailing,
   icon,
   color,
   depth = 0,
@@ -59,8 +57,6 @@ export const CategoryTreeRow = ({
           </Text>
         ) : null}
       </View>
-
-      <Text variant="caption">{trailing}</Text>
     </View>
   </Pressable>
 );

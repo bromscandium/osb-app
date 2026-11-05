@@ -19,7 +19,7 @@ import { FIAT_CURRENCIES } from '@/features/rates/domain/fiat';
 import { currencies, db, type CategoryKind } from '@/lib/db';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
-import { payeeListQuery } from '@/lib/db/repositories/payees';
+import { itemListQuery } from '@/lib/db/repositories/items';
 import { tagListQuery } from '@/lib/db/repositories/tags';
 
 export interface TagOption {
@@ -82,8 +82,8 @@ export const useTagOptions = (): TagOption[] => {
   );
 };
 
-export const usePayees = () => {
-  const { data } = useLiveQuery(payeeListQuery());
+export const useItems = () => {
+  const { data } = useLiveQuery(itemListQuery());
 
   return data ?? [];
 };
@@ -143,6 +143,6 @@ export const useLedgerOptions = ({
     categorySections,
     currencyOptions: useCurrencyOptions(),
     tagOptions: useTagOptions(),
-    payees: usePayees(),
+    items: useItems(),
   };
 };

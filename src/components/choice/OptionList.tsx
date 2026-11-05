@@ -1,10 +1,10 @@
-import Check from 'lucide-react-native/icons/check';
 import { Pressable, View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
 import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { CurrencyMark } from '@/components/icons/currency/CurrencyMark';
+import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
@@ -27,6 +27,58 @@ export interface OptionSection<T extends string> {
   data: Option<T>[];
 }
 
+const showsBadge = <T extends string>(option: Option<T>): boolean =>
+  !option.tint && Boolean(option.icon || option.color);
+
+const OptionLeading = <T extends string>({ option }: { option: Option<T> }) => {
+  const theme = useTheme();
+  const badge = showsBadge(option);
+
+  return (
+    <>
+      {option.mark ? (
+        <CurrencyMark code={option.mark} color={theme.primary} size={20} />
+      ) : null}
+
+      {option.swatch ? (
+        <View
+          className="h-5 w-5 rounded-full"
+          style={{ backgroundColor: option.swatch }}
+        />
+      ) : null}
+
+      {option.tint && option.icon ? (
+        <Icon
+          name={asIconName(option.icon) ?? 'Shapes'}
+          size={22}
+          color={option.tint}
+        />
+      ) : null}
+
+      {badge ? (
+        <EntityBadge
+          name={option.label}
+          icon={asIconName(option.icon ?? null)}
+          color={option.color ?? null}
+          fallback="Shapes"
+          size={26}
+        />
+      ) : null}
+    </>
+  );
+};
+
+const OptionLabel = <T extends string>({ option }: { option: Option<T> }) => (
+  <>
+    <View className="flex-1">
+      <Text>{option.label}</Text>
+      {option.hint ? <Text variant="caption">{option.hint}</Text> : null}
+    </View>
+
+    {option.trailing ? <Text variant="caption">{option.trailing}</Text> : null}
+  </>
+);
+
 interface Props<T extends string> {
   options: readonly Option<T>[];
   sections?: readonly OptionSection<T>[];
@@ -40,8 +92,6 @@ export const OptionList = <T extends string>({
   selected,
   onSelect,
 }: Props<T>) => {
-  const theme = useTheme();
-
   const groups: readonly OptionSection<T>[] =
     sections && sections.length > 0
       ? sections
@@ -65,53 +115,11 @@ export const OptionList = <T extends string>({
               className="flex-row items-center gap-3 py-3 active:opacity-70"
               onPress={() => onSelect(option.value)}
             >
-              {option.mark ? (
-                <CurrencyMark
-                  code={option.mark}
-                  color={theme.primary}
-                  size={20}
-                />
-              ) : null}
+              <OptionLeading option={option} />
 
-              {option.swatch ? (
-                <View
-                  className="h-5 w-5 rounded-full"
-                  style={{ backgroundColor: option.swatch }}
-                />
-              ) : null}
+              <OptionLabel option={option} />
 
-              {option.tint && option.icon ? (
-                <Icon
-                  name={asIconName(option.icon) ?? 'Shapes'}
-                  size={22}
-                  color={option.tint}
-                />
-              ) : null}
-
-              {!option.tint && (option.icon || option.color) ? (
-                <EntityBadge
-                  name={option.label}
-                  icon={asIconName(option.icon ?? null)}
-                  color={option.color ?? null}
-                  fallback="Shapes"
-                  size={26}
-                />
-              ) : null}
-
-              <View className="flex-1">
-                <Text>{option.label}</Text>
-                {option.hint ? (
-                  <Text variant="caption">{option.hint}</Text>
-                ) : null}
-              </View>
-
-              {option.trailing ? (
-                <Text variant="caption">{option.trailing}</Text>
-              ) : null}
-
-              {option.value === selected ? (
-                <Check color={theme.primary} size={18} strokeWidth={2} />
-              ) : null}
+              <Choice checked={option.value === selected} />
             </Pressable>
           ))}
         </View>

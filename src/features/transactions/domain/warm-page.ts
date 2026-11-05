@@ -3,7 +3,15 @@ import { transactionPageQuery } from '@/lib/db/repositories/transactions';
 import { emptyFilter, type TransactionFilter } from './filter';
 
 const WARM_ROWS = 15;
-const WATCHED = ['transactions', 'accounts', 'categories', 'payees'];
+const WATCHED = [
+  'transactions',
+  'accounts',
+  'categories',
+  'items',
+  'transaction_items',
+  'transaction_tags',
+  'tags',
+];
 
 type WarmRows = Awaited<ReturnType<typeof transactionPageQuery>>;
 
@@ -26,8 +34,8 @@ export const warmFirstPage = async (): Promise<void> => {
       limit: WARM_ROWS,
     });
 
-    stop = onTableChange((table) => {
-      if (WATCHED.includes(table)) forget();
+    stop = onTableChange((tables) => {
+      if (WATCHED.some((table) => tables.has(table))) forget();
     });
   } catch {
     forget();

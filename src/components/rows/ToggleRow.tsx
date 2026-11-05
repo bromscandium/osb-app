@@ -1,6 +1,6 @@
 import { Pressable, View } from 'react-native';
 
-import { Switch } from '@/components/ui/Switch';
+import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 
 interface Props {
@@ -27,7 +27,7 @@ export const ToggleRow = ({
     className="flex-row items-center gap-3 py-3 active:opacity-70"
   >
     <View className="flex-1 gap-1">
-      <Text>{label}</Text>
+      <Text tone={disabled ? 'muted' : 'default'}>{label}</Text>
       {hint ? <Text variant="caption">{hint}</Text> : null}
     </View>
 
@@ -36,7 +36,7 @@ export const ToggleRow = ({
       accessible={false}
       importantForAccessibility="no-hide-descendants"
     >
-      <Switch value={value} disabled={disabled} onValueChange={onValueChange} />
+      <Choice checked={value} disabled={disabled} />
     </View>
   </Pressable>
 );

@@ -1,5 +1,4 @@
 import { useFocusEffect, useRouter } from 'expo-router';
-import { HelpButton } from '@/features/help/components/HelpButton';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/overlays/Toast';
@@ -14,21 +13,24 @@ import { TransactionAmount } from '@/features/transactions/components/Transactio
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
 import { DraftChip } from '@/features/transactions/components/DraftChip';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
+import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { Screen } from '@/components/layout/Screen';
-import { tabTitleKey } from '@/config/tab-config';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { FolderBar } from '@/components/navigation/FolderBar';
+import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { Loader } from '@/components/feedback/Loader';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
 import {
   activeFilterCount,
   isFilterActive,
+  type TransactionFilter,
 } from '@/features/transactions/domain/filter';
 import { useFilterStore } from '@/store/filters';
 import { useLiveData } from '@/hooks/useLiveData';
 import { asOneChange } from '@/lib/db/changes';
 import { useTransactionPage } from '../hooks/useTransactionPage';
-import { SelectionActions, SelectionCount } from '../components/Selection';
+import { useTopSnap } from '../hooks/useTopSnap';
+import { SelectionActions } from '../components/Selection';
 import { choosing, isChosen, toggled, withAll } from '../domain/selection';
 import {
   deleteTransaction,
@@ -39,10 +41,29 @@ import {
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { prefetchRow } from '@/features/transactions/domain/held-row';
-import { groupByDay } from '@/features/transactions/domain/grouping';
+import {
+  dayHeading,
+  groupByDay,
+} from '@/features/transactions/domain/grouping';
 import { mergeSplits } from '@/features/transactions/domain/merge-splits';
 
 const PAGE_SIZE = 100;
+
+interface DraftFilterProps {
+  drafts: readonly { total: number }[] | undefined;
+  statuses: TransactionFilter['statuses'];
+  onStatuses: (statuses: TransactionFilter['statuses']) => void;
+}
+
+const DraftFilter = ({ drafts, statuses, onStatuses }: DraftFilterProps) => (
+  <View className="flex-row items-center gap-2">
+    <DraftChip
+      count={drafts?.[0]?.total ?? 0}
+      showing={statuses.includes('draft')}
+      onPress={() => onStatuses(statuses.includes('draft') ? [] : ['draft'])}
+    />
+  </View>
+);
 
 const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
@@ -50,6 +71,7 @@ const TransactionsScreen = () => {
   const locale = i18n.language;
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const theme = useTheme();
+  const bottomSpace = useBottomSpace() ?? 0;
   const { syncing, sync } = useManualSweep();
 
   const filter = useFilterStore((state) => state.filter);
@@ -122,6 +144,7 @@ const TransactionsScreen = () => {
     loading,
     total,
     accountNames,
+    accountsById,
     showMore,
   } = useTransactionPage(filter, PAGE_SIZE);
 
@@ -146,80 +169,72 @@ const TransactionsScreen = () => {
     [rows, baseCurrency],
   );
 
+  const { list, onScroll } = useTopSnap(rows);
+
   const filterCount = activeFilterCount(filter);
   const searching = isFilterActive(filter);
 
-  const dayFormatter = useMemo(
-    () =>
-      new Intl.DateTimeFormat(locale, {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'long',
-      }),
-    [locale],
+  const formatDay = useMemo(() => dayHeading(locale), [locale]);
+
+  useFolderChrome(
+    choosing(chosen) ? (
+      <SelectionActions
+        busy={working}
+        onSelectAll={() =>
+          setChosen(
+            withAll(
+              chosen,
+              visible.map((row) => row.id),
+            ),
+          )
+        }
+        onAccept={
+          chosenDrafts.length === 0
+            ? null
+            : () =>
+                void act(
+                  (id) => setTransactionStatus(id, 'accepted'),
+                  t('transactions.acceptedChosen'),
+                  chosenDrafts,
+                )
+        }
+        onDuplicate={() =>
+          void act(
+            (id) => duplicateTransaction(id, t('transactions.duplicateMark')),
+            t('transactions.duplicated'),
+          )
+        }
+        onDelete={() => setRemoving(true)}
+        onClear={() => setChosen([])}
+      />
+    ) : (
+      <DraftFilter
+        drafts={drafts}
+        statuses={filter.statuses}
+        onStatuses={(statuses) => patchFilter({ statuses })}
+      />
+    ),
   );
 
-  const formatDay = (day: string) =>
-    dayFormatter.format(new Date(`${day}T00:00:00`));
-
   return (
-    <Screen
-      padded={false}
-      edges={{ bottom: false }}
-      leading={<DrawerButton label={t('common.menu')} />}
-      title={t(tabTitleKey('index'))}
-      action={
-        choosing(chosen) ? (
-          <SelectionActions
-            busy={working}
-            onSelectAll={() =>
-              setChosen(
-                withAll(
-                  chosen,
-                  visible.map((row) => row.id),
-                ),
-              )
-            }
-            onAccept={
-              chosenDrafts.length === 0
-                ? null
-                : () =>
-                    void act(
-                      (id) => setTransactionStatus(id, 'accepted'),
-                      t('transactions.acceptedChosen'),
-                      chosenDrafts,
-                    )
-            }
-            onDuplicate={() =>
-              void act(
-                (id) =>
-                  duplicateTransaction(id, t('transactions.duplicateMark')),
-                t('transactions.duplicated'),
-              )
-            }
-            onDelete={() => setRemoving(true)}
-            onClear={() => setChosen([])}
+    <Screen padded={false} edges={{ top: false, bottom: false }}>
+      <FolderBar>
+        {choosing(chosen) ? null : (
+          <SearchBar
+            inline
+            value={filter.query}
+            placeholder={t('transactions.search')}
+            clearLabel={t('common.close')}
+            filterCount={filterCount}
+            filterLabel={t('transactions.filters')}
+            createLabel={t('transactions.new')}
+            onChange={(query) => patchFilter({ query })}
+            onOpenFilters={() => setFiltersOpen(true)}
+            onCreate={() => router.push('/transaction/new')}
           />
-        ) : (
-          <View className="flex-row items-center gap-2">
-            <HelpButton section="money" />
+        )}
+      </FolderBar>
 
-            <DraftChip
-              count={drafts?.[0]?.total ?? 0}
-              showing={filter.statuses.includes('draft')}
-              onPress={() =>
-                patchFilter({
-                  statuses: filter.statuses.includes('draft') ? [] : ['draft'],
-                })
-              }
-            />
-          </View>
-        )
-      }
-      headerBelow={
-        choosing(chosen) ? <SelectionCount count={chosen.length} /> : null
-      }
-    >
       {loading ? (
         <View className="flex-1 items-center justify-center">
           <Loader />
@@ -239,20 +254,19 @@ const TransactionsScreen = () => {
       ) : (
         <ScreenSectionList
           sections={sections}
+          stickySectionHeadersEnabled={false}
+          ref={list}
+          onScroll={onScroll}
           refreshControl={
             <RefreshControl
               refreshing={syncing}
               onRefresh={() => void sync()}
               tintColor={theme.primary}
               colors={[theme.primary]}
+              progressBackgroundColor={theme.cardElevated}
             />
           }
           keyExtractor={(item) => item.id}
-          stickySectionHeadersEnabled={false}
-          initialNumToRender={12}
-          maxToRenderPerBatch={12}
-          windowSize={7}
-          removeClippedSubviews
           onEndReachedThreshold={0.4}
           onMomentumScrollBegin={() => {
             canLoadMore.current = true;
@@ -267,50 +281,46 @@ const TransactionsScreen = () => {
           ListFooterComponent={
             <ListFooterLoader visible={total > visible.length} />
           }
+          contentContainerStyle={{ paddingBottom: bottomSpace }}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
-          renderSectionHeader={({ section }) => (
-            <View className="flex-row items-center justify-between border-b border-t border-border bg-background py-3">
-              <View>
-                <Text variant="heading">{formatDay(section.date)}</Text>
-                <Text variant="caption">
-                  {t('tags.usage', { count: section.count })}
-                </Text>
+          renderSectionHeader={({ section }) => {
+            return (
+              <View
+                className="flex-row items-center justify-between py-3"
+                style={{ backgroundColor: theme.background }}
+              >
+                <View className="flex-1">
+                  <Text variant="heading">{formatDay(section.date)}</Text>
+                  <Text variant="caption">
+                    {t('tags.usage', { count: section.count })}
+                  </Text>
+                </View>
+                <TransactionAmount
+                  amount={section.total}
+                  currency={baseCurrency}
+                  locale={locale}
+                  size={13}
+                />
               </View>
-              <TransactionAmount
-                amount={section.total}
-                currency={baseCurrency}
-                locale={locale}
-                size={13}
-              />
-            </View>
-          )}
+            );
+          }}
           renderItem={({ item }) => (
             <TransactionListRow
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}
-              tagNames={item.tagNames}
+              tags={item.tags}
               chosen={isChosen(chosen, item.id)}
               counterAccountName={accountNames.get(item.counterAccountId ?? '')}
+              fromAccount={accountsById.get(item.accountId ?? '') ?? null}
+              toAccount={accountsById.get(item.counterAccountId ?? '') ?? null}
               onPress={openRow}
               onLongPress={pickRow}
             />
           )}
         />
       )}
-
-      <SearchBar
-        value={filter.query}
-        placeholder={t('transactions.search')}
-        filterCount={filterCount}
-        filterLabel={t('transactions.filters')}
-        clearLabel={t('common.close')}
-        createLabel={t('transactions.new')}
-        onChange={(query) => patchFilter({ query })}
-        onOpenFilters={() => setFiltersOpen(true)}
-        onCreate={() => router.push('/transaction/new')}
-      />
 
       <TransactionFilterSheet
         visible={filtersOpen}
@@ -321,9 +331,6 @@ const TransactionsScreen = () => {
 
       <Confirm
         visible={removing}
-        title={t('transactions.deleteChosen', { count: chosen.length })}
-        confirmLabel={t('common.delete')}
-        cancelLabel={t('common.cancel')}
         destructive
         onCancel={() => setRemoving(false)}
         onConfirm={async () => {

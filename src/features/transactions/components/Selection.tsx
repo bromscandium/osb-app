@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
-import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
 interface Props {
@@ -56,13 +55,5 @@ export const SelectionActions = ({
       {action(t('common.delete'), 'Trash2', onDelete, theme.destructive)}
       {action(t('common.cancel'), 'X', onClear)}
     </View>
-  );
-};
-
-export const SelectionCount = ({ count }: { count: number }) => {
-  const { t } = useTranslation();
-
-  return (
-    <Text variant="label">{t('transactions.chosenCount', { count })}</Text>
   );
 };

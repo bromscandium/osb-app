@@ -20,7 +20,7 @@ const ledger = (size: number): SearchableRow[] =>
     ...row,
     occurredAt: new Date(EPOCH + index * (DAY / 8)).toISOString(),
     amount: microsFromRaw(-((index % 400) + 1) * 1_000_000),
-    payeeName: `Payee ${index % 250}`,
+    itemsLine: `Payee ${index % 250}`,
     categoryName: `Category ${index % 40}`,
     accountId: `account-${index % 6}`,
   }));

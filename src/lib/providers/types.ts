@@ -23,6 +23,7 @@ export interface ExternalTx {
   amount: Micros;
   currency: string;
   accountAmount?: Micros;
+  fee?: Micros;
   occurredAt: string;
   description: string;
   merchant?: string;

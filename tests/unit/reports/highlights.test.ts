@@ -20,7 +20,7 @@ const row = (overrides: Partial<CategoryRow>): CategoryRow => ({
   categoryIcon: 'ShoppingCart',
   categoryColor: '#ff0000',
   accountName: 'Cash',
-  payeeName: null,
+  itemsLine: null,
   note: null,
   tagNames: [],
   ...overrides,
@@ -101,10 +101,10 @@ describe('the month in a sentence', () => {
 
   it('names the single payments that dwarf the rest', () => {
     const result = of([
-      row({ payeeName: 'Landlord', amount: toMicros(-800) }),
-      row({ payeeName: 'Silpo', amount: toMicros(-40) }),
-      row({ payeeName: 'Bus', amount: toMicros(-2) }),
-      row({ payeeName: 'Coffee', amount: toMicros(-1) }),
+      row({ itemsLine: 'Landlord', amount: toMicros(-800) }),
+      row({ itemsLine: 'Silpo', amount: toMicros(-40) }),
+      row({ itemsLine: 'Bus', amount: toMicros(-2) }),
+      row({ itemsLine: 'Coffee', amount: toMicros(-1) }),
     ]);
 
     expect(result.expenses.map((entry) => entry.name)).toEqual([
@@ -116,7 +116,7 @@ describe('the month in a sentence', () => {
 
   it('falls back to a name rather than showing an empty row', () => {
     const result = of([
-      row({ payeeName: null, categoryName: null, note: null }),
+      row({ itemsLine: null, categoryName: null, note: null }),
     ]);
 
     expect(result.expenses[0]?.name).toBe('Payment');

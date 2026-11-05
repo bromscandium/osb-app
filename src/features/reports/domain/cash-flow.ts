@@ -1,5 +1,5 @@
 import { microsFromRaw, type Micros } from '@/lib/money';
-import { baseAmount } from '@/lib/money/base-amount';
+import { baseAmount, feeInBase } from '@/lib/money/base-amount';
 import { dayOf, localDay, startOfWeek } from '@/lib/time';
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
 
@@ -67,10 +67,14 @@ export const netWorthOverTime = (
   const months = new Map<string, number>();
 
   for (const row of rows) {
-    if (row.type === 'transfer') continue;
+    const fee = Number(feeInBase(row, baseCurrency));
+
+    if (row.type === 'transfer' && fee === 0) continue;
 
     const month = bucketOf(row.occurredAt, grain);
-    const amount = Number(baseAmount(row, baseCurrency));
+    const amount =
+      (row.type === 'transfer' ? 0 : Number(baseAmount(row, baseCurrency))) -
+      fee;
 
     months.set(month, (months.get(month) ?? 0) + amount);
   }

@@ -1,21 +1,20 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { HelpButton } from '@/features/help/components/HelpButton';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
-import { SecretPrompt } from '@/features/security/components/SecretPrompt';
+import { Field } from '@/components/fields/Field';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
-import { ChipGroup } from '@/components/choice/ChipGroup';
+import { OptionList } from '@/components/choice/OptionList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
-import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
-  clearSecret,
   getBiometricSupport,
   getLockSettings,
+  getWipeAfter,
+  getWipeOnFailures,
   setLockAfter,
   lockDelays,
   LOCK_DELAY_LABELS,
@@ -23,30 +22,25 @@ import {
   type LockSettings,
   setBiometricsEnabled,
   setScreenshots,
-  setAutoUnlock,
   setWidgetLock,
+  setWipeAfter,
+  setWipeOnFailures,
 } from '@/features/security/domain/lock';
+import { clampWipeAfter } from '@/features/security/domain/policy';
 import {
   securityToggles,
   type SecurityToggle,
 } from '@/features/security/domain/toggles';
-import {
-  forgetPassword,
-  heldPassword,
-} from '@/features/data/domain/backup-password';
-import { sealsBackups, setSealsBackups } from '@/features/data/domain/sealing';
 
 const SETTERS = {
   biometrics: setBiometricsEnabled,
   widgetLock: setWidgetLock,
-  autoUnlock: setAutoUnlock,
   screenshots: (value: boolean) => setScreenshots(value ? 'allow' : 'block'),
 } as const;
 
 const FIELDS = {
   biometrics: 'biometricsEnabled',
   widgetLock: 'widgetLock',
-  autoUnlock: 'autoUnlock',
   screenshots: 'screenshotsAllowed',
 } as const;
 
@@ -55,7 +49,6 @@ const SETTINGS_KEY = ['security', 'settings'];
 const SecurityScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const [removing, setRemoving] = useState(false);
   const queryClient = useQueryClient();
 
   const { data: settings } = useQuery({
@@ -63,20 +56,27 @@ const SecurityScreen = () => {
     queryFn: getLockSettings,
   });
 
-  const { data: sealing } = useQuery({
-    queryKey: ['backup', 'sealing'],
-    queryFn: sealsBackups,
-  });
-
-  const { data: held } = useQuery({
-    queryKey: ['backup', 'password'],
-    queryFn: heldPassword,
-  });
-
   const { data: biometrics } = useQuery({
     queryKey: ['security', 'biometrics'],
     queryFn: getBiometricSupport,
   });
+
+  const [attempts, setAttempts] = useState('');
+  const [wipeOn, setWipeOn] = useState(false);
+
+  useEffect(() => {
+    const load = async () => {
+      const [after, on] = await Promise.all([
+        getWipeAfter(),
+        getWipeOnFailures(),
+      ]);
+
+      setAttempts(String(after));
+      setWipeOn(on);
+    };
+
+    void load();
+  }, []);
 
   const invalidate = () =>
     queryClient.invalidateQueries({ queryKey: ['security'] });
@@ -115,26 +115,7 @@ const SecurityScreen = () => {
   const toggles = securityToggles(settings, biometrics);
 
   return (
-    <DrawerScreen
-      scroll
-      title={t('settings.security')}
-      action={<HelpButton section="security" />}
-    >
-      <SecretPrompt
-        visible={removing}
-        title={t('security.removeTitle')}
-        hint={t('security.removeHint')}
-        confirmLabel={t('security.remove')}
-        destructive
-        onCancel={() => setRemoving(false)}
-        onConfirm={async () => {
-          await clearSecret();
-          await invalidate();
-
-          setRemoving(false);
-        }}
-      />
-
+    <DrawerScreen scroll title={t('settings.security')}>
       <Stack>
         <Section title={t('security.appLock')}>
           <ToggleRow
@@ -145,32 +126,46 @@ const SecurityScreen = () => {
                 : t('security.requirePinHint')
             }
             value={lockEnabled}
-            onValueChange={(value) => {
-              if (value) {
-                router.push('/lock');
-                return;
-              }
-              setRemoving(true);
-            }}
+            onValueChange={() => router.push('/lock')}
           />
 
           {lockEnabled ? (
             <>
-              <ChipGroup
-                title={t('security.lockAfterTitle')}
+              <Text variant="label" tone="muted">
+                {t('security.lockAfterTitle')}
+              </Text>
+
+              <OptionList
                 options={lockDelays.map((delay) => ({
                   value: String(delay),
                   label: t(LOCK_DELAY_LABELS[delay]),
                 }))}
-                selected={[String(settings?.lockAfter ?? 30)]}
-                onToggle={(value) => delayTo(Number(value) as LockDelay)}
+                selected={String(settings?.lockAfter ?? 30)}
+                onSelect={(value) => delayTo(Number(value) as LockDelay)}
               />
 
-              <Button
-                variant="outline"
-                label={t('security.changeSecret')}
-                onPress={() => router.push('/lock')}
+              <ToggleRow
+                label={t('apiKeys.eraseAfter')}
+                value={wipeOn}
+                onValueChange={(value) => {
+                  setWipeOn(value);
+                  void setWipeOnFailures(value);
+                }}
               />
+
+              {wipeOn ? (
+                <Field
+                  label={t('apiKeys.attempts')}
+                  value={attempts}
+                  keyboardType="number-pad"
+                  onChangeText={setAttempts}
+                  onBlur={() => {
+                    const value = clampWipeAfter(Number(attempts));
+                    setAttempts(String(value));
+                    void setWipeAfter(value);
+                  }}
+                />
+              ) : null}
             </>
           ) : null}
         </Section>
@@ -186,51 +181,6 @@ const SecurityScreen = () => {
             />
           </Section>
         ))}
-
-        <Section title={t('settings.apiKeys')} hint={t('settings.apiKeysHint')}>
-          <Button
-            variant="outline"
-            label={t('settings.apiKeys')}
-            onPress={() => router.push('/api-keys')}
-          />
-        </Section>
-
-        <Section title={t('security.backupEncryption')}>
-          <Stack gap="field">
-            <ToggleRow
-              label={t('security.backupSealing')}
-              hint={t('security.backupSealingHint')}
-              value={sealing ?? false}
-              onValueChange={(value) => {
-                void setSealsBackups(value).then(() =>
-                  queryClient.invalidateQueries({ queryKey: ['backup'] }),
-                );
-              }}
-            />
-
-            <Text variant="caption">
-              {held ? t('data.passwordHint') : t('data.passwordMissing')}
-            </Text>
-
-            {held ? (
-              <Button
-                variant="ghost"
-                label={t('data.passwordForget')}
-                onPress={() => {
-                  void forgetPassword().then(() =>
-                    queryClient.invalidateQueries({ queryKey: ['backup'] }),
-                  );
-                }}
-              />
-            ) : null}
-
-            <Button
-              variant="outline"
-              label={t('data.title')}
-              onPress={() => router.push('/storage')}
-            />
-          </Stack>
-        </Section>
       </Stack>
     </DrawerScreen>
   );

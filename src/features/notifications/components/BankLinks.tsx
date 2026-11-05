@@ -29,8 +29,6 @@ import {
   type Holding,
 } from '@/features/banks/domain/institutions';
 import { noticeBanks } from '@/lib/providers/notices/banks';
-import { ToggleRow } from '@/components/rows/ToggleRow';
-import { useAutoDraft } from '@/features/notifications/hooks/useAutoDraft';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { useLiveQuery } from '@/lib/db/live';
@@ -51,15 +49,73 @@ const KINDS: readonly Kind[] = [
   { holds: 'crypto', labelKey: 'connections.cryptosTab' },
 ];
 
-export const BankLinks = () => {
+interface BankRowProps {
+  packageName: string;
+  linked: string;
+  own: boolean;
+  divided: boolean;
+  onDrop: () => void;
+  onPick: () => void;
+}
+
+const BankRow = ({
+  packageName,
+  linked,
+  own,
+  divided,
+  onDrop,
+  onPick,
+}: BankRowProps) => {
   const { t } = useTranslation();
   const theme = useTheme();
-  const [apps, setApps] = useState<string[]>([]);
+  const id = institutionFor(packageName);
+  const bank = institutions.find((one) => one.id === id) ?? null;
+  const name = bank?.name ?? packageName;
+
+  return (
+    <SelectRow
+      name={name}
+      subtitle={packageName}
+      leading={
+        <EntityBadge
+          name={name}
+          icon={asIconName(bank?.icon ?? null)}
+          color={null}
+          fallback="Landmark"
+          size={32}
+        />
+      }
+      trailing={linked.length > 0 ? linked : null}
+      tag={own ? t('notices.custom') : null}
+      divided={divided}
+      action={
+        own ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.delete')}
+            onPress={onDrop}
+            className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
+          >
+            <Icon name="Trash2" size={18} color={theme.destructive} />
+          </Pressable>
+        ) : null
+      }
+      onPress={onPick}
+    />
+  );
+};
+
+interface Props {
+  onReady: () => void;
+}
+
+export const BankLinks = ({ onReady }: Props) => {
+  const { t } = useTranslation();
+  const [apps, setApps] = useState<string[] | null>(null);
   const [links, setLinks] = useState<NoticeLink[]>([]);
   const [picking, setPicking] = useState<string | null>(null);
   const [own, setOwn] = useState<string[]>([]);
   const [holds, setHolds] = useState<Holding>('bank');
-  const [autoDraft, setAutoDraft] = useAutoDraft();
   const { data: accounts } = useLiveQuery(accountListQuery());
 
   const look = useCallback(() => {
@@ -77,8 +133,12 @@ export const BankLinks = () => {
     return () => clearTimeout(timer);
   }, [look]);
 
+  useEffect(() => {
+    if (apps !== null) onReady();
+  }, [apps, onReady]);
+
   const held = (kind: Holding): string[] =>
-    apps.filter(
+    (apps ?? []).filter(
       (packageName) => holdingOf(institutionFor(packageName)) === kind,
     );
 
@@ -121,13 +181,6 @@ export const BankLinks = () => {
 
   return (
     <Section title={t('notices.apps')}>
-      <ToggleRow
-        label={t('notices.autoDraft')}
-        hint={t('notices.autoDraftHint')}
-        value={autoDraft}
-        onValueChange={(value) => void setAutoDraft(value)}
-      />
-
       {there.length > 1 ? (
         <Segmented
           value={showing}
@@ -143,47 +196,20 @@ export const BankLinks = () => {
         <Text variant="caption">{t('notices.noApps')}</Text>
       ) : (
         <View>
-          {mine.map((packageName, at) => {
-            const id = institutionFor(packageName);
-            const bank = institutions.find((one) => one.id === id) ?? null;
-            const linked = linksFor(links, packageName)
-              .map((one) => named(one.accountId))
-              .filter(Boolean)
-              .join(' · ');
-
-            return (
-              <SelectRow
-                key={packageName}
-                name={bank?.name ?? packageName}
-                subtitle={packageName}
-                leading={
-                  <EntityBadge
-                    name={bank?.name ?? packageName}
-                    icon={asIconName(bank?.icon ?? null)}
-                    color={null}
-                    fallback="Landmark"
-                    size={32}
-                  />
-                }
-                trailing={linked.length > 0 ? linked : null}
-                tag={own.includes(packageName) ? t('notices.custom') : null}
-                divided={at < mine.length - 1}
-                action={
-                  own.includes(packageName) ? (
-                    <Pressable
-                      accessibilityRole="button"
-                      accessibilityLabel={t('common.delete')}
-                      onPress={() => void dropPackage(packageName).then(look)}
-                      className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
-                    >
-                      <Icon name="Trash2" size={18} color={theme.destructive} />
-                    </Pressable>
-                  ) : null
-                }
-                onPress={() => setPicking(packageName)}
-              />
-            );
-          })}
+          {mine.map((packageName, at) => (
+            <BankRow
+              key={packageName}
+              packageName={packageName}
+              linked={linksFor(links, packageName)
+                .map((one) => named(one.accountId))
+                .filter(Boolean)
+                .join(' · ')}
+              own={own.includes(packageName)}
+              divided={at < mine.length - 1}
+              onDrop={() => void dropPackage(packageName).then(look)}
+              onPick={() => setPicking(packageName)}
+            />
+          ))}
         </View>
       )}
 

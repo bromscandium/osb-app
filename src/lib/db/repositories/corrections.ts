@@ -1,4 +1,4 @@
-import { and, desc, eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 
 import { db, transactions } from '@/lib/db';
 import { newId } from '@/lib/id';
@@ -79,24 +79,6 @@ export const updateCorrection = async (
     })
     .where(and(eq(transactions.id, id), eq(transactions.type, 'correction')));
 };
-
-export const latestCorrectionQuery = (accountId: string) =>
-  db
-    .select({
-      id: transactions.id,
-      accountAmount: transactions.accountAmount,
-      counterAmount: transactions.counterAmount,
-      counted: transactions.counted,
-    })
-    .from(transactions)
-    .where(
-      and(
-        eq(transactions.accountId, accountId),
-        eq(transactions.type, 'correction'),
-      ),
-    )
-    .orderBy(desc(transactions.occurredAt))
-    .limit(1);
 
 export const setCorrectionCounted = (
   id: string,

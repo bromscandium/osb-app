@@ -1,5 +1,3 @@
-import { useTranslation } from 'react-i18next';
-
 import { Confirm } from '@/components/overlays/Confirm';
 import { SecretPrompt } from './SecretPrompt';
 
@@ -24,8 +22,6 @@ export const CustomGuard = ({
   onCancel,
   onConfirm,
 }: Props) => {
-  const { t } = useTranslation();
-
   if (locked) {
     return (
       <SecretPrompt
@@ -43,10 +39,6 @@ export const CustomGuard = ({
   return (
     <Confirm
       visible={visible}
-      title={title}
-      hint={hint}
-      confirmLabel={confirmLabel}
-      cancelLabel={t('common.cancel')}
       destructive={destructive}
       onCancel={onCancel}
       onConfirm={onConfirm}

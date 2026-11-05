@@ -22,7 +22,7 @@ export interface ExportBundle {
     kind: string;
     parentId: string | null;
   }[];
-  payees: { id: string; name: string }[];
+  items: { id: string; name: string; amount: number | null }[];
   tags: { id: string; name: string }[];
   transactions: {
     id: string;
@@ -30,11 +30,13 @@ export interface ExportBundle {
     amount: number;
     currency: string;
     fxRate: number;
+    fee: number | null;
+    feeCurrency: string | null;
     occurredAt: string;
     accountId: string;
     counterAccountId: string | null;
     categoryId: string | null;
-    payeeId: string | null;
+    itemIds: string[];
     note: string | null;
     status: string;
     source: string;
@@ -63,6 +65,8 @@ export const CSV_COLUMNS = [
   'category',
   'payee',
   'note',
+  'fee',
+  'fee_currency',
 ] as const;
 
 export interface CsvRow {
@@ -75,6 +79,8 @@ export interface CsvRow {
   category: string;
   payee: string;
   note: string;
+  fee: number | null;
+  feeCurrency: string;
 }
 
 const escapeCell = (value: string): string =>
@@ -95,6 +101,8 @@ export const toCsv = (rows: readonly CsvRow[]): string => {
         row.category,
         row.payee,
         row.note,
+        row.fee === null ? '' : fromMicros(microsFromRaw(row.fee)).toFixed(2),
+        row.fee === null ? '' : row.feeCurrency,
       ]
         .map(escapeCell)
         .join(','),

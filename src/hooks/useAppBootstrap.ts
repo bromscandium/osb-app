@@ -2,9 +2,10 @@ import { useMigrations } from 'drizzle-orm/op-sqlite/migrator';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 
 import { ensureLookupData } from '@/lib/db';
-import { db, openLedger } from '@/lib/db/client';
+import { armLedger, db, openLedger } from '@/lib/db/client';
 import { syncBackgroundTask } from '@/features/background/register';
 import { useTheme } from '@/lib/theme';
 import { useAppearanceStore } from '@/store/appearance';
@@ -13,13 +14,17 @@ import { useChatStore } from '@/store/chat';
 import { useNoticeUi } from '@/store/notices';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useNavigationStore } from '@/store/navigation';
-import { seedDevKeys } from '@/features/settings/domain/dev-keys';
+import { refreshSettingsMirror } from '@/lib/db/repositories/settings';
 import { warmFirstPage } from '@/features/transactions/domain/warm-page';
 import { useDraftReminder } from '@/features/notifications/hooks/useDraftReminder';
 import { useNoticeChannels } from '@/features/notifications/hooks/useNoticeChannels';
 import { useNoticeDrafts } from '@/features/notifications/hooks/useNoticeDrafts';
 import { useWidgetAccent } from './useWidgetAccent';
+import { errorName, logger } from '@/lib/log';
+import { flushLog } from '@/lib/log/sink';
 import migrations from '../../drizzle/migrations';
+
+const log = logger('db');
 
 export interface AppBootstrap {
   ready: boolean;
@@ -52,7 +57,27 @@ export const useAppBootstrap = (): AppBootstrap => {
   useNoticeDrafts(ready);
 
   useEffect(() => {
+    if (success) {
+      log.info('migrations.applied', {
+        known: migrations.journal.entries.length,
+      });
+    }
+    if (error) log.error('migrations.failed', { error: errorName(error) });
+  }, [success, error]);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') flushLog();
+    });
+
+    return () => subscription.remove();
+  }, []);
+
+  useEffect(() => {
     if (!success) return;
+
+    armLedger();
+
     void ensureLookupData()
       .then(() =>
         Promise.all([
@@ -62,9 +87,10 @@ export const useAppBootstrap = (): AppBootstrap => {
           useChatStore.getState().hydrate(),
           useNoticeUi.getState().hydrate(),
           useTransactionPrefs.getState().hydrate(),
+          refreshSettingsMirror(),
         ]),
       )
-      .then(() => Promise.all([seedDevKeys(), warmFirstPage()]))
+      .then(() => warmFirstPage())
       .then(() => syncBackgroundTask());
   }, [success, hydrateAppearance, hydrateFormatting, hydrateNavigation]);
 

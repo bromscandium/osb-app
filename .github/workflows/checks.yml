@@ -42,7 +42,6 @@ jobs:
 
       - name: Dead code
         run: bun run deadcode
-        continue-on-error: true
 
   component-tests:
     name: Component tests
@@ -126,9 +125,11 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
-      - name: Read version
+      - name: Read the version and the codename
         id: version
-        run: echo "version=$(bun --print 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "version=$(bun --print 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
+          echo "codename=$(bun --print 'require("./app.json").expo.extra.codename')" >> "$GITHUB_OUTPUT"
 
       - name: Restore keystore
         env:
@@ -150,27 +151,26 @@ jobs:
           KEY_PASSWORD: ${{ secrets.OSB_KEY_PASSWORD }}
         run: |
           ./android/gradlew -p android assembleRelease \
-            -PreactNativeArchitectures=arm64-v8a \
             -POSB_KEYSTORE_FILE="$RUNNER_TEMP/osb-upload.jks" \
             -POSB_KEYSTORE_PASSWORD="$KEYSTORE_PASSWORD" \
             -POSB_KEY_ALIAS="$KEY_ALIAS" \
             -POSB_KEY_PASSWORD="$KEY_PASSWORD"
 
-      - name: Name the APK
+      - name: Find the APK
         id: apk
         run: |
-          src=$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)
-          if [ -z "$src" ]; then
-            echo "::error::assembleRelease produced no APK."
+          out="osb-app-${{ steps.version.outputs.version }}-${{ steps.version.outputs.codename }}-universal.apk"
+          src="android/app/build/outputs/apk/release/$out"
+          if [ ! -f "$src" ]; then
+            echo "::error::assembleRelease produced no $out."
             exit 1
           fi
-          out="osb-${{ steps.version.outputs.version }}.apk"
           mv "$src" "$out"
           echo "path=$out" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: osb-${{ steps.version.outputs.version }}-apk
+          name: osb-app-${{ steps.version.outputs.version }}-${{ steps.version.outputs.codename }}
           path: ${{ steps.apk.outputs.path }}
           if-no-files-found: error
 

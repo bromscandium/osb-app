@@ -14,6 +14,7 @@
     "retry": "Yeniden dene",
     "tagline": "Açık kaynaklı bütçe",
     "confirm": "Onayla",
+    "areYouSure": "Bunu yapmak istediğinden emin misin?",
     "close": "Kapat",
     "none": "Yok",
     "all": "Tümü",
@@ -27,7 +28,6 @@
     "now": "Şimdi",
     "archive": "Arşivle",
     "notImplemented": "Henüz yapılmadı",
-    "viewTransactions": "İşlemlerini gör",
     "selectAll": "Tümünü seç",
     "showAll": "Tümünü göster",
     "clear": "Temizle"
@@ -66,6 +66,8 @@
     "selectAccount": "Bir hesap seçin",
     "selectCategory": "Bir kategori seçin",
     "counterAccount": "Hedef hesap",
+    "balanceBefore": "Önceki bakiye",
+    "balanceAfter": "Sonraki bakiye",
     "notFound": "Bu işlem artık yok",
     "errors": {
       "amount": "Sıfırdan büyük bir tutar girin.",
@@ -79,15 +81,6 @@
     "currency": "Para birimi",
     "search": "İşlemlerde ara",
     "filters": "Filtreler",
-    "sort": "Sıralama",
-    "sortBy": {
-      "date": "Tarih",
-      "amount": "Tutar"
-    },
-    "sortDirection": {
-      "asc": "Artan",
-      "desc": "Azalan"
-    },
     "reset": "Sıfırla",
     "apply": "Uygula",
     "noMatches": "Eşleşen bir şey yok",
@@ -111,16 +104,16 @@
     "minAmount": "Şundan",
     "maxAmount": "Şuna",
     "split": "Böl",
+    "splitKind": "Bölünmüş",
     "splitHint": "Bir ödemeyi birkaç kategoriye dağıtın.",
     "splitEnable": "Bu işlemi böl",
     "splitAdd": "Parça ekle",
     "splitPart": "{{index}}. parça",
-    "splitRemaining": "Dağıtılacak {{amount}} kaldı",
     "splitRunning": "Yürüyen toplam",
+    "splitRemaining": "Dağıtılacak {{amount}} kaldı",
     "filterTransfers": "Şuraya aktarıldı",
     "time": "Saat",
     "tags": "Etiketler",
-    "tagsPlaceholder": "Etiket yok",
     "created": "İşlem eklendi",
     "updated": "İşlem güncellendi",
     "deleted": "İşlem silindi",
@@ -130,7 +123,6 @@
     "currencyChanged": "Para birimi artık {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "swapRate": "Yönü değiştir",
-    "attachments": "Fişler",
     "addPhoto": "Fotoğraf ekle",
     "removePhoto": "Fotoğrafı kaldır",
     "noPhotoAccess": "Galeriye erişim yok",
@@ -138,7 +130,6 @@
     "receivedHint": "Diğer hesaba ne kadar geçtiği — kur buradan çıkar.",
     "duplicate": "Çoğalt",
     "duplicated": "Kopya oluşturuldu",
-    "chosenCount": "Seçilen: {{count}}",
     "duplicateMark": "[KOPYA]",
     "view": "İşlem",
     "status": "Durum",
@@ -154,7 +145,9 @@
       "ai": "Asistan",
       "import": "İçe aktarma",
       "provider": "Banka eşitleme",
-      "recurring": "Zamanlama"
+      "recurring": "Zamanlama",
+      "receipt": "Fiş",
+      "notice": "Bildirim"
     },
     "connection": "Banka",
     "recurrence": "Yineleme",
@@ -163,25 +156,32 @@
     "settings": "İşlemler",
     "addingTitle": "Ekleme",
     "suggestItems": "Kalem öner",
-    "fillsTitle": "Ne doldurulsun",
-    "more": "Daha fazla",
+    "fillsTitle": "Bir kalem seçilince doldur",
     "splitEven": "Eşit",
     "fromLast": "Son işlemden başla",
-    "assistantTitle": "Asistan",
     "assistantButton": "İşlemde asistan düğmesi",
     "assistantVoiceFirst": "Hemen dinlemeye başla",
     "assistantAutoSave": "Asistanın değişikliklerini sormadan kaydet",
-    "bankDraftFirst": "Taslak olarak kaydet",
+    "bankDraftFirst": "Bağlı bankalardan — taslak olarak",
     "useAssistant": "Asistanı kullan",
     "deleteChosen_one": "{{count}} işlem silinsin mi?",
     "deleteChosen_other": "{{count}} işlem silinsin mi?",
     "splitParts_one": "{{count}} parça",
     "splitParts_other": "{{count}} parça",
-    "leaveTitle": "Başladığın şey kalsın mı?",
-    "leaveHint": "Bunu henüz kaydetmedin.",
-    "leaveDraft": "Taslak olarak kaydet",
     "acceptChosen": "Onayla",
-    "acceptedChosen": "Taslaklar onaylandı"
+    "acceptedChosen": "Taslaklar onaylandı",
+    "separateItems": "Kalemleri tek tek ekle",
+    "addItem": "Ürün ekle",
+    "itemsTitle": "Ürünler",
+    "position": "Ürün",
+    "incomingTitle": "Gelen işlemler",
+    "receiptButton": "Fiş tara",
+    "receiptAsk": "Bu fişi oku.",
+    "receiptUnread": "Fiş okunamadı",
+    "receiptShoot": "Fotoğraf çek",
+    "receiptPick": "Fotoğraf seç",
+    "itemsTotal": "Kalemler toplamı",
+    "fee": "Ücret"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -264,6 +264,8 @@
     "empty": "Henüz raporlanacak bir şey yok",
     "emptyHint": "İşlemler oldukça raporlar belirir.",
     "spendingByCategory": "Kategoriye göre harcama",
+    "spendingByItem": "Ürüne göre harcama",
+    "spendingByList": "Listeye göre harcama",
     "cashFlow": "Nakit akışı",
     "netWorthOverTime": "Zaman içinde net varlık",
     "spentThisPeriod": "Bu dönemde harcanan",
@@ -282,9 +284,10 @@
     "step": "Adım",
     "tabOverview": "Genel bakış",
     "tabCategories": "Kategoriler",
+    "tabItems": "Ürünler",
+    "tabLists": "Listeler",
     "tabFlow": "Akış",
     "tabWorth": "Varlık",
-    "allCategories": "Tüm kategoriler →",
     "period": "Dönem",
     "from": "Başlangıç",
     "to": "Bitiş",
@@ -297,7 +300,13 @@
     "spanYear": "Yıl",
     "spanCustom": "Özel",
     "previousPeriod": "Önceki dönem",
-    "nextPeriod": "Sonraki dönem"
+    "nextPeriod": "Sonraki dönem",
+    "timesBought_one": "{{count}} kez alındı",
+    "timesBought_other": "{{count}} kez alındı",
+    "tabFees": "Ücretler",
+    "feesTotal": "Dönemin ücretleri",
+    "feesByAccount": "Hesaba göre",
+    "feesByType": "Türe göre"
   },
   "categories": {
     "empty": "Henüz kategori yok",
@@ -324,9 +333,6 @@
     "topLevel": "En üst düzey",
     "inside": "{{parent}} içinde",
     "levelHint": "{{level}}. düzey bir kategori ekler",
-    "childCount_one": "içinde {{count}}",
-    "childCount_other": "içinde {{count}}",
-    "level": "{{level}}. düzey",
     "deleteHint": "Kategori kalıcı olarak silinir; işlemleri kategorisiz kalır."
   },
   "tags": {
@@ -338,14 +344,11 @@
     "errors": {
       "name": "Etiketin bir adı olmalı."
     },
-    "linked": "Bağlı işlemler",
-    "noLinked": "Bununla henüz bir şey etiketlenmedi.",
     "usage_one": "{{count}} işlem",
     "usage_other": "{{count}} işlem"
   },
   "backup": {
     "empty": "Henüz yedek yok",
-    "emptyHint": "Yedek, .osb dosyası olarak kaydedilmiş sıradan bir SQLite veritabanıdır.",
     "now": "Şimdi yedekle",
     "created": "Yedek oluşturuldu",
     "deleted": "Yedek silindi",
@@ -367,18 +370,14 @@
       "hour": "Saat",
       "day": "Gün",
       "week": "Hafta"
-    },
-    "rhythmSealed": "Otomatik kopyalar, bir yedek parolası belirlediğiniz anda onunla şifrelenir. Parola yoksa açık yazılır.",
-    "rhythmUnsealed": "Yedek parolası belirlenmemiş, bu yüzden otomatik kopya uygulama deposuna açık yazılıyor.",
-    "everyHour": "Her, saatte",
-    "everyDay": "Her, günde",
-    "everyWeek": "Her, haftada"
+    }
   },
   "importExport": {
     "empty": "Henüz bir şey alınmadı",
     "emptyHint": "JSON her şeyi korur; CSV her yerde açılır ama ilişkileri yitirir."
   },
   "connections": {
+    "connected": "Bağlandı",
     "empty": "Banka bağlantısı yok",
     "emptyHint": "API'si olan bir bankayı bağlayın, işlemler kendiliğinden gelsin.",
     "banksTitle": "Banka bağlantıları",
@@ -397,7 +396,6 @@
     "institutionsHint": "Her birinin ne yapabildiğine kurum karar verir, OSB değil.",
     "add": "Bağlan",
     "connecting": "Bağlanılıyor…",
-    "connected": "Bağlandı",
     "disconnect": "Bağlantıyı kes",
     "disconnectHint": "Hesaplar, kaydedilmiş her şeyle birlikte kalır. Yalnızca bağ kopar.",
     "lastSynced": "Son olarak {{when}}",
@@ -421,10 +419,7 @@
     "loadAccounts": "Hesapları yükle",
     "banksTab": "Bankalar",
     "cryptosTab": "Kriptolar",
-    "draftFirst": "Taslak olarak kaydet",
-    "wroteTitle": "Bankadan yeni",
-    "wroteBody_one": "{{count}} işlem bekliyor",
-    "wroteBody_other": "{{count}} işlem bekliyor"
+    "draftFirst": "Taslak olarak kaydet"
   },
   "appearance": {
     "empty": "Sistem temasını izler",
@@ -467,7 +462,6 @@
       "muted": "Soluk"
     },
     "colorVision": "Renk görüşü",
-    "colorVisionHint": "Gelir, gider ve transfer renklerini ayırt edilebilir kalan bir paletle değiştirir.",
     "colorVisions": {
       "default": "Varsayılan",
       "deuteranopia": "Döteranopi (yeşil zayıf)",
@@ -476,32 +470,18 @@
       "achromatopsia": "Akromatopsi"
     },
     "surface": "Yüzey",
-    "surfaceHint": "Renkli yüzey vurgu tonunu izler. Tek renkli siyah ve gri kullanır, renk yalnızca tutarlarda ve denetimlerde kalır.",
     "surfaces": {
       "tinted": "Renkli",
       "monochrome": "Tek renkli"
     },
     "customHue": "Kendi renginiz",
-    "customHueHint": "Çemberden istediğiniz tonu seçin.",
     "preview2": "Önizleme",
-    "tabs": "Alt sekmeler",
-    "tabsHint": "Hangi sekmelerin hangi sırayla görüneceğini seçin. Gizlenenler menüden erişilebilir kalır.",
-    "moveUp": "Öne al",
-    "moveDown": "Geriye al",
+    "tabs": "Sekmeler",
+    "showIsland": "Alt çubuğu göster",
     "openPreview": "Önizlemeyi aç",
-    "themeHint": "Uygulamanın açık ve koyu modu nasıl izlediği.",
-    "accentHint": "Vurguların ve eylemlerin rengi.",
-    "saturationHint": "Renklerin uygulama boyunca ne kadar güçlü göründüğü.",
-    "textSizeHint": "Her etiketin ve her tutarın boyutu.",
-    "previewHint": "Şimdiki temayı gerçek bileşenler üzerinde görün.",
     "baseCurrency": "Temel para birimi",
     "baseCurrencyHint": "Toplamlar ve raporlar bu para biriminde gösterilir.",
-    "drawer": "Menü",
-    "drawerHint": "Bir sayfa açtığınızda yan menünün nasıl davrandığı.",
-    "keepDrawerOpen": "Menü açık kalsın",
-    "keepDrawerOpenHint": "Menü kapanmak yerine sayfa arkasında değişir.",
     "appIcon": "Uygulama simgesi",
-    "appIconHint": "Başlatıcı simgesi derleme sırasında sabitlenir, bu yüzden vurgu rengini izleyemez.",
     "icons": {
       "default": "Beyaz üstüne siyah",
       "inverted": "Siyah üstüne beyaz",
@@ -523,7 +503,6 @@
       "redFillLight": "Kırmızı üstüne beyaz"
     },
     "clock": "Saat",
-    "clockHint": "Saatlerin nasıl ve hangi dilimde gösterildiği.",
     "clocks": {
       "system": "Sistem",
       "h12": "12 saatlik",
@@ -540,11 +519,13 @@
       "long": "Yazıyla"
     },
     "moneyColors": "Tutar renkleri",
-    "moneyColorsHint": "Gelir, gider ve transferler. Herhangi biri palet renginde kalabilir.",
     "moneyColorDefault": "Palet rengi",
     "lightDay": "Gündüz",
     "lightFrom": "Başlangıç",
-    "lightTo": "Bitiş"
+    "lightTo": "Bitiş",
+    "reorder": "Sıralamak için sürükleyin",
+    "startNode": "İlk ekran",
+    "reportPanels": "Rapor panelleri"
   },
   "ai": {
     "view": {
@@ -552,11 +533,9 @@
       "chat": "Sohbet"
     },
     "vendor": "Kim yanıtlıyor",
-    "vendorHint": "Sizin anahtarınız, sizin hesabınız, sizin faturanız. Bir düğmeye basana dek hiçbir şey gitmez.",
     "model": "Model",
     "modelHint": "Daha küçük bir model daha ucuzdur ve bir cümle için genellikle yeter.",
     "needsKey": "Bunun için anahtar eksik",
-    "needsKeyHint": "Seçtiğiniz sağlayıcının anahtarını ekleyin, çalışmaya başlar.",
     "noVendor": "Önce kimin yanıtlayacağını seçin",
     "entryPlaceholder": "kahve 45 köşedeki yerde dün",
     "thinking": "Düşünüyor…",
@@ -635,28 +614,16 @@
     "locked": "OSB kilitli",
     "enterSecret": "PIN veya parola",
     "wrongSecret": "Bu doğru değil.",
-    "unlock": "Kilidi aç",
     "unlockReason": "OSB kilidini aç",
     "removeTitle": "Kilidi kaldır",
-    "removeHint": "PIN'inizi ya da parolanızı girin. Burada biyometri kabul edilmez.",
+    "removeHint": "PIN veya parolanı gir ya da parmak iziyle onayla.",
     "remove": "Kaldır",
     "lockedOut": "Çok fazla deneme. {{seconds}} sn sonra yeniden deneyin.",
     "widgets": "Widget'lar",
     "widgetLock": "Widget'ları kilitle",
     "widgetLockHint": "Hızlı ekleme widget'ı doğrudan yeni işleme gitmek yerine önce kilit ekranını açar.",
     "widgetLockNeedsLock": "Önce bir uygulama kilidi kurun.",
-    "keyVault": "Anahtar şifreleme",
-    "keyVaultHint": "Parolan API anahtarlarını kilitler. Süre dolunca yeniden gerekir.",
-    "keysUnlocked": "{{hours}} saat açık",
-    "keysLocked": "Kilitli",
-    "unlockKeys": "Kilidi aç",
-    "lockKeys": "Şimdi kilitle",
-    "wipeKeys": "Anahtarları sil",
-    "wipeKeysHint": "Bilerek parola sormuyor: telefon gittiyse yakmak hızlı olmalı.",
-    "wipeKeysConfirm": "Tüm API anahtarları silinsin mi?",
     "keyWindow": "Parolayı şu sıklıkla sor",
-    "reminderTitle": "OSB: anahtarlar yakında kilitlenecek",
-    "reminderBody": "Eşitleme durmasın diye parolayı gir.",
     "screenshots": "Ekran görüntüleri",
     "allowScreenshots": "Ekran görüntülerine izin ver",
     "allowScreenshotsHint": "Kilit açıkken uygulama ekran görüntülerinden ve son uygulamalardan gizlenir. Yine de izin vermek için aç.",
@@ -664,19 +631,21 @@
     "slowHint": "Bu birkaç saniye bilerek sürer: parola scrypt ile uzatılır, yani tahmin etmek de yavaştır.",
     "erase": "Sil",
     "backupSealing": "Korumalı yedekler",
-    "backupSealingHint": "Her kopya oluşturulduğunda bir parola iste. Parola olmazsa kopya korumasız kalır.",
     "checking": "Kontrol ediliyor…",
     "secretSaved": "Uygulama kilidi açık",
-    "autoUnlock": "PIN tamamlanınca hemen aç",
-    "autoUnlockHint": "Bu kapalıyken PIN, Giriş yap düğmesine basınca doğrulanır.",
-    "logIn": "Giriş yap",
-    "pinPrompt": "Girmek için PIN’ini yaz",
     "lockAfterTitle": "Şu süre sonra kilitle",
     "lockAtOnce": "Hemen",
     "lockAfterHalfMinute": "30 saniye",
     "lockAfterMinute": "1 dakika",
     "lockAfterFiveMinutes": "5 dakika",
-    "lockAfterQuarterHour": "15 dakika"
+    "lockAfterQuarterHour": "15 dakika",
+    "changeReason": "Kod değişikliğini onayla",
+    "removeReason": "Kilidin kaldırılmasını onayla",
+    "lockRemoved": "Kilit kapalı",
+    "rules": {
+      "digits": "Yalnızca rakamlar",
+      "anything": "Herhangi bir karakter"
+    }
   },
   "settings": {
     "title": "Ayarlar",
@@ -696,13 +665,13 @@
     "ai": "Asistan",
     "about": "Hakkında",
     "version": "Sürüm",
+    "build": "Derleme",
     "faq": "Sık sorulanlar",
-    "payees": "Ürünler",
+    "items": "Ürünler",
     "recurring": "Yinelenen",
     "cloud": "Bulut",
     "translationNotice": "Çeviri yapay zekâ yardımıyla yapıldı. Bir hata görürseniz lütfen bize yazın.",
-    "apiKeys": "API anahtarları",
-    "apiKeysHint": "Uygulamanın kullanabileceği her anahtar burada, cihazın anahtar deposunda. Hiçbiri uygulamayla gelmez.",
+    "apiKeys": "Bağlantılar",
     "help": "Yardım"
   },
   "about": {
@@ -712,26 +681,20 @@
     "source": "Kaynak kod",
     "sourceHint": "Her satır açık. Okuyun, derleyin ya da bir değişiklik gönderin.",
     "openRepository": "Depoyu aç",
-    "openProfile": "Yazarın profilini aç",
-    "licence": "Lisans",
-    "licenceHint": "MIT lisansıyla yayımlandı.",
+    "openProfile": "Yazar profili",
     "madeBy": "Yapan: {{author}}",
     "madeByPrefix": "Yapan: ",
     "openSite": "Portföy",
     "contact": "İletişim",
     "writeToAuthor": "Yazara yaz",
     "donate": "Emeği destekleyin",
-    "donateHint": "OSB ücretsizdir, reklam içermez ve hiçbir yere bir şey göndermez. İşinize yarıyorsa bunu böyle söyleyebilirsiniz.",
-    "donateLocal": "Sizin oralarda yaklaşık {{local}}",
-    "donateTypeIn": "Tutarı kendi sayfalarında yazın",
-    "donateCharged": "Tahsilat {{currency}} olarak yapılır. Yerel tutar yalnızca kabaca ne kadar olduğunu bilesiniz diye burada.",
-    "donateHow": "Ne kadar",
-    "donateWhere": "Nereye",
-    "donateWhy": "Bu sayfa neden var",
-    "donateWhyHint": "OSB’de reklam yok, abonelik yok ve ayakta tutulacak sunucu yok. Play Console ücretine ve içine giden akşamlara mal oluyor. Uygulamada ödemeyenden esirgenen hiçbir şey yok.",
-    "donateNone": "Henüz bir hedef ayarlanmadı.",
-    "donateCoffeeHint": "Kart ya da PayPal. Tutar kendi sayfalarında yazılır.",
-    "donateMonobaseHint": "monobank’ın База hizmeti. Kart, Google Pay ya da Apple Pay ile ödeme."
+    "donateHint": "OSB ücretsizdir ve hiçbir yere bir şey göndermez. En yararlı destek GitHub’da bir issue açmaktır — bir fikir, bir hata, bir düzeltme. Hepsini okuyorum.",
+    "openIssues": "GitHub’da issues’ı aç",
+    "diagnostics": "Tanılama",
+    "diagnosticsEmail": "E-postayla gönder",
+    "diagnosticsSave": "Klasöre kaydet",
+    "diagnosticsSubject": "OSB tanılama {{version}}",
+    "diagnosticsFailed": "Tanılama dışa aktarılamadı."
   },
   "data": {
     "importTitle": "İçe aktarma",
@@ -739,11 +702,8 @@
     "importBluecoins": "Bluecoins yedeğini içe aktar",
     "importBluecoinsHint": "Bir .fydb dosyasını okur ve hesaplarını, kategorilerini ve işlemlerini ekler.",
     "exportBackup": "Yedek (.osb)",
-    "exportBackupHint": "Eksiksiz bir kopya. Teknik olarak bir SQLite veritabanı.",
     "exportJson": "JSON dışa aktar",
-    "exportJsonHint": "Kayıpsız ve bir dönüştürücü yazarken hedefleyeceğiniz biçim.",
     "exportCsv": "CSV dışa aktar",
-    "exportCsvHint": "Her yerde açılır ama etiketleri, ekleri ve ilişkileri yitirir.",
     "working": "Çalışıyor…",
     "imported": "{{transactions}} işlem, {{accounts}} hesap, {{categories}} kategori alındı.",
     "importFailed": "Bu dosya desteklenen bir yedek olarak okunamadı.",
@@ -752,10 +712,8 @@
     "restore": "Bir yedekten geri yükle",
     "restoreHint": "Uygulamada şu an ne varsa bir .osb yedeğinin içeriğiyle değiştirir. Hiçbir şey birleştirilmez.",
     "restoreRestart": "Geri yüklendi. Görmek için uygulamayı kapatıp yeniden açın.",
+    "photosRestored": "Fotoğraflar geri yüklendi",
     "exportHint": "Verilerinizi ihtiyacınız olan biçimde yanınıza alın.",
-    "exportWarning": "Dışa aktarma her şeyin sıradan, şifresiz bir kopyasıdır. Güvendiğiniz bir yerde tutun.",
-    "eraseTitle": "Her şeyi sil",
-    "eraseHint": "Bu cihazdaki her hesabı, işlemi, kategoriyi ve ayarı siler. Geri dönüşü yok — geri isteyebilecekseniz önce dışa aktarın.",
     "erase": "Tüm verileri sil",
     "eraseConfirm": "Her şey silinsin mi?",
     "eraseConfirmHint": "Bu geri alınamaz.",
@@ -772,28 +730,24 @@
     "title": "Veri",
     "view": {
       "backups": "Yedekler",
-      "transfer": "İçe ve dışa aktar",
-      "cloud": "Bulut"
+      "transfer": "İçe ve dışa aktar"
     },
-    "folderTitle": "Kopya klasörü",
     "folderChosen": "“{{name}}” konumuna yazıldı",
-    "folderChoose": "Klasör seç",
-    "folderChange": "Klasörü değiştir",
+    "folderChoose": "Kopyalar için klasör seç",
+    "folderChange": "Kopyalar klasörünü değiştir",
     "folderForget": "Klasörü unut",
     "folderRefused": "Klasör kabul etmedi: {{why}}",
     "passwordTitle": "Yedek parolası",
-    "passwordHint": "Her kopya için tek bir parola. Bir kez sorulur, ardından kopyalar bu parola ile korunur.",
     "passwordSet": "Parola kaydedildi",
-    "passwordMissing": "Yedek parolası ayarlanmadı",
     "passwordChange": "Yedek parolasını değiştir",
-    "passwordForget": "Yedek parolasını unut",
     "mapTitle": "Ne aktarılacak",
     "mapAccounts": "Dosyadaki hesaplar",
     "mapNew": "Yeni",
     "mapSkip": "Atla",
     "mapChoose": "Nereye",
     "mapStart": "İçe aktar",
-    "mapExisting": "Mevcut"
+    "mapExisting": "Mevcut",
+    "folderNoChoice": "Klasör seçilmedi."
   },
   "calendar": {
     "title": "Takvim",
@@ -812,7 +766,6 @@
   },
   "currency": {
     "title": "Para birimi",
-    "current": "Şimdiki para birimi",
     "noRates": "Henüz kur yok. Çevrimleri görmek için güncelleyin.",
     "kinds": {
       "fiat": "Para birimleri",
@@ -820,14 +773,11 @@
       "metal": "Metaller"
     },
     "noMetals": "Metal fiyatlarını görmek için bir anahtar ekleyin.",
+    "rateUpdates": "Kur güncelleme",
     "modes": {
       "manual": "El ile",
       "daily": "Günlük",
       "launch": "Açılışta"
-    },
-    "directions": {
-      "fromBase": "1 {{code}} başına",
-      "toBase": "{{code}} cinsinden"
     }
   },
   "errors": {
@@ -879,6 +829,11 @@
         "summary": "Telefonda imzalanan, salt okunur bir anahtar ve gizli anahtar.",
         "body": "Binance, bireylere bir API anahtarı ve gizli anahtar verir. İkisi de gereklidir: anahtar hesabı belirtir, gizli anahtar ise isteği imzalar.\n\n---\n\n## Salt okunur ve iki kez kontrol edin\n\nAnahtarı oluştururken yalnızca okuma iznini etkinleştirin. Alım satım veya para çekme izni vermeyin. Uygulama asla bu izinleri istemez ve bunları kullanan hiçbir şey çağirmaz; ancak anahtar sizindir ve izinleri buradan değil Binance tarafında ayarlanır.\n\n## Telefon gizli anahtarla ne yapar?\n\nHer istek, telefon üzerinde hesaplanan HMAC-SHA256 ile imzalanır. Gizli anahtar asla hiçbir yere gönderilmez: seyahat eden şey imzadır ve yalnızca kısa bir süre içindeki o tek istek için geçerlidir.\n\n## Ne geri döner\n\nVarlık başına bakiyeler ve bunların arkasındaki en fazla 90 günlük pencerelerdeki hareketler.\n\n> Fiyatlar alınmaz. Bir varlık tutulduğu varlık cinsinden kaydedilir; bugün ne kadar değerde olduğu, bu uygulamanın yanıtladığı sorudan farklıdır."
       },
+      "background": {
+        "title": "Arka planda eşitleme",
+        "summary": "Bağlı bankalar uygulama kapalıyken okunur.",
+        "body": "Bağlı bir banka uygulamayı açmanı beklemez. Bir arka plan işi onu kendi başına okur; işlem listesini aşağı çekmek de aynısını istediğin anda yapar.\n\n---\n\n## Ne zaman çalışır\n\nAndroid karar verir. Uygulama on beş dakikada birden sık uyandırılmamayı ister, sistem de anı oradan kendisi seçer; bu çok daha sonra olabilir. İş yalnızca yapacak bir şeyi varken kayıtlıdır: etkin bir bağlantı, otomatik bir kopya, kendini kaydeden tekrarlayan bir ödeme.\n\n## Bir çalışma ne yapar\n\n1. Her etkin bağlantıya son başarılı eşitlemeden bu yana ne olduğu sorulur; en fazla otuz bir gün geriye gidilir.\n2. Yeni satırlar, **Ayarlar › İşlemler › Gelen işlemler** içinde **Bağlı bankalardan — taslak olarak** kapatılmadıkça taslak olarak yazılır.\n3. Bankanın zaten gönderdiği bir satır kimliğinden tanınır ve iki kez yazılmaz.\n\nAz önce eklenen bir bağlantı o andan başlar; geçmişi getirmez.\n\n## Başarısız olduğunda\n\nReddeden, ulaşılamayan ya da ara isteyen bir banka atlanır, diğer bağlantılar devam eder. Ondan hiçbir şey yazılmaz ve son eşitlemesi olduğu yerde kalır; böylece sonraki çalışma aynı aralığı yeniden ister ve arada hiçbir şey kaybolmaz. Nedeni tanılama kaydına yazılır.\n\n> Aynı iş otomatik kopyaları alır, tekrarlayan ödemeleri kaydeder ve kurları yeniler. Bunların her biri kendi ayarıyla çalışır."
+      },
       "becomes": {
         "title": "Bir bildirim neye dönüşür",
         "summary": " Telefonda metin, telefonda ayrıştırılır ve ardından silinir.",
@@ -901,10 +856,30 @@
         "summary": "Ne ayrıldı ve ne ulaştı, aralarındaki kur.",
         "body": "Transfer, kendi hesaplarınızdan ikisi arasında para hareket ettirir. Ne gelirdir ne de gider ve hiçbir rapor bunu bunlardan biri olarak saymaz.\n\n---\n\n## Tek değil, iki rakam\n\nHer iki hesap da aynı para birimini tuttuğunda tek bir rakam yeterlidir. Tutmadıklarında uygulama iki rakam ister:\n\n1. İlk hesaptan çıkan.\n2. İkinci hesaba ulaşan.\n\nKur, bu iki rakamın söylediği şeydir — bir tablonun vereceği kur değil, masraflar dahil o transferin gerçek kuru.\n\n## Sizin için neden hesaplanmaz\n\nÇünkü bankanız piyasa kurunu kullanmadı. Kendi kurunu kullandı, masraf aldı ve yuvarladı. Uygulama ikinci rakamı bir kur tablosundan doldursaydı, alan hesap bu fark nedeniyle sonsuza kadar yanlış olurdu.\n\n## Para birimi alma\n\nTakas, farklı para birimlerindeki iki hesap arasındaki transferdir. Başka hiçbir şey gerekmez: çıkan tutar, gelen tutar ve iki hesap.\n\n> Farklı sahiplerin hesapları arasındaki transfer transfer değildir — bir tarafta giderdir. Transferler hala size ait olan para içindir."
       },
+      "fees": {
+        "title": "Bir işlemdeki ücret",
+        "summary": "Bankanın üstüne aldığı, tutarın yanına yazılır.",
+        "body": "Yurt dışında kart, bankalar arası transfer, bir borsadan para çekme — banka çoğu zaman tutarın üstüne bir şey alır. Bu bir ücrettir ve işlem onu tutarının yanında taşır.\n\n---\n\n## Ücret yazmak\n\nFormda **Ek** bölümünü aç ve **Ücret** alanını doldur. Kendi para birimi vardır; başka birini seçene kadar hesabın para birimidir. Boş bırakılırsa işlemin ücreti yoktur.\n\n## Neyi değiştirir\n\n- Hesabın bakiyesini. Ücret, tutarla birlikte hesaptan çıkar.\n- Başka hiçbir şeyi. Tutar yazdığın gibi kalır ve bütçe ücreti kategorisine saymaz.\n\n## Nerede görünür\n\nBir işlemi aç, ücret ayrıntılarında durur. Bağlı bir monobank hesabı bankanın komisyonunu bildirir, bu yüzden o işlemler ücreti zaten yazılmış olarak gelir.\n\n## Ücretler raporu\n\nRaporlar'da ücretlere ayrılmış bir panel vardır: dönemde alınan toplam, ardından aynı toplam hesaba ve işlem türüne göre. Arkasındaki işlemleri görmek için bir hesaba dokun.\n\n---\n\n> Başka para birimindeki bir ücret, her şey gibi işlemde tutulan kurla çevrilir; böylece geçen ayın rakamı bugünün kurlarıyla oynamaz."
+      },
       "names": {
-        "title": "Öğe, alacaklı, kategori, etiket",
-        "summary": "Dört farklı soruyu yanıtlayan dört alan.",
-        "body": "Bir işlemi dört alan tanımlar ve her biri farklı bir soruyu yanıtlar.\n\n---\n\n## Kalem — ne satın aldığınız\n\nSerbest metin, tek satır. *Kahve. Tramvay bileti. Yeni lastikler.* Daha önce yazdığınız bir kalemi yazın; uygulama, işlemin geri kalanını son seferki gibi doldurur.\n\n## Alacaklı — kime ödeme yapıldığı\n\nMağaza, kişi, hizmet. Alacaklıların kendi listesi vardır: Hangi kalemin yanında yazıldığına bakılmaksızın aynı isim tek bir alacaklıdır.\n\n## Kategori — hangi cepten çıktığı\n\nRaporların üzerine kurulduğu alan. Kategoriler dilediğiniz kadar iç içe geçer: *Yiyecek › Market › Pazar.* Bir kategori ya gider ya da gelir kategorisidir, asla ikisi birden olamaz.\n\n## Etiket — sonradan bulunmaya değer başka herhangi bir şey\n\nBir tatil, bir proje, masrafları paylaştığınız bir kişi. Bir işlem dilediğiniz kadar etiket taşıyabilir; bir filtre bunları bulur.\n\n---\n\n> Yalnızca kategori zorunludur. Diğerleri yerini hak ettiğinde oradadır, etmediğinde boştur."
+        "title": "Bir işlemi ne tanımlar",
+        "summary": "Bir tutar, bir kategori, bir hesap — ve alınanların listesi.",
+        "body": "Bir işlemi dört şey tanımlar ve her biri başka bir soruya yanıt verir.\n\n---\n\n## Tutar — ne kadar çıktı ya da girdi\n\nHer zaman gereken tek alan. Giderler eksi, gelirler artı; işareti uygulama seçtiğin türe göre kendisi koyar.\n\n## Kategori — hangi cepten\n\nRaporların dayandığı alan. Kategoriler istediğin kadar derin iç içe geçer: *Yemek › Market › Pazar.* Bir kategori ya gidere ya gelire aittir, asla ikisine birden.\n\n## Hesap — para neredeydi\n\nKart, nakit, mevduat. Bir transfer iki hesabı anar ve ne gider ne gelir sayılır.\n\n## Liste — aslında ne alındı\n\nHer ürün için bir satır: *kahve, ekmek, yeni lastikler.* Her satır kendi fiyatını taşıyabilir. Ürünler ve Listeler raporları bu listeden doğar.\n\n---\n\n> Bu dördünün yanında etiketler durur; kategorinin yanıtlamadığı şeyler için: bir tatil, bir tadilat, masrafı paylaştığın biri."
+      },
+      "items": {
+        "title": "Ürünler ve fiyatları",
+        "summary": "Bir işlem liste taşır ve her satır bir fiyat taşıyabilir.",
+        "body": "Bir alışveriş nadiren tek bir şeydir, bu yüzden bir işlem bir ad yerine bir liste taşır.\n\n---\n\n## Listeyi yazmak\n\nBir kalem yaz ve **Ürün ekle**'ye bas ya da sadece virgül koy — ikisi de satırı yerleştirir ve bir sonrakini açar. Her satır sonradan düzenlenebilir, çarpı onu kaldırır.\n\nTek satır yazıp geçmeyi tercih edersen **Ayarlar › İşlemler › Ürünler** içinde **Kalemleri tek tek ekle**'yi kapat; alan düz metne döner.\n\n## Kalemin yanındaki fiyat\n\nBir kalemin yanındaki dar alan o satırın maliyetidir. İsteğe bağlıdır ve hiçbir şeyi değiştirmez: işlemin tutarı yazdığın gibi kalır. Bir fiş eksiksiz saklanabilsin ve Ürünler raporu bir kahvenin gerçekte neye mal olduğunu söyleyebilsin diye vardır.\n\nBir işlemde tek kalem varsa tutarın tamamı o kalemindir. Birkaç kalem varsa listenin üstündeki kart, yazılan fiyatların toplamın ne kadarını karşıladığını gösterir.\n\n## Katalog\n\n**Ayarlar › Düzen › Ürünler** şimdiye kadar yazdığın her kalemi, her birinin ne sıklıkla alındığını listeler ve birine olağan bir fiyat ve olağan bir kategori vermeni sağlar.\n\n---\n\n> Kalemler büyük-küçük harf ayrımı yapılmadan eşleşir: *Kahve*, *kahve* ve *KAHVE* tek bir kalemdir ve ilk kullandığın yazımla saklanır."
+      },
+      "receipts": {
+        "title": "Bir fişi okumak",
+        "summary": "Fotoğrafını çek; tutar, para birimi ve her satır dolsun.",
+        "body": "Bir fiş, bir işlemin ihtiyaç duyduğu her şeyi zaten taşır; bu yüzden onu senin yerine uygulama okuyabilir.\n\n---\n\n## Nasıl işler\n\n**Fotoğraf ekle**'yi aç ve üstteki **Fiş tara**'yı aç: ardından kameradan ya da galeriden eklediğin fotoğrafı model okur ve tutarı, para birimini ve her satırı ödenen fiyatıyla doldurur. Anahtar pencere her açıldığında kapalıdır; kapalıyken fotoğraf yalnızca eklenir.\n\nHer iki durumda da fotoğraf işlemde ek olarak kalır, yani kâğıdı atabilirsin.\n\n## Zaten var olan bir işlemde\n\nAçık bir işlemin içinde taramak yalnızca kalem ekler. Önceden orada olan hiçbir şey kaldırılmaz, tutar ve para birimi olduğu gibi kalır ve bankadan gelen bir işlem banka işlemi olarak kalır. Fişten gelen kalemler uygulama rengiyle çerçevelenir, böylece taramanın ne getirdiğini görürsün.\n\n## Fotoğraflar ve yedeklerin\n\nUygulamanın yaptığı her yedek fiş fotoğraflarını da yanında taşır — defterin yanında `photos.zip` olarak — ve o yedeği geri yüklemek onları da geri getirir. Tek başına bir `photos.zip`, Yedekler ekranındaki **Bir yedekten geri yükle** ile geri getirilebilir: fotoğraflar döner, defter olduğu gibi kalır.\n\n## Ne gerekir\n\nGörebilen bir model için bir anahtar. Üç sağlayıcıdan herhangi biri olur; **Ayarlar › Asistan** içinden kur. Anahtar yoksa düğme bunu söyler ve başka bir şey yapmaz.\n\n---\n\n> Resim yalnızca seçtiğin modele gönderilir, başka kimseye değil. Geri gelen bir taslaktır: kaydetmeden önce kontrol et."
+      },
+      "sources": {
+        "title": "Bir kayıt nereden geldi",
+        "summary": "Her işlem kendisini kimin yazdığını hatırlar.",
+        "body": "Elle yazılmış bir kayıtla bankanın yazdığı bir kayıt aynı güveni hak etmez, bu yüzden her biri kökenini taşır.\n\n---\n\n## Kökenler\n\n- **Elle** — sen yazdın.\n- **Ses** — widget'a ya da asistana söylendi.\n- **Asistan** — asistan önerdi, sen kabul ettin.\n- **Fiş** — bir fiş fotoğrafından okundu.\n- **Bildirim** — telefonuna gelen bir banka bildiriminden oluşturuldu.\n- **Banka eşitleme** — bağladığın bir bankadan çekildi.\n- **İçe aktarma** — başka bir uygulamadan getirildi.\n- **Zamanlama** — tekrarlayan bir kural tarafından oluşturuldu.\n\n## Nerede görünür\n\nBir işlemi aç, köken ayrıntılar listesinde durur. Bağlı bir bankadan çekilen bir kayıt bunun yerine o bağlantının adını ve geldiği anı gösterir. Köken sonradan hiç değişmez: bir banka kaydını düzenlemek ya da içine fiş taramak onu olduğu gibi bırakır.\n\n---\n\n> Bağlı bir bankadan gelen kayıt, **Ayarlar › İşlemler › Gelen işlemler** içinde **Bağlı bankalardan — taslak olarak** kapatılmadıkça taslak olarak gelir. Taslak kabul etmen, düzenlemen ya da atman içindir ve sen karar verene kadar raporların dışında kalır."
       }
     },
     "accounts": {
@@ -942,6 +917,11 @@
       }
     },
     "data": {
+      "backups": {
+        "title": "Yedekleri yönetmek",
+        "summary": "Kopyalar nerede durur, kaçı saklanır ve biri nasıl geri gelir.",
+        "body": "Yedek, uygulamanın telefondan uzun yaşaması gereken tek parçasıdır; bu yüzden nerede durduğunu bilmeye değer.\n\n---\n\n## Nerede dururlar\n\nHer yedek, uygulamanın kendi depolamasında bir klasördür: defter ve yanında fiş fotoğrafları. Uygulamayı kaldırmak o depolamayı, yedeklerle birlikte siler.\n\nEn yeni yirmi tanesi saklanır. Yirmi birincisini yapmak en eskisini kaldırır.\n\n## Sana ait bir klasör\n\nListenin altındaki **Kopyalar için klasör seç**'e bas; her yeni yedek oraya da yazılır. O klasör uygulamanın dışındadır, bu yüzden içindeki kopyalar kaldırmadan sağ çıkar. **Klasörü unut** bunu durdurur.\n\n## Bir takvime göre\n\n**İçe ve dışa aktar** altında **Otomatik kopya**, her şu kadar saatte, günde ya da haftada bir kopya alır. Android bunu arka planda kendi seçtiği anda çalıştırır, bu yüzden tam zaman kayar.\n\n## Birini geri getirmek\n\n- Listedeki bir yedeğin yanındaki **Bundan geri yükle**, uygulamadaki her şeyi onunla değiştirir, fotoğraflar dahil.\n- Listenin altındaki **Bir yedekten geri yükle**, herhangi bir yerden bir dosya alır: bir `.osb` defteri, fişlerden oluşan bir `photos.zip` ya da ikisinden biri `.enc` olarak mühürlenmiş. Defter her şeyi değiştirir; fotoğraf arşivi yalnızca fotoğrafları geri koyar.\n\n## Her şeyi silmek\n\n**İçe ve dışa aktar**'ın sonundaki **Tüm verileri sil**, defteri boşaltır, uygulama kilidini ve kaydettiğin anahtarları temizler.\n\n> Geri yükleme ve silme geri alınamaz; ikisi de başlamadan önce sorar."
+      },
       "import": {
         "title": "Başka bir uygulamanın verilerini içeri aktarma",
         "summary": "Herhangi bir şey yazılmadan önce sizin tarafınızdan eşleştirilen bir Bluecoins yedeği.",
@@ -950,41 +930,29 @@
       "formats": {
         "title": "Her biçimin taşıdığı veriler",
         "summary": "Üç çıkış yolu ve her birinden geriye kalanlar.",
-        "body": "Uygulama üç tür dosya yazar ve bunların her biri farklı bir amaç için uygundur.\n\n---\n\n## .osb — tüm defter\n\nKendine ait bir adı olan düz bir SQLite veritabanı. Her şey içindedir: hesaplar, kategoriler, bütçeler, kurallar, ekler ve her işlem. Yedekleme budur ve uygulamayı tam olarak olduğu duruma geri getiren şey de budur.\n\nBu uzantı, telefonun dosyayı başka bir şeyle açmaması için vardır. İçeriğinde tescilli hiçbir şey yoktur.\n\n## JSON — metin olarak defter\n\nBaşka bir araca taşımak veya bir dönüştürücü yazmak için okunabilir bir yapıda her varlık. Uygulamayı değil, veriyi taşır: ayarlar, ekler ve ekranlarınızın düzeni burada yer almaz.\n\n## CSV — işlem tablosu\n\nBir e-tablo için işlem başına bir satır. Tarih, tür, tutar, para birimi, hesap, kategori, alacaklı, not. Hesaplar ve kategoriler bağlantı değil, içlerinde isimlerdir, bu nedenle bir CSV yedekten ziyade bir rapordur.\n\n---\n\n> Bir `.osb` dosyasını geri yüklemek telefondakinin yerini alır. JSON içe aktarmak ise üzerine ekleme yapar."
+        "body": "Uygulama üç tür dosya yazar ve her biri ayrı bir işe yarar.\n\n---\n\n## .osb — defterin tamamı\n\nKendine ait bir adı olan düz bir SQLite veritabanı. Hesaplar, kategoriler, bütçeler, kurallar ve her işlem içindedir; onu geri yüklemek uygulamayı tam bıraktığı yere döndürür.\n\nUygulamanın yaptığı bir yedek iki dosyalık bir klasördür: bu veritabanı olan `ledger.osb` ve işlemlerine eklenmiş fiş fotoğrafları olan `photos.zip`. Dışa aktar altındaki **Yedek (.osb)** yalnızca defteri, fotoğraflar olmadan kaydeder.\n\nUzantı, telefon onu başka bir şeyle açmasın diye vardır. İçeriğinde tescilli hiçbir şey yoktur.\n\n## JSON — metin olarak defter\n\nHer varlık okunabilir bir yapıda; başka bir araca taşımak ya da bir dönüştürücü yazmak için. Uygulamayı değil veriyi taşır: ayarlar, ekler ve ekranlarının düzeni içinde yoktur. Uygulama JSON yazar ama geri okumaz.\n\n## CSV — işlemler tablosu\n\nHer işlem için bir satır, bir hesap tablosu için. Tarih, tür, tutar, para birimi, hesap, kategori, ürünler, not ve ücret. Hesaplar ve kategoriler içinde bağlantı değil ad olarak durur, bu yüzden CSV bir yedek değil bir rapordur.\n\n---\n\n> Bir `.osb` geri yüklemek telefondakinin yerine geçer. Hiçbir şey birleştirilmez."
       },
       "sealed": {
         "title": "Şifrelenmiş yedekler",
         "summary": "Bulan kişinin işine yarayamayacak bir kopya.",
-        "body": "Yedekleme, kaydettiğiniz her şeyin tam bir kopyasıdır. Telefonda, bulut klasöründe, kendi kendinizle yaptığınız sohbette — o bir dosyadır ve dosyalar dolaşır.\n\n---\n\n## Şifreleme ne yapar?\n\nKopya, uygulama dışına çıkmadan önce seçtiğiniz bir parola ile şifrelenir. O parola olmadan dosya yalnızca baytlardan ibarettir. Parola olduğunda ise uygulama onu tam olarak olduğu gibi okur.\n\n## Kendi parolası\n\nYedekleme parolası uygulamanın PIN kodu değildir. PIN cebinizdeki telefonu korur, bunun için altı hane yeterlidir ve şüphelendiğiniz anda değiştirilebilir. Buluttaki bir dosya kopyalanabilir ve birisi dilediği süre boyunca saldırıya uğrayabilir, bu nedenle gerçek bir parola gerekir.\n\n## Onunla ne yapılmalı?\n\nTelefonun dışındaki bir yere not edin. Kurtarma seçeneği yoktur: uygulama parolası olmadan şifrelenmiş bir kopyayı açamaz, başkası da açamaz. Bütün amaç da budur.\n\n> Otomatik kopyalar da şifrelenebilir. Parolayı bir kez ayarlayın, uygulamanın bundan sonra yaptığı her kopya bu parolayla şifrelenir."
-      }
-    },
-    "cloud": {
-      "what": {
-        "title": "Ne yüklenir?",
-        "summary": "İstediğinizde tek bir dosya, başka bir şey değil.",
-        "body": "Bir bulut hizmetini bağlamak tek bir şey yapar: uygulamaya içine yedek koyacağı bir klasör sağlar.\n\n---\n\n## Ne yüklenir?\n\nEn yeni yedek dosyası ve yalnızca siz yedekleme yaptığınızda — elinizle veya belirlediğiniz sıklıkta. Bu, uygulamanın telefona yazdığı dosyanın aynısıdır.\n\n## Asla ne yüklenmez?\n\n- İşlemleriniz, işlem olarak. Hiçbir şey satır satır hiçbir yere senkronize edilmez.\n- Anahtarlarınız ve banka token'larınız. Bunlar telefonun güvenli depolama alanında yaşar ve yedeğin parçası değildir.\n- Bir hizmet bağlamadıysanız hiçbir şey.\n\n## Nereye gider?\n\nHesabınızın içindeki uygulamanın kendi klasörüne. Uygulama oraya koyduğunu görür ve başka hiçbir şeyi göremez; dosyalarınızın geri kalanı üzerinde izni yoktur.\n\n> Yüklemeleri açmadan önce yedekleri şifreleyin. Bir bulut hesabı başkasının eline geçmekten bir parola uzaktadır ve şifrelenmiş bir dosyanın onlar için hiçbir değeri yoktur."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Üç servis, tek arayüz, aralarındaki tek fark.",
-        "body": "Üçü de aynı işi yapar ve aynı şekilde bağlanır: oturum açarsınız, uygulama bir klasör alır ve yedeklemeler oraya gider.\n\n---\n\n## Her birinin sizden istedikleri\n\n- **Dropbox** — bir oturum açma ve bir klasör. Kaydolacak bir şey yok, yapılandırılacak bir şey yok.\n- **Google Drive** — bir Google oturumu ve uygulamanın kendi klasörüyle sınırlı erişim.\n- **OneDrive** — aynı koşullarda bir Microsoft oturumu.\n\n## Bağlantıyı kesme\n\nBağlantıyı kesmek, bağlantıyı unutur ve yüklemeleri durdurur. Zaten yüklenmiş dosyalar olduğu yerde kalır; uygulama artık erişemediği bir şeyi silemez ve istenmeden silmez.\n\n## Başka birini ekleme\n\nBir servis, tek bir arayüzü uygulayan tek bir dosyadır. Uygulamada hiç kimse aralarındaki farkı bilmez, bu yüzden üçüncüsü yeniden yazılmak yerine bir öğleden sonrayı almıştır.\n\n> Aynı anda yalnızca bir servis bağlanır. Başka birinin seçilmesi, ilkini değiştirir."
-      },
-      "auto": {
-        "title": "Otomatik yüklemeler",
-        "summary": "Ne zaman çalıştıkları ve çalışamadıklarında ne olduğu.",
-        "body": "Otomatik yükleme, sorulmadan her yeni yedeği bağlı servise gönderir.\n\n---\n\n## Ne zaman çalışır\n\nBir yedekleme yapıldıktan sonra — belirlediğiniz sıklıkta veya elle. Ayrı bir yükleme takvimi yoktur: bir kopya oluşturulur ve bu kopya yüklenir.\n\n## Çalışamadığında\n\nYükleme atlanır ve uygulama bunu belirtir. Klasörde yarım dosya bırakılmaz ve telefondaki kopya bundan etkilenmez. Sonraki yedekleme tekrar dener.\n\nOlası nedenler:\n\n1. Bağlantı yok.\n2. Servis bağlantısı kesilmiş veya izni geri alınmış.\n3. Anahtarlar kilitli ve mühürlü bir kopya yazılamıyor.\n\n## Kontrol etme\n\nBulut ekranı son yüklemenin ne zaman gerçekleştiğini gösterir. Bu tarih son yedeklemeden eskiyse, yükleme gerçekleşmemiştir.\n\n> Mobil veride, önce bir yedekleme yapılmadan asla arka planda yükleme gerçekleşmez — kopyanın kendisi dışında arka plan trafiği yoktur."
+        "body": "Yedek, şimdiye kadar kaydettiğin her şeyin eksiksiz bir kopyasıdır. Bir telefonda, bir bulut klasöründe, kendinle bir sohbette — bir dosyadır ve dosyalar dolaşır.\n\n---\n\n## Mühürlemenin yaptığı\n\nMühürlü bir yedek, yazılırken seçtiğin bir parolayla şifrelenir. İki dosyası da mühürlenir: defter `ledger.osb.enc`, fotoğraf arşivi `photos.zip.enc` olur. Parola olmadan bunlar baytlardır. Parolayla uygulama onları olduğu gibi geri okur.\n\n## Kendi parolası\n\nYedek parolası uygulamanın PIN'i değildir. PIN cebindeki bir telefonu korur, bunun için altı hane yeter ve şüphelendiğin anda değiştirilebilir. Buluttaki bir dosya kopyalanıp birinin istediği kadar saldırısına uğrayabilir, gerçek bir parola ister.\n\n## Onunla ne yapmalı\n\nTelefon olmayan bir yere yaz. Kurtarma yoktur: uygulama mühürlü bir kopyayı parola olmadan açamaz, başka kimse de açamaz. Bütün mesele budur.\n\n> Parola belirlendikten sonra otomatik kopyalar da mühürlenir. Dışa aktar'dan kaydedilen **Yedek (.osb)** mühürlenmez: o çıplak defterdir."
       }
     },
     "security": {
       "lock": {
         "title": "Kilit ve anahtarların bulunduğu yer",
         "summary": "PIN'in neyi koruduğu ve anahtarları neyin koruduğu.",
-        "body": "İki farklı şey, iki farklı şekilde korunur.\n\n---\n\n## Uygulama kilidi\n\nUygulama açıldığında sorulan bir PIN veya telefonun kendi biyometrik doğrulaması. Kilidi açık telefonunuzu tutan kişinin defterinizi okumasını engeller. Bu bir şifreleme değildir: veritabanı her iki durumda da telefondadır.\n\n## Anahtarlar\n\nAPI anahtarları ve banka token'ları veritabanında değildir. Modern Android'de donanım tabanlı olan telefonun güvenli depolama alanında tutulurlar ve yalnızca kullanıldıkları anda okunurlar.\n\nKasa kilitli olduğunda, asistan ve bankalar başka bir şekilde hata vermek yerine bunu açıkça belirtir.\n\n## Ne açılmalı\n\n- Başkası telefonunuzu eline alıyorsa bir kilit.\n- Telefondan bir kopya çıkacaksa mühürlü yedeklemeler.\n- Telefonu evinizin dışında taşıyorsanız her ikisi.\n\n> Kilit, bir widget form açmadan önce de zorunlu kılınabilir; böylece kilitli bir telefon ana ekrandan işlem eklemez."
+        "body": "İki farklı şey, iki farklı şekilde korunur.\n\n---\n\n## Uygulama kilidi\n\nUygulama açıldığında sorulan bir PIN veya telefonun kendi biyometrik doğrulaması. Kilidi açık telefonunuzu tutan kişinin defterinizi okumasını engeller. Bu bir şifreleme değildir: veritabanı her iki durumda da telefondadır.\n\n## Anahtarlar\n\nAPI anahtarları ve banka token'ları veritabanında değildir. Modern Android'de donanım tabanlı olan telefonun güvenli depolama alanında tutulurlar ve yalnızca kullanıldıkları anda okunurlar.\n\n## Ne açılmalı\n\n- Başkası telefonunuzu eline alıyorsa bir kilit.\n- Telefondan bir kopya çıkacaksa mühürlü yedeklemeler.\n- Telefonu evinizin dışında taşıyorsanız her ikisi.\n\n> Kilit, bir widget form açmadan önce de zorunlu kılınabilir; böylece kilitli bir telefon ana ekrandan işlem eklemez."
       },
       "apk": {
         "title": "Derlemenin açığa çıkardığı şeyler",
         "summary": "Varsayım değil, gönderilen dosya üzerinden ölçülmüştür.",
         "body": "Bir APK dosyası aslında bir zip arşividir. Ona sahip olan herkes dosyayı açabilir, kaynaklarını okuyabilir ve kodunu ayrıştırabilir. Dolayısıyla soru okunup okunamayacağı değil, orada ne bulunduğudur.\n\n---\n\n## İçinde ne yok\n\n- API anahtarı yok. Ne sizin ne geliştiricinin — sunucu yok, hesap yok ve faturalandırılacak hiçbir şey yok.\n- Token, şifre veya kurtarma ifadesi yok.\n- Defter yok. Verileriniz yazıldığı telefondan asla dışarı çıkmaz.\n\n## İçinde ne var\n\nKod, desteklenen tüm dillerdeki arayüz metinleri ve simgeler. Zaten bunların hepsi GitHub'da mevcut.\n\n## Neden bu şekilde tasarlandı\n\nÇünkü alternatif, `strings.xml` içinde herkesin bir `grep` komutuyla bulabileceği bir anahtar ve sizin adınıza gelen bir faturadır. Sizin yapıştırdığınız anahtar, yalnızca telefonunuzun sahip olduğu anahtardır.\n\n> Sürüm derlemesi küçültülmüş ve temizlenmiştir; bu da okunmasını imkansız olmasa da sıkıcı hale getirir. Gizliliğin sağladığı şeyin dürüst tanımı budur."
+      },
+      "diagnostics": {
+        "title": "Tanılama göndermek",
+        "summary": "Uygulamanın ne yaptığının kaydı, asla ne harcadığının değil.",
+        "body": "Bir şey ters gittiğinde — duran bir eşitleme, reddeden bir içe aktarma — uygulama bunu sonradan açıklayabilecek kısa bir kayıt tutar. Sen kendin gönderene kadar telefonda kalır.\n\n---\n\n## Göndermek\n\n**Hakkında**'yı aç ve **Tanılama**'yı bul. İki düğme var:\n\n- **E-postayla gönder** — posta uygulamanı dosya ekli ve alıcısı boş olarak açar. Posta uygulaması yoksa paylaşım sayfası açılır.\n- **Klasöre kaydet** — dosyayı kopyalar için seçtiğin klasöre yazar ya da bir klasör seçmeni ister.\n\n## Kayıtta ne var\n\n- En üstte: uygulama sürümü ve derlemesi, Android sürümü ve telefon modeli.\n- Uygulamanın ne yaptığı ve ne zaman: bir arka plan çalışması başladı, bir banka eşitlemesi birkaç satır yazdı, bir içe aktarma başarısız oldu.\n- Sayılar, süreler ve hataların adları.\n\n## Kayıtta asla ne olmaz\n\n- Tutarlar, bakiyeler, notlar, alıcılar ya da hesaplarının, kategorilerinin ve etiketlerinin adları.\n- Bildirimlerin metni ve asistana sorduğun şeyler.\n- Jetonlar, anahtarlar ve parolalar.\n\nUzun rakam dizileri, IBAN'lar, jetona benzeyen dizgiler ve e-posta adresleri, ikinci bir önlem olarak bir satır yazılmadan önce maskelenir.\n\n---\n\n> Hiçbir şey otomatik gönderilmez. Kayıt telefonda iki küçük dosyayı asla aşmaz ve yalnızca o düğmelerden birine bastığında dışarı çıkar."
       },
       "widgets": {
         "title": "Widget'lar ve kilit",
@@ -996,12 +964,12 @@
       "setting": {
         "title": "Sınır koymak",
         "summary": "Bir kategori, bir tutar ve her şeyin ne sıklıkla yeniden başladığı.",
-        "body": "Bütçe, tek bir kategoriye konan sınırdır. Bir tutarı, o tutarın para birimini ve bir dönemi taşır: haftalık, aylık, üç aylık ya da yıllık.\n\n---\n\n## Dönem ne demek\n\nDönem, başlangıcını sizin seçtiğiniz bir zaman aralığı değil, bir ritimdir. Aylık bütçe her ayın birinde yeniden başlar, haftalık olan her haftanın başında. Dönüşten önce harcanan, ait olduğu dönemde kalır.\n\n## Tek kategori ya da bütün bir dal\n\nÜst kategoriye konan sınır, altındaki her şeyi sayar. Yemek'e koyun, kahve ile market alışverişi birlikte sayılsın. Kahve'ye de bir tane koyun, ikisi ayrı sayılır — dar sınır geniş olandan iki kez düşülmez.\n\n## Tek hesaba bağlamak\n\nBir bütçe tek bir hesapla sınırlanabilir. Belirtilmezse, para nereden gitmiş olursa olsun kategoriyi sayar.\n\n> Sınır bir ölçüdür, kural değil. Aşıldığında hiçbir şey engellenmez; sayı yalnızca döner ve size söyler."
+        "body": "Bütçe tek bir kategoriye konan bir sınırdır. Bir tutar, o tutarın para birimi ve bir dönem taşır — haftalık, aylık, üç aylık ya da yıllık.\n\n---\n\n## Dönem ne demek\n\nDönem, başlangıcını seçtiğin bir süre değil, bir ritimdir. Aylık bütçe her ayın birinde, haftalık bütçe her haftanın başında yeniden başlar. Dönüşten önce harcanan, ait olduğu dönemle geride kalır.\n\n## Tam olarak tek kategori\n\nBir sınır yalnızca konduğu kategoriyi sayar, altındakileri değil. Yiyecek üzerindeki bir bütçe yalnızca doğrudan Yiyecek altına yazılanı tutar; Kahve altına yazılan kahve kendi bütçesini ister.\n\n## Bütçeyi tek hesaba bağlamak\n\nBütçe tek bir hesapla sınırlanabilir. Belirtilmezse, para nereden gelirse gelsin kategoriyi sayar.\n\n> Sınır bir ölçüdür, kural değil. Aşıldığında hiçbir şey engellenmez; rakam sadece döner ve sana söyler."
       },
       "counting": {
         "title": "Ona ne sayılır",
-        "summary": "Kategorideki kabul edilmiş harcamalar, bütçenin para birimine çevrilerek.",
-        "body": "Bütçe, içinde bulunulan dönemde kendi kategorisinde gerçekten harcananı sayar.\n\n---\n\n## Sayılanlar\n\n- Kategorideki ya da altındaki herhangi bir kategorideki harcamalar.\n- Yalnızca kabul edilmiş işlemler. Taslak, siz kabul edene dek bekler; iptal edilen ise hiç ulaşmaz.\n- Yalnızca istatistiklere dahil edilmek üzere işaretlenmiş işlemler. Kenara ayırdığınız şey burada da kenarda kalır.\n\n## Sayılmayanlar\n\n- Gelirler, hangi kategoriyi taşırlarsa taşısınlar.\n- Kendi hesaplarınız arasındaki aktarımlar — parayı taşımak onu harcamak değildir.\n- Bakiye düzeltmesi, istatistiklerde sayılmasına izin vermediyseniz.\n\n## Para birimleri\n\nBaşka para birimindeki bir işlem, bugünün değil, işlemin kendisinde tutulan kurla çevrilir. Bütçenin geçmiş bir hafta için gösterdiği şey kurlar oynadıkça kaymaz.\n\n> Sınırın aşılması, negatif bir kalan olarak değil, aşıldığı tutar olarak gösterilir — soru genellikle ne kadar üstünde olduğudur, sıfırdan ne kadar uzakta olduğu değil."
+        "summary": "O tek kategorideki kabul edilmiş giderler, geri gelen düşülerek.",
+        "body": "Bütçe, mevcut dönemde kategorisinde gerçekten harcananı sayar.\n\n---\n\n## Ne sayılır\n\n- Doğrudan o kategorideki giderler. Altındaki bir kategori dahil değildir: Yiyecek üzerindeki bütçe Market altına yazılanı görmez.\n- Kategorideki iadeler. Artı işaretiyle yazılmış bir gider — geri gelen para — tutarını harcanandan düşer.\n- Yalnızca kabul edilmiş işlemler. Taslak, sen kabul edene kadar bekler; iptal edilmiş olan hiç gelmez.\n\n## Ne sayılmaz\n\n- Hangi kategoride olursa olsun gelir.\n- Kendi hesapların arasındaki transferler — parayı taşımak onu harcamak değildir.\n- Bakiye düzeltmeleri.\n\n## Gidenden fazlası geri geldiğinde\n\nİadelerin harcamayı aştığı bir dönem hiç harcanmamış sayılır. Bütçe sınırının tamamını kalan olarak gösterir, asla fazlasını değil, ve hiçbir uyarı verilmez.\n\n## Para birimleri\n\nBaşka para birimindeki bir işlem, bugünün kuruyla değil, işlemin kendisinde tutulan kurla çevrilir. Bütçenin geçmiş bir hafta için gösterdiği, kurlar oynadıkça kaymaz.\n\n> Sınırın aşılması negatif bir kalan olarak değil, aşılan miktar olarak gösterilir — asıl soru genellikle sıfırdan ne kadar uzak değil, ne kadar aşıldığıdır."
       }
     },
     "reports": {
@@ -1014,13 +982,18 @@
         "title": "Raporların dışarıda bıraktıkları",
         "summary": "Transferler ve sayılmamasını söylediğiniz her şey.",
         "body": "Bir rapor kuralları olan bir toplamdır ve kurallar toplamdan daha önemlidir.\n\n---\n\n## Transferler asla hesaba katılmaz\n\nNakit paradan bir karta para taşımak harcama değildir. Bunu hesaba katmak, para taşıdığınız bir ayı harcama yapmışsınız gibi gösterir. Bir transferin her iki yarısı da her iki toplamdan hariç tutulur.\n\n## Hesaba katılmayan hesaplar toplamın dışındadır\n\nTürü hesaba katılmayan grupta yer alan bir hesap takip edilir ancak net servetinize veya harcanabilir paranıza eklenmez. Bunun dışında hiçbir şeyi değişmez.\n\n## Gelir ve giderin buradaki anlamı\n\nTutarın işareti ve başka hiçbir şey. İade bir gelirdir çünkü para gelmiştir; negatif bir gelir kategorisine gerek yoktur ve böyle bir kategori yoktur.\n\n## Dönüştürülür ve ardından eklenir\n\nDiğer para birimlerindeki tutarlar, her işlemin içine yazılan kur ile ana para birimine dönüştürülür ve ancak o zaman toplanır. Bu yüzden bugünün kuru değiştiğinde geçen yılın raporu değişmez.\n\n> Dönemde işlemi olmayan bir kategori görünmez. Boş bir dilim bilgi değildir."
+      },
+      "tabs": {
+        "title": "Dokuz rapor",
+        "summary": "Tek dönem, ona bakmanın dokuz yolu.",
+        "body": "Soldaki şerit her raporu tutar. Hepsi en üstte bir kez seçilen aynı dönemi okur.\n\n---\n\n## Her biri neyi cevaplar\n\n- **Genel bakış** — dönemin neye mal olduğu ve bir öncekiyle nasıl karşılaştırıldığı.\n- **Kategoriler** — paranın nereye gittiği; dokunup yalnızca önemsediğin kategorileri bırakabileceğin bir çubuk olarak.\n- **Ürünler** — ne aldığın, satır satır; ne sıklıkla ve ne kadar olduğunu sayarak.\n- **Listeler** — aynı alışverişler bütün olarak; tekrarlanan bir sepet tek bir şey olarak görünür.\n- **Etiketler** — her etiketin sana maliyeti.\n- **Bütçeler** — her bütçe, dönemde gerçekte harcananla karşılaştırmalı.\n- **Akış** — gelir ve harcama, dönem dönem.\n- **Varlık** — sahip olduklarının zaman içindeki değeri.\n- **Ücretler** — bankaların ve borsaların üstüne aldıkları; hesaba ve işlem türüne göre.\n\n## Düzenlemek\n\n**Görünüm › Rapor panelleri**, şeritte hangi raporların ve hangi sırayla duracağına karar verir; en az biri her zaman kalır. Şeridin herhangi bir yerinde kısa bir yukarı ya da aşağı kaydırma sonraki rapora geçer.\n\n## Bir rakamın arkasındaki işlemlere ulaşmak\n\nHer satır, çubuk ve dilim dokunulabilir. Birine dokunmak, işlem listesini tam olarak o rakamı oluşturanlara göre filtrelenmiş açar.\n\n---\n\n> Ürünler ve Listeler yazdığın kalemlerden oluşur. Listesi olmayan bir işlem toplamlarda sayılır ama bu ikisinde gösterecek bir şeyi yoktur."
       }
     },
     "rhythm": {
       "recurring": {
         "title": "Düzenli ödemeler",
         "summary": "Nelerin oluşturulduğu, ne zaman ve sizi neyin beklediği.",
-        "body": "Kira, abonelik, maaş — belirli bir takvime göre hareket eden para bir kez yazılabilir ve tekrarlanabilir.\n\n---\n\n## Yinelenen bir işlemin içerikleri\n\nEksiksiz bir işlem — tutar, hesap, kategori, alacaklı, not — ve seçtiğiniz bir tarihten itibaren günlük, haftalık, aylık veya yıllık bir düzen.\n\n## Ne zaman çalışır\n\nUygulama her açılışta kontrol eder ve kapalıyken arka plan görevi kontrol eder. Son kontrolden bu yana vadesi gelen her çalışma oluşturulur, böylece bir hafta boyunca kapalı kalmış bir telefon girişleri kaybetmek yerine arayı kapatır.\n\n## Hatırlatıcılar\n\nBir hatırlatıcı, çalışmadan önce on iki saat kadar erken gelebilir, böylece elden yapmanız gereken bir ödeme ertesi gün hatırlanmaz.\n\n## Durdurma\n\nYinelenen bir işlem duraklatılabilir veya silinebilir ve bunların hiçbiri önceden oluşturduğu işlemlere dokunmaz. Artık onlar sıradan satırlardır.\n\n> Hiçbir şey tahmin edilmez. Yinelenen bir işlem, içine yazdığınız şeyi tam olarak vadesi geldiği tarihte oluşturur ve asla kendi başına bir tutarı ayarlamaz."
+        "body": "Kira, abonelik, maaş — belirli bir takvime göre hareket eden para bir kez yazılabilir ve tekrarlanabilir.\n\n---\n\n## Yinelenen bir işlemin içerikleri\n\nEksiksiz bir işlem — tutar, hesap, kategori, alacaklı, not — ve seçtiğiniz bir tarihten itibaren günlük, haftalık, aylık veya yıllık bir düzen.\n\n## Ne zaman çalışır\n\nUygulama her açılışta kontrol eder ve kapalıyken arka plan görevi kontrol eder. Son kontrolden bu yana vadesi gelen her çalışma oluşturulur, böylece bir hafta boyunca kapalı kalmış bir telefon girişleri kaybetmek yerine arayı kapatır.\n\n## Hatırlatıcılar\n\nEl ile girdiğiniz her tekrarlayan ödemenin kendi hatırlatıcısı vardır: varsayılan olarak vadeden bir gün önce, saat 12:00’de. Düzenleyicisinde kaç gün önce ve saat kaçta olacağını seçebilir ya da hatırlatıcıyı kapatabilirsiniz. Otomatik kaydedilen bir ödemenin hatırlatıcıya ihtiyacı yoktur ve hatırlatıcı almaz.\n\n## Durdurma\n\nYinelenen bir işlem duraklatılabilir veya silinebilir ve bunların hiçbiri önceden oluşturduğu işlemlere dokunmaz. Artık onlar sıradan satırlardır.\n\n> Hiçbir şey tahmin edilmez. Yinelenen bir işlem, içine yazdığınız şeyi tam olarak vadesi geldiği tarihte oluşturur ve asla kendi başına bir tutarı ayarlamaz."
       },
       "widget": {
         "title": "Widget ve besteci",
@@ -1032,7 +1005,7 @@
       "writing": {
         "title": "İşlem nasıl yazılır",
         "summary": "Artı düğmesi, dört alan, gerisi gerekirse.",
-        "body": "İşlem listesinin altındaki **artı** formu açar. Zorunlu olan tek şey tutardır.\n\n---\n\n## Önemli olan dört alan\n\n1. **Tutar.** Klavye bir hesap makinesidir: `12+8`, `340/2`, `(50+30)*0.9` yaz, sonuçta sayıya oturur. İşareti alanın içindeki **−/+** düğmesi verir, yazılan eksi değil.\n2. **Tür.** Gider, gelir ya da transfer, üstte. Transfer ikinci hesabı sorar; para birimleri farklıysa gerçekte ne kadar geldiğini de.\n3. **Hesap.** Paranın çıktığı yer. En son kullandığında kalır.\n4. **Kategori.** Neydi bu. Raporlar yalnızca buna dayanır.\n\n## Gerekince elinin altında olanlar\n\n- **Kalem** — ne aldığın, kendi sözlerinle. Daha önce kullandığın birini yaz, formun geri kalanı geçen seferki gibi dolar.\n- **Alıcı** — kime ödendiği.\n- **Etiketler** — sonra süzmek isteyeceğin her şey.\n- **Bir fotoğraf** — ataç fişi ekler.\n- **Bölme** — tutarı parçalara ayırır; her parçanın kendi kategorisi ve hesabı olur.\n\n## Daha hızlı girişler\n\nAna ekrandaki widget aynı formu açar. Formun altında mikrofonlu bir alan var: *kahve 45 kartla* de ya da yaz, asistan alanları doldursun, sen kontrol et.\n\n> İşlemi düzenlemek aynı ekrandır. Yazdığın hiçbir şey, yeniden açtığın için kaybolmaz."
+        "body": "İşlem listesinin altındaki **artı** formu açar. Zorunlu olan tek şey tutardır.\n\n---\n\n## Önemli olan dört alan\n\n1. **Tutar.** Klavye bir hesap makinesidir: `12+8`, `340/2`, `(50+30)*0.9` yaz, sonuçta sayıya oturur. İşareti alanın içindeki **−/+** düğmesi verir, yazılan eksi değil.\n2. **Tür.** Gider, gelir ya da transfer, üstte. Transfer ikinci hesabı sorar; para birimleri farklıysa gerçekte ne kadar geldiğini de.\n3. **Hesap.** Paranın çıktığı yer. En son kullandığında kalır.\n4. **Kategori.** Neydi bu. Raporlar yalnızca buna dayanır.\n\n## Gerekince elinin altında olanlar\n\n- **Kalem** — ne aldığın, kendi sözlerinle. İki harften sonra daha önce yazdığın ve eşleşen her kalem önerilir. Birini seçmek, türü ve işareti son seferdeki gibi ayarlar; tutar ve para birimi de o seferden gelir, hesap ve kategori ise onunla en sık kullandıklarındır. Bunlardan hangilerinin kopyalanacağına **Ayarlar › İşlemler › Bir kalem seçilince doldur** karar verir.\n- **Alıcı** — kime ödendiği.\n- **Etiketler** — sonradan filtrelemek isteyeceğin her şey.\n- **Fotoğraf** — ataş simgesi bir fiş ekler.\n- **Bölme** — tutarı her biri kendi kategorisi ve hesabı olan parçalara ayırır.\n\n## Neler doldurulur\n\n**Ayarlar › İşlemler › Bir kalem seçilince doldur** içindeki anahtarlar iki yerde geçerlidir: önerilerden bir ürün seçtiğinde ve **Son işlemden başla** açıkken yeni form son işlemle dolu açıldığında. Her anahtar bir alana karşılık gelir; anahtarı kapalı olan alan olduğu gibi kalır.\n\nAsistan bunlardan yalnızca ikisini, hesabı ve kategoriyi dikkate alır, o da yalnızca **Son işlemden başla** de açıksa: sözlerinden çıkaramadığını son işlemden alır. Etiketleri ve gerisini asistan bu yolla hiç doldurmaz.\n\n## Daha hızlı yollar\n\nAna ekrandaki widget aynı formu açar. Formun altında mikrofonlu bir giriş alanı var: *kartla kahve 45* de ya da yaz, asistan alanları senin kontrolün için doldursun.\n\n> Bir işlemi düzenlemek aynı ekrandır. Yeniden açmakla yazdığın hiçbir şey kaybolmaz."
       },
       "accounts": {
         "title": "Hesap nasıl eklenir",
@@ -1045,23 +1018,28 @@
         "body": "Raporların kurulduğu tek şey kategorilerdir; on dakikayı hak ederler.\n\n---\n\n## Ağaç, liste değil\n\nBir kategori bir başkasının altında durabilir: *Yemek › Market*, *Yemek › Restoran*. Rapor hem ebeveyni hem çocuğu okur; yemeğe tek sayı olarak da, parçalar hâlinde de bakabilirsin.\n\n## Gider mi, gelir mi\n\nHer kategori ikisinden biridir ve bu hiç değişmez. İade bir gelir kategorisi değildir: gider kategorisine geri dönen paradır ve bunu tutarın işareti söyler.\n\n## Listeyi kısa tutmak\n\nHiç süzmediğin bir kategori, her işlemde sana fazladan bir dokunuşa mal olur. Onla başla. Ancak rapordaki bir sayı, gerçekten sorduğun soru için fazla kaba kalıyorsa böl.\n\n## Simge ve renk\n\nİkisi de isteğe bağlı. İkisi de olmayan kategori kendi adından çizilir, her seferinde aynı renkte; liste yine de okunur kalır.\n\n> Kategoriyi silmek işlemlerini yerinde bırakır, kategorisiz. Hiçbir şey kaybolmaz; bir sonraki raporda sınıflandırılmamış olarak görünürler."
       },
       "tags": {
-        "title": "Etiketler, alıcılar ve kalemler",
-        "summary": "Sen yazdıkça kendi kendine dolan üç liste.",
-        "body": "Formun üç alanı kendi listesini tutar ve üçü de kullanıldıkça büyür.\n\n---\n\n## Alıcılar\n\nDükkân ya da kişi. Bir kez yazılır, sonra önerilir. **Payees** ekranı her birinin sana neye mal olduğunu gösterir ve birini her yerde bir anda yeniden adlandırır.\n\n## Etiketler\n\nKategorinin yanıtlamadığı her şey: bir tatil, bir tadilat, masrafı paylaştığın kişi. Bir işlem birkaçını taşır. **Tags** ekranı hangisinin ne sıklıkta kullanıldığını sayar, süzgeç de onları bulur.\n\n## Kalemler\n\nAslında ne aldığın. Daha önce kullandığın birini yaz, işlemin geri kalanı geçen seferden dolar — tutar, hesap, kategori ve alıcı. Kalemi yazmaya değmesinin sebebi bu.\n\n---\n\n> Üçünden hiçbiri zorunlu değil. Aynı türden dördüncü işlem altı yerine iki dokunuşa mal olsun diye varlar."
+        "title": "Ürünler ve etiketler",
+        "summary": "Sen yazarken kendi kendini dolduran iki liste.",
+        "body": "Formdaki iki alan kendi listelerini tutar ve ikisi de kullanıldıkça büyür.\n\n---\n\n## Ürünler\n\nNe aldığın. Daha önce kullandığın birini yazmaya başla, önerilir; seçtiğinde işlemin geri kalanı kendiliğinden dolar — tutar son seferden, hesap ve kategori ise onunla en sık kullandıklarından. Bir ürünü yazmaya değmesinin nedeni budur.\n\n**Ürünler** ekranı hepsini, her birinin ne sıklıkla alındığını gösterir ve birine olağan bir fiyat ve olağan bir kategori vermeni sağlar.\n\n## Etiketler\n\nKategorinin cevaplayamadığı her şey: bir tatil, bir tadilat, masrafları paylaştığın biri. Bir işlem birden çok etiket taşıyabilir ve her etiketin kendi rengi vardır. **Etiketler** ekranı her birinin ne sıklıkla kullanıldığını sayar, bir filtre de onları bulur.\n\n---\n\n> İkisi de zorunlu değil. Aynı türden dördüncü işlem altı dokunuş yerine iki dokunuşla bitsin diye varlar."
       },
       "appearance": {
         "title": "Görünüm nasıl ayarlanır",
         "summary": "Tema, vurgu, doygunluk, yüzey ve okunur kalan renkler.",
-        "body": "Görünümle ilgili her şey **Appearance** altındadır ve her değişiklik denetimlerin üstündeki önizlemede hemen görünür.\n\n---\n\n## Tema\n\nAçık, koyu ya da telefonun yaptığı. Üçü de baştan çizilmiştir: koyu, açığın üstüne konmuş bir filtre değildir.\n\n## Vurgu\n\nOn dört renk ya da tekerlekten kendi tonun. Vurgu düğmelere, işaretlere ve yüzeylerin alt tonuna karar verir.\n\n## Doygunluk ve yüzey\n\n- **Doygunluk** — canlı, olağan ya da kısık: renkler ne kadar yüksek sesle konuşuyor.\n- **Yüzey** — tonlu, vurgunun tonunu izler; tek renkli siyah ile griyi tutar ve rengi yalnızca bir anlamı olduğu yerde bırakır: tutarlar ve denetimler.\n\n## Renk görüşü\n\nDöteranopi, protanopi, tritanopi ve akromatopsi; gelir, gider ve transfer renklerini ayırt edilebilir kalan bir takımla değiştirir. Akromatopsi rengi yüzeylerden de kaldırır.\n\n## Yazı boyutu\n\nAndroid'in erişilebilirlik ayarını izler ya da burada ayrıca ayarlanır.\n\n> Alttaki sekmeler de ayarlanabilir: hangi beş ekranın orada duracağı senin seçimin."
+        "body": "Görünümle ilgili her şey **Görünüm** altında durur ve her değişiklik kontrollerin üstündeki önizlemede görünür.\n\n---\n\n## Tema\n\nAçık, koyu ya da telefon ne yapıyorsa o. Üçü de baştan sona çizilmiştir — koyu, açığın üstüne konmuş bir filtre değildir.\n\n## Vurgu rengi\n\nOn dört renk ya da çarktan kendi tonun. Vurgu rengi düğmeleri, işaretleri ve yüzeylerin tonunu belirler.\n\n## Doygunluk ve yüzey\n\n- **Doygunluk** — canlı, normal ya da sönük; renklerin ne kadar yüksek sesle konuştuğu.\n- **Yüzey** — tonlu olan vurgu rengini izler, tek renkli olan siyah ve griyi korur ve rengi yalnızca bir anlam taşıdığı yerde bırakır: tutarlarda ve kontrollerde.\n\n## Renk görme\n\nDöteranopi, protanopi, tritanopi ve akromatopsi; gelir, gider ve transfer renklerini birbirinden ayırt edilebilen bir takımla değiştirir. Akromatopsi yüzeylerden rengi tamamen kaldırır.\n\n## Yazı boyutu\n\nAndroid erişilebilirlik ayarlarındaki boyutu izler ya da burada ayrıca ayarlanır.\n\n## Tuttuğun ekranlar\n\nUygulama yalnızca **İşlemler** ile başlar. Tek ekran varken sekme şeridi yoktur ve ekranın adı düpedüz İşlemler'dir. **Sekmeler** altında takvim, bütçeler, raporlar ve tekrarlayan ödemeleri ekleyebilirsin — en çok beş ekran, sürükleyip koyduğun sırayla. İşlemler her zaman kalır. İki ya da daha fazla ekranla şerit belirir ve ekranın adı Panel olur.\n\n> Raporlar da burada düzenlenir: **Rapor panelleri**, şeritte hangilerinin ve hangi sırayla duracağına karar verir."
+      },
+      "sheets": {
+        "title": "Sayfalar ve onaylar",
+        "summary": "Açılır pencereler aşağıdan gelir, riskli bir adım bir kez sorar.",
+        "body": "Seçimler, seçiciler ve küçük formlar ekranı ele geçirmez. Alttan bir sayfa olarak yükselirler ve arkadaki ekran olduğu yerde kalır.\n\n---\n\n## Sayfalar\n\nBir sayfa alt kenardan yukarı kayar, tepesinde küçük bir tutamak vardır. Kapatmak için aşağı kaydır.\n\n## Onaylar\n\nGeri alınamayan her şey — silmek, bir yedeği geri yüklemek, verilerini silmek — bir kez sorar: **Bunu yapmak istediğinden emin misin?**, yanında **Vazgeç** ve **Onayla**. Vazgeçersen ya da sayfayı kaydırıp kapatırsan hiçbir şey olmaz.\n\n## Uygulama kilidi açıkken\n\n**Bir yedekten geri yükle** ve **Tüm verileri sil**, düz bir onay yerine PIN ister; böylece kilidi açık bırakılmış bir telefonu eline alan biri onu silemez.\n\n> Tek soru, tek kez. Onayladıktan sonra tıklanacak ikinci bir adım yoktur."
       },
       "security": {
         "title": "Nasıl kilitlenir",
-        "summary": "PIN, biyometri, anahtarlar için bir kasa ve mühürlü kopyalar.",
-        "body": "Güvenlik tek bir ekrandır ve dört ayrı şeyi taşır.\n\n---\n\n## Uygulama kilidi\n\nBir PIN ve istersen telefonun biyometrisi. Açılışta sorulur. Kilidi açık telefonunu elinde tutan kişinin defterini okumasını engeller.\n\n## Widget kilidi\n\nAna ekrandan işlem eklemek önce PIN isteyebilir. Uygulama kilidi yokken açılamaz: sorulacak bir şey olmazdı.\n\n## Kasa\n\nAPI anahtarları ve banka jetonları veritabanında değildir. Telefonun güvenli deposunda dururlar ve uygulama kilitli olduklarını açıkça söyler, başka türlü başarısız olmaz.\n\n## Mühürlü kopyalar\n\nPIN'den ayrı bir yedek parolası, her kopyayı uygulamadan çıkmadan önce şifreler. Cepteki telefon için altı hane yeter; buluttaki dosya gerçek bir parola ister.\n\n---\n\n> Ne hesap var ne sunucu. Buradaki hiçbir şey veriyi bizden korumaz, çünkü veri hiçbir zaman bizde olmaz: telefonu ve yazdığı dosyaları korur."
+        "summary": "PIN, biyometri, anahtarlar için güvenli depo ve mühürlü kopyalar.",
+        "body": "Güvenlik tek bir ekrandır ve dört ayrı şey barındırır.\n\n---\n\n## Uygulama kilidi\n\nBir PIN ve istersen telefonun kendi biyometrisi. Uygulama açılırken sorulur. Kilidi açık telefonunu elinde tutan kişinin defterini okumasını engeller.\n\n## Widget kilidi\n\nAna ekrandan işlem eklemek önce PIN isteyebilir. Uygulama kilidi olmadan açılamaz, çünkü sorulacak bir şey olmaz.\n\n## Anahtarlar\n\nAPI anahtarları ve banka jetonları veritabanında değildir. Telefonun güvenli depolamasında dururlar ve yalnızca kullanıldıkları anda okunurlar.\n\n## Mühürlü yedekler\n\nPIN'den ayrı, kendine ait bir yedek parolası, uygulamanın yaptığı her yedeği şifreler — klasörüne yazılan kopyalar da dahil. Cebindeki bir telefon için altı hane yeter; bulut klasöründeki bir dosya gerçek bir parola ister.\n\n---\n\n> Hesap yok, sunucu yok. Burada hiçbir şey veriyi bizden korumaz, çünkü o veri bizde hiç olmaz — bir telefonu ve onun yazdığı dosyaları korur."
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Yeni ürün",
     "edit": "Ürünü düzenle",
     "name": "Ad",
@@ -1080,7 +1058,8 @@
     "orderLeast": "En az kullanılan",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "En az bu kadar"
+    "atLeast": "En az bu kadar",
+    "sort": "Sıralama"
   },
   "recurring": {
     "new": "Yeni program",
@@ -1091,6 +1070,7 @@
     "interval": "Her",
     "autoPost": "Kendiliğinden kaydet",
     "autoPostHint": "İşlemi vade gününde sormadan yaz.",
+    "reminder": "Hatırlatıcı",
     "skip": "Sonrakini atla",
     "runNow": "Vadesi gelenleri çalıştır",
     "finished": "Bitti",
@@ -1107,32 +1087,6 @@
     "posted_one": "{{count}} işlem yazıldı",
     "posted_other": "{{count}} işlem yazıldı"
   },
-  "cloud": {
-    "connect": "Bağlan",
-    "backup": "Yedek",
-    "fieldToken": "Erişim belirteci",
-    "hintDropbox": "Dropbox App Console’da kendinize oluşturduğunuz bir belirteç. Yalnızca kendi klasörüne ulaşır.",
-    "hintDrive": "Kendin oluşturduğun bir erişim jetonu. Yalnızca Drive’ın bu uygulama için tuttuğu klasöre ulaşır.",
-    "services": "Nerede duracak",
-    "chooseService": "Bir hizmet seçin",
-    "linked": "{{name}} ile bağlı",
-    "notLinked": "Bağlı değil",
-    "uploadNow": "En yeni kopyayı yükle",
-    "uploading": "Yükleniyor…",
-    "uploaded": "{{name}} yüklendi",
-    "uploadNothing": "Henüz yüklenecek bir kopya yok",
-    "uploadOff": "Bağlı hizmet yok",
-    "autoUpload": "Her kopyayı yükle",
-    "autoUploadHint": "Her otomatik kopya alınır alınmaz yola çıkar.",
-    "lastUpload": "Son olarak {{when}}",
-    "neverUploaded": "Henüz hiçbir şey yüklenmedi",
-    "errorCredentials": "Hizmet bu bilgileri kabul etmedi",
-    "errorNetwork": "Hizmete ulaşılamadı",
-    "errorRateLimited": "Hizmet bir mola istiyor",
-    "errorMalformed": "Hizmet okunamayan bir şeyle yanıt verdi",
-    "errorUnsupported": "Bu hizmet bunu henüz yapamıyor",
-    "hintOnedrive": "Bir OneDrive erişim belirteci yapıştırın."
-  },
   "apiKeys": {
     "banking": "Bankacılık",
     "ai": "Yapay zekâ sağlayıcıları",
@@ -1145,14 +1099,12 @@
     "fiatHint": "Döviz kurları.",
     "cryptoHint": "Kripto kurları.",
     "check": "Denetle",
+    "keyPlaceholder": "Anahtarı yapıştırın",
     "keyValid": "Anahtar çalışıyor",
     "keyInvalid": "Anahtar reddedildi",
     "keyUnknown": "Denetlenemedi",
     "currencies": "Para birimleri",
     "aiShort": "AI",
-    "about": "Nasıl çalışır",
-    "aboutBody": "Anahtarlar şifreli durur. Parolan onları seçtiğin gün sayısı kadar açar, sonra kendiliğinden kilitlenir. Silmek parola istemez — bilerek, çünkü telefon gittiyse yakmak hızlı olmalı.",
-    "days": "Gün",
     "attempts": "Deneme",
     "eraseAfter": "Yanlış denemelerden sonra sil"
   },
@@ -1165,27 +1117,22 @@
     "budgetOver": "Bütçe aşıldı",
     "budgetOverHint": "Bir bütçe sınırını aştığında.",
     "recurringDue": "Düzenli ödeme vakti",
-    "recurringDueHint": "El ile girdiğiniz bir ödemeden yarım gün önce.",
+    "recurringDueHint": "El ile girdiğiniz her ödemenin kendi hatırlatıcısı vardır; düzenleyicisinde başka ayarlanmadıkça bir gün önce saat 12:00’de.",
     "recurringDueBody": "{{name}} ödemesinin vakti geldi",
-    "vaultExpiry": "Anahtar kasası kapanıyor",
-    "vaultExpiryHint": "Kasa anahtarınızı unutup yeniden parola sormadan önce.",
     "draftsWaiting": "Taslaklar bekliyor",
     "draftsWaitingHint": "Bazı kayıtlar hâlâ taslak.",
-    "draftsBody": "Bekleyen taslakları doldurun.",
+    "draftsCount_one": "{{count}} taslak doldurulmayı bekliyor.",
+    "draftsCount_other": "{{count}} taslak doldurulmayı bekliyor.",
     "systemHint": "Android tarafından gönderilir, uygulama kapalıyken gelir.",
     "inAppHint": "Uygulama açıkken bildirim olarak gösterilir.",
     "permission": "Bildirimler Android’de kapalı.",
-    "scheduleTitle": "Zamanlama",
-    "everyDays": "Her N günde",
     "atTime": "Saat",
     "daysBefore": "Kaç gün önce",
     "allow": "İzin ver",
-    "bankWrote": "Bankadan",
-    "bankWroteHint": "Bir eşitleme yeni işlemler getirdiğinde.",
     "channelLimits": "Limitler",
     "channelLimitsHint": "Zaten aştığınız bir bütçe.",
     "channelReminders": "Hatırlatmalar",
-    "channelRemindersHint": "Ödemeler, taslaklar, kapanmak üzere olan kasa.",
+    "channelRemindersHint": "Ödemeler, bekleyen taslaklar.",
     "channelSync": "Eşitleme",
     "channelSyncHint": "Bankanın deftere kendi yazdıkları.",
     "confirmations": "Onayları uygulamada göster",
@@ -1207,7 +1154,7 @@
     "custom": "Özel",
     "clearAll": "Tüm bildirimleri temizle",
     "cleared": "Bildirimler temizlendi",
-    "autoDraft": "Taslağı kendi oluştursun",
+    "autoDraft": "Bildirimlerden — taslakları kendisi oluştur",
     "autoDraftHint": "Bağlı bir uygulamanın bildirimi taslak işleme dönüşür."
   },
   "cashFlow": {

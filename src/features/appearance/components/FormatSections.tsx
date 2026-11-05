@@ -72,7 +72,7 @@ export const FormatSections = () => {
   }, [t, i18n.language, clock, now]);
 
   return (
-    <Section title={t('appearance.clock')} hint={t('appearance.clockHint')}>
+    <Section title={t('appearance.clock')}>
       <Segmented
         value={clock}
         onChange={(value) => void setClock(value)}

@@ -29,10 +29,28 @@ const csvRow = (overrides: Partial<CsvRow> = {}): CsvRow => ({
   category: 'Coffee',
   payee: 'Aroma Kava',
   note: '',
+  fee: null,
+  feeCurrency: '',
   ...overrides,
 });
 
 describe('CSV', () => {
+  it('writes the fee and its currency in the last two columns', () => {
+    const [, line] = toCsv([
+      csvRow({ fee: toMicros(2.5), feeCurrency: 'USD' }),
+    ]).split('\n');
+    const cells = parseCsvLine(line ?? '');
+
+    expect(cells.at(-2)).toBe('2.50');
+    expect(cells.at(-1)).toBe('USD');
+  });
+
+  it('leaves the fee columns empty without a fee', () => {
+    const [, line] = toCsv([csvRow()]).split('\n');
+
+    expect(parseCsvLine(line ?? '').slice(-2)).toEqual(['', '']);
+  });
+
   it('writes a header matching the documented columns', () => {
     expect(toCsv([]).trim()).toBe(CSV_COLUMNS.join(','));
   });
@@ -135,7 +153,7 @@ describe('groupByDay', () => {
       note: null,
       accountName: 'Cash',
       categoryName: null,
-      payeeName: null,
+      itemsLine: null,
     }) as Parameters<typeof groupByDay>[0][number];
 
   it('returns nothing for an empty list', () => {
@@ -230,5 +248,38 @@ describe('groupByDay', () => {
     );
 
     expect(fromMicros(sections[0]?.total ?? toMicros(0))).toBe(-20);
+  });
+});
+
+describe('a day that holds a transfer', () => {
+  const row = (
+    id: string,
+    occurredAt: string,
+    amount: number,
+    type = 'expense',
+  ) =>
+    ({
+      id,
+      type,
+      amount,
+      currency: 'UAH',
+      occurredAt,
+      note: null,
+      accountName: 'Cash',
+      categoryName: null,
+      itemsLine: null,
+    }) as Parameters<typeof groupByDay>[0][number];
+
+  it('counts the transfer but leaves it out of the total', () => {
+    const sections = groupByDay(
+      [
+        row('spent', '2026-08-03T10:00:00.000Z', toMicros(-20)),
+        row('moved', '2026-08-03T11:00:00.000Z', toMicros(-500), 'transfer'),
+      ],
+      'UAH',
+    );
+
+    expect(sections[0]?.count).toBe(2);
+    expect(Number(sections[0]?.total)).toBe(toMicros(-20));
   });
 });

@@ -56,6 +56,7 @@ export interface Palette {
   income: string;
   expense: string;
   transfer: string;
+  shade: string;
 }
 
 export type ThemeColor = keyof Palette;
@@ -102,6 +103,7 @@ const MONOCHROME: Record<
     | 'transfer'
     | 'destructive'
     | 'warning'
+    | 'shade'
   >
 > = {
   light: {
@@ -127,6 +129,32 @@ const MONOCHROME: Record<
 const tinted = (hue: number, { s, l }: { s: number; l: number }): string =>
   hslToHex({ h: hue, s, l });
 
+const ALERTS: Record<ResolvedScheme, { destructive: string; warning: string }> =
+  {
+    dark: { destructive: '#D45151', warning: '#FBBF24' },
+    light: { destructive: '#C63333', warning: '#B45309' },
+  };
+
+const surfacesFor = (
+  scheme: ResolvedScheme,
+  surfaceMode: SurfaceMode,
+  hue: number,
+) => {
+  if (surfaceMode === 'monochrome') return MONOCHROME[scheme];
+
+  const recipe = RECIPES[scheme];
+
+  return {
+    background: tinted(hue, recipe.background),
+    foreground: tinted(hue, recipe.foreground),
+    card: tinted(hue, recipe.card),
+    cardElevated: tinted(hue, recipe.cardElevated),
+    border: tinted(hue, recipe.border),
+    muted: tinted(hue, recipe.muted),
+    mutedForeground: tinted(hue, recipe.mutedForeground),
+  };
+};
+
 export const buildPalette = (
   scheme: ResolvedScheme,
   accent: AccentName,
@@ -149,33 +177,22 @@ export const buildPalette = (
   const triad = SEMANTIC_TRIADS[colorVision][scheme];
   const hue = hexToHsl(accentPair.accent).h;
 
-  const recipe = RECIPES[scheme];
-  const surfaces =
-    surfaceMode === 'monochrome'
-      ? MONOCHROME[scheme]
-      : {
-          background: tinted(hue, recipe.background),
-          foreground: tinted(hue, recipe.foreground),
-          card: tinted(hue, recipe.card),
-          cardElevated: tinted(hue, recipe.cardElevated),
-          border: tinted(hue, recipe.border),
-          muted: tinted(hue, recipe.muted),
-          mutedForeground: tinted(hue, recipe.mutedForeground),
-        };
-
+  const surfaces = surfacesFor(scheme, surfaceMode, hue);
   const achromatic = colorVision === 'achromatopsia';
+  const base = achromatic ? MONOCHROME[scheme] : surfaces;
 
   const shade = (color: string): string =>
     adjustSaturation(color, achromatic ? 0 : factor);
 
   return {
-    ...(achromatic ? MONOCHROME[scheme] : surfaces),
-    destructive: shade(scheme === 'dark' ? '#D45151' : '#C63333'),
-    warning: shade(scheme === 'dark' ? '#FBBF24' : '#B45309'),
+    ...base,
+    destructive: shade(ALERTS[scheme].destructive),
+    warning: shade(ALERTS[scheme].warning),
     primary: shade(accentPair.primary),
     accent: shade(accentPair.accent),
     income: chosen.income ?? shade(triad.income),
     expense: chosen.expense ?? shade(triad.expense),
     transfer: chosen.transfer ?? shade(triad.transfer),
+    shade: scheme === 'dark' ? '#000000' : base.foreground,
   };
 };

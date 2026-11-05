@@ -2,7 +2,7 @@
   "expo": {
     "name": "OSB",
     "slug": "osbapp",
-    "version": "1.9.0",
+    "version": "1.10.0dev",
     "orientation": "portrait",
     "scheme": "osb",
     "userInterfaceStyle": "automatic",
@@ -43,6 +43,33 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Fixel",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/FixelText-Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./assets/fonts/FixelText-Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./assets/fonts/FixelText-SemiBold.ttf",
+                    "weight": 600
+                  },
+                  { "path": "./assets/fonts/FixelText-Bold.ttf", "weight": 700 }
+                ]
+              }
+            ]
+          }
+        }
+      ],
       "expo-sqlite",
       "expo-secure-store",
       "expo-localization",
@@ -60,7 +87,8 @@
         }
       ],
       "./plugins/with-splash-variants",
-      "./plugins/with-alias-deep-links",
+      "./plugins/with-icon-aliases",
+      "./plugins/with-apk-name",
       [
         "expo-alternate-app-icons",
         [
@@ -209,11 +237,13 @@
             {
               "name": "QuickAdd",
               "label": "OSB add",
-              "minWidth": "72dp",
-              "minHeight": "72dp",
+              "minWidth": "40dp",
+              "minHeight": "40dp",
+              "targetCellWidth": 1,
+              "targetCellHeight": 1,
               "description": "Add a transaction",
               "previewImage": "./assets/icon.png",
-              "resizeMode": "none",
+              "resizeMode": "horizontal|vertical",
               "updatePeriodMillis": 0
             }
           ]
@@ -232,10 +262,13 @@
         }
       ],
       "expo-background-task",
-      "expo-audio"
+      "expo-audio",
+      "expo-image",
+      "expo-mail-composer"
     ],
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true,
+      "reactCompiler": true
     },
     "description": "Open source personal finance tracker. Local-first SQLite, real bank APIs instead of notification parsing, voice entry and bring-your-own-key AI.",
     "primaryColor": "#0A0A0A",
@@ -243,6 +276,7 @@
     "platforms": ["android", "ios"],
     "extra": {
       "author": "bromscandium",
+      "codename": "novy",
       "license": "MIT",
       "repository": "https://github.com/bromscandium/osb-app",
       "router": {},

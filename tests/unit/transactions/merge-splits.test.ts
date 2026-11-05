@@ -10,7 +10,7 @@ const row = (over: Record<string, unknown> = {}) => ({
   categoryIcon: 'Pizza',
   categoryColor: '#fff',
   accountName: 'Cash',
-  payeeName: 'Silpo',
+  itemsLine: 'Silpo',
   note: null,
   ...over,
 });

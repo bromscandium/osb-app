@@ -45,10 +45,11 @@ export interface ConnectionRow {
 
 interface Props {
   connection: ConnectionRow;
+  onReady: (connectionId: string) => void;
 }
 
-export const ConnectionCard = ({ connection }: Props) => {
-  const { t, i18n } = useTranslation();
+export const ConnectionCard = ({ connection, onReady }: Props) => {
+  const { t } = useTranslation();
   const toast = useToast();
   const theme = useTheme();
   const institution = institutionById(connection.institutionId);
@@ -60,20 +61,18 @@ export const ConnectionCard = ({ connection }: Props) => {
   const [reported, setReported] = useState<ExternalAccount[] | null>(null);
   const [linking, setLinking] = useState<ExternalAccount | null>(null);
   const [removing, setRemoving] = useState(false);
+  const [tried, setTried] = useState(false);
+
+  useEffect(() => {
+    if (tried) onReady(connection.id);
+  }, [tried, onReady, connection.id]);
 
   const credentials = async (): Promise<Record<string, string> | null> => {
     const state = await readCredentials(connection.id, connection.providerId);
 
     if (state.kind === 'open') return { ...state.values };
 
-    toast(
-      t(
-        state.kind === 'locked'
-          ? 'security.keysLocked'
-          : 'connections.errorCredentials',
-      ),
-      'error',
-    );
+    toast(t('connections.errorCredentials'), 'error');
 
     return null;
   };
@@ -109,8 +108,13 @@ export const ConnectionCard = ({ connection }: Props) => {
 
     void readReported(connection.id).then((held) => {
       if (!alive) return;
-      if (held && held.length > 0) setReported(held);
-      else void load();
+      if (held && held.length > 0) {
+        setReported(held);
+        setTried(true);
+        return;
+      }
+
+      void load().finally(() => setTried(true));
     });
 
     return () => {
@@ -118,10 +122,6 @@ export const ConnectionCard = ({ connection }: Props) => {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [connection.id]);
-
-  const when = connection.lastCheckedAt
-    ? new Date(connection.lastCheckedAt).toLocaleString(i18n.language)
-    : null;
 
   const linkedFor = (externalId: string) =>
     (linked ?? []).find((row) => row.externalId === externalId) ?? null;
@@ -135,11 +135,6 @@ export const ConnectionCard = ({ connection }: Props) => {
           size={18}
           color={theme.primary}
         />
-      }
-      hint={
-        when
-          ? t('connections.lastSynced', { when })
-          : t('connections.linkAccountsHint')
       }
       action={
         <View className="flex-row items-center">
@@ -170,12 +165,13 @@ export const ConnectionCard = ({ connection }: Props) => {
     >
       {reported === null ? null : (
         <View className="pt-2">
-          {reported.map((account) => {
+          {reported.map((account, at) => {
             const match = linkedFor(account.externalId);
 
             return (
               <SelectRow
                 key={account.externalId}
+                divided={at < reported.length - 1}
                 name={`${account.name} · ${account.currency}`}
                 subtitle={
                   match
@@ -222,10 +218,6 @@ export const ConnectionCard = ({ connection }: Props) => {
 
       <Confirm
         visible={removing}
-        title={connection.label}
-        hint={t('connections.disconnectHint')}
-        confirmLabel={t('connections.disconnect')}
-        cancelLabel={t('common.cancel')}
         destructive
         onCancel={() => setRemoving(false)}
         onConfirm={async () => {

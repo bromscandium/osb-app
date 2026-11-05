@@ -1,51 +1,38 @@
-import { useEffect, useState } from 'react';
-import { Animated, type ViewStyle } from 'react-native';
+import type { ViewStyle } from 'react-native';
+import Animated, {
+  Easing,
+  FadeInDown,
+  LinearTransition,
+} from 'react-native-reanimated';
 
 interface Props {
   children: React.ReactNode;
   from?: number;
   duration?: number;
+  delay?: number;
   style?: ViewStyle;
 }
 
+const EASE = Easing.bezier(0.22, 1, 0.36, 1);
+
 export const FadeIn = ({
   children,
-  from = 8,
-  duration = 200,
+  from = 12,
+  duration = 340,
+  delay = 0,
   style,
-}: Props) => {
-  const [shown] = useState(() => new Animated.Value(0));
-
-  useEffect(() => {
-    const rising = Animated.timing(shown, {
-      toValue: 1,
-      duration,
-      useNativeDriver: true,
-    });
-
-    rising.start();
-
-    return () => rising.stop();
-  }, [shown, duration]);
-
-  return (
-    <Animated.View
-      style={[
-        style,
-        {
-          opacity: shown,
-          transform: [
-            {
-              translateY: shown.interpolate({
-                inputRange: [0, 1],
-                outputRange: [from, 0],
-              }),
-            },
-          ],
-        },
-      ]}
-    >
-      {children}
-    </Animated.View>
-  );
-};
+}: Props) => (
+  <Animated.View
+    style={style}
+    entering={FadeInDown.withInitialValues({
+      opacity: 0,
+      transform: [{ translateY: from }],
+    })
+      .duration(duration)
+      .delay(delay)
+      .easing(EASE)}
+    layout={LinearTransition.duration(260).easing(EASE)}
+  >
+    {children}
+  </Animated.View>
+);

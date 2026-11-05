@@ -1,5 +1,3 @@
-import { useRouter } from 'expo-router';
-
 import { useCategoryOptions } from '@/hooks/useLedgerOptions';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +9,7 @@ import { Field } from '@/components/fields/Field';
 import { IconField } from '@/components/fields/IconField';
 import { Segmented } from '@/components/choice/Segmented';
 import { PickerField } from '@/components/fields/PickerField';
+import { View } from 'react-native';
 import { Section } from '@/components/rows/Section';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { newId } from '@/lib/id';
@@ -48,6 +47,14 @@ interface Props {
 
 const NO_PARENT = '__none__';
 
+const lookOf = (
+  form: CategoryFormState,
+  suggested: string,
+): { color: string; icon: IconName } => ({
+  color: isEntityColor(form.color) ? form.color : suggested,
+  icon: form.icon ?? CATEGORY_ICON_NAMES[0] ?? 'Shapes',
+});
+
 export const CategoryForm = ({
   initial,
   submitLabel,
@@ -58,7 +65,6 @@ export const CategoryForm = ({
   onDelete,
 }: Props) => {
   const { t } = useTranslation();
-  const router = useRouter();
   const system = isSystemCategory(excludeId);
   const [form, setForm] = useState<CategoryFormState>(initial);
   const [error, setError] = useState('');
@@ -75,8 +81,7 @@ export const CategoryForm = ({
     [initial.name],
   );
 
-  const color = isEntityColor(form.color) ? form.color : suggested;
-  const icon = form.icon ?? CATEGORY_ICON_NAMES[0] ?? 'Shapes';
+  const { color, icon } = lookOf(form, suggested);
 
   const submit = async () => {
     if (!form.name.trim()) {
@@ -111,6 +116,7 @@ export const CategoryForm = ({
         <Stack gap="field">
           <Field
             label={t('categories.name')}
+            quiet
             value={form.name}
             onChangeText={(name) => {
               setForm((current) => ({ ...current, name }));
@@ -130,6 +136,7 @@ export const CategoryForm = ({
           <IconField
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}
+            quiet
             options={iconChoices(CATEGORY_ICON_NAMES)}
             value={icon}
             color={color}
@@ -137,6 +144,8 @@ export const CategoryForm = ({
               setForm((current) => ({ ...current, icon: value }))
             }
           />
+
+          <View className="border-t border-border" />
 
           <ColorField
             label={t('common.color')}
@@ -150,8 +159,6 @@ export const CategoryForm = ({
             label={t('categories.parent')}
             placeholder={t('categories.noParent')}
             searchPlaceholder={t('common.search')}
-            createLabel={t('categories.newParent')}
-            onCreate={() => router.push('/category/new')}
             options={parentOptions}
             value={form.parentId ?? NO_PARENT}
             onChange={(value) =>

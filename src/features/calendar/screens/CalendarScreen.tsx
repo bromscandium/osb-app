@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { MonthGrid } from '@/features/calendar/components/MonthGrid';
+import { MonthPicker } from '@/features/calendar/components/MonthPicker';
 import { Icon } from '@/components/icons/Icon';
 import { asIconName } from '@/components/icons/names';
 import { Segmented } from '@/components/choice/Segmented';
@@ -18,12 +19,14 @@ import {
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
 import { ScreenList, ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
-import { tabTitleKey } from '@/config/tab-config';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
+import { ScrollArea } from '@/components/layout/ScrollArea';
+import { FolderBar } from '@/components/navigation/FolderBar';
+import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
 import {
   isoDay,
   monthBounds,
+  periodTitle,
   startOfMonth,
 } from '@/features/calendar/domain/month';
 import {
@@ -65,7 +68,7 @@ const CalendarScreen = () => {
 
   const { data } = useLiveData(
     () => transactionsBetweenQuery(bounds.from, bounds.to),
-    ['transactions', 'accounts', 'categories', 'payees'],
+    ['transactions', 'accounts', 'categories', 'items', 'transaction_items'],
     [bounds.from, bounds.to],
   );
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
@@ -103,26 +106,33 @@ const CalendarScreen = () => {
     [dayRows, baseCurrency, t],
   );
 
+  useFolderChrome(null);
+
   return (
-    <Screen
-      padded={false}
-      edges={{ bottom: false }}
-      leading={<DrawerButton label={t('common.menu')} />}
-      title={t(tabTitleKey('calendar'))}
-    >
-      <View className={`border-b border-border pb-3 ${LAYOUT.screenX}`}>
-        <MonthGrid
+    <Screen padded={false} edges={{ top: false }}>
+      <FolderBar>
+        <MonthPicker
           month={month}
           locale={locale}
-          selectedKey={selected}
-          rangeEndKey={rangeEnd ?? undefined}
-          onMonthChange={setMonth}
-          onSelect={(day) => pickDay(day.key)}
           subtitle={`${t('calendar.monthTotal')}: ${formatMoney(
             monthTotal(summaries, month),
             baseCurrency,
             { locale },
           )}`}
+          onMonthChange={setMonth}
+        />
+        <Text variant="caption" className="pt-1 text-center" numberOfLines={1}>
+          {periodTitle(selected, rangeEnd, locale)}
+        </Text>
+      </FolderBar>
+
+      <View className={`border-b border-border py-3 ${LAYOUT.screenX}`}>
+        <MonthGrid
+          month={month}
+          locale={locale}
+          selectedKey={selected}
+          rangeEndKey={rangeEnd ?? undefined}
+          onSelect={(day) => pickDay(day.key)}
           markFor={(key) => {
             const summary = summaries.get(key);
             if (!summary) return [];
@@ -154,11 +164,13 @@ const CalendarScreen = () => {
       </View>
 
       {dayRows.length === 0 ? (
-        <EmptyState
-          icon="CalendarDays"
-          title={t('calendar.empty')}
-          hint={t('calendar.emptyHint')}
-        />
+        <ScrollArea className="flex-1">
+          <EmptyState
+            icon="CalendarDays"
+            title={t('calendar.empty')}
+            hint={t('calendar.emptyHint')}
+          />
+        </ScrollArea>
       ) : view === 'time' ? (
         <ScreenList
           data={dayRows}

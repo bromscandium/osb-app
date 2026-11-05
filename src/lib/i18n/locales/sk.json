@@ -14,6 +14,7 @@
     "retry": "Skúsiť znova",
     "tagline": "Otvorený rozpočtník",
     "confirm": "Potvrdiť",
+    "areYouSure": "Naozaj to chcete urobiť?",
     "close": "Zavrieť",
     "none": "Žiadna",
     "all": "Všetko",
@@ -27,7 +28,6 @@
     "now": "Teraz",
     "archive": "Archivovať",
     "notImplemented": "Zatiaľ neurobené",
-    "viewTransactions": "Zobraziť jeho transakcie",
     "selectAll": "Vybrať všetko",
     "showAll": "Zobraziť všetko",
     "clear": "Vymazať"
@@ -66,6 +66,8 @@
     "selectAccount": "Vyberte účet",
     "selectCategory": "Vyberte kategóriu",
     "counterAccount": "Cieľový účet",
+    "balanceBefore": "Zostatok pred",
+    "balanceAfter": "Zostatok po",
     "notFound": "Táto transakcia už neexistuje",
     "errors": {
       "amount": "Zadajte sumu väčšiu ako nula.",
@@ -79,15 +81,6 @@
     "currency": "Mena",
     "search": "Hľadať transakcie",
     "filters": "Filtre",
-    "sort": "Zoradenie",
-    "sortBy": {
-      "date": "Dátum",
-      "amount": "Suma"
-    },
-    "sortDirection": {
-      "asc": "Vzostupne",
-      "desc": "Zostupne"
-    },
     "reset": "Vymazať",
     "apply": "Použiť",
     "noMatches": "Nič nezodpovedá",
@@ -111,16 +104,16 @@
     "minAmount": "Od",
     "maxAmount": "Do",
     "split": "Rozdeliť",
+    "splitKind": "Rozdelená",
     "splitHint": "Rozdeľte jednu platbu medzi viac kategórií.",
     "splitEnable": "Rozdeliť túto transakciu",
     "splitAdd": "Pridať časť",
     "splitPart": "Časť {{index}}",
-    "splitRemaining": "Zostáva priradiť {{amount}}",
     "splitRunning": "Priebežný súčet",
+    "splitRemaining": "Zostáva priradiť {{amount}}",
     "filterTransfers": "Prevedené na",
     "time": "Čas",
     "tags": "Štítky",
-    "tagsPlaceholder": "Bez štítkov",
     "created": "Transakcia pridaná",
     "updated": "Transakcia upravená",
     "deleted": "Transakcia odstránená",
@@ -130,7 +123,6 @@
     "currencyChanged": "Mena je teraz {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "swapRate": "Otočiť smer",
-    "attachments": "Účtenky",
     "addPhoto": "Pridať fotku",
     "removePhoto": "Odstrániť fotku",
     "noPhotoAccess": "Bez prístupu do galérie",
@@ -138,7 +130,6 @@
     "receivedHint": "Koľko prišlo na druhý účet — z toho vyplýva kurz.",
     "duplicate": "Duplikovať",
     "duplicated": "Kópia vytvorená",
-    "chosenCount": "Vybrané: {{count}}",
     "duplicateMark": "[DUPLIKÁT]",
     "view": "Transakcia",
     "status": "Stav",
@@ -154,7 +145,9 @@
       "ai": "Asistent",
       "import": "Importovať",
       "provider": "Synchronizácia banky",
-      "recurring": "Plán"
+      "recurring": "Plán",
+      "receipt": "Účtenka",
+      "notice": "Upozornenie"
     },
     "connection": "Banka",
     "recurrence": "Opakuje sa",
@@ -163,15 +156,13 @@
     "settings": "Transakcie",
     "addingTitle": "Pridávanie",
     "suggestItems": "Navrhovať položky",
-    "fillsTitle": "Čo doplniť",
-    "more": "Viac",
+    "fillsTitle": "Pri výbere položky vyplniť",
     "splitEven": "Rovným dielom",
     "fromLast": "Začať od poslednej transakcie",
-    "assistantTitle": "Asistent",
     "assistantButton": "Tlačidlo asistenta v transakcii",
     "assistantVoiceFirst": "Hneď počúvať",
     "assistantAutoSave": "Ukladať zmeny asistenta bez potvrdenia",
-    "bankDraftFirst": "Ukladať ako koncept",
+    "bankDraftFirst": "Z pripojených bánk — ako koncepty",
     "useAssistant": "Použiť asistenta",
     "deleteChosen_one": "Zmazať {{count}} záznam?",
     "deleteChosen_few": "Zmazať {{count}} záznamy?",
@@ -181,11 +172,20 @@
     "splitParts_few": "{{count}} časti",
     "splitParts_many": "{{count}} časti",
     "splitParts_other": "{{count}} častí",
-    "leaveTitle": "Zachovať rozrobené?",
-    "leaveHint": "Ešte si to neuložil.",
-    "leaveDraft": "Uložiť ako koncept",
     "acceptChosen": "Potvrdiť",
-    "acceptedChosen": "Koncepty potvrdené"
+    "acceptedChosen": "Koncepty potvrdené",
+    "separateItems": "Pridávať položky po jednej",
+    "addItem": "Pridať položku",
+    "itemsTitle": "Položky",
+    "position": "Položka",
+    "incomingTitle": "Prichádzajúce transakcie",
+    "receiptButton": "Naskenovať účtenku",
+    "receiptAsk": "Prečítaj túto účtenku.",
+    "receiptUnread": "Účtenku sa nepodarilo prečítať",
+    "receiptShoot": "Odfotiť",
+    "receiptPick": "Vybrať fotku",
+    "itemsTotal": "Spolu za položky",
+    "fee": "Poplatok"
   },
   "accounts": {
     "title": "Účty",
@@ -270,6 +270,8 @@
     "empty": "Zatiaľ nie je čo ukázať",
     "emptyHint": "Prehľady sa objavia, len čo budú transakcie.",
     "spendingByCategory": "Výdavky podľa kategórie",
+    "spendingByItem": "Výdavky podľa položiek",
+    "spendingByList": "Výdavky podľa zoznamov",
     "cashFlow": "Tok peňazí",
     "netWorthOverTime": "Čisté imanie v čase",
     "spentThisPeriod": "Výdavky za obdobie",
@@ -288,9 +290,10 @@
     "step": "Krok",
     "tabOverview": "Prehľad",
     "tabCategories": "Kategórie",
+    "tabItems": "Položky",
+    "tabLists": "Zoznamy",
     "tabFlow": "Tok",
     "tabWorth": "Majetok",
-    "allCategories": "Všetky kategórie →",
     "period": "Obdobie",
     "from": "Od",
     "to": "Do",
@@ -303,7 +306,15 @@
     "spanYear": "Rok",
     "spanCustom": "Vlastné",
     "previousPeriod": "Predchádzajúce obdobie",
-    "nextPeriod": "Ďalšie obdobie"
+    "nextPeriod": "Ďalšie obdobie",
+    "timesBought_one": "kúpené {{count}}×",
+    "timesBought_few": "kúpené {{count}}×",
+    "timesBought_many": "kúpené {{count}}×",
+    "timesBought_other": "kúpené {{count}}×",
+    "tabFees": "Poplatky",
+    "feesTotal": "Poplatky za obdobie",
+    "feesByAccount": "Podľa účtu",
+    "feesByType": "Podľa typu"
   },
   "categories": {
     "empty": "Zatiaľ žiadne kategórie",
@@ -330,11 +341,6 @@
     "topLevel": "Najvyššia úroveň",
     "inside": "V {{parent}}",
     "levelHint": "Pridá kategóriu úrovne {{level}}",
-    "childCount_one": "{{count}} vnútri",
-    "childCount_few": "{{count}} vnútri",
-    "childCount_many": "{{count}} vnútri",
-    "childCount_other": "{{count}} vnútri",
-    "level": "Úroveň {{level}}",
     "deleteHint": "Kategória zmizne natrvalo; transakcie zostanú bez kategórie."
   },
   "tags": {
@@ -346,8 +352,6 @@
     "errors": {
       "name": "Štítok potrebuje názov."
     },
-    "linked": "Prepojené transakcie",
-    "noLinked": "Zatiaľ týmto nie je nič označené.",
     "usage_one": "{{count}} transakcia",
     "usage_few": "{{count}} transakcie",
     "usage_many": "{{count}} transakcie",
@@ -355,7 +359,6 @@
   },
   "backup": {
     "empty": "Zatiaľ žiadne zálohy",
-    "emptyHint": "Záloha je bežná databáza SQLite uložená ako súbor .osb.",
     "now": "Zálohovať teraz",
     "created": "Záloha bola vytvorená",
     "deleted": "Záloha bola zmazaná",
@@ -374,21 +377,17 @@
     "rhythmTitle": "Automatická kópia",
     "rhythmOn": "Robiť kópiu automaticky",
     "unit": {
-      "hour": "Hodiny",
-      "day": "Dni",
-      "week": "Týždne"
-    },
-    "rhythmSealed": "Automatické kópie sa šifrujú heslom záloh, len čo ho nastavíte. Bez hesla sa zapisujú otvorene.",
-    "rhythmUnsealed": "Heslo záloh nie je nastavené, takže automatická kópia sa zapisuje otvorene v úložisku aplikácie.",
-    "everyHour": "Každú, hodinu",
-    "everyDay": "Každý, deň",
-    "everyWeek": "Každý, týždeň"
+      "hour": "Hodina",
+      "day": "Deň",
+      "week": "Týždeň"
+    }
   },
   "importExport": {
     "empty": "Zatiaľ nič naimportované",
     "emptyHint": "JSON zachová všetko; CSV otvoríte kdekoľvek, ale stratí väzby."
   },
   "connections": {
+    "connected": "Pripojené",
     "empty": "Žiadne bankové prepojenia",
     "emptyHint": "Prepojte banku s API a transakcie sa budú sťahovať samy.",
     "banksTitle": "Bankové prepojenia",
@@ -407,7 +406,6 @@
     "institutionsHint": "Čo ktoré vie, rozhoduje inštitúcia, nie OSB.",
     "add": "Pripojiť",
     "connecting": "Pripájam…",
-    "connected": "Pripojené",
     "disconnect": "Odpojiť",
     "disconnectHint": "Účty zostanú aj so všetkým, čo je už zapísané. Zmizne len prepojenie.",
     "lastSynced": "Naposledy {{when}}",
@@ -431,12 +429,7 @@
     "loadAccounts": "Načítať účty",
     "banksTab": "Banky",
     "cryptosTab": "Kryptomeny",
-    "draftFirst": "Ukladať ako koncept",
-    "wroteTitle": "Nové z banky",
-    "wroteBody_one": "Čaká {{count}} operácia",
-    "wroteBody_few": "Čakajú {{count}} operácie",
-    "wroteBody_many": "Čaká {{count}} operácie",
-    "wroteBody_other": "Čaká {{count}} operácií"
+    "draftFirst": "Ukladať ako koncept"
   },
   "appearance": {
     "empty": "Riadi sa motívom systému",
@@ -479,7 +472,6 @@
       "muted": "Tlmená"
     },
     "colorVision": "Vnímanie farieb",
-    "colorVisionHint": "Nahradí farby príjmu, výdavku a prevodu paletou, ktorá zostane rozlíšiteľná.",
     "colorVisions": {
       "default": "Predvolené",
       "deuteranopia": "Deuteranopia (slabá zelená)",
@@ -488,32 +480,18 @@
       "achromatopsia": "Achromatopsia"
     },
     "surface": "Podklad",
-    "surfaceHint": "Tónovaný sa drží odtieňa zvýraznenia. Jednofarebný používa čiernu a sivú, farba zostane len pri sumách a ovládaní.",
     "surfaces": {
       "tinted": "Tónovaný",
       "monochrome": "Jednofarebný"
     },
     "customHue": "Vlastná farba",
-    "customHueHint": "Vyberte ľubovoľný odtieň z kruhu.",
     "preview2": "Náhľad",
-    "tabs": "Spodné záložky",
-    "tabsHint": "Vyberte, ktoré záložky sa zobrazia a v akom poradí. Skryté zostanú dostupné z ponuky.",
-    "moveUp": "Posunúť skôr",
-    "moveDown": "Posunúť neskôr",
+    "tabs": "Karty",
+    "showIsland": "Zobraziť spodnú lištu",
     "openPreview": "Otvoriť náhľad",
-    "themeHint": "Ako sa aplikácia riadi svetlým a tmavým režimom.",
-    "accentHint": "Farba zvýraznení a akcií.",
-    "saturationHint": "Aké silné sú farby v celej aplikácii.",
-    "textSizeHint": "Veľkosť každého popisu a každej sumy.",
-    "previewHint": "Pozrite si súčasný motív na skutočných prvkoch.",
     "baseCurrency": "Základná mena",
     "baseCurrencyHint": "Súčty a prehľady sa ukazujú v tejto mene.",
-    "drawer": "Ponuka",
-    "drawerHint": "Ako sa správa bočná ponuka pri otvorení stránky.",
-    "keepDrawerOpen": "Nechať ponuku otvorenú",
-    "keepDrawerOpenHint": "Stránka sa mení za ňou, namiesto toho, aby sa ponuka zatvárala.",
     "appIcon": "Ikona aplikácie",
-    "appIconHint": "Ikona na ploche sa určí pri zostavení, takže sa nemôže riadiť zvýraznením.",
     "icons": {
       "default": "Čierna na bielej",
       "inverted": "Biela na čiernej",
@@ -535,7 +513,6 @@
       "redFillLight": "Biela na červenej"
     },
     "clock": "Čas",
-    "clockHint": "Ako sa zobrazujú časy a v akom pásme.",
     "clocks": {
       "system": "Systémový",
       "h12": "12-hodinový",
@@ -552,11 +529,13 @@
       "long": "Slovami"
     },
     "moneyColors": "Farby súm",
-    "moneyColorsHint": "Príjmy, výdavky a prevody. Ktorúkoľvek možno nechať na farbe palety.",
     "moneyColorDefault": "Farba palety",
     "lightDay": "Denné svetlo",
     "lightFrom": "Od",
-    "lightTo": "Do"
+    "lightTo": "Do",
+    "reorder": "Presunutím zmeníte poradie",
+    "startNode": "Prvá obrazovka",
+    "reportPanels": "Panely prehľadov"
   },
   "ai": {
     "view": {
@@ -564,11 +543,9 @@
       "chat": "Chat"
     },
     "vendor": "Kto odpovedá",
-    "vendorHint": "Váš kľúč, váš účet, váš účet za to. Nič neodíde, kým nestlačíte tlačidlo.",
     "model": "Model",
     "modelHint": "Menší model je lacnejší a na jednu vetu obvykle stačí.",
     "needsKey": "Na toto chýba kľúč",
-    "needsKeyHint": "Pridajte kľúč zvoleného poskytovateľa a začne to fungovať.",
     "noVendor": "Najprv vyberte, kto odpovedá",
     "entryPlaceholder": "káva 45 v podniku na rohu včera",
     "thinking": "Rozmýšľa…",
@@ -655,28 +632,16 @@
     "locked": "OSB je zamknuté",
     "enterSecret": "PIN alebo heslo",
     "wrongSecret": "To nesedí.",
-    "unlock": "Odomknúť",
     "unlockReason": "Odomknúť OSB",
     "removeTitle": "Odobrať zámok",
-    "removeHint": "Zadajte PIN alebo heslo. Biometria sa tu neprijíma.",
+    "removeHint": "Zadaj PIN alebo heslo, prípadne potvrď odtlačkom.",
     "remove": "Odobrať",
     "lockedOut": "Priveľa pokusov. Skúste to o {{seconds}} s.",
     "widgets": "Widgety",
     "widgetLock": "Zamknúť widgety",
     "widgetLockHint": "Widget rýchleho pridania otvorí najprv zamykaciu obrazovku namiesto toho, aby šiel rovno na novú transakciu.",
     "widgetLockNeedsLock": "Najprv nastavte zámok aplikácie.",
-    "keyVault": "Šifrovanie kľúčov",
-    "keyVaultHint": "Tvoje heslo zamyká API kľúče. Po uplynutí bude treba znova.",
-    "keysUnlocked": "Otvorené ešte {{hours}} h",
-    "keysLocked": "Zamknuté",
-    "unlockKeys": "Odomknúť",
-    "lockKeys": "Zamknúť teraz",
-    "wipeKeys": "Zmazať kľúče",
-    "wipeKeysHint": "Zámerne nepýta heslo: ak je telefón preč, páliť treba rýchlo.",
-    "wipeKeysConfirm": "Zmazať všetky API kľúče?",
     "keyWindow": "Pýtať heslo raz za",
-    "reminderTitle": "OSB: kľúče sa čoskoro zamknú",
-    "reminderBody": "Zadaj heslo, aby sa synchronizácia nezastavila.",
     "screenshots": "Snímky obrazovky",
     "allowScreenshots": "Povoliť snímky obrazovky",
     "allowScreenshotsHint": "So zámkom sa aplikácia skrýva pred snímkami aj v zozname spustených. Zapni, ak ich chceš povoliť.",
@@ -684,19 +649,21 @@
     "slowHint": "Trvá to niekoľko sekúnd zámerne: heslo sa naťahuje cez scrypt, takže aj hádanie je pomalé.",
     "erase": "Zmazať",
     "backupSealing": "Zapečatené zálohy",
-    "backupSealingHint": "Vyžiadať heslo pri každom vytvorení kópie. Bez neho zostane kópia nechránená.",
     "checking": "Kontrola…",
     "secretSaved": "Zámka je zapnutá",
-    "autoUnlock": "Odomknúť hneď po zadaní PIN",
-    "autoUnlockHint": "Bez toho sa PIN overí po stlačení Prihlásiť.",
-    "logIn": "Prihlásiť",
-    "pinPrompt": "Zadaj PIN na vstup",
     "lockAfterTitle": "Zamknúť po",
     "lockAtOnce": "Ihneď",
     "lockAfterHalfMinute": "30 sekundách",
     "lockAfterMinute": "1 minúte",
     "lockAfterFiveMinutes": "5 minútach",
-    "lockAfterQuarterHour": "15 minútach"
+    "lockAfterQuarterHour": "15 minútach",
+    "changeReason": "Potvrďte zmenu kódu",
+    "removeReason": "Potvrďte zrušenie zámku",
+    "lockRemoved": "Zámok je vypnutý",
+    "rules": {
+      "digits": "Iba číslice",
+      "anything": "Ľubovoľné znaky"
+    }
   },
   "settings": {
     "title": "Nastavenia",
@@ -716,13 +683,13 @@
     "ai": "Asistent",
     "about": "O aplikácii",
     "version": "Verzia",
+    "build": "Zostavenie",
     "faq": "Časté otázky",
-    "payees": "Položky",
+    "items": "Položky",
     "recurring": "Opakované",
     "cloud": "Cloud",
     "translationNotice": "Tieto preklady vznikli s pomocou umelej inteligencie. Ak si všimnete chybu, napíšte nám.",
-    "apiKeys": "Kľúče API",
-    "apiKeysHint": "Všetky kľúče, ktoré aplikácia môže použiť, ležia tu, v úložisku kľúčov zariadenia. Žiadny sa s ňou nedodáva.",
+    "apiKeys": "Pripojenia",
     "help": "Pomocník"
   },
   "about": {
@@ -732,26 +699,20 @@
     "source": "Zdrojový kód",
     "sourceHint": "Každý riadok je verejný. Prečítajte si ho, zostavte ho alebo pošlite zmenu.",
     "openRepository": "Otvoriť repozitár",
-    "openProfile": "Otvoriť profil autora",
-    "licence": "Licencia",
-    "licenceHint": "Vydané pod licenciou MIT.",
+    "openProfile": "Profil autora",
     "madeBy": "Vytvoril {{author}}",
     "madeByPrefix": "Vytvoril ",
     "openSite": "Portfólio",
     "contact": "Kontakt",
     "writeToAuthor": "Napísať autorovi",
     "donate": "Podporiť túto prácu",
-    "donateHint": "OSB je zadarmo, bez reklám a nikam nič neposiela. Ak je užitočné, takto sa to dá povedať.",
-    "donateLocal": "Asi {{local}} u vás",
-    "donateTypeIn": "Sumu zadajte na ich stránke",
-    "donateCharged": "Strháva sa v {{currency}}. Miestna suma je tu len preto, aby ste zhruba vedeli, o koľko ide.",
-    "donateHow": "Koľko",
-    "donateWhere": "Kam",
-    "donateWhy": "Načo je táto stránka",
-    "donateWhyHint": "OSB nemá reklamy, nemá predplatné a nemá server, ktorý treba udržiavať. Stojí poplatok za Play Console a večery, ktoré doň idú. Nič v aplikácii nie je zamknuté pred tým, kto neplatí.",
-    "donateNone": "Zatiaľ nie je nastavený žiadny cieľ.",
-    "donateCoffeeHint": "Karta alebo PayPal. Sumu zadáte na ich stránke.",
-    "donateMonobaseHint": "База od monobank. Platba kartou, cez Google Pay alebo Apple Pay."
+    "donateHint": "OSB je zadarmo a nikam nič neposiela. Najužitočnejšia podpora je založiť issue na GitHube — nápad, chybu, opravu. Čítam ich.",
+    "openIssues": "Otvoriť issues na GitHube",
+    "diagnostics": "Diagnostika",
+    "diagnosticsEmail": "Odoslať e-mailom",
+    "diagnosticsSave": "Uložiť do priečinka",
+    "diagnosticsSubject": "Diagnostika OSB {{version}}",
+    "diagnosticsFailed": "Diagnostiku sa nepodarilo exportovať."
   },
   "data": {
     "importTitle": "Importovať",
@@ -759,11 +720,8 @@
     "importBluecoins": "Načítať zálohu z Bluecoins",
     "importBluecoinsHint": "Prečíta súbor .fydb a pridá jeho účty, kategórie a transakcie.",
     "exportBackup": "Záloha (.osb)",
-    "exportBackupHint": "Úplná kópia. Technicky databáza SQLite.",
     "exportJson": "Exportovať JSON",
-    "exportJsonHint": "Bez straty a je to formát, na ktorý mieriť pri písaní prevodníka.",
     "exportCsv": "Exportovať CSV",
-    "exportCsvHint": "Otvoríte kdekoľvek, ale stratí štítky, prílohy a väzby.",
     "working": "Pracuje sa…",
     "imported": "Naimportované {{transactions}} transakcií, {{accounts}} účtov, {{categories}} kategórií.",
     "importFailed": "Tento súbor sa nepodarilo prečítať ako podporovanú zálohu.",
@@ -772,10 +730,8 @@
     "restore": "Obnoviť zo zálohy",
     "restoreHint": "Nahradí všetko, čo je teraz v aplikácii, obsahom zálohy .osb. Nič sa nezlučuje.",
     "restoreRestart": "Obnovené. Zavrite aplikáciu a znova ju otvorte.",
+    "photosRestored": "Fotky obnovené",
     "exportHint": "Odneste si údaje v takej podobe, akú potrebujete.",
-    "exportWarning": "Export je bežná, nešifrovaná kópia všetkého. Uložte ho tam, kde veríte.",
-    "eraseTitle": "Vymazať všetko",
-    "eraseHint": "Zmaže každý účet, transakciu, kategóriu aj nastavenie v tomto zariadení. Niet cesty späť — ak by ste to mohli chcieť, najprv exportujte.",
     "erase": "Vymazať všetky údaje",
     "eraseConfirm": "Vymazať všetko?",
     "eraseConfirmHint": "Toto sa nedá vrátiť.",
@@ -794,28 +750,24 @@
     "title": "Dáta",
     "view": {
       "backups": "Zálohy",
-      "transfer": "Import a export",
-      "cloud": "Cloud"
+      "transfer": "Import a export"
     },
-    "folderTitle": "Priečinok pre kópie",
     "folderChosen": "Uložené do „{{name}}“",
-    "folderChoose": "Vybrať priečinok",
-    "folderChange": "Zmeniť priečinok",
+    "folderChoose": "Vybrať priečinok pre kópie",
+    "folderChange": "Zmeniť priečinok pre kópie",
     "folderForget": "Zabudnúť priečinok",
     "folderRefused": "Priečinok odmietol: {{why}}",
     "passwordTitle": "Heslo zálohy",
-    "passwordHint": "Jedno heslo pre každú kópiu. Vyžiada sa raz a kópie sa ním zapečatia.",
     "passwordSet": "Heslo uložené",
-    "passwordMissing": "Nie je nastavené žiadne heslo zálohy",
     "passwordChange": "Zmeniť heslo zálohy",
-    "passwordForget": "Zabudnúť heslo zálohy",
     "mapTitle": "Čo sa načíta",
     "mapAccounts": "Účty zo súboru",
     "mapNew": "Nový",
     "mapSkip": "Preskočiť",
     "mapChoose": "Kam",
     "mapStart": "Importovať",
-    "mapExisting": "Existujúce"
+    "mapExisting": "Existujúce",
+    "folderNoChoice": "Nebol vybraný žiadny priečinok."
   },
   "calendar": {
     "title": "Kalendár",
@@ -834,7 +786,6 @@
   },
   "currency": {
     "title": "Mena",
-    "current": "Súčasná mena",
     "noRates": "Zatiaľ žiadne kurzy. Aktualizujte ich a uvidíte prepočty.",
     "kinds": {
       "fiat": "Meny",
@@ -842,14 +793,11 @@
       "metal": "Kovy"
     },
     "noMetals": "Pridajte kľúč a uvidíte ceny kovov.",
+    "rateUpdates": "Aktualizácia kurzov",
     "modes": {
       "manual": "Ručne",
       "daily": "Denný",
       "launch": "Pri otvorení"
-    },
-    "directions": {
-      "fromBase": "Za 1 {{code}}",
-      "toBase": "V {{code}}"
     }
   },
   "errors": {
@@ -901,6 +849,11 @@
         "summary": "Kľúč a tajný kľúč, podpísané v telefóne, iba na čítanie.",
         "body": "Binance poskytuje jednotlivcovi kľúč API a tajný kľúč. Potrebné sú oba: kľúč pomenúva účet, tajný kľúč podpisuje žiadosť.\n\n---\n\n## Iba na čítanie a dvakrát skontrolovať\n\nPri vytváraní kľúča povoľte iba čítanie a nič iné. Žiadne obchodovanie, žiadne výbery. Aplikácia nikdy nežiada o tieto oprávnenia a nikdy nevolá nič, čo by ich použilo — ale kľúč je váš a jeho oprávnenia sú nastavené na strane Binance, nie tu.\n\n## Čo robí telefón s tajným kľúčom\n\nKaždá žiadosť je podpísaná pomocou HMAC-SHA256, vypočítaná v telefóne. Tajný kľúč sa nikam neposiela: to, čo cestuje, je podpis a je platný iba pre túto jednu žiadosť v krátkom okne.\n\n## Čo sa vráti\n\nZostatky podliehajúce aktívam a pohyby za nimi v oknách do 90 dní.\n\n> Ceny sa nesťahujú. Držba sa zaznamenáva v aktíve, v ktorom sa drží; čo má dnes hodnotu, je iná otázka, než na akú táto aplikácia odpovedá."
       },
+      "background": {
+        "title": "Synchronizácia na pozadí",
+        "summary": "Pripojené banky sa čítajú, aj keď je aplikácia zavretá.",
+        "body": "Pripojená banka nečaká, kým otvoríte aplikáciu. Úloha na pozadí ju číta sama a potiahnutie zoznamu transakcií nadol urobí to isté na požiadanie.\n\n---\n\n## Kedy beží\n\nRozhoduje Android. Aplikácia žiada o prebudenie nie častejšie než raz za pätnásť minút a systém si odtiaľ vyberie okamih, ktorý môže byť aj oveľa neskôr. Úloha je zaregistrovaná, len kým má čo robiť: zapnuté pripojenie, automatickú kópiu, opakovanú platbu, ktorá sa zapisuje sama.\n\n## Čo urobí jeden beh\n\n1. Každé zapnuté pripojenie sa spýta, čo sa stalo od poslednej úspešnej synchronizácie, najviac tridsaťjeden dní dozadu.\n2. Nové riadky sa zapíšu ako koncepty, pokiaľ nie je **Z pripojených bánk — ako koncepty** vypnuté v **Nastavenia › Transakcie › Prichádzajúce transakcie**.\n3. Riadok, ktorý banka už poslala, sa rozpozná podľa identifikátora a dvakrát sa nezapíše.\n\nPráve pridané pripojenie začína od toho okamihu; minulosť neprinesie.\n\n## Keď zlyhá\n\nBanka, ktorá odmietne, je nedostupná alebo žiada o pauzu, sa preskočí a ostatné pripojenia pokračujú. Nič z nej sa nezapíše a jej posledná synchronizácia zostane, kde bola, takže ďalší beh sa spýta na ten istý úsek znova a medzitým sa nič nestratí. Dôvod sa zapíše do diagnostického záznamu.\n\n> Tá istá úloha vytvára automatické kópie, zapisuje opakované platby a obnovuje kurzy. Každá z týchto vecí sa riadi vlastným nastavením."
+      },
       "becomes": {
         "title": "Čo sa stane s oznámením",
         "summary": "Text v telefóne, spracovaný v telefóne a potom zahodený.",
@@ -923,10 +876,30 @@
         "summary": "Čo odišlo, čo prišlo a vzájomný kurz.",
         "body": "Prevod presúva peniaze medzi vašimi vlastnými účtami. Nie je to príjem ani výdavok a žiadny prehľad ho takto nepočítat.\n\n---\n\n## Dve čísla, nie jedno\n\nAk majú oba účty rovnakú menu, stačí jedno číslo. Ak nie, aplikácia si vyžiada dve:\n\n1. Čo odišlo z prvého účtu.\n2. Čo prišlo na druhý.\n\nKurz je taký, aký hovoria tieto dve čísla — skutočný kurz tohto prevodu vrátane poplatkov, nie kurz z tabuľky.\n\n## Prečo sa nevypočítava automaticky\n\nPretože vaša banka nepoužila trhový kurz. Použila vlastný, vzala poplatok a zaokrúhlila. Ak by aplikácia vyplnila druhé číslo z kurzovej tabuľky, cieľový účet by sa s týmto rozdielom navždy rozchádzal.\n\n## Nákup meny\n\nZmenárenský obchod je prevod medzi dvoma účtami v rôznych menách. Nie je potrebné nič iné: suma, ktorá odišla, suma, ktorá prišla, a dva účty.\n\n> Prevod medzi účtami rôznych vlastníkov nie je prevod — na jednej strane ide o výdavok. Prevody sú určené pre peniaze, ktoré sú stále vaše."
       },
+      "fees": {
+        "title": "Poplatky pri transakcii",
+        "summary": "Čo si banka nechala navyše, zapísané vedľa sumy.",
+        "body": "Karta v zahraničí, prevod medzi bankami, výber z burzy — banka si často nechá niečo navyše k samotnej sume. To je poplatok a transakcia ho nesie vedľa svojej sumy.\n\n---\n\n## Ako ho zapísať\n\nVo formulári otvorte **Ďalšie** a vyplňte **Poplatok**. Má vlastnú menu, menu účtu, kým nevyberiete inú. Ak ho necháte prázdny, transakcia poplatok nemá.\n\n## Čo mení\n\n- Zostatok účtu. Poplatok odchádza z účtu spolu so sumou.\n- Nič iné. Suma zostáva, akú ste napísali, a rozpočet poplatok jej kategórii nezapočíta.\n\n## Kde ho vidno\n\nOtvorte transakciu a poplatok je v jej podrobnostiach. Pripojený účet monobank hlási províziu banky, takže tieto transakcie prídu s poplatkom už zapísaným.\n\n## Prehľad Poplatky\n\nPrehľady majú pre poplatky vlastný panel: celkovú sumu za obdobie a potom ten istý súčet podľa účtu a podľa typu transakcie. Ťuknite na účet a uvidíte transakcie za ním.\n\n---\n\n> Poplatok v inej mene sa prepočíta kurzom uloženým v transakcii, ako všetko ostatné, takže suma za minulý mesiac sa s dnešnými kurzami nehýbe."
+      },
       "names": {
-        "title": "Položka, príjemca, kategória, značka",
-        "summary": "Štyri polia, ktoré odpovedajú na štyri rôzne otázky.",
-        "body": "Transakciu opisujú štyri polia a každé odpovedá na inú otázku.\n\n---\n\n## Položka — čo ste kúpili\n\nVoľný text, jeden riadok. *Káva. Lístok na MHD. Nové pneumatiky.* Zadajte položku, ktorú ste už predtým napísali, a aplikácia vyplní zvyšok transakcie z posledného razu.\n\n## Príjemca — komu sa platilo\n\nObchod, osoba, služba. Príjemcovia tvoria vlastný zoznam: rovnaké meno znamená jedného príjemcu bez ohľadu na to, vedľa čoho bolo napísané.\n\n## Kategória — z ktorej peňaženky to prišlo\n\nJediné pole, z ktorého sa vytvárajú prehľady. Kategórie sa vnárajú tak hlboko, ako chcete: *Jedlo › Potraviny › Trh*. Kategória je buď výdavková, alebo príjmová, nikdy nie oboje.\n\n## Značka — čokoľvek iné, čo sa hodí neskôr nájsť\n\nDovolenka, projekt, osoba, s ktorou si delíte náklady. Transakcia môže mať ľubovoľný počet značiek a filter ich dokáže vyfiltrovať.\n\n---\n\n> Vyžaduje sa iba kategória. Ostatné polia sú tu vtedy, keď majú svoj význam, a prázdne vtedy, keď nie."
+        "title": "Čo opisuje transakciu",
+        "summary": "Suma, kategória, účet — a zoznam toho, čo ste kúpili.",
+        "body": "Transakciu opisujú štyri veci a každá odpovedá na inú otázku.\n\n---\n\n## Suma — koľko odišlo alebo prišlo\n\nJediné pole, bez ktorého sa nezaobídete. Výdavky sú záporné, príjmy kladné; znamienko doplní aplikácia podľa zvoleného druhu.\n\n## Kategória — z ktorého vrecka\n\nPole, o ktoré sa opierajú prehľady. Kategórie sa vnárajú ľubovoľne hlboko: *Jedlo › Potraviny › Trh.* Kategória patrí buď výdavkom, alebo príjmom, nikdy obom.\n\n## Účet — kde peniaze ležali\n\nKarta, hotovosť, sporenie. Prevod menuje dva účty a neráta sa ani ako výdavok, ani ako príjem.\n\n## Zoznam — čo sa vlastne kúpilo\n\nJeden riadok na položku: *káva, chlieb, nové pneumatiky.* Každá položka môže niesť vlastnú cenu. Zo zoznamu vznikajú prehľady Položky a Zoznamy.\n\n---\n\n> Vedľa týchto štyroch stoja štítky — na to, na čo kategória neodpovie: dovolenka, rekonštrukcia, človek, s ktorým delíte náklady."
+      },
+      "items": {
+        "title": "Položky a ich ceny",
+        "summary": "Transakcia nesie zoznam a každý riadok môže niesť cenu.",
+        "body": "Nákup je málokedy jedna vec, preto transakcia drží zoznam, nie názov.\n\n---\n\n## Písanie zoznamu\n\nNapíšte položku a stlačte **Pridať položku**, alebo jednoducho napíšte čiarku — oboje uzavrie riadok a otvorí ďalší. Každý riadok sa dá neskôr upraviť a krížik ho odstráni.\n\nAk radšej napíšete jeden riadok a hotovo, vypnite **Pridávať položky po jednej** v **Nastavenia › Transakcie › Položky** a pole sa vráti k obyčajnému textu.\n\n## Cena pri položke\n\nÚzke pole vedľa položky je to, koľko stál ten riadok. Je nepovinné a nič nemení: suma transakcie zostáva taká, akú ste napísali. Existuje, aby sa dala účtenka uchovať celá a aby prehľad Položky vedel povedať, koľko naozaj stojí káva.\n\nKeď transakcia drží jedinú položku, tá jednoducho vlastní celú sumu. Keď ich drží viac, karta nad zoznamom ukazuje, akú časť celku pokrývajú zapísané ceny.\n\n## Katalóg\n\n**Nastavenia › Usporiadanie › Položky** vypíše každú položku, ktorú ste kedy napísali, ako často sa kupovala, a dovolí jej dať obvyklú cenu a obvyklú kategóriu.\n\n---\n\n> Položky sa porovnávajú bez ohľadu na veľkosť písmen: *Káva*, *káva* a *KÁVA* sú jedna položka, vedená pod tvarom, ktorý ste použili prvý."
+      },
+      "receipts": {
+        "title": "Ako sa číta účtenka",
+        "summary": "Odfoťte ju a suma, mena aj každý riadok sa doplnia.",
+        "body": "Účtenka už obsahuje všetko, čo transakcia potrebuje, takže ju aplikácia môže prečítať namiesto vás.\n\n---\n\n## Ako to prebieha\n\nOtvorte **Pridať fotku** a hore zapnite **Naskenovať účtenku**: fotku, ktorú potom pridáte, z fotoaparátu aj z galérie, prečíta model a doplní sumu, menu a každú položku s cenou, ktorá sa za ňu zaplatila. Prepínač je pri každom otvorení okna vypnutý a keď je vypnutý, fotka sa len pripojí.\n\nTak či tak fotka zostane pri transakcii ako príloha, takže papier môžete vyhodiť.\n\n## Pri transakcii, ktorá už existuje\n\nSkenovanie v otvorenej transakcii iba pridáva položky. Nič, čo tam už bolo, sa neodstráni, suma a mena zostanú tak, a transakcia z banky zostane bankovou transakciou. Položky, ktoré prišli z účtenky, sú orámované farbou aplikácie, aby ste videli, čo sken priniesol.\n\n## Fotky a vaše zálohy\n\nKaždá záloha, ktorú aplikácia vytvorí, nesie so sebou aj fotky účteniek, ako `photos.zip` vedľa evidencie, a obnovenie tej zálohy ich vráti. Samotný `photos.zip` sa dá vrátiť cez **Obnoviť zo zálohy** na obrazovke Zálohy: fotky sa vrátia a evidencia zostane, aká je.\n\n## Čo to potrebuje\n\nKľúč k modelu, ktorý vidí. Postačí ktorýkoľvek z troch poskytovateľov; nastavte ho v **Nastavenia › Asistent**. Bez kľúča to tlačidlo oznámi a nič iné neurobí.\n\n---\n\n> Obrázok ide k modelu, ktorý ste si vybrali, a nikomu inému. To, čo sa vráti, je koncept: pred uložením ho skontrolujte."
+      },
+      "sources": {
+        "title": "Odkiaľ záznam prišiel",
+        "summary": "Každá transakcia si pamätá, kto ju napísal.",
+        "body": "Záznam napísaný rukou a záznam vytvorený bankou si nezaslúžia rovnakú dôveru, preto každý nesie svoj pôvod.\n\n---\n\n## Pôvody\n\n- **Ručne** — napísali ste ho vy.\n- **Hlas** — nadiktovaný widgetu alebo asistentovi.\n- **Asistent** — asistent ho navrhol a vy ste ho prijali.\n- **Účtenka** — prečítaný z fotky účtenky.\n- **Upozornenie** — zostavený z bankovej notifikácie, ktorú telefón dostal.\n- **Synchronizácia banky** — stiahnutý z banky, ktorú ste pripojili.\n- **Importovať** — prenesený z inej aplikácie.\n- **Plán** — vytvorený opakovaným pravidlom.\n\n## Kde ho vidno\n\nOtvorte transakciu a pôvod je v zozname podrobností. Záznam stiahnutý z pripojenej banky tam namiesto toho ukazuje názov toho pripojenia spolu s okamihom, keď prišiel. Pôvod sa potom už nikdy nemení: úprava bankového záznamu alebo naskenovanie účtenky doň ho nechá, aký bol.\n\n---\n\n> Záznam z pripojenej banky príde ako koncept, pokiaľ nie je **Z pripojených bánk — ako koncepty** vypnuté v **Nastavenia › Transakcie › Prichádzajúce transakcie**. Koncept môžete prijať, upraviť alebo zahodiť a kým tak neurobíte, do prehľadov sa nezapočíta."
       }
     },
     "accounts": {
@@ -964,6 +937,11 @@
       }
     },
     "data": {
+      "backups": {
+        "title": "Správa záloh",
+        "summary": "Kde kópie žijú, koľko sa ich drží a ako sa jedna vráti.",
+        "body": "Záloha je jediná časť aplikácie, ktorá má prežiť telefón, preto sa oplatí vedieť, kde je.\n\n---\n\n## Kde žijú\n\nKaždá záloha je priečinok vo vlastnom úložisku aplikácie: evidencia a vedľa nej fotky účteniek. Odinštalovanie aplikácie toto úložisko odstráni a zálohy spolu s ním.\n\nDrží sa dvadsať najnovších. Vytvorenie dvadsiatej prvej odstráni najstaršiu.\n\n## Vlastný priečinok\n\nStlačte **Vybrať priečinok pre kópie** pod zoznamom a každá nová záloha sa zapíše aj tam. Ten priečinok je mimo aplikácie, takže jeho kópie prežijú odinštalovanie. **Zabudnúť priečinok** to zastaví.\n\n## Podľa plánu\n\nV časti **Import a export** vytvorí **Automatická kópia** zálohu raz za toľko a toľko hodín, dní alebo týždňov. Android ju spúšťa na pozadí, keď uzná za vhodné, takže presný okamih sa posúva.\n\n## Vrátenie zálohy\n\n- **Obnoviť z tejto** pri zálohe v zozname nahradí ňou všetko v aplikácii, vrátane fotiek.\n- **Obnoviť zo zálohy** pod zoznamom vezme súbor odkiaľkoľvek: evidenciu `.osb`, `photos.zip` s účtenkami alebo ktorýkoľvek z nich zapečatený ako `.enc`. Evidencia nahradí všetko; archív fotiek vráti len fotky.\n\n## Vymazanie všetkého\n\n**Vymazať všetky údaje** na konci časti **Import a export** vyprázdni evidenciu a zruší zámok aplikácie aj kľúče, ktoré ste uložili.\n\n> Obnovu ani vymazanie nemožno vrátiť a obe sa pred začatím spýtajú."
+      },
       "import": {
         "title": "Prenos údajov z inej aplikácie",
         "summary": "Záloha z Bluecoins, ktorú pred zapisovaním namapujete.",
@@ -972,41 +950,29 @@
       "formats": {
         "title": "Čo obsahuje jednotlivé formáty",
         "summary": "Tri cesty von a čo z toho prežije.",
-        "body": "Aplikácia zapisuje tri druhy súborov a tie sú vhodné na tri rôzne účely.\n\n---\n\n## .osb – celá účtovná kniha\n\nObyčajná databáza SQLite s vlastným názvom. Je v nej všetko: účty, kategórie, rozpočty, pravidlá, prílohy a každá transakcia. Toto je záloha a takto sa aplikácia obnoví presne do stavu, v akom bola.\n\nPrípona existuje preto, aby ju telefón neotváral v inej aplikácii. Obsah nie je nijako proprietárny.\n\n## JSON – účtovná kniha ako text\n\nKaždá entita v čitateľnej štruktúre na presun do iného nástroja alebo vytvorenie konvertora. Prenáša údaje, nie aplikáciu: nastavenia, prílohy a rozloženie obrazoviek v ňom nie sú.\n\n## CSV – tabuľka transakcií\n\nJeden riadok na transakciu, vhodný do tabuľkového kalkulátora. Dátum, typ, suma, mena, účet, kategória, príjemca, poznámka. Účty a kategórie sú v ňom názvy, nie prepojenia, takže CSV je skôr prehľad než záloha.\n\n---\n\n> Obnovenie zo súboru `.osb` nahradí to, čo je v telefóne. Import formátu JSON k tomu pridáva údaje."
+        "body": "Aplikácia zapisuje tri druhy súborov a každý sa hodí na niečo iné.\n\n---\n\n## .osb — celá evidencia\n\nObyčajná databáza SQLite s vlastným názvom. Sú v nej účty, kategórie, rozpočty, pravidlá a každá transakcia a jej obnovenie vráti aplikáciu presne tam, kde bola.\n\nZáloha, ktorú aplikácia vytvorí, je priečinok s dvoma súbormi: `ledger.osb`, čo je táto databáza, a `photos.zip`, fotky účteniek pripojené k transakciám. **Záloha (.osb)** v exporte uloží iba evidenciu, bez fotiek.\n\nPrípona existuje, aby telefón súbor neotváral niečím iným. Na obsahu nie je nič uzavreté.\n\n## JSON — evidencia ako text\n\nKaždá entita v čitateľnej štruktúre, na presun do iného nástroja alebo na napísanie prevodníka. Nesie údaje, nie aplikáciu: nastavenia, prílohy a rozloženie obrazoviek v ňom nie sú. Aplikácia JSON zapisuje, ale späť ho nečíta.\n\n## CSV — tabuľka transakcií\n\nJeden riadok na transakciu, pre tabuľkový procesor. Dátum, typ, suma, mena, účet, kategória, položky, poznámka a poplatok. Účty a kategórie sú v ňom názvy, nie odkazy, takže CSV je výkaz, nie záloha.\n\n---\n\n> Obnovenie `.osb` nahradí to, čo je v telefóne. Nič sa nezlučuje."
       },
       "sealed": {
         "title": "Zatavené zálohy",
         "summary": "Kópia, ktorá je nepoužiteľná pre kohokoľvek, kto ju nájde.",
-        "body": "Záloha je kompletná kópia všetkého, čo ste kedy zaznamenali. V telefóne, v cloudovom priečinku, v chate so sebou samým – je to súbor a súbory cestujú.\n\n---\n\n## Čo robí zašifrovanie\n\nKópia sa zašifruje ešte predtým, ako opustí aplikáciu, pomocou hesla, ktoré si zvolíte. Bez tohto hesla je súbor len sled bajtov. S ním ho aplikácia prečíta presne takého, aký bol.\n\n## Vlastné heslo\n\nHeslo zálohy nie je PIN kód aplikácie. PIN chráni telefón vo vrecku, na to stačí šesť číslic a dá sa zmeniť hneď, ako máte podozrenie. Súbor v cloude však môže byť kopírovaný a napádaný tak dlho, ako si niekto zmyslí, preto potrebuje skutočné heslo.\n\n## Čo s ním\n\nZapisujte si ho niekam mimo telefónu. Žiadna obnova neexistuje: aplikácia nedokáže otvoriť zašifrovanú kópiu bez hesla a nikto iný tiež nie. To je celý zmysel.\n\n> Automatické kopie môžu byť tiež zašifrované. Nastavte heslo raz a každá kópia, ktorú aplikácia potom vytvorí, bude zašifrovaná ním."
-      }
-    },
-    "cloud": {
-      "what": {
-        "title": "Čo sa nahráva",
-        "summary": "Jeden súbor, keď oň požiadate, a nič iné.",
-        "body": "Prepojenie cloudovej služby robí jedinú vec: dáva aplikácii priečinok, do ktorého môže uložiť zálohu.\n\n---\n\n## Čo sa odosiela\n\nNajnovší súbor zálohy, a to iba vtedy, keď sa záloha vytvorí – manuálne alebo v nastavenom intervale. Je to ten istý súbor, ktorý aplikácia zapisuje do telefónu.\n\n## Čo sa nikdy neodosiela\n\n- Vaše transakcie ako transakcie. Nič sa nesynchronizuje riadok po riadku nikde inde.\n- Vaše kľúče a bankové tokeny. Sú uložené v zabezpečenom úložisku telefónu a nie sú súčasťou zálohy.\n- Vôbec nič, ak ste neprepojili žiadnu službu.\n\n## Kam to smeruje\n\nDo špeciálneho priečinka aplikácie vo vašom účte. Aplikácia vidí len to, čo tam sama uložila – nemá oprávnenie na zvyšok vašich súborov.\n\n> Pred zapnutím nahrávania zálohy zašifrujte. Cloudový účet je vzdialený jedno heslo od cudzej osoby a zašifrovaný súbor pre ňu nemá žiadnu hodnotu."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Tri služby, jedno rozhranie, jeden rozdiel medzi nimi.",
-        "body": "Všetky tri robia tú istú prácu a prepájajú sa rovnako: prihlásite sa, aplikácia získa priečinok a zálohy smerujú tam.\n\n---\n\n## Čo od vás každá žiada\n\n- **Dropbox** – prihlásenie a priečinok. Netreba nič registrovať ani nastavovať.\n- **Google Drive** – prihlásenie cez Google a prístup obmedzený na vlastný priečinok aplikácie.\n- **OneDrive** – prihlásenie cez Microsoft za rovnakých podmienok.\n\n## Odpojenie\n\nOdpojenie vymaže pamäť na prepojenie a zastaví nahrávanie. Už odovzdané súbory zostávajú tam, kde sú; aplikácia nedokáže vymazať to, k čomu už nemá prístup, a neurobila by to bez vyžiadania.\n\n## Pridanie ďalšej\n\nSlužba je jeden súbor implementujúci jedno rozhranie. Nič v aplikácii nerozoznáva rozdiel medzi nimi, preto tá tretia zabrala popoludnie namiesto prepisovania.\n\n> V jeden moment je prepojená iba jedna služba. Výber novej nahradí tú predchádzajúcu."
-      },
-      "auto": {
-        "title": "Automatické nahranie",
-        "summary": "Kedy prebieha a čo sa stane, ak zlyhá.",
-        "body": "Automatické nahranie odošle každú novú zálohu do prepojenej služby bez ďalšieho potvrdenia.\n\n---\n\n## Kedy prebieha\n\nPo vytvorení zálohy – podľa nastaveného intervalu alebo manuálne. Neexistuje žiadny samostatný plán nahraní: vytvorí sa kópia a tá sa odošle.\n\n## Kedy nemôže prebehnúť\n\nNahranie sa preskočí a aplikácia o tom informuje. V priečinku nezostane neúplný súbor a lokálna kópia v telefóne nie je ovplyvnená. Ďalšia záloha sa o to pokúsi znova.\n\nBežné dôvody:\n\n1. Žiadne pripojenie.\n2. Služba bola odpojená alebo stratila oprávnenie.\n3. Kľúče sú uzamknuté a zašifrovanú kopíciu nemožno zapísať.\n\n## Kontrola\n\nObrazovka cloudu zobrazuje, kedy prebehlo posledné nahranie. Ak je tento dátum starší ako posledná záloha, nahranie neprešlo.\n\n> Nahranie nikdy neprebehne potichu cez mobilné dáta bez toho, aby najskôr vznikla záloha – neexistuje žiadna pozadia sieťová prevádzka okrem samotnej kópie."
+        "body": "Záloha je úplná kópia všetkého, čo ste kedy zapísali. V telefóne, v cloudovom priečinku, v chate so sebou samým — je to súbor a súbory cestujú.\n\n---\n\n## Čo robí zapečatenie\n\nZapečatená záloha sa šifruje už pri zápise, heslom, ktoré si zvolíte. Zapečatené sú oba jej súbory: evidencia sa stane `ledger.osb.enc` a archív fotiek `photos.zip.enc`. Bez hesla sú to len bajty. S ním ich aplikácia prečíta presne také, aké boli.\n\n## Vlastné heslo\n\nHeslo zálohy nie je PIN aplikácie. PIN stráži telefón vo vrecku, na to stačí šesť číslic, a dá sa zmeniť hneď, ako niečo tušíte. Súbor v cloude sa dá skopírovať a útočiť naň, ako dlho sa komu zachce, a potrebuje skutočné heslo.\n\n## Čo s ním\n\nZapíšte si ho niekam, čo nie je telefón. Obnova neexistuje: aplikácia zapečatenú kópiu bez hesla neotvorí, a nikto iný tiež nie. O to presne ide.\n\n> Automatické kópie sa po nastavení hesla pečatia tiež. **Záloha (.osb)** uložená z exportu nie: je to holá evidencia."
       }
     },
     "security": {
       "lock": {
         "title": "Zámok a ukladanie kľúčov",
         "summary": "Čo chráni PIN kód a čo chráni samotné kľúče.",
-        "body": "Chránia sa dve rôzne veci a dvoma rôznymi spôsobmi.\n\n---\n\n## Zámok aplikácie\n\nPIN kód alebo biometria telefónu sa vyžadujú pri otvorení aplikácie. Zabraňujú tomu, aby človek držiaci váš odomknutý telefón videl vaše záznamy. Nejde o šifrovanie: databáza je v telefóne v oboch prípadoch.\n\n## Kľúče\n\nAPI kľúče a bankové tokeny nie sú v databáze. Nachádzajú sa v zabezpečenom úložisku telefónu, ktoré je na moderných zariadeniach s Androidom chránené hardvérom, a čítajú sa výlučne v okamihu použitia.\n\nKeď je trezor uzamknutý, asistent a banky to jasne oznámia namiesto zlyhania iným spôsobom.\n\n## Čo zapnúť\n\n- Zámok, ak má váš telefón občas v ruke niekto iný.\n- Zašifrované zálohy, ak kópia opustí telefón.\n- Oboje, ak nosíte telefón mimo domu.\n\n> Zámok možno vyžadovať aj pred otvorením formulára vo widgete, takže zamknutý telefón neumožní pridať transakciu z domovskej obrazovky."
+        "body": "Chránia sa dve rôzne veci a dvoma rôznymi spôsobmi.\n\n---\n\n## Zámok aplikácie\n\nPIN kód alebo biometria telefónu sa vyžadujú pri otvorení aplikácie. Zabraňujú tomu, aby človek držiaci váš odomknutý telefón videl vaše záznamy. Nejde o šifrovanie: databáza je v telefóne v oboch prípadoch.\n\n## Kľúče\n\nAPI kľúče a bankové tokeny nie sú v databáze. Nachádzajú sa v zabezpečenom úložisku telefónu, ktoré je na moderných zariadeniach s Androidom chránené hardvérom, a čítajú sa výlučne v okamihu použitia.\n\n## Čo zapnúť\n\n- Zámok, ak má váš telefón občas v ruke niekto iný.\n- Zašifrované zálohy, ak kópia opustí telefón.\n- Oboje, ak nosíte telefón mimo domu.\n\n> Zámok možno vyžadovať aj pred otvorením formulára vo widgete, takže zamknutý telefón neumožní pridať transakciu z domovskej obrazovky."
       },
       "apk": {
         "title": "Čo prezrádza inštalačný balík",
         "summary": "Zistené z dodaného súboru, nie len predpokladané.",
         "body": "APK je archív typu zip. Každý, kto ho má, ho môže rozbaliť, prečítať si jeho zdroje a dekompilovať jeho kód. Otázka teda nie je, či sa dá prečítať, ale čo sa v ňom dá nájsť.\n\n---\n\n## Čo v ňom nie je\n\n- Žiadny API kľúč. Ani váš, ani vývojárov – neexistuje žiaden server, žiaden účet a nič, čo by sa fakturovalo.\n- Žiadny token, žiadne heslo, žiadna počiatočná fráza.\n- Žiadna účtovná kniha. Vaše dáta nikdy neopustia telefón, v ktorom boli vytvorené.\n\n## Čo v ňom je\n\nKód, reťazce rozhrania v každom podporovanom jazyku a ikony. Všetko je aj tak na Gitu.\n\n## Prečo je to takto postavené\n\nPretože alternatívou je kľúč v `strings.xml`, ktorý je vzdialený jeden príkaz `grep` od kohokoľvek, a účet na vaše meno. Kľúč, ktorý vložíte, má len váš telefón.\n\n> Vydaná verzia je minimalizovaná a očistená, čo čítanie robí spôr únavným než nemožným. To je úprimný popis toho, čo obfuskácia prináša."
+      },
+      "diagnostics": {
+        "title": "Odoslanie diagnostiky",
+        "summary": "Záznam toho, čo robila aplikácia, nikdy toho, čo ste minuli.",
+        "body": "Keď sa niečo pokazí — synchronizácia sa zastaví, import odmietne — aplikácia si vedie krátky záznam, ktorý to dokáže neskôr vysvetliť. Zostáva v telefóne, kým ho sami neodošlete.\n\n---\n\n## Ako ho odoslať\n\nOtvorte **O aplikácii** a nájdite **Diagnostika**. Sú tam dve tlačidlá:\n\n- **Odoslať e-mailom** — otvorí poštovú aplikáciu so súborom v prílohe a bez vyplneného príjemcu. Bez poštovej aplikácie sa namiesto toho otvorí ponuka zdieľania.\n- **Uložiť do priečinka** — zapíše súbor do priečinka, ktorý ste vybrali pre kópie, alebo vás požiada, aby ste nejaký vybrali.\n\n## Čo záznam obsahuje\n\n- Na začiatku: verziu a zostavenie aplikácie, verziu Androidu a model telefónu.\n- Čo aplikácia robila a kedy: spustil sa beh na pozadí, synchronizácia s bankou zapísala niekoľko riadkov, import zlyhal.\n- Počty, trvania a názvy chýb.\n\n## Čo nikdy neobsahuje\n\n- Sumy, zostatky, poznámky, príjemcov ani názvy vašich účtov, kategórií a štítkov.\n- Text notifikácií a to, čo ste sa pýtali asistenta.\n- Tokeny, kľúče a heslá.\n\nDlhé rady číslic, IBAN-y, reťazce podobné tokenom a e-mailové adresy sa pred zápisom riadku zamaskujú, ako druhá poistka.\n\n---\n\n> Nič sa neodosiela automaticky. Záznam v telefóne nikdy nenarastie nad dva malé súbory a odíde len vtedy, keď stlačíte jedno z tých tlačidiel."
       },
       "widgets": {
         "title": "Widgety a zámok",
@@ -1018,12 +984,12 @@
       "setting": {
         "title": "Ako nastaviť limit",
         "summary": "Kategória, suma a to, ako často sa všetko začína odznova.",
-        "body": "Rozpočet je limit na jednu kategóriu. Nesie sumu, menu tejto sumy a obdobie: týždeň, mesiac, štvrťrok alebo rok.\n\n---\n\n## Čo znamená obdobie\n\nObdobie nie je úsek času, pre ktorý si volíte začiatok — je to rytmus. Mesačný rozpočet sa začína odznova prvého dňa každého mesiaca, týždenný na začiatku každého týždňa. Všetko minuté pred zlomom zostáva pri období, ktorému patrilo.\n\n## Jedna kategória, alebo celá vetva\n\nLimit nastavený na nadradenej kategórii počíta všetko, čo je pod ňou. Nastavte ho na Jedlo a káva aj nákupy sa počítajú spolu. Nastavte ďalší aj na Kávu a počítajú sa osobitne — užší limit sa zo širšieho neodpočítava dvakrát.\n\n## Viazanie na jeden účet\n\nRozpočet možno obmedziť na jediný účet. Ak to neurobíte, počíta kategóriu bez ohľadu na to, odkiaľ peniaze odišli.\n\n> Limit je miera, nie zákaz. Pri jeho prekročení sa nič neblokuje; číslo sa jednoducho otočí a povie vám to."
+        "body": "Rozpočet je limit na jednu kategóriu. Nesie sumu, menu, v ktorej je tá suma, a obdobie — týždenné, mesačné, štvrťročné alebo ročné.\n\n---\n\n## Čo znamená obdobie\n\nObdobie nie je dĺžka času, ktorej začiatok si vyberiete; je to rytmus. Mesačný rozpočet začína znova prvého každého mesiaca, týždenný na začiatku každého týždňa. Čo sa minulo pred zlomom, zostáva pri období, ku ktorému patrilo.\n\n## Presne jedna kategória\n\nLimit počíta kategóriu, na ktorej je nastavený, a nič pod ňou. Rozpočet na Jedlo drží to, čo bolo zapísané priamo pod Jedlo; káva zapísaná pod Káva potrebuje vlastný rozpočet.\n\n## Naviazanie rozpočtu na jeden účet\n\nRozpočet sa dá obmedziť na jediný účet. Ak to nenastavíte, počíta kategóriu bez ohľadu na to, odkiaľ peniaze prišli.\n\n> Limit je miera, nie pravidlo. Po jeho prekročení sa nič nezablokuje; číslo sa jednoducho otočí a dá vám vedieť."
       },
       "counting": {
         "title": "Čo sa doň počíta",
-        "summary": "Prijaté výdavky v kategórii, prepočítané na menu rozpočtu.",
-        "body": "Rozpočet počíta to, čo bolo v jeho kategórii počas aktuálneho obdobia skutočne minuté.\n\n---\n\n## Čo sa počíta\n\n- Výdavky v kategórii alebo v akejkoľvek kategórii pod ňou.\n- Iba prijaté transakcie. Koncept čaká, kým ho prijmete, a zrušená nepríde nikdy.\n- Iba transakcie označené ako počítané do štatistík. To, čo ste odložili nabok, je odložené aj tu.\n\n## Čo nie\n\n- Príjmy, nech nesú akúkoľvek kategóriu.\n- Prevody medzi vlastnými účtami — presun peňazí nie je ich míňanie.\n- Oprava zostatku, ak ste na nej nenechali značku počítať do štatistík.\n\n## Meny\n\nTransakcia v inej mene sa prepočíta kurzom zapísaným na transakcii samotnej, nie dnešným. To, čo rozpočet ukazuje za minulý týždeň, sa s pohybom kurzov nemení.\n\n> Prekročenie sa ukazuje ako suma, o ktorú bol limit prekročený, nie ako záporný zvyšok — otázka zvyčajne znie, ako ďaleko za hranicou, nie ako ďaleko od nuly."
+        "summary": "Prijaté výdavky v tej jednej kategórii, mínus to, čo sa vrátilo.",
+        "body": "Rozpočet počíta, čo sa v jeho kategórii počas aktuálneho obdobia naozaj minulo.\n\n---\n\n## Čo sa počíta\n\n- Výdavky priamo v tej kategórii. Kategória pod ňou sa nezahŕňa: rozpočet na Jedlo nevidí, čo bolo zapísané pod Potraviny.\n- Vrátenia v kategórii. Výdavok zapísaný s plusom — peniaze, ktoré sa vracajú — odpočíta svoju sumu od minutého.\n- Iba prijaté transakcie. Koncept čaká, kým ho prijmete, a zrušený nepríde nikdy.\n\n## Čo nie\n\n- Príjem, nech má akúkoľvek kategóriu.\n- Prevody medzi vlastnými účtmi — presun peňazí nie je ich míňanie.\n- Korekcie zostatku.\n\n## Keď sa vrátilo viac, než odišlo\n\nObdobie, v ktorom vrátenia prevážia míňanie, sa počíta ako nič neminuté. Rozpočet ukáže celý limit ako zostávajúci, nikdy viac, a žiadne upozornenie nepríde.\n\n## Meny\n\nTransakcia v inej mene sa prepočíta kurzom uloženým v samotnej transakcii, nie dnešným kurzom. To, čo rozpočet ukazuje za minulý týždeň, sa s pohybom kurzov neposúva.\n\n> Prekročenie limitu sa ukazuje ako suma, o ktorú bol prekročený, nie ako záporný zvyšok — otázka zvyčajne znie, o koľko je to viac, nie ako ďaleko od nuly."
       }
     },
     "reports": {
@@ -1036,13 +1002,18 @@
         "title": "Čo prehľady vynechávajú",
         "summary": "Prevody a všetko, čo ste nechceli započítať.",
         "body": "Výkaz je súčet s pravidlami a pravidlá sú dôležitejšie ako samotný súčet.\n\n---\n\n## Prevody sa nikdy nepočítajú\n\nPresun peňazí z hotovosti na kartu nie je výdavok. Keby sa počítal, mesiac, v ktorom ste presúvali peniaze, by vyzeral ako mesiac, v ktorom ste ich minuli. Obidve časti prevodu sú vylúčené z oboch celkových súčtov.\n\n## Nezaradené účty sú mimo celkového súčtu\n\nÚčet, ktorého typ patrí do skupiny nezaradených, sa sleduje, ale nepripočítava sa k vášmu čistému majetku ani k peniazom, ktoré môžete utratiť. Na jeho stave sa nič iné nemení.\n\n## Čo tu znamená príjem a výdavok\n\nZnamienko sumy a nič iné. Vrátenie peňazí je príjem, pretože peniaze prišli; kategória záporného príjmu nie je potrebná a neexistuje.\n\n## Prepočet a potom súčet\n\nSumy v iných menách sa prepočítajú na základnú menu kurzom uvedeným v každej transakcii a až potom sa sčítajú. Preto sa minuloročný výkaz nezmení, keď sa zmení dnešný kurz.\n\n> Kategória bez transakcií v danom období sa nezobrazí. Prázdny výsek nie je informácia."
+      },
+      "tabs": {
+        "title": "Deväť prehľadov",
+        "summary": "Jedno obdobie, deväť spôsobov, ako sa naň pozrieť.",
+        "body": "Lišta vľavo drží všetky prehľady. Všetky čítajú to isté obdobie, zvolené raz hore.\n\n---\n\n## Na čo každý odpovedá\n\n- **Prehľad** — koľko obdobie stálo a ako sa to porovnáva s predchádzajúcim.\n- **Kategórie** — kam išli peniaze, ako pruh, na ktorý môžete ťuknúť a nechať len kategórie, ktoré vás zaujímajú.\n- **Položky** — čo ste kúpili, riadok po riadku, s počtom a sumou.\n- **Zoznamy** — tie isté nákupy brané vcelku, takže opakovaný košík sa ukáže ako jedna vec.\n- **Štítky** — koľko vás stál každý štítok.\n- **Rozpočty** — každý rozpočet oproti tomu, čo sa v období naozaj minulo.\n- **Tok** — príjmy oproti výdavkom, obdobie po období.\n- **Majetok** — čo vlastníte, v čase.\n- **Poplatky** — čo si banky a burzy strhli navyše, podľa účtu a podľa typu transakcie.\n\n## Ich usporiadanie\n\n**Vzhľad › Panely prehľadov** určuje, ktoré prehľady lišta drží a v akom poradí; aspoň jeden vždy zostane. Krátke potiahnutie nahor alebo nadol kdekoľvek na lište prejde na ďalší prehľad.\n\n## Ako sa dostať k transakciám za číslom\n\nKaždý riadok, pruh aj skupina sa dajú ťuknúť. Ťuknutie otvorí zoznam transakcií už vyfiltrovaný presne na to, z čoho sa číslo skladalo.\n\n---\n\n> Položky a Zoznamy sa budujú z položiek, ktoré píšete. Transakcia bez zoznamu sa započíta do súčtov, ale v týchto dvoch nemá čo ukázať."
       }
     },
     "rhythm": {
       "recurring": {
         "title": "Pravidelné platby",
         "summary": "Čo sa vytvára, kedy a čo na vás čaká.",
-        "body": "Nájomné, predplatné, výplata — peniaze, ktoré sa pohybujú podľa harmonogramu, možno zadať raz a opakovať.\n\n---\n\n## Čo obsahuje opakovanie\n\nKompletnú transakciu — sumu, účet, kategóriu, príjemcu, poznámku — a rytmus: denný, týždenný, mesačný alebo ročný od zvoleného dátumu.\n\n## Kedy sa spúšťa\n\nAplikácia kontroluje stav pri každom spustení a úloha na pozadí prebieha, keď je zatvorená. Vytvorí sa každé spustenie, ktoré nastalo od poslednej kontroly, takže telefón, ktorý bol týždeň vypnutý, sa zosynchronizuje namiesto toho, aby stratil záznamy.\n\n## Pripomienky\n\nPripomienka môže prísť pred spustením, dvanásť hodín vopred, takže platbu, ktorú musíte vykonať ručne, nezabudnete urobiť na druhý deň.\n\n## Zastavenie\n\nOpakovanie možno pozastaviť alebo vymazať a ani jedno sa nedotkne transakcií, ktoré už vytvorilo. Teraz sú to bežné riadky.\n\n> Nič sa neodhaduje. Opakovanie vytvorí presne to, čo ste doň napísali, v deň splatnosti a nikdy samo neupraví sumu."
+        "body": "Nájomné, predplatné, výplata — peniaze, ktoré sa pohybujú podľa harmonogramu, možno zadať raz a opakovať.\n\n---\n\n## Čo obsahuje opakovanie\n\nKompletnú transakciu — sumu, účet, kategóriu, príjemcu, poznámku — a rytmus: denný, týždenný, mesačný alebo ročný od zvoleného dátumu.\n\n## Kedy sa spúšťa\n\nAplikácia kontroluje stav pri každom spustení a úloha na pozadí prebieha, keď je zatvorená. Vytvorí sa každé spustenie, ktoré nastalo od poslednej kontroly, takže telefón, ktorý bol týždeň vypnutý, sa zosynchronizuje namiesto toho, aby stratil záznamy.\n\n## Pripomienky\n\nKaždá opakovaná platba zadávaná ručne má vlastnú pripomienku: predvolene deň pred splatnosťou o 12:00. V jej editore nastavíte, koľko dní vopred a o koľkej, alebo pripomienku vypnete. Platba, ktorá sa zapisuje automaticky, pripomienku nepotrebuje a nedostane.\n\n## Zastavenie\n\nOpakovanie možno pozastaviť alebo vymazať a ani jedno sa nedotkne transakcií, ktoré už vytvorilo. Teraz sú to bežné riadky.\n\n> Nič sa neodhaduje. Opakovanie vytvorí presne to, čo ste doň napísali, v deň splatnosti a nikdy samo neupraví sumu."
       },
       "widget": {
         "title": "Miniaplikácia a tvorca",
@@ -1054,7 +1025,7 @@
       "writing": {
         "title": "Ako zapísať transakciu",
         "summary": "Tlačidlo plus, štyri polia, zvyšok podľa potreby.",
-        "body": "**Plus** dole v zozname transakcií otvorí formulár. Povinná je naň len suma.\n\n---\n\n## Štyri polia, na ktorých záleží\n\n1. **Suma.** Klávesnica je kalkulačka: napíš `12+8`, `340/2`, `(50+30)*0.9` a ustáli sa na výsledku. Znamienko určuje tlačidlo **−/+** vnútri poľa, nie mínus z klávesnice.\n2. **Typ.** Výdavok, príjem alebo prevod, hore. Prevod sa pýta na druhý účet, a keď sa meny líšia, aj na to, koľko naozaj prišlo.\n3. **Účet.** Odkiaľ peniaze odišli. Zostáva ten, ktorý si použil naposledy.\n4. **Kategória.** Čím to bolo. Prehľady stoja len na nej.\n\n## Čo je poruke, keď treba\n\n- **Položka** — čo si kúpil, vlastnými slovami. Napíš tú, ktorú si už použil, a zvyšok formulára sa vyplní ako minule.\n- **Príjemca** — komu bolo zaplatené.\n- **Štítky** — všetko, podľa čoho budeš chcieť neskôr filtrovať.\n- **Fotka** — sponka pripne účtenku.\n- **Rozdelenie** — delí sumu na časti, každá s vlastnou kategóriou a účtom.\n\n## Rýchlejšie cesty\n\nWidget na ploche otvára ten istý formulár. Pod formulárom je pole s mikrofónom: povedz alebo napíš *káva 45 kartou* a asistent polia vyplní, ty ich len skontroluješ.\n\n> Úprava transakcie je tá istá obrazovka. Nič z napísaného sa nestratí tým, že ju otvoríš znova."
+        "body": "**Plus** v spodnej časti zoznamu transakcií otvorí formulár. Povinná je v ňom iba suma.\n\n---\n\n## Štyri, na ktorých záleží\n\n1. **Suma.** Klávesnica je kalkulačka: napíšte `12+8`, `340/2`, `(50+30)*0.9` a ustáli sa na výsledku. Znamienko určuje tlačidlo **−/+** v poli, nie napísané mínus.\n2. **Typ.** Výdavok, príjem alebo prevod, hore. Prevod si vypýta druhý účet a pri rôznych menách aj to, čo skutočne prišlo.\n3. **Účet.** Kde sa peniaze pohli. Zostáva na tom, ktorý ste použili naposledy.\n4. **Kategória.** Čo to bolo. Prehľady stoja na nej a na ničom inom.\n\n## Čo je poruke, keď to potrebujete\n\n- **Položka** — čo ste kúpili, vlastnými slovami. Po dvoch písmenách sa ponúknu všetky zodpovedajúce položky, ktoré ste už niekedy zapísali. Výber jednej nastaví typ a znamienko z minulého razu; suma a mena prídu z toho istého razu a účet s kategóriou sú tie, ktoré ste s ňou používali najčastejšie. Čo z toho sa prevezme, určuje **Nastavenia › Transakcie › Pri výbere položky vyplniť**.\n- **Príjemca** — komu sa platilo.\n- **Štítky** — čokoľvek, podľa čoho budete chcieť neskôr filtrovať.\n- **Fotka** — sponka pripojí účtenku.\n- **Rozdelenie** — rozdelí sumu na časti, každú s vlastnou kategóriou a účtom.\n\n## Čo sa doplní\n\nPrepínače v **Nastavenia › Transakcie › Pri výbere položky vyplniť** platia na dvoch miestach: keď vyberiete položku z návrhov a keď je zapnuté **Začať od poslednej transakcie** a nový formulár sa otvorí rovno s poslednou transakciou. Každý prepínač riadi jedno pole; pole s vypnutým prepínačom zostane, ako bolo.\n\nAsistent sa riadi iba dvoma z nich, účtom a kategóriou, a iba keď je zapnuté aj **Začať od poslednej transakcie**: čo nespoznal z vašich slov, to sa vezme z poslednej transakcie. Štítky a ostatné takto asistent nedopĺňa.\n\n## Rýchlejšie cesty\n\nWidget na ploche otvára ten istý formulár. Pod formulárom je pole s mikrofónom: povedzte alebo napíšte *káva 45 kartou* a asistent vyplní polia, aby ste ich skontrolovali.\n\n> Úprava transakcie je tá istá obrazovka. Opätovným otvorením sa nič, čo ste napísali, nestratí."
       },
       "accounts": {
         "title": "Ako pridať účet",
@@ -1067,23 +1038,28 @@
         "body": "Kategórie sú jediné, z čoho sa stavajú prehľady, takže desať minút na nich stojí za to.\n\n---\n\n## Strom, nie zoznam\n\nKategória môže stáť pod inou: *Jedlo › Potraviny*, *Jedlo › Reštaurácia*. Prehľad číta rodiča aj dieťa, takže na jedlo sa dá pozerať jedným číslom alebo po častiach.\n\n## Výdavok, alebo príjem\n\nKaždá kategória je jedno z dvoch a nemení sa to. Vrátenie peňazí nie je príjmová kategória — sú to peniaze, ktoré prišli do výdavkovej kategórie, a znamienko sumy to hovorí.\n\n## Ako držať zoznam malý\n\nKategória, podľa ktorej si nikdy nefiltroval, ťa stojí ťuknutie navyše pri každej transakcii. Začni s desiatimi. Deliť má zmysel až vtedy, keď je číslo v prehľade prihrubé na otázku, ktorú si naozaj položil.\n\n## Ikona a farba\n\nOboje nepovinné. Kategória bez nich sa kreslí z vlastného názvu, zakaždým tou istou farbou, takže zoznam zostane čitateľný tak či tak.\n\n> Zmazanie kategórie nechá jej transakcie na mieste, bez kategórie. Nič sa nestratí a v ďalšom prehľade sa objavia ako nezaradené."
       },
       "tags": {
-        "title": "Štítky, príjemcovia a položky",
-        "summary": "Tri zoznamy, ktoré sa plnia samy, ako píšeš.",
-        "body": "Tri polia formulára si vedú vlastné zoznamy a všetky tri rastú používaním.\n\n---\n\n## Príjemcovia\n\nObchod alebo človek. Raz napísaný, ďalej ponúkaný. Obrazovka **Payees** ukazuje, koľko ťa každý stál, a umožní premenovať jedného všade naraz.\n\n## Štítky\n\nVšetko, na čo kategória neodpovie: dovolenka, rekonštrukcia, človek, s ktorým delíš výdavky. Transakcia ich unesie niekoľko. Obrazovka **Tags** počíta, ako často sa ktorý používa, a filter ich nájde.\n\n## Položky\n\nČo si vlastne kúpil. Napíš tú, ktorú si už použil, a zvyšok transakcie sa doplní z minula — suma, účet, kategória aj príjemca. Preto sa položku oplatí písať.\n\n---\n\n> Nič z toho nie je povinné. Existuje to preto, aby štvrtá transakcia toho istého druhu stála dve ťuknutia namiesto šiestich."
+        "title": "Položky a štítky",
+        "summary": "Dva zoznamy, ktoré sa plnia samy, ako píšete.",
+        "body": "Dve polia formulára si vedú vlastné zoznamy a oba rastú používaním.\n\n---\n\n## Položky\n\nČo ste kúpili. Začnite písať položku, ktorú ste už použili, a ponúkne sa; vyberte ju a zvyšok transakcie sa vyplní sám — suma z minulého razu, účet a kategória, ktoré ste s ňou používali najčastejšie. Preto sa oplatí položku písať.\n\nObrazovka **Položky** ukazuje každú z nich, ako často sa kupovala, a dovolí jej dať obvyklú cenu a obvyklú kategóriu.\n\n## Štítky\n\nVšetko, na čo kategória neodpovie: dovolenka, rekonštrukcia, človek, s ktorým delíte náklady. Transakcia ich môže niesť niekoľko a každý štítok má vlastnú farbu. Obrazovka **Štítky** počíta, ako často sa ktorý používa, a filter ich nájde.\n\n---\n\n> Ani jedno nie je povinné. Existujú preto, aby štvrtá transakcia rovnakého druhu zabrala dve ťuknutia namiesto šiestich."
       },
       "appearance": {
         "title": "Ako nastaviť vzhľad",
         "summary": "Motív, akcent, sýtosť, povrch a farby, ktoré zostanú čitateľné.",
-        "body": "Všetko o vzhľade je pod **Appearance** a každá zmena je hneď vidieť na náhľade nad ovládaním.\n\n---\n\n## Motív\n\nSvetlý, tmavý, alebo podľa telefónu. Všetky tri sú nakreslené celé — tmavý nie je filter cez svetlý.\n\n## Akcent\n\nŠtrnásť farieb, alebo vlastný odtieň z kolesa. Akcent rozhoduje o tlačidlách, značkách a podtóne plôch.\n\n## Sýtosť a povrch\n\n- **Sýtosť** — živá, bežná alebo tlmená: aké hlasné farby sú.\n- **Povrch** — tónovaný ide za odtieňom akcentu, monochromatický necháva čiernu a sivú a farbu len tam, kde niečo znamená: sumy a ovládanie.\n\n## Farbosleposť\n\nDeuteranopia, protanopia, tritanopia a achromatopsia nahradia farby príjmu, výdavku a prevodu sadou, ktorá zostane rozlíšiteľná. Achromatopsia zloží farbu aj z plôch.\n\n## Veľkosť textu\n\nIde podľa nastavenia prístupnosti Androidu, alebo sa nastaví zvlášť tu.\n\n> Aj spodné záložky sa nastavujú: ktorá pätica obrazoviek tam bude, je na tebe."
+        "body": "Všetko o vzhľade nájdete vo **Vzhľad** a každú zmenu vidno na náhľade nad ovládacími prvkami.\n\n---\n\n## Téma\n\nSvetlá, tmavá, alebo podľa telefónu. Všetky tri sú plne nakreslené — tmavá nie je filter nad svetlou.\n\n## Akcent\n\nŠtrnásť farieb alebo vlastný odtieň z kruhu. Akcent určuje tlačidlá, značky a nádych plôch.\n\n## Sýtosť a plochy\n\n- **Sýtosť** — živá, normálna alebo tlmená, podľa toho, ako hlasné majú farby byť.\n- **Plochy** — tónované nasledujú odtieň akcentu, monochromatické držia čiernu a sivú a farbu nechávajú len tam, kde niečo znamená: pri sumách a ovládacích prvkoch.\n\n## Farebné videnie\n\nDeuteranopia, protanopia, tritanopia a achromatopsia nahradia farby príjmu, výdavku a prevodu sadou, ktorá zostane rozlíšiteľná. Achromatopsia z plôch farbu úplne odstráni.\n\n## Veľkosť písma\n\nRiadi sa veľkosťou z nastavení dostupnosti Androidu, alebo sa nastaví tu samostatne.\n\n## Obrazovky, ktoré si necháte\n\nAplikácia začína iba s **Transakcie**. S jedinou obrazovkou nie je žiadny pás kariet a obrazovka sa jednoducho volá Transakcie. V časti **Karty** môžete pridať kalendár, rozpočty, prehľady a opakované platby — najviac päť obrazoviek, v poradí, v akom ich potiahnete. Transakcie zostávajú vždy. Pri dvoch a viacerých sa pás objaví a obrazovka sa volá Prehľad.\n\n> Tu sa usporadúvajú aj prehľady: **Panely prehľadov** určujú, ktoré z nich lišta obsahuje a v akom poradí."
+      },
+      "sheets": {
+        "title": "Panely a potvrdenia",
+        "summary": "Okná sa vysúvajú zdola a riskantný krok sa spýta raz.",
+        "body": "Výbery, zoznamy a malé formuláre nezaberú celú obrazovku. Vysunú sa zdola ako panel a obrazovka za nimi zostane tam, kde bola.\n\n---\n\n## Panely\n\nPanel sa vysunie od spodného okraja, s malým úchytom hore. Zavriete ho potiahnutím nadol.\n\n## Potvrdenia\n\nVšetko, čo sa nedá vziať späť — mazanie, obnova zálohy, vymazanie údajov — sa spýta raz: **Naozaj to chcete urobiť?**, s tlačidlami **Zrušiť** a **Potvrdiť**. Zrušte alebo panel zotrite a nestane sa nič.\n\n## So zapnutým zámkom aplikácie\n\n**Obnoviť zo zálohy** a **Vymazať všetky údaje** si namiesto obyčajného potvrdenia vypýtajú PIN, aby odomknutý telefón nemohol vymazať ktokoľvek, kto ho zdvihne.\n\n> Jedna otázka, raz. Po potvrdení už nenasleduje žiadny ďalší krok."
       },
       "security": {
         "title": "Ako to zamknúť",
-        "summary": "PIN, biometria, trezor na kľúče a zapečatené zálohy.",
-        "body": "Bezpečnosť je jedna obrazovka a drží štyri rôzne veci.\n\n---\n\n## Zámok aplikácie\n\nPIN a prípadne biometria telefónu. Pýta sa pri otvorení. Zabráni tomu, kto drží tvoj odomknutý telefón, čítať tvoju knihu.\n\n## Zámok widgetu\n\nPridanie transakcie z plochy môže najprv chcieť PIN. Zapnúť to skôr, než existuje zámok aplikácie, sa nedá — nebolo by sa na čo pýtať.\n\n## Trezor\n\nAPI kľúče a bankové tokeny nie sú v databáze. Ležia v zabezpečenom úložisku telefónu a aplikácia povie rovno, keď sú zamknuté, namiesto toho, aby zlyhala inak.\n\n## Zapečatené zálohy\n\nVlastné heslo záloh, iné než PIN, zašifruje každú kópiu ešte predtým, než opustí aplikáciu. Šesť číslic stačí na telefón vo vrecku; súbor v cloude chce skutočné heslo.\n\n---\n\n> Nie je tu účet ani server. Nič na tejto obrazovke nechráni dáta pred nami, pretože ich nikdy nemáme — chráni telefón a súbory, ktoré píše."
+        "summary": "PIN, biometria, zabezpečené úložisko na kľúče a zapečatené zálohy.",
+        "body": "Zabezpečenie je jedna obrazovka a drží štyri samostatné veci.\n\n---\n\n## Zámok aplikácie\n\nPIN a ak chcete, aj biometria telefónu. Vyžaduje sa pri otvorení aplikácie. Zabráni tomu, kto drží váš odomknutý telefón, čítať vašu evidenciu.\n\n## Zámok widgetu\n\nPridanie transakcie z plochy môže najprv vyžadovať PIN. Nedá sa zapnúť skôr, než existuje zámok aplikácie, lebo by nebolo čo pýtať.\n\n## Kľúče\n\nAPI kľúče a bankové tokeny nie sú v databáze. Žijú v zabezpečenom úložisku telefónu a čítajú sa len v okamihu použitia.\n\n## Zapečatené zálohy\n\nVlastné heslo zálohy, oddelené od PIN-u, zašifruje každú zálohu, ktorú aplikácia vytvorí, vrátane kópií zapísaných do vášho priečinka. Šesť číslic stačí na telefón vo vrecku; súbor v cloudovom priečinku potrebuje skutočné heslo.\n\n---\n\n> Neexistuje účet ani server. Nič tu nechráni údaje pred nami, lebo ich nikdy nemáme — chráni telefón a súbory, ktoré zapisuje."
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Nová položka",
     "edit": "Upraviť položku",
     "name": "Názov",
@@ -1104,7 +1080,8 @@
     "orderLeast": "Najmenej časté",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Aspoň tolko"
+    "atLeast": "Aspoň tolko",
+    "sort": "Zoradenie"
   },
   "recurring": {
     "new": "Nový rozvrh",
@@ -1115,6 +1092,7 @@
     "interval": "Každých",
     "autoPost": "Zapisovať automaticky",
     "autoPostHint": "Zapísať transakciu v deň splatnosti bez pýtania.",
+    "reminder": "Pripomienka",
     "skip": "Preskočiť ďalšiu",
     "runNow": "Vykonať splatné",
     "finished": "Ukončené",
@@ -1133,32 +1111,6 @@
     "posted_many": "Zapísané {{count}} transakcie",
     "posted_other": "Zapísaných {{count}} transakcií"
   },
-  "cloud": {
-    "connect": "Pripojiť",
-    "backup": "Záloha",
-    "fieldToken": "Prístupový token",
-    "hintDropbox": "Token, ktorý si vytvoríte v Dropbox App Console. Dosiahne len na vlastný priečinok.",
-    "hintDrive": "Prístupový token, ktorý si vygeneruješ sám. Dosiahne len na priečinok, ktorý pre túto aplikáciu vedie Drive.",
-    "services": "Kam ukladať",
-    "chooseService": "Vyberte službu",
-    "linked": "Pripojené k {{name}}",
-    "notLinked": "Nepripojené",
-    "uploadNow": "Nahrať poslednú kópiu",
-    "uploading": "Nahrávam…",
-    "uploaded": "Nahraté {{name}}",
-    "uploadNothing": "Zatiaľ nie je čo nahrať",
-    "uploadOff": "Nie je pripojená žiadna služba",
-    "autoUpload": "Nahrávať každú kópiu",
-    "autoUploadHint": "Každá automatická kópia odíde, len čo vznikne.",
-    "lastUpload": "Naposledy {{when}}",
-    "neverUploaded": "Zatiaľ nič nenahraté",
-    "errorCredentials": "Služba tieto údaje odmietla",
-    "errorNetwork": "Službu sa nepodarilo kontaktovať",
-    "errorRateLimited": "Služba žiada o prestávku",
-    "errorMalformed": "Služba odpovedala niečím nečitateľným",
-    "errorUnsupported": "To táto služba zatiaľ nevie",
-    "hintOnedrive": "Vlož prístupový token OneDrive."
-  },
   "apiKeys": {
     "banking": "Bankovníctvo",
     "ai": "Poskytovatelia AI",
@@ -1171,14 +1123,12 @@
     "fiatHint": "Kurzy mien.",
     "cryptoHint": "Kurzy kryptomien.",
     "check": "Overiť",
+    "keyPlaceholder": "Vložte kľúč",
     "keyValid": "Kľúč funguje",
     "keyInvalid": "Kľúč bol odmietnutý",
     "keyUnknown": "Nepodarilo sa overiť",
     "currencies": "Meny",
     "aiShort": "AI",
-    "about": "Ako to funguje",
-    "aboutBody": "Kľúče ležia zašifrované. Tvoje heslo ich otvorí na zvolený počet dní, potom sa samy zamknú. Zmazanie nepýta heslo — zámerne, lebo ak je telefón preč, páliť treba rýchlo.",
-    "days": "Dní",
     "attempts": "Pokusov",
     "eraseAfter": "Zmazať po chybách"
   },
@@ -1191,27 +1141,24 @@
     "budgetOver": "Rozpočet prekročený",
     "budgetOverHint": "Keď rozpočet presiahne svoj limit.",
     "recurringDue": "Splatnosť opakovanej platby",
-    "recurringDueHint": "Pol dňa pred platbou, ktorú zadávate manuálne.",
+    "recurringDueHint": "Každá platba zadávaná ručne má vlastnú pripomienku – deň vopred o 12:00, ak v jej editore nenastavíte inak.",
     "recurringDueBody": "{{name}} má splatnosť",
-    "vaultExpiry": "Uzamknutie trezora kľúčov",
-    "vaultExpiryHint": "Predtým, ako trezor zabudne váš kľúč a znova požiada o heslo.",
     "draftsWaiting": "Koncepty čakajú",
     "draftsWaitingHint": "Časť záznamov sú stále koncepty.",
-    "draftsBody": "Doplňte koncepty, ktoré čakajú.",
+    "draftsCount_one": "{{count}} koncept čaká na doplnenie.",
+    "draftsCount_few": "{{count}} koncepty čakajú na doplnenie.",
+    "draftsCount_many": "{{count}} konceptu čaká na doplnenie.",
+    "draftsCount_other": "{{count}} konceptov čaká na doplnenie.",
     "systemHint": "Odosiela Android, prichádza aj pri zatvorenej aplikácii.",
     "inAppHint": "Zobrazuje sa ako správa pri otvorenej aplikácii.",
     "permission": "Upozornenia sú v Androide vypnuté.",
-    "scheduleTitle": "Rozvrh",
-    "everyDays": "Každých N dní",
     "atTime": "O čase",
     "daysBefore": "Koľko dní predtým",
     "allow": "Povoliť",
-    "bankWrote": "Z banky",
-    "bankWroteHint": "Keď synchronizácia prinesie nové operácie.",
     "channelLimits": "Limity",
     "channelLimitsHint": "Rozpočet, ktorý ste už prekročili.",
     "channelReminders": "Pripomienky",
-    "channelRemindersHint": "Splatné platby, koncepty, trezor pred zatvorením.",
+    "channelRemindersHint": "Splatné platby, čakajúce koncepty.",
     "channelSync": "Synchronizácia",
     "channelSyncHint": "Čo banka zapísala do knihy sama.",
     "confirmations": "Zobrazovať potvrdenia v aplikácii",
@@ -1233,7 +1180,7 @@
     "custom": "Vlastné",
     "clearAll": "Vymazať všetky upozornenia",
     "cleared": "Upozornenia vymazané",
-    "autoDraft": "Vytvárať koncept sám",
+    "autoDraft": "Z oznámení — koncepty vytvárať samy",
     "autoDraftHint": "Oznámenie z prepojenej aplikácie sa stane konceptom transakcie."
   },
   "cashFlow": {

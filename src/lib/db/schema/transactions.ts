@@ -11,7 +11,6 @@ import { accounts } from './accounts';
 import { categories } from './categories';
 import { connections } from './connections';
 import { currencies } from './currencies';
-import { payees } from './payees';
 import { recurrences } from './recurrences';
 import { createdAt, primaryId } from './shared';
 import { tags } from './tags';
@@ -35,6 +34,8 @@ export const transactionSources = [
   'import',
   'provider',
   'recurring',
+  'receipt',
+  'notice',
 ] as const;
 export type TransactionSource = (typeof transactionSources)[number];
 
@@ -50,6 +51,10 @@ export const transactions = sqliteTable(
     fxRate: real('fx_rate').notNull().default(1),
     accountAmount: integer('account_amount').notNull().default(0),
     counterAmount: integer('counter_amount'),
+    fee: integer('fee'),
+    feeCurrency: text('fee_currency').references(() => currencies.code),
+    feeAccountAmount: integer('fee_account_amount'),
+    feeFxRate: real('fee_fx_rate'),
     occurredAt: text('occurred_at').notNull(),
     accountId: text('account_id')
       .notNull()
@@ -60,9 +65,6 @@ export const transactions = sqliteTable(
     transferGroupId: text('transfer_group_id'),
     splitGroupId: text('split_group_id'),
     categoryId: text('category_id').references(() => categories.id, {
-      onDelete: 'set null',
-    }),
-    payeeId: text('payee_id').references(() => payees.id, {
       onDelete: 'set null',
     }),
     note: text('note'),
@@ -92,14 +94,27 @@ export const transactions = sqliteTable(
       table.status,
       table.occurredAt,
     ),
+    index('transactions_carried_idx').on(
+      table.status,
+      table.counted,
+      table.occurredAt,
+      table.type,
+      table.amount,
+      table.currency,
+      table.fxRate,
+      table.accountId,
+      table.counterAccountId,
+    ),
     index('transactions_account_idx').on(table.accountId),
     index('transactions_account_occurred_idx').on(
       table.accountId,
       table.occurredAt,
     ),
     index('transactions_category_idx').on(table.categoryId),
-    index('transactions_payee_idx').on(table.payeeId),
-    index('transactions_counter_account_idx').on(table.counterAccountId),
+    index('transactions_counter_account_occurred_idx').on(
+      table.counterAccountId,
+      table.occurredAt,
+    ),
     index('transactions_transfer_group_idx').on(table.transferGroupId),
     index('transactions_split_group_idx').on(table.splitGroupId),
     uniqueIndex('transactions_external_unique').on(

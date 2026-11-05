@@ -1,25 +1,22 @@
-import { useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { useToast } from '@/components/overlays/Toast';
 import { useTranslation } from 'react-i18next';
 
-import type { OptionSection } from '@/components/choice/OptionList';
-import { Icon } from '@/components/icons/Icon';
-import { Text } from '@/components/ui/Text';
-import { Stack } from '@/components/layout/Stack';
-import { Segmented } from '@/components/choice/Segmented';
-import { STATUS_MARKS } from '../domain/status';
-import { Field } from '@/components/fields/Field';
+import type { Option, OptionSection } from '@/components/choice/OptionList';
+import { AmountField } from '@/components/fields/AmountField';
+import { PickerField } from '@/components/fields/PickerField';
+import { LAYOUT } from '@/config/spacing';
+import { cn } from '@/lib/cn';
+import { Input } from '@/components/ui/Input';
 import { GridPickerField } from '@/components/fields/GridPickerField';
 import { RateField } from '@/components/fields/RateField';
 import { TagField } from '@/components/fields/TagField';
 import { ToggleRow } from '@/components/rows/ToggleRow';
-import { useTheme } from '@/lib/theme';
 import type { TagOption } from '@/hooks/useLedgerOptions';
 import { createTag } from '@/lib/db/repositories/tags';
 import { requiresCategory, requiresCounterAccount } from '../domain/draft';
-import { rateTargets, rateText } from '../domain/rate-fields';
+import { rateTargets, rateText, type RateTargets } from '../domain/rate-fields';
+import { counterRateCurrency, sentAmount } from '../domain/detail-fields';
 import type { FormState } from './TransactionForm';
 
 interface Props {
@@ -31,51 +28,161 @@ interface Props {
   accountCurrency: string | null;
   counterCurrency: string | null;
   baseCurrency: string;
+  currencyOptions: Option<string>[];
   suggestedRate: number;
   suggestedBaseRate: number;
   suggestedCounterRate: number;
   tagOptions: TagOption[];
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
-  onAttach?: () => void;
-  attachments?: React.ReactNode;
-  attachmentCount?: number;
   onSplitChange?: (split: boolean) => void;
+  even?: boolean;
+  onEvenChange?: (even: boolean) => void;
   splitBelow?: React.ReactNode;
   onChange: <K extends keyof FormState>(key: K, value: FormState[K]) => void;
   onAccountChange: (id: string) => void;
 }
 
-export const TransactionDetailFields = ({
+type Change = Props['onChange'];
+
+const AccountPickers = ({
   form,
   errors,
   split,
   accountSections,
   categorySections,
-  accountCurrency,
+  onChange,
+  onAccountChange,
+}: Pick<
+  Props,
+  | 'form'
+  | 'errors'
+  | 'split'
+  | 'accountSections'
+  | 'categorySections'
+  | 'onChange'
+  | 'onAccountChange'
+>) => {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      {split ? null : (
+        <View className="border-b border-border">
+          <GridPickerField
+            compact
+            label={t('transactions.account')}
+            placeholder={t('transactions.selectAccount')}
+            searchPlaceholder={t('common.search')}
+            sections={accountSections}
+            value={form.accountId}
+            onChange={onAccountChange}
+            error={errors.accountId}
+            fallbackIcon="Wallet"
+          />
+        </View>
+      )}
+
+      {requiresCounterAccount(form.type) ? (
+        <View className="border-b border-border">
+          <GridPickerField
+            compact
+            label={t('transactions.counterAccount')}
+            placeholder={t('transactions.selectAccount')}
+            searchPlaceholder={t('common.search')}
+            sections={accountSections.map((section) => ({
+              ...section,
+              data: section.data.filter(
+                (option) => option.value !== form.accountId,
+              ),
+            }))}
+            value={form.counterAccountId}
+            onChange={(value) => onChange('counterAccountId', value)}
+            error={errors.counterAccountId}
+            fallbackIcon="Wallet"
+          />
+        </View>
+      ) : null}
+
+      {requiresCategory(form.type) && !split ? (
+        <GridPickerField
+          compact
+          label={t('transactions.category')}
+          placeholder={t('transactions.selectCategory')}
+          searchPlaceholder={t('common.search')}
+          sections={categorySections}
+          value={form.categoryId}
+          onChange={(value) => onChange('categoryId', value)}
+          error={errors.categoryId}
+          fallbackIcon="Shapes"
+        />
+      ) : null}
+    </>
+  );
+};
+
+const SplitToggles = ({
+  form,
+  split,
+  onSplitChange,
+  even = false,
+  onEvenChange,
+  splitBelow,
+}: Pick<
+  Props,
+  'form' | 'split' | 'onSplitChange' | 'even' | 'onEvenChange' | 'splitBelow'
+>) => {
+  const { t } = useTranslation();
+  const categorised = requiresCategory(form.type);
+
+  return (
+    <>
+      {split ? splitBelow : null}
+
+      {onSplitChange && categorised ? (
+        <View className="border-t border-border px-3 py-1">
+          <ToggleRow
+            label={t('transactions.split')}
+            value={split}
+            onValueChange={onSplitChange}
+          />
+        </View>
+      ) : null}
+
+      {split && onEvenChange && categorised ? (
+        <View className="border-t border-border px-3 py-1">
+          <ToggleRow
+            label={t('transactions.splitEven')}
+            value={even}
+            onValueChange={onEvenChange}
+          />
+        </View>
+      ) : null}
+    </>
+  );
+};
+
+interface RateProps {
+  form: FormState;
+  targets: RateTargets;
+  counterCurrency: string | null;
+  suggestedRate: number;
+  suggestedBaseRate: number;
+  suggestedCounterRate: number;
+  onChange: Change;
+}
+
+const OpenRates = ({
+  form,
+  targets,
   counterCurrency,
-  baseCurrency,
   suggestedRate,
   suggestedBaseRate,
   suggestedCounterRate,
-  tagOptions,
-  tagIds = [],
-  onTagsChange,
-  onAttach,
-  attachments,
-  attachmentCount = 0,
-  onSplitChange,
-  splitBelow,
   onChange,
-  onAccountChange,
-}: Props) => {
+}: RateProps) => {
   const { t } = useTranslation();
-  const theme = useTheme();
-  const router = useRouter();
   const toast = useToast();
-  const [openExtras, setOpenExtras] = useState(
-    Boolean(form.note || (tagIds?.length ?? 0) > 0),
-  );
 
   const announceRate = (rate: number, to: string) =>
     toast(
@@ -87,106 +194,8 @@ export const TransactionDetailFields = ({
       'info',
     );
 
-  const targets = rateTargets({
-    currency: form.currency,
-    accountCurrency,
-    baseCurrency,
-  });
-
   return (
     <>
-      <View className="overflow-hidden rounded-lg border border-border">
-        {onSplitChange && requiresCategory(form.type) ? (
-          <View className="flex-row items-center gap-3 border-b border-border px-3 py-1">
-            <View className="h-[26px] w-[26px] items-center justify-center rounded-full bg-muted">
-              <Icon name="ChartPie" size={14} color={theme.primary} />
-            </View>
-
-            <View className="flex-1">
-              <ToggleRow
-                label={t('transactions.split')}
-                value={split}
-                onValueChange={onSplitChange}
-              />
-            </View>
-          </View>
-        ) : null}
-
-        {split ? null : (
-          <View className="border-b border-border">
-            <GridPickerField
-              compact
-              label={t('transactions.account')}
-              placeholder={t('transactions.selectAccount')}
-              searchPlaceholder={t('common.search')}
-              sections={accountSections}
-              value={form.accountId}
-              onChange={onAccountChange}
-              error={errors.accountId}
-              fallbackIcon="Wallet"
-              createLabel={t('accounts.new')}
-              onCreate={() => router.push('/account/new')}
-            />
-          </View>
-        )}
-
-        {requiresCounterAccount(form.type) ? (
-          <View className="border-b border-border">
-            <GridPickerField
-              compact
-              label={t('transactions.counterAccount')}
-              placeholder={t('transactions.selectAccount')}
-              searchPlaceholder={t('common.search')}
-              sections={accountSections.map((section) => ({
-                ...section,
-                data: section.data.filter(
-                  (option) => option.value !== form.accountId,
-                ),
-              }))}
-              value={form.counterAccountId}
-              onChange={(value) => onChange('counterAccountId', value)}
-              error={errors.counterAccountId}
-              fallbackIcon="Wallet"
-              createLabel={t('accounts.new')}
-              onCreate={() => router.push('/account/new')}
-            />
-          </View>
-        ) : null}
-
-        {requiresCategory(form.type) && !split ? (
-          <GridPickerField
-            compact
-            label={t('transactions.category')}
-            placeholder={t('transactions.selectCategory')}
-            searchPlaceholder={t('common.search')}
-            sections={categorySections}
-            value={form.categoryId}
-            onChange={(value) => onChange('categoryId', value)}
-            error={errors.categoryId}
-            fallbackIcon="Shapes"
-            createLabel={t('categories.new')}
-            onCreate={() => router.push('/category/new')}
-          />
-        ) : null}
-      </View>
-
-      <Stack gap="inline">
-        <Text variant="label" tone="muted">
-          {t('transactions.status')}
-        </Text>
-        <Segmented
-          value={form.status}
-          onChange={(status) => onChange('status', status)}
-          options={STATUS_MARKS.map((mark) => ({
-            value: mark.status,
-            label: t(mark.labelKey),
-            tint: theme[mark.tone],
-          }))}
-        />
-      </Stack>
-
-      {splitBelow}
-
       {targets.account ? (
         <RateField
           label={t('transactions.rate')}
@@ -223,9 +232,7 @@ export const TransactionDetailFields = ({
         />
       ) : null}
 
-      {requiresCounterAccount(form.type) &&
-      counterCurrency &&
-      counterCurrency !== form.currency ? (
+      {counterCurrency ? (
         <RateField
           label={t('transactions.received')}
           hint={t('transactions.receivedHint')}
@@ -234,74 +241,124 @@ export const TransactionDetailFields = ({
           fetchLabel={t('rates.refresh')}
           onChange={(value) => onChange('received', value)}
           onFetch={() => {
-            const sent = Number(form.amount.replace(',', '.')) || 0;
-
-            onChange('received', rateText(sent * suggestedCounterRate));
+            onChange(
+              'received',
+              rateText(sentAmount(form.amount) * suggestedCounterRate),
+            );
             announceRate(suggestedCounterRate, counterCurrency);
           }}
         />
       ) : null}
+    </>
+  );
+};
 
-      <View className="flex-row items-center gap-2">
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => setOpenExtras((was) => !was)}
-          className="flex-1 flex-row items-center gap-2 py-1 active:opacity-70"
-        >
-          <Icon
-            name={openExtras ? 'ChevronUp' : 'ChevronDown'}
-            size={16}
-            color={theme.mutedForeground}
-          />
-          <Text variant="caption">{t('transactions.more')}</Text>
-        </Pressable>
+const RateFold = ({
+  foreign,
+  fee,
+  ...props
+}: RateProps & { foreign: boolean; fee: React.ReactNode }) => (
+  <View className="gap-3 border-y border-border py-3">
+    {fee}
+    {foreign ? <OpenRates {...props} /> : null}
+  </View>
+);
 
-        {onAttach ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('transactions.addPhoto')}
-            onPress={onAttach}
-            className="h-9 flex-row items-center gap-2 rounded-lg border border-border px-3 active:opacity-70"
-          >
-            <Icon name="Paperclip" size={16} color={theme.foreground} />
+const FeeRow = ({
+  form,
+  accountCurrency,
+  currencyOptions,
+  onChange,
+}: Pick<
+  Props,
+  'form' | 'accountCurrency' | 'currencyOptions' | 'onChange'
+>) => {
+  const { t } = useTranslation();
 
-            {attachmentCount > 0 ? (
-              <Text variant="caption">{attachmentCount}</Text>
-            ) : null}
-          </Pressable>
-        ) : null}
+  return (
+    <View className={cn('flex-row items-end', LAYOUT.inlineGap)}>
+      <View className="flex-1">
+        <AmountField
+          label={t('transactions.fee')}
+          value={form.fee}
+          doneLabel={t('common.done')}
+          clearLabel={t('common.clear')}
+          onChange={(value) => onChange('fee', value)}
+        />
       </View>
 
-      {!openExtras ? null : onTagsChange ? (
+      <View className="w-28">
+        <PickerField
+          label={t('transactions.currency')}
+          quiet
+          placeholder={t('transactions.currency')}
+          searchPlaceholder={t('common.search')}
+          options={currencyOptions}
+          value={form.feeCurrency || accountCurrency || form.currency}
+          onChange={(value) => onChange('feeCurrency', value)}
+        />
+      </View>
+    </View>
+  );
+};
+
+export const TransactionDetailFields = (props: Props) => {
+  const { t } = useTranslation();
+  const { form, accountCurrency, counterCurrency, baseCurrency } = props;
+
+  const targets = rateTargets({
+    currency: form.currency,
+    accountCurrency,
+    baseCurrency,
+  });
+
+  return (
+    <>
+      <View className="overflow-hidden rounded-lg border border-border">
+        <AccountPickers {...props} />
+        <SplitToggles {...props} />
+      </View>
+
+      <RateFold
+        foreign={form.currency !== baseCurrency}
+        fee={
+          <FeeRow
+            form={form}
+            accountCurrency={accountCurrency}
+            currencyOptions={props.currencyOptions}
+            onChange={props.onChange}
+          />
+        }
+        form={form}
+        targets={targets}
+        counterCurrency={counterRateCurrency(
+          form.type,
+          counterCurrency,
+          form.currency,
+        )}
+        suggestedRate={props.suggestedRate}
+        suggestedBaseRate={props.suggestedBaseRate}
+        suggestedCounterRate={props.suggestedCounterRate}
+        onChange={props.onChange}
+      />
+
+      {props.onTagsChange ? (
         <TagField
           label={t('transactions.tags')}
-          placeholder={t('transactions.tagsPlaceholder')}
+          placeholder={t('transactions.tags')}
           createLabel={t('tags.new')}
-          doneLabel={t('common.done')}
-          options={tagOptions}
-          selected={tagIds}
-          onChange={onTagsChange}
+          options={props.tagOptions}
+          selected={props.tagIds ?? []}
+          onChange={props.onTagsChange}
           onCreate={(name) => createTag({ name, color: null, icon: null })}
         />
       ) : null}
 
-      <View style={openExtras ? undefined : { display: 'none' }}>
-        <Field
-          label={t('transactions.note')}
-          value={form.note}
-          onChangeText={(value) => onChange('note', value)}
-        />
-      </View>
-
-      {openExtras ? (
-        <ToggleRow
-          label={t('transactions.counted')}
-          value={form.counted}
-          onValueChange={(value) => onChange('counted', value)}
-        />
-      ) : null}
-
-      {openExtras ? attachments : null}
+      <Input
+        value={form.note}
+        placeholder={t('transactions.note')}
+        onChangeText={(value) => props.onChange('note', value)}
+      />
     </>
   );
 };

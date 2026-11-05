@@ -1,140 +1,102 @@
-import { useEffect, useState } from 'react';
+import { TrueSheet } from '@lodev09/react-native-true-sheet';
+import { useEffect, useRef, useState } from 'react';
 import {
-  Animated,
-  Easing,
-  Modal,
-  Pressable,
   useWindowDimensions,
   View,
+  type FlatList,
+  type ScrollView,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { cn } from '@/lib/cn';
-import { useKeyboardHeight } from '@/hooks/useKeyboardHeight';
-import { LAYOUT, SPACE } from '@/config/spacing';
+import { SPACE } from '@/config/spacing';
+import {
+  FreshScrollContext,
+  SheetScrollContext,
+} from '@/components/overlays/SheetScroll';
+import { useTheme } from '@/lib/theme';
+import { useLockUi } from '@/store/lock-ui';
+import { pushBack } from '@/features/navigation/domain/back-stack';
 
 interface Props {
   visible: boolean;
   onClose: () => void;
   children: React.ReactNode;
-  anchor?: 'center' | 'bottom';
   className?: string;
 }
 
-const FADE_IN = 280;
-const FADE_OUT = 180;
-const RISE = 28;
-const CENTRED_SHARE = 0.66;
-const BOTTOM_SHARE = 0.82;
+const CORNER = 24;
+const MAX_SHARE = 0.8;
 
-export const Overlay = ({
-  visible,
-  onClose,
-  children,
-  anchor = 'center',
-  className,
-}: Props) => {
-  const [progress] = useState(() => new Animated.Value(0));
+export const Overlay = ({ visible, onClose, children, className }: Props) => {
+  const sheet = useRef<TrueSheet>(null);
+  const scroll = useRef<ScrollView | FlatList<unknown>>(null);
+  const { height } = useWindowDimensions();
+  const away = useLockUi((state) => state.locked);
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
   const [mounted, setMounted] = useState(visible);
   const [shown, setShown] = useState(children);
 
-  if (visible && !mounted) setMounted(true);
+  const open = visible && !away;
+
+  if (open && !mounted) setMounted(true);
   if (visible && children !== shown) setShown(children);
 
-  const { height } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const keyboard = useKeyboardHeight();
-
-  const share = anchor === 'bottom' ? BOTTOM_SHARE : CENTRED_SHARE;
-  const standing = height * share - insets.top - insets.bottom;
-
-  const room = Animated.subtract(standing, keyboard);
+  const closer = useRef(onClose);
 
   useEffect(() => {
-    const animation = Animated.timing(progress, {
-      toValue: visible ? 1 : 0,
-      duration: visible ? FADE_IN : FADE_OUT,
-      easing: visible ? Easing.out(Easing.cubic) : Easing.in(Easing.cubic),
-      useNativeDriver: true,
-    });
+    closer.current = onClose;
+  }, [onClose]);
 
-    animation.start(({ finished }) => {
-      if (finished && !visible) setMounted(false);
-    });
+  useEffect(() => {
+    if (!open) return;
 
-    return () => animation.stop();
-  }, [visible, progress]);
-
-  const contentStyle = {
-    opacity: progress,
-    transform: [
-      {
-        translateY: progress.interpolate({
-          inputRange: [0, 1],
-          outputRange: [RISE, 0],
-        }),
+    return pushBack(
+      () => {
+        closer.current();
+        return true;
       },
-      {
-        scale: progress.interpolate({
-          inputRange: [0, 1],
-          outputRange: [0.98, 1],
-        }),
-      },
-    ],
-  };
+      () => true,
+    );
+  }, [open]);
+
+  useEffect(() => {
+    if (!mounted) return;
+
+    if (open) void sheet.current?.present();
+    else void sheet.current?.dismiss();
+  }, [open, mounted]);
+
+  if (!mounted || away) return null;
 
   return (
-    <Modal
-      visible={mounted}
-      animationType="none"
-      transparent
-      statusBarTranslucent
-      onRequestClose={onClose}
+    <TrueSheet
+      ref={sheet}
+      detents={['auto']}
+      maxContentHeight={height * MAX_SHARE}
+      scrollableRef={scroll}
+      backgroundColor={theme.card}
+      cornerRadius={CORNER}
+      grabber
+      onDidDismiss={() => {
+        setMounted(false);
+        if (visible) onClose();
+      }}
     >
-      <View className="flex-1">
-        <Animated.View
-          style={[{ position: 'absolute', inset: 0 }, { opacity: progress }]}
-          className="bg-black/60"
-        />
-
-        <View className="flex-1">
-          <Pressable
-            className={cn(
-              'flex-1',
-              anchor === 'bottom'
-                ? 'justify-end'
-                : `items-center justify-center ${LAYOUT.screenX}`,
-            )}
-            onPress={onClose}
+      <FreshScrollContext>
+        <SheetScrollContext value={scroll}>
+          <View
+            style={{
+              flexShrink: 1,
+              paddingBottom: insets.bottom + SPACE.section,
+            }}
+            className={cn('w-full px-4 pt-8', className)}
           >
-            <Animated.View style={contentStyle} className="w-full">
-              <Animated.View
-                style={{ maxHeight: room, marginBottom: keyboard }}
-                className="w-full"
-              >
-                <Pressable
-                  onPress={(event) => event.stopPropagation()}
-                  style={{
-                    paddingBottom:
-                      anchor === 'bottom'
-                        ? insets.bottom + SPACE.section
-                        : undefined,
-                  }}
-                  className={cn(
-                    'w-full border border-border bg-card p-4',
-                    anchor === 'bottom'
-                      ? 'rounded-t-xl border-b-0'
-                      : 'rounded-xl',
-                    className,
-                  )}
-                >
-                  {shown}
-                </Pressable>
-              </Animated.View>
-            </Animated.View>
-          </Pressable>
-        </View>
-      </View>
-    </Modal>
+            {shown}
+          </View>
+        </SheetScrollContext>
+      </FreshScrollContext>
+    </TrueSheet>
   );
 };

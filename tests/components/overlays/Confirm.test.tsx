@@ -12,10 +12,6 @@ const setup = async (
   await render(
     <Confirm
       visible={visible}
-      title="Delete this payee?"
-      hint="Its transactions keep their amounts"
-      confirmLabel="Delete"
-      cancelLabel="Keep"
       destructive
       onCancel={onCancel}
       onConfirm={onConfirm}
@@ -28,22 +24,19 @@ const setup = async (
 describe('Confirm', () => {
   it('stays out of the way while hidden', async () => {
     await setup(false);
-    expect(screen.queryByText('Delete this payee?')).toBeNull();
+    expect(screen.queryByText('common.areYouSure')).toBeNull();
   });
 
-  it('asks the question it was given', async () => {
+  it('asks whether the action is wanted', async () => {
     await setup(true);
 
-    expect(screen.getByText('Delete this payee?')).toBeOnTheScreen();
-    expect(
-      screen.getByText('Its transactions keep their amounts'),
-    ).toBeOnTheScreen();
+    expect(screen.getByText('common.areYouSure')).toBeOnTheScreen();
   });
 
   it('confirms only when the confirm button is pressed', async () => {
     const { onConfirm, onCancel } = await setup(true);
 
-    await fireEvent.press(screen.getByText('Delete'));
+    await fireEvent.press(screen.getByText('common.confirm'));
 
     expect(onConfirm).toHaveBeenCalledTimes(1);
     expect(onCancel).not.toHaveBeenCalled();
@@ -52,7 +45,7 @@ describe('Confirm', () => {
   it('cancels without confirming', async () => {
     const { onConfirm, onCancel } = await setup(true);
 
-    await fireEvent.press(screen.getByText('Keep'));
+    await fireEvent.press(screen.getByText('common.cancel'));
 
     expect(onCancel).toHaveBeenCalledTimes(1);
     expect(onConfirm).not.toHaveBeenCalled();

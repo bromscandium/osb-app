@@ -14,6 +14,7 @@
     "retry": "Újra",
     "tagline": "Nyílt forrású költségvetés",
     "confirm": "Megerősítés",
+    "areYouSure": "Biztosan ezt szeretnéd tenni?",
     "close": "Bezárás",
     "none": "Nincs",
     "all": "Mind",
@@ -27,13 +28,12 @@
     "now": "Most",
     "archive": "Archiválás",
     "notImplemented": "Még nincs kész",
-    "viewTransactions": "Tételeinek megtekintése",
     "selectAll": "Összes kijelölése",
     "showAll": "Összes megjelenítése",
     "clear": "Törlés"
   },
   "tabs": {
-    "transactions": "Tételek",
+    "transactions": "Tranzakciók",
     "accounts": "Számlák",
     "budgets": "Keretek",
     "reports": "Jelentések",
@@ -66,6 +66,8 @@
     "selectAccount": "Válassz számlát",
     "selectCategory": "Válassz kategóriát",
     "counterAccount": "Cél számla",
+    "balanceBefore": "Egyenleg előtte",
+    "balanceAfter": "Egyenleg utána",
     "notFound": "Ez a tétel már nem létezik",
     "errors": {
       "amount": "Adj meg nullánál nagyobb összeget.",
@@ -79,15 +81,6 @@
     "currency": "Pénznem",
     "search": "Tételek keresése",
     "filters": "Szűrők",
-    "sort": "Rendezés",
-    "sortBy": {
-      "date": "Dátum",
-      "amount": "Összeg"
-    },
-    "sortDirection": {
-      "asc": "Növekvő",
-      "desc": "Csökkenő"
-    },
     "reset": "Alaphelyzet",
     "apply": "Alkalmaz",
     "noMatches": "Semmi sem illik rá",
@@ -111,16 +104,16 @@
     "minAmount": "Ettől",
     "maxAmount": "Eddig",
     "split": "Felosztás",
+    "splitKind": "Felosztott",
     "splitHint": "Ossz szét egy fizetést több kategória között.",
     "splitEnable": "Oszd fel ezt a tételt",
     "splitAdd": "Rész hozzáadása",
     "splitPart": "{{index}}. rész",
-    "splitRemaining": "Még {{amount}} osztandó szét",
     "splitRunning": "Futó összeg",
+    "splitRemaining": "Még {{amount}} osztandó szét",
     "filterTransfers": "Átvezetve ide",
     "time": "Idő",
     "tags": "Címkék",
-    "tagsPlaceholder": "Nincs címke",
     "created": "Tétel hozzáadva",
     "updated": "Tétel frissítve",
     "deleted": "Tétel törölve",
@@ -130,7 +123,6 @@
     "currencyChanged": "A pénznem most {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "swapRate": "Irány megfordítása",
-    "attachments": "Bizonylatok",
     "addPhoto": "Fotó hozzáadása",
     "removePhoto": "Fotó eltávolítása",
     "noPhotoAccess": "Nincs hozzáférés a galériához",
@@ -138,7 +130,6 @@
     "receivedHint": "Mennyi érkezett a másik számlára — ebből jön az árfolyam.",
     "duplicate": "Másolat",
     "duplicated": "Másolat létrehozva",
-    "chosenCount": "Kiválasztva: {{count}}",
     "duplicateMark": "[MÁSOLAT]",
     "view": "Tétel",
     "status": "Állapot",
@@ -154,7 +145,9 @@
       "ai": "Asszisztens",
       "import": "Importálás",
       "provider": "Banki szinkron",
-      "recurring": "Ütemezés"
+      "recurring": "Ütemezés",
+      "receipt": "Nyugta",
+      "notice": "Értesítés"
     },
     "connection": "Bank",
     "recurrence": "Ismétlődés",
@@ -163,25 +156,32 @@
     "settings": "Tranzakciók",
     "addingTitle": "Rögzítés",
     "suggestItems": "Tételek ajánlása",
-    "fillsTitle": "Mit töltsön ki",
-    "more": "Több",
+    "fillsTitle": "Tétel választásakor kitölti",
     "splitEven": "Egyenlően",
     "fromLast": "Az utolsó tranzakcióból induljon",
-    "assistantTitle": "Asszisztens",
     "assistantButton": "Asszisztens gomb a tételen",
     "assistantVoiceFirst": "Azonnal hallgasson",
     "assistantAutoSave": "Az asszisztens változtatásainak mentése kérdés nélkül",
-    "bankDraftFirst": "Mentés piszkozatként",
+    "bankDraftFirst": "Csatolt bankokból — piszkozatként",
     "useAssistant": "Asszisztens használata",
     "deleteChosen_one": "Törli a(z) {{count}} tételt?",
     "deleteChosen_other": "Törli a(z) {{count}} tételt?",
     "splitParts_one": "{{count}} rész",
     "splitParts_other": "{{count}} rész",
-    "leaveTitle": "Megtartod a megkezdettet?",
-    "leaveHint": "Ezt még nem mentetted el.",
-    "leaveDraft": "Mentés piszkozatként",
     "acceptChosen": "Megerősítés",
-    "acceptedChosen": "Piszkozatok megerősítve"
+    "acceptedChosen": "Piszkozatok megerősítve",
+    "separateItems": "Tételek egyenkénti hozzáadása",
+    "addItem": "Tétel hozzáadása",
+    "itemsTitle": "Tételek",
+    "position": "Tétel",
+    "incomingTitle": "Bejövő tranzakciók",
+    "receiptButton": "Nyugta beolvasása",
+    "receiptAsk": "Olvasd el ezt a nyugtát.",
+    "receiptUnread": "A nyugtát nem sikerült beolvasni",
+    "receiptShoot": "Fotó készítése",
+    "receiptPick": "Fotó kiválasztása",
+    "itemsTotal": "Tételek összesen",
+    "fee": "Díj"
   },
   "accounts": {
     "title": "Számlák",
@@ -264,6 +264,8 @@
     "empty": "Még nincs miről beszámolni",
     "emptyHint": "A jelentések akkor jelennek meg, ha vannak tételek.",
     "spendingByCategory": "Kiadás kategóriánként",
+    "spendingByItem": "Kiadások tételenként",
+    "spendingByList": "Kiadások listánként",
     "cashFlow": "Pénzáramlás",
     "netWorthOverTime": "Nettó vagyon az időben",
     "spentThisPeriod": "Az időszak kiadásai",
@@ -282,9 +284,10 @@
     "step": "Lépés",
     "tabOverview": "Áttekintés",
     "tabCategories": "Kategóriák",
+    "tabItems": "Tételek",
+    "tabLists": "Listák",
     "tabFlow": "Áramlás",
     "tabWorth": "Vagyon",
-    "allCategories": "Összes kategória →",
     "period": "Időszak",
     "from": "Ettől",
     "to": "Eddig",
@@ -297,7 +300,13 @@
     "spanYear": "Év",
     "spanCustom": "Egyéni",
     "previousPeriod": "Előző időszak",
-    "nextPeriod": "Következő időszak"
+    "nextPeriod": "Következő időszak",
+    "timesBought_one": "{{count}} alkalommal vásárolva",
+    "timesBought_other": "{{count}} alkalommal vásárolva",
+    "tabFees": "Díjak",
+    "feesTotal": "Díjak az időszakban",
+    "feesByAccount": "Számla szerint",
+    "feesByType": "Típus szerint"
   },
   "categories": {
     "empty": "Még nincsenek kategóriák",
@@ -324,9 +333,6 @@
     "topLevel": "Legfelső szint",
     "inside": "Itt: {{parent}}",
     "levelHint": "{{level}}. szintű kategóriát vesz fel",
-    "childCount_one": "{{count}} benne",
-    "childCount_other": "{{count}} benne",
-    "level": "{{level}}. szint",
     "deleteHint": "A kategória véglegesen eltűnik; a tranzakciói kategória nélkül maradnak."
   },
   "tags": {
@@ -338,14 +344,11 @@
     "errors": {
       "name": "A címkének név kell."
     },
-    "linked": "Kapcsolt tételek",
-    "noLinked": "Még semmi sincs ezzel megjelölve.",
     "usage_one": "{{count}} tétel",
     "usage_other": "{{count}} tétel"
   },
   "backup": {
     "empty": "Még nincsenek mentések",
-    "emptyHint": "A mentés egy sima SQLite-adatbázis, .osb fájlként elmentve.",
     "now": "Mentés most",
     "created": "A mentés elkészült",
     "deleted": "A mentés törölve",
@@ -364,21 +367,17 @@
     "rhythmTitle": "Automatikus másolat",
     "rhythmOn": "Készüljön másolat automatikusan",
     "unit": {
-      "hour": "Órák",
-      "day": "Napok",
-      "week": "Hetek"
-    },
-    "rhythmSealed": "Az automatikus másolatok a biztonsági mentés jelszavával titkosítódnak, amint beállítasz egyet. Jelszó nélkül nyíltan íródnak.",
-    "rhythmUnsealed": "Nincs beállítva mentési jelszó, így az automatikus másolat nyíltan íródik az alkalmazás tárolójába.",
-    "everyHour": "Minden, órában",
-    "everyDay": "Minden, nap",
-    "everyWeek": "Minden, héten"
+      "hour": "Óra",
+      "day": "Nap",
+      "week": "Hét"
+    }
   },
   "importExport": {
     "empty": "Még nincs behozott adat",
     "emptyHint": "A JSON mindent megőriz; a CSV bárhol megnyílik, de elveszti a kapcsolatokat."
   },
   "connections": {
+    "connected": "Csatlakoztatva",
     "empty": "Nincs bankkapcsolat",
     "emptyHint": "Köss össze egy API-val rendelkező bankot, és a tételek maguktól jönnek.",
     "banksTitle": "Bankkapcsolatok",
@@ -397,7 +396,6 @@
     "institutionsHint": "Hogy melyik mit tud, azt az intézmény dönti el, nem az OSB.",
     "add": "Csatlakozás",
     "connecting": "Csatlakozás…",
-    "connected": "Csatlakoztatva",
     "disconnect": "Leválasztás",
     "disconnectHint": "A számlák megmaradnak mindennel, ami már rögzült. Csak a kapcsolat szűnik meg.",
     "lastSynced": "Legutóbb {{when}}",
@@ -421,10 +419,7 @@
     "loadAccounts": "Számlák betöltése",
     "banksTab": "Bankok",
     "cryptosTab": "Kriptók",
-    "draftFirst": "Mentés piszkozatként",
-    "wroteTitle": "Új a banktól",
-    "wroteBody_one": "{{count}} művelet várakozik",
-    "wroteBody_other": "{{count}} művelet várakozik"
+    "draftFirst": "Mentés piszkozatként"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",
@@ -467,7 +462,6 @@
       "muted": "Tompa"
     },
     "colorVision": "Színlátás",
-    "colorVisionHint": "A bevétel, kiadás és átvezetés színeit olyan palettára cseréli, amely megkülönböztethető marad.",
     "colorVisions": {
       "default": "Alapértelmezett",
       "deuteranopia": "Deuteranópia (gyenge zöld)",
@@ -476,32 +470,18 @@
       "achromatopsia": "Akromatopszia"
     },
     "surface": "Felület",
-    "surfaceHint": "A árnyalt a kiemelőszínt követi. Az egyszínű feketét és szürkét használ, a szín csak az összegeknél és a vezérlőknél marad.",
     "surfaces": {
       "tinted": "Árnyalt",
       "monochrome": "Egyszínű"
     },
     "customHue": "Egyéni szín",
-    "customHueHint": "Válassz bármilyen árnyalatot a körből.",
     "preview2": "Előnézet",
-    "tabs": "Alsó fülek",
-    "tabsHint": "Válaszd ki, mely fülek látszanak és milyen sorrendben. A rejtettek a menüből elérhetők maradnak.",
-    "moveUp": "Előbbre",
-    "moveDown": "Hátrébb",
+    "tabs": "Lapok",
+    "showIsland": "Alsó sáv megjelenítése",
     "openPreview": "Előnézet megnyitása",
-    "themeHint": "Hogyan követi az alkalmazás a világos és sötét módot.",
-    "accentHint": "A kiemelések és műveletek színe.",
-    "saturationHint": "Milyen erősek a színek az egész alkalmazásban.",
-    "textSizeHint": "Minden felirat és összeg mérete.",
-    "previewHint": "Nézd meg a jelenlegi témát valódi elemeken.",
     "baseCurrency": "Alappénznem",
     "baseCurrencyHint": "Az összesítések és jelentések ebben a pénznemben látszanak.",
-    "drawer": "Menü",
-    "drawerHint": "Hogyan viselkedik az oldalmenü, amikor megnyitsz egy lapot.",
-    "keepDrawerOpen": "Maradjon nyitva a menü",
-    "keepDrawerOpenHint": "A lap mögötte vált, ahelyett hogy a menü becsukódna.",
     "appIcon": "Alkalmazásikon",
-    "appIconHint": "Az indítóikon a fordításkor rögzül, így nem tudja követni a kiemelőszínt.",
     "icons": {
       "default": "Fekete fehéren",
       "inverted": "Fehér feketén",
@@ -523,7 +503,6 @@
       "redFillLight": "Fehér piroson"
     },
     "clock": "Idő",
-    "clockHint": "Hogyan jelennek meg az időpontok, és melyik időzónában.",
     "clocks": {
       "system": "Rendszer",
       "h12": "12 órás",
@@ -540,11 +519,13 @@
       "long": "Kiírva"
     },
     "moneyColors": "Összegek színei",
-    "moneyColorsHint": "Bevételek, kiadások és átvezetések. Bármelyik maradhat a paletta színén.",
     "moneyColorDefault": "Paletta színe",
     "lightDay": "Nappal",
     "lightFrom": "Ettől",
-    "lightTo": "Eddig"
+    "lightTo": "Eddig",
+    "reorder": "Húzza az átrendezéshez",
+    "startNode": "Első képernyő",
+    "reportPanels": "Jelentéspanelek"
   },
   "ai": {
     "view": {
@@ -552,11 +533,9 @@
       "chat": "Csevegés"
     },
     "vendor": "Ki válaszol",
-    "vendorHint": "A te kulcsod, a te fiókod, a te számlád. Semmi nem indul el, amíg meg nem nyomsz egy gombot.",
     "model": "Modell",
     "modelHint": "A kisebb modell olcsóbb, és egy mondathoz általában elég.",
     "needsKey": "Ehhez hiányzik egy kulcs",
-    "needsKeyHint": "Add hozzá a választott szolgáltató kulcsát, és működni kezd.",
     "noVendor": "Előbb válaszd ki, ki válaszol",
     "entryPlaceholder": "kávé 45 a sarki helyen tegnap",
     "thinking": "Gondolkodik…",
@@ -635,28 +614,16 @@
     "locked": "Az OSB zárva van",
     "enterSecret": "PIN vagy jelszó",
     "wrongSecret": "Ez nem stimmel.",
-    "unlock": "Feloldás",
     "unlockReason": "Az OSB feloldása",
     "removeTitle": "Zár eltávolítása",
-    "removeHint": "Add meg a PIN-t vagy a jelszót. Biometria itt nem érvényes.",
+    "removeHint": "Add meg a PIN-t vagy a jelszót, vagy erősítsd meg ujjlenyomattal.",
     "remove": "Eltávolítás",
     "lockedOut": "Túl sok próbálkozás. Próbáld újra {{seconds}} s múlva.",
     "widgets": "Modulok",
     "widgetLock": "Modulok zárolása",
     "widgetLockHint": "A gyors felvitel modulja előbb a zárképernyőt nyitja meg, ahelyett hogy egyenest az új tételhez menne.",
     "widgetLockNeedsLock": "Előbb állíts be alkalmazászárat.",
-    "keyVault": "Kulcsok titkosítása",
-    "keyVaultHint": "A jelszavad zárja az API-kulcsokat. Az időszak végén újra kell.",
-    "keysUnlocked": "Még {{hours}} óráig nyitva",
-    "keysLocked": "Zárva",
-    "unlockKeys": "Feloldás",
-    "lockKeys": "Zárás most",
-    "wipeKeys": "Kulcsok törlése",
-    "wipeKeysHint": "Szándékosan nem kér jelszót: ha a telefon oda, gyorsan kell égetni.",
-    "wipeKeysConfirm": "Töröljük az összes API-kulcsot?",
     "keyWindow": "Jelszó kérése ennyi naponta",
-    "reminderTitle": "OSB: a kulcsok hamarosan zárnak",
-    "reminderBody": "Add meg a jelszót, hogy a szinkron ne álljon le.",
     "screenshots": "Képernyőképek",
     "allowScreenshots": "Képernyőképek engedélyezése",
     "allowScreenshotsHint": "Zárral az alkalmazás elrejtőzik a képernyőképek és a legutóbbiak elől. Kapcsold be, ha mégis engedélyezed.",
@@ -664,19 +631,21 @@
     "slowHint": "Szándékosan tart pár másodpercig: a jelszót a scrypt nyújtja meg, így a találgatás is lassú.",
     "erase": "Törlés",
     "backupSealing": "Biztonsági mentés zárolása",
-    "backupSealingHint": "Jelszó kérése minden másolat készítésekor. Nélküle a másolat nyitott marad.",
     "checking": "Ellenőrzés…",
     "secretSaved": "Az alkalmazászár bekapcsolva",
-    "autoUnlock": "Feloldás, amint a PIN teljes",
-    "autoUnlockHint": "Enélkül a PIN a Belépés megnyomásakor ellenőrződik.",
-    "logIn": "Belépés",
-    "pinPrompt": "Add meg a PIN-kódod a belépéshez",
     "lockAfterTitle": "Zárolás ennyi után",
     "lockAtOnce": "Azonnal",
     "lockAfterHalfMinute": "30 másodperc",
     "lockAfterMinute": "1 perc",
     "lockAfterFiveMinutes": "5 perc",
-    "lockAfterQuarterHour": "15 perc"
+    "lockAfterQuarterHour": "15 perc",
+    "changeReason": "Erősítse meg a kód módosítását",
+    "removeReason": "Erősítse meg a zár feloldását",
+    "lockRemoved": "A zár ki van kapcsolva",
+    "rules": {
+      "digits": "Csak számjegyek",
+      "anything": "Bármilyen karakter"
+    }
   },
   "settings": {
     "title": "Beállítások",
@@ -696,13 +665,13 @@
     "ai": "Asszisztens",
     "about": "Névjegy",
     "version": "Verzió",
+    "build": "Összeállítás",
     "faq": "Gyakori kérdések",
-    "payees": "Tárgyak",
+    "items": "Tételek",
     "recurring": "Ismétlődő",
     "cloud": "Felhő",
     "translationNotice": "A fordítás mesterséges intelligencia segítségével készült. Ha hibát találsz, kérjük, írj nekünk.",
-    "apiKeys": "API-kulcsok",
-    "apiKeysHint": "Minden kulcs, amit az alkalmazás használhat, itt van, az eszköz kulcstárolójában. Egyik sem utazik vele.",
+    "apiKeys": "Kapcsolatok",
     "help": "Súgó"
   },
   "about": {
@@ -712,26 +681,20 @@
     "source": "Forráskód",
     "sourceHint": "Minden sor nyilvános. Olvasd el, fordítsd le, vagy küldj módosítást.",
     "openRepository": "Tároló megnyitása",
-    "openProfile": "A szerző profiljának megnyitása",
-    "licence": "Licenc",
-    "licenceHint": "MIT licenc alatt megjelent.",
+    "openProfile": "Szerző profilja",
     "madeBy": "Készítette: {{author}}",
     "madeByPrefix": "Készítette: ",
     "openSite": "Portfólió",
     "contact": "Kapcsolat",
     "writeToAuthor": "Írj a szerzőnek",
     "donate": "Támogasd a munkát",
-    "donateHint": "Az OSB ingyenes, nincs benne reklám, és semmit nem küld sehová. Ha hasznos, így lehet ezt elmondani.",
-    "donateLocal": "Nálad nagyjából {{local}}",
-    "donateTypeIn": "Az összeget az ő oldalukon írd be",
-    "donateCharged": "A terhelés {{currency}}-ben történik. A helyi összeg csak azért van itt, hogy nagyjából tudd, mennyiről van szó.",
-    "donateHow": "Mennyit",
-    "donateWhere": "Hová",
-    "donateWhy": "Miért van erre külön oldal",
-    "donateWhyHint": "Az OSB-ben nincs reklám, nincs előfizetés és nincs szerver, amit üzemben kell tartani. A Play Console díjába és az esti órákba kerül. Semmi nincs elzárva az elől, aki nem fizet.",
-    "donateNone": "Még nincs beállítva cél.",
-    "donateCoffeeHint": "Kártya vagy PayPal. Az összeget náluk kell beírni.",
-    "donateMonobaseHint": "База a monobanktól. Fizetés kártyával, Google Pay vagy Apple Pay."
+    "donateHint": "Az OSB ingyenes, és semmit nem küld sehová. A leghasznosabb támogatás egy issue a GitHubon — ötlet, hiba vagy javítás. Elolvasom őket.",
+    "openIssues": "Issues megnyitása a GitHubon",
+    "diagnostics": "Diagnosztika",
+    "diagnosticsEmail": "Küldés e-mailben",
+    "diagnosticsSave": "Mentés mappába",
+    "diagnosticsSubject": "OSB diagnosztika {{version}}",
+    "diagnosticsFailed": "A diagnosztikát nem sikerült exportálni."
   },
   "data": {
     "importTitle": "Behozatal",
@@ -739,11 +702,8 @@
     "importBluecoins": "Bluecoins-mentés behozatala",
     "importBluecoinsHint": "Beolvas egy .fydb fájlt, és felveszi a számláit, kategóriáit és tételeit.",
     "exportBackup": "Mentés (.osb)",
-    "exportBackupHint": "Teljes másolat. Technikailag egy SQLite-adatbázis.",
     "exportJson": "JSON kivitele",
-    "exportJsonHint": "Veszteségmentes, és erre érdemes célozni, ha átalakítót írsz.",
     "exportCsv": "CSV kivitele",
-    "exportCsvHint": "Bárhol megnyílik, de elveszti a címkéket, mellékleteket és kapcsolatokat.",
     "working": "Folyamatban…",
     "imported": "Behozva {{transactions}} tétel, {{accounts}} számla, {{categories}} kategória.",
     "importFailed": "Ezt a fájlt nem sikerült támogatott mentésként beolvasni.",
@@ -752,10 +712,8 @@
     "restore": "Visszaállítás mentésből",
     "restoreHint": "Mindent lecserél, ami most az alkalmazásban van, egy .osb mentés tartalmára. Semmi sem olvad össze.",
     "restoreRestart": "Visszaállítva. Zárd be és nyisd meg újra az alkalmazást.",
+    "photosRestored": "Fotók visszaállítva",
     "exportHint": "Vidd magaddal az adataidat olyan formában, amilyenben kell.",
-    "exportWarning": "A kivitel mindenről készült sima, titkosítatlan másolat. Tartsd megbízható helyen.",
-    "eraseTitle": "Minden törlése",
-    "eraseHint": "Töröl minden számlát, tételt, kategóriát és beállítást ezen az eszközön. Nincs visszaút — előbb vidd ki, ha később még kellhet.",
     "erase": "Minden adat törlése",
     "eraseConfirm": "Törlünk mindent?",
     "eraseConfirmHint": "Ezt nem lehet visszavonni.",
@@ -772,28 +730,24 @@
     "title": "Adatok",
     "view": {
       "backups": "Biztonsági mentések",
-      "transfer": "Importálás és exportálás",
-      "cloud": "Felhő"
+      "transfer": "Importálás és exportálás"
     },
-    "folderTitle": "Mappa a mentésekhez",
     "folderChosen": "Mentve ide: „{{name}}”",
-    "folderChoose": "Mappa kiválasztása",
-    "folderChange": "Mappa módosítása",
+    "folderChoose": "Mappa választása a másolatoknak",
+    "folderChange": "Másolatok mappájának módosítása",
     "folderForget": "Mappa elfelejtése",
     "folderRefused": "A mappa elutasította: {{why}}",
     "passwordTitle": "Biztonsági mentés jelszava",
-    "passwordHint": "Egy jelszó minden mentéshez. Egyszer kéri a rendszer, utána a mentések ezzel záródnak le.",
     "passwordSet": "Jelszó mentve",
-    "passwordMissing": "Nincs beállítva biztonsági jelszó",
     "passwordChange": "Biztonsági jelszó módosítása",
-    "passwordForget": "Biztonsági jelszó elfelejtése",
     "mapTitle": "Mi kerül be",
     "mapAccounts": "Számlák a fájlból",
     "mapNew": "Új",
     "mapSkip": "Kihagyás",
     "mapChoose": "Hová",
     "mapStart": "Importálás",
-    "mapExisting": "Meglévő"
+    "mapExisting": "Meglévő",
+    "folderNoChoice": "Nem lett mappa kiválasztva."
   },
   "calendar": {
     "title": "Naptár",
@@ -812,7 +766,6 @@
   },
   "currency": {
     "title": "Pénznem",
-    "current": "Jelenlegi pénznem",
     "noRates": "Még nincsenek árfolyamok. Frissítsd őket az átváltásokhoz.",
     "kinds": {
       "fiat": "Pénznemek",
@@ -820,14 +773,11 @@
       "metal": "Fémek"
     },
     "noMetals": "Adj meg egy kulcsot a fémárakhoz.",
+    "rateUpdates": "Árfolyamfrissítés",
     "modes": {
       "manual": "Kézi",
       "daily": "Napi",
       "launch": "Megnyitáskor"
-    },
-    "directions": {
-      "fromBase": "1 {{code}}-ért",
-      "toBase": "{{code}}-ben"
     }
   },
   "errors": {
@@ -879,6 +829,11 @@
         "summary": "Egy kulcs és egy titok, a telefonon aláírva, csak olvasható.",
         "body": "A Binance API-kulcsot és titkos kulcsot ad egy magánszemélynek. Mindkettő szükséges: a kulcs nevezi meg a fiókot, a titok írja alá a kérést.\n\n---\n\n## Csak olvasható, és ellenőrizze kétszer\n\nA kulcs létrehozásakor csak az olvasást engedélyezze, mást ne. Nincs kereskedés, nincs kifizetés. Az alkalmazás soha nem kér ilyen engedélyeket, és soha nem hív meg olyat, ami használná őket — de a kulcs az öné, és az engedélyeket a Binance oldalán kell beállítani, nem itt.\n\n## Mit tesz a telefon a titokkal\n\nMinden kérés HMAC-SHA256 algoritmussal van aláírva, amelyet a telefon számít ki. A titkos kulcs soha nem kerül elküldésre: ami utazik, az az aláírás, és az is csak egyetlen kérésre érvényes egy rövid időablakon belül.\n\n## Mi jön vissza\n\nEszközönkénti egyenlegek, és az ezek mögötti mozgások legfeljebb 90 napos ablakban.\n\n> Az árakat nem kérdezi le. A tartást abban az eszközben rögzíti, amelyben tartják; hogy ma mennyit ér, az egy másik kérdés, mint amire ez az alkalmazás válaszol."
       },
+      "background": {
+        "title": "Szinkron a háttérben",
+        "summary": "A csatlakoztatott bankokat akkor is olvassa, amikor az alkalmazás be van zárva.",
+        "body": "Egy csatlakoztatott bank nem vár arra, hogy megnyisd az alkalmazást. Egy háttérfeladat magától olvassa, és a tranzakciólista lehúzása kérésre ugyanezt teszi.\n\n---\n\n## Mikor fut\n\nAz Android dönt. Az alkalmazás legfeljebb tizenöt percenként kér ébresztést, és a rendszer onnan választja ki a pillanatot, ami jóval később is lehet. A feladat csak addig van regisztrálva, amíg van dolga: egy bekapcsolt kapcsolat, egy automatikus másolat, egy magától rögzülő ismétlődő fizetés.\n\n## Mit tesz egy futás\n\n1. Minden bekapcsolt kapcsolattól lekéri, mi történt az utolsó sikeres szinkron óta, legfeljebb harmincegy napra visszamenőleg.\n2. Az új sorok piszkozatként íródnak be, hacsak a **Csatolt bankokból — piszkozatként** nincs kikapcsolva a **Beállítások › Tranzakciók › Bejövő tranzakciók** alatt.\n3. Egy sort, amelyet a bank már elküldött, az azonosítója alapján felismer, és nem ír be kétszer.\n\nEgy most hozzáadott kapcsolat ettől a pillanattól indul; a múltat nem hozza be.\n\n## Ha nem sikerül\n\nEgy bank, amely elutasít, nem érhető el vagy szünetet kér, kimarad, a többi kapcsolat pedig folytatja. Belőle semmi sem íródik be, és az utolsó szinkronja ott marad, ahol volt, így a következő futás ugyanazt a szakaszt kéri le újra, és közben semmi sem vész el. Az ok a diagnosztikai naplóba kerül.\n\n> Ugyanez a feladat készíti az automatikus másolatokat, rögzíti az ismétlődő fizetéseket és frissíti az árfolyamokat. Mindegyik a saját beállítása szerint fut."
+      },
       "becomes": {
         "title": "Mi lesz az értesítésből",
         "summary": "Szöveg a telefonon, feldolgozva a telefonon, majd elvetve.",
@@ -901,10 +856,30 @@
         "summary": "Mi ment el, mi érkezett meg, és a kettő közötti árfolyam.",
         "body": "Az átutalás pénzt mozgat két saját számla között. Ez nem bevétel és nem kiadás, és egyetlen jelentés sem számítja bele egyikbe sem.\n\n---\n\n## Két adat, nem egy\n\nHa mindkét számla ugyanazt a pénznemet tartja, egyetlen adat elegendő. Ha nem, az alkalmazás kettőt kér:\n\n1. Mi távozott az első számláról.\n2. Mi érkezett meg a másodikra.\n\nAz árfolyam az, amit ez a két adat mutat — az átutalás valós árfolyama, a díjakkal együtt, nem pedig az árfolyamtáblázat szerinti érték.\n\n## Miért nem számítódik ki ön helyett\n\nMert a bankja nem a piaci árfolyamot használta. A sajátját alkalmazta, díjat számított fel, és kerekített. Ha az alkalmazás egy árfolyamtáblázat alapján töltené ki a második adatot, a fogadó számla örökre eltérne ezzel a különbséggel.\n\n## Pénznem vásárlása\n\nA váltás két különböző pénznemű számla közötti átutalás. Semmi másra nincs szükség: az elment összegre, a megérkezett összegre és a két számlára.\n\n> A különböző tulajdonosok számlái közötti átutalás nem átutalás — az az egyik oldalon kiadás. Az átutalás olyan pénzre való, amely továbbra is az öné."
       },
+      "fees": {
+        "title": "Díjak egy tranzakción",
+        "summary": "Amit a bank pluszban megtartott, az összeg mellé írva.",
+        "body": "Kártya külföldön, átutalás bankok között, kivét egy tőzsdéről — a bank gyakran megtart valamit az összegen felül. Ez a díj, és a tranzakció az összege mellett hordozza.\n\n---\n\n## Hogyan írd be\n\nAz űrlapon nyisd meg a **További** részt, és töltsd ki a **Díj** mezőt. Saját pénzneme van, a számla pénzneme, amíg mást nem választasz. Üresen hagyva a tranzakciónak nincs díja.\n\n## Mit változtat\n\n- A számla egyenlegét. A díj az összeggel együtt hagyja el a számlát.\n- Semmi mást. Az összeg az marad, amit beírtál, és a keret nem számolja a díjat a kategóriájához.\n\n## Hol látszik\n\nNyiss meg egy tranzakciót, és a díj ott van a részletei között. Egy csatlakoztatott monobank számla jelenti a bank jutalékát, így ezek a tranzakciók már beírt díjjal érkeznek.\n\n## A Díjak jelentés\n\nA jelentéseknek saját panelje van a díjakhoz: az időszakban felszámolt teljes összeg, majd ugyanez számlánként és tranzakciótípusonként. Koppints egy számlára, és látod a mögötte lévő tranzakciókat.\n\n---\n\n> A más pénznemű díj a tranzakcióban tárolt árfolyamon számolódik át, mint minden más, így a múlt havi összeg nem mozdul a mai árfolyamokkal."
+      },
       "names": {
-        "title": "Tétel, kedvezményezett, kategória, címke",
-        "summary": "Négy mező, amely négy különböző kérdésre válaszol.",
-        "body": "Négy mező ír le egy tranzakciót, és mindegyik más kérdésre válaszol.\n\n---\n\n## Tétel — mit vásárolt\n\nSzabad szöveg, egy sor. *Kávé. Villamosjegy. Új abroncsok.* Írjon be egy korábban már megadott tételt, és az alkalmazás az utolsó alkalom alapján kitölti a tranzakció többi részét.\n\n## Kedvezményezett — kinek fizetett\n\nA bolt, a személy, a szolgáltatás. A kedvezményezettek saját listával rendelkeznek: ugyanaz a név egy kedvezményezett, függetlenül attól, hogy mi mellé írták.\n\n## Kategória — melyik zsebből jött\n\nAz egyetlen mező, amelyre a jelentések épülnek. A kategóriák tetszőleges mélységbe ágyazhatók: *Élelem › Élelmiszer › Piac.* Egy kategória vagy kiadási, vagy bevételi kategória, de soha nem mindkettő.\n\n## Címke — bármi egyéb, amit később meg akar találni\n\nEgy nyaralás, egy projekt, egy személy, akivel megosztja a költségeket. Egy tranzakció annyi címkét hordoz, amennyit csak akar; egy szűrő megtalálja őket.\n\n---\n\n> Csak a kategória megadása kötelező. A többi akkor van ott, amikor rászolgál, és üresen marad, amikor nem."
+        "title": "Mi írja le a tranzakciót",
+        "summary": "Egy összeg, egy kategória, egy számla — és a vásároltak listája.",
+        "body": "Négy dolog írja le a tranzakciót, és mindegyik más kérdésre felel.\n\n---\n\n## Az összeg — mennyi ment el vagy érkezett\n\nAz egyetlen mindig szükséges mező. A kiadás negatív, a bevétel pozitív; az előjelet az alkalmazás teszi ki a választott típus szerint.\n\n## A kategória — melyik zsebből\n\nAz a mező, amin a kimutatások nyugszanak. A kategóriák tetszőleges mélyen ágyazódnak: *Étel › Bevásárlás › Piac.* Egy kategória vagy a kiadáshoz, vagy a bevételhez tartozik, sosem mindkettőhöz.\n\n## A számla — hol állt a pénz\n\nA kártya, a készpénz, a betét. Az átvezetés kettőt nevez meg, és sem kiadásnak, sem bevételnek nem számít.\n\n## A lista — mit vettél valójában\n\nTételenként egy sor: *kávé, kenyér, új gumik.* Minden sor viheti a saját árát. A listából épül a Tételek és a Listák kimutatás.\n\n---\n\n> A négy mellett állnak a címkék, arra, amire a kategória nem felel: egy nyaralás, egy felújítás, valaki, akivel osztozol a költségen."
+      },
+      "items": {
+        "title": "A tételek és az áruk",
+        "summary": "A tranzakció listát visz, és minden sor vihet árat.",
+        "body": "Egy vásárlás ritkán egyetlen dolog, ezért a tranzakció listát tart, nem nevet.\n\n---\n\n## A lista írása\n\nÍrj be egy tételt, és nyomd meg a **Tétel hozzáadása** gombot, vagy egyszerűen írj vesszőt — mindkettő lezárja a sort és újat nyit. Minden sor utólag szerkeszthető, és a kereszt eltávolítja.\n\nHa inkább egy sort írnál és kész, kapcsold ki a **Tételek egyenkénti hozzáadása** opciót a **Beállítások › Tranzakciók › Tételek** alatt, és a mező visszavált egyszerű szövegre.\n\n## Az ár a tétel mellett\n\nA tétel melletti keskeny mező az, amennyibe az a sor került. Nem kötelező, és semmit sem változtat: a tranzakció összege az marad, amit beírtál. Azért van, hogy egy nyugta teljes egészében megmaradjon, és hogy a Tételek jelentés megmondhassa, mennyibe kerül valójában egy kávé.\n\nHa a tranzakcióban egyetlen tétel van, az egyszerűen az egész összeget birtokolja. Ha több, a lista feletti kártya mutatja, hogy a beírt árak az összeg mekkora részét fedik le.\n\n## A katalógus\n\nA **Beállítások › Rendszerezés › Tételek** felsorol minden tételt, amit valaha írtál, azt is, milyen gyakran vetted, és megadhatsz hozzájuk szokásos árat és szokásos kategóriát.\n\n---\n\n> A tételek egyeztetése nem érzékeny a kis- és nagybetűkre: a *Kávé*, *kávé* és *KÁVÉ* egy tétel, azon az íráson tárolva, amelyet először használtál."
+      },
+      "receipts": {
+        "title": "A blokk beolvasása",
+        "summary": "Fényképezd le, és az összeg, a pénznem és minden sor kitöltődik.",
+        "body": "Egy nyugta már tartalmaz mindent, ami egy tranzakcióhoz kell, így az alkalmazás elolvashatja helyetted.\n\n---\n\n## Hogyan megy\n\nNyisd meg a **Fotó hozzáadása** lapot, és kapcsold be felül a **Nyugta beolvasása** kapcsolót: az utána hozzáadott fotót, kamerából vagy galériából, elolvassa a modell, és kitölti az összeget, a pénznemet és minden tételt a kifizetett árával. A kapcsoló minden megnyitáskor ki van kapcsolva, és kikapcsolva a fotó csak csatolódik.\n\nA fotó mindkét esetben mellékletként a tranzakciónál marad, így a papír kidobható.\n\n## Egy már létező tranzakción\n\nEgy megnyitott tranzakción belüli beolvasás csak tételeket ad hozzá. Semmi, ami már ott volt, nem tűnik el, az összeg és a pénznem érintetlen marad, és a bankból jött tranzakció banki tranzakció marad. A nyugtából érkezett tételek az alkalmazás színével vannak körberajzolva, így látod, mit hozott a beolvasás.\n\n## A fotók és a mentéseid\n\nMinden mentés, amit az alkalmazás készít, magával viszi a nyugtafotókat is, `photos.zip` néven a nyilvántartás mellett, és annak a mentésnek a visszaállítása visszahozza őket. Egy önálló `photos.zip` a Biztonsági mentések képernyő **Visszaállítás mentésből** gombjával hozható vissza: a fotók visszakerülnek, a nyilvántartás pedig úgy marad, ahogy van.\n\n## Mi kell hozzá\n\nKulcs egy látni képes modellhez. A három szolgáltató bármelyike megfelel; állítsd be a **Beállítások › Asszisztens** alatt. Kulcs nélkül a gomb ezt jelzi, és mást nem tesz.\n\n---\n\n> A kép a választott modellhez megy, és senki máshoz. Ami visszajön, az piszkozat: mentés előtt ellenőrizd."
+      },
+      "sources": {
+        "title": "Honnan jött a tétel",
+        "summary": "Minden tranzakció emlékszik arra, ki írta.",
+        "body": "A kézzel írt és a bank által készített bejegyzés nem érdemel ugyanannyi bizalmat, ezért mindegyik hordozza az eredetét.\n\n---\n\n## Az eredetek\n\n- **Kézzel** — te írtad be.\n- **Hang** — a widgetnek vagy az asszisztensnek diktáltad.\n- **Asszisztens** — az asszisztens javasolta, te elfogadtad.\n- **Nyugta** — egy nyugta fotójáról olvasta ki.\n- **Értesítés** — a telefonod által kapott banki értesítésből készült.\n- **Banki szinkron** — egy csatlakoztatott bankból jött.\n- **Importálás** — egy másik alkalmazásból hozták át.\n- **Ütemezés** — ismétlődő szabály hozta létre.\n\n## Hol látszik\n\nNyiss meg egy tranzakciót, és az eredet ott van a részletek listájában. A csatlakoztatott bankból jött bejegyzés ott inkább a kapcsolat nevét mutatja, azzal a pillanattal együtt, amikor megérkezett. Az eredet utána soha nem változik: egy banki bejegyzés szerkesztése vagy egy nyugta beolvasása bele változatlanul hagyja.\n\n---\n\n> A csatlakoztatott bankból jött bejegyzés piszkozatként érkezik, hacsak a **Csatolt bankokból — piszkozatként** nincs kikapcsolva a **Beállítások › Tranzakciók › Bejövő tranzakciók** alatt. A piszkozatot elfogadhatod, szerkesztheted vagy eldobhatod, és amíg ezt nem teszed, kimarad a jelentésekből."
       }
     },
     "accounts": {
@@ -942,6 +917,11 @@
       }
     },
     "data": {
+      "backups": {
+        "title": "Mentések kezelése",
+        "summary": "Hol vannak a másolatok, hányat tart meg, és hogyan jön vissza egy.",
+        "body": "A mentés az alkalmazás egyetlen része, amelynek túl kell élnie a telefont, ezért érdemes tudni, hol van.\n\n---\n\n## Hol vannak\n\nMinden mentés egy mappa az alkalmazás saját tárolójában: a nyilvántartás, mellette a nyugtafotók. Az alkalmazás eltávolítása törli ezt a tárolót, és vele a mentéseket is.\n\nA legújabb húsz marad meg. A huszonegyedik elkészítése törli a legrégebbit.\n\n## Saját mappa\n\nNyomd meg a lista alatti **Mappa választása a másolatoknak** gombot, és minden új mentés oda is kiíródik. Az a mappa az alkalmazáson kívül van, így a benne lévő másolatok túlélik az eltávolítást. A **Mappa elfelejtése** ezt leállítja.\n\n## Ütemezve\n\nAz **Importálás és exportálás** alatt az **Automatikus másolat** megadott számú óránként, naponként vagy hetente készít egyet. Az Android akkor futtatja a háttérben, amikor jónak látja, így a pontos pillanat elcsúszik.\n\n## Egy mentés visszahozása\n\n- A **Visszaállítás ebből** a lista egy mentése mellett mindent lecserél vele az alkalmazásban, a fotókat is.\n- A lista alatti **Visszaállítás mentésből** bárhonnan elfogad egy fájlt: egy `.osb` nyilvántartást, egy nyugtákat tartalmazó `photos.zip` fájlt, vagy bármelyiket `.enc` formában lezárva. A nyilvántartás mindent lecserél; a fotóarchívum csak a fotókat teszi vissza.\n\n## Minden törlése\n\nA **Minden adat törlése** az **Importálás és exportálás** végén kiüríti a nyilvántartást, és törli az alkalmazászárat és a mentett kulcsokat.\n\n> A visszaállítás és a törlés nem vonható vissza, és mindkettő kérdez, mielőtt elindul."
+      },
       "import": {
         "title": "Egy másik alkalmazás adatainak behozása",
         "summary": "Egy Bluecoins biztonsági mentés, amelyet Ön párosít, mielőtt bármi lementésre kerülne.",
@@ -950,41 +930,29 @@
       "formats": {
         "title": "Mit tartalmaz az egyes formátumok",
         "summary": "Három kimeneti mód, és hogy mi éli túl ezeket.",
-        "body": "Az alkalmazás háromféle fájlt ír, amelyek három különböző célra használhatók.\n\n---\n\n## .osb – a teljes főkönyv\n\nEgy egyszerű SQLite adatbázis saját névvel. Minden benne van: számlák, kategóriák, költségvetések, szabályok, mellékletek és minden tranzakció. Ez a biztonsági mentés, és ez állítja vissza az alkalmazást pontosan abba az állapotba, amiben volt.\n\nA kiterjesztés azért létezik, hogy a telefon ne nyissa meg mással. A tartalomnak semmi sajátos tulajdonsága nincs.\n\n## JSON – a főkönyv szövegként\n\nMinden entitás olvasható szerkezetben, más eszközbe való átvitelhez vagy konverter írásához. Az adatokat hordozza, nem az alkalmazást: a beállítások, a mellékletek és a képernyők elrendezése nincsenek benne.\n\n## CSV – a tranzakciók táblázata\n\nEgy sor tranzakciónként, táblázatkezelőhöz. Dátum, típus, összeg, pénznem, számla, kategória, kedvezményezett, megjegyzés. A számlák és kategóriák nevek benne, nem hivatkozások, így a CSV inkább jelentés, mint biztonsági mentés.\n\n---\n\n> Egy `.osb` visszaállítása felülírja a telefonon lévő adatokat. A JSON importálása hozzáadja azokat."
+        "body": "Az alkalmazás háromféle fájlt ír, és mindhárom másra jó.\n\n---\n\n## .osb — a teljes nyilvántartás\n\nEgy egyszerű SQLite adatbázis saját névvel. Benne vannak a számlák, kategóriák, keretek, szabályok és minden tranzakció, és visszaállítása pontosan oda viszi vissza az alkalmazást, ahol volt.\n\nAz alkalmazás által készített mentés egy kétfájlos mappa: `ledger.osb`, vagyis ez az adatbázis, és `photos.zip`, a tranzakciókhoz csatolt nyugtafotók. Az Exportálás alatti **Mentés (.osb)** csak a nyilvántartást menti, fotók nélkül.\n\nA kiterjesztés azért van, hogy a telefon ne mással nyissa meg. A tartalomban nincs semmi zárt.\n\n## JSON — a nyilvántartás szövegként\n\nMinden entitás olvasható szerkezetben, más eszközbe való átvitelhez vagy konverter írásához. Az adatot viszi, nem az alkalmazást: a beállítások, mellékletek és a képernyők elrendezése nincsenek benne. Az alkalmazás ír JSON-t, de nem olvassa vissza.\n\n## CSV — tranzakciók táblázata\n\nTranzakciónként egy sor, táblázatkezelőhöz. Dátum, típus, összeg, pénznem, számla, kategória, tételek, megjegyzés és díj. A számlák és kategóriák nevekként szerepelnek, nem hivatkozásként, így a CSV kimutatás, nem mentés.\n\n---\n\n> Egy `.osb` visszaállítása lecseréli, ami a telefonon van. Semmi sem olvad össze."
       },
       "sealed": {
         "title": "Lezárt biztonsági mentések",
         "summary": "Egy másolat, ami használhatatlan annak, aki megtalálja.",
-        "body": "A biztonsági mentés a rögzített adatok teljes másolata. Egy telefonon, egy felhőmappában, egy saját magával folytatott csetben — ez egy fájl, a fájlok pedig utaznak.\n\n---\n\n## Mit csinál a titkosítás\n\nA másolat az alkalmazás elhagyása előtt titkosításra kerül egy ön által választott jelszóval. E jelszó nélkül a fájl csak bájtok összessége. Ezzel a jelszóval az alkalmazás pontosan úgy olvassa vissza, amilyen volt.\n\n## Saját jelszó\n\nA biztonsági mentés jelszava nem az alkalmazás PIN-kódja. A PIN-kód a zsebben lévő telefon védelmére szolgál, arra elég hat számjegy is, és azonnal megváltoztatható, ha gyanú merül fel. Egy felhőben lévő fájl másolható és tetszőleges ideig támadható, ahhoz igazi jelszó kell.\n\n## Mit kell vele tenni\n\nÍrja le valahova, ami nem a telefon. Nincs helyreállítás: az alkalmazás sem tudja megnyitni a titkosított másolatot a jelszó nélkül, és senki más sem. Ez a lényege.\n\n> Az automatikus másolatok is titkosíthatók. Állítsa be a jelszót egyszer, és az alkalmazás minden további másolata ezzel lesz levédve."
-      }
-    },
-    "cloud": {
-      "what": {
-        "title": "Mi kerül feltöltésre",
-        "summary": "Egyetlen fájl, amikor kéri, és semmi más.",
-        "body": "Egy felhőszolgáltatás összekapcsolása egy dolgot tesz: ad az alkalmazásnak egy mappát a biztonsági mentés számára.\n\n---\n\n## Mi megy fel\n\nA legújabb biztonsági mentési fájl, és csak akkor, amikor mentés készül — kézzel, vagy az Ön által megadott ütemben. Ez ugyanaz a fájl, amit az alkalmazás a telefonra ír.\n\n## Mi nem megy fel soha\n\n- A tranzakciói, mint tranzakciók. Semmi sem szinkronizálódik soronként, sehol.\n- A kulcsai és banki tokenjei. A telefon biztonságos tárolójában élnek, és nem részei a biztonsági mentésnek.\n- Semmi sem, ha nem kapcsolt össze szolgáltatást.\n\n## Hová kerül\n\nAz alkalmazás saját mappájába az Ön fiókján belül. Az alkalmazás csak azt látja, amit ő tett oda, semmi mást — nincsenek jogai a többi fájljához.\n\n> Titkosítsa a biztonsági mentéseket a feltöltések bekapcsolása előtt. Egy felhőfiók egyetlen jelszóra van attól, hogy másé legyen, a titkosított fájl meg semmit sem ér nekik."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Három szolgáltatás, egy felület, egyetlen különbség közöttük.",
-        "body": "Mindhárom ugyanazt a feladatot látja el, és ugyanúgy kapcsolódik: bejelentkezik, az alkalmazás kap egy mappát, a mentések pedig oda kerülnek.\n\n---\n\n## Mit kér Önnel szemben mindegyik\n\n- **Dropbox** — egy bejelentkezés és egy mappa. Semmit sem kell regisztrálni, semmit sem kell konfigurálni.\n- **Google Drive** — egy Google-bejelentkezés, és a hozzáférés az alkalmazás saját mappájára korlátozva.\n- **OneDrive** — egy Microsoft-bejelentkezés, ugyanezen feltételekkel.\n\n## Leválasztás\n\nA leválasztás elfelejti a kapcsolatot és leállítja a feltöltéseket. A már feltöltött fájlok ott maradnak, ahol vannak; az alkalmazás nem tudja törölni azt, amihez már nincs hozzáférése, és kérés nélkül nem is tenné.\n\n## Új hozzáadása\n\nA szolgáltatás egy fájl, amely egy felületet valósít meg. Az alkalmazásban semmi sem tudja a különbséget közöttük, ezért tartott a harmadik egy délutánig ahelyett, hogy újra kellett volna írni.\n\n> Egyszerre csak egy szolgáltatás kapcsolható össze. Egy másik kiválasztása felülírja az elsőt."
-      },
-      "auto": {
-        "title": "Automatikus feltöltések",
-        "summary": "Mikor futnak le, és mi történik, ha nem sikerülnek.",
-        "body": "Az automatikus feltöltés minden új biztonsági mentést elküld a csatlakoztatott szolgáltatásnak anélkül, hogy külön kérné.\n\n---\n\n## Mikor fut\n\nMiután a biztonsági mentés elkészült – az Ön által beállított ütemben vagy kézzel. Nincs külön feltöltési ütemezés: egy másolat készül, és az a másolat felkerül a felhőbe.\n\n## Ha nem sikerül\n\nA feltöltés kihagyásra kerül, és az alkalmazás jelzi ezt. A mappában nem marad félig elkészült fájl, és a telefonon lévő másolatot sem érinti a hiba. A következő mentés újra megpróbálja.\n\nA leggyakoribb okok:\n\n1. Nincs kapcsolat.\n2. A szolgáltatás kapcsolata megszakadt, vagy a jogosultsága visszavonásra került.\n3. A kulcsok zárolva vannak, így a titkosított másolatot nem lehetírni.\n\n## Ellenőrzés\n\nA felhő képernyőn látható, mikor történt az utolsó feltöltés. Ha ez a dátum régebbi, mint az utolsó biztonsági mentés, a feltöltés nem ment végbe.\n\n> Feltöltés soha nem történik csendben mobilneten anélkül, hogy előtte biztonsági mentés készült volna – a másoláson kívül nincs háttérforgalom."
+        "body": "A mentés teljes másolata mindannak, amit valaha rögzítettél. Telefonon, felhőmappában, egy önmagaddal folytatott csevegésben — fájl, és a fájlok utaznak.\n\n---\n\n## Mit tesz a lezárás\n\nA lezárt mentés már íráskor titkosítódik, egy általad választott jelszóval. Mindkét fájlja lezárt: a nyilvántartásból `ledger.osb.enc`, a fotóarchívumból `photos.zip.enc` lesz. Jelszó nélkül csak bájtok. Vele az alkalmazás pontosan úgy olvassa vissza őket, ahogy voltak.\n\n## Saját jelszó\n\nA mentési jelszó nem az alkalmazás PIN-je. A PIN egy zsebben lévő telefont őriz, ahhoz hat számjegy elég, és azonnal megváltoztatható, ha gyanakszol. Egy felhőben lévő fájl lemásolható és támadható, ameddig csak valaki akarja, és valódi jelszó kell hozzá.\n\n## Mit kezdj vele\n\nÍrd le valahová, ami nem a telefon. Nincs helyreállítás: az alkalmazás jelszó nélkül nem nyit meg lezárt másolatot, és más sem. Pontosan ez a lényeg.\n\n> Az automatikus másolatok is lezáródnak, ha a jelszó be van állítva. Az Exportálásból mentett **Mentés (.osb)** nem: az a puszta nyilvántartás."
       }
     },
     "security": {
       "lock": {
         "title": "A zár és a kulcsok helye",
         "summary": "Mit véd a PIN-kód, és mi védi a kulcsokat.",
-        "body": "Két különböző dolog védelme történik két különböző módon.\n\n---\n\n## Az alkalmazászár\n\nPIN-kód vagy a telefon saját biometrikus azonosítója, amelyet az alkalmazás megnyitásakor kér a rendszer. Megakadályozza, hogy aki kézbe veszi a feloldott telefont, elolvashassa a naplóját. Ez nem titkosítás: az adatbázis mindkét esetben a telefonon van.\n\n## A kulcsok\n\nAz API-kulcsok és a banki tokenek nincsenek benne az adatbázisban. A telefon biztonságos tárhelyén találhatók, amelyet a modern Android rendszerek hardveresen védenek, és csak a használatuk pillanatában olvassa ki őket a rendszer.\n\nHa a trezor le van zárva, az asszisztens és a bankok ezt egyértelműen jelzik ahelyett, hogy más módon hiúsulnának meg.\n\n## Mit érdemes bekapcsolni\n\n- Zárat, ha bárki más is kézbe veszi a telefonját.\n- Titkosított biztonsági mentéseket, ha a másolat elhagyja a telefont.\n- Mindkettőt, ha otthonán kívül is hordja a telefont.\n\n> A zár megkövetelhető a widget űrlapjának megnyitása előtt is, így a le zárolt telefonról sem lehet tranzakciókat hozzáadni a kezdőképernyőről."
+        "body": "Két különböző dolog védelme történik két különböző módon.\n\n---\n\n## Az alkalmazászár\n\nPIN-kód vagy a telefon saját biometrikus azonosítója, amelyet az alkalmazás megnyitásakor kér a rendszer. Megakadályozza, hogy aki kézbe veszi a feloldott telefont, elolvashassa a naplóját. Ez nem titkosítás: az adatbázis mindkét esetben a telefonon van.\n\n## A kulcsok\n\nAz API-kulcsok és a banki tokenek nincsenek benne az adatbázisban. A telefon biztonságos tárhelyén találhatók, amelyet a modern Android rendszerek hardveresen védenek, és csak a használatuk pillanatában olvassa ki őket a rendszer.\n\n## Mit érdemes bekapcsolni\n\n- Zárat, ha bárki más is kézbe veszi a telefonját.\n- Titkosított biztonsági mentéseket, ha a másolat elhagyja a telefont.\n- Mindkettőt, ha otthonán kívül is hordja a telefont.\n\n> A zár megkövetelhető a widget űrlapjának megnyitása előtt is, így a le zárolt telefonról sem lehet tranzakciókat hozzáadni a kezdőképernyőről."
       },
       "apk": {
         "title": "Mit árul el a telepítőcsomag",
         "summary": "A kiszállított fájl alapján mérve, nem feltételezések alapján.",
         "body": "Az APK egy zip fájl. Akinek van ilyen, kicsomagolhatja, olvashatja az erőforrásait és dekompilálhatja a kódját. A kérdés tehát nem az, hogy olvasható-e, hanem az, hogy mi található benne.\n\n---\n\n## Mi nincs benne\n\n- Nincs API-kulcs. Sem a tiéd, sem a fejlesztőé – nincs szerver, nincs fiók, és nincs mit számlázni.\n- Nincs token, nincs jelszó, nincs seed kifejezés.\n- Nincs főkönyv. Az adataid soha nem hagyják el azt a telefont, amelyre beírtad őket.\n\n## Mi van benne\n\nA kód, a felület szövegei minden támogatott nyelven, valamint az ikonok. Mindez egyébként is elérhető a GitHubon.\n\n## Miért így épül fel\n\nMert az alternatíva egy kulcs a `strings.xml` fájlban, ami egyetlen `grep` paranccsal bárki számára elérhető, és egy számla a te neveden. Az általad beillesztett kulcsot csak a te telefonod ismeri.\n\n> A kiadási verzió tömörített és eltávolított metaadatokat tartalmaz, ami az olvasását inkább fárasztóvá, mintsem lehetetlenné teszi. Ez a becsületes leírása annak, amit az elhomályosítás nyújt."
+      },
+      "diagnostics": {
+        "title": "Diagnosztika küldése",
+        "summary": "Napló arról, mit csinált az alkalmazás, sosem arról, mit költöttél.",
+        "body": "Ha valami elromlik — leáll egy szinkron, elutasít egy importálás —, az alkalmazás rövid naplót vezet, amely utólag megmagyarázhatja. A telefonon marad, amíg te magad el nem küldöd.\n\n---\n\n## Elküldés\n\nNyisd meg a **Névjegy** képernyőt, és keresd meg a **Diagnosztika** részt. Két gomb van:\n\n- **Küldés e-mailben** — megnyitja a levelezőalkalmazást a csatolt fájllal, címzett nélkül. Levelezőalkalmazás nélkül helyette a megosztás nyílik meg.\n- **Mentés mappába** — a másolatoknak választott mappába írja a fájlt, vagy megkér, hogy válassz egyet.\n\n## Mit tartalmaz a napló\n\n- Az elején: az alkalmazás verzióját és buildjét, az Android verzióját és a telefon típusát.\n- Mit csinált az alkalmazás és mikor: elindult egy háttérfutás, egy banki szinkron néhány sort írt, egy importálás meghiúsult.\n- Darabszámokat, időtartamokat és hibák neveit.\n\n## Mit nem tartalmaz soha\n\n- Összegeket, egyenlegeket, megjegyzéseket, kedvezményezetteket, sem a számláid, kategóriáid és címkéid nevét.\n- Az értesítések szövegét, és amit az asszisztenstől kérdeztél.\n- Tokeneket, kulcsokat és jelszavakat.\n\nA hosszú számjegysorokat, IBAN-okat, tokenszerű karakterláncokat és e-mail-címeket egy sor kiírása előtt kitakarja, második védelemként.\n\n---\n\n> Semmi sem megy el automatikusan. A napló a telefonon soha nem nő két kis fájlnál nagyobbra, és csak akkor távozik, ha megnyomod valamelyik gombot."
       },
       "widgets": {
         "title": "Widgetek és a zár",
@@ -996,12 +964,12 @@
       "setting": {
         "title": "Keret beállítása",
         "summary": "Egy kategória, egy összeg, és hogy milyen gyakran indul újra minden.",
-        "body": "A keret egyetlen kategóriára szabott korlát. Hordoz egy összeget, ennek az összegnek a pénznemét és egy időszakot: heti, havi, negyedéves vagy éves.\n\n---\n\n## Mit jelent az időszak\n\nAz időszak nem olyan szakasz, amelynek kezdetét Ön választja ki; hanem ritmus. A havi keret minden hónap elsején indul újra, a heti minden hét elején. Ami a váltás előtt elfogyott, annál az időszaknál marad, amelyhez tartozott.\n\n## Egy kategória vagy egy egész ág\n\nA szülőkategóriára tett korlát mindent számol, ami alatta van. Tegye az Ételre, és a kávé meg a bevásárlás együtt számít. Tegyen egyet a Kávéra is, és a kettő külön számít — a szűkebb korlát nem vonódik le kétszer a tágabból.\n\n## Egyetlen számlához kötve\n\nA keret egyetlen számlára korlátozható. Ha nincs megadva, a kategóriát számolja, bárhonnan is jött a pénz.\n\n> A korlát mérték, nem szabály. Túllépéskor semmi nem tiltódik le; a szám egyszerűen megfordul, és megmondja."
+        "body": "A keret egy kategória korlátja. Van összege, pénzneme, amelyben az összeg értendő, és időszaka — heti, havi, negyedéves vagy éves.\n\n---\n\n## Mit jelent az időszak\n\nAz időszak nem olyan időtartam, amelynek kezdetét te választod; ritmus. A havi keret minden hónap elsején újraindul, a heti minden hét elején. Ami a fordulat előtt elment, az ahhoz az időszakhoz tartozik, amelyben volt.\n\n## Pontosan egy kategória\n\nA korlát azt a kategóriát számolja, amelyre beállítottad, és semmit alatta. Egy Étel keret azt tartja, amit közvetlenül az Étel alá írtak; a Kávé alá írt kávéhoz saját keret kell.\n\n## Keret egy számlához kötve\n\nEgy keret egyetlen számlára korlátozható. Ha nincs beállítva, a kategóriát számolja, bárhonnan jött is a pénz.\n\n> A korlát mérce, nem szabály. Túllépéskor semmi sem tiltódik le; a szám egyszerűen átfordul és szól."
       },
       "counting": {
         "title": "Mi számít bele",
-        "summary": "A kategória elfogadott kiadásai, a keret pénznemére átszámítva.",
-        "body": "A keret azt számolja, amit a folyó időszakban valóban elköltöttek a kategóriájában.\n\n---\n\n## Ami beleszámít\n\n- A kategória kiadásai, vagy bármely alatta lévő kategóriáé.\n- Csak az elfogadott tételek. A piszkozat megvárja, míg elfogadja, a visszavont pedig soha nem érkezik meg.\n- Csak azok a tételek, amelyek a statisztikába beleszámítanak. Amit félretett, itt is félre van téve.\n\n## Ami nem\n\n- A bevételek, bármilyen kategóriát viselnek is.\n- A saját számlák közötti átvezetések — a pénz mozgatása nem költés.\n- Az egyenlegkorrekció, hacsak nem hagyta a statisztikában számolva.\n\n## Pénznemek\n\nA más pénznemben lévő tétel a tételen magán őrzött árfolyamon számítódik át, nem a maival. Amit a keret egy elmúlt hétre mutat, nem sodródik el az árfolyamokkal.\n\n> A túllépés azzal az összeggel jelenik meg, amennyivel a korlátot átlépték, nem negatív maradékként — a kérdés rendszerint az, mennyivel felette, nem az, mennyire a nullától."
+        "summary": "Elfogadott kiadások abban az egy kategóriában, mínusz ami visszajött.",
+        "body": "A keret azt számolja, amit a kategóriájában az aktuális időszakban ténylegesen elköltöttek.\n\n---\n\n## Mi számít bele\n\n- Kiadások magában abban a kategóriában. Az alatta lévő kategória nem tartozik bele: egy Étel keret nem látja, amit az Élelmiszer alá írtak.\n- Visszatérítések a kategóriában. Egy pluszjellel írt kiadás — visszaérkező pénz — levonja az összegét az elköltöttből.\n- Csak elfogadott tranzakciók. A piszkozat vár, amíg el nem fogadod, a törölt pedig soha nem érkezik meg.\n\n## Mi nem\n\n- Bevétel, bármilyen kategóriája is van.\n- Átvezetések a saját számláid között — a pénz mozgatása nem költés.\n- Egyenleg-korrekciók.\n\n## Ha több jött vissza, mint amennyi elment\n\nAz az időszak, amelyben a visszatérítések meghaladják a költést, úgy számít, mintha semmit sem költöttél volna. A keret a teljes korlátot mutatja hátralévőként, soha nem többet, és nem jön figyelmeztetés.\n\n## Pénznemek\n\nA más pénznemű tranzakció a magában a tranzakcióban tárolt árfolyamon számolódik át, nem a mai árfolyamon. Amit a keret egy múlt hétre mutat, nem csúszik el az árfolyamokkal.\n\n> A túllépés azzal az összeggel jelenik meg, amennyivel túlléptél, nem negatív maradékként — a kérdés általában az, mennyivel több, nem az, milyen messze a nullától."
       }
     },
     "reports": {
@@ -1014,13 +982,18 @@
         "title": "Mit hagynak ki a jelentések",
         "summary": "Átutalások és minden, amiről megmondtad, hogy ne számítson.",
         "body": "A jelentés egy szabályok szerinti összeg, és a szabályok fontosabbak, mint maga az összeg.\n\n---\n\n## Az átutalások sosem számítanak bele\n\nPénz áthelyezése a készpénzből a kártyára nem kiadás. Ha beleszámítana, egy olyan hónap, amikor pénzt mozgatott, úgy nézne ki, mintha elköltötte volna. Az átutalás mindkét fele ki van zárva mindkét végösszegből.\n\n## A figyelmen kívül hagyott számlák kívül esnek a végösszegen\n\nAz olyan számla, amelynek típusa a figyelmen kívül hagyott csoportba tartozik, nyomon van követve, de nincs hozzáadva a nettó vagyonához vagy a költhető pénzéhez. Ezen kívül semmi más nem változik rajta.\n\n## Mit jelent itt a bevétel és a kiadás\n\nAz összeg előjelét, és semmi mást. A visszatérítés bevétel, mert pénz érkezett; negatív bevételi kategóriára nincs szükség, és ilyen nem is létezik.\n\n## Átszámítva, majd összeadva\n\nMás devizanemben kifejezett összegek az egyes tranzakciókban szereplő árfolyamon vannak átszámítva az alapdevizára, és csak ezután vannak összegezve. Ezért nem változik a tavalyi jelentés a mai árfolyam változásakor.\n\n> Az olyan kategória, amelyhez nincs tranzakció az időszakban, nem jelenik meg. Az üres szelet nem információ."
+      },
+      "tabs": {
+        "title": "A kilenc jelentés",
+        "summary": "Egy időszak, kilencféle nézőpontból.",
+        "body": "A bal oldali sín tartja az összes jelentést. Mind ugyanazt az időszakot olvassa, amelyet egyszer, felül választasz ki.\n\n---\n\n## Mire felel mindegyik\n\n- **Áttekintés** — mennyibe került az időszak, és hogyan viszonyul az előzőhöz.\n- **Kategóriák** — hová ment a pénz, sávként, amelyre koppintva csak a fontos kategóriák maradnak.\n- **Tételek** — amit vettél, soronként, hányszor és mennyiért.\n- **Listák** — ugyanazok a vásárlások egészben, így egy ismétlődő kosár egy dologként jelenik meg.\n- **Címkék** — mennyibe került neked az egyes címke.\n- **Keretek** — minden keret ahhoz képest, amit az időszak ténylegesen elköltött.\n- **Áramlás** — bevétel a költéssel szemben, időszakról időszakra.\n- **Vagyon** — amit birtokolsz, időben.\n- **Díjak** — amit a bankok és tőzsdék pluszban felszámoltak, számlánként és tranzakciótípusonként.\n\n## Elrendezésük\n\nA **Megjelenés › Jelentéspanelek** dönti el, mely jelentéseket tartja a sín és milyen sorrendben; legalább egy mindig marad. Egy rövid fel- vagy lehúzás bárhol a sínen a következő jelentésre lép.\n\n## A szám mögötti tranzakciókhoz\n\nMinden sor, sáv és csoport koppintható. Koppintásra megnyílik a tranzakciólista, pontosan arra szűrve, amiből a szám állt.\n\n---\n\n> A Tételek és a Listák az általad írt tételekből épül. Egy lista nélküli tranzakció beleszámít az összegekbe, de ebben a kettőben nincs mit mutatnia."
       }
     },
     "rhythm": {
       "recurring": {
         "title": "Ismétlődő kifizetések",
         "summary": "Mi jön létre, mikor, és mi várja Önt.",
-        "body": "Lakbér, előfizetés, fizetés – az ütemezés szerint mozgó pénz egyszer beírható és ismétlődhet.\n\n---\n\n## Mit tartalmaz egy ismétlődés\n\nEgy teljes tranzakciót – összeg, számla, kategória, kedvezményezett, megjegyzés – és egy ritmust: napi, heti, havi vagy éves, az Ön által választott dátumtól kezdve.\n\n## Mikor fut le\n\nAz alkalmazás minden indításkor ellenőrzi, a háttérfolyamat pedig bezárt állapotban is. Minden olyan futás, amely az utolsó ellenőrzés óta esedékessé vált, létrejön, így az egy hétig kikapcsolt telefon pótolja a lemaradást ahelyett, hogy elveszítené a tételeket.\n\n## Emlékeztetők\n\nAz emlékeztető megérkezhet a futás előtt, tizenkét órával korábban, így a kézzel intézendő fizetés nem a következő napon jut eszébe.\n\n## Leállítás\n\nAz ismétlődés szüneteltethető vagy törölhető, és egyik sem érinti a már létrehozott tranzakciókat. Azok most már sima sorok.\n\n> Semmi sincs kitalálva. Az ismétlődés pontosan azt hozza létre, amit beleírt, az esedékesség napján, és soha nem módosít önállóan egy összeget."
+        "body": "Lakbér, előfizetés, fizetés – az ütemezés szerint mozgó pénz egyszer beírható és ismétlődhet.\n\n---\n\n## Mit tartalmaz egy ismétlődés\n\nEgy teljes tranzakciót – összeg, számla, kategória, kedvezményezett, megjegyzés – és egy ritmust: napi, heti, havi vagy éves, az Ön által választott dátumtól kezdve.\n\n## Mikor fut le\n\nAz alkalmazás minden indításkor ellenőrzi, a háttérfolyamat pedig bezárt állapotban is. Minden olyan futás, amely az utolsó ellenőrzés óta esedékessé vált, létrejön, így az egy hétig kikapcsolt telefon pótolja a lemaradást ahelyett, hogy elveszítené a tételeket.\n\n## Emlékeztetők\n\nMinden kézzel rögzített ismétlődő fizetésnek saját emlékeztetője van: alapból egy nappal az esedékesség előtt, 12:00-kor. A szerkesztőjében megadhatja, hány nappal előtte és hánykor, vagy kikapcsolhatja az emlékeztetőt. Az automatikusan rögzülő fizetésnek nincs szüksége emlékeztetőre, és nem is kap.\n\n## Leállítás\n\nAz ismétlődés szüneteltethető vagy törölhető, és egyik sem érinti a már létrehozott tranzakciókat. Azok most már sima sorok.\n\n> Semmi sincs kitalálva. Az ismétlődés pontosan azt hozza létre, amit beleírt, az esedékesség napján, és soha nem módosít önállóan egy összeget."
       },
       "widget": {
         "title": "A widget és a szerkesztő",
@@ -1032,7 +1005,7 @@
       "writing": {
         "title": "Hogyan rögzíts tranzakciót",
         "summary": "A plusz gomb, négy mező, a többi ha kell.",
-        "body": "A tranzakciólista alján lévő **plusz** nyitja meg az űrlapot. Csak az összeg kötelező rajta.\n\n---\n\n## A négy mező, ami számít\n\n1. **Az összeg.** A billentyűzet számológép: írd be, hogy `12+8`, `340/2`, `(50+30)*0.9`, és a végén ott a szám. Az előjelet a mezőn belüli **−/+** gomb adja, nem a begépelt mínusz.\n2. **A típus.** Kiadás, bevétel vagy átvezetés, felül. Az átvezetés kéri a másik számlát, és ha a pénznemek eltérnek, azt is, mennyi érkezett valójában.\n3. **A számla.** Honnan ment el a pénz. Az utoljára használton marad.\n4. **A kategória.** Mi volt ez. A kimutatások csak ezen állnak.\n\n## Ami kéznél van, ha kell\n\n- **Tétel** — mit vettél, a saját szavaiddal. Írj be egy korábbit, és az űrlap többi része úgy töltődik ki, mint legutóbb.\n- **Kedvezményezett** — kinek fizettél.\n- **Címkék** — bármi, amire később szűrni akarsz.\n- **Egy fénykép** — a gemkapocs csatolja a blokkot.\n- **Felosztás** — részekre bontja az összeget, mindegyiknek saját kategóriája és számlája van.\n\n## Gyorsabb bejáratok\n\nA kezdőképernyő widgetje ugyanezt az űrlapot nyitja. Az űrlap alatt mikrofonos mező áll: mondd vagy írd, hogy *kávé 45 kártyával*, és az asszisztens kitölti a mezőket, te csak ellenőrzöd.\n\n> A tranzakció szerkesztése ugyanez a képernyő. Semmi nem vész el abból, amit írtál, attól, hogy újra megnyitod."
+        "body": "A tranzakciólista alján lévő **plusz** nyitja meg az űrlapot. Az összegen kívül semmit sem kötelező kitölteni.\n\n---\n\n## A négy, ami számít\n\n1. **Az összeg.** A billentyűzet számológép: írd be, hogy `12+8`, `340/2`, `(50+30)*0.9`, és megáll az eredménynél. Az előjelet a mezőben lévő **−/+** gomb adja, nem a beírt mínusz.\n2. **A típus.** Kiadás, bevétel vagy átvezetés, felül. Az átvezetés kér egy második számlát, eltérő pénznemnél pedig azt is, ami ténylegesen megérkezett.\n3. **A számla.** Ahol a pénz mozgott. Az utoljára használtnál marad.\n4. **A kategória.** Hogy mi volt. A jelentések erre épülnek, és semmi másra.\n\n## Ami kéznél van, ha kell\n\n- **Tétel** — amit vettél, a saját szavaiddal. Két betű után felajánl minden egyező tételt, amit valaha leírtál. Ha választasz egyet, a típus és az előjel a legutóbbi alkalomból jön; az összeg és a pénznem is onnan, a számla és a kategória pedig az, amelyikkel a legtöbbször használtad. Hogy ezekből mi kerül át, azt a **Beállítások › Tranzakciók › Tétel választásakor kitölti** dönti el.\n- **Kedvezményezett** — akinek fizettél.\n- **Címkék** — bármi, ami szerint később szűrni akarsz.\n- **Fotó** — a gemkapocs csatol egy nyugtát.\n- **Felosztás** — részekre bontja az összeget, mindegyiket saját kategóriával és számlával.\n\n## Mi töltődik ki\n\nA **Beállítások › Tranzakciók › Tétel választásakor kitölti** kapcsolói két helyen hatnak: amikor egy tételt választasz a javaslatok közül, és amikor be van kapcsolva a **Az utolsó tranzakcióból induljon**, és az új űrlap már az utolsó tranzakcióval nyílik meg. Minden kapcsoló egy mezőért felel; a kikapcsolt kapcsolójú mező marad, ahogy volt.\n\nAz asszisztens csak kettőt vesz figyelembe, a számlát és a kategóriát, és csak akkor, ha a **Az utolsó tranzakcióból induljon** is be van kapcsolva: amit nem tudott kivenni a szavaidból, azt az utolsó tranzakcióból veszi. A címkéket és a többit az asszisztens így sosem tölti ki.\n\n## Gyorsabb utak\n\nA kezdőképernyő widgetje ugyanezt az űrlapot nyitja meg. Az űrlap alatt van egy mező mikrofonnal: mondd vagy írd, hogy *kávé 45 kártyával*, és az asszisztens kitölti a mezőket, hogy ellenőrizd.\n\n> Egy tranzakció szerkesztése ugyanez a képernyő. Újbóli megnyitással semmi sem vész el abból, amit írtál."
       },
       "accounts": {
         "title": "Hogyan adj hozzá számlát",
@@ -1045,23 +1018,28 @@
         "body": "A kategóriák az egyetlen dolog, amire a kimutatások épülnek, így tíz perc rájuk megéri.\n\n---\n\n## Fa, nem lista\n\nEgy kategória állhat egy másik alatt: *Étel › Bevásárlás*, *Étel › Étterem*. A kimutatás a szülőt és a gyereket is olvassa, így az ételre egy számként vagy részenként is nézhetsz.\n\n## Kiadás vagy bevétel\n\nMinden kategória az egyik vagy a másik, és ez soha nem változik. A visszatérítés nem bevételi kategória: kiadási kategóriába visszaérkezett pénz, és ezt az összeg előjele mondja meg.\n\n## Tartsd rövidre a listát\n\nEgy kategória, amire soha nem szűrtél, minden tranzakciónál egy koppintásodba kerül. Kezdd tízzel. Csak akkor bonts, ha egy szám a kimutatásban túl durva ahhoz a kérdéshez, amit tényleg feltettél.\n\n## Ikon és szín\n\nMindkettő elhagyható. Az ilyen kategória a saját nevéből rajzolódik ki, mindig ugyanabban a színben, így a lista így is olvasható marad.\n\n> A kategória törlése a tranzakcióit a helyükön hagyja, kategória nélkül. Semmi nem vész el, és a következő kimutatásban besorolatlanként jelennek meg."
       },
       "tags": {
-        "title": "Címkék, kedvezményezettek és tételek",
-        "summary": "Három lista, amely magától telik meg, ahogy írsz.",
-        "body": "Az űrlap három mezője saját listát vezet, és mindhárom a használattól nő.\n\n---\n\n## Kedvezményezettek\n\nA bolt vagy a személy. Egyszer beírva, utána felajánlva. A **Payees** képernyő megmutatja, mennyibe került mindegyik, és egy nevet mindenhol egyszerre ír át.\n\n## Címkék\n\nMinden, amire a kategória nem felel: egy nyaralás, egy felújítás, az, akivel osztozol a költségen. Egy tranzakció többet is elbír. A **Tags** képernyő számolja, melyiket milyen gyakran használod, és a szűrő megtalálja őket.\n\n## Tételek\n\nAmit valójában vettél. Írj be egy korábbit, és a tranzakció többi része az előző alkalomból töltődik — összeg, számla, kategória és kedvezményezett. Ezért érdemes a tételt kiírni.\n\n---\n\n> A három közül egyik sem kötelező. Azért vannak, hogy az azonos fajta negyedik tranzakció két koppintás legyen hat helyett."
+        "title": "Tételek és címkék",
+        "summary": "Két lista, amely írás közben tölti fel magát.",
+        "body": "Az űrlap két mezője saját listát vezet, és mindkettő használat közben bővül.\n\n---\n\n## Tételek\n\nAmit vettél. Kezdj el gépelni egy már használt tételt, és felajánlja; válaszd ki, és a tranzakció többi része magától kitöltődik — az összeg a legutóbbi alkalomból, a számla és a kategória az, amelyet a legtöbbször használtál vele. Ezért éri meg tételt írni.\n\nA **Tételek** képernyő mindet megmutatja, azt is, milyen gyakran vetted, és megadhatsz hozzájuk szokásos árat és szokásos kategóriát.\n\n## Címkék\n\nBármi, amire a kategória nem felel: egy nyaralás, egy felújítás, valaki, akivel megosztjátok a költségeket. Egy tranzakciónak több is lehet, és minden címkének saját színe van. A **Címkék** képernyő számolja, melyiket milyen gyakran használod, és egy szűrő megtalálja őket.\n\n---\n\n> Egyik sem kötelező. Azért vannak, hogy egy fajta negyedik tranzakciója hat koppintás helyett kettő legyen."
       },
       "appearance": {
         "title": "Hogyan állítsd be a kinézetet",
         "summary": "Téma, kiemelés, telítettség, felület és színek, amelyek olvashatók maradnak.",
-        "body": "Minden, ami a kinézet, az **Appearance** alatt van, és minden változás rögtön látszik a vezérlők feletti előnézeten.\n\n---\n\n## Téma\n\nVilágos, sötét, vagy amit a telefon csinál. Mindhárom teljesen meg van rajzolva: a sötét nem szűrő a világoson.\n\n## Kiemelőszín\n\nTizennégy szín, vagy a saját árnyalatod a körből. A kiemelés dönt a gombokról, a jelekről és a felületek alaptónusáról.\n\n## Telítettség és felület\n\n- **Telítettség** — élénk, szokásos vagy tompa: mennyire hangosak a színek.\n- **Felület** — a színezett a kiemelés árnyalatát követi; az egyszínű a feketét és a szürkét tartja, színt csak ott hagy, ahol jelent valamit: összegek és vezérlők.\n\n## Színlátás\n\nA deuteranópia, protanópia, tritanópia és akromatopszia a bevétel, kiadás és átvezetés színeit olyan készletre cseréli, amely megkülönböztethető marad. Az akromatopszia a felületekről is leveszi a színt.\n\n## Szövegméret\n\nAz Android kisegítő beállításait követi, vagy itt állítható külön.\n\n> Az alsó fülek is beállíthatók: melyik öt képernyő álljon ott, a te döntésed."
+        "body": "A kinézettel kapcsolatos minden a **Megjelenés** alatt van, és minden változás látszik a vezérlők feletti előnézeten.\n\n---\n\n## Téma\n\nVilágos, sötét, vagy amit a telefon csinál. Mindhárom teljesen meg van rajzolva — a sötét nem szűrő a világos fölött.\n\n## Kiemelőszín\n\nTizennégy szín, vagy saját árnyalat a színkörről. A kiemelőszín határozza meg a gombokat, a jelöléseket és a felületek tónusát.\n\n## Telítettség és felület\n\n- **Telítettség** — élénk, normál vagy tompa, attól függően, mennyire harsányak a színek.\n- **Felület** — a színezett a kiemelőszín árnyalatát követi, a monokróm feketét és szürkét tart, és csak ott hagy színt, ahol jelent valamit: az összegeknél és a vezérlőknél.\n\n## Színlátás\n\nA deuteranópia, protanópia, tritanópia és akromatópsia a bevétel, kiadás és átvezetés színeit olyan készletre cseréli, amely megkülönböztethető marad. Az akromatópsia a felületekről teljesen elveszi a színt.\n\n## Betűméret\n\nKöveti az Android kisegítő beállításaiban megadott méretet, vagy itt külön állítható.\n\n## A megtartott képernyők\n\nAz alkalmazás egyedül a **Tételek** képernyővel indul. Egyetlen képernyőnél nincs lapsáv, és a képernyő neve egyszerűen Tételek. A **Lapok** alatt hozzáadhatod a naptárt, a kereteket, a jelentéseket és az ismétlődő fizetéseket — legfeljebb öt képernyőt, abban a sorrendben, ahogy behúzod őket. A tranzakciók mindig maradnak. Kettő vagy több esetén megjelenik a sáv, és a képernyő neve Áttekintés lesz.\n\n> A jelentéseket is itt rendezed: a **Jelentéspanelek** dönti el, melyiket tartja a sín, és milyen sorrendben."
+      },
+      "sheets": {
+        "title": "Lapok alulról és megerősítések",
+        "summary": "A felugró ablakok alulról emelkednek, a kockázatos lépés egyszer kérdez.",
+        "body": "A választók, listák és kis űrlapok nem foglalják el az egész képernyőt. Alulról emelkednek fel lapként, és a mögöttük lévő képernyő ott marad, ahol volt.\n\n---\n\n## Lapok\n\nA lap az alsó szélről csúszik fel, tetején egy kis fogantyúval. Bezárásához húzd lefelé.\n\n## Megerősítések\n\nBármi, ami nem vonható vissza — törlés, mentés visszaállítása, az adatok törlése — egyszer kérdez: **Biztosan ezt szeretnéd tenni?**, **Mégse** és **Megerősítés** gombbal. Mégse, vagy húzd el a lapot, és nem történik semmi.\n\n## Bekapcsolt alkalmazászárral\n\nA **Visszaállítás mentésből** és a **Minden adat törlése** sima megerősítés helyett a PIN-t kéri, hogy egy feloldva hagyott telefont ne törölhessen le bárki, aki felveszi.\n\n> Egy kérdés, egyszer. A megerősítés után nincs további lépés."
       },
       "security": {
         "title": "Hogyan zárd le",
-        "summary": "PIN, biometria, széf a kulcsoknak és lepecsételt másolatok.",
-        "body": "A biztonság egyetlen képernyő, és négy különböző dolgot tart.\n\n---\n\n## Az alkalmazászár\n\nEgy PIN, és ha kéred, a telefon biometriája. Nyitáskor kérdez. Megakadályozza, hogy aki a feloldott telefonodat tartja, elolvassa a könyvelésedet.\n\n## A widgetzár\n\nA kezdőképernyőről indított rögzítés kérheti előbb a PIN-t. Alkalmazászár nélkül nem kapcsolható be: nem volna mit kérdezni.\n\n## A széf\n\nAz API-kulcsok és a banki tokenek nincsenek az adatbázisban. A telefon biztonságos tárolójában laknak, és az alkalmazás kimondja, ha zárva vannak, ahelyett hogy máshogy hibázna.\n\n## Lepecsételt másolatok\n\nSaját mentési jelszó, nem a PIN, titkosít minden másolatot, mielőtt az elhagyja az alkalmazást. Hat számjegy elég a zsebben lévő telefonhoz; a felhőbeli fájlhoz igazi jelszó kell.\n\n---\n\n> Nincs sem fiók, sem kiszolgáló. Itt semmi nem véd meg minket az adatoktól, mert soha nincsenek nálunk: a telefont védi és azokat a fájlokat, amelyeket ír."
+        "summary": "PIN, biometria, biztonságos tároló a kulcsoknak és lepecsételt másolatok.",
+        "body": "A biztonság egyetlen képernyő, és négy külön dolgot tartalmaz.\n\n---\n\n## Alkalmazászár\n\nEgy PIN, és ha szeretnéd, a telefon saját biometriája. Az alkalmazás megnyitásakor kéri. Megakadályozza, hogy aki a feloldott telefonodat tartja, olvassa a nyilvántartásodat.\n\n## Widgetzár\n\nA kezdőképernyőről való tranzakció-hozzáadás előbb kérheti a PIN-t. Nem kapcsolható be, mielőtt alkalmazászár létezne, hiszen nem lenne mit kérni.\n\n## A kulcsok\n\nAz API-kulcsok és banki tokenek nincsenek az adatbázisban. A telefon biztonságos tárolójában élnek, és csak a használat pillanatában olvasódnak ki.\n\n## Lezárt mentések\n\nEgy saját, a PIN-től független mentési jelszó titkosít minden mentést, amit az alkalmazás készít, a mappádba írt másolatokat is beleértve. Hat számjegy elég a zsebedben lévő telefonhoz; egy felhőmappában lévő fájlhoz valódi jelszó kell.\n\n---\n\n> Nincs fiók és nincs szerver. Semmi itt nem véd tőlünk adatot, mert soha nincs nálunk — egy telefont és az általa írt fájlokat védi."
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Új tárgy",
     "edit": "Tárgy szerkesztése",
     "name": "Név",
@@ -1080,7 +1058,8 @@
     "orderLeast": "Legritkább",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Legalább ennyi"
+    "atLeast": "Legalább ennyi",
+    "sort": "Rendezés"
   },
   "recurring": {
     "new": "Új ütemezés",
@@ -1091,6 +1070,7 @@
     "interval": "Minden",
     "autoPost": "Rögzítse automatikusan",
     "autoPostHint": "Rögzítse a tételt az esedékesség napján, kérdés nélkül.",
+    "reminder": "Emlékeztető",
     "skip": "Következő kihagyása",
     "runNow": "Esedékesek futtatása",
     "finished": "Befejeződött",
@@ -1107,32 +1087,6 @@
     "posted_one": "{{count}} tétel rögzítve",
     "posted_other": "{{count}} tétel rögzítve"
   },
-  "cloud": {
-    "connect": "Csatlakozás",
-    "backup": "Mentés",
-    "fieldToken": "Hozzáférési token",
-    "hintDropbox": "Egy token, amit magadnak hozol létre a Dropbox App Console-ban. Csak a saját mappáját éri el.",
-    "hintDrive": "Egy hozzáférési token, amit magadnak hozol létre. Csak ahhoz a mappához fér hozzá, amelyet a Drive ehhez az alkalmazáshoz tart fenn.",
-    "services": "Hol tartsuk",
-    "chooseService": "Válassz szolgáltatást",
-    "linked": "Csatlakoztatva ehhez: {{name}}",
-    "notLinked": "Nincs csatlakoztatva",
-    "uploadNow": "A legfrissebb másolat feltöltése",
-    "uploading": "Feltöltés…",
-    "uploaded": "{{name}} feltöltve",
-    "uploadNothing": "Még nincs feltöltendő másolat",
-    "uploadOff": "Nincs csatlakoztatott szolgáltatás",
-    "autoUpload": "Minden másolat feltöltése",
-    "autoUploadHint": "Minden automatikus másolat elindul, amint elkészül.",
-    "lastUpload": "Legutóbb {{when}}",
-    "neverUploaded": "Még semmi nem lett feltöltve",
-    "errorCredentials": "A szolgáltatás elutasította ezeket az adatokat",
-    "errorNetwork": "A szolgáltatás nem volt elérhető",
-    "errorRateLimited": "A szolgáltatás szünetet kér",
-    "errorMalformed": "A szolgáltatás olvashatatlan választ adott",
-    "errorUnsupported": "Ezt ez a szolgáltatás még nem tudja",
-    "hintOnedrive": "Illessz be egy OneDrive hozzáférési tokent."
-  },
   "apiKeys": {
     "banking": "Bank",
     "ai": "AI-szolgáltatók",
@@ -1145,14 +1099,12 @@
     "fiatHint": "Devizaárfolyamok.",
     "cryptoHint": "Kriptoárfolyamok.",
     "check": "Ellenőrzés",
+    "keyPlaceholder": "Illeszd be a kulcsot",
     "keyValid": "A kulcs működik",
     "keyInvalid": "A kulcsot elutasították",
     "keyUnknown": "Nem sikerült ellenőrizni",
     "currencies": "Pénznemek",
     "aiShort": "AI",
-    "about": "Hogyan működik",
-    "aboutBody": "A kulcsok titkosítva vannak. A jelszavad a választott napokra nyitja őket, aztán maguktól zárnak. A törléshez nem kell jelszó — szándékosan, mert ha a telefon oda, gyorsan kell égetni.",
-    "days": "Nap",
     "attempts": "Kísérlet",
     "eraseAfter": "Törlés hibás kísérletek után"
   },
@@ -1165,27 +1117,22 @@
     "budgetOver": "A keret túllépve",
     "budgetOverHint": "Amikor egy keret túllépi a határát.",
     "recurringDue": "Ismétlődő fizetés esedékes",
-    "recurringDueHint": "Fél nappal egy kézzel rögzítendő fizetés előtt.",
+    "recurringDueHint": "Minden kézzel rögzített fizetésnek saját emlékeztetője van – egy nappal előtte 12:00-kor, hacsak a szerkesztőjében másként nem állítja be.",
     "recurringDueBody": "A(z) {{name}} esedékes",
-    "vaultExpiry": "Kulcstároló lejárata",
-    "vaultExpiryHint": "Mielőtt a tároló elfelejtené a kulcsot, és újra a jelszót kérné.",
     "draftsWaiting": "Piszkozatok várnak",
     "draftsWaitingHint": "Néhány tétel még piszkozat.",
-    "draftsBody": "Töltse ki a várakozó piszkozatokat.",
+    "draftsCount_one": "{{count}} piszkozat vár kitöltésre.",
+    "draftsCount_other": "{{count}} piszkozat vár kitöltésre.",
     "systemHint": "Az Android küldi, akkor is érkezik, ha az alkalmazás zárva van.",
     "inAppHint": "Felugró üzenetként jelenik meg, amíg az alkalmazás nyitva van.",
     "permission": "Az értesítések ki vannak kapcsolva az Androidban.",
-    "scheduleTitle": "Ütemezés",
-    "everyDays": "N naponta",
     "atTime": "Ekkor",
     "daysBefore": "Hány nappal előtte",
     "allow": "Engedélyezés",
-    "bankWrote": "A banktól",
-    "bankWroteHint": "Amikor egy szinkronizálás új műveleteket hoz.",
     "channelLimits": "Korlátok",
     "channelLimitsHint": "Egy keret, amelyet már túlléptél.",
     "channelReminders": "Emlékeztetők",
-    "channelRemindersHint": "Fizetések, piszkozatok, hamarosan záró széf.",
+    "channelRemindersHint": "Fizetések, váró piszkozatok.",
     "channelSync": "Szinkronizálás",
     "channelSyncHint": "Amit a bank magától írt a könyvbe.",
     "confirmations": "Visszajelzések mutatása az appban",
@@ -1207,7 +1154,7 @@
     "custom": "Egyéni",
     "clearAll": "Összes értesítés törlése",
     "cleared": "Értesítések törölve",
-    "autoDraft": "Piszkozat készítése magától",
+    "autoDraft": "Értesítésekből — piszkozat magától",
     "autoDraftHint": "Egy összekapcsolt app értesítése piszkozat lesz."
   },
   "cashFlow": {

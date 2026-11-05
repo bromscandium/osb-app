@@ -1,6 +1,7 @@
 export interface PastTransaction {
   id: string;
-  payeeName: string | null;
+  type: string;
+  itemsLine: string | null;
   note: string | null;
   amount: number;
   currency: string;
@@ -12,6 +13,8 @@ export interface PastTransaction {
 export interface Suggestion {
   id: string;
   name: string;
+  type: string;
+  negative: boolean;
   note: string | null;
   amount: number;
   currency: string;
@@ -56,7 +59,7 @@ export const suggestionsFor = (
   const groups = new Map<string, PastTransaction[]>();
 
   for (const row of rows) {
-    const name = row.payeeName?.trim();
+    const name = row.itemsLine?.trim();
 
     if (!name || !fold(name).includes(wanted)) continue;
 
@@ -74,6 +77,8 @@ export const suggestionsFor = (
       return {
         id: newest.id,
         name,
+        type: newest.type,
+        negative: newest.amount < 0,
         note: newest.note,
         amount: Math.abs(newest.amount),
         currency: newest.currency,

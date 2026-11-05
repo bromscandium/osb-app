@@ -1,4 +1,6 @@
-import { FlexWidget, TextWidget } from 'react-native-android-widget';
+'use no memo';
+
+import { FlexWidget, SvgWidget } from 'react-native-android-widget';
 import type { ColorProp } from 'react-native-android-widget';
 
 interface Props {
@@ -7,7 +9,11 @@ interface Props {
   uri: string;
 }
 
-const DIAMETER = 56;
+const CORNER = 28;
+const MARK = 28;
+
+const plus = (colour: string): string =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="${colour}" stroke-width="3" stroke-linecap="round"/></svg>`;
 
 export const QuickAddWidget = ({ accent, onAccent, uri }: Props) => (
   <FlexWidget
@@ -17,26 +23,15 @@ export const QuickAddWidget = ({ accent, onAccent, uri }: Props) => (
       flexDirection: 'column',
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: '#00000000',
+      backgroundColor: accent,
+      borderRadius: CORNER,
     }}
     clickAction="OPEN_URI"
     clickActionData={{ uri }}
   >
-    <FlexWidget
-      style={{
-        height: DIAMETER,
-        width: DIAMETER,
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: accent,
-        borderRadius: DIAMETER / 2,
-      }}
-    >
-      <TextWidget
-        text="+"
-        style={{ fontSize: 34, fontWeight: 'bold', color: onAccent }}
-      />
-    </FlexWidget>
+    <SvgWidget
+      svg={plus(String(onAccent))}
+      style={{ height: MARK, width: MARK }}
+    />
   </FlexWidget>
 );

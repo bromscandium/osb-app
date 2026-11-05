@@ -106,15 +106,31 @@ export const scheduleNotice = async (
 export const cancelNotice = (id: string): Promise<void> =>
   Notifications.cancelScheduledNotificationAsync(id).catch(() => undefined);
 
+export const cancelTitled = async (
+  titles: readonly string[],
+): Promise<void> => {
+  const planned = await Notifications.getAllScheduledNotificationsAsync().catch(
+    () => [],
+  );
+
+  await Promise.all(
+    planned
+      .filter((one) => titles.includes(one.content.title ?? ''))
+      .map((one) => cancelNotice(one.identifier)),
+  );
+};
+
 export const scheduleEvery = async (
   notice: Notice,
   timing: NoticeTiming,
   channelId: NoticeChannelId,
+  identifier?: string,
 ): Promise<string | null> => {
   if (!(await allowed())) return null;
 
   if (timing.days <= 1) {
     return Notifications.scheduleNotificationAsync({
+      identifier,
       content: { title: notice.title, body: notice.body },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DAILY,
@@ -126,6 +142,7 @@ export const scheduleEvery = async (
   }
 
   return Notifications.scheduleNotificationAsync({
+    identifier,
     content: { title: notice.title, body: notice.body },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,

@@ -7,7 +7,8 @@ import { Segmented } from '@/components/choice/Segmented';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { Input } from '@/components/ui/Input';
-import { Switch } from '@/components/ui/Switch';
+import { Choice } from '@/components/ui/Choice';
+import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import {
   clampEvery,
@@ -15,30 +16,25 @@ import {
   RHYTHM_OFF,
   rhythmOff,
   rhythmUnits,
-  UNIT_LABELS,
   type RhythmUnit,
 } from '@/features/background/domain/jobs';
 import { backupRhythm, setBackupRhythm } from '@/features/background/register';
-import { heldPassword } from '@/features/data/domain/backup-password';
+import { useSquare } from '@/hooks/useSquare';
 
 const KEY = ['background', 'rhythm'];
 
 export const RhythmSection = () => {
   const { t } = useTranslation();
+  const square = useSquare();
   const queryClient = useQueryClient();
 
   const { data } = useQuery({ queryKey: KEY, queryFn: backupRhythm });
-  const { data: password } = useQuery({
-    queryKey: ['backup', 'password'],
-    queryFn: heldPassword,
-  });
   const [typed, setTyped] = useState<string | null>(null);
 
   const rhythm = data ?? RHYTHM_OFF;
   const on = !rhythmOff(rhythm);
   const unit = on ? rhythm.unit : RHYTHM_DEFAULT.unit;
   const shown = typed ?? String(on ? rhythm.every : RHYTHM_DEFAULT.every);
-  const sealed = (password ?? '').length > 0;
 
   const keep = (every: number, chosen: RhythmUnit) => {
     setTyped(null);
@@ -56,15 +52,33 @@ export const RhythmSection = () => {
   };
 
   return (
-    <Section title={t('backup.rhythmTitle')}>
+    <Section>
       <Stack gap="inline">
         <View className="flex-row items-center gap-3">
           <Text variant="label" className="flex-1">
-            {t(UNIT_LABELS[unit])}
+            {t('backup.rhythmTitle')}
           </Text>
 
+          <Press
+            accessibilityRole="checkbox"
+            accessibilityLabel={t('backup.rhythmTitle')}
+            accessibilityState={{ checked: on }}
+            onPress={() =>
+              on
+                ? keep(RHYTHM_OFF.every, unit)
+                : keep(asEvery(shown, unit), unit)
+            }
+            className="items-center justify-center"
+            style={square(36)}
+          >
+            <Choice checked={on} />
+          </Press>
+        </View>
+
+        <View className="flex-row items-stretch gap-3">
           <View className="w-20">
             <Input
+              style={{ height: undefined, flex: 1 }}
               value={shown}
               editable={on}
               keyboardType="number-pad"
@@ -74,32 +88,19 @@ export const RhythmSection = () => {
             />
           </View>
 
-          <Switch
-            value={on}
-            onValueChange={(value) =>
-              value
-                ? keep(asEvery(shown, unit), unit)
-                : keep(RHYTHM_OFF.every, unit)
-            }
-          />
+          <View className="flex-1">
+            <Segmented
+              value={unit}
+              onChange={(chosen) => {
+                if (on) keep(asEvery(shown, chosen), chosen);
+              }}
+              options={rhythmUnits.map((value) => ({
+                value,
+                label: t(`backup.unit.${value}`),
+              }))}
+            />
+          </View>
         </View>
-
-        <Segmented
-          value={unit}
-          onChange={(chosen) => {
-            if (on) keep(asEvery(shown, chosen), chosen);
-          }}
-          options={rhythmUnits.map((value) => ({
-            value,
-            label: t(`backup.unit.${value}`),
-          }))}
-        />
-
-        {on ? (
-          <Text variant="caption" tone={sealed ? 'muted' : 'destructive'}>
-            {t(sealed ? 'backup.rhythmSealed' : 'backup.rhythmUnsealed')}
-          </Text>
-        ) : null}
       </Stack>
     </Section>
   );

@@ -87,3 +87,27 @@ export const monthBounds = (month: Date): { from: string; to: string } => {
 
   return { from: localDay(start), to: `${localDay(end)}T23:59:59.999Z` };
 };
+
+const fromDayKey = (key: string): Date => {
+  const [year = 0, month = 1, day = 1] = key.split('-').map(Number);
+
+  return new Date(year, month - 1, day);
+};
+
+export const periodTitle = (
+  from: string,
+  to: string | null,
+  locale: string,
+): string => {
+  const formatter = new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+
+  const first = formatter.format(fromDayKey(from));
+
+  return to === null || to === from
+    ? first
+    : `${first} – ${formatter.format(fromDayKey(to))}`;
+};

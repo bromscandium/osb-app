@@ -7,12 +7,12 @@ import {
 import { applyAppIcon } from '@/features/appearance/domain/apply-app-icon';
 import {
   asMoneyColor,
-  emptyMoneyColors,
   moneyRoles,
   type MoneyColors,
   type MoneyRole,
 } from '@/features/appearance/domain/money-colors';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
+import { readMirrored } from '@/lib/db/settings-mirror';
 import {
   accentNames,
   colorVisionModes,
@@ -86,6 +86,7 @@ interface AppearanceState {
   customSaturation: number;
   customLightness: number;
   appIcon: AppIconName;
+  changingIcon: boolean;
   moneyColors: MoneyColors;
   hydrate: () => Promise<void>;
   setThemeMode: (mode: ThemeMode) => Promise<void>;
@@ -102,76 +103,55 @@ interface AppearanceState {
   setMoneyColor: (role: MoneyRole, color: string | null) => Promise<void>;
 }
 
-export const useAppearanceStore = create<AppearanceState>((set) => ({
+type SettingReader = (key: string) => string | null;
+
+const settingKeys = (): string[] => [
+  ...Object.values(KEYS).filter((key) => key !== KEYS.moneyColor),
+  ...moneyRoles.map((role) => `${KEYS.moneyColor}.${role}`),
+];
+
+const appearanceFrom = (read: SettingReader) => {
+  const scale = read(KEYS.fontScale);
+  const customHue = read(KEYS.customHue);
+
+  return {
+    themeMode: oneOf(themeModes, read(KEYS.themeMode), 'system'),
+    fontScale: scale ? clampFontScale(Number(scale)) : 1,
+    useSystemFontScale: read(KEYS.useSystemFontScale) !== 'false',
+    accent: oneOf(accentNames, read(KEYS.accent), 'teal'),
+    saturation: oneOf(saturationLevels, read(KEYS.saturation), 'normal'),
+    colorVision: oneOf(colorVisionModes, read(KEYS.colorVision), 'default'),
+    surfaceMode: oneOf(surfaceModes, read(KEYS.surfaceMode), 'tinted'),
+    customSaturation: Number(read(KEYS.customSaturation) ?? 70),
+    customLightness: Number(read(KEYS.customLightness) ?? 40),
+    customHue: customHue ? normaliseHue(Number(customHue)) : DEFAULT_CUSTOM_HUE,
+    appIcon: oneOf(appIconNames, read(KEYS.appIcon), 'default'),
+    lightFrom: readMinutes(read(KEYS.lightFrom), DEFAULT_LIGHT_WINDOW.from),
+    lightTo: readMinutes(read(KEYS.lightTo), DEFAULT_LIGHT_WINDOW.to),
+    moneyColors: Object.fromEntries(
+      moneyRoles.map((role) => [
+        role,
+        asMoneyColor(read(`${KEYS.moneyColor}.${role}`)),
+      ]),
+    ) as MoneyColors,
+  };
+};
+
+export const useAppearanceStore = create<AppearanceState>((set, get) => ({
   hydrated: false,
-  themeMode: 'system',
-  lightFrom: DEFAULT_LIGHT_WINDOW.from,
-  lightTo: DEFAULT_LIGHT_WINDOW.to,
-  fontScale: 1,
-  useSystemFontScale: true,
-  accent: 'teal',
-  saturation: 'normal',
-  colorVision: 'default',
-  surfaceMode: 'tinted',
-  customHue: DEFAULT_CUSTOM_HUE,
-  customSaturation: 70,
-  customLightness: 40,
-  appIcon: 'default',
-  moneyColors: emptyMoneyColors(),
+  changingIcon: false,
+  ...appearanceFrom(readMirrored),
 
   hydrate: async () => {
-    const [
-      mode,
-      scale,
-      systemScale,
-      accent,
-      saturation,
-      colorVision,
-      surfaceMode,
-      customSaturation,
-      customLightness,
-      customHue,
-      appIcon,
-      lightFrom,
-      lightTo,
-      ...money
-    ] = await Promise.all([
-      readSetting(KEYS.themeMode),
-      readSetting(KEYS.fontScale),
-      readSetting(KEYS.useSystemFontScale),
-      readSetting(KEYS.accent),
-      readSetting(KEYS.saturation),
-      readSetting(KEYS.colorVision),
-      readSetting(KEYS.surfaceMode),
-      readSetting(KEYS.customSaturation),
-      readSetting(KEYS.customLightness),
-      readSetting(KEYS.customHue),
-      readSetting(KEYS.appIcon),
-      readSetting(KEYS.lightFrom),
-      readSetting(KEYS.lightTo),
-      ...moneyRoles.map((role) => readSetting(`${KEYS.moneyColor}.${role}`)),
-    ]);
+    const keys = settingKeys();
+    const values = await Promise.all(keys.map((key) => readSetting(key)));
+    const stored = new Map(
+      keys.map((key, index) => [key, values[index] ?? null]),
+    );
 
     set({
       hydrated: true,
-      themeMode: oneOf(themeModes, mode, 'system'),
-      fontScale: scale ? clampFontScale(Number(scale)) : 1,
-      useSystemFontScale: systemScale !== 'false',
-      accent: oneOf(accentNames, accent, 'teal'),
-      saturation: oneOf(saturationLevels, saturation, 'normal'),
-      colorVision: oneOf(colorVisionModes, colorVision, 'default'),
-      surfaceMode: oneOf(surfaceModes, surfaceMode, 'tinted'),
-      customSaturation: Number(customSaturation ?? 70),
-      customLightness: Number(customLightness ?? 40),
-      customHue: customHue
-        ? normaliseHue(Number(customHue))
-        : DEFAULT_CUSTOM_HUE,
-      appIcon: oneOf(appIconNames, appIcon, 'default'),
-      lightFrom: readMinutes(lightFrom, DEFAULT_LIGHT_WINDOW.from),
-      lightTo: readMinutes(lightTo, DEFAULT_LIGHT_WINDOW.to),
-      moneyColors: Object.fromEntries(
-        moneyRoles.map((role, index) => [role, asMoneyColor(money[index])]),
-      ) as MoneyColors,
+      ...appearanceFrom((key) => stored.get(key) ?? null),
     });
   },
 
@@ -237,8 +217,15 @@ export const useAppearanceStore = create<AppearanceState>((set) => ({
   },
 
   setAppIcon: async (appIcon) => {
-    set({ appIcon });
-    await writeSetting(KEYS.appIcon, appIcon);
-    await applyAppIcon(appIcon);
+    if (get().changingIcon) return;
+
+    set({ appIcon, changingIcon: true });
+
+    try {
+      applyAppIcon(appIcon);
+      await writeSetting(KEYS.appIcon, appIcon);
+    } finally {
+      set({ changingIcon: false });
+    }
   },
 }));

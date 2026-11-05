@@ -5,9 +5,11 @@ import {
   type ColorProp,
 } from 'react-native-android-widget';
 
-import { ON_ACCENT, widgetAccent } from '@/features/widgets/domain/accent';
+import { ON_ACCENT } from '@/features/widgets/domain/accent';
+import { accentPairFor } from '@/lib/theme/build';
 import { QuickAddWidget } from '@/features/widgets/components/QuickAddWidget';
-import { DEEP_LINKS } from '@/config/links';
+import { quickAddLink } from '@/config/links';
+import { widgetPass } from '@/features/security/domain/lock';
 import { useAppearanceStore } from '@/store/appearance';
 
 export const useWidgetAccent = (ready: boolean): void => {
@@ -20,14 +22,22 @@ export const useWidgetAccent = (ready: boolean): void => {
     if (!ready) return;
 
     const draw = () => {
-      void widgetAccent().then((colour) =>
+      const colour = accentPairFor(
+        accent,
+        'dark',
+        hue,
+        saturation,
+        lightness,
+      ).accent;
+
+      void widgetPass().then((pass) =>
         requestWidgetUpdate({
           widgetName: 'QuickAdd',
           renderWidget: () => (
             <QuickAddWidget
               accent={colour as ColorProp}
               onAccent={ON_ACCENT}
-              uri={DEEP_LINKS.newTransaction}
+              uri={quickAddLink(pass)}
             />
           ),
         }),

@@ -1,10 +1,7 @@
-import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
-import { IconButton } from '@/components/ui/IconButton';
-import { useTheme } from '@/lib/theme';
 import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { NoticePermissionBanner } from '@/features/notifications/components/NoticePermissionBanner';
@@ -24,24 +21,11 @@ const NotificationsScreen = () => {
   const { granted, ask } = useNoticePermission();
   const confirmations = useNoticeUi((state) => state.confirmations);
   const setConfirmations = useNoticeUi((state) => state.setConfirmations);
-  const router = useRouter();
-  const theme = useTheme();
 
   const blocked = granted === false;
 
   return (
-    <DrawerScreen
-      scroll
-      title={t('notifications.title')}
-      action={
-        <IconButton
-          icon="Settings"
-          label={t('notifications.scheduleTitle')}
-          tone={theme.mutedForeground}
-          onPress={() => router.push('/notification-schedule')}
-        />
-      }
-    >
+    <DrawerScreen scroll title={t('notifications.title')}>
       <Stack>
         {blocked ? (
           <NoticePermissionBanner

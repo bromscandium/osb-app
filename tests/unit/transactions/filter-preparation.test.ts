@@ -14,7 +14,7 @@ const base = searchableRow.params({
   occurredAt: '2026-08-03T10:00:00.000Z',
   accountName: 'Cash',
   categoryName: 'Groceries',
-  payeeName: 'Silpo',
+  itemsLine: 'Silpo',
   accountId: 'a',
   categoryId: 'c',
 });
@@ -40,9 +40,9 @@ describe('query preparation', () => {
 
   it('filters identically to matching each row on its own', () => {
     const rows = [
-      row({ id: '1', payeeName: 'Silpo' }),
-      row({ id: '2', payeeName: 'ATB' }),
-      row({ id: '3', payeeName: null, note: 'silpo delivery' }),
+      row({ id: '1', itemsLine: 'Silpo' }),
+      row({ id: '2', itemsLine: 'ATB' }),
+      row({ id: '3', itemsLine: null, note: 'silpo delivery' }),
     ];
 
     const filter = { ...emptyFilter(), query: 'silpo' };

@@ -22,37 +22,121 @@ import {
   transactionSummaryQuery,
   updateTransaction,
 } from '@/lib/db/repositories/transactions';
+import { partAmount } from '@/features/transactions/domain/split';
 import {
-  emptyPart,
-  partAmount,
-  type SplitPart,
-} from '@/features/transactions/domain/split';
-import { fromMicros, microsFromRaw } from '@/lib/money';
+  editInitial,
+  groupTotalOf,
+  siblingParts,
+} from '@/features/transactions/domain/edit-initial';
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
+import { itemsForQuery } from '@/lib/db/repositories/items';
 import { heldRow } from '@/features/transactions/domain/held-row';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
-import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
-import { Stack } from '@/components/layout/Stack';
-import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Button } from '@/components/ui/Button';
+import { PhotoButton } from '@/features/attachments/components/PhotoButton';
+import { Confirm } from '@/components/overlays/Confirm';
 import { IconButton } from '@/components/ui/IconButton';
-import { Text } from '@/components/ui/Text';
 import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
+import type { ReceiptItem } from '@/features/ai/domain/receipt';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
+import { useSettled } from '@/hooks/useSettled';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
 import { useAttachments } from '@/features/attachments/hooks/useAttachments';
-import {
-  appliedRate,
-  rateText,
-} from '@/features/transactions/domain/rate-fields';
+
+const useAssistantContext = () => {
+  const { i18n } = useTranslation();
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const { data: allAccounts } = useLiveQuery(accountListQuery());
+  const { data: allCategories } = useLiveQuery(categoryListQuery());
+
+  return useMemo(
+    () => ({
+      today: new Date().toISOString(),
+      baseCurrency,
+      language: i18n.language,
+      categories: (allCategories ?? [])
+        .filter((row) => row.kind === 'expense' || row.kind === 'income')
+        .map((row) => ({ id: row.id, name: row.name })),
+      accounts: (allAccounts ?? [])
+        .filter((row) => !row.archived)
+        .map((row) => ({
+          id: row.id,
+          name: `${row.name} (${row.currency})`,
+          kind: row.typeName ?? undefined,
+        })),
+    }),
+    [allAccounts, allCategories, baseCurrency, i18n.language],
+  );
+};
+
+const stillLoading = (
+  reads: readonly unknown[],
+  groupId: string | null,
+  siblings: unknown,
+): boolean =>
+  reads.some((read) => read === undefined) ||
+  (groupId !== null && siblings === undefined);
+
+const useEditWaiting = (loading: boolean, held: readonly unknown[]) => {
+  const settled = useSettled();
+  const { data: accountRows } = useLiveQuery(accountListQuery());
+  const { data: categoryRows } = useLiveQuery(categoryListQuery());
+
+  return (
+    loading ||
+    !settled ||
+    [...held, accountRows, categoryRows].some((one) => one == null)
+  );
+};
+
+const useEditedRows = (id: string) => {
+  const { data: rows } = useLiveData(
+    () => transactionQuery(id),
+    ['transactions'],
+    [id],
+    true,
+    heldRow(id),
+  );
+  const { data: lines } = useLiveData(
+    () => itemsForQuery([id]),
+    ['transaction_items', 'items'],
+    [id],
+  );
+
+  const data = rows?.[0] ?? null;
+  const groupId = data?.splitGroupId ?? null;
+
+  const { data: siblings } = useLiveData(
+    () => splitGroupQuery(groupId ?? ''),
+    ['transactions'],
+    [groupId],
+    groupId !== null,
+  );
+
+  const loading = stillLoading([rows, lines], groupId, siblings);
+
+  return {
+    data,
+    groupId,
+    lines: lines ?? [],
+    held: groupId ? (siblings ?? []) : [],
+    loading,
+  };
+};
+
+interface BelowProps {
+  assistant: boolean;
+  composer: React.ReactNode;
+}
+
+const EditBelow = ({ assistant, composer }: BelowProps) =>
+  assistant ? composer : undefined;
 
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
@@ -65,6 +149,9 @@ const EditTransactionScreen = () => {
   const watchBudgets = useBudgetWatch();
   const photos = useAttachments(id);
   const fillRef = useRef<((draft: EntryReply) => void) | null>(null);
+  const appendRef = useRef<((items: readonly ReceiptItem[]) => void) | null>(
+    null,
+  );
   const body = useRef<ScrollView | null>(null);
 
   const reachComposer = useCallback(() => {
@@ -88,69 +175,28 @@ const EditTransactionScreen = () => {
     },
     () => dirty,
   );
-  const { i18n } = useTranslation();
-  const { data: allAccounts } = useLiveQuery(accountListQuery());
-  const { data: allCategories } = useLiveQuery(categoryListQuery());
+  const context = useAssistantContext();
 
-  const context = useMemo(
-    () => ({
-      today: new Date().toISOString(),
-      baseCurrency,
-      language: i18n.language,
-      categories: (allCategories ?? [])
-        .filter((row) => row.kind === 'expense' || row.kind === 'income')
-        .map((row) => ({ id: row.id, name: row.name })),
-      accounts: (allAccounts ?? [])
-        .filter((row) => !row.archived)
-        .map((row) => ({
-          id: row.id,
-          name: `${row.name} (${row.currency})`,
-          kind: row.typeName ?? undefined,
-        })),
-    }),
-    [allAccounts, allCategories, baseCurrency, i18n.language],
-  );
-
-  const [tagIds, setTagIds] = useState<string[]>([]);
+  const [tagIds, setTagIds] = useState<string[] | null>(null);
   const { data: past } = useLiveData(
     () => transactionSummaryQuery(),
     ['transactions'],
   );
 
-  const { data: rows } = useLiveData(
-    () => transactionQuery(id),
-    ['transactions'],
-    [id],
-    true,
-    heldRow(id),
-  );
-  const data = rows?.[0] ?? null;
-  const groupId = data?.splitGroupId ?? null;
+  const { data, groupId, lines, held, loading } = useEditedRows(id);
 
-  const { data: siblings } = useLiveData(
-    () => splitGroupQuery(groupId ?? ''),
-    ['transactions'],
-    [groupId],
-    groupId !== null,
-  );
+  const parts = siblingParts(held);
+  const splitting = parts.length > 1;
 
-  const held = groupId ? (siblings ?? []) : [];
-
-  const parts: SplitPart[] = held.map((row) => ({
-    ...emptyPart(row.id, Number(row.amount) > 0),
-    amount: Math.abs(fromMicros(microsFromRaw(row.amount))).toFixed(2),
-    categoryId: row.categoryId,
-    accountId: row.accountId,
-    note: row.note ?? '',
-  }));
-
-  const groupTotal = held.reduce((sum, row) => sum + Number(row.amount), 0);
+  const charged = held.find((row) => row.fee !== null) ?? data;
 
   useEffect(() => {
     void tagIdsForTransaction(id).then(setTagIds);
   }, [id]);
 
-  if (rows === undefined || (groupId !== null && siblings === undefined)) {
+  const waiting = useEditWaiting(loading, [tagIds, past]);
+
+  if (waiting) {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">
@@ -202,31 +248,15 @@ const EditTransactionScreen = () => {
         </View>
       }
     >
-      <Overlay visible={leaving} onClose={() => setLeaving(false)}>
-        <Stack gap="inline">
-          <OverlayTitle>{t('transactions.leaveTitle')}</OverlayTitle>
-
-          <Text variant="caption">{t('transactions.leaveHint')}</Text>
-
-          <View className="gap-2 pt-2">
-            <Button
-              label={t('common.save')}
-              onPress={() => {
-                setLeaving(false);
-                void submitRef.current?.();
-              }}
-            />
-            <Button
-              variant="outline"
-              label={t('common.cancel')}
-              onPress={() => {
-                setLeaving(false);
-                router.back();
-              }}
-            />
-          </View>
-        </Stack>
-      </Overlay>
+      <Confirm
+        visible={leaving}
+        destructive
+        onCancel={() => setLeaving(false)}
+        onConfirm={() => {
+          setLeaving(false);
+          router.back();
+        }}
+      />
 
       <TransactionForm
         past={past ?? []}
@@ -238,52 +268,27 @@ const EditTransactionScreen = () => {
         bindSubmit={(run) => {
           submitRef.current = run;
         }}
-        onAttach={photos.add}
-        attachmentCount={photos.photos.length}
-        initialSplit={parts.length > 1}
-        initialParts={parts.length > 1 ? parts : undefined}
-        initial={{
-          status: data.status,
-          type: data.type,
-          amount: Math.abs(
-            fromMicros(
-              microsFromRaw(parts.length > 1 ? groupTotal : data.amount),
-            ),
-          ).toFixed(2),
-          currency: data.currency,
-          occurredAt: data.occurredAt,
-          accountId: data.accountId,
-          counterAccountId: data.counterAccountId,
-          categoryId: data.categoryId,
-          payeeName: data.payeeName ?? '',
-          note: data.note ?? '',
-          counted: data.counted,
-          negative: data.amount < 0,
-          rate:
-            data.accountAmount === null || data.accountAmount === data.amount
-              ? ''
-              : rateText(appliedRate(data.amount, data.accountAmount)),
-          baseRate: data.fxRate === 1 ? '' : rateText(data.fxRate),
-          received:
-            data.counterAmount === null
-              ? ''
-              : String(fromMicros(microsFromRaw(data.counterAmount))),
-        }}
-        tagIds={tagIds}
+        initialSplit={splitting}
+        initialParts={splitting ? parts : undefined}
+        initial={editInitial(
+          data,
+          lines,
+          splitting,
+          groupTotalOf(held),
+          charged,
+        )}
+        tagIds={tagIds ?? []}
         onTagsChange={setTagIds}
         bindFill={(run) => {
           fillRef.current = run;
         }}
+        bindAppend={(run) => {
+          appendRef.current = run;
+        }}
         below={
-          <Stack gap="field">
-            {photos.photos.length > 0 ? (
-              <AttachmentStrip
-                photos={photos.photos}
-                onRemove={photos.remove}
-              />
-            ) : null}
-
-            {prefs.assistantButton ? (
+          <EditBelow
+            assistant={prefs.assistantButton}
+            composer={
               <AssistantComposer
                 onFocus={reachComposer}
                 context={context}
@@ -291,13 +296,22 @@ const EditTransactionScreen = () => {
                 listensFirst={prefs.assistantVoiceFirst}
                 onFilled={(draft) => {
                   fillRef.current?.(draft);
+
                   if (prefs.assistantAutoSave) void submitRef.current?.();
                 }}
               />
-            ) : null}
-          </Stack>
+            }
+          />
         }
-        onSubmitSplit={async (values, payeeName, chosen, status) => {
+        after={
+          <PhotoButton
+            photos={photos.photos}
+            onAdd={photos.add}
+            onRemove={photos.remove}
+            onRead={(receipt) => appendRef.current?.(receipt.items)}
+          />
+        }
+        onSubmitSplit={async (values, itemsLine, chosen, status) => {
           const rows = chosen.map((part) => ({
             categoryId: part.categoryId,
             accountId: part.accountId,
@@ -310,7 +324,7 @@ const EditTransactionScreen = () => {
             await replaceSplitTransaction(
               groupId,
               values,
-              payeeName,
+              itemsLine,
               rows,
               useRatesStore.getState().table,
               baseCurrency,
@@ -320,7 +334,7 @@ const EditTransactionScreen = () => {
             await splitIntoGroup(
               data.id,
               values,
-              payeeName,
+              itemsLine,
               rows,
               useRatesStore.getState().table,
               baseCurrency,
@@ -328,17 +342,17 @@ const EditTransactionScreen = () => {
 
           await watchBudgets();
         }}
-        onSubmit={async (values, payeeName, status) => {
+        onSubmit={async (values, itemsLine, status) => {
           await updateTransaction(
             data.id,
             values,
-            payeeName,
+            itemsLine,
             useRatesStore.getState().table,
             baseCurrency,
             status,
           );
           await watchBudgets();
-          await setTransactionTags(data.id, tagIds);
+          await setTransactionTags(data.id, tagIds ?? []);
         }}
       />
     </Screen>

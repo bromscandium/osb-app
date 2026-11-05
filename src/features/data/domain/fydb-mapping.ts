@@ -39,7 +39,7 @@ export const isActive = (deletedTransaction: number | null): boolean =>
 export interface ImportSummary {
   accounts: number;
   categories: number;
-  payees: number;
+  items: number;
   tags: number;
   tagLinks: number;
   transactions: number;
@@ -50,7 +50,7 @@ export interface ImportSummary {
 export const emptySummary = (): ImportSummary => ({
   accounts: 0,
   categories: 0,
-  payees: 0,
+  items: 0,
   tags: 0,
   tagLinks: 0,
   transactions: 0,

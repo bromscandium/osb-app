@@ -42,7 +42,6 @@ export const readChoice = async (): Promise<AiChoice | null> => {
 export type ReadyState =
   | { kind: 'ready'; choice: AiChoice; key: string }
   | { kind: 'noVendor' }
-  | { kind: 'locked'; choice: AiChoice }
   | { kind: 'noKey'; choice: AiChoice };
 
 export const readReady = async (): Promise<ReadyState> => {
@@ -53,7 +52,5 @@ export const readReady = async (): Promise<ReadyState> => {
 
   if (state.kind === 'open') return { kind: 'ready', choice, key: state.value };
 
-  return state.kind === 'locked'
-    ? { kind: 'locked', choice }
-    : { kind: 'noKey', choice };
+  return { kind: 'noKey', choice };
 };

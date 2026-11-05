@@ -1,13 +1,17 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
+import { useTranslation } from 'react-i18next';
+import { SearchInput } from '@/components/choice/SearchInput';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
+import { useSquare } from '@/hooks/useSquare';
+import { paintOf } from '@/features/appearance/domain/entity-colors';
 
 export interface TagOption {
   id: string;
@@ -19,7 +23,6 @@ interface Props {
   label: string;
   placeholder: string;
   createLabel: string;
-  doneLabel: string;
   options: readonly TagOption[];
   selected: readonly string[];
   onChange: (ids: string[]) => void;
@@ -30,12 +33,12 @@ export const TagField = ({
   label,
   placeholder,
   createLabel,
-  doneLabel,
   options,
   selected,
   onChange,
   onCreate,
 }: Props) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -50,6 +53,8 @@ export const TagField = ({
 
   const chosen = options.filter((option) => selected.includes(option.id));
 
+  const square = useSquare();
+
   const toggle = (id: string) =>
     onChange(
       selected.includes(id)
@@ -59,8 +64,6 @@ export const TagField = ({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
-
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
@@ -68,7 +71,8 @@ export const TagField = ({
           setQuery('');
           setOpen(true);
         }}
-        className="min-h-11 flex-row flex-wrap items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 active:opacity-70"
+        style={{ minHeight: square(52).height, alignContent: 'center' }}
+        className="flex-row flex-wrap items-center gap-2 rounded-lg border border-input bg-background px-3 py-2 active:opacity-70"
       >
         {chosen.length === 0 ? (
           <Text tone="muted">{placeholder}</Text>
@@ -76,9 +80,15 @@ export const TagField = ({
           chosen.map((tag) => (
             <View
               key={tag.id}
-              className="rounded-full border border-border px-3 py-1"
+              className="rounded-full border px-3 py-1"
+              style={{
+                borderColor: paintOf(tag),
+                backgroundColor: `${paintOf(tag)}1F`,
+              }}
             >
-              <Text variant="caption">{tag.name}</Text>
+              <Text variant="caption" style={{ color: paintOf(tag) }}>
+                {tag.name}
+              </Text>
             </View>
           ))
         )}
@@ -87,15 +97,8 @@ export const TagField = ({
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
 
-        <Input
-          value={query}
-          onChangeText={setQuery}
-          placeholder={placeholder}
-          autoCorrect={false}
-        />
-
-        <ScrollView
-          className="mt-3 max-h-72"
+        <SheetScrollView
+          className="max-h-72"
           showsVerticalScrollIndicator={false}
         >
           <View className="flex-row flex-wrap gap-2">
@@ -108,21 +111,24 @@ export const TagField = ({
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
                   onPress={() => toggle(option.id)}
-                  className={cn(
-                    'rounded-full border px-4 py-2 active:opacity-70',
-                    active ? 'border-primary bg-secondary' : 'border-border',
-                  )}
+                  className="rounded-full border px-4 py-2 active:opacity-70"
+                  style={{
+                    borderColor: paintOf(option),
+                    backgroundColor: active
+                      ? `${paintOf(option)}1F`
+                      : 'transparent',
+                  }}
                 >
-                  <Text variant="label" tone={active ? 'primary' : 'muted'}>
+                  <Text variant="label" style={{ color: paintOf(option) }}>
                     {option.name}
                   </Text>
                 </Pressable>
               );
             })}
           </View>
-        </ScrollView>
+        </SheetScrollView>
 
-        <View className={cn('pt-3', LAYOUT.fieldGap)}>
+        <View className={cn('pt-4', LAYOUT.fieldGap)}>
           {needle.length > 0 && !exact ? (
             <Button
               variant="outline"
@@ -136,7 +142,11 @@ export const TagField = ({
             />
           ) : null}
 
-          <Button label={doneLabel} onPress={() => setOpen(false)} />
+          <SearchInput
+            value={query}
+            onChange={setQuery}
+            placeholder={t('common.search')}
+          />
         </View>
       </Overlay>
     </View>

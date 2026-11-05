@@ -6,6 +6,7 @@ import {
   authenticate,
   getLockSettings,
   readAttempts,
+  readWidgetPass,
   rememberSecretLength,
   verifySecret,
   type LockSettings,
@@ -21,6 +22,15 @@ import { Linking } from 'react-native';
 
 let openedInThisRun = false;
 let leftAt: number | null = null;
+let prompting: Promise<boolean> | null = null;
+
+const promptOnce = (reason: string): Promise<boolean> => {
+  prompting ??= authenticate(reason).finally(() => {
+    prompting = null;
+  });
+
+  return prompting;
+};
 
 export interface LockState {
   settings: LockSettings | null;
@@ -39,6 +49,7 @@ export const useLockState = (): LockState => {
   const { t } = useTranslation();
 
   const [settings, setSettings] = useState<LockSettings | null>(null);
+  const [pass, setPass] = useState<string | null>(null);
   const [locked, setLocked] = useState(true);
   const [error, setError] = useState(false);
   const [wait, setWait] = useState(0);
@@ -53,8 +64,10 @@ export const useLockState = (): LockState => {
       }
     };
 
-    void Promise.all([getLockSettings(), launchUrl()]).then(
-      ([value, url]) => {
+    void Promise.all([getLockSettings(), launchUrl(), readWidgetPass()]).then(
+      ([value, url, minted]) => {
+        setPass(minted);
+
         const stale =
           !openedInThisRun || lockedAfter(leftAt, Date.now(), value.lockAfter);
 
@@ -64,7 +77,7 @@ export const useLockState = (): LockState => {
             value.lockEnabled,
             value.hasSecret,
             value.widgetLock,
-            openedByWidget(url),
+            openedByWidget(url, minted),
           );
 
         if (guarded) openedInThisRun = false;
@@ -73,7 +86,7 @@ export const useLockState = (): LockState => {
         setLocked(guarded);
 
         if (guarded && value.biometricsEnabled) {
-          void authenticate(t('security.unlockReason')).then((passed) => {
+          void promptOnce(t('security.unlockReason')).then((passed) => {
             if (!passed) return;
 
             openedInThisRun = true;
@@ -91,7 +104,7 @@ export const useLockState = (): LockState => {
   const tryBiometrics = useCallback(async () => {
     if (!settings?.biometricsEnabled) return;
 
-    if (await authenticate(t('security.unlockReason'))) {
+    if (await promptOnce(t('security.unlockReason'))) {
       openedInThisRun = true;
       setLocked(false);
     }
@@ -103,17 +116,19 @@ export const useLockState = (): LockState => {
     }
 
     const watch = Linking.addEventListener('url', ({ url }) => {
-      if (!openedByWidget(url)) return;
+      if (!openedByWidget(url, pass)) return;
 
       openedInThisRun = false;
       setLocked(true);
     });
 
     return () => watch.remove();
-  }, [settings?.lockEnabled, settings?.hasSecret, settings?.widgetLock]);
+  }, [pass, settings?.lockEnabled, settings?.hasSecret, settings?.widgetLock]);
 
   useEffect(() => {
     const onChange = (state: AppStateStatus) => {
+      if (prompting) return;
+
       if (state !== 'active') {
         leftAt = Date.now();
         return;
@@ -125,12 +140,36 @@ export const useLockState = (): LockState => {
 
       openedInThisRun = false;
       setLocked(true);
+
+      if (!settings.biometricsEnabled) return;
+
+      void promptOnce(t('security.unlockReason')).then((passed) => {
+        if (!passed) return;
+
+        openedInThisRun = true;
+        setLocked(false);
+      });
     };
 
     const subscription = AppState.addEventListener('change', onChange);
 
     return () => subscription.remove();
-  }, [settings?.lockEnabled, settings?.hasSecret, settings?.lockAfter]);
+  }, [
+    settings?.lockEnabled,
+    settings?.hasSecret,
+    settings?.lockAfter,
+    settings?.biometricsEnabled,
+    t,
+  ]);
+
+  useEffect(() => {
+    if (!locked) return;
+
+    void getLockSettings().then(
+      (value) => setSettings(value),
+      () => undefined,
+    );
+  }, [locked]);
 
   const unlock = useCallback(async (secret: string) => {
     const attempts = await readAttempts();

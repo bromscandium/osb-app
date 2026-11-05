@@ -1,21 +1,20 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { FlatList, View } from 'react-native';
 
 import { BusyOverlay } from '@/components/overlays/BusyOverlay';
-import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { Confirm } from '@/components/overlays/Confirm';
 import { useToast } from '@/components/overlays/Toast';
-import { ScrollArea } from '@/components/layout/ScrollArea';
-import { Stack } from '@/components/layout/Stack';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Button } from '@/components/ui/Button';
+import { IconButton } from '@/components/ui/IconButton';
+import { useTheme } from '@/lib/theme';
 import { Text } from '@/components/ui/Text';
+import { RestoreFileButton } from '@/features/data/components/RestoreFileButton';
 import { PassphrasePrompt } from '@/features/data/components/PassphrasePrompt';
 import {
-  backupBundle,
   createBackup,
   deleteBackup,
   ledgerOf,
@@ -23,11 +22,6 @@ import {
   restorePhotos,
   type BackupEntry,
 } from '@/features/data/domain/backups';
-import {
-  deliver,
-  exportDestinations,
-  type ExportDestination,
-} from '@/features/data/domain/destination';
 import {
   reloadAfterRestore,
   restoreBackup,
@@ -41,8 +35,13 @@ import { formatBytes } from '@/lib/format/bytes';
 
 type Asking = { entry: BackupEntry | null } | null;
 
+const PAGE = 10;
+
+const Gap = () => <View className="h-3" />;
+
 export const BackupsPanel = () => {
   const { t, i18n } = useTranslation();
+  const theme = useTheme();
   const toast = useToast();
 
   const [entries, setEntries] = useState<BackupEntry[]>(() => listBackups());
@@ -53,7 +52,10 @@ export const BackupsPanel = () => {
   });
   const [busy, setBusy] = useState(false);
   const [asking, setAsking] = useState<Asking>(null);
-  const [sharing, setSharing] = useState<BackupEntry | null>(null);
+  const [confirming, setConfirming] = useState<BackupEntry | null>(null);
+  const [removing, setRemoving] = useState<BackupEntry | null>(null);
+  const [count, setCount] = useState(PAGE);
+  const visible = entries.slice(0, count);
 
   const run = async (task: () => Promise<string | null>) => {
     setBusy(true);
@@ -134,29 +136,6 @@ export const BackupsPanel = () => {
       return bringBack(entry, held);
     });
 
-  const saveCopy = (destination: ExportDestination) => {
-    const entry = sharing;
-    setSharing(null);
-    if (!entry) return;
-
-    void run(async () => {
-      const bundle = await backupBundle(entry);
-      if (!bundle) return null;
-
-      const outcome = await deliver(bundle, 'application/zip', destination);
-
-      if (outcome.kind === 'saved') {
-        return t('data.savedTo', { where: outcome.where });
-      }
-
-      if (outcome.kind === 'refused') {
-        throw new Error(t('data.folderRefused', { why: outcome.why }));
-      }
-
-      return outcome.kind === 'shared' ? t('data.exportShared') : null;
-    });
-  };
-
   const when = (entry: BackupEntry) =>
     new Intl.DateTimeFormat(i18n.language, {
       dateStyle: 'medium',
@@ -165,6 +144,35 @@ export const BackupsPanel = () => {
 
   return (
     <>
+      <Confirm
+        visible={removing !== null}
+        destructive
+        onCancel={() => setRemoving(null)}
+        onConfirm={() => {
+          const chosen = removing;
+          setRemoving(null);
+
+          if (!chosen) return;
+
+          void run(() => {
+            deleteBackup(chosen.name);
+
+            return Promise.resolve(t('backup.deleted'));
+          });
+        }}
+      />
+
+      <Confirm
+        visible={confirming !== null}
+        onCancel={() => setConfirming(null)}
+        onConfirm={() => {
+          const chosen = confirming;
+          setConfirming(null);
+
+          if (chosen) open(chosen);
+        }}
+      />
+
       <BusyOverlay visible={busy} />
 
       <PassphrasePrompt
@@ -174,25 +182,6 @@ export const BackupsPanel = () => {
         onConfirm={answered}
       />
 
-      <Overlay visible={sharing !== null} onClose={() => setSharing(null)}>
-        <OverlayTitle>{t('data.exportDestination')}</OverlayTitle>
-
-        <Stack gap="field">
-          {exportDestinations.map((destination) => (
-            <Button
-              key={destination}
-              variant={destination === 'folder' ? 'primary' : 'outline'}
-              label={t(
-                destination === 'folder'
-                  ? 'data.saveToFolder'
-                  : 'data.shareFile',
-              )}
-              onPress={() => saveCopy(destination)}
-            />
-          ))}
-        </Stack>
-      </Overlay>
-
       <View className="flex-1 gap-4">
         <Button
           disabled={busy}
@@ -200,59 +189,52 @@ export const BackupsPanel = () => {
           onPress={make}
         />
 
+        <RestoreFileButton />
+
         {entries.length === 0 ? (
-          <EmptyState
-            icon="DatabaseBackup"
-            title={t('backup.empty')}
-            hint={t('backup.emptyHint')}
-          />
+          <EmptyState icon="DatabaseBackup" title={t('backup.empty')} />
         ) : (
-          <ScrollArea className="flex-1">
-            <Stack gap="field">
-              {entries.map((entry) => (
-                <Card key={entry.name}>
-                  <Text variant="label">{when(entry)}</Text>
-                  <Text variant="caption">
-                    {formatBytes(entry.size, i18n.language)}
-                    {entry.sealed ? ` · ${t('backup.sealed')}` : ''}
-                  </Text>
-
-                  <View className="flex-row gap-2 pt-3">
-                    <View className="flex-1">
-                      <Button
-                        variant="outline"
-                        disabled={busy}
-                        label={t('backup.restoreThis')}
-                        onPress={() => open(entry)}
-                      />
-                    </View>
-
-                    <View className="flex-1">
-                      <Button
-                        variant="outline"
-                        disabled={busy}
-                        label={t('backup.saveCopy')}
-                        onPress={() => setSharing(entry)}
-                      />
-                    </View>
-
-                    <Button
-                      variant="destructive"
-                      disabled={busy}
-                      label={t('common.delete')}
-                      onPress={() =>
-                        void run(() => {
-                          deleteBackup(entry.name);
-
-                          return Promise.resolve(t('backup.deleted'));
-                        })
-                      }
-                    />
+          <FlatList
+            className="flex-1"
+            data={visible}
+            keyExtractor={(entry) => entry.name}
+            showsVerticalScrollIndicator={false}
+            ItemSeparatorComponent={Gap}
+            onEndReachedThreshold={0.4}
+            onEndReached={() => {
+              if (count < entries.length) setCount(count + PAGE);
+            }}
+            renderItem={({ item: entry }) => (
+              <Card>
+                <View className="flex-row items-center gap-3">
+                  <View className="flex-1">
+                    <Text variant="label">{when(entry)}</Text>
+                    <Text variant="caption">
+                      {formatBytes(entry.size, i18n.language)}
+                      {entry.sealed ? ` · ${t('backup.sealed')}` : ''}
+                    </Text>
                   </View>
-                </Card>
-              ))}
-            </Stack>
-          </ScrollArea>
+
+                  <IconButton
+                    icon="Trash2"
+                    label={t('common.delete')}
+                    tone={theme.destructive}
+                    disabled={busy}
+                    onPress={() => setRemoving(entry)}
+                  />
+                </View>
+
+                <View className="pt-3">
+                  <Button
+                    variant="outline"
+                    disabled={busy}
+                    label={t('backup.restoreThis')}
+                    onPress={() => setConfirming(entry)}
+                  />
+                </View>
+              </Card>
+            )}
+          />
         )}
       </View>
     </>

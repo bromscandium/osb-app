@@ -74,8 +74,8 @@ export const useLiveData = <T>(
 
     run();
 
-    const stop = onTableChange((table) => {
-      if (watched.has(table)) schedule();
+    const stop = onTableChange((tables) => {
+      if ([...tables].some((table) => watched.has(table))) schedule();
     });
 
     return () => {

@@ -42,3 +42,17 @@ export const isBalanced = (
 
 export const usableParts = (parts: readonly SplitPart[]): SplitPart[] =>
   parts.filter((part) => Number(partAmount(part)) > 0);
+
+export const leftoverOf = <
+  Form extends { categoryId: string | null; accountId: string | null },
+>(
+  form: Form,
+  part: SplitPart | undefined,
+): Form =>
+  part
+    ? {
+        ...form,
+        categoryId: part.categoryId ?? form.categoryId,
+        accountId: part.accountId ?? form.accountId,
+      }
+    : form;

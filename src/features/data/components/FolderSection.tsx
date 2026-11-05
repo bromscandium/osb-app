@@ -2,7 +2,6 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 
 import { Stack } from '@/components/layout/Stack';
-import { Section } from '@/components/rows/Section';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
@@ -23,28 +22,26 @@ export const FolderSection = () => {
   const refresh = () => queryClient.invalidateQueries({ queryKey: KEY });
 
   return (
-    <Section title={t('data.folderTitle')}>
-      <Stack gap="field">
-        {folder ? (
-          <Text variant="caption">
-            {t('data.folderChosen', { name: folderName(folder) })}
-          </Text>
-        ) : null}
+    <Stack gap="field">
+      {folder ? (
+        <Text variant="label">
+          {t('data.folderChosen', { name: folderName(folder) })}
+        </Text>
+      ) : null}
 
+      <Button
+        variant="primary"
+        label={t(folder ? 'data.folderChange' : 'data.folderChoose')}
+        onPress={() => void chooseFolder().then(refresh)}
+      />
+
+      {folder ? (
         <Button
-          variant="outline"
-          label={t(folder ? 'data.folderChange' : 'data.folderChoose')}
-          onPress={() => void chooseFolder().then(refresh)}
+          variant="destructive"
+          label={t('data.folderForget')}
+          onPress={() => void forgetFolder().then(refresh)}
         />
-
-        {folder ? (
-          <Button
-            variant="ghost"
-            label={t('data.folderForget')}
-            onPress={() => void forgetFolder().then(refresh)}
-          />
-        ) : null}
-      </Stack>
-    </Section>
+      ) : null}
+    </Stack>
   );
 };

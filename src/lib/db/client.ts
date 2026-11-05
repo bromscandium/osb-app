@@ -2,7 +2,7 @@ import { open, type DB } from '@op-engineering/op-sqlite';
 import { drizzle, type OPSQLiteDatabase } from 'drizzle-orm/op-sqlite';
 
 import { DATABASE_DIRECTORY } from '@/features/data/domain/staging';
-import { announceChange } from './changes';
+import { announceChange, asOneChange } from './changes';
 import { pathFromUri } from './location';
 import * as schema from './schema';
 
@@ -22,10 +22,56 @@ export const openLedger = (encryptionKey?: string): void => {
     ...(encryptionKey ? { encryptionKey } : {}),
   });
 
-  handle.executeSync('PRAGMA foreign_keys = ON;');
+  handle.executeSync('PRAGMA journal_mode = WAL;');
+  handle.executeSync('PRAGMA synchronous = NORMAL;');
+  handle.executeSync('PRAGMA busy_timeout = 5000;');
+  handle.executeSync('PRAGMA foreign_keys = OFF;');
   handle.updateHook(({ table }) => announceChange(table));
 
   ledger = drizzle(handle, { schema });
+};
+
+export const armLedger = (): void => {
+  handle?.executeSync('PRAGMA foreign_keys = ON;');
+  void handle?.execute('PRAGMA optimize;').catch(() => undefined);
+};
+
+let commits: Promise<unknown> = Promise.resolve();
+
+export const snapshotLedger = (targetUri: string): Promise<void> => {
+  const turn = commits.then(async () => {
+    const target = pathFromUri(targetUri).replaceAll("'", "''");
+
+    await ledgerHandle().execute(`VACUUM INTO '${target}';`);
+  });
+
+  commits = turn.catch(() => undefined);
+
+  return turn;
+};
+
+export const inOneCommit = <T>(work: () => Promise<T>): Promise<T> => {
+  const turn = commits.then(() =>
+    asOneChange(async () => {
+      const own = ledgerHandle();
+
+      await own.execute('BEGIN IMMEDIATE;');
+
+      try {
+        const result = await work();
+        await own.execute('COMMIT;');
+
+        return result;
+      } catch (failure) {
+        await own.execute('ROLLBACK;');
+        throw failure;
+      }
+    }),
+  );
+
+  commits = turn.catch(() => undefined);
+
+  return turn;
 };
 
 export const closeLedger = (): void => {

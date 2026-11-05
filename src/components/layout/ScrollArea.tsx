@@ -10,6 +10,7 @@ export const ScrollArea = forwardRef<ScrollView, ScrollViewProps>(
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       {...props}
+      contentContainerStyle={[{ flexGrow: 1 }, props.contentContainerStyle]}
     />
   ),
 );

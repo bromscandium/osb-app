@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 
-import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Overlay } from '@/components/overlays/Overlay';
-import { Section } from '@/components/rows/Section';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { Button } from '@/components/ui/Button';
 import { ThemePreview } from './ThemePreview';
 
@@ -15,21 +14,21 @@ export const PreviewSection = () => {
 
   return (
     <>
-      <Section
-        title={t('appearance.preview')}
-        hint={t('appearance.previewHint')}
-      >
-        <Button
-          variant="outline"
-          label={t('appearance.openPreview')}
-          onPress={() => setOpen(true)}
-        />
-      </Section>
+      <Button
+        variant="outline"
+        label={t('appearance.openPreview')}
+        onPress={() => setOpen(true)}
+      />
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
-        <ScrollArea style={{ height }}>
+        <SheetScrollView
+          style={{ maxHeight: height }}
+          nestedScrollEnabled
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
           <ThemePreview />
-        </ScrollArea>
+        </SheetScrollView>
 
         <View className="pt-3">
           <Button

@@ -16,6 +16,26 @@ interface Props {
   onDelete?: () => void;
 }
 
+const ArchiveAction = ({
+  archived,
+  archiveLabel,
+  restoreLabel,
+  onArchive,
+  onRestore,
+}: Pick<Props, 'archiveLabel' | 'restoreLabel' | 'onArchive' | 'onRestore'> & {
+  archived: boolean;
+}) => {
+  if (archived) {
+    return restoreLabel && onRestore ? (
+      <Button variant="outline" label={restoreLabel} onPress={onRestore} />
+    ) : null;
+  }
+
+  return archiveLabel && onArchive ? (
+    <Button variant="destructive" label={archiveLabel} onPress={onArchive} />
+  ) : null;
+};
+
 export const FormActions = ({
   submitLabel,
   onSubmit,
@@ -37,13 +57,13 @@ export const FormActions = ({
 
     <Button label={submitLabel} onPress={onSubmit} />
 
-    {archived && restoreLabel && onRestore ? (
-      <Button variant="outline" label={restoreLabel} onPress={onRestore} />
-    ) : null}
-
-    {!archived && archiveLabel && onArchive ? (
-      <Button variant="destructive" label={archiveLabel} onPress={onArchive} />
-    ) : null}
+    <ArchiveAction
+      archived={archived}
+      archiveLabel={archiveLabel}
+      restoreLabel={restoreLabel}
+      onArchive={onArchive}
+      onRestore={onRestore}
+    />
 
     {deleteLabel && onDelete ? (
       <Button variant="destructive" label={deleteLabel} onPress={onDelete} />

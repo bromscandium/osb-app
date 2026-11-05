@@ -1,4 +1,4 @@
-import { desc, eq, isNull } from 'drizzle-orm';
+import { desc, eq, inArray, isNull } from 'drizzle-orm';
 
 import { db, notices, type NewNotice } from '@/lib/db';
 import { nowIso } from '@/lib/time';
@@ -53,11 +53,37 @@ export const forgetStrangers = async (
     .from(notices)
     .where(isNull(notices.handledAt));
 
-  const strangers = rows.filter((row) => !known.includes(row.packageName));
+  const strangers = rows
+    .filter((row) => !known.includes(row.packageName))
+    .map((row) => row.id);
 
-  for (const row of strangers) {
-    await db.delete(notices).where(eq(notices.id, row.id));
-  }
+  if (strangers.length > 0)
+    await db.delete(notices).where(inArray(notices.id, strangers));
+};
+
+export const forgetUnread = async (
+  dropped: (row: {
+    packageName: string;
+    title: string;
+    body: string;
+    postedAt: string;
+  }) => boolean,
+): Promise<void> => {
+  const rows = await db
+    .select({
+      id: notices.id,
+      packageName: notices.packageName,
+      title: notices.title,
+      body: notices.body,
+      postedAt: notices.postedAt,
+    })
+    .from(notices)
+    .where(isNull(notices.handledAt));
+
+  const gone = rows.filter(dropped).map((row) => row.id);
+
+  if (gone.length > 0)
+    await db.delete(notices).where(inArray(notices.id, gone));
 };
 
 export const forgetAllNotices = (): Promise<unknown> =>

@@ -13,4 +13,4 @@ const Providers = ({ children }: { children: React.ReactNode }) => (
 export const render = (element: React.ReactElement) =>
   rtlRender(element, { wrapper: Providers });
 
-export { fireEvent, screen } from '@testing-library/react-native';
+export { act, fireEvent, screen } from '@testing-library/react-native';

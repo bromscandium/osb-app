@@ -15,19 +15,19 @@ export const STATUS_MARKS: readonly StatusMark[] = [
   {
     status: 'cancelled',
     labelKey: 'transactions.statuses.cancelled',
-    icon: 'X',
+    icon: 'Ban',
     tone: 'destructive',
   },
   {
     status: 'draft',
     labelKey: 'transactions.statuses.draft',
-    icon: 'FileText',
+    icon: 'Pencil',
     tone: 'mutedForeground',
   },
   {
     status: 'accepted',
     labelKey: 'transactions.statuses.accepted',
-    icon: 'Check',
+    icon: 'BadgeCheck',
     tone: 'income',
   },
 ];

@@ -1,34 +1,37 @@
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
+import { useSquare } from '@/hooks/useSquare';
 
 import { MonthGrid } from '@/features/calendar/components/MonthGrid';
+import { MonthPicker } from '@/features/calendar/components/MonthPicker';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
+import { FieldLabel } from './FieldLabel';
 import {
   isoDay,
   startOfMonth,
   withDayOf,
 } from '@/features/calendar/domain/month';
-import { LAYOUT } from '@/config/spacing';
 
 interface Props {
   label: string;
+  quiet?: boolean;
   value: string;
   locale: string;
   todayLabel: string;
-  closeLabel: string;
   onChange: (isoTimestamp: string) => void;
 }
 
 export const CalendarField = ({
   label,
+  quiet = false,
   value,
   locale,
   todayLabel,
-  closeLabel,
   onChange,
 }: Props) => {
+  const square = useSquare();
   const selected = useMemo(() => new Date(value), [value]);
 
   const [open, setOpen] = useState(false);
@@ -41,7 +44,7 @@ export const CalendarField = ({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
+      <FieldLabel label={label} quiet={quiet} />
 
       <Pressable
         accessibilityRole="button"
@@ -50,7 +53,8 @@ export const CalendarField = ({
           setMonth(startOfMonth(selected));
           setOpen(true);
         }}
-        className="h-11 flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
+        style={{ height: square(52).height }}
+        className="flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <Text className="flex-1" numberOfLines={1}>
           {new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(
@@ -60,29 +64,19 @@ export const CalendarField = ({
       </Pressable>
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
-        <MonthGrid
-          month={month}
-          locale={locale}
-          selectedKey={isoDay(selected)}
-          onMonthChange={setMonth}
-          onSelect={(day) => pick(day.date)}
-        />
+        <MonthPicker month={month} locale={locale} onMonthChange={setMonth} />
 
-        <View className={`flex-row pt-3 ${LAYOUT.inlineGap}`}>
-          <View className="flex-1">
-            <Button
-              variant="outline"
-              label={todayLabel}
-              onPress={() => pick(new Date())}
-            />
-          </View>
-          <View className="flex-1">
-            <Button
-              variant="ghost"
-              label={closeLabel}
-              onPress={() => setOpen(false)}
-            />
-          </View>
+        <View className="pt-2">
+          <MonthGrid
+            month={month}
+            locale={locale}
+            selectedKey={isoDay(selected)}
+            onSelect={(day) => pick(day.date)}
+          />
+        </View>
+
+        <View className="pt-3">
+          <Button label={todayLabel} onPress={() => pick(new Date())} />
         </View>
       </Overlay>
     </View>

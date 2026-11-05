@@ -33,3 +33,7 @@ jest.mock('expo-localization', () => ({
   getLocales: () => [{ languageCode: 'en', languageTag: 'en-GB' }],
   getCalendars: () => [{ timeZone: 'UTC' }],
 }));
+
+jest.mock('react-native-keyboard-controller', () =>
+  jest.requireActual<object>('react-native-keyboard-controller/jest'),
+);

@@ -1,9 +1,19 @@
-export const LEAD_HOURS = 12;
+import {
+  aheadOf,
+  defaultTiming,
+  heldTiming,
+  MOST_DAYS,
+  type NoticeTiming,
+} from '@/features/notifications/domain/schedule';
 
 export interface DueRecurrence {
   id: string;
   nextRunAt: string | null;
   autoPost: boolean | null;
+  remindOn: boolean;
+  remindDays: number;
+  remindHour: number;
+  remindMinute: number;
 }
 
 export interface Reminder {
@@ -11,22 +21,41 @@ export interface Reminder {
   at: string;
 }
 
-const HOUR_MS = 3_600_000;
+export const reminderTiming = (row: DueRecurrence): NoticeTiming | null =>
+  row.remindOn
+    ? heldTiming({
+        days: row.remindDays,
+        hour: row.remindHour,
+        minute: row.remindMinute,
+      })
+    : null;
 
-export const remindAt = (nextRunAt: string, leadHours = LEAD_HOURS): string =>
-  new Date(Date.parse(nextRunAt) - leadHours * HOUR_MS).toISOString();
+export const daysBeforeFrom = (typed: string): number => {
+  const held = Math.trunc(Number(typed.trim().replace(',', '.')));
+
+  if (typed.trim() === '' || !Number.isFinite(held) || held < 0) {
+    return defaultTiming().days;
+  }
+
+  return Math.min(MOST_DAYS, held);
+};
+
+const reminderOf = (row: DueRecurrence): Reminder | null => {
+  const timing = reminderTiming(row);
+  if (row.autoPost || row.nextRunAt === null || !timing) return null;
+
+  const at = aheadOf(row.nextRunAt, timing);
+
+  return at ? { id: row.id, at } : null;
+};
 
 export const remindersFor = (
   rows: readonly DueRecurrence[],
   now: Date,
-  at: (nextRunAt: string) => string = (nextRunAt) => remindAt(nextRunAt),
 ): Reminder[] =>
   rows
-    .filter((row) => !row.autoPost && row.nextRunAt !== null)
-    .map((row) => ({
-      id: row.id,
-      at: at(String(row.nextRunAt)),
-    }))
+    .map(reminderOf)
+    .filter((reminder): reminder is Reminder => reminder !== null)
     .filter((reminder) => Date.parse(reminder.at) > now.getTime())
     .sort((left, right) => left.at.localeCompare(right.at));
 
@@ -44,4 +73,11 @@ export const heldIds = (stored: string | null): Record<string, string> => {
   } catch {
     return {};
   }
+};
+
+export const clockAt = (hour: number, minute: number): string => {
+  const held = new Date();
+  held.setHours(hour, minute, 0, 0);
+
+  return held.toISOString();
 };

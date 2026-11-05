@@ -102,6 +102,43 @@ The branded type exists to make `amount: 25` fail to compile where
 `amount: toMicros(25)` is meant. Every boundary — import, provider, AI tool,
 manual entry — converts once, at the edge.
 
+### Fees
+
+Any transaction may carry a fee: `fee` is a positive magnitude in micro-units
+of `feeCurrency`, which defaults to the currency of the account the
+transaction is booked on (the paying account of an expense, the receiving
+account of an income, the source of a transfer) and can be any other.
+
+The fee is frozen at write time like the amount: `feeAccountAmount` holds it
+in the account's currency and `feeFxRate` holds the rate from `feeCurrency`
+to the base currency, both from the same rate machinery that converts the
+amount. A fee in the transaction's own currency reuses the rate entered for
+the amount; any other currency uses the rate table.
+
+A fee always comes out of the booking account on top of the amount:
+
+| Transaction           | Booking account | Counter account |
+| --------------------- | --------------- | --------------- |
+| expense 100, fee 2    | −102            | —               |
+| income 1000, fee 50   | +950            | —               |
+| transfer 1000, fee 15 | −1015           | +1000           |
+
+Every total that measures wealth subtracts it: the account balance
+(`accountAmount − feeAccountAmount`), the carried-in worth and the worth line
+of reports (a transfer fee included, since it leaves the ledger), and the
+wallet cash flow, where a fee leaves the wallet whenever the booking account
+is spendable. Income and expense totals by category do not include fees; the
+Fees report panel shows them on their own.
+
+A split transaction has one fee, held on its first part, because the bank
+charged it once for the whole payment. Editing any part loads it from the part
+that holds it.
+
+Monobank reports `commissionRate` in minor units of the account currency, and
+its `amount` already includes it. The provider maps a non-zero commission to
+the fee and adds it back to the account-side amount, so amount plus fee still
+equals what the bank took.
+
 ### Timestamps
 
 Stored as ISO-8601 UTC strings. The importer accepts the reference app's
@@ -119,7 +156,7 @@ Category       id, name, parentId?, icon, color
 Budget         id, categoryId, amount, period, startsOn, rollover
 Payee          id, name
 Tag            id, name
-Transaction    id, type, amount, currency, fxRate, occurredAt,
+Transaction    id, type, amount, currency, fxRate, fee?, feeCurrency?, occurredAt,
                accountId, counterAccountId?, categoryId?, payeeId?,
                note?, status, externalId?, source, transferGroupId?
 Attachment     id, transactionId, uri, kind
@@ -240,6 +277,20 @@ breaks the build.
 Cost: `NotificationListenerService` does not run under Expo Go. Enabling push
 providers requires a real build (`bun run build:apk`), installed once.
 
+## Two builds, told apart by their name
+
+`bun run build:release` is the build for other people: it carries
+`armeabi-v7a`, `arm64-v8a` and `x86_64`, so it installs on a 32-bit phone and
+on an emulator, and lands as `osb-app-<version>-<codename>-universal.apk`. CI builds this
+one. `bun run build:apk` is the build for this machine: `arm64-v8a` only, half
+the size, and named `osb-app-<version>-<codename>-arm64.apk` so the two are
+never confused. A phone that answers **"not compatible with your device"** was
+handed the arm64-only build.
+
+The codename lives in `app.json` under `expo.extra.codename`;
+`plugins/with-apk-name.js` writes the naming rule into the generated
+`build.gradle`.
+
 **SMS parsing is not implemented and will not be.** Expo exposes no SMS
 reading API, and Google Play restricts SMS permissions to apps registered as
 the default SMS handler. The path is closed regardless of effort.
@@ -271,8 +322,7 @@ A backup is a folder holding `ledger.osb` and, when there are receipts,
 `photos.zip`. Both are sealed with the backup password when one is set, and
 the sealed file names itself: three magic bytes, a version, and the scrypt
 cost it was written at, so the cost can be raised later without stranding an
-older copy. The same header wraps the vault key — `lib/secrets/sealed` is the
-one implementation.
+older copy. `lib/secrets/sealed` is the one implementation.
 
 The automatic copy runs on a rhythm of hours, days or weeks. Android decides
 when the app actually wakes, never more often than every fifteen minutes and
@@ -292,8 +342,8 @@ automatic copy, so there is one schedule, not two.
 
 ## The assistant
 
-Four vendors, one file each, behind one `ask()`: Gemini, OpenAI, Anthropic and
-OpenRouter. The key is the user's own, read from the vault at the moment of
+Three vendors, one file each, behind one `ask()`: Gemini, OpenAI and
+Anthropic. The key is the user's own, read from the keystore at the moment of
 asking. Nothing leaves the device until a button is pressed.
 
 **Writing a transaction** hands the model the category and account ids it is
@@ -407,24 +457,24 @@ calls the one registered before it, so a plugin listed later in `app.json` runs
 _earlier_. `with-splash-variants` must therefore be listed **before**
 `expo-alternate-app-icons`, or it looks for aliases that do not exist yet.
 
-## Alternate icons disable MainActivity
+## Alternate icons never touch MainActivity
 
-Choosing another app icon enables an `activity-alias` and **disables
-`.MainActivity`**. The alias the icon plugin writes carries only
-`MAIN`/`LAUNCHER`, so every other intent filter goes with it: after an icon
-change no `osb://` link resolved at all, and the home-screen widget pressed
-into nothing.
+`.MainActivity` stays enabled for the life of the install. It is the only
+component carrying the `osb://` and `exp+osbapp` `VIEW` filters, and every
+alias targets it, so disabling it would take the deep links, the widget and the
+launcher entry with it — and leave no way back in to choose another icon.
 
-`plugins/with-alias-deep-links.js` copies `MainActivity`'s `VIEW` filters onto
-every alias, so whichever one is enabled still answers a deep link. It must run
-after the icon plugin — which, mods being last-registered-first, means it is
-listed **before** it in `app.json`.
+`plugins/with-icon-aliases.js` moves the `MAIN`/`LAUNCHER` filter off
+`MainActivity` onto an alias of its own, `.MainActivityIconDefault`. Every icon
+is then an alias among equals, and `modules/osb-icons` enables exactly one of
+them and disables the rest. It must run after the icon plugin — which, mods
+being last-registered-first, means it is listed **before** it in `app.json`.
 
 ## Telling a person something
 
 `NoticeProvider` is the only way the app speaks. It picks the channel itself: a
 toast while the app is in the foreground, a system notification when it is not.
-Two separate paths existed before it — the toast and the vault reminder — and
+Two separate paths existed before it — the toast and a scheduled reminder — and
 they knew nothing of each other.
 
 `lib/notify/local` holds the mechanism: one permission request, one channel,

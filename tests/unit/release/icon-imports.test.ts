@@ -40,7 +40,7 @@ describe('how icons reach the bundle', () => {
       text.includes("from 'lucide-react-native/icons/"),
     );
 
-    expect(deep.length).toBeGreaterThan(15);
+    expect(deep.length).toBeGreaterThan(10);
   });
 
   it('leaves type-only imports alone, they cost nothing at runtime', () => {

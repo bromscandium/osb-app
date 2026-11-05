@@ -1,9 +1,15 @@
+import {
+  DRAFT_FIRST_KEY,
+  draftFirst,
+} from '@/features/banks/domain/draft-first';
 import { create } from 'zustand';
 
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
+import { readMirrored } from '@/lib/db/settings-mirror';
 
 const KEYS = {
   suggestItems: 'transactions.suggestItems',
+  separateItems: 'transactions.separateItems',
   fillsAmount: 'transactions.fillsAmount',
   fillsCurrency: 'transactions.fillsCurrency',
   fillsAccount: 'transactions.fillsAccount',
@@ -14,13 +20,14 @@ const KEYS = {
   assistantButton: 'transactions.assistantButton',
   assistantVoiceFirst: 'transactions.assistantVoiceFirst',
   assistantAutoSave: 'transactions.assistantAutoSave',
-  bankDraftFirst: 'transactions.bankDraftFirst',
+  bankDraftFirst: DRAFT_FIRST_KEY,
 } as const;
 
 export type TransactionPref = keyof typeof KEYS;
 
 const DEFAULTS: Record<TransactionPref, boolean> = {
   suggestItems: true,
+  separateItems: false,
   fillsAmount: true,
   fillsCurrency: true,
   fillsAccount: true,
@@ -31,7 +38,7 @@ const DEFAULTS: Record<TransactionPref, boolean> = {
   assistantButton: true,
   assistantVoiceFirst: false,
   assistantAutoSave: false,
-  bankDraftFirst: true,
+  bankDraftFirst: draftFirst(null),
 };
 
 interface TransactionPrefsState extends Record<TransactionPref, boolean> {
@@ -45,8 +52,16 @@ const asBoolean = (stored: string | null, fallback: boolean): boolean =>
 
 const NAMES = Object.keys(KEYS) as TransactionPref[];
 
+const prefsFrom = (stored: readonly (string | null)[]) =>
+  Object.fromEntries(
+    NAMES.map((name, at) => [
+      name,
+      asBoolean(stored[at] ?? null, DEFAULTS[name]),
+    ]),
+  ) as Record<TransactionPref, boolean>;
+
 export const useTransactionPrefs = create<TransactionPrefsState>((set) => ({
-  ...DEFAULTS,
+  ...prefsFrom(NAMES.map((name) => readMirrored(KEYS[name]))),
   hydrated: false,
 
   hydrate: async () => {
@@ -54,14 +69,7 @@ export const useTransactionPrefs = create<TransactionPrefsState>((set) => ({
       NAMES.map((name) => readSetting(KEYS[name])),
     );
 
-    const held = Object.fromEntries(
-      NAMES.map((name, at) => [
-        name,
-        asBoolean(stored[at] ?? null, DEFAULTS[name]),
-      ]),
-    ) as Record<TransactionPref, boolean>;
-
-    set({ ...held, hydrated: true });
+    set({ ...prefsFrom(stored), hydrated: true });
   },
 
   set: async (key, value) => {

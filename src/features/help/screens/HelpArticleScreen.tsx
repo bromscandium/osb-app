@@ -5,6 +5,7 @@ import { Screen } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/states/EmptyState';
 import { ArticleBody } from '@/features/help/components/ArticleBody';
 import { articleById } from '@/features/help/domain/articles';
+import { colorForName } from '@/features/appearance/domain/entity-colors';
 
 const HelpArticleScreen = () => {
   const { t } = useTranslation();
@@ -25,7 +26,7 @@ const HelpArticleScreen = () => {
 
   return (
     <Screen scroll back title={t(article.title)}>
-      <ArticleBody source={t(article.body)} />
+      <ArticleBody source={t(article.body)} tint={colorForName(section)} />
     </Screen>
   );
 };

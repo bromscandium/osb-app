@@ -1,7 +1,7 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
-import Plus from 'lucide-react-native/icons/plus';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { useSquare } from '@/hooks/useSquare';
 
 import {
   OptionList,
@@ -9,13 +9,16 @@ import {
   type OptionSection,
 } from '@/components/choice/OptionList';
 import { Overlay } from '@/components/overlays/Overlay';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SearchInput } from '@/components/choice/SearchInput';
 import { Text } from '@/components/ui/Text';
+import { FieldLabel } from './FieldLabel';
 import { useTheme } from '@/lib/theme';
 
 interface Props<T extends string> {
   label: string;
+  quiet?: boolean;
   placeholder: string;
   options: readonly Option<T>[];
   sections?: readonly OptionSection<T>[];
@@ -23,12 +26,11 @@ interface Props<T extends string> {
   onChange: (value: T) => void;
   error?: string;
   searchPlaceholder?: string;
-  createLabel?: string;
-  onCreate?: () => void;
 }
 
 export const PickerField = <T extends string>({
   label,
+  quiet = false,
   sections,
   placeholder,
   options,
@@ -36,9 +38,8 @@ export const PickerField = <T extends string>({
   onChange,
   error,
   searchPlaceholder,
-  createLabel,
-  onCreate,
 }: Props<T>) => {
+  const square = useSquare();
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -55,7 +56,7 @@ export const PickerField = <T extends string>({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
+      <FieldLabel label={label} quiet={quiet} />
 
       <Pressable
         accessibilityRole="button"
@@ -64,7 +65,8 @@ export const PickerField = <T extends string>({
           setQuery('');
           setOpen(true);
         }}
-        className="h-11 flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
+        style={{ height: square(52).height }}
+        className="flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <Text className="flex-1" tone={selected ? 'default' : 'muted'}>
           {selected?.label ?? placeholder}
@@ -80,21 +82,7 @@ export const PickerField = <T extends string>({
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
-        {onCreate && createLabel ? (
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => {
-              setOpen(false);
-              onCreate();
-            }}
-            className="mb-2 flex-row items-center gap-3 rounded-lg border border-border px-3 py-3 active:opacity-70"
-          >
-            <Plus color={theme.primary} size={18} />
-            <Text className="text-primary">{createLabel}</Text>
-          </Pressable>
-        ) : null}
-
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <SheetScrollView showsVerticalScrollIndicator={false}>
           <OptionList
             sections={sections}
             options={matching}
@@ -104,10 +92,10 @@ export const PickerField = <T extends string>({
               setOpen(false);
             }}
           />
-        </ScrollView>
+        </SheetScrollView>
 
         {searchPlaceholder ? (
-          <View className="border-t border-border pt-2">
+          <View className="pt-4">
             <SearchInput
               value={query}
               onChange={setQuery}

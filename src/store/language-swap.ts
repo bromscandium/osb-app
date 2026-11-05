@@ -10,7 +10,7 @@ export const useLanguageSwap = create<SwapState>((set) => ({
   setSwapping: (on) => set({ swapping: on }),
 }));
 
-const FADE_MS = 180;
+const FADE_MS = 260;
 const HELD_MS = 260;
 
 const after = (ms: number): Promise<void> =>

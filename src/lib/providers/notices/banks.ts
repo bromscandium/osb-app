@@ -5,7 +5,7 @@ export const GENERIC_ID = 'generic';
 const bank = (
   institutionId: string,
   packages: readonly string[],
-  defaultCurrency: string,
+  defaultCurrency: string | null,
 ): BankApp => ({ institutionId, packages, defaultCurrency });
 
 export const noticeBanks: readonly BankApp[] = [
@@ -129,5 +129,13 @@ export const noticeBanks: readonly BankApp[] = [
   bank('sebee', ['se.seb.estonia'], 'EUR'),
   bank('seblt', ['se.seb.lithuania'], 'EUR'),
   bank('procreditua', ['com.quipugmbh.mba.ukraine'], 'UAH'),
-  bank(GENERIC_ID, [], 'UAH'),
+  bank(
+    'googlepay',
+    [
+      'com.google.android.apps.nbu.paisa.user',
+      'com.google.android.apps.walletnfcrel',
+    ],
+    null,
+  ),
+  bank(GENERIC_ID, [], null),
 ];

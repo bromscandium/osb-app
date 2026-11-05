@@ -75,7 +75,7 @@ const onAccount = (row: CategoryRow, call: ToolCall): boolean =>
     .includes(call.account.toLocaleLowerCase());
 
 const haystack = (row: CategoryRow): string =>
-  [row.payeeName, row.categoryName, row.note]
+  [row.itemsLine, row.categoryName, row.note]
     .filter(Boolean)
     .join(' ')
     .toLocaleLowerCase();
@@ -98,7 +98,7 @@ const namesFor = (
   settings: ToolSettings,
 ): readonly string[] => {
   if (by === 'account') return [row.accountName ?? settings.uncategorised];
-  if (by === 'payee') return [row.payeeName ?? settings.uncategorised];
+  if (by === 'payee') return [row.itemsLine ?? settings.uncategorised];
   if (by === 'tag') {
     const tags = ledger.tags[row.id] ?? [];
 
@@ -106,6 +106,42 @@ const namesFor = (
   }
 
   return [row.categoryName ?? settings.uncategorised];
+};
+
+const biggest = (
+  call: ToolCall,
+  ledger: Ledger,
+  settings: ToolSettings,
+): ToolAnswer => {
+  const matching = ledger.rows.filter(
+    (row) => spending(row) && within(row, call) && onAccount(row, call),
+  );
+
+  const found = matching
+    .map((row) => ({
+      id: row.id,
+      when: row.occurredAt.slice(0, 10),
+      name: row.itemsLine ?? row.categoryName ?? row.note ?? '—',
+      value: Math.abs(fromMicros(baseAmount(row, settings.baseCurrency))),
+    }))
+    .sort((one, other) => other.value - one.value)
+    .slice(0, MOST_ROWS);
+
+  if (found.length === 0) {
+    return { text: 'No spending in that period.', cited: [] };
+  }
+
+  return {
+    text: [
+      `The ${found.length} biggest purchases, largest first.`,
+      ...(ledger.capped ? [CAPPED] : []),
+      ...found.map(
+        (row) =>
+          `${row.when} ${row.name}: ${money(row.value, settings.baseCurrency)}`,
+      ),
+    ].join('\n'),
+    cited: found.map((row) => row.id),
+  };
 };
 
 const searched = (
@@ -131,7 +167,7 @@ const searched = (
 
   const found = matching.map((row) => ({
     when: row.occurredAt.slice(0, 10),
-    name: row.payeeName ?? row.categoryName ?? row.note ?? '—',
+    name: row.itemsLine ?? row.categoryName ?? row.note ?? '—',
     value: fromMicros(baseAmount(row, settings.baseCurrency)),
   }));
 
@@ -346,42 +382,47 @@ export const runTool = (
   if (call.tool === 'searchTransactions')
     return searched(call, ledger, settings);
 
+  if (call.tool === 'largestTransactions')
+    return biggest(call, ledger, settings);
+
   return { text: spoken(call, ledger, settings), cited: [] };
+};
+
+const balances = (ledger: Ledger): string =>
+  ledger.accounts.length === 0
+    ? 'No accounts.'
+    : ledger.accounts
+        .map(
+          (row) =>
+            `${row.name}: ${money(fromMicros(microsFromRaw(row.balance)), row.currency)}`,
+        )
+        .join('\n');
+
+type Speaker = (
+  call: ToolCall,
+  ledger: Ledger,
+  settings: ToolSettings,
+) => string;
+
+const SPEAKERS: Record<ToolCall['tool'], Speaker> = {
+  searchTransactions: (call, ledger, settings) =>
+    searched(call, ledger, settings).text,
+  largestTransactions: (call, ledger, settings) =>
+    biggest(call, ledger, settings).text,
+  spendingBy: grouped,
+  accountBalances: (_call, ledger) => balances(ledger),
+  budgetStatus: (_call, ledger, settings) => budgets(ledger, settings),
+  comparePeriods: compared,
+  upcoming: due,
+  netWorth: worth,
+  cashFlow: flow,
+  exchangeRate: rate,
+  categorise: proposed,
+  setBudget: proposed,
 };
 
 const spoken = (
   call: ToolCall,
   ledger: Ledger,
   settings: ToolSettings,
-): string => {
-  switch (call.tool) {
-    case 'searchTransactions':
-      return searched(call, ledger, settings).text;
-    case 'spendingBy':
-      return grouped(call, ledger, settings);
-    case 'accountBalances':
-      return ledger.accounts.length === 0
-        ? 'No accounts.'
-        : ledger.accounts
-            .map(
-              (row) =>
-                `${row.name}: ${money(fromMicros(microsFromRaw(row.balance)), row.currency)}`,
-            )
-            .join('\n');
-    case 'budgetStatus':
-      return budgets(ledger, settings);
-    case 'comparePeriods':
-      return compared(call, ledger, settings);
-    case 'upcoming':
-      return due(call, ledger, settings);
-    case 'netWorth':
-      return worth(call, ledger, settings);
-    case 'cashFlow':
-      return flow(call, ledger, settings);
-    case 'exchangeRate':
-      return rate(call, ledger, settings);
-    case 'categorise':
-    case 'setBudget':
-      return proposed(call, ledger, settings);
-  }
-};
+): string => SPEAKERS[call.tool](call, ledger, settings);

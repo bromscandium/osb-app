@@ -65,7 +65,7 @@ export const AUTO_RULE = [
   'The person may be telling you about money they spent or received, or',
   'asking a question about their own spending.',
   'If it is a transaction, answer with the JSON object and nothing else.',
-  'If it is a question, answer it in prose from the summary and never in JSON.',
+  'If it is a question, answer it in prose from the summary.',
 ].join(' ');
 
 export const STALE_AFTER_MS = 86_400_000;

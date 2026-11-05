@@ -1,42 +1,54 @@
-import { useEffect, useRef } from 'react';
-import PagerView from 'react-native-pager-view';
-import { View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Animated, Easing, View } from 'react-native';
+
+const FADE_MS = 140;
 
 interface Props {
   index: number;
-  onIndexChange: (index: number) => void;
   children: React.ReactNode[];
 }
 
-export const TabPager = ({ index, onIndexChange, children }: Props) => {
-  const pager = useRef<PagerView>(null);
-  const shown = useRef(index);
+export const TabPager = ({ index, children }: Props) => {
+  const [shown, setShown] = useState(index);
+  const [light] = useState(() => new Animated.Value(1));
 
   useEffect(() => {
-    if (shown.current === index) return;
+    if (shown === index) return;
 
-    shown.current = index;
-    pager.current?.setPage(index);
-  }, [index]);
+    const out = Animated.timing(light, {
+      toValue: 0,
+      duration: FADE_MS,
+      easing: Easing.in(Easing.quad),
+      useNativeDriver: true,
+    });
 
-  return (
-    <PagerView
-      ref={pager}
-      style={{ flex: 1 }}
-      initialPage={index}
-      onPageSelected={(event) => {
-        const chosen = event.nativeEvent.position;
-        if (chosen === shown.current) return;
+    out.start(({ finished }) => {
+      if (finished) setShown(index);
+    });
 
-        shown.current = chosen;
-        onIndexChange(chosen);
-      }}
-    >
-      {children.map((child, at) => (
-        <View key={at} style={{ flex: 1 }}>
-          {child}
-        </View>
-      ))}
-    </PagerView>
+    return () => out.stop();
+  }, [index, light, shown]);
+
+  useEffect(() => {
+    if (shown !== index) return;
+
+    const back = Animated.timing(light, {
+      toValue: 1,
+      duration: FADE_MS,
+      easing: Easing.out(Easing.quad),
+      useNativeDriver: true,
+    });
+
+    back.start();
+
+    return () => back.stop();
+  }, [index, light, shown]);
+
+  const page = (
+    <Animated.View style={{ flex: 1, opacity: light }}>
+      {children[shown]}
+    </Animated.View>
   );
+
+  return <View className="flex-1 overflow-hidden">{page}</View>;
 };

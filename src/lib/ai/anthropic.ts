@@ -5,12 +5,7 @@ export const anthropic: AiVendor = {
   id: 'anthropic',
   displayName: 'Anthropic',
   keySlot: 'ai.anthropic',
-  models: [
-    'claude-haiku-4-5-20251001',
-    'claude-sonnet-5',
-    'claude-opus-5',
-    'claude-fable-5',
-  ],
+  models: ['claude-sonnet-5'],
 
   ask: async (key, model, request) => {
     const result = await postJson(
@@ -23,7 +18,24 @@ export const anthropic: AiVendor = {
         model,
         max_tokens: request.maxTokens,
         system: request.system,
-        messages: [{ role: 'user', content: request.user }],
+        messages: [
+          {
+            role: 'user',
+            content: request.picture
+              ? [
+                  {
+                    type: 'image',
+                    source: {
+                      type: 'base64',
+                      media_type: request.picture.mime,
+                      data: request.picture.base64,
+                    },
+                  },
+                  { type: 'text', text: request.user },
+                ]
+              : request.user,
+          },
+        ],
       },
     );
 

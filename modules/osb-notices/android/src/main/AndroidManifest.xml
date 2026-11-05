@@ -50,6 +50,8 @@
     <package android:name="com.paypal.android.p2pmobile" />
     <package android:name="com.pozitron.iscep" />
     <package android:name="com.quipugmbh.mba.ukraine" />
+    <package android:name="com.google.android.apps.nbu.paisa.user" />
+    <package android:name="com.google.android.apps.walletnfcrel" />
     <package android:name="com.rbs.mobile.android.natwest" />
     <package android:name="com.revolut.revolut" />
     <package android:name="com.starfinanz.smob.android.sfinanzstatus" />

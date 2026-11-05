@@ -5,11 +5,6 @@ export const faqLink = (sectionId: string): Href => ({
   params: { section: sectionId },
 });
 
-export const topicLink = (sectionId: string): Href => ({
-  pathname: '/help/[section]',
-  params: { section: sectionId },
-});
-
 export const articleLink = (
   topic: boolean,
   sectionId: string,

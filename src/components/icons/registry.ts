@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react-native';
 import CircleDashed from 'lucide-react-native/icons/circle-dashed';
 import Menu from 'lucide-react-native/icons/menu';
+import Search from 'lucide-react-native/icons/search';
 import Percent from 'lucide-react-native/icons/percent';
 import TrendingDown from 'lucide-react-native/icons/trending-down';
 import Coffee from 'lucide-react-native/icons/coffee';
@@ -94,6 +95,7 @@ import ArrowLeftRight from 'lucide-react-native/icons/arrow-left-right';
 import ArrowUpRight from 'lucide-react-native/icons/arrow-up-right';
 import Baby from 'lucide-react-native/icons/baby';
 import Ban from 'lucide-react-native/icons/ban';
+import BadgeCheck from 'lucide-react-native/icons/badge-check';
 import Banknote from 'lucide-react-native/icons/banknote';
 import Bell from 'lucide-react-native/icons/bell';
 import Bitcoin from 'lucide-react-native/icons/bitcoin';
@@ -105,6 +107,7 @@ import CalendarDays from 'lucide-react-native/icons/calendar-days';
 import Car from 'lucide-react-native/icons/car';
 import ChartPie from 'lucide-react-native/icons/chart-pie';
 import Check from 'lucide-react-native/icons/check';
+import CircleCheck from 'lucide-react-native/icons/circle-check';
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
@@ -189,6 +192,18 @@ import { Binance } from './brands/Binance';
 import { Dropbox } from './brands/Dropbox';
 import { GoogleDrive } from './brands/GoogleDrive';
 import { Monobank } from './brands/Monobank';
+import { Mastercard } from './brands/Mastercard';
+import { Visa } from './brands/Visa';
+import { DeutscheBank } from './brands/DeutscheBank';
+import { Commerzbank } from './brands/Commerzbank';
+import { CaixaBank } from './brands/CaixaBank';
+import { Hsbc } from './brands/Hsbc';
+import { Barclays } from './brands/Barclays';
+import { Bunq } from './brands/Bunq';
+import { Monzo } from './brands/Monzo';
+import { ApplePay } from './brands/ApplePay';
+import { GooglePay } from './brands/GooglePay';
+import { Google } from './brands/Google';
 import { OneDrive } from './brands/OneDrive';
 import { Revolut } from './brands/Revolut';
 import { N26 } from './brands/N26';
@@ -202,6 +217,18 @@ export type IconComponent = LucideIcon | typeof Binance;
 export const ICONS = {
   Binance,
   Monobank,
+  Mastercard,
+  Visa,
+  DeutscheBank,
+  Commerzbank,
+  CaixaBank,
+  Hsbc,
+  Barclays,
+  Bunq,
+  Monzo,
+  ApplePay,
+  GooglePay,
+  Google,
   GoogleDrive,
   Dropbox,
   OneDrive,
@@ -243,7 +270,9 @@ export const ICONS = {
   ChevronRight,
   ChevronUp,
   Ban,
+  BadgeCheck,
   Check,
+  CircleCheck,
   Copy,
   X,
   Save,
@@ -395,4 +424,5 @@ export const ICONS = {
   Newspaper,
   CircleDashed,
   Menu,
+  Search,
 } satisfies Record<LucideIconName, IconComponent>;

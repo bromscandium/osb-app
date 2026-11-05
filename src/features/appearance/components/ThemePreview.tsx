@@ -1,13 +1,26 @@
-/* eslint-disable i18next/no-literal-string */
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Icon } from '@/components/icons/Icon';
+import { ChipGroup } from '@/components/choice/ChipGroup';
+import { OptionList } from '@/components/choice/OptionList';
+import { SearchBar } from '@/components/choice/SearchBar';
+import { Segmented } from '@/components/choice/Segmented';
+import { SideRail } from '@/components/choice/SideRail';
+import { EntityRow } from '@/components/rows/EntityRow';
+import { Section } from '@/components/rows/Section';
+import { SelectRow } from '@/components/rows/SelectRow';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Input } from '@/components/ui/Input';
+import { Choice } from '@/components/ui/Choice';
+import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
-import { LAYOUT } from '@/config/spacing';
+import { DetailList } from '@/features/transactions/components/DetailList';
+import { TransactionCard } from '@/features/transactions/components/TransactionCard';
+import { PeriodBar } from '@/features/reports/components/PeriodBar';
+import { detailsOf } from '@/features/transactions/domain/details';
+import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { useTheme, type ThemeColor } from '@/lib/theme';
 
 const SWATCHES: ThemeColor[] = [
@@ -24,46 +37,99 @@ const SWATCHES: ThemeColor[] = [
   'destructive',
 ];
 
+const SPENT = -342_600_000;
+const EARNED = 1_250_000_000;
+const CURRENCY = 'UAH';
+
+type Kind = 'expense' | 'income';
+
 export const ThemePreview = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
+  const locale = i18n.language;
+
+  const [kind, setKind] = useState<Kind>('expense');
+  const [picked, setPicked] = useState<Kind>('expense');
+  const [chips, setChips] = useState<string[]>(['weekly']);
+  const [on, setOn] = useState(true);
+  const [query, setQuery] = useState('');
+  const [tab, setTab] = useState('overview');
+
+  const spent = microsFromRaw(SPENT);
+  const earned = microsFromRaw(EARNED);
+
+  const details = detailsOf({
+    ownAmount: formatUnsigned(spent, CURRENCY, { locale }),
+    baseAmount: null,
+    received: null,
+    fee: null,
+    rate: null,
+    account: t('tabs.accounts'),
+    balanceBefore: null,
+    balanceAfter: null,
+    category: t('appearance.previewHeading'),
+    tags: null,
+    when: new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(
+      new Date(),
+    ),
+    status: t('transactions.statuses.accepted'),
+    recurrence: null,
+    note: null,
+  }).map((detail) =>
+    detail.id === 'ownAmount' ? { ...detail, tint: theme.expense } : detail,
+  );
 
   return (
     <View className="gap-4">
+      <PeriodBar
+        label={t('appearance.preview')}
+        previousLabel={t('reports.previousPeriod')}
+        nextLabel={t('reports.nextPeriod')}
+        latest
+        onStep={() => undefined}
+        onPress={() => undefined}
+      />
+
+      <SearchBar
+        inline
+        value={query}
+        placeholder={t('common.search')}
+        clearLabel={t('common.close')}
+        createLabel={t('common.save')}
+        onChange={setQuery}
+        onCreate={() => undefined}
+      />
+
       <Card>
-        <View className="flex-row items-center justify-between">
-          <Text variant="subheading">{t('appearance.previewHeading')}</Text>
-          <Text tone="expense">- 342.60</Text>
-        </View>
-
-        <Text variant="caption">{t('appearance.previewBody')}</Text>
-
-        <View className={`flex-row pt-3 ${LAYOUT.sectionGap}`}>
-          <Text tone="income">+ 1 250.00</Text>
-          <Text tone="transfer">→ 500.00</Text>
-          <Text tone="destructive">! 99.00</Text>
-        </View>
+        <TransactionCard
+          locale={locale}
+          face={{
+            type: 'expense',
+            title: t('appearance.previewHeading'),
+            categoryName: t('appearance.previewHeading'),
+            categoryIcon: 'ShoppingBag',
+            accountName: t('tabs.accounts'),
+            amount: spent,
+            currency: CURRENCY,
+          }}
+        />
       </Card>
 
       <Card>
-        <View className={`flex-row ${LAYOUT.inlineGap}`}>
-          <View className="rounded-full border border-primary bg-secondary px-4 py-2">
-            <Text variant="label" tone="primary">
-              {t('transactions.type.expense')}
-            </Text>
-          </View>
-          <View className="rounded-full border border-border px-4 py-2">
-            <Text variant="label" tone="muted">
-              {t('transactions.type.income')}
-            </Text>
-          </View>
-        </View>
+        <DetailList rows={details} />
+      </Card>
 
-        <View className="pt-3">
-          <Input placeholder={t('transactions.search')} editable={false} />
-        </View>
+      <Card>
+        <Segmented
+          value={kind}
+          onChange={setKind}
+          options={[
+            { value: 'expense', label: t('transactions.type.expense') },
+            { value: 'income', label: t('transactions.type.income') },
+          ]}
+        />
 
-        <View className={`flex-row pt-3 ${LAYOUT.inlineGap}`}>
+        <View className="flex-row gap-2 pt-3">
           <View className="flex-1">
             <Button label={t('common.save')} />
           </View>
@@ -71,32 +137,100 @@ export const ThemePreview = () => {
             <Button variant="outline" label={t('common.cancel')} />
           </View>
         </View>
-      </Card>
 
-      <Card>
-        <View className={`flex-row items-center ${LAYOUT.inlineGap}`}>
-          <Icon name="Wallet" size={22} color={theme.primary} />
-          <View className="flex-1">
-            <Text variant="label">{t('appearance.previewHeading')}</Text>
-            <Text variant="caption">{t('appearance.previewBody')}</Text>
-          </View>
-          <Text tone="income">+ 1 250.00</Text>
+        <View className="flex-row items-center gap-2 pt-3">
+          <Button variant="secondary" size="sm" label={t('common.edit')} />
+          <Button variant="destructive" size="sm" label={t('common.delete')} />
+          <IconButton
+            icon="Pencil"
+            label={t('common.edit')}
+            tone={theme.mutedForeground}
+            onPress={() => undefined}
+          />
         </View>
       </Card>
 
       <Card>
-        <View className={LAYOUT.inlineGap}>
-          <View className="flex-row items-center justify-between">
-            <Text variant="label">{t('transactions.type.income')}</Text>
-            <Text tone="income">+ 1 250.00</Text>
-          </View>
-          <View className="flex-row items-center justify-between">
-            <Text variant="label">{t('transactions.type.expense')}</Text>
-            <Text tone="expense">- 342.60</Text>
-          </View>
-          <View className="flex-row items-center justify-between">
-            <Text variant="label">{t('transactions.type.transfer')}</Text>
-            <Text tone="transfer">→ 500.00</Text>
+        <EntityRow
+          name={t('tabs.accounts')}
+          subtitle={t('appearance.previewBody')}
+          trailing={formatUnsigned(earned, CURRENCY, { locale })}
+          fallback="Wallet"
+          onPress={() => undefined}
+        />
+
+        <SelectRow
+          name={t('transactions.type.income')}
+          trailing={formatUnsigned(earned, CURRENCY, { locale })}
+          leading={<Choice checked />}
+          selected
+          divided={false}
+          onPress={() => undefined}
+        />
+      </Card>
+
+      <Section title={t('appearance.preview')}>
+        <OptionList
+          selected={picked}
+          onSelect={setPicked}
+          options={[
+            { value: 'expense', label: t('transactions.type.expense') },
+            { value: 'income', label: t('transactions.type.income') },
+          ]}
+        />
+
+        <ToggleRow
+          label={t('appearance.previewHeading')}
+          value={on}
+          onValueChange={setOn}
+        />
+
+        <ChipGroup
+          options={[
+            { value: 'weekly', label: t('recurring.frequencies.weekly') },
+            { value: 'monthly', label: t('recurring.frequencies.monthly') },
+            { value: 'yearly', label: t('recurring.frequencies.yearly') },
+          ]}
+          selected={chips}
+          onToggle={(value) =>
+            setChips((held) =>
+              held.includes(value)
+                ? held.filter((one) => one !== value)
+                : [...held, value],
+            )
+          }
+        />
+      </Section>
+
+      <Card>
+        <View className="h-40 flex-row">
+          <SideRail
+            value={tab}
+            onChange={setTab}
+            options={[
+              {
+                value: 'overview',
+                label: t('reports.tabOverview'),
+                icon: 'LayoutDashboard',
+              },
+              {
+                value: 'flow',
+                label: t('reports.tabFlow'),
+                icon: 'ArrowLeftRight',
+              },
+            ]}
+          />
+
+          <View className="flex-1 items-center justify-center">
+            <TransactionCard
+              locale={locale}
+              face={{
+                type: 'income',
+                title: t('transactions.type.income'),
+                amount: earned,
+                currency: CURRENCY,
+              }}
+            />
           </View>
         </View>
       </Card>

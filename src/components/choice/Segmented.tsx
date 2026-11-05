@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Pressable, View } from 'react-native';
 
+import { Icon } from '@/components/icons/Icon';
+import type { IconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
 
@@ -8,6 +10,7 @@ interface Option<T extends string> {
   value: T;
   label: string;
   tint?: string;
+  icon?: IconName;
 }
 
 interface Props<T extends string> {
@@ -85,20 +88,33 @@ export const Segmented = <T extends string>({
             key={option.value}
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
+            accessibilityLabel={option.label}
             onPress={() => onChange(option.value)}
             className="flex-1 items-center justify-center rounded-md px-1 py-2 active:opacity-70"
           >
-            <Text
-              variant="label"
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.8}
-              className="w-full text-center"
-              tone={active ? 'primary' : 'muted'}
-              style={active && option.tint ? { color: option.tint } : undefined}
-            >
-              {option.label}
-            </Text>
+            {option.icon ? (
+              <Icon
+                name={option.icon}
+                size={18}
+                color={
+                  active
+                    ? (option.tint ?? theme.primary)
+                    : theme.mutedForeground
+                }
+              />
+            ) : (
+              <Text
+                variant="label"
+                numberOfLines={1}
+                className="w-full text-center"
+                tone={active ? 'primary' : 'muted'}
+                style={
+                  active && option.tint ? { color: option.tint } : undefined
+                }
+              >
+                {option.label}
+              </Text>
+            )}
           </Pressable>
         );
       })}

@@ -1,5 +1,7 @@
 import { useLiveQuery } from '@/lib/db/live';
+import { SlideTabs } from '@/components/choice/SlideTabs';
 import { useRouter } from 'expo-router';
+import { useSettled } from '@/hooks/useSettled';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -7,12 +9,10 @@ import { CategoryTreeRow } from '../components/CategoryTreeRow';
 import { View } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
-import { Segmented } from '@/components/choice/Segmented';
-import { TabPager } from '@/components/choice/TabPager';
-import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { EmptyState } from '@/components/states/EmptyState';
+import { LoadingState } from '@/components/states/LoadingState';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { categoryLabel } from '@/features/categories/domain/system';
 import { toCategorySections } from '@/features/categories/domain/tree';
@@ -26,66 +26,54 @@ const CategoriesScreen = () => {
 
   const [kind, setKind] = useState<CategoryKind>('expense');
   const [showArchived, setShowArchived] = useState(false);
-  const [query, setQuery] = useState('');
 
-  const { data } = useLiveQuery(categoryListQuery());
+  const { data, ready } = useLiveQuery(categoryListQuery());
+  const settled = useSettled();
 
-  const byKind = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-
-    return categoryKinds.map((value) => {
-      const sections = toCategorySections(data ?? [], value, showArchived);
-      if (!needle) return sections;
-
-      return sections
-        .map((section) => ({
-          ...section,
-          data: section.data.filter((row) =>
-            row.category.name.toLowerCase().includes(needle),
-          ),
-        }))
-        .filter(
-          (section) =>
-            section.data.length > 0 ||
-            section.title.toLowerCase().includes(needle),
-        );
-    });
-  }, [data, showArchived, query]);
+  const byKind = useMemo(
+    () =>
+      categoryKinds.map((value) =>
+        toCategorySections(data ?? [], value, showArchived),
+      ),
+    [data, showArchived],
+  );
 
   return (
     <DrawerScreen
       padded={false}
       title={t('settings.categories')}
       action={
-        <IconButton
-          icon="Archive"
-          label={t('common.archived')}
-          tone={showArchived ? theme.primary : theme.mutedForeground}
-          selected={showArchived}
-          onPress={() => setShowArchived((current) => !current)}
-        />
-      }
-      headerBelow={
-        <Segmented
-          value={kind}
-          onChange={setKind}
-          options={categoryKinds.map((value) => ({
-            value,
-            label: t(`categories.kinds.${value}`),
-          }))}
-        />
+        <View className="flex-row items-center gap-2">
+          <IconButton
+            icon="Archive"
+            label={t('common.archived')}
+            tone={showArchived ? theme.primary : theme.mutedForeground}
+            selected={showArchived}
+            onPress={() => setShowArchived((current) => !current)}
+          />
+
+          <IconButton
+            icon="Plus"
+            label={t('categories.new')}
+            tone={theme.primary}
+            onPress={() => router.push('/category/new')}
+          />
+        </View>
       }
     >
-      <TabPager
-        index={categoryKinds.indexOf(kind)}
-        onIndexChange={(at) => {
-          const next = categoryKinds[at];
-          if (next) setKind(next);
-        }}
+      <SlideTabs
+        value={kind}
+        onChange={setKind}
+        tabs={categoryKinds.map((value) => ({
+          value,
+          label: t(`categories.kinds.${value}`),
+        }))}
       >
         {byKind.map((sections, index) => (
           <View key={categoryKinds[index]} className="flex-1">
-            {sections.length === 0 ? (
+            {!ready || !settled ? (
+              <LoadingState />
+            ) : sections.length === 0 ? (
               <EmptyState
                 icon="Shapes"
                 title={t('categories.empty')}
@@ -95,16 +83,12 @@ const CategoriesScreen = () => {
               <ScreenSectionList
                 sections={sections}
                 keyExtractor={(item) => item.category.id}
-                stickySectionHeadersEnabled
+                stickySectionHeadersEnabled={false}
                 renderSectionHeader={({ section }) => (
                   <CategoryTreeRow
                     heading
                     name={categoryLabel(section.key, section.title, t)}
-                    subtitle={
-                      section.description ??
-                      t('categories.childCount', { count: section.data.length })
-                    }
-                    trailing={t('categories.topLevel')}
+                    subtitle={section.description}
                     icon={section.icon}
                     color={section.color}
                     onPress={() => router.push(`/category/${section.key}`)}
@@ -118,7 +102,6 @@ const CategoriesScreen = () => {
                       t,
                     )}
                     subtitle={item.category.description}
-                    trailing={t('categories.level', { level: item.depth })}
                     icon={item.category.icon}
                     color={item.category.color}
                     depth={item.depth - 1}
@@ -129,16 +112,7 @@ const CategoriesScreen = () => {
             )}
           </View>
         ))}
-      </TabPager>
-
-      <SearchBar
-        value={query}
-        placeholder={t('common.search')}
-        clearLabel={t('common.close')}
-        createLabel={t('categories.new')}
-        onChange={setQuery}
-        onCreate={() => router.push('/category/new')}
-      />
+      </SlideTabs>
     </DrawerScreen>
   );
 };

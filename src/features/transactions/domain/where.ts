@@ -1,26 +1,45 @@
-import type { SQL } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, or, sql, type SQL } from 'drizzle-orm';
 
 import {
   every,
   amountBetween,
+  contains,
   oneOf,
-  search,
   withinRange,
+  words,
 } from '@/lib/db/filters';
 import { accounts } from '@/lib/db/schema/accounts';
 import { categories } from '@/lib/db/schema/categories';
-import { payees } from '@/lib/db/schema/payees';
-import { transactions } from '@/lib/db/schema/transactions';
+import { items, transactionItems } from '@/lib/db/schema/items';
+import { transactionTags, transactions } from '@/lib/db/schema/transactions';
 import { toMicros } from '@/lib/money';
 import type { TransactionFilter } from './filter';
 import { resolvePeriod } from './period';
 
-const SEARCHED = [
-  payees.name,
-  categories.name,
-  accounts.name,
-  transactions.note,
-];
+const SEARCHED = [categories.name, accounts.name, transactions.note];
+
+const boughtLike = (word: string): SQL =>
+  sql`${transactions.id} in (
+    select line.transaction_id
+    from ${transactionItems} as line
+    where line.item_id in (
+      select item.id from ${items} as item
+      where lower(item.name) like ${`%${word}%`}
+    )
+  )`;
+
+const readsLike = (query: string): SQL[] =>
+  words(query)
+    .map((word) => or(contains(SEARCHED, word), boughtLike(word)))
+    .filter((condition): condition is SQL => condition !== undefined);
+
+const taggedWith = (tagIds: readonly string[]): SQL | undefined =>
+  tagIds.length === 0
+    ? undefined
+    : sql`exists (select 1 from ${transactionTags} where ${and(
+        eq(transactionTags.transactionId, transactions.id),
+        inArray(transactionTags.tagId, [...tagIds]),
+      )})`;
 
 export const filterConditions = (
   filter: TransactionFilter,
@@ -30,6 +49,7 @@ export const filterConditions = (
 
   const conditions = [
     oneOf(transactions.type, filter.types),
+    filter.split ? isNotNull(transactions.splitGroupId) : undefined,
     oneOf(transactions.status, filter.statuses),
     oneOf(transactions.accountId, filter.accountIds),
     oneOf(transactions.categoryId, filter.categoryIds),
@@ -40,7 +60,8 @@ export const filterConditions = (
       filter.minAmount === null ? null : Number(toMicros(filter.minAmount)),
       filter.maxAmount === null ? null : Number(toMicros(filter.maxAmount)),
     ),
-    ...search(SEARCHED, filter.query),
+    taggedWith(filter.tagIds),
+    ...readsLike(filter.query),
   ];
 
   return conditions.filter(

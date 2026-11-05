@@ -1,13 +1,27 @@
 import { describe, expect, it } from 'bun:test';
 
-import { backOutcome } from '@/features/navigation/domain/leaving';
+import {
+  backOutcome,
+  type BackState,
+} from '@/features/navigation/domain/leaving';
 
-describe('what back does once nothing is left to pop', () => {
-  it('opens the sidebar when it is closed', () => {
-    expect(backOutcome({ drawerOpen: false })).toBe('openDrawer');
+const state = (over: Partial<BackState> = {}): BackState => ({
+  canPop: false,
+  atHome: false,
+  ...over,
+});
+
+describe('what back does', () => {
+  it('closes a pushed page before anything else', () => {
+    expect(backOutcome(state({ canPop: true }))).toBe('pop');
+    expect(backOutcome(state({ canPop: true, atHome: true }))).toBe('pop');
   });
 
-  it('leaves the app when the sidebar is already open', () => {
-    expect(backOutcome({ drawerOpen: true })).toBe('leave');
+  it('returns to the dashboard from another node', () => {
+    expect(backOutcome(state())).toBe('goHome');
+  });
+
+  it('leaves the app from the dashboard itself', () => {
+    expect(backOutcome(state({ atHome: true }))).toBe('leave');
   });
 });

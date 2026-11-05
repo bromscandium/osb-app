@@ -9,6 +9,8 @@ export const FONT_SIZES = {
 
 export const LINE_HEIGHT_RATIO = 1.35;
 
+export const FONT_FAMILY = 'Fixel';
+
 export type TextVariant = keyof typeof FONT_SIZES;
 
 export const FONT_SCALE_MIN = 0.85;
@@ -19,6 +21,7 @@ export const clampFontScale = (value: number): number =>
   Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, value));
 
 export const scaledFont = (variant: TextVariant, scale: number) => ({
+  fontFamily: FONT_FAMILY,
   fontSize: FONT_SIZES[variant] * scale,
   lineHeight: FONT_SIZES[variant] * scale * LINE_HEIGHT_RATIO,
 });

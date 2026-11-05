@@ -31,40 +31,45 @@ interface Props {
   badge?: React.ReactNode;
 }
 
-/**
- * One face for a transaction, worn wherever one is shown whole: the screen
- * that opens when you tap a row, and the draft the assistant proposes before
- * anything is written. A draft that looks like the thing it will become is
- * easier to check than a line of text describing it.
- */
+const subtitleOf = (face: TransactionFace): string => {
+  if (face.type === 'transfer' && face.counterAccountName) {
+    return `${face.accountName ?? ''} → ${face.counterAccountName}`;
+  }
+
+  return [face.accountName, face.categoryName].filter(Boolean).join(' · ');
+};
+
+const showsOwnAmount = (
+  face: TransactionFace,
+): face is TransactionFace & { ownAmount: Micros; ownCurrency: string } =>
+  face.ownAmount != null &&
+  Boolean(face.ownCurrency) &&
+  face.ownCurrency !== face.currency;
+
+const CardBadge = ({ face }: { face: TransactionFace }) => (
+  <EntityBadge
+    name={face.categoryName ?? face.title}
+    icon={asIconName(face.categoryIcon ?? null)}
+    color={face.categoryColor ?? null}
+    fallback={badgeFallbackFor(face.type)}
+    size={44}
+  />
+);
+
 export const TransactionCard = ({ face, locale, badge }: Props) => {
-  const beneath = [face.accountName, face.categoryName]
-    .filter(Boolean)
-    .join(' · ');
+  const beneath = subtitleOf(face);
 
   return (
     <View className="gap-3">
       <View className="flex-row items-center gap-3">
-        {badge ?? (
-          <EntityBadge
-            name={face.categoryName ?? face.title}
-            icon={asIconName(face.categoryIcon ?? null)}
-            color={face.categoryColor ?? null}
-            fallback={badgeFallbackFor(face.type)}
-            size={44}
-          />
-        )}
+        {badge ?? <CardBadge face={face} />}
 
         <View className="flex-1">
           <Text variant="label" numberOfLines={2}>
             {face.title}
           </Text>
 
-          {face.type === 'transfer' && face.counterAccountName ? (
-            <Text variant="caption" numberOfLines={1}>
-              {`${face.accountName ?? ''} → ${face.counterAccountName}`}
-            </Text>
-          ) : beneath ? (
+          {beneath ? (
             <Text variant="caption" numberOfLines={1}>
               {beneath}
             </Text>
@@ -80,9 +85,7 @@ export const TransactionCard = ({ face, locale, badge }: Props) => {
             locale={locale}
           />
 
-          {face.ownAmount != null &&
-          face.ownCurrency &&
-          face.ownCurrency !== face.currency ? (
+          {showsOwnAmount(face) ? (
             <Text variant="caption">
               {formatUnsigned(face.ownAmount, face.ownCurrency, { locale })}
             </Text>

@@ -28,9 +28,8 @@ type Show = (message: string, tone?: ToastTone) => void;
 const ToastContext = createContext<Show>(() => undefined);
 
 const VISIBLE_FOR = 2600;
-const HEADER_HEIGHT = 64;
-const BELOW_HEADER = 12;
-const ARRIVES_FROM = 40;
+const FROM_TOP = 8;
+const ARRIVES_FROM = -28;
 const ARRIVES_IN = 180;
 const LEAVES_IN = 200;
 const MOST_WAITING = 3;
@@ -111,40 +110,44 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
             position: 'absolute',
             left: 0,
             right: 0,
-            top: insets.top + HEADER_HEIGHT + BELOW_HEADER,
+            top: insets.top + FROM_TOP,
             opacity: progress,
             transform: [
               {
-                translateX: progress.interpolate({
+                translateY: progress.interpolate({
                   inputRange: [0, 1],
                   outputRange: [ARRIVES_FROM, 0],
                 }),
               },
             ],
           }}
-          className={cn('items-end', LAYOUT.screenX)}
+          className={cn('items-center', LAYOUT.screenX)}
         >
           <Pressable
             accessibilityRole="alert"
             accessibilityLabel={toast.message}
             onPress={leave}
             className={cn(
-              'max-w-full flex-row items-center rounded-2xl border bg-card px-4 py-2.5',
+              'max-w-full flex-row items-center rounded-full px-4 py-2.5',
               LAYOUT.inlineGap,
             )}
-            style={{ borderColor: TONE_COLOURS[toast.tone](theme) }}
+            style={{
+              backgroundColor: TONE_COLOURS[toast.tone](theme),
+              elevation: 8,
+            }}
           >
             <Icon
               name={TONE_ICONS[toast.tone]}
-              size={16}
-              color={TONE_COLOURS[toast.tone](theme)}
+              size={17}
+              color="#FFFFFF"
+              strokeWidth={2.2}
             />
 
             <View className="flex-shrink">
               <Text
-                variant="caption"
+                variant="label"
                 numberOfLines={4}
-                style={{ color: TONE_COLOURS[toast.tone](theme) }}
+                style={{ color: '#FFFFFF' }}
               >
                 {toast.message}
               </Text>

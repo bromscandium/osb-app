@@ -5,15 +5,10 @@ import type {
 import { resolvePeriod, type DatePeriod, type DateRange } from './period';
 import type { TransactionRow } from './grouping';
 
-export const sortFields = ['date', 'amount'] as const;
-export type SortField = (typeof sortFields)[number];
-
-export const sortDirections = ['desc', 'asc'] as const;
-export type SortDirection = (typeof sortDirections)[number];
-
 export interface TransactionFilter {
   query: string;
   types: TransactionType[];
+  split: boolean;
   statuses: TransactionStatus[];
   accountIds: string[];
   categoryIds: string[];
@@ -24,13 +19,12 @@ export interface TransactionFilter {
 
   minAmount: number | null;
   maxAmount: number | null;
-  sortField: SortField;
-  sortDirection: SortDirection;
 }
 
 export const emptyFilter = (): TransactionFilter => ({
   query: '',
   types: [],
+  split: false,
   statuses: [],
   accountIds: [],
   categoryIds: [],
@@ -40,8 +34,6 @@ export const emptyFilter = (): TransactionFilter => ({
   custom: { from: null, to: null },
   minAmount: null,
   maxAmount: null,
-  sortField: 'date',
-  sortDirection: 'desc',
 });
 
 export interface SearchableRow extends TransactionRow {
@@ -49,7 +41,12 @@ export interface SearchableRow extends TransactionRow {
   counterAccountId: string | null;
   categoryId: string | null;
   tagNames: string[];
+  tagIds?: string[];
   status?: TransactionStatus;
+  splitGroupId?: string | null;
+  fee?: number | null;
+  feeCurrency?: string | null;
+  feeFxRate?: number | null;
 }
 
 const normalise = (value: string): string =>
@@ -69,7 +66,7 @@ export const matchesQuery = (
 
   const haystack = normalise(
     [
-      row.payeeName,
+      row.itemsLine,
       row.categoryName,
       row.accountName,
       row.note,
@@ -118,29 +115,40 @@ export interface PreparedFilter {
   range: { from: string | null; to: string | null };
 }
 
+const matchesStatus = (
+  row: SearchableRow,
+  filter: TransactionFilter,
+): boolean =>
+  filter.statuses.length === 0 ||
+  (row.status !== undefined && filter.statuses.includes(row.status));
+
+const matchesTags = (row: SearchableRow, filter: TransactionFilter): boolean =>
+  filter.tagIds.length === 0 ||
+  row.tagIds === undefined ||
+  row.tagIds.some((id) => filter.tagIds.includes(id));
+
+const matchesFacets = (
+  row: SearchableRow,
+  filter: TransactionFilter,
+): boolean => {
+  if (filter.types.length > 0 && !filter.types.includes(row.type)) return false;
+  if (filter.split && !row.splitGroupId) return false;
+  if (!matchesStatus(row, filter)) return false;
+  if (!includesAny(filter.accountIds, row.accountId)) return false;
+  if (!includesAny(filter.categoryIds, row.categoryId)) return false;
+  if (!includesAny(filter.counterAccountIds, row.counterAccountId))
+    return false;
+
+  return matchesTags(row, filter);
+};
+
 export const matchesFilter = (
   row: SearchableRow,
   filter: TransactionFilter,
   today = new Date(),
   prepared?: PreparedFilter,
 ): boolean => {
-  if (filter.types.length > 0 && !filter.types.includes(row.type)) return false;
-  if (
-    filter.statuses.length > 0 &&
-    (row.status === undefined || !filter.statuses.includes(row.status))
-  )
-    return false;
-  if (!includesAny(filter.accountIds, row.accountId)) return false;
-  if (!includesAny(filter.categoryIds, row.categoryId)) return false;
-  if (!includesAny(filter.counterAccountIds, row.counterAccountId))
-    return false;
-
-  if (
-    filter.tagIds.length > 0 &&
-    !row.tagNames.some((tag) => filter.tagIds.includes(tag))
-  ) {
-    return false;
-  }
+  if (!matchesFacets(row, filter)) return false;
 
   const range =
     prepared?.range ?? resolvePeriod(filter.period, today, filter.custom);
@@ -154,14 +162,8 @@ export const matchesFilter = (
   return matchesQuery(row, filter.query, prepared?.words);
 };
 
-const compare = (
-  a: SearchableRow,
-  b: SearchableRow,
-  field: SortField,
-): number =>
-  field === 'amount'
-    ? a.amount - b.amount
-    : a.occurredAt.localeCompare(b.occurredAt);
+const newestFirst = (a: SearchableRow, b: SearchableRow): number =>
+  b.occurredAt.localeCompare(a.occurredAt);
 
 export const applyFilter = (
   rows: readonly SearchableRow[],
@@ -174,9 +176,8 @@ export const applyFilter = (
   const matched = rows.filter((row) =>
     matchesFilter(row, filter, today, { words, range }),
   );
-  const direction = filter.sortDirection === 'asc' ? 1 : -1;
 
-  return matched.sort((a, b) => compare(a, b, filter.sortField) * direction);
+  return matched.sort(newestFirst);
 };
 
 export const searchesByName = (filter: TransactionFilter): boolean =>
@@ -184,7 +185,7 @@ export const searchesByName = (filter: TransactionFilter): boolean =>
 
 export const activeFilterCount = (filter: TransactionFilter): number =>
   [
-    filter.types.length > 0,
+    filter.types.length > 0 || filter.split,
     filter.statuses.length > 0,
     filter.accountIds.length > 0,
     filter.categoryIds.length > 0,

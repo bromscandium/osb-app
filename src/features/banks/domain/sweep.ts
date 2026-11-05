@@ -4,12 +4,14 @@ import { draftFirst, DRAFT_FIRST_KEY } from './draft-first';
 import type { RateTable } from '@/features/rates/domain/api';
 import { readCredentials } from './credentials';
 import { syncConnection } from './sync';
+import { logger } from '@/lib/log';
+
+const log = logger('bank');
 
 export interface SweepReport {
   synced: number;
   written: number;
   failed: number;
-  locked: number;
 }
 
 export const anythingToSync = async (): Promise<boolean> =>
@@ -20,7 +22,7 @@ export const sweepConnections = async (
   table: RateTable | null,
   baseCurrency: string,
 ): Promise<SweepReport> => {
-  const report: SweepReport = { synced: 0, written: 0, failed: 0, locked: 0 };
+  const report: SweepReport = { synced: 0, written: 0, failed: 0 };
   const writeAs = draftFirst(await readSetting(DRAFT_FIRST_KEY))
     ? 'draft'
     : 'accepted';
@@ -31,7 +33,10 @@ export const sweepConnections = async (
     const held = await readCredentials(connection.id, connection.providerId);
 
     if (held.kind !== 'open') {
-      if (held.kind === 'locked') report.locked += 1;
+      log.info('sweep.skipped', {
+        provider: connection.providerId,
+        reason: held.kind,
+      });
       continue;
     }
 
@@ -49,10 +54,18 @@ export const sweepConnections = async (
     );
 
     if (!outcome.ok) {
+      log.warn('sweep.failed', {
+        provider: connection.providerId,
+        failure: outcome.failure,
+      });
       report.failed += 1;
       continue;
     }
 
+    log.info('sweep.synced', {
+      provider: connection.providerId,
+      written: outcome.outcome.written,
+    });
     report.synced += 1;
     report.written += outcome.outcome.written;
   }

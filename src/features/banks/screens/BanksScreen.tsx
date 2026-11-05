@@ -1,63 +1,58 @@
 import { useLiveQuery } from '@/lib/db/live';
-import { HelpButton } from '@/features/help/components/HelpButton';
-import { useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
+import { Loader } from '@/components/feedback/Loader';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { Stack } from '@/components/layout/Stack';
-import { Section } from '@/components/rows/Section';
-import { Button } from '@/components/ui/Button';
 import { ConnectionCard } from '@/features/banks/components/ConnectionCard';
-import {
-  connectableNow,
-  institutions,
-} from '@/features/banks/domain/institutions';
 import { NoticeCatcher } from '@/features/notifications/components/NoticeCatcher';
 import { BankLinks } from '@/features/notifications/components/BankLinks';
 import { connectionListQuery } from '@/lib/db/repositories/connections';
 
-const OPEN = institutions.filter(connectableNow);
-
 const BanksScreen = () => {
   const { t } = useTranslation();
-  const router = useRouter();
 
-  const { data: connections } = useLiveQuery(connectionListQuery());
+  const { data: connections, ready } = useLiveQuery(connectionListQuery());
+  const [linksReady, setLinksReady] = useState(false);
+  const [noticesReady, setNoticesReady] = useState(false);
 
-  const connectionFor = (institutionId: string) =>
-    (connections ?? []).find((row) => row.institutionId === institutionId) ??
-    null;
+  const markLinks = useCallback(() => setLinksReady(true), []);
+  const [cardsReady, setCardsReady] = useState<ReadonlySet<string>>(new Set());
+  const markCard = useCallback(
+    (id: string) =>
+      setCardsReady((held) => (held.has(id) ? held : new Set([...held, id]))),
+    [],
+  );
+  const markNotices = useCallback(() => setNoticesReady(true), []);
+
+  const loaded =
+    ready &&
+    linksReady &&
+    noticesReady &&
+    (connections ?? []).every((connection) => cardsReady.has(connection.id));
 
   return (
-    <DrawerScreen
-      scroll
-      title={t('tabs.banks')}
-      action={<HelpButton section="notices" />}
-    >
-      <Stack>
-        {OPEN.map((institution) => {
-          const connection = connectionFor(institution.id);
+    <DrawerScreen scroll={loaded} title={t('tabs.banks')}>
+      {loaded ? null : (
+        <View className="flex-1 items-center justify-center py-10">
+          <Loader />
+        </View>
+      )}
 
-          return connection ? (
-            <ConnectionCard key={connection.id} connection={connection} />
-          ) : (
-            <Section
-              key={institution.id}
-              title={institution.name}
-              hint={t('connections.emptyHint')}
-            >
-              <Button
-                variant="outline"
-                label={t('connections.add')}
-                onPress={() => router.push('/api-keys')}
-              />
-            </Section>
-          );
-        })}
+      <Stack style={loaded ? undefined : { display: 'none' }}>
+        {(connections ?? []).map((connection) => (
+          <ConnectionCard
+            key={connection.id}
+            connection={connection}
+            onReady={markCard}
+          />
+        ))}
 
-        <BankLinks />
+        <BankLinks onReady={markLinks} />
 
-        <NoticeCatcher />
+        <NoticeCatcher onReady={markNotices} />
       </Stack>
     </DrawerScreen>
   );

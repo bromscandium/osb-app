@@ -134,11 +134,9 @@ describe('tab configuration', () => {
     expect(toggleTab(visible, required)).toEqual(visible);
   });
 
-  it('refuses to drop below the minimum', () => {
-    const visible = ['index', 'calendar'];
-
-    expect(canHide('calendar', visible)).toBe(false);
-    expect(toggleTab(visible, 'calendar')).toEqual(visible);
+  it('lets transactions stand alone', () => {
+    expect(canHide('calendar', ['index', 'calendar'])).toBe(true);
+    expect(toggleTab(['index', 'calendar'], 'calendar')).toEqual(['index']);
   });
 
   it('refuses to exceed the maximum', () => {
@@ -174,7 +172,7 @@ const base = searchableRow.params({
   occurredAt: '2026-08-03T10:00:00.000Z',
   accountName: 'Cash',
   categoryName: null,
-  payeeName: null,
+  itemsLine: null,
   accountId: 'a',
   categoryId: null,
 });

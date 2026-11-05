@@ -1,13 +1,6 @@
-import { asc, desc, eq, sql } from 'drizzle-orm';
+import { asc, eq } from 'drizzle-orm';
 
-import {
-  accounts,
-  categories,
-  db,
-  tags,
-  transactionTags,
-  transactions,
-} from '@/lib/db';
+import { db, tags, transactionTags } from '@/lib/db';
 import { newId } from '@/lib/id';
 
 export const tagListQuery = () =>
@@ -18,9 +11,6 @@ export const tagListQuery = () =>
       color: tags.color,
       icon: tags.icon,
       archived: tags.archived,
-      usage: sql<number>`coalesce((
-      select count(*) from transaction_tags tt where tt.tag_id = tags.id
-    ), 0)`,
     })
     .from(tags)
     .orderBy(asc(tags.name));
@@ -54,26 +44,11 @@ export const updateTag = (id: string, values: TagValues): Promise<unknown> =>
     })
     .where(eq(tags.id, id));
 
+export const tagQuery = (id: string) =>
+  db.select().from(tags).where(eq(tags.id, id)).limit(1);
+
 export const deleteTag = (id: string): Promise<unknown> =>
   db.delete(tags).where(eq(tags.id, id));
-
-export const transactionsForTagQuery = (tagId: string) =>
-  db
-    .select({
-      id: transactions.id,
-      amount: transactions.amount,
-      currency: transactions.currency,
-      occurredAt: transactions.occurredAt,
-      note: transactions.note,
-      accountName: accounts.name,
-      categoryName: categories.name,
-    })
-    .from(transactionTags)
-    .innerJoin(transactions, eq(transactions.id, transactionTags.transactionId))
-    .leftJoin(accounts, eq(transactions.accountId, accounts.id))
-    .leftJoin(categories, eq(transactions.categoryId, categories.id))
-    .where(eq(transactionTags.tagId, tagId))
-    .orderBy(desc(transactions.occurredAt));
 
 export const tagIdsForTransaction = async (
   transactionId: string,

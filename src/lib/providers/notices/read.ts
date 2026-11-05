@@ -402,6 +402,24 @@ const merchantIn = (text: string): string | null => {
 const inBrackets = (text: string, money: Money): boolean =>
   text.slice(Math.max(0, money.at - 2), money.at + 1).includes('(');
 
+const leadIn = (spent: readonly Money[]): Money | undefined => {
+  const at = spent.findIndex((one) => one.currency !== null);
+  return spent[at === -1 ? 0 : at];
+};
+
+const accountIn = (
+  body: string,
+  spent: readonly Money[],
+  first: Money,
+): Pick<Reading, 'accountAmount' | 'accountCurrency'> => {
+  const second = spent[spent.indexOf(first) + 1];
+  const account = second && inBrackets(body, second) ? second : null;
+  return {
+    accountAmount: account?.amount ?? null,
+    accountCurrency: account?.currency ?? null,
+  };
+};
+
 export const readNotice = (
   title: string,
   text: string,
@@ -415,23 +433,18 @@ export const readNotice = (
   const body = tailless.replace(CLOCK, ' ').replace(DATE, ' ');
 
   const spent = moneyIn(body);
-  const at = spent.findIndex((one) => one.currency !== null);
-  const first = spent[at === -1 ? 0 : at];
+  const first = leadIn(spent);
   if (!first) return null;
 
   const direction = directionOf(body, first.sign);
   const told = tailless.length !== carded.length;
   if (direction === null && card === null && !told) return null;
 
-  const second = spent[spent.indexOf(first) + 1];
-  const account = second && inBrackets(body, second) ? second : null;
-
   return {
     direction: direction ?? 'expense',
     amount: first.amount,
     currency: first.currency ?? fallbackCurrency,
-    accountAmount: account?.amount ?? null,
-    accountCurrency: account?.currency ?? null,
+    ...accountIn(body, spent, first),
     merchant: merchantIn(text) ?? merchantIn(title),
     card,
   };

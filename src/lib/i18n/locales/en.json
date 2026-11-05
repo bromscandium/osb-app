@@ -14,6 +14,7 @@
     "retry": "Try again",
     "tagline": "Open source budget app",
     "confirm": "Confirm",
+    "areYouSure": "Are you sure you want to do this?",
     "close": "Close",
     "none": "None",
     "all": "All",
@@ -27,7 +28,6 @@
     "now": "Now",
     "archive": "Archive",
     "notImplemented": "Not built yet",
-    "viewTransactions": "View its transactions",
     "selectAll": "Select all",
     "showAll": "Show all",
     "clear": "Clear"
@@ -66,6 +66,8 @@
     "selectAccount": "Select an account",
     "selectCategory": "Select a category",
     "counterAccount": "To account",
+    "balanceBefore": "Balance before",
+    "balanceAfter": "Balance after",
     "notFound": "This transaction no longer exists",
     "errors": {
       "amount": "Enter an amount greater than zero.",
@@ -79,15 +81,6 @@
     "currency": "Currency",
     "search": "Search transactions",
     "filters": "Filters",
-    "sort": "Sort",
-    "sortBy": {
-      "date": "Date",
-      "amount": "Amount"
-    },
-    "sortDirection": {
-      "asc": "Ascending",
-      "desc": "Descending"
-    },
     "reset": "Reset",
     "apply": "Apply",
     "noMatches": "Nothing matches",
@@ -111,16 +104,16 @@
     "minAmount": "From",
     "maxAmount": "To",
     "split": "Split",
+    "splitKind": "Split",
     "splitHint": "Divide one payment between several categories.",
     "splitEnable": "Split this transaction",
     "splitAdd": "Add a part",
     "splitPart": "Part {{index}}",
-    "splitRemaining": "{{amount}} left to assign",
     "splitRunning": "Running total",
+    "splitRemaining": "{{amount}} left to assign",
     "filterTransfers": "Transferred to",
     "time": "Time",
     "tags": "Tags",
-    "tagsPlaceholder": "No tags",
     "created": "Transaction added",
     "updated": "Transaction updated",
     "deleted": "Transaction deleted",
@@ -130,7 +123,6 @@
     "currencyChanged": "Currency is now {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "swapRate": "Swap the direction",
-    "attachments": "Receipts",
     "addPhoto": "Add a photo",
     "removePhoto": "Remove the photo",
     "noPhotoAccess": "No access to the gallery",
@@ -138,7 +130,6 @@
     "receivedHint": "How much landed on the other account — the rate follows from that.",
     "duplicate": "Duplicate",
     "duplicated": "Copy created",
-    "chosenCount": "Chosen: {{count}}",
     "duplicateMark": "[DUPLICATE]",
     "view": "Transaction",
     "status": "Status",
@@ -154,7 +145,9 @@
       "ai": "Assistant",
       "import": "Import",
       "provider": "Bank sync",
-      "recurring": "Schedule"
+      "recurring": "Schedule",
+      "receipt": "Receipt",
+      "notice": "Notification"
     },
     "connection": "Bank",
     "recurrence": "Repeats",
@@ -163,25 +156,32 @@
     "settings": "Transactions",
     "addingTitle": "Adding",
     "suggestItems": "Suggest items",
-    "fillsTitle": "What is filled in",
-    "more": "More",
+    "fillsTitle": "When an item is picked, fill in",
     "splitEven": "Even",
     "fromLast": "Start from the last transaction",
-    "assistantTitle": "Assistant",
     "assistantButton": "Assistant button on a transaction",
     "assistantVoiceFirst": "Start listening straight away",
     "assistantAutoSave": "Save the assistant’s changes without asking",
-    "bankDraftFirst": "Save as draft",
+    "bankDraftFirst": "From connected banks — as drafts",
     "useAssistant": "Use assistant",
     "deleteChosen_one": "Delete {{count}} transaction?",
     "deleteChosen_other": "Delete {{count}} transactions?",
     "splitParts_one": "{{count}} part",
     "splitParts_other": "{{count}} parts",
-    "leaveTitle": "Keep what you started?",
-    "leaveHint": "You have not saved this yet.",
-    "leaveDraft": "Save as draft",
     "acceptChosen": "Accept",
-    "acceptedChosen": "Drafts accepted"
+    "acceptedChosen": "Drafts accepted",
+    "separateItems": "Add items one by one",
+    "addItem": "Add an item",
+    "itemsTitle": "Items",
+    "position": "Item",
+    "incomingTitle": "Incoming transactions",
+    "receiptButton": "Scan a receipt",
+    "receiptAsk": "Read this receipt.",
+    "receiptUnread": "Could not read the receipt",
+    "receiptShoot": "Take a photo",
+    "receiptPick": "Choose a photo",
+    "itemsTotal": "Items total",
+    "fee": "Fee"
   },
   "accounts": {
     "title": "Accounts",
@@ -264,6 +264,8 @@
     "empty": "Nothing to report yet",
     "emptyHint": "Reports appear once you have transactions.",
     "spendingByCategory": "Spending by category",
+    "spendingByItem": "Spending by item",
+    "spendingByList": "Spending by list",
     "cashFlow": "Cash flow",
     "netWorthOverTime": "Net worth over time",
     "spentThisPeriod": "Spent this period",
@@ -282,9 +284,10 @@
     "step": "Step",
     "tabOverview": "Overview",
     "tabCategories": "Categories",
+    "tabItems": "Items",
+    "tabLists": "Lists",
     "tabFlow": "Flow",
     "tabWorth": "Worth",
-    "allCategories": "All categories →",
     "period": "Period",
     "from": "From",
     "to": "To",
@@ -297,7 +300,13 @@
     "spanYear": "Year",
     "spanCustom": "Chosen",
     "previousPeriod": "Previous period",
-    "nextPeriod": "Next period"
+    "nextPeriod": "Next period",
+    "timesBought_one": "bought {{count}} time",
+    "timesBought_other": "bought {{count}} times",
+    "tabFees": "Fees",
+    "feesTotal": "Fees this period",
+    "feesByAccount": "By account",
+    "feesByType": "By type"
   },
   "categories": {
     "empty": "No categories yet",
@@ -324,9 +333,6 @@
     "topLevel": "Top level",
     "inside": "In {{parent}}",
     "levelHint": "Adds a level {{level}} category",
-    "childCount_one": "{{count}} inside",
-    "childCount_other": "{{count}} inside",
-    "level": "Level {{level}}",
     "deleteHint": "The category goes for good; its transactions stay, without one."
   },
   "tags": {
@@ -338,14 +344,11 @@
     "errors": {
       "name": "A tag needs a name."
     },
-    "linked": "Linked transactions",
-    "noLinked": "Nothing tagged with this yet.",
     "usage_one": "{{count}} transaction",
     "usage_other": "{{count}} transactions"
   },
   "backup": {
     "empty": "No backups yet",
-    "emptyHint": "A backup is a plain SQLite database saved as an .osb file.",
     "now": "Back up now",
     "created": "Backup created",
     "deleted": "Backup deleted",
@@ -364,21 +367,17 @@
     "rhythmTitle": "Automatic copy",
     "rhythmOn": "Make a copy automatically",
     "unit": {
-      "hour": "Hours",
-      "day": "Days",
-      "week": "Weeks"
-    },
-    "rhythmSealed": "Automatic copies are sealed with the backup password once you have set one. Without a password they are written in the clear.",
-    "rhythmUnsealed": "No backup password is set, so an automatic copy is written in the clear inside app storage.",
-    "everyHour": "Every, hours",
-    "everyDay": "Every, days",
-    "everyWeek": "Every, weeks"
+      "hour": "Hour",
+      "day": "Day",
+      "week": "Week"
+    }
   },
   "importExport": {
     "empty": "Nothing imported yet",
     "emptyHint": "JSON keeps everything; CSV opens anywhere but loses relations."
   },
   "connections": {
+    "connected": "Connected",
     "empty": "No bank connections",
     "emptyHint": "Connect a bank that offers an API to sync transactions automatically.",
     "banksTitle": "Bank connections",
@@ -397,7 +396,6 @@
     "institutionsHint": "What each one can do is decided by the institution, not by OSB.",
     "add": "Connect",
     "connecting": "Connecting…",
-    "connected": "Connected",
     "disconnect": "Disconnect",
     "disconnectHint": "The accounts stay, along with everything already recorded. Only the link goes.",
     "lastSynced": "Last synced {{when}}",
@@ -421,10 +419,7 @@
     "loadAccounts": "Load accounts",
     "banksTab": "Banks",
     "cryptosTab": "Cryptos",
-    "draftFirst": "Save as draft",
-    "wroteTitle": "New from the bank",
-    "wroteBody_one": "{{count}} operation is waiting",
-    "wroteBody_other": "{{count}} operations are waiting"
+    "draftFirst": "Save as draft"
   },
   "appearance": {
     "empty": "Follows the system theme",
@@ -467,7 +462,6 @@
       "muted": "Muted"
     },
     "colorVision": "Colour vision",
-    "colorVisionHint": "Replaces the income, expense and transfer colours with a palette that stays distinguishable.",
     "colorVisions": {
       "default": "Default",
       "deuteranopia": "Deuteranopia (green-weak)",
@@ -476,32 +470,18 @@
       "achromatopsia": "Achromatopsia"
     },
     "surface": "Surface",
-    "surfaceHint": "Tinted follows the accent hue. Monochrome uses black and grey, with colour kept only for amounts and controls.",
     "surfaces": {
       "tinted": "Tinted",
       "monochrome": "Monochrome"
     },
     "customHue": "Custom colour",
-    "customHueHint": "Pick any hue from the wheel.",
     "preview2": "Preview",
-    "tabs": "Bottom tabs",
-    "tabsHint": "Choose which tabs appear and in what order. Hidden ones stay reachable from the menu.",
-    "moveUp": "Move earlier",
-    "moveDown": "Move later",
+    "tabs": "Tabs",
+    "showIsland": "Show the bottom bar",
     "openPreview": "Open preview",
-    "themeHint": "How the app follows light and dark.",
-    "accentHint": "The colour used for highlights and actions.",
-    "saturationHint": "How strong colours appear throughout the app.",
-    "textSizeHint": "The size of every label and amount.",
-    "previewHint": "See the current theme applied to real components.",
     "baseCurrency": "Base currency",
     "baseCurrencyHint": "Totals and reports are shown in this currency.",
-    "drawer": "Menu",
-    "drawerHint": "How the side menu behaves when you open a page.",
-    "keepDrawerOpen": "Keep the menu open",
-    "keepDrawerOpenHint": "The page changes behind it instead of the menu closing.",
     "appIcon": "App icon",
-    "appIconHint": "A launcher icon is fixed when the app is built, so it cannot follow the accent.",
     "icons": {
       "default": "Black and white",
       "inverted": "White and black",
@@ -523,7 +503,6 @@
       "redFillLight": "White on red"
     },
     "clock": "Time",
-    "clockHint": "How times are shown, and which zone they are shown in.",
     "clocks": {
       "system": "System",
       "h12": "12-hour",
@@ -540,11 +519,13 @@
       "long": "Written out"
     },
     "moneyColors": "Amount colours",
-    "moneyColorsHint": "Income, expenses and transfers. Leave any of them on the palette's own colour.",
     "moneyColorDefault": "Palette colour",
     "lightDay": "Daylight",
     "lightFrom": "From",
-    "lightTo": "Until"
+    "lightTo": "Until",
+    "reorder": "Drag to reorder",
+    "startNode": "First screen",
+    "reportPanels": "Report panels"
   },
   "ai": {
     "view": {
@@ -552,11 +533,9 @@
       "chat": "Chat"
     },
     "vendor": "Who answers",
-    "vendorHint": "Your key, your account, your bill. Nothing is sent until you press a button.",
     "model": "Model",
     "modelHint": "A smaller model is cheaper and usually enough for one sentence.",
     "needsKey": "No key for this one",
-    "needsKeyHint": "Add the key for the chosen provider and this starts working.",
     "noVendor": "Choose who answers first",
     "entryPlaceholder": "coffee 45 at the corner place yesterday",
     "thinking": "Thinking…",
@@ -635,28 +614,16 @@
     "locked": "OSB is locked",
     "enterSecret": "PIN or password",
     "wrongSecret": "That is not right.",
-    "unlock": "Unlock",
     "unlockReason": "Unlock OSB",
     "removeTitle": "Remove the lock",
-    "removeHint": "Enter your PIN or password. Biometrics are not accepted here.",
+    "removeHint": "Enter your PIN or password, or confirm with your fingerprint.",
     "remove": "Remove",
     "lockedOut": "Too many attempts. Try again in {{seconds}}s.",
     "widgets": "Widgets",
     "widgetLock": "Lock widgets",
     "widgetLockHint": "The quick-add widget opens the lock screen first instead of going straight to a new transaction.",
     "widgetLockNeedsLock": "Set an app lock first.",
-    "keyVault": "Key encryption",
-    "keyVaultHint": "Your password locks the API keys. When the window ends it is needed again.",
-    "keysUnlocked": "Open for {{hours}} h",
-    "keysLocked": "Locked",
-    "unlockKeys": "Unlock",
-    "lockKeys": "Lock now",
-    "wipeKeys": "Erase the keys",
-    "wipeKeysHint": "No password is asked, deliberately. If the phone is gone, burning must be quick.",
-    "wipeKeysConfirm": "Erase every API key?",
     "keyWindow": "Ask for the password every",
-    "reminderTitle": "OSB: the keys lock soon",
-    "reminderBody": "Enter the password so syncing does not stop.",
     "screenshots": "Screenshots",
     "allowScreenshots": "Allow screenshots",
     "allowScreenshotsHint": "On with a lock set, the app hides itself from screenshots and the recent apps list. Turn this on to allow them anyway.",
@@ -664,19 +631,21 @@
     "slowHint": "This takes a few seconds on purpose: the password is stretched with scrypt so guessing it is slow for anyone else too.",
     "erase": "Erase",
     "backupSealing": "Sealed backups",
-    "backupSealingHint": "Ask for a password whenever a copy is made. Without it the copy lies open.",
     "checking": "Checking…",
     "secretSaved": "App lock is on",
-    "autoUnlock": "Unlock as soon as the PIN is complete",
-    "autoUnlockHint": "Without it, the PIN is checked when you press Log in.",
-    "logIn": "Log in",
-    "pinPrompt": "Enter your PIN to get in",
     "lockAfterTitle": "Lock after",
     "lockAtOnce": "At once",
     "lockAfterHalfMinute": "30 seconds",
     "lockAfterMinute": "1 minute",
     "lockAfterFiveMinutes": "5 minutes",
-    "lockAfterQuarterHour": "15 minutes"
+    "lockAfterQuarterHour": "15 minutes",
+    "changeReason": "Confirm to change the code",
+    "removeReason": "Confirm to remove the lock",
+    "lockRemoved": "The lock is off",
+    "rules": {
+      "digits": "Digits only",
+      "anything": "Any characters"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -696,13 +665,13 @@
     "ai": "Assistant",
     "about": "About",
     "version": "Version",
+    "build": "Build",
     "faq": "FAQ",
-    "payees": "Items",
+    "items": "Items",
     "recurring": "Recurring",
     "cloud": "Cloud",
     "translationNotice": "These translations were made with the help of AI. If you spot a mistake, please write to us.",
-    "apiKeys": "API keys",
-    "apiKeysHint": "Every key the app can use lives here, in the device keystore. None ships with the app.",
+    "apiKeys": "Connections",
     "help": "Help"
   },
   "about": {
@@ -712,26 +681,20 @@
     "source": "Source code",
     "sourceHint": "Every line is public. Read it, build it, or send a change.",
     "openRepository": "Open the repository",
-    "openProfile": "Open the author profile",
-    "licence": "Licence",
-    "licenceHint": "Released under the MIT licence.",
+    "openProfile": "Author profile",
     "madeBy": "Made by {{author}}",
     "madeByPrefix": "Made by ",
     "openSite": "Portfolio",
     "contact": "Contact",
     "writeToAuthor": "Write to the author",
     "donate": "Support the work",
-    "donateHint": "OSB is free, has no adverts and sends nothing anywhere. If it is useful, this is how to say so.",
-    "donateLocal": "About {{local}} where you are",
-    "donateTypeIn": "Type the amount on their page",
-    "donateCharged": "You are charged in {{currency}}. The local figure is only there so you know roughly what it is worth.",
-    "donateHow": "How much",
-    "donateWhere": "Where",
-    "donateWhy": "Why there is a page for this",
-    "donateWhyHint": "OSB has no adverts, no subscription and no server to keep running. It costs a Play Console fee and the evenings that go into it. Nothing in the app is withheld from anyone who does not pay.",
-    "donateNone": "No destination is set up yet.",
-    "donateCoffeeHint": "Card or PayPal. The amount is typed on their page.",
-    "donateMonobaseHint": "База by monobank. Pay by card, Google Pay or Apple Pay."
+    "donateHint": "OSB is free and sends nothing anywhere. The useful way to support it is to open an issue on GitHub — an idea, a bug, a fix. I read them.",
+    "openIssues": "Open issues on GitHub",
+    "diagnostics": "Diagnostics",
+    "diagnosticsEmail": "Send by email",
+    "diagnosticsSave": "Save to a folder",
+    "diagnosticsSubject": "OSB diagnostics {{version}}",
+    "diagnosticsFailed": "Diagnostics could not be exported."
   },
   "data": {
     "importTitle": "Import",
@@ -739,11 +702,8 @@
     "importBluecoins": "Import a Bluecoins backup",
     "importBluecoinsHint": "Reads a .fydb file and adds its accounts, categories and transactions.",
     "exportBackup": "Backup (.osb)",
-    "exportBackupHint": "A complete copy. Technically a SQLite database.",
     "exportJson": "Export JSON",
-    "exportJsonHint": "Lossless, and the format to target when writing a converter.",
     "exportCsv": "Export CSV",
-    "exportCsvHint": "Opens anywhere, but drops tags, attachments and relations.",
     "working": "Working…",
     "imported": "Imported {{transactions}} transactions, {{accounts}} accounts, {{categories}} categories.",
     "importFailed": "That file could not be read as a supported backup.",
@@ -752,10 +712,8 @@
     "restore": "Restore from a backup",
     "restoreHint": "Replaces everything currently in the app with the contents of an .osb backup. Nothing is merged.",
     "restoreRestart": "Restored. Close and reopen the app to see it.",
+    "photosRestored": "Photos restored",
     "exportHint": "Take your data out in whichever shape you need.",
-    "exportWarning": "An export is a plain, unencrypted copy of everything. Keep it somewhere you trust.",
-    "eraseTitle": "Erase everything",
-    "eraseHint": "Deletes every account, transaction, category and setting on this device. There is no undo — export first if you might want it back.",
     "erase": "Erase all data",
     "eraseConfirm": "Erase everything?",
     "eraseConfirmHint": "This cannot be undone.",
@@ -772,28 +730,24 @@
     "title": "Data",
     "view": {
       "backups": "Backups",
-      "transfer": "Import and export",
-      "cloud": "Cloud"
+      "transfer": "Import and export"
     },
-    "folderTitle": "Folder for copies",
     "folderChosen": "Written to “{{name}}”",
-    "folderChoose": "Choose a folder",
-    "folderChange": "Change folder",
+    "folderChoose": "Choose a folder for copies",
+    "folderChange": "Change the folder for copies",
     "folderForget": "Forget the folder",
     "folderRefused": "The folder refused: {{why}}",
     "passwordTitle": "Backup password",
-    "passwordHint": "One password for every copy. It is asked once, then copies seal themselves with it.",
     "passwordSet": "Password saved",
-    "passwordMissing": "No backup password set",
     "passwordChange": "Change the backup password",
-    "passwordForget": "Forget the backup password",
     "mapTitle": "What comes in",
     "mapAccounts": "Accounts in the file",
     "mapNew": "New",
     "mapSkip": "Skip",
     "mapChoose": "Where to",
     "mapStart": "Import",
-    "mapExisting": "Existing"
+    "mapExisting": "Existing",
+    "folderNoChoice": "No folder was chosen."
   },
   "calendar": {
     "title": "Calendar",
@@ -812,7 +766,6 @@
   },
   "currency": {
     "title": "Currency",
-    "current": "Current currency",
     "noRates": "No rates yet. Update them to see conversions.",
     "kinds": {
       "fiat": "Currencies",
@@ -820,14 +773,11 @@
       "metal": "Metals"
     },
     "noMetals": "Add a key to see metal prices.",
+    "rateUpdates": "Rate updates",
     "modes": {
       "manual": "By hand",
       "daily": "Daily",
       "launch": "On opening"
-    },
-    "directions": {
-      "fromBase": "Per 1 {{code}}",
-      "toBase": "In {{code}}"
     }
   },
   "errors": {
@@ -879,6 +829,11 @@
         "summary": "A key and a secret, signed on the phone, read-only.",
         "body": "Binance gives an individual an API key and a secret. Both are needed: the key names the account, the secret signs the request.\n\n---\n\n## Read-only, and check it twice\n\nWhen creating the key, enable reading and nothing else. No trading, no withdrawals. The app never asks for those permissions and never calls anything that would use them — but the key is yours, and its permissions are set on Binance's side, not here.\n\n## What the phone does with the secret\n\nEvery request is signed with HMAC-SHA256, computed on the phone. The secret is never sent anywhere: what travels is the signature, and it is only valid for that one request within a short window.\n\n## What comes back\n\nBalances per asset, and the movements behind them in windows of up to 90 days.\n\n> Prices are not fetched. A holding is recorded in the asset it is held in; what it is worth today is a different question from what this app answers."
       },
+      "background": {
+        "title": "Syncing in the background",
+        "summary": "Connected banks are read while the app is closed.",
+        "body": "A connected bank does not wait for you to open the app. A background job reads it on its own, and pulling the transaction list down does the same on demand.\n\n---\n\n## When it runs\n\nAndroid decides. The app asks to be woken no more often than every fifteen minutes, and the system picks the moment from there, which may be much later. The job is registered only while it has something to do: an enabled connection, an automatic copy, a recurring payment that posts itself.\n\n## What one run does\n\n1. Each enabled connection is asked for what happened since its last successful sync, going back at most thirty-one days.\n2. New rows are written as drafts, unless **From connected banks — as drafts** is turned off in **Settings › Transactions › Incoming transactions**.\n3. A row the bank already sent is recognised by its identifier and not written twice.\n\nA connection added just now starts from that moment; it does not bring in the past.\n\n## When it fails\n\nA bank that refuses, cannot be reached or asks for a pause is skipped, and the other connections carry on. Nothing from it is written, and its last sync stays where it was, so the next run asks for the same stretch again and nothing is lost in between. The reason goes into the diagnostics log.\n\n> The same job makes automatic copies, posts recurring payments and refreshes rates. Each of those runs on its own setting."
+      },
       "becomes": {
         "title": "What a notification becomes",
         "summary": "Text on the phone, parsed on the phone, then dropped.",
@@ -901,10 +856,30 @@
         "summary": "What left and what arrived, and the rate between them.",
         "body": "A transfer moves money between two of your own accounts. It is not income and it is not an expense, and no report counts it as either.\n\n---\n\n## Two figures, not one\n\nWhen both accounts hold the same currency, one figure is enough. When they do not, the app asks for two:\n\n1. What left the first account.\n2. What arrived in the second.\n\nThe rate is whatever those two figures say it was — the real rate of that transfer, fees included, not the rate a table would have quoted.\n\n## Why it is not calculated for you\n\nBecause your bank did not use the market rate. It used its own, took a fee, and rounded. If the app filled the second figure from a rate table, the receiving account would be wrong by that difference for ever.\n\n## Buying currency\n\nAn exchange is a transfer between two accounts in different currencies. Nothing else is needed: the amount that left, the amount that arrived, and the two accounts.\n\n> A transfer between accounts of different owners is not a transfer — it is an expense on one side. Transfers are for money that is still yours."
       },
+      "fees": {
+        "title": "Fees on a transaction",
+        "summary": "What the bank kept on top, written beside the sum.",
+        "body": "A card abroad, a transfer between banks, a withdrawal from an exchange — the bank often keeps something on top of the amount itself. That is a fee, and a transaction carries it beside its sum.\n\n---\n\n## Writing one\n\nOpen **Additional** on the form and fill in **Fee**. It has a currency of its own, the account's currency until you choose another. Left empty, the transaction has no fee.\n\n## What it changes\n\n- The account's balance. The fee leaves the account together with the sum.\n- Nothing else. The sum stays what you typed, and a budget does not count the fee against its category.\n\n## Where it shows\n\nOpen a transaction and the fee sits in its details. A connected monobank account reports the bank's commission, so those transactions arrive with the fee already written.\n\n## The Fees report\n\nReports has a panel of its own for fees: the total charged in the period, then the same total by account and by type of transaction. Tap an account to see the transactions behind it.\n\n---\n\n> A fee in another currency is converted at the rate held on the transaction, like everything else, so last month's figure does not move with today's rates."
+      },
       "names": {
-        "title": "Item, payee, category, tag",
-        "summary": "Four fields that answer four different questions.",
-        "body": "Four fields describe a transaction, and each answers a different question.\n\n---\n\n## Item — what you bought\n\nFree text, one line. *Coffee. Tram ticket. New tyres.* Type an item you have written before and the app fills in the rest of the transaction from the last time.\n\n## Payee — who was paid\n\nThe shop, the person, the service. Payees are a list of their own: the same name is one payee, whatever it was written next to.\n\n## Category — which pocket it came from\n\nThe one field reports are built on. Categories nest as deep as you like: *Food › Groceries › Market.* A category is either an expense or an income category, never both.\n\n## Tag — anything else worth finding later\n\nA holiday, a project, a person you split costs with. A transaction carries as many tags as you want; a filter finds them.\n\n---\n\n> Only the category is asked for. The rest are there when they earn their place, and empty when they do not."
+        "title": "What describes a transaction",
+        "summary": "A sum, a category, an account — and a list of what you bought.",
+        "body": "Four things describe a transaction, and each answers a different question.\n\n---\n\n## The sum — how much left or arrived\n\nThe only field that is always required. Expenses are negative, income positive; the app writes the sign for you from the type you chose.\n\n## The category — which pocket it came from\n\nThe field the reports lean on. Categories nest as deep as you like: *Food › Groceries › Market.* A category belongs either to spending or to earning, never both.\n\n## The account — where the money sat\n\nThe card, the cash, the deposit. A transfer names two of them and counts as neither spending nor earning.\n\n## The list — what you actually bought\n\nOne line per position: *coffee, bread, new tyres.* Each may carry its own price. The list is what the Items and Lists reports are built from.\n\n---\n\n> Tags sit beside all four, for what a category cannot answer: a holiday, a renovation, a person you share costs with."
+      },
+      "items": {
+        "title": "Positions and their prices",
+        "summary": "A transaction carries a list, and each line may carry a price.",
+        "body": "A purchase is rarely one thing, so a transaction holds a list rather than a name.\n\n---\n\n## Writing the list\n\nType a position and press **Add an item**, or simply type a comma — both settle the line and open the next one. Every line can be edited afterwards, and the cross removes it.\n\nIf you would rather write one line and be done, turn off **Add items one by one** in **Settings › Transactions › Items**, and the field goes back to plain text.\n\n## The price beside a position\n\nThe narrow field next to a position is what that line cost. It is optional and it changes nothing: the sum of the transaction stays what you typed. It exists so a receipt can be kept in full, and so the Items report can say what a coffee really costs.\n\nWhen a transaction holds a single position, that position simply owns the whole sum. When it holds several, the card above the list shows how much of the total the written prices account for.\n\n## The catalogue\n\n**Settings › Organisation › Items** lists every position you have ever written, how often each was bought, and lets you give one a usual price and a usual category.\n\n---\n\n> Positions are matched without regard to case: *Coffee*, *coffee* and *COFFEE* are one position, kept under the spelling you first used."
+      },
+      "receipts": {
+        "title": "Reading a receipt",
+        "summary": "Photograph it, and the sum, the currency and every line are filled in.",
+        "body": "A receipt already holds everything a transaction needs, so the app can read it instead of you.\n\n---\n\n## How it goes\n\nOpen **Add a photo** and turn on **Scan a receipt** at the top: the photo you then add, from the camera or the gallery, is read by the model, which fills in the sum, the currency, and each line with the price paid for it. The switch is off each time the sheet opens, and with it off the photo is only attached.\n\nEither way the photo stays with the transaction as an attachment, so the paper can be thrown away.\n\n## On a transaction that already exists\n\nScanning inside an open transaction only adds positions. Nothing that was already there is removed, the sum and the currency are left alone, and a transaction that came from a bank stays a bank transaction. The positions that arrived from the receipt are outlined in the app colour, so you can see what the scan brought.\n\n## The photos and your backups\n\nEvery backup the app makes carries the receipt photos with it, as `photos.zip` beside the ledger, and restoring that backup brings them back. A `photos.zip` on its own can be brought back with **Restore from a backup** on the Backups screen: the photos return and the ledger is left as it is.\n\n## What it needs\n\nA key for a model that can see. Any of the three vendors will do; set it up in **Settings › Assistant**. Without a key the button says so and does nothing else.\n\n---\n\n> The picture is sent to the model you chose and to nobody else. What comes back is a draft: check it before you save."
+      },
+      "sources": {
+        "title": "Where a record came from",
+        "summary": "Every transaction remembers who wrote it.",
+        "body": "A record made by hand and a record made by a bank are not worth the same trust, so each one carries its origin.\n\n---\n\n## The origins\n\n- **By hand** — you typed it.\n- **Voice** — dictated to the widget or the assistant.\n- **Assistant** — the assistant proposed it and you accepted.\n- **Receipt** — read from a photograph of a receipt.\n- **Notification** — built from a bank notification your phone received.\n- **Bank sync** — pulled from a bank you connected.\n- **Import** — brought in from another app.\n- **Schedule** — created by a recurring rule.\n\n## Where it shows\n\nOpen a transaction and the origin sits in the list of details. A record pulled from a connected bank shows the name of that connection there instead, with the moment it arrived. The origin never changes afterwards: editing a bank record, or scanning a receipt into it, leaves it as it was.\n\n---\n\n> A record from a connected bank arrives as a draft unless **From connected banks — as drafts** is turned off in **Settings › Transactions › Incoming transactions**. A draft is yours to accept, edit or throw away, and it stays out of the reports until you do."
       }
     },
     "accounts": {
@@ -942,6 +917,11 @@
       }
     },
     "data": {
+      "backups": {
+        "title": "Managing backups",
+        "summary": "Where copies live, how many are kept, and how one comes back.",
+        "body": "A backup is the one part of the app meant to outlive the phone, so it is worth knowing where it is.\n\n---\n\n## Where they live\n\nEvery backup is a folder in the app's own storage: the ledger, and the receipt photos beside it. Uninstalling the app removes that storage, and the backups with it.\n\nThe newest twenty are kept. Making a twenty-first removes the oldest.\n\n## A folder of your own\n\nPress **Choose a folder for copies** under the list, and every new backup is also written there. That folder is outside the app, so its copies survive an uninstall. **Forget the folder** stops it.\n\n## On a schedule\n\nUnder **Import and export**, **Automatic copy** makes one every so many hours, days or weeks. Android runs it in the background when it chooses, so the exact moment drifts.\n\n## Bringing one back\n\n- **Restore from this**, beside a backup in the list, replaces everything in the app with it, photos included.\n- **Restore from a backup**, under the list, takes a file from anywhere: a `.osb` ledger, a `photos.zip` of receipts, or either of them sealed as `.enc`. A ledger replaces everything; a photo archive only puts the photos back.\n\n## Erasing everything\n\n**Erase all data**, at the end of **Import and export**, empties the ledger and clears the app lock and the keys you saved.\n\n> Restoring and erasing cannot be undone, and both ask before they start."
+      },
       "import": {
         "title": "Bringing another app's data in",
         "summary": "A Bluecoins backup, mapped by you before anything is written.",
@@ -950,41 +930,29 @@
       "formats": {
         "title": "What each format carries",
         "summary": "Three ways out, and what survives each of them.",
-        "body": "The app writes three kinds of file, and they are good for three different things.\n\n---\n\n## .osb — the whole ledger\n\nA plain SQLite database with a name of its own. Everything is in it: accounts, categories, budgets, rules, attachments and every transaction. This is what a backup is, and this is what restores an app to exactly where it was.\n\nThe extension exists so the phone does not open it with something else. There is nothing proprietary about the contents.\n\n## JSON — the ledger as text\n\nEvery entity in a readable structure, for moving into another tool or writing a converter. It carries the data, not the app: settings, attachments and the layout of your screens are not in it.\n\n## CSV — a table of transactions\n\nOne row per transaction, for a spreadsheet. Date, type, amount, currency, account, category, payee, note. Accounts and categories are names in it, not links, so a CSV is a report rather than a backup.\n\n---\n\n> Restoring a `.osb` replaces what is on the phone. Importing a JSON adds to it."
+        "body": "The app writes three kinds of file, and they are good for three different things.\n\n---\n\n## .osb — the whole ledger\n\nA plain SQLite database with a name of its own. Accounts, categories, budgets, rules and every transaction are in it, and restoring it puts the app back exactly where it was.\n\nA backup the app makes is a folder of two files: `ledger.osb`, which is this database, and `photos.zip`, the receipt photos attached to your transactions. **Backup (.osb)** under Export saves the ledger alone, without the photos.\n\nThe extension exists so the phone does not open it with something else. There is nothing proprietary about the contents.\n\n## JSON — the ledger as text\n\nEvery entity in a readable structure, for moving into another tool or writing a converter. It carries the data, not the app: settings, attachments and the layout of your screens are not in it. The app writes JSON but does not read it back.\n\n## CSV — a table of transactions\n\nOne row per transaction, for a spreadsheet. Date, type, amount, currency, account, category, items, note and fee. Accounts and categories are names in it, not links, so a CSV is a report rather than a backup.\n\n---\n\n> Restoring a `.osb` replaces what is on the phone. Nothing is merged."
       },
       "sealed": {
         "title": "Sealed backups",
         "summary": "A copy that is useless to whoever finds it.",
-        "body": "A backup is a complete copy of everything you have ever recorded. On a phone, in a cloud folder, in a chat with yourself — it is a file, and files travel.\n\n---\n\n## What sealing does\n\nThe copy is encrypted before it leaves the app, with a password you choose. Without that password the file is bytes. With it, the app reads it back exactly as it was.\n\n## Its own password\n\nThe backup password is not the app's PIN. The PIN guards a phone in your pocket, six digits are enough for that, and it can be changed the moment you suspect it. A file in a cloud can be copied and attacked for as long as somebody likes, and it needs a real password.\n\n## What to do with it\n\nWrite it down somewhere that is not the phone. There is no recovery: the app cannot open a sealed copy without the password, and neither can anyone else. That is the entire point.\n\n> Automatic copies can be sealed too. Set the password once, and every copy the app makes afterwards is sealed with it."
-      }
-    },
-    "cloud": {
-      "what": {
-        "title": "What is uploaded",
-        "summary": "One file, when you ask for it, and nothing else.",
-        "body": "Linking a cloud service does one thing: it gives the app a folder to put a backup in.\n\n---\n\n## What goes up\n\nThe newest backup file, and only when a backup is made — by hand, or on the rhythm you set. It is the same file the app writes to the phone.\n\n## What never goes up\n\n- Your transactions, as transactions. Nothing is synced, row by row, anywhere.\n- Your keys and bank tokens. They live in the phone's secure storage and are not part of a backup.\n- Anything at all if you have not linked a service.\n\n## Where it lands\n\nIn a folder of the app's own inside your account. The app can see what it put there and nothing else — it has no permission over the rest of your files.\n\n> Seal the backups before turning uploads on. A cloud account is one password away from someone else, and a sealed file is worth nothing to them."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Three services, one interface, one difference between them.",
-        "body": "All three do the same job and are linked the same way: you sign in, the app gets a folder, and backups go there.\n\n---\n\n## What each asks of you\n\n- **Dropbox** — a sign-in and a folder. Nothing to register, nothing to configure.\n- **Google Drive** — a Google sign-in, and access limited to the app's own folder.\n- **OneDrive** — a Microsoft sign-in, on the same terms.\n\n## Unlinking\n\nUnlinking forgets the connection and stops uploads. Files already uploaded stay where they are; the app cannot delete what it no longer has access to, and would not without being asked.\n\n## Adding another\n\nA service is one file implementing one interface. Nothing in the app knows the difference between them, which is why the third took an afternoon rather than a rewrite.\n\n> Only one service is linked at a time. Choosing another replaces the first."
-      },
-      "auto": {
-        "title": "Automatic uploads",
-        "summary": "When they run, and what happens when they cannot.",
-        "body": "Automatic upload sends each new backup to the linked service without being asked.\n\n---\n\n## When it runs\n\nAfter a backup is made — on the rhythm you set, or by hand. There is no separate upload schedule: a copy is made, and the copy goes up.\n\n## When it cannot\n\nThe upload is skipped and the app says so. No half file is left in the folder, and the copy on the phone is not affected. The next backup tries again.\n\nThe usual reasons:\n\n1. No connection.\n2. The service was unlinked or its permission was withdrawn.\n3. The keys are locked and a sealed copy cannot be written.\n\n## Checking\n\nThe cloud screen shows when the last upload happened. If that date is older than the last backup, an upload did not go through.\n\n> An upload never happens quietly on mobile data without a backup being made first — there is no background traffic beyond the copy itself."
+        "body": "A backup is a complete copy of everything you have ever recorded. On a phone, in a cloud folder, in a chat with yourself — it is a file, and files travel.\n\n---\n\n## What sealing does\n\nA sealed backup is encrypted as it is written, with a password you choose. Both of its files are sealed: the ledger becomes `ledger.osb.enc` and the photo archive `photos.zip.enc`. Without the password they are bytes. With it, the app reads them back exactly as they were.\n\n## Its own password\n\nThe backup password is not the app's PIN. The PIN guards a phone in your pocket, six digits are enough for that, and it can be changed the moment you suspect it. A file in a cloud can be copied and attacked for as long as somebody likes, and it needs a real password.\n\n## What to do with it\n\nWrite it down somewhere that is not the phone. There is no recovery: the app cannot open a sealed copy without the password, and neither can anyone else. That is the entire point.\n\n> Automatic copies are sealed too, once the password is set. A **Backup (.osb)** saved from Export is not: it is the bare ledger."
       }
     },
     "security": {
       "lock": {
         "title": "The lock and where keys live",
         "summary": "What the PIN protects, and what protects the keys.",
-        "body": "Two different things are guarded, in two different ways.\n\n---\n\n## The app lock\n\nA PIN or the phone's own biometrics, asked for when the app opens. It stops the person holding your unlocked phone from reading your ledger. It is not encryption: the database is on the phone either way.\n\n## The keys\n\nAPI keys and bank tokens are not in the database. They are in the phone's secure storage, which is hardware-backed on modern Android, and they are read only at the moment they are used.\n\nWhen the vault is locked, the assistant and the banks say so plainly rather than failing in some other way.\n\n## What to turn on\n\n- A lock, if anyone else ever holds your phone.\n- Sealed backups, if a copy ever leaves the phone.\n- Both, if you carry the phone outside your home.\n\n> The lock can also be required before a widget opens the form, so a locked phone does not add transactions from the home screen."
+        "body": "Two different things are guarded, in two different ways.\n\n---\n\n## The app lock\n\nA PIN or the phone's own biometrics, asked for when the app opens. It stops the person holding your unlocked phone from reading your ledger. It is not encryption: the database is on the phone either way.\n\n## The keys\n\nAPI keys and bank tokens are not in the database. They are in the phone's secure storage, which is hardware-backed on modern Android, and they are read only at the moment they are used.\n\n## What to turn on\n\n- A lock, if anyone else ever holds your phone.\n- Sealed backups, if a copy ever leaves the phone.\n- Both, if you carry the phone outside your home.\n\n> The lock can also be required before a widget opens the form, so a locked phone does not add transactions from the home screen."
       },
       "apk": {
         "title": "What the build gives away",
         "summary": "Measured on the file that ships, not assumed.",
         "body": "An APK is a zip. Anyone who has one can unpack it, read its resources and decompile its code. So the question is not whether it can be read — it is what is in there to find.\n\n---\n\n## What is not in it\n\n- No API key. Not yours, not the developer's — there is no server, no account, and nothing to bill.\n- No token, no password, no seed.\n- No ledger. Your data never leaves the phone it was written on.\n\n## What is in it\n\nThe code, the strings of the interface in every language it ships with, and the icons. All of it is on GitHub anyway.\n\n## Why it is built this way\n\nBecause the alternative is a key in `strings.xml`, one `grep` away from anyone, and a bill in your name. A key you paste is a key only your phone has.\n\n> The release build is minified and stripped, which makes reading it tedious rather than impossible. That is the honest description of what obfuscation buys."
+      },
+      "diagnostics": {
+        "title": "Sending diagnostics",
+        "summary": "A log of what the app did, never of what you spent.",
+        "body": "When something goes wrong — a sync that stops, an import that refuses — the app keeps a short log that can explain it afterwards. It stays on the phone until you send it yourself.\n\n---\n\n## Sending it\n\nOpen **About** and find **Diagnostics**. There are two buttons:\n\n- **Send by email** — opens your mail app with the file attached and no recipient filled in. Without a mail app, the share sheet opens instead.\n- **Save to a folder** — writes the file into the folder you chose for copies, or asks you to pick one.\n\n## What the log holds\n\n- At the top: the app version and build, the Android version and the phone model.\n- What the app did and when: a background run started, a bank sync wrote some rows, an import failed.\n- Counts, durations and the names of errors.\n\n## What it never holds\n\n- Amounts, balances, notes, payees, or the names of your accounts, categories and tags.\n- The text of notifications, and what you asked the assistant.\n- Tokens, keys and passwords.\n\nLong runs of digits, IBANs, token-like strings and email addresses are masked before a line is written, as a second guard.\n\n---\n\n> Nothing is sent automatically. The log never grows past two small files on the phone, and it leaves only when you press one of those buttons."
       },
       "widgets": {
         "title": "Widgets and the lock",
@@ -996,12 +964,12 @@
       "setting": {
         "title": "Setting a limit",
         "summary": "A category, an amount, and how often it starts again.",
-        "body": "A budget is a limit on one category. It carries an amount, the currency that amount is in, and a period — weekly, monthly, quarterly or yearly.\n\n---\n\n## What a period means\n\nThe period is not a length of time you pick a start for; it is a rhythm. A monthly budget begins again on the first of every month, a weekly one at the start of every week. Whatever was spent before the turn stays behind with the period it belonged to.\n\n## One category, or a branch of them\n\nA limit set on a parent category counts everything beneath it. Set one on Food and it holds the coffee and the groceries together. Set one on Coffee as well and the two are counted separately — the narrower limit does not come out of the wider one twice.\n\n## Tying a budget to one account\n\nA budget may be limited to a single account. Left unset, it counts the category wherever the money came from.\n\n> A limit is a measure, not a rule. Nothing is blocked when it is passed; the figure simply turns and tells you."
+        "body": "A budget is a limit on one category. It carries an amount, the currency that amount is in, and a period — weekly, monthly, quarterly or yearly.\n\n---\n\n## What a period means\n\nThe period is not a length of time you pick a start for; it is a rhythm. A monthly budget begins again on the first of every month, a weekly one at the start of every week. Whatever was spent before the turn stays behind with the period it belonged to.\n\n## One category, exactly\n\nA limit counts the category it is set on, and nothing beneath it. A budget on Food holds what was written under Food itself; the coffee written under Coffee needs a budget of its own.\n\n## Tying a budget to one account\n\nA budget may be limited to a single account. Left unset, it counts the category wherever the money came from.\n\n> A limit is a measure, not a rule. Nothing is blocked when it is passed; the figure simply turns and tells you."
       },
       "counting": {
         "title": "What counts against it",
-        "summary": "Accepted spending in the category, converted to the budget's currency.",
-        "body": "A budget counts what has actually been spent in its category during the current period.\n\n---\n\n## What is counted\n\n- Expenses in the category, or in any category beneath it.\n- Only transactions that are accepted. A draft waits until you accept it, and a cancelled one never arrives.\n- Only transactions marked to count in the statistics. Anything you have set aside is set aside here too.\n\n## What is not\n\n- Income, whatever category it carries.\n- Transfers between your own accounts — moving money is not spending it.\n- A balance correction, unless you left it counting in the statistics.\n\n## Currencies\n\nA transaction in another currency is converted at the rate held on the transaction itself, not at today's rate. What the budget shows for a past week does not drift as rates move.\n\n> Over the limit is shown as the amount by which it was passed, not as a negative remainder — the question is usually how far over, not how far from zero."
+        "summary": "Accepted expenses in that one category, less what came back.",
+        "body": "A budget counts what has actually been spent in its category during the current period.\n\n---\n\n## What is counted\n\n- Expenses in that category itself. A category beneath it is not included: a budget on Food does not see what was written under Groceries.\n- Refunds in the category. An expense written with a plus — money coming back — takes its amount off what was spent.\n- Only transactions that are accepted. A draft waits until you accept it, and a cancelled one never arrives.\n\n## What is not\n\n- Income, whatever category it carries.\n- Transfers between your own accounts — moving money is not spending it.\n- Balance corrections.\n\n## When more came back than went out\n\nA period in which refunds outweigh spending counts as nothing spent. The budget shows its whole limit left, never more, and no alert is raised.\n\n## Currencies\n\nA transaction in another currency is converted at the rate held on the transaction itself, not at today's rate. What the budget shows for a past week does not drift as rates move.\n\n> Over the limit is shown as the amount by which it was passed, not as a negative remainder — the question is usually how far over, not how far from zero."
       }
     },
     "reports": {
@@ -1014,13 +982,18 @@
         "title": "What the reports leave out",
         "summary": "Transfers, and everything you told it not to count.",
         "body": "A report is a sum with rules, and the rules matter more than the sum.\n\n---\n\n## Transfers are never counted\n\nMoving money from cash to a card is not spending. Counting it would make a month where you moved money look like a month where you spent it. Both halves of a transfer are excluded from both totals.\n\n## Unaccounted accounts are outside the total\n\nAn account whose type is in the unaccounted group is tracked but not added to your net worth or your spendable money. Nothing else about it changes.\n\n## What income and expense mean here\n\nThe sign of the amount, and nothing else. A refund is income because money arrived; a negative income category is not needed and does not exist.\n\n## Converted, then added\n\nAmounts in other currencies are converted to the base currency with the rate written into each transaction, and only then summed. This is why last year's report does not change when today's rate does.\n\n> A category with no transactions in the period does not appear. An empty slice is not information."
+      },
+      "tabs": {
+        "title": "The nine reports",
+        "summary": "One period, nine ways of looking at it.",
+        "body": "The rail on the left holds every report. They all read the same period, chosen once at the top.\n\n---\n\n## What each one answers\n\n- **Overview** — what the period cost, and how that compares with the one before.\n- **Categories** — where the money went, as a bar you can tap to keep only the categories you care about.\n- **Items** — what you bought, line by line, counting how often and how much.\n- **Lists** — the same purchases taken whole, so a repeated basket shows up as one thing.\n- **Tags** — what each tag cost you.\n- **Budgets** — every budget against what the period actually spent.\n- **Flow** — income against spending, period by period.\n- **Worth** — what you own, over time.\n- **Fees** — what banks and exchanges charged on top, by account and by type of transaction.\n\n## Arranging them\n\n**Appearance › Report panels** decides which reports the rail holds and in what order; at least one always stays. A short swipe up or down anywhere on the rail moves to the next report.\n\n## Reaching the transactions behind a figure\n\nEvery row, bar and bucket is tappable. Tapping one opens the transaction list already filtered to exactly what the figure was made of.\n\n---\n\n> Items and Lists are built from the positions you write. A transaction with no list is counted in the sums, but has nothing to show in those two."
       }
     },
     "rhythm": {
       "recurring": {
         "title": "Recurring payments",
         "summary": "What is created, when, and what waits for you.",
-        "body": "Rent, a subscription, a salary — money that moves on a schedule can be written once and repeat.\n\n---\n\n## What a recurrence holds\n\nA transaction in full — amount, account, category, payee, note — and a rhythm: daily, weekly, monthly or yearly, from a date you choose.\n\n## When it runs\n\nThe app checks on each start, and a background job checks while it is closed. Every run that has come due since the last check is created, so a phone that was off for a week catches up rather than losing the entries.\n\n## Reminders\n\nA reminder can arrive before a run, twelve hours ahead, so a payment you have to make by hand is not remembered the day after.\n\n## Stopping one\n\nA recurrence can be paused or deleted, and neither touches the transactions it already created. They are ordinary rows now.\n\n> Nothing is guessed. A recurrence creates exactly what you wrote into it, on the date it is due, and never adjusts an amount on its own."
+        "body": "Rent, a subscription, a salary — money that moves on a schedule can be written once and repeat.\n\n---\n\n## What a recurrence holds\n\nA transaction in full — amount, account, category, payee, note — and a rhythm: daily, weekly, monthly or yearly, from a date you choose.\n\n## When it runs\n\nThe app checks on each start, and a background job checks while it is closed. Every run that has come due since the last check is created, so a phone that was off for a week catches up rather than losing the entries.\n\n## Reminders\n\nEach recurring payment you post by hand has its own reminder: by default a day before it is due, at 12:00. Its editor sets how many days ahead and at what time, or turns the reminder off. A payment that posts automatically needs no reminder and gets none.\n\n## Stopping one\n\nA recurrence can be paused or deleted, and neither touches the transactions it already created. They are ordinary rows now.\n\n> Nothing is guessed. A recurrence creates exactly what you wrote into it, on the date it is due, and never adjusts an amount on its own."
       },
       "widget": {
         "title": "The widget and the composer",
@@ -1032,7 +1005,7 @@
       "writing": {
         "title": "Writing a transaction",
         "summary": "The plus button, four fields, and everything else optional.",
-        "body": "The **plus** at the foot of the transaction list opens the form. Nothing on it is required except an amount.\n\n---\n\n## The four that matter\n\n1. **The amount.** The keypad is a calculator: type `12+8`, `340/2`, `(50+30)*0.9`, and it settles on the figure. The sign is set by the **−/+** button inside the field, not by typing a minus.\n2. **The type.** Expense, income or transfer, across the top. A transfer asks for a second account and, when the currencies differ, for what actually arrived.\n3. **The account.** Where the money moved. It stays on the last one you used.\n4. **The category.** What it was. Reports are built on this and nothing else.\n\n## What is there when you need it\n\n- **Item** — what you bought, in your own words. Type one you have used before and the rest of the form fills in from the last time.\n- **Payee** — who was paid.\n- **Tags** — anything you will want to filter by later.\n- **A photo** — the paperclip attaches a receipt.\n- **Split** — divides the amount into parts, each with its own category and account.\n\n## Faster ways in\n\nThe widget on the home screen opens this same form. Under the form there is an input with a microphone: say or type *coffee 45 by card* and the assistant fills the fields for you to check.\n\n> Editing a transaction is the same screen. Nothing you wrote is lost by opening it again."
+        "body": "The **plus** at the foot of the transaction list opens the form. Nothing on it is required except an amount.\n\n---\n\n## The four that matter\n\n1. **The amount.** The keypad is a calculator: type `12+8`, `340/2`, `(50+30)*0.9`, and it settles on the figure. The sign is set by the **−/+** button inside the field, not by typing a minus.\n2. **The type.** Expense, income or transfer, across the top. A transfer asks for a second account and, when the currencies differ, for what actually arrived.\n3. **The account.** Where the money moved. It stays on the last one you used.\n4. **The category.** What it was. Reports are built on this and nothing else.\n\n## What is there when you need it\n\n- **Item** — what you bought, in your own words. After two letters, every item you have written before that matches is offered. Picking one sets the type and the sign it had the last time; the amount and currency come from that time too, and the account and category are the ones you used with it most often. Which of those are copied is decided in **Settings › Transactions › When an item is picked, fill in**.\n- **Payee** — who was paid.\n- **Tags** — anything you will want to filter by later.\n- **A photo** — the paperclip attaches a receipt.\n- **Split** — divides the amount into parts, each with its own category and account.\n\n## What is filled in\n\nThe switches in **Settings › Transactions › When an item is picked, fill in** work in two places: when you pick an item from the suggestions, and when **Start from the last transaction** is on and a new form opens with the last transaction already in it. Each switch covers one field; a field whose switch is off is left as it was.\n\nThe assistant listens to two of them, the account and the category, and only when **Start from the last transaction** is on as well: whatever it could not tell from your words is taken from the last transaction. Tags and the rest are never filled in by the assistant this way.\n\n## Faster ways in\n\nThe widget on the home screen opens this same form. Under the form there is an input with a microphone: say or type *coffee 45 by card* and the assistant fills the fields for you to check.\n\n> Editing a transaction is the same screen. Nothing you wrote is lost by opening it again."
       },
       "accounts": {
         "title": "Adding an account",
@@ -1045,23 +1018,28 @@
         "body": "Categories are the only thing reports are built from, so they are worth ten minutes.\n\n---\n\n## A tree, not a list\n\nA category can sit under another: *Food › Groceries*, *Food › Restaurant*. Reports read the parent and the child both, so you can look at food as one figure or at the parts.\n\n## Expense or income\n\nEvery category is one or the other, and it never changes. A refund is not an income category — it is money arriving in an expense category, and the sign of the amount says so.\n\n## Keeping it small\n\nA category you never filter by is a category that costs you a tap on every transaction. Start with ten. Split one only when a figure in a report is too coarse to answer a question you actually asked.\n\n## Icon and colour\n\nBoth are optional. A category with neither is drawn from its name, in the same colour every time, so the list stays readable either way.\n\n> Deleting a category leaves its transactions in place, without a category. Nothing is lost, and they show up in the next report as uncategorised."
       },
       "tags": {
-        "title": "Tags, payees and items",
-        "summary": "Three lists that fill themselves in as you write.",
-        "body": "Three of the fields on the form keep lists of their own, and all three grow by being used.\n\n---\n\n## Payees\n\nThe shop or the person. Written once, offered afterwards. The **Payees** screen shows what each has cost you, and lets you rename one everywhere at once.\n\n## Tags\n\nAnything a category cannot answer: a holiday, a renovation, a person you share costs with. A transaction can carry several. The **Tags** screen counts how often each is used, and a filter finds them.\n\n## Items\n\nWhat you actually bought. Typing one you have used before fills the rest of the transaction from the last time you wrote it — amount, account, category and payee — which is why an item is worth writing.\n\n---\n\n> None of the three is required. They exist so that the fourth transaction of a kind takes two taps instead of six."
+        "title": "Items and tags",
+        "summary": "Two lists that fill themselves in as you write.",
+        "body": "Two of the fields on the form keep lists of their own, and both grow by being used.\n\n---\n\n## Items\n\nWhat you bought. Start typing one you have used before and it is offered; pick it and the rest of the transaction fills itself in — the amount from the last time, the account and the category you used with it most often. That is why an item is worth writing.\n\nThe **Items** screen shows every one of them, how often each was bought, and lets you give one a usual price and a usual category.\n\n## Tags\n\nAnything a category cannot answer: a holiday, a renovation, a person you share costs with. A transaction can carry several, and each tag keeps its own colour. The **Tags** screen counts how often each is used, and a filter finds them.\n\n---\n\n> Neither is required. They exist so that the fourth transaction of a kind takes two taps instead of six."
       },
       "appearance": {
         "title": "Making it look right",
         "summary": "Theme, accent, saturation, surface, and colours that stay readable.",
-        "body": "Everything about the look lives under **Appearance**, and every change is visible on the preview above the controls.\n\n---\n\n## Theme\n\nLight, dark, or whatever the phone is doing. All three are fully drawn — dark is not a filter over light.\n\n## Accent\n\nFourteen colours, or your own hue from the wheel. The accent decides the buttons, the marks and the tint of the surfaces.\n\n## Saturation and surface\n\n- **Saturation** — vivid, normal or muted, for how loud the colours are.\n- **Surface** — tinted follows the accent hue, monochrome keeps black and grey and leaves colour only where it means something: amounts and controls.\n\n## Colour vision\n\nDeuteranopia, protanopia, tritanopia and achromatopsia each replace the income, expense and transfer colours with a set that stays distinguishable. Achromatopsia drops colour from the surfaces entirely.\n\n## Text size\n\nFollows the size set in Android's accessibility settings, or is set here on its own.\n\n> The bottom tabs are configurable too: which five screens sit there is your choice."
+        "body": "Everything about the look lives under **Appearance**, and every change is visible on the preview above the controls.\n\n---\n\n## Theme\n\nLight, dark, or whatever the phone is doing. All three are fully drawn — dark is not a filter over light.\n\n## Accent\n\nFourteen colours, or your own hue from the wheel. The accent decides the buttons, the marks and the tint of the surfaces.\n\n## Saturation and surface\n\n- **Saturation** — vivid, normal or muted, for how loud the colours are.\n- **Surface** — tinted follows the accent hue, monochrome keeps black and grey and leaves colour only where it means something: amounts and controls.\n\n## Colour vision\n\nDeuteranopia, protanopia, tritanopia and achromatopsia each replace the income, expense and transfer colours with a set that stays distinguishable. Achromatopsia drops colour from the surfaces entirely.\n\n## Text size\n\nFollows the size set in Android's accessibility settings, or is set here on its own.\n\n## The screens you keep\n\nThe app starts with **Transactions** alone. With a single screen there is no strip of tabs, and the screen is simply called Transactions. Under **Tabs** you can add the calendar, budgets, reports and recurring payments — up to five screens, in the order you drag them into. Transactions always stays. With two or more, the strip appears and the screen is called Dashboard.\n\n> The reports are arranged here too: **Report panels** decides which of them the rail holds, and in what order."
+      },
+      "sheets": {
+        "title": "Sheets and confirmations",
+        "summary": "Pop-ups rise from below, and a risky step asks once.",
+        "body": "Choices, pickers and small forms do not take over the screen. They rise from the bottom as a sheet, and the screen behind stays where it was.\n\n---\n\n## Sheets\n\nA sheet slides up from the bottom edge, with a small handle at the top. To close it, swipe it down.\n\n## Confirmations\n\nAnything that cannot be taken back — deleting, restoring a backup, erasing your data — asks once: **Are you sure you want to do this?**, with **Cancel** and **Confirm**. Cancel, or swipe the sheet away, and nothing happens.\n\n## With the app lock on\n\n**Restore from a backup** and **Erase all data** ask for the PIN instead of a plain confirmation, so a phone left unlocked cannot be wiped by whoever picks it up.\n\n> One question, once. There is no second step to click through after you confirm."
       },
       "security": {
         "title": "Locking it down",
-        "summary": "A PIN, biometrics, a vault for keys, and sealed backups.",
-        "body": "Security is one screen, and it holds four separate things.\n\n---\n\n## The app lock\n\nA PIN, and the phone's own biometrics if you want them. Asked for when the app opens. It stops the person holding your unlocked phone from reading your ledger.\n\n## The widget lock\n\nAdding a transaction from the home screen can require the PIN first. It cannot be turned on before an app lock exists, since there would be nothing to ask for.\n\n## The vault\n\nAPI keys and bank tokens are not in the database. They live in the phone's secure storage, and the app says plainly when they are locked rather than failing some other way.\n\n## Sealed backups\n\nA backup password of its own, separate from the PIN, encrypts every copy before it leaves the app. Six digits are enough for a phone in your pocket; a file in a cloud folder needs a real password.\n\n---\n\n> There is no account and no server. Nothing here protects data from us, because we never have it — it protects a phone and the files it writes."
+        "summary": "A PIN, biometrics, secure storage for keys, and sealed backups.",
+        "body": "Security is one screen, and it holds four separate things.\n\n---\n\n## The app lock\n\nA PIN, and the phone's own biometrics if you want them. Asked for when the app opens. It stops the person holding your unlocked phone from reading your ledger.\n\n## The widget lock\n\nAdding a transaction from the home screen can require the PIN first. It cannot be turned on before an app lock exists, since there would be nothing to ask for.\n\n## The keys\n\nAPI keys and bank tokens are not in the database. They live in the phone's secure storage and are read only at the moment they are used.\n\n## Sealed backups\n\nA backup password of its own, separate from the PIN, encrypts every backup the app makes, the copies written to your folder included. Six digits are enough for a phone in your pocket; a file in a cloud folder needs a real password.\n\n---\n\n> There is no account and no server. Nothing here protects data from us, because we never have it — it protects a phone and the files it writes."
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "New item",
     "edit": "Edit item",
     "name": "Name",
@@ -1080,7 +1058,8 @@
     "orderLeast": "Least used",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "At least this many"
+    "atLeast": "At least this many",
+    "sort": "Sort"
   },
   "recurring": {
     "new": "New schedule",
@@ -1091,6 +1070,7 @@
     "interval": "Every",
     "autoPost": "Post automatically",
     "autoPostHint": "Write the transaction on the due day without asking.",
+    "reminder": "Reminder",
     "skip": "Skip next",
     "runNow": "Run due now",
     "finished": "Finished",
@@ -1107,32 +1087,6 @@
     "posted_one": "{{count}} transaction written",
     "posted_other": "{{count}} transactions written"
   },
-  "cloud": {
-    "connect": "Connect",
-    "backup": "Backup",
-    "fieldToken": "Access token",
-    "hintDropbox": "A token you generate for yourself in the Dropbox App Console. It only reaches the app folder.",
-    "hintDrive": "An access token you generate for yourself. It only reaches the folder Drive keeps for this app.",
-    "services": "Where to keep it",
-    "chooseService": "Choose a service",
-    "linked": "Connected to {{name}}",
-    "notLinked": "Not connected",
-    "uploadNow": "Upload the newest copy",
-    "uploading": "Uploading…",
-    "uploaded": "Uploaded {{name}}",
-    "uploadNothing": "There is no copy to upload yet",
-    "uploadOff": "No service is connected",
-    "autoUpload": "Upload every copy",
-    "autoUploadHint": "Each automatic copy is sent as soon as it is made.",
-    "lastUpload": "Last upload {{when}}",
-    "neverUploaded": "Nothing uploaded yet",
-    "errorCredentials": "The service refused those details",
-    "errorNetwork": "Could not reach the service",
-    "errorRateLimited": "The service is asking for a pause",
-    "errorMalformed": "The service replied with something unreadable",
-    "errorUnsupported": "This service cannot do that yet",
-    "hintOnedrive": "Paste a OneDrive access token."
-  },
   "apiKeys": {
     "banking": "Banking",
     "ai": "AI providers",
@@ -1145,14 +1099,12 @@
     "fiatHint": "Currency rates.",
     "cryptoHint": "Cryptocurrency rates.",
     "check": "Check",
+    "keyPlaceholder": "Paste the key",
     "keyValid": "The key works",
     "keyInvalid": "The key was refused",
     "keyUnknown": "Could not check",
     "currencies": "Currencies",
     "aiShort": "AI",
-    "about": "How this works",
-    "aboutBody": "The keys sit encrypted. Your password opens them for as many days as you choose, then they shut on their own. Erasing them takes no password, deliberately: if the phone is gone, burning must be quick.",
-    "days": "Days",
     "attempts": "Attempts",
     "eraseAfter": "Erase after wrong attempts"
   },
@@ -1165,27 +1117,22 @@
     "budgetOver": "Budget overspent",
     "budgetOverHint": "When a budget passes its limit.",
     "recurringDue": "Recurring payment due",
-    "recurringDueHint": "Half a day before a payment you post by hand.",
+    "recurringDueHint": "Each payment you post by hand has its own reminder, a day before at 12:00 unless set otherwise in its editor.",
     "recurringDueBody": "{{name}} is due",
-    "vaultExpiry": "Key vault closing",
-    "vaultExpiryHint": "Before the vault forgets your key and asks for the password again.",
     "draftsWaiting": "Drafts are waiting",
     "draftsWaitingHint": "Some entries are still drafts.",
-    "draftsBody": "Fill in the drafts that are waiting.",
+    "draftsCount_one": "{{count}} draft is waiting to be filled in.",
+    "draftsCount_other": "{{count}} drafts are waiting to be filled in.",
     "systemHint": "Sent by Android, arrives with the app closed.",
     "inAppHint": "Shown as a toast while the app is open.",
     "permission": "Notifications are off in Android.",
-    "scheduleTitle": "Schedule",
-    "everyDays": "Every N days",
     "atTime": "At",
     "daysBefore": "Days before",
     "allow": "Allow",
-    "bankWrote": "From the bank",
-    "bankWroteHint": "When a sync brings in new operations.",
     "channelLimits": "Limits",
     "channelLimitsHint": "A budget you have already gone past.",
     "channelReminders": "Reminders",
-    "channelRemindersHint": "Bills due, drafts waiting, a vault about to close.",
+    "channelRemindersHint": "Bills due, drafts waiting.",
     "channelSync": "Sync",
     "channelSyncHint": "What a bank wrote into the ledger on its own.",
     "confirmations": "Show confirmations in the app",
@@ -1207,7 +1154,7 @@
     "custom": "Custom",
     "clearAll": "Clear all notifications",
     "cleared": "Notifications cleared",
-    "autoDraft": "Write a draft on its own",
+    "autoDraft": "From notifications — create drafts automatically",
     "autoDraftHint": "A notice from a linked app becomes a draft transaction."
   },
   "cashFlow": {

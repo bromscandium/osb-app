@@ -19,6 +19,10 @@ export const recurrences = sqliteTable('recurrences', {
   occurrenceLimit: integer('occurrence_limit'),
   nextRunAt: text('next_run_at'),
   autoPost: boolean('auto_post'),
+  remindOn: integer('remind_on', { mode: 'boolean' }).notNull().default(true),
+  remindDays: integer('remind_days').notNull().default(1),
+  remindHour: integer('remind_hour').notNull().default(12),
+  remindMinute: integer('remind_minute').notNull().default(0),
   template: text('template', { mode: 'json' }).notNull(),
   createdAt: createdAt(),
 });

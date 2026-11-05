@@ -13,6 +13,9 @@ export const attachmentDirectory = (): Directory => {
   return directory;
 };
 
+export const photoUri = (stored: string): string =>
+  new File(attachmentDirectory(), stored.split('/').pop() ?? stored).uri;
+
 export const attachmentsForQuery = (transactionId: string) =>
   db
     .select()
@@ -43,7 +46,7 @@ export const attachPhoto = async (
   await db.insert(attachments).values({
     id,
     transactionId,
-    uri: target.uri,
+    uri: target.name,
     kind: 'photo',
   });
 };
@@ -53,4 +56,27 @@ export const detachPhoto = async (id: string, uri: string): Promise<void> => {
   if (file.exists) file.delete();
 
   await db.delete(attachments).where(eq(attachments.id, id));
+};
+
+export const photoAsPicture = async (
+  uri: string,
+): Promise<{ base64: string; mime: string } | null> => {
+  const file = new File(uri);
+  if (!file.exists) return null;
+
+  const base64 = await file.base64();
+
+  return base64 ? { base64, mime: file.type ?? 'image/jpeg' } : null;
+};
+
+export const takePhoto = async (): Promise<string | null> => {
+  const permission = await ImagePicker.requestCameraPermissionsAsync();
+  if (!permission.granted) return null;
+
+  const taken = await ImagePicker.launchCameraAsync({
+    mediaTypes: ['images'],
+    quality: 0.8,
+  });
+
+  return taken.canceled ? null : (taken.assets[0]?.uri ?? null);
 };

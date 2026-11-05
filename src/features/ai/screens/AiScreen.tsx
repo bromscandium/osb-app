@@ -1,43 +1,20 @@
-import { useRouter } from 'expo-router';
-import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { useQuery } from '@tanstack/react-query';
 
-import { IconButton } from '@/components/ui/IconButton';
-import { DrawerScreen } from '@/components/layout/DrawerScreen';
-import { faqLink } from '@/features/help/domain/entry';
+import { Screen } from '@/components/layout/Screen';
+import { ChatModeButton } from '@/features/ai/components/ChatModePicker';
 import { ChatPanel } from '@/features/ai/components/ChatPanel';
-import { useTheme } from '@/lib/theme';
+import { READY, readReady } from '@/features/ai/domain/choice';
+import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 
 const AiScreen = () => {
-  const { t } = useTranslation();
-  const theme = useTheme();
-  const router = useRouter();
+  const { data: readiness } = useQuery({ queryKey: READY, queryFn: readReady });
+
+  useFolderChrome(<ChatModeButton ready={readiness?.kind === 'ready'} />);
 
   return (
-    <DrawerScreen
-      padded={false}
-      edges={{ bottom: false }}
-      title={t('settings.ai')}
-      action={
-        <View className="flex-row items-center gap-2">
-          <IconButton
-            icon="Info"
-            label={t('settings.faq')}
-            tone={theme.mutedForeground}
-            onPress={() => router.push(faqLink('ai'))}
-          />
-
-          <IconButton
-            icon="Settings"
-            label={t('ai.setup')}
-            tone={theme.mutedForeground}
-            onPress={() => router.push('/ai/setup')}
-          />
-        </View>
-      }
-    >
+    <Screen padded={false} edges={{ top: false, bottom: false }}>
       <ChatPanel />
-    </DrawerScreen>
+    </Screen>
   );
 };
 

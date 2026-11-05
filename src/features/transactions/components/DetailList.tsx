@@ -11,6 +11,49 @@ interface Props {
   onPressRow?: (id: string) => void;
 }
 
+const tintStyle = (tint: string | undefined) =>
+  tint ? { color: tint } : undefined;
+
+const DetailValue = ({ row, muted }: { row: DetailRow; muted: string }) => {
+  if (row.chips) {
+    return (
+      <Text className="flex-1 text-right">
+        {row.chips.map((chip, at) => (
+          <Text key={chip.key} style={{ color: chip.color }}>
+            {at > 0 ? ', ' : ''}
+            {chip.label}
+          </Text>
+        ))}
+      </Text>
+    );
+  }
+
+  if (row.mark) {
+    return (
+      <View className="flex-1 flex-row items-center justify-end gap-1">
+        <Icon
+          name={row.mark}
+          size={16}
+          strokeWidth={2.4}
+          color={row.tint ?? muted}
+        />
+
+        <Text style={tintStyle(row.tint)}>{row.value}</Text>
+      </View>
+    );
+  }
+
+  return (
+    <Text
+      variant={row.lead ? 'subheading' : undefined}
+      className="flex-1 text-right"
+      style={tintStyle(row.tint)}
+    >
+      {row.value}
+    </Text>
+  );
+};
+
 export const DetailList = ({ rows, onPressRow }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -23,9 +66,9 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
           disabled={!onPressRow}
           accessibilityRole={onPressRow ? 'button' : undefined}
           onPress={() => onPressRow?.(row.id)}
-          className={`flex-row items-start gap-3 py-3 ${
-            index === 0 ? '' : 'border-t border-border'
-          }`}
+          className={`flex-row items-center gap-3 ${
+            row.lead ? 'py-3' : 'py-2.5'
+          } ${index === 0 ? '' : 'border-t border-border'}`}
         >
           <Icon
             name={row.icon}
@@ -37,12 +80,7 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
             {t(row.label)}
           </Text>
 
-          <Text
-            className="flex-1 text-right"
-            style={row.tint ? { color: row.tint } : undefined}
-          >
-            {row.value}
-          </Text>
+          <DetailValue row={row} muted={theme.mutedForeground} />
         </Pressable>
       ))}
     </View>

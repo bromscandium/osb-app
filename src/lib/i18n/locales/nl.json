@@ -14,6 +14,7 @@
     "retry": "Opnieuw proberen",
     "tagline": "Opensource-huishoudboekje",
     "confirm": "Bevestigen",
+    "areYouSure": "Weet je zeker dat je dit wilt doen?",
     "close": "Sluiten",
     "none": "Geen",
     "all": "Alles",
@@ -27,7 +28,6 @@
     "now": "Nu",
     "archive": "Archiveren",
     "notImplemented": "Nog niet gebouwd",
-    "viewTransactions": "Bijbehorende boekingen tonen",
     "selectAll": "Alles selecteren",
     "showAll": "Alles tonen",
     "clear": "Wissen"
@@ -66,6 +66,8 @@
     "selectAccount": "Kies een rekening",
     "selectCategory": "Kies een categorie",
     "counterAccount": "Naar rekening",
+    "balanceBefore": "Saldo ervoor",
+    "balanceAfter": "Saldo erna",
     "notFound": "Deze boeking bestaat niet meer",
     "errors": {
       "amount": "Voer een bedrag boven nul in.",
@@ -79,15 +81,6 @@
     "currency": "Valuta",
     "search": "Boekingen zoeken",
     "filters": "Filters",
-    "sort": "Sortering",
-    "sortBy": {
-      "date": "Datum",
-      "amount": "Bedrag"
-    },
-    "sortDirection": {
-      "asc": "Oplopend",
-      "desc": "Aflopend"
-    },
     "reset": "Herstellen",
     "apply": "Toepassen",
     "noMatches": "Niets komt overeen",
@@ -111,16 +104,16 @@
     "minAmount": "Van",
     "maxAmount": "Tot",
     "split": "Splitsen",
+    "splitKind": "Gesplitst",
     "splitHint": "Verdeel één betaling over meerdere categorieën.",
     "splitEnable": "Deze boeking splitsen",
     "splitAdd": "Deel toevoegen",
     "splitPart": "Deel {{index}}",
-    "splitRemaining": "Nog {{amount}} toe te wijzen",
     "splitRunning": "Lopend totaal",
+    "splitRemaining": "Nog {{amount}} toe te wijzen",
     "filterTransfers": "Overgeboekt naar",
     "time": "Tijd",
     "tags": "Labels",
-    "tagsPlaceholder": "Geen labels",
     "created": "Boeking toegevoegd",
     "updated": "Boeking bijgewerkt",
     "deleted": "Boeking verwijderd",
@@ -130,7 +123,6 @@
     "currencyChanged": "Valuta is nu {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "swapRate": "Richting omdraaien",
-    "attachments": "Bonnen",
     "addPhoto": "Foto toevoegen",
     "removePhoto": "Foto verwijderen",
     "noPhotoAccess": "Geen toegang tot de galerij",
@@ -138,7 +130,6 @@
     "receivedHint": "Hoeveel er op de andere rekening binnenkwam — daaruit volgt de koers.",
     "duplicate": "Dupliceren",
     "duplicated": "Kopie gemaakt",
-    "chosenCount": "Gekozen: {{count}}",
     "duplicateMark": "[DUPLICAAT]",
     "view": "Transactie",
     "status": "Status",
@@ -154,7 +145,9 @@
       "ai": "Assistent",
       "import": "Importeren",
       "provider": "Banksynchronisatie",
-      "recurring": "Planning"
+      "recurring": "Planning",
+      "receipt": "Bon",
+      "notice": "Melding"
     },
     "connection": "Bank",
     "recurrence": "Herhaling",
@@ -163,25 +156,32 @@
     "settings": "Transacties",
     "addingTitle": "Toevoegen",
     "suggestItems": "Items voorstellen",
-    "fillsTitle": "Wat wordt ingevuld",
-    "more": "Meer",
+    "fillsTitle": "Bij het kiezen van een item invullen",
     "splitEven": "Gelijk",
     "fromLast": "Begin bij de laatste transactie",
-    "assistantTitle": "Assistent",
     "assistantButton": "Assistentknop bij een transactie",
     "assistantVoiceFirst": "Meteen luisteren",
     "assistantAutoSave": "Wijzigingen van de assistent zonder vragen opslaan",
-    "bankDraftFirst": "Opslaan als concept",
+    "bankDraftFirst": "Van gekoppelde banken — als concept",
     "useAssistant": "Assistent gebruiken",
     "deleteChosen_one": "{{count}} transactie verwijderen?",
     "deleteChosen_other": "{{count}} transacties verwijderen?",
     "splitParts_one": "{{count}} deel",
     "splitParts_other": "{{count}} delen",
-    "leaveTitle": "Bewaren wat je begon?",
-    "leaveHint": "Je hebt dit nog niet opgeslagen.",
-    "leaveDraft": "Opslaan als concept",
     "acceptChosen": "Bevestigen",
-    "acceptedChosen": "Concepten bevestigd"
+    "acceptedChosen": "Concepten bevestigd",
+    "separateItems": "Items één voor één toevoegen",
+    "addItem": "Artikel toevoegen",
+    "itemsTitle": "Artikelen",
+    "position": "Artikel",
+    "incomingTitle": "Binnenkomende transacties",
+    "receiptButton": "Bon scannen",
+    "receiptAsk": "Lees deze bon.",
+    "receiptUnread": "De bon kon niet gelezen worden",
+    "receiptShoot": "Foto maken",
+    "receiptPick": "Foto kiezen",
+    "itemsTotal": "Totaal artikelen",
+    "fee": "Kosten"
   },
   "accounts": {
     "title": "Rekeningen",
@@ -264,6 +264,8 @@
     "empty": "Nog niets te rapporteren",
     "emptyHint": "Rapporten verschijnen zodra er boekingen zijn.",
     "spendingByCategory": "Uitgaven per categorie",
+    "spendingByItem": "Uitgaven per artikel",
+    "spendingByList": "Uitgaven per lijst",
     "cashFlow": "Geldstroom",
     "netWorthOverTime": "Nettovermogen in de tijd",
     "spentThisPeriod": "Uitgegeven deze periode",
@@ -282,9 +284,10 @@
     "step": "Stap",
     "tabOverview": "Overzicht",
     "tabCategories": "Categorieën",
+    "tabItems": "Artikelen",
+    "tabLists": "Lijsten",
     "tabFlow": "Stroom",
     "tabWorth": "Vermogen",
-    "allCategories": "Alle categorieën →",
     "period": "Periode",
     "from": "Van",
     "to": "Tot",
@@ -297,7 +300,13 @@
     "spanYear": "Jaar",
     "spanCustom": "Eigen",
     "previousPeriod": "Vorige periode",
-    "nextPeriod": "Volgende periode"
+    "nextPeriod": "Volgende periode",
+    "timesBought_one": "{{count}} keer gekocht",
+    "timesBought_other": "{{count}} keer gekocht",
+    "tabFees": "Kosten",
+    "feesTotal": "Kosten in deze periode",
+    "feesByAccount": "Per rekening",
+    "feesByType": "Per soort"
   },
   "categories": {
     "empty": "Nog geen categorieën",
@@ -324,9 +333,6 @@
     "topLevel": "Bovenste niveau",
     "inside": "In {{parent}}",
     "levelHint": "Voegt een categorie op niveau {{level}} toe",
-    "childCount_one": "{{count}} erin",
-    "childCount_other": "{{count}} erin",
-    "level": "Niveau {{level}}",
     "deleteHint": "De categorie verdwijnt voorgoed; de transacties blijven, zonder categorie."
   },
   "tags": {
@@ -338,14 +344,11 @@
     "errors": {
       "name": "Een label heeft een naam nodig."
     },
-    "linked": "Gekoppelde boekingen",
-    "noLinked": "Hier is nog niets mee gelabeld.",
     "usage_one": "{{count}} boeking",
     "usage_other": "{{count}} boekingen"
   },
   "backup": {
     "empty": "Nog geen reservekopieën",
-    "emptyHint": "Een reservekopie is een gewone SQLite-database, opgeslagen als .osb-bestand.",
     "now": "Nu back-uppen",
     "created": "Back-up gemaakt",
     "deleted": "Back-up verwijderd",
@@ -364,21 +367,17 @@
     "rhythmTitle": "Automatische kopie",
     "rhythmOn": "Automatisch een kopie maken",
     "unit": {
-      "hour": "Uren",
-      "day": "Dagen",
-      "week": "Weken"
-    },
-    "rhythmSealed": "Automatische kopieën worden versleuteld met het back-upwachtwoord zodra je er een instelt. Zonder wachtwoord staan ze in leesbare vorm.",
-    "rhythmUnsealed": "Er is geen back-upwachtwoord ingesteld, dus de automatische kopie staat leesbaar in de opslag van de app.",
-    "everyHour": "Elke, uur",
-    "everyDay": "Elke, dag",
-    "everyWeek": "Elke, week"
+      "hour": "Uur",
+      "day": "Dag",
+      "week": "Week"
+    }
   },
   "importExport": {
     "empty": "Nog niets geïmporteerd",
     "emptyHint": "JSON bewaart alles; CSV opent overal maar verliest relaties."
   },
   "connections": {
+    "connected": "Verbonden",
     "empty": "Geen bankkoppelingen",
     "emptyHint": "Koppel een bank met een API om boekingen automatisch op te halen.",
     "banksTitle": "Bankkoppelingen",
@@ -397,7 +396,6 @@
     "institutionsHint": "Wat elk kan, bepaalt de instelling, niet OSB.",
     "add": "Verbinden",
     "connecting": "Verbinden…",
-    "connected": "Verbonden",
     "disconnect": "Verbinding verbreken",
     "disconnectHint": "De rekeningen blijven, met alles wat al is vastgelegd. Alleen de koppeling gaat weg.",
     "lastSynced": "Laatst {{when}}",
@@ -421,10 +419,7 @@
     "loadAccounts": "Rekeningen laden",
     "banksTab": "Banken",
     "cryptosTab": "Crypto's",
-    "draftFirst": "Opslaan als concept",
-    "wroteTitle": "Nieuw van de bank",
-    "wroteBody_one": "{{count}} transactie wacht",
-    "wroteBody_other": "{{count}} transacties wachten"
+    "draftFirst": "Opslaan als concept"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",
@@ -467,7 +462,6 @@
       "muted": "Gedempt"
     },
     "colorVision": "Kleurwaarneming",
-    "colorVisionHint": "Vervangt de kleuren voor inkomsten, uitgaven en overboekingen door een palet dat onderscheidbaar blijft.",
     "colorVisions": {
       "default": "Standaard",
       "deuteranopia": "Deuteranopie (groenzwak)",
@@ -476,32 +470,18 @@
       "achromatopsia": "Achromatopsie"
     },
     "surface": "Oppervlak",
-    "surfaceHint": "Getint volgt de accenttint. Monochroom gebruikt zwart en grijs, kleur blijft alleen voor bedragen en bediening.",
     "surfaces": {
       "tinted": "Getint",
       "monochrome": "Monochroom"
     },
     "customHue": "Eigen kleur",
-    "customHueHint": "Kies een willekeurige tint uit de cirkel.",
     "preview2": "Voorbeeld",
-    "tabs": "Tabbladen onderaan",
-    "tabsHint": "Kies welke tabbladen verschijnen en in welke volgorde. Verborgen blijven bereikbaar via het menu.",
-    "moveUp": "Naar voren",
-    "moveDown": "Naar achteren",
+    "tabs": "Tabbladen",
+    "showIsland": "Onderste balk tonen",
     "openPreview": "Voorbeeld openen",
-    "themeHint": "Hoe de app licht en donker volgt.",
-    "accentHint": "De kleur voor accenten en acties.",
-    "saturationHint": "Hoe sterk kleuren in de hele app overkomen.",
-    "textSizeHint": "De grootte van elk label en elk bedrag.",
-    "previewHint": "Zie het huidige thema op echte componenten.",
     "baseCurrency": "Basisvaluta",
     "baseCurrencyHint": "Totalen en rapporten worden in deze valuta getoond.",
-    "drawer": "Menu",
-    "drawerHint": "Hoe het zijmenu zich gedraagt als je een pagina opent.",
-    "keepDrawerOpen": "Menu open houden",
-    "keepDrawerOpenHint": "De pagina wisselt erachter in plaats van dat het menu sluit.",
     "appIcon": "App-pictogram",
-    "appIconHint": "Een startpictogram ligt vast bij het bouwen en kan het accent dus niet volgen.",
     "icons": {
       "default": "Zwart op wit",
       "inverted": "Wit op zwart",
@@ -523,7 +503,6 @@
       "redFillLight": "Wit op rood"
     },
     "clock": "Tijd",
-    "clockHint": "Hoe tijden worden getoond, en in welke zone.",
     "clocks": {
       "system": "Systeem",
       "h12": "12-uurs",
@@ -540,11 +519,13 @@
       "long": "Voluit"
     },
     "moneyColors": "Kleuren van bedragen",
-    "moneyColorsHint": "Inkomsten, uitgaven en overboekingen. Elk mag de paletkleur houden.",
     "moneyColorDefault": "Paletkleur",
     "lightDay": "Daglicht",
     "lightFrom": "Van",
-    "lightTo": "Tot"
+    "lightTo": "Tot",
+    "reorder": "Sleep om te herschikken",
+    "startNode": "Eerste scherm",
+    "reportPanels": "Rapportpanelen"
   },
   "ai": {
     "view": {
@@ -552,11 +533,9 @@
       "chat": "Chat"
     },
     "vendor": "Wie antwoordt",
-    "vendorHint": "Jouw sleutel, jouw account, jouw rekening. Er gaat niets weg tot je op een knop drukt.",
     "model": "Model",
     "modelHint": "Een kleiner model is goedkoper en is voor één zin meestal genoeg.",
     "needsKey": "Hiervoor ontbreekt een sleutel",
-    "needsKeyHint": "Voeg de sleutel van de gekozen aanbieder toe en dit gaat werken.",
     "noVendor": "Kies eerst wie antwoordt",
     "entryPlaceholder": "koffie 45 in de tent op de hoek gisteren",
     "thinking": "Denkt na…",
@@ -635,28 +614,16 @@
     "locked": "OSB is vergrendeld",
     "enterSecret": "Pincode of wachtwoord",
     "wrongSecret": "Dat klopt niet.",
-    "unlock": "Ontgrendelen",
     "unlockReason": "OSB ontgrendelen",
     "removeTitle": "Vergrendeling verwijderen",
-    "removeHint": "Voer je pincode of wachtwoord in. Biometrie wordt hier niet geaccepteerd.",
+    "removeHint": "Voer je pincode of wachtwoord in, of bevestig met je vingerafdruk.",
     "remove": "Verwijderen",
     "lockedOut": "Te veel pogingen. Probeer het over {{seconds}} s opnieuw.",
     "widgets": "Widgets",
     "widgetLock": "Widgets vergrendelen",
     "widgetLockHint": "De widget voor snel toevoegen opent eerst het vergrendelscherm in plaats van meteen naar een nieuwe boeking te gaan.",
     "widgetLockNeedsLock": "Stel eerst een appvergrendeling in.",
-    "keyVault": "Sleutelversleuteling",
-    "keyVaultHint": "Je wachtwoord sluit de API-sleutels af. Na afloop is het weer nodig.",
-    "keysUnlocked": "Nog {{hours}} u open",
-    "keysLocked": "Vergrendeld",
-    "unlockKeys": "Ontgrendelen",
-    "lockKeys": "Nu vergrendelen",
-    "wipeKeys": "Sleutels wissen",
-    "wipeKeysHint": "Bewust geen wachtwoord: is de telefoon weg, dan moet wissen snel gaan.",
-    "wipeKeysConfirm": "Alle API-sleutels wissen?",
     "keyWindow": "Wachtwoord vragen elke",
-    "reminderTitle": "OSB: de sleutels sluiten binnenkort",
-    "reminderBody": "Voer het wachtwoord in zodat het synchroniseren doorgaat.",
     "screenshots": "Schermafbeeldingen",
     "allowScreenshots": "Schermafbeeldingen toestaan",
     "allowScreenshotsHint": "Met een vergrendeling verbergt de app zich voor schermafbeeldingen en recente apps. Zet dit aan om ze toch toe te staan.",
@@ -664,19 +631,21 @@
     "slowHint": "Dit duurt met opzet een paar seconden: het wachtwoord wordt met scrypt gerekt, dus raden is ook traag.",
     "erase": "Wissen",
     "backupSealing": "Beveiligde back-ups",
-    "backupSealingHint": "Vraag om een wachtwoord bij elke kopie. Zonder wachtwoord is de kopie onbeveiligd.",
     "checking": "Controleren…",
     "secretSaved": "Appvergrendeling staat aan",
-    "autoUnlock": "Ontgrendel zodra de pincode volledig is",
-    "autoUnlockHint": "Zonder dit wordt de pincode gecontroleerd bij Inloggen.",
-    "logIn": "Inloggen",
-    "pinPrompt": "Voer je pincode in om binnen te komen",
     "lockAfterTitle": "Vergrendelen na",
     "lockAtOnce": "Direct",
     "lockAfterHalfMinute": "30 seconden",
     "lockAfterMinute": "1 minuut",
     "lockAfterFiveMinutes": "5 minuten",
-    "lockAfterQuarterHour": "15 minuten"
+    "lockAfterQuarterHour": "15 minuten",
+    "changeReason": "Bevestig de codewijziging",
+    "removeReason": "Bevestig het opheffen van de vergrendeling",
+    "lockRemoved": "De vergrendeling staat uit",
+    "rules": {
+      "digits": "Alleen cijfers",
+      "anything": "Willekeurige tekens"
+    }
   },
   "settings": {
     "title": "Instellingen",
@@ -696,13 +665,13 @@
     "ai": "Assistent",
     "about": "Over",
     "version": "Versie",
+    "build": "Bouwversie",
     "faq": "Veelgestelde vragen",
-    "payees": "Artikelen",
+    "items": "Artikelen",
     "recurring": "Terugkerend",
     "cloud": "Cloud",
     "translationNotice": "Deze vertalingen zijn met hulp van AI gemaakt. Zie je een fout, schrijf ons dan.",
-    "apiKeys": "API-sleutels",
-    "apiKeysHint": "Elke sleutel die de app kan gebruiken staat hier, in de sleutelopslag van het toestel. Geen enkele gaat mee met de app.",
+    "apiKeys": "Verbindingen",
     "help": "Help"
   },
   "about": {
@@ -712,26 +681,20 @@
     "source": "Broncode",
     "sourceHint": "Elke regel is openbaar. Lees hem, bouw hem, of stuur een wijziging.",
     "openRepository": "Repository openen",
-    "openProfile": "Profiel van de auteur openen",
-    "licence": "Licentie",
-    "licenceHint": "Uitgebracht onder de MIT-licentie.",
+    "openProfile": "Profiel van de auteur",
     "madeBy": "Gemaakt door {{author}}",
     "madeByPrefix": "Gemaakt door ",
     "openSite": "Portfolio",
     "contact": "Contact",
     "writeToAuthor": "De auteur schrijven",
     "donate": "Steun het werk",
-    "donateHint": "OSB is gratis, heeft geen advertenties en stuurt nergens iets heen. Als het nut heeft, is dit hoe je dat zegt.",
-    "donateLocal": "Ongeveer {{local}} bij jou",
-    "donateTypeIn": "Typ het bedrag op hun pagina",
-    "donateCharged": "Er wordt afgeschreven in {{currency}}. Het lokale bedrag staat er alleen zodat je ongeveer weet hoeveel het is.",
-    "donateHow": "Hoeveel",
-    "donateWhere": "Waarheen",
-    "donateWhy": "Waarom deze pagina bestaat",
-    "donateWhyHint": "OSB heeft geen advertenties, geen abonnement en geen server die draaiende moet blijven. Het kost de Play Console-bijdrage en de avonden die erin gaan. Niets in de app wordt onthouden aan wie niet betaalt.",
-    "donateNone": "Er is nog geen bestemming ingesteld.",
-    "donateCoffeeHint": "Kaart of PayPal. Het bedrag typ je op hun pagina.",
-    "donateMonobaseHint": "База van monobank. Betalen met kaart, Google Pay of Apple Pay."
+    "donateHint": "OSB is gratis en stuurt niets ergens heen. De nuttigste steun is een issue op GitHub — een idee, een bug, een correctie. Ik lees ze.",
+    "openIssues": "Issues op GitHub openen",
+    "diagnostics": "Diagnose",
+    "diagnosticsEmail": "Per e-mail versturen",
+    "diagnosticsSave": "Opslaan in een map",
+    "diagnosticsSubject": "OSB-diagnose {{version}}",
+    "diagnosticsFailed": "De diagnose kon niet worden geëxporteerd."
   },
   "data": {
     "importTitle": "Importeren",
@@ -739,11 +702,8 @@
     "importBluecoins": "Een Bluecoins-reservekopie importeren",
     "importBluecoinsHint": "Leest een .fydb-bestand en voegt de rekeningen, categorieën en boekingen toe.",
     "exportBackup": "Reservekopie (.osb)",
-    "exportBackupHint": "Een volledige kopie. Technisch een SQLite-database.",
     "exportJson": "JSON exporteren",
-    "exportJsonHint": "Verliesvrij, en het formaat om op te mikken bij een eigen converter.",
     "exportCsv": "CSV exporteren",
-    "exportCsvHint": "Opent overal, maar verliest labels, bijlagen en relaties.",
     "working": "Bezig…",
     "imported": "{{transactions}} boekingen, {{accounts}} rekeningen, {{categories}} categorieën geïmporteerd.",
     "importFailed": "Dat bestand kon niet als ondersteunde reservekopie worden gelezen.",
@@ -752,10 +712,8 @@
     "restore": "Herstellen uit een reservekopie",
     "restoreHint": "Vervangt alles wat nu in de app staat door de inhoud van een .osb-reservekopie. Er wordt niets samengevoegd.",
     "restoreRestart": "Hersteld. Sluit de app en open hem opnieuw om het te zien.",
+    "photosRestored": "Foto’s hersteld",
     "exportHint": "Neem je gegevens mee in de vorm die je nodig hebt.",
-    "exportWarning": "Een export is een gewone, onversleutelde kopie van alles. Bewaar hem op een plek die je vertrouwt.",
-    "eraseTitle": "Alles wissen",
-    "eraseHint": "Verwijdert elke rekening, boeking, categorie en instelling op dit toestel. Er is geen weg terug — exporteer eerst als je het ooit terug wilt.",
     "erase": "Alle gegevens wissen",
     "eraseConfirm": "Alles wissen?",
     "eraseConfirmHint": "Dit kan niet ongedaan worden gemaakt.",
@@ -772,28 +730,24 @@
     "title": "Gegevens",
     "view": {
       "backups": "Back-ups",
-      "transfer": "Importeren en exporteren",
-      "cloud": "Cloud"
+      "transfer": "Importeren en exporteren"
     },
-    "folderTitle": "Map voor kopieën",
     "folderChosen": "Weggeschreven naar “{{name}}”",
-    "folderChoose": "Kies een map",
-    "folderChange": "Map wijzigen",
+    "folderChoose": "Map voor kopieën kiezen",
+    "folderChange": "Map voor kopieën wijzigen",
     "folderForget": "Vergeet de map",
     "folderRefused": "De map weigerde: {{why}}",
     "passwordTitle": "Back-upwachtwoord",
-    "passwordHint": "Één wachtwoord voor elke kopie. Dit wordt eenmalig gevraagd, waarna kopieën hiermee worden beveiligd.",
     "passwordSet": "Wachtwoord opgeslagen",
-    "passwordMissing": "Geen back-upwachtwoord ingesteld",
     "passwordChange": "Wijzig het back-upwachtwoord",
-    "passwordForget": "Vergeet het back-upwachtwoord",
     "mapTitle": "Wat binnenkomt",
     "mapAccounts": "Rekeningen in het bestand",
     "mapNew": "Nieuw",
     "mapSkip": "Overslaan",
     "mapChoose": "Waarheen",
     "mapStart": "Importeren",
-    "mapExisting": "Bestaand"
+    "mapExisting": "Bestaand",
+    "folderNoChoice": "Er is geen map gekozen."
   },
   "calendar": {
     "title": "Agenda",
@@ -812,7 +766,6 @@
   },
   "currency": {
     "title": "Valuta",
-    "current": "Huidige valuta",
     "noRates": "Nog geen koersen. Werk ze bij om omrekeningen te zien.",
     "kinds": {
       "fiat": "Valuta",
@@ -820,14 +773,11 @@
       "metal": "Metalen"
     },
     "noMetals": "Voeg een sleutel toe om metaalprijzen te zien.",
+    "rateUpdates": "Koersupdates",
     "modes": {
       "manual": "Handmatig",
       "daily": "Dagelijks",
       "launch": "Bij openen"
-    },
-    "directions": {
-      "fromBase": "Per 1 {{code}}",
-      "toBase": "In {{code}}"
     }
   },
   "errors": {
@@ -879,6 +829,11 @@
         "summary": "Een sleutel en een geheim, ondertekend op de telefoon, alleen-lezen.",
         "body": "Binance verstrekt een API-sleutel en een geheim aan een gebruiker. Beide zijn nodig: de sleutel benoemt het account, het geheim ondertekent het verzoek.\n\n---\n\n## Alleen-lezen, en controleer het tweemaal\n\nSchakel bij het aanmaken van de sleutel alleen lezen in en niets anders. Geen handel, geen opnames. De app vraagt nooit om die rechten en roept nooit iets aan dat ze zou gebruiken — maar de sleutel is van jou, en de rechten worden ingesteld aan de kant van Binance, niet hier.\n\n## Wat de telefoon met het geheim doet\n\nElk verzoek wordt ondertekend met HMAC-SHA256, berekend op de telefoon. Het geheim wordt nergens naartoe gestuurd: wat reist is de handtekening, en die is slechts geldig voor dat ene verzoek binnen een kort venster.\n\n## Wat er terugkomt\n\nSaldi per activum, en de mutaties daaraan in vensters van maximaal 90 dagen.\n\n> Koersen worden niet opgehaald. Een bezit wordt geregistreerd in het activum waarin het wordt gehouden; wat het vandaag waard is, is een andere vraag dan wat deze app beantwoordt."
       },
+      "background": {
+        "title": "Synchroniseren op de achtergrond",
+        "summary": "Gekoppelde banken worden gelezen terwijl de app dicht is.",
+        "body": "Een gekoppelde bank wacht niet tot jij de app opent. Een achtergrondtaak leest hem uit zichzelf, en de lijst met boekingen omlaag trekken doet hetzelfde op verzoek.\n\n---\n\n## Wanneer hij draait\n\nAndroid beslist. De app vraagt om hoogstens elke vijftien minuten gewekt te worden, en het systeem kiest vanaf daar het moment, dat ook veel later kan zijn. De taak is alleen geregistreerd zolang hij iets te doen heeft: een actieve koppeling, een automatische kopie, een terugkerende betaling die zichzelf boekt.\n\n## Wat één run doet\n\n1. Elke actieve koppeling wordt gevraagd wat er gebeurde sinds haar laatste geslaagde sync, hoogstens eenendertig dagen terug.\n2. Nieuwe regels worden als concept geschreven, tenzij **Van gekoppelde banken — als concept** uit staat in **Instellingen › Transacties › Binnenkomende transacties**.\n3. Een regel die de bank al stuurde wordt herkend aan zijn kenmerk en niet twee keer geschreven.\n\nEen net toegevoegde koppeling begint op dat moment; het verleden haalt ze niet binnen.\n\n## Als het mislukt\n\nEen bank die weigert, onbereikbaar is of om een pauze vraagt, wordt overgeslagen, en de andere koppelingen gaan door. Er wordt niets van geschreven, en haar laatste sync blijft waar hij was, zodat de volgende run hetzelfde stuk opnieuw vraagt en er tussendoor niets verloren gaat. De reden komt in het diagnoselogboek.\n\n> Dezelfde taak maakt automatische kopieën, boekt terugkerende betalingen en ververst koersen. Elk daarvan volgt zijn eigen instelling."
+      },
       "becomes": {
         "title": "Wat een melding wordt",
         "summary": "Tekst op de telefoon, verwerkt op de telefoon, daarna verwijderd.",
@@ -901,10 +856,30 @@
         "summary": "Wat er wegging en wat er aankwam, en de koers daartussen.",
         "body": "Een overboeking verplaatst geld tussen twee van uw eigen rekeningen. Het is geen inkomen en geen uitgave, en geen enkel rapport telt dit als zodanig.\n\n---\n\n## Twee bedragen, niet één\n\nWanneer beide rekeningen dezelfde valuta hebben, is één bedrag genoeg. Als dat niet zo is, vraagt de app om twee:\n\n1. Wat er van de eerste rekening af ging.\n2. Wat er op de tweede binnenkwam.\n\nDe koers is wat die twee bedragen aangeven — de werkelijke koers van die overboeking, inclusief kosten, niet de koers uit een tabel.\n\n## Waarom dit niet voor u wordt berekend\n\nOmdat uw bank de marktkoers niet heeft gebruikt. Die gebruikte een eigen koers, rekende kosten en rondde af. Als de app het tweede bedrag zou invullen vanuit een koerstabel, zou de ontvangende rekening voor altijd dat verschil afwijken.\n\n## Valuta kopen\n\nEen wissel is een overboeking tussen twee rekeningen in verschillende valuta's. Er is niets anders nodig: het bedrag dat vertrok, het bedrag dat aankwam en de twee rekeningen.\n\n> Een overboeking tussen rekeningen van verschillende eigenaren is geen overboeking — het is een uitgave aan de ene kant. Overboekingen zijn voor geld dat van u blijft."
       },
+      "fees": {
+        "title": "Kosten bij een boeking",
+        "summary": "Wat de bank er bovenop hield, naast het bedrag genoteerd.",
+        "body": "Een kaart in het buitenland, een overboeking tussen banken, een opname bij een exchange — de bank houdt vaak iets bovenop het bedrag zelf. Dat zijn kosten, en een boeking draagt ze naast haar bedrag.\n\n---\n\n## Ze invullen\n\nOpen **Extra** in het formulier en vul **Kosten** in. Ze hebben een eigen valuta, de valuta van de rekening tot je een andere kiest. Laat je het leeg, dan heeft de boeking geen kosten.\n\n## Wat het verandert\n\n- Het saldo van de rekening. De kosten verlaten de rekening samen met het bedrag.\n- Verder niets. Het bedrag blijft wat je typte, en een budget rekent de kosten niet aan zijn categorie toe.\n\n## Waar het staat\n\nOpen een boeking en de kosten staan in haar details. Een gekoppelde monobank-rekening meldt de provisie van de bank, dus die boekingen komen binnen met de kosten al ingevuld.\n\n## Het rapport Kosten\n\nRapporten heeft een eigen paneel voor kosten: het totaal in de periode, daarna hetzelfde totaal per rekening en per soort boeking. Tik op een rekening om de boekingen erachter te zien.\n\n---\n\n> Kosten in een andere valuta worden omgerekend tegen de koers die aan de boeking hangt, net als al het andere, dus het cijfer van vorige maand beweegt niet mee met de koersen van vandaag."
+      },
       "names": {
-        "title": "Onderdeel, ontvanger, categorie, label",
-        "summary": "Vier velden die vier verschillende vragen beantwoorden.",
-        "body": "Vier velden beschrijven een transactie, en elk beantwoordt een andere vraag.\n\n---\n\n## Item — wat je kocht\n\nVrije tekst, één regel. *Koffie. Tramkaartje. Nieuwe banden.*\nTyp een item dat je eerder hebt ingevoerd en de app vult de rest van de transactie aan de hand van de vorige keer in.\n\n## Tegenpartij — wie er betaald werd\n\nDe winkel, de persoon, de dienst. Tegenpartijen vormen een eigen lijst: dezelfde naam is één tegenpartij, ongeacht waar deze naast stond.\n\n## Categorie — uit welk potje het kwam\n\nHete veld waarop overzichten zijn gebaseerd. Categorieën kunnen zo diep nesten als je wilt: *Voeding › Boodschappen › Markt.* Een categorie is ofwel een uitgave- ofwel een inkomstenategorie, nooit beide.\n\n## Label — al het andere dat later handig is om terug te vinden\n\nEen vakantie, een project, een persoon met wie je kosten deelt. Een transactie kan zoveel labels hebben als je wilt; een filter vindt ze.\n\n---\n\n> Alleen om de categorie wordt gevraagd. De rest is aanwezig wanneer dat nodig is, en leeg wanneer dat niet hoeft."
+        "title": "Wat een transactie beschrijft",
+        "summary": "Een bedrag, een categorie, een rekening — en de lijst van wat je kocht.",
+        "body": "Vier dingen beschrijven een transactie, en elk beantwoordt een andere vraag.\n\n---\n\n## Het bedrag — hoeveel eraf ging of bijkwam\n\nHet enige veld dat altijd nodig is. Uitgaven zijn negatief, inkomsten positief; het teken zet de app zelf, naar het gekozen type.\n\n## De categorie — uit welke zak\n\nHet veld waar de rapporten op rusten. Categorieën nestelen zo diep als je wilt: *Eten › Boodschappen › Markt.* Een categorie hoort bij uitgaven of bij inkomsten, nooit bij allebei.\n\n## De rekening — waar het geld stond\n\nDe kaart, het contant, de spaarrekening. Een overboeking noemt er twee en telt niet als uitgave en niet als inkomst.\n\n## De lijst — wat er werkelijk gekocht is\n\nEén regel per artikel: *koffie, brood, nieuwe banden.* Elke regel mag een eigen prijs dragen. Uit de lijst komen de rapporten Artikelen en Lijsten.\n\n---\n\n> Naast deze vier staan de labels, voor wat een categorie niet beantwoordt: een vakantie, een verbouwing, iemand met wie je kosten deelt."
+      },
+      "items": {
+        "title": "Artikelen en hun prijzen",
+        "summary": "Een transactie draagt een lijst, en elke regel mag een prijs dragen.",
+        "body": "Een aankoop is zelden één ding, dus een boeking bevat een lijst in plaats van een naam.\n\n---\n\n## De lijst schrijven\n\nTyp een regel en druk op **Artikel toevoegen**, of typ gewoon een komma — beide sluiten de regel af en openen de volgende. Elke regel is achteraf te bewerken, en het kruisje verwijdert hem.\n\nSchrijf je liever één regel en ben je klaar, zet dan **Items één voor één toevoegen** uit in **Instellingen › Transacties › Artikelen**, en het veld wordt weer gewone tekst.\n\n## De prijs naast een regel\n\nHet smalle veld naast een regel is wat die regel kostte. Het is optioneel en verandert niets: het totaal van de boeking blijft wat je typte. Het bestaat zodat een bon volledig bewaard kan worden, en zodat het rapport Artikelen kan zeggen wat een koffie echt kost.\n\nBevat een boeking één regel, dan is het hele totaal gewoon van die regel. Bevat ze er meerdere, dan toont de kaart boven de lijst hoeveel van het totaal de geschreven prijzen dekken.\n\n## De catalogus\n\n**Instellingen › Ordening › Artikelen** toont elke regel die je ooit schreef, hoe vaak elke gekocht is, en laat je er een gebruikelijke prijs en categorie aan geven.\n\n---\n\n> Regels worden zonder onderscheid in hoofdletters vergeleken: *Koffie*, *koffie* en *KOFFIE* zijn één regel, bewaard onder de spelling die je eerst gebruikte."
+      },
+      "receipts": {
+        "title": "Een bon lezen",
+        "summary": "Fotografeer hem en bedrag, valuta en elke regel worden ingevuld.",
+        "body": "Een bon bevat al alles wat een boeking nodig heeft, dus de app kan hem voor je lezen.\n\n---\n\n## Hoe het gaat\n\nOpen **Foto toevoegen** en zet bovenaan **Bon scannen** aan: de foto die je daarna toevoegt, uit de camera of de galerij, leest het model, en het vult het bedrag, de valuta en elke regel met de betaalde prijs in. De schakelaar staat uit telkens als het venster opent, en staat hij uit, dan wordt de foto alleen bijgevoegd.\n\nHoe dan ook blijft de foto als bijlage bij de transactie, dus het papiertje mag weg.\n\n## Bij een bestaande boeking\n\nScannen in een geopende boeking voegt alleen regels toe. Niets wat er al stond wordt verwijderd, totaal en valuta blijven ongemoeid, en een boeking van de bank blijft een bankboeking. De regels uit de bon zijn omlijnd in de app-kleur, zodat je ziet wat de scan bracht.\n\n## De foto's en je back-ups\n\nElke back-up die de app maakt neemt de bonfoto's mee, als `photos.zip` naast het kasboek, en die back-up herstellen brengt ze terug. Een losse `photos.zip` haal je terug met **Herstellen uit een reservekopie** op het scherm Back-ups: de foto's keren terug en het kasboek blijft zoals het is.\n\n## Wat het nodig heeft\n\nEen sleutel voor een model dat kan zien. Elk van de drie aanbieders volstaat; stel het in via **Instellingen › Assistent**. Zonder sleutel zegt de knop dat en doet verder niets.\n\n---\n\n> De afbeelding gaat naar het model dat je koos en naar niemand anders. Wat terugkomt is een concept: controleer het voor je opslaat."
+      },
+      "sources": {
+        "title": "Waar een boeking vandaan kwam",
+        "summary": "Elke transactie onthoudt wie haar schreef.",
+        "body": "Een boeking met de hand en een boeking van een bank verdienen niet hetzelfde vertrouwen, dus elke draagt haar herkomst.\n\n---\n\n## De herkomsten\n\n- **Met de hand** — je typte haar.\n- **Spraak** — ingesproken bij de widget of de assistent.\n- **Assistent** — de assistent stelde haar voor en jij nam haar aan.\n- **Bon** — gelezen van een foto van een bon.\n- **Melding** — gebouwd uit een bankmelding op je telefoon.\n- **Banksync** — opgehaald bij een gekoppelde bank.\n- **Import** — binnengehaald uit een andere app.\n- **Schema** — aangemaakt door een terugkerende regel.\n\n## Waar het staat\n\nOpen een boeking en de herkomst staat in de lijst met details. Een boeking van een gekoppelde bank toont daar in plaats daarvan de naam van die koppeling, met het moment waarop ze binnenkwam. De herkomst verandert daarna nooit: een bankboeking bewerken, of er een bon in scannen, laat haar zoals ze was.\n\n---\n\n> Een boeking van een gekoppelde bank komt binnen als concept, tenzij **Van gekoppelde banken — als concept** uit staat in **Instellingen › Transacties › Binnenkomende transacties**. Een concept is aan jou om aan te nemen, te bewerken of weg te gooien, en het blijft tot dan buiten de rapporten."
       }
     },
     "accounts": {
@@ -942,6 +917,11 @@
       }
     },
     "data": {
+      "backups": {
+        "title": "Back-ups beheren",
+        "summary": "Waar kopieën staan, hoeveel er blijven en hoe er een terugkomt.",
+        "body": "Een back-up is het enige deel van de app dat de telefoon moet overleven, dus het loont te weten waar hij staat.\n\n---\n\n## Waar ze staan\n\nElke back-up is een map in de eigen opslag van de app: het kasboek, met de bonfoto's ernaast. Verwijder je de app, dan verdwijnt die opslag, en de back-ups met hem.\n\nDe nieuwste twintig blijven. Een eenentwintigste verwijdert de oudste.\n\n## Een eigen map\n\nDruk op **Map voor kopieën kiezen** onder de lijst, en elke nieuwe back-up wordt ook daar geschreven. Die map ligt buiten de app, dus de kopieën erin overleven het verwijderen. **Vergeet de map** stopt het.\n\n## Volgens schema\n\nOnder **Importeren en exporteren** maakt **Automatische kopie** er een om de zoveel uur, dagen of weken. Android voert dat op de achtergrond uit wanneer het wil, dus het precieze moment verschuift.\n\n## Er een terughalen\n\n- **Hiervan herstellen**, naast een back-up in de lijst, vervangt alles in de app door die back-up, foto's inbegrepen.\n- **Herstellen uit een reservekopie**, onder de lijst, neemt een bestand van waar dan ook: een `.osb`-kasboek, een `photos.zip` met bonnen, of een van beide versleuteld als `.enc`. Een kasboek vervangt alles; een fotoarchief zet alleen de foto's terug.\n\n## Alles wissen\n\n**Alle gegevens wissen**, onderaan **Importeren en exporteren**, maakt het kasboek leeg en verwijdert de app-vergrendeling en de sleutels die je bewaarde.\n\n> Herstellen en wissen zijn niet terug te draaien, en beide vragen het eerst."
+      },
       "import": {
         "title": "Gegevens uit een andere app overzetten",
         "summary": "Een Bluecoins-backdrop, door jou gekoppeld voordat er iets wordt geschreven.",
@@ -950,41 +930,29 @@
       "formats": {
         "title": "Wat elk formaat bevat",
         "summary": "Drie manieren om te exporteren, en wat elk daarvan overleeft.",
-        "body": "De app schrijft drie soorten bestanden, elk met een eigen doel.\n\n---\n\n## .osb — het volledige grootboek\n\nEen gewone SQLite-database met een eigen naam. Alles staat erin: rekeningen, categorieën, budgetten, regels, bijlagen en elke transactie. Dit is een back-up en hiermee herstel je de app naar exact dezelfde staat.\n\nDe extensie zorgt ervoor dat de telefoon het bestand niet met een andere app opent. De inhoud is volledig open.\n\n## JSON — het grootboek als tekst\n\nElke entiteit in een leesbare structuur, handig voor een andere tool of om een convertor te schrijven. Dit bevat de gegevens, niet de app: instellingen, bijlagen en je schermindeling ontbreken.\n\n## CSV — een tabel met transacties\n\nEén rij per transactie, voor een spreadsheet. Datum, type, bedrag, valuta, rekening, categorie, begunstigde, notitie. Rekeningen en categorieën zijn namen en geen links, dus een CSV is een overzicht in plaats van een back-up.\n\n---\n\n> Het herstellen van een `.osb` vervangt wat op de telefoon staat. Het importeren van een JSON voegt gegevens toe."
+        "body": "De app schrijft drie soorten bestanden, en ze zijn goed voor drie verschillende dingen.\n\n---\n\n## .osb — het hele kasboek\n\nEen gewone SQLite-database met een eigen naam. Rekeningen, categorieën, budgetten, regels en elke boeking staan erin, en hem herstellen zet de app precies terug waar ze was.\n\nEen back-up van de app is een map met twee bestanden: `ledger.osb`, deze database, en `photos.zip`, de bonfoto's bij je boekingen. **Reservekopie (.osb)** onder Exporteren bewaart alleen het kasboek, zonder de foto's.\n\nDe extensie bestaat zodat de telefoon het niet met iets anders opent. Aan de inhoud is niets eigendomsrechtelijks.\n\n## JSON — het kasboek als tekst\n\nElke entiteit in een leesbare structuur, om naar een ander hulpmiddel te verhuizen of een converter te schrijven. Het draagt de gegevens, niet de app: instellingen, bijlagen en de indeling van je schermen zitten er niet in. De app schrijft JSON maar leest het niet terug.\n\n## CSV — een tabel met boekingen\n\nEén rij per boeking, voor een spreadsheet. Datum, soort, bedrag, valuta, rekening, categorie, artikelen, notitie en kosten. Rekeningen en categorieën zijn er namen in, geen koppelingen, dus een CSV is eerder een rapport dan een back-up.\n\n---\n\n> Een `.osb` herstellen vervangt wat er op de telefoon staat. Er wordt niets samengevoegd."
       },
       "sealed": {
         "title": "Versleutelde back-ups",
         "summary": "Een kopie waar de vinder niets mee kan.",
-        "body": "Een back-up is een volledige kopie van alles wat je hebt vastgelegd. Op een telefoon, in een cloudfmap of in een chat met jezelf: het is een bestand, en bestanden zwerven rond.\n\n---\n\n## Wat versleuteling doet\n\nDe kopie wordt versleuteld voordat deze de app verlaat, met een wachtwoord naar keuze. Zonder dat wachtwoord is het bestand slechts een reeks bytes. Met het wachtwoord leest de app het weer exact zo in.\n\n## Een eigen wachtwoord\n\nHet back-upwachtwoord is niet de PIN van de app. De PIN beveiligt de telefoon in je zak, daar zijn zes cijfers genoeg voor, en die kun je direct wijzigen als dat nodig is. Een bestand in de cloud kan worden gekopieerd en eindeloos worden aangevallen, dus daar is een echt wachtwoord voor nodig.\n\n## Wat je ermee doet\n\nSchrijf het ergens op waar het niet op de telefoon staat. Er is geen herstelmogelijkheid: de app kan een versleutelde kopie niet openen zonder het wachtwoord, en niemand anders kan dat ook. Dat is precies de bedoeling.\n\n> Automatische kopieën kunnen ook worden versleuteld. Stel het wachtwoord eenmalig in, en elke volgende kopie die de app maakt wordt daarmee versleuteld."
-      }
-    },
-    "cloud": {
-      "what": {
-        "title": "Wat er wordt geüpload",
-        "summary": "Eén bestand, wanneer je erom vraagt, en verder niets.",
-        "body": "Het koppelen van een clouddienst doet één ding: het geeft de app een map om een back-up in te zetten.\n\n---\n\n## Wat er wordt geüpload\n\nHet nieuwste back-upbestand, en alleen wanneer er een back-up wordt gemaakt — handmatig of volgens het ingestelde schema. Dit is dezelfde bestand dat de app op de telefoon opslaat.\n\n## Wat nooit wordt geüpload\n\n- Je transacties als transacties. Er wordt nergens rij voor rij iets gesynchroniseerd.\n- Je sleutels en banktokens. Deze staan in de beveiligde opslag van de telefoon en maken geen deel uit van een back-up.\n- Helemaal niets als je geen dienst hebt gekoppeld.\n\n## Waar het terechtkomt\n\nIn een eigen map van de app in je account. De app kan alleen zien wat het daar zelf heeft geplaatst en heeft geen toegang tot de rest van je bestanden.\n\n> Versleutel de back-ups voordat je uploads inschakelt. Een cloudaccount is slechts één wachtwoord verwijderd van iemand anders, en een versleuteld bestand is voor hen waardeloos."
-      },
-      "services": {
-        "title": "Drive, Dropbox, OneDrive",
-        "summary": "Drie diensten, één interface, één verschil daartussen.",
-        "body": "Alle drie doen hetzelfde werk en worden op dezelfde manier gekoppeld: je logt in, de app krijgt een map en back-ups gaan daarheen.\n\n---\n\n## Wat elke dienst van je vraagt\n\n- **Dropbox** — een login en een map. Niets te registreren, niets te configureren.\n- **Google Drive** — een Google-login en toegang die beperkt is tot de eigen map van de app.\n- **OneDrive** — een Microsoft-login, onder dezelfde voorwaarden.\n\n## Ontkoppelen\n\nOntkoppelen vergeet de verbinding en stopt uploads. Bestanden die al zijn geüpload, blijven staan; de app kan niet verwijderen waartoe hij geen toegang meer heeft, en zou dat ook niet doen zonder te worden gevraagd.\n\n## Een andere toevoegen\n\nEen dienst is één bestand dat één interface implementeert. Niets in de app weet het verschil daartussen, wat de reden is dat de derde een middag koste in plaats van een herschrijving.\n\n> Er is tegelijkertijd slechts één dienst gekoppeld. Een andere kiezen vervangt de eerste."
-      },
-      "auto": {
-        "title": "Automatische uploads",
-        "summary": "Wanneer ze worden uitgevoerd en wat er gebeurt als dat niet lukt.",
-        "body": "Automatische upload stuurt elke nieuwe back-up naar de gekoppelde dienst zonder dat dit wordt gevraagd.\n\n---\n\n## Wanneer deze wordt uitgevoerd\n\nNadat er een back-up is gemaakt — op het door jou ingestelde ritme of handmatig. Er is geen apart uploadschema: er wordt een kopie gemaakt en de kopie gaat omhoog.\n\n## Wanneer dat niet lukt\n\nDe upload wordt overgeslagen en de app meldt dit. Er achterblijft geen half bestand in de map en de kopie op de telefoon wordt niet beïnvloed. De volgende back-up probeert het opnieuw.\n\nDe gebruikelijke redenen:\n\n1. Geen verbinding.\n2. De dienst is ontkoppeld of de toestemming is ingetrokken.\n3. De sleutels zijn vergrendeld en er kan geen verzegelde kopie worden geschreven.\n\n## Controleren\n\nHet cloud-scherm toont wanneer de laatste upload plaatsvond. Als die datum ouder is dan de laatste back-up, is er geen upload doorgekomen.\n\n> Een upload gebeurt nooit ongemerkt via mobiele data zonder dat er eerst een back-up is gemaakt — er is geen achtergrondverkeer behalve de kopie zelf."
+        "body": "Een back-up is een volledige kopie van alles wat je ooit vastlegde. Op een telefoon, in een cloudmap, in een chat met jezelf — het is een bestand, en bestanden zwerven rond.\n\n---\n\n## Wat versleutelen doet\n\nEen versleutelde back-up wordt al bij het schrijven versleuteld, met een wachtwoord naar keuze. Beide bestanden worden verzegeld: het kasboek wordt `ledger.osb.enc` en het fotoarchief `photos.zip.enc`. Zonder het wachtwoord zijn ze slechts bytes. Met het wachtwoord leest de app ze precies zoals ze waren.\n\n## Een eigen wachtwoord\n\nHet back-upwachtwoord is niet de PIN van de app. De PIN beveiligt een telefoon in je zak, daar zijn zes cijfers genoeg voor, en je kunt hem wijzigen zodra je iets vermoedt. Een bestand in een cloud kan gekopieerd en aangevallen worden zolang iemand maar wil, en heeft een echt wachtwoord nodig.\n\n## Wat je ermee doet\n\nSchrijf het op ergens anders dan op de telefoon. Er is geen herstel: de app kan een versleutelde kopie niet openen zonder het wachtwoord, en niemand anders ook. Daar gaat het juist om.\n\n> Ook automatische kopieën worden versleuteld zodra het wachtwoord is ingesteld. Een **Reservekopie (.osb)** uit Exporteren niet: dat is het kale kasboek."
       }
     },
     "security": {
       "lock": {
         "title": "Het slot en waar sleutels zich bevinden",
         "summary": "Wat de pincode beschermt en wat de sleutels beschermt.",
-        "body": "Twee verschillende dingen worden op twee verschillende manieren beveiligd.\n\n---\n\n## Het app-slot\n\nEen pincode of de biometrie van de telefoon zelf, gevraagd wanneer de app wordt geopend. Dit voorkomt dat iemand die je ontgrendelde telefoon vasthoudt je grootboek leest. Het is geen versleuteling: de database staat hoe dan ook op de telefoon.\n\n## De sleutels\n\nAPI-sleutels en banktokens bevinden zich niet in de database. Ze staan in de beveiligde opslag van de telefoon, die op moderne Android-apparaten hardware-matig wordt ondersteund, en worden alleen gelezen op het moment dat ze worden gebruikt.\n\nWanneer de kluis is vergrendeld, melden de assistent en de banken dit duidelijk in plaats van op een andere manier te falen.\n\n## Wat in te schakelen\n\n- Een slot, als iemand anders ooit je telefoon vasthoudt.\n- Verzegelde back-ups, als er ooit een kopie de telefoon verlaat.\n- Beide, als je de telefoon buiten je huis bij je draagt.\n\n> Het slot kan ook worden vereist voordat een widget het formulier opent, zodat een vergrendelde telefoon geen transacties toevoegt vanaf het startscherm."
+        "body": "Twee verschillende dingen worden op twee verschillende manieren beveiligd.\n\n---\n\n## Het app-slot\n\nEen pincode of de biometrie van de telefoon zelf, gevraagd wanneer de app wordt geopend. Dit voorkomt dat iemand die je ontgrendelde telefoon vasthoudt je grootboek leest. Het is geen versleuteling: de database staat hoe dan ook op de telefoon.\n\n## De sleutels\n\nAPI-sleutels en banktokens bevinden zich niet in de database. Ze staan in de beveiligde opslag van de telefoon, die op moderne Android-apparaten hardware-matig wordt ondersteund, en worden alleen gelezen op het moment dat ze worden gebruikt.\n\n## Wat in te schakelen\n\n- Een slot, als iemand anders ooit je telefoon vasthoudt.\n- Verzegelde back-ups, als er ooit een kopie de telefoon verlaat.\n- Beide, als je de telefoon buiten je huis bij je draagt.\n\n> Het slot kan ook worden vereist voordat een widget het formulier opent, zodat een vergrendelde telefoon geen transacties toevoegt vanaf het startscherm."
       },
       "apk": {
         "title": "Wat de build prijsgeeft",
         "summary": "Gemeten aan het geleverde bestand, niet op basis van aannames.",
         "body": "Een APK is een zip-bestand. Iedereen die er een heeft, kan deze uitpakken, de resources lezen en de code decompileren. De vraag is dus niet of het leesbaar is, maar wat er te vinden is.\n\n---\n\n## Wat er niet in zit\n\n- Geen API-sleutel. Niet die van jou, niet die van de ontwikkelaar — er is geen server, geen account en niets om te factureren.\n- Geen token, geen wachtwoord, geen seed.\n- Geen grootboek. Je data verlaat nooit de telefoon waarop deze is geschreven.\n\n## Wat er wel in zit\n\nDe code, de interfacetevsts in elke taal waarin de app wordt geleverd, en de iconen. Dit staat sowieso allemaal op GitHub.\n\n## Waarom het zo is gebouwd\n\nOmdat het alternatief een sleutel in `strings.xml` is, één `grep` verwijderd van iedereen, en een rekening op jouw naam. Een sleutel die je plakt, is een sleutel die alleen jouw telefoon heeft.\n\n> De releasebuild is verkleind en gestript, wat het lezen ervan omslachtig maakt in plaats van onmogelijk. Dat is de eerlijke beschrijving van wat obfuscatie oplevert."
+      },
+      "diagnostics": {
+        "title": "Diagnose versturen",
+        "summary": "Een logboek van wat de app deed, nooit van wat jij uitgaf.",
+        "body": "Als er iets misgaat — een sync die stopt, een import die weigert — houdt de app een kort logboek bij dat het achteraf kan verklaren. Het blijft op de telefoon tot je het zelf verstuurt.\n\n---\n\n## Het versturen\n\nOpen **Over** en zoek **Diagnose**. Daar staan twee knoppen:\n\n- **Per e-mail versturen** — opent je mailapp met het bestand bijgevoegd en zonder ontvanger. Zonder mailapp opent in plaats daarvan het deelmenu.\n- **Opslaan in een map** — schrijft het bestand in de map die je voor kopieën koos, of vraagt je er een te kiezen.\n\n## Wat het logboek bevat\n\n- Bovenaan: de appversie en build, de Android-versie en het telefoonmodel.\n- Wat de app deed en wanneer: een achtergrondrun begon, een banksync schreef een paar regels, een import mislukte.\n- Aantallen, duur en de namen van fouten.\n\n## Wat het nooit bevat\n\n- Bedragen, saldi, notities, begunstigden, of de namen van je rekeningen, categorieën en labels.\n- De tekst van meldingen, en wat je de assistent vroeg.\n- Tokens, sleutels en wachtwoorden.\n\nLange reeksen cijfers, IBAN's, tokenachtige tekenreeksen en e-mailadressen worden gemaskeerd voordat een regel wordt geschreven, als tweede beveiliging.\n\n---\n\n> Er wordt niets automatisch verstuurd. Het logboek groeit op de telefoon nooit voorbij twee kleine bestanden, en het vertrekt alleen als je op een van die knoppen drukt."
       },
       "widgets": {
         "title": "Widgets en de beveiliging",
@@ -996,12 +964,12 @@
       "setting": {
         "title": "Een limiet instellen",
         "summary": "Een categorie, een bedrag en hoe vaak alles opnieuw begint.",
-        "body": "Een budget is een limiet op één categorie. Het draagt een bedrag, de valuta van dat bedrag en een periode: wekelijks, maandelijks, per kwartaal of jaarlijks.\n\n---\n\n## Wat een periode betekent\n\nDe periode is geen tijdvak waarvoor u een begin kiest; het is een ritme. Een maandbudget begint op de eerste van elke maand opnieuw, een weekbudget aan het begin van elke week. Wat vóór de wissel is uitgegeven, blijft bij de periode waartoe het behoorde.\n\n## Eén categorie of een hele tak\n\nEen limiet op een bovenliggende categorie telt alles daaronder. Zet hem op Eten en de koffie en de boodschappen worden samen geteld. Zet er ook een op Koffie en beide worden apart geteld — de smallere limiet gaat niet twee keer van de bredere af.\n\n## Binden aan één rekening\n\nEen budget kan tot één rekening worden beperkt. Laat u dat open, dan telt het de categorie ongeacht waar het geld vandaan kwam.\n\n> Een limiet is een maat, geen regel. Er wordt niets geblokkeerd wanneer hij wordt overschreden; het getal draait zich gewoon om en zegt het."
+        "body": "Een budget is een limiet op één categorie. Het heeft een bedrag, de valuta van dat bedrag, en een periode — wekelijks, maandelijks, per kwartaal of jaarlijks.\n\n---\n\n## Wat een periode betekent\n\nDe periode is geen tijdsduur waarvan je een begin kiest; het is een ritme. Een maandbudget begint opnieuw op de eerste van elke maand, een weekbudget aan het begin van elke week. Wat voor de wissel werd uitgegeven, blijft bij de periode waar het bij hoorde.\n\n## Precies één categorie\n\nEen limiet telt de categorie waarop hij staat, en niets daaronder. Een budget op Eten bevat wat onder Eten zelf geschreven is; de koffie onder Koffie heeft een eigen budget nodig.\n\n## Een budget aan één rekening koppelen\n\nEen budget kan beperkt worden tot één rekening. Zonder die keuze telt het de categorie, waar het geld ook vandaan kwam.\n\n> Een limiet is een maat, geen regel. Er wordt niets geblokkeerd als hij overschreden is; het cijfer slaat gewoon om en zegt het je."
       },
       "counting": {
         "title": "Wat ertegen meetelt",
-        "summary": "Geaccepteerde uitgaven in de categorie, omgerekend naar de valuta van het budget.",
-        "body": "Een budget telt wat er in de lopende periode werkelijk in zijn categorie is uitgegeven.\n\n---\n\n## Wat meetelt\n\n- Uitgaven in de categorie of in elke categorie daaronder.\n- Alleen geaccepteerde transacties. Een concept wacht tot u het accepteert, een geannuleerde komt nooit aan.\n- Alleen transacties die in de statistieken meetellen. Wat u opzij hebt gezet, staat ook hier opzij.\n\n## Wat niet\n\n- Inkomsten, welke categorie ze ook dragen.\n- Overboekingen tussen eigen rekeningen — geld verplaatsen is het niet uitgeven.\n- Een saldocorrectie, tenzij u die in de statistieken laat meetellen.\n\n## Valuta's\n\nEen transactie in een andere valuta wordt omgerekend tegen de koers die op de transactie zelf is vastgelegd, niet tegen die van vandaag. Wat het budget voor een vorige week toont, schuift niet mee met de koersen.\n\n> Boven de limiet wordt getoond als het bedrag waarmee hij is overschreden, niet als een negatieve rest — de vraag is meestal hoe ver eroverheen, niet hoe ver van nul."
+        "summary": "Aangenomen uitgaven in precies die categorie, min wat terugkwam.",
+        "body": "Een budget telt wat er in de huidige periode werkelijk is uitgegeven in zijn categorie.\n\n---\n\n## Wat telt\n\n- Uitgaven in die categorie zelf. Een categorie daaronder telt niet mee: een budget op Eten ziet niet wat onder Boodschappen geschreven is.\n- Terugbetalingen in de categorie. Een uitgave met een plus — geld dat terugkomt — haalt haar bedrag van het uitgegevene af.\n- Alleen aangenomen boekingen. Een concept wacht tot je het aanneemt, en een geannuleerde komt nooit aan.\n\n## Wat niet\n\n- Inkomen, welke categorie het ook draagt.\n- Overboekingen tussen je eigen rekeningen — geld verplaatsen is het niet uitgeven.\n- Saldocorrecties.\n\n## Als er meer terugkwam dan er uitging\n\nEen periode waarin terugbetalingen de uitgaven overtreffen, telt als niets uitgegeven. Het budget toont zijn hele limiet als resterend, nooit meer, en er komt geen waarschuwing.\n\n## Valuta's\n\nEen boeking in een andere valuta wordt omgerekend tegen de koers die aan de boeking zelf hangt, niet tegen die van vandaag. Wat het budget voor een week terug toont, schuift niet mee met de koersen.\n\n> Boven de limiet wordt getoond als het bedrag waarmee hij overschreden is, niet als negatief restant — de vraag is meestal hoe ver erover, niet hoe ver van nul."
       }
     },
     "reports": {
@@ -1014,13 +982,18 @@
         "title": "Wat de rapporten weglaten",
         "summary": "Overboekingen, en alles wat je hebt uitgesloten.",
         "body": "Een rapport is een optelling volgens regels, en de regels tellen zwaarder dan de som.\n\n---\n\n## Overboekingen worden nooit meegeteld\n\nGeld verplaatsen van contant naar een pas is geen uitgave. Als je dat zou meetellen, lijkt een maand waarin je geld verplaatste op een maand waarin je het uitgaf. Beide helften van een overboeking worden uitgesloten van beide totalen.\n\n## Uitgesloten rekeningen staan buiten het totaal\n\nEen rekening waarvan het type in de uitgesloten groep valt, wordt bijgehouden maar niet opgeteld bij je vermogen of je besteedbare geld. Verder verandert er niets aan.\n\n## Wat inkomsten en uitgaven hier betekenen\n\nHet teken van het bedrag, en niets anders. Een terugbetaling is inkomen omdat er geld binnenkwam; een negatieve inkomenscategorie is niet nodig en bestaat niet.\n\n## Eerst omrekenen, dan optellen\n\nBedragen in andere valuta worden omgerekend naar de basisvaluta met de wisselkoers die bij elke transactie is vastgelegd, en pas daarna opgeteld. Daarom verandert het rapport van vorig jaar niet wanneer de koers van vandaag wijzigt.\n\n> Een categorie zonder transacties in de periode verschijnt niet. Een lege categorie biedt geen informatie."
+      },
+      "tabs": {
+        "title": "De negen rapporten",
+        "summary": "Eén periode en negen manieren om ernaar te kijken.",
+        "body": "De balk links bevat alle rapporten. Ze lezen allemaal dezelfde periode, één keer bovenaan gekozen.\n\n---\n\n## Wat elk beantwoordt\n\n- **Overzicht** — wat de periode kostte en hoe dat staat tegenover de vorige.\n- **Categorieën** — waar het geld heen ging, als balk die je aantikt om alleen de categorieën te houden die je aangaan.\n- **Artikelen** — wat er gekocht is, regel voor regel, hoe vaak en voor hoeveel.\n- **Lijsten** — dezelfde aankopen in hun geheel, zodat een herhaald mandje als één ding verschijnt.\n- **Labels** — wat elk label kostte.\n- **Budgetten** — elk budget tegenover wat de periode werkelijk uitgaf.\n- **Stroom** — inkomen tegenover uitgaven, periode na periode.\n- **Vermogen** — wat je bezit, door de tijd.\n- **Kosten** — wat banken en exchanges er bovenop rekenden, per rekening en per soort boeking.\n\n## Ze ordenen\n\n**Weergave › Rapportpanelen** bepaalt welke rapporten de balk bevat en in welke volgorde; er blijft er altijd minstens één. Een korte veeg omhoog of omlaag ergens op de balk gaat naar het volgende rapport.\n\n## De boekingen achter een cijfer bereiken\n\nElke rij, balk en bak is aan te tikken. Een tik opent de lijst met boekingen, al gefilterd op precies waar het cijfer uit bestond.\n\n---\n\n> Artikelen en Lijsten zijn gebouwd uit de regels die je schrijft. Een boeking zonder lijst telt mee in de totalen, maar heeft in die twee niets te tonen."
       }
     },
     "rhythm": {
       "recurring": {
         "title": "Terugkerende betalingen",
         "summary": "Wat er wordt aangemaakt, wanneer, en wat op je wacht.",
-        "body": "Huur, een abonnement, een salaris — geld dat volgens een vast schema beweegt kan eenmalig worden ingevoerd en zich herhalen.\n\n---\n\n## Wat een herhaling bevat\n\nEen volledige transactie — bedrag, rekening, categorie, begunstigde, notitie — en een ritme: dagelijks, wekelijks, maandelijks of jaarlijks, vanaf een datum naar keuze.\n\n## Wanneer het wordt uitgevoerd\n\nDe app controleert bij elke start, en een achtergrondtaak controleert terwijl de app gesloten is. Elke uitvoering die sinds de laatste controle is verschuldigd wordt aangemaakt, zodat een telefoongesprek dat een week uit stond de invoer inhaalt in plaats van deze te verliezen.\n\n## Herinneringen\n\nEen herinnering kan vooraf arriveren, twaalf uur van tevoren, zodat een betaling die je handmatig moet doen niet pas de dag erop wordt opgemerkt.\n\n## Een herhaling stoppen\n\nEen herhaling kan worden gepauzeerd of verwijderd, en geen van beide heeft invloed op de transacties die al zijn aangemaakt. Dat zijn inmiddels gewone regels.\n\n> Er wordt niets gegokt. Een herhaling maakt precies aan wat je hebt ingevoerd, op de vervaldag, en past nooit zelfstandig een bedrag aan."
+        "body": "Huur, een abonnement, een salaris — geld dat volgens een vast schema beweegt kan eenmalig worden ingevoerd en zich herhalen.\n\n---\n\n## Wat een herhaling bevat\n\nEen volledige transactie — bedrag, rekening, categorie, begunstigde, notitie — en een ritme: dagelijks, wekelijks, maandelijks of jaarlijks, vanaf een datum naar keuze.\n\n## Wanneer het wordt uitgevoerd\n\nDe app controleert bij elke start, en een achtergrondtaak controleert terwijl de app gesloten is. Elke uitvoering die sinds de laatste controle is verschuldigd wordt aangemaakt, zodat een telefoongesprek dat een week uit stond de invoer inhaalt in plaats van deze te verliezen.\n\n## Herinneringen\n\nElke terugkerende betaling die je handmatig plaatst heeft een eigen herinnering: standaard een dag voor de vervaldatum, om 12:00. In de editor kies je hoeveel dagen van tevoren en hoe laat, of zet je de herinnering uit. Een betaling die automatisch wordt geplaatst heeft geen herinnering nodig en krijgt er ook geen.\n\n## Een herhaling stoppen\n\nEen herhaling kan worden gepauzeerd of verwijderd, en geen van beide heeft invloed op de transacties die al zijn aangemaakt. Dat zijn inmiddels gewone regels.\n\n> Er wordt niets gegokt. Een herhaling maakt precies aan wat je hebt ingevoerd, op de vervaldag, en past nooit zelfstandig een bedrag aan."
       },
       "widget": {
         "title": "De widget en de invoer",
@@ -1032,7 +1005,7 @@
       "writing": {
         "title": "Een transactie noteren",
         "summary": "De plusknop, vier velden, de rest als je die nodig hebt.",
-        "body": "De **plus** onderaan de lijst opent het formulier. Alleen het bedrag is verplicht.\n\n---\n\n## De vier velden die tellen\n\n1. **Het bedrag.** Het toetsenbord is een rekenmachine: typ `12+8`, `340/2`, `(50+30)*0.9` en het komt uit op het getal. Het teken zet je met de knop **−/+** in het veld, niet met een getypte min.\n2. **De soort.** Uitgave, inkomsten of overboeking, bovenaan. Een overboeking vraagt om de tweede rekening en, als de valuta verschillen, om wat er werkelijk binnenkwam.\n3. **De rekening.** Waar het geld vandaan ging. Blijft staan op de laatste die je gebruikte.\n4. **De categorie.** Wat het was. Rapporten rusten alleen daarop.\n\n## Wat klaarligt wanneer je het nodig hebt\n\n- **Item** — wat je kocht, in je eigen woorden. Typ er een die je eerder gebruikte en de rest van het formulier vult zich als de vorige keer.\n- **Begunstigde** — aan wie er betaald is.\n- **Labels** — alles waarop je later wilt filteren.\n- **Een foto** — de paperclip hangt de bon eraan.\n- **Splitsen** — verdeelt het bedrag in delen, elk met een eigen categorie en rekening.\n\n## Snellere ingangen\n\nDe widget op het startscherm opent hetzelfde formulier. Onder het formulier staat een veld met microfoon: zeg of typ *koffie 45 met kaart* en de assistent vult de velden, jij controleert ze.\n\n> Een transactie wijzigen is hetzelfde scherm. Niets van wat je schreef gaat verloren doordat je het opnieuw opent."
+        "body": "De **plus** onderaan de lijst met boekingen opent het formulier. Niets is verplicht behalve een bedrag.\n\n---\n\n## De vier die ertoe doen\n\n1. **Het bedrag.** Het toetsenblok is een rekenmachine: typ `12+8`, `340/2`, `(50+30)*0.9`, en het komt op het getal uit. Het teken zet je met de knop **−/+** in het veld, niet door een min te typen.\n2. **Het soort.** Uitgave, inkomen of overboeking, bovenaan. Een overboeking vraagt om een tweede rekening en, als de valuta's verschillen, om wat er werkelijk aankwam.\n3. **De rekening.** Waar het geld bewoog. Die blijft op de laatst gebruikte staan.\n4. **De categorie.** Wat het was. Rapporten zijn hierop gebouwd en op niets anders.\n\n## Wat er is als je het nodig hebt\n\n- **Artikel** — wat je kocht, in je eigen woorden. Na twee letters wordt elk passend artikel aangeboden dat je eerder schreef. Kies je er een, dan krijgt de boeking het soort en het teken van de vorige keer; bedrag en valuta komen ook van die keer, en rekening en categorie zijn de rekening en categorie die je er het vaakst bij gebruikte. Wat daarvan wordt overgenomen, bepaal je in **Instellingen › Transacties › Bij het kiezen van een item invullen**.\n- **Begunstigde** — wie betaald werd.\n- **Labels** — alles waarop je later wilt filteren.\n- **Een foto** — de paperclip voegt een bon toe.\n- **Splitsen** — verdeelt het bedrag in delen, elk met een eigen categorie en rekening.\n\n## Wat wordt ingevuld\n\nDe schakelaars in **Instellingen › Transacties › Bij het kiezen van een item invullen** werken op twee plekken: als je een artikel uit de suggesties kiest, en als **Begin bij de laatste transactie** aan staat en een nieuw formulier al met de laatste transactie opengaat. Elke schakelaar hoort bij één veld; een veld met de schakelaar uit blijft zoals het was.\n\nDe assistent luistert alleen naar twee ervan, de rekening en de categorie, en alleen als **Begin bij de laatste transactie** ook aan staat: wat hij niet uit je woorden kon halen, komt uit de laatste transactie. Tags en de rest vult de assistent zo nooit in.\n\n## Snellere wegen naar binnen\n\nDe widget op het startscherm opent hetzelfde formulier. Onder het formulier staat een invoerveld met een microfoon: zeg of typ *koffie 45 met kaart* en de assistent vult de velden in, zodat jij ze kunt nakijken.\n\n> Een boeking bewerken is hetzelfde scherm. Niets wat je schreef gaat verloren door hem opnieuw te openen."
       },
       "accounts": {
         "title": "Een rekening toevoegen",
@@ -1045,23 +1018,28 @@
         "body": "Categorieën zijn het enige waarop rapporten gebouwd worden, dus tien minuten hieraan zijn goed besteed.\n\n---\n\n## Een boom, geen lijst\n\nEen categorie kan onder een andere hangen: *Eten › Boodschappen*, *Eten › Restaurant*. Het rapport leest ouder en kind, dus eten bekijk je als één getal of in delen.\n\n## Uitgave of inkomsten\n\nElke categorie is het een of het ander, en dat verandert nooit. Een terugbetaling is geen inkomstencategorie: het is geld dat terugkwam in een uitgavecategorie, en het teken van het bedrag zegt dat.\n\n## De lijst klein houden\n\nEen categorie waarop je nooit gefilterd hebt, kost je bij elke transactie een tik extra. Begin met tien. Splits pas wanneer een getal in het rapport te grof is voor een vraag die je werkelijk stelde.\n\n## Pictogram en kleur\n\nBeide optioneel. Een categorie zonder beide wordt uit haar naam getekend, elke keer in dezelfde kleur, zodat de lijst hoe dan ook leesbaar blijft.\n\n> Een categorie verwijderen laat haar transacties staan, zonder categorie. Er gaat niets verloren, en in het volgende rapport verschijnen ze als niet ingedeeld."
       },
       "tags": {
-        "title": "Labels, begunstigden en items",
-        "summary": "Drie lijsten die zichzelf vullen terwijl je schrijft.",
-        "body": "Drie velden van het formulier houden eigen lijsten bij, en alle drie groeien door gebruik.\n\n---\n\n## Begunstigden\n\nDe winkel of de persoon. Eenmaal geschreven, daarna voorgesteld. Het scherm **Payees** laat zien wat elk je gekost heeft, en hernoemt er een overal tegelijk.\n\n## Labels\n\nAlles waar een categorie geen antwoord op geeft: een vakantie, een verbouwing, iemand met wie je kosten deelt. Een transactie draagt er meerdere. Het scherm **Tags** telt hoe vaak elk gebruikt wordt, en een filter vindt ze.\n\n## Items\n\nWat je werkelijk kocht. Typ er een die je eerder gebruikte en de rest van de transactie vult zich van de vorige keer — bedrag, rekening, categorie en begunstigde. Daarom loont het item.\n\n---\n\n> Geen van de drie is verplicht. Ze bestaan zodat de vierde transactie van dezelfde soort twee tikken kost in plaats van zes."
+        "title": "Artikelen en labels",
+        "summary": "Twee lijsten die zichzelf vullen terwijl je schrijft.",
+        "body": "Twee velden van het formulier houden eigen lijsten bij, en beide groeien door gebruik.\n\n---\n\n## Artikelen\n\nWat je kocht. Begin er een te typen die je eerder gebruikte en hij wordt aangeboden; kies hem en de rest van de boeking vult zichzelf in — het bedrag van de vorige keer, de rekening en categorie die je er het vaakst bij gebruikte. Daarom loont het een artikel te schrijven.\n\nHet scherm **Artikelen** toont ze allemaal, hoe vaak elk gekocht is, en laat je er een gebruikelijke prijs en categorie aan geven.\n\n## Labels\n\nAlles waar een categorie geen antwoord op geeft: een vakantie, een verbouwing, iemand met wie je kosten deelt. Een boeking mag er meerdere dragen, en elk label houdt zijn eigen kleur. Het scherm **Labels** telt hoe vaak elk gebruikt wordt, en een filter vindt ze.\n\n---\n\n> Geen van beide is verplicht. Ze bestaan zodat de vierde boeking van een soort twee tikken kost in plaats van zes."
       },
       "appearance": {
         "title": "Het uiterlijk instellen",
         "summary": "Thema, accent, verzadiging, ondergrond en kleuren die leesbaar blijven.",
-        "body": "Alles over het uiterlijk staat onder **Appearance**, en elke wijziging is meteen te zien in het voorbeeld boven de knoppen.\n\n---\n\n## Thema\n\nLicht, donker of wat de telefoon doet. Alle drie zijn volledig getekend: donker is geen filter over licht.\n\n## Accent\n\nVeertien kleuren, of je eigen tint uit het wiel. Het accent bepaalt de knoppen, de merktekens en de ondertoon van de vlakken.\n\n## Verzadiging en ondergrond\n\n- **Verzadiging** — fel, gewoon of gedempt: hoe hard de kleuren spreken.\n- **Ondergrond** — getint volgt de accenttint; monochroom houdt zwart en grijs en laat kleur alleen waar die iets betekent: bedragen en bedieningselementen.\n\n## Kleurenzicht\n\nDeuteranopie, protanopie, tritanopie en achromatopsie vervangen de kleuren voor inkomsten, uitgaven en overboekingen door een set die onderscheidbaar blijft. Achromatopsie haalt de kleur ook uit de vlakken.\n\n## Tekstgrootte\n\nVolgt de instelling uit de toegankelijkheid van Android, of wordt hier apart gezet.\n\n> Ook de tabbladen onderaan zijn in te stellen: welke vijf schermen daar staan, kies jij."
+        "body": "Alles aan het uiterlijk staat onder **Weergave**, en elke wijziging is te zien in het voorbeeld boven de bediening.\n\n---\n\n## Thema\n\nLicht, donker, of wat de telefoon doet. Alle drie zijn volledig getekend — donker is geen filter over licht.\n\n## Accent\n\nVeertien kleuren, of je eigen tint van het wiel. Het accent bepaalt de knoppen, de markeringen en de tint van de vlakken.\n\n## Verzadiging en vlakken\n\n- **Verzadiging** — levendig, normaal of gedempt, voor hoe luid de kleuren zijn.\n- **Vlakken** — getint volgt de accenttint, monochroom houdt zwart en grijs aan en laat kleur alleen waar die iets betekent: bij bedragen en bediening.\n\n## Kleurwaarneming\n\nDeuteranopie, protanopie, tritanopie en achromatopsie vervangen elk de kleuren voor inkomen, uitgaven en overboekingen door een set die onderscheidbaar blijft. Achromatopsie haalt de kleur helemaal uit de vlakken.\n\n## Tekstgrootte\n\nVolgt de grootte uit de toegankelijkheidsinstellingen van Android, of wordt hier los ingesteld.\n\n## De schermen die je houdt\n\nDe app begint met alleen **Boekingen**. Met één scherm is er geen strook tabbladen, en het scherm heet gewoon Boekingen. Onder **Tabbladen** voeg je de kalender, budgetten, rapporten en terugkerende betalingen toe — tot vijf schermen, in de volgorde waarin je ze sleept. Boekingen blijft altijd. Vanaf twee verschijnt de strook en heet het scherm Overzicht.\n\n> Ook de rapporten worden hier geordend: **Rapportpanelen** bepaalt welke de balk bevat en in welke volgorde."
+      },
+      "sheets": {
+        "title": "Panelen en bevestigingen",
+        "summary": "Pop-ups komen van onderen, en een riskante stap vraagt één keer.",
+        "body": "Keuzes, kiezers en kleine formulieren nemen het scherm niet over. Ze komen als paneel van onderen omhoog, en het scherm erachter blijft waar het was.\n\n---\n\n## Panelen\n\nEen paneel schuift omhoog vanaf de onderrand, met een klein handvat bovenaan. Veeg het omlaag om het te sluiten.\n\n## Bevestigingen\n\nAlles wat niet terug te draaien is — verwijderen, een back-up herstellen, je gegevens wissen — vraagt één keer: **Weet je zeker dat je dit wilt doen?**, met **Annuleren** en **Bevestigen**. Annuleer of veeg het paneel weg, en er gebeurt niets.\n\n## Met de app-vergrendeling aan\n\n**Herstellen uit een reservekopie** en **Alle gegevens wissen** vragen om de PIN in plaats van een gewone bevestiging, zodat een ontgrendeld achtergelaten telefoon niet door wie hem oppakt gewist kan worden.\n\n> Eén vraag, één keer. Na het bevestigen is er geen tweede stap om door te klikken."
       },
       "security": {
         "title": "Alles op slot",
-        "summary": "Pincode, biometrie, een kluis voor sleutels en verzegelde kopieën.",
-        "body": "Beveiliging is één scherm, en het draagt vier verschillende dingen.\n\n---\n\n## De appvergrendeling\n\nEen pincode en, als je wilt, de biometrie van de telefoon. Gevraagd bij het openen. Het weerhoudt degene die je ontgrendelde telefoon vasthoudt van het lezen van je boekhouding.\n\n## De widgetvergrendeling\n\nEen transactie toevoegen vanaf het startscherm kan eerst om de pincode vragen. Aanzetten kan niet voordat er een appvergrendeling is: er zou niets te vragen zijn.\n\n## De kluis\n\nAPI-sleutels en banktokens staan niet in de database. Ze liggen in de beveiligde opslag van de telefoon, en de app zegt gewoon wanneer ze op slot zitten, in plaats van op een andere manier te falen.\n\n## Verzegelde kopieën\n\nEen eigen back-upwachtwoord, niet de pincode, versleutelt elke kopie voordat die de app verlaat. Zes cijfers volstaan voor een telefoon in je zak; een bestand in een cloud vraagt om een echt wachtwoord.\n\n---\n\n> Er is geen account en geen server. Niets hier beschermt gegevens tegen ons, want we hebben ze nooit: het beschermt een telefoon en de bestanden die hij schrijft."
+        "summary": "Pincode, biometrie, beveiligde opslag voor sleutels en verzegelde kopieën.",
+        "body": "Beveiliging is één scherm, en het bevat vier aparte dingen.\n\n---\n\n## De app-vergrendeling\n\nEen PIN, en de biometrie van de telefoon als je die wilt. Gevraagd wanneer de app opent. Het houdt wie je ontgrendelde telefoon vasthoudt weg van je kasboek.\n\n## De widgetvergrendeling\n\nEen boeking toevoegen vanaf het startscherm kan eerst om de PIN vragen. Die kan niet aan voordat er een app-vergrendeling bestaat, want er zou niets te vragen zijn.\n\n## De sleutels\n\nAPI-sleutels en banktokens staan niet in de database. Ze staan in de beveiligde opslag van de telefoon en worden pas gelezen op het moment dat ze nodig zijn.\n\n## Versleutelde back-ups\n\nEen eigen back-upwachtwoord, los van de PIN, versleutelt elke back-up die de app maakt, ook de kopieën in je map. Zes cijfers zijn genoeg voor een telefoon in je zak; een bestand in een cloudmap heeft een echt wachtwoord nodig.\n\n---\n\n> Er is geen account en geen server. Niets hier beschermt gegevens tegen ons, want wij hebben ze nooit — het beschermt een telefoon en de bestanden die hij schrijft."
       }
     }
   },
-  "payees": {
+  "items": {
     "new": "Nieuw artikel",
     "edit": "Artikel bewerken",
     "name": "Naam",
@@ -1080,7 +1058,8 @@
     "orderLeast": "Minst gebruikt",
     "orderAz": "A–Z",
     "orderZa": "Z–A",
-    "atLeast": "Minstens zoveel"
+    "atLeast": "Minstens zoveel",
+    "sort": "Sortering"
   },
   "recurring": {
     "new": "Nieuw schema",
@@ -1091,6 +1070,7 @@
     "interval": "Elke",
     "autoPost": "Automatisch boeken",
     "autoPostHint": "De boeking op de vervaldag schrijven zonder te vragen.",
+    "reminder": "Herinnering",
     "skip": "Volgende overslaan",
     "runNow": "Vervallen nu uitvoeren",
     "finished": "Afgelopen",
@@ -1107,32 +1087,6 @@
     "posted_one": "{{count}} boeking geschreven",
     "posted_other": "{{count}} boekingen geschreven"
   },
-  "cloud": {
-    "connect": "Verbinden",
-    "backup": "Reservekopie",
-    "fieldToken": "Toegangstoken",
-    "hintDropbox": "Een token dat je zelf maakt in de Dropbox App Console. Het bereikt alleen de eigen map.",
-    "hintDrive": "Een toegangstoken dat je zelf aanmaakt. Het komt alleen bij de map die Drive voor deze app bijhoudt.",
-    "services": "Waar het moet staan",
-    "chooseService": "Kies een dienst",
-    "linked": "Verbonden met {{name}}",
-    "notLinked": "Niet verbonden",
-    "uploadNow": "Nieuwste kopie uploaden",
-    "uploading": "Uploaden…",
-    "uploaded": "{{name}} geüpload",
-    "uploadNothing": "Er is nog geen kopie om te uploaden",
-    "uploadOff": "Er is geen dienst verbonden",
-    "autoUpload": "Elke kopie uploaden",
-    "autoUploadHint": "Elke automatische kopie gaat weg zodra ze gemaakt is.",
-    "lastUpload": "Laatst {{when}}",
-    "neverUploaded": "Er is nog niets geüpload",
-    "errorCredentials": "De dienst weigerde deze gegevens",
-    "errorNetwork": "De dienst was niet bereikbaar",
-    "errorRateLimited": "De dienst vraagt om een pauze",
-    "errorMalformed": "De dienst antwoordde met iets onleesbaars",
-    "errorUnsupported": "Dat kan deze dienst nog niet",
-    "hintOnedrive": "Plak een OneDrive-toegangstoken."
-  },
   "apiKeys": {
     "banking": "Bankieren",
     "ai": "AI-aanbieders",
@@ -1145,14 +1099,12 @@
     "fiatHint": "Valutakoersen.",
     "cryptoHint": "Cryptokoersen.",
     "check": "Controleren",
+    "keyPlaceholder": "Plak de sleutel",
     "keyValid": "De sleutel werkt",
     "keyInvalid": "De sleutel werd geweigerd",
     "keyUnknown": "Kon niet controleren",
     "currencies": "Valuta",
     "aiShort": "AI",
-    "about": "Hoe dit werkt",
-    "aboutBody": "De sleutels liggen versleuteld. Je wachtwoord opent ze voor het aantal dagen dat je kiest, daarna sluiten ze vanzelf. Wissen vraagt geen wachtwoord — bewust, want is de telefoon weg, dan moet het snel.",
-    "days": "Dagen",
     "attempts": "Pogingen",
     "eraseAfter": "Wissen na foute pogingen"
   },
@@ -1165,27 +1117,22 @@
     "budgetOver": "Budget overschreden",
     "budgetOverHint": "Wanneer een budget zijn limiet overschrijdt.",
     "recurringDue": "Terugkerende betaling verschuldigd",
-    "recurringDueHint": "Een halve dag voor een betaling die je handmatig plaatst.",
+    "recurringDueHint": "Elke betaling die je handmatig plaatst heeft een eigen herinnering: een dag van tevoren om 12:00, tenzij anders ingesteld in de editor.",
     "recurringDueBody": "{{name}} is verschuldigd",
-    "vaultExpiry": "Sleutelkluis sluit",
-    "vaultExpiryHint": "Voordat de kluis je sleutel vergeet en opnieuw om het wachtwoord vraagt.",
     "draftsWaiting": "Concepten wachten",
     "draftsWaitingHint": "Sommige boekingen zijn nog concept.",
-    "draftsBody": "Vul de wachtende concepten aan.",
+    "draftsCount_one": "{{count}} concept wacht om ingevuld te worden.",
+    "draftsCount_other": "{{count}} concepten wachten om ingevuld te worden.",
     "systemHint": "Verzonden door Android, komt aan met de app gesloten.",
     "inAppHint": "Getoond als melding terwijl de app geopend is.",
     "permission": "Meldingen staan uit in Android.",
-    "scheduleTitle": "Schema",
-    "everyDays": "Elke N dagen",
     "atTime": "Om",
     "daysBefore": "Dagen ervoor",
     "allow": "Toestaan",
-    "bankWrote": "Van de bank",
-    "bankWroteHint": "Wanneer een synchronisatie nieuwe transacties oplevert.",
     "channelLimits": "Limieten",
     "channelLimitsHint": "Een budget dat je al bent gepasseerd.",
     "channelReminders": "Herinneringen",
-    "channelRemindersHint": "Betalingen, concepten, een kluis die bijna sluit.",
+    "channelRemindersHint": "Betalingen, wachtende concepten.",
     "channelSync": "Synchronisatie",
     "channelSyncHint": "Wat een bank zelf in het boek schreef.",
     "confirmations": "Bevestigingen in de app tonen",
@@ -1207,7 +1154,7 @@
     "custom": "Aangepast",
     "clearAll": "Alle meldingen wissen",
     "cleared": "Meldingen gewist",
-    "autoDraft": "Zelf een concept maken",
+    "autoDraft": "Uit meldingen — concepten zelf maken",
     "autoDraftHint": "Een melding van een gekoppelde app wordt een concept."
   },
   "cashFlow": {

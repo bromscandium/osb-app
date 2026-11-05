@@ -1,10 +1,17 @@
-import { eq, sql } from 'drizzle-orm';
+import { eq, inArray, sql } from 'drizzle-orm';
 
 import { accountTypes, accounts, db } from '@/lib/db';
 import type { AccountGroup } from '@/lib/db/schema/account-types';
 import type { IconName } from '@/components/icons/names';
 import { toMicros } from '@/lib/money';
 import { newId } from '@/lib/id';
+import {
+  ACCOUNT_MOVEMENT,
+  COUNTER_MOVEMENT,
+  accountMovement,
+  counterMovement,
+  type LedgerPoint,
+} from '@/lib/db/ledger-sql';
 
 export const accountListQuery = () =>
   db
@@ -22,17 +29,12 @@ export const accountListQuery = () =>
       typeName: accountTypes.name,
       typeIcon: accountTypes.icon,
       group: accountTypes.group,
-      movement: sql<number>`coalesce((
-      select sum(t.account_amount) from transactions t
-      where t.account_id = ${accounts.id} and t.status = 'accepted'
-    ), 0)`,
-      counterMovement: sql<number>`coalesce((
-      select sum(t.counter_amount) from transactions t
-      where t.counter_account_id = ${accounts.id} and t.status = 'accepted'
-    ), 0)`,
+      movement: ACCOUNT_MOVEMENT,
+      counterMovement: COUNTER_MOVEMENT,
     })
     .from(accounts)
-    .leftJoin(accountTypes, eq(accounts.typeId, accountTypes.id));
+    .leftJoin(accountTypes, eq(accounts.typeId, accountTypes.id))
+    .orderBy(sql`${accounts.name} COLLATE NOCASE`);
 
 export const accountTypeListQuery = () =>
   db
@@ -164,3 +166,30 @@ export const setOpeningBalance = (
     .update(accounts)
     .set({ openingBalance: toMicros(opening) })
     .where(eq(accounts.id, id));
+
+export const accountFacesQuery = (ids: readonly string[]) =>
+  db
+    .select({
+      id: accounts.id,
+      name: accounts.name,
+      currency: accounts.currency,
+      icon: accounts.icon,
+      color: accounts.color,
+    })
+    .from(accounts)
+    .where(inArray(accounts.id, [...ids]));
+
+export const balancesAfterQuery = (
+  ids: readonly string[],
+  point: LedgerPoint,
+) =>
+  db
+    .select({
+      id: accounts.id,
+      currency: accounts.currency,
+      openingBalance: accounts.openingBalance,
+      movement: accountMovement(point),
+      counterMovement: counterMovement(point),
+    })
+    .from(accounts)
+    .where(inArray(accounts.id, [...ids]));

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { HelpButton } from '@/features/help/components/HelpButton';
+import { useSettled } from '@/hooks/useSettled';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -13,10 +13,10 @@ import { IconButton } from '@/components/ui/IconButton';
 import { FadeIn } from '@/components/motion/FadeIn';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { ScreenSectionList } from '@/components/layout/ScreenList';
-import { SearchBar } from '@/components/choice/SearchBar';
 import { Screen } from '@/components/layout/Screen';
-import { DrawerButton } from '@/components/navigation/DrawerButton';
+
 import { EmptyState } from '@/components/states/EmptyState';
+import { LoadingState } from '@/components/states/LoadingState';
 import { NetWorthHeader } from '@/features/accounts/components/NetWorthHeader';
 import { Text } from '@/components/ui/Text';
 import { accountBalance, netWorth } from '@/features/accounts/domain/balance';
@@ -38,28 +38,23 @@ const AccountsScreen = () => {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const [showArchived, setShowArchived] = useState(false);
-  const [query, setQuery] = useState('');
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const table = useRatesStore((state) => state.table);
   const router = useRouter();
   const locale = i18n.language;
+  const settled = useSettled();
+
   const { data } = useLiveData(
     () => accountListQuery(),
     ['accounts', 'account_types', 'transactions'],
+    [],
+    settled,
   );
 
   const rows = useMemo(
     () =>
       (data ?? [])
         .filter((account) => Boolean(account.archived) === showArchived)
-        .filter((account) => {
-          const needle = query.trim().toLowerCase();
-          if (!needle) return true;
-
-          return `${account.name} ${account.typeName ?? ''} ${account.currency}`
-            .toLowerCase()
-            .includes(needle);
-        })
         .map((account) => ({
           ...account,
           balance: accountBalance({
@@ -68,7 +63,7 @@ const AccountsScreen = () => {
             counterMovement: account.counterMovement,
           }),
         })),
-    [data, showArchived, query],
+    [data, showArchived],
   );
 
   const totals = useMemo(
@@ -103,12 +98,10 @@ const AccountsScreen = () => {
   return (
     <Screen
       padded={false}
-      leading={<DrawerButton label={t('common.menu')} />}
+      back
       title={t('tabs.accounts')}
       action={
         <View className="flex-row items-center gap-2">
-          <HelpButton section="accounts" />
-
           <IconButton
             icon="Shapes"
             label={t('accounts.typeTitle')}
@@ -130,11 +123,25 @@ const AccountsScreen = () => {
             selected={showArchived}
             onPress={() => setShowArchived((current) => !current)}
           />
+
+          <IconButton
+            icon="Plus"
+            label={t('accounts.new')}
+            tone={theme.primary}
+            onPress={() => router.push('/account/new')}
+          />
         </View>
       }
     >
-      <FadeIn key={showArchived ? 'archived' : 'open'} from={0} style={FILL}>
-        {rows.length === 0 ? (
+      <FadeIn
+        key={showArchived ? 'archived' : 'open'}
+        from={0}
+        duration={600}
+        style={FILL}
+      >
+        {data === undefined ? (
+          <LoadingState />
+        ) : rows.length === 0 ? (
           <EmptyState
             icon="Wallet"
             title={t('accounts.empty')}
@@ -144,7 +151,7 @@ const AccountsScreen = () => {
           <ScreenSectionList
             sections={sections}
             keyExtractor={(item) => item.id}
-            stickySectionHeadersEnabled
+            stickySectionHeadersEnabled={false}
             ListHeaderComponent={
               <NetWorthHeader
                 label={t('accounts.netWorth')}
@@ -210,15 +217,6 @@ const AccountsScreen = () => {
           />
         )}
       </FadeIn>
-
-      <SearchBar
-        value={query}
-        placeholder={t('common.search')}
-        clearLabel={t('common.close')}
-        createLabel={t('accounts.new')}
-        onChange={setQuery}
-        onCreate={() => router.push('/account/new')}
-      />
     </Screen>
   );
 };

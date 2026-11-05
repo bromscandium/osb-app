@@ -35,6 +35,7 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
       article('doing', 'categories', 'Shapes'),
       article('doing', 'tags', 'Tags'),
       article('doing', 'appearance', 'Palette'),
+      article('doing', 'sheets', 'SlidersHorizontal'),
       article('doing', 'security', 'ShieldCheck'),
     ],
   },
@@ -46,7 +47,11 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
       article('money', 'micros', 'Coins'),
       article('money', 'split', 'ChartPie'),
       article('money', 'transfer', 'ArrowLeftRight'),
+      article('money', 'fees', 'Percent'),
       article('money', 'names', 'Tags'),
+      article('money', 'items', 'ShoppingBag'),
+      article('money', 'receipts', 'Camera'),
+      article('money', 'sources', 'FileUp'),
     ],
   },
   {
@@ -74,12 +79,10 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
     icon: 'DatabaseBackup',
     title: 'data.title',
     articles: [
+      article('data', 'backups', 'ArchiveRestore'),
       article('data', 'import', 'ArrowDownLeft'),
       article('data', 'formats', 'FileText'),
       article('data', 'sealed', 'KeyRound'),
-      article('cloud', 'what', 'ArrowUpRight'),
-      article('cloud', 'services', 'Cloud'),
-      article('cloud', 'auto', 'RefreshCw'),
     ],
   },
   {
@@ -89,6 +92,7 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
     articles: [
       article('security', 'lock', 'Lock'),
       article('security', 'apk', 'Info'),
+      article('security', 'diagnostics', 'FileText'),
       article('security', 'widgets', 'LayoutDashboard'),
     ],
   },
@@ -100,6 +104,7 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
       article('notices', 'banks', 'Landmark'),
       article('notices', 'monobank', 'Monobank'),
       article('notices', 'binance', 'Binance'),
+      article('notices', 'background', 'RefreshCw'),
       article('notices', 'becomes', 'Bell'),
     ],
   },
@@ -119,6 +124,7 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
     articles: [
       article('reports', 'period', 'CalendarDays'),
       article('reports', 'counts', 'ChartPie'),
+      article('reports', 'tabs', 'LayoutDashboard'),
     ],
   },
   {

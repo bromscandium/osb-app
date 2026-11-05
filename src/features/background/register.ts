@@ -21,6 +21,8 @@ import {
   type Rhythm,
 } from './domain/jobs';
 import { runBackgroundWork } from './runner';
+import { errorName, logger, newRunId } from '@/lib/log';
+import { flushLog } from '@/lib/log/sink';
 
 export const TASK = 'osb-background-work';
 
@@ -29,18 +31,39 @@ const LAST_WORK = 'background.lastWorkAt';
 const AUTO_BACKUP = 'background.autoBackup';
 const RATES_MODE = 'rates.mode';
 
+const log = logger('bg');
+
 TaskManager.defineTask(TASK, async () => {
+  const runId = newRunId();
+  const started = Date.now();
+
+  log.info('task.start', { runId });
+
   try {
-    const report = await runBackgroundWork();
+    const report = await runBackgroundWork(new Date(), runId);
     await writeSetting(LAST_RUN, new Date().toISOString());
 
     if (didSomething(report)) {
       await writeSetting(LAST_WORK, new Date().toISOString());
     }
 
+    log.info('task.done', {
+      runId,
+      durationMs: Date.now() - started,
+      ...report,
+    });
+
     return BackgroundTask.BackgroundTaskResult.Success;
-  } catch {
+  } catch (failure) {
+    log.error('task.failed', {
+      runId,
+      durationMs: Date.now() - started,
+      error: errorName(failure),
+    });
+
     return BackgroundTask.BackgroundTaskResult.Failed;
+  } finally {
+    flushLog();
   }
 });
 

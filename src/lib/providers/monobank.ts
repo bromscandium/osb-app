@@ -1,4 +1,5 @@
 import { alphaCode } from './iso4217';
+import type { Micros } from '@/lib/money';
 import { fromMinorUnits } from './minor-units';
 import {
   failed,
@@ -40,6 +41,7 @@ export interface MonobankStatementRow {
   mcc?: unknown;
   originalMcc?: unknown;
   hold?: unknown;
+  commissionRate?: unknown;
 }
 
 const text = (value: unknown): string | null =>
@@ -83,6 +85,114 @@ export const readAccounts = (payload: unknown): ExternalAccount[] => {
   });
 };
 
+const currencyOf = (value: unknown): string | null => {
+  const code = number(value);
+
+  return code === null ? null : alphaCode(code);
+};
+
+const statedMcc = (entry: MonobankStatementRow): number | null => {
+  const stated = number(entry.mcc);
+
+  return stated === null || stated === 0 ? number(entry.originalMcc) : stated;
+};
+
+interface Charge {
+  amount: Micros;
+  currency: string;
+  converted: boolean;
+}
+
+const chargeOf = (
+  entry: MonobankStatementRow,
+  accountAmount: number,
+  commission: number,
+  accountCurrency: string,
+): Charge => {
+  const operationCurrency = currencyOf(entry.currencyCode);
+  const operationAmount = number(entry.operationAmount);
+
+  if (
+    operationCurrency === null ||
+    operationAmount === null ||
+    (commission !== 0 && operationCurrency === accountCurrency)
+  ) {
+    return {
+      amount: fromMinorUnits(accountAmount, accountCurrency),
+      currency: accountCurrency,
+      converted: false,
+    };
+  }
+
+  return {
+    amount: fromMinorUnits(operationAmount, operationCurrency),
+    currency: operationCurrency,
+    converted: operationCurrency !== accountCurrency,
+  };
+};
+
+const moneyExtras = (
+  charge: Charge,
+  accountAmount: number,
+  commission: number,
+  accountCurrency: string,
+): Partial<ExternalTx> => ({
+  ...(charge.converted
+    ? { accountAmount: fromMinorUnits(accountAmount, accountCurrency) }
+    : {}),
+  ...(commission === 0
+    ? {}
+    : { fee: fromMinorUnits(commission, accountCurrency) }),
+});
+
+const detailExtras = (
+  entry: MonobankStatementRow,
+  merchant: string | null,
+  comment: string | null,
+  accountCurrency: string,
+): Partial<ExternalTx> => {
+  const mcc = statedMcc(entry);
+  const balance = number(entry.balance);
+  const pending = entry.hold === true;
+
+  return {
+    ...(merchant ? { merchant } : {}),
+    ...(comment ? { comment } : {}),
+    ...(mcc === null ? {} : { mcc }),
+    ...(pending ? { pending } : {}),
+    ...(balance === null
+      ? {}
+      : { balanceAfter: fromMinorUnits(balance, accountCurrency) }),
+  };
+};
+
+const statementTx = (
+  entry: MonobankStatementRow,
+  id: string,
+  seconds: number,
+  charged: number,
+  account: string,
+  accountCurrency: string,
+): ExternalTx => {
+  const commission = Math.abs(number(entry.commissionRate) ?? 0);
+  const accountAmount = charged + commission;
+  const charge = chargeOf(entry, accountAmount, commission, accountCurrency);
+  const merchant = text(entry.counterName) ?? text(entry.description);
+  const comment = text(entry.comment);
+
+  return {
+    externalId: id,
+    accountExternalId: account,
+    amount: charge.amount,
+    currency: charge.currency,
+    ...moneyExtras(charge, accountAmount, commission, accountCurrency),
+    occurredAt: new Date(seconds * SECOND_MS).toISOString(),
+    description: text(entry.description) ?? merchant ?? comment ?? id,
+    ...detailExtras(entry, merchant, comment, accountCurrency),
+    raw: entry,
+  };
+};
+
 export const readStatement = (
   payload: unknown,
   account: string,
@@ -93,52 +203,11 @@ export const readStatement = (
   return payload.flatMap((entry: MonobankStatementRow): ExternalTx[] => {
     const id = text(entry.id);
     const seconds = number(entry.time);
-    const accountAmount = number(entry.amount);
+    const charged = number(entry.amount);
 
-    if (!id || seconds === null || accountAmount === null) return [];
+    if (!id || seconds === null || charged === null) return [];
 
-    const code = number(entry.currencyCode);
-    const operationCurrency = code === null ? null : alphaCode(code);
-    const operationAmount = number(entry.operationAmount);
-
-    const usesOperation =
-      operationCurrency !== null && operationAmount !== null;
-
-    const currency = usesOperation ? operationCurrency : accountCurrency;
-    const amount = fromMinorUnits(
-      usesOperation ? operationAmount : accountAmount,
-      currency,
-    );
-
-    const balance = number(entry.balance);
-    const merchant = text(entry.counterName) ?? text(entry.description);
-    const comment = text(entry.comment);
-    const stated = number(entry.mcc);
-    const mcc =
-      stated === null || stated === 0 ? number(entry.originalMcc) : stated;
-    const pending = entry.hold === true;
-
-    return [
-      {
-        externalId: id,
-        accountExternalId: account,
-        amount,
-        currency,
-        ...(usesOperation && operationCurrency !== accountCurrency
-          ? { accountAmount: fromMinorUnits(accountAmount, accountCurrency) }
-          : {}),
-        occurredAt: new Date(seconds * SECOND_MS).toISOString(),
-        description: text(entry.description) ?? merchant ?? comment ?? id,
-        ...(merchant ? { merchant } : {}),
-        ...(comment ? { comment } : {}),
-        ...(mcc === null ? {} : { mcc }),
-        ...(pending ? { pending } : {}),
-        ...(balance === null
-          ? {}
-          : { balanceAfter: fromMinorUnits(balance, accountCurrency) }),
-        raw: entry,
-      },
-    ];
+    return [statementTx(entry, id, seconds, charged, account, accountCurrency)];
   });
 };
 

@@ -1,6 +1,6 @@
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import { Switch } from '@/components/ui/Switch';
+import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 import { noticeChannels, type NoticeChannel } from '../domain/kinds';
 
@@ -47,14 +47,22 @@ export const NoticeRow = ({
       <Text variant="caption">{hint}</Text>
     </View>
 
-    {noticeChannels.map((channel) => (
-      <View key={channel} className={COLUMN}>
-        <Switch
-          value={values[channel]}
-          disabled={disabled[channel] ?? false}
-          onValueChange={(value) => onChange(channel, value)}
-        />
-      </View>
-    ))}
+    {noticeChannels.map((channel) => {
+      const off = disabled[channel] ?? false;
+
+      return (
+        <Pressable
+          key={channel}
+          accessibilityRole="checkbox"
+          accessibilityLabel={label}
+          accessibilityState={{ checked: values[channel], disabled: off }}
+          disabled={off}
+          onPress={() => onChange(channel, !values[channel])}
+          className={`${COLUMN} py-1 active:opacity-70`}
+        >
+          <Choice checked={values[channel]} disabled={off} />
+        </Pressable>
+      );
+    })}
   </View>
 );

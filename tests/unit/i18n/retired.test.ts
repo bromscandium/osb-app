@@ -19,6 +19,16 @@ const held = (path: string): boolean => {
 };
 
 const RETIRED = [
+  'reports.allCategories',
+  'cloud.connect',
+  'cloud.fieldToken',
+  'cloud.services',
+  'cloud.autoUpload',
+  'cloud.lastUpload',
+  'faq.cloud.what',
+  'faq.cloud.services',
+  'faq.cloud.auto',
+  'data.view.cloud',
   'connections.syncNow',
   'connections.syncedSome',
   'connections.rangeDays',
@@ -30,6 +40,23 @@ const RETIRED = [
   'settings.aiKey',
   'rates.title',
   'rates.mode',
+  'appearance.themeHint',
+  'appearance.surfaceHint',
+  'appearance.accentHint',
+  'appearance.appIconHint',
+  'appearance.textSizeHint',
+  'appearance.clockHint',
+  'about.licence',
+  'about.licenceHint',
+  'about.donateHow',
+  'about.donateWhere',
+  'about.donateWhy',
+  'about.donateNone',
+  'appearance.moveUp',
+  'appearance.moveDown',
+  'transactions.sort',
+  'transactions.sortBy',
+  'transactions.sortDirection',
 ];
 
 describe('strings whose screens are gone', () => {
@@ -40,8 +67,6 @@ describe('strings whose screens are gone', () => {
   it('did not take the living ones with them', () => {
     const alive = [
       'connections.lastSynced',
-      'cloud.fieldToken',
-      'currency.current',
       'currency.title',
       'rates.refresh',
       'rates.lastUpdated',

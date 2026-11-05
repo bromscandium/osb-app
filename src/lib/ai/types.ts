@@ -5,11 +5,17 @@ export interface AiTool {
   purpose: string;
 }
 
+export interface AiPicture {
+  base64: string;
+  mime: string;
+}
+
 export interface AiRequest {
   system: string;
   user: string;
   maxTokens: number;
   tools?: readonly AiTool[];
+  picture?: AiPicture;
 }
 
 export interface AiSound {

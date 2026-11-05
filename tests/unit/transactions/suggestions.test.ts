@@ -8,7 +8,8 @@ import {
 
 const row = (over: Partial<PastTransaction> = {}): PastTransaction => ({
   id: 'one',
-  payeeName: 'Silpo',
+  type: 'expense',
+  itemsLine: 'Silpo',
   note: null,
   amount: -100,
   currency: 'UAH',
@@ -54,34 +55,34 @@ describe('suggesting an item that was written before', () => {
 
   it('puts a name that starts with what was typed above one that merely contains it', () => {
     const found = suggestionsFor('mono', [
-      row({ payeeName: 'Old Monobank fee' }),
-      row({ payeeName: 'Monobank' }),
+      row({ itemsLine: 'Old Monobank fee' }),
+      row({ itemsLine: 'Monobank' }),
     ]);
 
     expect(found[0]?.name).toBe('Monobank');
   });
 
   it('ignores a transaction with no name at all', () => {
-    expect(suggestionsFor('sil', [row({ payeeName: null })])).toEqual([]);
+    expect(suggestionsFor('sil', [row({ itemsLine: null })])).toEqual([]);
   });
 
   it('offers a list worth scrolling but not an endless one', () => {
     const many = Array.from({ length: 12 }, (_, at) =>
-      row({ payeeName: `Shop ${at}` }),
+      row({ itemsLine: `Shop ${at}` }),
     );
 
     expect(suggestionsFor('shop', many)).toHaveLength(12);
   });
 
   it('keeps offering a name that has been typed out in full', () => {
-    const [first] = suggestionsFor('atb', [row({ payeeName: 'ATB' })]);
+    const [first] = suggestionsFor('atb', [row({ itemsLine: 'ATB' })]);
 
     expect(first?.name).toBe('ATB');
   });
 
   it('holds every match, however many there are', () => {
     const crowd = Array.from({ length: 200 }, (_, at) =>
-      row({ payeeName: `Shop ${at}` }),
+      row({ itemsLine: `Shop ${at}` }),
     );
 
     expect(suggestionsFor('shop', crowd)).toHaveLength(200);
@@ -101,5 +102,27 @@ describe('the fields the form can carry over', () => {
 
   it('lives outside the screen that draws it', () => {
     expect(PREFILL_FIELDS.length).toBeGreaterThan(2);
+  });
+});
+
+describe('a suggestion carries the kind of the last one', () => {
+  it('remembers an income', () => {
+    const [taken] = suggestionsFor('si', [
+      row({ type: 'income', amount: 100 }),
+    ]);
+
+    expect(taken?.type).toBe('income');
+    expect(taken?.negative).toBe(false);
+  });
+
+  it('remembers a refund on an expense', () => {
+    const [taken] = suggestionsFor('si', [row({ amount: 40 })]);
+
+    expect(taken?.type).toBe('expense');
+    expect(taken?.negative).toBe(false);
+  });
+
+  it('remembers an ordinary expense', () => {
+    expect(suggestionsFor('si', [row()])[0]?.negative).toBe(true);
   });
 });

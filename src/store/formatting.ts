@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
+import { readMirrored } from '@/lib/db/settings-mirror';
 import { applyLanguage, detectLanguage, resolveLanguage } from '@/lib/i18n';
 import { DEFAULT_BASE_CURRENCY } from '@/lib/money';
 import {
@@ -35,36 +36,29 @@ interface FormattingState {
   setLanguage: (code: string) => Promise<void>;
 }
 
+const formattingFrom = (read: (key: string) => string | null) => ({
+  baseCurrency: read(KEYS.baseCurrency) ?? DEFAULT_BASE_CURRENCY,
+  clock: oneOf(clockFormats, read(KEYS.clock), 'system'),
+  timeZone: read(KEYS.timeZone) ?? SYSTEM_TIME_ZONE,
+  dateFormat: oneOf(dateFormats, read(KEYS.dateFormat), 'system'),
+  language: resolveLanguage(read(KEYS.language)) ?? detectLanguage(),
+});
+
 export const useFormattingStore = create<FormattingState>((set) => ({
   hydrated: false,
-  baseCurrency: DEFAULT_BASE_CURRENCY,
-  clock: 'system',
-  timeZone: SYSTEM_TIME_ZONE,
-  dateFormat: 'system',
-  language: detectLanguage(),
+  ...formattingFrom(readMirrored),
 
   hydrate: async () => {
-    const [baseCurrency, clock, timeZone, dateFormat, stored] =
-      await Promise.all([
-        readSetting(KEYS.baseCurrency),
-        readSetting(KEYS.clock),
-        readSetting(KEYS.timeZone),
-        readSetting(KEYS.dateFormat),
-        readSetting(KEYS.language),
-      ]);
+    const keys: string[] = Object.values(KEYS);
+    const values = await Promise.all(keys.map((key) => readSetting(key)));
+    const stored = new Map(
+      keys.map((key, index) => [key, values[index] ?? null]),
+    );
+    const formatting = formattingFrom((key) => stored.get(key) ?? null);
 
-    const language = resolveLanguage(stored) ?? detectLanguage();
+    set({ hydrated: true, ...formatting });
 
-    set({
-      hydrated: true,
-      baseCurrency: baseCurrency ?? DEFAULT_BASE_CURRENCY,
-      clock: oneOf(clockFormats, clock, 'system'),
-      timeZone: timeZone ?? SYSTEM_TIME_ZONE,
-      dateFormat: oneOf(dateFormats, dateFormat, 'system'),
-      language,
-    });
-
-    await applyLanguage(language).catch(() => undefined);
+    await applyLanguage(formatting.language).catch(() => undefined);
   },
 
   setBaseCurrency: async (baseCurrency) => {

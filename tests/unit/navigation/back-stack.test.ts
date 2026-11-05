@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   backDepth,
   backGuarded,
+  holdBase,
   pressBack,
   pushBack,
 } from '@/features/navigation/domain/back-stack';
@@ -104,5 +105,56 @@ describe('back stack', () => {
     expect(backDepth()).toBe(1);
 
     other();
+  });
+});
+
+describe('the fallback handler', () => {
+  test('is asked only after everyone else declines', () => {
+    const asked: string[] = [];
+
+    const dropBase = holdBase(() => {
+      asked.push('base');
+
+      return true;
+    });
+
+    const dropTop = pushBack(() => {
+      asked.push('top');
+
+      return false;
+    });
+
+    expect(pressBack()).toBe(true);
+    expect(asked).toEqual(['top', 'base']);
+
+    dropTop();
+    dropBase();
+  });
+
+  test('never answers while a screen holds the press', () => {
+    const asked: string[] = [];
+
+    const dropBase = holdBase(() => {
+      asked.push('base');
+
+      return true;
+    });
+
+    const dropTop = pushBack(() => true);
+
+    expect(pressBack()).toBe(true);
+    expect(asked).toEqual([]);
+
+    dropTop();
+    dropBase();
+  });
+
+  test('does not count towards the guard or the depth', () => {
+    const dropBase = holdBase(() => true);
+
+    expect(backDepth()).toBe(0);
+    expect(backGuarded()).toBe(false);
+
+    dropBase();
   });
 });

@@ -7,7 +7,13 @@ import {
 type Rows = Awaited<ReturnType<typeof transactionQuery>>;
 type Tags = Awaited<ReturnType<typeof tagNamesForQuery>>;
 
-const WATCHED = ['transactions', 'transaction_tags', 'categories', 'payees'];
+const WATCHED = [
+  'transactions',
+  'transaction_tags',
+  'categories',
+  'items',
+  'transaction_items',
+];
 
 interface Held {
   id: string;
@@ -27,8 +33,8 @@ export const forgetRow = (): void => {
 const watch = (): void => {
   stop?.();
 
-  stop = onTableChange((table) => {
-    if (WATCHED.includes(table)) forgetRow();
+  stop = onTableChange((tables) => {
+    if (WATCHED.some((table) => tables.has(table))) forgetRow();
   });
 };
 
