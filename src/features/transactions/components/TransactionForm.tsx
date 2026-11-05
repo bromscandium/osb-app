@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
-import { TransactionAmountFields } from './TransactionAmountFields';
+import {
+  TransactionAmountFields,
+  TransactionDateFields,
+} from './TransactionAmountFields';
 import { TransactionDetailFields } from './TransactionDetailFields';
 import { allItemsIn, asItems, itemsIn } from '../domain/items';
 import { TransactionItemField } from './TransactionItemField';
@@ -13,10 +16,13 @@ import { useKeyboardLift } from '@/hooks/useKeyboardLift';
 import { Stack } from '@/components/layout/Stack';
 
 import { SplitEditor } from './SplitEditor';
-import { emptyPart, type SplitPart } from '../domain/split';
+import { emptyPart, leftoverOf, type SplitPart } from '../domain/split';
 import { newId } from '@/lib/id';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { tagIdsForTransaction } from '@/lib/db/repositories/tags';
+import { itemHistoryQuery } from '@/lib/db/repositories/transactions';
+import { useLiveData } from '@/hooks/useLiveData';
+import { useDebounced } from '@/hooks/useDebounced';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import {
   suggestionsFor,
@@ -60,9 +66,6 @@ interface Props {
   ) => Promise<void>;
   tagIds?: readonly string[];
   onTagsChange?: (ids: string[]) => void;
-  onAttach?: () => void;
-  attachments?: React.ReactNode;
-  attachmentCount?: number;
   past?: readonly PastTransaction[];
   startsFromLast?: boolean;
   initialSplit?: boolean;
@@ -96,11 +99,15 @@ const EDITABLE_TYPES = transactionTypes.filter(
   (type) => !HIDDEN_TYPES.includes(type),
 );
 
+const isEditableType = (
+  type: string,
+): type is (typeof EDITABLE_TYPES)[number] =>
+  (EDITABLE_TYPES as readonly string[]).includes(type);
+
 const NO_PAST: readonly PastTransaction[] = [];
 
 const settled = ({
   tagIds = [],
-  attachmentCount = 0,
   past = NO_PAST,
   startsFromLast = false,
   initialSplit = false,
@@ -108,7 +115,6 @@ const settled = ({
 }: Props) => ({
   ...rest,
   tagIds,
-  attachmentCount,
   past,
   startsFromLast,
   initialSplit,
@@ -143,15 +149,21 @@ const useSuggestedRates = (
   };
 };
 
-const useSuggestions = (
-  enabled: boolean,
-  line: string,
-  past: readonly PastTransaction[],
-) =>
-  useMemo(
-    () => (enabled ? suggestionsFor(line, past) : []),
-    [enabled, line, past],
+const useSuggestions = (enabled: boolean, typed: string) => {
+  const line = useDebounced(typed, 250);
+  const typing = enabled && line.trim().length > 0;
+  const { data: history } = useLiveData(
+    () => itemHistoryQuery(),
+    ['transactions', 'transaction_items'],
+    [],
+    typing,
   );
+
+  return useMemo(
+    () => (typing && history ? suggestionsFor(line, history) : []),
+    [typing, line, history],
+  );
+};
 
 export const TransactionForm = (props: Props) => {
   const {
@@ -163,9 +175,6 @@ export const TransactionForm = (props: Props) => {
     onSaved,
     tagIds,
     onTagsChange,
-    onAttach,
-    attachments,
-    attachmentCount,
     past,
     startsFromLast,
     initialSplit,
@@ -190,6 +199,14 @@ export const TransactionForm = (props: Props) => {
   const [form, setForm] = useState<FormState>(initial);
   const [even, setEven] = useState(false);
   const beforeEven = useRef<Map<string, string>>(new Map());
+
+  const changeParts = (next: SplitPart[]) => {
+    setParts(next);
+    if (next.length > 1) return;
+
+    setSplit(false);
+    setForm((held) => leftoverOf(held, next[0]));
+  };
 
   const changeEven = (wanted: boolean) => {
     if (wanted) {
@@ -251,7 +268,7 @@ export const TransactionForm = (props: Props) => {
 
   const prefs = useTransactionPrefs();
 
-  const suggestions = useSuggestions(prefs.suggestItems, form.itemsLine, past);
+  const suggestions = useSuggestions(prefs.suggestItems, form.itemsLine);
 
   const takeSuggestionLinks = (suggestion: Suggestion) => {
     if (prefs.fillsAccount && suggestion.accountId) {
@@ -274,6 +291,12 @@ export const TransactionForm = (props: Props) => {
   };
 
   const takeSuggestion = (suggestion: Suggestion) => {
+    if (isEditableType(suggestion.type) && suggestion.type !== form.type) {
+      update('type', suggestion.type);
+    }
+
+    update('negative', suggestion.negative);
+
     update(
       'itemsLine',
       prefs.separateItems
@@ -472,9 +495,6 @@ export const TransactionForm = (props: Props) => {
             tagOptions={tagOptions}
             tagIds={tagIds}
             onTagsChange={onTagsChange}
-            onAttach={onAttach}
-            attachments={attachments}
-            attachmentCount={attachmentCount}
             onChange={update}
             onAccountChange={(value) => {
               update('accountId', value);
@@ -513,7 +533,7 @@ export const TransactionForm = (props: Props) => {
                     locale={i18n.language}
                     categorySections={categorySections}
                     accountSections={accountSections}
-                    onChange={setParts}
+                    onChange={changeParts}
                     even={even}
                     onAdd={() =>
                       setParts([
@@ -526,6 +546,7 @@ export const TransactionForm = (props: Props) => {
               ) : null
             }
           />
+          <TransactionDateFields form={form} onChange={update} />
         </Stack>
       </Section>
 

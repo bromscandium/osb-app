@@ -4,6 +4,8 @@ import { View } from 'react-native';
 import { Input } from '@/components/ui/Input';
 import { SquareButton } from '@/components/ui/SquareButton';
 import { Text } from '@/components/ui/Text';
+import { Icon } from '@/components/icons/Icon';
+import { useTheme } from '@/lib/theme';
 import { invertText } from '@/features/transactions/domain/rate-fields';
 
 interface Props {
@@ -20,19 +22,39 @@ interface Props {
   swapLabel?: string;
 }
 
-const rateHint = ({
-  hint,
-  from,
-  to,
-  hintFor,
-  inverted,
-}: Pick<Props, 'hint' | 'from' | 'to' | 'hintFor'> & {
-  inverted: boolean;
-}): string | undefined => {
-  if (!hintFor || !from || !to) return hint;
+const pairOf = (
+  from: string | undefined,
+  to: string | undefined,
+  swappable: boolean,
+  inverted: boolean,
+): [string, string] | null => {
+  if (!swappable || !from || !to) return null;
 
-  return inverted ? hintFor(to, from) : hintFor(from, to);
+  return inverted ? [to, from] : [from, to];
 };
+
+const RateLabel = ({
+  label,
+  pair,
+}: {
+  label: string;
+  pair: [string, string] | null;
+}) => {
+  const theme = useTheme();
+
+  if (!pair) return <Text variant="label">{label}</Text>;
+
+  return (
+    <View className="flex-row items-center gap-1.5">
+      <Text variant="label">{pair[0]}</Text>
+      <Icon name="ArrowLeftRight" size={14} color={theme.mutedForeground} />
+      <Text variant="label">{pair[1]}</Text>
+    </View>
+  );
+};
+
+const RateHint = ({ hint }: { hint: string | undefined }) =>
+  hint ? <Text variant="caption">{hint}</Text> : null;
 
 export const RateField = ({
   label,
@@ -76,7 +98,7 @@ export const RateField = ({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
+      <RateLabel label={label} pair={pairOf(from, to, swappable, inverted)} />
 
       <View className="flex-row items-center gap-2">
         <Input
@@ -91,7 +113,8 @@ export const RateField = ({
           <SquareButton
             icon="ArrowLeftRight"
             label={swapLabel}
-            side={44}
+            side={52}
+            look="field"
             onPress={flip}
           />
         ) : null}
@@ -99,14 +122,13 @@ export const RateField = ({
         <SquareButton
           icon="RefreshCw"
           label={fetchLabel}
-          side={44}
+          side={52}
+          look="field"
           onPress={onFetch}
         />
       </View>
 
-      <Text variant="caption">
-        {rateHint({ hint, from, to, hintFor, inverted })}
-      </Text>
+      <RateHint hint={swappable ? undefined : hint} />
     </View>
   );
 };

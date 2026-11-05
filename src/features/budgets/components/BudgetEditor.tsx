@@ -134,7 +134,6 @@ export const BudgetEditor = ({
                   value={form.startsOn}
                   locale={i18n.language}
                   todayLabel={t('common.today')}
-                  closeLabel={t('common.close')}
                   onChange={(startsOn) =>
                     setForm((current) => ({ ...current, startsOn }))
                   }
@@ -147,7 +146,6 @@ export const BudgetEditor = ({
                   value={form.endsOn}
                   locale={i18n.language}
                   todayLabel={t('common.today')}
-                  closeLabel={t('common.close')}
                   onChange={(endsOn) =>
                     setForm((current) => ({ ...current, endsOn }))
                   }

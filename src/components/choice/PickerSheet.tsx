@@ -1,15 +1,16 @@
-import Plus from 'lucide-react-native/icons/plus';
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 
 import type { OptionSection } from '@/components/choice/OptionList';
 import { asIconName, type IconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Icon } from '@/components/icons/Icon';
 import { Overlay } from '@/components/overlays/Overlay';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SearchInput } from '@/components/choice/SearchInput';
 import { Text } from '@/components/ui/Text';
+import { Stack } from '@/components/layout/Stack';
 import { useTheme } from '@/lib/theme';
 
 interface Props<T extends string> {
@@ -19,8 +20,6 @@ interface Props<T extends string> {
   value: T | null;
   fallbackIcon: IconName;
   searchPlaceholder?: string;
-  createLabel?: string;
-  onCreate?: () => void;
   onChange: (value: T) => void;
   onClose: () => void;
 }
@@ -32,12 +31,11 @@ export const PickerSheet = <T extends string>({
   value,
   fallbackIcon,
   searchPlaceholder,
-  createLabel,
-  onCreate,
   onChange,
   onClose,
 }: Props<T>) => {
   const theme = useTheme();
+  const cell = useWindowDimensions().width / 4.5;
   const [query, setQuery] = useState('');
 
   const close = () => {
@@ -63,86 +61,76 @@ export const PickerSheet = <T extends string>({
     <Overlay visible={visible} onClose={close}>
       <OverlayTitle>{label}</OverlayTitle>
 
-      {onCreate && createLabel ? (
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => {
-            close();
-            onCreate();
-          }}
-          className="mb-2 flex-row items-center gap-3 rounded-lg border border-border px-3 py-3 active:opacity-70"
-        >
-          <Plus color={theme.primary} size={18} />
-          <Text className="text-primary">{createLabel}</Text>
-        </Pressable>
-      ) : null}
-
-      <ScrollView
+      <SheetScrollView
         style={{ flexShrink: 1 }}
         showsVerticalScrollIndicator={false}
       >
-        {matching.map((section) => (
-          <View key={section.key} className="pb-3">
-            <View className="flex-row items-center gap-2 pb-2">
-              <Text variant="label" className="flex-1 text-center">
+        <View className="gap-6 pb-8">
+          {matching.map((section) => (
+            <Stack key={section.key} gap="inline">
+              <Text variant="label" tone="muted">
                 {section.title}
               </Text>
-            </View>
 
-            <View className="flex-row flex-wrap">
-              {section.data.map((option) => (
-                <Pressable
-                  key={option.value}
-                  accessibilityRole="button"
-                  accessibilityLabel={option.label}
-                  accessibilityState={{ selected: option.value === value }}
-                  onPress={() => {
-                    onChange(option.value);
-                    close();
-                  }}
-                  className="w-1/3 items-center gap-1 rounded-lg px-1 py-2 active:opacity-70"
-                  style={
-                    option.value === value
-                      ? { backgroundColor: theme.muted }
-                      : undefined
-                  }
-                >
-                  {option.tint ? (
-                    <View
-                      className="h-9 w-9 items-center justify-center rounded-full"
-                      style={{ backgroundColor: `${option.tint}26` }}
-                    >
-                      <Icon
-                        name={asIconName(option.icon ?? null) ?? fallbackIcon}
-                        size={18}
-                        color={option.tint}
-                      />
-                    </View>
-                  ) : (
-                    <EntityBadge
-                      name={option.label}
-                      icon={asIconName(option.icon ?? null)}
-                      color={option.color ?? null}
-                      fallback={fallbackIcon}
-                    />
-                  )}
-                  <Text
-                    variant="caption"
-                    tone="default"
-                    numberOfLines={2}
-                    className="text-center"
+              <ScrollView
+                horizontal
+                nestedScrollEnabled
+                showsHorizontalScrollIndicator={false}
+              >
+                {section.data.map((option) => (
+                  <Pressable
+                    key={option.value}
+                    accessibilityRole="button"
+                    accessibilityLabel={option.label}
+                    accessibilityState={{ selected: option.value === value }}
+                    onPress={() => {
+                      onChange(option.value);
+                      close();
+                    }}
+                    className="items-center gap-1 rounded-lg px-1 py-2 active:opacity-70"
+                    style={{
+                      width: cell,
+                      backgroundColor:
+                        option.value === value ? theme.muted : undefined,
+                    }}
                   >
-                    {option.label}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-        ))}
-      </ScrollView>
+                    {option.tint ? (
+                      <View
+                        className="h-9 w-9 items-center justify-center rounded-full"
+                        style={{ backgroundColor: `${option.tint}26` }}
+                      >
+                        <Icon
+                          name={asIconName(option.icon ?? null) ?? fallbackIcon}
+                          size={18}
+                          color={option.tint}
+                        />
+                      </View>
+                    ) : (
+                      <EntityBadge
+                        name={option.label}
+                        icon={asIconName(option.icon ?? null)}
+                        color={option.color ?? null}
+                        fallback={fallbackIcon}
+                      />
+                    )}
+                    <Text
+                      variant="caption"
+                      tone="default"
+                      numberOfLines={2}
+                      className="text-center"
+                    >
+                      {option.label.trim()}
+                    </Text>
+                  </Pressable>
+                ))}
+              </ScrollView>
+            </Stack>
+          ))}
+        </View>
+      </SheetScrollView>
 
       {searchPlaceholder ? (
-        <View className="pt-2">
+        <View className="pt-4">
           <SearchInput
             value={query}
             onChange={setQuery}

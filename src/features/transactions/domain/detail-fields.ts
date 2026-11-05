@@ -2,12 +2,6 @@ import type { TransactionType } from '@/lib/db/schema/transactions';
 
 import { requiresCounterAccount } from './draft';
 
-export const extrasOpenAt = (
-  note: string,
-  fee: string,
-  tagCount: number,
-): boolean => Boolean(note || fee || tagCount > 0);
-
 export const counterRateCurrency = (
   type: TransactionType,
   counterCurrency: string | null,

@@ -55,11 +55,13 @@ export const windowContains = (window: Window, iso: string): boolean => {
   return at >= window.from.getTime() && at <= window.to.getTime();
 };
 
+export const outflow = (spent: number): number => Math.max(0, -spent);
+
 export const budgetProgress = (spent: number, amount: number): number =>
-  amount === 0 ? 0 : Math.abs(spent) / Math.abs(amount);
+  amount === 0 ? 0 : outflow(spent) / Math.abs(amount);
 
 export const remainingAmount = (spent: number, amount: number): number =>
-  Math.abs(amount) - Math.abs(spent);
+  Math.abs(amount) - outflow(spent);
 
 export const daysLeft = (window: Window, today: Date): number =>
   Math.max(0, Math.ceil((window.to.getTime() - today.getTime()) / 86_400_000));
@@ -82,7 +84,7 @@ export interface RolloverInput {
 export const availableLimit = (input: RolloverInput): number => {
   if (!input.rollover) return input.limit;
 
-  return input.limit + (input.limit - Math.abs(input.spentBefore));
+  return input.limit + (input.limit - outflow(input.spentBefore));
 };
 
 export interface BudgetSpan {

@@ -2,7 +2,6 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { View } from 'react-native';
 import type { ScrollView } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
@@ -33,15 +32,10 @@ import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
 import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
-import { Stack } from '@/components/layout/Stack';
-import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Button } from '@/components/ui/Button';
-import { Text } from '@/components/ui/Text';
-import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
-import { ReceiptButton } from '@/features/ai/components/ReceiptButton';
+import { Confirm } from '@/components/overlays/Confirm';
+import { PhotoButton } from '@/features/attachments/components/PhotoButton';
 import { fromReceipt } from '@/features/ai/domain/receipt';
-import { attachPhoto, pickPhoto } from '@/features/attachments/domain/store';
+import { attachPhoto } from '@/features/attachments/domain/store';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
 import { leaveApp } from '@/features/navigation/hooks/useSystemBack';
 import { useLiveQuery } from '@/lib/db/live';
@@ -100,17 +94,6 @@ const NewTransactionScreen = () => {
   const cameFromWidget =
     typeof params.from === 'string' && params.from.length > 0;
   const prefill = readPrefill(params);
-
-  const keepPhoto = async () => {
-    const uri = await pickPhoto();
-
-    if (!uri) {
-      toast(t('transactions.noPhotoAccess'), 'info');
-      return;
-    }
-
-    setWaiting((held) => [...held, uri]);
-  };
 
   const keepWaiting = async (transactionId: string) => {
     for (const uri of waiting) await attachPhoto(transactionId, uri);
@@ -173,31 +156,15 @@ const NewTransactionScreen = () => {
         />
       }
     >
-      <Overlay visible={leaving} onClose={() => setLeaving(false)}>
-        <Stack gap="inline">
-          <OverlayTitle>{t('transactions.leaveTitle')}</OverlayTitle>
-
-          <Text variant="caption">{t('transactions.leaveHint')}</Text>
-
-          <View className="gap-2 pt-2">
-            <Button
-              label={t('transactions.leaveDraft')}
-              onPress={() => {
-                setLeaving(false);
-                void submitRef.current?.('draft');
-              }}
-            />
-            <Button
-              variant="outline"
-              label={t('common.cancel')}
-              onPress={() => {
-                setLeaving(false);
-                quit();
-              }}
-            />
-          </View>
-        </Stack>
-      </Overlay>
+      <Confirm
+        visible={leaving}
+        destructive
+        onCancel={() => setLeaving(false)}
+        onConfirm={() => {
+          setLeaving(false);
+          quit();
+        }}
+      />
 
       <TransactionForm
         past={past ?? []}
@@ -212,18 +179,6 @@ const NewTransactionScreen = () => {
         bindFill={(run) => {
           fillRef.current = run;
         }}
-        onAttach={() => void keepPhoto()}
-        attachmentCount={waiting.length}
-        attachments={
-          waiting.length > 0 ? (
-            <AttachmentStrip
-              photos={waiting.map((uri) => ({ id: uri, uri }))}
-              onRemove={(photo) =>
-                setWaiting((held) => held.filter((uri) => uri !== photo.uri))
-              }
-            />
-          ) : null
-        }
         below={
           prefs.assistantButton ? (
             <AssistantComposer
@@ -240,15 +195,18 @@ const NewTransactionScreen = () => {
           ) : undefined
         }
         after={
-          prefs.receiptButton ? (
-            <ReceiptButton
-              onRead={(receipt, uri) => {
-                fillRef.current?.(fromReceipt(receipt));
-
-                if (prefs.receiptAttach) setWaiting((held) => [...held, uri]);
-              }}
-            />
-          ) : undefined
+          <PhotoButton
+            photos={waiting.map((uri) => ({ id: uri, uri }))}
+            onAdd={(uri) => setWaiting((held) => [...held, uri])}
+            onRemove={(photo) =>
+              setWaiting((held) => held.filter((uri) => uri !== photo.uri))
+            }
+            onRead={
+              prefs.receiptButton
+                ? (receipt) => fillRef.current?.(fromReceipt(receipt))
+                : undefined
+            }
+          />
         }
         initial={formFromPrefill(prefill, baseCurrency, defaultOccurredAt)}
         onSubmitSplit={async (values, itemsLine, parts, status) => {

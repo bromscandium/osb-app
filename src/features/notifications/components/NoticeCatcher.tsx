@@ -265,9 +265,6 @@ export const NoticeCatcher = ({ onReady }: Props) => {
       <Confirm
         visible={clearing}
         destructive
-        title={t('notices.clearAll')}
-        confirmLabel={t('common.delete')}
-        cancelLabel={t('common.cancel')}
         onCancel={() => setClearing(false)}
         onConfirm={() => {
           setClearing(false);

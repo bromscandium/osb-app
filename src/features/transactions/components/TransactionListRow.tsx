@@ -1,5 +1,7 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { RowTag } from '../domain/tag-line';
+import { paintOf } from '@/features/appearance/domain/entity-colors';
 import { Pressable, View } from 'react-native';
 
 import { asIconName } from '@/components/icons/names';
@@ -40,7 +42,7 @@ interface Props {
   counterAccountName?: string | null;
   fromAccount?: BadgeSide | null;
   toAccount?: BadgeSide | null;
-  tagNames?: readonly string[];
+  tags?: readonly RowTag[];
   chosen?: boolean;
   onPress: (id: string) => void;
   onLongPress?: (id: string) => void;
@@ -165,13 +167,13 @@ const RowText = ({
   split,
   pending,
   counterAccountName,
-  tagNames,
+  tags,
 }: {
   row: Props['row'];
   split: boolean;
   pending: TransactionStatus | null;
   counterAccountName: string | null | undefined;
-  tagNames: readonly string[];
+  tags: readonly RowTag[];
 }) => {
   const { t } = useTranslation();
 
@@ -194,9 +196,18 @@ const RowText = ({
         </Text>
       </View>
 
-      {tagNames.length > 0 ? (
-        <Text variant="caption" numberOfLines={1} tone="primary">
-          {tagNames.join(' · ')}
+      {tags.length > 0 ? (
+        <Text variant="caption" numberOfLines={1}>
+          {tags.map((tag, at) => (
+            <Text
+              key={tag.name}
+              variant="caption"
+              style={{ color: paintOf(tag) }}
+            >
+              {at > 0 ? ' · ' : ''}
+              {tag.name}
+            </Text>
+          ))}
         </Text>
       ) : null}
     </View>
@@ -210,7 +221,7 @@ const TransactionRowView = ({
   counterAccountName,
   fromAccount = null,
   toAccount = null,
-  tagNames = [],
+  tags = [],
   chosen = false,
   onPress,
   onLongPress,
@@ -245,7 +256,7 @@ const TransactionRowView = ({
         split={split}
         pending={pending}
         counterAccountName={counterAccountName}
-        tagNames={tagNames}
+        tags={tags}
       />
 
       <AmountColumn row={row} locale={locale} baseCurrency={baseCurrency} />

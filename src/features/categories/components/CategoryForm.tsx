@@ -1,5 +1,3 @@
-import { useRouter } from 'expo-router';
-
 import { useCategoryOptions } from '@/hooks/useLedgerOptions';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -66,7 +64,6 @@ export const CategoryForm = ({
   onDelete,
 }: Props) => {
   const { t } = useTranslation();
-  const router = useRouter();
   const system = isSystemCategory(excludeId);
   const [form, setForm] = useState<CategoryFormState>(initial);
   const [error, setError] = useState('');
@@ -157,8 +154,6 @@ export const CategoryForm = ({
             label={t('categories.parent')}
             placeholder={t('categories.noParent')}
             searchPlaceholder={t('common.search')}
-            createLabel={t('categories.newParent')}
-            onCreate={() => router.push('/category/new')}
             options={parentOptions}
             value={form.parentId ?? NO_PARENT}
             onChange={(value) =>

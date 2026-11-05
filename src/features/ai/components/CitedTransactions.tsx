@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Card } from '@/components/ui/Card';
@@ -64,7 +65,7 @@ export const CitedTransactions = ({ faces, locale, onOpen }: Props) => {
         <OverlayTitle>{t('ai.cited')}</OverlayTitle>
 
         <OverlayBody>
-          <ScrollView>
+          <SheetScrollView>
             <View className="gap-2">
               {faces.map((face) => (
                 <Pressable
@@ -79,7 +80,7 @@ export const CitedTransactions = ({ faces, locale, onOpen }: Props) => {
                 </Pressable>
               ))}
             </View>
-          </ScrollView>
+          </SheetScrollView>
         </OverlayBody>
       </Overlay>
     </View>

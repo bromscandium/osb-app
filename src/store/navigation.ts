@@ -15,6 +15,7 @@ const KEYS = {
   startNode: 'preferences.startNode',
   reportTabs: 'preferences.reportTabs',
   hiddenReportTabs: 'preferences.hiddenReportTabs',
+  showIsland: 'preferences.showIsland',
 } as const;
 
 export const startNodes = ['dashboard', 'assistant'] as const;
@@ -27,11 +28,13 @@ interface NavigationState {
   startNode: StartNode;
   reportOrder: ReportTab[];
   hiddenReports: ReportTab[];
+  showIsland: boolean;
   hydrate: () => Promise<void>;
   setStartNode: (node: StartNode) => Promise<void>;
   toggleGroup: (key: string) => Promise<void>;
   setVisibleTabs: (tabs: string[]) => Promise<void>;
   setReportPanels: (shown: string[]) => Promise<void>;
+  setShowIsland: (shown: boolean) => Promise<void>;
 }
 
 export const useNavigationStore = create<NavigationState>((set, get) => ({
@@ -41,16 +44,24 @@ export const useNavigationStore = create<NavigationState>((set, get) => ({
   startNode: 'dashboard',
   reportOrder: orderedTabs([]),
   hiddenReports: [],
+  showIsland: true,
 
   hydrate: async () => {
-    const [visibleTabs, collapsedGroups, startNode, reportOrder, hidden] =
-      await Promise.all([
-        readSetting(KEYS.visibleTabs),
-        readSetting(KEYS.collapsedGroups),
-        readSetting(KEYS.startNode),
-        readSetting(KEYS.reportTabs),
-        readSetting(KEYS.hiddenReportTabs),
-      ]);
+    const [
+      visibleTabs,
+      collapsedGroups,
+      startNode,
+      reportOrder,
+      hidden,
+      island,
+    ] = await Promise.all([
+      readSetting(KEYS.visibleTabs),
+      readSetting(KEYS.collapsedGroups),
+      readSetting(KEYS.startNode),
+      readSetting(KEYS.reportTabs),
+      readSetting(KEYS.hiddenReportTabs),
+      readSetting(KEYS.showIsland),
+    ]);
 
     set({
       hydrated: true,
@@ -61,6 +72,7 @@ export const useNavigationStore = create<NavigationState>((set, get) => ({
       startNode: startNode === 'assistant' ? 'assistant' : 'dashboard',
       reportOrder: orderedTabs(reportOrder ? reportOrder.split(',') : []),
       hiddenReports: hiddenTabs(hidden ? hidden.split(',') : []),
+      showIsland: island !== 'false',
     });
   },
 
@@ -72,6 +84,11 @@ export const useNavigationStore = create<NavigationState>((set, get) => ({
 
     set({ collapsedGroups });
     await writeSetting(KEYS.collapsedGroups, collapsedGroups.join(','));
+  },
+
+  setShowIsland: async (showIsland) => {
+    set({ showIsland });
+    await writeSetting(KEYS.showIsland, String(showIsland));
   },
 
   setStartNode: async (startNode) => {

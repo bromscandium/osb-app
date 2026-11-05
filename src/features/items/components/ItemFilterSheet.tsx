@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Segmented } from '@/components/choice/Segmented';
 import { Field } from '@/components/fields/Field';
 import { Stack } from '@/components/layout/Stack';
 import { Overlay } from '@/components/overlays/Overlay';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -47,9 +48,9 @@ export const ItemFilterSheet = ({
         {t('transactions.filters')}
       </OverlayTitle>
 
-      <ScrollView
+      <SheetScrollView
         style={{ flexShrink: 1 }}
-        contentContainerStyle={{ paddingBottom: 12 }}
+        contentContainerStyle={{ paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
@@ -91,7 +92,7 @@ export const ItemFilterSheet = ({
             }
           />
         </View>
-      </ScrollView>
+      </SheetScrollView>
 
       <View className="mt-5 flex-row gap-2">
         <View className="flex-1">

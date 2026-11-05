@@ -18,7 +18,12 @@ import {
   itemDropped,
   piecesWritten,
 } from '../domain/items';
-import { priceDropped, pricedAt, pricesReshaped } from '../domain/item-prices';
+import {
+  priceDropped,
+  pricedAt,
+  pricesReshaped,
+  showsPrices,
+} from '../domain/item-prices';
 import type { Suggestion } from '../domain/suggestions';
 import { itemEntry } from '../domain/item-entry';
 
@@ -139,17 +144,20 @@ export const TransactionItemField = ({
       </View>
     );
 
-  const priceField = (at: number, wide = false) => (
-    <View style={{ width: wide ? 160 : 96 }}>
-      <Input
-        value={prices[at] ?? ''}
-        placeholder={t('transactions.amount')}
-        keyboardType="decimal-pad"
-        onChangeText={(price) => onPrices(pricedAt(prices, at, price))}
-        onBlur={onBlur}
-      />
-    </View>
-  );
+  const priced = showsPrices(held, typing);
+
+  const priceField = (at: number) =>
+    priced ? (
+      <View style={{ width: 96 }}>
+        <Input
+          value={prices[at] ?? ''}
+          placeholder={t('transactions.amount')}
+          keyboardType="decimal-pad"
+          onChangeText={(price) => onPrices(pricedAt(prices, at, price))}
+          onBlur={onBlur}
+        />
+      </View>
+    ) : null;
 
   return (
     <View className="gap-2" style={{ zIndex: 20, elevation: 20 }}>
@@ -213,7 +221,7 @@ export const TransactionItemField = ({
           />
         </View>
 
-        {priceField(held.length, held.length === 0)}
+        {priceField(held.length)}
 
         {held.length === 0 ? null : (
           <SquareButton

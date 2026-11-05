@@ -17,22 +17,14 @@ const tintStyle = (tint: string | undefined) =>
 const DetailValue = ({ row, muted }: { row: DetailRow; muted: string }) => {
   if (row.chips) {
     return (
-      <View className="flex-1 flex-row flex-wrap justify-end gap-2">
-        {row.chips.map((chip) => (
-          <View
-            key={chip.key}
-            className="rounded-full border px-3 py-1"
-            style={{
-              borderColor: chip.color,
-              backgroundColor: `${chip.color}1F`,
-            }}
-          >
-            <Text variant="caption" style={{ color: chip.color }}>
-              {chip.label}
-            </Text>
-          </View>
+      <Text className="flex-1 text-right">
+        {row.chips.map((chip, at) => (
+          <Text key={chip.key} style={{ color: chip.color }}>
+            {at > 0 ? ', ' : ''}
+            {chip.label}
+          </Text>
         ))}
-      </View>
+      </Text>
     );
   }
 
@@ -75,7 +67,7 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
           accessibilityRole={onPressRow ? 'button' : undefined}
           onPress={() => onPressRow?.(row.id)}
           className={`flex-row items-center gap-3 ${
-            row.lead ? 'py-4' : 'py-3'
+            row.lead ? 'py-3' : 'py-2.5'
           } ${index === 0 ? '' : 'border-t border-border'}`}
         >
           <Icon

@@ -35,17 +35,11 @@ import { heldRow } from '@/features/transactions/domain/held-row';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
-import { AttachmentStrip } from '@/features/attachments/components/AttachmentStrip';
-import { Stack } from '@/components/layout/Stack';
-import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Button } from '@/components/ui/Button';
+import { PhotoButton } from '@/features/attachments/components/PhotoButton';
+import { Confirm } from '@/components/overlays/Confirm';
 import { IconButton } from '@/components/ui/IconButton';
-import { Text } from '@/components/ui/Text';
 import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
-import { ReceiptButton } from '@/features/ai/components/ReceiptButton';
 import type { ReceiptItem } from '@/features/ai/domain/receipt';
-import { attachPhoto } from '@/features/attachments/domain/store';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
@@ -124,21 +118,12 @@ const useEditedRows = (id: string) => {
 };
 
 interface BelowProps {
-  photos: ReturnType<typeof useAttachments>;
   assistant: boolean;
   composer: React.ReactNode;
 }
 
-const EditBelow = ({ photos, assistant, composer }: BelowProps) =>
-  photos.photos.length > 0 || assistant ? (
-    <Stack gap="field">
-      {photos.photos.length > 0 ? (
-        <AttachmentStrip photos={photos.photos} onRemove={photos.remove} />
-      ) : null}
-
-      {assistant ? composer : null}
-    </Stack>
-  ) : undefined;
+const EditBelow = ({ assistant, composer }: BelowProps) =>
+  assistant ? composer : undefined;
 
 const EditTransactionScreen = () => {
   const { t } = useTranslation();
@@ -248,31 +233,15 @@ const EditTransactionScreen = () => {
         </View>
       }
     >
-      <Overlay visible={leaving} onClose={() => setLeaving(false)}>
-        <Stack gap="inline">
-          <OverlayTitle>{t('transactions.leaveTitle')}</OverlayTitle>
-
-          <Text variant="caption">{t('transactions.leaveHint')}</Text>
-
-          <View className="gap-2 pt-2">
-            <Button
-              label={t('common.save')}
-              onPress={() => {
-                setLeaving(false);
-                void submitRef.current?.();
-              }}
-            />
-            <Button
-              variant="outline"
-              label={t('common.cancel')}
-              onPress={() => {
-                setLeaving(false);
-                router.back();
-              }}
-            />
-          </View>
-        </Stack>
-      </Overlay>
+      <Confirm
+        visible={leaving}
+        destructive
+        onCancel={() => setLeaving(false)}
+        onConfirm={() => {
+          setLeaving(false);
+          router.back();
+        }}
+      />
 
       <TransactionForm
         past={past ?? []}
@@ -284,8 +253,6 @@ const EditTransactionScreen = () => {
         bindSubmit={(run) => {
           submitRef.current = run;
         }}
-        onAttach={photos.add}
-        attachmentCount={photos.photos.length}
         initialSplit={splitting}
         initialParts={splitting ? parts : undefined}
         initial={editInitial(
@@ -305,7 +272,6 @@ const EditTransactionScreen = () => {
         }}
         below={
           <EditBelow
-            photos={photos}
             assistant={prefs.assistantButton}
             composer={
               <AssistantComposer
@@ -323,15 +289,16 @@ const EditTransactionScreen = () => {
           />
         }
         after={
-          prefs.receiptButton ? (
-            <ReceiptButton
-              onRead={(receipt, uri) => {
-                appendRef.current?.(receipt.items);
-
-                if (prefs.receiptAttach) void attachPhoto(id, uri);
-              }}
-            />
-          ) : undefined
+          <PhotoButton
+            photos={photos.photos}
+            onAdd={photos.add}
+            onRemove={photos.remove}
+            onRead={
+              prefs.receiptButton
+                ? (receipt) => appendRef.current?.(receipt.items)
+                : undefined
+            }
+          />
         }
         onSubmitSplit={async (values, itemsLine, chosen, status) => {
           const rows = chosen.map((part) => ({

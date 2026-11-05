@@ -1,3 +1,7 @@
+import {
+  DRAFT_FIRST_KEY,
+  draftFirst,
+} from '@/features/banks/domain/draft-first';
 import { create } from 'zustand';
 
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
@@ -16,9 +20,8 @@ const KEYS = {
   assistantButton: 'transactions.assistantButton',
   assistantVoiceFirst: 'transactions.assistantVoiceFirst',
   assistantAutoSave: 'transactions.assistantAutoSave',
-  bankDraftFirst: 'transactions.bankDraftFirst',
+  bankDraftFirst: DRAFT_FIRST_KEY,
   receiptButton: 'transactions.receiptButton',
-  receiptAttach: 'transactions.receiptAttach',
 } as const;
 
 export type TransactionPref = keyof typeof KEYS;
@@ -36,9 +39,8 @@ const DEFAULTS: Record<TransactionPref, boolean> = {
   assistantButton: true,
   assistantVoiceFirst: false,
   assistantAutoSave: false,
-  bankDraftFirst: true,
+  bankDraftFirst: draftFirst(null),
   receiptButton: true,
-  receiptAttach: true,
 };
 
 interface TransactionPrefsState extends Record<TransactionPref, boolean> {

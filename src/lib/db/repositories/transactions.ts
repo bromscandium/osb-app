@@ -118,7 +118,7 @@ const ITEMS_LINE = sql<string | null>`(
 const TAG_NAMES = sql<string | null>`(
   SELECT group_concat(name, char(31))
   FROM (
-    SELECT tg.name AS name
+    SELECT tg.name || char(30) || coalesce(tg.color, '') AS name
     FROM transaction_tags tt
     JOIN tags tg ON tg.id = tt.tag_id
     WHERE tt.transaction_id = ${transactions.id}
@@ -214,7 +214,31 @@ export const transactionSummaryQuery = (limit = SUGGESTION_DEPTH) =>
     .orderBy(desc(transactions.occurredAt))
     .limit(limit);
 
-export const spendingRowsQuery = (limit = SUGGESTION_DEPTH) =>
+export const itemHistoryQuery = () =>
+  db
+    .select({
+      id: transactions.id,
+      type: transactions.type,
+      itemsLine: ITEMS_LINE,
+      note: transactions.note,
+      amount: transactions.amount,
+      currency: transactions.currency,
+      accountId: transactions.accountId,
+      categoryId: transactions.categoryId,
+      occurredAt: transactions.occurredAt,
+    })
+    .from(transactions)
+    .leftJoin(accounts, ON_ACCOUNT)
+    .where(
+      and(
+        COUNTED,
+        sql`EXISTS (SELECT 1 FROM transaction_items ti WHERE ti.transaction_id = ${transactions.id})`,
+      ),
+    )
+    .orderBy(desc(transactions.occurredAt))
+    .limit(LEDGER_DEPTH);
+
+export const spendingRowsQuery = (limit = LEDGER_DEPTH) =>
   db
     .select({
       type: transactions.type,

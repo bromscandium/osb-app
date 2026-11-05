@@ -97,16 +97,6 @@ export const SecretPrompt = ({
           disabled={checking || secret.length === 0}
           onPress={() => void submit()}
         />
-
-        <Button
-          variant="outline"
-          label={t('common.cancel')}
-          disabled={checking}
-          onPress={() => {
-            forget();
-            onCancel();
-          }}
-        />
       </Stack>
     </Overlay>
   );

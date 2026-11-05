@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
+import { useTranslation } from 'react-i18next';
+import { SearchInput } from '@/components/choice/SearchInput';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
-import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
@@ -21,7 +23,6 @@ interface Props {
   label: string;
   placeholder: string;
   createLabel: string;
-  doneLabel: string;
   options: readonly TagOption[];
   selected: readonly string[];
   onChange: (ids: string[]) => void;
@@ -32,12 +33,12 @@ export const TagField = ({
   label,
   placeholder,
   createLabel,
-  doneLabel,
   options,
   selected,
   onChange,
   onCreate,
 }: Props) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -96,15 +97,8 @@ export const TagField = ({
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
 
-        <Input
-          value={query}
-          onChangeText={setQuery}
-          placeholder={placeholder}
-          autoCorrect={false}
-        />
-
-        <ScrollView
-          className="mt-3 max-h-72"
+        <SheetScrollView
+          className="max-h-72"
           showsVerticalScrollIndicator={false}
         >
           <View className="flex-row flex-wrap gap-2">
@@ -132,9 +126,9 @@ export const TagField = ({
               );
             })}
           </View>
-        </ScrollView>
+        </SheetScrollView>
 
-        <View className={cn('pt-3', LAYOUT.fieldGap)}>
+        <View className={cn('pt-4', LAYOUT.fieldGap)}>
           {needle.length > 0 && !exact ? (
             <Button
               variant="outline"
@@ -148,7 +142,11 @@ export const TagField = ({
             />
           ) : null}
 
-          <Button label={doneLabel} onPress={() => setOpen(false)} />
+          <SearchInput
+            value={query}
+            onChange={setQuery}
+            placeholder={t('common.search')}
+          />
         </View>
       </Overlay>
     </View>

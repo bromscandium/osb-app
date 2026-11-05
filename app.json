@@ -43,6 +43,33 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Fixel",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/fonts/FixelText-Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./assets/fonts/FixelText-Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./assets/fonts/FixelText-SemiBold.ttf",
+                    "weight": 600
+                  },
+                  { "path": "./assets/fonts/FixelText-Bold.ttf", "weight": 700 }
+                ]
+              }
+            ]
+          }
+        }
+      ],
       "expo-sqlite",
       "expo-secure-store",
       "expo-localization",

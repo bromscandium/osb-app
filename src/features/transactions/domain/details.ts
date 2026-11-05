@@ -8,18 +8,13 @@ export interface DetailSource {
   fee: string | null;
   rate: string | null;
   account: string | null;
-  counterAccount: string | null;
+  balanceBefore: string | null;
   balanceAfter: string | null;
   category: string | null;
-  payee: string | null;
   tags: string | null;
   when: string;
   status: string;
-  origin: string | null;
-  connection: string | null;
   recurrence: string | null;
-  reference: string | null;
-  created: string | null;
   note: string | null;
 }
 
@@ -65,32 +60,26 @@ const SPECS: readonly DetailSpec[] = [
   { id: 'account', label: 'transactions.account', icon: 'Wallet' },
   { id: 'ownAmount', label: 'transactions.amount', icon: 'Coins' },
   { id: 'status', label: 'transactions.status', icon: 'Check' },
+  { id: 'tags', label: 'transactions.tags', icon: 'Tags' },
+  { id: 'note', label: 'transactions.note', icon: 'BookOpen' },
+  { id: 'recurrence', label: 'transactions.recurrence', icon: 'RefreshCw' },
+];
+
+const MONEY_SPECS: readonly DetailSpec[] = [
   { id: 'baseAmount', label: 'transactions.baseRate', icon: 'Globe' },
   { id: 'received', label: 'transactions.received', icon: 'ArrowDownLeft' },
   { id: 'fee', label: 'transactions.fee', icon: 'Percent' },
   { id: 'rate', label: 'transactions.rate', icon: 'Repeat' },
   {
-    id: 'counterAccount',
-    label: 'transactions.counterAccount',
-    icon: 'ArrowLeftRight',
-  },
-  {
-    id: 'balanceAfter',
-    label: 'transactions.balanceAfter',
+    id: 'balanceBefore',
+    label: 'transactions.balanceBefore',
     icon: 'Scale',
   },
-  { id: 'payee', label: 'transactions.item', icon: 'ShoppingBag' },
-  { id: 'tags', label: 'transactions.tags', icon: 'Tags' },
-  { id: 'recurrence', label: 'transactions.recurrence', icon: 'RefreshCw' },
-  { id: 'note', label: 'transactions.note', icon: 'BookOpen' },
-  { id: 'when', label: 'transactions.date', icon: 'CalendarDays' },
+  { id: 'balanceAfter', label: 'transactions.balanceAfter', icon: 'Scale' },
 ];
 
-const SYNC_SPECS: readonly DetailSpec[] = [
-  { id: 'connection', label: 'transactions.connection', icon: 'Landmark' },
-  { id: 'origin', label: 'transactions.source', icon: 'FileUp' },
-  { id: 'reference', label: 'transactions.reference', icon: 'Copy' },
-  { id: 'created', label: 'transactions.created', icon: 'CalendarDays' },
+const WHEN_SPECS: readonly DetailSpec[] = [
+  { id: 'when', label: 'transactions.date', icon: 'CalendarDays' },
 ];
 
 const listed = (
@@ -110,5 +99,8 @@ const listed = (
 export const detailsOf = (from: DetailSource): readonly DetailRow[] =>
   listed(SPECS, from);
 
-export const syncDetailsOf = (from: DetailSource): readonly DetailRow[] =>
-  listed(SYNC_SPECS, from);
+export const moneyDetailsOf = (from: DetailSource): readonly DetailRow[] =>
+  listed(MONEY_SPECS, from);
+
+export const whenDetailOf = (from: DetailSource): readonly DetailRow[] =>
+  listed(WHEN_SPECS, from);

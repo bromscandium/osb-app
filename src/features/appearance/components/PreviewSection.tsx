@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { Button } from '@/components/ui/Button';
 import { ThemePreview } from './ThemePreview';
 
@@ -20,14 +21,14 @@ export const PreviewSection = () => {
       />
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
-        <ScrollView
+        <SheetScrollView
           style={{ maxHeight: height }}
           nestedScrollEnabled
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
           <ThemePreview />
-        </ScrollView>
+        </SheetScrollView>
 
         <View className="pt-3">
           <Button

@@ -1,5 +1,6 @@
 export interface PastTransaction {
   id: string;
+  type: string;
   itemsLine: string | null;
   note: string | null;
   amount: number;
@@ -12,6 +13,8 @@ export interface PastTransaction {
 export interface Suggestion {
   id: string;
   name: string;
+  type: string;
+  negative: boolean;
   note: string | null;
   amount: number;
   currency: string;
@@ -74,6 +77,8 @@ export const suggestionsFor = (
       return {
         id: newest.id,
         name,
+        type: newest.type,
+        negative: newest.amount < 0,
         note: newest.note,
         amount: Math.abs(newest.amount),
         currency: newest.currency,

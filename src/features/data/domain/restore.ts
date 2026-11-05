@@ -137,9 +137,7 @@ export const eraseEverything = async (): Promise<void> => {
     }
   }
 
-  for (const entry of backupDirectory().list()) {
-    if (entry instanceof File) entry.delete();
-  }
+  for (const entry of backupDirectory().list()) entry.delete();
 
   await clearSecret();
   await clearAttempts();

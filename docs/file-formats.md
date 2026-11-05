@@ -191,7 +191,12 @@ front of the sealed bytes, so any installation can open it given the password
 compressed, so the ZIP is a container for them rather than a compressor; it
 earns its keep on everything else.
 
-Saving a copy zips the whole folder into one archive.
+Saving a copy out writes the database alone as one `osb-<date>.osb` file;
+receipts stay in `photos.zip` inside the backup folder.
+Restoring from a file takes either: an `.osb` replaces the ledger, a
+`photos.zip` puts the receipts back, and a `.enc` of either asks for the
+password first. The ledger stores each photo by its file name, so restored
+receipts find their transactions on any device.
 
 Older single-file backups are still listed and restored. Restoring reads that folder and
 offers what it finds, newest first, so nothing has to be hunted for. The twenty

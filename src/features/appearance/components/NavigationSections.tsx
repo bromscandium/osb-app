@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { OptionList } from '@/components/choice/OptionList';
 import { Section } from '@/components/rows/Section';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { startNodes, useNavigationStore } from '@/store/navigation';
 import type { TranslationKey } from '@/lib/i18n/keys';
 import { canHide, canShow, TAB_DEFINITIONS } from '@/config/tab-config';
@@ -26,6 +27,8 @@ export const NavigationSections = () => {
     reportOrder,
     hiddenReports,
     setReportPanels,
+    showIsland,
+    setShowIsland,
   } = useNavigationStore();
 
   return (
@@ -38,6 +41,14 @@ export const NavigationSections = () => {
             value,
             label: t(START_LABELS[value] ?? 'tabs.dashboard'),
           }))}
+        />
+      </Section>
+
+      <Section>
+        <ToggleRow
+          label={t('appearance.showIsland')}
+          value={showIsland}
+          onValueChange={(value) => void setShowIsland(value)}
         />
       </Section>
 

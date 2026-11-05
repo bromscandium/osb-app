@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next';
 
 import { useFilterOptions } from '../hooks/useFilterOptions';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
 
 import { ChipGroup } from '@/components/choice/ChipGroup';
 import { AmountBoundField } from './AmountBoundField';
 import { Overlay } from '@/components/overlays/Overlay';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -75,9 +76,9 @@ export const TransactionFilterSheet = ({
         {t('transactions.filters')}
       </OverlayTitle>
 
-      <ScrollView
+      <SheetScrollView
         style={{ flexShrink: 1 }}
-        contentContainerStyle={{ paddingBottom: 12 }}
+        contentContainerStyle={{ paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
@@ -109,7 +110,6 @@ export const TransactionFilterSheet = ({
                   value={filter.custom.from ?? new Date().toISOString()}
                   locale={i18n.language}
                   todayLabel={t('common.today')}
-                  closeLabel={t('common.close')}
                   onChange={(from) =>
                     onChange({
                       ...filter,
@@ -125,7 +125,6 @@ export const TransactionFilterSheet = ({
                   value={filter.custom.to ?? new Date().toISOString()}
                   locale={i18n.language}
                   todayLabel={t('common.today')}
-                  closeLabel={t('common.close')}
                   onChange={(to) =>
                     onChange({
                       ...filter,
@@ -248,7 +247,7 @@ export const TransactionFilterSheet = ({
             />
           ) : null}
         </View>
-      </ScrollView>
+      </SheetScrollView>
 
       <View className="mt-5 flex-row gap-2">
         <View className="flex-1">

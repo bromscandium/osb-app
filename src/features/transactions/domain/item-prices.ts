@@ -41,3 +41,6 @@ export const pricesReshaped = (
 
   return [...held.slice(0, at), ...grown, ...held.slice(at + 1)];
 };
+
+export const showsPrices = (held: readonly string[], typing: string): boolean =>
+  held.length + (typing.trim().length > 0 ? 1 : 0) > 1;

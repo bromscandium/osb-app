@@ -19,10 +19,6 @@ const AiSetupScreen = () => {
       <Confirm
         visible={clearing}
         destructive
-        title={t('ai.clearChat')}
-        hint={t('ai.clearChatHint')}
-        confirmLabel={t('common.delete')}
-        cancelLabel={t('common.cancel')}
         onCancel={() => setClearing(false)}
         onConfirm={() => {
           setClearing(false);

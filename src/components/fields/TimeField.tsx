@@ -7,6 +7,7 @@ import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
+import { FieldLabel } from './FieldLabel';
 import { LAYOUT } from '@/config/spacing';
 import { formatTime } from '@/lib/time/display';
 import { fromTwelve, toTwelve, usesTwelve } from '@/lib/time/clock';
@@ -15,10 +16,10 @@ import { cn } from '@/lib/cn';
 
 interface Props {
   label: string;
+  quiet?: boolean;
   value: string;
   locale: string;
   nowLabel: string;
-  closeLabel: string;
   onChange: (isoTimestamp: string) => void;
 }
 
@@ -31,10 +32,10 @@ const pad = (value: number): string => String(value).padStart(2, '0');
 
 export const TimeField = ({
   label,
+  quiet = false,
   value,
   locale,
   nowLabel,
-  closeLabel,
   onChange,
 }: Props) => {
   const square = useSquare();
@@ -86,7 +87,7 @@ export const TimeField = ({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
+      <FieldLabel label={label} quiet={quiet} />
 
       <Pressable
         accessibilityRole="button"
@@ -105,10 +106,6 @@ export const TimeField = ({
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
-
-        <Text variant="caption" className="pb-3">
-          {formatTime(chosen, locale, { clock, timeZone })}
-        </Text>
 
         <View
           style={{ height: WHEEL_HEIGHT }}
@@ -153,24 +150,14 @@ export const TimeField = ({
             : null}
         </View>
 
-        <View className={cn('flex-row pt-3', LAYOUT.inlineGap)}>
-          <View className="flex-1">
-            <Button
-              variant="destructive"
-              label={closeLabel}
-              onPress={() => setOpen(false)}
-            />
-          </View>
-
-          <View className="flex-1">
-            <Button
-              label={nowLabel}
-              onPress={() => {
-                const now = new Date();
-                move(now.getHours(), now.getMinutes());
-              }}
-            />
-          </View>
+        <View className="pt-3">
+          <Button
+            label={nowLabel}
+            onPress={() => {
+              const now = new Date();
+              move(now.getHours(), now.getMinutes());
+            }}
+          />
         </View>
       </Overlay>
     </View>

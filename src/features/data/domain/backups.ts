@@ -19,6 +19,7 @@ import {
   sealWithPassword,
 } from './backup-crypto';
 import { mirrorIntoFolder } from './destination';
+import { unpackPhotos } from './restore-file';
 
 export const BACKUP_FOLDER = 'backups';
 
@@ -165,8 +166,6 @@ export const restorePhotos = async (
   entry: BackupEntry,
   password: string | null,
 ): Promise<void> => {
-  const { unzipSync } = await import('fflate');
-
   const sealed = new File(entry.folder, sealedName(PHOTOS_FILE));
   const plain = new File(entry.folder, PHOTOS_FILE);
 
@@ -180,13 +179,5 @@ export const restorePhotos = async (
 
   if (!archive) return;
 
-  const target = attachmentDirectory();
-
-  for (const [name, bytes] of Object.entries(unzipSync(archive))) {
-    const file = new File(target, name);
-    if (file.exists) file.delete();
-
-    file.create();
-    file.write(bytes);
-  }
+  await unpackPhotos(archive);
 };

@@ -14,6 +14,7 @@
     "retry": "Încearcă din nou",
     "tagline": "Buget cu sursă deschisă",
     "confirm": "Confirmă",
+    "areYouSure": "Sigur vrei să faci asta?",
     "close": "Închide",
     "none": "Niciuna",
     "all": "Tot",
@@ -66,6 +67,7 @@
     "selectAccount": "Alege un cont",
     "selectCategory": "Alege o categorie",
     "counterAccount": "Cont destinație",
+    "balanceBefore": "Sold înainte",
     "balanceAfter": "Sold după",
     "notFound": "Această tranzacție nu mai există",
     "errors": {
@@ -122,7 +124,6 @@
     "currencyChanged": "Moneda este acum {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "swapRate": "Schimbă direcția",
-    "attachments": "Chitanțe",
     "addPhoto": "Adaugă o poză",
     "removePhoto": "Elimină poza",
     "noPhotoAccess": "Fără acces la galerie",
@@ -130,7 +131,6 @@
     "receivedHint": "Cât a ajuns în celălalt cont — cursul rezultă de acolo.",
     "duplicate": "Duplicare",
     "duplicated": "Copie creată",
-    "chosenCount": "Selectate: {{count}}",
     "duplicateMark": "[DUPLICAT]",
     "view": "Tranzacție",
     "status": "Stare",
@@ -158,7 +158,6 @@
     "addingTitle": "Adăugare",
     "suggestItems": "Sugerează articole",
     "fillsTitle": "Ce se completează",
-    "more": "Suplimentar",
     "splitEven": "În mod egal",
     "fromLast": "Începe de la ultima tranzacție",
     "assistantTitle": "Asistent",
@@ -173,9 +172,6 @@
     "splitParts_one": "{{count}} parte",
     "splitParts_few": "{{count}} părți",
     "splitParts_other": "{{count}} de părți",
-    "leaveTitle": "Păstrezi ce ai început?",
-    "leaveHint": "Încă nu ai salvat asta.",
-    "leaveDraft": "Salvează ca ciornă",
     "acceptChosen": "Confirmă",
     "acceptedChosen": "Ciorne confirmate",
     "separateItems": "Adaugă articolele pe rând",
@@ -184,7 +180,6 @@
     "position": "Articol",
     "receiptTitle": "Bonuri",
     "receiptButton": "Scanează bonul",
-    "receiptAttach": "Păstrează fotografia cu tranzacția",
     "receiptAsk": "Citește acest bon.",
     "receiptUnread": "Bonul nu a putut fi citit",
     "receiptShoot": "Fă o poză",
@@ -367,7 +362,6 @@
   },
   "backup": {
     "empty": "Încă nu există copii de siguranță",
-    "emptyHint": "O copie este o bază SQLite obișnuită salvată ca fișier .osb.",
     "now": "Creează o copie",
     "created": "Copia a fost creată",
     "deleted": "Copia a fost ștearsă",
@@ -496,6 +490,7 @@
     "customHue": "Culoare proprie",
     "preview2": "Previzualizare",
     "tabs": "File",
+    "showIsland": "Afișează bara de jos",
     "openPreview": "Deschide previzualizarea",
     "baseCurrency": "Monedă de bază",
     "baseCurrencyHint": "Totalurile și rapoartele se arată în această monedă.",
@@ -714,7 +709,7 @@
     "openIssues": "Deschide problemele pe GitHub",
     "diagnostics": "Diagnosticare",
     "diagnosticsEmail": "Trimite prin e-mail",
-    "diagnosticsSave": "Salvează în Descărcări",
+    "diagnosticsSave": "Salvează într-un dosar",
     "diagnosticsSubject": "Diagnosticare OSB {{version}}",
     "diagnosticsFailed": "Diagnosticarea nu a putut fi exportată."
   },
@@ -734,6 +729,7 @@
     "restore": "Restaurează dintr-o copie",
     "restoreHint": "Înlocuiește tot ce este acum în aplicație cu conținutul unei copii .osb. Nimic nu se îmbină.",
     "restoreRestart": "Restaurat. Închide și redeschide aplicația ca să vezi.",
+    "photosRestored": "Fotografiile bonurilor au fost restaurate",
     "exportHint": "Ia-ți datele în forma de care ai nevoie.",
     "erase": "Șterge toate datele",
     "eraseConfirm": "Ștergi tot?",
@@ -851,6 +847,11 @@
         "summary": "O cheie și un secret, semnate pe telefon, doar pentru citire.",
         "body": "Binance oferă unei persoane fizice o cheie API și un secret. Ambele sunt necesare: cheia denumește contul, secretul semnează cererea.\n\n---\n\n## Doar pentru citire și verificat de două ori\n\nCând creezi cheia, activează doar citirea și nimic altceva. Fără tranzacționare, fără retrageri. Aplicația nu cere niciodată acele permisiuni și nu apelează nimic care le-ar folosi — dar cheia este a ta, iar permisiunile ei sunt stabilite de partea Binance, nu aici.\n\n## Ce face telefonul cu secretul\n\nFiecare cerere este semnată cu HMAC-SHA256, calculat pe telefon. Secretul nu este trimis niciodată nicăieri: ceea ce călătorește este semnătura și este valabilă doar pentru acea cerere unică într-o fereastră scurtă.\n\n## Ce se întoarce\n\nSolduri pe activ și mișcările din spatele lor în ferestre de până la 90 de zile.\n\n> Prețurile nu sunt preluate. O deținere este înregistrată în activul în care este păstrată; cât valorează astăzi este o întrebare diferită de ceea ce răspunde această aplicație."
       },
+      "background": {
+        "title": "Sincronizarea în fundal",
+        "summary": "Băncile conectate sunt citite cât timp aplicația e închisă.",
+        "body": "O bancă conectată nu așteaptă să deschizi aplicația. O sarcină în fundal o citește singură, iar tragerea în jos a listei de tranzacții face același lucru la cerere.\n\n---\n\n## Când rulează\n\nDecide Android. Aplicația cere să fie trezită cel mult o dată la cincisprezece minute, iar sistemul alege momentul de acolo, care poate fi mult mai târziu. Sarcina e înregistrată doar cât timp are ceva de făcut: o conexiune activă, o copie automată, o plată recurentă care se înregistrează singură.\n\n## Ce face o rulare\n\n1. Fiecare conexiune activă e întrebată ce s-a întâmplat de la ultima sincronizare reușită, cel mult treizeci și una de zile înapoi.\n2. Rândurile noi sunt scrise ca ciorne, dacă **Salvează ca ciornă** nu e dezactivat în **Setări › Tranzacții**.\n3. Un rând pe care banca l-a trimis deja e recunoscut după identificator și nu e scris de două ori.\n\nO conexiune adăugată chiar acum pornește din acel moment; nu aduce trecutul.\n\n## Când eșuează\n\nO bancă ce refuză, nu poate fi contactată sau cere o pauză e sărită, iar celelalte conexiuni continuă. Nimic de la ea nu e scris, iar ultima ei sincronizare rămâne unde era, așa că următoarea rulare cere din nou aceeași porțiune și nu se pierde nimic între timp. Motivul ajunge în jurnalul de diagnosticare.\n\n> Aceeași sarcină face copiile automate, înregistrează plățile recurente și reîmprospătează cursurile. Fiecare dintre ele urmează propria setare."
+      },
       "becomes": {
         "title": "Ce devine o notificare",
         "summary": "Text pe telefon, analizat pe telefon, apoi șters.",
@@ -873,6 +874,11 @@
         "summary": "Ce a plecat și ce a sosit, și cursul dintre ele.",
         "body": "Un transfer mută bani între două conturi proprii. Nu este un venit și nu este o cheltuială, iar niciun raport nu îl tratează ca atare.\n\n---\n\n## Două cifre, nu una\n\nCând ambele conturi au aceeași monedă, o singură cifră este suficientă. Când nu au, aplicația cere două:\n\n1. Ce a ieșit din primul cont.\n2. Ce a intrat în al doilea.\n\nCursul este cel dat de acele două cifre — cursul real al acelui transfer, comisioane incluse, nu cursul dintr-un tabel.\n\n## De ce nu este calculat pentru tine\n\nDeoarece banca ta nu a folosit cursul pieței. L-a folosit pe al său, a perceput un comision și a rotunjit. Dacă aplicația ar completa a doua cifră dintr-un tabel de cursuri, contul receptor ar fi greșit cu acea diferență pentru totdeauna.\n\n## Cumpărarea de monedă\n\nUn schimb este un transfer între două conturi în monede diferite. Nu este nevoie de altceva: suma care a ieșit, suma care a sosit și cele două conturi.\n\n> Un transfer între conturi ale unor proprietari diferiți nu este un transfer — este o cheltuială de o parte. Transferurile sunt pentru banii care sunt încă ai tăi."
       },
+      "fees": {
+        "title": "Comisioane pe o tranzacție",
+        "summary": "Ce a reținut banca în plus, scris lângă sumă.",
+        "body": "Un card în străinătate, un transfer între bănci, o retragere de pe un exchange — banca reține adesea ceva peste suma propriu-zisă. Acesta e un comision, iar tranzacția îl poartă lângă sumă.\n\n---\n\n## Cum îl scrii\n\nDeschide **Suplimentar** în formular și completează **Comision**. Are propria monedă, moneda contului până alegi alta. Lăsat gol, tranzacția nu are comision.\n\n## Ce schimbă\n\n- Soldul contului. Comisionul iese din cont odată cu suma.\n- Nimic altceva. Suma rămâne cea scrisă de tine, iar un buget nu socotește comisionul la categoria lui.\n\n## Unde se vede\n\nDeschide o tranzacție și comisionul stă în detaliile ei. Un cont monobank conectat raportează comisionul băncii, așa că acele tranzacții sosesc cu comisionul deja scris.\n\n## Raportul Comisioane\n\nRapoartele au un panou propriu pentru comisioane: totalul perceput în perioadă, apoi același total pe cont și pe tip de tranzacție. Atinge un cont ca să vezi tranzacțiile din spatele lui.\n\n---\n\n> Un comision în altă monedă e convertit la cursul păstrat în tranzacție, ca tot restul, așa că cifra de luna trecută nu se mișcă odată cu cursurile de azi."
+      },
       "names": {
         "title": "Ce descrie o tranzacție",
         "summary": "O sumă, o categorie, un cont — și lista a ceea ce ai cumpărat.",
@@ -881,17 +887,17 @@
       "items": {
         "title": "Articolele și prețurile lor",
         "summary": "O tranzacție poartă o listă, iar fiecare rând poate purta un preț.",
-        "body": "O cumpărătură rareori e un singur lucru, așa că tranzacția ține o listă, nu un nume.\n\n---\n\n## Cum scrii lista\n\nScrie un articol și apasă **Adaugă articol** sau pune pur și simplu o virgulă — ambele închid rândul și îl deschid pe următorul. Fiecare rând se poate corecta după aceea, iar crucea îl scoate.\n\nDacă îți e mai la îndemână un singur rând, oprește articolele separate în **Setări › Tranzacții › Articole**, iar câmpul redevine text simplu.\n\n## Prețul de lângă un articol\n\nCâmpul îngust de lângă un articol este cât a costat acel rând. E opțional și nu schimbă nimic: suma tranzacției rămâne cea scrisă de tine. Există pentru ca un bon să se păstreze întreg și pentru ca raportul Articole să poată spune cât costă cu adevărat o cafea.\n\nCând tranzacția are un singur articol, acestuia îi revine toată suma. Când are mai multe, deasupra listei se vede ce parte din total acoperă prețurile scrise.\n\n## Catalogul\n\n**Setări › Organizare › Articole** arată fiecare articol pe care l-ai scris vreodată, de câte ori a fost cumpărat, și îi poți da un preț și o categorie obișnuite.\n\n---\n\n> Articolele se unesc fără a ține seama de majuscule: *Cafea*, *cafea* și *CAFEA* sunt un singur articol, păstrat în scrierea folosită prima dată."
+        "body": "O cumpărătură e rareori un singur lucru, așa că o tranzacție ține o listă, nu un nume.\n\n---\n\n## Scrierea listei\n\nScrie un articol și apasă **Adaugă articol** sau pur și simplu scrie o virgulă — amândouă închid rândul și deschid următorul. Fiecare rând poate fi editat ulterior, iar crucea îl elimină.\n\nDacă preferi să scrii un rând și gata, dezactivează **Adaugă articolele pe rând** în **Setări › Tranzacții › Articole**, iar câmpul revine la text simplu.\n\n## Prețul de lângă articol\n\nCâmpul îngust de lângă un articol e cât a costat rândul acela. E opțional și nu schimbă nimic: suma tranzacției rămâne cea scrisă de tine. Există ca un bon să poată fi păstrat întreg și ca raportul Articole să spună cât costă de fapt o cafea.\n\nCând o tranzacție are un singur articol, acesta deține pur și simplu toată suma. Când are mai multe, cardul de deasupra listei arată ce parte din total acoperă prețurile scrise.\n\n## Catalogul\n\n**Setări › Organizare › Articole** listează fiecare articol scris vreodată, cât de des a fost cumpărat, și îți permite să-i dai unuia un preț obișnuit și o categorie obișnuită.\n\n---\n\n> Articolele se potrivesc fără a ține cont de majuscule: *Cafea*, *cafea* și *CAFEA* sunt un singur articol, păstrat sub forma pe care ai folosit-o prima dată."
       },
       "receipts": {
         "title": "Cum se citește un bon",
         "summary": "Fotografiază-l, iar suma, moneda și fiecare rând se completează.",
-        "body": "Un bon conține deja tot ce îi trebuie unei tranzacții, așa că aplicația îl poate citi în locul tău.\n\n---\n\n## Cum decurge\n\nÎntr-o tranzacție nouă apasă **Scanează bonul** și alege între cameră și o fotografie pe care o ai deja. Modelul citește imaginea și completează suma, moneda și fiecare rând cu prețul plătit pentru el.\n\nFotografia rămâne atașată tranzacției, așa că hârtia poate pleca. Dacă preferi să nu o păstrezi, oprește asta în **Setări › Tranzacții › Bonuri**.\n\n## Într-o tranzacție care există deja\n\nScanarea într-o tranzacție deschisă doar **adaugă** articole. Nimic din ce era nu dispare, suma și moneda rămân neatinse, iar o înregistrare venită de la bancă rămâne bancară. Articolele aduse de bon sunt conturate în culoarea aplicației, ca să vezi ce a adus scanarea.\n\n## De ce are nevoie\n\nO cheie pentru un model care vede. Merge oricare dintre cei patru furnizori; se configurează în **Setări › Asistent**. Fără cheie butonul o spune și nu face nimic altceva.\n\n---\n\n> Imaginea merge la modelul ales de tine și la nimeni altcineva. Ce se întoarce este o ciornă: verific-o înainte de salvare."
+        "body": "Un bon conține deja tot ce îi trebuie unei tranzacții, așa că aplicația îl poate citi în locul tău.\n\n---\n\n## Cum merge\n\nCu **Scanează bonul** pornit în **Setări › Tranzacții › Bonuri**, fiecare poză adăugată prin **Adaugă o poză**, din cameră sau din galerie, e citită de model, care completează suma, moneda și fiecare rând cu prețul plătit. Când e oprit, poza doar se atașează.\n\nOricum ar fi, poza rămâne la tranzacție ca atașament, așa că hârtia poate fi aruncată.\n\n## Pe o tranzacție care există deja\n\nScanarea într-o tranzacție deschisă doar adaugă articole. Nimic din ce era deja nu se elimină, suma și moneda rămân neatinse, iar o tranzacție venită de la bancă rămâne o tranzacție bancară. Articolele venite din bon sunt conturate în culoarea aplicației, ca să vezi ce a adus scanarea.\n\n## Fotografiile și copiile tale\n\nFiecare copie făcută de aplicație poartă cu ea fotografiile bonurilor, ca `photos.zip` lângă registru, iar restaurarea acelei copii le aduce înapoi. Un `photos.zip` de unul singur poate fi adus înapoi cu **Restaurează dintr-o copie** pe ecranul Copii de rezervă: fotografiile revin, iar registrul rămâne cum e.\n\n## De ce are nevoie\n\nO cheie pentru un model care vede. Oricare dintre cei trei furnizori merge; configureaz-o în **Setări › Asistent**. Fără cheie butonul spune asta și nu face nimic altceva.\n\n---\n\n> Imaginea e trimisă modelului ales și nimănui altcuiva. Ce se întoarce e o ciornă: verific-o înainte să salvezi."
       },
       "sources": {
         "title": "De unde a venit o înregistrare",
         "summary": "Fiecare tranzacție ține minte cine a scris-o.",
-        "body": "O înregistrare scrisă de mână și una adusă de bancă nu merită aceeași încredere, așa că fiecare își poartă originea.\n\n---\n\n## Originile\n\n- **Manual** — ai scris-o tu.\n- **Voce** — dictată widgetului sau asistentului.\n- **Asistent** — asistentul a propus, tu ai acceptat.\n- **Bon** — citită din fotografia unui bon.\n- **Notificare** — construită dintr-o notificare bancară primită de telefon.\n- **Bancă** — adusă dintr-o bancă conectată.\n- **Import** — venită din altă aplicație.\n- **Program** — creată de o regulă recurentă.\n\n## Unde se vede\n\nDeschide o tranzacție și originea stă în lista detaliilor. Pe urmă nu se schimbă: editarea unei înregistrări bancare sau scanarea unui bon în ea lasă originea așa cum era.\n\n---\n\n> Tot ce nu a venit de la tine sosește ca ciornă. O ciornă o accepți, o corectezi sau o arunci, iar până atunci rămâne în afara rapoartelor."
+        "body": "O înregistrare făcută de mână și una făcută de o bancă nu merită aceeași încredere, așa că fiecare își poartă originea.\n\n---\n\n## Originile\n\n- **Manual** — ai scris-o tu.\n- **Voce** — dictată widgetului sau asistentului.\n- **Asistent** — asistentul a propus-o și tu ai acceptat.\n- **Bon** — citită din fotografia unui bon.\n- **Notificare** — construită dintr-o notificare bancară primită de telefon.\n- **Sincronizare bancară** — preluată de la o bancă conectată.\n- **Import** — adusă din altă aplicație.\n- **Programare** — creată de o regulă recurentă.\n\n## Unde se vede\n\nDeschide o tranzacție și originea stă în lista de detalii. O înregistrare preluată de la o bancă conectată arată acolo în schimb numele acelei conexiuni, împreună cu momentul în care a sosit. Originea nu se mai schimbă apoi: editarea unei înregistrări bancare sau scanarea unui bon în ea o lasă cum era.\n\n---\n\n> O înregistrare de la o bancă conectată sosește ca ciornă, dacă **Salvează ca ciornă** nu e dezactivat în **Setări › Tranzacții**. O ciornă e a ta de acceptat, editat sau aruncat și rămâne în afara rapoartelor până o faci."
       }
     },
     "accounts": {
@@ -929,6 +935,11 @@
       }
     },
     "data": {
+      "backups": {
+        "title": "Gestionarea copiilor de rezervă",
+        "summary": "Unde stau copiile, câte se păstrează și cum revine una.",
+        "body": "Copia de rezervă e singura parte a aplicației menită să supraviețuiască telefonului, așa că merită să știi unde se află.\n\n---\n\n## Unde stau\n\nFiecare copie e un folder în stocarea proprie a aplicației: registrul și, lângă el, fotografiile bonurilor. Dezinstalarea aplicației șterge această stocare și copiile odată cu ea.\n\nSe păstrează cele mai noi douăzeci. Facerea celei de-a douăzeci și una o elimină pe cea mai veche.\n\n## Un folder al tău\n\nApasă **Alege folderul pentru copii** sub listă și fiecare copie nouă e scrisă și acolo. Folderul acela e în afara aplicației, deci copiile din el supraviețuiesc dezinstalării. **Elimină dosarul** oprește asta.\n\n## După un program\n\nÎn **Import și export**, **Copie automată** face una la fiecare câte ore, zile sau săptămâni alegi. Android o rulează în fundal când consideră, așa că momentul exact variază.\n\n## Readucerea unei copii\n\n- **Restaurează din aceasta**, lângă o copie din listă, înlocuiește cu ea tot ce e în aplicație, inclusiv fotografiile.\n- **Restaurează dintr-o copie**, sub listă, ia un fișier de oriunde: un registru `.osb`, un `photos.zip` cu bonuri sau oricare dintre ele sigilat ca `.enc`. Un registru înlocuiește tot; o arhivă de fotografii pune înapoi doar fotografiile.\n\n## Ștergerea a tot\n\n**Șterge toate datele**, la finalul secțiunii **Import și export**, golește registrul și elimină blocarea aplicației și cheile salvate.\n\n> Restaurarea și ștergerea nu pot fi anulate și amândouă întreabă înainte să înceapă."
+      },
       "import": {
         "title": "Importul datelor din altă aplicație",
         "summary": "O copie de rezervă Bluecoins, asociată de dumneavoastră înainte ca orice să fie scris.",
@@ -937,12 +948,12 @@
       "formats": {
         "title": "Ce conține fiecare format",
         "summary": "Trei modalități de export și ce se păstrează în fiecare dintre ele.",
-        "body": "Aplicația scrie trei tipuri de fișiere, utile pentru trei scopuri diferite.\n\n---\n\n## .osb — întregul registru\n\nO bază de date SQLite simplă, cu nume propriu. Totul se află în ea: conturi, categorii, bugete, reguli, fișiere atașate și fiecare tranzacție. Aceasta reprezintă copia de rezervă și modalitatea prin care o aplicație este restaurată exact în starea în care se afla.\n\nExtensia există pentru ca telefonul să nu o deschidă cu altă aplicație. Conținutul nu folosește niciun format proprietar.\n\n## JSON — registrul sub formă de text\n\nFiecare entitate într-o structură care poate fi citită, pentru a fi mutată în altă unealtă sau pentru a scrie un convertor. Conține datele, nu aplicația: setările, fișierele atașate și aspectul ecranelor dumneavoastră nu sunt incluse.\n\n## CSV — un tabel cu tranzacții\n\nUn rând per tranzacție, destinat unui program de calcul tabelar. Dată, tip, sumă, monedă, cont, categorie, beneficiar, notă. Conturile și categoriile sunt nume în acest format, nu legături, prin urmare un fișier CSV reprezintă un raport, nu o copie de rezervă.\n\n---\n\n> Restaurarea unui fișier `.osb` înlocuiește datele existente pe telefon. Importul unui fișier JSON adaugă date la cele existente."
+        "body": "Aplicația scrie trei feluri de fișiere și fiecare e bun la altceva.\n\n---\n\n## .osb — tot registrul\n\nO bază de date SQLite obișnuită, cu un nume propriu. Conține conturile, categoriile, bugetele, regulile și fiecare tranzacție, iar restaurarea ei readuce aplicația exact unde era.\n\nO copie făcută de aplicație e un folder cu două fișiere: `ledger.osb`, adică această bază de date, și `photos.zip`, fotografiile bonurilor atașate tranzacțiilor. **Copie (.osb)** din Export salvează doar registrul, fără fotografii.\n\nExtensia există ca telefonul să nu-l deschidă cu altceva. Nu e nimic proprietar în conținut.\n\n## JSON — registrul ca text\n\nFiecare entitate într-o structură lizibilă, pentru mutarea în alt instrument sau scrierea unui convertor. Poartă datele, nu aplicația: setările, atașamentele și aranjarea ecranelor nu sunt în el. Aplicația scrie JSON, dar nu îl citește înapoi.\n\n## CSV — un tabel de tranzacții\n\nUn rând pe tranzacție, pentru o foaie de calcul. Data, tipul, suma, moneda, contul, categoria, articolele, nota și comisionul. Conturile și categoriile apar ca nume, nu ca legături, deci un CSV e un raport, nu o copie de rezervă.\n\n---\n\n> Restaurarea unui `.osb` înlocuiește ce e pe telefon. Nimic nu se îmbină."
       },
       "sealed": {
         "title": "Copii de rezervă securizate",
         "summary": "O copie care este inutilă oricui o găsește.",
-        "body": "O copie de rezervă este o copie completă a tot ceea ce ai înregistrat vreodată. Pe un telefon, într-un dosar în cloud, într-o conversație cu tine însuți — este un fișier, iar fișierele circulă.\n\n---\n\n## Ce face criptarea\n\nCopia este criptată înainte de a părăsi aplicația, folosind o parolă aleasă de tine. Fără acea parolă, fișierul este doar o înșiruire de octeți. Cu ea, aplicația îl citește exact așa cum a fost.\n\n## Propria parolă\n\nParola pentru copia de rezervă nu este codul PIN al aplicației. PIN-ul protejează un telefon din buzunarul tău, șase cifre sunt suficiente pentru asta și poate fi schimbat în momentul în care ai suspiciuni. Un fișier din cloud poate fi copiat și atacat oricât de mult dorește cineva, așa că are nevoie de o parolă adevărată.\n\n## Ce să faci cu ea\n\nNotează-o undeva care nu este telefonul. Nu există nicio metodă de recuperare: aplicația nu poate deschide o copie criptată fără parolă, și nici altcineva. Acesta este întregul scop.\n\n> Copiile automate pot fi criptate de asemenea. Setează parola o singură dată, iar fiecare copie pe care aplicația o face ulterior va fi criptată cu aceasta."
+        "body": "O copie de rezervă e o copie completă a tot ce ai înregistrat vreodată. Pe telefon, într-un folder în cloud, într-un chat cu tine însuți — e un fișier, iar fișierele circulă.\n\n---\n\n## Ce face sigilarea\n\nO copie sigilată e criptată chiar în timp ce e scrisă, cu o parolă aleasă de tine. Ambele fișiere ale ei sunt sigilate: registrul devine `ledger.osb.enc`, iar arhiva de fotografii `photos.zip.enc`. Fără parolă sunt doar octeți. Cu ea, aplicația le citește înapoi exact cum erau.\n\n## Propria parolă\n\nParola copiei nu e PIN-ul aplicației. PIN-ul păzește un telefon din buzunar, șase cifre ajung pentru asta, și poate fi schimbat în clipa în care bănuiești ceva. Un fișier în cloud poate fi copiat și atacat oricât de mult vrea cineva și are nevoie de o parolă adevărată.\n\n## Ce faci cu ea\n\nNoteaz-o undeva care nu e telefonul. Nu există recuperare: aplicația nu poate deschide o copie sigilată fără parolă, și nici altcineva. Exact asta e ideea.\n\n> Copiile automate sunt sigilate și ele, odată ce parola e setată. O **Copie (.osb)** salvată din Export nu e: e registrul gol."
       }
     },
     "security": {
@@ -956,6 +967,11 @@
         "summary": "Măsurat pe fișierul livrat, nu presupus.",
         "body": "Un APK este o arhivă zip. Oricine are unul îl poate dezarhiva, îi poate citi resursele și îi poate decompiler codul. Deci întrebarea nu este dacă poate fi citit, ci ce anume se află în el.\n\n---\n\n## Ce nu se află în el\n\n- Nicio cheie API. Nici a ta, nici a dezvoltatorului — nu există niciun server, niciun cont și nimic de facturat.\n- Niciun token, nicio parolă, nicio frază de acces.\n- Niciun registru. Datele tale nu părăsesc niciodată telefonul pe care au fost scrise.\n\n## Ce se află în el\n\nCodul, șirurile interfeței în fiecare limbă în care este distribuit și iconurile. Totul este oricum pe GitHub.\n\n## De ce este construit astfel\n\nDeoarece alternativa este o cheie în `strings.xml`, la un singur `grep` distanță de oricine, și o factură pe numele tău. O cheie pe care o introduci este o cheie pe care doar telefonul tău o are.\n\n> Versiunea lansată este minimizată și curățată, ceea ce face ca citirea ei să fie mai degrabă obositoare decât imposibilă. Aceasta este descrierea sinceră a ceea ce oferă obfuscarea."
       },
+      "diagnostics": {
+        "title": "Trimiterea diagnosticării",
+        "summary": "Un jurnal cu ce a făcut aplicația, niciodată cu ce ai cheltuit.",
+        "body": "Când ceva merge prost — o sincronizare care se oprește, un import care refuză — aplicația ține un jurnal scurt care poate explica ulterior. Rămâne pe telefon până îl trimiți tu.\n\n---\n\n## Cum îl trimiți\n\nDeschide **Despre** și găsește **Diagnosticare**. Sunt două butoane:\n\n- **Trimite prin e-mail** — deschide aplicația de e-mail cu fișierul atașat și fără destinatar completat. Fără o aplicație de e-mail, se deschide în schimb meniul de partajare.\n- **Salvează într-un dosar** — scrie fișierul în folderul ales pentru copii sau îți cere să alegi unul.\n\n## Ce conține jurnalul\n\n- La început: versiunea și buildul aplicației, versiunea Android și modelul telefonului.\n- Ce a făcut aplicația și când: a pornit o rulare în fundal, o sincronizare bancară a scris câteva rânduri, un import a eșuat.\n- Numărători, durate și numele erorilor.\n\n## Ce nu conține niciodată\n\n- Sume, solduri, note, beneficiari sau numele conturilor, categoriilor și etichetelor tale.\n- Textul notificărilor și ce l-ai întrebat pe asistent.\n- Tokenuri, chei și parole.\n\nȘirurile lungi de cifre, IBAN-urile, șirurile care seamănă cu tokenuri și adresele de e-mail sunt mascate înainte ca un rând să fie scris, ca a doua protecție.\n\n---\n\n> Nimic nu se trimite automat. Jurnalul nu depășește niciodată două fișiere mici pe telefon și pleacă doar când apeși unul dintre acele butoane."
+      },
       "widgets": {
         "title": "Widgeturile și blocarea",
         "summary": "O scurtătură pe ecranul principal, în spatele aceleiași uși.",
@@ -966,12 +982,12 @@
       "setting": {
         "title": "Cum se pune o limită",
         "summary": "O categorie, o sumă și cât de des o ia totul de la capăt.",
-        "body": "Un buget este o limită pentru o categorie. Poartă o sumă, moneda acelei sume și o perioadă: săptămânal, lunar, trimestrial sau anual.\n\n---\n\n## Ce înseamnă perioada\n\nPerioada nu este un interval pentru care alegeți un început; este un ritm. Un buget lunar o ia de la capăt în prima zi a fiecărei luni, unul săptămânal la începutul fiecărei săptămâni. Ce s-a cheltuit înainte de schimbare rămâne cu perioada căreia îi aparținea.\n\n## O categorie sau o ramură întreagă\n\nO limită pusă pe o categorie părinte numără tot ce se află sub ea. Puneți-o pe Mâncare și cafeaua și cumpărăturile sunt numărate împreună. Puneți una și pe Cafea și cele două sunt numărate separat — limita mai îngustă nu se scade de două ori din cea mai largă.\n\n## Legarea de un singur cont\n\nUn buget poate fi limitat la un singur cont. Dacă nu este indicat, numără categoria oriunde ar veni banii.\n\n> O limită este o măsură, nu o regulă. Nimic nu se blochează când este depășită; cifra pur și simplu se întoarce și v-o spune."
+        "body": "Un buget e o limită pe o categorie. Are o sumă, moneda în care e acea sumă și o perioadă — săptămânală, lunară, trimestrială sau anuală.\n\n---\n\n## Ce înseamnă perioada\n\nPerioada nu e o durată căreia îi alegi începutul; e un ritm. Un buget lunar reîncepe pe întâi ale fiecărei luni, unul săptămânal la începutul fiecărei săptămâni. Ce s-a cheltuit înainte de schimbare rămâne la perioada căreia i-a aparținut.\n\n## Exact o categorie\n\nO limită socotește categoria pe care e setată și nimic de sub ea. Un buget pe Mâncare cuprinde ce a fost scris direct sub Mâncare; cafeaua scrisă sub Cafea are nevoie de un buget propriu.\n\n## Legarea unui buget de un cont\n\nUn buget poate fi limitat la un singur cont. Nesetat, socotește categoria indiferent de unde au venit banii.\n\n> O limită e o măsură, nu o regulă. Nimic nu e blocat când e depășită; cifra pur și simplu se întoarce și îți spune."
       },
       "counting": {
         "title": "Ce se scade din el",
-        "summary": "Cheltuielile acceptate din categorie, convertite în moneda bugetului.",
-        "body": "Un buget numără ceea ce s-a cheltuit cu adevărat în categoria sa în perioada curentă.\n\n---\n\n## Ce se numără\n\n- Cheltuielile din categorie sau din orice categorie aflată sub ea.\n- Doar tranzacțiile acceptate. O ciornă așteaptă până o acceptați, iar una anulată nu ajunge niciodată.\n- Doar tranzacțiile marcate să fie incluse în statistici. Ce ați pus deoparte este pus deoparte și aici.\n\n## Ce nu\n\n- Veniturile, orice categorie ar purta.\n- Transferurile între conturile proprii — a muta bani nu înseamnă a-i cheltui.\n- O corecție de sold, dacă nu ați lăsat-o să fie inclusă în statistici.\n\n## Monede\n\nO tranzacție în altă monedă se convertește la cursul păstrat pe tranzacția însăși, nu la cel de azi. Ce arată bugetul pentru o săptămână trecută nu se schimbă odată cu cursurile.\n\n> Depășirea este arătată ca suma cu care limita a fost trecută, nu ca un rest negativ — întrebarea este de obicei cât de departe peste, nu cât de departe de zero."
+        "summary": "Cheltuieli acceptate în acea singură categorie, minus ce s-a întors.",
+        "body": "Un buget socotește ce s-a cheltuit efectiv în categoria lui în perioada curentă.\n\n---\n\n## Ce se socotește\n\n- Cheltuielile din acea categorie însăși. O categorie de sub ea nu e inclusă: un buget pe Mâncare nu vede ce a fost scris sub Alimente.\n- Rambursările din categorie. O cheltuială scrisă cu plus — bani care se întorc — își scade suma din ce s-a cheltuit.\n- Doar tranzacțiile acceptate. O ciornă așteaptă până o accepți, iar una anulată nu ajunge niciodată.\n\n## Ce nu\n\n- Venitul, indiferent de categoria pe care o poartă.\n- Transferurile între propriile conturi — a muta bani nu înseamnă a-i cheltui.\n- Corecțiile de sold.\n\n## Când s-a întors mai mult decât a ieșit\n\nO perioadă în care rambursările depășesc cheltuielile contează ca nimic cheltuit. Bugetul arată toată limita rămasă, niciodată mai mult, și nu se trimite nicio alertă.\n\n## Monede\n\nO tranzacție în altă monedă e convertită la cursul păstrat în tranzacția însăși, nu la cursul de azi. Ce arată bugetul pentru o săptămână trecută nu se mișcă odată cu cursurile.\n\n> Depășirea limitei e afișată ca suma cu care a fost depășită, nu ca un rest negativ — întrebarea e de obicei cu cât peste, nu cât de departe de zero."
       }
     },
     "reports": {
@@ -986,9 +1002,9 @@
         "body": "Un raport este o sumă cu reguli, iar regulile contează mai mult decât suma.\n\n---\n\n## Transferurile nu sunt niciodată luate în calcul\n\nMutarea banilor din numerar pe un card nu reprezintă o cheltualtă. Dacă ar fi luate în calcul, o lună în care ai mutat bani ar părea o lună în care i-ai cheltuit. Ambele părți ale unui transfer sunt excluse din ambele totaluri.\n\n## Conturile neincluse sunt în afara totalului\n\nUn cont al cărui tip este în grupul celor neincluse este urmărit, dar nu este adăugat la valoarea ta netă sau la banii disponibili. Nimic altceva nu se schimbă în legătură cu el.\n\n## Ce înseamnă venit și cheltuială aici\n\nSemnul sumei și nimic altceva. O rambursare este un venit deoarece au intrat bani; o categorie de venit negativă nu este necesară și nu există.\n\n## Convertite, apoi adunate\n\nSumele din alte monede sunt convertite în moneda de bază la cursul înscris în fiecare tranzacție și abia apoi adunate. Acesta este motivul pentru care raportul de anul trecut nu se schimbă atunci când se modifică cursul de astăzi.\n\n> O categorie fără tranzacții în perioada respectivă nu apare. O felie goală nu reprezintă informație."
       },
       "tabs": {
-        "title": "Cele șapte rapoarte",
-        "summary": "O perioadă și șapte feluri de a o privi.",
-        "body": "Bara din stânga ține toate rapoartele. Toate citesc aceeași perioadă, aleasă o dată sus.\n\n---\n\n## La ce răspunde fiecare\n\n- **Privire de ansamblu** — cât a costat perioada și cum stă față de cea dinainte.\n- **Categorii** — unde s-au dus banii, ca bară pe care o atingi ca să păstrezi doar categoriile care te interesează.\n- **Articole** — ce s-a cumpărat, rând cu rând, de câte ori și cu cât.\n- **Liste** — aceleași cumpărături luate întregi, așa că un coș repetat apare ca un singur lucru.\n- **Etichete** — cât a costat fiecare etichetă.\n- **Bugete** — fiecare buget față de cât a cheltuit cu adevărat perioada.\n- **Flux** — venituri față de cheltuieli, perioadă cu perioadă.\n- **Avere** — ce deții, în timp.\n\n## Cum le aranjezi\n\nȚine apăsat un buton din bară și trage-l în sus sau în jos ca să pui rapoartele în ordinea ta; se reține. O glisare scurtă în sus sau în jos pe bară trece la raportul următor.\n\n## Cum ajungi la tranzacțiile din spatele unei cifre\n\nFiecare rând, bară și felie se poate atinge. Atingerea deschide lista de tranzacții, deja filtrată exact pe ceea ce a format cifra.\n\n---\n\n> Articole și Liste se construiesc din articolele pe care le scrii. O tranzacție fără listă intră în sume, dar în aceste două nu are ce arăta."
+        "title": "Cele nouă rapoarte",
+        "summary": "O perioadă, nouă feluri de a o privi.",
+        "body": "Bara din stânga ține toate rapoartele. Toate citesc aceeași perioadă, aleasă o dată, sus.\n\n---\n\n## La ce răspunde fiecare\n\n- **Prezentare** — cât a costat perioada și cum se compară cu cea dinainte.\n- **Categorii** — unde s-au dus banii, ca o bară pe care o poți atinge ca să păstrezi doar categoriile care contează.\n- **Articole** — ce ai cumpărat, rând cu rând, cât de des și cât.\n- **Liste** — aceleași cumpărături luate întregi, așa că un coș repetat apare ca un singur lucru.\n- **Etichete** — cât te-a costat fiecare etichetă.\n- **Bugete** — fiecare buget față de ce s-a cheltuit efectiv în perioadă.\n- **Flux** — venituri față de cheltuieli, perioadă cu perioadă.\n- **Avere** — ce deții, în timp.\n- **Comisioane** — ce au perceput în plus băncile și exchange-urile, pe cont și pe tip de tranzacție.\n\n## Aranjarea lor\n\n**Aspect › Panouri de rapoarte** decide ce rapoarte ține bara și în ce ordine; cel puțin unul rămâne mereu. O glisare scurtă în sus sau în jos oriunde pe bară trece la raportul următor.\n\n## Tranzacțiile din spatele unei cifre\n\nFiecare rând, bară și grupă se poate atinge. Atingerea deschide lista de tranzacții deja filtrată exact pe ce a format cifra.\n\n---\n\n> Articole și Liste sunt construite din articolele pe care le scrii. O tranzacție fără listă e socotită în sume, dar nu are nimic de arătat în acestea două."
       }
     },
     "rhythm": {
@@ -1007,7 +1023,7 @@
       "writing": {
         "title": "Cum notezi o tranzacție",
         "summary": "Butonul plus, patru câmpuri, restul la nevoie.",
-        "body": "**Plusul** din josul listei de tranzacții deschide formularul. Obligatorie este doar suma.\n\n---\n\n## Cele patru câmpuri care contează\n\n1. **Suma.** Tastatura este un calculator: scrie `12+8`, `340/2`, `(50+30)*0.9` și se oprește la cifră. Semnul îl pune butonul **−/+** din câmp, nu un minus tastat.\n2. **Tipul.** Cheltuială, venit sau transfer, sus. Un transfer cere al doilea cont și, dacă monedele diferă, cât a ajuns cu adevărat.\n3. **Contul.** De unde au plecat banii. Rămâne pe ultimul folosit.\n4. **Categoria.** Ce a fost. Rapoartele se sprijină doar pe ea.\n\n## Ce stă la îndemână când e nevoie\n\n- **Articol** — ce ai cumpărat, cu cuvintele tale. Scrie unul folosit deja și restul formularului se completează ca data trecută.\n- **Beneficiar** — cui i s-a plătit.\n- **Etichete** — orice după care vei vrea să filtrezi mai târziu.\n- **O fotografie** — agrafa atașează bonul.\n- **Împărțire** — taie suma în părți, fiecare cu categoria și contul ei.\n\n## Intrări mai rapide\n\nWidgetul de pe ecranul principal deschide același formular. Sub formular este un câmp cu microfon: spune sau scrie *cafea 45 cu cardul*, iar asistentul completează câmpurile, tu doar verifici.\n\n> Editarea unei tranzacții este același ecran. Nimic din ce ai scris nu se pierde fiindcă o deschizi din nou."
+        "body": "**Plusul** de la baza listei de tranzacții deschide formularul. Nimic din el nu e obligatoriu în afară de sumă.\n\n---\n\n## Cele patru care contează\n\n1. **Suma.** Tastatura e un calculator: scrie `12+8`, `340/2`, `(50+30)*0.9` și se oprește la rezultat. Semnul îl dă butonul **−/+** din câmp, nu un minus tastat.\n2. **Tipul.** Cheltuială, venit sau transfer, sus. Un transfer cere un al doilea cont și, când monedele diferă, ce a sosit de fapt.\n3. **Contul.** Unde s-au mișcat banii. Rămâne pe ultimul folosit.\n4. **Categoria.** Ce a fost. Rapoartele se bazează pe ea și pe nimic altceva.\n\n## Ce ai la îndemână când ai nevoie\n\n- **Articol** — ce ai cumpărat, în cuvintele tale. După două litere, îți sunt oferite toate articolele potrivite pe care le-ai scris vreodată. Alegând unul, se setează tipul și semnul din ultima dată; suma și moneda vin tot de atunci, iar contul și categoria sunt cele folosite cel mai des cu el. Ce anume se copiază decizi în **Setări › Tranzacții › Ce se completează**.\n- **Beneficiar** — cui s-a plătit.\n- **Etichete** — orice după care vei vrea să filtrezi mai târziu.\n- **O fotografie** — agrafa atașează un bon.\n- **Împărțire** — împarte suma în părți, fiecare cu propria categorie și propriul cont.\n\n## Ce se completează\n\nComutatoarele din **Setări › Tranzacții › Ce se completează** acționează în două locuri: când alegi un articol din sugestii și când **Începe de la ultima tranzacție** este pornit și un formular nou se deschide deja cu ultima tranzacție. Fiecare comutator ține de un câmp; un câmp cu comutatorul oprit rămâne cum era.\n\nAsistentul ține cont doar de două dintre ele, contul și categoria, și doar când e pornit și **Începe de la ultima tranzacție**: ce n-a putut afla din cuvintele tale se ia din ultima tranzacție. Etichetele și restul nu le completează niciodată asistentul așa.\n\n## Căi mai rapide\n\nWidgetul de pe ecranul principal deschide același formular. Sub formular există un câmp cu microfon: spune sau scrie *cafea 45 cu cardul* și asistentul completează câmpurile ca să le verifici.\n\n> Editarea unei tranzacții are loc pe același ecran. Nimic din ce ai scris nu se pierde dacă o redeschizi."
       },
       "accounts": {
         "title": "Cum adaugi un cont",
@@ -1022,17 +1038,22 @@
       "tags": {
         "title": "Articole și etichete",
         "summary": "Două liste care se completează singure în timp ce scrii.",
-        "body": "Două câmpuri ale formularului țin liste proprii, și amândouă cresc prin folosire.\n\n---\n\n## Articole\n\nCe ai cumpărat. Scrie unul folosit deja și restul tranzacției se completează ca data trecută — suma, contul și categoria. Tocmai de aceea merită scris articolul.\n\nEcranul **Articole** le arată pe toate, de câte ori a fost cumpărat fiecare, și îi poți da un preț și o categorie obișnuite.\n\n## Etichete\n\nTot ce o categorie nu spune: o vacanță, o renovare, cineva cu care împarți cheltuielile. O tranzacție poate purta mai multe, iar fiecare etichetă își păstrează culoarea. Ecranul **Etichete** numără cât de des e folosită fiecare, iar un filtru le găsește.\n\n---\n\n> Niciuna dintre cele două nu e obligatorie. Există ca a patra tranzacție de același fel să ceară două atingeri în loc de șase."
+        "body": "Două dintre câmpurile formularului își țin propriile liste și amândouă cresc prin folosire.\n\n---\n\n## Articole\n\nCe ai cumpărat. Începe să scrii unul folosit deja și îți este oferit; alege-l și restul tranzacției se completează singur — suma din ultima dată, contul și categoria pe care le-ai folosit cel mai des cu el. De aceea merită scris un articol.\n\nEcranul **Articole** le arată pe toate, cât de des a fost cumpărat fiecare, și îți permite să-i dai unuia un preț obișnuit și o categorie obișnuită.\n\n## Etichete\n\nOrice la care o categorie nu răspunde: o vacanță, o renovare, o persoană cu care împarți cheltuieli. O tranzacție poate purta mai multe, iar fiecare etichetă își păstrează culoarea. Ecranul **Etichete** numără cât de des e folosită fiecare, iar un filtru le găsește.\n\n---\n\n> Niciuna nu e obligatorie. Există ca a patra tranzacție de un fel să ceară două atingeri în loc de șase."
       },
       "appearance": {
         "title": "Cum potrivești aspectul",
         "summary": "Temă, accent, saturație, suprafață și culori care rămân lizibile.",
-        "body": "Tot ce ține de aspect stă la **Appearance**, iar fiecare schimbare se vede imediat în previzualizarea de deasupra comenzilor.\n\n---\n\n## Tema\n\nDeschisă, întunecată sau ce face telefonul. Toate trei sunt desenate întreg: cea întunecată nu e un filtru peste cea deschisă.\n\n## Accentul\n\nPaisprezece culori sau nuanța ta din roată. Accentul hotărăște butoanele, semnele și subtonul suprafețelor.\n\n## Saturație și suprafață\n\n- **Saturație** — vie, obișnuită sau stinsă: cât de tare vorbesc culorile.\n- **Suprafață** — nuanțată urmează tonul accentului; monocromă păstrează negrul și griul și lasă culoarea doar unde înseamnă ceva: sume și comenzi.\n\n## Vederea culorilor\n\nDeuteranopia, protanopia, tritanopia și acromatopsia înlocuiesc culorile de venit, cheltuială și transfer cu un set care rămâne distinct. Acromatopsia scoate culoarea și din suprafețe.\n\n## Mărimea textului\n\nUrmează setarea de accesibilitate din Android sau se fixează separat aici.\n\n> Și filele de jos se configurează: care cinci ecrane stau acolo alegi tu."
+        "body": "Tot ce ține de aspect se află în **Aspect**, iar fiecare schimbare se vede în previzualizarea de deasupra comenzilor.\n\n---\n\n## Tema\n\nLuminoasă, întunecată sau ce face telefonul. Toate trei sunt desenate complet — întunecata nu e un filtru peste cea luminoasă.\n\n## Accentul\n\nPaisprezece culori sau propria nuanță de pe roată. Accentul decide butoanele, marcajele și tenta suprafețelor.\n\n## Saturație și suprafață\n\n- **Saturație** — vie, normală sau stinsă, după cât de puternice să fie culorile.\n- **Suprafață** — nuanțată urmează nuanța accentului, monocromă păstrează negru și gri și lasă culoare doar unde înseamnă ceva: la sume și comenzi.\n\n## Vederea culorilor\n\nDeuteranopia, protanopia, tritanopia și acromatopsia înlocuiesc fiecare culorile pentru venit, cheltuială și transfer cu un set care rămâne distinct. Acromatopsia elimină complet culoarea de pe suprafețe.\n\n## Mărimea textului\n\nUrmează mărimea setată în accesibilitatea Android sau se setează aici separat.\n\n## Ecranele pe care le păstrezi\n\nAplicația pornește doar cu **Tranzacții**. Cu un singur ecran nu există bandă de file, iar ecranul se numește simplu Tranzacții. În **File** poți adăuga calendarul, bugetele, rapoartele și plățile recurente — până la cinci ecrane, în ordinea în care le tragi. Tranzacțiile rămân mereu. Cu două sau mai multe, banda apare și ecranul se numește Panou.\n\n> Tot aici se aranjează și rapoartele: **Panouri de rapoarte** decide care dintre ele stau în bara laterală și în ce ordine."
+      },
+      "sheets": {
+        "title": "Panouri și confirmări",
+        "summary": "Ferestrele urcă de jos, iar un pas riscant întreabă o dată.",
+        "body": "Alegerile, selectoarele și formularele mici nu ocupă tot ecranul. Urcă de jos ca un panou, iar ecranul din spate rămâne unde era.\n\n---\n\n## Panouri\n\nUn panou alunecă în sus de la marginea de jos, cu un mic mâner deasupra. Ca să-l închizi, glisează-l în jos.\n\n## Confirmări\n\nOrice nu poate fi anulat — ștergerea, restaurarea unei copii, ștergerea datelor — întreabă o dată: **Sigur vrei să faci asta?**, cu **Renunță** și **Confirmă**. Renunță sau glisează panoul și nu se întâmplă nimic.\n\n## Cu blocarea aplicației activă\n\n**Restaurează dintr-o copie** și **Șterge toate datele** cer PIN-ul în loc de o confirmare simplă, ca un telefon lăsat deblocat să nu poată fi golit de oricine îl ia.\n\n> O întrebare, o singură dată. După confirmare nu mai urmează niciun pas."
       },
       "security": {
         "title": "Cum încui totul",
         "summary": "PIN, biometrie, stocare securizată pentru chei și copii sigilate.",
-        "body": "Securitatea e un singur ecran și ține patru lucruri diferite.\n\n---\n\n## Blocarea aplicației\n\nUn PIN și, dacă vrei, biometria telefonului. Cerut la deschidere. Îl oprește pe cel care îți ține telefonul deblocat să-ți citească registrul.\n\n## Blocarea widgetului\n\nAdăugarea unei tranzacții din ecranul principal poate cere întâi PIN-ul. Nu se poate porni înainte să existe o blocare a aplicației: n-ar fi ce să întrebe.\n\n## Cheile\n\nCheile API și tokenurile bancare nu stau în bază. Stau în stocarea securizată a telefonului și sunt citite doar în clipa în care sunt folosite.\n\n## Copii sigilate\n\nO parolă de copie proprie, alta decât PIN-ul, criptează fiecare copie înainte să părăsească aplicația. Șase cifre ajung pentru un telefon din buzunar; un fișier într-un nor cere o parolă adevărată.\n\n---\n\n> Nu există cont și nici server. Nimic de aici nu apără datele de noi, fiindcă nu le avem niciodată: apără un telefon și fișierele pe care le scrie."
+        "body": "Securitatea e un singur ecran și cuprinde patru lucruri separate.\n\n---\n\n## Blocarea aplicației\n\nUn PIN și, dacă vrei, biometria telefonului. Cerut la deschiderea aplicației. Îl oprește pe cel care ține telefonul tău deblocat să-ți citească registrul.\n\n## Blocarea widgetului\n\nAdăugarea unei tranzacții de pe ecranul principal poate cere mai întâi PIN-ul. Nu se poate activa înainte să existe blocarea aplicației, pentru că nu ar fi nimic de cerut.\n\n## Cheile\n\nCheile API și tokenurile bancare nu sunt în baza de date. Stau în stocarea securizată a telefonului și sunt citite doar în momentul folosirii.\n\n## Copii sigilate\n\nO parolă proprie pentru copii, separată de PIN, criptează fiecare copie pe care o face aplicația, inclusiv cele scrise în folderul tău. Șase cifre ajung pentru un telefon din buzunar; un fișier dintr-un folder în cloud are nevoie de o parolă adevărată.\n\n---\n\n> Nu există cont și nici server. Nimic de aici nu protejează datele de noi, pentru că nu le avem niciodată — protejează un telefon și fișierele pe care le scrie."
       }
     }
   },

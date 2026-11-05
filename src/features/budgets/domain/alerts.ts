@@ -1,4 +1,5 @@
 import type { Micros } from '@/lib/money';
+import { outflow } from './window';
 
 const NEAR_LIMIT = 0.9;
 
@@ -20,9 +21,10 @@ export interface BudgetAlert {
 }
 
 export const stageOf = (state: BudgetState): BudgetStage => {
-  if (state.limit <= 0) return Number(state.spent) === 0 ? 'none' : 'over';
+  if (state.limit <= 0)
+    return outflow(Number(state.spent)) === 0 ? 'none' : 'over';
 
-  const share = Math.abs(Number(state.spent)) / state.limit;
+  const share = outflow(Number(state.spent)) / state.limit;
 
   if (share >= 1) return 'over';
 
@@ -40,7 +42,7 @@ export const freshAlerts = (
       id: state.id,
       name: state.name,
       stage: stage as Exclude<BudgetStage, 'none'>,
-      share: Math.abs(Number(state.spent)) / state.limit,
+      share: outflow(Number(state.spent)) / state.limit,
     }));
 
 export const stagesOf = (

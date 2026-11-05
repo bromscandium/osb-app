@@ -1,16 +1,13 @@
-import { Stack } from '@/components/layout/Stack';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
+import { Stack } from '@/components/layout/Stack';
 import { Overlay } from '@/components/overlays/Overlay';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
+import { Button } from '@/components/ui/Button';
 
 interface Props {
   visible: boolean;
-  title: string;
-  hint?: string;
-  confirmLabel: string;
-  cancelLabel: string;
   destructive?: boolean;
   onCancel: () => void;
   onConfirm: () => void | Promise<void>;
@@ -18,25 +15,34 @@ interface Props {
 
 export const Confirm = ({
   visible,
-  title,
-  hint,
-  confirmLabel,
-  cancelLabel,
   destructive = false,
   onCancel,
   onConfirm,
-}: Props) => (
-  <Overlay visible={visible} onClose={onCancel}>
-    <Stack gap="field">
-      <OverlayTitle>{title}</OverlayTitle>
-      {hint ? <Text variant="caption">{hint}</Text> : null}
+}: Props) => {
+  const { t } = useTranslation();
 
-      <Button
-        variant={destructive ? 'destructive' : 'primary'}
-        label={confirmLabel}
-        onPress={() => void onConfirm()}
-      />
-      <Button variant="outline" label={cancelLabel} onPress={onCancel} />
-    </Stack>
-  </Overlay>
-);
+  return (
+    <Overlay visible={visible} onClose={onCancel}>
+      <Stack gap="field">
+        <Text variant="heading">{t('common.areYouSure')}</Text>
+
+        <View className="flex-row gap-2">
+          <View className="flex-1">
+            <Button
+              variant="outline"
+              label={t('common.cancel')}
+              onPress={onCancel}
+            />
+          </View>
+          <View className="flex-1">
+            <Button
+              variant={destructive ? 'destructive' : 'primary'}
+              label={t('common.confirm')}
+              onPress={() => void onConfirm()}
+            />
+          </View>
+        </View>
+      </Stack>
+    </Overlay>
+  );
+};

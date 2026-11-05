@@ -99,7 +99,6 @@ const SheetBody = ({
                 value={draftCustom.from}
                 locale={locale}
                 todayLabel={t('common.today')}
-                closeLabel={t('common.close')}
                 onChange={(from) =>
                   setDraftCustom((held) => ({ ...held, from }))
                 }
@@ -112,7 +111,6 @@ const SheetBody = ({
                 value={draftCustom.to}
                 locale={locale}
                 todayLabel={t('common.today')}
-                closeLabel={t('common.close')}
                 onChange={(to) => setDraftCustom((held) => ({ ...held, to }))}
               />
             </View>

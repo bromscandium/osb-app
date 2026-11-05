@@ -33,7 +33,8 @@ export const accountListQuery = () =>
       counterMovement: COUNTER_MOVEMENT,
     })
     .from(accounts)
-    .leftJoin(accountTypes, eq(accounts.typeId, accountTypes.id));
+    .leftJoin(accountTypes, eq(accounts.typeId, accountTypes.id))
+    .orderBy(sql`${accounts.name} COLLATE NOCASE`);
 
 export const accountTypeListQuery = () =>
   db

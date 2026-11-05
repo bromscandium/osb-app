@@ -13,6 +13,9 @@ export const attachmentDirectory = (): Directory => {
   return directory;
 };
 
+export const photoUri = (stored: string): string =>
+  new File(attachmentDirectory(), stored.split('/').pop() ?? stored).uri;
+
 export const attachmentsForQuery = (transactionId: string) =>
   db
     .select()
@@ -43,7 +46,7 @@ export const attachPhoto = async (
   await db.insert(attachments).values({
     id,
     transactionId,
-    uri: target.uri,
+    uri: target.name,
     kind: 'photo',
   });
 };

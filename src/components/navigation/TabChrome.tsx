@@ -115,7 +115,11 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
                 one.node,
                 at === 1,
                 <Text variant="title" numberOfLines={1}>
-                  {t(TITLES[one.node] ?? DASHBOARD_TITLE_KEY)}
+                  {t(
+                    one.node === HOME_NODE && folders.length < 2
+                      ? 'tabs.transactions'
+                      : (TITLES[one.node] ?? DASHBOARD_TITLE_KEY),
+                  )}
                 </Text>,
                 one.share,
                 'left',

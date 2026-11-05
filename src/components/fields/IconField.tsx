@@ -1,11 +1,12 @@
 import { useMemo, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { readableIconName, type IconName } from '@/components/icons/names';
 import { Loader } from '@/components/feedback/Loader';
 import { Overlay } from '@/components/overlays/Overlay';
+import { SheetFlatList } from '@/components/overlays/SheetScroll';
 import { useSquare } from '@/hooks/useSquare';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SearchInput } from '@/components/choice/SearchInput';
@@ -146,7 +147,7 @@ export const IconField = ({
         />
       </Pressable>
 
-      <Overlay visible={open} anchor="bottom" onClose={() => setOpen(false)}>
+      <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
 
         <View className="pb-3">
@@ -200,7 +201,7 @@ export const IconField = ({
               <Loader />
             </View>
           ) : (
-            <FlatList
+            <SheetFlatList
               data={[...matching]}
               keyExtractor={(name) => name}
               numColumns={COLUMNS}

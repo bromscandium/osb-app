@@ -30,7 +30,7 @@ import { useLiveData } from '@/hooks/useLiveData';
 import { asOneChange } from '@/lib/db/changes';
 import { useTransactionPage } from '../hooks/useTransactionPage';
 import { useTopSnap } from '../hooks/useTopSnap';
-import { SelectionActions, SelectionCount } from '../components/Selection';
+import { SelectionActions } from '../components/Selection';
 import { choosing, isChosen, toggled, withAll } from '../domain/selection';
 import {
   deleteTransaction,
@@ -241,7 +241,6 @@ const TransactionsScreen = () => {
             onCreate={() => router.push('/transaction/new')}
           />
         )}
-        {choosing(chosen) ? <SelectionCount count={chosen.length} /> : null}
       </FolderBar>
 
       {loading ? (
@@ -263,6 +262,7 @@ const TransactionsScreen = () => {
       ) : (
         <ScreenSectionList
           sections={sections}
+          stickySectionHeadersEnabled={false}
           ref={list}
           onScroll={onScroll}
           refreshControl={
@@ -298,7 +298,7 @@ const TransactionsScreen = () => {
                 className="flex-row items-center justify-between py-3"
                 style={{ backgroundColor: theme.background }}
               >
-                <View>
+                <View className="flex-1">
                   <Text variant="heading">{formatDay(section.date)}</Text>
                   <Text variant="caption">
                     {t('tags.usage', { count: section.count })}
@@ -318,7 +318,7 @@ const TransactionsScreen = () => {
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}
-              tagNames={item.tagNames}
+              tags={item.tags}
               chosen={isChosen(chosen, item.id)}
               counterAccountName={accountNames.get(item.counterAccountId ?? '')}
               fromAccount={accountsById.get(item.accountId ?? '') ?? null}
@@ -339,9 +339,6 @@ const TransactionsScreen = () => {
 
       <Confirm
         visible={removing}
-        title={t('transactions.deleteChosen', { count: chosen.length })}
-        confirmLabel={t('common.delete')}
-        cancelLabel={t('common.cancel')}
         destructive
         onCancel={() => setRemoving(false)}
         onConfirm={async () => {

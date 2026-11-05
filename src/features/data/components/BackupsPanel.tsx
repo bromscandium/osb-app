@@ -146,9 +146,6 @@ export const BackupsPanel = () => {
     <>
       <Confirm
         visible={removing !== null}
-        title={removing?.name ?? ''}
-        confirmLabel={t('common.delete')}
-        cancelLabel={t('common.cancel')}
         destructive
         onCancel={() => setRemoving(null)}
         onConfirm={() => {
@@ -167,9 +164,6 @@ export const BackupsPanel = () => {
 
       <Confirm
         visible={confirming !== null}
-        title={t('data.restoreConfirm')}
-        confirmLabel={t('common.restore')}
-        cancelLabel={t('common.cancel')}
         onCancel={() => setConfirming(null)}
         onConfirm={() => {
           const chosen = confirming;
@@ -198,11 +192,7 @@ export const BackupsPanel = () => {
         <RestoreFileButton />
 
         {entries.length === 0 ? (
-          <EmptyState
-            icon="DatabaseBackup"
-            title={t('backup.empty')}
-            hint={t('backup.emptyHint')}
-          />
+          <EmptyState icon="DatabaseBackup" title={t('backup.empty')} />
         ) : (
           <FlatList
             className="flex-1"

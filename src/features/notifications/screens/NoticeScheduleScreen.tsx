@@ -58,7 +58,6 @@ const NoticeScheduleScreen = () => {
                       value={atTime(timing.hour, timing.minute)}
                       locale={i18n.language}
                       nowLabel={t('common.now')}
-                      closeLabel={t('common.close')}
                       onChange={(iso) => {
                         const held = new Date(iso);
 

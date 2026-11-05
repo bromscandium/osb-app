@@ -38,7 +38,9 @@ const TransactionSettingsScreen = () => {
             value={prefs.bankDraftFirst}
             onValueChange={(value) => void change('bankDraftFirst', value)}
           />
+        </Section>
 
+        <Section title={t('notices.title')}>
           <ToggleRow
             label={t('notices.autoDraft')}
             value={autoDraft}
@@ -52,14 +54,6 @@ const TransactionSettingsScreen = () => {
             value={prefs.receiptButton}
             onValueChange={(value) => void change('receiptButton', value)}
           />
-
-          {prefs.receiptButton ? (
-            <ToggleRow
-              label={t('transactions.receiptAttach')}
-              value={prefs.receiptAttach}
-              onValueChange={(value) => void change('receiptAttach', value)}
-            />
-          ) : null}
         </Section>
 
         <Section title={t('transactions.itemsTitle')}>

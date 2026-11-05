@@ -2,7 +2,9 @@ import { describe, expect, it } from 'bun:test';
 
 import {
   detailsOf,
+  moneyDetailsOf,
   rateLine,
+  whenDetailOf,
   type DetailSource,
 } from '@/features/transactions/domain/details';
 
@@ -13,18 +15,13 @@ const source = (over: Partial<DetailSource> = {}): DetailSource => ({
   fee: null,
   rate: null,
   account: 'Cash',
-  counterAccount: null,
+  balanceBefore: null,
   balanceAfter: null,
   category: 'Food',
-  payee: null,
   tags: null,
   when: '12 August 2026',
   status: 'Cleared',
-  origin: 'By hand',
-  connection: null,
   recurrence: null,
-  reference: null,
-  created: null,
   note: null,
   ...over,
 });
@@ -33,8 +30,7 @@ describe('the fields shown for one transaction', () => {
   it('leaves out what the transaction does not carry', () => {
     const ids = detailsOf(source()).map((row) => row.id);
 
-    expect(ids).not.toContain('payee');
-    expect(ids).not.toContain('connection');
+    expect(ids).not.toContain('recurrence');
     expect(ids).toContain('account');
   });
 
@@ -52,20 +48,27 @@ describe('the fields shown for one transaction', () => {
     expect(ids.indexOf('status')).toBe(ids.indexOf('ownAmount') + 1);
   });
 
-  it('shows what a foreign transfer carries and a plain one does not', () => {
-    const ids = detailsOf(
-      source({
-        baseAmount: '11.20 EUR',
-        received: '480.00 UAH',
-        rate: '40',
-        counterAccount: 'Savings',
-      }),
-    ).map((row) => row.id);
+  it('keeps conversion and balances in their own card', () => {
+    const full = source({
+      baseAmount: '11.20 EUR',
+      received: '480.00 UAH',
+      rate: '40',
+      balanceAfter: '100 UAH',
+    });
+    const main = detailsOf(full).map((row) => row.id);
+    const money = moneyDetailsOf(full).map((row) => row.id);
 
-    expect(ids).toContain('baseAmount');
-    expect(ids).toContain('received');
-    expect(ids).toContain('rate');
-    expect(ids).toContain('counterAccount');
+    expect(money).toEqual(['baseAmount', 'received', 'rate', 'balanceAfter']);
+    expect(main).not.toContain('rate');
+    expect(main).not.toContain('when');
+  });
+
+  it('ends on the date alone', () => {
+    expect(whenDetailOf(source()).map((row) => row.id)).toEqual(['when']);
+  });
+
+  it('shows nothing in the money card for a plain transaction', () => {
+    expect(moneyDetailsOf(source())).toEqual([]);
   });
 
   it('gives every row a label and an icon', () => {

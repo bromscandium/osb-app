@@ -16,16 +16,20 @@ interface Props {
   own: Micros;
   currency: string;
   locale: string;
+  dot?: string;
+  fee: { amount: Micros; currency: string } | null;
 }
 
 const ItemLine = ({
   item,
   currency,
   locale,
+  dot,
 }: {
   item: BoughtItem;
   currency: string;
   locale: string;
+  dot?: string;
 }) => {
   const theme = useTheme();
 
@@ -33,7 +37,7 @@ const ItemLine = ({
     <View className="flex-row items-center gap-3">
       <View
         className="h-2.5 w-2.5 rounded-full"
-        style={{ backgroundColor: theme.primary }}
+        style={{ backgroundColor: dot ?? theme.primary }}
       />
       <Text variant="label" className="flex-1">
         {item.name}
@@ -85,12 +89,19 @@ const ItemsTotal = ({
   );
 };
 
-export const BoughtItemsCard = ({ bought, own, currency, locale }: Props) => {
+export const BoughtItemsCard = ({
+  bought,
+  own,
+  currency,
+  locale,
+  dot,
+  fee,
+}: Props) => {
   const { t } = useTranslation();
   const countedUp = pricedTotal(bought);
 
   return (
-    <Card>
+    <Card className="p-4">
       <View className="gap-3">
         <Text variant="subheading">{t('settings.items')}</Text>
 
@@ -100,8 +111,20 @@ export const BoughtItemsCard = ({ bought, own, currency, locale }: Props) => {
             item={item}
             currency={currency}
             locale={locale}
+            dot={dot}
           />
         ))}
+
+        {fee === null ? null : (
+          <View className="flex-row items-center gap-3">
+            <Text variant="label" tone="muted" className="flex-1">
+              {t('transactions.fee')}
+            </Text>
+            <Text variant="label">
+              {formatUnsigned(fee.amount, fee.currency, { locale })}
+            </Text>
+          </View>
+        )}
 
         {countedUp === null ? null : (
           <ItemsTotal

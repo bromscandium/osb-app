@@ -218,10 +218,6 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
 
       <Confirm
         visible={removing}
-        title={connection.label}
-        hint={t('connections.disconnectHint')}
-        confirmLabel={t('connections.disconnect')}
-        cancelLabel={t('common.cancel')}
         destructive
         onCancel={() => setRemoving(false)}
         onConfirm={async () => {

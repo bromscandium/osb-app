@@ -17,16 +17,19 @@ import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOver
 import { STATUS_MARKS } from '@/features/transactions/domain/status';
 import {
   detailsOf,
-  syncDetailsOf,
+  moneyDetailsOf,
+  whenDetailOf,
 } from '@/features/transactions/domain/details';
 import { pricedItems } from '@/features/transactions/domain/priced-items';
 import { isNamedByType } from '@/features/transactions/domain/direction';
 import { holdRow } from '@/features/transactions/domain/held-row';
 import {
-  balanceAfterLine,
+  balanceLines,
   correctionMovement,
   decorateDetails,
   draftPartsOf,
+  viewReady,
+  chargedFee,
   viewSource,
   type AccountFace,
   type BalanceReading,
@@ -179,7 +182,6 @@ const useStatusLabels = (row: ViewedRow) => {
 
   return {
     status: t(`transactions.statuses.${row.status}`),
-    origin: t(`transactions.sources.${row.source}`),
     recurrence: row.recurrenceFrequency
       ? t(`recurring.frequencies.${row.recurrenceFrequency}`)
       : null,
@@ -190,6 +192,7 @@ const useDetailRows = (
   { row, faces, balances, tagRows }: ViewedProps,
   split: boolean,
   flipped: boolean,
+  itemised: boolean,
 ) => {
   const { i18n } = useTranslation();
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
@@ -198,7 +201,6 @@ const useDetailRows = (
   const face = (accountId: string | null) =>
     (faces ?? []).find((one) => one.id === accountId) ?? null;
   const mine = face(row.accountId);
-  const synced = row.connectionLabel !== null;
   const labels = useStatusLabels(row);
   const tags = tagRows ?? [];
 
@@ -209,17 +211,18 @@ const useDetailRows = (
     flipped,
     account: mine?.name ?? null,
     counterAccount: face(row.counterAccountId)?.name ?? null,
-    balanceAfter: balanceAfterLine(row, balances ?? [], i18n.language),
+    ...balanceLines(row, balances ?? [], i18n.language),
     tags: tags.map((entry) => entry.name).join(', '),
     ...labels,
   });
+  const shown = itemised ? { ...source, fee: null } : source;
+  const decor = { row, split, mine, tags, palette: theme };
 
-  const details = decorateDetails(
-    detailsOf({ ...source, origin: synced ? null : source.origin }),
-    { row, split, mine, tags, palette: theme },
-  );
-
-  return { details, bankRows: syncDetailsOf(source) };
+  return {
+    details: decorateDetails(detailsOf(shown), decor),
+    money: decorateDetails(moneyDetailsOf(shown), decor),
+    when: whenDetailOf(shown),
+  };
 };
 
 const ViewedTransaction = (props: ViewedProps) => {
@@ -236,7 +239,12 @@ const ViewedTransaction = (props: ViewedProps) => {
   const split = parts.length > 1;
   const own = microsFromRaw(row.amount);
   const bought = split ? [] : pricedItems(lines ?? [], own);
-  const { details, bankRows } = useDetailRows(props, split, flipped);
+  const { details, money, when } = useDetailRows(
+    props,
+    split,
+    flipped,
+    bought.length > 0,
+  );
 
   return (
     <Screen
@@ -260,9 +268,6 @@ const ViewedTransaction = (props: ViewedProps) => {
       <Confirm
         visible={removing}
         destructive
-        title={t('transactions.deleted')}
-        confirmLabel={t('common.delete')}
-        cancelLabel={t('common.cancel')}
         onCancel={() => setRemoving(false)}
         onConfirm={() => {
           setRemoving(false);
@@ -290,6 +295,8 @@ const ViewedTransaction = (props: ViewedProps) => {
             own={own}
             currency={row.currency}
             locale={i18n.language}
+            dot={row.categoryColor ?? undefined}
+            fee={chargedFee(row)}
           />
         ) : null}
         {split ? (
@@ -302,21 +309,29 @@ const ViewedTransaction = (props: ViewedProps) => {
           </Card>
         ) : null}
 
-        <Card>
+        <Card className="px-4 py-1">
           <DetailList
             rows={details}
             onPressRow={(rowId) => {
-              if (rowId === 'rate') setFlipped((was) => !was);
               if (rowId === 'status') setStaging(true);
             }}
           />
         </Card>
 
-        {bankRows.length > 0 ? (
-          <Card>
-            <DetailList rows={bankRows} />
+        {money.length > 0 ? (
+          <Card className="px-4 py-1">
+            <DetailList
+              rows={money}
+              onPressRow={(rowId) => {
+                if (rowId === 'rate') setFlipped((was) => !was);
+              }}
+            />
           </Card>
         ) : null}
+
+        <Card className="px-4 py-1">
+          <DetailList rows={when} />
+        </Card>
       </Stack>
     </Screen>
   );
@@ -328,7 +343,7 @@ const ViewTransactionScreen = () => {
   const viewed = useViewedTransaction(id);
   const { rows, row } = viewed;
 
-  if (rows === undefined) {
+  if (rows === undefined || (row !== null && !viewReady({ ...viewed, row }))) {
     return (
       <Screen back title={t('transactions.view')}>
         <View className="flex-1 items-center justify-center">

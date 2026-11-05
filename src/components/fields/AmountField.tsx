@@ -5,6 +5,7 @@ import { Pressable, View } from 'react-native';
 import { Caret } from '@/components/fields/Caret';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Text } from '@/components/ui/Text';
+import { FieldLabel } from './FieldLabel';
 import {
   appendToExpression,
   evaluate,
@@ -12,10 +13,12 @@ import {
   nextBracket,
 } from '@/lib/money/evaluate';
 import { useTheme } from '@/lib/theme';
+import { useSquare } from '@/hooks/useSquare';
 import { cn } from '@/lib/cn';
 
 interface Props {
   label: string;
+  quiet?: boolean;
   value: string;
   doneLabel: string;
   clearLabel: string;
@@ -41,6 +44,7 @@ const FIGURE = { fontSize: 48, lineHeight: 56 } as const;
 
 export const AmountField = ({
   label,
+  quiet = false,
   value,
   doneLabel,
   clearLabel,
@@ -48,6 +52,7 @@ export const AmountField = ({
   error,
   onChange,
 }: Props) => {
+  const square = useSquare();
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [expression, setExpression] = useState(value);
@@ -123,7 +128,7 @@ export const AmountField = ({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
+      <FieldLabel label={label} quiet={quiet} />
 
       <Pressable
         accessibilityRole="button"
@@ -132,7 +137,8 @@ export const AmountField = ({
           setExpression(value);
           setOpen(true);
         }}
-        className="min-h-14 flex-row items-center gap-3 rounded-lg border border-input bg-background px-3 active:opacity-70"
+        style={{ height: square(52).height }}
+        className="flex-row items-center gap-3 rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         {leading}
 
@@ -154,7 +160,7 @@ export const AmountField = ({
         </Text>
       ) : null}
 
-      <Overlay visible={open} anchor="bottom" onClose={() => setOpen(false)}>
+      <Overlay visible={open} onClose={() => setOpen(false)}>
         <View className="mb-4 items-end gap-1">
           <Text variant="caption" tone="muted">
             {showsPreview ? `${expression} =` : ' '}

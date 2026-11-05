@@ -7,28 +7,28 @@ import { MonthPicker } from '@/features/calendar/components/MonthPicker';
 import { Overlay } from '@/components/overlays/Overlay';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
+import { FieldLabel } from './FieldLabel';
 import {
   isoDay,
   startOfMonth,
   withDayOf,
 } from '@/features/calendar/domain/month';
-import { LAYOUT } from '@/config/spacing';
 
 interface Props {
   label: string;
+  quiet?: boolean;
   value: string;
   locale: string;
   todayLabel: string;
-  closeLabel: string;
   onChange: (isoTimestamp: string) => void;
 }
 
 export const CalendarField = ({
   label,
+  quiet = false,
   value,
   locale,
   todayLabel,
-  closeLabel,
   onChange,
 }: Props) => {
   const square = useSquare();
@@ -44,7 +44,7 @@ export const CalendarField = ({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
+      <FieldLabel label={label} quiet={quiet} />
 
       <Pressable
         accessibilityRole="button"
@@ -75,17 +75,8 @@ export const CalendarField = ({
           />
         </View>
 
-        <View className={`flex-row pt-3 ${LAYOUT.inlineGap}`}>
-          <View className="flex-1">
-            <Button
-              variant="destructive"
-              label={closeLabel}
-              onPress={() => setOpen(false)}
-            />
-          </View>
-          <View className="flex-1">
-            <Button label={todayLabel} onPress={() => pick(new Date())} />
-          </View>
+        <View className="pt-3">
+          <Button label={todayLabel} onPress={() => pick(new Date())} />
         </View>
       </Overlay>
     </View>

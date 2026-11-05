@@ -16,6 +16,7 @@ import {
   formatUnsigned,
   fromMicros,
   microsFromRaw,
+  type Micros,
 } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 
@@ -81,6 +82,47 @@ const balanceLine = (
     : null;
 };
 
+const movementOn = (row: ViewedRow, accountId: string | null): number => {
+  if (accountId === row.counterAccountId && accountId !== row.accountId) {
+    return row.counterAmount ?? 0;
+  }
+
+  const fee = Math.abs(row.feeAccountAmount ?? row.fee ?? 0);
+
+  return (row.accountAmount ?? row.amount) - fee;
+};
+
+const balanceBeforeOf = (
+  row: ViewedRow,
+  balances: readonly BalanceReading[],
+  accountId: string | null,
+  locale: string,
+): string | null => {
+  const reading = balances.find((one) => one.id === accountId);
+
+  return reading
+    ? formatMoney(
+        microsFromRaw(accountBalance(reading) - movementOn(row, accountId)),
+        reading.currency,
+        { locale },
+      )
+    : null;
+};
+
+export const balanceBeforeLine = (
+  row: ViewedRow,
+  balances: readonly BalanceReading[],
+  locale: string,
+): string | null =>
+  [
+    balanceBeforeOf(row, balances, row.accountId, locale),
+    row.type === 'transfer'
+      ? balanceBeforeOf(row, balances, row.counterAccountId, locale)
+      : null,
+  ]
+    .filter((one): one is string => one !== null)
+    .join(' → ') || null;
+
 export const balanceAfterLine = (
   row: ViewedRow,
   balances: readonly BalanceReading[],
@@ -143,20 +185,28 @@ const rateOf = (
 ): string | null => {
   const accountRate = accountRateOf(row, accountCurrency);
 
-  return accountRate === null
-    ? null
-    : rateLine(
-        row.currency,
-        accountCurrency ?? baseCurrency,
-        accountRate,
-        flipped,
-      );
+  if (accountRate === null) {
+    return row.currency === baseCurrency || !row.fxRate
+      ? null
+      : rateLine(row.currency, baseCurrency, row.fxRate, flipped);
+  }
+
+  return rateLine(
+    row.currency,
+    accountCurrency ?? baseCurrency,
+    accountRate,
+    flipped,
+  );
 };
 
-const createdLine = (row: ViewedRow, locale: string): string | null =>
-  row.connectionLabel !== null && row.createdAt
-    ? fullDate(row.createdAt, locale)
-    : null;
+const accountLine = (
+  row: ViewedRow,
+  account: string | null,
+  counter: string | null,
+): string | null =>
+  row.type === 'transfer' && account && counter
+    ? `${account} → ${counter}`
+    : account;
 
 export interface SourceContext {
   locale: string;
@@ -165,10 +215,10 @@ export interface SourceContext {
   flipped: boolean;
   account: string | null;
   counterAccount: string | null;
+  balanceBefore: string | null;
   balanceAfter: string | null;
   tags: string;
   status: string;
-  origin: string;
   recurrence: string | null;
 }
 
@@ -186,19 +236,14 @@ export const viewSource = (
     received: receivedLine(row, locale),
     fee: feeLine(row, accountCurrency, locale),
     rate: rateOf(row, accountCurrency, baseCurrency, context.flipped),
-    account: context.account,
-    counterAccount: context.counterAccount,
+    account: accountLine(row, context.account, context.counterAccount),
+    balanceBefore: context.balanceBefore,
     balanceAfter: context.balanceAfter,
     category: categoryLine(row),
-    payee: null,
     tags: context.tags,
     when: fullDate(row.occurredAt, locale),
     status: context.status,
-    origin: context.origin,
-    connection: row.connectionLabel,
     recurrence: context.recurrence,
-    reference: row.externalId,
-    created: createdLine(row, locale),
     note: row.note,
   };
 };
@@ -313,3 +358,19 @@ export const viewReady = (loaded: Loaded): boolean =>
   ) &&
   (loaded.groupId === null || loaded.siblings !== undefined) &&
   (loaded.row.status !== 'accepted' || loaded.balances !== undefined);
+
+export const chargedFee = (
+  row: Pick<ViewedRow, 'fee' | 'feeCurrency'>,
+): { amount: Micros; currency: string } | null =>
+  row.fee === null || row.fee === 0 || row.feeCurrency === null
+    ? null
+    : { amount: microsFromRaw(row.fee), currency: row.feeCurrency };
+
+export const balanceLines = (
+  row: ViewedRow,
+  balances: readonly BalanceReading[],
+  locale: string,
+) => ({
+  balanceBefore: balanceBeforeLine(row, balances, locale),
+  balanceAfter: balanceAfterLine(row, balances, locale),
+});

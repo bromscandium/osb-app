@@ -14,6 +14,7 @@
     "retry": "Zkusit znovu",
     "tagline": "Otevřený rozpočtník",
     "confirm": "Potvrdit",
+    "areYouSure": "Opravdu to chcete udělat?",
     "close": "Zavřít",
     "none": "Žádná",
     "all": "Vše",
@@ -66,6 +67,7 @@
     "selectAccount": "Vyberte účet",
     "selectCategory": "Vyberte kategorii",
     "counterAccount": "Cílový účet",
+    "balanceBefore": "Zůstatek před",
     "balanceAfter": "Zůstatek po",
     "notFound": "Tato transakce už neexistuje",
     "errors": {
@@ -122,7 +124,6 @@
     "currencyChanged": "Měna je nyní {{currency}}",
     "rateApplied": "1 {{from}} = {{rate}} {{to}}",
     "swapRate": "Otočit směr",
-    "attachments": "Přílohy",
     "addPhoto": "Přidat fotku",
     "removePhoto": "Odebrat fotku",
     "noPhotoAccess": "Bez přístupu do galerie",
@@ -130,7 +131,6 @@
     "receivedHint": "Kolik dorazilo na druhý účet — z toho se odvodí kurz.",
     "duplicate": "Duplikovat",
     "duplicated": "Kopie vytvořena",
-    "chosenCount": "Vybráno: {{count}}",
     "duplicateMark": "[DUPLIKÁT]",
     "view": "Transakce",
     "status": "Stav",
@@ -158,7 +158,6 @@
     "addingTitle": "Přidávání",
     "suggestItems": "Navrhovat položky",
     "fillsTitle": "Co doplnit",
-    "more": "Další",
     "splitEven": "Rovným dílem",
     "fromLast": "Začít od poslední transakce",
     "assistantTitle": "Asistent",
@@ -175,9 +174,6 @@
     "splitParts_few": "{{count}} části",
     "splitParts_many": "{{count}} části",
     "splitParts_other": "{{count}} částí",
-    "leaveTitle": "Zachovat rozdělané?",
-    "leaveHint": "Zatím jsi to neuložil.",
-    "leaveDraft": "Uložit jako koncept",
     "acceptChosen": "Potvrdit",
     "acceptedChosen": "Koncepty potvrzeny",
     "separateItems": "Přidávat položky po jedné",
@@ -186,7 +182,6 @@
     "position": "Položka",
     "receiptTitle": "Účtenky",
     "receiptButton": "Naskenovat účtenku",
-    "receiptAttach": "Ponechat fotku u transakce",
     "receiptAsk": "Přečti tuto účtenku.",
     "receiptUnread": "Účtenku se nepodařilo přečíst",
     "receiptShoot": "Vyfotit",
@@ -373,7 +368,6 @@
   },
   "backup": {
     "empty": "Zatím žádné zálohy",
-    "emptyHint": "Záloha je běžná databáze SQLite uložená jako soubor .osb.",
     "now": "Zálohovat teď",
     "created": "Záloha vytvořena",
     "deleted": "Záloha smazána",
@@ -502,6 +496,7 @@
     "customHue": "Vlastní barva",
     "preview2": "Náhled",
     "tabs": "Záložky",
+    "showIsland": "Zobrazit spodní lištu",
     "openPreview": "Otevřít náhled",
     "baseCurrency": "Základní měna",
     "baseCurrencyHint": "Součty a přehledy se ukazují v této měně.",
@@ -724,7 +719,7 @@
     "openIssues": "Otevřít issues na GitHubu",
     "diagnostics": "Diagnostika",
     "diagnosticsEmail": "Odeslat e-mailem",
-    "diagnosticsSave": "Uložit do Stažených",
+    "diagnosticsSave": "Uložit do složky",
     "diagnosticsSubject": "Diagnostika OSB {{version}}",
     "diagnosticsFailed": "Diagnostiku se nepodařilo exportovat."
   },
@@ -744,6 +739,7 @@
     "restore": "Obnovit ze zálohy",
     "restoreHint": "Nahradí vše, co je teď v aplikaci, obsahem zálohy .osb. Nic se neslučuje.",
     "restoreRestart": "Obnoveno. Zavřete aplikaci a znovu ji otevřete.",
+    "photosRestored": "Fotky účtenek obnoveny",
     "exportHint": "Odneste si data v takové podobě, jakou potřebujete.",
     "erase": "Vymazat všechna data",
     "eraseConfirm": "Vymazat vše?",
@@ -862,6 +858,11 @@
         "summary": "Klíč a tajný údaj, podepsané v telefonu, pouze pro čtení.",
         "body": "Binance poskytuje uživateli API klíč a tajný klíč. Jsou potřeba oba: klíč určuje účet, tajný klíč podepisuje požadavek.\n\n---\n\n## Pouze pro čtení a s opatrností\n\nPři vytváření klíče povolte pouze čtení a nic jiného. Žádné obchodování, žádné výběry. Aplikace si o tato oprávnění nikdy nežádá a nevolá nic, co by je využívalo – klíč je však váš a jeho oprávnění se nastavují na straně Binance, nikoli zde.\n\n## Co telefon dělá s tajným klíčem\n\nKaždý požadavek je podepsán algoritmem HMAC-SHA256 vypočítaným v telefonu. Tajný klíč se nikdy nikam neodesílá: přenáší se pouze podpis, který platí pouze pro tento jeden požadavek v krátkém časovém okně.\n\n## Co se vrací\n\nZůstatky podle aktiv a související pohyby v časových oknech do 90 dnů.\n\n> Ceny se nestahují. Aktivum se zaznamenává v měně, ve které je drženo; jeho aktuální hodnota je jiná otázka, než na jakou tato aplikace odpovídá."
       },
+      "background": {
+        "title": "Synchronizace na pozadí",
+        "summary": "Připojené banky se čtou, i když je aplikace zavřená.",
+        "body": "Připojená banka nečeká, až aplikaci otevřete. Úloha na pozadí ji čte sama a stažení seznamu transakcí dolů udělá totéž na požádání.\n\n---\n\n## Kdy běží\n\nRozhoduje Android. Aplikace žádá o probuzení nejvýš jednou za patnáct minut a okamžik pak vybírá systém sám, což může být mnohem později. Úloha je zaregistrovaná, jen když má co dělat: zapnuté připojení, automatickou kopii nebo opakovanou platbu, která se zaúčtuje sama.\n\n## Co udělá jeden běh\n\n1. Každé zapnuté připojení se zeptá na to, co se stalo od jeho poslední úspěšné synchronizace, nejdál třicet jedna dní zpět.\n2. Nové řádky se zapíšou jako koncepty, pokud v **Nastavení › Transakce** není vypnuté **Ukládat jako koncept**.\n3. Řádek, který banka už poslala, se pozná podle identifikátoru a podruhé se nezapíše.\n\nPrávě přidané připojení začíná od té chvíle; minulost nestahuje.\n\n## Když něco selže\n\nBanka, která odmítne, není dostupná nebo žádá o pauzu, se přeskočí a ostatní připojení pokračují. Nic z ní se nezapíše a její poslední synchronizace zůstane, kde byla, takže další běh si řekne o stejný úsek znovu a nic se mezitím neztratí. Důvod se zapíše do diagnostického záznamu.\n\n> Táž úloha vytváří automatické kopie, zaúčtovává opakované platby a obnovuje kurzy. Každé z toho má vlastní nastavení."
+      },
       "becomes": {
         "title": "Čím se stává oznámení",
         "summary": "Text v telefonu, zpracovaný v telefonu a poté zahozený.",
@@ -884,6 +885,11 @@
         "summary": "Co odešlo, co dorazilo a směnný kurz mezi nimi.",
         "body": "Převod přesouvá peníze mezi dvěma vašimi vlastními účty. Není to příjem ani výdaj a žádná sestava jej jako jedno či druhé nepočítá.\n\n---\n\n## Dvě čísla, ne jedno\n\nKdyž mají oba účty stejnou měnu, stačí jedno číslo. Když ji nemají, aplikace vyžaduje dvě:\n\n1. Co odešlo z prvního účtu.\n2. Co dorazilo na druhý.\n\nKurz je přesně to, co tato dvě čísla říkají – skutečný kurz daného převodu včetně poplatků, nikoli kurz z nějaké tabulky.\n\n## Proč se pro vás kurz nevypočítává\n\nProtože vaše banka nepoužila tržní kurz. Použila svůj vlastní, strhla poplatek a zaokrouhlila to. Kdyby aplikace doplnila druhé číslo z kurzovního lístku, zůstatek na cílovém účtu by se od této skutečnosti navždy lišil.\n\n## Nákup měny\n\nSměna je převod mezi dvěma účty v různých měnách. Nic jiného není potřeba: částka, která odešla, částka, která dorazila, a dva účty.\n\n> Převod mezi účty různých vlastníků není převod – na jedné straně jde o výdaj. Převody jsou určeny pro peníze, které jsou stále vaše."
       },
+      "fees": {
+        "title": "Poplatky u transakce",
+        "summary": "Co si banka vzala navíc, zapsané vedle částky.",
+        "body": "Karta v zahraničí, převod mezi bankami, výběr z burzy — banka si často vezme něco navíc k samotné částce. To je poplatek a transakce ho nese vedle své částky.\n\n---\n\n## Jak ho zapsat\n\nVe formuláři otevřete **Další** a vyplňte **Poplatek**. Má vlastní měnu — měnu účtu, dokud nezvolíte jinou. Prázdné pole znamená, že transakce poplatek nemá.\n\n## Co mění\n\n- Zůstatek účtu. Poplatek odejde z účtu spolu s částkou.\n- Nic dalšího. Částka zůstane, jak jste ji napsali, a rozpočet poplatek do své kategorie nepočítá.\n\n## Kde je vidět\n\nOtevřete transakci a poplatek stojí v podrobnostech. Připojený účet monobank hlásí poplatek banky, takže takové transakce přicházejí s ním už zapsaným.\n\n## Přehled Poplatky\n\nPřehledy mají pro poplatky vlastní panel: celkem stržené za období a pak tentýž součet podle účtů a podle typů transakcí. Klepněte na účet a uvidíte transakce, které za ním stojí.\n\n---\n\n> Poplatek v jiné měně se převádí kurzem uloženým u transakce, jako všechno ostatní, takže loňské číslo se s dnešními kurzy nehýbe."
+      },
       "names": {
         "title": "Co popisuje transakci",
         "summary": "Částka, kategorie, účet — a seznam toho, co jste koupili.",
@@ -892,17 +898,17 @@
       "items": {
         "title": "Položky a jejich ceny",
         "summary": "Transakce nese seznam a každý řádek může nést cenu.",
-        "body": "Nákup bývá málokdy jedna věc, proto transakce drží seznam, a ne název.\n\n---\n\n## Jak psát seznam\n\nNapište položku a stiskněte **Přidat položku**, nebo prostě udělejte čárku — obojí uzavře řádek a otevře další. Každý řádek lze potom upravit, křížek ho odebere.\n\nPokud je vám bližší jeden řádek, vypněte oddělené položky v **Nastavení › Transakce › Položky** a pole se vrátí k prostému textu.\n\n## Cena vedle položky\n\nÚzké pole u položky je to, co ten řádek stál. Je nepovinné a nic nemění: částka transakce zůstává ta, kterou jste napsali. Existuje proto, aby se účtenka zachovala celá a aby přehled Položky mohl říct, kolik káva doopravdy stojí.\n\nKdyž má transakce jedinou položku, patří jí celá částka. Když jich je víc, nad seznamem vidíte, jakou část součtu zapsané ceny pokrývají.\n\n## Číselník\n\n**Nastavení › Uspořádání › Položky** ukazuje každou položku, kterou jste kdy napsali, kolikrát se koupila, a dovolí jí dát obvyklou cenu a obvyklou kategorii.\n\n---\n\n> Položky se spojují bez ohledu na velikost písmen: *Káva*, *káva* a *KÁVA* jsou jedna položka, uložená v pravopisu, který jste použili poprvé."
+        "body": "Nákup je málokdy jedna věc, proto transakce drží seznam, ne název.\n\n---\n\n## Psaní seznamu\n\nNapište položku a stiskněte **Přidat položku**, nebo prostě napište čárku — obojí uzavře řádek a otevře další. Každý řádek jde později upravit a křížek ho odstraní.\n\nPokud chcete napsat jeden řádek a mít hotovo, vypněte **Přidávat položky po jedné** v **Nastavení › Transakce › Položky** a pole se vrátí k prostému textu.\n\n## Cena u položky\n\nÚzké pole vedle položky je to, kolik ten řádek stál. Je nepovinné a nic nemění: částka transakce zůstane, jak jste ji napsali. Existuje, aby se dala účtenka uchovat celá a aby přehled Položky mohl říct, kolik doopravdy stojí káva.\n\nKdyž transakce drží jedinou položku, patří jí prostě celá částka. Když jich drží víc, karta nad seznamem ukazuje, jakou část celku pokrývají zapsané ceny.\n\n## Katalog\n\n**Nastavení › Uspořádání › Položky** vypisuje každou položku, kterou jste kdy napsali, kolikrát se koupila, a dovolí jí dát obvyklou cenu a obvyklou kategorii.\n\n---\n\n> Položky se porovnávají bez ohledu na velikost písmen: *Káva*, *káva* a *KÁVA* jsou jedna položka, vedená pod tvarem, který jste použili poprvé."
       },
       "receipts": {
         "title": "Jak se čte účtenka",
         "summary": "Vyfoťte ji a částka, měna i každý řádek se doplní.",
-        "body": "Účtenka už obsahuje vše, co transakce potřebuje, takže ji aplikace přečte za vás.\n\n---\n\n## Jak to probíhá\n\nV nové transakci stiskněte **Naskenovat účtenku** a vyberte mezi fotoaparátem a fotkou, kterou už máte. Model přečte snímek a doplní částku, měnu a každý řádek s cenou, která za něj padla.\n\nSamotná fotka zůstane u transakce jako příloha, papír tedy může pryč. Pokud ji držet nechcete, vypněte to v **Nastavení › Transakce › Účtenky**.\n\n## V transakci, která už existuje\n\nSkenování uvnitř otevřené transakce položky jen **přidá**. Nic z toho, co tam bylo, nemizí, částka a měna zůstávají nedotčené a záznam z banky zůstává bankovní. Položky z účtenky mají obrys v barvě aplikace, takže je hned vidět, co sken přinesl.\n\n## Co je k tomu potřeba\n\nKlíč k modelu, který vidí. Stačí kterýkoli ze čtyř poskytovatelů; nastavíte v **Nastavení › Asistent**. Bez klíče to tlačítko řekne a víc neudělá.\n\n---\n\n> Snímek jde k modelu, který jste zvolili, a nikam jinam. Co se vrátí, je návrh: před uložením ho zkontrolujte."
+        "body": "Účtenka už obsahuje vše, co transakce potřebuje, takže ji aplikace může přečíst za vás.\n\n---\n\n## Jak to probíhá\n\nKdyž je v **Nastavení › Transakce › Účtenky** zapnuto **Naskenovat účtenku**, každou fotku přidanou přes **Přidat fotku**, z fotoaparátu i z galerie, přečte model a doplní částku, měnu a každou položku s cenou, která za ni byla zaplacena. Když je to vypnuté, fotka se jen připojí.\n\nTak či tak fotka zůstane u transakce jako příloha, takže papír můžete vyhodit.\n\n## U transakce, která už existuje\n\nSkenování uvnitř otevřené transakce jen přidává položky. Nic, co tam bylo, se neodstraní, částka a měna zůstanou, a transakce z banky zůstane bankovní. Položky z účtenky jsou obtažené barvou aplikace, takže je vidět, co sken přinesl.\n\n## Fotky a zálohy\n\nKaždá záloha, kterou aplikace vytvoří, nese fotky účtenek s sebou — jako `photos.zip` vedle knihy — a obnova té zálohy je vrátí. Samotný `photos.zip` lze vrátit tlačítkem **Obnovit ze zálohy** na obrazovce záloh: fotky se vrátí a kniha zůstane, jak je.\n\n## Co to potřebuje\n\nKlíč k modelu, který vidí. Postačí kterýkoli ze tří poskytovatelů; nastavíte ho v **Nastavení › Asistent**. Bez klíče to tlačítko řekne a nic dalšího neudělá.\n\n---\n\n> Obrázek jde k modelu, který jste zvolili, a nikomu jinému. Co se vrátí, je koncept: před uložením ho zkontrolujte."
       },
       "sources": {
         "title": "Odkud záznam přišel",
         "summary": "Každá transakce si pamatuje, kdo ji napsal.",
-        "body": "Záznam psaný rukou a záznam od banky si nezaslouží stejnou důvěru, proto každý nese svůj původ.\n\n---\n\n## Původy\n\n- **Ručně** — napsali jste sami.\n- **Hlas** — nadiktováno widgetu nebo asistentovi.\n- **Asistent** — asistent navrhl, vy jste přijali.\n- **Účtenka** — přečteno z fotografie účtenky.\n- **Oznámení** — sestaveno z bankovního oznámení, které telefon dostal.\n- **Banka** — staženo z připojené banky.\n- **Import** — přineseno z jiné aplikace.\n- **Rozvrh** — vytvořeno opakovaným pravidlem.\n\n## Kde to uvidíte\n\nOtevřete transakci a původ stojí v seznamu údajů. Později se nemění: úprava bankovního záznamu ani naskenování účtenky do něj původ nezmění.\n\n---\n\n> Vše, co nepřišlo od vás, dorazí jako návrh. Návrh přijmete, upravíte nebo zahodíte, a do té doby se do přehledů nedostane."
+        "body": "Záznam psaný rukou a záznam od banky si nezaslouží stejnou důvěru, proto každý nese svůj původ.\n\n---\n\n## Původy\n\n- **Ručně** — napsali jste sami.\n- **Hlas** — nadiktováno widgetu nebo asistentovi.\n- **Asistent** — asistent navrhl, vy jste přijali.\n- **Účtenka** — přečteno z fotografie účtenky.\n- **Oznámení** — sestaveno z bankovního oznámení, které telefon dostal.\n- **Banka** — staženo z připojené banky.\n- **Import** — přineseno z jiné aplikace.\n- **Rozvrh** — vytvořeno opakovaným pravidlem.\n\n## Kde je to vidět\n\nOtevřete transakci a původ stojí v seznamu podrobností. Záznam stažený z připojené banky tam místo něj ukazuje název připojení a okamžik, kdy dorazil. Původ se pak už nemění: úprava bankovního záznamu ani naskenování účtenky do něj ho nezmění.\n\n---\n\n> Záznam z připojené banky přijde jako koncept, pokud v **Nastavení › Transakce** není vypnuté **Ukládat jako koncept**. Koncept můžete přijmout, upravit nebo zahodit a do té doby zůstává mimo přehledy."
       }
     },
     "accounts": {
@@ -940,6 +946,11 @@
       }
     },
     "data": {
+      "backups": {
+        "title": "Správa záloh",
+        "summary": "Kde zálohy leží, kolik se jich drží a jak jednu vrátit.",
+        "body": "Záloha je jediná část aplikace, která má přežít telefon, takže se vyplatí vědět, kde leží.\n\n---\n\n## Kde leží\n\nKaždá záloha je složka ve vlastním úložišti aplikace: kniha a vedle ní fotky účtenek. Odinstalování aplikace to úložiště odstraní, a zálohy s ním.\n\nDrží se dvacet nejnovějších. Dvacátá první odstraní tu nejstarší.\n\n## Vlastní složka\n\nStiskněte **Zvolit složku pro kopie** pod seznamem a každá nová záloha se zapíše i tam. Ta složka je mimo aplikaci, takže kopie v ní odinstalování přežijí. **Zapomenout složku** to ukončí.\n\n## Podle rozvrhu\n\nV části **Import a export** vytvoří **Automatická kopie** zálohu každých tolik a tolik hodin, dní nebo týdnů. Android ji spustí na pozadí, kdy uzná za vhodné, takže přesný okamžik se posouvá.\n\n## Jak zálohu vrátit\n\n- **Obnovit z této**, vedle zálohy v seznamu, nahradí vše v aplikaci jejím obsahem, včetně fotek.\n- **Obnovit ze zálohy**, pod seznamem, vezme soubor odkudkoli: knihu `.osb`, archiv účtenek `photos.zip`, nebo kterýkoli z nich zapečetěný jako `.enc`. Kniha nahradí vše; archiv fotek jen vrátí fotky.\n\n## Vymazání všeho\n\n**Vymazat všechna data**, na konci části **Import a export**, vyprázdní knihu a odstraní zámek aplikace a uložené klíče.\n\n> Obnovu ani vymazání nejde vrátit zpět a obojí se před začátkem zeptá."
+      },
       "import": {
         "title": "Přenesení dat z jiné aplikace",
         "summary": "Záloha z Bluecoins, kterou před zapsáním namapujete.",
@@ -948,12 +959,12 @@
       "formats": {
         "title": "Co jednotlivé formáty obsahují",
         "summary": "Tři cesty ven a co z nich přežije.",
-        "body": "Aplikace zapisuje tři druhy souborů a ty se hodí pro tři různé věci.\n\n---\n\n## .osb – celá hlavní kniha\n\nObyčejná databáze SQLite s vlastním názvem. Je v ní vše: účty, kategorie, rozpočty, pravidla, přílohy a každá transakce. To je záloha a to je to, co obnoví aplikaci přesně do stavu, v jakém byla.\n\nTato přípona existuje proto, aby ji telefon neotvíral v jiné aplikaci. Na obsahu není nic proprietárního.\n\n## JSON – hlavní kniha jako text\n\nKaždá entita v čitelné struktuře, pro přesun do jiného nástroje nebo psaní konvertoru. Přenáší data, nikoliv aplikaci: nastavení, přílohy a rozvržení obrazovek v něm nejsou.\n\n## CSV – tabulka transakcí\n\nJeden řádek na transakci, pro tabulkový procesor. Datum, typ, částka, měna, účet, kategorie, příjemce, poznámka. Účty a kategorie jsou v něm názvy, nikoliv odkazy, takže CSV je spíše přehled než záloha.\n\n---\n\n> Obnovení souboru `.osb` nahradí to, co je v telefonu. Import JSONu data přidá."
+        "body": "Aplikace zapisuje tři druhy souborů a každý se hodí na něco jiného.\n\n---\n\n## .osb — celá kniha\n\nObyčejná databáze SQLite s vlastním jménem. Jsou v ní účty, kategorie, rozpočty, pravidla a každá transakce a její obnova vrátí aplikaci přesně tam, kde byla.\n\nZáloha, kterou aplikace vytvoří, je složka se dvěma soubory: `ledger.osb`, tedy tato databáze, a `photos.zip`, fotky účtenek připojené k transakcím. **Záloha (.osb)** v Exportu uloží jen knihu, bez fotek.\n\nPřípona existuje, aby ji telefon neotevíral něčím jiným. Na obsahu není nic proprietárního.\n\n## JSON — kniha jako text\n\nKaždá entita v čitelné struktuře, pro přesun do jiného nástroje nebo napsání převodníku. Nese data, ne aplikaci: nastavení, přílohy ani rozvržení obrazovek v něm nejsou. Aplikace JSON zapisuje, ale zpět ho nenačítá.\n\n## CSV — tabulka transakcí\n\nJeden řádek na transakci, pro tabulkový procesor. Datum, typ, částka, měna, účet, kategorie, položky, poznámka a poplatek. Účty a kategorie jsou v něm jména, ne odkazy, takže CSV je přehled, ne záloha.\n\n---\n\n> Obnova `.osb` nahradí to, co je v telefonu. Nic se neslučuje."
       },
       "sealed": {
         "title": "Zašifrované zálohy",
         "summary": "Kopie, která je pro kdokoli ji najde k ničemu.",
-        "body": "Záloha je kompletní kopie všeho, co jste kdy zaznamenali. V telefonu, ve složce na cloudu, v chatu se sebou samými – je to soubor a soubory cestují.\n\n---\n\n## Co šifrování dělá\n\nKopie je zašifrována ještě předtím, než opustí aplikaci, pomocí hesla, které si zvolíte. Bez tohoto hesla je soubor jen sled bajtů. S ním ho aplikace načte přesně v takovém stavu, v jakém byl.\n\n## Vlastní heslo\n\nHeslo zálohy není PINem aplikace. PIN chrání telefon v kapse, na to šest číslic stačí a lze ho změnit v okamžiku, kdy pojmete podezření. Soubor v cloudu však může být zkopírován a napadán tak dlouho, jak si kdokoli usmyslí, a proto potřebuje skutečné heslo.\n\n## Co s ním\n\nZapište si ho někam mimo telefon. Neexistuje žádná obnova: aplikace nedokáže otevřít zašifrovanou kopii bez hesla a nikdo jiný také ne. To je celý smysl.\n\n> Automatické kopie lze také šifrovat. Nastavte heslo jednou a každá kopie, kterou aplikace poté vytvoří, jím bude zabezpečena."
+        "body": "Záloha je úplná kopie všeho, co jste kdy zapsali. V telefonu, v cloudové složce, v chatu se sebou samým — je to soubor a soubory cestují.\n\n---\n\n## Co zapečetění dělá\n\nZapečetěná záloha se šifruje už při zápisu, heslem, které si zvolíte. Zapečetí se oba její soubory: kniha se stane `ledger.osb.enc` a archiv fotek `photos.zip.enc`. Bez hesla jsou to jen bajty. S ním je aplikace přečte přesně tak, jak byly.\n\n## Vlastní heslo\n\nHeslo záloh není PIN aplikace. PIN hlídá telefon v kapse, na to stačí šest číslic, a dá se změnit ve chvíli, kdy něco tušíte. Soubor v cloudu lze zkopírovat a útočit na něj, jak dlouho se komu zlíbí, a potřebuje skutečné heslo.\n\n## Co s ním dělat\n\nZapište si ho někam, co není telefon. Obnova neexistuje: aplikace bez hesla zapečetěnou kopii neotevře, a nikdo jiný také ne. V tom je celý smysl.\n\n> Automatické kopie se zapečetí také, jakmile je heslo nastavené. **Záloha (.osb)** uložená z Exportu ne: je to holá kniha."
       }
     },
     "security": {
@@ -967,6 +978,11 @@
         "summary": "Měřeno na dodaném souboru, neodhledává se.",
         "body": "APK je archiv zip. Kdokoliv jej má, může jej rozbalit, přečíst jeho zdroje a dekompilovat jeho kód. Otázka tedy není, zda jej lze přečíst — ale co se v něm dá najít.\n\n---\n\n## Co v něm není\n\n- Žádný klíč API. Ani váš, ani od vývojáře — neexistuje žádný server, žádný účet a nic k fakturaci.\n- Žádný token, žádné heslo, žádná počáteční frase.\n- Žádná hlavní kniha. Vaše data nikdy neopustí telefon, na kterém byla zapsána.\n\n## Co v něm je\n\nKód, řetězce rozhraní v každém dodávaném jazyce a ikony. Všechno je ostatně na GitHubu.\n\n## Proč je to takto postaveno\n\nProtože alternativou je klíč v souboru `strings.xml`, vzdálený jeden příkaz `grep` od kohokoliv, a účet na vaše jméno. Klíč, který vložení, je klíč, který má pouze váš telefon.\n\n> Vydaná verze je zmenšená a ořezaná, což její čtení spíše zdlouhavě ztěžuje, než znemožňuje. To je upřímný popis toho, co obfuskace přináší."
       },
+      "diagnostics": {
+        "title": "Odeslání diagnostiky",
+        "summary": "Záznam o tom, co dělala aplikace, nikdy o tom, co jste utratili.",
+        "body": "Když se něco pokazí — synchronizace se zastaví, import odmítne — aplikace vede krátký záznam, který to pak pomůže vysvětlit. Zůstává v telefonu, dokud ho sami neodešlete.\n\n---\n\n## Jak ho odeslat\n\nOtevřete **O aplikaci** a najděte **Diagnostika**. Jsou tam dvě tlačítka:\n\n- **Odeslat e-mailem** — otevře poštovní aplikaci s připojeným souborem a bez vyplněného příjemce. Bez poštovní aplikace se otevře nabídka sdílení.\n- **Uložit do složky** — zapíše soubor do složky, kterou jste zvolili pro kopie, nebo vás požádá o její výběr.\n\n## Co záznam obsahuje\n\n- Nahoře: verzi a sestavení aplikace, verzi Androidu a model telefonu.\n- Co aplikace dělala a kdy: začal běh na pozadí, synchronizace s bankou zapsala několik řádků, import selhal.\n- Počty, doby trvání a názvy chyb.\n\n## Co v něm nikdy není\n\n- Částky, zůstatky, poznámky, příjemci ani názvy vašich účtů, kategorií a štítků.\n- Text oznámení a to, na co jste se ptali asistenta.\n- Tokeny, klíče a hesla.\n\nDlouhé řady číslic, IBANy, řetězce podobné tokenům a e-mailové adresy se před zápisem řádku zamaskují — jako druhá pojistka.\n\n---\n\n> Nic se neodesílá automaticky. Záznam v telefonu nikdy nepřeroste dva malé soubory a opustí ho jen tehdy, když stisknete jedno z těch tlačítek."
+      },
       "widgets": {
         "title": "Widgety a zámek",
         "summary": "Zástupce na domovské obrazovce za stejnými dveřmi.",
@@ -977,12 +993,12 @@
       "setting": {
         "title": "Jak nastavit limit",
         "summary": "Kategorie, částka a to, jak často všechno začíná znovu.",
-        "body": "Rozpočet je limit na jednu kategorii. Nese částku, měnu této částky a období: týden, měsíc, čtvrtletí nebo rok.\n\n---\n\n## Co znamená období\n\nObdobí není úsek času, pro který si volíte začátek — je to rytmus. Měsíční rozpočet začíná znovu prvního dne každého měsíce, týdenní na začátku každého týdne. Vše utracené před zlomem zůstává u období, kterému patřilo.\n\n## Jedna kategorie, nebo celá větev\n\nLimit nastavený na nadřazené kategorii počítá vše, co je pod ní. Nastavte jej na Jídlo a káva i nákupy se počítají dohromady. Nastavte další i na Kávu a počítají se zvlášť — užší limit se ze širšího neodečítá dvakrát.\n\n## Vázání na jeden účet\n\nRozpočet lze omezit na jediný účet. Pokud to neuděláte, počítá kategorii bez ohledu na to, odkud peníze odešly.\n\n> Limit je míra, ne zákaz. Při jeho překročení se nic neblokuje; číslo se prostě otočí a řekne vám to."
+        "body": "Rozpočet je limit na jednu kategorii. Nese částku, měnu té částky a období — týdenní, měsíční, čtvrtletní nebo roční.\n\n---\n\n## Co znamená období\n\nObdobí není úsek času, kterému volíte začátek; je to rytmus. Měsíční rozpočet začíná znovu prvního každého měsíce, týdenní na začátku každého týdne. Co se utratilo před přelomem, zůstává s obdobím, kam patřilo.\n\n## Přesně jedna kategorie\n\nLimit počítá kategorii, na které je nastaven, a nic pod ní. Rozpočet na Jídlo drží jen to, co se zapsalo přímo do Jídla; káva zapsaná pod Kávu potřebuje vlastní rozpočet.\n\n## Svázání rozpočtu s jedním účtem\n\nRozpočet lze omezit na jediný účet. Když to nenastavíte, počítá kategorii bez ohledu na to, odkud peníze přišly.\n\n> Limit je měřítko, ne pravidlo. Při překročení se nic neblokuje; číslo se jen otočí a řekne vám to."
       },
       "counting": {
         "title": "Co se do něj počítá",
-        "summary": "Přijaté výdaje v kategorii, převedené na měnu rozpočtu.",
-        "body": "Rozpočet počítá to, co bylo v jeho kategorii během aktuálního období skutečně utraceno.\n\n---\n\n## Co se počítá\n\n- Výdaje v kategorii nebo v jakékoli kategorii pod ní.\n- Pouze přijaté transakce. Koncept čeká, dokud jej nepřijmete, a zrušená nedorazí nikdy.\n- Pouze transakce označené jako počítané do statistik. To, co jste odložili stranou, je odloženo i zde.\n\n## Co ne\n\n- Příjmy, ať nesou jakoukoli kategorii.\n- Převody mezi vlastními účty — přesun peněz není jejich utrácení.\n- Oprava zůstatku, pokud jste na ní nenechali značku počítat do statistik.\n\n## Měny\n\nTransakce v jiné měně se převádí kurzem zapsaným na transakci samotné, ne dnešním. To, co rozpočet ukazuje za minulý týden, se s pohybem kurzů nemění.\n\n> Překročení se ukazuje jako částka, o kterou byl limit překročen, ne jako záporný zbytek — otázka obvykle zní, jak daleko za hranicí, ne jak daleko od nuly."
+        "summary": "Přijaté výdaje v té jedné kategorii, mínus to, co se vrátilo.",
+        "body": "Rozpočet počítá, co se v jeho kategorii během aktuálního období skutečně utratilo.\n\n---\n\n## Co se počítá\n\n- Výdaje přímo v té kategorii. Kategorie pod ní se nezahrnují: rozpočet na Jídlo nevidí, co se zapsalo pod Potraviny.\n- Vratky v té kategorii. Výdaj zapsaný s plusem — peníze, které se vracejí — odečte svou částku od utraceného.\n- Jen přijaté transakce. Koncept čeká, až ho přijmete, a zrušená nedorazí nikdy.\n\n## Co ne\n\n- Příjmy, ať nesou jakoukoli kategorii.\n- Převody mezi vlastními účty — přesun peněz není jejich utracení.\n- Korekce zůstatku.\n\n## Když se vrátilo víc, než odešlo\n\nObdobí, ve kterém vratky převáží výdaje, se počítá jako nic neutraceno. Rozpočet ukáže celý limit jako zbývající, nikdy víc, a žádné upozornění nepřijde.\n\n## Měny\n\nTransakce v jiné měně se převádí kurzem uloženým přímo u transakce, ne dnešním. Co rozpočet ukazuje za minulý týden, se s pohybem kurzů neposouvá.\n\n> Překročení se ukazuje jako částka, o kterou byl limit překročen, ne jako záporný zbytek — otázka obvykle zní, o kolik nad, ne jak daleko od nuly."
       }
     },
     "reports": {
@@ -997,9 +1013,9 @@
         "body": "Přehled je součet s pravidly a pravidla jsou důležitější než samotný součet.\n\n---\n\n## Převody se nikdy nepočítají\n\nPřesun peněz z hotovosti na kartu není výdaj. Kdyby se započítal, vypadal by měsíc, kdy jste peníze pouze přesunuli, jako měsíc, kdy jste utráceli. Obě poloviny převodu jsou vyloučeny z obou součtů.\n\n## Nezapočítávané účty jsou mimo celkový součet\n\nÚčet, jehož typ je ve skupině nezapočítávaných, je sledován, ale nepřičítá se k vašemu čistému jmění ani k disponibilním penězům. Nic jiného se na něm nemění.\n\n## Co zde znamená příjem a výdaj\n\nZnaménko částky a nic jiného. Vrácení peněz je příjem, protože peníze dorazily; záporná kategorie příjmů není potřeba a neexistuje.\n\n## Přepočteno a pak sečteno\n\nČástky v jiných měnách se převedou na základní měnu kurzem zapsaným u každé transakce a teprve potom se sečtou. Proto se loňský přehled nezmění, když se změní dnešní kurz.\n\n> Kategorie bez transakcí v daném období se nezobrazuje. Prázdná výseč není informace."
       },
       "tabs": {
-        "title": "Sedm přehledů",
-        "summary": "Jedno období a sedm pohledů na ně.",
-        "body": "Lišta vlevo drží všechny přehledy. Všechny čtou stejné období, zvolené jednou nahoře.\n\n---\n\n## Na co který odpovídá\n\n- **Přehled** — co období stálo a jak si stojí proti předchozímu.\n- **Kategorie** — kam peníze šly, jako pruh, na který klepnete a necháte jen kategorie, které vás zajímají.\n- **Položky** — co se koupilo, řádek po řádku, kolikrát a za kolik.\n- **Seznamy** — tytéž nákupy vcelku, takže opakovaný košík je vidět jako jedna věc.\n- **Štítky** — kolik stál každý štítek.\n- **Rozpočty** — každý rozpočet proti tomu, co období skutečně utratilo.\n- **Tok** — příjmy proti výdajům, období po období.\n- **Majetek** — co vlastníte, v čase.\n\n## Jak je uspořádat\n\nPodržte tlačítko v liště a táhněte nahoru nebo dolů, ať jsou přehledy ve vašem pořadí; to se pamatuje. Krátké švihnutí nahoru či dolů po liště přejde na další přehled.\n\n## Jak se dostat k transakcím za číslem\n\nKaždý řádek, sloupec i výseč jde klepnout. Klepnutí otevře seznam transakcí, už odfiltrovaný přesně na to, z čeho číslo vzniklo.\n\n---\n\n> Položky a Seznamy vznikají z položek, které píšete. Transakce bez seznamu se do součtů počítá, ale v těchto dvou nemá co ukázat."
+        "title": "Devět přehledů",
+        "summary": "Jedno období, devět pohledů na něj.",
+        "body": "Lišta vlevo drží všechny přehledy. Všechny čtou stejné období, zvolené jednou nahoře.\n\n---\n\n## Na co který odpovídá\n\n- **Přehled** — co období stálo a jak si stojí proti předchozímu.\n- **Kategorie** — kam peníze šly, jako pruh, na který klepnete a necháte jen kategorie, které vás zajímají.\n- **Položky** — co se koupilo, řádek po řádku, kolikrát a za kolik.\n- **Seznamy** — tytéž nákupy vcelku, takže opakovaný košík je vidět jako jedna věc.\n- **Štítky** — kolik stál každý štítek.\n- **Rozpočty** — každý rozpočet proti tomu, co období skutečně utratilo.\n- **Tok** — příjmy proti výdajům, období po období.\n- **Majetek** — co vlastníte, v čase.\n- **Poplatky** — co si banky a burzy vzaly navíc, podle účtů a podle typů transakcí.\n\n## Jak je uspořádat\n\n**Vzhled › Panely přehledů** určuje, které přehledy lišta drží a v jakém pořadí; aspoň jeden zůstane vždy. Krátké švihnutí nahoru či dolů po liště přejde na další přehled.\n\n## Jak se dostat k transakcím za číslem\n\nKaždý řádek, sloupec i úsek jde klepnout. Klepnutí otevře seznam transakcí už vyfiltrovaný přesně na to, z čeho číslo vzniklo.\n\n---\n\n> Položky a Seznamy vznikají z položek, které píšete. Transakce bez seznamu se počítá do součtů, ale v těch dvou nemá co ukázat."
       }
     },
     "rhythm": {
@@ -1018,7 +1034,7 @@
       "writing": {
         "title": "Jak zapsat transakci",
         "summary": "Tlačítko plus, čtyři pole, zbytek podle potřeby.",
-        "body": "**Plus** dole v seznamu transakcí otevře formulář. Povinná je na něm jen částka.\n\n---\n\n## Čtyři pole, na kterých záleží\n\n1. **Částka.** Klávesnice je kalkulačka: napiš `12+8`, `340/2`, `(50+30)*0.9` a ustálí se na výsledku. Znaménko určuje tlačítko **−/+** uvnitř pole, ne minus z klávesnice.\n2. **Typ.** Výdaj, příjem nebo převod, nahoře. Převod se ptá na druhý účet, a když se měny liší, i na to, kolik skutečně přišlo.\n3. **Účet.** Odkud peníze odešly. Zůstává ten, který jsi použil naposledy.\n4. **Kategorie.** Čím to bylo. Přehledy stojí jen na ní.\n\n## Co je po ruce, když je potřeba\n\n- **Položka** — co jsi koupil, vlastními slovy. Napiš tu, kterou už jsi použil, a zbytek formuláře se vyplní jako minule.\n- **Příjemce** — komu bylo zaplaceno.\n- **Štítky** — vše, podle čeho budeš chtít později filtrovat.\n- **Fotka** — sponka připne účtenku.\n- **Rozdělení** — dělí částku na části, každá s vlastní kategorií a účtem.\n\n## Rychlejší cesty\n\nWidget na ploše otevírá tentýž formulář. Pod formulářem je pole s mikrofonem: řekni nebo napiš *káva 45 kartou* a asistent pole vyplní, ty je jen zkontroluješ.\n\n> Úprava transakce je stejná obrazovka. Nic z napsaného se neztratí tím, že ji otevřeš znovu."
+        "body": "**Plus** dole pod seznamem transakcí otevře formulář. Povinná je v něm jen částka.\n\n---\n\n## Čtyři pole, na kterých záleží\n\n1. **Částka.** Klávesnice je kalkulačka: napište `12+8`, `340/2`, `(50+30)*0.9` a ustálí se na výsledku. Znaménko určuje tlačítko **−/+** uvnitř pole, ne mínus z klávesnice.\n2. **Typ.** Výdaj, příjem nebo převod, nahoře. Převod se ptá na druhý účet, a když se měny liší, i na to, kolik skutečně dorazilo.\n3. **Účet.** Kudy peníze šly. Zůstává ten, který jste použili naposledy.\n4. **Kategorie.** Co to bylo. Přehledy stojí jen na ní.\n\n## Co je po ruce, když je potřeba\n\n- **Položka** — co jste koupili, vlastními slovy. Po dvou písmenech aplikace nabídne každou odpovídající položku, kterou jste už někdy psali. Výběr jedné nastaví typ a znaménko z minule; částka a měna se vezmou také z minule a účet a kategorie budou ty, se kterými jste ji psali nejčastěji. Co se z toho převezme, určíte v **Nastavení › Transakce › Co doplnit**.\n- **Příjemce** — komu se platilo.\n- **Štítky** — cokoli, podle čeho budete chtít později filtrovat.\n- **Fotka** — sponka připojí účtenku.\n- **Rozdělení** — rozdělí částku na části, každou s vlastní kategorií a účtem.\n\n## Co se doplní\n\nPřepínače v **Nastavení › Transakce › Co doplnit** platí na dvou místech: když vyberete položku z návrhů a když je zapnuto **Začít od poslední transakce** a nový formulář se otevře rovnou s poslední transakcí. Každý přepínač řídí jedno pole; pole s vypnutým přepínačem zůstane, jak bylo.\n\nAsistent se řídí jen dvěma z nich, účtem a kategorií, a jen když je zapnuto také **Začít od poslední transakce**: co nepoznal z vašich slov, to se vezme z poslední transakce. Štítky a ostatní takto asistent nedoplňuje.\n\n## Rychlejší cesty\n\nWidget na domovské obrazovce otevře tentýž formulář. Pod formulářem je pole s mikrofonem: řekněte nebo napište *káva 45 kartou* a asistent vyplní pole, která pak zkontrolujete.\n\n> Úprava transakce je stejná obrazovka. Nic z napsaného se opětovným otevřením neztratí."
       },
       "accounts": {
         "title": "Jak přidat účet",
@@ -1033,17 +1049,22 @@
       "tags": {
         "title": "Položky a štítky",
         "summary": "Dva seznamy, které se plní samy, jak píšete.",
-        "body": "Dvě pole formuláře vedou vlastní seznamy a obě rostou používáním.\n\n---\n\n## Položky\n\nTo, co jste koupili. Napište něco, co už jste psali, a zbytek transakce se vyplní jako minule — částka, účet a kategorie. Právě proto se položku vyplatí psát.\n\nObrazovka **Položky** ukáže je všechny, kolikrát se která koupila, a dovolí jí dát obvyklou cenu a obvyklou kategorii.\n\n## Štítky\n\nVše, na co kategorie neodpoví: dovolená, rekonstrukce, člověk, s nímž dělíte náklady. Transakce jich může nést několik a každý štítek si drží svou barvu. Obrazovka **Štítky** počítá, jak často se který použil, a filtr je najde.\n\n---\n\n> Ani jedno není povinné. Jsou tu proto, aby čtvrtá transakce téhož druhu stála dvě klepnutí místo šesti."
+        "body": "Dvě pole formuláře si vedou vlastní seznamy a oba rostou používáním.\n\n---\n\n## Položky\n\nCo jste koupili. Začněte psát něco, co jste už použili, a aplikace to nabídne; vyberte a zbytek transakce se vyplní sám — částka z minule, účet a kategorie ty, se kterými jste ji psali nejčastěji. Proto se položka vyplatí psát.\n\nObrazovka **Položky** ukazuje všechny, kolikrát se každá koupila, a dovolí jí dát obvyklou cenu a obvyklou kategorii.\n\n## Štítky\n\nCokoli, na co kategorie neodpoví: dovolená, rekonstrukce, člověk, se kterým sdílíte náklady. Transakce jich může nést několik a každý štítek má svou barvu. Obrazovka **Štítky** počítá, jak často se který používá, a filtr je najde.\n\n---\n\n> Ani jedno není povinné. Existují proto, aby čtvrtá transakce stejného druhu zabrala dvě klepnutí místo šesti."
       },
       "appearance": {
         "title": "Jak nastavit vzhled",
         "summary": "Motiv, akcent, sytost, povrch a barvy, které zůstanou čitelné.",
-        "body": "Vše o vzhledu je pod **Appearance** a každá změna je hned vidět na náhledu nad ovládáním.\n\n---\n\n## Motiv\n\nSvětlý, tmavý, nebo podle telefonu. Všechny tři jsou nakreslené celé — tmavý není filtr přes světlý.\n\n## Akcent\n\nČtrnáct barev, nebo vlastní odstín z kola. Akcent rozhoduje o tlačítkách, značkách a podtónu ploch.\n\n## Sytost a povrch\n\n- **Sytost** — živá, běžná nebo tlumená: jak hlasité barvy jsou.\n- **Povrch** — tónovaný jde za odstínem akcentu, monochromatický nechává černou a šedou a barvu jen tam, kde něco znamená: částky a ovládání.\n\n## Barvosleposti\n\nDeuteranopie, protanopie, tritanopie a achromatopsie nahradí barvy příjmu, výdaje a převodu sadou, která zůstane rozlišitelná. Achromatopsie sundá barvu i z ploch.\n\n## Velikost textu\n\nJde podle nastavení přístupnosti Androidu, nebo se nastaví zvlášť zde.\n\n> I spodní záložky se nastavují: které pětice obrazovek tam bude, je na tobě."
+        "body": "Všechno o vzhledu žije v sekci **Vzhled** a každá změna je hned vidět v náhledu nad ovládacími prvky.\n\n---\n\n## Motiv\n\nSvětlý, tmavý, nebo podle telefonu. Všechny tři jsou nakreslené celé — tmavý není filtr přes světlý.\n\n## Akcent\n\nČtrnáct barev, nebo vlastní odstín z kruhu. Akcent určuje tlačítka, značky a nádech ploch.\n\n## Sytost a plochy\n\n- **Sytost** — živá, běžná nebo tlumená: jak hlasité barvy jsou.\n- **Plochy** — tónované jdou za odstínem akcentu, monochromatické drží černou a šedou a barvu nechávají jen tam, kde něco znamená: u částek a ovládacích prvků.\n\n## Barevné vidění\n\nDeuteranopie, protanopie, tritanopie a achromatopsie nahradí barvy příjmu, výdaje a převodu sadou, která zůstává rozlišitelná. Achromatopsie odebere barvu i plochám.\n\n## Velikost textu\n\nŘídí se velikostí z nastavení přístupnosti Androidu, nebo se nastaví tady zvlášť.\n\n## Obrazovky, které si necháte\n\nNa začátku má aplikace jen **Transakce**. S jedinou obrazovkou chybí lišta záložek a obrazovka se jmenuje prostě Transakce. V části **Záložky** přidáte kalendář, rozpočty, přehledy a opakované platby — až pět obrazovek, v pořadí, do kterého je přetáhnete. Transakce zůstávají vždy. Se dvěma a více se objeví lišta a obrazovka se jmenuje Přehled.\n\n> Tady se řadí i přehledy: **Panely přehledů** určují, které z nich lišta drží a v jakém pořadí."
+      },
+      "sheets": {
+        "title": "Panely a potvrzení",
+        "summary": "Okna vyjíždějí zdola a riskantní krok se zeptá jednou.",
+        "body": "Volby, výběry a malé formuláře nezabírají celou obrazovku. Vyjedou zdola jako panel a obrazovka za nimi zůstane, kde byla.\n\n---\n\n## Panely\n\nPanel vyjede od spodního okraje, s malým úchytem nahoře. Zavřete ho švihnutím dolů.\n\n## Potvrzení\n\nCokoli, co nejde vzít zpět — mazání, obnova zálohy, vymazání dat — se zeptá jednou: **Opravdu to chcete udělat?**, s tlačítky **Zrušit** a **Potvrdit**. Zrušte, nebo panel stáhněte dolů, a nic se nestane.\n\n## Se zapnutým zámkem aplikace\n\n**Obnovit ze zálohy** a **Vymazat všechna data** chtějí místo prostého potvrzení PIN, aby odemčený telefon nemohl vymazat kdokoli, kdo ho zvedne.\n\n> Jedna otázka, jednou. Po potvrzení už není žádný další krok k proklikání."
       },
       "security": {
         "title": "Jak to zamknout",
         "summary": "PIN, biometrika, zabezpečené úložiště pro klíče a zapečetěné zálohy.",
-        "body": "Zabezpečení je jedna obrazovka a drží čtyři různé věci.\n\n---\n\n## Zámek aplikace\n\nPIN a případně biometrika telefonu. Ptá se při otevření. Zabrání tomu, kdo drží tvůj odemčený telefon, číst tvou knihu.\n\n## Zámek widgetu\n\nPřidání transakce z plochy může nejdřív chtít PIN. Zapnout to dřív, než existuje zámek aplikace, nejde — nebylo by se na co ptát.\n\n## Klíče\n\nAPI klíče a bankovní tokeny nejsou v databázi. Leží v zabezpečeném úložišti telefonu a čtou se jen ve chvíli, kdy jsou potřeba.\n\n## Zapečetěné zálohy\n\nVlastní heslo záloh, jiné než PIN, zašifruje každou kopii ještě předtím, než opustí aplikaci. Šest číslic stačí na telefon v kapse; soubor v cloudu chce skutečné heslo.\n\n---\n\n> Není tu účet ani server. Nic na této obrazovce nechrání data před námi, protože je nikdy nemáme — chrání telefon a soubory, které píše."
+        "body": "Zabezpečení je jedna obrazovka a drží čtyři samostatné věci.\n\n---\n\n## Zámek aplikace\n\nPIN, a pokud chcete, i biometrie telefonu. Vyžaduje se při otevření aplikace. Zastaví toho, kdo drží váš odemčený telefon, aby si četl vaši knihu.\n\n## Zámek widgetu\n\nPřidání transakce z domovské obrazovky může nejdřív vyžadovat PIN. Zapnout to nejde dřív, než existuje zámek aplikace — nebylo by na co se ptát.\n\n## Klíče\n\nKlíče API a bankovní tokeny nejsou v databázi. Žijí v zabezpečeném úložišti telefonu a čtou se jen v okamžiku, kdy jsou potřeba.\n\n## Zapečetěné zálohy\n\nVlastní heslo záloh, oddělené od PINu, šifruje každou zálohu, kterou aplikace vytvoří, včetně kopií zapisovaných do vaší složky. Šest číslic stačí na telefon v kapse; soubor v cloudové složce potřebuje skutečné heslo.\n\n---\n\n> Není tu žádný účet ani server. Nic tady nechrání data před námi, protože je nikdy nemáme — chrání telefon a soubory, které zapisuje."
       }
     }
   },

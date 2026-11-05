@@ -147,3 +147,15 @@ export const SETTINGS_GROUPS: HubGroup[] = [
 
 export const ASSISTANT_NODE = 'assistant';
 export const SETTINGS_NODE = 'settings';
+
+const ALONE: Pick<NodeDefinition, 'labelKey' | 'icon'> = {
+  labelKey: 'tabs.transactions',
+  icon: 'Receipt',
+};
+
+export const nodesFor = (folders: readonly string[]): NodeDefinition[] =>
+  folders.length > 1
+    ? NODES
+    : NODES.map((node) =>
+        node.name === HOME_NODE ? { ...node, ...ALONE } : node,
+      );

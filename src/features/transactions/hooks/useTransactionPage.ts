@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { namesIn } from '../domain/tag-line';
+import { tagsIn, type RowTag } from '../domain/tag-line';
 
 import { useAfterInteractions } from '@/hooks/useAfterInteractions';
 import { useDebounced } from '@/hooks/useDebounced';
@@ -34,7 +34,7 @@ const NAMED_TABLES = [
 const COUNTED_TABLES = ['transactions'];
 
 export interface TransactionPage {
-  rows: SearchableRow[];
+  rows: (SearchableRow & { tags: RowTag[] })[];
   loading: boolean;
   total: number;
   accountNames: Map<string, string>;
@@ -83,12 +83,13 @@ export const useTransactionPage = (
     ['accounts'],
   );
 
-  const rows = useMemo<SearchableRow[]>(
+  const rows = useMemo<(SearchableRow & { tags: RowTag[] })[]>(
     () =>
-      (data ?? []).map((row) => ({
-        ...row,
-        tagNames: namesIn(row.tagLine),
-      })),
+      (data ?? []).map((row) => {
+        const tags = tagsIn(row.tagLine);
+
+        return { ...row, tags, tagNames: tags.map((tag) => tag.name) };
+      }),
     [data],
   );
 

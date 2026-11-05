@@ -8,6 +8,7 @@ import {
 
 const row = (over: Partial<PastTransaction> = {}): PastTransaction => ({
   id: 'one',
+  type: 'expense',
   itemsLine: 'Silpo',
   note: null,
   amount: -100,
@@ -101,5 +102,27 @@ describe('the fields the form can carry over', () => {
 
   it('lives outside the screen that draws it', () => {
     expect(PREFILL_FIELDS.length).toBeGreaterThan(2);
+  });
+});
+
+describe('a suggestion carries the kind of the last one', () => {
+  it('remembers an income', () => {
+    const [taken] = suggestionsFor('si', [
+      row({ type: 'income', amount: 100 }),
+    ]);
+
+    expect(taken?.type).toBe('income');
+    expect(taken?.negative).toBe(false);
+  });
+
+  it('remembers a refund on an expense', () => {
+    const [taken] = suggestionsFor('si', [row({ amount: 40 })]);
+
+    expect(taken?.type).toBe('expense');
+    expect(taken?.negative).toBe(false);
+  });
+
+  it('remembers an ordinary expense', () => {
+    expect(suggestionsFor('si', [row()])[0]?.negative).toBe(true);
   });
 });

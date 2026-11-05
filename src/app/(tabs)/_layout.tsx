@@ -12,7 +12,7 @@ import { ISLAND_GAP, tabBarHeight } from '@/config/layout';
 import {
   ASSISTANT_NODE,
   HOME_NODE,
-  NODES,
+  nodesFor,
   SETTINGS_NODE,
 } from '@/config/hub-config';
 import { ALL_TAB_NAMES } from '@/config/tab-config';
@@ -74,7 +74,7 @@ const Island = ({ folders }: { folders: readonly string[] }) => {
 
   return (
     <BottomTabBar
-      entries={NODES}
+      entries={nodesFor(folders)}
       active={node}
       away={here === ASSISTANT_NODE}
       onPick={(name) =>
@@ -92,6 +92,7 @@ const TabsLayout = () => {
   const uiScale = useUiScale();
   const [top, setTop] = useState(0);
   const visibleTabs = useNavigationStore((state) => state.visibleTabs);
+  const showIsland = useNavigationStore((state) => state.showIsland);
 
   useDailyRates(true);
   useDueRecurrences();
@@ -129,9 +130,11 @@ const TabsLayout = () => {
   return (
     <BottomSpaceProvider
       extra={
-        tabBarHeight(uiScale, FONT_SIZES.caption * LINE_HEIGHT_RATIO) +
-        insets.bottom +
-        ISLAND_GAP
+        showIsland
+          ? tabBarHeight(uiScale, FONT_SIZES.caption * LINE_HEIGHT_RATIO) +
+            insets.bottom +
+            ISLAND_GAP
+          : insets.bottom
       }
     >
       <View className="flex-1">
@@ -158,9 +161,11 @@ const TabsLayout = () => {
           </TopTabs.Protected>
         </TopTabs>
 
-        {top > 0 ? <FolderStrip folders={folders} top={top} /> : null}
+        {top > 0 && folders.length > 1 ? (
+          <FolderStrip folders={folders} top={top} />
+        ) : null}
 
-        <Island folders={folders} />
+        {showIsland ? <Island folders={folders} /> : null}
       </View>
     </BottomSpaceProvider>
   );

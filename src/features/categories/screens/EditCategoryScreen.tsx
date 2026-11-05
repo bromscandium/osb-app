@@ -95,10 +95,6 @@ const EditCategoryScreen = () => {
 
       <Confirm
         visible={removing}
-        title={data.name}
-        hint={t('categories.deleteHint')}
-        confirmLabel={t('common.delete')}
-        cancelLabel={t('common.cancel')}
         destructive
         onCancel={() => setRemoving(false)}
         onConfirm={async () => {

@@ -19,11 +19,9 @@ interface Props<T extends string> {
   onChange: (value: T) => void;
   error?: string;
   searchPlaceholder?: string;
-  createLabel?: string;
   fallbackIcon: IconName;
   compact?: boolean;
   bare?: boolean;
-  onCreate?: () => void;
 }
 
 interface TriggerProps<T extends string> {
@@ -123,11 +121,9 @@ export const GridPickerField = <T extends string>({
   onChange,
   error,
   searchPlaceholder,
-  createLabel,
   fallbackIcon,
   compact = false,
   bare = false,
-  onCreate,
 }: Props<T>) => {
   const [open, setOpen] = useState(false);
 
@@ -143,8 +139,6 @@ export const GridPickerField = <T extends string>({
       value={value}
       fallbackIcon={fallbackIcon}
       searchPlaceholder={searchPlaceholder}
-      createLabel={createLabel}
-      onCreate={onCreate}
       onChange={onChange}
       onClose={() => setOpen(false)}
     />

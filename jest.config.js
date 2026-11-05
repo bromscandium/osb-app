@@ -13,8 +13,10 @@ module.exports = {
     '^@op-engineering/op-sqlite$':
       '<rootDir>/tests/components/op-sqlite-mock.ts',
     '^react-native-mmkv$': '<rootDir>/tests/components/mmkv-mock.ts',
+    '^@lodev09/react-native-true-sheet$':
+      '<rootDir>/node_modules/@lodev09/react-native-true-sheet/lib/module/mocks/index.js',
   },
   transformIgnorePatterns: [
-    'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|nativewind|react-native-css-interop|lucide-react-native|@op-engineering/.*)',
+    'node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg|nativewind|react-native-css-interop|lucide-react-native|@op-engineering/.*|@lodev09/.*)',
   ],
 };

@@ -153,14 +153,6 @@ const AccountTypesScreen = () => {
 
       <Confirm
         visible={removing !== null}
-        title={removing?.name ?? ''}
-        hint={
-          (removing?.used ?? 0) > 0
-            ? t('accounts.typeMoveHint')
-            : t('accounts.typeDeleteHint')
-        }
-        confirmLabel={t('common.delete')}
-        cancelLabel={t('common.cancel')}
         destructive
         onCancel={() => setRemoving(null)}
         onConfirm={() => {
