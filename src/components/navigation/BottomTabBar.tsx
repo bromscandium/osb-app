@@ -33,9 +33,9 @@ interface TapTargetProps {
 
 const TapTarget = ({ onTap, children }: TapTargetProps) => {
   const tap = useTapGesture({
-    onDeactivate: (event) => {
+    onActivate: () => {
       'worklet';
-      if (!event.canceled) scheduleOnRN(onTap);
+      scheduleOnRN(onTap);
     },
   });
 
