@@ -18,7 +18,9 @@ const TagsScreen = () => {
   const [query, setQuery] = useState('');
   const settled = useSettled();
 
-  const { data } = useLiveData(() => tagListQuery(), ['tags'], [], settled);
+  const { data } = useLiveData(() => tagListQuery(), ['tags'], [], {
+    enabled: settled,
+  });
 
   const needle = query.trim().toLowerCase();
   const rows = (data ?? []).filter((row) =>

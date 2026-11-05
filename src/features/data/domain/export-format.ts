@@ -112,27 +112,35 @@ export const toCsv = (rows: readonly CsvRow[]): string => {
   return `${lines.join('\n')}\n`;
 };
 
+const quotedStep = (
+  line: string,
+  index: number,
+): { text: string; step: number; closes: boolean } => {
+  const char = line[index] ?? '';
+
+  if (char !== '"') return { text: char, step: 1, closes: false };
+  if (line[index + 1] === '"') return { text: '"', step: 2, closes: false };
+
+  return { text: '', step: 1, closes: true };
+};
+
 export const parseCsvLine = (line: string): string[] => {
   const cells: string[] = [];
   let cell = '';
   let quoted = false;
+  let index = 0;
 
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index];
-
+  while (index < line.length) {
     if (quoted) {
-      if (char === '"') {
-        if (line[index + 1] === '"') {
-          cell += '"';
-          index += 1;
-        } else {
-          quoted = false;
-        }
-      } else {
-        cell += char;
-      }
+      const read = quotedStep(line, index);
+      cell += read.text;
+      quoted = !read.closes;
+      index += read.step;
       continue;
     }
+
+    const char = line[index];
+    index += 1;
 
     if (char === '"') quoted = true;
     else if (char === ',') {

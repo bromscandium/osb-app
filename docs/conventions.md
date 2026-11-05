@@ -13,6 +13,30 @@
 
 ---
 
+## Complexity
+
+ESLint holds every TypeScript function under `src/` and `scripts/` to:
+
+| Rule                           | Limit                                                          |
+| ------------------------------ | -------------------------------------------------------------- |
+| `complexity` (cyclomatic)      | 10                                                             |
+| `sonarjs/cognitive-complexity` | 12                                                             |
+| `max-depth`                    | 3                                                              |
+| `max-params`                   | 4                                                              |
+| `max-nested-callbacks`         | 3 (5 under `tests/`, where `describe` and `it` nest by design) |
+
+Past four arguments, pass an options object. Past the depth or complexity
+limit, extract a named function, return early, or replace a chain of branches
+with a lookup table. Never `eslint-disable` a limit.
+
+Per file, `bun run fta` fails when any file under `src/` scores above the
+FTA cap in `package.json`. **The cap only ever goes down**: lower it when a
+refactor lowers the worst score, never raise it to let a file through.
+
+Per function, `bun run crap` fails at a CRAP score of 30 or more for the logic
+in `src/lib`, `src/store` and `src/features/*/domain`. Bring a score down with
+a test or a split, not an exclusion.
+
 ## Naming
 
 | Thing                 | Convention                               | Example                                |

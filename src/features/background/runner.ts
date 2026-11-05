@@ -40,6 +40,17 @@ const readSeen = async (): Promise<Record<string, BudgetStage>> => {
   }
 };
 
+const noticeFor = (alert: { stage: string; name: string }) => {
+  const over = alert.stage === 'over';
+
+  return {
+    title: i18next.t(over ? 'budgets.overTitle' : 'budgets.nearTitle'),
+    body: i18next.t(over ? 'budgets.overBody' : 'budgets.nearBody', {
+      name: alert.name,
+    }),
+  };
+};
+
 const checkBudgets = async (now: Date): Promise<number> => {
   const prefs = await loadNoticePrefs();
   if (!prefs.budgetNear.system && !prefs.budgetOver.system) return 0;
@@ -53,15 +64,13 @@ const checkBudgets = async (now: Date): Promise<number> => {
   const baseCurrency = useFormattingStore.getState().baseCurrency;
   const table = useRatesStore.getState().table;
 
-  const states = readBudgets(
-    budgets,
-    rows,
-    (budget) =>
+  const states = readBudgets(budgets, rows, {
+    names: (budget) =>
       categoryLabel(budget.categoryId, budget.categoryName ?? '', i18next.t),
     baseCurrency,
-    (currency) => rateBetween(currency, baseCurrency, table),
-    now,
-  );
+    rateTo: (currency) => rateBetween(currency, baseCurrency, table),
+    today: now,
+  });
 
   let alerted = 0;
 
@@ -69,18 +78,7 @@ const checkBudgets = async (now: Date): Promise<number> => {
     const kind = alert.stage === 'over' ? 'budgetOver' : 'budgetNear';
     if (!prefs[kind].system) continue;
 
-    const sent = await presentNotice(
-      {
-        title: i18next.t(
-          alert.stage === 'over' ? 'budgets.overTitle' : 'budgets.nearTitle',
-        ),
-        body: i18next.t(
-          alert.stage === 'over' ? 'budgets.overBody' : 'budgets.nearBody',
-          { name: alert.name },
-        ),
-      },
-      channelFor(kind),
-    );
+    const sent = await presentNotice(noticeFor(alert), channelFor(kind));
 
     if (sent) alerted += 1;
   }

@@ -109,6 +109,12 @@ export const getBiometricSupport = async (): Promise<BiometricSupport> => {
   return { available, enrolled };
 };
 
+const secretKindOf = (kind: string | null): SecretKind | null =>
+  kind === 'pin' || kind === 'password' ? kind : null;
+
+const storedLength = (length: string | null): number | null =>
+  Number.isFinite(Number(length)) && length ? Number(length) : null;
+
 export const getLockSettings = async (): Promise<LockSettings> => {
   const [
     lockEnabled,
@@ -138,8 +144,8 @@ export const getLockSettings = async (): Promise<LockSettings> => {
     biometricsEnabled,
     widgetLock,
     hasSecret,
-    kind: kind === 'pin' || kind === 'password' ? kind : null,
-    length: Number.isFinite(Number(length)) && length ? Number(length) : null,
+    kind: secretKindOf(kind),
+    length: storedLength(length),
     screenshots,
     screenshotsAllowed: capturesAllowed(screenshots, lockEnabled && hasSecret),
     lockAfter: asLockDelay(lockAfter),

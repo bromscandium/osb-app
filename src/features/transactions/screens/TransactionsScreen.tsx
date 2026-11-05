@@ -66,6 +66,22 @@ const DraftFilter = ({ drafts, statuses, onStatuses }: DraftFilterProps) => (
   </View>
 );
 
+const NoTransactions = ({ searching }: { searching: boolean }) => {
+  const { t } = useTranslation();
+
+  return (
+    <EmptyState
+      icon="Receipt"
+      title={searching ? t('transactions.noMatches') : t('transactions.empty')}
+      hint={
+        searching
+          ? t('transactions.noMatchesHint')
+          : t('transactions.emptyHint')
+      }
+    />
+  );
+};
+
 const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -243,17 +259,7 @@ const TransactionsScreen = () => {
           <Loader />
         </View>
       ) : sections.length === 0 ? (
-        <EmptyState
-          icon="Receipt"
-          title={
-            searching ? t('transactions.noMatches') : t('transactions.empty')
-          }
-          hint={
-            searching
-              ? t('transactions.noMatchesHint')
-              : t('transactions.emptyHint')
-          }
-        />
+        <NoTransactions searching={searching} />
       ) : (
         <ScreenSectionList
           sections={sections}

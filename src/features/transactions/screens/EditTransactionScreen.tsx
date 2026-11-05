@@ -101,8 +101,7 @@ const useEditedRows = (id: string) => {
     () => transactionQuery(id),
     ['transactions'],
     [id],
-    true,
-    heldRow(id),
+    { seed: heldRow(id) },
   );
   const { data: lines } = useLiveData(
     () => itemsForQuery([id]),
@@ -117,7 +116,7 @@ const useEditedRows = (id: string) => {
     () => splitGroupQuery(groupId ?? ''),
     ['transactions'],
     [groupId],
-    groupId !== null,
+    { enabled: groupId !== null },
   );
 
   const loading = stillLoading([rows, lines], groupId, siblings);
@@ -278,8 +277,7 @@ const EditTransactionScreen = () => {
         initial={editInitial(
           data,
           lines,
-          splitting,
-          groupTotalOf(held),
+          { split: splitting, groupTotal: groupTotalOf(held) },
           charged,
         )}
         tagIds={tagIds ?? []}
@@ -326,37 +324,34 @@ const EditTransactionScreen = () => {
           }));
 
           if (groupId)
-            await replaceSplitTransaction(
-              groupId,
+            await replaceSplitTransaction(groupId, {
               values,
               itemsLine,
-              rows,
-              useRatesStore.getState().table,
+              parts: rows,
+              table: useRatesStore.getState().table,
               baseCurrency,
               status,
-            );
+            });
           else
-            await splitIntoGroup(
-              data.id,
+            await splitIntoGroup(data.id, {
               values,
               itemsLine,
-              rows,
-              useRatesStore.getState().table,
+              parts: rows,
+              table: useRatesStore.getState().table,
               baseCurrency,
               status,
-            );
+            });
 
           await watchBudgets();
         }}
         onSubmit={async (values, itemsLine, status) => {
-          await updateTransaction(
-            data.id,
+          await updateTransaction(data.id, {
             values,
             itemsLine,
-            useRatesStore.getState().table,
+            table: useRatesStore.getState().table,
             baseCurrency,
             status,
-          );
+          });
           await watchBudgets();
           await setTransactionTags(data.id, tagIds ?? []);
         }}

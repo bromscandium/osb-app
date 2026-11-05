@@ -14,6 +14,9 @@ SQLite, no backend.
   `bun run test:components` renders components under Jest, `bun run test:all`
   runs both. End-to-end is Maestro against a device; see `tests/e2e/README.md`.
 - **Dead code:** `bun run deadcode` (`bun run knip:deps` for dependencies only)
+- **Complexity:** `bun run fta` (fails above the FTA cap), `bun run fta:report`
+  (the 15 worst files)
+- **CRAP:** `bun run coverage` then `bun run crap`
 - **Dependency audit:** `bun run audit`
 - **Mutation tests:** `bun run test:mutation` (about seven minutes; weekly in CI)
 - **Format:** `bun run format`
@@ -85,6 +88,10 @@ TanStack Form + zod, zustand, lucide-react-native, i18next.
   to components.
 - **Providers are open for extension.** Adding a bank means adding a file that
   implements `AccountProvider` — never editing the ones that exist.
+- **Complexity has limits.** Cyclomatic ≤ 10, cognitive ≤ 12, nesting depth ≤ 3,
+  parameters ≤ 4 per function. The FTA cap in `package.json` only ever goes
+  down. CRAP stays under 30 for the logic in `src/lib`, `src/store` and
+  feature `domain/` code. Split a function rather than disabling a rule.
 
 ## Documentation
 

@@ -2,9 +2,11 @@ import { describe, expect, it } from 'bun:test';
 
 import {
   entrySystem,
+  missingIn,
   readEntryReply,
   stripFence,
   type EntryContext,
+  type EntryReply,
 } from '@/features/ai/domain/entry';
 
 const context: EntryContext = {
@@ -252,5 +254,67 @@ describe('the item a transaction is called', () => {
 
     expect(reply?.payee).toBe('Silpo');
     expect(reply?.note).toBe('with a friend');
+  });
+});
+
+describe('missingIn', () => {
+  const reply = (patch: Partial<EntryReply> = {}): EntryReply => ({
+    type: 'expense',
+    amount: 100,
+    currency: 'UAH',
+    payee: null,
+    note: null,
+    occurredAt: '2026-08-14T09:00:00.000Z',
+    categoryId: 'cat-food',
+    accountId: 'acc-1',
+    counterAccountId: null,
+    rate: null,
+    received: null,
+    parts: [],
+    ...patch,
+  });
+
+  const part = (accountId: string | null) => ({
+    amount: 50,
+    income: false,
+    categoryId: 'cat-food',
+    accountId,
+    note: null,
+  });
+
+  it('asks for nothing when an expense is complete', () => {
+    expect(missingIn(reply())).toEqual([]);
+  });
+
+  it('asks for the account and the category an expense lacks', () => {
+    expect(missingIn(reply({ accountId: null, categoryId: null }))).toEqual([
+      'transactions.account',
+      'transactions.category',
+    ]);
+  });
+
+  it('asks a transfer for its other account and never for a category', () => {
+    expect(missingIn(reply({ type: 'transfer', categoryId: null }))).toEqual([
+      'transactions.counterAccount',
+    ]);
+  });
+
+  it('takes the accounts from the parts when every part holds one', () => {
+    expect(
+      missingIn(
+        reply({ accountId: null, categoryId: null, parts: [part('acc-1')] }),
+      ),
+    ).toEqual([]);
+  });
+
+  it('still asks for the account when a part holds none', () => {
+    expect(
+      missingIn(
+        reply({
+          accountId: null,
+          parts: [part('acc-1'), part(null)],
+        }),
+      ),
+    ).toEqual(['transactions.account']);
   });
 });

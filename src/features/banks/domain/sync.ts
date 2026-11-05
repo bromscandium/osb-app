@@ -149,11 +149,13 @@ export const syncConnection = async (
 
   const outcome = await asOneChange(() =>
     recordExternal(
-      settings.connectionId,
+      {
+        connectionId: settings.connectionId,
+        table: settings.table,
+        baseCurrency: settings.baseCurrency,
+        writeAs: settings.writeAs,
+      },
       [...collected.values()],
-      settings.table,
-      settings.baseCurrency,
-      settings.writeAs,
     ),
   );
 

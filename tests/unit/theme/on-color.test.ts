@@ -12,12 +12,12 @@ describe('the colour drawn on a filled swatch', () => {
   it('is a token in every scheme', () => {
     for (const scheme of ['light', 'dark'] as const) {
       expect(
-        buildPalette(
+        buildPalette({
           scheme,
-          accentNames[0],
-          saturationLevels[0],
-          colorVisionModes[0],
-        ).onColor,
+          accent: accentNames[0],
+          saturation: saturationLevels[0],
+          colorVision: colorVisionModes[0],
+        }).onColor,
       ).toMatch(/^#[0-9A-F]{6}$/i);
     }
   });

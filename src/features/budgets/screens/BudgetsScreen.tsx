@@ -58,15 +58,13 @@ const BudgetsScreen = () => {
   const rows = useMemo(() => {
     const list = budgets ?? [];
     const readings = new Map(
-      readBudgets(
-        list,
-        transactions ?? [],
-        (budget) =>
+      readBudgets(list, transactions ?? [], {
+        names: (budget) =>
           categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
         baseCurrency,
-        (currency) => rateBetween(currency, baseCurrency, table),
-        new Date(),
-      ).map((reading) => [reading.id, reading]),
+        rateTo: (currency) => rateBetween(currency, baseCurrency, table),
+        today: new Date(),
+      }).map((reading) => [reading.id, reading]),
     );
 
     return list.map((budget) => {

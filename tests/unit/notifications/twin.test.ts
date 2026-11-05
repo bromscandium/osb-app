@@ -104,19 +104,28 @@ describe('which account a notice belongs to', () => {
 
   it('picks the account whose currency the bank named', () => {
     expect(
-      accountFor(links, 'com.revolut.revolut', null, 'UAH', accounts),
+      accountFor(links, 'com.revolut.revolut', null, {
+        currency: 'UAH',
+        accounts,
+      }),
     ).toBe('uah');
   });
 
   it('lets the card win over the currency of another account', () => {
     expect(
-      accountFor(links, 'com.revolut.revolut', '5*00', 'USD', accounts),
+      accountFor(links, 'com.revolut.revolut', '5*00', {
+        currency: 'USD',
+        accounts,
+      }),
     ).toBe('usd');
   });
 
   it('refuses to guess when no linked account holds that currency', () => {
     expect(
-      accountFor(links, 'com.revolut.revolut', null, 'PLN', accounts),
+      accountFor(links, 'com.revolut.revolut', null, {
+        currency: 'PLN',
+        accounts,
+      }),
     ).toBeNull();
   });
 
@@ -125,9 +134,12 @@ describe('which account a notice belongs to', () => {
       { packageName: 'com.revolut.revolut', card: null, accountId: 'eur' },
     ];
 
-    expect(accountFor(one, 'com.revolut.revolut', null, 'CZK', accounts)).toBe(
-      'eur',
-    );
+    expect(
+      accountFor(one, 'com.revolut.revolut', null, {
+        currency: 'CZK',
+        accounts,
+      }),
+    ).toBe('eur');
   });
 
   it('takes the only link when the currency is unknown', () => {
@@ -138,7 +150,10 @@ describe('which account a notice belongs to', () => {
 
   it('knows nothing about an app nobody linked', () => {
     expect(
-      accountFor(links, 'com.example.bank', null, 'EUR', accounts),
+      accountFor(links, 'com.example.bank', null, {
+        currency: 'EUR',
+        accounts,
+      }),
     ).toBeNull();
   });
 });

@@ -82,17 +82,19 @@ export const useTheme = (): Palette => {
 
   return useMemo(
     () =>
-      buildPalette(
+      buildPalette({
         scheme,
         accent,
         saturation,
         colorVision,
         surfaceMode,
-        customHue,
-        customSaturation,
-        customLightness,
-        chosenColors(moneyColors),
-      ),
+        custom: {
+          hue: customHue,
+          saturation: customSaturation,
+          lightness: customLightness,
+        },
+        chosen: chosenColors(moneyColors),
+      }),
     [
       scheme,
       accent,

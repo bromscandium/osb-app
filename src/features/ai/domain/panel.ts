@@ -173,12 +173,16 @@ export const draftFaceOf = (
   };
 };
 
+interface PartLookup {
+  categories: readonly PanelCategory[];
+  accounts: readonly PanelAccount[];
+  rateTo: (from: string, to: string) => number;
+}
+
 export const partFaceOf = (
   part: EntryPart,
   currency: string,
-  categories: readonly PanelCategory[],
-  accounts: readonly PanelAccount[],
-  rateTo: (from: string, to: string) => number,
+  { categories, accounts, rateTo }: PartLookup,
 ) => {
   const category = categories.find((row) => row.id === part.categoryId);
   const account = accounts.find((row) => row.id === part.accountId);

@@ -128,6 +128,23 @@ export const reloadAfterRestore = (): boolean => {
   return true;
 };
 
+const deleteSpareLedgers = (directory: Directory): void => {
+  for (const name of [STAGED, PREVIOUS]) {
+    for (const file of databaseFiles(directory, name)) {
+      if (file.exists) file.delete();
+    }
+  }
+};
+
+const deleteCachedCopies = (): void => {
+  const cache = new Directory(Paths.cache);
+  if (!cache.exists) return;
+
+  for (const entry of cache.list()) {
+    if (entry instanceof File && entry.name.startsWith('osb-')) entry.delete();
+  }
+};
+
 export const eraseEverything = async (): Promise<void> => {
   const directory = sqliteDirectory();
 
@@ -140,20 +157,8 @@ export const eraseEverything = async (): Promise<void> => {
   ledgerHandle().executeSync('PRAGMA foreign_keys = ON;');
   ledgerHandle().executeSync('VACUUM;');
 
-  for (const name of [STAGED, PREVIOUS]) {
-    for (const file of databaseFiles(directory, name)) {
-      if (file.exists) file.delete();
-    }
-  }
-
-  const cache = new Directory(Paths.cache);
-  if (cache.exists) {
-    for (const entry of cache.list()) {
-      if (entry instanceof File && entry.name.startsWith('osb-')) {
-        entry.delete();
-      }
-    }
-  }
+  deleteSpareLedgers(directory);
+  deleteCachedCopies();
 
   for (const entry of backupDirectory().list()) entry.delete();
 

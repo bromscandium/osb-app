@@ -53,21 +53,27 @@ export const allowedByDefault = (): NoticePrefs =>
     noticeKinds.map((kind) => [kind, { system: true, inApp: true }]),
   ) as NoticePrefs;
 
+type StoredPrefs = Partial<
+  Record<NoticeKind, Partial<Record<NoticeChannel, boolean>>>
+>;
+
+const overlay = (prefs: NoticePrefs, parsed: StoredPrefs): void => {
+  for (const kind of noticeKinds) {
+    for (const channel of noticeChannels) {
+      const value = parsed[kind]?.[channel];
+      if (typeof value === 'boolean') prefs[kind][channel] = value;
+    }
+  }
+};
+
 export const readPrefs = (stored: string | null): NoticePrefs => {
   const prefs = allowedByDefault();
   if (!stored) return prefs;
 
   try {
-    const parsed = JSON.parse(stored) as Partial<
-      Record<NoticeKind, Partial<Record<NoticeChannel, boolean>>>
-    >;
+    const parsed = JSON.parse(stored) as StoredPrefs;
 
-    for (const kind of noticeKinds) {
-      for (const channel of noticeChannels) {
-        const value = parsed[kind]?.[channel];
-        if (typeof value === 'boolean') prefs[kind][channel] = value;
-      }
-    }
+    overlay(prefs, parsed);
   } catch {
     return prefs;
   }

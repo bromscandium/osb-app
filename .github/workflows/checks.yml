@@ -68,12 +68,31 @@ jobs:
           curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz | tar xz gitleaks
           ./gitleaks git --redact --verbose .
 
+  complexity:
+    name: Complexity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: bun run fta
+
+  crap:
+    name: CRAP
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: bun run coverage
+      - run: bun run crap
+
   code-quality:
     name: Code quality
-    needs: [types, lint, format, dead-code, audit, secrets]
+    needs: [types, lint, format, dead-code, audit, secrets, complexity, crap]
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Types, lint, format, dead code, audit and secrets all passed."
+      - run: echo "Types, lint, format, dead code, audit, secrets, complexity and CRAP all passed."
 
   component-tests:
     name: Component tests

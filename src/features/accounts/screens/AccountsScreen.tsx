@@ -48,7 +48,7 @@ const AccountsScreen = () => {
     () => accountListQuery(),
     ['accounts', 'account_types', 'transactions'],
     [],
-    settled,
+    { enabled: settled },
   );
 
   const rows = useMemo(

@@ -206,20 +206,20 @@ const NewTransactionScreen = () => {
         }
         initial={formFromPrefill(prefill, baseCurrency, defaultOccurredAt)}
         onSubmitSplit={async (values, itemsLine, parts, status) => {
-          const groupId = await createSplitTransaction(
+          const groupId = await createSplitTransaction({
             values,
             itemsLine,
-            parts.map((part) => ({
+            parts: parts.map((part) => ({
               categoryId: part.categoryId,
               accountId: part.accountId,
               amount: partAmount(part),
               note: part.note,
               income: part.income,
             })),
-            useRatesStore.getState().table,
+            table: useRatesStore.getState().table,
             baseCurrency,
             status,
-          );
+          });
 
           const [first] = await splitGroupQuery(groupId);
           if (first) await keepWaiting(first.id);
@@ -230,13 +230,13 @@ const NewTransactionScreen = () => {
         tagIds={tagIds}
         onTagsChange={setTagIds}
         onSubmit={async (values, itemsLine, status) => {
-          const id = await createTransaction(
+          const id = await createTransaction({
             values,
             itemsLine,
-            useRatesStore.getState().table,
+            table: useRatesStore.getState().table,
             baseCurrency,
             status,
-          );
+          });
           await setTransactionTags(id, tagIds);
           await keepWaiting(id);
           await watchBudgets();

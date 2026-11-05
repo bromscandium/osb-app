@@ -102,7 +102,7 @@ const DraftBlock = ({
         <DraftParts
           parts={draft.parts}
           faces={draft.parts.map((part) =>
-            partFaceOf(part, draft.currency, categories, accounts, rateTo),
+            partFaceOf(part, draft.currency, { categories, accounts, rateTo }),
           )}
           total={draft.amount}
           currency={draft.currency}

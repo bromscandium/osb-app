@@ -343,14 +343,24 @@ export const transactionQuery = (id: string) =>
     .where(eq(transactions.id, id))
     .limit(1);
 
-export const createTransaction = async (
-  values: TransactionValues,
-  itemsLine: string | null,
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus = 'accepted',
-  source: TransactionSource = 'manual',
-): Promise<string> =>
+type TransactionWrite = {
+  values: TransactionValues;
+  itemsLine: string | null;
+  table: RateTable | null;
+  baseCurrency: string;
+  status?: TransactionStatus;
+};
+
+type SplitWrite = TransactionWrite & { parts: readonly SplitRow[] };
+
+export const createTransaction = async ({
+  values,
+  itemsLine,
+  table,
+  baseCurrency,
+  status = 'accepted',
+  source = 'manual',
+}: TransactionWrite & { source?: TransactionSource }): Promise<string> =>
   inOneCommit(async () => {
     const id = newId();
 
@@ -582,12 +592,14 @@ const splitRow = (
 };
 
 const writeSplit = async (
-  values: TransactionValues,
-  itemsLine: string | null,
-  parts: readonly SplitRow[],
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus,
+  {
+    values,
+    itemsLine,
+    parts,
+    table,
+    baseCurrency,
+    status = 'accepted',
+  }: SplitWrite,
   group?: string,
   kept: Provenance = MANUAL,
 ): Promise<string> => {
@@ -619,17 +631,8 @@ const writeSplit = async (
   return splitGroupId;
 };
 
-export const createSplitTransaction = (
-  values: TransactionValues,
-  itemsLine: string | null,
-  parts: readonly SplitRow[],
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus = 'accepted',
-): Promise<string> =>
-  inOneCommit(() =>
-    writeSplit(values, itemsLine, parts, table, baseCurrency, status),
-  );
+export const createSplitTransaction = (write: SplitWrite): Promise<string> =>
+  inOneCommit(() => writeSplit(write));
 
 export const splitGroupQuery = (groupId: string) =>
   db
@@ -657,12 +660,7 @@ export const splitGroupQuery = (groupId: string) =>
 
 export const replaceSplitTransaction = async (
   groupId: string,
-  values: TransactionValues,
-  itemsLine: string | null,
-  parts: readonly SplitRow[],
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus = 'accepted',
+  write: SplitWrite,
 ): Promise<string> =>
   inOneCommit(async () => {
     const inGroup = eq(transactions.splitGroupId, groupId);
@@ -670,26 +668,12 @@ export const replaceSplitTransaction = async (
 
     await db.delete(transactions).where(inGroup);
 
-    return writeSplit(
-      values,
-      itemsLine,
-      parts,
-      table,
-      baseCurrency,
-      status,
-      groupId,
-      kept,
-    );
+    return writeSplit(write, groupId, kept);
   });
 
 export const splitIntoGroup = async (
   id: string,
-  values: TransactionValues,
-  itemsLine: string | null,
-  parts: readonly SplitRow[],
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus = 'accepted',
+  write: SplitWrite,
 ): Promise<string> =>
   inOneCommit(async () => {
     const original = eq(transactions.id, id);
@@ -697,25 +681,18 @@ export const splitIntoGroup = async (
 
     await db.delete(transactions).where(original);
 
-    return writeSplit(
-      values,
-      itemsLine,
-      parts,
-      table,
-      baseCurrency,
-      status,
-      undefined,
-      kept,
-    );
+    return writeSplit(write, undefined, kept);
   });
 
 export const updateTransaction = async (
   id: string,
-  values: TransactionValues,
-  itemsLine: string | null,
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus = 'accepted',
+  {
+    values,
+    itemsLine,
+    table,
+    baseCurrency,
+    status = 'accepted',
+  }: TransactionWrite,
 ): Promise<void> =>
   inOneCommit(async () => {
     await db

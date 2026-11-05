@@ -182,14 +182,13 @@ describe('duplicating a transaction', () => {
   });
 
   it('copies a split as a new group of every part', async () => {
-    const group = await splitIntoGroup(
-      await synced('mono-2'),
-      values(),
-      null,
-      halves,
-      null,
-      'UAH',
-    );
+    const group = await splitIntoGroup(await synced('mono-2'), {
+      values: values(),
+      itemsLine: null,
+      parts: halves,
+      table: null,
+      baseCurrency: 'UAH',
+    });
     const [part] = await groupOf(group);
 
     const copy = await duplicateTransaction(part?.id ?? '');
@@ -205,15 +204,14 @@ describe('duplicating a transaction', () => {
 
 describe('splitting a synced transaction', () => {
   it('keeps the bank id, the tags and the chosen status', async () => {
-    const group = await splitIntoGroup(
-      await synced('mono-3'),
-      values(),
-      null,
-      halves,
-      null,
-      'UAH',
-      'draft',
-    );
+    const group = await splitIntoGroup(await synced('mono-3'), {
+      values: values(),
+      itemsLine: null,
+      parts: halves,
+      table: null,
+      baseCurrency: 'UAH',
+      status: 'draft',
+    });
 
     const parts = await groupOf(group);
     const banked = parts.filter((row) => row.externalId === 'mono-3');
@@ -227,16 +225,21 @@ describe('splitting a synced transaction', () => {
   });
 
   it('keeps them again when the split is edited', async () => {
-    const group = await splitIntoGroup(
-      await synced('mono-4'),
-      values(),
-      null,
-      halves,
-      null,
-      'UAH',
-    );
+    const group = await splitIntoGroup(await synced('mono-4'), {
+      values: values(),
+      itemsLine: null,
+      parts: halves,
+      table: null,
+      baseCurrency: 'UAH',
+    });
 
-    await replaceSplitTransaction(group, values(), null, halves, null, 'UAH');
+    await replaceSplitTransaction(group, {
+      values: values(),
+      itemsLine: null,
+      parts: halves,
+      table: null,
+      baseCurrency: 'UAH',
+    });
 
     const parts = await groupOf(group);
 
@@ -245,14 +248,13 @@ describe('splitting a synced transaction', () => {
   });
 
   it('stops a later sync writing the same bank row twice', async () => {
-    await splitIntoGroup(
-      await synced('mono-5'),
-      values(),
-      null,
-      halves,
-      null,
-      'UAH',
-    );
+    await splitIntoGroup(await synced('mono-5'), {
+      values: values(),
+      itemsLine: null,
+      parts: halves,
+      table: null,
+      baseCurrency: 'UAH',
+    });
 
     const again = await db
       .insert(schema.transactions)

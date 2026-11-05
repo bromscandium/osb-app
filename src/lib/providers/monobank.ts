@@ -170,11 +170,11 @@ const detailExtras = (
   };
 };
 
+type StatementKeys = { id: string; seconds: number; charged: number };
+
 const statementTx = (
   entry: MonobankStatementRow,
-  id: string,
-  seconds: number,
-  charged: number,
+  { id, seconds, charged }: StatementKeys,
   account: string,
   accountCurrency: string,
 ): ExternalTx => {
@@ -211,7 +211,9 @@ export const readStatement = (
 
     if (!id || seconds === null || charged === null) return [];
 
-    return [statementTx(entry, id, seconds, charged, account, accountCurrency)];
+    return [
+      statementTx(entry, { id, seconds, charged }, account, accountCurrency),
+    ];
   });
 };
 

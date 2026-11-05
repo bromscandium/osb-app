@@ -4,3 +4,4 @@ bun run format:check
 bun run test
 bun run test:components
 bun run deadcode
+bun run fta

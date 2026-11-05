@@ -25,7 +25,7 @@ const ItemsScreen = () => {
     () => itemPageQuery(query, shown + 1),
     ['items', 'transaction_items', 'transactions', 'categories', 'accounts'],
     [query, shown],
-    settled,
+    { enabled: settled },
   );
 
   const held = data ?? [];

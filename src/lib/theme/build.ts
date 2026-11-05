@@ -30,15 +30,24 @@ export const customAccentPair = (
   };
 };
 
+interface CustomAccent {
+  hue?: number;
+  saturation?: number;
+  lightness?: number;
+}
+
 export const accentPairFor = (
   accent: AccentName,
   scheme: ResolvedScheme,
-  customHue = DEFAULT_CUSTOM_HUE,
-  customSaturation?: number,
-  customLightness?: number,
+  custom: CustomAccent = {},
 ): AccentPair =>
   accent === 'custom'
-    ? customAccentPair(customHue, scheme, customSaturation, customLightness)
+    ? customAccentPair(
+        custom.hue ?? DEFAULT_CUSTOM_HUE,
+        scheme,
+        custom.saturation,
+        custom.lightness,
+      )
     : ACCENTS[accent][scheme];
 
 export interface Palette {
@@ -159,25 +168,27 @@ const surfacesFor = (
   };
 };
 
-export const buildPalette = (
-  scheme: ResolvedScheme,
-  accent: AccentName,
-  saturation: SaturationLevel,
-  colorVision: ColorVisionMode,
-  surfaceMode: SurfaceMode = 'tinted',
-  customHue = DEFAULT_CUSTOM_HUE,
-  customSaturation?: number,
-  customLightness?: number,
-  chosen: Partial<Record<'income' | 'expense' | 'transfer', string>> = {},
-): Palette => {
+interface PaletteOptions {
+  scheme: ResolvedScheme;
+  accent: AccentName;
+  saturation: SaturationLevel;
+  colorVision: ColorVisionMode;
+  surfaceMode?: SurfaceMode;
+  custom?: CustomAccent;
+  chosen?: Partial<Record<'income' | 'expense' | 'transfer', string>>;
+}
+
+export const buildPalette = ({
+  scheme,
+  accent,
+  saturation,
+  colorVision,
+  surfaceMode = 'tinted',
+  custom = {},
+  chosen = {},
+}: PaletteOptions): Palette => {
   const factor = SATURATION_FACTOR[saturation];
-  const accentPair = accentPairFor(
-    accent,
-    scheme,
-    customHue,
-    customSaturation,
-    customLightness,
-  );
+  const accentPair = accentPairFor(accent, scheme, custom);
   const triad = SEMANTIC_TRIADS[colorVision][scheme];
   const hue = hexToHsl(accentPair.accent).h;
 
