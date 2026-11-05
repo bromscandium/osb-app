@@ -35,7 +35,7 @@ export const flushLog = (): void => {
 
     const target = new File(logDirectory(), CURRENT);
     if (!target.exists) target.create();
-    target.write(text, { append: true });
+    target.writeSync(text, { append: true });
   } catch {
     return;
   }

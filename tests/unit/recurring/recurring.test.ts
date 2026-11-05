@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test';
 import {
   advance,
   dueRuns,
+  followingRun,
   nextRunAfter,
   type Schedule,
 } from '@/features/recurring/domain/schedule';
@@ -105,5 +106,38 @@ describe('nextRunAfter', () => {
     );
 
     expect(next).toBeNull();
+  });
+});
+
+describe('the run after the next one', () => {
+  it('moves a future run on by one step, rather than leaving it in place', () => {
+    const future = schedule({ nextRunAt: '2099-03-15T09:00:00.000Z' });
+    const next = followingRun(future);
+
+    expect(next?.getTime()).toBe(
+      advance(new Date('2099-03-15T09:00:00.000Z'), 'monthly', 1).getTime(),
+    );
+    expect(next?.getTime()).not.toBe(
+      nextRunAfter(future, new Date('2026-01-01T00:00:00.000Z'))?.getTime(),
+    );
+  });
+
+  it('moves an overdue run on by exactly one step, not to the present', () => {
+    const late = schedule({ nextRunAt: '2026-01-15T09:00:00.000Z' });
+
+    expect(followingRun(late)?.toISOString()).toBe(
+      advance(new Date('2026-01-15T09:00:00.000Z'), 'monthly', 1).toISOString(),
+    );
+  });
+
+  it('finishes the schedule when the step passes its end', () => {
+    expect(
+      followingRun(
+        schedule({
+          nextRunAt: '2026-01-15T09:00:00.000Z',
+          endsOn: '2026-02-01T00:00:00.000Z',
+        }),
+      ),
+    ).toBeNull();
   });
 });

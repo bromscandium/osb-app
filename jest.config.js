@@ -1,10 +1,12 @@
 module.exports = {
   preset: 'jest-expo',
-  resolver: 'react-native-worklets/jest/resolver',
+  resolver: 'react-native-reanimated/jest/resolver',
   roots: ['<rootDir>/tests/components'],
   setupFilesAfterEnv: ['<rootDir>/tests/components/setup.ts'],
   testMatch: ['<rootDir>/tests/components/**/*.test.tsx'],
   moduleNameMapper: {
+    '^react-native/(react-private-interface|setup-env)$':
+      '<rootDir>/node_modules/react-native/src/$1.js',
     '^@/(.*)$': '<rootDir>/src/$1',
     '^lucide-react-native/icons/(.*)$':
       '<rootDir>/node_modules/lucide-react-native/dist/cjs/icons/$1.js',

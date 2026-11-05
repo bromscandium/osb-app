@@ -1,3 +1,5 @@
+import { localDay } from './day';
+
 const ZONELESS_DATETIME =
   /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?$/;
 
@@ -61,4 +63,4 @@ export const normaliseToIso = (input: string): string | null => {
   return parsed ? toIsoUtc(parsed) : null;
 };
 
-export const todayIso = (): string => nowIso().slice(0, 10);
+export const todayIso = (now: Date = new Date()): string => localDay(now);

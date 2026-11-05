@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { Icon } from '@/components/icons/Icon';
@@ -43,19 +43,16 @@ export const SideRail = <T extends string>({
     [options, value, onChange],
   );
 
-  const slide = useMemo(
-    () =>
-      Gesture.Pan()
-        .activeOffsetY([-SWIPE / 2, SWIPE / 2])
-        .failOffsetX([-SWIPE / 2, SWIPE / 2])
-        .onEnd((event) => {
-          'worklet';
-          if (Math.abs(event.translationY) < SWIPE) return;
+  const slide = usePanGesture({
+    activeOffsetY: [-SWIPE / 2, SWIPE / 2],
+    failOffsetX: [-SWIPE / 2, SWIPE / 2],
+    onDeactivate: (event) => {
+      'worklet';
+      if (Math.abs(event.translationY) < SWIPE) return;
 
-          scheduleOnRN(step, event.translationY < 0 ? 1 : -1);
-        }),
-    [step],
-  );
+      scheduleOnRN(step, event.translationY < 0 ? 1 : -1);
+    },
+  });
 
   return (
     <GestureDetector gesture={slide}>

@@ -23,7 +23,7 @@ import { normaliseToIso } from '@/lib/time';
 import { inAccountCurrency } from '@/features/transactions/domain/account-amount';
 import { importedAmount } from './fydb-amounts';
 import { isImportable } from './fydb-rows';
-import { fydbBaseCurrency } from './fydb-base-currency';
+import { readFydbBaseCurrency } from './fydb-base-currency';
 import {
   DATABASE_DIRECTORY,
   IMPORT_FILE,
@@ -637,23 +637,6 @@ const importTagLinks = async (
   }
 };
 
-const readBaseCurrency = (ctx: Context): void => {
-  const [declared] = ctx.query<{ defaultSettings: string | null }>(
-    'SELECT defaultSettings FROM SETTINGSTABLE WHERE settingsTableID = 1',
-  );
-
-  const tallies = ctx.query<{ code: string | null; total: number }>(
-    `SELECT accountCurrency AS code, count(*) AS total
-       FROM ACCOUNTSTABLE
-       WHERE accountCurrency IS NOT NULL
-       GROUP BY accountCurrency
-       ORDER BY total DESC`,
-  );
-
-  const base = fydbBaseCurrency(declared?.defaultSettings ?? null, tallies);
-  if (base) ctx.summary.baseCurrency = base;
-};
-
 export const importBluecoins = async (
   fallbackCurrency: string,
   plan: ImportPlan,
@@ -662,10 +645,15 @@ export const importBluecoins = async (
   const summary = emptySummary();
 
   try {
+    const query: Query = <T extends Row>(sql: string): T[] =>
+      source.getAllSync<T>(sql);
+    const fileBase = readFydbBaseCurrency(query);
+    if (fileBase) summary.baseCurrency = fileBase;
+
     const ctx: Context = {
-      query: <T extends Row>(sql: string): T[] => source.getAllSync<T>(sql),
+      query,
       plan,
-      fallbackCurrency,
+      fallbackCurrency: fileBase ?? fallbackCurrency,
       summary,
     };
 
@@ -674,7 +662,6 @@ export const importBluecoins = async (
     const lookups = await importLookups(ctx);
     const transactionIds = await importTransactions(ctx, found, lookups);
     await importTagLinks(ctx, lookups.tagIds, transactionIds);
-    readBaseCurrency(ctx);
   } catch (failure) {
     log.error('bluecoins.failed', { error: errorName(failure) });
     throw failure;

@@ -97,7 +97,7 @@ export const createBackup = async (
     if (password === null) {
       const file = new File(folder, name);
       file.create({ overwrite: true });
-      file.write(bytes);
+      file.writeSync(bytes);
       return;
     }
 
@@ -105,7 +105,7 @@ export const createBackup = async (
     const file = new File(folder, sealedName(name));
 
     file.create({ overwrite: true });
-    file.write(sealed);
+    file.writeSync(sealed);
   };
 
   try {
@@ -157,7 +157,7 @@ export const ledgerOf = async (
   const opened = openedLedger();
   if (opened.exists) opened.delete();
   opened.create();
-  opened.write(bytes);
+  opened.writeSync(bytes);
 
   return opened;
 };

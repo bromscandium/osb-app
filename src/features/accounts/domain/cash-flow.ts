@@ -1,15 +1,18 @@
 import { microsFromRaw, type Micros } from '@/lib/money';
+import { baseAmount, feeInBase } from '@/lib/money/base-amount';
 import type { TransactionType } from '@/lib/db';
 
 export interface FlowRow {
   type: TransactionType;
   amount: number;
+  currency: string;
   fxRate: number;
   accountTypeId: string | null;
   accountSpendable: boolean | null;
   counterAccountTypeId: string | null;
   counterAccountSpendable: boolean | null;
   fee?: number | null;
+  feeCurrency?: string | null;
   feeFxRate?: number | null;
 }
 
@@ -31,25 +34,21 @@ const inWallet = (
   spendable: ReadonlySet<string>,
 ): boolean => own ?? (typeId !== null && spendable.has(typeId));
 
-const feeOut = (row: FlowRow, from: boolean): number =>
-  from && row.fee != null ? Math.abs(row.fee * (row.feeFxRate ?? 1)) : 0;
+const feeOut = (row: FlowRow, from: boolean, base: string): number =>
+  from ? Number(feeInBase(row, base)) : 0;
 
 const transferFlow = (
-  row: FlowRow,
+  moved: number,
   from: boolean,
   to: boolean,
 ): readonly [number, number] => {
   if (from === to) return [0, 0];
 
-  const moved = Math.abs(row.amount * row.fxRate);
-
-  return from ? [0, moved] : [moved, 0];
+  return from ? [0, Math.abs(moved)] : [Math.abs(moved), 0];
 };
 
-const ownFlow = (row: FlowRow, from: boolean): readonly [number, number] => {
+const ownFlow = (moved: number, from: boolean): readonly [number, number] => {
   if (!from) return [0, 0];
-
-  const moved = row.amount * row.fxRate;
 
   return moved < 0 ? [0, Math.abs(moved)] : [moved, 0];
 };
@@ -57,6 +56,7 @@ const ownFlow = (row: FlowRow, from: boolean): readonly [number, number] => {
 const rowFlow = (
   row: FlowRow,
   spendable: ReadonlySet<string>,
+  base: string,
 ): readonly [number, number] => {
   const from = inWallet(row.accountTypeId, row.accountSpendable, spendable);
   const to = inWallet(
@@ -64,21 +64,25 @@ const rowFlow = (
     row.counterAccountSpendable,
     spendable,
   );
+  const moved = Number(baseAmount(row, base));
   const [incoming, outgoing] =
-    row.type === 'transfer' ? transferFlow(row, from, to) : ownFlow(row, from);
+    row.type === 'transfer'
+      ? transferFlow(moved, from, to)
+      : ownFlow(moved, from);
 
-  return [incoming, outgoing + feeOut(row, from)];
+  return [incoming, outgoing + feeOut(row, from, base)];
 };
 
 export const flowOf = (
   rows: readonly FlowRow[],
   spendable: ReadonlySet<string>,
+  base: string,
 ): Flow => {
   let incoming = 0;
   let outgoing = 0;
 
   for (const row of rows) {
-    const [into, out] = rowFlow(row, spendable);
+    const [into, out] = rowFlow(row, spendable, base);
 
     incoming += into;
     outgoing += out;

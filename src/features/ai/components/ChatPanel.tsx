@@ -3,7 +3,13 @@ import { useLiveData } from '@/hooks/useLiveData';
 import { useIsFocused } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Keyboard, ScrollView, View } from 'react-native';
+import {
+  Animated,
+  Keyboard,
+  ScrollView,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 
 import { useToast } from '@/components/overlays/Toast';
 import { LAYOUT } from '@/config/spacing';
@@ -131,7 +137,7 @@ export const ChatPanel = () => {
   const messages = useChatStore((state) => state.messages);
   const setMessages = useChatStore((state) => state.setMessages);
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
-  const scroller = useRef<ScrollView>(null);
+  const scroller = useRef<ScrollViewInstance>(null);
   const { height: keyboardHeight, room } = useKeyboardLift(12);
   const [menuFade] = useState(() => new Animated.Value(0));
   const prefs = useTransactionPrefs();

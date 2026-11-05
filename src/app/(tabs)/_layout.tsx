@@ -35,19 +35,37 @@ export const unstable_settings = { initialRouteName: 'index' };
 
 interface ChromeProps {
   folders: readonly string[];
-  state: NodeState;
-  navigation: NodeNavigation;
+  state: MaterialTopTabBarProps['state'];
+  navigateToTab: MaterialTopTabBarProps['navigateToTab'];
   position: Position;
   onHeight: (height: number) => void;
 }
 
 const Chrome = ({
   folders,
-  state,
-  navigation,
+  state: tabs,
+  navigateToTab,
   position,
   onHeight,
 }: ChromeProps) => {
+  const state = useMemo<NodeState>(
+    () => ({
+      routeNames: tabs.routes.map((route) => route.name),
+      index: tabs.index,
+    }),
+    [tabs],
+  );
+
+  const navigation = useMemo<NodeNavigation>(
+    () => ({
+      jumpTo: (name) => {
+        const route = tabs.routes.find((each) => each.name === name);
+        if (route) navigateToTab(route.key);
+      },
+    }),
+    [tabs.routes, navigateToTab],
+  );
+
   useNodeBack(state, navigation, folders);
 
   return (

@@ -1,5 +1,5 @@
-import { and, between, gte, inArray, like, lte, or, sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
+import { and, between, gte, inArray, lte, or, sql } from 'drizzle-orm';
+import type { Column, SQL, SQLWrapper } from 'drizzle-orm';
 
 export const oneOf = <T extends string>(
   column: Column,
@@ -10,17 +10,34 @@ export const oneOf = <T extends string>(
 export const words = (query: string): string[] =>
   query
     .toLocaleLowerCase()
-    .normalize('NFKD')
+    .normalize('NFC')
     .trim()
     .split(/\s+/)
     .filter(Boolean);
+
+const caseFolds = (word: string): [string, string][] =>
+  [...new Set(word)]
+    .map((letter): [string, string] => [letter.toLocaleUpperCase(), letter])
+    .filter(
+      ([upper, lower]) =>
+        upper !== lower && [...upper].length === 1 && upper.charCodeAt(0) > 127,
+    );
+
+export const foldedLike = (column: SQLWrapper, word: string): SQL => {
+  const folded = caseFolds(word).reduce<SQL>(
+    (text, [upper, lower]) => sql`replace(${text}, ${upper}, ${lower})`,
+    sql`lower(${column})`,
+  );
+
+  return sql`${folded} like ${`%${word}%`}`;
+};
 
 export const contains = (
   columns: readonly Column[],
   word: string,
 ): SQL | undefined =>
   columns.length > 0
-    ? or(...columns.map((column) => like(sql`lower(${column})`, `%${word}%`)))
+    ? or(...columns.map((column) => foldedLike(column, word)))
     : undefined;
 
 export const search = (columns: readonly Column[], query: string): SQL[] =>

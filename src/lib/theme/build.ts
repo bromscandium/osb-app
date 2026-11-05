@@ -57,6 +57,7 @@ export interface Palette {
   expense: string;
   transfer: string;
   shade: string;
+  onColor: string;
 }
 
 export type ThemeColor = keyof Palette;
@@ -104,6 +105,7 @@ const MONOCHROME: Record<
     | 'destructive'
     | 'warning'
     | 'shade'
+    | 'onColor'
   >
 > = {
   light: {
@@ -125,6 +127,8 @@ const MONOCHROME: Record<
     mutedForeground: '#9A9A9A',
   },
 };
+
+const ON_COLOR = '#FFFFFF';
 
 const tinted = (hue: number, { s, l }: { s: number; l: number }): string =>
   hslToHex({ h: hue, s, l });
@@ -194,5 +198,6 @@ export const buildPalette = (
     expense: chosen.expense ?? shade(triad.expense),
     transfer: chosen.transfer ?? shade(triad.transfer),
     shade: scheme === 'dark' ? '#000000' : base.foreground,
+    onColor: ON_COLOR,
   };
 };

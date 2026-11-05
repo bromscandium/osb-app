@@ -2,7 +2,9 @@ import type { TranslationKey } from '@/lib/i18n/keys';
 import type { AutoStatus } from '@/lib/db/schema/connections';
 import type {
   ExternalAccount,
+  DateRange,
   ExternalTx,
+  PartialStatement,
   ProviderFailure,
   ProviderResult,
 } from '@/lib/providers/types';
@@ -17,6 +19,8 @@ import {
   type RecordOutcome,
 } from '@/lib/db/repositories/connections';
 import type { RateTable } from '@/features/rates/domain/api';
+import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
+import { backlogKey, planReads, readBacklog, type Planned } from './backlog';
 
 export const FAILURE_LABELS: Record<ProviderFailure, TranslationKey> = {
   credentials: 'connections.errorCredentials',
@@ -51,6 +55,68 @@ export const listAccounts = async (
   return provider.fetchAccounts(credentials);
 };
 
+type Reader = (
+  credentials: Record<string, string>,
+  account: string,
+  range: DateRange,
+) => Promise<ProviderResult<ExternalTx[]>>;
+
+type PlannedRead =
+  | {
+      ok: true;
+      collected: Map<string, ExternalTx>;
+      backlog: Record<string, DateRange>;
+    }
+  | { ok: false; failure: ProviderFailure };
+
+const takenRows = (
+  result: ProviderResult<ExternalTx[]>,
+):
+  | { rows: readonly ExternalTx[]; partial: PartialStatement | null }
+  | { failure: ProviderFailure } => {
+  if (result.ok) return { rows: result.value, partial: null };
+
+  const partial = result.error.partial;
+
+  return partial
+    ? { rows: partial.rows, partial }
+    : { failure: result.error.kind };
+};
+
+const readPlanned = async (
+  plans: readonly Planned<{ externalId: string | null; currency: string }>[],
+  credentials: Record<string, string>,
+  reads: Reader,
+): Promise<PlannedRead> => {
+  const collected = new Map<string, ExternalTx>();
+  const backlog: Record<string, DateRange> = {};
+  let open = true;
+
+  for (const plan of plans) {
+    if (!open) {
+      backlog[plan.externalId] = plan.want;
+      continue;
+    }
+
+    const result = await reads(
+      { ...credentials, currency: plan.account.currency },
+      plan.externalId,
+      plan.want,
+    );
+    const taken = takenRows(result);
+    if ('failure' in taken) return { ok: false, failure: taken.failure };
+
+    for (const entry of taken.rows) collected.set(entry.externalId, entry);
+
+    if (taken.partial) {
+      backlog[plan.externalId] = taken.partial.remaining;
+      open = false;
+    }
+  }
+
+  return { ok: true, collected, backlog };
+};
+
 export const syncConnection = async (
   settings: SyncSettings,
   credentials: Record<string, string>,
@@ -60,7 +126,7 @@ export const syncConnection = async (
 
   if (!provider.fetchTransactions) return { ok: false, failure: 'unsupported' };
 
-  const reads = provider.fetchTransactions.bind(provider);
+  const reads: Reader = provider.fetchTransactions.bind(provider);
 
   const linked = await linkedAccountsQuery(settings.connectionId);
   await expireHeld(
@@ -70,21 +136,16 @@ export const syncConnection = async (
 
   const range = rangeSince(settings.now, settings.seenThrough);
 
-  const collected = new Map<string, ExternalTx>();
+  const plans = planReads(
+    linked,
+    readBacklog(await readSetting(backlogKey(settings.connectionId))),
+    range,
+  );
+  const read = await readPlanned(plans, credentials, reads);
 
-  for (const account of linked) {
-    if (!account.externalId) continue;
+  if (!read.ok) return { ok: false, failure: read.failure };
 
-    const result = await reads(
-      { ...credentials, currency: account.currency },
-      account.externalId,
-      range,
-    );
-
-    if (!result.ok) return { ok: false, failure: result.error.kind };
-
-    for (const entry of result.value) collected.set(entry.externalId, entry);
-  }
+  const collected = read.collected;
 
   const outcome = await asOneChange(() =>
     recordExternal(
@@ -98,6 +159,11 @@ export const syncConnection = async (
 
   const newest = newestOf(
     [...collected.values()].map((entry) => entry.occurredAt),
+  );
+
+  await writeSetting(
+    backlogKey(settings.connectionId),
+    JSON.stringify(read.backlog),
   );
 
   await markConnectionSynced(

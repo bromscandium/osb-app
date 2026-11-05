@@ -43,7 +43,7 @@ const placeInto = async (
     mimeType,
   );
 
-  new SystemFile(target).write(await file.bytes());
+  new SystemFile(target).writeSync(await file.bytes());
 };
 
 const writeInto = async (

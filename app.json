@@ -63,7 +63,10 @@
                     "path": "./assets/fonts/FixelText-SemiBold.ttf",
                     "weight": 600
                   },
-                  { "path": "./assets/fonts/FixelText-Bold.ttf", "weight": 700 }
+                  {
+                    "path": "./assets/fonts/FixelText-Bold.ttf",
+                    "weight": 700
+                  }
                 ]
               }
             ]
@@ -264,7 +267,9 @@
       "expo-background-task",
       "expo-audio",
       "expo-image",
-      "expo-mail-composer"
+      "expo-mail-composer",
+      "expo-status-bar",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,

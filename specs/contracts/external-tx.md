@@ -41,6 +41,13 @@ interface ExternalTx {
 - **A provider returns a result, not a throw.** `ProviderResult` carries either
   the value or a `ProviderFailure` the UI can name — `credentials`, `network`,
   `rateLimited`, `unsupported`, `malformed`. A network error is not a crash.
+- **A rate-limited read may carry a partial result.** `ProviderError.partial`
+  holds the rows already fetched and the `remaining` range still unread, which
+  must be contiguous and end where the fetched rows begin. The sync layer
+  records the rows, keeps `remaining` as that account's backlog under the
+  `bank.backlog.<connectionId>` setting, and reads the oldest backlog first on
+  the next run. Monobank uses it to keep statement calls a minute apart and to
+  page past its 500-row cap without overrunning the background budget.
 - **`amount` is `Micros`, signed** — expenses negative, income positive —
   regardless of how the source encodes direction. A provider that returns
   positive amounts with a separate direction field converts here, not later.

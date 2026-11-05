@@ -22,7 +22,7 @@ export const unpackPhotos = async (archive: Uint8Array): Promise<number> => {
     if (file.exists) file.delete();
 
     file.create();
-    file.write(bytes);
+    file.writeSync(bytes);
     unpacked += 1;
   }
 
@@ -48,7 +48,7 @@ const asLedger = (bytes: Uint8Array): File => {
   if (opened.exists) opened.delete();
 
   opened.create();
-  opened.write(bytes);
+  opened.writeSync(bytes);
 
   return opened;
 };

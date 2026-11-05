@@ -48,7 +48,7 @@ const writeDiagnostics = (): File => {
   const file = new File(Paths.cache, diagnosticsName(now));
   if (file.exists) file.delete();
   file.create();
-  file.write(header + readLogText());
+  file.writeSync(header + readLogText());
 
   return file;
 };

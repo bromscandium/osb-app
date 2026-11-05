@@ -2,6 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/overlays/Toast';
+import { reasonFor } from '@/lib/errors';
 import { Confirm } from '@/components/overlays/Confirm';
 import { RefreshControl, View } from 'react-native';
 
@@ -102,6 +103,8 @@ const TransactionsScreen = () => {
 
       toast(done, 'success');
       setChosen([]);
+    } catch (failure: unknown) {
+      toast(reasonFor(failure) ?? String(failure), 'error');
     } finally {
       setWorking(false);
     }

@@ -5,7 +5,7 @@ import {
   useEffect,
   useRef,
 } from 'react';
-import { AppState, type AppStateStatus } from 'react-native';
+import { AppState } from 'react-native';
 
 import { useToast } from '@/components/overlays/Toast';
 import { presentNotice, type Notice } from '@/lib/notify/local';
@@ -26,7 +26,7 @@ interface Props {
 export const NoticeProvider = ({ children }: Props) => {
   const toast = useToast();
   const { prefs } = useNoticePrefs();
-  const state = useRef<AppStateStatus>(AppState.currentState);
+  const state = useRef(AppState.currentState);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (next) => {

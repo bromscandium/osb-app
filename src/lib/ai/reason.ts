@@ -5,11 +5,6 @@ const at = (value: unknown, key: string): unknown =>
     ? (value as Record<string, unknown>)[key]
     : undefined;
 
-/**
- * What the vendor said went wrong, in the words it used. Every one of them
- * puts a sentence in the body — Google even says how many seconds to wait —
- * and reporting only the status code throws that away.
- */
 export const reasonIn = (body: string): string | undefined => {
   let held: unknown;
 

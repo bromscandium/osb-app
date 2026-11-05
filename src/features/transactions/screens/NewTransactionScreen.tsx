@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { ScrollView } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
 import { Screen } from '@/components/layout/Screen';
@@ -60,7 +60,7 @@ const NewTransactionScreen = () => {
   >(null);
   const [filled, setFilled] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const body = useRef<ScrollView | null>(null);
+  const body = useRef<ScrollViewInstance | null>(null);
 
   const reachComposer = useCallback(() => {
     setTimeout(() => body.current?.scrollToEnd({ animated: true }), 260);

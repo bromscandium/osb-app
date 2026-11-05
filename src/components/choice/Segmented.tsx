@@ -40,7 +40,7 @@ export const Segmented = <T extends string>({
     const animation = Animated.timing(position, {
       toValue: index,
       duration: 220,
-      easing: Easing.out(Easing.cubic),
+      easing: Easing.out(Easing.poly(3)),
       useNativeDriver: true,
     });
 

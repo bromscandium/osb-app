@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 
-import { fydbBaseCurrency } from '@/features/data/domain/fydb-base-currency';
+import {
+  fydbBaseCurrency,
+  readFydbBaseCurrency,
+} from '@/features/data/domain/fydb-base-currency';
 
 const accounts = [
   { code: 'UAH', total: 5 },
@@ -38,5 +41,22 @@ describe('fydbBaseCurrency', () => {
 
   it('has nothing to say about an empty backup', () => {
     expect(fydbBaseCurrency(null, [])).toBeNull();
+  });
+});
+
+describe('readFydbBaseCurrency', () => {
+  const backup =
+    (declared: string | null) =>
+    <T>(sql: string): T[] =>
+      (sql.includes('SETTINGSTABLE')
+        ? [{ defaultSettings: declared }]
+        : [{ code: 'UAH', total: 3 }]) as T[];
+
+  it('reads the base the backup declares, whatever the app uses', () => {
+    expect(readFydbBaseCurrency(backup('EUR'))).toBe('EUR');
+  });
+
+  it('falls back to the commonest account currency of the backup', () => {
+    expect(readFydbBaseCurrency(backup(null))).toBe('UAH');
   });
 });

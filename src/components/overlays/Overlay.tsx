@@ -4,7 +4,7 @@ import {
   useWindowDimensions,
   View,
   type FlatList,
-  type ScrollView,
+  type ScrollViewInstance,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -30,7 +30,7 @@ const MAX_SHARE = 0.8;
 
 export const Overlay = ({ visible, onClose, children, className }: Props) => {
   const sheet = useRef<TrueSheet>(null);
-  const scroll = useRef<ScrollView | FlatList<unknown>>(null);
+  const scroll = useRef<ScrollViewInstance | FlatList<unknown>>(null);
   const { height } = useWindowDimensions();
   const away = useLockUi((state) => state.locked);
   const theme = useTheme();

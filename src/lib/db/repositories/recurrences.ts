@@ -16,6 +16,7 @@ import type { RateTable } from '@/features/rates/domain/api';
 import { heldAmounts } from '@/lib/db/repositories/transactions';
 import {
   dueRuns,
+  followingRun,
   nextRunAfter,
   type Schedule,
 } from '@/features/recurring/domain/schedule';
@@ -103,14 +104,85 @@ export interface PostedSummary {
   schedules: number;
 }
 
-export const postDueRecurrences = async (
+type RecurrenceRow = typeof recurrences.$inferSelect;
+
+interface Rates {
+  table: RateTable | null;
+  baseCurrency: string;
+}
+
+const writeRuns = async (
+  row: RecurrenceRow,
+  runs: readonly Date[],
+  now: Date,
+  rates: Rates,
+): Promise<void> => {
+  const template = row.template as RecurrenceTemplate;
+
+  const held = await heldAmounts(
+    {
+      type: template.type,
+      amount: microsFromRaw(Number(template.amount)),
+      currency: template.currency,
+      occurredAt: now.toISOString(),
+      accountId: template.accountId,
+      counterAccountId: template.counterAccountId,
+      categoryId: template.categoryId,
+      note: template.note,
+      counted: true,
+      rate: null,
+      baseRate: null,
+      received: null,
+    },
+    rates.table,
+    rates.baseCurrency,
+  );
+
+  const written = runs.map((run) => ({
+    id: newId(),
+    type: template.type,
+    amount: template.amount,
+    currency: template.currency,
+    ...held,
+    occurredAt: run.toISOString(),
+    accountId: template.accountId,
+    counterAccountId: template.counterAccountId,
+    categoryId: template.categoryId,
+    note: template.note,
+    source: 'recurring' as const,
+    recurrenceId: row.id,
+  }));
+
+  await db.insert(transactions).values(written);
+
+  for (const one of written) {
+    await setTransactionItems(one.id, template.itemsLine ?? null);
+  }
+};
+
+const moveNextRun = (id: string, next: Date | null): Promise<unknown> =>
+  db
+    .update(recurrences)
+    .set({ nextRunAt: next ? next.toISOString() : null })
+    .where(eq(recurrences.id, id));
+
+const readRecurrence = async (id: string): Promise<RecurrenceRow | null> => {
+  const rows = await db
+    .select()
+    .from(recurrences)
+    .where(eq(recurrences.id, id))
+    .limit(1);
+
+  return rows[0] ?? null;
+};
+
+export const postDueRecurrences = (
   now = new Date(),
   table: RateTable | null = null,
   baseCurrency = 'EUR',
-): Promise<PostedSummary> => {
-  const rows = await db.select().from(recurrences);
-
-  return inOneCommit(async () => {
+): Promise<PostedSummary> =>
+  inOneCommit(async () => {
+    const rows = await db.select().from(recurrences);
     let posted = 0;
     let schedules = 0;
 
@@ -120,54 +192,8 @@ export const postDueRecurrences = async (
       const runs = dueRuns(asSchedule(row), now);
       if (runs.length === 0) continue;
 
-      const template = row.template as RecurrenceTemplate;
-
-      const held = await heldAmounts(
-        {
-          type: template.type,
-          amount: microsFromRaw(Number(template.amount)),
-          currency: template.currency,
-          occurredAt: now.toISOString(),
-          accountId: template.accountId,
-          counterAccountId: template.counterAccountId,
-          categoryId: template.categoryId,
-          note: template.note,
-          counted: true,
-          rate: null,
-          baseRate: null,
-          received: null,
-        },
-        table,
-        baseCurrency,
-      );
-
-      const written = runs.map((run) => ({
-        id: newId(),
-        type: template.type,
-        amount: template.amount,
-        currency: template.currency,
-        ...held,
-        occurredAt: run.toISOString(),
-        accountId: template.accountId,
-        counterAccountId: template.counterAccountId,
-        categoryId: template.categoryId,
-        note: template.note,
-        source: 'recurring' as const,
-        recurrenceId: row.id,
-      }));
-
-      await db.insert(transactions).values(written);
-
-      for (const one of written) {
-        await setTransactionItems(one.id, template.itemsLine ?? null);
-      }
-
-      const next = nextRunAfter(asSchedule(row), now);
-
-      await db
-        .update(recurrences)
-        .set({ nextRunAt: next ? next.toISOString() : null })
-        .where(eq(recurrences.id, row.id));
+      await writeRuns(row, runs, now, { table, baseCurrency });
+      await moveNextRun(row.id, nextRunAfter(asSchedule(row), now));
 
       posted += runs.length;
       schedules += 1;
@@ -175,25 +201,31 @@ export const postDueRecurrences = async (
 
     return { posted, schedules };
   });
-};
 
-export const skipNextRun = async (id: string): Promise<void> => {
-  const rows = await db
-    .select()
-    .from(recurrences)
-    .where(eq(recurrences.id, id))
-    .limit(1);
+export const postNextRun = (
+  id: string,
+  now = new Date(),
+  table: RateTable | null = null,
+  baseCurrency = 'EUR',
+): Promise<number> =>
+  inOneCommit(async () => {
+    const row = await readRecurrence(id);
+    if (!row?.nextRunAt) return 0;
 
-  const row = rows[0];
-  if (!row) return;
+    const run = new Date(row.nextRunAt);
+    await writeRuns(row, [run], now, { table, baseCurrency });
+    await moveNextRun(row.id, followingRun(asSchedule(row)));
 
-  const next = nextRunAfter(asSchedule(row), new Date());
+    return 1;
+  });
 
-  await db
-    .update(recurrences)
-    .set({ nextRunAt: next ? next.toISOString() : null })
-    .where(eq(recurrences.id, id));
-};
+export const skipNextRun = (id: string): Promise<void> =>
+  inOneCommit(async () => {
+    const row = await readRecurrence(id);
+    if (!row?.nextRunAt) return;
+
+    await moveNextRun(id, followingRun(asSchedule(row)));
+  });
 
 export const defaultStart = (): string => todayIso();
 

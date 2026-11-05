@@ -8,11 +8,6 @@ export interface Asker {
   onStep?: (step: 'thinking' | 'looking') => void;
 }
 
-/**
- * Question, then whatever the model asks for, then the question again with
- * what it asked for — until it answers or the rounds run out. The loop is
- * bounded because a model that keeps asking would otherwise ask forever.
- */
 export const converse = async (
   question: string,
   asker: Asker,

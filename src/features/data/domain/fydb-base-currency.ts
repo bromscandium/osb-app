@@ -18,3 +18,23 @@ export const fydbBaseCurrency = (
 
   return dominant?.code?.trim().toUpperCase() ?? null;
 };
+
+type BaseQuery = <T extends Record<string, string | number | null>>(
+  sql: string,
+) => T[];
+
+export const readFydbBaseCurrency = (query: BaseQuery): string | null => {
+  const [declared] = query<{ defaultSettings: string | null }>(
+    'SELECT defaultSettings FROM SETTINGSTABLE WHERE settingsTableID = 1',
+  );
+
+  const tallies = query<{ code: string | null; total: number }>(
+    `SELECT accountCurrency AS code, count(*) AS total
+       FROM ACCOUNTSTABLE
+       WHERE accountCurrency IS NOT NULL
+       GROUP BY accountCurrency
+       ORDER BY total DESC`,
+  );
+
+  return fydbBaseCurrency(declared?.defaultSettings ?? null, tallies);
+};

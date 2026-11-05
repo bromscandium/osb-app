@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
-import type { ScrollView } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
@@ -44,6 +44,7 @@ import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
 import { useSettled } from '@/hooks/useSettled';
+import { reasonFor } from '@/lib/errors';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
@@ -152,7 +153,7 @@ const EditTransactionScreen = () => {
   const appendRef = useRef<((items: readonly ReceiptItem[]) => void) | null>(
     null,
   );
-  const body = useRef<ScrollView | null>(null);
+  const body = useRef<ScrollViewInstance | null>(null);
 
   const reachComposer = useCallback(() => {
     setTimeout(() => body.current?.scrollToEnd({ animated: true }), 260);
@@ -231,10 +232,14 @@ const EditTransactionScreen = () => {
               void duplicateTransaction(
                 data.id,
                 t('transactions.duplicateMark'),
-              ).then((copy) => {
-                toast(t('transactions.duplicated'), 'success');
-                router.replace(`/transaction/${copy}`);
-              });
+              )
+                .then((copy) => {
+                  toast(t('transactions.duplicated'), 'success');
+                  router.replace(`/transaction/${copy}`);
+                })
+                .catch((failure: unknown) =>
+                  toast(reasonFor(failure) ?? String(failure), 'error'),
+                );
             }}
           />
 
@@ -338,6 +343,7 @@ const EditTransactionScreen = () => {
               rows,
               useRatesStore.getState().table,
               baseCurrency,
+              status,
             );
 
           await watchBudgets();
