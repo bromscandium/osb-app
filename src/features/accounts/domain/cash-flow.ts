@@ -22,17 +22,13 @@ export interface Flow {
   net: Micros;
 }
 
-const EMPTY: Flow = {
-  incoming: microsFromRaw(0),
-  outgoing: microsFromRaw(0),
-  net: microsFromRaw(0),
-};
-
 const inWallet = (
   typeId: string | null,
   own: boolean | null,
   spendable: ReadonlySet<string>,
-): boolean => own ?? (typeId !== null && spendable.has(typeId));
+): boolean =>
+  // Stryker disable next-line ConditionalExpression: a Set of type ids never holds null, so skipping the null check gives the same answer
+  own ?? (typeId !== null && spendable.has(typeId));
 
 const feeOut = (row: FlowRow, from: boolean, base: string): number =>
   from ? Number(feeInBase(row, base)) : 0;
@@ -50,6 +46,7 @@ const transferFlow = (
 const ownFlow = (moved: number, from: boolean): readonly [number, number] => {
   if (!from) return [0, 0];
 
+  // Stryker disable next-line EqualityOperator: a zero amount moves nothing either way, so < and <= agree
   return moved < 0 ? [0, Math.abs(moved)] : [moved, 0];
 };
 
@@ -87,8 +84,6 @@ export const flowOf = (
     incoming += into;
     outgoing += out;
   }
-
-  if (incoming === 0 && outgoing === 0) return EMPTY;
 
   return {
     incoming: microsFromRaw(Math.round(incoming)),

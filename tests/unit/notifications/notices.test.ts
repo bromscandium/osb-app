@@ -8,6 +8,7 @@ import {
   withChannel,
 } from '@/features/notifications/domain/kinds';
 import {
+  clockAt,
   daysBeforeFrom,
   heldIds,
   reminderTiming,
@@ -174,5 +175,58 @@ describe('daysBeforeFrom', () => {
 
   it('will not reach past the longest gap', () => {
     expect(daysBeforeFrom('900')).toBe(90);
+  });
+});
+
+describe('recurring reminder edges', () => {
+  const row = (over = {}) => ({
+    id: 'one',
+    nextRunAt: '2026-08-20T09:00:00.000Z',
+    autoPost: false,
+    remindOn: true,
+    remindDays: 1,
+    remindHour: 12,
+    remindMinute: 0,
+    ...over,
+  });
+  const early = new Date('2026-01-01T00:00:00.000Z');
+
+  it('reads a typed day count with a decimal comma', () => {
+    expect(daysBeforeFrom('2,5')).toBe(2);
+    expect(daysBeforeFrom(' 3 ')).toBe(3);
+  });
+
+  it('falls back to the default for blank input', () => {
+    expect(daysBeforeFrom('   ')).toBe(1);
+  });
+
+  it('says nothing for a payment that posts itself or has no next run', () => {
+    expect(remindersFor([row({ autoPost: true })], early)).toHaveLength(0);
+    expect(remindersFor([row({ nextRunAt: null })], early)).toHaveLength(0);
+  });
+
+  it('drops a reminder due at this very moment', () => {
+    const [reminder] = remindersFor([row()], early);
+    const at = new Date(reminder?.at ?? '');
+
+    expect(remindersFor([row()], at)).toHaveLength(0);
+  });
+
+  it('keeps only a stored object of ids', () => {
+    expect(heldIds('{"a":"n1"}')).toEqual({ a: 'n1' });
+    expect(heldIds('5')).toEqual({});
+    expect(heldIds('null')).toEqual({});
+    expect(heldIds('["n1"]')).toEqual({});
+  });
+
+  it('sets a clock time today to the minute', () => {
+    const at = new Date(clockAt(8, 15));
+    const today = new Date();
+
+    expect(at.getDate()).toBe(today.getDate());
+    expect(at.getHours()).toBe(8);
+    expect(at.getMinutes()).toBe(15);
+    expect(at.getSeconds()).toBe(0);
+    expect(at.getMilliseconds()).toBe(0);
   });
 });

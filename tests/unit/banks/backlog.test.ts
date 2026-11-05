@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 
-import { hull, planReads, readBacklog } from '@/features/banks/domain/backlog';
+import {
+  backlogKey,
+  hull,
+  planReads,
+  readBacklog,
+} from '@/features/banks/domain/backlog';
 
 const fresh = {
   from: '2026-11-01T00:00:00.000Z',
@@ -47,5 +52,31 @@ describe('bank sync backlog', () => {
       from: '2026-10-01T00:00:00.000Z',
       to: fresh.to,
     });
+  });
+
+  it("keys each connection's backlog apart", () => {
+    expect(backlogKey('c1')).toBe('bank.backlog.c1');
+  });
+
+  it('keeps only entries holding a string from and a string to', () => {
+    expect(
+      readBacklog(
+        JSON.stringify({
+          ok: { from: 'x', to: 'y' },
+          nil: null,
+          text: 'range',
+          noFrom: { to: 'y' },
+          noTo: { from: 'x' },
+          numFrom: { from: 1, to: 'y' },
+          numTo: { from: 'x', to: 2 },
+        }),
+      ),
+    ).toEqual({ ok: { from: 'x', to: 'y' } });
+  });
+
+  it('plans no read for an account with nothing to fetch', () => {
+    expect(
+      planReads([{ externalId: 'idle' }], {}, { from: fresh.to, to: fresh.to }),
+    ).toEqual([]);
   });
 });

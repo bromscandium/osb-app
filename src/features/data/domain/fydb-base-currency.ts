@@ -16,6 +16,7 @@ export const fydbBaseCurrency = (
     .filter((entry) => entry.code && CODE.test(entry.code.trim()))
     .sort((a, b) => b.total - a.total);
 
+  // Stryker disable next-line OptionalChaining: the filter above keeps only entries with a code, so a found dominant always has one
   return dominant?.code?.trim().toUpperCase() ?? null;
 };
 

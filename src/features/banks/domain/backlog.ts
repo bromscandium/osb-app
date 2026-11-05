@@ -14,10 +14,12 @@ const isRange = (value: unknown): value is DateRange =>
   typeof value.to === 'string';
 
 export const readBacklog = (raw: string | null): Backlog => {
+  // Stryker disable next-line ConditionalExpression: JSON.parse(null) yields null, which the object guard below turns into the same empty backlog
   if (raw === null) return {};
 
   try {
     const parsed: unknown = JSON.parse(raw);
+    // Stryker disable next-line ConditionalExpression,LogicalOperator: a primitive has no range-shaped entries and Object.entries(null) throws into the catch, so both paths still return an empty backlog
     if (typeof parsed !== 'object' || parsed === null) return {};
 
     return Object.fromEntries(

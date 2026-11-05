@@ -141,3 +141,47 @@ describe('the run after the next one', () => {
     ).toBeNull();
   });
 });
+
+describe('schedule boundaries', () => {
+  const start = '2026-01-15T09:00:00.000Z';
+
+  it('owes a run falling exactly now', () => {
+    expect(dueRuns(schedule(), new Date(start))).toHaveLength(1);
+  });
+
+  it('owes a run falling exactly on the end date', () => {
+    const runs = dueRuns(
+      schedule({ endsOn: start }),
+      new Date('2026-12-01T00:00:00.000Z'),
+    );
+
+    expect(runs).toHaveLength(1);
+  });
+
+  it('waits for a stored next run that is still ahead', () => {
+    const next = nextRunAfter(
+      schedule({ nextRunAt: '2026-05-15T09:00:00.000Z' }),
+      new Date('2026-01-01T00:00:00.000Z'),
+    );
+
+    expect(next?.toISOString()).toBe('2026-05-15T09:00:00.000Z');
+  });
+
+  it('keeps a next run that lands on or before the end date', () => {
+    const now = new Date(start);
+    const second = advance(new Date(start), 'monthly', 1).toISOString();
+
+    expect(nextRunAfter(schedule({ endsOn: second }), now)?.toISOString()).toBe(
+      second,
+    );
+    expect(
+      nextRunAfter(schedule({ endsOn: '2099-01-01T00:00:00.000Z' }), now),
+    ).not.toBeNull();
+    expect(followingRun(schedule({ endsOn: second }))?.toISOString()).toBe(
+      second,
+    );
+    expect(
+      followingRun(schedule({ endsOn: '2099-01-01T00:00:00.000Z' })),
+    ).not.toBeNull();
+  });
+});
