@@ -257,6 +257,7 @@
       "./plugins/with-build-memory",
       "./plugins/with-headless-tasks",
       "./plugins/with-release-size",
+      "./plugins/with-keep-rules",
       [
         "expo-notifications",
         {

@@ -59,7 +59,7 @@ const ItemsScreen = () => {
           data={rows}
           keyExtractor={(item) => item.id}
           onEndReachedThreshold={0.4}
-          onEndReached={showMore}
+          onEndReached={more ? showMore : undefined}
           ListFooterComponent={<ListFooterLoader visible={more} />}
           renderItem={({ item }) => (
             <EntityRow
