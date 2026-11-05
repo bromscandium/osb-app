@@ -168,7 +168,7 @@ jobs:
           mv "$src" "$out"
           echo "path=$out" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: osb-app-${{ steps.version.outputs.version }}-${{ steps.version.outputs.codename }}
           path: ${{ steps.apk.outputs.path }}
