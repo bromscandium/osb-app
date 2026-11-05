@@ -127,12 +127,6 @@ export const itemsForQuery = (ids: readonly string[]) =>
     .where(inArray(transactionItems.transactionId, [...ids]))
     .orderBy(asc(transactionItems.position));
 
-export interface ItemValues {
-  name: string;
-  amount: number | null;
-  defaultCategoryId: string | null;
-}
-
 export const itemNamed = async (
   name: string,
   besides: string | null = null,
@@ -248,38 +242,3 @@ export const setTransactionItems = async (
 
   if (links.length > 0) await db.insert(transactionItems).values(links);
 };
-
-export const createItem = async (values: ItemValues): Promise<string> => {
-  const held = await itemNamed(values.name);
-  if (held) return held;
-
-  const id = newId();
-
-  await db.insert(items).values({
-    id,
-    name: values.name.trim(),
-    amount: values.amount,
-    defaultCategoryId: values.defaultCategoryId,
-  });
-
-  return id;
-};
-
-export const updateItem = (id: string, values: ItemValues): Promise<unknown> =>
-  db
-    .update(items)
-    .set({
-      name: values.name.trim(),
-      amount: values.amount,
-      defaultCategoryId: values.defaultCategoryId,
-    })
-    .where(eq(items.id, id));
-
-export const archiveItem = (id: string): Promise<unknown> =>
-  db.update(items).set({ archived: true }).where(eq(items.id, id));
-
-export const restoreItem = (id: string): Promise<unknown> =>
-  db.update(items).set({ archived: false }).where(eq(items.id, id));
-
-export const deleteItem = (id: string): Promise<unknown> =>
-  db.delete(items).where(eq(items.id, id));

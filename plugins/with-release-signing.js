@@ -1,4 +1,4 @@
-const { withAppBuildGradle } = require('@expo/config-plugins');
+const { withAppBuildGradle } = require('expo/config-plugins');
 
 const RELEASE_CONFIG = `        release {
             if (project.hasProperty('OSB_KEYSTORE_FILE')) {
