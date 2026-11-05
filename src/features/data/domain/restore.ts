@@ -57,6 +57,15 @@ const step = async <T>(name: string, run: () => T | Promise<T>): Promise<T> => {
   }
 };
 
+const moveOne = async (
+  source: File,
+  target: File | undefined,
+): Promise<void> => {
+  if (!target) return;
+  if (target.exists) target.delete();
+  if (source.exists) await source.move(target);
+};
+
 const moveFiles = async (
   directory: Directory,
   from: string,
@@ -65,10 +74,7 @@ const moveFiles = async (
   const targets = databaseFiles(directory, to);
 
   for (const [at, source] of databaseFiles(directory, from).entries()) {
-    const target = targets[at];
-    if (!target) continue;
-    if (target.exists) target.delete();
-    if (source.exists) await source.move(target);
+    await moveOne(source, targets[at]);
   }
 };
 
@@ -136,13 +142,14 @@ const deleteSpareLedgers = (directory: Directory): void => {
   }
 };
 
+const isCachedCopy = (entry: File | Directory): entry is File =>
+  entry instanceof File && entry.name.startsWith('osb-');
+
 const deleteCachedCopies = (): void => {
   const cache = new Directory(Paths.cache);
   if (!cache.exists) return;
 
-  for (const entry of cache.list()) {
-    if (entry instanceof File && entry.name.startsWith('osb-')) entry.delete();
-  }
+  for (const entry of cache.list().filter(isCachedCopy)) entry.delete();
 };
 
 export const eraseEverything = async (): Promise<void> => {

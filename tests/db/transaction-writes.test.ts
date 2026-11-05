@@ -1,27 +1,13 @@
-import { beforeEach, describe, expect, it, mock } from 'bun:test';
+import { beforeEach, describe, expect, it } from 'bun:test';
 import { eq, inArray } from 'drizzle-orm';
 
 import * as schema from '@/lib/db/schema';
 import { flowOf } from '@/features/accounts/domain/cash-flow';
 import type { TransactionValues } from '@/features/transactions/domain/draft';
 import { fromMicros, microsFromRaw, toMicros } from '@/lib/money';
-import { createTestDb, seedMinimal } from './helpers';
+import { seedMinimal, mockLedger } from './helpers';
 
-const { db } = createTestDb();
-
-let commits: Promise<unknown> = Promise.resolve();
-
-const inOneCommit = <T>(work: () => Promise<T>): Promise<T> => {
-  const turn = commits.then(work);
-  commits = turn.catch(() => undefined);
-  return turn;
-};
-
-void mock.module('@/lib/db/client', () => ({
-  db,
-  inOneCommit,
-  snapshotLedger: () => Promise.resolve(),
-}));
+const { db } = mockLedger();
 
 const {
   duplicateTransaction,

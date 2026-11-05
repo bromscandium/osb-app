@@ -56,7 +56,7 @@
     "fta": "fta src --score-cap 72",
     "fta:report": "fta src --output-limit 15",
     "coverage": "bun test tests/unit tests/db tests/load --coverage --coverage-reporter=lcov",
-    "crap": "crap4ts src/lib src/store src/features/*/domain --coverage coverage/lcov.info --coverage-format lcov --missing skip --fail-on 29.99 --top 15",
+    "crap": "crap4ts src/lib src/store src/features/*/domain --coverage coverage/lcov.info --coverage-format lcov --fail-on 29.99 --top 15",
     "audit": "bun audit --audit-level=high --ignore=GHSA-qr28-fpjm-wq7f --ignore=GHSA-5p2g-fcmc-qvqq --ignore=GHSA-w3rx-r6r6-pgpr --ignore=GHSA-mrhx-c7xc-m3w5",
     "build:apk": "./android/gradlew -p android assembleRelease -PreactNativeArchitectures=arm64-v8a",
     "build:release": "./android/gradlew -p android assembleRelease",

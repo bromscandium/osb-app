@@ -1,24 +1,10 @@
-import { describe, expect, it, mock } from 'bun:test';
+import { describe, expect, it } from 'bun:test';
 import { eq } from 'drizzle-orm';
 
 import * as schema from '@/lib/db/schema';
-import { createTestDb, seedMinimal } from './helpers';
+import { seedMinimal, mockLedger } from './helpers';
 
-const { db } = createTestDb();
-
-let commits: Promise<unknown> = Promise.resolve();
-
-const inOneCommit = <T>(work: () => Promise<T>): Promise<T> => {
-  const turn = commits.then(work);
-  commits = turn.catch(() => undefined);
-  return turn;
-};
-
-void mock.module('@/lib/db/client', () => ({
-  db,
-  inOneCommit,
-  snapshotLedger: () => Promise.resolve(),
-}));
+const { db } = mockLedger();
 
 const { postDueRecurrences, postNextRun, skipNextRun } =
   await import('@/lib/db/repositories/recurrences');

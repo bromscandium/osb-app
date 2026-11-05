@@ -3,7 +3,7 @@ import { AppState, useColorScheme } from 'react-native';
 
 import { useAppearanceStore } from '@/store/appearance';
 import { chosenColors } from '@/features/appearance/domain/money-colors';
-import { darkAt } from '@/features/appearance/domain/theme-schedule';
+import { schemeFor } from '@/features/appearance/domain/theme-schedule';
 import { buildPalette, type Palette, type ResolvedScheme } from './build';
 
 export * from './build';
@@ -56,15 +56,14 @@ export const useResolvedScheme = (): ResolvedScheme => {
 
   useMinuteTick(themeMode === 'schedule');
 
-  if (themeMode === 'schedule') {
-    return darkAt(new Date(), { from: lightFrom, to: lightTo })
-      ? 'dark'
-      : 'light';
-  }
-
-  if (themeMode === 'system') return systemScheme === 'dark' ? 'dark' : 'light';
-
-  return themeMode;
+  return schemeFor(
+    {
+      mode: themeMode,
+      system: systemScheme,
+      window: { from: lightFrom, to: lightTo },
+    },
+    new Date(),
+  );
 };
 
 export const useTheme = (): Palette => {
