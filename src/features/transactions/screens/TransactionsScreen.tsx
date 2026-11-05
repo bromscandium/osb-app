@@ -41,7 +41,10 @@ import {
 import { useFormattingStore } from '@/store/formatting';
 import { TransactionFilterSheet } from '@/features/transactions/components/TransactionFilterSheet';
 import { prefetchRow } from '@/features/transactions/domain/held-row';
-import { groupByDay } from '@/features/transactions/domain/grouping';
+import {
+  dayHeading,
+  groupByDay,
+} from '@/features/transactions/domain/grouping';
 import { mergeSplits } from '@/features/transactions/domain/merge-splits';
 
 const PAGE_SIZE = 100;
@@ -171,18 +174,7 @@ const TransactionsScreen = () => {
   const filterCount = activeFilterCount(filter);
   const searching = isFilterActive(filter);
 
-  const dayFormatter = useMemo(
-    () =>
-      new Intl.DateTimeFormat(locale, {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'long',
-      }),
-    [locale],
-  );
-
-  const formatDay = (day: string) =>
-    dayFormatter.format(new Date(`${day}T00:00:00`));
+  const formatDay = useMemo(() => dayHeading(locale), [locale]);
 
   useFolderChrome(
     choosing(chosen) ? (

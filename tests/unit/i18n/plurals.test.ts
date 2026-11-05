@@ -58,7 +58,6 @@ describe('plural keys', () => {
     expect(pluralKeys).toEqual([
       'ai.showAllCited',
       'budgets.daysLeft',
-      'categories.childCount',
       'data.importSkipped',
       'items.usage',
       'notifications.draftsCount',

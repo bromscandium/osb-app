@@ -44,6 +44,10 @@ const emptyDraft = (): RecurrenceDraft => ({
   interval: '1',
   autoPost: true,
   startsOn: defaultStart(),
+  remindOn: true,
+  remindDays: '1',
+  remindHour: 12,
+  remindMinute: 0,
 });
 
 const RecurringScreen = () => {
@@ -114,6 +118,10 @@ const RecurringScreen = () => {
                     interval: String(item.interval),
                     autoPost: Boolean(item.autoPost),
                     startsOn: item.startsOn,
+                    remindOn: item.remindOn,
+                    remindDays: String(item.remindDays),
+                    remindHour: item.remindHour,
+                    remindMinute: item.remindMinute,
                   })
                 }
                 className="border-b border-border py-3 active:opacity-70"

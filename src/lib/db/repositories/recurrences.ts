@@ -38,6 +38,10 @@ export interface RecurrenceValues {
   frequency: RecurrenceFrequency;
   interval: number;
   autoPost: boolean;
+  remindOn: boolean;
+  remindDays: number;
+  remindHour: number;
+  remindMinute: number;
   startsOn: string;
   template: RecurrenceTemplate;
 }
@@ -54,6 +58,10 @@ export const createRecurrence = async (
     startsOn: values.startsOn,
     nextRunAt: values.startsOn,
     autoPost: values.autoPost,
+    remindOn: values.remindOn,
+    remindDays: values.remindDays,
+    remindHour: values.remindHour,
+    remindMinute: values.remindMinute,
     template: values.template,
   });
 
@@ -70,6 +78,10 @@ export const updateRecurrence = (
       frequency: values.frequency,
       interval: values.interval,
       autoPost: values.autoPost,
+      remindOn: values.remindOn,
+      remindDays: values.remindDays,
+      remindHour: values.remindHour,
+      remindMinute: values.remindMinute,
       template: values.template,
     })
     .where(eq(recurrences.id, id));

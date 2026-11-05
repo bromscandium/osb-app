@@ -10,7 +10,6 @@ import { Confirm } from '@/components/overlays/Confirm';
 import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { useTheme } from '@/lib/theme';
-import { useFilterStore } from '@/store/filters';
 import { EmptyState } from '@/components/states/EmptyState';
 import { AccountForm } from '@/features/accounts/components/AccountForm';
 import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
@@ -79,7 +78,6 @@ const EditActions = ({
 const EditAccountScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
-  const patchFilter = useFilterStore((state) => state.patch);
   const [removing, setRemoving] = useState(false);
   const [correcting, setCorrecting] = useState(false);
   const save = useRef<(() => void) | null>(null);
@@ -152,26 +150,11 @@ const EditAccountScreen = () => {
           save.current = run;
         }}
         footer={
-          <View className="flex-row gap-3">
-            <View className="flex-1">
-              <Button
-                variant="outline"
-                label={t('common.viewTransactions')}
-                onPress={() => {
-                  patchFilter({ accountIds: [data.id] });
-                  router.push('/');
-                }}
-              />
-            </View>
-
-            <View className="flex-1">
-              <Button
-                variant="outline"
-                label={t('accounts.correction')}
-                onPress={() => setCorrecting(true)}
-              />
-            </View>
-          </View>
+          <Button
+            variant="outline"
+            label={t('accounts.correction')}
+            onPress={() => setCorrecting(true)}
+          />
         }
         submitLabel={t('common.save')}
         initial={{

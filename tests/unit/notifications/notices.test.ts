@@ -8,8 +8,9 @@ import {
   withChannel,
 } from '@/features/notifications/domain/kinds';
 import {
+  daysBeforeFrom,
   heldIds,
-  remindAt,
+  reminderTiming,
   remindersFor,
 } from '@/features/recurring/domain/reminders';
 
@@ -58,12 +59,62 @@ describe('recurring reminders', () => {
     id: 'one',
     nextRunAt: '2026-08-20T09:00:00.000Z',
     autoPost: false,
+    remindOn: true,
+    remindDays: 1,
+    remindHour: 12,
+    remindMinute: 0,
     ...over,
   });
 
-  it('warns half a day before the payment', () => {
-    expect(remindAt('2026-08-20T09:00:00.000Z')).toBe(
-      '2026-08-19T21:00:00.000Z',
+  it('warns a day before the payment at noon by default', () => {
+    const [reminder] = remindersFor([row()], now);
+    const when = new Date(reminder?.at ?? '');
+    const due = new Date('2026-08-20T09:00:00.000Z');
+
+    expect(when.getDate()).toBe(due.getDate() - 1);
+    expect(when.getHours()).toBe(12);
+    expect(when.getMinutes()).toBe(0);
+  });
+
+  it('follows the days and time set on each payment', () => {
+    const [reminder] = remindersFor(
+      [row({ remindDays: 3, remindHour: 8, remindMinute: 15 })],
+      now,
+    );
+    const when = new Date(reminder?.at ?? '');
+
+    expect(when.getDate()).toBe(17);
+    expect(when.getHours()).toBe(8);
+    expect(when.getMinutes()).toBe(15);
+  });
+
+  it('can warn on the day itself', () => {
+    const [reminder] = remindersFor(
+      [row({ remindDays: 0, remindHour: 7 })],
+      now,
+    );
+
+    expect(new Date(reminder?.at ?? '').getDate()).toBe(
+      new Date('2026-08-20T09:00:00.000Z').getDate(),
+    );
+  });
+
+  it('says nothing about a payment whose reminder is off', () => {
+    expect(remindersFor([row({ remindOn: false })], now)).toHaveLength(0);
+    expect(reminderTiming(row({ remindOn: false }))).toBeNull();
+  });
+
+  it('mends a stored timing that is out of range', () => {
+    expect(
+      reminderTiming(
+        row({ remindDays: 500, remindHour: 40, remindMinute: -1 }),
+      ),
+    ).toEqual({ days: 90, hour: 12, minute: 0 });
+  });
+
+  it('says nothing about a date it cannot read', () => {
+    expect(remindersFor([row({ nextRunAt: 'not a date' })], now)).toHaveLength(
+      0,
     );
   });
 
@@ -106,5 +157,22 @@ describe('heldIds', () => {
     expect(heldIds(null)).toEqual({});
     expect(heldIds('[]')).toEqual({});
     expect(heldIds('nope')).toEqual({});
+  });
+});
+
+describe('daysBeforeFrom', () => {
+  it('reads a typed number of days', () => {
+    expect(daysBeforeFrom('3')).toBe(3);
+    expect(daysBeforeFrom('0')).toBe(0);
+  });
+
+  it('falls back to a day for nothing or nonsense', () => {
+    expect(daysBeforeFrom('')).toBe(1);
+    expect(daysBeforeFrom('abc')).toBe(1);
+    expect(daysBeforeFrom('-2')).toBe(1);
+  });
+
+  it('will not reach past the longest gap', () => {
+    expect(daysBeforeFrom('900')).toBe(90);
   });
 });

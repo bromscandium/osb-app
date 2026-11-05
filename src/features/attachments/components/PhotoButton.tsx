@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Loader } from '@/components/feedback/Loader';
 import { Stack } from '@/components/layout/Stack';
+import { ToggleRow } from '@/components/rows/ToggleRow';
 import { Overlay } from '@/components/overlays/Overlay';
 import { useToast } from '@/components/overlays/Toast';
 import { Button } from '@/components/ui/Button';
@@ -55,6 +56,7 @@ export const PhotoButton = ({ photos, onAdd, onRemove, onRead }: Props) => {
   const { reading, read } = useReceiptRead();
 
   const [open, setOpen] = useState(false);
+  const [scan, setScan] = useState(false);
 
   const add = async (shot: boolean) => {
     const uri = shot ? await takePhoto() : await pickPhoto();
@@ -66,7 +68,7 @@ export const PhotoButton = ({ photos, onAdd, onRemove, onRead }: Props) => {
 
     onAdd(uri);
 
-    if (!onRead) return;
+    if (!scan || !onRead) return;
 
     setOpen(false);
     const receipt = await read(uri);
@@ -95,6 +97,14 @@ export const PhotoButton = ({ photos, onAdd, onRemove, onRead }: Props) => {
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <Stack gap="field">
+          {onRead ? (
+            <ToggleRow
+              label={t('transactions.receiptButton')}
+              value={scan}
+              onValueChange={setScan}
+            />
+          ) : null}
+
           <Button
             label={t('transactions.receiptPick')}
             onPress={() => void add(false)}

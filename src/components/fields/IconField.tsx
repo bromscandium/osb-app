@@ -10,6 +10,7 @@ import { SheetFlatList } from '@/components/overlays/SheetScroll';
 import { useSquare } from '@/hooks/useSquare';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SearchInput } from '@/components/choice/SearchInput';
+import { FieldLabel } from './FieldLabel';
 import { groupedIcons, ungrouped } from '@/components/icons/groups';
 import { iconsMatching } from '@/components/icons/keywords';
 import { Text } from '@/components/ui/Text';
@@ -74,11 +75,13 @@ interface Props {
   options: readonly IconName[];
   value: IconName | null;
   color: string;
+  quiet?: boolean;
   onChange: (icon: IconName) => void;
 }
 
 export const IconField = ({
   label,
+  quiet = false,
   searchPlaceholder,
   options,
   value,
@@ -127,7 +130,7 @@ export const IconField = ({
 
   return (
     <View className="gap-1">
-      <Text variant="label">{label}</Text>
+      <FieldLabel label={label} quiet={quiet} />
 
       <Pressable
         accessibilityRole="button"

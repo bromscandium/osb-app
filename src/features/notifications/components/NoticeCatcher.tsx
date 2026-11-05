@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { AppState, Pressable, View } from 'react-native';
 
 import { useLiveQuery } from '@/lib/db/live';
-import { EmptyState } from '@/components/states/EmptyState';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
 import { Button } from '@/components/ui/Button';
@@ -157,9 +156,7 @@ export const NoticeCatcher = ({ onReady }: Props) => {
         </View>
       )}
 
-      {mine.length === 0 ? (
-        <EmptyState icon="Bell" title={t('notices.empty')} />
-      ) : (
+      {mine.length === 0 ? null : (
         <View>
           {mine.slice(0, shown).map((notice) => {
             const parsed = parseNotice(

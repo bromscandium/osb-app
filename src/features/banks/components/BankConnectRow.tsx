@@ -6,6 +6,8 @@ import { View } from 'react-native';
 import { Icon } from '@/components/icons/Icon';
 import { SecretField } from '@/components/fields/SecretField';
 import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Stack } from '@/components/layout/Stack';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { useToast } from '@/components/overlays/Toast';
@@ -77,56 +79,56 @@ export const BankConnectRow = ({
   };
 
   return (
-    <View className="gap-2">
-      <View className="flex-row items-center gap-3">
-        <Icon name={institution.icon} size={18} color={theme.primary} />
-        <Text variant="label" className="flex-1">
-          {institution.name}
-        </Text>
-        {connected ? (
-          <Text variant="caption" tone="primary">
-            {t('connections.connected')}
+    <Card>
+      <Stack gap="field">
+        <View className="flex-row items-center gap-2">
+          <Icon name={institution.icon} size={18} color={theme.primary} />
+          <Text variant="label" className="shrink">
+            {institution.name}
           </Text>
-        ) : null}
-      </View>
+          {connected ? (
+            <Icon name="CircleCheck" size={16} color={theme.income} />
+          ) : null}
+        </View>
 
-      {fields.map((field, at) => {
-        const set = (value: string) =>
-          setTyped((held) => ({ ...held, [field.id]: value }));
+        {fields.map((field, at) => {
+          const set = (value: string) =>
+            setTyped((held) => ({ ...held, [field.id]: value }));
 
-        const input = field.secret ? (
-          <SecretField
-            revealLabel={t('security.reveal')}
-            hideLabel={t('security.hide')}
-            placeholder={t(field.labelKey)}
-            value={typed[field.id] ?? ''}
-            onChangeText={set}
-          />
-        ) : (
-          <Input
-            placeholder={t(field.labelKey)}
-            value={typed[field.id] ?? ''}
-            autoCapitalize="none"
-            autoCorrect={false}
-            onChangeText={set}
-          />
-        );
+          const input = field.secret ? (
+            <SecretField
+              revealLabel={t('security.reveal')}
+              hideLabel={t('security.hide')}
+              placeholder={t(field.labelKey)}
+              value={typed[field.id] ?? ''}
+              onChangeText={set}
+            />
+          ) : (
+            <Input
+              placeholder={t(field.labelKey)}
+              value={typed[field.id] ?? ''}
+              autoCapitalize="none"
+              autoCorrect={false}
+              onChangeText={set}
+            />
+          );
 
-        return (
-          <View key={field.id} className="flex-row items-stretch gap-2">
-            <View className="flex-1">{input}</View>
+          return (
+            <View key={field.id} className="flex-row items-stretch gap-2">
+              <View className="flex-1">{input}</View>
 
-            {at === fields.length - 1 ? (
-              <Button
-                variant="outline"
-                disabled={!ready || busy}
-                label={t('apiKeys.check')}
-                onPress={() => void connect()}
-              />
-            ) : null}
-          </View>
-        );
-      })}
-    </View>
+              {at === fields.length - 1 ? (
+                <Button
+                  variant="outline"
+                  disabled={!ready || busy}
+                  label={t('apiKeys.check')}
+                  onPress={() => void connect()}
+                />
+              ) : null}
+            </View>
+          );
+        })}
+      </Stack>
+    </Card>
   );
 };

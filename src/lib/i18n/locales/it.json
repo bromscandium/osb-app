@@ -28,7 +28,6 @@
     "now": "Adesso",
     "archive": "Archivia",
     "notImplemented": "Non ancora realizzato",
-    "viewTransactions": "Vedi i suoi movimenti",
     "selectAll": "Seleziona tutto",
     "showAll": "Mostra tutto",
     "clear": "Cancella"
@@ -157,14 +156,13 @@
     "settings": "Transazioni",
     "addingTitle": "Inserimento",
     "suggestItems": "Suggerisci voci",
-    "fillsTitle": "Cosa viene compilato",
+    "fillsTitle": "Scegliendo un articolo, compila",
     "splitEven": "In parti uguali",
     "fromLast": "Parti dall’ultima transazione",
-    "assistantTitle": "Assistente",
     "assistantButton": "Pulsante dell’assistente nella transazione",
     "assistantVoiceFirst": "Ascolta subito",
     "assistantAutoSave": "Salva le modifiche dell’assistente senza chiedere",
-    "bankDraftFirst": "Salva come bozza",
+    "bankDraftFirst": "Dalle banche collegate — come bozze",
     "useAssistant": "Usa l’assistente",
     "deleteChosen_one": "Eliminare {{count}} transazione?",
     "deleteChosen_many": "Eliminare {{count}} transazioni?",
@@ -178,7 +176,7 @@
     "addItem": "Aggiungi articolo",
     "itemsTitle": "Articoli",
     "position": "Articolo",
-    "receiptTitle": "Scontrini",
+    "incomingTitle": "Transazioni in arrivo",
     "receiptButton": "Scansiona scontrino",
     "receiptAsk": "Leggi questo scontrino.",
     "receiptUnread": "Impossibile leggere lo scontrino",
@@ -339,10 +337,6 @@
     "topLevel": "Primo livello",
     "inside": "In {{parent}}",
     "levelHint": "Aggiunge una categoria di livello {{level}}",
-    "childCount_one": "{{count}} dentro",
-    "childCount_many": "{{count}} dentro",
-    "childCount_other": "{{count}} dentro",
-    "level": "Livello {{level}}",
     "deleteHint": "La categoria sparisce per sempre; le sue transazioni restano senza categoria."
   },
   "tags": {
@@ -354,8 +348,6 @@
     "errors": {
       "name": "Un’etichetta ha bisogno di un nome."
     },
-    "linked": "Movimenti collegati",
-    "noLinked": "Ancora nulla con questa etichetta.",
     "usage_one": "{{count}} movimento",
     "usage_many": "{{count}} movimenti",
     "usage_other": "{{count}} movimenti"
@@ -390,6 +382,7 @@
     "emptyHint": "JSON conserva tutto; CSV si apre ovunque ma perde le relazioni."
   },
   "connections": {
+    "connected": "Collegato",
     "empty": "Nessun collegamento bancario",
     "emptyHint": "Collega una banca con API per sincronizzare i movimenti in automatico.",
     "banksTitle": "Collegamenti bancari",
@@ -408,7 +401,6 @@
     "institutionsHint": "Cosa può fare ciascuna lo decide l’istituto, non OSB.",
     "add": "Collega",
     "connecting": "Connessione…",
-    "connected": "Collegato",
     "disconnect": "Scollega",
     "disconnectHint": "I conti restano, con tutto ciò che è già registrato. Sparisce solo il collegamento.",
     "lastSynced": "Ultima volta {{when}}",
@@ -729,7 +721,7 @@
     "restore": "Ripristina da un backup",
     "restoreHint": "Sostituisce tutto ciò che è ora nell’app con il contenuto di un backup .osb. Non viene unito nulla.",
     "restoreRestart": "Ripristinato. Chiudi e riapri l’app per vederlo.",
-    "photosRestored": "Foto degli scontrini ripristinate",
+    "photosRestored": "Foto ripristinate",
     "exportHint": "Porta via i tuoi dati nella forma che ti serve.",
     "erase": "Cancella tutti i dati",
     "eraseConfirm": "Cancellare tutto?",
@@ -1011,7 +1003,7 @@
       "recurring": {
         "title": "Pagamenti ricorrenti",
         "summary": "Cosa viene creato, quando e cosa ti attende.",
-        "body": "Affitto, abbonamento, stipendio: il denaro che si muove secondo una scadenza può essere inserito una volta sola e ripetersi.\n\n---\n\n## Cosa contiene una ricorrenza\n\nUna transazione completa (importo, conto, categoria, beneficiario, nota) e una frequenza: giornaliera, settimanale, mensile o annuale, a partire da una data a tua scelta.\n\n## Quando viene eseguita\n\nL'app controlla a ogni avvio e un'attività in background verifica mentre è chiusa. Viene creata ogni esecuzione scaduta dall'ultimo controllo, così un telefono spento per una settimana si aggiorna senza perdere le registrazioni.\n\n## Promemoria\n\nUn promemoria può arrivare prima di un'esecuzione, con dodici ore di anticipo, in modo che un pagamento da effettuare manualmente non venga ricordato il giorno dopo.\n\n## Interrompere una ricorrenza\n\nUna ricorrenza può essere messa in pausa o eliminata, senza intaccare le transazioni già create. Ora sono normali righe.\n\n> Non viene indovinato nulla. Una ricorrenza crea esattamente ciò che vi hai inserito, alla data di scadenza, e non modifica mai un importo autonomamente."
+        "body": "Affitto, abbonamento, stipendio: il denaro che si muove secondo una scadenza può essere inserito una volta sola e ripetersi.\n\n---\n\n## Cosa contiene una ricorrenza\n\nUna transazione completa (importo, conto, categoria, beneficiario, nota) e una frequenza: giornaliera, settimanale, mensile o annuale, a partire da una data a tua scelta.\n\n## Quando viene eseguita\n\nL'app controlla a ogni avvio e un'attività in background verifica mentre è chiusa. Viene creata ogni esecuzione scaduta dall'ultimo controllo, così un telefono spento per una settimana si aggiorna senza perdere le registrazioni.\n\n## Promemoria\n\nOgni pagamento ricorrente inserito a mano ha il proprio promemoria: per impostazione predefinita il giorno prima della scadenza, alle 12:00. Nel suo editor scegli quanti giorni prima e a che ora, oppure disattivi il promemoria. Un pagamento registrato automaticamente non ha bisogno di promemoria e non lo riceve.\n\n## Interrompere una ricorrenza\n\nUna ricorrenza può essere messa in pausa o eliminata, senza intaccare le transazioni già create. Ora sono normali righe.\n\n> Non viene indovinato nulla. Una ricorrenza crea esattamente ciò che vi hai inserito, alla data di scadenza, e non modifica mai un importo autonomamente."
       },
       "widget": {
         "title": "Il widget e il compositore",
@@ -1089,6 +1081,7 @@
     "interval": "Ogni",
     "autoPost": "Registra automaticamente",
     "autoPostHint": "Scrivi il movimento il giorno previsto senza chiedere.",
+    "reminder": "Promemoria",
     "skip": "Salta il prossimo",
     "runNow": "Esegui quelli in scadenza",
     "finished": "Conclusa",
@@ -1136,7 +1129,7 @@
     "budgetOver": "Budget superato",
     "budgetOverHint": "Quando un budget supera il suo limite.",
     "recurringDue": "Pagamento ricorrente in scadenza",
-    "recurringDueHint": "Mezza giornata prima di un pagamento inserito manualmente.",
+    "recurringDueHint": "Ogni pagamento inserito a mano ha il proprio promemoria: il giorno prima alle 12:00, salvo diversa impostazione nel suo editor.",
     "recurringDueBody": "{{name}} in scadenza",
     "draftsWaiting": "Ci sono bozze in attesa",
     "draftsWaitingHint": "Alcune voci sono ancora bozze.",
@@ -1146,8 +1139,6 @@
     "systemHint": "Inviate da Android, arrivano con l'app chiusa.",
     "inAppHint": "Mostrate come messaggio a comparsa mentre l'app è aperta.",
     "permission": "Le notifiche sono disattivate in Android.",
-    "scheduleTitle": "Pianificazione",
-    "everyDays": "Ogni N giorni",
     "atTime": "Alle",
     "daysBefore": "Giorni prima",
     "allow": "Consenti",
@@ -1176,7 +1167,7 @@
     "custom": "Personalizzato",
     "clearAll": "Elimina tutte le notifiche",
     "cleared": "Notifiche eliminate",
-    "autoDraft": "Creare una bozza da solo",
+    "autoDraft": "Dalle notifiche — crea bozze da sole",
     "autoDraftHint": "Un avviso da un'app collegata diventa una bozza."
   },
   "cashFlow": {

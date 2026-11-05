@@ -28,7 +28,6 @@
     "now": "Jetzt",
     "archive": "Archivieren",
     "notImplemented": "Noch nicht gebaut",
-    "viewTransactions": "Zugehörige Buchungen ansehen",
     "selectAll": "Alle auswählen",
     "showAll": "Alle anzeigen",
     "clear": "Löschen"
@@ -157,14 +156,13 @@
     "settings": "Transaktionen",
     "addingTitle": "Erfassen",
     "suggestItems": "Positionen vorschlagen",
-    "fillsTitle": "Was übernommen wird",
+    "fillsTitle": "Beim Wählen eines Postens ausfüllen",
     "splitEven": "Gleichmäßig",
     "fromLast": "Mit der letzten Transaktion beginnen",
-    "assistantTitle": "Assistent",
     "assistantButton": "Assistentenknopf in der Buchung",
     "assistantVoiceFirst": "Sofort zuhören",
     "assistantAutoSave": "Änderungen des Assistenten ohne Rückfrage speichern",
-    "bankDraftFirst": "Als Entwurf speichern",
+    "bankDraftFirst": "Von verbundenen Banken — als Entwurf",
     "useAssistant": "Assistent nutzen",
     "deleteChosen_one": "{{count}} Buchung löschen?",
     "deleteChosen_other": "{{count}} Buchungen löschen?",
@@ -176,7 +174,7 @@
     "addItem": "Artikel hinzufügen",
     "itemsTitle": "Artikel",
     "position": "Artikel",
-    "receiptTitle": "Belege",
+    "incomingTitle": "Eingehende Buchungen",
     "receiptButton": "Beleg scannen",
     "receiptAsk": "Lies diesen Beleg.",
     "receiptUnread": "Beleg konnte nicht gelesen werden",
@@ -335,9 +333,6 @@
     "topLevel": "Oberste Ebene",
     "inside": "In {{parent}}",
     "levelHint": "Legt eine Kategorie der Ebene {{level}} an",
-    "childCount_one": "{{count}} darin",
-    "childCount_other": "{{count}} darin",
-    "level": "Ebene {{level}}",
     "deleteHint": "Die Kategorie verschwindet für immer; die Buchungen bleiben ohne Kategorie."
   },
   "tags": {
@@ -349,8 +344,6 @@
     "errors": {
       "name": "Ein Schlagwort braucht einen Namen."
     },
-    "linked": "Verknüpfte Buchungen",
-    "noLinked": "Damit ist noch nichts versehen.",
     "usage_one": "{{count}} Buchung",
     "usage_other": "{{count}} Buchungen"
   },
@@ -384,6 +377,7 @@
     "emptyHint": "JSON behält alles; CSV öffnet sich überall, verliert aber Beziehungen."
   },
   "connections": {
+    "connected": "Verbunden",
     "empty": "Keine Bankverbindungen",
     "emptyHint": "Verbinde eine Bank mit API, um Buchungen automatisch zu holen.",
     "banksTitle": "Bankverbindungen",
@@ -402,7 +396,6 @@
     "institutionsHint": "Was jede kann, entscheidet das Institut, nicht OSB.",
     "add": "Verbinden",
     "connecting": "Verbindung wird hergestellt …",
-    "connected": "Verbunden",
     "disconnect": "Trennen",
     "disconnectHint": "Die Konten bleiben, samt allem, was schon erfasst ist. Nur die Verknüpfung geht.",
     "lastSynced": "Zuletzt {{when}}",
@@ -719,7 +712,7 @@
     "restore": "Aus einer Sicherung wiederherstellen",
     "restoreHint": "Ersetzt alles, was gerade in der App ist, durch den Inhalt einer .osb-Sicherung. Nichts wird zusammengeführt.",
     "restoreRestart": "Wiederhergestellt. Schließe die App und öffne sie erneut.",
-    "photosRestored": "Belegfotos wiederhergestellt",
+    "photosRestored": "Fotos wiederhergestellt",
     "exportHint": "Nimm deine Daten in der Form mit, die du brauchst.",
     "erase": "Alle Daten löschen",
     "eraseConfirm": "Wirklich alles löschen?",
@@ -1000,7 +993,7 @@
       "recurring": {
         "title": "Wiederkehrende Zahlungen",
         "summary": "Was erstellt wird, wann und was auf Sie wartet.",
-        "body": "Miete, ein Abonnement, ein Gehalt — Geld, das sich nach einem Zeitplan bewegt, kann einmal geschrieben werden und sich wiederholen.\n\n---\n\n## Was eine Wiederholung enthält\n\nEine vollständige Transaktion — Betrag, Konto, Kategorie, Zahlungsempfänger, Notiz — und ein Rhythmus: täglich, wöchentlich, monatlich oder jährlich, ab einem Datum Ihrer Wahl.\n\n## Wann sie ausgeführt wird\n\nDie App prüft dies bei jedem Start, und ein Hintergrundprozess prüft es, während sie geschlossen ist. Jeder fällig gewordene Lauf seit der letzten Prüfung wird erstellt, sodass ein Telefon, das eine Woche lang ausgeschaltet war, die Einträge nachholt, anstatt sie zu verlieren.\n\n## Erinnerungen\n\nEine Erinnerung kann vor einem Lauf eintreffen, zwölf Stunden im Voraus, damit eine Zahlung, die Sie manuell tätigen müssen, nicht erst am Tag danach in Erinnerung gerufen wird.\n\n## Sie anhalten\n\nEine Wiederholung kann angehalten oder gelöscht werden, ohne dass dies die bereits erstellten Transaktionen berührt. Sie sind jetzt gewöhnliche Zeilen.\n\n> Es wird nichts erraten. Eine Wiederholung erstellt genau das, was Sie hineingeschrieben haben, an dem Tag, an dem sie fällig ist, und passt niemals einen Betrag von sich aus an."
+        "body": "Miete, ein Abonnement, ein Gehalt — Geld, das sich nach einem Zeitplan bewegt, kann einmal geschrieben werden und sich wiederholen.\n\n---\n\n## Was eine Wiederholung enthält\n\nEine vollständige Transaktion — Betrag, Konto, Kategorie, Zahlungsempfänger, Notiz — und ein Rhythmus: täglich, wöchentlich, monatlich oder jährlich, ab einem Datum Ihrer Wahl.\n\n## Wann sie ausgeführt wird\n\nDie App prüft dies bei jedem Start, und ein Hintergrundprozess prüft es, während sie geschlossen ist. Jeder fällig gewordene Lauf seit der letzten Prüfung wird erstellt, sodass ein Telefon, das eine Woche lang ausgeschaltet war, die Einträge nachholt, anstatt sie zu verlieren.\n\n## Erinnerungen\n\nJede wiederkehrende Zahlung, die Sie manuell buchen, hat ihre eigene Erinnerung: standardmäßig einen Tag vor Fälligkeit um 12:00. In ihrem Editor legen Sie fest, wie viele Tage vorher und um welche Uhrzeit, oder schalten die Erinnerung aus. Eine Zahlung, die automatisch gebucht wird, braucht keine Erinnerung und bekommt keine.\n\n## Sie anhalten\n\nEine Wiederholung kann angehalten oder gelöscht werden, ohne dass dies die bereits erstellten Transaktionen berührt. Sie sind jetzt gewöhnliche Zeilen.\n\n> Es wird nichts erraten. Eine Wiederholung erstellt genau das, was Sie hineingeschrieben haben, an dem Tag, an dem sie fällig ist, und passt niemals einen Betrag von sich aus an."
       },
       "widget": {
         "title": "Das Widget und der Komposer",
@@ -1077,6 +1070,7 @@
     "interval": "Alle",
     "autoPost": "Automatisch buchen",
     "autoPostHint": "Die Buchung am Fälligkeitstag ohne Nachfrage schreiben.",
+    "reminder": "Erinnerung",
     "skip": "Nächste überspringen",
     "runNow": "Fällige jetzt ausführen",
     "finished": "Beendet",
@@ -1123,7 +1117,7 @@
     "budgetOver": "Budget überschritten",
     "budgetOverHint": "Wenn ein Budget sein Limit überschreitet.",
     "recurringDue": "Wiederkehrende Zahlung fällig",
-    "recurringDueHint": "Einen halben Tag vor einer manuell zu buchenden Zahlung.",
+    "recurringDueHint": "Jede manuell gebuchte Zahlung hat ihre eigene Erinnerung – einen Tag vorher um 12:00, sofern in ihrem Editor nichts anderes eingestellt ist.",
     "recurringDueBody": "{{name}} ist fällig",
     "draftsWaiting": "Entwürfe warten",
     "draftsWaitingHint": "Einige Einträge sind noch Entwürfe.",
@@ -1132,8 +1126,6 @@
     "systemHint": "Von Android gesendet, erscheint auch bei geschlossener App.",
     "inAppHint": "Wird als Toast-Meldung bei geöffneter App angezeigt.",
     "permission": "Mitteilungen sind in Android aus.",
-    "scheduleTitle": "Zeitplan",
-    "everyDays": "Alle N Tage",
     "atTime": "Um",
     "daysBefore": "Tage vorher",
     "allow": "Erlauben",
@@ -1162,7 +1154,7 @@
     "custom": "Eigene",
     "clearAll": "Alle Benachrichtigungen löschen",
     "cleared": "Benachrichtigungen gelöscht",
-    "autoDraft": "Entwurf selbst anlegen",
+    "autoDraft": "Aus Benachrichtigungen — Entwürfe selbst anlegen",
     "autoDraftHint": "Eine Meldung aus einer verknüpften App wird zum Buchungsentwurf."
   },
   "cashFlow": {

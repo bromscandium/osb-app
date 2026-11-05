@@ -20,7 +20,6 @@ import { FIAT_CODES, fiatName } from '@/features/rates/domain/fiat';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import { CurrencyList } from '@/features/rates/components/CurrencyList';
-import { RefreshSection } from '@/features/rates/components/RefreshSection';
 
 const CRYPTO_CODES = new Set(TRACKED_CRYPTO.map((asset) => asset.code));
 const METAL_CODES = new Set(METALS.map((metal) => metal.code));
@@ -136,10 +135,6 @@ const CurrencyScreen = () => {
           />
         ))}
       </SlideTabs>
-
-      <View className={`border-t border-border pt-3 ${LAYOUT.screenX}`}>
-        <RefreshSection />
-      </View>
     </DrawerScreen>
   );
 };

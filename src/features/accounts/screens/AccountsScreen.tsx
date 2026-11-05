@@ -151,7 +151,7 @@ const AccountsScreen = () => {
           <ScreenSectionList
             sections={sections}
             keyExtractor={(item) => item.id}
-            stickySectionHeadersEnabled
+            stickySectionHeadersEnabled={false}
             ListHeaderComponent={
               <NetWorthHeader
                 label={t('accounts.netWorth')}

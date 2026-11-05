@@ -16,6 +16,7 @@ import {
 } from '@/components/overlays/SheetScroll';
 import { useTheme } from '@/lib/theme';
 import { useLockUi } from '@/store/lock-ui';
+import { pushBack } from '@/features/navigation/domain/back-stack';
 
 interface Props {
   visible: boolean;
@@ -41,6 +42,24 @@ export const Overlay = ({ visible, onClose, children, className }: Props) => {
 
   if (open && !mounted) setMounted(true);
   if (visible && children !== shown) setShown(children);
+
+  const closer = useRef(onClose);
+
+  useEffect(() => {
+    closer.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    return pushBack(
+      () => {
+        closer.current();
+        return true;
+      },
+      () => true,
+    );
+  }, [open]);
 
   useEffect(() => {
     if (!mounted) return;

@@ -28,7 +28,6 @@
     "now": "Teraz",
     "archive": "Archiwizuj",
     "notImplemented": "Jeszcze niezrobione",
-    "viewTransactions": "Pokaż jego transakcje",
     "selectAll": "Zaznacz wszystko",
     "showAll": "Pokaż wszystko",
     "clear": "Wyczyść"
@@ -157,14 +156,13 @@
     "settings": "Transakcje",
     "addingTitle": "Dodawanie",
     "suggestItems": "Podpowiadaj pozycje",
-    "fillsTitle": "Co uzupełnić",
+    "fillsTitle": "Po wyborze pozycji uzupełnij",
     "splitEven": "Po równo",
     "fromLast": "Zacznij od ostatniej transakcji",
-    "assistantTitle": "Asystent",
     "assistantButton": "Przycisk asystenta w transakcji",
     "assistantVoiceFirst": "Od razu słuchaj",
     "assistantAutoSave": "Zapisuj zmiany asystenta bez pytania",
-    "bankDraftFirst": "Zapisuj jako szkic",
+    "bankDraftFirst": "Z połączonych banków — jako szkice",
     "useAssistant": "Użyj asystenta",
     "deleteChosen_one": "Usunąć {{count}} transakcję?",
     "deleteChosen_few": "Usunąć {{count}} transakcje?",
@@ -180,7 +178,7 @@
     "addItem": "Dodaj pozycję",
     "itemsTitle": "Pozycje",
     "position": "Pozycja",
-    "receiptTitle": "Paragony",
+    "incomingTitle": "Przychodzące transakcje",
     "receiptButton": "Zeskanuj paragon",
     "receiptAsk": "Odczytaj ten paragon.",
     "receiptUnread": "Nie udało się odczytać paragonu",
@@ -343,11 +341,6 @@
     "topLevel": "Najwyższy poziom",
     "inside": "W {{parent}}",
     "levelHint": "Dodaje kategorię poziomu {{level}}",
-    "childCount_one": "{{count}} w środku",
-    "childCount_few": "{{count}} w środku",
-    "childCount_many": "{{count}} w środku",
-    "childCount_other": "{{count}} w środku",
-    "level": "Poziom {{level}}",
     "deleteHint": "Kategoria zniknie na zawsze; jej transakcje zostaną bez kategorii."
   },
   "tags": {
@@ -359,8 +352,6 @@
     "errors": {
       "name": "Tag potrzebuje nazwy."
     },
-    "linked": "Powiązane transakcje",
-    "noLinked": "Nic jeszcze nie ma tego tagu.",
     "usage_one": "{{count}} transakcja",
     "usage_few": "{{count}} transakcje",
     "usage_many": "{{count}} transakcji",
@@ -396,6 +387,7 @@
     "emptyHint": "JSON zachowuje wszystko; CSV otworzy się wszędzie, ale gubi powiązania."
   },
   "connections": {
+    "connected": "Połączono",
     "empty": "Brak połączeń bankowych",
     "emptyHint": "Podłącz bank z API, żeby pobierać transakcje automatycznie.",
     "banksTitle": "Połączenia bankowe",
@@ -414,7 +406,6 @@
     "institutionsHint": "O tym, co potrafi każde z nich, decyduje instytucja, a nie OSB.",
     "add": "Połącz",
     "connecting": "Łączenie…",
-    "connected": "Połączono",
     "disconnect": "Rozłącz",
     "disconnectHint": "Konta zostają razem ze wszystkim, co już zapisano. Znika tylko powiązanie.",
     "lastSynced": "Ostatnio {{when}}",
@@ -739,7 +730,7 @@
     "restore": "Przywróć z kopii",
     "restoreHint": "Zastępuje wszystko, co jest teraz w aplikacji, zawartością kopii .osb. Nic nie jest scalane.",
     "restoreRestart": "Przywrócono. Zamknij i otwórz aplikację ponownie, żeby to zobaczyć.",
-    "photosRestored": "Zdjęcia paragonów przywrócone",
+    "photosRestored": "Zdjęcia przywrócone",
     "exportHint": "Zabierz swoje dane w takiej postaci, jakiej potrzebujesz.",
     "erase": "Wymaż wszystkie dane",
     "eraseConfirm": "Wymazać wszystko?",
@@ -1022,7 +1013,7 @@
       "recurring": {
         "title": "Płatności cykliczne",
         "summary": "Co jest tworzone, kiedy i co na Ciebie czeka.",
-        "body": "Czynsz, subskrypcja, wypłata — pieniądze, które krążą zgodnie z harmonogramem, można zapisać raz i powtarzać.\n\n---\n\n## Co zawiera płatność cykliczna\n\nTransakcję w całości — kwotę, konto, kategorię, odbiorcę, notatkę — oraz rytm: codzienny, tygodniowy, miesięczny lub roczny, od wybranej przez Ciebie daty.\n\n## Kiedy się uruchamia\n\nAplikacja sprawdza to przy każdym uruchomieniu, a zadanie w tle sprawdza, gdy jest zamknięta. Każde uruchomienie, które stało się należne od ostatniego sprawdzenia, jest tworzone, więc telefon, który był wyłączony przez tydzień, nadrobi zaległości zamiast tracić wpisy.\n\n## Przypomnienia\n\nPrzypomnienie może dotrzeć przed uruchomieniem, dwanaście godzin wcześniej, aby płatność, którą musisz wykonać ręcznie, nie została przypomniana dzień po.\n\n## Zatrzymanie\n\nCykliczność można wstrzymać lub usunąć, a żadne z tych działań nie dotyka transakcji, które zostały już utworzone. Są teraz zwykłymi wierszami.\n\n> Nic nie jest zgadywane. Płatność cykliczna tworzy dokładnie to, co w niej zapisano, w dniu, w którym jest należna, i nigdy sama nie koryguje kwoty."
+        "body": "Czynsz, subskrypcja, wypłata — pieniądze, które krążą zgodnie z harmonogramem, można zapisać raz i powtarzać.\n\n---\n\n## Co zawiera płatność cykliczna\n\nTransakcję w całości — kwotę, konto, kategorię, odbiorcę, notatkę — oraz rytm: codzienny, tygodniowy, miesięczny lub roczny, od wybranej przez Ciebie daty.\n\n## Kiedy się uruchamia\n\nAplikacja sprawdza to przy każdym uruchomieniu, a zadanie w tle sprawdza, gdy jest zamknięta. Każde uruchomienie, które stało się należne od ostatniego sprawdzenia, jest tworzone, więc telefon, który był wyłączony przez tydzień, nadrobi zaległości zamiast tracić wpisy.\n\n## Przypomnienia\n\nKażda cykliczna płatność dodawana ręcznie ma własne przypomnienie: domyślnie dzień przed terminem, o 12:00. W jej edytorze ustawisz, ile dni wcześniej i o której, albo wyłączysz przypomnienie. Płatność zapisywana automatycznie nie potrzebuje przypomnienia i go nie dostaje.\n\n## Zatrzymanie\n\nCykliczność można wstrzymać lub usunąć, a żadne z tych działań nie dotyka transakcji, które zostały już utworzone. Są teraz zwykłymi wierszami.\n\n> Nic nie jest zgadywane. Płatność cykliczna tworzy dokładnie to, co w niej zapisano, w dniu, w którym jest należna, i nigdy sama nie koryguje kwoty."
       },
       "widget": {
         "title": "Widżet i edytor",
@@ -1101,6 +1092,7 @@
     "interval": "Co",
     "autoPost": "Księguj automatycznie",
     "autoPostHint": "Zapisz transakcję w dniu, w którym przypada, bez pytania.",
+    "reminder": "Przypomnienie",
     "skip": "Pomiń następną",
     "runNow": "Wykonaj zaległe",
     "finished": "Zakończony",
@@ -1149,7 +1141,7 @@
     "budgetOver": "Budżet przekroczony",
     "budgetOverHint": "Gdy wydatki przekroczą limit.",
     "recurringDue": "Nadchodząca płatność cykliczna",
-    "recurringDueHint": "Pół dnia przed płatnością dodawaną ręcznie.",
+    "recurringDueHint": "Każda płatność dodawana ręcznie ma własne przypomnienie — dzień wcześniej o 12:00, chyba że w jej edytorze ustawisz inaczej.",
     "recurringDueBody": "Termin płatności: {{name}}",
     "draftsWaiting": "Szkice czekają",
     "draftsWaitingHint": "Część wpisów wciąż jest szkicami.",
@@ -1160,8 +1152,6 @@
     "systemHint": "Wysyłane przez system Android, docierają przy zamkniętej aplikacji.",
     "inAppHint": "Wyświetlane jako dymek, gdy aplikacja jest otwarta.",
     "permission": "Powiadomienia są wyłączone w Androidzie.",
-    "scheduleTitle": "Harmonogram",
-    "everyDays": "Co N dni",
     "atTime": "O godzinie",
     "daysBefore": "Ile dni wcześniej",
     "allow": "Zezwól",
@@ -1190,7 +1180,7 @@
     "custom": "Własny",
     "clearAll": "Wyczyść wszystkie powiadomienia",
     "cleared": "Powiadomienia wyczyszczone",
-    "autoDraft": "Twórz wersję roboczą sam",
+    "autoDraft": "Z powiadomień — szkice tworzone same",
     "autoDraftHint": "Powiadomienie z połączonej aplikacji staje się wersją roboczą."
   },
   "cashFlow": {

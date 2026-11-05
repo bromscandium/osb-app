@@ -28,7 +28,6 @@
     "now": "지금",
     "archive": "보관",
     "notImplemented": "아직 만들지 않았습니다",
-    "viewTransactions": "관련 거래 보기",
     "selectAll": "모두 선택",
     "showAll": "모두 보기",
     "clear": "지우기"
@@ -157,14 +156,13 @@
     "settings": "거래",
     "addingTitle": "추가",
     "suggestItems": "항목 제안",
-    "fillsTitle": "무엇을 채울지",
+    "fillsTitle": "항목을 고르면 채우기",
     "splitEven": "균등",
     "fromLast": "마지막 거래에서 시작",
-    "assistantTitle": "어시스턴트",
     "assistantButton": "거래 화면의 어시스턴트 버튼",
     "assistantVoiceFirst": "바로 듣기 시작",
     "assistantAutoSave": "어시스턴트의 변경을 확인 없이 저장",
-    "bankDraftFirst": "초안으로 저장",
+    "bankDraftFirst": "연결된 은행에서 — 초안으로",
     "useAssistant": "어시스턴트 사용",
     "deleteChosen_other": "거래 {{count}}건을 삭제할까요?",
     "splitParts_other": "{{count}}개 분할",
@@ -174,7 +172,7 @@
     "addItem": "품목 추가",
     "itemsTitle": "품목",
     "position": "품목",
-    "receiptTitle": "영수증",
+    "incomingTitle": "들어오는 거래",
     "receiptButton": "영수증 스캔",
     "receiptAsk": "이 영수증을 읽어 줘.",
     "receiptUnread": "영수증을 읽지 못했습니다",
@@ -331,8 +329,6 @@
     "topLevel": "최상위",
     "inside": "{{parent}} 안",
     "levelHint": "{{level}}단계 분류를 추가합니다",
-    "childCount_other": "안에 {{count}}개",
-    "level": "{{level}}단계",
     "deleteHint": "분류는 영구히 사라지고 거래는 분류 없이 남습니다."
   },
   "tags": {
@@ -344,8 +340,6 @@
     "errors": {
       "name": "태그에는 이름이 필요합니다."
     },
-    "linked": "연결된 거래",
-    "noLinked": "아직 이 태그가 붙은 것이 없습니다.",
     "usage_other": "거래 {{count}}건"
   },
   "backup": {
@@ -378,6 +372,7 @@
     "emptyHint": "JSON은 전부 지킵니다. CSV는 어디서나 열리지만 관계를 잃습니다."
   },
   "connections": {
+    "connected": "연결됨",
     "empty": "은행 연결이 없습니다",
     "emptyHint": "API가 있는 은행을 연결하면 거래가 저절로 들어옵니다.",
     "banksTitle": "은행 연결",
@@ -396,7 +391,6 @@
     "institutionsHint": "각각이 무엇을 할 수 있는지는 기관이 정하며, OSB가 정하지 않습니다.",
     "add": "연결",
     "connecting": "연결 중…",
-    "connected": "연결됨",
     "disconnect": "연결 해제",
     "disconnectHint": "계좌는 이미 기록된 모든 것과 함께 남습니다. 사라지는 것은 연결뿐입니다.",
     "lastSynced": "마지막 {{when}}",
@@ -709,7 +703,7 @@
     "restore": "백업에서 복원",
     "restoreHint": "지금 앱에 있는 모든 것을 .osb 백업의 내용으로 바꿉니다. 합치지 않습니다.",
     "restoreRestart": "복원했습니다. 앱을 닫았다가 다시 여세요.",
-    "photosRestored": "영수증 사진을 복원했습니다",
+    "photosRestored": "사진을 복원했습니다",
     "exportHint": "필요한 모양으로 데이터를 가져가세요.",
     "erase": "모든 데이터 지우기",
     "eraseConfirm": "전부 지울까요?",
@@ -989,7 +983,7 @@
       "recurring": {
         "title": "반복 거래",
         "summary": "생성되는 항목, 시기, 그리고 대기 중인 항목.",
-        "body": "월세, 구독료, 급여 등 일정에 따라 이동하는 돈은 한 번만 입력하고 반복되도록 설정할 수 있습니다.\n\n---\n\n## 반복 설정에 포함되는 내용\n\n금액, 계좌, 카테고리, 수취인, 메모 등 거래의 모든 내용과 선택한 날짜부터 시작하는 일간, 주간, 월간, 연간의 주기가 포함됩니다.\n\n---\n\n## 실행 시점\n\n앱을 시작할 때마다 확인하며, 앱이 닫혀 있는 동안에는 백그라운드 작업이 확인합니다. 마지막 확인 이후 도래한 모든 실행 항목이 생성되므로, 일주일 동안 꺼져 있던 휴대폰도 항목이 누락되는 대신 밀린 항목을 따라잡습니다.\n\n## 알림\n\n알림은 실행 12시간 전에 미리 도착할 수 있으므로, 수동으로 해야 하는 결제를 다음 날 기억해 내는 일이 없도록 합니다.\n\n## 중지하기\n\n반복 거래는 일시 정지하거나 삭제할 수 있으며, 이 작업은 이미 생성된 거래에 영향을 주지 않습니다. 해당 거래들은 이제 일반 거래 내역이 됩니다.\n\n> 추측하여 처리하는 것은 없습니다. 반복 거래는 정확히 작성한 내용대로 예정된 날짜에 생성되며, 스스로 금액을 조정하지 않습니다."
+        "body": "월세, 구독료, 급여 등 일정에 따라 이동하는 돈은 한 번만 입력하고 반복되도록 설정할 수 있습니다.\n\n---\n\n## 반복 설정에 포함되는 내용\n\n금액, 계좌, 카테고리, 수취인, 메모 등 거래의 모든 내용과 선택한 날짜부터 시작하는 일간, 주간, 월간, 연간의 주기가 포함됩니다.\n\n---\n\n## 실행 시점\n\n앱을 시작할 때마다 확인하며, 앱이 닫혀 있는 동안에는 백그라운드 작업이 확인합니다. 마지막 확인 이후 도래한 모든 실행 항목이 생성되므로, 일주일 동안 꺼져 있던 휴대폰도 항목이 누락되는 대신 밀린 항목을 따라잡습니다.\n\n## 알림\n\n수동으로 입력하는 정기 결제마다 자체 알림이 있습니다. 기본값은 예정일 하루 전 12:00입니다. 편집 화면에서 며칠 전, 몇 시에 알릴지 정하거나 알림을 끌 수 있습니다. 자동으로 기록되는 결제는 알림이 필요 없으므로 알림을 받지 않습니다.\n\n## 중지하기\n\n반복 거래는 일시 정지하거나 삭제할 수 있으며, 이 작업은 이미 생성된 거래에 영향을 주지 않습니다. 해당 거래들은 이제 일반 거래 내역이 됩니다.\n\n> 추측하여 처리하는 것은 없습니다. 반복 거래는 정확히 작성한 내용대로 예정된 날짜에 생성되며, 스스로 금액을 조정하지 않습니다."
       },
       "widget": {
         "title": "위젯과 입력 도구",
@@ -1065,6 +1059,7 @@
     "interval": "간격",
     "autoPost": "자동으로 기록",
     "autoPostHint": "정해진 날에 묻지 않고 거래를 적습니다.",
+    "reminder": "알림",
     "skip": "다음 건너뛰기",
     "runNow": "기한 지난 것 실행",
     "finished": "끝남",
@@ -1110,7 +1105,7 @@
     "budgetOver": "예산 초과",
     "budgetOverHint": "예산 한도를 초과했을 때 알려줍니다.",
     "recurringDue": "반복 결제 예정",
-    "recurringDueHint": "수동으로 입력하는 결제 예정일 반일 전에 알려줍니다.",
+    "recurringDueHint": "수동으로 입력하는 결제마다 자체 알림이 있습니다. 편집 화면에서 바꾸지 않으면 하루 전 12:00에 알려줍니다.",
     "recurringDueBody": "{{name}} 결제일입니다",
     "draftsWaiting": "초안이 기다리고 있습니다",
     "draftsWaitingHint": "일부 기록이 아직 초안입니다.",
@@ -1118,8 +1113,6 @@
     "systemHint": "Android를 통해 전송되며 앱이 닫혀 있어도 수신됩니다.",
     "inAppHint": "앱이 열려 있는 동안 토스트 메시지로 표시됩니다.",
     "permission": "Android에서 알림이 꺼져 있습니다.",
-    "scheduleTitle": "일정",
-    "everyDays": "N일마다",
     "atTime": "시각",
     "daysBefore": "며칠 전",
     "allow": "허용",
@@ -1148,7 +1141,7 @@
     "custom": "사용자 지정",
     "clearAll": "모든 알림 삭제",
     "cleared": "알림을 삭제했습니다",
-    "autoDraft": "알아서 초안 만들기",
+    "autoDraft": "알림에서 — 초안 자동 생성",
     "autoDraftHint": "연결된 앱의 알림이 거래 초안이 됩니다."
   },
   "cashFlow": {

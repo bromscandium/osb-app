@@ -191,6 +191,7 @@ export const AccountForm = ({
         <Stack gap="field">
           <Field
             label={t('accounts.name')}
+            quiet
             value={form.name}
             onChangeText={(value) => update('name', value)}
             error={errors.name}
@@ -209,6 +210,7 @@ export const AccountForm = ({
 
           <PickerField
             label={t('accounts.currency')}
+            quiet
             placeholder={t('accounts.currency')}
             searchPlaceholder={t('common.search')}
             options={currencyOptions}
@@ -220,6 +222,7 @@ export const AccountForm = ({
           <IconField
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}
+            quiet
             options={iconChoices(ACCOUNT_ICON_NAMES)}
             value={icon}
             color={color}

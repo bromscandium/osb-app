@@ -1,11 +1,8 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import {
-  loadNoticePrefs,
-  loadNoticeSchedule,
-} from '@/features/notifications/domain/prefs';
-import { timingOf } from '@/features/notifications/domain/schedule';
+import { loadNoticePrefs } from '@/features/notifications/domain/prefs';
+import { defaultTiming } from '@/features/notifications/domain/schedule';
 import { useLiveData } from '@/hooks/useLiveData';
 import { draftCountQuery } from '@/lib/db/repositories/transactions';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
@@ -44,7 +41,7 @@ export const useDraftReminder = (ready: boolean): void => {
 
       const id = await scheduleEvery(
         { title, body: t('notifications.draftsCount', { count }) },
-        timingOf(await loadNoticeSchedule(), 'draftsWaiting'),
+        defaultTiming(),
         channelFor('draftsWaiting'),
         IDENTIFIER,
       );

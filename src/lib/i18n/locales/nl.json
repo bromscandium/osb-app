@@ -28,7 +28,6 @@
     "now": "Nu",
     "archive": "Archiveren",
     "notImplemented": "Nog niet gebouwd",
-    "viewTransactions": "Bijbehorende boekingen tonen",
     "selectAll": "Alles selecteren",
     "showAll": "Alles tonen",
     "clear": "Wissen"
@@ -157,14 +156,13 @@
     "settings": "Transacties",
     "addingTitle": "Toevoegen",
     "suggestItems": "Items voorstellen",
-    "fillsTitle": "Wat wordt ingevuld",
+    "fillsTitle": "Bij het kiezen van een item invullen",
     "splitEven": "Gelijk",
     "fromLast": "Begin bij de laatste transactie",
-    "assistantTitle": "Assistent",
     "assistantButton": "Assistentknop bij een transactie",
     "assistantVoiceFirst": "Meteen luisteren",
     "assistantAutoSave": "Wijzigingen van de assistent zonder vragen opslaan",
-    "bankDraftFirst": "Opslaan als concept",
+    "bankDraftFirst": "Van gekoppelde banken — als concept",
     "useAssistant": "Assistent gebruiken",
     "deleteChosen_one": "{{count}} transactie verwijderen?",
     "deleteChosen_other": "{{count}} transacties verwijderen?",
@@ -176,7 +174,7 @@
     "addItem": "Artikel toevoegen",
     "itemsTitle": "Artikelen",
     "position": "Artikel",
-    "receiptTitle": "Bonnen",
+    "incomingTitle": "Binnenkomende transacties",
     "receiptButton": "Bon scannen",
     "receiptAsk": "Lees deze bon.",
     "receiptUnread": "De bon kon niet gelezen worden",
@@ -335,9 +333,6 @@
     "topLevel": "Bovenste niveau",
     "inside": "In {{parent}}",
     "levelHint": "Voegt een categorie op niveau {{level}} toe",
-    "childCount_one": "{{count}} erin",
-    "childCount_other": "{{count}} erin",
-    "level": "Niveau {{level}}",
     "deleteHint": "De categorie verdwijnt voorgoed; de transacties blijven, zonder categorie."
   },
   "tags": {
@@ -349,8 +344,6 @@
     "errors": {
       "name": "Een label heeft een naam nodig."
     },
-    "linked": "Gekoppelde boekingen",
-    "noLinked": "Hier is nog niets mee gelabeld.",
     "usage_one": "{{count}} boeking",
     "usage_other": "{{count}} boekingen"
   },
@@ -384,6 +377,7 @@
     "emptyHint": "JSON bewaart alles; CSV opent overal maar verliest relaties."
   },
   "connections": {
+    "connected": "Verbonden",
     "empty": "Geen bankkoppelingen",
     "emptyHint": "Koppel een bank met een API om boekingen automatisch op te halen.",
     "banksTitle": "Bankkoppelingen",
@@ -402,7 +396,6 @@
     "institutionsHint": "Wat elk kan, bepaalt de instelling, niet OSB.",
     "add": "Verbinden",
     "connecting": "Verbinden…",
-    "connected": "Verbonden",
     "disconnect": "Verbinding verbreken",
     "disconnectHint": "De rekeningen blijven, met alles wat al is vastgelegd. Alleen de koppeling gaat weg.",
     "lastSynced": "Laatst {{when}}",
@@ -719,7 +712,7 @@
     "restore": "Herstellen uit een reservekopie",
     "restoreHint": "Vervangt alles wat nu in de app staat door de inhoud van een .osb-reservekopie. Er wordt niets samengevoegd.",
     "restoreRestart": "Hersteld. Sluit de app en open hem opnieuw om het te zien.",
-    "photosRestored": "Bonfoto’s hersteld",
+    "photosRestored": "Foto’s hersteld",
     "exportHint": "Neem je gegevens mee in de vorm die je nodig hebt.",
     "erase": "Alle gegevens wissen",
     "eraseConfirm": "Alles wissen?",
@@ -1000,7 +993,7 @@
       "recurring": {
         "title": "Terugkerende betalingen",
         "summary": "Wat er wordt aangemaakt, wanneer, en wat op je wacht.",
-        "body": "Huur, een abonnement, een salaris — geld dat volgens een vast schema beweegt kan eenmalig worden ingevoerd en zich herhalen.\n\n---\n\n## Wat een herhaling bevat\n\nEen volledige transactie — bedrag, rekening, categorie, begunstigde, notitie — en een ritme: dagelijks, wekelijks, maandelijks of jaarlijks, vanaf een datum naar keuze.\n\n## Wanneer het wordt uitgevoerd\n\nDe app controleert bij elke start, en een achtergrondtaak controleert terwijl de app gesloten is. Elke uitvoering die sinds de laatste controle is verschuldigd wordt aangemaakt, zodat een telefoongesprek dat een week uit stond de invoer inhaalt in plaats van deze te verliezen.\n\n## Herinneringen\n\nEen herinnering kan vooraf arriveren, twaalf uur van tevoren, zodat een betaling die je handmatig moet doen niet pas de dag erop wordt opgemerkt.\n\n## Een herhaling stoppen\n\nEen herhaling kan worden gepauzeerd of verwijderd, en geen van beide heeft invloed op de transacties die al zijn aangemaakt. Dat zijn inmiddels gewone regels.\n\n> Er wordt niets gegokt. Een herhaling maakt precies aan wat je hebt ingevoerd, op de vervaldag, en past nooit zelfstandig een bedrag aan."
+        "body": "Huur, een abonnement, een salaris — geld dat volgens een vast schema beweegt kan eenmalig worden ingevoerd en zich herhalen.\n\n---\n\n## Wat een herhaling bevat\n\nEen volledige transactie — bedrag, rekening, categorie, begunstigde, notitie — en een ritme: dagelijks, wekelijks, maandelijks of jaarlijks, vanaf een datum naar keuze.\n\n## Wanneer het wordt uitgevoerd\n\nDe app controleert bij elke start, en een achtergrondtaak controleert terwijl de app gesloten is. Elke uitvoering die sinds de laatste controle is verschuldigd wordt aangemaakt, zodat een telefoongesprek dat een week uit stond de invoer inhaalt in plaats van deze te verliezen.\n\n## Herinneringen\n\nElke terugkerende betaling die je handmatig plaatst heeft een eigen herinnering: standaard een dag voor de vervaldatum, om 12:00. In de editor kies je hoeveel dagen van tevoren en hoe laat, of zet je de herinnering uit. Een betaling die automatisch wordt geplaatst heeft geen herinnering nodig en krijgt er ook geen.\n\n## Een herhaling stoppen\n\nEen herhaling kan worden gepauzeerd of verwijderd, en geen van beide heeft invloed op de transacties die al zijn aangemaakt. Dat zijn inmiddels gewone regels.\n\n> Er wordt niets gegokt. Een herhaling maakt precies aan wat je hebt ingevoerd, op de vervaldag, en past nooit zelfstandig een bedrag aan."
       },
       "widget": {
         "title": "De widget en de invoer",
@@ -1077,6 +1070,7 @@
     "interval": "Elke",
     "autoPost": "Automatisch boeken",
     "autoPostHint": "De boeking op de vervaldag schrijven zonder te vragen.",
+    "reminder": "Herinnering",
     "skip": "Volgende overslaan",
     "runNow": "Vervallen nu uitvoeren",
     "finished": "Afgelopen",
@@ -1123,7 +1117,7 @@
     "budgetOver": "Budget overschreden",
     "budgetOverHint": "Wanneer een budget zijn limiet overschrijdt.",
     "recurringDue": "Terugkerende betaling verschuldigd",
-    "recurringDueHint": "Een halve dag voor een betaling die je handmatig plaatst.",
+    "recurringDueHint": "Elke betaling die je handmatig plaatst heeft een eigen herinnering: een dag van tevoren om 12:00, tenzij anders ingesteld in de editor.",
     "recurringDueBody": "{{name}} is verschuldigd",
     "draftsWaiting": "Concepten wachten",
     "draftsWaitingHint": "Sommige boekingen zijn nog concept.",
@@ -1132,8 +1126,6 @@
     "systemHint": "Verzonden door Android, komt aan met de app gesloten.",
     "inAppHint": "Getoond als melding terwijl de app geopend is.",
     "permission": "Meldingen staan uit in Android.",
-    "scheduleTitle": "Schema",
-    "everyDays": "Elke N dagen",
     "atTime": "Om",
     "daysBefore": "Dagen ervoor",
     "allow": "Toestaan",
@@ -1162,7 +1154,7 @@
     "custom": "Aangepast",
     "clearAll": "Alle meldingen wissen",
     "cleared": "Meldingen gewist",
-    "autoDraft": "Zelf een concept maken",
+    "autoDraft": "Uit meldingen — concepten zelf maken",
     "autoDraftHint": "Een melding van een gekoppelde app wordt een concept."
   },
   "cashFlow": {

@@ -107,6 +107,7 @@ import CalendarDays from 'lucide-react-native/icons/calendar-days';
 import Car from 'lucide-react-native/icons/car';
 import ChartPie from 'lucide-react-native/icons/chart-pie';
 import Check from 'lucide-react-native/icons/check';
+import CircleCheck from 'lucide-react-native/icons/circle-check';
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
@@ -271,6 +272,7 @@ export const ICONS = {
   Ban,
   BadgeCheck,
   Check,
+  CircleCheck,
   Copy,
   X,
   Save,

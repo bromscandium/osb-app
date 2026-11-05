@@ -12,7 +12,8 @@ interface Props {
   icon?: string | null;
   color?: string | null;
   fallback: IconName;
-  onPress: () => void;
+  leading?: React.ReactNode;
+  onPress?: () => void;
 }
 
 export const EntityRow = ({
@@ -22,21 +23,25 @@ export const EntityRow = ({
   icon = null,
   color = null,
   fallback,
+  leading,
   onPress,
 }: Props) => (
   <Pressable
-    accessibilityRole="button"
+    accessibilityRole={onPress ? 'button' : undefined}
     accessibilityLabel={name}
+    disabled={!onPress}
     onPress={onPress}
     className={`flex-row items-center border-b border-border py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
   >
-    <EntityBadge
-      name={name}
-      icon={icon}
-      color={color}
-      fallback={fallback}
-      size={30}
-    />
+    {leading ?? (
+      <EntityBadge
+        name={name}
+        icon={icon}
+        color={color}
+        fallback={fallback}
+        size={30}
+      />
+    )}
 
     <View className="flex-1">
       <Text numberOfLines={1}>{name}</Text>

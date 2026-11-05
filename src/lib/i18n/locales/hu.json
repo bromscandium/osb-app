@@ -28,7 +28,6 @@
     "now": "Most",
     "archive": "Archiválás",
     "notImplemented": "Még nincs kész",
-    "viewTransactions": "Tételeinek megtekintése",
     "selectAll": "Összes kijelölése",
     "showAll": "Összes megjelenítése",
     "clear": "Törlés"
@@ -157,14 +156,13 @@
     "settings": "Tranzakciók",
     "addingTitle": "Rögzítés",
     "suggestItems": "Tételek ajánlása",
-    "fillsTitle": "Mit töltsön ki",
+    "fillsTitle": "Tétel választásakor kitölti",
     "splitEven": "Egyenlően",
     "fromLast": "Az utolsó tranzakcióból induljon",
-    "assistantTitle": "Asszisztens",
     "assistantButton": "Asszisztens gomb a tételen",
     "assistantVoiceFirst": "Azonnal hallgasson",
     "assistantAutoSave": "Az asszisztens változtatásainak mentése kérdés nélkül",
-    "bankDraftFirst": "Mentés piszkozatként",
+    "bankDraftFirst": "Csatolt bankokból — piszkozatként",
     "useAssistant": "Asszisztens használata",
     "deleteChosen_one": "Törli a(z) {{count}} tételt?",
     "deleteChosen_other": "Törli a(z) {{count}} tételt?",
@@ -176,7 +174,7 @@
     "addItem": "Tétel hozzáadása",
     "itemsTitle": "Tételek",
     "position": "Tétel",
-    "receiptTitle": "Nyugták",
+    "incomingTitle": "Bejövő tranzakciók",
     "receiptButton": "Nyugta beolvasása",
     "receiptAsk": "Olvasd el ezt a nyugtát.",
     "receiptUnread": "A nyugtát nem sikerült beolvasni",
@@ -335,9 +333,6 @@
     "topLevel": "Legfelső szint",
     "inside": "Itt: {{parent}}",
     "levelHint": "{{level}}. szintű kategóriát vesz fel",
-    "childCount_one": "{{count}} benne",
-    "childCount_other": "{{count}} benne",
-    "level": "{{level}}. szint",
     "deleteHint": "A kategória véglegesen eltűnik; a tranzakciói kategória nélkül maradnak."
   },
   "tags": {
@@ -349,8 +344,6 @@
     "errors": {
       "name": "A címkének név kell."
     },
-    "linked": "Kapcsolt tételek",
-    "noLinked": "Még semmi sincs ezzel megjelölve.",
     "usage_one": "{{count}} tétel",
     "usage_other": "{{count}} tétel"
   },
@@ -384,6 +377,7 @@
     "emptyHint": "A JSON mindent megőriz; a CSV bárhol megnyílik, de elveszti a kapcsolatokat."
   },
   "connections": {
+    "connected": "Csatlakoztatva",
     "empty": "Nincs bankkapcsolat",
     "emptyHint": "Köss össze egy API-val rendelkező bankot, és a tételek maguktól jönnek.",
     "banksTitle": "Bankkapcsolatok",
@@ -402,7 +396,6 @@
     "institutionsHint": "Hogy melyik mit tud, azt az intézmény dönti el, nem az OSB.",
     "add": "Csatlakozás",
     "connecting": "Csatlakozás…",
-    "connected": "Csatlakoztatva",
     "disconnect": "Leválasztás",
     "disconnectHint": "A számlák megmaradnak mindennel, ami már rögzült. Csak a kapcsolat szűnik meg.",
     "lastSynced": "Legutóbb {{when}}",
@@ -719,7 +712,7 @@
     "restore": "Visszaállítás mentésből",
     "restoreHint": "Mindent lecserél, ami most az alkalmazásban van, egy .osb mentés tartalmára. Semmi sem olvad össze.",
     "restoreRestart": "Visszaállítva. Zárd be és nyisd meg újra az alkalmazást.",
-    "photosRestored": "Nyugtafotók visszaállítva",
+    "photosRestored": "Fotók visszaállítva",
     "exportHint": "Vidd magaddal az adataidat olyan formában, amilyenben kell.",
     "erase": "Minden adat törlése",
     "eraseConfirm": "Törlünk mindent?",
@@ -1000,7 +993,7 @@
       "recurring": {
         "title": "Ismétlődő kifizetések",
         "summary": "Mi jön létre, mikor, és mi várja Önt.",
-        "body": "Lakbér, előfizetés, fizetés – az ütemezés szerint mozgó pénz egyszer beírható és ismétlődhet.\n\n---\n\n## Mit tartalmaz egy ismétlődés\n\nEgy teljes tranzakciót – összeg, számla, kategória, kedvezményezett, megjegyzés – és egy ritmust: napi, heti, havi vagy éves, az Ön által választott dátumtól kezdve.\n\n## Mikor fut le\n\nAz alkalmazás minden indításkor ellenőrzi, a háttérfolyamat pedig bezárt állapotban is. Minden olyan futás, amely az utolsó ellenőrzés óta esedékessé vált, létrejön, így az egy hétig kikapcsolt telefon pótolja a lemaradást ahelyett, hogy elveszítené a tételeket.\n\n## Emlékeztetők\n\nAz emlékeztető megérkezhet a futás előtt, tizenkét órával korábban, így a kézzel intézendő fizetés nem a következő napon jut eszébe.\n\n## Leállítás\n\nAz ismétlődés szüneteltethető vagy törölhető, és egyik sem érinti a már létrehozott tranzakciókat. Azok most már sima sorok.\n\n> Semmi sincs kitalálva. Az ismétlődés pontosan azt hozza létre, amit beleírt, az esedékesség napján, és soha nem módosít önállóan egy összeget."
+        "body": "Lakbér, előfizetés, fizetés – az ütemezés szerint mozgó pénz egyszer beírható és ismétlődhet.\n\n---\n\n## Mit tartalmaz egy ismétlődés\n\nEgy teljes tranzakciót – összeg, számla, kategória, kedvezményezett, megjegyzés – és egy ritmust: napi, heti, havi vagy éves, az Ön által választott dátumtól kezdve.\n\n## Mikor fut le\n\nAz alkalmazás minden indításkor ellenőrzi, a háttérfolyamat pedig bezárt állapotban is. Minden olyan futás, amely az utolsó ellenőrzés óta esedékessé vált, létrejön, így az egy hétig kikapcsolt telefon pótolja a lemaradást ahelyett, hogy elveszítené a tételeket.\n\n## Emlékeztetők\n\nMinden kézzel rögzített ismétlődő fizetésnek saját emlékeztetője van: alapból egy nappal az esedékesség előtt, 12:00-kor. A szerkesztőjében megadhatja, hány nappal előtte és hánykor, vagy kikapcsolhatja az emlékeztetőt. Az automatikusan rögzülő fizetésnek nincs szüksége emlékeztetőre, és nem is kap.\n\n## Leállítás\n\nAz ismétlődés szüneteltethető vagy törölhető, és egyik sem érinti a már létrehozott tranzakciókat. Azok most már sima sorok.\n\n> Semmi sincs kitalálva. Az ismétlődés pontosan azt hozza létre, amit beleírt, az esedékesség napján, és soha nem módosít önállóan egy összeget."
       },
       "widget": {
         "title": "A widget és a szerkesztő",
@@ -1077,6 +1070,7 @@
     "interval": "Minden",
     "autoPost": "Rögzítse automatikusan",
     "autoPostHint": "Rögzítse a tételt az esedékesség napján, kérdés nélkül.",
+    "reminder": "Emlékeztető",
     "skip": "Következő kihagyása",
     "runNow": "Esedékesek futtatása",
     "finished": "Befejeződött",
@@ -1123,7 +1117,7 @@
     "budgetOver": "A keret túllépve",
     "budgetOverHint": "Amikor egy keret túllépi a határát.",
     "recurringDue": "Ismétlődő fizetés esedékes",
-    "recurringDueHint": "Fél nappal egy kézzel rögzítendő fizetés előtt.",
+    "recurringDueHint": "Minden kézzel rögzített fizetésnek saját emlékeztetője van – egy nappal előtte 12:00-kor, hacsak a szerkesztőjében másként nem állítja be.",
     "recurringDueBody": "A(z) {{name}} esedékes",
     "draftsWaiting": "Piszkozatok várnak",
     "draftsWaitingHint": "Néhány tétel még piszkozat.",
@@ -1132,8 +1126,6 @@
     "systemHint": "Az Android küldi, akkor is érkezik, ha az alkalmazás zárva van.",
     "inAppHint": "Felugró üzenetként jelenik meg, amíg az alkalmazás nyitva van.",
     "permission": "Az értesítések ki vannak kapcsolva az Androidban.",
-    "scheduleTitle": "Ütemezés",
-    "everyDays": "N naponta",
     "atTime": "Ekkor",
     "daysBefore": "Hány nappal előtte",
     "allow": "Engedélyezés",
@@ -1162,7 +1154,7 @@
     "custom": "Egyéni",
     "clearAll": "Összes értesítés törlése",
     "cleared": "Értesítések törölve",
-    "autoDraft": "Piszkozat készítése magától",
+    "autoDraft": "Értesítésekből — piszkozat magától",
     "autoDraftHint": "Egy összekapcsolt app értesítése piszkozat lesz."
   },
   "cashFlow": {

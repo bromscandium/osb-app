@@ -201,11 +201,7 @@ const NewTransactionScreen = () => {
             onRemove={(photo) =>
               setWaiting((held) => held.filter((uri) => uri !== photo.uri))
             }
-            onRead={
-              prefs.receiptButton
-                ? (receipt) => fillRef.current?.(fromReceipt(receipt))
-                : undefined
-            }
+            onRead={(receipt) => fillRef.current?.(fromReceipt(receipt))}
           />
         }
         initial={formFromPrefill(prefill, baseCurrency, defaultOccurredAt)}

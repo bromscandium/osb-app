@@ -150,6 +150,7 @@ const shortDate = (iso: string, locale: string): string => {
     return new Intl.DateTimeFormat(locale, {
       day: 'numeric',
       month: 'short',
+      year: 'numeric',
     }).format(new Date(iso));
   } catch {
     return iso.slice(0, 10);
@@ -168,10 +169,11 @@ export const labelOf = (cursor: PeriodCursor, locale: string): string => {
     return `${shortDate(cursor.custom.from, locale)} — ${shortDate(cursor.custom.to, locale)}`;
 
   try {
-    return new Intl.DateTimeFormat(locale, {
-      month: 'long',
-      year: 'numeric',
-    }).format(anchor);
+    const month = new Intl.DateTimeFormat(locale, { month: 'long' }).format(
+      anchor,
+    );
+
+    return `${month} ${String(anchor.getFullYear())}`;
   } catch {
     return cursor.anchor.slice(0, 7);
   }

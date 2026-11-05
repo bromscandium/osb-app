@@ -1,6 +1,7 @@
 import { useLiveQuery } from '@/lib/db/live';
 import { SlideTabs } from '@/components/choice/SlideTabs';
 import { useRouter } from 'expo-router';
+import { useSettled } from '@/hooks/useSettled';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -27,6 +28,7 @@ const CategoriesScreen = () => {
   const [showArchived, setShowArchived] = useState(false);
 
   const { data, ready } = useLiveQuery(categoryListQuery());
+  const settled = useSettled();
 
   const byKind = useMemo(
     () =>
@@ -69,7 +71,7 @@ const CategoriesScreen = () => {
       >
         {byKind.map((sections, index) => (
           <View key={categoryKinds[index]} className="flex-1">
-            {!ready ? (
+            {!ready || !settled ? (
               <LoadingState />
             ) : sections.length === 0 ? (
               <EmptyState
@@ -81,16 +83,12 @@ const CategoriesScreen = () => {
               <ScreenSectionList
                 sections={sections}
                 keyExtractor={(item) => item.category.id}
-                stickySectionHeadersEnabled
+                stickySectionHeadersEnabled={false}
                 renderSectionHeader={({ section }) => (
                   <CategoryTreeRow
                     heading
                     name={categoryLabel(section.key, section.title, t)}
-                    subtitle={
-                      section.description ??
-                      t('categories.childCount', { count: section.data.length })
-                    }
-                    trailing={t('categories.topLevel')}
+                    subtitle={section.description}
                     icon={section.icon}
                     color={section.color}
                     onPress={() => router.push(`/category/${section.key}`)}
@@ -104,7 +102,6 @@ const CategoriesScreen = () => {
                       t,
                     )}
                     subtitle={item.category.description}
-                    trailing={t('categories.level', { level: item.depth })}
                     icon={item.category.icon}
                     color={item.category.color}
                     depth={item.depth - 1}

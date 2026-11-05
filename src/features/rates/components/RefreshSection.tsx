@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 
 import { Choice } from '@/components/ui/Choice';
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
+import { Section } from '@/components/rows/Section';
 import { rateModes, useRatesStore } from '@/store/rates';
 
 export const RefreshSection = () => {
@@ -13,13 +13,7 @@ export const RefreshSection = () => {
   const setMode = useRatesStore((state) => state.setMode);
 
   return (
-    <View className="gap-1">
-      <View className="flex-row items-center gap-3 pb-1">
-        <Text variant="heading" className="flex-1">
-          {t('currency.rateUpdates')}
-        </Text>
-      </View>
-
+    <Section title={t('currency.rateUpdates')}>
       {rateModes.map((value) => {
         const label = t(`currency.modes.${value}`);
         const checked = mode === value;
@@ -40,6 +34,6 @@ export const RefreshSection = () => {
           </Press>
         );
       })}
-    </View>
+    </Section>
   );
 };

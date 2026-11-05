@@ -28,7 +28,6 @@
     "now": "Sekarang",
     "archive": "Arsipkan",
     "notImplemented": "Belum dibuat",
-    "viewTransactions": "Lihat transaksinya",
     "selectAll": "Pilih semua",
     "showAll": "Tampilkan semua",
     "clear": "Hapus"
@@ -157,14 +156,13 @@
     "settings": "Transaksi",
     "addingTitle": "Menambah",
     "suggestItems": "Sarankan item",
-    "fillsTitle": "Apa yang diisi",
+    "fillsTitle": "Saat memilih item, isi",
     "splitEven": "Rata",
     "fromLast": "Mulai dari transaksi terakhir",
-    "assistantTitle": "Asisten",
     "assistantButton": "Tombol asisten di transaksi",
     "assistantVoiceFirst": "Langsung mendengarkan",
     "assistantAutoSave": "Simpan perubahan asisten tanpa konfirmasi",
-    "bankDraftFirst": "Simpan sebagai draf",
+    "bankDraftFirst": "Dari bank terhubung — sebagai draf",
     "useAssistant": "Gunakan asisten",
     "deleteChosen_other": "Hapus {{count}} transaksi?",
     "splitParts_other": "{{count}} bagian",
@@ -174,7 +172,7 @@
     "addItem": "Tambah barang",
     "itemsTitle": "Barang",
     "position": "Barang",
-    "receiptTitle": "Struk",
+    "incomingTitle": "Transaksi masuk",
     "receiptButton": "Pindai struk",
     "receiptAsk": "Baca struk ini.",
     "receiptUnread": "Struk tidak terbaca",
@@ -331,8 +329,6 @@
     "topLevel": "Tingkat teratas",
     "inside": "Di {{parent}}",
     "levelHint": "Menambahkan kategori tingkat {{level}}",
-    "childCount_other": "{{count}} di dalam",
-    "level": "Tingkat {{level}}",
     "deleteHint": "Kategori hilang selamanya; transaksinya tetap ada, tanpa kategori."
   },
   "tags": {
@@ -344,8 +340,6 @@
     "errors": {
       "name": "Tag perlu nama."
     },
-    "linked": "Transaksi terkait",
-    "noLinked": "Belum ada yang diberi tag ini.",
     "usage_other": "{{count}} transaksi"
   },
   "backup": {
@@ -378,6 +372,7 @@
     "emptyHint": "JSON menyimpan semuanya; CSV terbuka di mana saja tapi kehilangan keterkaitan."
   },
   "connections": {
+    "connected": "Terhubung",
     "empty": "Tidak ada koneksi bank",
     "emptyHint": "Hubungkan bank yang punya API agar transaksi datang sendiri.",
     "banksTitle": "Koneksi bank",
@@ -396,7 +391,6 @@
     "institutionsHint": "Apa yang bisa dilakukan masing-masing ditentukan lembaganya, bukan OSB.",
     "add": "Hubungkan",
     "connecting": "Menghubungkan…",
-    "connected": "Terhubung",
     "disconnect": "Putuskan",
     "disconnectHint": "Rekening tetap ada, beserta semua yang sudah tercatat. Yang hilang hanya kaitannya.",
     "lastSynced": "Terakhir {{when}}",
@@ -709,7 +703,7 @@
     "restore": "Pulihkan dari cadangan",
     "restoreHint": "Mengganti semua yang ada di aplikasi sekarang dengan isi cadangan .osb. Tidak ada yang digabungkan.",
     "restoreRestart": "Sudah dipulihkan. Tutup dan buka lagi aplikasinya untuk melihatnya.",
-    "photosRestored": "Foto struk dipulihkan",
+    "photosRestored": "Foto dipulihkan",
     "exportHint": "Bawa data Anda dalam bentuk apa pun yang Anda perlukan.",
     "erase": "Hapus semua data",
     "eraseConfirm": "Hapus semuanya?",
@@ -989,7 +983,7 @@
       "recurring": {
         "title": "Pembayaran berulang",
         "summary": "Apa yang dibuat, kapan, dan apa yang menunggu Anda.",
-        "body": "Sewa, langganan, gaji — uang yang berpindah sesuai jadwal dapat ditulis sekali dan berulang.\n\n---\n\n## Apa yang terkandung dalam pengulangan\n\nTransaksi secara lengkap — jumlah, akun, kategori, penerima pembayaran, catatan — dan jadwal: harian, mingguan, bulanan, atau tahunan, dari tanggal yang Anda pilih.\n\n## Kapan itu berjalan\n\nAplikasi memeriksanya pada setiap awal, dan tugas latar belakang memeriksanya saat aplikasi ditutup. Setiap eksekusi yang sudah jatuh tempo sejak pemeriksaan terakhir akan dibuat, sehingga ponsel yang mati selama seminggu akan mengejar ketertinggalan alih-alih kehilangan entri tersebut.\n\n## Pengingat\n\nPengingat dapat tiba sebelum eksekusi, dua belas jam sebelumnya, sehingga pembayaran yang harus Anda lakukan secara manual tidak diingat sehari setelahnya.\n\n## Menghentikannya\n\nPengulangan dapat dijeda atau dihapus, dan keduanya tidak menyentuh transaksi yang sudah dibuatnya. Semuanya kini menjadi baris biasa.\n\n> Tidak ada yang ditebak. Pengulangan membuat persis seperti yang Anda tulis di dalamnya, pada tanggal jatuh temponya, dan tidak pernah menyesuaikan jumlah dengan sendirinya."
+        "body": "Sewa, langganan, gaji — uang yang berpindah sesuai jadwal dapat ditulis sekali dan berulang.\n\n---\n\n## Apa yang terkandung dalam pengulangan\n\nTransaksi secara lengkap — jumlah, akun, kategori, penerima pembayaran, catatan — dan jadwal: harian, mingguan, bulanan, atau tahunan, dari tanggal yang Anda pilih.\n\n## Kapan itu berjalan\n\nAplikasi memeriksanya pada setiap awal, dan tugas latar belakang memeriksanya saat aplikasi ditutup. Setiap eksekusi yang sudah jatuh tempo sejak pemeriksaan terakhir akan dibuat, sehingga ponsel yang mati selama seminggu akan mengejar ketertinggalan alih-alih kehilangan entri tersebut.\n\n## Pengingat\n\nSetiap pembayaran berulang yang Anda catat manual punya pengingat sendiri: secara default sehari sebelum jatuh tempo, pukul 12:00. Di editornya Anda bisa memilih berapa hari sebelumnya dan jam berapa, atau mematikan pengingat. Pembayaran yang tercatat otomatis tidak memerlukan pengingat dan tidak mendapatkannya.\n\n## Menghentikannya\n\nPengulangan dapat dijeda atau dihapus, dan keduanya tidak menyentuh transaksi yang sudah dibuatnya. Semuanya kini menjadi baris biasa.\n\n> Tidak ada yang ditebak. Pengulangan membuat persis seperti yang Anda tulis di dalamnya, pada tanggal jatuh temponya, dan tidak pernah menyesuaikan jumlah dengan sendirinya."
       },
       "widget": {
         "title": "Widget dan komposer",
@@ -1065,6 +1059,7 @@
     "interval": "Setiap",
     "autoPost": "Catat otomatis",
     "autoPostHint": "Tuliskan transaksinya pada hari jatuh tempo tanpa bertanya.",
+    "reminder": "Pengingat",
     "skip": "Lewati yang berikutnya",
     "runNow": "Jalankan yang jatuh tempo",
     "finished": "Selesai",
@@ -1110,7 +1105,7 @@
     "budgetOver": "Anggaran terlampaui",
     "budgetOverHint": "Ketika pengeluaran melebihi batas anggaran.",
     "recurringDue": "Jatuh tempo pembayaran berulang",
-    "recurringDueHint": "Setengah hari sebelum pembayaran yang Anda catat secara manual.",
+    "recurringDueHint": "Setiap pembayaran yang Anda catat manual punya pengingat sendiri — sehari sebelumnya pukul 12:00, kecuali diatur lain di editornya.",
     "recurringDueBody": "{{name}} sudah jatuh tempo",
     "draftsWaiting": "Ada draf menunggu",
     "draftsWaitingHint": "Sebagian catatan masih berupa draf.",
@@ -1118,8 +1113,6 @@
     "systemHint": "Dikirim oleh Android, diterima saat aplikasi ditutup.",
     "inAppHint": "Ditampilkan sebagai toast saat aplikasi terbuka.",
     "permission": "Notifikasi dimatikan di Android.",
-    "scheduleTitle": "Jadwal",
-    "everyDays": "Setiap N hari",
     "atTime": "Pukul",
     "daysBefore": "Berapa hari sebelum",
     "allow": "Izinkan",
@@ -1148,7 +1141,7 @@
     "custom": "Kustom",
     "clearAll": "Hapus semua notifikasi",
     "cleared": "Notifikasi dihapus",
-    "autoDraft": "Buat draf sendiri",
+    "autoDraft": "Dari notifikasi — buat draf otomatis",
     "autoDraftHint": "Notifikasi dari aplikasi tertaut menjadi draf transaksi."
   },
   "cashFlow": {

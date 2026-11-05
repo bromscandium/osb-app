@@ -28,7 +28,6 @@
     "now": "Ahora",
     "archive": "Archivar",
     "notImplemented": "Aún sin construir",
-    "viewTransactions": "Ver sus movimientos",
     "selectAll": "Seleccionar todo",
     "showAll": "Mostrar todo",
     "clear": "Borrar"
@@ -157,14 +156,13 @@
     "settings": "Transacciones",
     "addingTitle": "Añadir",
     "suggestItems": "Sugerir conceptos",
-    "fillsTitle": "Qué se rellena",
+    "fillsTitle": "Al elegir un artículo, rellenar",
     "splitEven": "Por igual",
     "fromLast": "Empezar por la última transacción",
-    "assistantTitle": "Asistente",
     "assistantButton": "Botón del asistente en la transacción",
     "assistantVoiceFirst": "Empezar a escuchar de inmediato",
     "assistantAutoSave": "Guardar los cambios del asistente sin preguntar",
-    "bankDraftFirst": "Guardar como borrador",
+    "bankDraftFirst": "De bancos conectados — como borradores",
     "useAssistant": "Usar el asistente",
     "deleteChosen_one": "¿Borrar {{count}} transacción?",
     "deleteChosen_many": "¿Borrar {{count}} transacciones?",
@@ -178,7 +176,7 @@
     "addItem": "Añadir artículo",
     "itemsTitle": "Artículos",
     "position": "Artículo",
-    "receiptTitle": "Recibos",
+    "incomingTitle": "Transacciones entrantes",
     "receiptButton": "Escanear recibo",
     "receiptAsk": "Lee este recibo.",
     "receiptUnread": "No se pudo leer el recibo",
@@ -339,10 +337,6 @@
     "topLevel": "Primer nivel",
     "inside": "En {{parent}}",
     "levelHint": "Añade una categoría de nivel {{level}}",
-    "childCount_one": "{{count}} dentro",
-    "childCount_many": "{{count}} dentro",
-    "childCount_other": "{{count}} dentro",
-    "level": "Nivel {{level}}",
     "deleteHint": "La categoría desaparece para siempre; sus transacciones quedan sin categoría."
   },
   "tags": {
@@ -354,8 +348,6 @@
     "errors": {
       "name": "La etiqueta necesita un nombre."
     },
-    "linked": "Movimientos vinculados",
-    "noLinked": "Todavía no hay nada con esta etiqueta.",
     "usage_one": "{{count}} movimiento",
     "usage_many": "{{count}} movimientos",
     "usage_other": "{{count}} movimientos"
@@ -390,6 +382,7 @@
     "emptyHint": "JSON lo conserva todo; CSV se abre en cualquier sitio pero pierde relaciones."
   },
   "connections": {
+    "connected": "Conectado",
     "empty": "Sin conexiones bancarias",
     "emptyHint": "Conecta un banco con API para sincronizar movimientos automáticamente.",
     "banksTitle": "Conexiones bancarias",
@@ -408,7 +401,6 @@
     "institutionsHint": "Lo que puede hacer cada una lo decide la entidad, no OSB.",
     "add": "Conectar",
     "connecting": "Conectando…",
-    "connected": "Conectado",
     "disconnect": "Desconectar",
     "disconnectHint": "Las cuentas se quedan, con todo lo ya registrado. Solo se va el vínculo.",
     "lastSynced": "Última vez {{when}}",
@@ -729,7 +721,7 @@
     "restore": "Restaurar desde una copia",
     "restoreHint": "Sustituye todo lo que hay ahora en la aplicación por el contenido de una copia .osb. No se fusiona nada.",
     "restoreRestart": "Restaurado. Cierra y vuelve a abrir la aplicación para verlo.",
-    "photosRestored": "Fotos de recibos restauradas",
+    "photosRestored": "Fotos restauradas",
     "exportHint": "Llévate tus datos en el formato que necesites.",
     "erase": "Borrar todos los datos",
     "eraseConfirm": "¿Borrar todo?",
@@ -1011,7 +1003,7 @@
       "recurring": {
         "title": "Pagos recurrentes",
         "summary": "Qué se crea, cuándo y qué te espera.",
-        "body": "Alquiler, una suscripción, un salario: el dinero que se mueve según un horario se puede escribir una vez y repetirse.\n\n---\n\n## Qué contiene una recurrencia\n\nUna transacción completa (cantidad, cuenta, categoría, beneficiario, nota) y un ritmo: diario, semanal, mensual o anual, a partir de una fecha que elijas.\n\n## Cuándo se ejecuta\n\nLa aplicación comprueba cada inicio, y una tarea en segundo plano comprueba mientras está cerrada. Se crea cada ejecución que se haya vencido desde la última comprobación, por lo que un teléfono que estuvo apagado durante una semana se pone al día en lugar de perder las entradas.\n\n## Recordatorios\n\nUn recordatorio puede llegar antes de una ejecución, doce horas antes, para que un pago que debas hacer a mano no se recuerde el día después.\n\n## Cómo detener una\n\nUna recurrencia se puede pausar o eliminar, y ninguna de las dos opciones afecta a las transacciones que ya creó. Ahora son filas ordinarias.\n\n> No se adivina nada. Una recurrencia crea exactamente lo que escribiste en ella, en la fecha en que vence, y nunca ajusta una cantidad por sí misma."
+        "body": "Alquiler, una suscripción, un salario: el dinero que se mueve según un horario se puede escribir una vez y repetirse.\n\n---\n\n## Qué contiene una recurrencia\n\nUna transacción completa (cantidad, cuenta, categoría, beneficiario, nota) y un ritmo: diario, semanal, mensual o anual, a partir de una fecha que elijas.\n\n## Cuándo se ejecuta\n\nLa aplicación comprueba cada inicio, y una tarea en segundo plano comprueba mientras está cerrada. Se crea cada ejecución que se haya vencido desde la última comprobación, por lo que un teléfono que estuvo apagado durante una semana se pone al día en lugar de perder las entradas.\n\n## Recordatorios\n\nCada pago recurrente que registras manualmente tiene su propio recordatorio: por defecto, un día antes del vencimiento a las 12:00. En su editor eliges cuántos días antes y a qué hora, o desactivas el recordatorio. Un pago que se registra automáticamente no necesita recordatorio y no lo recibe.\n\n## Cómo detener una\n\nUna recurrencia se puede pausar o eliminar, y ninguna de las dos opciones afecta a las transacciones que ya creó. Ahora son filas ordinarias.\n\n> No se adivina nada. Una recurrencia crea exactamente lo que escribiste en ella, en la fecha en que vence, y nunca ajusta una cantidad por sí misma."
       },
       "widget": {
         "title": "El widget y el compositor",
@@ -1089,6 +1081,7 @@
     "interval": "Cada",
     "autoPost": "Registrar automáticamente",
     "autoPostHint": "Escribir el movimiento el día previsto sin preguntar.",
+    "reminder": "Recordatorio",
     "skip": "Saltar el siguiente",
     "runNow": "Ejecutar los pendientes",
     "finished": "Terminada",
@@ -1136,7 +1129,7 @@
     "budgetOver": "Presupuesto excedido",
     "budgetOverHint": "Cuando un presupuesto supera su límite.",
     "recurringDue": "Pago recurrente por vencer",
-    "recurringDueHint": "Medio día antes de un pago que registras manualmente.",
+    "recurringDueHint": "Cada pago que registras manualmente tiene su propio recordatorio: un día antes a las 12:00, salvo que lo cambies en su editor.",
     "recurringDueBody": "Vence {{name}}",
     "draftsWaiting": "Hay borradores esperando",
     "draftsWaitingHint": "Algunos apuntes siguen siendo borradores.",
@@ -1146,8 +1139,6 @@
     "systemHint": "Enviada por Android, llega con la aplicación cerrada.",
     "inAppHint": "Se muestra como un mensaje emergente mientras la aplicación está abierta.",
     "permission": "Las notificaciones están desactivadas en Android.",
-    "scheduleTitle": "Horario",
-    "everyDays": "Cada N días",
     "atTime": "A las",
     "daysBefore": "Días antes",
     "allow": "Permitir",
@@ -1176,7 +1167,7 @@
     "custom": "Personalizado",
     "clearAll": "Borrar todas las notificaciones",
     "cleared": "Notificaciones borradas",
-    "autoDraft": "Crear un borrador solo",
+    "autoDraft": "De notificaciones — crear borradores solos",
     "autoDraftHint": "Un aviso de una app vinculada se vuelve un borrador."
   },
   "cashFlow": {

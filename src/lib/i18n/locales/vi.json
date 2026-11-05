@@ -28,7 +28,6 @@
     "now": "Bây giờ",
     "archive": "Lưu trữ",
     "notImplemented": "Chưa làm",
-    "viewTransactions": "Xem giao dịch của nó",
     "selectAll": "Chọn tất cả",
     "showAll": "Hiện tất cả",
     "clear": "Xoá"
@@ -157,14 +156,13 @@
     "settings": "Giao dịch",
     "addingTitle": "Thêm mới",
     "suggestItems": "Gợi ý mục",
-    "fillsTitle": "Điền những gì",
+    "fillsTitle": "Khi chọn mục, điền",
     "splitEven": "Chia đều",
     "fromLast": "Bắt đầu từ giao dịch gần nhất",
-    "assistantTitle": "Trợ lý",
     "assistantButton": "Nút trợ lý trong giao dịch",
     "assistantVoiceFirst": "Nghe ngay lập tức",
     "assistantAutoSave": "Lưu thay đổi của trợ lý mà không hỏi",
-    "bankDraftFirst": "Lưu dưới dạng bản nháp",
+    "bankDraftFirst": "Từ ngân hàng đã kết nối — dạng nháp",
     "useAssistant": "Dùng trợ lý",
     "deleteChosen_other": "Xoá {{count}} giao dịch?",
     "splitParts_other": "{{count}} phần",
@@ -174,7 +172,7 @@
     "addItem": "Thêm mặt hàng",
     "itemsTitle": "Mặt hàng",
     "position": "Mặt hàng",
-    "receiptTitle": "Hóa đơn",
+    "incomingTitle": "Giao dịch đến",
     "receiptButton": "Quét hóa đơn",
     "receiptAsk": "Đọc hóa đơn này.",
     "receiptUnread": "Không đọc được hóa đơn",
@@ -331,8 +329,6 @@
     "topLevel": "Cấp cao nhất",
     "inside": "Trong {{parent}}",
     "levelHint": "Thêm hạng mục cấp {{level}}",
-    "childCount_other": "{{count}} bên trong",
-    "level": "Cấp {{level}}",
     "deleteHint": "Danh mục sẽ mất vĩnh viễn; các giao dịch còn lại sẽ không có danh mục."
   },
   "tags": {
@@ -344,8 +340,6 @@
     "errors": {
       "name": "Thẻ cần một cái tên."
     },
-    "linked": "Giao dịch liên quan",
-    "noLinked": "Chưa có gì mang thẻ này.",
     "usage_other": "{{count}} giao dịch"
   },
   "backup": {
@@ -378,6 +372,7 @@
     "emptyHint": "JSON giữ lại mọi thứ; CSV mở được ở đâu cũng được nhưng mất liên kết."
   },
   "connections": {
+    "connected": "Đã kết nối",
     "empty": "Không có kết nối ngân hàng",
     "emptyHint": "Kết nối một ngân hàng có API để giao dịch tự về.",
     "banksTitle": "Kết nối ngân hàng",
@@ -396,7 +391,6 @@
     "institutionsHint": "Mỗi bên làm được gì là do tổ chức đó quyết định, không phải OSB.",
     "add": "Kết nối",
     "connecting": "Đang kết nối…",
-    "connected": "Đã kết nối",
     "disconnect": "Ngắt kết nối",
     "disconnectHint": "Các tài khoản vẫn còn, cùng mọi thứ đã ghi. Chỉ mối liên kết là mất.",
     "lastSynced": "Lần cuối {{when}}",
@@ -709,7 +703,7 @@
     "restore": "Khôi phục từ bản sao lưu",
     "restoreHint": "Thay toàn bộ những gì đang có trong ứng dụng bằng nội dung của bản .osb. Không gộp gì cả.",
     "restoreRestart": "Đã khôi phục. Hãy đóng rồi mở lại ứng dụng để thấy.",
-    "photosRestored": "Đã khôi phục ảnh hóa đơn",
+    "photosRestored": "Đã khôi phục ảnh",
     "exportHint": "Mang dữ liệu của bạn đi theo dạng bạn cần.",
     "erase": "Xoá toàn bộ dữ liệu",
     "eraseConfirm": "Xoá tất cả?",
@@ -989,7 +983,7 @@
       "recurring": {
         "title": "Khoản thanh toán định kỳ",
         "summary": "Những gì được tạo, khi nào và những gì đang chờ bạn.",
-        "body": "Tiền thuê nhà, tiền thuê bao, tiền lương — tiền di chuyển theo lịch trình có thể được nhập một lần và lặp lại.\n\n---\n\n## Khoản định kỳ gồm những gì\n\nMột giao dịch hoàn chỉnh — số tiền, tài khoản, danh mục, người nhận, ghi chú — và lịch trình: hàng ngày, hàng tuần, hàng tháng hoặc hàng năm, bắt đầu từ ngày bạn chọn.\n\n## Khi nào giao dịch chạy\n\nỨng dụng kiểm tra mỗi khi khởi động và một tiến trình nền kiểm tra khi ứng dụng đóng. Mọi lượt chạy đến hạn kể từ lần kiểm tra trước đều được tạo, do đó điện thoại tắt nguồn trong một tuần vẫn cập nhật lại thay vì mất các mục nhập.\n\n## Nhắc nhở\n\nLời nhắc có thể đến trước khi chạy mười hai khoản giờ, để một khoản thanh toán bạn phải thực hiện thủ công không bị quên vào ngày hôm sau.\n\n## Dừng khoản định kỳ\n\nMột khoản định kỳ có thể bị tạm dừng hoặc xóa, và không thao tác nào ảnh hưởng đến các giao dịch đã được tạo trước đó. Chúng giờ là các dòng thông thường.\n\n> Không có sự phỏng đoán nào. Khoản định kỳ tạo chính xác những gì bạn đã nhập vào đó, vào ngày đến hạn và không bao giờ tự động điều chỉnh số tiền."
+        "body": "Tiền thuê nhà, tiền thuê bao, tiền lương — tiền di chuyển theo lịch trình có thể được nhập một lần và lặp lại.\n\n---\n\n## Khoản định kỳ gồm những gì\n\nMột giao dịch hoàn chỉnh — số tiền, tài khoản, danh mục, người nhận, ghi chú — và lịch trình: hàng ngày, hàng tuần, hàng tháng hoặc hàng năm, bắt đầu từ ngày bạn chọn.\n\n## Khi nào giao dịch chạy\n\nỨng dụng kiểm tra mỗi khi khởi động và một tiến trình nền kiểm tra khi ứng dụng đóng. Mọi lượt chạy đến hạn kể từ lần kiểm tra trước đều được tạo, do đó điện thoại tắt nguồn trong một tuần vẫn cập nhật lại thay vì mất các mục nhập.\n\n## Nhắc nhở\n\nMỗi khoản thanh toán định kỳ bạn nhập thủ công có lời nhắc riêng: mặc định trước ngày đến hạn một ngày, lúc 12:00. Trong trình chỉnh sửa của nó, bạn chọn nhắc trước bao nhiêu ngày và lúc mấy giờ, hoặc tắt lời nhắc. Khoản thanh toán tự động ghi không cần lời nhắc và sẽ không nhận lời nhắc.\n\n## Dừng khoản định kỳ\n\nMột khoản định kỳ có thể bị tạm dừng hoặc xóa, và không thao tác nào ảnh hưởng đến các giao dịch đã được tạo trước đó. Chúng giờ là các dòng thông thường.\n\n> Không có sự phỏng đoán nào. Khoản định kỳ tạo chính xác những gì bạn đã nhập vào đó, vào ngày đến hạn và không bao giờ tự động điều chỉnh số tiền."
       },
       "widget": {
         "title": "Tiện ích và công cụ nhập",
@@ -1065,6 +1059,7 @@
     "interval": "Mỗi",
     "autoPost": "Ghi sổ tự động",
     "autoPostHint": "Ghi giao dịch vào ngày đến hạn mà không hỏi.",
+    "reminder": "Nhắc nhở",
     "skip": "Bỏ qua lần tới",
     "runNow": "Chạy những khoản đến hạn",
     "finished": "Đã xong",
@@ -1110,7 +1105,7 @@
     "budgetOver": "Vượt ngân sách",
     "budgetOverHint": "Khi ngân sách vượt quá giới hạn.",
     "recurringDue": "Đến hạn thanh toán định kỳ",
-    "recurringDueHint": "Nửa ngày trước khoản thanh toán bạn nhập thủ công.",
+    "recurringDueHint": "Mỗi khoản thanh toán bạn nhập thủ công có lời nhắc riêng — trước một ngày lúc 12:00, trừ khi bạn đặt khác trong trình chỉnh sửa của nó.",
     "recurringDueBody": "{{name}} đã đến hạn",
     "draftsWaiting": "Bản nháp đang chờ",
     "draftsWaitingHint": "Một số ghi chép vẫn là bản nháp.",
@@ -1118,8 +1113,6 @@
     "systemHint": "Gửi qua Android, xuất hiện khi ứng dụng đóng.",
     "inAppHint": "Hiển thị dạng thông báo nổi khi ứng dụng đang mở.",
     "permission": "Thông báo đang tắt trong Android.",
-    "scheduleTitle": "Lịch",
-    "everyDays": "Mỗi N ngày",
     "atTime": "Lúc",
     "daysBefore": "Trước bao nhiêu ngày",
     "allow": "Cho phép",
@@ -1148,7 +1141,7 @@
     "custom": "Tùy chỉnh",
     "clearAll": "Xóa tất cả thông báo",
     "cleared": "Đã xóa thông báo",
-    "autoDraft": "Tự tạo bản nháp",
+    "autoDraft": "Từ thông báo — tự tạo bản nháp",
     "autoDraftHint": "Thông báo từ ứng dụng đã liên kết trở thành bản nháp."
   },
   "cashFlow": {

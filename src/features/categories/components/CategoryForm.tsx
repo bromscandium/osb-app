@@ -9,6 +9,7 @@ import { Field } from '@/components/fields/Field';
 import { IconField } from '@/components/fields/IconField';
 import { Segmented } from '@/components/choice/Segmented';
 import { PickerField } from '@/components/fields/PickerField';
+import { View } from 'react-native';
 import { Section } from '@/components/rows/Section';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { newId } from '@/lib/id';
@@ -115,6 +116,7 @@ export const CategoryForm = ({
         <Stack gap="field">
           <Field
             label={t('categories.name')}
+            quiet
             value={form.name}
             onChangeText={(name) => {
               setForm((current) => ({ ...current, name }));
@@ -134,6 +136,7 @@ export const CategoryForm = ({
           <IconField
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}
+            quiet
             options={iconChoices(CATEGORY_ICON_NAMES)}
             value={icon}
             color={color}
@@ -141,6 +144,8 @@ export const CategoryForm = ({
               setForm((current) => ({ ...current, icon: value }))
             }
           />
+
+          <View className="border-t border-border" />
 
           <ColorField
             label={t('common.color')}

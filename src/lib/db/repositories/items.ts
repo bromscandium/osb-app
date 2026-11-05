@@ -1,7 +1,7 @@
-import { and, asc, desc, eq, gte, inArray, or, sql } from 'drizzle-orm';
-import type { AnyColumn, SQL } from 'drizzle-orm';
+import { asc, eq, inArray, or, sql } from 'drizzle-orm';
 
 import {
+  accounts,
   categories,
   db,
   items,
@@ -10,7 +10,6 @@ import {
 } from '@/lib/db';
 import { newId } from '@/lib/id';
 import { allItemsIn } from '@/features/transactions/domain/items';
-import type { ItemFilter } from '@/features/items/domain/filter';
 
 const usageByItem = () =>
   db
@@ -60,23 +59,16 @@ export const itemListQuery = () => {
     .orderBy(asc(items.name));
 };
 
-const KIND_COLUMNS = {
-  expense: 'expense_usage',
-  income: 'income_usage',
-  transfer: 'transfer_usage',
-} as const;
-
-export const itemPageQuery = (
-  filter: ItemFilter,
-  query: string,
-  limit: number,
-) => {
+export const itemPageQuery = (query: string, limit: number) => {
   const counted = usageByItem();
 
-  const usage = sql<number>`coalesce(${counted.usage}, 0)`;
-  const kindUsage = sql<number>`coalesce(${sql.raw(
-    `${counted._.alias}.${KIND_COLUMNS[filter.kind]}`,
-  )}, 0)`;
+  const latest = sql`(
+    select ti.transaction_id from transaction_items ti
+    inner join transactions lt on lt.id = ti.transaction_id
+    where ti.item_id = ${items.id}
+    order by lt.occurred_at desc
+    limit 1
+  )`;
 
   const needle = query.trim();
   const escaped = needle.replace(/[\\%_]/gu, (one) => `\\${one}`);
@@ -89,10 +81,6 @@ export const itemPageQuery = (
     ]),
   ].map((one) => `%${one}%`);
 
-  const matches = (column: SQL | AnyColumn): SQL =>
-    or(...shapes.map((shape) => sql`${column} like ${shape} escape '\\'`)) ??
-    sql`1 = 1`;
-
   return db
     .select({
       id: items.id,
@@ -100,34 +88,29 @@ export const itemPageQuery = (
       amount: items.amount,
       archived: items.archived,
       defaultCategoryId: items.defaultCategoryId,
-      defaultCategoryName: categories.name,
-      usage,
-      kindUsage,
+      usage: sql<number>`coalesce(${counted.usage}, 0)`,
+      categoryName: categories.name,
+      categoryColor: categories.color,
+      categoryIcon: categories.icon,
+      accountName: accounts.name,
+      accountColor: accounts.color,
+      accountIcon: accounts.icon,
     })
     .from(items)
-    .leftJoin(categories, eq(items.defaultCategoryId, categories.id))
     .leftJoin(counted, eq(counted.itemId, items.id))
+    .leftJoin(transactions, eq(transactions.id, latest))
+    .leftJoin(categories, eq(categories.id, transactions.categoryId))
+    .leftJoin(accounts, eq(accounts.id, transactions.accountId))
     .where(
-      and(
-        or(sql`${usage} = 0`, sql`${kindUsage} > 0`),
-        gte(kindUsage, filter.atLeast),
-        needle
-          ? or(
-              matches(items.name),
-              matches(sql`coalesce(${categories.name}, '')`),
-            )
-          : undefined,
-      ),
+      needle
+        ? or(
+            ...shapes.map(
+              (shape) => sql`${items.name} like ${shape} escape '\\'`,
+            ),
+          )
+        : undefined,
     )
-    .orderBy(
-      ...(filter.order === 'az'
-        ? [asc(items.name)]
-        : filter.order === 'za'
-          ? [desc(items.name)]
-          : filter.order === 'least'
-            ? [asc(usage), asc(items.name)]
-            : [desc(usage), asc(items.name)]),
-    )
+    .orderBy(asc(items.name))
     .limit(limit);
 };
 

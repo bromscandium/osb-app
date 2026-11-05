@@ -28,7 +28,6 @@
     "now": "Teď",
     "archive": "Archivovat",
     "notImplemented": "Zatím neuděláno",
-    "viewTransactions": "Zobrazit jeho transakce",
     "selectAll": "Vybrat vše",
     "showAll": "Zobrazit vše",
     "clear": "Smazat"
@@ -157,14 +156,13 @@
     "settings": "Transakce",
     "addingTitle": "Přidávání",
     "suggestItems": "Navrhovat položky",
-    "fillsTitle": "Co doplnit",
+    "fillsTitle": "Při výběru položky vyplnit",
     "splitEven": "Rovným dílem",
     "fromLast": "Začít od poslední transakce",
-    "assistantTitle": "Asistent",
     "assistantButton": "Tlačítko asistenta v transakci",
     "assistantVoiceFirst": "Rovnou poslouchat hlas",
     "assistantAutoSave": "Ukládat změny asistenta bez potvrzení",
-    "bankDraftFirst": "Ukládat jako koncept",
+    "bankDraftFirst": "Z připojených bank — jako koncepty",
     "useAssistant": "Použít asistenta",
     "deleteChosen_one": "Smazat {{count}} záznam?",
     "deleteChosen_few": "Smazat {{count}} záznamy?",
@@ -180,7 +178,7 @@
     "addItem": "Přidat položku",
     "itemsTitle": "Položky",
     "position": "Položka",
-    "receiptTitle": "Účtenky",
+    "incomingTitle": "Příchozí transakce",
     "receiptButton": "Naskenovat účtenku",
     "receiptAsk": "Přečti tuto účtenku.",
     "receiptUnread": "Účtenku se nepodařilo přečíst",
@@ -343,11 +341,6 @@
     "topLevel": "Nejvyšší úroveň",
     "inside": "V {{parent}}",
     "levelHint": "Přidá kategorii úrovně {{level}}",
-    "childCount_one": "{{count}} uvnitř",
-    "childCount_few": "{{count}} uvnitř",
-    "childCount_many": "{{count}} uvnitř",
-    "childCount_other": "{{count}} uvnitř",
-    "level": "Úroveň {{level}}",
     "deleteHint": "Kategorie zmizí natrvalo; transakce zůstanou bez kategorie."
   },
   "tags": {
@@ -359,8 +352,6 @@
     "errors": {
       "name": "Štítek potřebuje název."
     },
-    "linked": "Propojené transakce",
-    "noLinked": "Zatím tímto nic označeno není.",
     "usage_one": "{{count}} transakce",
     "usage_few": "{{count}} transakce",
     "usage_many": "{{count}} transakce",
@@ -396,6 +387,7 @@
     "emptyHint": "JSON zachová vše; CSV otevřete kdekoli, ale ztratí vazby."
   },
   "connections": {
+    "connected": "Připojeno",
     "empty": "Žádná bankovní propojení",
     "emptyHint": "Propojte banku s API a transakce se budou stahovat samy.",
     "banksTitle": "Bankovní propojení",
@@ -414,7 +406,6 @@
     "institutionsHint": "Co která umí, rozhoduje instituce, ne OSB.",
     "add": "Připojit",
     "connecting": "Připojuji…",
-    "connected": "Připojeno",
     "disconnect": "Odpojit",
     "disconnectHint": "Účty zůstanou i se vším, co už je zapsané. Zmizí jen propojení.",
     "lastSynced": "Naposledy {{when}}",
@@ -739,7 +730,7 @@
     "restore": "Obnovit ze zálohy",
     "restoreHint": "Nahradí vše, co je teď v aplikaci, obsahem zálohy .osb. Nic se neslučuje.",
     "restoreRestart": "Obnoveno. Zavřete aplikaci a znovu ji otevřete.",
-    "photosRestored": "Fotky účtenek obnoveny",
+    "photosRestored": "Fotky obnoveny",
     "exportHint": "Odneste si data v takové podobě, jakou potřebujete.",
     "erase": "Vymazat všechna data",
     "eraseConfirm": "Vymazat vše?",
@@ -1022,7 +1013,7 @@
       "recurring": {
         "title": "Opakované platby",
         "summary": "Co se vytváří, kdy a co na vás čeká.",
-        "body": "Nájem, předplatné, výplata – peníze, které se pohybují podle harmonogramu, lze zapsat jednou a nechat je opakovat.\n\n---\n\n## Co opakovaná platba obsahuje\n\nPlnou transakci – částku, účet, kategorii, příjemce, poznámku – a rytmus: denně, týdně, měsíčně nebo ročně od zvoleného data.\n\n## Kdy se spouští\n\nAplikace provádí kontrolu při každém spuštění a úloha na pozadí kontroluje stav, když je zavřená. Vytvoří se každé spuštění, které od poslední kontroly nastalo, takže telefon vypnutý po dobu jednoho týdne nic neztratí a vše dožene.\n\n## Připomenutí\n\nPřipomenutí může dorazit předem, dvanáct hodin dopředu, takže plateb, které musíte provést ručně, si všimnete dříve, než den po splatnosti.\n\n## Zastavení\n\nOpakování lze pozastavit nebo smazat, přičemž ani jedno se nedotkne transakcí, které už byly vytvořeny. Nyní jsou to běžné řádky.\n\n> Nic se neodhaduje. Opakovaná platba vytvoří přesně to, co jste do ní napsali, v den splatnosti a nikdy sama nemění částku."
+        "body": "Nájem, předplatné, výplata – peníze, které se pohybují podle harmonogramu, lze zapsat jednou a nechat je opakovat.\n\n---\n\n## Co opakovaná platba obsahuje\n\nPlnou transakci – částku, účet, kategorii, příjemce, poznámku – a rytmus: denně, týdně, měsíčně nebo ročně od zvoleného data.\n\n## Kdy se spouští\n\nAplikace provádí kontrolu při každém spuštění a úloha na pozadí kontroluje stav, když je zavřená. Vytvoří se každé spuštění, které od poslední kontroly nastalo, takže telefon vypnutý po dobu jednoho týdne nic neztratí a vše dožene.\n\n## Připomenutí\n\nKaždá opakovaná platba zadávaná ručně má vlastní připomínku: ve výchozím stavu den před splatností ve 12:00. V jejím editoru nastavíte, kolik dní předem a v kolik hodin, nebo připomínku vypnete. Platba, která se zapisuje automaticky, připomínku nepotřebuje a nedostane.\n\n## Zastavení\n\nOpakování lze pozastavit nebo smazat, přičemž ani jedno se nedotkne transakcí, které už byly vytvořeny. Nyní jsou to běžné řádky.\n\n> Nic se neodhaduje. Opakovaná platba vytvoří přesně to, co jste do ní napsali, v den splatnosti a nikdy sama nemění částku."
       },
       "widget": {
         "title": "Widget a editor",
@@ -1101,6 +1092,7 @@
     "interval": "Každých",
     "autoPost": "Zapisovat automaticky",
     "autoPostHint": "Zapsat transakci v den splatnosti bez ptaní.",
+    "reminder": "Připomínka",
     "skip": "Přeskočit další",
     "runNow": "Provést splatné",
     "finished": "Ukončeno",
@@ -1149,7 +1141,7 @@
     "budgetOver": "Rozpočet překročen",
     "budgetOverHint": "Když rozpočet překročí svůj limit.",
     "recurringDue": "Splatnost opakované platby",
-    "recurringDueHint": "Půl dne před platbou, kterou zadáváte ručně.",
+    "recurringDueHint": "Každá platba zadávaná ručně má vlastní připomínku – den předem ve 12:00, pokud v jejím editoru nenastavíte jinak.",
     "recurringDueBody": "Splatnost platby {{name}}",
     "draftsWaiting": "Koncepty čekají",
     "draftsWaitingHint": "Část záznamů jsou stále koncepty.",
@@ -1160,8 +1152,6 @@
     "systemHint": "Odesílá Android, dorazí i při zavřené aplikaci.",
     "inAppHint": "Zobrazí se jako zpráva při otevřené aplikaci.",
     "permission": "Oznámení jsou v Androidu vypnutá.",
-    "scheduleTitle": "Rozvrh",
-    "everyDays": "Každých N dní",
     "atTime": "V čase",
     "daysBefore": "Kolik dní předem",
     "allow": "Povolit",
@@ -1190,7 +1180,7 @@
     "custom": "Vlastní",
     "clearAll": "Vymazat všechna oznámení",
     "cleared": "Oznámení vymazána",
-    "autoDraft": "Vytvářet koncept sám",
+    "autoDraft": "Z oznámení — koncepty vytvářet samy",
     "autoDraftHint": "Oznámení z propojené aplikace se stane konceptem transakce."
   },
   "cashFlow": {

@@ -43,6 +43,7 @@ import type { ReceiptItem } from '@/features/ai/domain/receipt';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
+import { useSettled } from '@/hooks/useSettled';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
@@ -81,6 +82,18 @@ const stillLoading = (
 ): boolean =>
   reads.some((read) => read === undefined) ||
   (groupId !== null && siblings === undefined);
+
+const useEditWaiting = (loading: boolean, held: readonly unknown[]) => {
+  const settled = useSettled();
+  const { data: accountRows } = useLiveQuery(accountListQuery());
+  const { data: categoryRows } = useLiveQuery(categoryListQuery());
+
+  return (
+    loading ||
+    !settled ||
+    [...held, accountRows, categoryRows].some((one) => one == null)
+  );
+};
 
 const useEditedRows = (id: string) => {
   const { data: rows } = useLiveData(
@@ -164,7 +177,7 @@ const EditTransactionScreen = () => {
   );
   const context = useAssistantContext();
 
-  const [tagIds, setTagIds] = useState<string[]>([]);
+  const [tagIds, setTagIds] = useState<string[] | null>(null);
   const { data: past } = useLiveData(
     () => transactionSummaryQuery(),
     ['transactions'],
@@ -181,7 +194,9 @@ const EditTransactionScreen = () => {
     void tagIdsForTransaction(id).then(setTagIds);
   }, [id]);
 
-  if (loading) {
+  const waiting = useEditWaiting(loading, [tagIds, past]);
+
+  if (waiting) {
     return (
       <Screen>
         <View className="flex-1 items-center justify-center">
@@ -262,7 +277,7 @@ const EditTransactionScreen = () => {
           groupTotalOf(held),
           charged,
         )}
-        tagIds={tagIds}
+        tagIds={tagIds ?? []}
         onTagsChange={setTagIds}
         bindFill={(run) => {
           fillRef.current = run;
@@ -293,11 +308,7 @@ const EditTransactionScreen = () => {
             photos={photos.photos}
             onAdd={photos.add}
             onRemove={photos.remove}
-            onRead={
-              prefs.receiptButton
-                ? (receipt) => appendRef.current?.(receipt.items)
-                : undefined
-            }
+            onRead={(receipt) => appendRef.current?.(receipt.items)}
           />
         }
         onSubmitSplit={async (values, itemsLine, chosen, status) => {
@@ -341,7 +352,7 @@ const EditTransactionScreen = () => {
             status,
           );
           await watchBudgets();
-          await setTransactionTags(data.id, tagIds);
+          await setTransactionTags(data.id, tagIds ?? []);
         }}
       />
     </Screen>

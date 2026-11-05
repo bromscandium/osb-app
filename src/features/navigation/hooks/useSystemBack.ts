@@ -69,8 +69,8 @@ export const slideBack = (): void => {
   backSide.value = 1;
   backPull.value = 0;
   backOwner.value = focusedPage.value;
-  backPull.value = withTiming(1, PART, (finished) => {
-    if (finished) scheduleOnRN(leaveAndSettle);
+  backPull.value = withTiming(1, PART, () => {
+    scheduleOnRN(leaveAndSettle);
   });
 };
 
@@ -130,8 +130,8 @@ export const useSystemBack = (): void => {
         }
 
         sliding = false;
-        backPull.value = withTiming(1, PART, (finished) => {
-          if (finished) scheduleOnRN(leaveAndSettle);
+        backPull.value = withTiming(1, PART, () => {
+          scheduleOnRN(leaveAndSettle);
         });
       },
     });

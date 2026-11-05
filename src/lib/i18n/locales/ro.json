@@ -28,7 +28,6 @@
     "now": "Acum",
     "archive": "Arhivează",
     "notImplemented": "Încă nefăcut",
-    "viewTransactions": "Vezi tranzacțiile sale",
     "selectAll": "Selectează tot",
     "showAll": "Arată tot",
     "clear": "Șterge"
@@ -157,14 +156,13 @@
     "settings": "Tranzacții",
     "addingTitle": "Adăugare",
     "suggestItems": "Sugerează articole",
-    "fillsTitle": "Ce se completează",
+    "fillsTitle": "La alegerea unui articol, completează",
     "splitEven": "În mod egal",
     "fromLast": "Începe de la ultima tranzacție",
-    "assistantTitle": "Asistent",
     "assistantButton": "Buton de asistent la tranzacție",
     "assistantVoiceFirst": "Începe să asculte imediat",
     "assistantAutoSave": "Salvează modificările asistentului fără confirmare",
-    "bankDraftFirst": "Salvează ca ciornă",
+    "bankDraftFirst": "De la băncile conectate — ca ciorne",
     "useAssistant": "Folosește asistentul",
     "deleteChosen_one": "Ștergi {{count}} tranzacție?",
     "deleteChosen_few": "Ștergi {{count}} tranzacții?",
@@ -178,7 +176,7 @@
     "addItem": "Adaugă articol",
     "itemsTitle": "Articole",
     "position": "Articol",
-    "receiptTitle": "Bonuri",
+    "incomingTitle": "Tranzacții primite",
     "receiptButton": "Scanează bonul",
     "receiptAsk": "Citește acest bon.",
     "receiptUnread": "Bonul nu a putut fi citit",
@@ -339,10 +337,6 @@
     "topLevel": "Primul nivel",
     "inside": "În {{parent}}",
     "levelHint": "Adaugă o categorie de nivel {{level}}",
-    "childCount_one": "{{count}} înăuntru",
-    "childCount_few": "{{count}} înăuntru",
-    "childCount_other": "{{count}} înăuntru",
-    "level": "Nivelul {{level}}",
     "deleteHint": "Categoria dispare definitiv; tranzacțiile rămân fără categorie."
   },
   "tags": {
@@ -354,8 +348,6 @@
     "errors": {
       "name": "O etichetă are nevoie de un nume."
     },
-    "linked": "Tranzacții legate",
-    "noLinked": "Încă nu e nimic etichetat așa.",
     "usage_one": "{{count}} tranzacție",
     "usage_few": "{{count}} tranzacții",
     "usage_other": "{{count}} de tranzacții"
@@ -390,6 +382,7 @@
     "emptyHint": "JSON păstrează tot; CSV se deschide oriunde, dar pierde legăturile."
   },
   "connections": {
+    "connected": "Conectat",
     "empty": "Nicio conexiune bancară",
     "emptyHint": "Conectează o bancă cu API ca să sincronizezi tranzacțiile automat.",
     "banksTitle": "Conexiuni bancare",
@@ -408,7 +401,6 @@
     "institutionsHint": "Ce poate fiecare decide instituția, nu OSB.",
     "add": "Conectează",
     "connecting": "Se conectează…",
-    "connected": "Conectat",
     "disconnect": "Deconectează",
     "disconnectHint": "Conturile rămân, împreună cu tot ce e deja înregistrat. Dispare doar legătura.",
     "lastSynced": "Ultima dată {{when}}",
@@ -729,7 +721,7 @@
     "restore": "Restaurează dintr-o copie",
     "restoreHint": "Înlocuiește tot ce este acum în aplicație cu conținutul unei copii .osb. Nimic nu se îmbină.",
     "restoreRestart": "Restaurat. Închide și redeschide aplicația ca să vezi.",
-    "photosRestored": "Fotografiile bonurilor au fost restaurate",
+    "photosRestored": "Fotografiile au fost restaurate",
     "exportHint": "Ia-ți datele în forma de care ai nevoie.",
     "erase": "Șterge toate datele",
     "eraseConfirm": "Ștergi tot?",
@@ -1011,7 +1003,7 @@
       "recurring": {
         "title": "Plăți recurente",
         "summary": "Ce se creează, când și ce te așteaptă.",
-        "body": "Chirija, un abonament, un salariu — banii care se mișcă după un program pot fi notați o singură dată și se pot repeta.\n\n---\n\n## Ce conține o recurență\n\nO tranzacție completă — sumă, cont, categorie, beneficiar, notă — și un ritm: zilnic, săptămânal, lunar sau anual, începând de la o dată aleasă de tine.\n\n## Când rulează\n\nAplicația verifică la fiecare pornire, iar un proces în fundal verifică în timp ce este închisă. Fiecare rulare care a devenit scadentă de la ultima verificare este creată, astfel încât un telefon care a fost închis timp de o săptămână se pune la zi în loc să piardă înregistrările.\n\n## Notificări\n\nO notificare poate veni înainte de rulare, cu douăsprezece ore mai devreme, astfel încât o plată pe care trebuie să o faci manual să nu fie uitată a doua zi.\n\n## Oprirea unei recurențe\n\nO recurență poate fi pusă pe pauză sauștearsă, iar niciuna dintre acțiuni nu afectează tranzacțiile pe care le-a creat deja. Acestea sunt acum rânduri obișnuite.\n\n> Nimic nu este ghicit. O recurență creează exact ceea ce ai scris în ea, la data scadentă, și nu ajustează niciodată o sumă de la sine."
+        "body": "Chirija, un abonament, un salariu — banii care se mișcă după un program pot fi notați o singură dată și se pot repeta.\n\n---\n\n## Ce conține o recurență\n\nO tranzacție completă — sumă, cont, categorie, beneficiar, notă — și un ritm: zilnic, săptămânal, lunar sau anual, începând de la o dată aleasă de tine.\n\n## Când rulează\n\nAplicația verifică la fiecare pornire, iar un proces în fundal verifică în timp ce este închisă. Fiecare rulare care a devenit scadentă de la ultima verificare este creată, astfel încât un telefon care a fost închis timp de o săptămână se pune la zi în loc să piardă înregistrările.\n\n## Notificări\n\nFiecare plată recurentă introdusă manual are propriul memento: implicit cu o zi înainte de scadență, la 12:00. În editorul ei alegeți cu câte zile înainte și la ce oră, sau dezactivați mementoul. O plată înregistrată automat nu are nevoie de memento și nu primește.\n\n## Oprirea unei recurențe\n\nO recurență poate fi pusă pe pauză sauștearsă, iar niciuna dintre acțiuni nu afectează tranzacțiile pe care le-a creat deja. Acestea sunt acum rânduri obișnuite.\n\n> Nimic nu este ghicit. O recurență creează exact ceea ce ai scris în ea, la data scadentă, și nu ajustează niciodată o sumă de la sine."
       },
       "widget": {
         "title": "Widgetul și compunerea",
@@ -1089,6 +1081,7 @@
     "interval": "La fiecare",
     "autoPost": "Înregistrează automat",
     "autoPostHint": "Scrie tranzacția în ziua scadentă fără să întrebe.",
+    "reminder": "Memento",
     "skip": "Sari peste următoarea",
     "runNow": "Rulează scadentele",
     "finished": "Încheiată",
@@ -1136,7 +1129,7 @@
     "budgetOver": "Buget depășit",
     "budgetOverHint": "Când un buget depășește limita.",
     "recurringDue": "Plată recurentă scadentă",
-    "recurringDueHint": "Cu jumătate de zi înainte de o plată efectuată manual.",
+    "recurringDueHint": "Fiecare plată introdusă manual are propriul memento — cu o zi înainte, la 12:00, dacă nu setați altfel în editorul ei.",
     "recurringDueBody": "{{name}} are scadența",
     "draftsWaiting": "Ciornele așteaptă",
     "draftsWaitingHint": "O parte dintre înregistrări sunt încă ciorne.",
@@ -1146,8 +1139,6 @@
     "systemHint": "Trimis de Android, sosește cu aplicația închisă.",
     "inAppHint": "Afișat ca mesaj când aplicația este deschisă.",
     "permission": "Notificările sunt dezactivate în Android.",
-    "scheduleTitle": "Program",
-    "everyDays": "La fiecare N zile",
     "atTime": "La ora",
     "daysBefore": "Cu câte zile înainte",
     "allow": "Permite",
@@ -1176,7 +1167,7 @@
     "custom": "Personalizat",
     "clearAll": "Șterge toate notificările",
     "cleared": "Notificări șterse",
-    "autoDraft": "Creează singur o ciornă",
+    "autoDraft": "Din notificări — ciorne create singure",
     "autoDraftHint": "O notificare dintr-o aplicație legată devine o ciornă."
   },
   "cashFlow": {

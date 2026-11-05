@@ -28,7 +28,6 @@
     "now": "Nu",
     "archive": "Arkivera",
     "notImplemented": "Inte byggt ännu",
-    "viewTransactions": "Visa dess transaktioner",
     "selectAll": "Markera alla",
     "showAll": "Visa alla",
     "clear": "Rensa"
@@ -157,14 +156,13 @@
     "settings": "Transaktioner",
     "addingTitle": "Lägga till",
     "suggestItems": "Föreslå poster",
-    "fillsTitle": "Vad som fylls i",
+    "fillsTitle": "När en post väljs, fyll i",
     "splitEven": "Lika",
     "fromLast": "Utgå från den senaste transaktionen",
-    "assistantTitle": "Assistent",
     "assistantButton": "Assistentknapp på en transaktion",
     "assistantVoiceFirst": "Börja lyssna direkt",
     "assistantAutoSave": "Spara assistentens ändringar utan att fråga",
-    "bankDraftFirst": "Spara som utkast",
+    "bankDraftFirst": "Från anslutna banker — som utkast",
     "useAssistant": "Använd assistenten",
     "deleteChosen_one": "Radera {{count}} transaktion?",
     "deleteChosen_other": "Radera {{count}} transaktioner?",
@@ -176,7 +174,7 @@
     "addItem": "Lägg till vara",
     "itemsTitle": "Varor",
     "position": "Vara",
-    "receiptTitle": "Kvitton",
+    "incomingTitle": "Inkommande transaktioner",
     "receiptButton": "Skanna kvitto",
     "receiptAsk": "Läs det här kvittot.",
     "receiptUnread": "Kvittot kunde inte läsas",
@@ -335,9 +333,6 @@
     "topLevel": "Översta nivån",
     "inside": "I {{parent}}",
     "levelHint": "Lägger till en kategori på nivå {{level}}",
-    "childCount_one": "{{count}} inuti",
-    "childCount_other": "{{count}} inuti",
-    "level": "Nivå {{level}}",
     "deleteHint": "Kategorin försvinner för gott; transaktionerna blir utan kategori."
   },
   "tags": {
@@ -349,8 +344,6 @@
     "errors": {
       "name": "En etikett behöver ett namn."
     },
-    "linked": "Kopplade transaktioner",
-    "noLinked": "Inget är märkt med den här ännu.",
     "usage_one": "{{count}} transaktion",
     "usage_other": "{{count}} transaktioner"
   },
@@ -384,6 +377,7 @@
     "emptyHint": "JSON behåller allt; CSV öppnas överallt men tappar relationerna."
   },
   "connections": {
+    "connected": "Ansluten",
     "empty": "Inga bankkopplingar",
     "emptyHint": "Koppla en bank med API så hämtas transaktionerna av sig själva.",
     "banksTitle": "Bankkopplingar",
@@ -402,7 +396,6 @@
     "institutionsHint": "Vad var och en klarar avgörs av institutet, inte av OSB.",
     "add": "Anslut",
     "connecting": "Ansluter…",
-    "connected": "Ansluten",
     "disconnect": "Koppla från",
     "disconnectHint": "Kontona blir kvar, med allt som redan är bokfört. Bara kopplingen försvinner.",
     "lastSynced": "Senast {{when}}",
@@ -719,7 +712,7 @@
     "restore": "Återställ från en säkerhetskopia",
     "restoreHint": "Ersätter allt som finns i appen nu med innehållet i en .osb-kopia. Inget slås ihop.",
     "restoreRestart": "Återställt. Stäng appen och öppna den igen för att se det.",
-    "photosRestored": "Kvittofoton återställda",
+    "photosRestored": "Foton återställda",
     "exportHint": "Ta med dig dina data i den form du behöver.",
     "erase": "Radera alla data",
     "eraseConfirm": "Radera allt?",
@@ -1000,7 +993,7 @@
       "recurring": {
         "title": "Återkommande betalningar",
         "summary": "Vad som skapas, när och vad som väntar på dig.",
-        "body": "Hyra, en prenumeration, en lön — pengar som rör sig enligt ett schema kan skrivas in en gång och upprepas.\n\n---\n\n## Vad en upprepning innehåller\n\nEn fullständig transaktion — belopp, konto, kategori, betalningsmottagare, anteckning — och en rytm: dagligen, veckovis, månadsvis eller årligen, från ett datum du väljer.\n\n## När den körs\n\nAppen kontrollerar vid varje start, och ett bakgrundsjobb körs medan den är stängd. Varje körning som har förfallit sedan den senaste kontrollen skapas, så att en telefon som har varit avstängd i en vecka hinner ikapp i stället för att förlora posterna.\n\n## Påminnelser\n\nEn påminnelse kan komma före en körning, tolv timmar i förväg, så att en betalning du måste göra för hand inte påminns om dagen efter.\n\n## Att stoppa en\n\nEn upprepning kan pausas eller raderas, och ingen av dem berör de transaktioner den redan har skapat. De är vanliga rader nu.\n\n> Ingenting gissas. En upprepning skapar exakt det du skrev in i den, på det datum den förfaller, och justerar aldrig ett belopp på egen hand."
+        "body": "Hyra, en prenumeration, en lön — pengar som rör sig enligt ett schema kan skrivas in en gång och upprepas.\n\n---\n\n## Vad en upprepning innehåller\n\nEn fullständig transaktion — belopp, konto, kategori, betalningsmottagare, anteckning — och en rytm: dagligen, veckovis, månadsvis eller årligen, från ett datum du väljer.\n\n## När den körs\n\nAppen kontrollerar vid varje start, och ett bakgrundsjobb körs medan den är stängd. Varje körning som har förfallit sedan den senaste kontrollen skapas, så att en telefon som har varit avstängd i en vecka hinner ikapp i stället för att förlora posterna.\n\n## Påminnelser\n\nVarje återkommande betalning du bokför manuellt har en egen påminnelse: som standard dagen före förfallodagen, kl. 12:00. I dess redigerare väljer du hur många dagar i förväg och vilken tid, eller stänger av påminnelsen. En betalning som bokförs automatiskt behöver ingen påminnelse och får ingen.\n\n## Att stoppa en\n\nEn upprepning kan pausas eller raderas, och ingen av dem berör de transaktioner den redan har skapat. De är vanliga rader nu.\n\n> Ingenting gissas. En upprepning skapar exakt det du skrev in i den, på det datum den förfaller, och justerar aldrig ett belopp på egen hand."
       },
       "widget": {
         "title": "Widgeen och kompositören",
@@ -1077,6 +1070,7 @@
     "interval": "Var",
     "autoPost": "Bokför automatiskt",
     "autoPostHint": "Skriv transaktionen på förfallodagen utan att fråga.",
+    "reminder": "Påminnelse",
     "skip": "Hoppa över nästa",
     "runNow": "Kör de förfallna",
     "finished": "Avslutat",
@@ -1123,7 +1117,7 @@
     "budgetOver": "Budget överskriden",
     "budgetOverHint": "När en budget passerar sin gräns.",
     "recurringDue": "Återkommande betalning förfaller",
-    "recurringDueHint": "En halv dag före en betalning du bokför manuellt.",
+    "recurringDueHint": "Varje betalning du bokför manuellt har en egen påminnelse – dagen före kl. 12:00, om inget annat anges i dess redigerare.",
     "recurringDueBody": "{{name}} förfaller",
     "draftsWaiting": "Utkast väntar",
     "draftsWaitingHint": "Vissa poster är fortfarande utkast.",
@@ -1132,8 +1126,6 @@
     "systemHint": "Skickas av Android, kommer fram när appen är stängd.",
     "inAppHint": "Visas som en notis medan appen är öppen.",
     "permission": "Aviseringar är avstängda i Android.",
-    "scheduleTitle": "Schema",
-    "everyDays": "Var N:e dag",
     "atTime": "Klockan",
     "daysBefore": "Dagar innan",
     "allow": "Tillåt",
@@ -1162,7 +1154,7 @@
     "custom": "Anpassad",
     "clearAll": "Rensa alla aviseringar",
     "cleared": "Aviseringar rensade",
-    "autoDraft": "Skapa utkast på egen hand",
+    "autoDraft": "Från aviseringar — skapa utkast automatiskt",
     "autoDraftHint": "En avisering från en länkad app blir ett utkast."
   },
   "cashFlow": {

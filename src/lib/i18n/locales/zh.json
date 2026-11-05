@@ -28,7 +28,6 @@
     "now": "现在",
     "archive": "归档",
     "notImplemented": "还没做",
-    "viewTransactions": "查看相关交易",
     "selectAll": "全选",
     "showAll": "显示全部",
     "clear": "清除"
@@ -157,14 +156,13 @@
     "settings": "交易",
     "addingTitle": "添加",
     "suggestItems": "建议项目",
-    "fillsTitle": "填入哪些",
+    "fillsTitle": "选择条目时填写",
     "splitEven": "平均",
     "fromLast": "从上一笔交易开始",
-    "assistantTitle": "助手",
     "assistantButton": "交易页的助手按钮",
     "assistantVoiceFirst": "打开即开始聆听",
     "assistantAutoSave": "不询问即保存助手的更改",
-    "bankDraftFirst": "保存为草稿",
+    "bankDraftFirst": "来自已连接银行 — 存为草稿",
     "useAssistant": "使用助手",
     "deleteChosen_other": "删除 {{count}} 笔交易？",
     "splitParts_other": "{{count}} 笔拆分",
@@ -174,7 +172,7 @@
     "addItem": "添加商品",
     "itemsTitle": "商品",
     "position": "商品",
-    "receiptTitle": "小票",
+    "incomingTitle": "收到的交易",
     "receiptButton": "扫描小票",
     "receiptAsk": "读取这张小票。",
     "receiptUnread": "无法读取小票",
@@ -331,8 +329,6 @@
     "topLevel": "顶层",
     "inside": "在 {{parent}} 里",
     "levelHint": "添加第 {{level}} 层分类",
-    "childCount_other": "里面有 {{count}} 个",
-    "level": "第 {{level}} 层",
     "deleteHint": "该分类将被永久删除，其交易将失去分类。"
   },
   "tags": {
@@ -344,8 +340,6 @@
     "errors": {
       "name": "标签需要一个名称。"
     },
-    "linked": "关联的交易",
-    "noLinked": "还没有交易带这个标签。",
     "usage_other": "{{count}} 笔交易"
   },
   "backup": {
@@ -378,6 +372,7 @@
     "emptyHint": "JSON 保留一切；CSV 到哪都能打开，但会丢掉关联。"
   },
   "connections": {
+    "connected": "已连接",
     "empty": "没有银行连接",
     "emptyHint": "接上有 API 的银行，交易就会自己进来。",
     "banksTitle": "银行连接",
@@ -396,7 +391,6 @@
     "institutionsHint": "各家能做什么由机构决定，而不是由 OSB 决定。",
     "add": "连接",
     "connecting": "正在连接…",
-    "connected": "已连接",
     "disconnect": "断开",
     "disconnectHint": "账户会保留，已记录的一切也在。消失的只是这条关联。",
     "lastSynced": "上次 {{when}}",
@@ -709,7 +703,7 @@
     "restore": "从备份恢复",
     "restoreHint": "用 .osb 备份的内容替换应用里现有的一切。不会合并。",
     "restoreRestart": "已恢复。关掉应用再打开就能看到。",
-    "photosRestored": "收据照片已恢复",
+    "photosRestored": "照片已恢复",
     "exportHint": "按你需要的形式把数据带走。",
     "erase": "清除所有数据",
     "eraseConfirm": "清除全部？",
@@ -989,7 +983,7 @@
       "recurring": {
         "title": "定期付款",
         "summary": "创建的内容、时间以及等待您的事项。",
-        "body": "房租、订阅、薪水——按计划流动的资金只需录入一次即可重复。\n\n---\n\n## 定期交易包含的内容\n\n完整的交易信息——金额、账户、分类、收款方、备注——以及节奏：按您选择的起始日期进行每日、每周、每月或每年重复。\n\n## 执行时间\n\n应用每次启动时会进行检查，在关闭时后台任务也会进行检查。自上次检查以来到期的每次运行都会被创建，因此关机一周的手机会追溯补齐，而不会丢失条目。\n\n## 提醒\n\n提醒可以在运行前十二小时到达，因此您需要手动支付的款项不会拖到第二天材想起来。\n\n## 停止定期交易\n\n定期交易可以暂停或删除，这两种操作都不会影响它已经创建的交易。它们现在是普通的交易记录了。\n\n> 从不进行猜测。定期交易会在到期日精确创建您所编写的内容，绝不会自行调整金额。"
+        "body": "房租、订阅、薪水——按计划流动的资金只需录入一次即可重复。\n\n---\n\n## 定期交易包含的内容\n\n完整的交易信息——金额、账户、分类、收款方、备注——以及节奏：按您选择的起始日期进行每日、每周、每月或每年重复。\n\n## 执行时间\n\n应用每次启动时会进行检查，在关闭时后台任务也会进行检查。自上次检查以来到期的每次运行都会被创建，因此关机一周的手机会追溯补齐，而不会丢失条目。\n\n## 提醒\n\n每笔手动记账的定期付款都有自己的提醒：默认在到期前一天的 12:00。在其编辑器中可以设置提前几天、几点提醒，或关闭提醒。自动记账的付款不需要提醒，也不会收到提醒。\n\n## 停止定期交易\n\n定期交易可以暂停或删除，这两种操作都不会影响它已经创建的交易。它们现在是普通的交易记录了。\n\n> 从不进行猜测。定期交易会在到期日精确创建您所编写的内容，绝不会自行调整金额。"
       },
       "widget": {
         "title": "小组件与快捷输入",
@@ -1065,6 +1059,7 @@
     "interval": "每",
     "autoPost": "自动入账",
     "autoPostHint": "到期当天不询问，直接写下交易。",
+    "reminder": "提醒",
     "skip": "跳过下一次",
     "runNow": "执行已到期的",
     "finished": "已结束",
@@ -1110,7 +1105,7 @@
     "budgetOver": "预算已超支",
     "budgetOverHint": "当预算超出限额时。",
     "recurringDue": "定期付款到期",
-    "recurringDueHint": "在你手动记账的付款前半天。",
+    "recurringDueHint": "每笔手动记账的付款都有自己的提醒——默认提前一天的 12:00，可在其编辑器中更改。",
     "recurringDueBody": "{{name}} 已到期",
     "draftsWaiting": "有草稿在等你",
     "draftsWaitingHint": "有些记录仍是草稿。",
@@ -1118,8 +1113,6 @@
     "systemHint": "由 Android 发送，应用关闭时也会送达。",
     "inAppHint": "应用打开时以浮动提示显示。",
     "permission": "Android 中已关闭通知。",
-    "scheduleTitle": "计划",
-    "everyDays": "每 N 天",
     "atTime": "时间",
     "daysBefore": "提前几天",
     "allow": "允许",
@@ -1148,7 +1141,7 @@
     "custom": "自定义",
     "clearAll": "清除所有通知",
     "cleared": "通知已清除",
-    "autoDraft": "自动写入草稿",
+    "autoDraft": "来自通知 — 自动创建草稿",
     "autoDraftHint": "已关联应用的通知会变成交易草稿。"
   },
   "cashFlow": {
