@@ -10,102 +10,91 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  code-quality:
-    name: Code quality
+  types:
+    name: Types
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: bun run typecheck
 
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: bun run lint
+
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: bun run format:check
+
+  dead-code:
+    name: Dead code
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: bun run deadcode
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: bun run audit
+
+  secrets:
+    name: Secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.3
-
-      - uses: actions/cache@v4
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-          restore-keys: bun-${{ runner.os }}-
-
-      - name: Install
-        run: bun install --frozen-lockfile
-
-      - name: Types
-        run: bun run typecheck
-
-      - name: Lint
-        run: bun run lint
-
-      - name: Format
-        run: bun run format:check
-
-      - name: Dead code
-        run: bun run deadcode
-
-      - name: Dependency audit
-        run: bun run audit
-
-      - name: Secrets
-        uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+  code-quality:
+    name: Code quality
+    needs: [types, lint, format, dead-code, audit, secrets]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Types, lint, format, dead code, audit and secrets all passed."
+
   component-tests:
     name: Component tests
-    needs: code-quality
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     steps:
       - uses: actions/checkout@v5
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.3
-
-      - uses: actions/cache@v4
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-          restore-keys: bun-${{ runner.os }}-
-
-      - name: Install
-        run: bun install --frozen-lockfile
-
-      - name: Component tests
-        run: bun run test:components
+      - uses: ./.github/actions/setup
+      - run: bun run test:components
 
   tests:
     name: Tests
-    needs: component-tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
     steps:
       - uses: actions/checkout@v5
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.3
-
-      - uses: actions/cache@v4
-        with:
-          path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
-          restore-keys: bun-${{ runner.os }}-
-
-      - name: Install
-        run: bun install --frozen-lockfile
-
-      - name: Tests
-        run: bun run test
+      - uses: ./.github/actions/setup
+      - run: bun run test
 
   apk:
     name: APK
-    needs: tests
+    needs: [code-quality, component-tests, tests]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 45
