@@ -53,6 +53,7 @@
     "icons:generate": "bun scripts/make-icons.ts",
     "format:check": "prettier --check .",
     "deadcode": "knip",
+    "audit": "bun audit --audit-level=high --ignore=GHSA-qr28-fpjm-wq7f --ignore=GHSA-5p2g-fcmc-qvqq --ignore=GHSA-w3rx-r6r6-pgpr --ignore=GHSA-mrhx-c7xc-m3w5",
     "build:apk": "./android/gradlew -p android assembleRelease -PreactNativeArchitectures=arm64-v8a",
     "build:release": "./android/gradlew -p android assembleRelease",
     "dev": "bash scripts/dev-env.sh",

@@ -1,0 +1,94 @@
+name: release-gate
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MOST_APK_MB: 120
+
+jobs:
+  apk:
+    name: APK size
+    if: github.head_ref == 'develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Prebuild
+        run: bunx expo prebuild --platform android --no-install
+
+      - name: Assemble release
+        run: ./android/gradlew -p android assembleRelease
+
+      - name: Measure
+        run: |
+          apk=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
+          bytes=$(stat -c %s "$apk")
+          mb=$(( bytes / 1024 / 1024 ))
+          echo "### APK size: ${mb} MB (limit ${MOST_APK_MB} MB)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$mb" -gt "$MOST_APK_MB" ]; then
+            echo "::error::The APK is ${mb} MB, over the ${MOST_APK_MB} MB limit."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gate-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+  e2e:
+    name: End to end
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: gate-apk
+          path: apk
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r apk/*.apk
+            maestro test tests/e2e/config.yaml
