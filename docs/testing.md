@@ -192,10 +192,10 @@ Keep data modules free of component imports.
 
 Managed by husky, installed by `bun install` via the `prepare` script.
 
-| Hook         | Runs                                                           |
-| ------------ | -------------------------------------------------------------- |
-| `pre-commit` | lint-staged (prettier + eslint --fix), `typecheck`, unit tests |
-| `pre-push`   | `typecheck`, full `lint`, both test runners                    |
+| Hook         | Runs                                                                    |
+| ------------ | ----------------------------------------------------------------------- |
+| `pre-commit` | lint-staged (prettier + eslint --fix), `typecheck`, unit tests          |
+| `pre-push`   | `typecheck`, full `lint`, `format:check`, both test runners, `deadcode` |
 
 Database tests are excluded from `pre-commit` and run on push — they are fast,
 but the commit hook should stay under a second. Component tests are on push for
@@ -236,3 +236,23 @@ Without it, importing anything that reaches Reanimated fails at collection with
 worklets module is pulled in instead of its web implementation, and no amount
 of `jest.mock('react-native-reanimated')` helps, because the mock itself
 imports worklets.
+
+## Continuous integration
+
+| Workflow            | When                                               | What                                                                                                    |
+| ------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `checks`            | every pull request, pushes to `main` and `develop` | types, lint, format, dead code, dependency audit, a secret scan, component tests, tests; an APK on push |
+| `release-gate`      | pull requests from `develop` into `main`           | a release APK under the size limit, then the Maestro flows on an emulator                               |
+| `mutation`          | Mondays and on demand                              | Stryker over money, time and the ledger SQL; the report is uploaded                                     |
+| `retarget`          | a pull request opened against `main`               | moves it onto `develop` unless it comes from `develop`                                                  |
+| `main-source-guard` | pull requests into `main`                          | fails anything that does not come from `develop`                                                        |
+
+Bun is pinned to the version used locally, so a new Bun release cannot change a
+run on its own. Dependabot opens weekly updates against `develop` for packages
+and actions.
+
+`bun run audit` fails on high and critical advisories. Four are ignored, each in
+build tooling rather than anything the app ships, and each without a fixed
+release yet: `decode-uri-component` (GHSA-qr28-fpjm-wq7f), `image-size`
+through Metro (GHSA-5p2g-fcmc-qvqq, GHSA-w3rx-r6r6-pgpr) and `zod` 3 through the
+Expo CLI (GHSA-mrhx-c7xc-m3w5). Drop an ignore as soon as its fix lands.

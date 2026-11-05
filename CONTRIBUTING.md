@@ -6,16 +6,19 @@ organised and what is expected from a contribution.
 ## Branching model
 
 ```
-main                 ← protected, release-only
- └── develop         ← default branch, integration
+main                 ← protected, release-only, the default branch
+ └── develop         ← integration, where every pull request lands
       └── feature/*  ← your work happens here
 ```
 
-- **`main`** is protected. It accepts pull requests **only from `develop`**.
-  A CI check (`main-source-guard`) enforces this — a PR opened against `main`
-  from any other branch fails automatically.
-- **`develop`** is the default branch and the integration target. Open your
-  pull requests here.
+- **`main`** is protected and is what the repository page shows. It accepts
+  pull requests **only from `develop`**: the `retarget` workflow moves a PR
+  opened against `main` from any other branch onto `develop`, and
+  `main-source-guard` fails anything into `main` that is not `develop`.
+- **`develop`** is the integration target. Every pull request lands here
+  first, then `develop` is promoted to `main` for a release. That promotion
+  also runs `release-gate`: an APK size limit and the Maestro flows on an
+  emulator.
 - Working branches are cut from `develop` and named by prefix:
 
 | Prefix            | Use for                                         |

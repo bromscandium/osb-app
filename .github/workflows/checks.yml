@@ -17,10 +17,12 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.3
 
       - uses: actions/cache@v4
         with:
@@ -43,6 +45,14 @@ jobs:
       - name: Dead code
         run: bun run deadcode
 
+      - name: Dependency audit
+        run: bun run audit
+
+      - name: Secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   component-tests:
     name: Component tests
     needs: code-quality
@@ -54,7 +64,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.3
 
       - uses: actions/cache@v4
         with:
@@ -79,7 +89,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.3
 
       - uses: actions/cache@v4
         with:
@@ -107,7 +117,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: 1.4.3
 
       - uses: actions/cache@v4
         with:

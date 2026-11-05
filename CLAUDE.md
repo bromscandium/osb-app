@@ -13,7 +13,9 @@ SQLite, no backend.
 - **Test:** `bun run test` (pure, database, load) —
   `bun run test:components` renders components under Jest, `bun run test:all`
   runs both. End-to-end is Maestro against a device; see `tests/e2e/README.md`.
-- **Dead code:** `bun run knip`
+- **Dead code:** `bun run deadcode` (`bun run knip:deps` for dependencies only)
+- **Dependency audit:** `bun run audit`
+- **Mutation tests:** `bun run test:mutation` (about seven minutes; weekly in CI)
 - **Format:** `bun run format`
 - **Seed a local database:** `bun run db:seed`
 - **Import a Bluecoins backup:** `bun run db:import`
@@ -103,8 +105,12 @@ boundary.
 
 ## Branching
 
-`main` (protected, release-only) ← `develop` (default, integration) ←
-`update/*` | `feature/*` | `fix/*` | `chore/*` | `docs/*`.
+`main` (protected, release-only, the default branch the repository page shows)
+← `develop` (integration) ← `update/*` | `feature/*` | `fix/*` | `chore/*` |
+`docs/*`.
 
-PRs into `main` are only accepted from `develop`, enforced by the
-`main-source-guard` workflow. See [CONTRIBUTING.md](CONTRIBUTING.md).
+All work lands in `develop`. A pull request opened against `main` from any
+other branch is moved onto `develop` by the `retarget` workflow, and
+`main-source-guard` refuses anything into `main` that is not `develop`. Pull
+requests from `develop` into `main` also run `release-gate`: an APK size limit
+and the Maestro flows on an emulator. See [CONTRIBUTING.md](CONTRIBUTING.md).
