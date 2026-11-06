@@ -193,7 +193,7 @@ describe('balanceBeforeLine', () => {
     );
 
     expect(line).toContain('110');
-    expect(line).toContain('→');
+    expect(line).toContain(' / ');
     expect(line).toContain('40');
   });
 
@@ -291,7 +291,7 @@ describe('decorateDetails on a transfer', () => {
 
   it('paints both balances the same way', () => {
     const [before] = decorateDetails(
-      [detail('balanceBefore', '€1.00 → €2.00')],
+      [detail('balanceBefore', '€1.00 / €2.00')],
       decor('transfer'),
     );
 

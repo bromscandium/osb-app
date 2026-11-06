@@ -121,7 +121,7 @@ export const balanceBeforeLine = (
       : null,
   ]
     .filter((one): one is string => one !== null)
-    .join(' → ') || null;
+    .join(' / ') || null;
 
 export const balanceAfterLine = (
   row: ViewedRow,
@@ -135,7 +135,7 @@ export const balanceAfterLine = (
       : null,
   ]
     .filter((one): one is string => one !== null)
-    .join(' → ') || null;
+    .join(' / ') || null;
 
 const feeLine = (
   row: ViewedRow,
@@ -259,13 +259,13 @@ export interface DecorContext {
 
 type Decorate = (detail: DetailRow, context: DecorContext) => DetailRow;
 
-const TRANSFER_PAINTED = ' → ';
+const TRANSFER_PAINTED = / → | \/ /;
 
 const transferPaint = (
   detail: DetailRow,
   { row, mine, counter }: DecorContext,
 ): DetailRow =>
-  row.type === 'transfer' && detail.value.includes(TRANSFER_PAINTED)
+  row.type === 'transfer' && TRANSFER_PAINTED.test(detail.value)
     ? {
         ...detail,
         tint: undefined,
