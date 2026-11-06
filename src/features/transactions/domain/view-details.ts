@@ -252,11 +252,26 @@ export interface DecorContext {
   row: ViewedRow;
   split: boolean;
   mine: AccountFace | null;
+  counter: AccountFace | null;
   tags: readonly TagName[];
   palette: Palette;
 }
 
 type Decorate = (detail: DetailRow, context: DecorContext) => DetailRow;
+
+const TRANSFER_PAINTED = ' → ';
+
+const transferPaint = (
+  detail: DetailRow,
+  { row, mine, counter }: DecorContext,
+): DetailRow =>
+  row.type === 'transfer' && detail.value.includes(TRANSFER_PAINTED)
+    ? {
+        ...detail,
+        tint: undefined,
+        paint: [mine?.color ?? null, counter?.color ?? null],
+      }
+    : detail;
 
 const DECORATIONS: Partial<Record<string, Decorate>> = {
   status: (detail, { row, palette }) => {
@@ -274,11 +289,17 @@ const DECORATIONS: Partial<Record<string, Decorate>> = {
           icon: asIconName(row.categoryIcon) ?? detail.icon,
           tint: row.categoryColor ?? palette.primary,
         },
-  account: (detail, { mine, palette }) => ({
-    ...detail,
-    icon: asIconName(mine?.icon ?? null) ?? detail.icon,
-    tint: mine?.color ?? palette.primary,
-  }),
+  account: (detail, context) =>
+    transferPaint(
+      {
+        ...detail,
+        icon: asIconName(context.mine?.icon ?? null) ?? detail.icon,
+        tint: context.mine?.color ?? context.palette.primary,
+      },
+      context,
+    ),
+  balanceBefore: transferPaint,
+  balanceAfter: transferPaint,
   tags: (detail, { tags }) => ({
     ...detail,
     chips: tags.map((tag) => ({

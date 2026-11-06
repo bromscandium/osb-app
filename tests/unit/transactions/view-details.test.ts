@@ -5,6 +5,8 @@ import {
   accountRateOf,
   balanceBeforeLine,
   correctionMovement,
+  decorateDetails,
+  type DecorContext,
   viewReady,
   viewSource,
   type BalanceReading,
@@ -256,5 +258,53 @@ describe('viewReady', () => {
     ['balances', { balances: undefined }],
   ] as const)('waits for %s', (_, missing) => {
     expect(viewReady({ ...loaded, ...missing })).toBe(false);
+  });
+});
+
+describe('decorateDetails on a transfer', () => {
+  const decor = (type: ViewedRow['type']): DecorContext =>
+    ({
+      row: row({ type }),
+      split: false,
+      mine: { color: '#111111', icon: null },
+      counter: { color: '#222222', icon: null },
+      tags: [],
+      palette: { primary: '#000000' },
+    }) as unknown as DecorContext;
+
+  const detail = (id: string, value: string) => ({
+    id,
+    label: 'transactions.account' as const,
+    value,
+    icon: 'Wallet' as const,
+  });
+
+  it('paints each account in its own colour and leaves the icon plain', () => {
+    const [account] = decorateDetails(
+      [detail('account', 'Main → Savings')],
+      decor('transfer'),
+    );
+
+    expect(account?.paint).toEqual(['#111111', '#222222']);
+    expect(account?.tint).toBeUndefined();
+  });
+
+  it('paints both balances the same way', () => {
+    const [before] = decorateDetails(
+      [detail('balanceBefore', '€1.00 → €2.00')],
+      decor('transfer'),
+    );
+
+    expect(before?.paint).toEqual(['#111111', '#222222']);
+  });
+
+  it('keeps one colour on an expense', () => {
+    const [account] = decorateDetails(
+      [detail('account', 'Main')],
+      decor('expense'),
+    );
+
+    expect(account?.paint).toBeUndefined();
+    expect(account?.tint).toBe('#111111');
   });
 });
