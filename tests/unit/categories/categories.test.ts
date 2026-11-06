@@ -107,6 +107,12 @@ describe('categoryPickerSections', () => {
     expect(sections[0]?.data.map((option) => option.value)).toEqual(['coffee']);
   });
 
+  it('offers a category with no children as its own choice', () => {
+    const sections = pick([category({ id: 'food', name: 'Їжа' })]);
+
+    expect(sections[0]?.data.map((option) => option.value)).toEqual(['food']);
+  });
+
   it('makes an exception for the system other category', () => {
     const sections = pick([
       category({ id: OTHER_CATEGORY_IDS.expense, name: 'Other' }),
@@ -115,10 +121,6 @@ describe('categoryPickerSections', () => {
     expect(sections[0]?.data.map((option) => option.value)).toEqual([
       OTHER_CATEGORY_IDS.expense,
     ]);
-  });
-
-  it('drops a parent that has nothing to choose from', () => {
-    expect(pick([category({ id: 'empty', name: 'Empty' })])).toEqual([]);
   });
 
   it('indents a grandchild past its parent', () => {
