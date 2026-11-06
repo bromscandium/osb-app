@@ -108,25 +108,9 @@ const CalendarScreen = () => {
 
   useFolderChrome(null);
 
-  return (
-    <Screen padded={false} edges={{ top: false }}>
-      <FolderBar>
-        <MonthPicker
-          month={month}
-          locale={locale}
-          subtitle={`${t('calendar.monthTotal')}: ${formatMoney(
-            monthTotal(summaries, month),
-            baseCurrency,
-            { locale },
-          )}`}
-          onMonthChange={setMonth}
-        />
-        <Text variant="caption" className="pt-1 text-center" numberOfLines={1}>
-          {periodTitle(selected, rangeEnd, locale)}
-        </Text>
-      </FolderBar>
-
-      <View className={`border-b border-border py-3 ${LAYOUT.screenX}`}>
+  const header = (
+    <View>
+      <View className="-mx-4 border-b border-border px-4 py-3">
         <MonthGrid
           month={month}
           locale={locale}
@@ -150,7 +134,7 @@ const CalendarScreen = () => {
         />
       </View>
 
-      <View className={`pt-3 ${LAYOUT.screenX}`}>
+      <View className="pt-3">
         <Segmented
           value={view}
           onChange={setView}
@@ -162,9 +146,30 @@ const CalendarScreen = () => {
           }))}
         />
       </View>
+    </View>
+  );
+
+  return (
+    <Screen padded={false} edges={{ top: false }}>
+      <FolderBar>
+        <MonthPicker
+          month={month}
+          locale={locale}
+          subtitle={`${t('calendar.monthTotal')}: ${formatMoney(
+            monthTotal(summaries, month),
+            baseCurrency,
+            { locale },
+          )}`}
+          onMonthChange={setMonth}
+        />
+        <Text variant="caption" className="pt-1 text-center" numberOfLines={1}>
+          {periodTitle(selected, rangeEnd, locale)}
+        </Text>
+      </FolderBar>
 
       {dayRows.length === 0 ? (
         <ScrollArea className="flex-1">
+          <View className={LAYOUT.screenX}>{header}</View>
           <EmptyState
             icon="CalendarDays"
             title={t('calendar.empty')}
@@ -173,6 +178,7 @@ const CalendarScreen = () => {
         </ScrollArea>
       ) : view === 'time' ? (
         <ScreenList
+          ListHeaderComponent={header}
           data={dayRows}
           keyExtractor={(item) => item.id}
           renderItem={({ item, index }) => (
@@ -188,6 +194,7 @@ const CalendarScreen = () => {
         />
       ) : (
         <ScreenSectionList
+          ListHeaderComponent={header}
           sections={sections}
           keyExtractor={(item) => item.key}
           stickySectionHeadersEnabled
