@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import type { OptionSection } from '@/components/choice/OptionList';
 import { asIconName, type IconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Icon } from '@/components/icons/Icon';
+import { ShadedRow } from '@/components/layout/EdgeShade';
 import { Overlay } from '@/components/overlays/Overlay';
 import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
@@ -13,6 +14,8 @@ import { Text } from '@/components/ui/Text';
 import { Stack } from '@/components/layout/Stack';
 import { useTheme } from '@/lib/theme';
 import { logRow } from '@/lib/log/ui';
+
+const LIST_SHARE = 0.55;
 
 interface Props<T extends string> {
   visible: boolean;
@@ -36,7 +39,8 @@ export const PickerSheet = <T extends string>({
   onClose,
 }: Props<T>) => {
   const theme = useTheme();
-  const cell = useWindowDimensions().width / 4.5;
+  const window = useWindowDimensions();
+  const cell = window.width / 4.5;
   const [query, setQuery] = useState('');
 
   const close = () => {
@@ -63,21 +67,26 @@ export const PickerSheet = <T extends string>({
       <OverlayTitle>{label}</OverlayTitle>
 
       <SheetScrollView
-        style={{ flexShrink: 1 }}
+        style={{ flexShrink: 1, maxHeight: window.height * LIST_SHARE }}
         showsVerticalScrollIndicator={false}
       >
         <View className="gap-6 pb-8">
           {matching.map((section) => (
             <Stack key={section.key} gap="inline">
-              <Text variant="label" tone="muted">
-                {section.title}
-              </Text>
+              <View className="flex-row items-center gap-2">
+                {asIconName(section.icon ?? null) ? (
+                  <Icon
+                    name={asIconName(section.icon ?? null) ?? fallbackIcon}
+                    size={16}
+                    color={theme.mutedForeground}
+                  />
+                ) : null}
+                <Text variant="label" tone="muted">
+                  {section.title}
+                </Text>
+              </View>
 
-              <ScrollView
-                horizontal
-                nestedScrollEnabled
-                showsHorizontalScrollIndicator={false}
-              >
+              <ShadedRow className="-mx-4 py-3" inset={16}>
                 {section.data.map((option, at) => (
                   <Pressable
                     key={option.value}
@@ -125,7 +134,7 @@ export const PickerSheet = <T extends string>({
                     </Text>
                   </Pressable>
                 ))}
-              </ScrollView>
+              </ShadedRow>
             </Stack>
           ))}
         </View>
