@@ -175,8 +175,10 @@ const CalendarScreen = () => {
         <ScreenList
           data={dayRows}
           keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <TransactionListRow
+              list="day"
+              index={index}
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}
@@ -231,8 +233,10 @@ const CalendarScreen = () => {
 
               {openCategory === item.key ? (
                 <View className="pl-4">
-                  {item.rows.map((row) => (
+                  {item.rows.map((row, at) => (
                     <TransactionListRow
+                      list="category"
+                      index={at}
                       key={row.id}
                       row={row}
                       locale={locale}

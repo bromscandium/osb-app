@@ -7,6 +7,7 @@ import { CurrencyMark } from '@/components/icons/currency/CurrencyMark';
 import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
+import { logRow } from '@/lib/log/ui';
 
 export interface Option<T extends string> {
   value: T;
@@ -107,13 +108,16 @@ export const OptionList = <T extends string>({
             </Text>
           ) : null}
 
-          {group.data.map((option) => (
+          {group.data.map((option, at) => (
             <Pressable
               key={option.value}
               accessibilityRole="button"
               accessibilityState={{ selected: option.value === selected }}
               className="flex-row items-center gap-3 py-3 active:opacity-70"
-              onPress={() => onSelect(option.value)}
+              onPress={() => {
+                logRow('options', at);
+                onSelect(option.value);
+              }}
             >
               <OptionLeading option={option} />
 

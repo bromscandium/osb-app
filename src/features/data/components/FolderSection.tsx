@@ -11,7 +11,9 @@ import {
 } from '@/features/data/domain/destination';
 import { folderName } from '@/features/data/domain/folder-name';
 
-const KEY = ['data', 'exportFolder'];
+export const FOLDER_KEY = ['data', 'exportFolder'];
+
+const KEY = FOLDER_KEY;
 
 export const FolderSection = () => {
   const { t } = useTranslation();

@@ -369,6 +369,11 @@ and pass counts, durations, ids and failure kinds, never money, names, text or
 paths. What may and may not be logged, where the file lives and how it is
 exported is binding: see [specs/logging.md](../specs/logging.md).
 
+What the person did is logged by the shared controls, not by screens: `Button`,
+`IconButton`, `SquareButton`, `Press`, `Switch` and `Segmented` log `ui.tap`
+with the i18n key of their label, and a row passes `list` and `index` so it
+logs its position. Never hand a control a label to log that is not `t()` output.
+
 ## Help articles
 
 Help articles are **written in English and are not translated**. Everything

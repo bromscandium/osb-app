@@ -12,6 +12,7 @@ import { SearchInput } from '@/components/choice/SearchInput';
 import { Text } from '@/components/ui/Text';
 import { Stack } from '@/components/layout/Stack';
 import { useTheme } from '@/lib/theme';
+import { logRow } from '@/lib/log/ui';
 
 interface Props<T extends string> {
   visible: boolean;
@@ -77,13 +78,14 @@ export const PickerSheet = <T extends string>({
                 nestedScrollEnabled
                 showsHorizontalScrollIndicator={false}
               >
-                {section.data.map((option) => (
+                {section.data.map((option, at) => (
                   <Pressable
                     key={option.value}
                     accessibilityRole="button"
                     accessibilityLabel={option.label}
                     accessibilityState={{ selected: option.value === value }}
                     onPress={() => {
+                      logRow('picker', at);
                       onChange(option.value);
                       close();
                     }}

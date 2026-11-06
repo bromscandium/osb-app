@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import { buildLine } from '@/features/settings/domain/build-line';
+import { buildLine, shownVersion } from '@/features/settings/domain/build-line';
 
 const facts = (abis: readonly string[], split = false, debuggable = false) => ({
   abis,
@@ -35,5 +35,30 @@ describe('buildLine', () => {
 
   it('drops the cut when no ABI is known', () => {
     expect(buildLine(facts([]), 'Aster')).toBe('Aster · release');
+  });
+});
+
+describe('the version shown to the user', () => {
+  it('prefers the version the installed build carries', () => {
+    expect(
+      shownVersion(
+        { version: '1.10.1.3dev', debuggable: false, abis: [], split: false },
+        '1.10.1dev',
+      ),
+    ).toBe('1.10.1.3dev');
+  });
+
+  it('falls back to the configured version without a native one', () => {
+    expect(shownVersion(null, '1.10.1dev')).toBe('1.10.1dev');
+    expect(
+      shownVersion(
+        { version: null, debuggable: false, abis: [], split: false },
+        '1.10.1dev',
+      ),
+    ).toBe('1.10.1dev');
+  });
+
+  it('has a last resort when nothing is known', () => {
+    expect(shownVersion(null, undefined)).toBe('1.0.0');
   });
 });

@@ -1,4 +1,5 @@
 export interface BuildFacts {
+  version?: string | null;
   debuggable: boolean;
   abis: readonly string[];
   split: boolean;
@@ -30,3 +31,8 @@ export const buildLine = (
     .filter((part) => part.length > 0)
     .join(' · ');
 };
+
+export const shownVersion = (
+  facts: BuildFacts | null,
+  configured: string | undefined,
+): string => facts?.version ?? configured ?? '1.0.0';

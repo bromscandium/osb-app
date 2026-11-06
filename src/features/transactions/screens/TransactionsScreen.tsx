@@ -314,8 +314,9 @@ const TransactionsScreen = () => {
               </View>
             );
           }}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <TransactionListRow
+              index={index}
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}

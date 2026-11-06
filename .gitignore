@@ -57,3 +57,4 @@ modules/*/android/build/
 /reports/
 /.stryker-tmp/
 /coverage/
+/.build-number

@@ -41,6 +41,7 @@ export const IconButton = ({
       disabled={disabled}
       hitSlop={8}
       onPress={onPress}
+      tap={{ kind: 'icon', label, icon }}
       style={[
         square(side),
         plain ? undefined : { backgroundColor: `${colour}${TINT}` },

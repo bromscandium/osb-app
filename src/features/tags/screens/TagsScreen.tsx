@@ -55,8 +55,10 @@ const TagsScreen = () => {
         <ScreenList
           data={rows}
           keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <EntityRow
+              list="tags"
+              index={index}
               name={item.name}
               icon={item.icon}
               color={item.color}

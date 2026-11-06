@@ -4,6 +4,7 @@ import { Pressable } from 'react-native';
 import { Text, type TextTone } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
 import { useUiScale } from '@/hooks/useSquare';
+import { logTap } from '@/lib/log/ui';
 
 const buttonVariants = cva(
   'flex-row items-center justify-center gap-2 rounded-lg active:opacity-80',
@@ -52,6 +53,7 @@ export const Button = ({
   disabled,
   children,
   style,
+  onPress,
   ...props
 }: Props) => {
   const side = Math.round(HEIGHTS[size ?? 'md'] * useUiScale());
@@ -65,6 +67,17 @@ export const Button = ({
       ]}
       accessibilityRole="button"
       disabled={disabled}
+      onPress={
+        onPress
+          ? (event) => {
+              logTap({
+                kind: 'button',
+                label: label ?? props.accessibilityLabel,
+              });
+              onPress(event);
+            }
+          : undefined
+      }
       className={cn(
         buttonVariants({ variant, size }),
         disabled && 'opacity-40',

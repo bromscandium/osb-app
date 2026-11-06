@@ -17,6 +17,7 @@ import { AppProviders } from '@/providers/AppProviders';
 import { LAYOUT } from '@/config/spacing';
 import { SCREEN_GESTURE } from '@/config/navigation';
 import { useSystemBack } from '@/features/navigation/hooks/useSystemBack';
+import { useScreenLog } from '@/features/navigation/hooks/useScreenLog';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -48,6 +49,7 @@ const RootLayout = () => {
   const { ready, error } = useAppBootstrap();
 
   useSystemBack();
+  useScreenLog();
 
   return (
     <AppProviders>

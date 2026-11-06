@@ -61,8 +61,10 @@ const ItemsScreen = () => {
           onEndReachedThreshold={0.4}
           onEndReached={more ? showMore : undefined}
           ListFooterComponent={<ListFooterLoader visible={more} />}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <EntityRow
+              list="items"
+              index={index}
               name={item.name}
               fallback="Users"
               leading={

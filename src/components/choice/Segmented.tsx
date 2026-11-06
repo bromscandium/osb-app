@@ -5,6 +5,7 @@ import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
+import { logTap } from '@/lib/log/ui';
 
 interface Option<T extends string> {
   value: T;
@@ -89,7 +90,14 @@ export const Segmented = <T extends string>({
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
             accessibilityLabel={option.label}
-            onPress={() => onChange(option.value)}
+            onPress={() => {
+              logTap({
+                kind: 'segment',
+                label: option.label,
+                icon: option.icon,
+              });
+              onChange(option.value);
+            }}
             className="flex-1 items-center justify-center rounded-md px-1 py-2 active:opacity-70"
           >
             {option.icon ? (

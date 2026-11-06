@@ -17,6 +17,7 @@ import {
 import { useTheme } from '@/lib/theme';
 import { useLockUi } from '@/store/lock-ui';
 import { pushBack } from '@/features/navigation/domain/back-stack';
+import { logSheet } from '@/lib/log/ui';
 
 interface Props {
   visible: boolean;
@@ -48,6 +49,14 @@ export const Overlay = ({ visible, onClose, children, className }: Props) => {
   useEffect(() => {
     closer.current = onClose;
   }, [onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    logSheet('open');
+
+    return () => logSheet('close');
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
