@@ -294,7 +294,6 @@
     "account": "Account",
     "allAccounts": "All accounts",
     "grain": "Show by",
-    "grainHint": "Chosen to fit the period. Change it if you want.",
     "spanMonth": "Month",
     "spanQuarter": "Quarter",
     "spanYear": "Year",

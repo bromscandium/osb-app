@@ -291,7 +291,6 @@
     "account": "口座",
     "allAccounts": "すべての口座",
     "grain": "表示単位",
-    "grainHint": "期間に合わせて選択。変更できます。",
     "spanMonth": "月",
     "spanQuarter": "四半期",
     "spanYear": "年",
