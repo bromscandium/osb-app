@@ -17,6 +17,7 @@ import {
   type CalendarView,
 } from '@/features/calendar/domain/by-category';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
+import { useAccountFaces } from '@/features/transactions/hooks/useAccountFaces';
 import { ScreenList, ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { ScrollArea } from '@/components/layout/ScrollArea';
@@ -72,6 +73,7 @@ const CalendarScreen = () => {
     [bounds.from, bounds.to],
   );
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const { accountNames, accountsById } = useAccountFaces();
 
   const pickDay = (key: string) => {
     if (rangeEnd !== null || key <= selected) {
@@ -188,6 +190,9 @@ const CalendarScreen = () => {
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}
+              counterAccountName={accountNames.get(item.counterAccountId ?? '')}
+              fromAccount={accountsById.get(item.accountId ?? '') ?? null}
+              toAccount={accountsById.get(item.counterAccountId ?? '') ?? null}
               onPress={openRow}
             />
           )}
@@ -248,6 +253,15 @@ const CalendarScreen = () => {
                       row={row}
                       locale={locale}
                       baseCurrency={baseCurrency}
+                      counterAccountName={accountNames.get(
+                        row.counterAccountId ?? '',
+                      )}
+                      fromAccount={
+                        accountsById.get(row.accountId ?? '') ?? null
+                      }
+                      toAccount={
+                        accountsById.get(row.counterAccountId ?? '') ?? null
+                      }
                       onPress={openRow}
                     />
                   ))}
