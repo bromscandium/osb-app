@@ -267,11 +267,29 @@ export interface MonobankDeps {
   maxWaitMs: number;
 }
 
+const MONOBANK_PATIENT_WAIT_MS = MONOBANK_STATEMENT_GAP_MS + 5_000;
+
+let patience = MONOBANK_MAX_WAIT_MS;
+
+export const withMonobankPatience = async <T>(
+  run: () => Promise<T>,
+): Promise<T> => {
+  patience = MONOBANK_PATIENT_WAIT_MS;
+
+  try {
+    return await run();
+  } finally {
+    patience = MONOBANK_MAX_WAIT_MS;
+  }
+};
+
 const realDeps: MonobankDeps = {
   fetch: (url, init) => fetch(url, init),
   now: () => Date.now(),
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-  maxWaitMs: MONOBANK_MAX_WAIT_MS,
+  get maxWaitMs() {
+    return patience;
+  },
 };
 
 const call = async (
