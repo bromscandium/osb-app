@@ -18,7 +18,7 @@ export const TabPager = ({ index, children }: Props) => {
     const out = Animated.timing(light, {
       toValue: 0,
       duration: FADE_MS,
-      easing: Easing.in(Easing.quad),
+      easing: Easing.in(Easing.poly(2)),
       useNativeDriver: true,
     });
 
@@ -35,7 +35,7 @@ export const TabPager = ({ index, children }: Props) => {
     const back = Animated.timing(light, {
       toValue: 1,
       duration: FADE_MS,
-      easing: Easing.out(Easing.quad),
+      easing: Easing.out(Easing.poly(2)),
       useNativeDriver: true,
     });
 

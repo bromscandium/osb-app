@@ -34,14 +34,12 @@ const row = (overrides: Partial<SpendingRow> = {}): SpendingRow => ({
 });
 
 const read = (budgets: BudgetRecord[], rows: SpendingRow[]) =>
-  readBudgets(
-    budgets,
-    rows,
-    () => 'Food',
-    'EUR',
-    () => 1,
+  readBudgets(budgets, rows, {
+    names: () => 'Food',
+    baseCurrency: 'EUR',
+    rateTo: () => 1,
     today,
-  );
+  });
 
 describe('reading a budget', () => {
   it('counts only its own category', () => {

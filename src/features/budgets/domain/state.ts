@@ -36,13 +36,17 @@ const inside = (from: Date, to: Date, occurredAt: string): boolean => {
 
 const DAY = 24 * 60 * 60 * 1000;
 
+interface BudgetReadingContext {
+  names: (budget: BudgetRecord) => string;
+  baseCurrency: string;
+  rateTo: (currency: string) => number;
+  today: Date;
+}
+
 export const readBudgets = (
   budgets: readonly BudgetRecord[],
   rows: readonly SpendingRow[],
-  names: (budget: BudgetRecord) => string,
-  baseCurrency: string,
-  rateTo: (currency: string) => number,
-  today: Date,
+  { names, baseCurrency, rateTo, today }: BudgetReadingContext,
 ): BudgetReading[] =>
   budgets.map((budget) => {
     const window = windowFor(budget, today);

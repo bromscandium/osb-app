@@ -86,3 +86,20 @@ export const nextRunAfter = (schedule: Schedule, now: Date): Date | null => {
 
   return candidate;
 };
+
+export const followingRun = (schedule: Schedule): Date | null => {
+  const candidate = advance(
+    new Date(schedule.nextRunAt ?? schedule.startsOn),
+    schedule.frequency,
+    schedule.interval,
+  );
+
+  if (
+    schedule.endsOn &&
+    candidate.getTime() > new Date(schedule.endsOn).getTime()
+  ) {
+    return null;
+  }
+
+  return candidate;
+};

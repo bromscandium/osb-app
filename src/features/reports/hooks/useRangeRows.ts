@@ -39,7 +39,7 @@ export const useRangeRows = (
       })),
     LEDGER,
     [from, to],
-    enabled,
+    { enabled: enabled },
   );
 
   useEffect(() => {

@@ -22,7 +22,7 @@ export const unpackPhotos = async (archive: Uint8Array): Promise<number> => {
     if (file.exists) file.delete();
 
     file.create();
-    file.write(bytes);
+    file.writeSync(bytes);
     unpacked += 1;
   }
 
@@ -34,12 +34,21 @@ export type Opened =
   | { kind: 'ledger'; file: File }
   | { kind: 'wrongPassword' };
 
+export const openedLedger = (): File =>
+  new File(Paths.cache, `osb-opened-${LEDGER_FILE}`);
+
+export const forgetOpenedLedger = (): void => {
+  for (const left of [openedLedger(), new File(Paths.cache, LEDGER_FILE)]) {
+    if (left.exists) left.delete();
+  }
+};
+
 const asLedger = (bytes: Uint8Array): File => {
-  const opened = new File(Paths.cache, LEDGER_FILE);
+  const opened = openedLedger();
   if (opened.exists) opened.delete();
 
   opened.create();
-  opened.write(bytes);
+  opened.writeSync(bytes);
 
   return opened;
 };

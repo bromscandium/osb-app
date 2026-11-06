@@ -4,6 +4,7 @@ import { EntityBadge } from '@/components/rows/EntityBadge';
 import type { IconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
+import { logRow } from '@/lib/log/ui';
 
 interface Props {
   name: string;
@@ -14,6 +15,8 @@ interface Props {
   fallback: IconName;
   leading?: React.ReactNode;
   onPress?: () => void;
+  list?: string;
+  index?: number;
 }
 
 export const EntityRow = ({
@@ -25,12 +28,21 @@ export const EntityRow = ({
   fallback,
   leading,
   onPress,
+  list = 'entities',
+  index = -1,
 }: Props) => (
   <Pressable
     accessibilityRole={onPress ? 'button' : undefined}
     accessibilityLabel={name}
     disabled={!onPress}
-    onPress={onPress}
+    onPress={
+      onPress
+        ? () => {
+            logRow(list, index);
+            onPress();
+          }
+        : undefined
+    }
     className={`flex-row items-center border-b border-border py-3 active:opacity-70 ${LAYOUT.inlineGap}`}
   >
     {leading ?? (

@@ -10,7 +10,7 @@ import {
 import { logger } from '@/lib/log';
 import { diagnosticsHeader, diagnosticsName } from '@/lib/log/header';
 import { readLogText } from '@/lib/log/sink';
-import { buildLine } from './build-line';
+import { buildLine, shownVersion } from './build-line';
 import { readBuild } from '@modules/osb-build';
 
 const MIME = 'text/plain';
@@ -29,7 +29,7 @@ const androidFacts = (): { androidVersion: string; model: string } => {
 };
 
 export const appVersion = (): string =>
-  Constants.expoConfig?.version ?? '1.0.0';
+  shownVersion(readBuild(), Constants.expoConfig?.version);
 
 const writeDiagnostics = (): File => {
   const now = new Date();
@@ -48,7 +48,7 @@ const writeDiagnostics = (): File => {
   const file = new File(Paths.cache, diagnosticsName(now));
   if (file.exists) file.delete();
   file.create();
-  file.write(header + readLogText());
+  file.writeSync(header + readLogText());
 
   return file;
 };

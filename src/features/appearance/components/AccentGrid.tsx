@@ -44,7 +44,9 @@ export const AccentGrid = ({
       <View className="flex-row flex-wrap gap-2">
         {accentNames.map((name) => {
           const active = name === accent;
-          const swatch = accentPairFor(name, scheme, customHue).primary;
+          const swatch = accentPairFor(name, scheme, {
+            hue: customHue,
+          }).primary;
 
           return (
             <Pressable
@@ -85,7 +87,7 @@ export const AccentGrid = ({
                   onPress={() => onSelectHue(hue)}
                   className="h-9 w-9 items-center justify-center rounded-full active:opacity-70"
                   style={{
-                    backgroundColor: accentPairFor('custom', scheme, hue)
+                    backgroundColor: accentPairFor('custom', scheme, { hue })
                       .accent,
                   }}
                 >

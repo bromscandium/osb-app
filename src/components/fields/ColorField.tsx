@@ -55,7 +55,7 @@ export const ColorField = ({
               style={{ backgroundColor: color }}
             >
               {active ? (
-                <Check color="#FFFFFF" size={16} strokeWidth={3} />
+                <Check color={theme.onColor} size={16} strokeWidth={3} />
               ) : null}
             </Pressable>
           );

@@ -15,3 +15,9 @@ describe('telling a photo archive from a ledger', () => {
     expect(isZip(new Uint8Array())).toBe(false);
   });
 });
+
+describe('a file sharing only part of the signature', () => {
+  it('is not a zip', () => {
+    expect(isZip(new Uint8Array([0x50, 0x4b, 0x03, 0x00]))).toBe(false);
+  });
+});

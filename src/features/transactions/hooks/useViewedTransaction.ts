@@ -28,19 +28,19 @@ const useViewedAccounts = (held: ViewedRow | null) => {
     () => accountFacesQuery(ownIds),
     ['accounts'],
     [idsKey],
-    held !== null,
+    { enabled: held !== null },
   );
   const { data: balances } = useLiveData(
     () => balancesAfterQuery(ownIds, point),
     ['transactions', 'accounts'],
     [idsKey, point.occurredAt, point.createdAt, point.id],
-    held?.status === 'accepted',
+    { enabled: held?.status === 'accepted' },
   );
   const { data: accounts } = useLiveData(
     () => accountListQuery(),
     ['transactions', 'accounts'],
     [],
-    held?.type === 'correction',
+    { enabled: held?.type === 'correction' },
   );
 
   return { faces, balances, accounts };
@@ -51,8 +51,7 @@ export const useViewedTransaction = (id: string) => {
     () => transactionQuery(id),
     ['transactions'],
     [id],
-    true,
-    heldRow(id),
+    { seed: heldRow(id) },
   );
   const row = rows?.[0] ?? null;
   const { faces, balances, accounts } = useViewedAccounts(row);
@@ -66,8 +65,7 @@ export const useViewedTransaction = (id: string) => {
     () => tagNamesForQuery([id]),
     ['transaction_tags'],
     [id],
-    true,
-    heldTags(id),
+    { seed: heldTags(id) },
   );
 
   const groupId = row?.splitGroupId ?? null;
@@ -76,7 +74,7 @@ export const useViewedTransaction = (id: string) => {
     () => splitGroupQuery(groupId ?? ''),
     ['transactions'],
     [groupId],
-    groupId !== null,
+    { enabled: groupId !== null },
   );
 
   useOpenedIn(

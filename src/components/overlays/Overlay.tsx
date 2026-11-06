@@ -4,7 +4,7 @@ import {
   useWindowDimensions,
   View,
   type FlatList,
-  type ScrollView,
+  type ScrollViewInstance,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,6 +17,7 @@ import {
 import { useTheme } from '@/lib/theme';
 import { useLockUi } from '@/store/lock-ui';
 import { pushBack } from '@/features/navigation/domain/back-stack';
+import { logSheet } from '@/lib/log/ui';
 
 interface Props {
   visible: boolean;
@@ -30,7 +31,7 @@ const MAX_SHARE = 0.8;
 
 export const Overlay = ({ visible, onClose, children, className }: Props) => {
   const sheet = useRef<TrueSheet>(null);
-  const scroll = useRef<ScrollView | FlatList<unknown>>(null);
+  const scroll = useRef<ScrollViewInstance | FlatList<unknown>>(null);
   const { height } = useWindowDimensions();
   const away = useLockUi((state) => state.locked);
   const theme = useTheme();
@@ -48,6 +49,14 @@ export const Overlay = ({ visible, onClose, children, className }: Props) => {
   useEffect(() => {
     closer.current = onClose;
   }, [onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    logSheet('open');
+
+    return () => logSheet('close');
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;

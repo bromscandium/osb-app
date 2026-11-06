@@ -1,8 +1,8 @@
 import { forwardRef } from 'react';
-import type { ScrollViewProps } from 'react-native';
+import type { ScrollViewInstance, ScrollViewProps } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 
-export const ScrollArea = forwardRef<ScrollView, ScrollViewProps>(
+export const ScrollArea = forwardRef<ScrollViewInstance, ScrollViewProps>(
   (props, ref) => (
     <ScrollView
       ref={ref}

@@ -237,6 +237,14 @@ notification is the only honest route.
 library and a PKCS#8 PEM parser the app does not carry. It is listed with
 `access: 'manual'` rather than as a promise.
 
+Sweeps run from three places: the background task, pull-to-refresh, and the
+app becoming active (`useOpenSweep`, at most once every five minutes after the
+last sweep, without Monobank patience, so anything slow goes to the backlog).
+`sweepConnections` is wrapped in `oneAtATime`, so an overlapping caller joins
+the sweep in flight instead of starting a second one. A sync reads only the
+accounts whose balance moved (see `specs/contracts/external-tx.md`), so a
+manual refresh waits a minute per changed card, not per linked card.
+
 The catalogue that records all this is `features/banks/domain/institutions.ts`.
 Each entry carries an `access` of `api`, `notifications` or `manual`, and the
 screen renders from that — no institution is offered a connect button it

@@ -41,6 +41,26 @@ interface ExternalTx {
 - **A provider returns a result, not a throw.** `ProviderResult` carries either
   the value or a `ProviderFailure` the UI can name — `credentials`, `network`,
   `rateLimited`, `unsupported`, `malformed`. A network error is not a crash.
+- **A rate-limited read may carry a partial result.** `ProviderError.partial`
+  holds the rows already fetched and the `remaining` range still unread, which
+  must be contiguous and end where the fetched rows begin. The sync layer
+  records the rows, keeps `remaining` as that account's backlog under the
+  `bank.backlog.<connectionId>` setting, and reads the oldest backlog first on
+  the next run. Monobank uses it to keep statement calls a minute apart and to
+  page past its 500-row cap without overrunning the background budget.
+- **A balance that has not moved skips the statement.** Before planning reads,
+  the sync calls `fetchAccounts` once and compares each linked account's
+  `balance` with the one recorded under `bank.balances.<connectionId>` at its
+  last complete read. Only an account whose balance changed, that has a
+  backlog, or that was never read is read. A balance is recorded only after
+  its account's read finished with no `remaining`. A failed `fetchAccounts` or a
+  `null` balance reads the account as before, so a provider with no balances
+  needs nothing. Monobank answers a repeat `client-info` within its one-minute
+  limit from the last listing.
+- **Once a day every account is read regardless of balance.** A charge and a
+  refund that net to zero leave the balance unchanged; when
+  `bank.fullReadAt.<connectionId>` is missing or a day old, the sync ignores the
+  balance check and records the time after a successful sync.
 - **`amount` is `Micros`, signed** — expenses negative, income positive —
   regardless of how the source encodes direction. A provider that returns
   positive amounts with a separate direction field converts here, not later.

@@ -147,11 +147,6 @@ const jsonIn = (reply: string): unknown => {
   }
 };
 
-/**
- * What the model said, read as either a call or a finished answer. A model
- * that wraps its JSON in prose or a fence is still understood; one that asks
- * for a tool nobody has is not, and says so rather than being obeyed.
- */
 export const readReply = (reply: string): Reply => {
   const held = jsonIn(reply);
 

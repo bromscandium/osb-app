@@ -1,3 +1,4 @@
+import { mock } from 'bun:test';
 import { Database } from 'bun:sqlite';
 import { drizzle } from 'drizzle-orm/bun-sqlite';
 import { migrate } from 'drizzle-orm/bun-sqlite/migrator';
@@ -35,4 +36,58 @@ export const seedMinimal = async (
   });
 
   return { typeId, accountId };
+};
+
+export const mockLedger = () => {
+  const ledger = createTestDb();
+  let commits: Promise<unknown> = Promise.resolve();
+
+  const inOneCommit = <T>(work: () => Promise<T>): Promise<T> => {
+    const turn = commits.then(work);
+    commits = turn.catch(() => undefined);
+    return turn;
+  };
+
+  void mock.module('@/lib/db/client', () => ({
+    db: ledger.db,
+    inOneCommit,
+    snapshotLedger: () => Promise.resolve(),
+  }));
+
+  return ledger;
+};
+
+export const mockSettingsMirror = () => {
+  const held = new Map<string, string>();
+
+  void mock.module('react-native-mmkv', () => ({
+    createMMKV: () => ({
+      getString: (key: string) => held.get(key),
+      set: (key: string, value: string) => held.set(key, value),
+      clearAll: () => {
+        held.clear();
+      },
+    }),
+  }));
+
+  return held;
+};
+
+export const mockSecrets = () => {
+  const held = new Map<string, string>();
+
+  void mock.module('expo-secure-store', () => ({
+    WHEN_UNLOCKED_THIS_DEVICE_ONLY: 0,
+    getItemAsync: (key: string) => Promise.resolve(held.get(key) ?? null),
+    setItemAsync: (key: string, value: string) => {
+      held.set(key, value);
+      return Promise.resolve();
+    },
+    deleteItemAsync: (key: string) => {
+      held.delete(key);
+      return Promise.resolve();
+    },
+  }));
+
+  return held;
 };

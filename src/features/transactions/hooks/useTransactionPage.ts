@@ -75,7 +75,7 @@ export const useTransactionPage = (
     () => transactionCountQuery(settled),
     searchesByName(settled) ? NAMED_TABLES : COUNTED_TABLES,
     [filterKey],
-    settledIn,
+    { enabled: settledIn },
   );
 
   const { data: accountRows } = useLiveData(

@@ -27,9 +27,15 @@ export interface BudgetSetting {
 export const budgetLines = (
   settings: readonly BudgetSetting[],
   rows: readonly CategoryRow[],
-  baseCurrency: string,
-  rateTo: (currency: string) => number,
-  unnamed: string,
+  {
+    baseCurrency,
+    rateTo,
+    unnamed,
+  }: {
+    baseCurrency: string;
+    rateTo: (currency: string) => number;
+    unnamed: string;
+  },
 ): BudgetLine[] =>
   settings
     .map((setting) => {

@@ -17,7 +17,8 @@ written to it is a contract, not a habit.
 ```ts
 // canonical source: src/lib/log/index.ts
 type LogLevel = 'debug' | 'info' | 'warn' | 'error';
-type LogNamespace = 'app' | 'bg' | 'bank' | 'db' | 'import' | 'notify' | 'perf';
+type LogNamespace =
+  'app' | 'bg' | 'bank' | 'db' | 'import' | 'notify' | 'perf' | 'ui';
 
 const log = logger('bg');
 log.info('stage.banks', { runId, synced: 2, written: 14, failed: 0 });
@@ -36,7 +37,41 @@ error. A line reads:
 - Counts, durations in milliseconds, booleans, run ids.
 - Provider ids (`monobank`), failure kinds (`unauthorized`, `rate-limited`),
   error **names** (`TypeError`), never error messages.
-- Screen names and timings at `debug`.
+- Screen routes, with a dynamic segment kept as its placeholder, and timings.
+
+## What the person did
+
+The `ui` namespace records the path through the app so a report can be
+replayed step by step. It is written by `src/lib/log/ui.ts` and the back
+handler, never by a screen.
+
+| Event                             | Level | Fields                                                                                                                                                        |
+| --------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ui.screen`                       | info  | `screen` — the expo-router segments without groups, a dynamic segment kept as its placeholder (`/transaction/[id]`)                                           |
+| `ui.back`                         | info  | `source` (`hardware`, `gesture`, `header`), `keyboard` (`open`, `justClosed`, `closed`), `outcome` (`keyboard`, `sheet`, `handled`, `page`, `app`, `ignored`) |
+| `ui.sheet.open`, `ui.sheet.close` | debug | `screen`                                                                                                                                                      |
+| `ui.tap`                          | debug | `kind` (`button`, `icon`, `square`, `press`, `segment`, `switch`, `chip`), `screen`, `label`                                                                  |
+| `ui.row`                          | debug | `list`, `screen`, `row` — the 1-based position, `0` when the caller passed none                                                                               |
+
+The privacy rule for a tap: `label` is the i18n **key** whose value in the
+active language equals the visible label, else the control's icon name, else
+the literal `custom`. Text that is not an exact translation value never
+reaches the log, so a category called "Groceries" or an account named after a
+person logs as `custom`. The value-to-key map is built once per language from
+the loaded i18next bundle. A row logs its position and never its content.
+
+```
+2026-11-06T09:00:00.000Z INFO  ui ui.screen screen=/
+2026-11-06T09:00:02.000Z DEBUG ui ui.tap kind=icon screen=/ label=Plus
+2026-11-06T09:00:02.100Z INFO  ui ui.screen screen=/quick-add
+2026-11-06T09:00:04.000Z DEBUG ui ui.sheet.open screen=/quick-add
+2026-11-06T09:00:05.000Z DEBUG ui ui.row list=picker screen=/quick-add row=3
+2026-11-06T09:00:05.050Z DEBUG ui ui.sheet.close screen=/quick-add
+2026-11-06T09:00:07.000Z INFO  ui ui.back source=gesture keyboard=closed outcome=page
+```
+
+The levels are labels; every line goes to the ring. A line costs a map lookup
+and a string join, and the ring and the 256 KB cap bound the volume.
 
 ## What is never logged
 

@@ -2,6 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/overlays/Toast';
+import { reasonFor } from '@/lib/errors';
 import { Confirm } from '@/components/overlays/Confirm';
 import { RefreshControl, View } from 'react-native';
 
@@ -65,6 +66,22 @@ const DraftFilter = ({ drafts, statuses, onStatuses }: DraftFilterProps) => (
   </View>
 );
 
+const NoTransactions = ({ searching }: { searching: boolean }) => {
+  const { t } = useTranslation();
+
+  return (
+    <EmptyState
+      icon="Receipt"
+      title={searching ? t('transactions.noMatches') : t('transactions.empty')}
+      hint={
+        searching
+          ? t('transactions.noMatchesHint')
+          : t('transactions.emptyHint')
+      }
+    />
+  );
+};
+
 const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
   const router = useRouter();
@@ -102,6 +119,8 @@ const TransactionsScreen = () => {
 
       toast(done, 'success');
       setChosen([]);
+    } catch (failure: unknown) {
+      toast(reasonFor(failure) ?? String(failure), 'error');
     } finally {
       setWorking(false);
     }
@@ -240,17 +259,7 @@ const TransactionsScreen = () => {
           <Loader />
         </View>
       ) : sections.length === 0 ? (
-        <EmptyState
-          icon="Receipt"
-          title={
-            searching ? t('transactions.noMatches') : t('transactions.empty')
-          }
-          hint={
-            searching
-              ? t('transactions.noMatchesHint')
-              : t('transactions.emptyHint')
-          }
-        />
+        <NoTransactions searching={searching} />
       ) : (
         <ScreenSectionList
           sections={sections}
@@ -305,8 +314,9 @@ const TransactionsScreen = () => {
               </View>
             );
           }}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <TransactionListRow
+              index={index}
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}

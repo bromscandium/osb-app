@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import {
@@ -19,9 +20,9 @@ export interface ChannelSetup {
 }
 
 const IMPORTANCE = {
-  high: Notifications.AndroidImportance.HIGH,
-  default: Notifications.AndroidImportance.DEFAULT,
-  low: Notifications.AndroidImportance.LOW,
+  high: AndroidImportance.HIGH,
+  default: AndroidImportance.DEFAULT,
+  low: AndroidImportance.LOW,
 } as const;
 
 let wanted: readonly ChannelSetup[] = [];

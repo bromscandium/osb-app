@@ -4,6 +4,7 @@ import {
   every,
   amountBetween,
   contains,
+  foldedLike,
   oneOf,
   withinRange,
   words,
@@ -24,7 +25,7 @@ const boughtLike = (word: string): SQL =>
     from ${transactionItems} as line
     where line.item_id in (
       select item.id from ${items} as item
-      where lower(item.name) like ${`%${word}%`}
+      where ${foldedLike(sql`item.name`, word)}
     )
   )`;
 

@@ -12,6 +12,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { logTap, type TapLog } from '@/lib/log/ui';
+
 const Squeezable = Animated.createAnimatedComponent(Pressable);
 
 const DOWN = {
@@ -27,6 +29,7 @@ interface Props extends PressableProps {
   style?: StyleProp<ViewStyle>;
   scale?: number;
   dim?: number;
+  tap?: Partial<TapLog>;
 }
 
 export const Press = ({
@@ -35,6 +38,8 @@ export const Press = ({
   style,
   onPressIn,
   onPressOut,
+  onPress,
+  tap,
   disabled,
   children,
   ...props
@@ -57,6 +62,18 @@ export const Press = ({
         held.value = withSpring(0, UP);
         onPressOut?.(event);
       }}
+      onPress={
+        onPress
+          ? (event) => {
+              logTap({
+                kind: tap?.kind ?? 'press',
+                label: tap?.label ?? props.accessibilityLabel,
+                icon: tap?.icon,
+              });
+              onPress(event);
+            }
+          : undefined
+      }
       style={[style, pressing]}
       {...props}
     >

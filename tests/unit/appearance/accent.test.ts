@@ -85,7 +85,7 @@ describe('accentPairFor', () => {
   });
 
   it('generates the custom accent from the hue', () => {
-    expect(accentPairFor('custom', 'light', 120)).toEqual(
+    expect(accentPairFor('custom', 'light', { hue: 120 })).toEqual(
       customAccentPair(120, 'light'),
     );
   });
@@ -99,22 +99,22 @@ describe('accentPairFor', () => {
 
 describe('buildPalette with a custom accent', () => {
   it('drives the surfaces from the custom hue', () => {
-    const warm = buildPalette(
-      'dark',
-      'custom',
-      'normal',
-      'default',
-      'tinted',
-      30,
-    );
-    const cool = buildPalette(
-      'dark',
-      'custom',
-      'normal',
-      'default',
-      'tinted',
-      210,
-    );
+    const warm = buildPalette({
+      scheme: 'dark',
+      accent: 'custom',
+      saturation: 'normal',
+      colorVision: 'default',
+      surfaceMode: 'tinted',
+      custom: { hue: 30 },
+    });
+    const cool = buildPalette({
+      scheme: 'dark',
+      accent: 'custom',
+      saturation: 'normal',
+      colorVision: 'default',
+      surfaceMode: 'tinted',
+      custom: { hue: 210 },
+    });
 
     expect(hexToHsl(warm.background).h).not.toBeCloseTo(
       hexToHsl(cool.background).h,
@@ -123,22 +123,22 @@ describe('buildPalette with a custom accent', () => {
   });
 
   it('ignores the hue in monochrome, which is the point of it', () => {
-    const a = buildPalette(
-      'dark',
-      'custom',
-      'normal',
-      'default',
-      'monochrome',
-      30,
-    );
-    const b = buildPalette(
-      'dark',
-      'custom',
-      'normal',
-      'default',
-      'monochrome',
-      210,
-    );
+    const a = buildPalette({
+      scheme: 'dark',
+      accent: 'custom',
+      saturation: 'normal',
+      colorVision: 'default',
+      surfaceMode: 'monochrome',
+      custom: { hue: 30 },
+    });
+    const b = buildPalette({
+      scheme: 'dark',
+      accent: 'custom',
+      saturation: 'normal',
+      colorVision: 'default',
+      surfaceMode: 'monochrome',
+      custom: { hue: 210 },
+    });
 
     expect(a.background).toBe(b.background);
     expect(a.card).toBe(b.card);
@@ -147,7 +147,12 @@ describe('buildPalette with a custom accent', () => {
 
   it('produces a valid palette for every named accent', () => {
     for (const name of accentNames) {
-      const palette = buildPalette('light', name, 'normal', 'default');
+      const palette = buildPalette({
+        scheme: 'light',
+        accent: name,
+        saturation: 'normal',
+        colorVision: 'default',
+      });
 
       for (const value of Object.values(palette)) {
         expect(value).toMatch(/^#[0-9a-f]{6}$/i);

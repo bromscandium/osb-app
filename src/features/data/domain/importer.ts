@@ -23,7 +23,7 @@ import { normaliseToIso } from '@/lib/time';
 import { inAccountCurrency } from '@/features/transactions/domain/account-amount';
 import { importedAmount } from './fydb-amounts';
 import { isImportable } from './fydb-rows';
-import { fydbBaseCurrency } from './fydb-base-currency';
+import { readFydbBaseCurrency } from './fydb-base-currency';
 import {
   DATABASE_DIRECTORY,
   IMPORT_FILE,
@@ -227,8 +227,7 @@ const heldCurrencies = async (): Promise<Map<string, string>> =>
 const createAccount = async (
   ctx: Context,
   row: AccountRow,
-  typeId: string,
-  look: TypeLook | null,
+  { typeId, look }: { typeId: string; look: TypeLook | null },
   found: Accounts,
 ): Promise<void> => {
   const id = newId();
@@ -252,12 +251,16 @@ const createAccount = async (
   ctx.summary.accounts += 1;
 };
 
+interface AccountLookups {
+  typeIdFor: (key: number) => Promise<string | null>;
+  typeLooks: Map<number, TypeLook>;
+  heldCurrency: Map<string, string>;
+}
+
 const importAccount = async (
   ctx: Context,
   row: AccountRow,
-  typeIdFor: (key: number) => Promise<string | null>,
-  typeLooks: Map<number, TypeLook>,
-  heldCurrency: Map<string, string>,
+  { typeIdFor, typeLooks, heldCurrency }: AccountLookups,
   found: Accounts,
 ): Promise<void> => {
   const chosen = accountChoice(ctx.plan, row.accountsTableID);
@@ -289,8 +292,7 @@ const importAccount = async (
   await createAccount(
     ctx,
     row,
-    typeId,
-    typeLooks.get(row.accountTypeID) ?? null,
+    { typeId, look: typeLooks.get(row.accountTypeID) ?? null },
     found,
   );
 };
@@ -308,7 +310,12 @@ const importAccounts = async (ctx: Context): Promise<Accounts> => {
   for (const row of ctx.query<AccountRow>('SELECT * FROM ACCOUNTSTABLE')) {
     if (row.accountsTableID <= 0) continue;
 
-    await importAccount(ctx, row, typeIdFor, typeLooks, heldCurrency, found);
+    await importAccount(
+      ctx,
+      row,
+      { typeIdFor, typeLooks, heldCurrency },
+      found,
+    );
   }
 
   return found;
@@ -493,12 +500,15 @@ const isOrphan = (
 const orphanKind = (row: TransactionRow): TransactionType =>
   row.amount < 0 ? 'expense' : 'income';
 
+interface Known {
+  found: Accounts;
+  lookups: Lookups;
+}
+
 const linkedIds = (
   row: TransactionRow,
-  type: TransactionType,
-  orphan: boolean,
-  found: Accounts,
-  lookups: Lookups,
+  { type, orphan }: { type: TransactionType; orphan: boolean },
+  { found, lookups }: Known,
 ): Pick<
   NewTransaction,
   'counterAccountId' | 'transferGroupId' | 'categoryId'
@@ -517,11 +527,16 @@ const linkedIds = (
 const buildTransaction = (
   ctx: Context,
   row: TransactionRow,
-  id: string,
-  head: { accountId: string; occurredAt: string; type: TransactionType },
-  found: Accounts,
-  lookups: Lookups,
+  head: {
+    id: string;
+    accountId: string;
+    occurredAt: string;
+    type: TransactionType;
+  },
+  known: Known,
 ): NewTransaction => {
+  const { found } = known;
+  const { id } = head;
   const money = importedAmount(
     {
       amount: row.amount,
@@ -547,7 +562,7 @@ const buildTransaction = (
     counterAmount: null,
     occurredAt: head.occurredAt,
     accountId: head.accountId,
-    ...linkedIds(row, head.type, orphan, found, lookups),
+    ...linkedIds(row, { type: head.type, orphan }, known),
     note: row.notes,
     source: 'import' as const,
   };
@@ -590,7 +605,9 @@ const importTransactions = async (
     const id = newId();
     transactionIds.set(row.transactionsTableID, id);
 
-    pending.push(buildTransaction(ctx, row, id, head, found, lookups));
+    pending.push(
+      buildTransaction(ctx, row, { ...head, id }, { found, lookups }),
+    );
 
     const itemId = row.itemID
       ? (lookups.itemIds.get(row.itemID) ?? null)
@@ -637,23 +654,6 @@ const importTagLinks = async (
   }
 };
 
-const readBaseCurrency = (ctx: Context): void => {
-  const [declared] = ctx.query<{ defaultSettings: string | null }>(
-    'SELECT defaultSettings FROM SETTINGSTABLE WHERE settingsTableID = 1',
-  );
-
-  const tallies = ctx.query<{ code: string | null; total: number }>(
-    `SELECT accountCurrency AS code, count(*) AS total
-       FROM ACCOUNTSTABLE
-       WHERE accountCurrency IS NOT NULL
-       GROUP BY accountCurrency
-       ORDER BY total DESC`,
-  );
-
-  const base = fydbBaseCurrency(declared?.defaultSettings ?? null, tallies);
-  if (base) ctx.summary.baseCurrency = base;
-};
-
 export const importBluecoins = async (
   fallbackCurrency: string,
   plan: ImportPlan,
@@ -662,10 +662,15 @@ export const importBluecoins = async (
   const summary = emptySummary();
 
   try {
+    const query: Query = <T extends Row>(sql: string): T[] =>
+      source.getAllSync<T>(sql);
+    const fileBase = readFydbBaseCurrency(query);
+    if (fileBase) summary.baseCurrency = fileBase;
+
     const ctx: Context = {
-      query: <T extends Row>(sql: string): T[] => source.getAllSync<T>(sql),
+      query,
       plan,
-      fallbackCurrency,
+      fallbackCurrency: fileBase ?? fallbackCurrency,
       summary,
     };
 
@@ -674,7 +679,6 @@ export const importBluecoins = async (
     const lookups = await importLookups(ctx);
     const transactionIds = await importTransactions(ctx, found, lookups);
     await importTagLinks(ctx, lookups.tagIds, transactionIds);
-    readBaseCurrency(ctx);
   } catch (failure) {
     log.error('bluecoins.failed', { error: errorName(failure) });
     throw failure;

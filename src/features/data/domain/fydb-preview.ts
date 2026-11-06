@@ -4,6 +4,7 @@ import { ACTIVE_TRANSACTION, mapAccountGroup } from './fydb-mapping';
 import { VOID_STATUS } from './fydb-rows';
 import type { ImportPreview, PreviewAccount, PreviewType } from './import-plan';
 import { DATABASE_DIRECTORY, IMPORT_FILE, stagedImport } from './staging';
+import { readFydbBaseCurrency } from './fydb-base-currency';
 
 export const readImportPreview = (
   fallbackCurrency: string,
@@ -13,6 +14,8 @@ export const readImportPreview = (
   const source = openDatabaseSync(IMPORT_FILE, {}, DATABASE_DIRECTORY);
 
   try {
+    const accountFallback =
+      readFydbBaseCurrency((sql) => source.getAllSync(sql)) ?? fallbackCurrency;
     const types: PreviewType[] = source
       .getAllSync<{
         accountTypeTableID: number;
@@ -47,7 +50,7 @@ export const readImportPreview = (
         key: row.accountsTableID,
         name: row.accountName,
         typeKey: row.accountTypeID,
-        currency: row.accountCurrency ?? fallbackCurrency,
+        currency: row.accountCurrency ?? accountFallback,
         transactions: counts.get(row.accountsTableID) ?? 0,
       }));
 

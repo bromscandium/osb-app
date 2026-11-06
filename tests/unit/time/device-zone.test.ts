@@ -1,11 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 
-import {
-  normaliseToIso,
-  parseFlexibleDate,
-  todayIso,
-  nowIso,
-} from '@/lib/time';
+import { normaliseToIso, parseFlexibleDate, todayIso } from '@/lib/time';
 import {
   deviceTimeZone,
   formatDate,
@@ -77,8 +72,8 @@ describe('the device zone', () => {
 });
 
 describe('today', () => {
-  it('is the UTC date of now', () => {
-    expect(todayIso()).toBe(nowIso().slice(0, 10));
+  it('is the device calendar day, not the UTC one', () => {
+    expect(todayIso(new Date('2026-03-05T20:00:00.000Z'))).toBe('2026-03-06');
     expect(todayIso()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

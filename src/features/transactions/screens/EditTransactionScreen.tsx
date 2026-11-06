@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
-import type { ScrollView } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
@@ -44,6 +44,7 @@ import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
 import { useSettled } from '@/hooks/useSettled';
+import { reasonFor } from '@/lib/errors';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
@@ -100,8 +101,7 @@ const useEditedRows = (id: string) => {
     () => transactionQuery(id),
     ['transactions'],
     [id],
-    true,
-    heldRow(id),
+    { seed: heldRow(id) },
   );
   const { data: lines } = useLiveData(
     () => itemsForQuery([id]),
@@ -116,7 +116,7 @@ const useEditedRows = (id: string) => {
     () => splitGroupQuery(groupId ?? ''),
     ['transactions'],
     [groupId],
-    groupId !== null,
+    { enabled: groupId !== null },
   );
 
   const loading = stillLoading([rows, lines], groupId, siblings);
@@ -152,7 +152,7 @@ const EditTransactionScreen = () => {
   const appendRef = useRef<((items: readonly ReceiptItem[]) => void) | null>(
     null,
   );
-  const body = useRef<ScrollView | null>(null);
+  const body = useRef<ScrollViewInstance | null>(null);
 
   const reachComposer = useCallback(() => {
     setTimeout(() => body.current?.scrollToEnd({ animated: true }), 260);
@@ -231,10 +231,14 @@ const EditTransactionScreen = () => {
               void duplicateTransaction(
                 data.id,
                 t('transactions.duplicateMark'),
-              ).then((copy) => {
-                toast(t('transactions.duplicated'), 'success');
-                router.replace(`/transaction/${copy}`);
-              });
+              )
+                .then((copy) => {
+                  toast(t('transactions.duplicated'), 'success');
+                  router.replace(`/transaction/${copy}`);
+                })
+                .catch((failure: unknown) =>
+                  toast(reasonFor(failure) ?? String(failure), 'error'),
+                );
             }}
           />
 
@@ -273,8 +277,7 @@ const EditTransactionScreen = () => {
         initial={editInitial(
           data,
           lines,
-          splitting,
-          groupTotalOf(held),
+          { split: splitting, groupTotal: groupTotalOf(held) },
           charged,
         )}
         tagIds={tagIds ?? []}
@@ -321,36 +324,34 @@ const EditTransactionScreen = () => {
           }));
 
           if (groupId)
-            await replaceSplitTransaction(
-              groupId,
+            await replaceSplitTransaction(groupId, {
               values,
               itemsLine,
-              rows,
-              useRatesStore.getState().table,
+              parts: rows,
+              table: useRatesStore.getState().table,
               baseCurrency,
               status,
-            );
+            });
           else
-            await splitIntoGroup(
-              data.id,
+            await splitIntoGroup(data.id, {
               values,
               itemsLine,
-              rows,
-              useRatesStore.getState().table,
+              parts: rows,
+              table: useRatesStore.getState().table,
               baseCurrency,
-            );
+              status,
+            });
 
           await watchBudgets();
         }}
         onSubmit={async (values, itemsLine, status) => {
-          await updateTransaction(
-            data.id,
+          await updateTransaction(data.id, {
             values,
             itemsLine,
-            useRatesStore.getState().table,
+            table: useRatesStore.getState().table,
             baseCurrency,
             status,
-          );
+          });
           await watchBudgets();
           await setTransactionTags(data.id, tagIds ?? []);
         }}

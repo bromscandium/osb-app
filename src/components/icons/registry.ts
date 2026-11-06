@@ -70,7 +70,7 @@ import HardDrive from 'lucide-react-native/icons/hard-drive';
 import Code from 'lucide-react-native/icons/code';
 import Terminal from 'lucide-react-native/icons/terminal';
 import BriefcaseBusiness from 'lucide-react-native/icons/briefcase-business';
-import Building2 from 'lucide-react-native/icons/building-2';
+import Building2 from 'lucide-react-native/icons/building-complex';
 import Factory from 'lucide-react-native/icons/factory';
 import Store from 'lucide-react-native/icons/store';
 import Warehouse from 'lucide-react-native/icons/warehouse';
@@ -89,7 +89,7 @@ import Medal from 'lucide-react-native/icons/medal';
 import Pen from 'lucide-react-native/icons/pen';
 import Newspaper from 'lucide-react-native/icons/newspaper';
 import Archive from 'lucide-react-native/icons/archive';
-import ArchiveRestore from 'lucide-react-native/icons/archive-restore';
+import ArchiveRestore from 'lucide-react-native/icons/archive-arrow-up';
 import ArrowDownLeft from 'lucide-react-native/icons/arrow-down-left';
 import ArrowLeftRight from 'lucide-react-native/icons/arrow-left-right';
 import ArrowUpRight from 'lucide-react-native/icons/arrow-up-right';
@@ -144,7 +144,7 @@ import LayoutDashboard from 'lucide-react-native/icons/layout-dashboard';
 import Lock from 'lucide-react-native/icons/lock';
 import Mic from 'lucide-react-native/icons/mic';
 import Minus from 'lucide-react-native/icons/minus';
-import Music from 'lucide-react-native/icons/music';
+import Music from 'lucide-react-native/icons/eighth-notes';
 import Palette from 'lucide-react-native/icons/palette';
 import Paperclip from 'lucide-react-native/icons/paperclip';
 import PawPrint from 'lucide-react-native/icons/paw-print';
@@ -176,7 +176,7 @@ import SwissFranc from 'lucide-react-native/icons/swiss-franc';
 import Tags from 'lucide-react-native/icons/tags';
 import Target from 'lucide-react-native/icons/target';
 import Train from 'lucide-react-native/icons/tram-front';
-import Trash2 from 'lucide-react-native/icons/trash-2';
+import Trash2 from 'lucide-react-native/icons/trash';
 import TrendingUp from 'lucide-react-native/icons/trending-up';
 import TurkishLira from 'lucide-react-native/icons/turkish-lira';
 import Users from 'lucide-react-native/icons/users';
@@ -253,6 +253,7 @@ export const ICONS = {
   PoundSterling,
   JapaneseYen,
   IndianRupee,
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   SwissFranc,
   TurkishLira,
   RussianRuble,

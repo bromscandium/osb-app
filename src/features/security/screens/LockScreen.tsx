@@ -21,7 +21,7 @@ import {
   minimumLength,
   authenticate,
   secretKinds,
-  secretMatches,
+  verifySecret,
   setSecret,
   validateSecret,
   type SecretKind,
@@ -82,7 +82,7 @@ const LockScreen = () => {
   const remove = async (entered: string) => {
     setRemoving(false);
 
-    if (!(await secretMatches(entered))) {
+    if (!(await verifySecret(entered))) {
       setError(t('security.errors.wrongCurrent'));
       return;
     }
@@ -108,7 +108,7 @@ const LockScreen = () => {
   const provesCurrent = async (): Promise<boolean> => {
     if (!changing) return true;
     if (byFinger) return authenticate(t('security.changeReason'));
-    return secretMatches(current, setShare);
+    return verifySecret(current, setShare);
   };
 
   const submit = async () => {

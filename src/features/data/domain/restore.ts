@@ -18,6 +18,7 @@ import { ensureLookupData } from '@/lib/db/repositories/defaults';
 import { refreshSettingsMirror } from '@/lib/db/repositories/settings';
 import { erasableTables } from '@/lib/db/tables';
 import { DATABASE_DIRECTORY, sqliteDirectory, stageFile } from './staging';
+import { forgetOpenedLedger } from './restore-file';
 import migrations from '../../../../drizzle/migrations';
 
 const STAGED = `restore-${DATABASE_NAME}`;
@@ -56,51 +57,74 @@ const step = async <T>(name: string, run: () => T | Promise<T>): Promise<T> => {
   }
 };
 
-export const restoreBackup = async (picked: File): Promise<void> => {
-  const directory = await step('open', sqliteDirectory);
+const moveOne = async (
+  source: File,
+  target: File | undefined,
+): Promise<void> => {
+  if (!target) return;
+  if (target.exists) target.delete();
+  if (source.exists) await source.move(target);
+};
 
-  await step('clear staged', () => {
-    for (const file of databaseFiles(directory, STAGED)) {
-      if (file.exists) file.delete();
-    }
-  });
+const moveFiles = async (
+  directory: Directory,
+  from: string,
+  to: string,
+): Promise<void> => {
+  const targets = databaseFiles(directory, to);
 
-  await step('copy', () => stageFile(picked, STAGED));
-  await step('verify', assertLooksLikeOsb);
-  await step('close', closeLedger);
-
-  const previous = new File(directory, PREVIOUS);
-
-  await step('set aside', async () => {
-    if (previous.exists) previous.delete();
-
-    const live = new File(directory, DATABASE_NAME);
-    if (live.exists) await live.move(previous);
-  });
-
-  try {
-    await step('install', () =>
-      new File(directory, STAGED).move(new File(directory, DATABASE_NAME)),
-    );
-  } catch (error) {
-    if (previous.exists)
-      await previous.move(new File(directory, DATABASE_NAME));
-    throw error;
+  for (const [at, source] of databaseFiles(directory, from).entries()) {
+    await moveOne(source, targets[at]);
   }
+};
 
-  await step('tidy', () => {
-    if (previous.exists) previous.delete();
+const dropFiles = (directory: Directory, name: string): void => {
+  for (const file of databaseFiles(directory, name)) {
+    if (file.exists) file.delete();
+  }
+};
 
-    for (const suffix of ['-wal', '-shm']) {
-      const sidecar = new File(directory, `${DATABASE_NAME}${suffix}`);
-      if (sidecar.exists) sidecar.delete();
-    }
-  });
-
+const bringUp = async (): Promise<void> => {
   await step('reopen', openLedger);
   await step('migrate', () => migrate(db, migrations));
   await step('arm', armLedger);
   await step('mirror', refreshSettingsMirror);
+};
+
+const rollBack = async (directory: Directory): Promise<void> => {
+  closeLedger();
+  dropFiles(directory, DATABASE_NAME);
+  await moveFiles(directory, PREVIOUS, DATABASE_NAME);
+  openLedger();
+  armLedger();
+};
+
+const install = async (picked: File): Promise<void> => {
+  const directory = await step('open', sqliteDirectory);
+
+  await step('clear staged', () => dropFiles(directory, STAGED));
+  await step('copy', () => stageFile(picked, STAGED));
+  await step('verify', assertLooksLikeOsb);
+  await step('close', closeLedger);
+  await step('set aside', () => moveFiles(directory, DATABASE_NAME, PREVIOUS));
+
+  try {
+    await step('install', () => moveFiles(directory, STAGED, DATABASE_NAME));
+    await bringUp();
+  } catch (error) {
+    await rollBack(directory);
+    throw error;
+  }
+
+  await step('tidy', () => dropFiles(directory, PREVIOUS));
+};
+
+export const restoreBackup = async (picked: File): Promise<void> => {
+  try {
+    await install(picked);
+  } finally {
+    forgetOpenedLedger();
+  }
 };
 
 export const reloadAfterRestore = (): boolean => {
@@ -108,6 +132,24 @@ export const reloadAfterRestore = (): boolean => {
 
   DevSettings.reload();
   return true;
+};
+
+const deleteSpareLedgers = (directory: Directory): void => {
+  for (const name of [STAGED, PREVIOUS]) {
+    for (const file of databaseFiles(directory, name)) {
+      if (file.exists) file.delete();
+    }
+  }
+};
+
+const isCachedCopy = (entry: File | Directory): entry is File =>
+  entry instanceof File && entry.name.startsWith('osb-');
+
+const deleteCachedCopies = (): void => {
+  const cache = new Directory(Paths.cache);
+  if (!cache.exists) return;
+
+  for (const entry of cache.list().filter(isCachedCopy)) entry.delete();
 };
 
 export const eraseEverything = async (): Promise<void> => {
@@ -122,20 +164,8 @@ export const eraseEverything = async (): Promise<void> => {
   ledgerHandle().executeSync('PRAGMA foreign_keys = ON;');
   ledgerHandle().executeSync('VACUUM;');
 
-  for (const name of [STAGED, PREVIOUS]) {
-    for (const file of databaseFiles(directory, name)) {
-      if (file.exists) file.delete();
-    }
-  }
-
-  const cache = new Directory(Paths.cache);
-  if (cache.exists) {
-    for (const entry of cache.list()) {
-      if (entry instanceof File && entry.name.startsWith('osb-')) {
-        entry.delete();
-      }
-    }
-  }
+  deleteSpareLedgers(directory);
+  deleteCachedCopies();
 
   for (const entry of backupDirectory().list()) entry.delete();
 

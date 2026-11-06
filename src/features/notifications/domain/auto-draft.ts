@@ -58,13 +58,10 @@ const draftRow = async (
 
   if (!parsed) return false;
 
-  const accountId = accountFor(
-    links,
-    row.packageName,
-    parsed.card,
-    parsed.accountCurrency ?? parsed.currency,
+  const accountId = accountFor(links, row.packageName, parsed.card, {
+    currency: parsed.accountCurrency ?? parsed.currency,
     accounts,
-  );
+  });
   if (!accountId) return false;
 
   const movement = {
@@ -83,8 +80,8 @@ const draftRow = async (
 
   await markNoticeHandled(row.id);
 
-  const id = await createTransaction(
-    {
+  const id = await createTransaction({
+    values: {
       type: parsed.direction,
       amount: toMicros(
         parsed.direction === 'expense' ? -parsed.amount : parsed.amount,
@@ -100,12 +97,12 @@ const draftRow = async (
       baseRate: null,
       received: null,
     },
-    parsed.merchant,
+    itemsLine: parsed.merchant,
     table,
     baseCurrency,
-    'draft',
-    'notice',
-  );
+    status: 'draft',
+    source: 'notice',
+  });
 
   seen.push({
     id,

@@ -8,6 +8,7 @@ import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
 import { cn } from '@/lib/cn';
+import { logRow, logTap } from '@/lib/log/ui';
 
 interface Option<T extends string> {
   value: T;
@@ -56,7 +57,7 @@ export const ChipGroup = <T extends string>({
       ) : null}
 
       <View className="flex-row flex-wrap gap-2">
-        {shown.map((option) => {
+        {shown.map((option, at) => {
           const active = selected.includes(option.value);
 
           return (
@@ -64,8 +65,10 @@ export const ChipGroup = <T extends string>({
               key={option.value}
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
-              onPress={() => onToggle(option.value)}
-
+              onPress={() => {
+                logRow('chips', at);
+                onToggle(option.value);
+              }}
               className={cn(
                 'h-10 flex-row items-center justify-center gap-2 rounded-full border px-4',
                 'active:opacity-70',
@@ -96,7 +99,10 @@ export const ChipGroup = <T extends string>({
         {options.length > shown.length ? (
           <Pressable
             accessibilityRole="button"
-            onPress={() => setAll(true)}
+            onPress={() => {
+              logTap({ kind: 'chip', label: t('common.showAll') });
+              setAll(true);
+            }}
             className="h-10 flex-row items-center justify-center rounded-full border border-border px-4 active:opacity-70"
           >
             <Text variant="label" tone="primary">

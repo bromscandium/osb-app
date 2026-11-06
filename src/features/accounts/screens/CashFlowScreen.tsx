@@ -59,20 +59,8 @@ const CashFlowScreen = () => {
   );
 
   const flow = useMemo(
-    () =>
-      flowOf(
-        (rows ?? []).map((row) => ({
-          type: row.type,
-          amount: Number(row.amount ?? 0),
-          fxRate: row.fxRate,
-          accountTypeId: row.accountTypeId,
-          accountSpendable: row.accountSpendable,
-          counterAccountTypeId: row.counterAccountTypeId,
-          counterAccountSpendable: row.counterAccountSpendable,
-        })),
-        spendable,
-      ),
-    [rows, spendable],
+    () => flowOf(rows ?? [], spendable, baseCurrency),
+    [rows, spendable, baseCurrency],
   );
 
   const money = (value: number) =>

@@ -75,7 +75,7 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
     Animated.timing(progress, {
       toValue: 0,
       duration: LEAVES_IN,
-      easing: Easing.in(Easing.cubic),
+      easing: Easing.in((value) => Easing.cubic(value)),
       useNativeDriver: true,
     }).start(({ finished }) => {
       if (finished) setWaiting((held) => held.slice(1));
@@ -90,7 +90,7 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
     Animated.timing(progress, {
       toValue: 1,
       duration: ARRIVES_IN,
-      easing: Easing.out(Easing.cubic),
+      easing: Easing.out((value) => Easing.cubic(value)),
       useNativeDriver: true,
     }).start();
 
@@ -139,7 +139,7 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
             <Icon
               name={TONE_ICONS[toast.tone]}
               size={17}
-              color="#FFFFFF"
+              color={theme.onColor}
               strokeWidth={2.2}
             />
 
@@ -147,7 +147,7 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
               <Text
                 variant="label"
                 numberOfLines={4}
-                style={{ color: '#FFFFFF' }}
+                style={{ color: theme.onColor }}
               >
                 {toast.message}
               </Text>

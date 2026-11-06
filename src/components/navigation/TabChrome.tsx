@@ -63,14 +63,21 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
     },
   ];
 
-  const stacked = (
-    key: string,
-    flow: boolean,
-    node: React.ReactNode,
-    share: unknown,
-    pin: 'left' | 'right',
+  const stacked = ({
+    key,
+    flow,
+    node,
+    share,
+    pin,
     live = false,
-  ) => (
+  }: {
+    key: string;
+    flow: boolean;
+    node: React.ReactNode;
+    share: unknown;
+    pin: 'left' | 'right';
+    live?: boolean;
+  }) => (
     <Animated.View
       key={key}
       pointerEvents="box-none"
@@ -97,33 +104,35 @@ export const TabChrome = ({ folders, state, navigation, position }: Props) => {
         action={
           <View className="items-end justify-center" style={{ minHeight: 44 }}>
             {actions.map((one, at) =>
-              stacked(
-                one.key,
-                at === 0,
-                one.node,
-                one.share,
-                'right',
-                one.key === here,
-              ),
+              stacked({
+                key: one.key,
+                flow: at === 0,
+                node: one.node,
+                share: one.share,
+                pin: 'right',
+                live: one.key === here,
+              }),
             )}
           </View>
         }
         titleSlot={
           <View className="justify-center">
             {titles.map((one, at) =>
-              stacked(
-                one.node,
-                at === 1,
-                <Text variant="title" numberOfLines={1}>
-                  {t(
-                    one.node === HOME_NODE && folders.length < 2
-                      ? 'tabs.transactions'
-                      : (TITLES[one.node] ?? DASHBOARD_TITLE_KEY),
-                  )}
-                </Text>,
-                one.share,
-                'left',
-              ),
+              stacked({
+                key: one.node,
+                flow: at === 1,
+                node: (
+                  <Text variant="title" numberOfLines={1}>
+                    {t(
+                      one.node === HOME_NODE && folders.length < 2
+                        ? 'tabs.transactions'
+                        : (TITLES[one.node] ?? DASHBOARD_TITLE_KEY),
+                    )}
+                  </Text>
+                ),
+                share: one.share,
+                pin: 'left',
+              }),
             )}
           </View>
         }

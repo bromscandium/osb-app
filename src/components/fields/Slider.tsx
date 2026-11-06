@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { PanResponder, View } from 'react-native';
+import { PanResponder, View, type ViewInstance } from 'react-native';
 
 import { useTheme } from '@/lib/theme';
 
@@ -33,7 +33,7 @@ export const Slider = ({
 }: Props) => {
   const theme = useTheme();
   const [room, setRoom] = useState(0);
-  const box = useRef<View>(null);
+  const box = useRef<ViewInstance>(null);
   const [originX, setOriginX] = useState(0);
   const [dragged, setDragged] = useState<number | null>(null);
 

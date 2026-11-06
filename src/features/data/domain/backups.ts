@@ -19,7 +19,7 @@ import {
   sealWithPassword,
 } from './backup-crypto';
 import { mirrorIntoFolder } from './destination';
-import { unpackPhotos } from './restore-file';
+import { openedLedger, unpackPhotos } from './restore-file';
 
 export const BACKUP_FOLDER = 'backups';
 
@@ -97,7 +97,7 @@ export const createBackup = async (
     if (password === null) {
       const file = new File(folder, name);
       file.create({ overwrite: true });
-      file.write(bytes);
+      file.writeSync(bytes);
       return;
     }
 
@@ -105,7 +105,7 @@ export const createBackup = async (
     const file = new File(folder, sealedName(name));
 
     file.create({ overwrite: true });
-    file.write(sealed);
+    file.writeSync(sealed);
   };
 
   try {
@@ -154,10 +154,10 @@ export const ledgerOf = async (
   const bytes = openWithPassword(await sealed.text(), password);
   if (!bytes) return null;
 
-  const opened = new File(Paths.cache, LEDGER_FILE);
+  const opened = openedLedger();
   if (opened.exists) opened.delete();
   opened.create();
-  opened.write(bytes);
+  opened.writeSync(bytes);
 
   return opened;
 };

@@ -2,7 +2,7 @@ import 'react-native-get-random-values';
 import '@/lib/i18n';
 import '../../global.css';
 
-import Stack from 'expo-router/js-stack';
+import { Stack } from 'expo-router/js-stack';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +17,7 @@ import { AppProviders } from '@/providers/AppProviders';
 import { LAYOUT } from '@/config/spacing';
 import { SCREEN_GESTURE } from '@/config/navigation';
 import { useSystemBack } from '@/features/navigation/hooks/useSystemBack';
+import { useScreenLog } from '@/features/navigation/hooks/useScreenLog';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -48,6 +49,7 @@ const RootLayout = () => {
   const { ready, error } = useAppBootstrap();
 
   useSystemBack();
+  useScreenLog();
 
   return (
     <AppProviders>

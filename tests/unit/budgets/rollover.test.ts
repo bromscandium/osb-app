@@ -100,10 +100,14 @@ describe('a budget that runs between two dates', () => {
     expect(window.to.getDate()).toBe(31);
   });
 
-  it('has no earlier period to carry from when it is fixed', () => {
+  it('carries from the stretch just before it, never from itself', () => {
     const now = windowFor(span, new Date(2026, 7, 12));
     const before = previousWindowFor(span, new Date(2026, 7, 12));
 
-    expect(before.from.getTime()).toBe(now.from.getTime());
+    expect(before.to.getTime()).toBeLessThan(now.from.getTime());
+    expect(before.to.getDate()).toBe(31);
+    expect(before.to.getMonth()).toBe(6);
+    expect(before.from.getDate()).toBe(12);
+    expect(before.from.getMonth()).toBe(6);
   });
 });

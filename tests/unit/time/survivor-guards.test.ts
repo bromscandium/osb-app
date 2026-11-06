@@ -5,7 +5,7 @@ import {
   deviceTimeZone,
   formatDate,
 } from '@/lib/time/display';
-import { parseFlexibleDate } from '@/lib/time/parse';
+import { nowIso, parseFlexibleDate } from '@/lib/time/parse';
 
 const AT = new Date('2026-03-05T12:00:00.000Z');
 const UTC = { clock: 'system', timeZone: 'UTC' } as const;
@@ -70,5 +70,16 @@ describe('a zoneless timestamp that names no real day', () => {
 
   it('is refused after surrounding whitespace is trimmed', () => {
     expect(parseFlexibleDate('\t2026-02-30 10:00:00.5')).toBeNull();
+  });
+});
+
+describe('nowIso', () => {
+  it('is the present moment as a UTC timestamp', () => {
+    const before = Date.now();
+    const now = nowIso();
+
+    expect(now).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
+    expect(Date.parse(now)).toBeGreaterThanOrEqual(before);
+    expect(Date.parse(now)).toBeLessThanOrEqual(Date.now());
   });
 });

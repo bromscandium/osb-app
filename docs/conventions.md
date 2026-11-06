@@ -13,6 +13,30 @@
 
 ---
 
+## Complexity
+
+ESLint holds every TypeScript function under `src/` and `scripts/` to:
+
+| Rule                           | Limit                                                          |
+| ------------------------------ | -------------------------------------------------------------- |
+| `complexity` (cyclomatic)      | 10                                                             |
+| `sonarjs/cognitive-complexity` | 12                                                             |
+| `max-depth`                    | 3                                                              |
+| `max-params`                   | 4                                                              |
+| `max-nested-callbacks`         | 3 (5 under `tests/`, where `describe` and `it` nest by design) |
+
+Past four arguments, pass an options object. Past the depth or complexity
+limit, extract a named function, return early, or replace a chain of branches
+with a lookup table. Never `eslint-disable` a limit.
+
+Per file, `bun run fta:check` fails when any file under `src/` scores above the
+FTA cap in `package.json`. **The cap only ever goes down**: lower it when a
+refactor lowers the worst score, never raise it to let a file through.
+
+Per function, `bun run crap` fails at a CRAP score of 30 or more for the logic
+in `src/lib`, `src/store` and `src/features/*/domain`. Bring a score down with
+a test or a split, not an exclusion.
+
 ## Naming
 
 | Thing                 | Convention                               | Example                                |
@@ -344,6 +368,11 @@ release build strips it anyway. Use `logger(namespace)` from `src/lib/log`
 and pass counts, durations, ids and failure kinds, never money, names, text or
 paths. What may and may not be logged, where the file lives and how it is
 exported is binding: see [specs/logging.md](../specs/logging.md).
+
+What the person did is logged by the shared controls, not by screens: `Button`,
+`IconButton`, `SquareButton`, `Press`, `Switch` and `Segmented` log `ui.tap`
+with the i18n key of their label, and a row passes `list` and `index` so it
+logs its position. Never hand a control a label to log that is not `t()` output.
 
 ## Help articles
 

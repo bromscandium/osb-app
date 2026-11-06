@@ -69,8 +69,7 @@ const feeFieldsOf = (charged: Charged | null | undefined) => ({
 export const editInitial = (
   data: EditedRow,
   lines: readonly { amount: number | null }[],
-  split: boolean,
-  groupTotal: number,
+  { split, groupTotal }: { split: boolean; groupTotal: number },
   charged: Charged | null | undefined,
 ): FormState => ({
   status: data.status,

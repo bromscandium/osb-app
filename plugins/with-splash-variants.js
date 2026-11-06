@@ -2,7 +2,7 @@ const {
   withAndroidManifest,
   withAndroidStyles,
   AndroidConfig,
-} = require('@expo/config-plugins');
+} = require('expo/config-plugins');
 
 const BASE = 'Theme.App.SplashScreen';
 const DEFAULT_ALIAS = '.MainActivityIconDefault';

@@ -23,13 +23,13 @@ import {
   createRecurrence,
   defaultStart,
   deleteRecurrence,
-  postDueRecurrences,
+  postNextRun,
   recurrenceListQuery,
   skipNextRun,
   updateRecurrence,
   type RecurrenceTemplate,
 } from '@/lib/db/repositories/recurrences';
-import { formatMoney, microsFromRaw } from '@/lib/money';
+import { formatMoney, fromMicros, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
 import { useClosable } from '@/hooks/useClosable';
 
@@ -110,7 +110,9 @@ const RecurringScreen = () => {
                   editor.open({
                     id: item.id,
                     type: template.type,
-                    amount: String(Math.abs(template.amount) / 1_000_000),
+                    amount: String(
+                      Math.abs(fromMicros(microsFromRaw(template.amount))),
+                    ),
                     accountId: template.accountId,
                     categoryId: template.categoryId,
                     note: template.note ?? '',
@@ -161,13 +163,14 @@ const RecurringScreen = () => {
                       variant="ghost"
                       label={t('recurring.runNow')}
                       onPress={() => {
-                        void postDueRecurrences(
+                        void postNextRun(
+                          item.id,
                           new Date(),
                           useRatesStore.getState().table,
                           useFormattingStore.getState().baseCurrency,
-                        ).then((summary) =>
+                        ).then((posted) =>
                           toast(
-                            t('recurring.posted', { count: summary.posted }),
+                            t('recurring.posted', { count: posted }),
                             'success',
                           ),
                         );

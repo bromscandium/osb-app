@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 
+import { SQLiteSyncDialect } from 'drizzle-orm/sqlite-core';
+import type { SQL } from 'drizzle-orm';
+
 import {
   contains,
+  foldedLike,
   every,
   amountBetween,
   oneOf,
@@ -11,6 +15,10 @@ import {
 } from '@/lib/db/filters';
 import { transactions } from '@/lib/db/schema/transactions';
 import { items } from '@/lib/db/schema/items';
+
+const dialect = new SQLiteSyncDialect();
+const rendered = (condition: SQL | undefined) =>
+  condition ? dialect.sqlToQuery(condition) : undefined;
 
 describe('oneOf', () => {
   it('constrains nothing when nothing is chosen', () => {
@@ -79,5 +87,55 @@ describe('every', () => {
     expect(
       every([oneOf(transactions.type, ['expense']), undefined]),
     ).toBeDefined();
+  });
+});
+
+describe('foldedLike', () => {
+  it('folds only a single-letter non-ASCII capital, which SQLite lower() leaves alone', () => {
+    expect(rendered(foldedLike(items.name, 'aї1ŉʼß'))).toEqual({
+      sql: 'replace(lower("items"."name"), ?, ?) like ?',
+      params: ['Ї', 'ї', '%aї1ŉʼß%'],
+      typings: ['none', 'none', 'none'],
+    });
+  });
+
+  it('leaves plain ASCII to lower()', () => {
+    expect(rendered(foldedLike(items.name, 'kava'))?.sql).toBe(
+      'lower("items"."name") like ?',
+    );
+  });
+});
+
+describe('the conditions they build', () => {
+  it('bounds a range at both ends, one end, or neither', () => {
+    const column = transactions.occurredAt;
+
+    expect(rendered(withinRange(column, 'a', 'b'))).toMatchObject({
+      sql: '"transactions"."occurred_at" between ? and ?',
+      params: ['a', 'b'],
+    });
+    expect(rendered(withinRange(column, 'a', null))).toMatchObject({
+      sql: '"transactions"."occurred_at" >= ?',
+      params: ['a'],
+    });
+    expect(rendered(withinRange(column, null, 'b'))).toMatchObject({
+      sql: '"transactions"."occurred_at" <= ?',
+      params: ['b'],
+    });
+  });
+
+  it('bounds an amount from below and from above', () => {
+    expect(
+      amountBetween(transactions.amount, 100, null).map((one) => rendered(one)),
+    ).toMatchObject([{ sql: '"transactions"."amount" >= ?', params: [100] }]);
+    expect(
+      amountBetween(transactions.amount, null, 900).map((one) => rendered(one)),
+    ).toMatchObject([{ sql: '"transactions"."amount" <= ?', params: [900] }]);
+  });
+
+  it('asks any of the columns for the word', () => {
+    expect(rendered(contains([items.name, items.name], 'kava'))?.sql).toBe(
+      '(lower("items"."name") like ? or lower("items"."name") like ?)',
+    );
   });
 });

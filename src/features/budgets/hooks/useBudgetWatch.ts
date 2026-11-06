@@ -43,15 +43,13 @@ export const useBudgetWatch = (): (() => Promise<void>) => {
     const baseCurrency = useFormattingStore.getState().baseCurrency;
     const table = useRatesStore.getState().table;
 
-    const states = readBudgets(
-      budgets,
-      rows,
-      (budget) =>
+    const states = readBudgets(budgets, rows, {
+      names: (budget) =>
         categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
       baseCurrency,
-      (currency) => rateBetween(currency, baseCurrency, table),
-      new Date(),
-    );
+      rateTo: (currency) => rateBetween(currency, baseCurrency, table),
+      today: new Date(),
+    });
 
     for (const alert of freshAlerts(states, seen)) {
       notify(alert.stage === 'over' ? 'budgetOver' : 'budgetNear', {

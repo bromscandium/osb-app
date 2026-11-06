@@ -12,7 +12,8 @@ import { accentPairFor } from '@/lib/theme/build';
 import { ON_ACCENT, widgetAccent } from '../domain/accent';
 import { QuickAddWidget } from './QuickAddWidget';
 
-const fallbackAccent = (): string => accentPairFor('teal', 'dark', 0).accent;
+const fallbackAccent = (): string =>
+  accentPairFor('teal', 'dark', { hue: 0 }).accent;
 
 const accentNow = async (): Promise<string> => {
   try {

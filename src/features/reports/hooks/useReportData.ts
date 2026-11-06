@@ -95,28 +95,28 @@ export const useReportData = (
     () => tagLinkQuery(from, to),
     ['transaction_tags', 'tags', 'transactions'],
     [from, to],
-    awake,
+    { enabled: awake },
   );
 
   const { data: itemLinks } = useLiveData(
     () => itemLinkQuery(from, to),
     ['transaction_items', 'items', 'transactions'],
     [from, to],
-    awake,
+    { enabled: awake },
   );
 
   const { data: budgetRows } = useLiveData(
     () => budgetListQuery(),
     ['budgets', 'categories', 'accounts'],
     [],
-    awake,
+    { enabled: awake },
   );
 
   const { data: carried } = useLiveData(
     () => carriedBeforeQuery(from, baseCurrency, accountId),
     LEDGER,
     [from, baseCurrency, accountId],
-    awake,
+    { enabled: awake },
   );
 
   const earlier = useRangeRows(previous.from, previous.to, awake);
@@ -156,13 +156,11 @@ export const useReportData = (
     ),
     budgetLines: useMemo(
       () =>
-        budgetLines(
-          (budgetRows ?? []) as BudgetSetting[],
-          rows,
+        budgetLines((budgetRows ?? []) as BudgetSetting[], rows, {
           baseCurrency,
-          (currency) => rateBetween(currency, baseCurrency, table),
-          t('categories.other'),
-        ),
+          rateTo: (currency) => rateBetween(currency, baseCurrency, table),
+          unnamed: t('categories.other'),
+        }),
       [budgetRows, rows, baseCurrency, table, t],
     ),
     categories: useMemo(

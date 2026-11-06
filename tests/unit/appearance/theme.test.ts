@@ -37,33 +37,53 @@ describe('colour conversion', () => {
   });
 });
 
+const combinations = (['light', 'dark'] as const).flatMap((scheme) =>
+  accentNames.flatMap((accent) =>
+    saturationLevels.flatMap((saturation) =>
+      colorVisionModes.map((colorVision) => ({
+        scheme,
+        accent,
+        saturation,
+        colorVision,
+      })),
+    ),
+  ),
+);
+
 describe('buildPalette', () => {
   it('produces a full palette for every combination', () => {
-    for (const scheme of ['light', 'dark'] as const) {
-      for (const accent of accentNames) {
-        for (const saturation of saturationLevels) {
-          for (const vision of colorVisionModes) {
-            const palette = buildPalette(scheme, accent, saturation, vision);
-
-            for (const value of Object.values(palette)) {
-              expect(value).toMatch(/^#[0-9a-f]{6}$/i);
-            }
-          }
-        }
+    for (const options of combinations) {
+      for (const value of Object.values(buildPalette(options))) {
+        expect(value).toMatch(/^#[0-9a-f]{6}$/i);
       }
     }
   });
 
   it('uses the chosen accent', () => {
-    const palette = buildPalette('light', 'indigo', 'normal', 'default');
+    const palette = buildPalette({
+      scheme: 'light',
+      accent: 'indigo',
+      saturation: 'normal',
+      colorVision: 'default',
+    });
     expect(palette.primary.toLowerCase()).toBe(
       ACCENTS.indigo.light.primary.toLowerCase(),
     );
   });
 
   it('keeps light and dark surfaces distinct', () => {
-    const light = buildPalette('light', 'teal', 'normal', 'default');
-    const dark = buildPalette('dark', 'teal', 'normal', 'default');
+    const light = buildPalette({
+      scheme: 'light',
+      accent: 'teal',
+      saturation: 'normal',
+      colorVision: 'default',
+    });
+    const dark = buildPalette({
+      scheme: 'dark',
+      accent: 'teal',
+      saturation: 'normal',
+      colorVision: 'default',
+    });
 
     expect(hexToHsl(light.background).l).toBeGreaterThan(
       hexToHsl(dark.background).l,
@@ -75,7 +95,12 @@ describe('buildPalette', () => {
 
   it('makes income and expense distinguishable in every colour vision mode', () => {
     for (const vision of colorVisionModes) {
-      const palette = buildPalette('light', 'teal', 'normal', vision);
+      const palette = buildPalette({
+        scheme: 'light',
+        accent: 'teal',
+        saturation: 'normal',
+        colorVision: vision,
+      });
       const income = hexToHsl(palette.income);
       const expense = hexToHsl(palette.expense);
 
@@ -100,10 +125,20 @@ describe('buildPalette', () => {
 
   it('applies the saturation factor in the documented direction', () => {
     const vivid = hexToHsl(
-      buildPalette('light', 'teal', 'vivid', 'default').primary,
+      buildPalette({
+        scheme: 'light',
+        accent: 'teal',
+        saturation: 'vivid',
+        colorVision: 'default',
+      }).primary,
     );
     const muted = hexToHsl(
-      buildPalette('light', 'teal', 'muted', 'default').primary,
+      buildPalette({
+        scheme: 'light',
+        accent: 'teal',
+        saturation: 'muted',
+        colorVision: 'default',
+      }).primary,
     );
 
     expect(SATURATION_FACTOR.vivid).toBeGreaterThan(SATURATION_FACTOR.muted);
@@ -112,7 +147,12 @@ describe('buildPalette', () => {
 });
 
 describe('paletteToVars', () => {
-  const palette = buildPalette('dark', 'teal', 'normal', 'default');
+  const palette = buildPalette({
+    scheme: 'dark',
+    accent: 'teal',
+    saturation: 'normal',
+    colorVision: 'default',
+  });
   const cssVars = paletteToVars(palette);
 
   it('emits every token the Tailwind config references', () => {
@@ -141,7 +181,12 @@ describe('paletteToVars', () => {
 
   it('picks a foreground that contrasts with its background', () => {
     const light = paletteToVars(
-      buildPalette('light', 'amber', 'normal', 'default'),
+      buildPalette({
+        scheme: 'light',
+        accent: 'amber',
+        saturation: 'normal',
+        colorVision: 'default',
+      }),
     );
     expect(light['--primary-foreground']).toBeDefined();
   });

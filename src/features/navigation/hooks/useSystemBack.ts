@@ -11,7 +11,17 @@ import {
   onBackGesture,
 } from '@modules/osb-back';
 import { SCREEN_ANIMATION_MS } from '@/config/navigation';
-import { backGuarded, pressBack } from '../domain/back-stack';
+import { backDepth, backGuarded, pressBack } from '../domain/back-stack';
+import {
+  keyboardAtBack,
+  keyboardOutcome,
+  logBack,
+  navigatorOutcome,
+  stackOutcome,
+  type BackOutcome,
+  type BackSource,
+  type KeyboardAtBack,
+} from '../domain/back-log';
 import {
   backOwner,
   backPull,
@@ -31,28 +41,58 @@ export const leaveApp = (): void => {
   if (!finishActivity()) BackHandler.exitApp();
 };
 
-const closeKeyboard = (): boolean => {
-  if (!Keyboard.isVisible()) return false;
+const KEYBOARD_ECHO_MS = 400;
 
-  Keyboard.dismiss();
+let keyboardHiddenAt = 0;
 
-  return true;
+Keyboard.addListener('keyboardDidHide', () => {
+  keyboardHiddenAt = Date.now();
+});
+
+const keyboardJustClosed = (): boolean =>
+  Date.now() - keyboardHiddenAt < KEYBOARD_ECHO_MS;
+
+const keyboardNow = (): KeyboardAtBack =>
+  keyboardAtBack(Keyboard.isVisible(), keyboardJustClosed());
+
+const settleFirst = (keyboard: KeyboardAtBack): BackOutcome | null => {
+  const outcome = keyboardOutcome(keyboard);
+
+  if (outcome === 'keyboard') Keyboard.dismiss();
+  if (outcome) return outcome;
+
+  const depth = backDepth();
+
+  return stackOutcome(pressBack(), depth);
 };
 
-const leave = (): void => {
-  if (closeKeyboard() || pressBack()) return;
+const leave = (source: BackSource): void => {
+  const keyboard = keyboardNow();
+  const first = settleFirst(keyboard);
 
-  if (router.canDismiss()) {
-    router.dismiss();
-
+  if (first) {
+    logBack(source, keyboard, first);
     return;
   }
 
-  leaveApp();
+  const canDismiss = router.canDismiss();
+  logBack(source, keyboard, navigatorOutcome(canDismiss));
+
+  if (canDismiss) router.dismiss();
+  else leaveApp();
 };
 
-const leaveAndSettle = (): void => {
-  leave();
+const onHardwareBack = (): boolean => {
+  const keyboard = keyboardNow();
+  const first = settleFirst(keyboard);
+
+  logBack('hardware', keyboard, first ?? navigatorOutcome(router.canGoBack()));
+
+  return first !== null;
+};
+
+const leaveAndSettle = (source: BackSource): void => {
+  leave(source);
 
   setTimeout(() => {
     backPull.value = 0;
@@ -61,8 +101,8 @@ const leaveAndSettle = (): void => {
 };
 
 export const slideBack = (): void => {
-  if (backGuarded() || !router.canDismiss()) {
-    leave();
+  if (keyboardNow() !== 'closed' || backGuarded() || !router.canDismiss()) {
+    leave('header');
     return;
   }
 
@@ -70,7 +110,7 @@ export const slideBack = (): void => {
   backPull.value = 0;
   backOwner.value = focusedPage.value;
   backPull.value = withTiming(1, PART, () => {
-    scheduleOnRN(leaveAndSettle);
+    scheduleOnRN(leaveAndSettle, 'header');
   });
 };
 
@@ -85,10 +125,7 @@ export const useSystemBack = (): void => {
     let held: { remove: () => void } | undefined;
 
     const after = setTimeout(() => {
-      held = BackHandler.addEventListener(
-        'hardwareBackPress',
-        () => closeKeyboard() || pressBack(),
-      );
+      held = BackHandler.addEventListener('hardwareBackPress', onHardwareBack);
     });
 
     return () => {
@@ -104,7 +141,8 @@ export const useSystemBack = (): void => {
 
     const stop = onBackGesture({
       started: (move) => {
-        sliding = !backGuarded() && router.canDismiss();
+        sliding =
+          keyboardNow() === 'closed' && !backGuarded() && router.canDismiss();
 
         if (!sliding) return;
 
@@ -125,13 +163,13 @@ export const useSystemBack = (): void => {
 
       invoked: () => {
         if (!sliding) {
-          leave();
+          leave('gesture');
           return;
         }
 
         sliding = false;
         backPull.value = withTiming(1, PART, () => {
-          scheduleOnRN(leaveAndSettle);
+          scheduleOnRN(leaveAndSettle, 'gesture');
         });
       },
     });

@@ -1,7 +1,7 @@
 const {
   withAndroidManifest,
   withAppBuildGradle,
-} = require('@expo/config-plugins');
+} = require('expo/config-plugins');
 
 const DEBUG_BLOCK = /( {8}debug \{\n)(?! {12}applicationIdSuffix)/;
 

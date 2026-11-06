@@ -3,7 +3,13 @@ import { useLiveData } from '@/hooks/useLiveData';
 import { useIsFocused } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Keyboard, ScrollView, View } from 'react-native';
+import {
+  Animated,
+  Keyboard,
+  ScrollView,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 
 import { useToast } from '@/components/overlays/Toast';
 import { LAYOUT } from '@/config/spacing';
@@ -106,7 +112,7 @@ export const ChatPanel = () => {
     () => transactionSummaryQuery(LEDGER_DEPTH),
     ['transactions', 'accounts', 'categories', 'items', 'transaction_items'],
     [],
-    focused,
+    { enabled: focused },
   );
   const { data: budgets } = useLiveData(
     () => budgetListQuery(),
@@ -131,7 +137,7 @@ export const ChatPanel = () => {
   const messages = useChatStore((state) => state.messages);
   const setMessages = useChatStore((state) => state.setMessages);
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
-  const scroller = useRef<ScrollView>(null);
+  const scroller = useRef<ScrollViewInstance>(null);
   const { height: keyboardHeight, room } = useKeyboardLift(12);
   const [menuFade] = useState(() => new Animated.Value(0));
   const prefs = useTransactionPrefs();
@@ -207,13 +213,13 @@ export const ChatPanel = () => {
   };
 
   const keepSplit = async (draft: EntryReply) => {
-    const groupId = await createSplitTransaction(
-      splitEntryOf(draft),
-      draft.payee,
-      splitPartsOf(draft),
+    const groupId = await createSplitTransaction({
+      values: splitEntryOf(draft),
+      itemsLine: draft.payee,
+      parts: splitPartsOf(draft),
       table,
       baseCurrency,
-    );
+    });
     const [first] = await splitGroupQuery(groupId);
 
     return first?.id;
@@ -235,12 +241,12 @@ export const ChatPanel = () => {
     try {
       const savedId = isSplit(draft)
         ? await keepSplit(draft)
-        : await createTransaction(
-            entryOf(draft),
-            draft.payee,
+        : await createTransaction({
+            values: entryOf(draft),
+            itemsLine: draft.payee,
             table,
             baseCurrency,
-          );
+          });
 
       toast(t('ai.saved'), 'success');
       if (savedId) markSaved(messageId, savedId);
@@ -264,15 +270,13 @@ export const ChatPanel = () => {
   });
 
   const budgetRowsOf = (now: Date) =>
-    readBudgets(
-      budgets ?? [],
-      rows ?? [],
-      (budget) =>
+    readBudgets(budgets ?? [], rows ?? [], {
+      names: (budget) =>
         categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
       baseCurrency,
-      (currency) => rateBetween(currency, baseCurrency, table),
-      now,
-    ).map((reading) => ({
+      rateTo: (currency) => rateBetween(currency, baseCurrency, table),
+      today: now,
+    }).map((reading) => ({
       name: reading.name,
       limit: reading.limit,
       spent: Number(reading.spent),
@@ -306,11 +310,19 @@ export const ChatPanel = () => {
 
   const settle = async (
     spoken: string | null,
-    using: ChatMode,
-    question: string,
-    context: EntryContext,
-    failure: string | null,
-    cited: readonly string[],
+    {
+      using,
+      question,
+      context,
+      failure,
+      cited,
+    }: {
+      using: ChatMode;
+      question: string;
+      context: EntryContext;
+      failure: string | null;
+      cited: readonly string[];
+    },
   ) => {
     if (spoken === null) {
       post({
@@ -439,7 +451,7 @@ export const ChatPanel = () => {
     setBusy(false);
     setStep(null);
 
-    await settle(spoken, using, question, context, failure, cited);
+    await settle(spoken, { using, question, context, failure, cited });
   };
 
   const allowOnce = (message: PermissionMessage) => {

@@ -20,13 +20,13 @@ export const Caret = () => {
           Animated.timing(fade, {
             toValue: 0,
             duration: BLINK_MS,
-            easing: Easing.step0,
+            easing: (t) => Easing.step0(t),
             useNativeDriver: true,
           }),
           Animated.timing(fade, {
             toValue: 1,
             duration: BLINK_MS,
-            easing: Easing.step0,
+            easing: (t) => Easing.step0(t),
             useNativeDriver: true,
           }),
         ]),

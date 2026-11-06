@@ -6,6 +6,7 @@ import {
   daysLeft,
   remainingAmount,
   windowContains,
+  windowFor,
 } from '@/features/budgets/domain/window';
 
 const AUGUST = new Date(2026, 7, 12, 12, 0, 0);
@@ -83,5 +84,32 @@ describe('budget arithmetic', () => {
 
     expect(daysLeft(window, AUGUST)).toBeGreaterThan(0);
     expect(daysLeft(window, new Date(2026, 9, 1))).toBe(0);
+  });
+});
+
+describe('the edges of a window', () => {
+  it('includes its first and its last moment', () => {
+    const window = budgetWindow('monthly', AUGUST);
+
+    expect(windowContains(window, window.from.toISOString())).toBe(true);
+    expect(windowContains(window, window.to.toISOString())).toBe(true);
+  });
+
+  it('counts the days left as whole days, rounding a part day up', () => {
+    expect(daysLeft(budgetWindow('monthly', AUGUST), AUGUST)).toBe(20);
+  });
+
+  it('reads a custom span from full timestamps by their dates alone', () => {
+    const window = windowFor(
+      {
+        period: 'monthly',
+        startsOn: '2026-08-03T10:00:00.000Z',
+        endsOn: '2026-08-09T10:00:00.000Z',
+      },
+      AUGUST,
+    );
+
+    expect(window.from).toEqual(new Date(2026, 7, 3));
+    expect(window.to).toEqual(new Date(2026, 7, 9, 23, 59, 59, 999));
   });
 });

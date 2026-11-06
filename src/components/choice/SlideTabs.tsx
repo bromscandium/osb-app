@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useWindowDimensions, View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Reanimated, {
   Easing,
   useAnimatedStyle,
@@ -67,31 +67,29 @@ export const SlideTabs = <T extends string>({
 
   const reach = tabs.length - 1;
 
-  const swipeOf = () =>
-    Gesture.Pan()
-      .activeOffsetX([-SWIPE / 4, SWIPE / 4])
-      .failOffsetY([-SWIPE / 2, SWIPE / 2])
-      .onUpdate((event) => {
-        'worklet';
-        const raw = last.value - event.translationX / width;
+  const swipe = usePanGesture({
+    activeOffsetX: [-SWIPE / 4, SWIPE / 4],
+    failOffsetY: [-SWIPE / 2, SWIPE / 2],
+    onUpdate: (event) => {
+      'worklet';
+      const raw = last.get() - event.translationX / width;
 
-        slid.value = Math.min(reach, Math.max(0, raw));
-      })
-      .onEnd((event) => {
-        'worklet';
-        const far = Math.abs(event.translationX) >= SWIPE;
-        const delta = event.translationX < 0 ? 1 : -1;
-        const target = last.value + delta;
+      slid.set(Math.min(reach, Math.max(0, raw)));
+    },
+    onDeactivate: (event) => {
+      'worklet';
+      const far = Math.abs(event.translationX) >= SWIPE;
+      const delta = event.translationX < 0 ? 1 : -1;
+      const target = last.get() + delta;
 
-        if (far && target >= 0 && target <= reach) {
-          scheduleOnRN(step, delta);
-          return;
-        }
+      if (far && target >= 0 && target <= reach) {
+        scheduleOnRN(step, delta);
+        return;
+      }
 
-        slid.value = withTiming(last.value, SETTLE);
-      });
-
-  const swipe = swipeOf();
+      slid.set(withTiming(last.get(), SETTLE));
+    },
+  });
 
   const pages = useAnimatedStyle(() => ({
     transform: [{ translateX: -slid.value * width }],
