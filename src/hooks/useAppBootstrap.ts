@@ -19,6 +19,7 @@ import { warmFirstPage } from '@/features/transactions/domain/warm-page';
 import { useDraftReminder } from '@/features/notifications/hooks/useDraftReminder';
 import { useNoticeChannels } from '@/features/notifications/hooks/useNoticeChannels';
 import { useNoticeDrafts } from '@/features/notifications/hooks/useNoticeDrafts';
+import { useOpenSweep } from '@/features/banks/hooks/useOpenSweep';
 import { useWidgetAccent } from './useWidgetAccent';
 import { errorName, logger } from '@/lib/log';
 import { flushLog } from '@/lib/log/sink';
@@ -55,6 +56,7 @@ export const useAppBootstrap = (): AppBootstrap => {
 
   useNoticeChannels(ready);
   useNoticeDrafts(ready);
+  useOpenSweep(ready);
 
   useEffect(() => {
     if (success) {

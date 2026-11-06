@@ -17,6 +17,7 @@ export const MONOBANK_ID = 'monobank';
 export const MONOBANK_WINDOW_DAYS = 31;
 export const MONOBANK_PAGE_ROWS = 500;
 export const MONOBANK_STATEMENT_GAP_MS = 60_000;
+export const MONOBANK_CLIENT_INFO_GAP_MS = 60_000;
 const MONOBANK_MAX_WAIT_MS = 10_000;
 const MONOBANK_MAX_REFUSALS = 2;
 
@@ -452,8 +453,22 @@ const walkStatement = async (
   }
 };
 
+interface Listed {
+  at: number;
+  accounts: ExternalAccount[];
+}
+
+const freshListing = (
+  deps: MonobankDeps,
+  held: Listed | undefined,
+): ExternalAccount[] | null =>
+  held && deps.now() - held.at < MONOBANK_CLIENT_INFO_GAP_MS
+    ? held.accounts
+    : null;
+
 export const monobankProvider = (deps: MonobankDeps): AccountProvider => {
   const pacer = pacerOf(deps);
+  const listings = new Map<string, Listed>();
 
   return {
     id: MONOBANK_ID,
@@ -466,9 +481,16 @@ export const monobankProvider = (deps: MonobankDeps): AccountProvider => {
       const token = credentials.token?.trim();
       if (!token) return failed('credentials');
 
-      const result = await call(deps, '/personal/client-info', token);
+      const fresh = freshListing(deps, listings.get(token));
+      if (fresh) return succeeded(fresh);
 
-      return result.ok ? succeeded(readAccounts(result.value)) : result;
+      const result = await call(deps, '/personal/client-info', token);
+      if (!result.ok) return result;
+
+      const accounts = readAccounts(result.value);
+      listings.set(token, { at: deps.now(), accounts });
+
+      return succeeded(accounts);
     },
 
     fetchTransactions: async (

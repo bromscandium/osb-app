@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 
 import {
+  MONOBANK_CLIENT_INFO_GAP_MS,
   MONOBANK_PAGE_ROWS,
   MONOBANK_STATEMENT_GAP_MS,
   monobankProvider,
@@ -128,5 +129,32 @@ describe('monobank statement pacing', () => {
 
   it('stops paging once a page is short', () => {
     expect(nextPage(range, [statementRow('x', 1)])).toBeNull();
+  });
+});
+
+describe('monobank client-info', () => {
+  it('answers a repeat within the limit from the last listing', async () => {
+    const { deps, calls } = fake(() =>
+      json({ accounts: [{ id: 'a', balance: 100, currencyCode: 980 }] }),
+    );
+    const provider = monobankProvider(deps);
+
+    const first = await provider.fetchAccounts(credentials);
+    const again = await provider.fetchAccounts(credentials);
+    expect(again).toEqual(first);
+    expect(calls).toHaveLength(1);
+
+    await deps.sleep(MONOBANK_CLIENT_INFO_GAP_MS);
+    await provider.fetchAccounts(credentials);
+    expect(calls).toHaveLength(2);
+  });
+
+  it('does not keep a failed listing', async () => {
+    const { deps, calls } = fake(() => json({}, 429));
+    const provider = monobankProvider(deps);
+
+    await provider.fetchAccounts(credentials);
+    await provider.fetchAccounts(credentials);
+    expect(calls).toHaveLength(2);
   });
 });

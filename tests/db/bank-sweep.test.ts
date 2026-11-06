@@ -12,7 +12,11 @@ const secrets = mockSecrets();
 const { createConnection } = await import('@/lib/db/repositories/connections');
 const { readCredentials, writeCredentials } =
   await import('@/features/banks/domain/credentials');
-const { sweepConnections } = await import('@/features/banks/domain/sweep');
+const { sweepConnections, LAST_SWEEP_KEY } =
+  await import('@/features/banks/domain/sweep');
+const { sweepOnOpen } = await import('@/features/banks/domain/open-sweep');
+const { readSetting, writeSetting } =
+  await import('@/lib/db/repositories/settings');
 const { readChoice, setChoice } = await import('@/features/ai/domain/choice');
 
 const NOW = new Date('2026-03-10T12:00:00.000Z');
@@ -117,5 +121,34 @@ describe('readChoice', () => {
     const choice = await readChoice();
     expect(choice?.vendor.id).toBe('gemini');
     expect(choice?.model).toBe('gemini-3.5-flash-lite');
+  });
+});
+
+describe('sweepOnOpen', () => {
+  it('sweeps when due and marks the time', async () => {
+    expect(await sweepOnOpen(NOW, null, 'UAH')).toEqual({
+      synced: 0,
+      written: 0,
+      failed: 0,
+    });
+    expect(await readSetting(LAST_SWEEP_KEY)).toBe(NOW.toISOString());
+  });
+
+  it('holds off within five minutes of the last sweep', async () => {
+    await writeSetting(
+      LAST_SWEEP_KEY,
+      new Date(NOW.getTime() - 60_000).toISOString(),
+    );
+
+    expect(await sweepOnOpen(NOW, null, 'UAH')).toBeNull();
+  });
+
+  it('shares one sweep between callers that overlap', async () => {
+    const first = sweepConnections(NOW, null, 'UAH');
+    const second = sweepConnections(NOW, null, 'UAH');
+
+    expect(second).toBe(first);
+    await first;
+    expect(sweepConnections(NOW, null, 'UAH')).not.toBe(first);
   });
 });

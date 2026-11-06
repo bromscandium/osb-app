@@ -1,9 +1,11 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
 import type { AutoStatus } from '@/lib/db/schema/connections';
-import type {
-  ExternalAccount,
-  ProviderFailure,
-  ProviderResult,
+import {
+  failed,
+  type AccountProvider,
+  type ExternalAccount,
+  type ProviderFailure,
+  type ProviderResult,
 } from '@/lib/providers/types';
 import { asOneChange } from '@/lib/db/changes';
 import { providerById } from '@/lib/providers/registry';
@@ -19,6 +21,19 @@ import type { RateTable } from '@/features/rates/domain/api';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import { backlogKey, planReads, readBacklog } from './backlog';
 import { readPlanned, type Reader } from './read-planned';
+import {
+  balancesKey,
+  fullReadDue,
+  fullReadKey,
+  currentBalances,
+  readBalances,
+  settledBalances,
+  worthReading,
+  type Balances,
+} from './balances';
+import { logger } from '@/lib/log';
+
+const log = logger('bank');
 
 export const FAILURE_LABELS: Record<ProviderFailure, TranslationKey> = {
   credentials: 'connections.errorCredentials',
@@ -53,6 +68,20 @@ export const listAccounts = async (
   return provider.fetchAccounts(credentials);
 };
 
+const balancesNow = async (
+  provider: AccountProvider,
+  credentials: Record<string, string>,
+  linked: readonly unknown[],
+): Promise<Balances | null> => {
+  if (linked.length === 0) return null;
+
+  const listed = await provider
+    .fetchAccounts(credentials)
+    .catch(() => failed<ExternalAccount[]>('network'));
+
+  return currentBalances(listed.ok ? listed.value : null);
+};
+
 export const syncConnection = async (
   settings: SyncSettings,
   credentials: Record<string, string>,
@@ -72,11 +101,31 @@ export const syncConnection = async (
 
   const range = rangeSince(settings.now, settings.seenThrough);
 
+  const backlog = readBacklog(
+    await readSetting(backlogKey(settings.connectionId)),
+  );
+  const recorded = readBalances(
+    await readSetting(balancesKey(settings.connectionId)),
+  );
+  const current = await balancesNow(provider, credentials, linked);
+  const full = fullReadDue(
+    await readSetting(fullReadKey(settings.connectionId)),
+    settings.now,
+  );
   const plans = planReads(
-    linked,
-    readBacklog(await readSetting(backlogKey(settings.connectionId))),
+    worthReading(linked, full ? null : current, { recorded, backlog }),
+    backlog,
     range,
   );
+
+  log.info('sync.planned', {
+    provider: settings.providerId,
+    linked: linked.length,
+    read: plans.length,
+    skipped: linked.length - plans.length,
+    balances: current !== null,
+    full,
+  });
   const read = await readPlanned(plans, credentials, reads);
 
   if (!read.ok) return { ok: false, failure: read.failure };
@@ -103,6 +152,23 @@ export const syncConnection = async (
     backlogKey(settings.connectionId),
     JSON.stringify(read.backlog),
   );
+
+  await writeSetting(
+    balancesKey(settings.connectionId),
+    JSON.stringify(
+      settledBalances(recorded, current, {
+        externalIds: plans.map((plan) => plan.externalId),
+        left: read.backlog,
+      }),
+    ),
+  );
+
+  if (full) {
+    await writeSetting(
+      fullReadKey(settings.connectionId),
+      settings.now.toISOString(),
+    );
+  }
 
   await markConnectionSynced(
     settings.connectionId,
