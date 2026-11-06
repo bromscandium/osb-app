@@ -6,8 +6,10 @@ import { Flag } from '@/components/flags/Flag';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { SelectRow } from '@/components/rows/SelectRow';
+import { LoadingState } from '@/components/states/LoadingState';
 import { EmptyState } from '@/components/states/EmptyState';
 import { Text } from '@/components/ui/Text';
+import { useSettled } from '@/hooks/useSettled';
 import { languageLabel, supportedLanguages } from '@/lib/i18n';
 import { useFormattingStore } from '@/store/formatting';
 import { swapLanguage } from '@/store/language-swap';
@@ -15,6 +17,7 @@ import { swapLanguage } from '@/store/language-swap';
 const LanguageScreen = () => {
   const { t } = useTranslation();
   const [query, setQuery] = useState('');
+  const settled = useSettled();
 
   const language = useFormattingStore((state) => state.language);
   const setLanguage = useFormattingStore((state) => state.setLanguage);
@@ -45,7 +48,9 @@ const LanguageScreen = () => {
         <Text variant="caption">{t('settings.translationNotice')}</Text>
       }
     >
-      {options.length === 0 ? (
+      {!settled ? (
+        <LoadingState />
+      ) : options.length === 0 ? (
         <EmptyState icon="Globe" title={t('common.noResults')} />
       ) : (
         <ScreenList
