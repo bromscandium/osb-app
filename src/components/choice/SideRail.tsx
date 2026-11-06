@@ -1,10 +1,10 @@
-import { useMemo } from 'react';
-import { View } from 'react-native';
+import { useMemo, useState } from 'react';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
+import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
@@ -19,6 +19,7 @@ interface Props<T extends string> {
   options: readonly RailOption<T>[];
   value: T;
   onChange: (value: T) => void;
+  bottomInset?: number;
 }
 
 export const RAIL_WIDTH = 74;
@@ -30,8 +31,11 @@ export const SideRail = <T extends string>({
   options,
   value,
   onChange,
+  bottomInset = 0,
 }: Props<T>) => {
   const theme = useTheme();
+  const [frame, setFrame] = useState(0);
+  const [content, setContent] = useState(0);
 
   const step = useMemo(
     () => (delta: number) => {
@@ -44,6 +48,7 @@ export const SideRail = <T extends string>({
   );
 
   const slide = usePanGesture({
+    enabled: content <= frame,
     activeOffsetY: [-SWIPE / 2, SWIPE / 2],
     failOffsetX: [-SWIPE / 2, SWIPE / 2],
     onDeactivate: (event) => {
@@ -56,9 +61,12 @@ export const SideRail = <T extends string>({
 
   return (
     <GestureDetector gesture={slide}>
-      <View
-        className="gap-1 border-r border-border"
-        style={{ width: RAIL_WIDTH }}
+      <ScrollArea
+        className="border-r border-border"
+        style={{ width: RAIL_WIDTH, flexGrow: 0 }}
+        contentContainerStyle={{ gap: 4, paddingBottom: bottomInset }}
+        onLayout={(event) => setFrame(event.nativeEvent.layout.height)}
+        onContentSizeChange={(_width, height) => setContent(height)}
       >
         {options.map((option) => {
           const chosen = option.value === value;
@@ -95,7 +103,7 @@ export const SideRail = <T extends string>({
             </Press>
           );
         })}
-      </View>
+      </ScrollArea>
     </GestureDetector>
   );
 };

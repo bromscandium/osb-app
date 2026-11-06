@@ -237,6 +237,7 @@ const ReportsScreen = () => {
           })}
           value={tab}
           onChange={setTab}
+          bottomInset={bottomSpace}
         />
 
         {loading ? (
