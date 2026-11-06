@@ -1,6 +1,6 @@
 # OSB — Project Guidance
 
-Personal finance tracker for Android. Expo SDK 57 + expo-router, local-first
+Personal finance tracker for Android. Expo SDK 58 + expo-router, local-first
 SQLite, no backend.
 
 ## Commands
@@ -30,7 +30,7 @@ Bun is the package manager and runtime. npm/yarn/pnpm are not used.
 
 ## Stack
 
-Expo SDK 57, React 19.2, React Native 0.86, TypeScript 6 (strict), expo-router,
+Expo SDK 58, React 19.3, React Native 0.88, TypeScript 6 (strict), expo-router,
 NativeWind 4 + Tailwind 3.4, Drizzle ORM + expo-sqlite, TanStack Query,
 TanStack Form + zod, zustand, lucide-react-native, i18next.
 

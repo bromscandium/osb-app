@@ -17,11 +17,11 @@ the version compatible with the current SDK. Plain JavaScript dependencies use
 
 ## Framework
 
-### expo `~57.0.9`, react-native `0.86.2`, react `19.2.3`
+### expo `~58.0.23`, react-native `0.88.1`, react `19.3.0`
 
 New Architecture enabled.
 
-### expo-router `~57.0.9`
+### expo-router `~58.0.30`
 
 File-based routing over React Navigation. `main` in `package.json` is
 `expo-router/entry` — there is no `App.tsx`. Typed routes are on
@@ -50,7 +50,7 @@ Variants and class merging. `cn()` in `src/lib/utils.ts`.
 
 ## Database
 
-### drizzle-orm `0.45.2` + expo-sqlite `~57.0.1`
+### drizzle-orm `0.45.4` + expo-sqlite `~57.0.1`
 
 Schema in `src/lib/db/schema.ts` is the source of truth; entity types come from
 `$inferSelect`. The database is opened with `enableChangeListener: true`, which
@@ -59,7 +59,7 @@ is what makes live queries re-render on write.
 `PRAGMA foreign_keys = ON` is executed explicitly — SQLite defaults it **off**,
 so cascades would silently not fire without it.
 
-### drizzle-kit `0.31.10` (dev)
+### drizzle-kit `0.31.11` (dev)
 
 `bun run db:generate` emits SQL plus `drizzle/migrations.js`, which is imported
 by the app and applied at startup via `useMigrations`. Generated migrations are
@@ -69,12 +69,12 @@ committed and never hand-edited.
 
 ## Data and state
 
-### @tanstack/react-query `5.101.4`
+### @tanstack/react-query `5.106.1`
 
 Owns network state only — bank provider calls. Local data does not go through
 Query; Drizzle live queries handle it.
 
-### zustand `5.0.14`
+### zustand `5.0.16`
 
 UI state only: filters, selected period, sheet visibility. Deliberately not
 used as a server-state store, unlike the sibling projects — see
@@ -89,11 +89,11 @@ schema library covers both boundaries.
 
 ## UI
 
-### lucide-react-native `1.28.0`
+### lucide-react-native `1.69.0`
 
 Icon set. Requires `react-native-svg` as a peer — icons _are_ SVG.
 
-### react-native-svg `15.15.4`
+### react-native-svg `15.16.0`
 
 Rendering engine for lucide and for custom icons.
 
@@ -155,7 +155,7 @@ zod 4, on the first run.
 Typed rules apply to `.ts`/`.tsx` only — applying them to the `.js` config
 files fails, since those are outside the TS project.
 
-### knip `6.31`
+### knip `6.44`
 
 Unused files, exports and dependencies. Currently reports scaffold-stage noise:
 `zod`, `zustand`, `date-fns` and `@tanstack/react-form` are installed ahead of
