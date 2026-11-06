@@ -23,7 +23,8 @@ import type { Position } from '@/store/tabs';
 export const FOLDER_CHIPS_HEIGHT = 48;
 
 const CHIP_PADDING = 16;
-const SHADE_WIDTH = 28;
+const SHADE_WIDTH = 32;
+const SHADE_DEPTH = 0.3;
 
 interface Props {
   folders: readonly string[];
@@ -35,7 +36,7 @@ interface Props {
 const Shade = ({ side, height }: { side: 'start' | 'end'; height: number }) => {
   const theme = useTheme();
   const id = `folder-shade-${side}`;
-  const [from, to] = side === 'start' ? [1, 0] : [0, 1];
+  const [from, to] = side === 'start' ? [SHADE_DEPTH, 0] : [0, SHADE_DEPTH];
 
   return (
     <View
@@ -51,8 +52,8 @@ const Shade = ({ side, height }: { side: 'start' | 'end'; height: number }) => {
       <Svg width="100%" height="100%">
         <Defs>
           <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="0" stopColor={theme.background} stopOpacity={from} />
-            <Stop offset="1" stopColor={theme.background} stopOpacity={to} />
+            <Stop offset="0" stopColor={theme.shade} stopOpacity={from} />
+            <Stop offset="1" stopColor={theme.shade} stopOpacity={to} />
           </LinearGradient>
         </Defs>
         <Rect width="100%" height="100%" fill={`url(#${id})`} />
