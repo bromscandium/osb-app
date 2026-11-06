@@ -44,18 +44,22 @@ describe('centredScroll', () => {
 
 describe('hiddenEdges', () => {
   it('shades only the end at the start', () => {
-    expect(hiddenEdges(0, 500, 300)).toEqual({ start: false, end: true });
+    expect(hiddenEdges(0, 500, 300)).toEqual({ start: 0, end: 1 });
   });
 
-  it('shades both sides in the middle', () => {
-    expect(hiddenEdges(100, 500, 300)).toEqual({ start: true, end: true });
+  it('shades both sides fully in the middle', () => {
+    expect(hiddenEdges(100, 500, 300)).toEqual({ start: 1, end: 1 });
   });
 
-  it('shades only the start at the end', () => {
-    expect(hiddenEdges(200, 500, 300)).toEqual({ start: true, end: false });
+  it('fades the start in as it leaves the edge', () => {
+    expect(hiddenEdges(24, 500, 300).start).toBe(0.5);
+  });
+
+  it('fades the end out as it nears the edge', () => {
+    expect(hiddenEdges(176, 500, 300).end).toBe(0.5);
   });
 
   it('shades nothing when everything fits', () => {
-    expect(hiddenEdges(0, 300, 300)).toEqual({ start: false, end: false });
+    expect(hiddenEdges(0, 300, 300)).toEqual({ start: 0, end: 0 });
   });
 });

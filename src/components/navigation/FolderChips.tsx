@@ -6,8 +6,8 @@ import {
   View,
   type ScrollViewInstance,
 } from 'react-native';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { EdgeShade } from '@/components/layout/EdgeShade';
 import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import { definitionFor } from '@/config/tab-config';
@@ -23,8 +23,6 @@ import type { Position } from '@/store/tabs';
 export const FOLDER_CHIPS_HEIGHT = 48;
 
 const CHIP_PADDING = 16;
-const SHADE_WIDTH = 32;
-const SHADE_DEPTH = 0.3;
 
 interface Props {
   folders: readonly string[];
@@ -32,35 +30,6 @@ interface Props {
   position: Position | null;
   onPick: (name: string) => void;
 }
-
-const Shade = ({ side, height }: { side: 'start' | 'end'; height: number }) => {
-  const theme = useTheme();
-  const id = `folder-shade-${side}`;
-  const [from, to] = side === 'start' ? [SHADE_DEPTH, 0] : [0, SHADE_DEPTH];
-
-  return (
-    <View
-      pointerEvents="none"
-      style={{
-        position: 'absolute',
-        top: 0,
-        width: SHADE_WIDTH,
-        height,
-        [side === 'start' ? 'left' : 'right']: 0,
-      }}
-    >
-      <Svg width="100%" height="100%">
-        <Defs>
-          <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="0" stopColor={theme.shade} stopOpacity={from} />
-            <Stop offset="1" stopColor={theme.shade} stopOpacity={to} />
-          </LinearGradient>
-        </Defs>
-        <Rect width="100%" height="100%" fill={`url(#${id})`} />
-      </Svg>
-    </View>
-  );
-};
 
 const useNaturalWidths = (count: number) => {
   const [natural, setNatural] = useState<number[]>([]);
@@ -128,7 +97,7 @@ export const FolderChips = ({ folders, active, position, onPick }: Props) => {
   const slide = place(layout.offsets, layout.offsets[at] ?? 0);
   const stretch = place(layout.widths, layout.widths[at] ?? 0);
   const edges = layout.fits
-    ? { start: false, end: false }
+    ? { start: 0, end: 0 }
     : hiddenEdges(scrolled, layout.total, span);
 
   return (
@@ -207,8 +176,8 @@ export const FolderChips = ({ folders, active, position, onPick }: Props) => {
         })}
       </ScrollView>
 
-      {edges.start ? <Shade side="start" height={HEIGHT} /> : null}
-      {edges.end ? <Shade side="end" height={HEIGHT} /> : null}
+      <EdgeShade side="start" strength={edges.start} />
+      <EdgeShade side="end" strength={edges.end} />
     </View>
   );
 };

@@ -32,13 +32,16 @@ export const centredScroll = (
   return Math.min(furthest, Math.max(0, middle - span / 2));
 };
 
-export const EDGE_SLACK = 2;
+export const SHADE_RAMP = 48;
+
+const ramp = (distance: number): number =>
+  Math.min(1, Math.max(0, distance / SHADE_RAMP));
 
 export const hiddenEdges = (
   scrolled: number,
   total: number,
   span: number,
-): { start: boolean; end: boolean } => ({
-  start: scrolled > EDGE_SLACK,
-  end: scrolled + span < total - EDGE_SLACK,
+): { start: number; end: number } => ({
+  start: ramp(scrolled),
+  end: ramp(total - span - scrolled),
 });
