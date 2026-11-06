@@ -84,6 +84,7 @@ import {
 } from '@/features/ai/domain/keep';
 
 const MAX_TOKENS = 600;
+const SHOWN_MESSAGES = 24;
 
 const TROUBLE_LABELS = {
   refused: 'ai.micRefused',
@@ -138,6 +139,7 @@ export const ChatPanel = () => {
   const setMessages = useChatStore((state) => state.setMessages);
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollViewInstance>(null);
+  const [landed, setLanded] = useState(false);
   const { height: keyboardHeight, room } = useKeyboardLift(12);
   const [menuFade] = useState(() => new Animated.Value(0));
   const prefs = useTransactionPrefs();
@@ -480,12 +482,13 @@ export const ChatPanel = () => {
         contentContainerClassName={LAYOUT.screen}
         contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}
         keyboardShouldPersistTaps="handled"
-        onContentSizeChange={() =>
-          scroller.current?.scrollToEnd({ animated: true })
-        }
-        onLayout={() => scroller.current?.scrollToEnd({ animated: true })}
+        style={{ opacity: landed ? 1 : 0 }}
+        onContentSizeChange={() => {
+          scroller.current?.scrollToEnd({ animated: landed });
+          setLanded(true);
+        }}
       >
-        {messages.map((message) => (
+        {messages.slice(-SHOWN_MESSAGES).map((message) => (
           <ChatBubble
             key={message.id}
             message={message}
