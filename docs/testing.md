@@ -248,8 +248,8 @@ imports worklets.
 | `main-source-guard` | pull requests into `main`                          | fails anything that does not come from `develop`                                                                                |
 
 Bun is pinned to the version used locally, so a new Bun release cannot change a
-run on its own. Dependabot opens weekly updates against `develop` for packages
-and actions.
+run on its own. Packages and
+actions are updated by hand.
 
 `bun run audit` fails on high and critical advisories. Four are ignored, each in
 build tooling rather than anything the app ships, and each without a fixed
