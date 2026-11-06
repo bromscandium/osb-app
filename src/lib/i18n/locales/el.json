@@ -111,6 +111,7 @@
     "splitPart": "Μέρος {{index}}",
     "splitRunning": "Τρέχον σύνολο",
     "splitRemaining": "Μένουν {{amount}} για κατανομή",
+    "filterTransfersFrom": "Μεταφέρθηκε από",
     "filterTransfers": "Μεταφέρθηκε σε",
     "time": "Ώρα",
     "tags": "Ετικέτες",

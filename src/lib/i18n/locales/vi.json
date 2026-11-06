@@ -111,6 +111,7 @@
     "splitPart": "Phần {{index}}",
     "splitRunning": "Tổng đang tính",
     "splitRemaining": "Còn {{amount}} chưa phân bổ",
+    "filterTransfersFrom": "Chuyển từ",
     "filterTransfers": "Chuyển sang",
     "time": "Giờ",
     "tags": "Thẻ",

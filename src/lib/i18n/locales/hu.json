@@ -111,6 +111,7 @@
     "splitPart": "{{index}}. rész",
     "splitRunning": "Futó összeg",
     "splitRemaining": "Még {{amount}} osztandó szét",
+    "filterTransfersFrom": "Átvezetve innen",
     "filterTransfers": "Átvezetve ide",
     "time": "Idő",
     "tags": "Címkék",

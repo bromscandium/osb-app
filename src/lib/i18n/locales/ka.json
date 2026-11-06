@@ -111,6 +111,7 @@
     "splitPart": "ნაწილი {{index}}",
     "splitRunning": "მიმდინარე ჯამი",
     "splitRemaining": "დარჩა გასანაწილებელი: {{amount}}",
+    "filterTransfersFrom": "გადარიცხულია აქედან",
     "filterTransfers": "გადარიცხულია",
     "time": "დრო",
     "tags": "იარლიყები",

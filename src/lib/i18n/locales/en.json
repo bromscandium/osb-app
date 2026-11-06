@@ -111,6 +111,7 @@
     "splitPart": "Part {{index}}",
     "splitRunning": "Running total",
     "splitRemaining": "{{amount}} left to assign",
+    "filterTransfersFrom": "Transferred from",
     "filterTransfers": "Transferred to",
     "time": "Time",
     "tags": "Tags",

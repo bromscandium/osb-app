@@ -111,6 +111,7 @@
     "splitPart": "Parte {{index}}",
     "splitRunning": "Total acumulado",
     "splitRemaining": "Quedan {{amount}} por asignar",
+    "filterTransfersFrom": "Transferido desde",
     "filterTransfers": "Transferido a",
     "time": "Hora",
     "tags": "Etiquetas",

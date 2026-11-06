@@ -111,6 +111,7 @@
     "splitPart": "{{index}}. parça",
     "splitRunning": "Yürüyen toplam",
     "splitRemaining": "Dağıtılacak {{amount}} kaldı",
+    "filterTransfersFrom": "Şuradan aktarıldı",
     "filterTransfers": "Şuraya aktarıldı",
     "time": "Saat",
     "tags": "Etiketler",

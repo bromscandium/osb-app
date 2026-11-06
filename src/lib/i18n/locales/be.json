@@ -111,6 +111,7 @@
     "splitPart": "Частка {{index}}",
     "splitRunning": "Разам",
     "splitRemaining": "Засталося размеркаваць {{amount}}",
+    "filterTransfersFrom": "Пераказана з",
     "filterTransfers": "Пераказана на",
     "time": "Час",
     "tags": "Меткі",

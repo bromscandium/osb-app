@@ -111,6 +111,7 @@
     "splitPart": "부분 {{index}}",
     "splitRunning": "현재 합계",
     "splitRemaining": "{{amount}} 남았습니다",
+    "filterTransfersFrom": "이체 출처",
     "filterTransfers": "이체 대상",
     "time": "시각",
     "tags": "태그",

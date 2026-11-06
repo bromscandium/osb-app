@@ -111,6 +111,7 @@
     "splitPart": "第 {{index}} 部分",
     "splitRunning": "当前合计",
     "splitRemaining": "还剩 {{amount}} 未分配",
+    "filterTransfersFrom": "转出自",
     "filterTransfers": "转入到",
     "time": "时间",
     "tags": "标签",

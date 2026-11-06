@@ -111,6 +111,7 @@
     "splitPart": "内訳 {{index}}",
     "splitRunning": "現在の合計",
     "splitRemaining": "残り {{amount}} が未割当",
+    "filterTransfersFrom": "振替元",
     "filterTransfers": "振替先",
     "time": "時刻",
     "tags": "タグ",

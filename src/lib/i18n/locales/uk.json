@@ -111,6 +111,7 @@
     "splitPart": "Частина {{index}}",
     "splitRunning": "Разом",
     "splitRemaining": "Залишилося розподілити {{amount}}",
+    "filterTransfersFrom": "Переказ з",
     "filterTransfers": "Переказ на",
     "time": "Час",
     "tags": "Теги",

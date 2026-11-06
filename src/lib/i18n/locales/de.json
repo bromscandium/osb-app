@@ -111,6 +111,7 @@
     "splitPart": "Teil {{index}}",
     "splitRunning": "Laufende Summe",
     "splitRemaining": "{{amount}} noch zuzuordnen",
+    "filterTransfersFrom": "Umgebucht von",
     "filterTransfers": "Umgebucht auf",
     "time": "Uhrzeit",
     "tags": "Schlagwörter",

@@ -15,6 +15,7 @@ interface Option<T extends string> {
   label: string;
   icon?: string | null;
   color?: string | null;
+  tint?: string;
 }
 
 interface Props<T extends string> {
@@ -22,20 +23,28 @@ interface Props<T extends string> {
   options: readonly Option<T>[];
   selected: readonly T[];
   badges?: boolean;
+  expanded?: boolean;
   onToggle: (value: T) => void;
 }
 
 const SHOWN_AT_FIRST = 5;
+
+const chipTint = (active: boolean, tint: string | undefined) =>
+  active && tint
+    ? { borderColor: tint, backgroundColor: `${tint}1F` }
+    : undefined;
 
 export const ChipGroup = <T extends string>({
   title,
   options,
   selected,
   badges = false,
+  expanded = false,
   onToggle,
 }: Props<T>) => {
   const { t } = useTranslation();
-  const [all, setAll] = useState(false);
+  const [opened, setAll] = useState(false);
+  const all = expanded || opened;
 
   const chosen = options.filter((option) => selected.includes(option.value));
   const shown =
@@ -74,6 +83,7 @@ export const ChipGroup = <T extends string>({
                 'active:opacity-70',
                 active ? 'border-primary bg-secondary' : 'border-border',
               )}
+              style={chipTint(active, option.tint)}
             >
               {badges || option.icon || option.color ? (
                 <EntityBadge
@@ -89,6 +99,7 @@ export const ChipGroup = <T extends string>({
                 variant="label"
                 numberOfLines={1}
                 tone={active ? 'primary' : 'default'}
+                style={option.tint ? { color: option.tint } : undefined}
               >
                 {option.label}
               </Text>

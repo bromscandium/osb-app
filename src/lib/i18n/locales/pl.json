@@ -111,6 +111,7 @@
     "splitPart": "Część {{index}}",
     "splitRunning": "Suma bieżąca",
     "splitRemaining": "Zostało {{amount}} do przypisania",
+    "filterTransfersFrom": "Przelane z",
     "filterTransfers": "Przelane na",
     "time": "Godzina",
     "tags": "Tagi",

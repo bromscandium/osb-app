@@ -20,6 +20,8 @@ import {
 } from '../domain/filter';
 import { datePeriods } from '../domain/period';
 import { CalendarField } from '@/components/fields/CalendarField';
+import { useTheme } from '@/lib/theme';
+import { typeTint } from '../domain/type-chips';
 
 const SPLIT = 'split' as const;
 
@@ -51,6 +53,50 @@ interface Props {
   onClose: () => void;
 }
 
+const TransferChips = ({
+  accounts,
+  filter,
+  onChange,
+}: {
+  accounts: ReturnType<typeof useFilterOptions>['accounts'];
+  filter: TransactionFilter;
+  onChange: (filter: TransactionFilter) => void;
+}) => {
+  const { t } = useTranslation();
+
+  if (accounts.length === 0) return null;
+
+  return (
+    <>
+      <ChipGroup
+        title={t('transactions.filterTransfersFrom')}
+        badges
+        options={accounts}
+        selected={filter.sourceAccountIds}
+        onToggle={(id) =>
+          onChange({
+            ...filter,
+            sourceAccountIds: toggle(filter.sourceAccountIds, id),
+          })
+        }
+      />
+
+      <ChipGroup
+        title={t('transactions.filterTransfers')}
+        badges
+        options={accounts}
+        selected={filter.counterAccountIds}
+        onToggle={(id) =>
+          onChange({
+            ...filter,
+            counterAccountIds: toggle(filter.counterAccountIds, id),
+          })
+        }
+      />
+    </>
+  );
+};
+
 export const TransactionFilterSheet = ({
   visible,
   filter,
@@ -58,6 +104,7 @@ export const TransactionFilterSheet = ({
   onClose,
 }: Props) => {
   const { t, i18n } = useTranslation();
+  const theme = useTheme();
   const { accounts, categoriesByKind, tags } = useFilterOptions();
 
   const count = activeFilterCount(filter);
@@ -85,6 +132,7 @@ export const TransactionFilterSheet = ({
         <View className="gap-6">
           <ChipGroup
             title={t('transactions.period')}
+            expanded
             options={datePeriods.map((period) => ({
               value: period,
               label: t(`transactions.periods.${period}`),
@@ -106,6 +154,8 @@ export const TransactionFilterSheet = ({
             <View className="flex-row gap-2">
               <View className="flex-1">
                 <CalendarField
+                  quiet
+                  short
                   label={t('reports.from')}
                   value={filter.custom.from ?? new Date().toISOString()}
                   locale={i18n.language}
@@ -121,6 +171,8 @@ export const TransactionFilterSheet = ({
 
               <View className="flex-1">
                 <CalendarField
+                  quiet
+                  short
                   label={t('reports.to')}
                   value={filter.custom.to ?? new Date().toISOString()}
                   locale={i18n.language}
@@ -160,12 +212,18 @@ export const TransactionFilterSheet = ({
 
           <ChipGroup
             title={t('transactions.filterTypes')}
+            expanded
             options={[
               ...transactionTypes.map((type) => ({
                 value: type,
                 label: t(`transactions.type.${type}`),
+                tint: typeTint(type, theme),
               })),
-              { value: SPLIT, label: t('transactions.splitKind') },
+              {
+                value: SPLIT,
+                label: t('transactions.splitKind'),
+                tint: theme.primary,
+              },
             ]}
             selected={[...filter.types, ...(filter.split ? [SPLIT] : [])]}
             onToggle={(type) =>
@@ -232,20 +290,11 @@ export const TransactionFilterSheet = ({
             />
           ) : null}
 
-          {accounts.length > 0 ? (
-            <ChipGroup
-              title={t('transactions.filterTransfers')}
-              badges
-              options={accounts}
-              selected={filter.counterAccountIds}
-              onToggle={(id) =>
-                onChange({
-                  ...filter,
-                  counterAccountIds: toggle(filter.counterAccountIds, id),
-                })
-              }
-            />
-          ) : null}
+          <TransferChips
+            accounts={accounts}
+            filter={filter}
+            onChange={onChange}
+          />
         </View>
       </SheetScrollView>
 

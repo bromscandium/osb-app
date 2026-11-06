@@ -111,6 +111,7 @@
     "splitPart": "Partea {{index}}",
     "splitRunning": "Total curent",
     "splitRemaining": "Mai sunt {{amount}} de repartizat",
+    "filterTransfersFrom": "Transferat din",
     "filterTransfers": "Transferat către",
     "time": "Oră",
     "tags": "Etichete",

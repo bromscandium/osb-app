@@ -111,6 +111,7 @@
     "splitPart": "Bagian {{index}}",
     "splitRunning": "Total berjalan",
     "splitRemaining": "Sisa {{amount}} belum dibagikan",
+    "filterTransfersFrom": "Ditransfer dari",
     "filterTransfers": "Ditransfer ke",
     "time": "Waktu",
     "tags": "Tag",

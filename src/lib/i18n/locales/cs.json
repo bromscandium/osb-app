@@ -111,6 +111,7 @@
     "splitPart": "Část {{index}}",
     "splitRunning": "Průběžný součet",
     "splitRemaining": "Zbývá přiřadit {{amount}}",
+    "filterTransfersFrom": "Převedeno z",
     "filterTransfers": "Převedeno na",
     "time": "Čas",
     "tags": "Štítky",

@@ -111,6 +111,7 @@
     "splitPart": "Del {{index}}",
     "splitRunning": "Löpande summa",
     "splitRemaining": "{{amount}} kvar att fördela",
+    "filterTransfersFrom": "Överfört från",
     "filterTransfers": "Överfört till",
     "time": "Tid",
     "tags": "Etiketter",

@@ -111,6 +111,7 @@
     "splitPart": "हिस्सा {{index}}",
     "splitRunning": "चालू योग",
     "splitRemaining": "{{amount}} बाँटना बाकी है",
+    "filterTransfersFrom": "यहाँ से भेजा गया",
     "filterTransfers": "यहाँ भेजा गया",
     "time": "समय",
     "tags": "टैग",

@@ -17,6 +17,7 @@ import {
 interface Props {
   label: string;
   quiet?: boolean;
+  short?: boolean;
   value: string;
   locale: string;
   todayLabel: string;
@@ -26,6 +27,7 @@ interface Props {
 export const CalendarField = ({
   label,
   quiet = false,
+  short = false,
   value,
   locale,
   todayLabel,
@@ -57,9 +59,9 @@ export const CalendarField = ({
         className="flex-row items-center rounded-lg border border-input bg-background px-3 active:opacity-70"
       >
         <Text className="flex-1" numberOfLines={1}>
-          {new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(
-            selected,
-          )}
+          {new Intl.DateTimeFormat(locale, {
+            dateStyle: short ? 'medium' : 'full',
+          }).format(selected)}
         </Text>
       </Pressable>
 

@@ -111,6 +111,7 @@
     "splitPart": "Deel {{index}}",
     "splitRunning": "Lopend totaal",
     "splitRemaining": "Nog {{amount}} toe te wijzen",
+    "filterTransfersFrom": "Overgeboekt van",
     "filterTransfers": "Overgeboekt naar",
     "time": "Tijd",
     "tags": "Labels",
