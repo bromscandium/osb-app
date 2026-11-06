@@ -763,7 +763,6 @@
     "title": "Calendrier",
     "empty": "Rien ce jour-là",
     "emptyHint": "Choisissez un autre jour, ou ajoutez une opération.",
-    "monthTotal": "Total du mois",
     "byTime": "Par heure",
     "byCategory": "Par catégorie"
   },

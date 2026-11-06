@@ -773,7 +773,6 @@
     "title": "Kalendarz",
     "empty": "Tego dnia nic nie ma",
     "emptyHint": "Wybierz inny dzień albo dodaj transakcję.",
-    "monthTotal": "Suma miesiąca",
     "byTime": "Według czasu",
     "byCategory": "Według kategorii"
   },

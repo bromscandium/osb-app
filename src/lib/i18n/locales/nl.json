@@ -753,7 +753,6 @@
     "title": "Agenda",
     "empty": "Niets op deze dag",
     "emptyHint": "Kies een andere dag, of voeg een boeking toe.",
-    "monthTotal": "Maandtotaal",
     "byTime": "Op tijd",
     "byCategory": "Op categorie"
   },

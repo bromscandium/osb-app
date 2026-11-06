@@ -763,7 +763,6 @@
     "title": "Calendario",
     "empty": "Nada este día",
     "emptyHint": "Elige otro día o añade un movimiento.",
-    "monthTotal": "Total del mes",
     "byTime": "Por hora",
     "byCategory": "Por categoría"
   },

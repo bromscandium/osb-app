@@ -743,7 +743,6 @@
     "title": "カレンダー",
     "empty": "この日は何もありません",
     "emptyHint": "別の日を選ぶか、取引を追加してください。",
-    "monthTotal": "月の合計",
     "byTime": "時刻順",
     "byCategory": "カテゴリ別"
   },

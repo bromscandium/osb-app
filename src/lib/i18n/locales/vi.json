@@ -743,7 +743,6 @@
     "title": "Lịch",
     "empty": "Ngày này không có gì",
     "emptyHint": "Chọn ngày khác, hoặc thêm một giao dịch.",
-    "monthTotal": "Tổng tháng",
     "byTime": "Theo thời gian",
     "byCategory": "Theo danh mục"
   },

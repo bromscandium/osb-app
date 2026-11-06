@@ -31,7 +31,7 @@ import {
   startOfMonth,
 } from '@/features/calendar/domain/month';
 import {
-  monthTotal,
+  periodTotal,
   rowsInRange,
   summariseByDay,
 } from '@/features/calendar/domain/summary';
@@ -103,6 +103,8 @@ const CalendarScreen = () => {
     [rows, selected, rangeEnd],
   );
 
+  const shownTotal = periodTotal(summaries, selected, rangeEnd ?? selected);
+
   const sections = useMemo(
     () => summariseByCategory(dayRows, baseCurrency, t('categories.other')),
     [dayRows, baseCurrency, t],
@@ -157,11 +159,8 @@ const CalendarScreen = () => {
         <MonthPicker
           month={month}
           locale={locale}
-          subtitle={`${t('calendar.monthTotal')}: ${formatMoney(
-            monthTotal(summaries, month),
-            baseCurrency,
-            { locale },
-          )}`}
+          subtitle={formatMoney(shownTotal, baseCurrency, { locale })}
+          subtitleTone={balanceTone(shownTotal)}
           onMonthChange={setMonth}
         />
         <Text variant="caption" className="pt-1 text-center" numberOfLines={1}>
@@ -171,7 +170,7 @@ const CalendarScreen = () => {
 
       {dayRows.length === 0 ? (
         <ScrollArea className="flex-1">
-          <View className={LAYOUT.screenX}>{header}</View>
+          <View className={`pb-8 ${LAYOUT.screenX}`}>{header}</View>
           <EmptyState
             icon="CalendarDays"
             title={t('calendar.empty')}
@@ -181,6 +180,7 @@ const CalendarScreen = () => {
       ) : view === 'time' ? (
         <ScreenList
           ListHeaderComponent={header}
+          maintainVisibleContentPosition={{ disabled: true }}
           data={dayRows}
           keyExtractor={(item) => item.id}
           renderItem={({ item, index }) => (
@@ -200,6 +200,7 @@ const CalendarScreen = () => {
       ) : (
         <ScreenSectionList
           ListHeaderComponent={header}
+          maintainVisibleContentPosition={{ disabled: true }}
           sections={sections}
           keyExtractor={(item) => item.key}
           stickySectionHeadersEnabled
