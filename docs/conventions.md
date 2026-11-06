@@ -29,7 +29,7 @@ Past four arguments, pass an options object. Past the depth or complexity
 limit, extract a named function, return early, or replace a chain of branches
 with a lookup table. Never `eslint-disable` a limit.
 
-Per file, `bun run fta` fails when any file under `src/` scores above the
+Per file, `bun run fta:check` fails when any file under `src/` scores above the
 FTA cap in `package.json`. **The cap only ever goes down**: lower it when a
 refactor lowers the worst score, never raise it to let a file through.
 

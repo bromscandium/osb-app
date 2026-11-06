@@ -14,7 +14,7 @@ SQLite, no backend.
   `bun run test:components` renders components under Jest, `bun run test:all`
   runs both. End-to-end is Maestro against a device; see `tests/e2e/README.md`.
 - **Dead code:** `bun run deadcode` (`bun run knip:deps` for dependencies only)
-- **Complexity:** `bun run fta` (fails above the FTA cap), `bun run fta:report`
+- **Complexity:** `bun run fta:check` (fails above the FTA cap), `bun run fta:report`
   (the 15 worst files)
 - **CRAP:** `bun run coverage` then `bun run crap`
 - **Dependency audit:** `bun run audit`

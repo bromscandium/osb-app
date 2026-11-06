@@ -261,7 +261,7 @@ Expo CLI (GHSA-mrhx-c7xc-m3w5). Drop an ignore as soon as its fix lands.
 
 | Check      | Command                            | Fails when                                                            |
 | ---------- | ---------------------------------- | --------------------------------------------------------------------- |
-| Complexity | `bun run fta`                      | any file under `src/` scores above the FTA cap in `package.json`      |
+| Complexity | `bun run fta:check`                | any file under `src/` scores above the FTA cap in `package.json`      |
 | CRAP       | `bun run coverage && bun run crap` | any function in the scoped directories has a CRAP score of 30 or more |
 
 `bun run fta:report` prints the 15 worst files. CRAP comes from

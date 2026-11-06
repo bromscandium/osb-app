@@ -182,3 +182,11 @@ every tool that looks for imports calls them unused:
 
 They are listed in `knip.json` under `ignoreDependencies`. Before removing
 anything that scanner reports, check whether a framework asks for it by name.
+
+## Held back
+
+- **react-native-pager-view 8.0.2.** Expo SDK 58 asks for 9.x, which rewrites the
+  Android pager on Jetpack Compose. On 9.x the page-scroll position reaches the
+  bottom island late, so the island trails the swipe between pages. 8.0.2 keeps
+  it in step; it is listed in `expo.install.exclude` so `expo-doctor` accepts it.
+  Revisit when a 9.x release fixes the scroll events.
