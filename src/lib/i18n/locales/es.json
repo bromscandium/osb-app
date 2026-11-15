@@ -558,7 +558,7 @@
     "saved": "Transacción guardada",
     "mode": "Modo",
     "clearChat": "Borrar el chat",
-    "clearChatHint": "Todos los mensajes desaparecen. El chat también se borra solo tras un día sin usarse.",
+    "clearChatHint": "Todos los mensajes desaparecen.",
     "cited": "Transacciones",
     "showAllCited_one": "Mostrar {{count}} transacción",
     "showAllCited_other": "Mostrar las {{count}} transacciones",
@@ -814,8 +814,8 @@
       },
       "kept": {
         "title": "Qué se conserva y durante cuánto tiempo",
-        "summary": "La conversación permanece en el teléfono y se borra automáticamente.",
-        "body": "## Dónde vive la conversación\n\nEn este teléfono, en el almacenamiento propio de la app, junto al libro mayor. No se sincroniza en ninguna parte y no forma parte de una copia de seguridad que exportes.\n\n---\n\n## Cuánto tiempo se conserva\n\n- Sobrevive a salir de la pantalla y cerrar la app, para que puedas volver a una respuesta.\n\n- Se borra automáticamente tras pasar un día sin usarla.\n\nPuedes borrarla tú mismo en cualquier momento:\n\n1. La papelera en la cabecera del chat.\n2. El botón al final de la pestaña de configuración.\n\nAmbas opciones eliminan todos los mensajes de inmediato.\n\n---\n\n## Qué conserva el proveedor\n\nEso es cosa tuya y de ellos, y merece la pena leer sus términos.\n\n> Lo que esta app controla es lo que envía, tal como se describe en \"Qué puede ver el asistente\". Qué pasa después es política suya, no nuestra.\n\n---\n\n## Borradores\n\nUna transacción que el asistente propuso pero que nunca guardaste forma parte de la conversación, no del libro mayor. Borrar el chat la elimina. Nunca llegó a ser una transacción."
+        "summary": "La conversación se queda en el teléfono hasta que la borres.",
+        "body": "## Dónde vive la conversación\n\nEn este teléfono, en el almacenamiento propio de la app, junto al libro mayor. No se sincroniza en ninguna parte y no forma parte de una copia de seguridad que exportes.\n\n---\n\n## Cuánto tiempo se conserva\n\n- Sobrevive a salir de la pantalla y cerrar la app, para que puedas volver a una respuesta.\n\n\nPuedes borrarla tú mismo en cualquier momento:\n\n1. La papelera en la cabecera del chat.\n2. El botón al final de la pestaña de configuración.\n\nAmbas opciones eliminan todos los mensajes de inmediato.\n\n---\n\n## Qué conserva el proveedor\n\nEso es cosa tuya y de ellos, y merece la pena leer sus términos.\n\n> Lo que esta app controla es lo que envía, tal como se describe en \"Qué puede ver el asistente\". Qué pasa después es política suya, no nuestra.\n\n---\n\n## Borradores\n\nUna transacción que el asistente propuso pero que nunca guardaste forma parte de la conversación, no del libro mayor. Borrar el chat la elimina. Nunca llegó a ser una transacción."
       },
       "wrong": {
         "title": "Cuando se equivoca",

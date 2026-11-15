@@ -553,7 +553,7 @@
     "saved": "Transactie opgeslagen",
     "mode": "Modus",
     "clearChat": "Chat wissen",
-    "clearChatHint": "Alle berichten verdwijnen. De chat wist zichzelf ook na een dag zonder gebruik.",
+    "clearChatHint": "Alle berichten verdwijnen.",
     "cited": "Transacties",
     "showAllCited_one": "{{count}} transactie tonen",
     "showAllCited_other": "Alle {{count}} transacties tonen",
@@ -804,8 +804,8 @@
       },
       "kept": {
         "title": "Wat wordt bewaard en hoe lang",
-        "summary": "Het gesprek blijft op de telefoon en wordt automatisch gewist.",
-        "body": "## Waar het gesprek zich bevindt\n\nOp deze telefoon, in de eigen opslag van de app, naast het grootboek. Het wordt nergens gesynchroniseerd en maakt geen deel uit van een geëxporteerde reservekopie.\n\n---\n\n## Hoe lang het blijft\n\n- Het blijft behouden als je het scherm verlaat of de app sluit, zodat je kunt terugkeren naar een antwoord.\n\n- Het wordt gewist zodra er een dag voorbij is zonder dat je de app hebt gebruikt.\n\nJe kunt het op elk moment zelf wissen:\n\n1. De prullenbak in de koptekst van de chat.\n2. De knop onderaan het instellingentabblad.\n\nBeide verwijderen elk bericht onmiddellijk.\n\n---\n\n## Wat de aanbieder bewaart\n\nDat is iets tussen jou en hen, en het is raadzaam om hun voorwaarden te lezen.\n\n> Wat deze app beheerst is wat er wordt verzonden, zoals beschreven in \"Wat de assistent kan zien\". Wat er daarna mee gebeurt is hun beleid, niet het onze.\n\n---\n\n## Concepten\n\nEen transactie die de assistent voorstelde maar die je nooit hebt opgeslagen maakt deel uit van het gesprek, niet van het grootboek. Het wissen van de chat verwijdert dit. Het is nooit een transactie geweest."
+        "summary": "Het gesprek blijft op de telefoon tot u het wist.",
+        "body": "## Waar het gesprek zich bevindt\n\nOp deze telefoon, in de eigen opslag van de app, naast het grootboek. Het wordt nergens gesynchroniseerd en maakt geen deel uit van een geëxporteerde reservekopie.\n\n---\n\n## Hoe lang het blijft\n\n- Het blijft behouden als je het scherm verlaat of de app sluit, zodat je kunt terugkeren naar een antwoord.\n\n\nJe kunt het op elk moment zelf wissen:\n\n1. De prullenbak in de koptekst van de chat.\n2. De knop onderaan het instellingentabblad.\n\nBeide verwijderen elk bericht onmiddellijk.\n\n---\n\n## Wat de aanbieder bewaart\n\nDat is iets tussen jou en hen, en het is raadzaam om hun voorwaarden te lezen.\n\n> Wat deze app beheerst is wat er wordt verzonden, zoals beschreven in \"Wat de assistent kan zien\". Wat er daarna mee gebeurt is hun beleid, niet het onze.\n\n---\n\n## Concepten\n\nEen transactie die de assistent voorstelde maar die je nooit hebt opgeslagen maakt deel uit van het gesprek, niet van het grootboek. Het wissen van de chat verwijdert dit. Het is nooit een transactie geweest."
       },
       "wrong": {
         "title": "Wanneer het misgaat",

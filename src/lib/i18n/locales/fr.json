@@ -558,7 +558,7 @@
     "saved": "Transaction enregistrée",
     "mode": "Mode",
     "clearChat": "Effacer la conversation",
-    "clearChatHint": "Tous les messages disparaissent. La conversation s'efface aussi d'elle-même après une journée sans usage.",
+    "clearChatHint": "Tous les messages disparaissent.",
     "cited": "Transactions",
     "showAllCited_one": "Afficher {{count}} transaction",
     "showAllCited_many": "Afficher les {{count}} transactions",
@@ -814,8 +814,8 @@
       },
       "kept": {
         "title": "Ce qui est conservé, et pour combien de temps",
-        "summary": "La conversation reste sur le téléphone et s'efface d'elle-même.",
-        "body": "## Où vit la conversation\n\nSur ce téléphone, dans l'espace de stockage de l'application, aux côtés du grand livre. Elle n'est synchronisée nulle part et ne fait pas partie d'une sauvegarde exportée.\n\n---\n\n## Combien de temps elle reste\n\n- Elle survit au fait de quitter l'écran et de fermer l'application, afin que vous puissiez retrouver une réponse.\n- Elle s'efface d'elle-même après une journée sans utilisation.\n\nVous pouvez l'effacer vous-même à tout moment :\n\n1. L'icône de corbeille dans l'en-tête du chat.\n2. Le bouton au bas de l'onglet de configuration.\n\nLes deux suppriment chaque message immédiatement.\n\n---\n\n## Ce que le fournisseur conserve\n\nC'est entre vous et lui, et cela vaut la peine de lire ses conditions.\n\n> Ce que cette application contrôle, c'est ce qu'elle envoie, ce qui est décrit dans \"Ce que l'assistant peut voir\". Ce qui s'ensuit relève de leur politique, pas de la nôtre.\n\n---\n\n## Brouillons\n\nUne transaction proposée par l'assistant mais jamais enregistrée fait partie de la conversation, pas du grand livre. Effacer le chat la supprime. Elle n'a jamais été une transaction."
+        "summary": "La conversation reste sur le téléphone jusqu’à ce que vous l’effaciez.",
+        "body": "## Où vit la conversation\n\nSur ce téléphone, dans l'espace de stockage de l'application, aux côtés du grand livre. Elle n'est synchronisée nulle part et ne fait pas partie d'une sauvegarde exportée.\n\n---\n\n## Combien de temps elle reste\n\n- Elle survit au fait de quitter l'écran et de fermer l'application, afin que vous puissiez retrouver une réponse.\n\nVous pouvez l'effacer vous-même à tout moment :\n\n1. L'icône de corbeille dans l'en-tête du chat.\n2. Le bouton au bas de l'onglet de configuration.\n\nLes deux suppriment chaque message immédiatement.\n\n---\n\n## Ce que le fournisseur conserve\n\nC'est entre vous et lui, et cela vaut la peine de lire ses conditions.\n\n> Ce que cette application contrôle, c'est ce qu'elle envoie, ce qui est décrit dans \"Ce que l'assistant peut voir\". Ce qui s'ensuit relève de leur politique, pas de la nôtre.\n\n---\n\n## Brouillons\n\nUne transaction proposée par l'assistant mais jamais enregistrée fait partie de la conversation, pas du grand livre. Effacer le chat la supprime. Elle n'a jamais été une transaction."
       },
       "wrong": {
         "title": "Quand il se trompe",

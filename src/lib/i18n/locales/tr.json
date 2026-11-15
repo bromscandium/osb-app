@@ -553,7 +553,7 @@
     "saved": "İşlem kaydedildi",
     "mode": "Mod",
     "clearChat": "Sohbeti temizle",
-    "clearChatHint": "Tüm mesajlar silinir. Sohbet bir gün kullanılmazsa kendiliğinden de temizlenir.",
+    "clearChatHint": "Tüm mesajlar silinir.",
     "cited": "İşlemler",
     "showAllCited_one": "{{count}} işlemi göster",
     "showAllCited_other": "{{count}} işlemin tümünü göster",
@@ -804,8 +804,8 @@
       },
       "kept": {
         "title": "Ne saklanır ve ne kadar süreyle",
-        "summary": "Konuşma telefonda kalır ve kendiliğinden temizlenir.",
-        "body": "## Konuşmanın saklandığı yer\n\nBu telefonda, uygulamanın kendi depolama alanında, defterle birlikte. Hiçbir yere senkronize edilmez ve dışa aktardığınız bir yedeğin parçası değildir.\n\n---\n\n## Ne kadar süre kaldığı\n\n- Ekrandan ayrılmaktan ve uygulamayı kapatmaktan sağ çıkar, böylece bir yanıta geri dönebilirsiniz.\n- Siz kullanmadan bir gün geçtiğinde kendi kendini temizler.\n\nİstediğiniz zaman kendiniz de temizleyebilirsiniz:\n\n1. Sohbet başlığındaki çöp kutusu.\n2. Kurulum sekmesinin altındaki düğme.\n\nHer ikisi de her mesajı hemen kaldırır.\n\n---\n\n## Sağlayıcının sakladıkları\n\nBu sizinle onun arasındaki bir konudur ve şartlarını okumaya değer.\n\n> Bu uygulamanın kontrol ettiği şey, \"Asistanın görebildikleri\" bölümünde açıklanan gönderdiği veridir. Sonrasında ne olacağı bizim değil onların politikasıdır.\n\n---\n\n## Taslaklar\n\nAsistanın önerdiği ancak asla kaydetmediğiniz bir işlem, defterin değil konuşmanın bir parçasıdır. Sohbeti temizlemek onu kaldırır. Asla bir işlem olmamıştır."
+        "summary": "Sohbet, siz temizleyene kadar telefonda kalır.",
+        "body": "## Konuşmanın saklandığı yer\n\nBu telefonda, uygulamanın kendi depolama alanında, defterle birlikte. Hiçbir yere senkronize edilmez ve dışa aktardığınız bir yedeğin parçası değildir.\n\n---\n\n## Ne kadar süre kaldığı\n\n- Ekrandan ayrılmaktan ve uygulamayı kapatmaktan sağ çıkar, böylece bir yanıta geri dönebilirsiniz.\n\nİstediğiniz zaman kendiniz de temizleyebilirsiniz:\n\n1. Sohbet başlığındaki çöp kutusu.\n2. Kurulum sekmesinin altındaki düğme.\n\nHer ikisi de her mesajı hemen kaldırır.\n\n---\n\n## Sağlayıcının sakladıkları\n\nBu sizinle onun arasındaki bir konudur ve şartlarını okumaya değer.\n\n> Bu uygulamanın kontrol ettiği şey, \"Asistanın görebildikleri\" bölümünde açıklanan gönderdiği veridir. Sonrasında ne olacağı bizim değil onların politikasıdır.\n\n---\n\n## Taslaklar\n\nAsistanın önerdiği ancak asla kaydetmediğiniz bir işlem, defterin değil konuşmanın bir parçasıdır. Sohbeti temizlemek onu kaldırır. Asla bir işlem olmamıştır."
       },
       "wrong": {
         "title": "Yanlış sonuçlar verdiğinde",

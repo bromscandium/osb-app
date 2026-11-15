@@ -558,7 +558,7 @@
     "saved": "Tranzacție salvată",
     "mode": "Mod",
     "clearChat": "Golește conversația",
-    "clearChatHint": "Toate mesajele dispar. Conversația se golește și singură după o zi de neutilizare.",
+    "clearChatHint": "Toate mesajele dispar.",
     "cited": "Tranzacții",
     "showAllCited_one": "Arată {{count}} tranzacție",
     "showAllCited_few": "Arată toate cele {{count}} tranzacții",
@@ -814,8 +814,8 @@
       },
       "kept": {
         "title": "Ce se păstrează și pentru cât timp",
-        "summary": "Conversația rămâne pe telefon și se șterge singură.",
-        "body": "## Unde se află conversația\n\nPe acest telefon, în stocarea proprie a aplicației, alături de registru. Nu este sincronizată nicăieri și nu face parte dintr-o copie de siguranță pe care o exporți.\n\n---\n\n## Cât timp rămâne\n\n- Rămâne salvată dacă ieși din ecran sau închizi aplicația, ca să poți revizui un răspuns.\n\n- Se șterge singură după ce a trecut o zi fără să o folosești.\n\nPoți șterge conversația singur oricând:\n\n1. Folosind coșul de gunoi din antetul chatului.\n2. Folosind butonul de la baza filei de configurare.\n\nAmbele metode elimină fiecare mesaj imediat.\n\n---\n\n## Ce păstrează furnizorul\n\nAcest aspect privește relația ta cu furnizorul și merită să citești termenii acestuia.\n\n> Ceea ce controlează această aplicație este ceea ce trimite, aspect descris în secțiunea „Ce poate vedea asistentul”. Ce se întâmplă cu datele ulterior depinde de politica lor, nu de a noastră.\n\n---\n\n## Ciorne\n\nO tranzacție propusă de asistent pe care nu ai salvat-o niciodată face parte din conversație, nu din registru. Ștergerea chatului o elimină. Aceasta nu a fost niciodată o tranzacție."
+        "summary": "Conversația rămâne pe telefon până când o ștergi.",
+        "body": "## Unde se află conversația\n\nPe acest telefon, în stocarea proprie a aplicației, alături de registru. Nu este sincronizată nicăieri și nu face parte dintr-o copie de siguranță pe care o exporți.\n\n---\n\n## Cât timp rămâne\n\n- Rămâne salvată dacă ieși din ecran sau închizi aplicația, ca să poți revizui un răspuns.\n\n\nPoți șterge conversația singur oricând:\n\n1. Folosind coșul de gunoi din antetul chatului.\n2. Folosind butonul de la baza filei de configurare.\n\nAmbele metode elimină fiecare mesaj imediat.\n\n---\n\n## Ce păstrează furnizorul\n\nAcest aspect privește relația ta cu furnizorul și merită să citești termenii acestuia.\n\n> Ceea ce controlează această aplicație este ceea ce trimite, aspect descris în secțiunea „Ce poate vedea asistentul”. Ce se întâmplă cu datele ulterior depinde de politica lor, nu de a noastră.\n\n---\n\n## Ciorne\n\nO tranzacție propusă de asistent pe care nu ai salvat-o niciodată face parte din conversație, nu din registru. Ștergerea chatului o elimină. Aceasta nu a fost niciodată o tranzacție."
       },
       "wrong": {
         "title": "Când apar erori",

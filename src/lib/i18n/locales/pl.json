@@ -563,7 +563,7 @@
     "saved": "Transakcja zapisana",
     "mode": "Tryb",
     "clearChat": "Wyczyść czat",
-    "clearChatHint": "Wszystkie wiadomości znikną. Czat czyści się też sam po dniu bez użycia.",
+    "clearChatHint": "Wszystkie wiadomości znikną.",
     "cited": "Transakcje",
     "showAllCited_one": "Pokaż {{count}} transakcję",
     "showAllCited_few": "Pokaż wszystkie {{count}} transakcje",
@@ -824,8 +824,8 @@
       },
       "kept": {
         "title": "Co jest przechowywane i jak długo",
-        "summary": "Konwersacja pozostaje w telefonie i jest automatycznie usuwana.",
-        "body": "## Gdzie przechowywana jest konwersacja\n\nNa tym telefonie, we własnej pamięci aplikacji, obok księgi głównej. Nie jest ona nigdzie synchronizowana ani uwzględniana w eksportowanej kopii zapasowej.\n\n---\n\n## Jak długo jest zachowywana\n\n- Konwersacja nie znika po wyjściu z ekranu i zamknięciu aplikacji, dzięki czemu możesz wrócić do uzyskanej odpowiedzi.\n\n- Zostaje automatycznie usunięta, jeśli minie jeden dzień bez korzystania z niej.\n\nMożesz ją usunąć w dowolnym momencie:\n\n1. Za pomocą ikony kosza w nagłówku czatu.\n2. Za pomocą przycisku na dole karty konfiguracji.\n\nObie metody natychmiast usuwają wszystkie wiadomości.\n\n---\n\n## Co przechowuje dostawca\n\nTo kwestia między Tobą a dostawcą, dlatego warto zapoznać się z jego regulaminem.\n\n> Ta aplikacja kontroluje jedynie to, co wysyła, co opisano w sekcji „Co widzi asystent”. To, co dzieje się z danymi później, reguluje polityka dostawcy, a nie nasza.\n\n---\n\n## Wersje robocze\n\nTransakcja zaproponowana przez asystenta, której nie zapisano, jest częścią konwersacji, a nie księgi głównej. Wyczyszczenie czatu ją usuwa. Taka transakcja nigdy nie istniała w księdze."
+        "summary": "Rozmowa zostaje w telefonie, dopóki jej nie wyczyścisz.",
+        "body": "## Gdzie przechowywana jest konwersacja\n\nNa tym telefonie, we własnej pamięci aplikacji, obok księgi głównej. Nie jest ona nigdzie synchronizowana ani uwzględniana w eksportowanej kopii zapasowej.\n\n---\n\n## Jak długo jest zachowywana\n\n- Konwersacja nie znika po wyjściu z ekranu i zamknięciu aplikacji, dzięki czemu możesz wrócić do uzyskanej odpowiedzi.\n\n\nMożesz ją usunąć w dowolnym momencie:\n\n1. Za pomocą ikony kosza w nagłówku czatu.\n2. Za pomocą przycisku na dole karty konfiguracji.\n\nObie metody natychmiast usuwają wszystkie wiadomości.\n\n---\n\n## Co przechowuje dostawca\n\nTo kwestia między Tobą a dostawcą, dlatego warto zapoznać się z jego regulaminem.\n\n> Ta aplikacja kontroluje jedynie to, co wysyła, co opisano w sekcji „Co widzi asystent”. To, co dzieje się z danymi później, reguluje polityka dostawcy, a nie nasza.\n\n---\n\n## Wersje robocze\n\nTransakcja zaproponowana przez asystenta, której nie zapisano, jest częścią konwersacji, a nie księgi głównej. Wyczyszczenie czatu ją usuwa. Taka transakcja nigdy nie istniała w księdze."
       },
       "wrong": {
         "title": "Co w przypadku błędów",

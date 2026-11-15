@@ -553,7 +553,7 @@
     "saved": "A tétel elmentve",
     "mode": "Mód",
     "clearChat": "Csevegés törlése",
-    "clearChatHint": "Minden üzenet eltűnik. A csevegés egy nap tétlenség után magától is törlődik.",
+    "clearChatHint": "Minden üzenet eltűnik.",
     "cited": "Tranzakciók",
     "showAllCited_one": "{{count}} tranzakció megjelenítése",
     "showAllCited_other": "Mind a {{count}} tranzakció megjelenítése",
@@ -804,8 +804,8 @@
       },
       "kept": {
         "title": "Mit őrzünk meg és mennyi ideig",
-        "summary": "A beszélgetés a telefonon marad, és magától törlődik.",
-        "body": "## Hol lakik a beszélgetés\n\nEzen a telefonon, az alkalmazás saját tárhelyén, a főkönyv mellett. Nincs szinkronizálva sehová, és nem része az exportált biztonsági mentésnek.\n\n---\n\n## Mennyi ideig marad meg\n\n- Megmarad, ha elhagyod a képernyőt vagy bezárod az alkalmazást, így visszatérhetsz egy válaszhoz.\n- Magától törlődik, ha egy nap eltelik anélkül, hogy használnád.\n\nBármikor saját magad is törölheted:\n\n1. A csevegés fejlécében lévő kukával.\n2. A beállítások fül alján lévő gombbal.\n\nMindkettő azonnal eltávolít minden üzenetet.\n\n---\n\n## Mit őriz meg a szolgáltató\n\nEz kettőtök dolga, és érdemes elolvasni a feltételeiket.\n\n> Amit ez az alkalmazás ellenőriz, az az elküldött adatok köre, amely a „Mit láthat az asszisztens” résznél van leírva. Hogy mi történik velük utána, az az ő szabályzatuk, nem a miénk.\n\n---\n\n## Piszkozatok\n\nEgy tranzakció, amelyet az asszisztens javasolt, de te soha nem mentettél el, a beszélgetés része, nem a főkönyvé. A csevegés törlése ezt is eltávolítja. Ez soha nem volt tranzakció."
+        "summary": "A beszélgetés a telefonon marad, amíg nem törli.",
+        "body": "## Hol lakik a beszélgetés\n\nEzen a telefonon, az alkalmazás saját tárhelyén, a főkönyv mellett. Nincs szinkronizálva sehová, és nem része az exportált biztonsági mentésnek.\n\n---\n\n## Mennyi ideig marad meg\n\n- Megmarad, ha elhagyod a képernyőt vagy bezárod az alkalmazást, így visszatérhetsz egy válaszhoz.\n\nBármikor saját magad is törölheted:\n\n1. A csevegés fejlécében lévő kukával.\n2. A beállítások fül alján lévő gombbal.\n\nMindkettő azonnal eltávolít minden üzenetet.\n\n---\n\n## Mit őriz meg a szolgáltató\n\nEz kettőtök dolga, és érdemes elolvasni a feltételeiket.\n\n> Amit ez az alkalmazás ellenőriz, az az elküldött adatok köre, amely a „Mit láthat az asszisztens” résznél van leírva. Hogy mi történik velük utána, az az ő szabályzatuk, nem a miénk.\n\n---\n\n## Piszkozatok\n\nEgy tranzakció, amelyet az asszisztens javasolt, de te soha nem mentettél el, a beszélgetés része, nem a főkönyvé. A csevegés törlése ezt is eltávolítja. Ez soha nem volt tranzakció."
       },
       "wrong": {
         "title": "Ha hibázik",

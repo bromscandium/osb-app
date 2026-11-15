@@ -558,7 +558,7 @@
     "saved": "Transazione salvata",
     "mode": "Modalità",
     "clearChat": "Cancella la chat",
-    "clearChatHint": "Tutti i messaggi spariscono. La chat si cancella anche da sola dopo un giorno di inutilizzo.",
+    "clearChatHint": "Tutti i messaggi spariscono.",
     "cited": "Transazioni",
     "showAllCited_one": "Mostra {{count}} transazione",
     "showAllCited_other": "Mostra tutte le {{count}} transazioni",
@@ -814,8 +814,8 @@
       },
       "kept": {
         "title": "Cosa viene conservato e per quanto tempo",
-        "summary": "La conversazione rimane sul telefono e si cancella da sola.",
-        "body": "## Dove vive la conversazione\n\nSu questo telefono, nella memoria dell'app, insieme al registro. Non viene sincronizzata da nessuna parte e non fa parte di un backup esportato.\n\n---\n\n## Per quanto tempo rimane\n\n- Rimane anche se esci dalla schermata e chiudi l'app, così puoi ritrovare una risposta.\n- Si cancella da sola dopo che è trascorso un giorno senza che tu la usi.\n\nPuoi cancellarla tu stesso in qualsiasi momento:\n\n1. Il cestino nell'intestazione della chat.\n2. Il pulsante in fondo alla scheda di configurazione.\n\nEntrambi rimuovono ogni messaggio immediatamente.\n\n---\n\n## Cosa trattiene il provider\n\nQuesto riguarda te e loro, e vale la pena leggere i loro termini.\n\n> Quello che questa app controlla è ciò che invia, descritto in \"Cosa l'assistente può vedere\". Cosa accade dopo è una loro politica, non nostra.\n\n---\n\n## Bozze\n\nUna transazione proposta dall'assistente ma mai salvata fa parte della conversazione, non del registro. Cancellare la chat la rimuove. Non è mai stata una transazione."
+        "summary": "La conversazione resta sul telefono finché non la cancelli.",
+        "body": "## Dove vive la conversazione\n\nSu questo telefono, nella memoria dell'app, insieme al registro. Non viene sincronizzata da nessuna parte e non fa parte di un backup esportato.\n\n---\n\n## Per quanto tempo rimane\n\n- Rimane anche se esci dalla schermata e chiudi l'app, così puoi ritrovare una risposta.\n\nPuoi cancellarla tu stesso in qualsiasi momento:\n\n1. Il cestino nell'intestazione della chat.\n2. Il pulsante in fondo alla scheda di configurazione.\n\nEntrambi rimuovono ogni messaggio immediatamente.\n\n---\n\n## Cosa trattiene il provider\n\nQuesto riguarda te e loro, e vale la pena leggere i loro termini.\n\n> Quello che questa app controlla è ciò che invia, descritto in \"Cosa l'assistente può vedere\". Cosa accade dopo è una loro politica, non nostra.\n\n---\n\n## Bozze\n\nUna transazione proposta dall'assistente ma mai salvata fa parte della conversazione, non del registro. Cancellare la chat la rimuove. Non è mai stata una transazione."
       },
       "wrong": {
         "title": "Quando sbaglia",

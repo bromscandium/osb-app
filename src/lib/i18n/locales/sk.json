@@ -563,7 +563,7 @@
     "saved": "Transakcia uložená",
     "mode": "Režim",
     "clearChat": "Vymazať chat",
-    "clearChatHint": "Všetky správy zmiznú. Chat sa vymaže aj sám po dni nečinnosti.",
+    "clearChatHint": "Všetky správy zmiznú.",
     "cited": "Transakcie",
     "showAllCited_one": "Zobraziť {{count}} transakciu",
     "showAllCited_few": "Zobraziť všetky {{count}} transakcie",
@@ -824,8 +824,8 @@
       },
       "kept": {
         "title": "Čo sa uchováva a ako dlho",
-        "summary": "Konverzácia zostáva v telefóne a sama sa vymaže.",
-        "body": "## Kde konverzácia žije\n\nV tomto telefóne, v úložisku aplikácie, spolu s účtovnou knihou. Nesynchronizuje sa nikam a nie je súčasťou zálohy, ktorú exportujete.\n\n---\n\n## Ako dlho zostáva\n\n- Prežije opustenie obrazovky a zatvorenie aplikácie, takže sa k odpovedi môžete vrátiť.\n- Vymaže sa sama, keď uplynie deň bez jej používania.\n\nKedykoľvek ju môžete vymazať sami:\n\n1. Kôš v hlavičke chatu.\n2. Tlačidlo v dolnej časti karty nastavenia.\n\nOba spôsoby okamžite odstránia každú správu.\n\n---\n\n## Čo si uchováva poskytovateľ\n\nTo je medzi vami a ním, a oplatí sa prečítať si jeho podmienky.\n\n> Táto aplikácia má pod kontrolou len to, čo odosiela, čo je popísané v časti „Čo môže asistent vidieť“. Čo sa s tým stane potom, je ich pravidlo, nie naše.\n\n---\n\n## Koncepty\n\nTransakcia, ktorú asistent navrhol, ale nikdy ste ju neuložili, je súčasťou konverzácie, nie účtovnej knihy. Vymazaním chatu ju odstránite. Nikdy to nebola transakcia."
+        "summary": "Konverzácia zostáva v telefóne, kým ju nevymažete.",
+        "body": "## Kde konverzácia žije\n\nV tomto telefóne, v úložisku aplikácie, spolu s účtovnou knihou. Nesynchronizuje sa nikam a nie je súčasťou zálohy, ktorú exportujete.\n\n---\n\n## Ako dlho zostáva\n\n- Prežije opustenie obrazovky a zatvorenie aplikácie, takže sa k odpovedi môžete vrátiť.\n\nKedykoľvek ju môžete vymazať sami:\n\n1. Kôš v hlavičke chatu.\n2. Tlačidlo v dolnej časti karty nastavenia.\n\nOba spôsoby okamžite odstránia každú správu.\n\n---\n\n## Čo si uchováva poskytovateľ\n\nTo je medzi vami a ním, a oplatí sa prečítať si jeho podmienky.\n\n> Táto aplikácia má pod kontrolou len to, čo odosiela, čo je popísané v časti „Čo môže asistent vidieť“. Čo sa s tým stane potom, je ich pravidlo, nie naše.\n\n---\n\n## Koncepty\n\nTransakcia, ktorú asistent navrhol, ale nikdy ste ju neuložili, je súčasťou konverzácie, nie účtovnej knihy. Vymazaním chatu ju odstránite. Nikdy to nebola transakcia."
       },
       "wrong": {
         "title": "Keď sa pomýli",

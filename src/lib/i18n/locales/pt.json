@@ -558,7 +558,7 @@
     "saved": "Transação guardada",
     "mode": "Modo",
     "clearChat": "Limpar a conversa",
-    "clearChatHint": "Todas as mensagens desaparecem. A conversa também se limpa sozinha após um dia sem uso.",
+    "clearChatHint": "Todas as mensagens desaparecem.",
     "cited": "Transações",
     "showAllCited_one": "Mostrar {{count}} transação",
     "showAllCited_other": "Mostrar as {{count}} transações",
@@ -814,8 +814,8 @@
       },
       "kept": {
         "title": "O que é mantido e por quanto tempo",
-        "summary": "A conversa fica no telemóvel e apaga-se sozinha.",
-        "body": "## Onde vive a conversa\n\nNeste telemóvel, no armazenamento da própria aplicação, juntamente com o livro-razão. Não é sincronizada em lado nenhum nem faz parte de uma cópia de segurança exportada.\n\n---\n\n## Quanto tempo fica\n\n- Sobrevive a sair do ecrã e a fechar a aplicação, para poder voltar a uma resposta.\n- Apaga-se sozinha assim que passa um dia sem a utilizar.\n\nPode apagá-la manualmente a qualquer momento:\n\n1. O caixote do lixo no cabeçalho do chat.\n2. O botão na parte inferior do separador de configuração.\n\nAmbos removem todas as mensagens imediatamente.\n\n---\n\n## O que o fornecedor guarda\n\nIsso é entre si e eles, e vale a pena ler os termos deles.\n\n> O que esta aplicação controla é o que envia, conforme descrito em \"O que o assistente consegue ver\". O que acontece a seguir é política deles, não nossa.\n\n---\n\n## Rascunhos\n\nUma transação proposta pelo assistente mas nunca guardada faz parte da conversa, e não do livro-razão. Limpar o chat remove-a. Nunca chegou a ser uma transação."
+        "summary": "A conversa fica no telefone até que você a apague.",
+        "body": "## Onde vive a conversa\n\nNeste telemóvel, no armazenamento da própria aplicação, juntamente com o livro-razão. Não é sincronizada em lado nenhum nem faz parte de uma cópia de segurança exportada.\n\n---\n\n## Quanto tempo fica\n\n- Sobrevive a sair do ecrã e a fechar a aplicação, para poder voltar a uma resposta.\n\nPode apagá-la manualmente a qualquer momento:\n\n1. O caixote do lixo no cabeçalho do chat.\n2. O botão na parte inferior do separador de configuração.\n\nAmbos removem todas as mensagens imediatamente.\n\n---\n\n## O que o fornecedor guarda\n\nIsso é entre si e eles, e vale a pena ler os termos deles.\n\n> O que esta aplicação controla é o que envia, conforme descrito em \"O que o assistente consegue ver\". O que acontece a seguir é política deles, não nossa.\n\n---\n\n## Rascunhos\n\nUma transação proposta pelo assistente mas nunca guardada faz parte da conversa, e não do livro-razão. Limpar o chat remove-a. Nunca chegou a ser uma transação."
       },
       "wrong": {
         "title": "Quando há erros",

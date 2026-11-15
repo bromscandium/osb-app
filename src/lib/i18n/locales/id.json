@@ -548,7 +548,7 @@
     "saved": "Transaksi disimpan",
     "mode": "Mode",
     "clearChat": "Bersihkan obrolan",
-    "clearChatHint": "Semua pesan hilang. Obrolan juga terhapus sendiri setelah sehari tidak dipakai.",
+    "clearChatHint": "Semua pesan hilang.",
     "cited": "Transaksi",
     "showAllCited_other": "Tampilkan semua {{count}} transaksi",
     "greeting": "Hai, saya asisten Anda. Tanyakan tentang uang Anda.",
@@ -794,8 +794,8 @@
       },
       "kept": {
         "title": "Apa yang disimpan, dan berapa lama",
-        "summary": "Percakapan tetap berada di ponsel dan akan dihapus otomatis.",
-        "body": "## Tempat percakapan tersimpan\n\nDi ponsel ini, di penyimpanan aplikasi itu sendiri, bersama buku besar. Data ini tidak disinkronkan ke mana pun dan bukan bagian dari cadangan yang Anda ekspor.\n\n---\n\n## Berapa lama data tersimpan\n\n- Data tetap ada saat Anda meninggalkan layar dan menutup aplikasi, sehingga Anda dapat kembali ke jawaban sebelumnya.\n- Data akan terhapus otomatis setelah satu hari berlalu tanpa Anda menggunakannya.\n\nAnda dapat menghapusnya sendiri kapan saja:\n\n1. Ikon tempat sampah di bagian atas obrolan.\n2. Tombol di bagian bawah tab penyiapan.\n\nKeduanya langsung menghapus setiap pesan.\n\n---\n\n## Apa yang disimpan oleh penyedia\n\nItu adalah urusan antara Anda dan mereka, dan sebaiknya Anda membaca ketentuan mereka.\n\n> Apa yang dikendalikan oleh aplikasi ini adalah apa yang dikirimkannya, seperti yang dijelaskan dalam \"Apa yang dapat dilihat oleh asisten\". Apa yang terjadi setelahnya adalah kebijakan mereka, bukan kebijakan kami.\n\n---\n\n## Draf\n\nTransaksi yang diusulkan oleh asisten tetapi tidak pernah Anda simpan adalah bagian dari percakapan, bukan buku besar. Menghapus obrolan akan menghapusnya. Data tersebut tidak pernah menjadi transaksi."
+        "summary": "Percakapan tetap di ponsel sampai Anda menghapusnya.",
+        "body": "## Tempat percakapan tersimpan\n\nDi ponsel ini, di penyimpanan aplikasi itu sendiri, bersama buku besar. Data ini tidak disinkronkan ke mana pun dan bukan bagian dari cadangan yang Anda ekspor.\n\n---\n\n## Berapa lama data tersimpan\n\n- Data tetap ada saat Anda meninggalkan layar dan menutup aplikasi, sehingga Anda dapat kembali ke jawaban sebelumnya.\n\nAnda dapat menghapusnya sendiri kapan saja:\n\n1. Ikon tempat sampah di bagian atas obrolan.\n2. Tombol di bagian bawah tab penyiapan.\n\nKeduanya langsung menghapus setiap pesan.\n\n---\n\n## Apa yang disimpan oleh penyedia\n\nItu adalah urusan antara Anda dan mereka, dan sebaiknya Anda membaca ketentuan mereka.\n\n> Apa yang dikendalikan oleh aplikasi ini adalah apa yang dikirimkannya, seperti yang dijelaskan dalam \"Apa yang dapat dilihat oleh asisten\". Apa yang terjadi setelahnya adalah kebijakan mereka, bukan kebijakan kami.\n\n---\n\n## Draf\n\nTransaksi yang diusulkan oleh asisten tetapi tidak pernah Anda simpan adalah bagian dari percakapan, bukan buku besar. Menghapus obrolan akan menghapusnya. Data tersebut tidak pernah menjadi transaksi."
       },
       "wrong": {
         "title": "Saat terjadi kesalahan",

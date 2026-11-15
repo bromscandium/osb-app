@@ -553,7 +553,7 @@
     "saved": "Transaction saved",
     "mode": "Mode",
     "clearChat": "Clear the chat",
-    "clearChatHint": "Every message goes. The chat also clears itself after a day unused.",
+    "clearChatHint": "Every message goes.",
     "cited": "Transactions",
     "showAllCited_one": "Show {{count}} transaction",
     "showAllCited_other": "Show all {{count}} transactions",
@@ -804,8 +804,8 @@
       },
       "kept": {
         "title": "What is kept, and for how long",
-        "summary": "The conversation stays on the phone and clears itself.",
-        "body": "## Where the conversation lives\n\nOn this phone, in the app's own storage, alongside the ledger. It is not synced anywhere and it is not part of a backup you export.\n\n---\n\n## How long it stays\n\n- It survives leaving the screen and closing the app, so you can come back to an answer.\n- It clears itself once a day has passed without you using it.\n\nYou can clear it yourself at any time:\n\n1. The bin in the header of the chat.\n2. The button at the bottom of the setup tab.\n\nBoth remove every message immediately.\n\n---\n\n## What the provider keeps\n\nThat is between you and them, and it is worth reading their terms.\n\n> What this app controls is what it sends, which is described in \"What the assistant can see\". What happens to it afterwards is their policy, not ours.\n\n---\n\n## Drafts\n\nA transaction the assistant proposed but you never saved is part of the conversation, not the ledger. Clearing the chat removes it. It was never a transaction."
+        "summary": "The conversation stays on the phone until you clear it.",
+        "body": "## Where the conversation lives\n\nOn this phone, in the app's own storage, alongside the ledger. It is not synced anywhere and it is not part of a backup you export.\n\n---\n\n## How long it stays\n\n- It survives leaving the screen and closing the app, so you can come back to an answer.\n\nYou can clear it yourself at any time:\n\n1. The bin in the header of the chat.\n2. The button at the bottom of the setup tab.\n\nBoth remove every message immediately.\n\n---\n\n## What the provider keeps\n\nThat is between you and them, and it is worth reading their terms.\n\n> What this app controls is what it sends, which is described in \"What the assistant can see\". What happens to it afterwards is their policy, not ours.\n\n---\n\n## Drafts\n\nA transaction the assistant proposed but you never saved is part of the conversation, not the ledger. Clearing the chat removes it. It was never a transaction."
       },
       "wrong": {
         "title": "When it gets things wrong",

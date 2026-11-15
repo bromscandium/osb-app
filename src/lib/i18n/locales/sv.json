@@ -553,7 +553,7 @@
     "saved": "Transaktionen sparad",
     "mode": "Läge",
     "clearChat": "Rensa chatten",
-    "clearChatHint": "Alla meddelanden försvinner. Chatten rensas också av sig själv efter en dag utan användning.",
+    "clearChatHint": "Alla meddelanden försvinner.",
     "cited": "Transaktioner",
     "showAllCited_one": "Visa {{count}} transaktion",
     "showAllCited_other": "Visa alla {{count}} transaktioner",
@@ -804,8 +804,8 @@
       },
       "kept": {
         "title": "Vad som sparas, och hur länge",
-        "summary": "Konversationen stannar i telefonen och rensas automatiskt.",
-        "body": "## Var konversationen finns\n\nI den här telefonen, i appens egen lagring, bredd med huvudboken. Den synkas inte någonstans och ingår inte i en säkerhetskopia som du exporterar.\n\n---\n\n## Hur länge den stannar\n\n- Den överlever att du lämnar skärmen och stänger appen, så att du kan återkomma till ett svar.\n\n- Den rensar sig själv när en dag har passerat utan att du har använt den.\n\nDu kan rensa den själv när som helst:\n\n1. Papperskorgen i chattens sidhuvud.\n2. Knappen längst ner på fliken för inställningar.\n\nBåda tar bort varje meddelande omedelbart.\n\n---\n\n## Vad leverantören sparar\n\nDet är en sak mellan dig och dem, och det är värt att läsa deras villkor.\n\n> Det den här appen kontrollerar är vad den skickar, vilket beskrivs i \"Vad assistenten kan se\". Vad som händer med det efteråt är deras policy, inte vår.\n\n---\n\n## Utkast\n\nEn transaktion som assistenten föreslog men som du aldrig sparade är en del av konversationen, inte huvudboken. Att rensa chatten tar bort den. Det var aldrig en transaktion."
+        "summary": "Samtalet stannar på telefonen tills du rensar det.",
+        "body": "## Var konversationen finns\n\nI den här telefonen, i appens egen lagring, bredd med huvudboken. Den synkas inte någonstans och ingår inte i en säkerhetskopia som du exporterar.\n\n---\n\n## Hur länge den stannar\n\n- Den överlever att du lämnar skärmen och stänger appen, så att du kan återkomma till ett svar.\n\n\nDu kan rensa den själv när som helst:\n\n1. Papperskorgen i chattens sidhuvud.\n2. Knappen längst ner på fliken för inställningar.\n\nBåda tar bort varje meddelande omedelbart.\n\n---\n\n## Vad leverantören sparar\n\nDet är en sak mellan dig och dem, och det är värt att läsa deras villkor.\n\n> Det den här appen kontrollerar är vad den skickar, vilket beskrivs i \"Vad assistenten kan se\". Vad som händer med det efteråt är deras policy, inte vår.\n\n---\n\n## Utkast\n\nEn transaktion som assistenten föreslog men som du aldrig sparade är en del av konversationen, inte huvudboken. Att rensa chatten tar bort den. Det var aldrig en transaktion."
       },
       "wrong": {
         "title": "När den gör fel",

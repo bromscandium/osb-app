@@ -563,7 +563,7 @@
     "saved": "Transakce uložena",
     "mode": "Režim",
     "clearChat": "Vymazat chat",
-    "clearChatHint": "Všechny zprávy zmizí. Chat se také sám vymaže po dni nečinnosti.",
+    "clearChatHint": "Všechny zprávy zmizí.",
     "cited": "Transakce",
     "showAllCited_one": "Zobrazit {{count}} transakci",
     "showAllCited_few": "Zobrazit všechny {{count}} transakce",
@@ -824,8 +824,8 @@
       },
       "kept": {
         "title": "Co se uchovává a jak dlouho",
-        "summary": "Konverzace zůstává v telefonu a sama se maže.",
-        "body": "## Kde konverzace žije\n\nV tomto telefonu, ve vlastním úložišti aplikace, vedle účetní knihy. Nikam se nesynchronizuje a není součástí zálohy, kterou exportujete.\n\n---\n\n## Jak dlouho zůstává\n\n- Přežije opuštění obrazovky a zavření aplikace, takže se můžete vrátit k odpovědi.\n- Smaže se sama, jakmile uplyne den bez jejího použití.\n\nMůžete ji kdykoli smazat sami:\n\n1. Tlačítkem koše v záhlaví chatu.\n2. Tlačítkem v dolní části karty nastavení.\n\nObojí odstraní každou zprávu okamžitě.\n\n---\n\n## Co uchovává poskytovatel\n\nTo je záležitost mezi vámi a jím a stojí za to si přečíst jeho podmínky.\n\n> Co tato aplikace kontroluje, je to, co odesílá, což je popsáno v části „Co asistent vidí“. Co se s tím stane potom, je v jejich režii, nikoli v naší.\n\n---\n\n## Koncepty\n\nTransakce, kterou asistent navrhl, ale vy jste ji nikdy neuložili, je součástí konverzace, nikoli účetní knihy. Vymazáním chatu ji odstraníte. Nikdy to nebyla transakce."
+        "summary": "Konverzace zůstává v telefonu, dokud ji nevymažete.",
+        "body": "## Kde konverzace žije\n\nV tomto telefonu, ve vlastním úložišti aplikace, vedle účetní knihy. Nikam se nesynchronizuje a není součástí zálohy, kterou exportujete.\n\n---\n\n## Jak dlouho zůstává\n\n- Přežije opuštění obrazovky a zavření aplikace, takže se můžete vrátit k odpovědi.\n\nMůžete ji kdykoli smazat sami:\n\n1. Tlačítkem koše v záhlaví chatu.\n2. Tlačítkem v dolní části karty nastavení.\n\nObojí odstraní každou zprávu okamžitě.\n\n---\n\n## Co uchovává poskytovatel\n\nTo je záležitost mezi vámi a jím a stojí za to si přečíst jeho podmínky.\n\n> Co tato aplikace kontroluje, je to, co odesílá, což je popsáno v části „Co asistent vidí“. Co se s tím stane potom, je v jejich režii, nikoli v naší.\n\n---\n\n## Koncepty\n\nTransakce, kterou asistent navrhl, ale vy jste ji nikdy neuložili, je součástí konverzace, nikoli účetní knihy. Vymazáním chatu ji odstraníte. Nikdy to nebyla transakce."
       },
       "wrong": {
         "title": "Když se mýlí",

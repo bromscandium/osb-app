@@ -548,7 +548,7 @@
     "saved": "Đã lưu giao dịch",
     "mode": "Chế độ",
     "clearChat": "Xóa cuộc trò chuyện",
-    "clearChatHint": "Mọi tin nhắn sẽ mất. Cuộc trò chuyện cũng tự xóa sau một ngày không dùng.",
+    "clearChatHint": "Mọi tin nhắn sẽ mất.",
     "cited": "Giao dịch",
     "showAllCited_other": "Hiện tất cả {{count}} giao dịch",
     "greeting": "Chào bạn, tôi là trợ lý của bạn. Hãy hỏi về tiền của bạn.",
@@ -794,8 +794,8 @@
       },
       "kept": {
         "title": "Những gì được lưu giữ và lưu trong bao lâu",
-        "summary": "Cuộc trò chuyện được lưu trên điện thoại và tự động xóa.",
-        "body": "## Cuộc trò chuyện được lưu ở đâu\n\nTrên điện thoại này, trong bộ nhớ riêng của ứng dụng, cùng với sổ cái. Dữ liệu này không đồng bộ đi đâu và không nằm trong bản sao lưu bạn xuất ra.\n\n---\n\n## Thời gian lưu giữ\n\n- Cuộc trò chuyện vẫn được giữ lại khi bạn rời màn hình và đóng ứng dụng, giúp bạn có thể xem lại câu trả lời.\n\n- Dữ liệu tự động xóa sau một ngày không sử dụng.\n\nBạn có thể tự xóa bất cứ lúc nào:\n\n1. Biểu tượng thùng rác ở tiêu đề khung chat.\n2. Nút ở cuối tab cài đặt.\n\nCả hai cách đều xóa mọi tin nhắn ngay lập tức.\n\n---\n\n## Nhà cung cấp lưu giữ những gì\n\nĐiều đó phụ thuộc vào thỏa thuận giữa bạn và họ, bạn nên đọc kỹ các điều khoản của họ.\n\n> Ứng dụng này chỉ kiểm soát những gì được gửi đi, đã được mô tả tại mục \"Những gì trợ lý có thể nhìn thấy\". Việc dữ liệu được xử lý ra sao sau đó tuân theo chính sách của họ chứ không phải của chúng tôi.\n\n---\n\n## Bản nháp\n\nMột giao dịch do trợ lý đề xuất nhưng chưa bao giờ được bạn lưu sẽ thuộc về cuộc trò chuyện chứ không phải sổ cái. Xóa khung chat sẽ xóa bỏ giao dịch đó. Nó chưa từng là một giao dịch chính thức."
+        "summary": "Cuộc trò chuyện ở lại trên điện thoại cho đến khi bạn xóa nó.",
+        "body": "## Cuộc trò chuyện được lưu ở đâu\n\nTrên điện thoại này, trong bộ nhớ riêng của ứng dụng, cùng với sổ cái. Dữ liệu này không đồng bộ đi đâu và không nằm trong bản sao lưu bạn xuất ra.\n\n---\n\n## Thời gian lưu giữ\n\n- Cuộc trò chuyện vẫn được giữ lại khi bạn rời màn hình và đóng ứng dụng, giúp bạn có thể xem lại câu trả lời.\n\n\nBạn có thể tự xóa bất cứ lúc nào:\n\n1. Biểu tượng thùng rác ở tiêu đề khung chat.\n2. Nút ở cuối tab cài đặt.\n\nCả hai cách đều xóa mọi tin nhắn ngay lập tức.\n\n---\n\n## Nhà cung cấp lưu giữ những gì\n\nĐiều đó phụ thuộc vào thỏa thuận giữa bạn và họ, bạn nên đọc kỹ các điều khoản của họ.\n\n> Ứng dụng này chỉ kiểm soát những gì được gửi đi, đã được mô tả tại mục \"Những gì trợ lý có thể nhìn thấy\". Việc dữ liệu được xử lý ra sao sau đó tuân theo chính sách của họ chứ không phải của chúng tôi.\n\n---\n\n## Bản nháp\n\nMột giao dịch do trợ lý đề xuất nhưng chưa bao giờ được bạn lưu sẽ thuộc về cuộc trò chuyện chứ không phải sổ cái. Xóa khung chat sẽ xóa bỏ giao dịch đó. Nó chưa từng là một giao dịch chính thức."
       },
       "wrong": {
         "title": "Khi trợ lý xử lý sai",

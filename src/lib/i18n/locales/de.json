@@ -553,7 +553,7 @@
     "saved": "Buchung gespeichert",
     "mode": "Modus",
     "clearChat": "Chat leeren",
-    "clearChatHint": "Alle Nachrichten verschwinden. Der Chat leert sich außerdem nach einem Tag ohne Nutzung.",
+    "clearChatHint": "Alle Nachrichten verschwinden.",
     "cited": "Transaktionen",
     "showAllCited_one": "{{count}} Transaktion anzeigen",
     "showAllCited_other": "Alle {{count}} Transaktionen anzeigen",
@@ -804,8 +804,8 @@
       },
       "kept": {
         "title": "Was aufbewahrt wird und wie lange",
-        "summary": "Das Gespräch bleibt auf dem Telefon und löscht sich selbst.",
-        "body": "## Wo das Gespräch verbleibt\n\nAuf diesem Telefon, im eigenen Speicher der App, zusammen mit dem Kontenbuch. Es wird nirgendwo synchronisiert und ist nicht Teil eines von Ihnen exportierten Backups.\n\n---\n\n## Wie lange es bleibt\n\n- Es bleibt erhalten, wenn Sie den Bildschirm verlassen und die App schließen, sodass Sie zu einer Antwort zurückkehren können.\n\n- Es löscht sich selbst, sobald ein Tag vergangen ist, an dem Sie es nicht genutzt haben.\n\nSie können es jederzeit selbst löschen:\n\n1. Der Papierkorb im Kopfbereich des Chats.\n2. Die Schaltfläche unten im Einrichtungstab.\n\nBeide entfernen jede Nachricht sofort.\n\n---\n\n## Was der Anbieter behält\n\nDas ist Sache zwischen Ihnen und ihm, und es lohnt sich, dessen Bedingungen zu lesen.\n\n> Was diese App kontrolliert, ist das, was sie sendet, wie unter „Was der Assistent sehen kann“ beschrieben. Was danach damit passiert, ist deren Richtlinie, nicht unsere.\n\n---\n\n## Entwürfe\n\nEine Transaktion, die der Assistent vorgeschlagen, die Sie aber nie gespeichert haben, ist Teil des Gesprächs, nicht des Kontenbuchs. Das Löschen des Chats entfernt sie. Sie war nie eine Transaktion."
+        "summary": "Das Gespräch bleibt auf dem Telefon, bis Sie es löschen.",
+        "body": "## Wo das Gespräch verbleibt\n\nAuf diesem Telefon, im eigenen Speicher der App, zusammen mit dem Kontenbuch. Es wird nirgendwo synchronisiert und ist nicht Teil eines von Ihnen exportierten Backups.\n\n---\n\n## Wie lange es bleibt\n\n- Es bleibt erhalten, wenn Sie den Bildschirm verlassen und die App schließen, sodass Sie zu einer Antwort zurückkehren können.\n\n\nSie können es jederzeit selbst löschen:\n\n1. Der Papierkorb im Kopfbereich des Chats.\n2. Die Schaltfläche unten im Einrichtungstab.\n\nBeide entfernen jede Nachricht sofort.\n\n---\n\n## Was der Anbieter behält\n\nDas ist Sache zwischen Ihnen und ihm, und es lohnt sich, dessen Bedingungen zu lesen.\n\n> Was diese App kontrolliert, ist das, was sie sendet, wie unter „Was der Assistent sehen kann“ beschrieben. Was danach damit passiert, ist deren Richtlinie, nicht unsere.\n\n---\n\n## Entwürfe\n\nEine Transaktion, die der Assistent vorgeschlagen, die Sie aber nie gespeichert haben, ist Teil des Gesprächs, nicht des Kontenbuchs. Das Löschen des Chats entfernt sie. Sie war nie eine Transaktion."
       },
       "wrong": {
         "title": "Wenn etwas schiefgeht",
