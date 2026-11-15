@@ -54,6 +54,19 @@ interface Props {
   onReady: () => void;
 }
 
+const settled = (
+  caughtReady: boolean,
+  known: readonly string[] | null,
+  links: readonly NoticeLink[] | null,
+): boolean =>
+  !catcherReady() || (caughtReady && known !== null && links !== null);
+
+const loadedLists = (
+  known: string[] | null,
+  links: NoticeLink[] | null,
+): [string[], NoticeLink[]] | null =>
+  catcherReady() && known && links ? [known, links] : null;
+
 export const NoticeCatcher = ({ onReady }: Props) => {
   const { t } = useTranslation();
   const [shown, setShown] = useState(PAGE);
@@ -63,14 +76,14 @@ export const NoticeCatcher = ({ onReady }: Props) => {
   const [clearing, setClearing] = useState(false);
   const [granted, setGranted] = useState(false);
   const [teaching, setTeaching] = useState(false);
-  const [known, setKnown] = useState<string[]>([]);
+  const [heldKnown, setKnown] = useState<string[] | null>(null);
+  const [heldLinks, setLinks] = useState<NoticeLink[] | null>(null);
   const { data: caught, ready: caughtReady } = useLiveQuery(noticeListQuery());
 
   useEffect(() => {
-    if (caughtReady || !catcherReady()) onReady();
-  }, [caughtReady, onReady]);
+    if (settled(caughtReady, heldKnown, heldLinks)) onReady();
+  }, [caughtReady, heldKnown, heldLinks, onReady]);
   const [since, setSince] = useState('');
-  const [links, setLinks] = useState<NoticeLink[]>([]);
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const { data: synced } = useLiveQuery(syncedSinceQuery(since));
 
@@ -100,7 +113,9 @@ export const NoticeCatcher = ({ onReady }: Props) => {
     };
   }, [look]);
 
-  if (!catcherReady()) return null;
+  const lists = loadedLists(heldKnown, heldLinks);
+  if (!lists) return null;
+  const [known, links] = lists;
 
   const rows = caught ?? [];
   const mine = rows.filter((row) => known.includes(row.packageName));
