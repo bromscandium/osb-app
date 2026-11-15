@@ -1,26 +1,21 @@
 import { Text } from '@/components/ui/Text';
-import { syncBackgroundTask } from '@/features/background/register';
 import { withTries } from '@/lib/async/tries';
 import { useLiveQuery } from '@/lib/db/live';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Confirm } from '@/components/overlays/Confirm';
+import { IconButton } from '@/components/ui/IconButton';
 import { useToast } from '@/components/overlays/Toast';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
-import {
-  forgetCredentials,
-  readCredentials,
-} from '@/features/banks/domain/credentials';
+import { readCredentials } from '@/features/banks/domain/credentials';
 import { institutionById } from '@/features/banks/domain/institutions';
 import { Icon } from '@/components/icons/Icon';
 import { useTheme } from '@/lib/theme';
 import { FAILURE_LABELS, listAccounts } from '@/features/banks/domain/sync';
 import {
   CONNECTION_GONE,
-  deleteConnection,
   linkAccount,
   linkedAccountsQuery,
   unlinkAccount,
@@ -29,11 +24,11 @@ import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { reasonFor } from '@/lib/errors';
 import type { ExternalAccount } from '@/lib/providers/types';
 import {
-  forgetReported,
   readReported,
   rememberReported,
 } from '@/features/banks/domain/reported';
 import { AccountLinkOverlay } from './AccountLinkOverlay';
+import { ConnectionSheet } from './ConnectionSheet';
 
 export interface ConnectionRow {
   id: string;
@@ -62,7 +57,7 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
   const [busy, setBusy] = useState(false);
   const [reported, setReported] = useState<ExternalAccount[] | null>(null);
   const [linking, setLinking] = useState<ExternalAccount | null>(null);
-  const [removing, setRemoving] = useState(false);
+  const [tuning, setTuning] = useState(false);
   const [tried, setTried] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -149,37 +144,29 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
   return (
     <Section
       title={connection.label}
+      large
       leading={
         <Icon
           name={institution?.icon ?? 'Landmark'}
-          size={18}
+          size={26}
           color={theme.primary}
         />
       }
       action={
-        <View className="flex-row items-center">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('connections.loadAccounts')}
+        <View className="flex-row items-center gap-2">
+          <IconButton
+            icon="Settings"
+            label={t('settings.title')}
+            tone={theme.mutedForeground}
+            onPress={() => setTuning(true)}
+          />
+          <IconButton
+            icon="RefreshCw"
+            label={t('connections.loadAccounts')}
+            tone={theme.primary}
             disabled={busy}
             onPress={() => void load()}
-            className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon
-              name="RefreshCw"
-              size={18}
-              color={busy ? theme.mutedForeground : theme.foreground}
-            />
-          </Pressable>
-
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('connections.disconnect')}
-            onPress={() => setRemoving(true)}
-            className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
-          >
-            <Icon name="Trash2" size={18} color={theme.destructive} />
-          </Pressable>
+          />
         </View>
       }
     >
@@ -242,17 +229,12 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
         }}
       />
 
-      <Confirm
-        visible={removing}
-        destructive
-        onCancel={() => setRemoving(false)}
-        onConfirm={async () => {
-          setRemoving(false);
-          await forgetCredentials(connection.id);
-          await forgetReported(connection.id);
-          await deleteConnection(connection.id);
-          await syncBackgroundTask();
-        }}
+      <ConnectionSheet
+        connectionId={connection.id}
+        providerId={connection.providerId}
+        label={connection.label}
+        visible={tuning}
+        onClose={() => setTuning(false)}
       />
     </Section>
   );

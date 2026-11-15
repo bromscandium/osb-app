@@ -1,0 +1,108 @@
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { SecretField } from '@/components/fields/SecretField';
+import { Overlay } from '@/components/overlays/Overlay';
+import { useToast } from '@/components/overlays/Toast';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Text } from '@/components/ui/Text';
+import {
+  readCredentials,
+  writeCredentials,
+} from '@/features/banks/domain/credentials';
+import { FAILURE_LABELS, listAccounts } from '@/features/banks/domain/sync';
+import { providerById } from '@/lib/providers/registry';
+
+interface Props {
+  connectionId: string;
+  providerId: string;
+  label: string;
+  visible: boolean;
+  onClose: () => void;
+}
+
+export const ConnectionSheet = ({
+  connectionId,
+  providerId,
+  label,
+  visible,
+  onClose,
+}: Props) => {
+  const { t } = useTranslation();
+  const toast = useToast();
+  const [typed, setTyped] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+
+  const fields = providerById(providerId)?.fields ?? [];
+
+  useEffect(() => {
+    if (!visible) return;
+
+    void readCredentials(connectionId, providerId).then((state) =>
+      setTyped(state.kind === 'open' ? { ...state.values } : {}),
+    );
+  }, [visible, connectionId, providerId]);
+
+  const check = async () => {
+    setBusy(true);
+    const found = await listAccounts(providerId, typed);
+    setBusy(false);
+
+    if (found.ok) toast(t('apiKeys.keyValid'), 'success');
+    else toast(t(FAILURE_LABELS[found.error.kind]), 'error');
+  };
+
+  const save = async () => {
+    await writeCredentials(connectionId, typed);
+    onClose();
+  };
+
+  return (
+    <Overlay visible={visible} onClose={onClose}>
+      <View className="gap-3">
+        <Text variant="label">{label}</Text>
+
+        {fields.map((field) => {
+          const set = (value: string) =>
+            setTyped((held) => ({ ...held, [field.id]: value }));
+
+          return field.secret ? (
+            <SecretField
+              key={field.id}
+              revealLabel={t('security.reveal')}
+              hideLabel={t('security.hide')}
+              placeholder={t(field.labelKey)}
+              value={typed[field.id] ?? ''}
+              onChangeText={set}
+            />
+          ) : (
+            <Input
+              key={field.id}
+              placeholder={t(field.labelKey)}
+              value={typed[field.id] ?? ''}
+              autoCapitalize="none"
+              autoCorrect={false}
+              onChangeText={set}
+            />
+          );
+        })}
+
+        <View className="flex-row gap-2">
+          <View className="flex-1">
+            <Button
+              variant="outline"
+              label={t('apiKeys.check')}
+              disabled={busy}
+              onPress={() => void check()}
+            />
+          </View>
+          <View className="flex-1">
+            <Button label={t('common.save')} onPress={() => void save()} />
+          </View>
+        </View>
+      </View>
+    </Overlay>
+  );
+};
