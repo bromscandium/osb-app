@@ -13,6 +13,7 @@ import {
   BudgetEditor,
   type BudgetDraft,
 } from '@/features/budgets/components/BudgetEditor';
+import { accountSide } from '../domain/account-side';
 import { BudgetRow } from '@/features/budgets/components/BudgetRow';
 import {
   budgetListQuery,
@@ -130,7 +131,7 @@ const BudgetsScreen = () => {
               currency={baseCurrency}
               locale={i18n.language}
               daysLeft={item.left}
-              accountName={item.accountName}
+              account={accountSide(item, t('budgets.allAccounts'))}
               onPress={() =>
                 editor.open({
                   id: item.id,

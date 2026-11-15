@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { EntityBadge } from '@/components/rows/EntityBadge';
+import { PairBadge, type BadgeSide } from '@/components/rows/PairBadge';
 import { Text } from '@/components/ui/Text';
 import { formatMoney, microsFromRaw, type Micros } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
@@ -17,7 +17,7 @@ interface Props {
   currency: string;
   locale: string;
   daysLeft: number;
-  accountName?: string | null;
+  account: BadgeSide;
   onPress: () => void;
 }
 
@@ -30,7 +30,7 @@ export const BudgetRow = ({
   currency,
   locale,
   daysLeft,
-  accountName,
+  account,
   onPress,
 }: Props) => {
   const { t } = useTranslation();
@@ -48,20 +48,16 @@ export const BudgetRow = ({
       className="border-b border-border py-3 active:opacity-70"
     >
       <View className={`flex-row items-center ${LAYOUT.inlineGap}`}>
-        <EntityBadge
-          name={name}
-          icon={icon}
-          color={color}
+        <PairBadge
+          from={{ name, icon, color }}
+          to={account}
           fallback="Target"
-          size={32}
         />
 
         <View className="flex-1">
           <Text variant="label">{name}</Text>
           <Text variant="caption">
-            {[accountName, t('budgets.daysLeft', { count: daysLeft })]
-              .filter(Boolean)
-              .join(' · ')}
+            {t('budgets.daysLeft', { count: daysLeft })}
           </Text>
         </View>
 

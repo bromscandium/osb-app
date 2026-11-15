@@ -7,7 +7,10 @@ export interface BudgetLine {
   name: string;
   icon: string | null;
   color: string | null;
+  accountId: string | null;
   accountName: string | null;
+  accountIcon: string | null;
+  accountColor: string | null;
   limit: Micros;
   spent: Micros;
 }
@@ -20,6 +23,8 @@ export interface BudgetSetting {
   categoryColor: string | null;
   accountId: string | null;
   accountName: string | null;
+  accountIcon?: string | null;
+  accountColor?: string | null;
   amount: number;
   currency: string;
 }
@@ -55,7 +60,10 @@ export const budgetLines = (
         name: setting.categoryName ?? unnamed,
         icon: setting.categoryIcon,
         color: setting.categoryColor,
+        accountId: setting.accountId,
         accountName: setting.accountName,
+        accountIcon: setting.accountIcon ?? null,
+        accountColor: setting.accountColor ?? null,
         limit: convertMicros(
           microsFromRaw(setting.amount),
           rateTo(setting.currency),

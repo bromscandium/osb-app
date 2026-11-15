@@ -14,6 +14,8 @@ export const budgetListQuery = () =>
       categoryColor: categories.color,
       accountId: budgets.accountId,
       accountName: accounts.name,
+      accountIcon: accounts.icon,
+      accountColor: accounts.color,
       amount: budgets.amount,
       currency: budgets.currency,
       period: budgets.period,
