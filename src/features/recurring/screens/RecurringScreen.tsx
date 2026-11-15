@@ -27,6 +27,15 @@ import { formatMoney, fromMicros, microsFromRaw } from '@/lib/money';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { PairBadge } from '@/components/rows/PairBadge';
+import { RecurringFilterSheet } from '../components/RecurringFilterSheet';
+import {
+  emptyRecurringFilter,
+  matchesRecurring,
+  recurringFilterCount,
+} from '../domain/filter';
+import { rateBetween } from '@/features/rates/domain/api';
+import { useFormattingStore } from '@/store/formatting';
+import { useRatesStore } from '@/store/rates';
 import { LAYOUT } from '@/config/spacing';
 import { useClosable } from '@/hooks/useClosable';
 
@@ -77,15 +86,33 @@ const RecurringScreen = () => {
   };
   const [query, setQuery] = useState('');
 
+  const [filter, setFilter] = useState(emptyRecurringFilter);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const table = useRatesStore((state) => state.table);
+
   const needle = query.trim().toLowerCase();
   const rows = (data ?? []).filter((row) => {
-    if (!needle) return true;
-
     const template = row.template as RecurrenceTemplate;
-
-    return `${template.note ?? ''} ${row.frequency}`
+    const named = `${template.note ?? ''} ${row.frequency}`
       .toLowerCase()
       .includes(needle);
+
+    return (
+      named &&
+      matchesRecurring(
+        {
+          frequency: row.frequency,
+          type: template.type,
+          accountId: template.accountId,
+          categoryId: template.categoryId,
+          baseAmount:
+            fromMicros(microsFromRaw(template.amount)) *
+            rateBetween(template.currency, baseCurrency, table),
+        },
+        filter,
+      )
+    );
   });
 
   const editor = useClosable<RecurrenceDraft>();
@@ -102,6 +129,9 @@ const RecurringScreen = () => {
           placeholder={t('common.search')}
           clearLabel={t('common.close')}
           createLabel={t('recurring.new')}
+          filterCount={recurringFilterCount(filter)}
+          filterLabel={t('transactions.filters')}
+          onOpenFilters={() => setFiltersOpen(true)}
           onChange={setQuery}
           onCreate={() => editor.open(emptyDraft())}
         />
@@ -181,6 +211,13 @@ const RecurringScreen = () => {
           }}
         />
       )}
+
+      <RecurringFilterSheet
+        visible={filtersOpen}
+        filter={filter}
+        onChange={setFilter}
+        onClose={() => setFiltersOpen(false)}
+      />
 
       {draft ? (
         <RecurrenceEditor
