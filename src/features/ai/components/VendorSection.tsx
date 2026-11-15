@@ -5,7 +5,6 @@ import { View } from 'react-native';
 
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
-import { Button } from '@/components/ui/Button';
 import { IconButton } from '@/components/ui/IconButton';
 import { ModelSheet } from '@/features/ai/components/ModelSheet';
 import { useTheme } from '@/lib/theme';
@@ -43,7 +42,7 @@ export const VendorSection = () => {
                 subtitle={picked ? chosen.model : null}
                 selected={picked}
                 divided={at < aiVendors.length - 1}
-                action={
+                leading={
                   vendor.converse ? (
                     <IconButton
                       icon="Settings"
@@ -60,15 +59,6 @@ export const VendorSection = () => {
         })}
       </Section>
 
-      {state?.kind === 'noKey' ? (
-        <Section title={t('ai.needsKey')}>
-          <Button
-            variant="outline"
-            label={t('apiKeys.keyPlaceholder')}
-            onPress={() => setTuning(state.choice.vendor.id)}
-          />
-        </Section>
-      ) : null}
 
       {tuned ? (
         <ModelSheet
