@@ -239,6 +239,7 @@
     "edit": "Modifica budget",
     "category": "Categoria",
     "amount": "Importo",
+    "limit": "Limite di spesa",
     "periods": {
       "weekly": "Settimanale",
       "monthly": "Mensile",
@@ -258,8 +259,7 @@
     "nearTitle": "Budget quasi finito",
     "overBody": "{{name}}: la spesa ha superato il limite",
     "nearBody": "{{name}}: resta meno di un decimo",
-    "runsBetween": "Tra due date",
-    "runsBetweenHint": "Non si ripete: vive solo quel tratto.",
+    "runsBetween": "Periodo personalizzato",
     "startsOn": "Da",
     "endsOn": "A"
   },

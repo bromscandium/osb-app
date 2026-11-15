@@ -237,6 +237,7 @@
     "edit": "Budget bewerken",
     "category": "Categorie",
     "amount": "Bedrag",
+    "limit": "Bestedingslimiet",
     "periods": {
       "weekly": "Wekelijks",
       "monthly": "Maandelijks",
@@ -255,8 +256,7 @@
     "nearTitle": "Budget bijna op",
     "overBody": "{{name}}: uitgaven boven de grens",
     "nearBody": "{{name}}: minder dan een tiende over",
-    "runsBetween": "Tussen twee datums",
-    "runsBetweenHint": "Het herhaalt niet — het leeft alleen die periode.",
+    "runsBetween": "Eigen periode",
     "startsOn": "Van",
     "endsOn": "Tot"
   },

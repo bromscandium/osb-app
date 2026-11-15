@@ -239,6 +239,7 @@
     "edit": "Editează bugetul",
     "category": "Categorie",
     "amount": "Sumă",
+    "limit": "Limită de cheltuieli",
     "periods": {
       "weekly": "Săptămânal",
       "monthly": "Lunar",
@@ -258,8 +259,7 @@
     "nearTitle": "Bugetul aproape epuizat",
     "overBody": "{{name}}: cheltuielile au depășit limita",
     "nearBody": "{{name}}: a rămas mai puțin de o zecime",
-    "runsBetween": "Între două date",
-    "runsBetweenHint": "Nu se repetă — trăiește doar acel interval.",
+    "runsBetween": "Perioadă personalizată",
     "startsOn": "De la",
     "endsOn": "Până la"
   },

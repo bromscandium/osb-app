@@ -235,6 +235,7 @@
     "edit": "编辑预算",
     "category": "分类",
     "amount": "金额",
+    "limit": "支出上限",
     "periods": {
       "weekly": "每周",
       "monthly": "每月",
@@ -252,8 +253,7 @@
     "nearTitle": "预算快用完了",
     "overBody": "{{name}}：支出已超出限额",
     "nearBody": "{{name}}：剩余不到十分之一",
-    "runsBetween": "在两个日期之间",
-    "runsBetweenHint": "不会重复，只在这段时间内有效。",
+    "runsBetween": "自定义期间",
     "startsOn": "从",
     "endsOn": "到"
   },

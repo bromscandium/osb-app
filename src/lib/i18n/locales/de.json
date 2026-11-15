@@ -237,6 +237,7 @@
     "edit": "Budget bearbeiten",
     "category": "Kategorie",
     "amount": "Betrag",
+    "limit": "Ausgabenlimit",
     "periods": {
       "weekly": "Wöchentlich",
       "monthly": "Monatlich",
@@ -255,8 +256,7 @@
     "nearTitle": "Budget fast aufgebraucht",
     "overBody": "{{name}}: Die Ausgaben liegen über der Grenze",
     "nearBody": "{{name}}: Weniger als ein Zehntel übrig",
-    "runsBetween": "Zwischen zwei Daten",
-    "runsBetweenHint": "Wiederholt sich nicht — gilt nur für diesen Abschnitt.",
+    "runsBetween": "Eigener Zeitraum",
     "startsOn": "Von",
     "endsOn": "Bis"
   },

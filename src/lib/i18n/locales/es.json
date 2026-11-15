@@ -239,6 +239,7 @@
     "edit": "Editar presupuesto",
     "category": "Categoría",
     "amount": "Importe",
+    "limit": "Límite de gasto",
     "periods": {
       "weekly": "Semanal",
       "monthly": "Mensual",
@@ -258,8 +259,7 @@
     "nearTitle": "Presupuesto casi agotado",
     "overBody": "{{name}}: el gasto superó el límite",
     "nearBody": "{{name}}: queda menos de una décima",
-    "runsBetween": "Entre dos fechas",
-    "runsBetweenHint": "No se repite: vive solo ese tramo.",
+    "runsBetween": "Periodo personalizado",
     "startsOn": "Desde",
     "endsOn": "Hasta"
   },

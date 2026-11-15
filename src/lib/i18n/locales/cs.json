@@ -241,6 +241,7 @@
     "edit": "Upravit rozpočet",
     "category": "Kategorie",
     "amount": "Částka",
+    "limit": "Limit výdajů",
     "periods": {
       "weekly": "Týdně",
       "monthly": "Měsíčně",
@@ -261,8 +262,7 @@
     "nearTitle": "Rozpočet skoro došel",
     "overBody": "{{name}}: výdaje překročily limit",
     "nearBody": "{{name}}: zbývá méně než desetina",
-    "runsBetween": "Mezi daty",
-    "runsBetweenHint": "Neopakuje se — trvá jen tento úsek.",
+    "runsBetween": "Vlastní období",
     "startsOn": "Od",
     "endsOn": "Do"
   },

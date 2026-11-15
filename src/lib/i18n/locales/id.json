@@ -235,6 +235,7 @@
     "edit": "Ubah anggaran",
     "category": "Kategori",
     "amount": "Jumlah",
+    "limit": "Batas pengeluaran",
     "periods": {
       "weekly": "Mingguan",
       "monthly": "Bulanan",
@@ -252,8 +253,7 @@
     "nearTitle": "Anggaran hampir habis",
     "overBody": "{{name}}: pengeluaran melewati batas",
     "nearBody": "{{name}}: tersisa kurang dari sepersepuluh",
-    "runsBetween": "Di antara dua tanggal",
-    "runsBetweenHint": "Tidak berulang — hanya berlaku untuk rentang itu.",
+    "runsBetween": "Periode khusus",
     "startsOn": "Dari",
     "endsOn": "Sampai"
   },

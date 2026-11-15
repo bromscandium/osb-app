@@ -237,6 +237,7 @@
     "edit": "Keret szerkesztése",
     "category": "Kategória",
     "amount": "Összeg",
+    "limit": "Költési keret",
     "periods": {
       "weekly": "Heti",
       "monthly": "Havi",
@@ -255,8 +256,7 @@
     "nearTitle": "A keret majdnem elfogyott",
     "overBody": "{{name}}: a kiadás átlépte a keretet",
     "nearBody": "{{name}}: kevesebb mint a tizede maradt",
-    "runsBetween": "Két dátum között",
-    "runsBetweenHint": "Nem ismétlődik — csak arra a szakaszra él.",
+    "runsBetween": "Egyéni időszak",
     "startsOn": "Ettől",
     "endsOn": "Eddig"
   },

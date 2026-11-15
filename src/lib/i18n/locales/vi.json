@@ -235,6 +235,7 @@
     "edit": "Sửa ngân sách",
     "category": "Hạng mục",
     "amount": "Số tiền",
+    "limit": "Hạn mức chi tiêu",
     "periods": {
       "weekly": "Hằng tuần",
       "monthly": "Hằng tháng",
@@ -252,8 +253,7 @@
     "nearTitle": "Ngân sách sắp hết",
     "overBody": "{{name}}: chi tiêu đã vượt hạn mức",
     "nearBody": "{{name}}: còn chưa tới một phần mười",
-    "runsBetween": "Giữa hai ngày",
-    "runsBetweenHint": "Không lặp lại — chỉ tồn tại trong khoảng đó.",
+    "runsBetween": "Khoảng thời gian tùy chọn",
     "startsOn": "Từ",
     "endsOn": "Đến"
   },

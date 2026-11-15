@@ -237,6 +237,7 @@
     "edit": "Bütçeyi düzenle",
     "category": "Kategori",
     "amount": "Tutar",
+    "limit": "Harcama limiti",
     "periods": {
       "weekly": "Haftalık",
       "monthly": "Aylık",
@@ -255,8 +256,7 @@
     "nearTitle": "Bütçe bitmek üzere",
     "overBody": "{{name}}: harcama sınırı aştı",
     "nearBody": "{{name}}: onda birinden azı kaldı",
-    "runsBetween": "İki tarih arasında",
-    "runsBetweenHint": "Tekrarlamaz — yalnızca o aralıkta yaşar.",
+    "runsBetween": "Özel dönem",
     "startsOn": "Başlangıç",
     "endsOn": "Bitiş"
   },

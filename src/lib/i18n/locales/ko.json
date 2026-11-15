@@ -235,6 +235,7 @@
     "edit": "예산 수정",
     "category": "분류",
     "amount": "금액",
+    "limit": "지출 한도",
     "periods": {
       "weekly": "매주",
       "monthly": "매달",
@@ -252,8 +253,7 @@
     "nearTitle": "예산이 거의 소진됨",
     "overBody": "{{name}}: 지출이 한도를 넘었습니다",
     "nearBody": "{{name}}: 10분의 1도 남지 않았습니다",
-    "runsBetween": "두 날짜 사이",
-    "runsBetweenHint": "반복되지 않고 그 기간에만 유효합니다.",
+    "runsBetween": "기간 지정",
     "startsOn": "시작",
     "endsOn": "종료"
   },

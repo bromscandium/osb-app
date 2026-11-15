@@ -239,6 +239,7 @@
     "edit": "Modifier le budget",
     "category": "Catégorie",
     "amount": "Montant",
+    "limit": "Plafond de dépenses",
     "periods": {
       "weekly": "Hebdomadaire",
       "monthly": "Mensuel",
@@ -258,8 +259,7 @@
     "nearTitle": "Budget presque épuisé",
     "overBody": "{{name}} : les dépenses dépassent la limite",
     "nearBody": "{{name}} : il reste moins d’un dixième",
-    "runsBetween": "Entre deux dates",
-    "runsBetweenHint": "Il ne se répète pas — il ne vit que cet intervalle.",
+    "runsBetween": "Période personnalisée",
     "startsOn": "Du",
     "endsOn": "Au"
   },

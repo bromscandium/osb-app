@@ -241,6 +241,7 @@
     "edit": "Upraviť rozpočet",
     "category": "Kategória",
     "amount": "Suma",
+    "limit": "Limit výdavkov",
     "periods": {
       "weekly": "Týždenne",
       "monthly": "Mesačne",
@@ -261,8 +262,7 @@
     "nearTitle": "Rozpočet takmer minutý",
     "overBody": "{{name}}: výdavky prekročili limit",
     "nearBody": "{{name}}: zostáva menej než desatina",
-    "runsBetween": "Medzi dvoma dátumami",
-    "runsBetweenHint": "Neopakuje sa — žije len ten úsek.",
+    "runsBetween": "Vlastné obdobie",
     "startsOn": "Od",
     "endsOn": "Do"
   },

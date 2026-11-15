@@ -241,6 +241,7 @@
     "edit": "Edytuj budżet",
     "category": "Kategoria",
     "amount": "Kwota",
+    "limit": "Limit wydatków",
     "periods": {
       "weekly": "Tygodniowo",
       "monthly": "Miesięcznie",
@@ -261,8 +262,7 @@
     "nearTitle": "Budżet prawie wyczerpany",
     "overBody": "{{name}}: wydatki przekroczyły limit",
     "nearBody": "{{name}}: zostało mniej niż dziesiąta część",
-    "runsBetween": "Między dwiema datami",
-    "runsBetweenHint": "Nie powtarza się — żyje tylko ten odcinek.",
+    "runsBetween": "Własny okres",
     "startsOn": "Od",
     "endsOn": "Do"
   },

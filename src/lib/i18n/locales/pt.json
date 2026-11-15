@@ -239,6 +239,7 @@
     "edit": "Editar orçamento",
     "category": "Categoria",
     "amount": "Valor",
+    "limit": "Limite de gastos",
     "periods": {
       "weekly": "Semanal",
       "monthly": "Mensal",
@@ -258,8 +259,7 @@
     "nearTitle": "Orçamento quase esgotado",
     "overBody": "{{name}}: os gastos passaram do limite",
     "nearBody": "{{name}}: resta menos de um décimo",
-    "runsBetween": "Entre duas datas",
-    "runsBetweenHint": "Não se repete — vive apenas esse intervalo.",
+    "runsBetween": "Período personalizado",
     "startsOn": "De",
     "endsOn": "Até"
   },

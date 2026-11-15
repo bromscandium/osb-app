@@ -237,6 +237,7 @@
     "edit": "Edit budget",
     "category": "Category",
     "amount": "Amount",
+    "limit": "Spending limit",
     "periods": {
       "weekly": "Weekly",
       "monthly": "Monthly",
@@ -255,8 +256,7 @@
     "nearTitle": "Budget nearly gone",
     "overBody": "{{name}}: spending is past the limit",
     "nearBody": "{{name}}: less than a tenth is left",
-    "runsBetween": "Between two dates",
-    "runsBetweenHint": "It does not repeat — it lives only for that stretch.",
+    "runsBetween": "Custom period",
     "startsOn": "From",
     "endsOn": "To"
   },

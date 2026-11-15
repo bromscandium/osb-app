@@ -237,6 +237,7 @@
     "edit": "बजट बदलें",
     "category": "श्रेणी",
     "amount": "रकम",
+    "limit": "खर्च की सीमा",
     "periods": {
       "weekly": "साप्ताहिक",
       "monthly": "मासिक",
@@ -255,8 +256,7 @@
     "nearTitle": "बजट लगभग खत्म",
     "overBody": "{{name}}: खर्च सीमा से ऊपर",
     "nearBody": "{{name}}: दसवें हिस्से से भी कम बचा",
-    "runsBetween": "दो तिथियों के बीच",
-    "runsBetweenHint": "यह दोहराया नहीं जाता — केवल उसी अवधि तक रहता है।",
+    "runsBetween": "अपनी अवधि",
     "startsOn": "से",
     "endsOn": "तक"
   },
