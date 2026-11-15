@@ -34,12 +34,6 @@ export const AccountTypeForm = ({ draft, onSave, onDelete }: Props) => {
     <View className="gap-3">
       <OverlayTitle>{t('accounts.type')}</OverlayTitle>
 
-      <Field
-        label={t('accounts.type')}
-        value={form.name}
-        onChangeText={(name) => setForm({ ...form, name })}
-      />
-
       <Segmented
         value={form.group}
         onChange={(group) => setForm({ ...form, group })}
@@ -49,7 +43,15 @@ export const AccountTypeForm = ({ draft, onSave, onDelete }: Props) => {
         }))}
       />
 
+      <Field
+        quiet
+        label={t('accounts.name')}
+        value={form.name}
+        onChangeText={(name) => setForm({ ...form, name })}
+      />
+
       <IconField
+        quiet
         label={t('common.icon')}
         searchPlaceholder={t('common.search')}
         options={iconChoices(ACCOUNT_ICON_NAMES)}
