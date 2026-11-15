@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 
+import { Loader } from '@/components/feedback/Loader';
 import { SlideTabs } from '@/components/choice/SlideTabs';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
@@ -80,47 +81,53 @@ const CurrencyScreen = () => {
 
   return (
     <DrawerScreen padded={false} title={t('currency.title')}>
-      <SlideTabs
-        value={kind}
-        onChange={setKind}
-        tabs={assetKinds.map((value) => ({
-          value,
-          label: t(`currency.kinds.${value}`),
-        }))}
-        above={
-          <View className={`gap-3 py-3 ${LAYOUT.screenX}`}>
-            <SearchBar
-              inline
-              value={query}
-              placeholder={t('common.search')}
-              filterCount={0}
-              filterLabel={t('rates.refresh')}
-              filterIcon="RefreshCw"
-              clearLabel={t('common.close')}
-              onChange={setQuery}
-              onOpenFilters={() => {
-                if (refreshing) return;
+      {table === null && refreshing ? (
+        <View className="flex-1 items-center justify-center">
+          <Loader />
+        </View>
+      ) : (
+        <SlideTabs
+          value={kind}
+          onChange={setKind}
+          tabs={assetKinds.map((value) => ({
+            value,
+            label: t(`currency.kinds.${value}`),
+          }))}
+          above={
+            <View className={`gap-3 py-3 ${LAYOUT.screenX}`}>
+              <SearchBar
+                inline
+                value={query}
+                placeholder={t('common.search')}
+                filterCount={0}
+                filterLabel={t('rates.refresh')}
+                filterIcon="RefreshCw"
+                clearLabel={t('common.close')}
+                onChange={setQuery}
+                onOpenFilters={() => {
+                  if (refreshing) return;
 
-                void refresh(baseCurrency)
-                  .then(() => toast(t('rates.updated'), 'success'))
-                  .catch(() => toast(t('rates.unavailable'), 'error'));
-              }}
+                  void refresh(baseCurrency)
+                    .then(() => toast(t('rates.updated'), 'success'))
+                    .catch(() => toast(t('rates.unavailable'), 'error'));
+                }}
+              />
+            </View>
+          }
+        >
+          {assetKinds.map((one, at) => (
+            <CurrencyList
+              key={one}
+              rows={byKind[at] ?? []}
+              baseCurrency={baseCurrency}
+              direction="fromBase"
+              emptyTitle={emptyTitle(one)}
+              countKey={`${query}|${one}`}
+              onPick={(code) => void setBaseCurrency(code)}
             />
-          </View>
-        }
-      >
-        {assetKinds.map((one, at) => (
-          <CurrencyList
-            key={one}
-            rows={byKind[at] ?? []}
-            baseCurrency={baseCurrency}
-            direction="fromBase"
-            emptyTitle={emptyTitle(one)}
-            countKey={`${query}|${one}`}
-            onPick={(code) => void setBaseCurrency(code)}
-          />
-        ))}
-      </SlideTabs>
+          ))}
+        </SlideTabs>
+      )}
     </DrawerScreen>
   );
 };
