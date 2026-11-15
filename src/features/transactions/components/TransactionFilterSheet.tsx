@@ -2,10 +2,9 @@ import { useTranslation } from 'react-i18next';
 
 import { useFilterOptions } from '../hooks/useFilterOptions';
 import { View } from 'react-native';
-import { Stack } from '@/components/layout/Stack';
 
 import { ChipGroup } from '@/components/choice/ChipGroup';
-import { AmountBoundField } from './AmountBoundField';
+import { AmountRange } from './AmountRange';
 import { Overlay } from '@/components/overlays/Overlay';
 import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
@@ -188,27 +187,13 @@ export const TransactionFilterSheet = ({
             </View>
           ) : null}
 
-          <Stack gap="inline">
-            <Text variant="label" tone="muted">
-              {t('transactions.amountRange')}
-            </Text>
-            <View className="flex-row gap-2">
-              <View className="flex-1">
-                <AmountBoundField
-                  placeholder={t('transactions.minAmount')}
-                  value={filter.minAmount}
-                  onChange={(minAmount) => onChange({ ...filter, minAmount })}
-                />
-              </View>
-              <View className="flex-1">
-                <AmountBoundField
-                  placeholder={t('transactions.maxAmount')}
-                  value={filter.maxAmount}
-                  onChange={(maxAmount) => onChange({ ...filter, maxAmount })}
-                />
-              </View>
-            </View>
-          </Stack>
+          <AmountRange
+            min={filter.minAmount}
+            max={filter.maxAmount}
+            onChange={({ min, max }) =>
+              onChange({ ...filter, minAmount: min, maxAmount: max })
+            }
+          />
 
           <ChipGroup
             title={t('transactions.filterTypes')}

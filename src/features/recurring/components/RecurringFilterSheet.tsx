@@ -2,13 +2,12 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { ChipGroup } from '@/components/choice/ChipGroup';
-import { Stack } from '@/components/layout/Stack';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
-import { AmountBoundField } from '@/features/transactions/components/AmountBoundField';
+import { AmountRange } from '@/features/transactions/components/AmountRange';
 import { toggle } from '@/features/transactions/domain/filter';
 import { typeTint } from '@/features/transactions/domain/type-chips';
 import { useFilterOptions } from '@/features/transactions/hooks/useFilterOptions';
@@ -29,37 +28,6 @@ interface Props {
   onChange: (filter: RecurringFilter) => void;
   onClose: () => void;
 }
-
-const AmountRange = ({
-  filter,
-  onChange,
-}: Pick<Props, 'filter' | 'onChange'>) => {
-  const { t } = useTranslation();
-
-  return (
-    <Stack gap="inline">
-      <Text variant="label" tone="muted">
-        {t('transactions.amountRange')}
-      </Text>
-      <View className="flex-row gap-2">
-        <View className="flex-1">
-          <AmountBoundField
-            placeholder={t('transactions.minAmount')}
-            value={filter.minAmount}
-            onChange={(minAmount) => onChange({ ...filter, minAmount })}
-          />
-        </View>
-        <View className="flex-1">
-          <AmountBoundField
-            placeholder={t('transactions.maxAmount')}
-            value={filter.maxAmount}
-            onChange={(maxAmount) => onChange({ ...filter, maxAmount })}
-          />
-        </View>
-      </View>
-    </Stack>
-  );
-};
 
 export const RecurringFilterSheet = ({
   visible,
@@ -106,7 +74,13 @@ export const RecurringFilterSheet = ({
             }
           />
 
-          <AmountRange filter={filter} onChange={onChange} />
+          <AmountRange
+            min={filter.minAmount}
+            max={filter.maxAmount}
+            onChange={({ min, max }) =>
+              onChange({ ...filter, minAmount: min, maxAmount: max })
+            }
+          />
 
           <ChipGroup
             title={t('transactions.filterTypes')}
