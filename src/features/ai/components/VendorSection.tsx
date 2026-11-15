@@ -44,7 +44,7 @@ export const VendorSection = () => {
                 selected={picked}
                 divided={at < aiVendors.length - 1}
                 action={
-                  vendor.id === 'gemini' ? (
+                  vendor.converse ? (
                     <IconButton
                       icon="Settings"
                       label={t('ai.model')}

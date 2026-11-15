@@ -164,7 +164,13 @@ describe('gemini', () => {
 
     const result = await gemini.ask('key', 'model-a', {
       ...request,
-      tools: [{ name: 'spent', purpose: 'how much' }],
+      tools: [
+        {
+          name: 'spent',
+          purpose: 'how much',
+          parameters: { type: 'object', properties: {} },
+        },
+      ],
       picture: { base64: 'AAA', mime: 'image/png' },
     });
 

@@ -8,20 +8,6 @@ const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const HEARING =
   'Write out what is said in this recording, word for word, in the language it is spoken. Answer with the words alone and nothing else. If there is no speech, answer with an empty line.';
 
-const PARAMETERS = {
-  type: 'object',
-  properties: {
-    text: { type: 'string' },
-    account: { type: 'string' },
-    category: { type: 'string' },
-    groupBy: { type: 'string' },
-    days: { type: 'number' },
-    amount: { type: 'number' },
-    from: { type: 'string' },
-    to: { type: 'string' },
-  },
-} as const;
-
 const at = (value: unknown, key: string): unknown =>
   typeof value === 'object' && value !== null && key in value
     ? (value as Record<string, unknown>)[key]
@@ -94,7 +80,7 @@ export const gemini: AiVendor = {
                   functionDeclarations: request.tools.map((tool) => ({
                     name: tool.name,
                     description: tool.purpose,
-                    parameters: PARAMETERS,
+                    parameters: tool.parameters,
                   })),
                 },
               ],
@@ -123,7 +109,7 @@ export const gemini: AiVendor = {
   },
 
   converse: (key, model, request) =>
-    geminiTurns(`${BASE}/${model}:generateContent`, key, request, PARAMETERS),
+    geminiTurns(`${BASE}/${model}:generateContent`, key, request),
 
   hear: async (key, model, sound) => {
     const result = await postJson(

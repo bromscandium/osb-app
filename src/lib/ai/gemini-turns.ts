@@ -22,12 +22,12 @@ const contentOf = (turn: AiTurn): unknown => {
   };
 };
 
-const declarations = (tools: readonly AiTool[], parameters: unknown) => [
+const declarations = (tools: readonly AiTool[]) => [
   {
     functionDeclarations: tools.map((tool) => ({
       name: tool.name,
       description: tool.purpose,
-      parameters,
+      parameters: tool.parameters,
     })),
   },
 ];
@@ -78,7 +78,6 @@ export const geminiTurns = async (
   url: string,
   key: string,
   request: AiTurnsRequest,
-  parameters: unknown,
 ): Promise<ProviderResult<AiStep>> => {
   const result = await postJson(
     url,
@@ -87,7 +86,7 @@ export const geminiTurns = async (
       systemInstruction: { parts: [{ text: request.system }] },
       contents: request.turns.map(contentOf),
       generationConfig: { maxOutputTokens: request.maxTokens },
-      tools: declarations(request.tools, parameters),
+      tools: declarations(request.tools),
     },
   );
 

@@ -1,8 +1,15 @@
 import type { ProviderResult } from '@/lib/providers/types';
 
+export interface ToolParameters {
+  type: 'object';
+  properties: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
+  required?: readonly string[];
+}
+
 export interface AiTool {
   name: string;
   purpose: string;
+  parameters: ToolParameters;
 }
 
 export interface AiPicture {
