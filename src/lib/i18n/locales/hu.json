@@ -1065,7 +1065,8 @@
     "edit": "Ütemezés szerkesztése",
     "empty": "Még nincs semmi ismétlődő",
     "emptyHint": "Az ütemezés helyetted rögzíti a tételt az esedékesség napján.",
-    "untitled": "Ismétlődő fizetés",
+    "untitled": "Tranzakció",
+    "name": "Név",
     "interval": "Minden",
     "autoPost": "Rögzítse automatikusan",
     "autoPostHint": "Rögzítse a tételt az esedékesség napján, kérdés nélkül.",
@@ -1080,6 +1081,7 @@
       "yearly": "Éves"
     },
     "errors": {
+      "name": "Adj meg egy nevet.",
       "account": "Válaszd ki, melyik számláról megy.",
       "amount": "Az összegnek nullánál nagyobbnak kell lennie."
     },

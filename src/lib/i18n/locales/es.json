@@ -1076,7 +1076,8 @@
     "edit": "Editar programación",
     "empty": "Todavía no hay nada recurrente",
     "emptyHint": "Una programación escribe el movimiento por ti el día que toca.",
-    "untitled": "Pago recurrente",
+    "untitled": "Transacción",
+    "name": "Nombre",
     "interval": "Cada",
     "autoPost": "Registrar automáticamente",
     "autoPostHint": "Escribir el movimiento el día previsto sin preguntar.",
@@ -1091,6 +1092,7 @@
       "yearly": "Anual"
     },
     "errors": {
+      "name": "Escribe un nombre.",
       "account": "Elige la cuenta desde la que se paga.",
       "amount": "El importe debe ser mayor que cero."
     },

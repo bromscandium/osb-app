@@ -1087,7 +1087,8 @@
     "edit": "Edytuj harmonogram",
     "empty": "Nie ma jeszcze nic cyklicznego",
     "emptyHint": "Harmonogram zapisze transakcję za ciebie w dniu, w którym przypada.",
-    "untitled": "Płatność cykliczna",
+    "untitled": "Transakcja",
+    "name": "Nazwa",
     "interval": "Co",
     "autoPost": "Księguj automatycznie",
     "autoPostHint": "Zapisz transakcję w dniu, w którym przypada, bez pytania.",
@@ -1102,6 +1103,7 @@
       "yearly": "Co rok"
     },
     "errors": {
+      "name": "Podaj nazwę.",
       "account": "Wybierz konto, z którego jest płacone.",
       "amount": "Kwota musi być większa od zera."
     },

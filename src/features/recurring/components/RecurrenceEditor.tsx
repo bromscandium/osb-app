@@ -82,6 +82,11 @@ export const RecurrenceEditor = ({
       (option) => option.value === form.accountId,
     );
 
+    if (!form.note.trim()) {
+      setError(t('recurring.errors.name'));
+      return;
+    }
+
     if (!account) {
       setError(t('recurring.errors.account'));
       return;
@@ -109,7 +114,7 @@ export const RecurrenceEditor = ({
         counterAccountId: null,
         categoryId: form.categoryId,
         itemsLine: null,
-        note: form.note || null,
+        note: form.note.trim(),
       },
     });
 
@@ -133,6 +138,14 @@ export const RecurrenceEditor = ({
               value: type,
               label: t(`transactions.type.${type}`),
             }))}
+          />
+
+          <Field
+            label={t('recurring.name')}
+            value={form.note}
+            onChangeText={(note) =>
+              setForm((current) => ({ ...current, note }))
+            }
           />
 
           <Field
@@ -183,14 +196,6 @@ export const RecurrenceEditor = ({
             keyboardType="number-pad"
             onChangeText={(interval) =>
               setForm((current) => ({ ...current, interval }))
-            }
-          />
-
-          <Field
-            label={t('transactions.note')}
-            value={form.note}
-            onChangeText={(note) =>
-              setForm((current) => ({ ...current, note }))
             }
           />
 

@@ -1087,7 +1087,8 @@
     "edit": "Upraviť rozvrh",
     "empty": "Zatiaľ nič opakované",
     "emptyHint": "Rozvrh za vás zapíše transakciu v deň, keď má prísť.",
-    "untitled": "Opakovaná platba",
+    "untitled": "Transakcia",
+    "name": "Názov",
     "interval": "Každých",
     "autoPost": "Zapisovať automaticky",
     "autoPostHint": "Zapísať transakciu v deň splatnosti bez pýtania.",
@@ -1102,6 +1103,7 @@
       "yearly": "Ročne"
     },
     "errors": {
+      "name": "Zadajte názov.",
       "account": "Vyberte účet, z ktorého sa platí.",
       "amount": "Suma musí byť väčšia ako nula."
     },

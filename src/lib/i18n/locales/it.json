@@ -1076,7 +1076,8 @@
     "edit": "Modifica pianificazione",
     "empty": "Ancora nulla di ricorrente",
     "emptyHint": "Una pianificazione scrive il movimento al posto tuo il giorno previsto.",
-    "untitled": "Pagamento ricorrente",
+    "untitled": "Transazione",
+    "name": "Nome",
     "interval": "Ogni",
     "autoPost": "Registra automaticamente",
     "autoPostHint": "Scrivi il movimento il giorno previsto senza chiedere.",
@@ -1091,6 +1092,7 @@
       "yearly": "Annuale"
     },
     "errors": {
+      "name": "Inserisci un nome.",
       "account": "Scegli il conto da cui si paga.",
       "amount": "L’importo deve essere maggiore di zero."
     },

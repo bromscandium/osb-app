@@ -1054,7 +1054,8 @@
     "edit": "编辑计划",
     "empty": "还没有周期项",
     "emptyHint": "计划会在到期那天替你写下这笔交易。",
-    "untitled": "周期付款",
+    "untitled": "交易",
+    "name": "名称",
     "interval": "每",
     "autoPost": "自动入账",
     "autoPostHint": "到期当天不询问，直接写下交易。",
@@ -1069,6 +1070,7 @@
       "yearly": "每年"
     },
     "errors": {
+      "name": "请填写名称。",
       "account": "请选择付款的账户。",
       "amount": "金额必须大于零。"
     },

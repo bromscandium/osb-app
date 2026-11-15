@@ -1054,7 +1054,8 @@
     "edit": "Sửa lịch",
     "empty": "Chưa có gì lặp lại",
     "emptyHint": "Lịch sẽ ghi giao dịch thay bạn vào đúng ngày đến hạn.",
-    "untitled": "Khoản trả định kỳ",
+    "untitled": "Giao dịch",
+    "name": "Tên",
     "interval": "Mỗi",
     "autoPost": "Ghi sổ tự động",
     "autoPostHint": "Ghi giao dịch vào ngày đến hạn mà không hỏi.",
@@ -1069,6 +1070,7 @@
       "yearly": "Hằng năm"
     },
     "errors": {
+      "name": "Hãy nhập tên.",
       "account": "Hãy chọn tài khoản trả khoản này.",
       "amount": "Số tiền phải lớn hơn không."
     },

@@ -1076,7 +1076,8 @@
     "edit": "Editar agendamento",
     "empty": "Ainda não há nada recorrente",
     "emptyHint": "Um agendamento escreve o movimento por si no dia devido.",
-    "untitled": "Pagamento recorrente",
+    "untitled": "Transação",
+    "name": "Nome",
     "interval": "A cada",
     "autoPost": "Registar automaticamente",
     "autoPostHint": "Escrever o movimento no dia devido sem perguntar.",
@@ -1091,6 +1092,7 @@
       "yearly": "Anual"
     },
     "errors": {
+      "name": "Introduza um nome.",
       "account": "Escolha a conta de onde é pago.",
       "amount": "O valor tem de ser maior que zero."
     },

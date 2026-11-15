@@ -1065,7 +1065,8 @@
     "edit": "Schema bewerken",
     "empty": "Nog niets terugkerends",
     "emptyHint": "Een schema schrijft de boeking voor je op de dag dat die valt.",
-    "untitled": "Terugkerende betaling",
+    "untitled": "Transactie",
+    "name": "Naam",
     "interval": "Elke",
     "autoPost": "Automatisch boeken",
     "autoPostHint": "De boeking op de vervaldag schrijven zonder te vragen.",
@@ -1080,6 +1081,7 @@
       "yearly": "Jaarlijks"
     },
     "errors": {
+      "name": "Voer een naam in.",
       "account": "Kies de rekening waarvan wordt betaald.",
       "amount": "Het bedrag moet boven nul liggen."
     },

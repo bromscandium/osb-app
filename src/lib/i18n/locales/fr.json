@@ -1076,7 +1076,8 @@
     "edit": "Modifier la planification",
     "empty": "Rien de récurrent pour l’instant",
     "emptyHint": "Une planification écrit l’opération à votre place le jour prévu.",
-    "untitled": "Paiement récurrent",
+    "untitled": "Transaction",
+    "name": "Nom",
     "interval": "Tous les",
     "autoPost": "Enregistrer automatiquement",
     "autoPostHint": "Écrire l’opération le jour prévu sans demander.",
@@ -1091,6 +1092,7 @@
       "yearly": "Annuelle"
     },
     "errors": {
+      "name": "Saisissez un nom.",
       "account": "Choisissez le compte qui paie.",
       "amount": "Le montant doit dépasser zéro."
     },

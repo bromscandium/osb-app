@@ -1065,7 +1065,8 @@
     "edit": "Programı düzenle",
     "empty": "Henüz yinelenen bir şey yok",
     "emptyHint": "Bir program, vadesi geldiği gün işlemi sizin yerinize yazar.",
-    "untitled": "Yinelenen ödeme",
+    "untitled": "İşlem",
+    "name": "Ad",
     "interval": "Her",
     "autoPost": "Kendiliğinden kaydet",
     "autoPostHint": "İşlemi vade gününde sormadan yaz.",
@@ -1080,6 +1081,7 @@
       "yearly": "Yıllık"
     },
     "errors": {
+      "name": "Bir ad girin.",
       "account": "Ödemenin yapıldığı hesabı seçin.",
       "amount": "Tutar sıfırdan büyük olmalı."
     },

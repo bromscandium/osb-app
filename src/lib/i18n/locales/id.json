@@ -1054,7 +1054,8 @@
     "edit": "Ubah jadwal",
     "empty": "Belum ada yang berulang",
     "emptyHint": "Sebuah jadwal menuliskan transaksinya untuk Anda pada hari jatuh temponya.",
-    "untitled": "Pembayaran berulang",
+    "untitled": "Transaksi",
+    "name": "Nama",
     "interval": "Setiap",
     "autoPost": "Catat otomatis",
     "autoPostHint": "Tuliskan transaksinya pada hari jatuh tempo tanpa bertanya.",
@@ -1069,6 +1070,7 @@
       "yearly": "Tahunan"
     },
     "errors": {
+      "name": "Masukkan nama.",
       "account": "Pilih akun tempat pembayarannya diambil.",
       "amount": "Jumlahnya harus di atas nol."
     },

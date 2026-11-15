@@ -1065,7 +1065,8 @@
     "edit": "Edit schedule",
     "empty": "Nothing recurring yet",
     "emptyHint": "A schedule writes a transaction for you on the day it is due.",
-    "untitled": "Recurring payment",
+    "untitled": "Transaction",
+    "name": "Name",
     "interval": "Every",
     "autoPost": "Post automatically",
     "autoPostHint": "Write the transaction on the due day without asking.",
@@ -1080,6 +1081,7 @@
       "yearly": "Yearly"
     },
     "errors": {
+      "name": "Enter a name.",
       "account": "Choose the account it is paid from.",
       "amount": "The amount must be above zero."
     },

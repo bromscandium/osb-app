@@ -1076,7 +1076,8 @@
     "edit": "Editează programarea",
     "empty": "Încă nimic recurent",
     "emptyHint": "O programare scrie tranzacția în locul tău în ziua scadentă.",
-    "untitled": "Plată recurentă",
+    "untitled": "Tranzacție",
+    "name": "Nume",
     "interval": "La fiecare",
     "autoPost": "Înregistrează automat",
     "autoPostHint": "Scrie tranzacția în ziua scadentă fără să întrebe.",
@@ -1091,6 +1092,7 @@
       "yearly": "Anual"
     },
     "errors": {
+      "name": "Introdu un nume.",
       "account": "Alege contul din care se plătește.",
       "amount": "Suma trebuie să fie peste zero."
     },

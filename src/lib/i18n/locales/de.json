@@ -1065,7 +1065,8 @@
     "edit": "Zeitplan bearbeiten",
     "empty": "Noch nichts Wiederkehrendes",
     "emptyHint": "Ein Zeitplan schreibt die Buchung am Fälligkeitstag für dich.",
-    "untitled": "Wiederkehrende Zahlung",
+    "untitled": "Transaktion",
+    "name": "Name",
     "interval": "Alle",
     "autoPost": "Automatisch buchen",
     "autoPostHint": "Die Buchung am Fälligkeitstag ohne Nachfrage schreiben.",
@@ -1080,6 +1081,7 @@
       "yearly": "Jährlich"
     },
     "errors": {
+      "name": "Gib einen Namen ein.",
       "account": "Wähle das Konto, von dem gezahlt wird.",
       "amount": "Der Betrag muss über null liegen."
     },

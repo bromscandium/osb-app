@@ -1065,7 +1065,8 @@
     "edit": "Redigera schema",
     "empty": "Inget återkommande ännu",
     "emptyHint": "Ett schema bokför transaktionen åt dig den dag den förfaller.",
-    "untitled": "Återkommande betalning",
+    "untitled": "Transaktion",
+    "name": "Namn",
     "interval": "Var",
     "autoPost": "Bokför automatiskt",
     "autoPostHint": "Skriv transaktionen på förfallodagen utan att fråga.",
@@ -1080,6 +1081,7 @@
       "yearly": "Årsvis"
     },
     "errors": {
+      "name": "Ange ett namn.",
       "account": "Välj kontot som betalar.",
       "amount": "Beloppet måste vara över noll."
     },
