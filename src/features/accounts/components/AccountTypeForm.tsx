@@ -66,19 +66,24 @@ export const AccountTypeForm = ({ draft, onSave, onDelete }: Props) => {
         onValueChange={(spendable) => setForm({ ...form, spendable })}
       />
 
-      <Button
-        label={t('common.save')}
-        disabled={form.name.trim().length === 0}
-        onPress={() => onSave(form)}
-      />
-
-      {form.id ? (
-        <Button
-          variant="destructive"
-          label={t('common.delete')}
-          onPress={() => onDelete(form)}
-        />
-      ) : null}
+      <View className="flex-row gap-2">
+        {form.id ? (
+          <View className="flex-1">
+            <Button
+              variant="destructive"
+              label={t('common.delete')}
+              onPress={() => onDelete(form)}
+            />
+          </View>
+        ) : null}
+        <View className="flex-1">
+          <Button
+            label={t('common.save')}
+            disabled={form.name.trim().length === 0}
+            onPress={() => onSave(form)}
+          />
+        </View>
+      </View>
     </View>
   );
 };
