@@ -1,4 +1,5 @@
 import { useMigrations } from 'drizzle-orm/op-sqlite/migrator';
+import { scanPhoneIcons } from '@/lib/phone-icons';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
@@ -96,7 +97,9 @@ export const useAppBootstrap = (): AppBootstrap => {
         ]),
       )
       .then(() => warmFirstPage())
-      .then(() => syncBackgroundTask());
+      .then(() => syncBackgroundTask())
+      .then(() => scanPhoneIcons())
+      .catch(() => undefined);
   }, [success, hydrateAppearance, hydrateFormatting, hydrateNavigation]);
 
   useEffect(() => {

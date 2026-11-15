@@ -1197,6 +1197,8 @@
     "work": "Lavoro",
     "brands": "Marchi",
     "currency": "Valute",
-    "things": "Altro"
+    "things": "Altro",
+    "phone": "Sul telefono",
+    "rescan": "Analizza di nuovo il telefono"
   }
 }

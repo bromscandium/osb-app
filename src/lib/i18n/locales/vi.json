@@ -1169,6 +1169,8 @@
     "work": "Công việc",
     "brands": "Thương hiệu",
     "currency": "Tiền tệ",
-    "things": "Khác"
+    "things": "Khác",
+    "phone": "Trên điện thoại",
+    "rescan": "Quét lại điện thoại"
   }
 }

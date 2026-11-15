@@ -14,7 +14,6 @@ import { newId } from '@/lib/id';
 import {
   iconChoices,
   CATEGORY_ICON_NAMES,
-  type IconName,
 } from '@/components/icons/names';
 import {
   colorForName,
@@ -28,7 +27,7 @@ export interface CategoryFormState {
   description: string;
   kind: CategoryKind;
   parentId: string | null;
-  icon: IconName | null;
+  icon: string | null;
   color: string | null;
 }
 
@@ -44,7 +43,7 @@ const NO_PARENT = '__none__';
 const lookOf = (
   form: CategoryFormState,
   suggested: string,
-): { color: string; icon: IconName } => ({
+): { color: string; icon: string } => ({
   color: isEntityColor(form.color) ? form.color : suggested,
   icon: form.icon ?? CATEGORY_ICON_NAMES[0] ?? 'Shapes',
 });
@@ -118,6 +117,7 @@ export const CategoryForm = ({
           />
 
           <IconField
+            phone
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}
             quiet

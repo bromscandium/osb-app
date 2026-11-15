@@ -1169,6 +1169,8 @@
     "work": "Pekerjaan",
     "brands": "Merek",
     "currency": "Mata uang",
-    "things": "Lainnya"
+    "things": "Lainnya",
+    "phone": "Di ponsel",
+    "rescan": "Pindai ulang ponsel"
   }
 }

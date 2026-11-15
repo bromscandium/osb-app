@@ -49,6 +49,24 @@ class OsbNoticesModule : Module() {
       }
     }
 
+    AsyncFunction("launchable") {
+      val context = appContext.reactContext ?: return@AsyncFunction emptyList<Map<String, String>>()
+      val manager = context.packageManager
+      val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+
+      manager.queryIntentActivities(launcher, 0)
+        .map { it.activityInfo.applicationInfo }
+        .distinctBy { it.packageName }
+        .filter { it.packageName != context.packageName }
+        .map {
+          mapOf(
+            "packageName" to it.packageName,
+            "label" to manager.getApplicationLabel(it).toString(),
+          )
+        }
+        .sortedBy { it["label"]?.lowercase() }
+    }
+
     AsyncFunction("icon") { packageName: String ->
       val context = appContext.reactContext ?: return@AsyncFunction null
       val drawable = runCatching {

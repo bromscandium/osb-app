@@ -1183,6 +1183,8 @@
     "work": "Munka",
     "brands": "Márkák",
     "currency": "Devizák",
-    "things": "Egyéb"
+    "things": "Egyéb",
+    "phone": "A telefonon",
+    "rescan": "Telefon újraolvasása"
   }
 }

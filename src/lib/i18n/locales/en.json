@@ -1183,6 +1183,8 @@
     "work": "Work",
     "brands": "Brands",
     "currency": "Currencies",
-    "things": "Other"
+    "things": "Other",
+    "phone": "On the phone",
+    "rescan": "Scan the phone again"
   }
 }

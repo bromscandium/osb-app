@@ -1169,6 +1169,8 @@
     "work": "仕事",
     "brands": "ブランド",
     "currency": "通貨",
-    "things": "その他"
+    "things": "その他",
+    "phone": "端末内",
+    "rescan": "端末を再スキャン"
   }
 }

@@ -37,7 +37,7 @@ export interface AccountFormState {
   currency: string | null;
   openingBalance: string;
   hidden: boolean;
-  icon: IconName | null;
+  icon: string | null;
   color: string | null;
 }
 
@@ -218,6 +218,7 @@ export const AccountForm = ({
           />
 
           <IconField
+            phone
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}
             quiet

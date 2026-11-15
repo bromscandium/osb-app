@@ -1169,6 +1169,8 @@
     "work": "工作",
     "brands": "品牌",
     "currency": "货币",
-    "things": "其他"
+    "things": "其他",
+    "phone": "手机上",
+    "rescan": "重新扫描手机"
   }
 }

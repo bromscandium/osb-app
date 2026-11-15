@@ -6,6 +6,7 @@ import { ColorField } from '@/components/fields/ColorField';
 import { Field } from '@/components/fields/Field';
 import { IconField } from '@/components/fields/IconField';
 import {
+  asIconName,
   CATEGORY_ICON_NAMES,
   iconChoices,
   type IconName,
@@ -88,7 +89,7 @@ export const TagForm = ({
             value={icon}
             color={color}
             onChange={(value) =>
-              setForm((current) => ({ ...current, icon: value }))
+              setForm((current) => ({ ...current, icon: asIconName(value) }))
             }
           />
 

@@ -29,10 +29,7 @@ export const NoticeHeadings = ({
 
     {labels.map((label) => (
       <View key={label} className={COLUMN} style={SIDE}>
-        <Text
-          variant="caption"
-          className="w-full text-center"
-        >
+        <Text variant="caption" className="w-full text-center">
           {label}
         </Text>
       </View>

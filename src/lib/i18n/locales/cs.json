@@ -1211,6 +1211,8 @@
     "work": "Práce",
     "brands": "Značky",
     "currency": "Měny",
-    "things": "Ostatní"
+    "things": "Ostatní",
+    "phone": "V telefonu",
+    "rescan": "Znovu prohledat telefon"
   }
 }

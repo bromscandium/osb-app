@@ -1183,6 +1183,8 @@
     "work": "İş",
     "brands": "Markalar",
     "currency": "Para birimleri",
-    "things": "Diğer"
+    "things": "Diğer",
+    "phone": "Telefonda",
+    "rescan": "Telefonu yeniden tara"
   }
 }

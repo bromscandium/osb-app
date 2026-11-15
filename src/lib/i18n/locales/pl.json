@@ -1211,6 +1211,8 @@
     "work": "Praca",
     "brands": "Marki",
     "currency": "Waluty",
-    "things": "Inne"
+    "things": "Inne",
+    "phone": "Na telefonie",
+    "rescan": "Przeskanuj telefon ponownie"
   }
 }

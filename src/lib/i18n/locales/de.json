@@ -1183,6 +1183,8 @@
     "work": "Arbeit",
     "brands": "Marken",
     "currency": "Währungen",
-    "things": "Sonstiges"
+    "things": "Sonstiges",
+    "phone": "Auf dem Telefon",
+    "rescan": "Telefon erneut durchsuchen"
   }
 }

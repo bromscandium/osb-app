@@ -1183,6 +1183,8 @@
     "work": "Werk",
     "brands": "Merken",
     "currency": "Valuta",
-    "things": "Overig"
+    "things": "Overig",
+    "phone": "Op de telefoon",
+    "rescan": "Telefoon opnieuw doorzoeken"
   }
 }

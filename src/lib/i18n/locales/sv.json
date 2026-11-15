@@ -1183,6 +1183,8 @@
     "work": "Arbete",
     "brands": "Varumärken",
     "currency": "Valutor",
-    "things": "Övrigt"
+    "things": "Övrigt",
+    "phone": "På telefonen",
+    "rescan": "Sök igenom telefonen igen"
   }
 }

@@ -1197,6 +1197,8 @@
     "work": "Muncă",
     "brands": "Mărci",
     "currency": "Valute",
-    "things": "Altele"
+    "things": "Altele",
+    "phone": "Pe telefon",
+    "rescan": "Scanează din nou telefonul"
   }
 }

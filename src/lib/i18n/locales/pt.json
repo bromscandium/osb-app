@@ -1197,6 +1197,8 @@
     "work": "Trabalho",
     "brands": "Marcas",
     "currency": "Moedas",
-    "things": "Outros"
+    "things": "Outros",
+    "phone": "No telefone",
+    "rescan": "Procurar no telefone de novo"
   }
 }
