@@ -195,15 +195,11 @@ export const readReply = (reply: string): Reply => {
 
 export const toolRules = (): string =>
   [
-    'You may ask for data before answering. To ask, reply with only JSON:',
-    '{"ask": "<name>", ...arguments}',
-    'When you have enough, reply with only JSON: {"answer": "<your answer>"}',
-    'Each reply is one or the other. Every figure you write came from a tool.',
-    'Read each question on its own terms. Take the word you search for from',
-    'the question in front of you. A question that points back — "and of',
-    'those", "that purchase" — keeps the earlier word; a question that names',
-    'nothing to search for wants a tool that needs no word.',
+    'To call a tool, reply with only this JSON: {"ask": "<name>", ...arguments}.',
+    'When you have the figures, reply with only this JSON: {"answer": "<your answer>"}.',
+    'Each reply holds exactly one of the two.',
+    'Take the search word from the question in front of you. When the question points back to an earlier one ("and of those", "that purchase"), keep the earlier word.',
     '',
-    'Names you may ask for:',
-    ...TOOLS.map((tool) => `${tool.name} ${tool.params} — ${tool.purpose}`),
+    'Tools:',
+    ...TOOLS.map((tool) => `${tool.name} ${tool.params}: ${tool.purpose}`),
   ].join('\n');

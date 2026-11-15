@@ -86,7 +86,10 @@ const paced = async (): Promise<void> => {
 };
 
 const ask = async (question: string, history: string = '') => {
-  const system = [answerSystem('en'), toolRules()].join('\n\n');
+  const system = [
+    answerSystem({ language: 'en', today: '2026-11-15', baseCurrency: 'EUR' }),
+    toolRules(),
+  ].join('\n\n');
   const user = history ? [history, '', question].join('\n') : question;
 
   return converse(user, {
@@ -123,7 +126,14 @@ describe.if(key.length > 0)('the assistant against a live model', () => {
     await paced();
 
     const result = await gemini.ask(key, model, {
-      system: [answerSystem('en'), toolRules()].join('\n\n'),
+      system: [
+        answerSystem({
+          language: 'en',
+          today: '2026-11-15',
+          baseCurrency: 'EUR',
+        }),
+        toolRules(),
+      ].join('\n\n'),
       user: 'How much did I spend on pizza?',
       maxTokens: 400,
       tools: TOOLS,
