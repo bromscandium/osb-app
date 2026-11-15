@@ -89,6 +89,12 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
     tint: '#6B7A8F',
   },
   {
+    href: '/ai/setup',
+    labelKey: 'settings.ai',
+    icon: 'Bot',
+    tint: '#8A63D2',
+  },
+  {
     href: '/appearance',
     labelKey: 'settings.appearance',
     icon: 'Palette',
@@ -99,12 +105,6 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
     labelKey: 'settings.language',
     icon: 'Globe',
     tint: '#4FA3D9',
-  },
-  {
-    href: '/ai/setup',
-    labelKey: 'settings.ai',
-    icon: 'Bot',
-    tint: '#8A63D2',
   },
 ];
 

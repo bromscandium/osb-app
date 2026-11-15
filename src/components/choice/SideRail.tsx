@@ -24,7 +24,7 @@ interface Props<T extends string> {
   bottomInset?: number;
 }
 
-export const RAIL_WIDTH = 74;
+export const RAIL_WIDTH = 88;
 
 const SWIPE = 40;
 const BUTTON = 62;
