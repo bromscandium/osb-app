@@ -141,6 +141,7 @@ export const RecurrenceEditor = ({
           />
 
           <Field
+            quiet
             label={t('recurring.name')}
             value={form.note}
             onChangeText={(note) =>
@@ -149,6 +150,7 @@ export const RecurrenceEditor = ({
           />
 
           <Field
+            quiet
             label={t('transactions.amount')}
             value={form.amount}
             keyboardType="decimal-pad"
@@ -159,7 +161,8 @@ export const RecurrenceEditor = ({
 
           <GridPickerField
             label={t('transactions.account')}
-            placeholder={t('transactions.selectAccount')}
+            placeholder={t('transactions.account')}
+            bare
             fallbackIcon="Wallet"
             sections={accountSections}
             value={form.accountId}
@@ -170,7 +173,8 @@ export const RecurrenceEditor = ({
 
           <GridPickerField
             label={t('transactions.category')}
-            placeholder={t('transactions.selectCategory')}
+            placeholder={t('transactions.category')}
+            bare
             fallbackIcon="Shapes"
             sections={categorySections}
             value={form.categoryId}
@@ -191,6 +195,7 @@ export const RecurrenceEditor = ({
           />
 
           <Field
+            quiet
             label={t('recurring.interval')}
             value={form.interval}
             keyboardType="number-pad"

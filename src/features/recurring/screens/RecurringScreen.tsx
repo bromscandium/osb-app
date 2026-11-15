@@ -41,7 +41,7 @@ const emptyDraft = (): RecurrenceDraft => ({
   categoryId: null,
   note: '',
   frequency: 'monthly',
-  interval: '1',
+  interval: '',
   autoPost: true,
   startsOn: defaultStart(),
   remindOn: true,
