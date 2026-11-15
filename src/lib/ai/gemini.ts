@@ -1,6 +1,7 @@
 import { dig, firstTextIn, postJson } from './call';
 import { failed, succeeded } from '@/lib/providers/types';
 import type { AiVendor } from './types';
+import { geminiTurns } from './gemini-turns';
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
@@ -120,6 +121,9 @@ export const gemini: AiVendor = {
       reasonOf(dig(result.value, ['candidates', 0, 'finishReason'])),
     );
   },
+
+  converse: (key, model, request) =>
+    geminiTurns(`${BASE}/${model}:generateContent`, key, request, PARAMETERS),
 
   hear: async (key, model, sound) => {
     const result = await postJson(

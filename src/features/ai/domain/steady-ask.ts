@@ -6,24 +6,24 @@ export const PAUSE_MS = 1500;
 
 const RETRYABLE: readonly ProviderFailure[] = ['unavailable', 'network'];
 
-export interface Answered {
-  result: ProviderResult<string>;
+export interface Answered<T = string> {
+  result: ProviderResult<T>;
   model: string;
   fellBack: boolean;
 }
 
-const retryable = (result: ProviderResult<string>): boolean =>
+const retryable = <T>(result: ProviderResult<T>): boolean =>
   !result.ok && RETRYABLE.includes(result.error.kind);
 
 const pause = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-export const askSteadily = async (
-  ask: (model: string) => Promise<ProviderResult<string>>,
+export const askSteadily = async <T = string>(
+  ask: (model: string) => Promise<ProviderResult<T>>,
   model: string,
   fallback: string | undefined,
   wait: (ms: number) => Promise<void> = pause,
-): Promise<Answered> => {
+): Promise<Answered<T>> => {
   let result = await ask(model);
 
   for (let tried = 1; tried < TRIES && retryable(result); tried += 1) {

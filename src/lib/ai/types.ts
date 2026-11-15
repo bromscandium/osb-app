@@ -34,9 +34,41 @@ export interface AiVendor {
     model: string,
     request: AiRequest,
   ): Promise<ProviderResult<string>>;
+  readonly converse?: (
+    key: string,
+    model: string,
+    request: AiTurnsRequest,
+  ) => Promise<ProviderResult<AiStep>>;
   hear?(
     key: string,
     model: string,
     sound: AiSound,
   ): Promise<ProviderResult<string>>;
+}
+
+export interface AiCall {
+  id: string | null;
+  name: string;
+  args: Readonly<Record<string, unknown>>;
+}
+
+export interface AiToolResult {
+  call: AiCall;
+  text: string;
+}
+
+export type AiTurn =
+  | { role: 'user'; text: string }
+  | { role: 'model'; raw: unknown }
+  | { role: 'tools'; results: readonly AiToolResult[] };
+
+export type AiStep =
+  | { kind: 'text'; text: string }
+  | { kind: 'calls'; calls: readonly AiCall[]; raw: unknown };
+
+export interface AiTurnsRequest {
+  system: string;
+  turns: readonly AiTurn[];
+  maxTokens: number;
+  tools: readonly AiTool[];
 }
