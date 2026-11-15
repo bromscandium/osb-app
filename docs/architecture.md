@@ -153,7 +153,8 @@ Account        id, name, type, currency, openingBalance, creditLimit?,
                hidden, archived, externalRef?
 AccountType    id, name, group (asset | liability | unaccounted)
 Category       id, name, parentId?, icon, color
-Budget         id, categoryId, amount, period, startsOn, rollover
+Budget         id, name?, categoryId?, accountId?, amount, currency, period,
+               startsOn, endsOn?, rollover   (no category = every one)
 Payee          id, name
 Tag            id, name
 Transaction    id, type, amount, currency, fxRate, fee?, feeCurrency?, occurredAt,

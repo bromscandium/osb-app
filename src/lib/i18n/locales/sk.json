@@ -28,7 +28,6 @@
     "now": "Teraz",
     "archive": "Archivovať",
     "notImplemented": "Zatiaľ neurobené",
-    "selectAll": "Vybrať všetko",
     "showAll": "Zobraziť všetko",
     "clear": "Vymazať"
   },
@@ -235,8 +234,6 @@
     "title": "Rozpočty",
     "empty": "Zatiaľ žiadne rozpočty",
     "emptyHint": "Nastavte limit pri kategórii a uvidíte ho tu.",
-    "remaining": "Zostáva {{amount}}",
-    "overspent": "{{amount}} navyše",
     "new": "Nový rozpočet",
     "edit": "Upraviť rozpočet",
     "category": "Kategória",
@@ -987,8 +984,8 @@
     "budgets": {
       "setting": {
         "title": "Ako nastaviť limit",
-        "summary": "Kategória, suma a to, ako často sa všetko začína odznova.",
-        "body": "Rozpočet je limit na jednu kategóriu. Nesie sumu, menu, v ktorej je tá suma, a obdobie — týždenné, mesačné, štvrťročné alebo ročné.\n\n---\n\n## Čo znamená obdobie\n\nObdobie nie je dĺžka času, ktorej začiatok si vyberiete; je to rytmus. Mesačný rozpočet začína znova prvého každého mesiaca, týždenný na začiatku každého týždňa. Čo sa minulo pred zlomom, zostáva pri období, ku ktorému patrilo.\n\n## Presne jedna kategória\n\nLimit počíta kategóriu, na ktorej je nastavený, a nič pod ňou. Rozpočet na Jedlo drží to, čo bolo zapísané priamo pod Jedlo; káva zapísaná pod Káva potrebuje vlastný rozpočet.\n\n## Naviazanie rozpočtu na jeden účet\n\nRozpočet sa dá obmedziť na jediný účet. Ak to nenastavíte, počíta kategóriu bez ohľadu na to, odkiaľ peniaze prišli.\n\n> Limit je miera, nie pravidlo. Po jeho prekročení sa nič nezablokuje; číslo sa jednoducho otočí a dá vám vedieť."
+        "summary": "Názov, suma, kategória a to, ako často sa všetko začína odznova.",
+        "body": "Rozpočet je limit s vlastným názvom. Nesie sumu, menu, v ktorej je tá suma, kategóriu alebo všetky kategórie a obdobie — týždenné, mesačné, štvrťročné alebo ročné.\n\n---\n\n## Čo znamená obdobie\n\nObdobie nie je dĺžka času, ktorej začiatok si vyberiete; je to rytmus. Mesačný rozpočet začína znova prvého každého mesiaca, týždenný na začiatku každého týždňa. Čo sa minulo pred zlomom, zostáva pri období, ku ktorému patrilo.\n\n## Vlastné obdobie\n\nZapnite **Vlastné obdobie** a dajte rozpočtu namiesto toho začiatok a koniec. Neopakuje sa; platí len medzi týmito dvoma dátumami.\n\n## Jedna kategória, alebo všetky\n\nLimit počíta kategóriu, na ktorej je nastavený, a nič pod ňou. Rozpočet na Jedlo drží to, čo bolo zapísané priamo pod Jedlo; káva zapísaná pod Káva potrebuje vlastný rozpočet. **Všetky kategórie** počíta všetky výdavky naraz.\n\n## Naviazanie rozpočtu na jeden účet\n\nRozpočet sa dá obmedziť na jediný účet. Ak ho necháte na **Všetky účty**, počíta kategóriu bez ohľadu na to, odkiaľ peniaze prišli.\n\n> Limit je miera, nie pravidlo. Po jeho prekročení sa nič nezablokuje; číslo sa jednoducho otočí a dá vám vedieť."
       },
       "counting": {
         "title": "Čo sa doň počíta",
@@ -1017,7 +1014,7 @@
       "recurring": {
         "title": "Pravidelné platby",
         "summary": "Čo sa vytvára, kedy a čo na vás čaká.",
-        "body": "Nájomné, predplatné, výplata — peniaze, ktoré sa pohybujú podľa harmonogramu, možno zadať raz a opakovať.\n\n---\n\n## Čo obsahuje opakovanie\n\nKompletnú transakciu — sumu, účet, kategóriu, príjemcu, poznámku — a rytmus: denný, týždenný, mesačný alebo ročný od zvoleného dátumu.\n\n## Kedy sa spúšťa\n\nAplikácia kontroluje stav pri každom spustení a úloha na pozadí prebieha, keď je zatvorená. Vytvorí sa každé spustenie, ktoré nastalo od poslednej kontroly, takže telefón, ktorý bol týždeň vypnutý, sa zosynchronizuje namiesto toho, aby stratil záznamy.\n\n## Pripomienky\n\nKaždá opakovaná platba zadávaná ručne má vlastnú pripomienku: predvolene deň pred splatnosťou o 12:00. V jej editore nastavíte, koľko dní vopred a o koľkej, alebo pripomienku vypnete. Platba, ktorá sa zapisuje automaticky, pripomienku nepotrebuje a nedostane.\n\n## Zastavenie\n\nOpakovanie možno pozastaviť alebo vymazať a ani jedno sa nedotkne transakcií, ktoré už vytvorilo. Teraz sú to bežné riadky.\n\n> Nič sa neodhaduje. Opakovanie vytvorí presne to, čo ste doň napísali, v deň splatnosti a nikdy samo neupraví sumu."
+        "body": "Nájomné, predplatné, výplata — peniaze, ktoré sa pohybujú podľa harmonogramu, možno zadať raz a opakovať.\n\n---\n\n## Čo obsahuje opakovanie\n\nKompletnú transakciu — názov, sumu, menu, účet, kategóriu — a rytmus: denný, týždenný, mesačný alebo ročný.\n\n## Kedy sa spúšťa\n\nAplikácia kontroluje stav pri každom spustení a úloha na pozadí prebieha, keď je zatvorená. Vytvorí sa každé spustenie, ktoré nastalo od poslednej kontroly, takže telefón, ktorý bol týždeň vypnutý, sa zosynchronizuje namiesto toho, aby stratil záznamy.\n\n## Pripomienky\n\nKaždá opakovaná platba, ktorá sa nezapisuje sama, má vlastnú pripomienku: predvolene deň pred splatnosťou o 12:00. V jej editore nastavíte, koľko dní vopred a o koľkej, alebo pripomienku vypnete. Platba, ktorá sa zapisuje automaticky, pripomienku nepotrebuje a nedostane.\n\n## Zastavenie\n\nOpakovanie možno vymazať a nedotkne sa to transakcií, ktoré už vytvorilo. Teraz sú to bežné riadky.\n\n> Nič sa neodhaduje. Opakovanie vytvorí presne to, čo ste doň napísali, v deň splatnosti a nikdy samo neupraví sumu."
       },
       "widget": {
         "title": "Miniaplikácia a tvorca",
@@ -1049,7 +1046,7 @@
       "appearance": {
         "title": "Ako nastaviť vzhľad",
         "summary": "Motív, akcent, sýtosť, povrch a farby, ktoré zostanú čitateľné.",
-        "body": "Všetko o vzhľade nájdete vo **Vzhľad** a každú zmenu vidno na náhľade nad ovládacími prvkami.\n\n---\n\n## Téma\n\nSvetlá, tmavá, alebo podľa telefónu. Všetky tri sú plne nakreslené — tmavá nie je filter nad svetlou.\n\n## Akcent\n\nŠtrnásť farieb alebo vlastný odtieň z kruhu. Akcent určuje tlačidlá, značky a nádych plôch.\n\n## Sýtosť a plochy\n\n- **Sýtosť** — živá, normálna alebo tlmená, podľa toho, ako hlasné majú farby byť.\n- **Plochy** — tónované nasledujú odtieň akcentu, monochromatické držia čiernu a sivú a farbu nechávajú len tam, kde niečo znamená: pri sumách a ovládacích prvkoch.\n\n## Farebné videnie\n\nDeuteranopia, protanopia, tritanopia a achromatopsia nahradia farby príjmu, výdavku a prevodu sadou, ktorá zostane rozlíšiteľná. Achromatopsia z plôch farbu úplne odstráni.\n\n## Veľkosť písma\n\nRiadi sa veľkosťou z nastavení dostupnosti Androidu, alebo sa nastaví tu samostatne.\n\n## Obrazovky, ktoré si necháte\n\nAplikácia začína iba s **Transakcie**. S jedinou obrazovkou nie je žiadny pás kariet a obrazovka sa jednoducho volá Transakcie. V časti **Karty** môžete pridať kalendár, rozpočty, prehľady a opakované platby — najviac päť obrazoviek, v poradí, v akom ich potiahnete. Transakcie zostávajú vždy. Pri dvoch a viacerých sa pás objaví a obrazovka sa volá Prehľad.\n\n> Tu sa usporadúvajú aj prehľady: **Panely prehľadov** určujú, ktoré z nich lišta obsahuje a v akom poradí."
+        "body": "Všetko o vzhľade nájdete vo **Vzhľad** a každú zmenu vidno na náhľade nad ovládacími prvkami.\n\n---\n\n## Téma\n\nSvetlá, tmavá, alebo podľa telefónu. Všetky tri sú plne nakreslené — tmavá nie je filter nad svetlou.\n\n## Akcent\n\nŠtrnásť farieb alebo vlastný odtieň z kruhu. Akcent určuje tlačidlá, značky a nádych plôch.\n\n## Sýtosť a plochy\n\n- **Sýtosť** — živá, normálna alebo tlmená, podľa toho, ako hlasné majú farby byť.\n- **Plochy** — tónované nasledujú odtieň akcentu, monochromatické držia čiernu a sivú a farbu nechávajú len tam, kde niečo znamená: pri sumách a ovládacích prvkoch.\n\n## Farebné videnie\n\nDeuteranopia, protanopia, tritanopia a achromatopsia prefarbia celú obrazovku tak, aby jej farby zostali rozlíšiteľné. Achromatopsia ju zafarbí do šeda.\n\n## Veľkosť písma\n\nRiadi sa veľkosťou z nastavení dostupnosti Androidu, alebo sa nastaví tu samostatne.\n\n## Obrazovky, ktoré si necháte\n\nAplikácia začína iba s **Transakcie**. S jedinou obrazovkou nie je žiadny pás kariet a obrazovka sa jednoducho volá Transakcie. V časti **Karty** môžete pridať kalendár, rozpočty, prehľady a opakované platby — najviac päť obrazoviek, v poradí, v akom ich potiahnete. Transakcie zostávajú vždy. Pri dvoch a viacerých sa pás objaví a obrazovka sa volá Prehľad.\n\n> Tu sa usporadúvajú aj prehľady: **Panely prehľadov** určujú, ktoré z nich lišta obsahuje a v akom poradí."
       },
       "sheets": {
         "title": "Panely a potvrdenia",

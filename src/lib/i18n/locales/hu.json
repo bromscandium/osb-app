@@ -28,7 +28,6 @@
     "now": "Most",
     "archive": "Archiválás",
     "notImplemented": "Még nincs kész",
-    "selectAll": "Összes kijelölése",
     "showAll": "Összes megjelenítése",
     "clear": "Törlés"
   },
@@ -231,8 +230,6 @@
     "title": "Keretek",
     "empty": "Még nincsenek keretek",
     "emptyHint": "Állíts be korlátot egy kategóriára, és itt látni fogod.",
-    "remaining": "Maradt {{amount}}",
-    "overspent": "{{amount}} túllépés",
     "new": "Új keret",
     "edit": "Keret szerkesztése",
     "category": "Kategória",
@@ -967,8 +964,8 @@
     "budgets": {
       "setting": {
         "title": "Keret beállítása",
-        "summary": "Egy kategória, egy összeg, és hogy milyen gyakran indul újra minden.",
-        "body": "A keret egy kategória korlátja. Van összege, pénzneme, amelyben az összeg értendő, és időszaka — heti, havi, negyedéves vagy éves.\n\n---\n\n## Mit jelent az időszak\n\nAz időszak nem olyan időtartam, amelynek kezdetét te választod; ritmus. A havi keret minden hónap elsején újraindul, a heti minden hét elején. Ami a fordulat előtt elment, az ahhoz az időszakhoz tartozik, amelyben volt.\n\n## Pontosan egy kategória\n\nA korlát azt a kategóriát számolja, amelyre beállítottad, és semmit alatta. Egy Étel keret azt tartja, amit közvetlenül az Étel alá írtak; a Kávé alá írt kávéhoz saját keret kell.\n\n## Keret egy számlához kötve\n\nEgy keret egyetlen számlára korlátozható. Ha nincs beállítva, a kategóriát számolja, bárhonnan jött is a pénz.\n\n> A korlát mérce, nem szabály. Túllépéskor semmi sem tiltódik le; a szám egyszerűen átfordul és szól."
+        "summary": "Egy név, egy összeg, egy kategória, és hogy milyen gyakran indul újra minden.",
+        "body": "A keret saját névvel bíró korlát. Van összege, pénzneme, amelyben az összeg értendő, kategóriája vagy az összes kategória, és időszaka — heti, havi, negyedéves vagy éves.\n\n---\n\n## Mit jelent az időszak\n\nAz időszak nem olyan időtartam, amelynek kezdetét te választod; ritmus. A havi keret minden hónap elsején újraindul, a heti minden hét elején. Ami a fordulat előtt elment, az ahhoz az időszakhoz tartozik, amelyben volt.\n\n## Egyéni időszak\n\nKapcsold be az **Egyéni időszak** lehetőséget, és a keret helyette kezdő- és záródátumot kap. Nem ismétlődik; csak a két dátum között él.\n\n## Egy kategória vagy mind\n\nA korlát azt a kategóriát számolja, amelyre beállítottad, és semmit alatta. Egy Étel keret azt tartja, amit közvetlenül az Étel alá írtak; a Kávé alá írt kávéhoz saját keret kell. A **Minden kategória** az összes kiadást egyszerre számolja.\n\n## Keret egy számlához kötve\n\nEgy keret egyetlen számlára korlátozható. Ha **Minden számla** marad, a kategóriát számolja, bárhonnan jött is a pénz.\n\n> A korlát mérce, nem szabály. Túllépéskor semmi sem tiltódik le; a szám egyszerűen átfordul és szól."
       },
       "counting": {
         "title": "Mi számít bele",
@@ -997,7 +994,7 @@
       "recurring": {
         "title": "Ismétlődő kifizetések",
         "summary": "Mi jön létre, mikor, és mi várja Önt.",
-        "body": "Lakbér, előfizetés, fizetés – az ütemezés szerint mozgó pénz egyszer beírható és ismétlődhet.\n\n---\n\n## Mit tartalmaz egy ismétlődés\n\nEgy teljes tranzakciót – összeg, számla, kategória, kedvezményezett, megjegyzés – és egy ritmust: napi, heti, havi vagy éves, az Ön által választott dátumtól kezdve.\n\n## Mikor fut le\n\nAz alkalmazás minden indításkor ellenőrzi, a háttérfolyamat pedig bezárt állapotban is. Minden olyan futás, amely az utolsó ellenőrzés óta esedékessé vált, létrejön, így az egy hétig kikapcsolt telefon pótolja a lemaradást ahelyett, hogy elveszítené a tételeket.\n\n## Emlékeztetők\n\nMinden kézzel rögzített ismétlődő fizetésnek saját emlékeztetője van: alapból egy nappal az esedékesség előtt, 12:00-kor. A szerkesztőjében megadhatja, hány nappal előtte és hánykor, vagy kikapcsolhatja az emlékeztetőt. Az automatikusan rögzülő fizetésnek nincs szüksége emlékeztetőre, és nem is kap.\n\n## Leállítás\n\nAz ismétlődés szüneteltethető vagy törölhető, és egyik sem érinti a már létrehozott tranzakciókat. Azok most már sima sorok.\n\n> Semmi sincs kitalálva. Az ismétlődés pontosan azt hozza létre, amit beleírt, az esedékesség napján, és soha nem módosít önállóan egy összeget."
+        "body": "Lakbér, előfizetés, fizetés – az ütemezés szerint mozgó pénz egyszer beírható és ismétlődhet.\n\n---\n\n## Mit tartalmaz egy ismétlődés\n\nEgy teljes tranzakciót – név, összeg, pénznem, számla, kategória – és egy ritmust: napi, heti, havi vagy éves.\n\n## Mikor fut le\n\nAz alkalmazás minden indításkor ellenőrzi, a háttérfolyamat pedig bezárt állapotban is. Minden olyan futás, amely az utolsó ellenőrzés óta esedékessé vált, létrejön, így az egy hétig kikapcsolt telefon pótolja a lemaradást ahelyett, hogy elveszítené a tételeket.\n\n## Emlékeztetők\n\nMinden olyan ismétlődő fizetésnek, amely nem rögzül magától, saját emlékeztetője van: alapból egy nappal az esedékesség előtt, 12:00-kor. A szerkesztőjében megadhatja, hány nappal előtte és hánykor, vagy kikapcsolhatja az emlékeztetőt. Az automatikusan rögzülő fizetésnek nincs szüksége emlékeztetőre, és nem is kap.\n\n## Leállítás\n\nAz ismétlődés törölhető, és ez nem érinti a már létrehozott tranzakciókat. Azok most már sima sorok.\n\n> Semmi sincs kitalálva. Az ismétlődés pontosan azt hozza létre, amit beleírt, az esedékesség napján, és soha nem módosít önállóan egy összeget."
       },
       "widget": {
         "title": "A widget és a szerkesztő",
@@ -1029,7 +1026,7 @@
       "appearance": {
         "title": "Hogyan állítsd be a kinézetet",
         "summary": "Téma, kiemelés, telítettség, felület és színek, amelyek olvashatók maradnak.",
-        "body": "A kinézettel kapcsolatos minden a **Megjelenés** alatt van, és minden változás látszik a vezérlők feletti előnézeten.\n\n---\n\n## Téma\n\nVilágos, sötét, vagy amit a telefon csinál. Mindhárom teljesen meg van rajzolva — a sötét nem szűrő a világos fölött.\n\n## Kiemelőszín\n\nTizennégy szín, vagy saját árnyalat a színkörről. A kiemelőszín határozza meg a gombokat, a jelöléseket és a felületek tónusát.\n\n## Telítettség és felület\n\n- **Telítettség** — élénk, normál vagy tompa, attól függően, mennyire harsányak a színek.\n- **Felület** — a színezett a kiemelőszín árnyalatát követi, a monokróm feketét és szürkét tart, és csak ott hagy színt, ahol jelent valamit: az összegeknél és a vezérlőknél.\n\n## Színlátás\n\nA deuteranópia, protanópia, tritanópia és akromatópsia a bevétel, kiadás és átvezetés színeit olyan készletre cseréli, amely megkülönböztethető marad. Az akromatópsia a felületekről teljesen elveszi a színt.\n\n## Betűméret\n\nKöveti az Android kisegítő beállításaiban megadott méretet, vagy itt külön állítható.\n\n## A megtartott képernyők\n\nAz alkalmazás egyedül a **Tételek** képernyővel indul. Egyetlen képernyőnél nincs lapsáv, és a képernyő neve egyszerűen Tételek. A **Lapok** alatt hozzáadhatod a naptárt, a kereteket, a jelentéseket és az ismétlődő fizetéseket — legfeljebb öt képernyőt, abban a sorrendben, ahogy behúzod őket. A tranzakciók mindig maradnak. Kettő vagy több esetén megjelenik a sáv, és a képernyő neve Áttekintés lesz.\n\n> A jelentéseket is itt rendezed: a **Jelentéspanelek** dönti el, melyiket tartja a sín, és milyen sorrendben."
+        "body": "A kinézettel kapcsolatos minden a **Megjelenés** alatt van, és minden változás látszik a vezérlők feletti előnézeten.\n\n---\n\n## Téma\n\nVilágos, sötét, vagy amit a telefon csinál. Mindhárom teljesen meg van rajzolva — a sötét nem szűrő a világos fölött.\n\n## Kiemelőszín\n\nTizennégy szín, vagy saját árnyalat a színkörről. A kiemelőszín határozza meg a gombokat, a jelöléseket és a felületek tónusát.\n\n## Telítettség és felület\n\n- **Telítettség** — élénk, normál vagy tompa, attól függően, mennyire harsányak a színek.\n- **Felület** — a színezett a kiemelőszín árnyalatát követi, a monokróm feketét és szürkét tart, és csak ott hagy színt, ahol jelent valamit: az összegeknél és a vezérlőknél.\n\n## Színlátás\n\nA deuteranópia, protanópia, tritanópia és akromatópsia az egész képernyőt átszínezi, hogy a színei megkülönböztethetők maradjanak. Az akromatópsia szürkévé teszi.\n\n## Betűméret\n\nKöveti az Android kisegítő beállításaiban megadott méretet, vagy itt külön állítható.\n\n## A megtartott képernyők\n\nAz alkalmazás egyedül a **Tételek** képernyővel indul. Egyetlen képernyőnél nincs lapsáv, és a képernyő neve egyszerűen Tételek. A **Lapok** alatt hozzáadhatod a naptárt, a kereteket, a jelentéseket és az ismétlődő fizetéseket — legfeljebb öt képernyőt, abban a sorrendben, ahogy behúzod őket. A tranzakciók mindig maradnak. Kettő vagy több esetén megjelenik a sáv, és a képernyő neve Áttekintés lesz.\n\n> A jelentéseket is itt rendezed: a **Jelentéspanelek** dönti el, melyiket tartja a sín, és milyen sorrendben."
       },
       "sheets": {
         "title": "Lapok alulról és megerősítések",

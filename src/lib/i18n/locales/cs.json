@@ -28,7 +28,6 @@
     "now": "Teď",
     "archive": "Archivovat",
     "notImplemented": "Zatím neuděláno",
-    "selectAll": "Vybrat vše",
     "showAll": "Zobrazit vše",
     "clear": "Smazat"
   },
@@ -235,8 +234,6 @@
     "title": "Rozpočty",
     "empty": "Zatím žádné rozpočty",
     "emptyHint": "Nastavte limit u kategorie a uvidíte ho zde.",
-    "remaining": "Zbývá {{amount}}",
-    "overspent": "{{amount}} navíc",
     "new": "Nový rozpočet",
     "edit": "Upravit rozpočet",
     "category": "Kategorie",
@@ -987,8 +984,8 @@
     "budgets": {
       "setting": {
         "title": "Jak nastavit limit",
-        "summary": "Kategorie, částka a to, jak často všechno začíná znovu.",
-        "body": "Rozpočet je limit na jednu kategorii. Nese částku, měnu té částky a období — týdenní, měsíční, čtvrtletní nebo roční.\n\n---\n\n## Co znamená období\n\nObdobí není úsek času, kterému volíte začátek; je to rytmus. Měsíční rozpočet začíná znovu prvního každého měsíce, týdenní na začátku každého týdne. Co se utratilo před přelomem, zůstává s obdobím, kam patřilo.\n\n## Přesně jedna kategorie\n\nLimit počítá kategorii, na které je nastaven, a nic pod ní. Rozpočet na Jídlo drží jen to, co se zapsalo přímo do Jídla; káva zapsaná pod Kávu potřebuje vlastní rozpočet.\n\n## Svázání rozpočtu s jedním účtem\n\nRozpočet lze omezit na jediný účet. Když to nenastavíte, počítá kategorii bez ohledu na to, odkud peníze přišly.\n\n> Limit je měřítko, ne pravidlo. Při překročení se nic neblokuje; číslo se jen otočí a řekne vám to."
+        "summary": "Název, částka, kategorie a to, jak často všechno začíná znovu.",
+        "body": "Rozpočet je limit s vlastním názvem. Nese částku, měnu té částky, kategorii nebo všechny kategorie a období — týdenní, měsíční, čtvrtletní nebo roční.\n\n---\n\n## Co znamená období\n\nObdobí není úsek času, kterému volíte začátek; je to rytmus. Měsíční rozpočet začíná znovu prvního každého měsíce, týdenní na začátku každého týdne. Co se utratilo před přelomem, zůstává s obdobím, kam patřilo.\n\n## Vlastní období\n\nZapněte **Vlastní období** a dejte rozpočtu místo toho začátek a konec. Neopakuje se; platí jen mezi těmito dvěma daty.\n\n## Jedna kategorie, nebo všechny\n\nLimit počítá kategorii, na které je nastaven, a nic pod ní. Rozpočet na Jídlo drží jen to, co se zapsalo přímo do Jídla; káva zapsaná pod Kávu potřebuje vlastní rozpočet. **Všechny kategorie** počítá všechny výdaje najednou.\n\n## Svázání rozpočtu s jedním účtem\n\nRozpočet lze omezit na jediný účet. Když necháte **Všechny účty**, počítá kategorii bez ohledu na to, odkud peníze přišly.\n\n> Limit je měřítko, ne pravidlo. Při překročení se nic neblokuje; číslo se jen otočí a řekne vám to."
       },
       "counting": {
         "title": "Co se do něj počítá",
@@ -1017,7 +1014,7 @@
       "recurring": {
         "title": "Opakované platby",
         "summary": "Co se vytváří, kdy a co na vás čeká.",
-        "body": "Nájem, předplatné, výplata – peníze, které se pohybují podle harmonogramu, lze zapsat jednou a nechat je opakovat.\n\n---\n\n## Co opakovaná platba obsahuje\n\nPlnou transakci – částku, účet, kategorii, příjemce, poznámku – a rytmus: denně, týdně, měsíčně nebo ročně od zvoleného data.\n\n## Kdy se spouští\n\nAplikace provádí kontrolu při každém spuštění a úloha na pozadí kontroluje stav, když je zavřená. Vytvoří se každé spuštění, které od poslední kontroly nastalo, takže telefon vypnutý po dobu jednoho týdne nic neztratí a vše dožene.\n\n## Připomenutí\n\nKaždá opakovaná platba zadávaná ručně má vlastní připomínku: ve výchozím stavu den před splatností ve 12:00. V jejím editoru nastavíte, kolik dní předem a v kolik hodin, nebo připomínku vypnete. Platba, která se zapisuje automaticky, připomínku nepotřebuje a nedostane.\n\n## Zastavení\n\nOpakování lze pozastavit nebo smazat, přičemž ani jedno se nedotkne transakcí, které už byly vytvořeny. Nyní jsou to běžné řádky.\n\n> Nic se neodhaduje. Opakovaná platba vytvoří přesně to, co jste do ní napsali, v den splatnosti a nikdy sama nemění částku."
+        "body": "Nájem, předplatné, výplata – peníze, které se pohybují podle harmonogramu, lze zapsat jednou a nechat je opakovat.\n\n---\n\n## Co opakovaná platba obsahuje\n\nPlnou transakci – název, částku, měnu, účet, kategorii – a rytmus: denně, týdně, měsíčně nebo ročně.\n\n## Kdy se spouští\n\nAplikace provádí kontrolu při každém spuštění a úloha na pozadí kontroluje stav, když je zavřená. Vytvoří se každé spuštění, které od poslední kontroly nastalo, takže telefon vypnutý po dobu jednoho týdne nic neztratí a vše dožene.\n\n## Připomenutí\n\nKaždá opakovaná platba, která se nezapisuje sama, má vlastní připomínku: ve výchozím stavu den před splatností ve 12:00. V jejím editoru nastavíte, kolik dní předem a v kolik hodin, nebo připomínku vypnete. Platba, která se zapisuje automaticky, připomínku nepotřebuje a nedostane.\n\n## Zastavení\n\nOpakování lze smazat, a to se nedotkne transakcí, které už byly vytvořeny. Nyní jsou to běžné řádky.\n\n> Nic se neodhaduje. Opakovaná platba vytvoří přesně to, co jste do ní napsali, v den splatnosti a nikdy sama nemění částku."
       },
       "widget": {
         "title": "Widget a editor",
@@ -1049,7 +1046,7 @@
       "appearance": {
         "title": "Jak nastavit vzhled",
         "summary": "Motiv, akcent, sytost, povrch a barvy, které zůstanou čitelné.",
-        "body": "Všechno o vzhledu žije v sekci **Vzhled** a každá změna je hned vidět v náhledu nad ovládacími prvky.\n\n---\n\n## Motiv\n\nSvětlý, tmavý, nebo podle telefonu. Všechny tři jsou nakreslené celé — tmavý není filtr přes světlý.\n\n## Akcent\n\nČtrnáct barev, nebo vlastní odstín z kruhu. Akcent určuje tlačítka, značky a nádech ploch.\n\n## Sytost a plochy\n\n- **Sytost** — živá, běžná nebo tlumená: jak hlasité barvy jsou.\n- **Plochy** — tónované jdou za odstínem akcentu, monochromatické drží černou a šedou a barvu nechávají jen tam, kde něco znamená: u částek a ovládacích prvků.\n\n## Barevné vidění\n\nDeuteranopie, protanopie, tritanopie a achromatopsie nahradí barvy příjmu, výdaje a převodu sadou, která zůstává rozlišitelná. Achromatopsie odebere barvu i plochám.\n\n## Velikost textu\n\nŘídí se velikostí z nastavení přístupnosti Androidu, nebo se nastaví tady zvlášť.\n\n## Obrazovky, které si necháte\n\nNa začátku má aplikace jen **Transakce**. S jedinou obrazovkou chybí lišta záložek a obrazovka se jmenuje prostě Transakce. V části **Záložky** přidáte kalendář, rozpočty, přehledy a opakované platby — až pět obrazovek, v pořadí, do kterého je přetáhnete. Transakce zůstávají vždy. Se dvěma a více se objeví lišta a obrazovka se jmenuje Přehled.\n\n> Tady se řadí i přehledy: **Panely přehledů** určují, které z nich lišta drží a v jakém pořadí."
+        "body": "Všechno o vzhledu žije v sekci **Vzhled** a každá změna je hned vidět v náhledu nad ovládacími prvky.\n\n---\n\n## Motiv\n\nSvětlý, tmavý, nebo podle telefonu. Všechny tři jsou nakreslené celé — tmavý není filtr přes světlý.\n\n## Akcent\n\nČtrnáct barev, nebo vlastní odstín z kruhu. Akcent určuje tlačítka, značky a nádech ploch.\n\n## Sytost a plochy\n\n- **Sytost** — živá, běžná nebo tlumená: jak hlasité barvy jsou.\n- **Plochy** — tónované jdou za odstínem akcentu, monochromatické drží černou a šedou a barvu nechávají jen tam, kde něco znamená: u částek a ovládacích prvků.\n\n## Barevné vidění\n\nDeuteranopie, protanopie, tritanopie a achromatopsie přebarví celou obrazovku tak, aby její barvy zůstaly rozlišitelné. Achromatopsie ji zbarví do šeda.\n\n## Velikost textu\n\nŘídí se velikostí z nastavení přístupnosti Androidu, nebo se nastaví tady zvlášť.\n\n## Obrazovky, které si necháte\n\nNa začátku má aplikace jen **Transakce**. S jedinou obrazovkou chybí lišta záložek a obrazovka se jmenuje prostě Transakce. V části **Záložky** přidáte kalendář, rozpočty, přehledy a opakované platby — až pět obrazovek, v pořadí, do kterého je přetáhnete. Transakce zůstávají vždy. Se dvěma a více se objeví lišta a obrazovka se jmenuje Přehled.\n\n> Tady se řadí i přehledy: **Panely přehledů** určují, které z nich lišta drží a v jakém pořadí."
       },
       "sheets": {
         "title": "Panely a potvrzení",

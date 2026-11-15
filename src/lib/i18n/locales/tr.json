@@ -28,7 +28,6 @@
     "now": "Şimdi",
     "archive": "Arşivle",
     "notImplemented": "Henüz yapılmadı",
-    "selectAll": "Tümünü seç",
     "showAll": "Tümünü göster",
     "clear": "Temizle"
   },
@@ -231,8 +230,6 @@
     "title": "Bütçeler",
     "empty": "Henüz bütçe yok",
     "emptyHint": "Bir kategoriye sınır koyun, burada görünsün.",
-    "remaining": "{{amount}} kaldı",
-    "overspent": "{{amount}} aşım",
     "new": "Yeni bütçe",
     "edit": "Bütçeyi düzenle",
     "category": "Kategori",
@@ -967,8 +964,8 @@
     "budgets": {
       "setting": {
         "title": "Sınır koymak",
-        "summary": "Bir kategori, bir tutar ve her şeyin ne sıklıkla yeniden başladığı.",
-        "body": "Bütçe tek bir kategoriye konan bir sınırdır. Bir tutar, o tutarın para birimi ve bir dönem taşır — haftalık, aylık, üç aylık ya da yıllık.\n\n---\n\n## Dönem ne demek\n\nDönem, başlangıcını seçtiğin bir süre değil, bir ritimdir. Aylık bütçe her ayın birinde, haftalık bütçe her haftanın başında yeniden başlar. Dönüşten önce harcanan, ait olduğu dönemle geride kalır.\n\n## Tam olarak tek kategori\n\nBir sınır yalnızca konduğu kategoriyi sayar, altındakileri değil. Yiyecek üzerindeki bir bütçe yalnızca doğrudan Yiyecek altına yazılanı tutar; Kahve altına yazılan kahve kendi bütçesini ister.\n\n## Bütçeyi tek hesaba bağlamak\n\nBütçe tek bir hesapla sınırlanabilir. Belirtilmezse, para nereden gelirse gelsin kategoriyi sayar.\n\n> Sınır bir ölçüdür, kural değil. Aşıldığında hiçbir şey engellenmez; rakam sadece döner ve sana söyler."
+        "summary": "Bir ad, bir tutar, bir kategori ve her şeyin ne sıklıkla yeniden başladığı.",
+        "body": "Bütçe, kendi adı olan bir sınırdır. Bir tutar, o tutarın para birimi, bir kategori ya da tümü ve bir dönem taşır — haftalık, aylık, üç aylık ya da yıllık.\n\n---\n\n## Dönem ne demek\n\nDönem, başlangıcını seçtiğin bir süre değil, bir ritimdir. Aylık bütçe her ayın birinde, haftalık bütçe her haftanın başında yeniden başlar. Dönüşten önce harcanan, ait olduğu dönemle geride kalır.\n\n## Özel dönem\n\nBütçeye bunun yerine bir başlangıç ve bir bitiş vermek için **Özel dönem** seçeneğini aç. Tekrarlanmaz; yalnızca bu iki tarih arasında yaşar.\n\n## Tek kategori ya da hepsi\n\nBir sınır yalnızca konduğu kategoriyi sayar, altındakileri değil. Yiyecek üzerindeki bir bütçe yalnızca doğrudan Yiyecek altına yazılanı tutar; Kahve altına yazılan kahve kendi bütçesini ister. **Tüm kategoriler** her gideri bir arada sayar.\n\n## Bütçeyi tek hesaba bağlamak\n\nBütçe tek bir hesapla sınırlanabilir. **Tüm hesaplar** seçili bırakılırsa, para nereden gelirse gelsin kategoriyi sayar.\n\n> Sınır bir ölçüdür, kural değil. Aşıldığında hiçbir şey engellenmez; rakam sadece döner ve sana söyler."
       },
       "counting": {
         "title": "Ona ne sayılır",
@@ -997,7 +994,7 @@
       "recurring": {
         "title": "Düzenli ödemeler",
         "summary": "Nelerin oluşturulduğu, ne zaman ve sizi neyin beklediği.",
-        "body": "Kira, abonelik, maaş — belirli bir takvime göre hareket eden para bir kez yazılabilir ve tekrarlanabilir.\n\n---\n\n## Yinelenen bir işlemin içerikleri\n\nEksiksiz bir işlem — tutar, hesap, kategori, alacaklı, not — ve seçtiğiniz bir tarihten itibaren günlük, haftalık, aylık veya yıllık bir düzen.\n\n## Ne zaman çalışır\n\nUygulama her açılışta kontrol eder ve kapalıyken arka plan görevi kontrol eder. Son kontrolden bu yana vadesi gelen her çalışma oluşturulur, böylece bir hafta boyunca kapalı kalmış bir telefon girişleri kaybetmek yerine arayı kapatır.\n\n## Hatırlatıcılar\n\nEl ile girdiğiniz her tekrarlayan ödemenin kendi hatırlatıcısı vardır: varsayılan olarak vadeden bir gün önce, saat 12:00’de. Düzenleyicisinde kaç gün önce ve saat kaçta olacağını seçebilir ya da hatırlatıcıyı kapatabilirsiniz. Otomatik kaydedilen bir ödemenin hatırlatıcıya ihtiyacı yoktur ve hatırlatıcı almaz.\n\n## Durdurma\n\nYinelenen bir işlem duraklatılabilir veya silinebilir ve bunların hiçbiri önceden oluşturduğu işlemlere dokunmaz. Artık onlar sıradan satırlardır.\n\n> Hiçbir şey tahmin edilmez. Yinelenen bir işlem, içine yazdığınız şeyi tam olarak vadesi geldiği tarihte oluşturur ve asla kendi başına bir tutarı ayarlamaz."
+        "body": "Kira, abonelik, maaş — belirli bir takvime göre hareket eden para bir kez yazılabilir ve tekrarlanabilir.\n\n---\n\n## Yinelenen bir işlemin içerikleri\n\nEksiksiz bir işlem — ad, tutar, para birimi, hesap, kategori — ve günlük, haftalık, aylık veya yıllık bir düzen.\n\n## Ne zaman çalışır\n\nUygulama her açılışta kontrol eder ve kapalıyken arka plan görevi kontrol eder. Son kontrolden bu yana vadesi gelen her çalışma oluşturulur, böylece bir hafta boyunca kapalı kalmış bir telefon girişleri kaybetmek yerine arayı kapatır.\n\n## Hatırlatıcılar\n\nKendiliğinden kaydedilmeyen her tekrarlayan ödemenin kendi hatırlatıcısı vardır: varsayılan olarak vadeden bir gün önce, saat 12:00’de. Düzenleyicisinde kaç gün önce ve saat kaçta olacağını seçebilir ya da hatırlatıcıyı kapatabilirsiniz. Otomatik kaydedilen bir ödemenin hatırlatıcıya ihtiyacı yoktur ve hatırlatıcı almaz.\n\n## Durdurma\n\nYinelenen bir işlem silinebilir ve bu, önceden oluşturduğu işlemlere dokunmaz. Artık onlar sıradan satırlardır.\n\n> Hiçbir şey tahmin edilmez. Yinelenen bir işlem, içine yazdığınız şeyi tam olarak vadesi geldiği tarihte oluşturur ve asla kendi başına bir tutarı ayarlamaz."
       },
       "widget": {
         "title": "Widget ve besteci",
@@ -1029,7 +1026,7 @@
       "appearance": {
         "title": "Görünüm nasıl ayarlanır",
         "summary": "Tema, vurgu, doygunluk, yüzey ve okunur kalan renkler.",
-        "body": "Görünümle ilgili her şey **Görünüm** altında durur ve her değişiklik kontrollerin üstündeki önizlemede görünür.\n\n---\n\n## Tema\n\nAçık, koyu ya da telefon ne yapıyorsa o. Üçü de baştan sona çizilmiştir — koyu, açığın üstüne konmuş bir filtre değildir.\n\n## Vurgu rengi\n\nOn dört renk ya da çarktan kendi tonun. Vurgu rengi düğmeleri, işaretleri ve yüzeylerin tonunu belirler.\n\n## Doygunluk ve yüzey\n\n- **Doygunluk** — canlı, normal ya da sönük; renklerin ne kadar yüksek sesle konuştuğu.\n- **Yüzey** — tonlu olan vurgu rengini izler, tek renkli olan siyah ve griyi korur ve rengi yalnızca bir anlam taşıdığı yerde bırakır: tutarlarda ve kontrollerde.\n\n## Renk görme\n\nDöteranopi, protanopi, tritanopi ve akromatopsi; gelir, gider ve transfer renklerini birbirinden ayırt edilebilen bir takımla değiştirir. Akromatopsi yüzeylerden rengi tamamen kaldırır.\n\n## Yazı boyutu\n\nAndroid erişilebilirlik ayarlarındaki boyutu izler ya da burada ayrıca ayarlanır.\n\n## Tuttuğun ekranlar\n\nUygulama yalnızca **İşlemler** ile başlar. Tek ekran varken sekme şeridi yoktur ve ekranın adı düpedüz İşlemler'dir. **Sekmeler** altında takvim, bütçeler, raporlar ve tekrarlayan ödemeleri ekleyebilirsin — en çok beş ekran, sürükleyip koyduğun sırayla. İşlemler her zaman kalır. İki ya da daha fazla ekranla şerit belirir ve ekranın adı Panel olur.\n\n> Raporlar da burada düzenlenir: **Rapor panelleri**, şeritte hangilerinin ve hangi sırayla duracağına karar verir."
+        "body": "Görünümle ilgili her şey **Görünüm** altında durur ve her değişiklik kontrollerin üstündeki önizlemede görünür.\n\n---\n\n## Tema\n\nAçık, koyu ya da telefon ne yapıyorsa o. Üçü de baştan sona çizilmiştir — koyu, açığın üstüne konmuş bir filtre değildir.\n\n## Vurgu rengi\n\nOn dört renk ya da çarktan kendi tonun. Vurgu rengi düğmeleri, işaretleri ve yüzeylerin tonunu belirler.\n\n## Doygunluk ve yüzey\n\n- **Doygunluk** — canlı, normal ya da sönük; renklerin ne kadar yüksek sesle konuştuğu.\n- **Yüzey** — tonlu olan vurgu rengini izler, tek renkli olan siyah ve griyi korur ve rengi yalnızca bir anlam taşıdığı yerde bırakır: tutarlarda ve kontrollerde.\n\n## Renk görme\n\nDöteranopi, protanopi, tritanopi ve akromatopsi, renkleri ayırt edilebilir kalsın diye tüm ekranı yeniden renklendirir. Akromatopsi onu griye çevirir.\n\n## Yazı boyutu\n\nAndroid erişilebilirlik ayarlarındaki boyutu izler ya da burada ayrıca ayarlanır.\n\n## Tuttuğun ekranlar\n\nUygulama yalnızca **İşlemler** ile başlar. Tek ekran varken sekme şeridi yoktur ve ekranın adı düpedüz İşlemler'dir. **Sekmeler** altında takvim, bütçeler, raporlar ve tekrarlayan ödemeleri ekleyebilirsin — en çok beş ekran, sürükleyip koyduğun sırayla. İşlemler her zaman kalır. İki ya da daha fazla ekranla şerit belirir ve ekranın adı Panel olur.\n\n> Raporlar da burada düzenlenir: **Rapor panelleri**, şeritte hangilerinin ve hangi sırayla duracağına karar verir."
       },
       "sheets": {
         "title": "Sayfalar ve onaylar",

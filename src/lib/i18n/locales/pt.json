@@ -28,7 +28,6 @@
     "now": "Agora",
     "archive": "Arquivar",
     "notImplemented": "Ainda por fazer",
-    "selectAll": "Selecionar tudo",
     "showAll": "Mostrar tudo",
     "clear": "Limpar"
   },
@@ -233,8 +232,6 @@
     "title": "Orçamentos",
     "empty": "Ainda não há orçamentos",
     "emptyHint": "Ponha um limite numa categoria para o ver aqui.",
-    "remaining": "Faltam {{amount}}",
-    "overspent": "{{amount}} a mais",
     "new": "Novo orçamento",
     "edit": "Editar orçamento",
     "category": "Categoria",
@@ -977,8 +974,8 @@
     "budgets": {
       "setting": {
         "title": "Definir um limite",
-        "summary": "Uma categoria, um valor e a frequência com que tudo recomeça.",
-        "body": "Um orçamento é um limite sobre uma categoria. Tem um valor, a moeda desse valor e um período: semanal, mensal, trimestral ou anual.\n\n---\n\n## O que significa um período\n\nO período não é um intervalo a que escolhe um início; é um ritmo. Um orçamento mensal recomeça no dia um de cada mês, um semanal no início de cada semana. O que foi gasto antes da viragem fica com o período a que pertencia.\n\n## Uma categoria, exatamente\n\nUm limite conta a categoria em que está definido, e nada abaixo dela. Um orçamento em Alimentação apanha o que foi escrito na própria Alimentação; o café escrito em Café precisa de um orçamento seu.\n\n## Ligar um orçamento a uma conta\n\nUm orçamento pode limitar-se a uma só conta. Sem isso, conta a categoria venha o dinheiro de onde vier.\n\n> Um limite é uma medida, não uma regra. Nada é bloqueado quando é ultrapassado; o valor simplesmente muda e avisa."
+        "summary": "Um nome, um valor, uma categoria e a frequência com que tudo recomeça.",
+        "body": "Um orçamento é um limite com nome próprio. Tem um valor, a moeda desse valor, uma categoria ou todas, e um período: semanal, mensal, trimestral ou anual.\n\n---\n\n## O que significa um período\n\nO período não é um intervalo a que escolhe um início; é um ritmo. Um orçamento mensal recomeça no dia um de cada mês, um semanal no início de cada semana. O que foi gasto antes da viragem fica com o período a que pertencia.\n\n## Um período personalizado\n\nAtive **Período personalizado** para dar antes ao orçamento um início e um fim. Não se repete; vive apenas entre essas duas datas.\n\n## Uma categoria, ou todas\n\nUm limite conta a categoria em que está definido, e nada abaixo dela. Um orçamento em Alimentação apanha o que foi escrito na própria Alimentação; o café escrito em Café precisa de um orçamento seu. **Todas as categorias** conta todas as despesas de uma vez.\n\n## Ligar um orçamento a uma conta\n\nUm orçamento pode limitar-se a uma só conta. Deixado em **Todas as contas**, conta a categoria venha o dinheiro de onde vier.\n\n> Um limite é uma medida, não uma regra. Nada é bloqueado quando é ultrapassado; o valor simplesmente muda e avisa."
       },
       "counting": {
         "title": "O que conta contra ele",
@@ -1007,7 +1004,7 @@
       "recurring": {
         "title": "Pagamentos recorrentes",
         "summary": "O que é criado, quando e o que o aguarda.",
-        "body": "Aluguel, uma assinatura, um salário — o dinheiro que se movimenta de forma programada pode ser registrado uma vez e se repetir.\n\n---\n\n## O que uma recorrência contém\n\nUma transação completa — valor, conta, categoria, beneficiário, observação — e uma frequência: diária, semanal, mensal ou anual, a partir de uma data escolhida.\n\n## Quando é executada\n\nO aplicativo verifica a cada inicialização, e um processo em segundo plano verifica enquanto ele está fechado. Cada execução que venceu desde a última verificação é criada, portanto, um telefone que ficou desligado por uma semana é atualizado em vez de perder os lançamentos.\n\n## Lembretes\n\nCada pagamento recorrente lançado manualmente tem o seu próprio lembrete: por padrão, um dia antes do vencimento, às 12:00. No editor dele você escolhe quantos dias antes e a que horas, ou desativa o lembrete. Um pagamento lançado automaticamente não precisa de lembrete e não recebe nenhum.\n\n## Como interromper\n\nUma recorrência pode ser pausada ou excluída, e nenhuma das ações afeta as transações que ela já criou. Agora elas são linhas comuns.\n\n> Nada é adivinhado. Uma recorrência cria exatamente o que você escreveu nela, na data de vencimento, e nunca ajusta um valor por conta própria."
+        "body": "Aluguel, uma assinatura, um salário — o dinheiro que se movimenta de forma programada pode ser registrado uma vez e se repetir.\n\n---\n\n## O que uma recorrência contém\n\nUma transação completa — nome, valor, moeda, conta, categoria — e uma frequência: diária, semanal, mensal ou anual.\n\n## Quando é executada\n\nO aplicativo verifica a cada inicialização, e um processo em segundo plano verifica enquanto ele está fechado. Cada execução que venceu desde a última verificação é criada, portanto, um telefone que ficou desligado por uma semana é atualizado em vez de perder os lançamentos.\n\n## Lembretes\n\nCada pagamento recorrente que não se lança sozinho tem o seu próprio lembrete: por padrão, um dia antes do vencimento, às 12:00. No editor dele você escolhe quantos dias antes e a que horas, ou desativa o lembrete. Um pagamento lançado automaticamente não precisa de lembrete e não recebe nenhum.\n\n## Como interromper\n\nUma recorrência pode ser excluída, e isso não afeta as transações que ela já criou. Agora elas são linhas comuns.\n\n> Nada é adivinhado. Uma recorrência cria exatamente o que você escreveu nela, na data de vencimento, e nunca ajusta um valor por conta própria."
       },
       "widget": {
         "title": "O widget e o criador",
@@ -1039,7 +1036,7 @@
       "appearance": {
         "title": "Como acertar o aspeto",
         "summary": "Tema, cor de destaque, saturação, superfície e cores que continuam legíveis.",
-        "body": "Tudo o que diz respeito ao visual está em **Aspeto**, e cada alteração vê-se na pré-visualização acima dos controlos.\n\n---\n\n## Tema\n\nClaro, escuro, ou o que o telemóvel estiver a fazer. Os três são desenhados de raiz: o escuro não é um filtro por cima do claro.\n\n## Destaque\n\nCatorze cores, ou o seu próprio tom tirado da roda. O destaque decide os botões, as marcas e o tom das superfícies.\n\n## Saturação e superfície\n\n- **Saturação** — viva, normal ou suave, conforme a força que quer nas cores.\n- **Superfície** — a tingida segue o tom do destaque; a monocromática fica em preto e cinzento e deixa a cor só onde ela significa algo: valores e controlos.\n\n## Visão das cores\n\nDeuteranopia, protanopia, tritanopia e acromatopsia substituem cada uma as cores de receita, despesa e transferência por um conjunto que continua distinguível. A acromatopsia retira a cor das superfícies por completo.\n\n## Tamanho do texto\n\nSegue o tamanho definido nas definições de acessibilidade do Android, ou é definido aqui à parte.\n\n## Os ecrãs que mantém\n\nA app começa só com **Movimentos**. Com um único ecrã não há faixa de separadores, e o ecrã chama-se simplesmente Movimentos. Em **Separadores** pode juntar o calendário, os orçamentos, os relatórios e os pagamentos recorrentes: até cinco ecrãs, na ordem em que os arrastar. Movimentos fica sempre. Com dois ou mais, a faixa aparece e o ecrã chama-se Painel.\n\n> Os relatórios também se organizam aqui: **Painéis de relatórios** decide quais deles a barra lateral mostra, e por que ordem."
+        "body": "Tudo o que diz respeito ao visual está em **Aspeto**, e cada alteração vê-se na pré-visualização acima dos controlos.\n\n---\n\n## Tema\n\nClaro, escuro, ou o que o telemóvel estiver a fazer. Os três são desenhados de raiz: o escuro não é um filtro por cima do claro.\n\n## Destaque\n\nCatorze cores, ou o seu próprio tom tirado da roda. O destaque decide os botões, as marcas e o tom das superfícies.\n\n## Saturação e superfície\n\n- **Saturação** — viva, normal ou suave, conforme a força que quer nas cores.\n- **Superfície** — a tingida segue o tom do destaque; a monocromática fica em preto e cinzento e deixa a cor só onde ela significa algo: valores e controlos.\n\n## Visão das cores\n\nDeuteranopia, protanopia, tritanopia e acromatopsia recolorem cada uma o ecrã inteiro para que as suas cores continuem distinguíveis. A acromatopsia torna-o cinzento.\n\n## Tamanho do texto\n\nSegue o tamanho definido nas definições de acessibilidade do Android, ou é definido aqui à parte.\n\n## Os ecrãs que mantém\n\nA app começa só com **Movimentos**. Com um único ecrã não há faixa de separadores, e o ecrã chama-se simplesmente Movimentos. Em **Separadores** pode juntar o calendário, os orçamentos, os relatórios e os pagamentos recorrentes: até cinco ecrãs, na ordem em que os arrastar. Movimentos fica sempre. Com dois ou mais, a faixa aparece e o ecrã chama-se Painel.\n\n> Os relatórios também se organizam aqui: **Painéis de relatórios** decide quais deles a barra lateral mostra, e por que ordem."
       },
       "sheets": {
         "title": "Painéis e confirmações",

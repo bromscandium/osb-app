@@ -28,7 +28,6 @@
     "now": "Nu",
     "archive": "Arkivera",
     "notImplemented": "Inte byggt ännu",
-    "selectAll": "Markera alla",
     "showAll": "Visa alla",
     "clear": "Rensa"
   },
@@ -231,8 +230,6 @@
     "title": "Budgetar",
     "empty": "Inga budgetar ännu",
     "emptyHint": "Sätt en gräns på en kategori så syns den här.",
-    "remaining": "{{amount}} kvar",
-    "overspent": "{{amount}} över",
     "new": "Ny budget",
     "edit": "Redigera budget",
     "category": "Kategori",
@@ -967,8 +964,8 @@
     "budgets": {
       "setting": {
         "title": "Sätta en gräns",
-        "summary": "En kategori, ett belopp och hur ofta allt börjar om.",
-        "body": "En budget är en gräns för en kategori. Den har ett belopp, valutan för det beloppet och en period — vecka, månad, kvartal eller år.\n\n---\n\n## Vad en period betyder\n\nPerioden är ingen tidslängd du väljer en start för; den är en rytm. En månadsbudget börjar om den första varje månad, en veckobudget i början av varje vecka. Det som spenderades före skiftet stannar kvar hos perioden det hörde till.\n\n## Exakt en kategori\n\nEn gräns räknar kategorin den är satt på, och inget under den. En budget på Mat rymmer det som skrivits under Mat själv; kaffet under Kaffe behöver en egen budget.\n\n## Knyta en budget till ett konto\n\nEn budget kan begränsas till ett enda konto. Lämnas det tomt räknar den kategorin oavsett varifrån pengarna kom.\n\n> En gräns är ett mått, inte en regel. Inget blockeras när den passeras; siffran slår bara om och säger till."
+        "summary": "Ett namn, ett belopp, en kategori och hur ofta allt börjar om.",
+        "body": "En budget är en gräns med ett eget namn. Den har ett belopp, valutan för det beloppet, en kategori eller alla, och en period — vecka, månad, kvartal eller år.\n\n---\n\n## Vad en period betyder\n\nPerioden är ingen tidslängd du väljer en start för; den är en rytm. En månadsbudget börjar om den första varje månad, en veckobudget i början av varje vecka. Det som spenderades före skiftet stannar kvar hos perioden det hörde till.\n\n## En egen period\n\nSlå på **Egen period** för att i stället ge en budget en start och ett slut. Den upprepas inte; den gäller bara mellan de två datumen.\n\n## En kategori, eller alla\n\nEn gräns räknar kategorin den är satt på, och inget under den. En budget på Mat rymmer det som skrivits under Mat själv; kaffet under Kaffe behöver en egen budget. **Alla kategorier** räknar varje utgift på en gång.\n\n## Knyta en budget till ett konto\n\nEn budget kan begränsas till ett enda konto. Lämnas den på **Alla konton** räknar den kategorin oavsett varifrån pengarna kom.\n\n> En gräns är ett mått, inte en regel. Inget blockeras när den passeras; siffran slår bara om och säger till."
       },
       "counting": {
         "title": "Vad som räknas mot den",
@@ -997,7 +994,7 @@
       "recurring": {
         "title": "Återkommande betalningar",
         "summary": "Vad som skapas, när och vad som väntar på dig.",
-        "body": "Hyra, en prenumeration, en lön — pengar som rör sig enligt ett schema kan skrivas in en gång och upprepas.\n\n---\n\n## Vad en upprepning innehåller\n\nEn fullständig transaktion — belopp, konto, kategori, betalningsmottagare, anteckning — och en rytm: dagligen, veckovis, månadsvis eller årligen, från ett datum du väljer.\n\n## När den körs\n\nAppen kontrollerar vid varje start, och ett bakgrundsjobb körs medan den är stängd. Varje körning som har förfallit sedan den senaste kontrollen skapas, så att en telefon som har varit avstängd i en vecka hinner ikapp i stället för att förlora posterna.\n\n## Påminnelser\n\nVarje återkommande betalning du bokför manuellt har en egen påminnelse: som standard dagen före förfallodagen, kl. 12:00. I dess redigerare väljer du hur många dagar i förväg och vilken tid, eller stänger av påminnelsen. En betalning som bokförs automatiskt behöver ingen påminnelse och får ingen.\n\n## Att stoppa en\n\nEn upprepning kan pausas eller raderas, och ingen av dem berör de transaktioner den redan har skapat. De är vanliga rader nu.\n\n> Ingenting gissas. En upprepning skapar exakt det du skrev in i den, på det datum den förfaller, och justerar aldrig ett belopp på egen hand."
+        "body": "Hyra, en prenumeration, en lön — pengar som rör sig enligt ett schema kan skrivas in en gång och upprepas.\n\n---\n\n## Vad en upprepning innehåller\n\nEn fullständig transaktion — namn, belopp, valuta, konto, kategori — och en rytm: dagligen, veckovis, månadsvis eller årligen.\n\n## När den körs\n\nAppen kontrollerar vid varje start, och ett bakgrundsjobb körs medan den är stängd. Varje körning som har förfallit sedan den senaste kontrollen skapas, så att en telefon som har varit avstängd i en vecka hinner ikapp i stället för att förlora posterna.\n\n## Påminnelser\n\nVarje återkommande betalning som inte bokförs av sig själv har en egen påminnelse: som standard dagen före förfallodagen, kl. 12:00. I dess redigerare väljer du hur många dagar i förväg och vilken tid, eller stänger av påminnelsen. En betalning som bokförs automatiskt behöver ingen påminnelse och får ingen.\n\n## Att stoppa en\n\nEn upprepning kan raderas, och det berör inte de transaktioner den redan har skapat. De är vanliga rader nu.\n\n> Ingenting gissas. En upprepning skapar exakt det du skrev in i den, på det datum den förfaller, och justerar aldrig ett belopp på egen hand."
       },
       "widget": {
         "title": "Widgeen och kompositören",
@@ -1029,7 +1026,7 @@
       "appearance": {
         "title": "Så ställer du in utseendet",
         "summary": "Tema, accent, mättnad, yta och färger som förblir läsbara.",
-        "body": "Allt om utseendet finns under **Utseende**, och varje ändring syns i förhandsvisningen ovanför reglagen.\n\n---\n\n## Tema\n\nLjust, mörkt eller det telefonen gör. Alla tre är fullt utritade — mörkt är inget filter över ljust.\n\n## Accent\n\nFjorton färger, eller din egen nyans från hjulet. Accenten bestämmer knapparna, markeringarna och ytornas ton.\n\n## Mättnad och ytor\n\n- **Mättnad** — livlig, normal eller dämpad, för hur högljudda färgerna är.\n- **Ytor** — tonad följer accentnyansen, monokrom håller sig till svart och grått och lämnar färg bara där den betyder något: belopp och reglage.\n\n## Färgseende\n\nDeuteranopi, protanopi, tritanopi och akromatopsi byter var och en ut färgerna för inkomst, utgift och överföring mot en uppsättning som går att skilja åt. Akromatopsi tar bort färgen från ytorna helt.\n\n## Textstorlek\n\nFöljer storleken i Androids tillgänglighetsinställningar, eller ställs in här för sig.\n\n## Skärmarna du behåller\n\nAppen börjar med bara **Transaktioner**. Med en enda skärm finns ingen flikremsa, och skärmen heter helt enkelt Transaktioner. Under **Flikar** kan du lägga till kalendern, budgetar, rapporter och återkommande betalningar — upp till fem skärmar, i den ordning du drar dem. Transaktioner stannar alltid. Med två eller fler syns remsan och skärmen heter Översikt.\n\n> Rapporterna ordnas också här: **Rapportpaneler** bestämmer vilka av dem listen håller, och i vilken ordning."
+        "body": "Allt om utseendet finns under **Utseende**, och varje ändring syns i förhandsvisningen ovanför reglagen.\n\n---\n\n## Tema\n\nLjust, mörkt eller det telefonen gör. Alla tre är fullt utritade — mörkt är inget filter över ljust.\n\n## Accent\n\nFjorton färger, eller din egen nyans från hjulet. Accenten bestämmer knapparna, markeringarna och ytornas ton.\n\n## Mättnad och ytor\n\n- **Mättnad** — livlig, normal eller dämpad, för hur högljudda färgerna är.\n- **Ytor** — tonad följer accentnyansen, monokrom håller sig till svart och grått och lämnar färg bara där den betyder något: belopp och reglage.\n\n## Färgseende\n\nDeuteranopi, protanopi, tritanopi och akromatopsi färgar var och en om hela skärmen så att dess färger går att skilja åt. Akromatopsi gör den grå.\n\n## Textstorlek\n\nFöljer storleken i Androids tillgänglighetsinställningar, eller ställs in här för sig.\n\n## Skärmarna du behåller\n\nAppen börjar med bara **Transaktioner**. Med en enda skärm finns ingen flikremsa, och skärmen heter helt enkelt Transaktioner. Under **Flikar** kan du lägga till kalendern, budgetar, rapporter och återkommande betalningar — upp till fem skärmar, i den ordning du drar dem. Transaktioner stannar alltid. Med två eller fler syns remsan och skärmen heter Översikt.\n\n> Rapporterna ordnas också här: **Rapportpaneler** bestämmer vilka av dem listen håller, och i vilken ordning."
       },
       "sheets": {
         "title": "Ark och bekräftelser",

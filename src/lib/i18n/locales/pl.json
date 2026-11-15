@@ -28,7 +28,6 @@
     "now": "Teraz",
     "archive": "Archiwizuj",
     "notImplemented": "Jeszcze niezrobione",
-    "selectAll": "Zaznacz wszystko",
     "showAll": "Pokaż wszystko",
     "clear": "Wyczyść"
   },
@@ -235,8 +234,6 @@
     "title": "Budżety",
     "empty": "Nie ma jeszcze budżetów",
     "emptyHint": "Ustaw limit na kategorii, żeby zobaczyć go tutaj.",
-    "remaining": "Zostało {{amount}}",
-    "overspent": "{{amount}} ponad",
     "new": "Nowy budżet",
     "edit": "Edytuj budżet",
     "category": "Kategoria",
@@ -987,8 +984,8 @@
     "budgets": {
       "setting": {
         "title": "Jak ustawić limit",
-        "summary": "Kategoria, kwota i to, jak często wszystko zaczyna się od nowa.",
-        "body": "Budżet to limit na jedną kategorię. Ma kwotę, walutę tej kwoty i okres — tydzień, miesiąc, kwartał albo rok.\n\n---\n\n## Co znaczy okres\n\nOkres to nie odcinek czasu, któremu wybierasz początek; to rytm. Budżet miesięczny zaczyna się od nowa pierwszego dnia każdego miesiąca, tygodniowy na początku każdego tygodnia. To, co wydano przed zmianą, zostaje z okresem, do którego należało.\n\n## Dokładnie jedna kategoria\n\nLimit liczy kategorię, na której go ustawiono, i nic pod nią. Budżet na Jedzenie obejmuje to, co wpisano bezpośrednio w Jedzenie; kawa wpisana w Kawę potrzebuje własnego budżetu.\n\n## Przypięcie budżetu do jednego konta\n\nBudżet można ograniczyć do jednego konta. Bez tego liczy kategorię niezależnie od tego, skąd przyszły pieniądze.\n\n> Limit to miara, a nie zakaz. Nic nie jest blokowane, gdy zostanie przekroczony; liczba po prostu się odwraca i ci o tym mówi."
+        "summary": "Nazwa, kwota, kategoria i to, jak często wszystko zaczyna się od nowa.",
+        "body": "Budżet to limit z własną nazwą. Ma kwotę, walutę tej kwoty, kategorię albo wszystkie kategorie i okres — tydzień, miesiąc, kwartał albo rok.\n\n---\n\n## Co znaczy okres\n\nOkres to nie odcinek czasu, któremu wybierasz początek; to rytm. Budżet miesięczny zaczyna się od nowa pierwszego dnia każdego miesiąca, tygodniowy na początku każdego tygodnia. To, co wydano przed zmianą, zostaje z okresem, do którego należało.\n\n## Własny okres\n\nWłącz **Własny okres**, by zamiast tego nadać budżetowi początek i koniec. Nie powtarza się; istnieje tylko między tymi dwiema datami.\n\n## Jedna kategoria albo wszystkie\n\nLimit liczy kategorię, na której go ustawiono, i nic pod nią. Budżet na Jedzenie obejmuje to, co wpisano bezpośrednio w Jedzenie; kawa wpisana w Kawę potrzebuje własnego budżetu. **Wszystkie kategorie** liczy wszystkie wydatki naraz.\n\n## Przypięcie budżetu do jednego konta\n\nBudżet można ograniczyć do jednego konta. Pozostawiony na **Wszystkie konta** liczy kategorię niezależnie od tego, skąd przyszły pieniądze.\n\n> Limit to miara, a nie zakaz. Nic nie jest blokowane, gdy zostanie przekroczony; liczba po prostu się odwraca i ci o tym mówi."
       },
       "counting": {
         "title": "Co się na niego składa",
@@ -1017,7 +1014,7 @@
       "recurring": {
         "title": "Płatności cykliczne",
         "summary": "Co jest tworzone, kiedy i co na Ciebie czeka.",
-        "body": "Czynsz, subskrypcja, wypłata — pieniądze, które krążą zgodnie z harmonogramem, można zapisać raz i powtarzać.\n\n---\n\n## Co zawiera płatność cykliczna\n\nTransakcję w całości — kwotę, konto, kategorię, odbiorcę, notatkę — oraz rytm: codzienny, tygodniowy, miesięczny lub roczny, od wybranej przez Ciebie daty.\n\n## Kiedy się uruchamia\n\nAplikacja sprawdza to przy każdym uruchomieniu, a zadanie w tle sprawdza, gdy jest zamknięta. Każde uruchomienie, które stało się należne od ostatniego sprawdzenia, jest tworzone, więc telefon, który był wyłączony przez tydzień, nadrobi zaległości zamiast tracić wpisy.\n\n## Przypomnienia\n\nKażda cykliczna płatność dodawana ręcznie ma własne przypomnienie: domyślnie dzień przed terminem, o 12:00. W jej edytorze ustawisz, ile dni wcześniej i o której, albo wyłączysz przypomnienie. Płatność zapisywana automatycznie nie potrzebuje przypomnienia i go nie dostaje.\n\n## Zatrzymanie\n\nCykliczność można wstrzymać lub usunąć, a żadne z tych działań nie dotyka transakcji, które zostały już utworzone. Są teraz zwykłymi wierszami.\n\n> Nic nie jest zgadywane. Płatność cykliczna tworzy dokładnie to, co w niej zapisano, w dniu, w którym jest należna, i nigdy sama nie koryguje kwoty."
+        "body": "Czynsz, subskrypcja, wypłata — pieniądze, które krążą zgodnie z harmonogramem, można zapisać raz i powtarzać.\n\n---\n\n## Co zawiera płatność cykliczna\n\nTransakcję w całości — nazwę, kwotę, walutę, konto, kategorię — oraz rytm: codzienny, tygodniowy, miesięczny lub roczny.\n\n## Kiedy się uruchamia\n\nAplikacja sprawdza to przy każdym uruchomieniu, a zadanie w tle sprawdza, gdy jest zamknięta. Każde uruchomienie, które stało się należne od ostatniego sprawdzenia, jest tworzone, więc telefon, który był wyłączony przez tydzień, nadrobi zaległości zamiast tracić wpisy.\n\n## Przypomnienia\n\nKażda cykliczna płatność, która nie zapisuje się sama, ma własne przypomnienie: domyślnie dzień przed terminem, o 12:00. W jej edytorze ustawisz, ile dni wcześniej i o której, albo wyłączysz przypomnienie. Płatność zapisywana automatycznie nie potrzebuje przypomnienia i go nie dostaje.\n\n## Zatrzymanie\n\nCykliczność można usunąć, a to nie dotyka transakcji, które zostały już utworzone. Są teraz zwykłymi wierszami.\n\n> Nic nie jest zgadywane. Płatność cykliczna tworzy dokładnie to, co w niej zapisano, w dniu, w którym jest należna, i nigdy sama nie koryguje kwoty."
       },
       "widget": {
         "title": "Widżet i edytor",
@@ -1049,7 +1046,7 @@
       "appearance": {
         "title": "Jak ustawić wygląd",
         "summary": "Motyw, akcent, nasycenie, powierzchnia i kolory, które pozostają czytelne.",
-        "body": "Wszystko, co dotyczy wyglądu, mieszka w **Wygląd**, a każda zmiana od razu widać na podglądzie nad ustawieniami.\n\n---\n\n## Motyw\n\nJasny, ciemny albo taki jak w telefonie. Wszystkie trzy są narysowane w pełni — ciemny nie jest filtrem nałożonym na jasny.\n\n## Akcent\n\nCzternaście kolorów albo własny odcień z koła. Akcent decyduje o przyciskach, znacznikach i odcieniu powierzchni.\n\n## Nasycenie i powierzchnia\n\n- **Nasycenie** — żywe, zwykłe albo stonowane: jak głośne są kolory.\n- **Powierzchnia** — barwiona idzie za odcieniem akcentu, monochromatyczna zostawia czerń i szarość, a kolor tylko tam, gdzie coś znaczy: przy kwotach i kontrolkach.\n\n## Widzenie barw\n\nDeuteranopia, protanopia, tritanopia i achromatopsja zastępują kolory przychodu, wydatku i przelewu zestawem, który da się odróżnić. Achromatopsja usuwa kolor także z powierzchni.\n\n## Rozmiar tekstu\n\nPodąża za rozmiarem z ustawień dostępności Androida albo ustawia się go tutaj osobno.\n\n## Ekrany, które trzymasz\n\nNa początku aplikacja ma tylko **Transakcje**. Przy jednym ekranie nie ma paska kart, a ekran nazywa się po prostu Transakcje. W **Karty** możesz dodać kalendarz, budżety, raporty i płatności cykliczne — do pięciu ekranów, w kolejności, w jakiej je przeciągniesz. Transakcje zostają zawsze. Przy dwóch lub więcej pojawia się pasek, a ekran nazywa się Pulpit.\n\n> Tutaj układa się też raporty: **Panele raportów** decydują, które z nich stoją na pasku bocznym i w jakiej kolejności."
+        "body": "Wszystko, co dotyczy wyglądu, mieszka w **Wygląd**, a każda zmiana od razu widać na podglądzie nad ustawieniami.\n\n---\n\n## Motyw\n\nJasny, ciemny albo taki jak w telefonie. Wszystkie trzy są narysowane w pełni — ciemny nie jest filtrem nałożonym na jasny.\n\n## Akcent\n\nCzternaście kolorów albo własny odcień z koła. Akcent decyduje o przyciskach, znacznikach i odcieniu powierzchni.\n\n## Nasycenie i powierzchnia\n\n- **Nasycenie** — żywe, zwykłe albo stonowane: jak głośne są kolory.\n- **Powierzchnia** — barwiona idzie za odcieniem akcentu, monochromatyczna zostawia czerń i szarość, a kolor tylko tam, gdzie coś znaczy: przy kwotach i kontrolkach.\n\n## Widzenie barw\n\nDeuteranopia, protanopia, tritanopia i achromatopsja przekolorowują cały ekran tak, by jego kolory dało się odróżnić. Achromatopsja barwi go na szaro.\n\n## Rozmiar tekstu\n\nPodąża za rozmiarem z ustawień dostępności Androida albo ustawia się go tutaj osobno.\n\n## Ekrany, które trzymasz\n\nNa początku aplikacja ma tylko **Transakcje**. Przy jednym ekranie nie ma paska kart, a ekran nazywa się po prostu Transakcje. W **Karty** możesz dodać kalendarz, budżety, raporty i płatności cykliczne — do pięciu ekranów, w kolejności, w jakiej je przeciągniesz. Transakcje zostają zawsze. Przy dwóch lub więcej pojawia się pasek, a ekran nazywa się Pulpit.\n\n> Tutaj układa się też raporty: **Panele raportów** decydują, które z nich stoją na pasku bocznym i w jakiej kolejności."
       },
       "sheets": {
         "title": "Arkusze i potwierdzenia",

@@ -28,7 +28,6 @@
     "now": "Bây giờ",
     "archive": "Lưu trữ",
     "notImplemented": "Chưa làm",
-    "selectAll": "Chọn tất cả",
     "showAll": "Hiện tất cả",
     "clear": "Xoá"
   },
@@ -229,8 +228,6 @@
     "title": "Ngân sách",
     "empty": "Chưa có ngân sách nào",
     "emptyHint": "Đặt hạn mức cho một hạng mục để thấy nó ở đây.",
-    "remaining": "Còn {{amount}}",
-    "overspent": "Vượt {{amount}}",
     "new": "Ngân sách mới",
     "edit": "Sửa ngân sách",
     "category": "Hạng mục",
@@ -957,8 +954,8 @@
     "budgets": {
       "setting": {
         "title": "Đặt một hạn mức",
-        "summary": "Một danh mục, một số tiền, và mọi thứ bắt đầu lại bao lâu một lần.",
-        "body": "Ngân sách là một giới hạn cho một danh mục. Nó mang một số tiền, tiền tệ của số tiền đó, và một kỳ — hằng tuần, hằng tháng, hằng quý hoặc hằng năm.\n\n---\n\n## Kỳ nghĩa là gì\n\nKỳ không phải một khoảng thời gian bạn chọn điểm bắt đầu; nó là một nhịp. Ngân sách hằng tháng bắt đầu lại vào ngày đầu mỗi tháng, hằng tuần thì vào đầu mỗi tuần. Những gì đã tiêu trước lúc chuyển kỳ ở lại với kỳ của nó.\n\n## Đúng một danh mục\n\nGiới hạn tính danh mục mà nó được đặt vào, và không tính gì bên dưới. Ngân sách cho Ăn uống chỉ giữ những gì ghi trực tiếp vào Ăn uống; cà phê ghi vào Cà phê cần ngân sách riêng.\n\n## Gắn ngân sách với một tài khoản\n\nNgân sách có thể giới hạn trong một tài khoản. Nếu không đặt, nó tính danh mục bất kể tiền đến từ đâu.\n\n> Giới hạn là thước đo, không phải luật. Không gì bị chặn khi vượt qua; con số chỉ đổi màu và báo cho bạn."
+        "summary": "Một cái tên, một số tiền, một danh mục, và mọi thứ bắt đầu lại bao lâu một lần.",
+        "body": "Ngân sách là một giới hạn có tên riêng. Nó mang một số tiền, tiền tệ của số tiền đó, một danh mục hoặc tất cả, và một kỳ — hằng tuần, hằng tháng, hằng quý hoặc hằng năm.\n\n---\n\n## Kỳ nghĩa là gì\n\nKỳ không phải một khoảng thời gian bạn chọn điểm bắt đầu; nó là một nhịp. Ngân sách hằng tháng bắt đầu lại vào ngày đầu mỗi tháng, hằng tuần thì vào đầu mỗi tuần. Những gì đã tiêu trước lúc chuyển kỳ ở lại với kỳ của nó.\n\n## Khoảng thời gian tùy chọn\n\nBật **Khoảng thời gian tùy chọn** để thay vào đó đặt cho ngân sách một ngày bắt đầu và một ngày kết thúc. Nó không lặp lại; nó chỉ tồn tại giữa hai ngày đó.\n\n## Một danh mục, hoặc tất cả\n\nGiới hạn tính danh mục mà nó được đặt vào, và không tính gì bên dưới. Ngân sách cho Ăn uống chỉ giữ những gì ghi trực tiếp vào Ăn uống; cà phê ghi vào Cà phê cần ngân sách riêng. **Tất cả danh mục** tính mọi khoản chi cùng lúc.\n\n## Gắn ngân sách với một tài khoản\n\nNgân sách có thể giới hạn trong một tài khoản. Nếu để ở **Mọi tài khoản**, nó tính danh mục bất kể tiền đến từ đâu.\n\n> Giới hạn là thước đo, không phải luật. Không gì bị chặn khi vượt qua; con số chỉ đổi màu và báo cho bạn."
       },
       "counting": {
         "title": "Những gì bị trừ vào nó",
@@ -987,7 +984,7 @@
       "recurring": {
         "title": "Khoản thanh toán định kỳ",
         "summary": "Những gì được tạo, khi nào và những gì đang chờ bạn.",
-        "body": "Tiền thuê nhà, tiền thuê bao, tiền lương — tiền di chuyển theo lịch trình có thể được nhập một lần và lặp lại.\n\n---\n\n## Khoản định kỳ gồm những gì\n\nMột giao dịch hoàn chỉnh — số tiền, tài khoản, danh mục, người nhận, ghi chú — và lịch trình: hàng ngày, hàng tuần, hàng tháng hoặc hàng năm, bắt đầu từ ngày bạn chọn.\n\n## Khi nào giao dịch chạy\n\nỨng dụng kiểm tra mỗi khi khởi động và một tiến trình nền kiểm tra khi ứng dụng đóng. Mọi lượt chạy đến hạn kể từ lần kiểm tra trước đều được tạo, do đó điện thoại tắt nguồn trong một tuần vẫn cập nhật lại thay vì mất các mục nhập.\n\n## Nhắc nhở\n\nMỗi khoản thanh toán định kỳ bạn nhập thủ công có lời nhắc riêng: mặc định trước ngày đến hạn một ngày, lúc 12:00. Trong trình chỉnh sửa của nó, bạn chọn nhắc trước bao nhiêu ngày và lúc mấy giờ, hoặc tắt lời nhắc. Khoản thanh toán tự động ghi không cần lời nhắc và sẽ không nhận lời nhắc.\n\n## Dừng khoản định kỳ\n\nMột khoản định kỳ có thể bị tạm dừng hoặc xóa, và không thao tác nào ảnh hưởng đến các giao dịch đã được tạo trước đó. Chúng giờ là các dòng thông thường.\n\n> Không có sự phỏng đoán nào. Khoản định kỳ tạo chính xác những gì bạn đã nhập vào đó, vào ngày đến hạn và không bao giờ tự động điều chỉnh số tiền."
+        "body": "Tiền thuê nhà, tiền thuê bao, tiền lương — tiền di chuyển theo lịch trình có thể được nhập một lần và lặp lại.\n\n---\n\n## Khoản định kỳ gồm những gì\n\nMột giao dịch hoàn chỉnh — tên, số tiền, tiền tệ, tài khoản, danh mục — và lịch trình: hàng ngày, hàng tuần, hàng tháng hoặc hàng năm.\n\n## Khi nào giao dịch chạy\n\nỨng dụng kiểm tra mỗi khi khởi động và một tiến trình nền kiểm tra khi ứng dụng đóng. Mọi lượt chạy đến hạn kể từ lần kiểm tra trước đều được tạo, do đó điện thoại tắt nguồn trong một tuần vẫn cập nhật lại thay vì mất các mục nhập.\n\n## Nhắc nhở\n\nMỗi khoản thanh toán định kỳ không tự ghi có lời nhắc riêng: mặc định trước ngày đến hạn một ngày, lúc 12:00. Trong trình chỉnh sửa của nó, bạn chọn nhắc trước bao nhiêu ngày và lúc mấy giờ, hoặc tắt lời nhắc. Khoản thanh toán tự động ghi không cần lời nhắc và sẽ không nhận lời nhắc.\n\n## Dừng khoản định kỳ\n\nMột khoản định kỳ có thể bị xóa, và điều đó không ảnh hưởng đến các giao dịch đã được tạo trước đó. Chúng giờ là các dòng thông thường.\n\n> Không có sự phỏng đoán nào. Khoản định kỳ tạo chính xác những gì bạn đã nhập vào đó, vào ngày đến hạn và không bao giờ tự động điều chỉnh số tiền."
       },
       "widget": {
         "title": "Tiện ích và công cụ nhập",
@@ -1019,7 +1016,7 @@
       "appearance": {
         "title": "Cách chỉnh giao diện",
         "summary": "Chủ đề, màu nhấn, độ bão hòa, bề mặt và những màu vẫn dễ đọc.",
-        "body": "Mọi thứ về vẻ ngoài nằm trong **Giao diện**, và mọi thay đổi hiện ngay trên bản xem trước phía trên các nút điều khiển.\n\n---\n\n## Chủ đề\n\nSáng, tối, hoặc theo điện thoại. Cả ba đều được vẽ trọn vẹn — tối không phải một bộ lọc phủ lên sáng.\n\n## Màu nhấn\n\nMười bốn màu, hoặc sắc độ riêng của bạn từ vòng màu. Màu nhấn quyết định nút, dấu và sắc của bề mặt.\n\n## Độ bão hòa và bề mặt\n\n- **Độ bão hòa** — rực, bình thường hoặc dịu, cho biết màu sắc nổi bật đến đâu.\n- **Bề mặt** — có sắc thì theo màu nhấn, đơn sắc giữ đen và xám và chỉ để màu ở nơi nó mang ý nghĩa: số tiền và nút điều khiển.\n\n## Thị giác màu\n\nDeuteranopia, protanopia, tritanopia và achromatopsia đều thay màu thu, chi và chuyển khoản bằng một bộ vẫn phân biệt được. Achromatopsia bỏ hoàn toàn màu khỏi bề mặt.\n\n## Cỡ chữ\n\nTheo cỡ chữ trong cài đặt trợ năng của Android, hoặc được đặt riêng ở đây.\n\n## Những màn hình bạn giữ\n\nỨng dụng bắt đầu chỉ với **Giao dịch**. Khi chỉ có một màn hình thì không có dải thẻ, và màn hình đơn giản mang tên Giao dịch. Trong **Thẻ** bạn có thể thêm lịch, ngân sách, báo cáo và khoản định kỳ — tối đa năm màn hình, theo thứ tự bạn kéo. Giao dịch luôn ở lại. Từ hai màn hình trở lên, dải thẻ xuất hiện và màn hình mang tên Tổng quan.\n\n> Báo cáo cũng được sắp xếp ở đây: **Bảng báo cáo** quyết định thanh bên giữ những báo cáo nào, và theo thứ tự nào."
+        "body": "Mọi thứ về vẻ ngoài nằm trong **Giao diện**, và mọi thay đổi hiện ngay trên bản xem trước phía trên các nút điều khiển.\n\n---\n\n## Chủ đề\n\nSáng, tối, hoặc theo điện thoại. Cả ba đều được vẽ trọn vẹn — tối không phải một bộ lọc phủ lên sáng.\n\n## Màu nhấn\n\nMười bốn màu, hoặc sắc độ riêng của bạn từ vòng màu. Màu nhấn quyết định nút, dấu và sắc của bề mặt.\n\n## Độ bão hòa và bề mặt\n\n- **Độ bão hòa** — rực, bình thường hoặc dịu, cho biết màu sắc nổi bật đến đâu.\n- **Bề mặt** — có sắc thì theo màu nhấn, đơn sắc giữ đen và xám và chỉ để màu ở nơi nó mang ý nghĩa: số tiền và nút điều khiển.\n\n## Thị giác màu\n\nDeuteranopia, protanopia, tritanopia và achromatopsia đều tô lại toàn bộ màn hình để các màu vẫn phân biệt được. Achromatopsia làm nó thành màu xám.\n\n## Cỡ chữ\n\nTheo cỡ chữ trong cài đặt trợ năng của Android, hoặc được đặt riêng ở đây.\n\n## Những màn hình bạn giữ\n\nỨng dụng bắt đầu chỉ với **Giao dịch**. Khi chỉ có một màn hình thì không có dải thẻ, và màn hình đơn giản mang tên Giao dịch. Trong **Thẻ** bạn có thể thêm lịch, ngân sách, báo cáo và khoản định kỳ — tối đa năm màn hình, theo thứ tự bạn kéo. Giao dịch luôn ở lại. Từ hai màn hình trở lên, dải thẻ xuất hiện và màn hình mang tên Tổng quan.\n\n> Báo cáo cũng được sắp xếp ở đây: **Bảng báo cáo** quyết định thanh bên giữ những báo cáo nào, và theo thứ tự nào."
       },
       "sheets": {
         "title": "Bảng trượt và xác nhận",

@@ -28,7 +28,6 @@
     "now": "Sekarang",
     "archive": "Arsipkan",
     "notImplemented": "Belum dibuat",
-    "selectAll": "Pilih semua",
     "showAll": "Tampilkan semua",
     "clear": "Hapus"
   },
@@ -229,8 +228,6 @@
     "title": "Anggaran",
     "empty": "Belum ada anggaran",
     "emptyHint": "Beri batas pada sebuah kategori agar muncul di sini.",
-    "remaining": "Sisa {{amount}}",
-    "overspent": "Lebih {{amount}}",
     "new": "Anggaran baru",
     "edit": "Ubah anggaran",
     "category": "Kategori",
@@ -957,8 +954,8 @@
     "budgets": {
       "setting": {
         "title": "Menetapkan batas",
-        "summary": "Sebuah kategori, sebuah jumlah, dan seberapa sering semuanya dimulai lagi.",
-        "body": "Anggaran adalah batas untuk satu kategori. Ia membawa jumlah, mata uang jumlah itu, dan periode — mingguan, bulanan, triwulanan, atau tahunan.\n\n---\n\n## Arti periode\n\nPeriode bukan rentang waktu yang awalnya kamu pilih; ia adalah irama. Anggaran bulanan mulai lagi setiap tanggal satu, yang mingguan di awal setiap minggu. Apa pun yang dibelanjakan sebelum pergantian tetap tinggal bersama periodenya.\n\n## Tepat satu kategori\n\nBatas menghitung kategori tempat ia dipasang, dan tidak ada yang di bawahnya. Anggaran untuk Makanan hanya menampung yang ditulis langsung di Makanan; kopi yang ditulis di Kopi butuh anggarannya sendiri.\n\n## Mengikat anggaran ke satu akun\n\nAnggaran bisa dibatasi ke satu akun. Bila tidak diatur, ia menghitung kategori itu dari mana pun uangnya berasal.\n\n> Batas adalah ukuran, bukan aturan. Tidak ada yang diblokir saat dilewati; angkanya hanya berubah dan memberi tahu kamu."
+        "summary": "Sebuah nama, sebuah jumlah, sebuah kategori, dan seberapa sering semuanya dimulai lagi.",
+        "body": "Anggaran adalah batas dengan namanya sendiri. Ia membawa jumlah, mata uang jumlah itu, satu kategori atau semuanya, dan periode — mingguan, bulanan, triwulanan, atau tahunan.\n\n---\n\n## Arti periode\n\nPeriode bukan rentang waktu yang awalnya kamu pilih; ia adalah irama. Anggaran bulanan mulai lagi setiap tanggal satu, yang mingguan di awal setiap minggu. Apa pun yang dibelanjakan sebelum pergantian tetap tinggal bersama periodenya.\n\n## Periode khusus\n\nNyalakan **Periode khusus** untuk memberi anggaran tanggal mulai dan tanggal akhir. Ia tidak berulang; ia hanya berlaku di antara dua tanggal itu.\n\n## Satu kategori, atau semuanya\n\nBatas menghitung kategori tempat ia dipasang, dan tidak ada yang di bawahnya. Anggaran untuk Makanan hanya menampung yang ditulis langsung di Makanan; kopi yang ditulis di Kopi butuh anggarannya sendiri. **Semua kategori** menghitung setiap pengeluaran sekaligus.\n\n## Mengikat anggaran ke satu akun\n\nAnggaran bisa dibatasi ke satu akun. Bila dibiarkan pada **Semua akun**, ia menghitung kategori itu dari mana pun uangnya berasal.\n\n> Batas adalah ukuran, bukan aturan. Tidak ada yang diblokir saat dilewati; angkanya hanya berubah dan memberi tahu kamu."
       },
       "counting": {
         "title": "Apa yang mengurangi anggaran",
@@ -987,7 +984,7 @@
       "recurring": {
         "title": "Pembayaran berulang",
         "summary": "Apa yang dibuat, kapan, dan apa yang menunggu Anda.",
-        "body": "Sewa, langganan, gaji — uang yang berpindah sesuai jadwal dapat ditulis sekali dan berulang.\n\n---\n\n## Apa yang terkandung dalam pengulangan\n\nTransaksi secara lengkap — jumlah, akun, kategori, penerima pembayaran, catatan — dan jadwal: harian, mingguan, bulanan, atau tahunan, dari tanggal yang Anda pilih.\n\n## Kapan itu berjalan\n\nAplikasi memeriksanya pada setiap awal, dan tugas latar belakang memeriksanya saat aplikasi ditutup. Setiap eksekusi yang sudah jatuh tempo sejak pemeriksaan terakhir akan dibuat, sehingga ponsel yang mati selama seminggu akan mengejar ketertinggalan alih-alih kehilangan entri tersebut.\n\n## Pengingat\n\nSetiap pembayaran berulang yang Anda catat manual punya pengingat sendiri: secara default sehari sebelum jatuh tempo, pukul 12:00. Di editornya Anda bisa memilih berapa hari sebelumnya dan jam berapa, atau mematikan pengingat. Pembayaran yang tercatat otomatis tidak memerlukan pengingat dan tidak mendapatkannya.\n\n## Menghentikannya\n\nPengulangan dapat dijeda atau dihapus, dan keduanya tidak menyentuh transaksi yang sudah dibuatnya. Semuanya kini menjadi baris biasa.\n\n> Tidak ada yang ditebak. Pengulangan membuat persis seperti yang Anda tulis di dalamnya, pada tanggal jatuh temponya, dan tidak pernah menyesuaikan jumlah dengan sendirinya."
+        "body": "Sewa, langganan, gaji — uang yang berpindah sesuai jadwal dapat ditulis sekali dan berulang.\n\n---\n\n## Apa yang terkandung dalam pengulangan\n\nTransaksi secara lengkap — nama, jumlah, mata uang, akun, kategori — dan jadwal: harian, mingguan, bulanan, atau tahunan.\n\n## Kapan itu berjalan\n\nAplikasi memeriksanya pada setiap awal, dan tugas latar belakang memeriksanya saat aplikasi ditutup. Setiap eksekusi yang sudah jatuh tempo sejak pemeriksaan terakhir akan dibuat, sehingga ponsel yang mati selama seminggu akan mengejar ketertinggalan alih-alih kehilangan entri tersebut.\n\n## Pengingat\n\nSetiap pembayaran berulang yang tidak tercatat sendiri punya pengingat sendiri: secara default sehari sebelum jatuh tempo, pukul 12:00. Di editornya Anda bisa memilih berapa hari sebelumnya dan jam berapa, atau mematikan pengingat. Pembayaran yang tercatat otomatis tidak memerlukan pengingat dan tidak mendapatkannya.\n\n## Menghentikannya\n\nPengulangan dapat dihapus, dan itu tidak menyentuh transaksi yang sudah dibuatnya. Semuanya kini menjadi baris biasa.\n\n> Tidak ada yang ditebak. Pengulangan membuat persis seperti yang Anda tulis di dalamnya, pada tanggal jatuh temponya, dan tidak pernah menyesuaikan jumlah dengan sendirinya."
       },
       "widget": {
         "title": "Widget dan komposer",
@@ -1019,7 +1016,7 @@
       "appearance": {
         "title": "Cara mengatur tampilan",
         "summary": "Tema, aksen, kejenuhan, permukaan, dan warna yang tetap terbaca.",
-        "body": "Semua soal tampilan ada di **Tampilan**, dan setiap perubahan terlihat pada pratinjau di atas kontrolnya.\n\n---\n\n## Tema\n\nTerang, gelap, atau mengikuti ponsel. Ketiganya digambar utuh — gelap bukan filter di atas terang.\n\n## Warna aksen\n\nEmpat belas warna, atau rona pilihanmu sendiri dari roda. Aksen menentukan tombol, tanda, dan rona permukaan.\n\n## Saturasi dan permukaan\n\n- **Saturasi** — cerah, normal, atau redup, untuk seberapa mencolok warnanya.\n- **Permukaan** — berona mengikuti rona aksen, monokrom mempertahankan hitam dan abu-abu dan menyisakan warna hanya di tempat yang bermakna: jumlah dan kontrol.\n\n## Penglihatan warna\n\nDeuteranopia, protanopia, tritanopia, dan akromatopsia masing-masing mengganti warna pemasukan, pengeluaran, dan transfer dengan set yang tetap bisa dibedakan. Akromatopsia menghapus warna dari permukaan sepenuhnya.\n\n## Ukuran teks\n\nMengikuti ukuran di pengaturan aksesibilitas Android, atau diatur di sini secara terpisah.\n\n## Layar yang kamu simpan\n\nAplikasi dimulai dengan **Transaksi** saja. Dengan satu layar tidak ada deretan tab, dan layarnya cukup bernama Transaksi. Di **Tab** kamu bisa menambahkan kalender, anggaran, laporan, dan pembayaran berulang — hingga lima layar, dalam urutan yang kamu seret. Transaksi selalu tetap ada. Dengan dua layar atau lebih, deretan tab muncul dan layarnya bernama Dasbor.\n\n> Laporan juga diatur di sini: **Panel laporan** menentukan laporan mana yang ada di rel, dan dalam urutan apa."
+        "body": "Semua soal tampilan ada di **Tampilan**, dan setiap perubahan terlihat pada pratinjau di atas kontrolnya.\n\n---\n\n## Tema\n\nTerang, gelap, atau mengikuti ponsel. Ketiganya digambar utuh — gelap bukan filter di atas terang.\n\n## Warna aksen\n\nEmpat belas warna, atau rona pilihanmu sendiri dari roda. Aksen menentukan tombol, tanda, dan rona permukaan.\n\n## Saturasi dan permukaan\n\n- **Saturasi** — cerah, normal, atau redup, untuk seberapa mencolok warnanya.\n- **Permukaan** — berona mengikuti rona aksen, monokrom mempertahankan hitam dan abu-abu dan menyisakan warna hanya di tempat yang bermakna: jumlah dan kontrol.\n\n## Penglihatan warna\n\nDeuteranopia, protanopia, tritanopia, dan akromatopsia masing-masing mewarnai ulang seluruh layar agar warnanya tetap bisa dibedakan. Akromatopsia membuatnya abu-abu.\n\n## Ukuran teks\n\nMengikuti ukuran di pengaturan aksesibilitas Android, atau diatur di sini secara terpisah.\n\n## Layar yang kamu simpan\n\nAplikasi dimulai dengan **Transaksi** saja. Dengan satu layar tidak ada deretan tab, dan layarnya cukup bernama Transaksi. Di **Tab** kamu bisa menambahkan kalender, anggaran, laporan, dan pembayaran berulang — hingga lima layar, dalam urutan yang kamu seret. Transaksi selalu tetap ada. Dengan dua layar atau lebih, deretan tab muncul dan layarnya bernama Dasbor.\n\n> Laporan juga diatur di sini: **Panel laporan** menentukan laporan mana yang ada di rel, dan dalam urutan apa."
       },
       "sheets": {
         "title": "Lembar dan konfirmasi",
