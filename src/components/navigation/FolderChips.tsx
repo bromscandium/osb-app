@@ -126,6 +126,7 @@ export const FolderChips = ({ folders, active, position, onPick }: Props) => {
       <ScrollView
         ref={scroll}
         horizontal
+        style={{ opacity: span > 0 && ready ? 1 : 0 }}
         scrollEnabled={!layout.fits}
         showsHorizontalScrollIndicator={false}
         scrollEventThrottle={32}
