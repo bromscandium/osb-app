@@ -1,3 +1,5 @@
+import { ratesFor } from './rate-source';
+
 export interface RateTable {
   base: string;
   fetchedAt: string;
@@ -6,25 +8,27 @@ export interface RateTable {
 
 const ENDPOINT = 'https://open.er-api.com/v6/latest';
 
-interface Payload {
-  result?: string;
-  base_code?: string;
-  rates?: Record<string, number>;
-}
+const KEYED = 'https://v6.exchangerate-api.com/v6';
 
-export const fetchRates = async (base: string): Promise<RateTable> => {
-  const response = await fetch(`${ENDPOINT}/${encodeURIComponent(base)}`);
+const endpointFor = (base: string, key: string | null): string =>
+  key
+    ? `${KEYED}/${encodeURIComponent(key)}/latest/${encodeURIComponent(base)}`
+    : `${ENDPOINT}/${encodeURIComponent(base)}`;
+
+export const fetchRates = async (
+  base: string,
+  key: string | null = null,
+): Promise<RateTable> => {
+  const response = await fetch(endpointFor(base, key));
   if (!response.ok) throw new Error(`Rates unavailable (${response.status})`);
 
-  const payload = (await response.json()) as Payload;
-  if (payload.result === 'error' || !payload.rates) {
-    throw new Error('Rates unavailable');
-  }
+  const rates = ratesFor(await response.json(), base);
+  if (!rates) throw new Error('Rates unavailable');
 
   return {
     base: base.trim().toUpperCase(),
     fetchedAt: new Date().toISOString(),
-    rates: payload.rates,
+    rates,
   };
 };
 

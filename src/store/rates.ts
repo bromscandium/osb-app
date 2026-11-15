@@ -5,6 +5,12 @@ import { fetchCryptoRates } from '@/features/rates/domain/assets';
 import { fetchMetalRates } from '@/features/rates/domain/metals';
 import { syncCurrencies } from '@/features/rates/domain/sync-currencies';
 import { dueForRates } from '@/features/rates/domain/refresh-due';
+import { readApiKey } from '@/features/settings/domain/key-store';
+import {
+  fetchOwnRates,
+  keptRates,
+  OWN_SOURCE_SLOT,
+} from '@/features/rates/domain/rate-source';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 
 const KEYS = {
@@ -55,16 +61,24 @@ export const useRatesStore = create<RatesState>((set, get) => ({
     set({ refreshing: true });
 
     try {
-      const fiat = await fetchRates(base);
+      const fiat = await fetchRates(base, await readApiKey('rates.fiat'));
 
-      const [crypto, metals] = await Promise.all([
+      const [crypto, metals, own] = await Promise.all([
         fetchCryptoRates(base).catch(() => ({})),
         fetchMetalRates(base).catch(() => ({})),
+        readApiKey(OWN_SOURCE_SLOT)
+          .then((template) => (template ? fetchOwnRates(template, base) : {}))
+          .catch(() => ({})),
       ]);
 
       const table: RateTable = {
         ...fiat,
-        rates: { ...fiat.rates, ...crypto, ...metals },
+        rates: keptRates(get().table, fiat.base, {
+          ...fiat.rates,
+          ...crypto,
+          ...metals,
+          ...own,
+        }),
       };
 
       set({ table });
