@@ -126,22 +126,24 @@ const CurrencyScreen = () => {
         }
       >
         {assetKinds.map((one, at) => (
-          <CurrencyList
-            key={one}
-            rows={byKind[at] ?? []}
-            baseCurrency={baseCurrency}
-            direction="fromBase"
-            emptyTitle={emptyTitle(one)}
-            countKey={`${query}|${one}`}
-            onPick={(code) => void setBaseCurrency(code)}
-          />
+          <View key={one} className="flex-1">
+            <CurrencyList
+              rows={byKind[at] ?? []}
+              baseCurrency={baseCurrency}
+              direction="fromBase"
+              emptyTitle={emptyTitle(one)}
+              countKey={`${query}|${one}`}
+              onPick={(code) => void setBaseCurrency(code)}
+            />
+            <View
+              className={`gap-3 border-t border-border py-3 ${LAYOUT.screenX}`}
+            >
+              <OwnRateField kind={one} />
+              <ApiKeyField slot={KEY_FOR[one]} bare />
+            </View>
+          </View>
         ))}
       </SlideTabs>
-
-      <View className={`gap-3 border-t border-border py-3 ${LAYOUT.screenX}`}>
-        <OwnRateField kind={kind} />
-        <ApiKeyField slot={KEY_FOR[kind]} bare />
-      </View>
     </DrawerScreen>
   );
 };
