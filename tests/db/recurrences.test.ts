@@ -47,6 +47,16 @@ const postedFor = async (id: string) =>
     .where(eq(schema.transactions.recurrenceId, id));
 
 describe('posting recurrences', () => {
+  it('writes a schedule that is not automatic as a draft', async () => {
+    const id = await seedRecurrence('2026-02-10T09:00:00.000Z', false);
+
+    await postDueRecurrences(new Date('2026-02-11T00:00:00.000Z'));
+
+    const posted = await postedFor(id);
+    expect(posted).toHaveLength(1);
+    expect(posted[0]?.status).toBe('draft');
+  });
+
   it('posts each due run once when two calls overlap', async () => {
     const id = await seedRecurrence('2026-01-15T09:00:00.000Z');
     const now = new Date('2026-03-20T00:00:00.000Z');

@@ -149,6 +149,7 @@ const writeRuns = async (
     categoryId: template.categoryId,
     note: template.note,
     source: 'recurring' as const,
+    status: row.autoPost ? ('accepted' as const) : ('draft' as const),
     recurrenceId: row.id,
   }));
 
@@ -176,8 +177,6 @@ export const postDueRecurrences = (
     let schedules = 0;
 
     for (const row of rows) {
-      if (!row.autoPost) continue;
-
       const runs = dueRuns(asSchedule(row), now);
       if (runs.length === 0) continue;
 

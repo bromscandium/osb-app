@@ -84,7 +84,7 @@ export const backgroundDuties = async (): Promise<BackgroundDuties> => {
 
   return {
     backups: !rhythmOff(rhythm),
-    recurring: recurrences.some((row) => row.autoPost),
+    recurring: recurrences.length > 0,
     budgets: prefs.budgetNear.system || prefs.budgetOver.system,
     rates: mode === 'daily',
     connections,

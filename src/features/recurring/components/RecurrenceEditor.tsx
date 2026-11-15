@@ -221,11 +221,10 @@ export const RecurrenceEditor = ({
           />
 
           <ToggleRow
-            label={t('recurring.autoPost')}
-            hint={t('recurring.autoPostHint')}
-            value={form.autoPost}
-            onValueChange={(autoPost) =>
-              setForm((current) => ({ ...current, autoPost }))
+            label={t('recurring.asDraft')}
+            value={!form.autoPost}
+            onValueChange={(draft) =>
+              setForm((current) => ({ ...current, autoPost: !draft }))
             }
           />
 
