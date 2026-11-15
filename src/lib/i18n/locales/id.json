@@ -326,7 +326,6 @@
     "newParent": "Kategori induk baru",
     "other": "Lainnya",
     "otherHint": "Segala yang tak berkategori jatuh ke sini. Tidak bisa dihapus.",
-    "description": "Keterangan",
     "topLevel": "Tingkat teratas",
     "inside": "Di {{parent}}",
     "levelHint": "Menambahkan kategori tingkat {{level}}",

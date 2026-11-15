@@ -326,7 +326,6 @@
     "newParent": "Hạng mục cha mới",
     "other": "Khác",
     "otherHint": "Mọi thứ không có hạng mục sẽ rơi vào đây. Không thể xoá nó.",
-    "description": "Mô tả",
     "topLevel": "Cấp cao nhất",
     "inside": "Trong {{parent}}",
     "levelHint": "Thêm hạng mục cấp {{level}}",

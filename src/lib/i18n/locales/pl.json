@@ -338,7 +338,6 @@
     "newParent": "Nowa kategoria nadrzędna",
     "other": "Inne",
     "otherHint": "Tu trafia wszystko bez kategorii. Nie da się jej usunąć.",
-    "description": "Opis",
     "topLevel": "Najwyższy poziom",
     "inside": "W {{parent}}",
     "levelHint": "Dodaje kategorię poziomu {{level}}",

@@ -330,7 +330,6 @@
     "newParent": "Ny överordnad kategori",
     "other": "Övrigt",
     "otherHint": "Hit hamnar allt utan kategori. Den går inte att ta bort.",
-    "description": "Beskrivning",
     "topLevel": "Översta nivån",
     "inside": "I {{parent}}",
     "levelHint": "Lägger till en kategori på nivå {{level}}",

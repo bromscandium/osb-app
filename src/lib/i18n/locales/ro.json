@@ -334,7 +334,6 @@
     "newParent": "Categorie superioară nouă",
     "other": "Altele",
     "otherHint": "Aici ajunge tot ce nu are categorie. Nu poate fi ștearsă.",
-    "description": "Descriere",
     "topLevel": "Primul nivel",
     "inside": "În {{parent}}",
     "levelHint": "Adaugă o categorie de nivel {{level}}",

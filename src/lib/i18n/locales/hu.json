@@ -330,7 +330,6 @@
     "newParent": "Új szülőkategória",
     "other": "Egyéb",
     "otherHint": "Ide kerül minden, aminek nincs kategóriája. Nem törölhető.",
-    "description": "Leírás",
     "topLevel": "Legfelső szint",
     "inside": "Itt: {{parent}}",
     "levelHint": "{{level}}. szintű kategóriát vesz fel",

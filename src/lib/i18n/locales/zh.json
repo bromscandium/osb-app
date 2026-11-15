@@ -326,7 +326,6 @@
     "newParent": "新建上级分类",
     "other": "其他",
     "otherHint": "没有分类的都会落到这里。它无法删除。",
-    "description": "说明",
     "topLevel": "顶层",
     "inside": "在 {{parent}} 里",
     "levelHint": "添加第 {{level}} 层分类",

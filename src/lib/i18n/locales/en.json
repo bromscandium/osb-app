@@ -330,7 +330,6 @@
     "newParent": "New parent category",
     "other": "Other",
     "otherHint": "Where anything uncategorised goes. It cannot be removed.",
-    "description": "Description",
     "topLevel": "Top level",
     "inside": "In {{parent}}",
     "levelHint": "Adds a level {{level}} category",

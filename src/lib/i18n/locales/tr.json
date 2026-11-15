@@ -330,7 +330,6 @@
     "newParent": "Yeni üst kategori",
     "other": "Diğer",
     "otherHint": "Kategorisi olmayan her şey buraya düşer. Kaldırılamaz.",
-    "description": "Açıklama",
     "topLevel": "En üst düzey",
     "inside": "{{parent}} içinde",
     "levelHint": "{{level}}. düzey bir kategori ekler",

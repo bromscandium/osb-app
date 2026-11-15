@@ -334,7 +334,6 @@
     "newParent": "Nuova categoria superiore",
     "other": "Altro",
     "otherHint": "Qui finisce tutto ciò che non ha categoria. Non si può rimuovere.",
-    "description": "Descrizione",
     "topLevel": "Primo livello",
     "inside": "In {{parent}}",
     "levelHint": "Aggiunge una categoria di livello {{level}}",

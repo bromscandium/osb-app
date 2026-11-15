@@ -330,7 +330,6 @@
     "newParent": "Nieuwe bovenliggende categorie",
     "other": "Overig",
     "otherHint": "Hier komt alles zonder categorie terecht. Ze kan niet worden verwijderd.",
-    "description": "Beschrijving",
     "topLevel": "Bovenste niveau",
     "inside": "In {{parent}}",
     "levelHint": "Voegt een categorie op niveau {{level}} toe",

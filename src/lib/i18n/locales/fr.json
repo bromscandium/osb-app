@@ -334,7 +334,6 @@
     "newParent": "Nouvelle catégorie parente",
     "other": "Autre",
     "otherHint": "Tout ce qui n’a pas de catégorie atterrit ici. Elle ne peut pas être supprimée.",
-    "description": "Description",
     "topLevel": "Premier niveau",
     "inside": "Dans {{parent}}",
     "levelHint": "Ajoute une catégorie de niveau {{level}}",

@@ -326,7 +326,6 @@
     "newParent": "새 상위 분류",
     "other": "기타",
     "otherHint": "분류가 없는 것은 모두 여기로 옵니다. 지울 수 없습니다.",
-    "description": "설명",
     "topLevel": "최상위",
     "inside": "{{parent}} 안",
     "levelHint": "{{level}}단계 분류를 추가합니다",

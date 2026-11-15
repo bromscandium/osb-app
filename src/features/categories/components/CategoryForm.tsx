@@ -125,14 +125,6 @@ export const CategoryForm = ({
             error={error}
           />
 
-          <Field
-            label={t('categories.description')}
-            value={form.description}
-            onChangeText={(value) =>
-              setForm((current) => ({ ...current, description: value }))
-            }
-          />
-
           <IconField
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}

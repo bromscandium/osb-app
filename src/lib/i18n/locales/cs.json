@@ -338,7 +338,6 @@
     "newParent": "Nová nadřazená kategorie",
     "other": "Ostatní",
     "otherHint": "Sem spadne vše bez kategorie. Nelze ji odstranit.",
-    "description": "Popis",
     "topLevel": "Nejvyšší úroveň",
     "inside": "V {{parent}}",
     "levelHint": "Přidá kategorii úrovně {{level}}",

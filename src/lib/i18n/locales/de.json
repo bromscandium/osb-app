@@ -330,7 +330,6 @@
     "newParent": "Neue übergeordnete Kategorie",
     "other": "Sonstiges",
     "otherHint": "Hierher kommt alles ohne Kategorie. Sie lässt sich nicht entfernen.",
-    "description": "Beschreibung",
     "topLevel": "Oberste Ebene",
     "inside": "In {{parent}}",
     "levelHint": "Legt eine Kategorie der Ebene {{level}} an",
