@@ -418,7 +418,8 @@
     "linked": "Rekening gekoppeld",
     "linkFailed": "Kon deze rekening niet koppelen",
     "loadAccounts": "Rekeningen laden",
-    "draftFirst": "Opslaan als concept"
+    "draftFirst": "Opslaan als concept",
+    "notConnected": "Niet verbonden"
   },
   "appearance": {
     "empty": "Volgt het systeemthema",

@@ -413,7 +413,8 @@
     "linked": "口座をひもづけました",
     "linkFailed": "この口座をひもづけられませんでした",
     "loadAccounts": "口座を読み込む",
-    "draftFirst": "下書きとして保存"
+    "draftFirst": "下書きとして保存",
+    "notConnected": "未接続"
   },
   "appearance": {
     "empty": "システムのテーマに従います",

@@ -137,7 +137,9 @@ export const BankLinks = ({ onReady }: Props) => {
   if (failed && apps === null)
     return (
       <Section title={t('notices.apps')}>
-        <Text variant="caption">{t('common.loadFailed')}</Text>
+        <Text variant="caption" tone="destructive">
+          {t('common.loadFailed')}
+        </Text>
       </Section>
     );
 

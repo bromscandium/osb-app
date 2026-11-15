@@ -428,7 +428,8 @@
     "linked": "Účet prepojený",
     "linkFailed": "Účet sa nepodarilo prepojiť",
     "loadAccounts": "Načítať účty",
-    "draftFirst": "Ukladať ako koncept"
+    "draftFirst": "Ukladať ako koncept",
+    "notConnected": "Nepripojené"
   },
   "appearance": {
     "empty": "Riadi sa motívom systému",

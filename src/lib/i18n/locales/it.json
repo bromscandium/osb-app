@@ -423,7 +423,8 @@
     "linked": "Conto collegato",
     "linkFailed": "Impossibile collegare questo conto",
     "loadAccounts": "Carica i conti",
-    "draftFirst": "Salva come bozza"
+    "draftFirst": "Salva come bozza",
+    "notConnected": "Non collegato"
   },
   "appearance": {
     "empty": "Segue il tema di sistema",

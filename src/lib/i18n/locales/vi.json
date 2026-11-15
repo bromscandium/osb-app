@@ -413,7 +413,8 @@
     "linked": "Đã liên kết tài khoản",
     "linkFailed": "Không thể liên kết tài khoản này",
     "loadAccounts": "Tải tài khoản",
-    "draftFirst": "Lưu dưới dạng bản nháp"
+    "draftFirst": "Lưu dưới dạng bản nháp",
+    "notConnected": "Chưa kết nối"
   },
   "appearance": {
     "empty": "Theo giao diện của hệ thống",

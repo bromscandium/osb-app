@@ -7,7 +7,6 @@ import { Overlay } from '@/components/overlays/Overlay';
 import { useToast } from '@/components/overlays/Toast';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { Text } from '@/components/ui/Text';
 import {
   readCredentials,
   writeCredentials,
@@ -82,8 +81,6 @@ export const ConnectionSheet = ({
   return (
     <Overlay visible={visible} onClose={onClose}>
       <View className="gap-3">
-        <Text variant="label">{label}</Text>
-
         {fields.map((field) => {
           const set = (value: string) =>
             setTyped((held) => ({ ...held, [field.id]: value }));

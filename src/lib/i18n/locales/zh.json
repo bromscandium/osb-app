@@ -413,7 +413,8 @@
     "linked": "账户已关联",
     "linkFailed": "无法关联此账户",
     "loadAccounts": "加载账户",
-    "draftFirst": "保存为草稿"
+    "draftFirst": "保存为草稿",
+    "notConnected": "未连接"
   },
   "appearance": {
     "empty": "跟随系统主题",

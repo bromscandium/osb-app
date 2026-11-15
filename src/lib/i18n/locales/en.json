@@ -418,7 +418,8 @@
     "linked": "Account linked",
     "linkFailed": "Could not link this account",
     "loadAccounts": "Load accounts",
-    "draftFirst": "Save as draft"
+    "draftFirst": "Save as draft",
+    "notConnected": "Not connected"
   },
   "appearance": {
     "empty": "Follows the system theme",

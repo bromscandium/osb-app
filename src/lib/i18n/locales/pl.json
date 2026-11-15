@@ -428,7 +428,8 @@
     "linked": "Konto połączone",
     "linkFailed": "Nie udało się połączyć tego konta",
     "loadAccounts": "Wczytaj konta",
-    "draftFirst": "Zapisuj jako szkic"
+    "draftFirst": "Zapisuj jako szkic",
+    "notConnected": "Nie połączono"
   },
   "appearance": {
     "empty": "Zgodnie z motywem systemu",

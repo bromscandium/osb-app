@@ -418,7 +418,8 @@
     "linked": "Kontot kopplat",
     "linkFailed": "Det gick inte att koppla kontot",
     "loadAccounts": "Ladda konton",
-    "draftFirst": "Spara som utkast"
+    "draftFirst": "Spara som utkast",
+    "notConnected": "Inte ansluten"
   },
   "appearance": {
     "empty": "Följer systemets tema",

@@ -1,4 +1,5 @@
 import { Text } from '@/components/ui/Text';
+import type { TranslationKey } from '@/lib/i18n/keys';
 import { withTries } from '@/lib/async/tries';
 import { useLiveQuery } from '@/lib/db/live';
 import { useEffect, useState } from 'react';
@@ -45,6 +46,28 @@ interface Props {
   onReady: (connectionId: string) => void;
 }
 
+interface Problem {
+  key: TranslationKey;
+  error: boolean;
+}
+
+const NOT_CONNECTED = 'credentials';
+
+const problemFor = (error: unknown): Problem => {
+  const kind = error instanceof Error ? error.message : '';
+
+  if (kind === NOT_CONNECTED)
+    return { key: 'connections.notConnected', error: false };
+
+  return {
+    key:
+      kind in FAILURE_LABELS
+        ? FAILURE_LABELS[kind as keyof typeof FAILURE_LABELS]
+        : 'common.loadFailed',
+    error: true,
+  };
+};
+
 export const ConnectionCard = ({ connection, onReady }: Props) => {
   const { t } = useTranslation();
   const toast = useToast();
@@ -59,7 +82,7 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
   const [linking, setLinking] = useState<ExternalAccount | null>(null);
   const [tuning, setTuning] = useState(false);
   const [tried, setTried] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [problem, setProblem] = useState<Problem | null>(null);
 
   useEffect(() => {
     if (tried && linked && own) onReady(connection.id);
@@ -96,7 +119,7 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
     }
 
     setReported(found.value);
-    setFailed(false);
+    setProblem(null);
     await rememberReported(connection.id, found.value);
 
     if (found.value.length === 0) toast(t('connections.noAccountsReported'));
@@ -104,7 +127,7 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
 
   const fetchReported = async (): Promise<ExternalAccount[]> => {
     const state = await readCredentials(connection.id, connection.providerId);
-    if (state.kind !== 'open') throw new Error('credentials');
+    if (state.kind !== 'open') throw new Error(NOT_CONNECTED);
 
     const found = await listAccounts(connection.providerId, {
       ...state.values,
@@ -119,10 +142,10 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
   useEffect(() => {
     let alive = true;
 
-    const settle = (held: ExternalAccount[] | null) => {
+    const settle = (held: ExternalAccount[] | null, error?: unknown) => {
       if (!alive) return;
       if (held) setReported(held);
-      else setFailed(true);
+      else setProblem(problemFor(error));
       setTried(true);
     };
 
@@ -130,7 +153,7 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
       const held = await readReported(connection.id);
 
       return held && held.length > 0 ? held : fetchReported();
-    }, 2).then(settle, () => settle(null));
+    }, 2).then(settle, (error: unknown) => settle(null, error));
 
     return () => {
       alive = false;
@@ -170,9 +193,19 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
         </View>
       }
     >
-      {reported === null && failed ? (
+      {reported === null && problem ? (
+        <Text
+          variant="caption"
+          tone={problem.error ? 'destructive' : 'muted'}
+          className="pt-2"
+        >
+          {t(problem.key)}
+        </Text>
+      ) : null}
+
+      {reported?.length === 0 ? (
         <Text variant="caption" className="pt-2">
-          {t('common.loadFailed')}
+          {t('connections.noAccountsReported')}
         </Text>
       ) : null}
 

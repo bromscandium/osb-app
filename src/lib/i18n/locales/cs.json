@@ -428,7 +428,8 @@
     "linked": "Účet propojen",
     "linkFailed": "Účet se nepodařilo propojit",
     "loadAccounts": "Načíst účty",
-    "draftFirst": "Ukládat jako koncept"
+    "draftFirst": "Ukládat jako koncept",
+    "notConnected": "Nepřipojeno"
   },
   "appearance": {
     "empty": "Řídí se motivem systému",

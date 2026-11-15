@@ -418,7 +418,8 @@
     "linked": "Számla összekapcsolva",
     "linkFailed": "A számlát nem sikerült összekapcsolni",
     "loadAccounts": "Számlák betöltése",
-    "draftFirst": "Mentés piszkozatként"
+    "draftFirst": "Mentés piszkozatként",
+    "notConnected": "Nincs csatlakoztatva"
   },
   "appearance": {
     "empty": "A rendszer témáját követi",

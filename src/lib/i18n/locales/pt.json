@@ -423,7 +423,8 @@
     "linked": "Conta associada",
     "linkFailed": "Não foi possível associar esta conta",
     "loadAccounts": "Carregar contas",
-    "draftFirst": "Guardar como rascunho"
+    "draftFirst": "Guardar como rascunho",
+    "notConnected": "Não conectado"
   },
   "appearance": {
     "empty": "Segue o tema do sistema",

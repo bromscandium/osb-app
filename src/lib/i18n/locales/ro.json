@@ -423,7 +423,8 @@
     "linked": "Cont conectat",
     "linkFailed": "Contul nu a putut fi conectat",
     "loadAccounts": "Încarcă conturile",
-    "draftFirst": "Salvează ca ciornă"
+    "draftFirst": "Salvează ca ciornă",
+    "notConnected": "Neconectat"
   },
   "appearance": {
     "empty": "Urmează tema sistemului",

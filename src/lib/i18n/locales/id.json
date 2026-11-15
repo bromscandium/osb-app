@@ -413,7 +413,8 @@
     "linked": "Akun ditautkan",
     "linkFailed": "Tidak dapat menautkan akun ini",
     "loadAccounts": "Muat akun",
-    "draftFirst": "Simpan sebagai draf"
+    "draftFirst": "Simpan sebagai draf",
+    "notConnected": "Belum terhubung"
   },
   "appearance": {
     "empty": "Mengikuti tema sistem",

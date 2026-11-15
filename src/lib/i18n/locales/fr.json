@@ -423,7 +423,8 @@
     "linked": "Compte lié",
     "linkFailed": "Impossible de lier ce compte",
     "loadAccounts": "Charger les comptes",
-    "draftFirst": "Enregistrer en brouillon"
+    "draftFirst": "Enregistrer en brouillon",
+    "notConnected": "Non connecté"
   },
   "appearance": {
     "empty": "Suit le thème du système",

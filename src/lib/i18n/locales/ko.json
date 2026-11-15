@@ -413,7 +413,8 @@
     "linked": "계좌를 연결했습니다",
     "linkFailed": "이 계좌를 연결할 수 없습니다",
     "loadAccounts": "계좌 불러오기",
-    "draftFirst": "초안으로 저장"
+    "draftFirst": "초안으로 저장",
+    "notConnected": "연결되지 않음"
   },
   "appearance": {
     "empty": "시스템 테마를 따릅니다",

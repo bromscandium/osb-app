@@ -68,7 +68,9 @@ const LoadFailed = ({ shown }: { shown: boolean }) => {
 
   return (
     <Section title={t('notices.title')}>
-      <Text variant="caption">{t('common.loadFailed')}</Text>
+      <Text variant="caption" tone="destructive">
+        {t('common.loadFailed')}
+      </Text>
     </Section>
   );
 };

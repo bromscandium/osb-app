@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { Icon } from '@/components/icons/Icon';
 import { Section } from '@/components/rows/Section';
+import { Text } from '@/components/ui/Text';
 import { IconButton } from '@/components/ui/IconButton';
 import { ConnectionSheet } from '@/features/banks/components/ConnectionSheet';
 import type { Institution } from '@/features/banks/domain/institutions';
@@ -41,6 +42,8 @@ export const PendingBankCard = ({ institution, providerId }: Props) => {
         </View>
       }
     >
+      <Text variant="caption">{t('connections.notConnected')}</Text>
+
       <ConnectionSheet
         connectionId={null}
         institutionId={institution.id}

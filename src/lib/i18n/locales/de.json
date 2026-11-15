@@ -418,7 +418,8 @@
     "linked": "Konto verknüpft",
     "linkFailed": "Konto konnte nicht verknüpft werden",
     "loadAccounts": "Konten laden",
-    "draftFirst": "Als Entwurf speichern"
+    "draftFirst": "Als Entwurf speichern",
+    "notConnected": "Nicht verbunden"
   },
   "appearance": {
     "empty": "Folgt dem Systemthema",

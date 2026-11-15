@@ -418,7 +418,8 @@
     "linked": "Hesap bağlandı",
     "linkFailed": "Bu hesap bağlanamadı",
     "loadAccounts": "Hesapları yükle",
-    "draftFirst": "Taslak olarak kaydet"
+    "draftFirst": "Taslak olarak kaydet",
+    "notConnected": "Bağlı değil"
   },
   "appearance": {
     "empty": "Sistem temasını izler",
