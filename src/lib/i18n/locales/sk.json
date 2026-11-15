@@ -1095,6 +1095,7 @@
     "skip": "Preskočiť ďalšiu",
     "runNow": "Vykonať splatné",
     "finished": "Ukončené",
+    "next": "Ďalší: {{date}}",
     "frequencies": {
       "daily": "Denne",
       "weekly": "Týždenne",

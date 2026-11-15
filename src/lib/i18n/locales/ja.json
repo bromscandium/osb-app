@@ -1062,6 +1062,7 @@
     "skip": "次を飛ばす",
     "runNow": "期日のものを実行",
     "finished": "終了",
+    "next": "次回: {{date}}",
     "frequencies": {
       "daily": "毎日",
       "weekly": "毎週",

@@ -1084,6 +1084,7 @@
     "skip": "Sari peste următoarea",
     "runNow": "Rulează scadentele",
     "finished": "Încheiată",
+    "next": "Următorul: {{date}}",
     "frequencies": {
       "daily": "Zilnic",
       "weekly": "Săptămânal",

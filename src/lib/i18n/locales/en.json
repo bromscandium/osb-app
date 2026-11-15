@@ -1073,6 +1073,7 @@
     "skip": "Skip next",
     "runNow": "Run due now",
     "finished": "Finished",
+    "next": "Next: {{date}}",
     "frequencies": {
       "daily": "Daily",
       "weekly": "Weekly",

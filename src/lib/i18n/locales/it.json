@@ -1084,6 +1084,7 @@
     "skip": "Salta il prossimo",
     "runNow": "Esegui quelli in scadenza",
     "finished": "Conclusa",
+    "next": "Prossimo: {{date}}",
     "frequencies": {
       "daily": "Giornaliera",
       "weekly": "Settimanale",

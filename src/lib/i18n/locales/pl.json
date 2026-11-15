@@ -1095,6 +1095,7 @@
     "skip": "Pomiń następną",
     "runNow": "Wykonaj zaległe",
     "finished": "Zakończony",
+    "next": "Następny: {{date}}",
     "frequencies": {
       "daily": "Codziennie",
       "weekly": "Co tydzień",

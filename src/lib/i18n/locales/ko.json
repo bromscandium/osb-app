@@ -1062,6 +1062,7 @@
     "skip": "다음 건너뛰기",
     "runNow": "기한 지난 것 실행",
     "finished": "끝남",
+    "next": "다음: {{date}}",
     "frequencies": {
       "daily": "날마다",
       "weekly": "주마다",

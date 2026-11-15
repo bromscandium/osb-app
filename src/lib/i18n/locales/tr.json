@@ -1073,6 +1073,7 @@
     "skip": "Sonrakini atla",
     "runNow": "Vadesi gelenleri çalıştır",
     "finished": "Bitti",
+    "next": "Sonraki: {{date}}",
     "frequencies": {
       "daily": "Günlük",
       "weekly": "Haftalık",

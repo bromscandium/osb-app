@@ -1073,6 +1073,7 @@
     "skip": "Következő kihagyása",
     "runNow": "Esedékesek futtatása",
     "finished": "Befejeződött",
+    "next": "Következő: {{date}}",
     "frequencies": {
       "daily": "Napi",
       "weekly": "Heti",

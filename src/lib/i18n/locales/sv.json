@@ -1073,6 +1073,7 @@
     "skip": "Hoppa över nästa",
     "runNow": "Kör de förfallna",
     "finished": "Avslutat",
+    "next": "Nästa: {{date}}",
     "frequencies": {
       "daily": "Dagligen",
       "weekly": "Veckovis",

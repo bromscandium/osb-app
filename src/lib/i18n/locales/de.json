@@ -1073,6 +1073,7 @@
     "skip": "Nächste überspringen",
     "runNow": "Fällige jetzt ausführen",
     "finished": "Beendet",
+    "next": "Nächste: {{date}}",
     "frequencies": {
       "daily": "Täglich",
       "weekly": "Wöchentlich",

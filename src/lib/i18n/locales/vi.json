@@ -1062,6 +1062,7 @@
     "skip": "Bỏ qua lần tới",
     "runNow": "Chạy những khoản đến hạn",
     "finished": "Đã xong",
+    "next": "Lần tới: {{date}}",
     "frequencies": {
       "daily": "Hằng ngày",
       "weekly": "Hằng tuần",

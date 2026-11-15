@@ -1084,6 +1084,7 @@
     "skip": "Passer la prochaine",
     "runNow": "Exécuter les échéances",
     "finished": "Terminée",
+    "next": "Prochain : {{date}}",
     "frequencies": {
       "daily": "Quotidienne",
       "weekly": "Hebdomadaire",

@@ -136,9 +136,11 @@ const RecurringScreen = () => {
                     <Text variant="caption">
                       {t(`recurring.frequencies.${item.frequency}`)}
                       {item.nextRunAt
-                        ? ` · ${new Intl.DateTimeFormat(i18n.language, {
-                            dateStyle: 'medium',
-                          }).format(new Date(item.nextRunAt))}`
+                        ? ` · ${t('recurring.next', {
+                            date: new Intl.DateTimeFormat(i18n.language, {
+                              dateStyle: 'medium',
+                            }).format(new Date(item.nextRunAt)),
+                          })}`
                         : ` · ${t('recurring.finished')}`}
                     </Text>
                   </View>

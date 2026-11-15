@@ -1073,6 +1073,7 @@
     "skip": "Volgende overslaan",
     "runNow": "Vervallen nu uitvoeren",
     "finished": "Afgelopen",
+    "next": "Volgende: {{date}}",
     "frequencies": {
       "daily": "Dagelijks",
       "weekly": "Wekelijks",

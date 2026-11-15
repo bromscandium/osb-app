@@ -1062,6 +1062,7 @@
     "skip": "跳过下一次",
     "runNow": "执行已到期的",
     "finished": "已结束",
+    "next": "下次：{{date}}",
     "frequencies": {
       "daily": "每天",
       "weekly": "每周",
