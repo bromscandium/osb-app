@@ -555,7 +555,6 @@
     "greeting": "你好，我是你的助手。问我关于你的钱的问题。",
     "ask": "问助手",
     "placeholder": "输入内容",
-    "setup": "设置",
     "dictate": "语音输入",
     "listening": "正在聆听",
     "micRefused": "未允许使用麦克风",

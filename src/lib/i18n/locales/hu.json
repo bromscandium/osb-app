@@ -561,7 +561,6 @@
     "greeting": "Szia, az asszisztensed vagyok. Kérdezz a pénzedről.",
     "ask": "Kérdezd az asszisztenst",
     "placeholder": "Írj valamit",
-    "setup": "Beállítás",
     "dictate": "Mondd hangosan",
     "listening": "Hallgatom",
     "micRefused": "A mikrofon nem engedélyezett",

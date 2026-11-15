@@ -567,7 +567,6 @@
     "greeting": "Hola, soy tu asistente. Pregúntame sobre tu dinero.",
     "ask": "Pregunta al asistente",
     "placeholder": "Escribe algo",
-    "setup": "Configuración",
     "dictate": "Dilo en voz alta",
     "listening": "Escuchando",
     "micRefused": "El micrófono no está permitido",

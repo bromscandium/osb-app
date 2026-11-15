@@ -567,7 +567,6 @@
     "greeting": "Bonjour, je suis votre assistant. Posez-moi une question sur votre argent.",
     "ask": "Demander à l’assistant",
     "placeholder": "Écrivez quelque chose",
-    "setup": "Configuration",
     "dictate": "Dites-le à voix haute",
     "listening": "J’écoute",
     "micRefused": "Le microphone n’est pas autorisé",

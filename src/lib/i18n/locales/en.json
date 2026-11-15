@@ -561,7 +561,6 @@
     "greeting": "Hi, I'm your assistant. Ask me about your money.",
     "ask": "Ask Assistant",
     "placeholder": "Type something",
-    "setup": "Setup",
     "dictate": "Say it out loud",
     "listening": "Listening",
     "micRefused": "The microphone is not allowed",
