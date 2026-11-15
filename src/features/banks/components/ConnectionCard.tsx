@@ -64,8 +64,8 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
   const [tried, setTried] = useState(false);
 
   useEffect(() => {
-    if (tried) onReady(connection.id);
-  }, [tried, onReady, connection.id]);
+    if (tried && linked && own) onReady(connection.id);
+  }, [tried, linked, own, onReady, connection.id]);
 
   const credentials = async (): Promise<Record<string, string> | null> => {
     const state = await readCredentials(connection.id, connection.providerId);

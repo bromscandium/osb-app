@@ -112,7 +112,7 @@ interface Props {
 export const BankLinks = ({ onReady }: Props) => {
   const { t } = useTranslation();
   const [apps, setApps] = useState<string[] | null>(null);
-  const [links, setLinks] = useState<NoticeLink[]>([]);
+  const [links, setLinks] = useState<NoticeLink[] | null>(null);
   const [picking, setPicking] = useState<string | null>(null);
   const [own, setOwn] = useState<string[]>([]);
   const [holds, setHolds] = useState<Holding>('bank');
@@ -134,8 +134,8 @@ export const BankLinks = ({ onReady }: Props) => {
   }, [look]);
 
   useEffect(() => {
-    if (apps !== null) onReady();
-  }, [apps, onReady]);
+    if (apps !== null && links !== null && accounts) onReady();
+  }, [apps, links, accounts, onReady]);
 
   const held = (kind: Holding): string[] =>
     (apps ?? []).filter(
@@ -165,7 +165,7 @@ export const BankLinks = ({ onReady }: Props) => {
       return;
     }
 
-    const already = linksFor(links, picking).some(
+    const already = linksFor(links ?? [], picking).some(
       (one) => one.accountId === accountId,
     );
 
@@ -200,7 +200,7 @@ export const BankLinks = ({ onReady }: Props) => {
             <BankRow
               key={packageName}
               packageName={packageName}
-              linked={linksFor(links, packageName)
+              linked={linksFor(links ?? [], packageName)
                 .map((one) => named(one.accountId))
                 .filter(Boolean)
                 .join(' · ')}
