@@ -2,7 +2,11 @@ import { useTranslation } from 'react-i18next';
 
 import { ChipGroup } from '@/components/choice/ChipGroup';
 import { AmountRange } from '@/features/transactions/components/AmountRange';
-import { FilterShell } from '@/features/transactions/components/FilterShell';
+import {
+  differs,
+  FilterShell,
+  useStaged,
+} from '@/features/transactions/components/FilterShell';
 import { toggle } from '@/features/transactions/domain/filter';
 import { useFilterOptions } from '@/features/transactions/hooks/useFilterOptions';
 import { budgetPeriods } from '@/lib/db';
@@ -25,10 +29,11 @@ interface Props {
 
 export const BudgetFilterSheet = ({
   visible,
-  filter,
-  onChange,
+  filter: applied,
+  onChange: apply,
   onClose,
 }: Props) => {
+  const [filter, onChange] = useStaged(applied, visible);
   const { t } = useTranslation();
   const { accounts, categoriesByKind } = useFilterOptions();
   const categories =
@@ -38,7 +43,9 @@ export const BudgetFilterSheet = ({
     <FilterShell
       visible={visible}
       count={budgetFilterCount(filter)}
-      onReset={() => onChange(emptyBudgetFilter())}
+      changed={differs(filter, applied)}
+      onApply={() => apply(filter)}
+      onReset={() => apply(emptyBudgetFilter())}
       onClose={onClose}
     >
       <ChipGroup

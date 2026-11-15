@@ -1,7 +1,11 @@
 import { useTranslation } from 'react-i18next';
 
 import { ChipGroup } from '@/components/choice/ChipGroup';
-import { FilterShell } from '@/features/transactions/components/FilterShell';
+import {
+  differs,
+  FilterShell,
+  useStaged,
+} from '@/features/transactions/components/FilterShell';
 import { AmountRange } from '@/features/transactions/components/AmountRange';
 import { toggle } from '@/features/transactions/domain/filter';
 import { typeTint } from '@/features/transactions/domain/type-chips';
@@ -26,10 +30,11 @@ interface Props {
 
 export const RecurringFilterSheet = ({
   visible,
-  filter,
-  onChange,
+  filter: applied,
+  onChange: apply,
   onClose,
 }: Props) => {
+  const [filter, onChange] = useStaged(applied, visible);
   const { t } = useTranslation();
   const theme = useTheme();
   const { accounts, categoriesByKind } = useFilterOptions();
@@ -39,7 +44,9 @@ export const RecurringFilterSheet = ({
     <FilterShell
       visible={visible}
       count={count}
-      onReset={() => onChange(emptyRecurringFilter())}
+      changed={differs(filter, applied)}
+      onApply={() => apply(filter)}
+      onReset={() => apply(emptyRecurringFilter())}
       onClose={onClose}
     >
       <ChipGroup

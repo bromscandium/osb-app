@@ -4,7 +4,11 @@ import { useFilterOptions } from '../hooks/useFilterOptions';
 import { View } from 'react-native';
 
 import { ChipGroup } from '@/components/choice/ChipGroup';
-import { FilterShell } from '@/features/transactions/components/FilterShell';
+import {
+  differs,
+  FilterShell,
+  useStaged,
+} from '@/features/transactions/components/FilterShell';
 import { AmountRange } from './AmountRange';
 import { transactionStatuses, transactionTypes } from '@/lib/db';
 import {
@@ -94,10 +98,11 @@ const TransferChips = ({
 
 export const TransactionFilterSheet = ({
   visible,
-  filter,
-  onChange,
+  filter: applied,
+  onChange: apply,
   onClose,
 }: Props) => {
+  const [filter, onChange] = useStaged(applied, visible);
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const { accounts, categoriesByKind, tags } = useFilterOptions();
@@ -108,7 +113,9 @@ export const TransactionFilterSheet = ({
     <FilterShell
       visible={visible}
       count={count}
-      onReset={() => onChange({ ...emptyFilter(), query: filter.query })}
+      changed={differs(filter, applied)}
+      onApply={() => apply(filter)}
+      onReset={() => apply({ ...emptyFilter(), query: filter.query })}
       onClose={onClose}
     >
       <ChipGroup
