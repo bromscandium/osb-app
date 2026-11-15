@@ -1,0 +1,71 @@
+import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { Overlay } from '@/components/overlays/Overlay';
+import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { SheetScrollView } from '@/components/overlays/SheetScroll';
+import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
+
+interface Props {
+  visible: boolean;
+  count: number;
+  onReset: () => void;
+  onClose: () => void;
+  children: ReactNode;
+}
+
+export const FilterShell = ({
+  visible,
+  count,
+  onReset,
+  onClose,
+  children,
+}: Props) => {
+  const { t } = useTranslation();
+
+  return (
+    <Overlay visible={visible} onClose={onClose}>
+      <OverlayTitle
+        action={
+          count > 0 ? (
+            <Text variant="label" tone="primary">
+              {count}
+            </Text>
+          ) : null
+        }
+      >
+        {t('transactions.filters')}
+      </OverlayTitle>
+
+      <SheetScrollView
+        style={{ flexShrink: 1 }}
+        contentContainerStyle={{ paddingBottom: 32 }}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View className="gap-6">{children}</View>
+      </SheetScrollView>
+
+      <View className="mt-5 flex-row gap-2">
+        <View className="flex-1">
+          <Button
+            variant="outline"
+            label={t('transactions.reset')}
+            style={{ opacity: count === 0 ? 0.4 : 1 }}
+            onPress={() => {
+              if (count === 0) return;
+
+              onReset();
+              onClose();
+            }}
+          />
+        </View>
+        <View className="flex-1">
+          <Button label={t('transactions.apply')} onPress={onClose} />
+        </View>
+      </View>
+    </Overlay>
+  );
+};

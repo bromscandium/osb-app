@@ -4,12 +4,8 @@ import { useFilterOptions } from '../hooks/useFilterOptions';
 import { View } from 'react-native';
 
 import { ChipGroup } from '@/components/choice/ChipGroup';
+import { FilterShell } from '@/features/transactions/components/FilterShell';
 import { AmountRange } from './AmountRange';
-import { Overlay } from '@/components/overlays/Overlay';
-import { SheetScrollView } from '@/components/overlays/SheetScroll';
-import { OverlayTitle } from '@/components/overlays/OverlayTitle';
-import { Button } from '@/components/ui/Button';
-import { Text } from '@/components/ui/Text';
 import { transactionStatuses, transactionTypes } from '@/lib/db';
 import {
   activeFilterCount,
@@ -109,198 +105,159 @@ export const TransactionFilterSheet = ({
   const count = activeFilterCount(filter);
 
   return (
-    <Overlay visible={visible} onClose={onClose}>
-      <OverlayTitle
-        action={
-          count > 0 ? (
-            <Text variant="label" tone="primary">
-              {count}
-            </Text>
-          ) : null
+    <FilterShell
+      visible={visible}
+      count={count}
+      onReset={() => onChange({ ...emptyFilter(), query: filter.query })}
+      onClose={onClose}
+    >
+      <ChipGroup
+        title={t('transactions.period')}
+        expanded
+        options={datePeriods.map((period) => ({
+          value: period,
+          label: t(`transactions.periods.${period}`),
+        }))}
+        selected={[filter.period]}
+        onToggle={(period) =>
+          onChange({
+            ...filter,
+            period,
+            custom:
+              period === 'custom' && filter.custom.from === null
+                ? monthSoFar(new Date())
+                : filter.custom,
+          })
         }
-      >
-        {t('transactions.filters')}
-      </OverlayTitle>
+      />
 
-      <SheetScrollView
-        style={{ flexShrink: 1 }}
-        contentContainerStyle={{ paddingBottom: 32 }}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-      >
-        <View className="gap-6">
-          <ChipGroup
-            title={t('transactions.period')}
-            expanded
-            options={datePeriods.map((period) => ({
-              value: period,
-              label: t(`transactions.periods.${period}`),
-            }))}
-            selected={[filter.period]}
-            onToggle={(period) =>
-              onChange({
-                ...filter,
-                period,
-                custom:
-                  period === 'custom' && filter.custom.from === null
-                    ? monthSoFar(new Date())
-                    : filter.custom,
-              })
-            }
-          />
-
-          {filter.period === 'custom' ? (
-            <View className="flex-row gap-2">
-              <View className="flex-1">
-                <CalendarField
-                  quiet
-                  short
-                  label={t('reports.from')}
-                  value={filter.custom.from ?? new Date().toISOString()}
-                  locale={i18n.language}
-                  todayLabel={t('common.today')}
-                  onChange={(from) =>
-                    onChange({
-                      ...filter,
-                      custom: { ...filter.custom, from: dayStart(from) },
-                    })
-                  }
-                />
-              </View>
-
-              <View className="flex-1">
-                <CalendarField
-                  quiet
-                  short
-                  label={t('reports.to')}
-                  value={filter.custom.to ?? new Date().toISOString()}
-                  locale={i18n.language}
-                  todayLabel={t('common.today')}
-                  onChange={(to) =>
-                    onChange({
-                      ...filter,
-                      custom: { ...filter.custom, to: dayEnd(to) },
-                    })
-                  }
-                />
-              </View>
-            </View>
-          ) : null}
-
-          <AmountRange
-            min={filter.minAmount}
-            max={filter.maxAmount}
-            onChange={({ min, max }) =>
-              onChange({ ...filter, minAmount: min, maxAmount: max })
-            }
-          />
-
-          <ChipGroup
-            title={t('transactions.filterTypes')}
-            expanded
-            options={[
-              ...transactionTypes.map((type) => ({
-                value: type,
-                label: t(`transactions.type.${type}`),
-                tint: typeTint(type, theme),
-              })),
-              {
-                value: SPLIT,
-                label: t('transactions.splitKind'),
-                tint: theme.primary,
-              },
-            ]}
-            selected={[...filter.types, ...(filter.split ? [SPLIT] : [])]}
-            onToggle={(type) =>
-              type === SPLIT
-                ? onChange({ ...filter, split: !filter.split })
-                : onChange({ ...filter, types: toggle(filter.types, type) })
-            }
-          />
-
-          <ChipGroup
-            title={t('transactions.status')}
-            options={transactionStatuses.map((status) => ({
-              value: status,
-              label: t(`transactions.statuses.${status}`),
-            }))}
-            selected={filter.statuses}
-            onToggle={(status) =>
-              onChange({ ...filter, statuses: toggle(filter.statuses, status) })
-            }
-          />
-
-          {accounts.length > 0 ? (
-            <ChipGroup
-              title={t('transactions.filterAccounts')}
-              badges
-              options={accounts}
-              selected={filter.accountIds}
-              onToggle={(id) =>
+      {filter.period === 'custom' ? (
+        <View className="flex-row gap-2">
+          <View className="flex-1">
+            <CalendarField
+              quiet
+              short
+              label={t('reports.from')}
+              value={filter.custom.from ?? new Date().toISOString()}
+              locale={i18n.language}
+              todayLabel={t('common.today')}
+              onChange={(from) =>
                 onChange({
                   ...filter,
-                  accountIds: toggle(filter.accountIds, id),
+                  custom: { ...filter.custom, from: dayStart(from) },
                 })
               }
             />
-          ) : null}
+          </View>
 
-          {categoriesByKind.map((group) =>
-            group.options.length > 0 ? (
-              <ChipGroup
-                key={group.kind}
-                title={t(`transactions.filterCategories.${group.kind}`)}
-                badges
-                options={group.options}
-                selected={filter.categoryIds}
-                onToggle={(id) =>
-                  onChange({
-                    ...filter,
-                    categoryIds: toggle(filter.categoryIds, id),
-                  })
-                }
-              />
-            ) : null,
-          )}
-
-          {tags.length > 0 ? (
-            <ChipGroup
-              title={t('transactions.tags')}
-              badges
-              options={tags}
-              selected={filter.tagIds}
-              onToggle={(id) =>
-                onChange({ ...filter, tagIds: toggle(filter.tagIds, id) })
+          <View className="flex-1">
+            <CalendarField
+              quiet
+              short
+              label={t('reports.to')}
+              value={filter.custom.to ?? new Date().toISOString()}
+              locale={i18n.language}
+              todayLabel={t('common.today')}
+              onChange={(to) =>
+                onChange({
+                  ...filter,
+                  custom: { ...filter.custom, to: dayEnd(to) },
+                })
               }
             />
-          ) : null}
+          </View>
+        </View>
+      ) : null}
 
-          <TransferChips
-            accounts={accounts}
-            filter={filter}
-            onChange={onChange}
+      <AmountRange
+        min={filter.minAmount}
+        max={filter.maxAmount}
+        onChange={({ min, max }) =>
+          onChange({ ...filter, minAmount: min, maxAmount: max })
+        }
+      />
+
+      <ChipGroup
+        title={t('transactions.filterTypes')}
+        expanded
+        options={[
+          ...transactionTypes.map((type) => ({
+            value: type,
+            label: t(`transactions.type.${type}`),
+            tint: typeTint(type, theme),
+          })),
+          {
+            value: SPLIT,
+            label: t('transactions.splitKind'),
+            tint: theme.primary,
+          },
+        ]}
+        selected={[...filter.types, ...(filter.split ? [SPLIT] : [])]}
+        onToggle={(type) =>
+          type === SPLIT
+            ? onChange({ ...filter, split: !filter.split })
+            : onChange({ ...filter, types: toggle(filter.types, type) })
+        }
+      />
+
+      <ChipGroup
+        title={t('transactions.status')}
+        options={transactionStatuses.map((status) => ({
+          value: status,
+          label: t(`transactions.statuses.${status}`),
+        }))}
+        selected={filter.statuses}
+        onToggle={(status) =>
+          onChange({ ...filter, statuses: toggle(filter.statuses, status) })
+        }
+      />
+
+      {accounts.length > 0 ? (
+        <ChipGroup
+          title={t('transactions.filterAccounts')}
+          badges
+          options={accounts}
+          selected={filter.accountIds}
+          onToggle={(id) =>
+            onChange({
+              ...filter,
+              accountIds: toggle(filter.accountIds, id),
+            })
+          }
+        />
+      ) : null}
+
+      {categoriesByKind.map((group) =>
+        group.options.length > 0 ? (
+          <ChipGroup
+            key={group.kind}
+            title={t(`transactions.filterCategories.${group.kind}`)}
+            badges
+            options={group.options}
+            selected={filter.categoryIds}
+            onToggle={(id) =>
+              onChange({
+                ...filter,
+                categoryIds: toggle(filter.categoryIds, id),
+              })
+            }
           />
-        </View>
-      </SheetScrollView>
+        ) : null,
+      )}
 
-      <View className="mt-5 flex-row gap-2">
-        <View className="flex-1">
-          <Button
-            variant="outline"
-            label={t('transactions.reset')}
-            style={{ opacity: count === 0 ? 0.4 : 1 }}
-            onPress={() => {
-              if (count === 0) return;
+      {tags.length > 0 ? (
+        <ChipGroup
+          title={t('transactions.tags')}
+          badges
+          options={tags}
+          selected={filter.tagIds}
+          onToggle={(id) =>
+            onChange({ ...filter, tagIds: toggle(filter.tagIds, id) })
+          }
+        />
+      ) : null}
 
-              onChange({ ...emptyFilter(), query: filter.query });
-              onClose();
-            }}
-          />
-        </View>
-        <View className="flex-1">
-          <Button label={t('transactions.apply')} onPress={onClose} />
-        </View>
-      </View>
-    </Overlay>
+      <TransferChips accounts={accounts} filter={filter} onChange={onChange} />
+    </FilterShell>
   );
 };
