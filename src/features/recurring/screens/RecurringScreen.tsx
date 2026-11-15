@@ -55,10 +55,15 @@ const RecurringScreen = () => {
   const { data: accountRows } = useLiveQuery(accountListQuery());
   const { data: categoryRows } = useLiveQuery(categoryListQuery());
 
-  const nameOf = (
-    list: readonly { id: string; name: string }[] | undefined,
+  const pieceOf = (
+    list:
+      readonly { id: string; name: string; color: string | null }[] | undefined,
     id: string | null,
-  ) => (list ?? []).find((one) => one.id === id)?.name ?? null;
+  ) => {
+    const found = (list ?? []).find((one) => one.id === id);
+
+    return found ? { text: found.name, color: found.color } : null;
+  };
   const [query, setQuery] = useState('');
 
   const needle = query.trim().toLowerCase();
@@ -137,18 +142,33 @@ const RecurringScreen = () => {
                     <Text>{template.note ?? t('recurring.untitled')}</Text>
                     <Text variant="caption" numberOfLines={1}>
                       {[
-                        nameOf(categoryRows, template.categoryId),
-                        nameOf(accountRows, template.accountId),
-                        item.nextRunAt
-                          ? t('recurring.next', {
-                              date: new Intl.DateTimeFormat(i18n.language, {
-                                dateStyle: 'medium',
-                              }).format(new Date(item.nextRunAt)),
-                            })
-                          : t('recurring.finished'),
+                        pieceOf(categoryRows, template.categoryId),
+                        pieceOf(accountRows, template.accountId),
+                        {
+                          text: item.nextRunAt
+                            ? t('recurring.next', {
+                                date: new Intl.DateTimeFormat(i18n.language, {
+                                  dateStyle: 'medium',
+                                }).format(new Date(item.nextRunAt)),
+                              })
+                            : t('recurring.finished'),
+                          color: null,
+                        },
                       ]
-                        .filter(Boolean)
-                        .join(' · ')}
+                        .filter((piece) => piece !== null)
+                        .map((piece, at) => (
+                          <Text key={piece.text} variant="caption">
+                            {at > 0 ? ' · ' : ''}
+                            <Text
+                              variant="caption"
+                              style={
+                                piece.color ? { color: piece.color } : undefined
+                              }
+                            >
+                              {piece.text}
+                            </Text>
+                          </Text>
+                        ))}
                     </Text>
                   </View>
 
