@@ -1,6 +1,6 @@
 import { readKey } from '@/features/settings/domain/key-store';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
-import { vendorById } from '@/lib/ai/registry';
+import { aiVendors, vendorById } from '@/lib/ai/registry';
 import type { AiVendor } from '@/lib/ai/types';
 
 const KEYS = { vendor: 'ai.vendor', model: 'ai.model' } as const;
@@ -52,4 +52,20 @@ export const readReady = async (): Promise<ReadyState> => {
   if (state.kind === 'open') return { kind: 'ready', choice, key: state.value };
 
   return { kind: 'noKey', choice };
+};
+
+export const MODELS = ['ai', 'models'];
+
+export const vendorModels = async (): Promise<Record<string, string>> => {
+  const pairs = await Promise.all(
+    aiVendors.map(
+      async (vendor) =>
+        [
+          vendor.id,
+          (await vendorModel(vendor.id)) || (vendor.models[0] ?? ''),
+        ] as const,
+    ),
+  );
+
+  return Object.fromEntries(pairs);
 };

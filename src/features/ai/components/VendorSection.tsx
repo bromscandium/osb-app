@@ -8,7 +8,13 @@ import { SelectRow } from '@/components/rows/SelectRow';
 import { IconButton } from '@/components/ui/IconButton';
 import { ModelSheet } from '@/features/ai/components/ModelSheet';
 import { useTheme } from '@/lib/theme';
-import { READY, readReady, setChoice } from '@/features/ai/domain/choice';
+import {
+  MODELS,
+  READY,
+  readReady,
+  setChoice,
+  vendorModels,
+} from '@/features/ai/domain/choice';
 import { aiVendors } from '@/lib/ai/registry';
 
 export const VendorSection = () => {
@@ -19,9 +25,15 @@ export const VendorSection = () => {
 
   const { data: state } = useQuery({ queryKey: READY, queryFn: readReady });
 
+  const { data: models } = useQuery({
+    queryKey: MODELS,
+    queryFn: vendorModels,
+  });
+
   const chosen = state?.kind === 'noVendor' ? null : (state?.choice ?? null);
 
-  const refresh = () => void queryClient.invalidateQueries({ queryKey: READY });
+  const refresh = () =>
+    void queryClient.invalidateQueries({ queryKey: ['ai'] });
 
   const choose = (vendorId: string) => {
     void setChoice(vendorId).then(refresh);
@@ -39,7 +51,7 @@ export const VendorSection = () => {
             <View key={vendor.id}>
               <SelectRow
                 name={vendor.displayName}
-                subtitle={picked ? chosen.model : null}
+                subtitle={models?.[vendor.id] ?? null}
                 selected={picked}
                 divided={at < aiVendors.length - 1}
                 leading={
@@ -58,7 +70,6 @@ export const VendorSection = () => {
           );
         })}
       </Section>
-
 
       {tuned ? (
         <ModelSheet
