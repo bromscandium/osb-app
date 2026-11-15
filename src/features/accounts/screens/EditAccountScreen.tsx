@@ -49,20 +49,6 @@ const EditActions = ({
 
   return (
     <View className="flex-row items-center gap-1">
-      <IconButton
-        icon="Check"
-        label={t('common.save')}
-        tone={theme.primary}
-        onPress={onSave}
-      />
-
-      <IconButton
-        icon={archived ? 'ArchiveRestore' : 'Archive'}
-        label={archived ? t('common.restore') : t('accounts.archive')}
-        tone={theme.mutedForeground}
-        onPress={onArchive}
-      />
-
       {archived ? (
         <IconButton
           icon="Trash2"
@@ -71,6 +57,20 @@ const EditActions = ({
           onPress={onRemove}
         />
       ) : null}
+
+      <IconButton
+        icon={archived ? 'ArchiveRestore' : 'Archive'}
+        label={archived ? t('common.restore') : t('accounts.archive')}
+        tone={theme.mutedForeground}
+        onPress={onArchive}
+      />
+
+      <IconButton
+        icon="Check"
+        label={t('common.save')}
+        tone={theme.primary}
+        onPress={onSave}
+      />
     </View>
   );
 };
