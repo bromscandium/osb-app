@@ -52,7 +52,12 @@ export const gemini: AiVendor = {
   id: 'gemini',
   displayName: 'Google Gemini',
   keySlot: 'ai.gemini',
-  models: ['gemini-3.5-flash-lite'],
+  models: [
+    'gemini-4-hydrogen',
+    'gemini-4-argon',
+    'gemini-3.8-flash',
+    'gemini-3.7-flash',
+  ],
 
   ask: async (key, model, request) => {
     const result = await postJson(

@@ -15,26 +15,25 @@ export interface AiChoice {
 export const chosenVendorId = (): Promise<string | null> =>
   readSetting(KEYS.vendor);
 
-export const chosenModel = (): Promise<string | null> =>
-  readSetting(KEYS.model);
+const modelKey = (vendorId: string) => `${KEYS.model}.${vendorId}`;
 
-export const setChoice = async (
+export const vendorModel = async (vendorId: string): Promise<string | null> =>
+  (await readSetting(modelKey(vendorId))) ?? null;
+
+export const setVendorModel = (
   vendorId: string,
   model: string,
-): Promise<void> => {
-  await writeSetting(KEYS.vendor, vendorId);
-  await writeSetting(KEYS.model, model);
-};
+): Promise<void> => writeSetting(modelKey(vendorId), model.trim());
+
+export const setChoice = (vendorId: string): Promise<void> =>
+  writeSetting(KEYS.vendor, vendorId);
 
 export const readChoice = async (): Promise<AiChoice | null> => {
   const vendor = vendorById(await chosenVendorId());
   if (!vendor) return null;
 
-  const stored = await chosenModel();
-  const model =
-    stored && vendor.models.includes(stored)
-      ? stored
-      : (vendor.models[0] ?? '');
+  const stored = await vendorModel(vendor.id);
+  const model = stored || (vendor.models[0] ?? '');
 
   return model.length > 0 ? { vendor, model } : null;
 };
