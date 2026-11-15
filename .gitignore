@@ -39,7 +39,8 @@ scripts/data/
 *.osb
 
 # --- local tooling, not part of the app ---
-scripts/
+scripts/*
+!scripts/sounds.ts
 
 # decisions taken while working alone, to revisit together
 DECISIONS.md

@@ -49,6 +49,7 @@
     "test:mutation": "stryker run",
     "prepare": "husky",
     "db:seed": "bun scripts/seed.ts",
+    "sounds": "bun scripts/sounds.ts",
     "db:import": "bun scripts/import-fydb.ts",
     "icons:generate": "bun scripts/make-icons.ts",
     "format:check": "prettier --check .",
