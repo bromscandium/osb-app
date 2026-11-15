@@ -24,6 +24,8 @@ import {
   type RecurrenceTemplate,
 } from '@/lib/db/repositories/recurrences';
 import { formatMoney, fromMicros, microsFromRaw } from '@/lib/money';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { LAYOUT } from '@/config/spacing';
 import { useClosable } from '@/hooks/useClosable';
 
@@ -50,6 +52,13 @@ const RecurringScreen = () => {
   const { t, i18n } = useTranslation();
 
   const { data } = useLiveQuery(recurrenceListQuery());
+  const { data: accountRows } = useLiveQuery(accountListQuery());
+  const { data: categoryRows } = useLiveQuery(categoryListQuery());
+
+  const nameOf = (
+    list: readonly { id: string; name: string }[] | undefined,
+    id: string | null,
+  ) => (list ?? []).find((one) => one.id === id)?.name ?? null;
   const [query, setQuery] = useState('');
 
   const needle = query.trim().toLowerCase();
@@ -126,14 +135,20 @@ const RecurringScreen = () => {
                 <View className={`flex-row items-center ${LAYOUT.inlineGap}`}>
                   <View className="flex-1">
                     <Text>{template.note ?? t('recurring.untitled')}</Text>
-                    <Text variant="caption">
-                      {item.nextRunAt
-                        ? `${t('recurring.next', {
-                            date: new Intl.DateTimeFormat(i18n.language, {
-                              dateStyle: 'medium',
-                            }).format(new Date(item.nextRunAt)),
-                          })}`
-                        : t('recurring.finished')}
+                    <Text variant="caption" numberOfLines={1}>
+                      {[
+                        nameOf(categoryRows, template.categoryId),
+                        nameOf(accountRows, template.accountId),
+                        item.nextRunAt
+                          ? t('recurring.next', {
+                              date: new Intl.DateTimeFormat(i18n.language, {
+                                dateStyle: 'medium',
+                              }).format(new Date(item.nextRunAt)),
+                            })
+                          : t('recurring.finished'),
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
                     </Text>
                   </View>
 
