@@ -53,24 +53,6 @@ export const ORGANISE_ENTRIES: HubEntry[] = [
 
 export const SETTINGS_ENTRIES: HubEntry[] = [
   {
-    href: '/transactions',
-    labelKey: 'transactions.settings',
-    icon: 'Receipt',
-    tint: '#3A7DF0',
-  },
-  {
-    href: '/ai/setup',
-    labelKey: 'settings.ai',
-    icon: 'Bot',
-    tint: '#8A63D2',
-  },
-  {
-    href: '/banks',
-    labelKey: 'tabs.banks',
-    icon: 'Landmark',
-    tint: '#2FA8A0',
-  },
-  {
     href: '/currency',
     labelKey: 'currency.title',
     icon: 'Coins',
@@ -89,6 +71,24 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
     tint: '#C7543F',
   },
   {
+    href: '/transactions',
+    labelKey: 'transactions.settings',
+    icon: 'Receipt',
+    tint: '#3A7DF0',
+  },
+  {
+    href: '/banks',
+    labelKey: 'tabs.banks',
+    icon: 'Landmark',
+    tint: '#2FA8A0',
+  },
+  {
+    href: '/storage',
+    labelKey: 'data.title',
+    icon: 'DatabaseBackup',
+    tint: '#6B7A8F',
+  },
+  {
     href: '/appearance',
     labelKey: 'settings.appearance',
     icon: 'Palette',
@@ -101,10 +101,10 @@ export const SETTINGS_ENTRIES: HubEntry[] = [
     tint: '#4FA3D9',
   },
   {
-    href: '/storage',
-    labelKey: 'data.title',
-    icon: 'DatabaseBackup',
-    tint: '#6B7A8F',
+    href: '/ai/setup',
+    labelKey: 'settings.ai',
+    icon: 'Bot',
+    tint: '#8A63D2',
   },
 ];
 
