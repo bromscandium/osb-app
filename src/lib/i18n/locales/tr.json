@@ -414,6 +414,7 @@
     "errorRateLimited": "Banka bir mola istiyor. Bir dakika sonra deneyin.",
     "errorMalformed": "Banka okunamayan bir şeyle yanıt verdi",
     "errorUnsupported": "Bu bağlantı bunu yapamıyor",
+    "errorUnavailable": "Banka şu anda yanıt vermiyor. Daha sonra tekrar deneyin.",
     "manageHint": "Burada eklediğiniz bağlantı Bankalar bölümünde görünür; hesapları orada bağlanır ve eşitlenir.",
     "linked": "Hesap bağlandı",
     "linkFailed": "Bu hesap bağlanamadı",
@@ -553,14 +554,13 @@
     "saved": "İşlem kaydedildi",
     "mode": "Mod",
     "clearChat": "Sohbeti temizle",
-    "clearChatHint": "Tüm mesajlar silinir. Sohbet bir gün kullanılmazsa kendiliğinden de temizlenir.",
+    "clearChatHint": "Tüm mesajlar silinir.",
     "cited": "İşlemler",
     "showAllCited_one": "{{count}} işlemi göster",
     "showAllCited_other": "{{count}} işlemin tümünü göster",
     "greeting": "Merhaba, ben asistanınım. Paranız hakkında sorun.",
     "ask": "Asistana sor",
     "placeholder": "Bir şeyler yazın",
-    "setup": "Kurulum",
     "dictate": "Sesle söyle",
     "listening": "Dinliyorum",
     "micRefused": "Mikrofona izin verilmedi",
@@ -570,7 +570,16 @@
     "allowOnce": "Sadece bu sefer",
     "alwaysAuto": "Her zaman",
     "missing": "Eksik: {{fields}}",
-    "allowed": "İzin verildi"
+    "allowed": "İzin verildi",
+    "errors": {
+      "credentials": "Sağlayıcı anahtarı reddetti.",
+      "rateLimited": "Bu anahtarın limiti şimdilik doldu. Daha sonra tekrar deneyin.",
+      "unsupported": "Böyle bir model yok. Adını kontrol edin.",
+      "network": "Sağlayıcıya ulaşılamadı.",
+      "malformed": "Model okunamayan bir yanıt verdi.",
+      "unavailable": "Model şu anda aşırı yüklü. Daha sonra tekrar deneyin.",
+      "noneAnswered": "Ne {{model}} ne de {{fallback}} yanıt verdi. Daha sonra tekrar deneyin."
+    }
   },
   "security": {
     "appLock": "Uygulama kilidi",
@@ -761,7 +770,11 @@
     "updated": "Döviz kurları güncellendi",
     "unavailable": "Döviz kurları güncellenemedi",
     "never": "Hiç güncellenmedi",
-    "lastUpdated": "Güncellendi {{when}}"
+    "lastUpdated": "Güncellendi {{when}}",
+    "ownSource": "Kur URL'si",
+    "ownFound_one": "{{count}} kur bulundu",
+    "ownFound_other": "{{count}} kur bulundu",
+    "ownInvalid": "Bu adres hiç kur döndürmüyor."
   },
   "currency": {
     "title": "Para birimi",
@@ -804,8 +817,8 @@
       },
       "kept": {
         "title": "Ne saklanır ve ne kadar süreyle",
-        "summary": "Konuşma telefonda kalır ve kendiliğinden temizlenir.",
-        "body": "## Konuşmanın saklandığı yer\n\nBu telefonda, uygulamanın kendi depolama alanında, defterle birlikte. Hiçbir yere senkronize edilmez ve dışa aktardığınız bir yedeğin parçası değildir.\n\n---\n\n## Ne kadar süre kaldığı\n\n- Ekrandan ayrılmaktan ve uygulamayı kapatmaktan sağ çıkar, böylece bir yanıta geri dönebilirsiniz.\n- Siz kullanmadan bir gün geçtiğinde kendi kendini temizler.\n\nİstediğiniz zaman kendiniz de temizleyebilirsiniz:\n\n1. Sohbet başlığındaki çöp kutusu.\n2. Kurulum sekmesinin altındaki düğme.\n\nHer ikisi de her mesajı hemen kaldırır.\n\n---\n\n## Sağlayıcının sakladıkları\n\nBu sizinle onun arasındaki bir konudur ve şartlarını okumaya değer.\n\n> Bu uygulamanın kontrol ettiği şey, \"Asistanın görebildikleri\" bölümünde açıklanan gönderdiği veridir. Sonrasında ne olacağı bizim değil onların politikasıdır.\n\n---\n\n## Taslaklar\n\nAsistanın önerdiği ancak asla kaydetmediğiniz bir işlem, defterin değil konuşmanın bir parçasıdır. Sohbeti temizlemek onu kaldırır. Asla bir işlem olmamıştır."
+        "summary": "Sohbet, siz temizleyene kadar telefonda kalır.",
+        "body": "## Konuşmanın saklandığı yer\n\nBu telefonda, uygulamanın kendi depolama alanında, defterle birlikte. Hiçbir yere senkronize edilmez ve dışa aktardığınız bir yedeğin parçası değildir.\n\n---\n\n## Ne kadar süre kaldığı\n\n- Ekrandan ayrılmaktan ve uygulamayı kapatmaktan sağ çıkar, böylece bir yanıta geri dönebilirsiniz.\n\nİstediğiniz zaman kendiniz de temizleyebilirsiniz:\n\n1. Sohbet başlığındaki çöp kutusu.\n2. Kurulum sekmesinin altındaki düğme.\n\nHer ikisi de her mesajı hemen kaldırır.\n\n---\n\n## Sağlayıcının sakladıkları\n\nBu sizinle onun arasındaki bir konudur ve şartlarını okumaya değer.\n\n> Bu uygulamanın kontrol ettiği şey, \"Asistanın görebildikleri\" bölümünde açıklanan gönderdiği veridir. Sonrasında ne olacağı bizim değil onların politikasıdır.\n\n---\n\n## Taslaklar\n\nAsistanın önerdiği ancak asla kaydetmediğiniz bir işlem, defterin değil konuşmanın bir parçasıdır. Sohbeti temizlemek onu kaldırır. Asla bir işlem olmamıştır."
       },
       "wrong": {
         "title": "Yanlış sonuçlar verdiğinde",
@@ -914,6 +927,11 @@
         "title": "Bir işlemin kurunu neden koruduğu",
         "summary": "Bugünün kuru değiştiğinde geçmiş değişmez.",
         "body": "Başka bir para birimindeki bir işlem kaydedildiğinde, o günün kuru içine yazılır ve orada kalır.\n\n---\n\n## Bunun engellediği durumlar\n\nBu olmasaydı, mart ayında yurt dışında alınan bir kahve, uygulamayı her açışınızda farklı bir fiyata mal olurdu — bu durum herhangi bir şey olduğundan değil, bir tablo değiştiğinden kaynaklanırdı. Geçen yıldan bir rapor her sabah farklı bir rapor olurdu ve içindeki hiçbir rakam bir fişle karşılaştırılamazdı.\n\n## Saklanan veriler\n\nHer satırla birlikte üç şey taşınır:\n\n1. Ödendiği para birimindeki tutar.\n2. Hesap başka bir para birimini tuttuğunda, hesaptan fiilen çıkan tutar.\n3. Yazıldığı andaki baz para birimine olan kur.\n\n## Yeniden hesaplamaya ihtiyaç duyduğunuz anlar\n\nİşlemi düzenleyin. Kuru diğer alanlar gibidir ve her iki yönü de okunabilir — bir para biriminin diğerine maliyeti ve bunun tersi.\n\n> Bir kart ödemesini günler sonra takas eden bir banka, genellikle satın alma gününden farklı bir kur kullanır. Hesaptan fiilen çıkan rakam girilmesi gereken rakamdır."
+      },
+      "own": {
+        "title": "Kendi kur kaynağınız",
+        "summary": "Kur listesiyle yanıt veren her adres uygulamayı besleyebilir.",
+        "body": "Kurlar varsayılan olarak ücretsiz, herkese açık bir kaynaktan gelir. **Para birimleri** altında, her sekmenin en altında, daha iyisi için bir anahtar ekleyebilir veya kendi adresinizi verebilirsiniz.\n\n---\n\n## Anahtarlar\n\n- **Para birimleri** — bir ExchangeRate-API anahtarı sınırları ve güncelliği artırır.\n- **Kripto** — bir CoinGecko anahtarı.\n- **Metaller** — bir Metals-API anahtarı. Metaller yalnızca onunla görünür.\n\nAnahtar eklemek veya değiştirmek mevcut tüm kurları korur. Yenileme ekler ve günceller; hiçbir şeyi silmez.\n\n## Kendi adresiniz\n\nAdresi, temel para biriminin yerine `{base}` gelecek şekilde yazın, örneğin `https://example.com/latest/{base}`. Uygulama `{base}` yerine temel para biriminizi koyar ve yanıtı okur.\n\nYanıt, `rates`, `conversion_rates` veya `data` altında bir kur listesi içeren JSON ise kabul edilir: her kod harfle başlayan iki ila on harf ya da rakamdır ve her kur pozitif bir sayıdır. `base` veya `base_code` alanı kurların hangi para biriminde verildiğini söyler ve kurlar sizinkine çevrilir.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nBaşka hiçbir yerde olmayan bir kod, örneğin `MYCOIN`, bir hesapta kullanılmaya hazır, kendi başına bir para birimi olur.\n\n> **Denetle** adresi bir kez çağırır ve kaç kur bulduğunu söyler."
       }
     },
     "data": {
@@ -1088,13 +1106,10 @@
   },
   "apiKeys": {
     "banking": "Bankacılık",
-    "ai": "Yapay zekâ sağlayıcıları",
     "rates": "Kurlar ve kripto",
     "metals": "Metaller",
-    "aiHint": "Kullandığın sağlayıcının anahtarını ekle. Modeli asistanda seçersin.",
     "ratesHint": "Kurlar anahtarsız da çalışır. Kendi anahtarın limitleri yükseltir.",
     "metalsHint": "Anahtar olmadan metaller gösterilmez.",
-    "providerHint": "Anahtar cihazın anahtar deposunda kalır.",
     "fiatHint": "Döviz kurları.",
     "cryptoHint": "Kripto kurları.",
     "check": "Denetle",
@@ -1103,7 +1118,6 @@
     "keyInvalid": "Anahtar reddedildi",
     "keyUnknown": "Denetlenemedi",
     "currencies": "Para birimleri",
-    "aiShort": "AI",
     "attempts": "Deneme",
     "eraseAfter": "Yanlış denemelerden sonra sil"
   },
@@ -1112,14 +1126,10 @@
     "tabSystem": "Bildirimler",
     "tabInApp": "Uygulama içinde",
     "budgetNear": "Bütçe tükenmek üzere",
-    "budgetNearHint": "Bir bütçe sınırının onda dokuzunu aştığında.",
     "budgetOver": "Bütçe aşıldı",
-    "budgetOverHint": "Bir bütçe sınırını aştığında.",
     "recurringDue": "Düzenli ödeme vakti",
-    "recurringDueHint": "El ile girdiğiniz her ödemenin kendi hatırlatıcısı vardır; düzenleyicisinde başka ayarlanmadıkça bir gün önce saat 12:00’de.",
     "recurringDueBody": "{{name}} ödemesinin vakti geldi",
     "draftsWaiting": "Taslaklar bekliyor",
-    "draftsWaitingHint": "Bazı kayıtlar hâlâ taslak.",
     "draftsCount_one": "{{count}} taslak doldurulmayı bekliyor.",
     "draftsCount_other": "{{count}} taslak doldurulmayı bekliyor.",
     "systemHint": "Android tarafından gönderilir, uygulama kapalıyken gelir.",
@@ -1128,14 +1138,17 @@
     "atTime": "Saat",
     "daysBefore": "Kaç gün önce",
     "allow": "İzin ver",
-    "channelLimits": "Limitler",
-    "channelLimitsHint": "Zaten aştığınız bir bütçe.",
-    "channelReminders": "Hatırlatmalar",
-    "channelRemindersHint": "Ödemeler, bekleyen taslaklar.",
+    "channelBudgetNear": "Bütçe tükenmek üzere",
+    "channelBudgetNearHint": "Bir bütçe sınırının onda dokuzunu aştığında.",
+    "channelBudgetOver": "Bütçe aşıldı",
+    "channelBudgetOverHint": "Bir bütçe sınırını aştığında.",
+    "channelRecurringDue": "Düzenli ödeme vakti",
+    "channelRecurringDueHint": "El ile girdiğiniz her ödemenin kendi hatırlatıcısı vardır; düzenleyicisinde başka ayarlanmadıkça bir gün önce saat 12:00’de.",
+    "channelDraftsWaiting": "Taslaklar bekliyor",
+    "channelDraftsWaitingHint": "Bazı kayıtlar hâlâ taslak.",
     "channelSync": "Eşitleme",
     "channelSyncHint": "Bankanın deftere kendi yazdıkları.",
     "confirmations": "Onayları uygulamada göster",
-    "confirmationsHint": "Hatalar her zaman gösterilir.",
     "general": "Genel"
   },
   "notices": {

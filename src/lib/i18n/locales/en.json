@@ -414,6 +414,7 @@
     "errorRateLimited": "The bank is asking for a pause. Try again in a minute.",
     "errorMalformed": "The bank replied with something unreadable",
     "errorUnsupported": "This connection cannot do that",
+    "errorUnavailable": "The bank is not answering right now. Try again later.",
     "manageHint": "A connection you add here appears under Banks, where its accounts are linked and synced.",
     "linked": "Account linked",
     "linkFailed": "Could not link this account",
@@ -553,14 +554,13 @@
     "saved": "Transaction saved",
     "mode": "Mode",
     "clearChat": "Clear the chat",
-    "clearChatHint": "Every message goes. The chat also clears itself after a day unused.",
+    "clearChatHint": "Every message goes.",
     "cited": "Transactions",
     "showAllCited_one": "Show {{count}} transaction",
     "showAllCited_other": "Show all {{count}} transactions",
     "greeting": "Hi, I'm your assistant. Ask me about your money.",
     "ask": "Ask Assistant",
     "placeholder": "Type something",
-    "setup": "Setup",
     "dictate": "Say it out loud",
     "listening": "Listening",
     "micRefused": "The microphone is not allowed",
@@ -570,7 +570,16 @@
     "allowOnce": "Just this once",
     "alwaysAuto": "Always",
     "missing": "Still missing: {{fields}}",
-    "allowed": "Allowed"
+    "allowed": "Allowed",
+    "errors": {
+      "credentials": "The provider refused the key.",
+      "rateLimited": "The limit on this key is used up for now. Try again later.",
+      "unsupported": "There is no such model. Check its name.",
+      "network": "Could not reach the provider.",
+      "malformed": "The model replied with something unreadable.",
+      "unavailable": "The model is overloaded right now. Try again later.",
+      "noneAnswered": "Neither {{model}} nor {{fallback}} answered. Try again later."
+    }
   },
   "security": {
     "appLock": "App lock",
@@ -761,7 +770,11 @@
     "updated": "Exchange rates updated",
     "unavailable": "Could not update exchange rates",
     "never": "Never updated",
-    "lastUpdated": "Updated {{when}}"
+    "lastUpdated": "Updated {{when}}",
+    "ownSource": "Rates URL",
+    "ownFound_one": "{{count}} rate found",
+    "ownFound_other": "{{count}} rates found",
+    "ownInvalid": "This address returns no rates."
   },
   "currency": {
     "title": "Currency",
@@ -804,8 +817,8 @@
       },
       "kept": {
         "title": "What is kept, and for how long",
-        "summary": "The conversation stays on the phone and clears itself.",
-        "body": "## Where the conversation lives\n\nOn this phone, in the app's own storage, alongside the ledger. It is not synced anywhere and it is not part of a backup you export.\n\n---\n\n## How long it stays\n\n- It survives leaving the screen and closing the app, so you can come back to an answer.\n- It clears itself once a day has passed without you using it.\n\nYou can clear it yourself at any time:\n\n1. The bin in the header of the chat.\n2. The button at the bottom of the setup tab.\n\nBoth remove every message immediately.\n\n---\n\n## What the provider keeps\n\nThat is between you and them, and it is worth reading their terms.\n\n> What this app controls is what it sends, which is described in \"What the assistant can see\". What happens to it afterwards is their policy, not ours.\n\n---\n\n## Drafts\n\nA transaction the assistant proposed but you never saved is part of the conversation, not the ledger. Clearing the chat removes it. It was never a transaction."
+        "summary": "The conversation stays on the phone until you clear it.",
+        "body": "## Where the conversation lives\n\nOn this phone, in the app's own storage, alongside the ledger. It is not synced anywhere and it is not part of a backup you export.\n\n---\n\n## How long it stays\n\n- It survives leaving the screen and closing the app, so you can come back to an answer.\n\nYou can clear it yourself at any time:\n\n1. The bin in the header of the chat.\n2. The button at the bottom of the setup tab.\n\nBoth remove every message immediately.\n\n---\n\n## What the provider keeps\n\nThat is between you and them, and it is worth reading their terms.\n\n> What this app controls is what it sends, which is described in \"What the assistant can see\". What happens to it afterwards is their policy, not ours.\n\n---\n\n## Drafts\n\nA transaction the assistant proposed but you never saved is part of the conversation, not the ledger. Clearing the chat removes it. It was never a transaction."
       },
       "wrong": {
         "title": "When it gets things wrong",
@@ -914,6 +927,11 @@
         "title": "Why a transaction keeps its rate",
         "summary": "History does not move when today's rate does.",
         "body": "When a transaction in another currency is saved, the rate of that day is written into it and stays there.\n\n---\n\n## What that prevents\n\nWithout it, a coffee bought abroad in March would cost a different amount every time you opened the app — not because anything happened, but because a table moved. A report from last year would be a different report each morning, and no figure in it could be checked against a receipt.\n\n## What is stored\n\nThree things travel with each row:\n\n1. The amount, in the currency it was paid in.\n2. The amount that actually left the account, when the account holds another currency.\n3. The rate to the base currency at the time it was written.\n\n## When you need it recalculated\n\nEdit the transaction. Its rate is a field like any other, and both directions of it are readable — how much of one currency the other costs, and back again.\n\n> A bank that settles a card payment days later often uses a different rate than the day of purchase. The figure that actually left the account is the one to enter."
+      },
+      "own": {
+        "title": "Your own rate source",
+        "summary": "Any address that answers with a list of rates can feed the app.",
+        "body": "Rates come from a free public source by default. Under **Currencies**, at the bottom of each tab, you can add a key for a better one, or give an address of your own.\n\n---\n\n## Keys\n\n- **Currencies** — an ExchangeRate-API key raises the limits and the freshness.\n- **Crypto** — a CoinGecko key.\n- **Metals** — a Metals-API key. Metals appear only with it.\n\nAdding or changing a key keeps every rate you already have. A refresh adds and updates; it takes nothing away.\n\n## An address of your own\n\nWrite the address with `{base}` where the base currency goes, for example `https://example.com/latest/{base}`. The app replaces `{base}` with your base currency and reads the reply.\n\nThe reply is accepted when it is JSON with a list of rates under `rates`, `conversion_rates` or `data`: each code is two to ten letters or digits starting with a letter, and each rate is a positive number. A `base` or `base_code` field tells the app which currency the rates are quoted in, and they are converted to yours.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nA code that does not exist anywhere else, like `MYCOIN`, becomes a currency of its own, ready to use on an account.\n\n> **Check** fetches the address once and says how many rates it found."
       }
     },
     "data": {
@@ -1088,13 +1106,10 @@
   },
   "apiKeys": {
     "banking": "Banking",
-    "ai": "AI providers",
     "rates": "Rates and crypto",
     "metals": "Metals",
-    "aiHint": "Add a key for whichever provider you use. The assistant is where you pick the model.",
     "ratesHint": "Rates work without a key. Your own raises the limits.",
     "metalsHint": "Without a key no metals are shown.",
-    "providerHint": "The key stays in the device keystore.",
     "fiatHint": "Currency rates.",
     "cryptoHint": "Cryptocurrency rates.",
     "check": "Check",
@@ -1103,7 +1118,6 @@
     "keyInvalid": "The key was refused",
     "keyUnknown": "Could not check",
     "currencies": "Currencies",
-    "aiShort": "AI",
     "attempts": "Attempts",
     "eraseAfter": "Erase after wrong attempts"
   },
@@ -1112,14 +1126,10 @@
     "tabSystem": "Notifications",
     "tabInApp": "In the app",
     "budgetNear": "Budget nearly spent",
-    "budgetNearHint": "When a budget passes nine tenths of its limit.",
     "budgetOver": "Budget overspent",
-    "budgetOverHint": "When a budget passes its limit.",
     "recurringDue": "Recurring payment due",
-    "recurringDueHint": "Each payment you post by hand has its own reminder, a day before at 12:00 unless set otherwise in its editor.",
     "recurringDueBody": "{{name}} is due",
     "draftsWaiting": "Drafts are waiting",
-    "draftsWaitingHint": "Some entries are still drafts.",
     "draftsCount_one": "{{count}} draft is waiting to be filled in.",
     "draftsCount_other": "{{count}} drafts are waiting to be filled in.",
     "systemHint": "Sent by Android, arrives with the app closed.",
@@ -1128,14 +1138,17 @@
     "atTime": "At",
     "daysBefore": "Days before",
     "allow": "Allow",
-    "channelLimits": "Limits",
-    "channelLimitsHint": "A budget you have already gone past.",
-    "channelReminders": "Reminders",
-    "channelRemindersHint": "Bills due, drafts waiting.",
+    "channelBudgetNear": "Budget nearly spent",
+    "channelBudgetNearHint": "When a budget passes nine tenths of its limit.",
+    "channelBudgetOver": "Budget overspent",
+    "channelBudgetOverHint": "When a budget passes its limit.",
+    "channelRecurringDue": "Recurring payment due",
+    "channelRecurringDueHint": "Each payment you post by hand has its own reminder, a day before at 12:00 unless set otherwise in its editor.",
+    "channelDraftsWaiting": "Drafts are waiting",
+    "channelDraftsWaitingHint": "Some entries are still drafts.",
     "channelSync": "Sync",
     "channelSyncHint": "What a bank wrote into the ledger on its own.",
     "confirmations": "Show confirmations in the app",
-    "confirmationsHint": "Errors are always shown.",
     "general": "General"
   },
   "notices": {

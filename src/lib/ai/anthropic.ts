@@ -1,11 +1,19 @@
 import { postJson, textAt } from './call';
 import type { AiVendor } from './types';
+import { anthropicTurns } from './anthropic-turns';
 
 export const anthropic: AiVendor = {
   id: 'anthropic',
   displayName: 'Anthropic',
   keySlot: 'ai.anthropic',
-  models: ['claude-sonnet-5'],
+  models: [
+    'claude-haiku-5-5',
+    'claude-sonnet-5-5',
+    'claude-opus-5-5',
+    'claude-haiku-4-5',
+  ],
+  fallback: 'claude-haiku-4-5',
+  converse: anthropicTurns,
 
   ask: async (key, model, request) => {
     const result = await postJson(

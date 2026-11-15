@@ -424,6 +424,7 @@
     "errorRateLimited": "Bank prosi o przerwę. Spróbuj za minutę.",
     "errorMalformed": "Bank odpowiedział czymś nieczytelnym",
     "errorUnsupported": "To połączenie tego nie potrafi",
+    "errorUnavailable": "Bank teraz nie odpowiada. Spróbuj później.",
     "manageHint": "Połączenie dodane tutaj pojawia się w sekcji Banki, gdzie wiąże się jego konta i synchronizuje.",
     "linked": "Konto połączone",
     "linkFailed": "Nie udało się połączyć tego konta",
@@ -563,7 +564,7 @@
     "saved": "Transakcja zapisana",
     "mode": "Tryb",
     "clearChat": "Wyczyść czat",
-    "clearChatHint": "Wszystkie wiadomości znikną. Czat czyści się też sam po dniu bez użycia.",
+    "clearChatHint": "Wszystkie wiadomości znikną.",
     "cited": "Transakcje",
     "showAllCited_one": "Pokaż {{count}} transakcję",
     "showAllCited_few": "Pokaż wszystkie {{count}} transakcje",
@@ -572,7 +573,6 @@
     "greeting": "Cześć, jestem twoim asystentem. Zapytaj mnie o swoje pieniądze.",
     "ask": "Zapytaj asystenta",
     "placeholder": "Napisz coś",
-    "setup": "Konfiguracja",
     "dictate": "Powiedz na głos",
     "listening": "Słucham",
     "micRefused": "Mikrofon nie jest dozwolony",
@@ -582,7 +582,16 @@
     "allowOnce": "Tylko teraz",
     "alwaysAuto": "Zawsze",
     "missing": "Brakuje: {{fields}}",
-    "allowed": "Dozwolone"
+    "allowed": "Dozwolone",
+    "errors": {
+      "credentials": "Dostawca odrzucił klucz.",
+      "rateLimited": "Limit tego klucza na razie się wyczerpał. Spróbuj później.",
+      "unsupported": "Nie ma takiego modelu. Sprawdź jego nazwę.",
+      "network": "Nie udało się połączyć z dostawcą.",
+      "malformed": "Model odpowiedział czymś nieczytelnym.",
+      "unavailable": "Model jest teraz przeciążony. Spróbuj później.",
+      "noneAnswered": "Ani {{model}}, ani {{fallback}} nie odpowiedział. Spróbuj później."
+    }
   },
   "security": {
     "appLock": "Blokada aplikacji",
@@ -781,7 +790,13 @@
     "updated": "Kursy walut zaktualizowane",
     "unavailable": "Nie udało się zaktualizować kursów walut",
     "never": "Nigdy nieaktualizowane",
-    "lastUpdated": "Zaktualizowano {{when}}"
+    "lastUpdated": "Zaktualizowano {{when}}",
+    "ownSource": "URL kursów",
+    "ownFound_one": "Znaleziono {{count}} kurs",
+    "ownFound_few": "Znaleziono {{count}} kursy",
+    "ownFound_many": "Znaleziono {{count}} kursów",
+    "ownFound_other": "Znaleziono {{count}} kursu",
+    "ownInvalid": "Ten adres nie zwraca kursów."
   },
   "currency": {
     "title": "Waluta",
@@ -824,8 +839,8 @@
       },
       "kept": {
         "title": "Co jest przechowywane i jak długo",
-        "summary": "Konwersacja pozostaje w telefonie i jest automatycznie usuwana.",
-        "body": "## Gdzie przechowywana jest konwersacja\n\nNa tym telefonie, we własnej pamięci aplikacji, obok księgi głównej. Nie jest ona nigdzie synchronizowana ani uwzględniana w eksportowanej kopii zapasowej.\n\n---\n\n## Jak długo jest zachowywana\n\n- Konwersacja nie znika po wyjściu z ekranu i zamknięciu aplikacji, dzięki czemu możesz wrócić do uzyskanej odpowiedzi.\n\n- Zostaje automatycznie usunięta, jeśli minie jeden dzień bez korzystania z niej.\n\nMożesz ją usunąć w dowolnym momencie:\n\n1. Za pomocą ikony kosza w nagłówku czatu.\n2. Za pomocą przycisku na dole karty konfiguracji.\n\nObie metody natychmiast usuwają wszystkie wiadomości.\n\n---\n\n## Co przechowuje dostawca\n\nTo kwestia między Tobą a dostawcą, dlatego warto zapoznać się z jego regulaminem.\n\n> Ta aplikacja kontroluje jedynie to, co wysyła, co opisano w sekcji „Co widzi asystent”. To, co dzieje się z danymi później, reguluje polityka dostawcy, a nie nasza.\n\n---\n\n## Wersje robocze\n\nTransakcja zaproponowana przez asystenta, której nie zapisano, jest częścią konwersacji, a nie księgi głównej. Wyczyszczenie czatu ją usuwa. Taka transakcja nigdy nie istniała w księdze."
+        "summary": "Rozmowa zostaje w telefonie, dopóki jej nie wyczyścisz.",
+        "body": "## Gdzie przechowywana jest konwersacja\n\nNa tym telefonie, we własnej pamięci aplikacji, obok księgi głównej. Nie jest ona nigdzie synchronizowana ani uwzględniana w eksportowanej kopii zapasowej.\n\n---\n\n## Jak długo jest zachowywana\n\n- Konwersacja nie znika po wyjściu z ekranu i zamknięciu aplikacji, dzięki czemu możesz wrócić do uzyskanej odpowiedzi.\n\n\nMożesz ją usunąć w dowolnym momencie:\n\n1. Za pomocą ikony kosza w nagłówku czatu.\n2. Za pomocą przycisku na dole karty konfiguracji.\n\nObie metody natychmiast usuwają wszystkie wiadomości.\n\n---\n\n## Co przechowuje dostawca\n\nTo kwestia między Tobą a dostawcą, dlatego warto zapoznać się z jego regulaminem.\n\n> Ta aplikacja kontroluje jedynie to, co wysyła, co opisano w sekcji „Co widzi asystent”. To, co dzieje się z danymi później, reguluje polityka dostawcy, a nie nasza.\n\n---\n\n## Wersje robocze\n\nTransakcja zaproponowana przez asystenta, której nie zapisano, jest częścią konwersacji, a nie księgi głównej. Wyczyszczenie czatu ją usuwa. Taka transakcja nigdy nie istniała w księdze."
       },
       "wrong": {
         "title": "Co w przypadku błędów",
@@ -934,6 +949,11 @@
         "title": "Dlaczego transakcja zachowuje swój kurs",
         "summary": "Historia nie zmienia się wraz z dzisiejszym kursem.",
         "body": "Gdy zapisywana jest transakcja w innej walucie, kurs z tego dnia jest do niej wpisywany i pozostaje niezmieniony.\n\n---\n\n## Czego to zapobiega\n\nBez tego kawa kupiona za granicą w marcu kosztowałaby inną kwotę za każdym razem, gdy otwierasz aplikację — nie z powodu jakiegoś zdarzenia, ale dlatego, że tabela się zmieniła. Raport z zupelnie ubiegłego roku byłby każdego ranka innym raportem i żadna pozycja w nim nie mogłaby zostać zweryfikowana z paragonem.\n\n## Co jest przechowywane\n\nZ każdym wierszem powiązane są trzy rzeczy:\n\n1. Kwota w walucie, w której dokonano płatności.\n2. Kwota, która faktycznie opuściła konto, jeśli konto posiada inną walutę.\n3. Kurs do waluty bazowej w momencie zapisu.\n\n## Kiedy potrzebne jest przeliczenie\n\nEdytuj transakcję. Jej kurs jest polem jak każde inne, a oba kierunki są czytelne — ile jedna waluta kosztuje w drugiej i odwrotnie.\n\n> Bank, który rozlicza płatność kartą kilka dni później, często stosuje inny kurs niż w dniu zakupu. Kwotę, która faktycznie opuściła konto, należy wprowadzić."
+      },
+      "own": {
+        "title": "Własne źródło kursów",
+        "summary": "Każdy adres, który odpowiada listą kursów, może zasilać aplikację.",
+        "body": "Domyślnie kursy pochodzą z darmowego, publicznego źródła. W sekcji **Waluty**, na dole każdej karty, możesz dodać klucz do lepszego albo podać własny adres.\n\n---\n\n## Klucze\n\n- **Waluty** — klucz ExchangeRate-API podnosi limity i świeżość.\n- **Krypto** — klucz CoinGecko.\n- **Metale** — klucz Metals-API. Metale pojawiają się tylko z nim.\n\nDodanie lub zmiana klucza zachowuje wszystkie posiadane kursy. Odświeżenie dodaje i aktualizuje, niczego nie zabiera.\n\n## Własny adres\n\nWpisz adres z `{base}` w miejscu waluty bazowej, na przykład `https://example.com/latest/{base}`. Aplikacja wstawi za `{base}` twoją walutę bazową i odczyta odpowiedź.\n\nOdpowiedź jest przyjmowana, gdy to JSON z listą kursów w `rates`, `conversion_rates` lub `data`: każdy kod ma od dwóch do dziesięciu liter lub cyfr i zaczyna się literą, a każdy kurs jest liczbą dodatnią. Pole `base` lub `base_code` mówi aplikacji, w jakiej walucie podano kursy, i zostają one przeliczone na twoją.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nKod, którego nie ma nigdzie indziej, jak `MYCOIN`, staje się osobną walutą, gotową do użycia na koncie.\n\n> **Sprawdź** raz pobiera adres i mówi, ile kursów znalazł."
       }
     },
     "data": {
@@ -1112,13 +1132,10 @@
   },
   "apiKeys": {
     "banking": "Bankowość",
-    "ai": "Dostawcy AI",
     "rates": "Kursy i krypto",
     "metals": "Metale",
-    "aiHint": "Dodaj klucz dostawcy, którego używasz. Model wybierasz w asystencie.",
     "ratesHint": "Kursy działają bez klucza. Własny podnosi limity.",
     "metalsHint": "Bez klucza metale się nie pokażą.",
-    "providerHint": "Klucz zostaje w magazynie urządzenia.",
     "fiatHint": "Kursy walut.",
     "cryptoHint": "Kursy kryptowalut.",
     "check": "Sprawdź",
@@ -1127,7 +1144,6 @@
     "keyInvalid": "Klucz odrzucony",
     "keyUnknown": "Nie udało się sprawdzić",
     "currencies": "Waluty",
-    "aiShort": "AI",
     "attempts": "Prób",
     "eraseAfter": "Skasuj po błędach"
   },
@@ -1136,14 +1152,10 @@
     "tabSystem": "Powiadomienia",
     "tabInApp": "W aplikacji",
     "budgetNear": "Budżet na wyczerpaniu",
-    "budgetNearHint": "Gdy wydatki przekroczą dziewięć dziesiątych limitu.",
     "budgetOver": "Budżet przekroczony",
-    "budgetOverHint": "Gdy wydatki przekroczą limit.",
     "recurringDue": "Nadchodząca płatność cykliczna",
-    "recurringDueHint": "Każda płatność dodawana ręcznie ma własne przypomnienie — dzień wcześniej o 12:00, chyba że w jej edytorze ustawisz inaczej.",
     "recurringDueBody": "Termin płatności: {{name}}",
     "draftsWaiting": "Szkice czekają",
-    "draftsWaitingHint": "Część wpisów wciąż jest szkicami.",
     "draftsCount_one": "{{count}} szkic czeka na uzupełnienie.",
     "draftsCount_few": "{{count}} szkice czekają na uzupełnienie.",
     "draftsCount_many": "{{count}} szkiców czeka na uzupełnienie.",
@@ -1154,14 +1166,17 @@
     "atTime": "O godzinie",
     "daysBefore": "Ile dni wcześniej",
     "allow": "Zezwól",
-    "channelLimits": "Limity",
-    "channelLimitsHint": "Budżet, który już przekroczyłeś.",
-    "channelReminders": "Przypomnienia",
-    "channelRemindersHint": "Płatności, czekające wersje robocze.",
+    "channelBudgetNear": "Budżet na wyczerpaniu",
+    "channelBudgetNearHint": "Gdy wydatki przekroczą dziewięć dziesiątych limitu.",
+    "channelBudgetOver": "Budżet przekroczony",
+    "channelBudgetOverHint": "Gdy wydatki przekroczą limit.",
+    "channelRecurringDue": "Nadchodząca płatność cykliczna",
+    "channelRecurringDueHint": "Każda płatność dodawana ręcznie ma własne przypomnienie — dzień wcześniej o 12:00, chyba że w jej edytorze ustawisz inaczej.",
+    "channelDraftsWaiting": "Szkice czekają",
+    "channelDraftsWaitingHint": "Część wpisów wciąż jest szkicami.",
     "channelSync": "Synchronizacja",
     "channelSyncHint": "Co bank zapisał do księgi sam.",
     "confirmations": "Pokazuj potwierdzenia w aplikacji",
-    "confirmationsHint": "Błędy są pokazywane zawsze.",
     "general": "Ogólne"
   },
   "notices": {

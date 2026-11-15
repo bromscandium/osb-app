@@ -419,6 +419,7 @@
     "errorRateLimited": "O banco pede uma pausa. Tente daqui a um minuto.",
     "errorMalformed": "O banco respondeu com algo ilegível",
     "errorUnsupported": "Esta ligação não sabe fazer isso",
+    "errorUnavailable": "O banco não está respondendo agora. Tente novamente mais tarde.",
     "manageHint": "Uma ligação adicionada aqui aparece em Bancos, onde as suas contas são associadas e sincronizadas.",
     "linked": "Conta associada",
     "linkFailed": "Não foi possível associar esta conta",
@@ -558,7 +559,7 @@
     "saved": "Transação guardada",
     "mode": "Modo",
     "clearChat": "Limpar a conversa",
-    "clearChatHint": "Todas as mensagens desaparecem. A conversa também se limpa sozinha após um dia sem uso.",
+    "clearChatHint": "Todas as mensagens desaparecem.",
     "cited": "Transações",
     "showAllCited_one": "Mostrar {{count}} transação",
     "showAllCited_other": "Mostrar as {{count}} transações",
@@ -566,7 +567,6 @@
     "greeting": "Olá, sou o teu assistente. Pergunta-me sobre o teu dinheiro.",
     "ask": "Pergunte ao assistente",
     "placeholder": "Escreve algo",
-    "setup": "Configuração",
     "dictate": "Diga em voz alta",
     "listening": "A ouvir",
     "micRefused": "O microfone não é permitido",
@@ -576,7 +576,16 @@
     "allowOnce": "Só desta vez",
     "alwaysAuto": "Sempre",
     "missing": "Ainda falta: {{fields}}",
-    "allowed": "Permitido"
+    "allowed": "Permitido",
+    "errors": {
+      "credentials": "O provedor recusou a chave.",
+      "rateLimited": "O limite desta chave esgotou por enquanto. Tente novamente mais tarde.",
+      "unsupported": "Esse modelo não existe. Verifique o nome.",
+      "network": "Não foi possível contactar o provedor.",
+      "malformed": "O modelo respondeu algo ilegível.",
+      "unavailable": "O modelo está sobrecarregado agora. Tente novamente mais tarde.",
+      "noneAnswered": "Nem {{model}} nem {{fallback}} responderam. Tente novamente mais tarde."
+    }
   },
   "security": {
     "appLock": "Bloqueio da aplicação",
@@ -771,7 +780,12 @@
     "updated": "Taxas de câmbio atualizadas",
     "unavailable": "Não foi possível atualizar as taxas de câmbio",
     "never": "Nunca atualizadas",
-    "lastUpdated": "Atualizadas {{when}}"
+    "lastUpdated": "Atualizadas {{when}}",
+    "ownSource": "URL das taxas",
+    "ownFound_one": "{{count}} cotação encontrada",
+    "ownFound_many": "{{count}} de cotações encontradas",
+    "ownFound_other": "{{count}} cotações encontradas",
+    "ownInvalid": "Este endereço não devolve cotações."
   },
   "currency": {
     "title": "Moeda",
@@ -814,8 +828,8 @@
       },
       "kept": {
         "title": "O que é mantido e por quanto tempo",
-        "summary": "A conversa fica no telemóvel e apaga-se sozinha.",
-        "body": "## Onde vive a conversa\n\nNeste telemóvel, no armazenamento da própria aplicação, juntamente com o livro-razão. Não é sincronizada em lado nenhum nem faz parte de uma cópia de segurança exportada.\n\n---\n\n## Quanto tempo fica\n\n- Sobrevive a sair do ecrã e a fechar a aplicação, para poder voltar a uma resposta.\n- Apaga-se sozinha assim que passa um dia sem a utilizar.\n\nPode apagá-la manualmente a qualquer momento:\n\n1. O caixote do lixo no cabeçalho do chat.\n2. O botão na parte inferior do separador de configuração.\n\nAmbos removem todas as mensagens imediatamente.\n\n---\n\n## O que o fornecedor guarda\n\nIsso é entre si e eles, e vale a pena ler os termos deles.\n\n> O que esta aplicação controla é o que envia, conforme descrito em \"O que o assistente consegue ver\". O que acontece a seguir é política deles, não nossa.\n\n---\n\n## Rascunhos\n\nUma transação proposta pelo assistente mas nunca guardada faz parte da conversa, e não do livro-razão. Limpar o chat remove-a. Nunca chegou a ser uma transação."
+        "summary": "A conversa fica no telefone até que você a apague.",
+        "body": "## Onde vive a conversa\n\nNeste telemóvel, no armazenamento da própria aplicação, juntamente com o livro-razão. Não é sincronizada em lado nenhum nem faz parte de uma cópia de segurança exportada.\n\n---\n\n## Quanto tempo fica\n\n- Sobrevive a sair do ecrã e a fechar a aplicação, para poder voltar a uma resposta.\n\nPode apagá-la manualmente a qualquer momento:\n\n1. O caixote do lixo no cabeçalho do chat.\n2. O botão na parte inferior do separador de configuração.\n\nAmbos removem todas as mensagens imediatamente.\n\n---\n\n## O que o fornecedor guarda\n\nIsso é entre si e eles, e vale a pena ler os termos deles.\n\n> O que esta aplicação controla é o que envia, conforme descrito em \"O que o assistente consegue ver\". O que acontece a seguir é política deles, não nossa.\n\n---\n\n## Rascunhos\n\nUma transação proposta pelo assistente mas nunca guardada faz parte da conversa, e não do livro-razão. Limpar o chat remove-a. Nunca chegou a ser uma transação."
       },
       "wrong": {
         "title": "Quando há erros",
@@ -924,6 +938,11 @@
         "title": "Por que uma transação mantém sua taxa",
         "summary": "O histórico não muda quando a taxa de hoje muda.",
         "body": "Quando uma transação em outra moeda é salva, a taxa daquele dia é gravada nela e permanece lá.\n\n---\n\n## O que isso evita\n\nSem isso, um café comprado no exterior em março custaria um valor diferente cada vez que você abrisse o aplicativo — não porque algo aconteceu, mas porque uma tabela mudou. Um relatório do ano passado seria um relatório diferente a cada manhã, e nenhum valor nele poderia ser conferido com um recibo.\n\n## O que é armazenado\n\nTrês coisas acompanham cada linha:\n\n1. O valor, na moeda em que foi pago.\n2. O valor que efetivamente saiu da conta, quando a conta possui outra moeda.\n3. A taxa para a moeda base no momento em que foi registrada.\n\n## Quando você precisa recalcular\n\nEdite a transação. A taxa dela é um campo como qualquer outro, e ambas as direções dela são legíveis — quanto uma moeda custa em relação à outra, e vice-versa.\n\n> Um banco que compensa o pagamento com cartão dias depois geralmente usa uma taxa diferente do dia da compra. O valor que realmente saiu da conta é o que deve ser inserido."
+      },
+      "own": {
+        "title": "A sua própria fonte de cotações",
+        "summary": "Qualquer endereço que responda com uma lista de cotações pode alimentar a app.",
+        "body": "Por omissão, as cotações vêm de uma fonte pública gratuita. Em **Moedas**, no fundo de cada separador, pode adicionar uma chave para uma melhor ou indicar um endereço seu.\n\n---\n\n## Chaves\n\n- **Moedas** — uma chave ExchangeRate-API aumenta os limites e a atualidade.\n- **Cripto** — uma chave CoinGecko.\n- **Metais** — uma chave Metals-API. Os metais só aparecem com ela.\n\nAdicionar ou mudar uma chave mantém todas as cotações que já tem. Uma atualização acrescenta e atualiza; não retira nada.\n\n## Um endereço seu\n\nEscreva o endereço com `{base}` no lugar da moeda base, por exemplo `https://example.com/latest/{base}`. A app substitui `{base}` pela sua moeda base e lê a resposta.\n\nA resposta é aceite quando é JSON com uma lista de cotações em `rates`, `conversion_rates` ou `data`: cada código tem de dois a dez letras ou dígitos e começa por uma letra, e cada cotação é um número positivo. Um campo `base` ou `base_code` diz à app em que moeda estão as cotações, que são convertidas para a sua.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nUm código que não existe em mais lado nenhum, como `MYCOIN`, torna-se uma moeda própria, pronta a usar numa conta.\n\n> **Verificar** consulta o endereço uma vez e diz quantas cotações encontrou."
       }
     },
     "data": {
@@ -1100,13 +1119,10 @@
   },
   "apiKeys": {
     "banking": "Banca",
-    "ai": "Fornecedores de IA",
     "rates": "Taxas e cripto",
     "metals": "Metais",
-    "aiHint": "Adicione a chave do fornecedor que usa. O modelo escolhe-se no assistente.",
     "ratesHint": "As taxas funcionam sem chave. A sua aumenta os limites.",
     "metalsHint": "Sem chave não se mostram metais.",
-    "providerHint": "A chave fica no cofre do dispositivo.",
     "fiatHint": "Taxas de câmbio.",
     "cryptoHint": "Cotações de cripto.",
     "check": "Verificar",
@@ -1115,7 +1131,6 @@
     "keyInvalid": "A chave foi recusada",
     "keyUnknown": "Não foi possível verificar",
     "currencies": "Moedas",
-    "aiShort": "IA",
     "attempts": "Tentativas",
     "eraseAfter": "Apagar após tentativas erradas"
   },
@@ -1124,14 +1139,10 @@
     "tabSystem": "Notificações",
     "tabInApp": "Na aplicação",
     "budgetNear": "Orçamento quase esgotado",
-    "budgetNearHint": "Quando um orçamento ultrapassa nove décimos do seu limite.",
     "budgetOver": "Orçamento excedido",
-    "budgetOverHint": "Quando um orçamento ultrapassa o seu limite.",
     "recurringDue": "Pagamento recorrente pendente",
-    "recurringDueHint": "Cada pagamento lançado manualmente tem o seu próprio lembrete — um dia antes, às 12:00, salvo outra definição no seu editor.",
     "recurringDueBody": "{{name}} está pendente",
     "draftsWaiting": "Há rascunhos à espera",
-    "draftsWaitingHint": "Alguns registos ainda são rascunhos.",
     "draftsCount_one": "{{count}} rascunho aguarda ser preenchido.",
     "draftsCount_many": "{{count}} de rascunhos aguardam ser preenchidos.",
     "draftsCount_other": "{{count}} rascunhos aguardam ser preenchidos.",
@@ -1141,14 +1152,17 @@
     "atTime": "Às",
     "daysBefore": "Dias antes",
     "allow": "Permitir",
-    "channelLimits": "Limites",
-    "channelLimitsHint": "Um orçamento que já ultrapassou.",
-    "channelReminders": "Lembretes",
-    "channelRemindersHint": "Pagamentos, rascunhos à espera.",
+    "channelBudgetNear": "Orçamento quase esgotado",
+    "channelBudgetNearHint": "Quando um orçamento ultrapassa nove décimos do seu limite.",
+    "channelBudgetOver": "Orçamento excedido",
+    "channelBudgetOverHint": "Quando um orçamento ultrapassa o seu limite.",
+    "channelRecurringDue": "Pagamento recorrente pendente",
+    "channelRecurringDueHint": "Cada pagamento lançado manualmente tem o seu próprio lembrete — um dia antes, às 12:00, salvo outra definição no seu editor.",
+    "channelDraftsWaiting": "Há rascunhos à espera",
+    "channelDraftsWaitingHint": "Alguns registos ainda são rascunhos.",
     "channelSync": "Sincronização",
     "channelSyncHint": "O que o banco escreveu no livro sozinho.",
     "confirmations": "Mostrar confirmações na aplicação",
-    "confirmationsHint": "Os erros são sempre mostrados.",
     "general": "Geral"
   },
   "notices": {

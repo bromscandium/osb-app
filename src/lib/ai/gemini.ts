@@ -1,30 +1,20 @@
-import { firstTextIn, postJson } from './call';
-import { succeeded } from '@/lib/providers/types';
+import { dig, firstTextIn, postJson } from './call';
+import { failed, succeeded } from '@/lib/providers/types';
 import type { AiVendor } from './types';
+import { geminiTurns } from './gemini-turns';
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 
 const HEARING =
   'Write out what is said in this recording, word for word, in the language it is spoken. Answer with the words alone and nothing else. If there is no speech, answer with an empty line.';
 
-const PARAMETERS = {
-  type: 'object',
-  properties: {
-    text: { type: 'string' },
-    account: { type: 'string' },
-    category: { type: 'string' },
-    groupBy: { type: 'string' },
-    days: { type: 'number' },
-    amount: { type: 'number' },
-    from: { type: 'string' },
-    to: { type: 'string' },
-  },
-} as const;
-
 const at = (value: unknown, key: string): unknown =>
   typeof value === 'object' && value !== null && key in value
     ? (value as Record<string, unknown>)[key]
     : undefined;
+
+const reasonOf = (value: unknown): string | undefined =>
+  typeof value === 'string' ? value : undefined;
 
 const callIn = (payload: unknown): string | null => {
   const parts = at(at(at(at(payload, 'candidates'), '0'), 'content'), 'parts');
@@ -52,7 +42,13 @@ export const gemini: AiVendor = {
   id: 'gemini',
   displayName: 'Google Gemini',
   keySlot: 'ai.gemini',
-  models: ['gemini-3.5-flash-lite'],
+  fallback: 'gemini-3.8-flash',
+  models: [
+    'gemini-4-hydrogen',
+    'gemini-4-argon',
+    'gemini-3.8-flash',
+    'gemini-3.7-flash',
+  ],
 
   ask: async (key, model, request) => {
     const result = await postJson(
@@ -84,7 +80,7 @@ export const gemini: AiVendor = {
                   functionDeclarations: request.tools.map((tool) => ({
                     name: tool.name,
                     description: tool.purpose,
-                    parameters: PARAMETERS,
+                    parameters: tool.parameters,
                   })),
                 },
               ],
@@ -98,8 +94,22 @@ export const gemini: AiVendor = {
     const called = callIn(result.value);
     if (called !== null) return succeeded(called);
 
-    return firstTextIn(result.value, ['candidates', 0, 'content', 'parts']);
+    const text = firstTextIn(result.value, [
+      'candidates',
+      0,
+      'content',
+      'parts',
+    ]);
+    if (text.ok) return text;
+
+    return failed(
+      'malformed',
+      reasonOf(dig(result.value, ['candidates', 0, 'finishReason'])),
+    );
   },
+
+  converse: (key, model, request) =>
+    geminiTurns(`${BASE}/${model}:generateContent`, key, request),
 
   hear: async (key, model, sound) => {
     const result = await postJson(

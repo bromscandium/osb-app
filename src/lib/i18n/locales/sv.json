@@ -414,6 +414,7 @@
     "errorRateLimited": "Banken ber om en paus. Försök om en minut.",
     "errorMalformed": "Banken svarade med något oläsligt",
     "errorUnsupported": "Den här anslutningen klarar inte det",
+    "errorUnavailable": "Banken svarar inte just nu. Försök igen senare.",
     "manageHint": "En anslutning du lägger till här dyker upp under Banker, där dess konton kopplas och synkas.",
     "linked": "Kontot kopplat",
     "linkFailed": "Det gick inte att koppla kontot",
@@ -553,14 +554,13 @@
     "saved": "Transaktionen sparad",
     "mode": "Läge",
     "clearChat": "Rensa chatten",
-    "clearChatHint": "Alla meddelanden försvinner. Chatten rensas också av sig själv efter en dag utan användning.",
+    "clearChatHint": "Alla meddelanden försvinner.",
     "cited": "Transaktioner",
     "showAllCited_one": "Visa {{count}} transaktion",
     "showAllCited_other": "Visa alla {{count}} transaktioner",
     "greeting": "Hej, jag är din assistent. Fråga mig om dina pengar.",
     "ask": "Fråga assistenten",
     "placeholder": "Skriv något",
-    "setup": "Inställning",
     "dictate": "Säg det högt",
     "listening": "Lyssnar",
     "micRefused": "Mikrofonen är inte tillåten",
@@ -570,7 +570,16 @@
     "allowOnce": "Bara den här gången",
     "alwaysAuto": "Alltid",
     "missing": "Saknas: {{fields}}",
-    "allowed": "Tillåtet"
+    "allowed": "Tillåtet",
+    "errors": {
+      "credentials": "Leverantören avvisade nyckeln.",
+      "rateLimited": "Gränsen för den här nyckeln är förbrukad just nu. Försök igen senare.",
+      "unsupported": "Den modellen finns inte. Kontrollera namnet.",
+      "network": "Det gick inte att nå leverantören.",
+      "malformed": "Modellen svarade med något oläsligt.",
+      "unavailable": "Modellen är överbelastad just nu. Försök igen senare.",
+      "noneAnswered": "Varken {{model}} eller {{fallback}} svarade. Försök igen senare."
+    }
   },
   "security": {
     "appLock": "Applås",
@@ -761,7 +770,11 @@
     "updated": "Växelkurserna uppdaterade",
     "unavailable": "Växelkurserna kunde inte uppdateras",
     "never": "Aldrig uppdaterade",
-    "lastUpdated": "Uppdaterade {{when}}"
+    "lastUpdated": "Uppdaterade {{when}}",
+    "ownSource": "Kurs-URL",
+    "ownFound_one": "{{count}} kurs hittad",
+    "ownFound_other": "{{count}} kurser hittade",
+    "ownInvalid": "Den här adressen ger inga kurser."
   },
   "currency": {
     "title": "Valuta",
@@ -804,8 +817,8 @@
       },
       "kept": {
         "title": "Vad som sparas, och hur länge",
-        "summary": "Konversationen stannar i telefonen och rensas automatiskt.",
-        "body": "## Var konversationen finns\n\nI den här telefonen, i appens egen lagring, bredd med huvudboken. Den synkas inte någonstans och ingår inte i en säkerhetskopia som du exporterar.\n\n---\n\n## Hur länge den stannar\n\n- Den överlever att du lämnar skärmen och stänger appen, så att du kan återkomma till ett svar.\n\n- Den rensar sig själv när en dag har passerat utan att du har använt den.\n\nDu kan rensa den själv när som helst:\n\n1. Papperskorgen i chattens sidhuvud.\n2. Knappen längst ner på fliken för inställningar.\n\nBåda tar bort varje meddelande omedelbart.\n\n---\n\n## Vad leverantören sparar\n\nDet är en sak mellan dig och dem, och det är värt att läsa deras villkor.\n\n> Det den här appen kontrollerar är vad den skickar, vilket beskrivs i \"Vad assistenten kan se\". Vad som händer med det efteråt är deras policy, inte vår.\n\n---\n\n## Utkast\n\nEn transaktion som assistenten föreslog men som du aldrig sparade är en del av konversationen, inte huvudboken. Att rensa chatten tar bort den. Det var aldrig en transaktion."
+        "summary": "Samtalet stannar på telefonen tills du rensar det.",
+        "body": "## Var konversationen finns\n\nI den här telefonen, i appens egen lagring, bredd med huvudboken. Den synkas inte någonstans och ingår inte i en säkerhetskopia som du exporterar.\n\n---\n\n## Hur länge den stannar\n\n- Den överlever att du lämnar skärmen och stänger appen, så att du kan återkomma till ett svar.\n\n\nDu kan rensa den själv när som helst:\n\n1. Papperskorgen i chattens sidhuvud.\n2. Knappen längst ner på fliken för inställningar.\n\nBåda tar bort varje meddelande omedelbart.\n\n---\n\n## Vad leverantören sparar\n\nDet är en sak mellan dig och dem, och det är värt att läsa deras villkor.\n\n> Det den här appen kontrollerar är vad den skickar, vilket beskrivs i \"Vad assistenten kan se\". Vad som händer med det efteråt är deras policy, inte vår.\n\n---\n\n## Utkast\n\nEn transaktion som assistenten föreslog men som du aldrig sparade är en del av konversationen, inte huvudboken. Att rensa chatten tar bort den. Det var aldrig en transaktion."
       },
       "wrong": {
         "title": "När den gör fel",
@@ -914,6 +927,11 @@
         "title": "Varför en transaktion behåller sin kurs",
         "summary": "Historiken flyttar sig inte när dagens kurs gör det.",
         "body": "När en transaktion i en annan valuta sparas, skrivs den dagens kurs in i den och stannar där.\n\n---\n\n## Vad det förhindrar\n\nUtan detta skulle en kaffe som köptes utomlands i mars kosta olika mycket varje gång du öppnade appen – inte för att något hände, utan för att en tabell flyttade sig. En rapport från förra året skulle vara en ny rapport varje morgon, och ingen siffra i den skulle kunna kontrolleras mot ett kvitto.\n\n## Vad som sparas\n\nTre saker följer med varje rad:\n\n1. Beloppet i den valuta det betalades i.\n2. Beloppet som faktiskt lämnade kontot, om kontot har en annan valuta.\n3. Kursen till basvalutan vid tidpunkten då den skapades.\n\n## När du behöver räkna om den\n\nRedigera transaktionen. Dess kurs är ett fält som vilket som helst, och båda riktningarna kan läsas – hur mycket av den ena valutan som den andra kostar, och vice versa.\n\n> En bank som slutför en kortbetalning dagar senare använder ofta en annan kurs än inköpsdagen. Det belopp som faktiskt lämnade kontot är det som ska anges."
+      },
+      "own": {
+        "title": "Egen kurskälla",
+        "summary": "Varje adress som svarar med en lista över kurser kan förse appen.",
+        "body": "Kurserna kommer som standard från en gratis offentlig källa. Under **Valutor**, längst ned på varje flik, kan du lägga till en nyckel för en bättre eller ange en egen adress.\n\n---\n\n## Nycklar\n\n- **Valutor** — en ExchangeRate-API-nyckel höjer gränserna och färskheten.\n- **Krypto** — en CoinGecko-nyckel.\n- **Metaller** — en Metals-API-nyckel. Metaller visas bara med den.\n\nAtt lägga till eller byta en nyckel behåller alla kurser du redan har. En uppdatering lägger till och uppdaterar; den tar inte bort något.\n\n## En egen adress\n\nSkriv adressen med `{base}` där basvalutan ska stå, till exempel `https://example.com/latest/{base}`. Appen byter `{base}` mot din basvaluta och läser svaret.\n\nSvaret godtas när det är JSON med en lista över kurser under `rates`, `conversion_rates` eller `data`: varje kod är två till tio bokstäver eller siffror och börjar med en bokstav, och varje kurs är ett positivt tal. Ett fält `base` eller `base_code` talar om vilken valuta kurserna anges i, och de räknas om till din.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nEn kod som inte finns någon annanstans, som `MYCOIN`, blir en egen valuta, redo att användas på ett konto.\n\n> **Kontrollera** hämtar adressen en gång och säger hur många kurser den hittade."
       }
     },
     "data": {
@@ -1088,13 +1106,10 @@
   },
   "apiKeys": {
     "banking": "Bank",
-    "ai": "AI-leverantörer",
     "rates": "Kurser och krypto",
     "metals": "Metaller",
-    "aiHint": "Lägg till nyckeln för den leverantör du använder. Modellen väljer du i assistenten.",
     "ratesHint": "Kurser fungerar utan nyckel. Din egen höjer gränserna.",
     "metalsHint": "Utan nyckel visas inga metaller.",
-    "providerHint": "Nyckeln stannar i enhetens nyckellager.",
     "fiatHint": "Valutakurser.",
     "cryptoHint": "Kryptokurser.",
     "check": "Kontrollera",
@@ -1103,7 +1118,6 @@
     "keyInvalid": "Nyckeln avvisades",
     "keyUnknown": "Kunde inte kontrollera",
     "currencies": "Valutor",
-    "aiShort": "AI",
     "attempts": "Försök",
     "eraseAfter": "Radera efter felförsök"
   },
@@ -1112,14 +1126,10 @@
     "tabSystem": "Aviseringar",
     "tabInApp": "I appen",
     "budgetNear": "Budget nästan slut",
-    "budgetNearHint": "När en budget passerar nio tiondelar av sin gräns.",
     "budgetOver": "Budget överskriden",
-    "budgetOverHint": "När en budget passerar sin gräns.",
     "recurringDue": "Återkommande betalning förfaller",
-    "recurringDueHint": "Varje betalning du bokför manuellt har en egen påminnelse – dagen före kl. 12:00, om inget annat anges i dess redigerare.",
     "recurringDueBody": "{{name}} förfaller",
     "draftsWaiting": "Utkast väntar",
-    "draftsWaitingHint": "Vissa poster är fortfarande utkast.",
     "draftsCount_one": "{{count}} utkast väntar på att fyllas i.",
     "draftsCount_other": "{{count}} utkast väntar på att fyllas i.",
     "systemHint": "Skickas av Android, kommer fram när appen är stängd.",
@@ -1128,14 +1138,17 @@
     "atTime": "Klockan",
     "daysBefore": "Dagar innan",
     "allow": "Tillåt",
-    "channelLimits": "Gränser",
-    "channelLimitsHint": "En budget du redan passerat.",
-    "channelReminders": "Påminnelser",
-    "channelRemindersHint": "Betalningar, väntande utkast.",
+    "channelBudgetNear": "Budget nästan slut",
+    "channelBudgetNearHint": "När en budget passerar nio tiondelar av sin gräns.",
+    "channelBudgetOver": "Budget överskriden",
+    "channelBudgetOverHint": "När en budget passerar sin gräns.",
+    "channelRecurringDue": "Återkommande betalning förfaller",
+    "channelRecurringDueHint": "Varje betalning du bokför manuellt har en egen påminnelse – dagen före kl. 12:00, om inget annat anges i dess redigerare.",
+    "channelDraftsWaiting": "Utkast väntar",
+    "channelDraftsWaitingHint": "Vissa poster är fortfarande utkast.",
     "channelSync": "Synkronisering",
     "channelSyncHint": "Vad en bank skrev in i boken på egen hand.",
     "confirmations": "Visa bekräftelser i appen",
-    "confirmationsHint": "Fel visas alltid.",
     "general": "Allmänt"
   },
   "notices": {

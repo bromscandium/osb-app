@@ -419,6 +419,7 @@
     "errorRateLimited": "La banque demande une pause. Réessayez dans une minute.",
     "errorMalformed": "La banque a répondu quelque chose d’illisible",
     "errorUnsupported": "Cette connexion ne sait pas faire ça",
+    "errorUnavailable": "La banque ne répond pas pour le moment. Réessayez plus tard.",
     "manageHint": "Une connexion ajoutée ici apparaît dans Banques, où ses comptes sont liés et synchronisés.",
     "linked": "Compte lié",
     "linkFailed": "Impossible de lier ce compte",
@@ -558,7 +559,7 @@
     "saved": "Transaction enregistrée",
     "mode": "Mode",
     "clearChat": "Effacer la conversation",
-    "clearChatHint": "Tous les messages disparaissent. La conversation s'efface aussi d'elle-même après une journée sans usage.",
+    "clearChatHint": "Tous les messages disparaissent.",
     "cited": "Transactions",
     "showAllCited_one": "Afficher {{count}} transaction",
     "showAllCited_many": "Afficher les {{count}} transactions",
@@ -566,7 +567,6 @@
     "greeting": "Bonjour, je suis votre assistant. Posez-moi une question sur votre argent.",
     "ask": "Demander à l’assistant",
     "placeholder": "Écrivez quelque chose",
-    "setup": "Configuration",
     "dictate": "Dites-le à voix haute",
     "listening": "J’écoute",
     "micRefused": "Le microphone n’est pas autorisé",
@@ -576,7 +576,16 @@
     "allowOnce": "Juste cette fois",
     "alwaysAuto": "Toujours",
     "missing": "Il manque : {{fields}}",
-    "allowed": "Autorisé"
+    "allowed": "Autorisé",
+    "errors": {
+      "credentials": "Le fournisseur a refusé la clé.",
+      "rateLimited": "La limite de cette clé est atteinte pour le moment. Réessayez plus tard.",
+      "unsupported": "Ce modèle n’existe pas. Vérifiez son nom.",
+      "network": "Impossible de joindre le fournisseur.",
+      "malformed": "Le modèle a répondu quelque chose d’illisible.",
+      "unavailable": "Le modèle est surchargé en ce moment. Réessayez plus tard.",
+      "noneAnswered": "Ni {{model}} ni {{fallback}} n’ont répondu. Réessayez plus tard."
+    }
   },
   "security": {
     "appLock": "Verrouillage de l’application",
@@ -771,7 +780,12 @@
     "updated": "Taux de change mis à jour",
     "unavailable": "Impossible de mettre à jour les taux de change",
     "never": "Jamais mis à jour",
-    "lastUpdated": "Mis à jour {{when}}"
+    "lastUpdated": "Mis à jour {{when}}",
+    "ownSource": "URL des cours",
+    "ownFound_one": "{{count}} taux trouvé",
+    "ownFound_many": "{{count}} de taux trouvés",
+    "ownFound_other": "{{count}} taux trouvés",
+    "ownInvalid": "Cette adresse ne renvoie aucun taux."
   },
   "currency": {
     "title": "Devise",
@@ -814,8 +828,8 @@
       },
       "kept": {
         "title": "Ce qui est conservé, et pour combien de temps",
-        "summary": "La conversation reste sur le téléphone et s'efface d'elle-même.",
-        "body": "## Où vit la conversation\n\nSur ce téléphone, dans l'espace de stockage de l'application, aux côtés du grand livre. Elle n'est synchronisée nulle part et ne fait pas partie d'une sauvegarde exportée.\n\n---\n\n## Combien de temps elle reste\n\n- Elle survit au fait de quitter l'écran et de fermer l'application, afin que vous puissiez retrouver une réponse.\n- Elle s'efface d'elle-même après une journée sans utilisation.\n\nVous pouvez l'effacer vous-même à tout moment :\n\n1. L'icône de corbeille dans l'en-tête du chat.\n2. Le bouton au bas de l'onglet de configuration.\n\nLes deux suppriment chaque message immédiatement.\n\n---\n\n## Ce que le fournisseur conserve\n\nC'est entre vous et lui, et cela vaut la peine de lire ses conditions.\n\n> Ce que cette application contrôle, c'est ce qu'elle envoie, ce qui est décrit dans \"Ce que l'assistant peut voir\". Ce qui s'ensuit relève de leur politique, pas de la nôtre.\n\n---\n\n## Brouillons\n\nUne transaction proposée par l'assistant mais jamais enregistrée fait partie de la conversation, pas du grand livre. Effacer le chat la supprime. Elle n'a jamais été une transaction."
+        "summary": "La conversation reste sur le téléphone jusqu’à ce que vous l’effaciez.",
+        "body": "## Où vit la conversation\n\nSur ce téléphone, dans l'espace de stockage de l'application, aux côtés du grand livre. Elle n'est synchronisée nulle part et ne fait pas partie d'une sauvegarde exportée.\n\n---\n\n## Combien de temps elle reste\n\n- Elle survit au fait de quitter l'écran et de fermer l'application, afin que vous puissiez retrouver une réponse.\n\nVous pouvez l'effacer vous-même à tout moment :\n\n1. L'icône de corbeille dans l'en-tête du chat.\n2. Le bouton au bas de l'onglet de configuration.\n\nLes deux suppriment chaque message immédiatement.\n\n---\n\n## Ce que le fournisseur conserve\n\nC'est entre vous et lui, et cela vaut la peine de lire ses conditions.\n\n> Ce que cette application contrôle, c'est ce qu'elle envoie, ce qui est décrit dans \"Ce que l'assistant peut voir\". Ce qui s'ensuit relève de leur politique, pas de la nôtre.\n\n---\n\n## Brouillons\n\nUne transaction proposée par l'assistant mais jamais enregistrée fait partie de la conversation, pas du grand livre. Effacer le chat la supprime. Elle n'a jamais été une transaction."
       },
       "wrong": {
         "title": "Quand il se trompe",
@@ -924,6 +938,11 @@
         "title": "Pourquoi une transaction conserve son taux",
         "summary": "L'historique ne bouge pas lorsque le taux du jour change.",
         "body": "Lorsqu'une transaction dans une autre devise est enregistrée, le taux de ce jour-là y est inscrit et y reste.\n\n---\n\n## Ce que cela évite\n\nSans cela, un café acheté à l'étranger en mars coûterait un montant différent à chaque ouverture de l'application — non pas parce qu'il s'est passé quelque chose, mais parce qu'une table a changé. Un rapport de l'année dernière serait un rapport différent chaque matin, et aucun chiffre ne pourrait être vérifié par rapport à un reçu.\n\n## Ce qui est stocké\n\nTrois éléments accompagnent chaque ligne :\n\n1. Le montant, dans la devise dans laquelle il a été payé.\n2. Le montant réellement débité du compte, lorsque le compte utilise une autre devise.\n3. Le taux par rapport à la devise de base au moment de la saisie.\n\n## Quand vous devez le recalculer\n\nModifiez la transaction. Son taux est un champ comme un autre, et ses deux sens sont consultables : le coût d'une devise dans l'autre, et inversement.\n\n> Une banque qui règle un paiement par carte quelques jours plus tard utilise souvent un taux différent de celui du jour de l'achat. Le chiffre à saisir est celui qui a réellement quitté le compte."
+      },
+      "own": {
+        "title": "Votre propre source de taux",
+        "summary": "Toute adresse qui répond par une liste de taux peut alimenter l’app.",
+        "body": "Par défaut, les taux viennent d’une source publique gratuite. Sous **Devises**, en bas de chaque onglet, vous pouvez ajouter une clé pour une meilleure, ou donner votre propre adresse.\n\n---\n\n## Clés\n\n- **Devises** — une clé ExchangeRate-API relève les limites et la fraîcheur.\n- **Crypto** — une clé CoinGecko.\n- **Métaux** — une clé Metals-API. Les métaux n’apparaissent qu’avec elle.\n\nAjouter ou changer une clé conserve tous les taux que vous avez déjà. Une actualisation ajoute et met à jour ; elle ne retire rien.\n\n## Une adresse à vous\n\nÉcrivez l’adresse avec `{base}` à la place de la devise de base, par exemple `https://example.com/latest/{base}`. L’app remplace `{base}` par votre devise de base et lit la réponse.\n\nLa réponse est acceptée si c’est du JSON avec une liste de taux sous `rates`, `conversion_rates` ou `data` : chaque code compte deux à dix lettres ou chiffres et commence par une lettre, et chaque taux est un nombre positif. Un champ `base` ou `base_code` indique la devise dans laquelle les taux sont exprimés, et ils sont convertis dans la vôtre.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nUn code qui n’existe nulle part ailleurs, comme `MYCOIN`, devient une devise à part entière, prête pour un compte.\n\n> **Vérifier** interroge l’adresse une fois et indique combien de taux ont été trouvés."
       }
     },
     "data": {
@@ -1100,13 +1119,10 @@
   },
   "apiKeys": {
     "banking": "Banque",
-    "ai": "Fournisseurs d’IA",
     "rates": "Taux et crypto",
     "metals": "Métaux",
-    "aiHint": "Ajoutez la clé du fournisseur que vous utilisez. Le modèle se choisit dans l’assistant.",
     "ratesHint": "Les taux fonctionnent sans clé. La vôtre relève les limites.",
     "metalsHint": "Sans clé, aucun métal n’est affiché.",
-    "providerHint": "La clé reste dans le magasin du téléphone.",
     "fiatHint": "Taux de change.",
     "cryptoHint": "Cours des cryptomonnaies.",
     "check": "Vérifier",
@@ -1115,7 +1131,6 @@
     "keyInvalid": "La clé a été refusée",
     "keyUnknown": "Vérification impossible",
     "currencies": "Devises",
-    "aiShort": "IA",
     "attempts": "Essais",
     "eraseAfter": "Effacer après des erreurs"
   },
@@ -1124,14 +1139,10 @@
     "tabSystem": "Notifications",
     "tabInApp": "Dans l'application",
     "budgetNear": "Budget presque épuisé",
-    "budgetNearHint": "Lorsqu'un budget dépasse les neuf dixièmes de sa limite.",
     "budgetOver": "Budget dépassé",
-    "budgetOverHint": "Lorsqu'un budget dépasse sa limite.",
     "recurringDue": "Paiement récurrent dû",
-    "recurringDueHint": "Chaque paiement saisi manuellement a son propre rappel : la veille à 12:00, sauf réglage contraire dans son éditeur.",
     "recurringDueBody": "{{name}} est dû",
     "draftsWaiting": "Des brouillons attendent",
-    "draftsWaitingHint": "Certaines écritures sont encore des brouillons.",
     "draftsCount_one": "{{count}} brouillon attend d’être complété.",
     "draftsCount_many": "{{count}} de brouillons attendent d’être complétés.",
     "draftsCount_other": "{{count}} brouillons attendent d’être complétés.",
@@ -1141,14 +1152,17 @@
     "atTime": "À",
     "daysBefore": "Jours avant",
     "allow": "Autoriser",
-    "channelLimits": "Limites",
-    "channelLimitsHint": "Un budget que vous avez déjà dépassé.",
-    "channelReminders": "Rappels",
-    "channelRemindersHint": "Paiements, brouillons en attente.",
+    "channelBudgetNear": "Budget presque épuisé",
+    "channelBudgetNearHint": "Lorsqu'un budget dépasse les neuf dixièmes de sa limite.",
+    "channelBudgetOver": "Budget dépassé",
+    "channelBudgetOverHint": "Lorsqu'un budget dépasse sa limite.",
+    "channelRecurringDue": "Paiement récurrent dû",
+    "channelRecurringDueHint": "Chaque paiement saisi manuellement a son propre rappel : la veille à 12:00, sauf réglage contraire dans son éditeur.",
+    "channelDraftsWaiting": "Des brouillons attendent",
+    "channelDraftsWaitingHint": "Certaines écritures sont encore des brouillons.",
     "channelSync": "Synchronisation",
     "channelSyncHint": "Ce que la banque a inscrit au livre elle-même.",
     "confirmations": "Afficher les confirmations dans l'app",
-    "confirmationsHint": "Les erreurs sont toujours affichées.",
     "general": "Général"
   },
   "notices": {

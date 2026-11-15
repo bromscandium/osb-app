@@ -5,6 +5,12 @@ import { fetchCryptoRates } from '@/features/rates/domain/assets';
 import { fetchMetalRates } from '@/features/rates/domain/metals';
 import { syncCurrencies } from '@/features/rates/domain/sync-currencies';
 import { dueForRates } from '@/features/rates/domain/refresh-due';
+import { readApiKey } from '@/features/settings/domain/key-store';
+import {
+  fetchOwnRates,
+  keptRates,
+  OWN_SOURCE_SLOTS,
+} from '@/features/rates/domain/rate-source';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 
 const KEYS = {
@@ -28,6 +34,18 @@ interface RatesState {
   refreshIfStale: (base: string) => Promise<RateTable | null>;
   refreshOnOpen: (base: string) => Promise<RateTable | null>;
 }
+
+const ownRates = async (base: string): Promise<Record<string, number>> => {
+  const all = await Promise.all(
+    Object.values(OWN_SOURCE_SLOTS).map((slot) =>
+      readApiKey(slot)
+        .then((template) => (template ? fetchOwnRates(template, base) : {}))
+        .catch(() => ({})),
+    ),
+  );
+
+  return Object.assign({}, ...all) as Record<string, number>;
+};
 
 export const useRatesStore = create<RatesState>((set, get) => ({
   mode: 'daily',
@@ -55,16 +73,24 @@ export const useRatesStore = create<RatesState>((set, get) => ({
     set({ refreshing: true });
 
     try {
-      const fiat = await fetchRates(base);
+      const fiat = await fetchRates(base, await readApiKey('rates.fiat'));
 
-      const [crypto, metals] = await Promise.all([
-        fetchCryptoRates(base).catch(() => ({})),
+      const [crypto, metals, own] = await Promise.all([
+        fetchCryptoRates(base, await readApiKey('rates.crypto')).catch(
+          () => ({}),
+        ),
         fetchMetalRates(base).catch(() => ({})),
+        ownRates(base),
       ]);
 
       const table: RateTable = {
         ...fiat,
-        rates: { ...fiat.rates, ...crypto, ...metals },
+        rates: keptRates(get().table, fiat.base, {
+          ...fiat.rates,
+          ...crypto,
+          ...metals,
+          ...own,
+        }),
       };
 
       set({ table });

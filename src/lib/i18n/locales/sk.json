@@ -424,6 +424,7 @@
     "errorRateLimited": "Banka žiada o prestávku. Skúste o minútu.",
     "errorMalformed": "Banka odpovedala niečím nečitateľným",
     "errorUnsupported": "Toto pripojenie to nevie",
+    "errorUnavailable": "Banka teraz neodpovedá. Skúste to neskôr.",
     "manageHint": "Pripojenie pridané tu sa objaví v sekcii Banky, kde sa prepoja jeho účty a synchronizuje.",
     "linked": "Účet prepojený",
     "linkFailed": "Účet sa nepodarilo prepojiť",
@@ -563,7 +564,7 @@
     "saved": "Transakcia uložená",
     "mode": "Režim",
     "clearChat": "Vymazať chat",
-    "clearChatHint": "Všetky správy zmiznú. Chat sa vymaže aj sám po dni nečinnosti.",
+    "clearChatHint": "Všetky správy zmiznú.",
     "cited": "Transakcie",
     "showAllCited_one": "Zobraziť {{count}} transakciu",
     "showAllCited_few": "Zobraziť všetky {{count}} transakcie",
@@ -572,7 +573,6 @@
     "greeting": "Ahoj, som tvoj asistent. Opýtaj sa na svoje peniaze.",
     "ask": "Opýtaj sa asistenta",
     "placeholder": "Napíš niečo",
-    "setup": "Nastavenie",
     "dictate": "Povedz nahlas",
     "listening": "Počúvam",
     "micRefused": "Mikrofón nie je povolený",
@@ -582,7 +582,16 @@
     "allowOnce": "Len teraz",
     "alwaysAuto": "Vždy",
     "missing": "Chýba: {{fields}}",
-    "allowed": "Povolené"
+    "allowed": "Povolené",
+    "errors": {
+      "credentials": "Poskytovateľ kľúč odmietol.",
+      "rateLimited": "Limit tohto kľúča je zatiaľ vyčerpaný. Skúste to neskôr.",
+      "unsupported": "Taký model neexistuje. Skontrolujte jeho názov.",
+      "network": "Poskytovateľa sa nepodarilo zastihnúť.",
+      "malformed": "Model odpovedal niečím nečitateľným.",
+      "unavailable": "Model je teraz preťažený. Skúste to neskôr.",
+      "noneAnswered": "Neodpovedal {{model}} ani {{fallback}}. Skúste to neskôr."
+    }
   },
   "security": {
     "appLock": "Zámok aplikácie",
@@ -781,7 +790,13 @@
     "updated": "Kurzy mien aktualizované",
     "unavailable": "Kurzy mien sa nepodarilo aktualizovať",
     "never": "Nikdy neaktualizované",
-    "lastUpdated": "Aktualizované {{when}}"
+    "lastUpdated": "Aktualizované {{when}}",
+    "ownSource": "URL kurzov",
+    "ownFound_one": "Nájdený {{count}} kurz",
+    "ownFound_few": "Nájdené {{count}} kurzy",
+    "ownFound_many": "Nájdených {{count}} kurzu",
+    "ownFound_other": "Nájdených {{count}} kurzov",
+    "ownInvalid": "Táto adresa nevracia žiadne kurzy."
   },
   "currency": {
     "title": "Mena",
@@ -824,8 +839,8 @@
       },
       "kept": {
         "title": "Čo sa uchováva a ako dlho",
-        "summary": "Konverzácia zostáva v telefóne a sama sa vymaže.",
-        "body": "## Kde konverzácia žije\n\nV tomto telefóne, v úložisku aplikácie, spolu s účtovnou knihou. Nesynchronizuje sa nikam a nie je súčasťou zálohy, ktorú exportujete.\n\n---\n\n## Ako dlho zostáva\n\n- Prežije opustenie obrazovky a zatvorenie aplikácie, takže sa k odpovedi môžete vrátiť.\n- Vymaže sa sama, keď uplynie deň bez jej používania.\n\nKedykoľvek ju môžete vymazať sami:\n\n1. Kôš v hlavičke chatu.\n2. Tlačidlo v dolnej časti karty nastavenia.\n\nOba spôsoby okamžite odstránia každú správu.\n\n---\n\n## Čo si uchováva poskytovateľ\n\nTo je medzi vami a ním, a oplatí sa prečítať si jeho podmienky.\n\n> Táto aplikácia má pod kontrolou len to, čo odosiela, čo je popísané v časti „Čo môže asistent vidieť“. Čo sa s tým stane potom, je ich pravidlo, nie naše.\n\n---\n\n## Koncepty\n\nTransakcia, ktorú asistent navrhol, ale nikdy ste ju neuložili, je súčasťou konverzácie, nie účtovnej knihy. Vymazaním chatu ju odstránite. Nikdy to nebola transakcia."
+        "summary": "Konverzácia zostáva v telefóne, kým ju nevymažete.",
+        "body": "## Kde konverzácia žije\n\nV tomto telefóne, v úložisku aplikácie, spolu s účtovnou knihou. Nesynchronizuje sa nikam a nie je súčasťou zálohy, ktorú exportujete.\n\n---\n\n## Ako dlho zostáva\n\n- Prežije opustenie obrazovky a zatvorenie aplikácie, takže sa k odpovedi môžete vrátiť.\n\nKedykoľvek ju môžete vymazať sami:\n\n1. Kôš v hlavičke chatu.\n2. Tlačidlo v dolnej časti karty nastavenia.\n\nOba spôsoby okamžite odstránia každú správu.\n\n---\n\n## Čo si uchováva poskytovateľ\n\nTo je medzi vami a ním, a oplatí sa prečítať si jeho podmienky.\n\n> Táto aplikácia má pod kontrolou len to, čo odosiela, čo je popísané v časti „Čo môže asistent vidieť“. Čo sa s tým stane potom, je ich pravidlo, nie naše.\n\n---\n\n## Koncepty\n\nTransakcia, ktorú asistent navrhol, ale nikdy ste ju neuložili, je súčasťou konverzácie, nie účtovnej knihy. Vymazaním chatu ju odstránite. Nikdy to nebola transakcia."
       },
       "wrong": {
         "title": "Keď sa pomýli",
@@ -934,6 +949,11 @@
         "title": "Prečo si transakcia zachováva svoj kurz",
         "summary": "História sa nemení, keď sa zmení dnešný kurz.",
         "body": "Keď sa uloží transakcia v inej mene, zapíše sa do nej kurz platný v daný deň a zostane tam.\n\n---\n\n## Čomu to zabraňuje\n\nBez toho by káva kúpená v zahraničí v marci stála zakaždým, keď otvorte aplikáciu, inú sumu – nie preto, že by sa niečo stalo, ale preto, že sa pohla tabuľka. Prehľad z minulého roka by bol každé ráno iný a žiadnu sumu v ňom by nebolo možné overiť oproti bločku.\n\n## Čo sa ukladá\n\nS každým riadkom sa ukladajú tri veci:\n\n1. Suma v mene, v ktorej sa platilo.\n2. Suma, ktorá skutočne odišla z účtu, ak má účet inú menu.\n3. Kurz voči základnej mene v čase zápisu.\n\n## Kedy je potrebný prepočet\n\nUpravte transakciu. Jej kurz je pole ako každé iné a oba smery sú čitateľné – koľko jedna mena stojí v druhej a naopak.\n\n> Banka, ktorá zúčtuje platbu kartou o niekoľko dní neskôr, často používa iný kurz ako v deň nákupu. Suma, ktorá skutočne odišla z účtu, je tá, ktorú treba zadať."
+      },
+      "own": {
+        "title": "Vlastný zdroj kurzov",
+        "summary": "Aplikáciu môže zásobovať akákoľvek adresa, ktorá odpovie zoznamom kurzov.",
+        "body": "Predvolene prichádzajú kurzy z bezplatného verejného zdroja. V sekcii **Meny**, dole na každej karte, môžete pridať kľúč k lepšiemu alebo zadať vlastnú adresu.\n\n---\n\n## Kľúče\n\n- **Meny** — kľúč ExchangeRate-API zvyšuje limity a čerstvosť.\n- **Krypto** — kľúč CoinGecko.\n- **Kovy** — kľúč Metals-API. Kovy sa zobrazia len s ním.\n\nPridanie alebo zmena kľúča zachová všetky kurzy, ktoré už máte. Obnovenie pridáva a aktualizuje, nič neuberá.\n\n## Vlastná adresa\n\nNapíšte adresu s `{base}` na mieste základnej meny, napríklad `https://example.com/latest/{base}`. Aplikácia za `{base}` dosadí vašu základnú menu a prečíta odpoveď.\n\nOdpoveď sa prijme, keď ide o JSON so zoznamom kurzov v `rates`, `conversion_rates` alebo `data`: každý kód má dve až desať písmen či číslic a začína písmenom, každý kurz je kladné číslo. Pole `base` alebo `base_code` hovorí, v akej mene sú kurzy uvedené, a prepočítajú sa na vašu.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nKód, ktorý inde neexistuje, ako `MYCOIN`, sa stane samostatnou menou pripravenou pre účet.\n\n> **Overiť** adresu raz načíta a povie, koľko kurzov našla."
       }
     },
     "data": {
@@ -1112,13 +1132,10 @@
   },
   "apiKeys": {
     "banking": "Bankovníctvo",
-    "ai": "Poskytovatelia AI",
     "rates": "Kurzy a krypto",
     "metals": "Kovy",
-    "aiHint": "Pridaj kľúč poskytovateľa, ktorého používaš. Model si vyberieš v asistentovi.",
     "ratesHint": "Kurzy fungujú aj bez kľúča. Vlastný zvyšuje limity.",
     "metalsHint": "Bez kľúča sa kovy nezobrazia.",
-    "providerHint": "Kľúč zostáva v úložisku zariadenia.",
     "fiatHint": "Kurzy mien.",
     "cryptoHint": "Kurzy kryptomien.",
     "check": "Overiť",
@@ -1127,7 +1144,6 @@
     "keyInvalid": "Kľúč bol odmietnutý",
     "keyUnknown": "Nepodarilo sa overiť",
     "currencies": "Meny",
-    "aiShort": "AI",
     "attempts": "Pokusov",
     "eraseAfter": "Zmazať po chybách"
   },
@@ -1136,14 +1152,10 @@
     "tabSystem": "Oznámenia",
     "tabInApp": "V aplikácii",
     "budgetNear": "Rozpočet takmer vyčerpaný",
-    "budgetNearHint": "Keď rozpočet presiahne deväť desatín svojho limitu.",
     "budgetOver": "Rozpočet prekročený",
-    "budgetOverHint": "Keď rozpočet presiahne svoj limit.",
     "recurringDue": "Splatnosť opakovanej platby",
-    "recurringDueHint": "Každá platba zadávaná ručne má vlastnú pripomienku – deň vopred o 12:00, ak v jej editore nenastavíte inak.",
     "recurringDueBody": "{{name}} má splatnosť",
     "draftsWaiting": "Koncepty čakajú",
-    "draftsWaitingHint": "Časť záznamov sú stále koncepty.",
     "draftsCount_one": "{{count}} koncept čaká na doplnenie.",
     "draftsCount_few": "{{count}} koncepty čakajú na doplnenie.",
     "draftsCount_many": "{{count}} konceptu čaká na doplnenie.",
@@ -1154,14 +1166,17 @@
     "atTime": "O čase",
     "daysBefore": "Koľko dní predtým",
     "allow": "Povoliť",
-    "channelLimits": "Limity",
-    "channelLimitsHint": "Rozpočet, ktorý ste už prekročili.",
-    "channelReminders": "Pripomienky",
-    "channelRemindersHint": "Splatné platby, čakajúce koncepty.",
+    "channelBudgetNear": "Rozpočet takmer vyčerpaný",
+    "channelBudgetNearHint": "Keď rozpočet presiahne deväť desatín svojho limitu.",
+    "channelBudgetOver": "Rozpočet prekročený",
+    "channelBudgetOverHint": "Keď rozpočet presiahne svoj limit.",
+    "channelRecurringDue": "Splatnosť opakovanej platby",
+    "channelRecurringDueHint": "Každá platba zadávaná ručne má vlastnú pripomienku – deň vopred o 12:00, ak v jej editore nenastavíte inak.",
+    "channelDraftsWaiting": "Koncepty čakajú",
+    "channelDraftsWaitingHint": "Časť záznamov sú stále koncepty.",
     "channelSync": "Synchronizácia",
     "channelSyncHint": "Čo banka zapísala do knihy sama.",
     "confirmations": "Zobrazovať potvrdenia v aplikácii",
-    "confirmationsHint": "Chyby sa zobrazujú vždy.",
     "general": "Všeobecné"
   },
   "notices": {

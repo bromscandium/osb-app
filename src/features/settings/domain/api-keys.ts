@@ -1,9 +1,9 @@
 import type { TranslationKey } from '@/lib/i18n/keys';
 
-export const keyTabs = ['currencies', 'ai', 'banking'] as const;
+export const keyTabs = ['currencies', 'banking'] as const;
 export type KeyTab = (typeof keyTabs)[number];
 
-export const keySections = ['ai', 'rates', 'metals'] as const;
+export const keySections = ['rates', 'metals'] as const;
 export type KeySection = (typeof keySections)[number];
 
 export interface KeySlot {
@@ -15,49 +15,27 @@ export interface KeySlot {
 
 const TAB_SECTIONS: Record<KeyTab, KeySection[]> = {
   currencies: ['rates', 'metals'],
-  ai: ['ai'],
   banking: [],
 };
 
 export const TAB_TITLES: Record<KeyTab, TranslationKey> = {
   currencies: 'apiKeys.currencies',
-  ai: 'apiKeys.aiShort',
   banking: 'apiKeys.banking',
 };
 
 export const sectionsIn = (tab: KeyTab): KeySection[] => TAB_SECTIONS[tab];
 
 export const SECTION_TITLES: Record<KeySection, TranslationKey> = {
-  ai: 'apiKeys.ai',
   rates: 'apiKeys.rates',
   metals: 'apiKeys.metals',
 };
 
 export const SECTION_HINTS: Record<KeySection, TranslationKey> = {
-  ai: 'apiKeys.aiHint',
   rates: 'apiKeys.ratesHint',
   metals: 'apiKeys.metalsHint',
 };
 
 export const KEY_SLOTS: KeySlot[] = [
-  {
-    id: 'ai.gemini',
-    section: 'ai',
-    name: 'Google Gemini',
-    hintKey: 'apiKeys.providerHint',
-  },
-  {
-    id: 'ai.openai',
-    section: 'ai',
-    name: 'OpenAI',
-    hintKey: 'apiKeys.providerHint',
-  },
-  {
-    id: 'ai.anthropic',
-    section: 'ai',
-    name: 'Anthropic',
-    hintKey: 'apiKeys.providerHint',
-  },
   {
     id: 'rates.fiat',
     section: 'rates',

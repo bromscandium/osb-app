@@ -419,6 +419,7 @@
     "errorRateLimited": "El banco pide una pausa. Inténtalo en un minuto.",
     "errorMalformed": "El banco respondió con algo ilegible",
     "errorUnsupported": "Esta conexión no puede hacer eso",
+    "errorUnavailable": "El banco no responde ahora mismo. Inténtalo más tarde.",
     "manageHint": "Una conexión añadida aquí aparece en Bancos, donde se vinculan y sincronizan sus cuentas.",
     "linked": "Cuenta vinculada",
     "linkFailed": "No se pudo vincular esta cuenta",
@@ -558,7 +559,7 @@
     "saved": "Transacción guardada",
     "mode": "Modo",
     "clearChat": "Borrar el chat",
-    "clearChatHint": "Todos los mensajes desaparecen. El chat también se borra solo tras un día sin usarse.",
+    "clearChatHint": "Todos los mensajes desaparecen.",
     "cited": "Transacciones",
     "showAllCited_one": "Mostrar {{count}} transacción",
     "showAllCited_other": "Mostrar las {{count}} transacciones",
@@ -566,7 +567,6 @@
     "greeting": "Hola, soy tu asistente. Pregúntame sobre tu dinero.",
     "ask": "Pregunta al asistente",
     "placeholder": "Escribe algo",
-    "setup": "Configuración",
     "dictate": "Dilo en voz alta",
     "listening": "Escuchando",
     "micRefused": "El micrófono no está permitido",
@@ -576,7 +576,16 @@
     "allowOnce": "Solo esta vez",
     "alwaysAuto": "Siempre",
     "missing": "Faltan: {{fields}}",
-    "allowed": "Permitido"
+    "allowed": "Permitido",
+    "errors": {
+      "credentials": "El proveedor rechazó la clave.",
+      "rateLimited": "El límite de esta clave se ha agotado por ahora. Inténtalo más tarde.",
+      "unsupported": "Ese modelo no existe. Revisa su nombre.",
+      "network": "No se pudo contactar con el proveedor.",
+      "malformed": "El modelo respondió algo ilegible.",
+      "unavailable": "El modelo está saturado ahora mismo. Inténtalo más tarde.",
+      "noneAnswered": "Ni {{model}} ni {{fallback}} respondieron. Inténtalo más tarde."
+    }
   },
   "security": {
     "appLock": "Bloqueo de la aplicación",
@@ -771,7 +780,12 @@
     "updated": "Tipos de cambio actualizados",
     "unavailable": "No se pudieron actualizar los tipos de cambio",
     "never": "Nunca actualizados",
-    "lastUpdated": "Actualizados {{when}}"
+    "lastUpdated": "Actualizados {{when}}",
+    "ownSource": "URL de tipos",
+    "ownFound_one": "{{count}} tipo encontrado",
+    "ownFound_many": "{{count}} de tipos encontrados",
+    "ownFound_other": "{{count}} tipos encontrados",
+    "ownInvalid": "Esta dirección no devuelve tipos."
   },
   "currency": {
     "title": "Moneda",
@@ -814,8 +828,8 @@
       },
       "kept": {
         "title": "Qué se conserva y durante cuánto tiempo",
-        "summary": "La conversación permanece en el teléfono y se borra automáticamente.",
-        "body": "## Dónde vive la conversación\n\nEn este teléfono, en el almacenamiento propio de la app, junto al libro mayor. No se sincroniza en ninguna parte y no forma parte de una copia de seguridad que exportes.\n\n---\n\n## Cuánto tiempo se conserva\n\n- Sobrevive a salir de la pantalla y cerrar la app, para que puedas volver a una respuesta.\n\n- Se borra automáticamente tras pasar un día sin usarla.\n\nPuedes borrarla tú mismo en cualquier momento:\n\n1. La papelera en la cabecera del chat.\n2. El botón al final de la pestaña de configuración.\n\nAmbas opciones eliminan todos los mensajes de inmediato.\n\n---\n\n## Qué conserva el proveedor\n\nEso es cosa tuya y de ellos, y merece la pena leer sus términos.\n\n> Lo que esta app controla es lo que envía, tal como se describe en \"Qué puede ver el asistente\". Qué pasa después es política suya, no nuestra.\n\n---\n\n## Borradores\n\nUna transacción que el asistente propuso pero que nunca guardaste forma parte de la conversación, no del libro mayor. Borrar el chat la elimina. Nunca llegó a ser una transacción."
+        "summary": "La conversación se queda en el teléfono hasta que la borres.",
+        "body": "## Dónde vive la conversación\n\nEn este teléfono, en el almacenamiento propio de la app, junto al libro mayor. No se sincroniza en ninguna parte y no forma parte de una copia de seguridad que exportes.\n\n---\n\n## Cuánto tiempo se conserva\n\n- Sobrevive a salir de la pantalla y cerrar la app, para que puedas volver a una respuesta.\n\n\nPuedes borrarla tú mismo en cualquier momento:\n\n1. La papelera en la cabecera del chat.\n2. El botón al final de la pestaña de configuración.\n\nAmbas opciones eliminan todos los mensajes de inmediato.\n\n---\n\n## Qué conserva el proveedor\n\nEso es cosa tuya y de ellos, y merece la pena leer sus términos.\n\n> Lo que esta app controla es lo que envía, tal como se describe en \"Qué puede ver el asistente\". Qué pasa después es política suya, no nuestra.\n\n---\n\n## Borradores\n\nUna transacción que el asistente propuso pero que nunca guardaste forma parte de la conversación, no del libro mayor. Borrar el chat la elimina. Nunca llegó a ser una transacción."
       },
       "wrong": {
         "title": "Cuando se equivoca",
@@ -924,6 +938,11 @@
         "title": "Por qué una transacción conserva su tasa",
         "summary": "El historial no se mueve cuando lo hace la tasa de hoy.",
         "body": "Cuando se guarda una transacción en otra moneda, la tasa de ese día se registra en ella y permanece allí.\n\n---\n\n## Lo que esto evita\n\nSin esto, un café comprado en el extranjero en marzo costaría una cantidad diferente cada vez que abrieras la aplicación, no porque haya ocurrido algo, sino porque se movió una tabla. Un informe del año pasado sería un informe distinto cada mañana y ninguna cifra en él podría comprobarse con un recibo.\n\n## Qué se almacena\n\nTres elementos acompañan a cada registro:\n\n1. El importe, en la moneda en que se pagó.\n2. El importe que salió realmente de la cuenta, cuando la cuenta tiene otra moneda.\n3. La tasa respecto a la moneda base en el momento en que se registró.\n\n## Cuándo necesitas recalcularla\n\nEdita la transacción. Su tasa es un campo como cualquier otro, y ambas direcciones de la misma se pueden leer: cuánto cuesta una moneda en la otra y viceversa.\n\n> Un banco que liquida el pago con tarjeta días después suele usar una tasa diferente a la del día de la compra. La cifra que salió realmente de la cuenta es la que se debe introducir."
+      },
+      "own": {
+        "title": "Tu propia fuente de tipos",
+        "summary": "Cualquier dirección que responda con una lista de tipos puede alimentar la app.",
+        "body": "Por defecto, los tipos vienen de una fuente pública gratuita. En **Monedas**, al final de cada pestaña, puedes añadir una clave para una mejor o indicar una dirección propia.\n\n---\n\n## Claves\n\n- **Monedas** — una clave de ExchangeRate-API sube los límites y la frescura.\n- **Cripto** — una clave de CoinGecko.\n- **Metales** — una clave de Metals-API. Los metales solo aparecen con ella.\n\nAñadir o cambiar una clave conserva todos los tipos que ya tienes. Una actualización añade y actualiza; no quita nada.\n\n## Una dirección propia\n\nEscribe la dirección con `{base}` donde va la moneda base, por ejemplo `https://example.com/latest/{base}`. La app sustituye `{base}` por tu moneda base y lee la respuesta.\n\nLa respuesta se acepta cuando es JSON con una lista de tipos bajo `rates`, `conversion_rates` o `data`: cada código tiene de dos a diez letras o dígitos y empieza por una letra, y cada tipo es un número positivo. Un campo `base` o `base_code` indica en qué moneda están los tipos, y se convierten a la tuya.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nUn código que no existe en ningún otro sitio, como `MYCOIN`, se convierte en una moneda propia, lista para usar en una cuenta.\n\n> **Comprobar** consulta la dirección una vez y dice cuántos tipos ha encontrado."
       }
     },
     "data": {
@@ -1100,13 +1119,10 @@
   },
   "apiKeys": {
     "banking": "Banca",
-    "ai": "Proveedores de IA",
     "rates": "Tipos y cripto",
     "metals": "Metales",
-    "aiHint": "Añade la clave del proveedor que uses. El modelo se elige en el asistente.",
     "ratesHint": "Los tipos funcionan sin clave. La tuya sube los límites.",
     "metalsHint": "Sin clave no se muestran metales.",
-    "providerHint": "La clave permanece en el almacén del dispositivo.",
     "fiatHint": "Tipos de cambio.",
     "cryptoHint": "Tipos de criptomonedas.",
     "check": "Comprobar",
@@ -1115,7 +1131,6 @@
     "keyInvalid": "La clave fue rechazada",
     "keyUnknown": "No se pudo comprobar",
     "currencies": "Monedas",
-    "aiShort": "IA",
     "attempts": "Intentos",
     "eraseAfter": "Borrar tras intentos fallidos"
   },
@@ -1124,14 +1139,10 @@
     "tabSystem": "Notificaciones",
     "tabInApp": "En la aplicación",
     "budgetNear": "Presupuesto casi agotado",
-    "budgetNearHint": "Cuando un presupuesto supera nueve décimos de su límite.",
     "budgetOver": "Presupuesto excedido",
-    "budgetOverHint": "Cuando un presupuesto supera su límite.",
     "recurringDue": "Pago recurrente por vencer",
-    "recurringDueHint": "Cada pago que registras manualmente tiene su propio recordatorio: un día antes a las 12:00, salvo que lo cambies en su editor.",
     "recurringDueBody": "Vence {{name}}",
     "draftsWaiting": "Hay borradores esperando",
-    "draftsWaitingHint": "Algunos apuntes siguen siendo borradores.",
     "draftsCount_one": "{{count}} borrador espera ser completado.",
     "draftsCount_many": "{{count}} de borradores esperan ser completados.",
     "draftsCount_other": "{{count}} borradores esperan ser completados.",
@@ -1141,14 +1152,17 @@
     "atTime": "A las",
     "daysBefore": "Días antes",
     "allow": "Permitir",
-    "channelLimits": "Límites",
-    "channelLimitsHint": "Un presupuesto que ya has superado.",
-    "channelReminders": "Recordatorios",
-    "channelRemindersHint": "Pagos, borradores pendientes.",
+    "channelBudgetNear": "Presupuesto casi agotado",
+    "channelBudgetNearHint": "Cuando un presupuesto supera nueve décimos de su límite.",
+    "channelBudgetOver": "Presupuesto excedido",
+    "channelBudgetOverHint": "Cuando un presupuesto supera su límite.",
+    "channelRecurringDue": "Pago recurrente por vencer",
+    "channelRecurringDueHint": "Cada pago que registras manualmente tiene su propio recordatorio: un día antes a las 12:00, salvo que lo cambies en su editor.",
+    "channelDraftsWaiting": "Hay borradores esperando",
+    "channelDraftsWaitingHint": "Algunos apuntes siguen siendo borradores.",
     "channelSync": "Sincronización",
     "channelSyncHint": "Lo que el banco escribió en el libro por su cuenta.",
     "confirmations": "Mostrar confirmaciones en la app",
-    "confirmationsHint": "Los errores siempre se muestran.",
     "general": "General"
   },
   "notices": {

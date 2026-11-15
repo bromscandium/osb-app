@@ -409,6 +409,7 @@
     "errorRateLimited": "Bank meminta jeda. Coba lagi semenit lagi.",
     "errorMalformed": "Bank menjawab dengan sesuatu yang tak terbaca",
     "errorUnsupported": "Koneksi ini tidak bisa melakukannya",
+    "errorUnavailable": "Bank sedang tidak merespons. Coba lagi nanti.",
     "manageHint": "Koneksi yang ditambahkan di sini muncul di bagian Bank, tempat rekeningnya dikaitkan dan disinkronkan.",
     "linked": "Akun ditautkan",
     "linkFailed": "Tidak dapat menautkan akun ini",
@@ -548,13 +549,12 @@
     "saved": "Transaksi disimpan",
     "mode": "Mode",
     "clearChat": "Bersihkan obrolan",
-    "clearChatHint": "Semua pesan hilang. Obrolan juga terhapus sendiri setelah sehari tidak dipakai.",
+    "clearChatHint": "Semua pesan hilang.",
     "cited": "Transaksi",
     "showAllCited_other": "Tampilkan semua {{count}} transaksi",
     "greeting": "Hai, saya asisten Anda. Tanyakan tentang uang Anda.",
     "ask": "Tanya asisten",
     "placeholder": "Ketik sesuatu",
-    "setup": "Penyiapan",
     "dictate": "Ucapkan saja",
     "listening": "Mendengarkan",
     "micRefused": "Mikrofon tidak diizinkan",
@@ -564,7 +564,16 @@
     "allowOnce": "Kali ini saja",
     "alwaysAuto": "Selalu",
     "missing": "Masih kurang: {{fields}}",
-    "allowed": "Diizinkan"
+    "allowed": "Diizinkan",
+    "errors": {
+      "credentials": "Penyedia menolak kunci ini.",
+      "rateLimited": "Batas kunci ini sudah habis untuk sementara. Coba lagi nanti.",
+      "unsupported": "Model itu tidak ada. Periksa namanya.",
+      "network": "Tidak dapat menghubungi penyedia.",
+      "malformed": "Model membalas dengan sesuatu yang tidak terbaca.",
+      "unavailable": "Model sedang kelebihan beban. Coba lagi nanti.",
+      "noneAnswered": "{{model}} maupun {{fallback}} tidak menjawab. Coba lagi nanti."
+    }
   },
   "security": {
     "appLock": "Kunci aplikasi",
@@ -751,7 +760,10 @@
     "updated": "Kurs sudah diperbarui",
     "unavailable": "Kurs tidak bisa diperbarui",
     "never": "Belum pernah diperbarui",
-    "lastUpdated": "Diperbarui {{when}}"
+    "lastUpdated": "Diperbarui {{when}}",
+    "ownSource": "URL kurs",
+    "ownFound_other": "{{count}} kurs ditemukan",
+    "ownInvalid": "Alamat ini tidak mengembalikan kurs."
   },
   "currency": {
     "title": "Mata uang",
@@ -794,8 +806,8 @@
       },
       "kept": {
         "title": "Apa yang disimpan, dan berapa lama",
-        "summary": "Percakapan tetap berada di ponsel dan akan dihapus otomatis.",
-        "body": "## Tempat percakapan tersimpan\n\nDi ponsel ini, di penyimpanan aplikasi itu sendiri, bersama buku besar. Data ini tidak disinkronkan ke mana pun dan bukan bagian dari cadangan yang Anda ekspor.\n\n---\n\n## Berapa lama data tersimpan\n\n- Data tetap ada saat Anda meninggalkan layar dan menutup aplikasi, sehingga Anda dapat kembali ke jawaban sebelumnya.\n- Data akan terhapus otomatis setelah satu hari berlalu tanpa Anda menggunakannya.\n\nAnda dapat menghapusnya sendiri kapan saja:\n\n1. Ikon tempat sampah di bagian atas obrolan.\n2. Tombol di bagian bawah tab penyiapan.\n\nKeduanya langsung menghapus setiap pesan.\n\n---\n\n## Apa yang disimpan oleh penyedia\n\nItu adalah urusan antara Anda dan mereka, dan sebaiknya Anda membaca ketentuan mereka.\n\n> Apa yang dikendalikan oleh aplikasi ini adalah apa yang dikirimkannya, seperti yang dijelaskan dalam \"Apa yang dapat dilihat oleh asisten\". Apa yang terjadi setelahnya adalah kebijakan mereka, bukan kebijakan kami.\n\n---\n\n## Draf\n\nTransaksi yang diusulkan oleh asisten tetapi tidak pernah Anda simpan adalah bagian dari percakapan, bukan buku besar. Menghapus obrolan akan menghapusnya. Data tersebut tidak pernah menjadi transaksi."
+        "summary": "Percakapan tetap di ponsel sampai Anda menghapusnya.",
+        "body": "## Tempat percakapan tersimpan\n\nDi ponsel ini, di penyimpanan aplikasi itu sendiri, bersama buku besar. Data ini tidak disinkronkan ke mana pun dan bukan bagian dari cadangan yang Anda ekspor.\n\n---\n\n## Berapa lama data tersimpan\n\n- Data tetap ada saat Anda meninggalkan layar dan menutup aplikasi, sehingga Anda dapat kembali ke jawaban sebelumnya.\n\nAnda dapat menghapusnya sendiri kapan saja:\n\n1. Ikon tempat sampah di bagian atas obrolan.\n2. Tombol di bagian bawah tab penyiapan.\n\nKeduanya langsung menghapus setiap pesan.\n\n---\n\n## Apa yang disimpan oleh penyedia\n\nItu adalah urusan antara Anda dan mereka, dan sebaiknya Anda membaca ketentuan mereka.\n\n> Apa yang dikendalikan oleh aplikasi ini adalah apa yang dikirimkannya, seperti yang dijelaskan dalam \"Apa yang dapat dilihat oleh asisten\". Apa yang terjadi setelahnya adalah kebijakan mereka, bukan kebijakan kami.\n\n---\n\n## Draf\n\nTransaksi yang diusulkan oleh asisten tetapi tidak pernah Anda simpan adalah bagian dari percakapan, bukan buku besar. Menghapus obrolan akan menghapusnya. Data tersebut tidak pernah menjadi transaksi."
       },
       "wrong": {
         "title": "Saat terjadi kesalahan",
@@ -904,6 +916,11 @@
         "title": "Alasan transaksi mempertahankan kursnya",
         "summary": "Riwayat tidak berubah saat kurs hari ini berubah.",
         "body": "Saat transaksi dalam mata uang lain disimpan, kurs pada hari tersebut dicatat ke dalamnya dan tetap berada di sana.\n\n---\n\n## Hal yang dicegah\n\nTanpa ini, secangkir kopi yang dibeli di luar negeri pada bulan Maret akan bernilai berbeda setiap kali Anda membuka aplikasi — bukan karena terjadi sesuatu, tetapi karena tabel berubah. Laporan dari tahun lalu akan menjadi laporan yang berbeda setiap paginya, dan tidak ada angka di dalamnya yang dapat dicocokkan dengan struk.\n\n## Hal yang disimpan\n\nTiga hal menyertai setiap baris:\n\n1. Jumlah, dalam mata uang saat pembayaran dilakukan.\n2. Jumlah yang benar-benar keluar dari akun, ketika akun memegang mata uang lain.\n3. Kurs ke mata uang dasar pada saat dicatat.\n\n## Saat Anda perlu menghitung ulang\n\nEdit transaksi tersebut. Kursnya adalah sebuah kolom seperti yang lain, dan kedua arahnya dapat dibaca — berapa biaya satu mata uang terhadap mata uang lainnya, dan sebaliknya.\n\n> Bank yang menyelesaikan pembayaran kartu beberapa hari kemudian sering kali menggunakan kurs yang berbeda dari hari pembelian. Angka yang benar-benar keluar dari akun adalah angka yang harus dimasukkan."
+      },
+      "own": {
+        "title": "Sumber kurs Anda sendiri",
+        "summary": "Alamat apa pun yang menjawab dengan daftar kurs bisa memasok aplikasi.",
+        "body": "Secara bawaan, kurs berasal dari sumber publik gratis. Di **Mata uang**, di bagian bawah setiap tab, Anda bisa menambahkan kunci untuk sumber yang lebih baik, atau memberi alamat sendiri.\n\n---\n\n## Kunci\n\n- **Mata uang** — kunci ExchangeRate-API menaikkan batas dan kesegaran.\n- **Kripto** — kunci CoinGecko.\n- **Logam** — kunci Metals-API. Logam hanya muncul dengannya.\n\nMenambah atau mengganti kunci mempertahankan semua kurs yang sudah ada. Penyegaran menambah dan memperbarui; tidak menghapus apa pun.\n\n## Alamat sendiri\n\nTulis alamat dengan `{base}` di tempat mata uang dasar, misalnya `https://example.com/latest/{base}`. Aplikasi mengganti `{base}` dengan mata uang dasar Anda dan membaca jawabannya.\n\nJawaban diterima bila berupa JSON dengan daftar kurs di bawah `rates`, `conversion_rates` atau `data`: setiap kode terdiri dari dua sampai sepuluh huruf atau angka dan diawali huruf, dan setiap kurs adalah bilangan positif. Kolom `base` atau `base_code` memberi tahu aplikasi dalam mata uang apa kurs dinyatakan, lalu kurs dikonversi ke milik Anda.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nKode yang tidak ada di tempat lain, seperti `MYCOIN`, menjadi mata uang tersendiri, siap dipakai di akun.\n\n> **Periksa** mengambil alamat sekali dan menyebutkan berapa kurs yang ditemukan."
       }
     },
     "data": {
@@ -1076,13 +1093,10 @@
   },
   "apiKeys": {
     "banking": "Perbankan",
-    "ai": "Penyedia AI",
     "rates": "Kurs dan kripto",
     "metals": "Logam",
-    "aiHint": "Tambahkan kunci penyedia yang kamu pakai. Model dipilih di asisten.",
     "ratesHint": "Kurs tetap jalan tanpa kunci. Kunci sendiri menaikkan batas.",
     "metalsHint": "Tanpa kunci, logam tidak ditampilkan.",
-    "providerHint": "Kunci tetap di penyimpanan perangkat.",
     "fiatHint": "Kurs mata uang.",
     "cryptoHint": "Kurs kripto.",
     "check": "Periksa",
@@ -1091,7 +1105,6 @@
     "keyInvalid": "Kunci ditolak",
     "keyUnknown": "Tidak bisa diperiksa",
     "currencies": "Mata uang",
-    "aiShort": "AI",
     "attempts": "Percobaan",
     "eraseAfter": "Hapus setelah percobaan salah"
   },
@@ -1100,14 +1113,10 @@
     "tabSystem": "Notifikasi",
     "tabInApp": "Di dalam aplikasi",
     "budgetNear": "Anggaran hampir habis",
-    "budgetNearHint": "Ketika anggaran melewati sembilan persepuluh dari batasnya.",
     "budgetOver": "Anggaran terlampaui",
-    "budgetOverHint": "Ketika pengeluaran melebihi batas anggaran.",
     "recurringDue": "Jatuh tempo pembayaran berulang",
-    "recurringDueHint": "Setiap pembayaran yang Anda catat manual punya pengingat sendiri — sehari sebelumnya pukul 12:00, kecuali diatur lain di editornya.",
     "recurringDueBody": "{{name}} sudah jatuh tempo",
     "draftsWaiting": "Ada draf menunggu",
-    "draftsWaitingHint": "Sebagian catatan masih berupa draf.",
     "draftsCount_other": "{{count}} draf menunggu untuk dilengkapi.",
     "systemHint": "Dikirim oleh Android, diterima saat aplikasi ditutup.",
     "inAppHint": "Ditampilkan sebagai toast saat aplikasi terbuka.",
@@ -1115,14 +1124,17 @@
     "atTime": "Pukul",
     "daysBefore": "Berapa hari sebelum",
     "allow": "Izinkan",
-    "channelLimits": "Batas",
-    "channelLimitsHint": "Anggaran yang sudah Anda lewati.",
-    "channelReminders": "Pengingat",
-    "channelRemindersHint": "Tagihan, draf yang menunggu.",
+    "channelBudgetNear": "Anggaran hampir habis",
+    "channelBudgetNearHint": "Ketika anggaran melewati sembilan persepuluh dari batasnya.",
+    "channelBudgetOver": "Anggaran terlampaui",
+    "channelBudgetOverHint": "Ketika pengeluaran melebihi batas anggaran.",
+    "channelRecurringDue": "Jatuh tempo pembayaran berulang",
+    "channelRecurringDueHint": "Setiap pembayaran yang Anda catat manual punya pengingat sendiri — sehari sebelumnya pukul 12:00, kecuali diatur lain di editornya.",
+    "channelDraftsWaiting": "Ada draf menunggu",
+    "channelDraftsWaitingHint": "Sebagian catatan masih berupa draf.",
     "channelSync": "Sinkronisasi",
     "channelSyncHint": "Apa yang ditulis bank sendiri ke dalam buku.",
     "confirmations": "Tampilkan konfirmasi di aplikasi",
-    "confirmationsHint": "Kesalahan selalu ditampilkan.",
     "general": "Umum"
   },
   "notices": {

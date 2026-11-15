@@ -35,8 +35,9 @@ const NotificationsScreen = () => {
           />
         ) : null}
 
-        <Section title={t('notifications.general')}>
+        <Section>
           <NoticeHeadings
+            title={t('notifications.general')}
             labels={[t('notifications.tabSystem'), t('notifications.tabInApp')]}
           />
 
@@ -45,7 +46,6 @@ const NotificationsScreen = () => {
               <NoticeRow
                 key={entry.key}
                 label={t(entry.labelKey)}
-                hint={t(entry.hintKey)}
                 values={prefs[entry.key]}
                 disabled={{ system: blocked, inApp: entry.scheduled }}
                 onChange={(channel, value) =>
@@ -59,7 +59,6 @@ const NotificationsScreen = () => {
         <Section title={t('notifications.tabInApp')}>
           <ToggleRow
             label={t('notifications.confirmations')}
-            hint={t('notifications.confirmationsHint')}
             value={confirmations}
             onValueChange={(value) => void setConfirmations(value)}
           />

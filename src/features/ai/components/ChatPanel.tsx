@@ -40,7 +40,11 @@ import { fillGaps } from '@/features/ai/domain/fill-gaps';
 import { writeWanted } from '@/features/ai/domain/permission';
 import { systemFor, userFor } from '@/features/ai/domain/prompt';
 import { TOOLS } from '@/features/ai/domain/tools';
-import { FAILURE_LABELS } from '@/features/banks/domain/sync';
+import {
+  AI_FAILURE_LABELS,
+  askSteadily,
+  type Answered,
+} from '@/features/ai/domain/steady-ask';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
@@ -58,7 +62,10 @@ import { useChatStore } from '@/store/chat';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useFormattingStore } from '@/store/formatting';
 import { useKeyboardLift } from '@/hooks/useKeyboardLift';
-import { converse } from '../domain/conversation';
+import { converse, converseInTurns } from '../domain/conversation';
+import type { Reply } from '../domain/tools';
+import type { TranslationKey } from '@/lib/i18n/keys';
+import type { ProviderResult } from '@/lib/providers/types';
 import { runTool } from '../domain/tool-answers';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
@@ -83,7 +90,23 @@ import {
   splitPartsOf,
 } from '@/features/ai/domain/keep';
 
-const MAX_TOKENS = 600;
+const MAX_TOKENS = 4096;
+
+const failureText = (
+  t: (key: TranslationKey, options?: Record<string, string>) => string,
+  answered: Answered<unknown>,
+  chosen: string,
+): string =>
+  answered.fellBack
+    ? t('ai.errors.noneAnswered', { model: chosen, fallback: answered.model })
+    : answered.result.ok
+      ? ''
+      : [
+          t(AI_FAILURE_LABELS[answered.result.error.kind]),
+          answered.result.error.detail,
+        ]
+          .filter(Boolean)
+          .join(' · ');
 const SHOWN_MESSAGES = 24;
 
 const TROUBLE_LABELS = {
@@ -412,42 +435,69 @@ export const ChatPanel = () => {
 
     setStep('thinking');
 
-    const spoken = await converse(userFor(asking), {
-      onStep: setStep,
-      ask: async (user) => {
-        const result = await state.choice.vendor.ask(
-          state.key,
-          state.choice.model,
-          {
-            system: systemFor(asking),
-            user,
-            maxTokens: MAX_TOKENS,
-            ...(sendsDigest(asking.mode) ? { tools: TOOLS } : {}),
-          },
-        );
+    const { vendor } = state.choice;
+    const talk = vendor.converse;
+    const native = talk !== undefined && sendsDigest(asking.mode);
+    const prompt = { ...asking, native };
 
-        if (result.ok) return result.value;
+    const steady = async <T,>(
+      ask: (model: string) => Promise<ProviderResult<T>>,
+    ): Promise<T | null> => {
+      const answered = await askSteadily(
+        ask,
+        state.choice.model,
+        vendor.fallback,
+      );
 
-        failure = [t(FAILURE_LABELS[result.error.kind]), result.error.detail]
-          .filter(Boolean)
-          .join(' · ');
+      if (answered.result.ok) return answered.result.value;
 
-        return null;
-      },
-      run: (reply) => {
-        if (reply.kind !== 'call') return t('ai.unknownTool');
+      failure = failureText(t, answered, state.choice.model);
 
-        const answer = runTool(reply.call, ledgerFor(now), {
-          baseCurrency,
-          uncategorised: t('categories.other'),
-          today: now.toISOString().slice(0, 10),
-        });
+      return null;
+    };
 
-        cited.push(...answer.cited);
+    const run = (reply: Reply) => {
+      if (reply.kind !== 'call') return t('ai.unknownTool');
 
-        return answer.text;
-      },
-    });
+      const answer = runTool(reply.call, ledgerFor(now), {
+        baseCurrency,
+        uncategorised: t('categories.other'),
+        today: now.toISOString().slice(0, 10),
+      });
+
+      cited.push(...answer.cited);
+
+      return answer.text;
+    };
+
+    const spoken =
+      native && talk
+        ? await converseInTurns(userFor(prompt), {
+            onStep: setStep,
+            run,
+            step: (turns) =>
+              steady((model) =>
+                talk(state.key, model, {
+                  system: systemFor(prompt),
+                  turns,
+                  maxTokens: MAX_TOKENS,
+                  tools: TOOLS,
+                }),
+              ),
+          })
+        : await converse(userFor(prompt), {
+            onStep: setStep,
+            run,
+            ask: (user) =>
+              steady((model) =>
+                vendor.ask(state.key, model, {
+                  system: systemFor(prompt),
+                  user,
+                  maxTokens: MAX_TOKENS,
+                  ...(sendsDigest(asking.mode) ? { tools: TOOLS } : {}),
+                }),
+              ),
+          });
 
     setBusy(false);
     setStep(null);

@@ -134,7 +134,7 @@ describe('systemFor', () => {
 
   it('sends the ledger names unless reading and the digest unless writing', () => {
     const names = entrySystem(context);
-    const digest = answerSystem(context.language);
+    const digest = answerSystem(context);
 
     expect(asking('write')).toContain(names);
     expect(asking('write')).not.toContain(digest);

@@ -1,8 +1,7 @@
 import { create } from 'zustand';
 
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
-import { nowIso } from '@/lib/time';
-import { isStale, type ChatMessage } from '@/features/ai/domain/chat';
+import type { ChatMessage } from '@/features/ai/domain/chat';
 
 const KEYS = {
   messages: 'ai.chat.messages',
@@ -34,20 +33,7 @@ export const useChatStore = create<ChatState>((set) => ({
   messages: [],
 
   hydrate: async () => {
-    const [stored, lastAt] = await Promise.all([
-      readSetting(KEYS.messages),
-      readSetting(KEYS.lastAt),
-    ]);
-
-    if (isStale(lastAt, new Date())) {
-      await Promise.all([
-        writeSetting(KEYS.messages, ''),
-        writeSetting(KEYS.lastAt, ''),
-      ]);
-
-      set({ hydrated: true, messages: [] });
-      return;
-    }
+    const stored = await readSetting(KEYS.messages);
 
     set({ hydrated: true, messages: parse(stored) });
   },
@@ -55,10 +41,7 @@ export const useChatStore = create<ChatState>((set) => ({
   setMessages: async (messages) => {
     set({ messages });
 
-    await Promise.all([
-      writeSetting(KEYS.messages, JSON.stringify(messages)),
-      writeSetting(KEYS.lastAt, nowIso()),
-    ]);
+    await writeSetting(KEYS.messages, JSON.stringify(messages));
   },
 
   clear: async () => {

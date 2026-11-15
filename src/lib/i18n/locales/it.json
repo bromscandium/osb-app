@@ -419,6 +419,7 @@
     "errorRateLimited": "La banca chiede una pausa. Riprova tra un minuto.",
     "errorMalformed": "La banca ha risposto con qualcosa di illeggibile",
     "errorUnsupported": "Questa connessione non sa farlo",
+    "errorUnavailable": "La banca non risponde in questo momento. Riprova più tardi.",
     "manageHint": "Una connessione aggiunta qui compare in Banche, dove i suoi conti vengono collegati e sincronizzati.",
     "linked": "Conto collegato",
     "linkFailed": "Impossibile collegare questo conto",
@@ -558,7 +559,7 @@
     "saved": "Transazione salvata",
     "mode": "Modalità",
     "clearChat": "Cancella la chat",
-    "clearChatHint": "Tutti i messaggi spariscono. La chat si cancella anche da sola dopo un giorno di inutilizzo.",
+    "clearChatHint": "Tutti i messaggi spariscono.",
     "cited": "Transazioni",
     "showAllCited_one": "Mostra {{count}} transazione",
     "showAllCited_other": "Mostra tutte le {{count}} transazioni",
@@ -566,7 +567,6 @@
     "greeting": "Ciao, sono il tuo assistente. Chiedimi dei tuoi soldi.",
     "ask": "Chiedi all’assistente",
     "placeholder": "Scrivi qualcosa",
-    "setup": "Configurazione",
     "dictate": "Dillo a voce",
     "listening": "Sto ascoltando",
     "micRefused": "Il microfono non è consentito",
@@ -576,7 +576,16 @@
     "allowOnce": "Solo stavolta",
     "alwaysAuto": "Sempre",
     "missing": "Mancano: {{fields}}",
-    "allowed": "Consentito"
+    "allowed": "Consentito",
+    "errors": {
+      "credentials": "Il fornitore ha rifiutato la chiave.",
+      "rateLimited": "Il limite di questa chiave è esaurito per ora. Riprova più tardi.",
+      "unsupported": "Questo modello non esiste. Controllane il nome.",
+      "network": "Impossibile raggiungere il fornitore.",
+      "malformed": "Il modello ha risposto con qualcosa di illeggibile.",
+      "unavailable": "Il modello è sovraccarico in questo momento. Riprova più tardi.",
+      "noneAnswered": "Né {{model}} né {{fallback}} hanno risposto. Riprova più tardi."
+    }
   },
   "security": {
     "appLock": "Blocco dell’app",
@@ -771,7 +780,12 @@
     "updated": "Tassi di cambio aggiornati",
     "unavailable": "Non è stato possibile aggiornare i tassi di cambio",
     "never": "Mai aggiornati",
-    "lastUpdated": "Aggiornati {{when}}"
+    "lastUpdated": "Aggiornati {{when}}",
+    "ownSource": "URL dei cambi",
+    "ownFound_one": "{{count}} tasso trovato",
+    "ownFound_many": "{{count}} di tassi trovati",
+    "ownFound_other": "{{count}} tassi trovati",
+    "ownInvalid": "Questo indirizzo non restituisce tassi."
   },
   "currency": {
     "title": "Valuta",
@@ -814,8 +828,8 @@
       },
       "kept": {
         "title": "Cosa viene conservato e per quanto tempo",
-        "summary": "La conversazione rimane sul telefono e si cancella da sola.",
-        "body": "## Dove vive la conversazione\n\nSu questo telefono, nella memoria dell'app, insieme al registro. Non viene sincronizzata da nessuna parte e non fa parte di un backup esportato.\n\n---\n\n## Per quanto tempo rimane\n\n- Rimane anche se esci dalla schermata e chiudi l'app, così puoi ritrovare una risposta.\n- Si cancella da sola dopo che è trascorso un giorno senza che tu la usi.\n\nPuoi cancellarla tu stesso in qualsiasi momento:\n\n1. Il cestino nell'intestazione della chat.\n2. Il pulsante in fondo alla scheda di configurazione.\n\nEntrambi rimuovono ogni messaggio immediatamente.\n\n---\n\n## Cosa trattiene il provider\n\nQuesto riguarda te e loro, e vale la pena leggere i loro termini.\n\n> Quello che questa app controlla è ciò che invia, descritto in \"Cosa l'assistente può vedere\". Cosa accade dopo è una loro politica, non nostra.\n\n---\n\n## Bozze\n\nUna transazione proposta dall'assistente ma mai salvata fa parte della conversazione, non del registro. Cancellare la chat la rimuove. Non è mai stata una transazione."
+        "summary": "La conversazione resta sul telefono finché non la cancelli.",
+        "body": "## Dove vive la conversazione\n\nSu questo telefono, nella memoria dell'app, insieme al registro. Non viene sincronizzata da nessuna parte e non fa parte di un backup esportato.\n\n---\n\n## Per quanto tempo rimane\n\n- Rimane anche se esci dalla schermata e chiudi l'app, così puoi ritrovare una risposta.\n\nPuoi cancellarla tu stesso in qualsiasi momento:\n\n1. Il cestino nell'intestazione della chat.\n2. Il pulsante in fondo alla scheda di configurazione.\n\nEntrambi rimuovono ogni messaggio immediatamente.\n\n---\n\n## Cosa trattiene il provider\n\nQuesto riguarda te e loro, e vale la pena leggere i loro termini.\n\n> Quello che questa app controlla è ciò che invia, descritto in \"Cosa l'assistente può vedere\". Cosa accade dopo è una loro politica, non nostra.\n\n---\n\n## Bozze\n\nUna transazione proposta dall'assistente ma mai salvata fa parte della conversazione, non del registro. Cancellare la chat la rimuove. Non è mai stata una transazione."
       },
       "wrong": {
         "title": "Quando sbaglia",
@@ -924,6 +938,11 @@
         "title": "Perché una transazione mantiene il suo tasso",
         "summary": "La cronologia non cambia quando varia il tasso odierno.",
         "body": "Quando viene salvata una transazione in un'altra valuta, il tasso di quel giorno viene registrato e rimane invariato.\n\n---\n\n## Cosa evita\n\nSenza questa funzione, un caffè acquistato all'estero a marzo costerebbe una cifra diversa ogni volta che apri l'app, non per un evento reale, ma per il movimento di una tabella. Un report dello scorso anno sarebbe diverso ogni mattina e nessun importo corrisponderebbe allo scontrino.\n\n## Cosa viene memorizzato\n\nTre elementi acompangano ogni riga:\n\n1. L'importo, nella valuta in cui è stato pagato.\n2. L'importo effettivamente uscito dal conto, quando il conto detiene un'altra valuta.\n3. Il tasso rispetto alla valuta di base al momento della registrazione.\n\n## Quando è necessario ricalcolarlo\n\nModifica la transazione. Il suo tasso è un campo come qualsiasi altro ed entrambe le direzioni sono leggibili: quanto costa una valuta rispetto all'altra e viceversa.\n\n> Una banca che regola un pagamento con carta giorni dopo utilizza spesso un tasso diverso rispetto al giorno dell'acquisto. L'importo effettivamente uscito dal conto è quello da inserire."
+      },
+      "own": {
+        "title": "La tua fonte dei tassi",
+        "summary": "Qualsiasi indirizzo che risponda con un elenco di tassi può alimentare l’app.",
+        "body": "Per impostazione predefinita i tassi arrivano da una fonte pubblica gratuita. In **Valute**, in fondo a ogni scheda, puoi aggiungere una chiave per una migliore o indicare un indirizzo tuo.\n\n---\n\n## Chiavi\n\n- **Valute** — una chiave ExchangeRate-API alza i limiti e l’aggiornamento.\n- **Cripto** — una chiave CoinGecko.\n- **Metalli** — una chiave Metals-API. I metalli compaiono solo con essa.\n\nAggiungere o cambiare una chiave mantiene tutti i tassi che hai già. Un aggiornamento aggiunge e aggiorna; non toglie nulla.\n\n## Un indirizzo tuo\n\nScrivi l’indirizzo con `{base}` al posto della valuta di base, per esempio `https://example.com/latest/{base}`. L’app sostituisce `{base}` con la tua valuta di base e legge la risposta.\n\nLa risposta è accettata se è JSON con un elenco di tassi sotto `rates`, `conversion_rates` o `data`: ogni codice ha da due a dieci lettere o cifre e inizia con una lettera, e ogni tasso è un numero positivo. Un campo `base` o `base_code` dice all’app in quale valuta sono espressi i tassi, che vengono convertiti nella tua.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nUn codice che non esiste altrove, come `MYCOIN`, diventa una valuta a sé, pronta per un conto.\n\n> **Verifica** interroga l’indirizzo una volta e dice quanti tassi ha trovato."
       }
     },
     "data": {
@@ -1100,13 +1119,10 @@
   },
   "apiKeys": {
     "banking": "Banca",
-    "ai": "Fornitori di IA",
     "rates": "Cambi e cripto",
     "metals": "Metalli",
-    "aiHint": "Aggiungi la chiave del fornitore che usi. Il modello si sceglie nell’assistente.",
     "ratesHint": "I cambi funzionano senza chiave. La tua alza i limiti.",
     "metalsHint": "Senza chiave non si vedono metalli.",
-    "providerHint": "La chiave resta nel portachiavi del dispositivo.",
     "fiatHint": "Cambi valutari.",
     "cryptoHint": "Quotazioni cripto.",
     "check": "Verifica",
@@ -1115,7 +1131,6 @@
     "keyInvalid": "La chiave è stata rifiutata",
     "keyUnknown": "Non è stato possibile verificare",
     "currencies": "Valute",
-    "aiShort": "IA",
     "attempts": "Tentativi",
     "eraseAfter": "Cancella dopo tentativi errati"
   },
@@ -1124,14 +1139,10 @@
     "tabSystem": "Notifiche",
     "tabInApp": "Nell'app",
     "budgetNear": "Budget quasi esaurito",
-    "budgetNearHint": "Quando un budget supera nove decimi del suo limite.",
     "budgetOver": "Budget superato",
-    "budgetOverHint": "Quando un budget supera il suo limite.",
     "recurringDue": "Pagamento ricorrente in scadenza",
-    "recurringDueHint": "Ogni pagamento inserito a mano ha il proprio promemoria: il giorno prima alle 12:00, salvo diversa impostazione nel suo editor.",
     "recurringDueBody": "{{name}} in scadenza",
     "draftsWaiting": "Ci sono bozze in attesa",
-    "draftsWaitingHint": "Alcune voci sono ancora bozze.",
     "draftsCount_one": "{{count}} bozza attende di essere completata.",
     "draftsCount_many": "{{count}} di bozze attendono di essere completate.",
     "draftsCount_other": "{{count}} bozze attendono di essere completate.",
@@ -1141,14 +1152,17 @@
     "atTime": "Alle",
     "daysBefore": "Giorni prima",
     "allow": "Consenti",
-    "channelLimits": "Limiti",
-    "channelLimitsHint": "Un budget che hai già superato.",
-    "channelReminders": "Promemoria",
-    "channelRemindersHint": "Pagamenti, bozze in attesa.",
+    "channelBudgetNear": "Budget quasi esaurito",
+    "channelBudgetNearHint": "Quando un budget supera nove decimi del suo limite.",
+    "channelBudgetOver": "Budget superato",
+    "channelBudgetOverHint": "Quando un budget supera il suo limite.",
+    "channelRecurringDue": "Pagamento ricorrente in scadenza",
+    "channelRecurringDueHint": "Ogni pagamento inserito a mano ha il proprio promemoria: il giorno prima alle 12:00, salvo diversa impostazione nel suo editor.",
+    "channelDraftsWaiting": "Ci sono bozze in attesa",
+    "channelDraftsWaitingHint": "Alcune voci sono ancora bozze.",
     "channelSync": "Sincronizzazione",
     "channelSyncHint": "Ciò che la banca ha scritto nel libro da sola.",
     "confirmations": "Mostrare le conferme nell'app",
-    "confirmationsHint": "Gli errori sono sempre mostrati.",
     "general": "Generali"
   },
   "notices": {
