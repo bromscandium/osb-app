@@ -35,6 +35,17 @@ export interface BudgetSetting {
   currency: string;
 }
 
+export const countsAgainst = (
+  setting: Pick<BudgetSetting, 'categoryId' | 'accountId'>,
+  row: Pick<CategoryRow, 'type' | 'categoryId' | 'accountId'>,
+): boolean =>
+  row.type === 'expense' &&
+  (setting.categoryId === null || row.categoryId === setting.categoryId) &&
+  (setting.accountId === null || row.accountId === setting.accountId);
+
+const lineName = (setting: BudgetSetting, unnamed: string): string =>
+  setting.name?.trim() || (setting.categoryName ?? unnamed);
+
 export const budgetLines = (
   settings: readonly BudgetSetting[],
   rows: readonly CategoryRow[],
@@ -51,15 +62,7 @@ export const budgetLines = (
   settings
     .map((setting) => {
       const spent = rows
-        .filter((row) => row.type === 'expense')
-        .filter(
-          (row) =>
-            setting.categoryId === null ||
-            row.categoryId === setting.categoryId,
-        )
-        .filter((row) =>
-          setting.accountId ? row.accountId === setting.accountId : true,
-        )
+        .filter((row) => countsAgainst(setting, row))
         .reduce(
           (total, row) => total + Number(baseAmount(row, baseCurrency)),
           0,
@@ -67,7 +70,7 @@ export const budgetLines = (
 
       return {
         id: setting.id,
-        name: setting.name?.trim() || (setting.categoryName ?? unnamed),
+        name: lineName(setting, unnamed),
         icon: setting.categoryIcon,
         color: setting.categoryColor,
         accountId: setting.accountId,
