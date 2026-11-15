@@ -261,7 +261,9 @@
     "nearBody": "{{name}}: a rămas mai puțin de o zecime",
     "runsBetween": "Perioadă personalizată",
     "startsOn": "De la",
-    "endsOn": "Până la"
+    "endsOn": "Până la",
+    "leftToSpend": "rămas de cheltuit",
+    "overLimit": "peste limită"
   },
   "reports": {
     "title": "Rapoarte",

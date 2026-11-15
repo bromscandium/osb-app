@@ -1,8 +1,11 @@
+import type { BudgetPeriod } from '@/lib/db';
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
 import { convertMicros, microsFromRaw, type Micros } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 
 export interface BudgetLine {
+  period: BudgetPeriod;
+  endsOn: string | null;
   id: string;
   name: string;
   icon: string | null;
@@ -16,6 +19,8 @@ export interface BudgetLine {
 }
 
 export interface BudgetSetting {
+  period: BudgetPeriod;
+  endsOn: string | null;
   id: string;
   categoryId: string;
   categoryName: string | null;
@@ -61,6 +66,8 @@ export const budgetLines = (
         icon: setting.categoryIcon,
         color: setting.categoryColor,
         accountId: setting.accountId,
+        period: setting.period,
+        endsOn: setting.endsOn,
         accountName: setting.accountName,
         accountIcon: setting.accountIcon ?? null,
         accountColor: setting.accountColor ?? null,

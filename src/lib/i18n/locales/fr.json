@@ -261,7 +261,9 @@
     "nearBody": "{{name}} : il reste moins d’un dixième",
     "runsBetween": "Période personnalisée",
     "startsOn": "Du",
-    "endsOn": "Au"
+    "endsOn": "Au",
+    "leftToSpend": "restant",
+    "overLimit": "au-delà du plafond"
   },
   "reports": {
     "title": "Rapports",

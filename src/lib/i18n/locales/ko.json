@@ -255,7 +255,9 @@
     "nearBody": "{{name}}: 10분의 1도 남지 않았습니다",
     "runsBetween": "기간 지정",
     "startsOn": "시작",
-    "endsOn": "종료"
+    "endsOn": "종료",
+    "leftToSpend": "남은 금액",
+    "overLimit": "한도 초과"
   },
   "reports": {
     "title": "보고서",

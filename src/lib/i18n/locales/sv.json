@@ -258,7 +258,9 @@
     "nearBody": "{{name}}: mindre än en tiondel kvar",
     "runsBetween": "Egen period",
     "startsOn": "Från",
-    "endsOn": "Till"
+    "endsOn": "Till",
+    "leftToSpend": "kvar att spendera",
+    "overLimit": "över gränsen"
   },
   "reports": {
     "title": "Rapporter",

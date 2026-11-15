@@ -264,7 +264,9 @@
     "nearBody": "{{name}}: засталося менш за дзясятую",
     "runsBetween": "Свой перыяд",
     "startsOn": "Ад",
-    "endsOn": "Да"
+    "endsOn": "Да",
+    "leftToSpend": "засталося на выдаткі",
+    "overLimit": "звыш ліміту"
   },
   "reports": {
     "title": "Справаздачы",

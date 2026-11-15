@@ -261,7 +261,9 @@
     "nearBody": "{{name}}: resta meno di un decimo",
     "runsBetween": "Periodo personalizzato",
     "startsOn": "Da",
-    "endsOn": "A"
+    "endsOn": "A",
+    "leftToSpend": "ancora da spendere",
+    "overLimit": "oltre il limite"
   },
   "reports": {
     "title": "Rapporti",

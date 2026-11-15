@@ -264,7 +264,9 @@
     "nearBody": "{{name}}: zbývá méně než desetina",
     "runsBetween": "Vlastní období",
     "startsOn": "Od",
-    "endsOn": "Do"
+    "endsOn": "Do",
+    "leftToSpend": "zbývá utratit",
+    "overLimit": "nad limit"
   },
   "reports": {
     "title": "Přehledy",

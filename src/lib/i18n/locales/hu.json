@@ -258,7 +258,9 @@
     "nearBody": "{{name}}: kevesebb mint a tizede maradt",
     "runsBetween": "Egyéni időszak",
     "startsOn": "Ettől",
-    "endsOn": "Eddig"
+    "endsOn": "Eddig",
+    "leftToSpend": "elkölthető még",
+    "overLimit": "kereten felül"
   },
   "reports": {
     "title": "Jelentések",

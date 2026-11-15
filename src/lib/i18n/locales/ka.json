@@ -258,7 +258,9 @@
     "nearBody": "{{name}}: მეათედზე ნაკლები დარჩა",
     "runsBetween": "საკუთარი პერიოდი",
     "startsOn": "დან",
-    "endsOn": "მდე"
+    "endsOn": "მდე",
+    "leftToSpend": "დარჩენილი",
+    "overLimit": "ლიმიტს ზემოთ"
   },
   "reports": {
     "title": "ანგარიშგება",

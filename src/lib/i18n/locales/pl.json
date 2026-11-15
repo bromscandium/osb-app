@@ -264,7 +264,9 @@
     "nearBody": "{{name}}: zostało mniej niż dziesiąta część",
     "runsBetween": "Własny okres",
     "startsOn": "Od",
-    "endsOn": "Do"
+    "endsOn": "Do",
+    "leftToSpend": "zostało do wydania",
+    "overLimit": "ponad limit"
   },
   "reports": {
     "title": "Raporty",

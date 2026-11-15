@@ -258,7 +258,9 @@
     "nearBody": "{{name}}: απομένει λιγότερο από το ένα δέκατο",
     "runsBetween": "Προσαρμοσμένη περίοδος",
     "startsOn": "Από",
-    "endsOn": "Έως"
+    "endsOn": "Έως",
+    "leftToSpend": "απομένουν",
+    "overLimit": "πάνω από το όριο"
   },
   "reports": {
     "title": "Αναφορές",

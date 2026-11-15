@@ -258,7 +258,9 @@
     "nearBody": "{{name}}: Weniger als ein Zehntel übrig",
     "runsBetween": "Eigener Zeitraum",
     "startsOn": "Von",
-    "endsOn": "Bis"
+    "endsOn": "Bis",
+    "leftToSpend": "noch verfügbar",
+    "overLimit": "über dem Limit"
   },
   "reports": {
     "title": "Berichte",

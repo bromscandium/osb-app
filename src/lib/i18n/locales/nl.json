@@ -258,7 +258,9 @@
     "nearBody": "{{name}}: minder dan een tiende over",
     "runsBetween": "Eigen periode",
     "startsOn": "Van",
-    "endsOn": "Tot"
+    "endsOn": "Tot",
+    "leftToSpend": "nog te besteden",
+    "overLimit": "boven de limiet"
   },
   "reports": {
     "title": "Rapporten",

@@ -13,7 +13,7 @@ import {
   BudgetEditor,
   type BudgetDraft,
 } from '@/features/budgets/components/BudgetEditor';
-import { accountSide } from '../domain/account-side';
+import { accountSide, periodKey } from '../domain/account-side';
 import { BudgetRow } from '@/features/budgets/components/BudgetRow';
 import {
   budgetListQuery,
@@ -131,6 +131,7 @@ const BudgetsScreen = () => {
               currency={baseCurrency}
               locale={i18n.language}
               daysLeft={item.left}
+              period={t(periodKey(item.period, item.endsOn))}
               account={accountSide(item, t('budgets.allAccounts'))}
               onPress={() =>
                 editor.open({

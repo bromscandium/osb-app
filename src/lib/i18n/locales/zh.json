@@ -255,7 +255,9 @@
     "nearBody": "{{name}}：剩余不到十分之一",
     "runsBetween": "自定义期间",
     "startsOn": "从",
-    "endsOn": "到"
+    "endsOn": "到",
+    "leftToSpend": "剩余可用",
+    "overLimit": "超出上限"
   },
   "reports": {
     "title": "报表",

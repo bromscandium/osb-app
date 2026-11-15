@@ -255,7 +255,9 @@
     "nearBody": "{{name}}: còn chưa tới một phần mười",
     "runsBetween": "Khoảng thời gian tùy chọn",
     "startsOn": "Từ",
-    "endsOn": "Đến"
+    "endsOn": "Đến",
+    "leftToSpend": "còn lại",
+    "overLimit": "vượt hạn mức"
   },
   "reports": {
     "title": "Báo cáo",

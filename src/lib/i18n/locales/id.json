@@ -255,7 +255,9 @@
     "nearBody": "{{name}}: tersisa kurang dari sepersepuluh",
     "runsBetween": "Periode khusus",
     "startsOn": "Dari",
-    "endsOn": "Sampai"
+    "endsOn": "Sampai",
+    "leftToSpend": "sisa anggaran",
+    "overLimit": "melebihi batas"
   },
   "reports": {
     "title": "Laporan",

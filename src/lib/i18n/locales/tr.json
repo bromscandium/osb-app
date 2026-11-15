@@ -258,7 +258,9 @@
     "nearBody": "{{name}}: onda birinden azı kaldı",
     "runsBetween": "Özel dönem",
     "startsOn": "Başlangıç",
-    "endsOn": "Bitiş"
+    "endsOn": "Bitiş",
+    "leftToSpend": "harcanabilir",
+    "overLimit": "limitin üzerinde"
   },
   "reports": {
     "title": "Raporlar",

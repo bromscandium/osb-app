@@ -264,7 +264,9 @@
     "nearBody": "{{name}}: лишилося менше десятої частини",
     "runsBetween": "Свій період",
     "startsOn": "Від",
-    "endsOn": "До"
+    "endsOn": "До",
+    "leftToSpend": "можна ще витратити",
+    "overLimit": "понад ліміт"
   },
   "reports": {
     "title": "Звіти",

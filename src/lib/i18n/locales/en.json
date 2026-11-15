@@ -258,7 +258,9 @@
     "nearBody": "{{name}}: less than a tenth is left",
     "runsBetween": "Custom period",
     "startsOn": "From",
-    "endsOn": "To"
+    "endsOn": "To",
+    "leftToSpend": "left to spend",
+    "overLimit": "over the limit"
   },
   "reports": {
     "title": "Reports",

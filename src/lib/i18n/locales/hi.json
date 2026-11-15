@@ -258,7 +258,9 @@
     "nearBody": "{{name}}: दसवें हिस्से से भी कम बचा",
     "runsBetween": "अपनी अवधि",
     "startsOn": "से",
-    "endsOn": "तक"
+    "endsOn": "तक",
+    "leftToSpend": "खर्च के लिए बाकी",
+    "overLimit": "सीमा से अधिक"
   },
   "reports": {
     "title": "रिपोर्ट",

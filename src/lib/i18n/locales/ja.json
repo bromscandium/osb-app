@@ -255,7 +255,9 @@
     "nearBody": "{{name}}: 残りは一割未満です",
     "runsBetween": "期間を指定",
     "startsOn": "開始",
-    "endsOn": "終了"
+    "endsOn": "終了",
+    "leftToSpend": "残り",
+    "overLimit": "上限超過"
   },
   "reports": {
     "title": "レポート",
