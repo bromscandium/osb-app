@@ -49,7 +49,6 @@ import type { ReceiptItem } from '@/features/ai/domain/receipt';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
-import { useSettled } from '@/hooks/useSettled';
 import { reasonFor } from '@/lib/errors';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
@@ -91,14 +90,11 @@ const stillLoading = (
   (groupId !== null && siblings === undefined);
 
 const useEditWaiting = (loading: boolean, held: readonly unknown[]) => {
-  const settled = useSettled();
   const { data: accountRows } = useLiveQuery(accountListQuery());
   const { data: categoryRows } = useLiveQuery(categoryListQuery());
 
   return (
-    loading ||
-    !settled ||
-    [...held, accountRows, categoryRows].some((one) => one == null)
+    loading || [...held, accountRows, categoryRows].some((one) => one == null)
   );
 };
 

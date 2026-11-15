@@ -21,3 +21,20 @@ const nameOf = (entity: unknown): string | null => {
 
 export const watchedTable = (query: unknown): string | null =>
   nameOf(tableOf(query));
+
+const lastRows = new Map<string, unknown>();
+
+export const queryKey = (query: unknown): string | null => {
+  const built = (
+    query as { toSQL?: () => { sql: string; params: unknown[] } }
+  ).toSQL?.();
+
+  return built ? `${built.sql}|${JSON.stringify(built.params)}` : null;
+};
+
+export const rememberRows = (key: string | null, rows: unknown): void => {
+  if (key !== null) lastRows.set(key, rows);
+};
+
+export const rememberedRows = (key: string | null): unknown =>
+  key === null ? undefined : lastRows.get(key);
