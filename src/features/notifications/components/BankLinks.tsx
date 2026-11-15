@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useSquare } from '@/hooks/useSquare';
+import { Image } from 'expo-image';
+import { appIcon } from '@modules/osb-notices';
 import { withTries } from '@/lib/async/tries';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -34,8 +37,18 @@ const institutionFor = (packageName: string): string | null =>
   noticeBanks.find((template) => template.packages.includes(packageName))
     ?.institutionId ?? null;
 
+const ROUNDED = { borderRadius: 8 } as const;
+
+const picturesFrom = (
+  drawn: readonly (readonly [string, string | null])[],
+): Record<string, string> =>
+  Object.fromEntries(
+    drawn.filter((pair): pair is readonly [string, string] => pair[1] !== null),
+  );
+
 interface BankRowProps {
   packageName: string;
+  picture: string | null;
   linked: string;
   own: boolean;
   divided: boolean;
@@ -45,6 +58,7 @@ interface BankRowProps {
 
 const BankRow = ({
   packageName,
+  picture,
   linked,
   own,
   divided,
@@ -56,19 +70,28 @@ const BankRow = ({
   const id = institutionFor(packageName);
   const bank = institutions.find((one) => one.id === id) ?? null;
   const name = bank?.name ?? packageName;
+  const square = useSquare();
 
   return (
     <SelectRow
       name={name}
       subtitle={packageName}
       leading={
-        <EntityBadge
-          name={name}
-          icon={asIconName(bank?.icon ?? null)}
-          color={null}
-          fallback="Landmark"
-          size={32}
-        />
+        picture ? (
+          <Image
+            source={{ uri: `data:image/png;base64,${picture}` }}
+            style={[square(32), ROUNDED]}
+            accessibilityIgnoresInvertColors
+          />
+        ) : (
+          <EntityBadge
+            name={name}
+            icon={asIconName(bank?.icon ?? null)}
+            color={null}
+            fallback="Landmark"
+            size={32}
+          />
+        )
       }
       trailing={linked.length > 0 ? linked : null}
       tag={own ? t('notices.custom') : null}
@@ -100,6 +123,7 @@ export const BankLinks = ({ onReady }: Props) => {
   const [links, setLinks] = useState<NoticeLink[] | null>(null);
   const [picking, setPicking] = useState<string | null>(null);
   const [own, setOwn] = useState<string[]>([]);
+  const [pictures, setPictures] = useState<Record<string, string>>({});
   const { data: accounts } = useLiveQuery(accountListQuery());
 
   const [failed, setFailed] = useState(false);
@@ -108,14 +132,21 @@ export const BankLinks = ({ onReady }: Props) => {
     void withTries(async () => {
       const mine = await ownPackages();
 
+      const found = [...new Set([...installedBanks(), ...mine])];
+      const drawn = await Promise.all(
+        found.map(async (name) => [name, await appIcon(name)] as const),
+      );
+
       return {
         mine,
-        found: [...new Set([...installedBanks(), ...mine])],
+        found,
+        drawn,
         linked: await noticeLinks(),
       };
     }).then(
-      ({ mine, found, linked }) => {
+      ({ mine, found, drawn, linked }) => {
         setOwn(mine);
+        setPictures(picturesFrom(drawn));
         setApps(found);
         setLinks(linked);
         setFailed(false);
@@ -185,6 +216,7 @@ export const BankLinks = ({ onReady }: Props) => {
             <BankRow
               key={packageName}
               packageName={packageName}
+              picture={pictures[packageName] ?? null}
               linked={linksFor(links ?? [], packageName)
                 .map((one) => named(one.accountId))
                 .filter(Boolean)

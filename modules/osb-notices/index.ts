@@ -17,6 +17,7 @@ interface NoticesNative {
   learning: () => boolean;
   waiting: () => number;
   drain: () => Promise<CaughtNotice[]>;
+  icon: (packageName: string) => Promise<string | null>;
 }
 
 const native = requireOptionalNativeModule<NoticesNative>('OsbNotices');
@@ -47,3 +48,6 @@ export const noticesWaiting = (): number => native?.waiting() ?? 0;
 
 export const drainNotices = async (): Promise<CaughtNotice[]> =>
   (await native?.drain()) ?? [];
+
+export const appIcon = async (packageName: string): Promise<string | null> =>
+  (await native?.icon(packageName)) ?? null;
