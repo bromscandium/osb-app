@@ -4,6 +4,12 @@ import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { BudgetFilterSheet } from '../components/BudgetFilterSheet';
+import {
+  budgetFilterCount,
+  emptyBudgetFilter,
+  matchesBudget,
+} from '../domain/filter';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
@@ -82,18 +88,25 @@ const BudgetsScreen = () => {
     });
   }, [budgets, transactions, baseCurrency, table, t]);
 
+  const [filter, setFilter] = useState(emptyBudgetFilter);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
   useBudgetAlerts(rows);
 
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return rows;
 
-    return rows.filter((row) =>
-      `${row.name} ${row.categoryName ?? ''} ${row.accountName ?? ''}`
-        .toLowerCase()
-        .includes(needle),
+    return rows.filter(
+      (row) =>
+        `${row.name} ${row.categoryName ?? ''} ${row.accountName ?? ''}`
+          .toLowerCase()
+          .includes(needle) &&
+        matchesBudget(
+          { ...row, baseLimit: fromMicros(microsFromRaw(row.limit)) },
+          filter,
+        ),
     );
-  }, [rows, query]);
+  }, [rows, query, filter]);
 
   useFolderChrome(null);
 
@@ -106,6 +119,9 @@ const BudgetsScreen = () => {
           placeholder={t('common.search')}
           clearLabel={t('common.close')}
           createLabel={t('budgets.new')}
+          filterCount={budgetFilterCount(filter)}
+          filterLabel={t('transactions.filters')}
+          onOpenFilters={() => setFiltersOpen(true)}
           onChange={setQuery}
           onCreate={() => editor.open(emptyDraft(baseCurrency))}
         />
@@ -151,6 +167,13 @@ const BudgetsScreen = () => {
           )}
         />
       )}
+
+      <BudgetFilterSheet
+        visible={filtersOpen}
+        filter={filter}
+        onChange={setFilter}
+        onClose={() => setFiltersOpen(false)}
+      />
 
       {draft ? (
         <BudgetEditor
