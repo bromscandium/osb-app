@@ -258,6 +258,7 @@
       "./plugins/with-headless-tasks",
       "./plugins/with-release-size",
       "./plugins/with-keep-rules",
+      "./plugins/with-kept-sounds",
       "./plugins/with-build-number",
       [
         "expo-notifications",
