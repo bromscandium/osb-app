@@ -2,6 +2,9 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { useLiveData } from '@/hooks/useLiveData';
+import { currencyUseQuery } from '@/lib/db/repositories/transactions';
+import { frequentCodes } from '@/features/rates/domain/currency-picks';
 import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
 
 import { SlideTabs } from '@/components/choice/SlideTabs';
@@ -42,6 +45,11 @@ const CurrencyScreen = () => {
 
   const { table, refreshing, refresh } = useRatesStore();
   const options = useCurrencyOptions();
+
+  const { data: used } = useLiveData(
+    () => currencyUseQuery(),
+    ['transactions'],
+  );
 
   const [kind, setKind] = useState<AssetKind>('fiat');
   const [query, setQuery] = useState('');
@@ -87,6 +95,22 @@ const CurrencyScreen = () => {
     );
   }, [table, options, named, baseCurrency, query, i18n.language]);
 
+  const frequentByKind = useMemo(
+    () =>
+      assetKinds.map((one, at) => {
+        const rows = byKind[at] ?? [];
+        if (query.trim()) return [];
+        const byCode = new Map(rows.map((entry) => [entry.code, entry]));
+
+        return frequentCodes(
+          (used ?? []).map((entry) => entry.currency),
+          new Set(byCode.keys()),
+          one,
+        ).flatMap((code) => byCode.get(code) ?? []);
+      }),
+    [byKind, used, query],
+  );
+
   const emptyTitle = (one: AssetKind) =>
     query.trim()
       ? t('common.noResults')
@@ -129,6 +153,7 @@ const CurrencyScreen = () => {
           <View key={one} className="flex-1">
             <CurrencyList
               rows={byKind[at] ?? []}
+              frequent={frequentByKind[at] ?? []}
               baseCurrency={baseCurrency}
               direction="fromBase"
               emptyTitle={emptyTitle(one)}
