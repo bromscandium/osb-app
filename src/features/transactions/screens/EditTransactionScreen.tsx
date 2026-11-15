@@ -31,7 +31,13 @@ import {
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
 import { itemsForQuery } from '@/lib/db/repositories/items';
-import { heldRow } from '@/features/transactions/domain/held-row';
+import {
+  heldLines,
+  heldRow,
+  heldSiblings,
+  heldSummary,
+  heldTagIds,
+} from '@/features/transactions/domain/held-row';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
@@ -107,6 +113,7 @@ const useEditedRows = (id: string) => {
     () => itemsForQuery([id]),
     ['transaction_items', 'items'],
     [id],
+    { seed: heldLines(id) },
   );
 
   const data = rows?.[0] ?? null;
@@ -116,7 +123,7 @@ const useEditedRows = (id: string) => {
     () => splitGroupQuery(groupId ?? ''),
     ['transactions'],
     [groupId],
-    { enabled: groupId !== null },
+    { enabled: groupId !== null, seed: heldSiblings(id) },
   );
 
   const loading = stillLoading([rows, lines], groupId, siblings);
@@ -177,10 +184,14 @@ const EditTransactionScreen = () => {
   );
   const context = useAssistantContext();
 
-  const [tagIds, setTagIds] = useState<string[] | null>(null);
+  const [tagIds, setTagIds] = useState<string[] | null>(
+    () => heldTagIds(id) ?? null,
+  );
   const { data: past } = useLiveData(
     () => transactionSummaryQuery(),
     ['transactions'],
+    [],
+    { seed: heldSummary() },
   );
 
   const { data, groupId, lines, held, loading } = useEditedRows(id);

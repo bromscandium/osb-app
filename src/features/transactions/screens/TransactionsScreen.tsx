@@ -51,6 +51,10 @@ import {
 import { mergeSplits } from '@/features/transactions/domain/merge-splits';
 
 const PAGE_SIZE = 100;
+const OPEN_WAIT_MS = 400;
+
+const settleWithin = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 interface DraftFilterProps {
   drafts: readonly { total: number }[] | undefined;
@@ -152,6 +156,7 @@ const TransactionsScreen = () => {
   };
   const canLoadMore = useRef(false);
   const chosenRef = useRef(picked);
+  const opening = useRef(false);
 
   useEffect(() => {
     chosenRef.current = picked;
@@ -164,8 +169,15 @@ const TransactionsScreen = () => {
         return;
       }
 
-      prefetchRow(id);
-      router.push(`/transaction/${id}`);
+      if (opening.current) return;
+      opening.current = true;
+
+      void Promise.race([prefetchRow(id), settleWithin(OPEN_WAIT_MS)]).then(
+        () => {
+          opening.current = false;
+          router.push(`/transaction/${id}`);
+        },
+      );
     },
     [router],
   );
