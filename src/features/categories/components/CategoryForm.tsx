@@ -130,8 +130,6 @@ export const CategoryForm = ({
             }
           />
 
-          <View className="border-t border-border" />
-
           <ColorField
             label={t('common.color')}
             value={color}
