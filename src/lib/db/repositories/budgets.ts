@@ -8,12 +8,15 @@ export const budgetListQuery = () =>
   db
     .select({
       id: budgets.id,
+      name: budgets.name,
       categoryId: budgets.categoryId,
       categoryName: categories.name,
       categoryIcon: categories.icon,
       categoryColor: categories.color,
       accountId: budgets.accountId,
       accountName: accounts.name,
+      accountIcon: accounts.icon,
+      accountColor: accounts.color,
       amount: budgets.amount,
       currency: budgets.currency,
       period: budgets.period,
@@ -27,7 +30,8 @@ export const budgetListQuery = () =>
     .orderBy(asc(categories.name));
 
 export interface BudgetValues {
-  categoryId: string;
+  name: string;
+  categoryId: string | null;
   accountId: string | null;
   amount: number;
   currency: string;
@@ -41,6 +45,7 @@ export const createBudget = async (values: BudgetValues): Promise<string> => {
 
   await db.insert(budgets).values({
     id,
+    name: values.name,
     categoryId: values.categoryId,
     accountId: values.accountId,
     amount: toMicros(Math.abs(values.amount)),
@@ -60,6 +65,7 @@ export const updateBudget = (
   db
     .update(budgets)
     .set({
+      name: values.name,
       categoryId: values.categoryId,
       accountId: values.accountId,
       amount: toMicros(Math.abs(values.amount)),

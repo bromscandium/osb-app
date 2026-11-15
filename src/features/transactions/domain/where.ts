@@ -55,6 +55,12 @@ export const filterConditions = (
     oneOf(transactions.accountId, filter.accountIds),
     oneOf(transactions.categoryId, filter.categoryIds),
     oneOf(transactions.counterAccountId, filter.counterAccountIds),
+    filter.sourceAccountIds.length > 0
+      ? and(
+          eq(transactions.type, 'transfer'),
+          inArray(transactions.accountId, [...filter.sourceAccountIds]),
+        )
+      : undefined,
     withinRange(transactions.occurredAt, range.from, range.to),
     ...amountBetween(
       transactions.amount,

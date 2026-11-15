@@ -21,6 +21,9 @@ interface Props {
   size?: number;
 }
 
+const SEAM = 1;
+const SEAM_COLOR = '#FFFFFF80';
+
 const tintOf = (side: BadgeSide): string =>
   isEntityColor(side.color) ? side.color : colorForName(side.name);
 
@@ -64,6 +67,17 @@ export const PairBadge = ({ from, to, fallback, size: base = 32 }: Props) => {
     >
       {side(from, true)}
       {side(to, false)}
+      <View
+        pointerEvents="none"
+        style={{
+          position: 'absolute',
+          left: half - SEAM / 2,
+          top: 0,
+          width: SEAM,
+          height: size,
+          backgroundColor: SEAM_COLOR,
+        }}
+      />
     </View>
   );
 };

@@ -171,7 +171,7 @@ export const categoryPickerSections = (
       title: label(section.key, section.title),
       icon: section.icon,
       data: [
-        ...(isSystemCategory(section.key)
+        ...(isSystemCategory(section.key) || section.data.length === 0
           ? [
               {
                 value: section.key,

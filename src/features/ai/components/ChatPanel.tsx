@@ -1,3 +1,4 @@
+import { budgetName } from '@/features/budgets/domain/budget-name';
 import { useQuery } from '@tanstack/react-query';
 import { useLiveData } from '@/hooks/useLiveData';
 import { useIsFocused } from 'expo-router';
@@ -62,7 +63,6 @@ import { runTool } from '../domain/tool-answers';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readBudgets } from '@/features/budgets/domain/state';
-import { categoryLabel } from '@/features/categories/domain/system';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
 import { type CitedFace } from '@/features/ai/components/CitedTransactions';
@@ -84,6 +84,7 @@ import {
 } from '@/features/ai/domain/keep';
 
 const MAX_TOKENS = 600;
+const SHOWN_MESSAGES = 24;
 
 const TROUBLE_LABELS = {
   refused: 'ai.micRefused',
@@ -138,6 +139,7 @@ export const ChatPanel = () => {
   const setMessages = useChatStore((state) => state.setMessages);
   const [step, setStep] = useState<'thinking' | 'looking' | null>(null);
   const scroller = useRef<ScrollViewInstance>(null);
+  const [landed, setLanded] = useState(false);
   const { height: keyboardHeight, room } = useKeyboardLift(12);
   const [menuFade] = useState(() => new Animated.Value(0));
   const prefs = useTransactionPrefs();
@@ -271,8 +273,7 @@ export const ChatPanel = () => {
 
   const budgetRowsOf = (now: Date) =>
     readBudgets(budgets ?? [], rows ?? [], {
-      names: (budget) =>
-        categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
+      names: (budget) => budgetName(budget, t),
       baseCurrency,
       rateTo: (currency) => rateBetween(currency, baseCurrency, table),
       today: now,
@@ -480,12 +481,13 @@ export const ChatPanel = () => {
         contentContainerClassName={LAYOUT.screen}
         contentContainerStyle={{ flexGrow: 1, justifyContent: 'flex-end' }}
         keyboardShouldPersistTaps="handled"
-        onContentSizeChange={() =>
-          scroller.current?.scrollToEnd({ animated: true })
-        }
-        onLayout={() => scroller.current?.scrollToEnd({ animated: true })}
+        style={{ opacity: landed ? 1 : 0 }}
+        onContentSizeChange={() => {
+          scroller.current?.scrollToEnd({ animated: landed });
+          setLanded(true);
+        }}
       >
-        {messages.map((message) => (
+        {messages.slice(-SHOWN_MESSAGES).map((message) => (
           <ChatBubble
             key={message.id}
             message={message}

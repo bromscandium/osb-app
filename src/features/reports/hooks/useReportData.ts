@@ -26,6 +26,7 @@ import { highlightsOf } from '@/features/reports/domain/highlights';
 import type { DayRange } from '@/features/reports/domain/report-period';
 import { useLiveData } from '@/hooks/useLiveData';
 import { useRangeRows } from '@/features/reports/hooks/useRangeRows';
+import { useWalletFlow } from '@/features/reports/hooks/useWalletFlow';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
@@ -70,6 +71,7 @@ export const useReportData = (
   const previous = useMemo(() => shifted(from, to), [from, to]);
 
   const data = useRangeRows(from, to, awake);
+  const moved = useWalletFlow(from, to, awake, baseCurrency);
 
   const table = useRatesStore((state) => state.table);
   const { data: accounts } = useLiveData(
@@ -172,6 +174,7 @@ export const useReportData = (
       () => cashFlow(rows, baseCurrency, grain),
       [rows, baseCurrency, grain],
     ),
+    moved,
     worth: useMemo(
       () =>
         netWorthOverTime(

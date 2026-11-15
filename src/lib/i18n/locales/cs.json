@@ -28,7 +28,6 @@
     "now": "Teď",
     "archive": "Archivovat",
     "notImplemented": "Zatím neuděláno",
-    "selectAll": "Vybrat vše",
     "showAll": "Zobrazit vše",
     "clear": "Smazat"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Část {{index}}",
     "splitRunning": "Průběžný součet",
     "splitRemaining": "Zbývá přiřadit {{amount}}",
+    "filterTransfersFrom": "Převedeno z",
     "filterTransfers": "Převedeno na",
     "time": "Čas",
     "tags": "Štítky",
@@ -162,7 +162,7 @@
     "assistantButton": "Tlačítko asistenta v transakci",
     "assistantVoiceFirst": "Rovnou poslouchat hlas",
     "assistantAutoSave": "Ukládat změny asistenta bez potvrzení",
-    "bankDraftFirst": "Z připojených bank — jako koncepty",
+    "bankDraftFirst": "Ukládat bankovní transakce jako koncepty",
     "useAssistant": "Použít asistenta",
     "deleteChosen_one": "Smazat {{count}} záznam?",
     "deleteChosen_few": "Smazat {{count}} záznamy?",
@@ -234,12 +234,12 @@
     "title": "Rozpočty",
     "empty": "Zatím žádné rozpočty",
     "emptyHint": "Nastavte limit u kategorie a uvidíte ho zde.",
-    "remaining": "Zbývá {{amount}}",
-    "overspent": "{{amount}} navíc",
     "new": "Nový rozpočet",
     "edit": "Upravit rozpočet",
     "category": "Kategorie",
     "amount": "Částka",
+    "name": "Název",
+    "limit": "Limit výdajů",
     "periods": {
       "weekly": "Týdně",
       "monthly": "Měsíčně",
@@ -247,11 +247,12 @@
       "yearly": "Ročně"
     },
     "errors": {
-      "category": "Vyberte kategorii pro rozpočet.",
+      "name": "Zadejte název.",
       "amount": "Částka musí být větší než nula."
     },
     "account": "Účet",
     "allAccounts": "Všechny účty",
+    "allCategories": "Všechny kategorie",
     "daysLeft_one": "Zbývá {{count}} den",
     "daysLeft_few": "Zbývají {{count}} dny",
     "daysLeft_many": "Zbývá {{count}} dne",
@@ -260,10 +261,11 @@
     "nearTitle": "Rozpočet skoro došel",
     "overBody": "{{name}}: výdaje překročily limit",
     "nearBody": "{{name}}: zbývá méně než desetina",
-    "runsBetween": "Mezi daty",
-    "runsBetweenHint": "Neopakuje se — trvá jen tento úsek.",
+    "runsBetween": "Vlastní období",
     "startsOn": "Od",
-    "endsOn": "Do"
+    "endsOn": "Do",
+    "leftToSpend": "zbývá utratit",
+    "overLimit": "nad limit"
   },
   "reports": {
     "title": "Přehledy",
@@ -300,7 +302,6 @@
     "account": "Účet",
     "allAccounts": "Všechny účty",
     "grain": "Zobrazit po",
-    "grainHint": "Zvoleno podle období. Lze změnit.",
     "spanMonth": "Měsíc",
     "spanQuarter": "Čtvrtletí",
     "spanYear": "Rok",
@@ -337,7 +338,6 @@
     "newParent": "Nová nadřazená kategorie",
     "other": "Ostatní",
     "otherHint": "Sem spadne vše bez kategorie. Nelze ji odstranit.",
-    "description": "Popis",
     "topLevel": "Nejvyšší úroveň",
     "inside": "V {{parent}}",
     "levelHint": "Přidá kategorii úrovně {{level}}",
@@ -773,7 +773,6 @@
     "title": "Kalendář",
     "empty": "Tento den nic",
     "emptyHint": "Vyberte jiný den nebo přidejte transakci.",
-    "monthTotal": "Součet měsíce",
     "byTime": "Podle času",
     "byCategory": "Podle kategorií"
   },
@@ -798,7 +797,8 @@
       "manual": "Ručně",
       "daily": "Denně",
       "launch": "Při otevření"
-    }
+    },
+    "frequent": "Nejčastější"
   },
   "errors": {
     "migrationFailed": "Migrace databáze selhala"
@@ -852,7 +852,7 @@
       "background": {
         "title": "Synchronizace na pozadí",
         "summary": "Připojené banky se čtou, i když je aplikace zavřená.",
-        "body": "Připojená banka nečeká, až aplikaci otevřete. Úloha na pozadí ji čte sama a stažení seznamu transakcí dolů udělá totéž na požádání.\n\n---\n\n## Kdy běží\n\nRozhoduje Android. Aplikace žádá o probuzení nejvýš jednou za patnáct minut a okamžik pak vybírá systém sám, což může být mnohem později. Úloha je zaregistrovaná, jen když má co dělat: zapnuté připojení, automatickou kopii nebo opakovanou platbu, která se zaúčtuje sama.\n\n## Co udělá jeden běh\n\n1. Každé zapnuté připojení se zeptá na to, co se stalo od jeho poslední úspěšné synchronizace, nejdál třicet jedna dní zpět.\n2. Nové řádky se zapíšou jako koncepty, pokud v **Nastavení › Transakce › Příchozí transakce** není vypnuté **Z připojených bank — jako koncepty**.\n3. Řádek, který banka už poslala, se pozná podle identifikátoru a podruhé se nezapíše.\n\nPrávě přidané připojení začíná od té chvíle; minulost nestahuje.\n\n## Když něco selže\n\nBanka, která odmítne, není dostupná nebo žádá o pauzu, se přeskočí a ostatní připojení pokračují. Nic z ní se nezapíše a její poslední synchronizace zůstane, kde byla, takže další běh si řekne o stejný úsek znovu a nic se mezitím neztratí. Důvod se zapíše do diagnostického záznamu.\n\n> Táž úloha vytváří automatické kopie, zaúčtovává opakované platby a obnovuje kurzy. Každé z toho má vlastní nastavení."
+        "body": "Připojená banka nečeká, až aplikaci otevřete. Úloha na pozadí ji čte sama a stažení seznamu transakcí dolů udělá totéž na požádání.\n\n---\n\n## Kdy běží\n\nRozhoduje Android. Aplikace žádá o probuzení nejvýš jednou za patnáct minut a okamžik pak vybírá systém sám, což může být mnohem později. Úloha je zaregistrovaná, jen když má co dělat: zapnuté připojení, automatickou kopii nebo opakovanou platbu, která se zaúčtuje sama.\n\n## Co udělá jeden běh\n\n1. Každé zapnuté připojení se zeptá na to, co se stalo od jeho poslední úspěšné synchronizace, nejdál třicet jedna dní zpět.\n2. Nové řádky se zapíšou jako koncepty, pokud v **Nastavení › Transakce › Příchozí transakce** není vypnuté **Ukládat bankovní transakce jako koncepty**.\n3. Řádek, který banka už poslala, se pozná podle identifikátoru a podruhé se nezapíše.\n\nPrávě přidané připojení začíná od té chvíle; minulost nestahuje.\n\n## Když něco selže\n\nBanka, která odmítne, není dostupná nebo žádá o pauzu, se přeskočí a ostatní připojení pokračují. Nic z ní se nezapíše a její poslední synchronizace zůstane, kde byla, takže další běh si řekne o stejný úsek znovu a nic se mezitím neztratí. Důvod se zapíše do diagnostického záznamu.\n\n> Táž úloha vytváří automatické kopie, zaúčtovává opakované platby a obnovuje kurzy. Každé z toho má vlastní nastavení."
       },
       "becomes": {
         "title": "Čím se stává oznámení",
@@ -899,7 +899,7 @@
       "sources": {
         "title": "Odkud záznam přišel",
         "summary": "Každá transakce si pamatuje, kdo ji napsal.",
-        "body": "Záznam psaný rukou a záznam od banky si nezaslouží stejnou důvěru, proto každý nese svůj původ.\n\n---\n\n## Původy\n\n- **Ručně** — napsali jste sami.\n- **Hlas** — nadiktováno widgetu nebo asistentovi.\n- **Asistent** — asistent navrhl, vy jste přijali.\n- **Účtenka** — přečteno z fotografie účtenky.\n- **Oznámení** — sestaveno z bankovního oznámení, které telefon dostal.\n- **Banka** — staženo z připojené banky.\n- **Import** — přineseno z jiné aplikace.\n- **Rozvrh** — vytvořeno opakovaným pravidlem.\n\n## Kde je to vidět\n\nOtevřete transakci a původ stojí v seznamu podrobností. Záznam stažený z připojené banky tam místo něj ukazuje název připojení a okamžik, kdy dorazil. Původ se pak už nemění: úprava bankovního záznamu ani naskenování účtenky do něj ho nezmění.\n\n---\n\n> Záznam z připojené banky přijde jako koncept, pokud v **Nastavení › Transakce › Příchozí transakce** není vypnuté **Z připojených bank — jako koncepty**. Koncept můžete přijmout, upravit nebo zahodit a do té doby zůstává mimo přehledy."
+        "body": "Záznam psaný rukou a záznam od banky si nezaslouží stejnou důvěru, proto každý nese svůj původ.\n\n---\n\n## Původy\n\n- **Ručně** — napsali jste sami.\n- **Hlas** — nadiktováno widgetu nebo asistentovi.\n- **Asistent** — asistent navrhl, vy jste přijali.\n- **Účtenka** — přečteno z fotografie účtenky.\n- **Oznámení** — sestaveno z bankovního oznámení, které telefon dostal.\n- **Banka** — staženo z připojené banky.\n- **Import** — přineseno z jiné aplikace.\n- **Rozvrh** — vytvořeno opakovaným pravidlem.\n\n## Kde je to vidět\n\nOtevřete transakci a původ stojí v seznamu podrobností. Záznam stažený z připojené banky tam místo něj ukazuje název připojení a okamžik, kdy dorazil. Původ se pak už nemění: úprava bankovního záznamu ani naskenování účtenky do něj ho nezmění.\n\n---\n\n> Záznam z připojené banky přijde jako koncept, pokud v **Nastavení › Transakce › Příchozí transakce** není vypnuté **Ukládat bankovní transakce jako koncepty**. Koncept můžete přijmout, upravit nebo zahodit a do té doby zůstává mimo přehledy."
       }
     },
     "accounts": {
@@ -983,8 +983,8 @@
     "budgets": {
       "setting": {
         "title": "Jak nastavit limit",
-        "summary": "Kategorie, částka a to, jak často všechno začíná znovu.",
-        "body": "Rozpočet je limit na jednu kategorii. Nese částku, měnu té částky a období — týdenní, měsíční, čtvrtletní nebo roční.\n\n---\n\n## Co znamená období\n\nObdobí není úsek času, kterému volíte začátek; je to rytmus. Měsíční rozpočet začíná znovu prvního každého měsíce, týdenní na začátku každého týdne. Co se utratilo před přelomem, zůstává s obdobím, kam patřilo.\n\n## Přesně jedna kategorie\n\nLimit počítá kategorii, na které je nastaven, a nic pod ní. Rozpočet na Jídlo drží jen to, co se zapsalo přímo do Jídla; káva zapsaná pod Kávu potřebuje vlastní rozpočet.\n\n## Svázání rozpočtu s jedním účtem\n\nRozpočet lze omezit na jediný účet. Když to nenastavíte, počítá kategorii bez ohledu na to, odkud peníze přišly.\n\n> Limit je měřítko, ne pravidlo. Při překročení se nic neblokuje; číslo se jen otočí a řekne vám to."
+        "summary": "Název, částka, kategorie a to, jak často všechno začíná znovu.",
+        "body": "Rozpočet je limit s vlastním názvem. Nese částku, měnu té částky, kategorii nebo všechny kategorie a období — týdenní, měsíční, čtvrtletní nebo roční.\n\n---\n\n## Co znamená období\n\nObdobí není úsek času, kterému volíte začátek; je to rytmus. Měsíční rozpočet začíná znovu prvního každého měsíce, týdenní na začátku každého týdne. Co se utratilo před přelomem, zůstává s obdobím, kam patřilo.\n\n## Vlastní období\n\nZapněte **Vlastní období** a dejte rozpočtu místo toho začátek a konec. Neopakuje se; platí jen mezi těmito dvěma daty.\n\n## Jedna kategorie, nebo všechny\n\nLimit počítá kategorii, na které je nastaven, a nic pod ní. Rozpočet na Jídlo drží jen to, co se zapsalo přímo do Jídla; káva zapsaná pod Kávu potřebuje vlastní rozpočet. **Všechny kategorie** počítá všechny výdaje najednou.\n\n## Svázání rozpočtu s jedním účtem\n\nRozpočet lze omezit na jediný účet. Když necháte **Všechny účty**, počítá kategorii bez ohledu na to, odkud peníze přišly.\n\n> Limit je měřítko, ne pravidlo. Při překročení se nic neblokuje; číslo se jen otočí a řekne vám to."
       },
       "counting": {
         "title": "Co se do něj počítá",
@@ -1013,7 +1013,7 @@
       "recurring": {
         "title": "Opakované platby",
         "summary": "Co se vytváří, kdy a co na vás čeká.",
-        "body": "Nájem, předplatné, výplata – peníze, které se pohybují podle harmonogramu, lze zapsat jednou a nechat je opakovat.\n\n---\n\n## Co opakovaná platba obsahuje\n\nPlnou transakci – částku, účet, kategorii, příjemce, poznámku – a rytmus: denně, týdně, měsíčně nebo ročně od zvoleného data.\n\n## Kdy se spouští\n\nAplikace provádí kontrolu při každém spuštění a úloha na pozadí kontroluje stav, když je zavřená. Vytvoří se každé spuštění, které od poslední kontroly nastalo, takže telefon vypnutý po dobu jednoho týdne nic neztratí a vše dožene.\n\n## Připomenutí\n\nKaždá opakovaná platba zadávaná ručně má vlastní připomínku: ve výchozím stavu den před splatností ve 12:00. V jejím editoru nastavíte, kolik dní předem a v kolik hodin, nebo připomínku vypnete. Platba, která se zapisuje automaticky, připomínku nepotřebuje a nedostane.\n\n## Zastavení\n\nOpakování lze pozastavit nebo smazat, přičemž ani jedno se nedotkne transakcí, které už byly vytvořeny. Nyní jsou to běžné řádky.\n\n> Nic se neodhaduje. Opakovaná platba vytvoří přesně to, co jste do ní napsali, v den splatnosti a nikdy sama nemění částku."
+        "body": "Nájem, předplatné, výplata – peníze, které se pohybují podle harmonogramu, lze zapsat jednou a nechat je opakovat.\n\n---\n\n## Co opakovaná platba obsahuje\n\nPlnou transakci – název, částku, měnu, účet, kategorii – a rytmus: denně, týdně, měsíčně nebo ročně.\n\n## Kdy se spouští\n\nAplikace provádí kontrolu při každém spuštění a úloha na pozadí kontroluje stav, když je zavřená. Vytvoří se každé spuštění, které od poslední kontroly nastalo, takže telefon vypnutý po dobu jednoho týdne nic neztratí a vše dožene.\n\n## Koncept, nebo ne\n\n**Zapsat jako koncept** rozhoduje, jak každé spuštění dopadne: jako koncept, který čeká, až ho přijmete, nebo rovnou přijaté.\n\n## Připomenutí\n\nKaždá opakovaná platba, která se zapisuje jako koncept, má vlastní připomínku: ve výchozím stavu den před splatností ve 12:00. V jejím editoru nastavíte, kolik dní předem a v kolik hodin, nebo připomínku vypnete. Platba zapisovaná jako přijatá připomínku nepotřebuje a nedostane.\n\n## Zastavení\n\nOpakování lze smazat, a to se nedotkne transakcí, které už byly vytvořeny. Nyní jsou to běžné řádky.\n\n> Nic se neodhaduje. Opakovaná platba vytvoří přesně to, co jste do ní napsali, v den splatnosti a nikdy sama nemění částku."
       },
       "widget": {
         "title": "Widget a editor",
@@ -1045,7 +1045,7 @@
       "appearance": {
         "title": "Jak nastavit vzhled",
         "summary": "Motiv, akcent, sytost, povrch a barvy, které zůstanou čitelné.",
-        "body": "Všechno o vzhledu žije v sekci **Vzhled** a každá změna je hned vidět v náhledu nad ovládacími prvky.\n\n---\n\n## Motiv\n\nSvětlý, tmavý, nebo podle telefonu. Všechny tři jsou nakreslené celé — tmavý není filtr přes světlý.\n\n## Akcent\n\nČtrnáct barev, nebo vlastní odstín z kruhu. Akcent určuje tlačítka, značky a nádech ploch.\n\n## Sytost a plochy\n\n- **Sytost** — živá, běžná nebo tlumená: jak hlasité barvy jsou.\n- **Plochy** — tónované jdou za odstínem akcentu, monochromatické drží černou a šedou a barvu nechávají jen tam, kde něco znamená: u částek a ovládacích prvků.\n\n## Barevné vidění\n\nDeuteranopie, protanopie, tritanopie a achromatopsie nahradí barvy příjmu, výdaje a převodu sadou, která zůstává rozlišitelná. Achromatopsie odebere barvu i plochám.\n\n## Velikost textu\n\nŘídí se velikostí z nastavení přístupnosti Androidu, nebo se nastaví tady zvlášť.\n\n## Obrazovky, které si necháte\n\nNa začátku má aplikace jen **Transakce**. S jedinou obrazovkou chybí lišta záložek a obrazovka se jmenuje prostě Transakce. V části **Záložky** přidáte kalendář, rozpočty, přehledy a opakované platby — až pět obrazovek, v pořadí, do kterého je přetáhnete. Transakce zůstávají vždy. Se dvěma a více se objeví lišta a obrazovka se jmenuje Přehled.\n\n> Tady se řadí i přehledy: **Panely přehledů** určují, které z nich lišta drží a v jakém pořadí."
+        "body": "Všechno o vzhledu žije v sekci **Vzhled** a každá změna je hned vidět v náhledu nad ovládacími prvky.\n\n---\n\n## Motiv\n\nSvětlý, tmavý, nebo podle telefonu. Všechny tři jsou nakreslené celé — tmavý není filtr přes světlý.\n\n## Akcent\n\nČtrnáct barev, nebo vlastní odstín z kruhu. Akcent určuje tlačítka, značky a nádech ploch.\n\n## Sytost a plochy\n\n- **Sytost** — živá, běžná nebo tlumená: jak hlasité barvy jsou.\n- **Plochy** — tónované jdou za odstínem akcentu, monochromatické drží černou a šedou a barvu nechávají jen tam, kde něco znamená: u částek a ovládacích prvků.\n\n## Barevné vidění\n\nDeuteranopie, protanopie, tritanopie a achromatopsie přebarví celou obrazovku tak, aby její barvy zůstaly rozlišitelné. Achromatopsie ji zbarví do šeda.\n\n## Velikost textu\n\nŘídí se velikostí z nastavení přístupnosti Androidu, nebo se nastaví tady zvlášť.\n\n## Obrazovky, které si necháte\n\nNa začátku má aplikace jen **Transakce**. S jedinou obrazovkou chybí lišta záložek a obrazovka se jmenuje prostě Transakce. V části **Záložky** přidáte kalendář, rozpočty, přehledy a opakované platby — až pět obrazovek, v pořadí, do kterého je přetáhnete. Transakce zůstávají vždy. Se dvěma a více se objeví lišta a obrazovka se jmenuje Přehled.\n\n> Tady se řadí i přehledy: **Panely přehledů** určují, které z nich lišta drží a v jakém pořadí."
       },
       "sheets": {
         "title": "Panely a potvrzení",
@@ -1088,14 +1088,12 @@
     "edit": "Upravit rozvrh",
     "empty": "Zatím nic opakovaného",
     "emptyHint": "Rozvrh za vás zapíše transakci v den, kdy má přijít.",
-    "untitled": "Opakovaná platba",
-    "interval": "Každých",
-    "autoPost": "Zapisovat automaticky",
-    "autoPostHint": "Zapsat transakci v den splatnosti bez ptaní.",
+    "untitled": "Transakce",
+    "name": "Název",
+    "asDraft": "Zapsat jako koncept",
     "reminder": "Připomínka",
-    "skip": "Přeskočit další",
-    "runNow": "Provést splatné",
     "finished": "Ukončeno",
+    "next": "Další: {{date}}",
     "frequencies": {
       "daily": "Denně",
       "weekly": "Týdně",
@@ -1103,6 +1101,7 @@
       "yearly": "Ročně"
     },
     "errors": {
+      "name": "Zadejte název.",
       "account": "Vyberte účet, ze kterého se platí.",
       "amount": "Částka musí být větší než nula."
     },
@@ -1180,12 +1179,11 @@
     "custom": "Vlastní",
     "clearAll": "Vymazat všechna oznámení",
     "cleared": "Oznámení vymazána",
-    "autoDraft": "Z oznámení — koncepty vytvářet samy",
+    "autoDraft": "Vytvářet koncepty z oznámení",
     "autoDraftHint": "Oznámení z propojené aplikace se stane konceptem transakce."
   },
   "cashFlow": {
     "title": "Peněžní tok",
-    "thisMonth": "Tento měsíc",
     "incoming": "Přišlo",
     "outgoing": "Odešlo",
     "net": "Celkem"

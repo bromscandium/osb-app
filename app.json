@@ -2,7 +2,7 @@
   "expo": {
     "name": "OSB",
     "slug": "osbapp",
-    "version": "1.10.1dev",
+    "version": "1.11.0dev",
     "orientation": "portrait",
     "scheme": "osb",
     "userInterfaceStyle": "automatic",

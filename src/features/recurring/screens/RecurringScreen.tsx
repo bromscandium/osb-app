@@ -5,15 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { SearchBar } from '@/components/choice/SearchBar';
-import { useRatesStore } from '@/store/rates';
-import { useFormattingStore } from '@/store/formatting';
-import { useToast } from '@/components/overlays/Toast';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { FolderBar } from '@/components/navigation/FolderBar';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
-import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
   RecurrenceEditor,
@@ -23,13 +19,23 @@ import {
   createRecurrence,
   defaultStart,
   deleteRecurrence,
-  postNextRun,
   recurrenceListQuery,
-  skipNextRun,
   updateRecurrence,
   type RecurrenceTemplate,
 } from '@/lib/db/repositories/recurrences';
 import { formatMoney, fromMicros, microsFromRaw } from '@/lib/money';
+import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { categoryListQuery } from '@/lib/db/repositories/categories';
+import { PairBadge } from '@/components/rows/PairBadge';
+import { RecurringFilterSheet } from '../components/RecurringFilterSheet';
+import {
+  emptyRecurringFilter,
+  matchesRecurring,
+  recurringFilterCount,
+} from '../domain/filter';
+import { rateBetween } from '@/features/rates/domain/api';
+import { useFormattingStore } from '@/store/formatting';
+import { useRatesStore } from '@/store/rates';
 import { LAYOUT } from '@/config/spacing';
 import { useClosable } from '@/hooks/useClosable';
 
@@ -37,6 +43,7 @@ const emptyDraft = (): RecurrenceDraft => ({
   id: null,
   type: 'expense',
   amount: '',
+  currency: '',
   accountId: null,
   categoryId: null,
   note: '',
@@ -53,20 +60,59 @@ const emptyDraft = (): RecurrenceDraft => ({
 const RecurringScreen = () => {
   const bottomSpace = useBottomSpace() ?? 0;
   const { t, i18n } = useTranslation();
-  const toast = useToast();
 
   const { data } = useLiveQuery(recurrenceListQuery());
+  const { data: accountRows } = useLiveQuery(accountListQuery());
+  const { data: categoryRows } = useLiveQuery(categoryListQuery());
+
+  const pieceOf = (
+    list:
+      | readonly {
+          id: string;
+          name: string;
+          color: string | null;
+          icon: string | null;
+        }[]
+      | undefined,
+    id: string | null,
+  ) => {
+    const found = (list ?? []).find((one) => one.id === id);
+
+    return {
+      name: found?.name ?? '',
+      icon: found?.icon ?? null,
+      color: found?.color ?? null,
+    };
+  };
   const [query, setQuery] = useState('');
+
+  const [filter, setFilter] = useState(emptyRecurringFilter);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const table = useRatesStore((state) => state.table);
 
   const needle = query.trim().toLowerCase();
   const rows = (data ?? []).filter((row) => {
-    if (!needle) return true;
-
     const template = row.template as RecurrenceTemplate;
-
-    return `${template.note ?? ''} ${row.frequency}`
+    const named = `${template.note ?? ''} ${row.frequency}`
       .toLowerCase()
       .includes(needle);
+
+    return (
+      named &&
+      matchesRecurring(
+        {
+          frequency: row.frequency,
+          type: template.type,
+          accountId: template.accountId,
+          categoryId: template.categoryId,
+          baseAmount:
+            fromMicros(microsFromRaw(template.amount)) *
+            rateBetween(template.currency, baseCurrency, table),
+        },
+        filter,
+      )
+    );
   });
 
   const editor = useClosable<RecurrenceDraft>();
@@ -83,6 +129,9 @@ const RecurringScreen = () => {
           placeholder={t('common.search')}
           clearLabel={t('common.close')}
           createLabel={t('recurring.new')}
+          filterCount={recurringFilterCount(filter)}
+          filterLabel={t('transactions.filters')}
+          onOpenFilters={() => setFiltersOpen(true)}
           onChange={setQuery}
           onCreate={() => editor.open(emptyDraft())}
         />
@@ -101,6 +150,8 @@ const RecurringScreen = () => {
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => {
             const template = item.template as RecurrenceTemplate;
+            const category = pieceOf(categoryRows, template.categoryId);
+            const account = pieceOf(accountRows, template.accountId);
 
             return (
               <Pressable
@@ -113,6 +164,7 @@ const RecurringScreen = () => {
                     amount: String(
                       Math.abs(fromMicros(microsFromRaw(template.amount))),
                     ),
+                    currency: template.currency,
                     accountId: template.accountId,
                     categoryId: template.categoryId,
                     note: template.note ?? '',
@@ -126,63 +178,46 @@ const RecurringScreen = () => {
                     remindMinute: item.remindMinute,
                   })
                 }
-                className="border-b border-border py-3 active:opacity-70"
+                className="py-3 active:opacity-70"
               >
                 <View className={`flex-row items-center ${LAYOUT.inlineGap}`}>
+                  <PairBadge from={category} to={account} fallback="Repeat" />
+
                   <View className="flex-1">
                     <Text>{template.note ?? t('recurring.untitled')}</Text>
-                    <Text variant="caption">
-                      {t(`recurring.frequencies.${item.frequency}`)}
+                    <Text variant="caption" numberOfLines={1}>
                       {item.nextRunAt
-                        ? ` · ${new Intl.DateTimeFormat(i18n.language, {
-                            dateStyle: 'medium',
-                          }).format(new Date(item.nextRunAt))}`
-                        : ` · ${t('recurring.finished')}`}
+                        ? t('recurring.next', {
+                            date: new Intl.DateTimeFormat(i18n.language, {
+                              dateStyle: 'medium',
+                            }).format(new Date(item.nextRunAt)),
+                          })
+                        : t('recurring.finished')}
                     </Text>
                   </View>
 
-                  <Text>
+                  <Text
+                    tone={template.type === 'income' ? 'income' : 'expense'}
+                  >
                     {formatMoney(
-                      microsFromRaw(template.amount),
+                      microsFromRaw(Math.abs(Number(template.amount))),
                       template.currency,
                       { locale: i18n.language },
                     )}
                   </Text>
-                </View>
-
-                <View className="flex-row gap-2 pt-2">
-                  <View className="flex-1">
-                    <Button
-                      variant="outline"
-                      label={t('recurring.skip')}
-                      onPress={() => void skipNextRun(item.id)}
-                    />
-                  </View>
-                  <View className="flex-1">
-                    <Button
-                      variant="ghost"
-                      label={t('recurring.runNow')}
-                      onPress={() => {
-                        void postNextRun(
-                          item.id,
-                          new Date(),
-                          useRatesStore.getState().table,
-                          useFormattingStore.getState().baseCurrency,
-                        ).then((posted) =>
-                          toast(
-                            t('recurring.posted', { count: posted }),
-                            'success',
-                          ),
-                        );
-                      }}
-                    />
-                  </View>
                 </View>
               </Pressable>
             );
           }}
         />
       )}
+
+      <RecurringFilterSheet
+        visible={filtersOpen}
+        filter={filter}
+        onChange={setFilter}
+        onClose={() => setFiltersOpen(false)}
+      />
 
       {draft ? (
         <RecurrenceEditor

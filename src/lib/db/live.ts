@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 
 import { onTableChange } from './changes';
-import { watchedTable } from './live-table';
+import {
+  queryKey,
+  rememberedRows,
+  rememberRows,
+  watchedTable,
+} from './live-table';
 
 type LiveQuery<T> = PromiseLike<T>;
 
@@ -14,8 +19,11 @@ export interface LiveResult<T> {
 const COALESCE_MS = 150;
 
 export const useLiveQuery = <T>(query: LiveQuery<T>): LiveResult<T | []> => {
-  const [data, setData] = useState<T | []>([]);
-  const [ready, setReady] = useState(false);
+  const [key] = useState(() => queryKey(query));
+  const [data, setData] = useState<T | []>(
+    () => (rememberedRows(key) as T | undefined) ?? [],
+  );
+  const [ready, setReady] = useState(() => rememberedRows(key) !== undefined);
   const [error, setError] = useState<Error>();
 
   useEffect(() => {
@@ -27,6 +35,7 @@ export const useLiveQuery = <T>(query: LiveQuery<T>): LiveResult<T | []> => {
         (rows) => {
           if (!live) return;
 
+          rememberRows(key, rows);
           setData(rows);
           setReady(true);
         },

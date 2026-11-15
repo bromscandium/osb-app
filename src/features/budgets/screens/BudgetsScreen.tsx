@@ -1,8 +1,15 @@
+import { budgetName } from '@/features/budgets/domain/budget-name';
 import { useLiveQuery } from '@/lib/db/live';
 import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { BudgetFilterSheet } from '../components/BudgetFilterSheet';
+import {
+  budgetFilterCount,
+  emptyBudgetFilter,
+  matchesBudget,
+} from '../domain/filter';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
@@ -13,6 +20,7 @@ import {
   BudgetEditor,
   type BudgetDraft,
 } from '@/features/budgets/components/BudgetEditor';
+import { accountSide, periodKey } from '../domain/account-side';
 import { BudgetRow } from '@/features/budgets/components/BudgetRow';
 import {
   budgetListQuery,
@@ -20,7 +28,6 @@ import {
   deleteBudget,
   updateBudget,
 } from '@/lib/db/repositories/budgets';
-import { categoryLabel } from '@/features/categories/domain/system';
 import { spendingRowsQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
@@ -33,6 +40,7 @@ import { readBudgets } from '@/features/budgets/domain/state';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
+  name: '',
   categoryId: null,
   accountId: null,
   amount: '',
@@ -59,8 +67,7 @@ const BudgetsScreen = () => {
     const list = budgets ?? [];
     const readings = new Map(
       readBudgets(list, transactions ?? [], {
-        names: (budget) =>
-          categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
+        names: (budget) => budgetName(budget, t),
         baseCurrency,
         rateTo: (currency) => rateBetween(currency, baseCurrency, table),
         today: new Date(),
@@ -72,6 +79,7 @@ const BudgetsScreen = () => {
 
       return {
         ...budget,
+        given: budget.name,
         name: reading?.name ?? '',
         spent: reading?.spent ?? microsFromRaw(0),
         limit: reading?.limit ?? budget.amount,
@@ -80,18 +88,25 @@ const BudgetsScreen = () => {
     });
   }, [budgets, transactions, baseCurrency, table, t]);
 
+  const [filter, setFilter] = useState(emptyBudgetFilter);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
   useBudgetAlerts(rows);
 
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return rows;
 
-    return rows.filter((row) =>
-      `${row.categoryName ?? ''} ${row.accountName ?? ''}`
-        .toLowerCase()
-        .includes(needle),
+    return rows.filter(
+      (row) =>
+        `${row.name} ${row.categoryName ?? ''} ${row.accountName ?? ''}`
+          .toLowerCase()
+          .includes(needle) &&
+        matchesBudget(
+          { ...row, baseLimit: fromMicros(microsFromRaw(row.limit)) },
+          filter,
+        ),
     );
-  }, [rows, query]);
+  }, [rows, query, filter]);
 
   useFolderChrome(null);
 
@@ -104,6 +119,9 @@ const BudgetsScreen = () => {
           placeholder={t('common.search')}
           clearLabel={t('common.close')}
           createLabel={t('budgets.new')}
+          filterCount={budgetFilterCount(filter)}
+          filterLabel={t('transactions.filters')}
+          onOpenFilters={() => setFiltersOpen(true)}
           onChange={setQuery}
           onCreate={() => editor.open(emptyDraft(baseCurrency))}
         />
@@ -130,10 +148,12 @@ const BudgetsScreen = () => {
               currency={baseCurrency}
               locale={i18n.language}
               daysLeft={item.left}
-              accountName={item.accountName}
+              period={t(periodKey(item.period, item.endsOn))}
+              account={accountSide(item, t('budgets.allAccounts'))}
               onPress={() =>
                 editor.open({
                   id: item.id,
+                  name: item.given ?? '',
                   categoryId: item.categoryId,
                   accountId: item.accountId,
                   amount: String(fromMicros(microsFromRaw(item.amount))),
@@ -147,6 +167,13 @@ const BudgetsScreen = () => {
           )}
         />
       )}
+
+      <BudgetFilterSheet
+        visible={filtersOpen}
+        filter={filter}
+        onChange={setFilter}
+        onClose={() => setFiltersOpen(false)}
+      />
 
       {draft ? (
         <BudgetEditor

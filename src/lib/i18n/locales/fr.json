@@ -28,7 +28,6 @@
     "now": "Maintenant",
     "archive": "Archiver",
     "notImplemented": "Pas encore fait",
-    "selectAll": "Tout sélectionner",
     "showAll": "Tout afficher",
     "clear": "Effacer"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Partie {{index}}",
     "splitRunning": "Total en cours",
     "splitRemaining": "Il reste {{amount}} à répartir",
+    "filterTransfersFrom": "Viré depuis",
     "filterTransfers": "Viré vers",
     "time": "Heure",
     "tags": "Étiquettes",
@@ -162,7 +162,7 @@
     "assistantButton": "Bouton de l’assistant sur une transaction",
     "assistantVoiceFirst": "Écouter tout de suite",
     "assistantAutoSave": "Enregistrer les modifications de l’assistant sans confirmation",
-    "bankDraftFirst": "Des banques connectées — en brouillon",
+    "bankDraftFirst": "Enregistrer les transactions bancaires en brouillon",
     "useAssistant": "Utiliser l’assistant",
     "deleteChosen_one": "Supprimer {{count}} transaction ?",
     "deleteChosen_many": "Supprimer {{count}} transactions ?",
@@ -232,12 +232,12 @@
     "title": "Budgets",
     "empty": "Aucun budget pour l’instant",
     "emptyHint": "Fixez une limite sur une catégorie pour la voir ici.",
-    "remaining": "Il reste {{amount}}",
-    "overspent": "{{amount}} de dépassement",
     "new": "Nouveau budget",
     "edit": "Modifier le budget",
     "category": "Catégorie",
     "amount": "Montant",
+    "name": "Nom",
+    "limit": "Plafond de dépenses",
     "periods": {
       "weekly": "Hebdomadaire",
       "monthly": "Mensuel",
@@ -245,11 +245,12 @@
       "yearly": "Annuel"
     },
     "errors": {
-      "category": "Choisissez une catégorie à budgéter.",
+      "name": "Saisissez un nom.",
       "amount": "Le montant doit dépasser zéro."
     },
     "account": "Compte",
     "allAccounts": "Tous les comptes",
+    "allCategories": "Toutes les catégories",
     "daysLeft_one": "Il reste {{count}} jour",
     "daysLeft_many": "Il reste {{count}} jours",
     "daysLeft_other": "Il reste {{count}} jours",
@@ -257,10 +258,11 @@
     "nearTitle": "Budget presque épuisé",
     "overBody": "{{name}} : les dépenses dépassent la limite",
     "nearBody": "{{name}} : il reste moins d’un dixième",
-    "runsBetween": "Entre deux dates",
-    "runsBetweenHint": "Il ne se répète pas — il ne vit que cet intervalle.",
+    "runsBetween": "Période personnalisée",
     "startsOn": "Du",
-    "endsOn": "Au"
+    "endsOn": "Au",
+    "leftToSpend": "restant",
+    "overLimit": "au-delà du plafond"
   },
   "reports": {
     "title": "Rapports",
@@ -297,7 +299,6 @@
     "account": "Compte",
     "allAccounts": "Tous les comptes",
     "grain": "Afficher par",
-    "grainHint": "Choisi selon la période. Modifiable.",
     "spanMonth": "Mois",
     "spanQuarter": "Trimestre",
     "spanYear": "Année",
@@ -333,7 +334,6 @@
     "newParent": "Nouvelle catégorie parente",
     "other": "Autre",
     "otherHint": "Tout ce qui n’a pas de catégorie atterrit ici. Elle ne peut pas être supprimée.",
-    "description": "Description",
     "topLevel": "Premier niveau",
     "inside": "Dans {{parent}}",
     "levelHint": "Ajoute une catégorie de niveau {{level}}",
@@ -763,7 +763,6 @@
     "title": "Calendrier",
     "empty": "Rien ce jour-là",
     "emptyHint": "Choisissez un autre jour, ou ajoutez une opération.",
-    "monthTotal": "Total du mois",
     "byTime": "Par heure",
     "byCategory": "Par catégorie"
   },
@@ -788,7 +787,8 @@
       "manual": "Manuel",
       "daily": "Quotidien",
       "launch": "À l’ouverture"
-    }
+    },
+    "frequent": "Les plus utilisées"
   },
   "errors": {
     "migrationFailed": "La migration de la base de données a échoué"
@@ -842,7 +842,7 @@
       "background": {
         "title": "La synchro en arrière-plan",
         "summary": "Les banques connectées sont lues pendant que l'application est fermée.",
-        "body": "Une banque connectée n'attend pas que vous ouvriez l'application. Une tâche en arrière-plan la lit d'elle-même, et tirer la liste des opérations vers le bas fait la même chose à la demande.\n\n---\n\n## Quand elle tourne\n\nC'est Android qui décide. L'application demande à être réveillée au plus toutes les quinze minutes, et le système choisit le moment à partir de là, parfois bien plus tard. La tâche n'est enregistrée que tant qu'elle a quelque chose à faire : une connexion active, une copie automatique, un paiement récurrent qui s'enregistre tout seul.\n\n## Ce que fait une exécution\n\n1. Chaque connexion active est interrogée sur ce qui s'est passé depuis sa dernière synchro réussie, sur trente et un jours au plus.\n2. Les nouvelles lignes sont écrites en brouillon, sauf si **Des banques connectées — en brouillon** est désactivé dans **Réglages › Transactions › Transactions entrantes**.\n3. Une ligne déjà envoyée par la banque est reconnue à son identifiant et n'est pas écrite deux fois.\n\nUne connexion tout juste ajoutée part de ce moment-là ; elle ne rapporte pas le passé.\n\n## Quand ça échoue\n\nUne banque qui refuse, est injoignable ou demande une pause est sautée, et les autres connexions continuent. Rien n'est écrit pour elle, et sa dernière synchro reste où elle était, si bien que l'exécution suivante redemande la même période et que rien ne se perd entre-temps. La raison est consignée dans le journal de diagnostic.\n\n> La même tâche crée les copies automatiques, enregistre les paiements récurrents et actualise les taux. Chacun suit son propre réglage."
+        "body": "Une banque connectée n'attend pas que vous ouvriez l'application. Une tâche en arrière-plan la lit d'elle-même, et tirer la liste des opérations vers le bas fait la même chose à la demande.\n\n---\n\n## Quand elle tourne\n\nC'est Android qui décide. L'application demande à être réveillée au plus toutes les quinze minutes, et le système choisit le moment à partir de là, parfois bien plus tard. La tâche n'est enregistrée que tant qu'elle a quelque chose à faire : une connexion active, une copie automatique, un paiement récurrent qui s'enregistre tout seul.\n\n## Ce que fait une exécution\n\n1. Chaque connexion active est interrogée sur ce qui s'est passé depuis sa dernière synchro réussie, sur trente et un jours au plus.\n2. Les nouvelles lignes sont écrites en brouillon, sauf si **Enregistrer les transactions bancaires en brouillon** est désactivé dans **Réglages › Transactions › Transactions entrantes**.\n3. Une ligne déjà envoyée par la banque est reconnue à son identifiant et n'est pas écrite deux fois.\n\nUne connexion tout juste ajoutée part de ce moment-là ; elle ne rapporte pas le passé.\n\n## Quand ça échoue\n\nUne banque qui refuse, est injoignable ou demande une pause est sautée, et les autres connexions continuent. Rien n'est écrit pour elle, et sa dernière synchro reste où elle était, si bien que l'exécution suivante redemande la même période et que rien ne se perd entre-temps. La raison est consignée dans le journal de diagnostic.\n\n> La même tâche crée les copies automatiques, enregistre les paiements récurrents et actualise les taux. Chacun suit son propre réglage."
       },
       "becomes": {
         "title": "Ce qu'une notification devient",
@@ -889,7 +889,7 @@
       "sources": {
         "title": "D'où vient une écriture",
         "summary": "Chaque transaction se souvient de qui l'a écrite.",
-        "body": "Une opération saisie à la main et une opération venue d'une banque ne méritent pas la même confiance, alors chacune porte son origine.\n\n---\n\n## Les origines\n\n- **À la main** — vous l'avez tapée.\n- **Voix** — dictée au widget ou à l'assistant.\n- **Assistant** — l'assistant l'a proposée et vous l'avez acceptée.\n- **Reçu** — lue sur la photo d'un reçu.\n- **Notification** — construite à partir d'une notification bancaire reçue par votre téléphone.\n- **Synchro bancaire** — récupérée auprès d'une banque connectée.\n- **Import** — importée d'une autre application.\n- **Planification** — créée par une règle récurrente.\n\n## Où elle apparaît\n\nOuvrez une opération : l'origine figure dans la liste des détails. Une opération récupérée auprès d'une banque connectée y affiche plutôt le nom de cette connexion, avec le moment où elle est arrivée. L'origine ne change jamais ensuite : modifier une opération bancaire, ou y scanner un reçu, la laisse telle qu'elle était.\n\n---\n\n> Une opération venue d'une banque connectée arrive en brouillon, sauf si **Des banques connectées — en brouillon** est désactivé dans **Réglages › Transactions › Transactions entrantes**. Un brouillon est à vous d'accepter, de modifier ou de jeter, et il reste hors des rapports jusque-là."
+        "body": "Une opération saisie à la main et une opération venue d'une banque ne méritent pas la même confiance, alors chacune porte son origine.\n\n---\n\n## Les origines\n\n- **À la main** — vous l'avez tapée.\n- **Voix** — dictée au widget ou à l'assistant.\n- **Assistant** — l'assistant l'a proposée et vous l'avez acceptée.\n- **Reçu** — lue sur la photo d'un reçu.\n- **Notification** — construite à partir d'une notification bancaire reçue par votre téléphone.\n- **Synchro bancaire** — récupérée auprès d'une banque connectée.\n- **Import** — importée d'une autre application.\n- **Planification** — créée par une règle récurrente.\n\n## Où elle apparaît\n\nOuvrez une opération : l'origine figure dans la liste des détails. Une opération récupérée auprès d'une banque connectée y affiche plutôt le nom de cette connexion, avec le moment où elle est arrivée. L'origine ne change jamais ensuite : modifier une opération bancaire, ou y scanner un reçu, la laisse telle qu'elle était.\n\n---\n\n> Une opération venue d'une banque connectée arrive en brouillon, sauf si **Enregistrer les transactions bancaires en brouillon** est désactivé dans **Réglages › Transactions › Transactions entrantes**. Un brouillon est à vous d'accepter, de modifier ou de jeter, et il reste hors des rapports jusque-là."
       }
     },
     "accounts": {
@@ -973,8 +973,8 @@
     "budgets": {
       "setting": {
         "title": "Poser une limite",
-        "summary": "Une catégorie, un montant, et à quelle fréquence tout recommence.",
-        "body": "Un budget est une limite sur une catégorie. Il porte un montant, la devise de ce montant, et une période — hebdomadaire, mensuelle, trimestrielle ou annuelle.\n\n---\n\n## Ce que veut dire une période\n\nLa période n'est pas une durée dont vous choisissez le début ; c'est un rythme. Un budget mensuel recommence le premier de chaque mois, un budget hebdomadaire au début de chaque semaine. Ce qui a été dépensé avant la bascule reste avec la période à laquelle il appartenait.\n\n## Une catégorie, exactement\n\nUne limite compte la catégorie sur laquelle elle est posée, et rien en dessous. Un budget sur Alimentation contient ce qui a été écrit sous Alimentation elle-même ; le café écrit sous Café a besoin de son propre budget.\n\n## Lier un budget à un compte\n\nUn budget peut être limité à un seul compte. Sans cela, il compte la catégorie d'où que vienne l'argent.\n\n> Une limite est une mesure, pas une règle. Rien n'est bloqué quand elle est dépassée ; le chiffre bascule simplement et vous le dit."
+        "summary": "Un nom, un montant, une catégorie, et à quelle fréquence tout recommence.",
+        "body": "Un budget est une limite dotée de son propre nom. Il porte un montant, la devise de ce montant, une catégorie ou toutes, et une période — hebdomadaire, mensuelle, trimestrielle ou annuelle.\n\n---\n\n## Ce que veut dire une période\n\nLa période n'est pas une durée dont vous choisissez le début ; c'est un rythme. Un budget mensuel recommence le premier de chaque mois, un budget hebdomadaire au début de chaque semaine. Ce qui a été dépensé avant la bascule reste avec la période à laquelle il appartenait.\n\n## Une période personnalisée\n\nActivez **Période personnalisée** pour donner plutôt au budget un début et une fin. Il ne se répète pas ; il ne vit qu'entre ces deux dates.\n\n## Une catégorie, ou toutes\n\nUne limite compte la catégorie sur laquelle elle est posée, et rien en dessous. Un budget sur Alimentation contient ce qui a été écrit sous Alimentation elle-même ; le café écrit sous Café a besoin de son propre budget. **Toutes les catégories** compte toutes les dépenses à la fois.\n\n## Lier un budget à un compte\n\nUn budget peut être limité à un seul compte. Laissé sur **Tous les comptes**, il compte la catégorie d'où que vienne l'argent.\n\n> Une limite est une mesure, pas une règle. Rien n'est bloqué quand elle est dépassée ; le chiffre bascule simplement et vous le dit."
       },
       "counting": {
         "title": "Ce qui compte contre lui",
@@ -1003,7 +1003,7 @@
       "recurring": {
         "title": "Paiements récurrents",
         "summary": "Ce qui est créé, quand, et ce qui vous attend.",
-        "body": "Un loyer, un abonnement, un salaire — l'argent qui bouge selon un calendrier peut être saisi une seule fois et répété.\n\n---\n\n## Ce que contient une récurrence\n\nUne transaction complète — montant, compte, catégorie, bénéficiaire, note — et un rythme : quotidien, hebdomadaire, mensuel ou annuel, à partir d'une date de votre choix.\n\n## Quand elle s'exécute\n\nL'application vérifie à chaque démarrage, et une tâche en arrière-plan vérifie lorsqu'elle est fermée. Chaque exécution échue depuis la dernière vérification est créée, de sorte qu'un téléphone éteint pendant une semaine se rattrape au lieu de perdre les entrées.\n\n## Rappels\n\nChaque paiement récurrent saisi manuellement a son propre rappel : par défaut la veille de l’échéance, à 12:00. Son éditeur permet de choisir combien de jours avant et à quelle heure, ou de désactiver le rappel. Un paiement enregistré automatiquement n’a pas besoin de rappel et n’en reçoit pas.\n\n## Arrêter une récurrence\n\nUne récurrence peut être mise en pause ou supprimée, sans affecter les transactions qu'elle a déjà créées. Ce sont désormais des lignes ordinaires.\n\n> Rien n'est deviné. Une récurrence crée exactement ce que vous y avez inscrit, à la date d'échéance, et n'ajuste jamais un montant d'elle-même."
+        "body": "Un loyer, un abonnement, un salaire — l'argent qui bouge selon un calendrier peut être saisi une seule fois et répété.\n\n---\n\n## Ce que contient une récurrence\n\nUne transaction complète — nom, montant, devise, compte, catégorie — et un rythme : quotidien, hebdomadaire, mensuel ou annuel.\n\n## Quand elle s'exécute\n\nL'application vérifie à chaque démarrage, et une tâche en arrière-plan vérifie lorsqu'elle est fermée. Chaque exécution échue depuis la dernière vérification est créée, de sorte qu'un téléphone éteint pendant une semaine se rattrape au lieu de perdre les entrées.\n\n## Brouillon ou non\n\n**Créer en brouillon** décide comment arrive chaque exécution : en brouillon qui attend que vous l’acceptiez, ou acceptée d’emblée.\n\n## Rappels\n\nChaque paiement récurrent créé en brouillon a son propre rappel : par défaut la veille de l’échéance, à 12:00. Son éditeur permet de choisir combien de jours avant et à quelle heure, ou de désactiver le rappel. Un paiement créé comme accepté n’a pas besoin de rappel et n’en reçoit pas.\n\n## Arrêter une récurrence\n\nUne récurrence peut être supprimée, sans affecter les transactions qu'elle a déjà créées. Ce sont désormais des lignes ordinaires.\n\n> Rien n'est deviné. Une récurrence crée exactement ce que vous y avez inscrit, à la date d'échéance, et n'ajuste jamais un montant d'elle-même."
       },
       "widget": {
         "title": "Le widget et le compositeur",
@@ -1035,7 +1035,7 @@
       "appearance": {
         "title": "Régler l'apparence",
         "summary": "Thème, accent, saturation, surface et des couleurs qui restent lisibles.",
-        "body": "Tout ce qui touche à l'aspect se trouve sous **Apparence**, et chaque changement se voit dans l'aperçu au-dessus des réglages.\n\n---\n\n## Thème\n\nClair, sombre, ou comme le téléphone. Les trois sont entièrement dessinés — le sombre n'est pas un filtre posé sur le clair.\n\n## Accent\n\nQuatorze couleurs, ou votre propre teinte prise sur la roue. L'accent décide des boutons, des marques et de la teinte des surfaces.\n\n## Saturation et surfaces\n\n- **Saturation** — vive, normale ou atténuée, selon le volume des couleurs.\n- **Surfaces** — teintée suit la teinte d'accent, monochrome garde le noir et le gris et ne laisse la couleur que là où elle a un sens : montants et commandes.\n\n## Vision des couleurs\n\nDeutéranopie, protanopie, tritanopie et achromatopsie remplacent chacune les couleurs des revenus, dépenses et virements par un jeu qui reste distinguable. L'achromatopsie retire entièrement la couleur des surfaces.\n\n## Taille du texte\n\nSuit la taille réglée dans l'accessibilité d'Android, ou se règle ici indépendamment.\n\n## Les écrans que vous gardez\n\nL'application démarre avec **Opérations** seul. Avec un seul écran, il n'y a pas de bande d'onglets, et l'écran s'appelle simplement Opérations. Sous **Onglets**, vous pouvez ajouter le calendrier, les budgets, les rapports et les paiements récurrents — jusqu'à cinq écrans, dans l'ordre où vous les faites glisser. Opérations reste toujours. À partir de deux, la bande apparaît et l'écran s'appelle Tableau de bord.\n\n> Les rapports s'organisent ici aussi : **Panneaux de rapports** décide lesquels la barre contient, et dans quel ordre."
+        "body": "Tout ce qui touche à l'aspect se trouve sous **Apparence**, et chaque changement se voit dans l'aperçu au-dessus des réglages.\n\n---\n\n## Thème\n\nClair, sombre, ou comme le téléphone. Les trois sont entièrement dessinés — le sombre n'est pas un filtre posé sur le clair.\n\n## Accent\n\nQuatorze couleurs, ou votre propre teinte prise sur la roue. L'accent décide des boutons, des marques et de la teinte des surfaces.\n\n## Saturation et surfaces\n\n- **Saturation** — vive, normale ou atténuée, selon le volume des couleurs.\n- **Surfaces** — teintée suit la teinte d'accent, monochrome garde le noir et le gris et ne laisse la couleur que là où elle a un sens : montants et commandes.\n\n## Vision des couleurs\n\nDeutéranopie, protanopie, tritanopie et achromatopsie recolorent chacune tout l'écran pour que ses couleurs restent distinguables. L'achromatopsie le rend gris.\n\n## Taille du texte\n\nSuit la taille réglée dans l'accessibilité d'Android, ou se règle ici indépendamment.\n\n## Les écrans que vous gardez\n\nL'application démarre avec **Opérations** seul. Avec un seul écran, il n'y a pas de bande d'onglets, et l'écran s'appelle simplement Opérations. Sous **Onglets**, vous pouvez ajouter le calendrier, les budgets, les rapports et les paiements récurrents — jusqu'à cinq écrans, dans l'ordre où vous les faites glisser. Opérations reste toujours. À partir de deux, la bande apparaît et l'écran s'appelle Tableau de bord.\n\n> Les rapports s'organisent ici aussi : **Panneaux de rapports** décide lesquels la barre contient, et dans quel ordre."
       },
       "sheets": {
         "title": "Panneaux et confirmations",
@@ -1077,14 +1077,12 @@
     "edit": "Modifier la planification",
     "empty": "Rien de récurrent pour l’instant",
     "emptyHint": "Une planification écrit l’opération à votre place le jour prévu.",
-    "untitled": "Paiement récurrent",
-    "interval": "Tous les",
-    "autoPost": "Enregistrer automatiquement",
-    "autoPostHint": "Écrire l’opération le jour prévu sans demander.",
+    "untitled": "Transaction",
+    "name": "Nom",
+    "asDraft": "Créer en brouillon",
     "reminder": "Rappel",
-    "skip": "Passer la prochaine",
-    "runNow": "Exécuter les échéances",
     "finished": "Terminée",
+    "next": "Prochain : {{date}}",
     "frequencies": {
       "daily": "Quotidienne",
       "weekly": "Hebdomadaire",
@@ -1092,6 +1090,7 @@
       "yearly": "Annuelle"
     },
     "errors": {
+      "name": "Saisissez un nom.",
       "account": "Choisissez le compte qui paie.",
       "amount": "Le montant doit dépasser zéro."
     },
@@ -1167,12 +1166,11 @@
     "custom": "Personnalisé",
     "clearAll": "Effacer toutes les notifications",
     "cleared": "Notifications effacées",
-    "autoDraft": "Des notifications — créer les brouillons tout seul",
+    "autoDraft": "Créer des brouillons à partir des notifications",
     "autoDraftHint": "Une alerte d'une app liée devient un brouillon."
   },
   "cashFlow": {
     "title": "Flux de trésorerie",
-    "thisMonth": "Ce mois-ci",
     "incoming": "Entré",
     "outgoing": "Sorti",
     "net": "Net"

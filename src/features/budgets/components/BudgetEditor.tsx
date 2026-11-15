@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
+import { CurrencyPickerField } from '@/features/rates/components/CurrencyPickerField';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
@@ -8,8 +9,8 @@ import { Field } from '@/components/fields/Field';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import type { OptionSection } from '@/components/choice/OptionList';
 import { GridPickerField } from '@/components/fields/GridPickerField';
-import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -22,9 +23,21 @@ import { ToggleRow } from '@/components/rows/ToggleRow';
 import { todayIso } from '@/lib/time';
 
 const ALL_ACCOUNTS = '__all__';
+const ALL_CATEGORIES = '__every__';
+
+const withEvery = <T extends string>(
+  sections: readonly OptionSection<T>[],
+  value: string,
+  label: string,
+  icon: string,
+): OptionSection<string>[] => [
+  { key: value, title: label, icon, data: [{ value, label, icon }] },
+  ...sections,
+];
 
 export interface BudgetDraft {
   id: string | null;
+  name: string;
   categoryId: string | null;
   accountId: string | null;
   amount: string;
@@ -72,8 +85,8 @@ export const BudgetEditor = ({
   const submit = async () => {
     const amount = Number(form.amount.replace(',', '.'));
 
-    if (!form.categoryId) {
-      setError(t('budgets.errors.category'));
+    if (!form.name.trim()) {
+      setError(t('budgets.errors.name'));
       return;
     }
 
@@ -83,6 +96,7 @@ export const BudgetEditor = ({
     }
 
     await onSubmit({
+      name: form.name.trim(),
       categoryId: form.categoryId,
       accountId: form.accountId,
       amount,
@@ -103,73 +117,78 @@ export const BudgetEditor = ({
 
       <OverlayBody>
         <Stack gap="field">
-          <Segmented
-            value={form.period}
-            onChange={(period) =>
-              setForm((current) => ({ ...current, period }))
-            }
-            options={budgetPeriods.map((period) => ({
-              value: period,
-              label: t(`budgets.periods.${period}`),
-            }))}
-          />
-
-          <ToggleRow
-            label={t('budgets.runsBetween')}
-            hint={t('budgets.runsBetweenHint')}
-            value={form.endsOn !== null}
-            onValueChange={(value) =>
-              setForm((current) => ({
-                ...current,
-                endsOn: value ? todayIso() : null,
-              }))
+          <Field
+            quiet
+            label={t('budgets.name')}
+            value={form.name}
+            onChangeText={(name) =>
+              setForm((current) => ({ ...current, name }))
             }
           />
 
-          {form.endsOn !== null ? (
+          <Stack gap="inline">
+            <Text variant="label" tone="muted">
+              {t('budgets.limit')}
+            </Text>
+
             <View className="flex-row gap-2">
-              <View className="flex-1">
-                <CalendarField
-                  label={t('budgets.startsOn')}
-                  value={form.startsOn}
-                  locale={i18n.language}
-                  todayLabel={t('common.today')}
-                  onChange={(startsOn) =>
-                    setForm((current) => ({ ...current, startsOn }))
+              <View style={{ flex: 2 }}>
+                <Field
+                  quiet
+                  label={t('budgets.amount')}
+                  value={form.amount}
+                  keyboardType="decimal-pad"
+                  onChangeText={(amount) =>
+                    setForm((current) => ({ ...current, amount }))
                   }
                 />
               </View>
 
               <View className="flex-1">
-                <CalendarField
-                  label={t('budgets.endsOn')}
-                  value={form.endsOn}
-                  locale={i18n.language}
-                  todayLabel={t('common.today')}
-                  onChange={(endsOn) =>
-                    setForm((current) => ({ ...current, endsOn }))
+                <CurrencyPickerField
+                  quiet
+                  label={t('transactions.currency')}
+                  options={currencyOptions}
+                  value={form.currency}
+                  onChange={(currency) =>
+                    setForm((current) => ({ ...current, currency }))
                   }
                 />
               </View>
             </View>
-          ) : null}
+          </Stack>
 
           <GridPickerField
             label={t('budgets.category')}
-            placeholder={t('transactions.selectCategory')}
+            placeholder={t('budgets.category')}
+            bare
             fallbackIcon="Shapes"
-            sections={categorySections}
-            value={form.categoryId}
-            onChange={(categoryId) =>
-              setForm((current) => ({ ...current, categoryId }))
+            sections={withEvery(
+              categorySections,
+              ALL_CATEGORIES,
+              t('budgets.allCategories'),
+              'Shapes',
+            )}
+            value={form.categoryId ?? ALL_CATEGORIES}
+            onChange={(value) =>
+              setForm((current) => ({
+                ...current,
+                categoryId: value === ALL_CATEGORIES ? null : value,
+              }))
             }
           />
 
           <GridPickerField
             label={t('budgets.account')}
             placeholder={t('budgets.allAccounts')}
+            bare
             fallbackIcon="Wallet"
-            sections={accountSections}
+            sections={withEvery(
+              accountSections,
+              ALL_ACCOUNTS,
+              t('budgets.allAccounts'),
+              'Wallet',
+            )}
             value={form.accountId ?? ALL_ACCOUNTS}
             onChange={(value) => {
               const accountId = value === ALL_ACCOUNTS ? null : value;
@@ -185,24 +204,59 @@ export const BudgetEditor = ({
             }}
           />
 
-          <Field
-            label={t('budgets.amount')}
-            value={form.amount}
-            keyboardType="decimal-pad"
-            onChangeText={(amount) =>
-              setForm((current) => ({ ...current, amount }))
+          <ToggleRow
+            label={t('budgets.runsBetween')}
+            value={form.endsOn !== null}
+            onValueChange={(value) =>
+              setForm((current) => ({
+                ...current,
+                endsOn: value ? todayIso() : null,
+              }))
             }
           />
 
-          <PickerField
-            label={t('transactions.currency')}
-            placeholder={t('transactions.currency')}
-            options={currencyOptions}
-            value={form.currency}
-            onChange={(currency) =>
-              setForm((current) => ({ ...current, currency }))
-            }
-          />
+          {form.endsOn !== null ? (
+            <View className="flex-row gap-2">
+              <View className="flex-1">
+                <CalendarField
+                  quiet
+                  short
+                  label={t('budgets.startsOn')}
+                  value={form.startsOn}
+                  locale={i18n.language}
+                  todayLabel={t('common.today')}
+                  onChange={(startsOn) =>
+                    setForm((current) => ({ ...current, startsOn }))
+                  }
+                />
+              </View>
+
+              <View className="flex-1">
+                <CalendarField
+                  quiet
+                  short
+                  label={t('budgets.endsOn')}
+                  value={form.endsOn}
+                  locale={i18n.language}
+                  todayLabel={t('common.today')}
+                  onChange={(endsOn) =>
+                    setForm((current) => ({ ...current, endsOn }))
+                  }
+                />
+              </View>
+            </View>
+          ) : (
+            <Segmented
+              value={form.period}
+              onChange={(period) =>
+                setForm((current) => ({ ...current, period }))
+              }
+              options={budgetPeriods.map((period) => ({
+                value: period,
+                label: t(`budgets.periods.${period}`),
+              }))}
+            />
+          )}
 
           {error ? (
             <Text variant="caption" tone="destructive">

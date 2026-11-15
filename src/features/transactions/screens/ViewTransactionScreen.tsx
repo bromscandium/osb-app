@@ -216,7 +216,14 @@ const useDetailRows = (
     ...labels,
   });
   const shown = itemised ? { ...source, fee: null } : source;
-  const decor = { row, split, mine, tags, palette: theme };
+  const decor = {
+    row,
+    split,
+    mine,
+    counter: face(row.counterAccountId),
+    tags,
+    palette: theme,
+  };
 
   return {
     details: decorateDetails(detailsOf(shown), decor),

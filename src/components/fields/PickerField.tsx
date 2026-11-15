@@ -1,6 +1,6 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useSquare } from '@/hooks/useSquare';
 
 import {
@@ -15,6 +15,8 @@ import { SearchInput } from '@/components/choice/SearchInput';
 import { Text } from '@/components/ui/Text';
 import { FieldLabel } from './FieldLabel';
 import { useTheme } from '@/lib/theme';
+
+const LIST_SHARE = 0.55;
 
 interface Props<T extends string> {
   label: string;
@@ -40,6 +42,7 @@ export const PickerField = <T extends string>({
   searchPlaceholder,
 }: Props<T>) => {
   const square = useSquare();
+  const window = useWindowDimensions();
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -82,7 +85,10 @@ export const PickerField = <T extends string>({
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
-        <SheetScrollView showsVerticalScrollIndicator={false}>
+        <SheetScrollView
+          style={{ flexShrink: 1, maxHeight: window.height * LIST_SHARE }}
+          showsVerticalScrollIndicator={false}
+        >
           <OptionList
             sections={sections}
             options={matching}

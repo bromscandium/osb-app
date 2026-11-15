@@ -1,6 +1,6 @@
+import { budgetName } from '@/features/budgets/domain/budget-name';
 import i18next from 'i18next';
 
-import { categoryLabel } from '@/features/categories/domain/system';
 import { freshAlerts, stagesOf } from '@/features/budgets/domain/alerts';
 import { readBudgets } from '@/features/budgets/domain/state';
 import { loadNoticePrefs } from '@/features/notifications/domain/prefs';
@@ -65,8 +65,7 @@ const checkBudgets = async (now: Date): Promise<number> => {
   const table = useRatesStore.getState().table;
 
   const states = readBudgets(budgets, rows, {
-    names: (budget) =>
-      categoryLabel(budget.categoryId, budget.categoryName ?? '', i18next.t),
+    names: (budget) => budgetName(budget, i18next.t),
     baseCurrency,
     rateTo: (currency) => rateBetween(currency, baseCurrency, table),
     today: now,

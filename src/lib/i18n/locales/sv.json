@@ -28,7 +28,6 @@
     "now": "Nu",
     "archive": "Arkivera",
     "notImplemented": "Inte byggt ännu",
-    "selectAll": "Markera alla",
     "showAll": "Visa alla",
     "clear": "Rensa"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Del {{index}}",
     "splitRunning": "Löpande summa",
     "splitRemaining": "{{amount}} kvar att fördela",
+    "filterTransfersFrom": "Överfört från",
     "filterTransfers": "Överfört till",
     "time": "Tid",
     "tags": "Etiketter",
@@ -162,7 +162,7 @@
     "assistantButton": "Assistentknapp på en transaktion",
     "assistantVoiceFirst": "Börja lyssna direkt",
     "assistantAutoSave": "Spara assistentens ändringar utan att fråga",
-    "bankDraftFirst": "Från anslutna banker — som utkast",
+    "bankDraftFirst": "Spara banktransaktioner som utkast",
     "useAssistant": "Använd assistenten",
     "deleteChosen_one": "Radera {{count}} transaktion?",
     "deleteChosen_other": "Radera {{count}} transaktioner?",
@@ -230,12 +230,12 @@
     "title": "Budgetar",
     "empty": "Inga budgetar ännu",
     "emptyHint": "Sätt en gräns på en kategori så syns den här.",
-    "remaining": "{{amount}} kvar",
-    "overspent": "{{amount}} över",
     "new": "Ny budget",
     "edit": "Redigera budget",
     "category": "Kategori",
     "amount": "Belopp",
+    "name": "Namn",
+    "limit": "Utgiftsgräns",
     "periods": {
       "weekly": "Varje vecka",
       "monthly": "Varje månad",
@@ -243,21 +243,23 @@
       "yearly": "Varje år"
     },
     "errors": {
-      "category": "Välj en kategori att budgetera.",
+      "name": "Ange ett namn.",
       "amount": "Beloppet måste vara över noll."
     },
     "account": "Konto",
     "allAccounts": "Alla konton",
+    "allCategories": "Alla kategorier",
     "daysLeft_one": "{{count}} dag kvar",
     "daysLeft_other": "{{count}} dagar kvar",
     "overTitle": "Budgeten överskriden",
     "nearTitle": "Budgeten nästan slut",
     "overBody": "{{name}}: utgifterna är över gränsen",
     "nearBody": "{{name}}: mindre än en tiondel kvar",
-    "runsBetween": "Mellan två datum",
-    "runsBetweenHint": "Den upprepas inte — den lever bara den sträckan.",
+    "runsBetween": "Egen period",
     "startsOn": "Från",
-    "endsOn": "Till"
+    "endsOn": "Till",
+    "leftToSpend": "kvar att spendera",
+    "overLimit": "över gränsen"
   },
   "reports": {
     "title": "Rapporter",
@@ -294,7 +296,6 @@
     "account": "Konto",
     "allAccounts": "Alla konton",
     "grain": "Visa per",
-    "grainHint": "Vald efter perioden. Kan ändras.",
     "spanMonth": "Månad",
     "spanQuarter": "Kvartal",
     "spanYear": "År",
@@ -329,7 +330,6 @@
     "newParent": "Ny överordnad kategori",
     "other": "Övrigt",
     "otherHint": "Hit hamnar allt utan kategori. Den går inte att ta bort.",
-    "description": "Beskrivning",
     "topLevel": "Översta nivån",
     "inside": "I {{parent}}",
     "levelHint": "Lägger till en kategori på nivå {{level}}",
@@ -753,7 +753,6 @@
     "title": "Kalender",
     "empty": "Inget den här dagen",
     "emptyHint": "Välj en annan dag, eller lägg till en transaktion.",
-    "monthTotal": "Månadens summa",
     "byTime": "Efter tid",
     "byCategory": "Efter kategori"
   },
@@ -778,7 +777,8 @@
       "manual": "Manuellt",
       "daily": "Dagligen",
       "launch": "Vid öppning"
-    }
+    },
+    "frequent": "Mest använda"
   },
   "errors": {
     "migrationFailed": "Databasmigreringen misslyckades"
@@ -832,7 +832,7 @@
       "background": {
         "title": "Synk i bakgrunden",
         "summary": "Kopplade banker läses medan appen är stängd.",
-        "body": "En kopplad bank väntar inte på att du öppnar appen. Ett bakgrundsjobb läser den på egen hand, och att dra ner transaktionslistan gör samma sak på begäran.\n\n---\n\n## När det körs\n\nAndroid bestämmer. Appen ber om att väckas högst var femtonde minut, och systemet väljer ögonblicket därifrån, vilket kan bli mycket senare. Jobbet är registrerat bara så länge det har något att göra: en aktiv koppling, en automatisk kopia, en återkommande betalning som bokför sig själv.\n\n## Vad en körning gör\n\n1. Varje aktiv koppling tillfrågas om vad som hänt sedan dess senaste lyckade synk, högst trettioen dagar bakåt.\n2. Nya rader skrivs som utkast, om inte **Från anslutna banker — som utkast** är avstängt under **Inställningar › Transaktioner › Inkommande transaktioner**.\n3. En rad som banken redan skickat känns igen på sin identifierare och skrivs inte två gånger.\n\nEn koppling som just lagts till börjar i det ögonblicket; den hämtar inte in det förflutna.\n\n## När det misslyckas\n\nEn bank som vägrar, inte går att nå eller ber om en paus hoppas över, och de andra kopplingarna fortsätter. Inget från den skrivs, och dess senaste synk står kvar där den var, så nästa körning frågar efter samma sträcka igen och inget går förlorat däremellan. Orsaken hamnar i diagnostikloggen.\n\n> Samma jobb gör automatiska kopior, bokför återkommande betalningar och uppdaterar kurser. Var och en av dem följer sin egen inställning."
+        "body": "En kopplad bank väntar inte på att du öppnar appen. Ett bakgrundsjobb läser den på egen hand, och att dra ner transaktionslistan gör samma sak på begäran.\n\n---\n\n## När det körs\n\nAndroid bestämmer. Appen ber om att väckas högst var femtonde minut, och systemet väljer ögonblicket därifrån, vilket kan bli mycket senare. Jobbet är registrerat bara så länge det har något att göra: en aktiv koppling, en automatisk kopia, en återkommande betalning som bokför sig själv.\n\n## Vad en körning gör\n\n1. Varje aktiv koppling tillfrågas om vad som hänt sedan dess senaste lyckade synk, högst trettioen dagar bakåt.\n2. Nya rader skrivs som utkast, om inte **Spara banktransaktioner som utkast** är avstängt under **Inställningar › Transaktioner › Inkommande transaktioner**.\n3. En rad som banken redan skickat känns igen på sin identifierare och skrivs inte två gånger.\n\nEn koppling som just lagts till börjar i det ögonblicket; den hämtar inte in det förflutna.\n\n## När det misslyckas\n\nEn bank som vägrar, inte går att nå eller ber om en paus hoppas över, och de andra kopplingarna fortsätter. Inget från den skrivs, och dess senaste synk står kvar där den var, så nästa körning frågar efter samma sträcka igen och inget går förlorat däremellan. Orsaken hamnar i diagnostikloggen.\n\n> Samma jobb gör automatiska kopior, bokför återkommande betalningar och uppdaterar kurser. Var och en av dem följer sin egen inställning."
       },
       "becomes": {
         "title": "Vad en avisering blir",
@@ -879,7 +879,7 @@
       "sources": {
         "title": "Varifrån en post kom",
         "summary": "Varje transaktion minns vem som skrev den.",
-        "body": "En post gjord för hand och en post gjord av en bank förtjänar inte samma förtroende, så varje bär sitt ursprung.\n\n---\n\n## Ursprungen\n\n- **För hand** — du skrev den.\n- **Röst** — dikterad till widgeten eller assistenten.\n- **Assistent** — assistenten föreslog den och du godtog.\n- **Kvitto** — läst från ett foto av ett kvitto.\n- **Avisering** — byggd från en bankavisering din telefon fick.\n- **Banksynk** — hämtad från en bank du kopplat.\n- **Import** — inhämtad från en annan app.\n- **Schema** — skapad av en återkommande regel.\n\n## Var det syns\n\nÖppna en transaktion så står ursprunget i listan med detaljer. En post hämtad från en kopplad bank visar i stället namnet på den kopplingen där, med tidpunkten då den kom in. Ursprunget ändras aldrig efteråt: att redigera en bankpost, eller skanna in ett kvitto i den, lämnar det som det var.\n\n---\n\n> En post från en kopplad bank kommer in som utkast om inte **Från anslutna banker — som utkast** är avstängt under **Inställningar › Transaktioner › Inkommande transaktioner**. Ett utkast är ditt att godta, redigera eller kasta, och det hålls utanför rapporterna tills du gör det."
+        "body": "En post gjord för hand och en post gjord av en bank förtjänar inte samma förtroende, så varje bär sitt ursprung.\n\n---\n\n## Ursprungen\n\n- **För hand** — du skrev den.\n- **Röst** — dikterad till widgeten eller assistenten.\n- **Assistent** — assistenten föreslog den och du godtog.\n- **Kvitto** — läst från ett foto av ett kvitto.\n- **Avisering** — byggd från en bankavisering din telefon fick.\n- **Banksynk** — hämtad från en bank du kopplat.\n- **Import** — inhämtad från en annan app.\n- **Schema** — skapad av en återkommande regel.\n\n## Var det syns\n\nÖppna en transaktion så står ursprunget i listan med detaljer. En post hämtad från en kopplad bank visar i stället namnet på den kopplingen där, med tidpunkten då den kom in. Ursprunget ändras aldrig efteråt: att redigera en bankpost, eller skanna in ett kvitto i den, lämnar det som det var.\n\n---\n\n> En post från en kopplad bank kommer in som utkast om inte **Spara banktransaktioner som utkast** är avstängt under **Inställningar › Transaktioner › Inkommande transaktioner**. Ett utkast är ditt att godta, redigera eller kasta, och det hålls utanför rapporterna tills du gör det."
       }
     },
     "accounts": {
@@ -963,8 +963,8 @@
     "budgets": {
       "setting": {
         "title": "Sätta en gräns",
-        "summary": "En kategori, ett belopp och hur ofta allt börjar om.",
-        "body": "En budget är en gräns för en kategori. Den har ett belopp, valutan för det beloppet och en period — vecka, månad, kvartal eller år.\n\n---\n\n## Vad en period betyder\n\nPerioden är ingen tidslängd du väljer en start för; den är en rytm. En månadsbudget börjar om den första varje månad, en veckobudget i början av varje vecka. Det som spenderades före skiftet stannar kvar hos perioden det hörde till.\n\n## Exakt en kategori\n\nEn gräns räknar kategorin den är satt på, och inget under den. En budget på Mat rymmer det som skrivits under Mat själv; kaffet under Kaffe behöver en egen budget.\n\n## Knyta en budget till ett konto\n\nEn budget kan begränsas till ett enda konto. Lämnas det tomt räknar den kategorin oavsett varifrån pengarna kom.\n\n> En gräns är ett mått, inte en regel. Inget blockeras när den passeras; siffran slår bara om och säger till."
+        "summary": "Ett namn, ett belopp, en kategori och hur ofta allt börjar om.",
+        "body": "En budget är en gräns med ett eget namn. Den har ett belopp, valutan för det beloppet, en kategori eller alla, och en period — vecka, månad, kvartal eller år.\n\n---\n\n## Vad en period betyder\n\nPerioden är ingen tidslängd du väljer en start för; den är en rytm. En månadsbudget börjar om den första varje månad, en veckobudget i början av varje vecka. Det som spenderades före skiftet stannar kvar hos perioden det hörde till.\n\n## En egen period\n\nSlå på **Egen period** för att i stället ge en budget en start och ett slut. Den upprepas inte; den gäller bara mellan de två datumen.\n\n## En kategori, eller alla\n\nEn gräns räknar kategorin den är satt på, och inget under den. En budget på Mat rymmer det som skrivits under Mat själv; kaffet under Kaffe behöver en egen budget. **Alla kategorier** räknar varje utgift på en gång.\n\n## Knyta en budget till ett konto\n\nEn budget kan begränsas till ett enda konto. Lämnas den på **Alla konton** räknar den kategorin oavsett varifrån pengarna kom.\n\n> En gräns är ett mått, inte en regel. Inget blockeras när den passeras; siffran slår bara om och säger till."
       },
       "counting": {
         "title": "Vad som räknas mot den",
@@ -993,7 +993,7 @@
       "recurring": {
         "title": "Återkommande betalningar",
         "summary": "Vad som skapas, när och vad som väntar på dig.",
-        "body": "Hyra, en prenumeration, en lön — pengar som rör sig enligt ett schema kan skrivas in en gång och upprepas.\n\n---\n\n## Vad en upprepning innehåller\n\nEn fullständig transaktion — belopp, konto, kategori, betalningsmottagare, anteckning — och en rytm: dagligen, veckovis, månadsvis eller årligen, från ett datum du väljer.\n\n## När den körs\n\nAppen kontrollerar vid varje start, och ett bakgrundsjobb körs medan den är stängd. Varje körning som har förfallit sedan den senaste kontrollen skapas, så att en telefon som har varit avstängd i en vecka hinner ikapp i stället för att förlora posterna.\n\n## Påminnelser\n\nVarje återkommande betalning du bokför manuellt har en egen påminnelse: som standard dagen före förfallodagen, kl. 12:00. I dess redigerare väljer du hur många dagar i förväg och vilken tid, eller stänger av påminnelsen. En betalning som bokförs automatiskt behöver ingen påminnelse och får ingen.\n\n## Att stoppa en\n\nEn upprepning kan pausas eller raderas, och ingen av dem berör de transaktioner den redan har skapat. De är vanliga rader nu.\n\n> Ingenting gissas. En upprepning skapar exakt det du skrev in i den, på det datum den förfaller, och justerar aldrig ett belopp på egen hand."
+        "body": "Hyra, en prenumeration, en lön — pengar som rör sig enligt ett schema kan skrivas in en gång och upprepas.\n\n---\n\n## Vad en upprepning innehåller\n\nEn fullständig transaktion — namn, belopp, valuta, konto, kategori — och en rytm: dagligen, veckovis, månadsvis eller årligen.\n\n## När den körs\n\nAppen kontrollerar vid varje start, och ett bakgrundsjobb körs medan den är stängd. Varje körning som har förfallit sedan den senaste kontrollen skapas, så att en telefon som har varit avstängd i en vecka hinner ikapp i stället för att förlora posterna.\n\n## Utkast eller inte\n\n**Skriv som utkast** avgör hur varje körning landar: som ett utkast som väntar på att du godkänner det, eller godkänd direkt.\n\n## Påminnelser\n\nVarje återkommande betalning som skrivs som utkast har en egen påminnelse: som standard dagen före förfallodagen, kl. 12:00. I dess redigerare väljer du hur många dagar i förväg och vilken tid, eller stänger av påminnelsen. En som skrivs som godkänd behöver ingen påminnelse och får ingen.\n\n## Att stoppa en\n\nEn upprepning kan raderas, och det berör inte de transaktioner den redan har skapat. De är vanliga rader nu.\n\n> Ingenting gissas. En upprepning skapar exakt det du skrev in i den, på det datum den förfaller, och justerar aldrig ett belopp på egen hand."
       },
       "widget": {
         "title": "Widgeen och kompositören",
@@ -1025,7 +1025,7 @@
       "appearance": {
         "title": "Så ställer du in utseendet",
         "summary": "Tema, accent, mättnad, yta och färger som förblir läsbara.",
-        "body": "Allt om utseendet finns under **Utseende**, och varje ändring syns i förhandsvisningen ovanför reglagen.\n\n---\n\n## Tema\n\nLjust, mörkt eller det telefonen gör. Alla tre är fullt utritade — mörkt är inget filter över ljust.\n\n## Accent\n\nFjorton färger, eller din egen nyans från hjulet. Accenten bestämmer knapparna, markeringarna och ytornas ton.\n\n## Mättnad och ytor\n\n- **Mättnad** — livlig, normal eller dämpad, för hur högljudda färgerna är.\n- **Ytor** — tonad följer accentnyansen, monokrom håller sig till svart och grått och lämnar färg bara där den betyder något: belopp och reglage.\n\n## Färgseende\n\nDeuteranopi, protanopi, tritanopi och akromatopsi byter var och en ut färgerna för inkomst, utgift och överföring mot en uppsättning som går att skilja åt. Akromatopsi tar bort färgen från ytorna helt.\n\n## Textstorlek\n\nFöljer storleken i Androids tillgänglighetsinställningar, eller ställs in här för sig.\n\n## Skärmarna du behåller\n\nAppen börjar med bara **Transaktioner**. Med en enda skärm finns ingen flikremsa, och skärmen heter helt enkelt Transaktioner. Under **Flikar** kan du lägga till kalendern, budgetar, rapporter och återkommande betalningar — upp till fem skärmar, i den ordning du drar dem. Transaktioner stannar alltid. Med två eller fler syns remsan och skärmen heter Översikt.\n\n> Rapporterna ordnas också här: **Rapportpaneler** bestämmer vilka av dem listen håller, och i vilken ordning."
+        "body": "Allt om utseendet finns under **Utseende**, och varje ändring syns i förhandsvisningen ovanför reglagen.\n\n---\n\n## Tema\n\nLjust, mörkt eller det telefonen gör. Alla tre är fullt utritade — mörkt är inget filter över ljust.\n\n## Accent\n\nFjorton färger, eller din egen nyans från hjulet. Accenten bestämmer knapparna, markeringarna och ytornas ton.\n\n## Mättnad och ytor\n\n- **Mättnad** — livlig, normal eller dämpad, för hur högljudda färgerna är.\n- **Ytor** — tonad följer accentnyansen, monokrom håller sig till svart och grått och lämnar färg bara där den betyder något: belopp och reglage.\n\n## Färgseende\n\nDeuteranopi, protanopi, tritanopi och akromatopsi färgar var och en om hela skärmen så att dess färger går att skilja åt. Akromatopsi gör den grå.\n\n## Textstorlek\n\nFöljer storleken i Androids tillgänglighetsinställningar, eller ställs in här för sig.\n\n## Skärmarna du behåller\n\nAppen börjar med bara **Transaktioner**. Med en enda skärm finns ingen flikremsa, och skärmen heter helt enkelt Transaktioner. Under **Flikar** kan du lägga till kalendern, budgetar, rapporter och återkommande betalningar — upp till fem skärmar, i den ordning du drar dem. Transaktioner stannar alltid. Med två eller fler syns remsan och skärmen heter Översikt.\n\n> Rapporterna ordnas också här: **Rapportpaneler** bestämmer vilka av dem listen håller, och i vilken ordning."
       },
       "sheets": {
         "title": "Ark och bekräftelser",
@@ -1066,14 +1066,12 @@
     "edit": "Redigera schema",
     "empty": "Inget återkommande ännu",
     "emptyHint": "Ett schema bokför transaktionen åt dig den dag den förfaller.",
-    "untitled": "Återkommande betalning",
-    "interval": "Var",
-    "autoPost": "Bokför automatiskt",
-    "autoPostHint": "Skriv transaktionen på förfallodagen utan att fråga.",
+    "untitled": "Transaktion",
+    "name": "Namn",
+    "asDraft": "Skriv som utkast",
     "reminder": "Påminnelse",
-    "skip": "Hoppa över nästa",
-    "runNow": "Kör de förfallna",
     "finished": "Avslutat",
+    "next": "Nästa: {{date}}",
     "frequencies": {
       "daily": "Dagligen",
       "weekly": "Veckovis",
@@ -1081,6 +1079,7 @@
       "yearly": "Årsvis"
     },
     "errors": {
+      "name": "Ange ett namn.",
       "account": "Välj kontot som betalar.",
       "amount": "Beloppet måste vara över noll."
     },
@@ -1154,12 +1153,11 @@
     "custom": "Anpassad",
     "clearAll": "Rensa alla aviseringar",
     "cleared": "Aviseringar rensade",
-    "autoDraft": "Från aviseringar — skapa utkast automatiskt",
+    "autoDraft": "Skapa utkast från aviseringar",
     "autoDraftHint": "En avisering från en länkad app blir ett utkast."
   },
   "cashFlow": {
     "title": "Kassaflöde",
-    "thisMonth": "Den här månaden",
     "incoming": "In",
     "outgoing": "Ut",
     "net": "Netto"

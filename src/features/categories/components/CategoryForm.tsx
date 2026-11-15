@@ -4,12 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
 import { ColorField } from '@/components/fields/ColorField';
-import { FormActions } from '@/components/rows/FormActions';
 import { Field } from '@/components/fields/Field';
 import { IconField } from '@/components/fields/IconField';
 import { Segmented } from '@/components/choice/Segmented';
 import { PickerField } from '@/components/fields/PickerField';
-import { View } from 'react-native';
 import { Section } from '@/components/rows/Section';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { newId } from '@/lib/id';
@@ -22,7 +20,6 @@ import {
   colorForName,
   isEntityColor,
 } from '@/features/appearance/domain/entity-colors';
-import { isSystemCategory } from '../domain/system';
 import type { CategoryValues } from '@/lib/db/repositories/categories';
 
 export interface CategoryFormState {
@@ -37,12 +34,9 @@ export interface CategoryFormState {
 
 interface Props {
   initial: CategoryFormState;
-  submitLabel: string;
   excludeId?: string;
   onSubmit: (values: CategoryValues) => Promise<void>;
-  onArchive?: () => Promise<void>;
-  onRestore?: () => Promise<void>;
-  onDelete?: () => void;
+  bindSubmit?: (run: () => void) => void;
 }
 
 const NO_PARENT = '__none__';
@@ -57,15 +51,11 @@ const lookOf = (
 
 export const CategoryForm = ({
   initial,
-  submitLabel,
   excludeId,
   onSubmit,
-  onArchive,
-  onRestore,
-  onDelete,
+  bindSubmit,
 }: Props) => {
   const { t } = useTranslation();
-  const system = isSystemCategory(excludeId);
   const [form, setForm] = useState<CategoryFormState>(initial);
   const [error, setError] = useState('');
 
@@ -99,6 +89,8 @@ export const CategoryForm = ({
     });
   };
 
+  bindSubmit?.(() => void submit());
+
   return (
     <Stack>
       <Segmented
@@ -125,14 +117,6 @@ export const CategoryForm = ({
             error={error}
           />
 
-          <Field
-            label={t('categories.description')}
-            value={form.description}
-            onChangeText={(value) =>
-              setForm((current) => ({ ...current, description: value }))
-            }
-          />
-
           <IconField
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}
@@ -144,8 +128,6 @@ export const CategoryForm = ({
               setForm((current) => ({ ...current, icon: value }))
             }
           />
-
-          <View className="border-t border-border" />
 
           <ColorField
             label={t('common.color')}
@@ -170,20 +152,6 @@ export const CategoryForm = ({
           />
         </Stack>
       </Section>
-
-      <FormActions
-        submitLabel={submitLabel}
-        onSubmit={() => void submit()}
-        archived={initial.archived}
-        archiveLabel={system ? undefined : t('categories.archive')}
-        restoreLabel={t('common.restore')}
-        deleteLabel={
-          system || !initial.archived ? undefined : t('common.delete')
-        }
-        onArchive={onArchive ? () => void onArchive() : undefined}
-        onRestore={onRestore ? () => void onRestore() : undefined}
-        onDelete={initial.archived ? onDelete : undefined}
-      />
     </Stack>
   );
 };

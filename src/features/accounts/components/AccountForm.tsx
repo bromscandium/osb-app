@@ -1,6 +1,7 @@
 import { useLiveQuery } from '@/lib/db/live';
 
 import { useCurrencyOptions } from '@/hooks/useLedgerOptions';
+import { CurrencyPickerField } from '@/features/rates/components/CurrencyPickerField';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
@@ -10,7 +11,6 @@ import { FormActions } from '@/components/rows/FormActions';
 import { Field } from '@/components/fields/Field';
 import { IconField } from '@/components/fields/IconField';
 import { GridPickerField } from '@/components/fields/GridPickerField';
-import { PickerField } from '@/components/fields/PickerField';
 import { typeLabel } from '@/features/accounts/domain/type-names';
 import { Section } from '@/components/rows/Section';
 import { ToggleRow } from '@/components/rows/ToggleRow';
@@ -208,11 +208,9 @@ export const AccountForm = ({
             fallbackIcon="Wallet"
           />
 
-          <PickerField
+          <CurrencyPickerField
             label={t('accounts.currency')}
             quiet
-            placeholder={t('accounts.currency')}
-            searchPlaceholder={t('common.search')}
             options={currencyOptions}
             value={currency}
             onChange={(value) => update('currency', value)}

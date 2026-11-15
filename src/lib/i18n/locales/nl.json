@@ -28,7 +28,6 @@
     "now": "Nu",
     "archive": "Archiveren",
     "notImplemented": "Nog niet gebouwd",
-    "selectAll": "Alles selecteren",
     "showAll": "Alles tonen",
     "clear": "Wissen"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Deel {{index}}",
     "splitRunning": "Lopend totaal",
     "splitRemaining": "Nog {{amount}} toe te wijzen",
+    "filterTransfersFrom": "Overgeboekt van",
     "filterTransfers": "Overgeboekt naar",
     "time": "Tijd",
     "tags": "Labels",
@@ -162,7 +162,7 @@
     "assistantButton": "Assistentknop bij een transactie",
     "assistantVoiceFirst": "Meteen luisteren",
     "assistantAutoSave": "Wijzigingen van de assistent zonder vragen opslaan",
-    "bankDraftFirst": "Van gekoppelde banken — als concept",
+    "bankDraftFirst": "Banktransacties als concept opslaan",
     "useAssistant": "Assistent gebruiken",
     "deleteChosen_one": "{{count}} transactie verwijderen?",
     "deleteChosen_other": "{{count}} transacties verwijderen?",
@@ -230,12 +230,12 @@
     "title": "Budgetten",
     "empty": "Nog geen budgetten",
     "emptyHint": "Stel een limiet in op een categorie om die hier te zien.",
-    "remaining": "Nog {{amount}}",
-    "overspent": "{{amount}} te veel",
     "new": "Nieuw budget",
     "edit": "Budget bewerken",
     "category": "Categorie",
     "amount": "Bedrag",
+    "name": "Naam",
+    "limit": "Bestedingslimiet",
     "periods": {
       "weekly": "Wekelijks",
       "monthly": "Maandelijks",
@@ -243,21 +243,23 @@
       "yearly": "Jaarlijks"
     },
     "errors": {
-      "category": "Kies een categorie om te budgetteren.",
+      "name": "Voer een naam in.",
       "amount": "Het bedrag moet boven nul liggen."
     },
     "account": "Rekening",
     "allAccounts": "Alle rekeningen",
+    "allCategories": "Alle categorieën",
     "daysLeft_one": "Nog {{count}} dag",
     "daysLeft_other": "Nog {{count}} dagen",
     "overTitle": "Budget overschreden",
     "nearTitle": "Budget bijna op",
     "overBody": "{{name}}: uitgaven boven de grens",
     "nearBody": "{{name}}: minder dan een tiende over",
-    "runsBetween": "Tussen twee datums",
-    "runsBetweenHint": "Het herhaalt niet — het leeft alleen die periode.",
+    "runsBetween": "Eigen periode",
     "startsOn": "Van",
-    "endsOn": "Tot"
+    "endsOn": "Tot",
+    "leftToSpend": "nog te besteden",
+    "overLimit": "boven de limiet"
   },
   "reports": {
     "title": "Rapporten",
@@ -294,7 +296,6 @@
     "account": "Rekening",
     "allAccounts": "Alle rekeningen",
     "grain": "Tonen per",
-    "grainHint": "Gekozen bij de periode. Aanpasbaar.",
     "spanMonth": "Maand",
     "spanQuarter": "Kwartaal",
     "spanYear": "Jaar",
@@ -329,7 +330,6 @@
     "newParent": "Nieuwe bovenliggende categorie",
     "other": "Overig",
     "otherHint": "Hier komt alles zonder categorie terecht. Ze kan niet worden verwijderd.",
-    "description": "Beschrijving",
     "topLevel": "Bovenste niveau",
     "inside": "In {{parent}}",
     "levelHint": "Voegt een categorie op niveau {{level}} toe",
@@ -753,7 +753,6 @@
     "title": "Agenda",
     "empty": "Niets op deze dag",
     "emptyHint": "Kies een andere dag, of voeg een boeking toe.",
-    "monthTotal": "Maandtotaal",
     "byTime": "Op tijd",
     "byCategory": "Op categorie"
   },
@@ -778,7 +777,8 @@
       "manual": "Handmatig",
       "daily": "Dagelijks",
       "launch": "Bij openen"
-    }
+    },
+    "frequent": "Meest gebruikt"
   },
   "errors": {
     "migrationFailed": "Databasemigratie mislukt"
@@ -832,7 +832,7 @@
       "background": {
         "title": "Synchroniseren op de achtergrond",
         "summary": "Gekoppelde banken worden gelezen terwijl de app dicht is.",
-        "body": "Een gekoppelde bank wacht niet tot jij de app opent. Een achtergrondtaak leest hem uit zichzelf, en de lijst met boekingen omlaag trekken doet hetzelfde op verzoek.\n\n---\n\n## Wanneer hij draait\n\nAndroid beslist. De app vraagt om hoogstens elke vijftien minuten gewekt te worden, en het systeem kiest vanaf daar het moment, dat ook veel later kan zijn. De taak is alleen geregistreerd zolang hij iets te doen heeft: een actieve koppeling, een automatische kopie, een terugkerende betaling die zichzelf boekt.\n\n## Wat één run doet\n\n1. Elke actieve koppeling wordt gevraagd wat er gebeurde sinds haar laatste geslaagde sync, hoogstens eenendertig dagen terug.\n2. Nieuwe regels worden als concept geschreven, tenzij **Van gekoppelde banken — als concept** uit staat in **Instellingen › Transacties › Binnenkomende transacties**.\n3. Een regel die de bank al stuurde wordt herkend aan zijn kenmerk en niet twee keer geschreven.\n\nEen net toegevoegde koppeling begint op dat moment; het verleden haalt ze niet binnen.\n\n## Als het mislukt\n\nEen bank die weigert, onbereikbaar is of om een pauze vraagt, wordt overgeslagen, en de andere koppelingen gaan door. Er wordt niets van geschreven, en haar laatste sync blijft waar hij was, zodat de volgende run hetzelfde stuk opnieuw vraagt en er tussendoor niets verloren gaat. De reden komt in het diagnoselogboek.\n\n> Dezelfde taak maakt automatische kopieën, boekt terugkerende betalingen en ververst koersen. Elk daarvan volgt zijn eigen instelling."
+        "body": "Een gekoppelde bank wacht niet tot jij de app opent. Een achtergrondtaak leest hem uit zichzelf, en de lijst met boekingen omlaag trekken doet hetzelfde op verzoek.\n\n---\n\n## Wanneer hij draait\n\nAndroid beslist. De app vraagt om hoogstens elke vijftien minuten gewekt te worden, en het systeem kiest vanaf daar het moment, dat ook veel later kan zijn. De taak is alleen geregistreerd zolang hij iets te doen heeft: een actieve koppeling, een automatische kopie, een terugkerende betaling die zichzelf boekt.\n\n## Wat één run doet\n\n1. Elke actieve koppeling wordt gevraagd wat er gebeurde sinds haar laatste geslaagde sync, hoogstens eenendertig dagen terug.\n2. Nieuwe regels worden als concept geschreven, tenzij **Banktransacties als concept opslaan** uit staat in **Instellingen › Transacties › Binnenkomende transacties**.\n3. Een regel die de bank al stuurde wordt herkend aan zijn kenmerk en niet twee keer geschreven.\n\nEen net toegevoegde koppeling begint op dat moment; het verleden haalt ze niet binnen.\n\n## Als het mislukt\n\nEen bank die weigert, onbereikbaar is of om een pauze vraagt, wordt overgeslagen, en de andere koppelingen gaan door. Er wordt niets van geschreven, en haar laatste sync blijft waar hij was, zodat de volgende run hetzelfde stuk opnieuw vraagt en er tussendoor niets verloren gaat. De reden komt in het diagnoselogboek.\n\n> Dezelfde taak maakt automatische kopieën, boekt terugkerende betalingen en ververst koersen. Elk daarvan volgt zijn eigen instelling."
       },
       "becomes": {
         "title": "Wat een melding wordt",
@@ -879,7 +879,7 @@
       "sources": {
         "title": "Waar een boeking vandaan kwam",
         "summary": "Elke transactie onthoudt wie haar schreef.",
-        "body": "Een boeking met de hand en een boeking van een bank verdienen niet hetzelfde vertrouwen, dus elke draagt haar herkomst.\n\n---\n\n## De herkomsten\n\n- **Met de hand** — je typte haar.\n- **Spraak** — ingesproken bij de widget of de assistent.\n- **Assistent** — de assistent stelde haar voor en jij nam haar aan.\n- **Bon** — gelezen van een foto van een bon.\n- **Melding** — gebouwd uit een bankmelding op je telefoon.\n- **Banksync** — opgehaald bij een gekoppelde bank.\n- **Import** — binnengehaald uit een andere app.\n- **Schema** — aangemaakt door een terugkerende regel.\n\n## Waar het staat\n\nOpen een boeking en de herkomst staat in de lijst met details. Een boeking van een gekoppelde bank toont daar in plaats daarvan de naam van die koppeling, met het moment waarop ze binnenkwam. De herkomst verandert daarna nooit: een bankboeking bewerken, of er een bon in scannen, laat haar zoals ze was.\n\n---\n\n> Een boeking van een gekoppelde bank komt binnen als concept, tenzij **Van gekoppelde banken — als concept** uit staat in **Instellingen › Transacties › Binnenkomende transacties**. Een concept is aan jou om aan te nemen, te bewerken of weg te gooien, en het blijft tot dan buiten de rapporten."
+        "body": "Een boeking met de hand en een boeking van een bank verdienen niet hetzelfde vertrouwen, dus elke draagt haar herkomst.\n\n---\n\n## De herkomsten\n\n- **Met de hand** — je typte haar.\n- **Spraak** — ingesproken bij de widget of de assistent.\n- **Assistent** — de assistent stelde haar voor en jij nam haar aan.\n- **Bon** — gelezen van een foto van een bon.\n- **Melding** — gebouwd uit een bankmelding op je telefoon.\n- **Banksync** — opgehaald bij een gekoppelde bank.\n- **Import** — binnengehaald uit een andere app.\n- **Schema** — aangemaakt door een terugkerende regel.\n\n## Waar het staat\n\nOpen een boeking en de herkomst staat in de lijst met details. Een boeking van een gekoppelde bank toont daar in plaats daarvan de naam van die koppeling, met het moment waarop ze binnenkwam. De herkomst verandert daarna nooit: een bankboeking bewerken, of er een bon in scannen, laat haar zoals ze was.\n\n---\n\n> Een boeking van een gekoppelde bank komt binnen als concept, tenzij **Banktransacties als concept opslaan** uit staat in **Instellingen › Transacties › Binnenkomende transacties**. Een concept is aan jou om aan te nemen, te bewerken of weg te gooien, en het blijft tot dan buiten de rapporten."
       }
     },
     "accounts": {
@@ -963,8 +963,8 @@
     "budgets": {
       "setting": {
         "title": "Een limiet instellen",
-        "summary": "Een categorie, een bedrag en hoe vaak alles opnieuw begint.",
-        "body": "Een budget is een limiet op één categorie. Het heeft een bedrag, de valuta van dat bedrag, en een periode — wekelijks, maandelijks, per kwartaal of jaarlijks.\n\n---\n\n## Wat een periode betekent\n\nDe periode is geen tijdsduur waarvan je een begin kiest; het is een ritme. Een maandbudget begint opnieuw op de eerste van elke maand, een weekbudget aan het begin van elke week. Wat voor de wissel werd uitgegeven, blijft bij de periode waar het bij hoorde.\n\n## Precies één categorie\n\nEen limiet telt de categorie waarop hij staat, en niets daaronder. Een budget op Eten bevat wat onder Eten zelf geschreven is; de koffie onder Koffie heeft een eigen budget nodig.\n\n## Een budget aan één rekening koppelen\n\nEen budget kan beperkt worden tot één rekening. Zonder die keuze telt het de categorie, waar het geld ook vandaan kwam.\n\n> Een limiet is een maat, geen regel. Er wordt niets geblokkeerd als hij overschreden is; het cijfer slaat gewoon om en zegt het je."
+        "summary": "Een naam, een bedrag, een categorie en hoe vaak alles opnieuw begint.",
+        "body": "Een budget is een limiet met een eigen naam. Het heeft een bedrag, de valuta van dat bedrag, een categorie of allemaal, en een periode — wekelijks, maandelijks, per kwartaal of jaarlijks.\n\n---\n\n## Wat een periode betekent\n\nDe periode is geen tijdsduur waarvan je een begin kiest; het is een ritme. Een maandbudget begint opnieuw op de eerste van elke maand, een weekbudget aan het begin van elke week. Wat voor de wissel werd uitgegeven, blijft bij de periode waar het bij hoorde.\n\n## Een eigen periode\n\nZet **Eigen periode** aan om een budget in plaats daarvan een begin en een einde te geven. Het herhaalt zich niet; het bestaat alleen tussen die twee data.\n\n## Eén categorie, of allemaal\n\nEen limiet telt de categorie waarop hij staat, en niets daaronder. Een budget op Eten bevat wat onder Eten zelf geschreven is; de koffie onder Koffie heeft een eigen budget nodig. **Alle categorieën** telt alle uitgaven tegelijk.\n\n## Een budget aan één rekening koppelen\n\nEen budget kan beperkt worden tot één rekening. Op **Alle rekeningen** gelaten, telt het de categorie, waar het geld ook vandaan kwam.\n\n> Een limiet is een maat, geen regel. Er wordt niets geblokkeerd als hij overschreden is; het cijfer slaat gewoon om en zegt het je."
       },
       "counting": {
         "title": "Wat ertegen meetelt",
@@ -993,7 +993,7 @@
       "recurring": {
         "title": "Terugkerende betalingen",
         "summary": "Wat er wordt aangemaakt, wanneer, en wat op je wacht.",
-        "body": "Huur, een abonnement, een salaris — geld dat volgens een vast schema beweegt kan eenmalig worden ingevoerd en zich herhalen.\n\n---\n\n## Wat een herhaling bevat\n\nEen volledige transactie — bedrag, rekening, categorie, begunstigde, notitie — en een ritme: dagelijks, wekelijks, maandelijks of jaarlijks, vanaf een datum naar keuze.\n\n## Wanneer het wordt uitgevoerd\n\nDe app controleert bij elke start, en een achtergrondtaak controleert terwijl de app gesloten is. Elke uitvoering die sinds de laatste controle is verschuldigd wordt aangemaakt, zodat een telefoongesprek dat een week uit stond de invoer inhaalt in plaats van deze te verliezen.\n\n## Herinneringen\n\nElke terugkerende betaling die je handmatig plaatst heeft een eigen herinnering: standaard een dag voor de vervaldatum, om 12:00. In de editor kies je hoeveel dagen van tevoren en hoe laat, of zet je de herinnering uit. Een betaling die automatisch wordt geplaatst heeft geen herinnering nodig en krijgt er ook geen.\n\n## Een herhaling stoppen\n\nEen herhaling kan worden gepauzeerd of verwijderd, en geen van beide heeft invloed op de transacties die al zijn aangemaakt. Dat zijn inmiddels gewone regels.\n\n> Er wordt niets gegokt. Een herhaling maakt precies aan wat je hebt ingevoerd, op de vervaldag, en past nooit zelfstandig een bedrag aan."
+        "body": "Huur, een abonnement, een salaris — geld dat volgens een vast schema beweegt kan eenmalig worden ingevoerd en zich herhalen.\n\n---\n\n## Wat een herhaling bevat\n\nEen volledige transactie — naam, bedrag, valuta, rekening, categorie — en een ritme: dagelijks, wekelijks, maandelijks of jaarlijks.\n\n## Wanneer het wordt uitgevoerd\n\nDe app controleert bij elke start, en een achtergrondtaak controleert terwijl de app gesloten is. Elke uitvoering die sinds de laatste controle is verschuldigd wordt aangemaakt, zodat een telefoongesprek dat een week uit stond de invoer inhaalt in plaats van deze te verliezen.\n\n## Concept of niet\n\n**Als concept vastleggen** bepaalt hoe elke uitvoering binnenkomt: als concept dat wacht tot je het accepteert, of meteen geaccepteerd.\n\n## Herinneringen\n\nElke terugkerende betaling die als concept wordt vastgelegd heeft een eigen herinnering: standaard een dag voor de vervaldatum, om 12:00. In de editor kies je hoeveel dagen van tevoren en hoe laat, of zet je de herinnering uit. Een betaling die als geaccepteerd wordt vastgelegd heeft geen herinnering nodig en krijgt er ook geen.\n\n## Een herhaling stoppen\n\nEen herhaling kan worden verwijderd, en dat heeft geen invloed op de transacties die al zijn aangemaakt. Dat zijn inmiddels gewone regels.\n\n> Er wordt niets gegokt. Een herhaling maakt precies aan wat je hebt ingevoerd, op de vervaldag, en past nooit zelfstandig een bedrag aan."
       },
       "widget": {
         "title": "De widget en de invoer",
@@ -1025,7 +1025,7 @@
       "appearance": {
         "title": "Het uiterlijk instellen",
         "summary": "Thema, accent, verzadiging, ondergrond en kleuren die leesbaar blijven.",
-        "body": "Alles aan het uiterlijk staat onder **Weergave**, en elke wijziging is te zien in het voorbeeld boven de bediening.\n\n---\n\n## Thema\n\nLicht, donker, of wat de telefoon doet. Alle drie zijn volledig getekend — donker is geen filter over licht.\n\n## Accent\n\nVeertien kleuren, of je eigen tint van het wiel. Het accent bepaalt de knoppen, de markeringen en de tint van de vlakken.\n\n## Verzadiging en vlakken\n\n- **Verzadiging** — levendig, normaal of gedempt, voor hoe luid de kleuren zijn.\n- **Vlakken** — getint volgt de accenttint, monochroom houdt zwart en grijs aan en laat kleur alleen waar die iets betekent: bij bedragen en bediening.\n\n## Kleurwaarneming\n\nDeuteranopie, protanopie, tritanopie en achromatopsie vervangen elk de kleuren voor inkomen, uitgaven en overboekingen door een set die onderscheidbaar blijft. Achromatopsie haalt de kleur helemaal uit de vlakken.\n\n## Tekstgrootte\n\nVolgt de grootte uit de toegankelijkheidsinstellingen van Android, of wordt hier los ingesteld.\n\n## De schermen die je houdt\n\nDe app begint met alleen **Boekingen**. Met één scherm is er geen strook tabbladen, en het scherm heet gewoon Boekingen. Onder **Tabbladen** voeg je de kalender, budgetten, rapporten en terugkerende betalingen toe — tot vijf schermen, in de volgorde waarin je ze sleept. Boekingen blijft altijd. Vanaf twee verschijnt de strook en heet het scherm Overzicht.\n\n> Ook de rapporten worden hier geordend: **Rapportpanelen** bepaalt welke de balk bevat en in welke volgorde."
+        "body": "Alles aan het uiterlijk staat onder **Weergave**, en elke wijziging is te zien in het voorbeeld boven de bediening.\n\n---\n\n## Thema\n\nLicht, donker, of wat de telefoon doet. Alle drie zijn volledig getekend — donker is geen filter over licht.\n\n## Accent\n\nVeertien kleuren, of je eigen tint van het wiel. Het accent bepaalt de knoppen, de markeringen en de tint van de vlakken.\n\n## Verzadiging en vlakken\n\n- **Verzadiging** — levendig, normaal of gedempt, voor hoe luid de kleuren zijn.\n- **Vlakken** — getint volgt de accenttint, monochroom houdt zwart en grijs aan en laat kleur alleen waar die iets betekent: bij bedragen en bediening.\n\n## Kleurwaarneming\n\nDeuteranopie, protanopie, tritanopie en achromatopsie kleuren elk het hele scherm opnieuw in, zodat de kleuren onderscheidbaar blijven. Achromatopsie maakt het grijs.\n\n## Tekstgrootte\n\nVolgt de grootte uit de toegankelijkheidsinstellingen van Android, of wordt hier los ingesteld.\n\n## De schermen die je houdt\n\nDe app begint met alleen **Boekingen**. Met één scherm is er geen strook tabbladen, en het scherm heet gewoon Boekingen. Onder **Tabbladen** voeg je de kalender, budgetten, rapporten en terugkerende betalingen toe — tot vijf schermen, in de volgorde waarin je ze sleept. Boekingen blijft altijd. Vanaf twee verschijnt de strook en heet het scherm Overzicht.\n\n> Ook de rapporten worden hier geordend: **Rapportpanelen** bepaalt welke de balk bevat en in welke volgorde."
       },
       "sheets": {
         "title": "Panelen en bevestigingen",
@@ -1066,14 +1066,12 @@
     "edit": "Schema bewerken",
     "empty": "Nog niets terugkerends",
     "emptyHint": "Een schema schrijft de boeking voor je op de dag dat die valt.",
-    "untitled": "Terugkerende betaling",
-    "interval": "Elke",
-    "autoPost": "Automatisch boeken",
-    "autoPostHint": "De boeking op de vervaldag schrijven zonder te vragen.",
+    "untitled": "Transactie",
+    "name": "Naam",
+    "asDraft": "Als concept vastleggen",
     "reminder": "Herinnering",
-    "skip": "Volgende overslaan",
-    "runNow": "Vervallen nu uitvoeren",
     "finished": "Afgelopen",
+    "next": "Volgende: {{date}}",
     "frequencies": {
       "daily": "Dagelijks",
       "weekly": "Wekelijks",
@@ -1081,6 +1079,7 @@
       "yearly": "Jaarlijks"
     },
     "errors": {
+      "name": "Voer een naam in.",
       "account": "Kies de rekening waarvan wordt betaald.",
       "amount": "Het bedrag moet boven nul liggen."
     },
@@ -1154,12 +1153,11 @@
     "custom": "Aangepast",
     "clearAll": "Alle meldingen wissen",
     "cleared": "Meldingen gewist",
-    "autoDraft": "Uit meldingen — concepten zelf maken",
+    "autoDraft": "Concepten maken van meldingen",
     "autoDraftHint": "Een melding van een gekoppelde app wordt een concept."
   },
   "cashFlow": {
     "title": "Kasstroom",
-    "thisMonth": "Deze maand",
     "incoming": "Binnen",
     "outgoing": "Uit",
     "net": "Netto"

@@ -169,6 +169,20 @@
       "when": 1793899772856,
       "tag": "0023_sad_inertia",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1794708939676,
+      "tag": "0024_abnormal_excalibur",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1794710171431,
+      "tag": "0025_clumsy_rawhide_kid",
+      "breakpoints": true
     }
   ]
 }

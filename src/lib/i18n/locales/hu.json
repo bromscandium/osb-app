@@ -28,7 +28,6 @@
     "now": "Most",
     "archive": "Archiválás",
     "notImplemented": "Még nincs kész",
-    "selectAll": "Összes kijelölése",
     "showAll": "Összes megjelenítése",
     "clear": "Törlés"
   },
@@ -111,6 +110,7 @@
     "splitPart": "{{index}}. rész",
     "splitRunning": "Futó összeg",
     "splitRemaining": "Még {{amount}} osztandó szét",
+    "filterTransfersFrom": "Átvezetve innen",
     "filterTransfers": "Átvezetve ide",
     "time": "Idő",
     "tags": "Címkék",
@@ -162,7 +162,7 @@
     "assistantButton": "Asszisztens gomb a tételen",
     "assistantVoiceFirst": "Azonnal hallgasson",
     "assistantAutoSave": "Az asszisztens változtatásainak mentése kérdés nélkül",
-    "bankDraftFirst": "Csatolt bankokból — piszkozatként",
+    "bankDraftFirst": "Banki tranzakciók mentése piszkozatként",
     "useAssistant": "Asszisztens használata",
     "deleteChosen_one": "Törli a(z) {{count}} tételt?",
     "deleteChosen_other": "Törli a(z) {{count}} tételt?",
@@ -230,12 +230,12 @@
     "title": "Keretek",
     "empty": "Még nincsenek keretek",
     "emptyHint": "Állíts be korlátot egy kategóriára, és itt látni fogod.",
-    "remaining": "Maradt {{amount}}",
-    "overspent": "{{amount}} túllépés",
     "new": "Új keret",
     "edit": "Keret szerkesztése",
     "category": "Kategória",
     "amount": "Összeg",
+    "name": "Név",
+    "limit": "Költési keret",
     "periods": {
       "weekly": "Heti",
       "monthly": "Havi",
@@ -243,21 +243,23 @@
       "yearly": "Éves"
     },
     "errors": {
-      "category": "Válassz kategóriát a kerethez.",
+      "name": "Adj meg egy nevet.",
       "amount": "Az összegnek nullánál nagyobbnak kell lennie."
     },
     "account": "Számla",
     "allAccounts": "Minden számla",
+    "allCategories": "Minden kategória",
     "daysLeft_one": "Még {{count}} nap",
     "daysLeft_other": "Még {{count}} nap",
     "overTitle": "A keret elfogyott",
     "nearTitle": "A keret majdnem elfogyott",
     "overBody": "{{name}}: a kiadás átlépte a keretet",
     "nearBody": "{{name}}: kevesebb mint a tizede maradt",
-    "runsBetween": "Két dátum között",
-    "runsBetweenHint": "Nem ismétlődik — csak arra a szakaszra él.",
+    "runsBetween": "Egyéni időszak",
     "startsOn": "Ettől",
-    "endsOn": "Eddig"
+    "endsOn": "Eddig",
+    "leftToSpend": "elkölthető még",
+    "overLimit": "kereten felül"
   },
   "reports": {
     "title": "Jelentések",
@@ -294,7 +296,6 @@
     "account": "Számla",
     "allAccounts": "Minden számla",
     "grain": "Bontás",
-    "grainHint": "Az időszakhoz igazítva. Módosítható.",
     "spanMonth": "Hónap",
     "spanQuarter": "Negyedév",
     "spanYear": "Év",
@@ -329,7 +330,6 @@
     "newParent": "Új szülőkategória",
     "other": "Egyéb",
     "otherHint": "Ide kerül minden, aminek nincs kategóriája. Nem törölhető.",
-    "description": "Leírás",
     "topLevel": "Legfelső szint",
     "inside": "Itt: {{parent}}",
     "levelHint": "{{level}}. szintű kategóriát vesz fel",
@@ -753,7 +753,6 @@
     "title": "Naptár",
     "empty": "Ezen a napon nincs semmi",
     "emptyHint": "Válassz másik napot, vagy vegyél fel egy tételt.",
-    "monthTotal": "Havi összesen",
     "byTime": "Idő szerint",
     "byCategory": "Kategória szerint"
   },
@@ -778,7 +777,8 @@
       "manual": "Kézi",
       "daily": "Napi",
       "launch": "Megnyitáskor"
-    }
+    },
+    "frequent": "Leggyakoribb"
   },
   "errors": {
     "migrationFailed": "Az adatbázis átalakítása nem sikerült"
@@ -832,7 +832,7 @@
       "background": {
         "title": "Szinkron a háttérben",
         "summary": "A csatlakoztatott bankokat akkor is olvassa, amikor az alkalmazás be van zárva.",
-        "body": "Egy csatlakoztatott bank nem vár arra, hogy megnyisd az alkalmazást. Egy háttérfeladat magától olvassa, és a tranzakciólista lehúzása kérésre ugyanezt teszi.\n\n---\n\n## Mikor fut\n\nAz Android dönt. Az alkalmazás legfeljebb tizenöt percenként kér ébresztést, és a rendszer onnan választja ki a pillanatot, ami jóval később is lehet. A feladat csak addig van regisztrálva, amíg van dolga: egy bekapcsolt kapcsolat, egy automatikus másolat, egy magától rögzülő ismétlődő fizetés.\n\n## Mit tesz egy futás\n\n1. Minden bekapcsolt kapcsolattól lekéri, mi történt az utolsó sikeres szinkron óta, legfeljebb harmincegy napra visszamenőleg.\n2. Az új sorok piszkozatként íródnak be, hacsak a **Csatolt bankokból — piszkozatként** nincs kikapcsolva a **Beállítások › Tranzakciók › Bejövő tranzakciók** alatt.\n3. Egy sort, amelyet a bank már elküldött, az azonosítója alapján felismer, és nem ír be kétszer.\n\nEgy most hozzáadott kapcsolat ettől a pillanattól indul; a múltat nem hozza be.\n\n## Ha nem sikerül\n\nEgy bank, amely elutasít, nem érhető el vagy szünetet kér, kimarad, a többi kapcsolat pedig folytatja. Belőle semmi sem íródik be, és az utolsó szinkronja ott marad, ahol volt, így a következő futás ugyanazt a szakaszt kéri le újra, és közben semmi sem vész el. Az ok a diagnosztikai naplóba kerül.\n\n> Ugyanez a feladat készíti az automatikus másolatokat, rögzíti az ismétlődő fizetéseket és frissíti az árfolyamokat. Mindegyik a saját beállítása szerint fut."
+        "body": "Egy csatlakoztatott bank nem vár arra, hogy megnyisd az alkalmazást. Egy háttérfeladat magától olvassa, és a tranzakciólista lehúzása kérésre ugyanezt teszi.\n\n---\n\n## Mikor fut\n\nAz Android dönt. Az alkalmazás legfeljebb tizenöt percenként kér ébresztést, és a rendszer onnan választja ki a pillanatot, ami jóval később is lehet. A feladat csak addig van regisztrálva, amíg van dolga: egy bekapcsolt kapcsolat, egy automatikus másolat, egy magától rögzülő ismétlődő fizetés.\n\n## Mit tesz egy futás\n\n1. Minden bekapcsolt kapcsolattól lekéri, mi történt az utolsó sikeres szinkron óta, legfeljebb harmincegy napra visszamenőleg.\n2. Az új sorok piszkozatként íródnak be, hacsak a **Banki tranzakciók mentése piszkozatként** nincs kikapcsolva a **Beállítások › Tranzakciók › Bejövő tranzakciók** alatt.\n3. Egy sort, amelyet a bank már elküldött, az azonosítója alapján felismer, és nem ír be kétszer.\n\nEgy most hozzáadott kapcsolat ettől a pillanattól indul; a múltat nem hozza be.\n\n## Ha nem sikerül\n\nEgy bank, amely elutasít, nem érhető el vagy szünetet kér, kimarad, a többi kapcsolat pedig folytatja. Belőle semmi sem íródik be, és az utolsó szinkronja ott marad, ahol volt, így a következő futás ugyanazt a szakaszt kéri le újra, és közben semmi sem vész el. Az ok a diagnosztikai naplóba kerül.\n\n> Ugyanez a feladat készíti az automatikus másolatokat, rögzíti az ismétlődő fizetéseket és frissíti az árfolyamokat. Mindegyik a saját beállítása szerint fut."
       },
       "becomes": {
         "title": "Mi lesz az értesítésből",
@@ -879,7 +879,7 @@
       "sources": {
         "title": "Honnan jött a tétel",
         "summary": "Minden tranzakció emlékszik arra, ki írta.",
-        "body": "A kézzel írt és a bank által készített bejegyzés nem érdemel ugyanannyi bizalmat, ezért mindegyik hordozza az eredetét.\n\n---\n\n## Az eredetek\n\n- **Kézzel** — te írtad be.\n- **Hang** — a widgetnek vagy az asszisztensnek diktáltad.\n- **Asszisztens** — az asszisztens javasolta, te elfogadtad.\n- **Nyugta** — egy nyugta fotójáról olvasta ki.\n- **Értesítés** — a telefonod által kapott banki értesítésből készült.\n- **Banki szinkron** — egy csatlakoztatott bankból jött.\n- **Importálás** — egy másik alkalmazásból hozták át.\n- **Ütemezés** — ismétlődő szabály hozta létre.\n\n## Hol látszik\n\nNyiss meg egy tranzakciót, és az eredet ott van a részletek listájában. A csatlakoztatott bankból jött bejegyzés ott inkább a kapcsolat nevét mutatja, azzal a pillanattal együtt, amikor megérkezett. Az eredet utána soha nem változik: egy banki bejegyzés szerkesztése vagy egy nyugta beolvasása bele változatlanul hagyja.\n\n---\n\n> A csatlakoztatott bankból jött bejegyzés piszkozatként érkezik, hacsak a **Csatolt bankokból — piszkozatként** nincs kikapcsolva a **Beállítások › Tranzakciók › Bejövő tranzakciók** alatt. A piszkozatot elfogadhatod, szerkesztheted vagy eldobhatod, és amíg ezt nem teszed, kimarad a jelentésekből."
+        "body": "A kézzel írt és a bank által készített bejegyzés nem érdemel ugyanannyi bizalmat, ezért mindegyik hordozza az eredetét.\n\n---\n\n## Az eredetek\n\n- **Kézzel** — te írtad be.\n- **Hang** — a widgetnek vagy az asszisztensnek diktáltad.\n- **Asszisztens** — az asszisztens javasolta, te elfogadtad.\n- **Nyugta** — egy nyugta fotójáról olvasta ki.\n- **Értesítés** — a telefonod által kapott banki értesítésből készült.\n- **Banki szinkron** — egy csatlakoztatott bankból jött.\n- **Importálás** — egy másik alkalmazásból hozták át.\n- **Ütemezés** — ismétlődő szabály hozta létre.\n\n## Hol látszik\n\nNyiss meg egy tranzakciót, és az eredet ott van a részletek listájában. A csatlakoztatott bankból jött bejegyzés ott inkább a kapcsolat nevét mutatja, azzal a pillanattal együtt, amikor megérkezett. Az eredet utána soha nem változik: egy banki bejegyzés szerkesztése vagy egy nyugta beolvasása bele változatlanul hagyja.\n\n---\n\n> A csatlakoztatott bankból jött bejegyzés piszkozatként érkezik, hacsak a **Banki tranzakciók mentése piszkozatként** nincs kikapcsolva a **Beállítások › Tranzakciók › Bejövő tranzakciók** alatt. A piszkozatot elfogadhatod, szerkesztheted vagy eldobhatod, és amíg ezt nem teszed, kimarad a jelentésekből."
       }
     },
     "accounts": {
@@ -963,8 +963,8 @@
     "budgets": {
       "setting": {
         "title": "Keret beállítása",
-        "summary": "Egy kategória, egy összeg, és hogy milyen gyakran indul újra minden.",
-        "body": "A keret egy kategória korlátja. Van összege, pénzneme, amelyben az összeg értendő, és időszaka — heti, havi, negyedéves vagy éves.\n\n---\n\n## Mit jelent az időszak\n\nAz időszak nem olyan időtartam, amelynek kezdetét te választod; ritmus. A havi keret minden hónap elsején újraindul, a heti minden hét elején. Ami a fordulat előtt elment, az ahhoz az időszakhoz tartozik, amelyben volt.\n\n## Pontosan egy kategória\n\nA korlát azt a kategóriát számolja, amelyre beállítottad, és semmit alatta. Egy Étel keret azt tartja, amit közvetlenül az Étel alá írtak; a Kávé alá írt kávéhoz saját keret kell.\n\n## Keret egy számlához kötve\n\nEgy keret egyetlen számlára korlátozható. Ha nincs beállítva, a kategóriát számolja, bárhonnan jött is a pénz.\n\n> A korlát mérce, nem szabály. Túllépéskor semmi sem tiltódik le; a szám egyszerűen átfordul és szól."
+        "summary": "Egy név, egy összeg, egy kategória, és hogy milyen gyakran indul újra minden.",
+        "body": "A keret saját névvel bíró korlát. Van összege, pénzneme, amelyben az összeg értendő, kategóriája vagy az összes kategória, és időszaka — heti, havi, negyedéves vagy éves.\n\n---\n\n## Mit jelent az időszak\n\nAz időszak nem olyan időtartam, amelynek kezdetét te választod; ritmus. A havi keret minden hónap elsején újraindul, a heti minden hét elején. Ami a fordulat előtt elment, az ahhoz az időszakhoz tartozik, amelyben volt.\n\n## Egyéni időszak\n\nKapcsold be az **Egyéni időszak** lehetőséget, és a keret helyette kezdő- és záródátumot kap. Nem ismétlődik; csak a két dátum között él.\n\n## Egy kategória vagy mind\n\nA korlát azt a kategóriát számolja, amelyre beállítottad, és semmit alatta. Egy Étel keret azt tartja, amit közvetlenül az Étel alá írtak; a Kávé alá írt kávéhoz saját keret kell. A **Minden kategória** az összes kiadást egyszerre számolja.\n\n## Keret egy számlához kötve\n\nEgy keret egyetlen számlára korlátozható. Ha **Minden számla** marad, a kategóriát számolja, bárhonnan jött is a pénz.\n\n> A korlát mérce, nem szabály. Túllépéskor semmi sem tiltódik le; a szám egyszerűen átfordul és szól."
       },
       "counting": {
         "title": "Mi számít bele",
@@ -993,7 +993,7 @@
       "recurring": {
         "title": "Ismétlődő kifizetések",
         "summary": "Mi jön létre, mikor, és mi várja Önt.",
-        "body": "Lakbér, előfizetés, fizetés – az ütemezés szerint mozgó pénz egyszer beírható és ismétlődhet.\n\n---\n\n## Mit tartalmaz egy ismétlődés\n\nEgy teljes tranzakciót – összeg, számla, kategória, kedvezményezett, megjegyzés – és egy ritmust: napi, heti, havi vagy éves, az Ön által választott dátumtól kezdve.\n\n## Mikor fut le\n\nAz alkalmazás minden indításkor ellenőrzi, a háttérfolyamat pedig bezárt állapotban is. Minden olyan futás, amely az utolsó ellenőrzés óta esedékessé vált, létrejön, így az egy hétig kikapcsolt telefon pótolja a lemaradást ahelyett, hogy elveszítené a tételeket.\n\n## Emlékeztetők\n\nMinden kézzel rögzített ismétlődő fizetésnek saját emlékeztetője van: alapból egy nappal az esedékesség előtt, 12:00-kor. A szerkesztőjében megadhatja, hány nappal előtte és hánykor, vagy kikapcsolhatja az emlékeztetőt. Az automatikusan rögzülő fizetésnek nincs szüksége emlékeztetőre, és nem is kap.\n\n## Leállítás\n\nAz ismétlődés szüneteltethető vagy törölhető, és egyik sem érinti a már létrehozott tranzakciókat. Azok most már sima sorok.\n\n> Semmi sincs kitalálva. Az ismétlődés pontosan azt hozza létre, amit beleírt, az esedékesség napján, és soha nem módosít önállóan egy összeget."
+        "body": "Lakbér, előfizetés, fizetés – az ütemezés szerint mozgó pénz egyszer beírható és ismétlődhet.\n\n---\n\n## Mit tartalmaz egy ismétlődés\n\nEgy teljes tranzakciót – név, összeg, pénznem, számla, kategória – és egy ritmust: napi, heti, havi vagy éves.\n\n## Mikor fut le\n\nAz alkalmazás minden indításkor ellenőrzi, a háttérfolyamat pedig bezárt állapotban is. Minden olyan futás, amely az utolsó ellenőrzés óta esedékessé vált, létrejön, így az egy hétig kikapcsolt telefon pótolja a lemaradást ahelyett, hogy elveszítené a tételeket.\n\n## Piszkozat vagy sem\n\nA **Piszkozatként rögzítés** dönti el, hogyan érkezik minden futás: piszkozatként, amely arra vár, hogy elfogadja, vagy rögtön elfogadva.\n\n## Emlékeztetők\n\nMinden olyan ismétlődő fizetésnek, amely piszkozatként rögzül, saját emlékeztetője van: alapból egy nappal az esedékesség előtt, 12:00-kor. A szerkesztőjében megadhatja, hány nappal előtte és hánykor, vagy kikapcsolhatja az emlékeztetőt. Az elfogadottként rögzülő fizetésnek nincs szüksége emlékeztetőre, és nem is kap.\n\n## Leállítás\n\nAz ismétlődés törölhető, és ez nem érinti a már létrehozott tranzakciókat. Azok most már sima sorok.\n\n> Semmi sincs kitalálva. Az ismétlődés pontosan azt hozza létre, amit beleírt, az esedékesség napján, és soha nem módosít önállóan egy összeget."
       },
       "widget": {
         "title": "A widget és a szerkesztő",
@@ -1025,7 +1025,7 @@
       "appearance": {
         "title": "Hogyan állítsd be a kinézetet",
         "summary": "Téma, kiemelés, telítettség, felület és színek, amelyek olvashatók maradnak.",
-        "body": "A kinézettel kapcsolatos minden a **Megjelenés** alatt van, és minden változás látszik a vezérlők feletti előnézeten.\n\n---\n\n## Téma\n\nVilágos, sötét, vagy amit a telefon csinál. Mindhárom teljesen meg van rajzolva — a sötét nem szűrő a világos fölött.\n\n## Kiemelőszín\n\nTizennégy szín, vagy saját árnyalat a színkörről. A kiemelőszín határozza meg a gombokat, a jelöléseket és a felületek tónusát.\n\n## Telítettség és felület\n\n- **Telítettség** — élénk, normál vagy tompa, attól függően, mennyire harsányak a színek.\n- **Felület** — a színezett a kiemelőszín árnyalatát követi, a monokróm feketét és szürkét tart, és csak ott hagy színt, ahol jelent valamit: az összegeknél és a vezérlőknél.\n\n## Színlátás\n\nA deuteranópia, protanópia, tritanópia és akromatópsia a bevétel, kiadás és átvezetés színeit olyan készletre cseréli, amely megkülönböztethető marad. Az akromatópsia a felületekről teljesen elveszi a színt.\n\n## Betűméret\n\nKöveti az Android kisegítő beállításaiban megadott méretet, vagy itt külön állítható.\n\n## A megtartott képernyők\n\nAz alkalmazás egyedül a **Tételek** képernyővel indul. Egyetlen képernyőnél nincs lapsáv, és a képernyő neve egyszerűen Tételek. A **Lapok** alatt hozzáadhatod a naptárt, a kereteket, a jelentéseket és az ismétlődő fizetéseket — legfeljebb öt képernyőt, abban a sorrendben, ahogy behúzod őket. A tranzakciók mindig maradnak. Kettő vagy több esetén megjelenik a sáv, és a képernyő neve Áttekintés lesz.\n\n> A jelentéseket is itt rendezed: a **Jelentéspanelek** dönti el, melyiket tartja a sín, és milyen sorrendben."
+        "body": "A kinézettel kapcsolatos minden a **Megjelenés** alatt van, és minden változás látszik a vezérlők feletti előnézeten.\n\n---\n\n## Téma\n\nVilágos, sötét, vagy amit a telefon csinál. Mindhárom teljesen meg van rajzolva — a sötét nem szűrő a világos fölött.\n\n## Kiemelőszín\n\nTizennégy szín, vagy saját árnyalat a színkörről. A kiemelőszín határozza meg a gombokat, a jelöléseket és a felületek tónusát.\n\n## Telítettség és felület\n\n- **Telítettség** — élénk, normál vagy tompa, attól függően, mennyire harsányak a színek.\n- **Felület** — a színezett a kiemelőszín árnyalatát követi, a monokróm feketét és szürkét tart, és csak ott hagy színt, ahol jelent valamit: az összegeknél és a vezérlőknél.\n\n## Színlátás\n\nA deuteranópia, protanópia, tritanópia és akromatópsia az egész képernyőt átszínezi, hogy a színei megkülönböztethetők maradjanak. Az akromatópsia szürkévé teszi.\n\n## Betűméret\n\nKöveti az Android kisegítő beállításaiban megadott méretet, vagy itt külön állítható.\n\n## A megtartott képernyők\n\nAz alkalmazás egyedül a **Tételek** képernyővel indul. Egyetlen képernyőnél nincs lapsáv, és a képernyő neve egyszerűen Tételek. A **Lapok** alatt hozzáadhatod a naptárt, a kereteket, a jelentéseket és az ismétlődő fizetéseket — legfeljebb öt képernyőt, abban a sorrendben, ahogy behúzod őket. A tranzakciók mindig maradnak. Kettő vagy több esetén megjelenik a sáv, és a képernyő neve Áttekintés lesz.\n\n> A jelentéseket is itt rendezed: a **Jelentéspanelek** dönti el, melyiket tartja a sín, és milyen sorrendben."
       },
       "sheets": {
         "title": "Lapok alulról és megerősítések",
@@ -1066,14 +1066,12 @@
     "edit": "Ütemezés szerkesztése",
     "empty": "Még nincs semmi ismétlődő",
     "emptyHint": "Az ütemezés helyetted rögzíti a tételt az esedékesség napján.",
-    "untitled": "Ismétlődő fizetés",
-    "interval": "Minden",
-    "autoPost": "Rögzítse automatikusan",
-    "autoPostHint": "Rögzítse a tételt az esedékesség napján, kérdés nélkül.",
+    "untitled": "Tranzakció",
+    "name": "Név",
+    "asDraft": "Piszkozatként rögzítés",
     "reminder": "Emlékeztető",
-    "skip": "Következő kihagyása",
-    "runNow": "Esedékesek futtatása",
     "finished": "Befejeződött",
+    "next": "Következő: {{date}}",
     "frequencies": {
       "daily": "Napi",
       "weekly": "Heti",
@@ -1081,6 +1079,7 @@
       "yearly": "Éves"
     },
     "errors": {
+      "name": "Adj meg egy nevet.",
       "account": "Válaszd ki, melyik számláról megy.",
       "amount": "Az összegnek nullánál nagyobbnak kell lennie."
     },
@@ -1154,12 +1153,11 @@
     "custom": "Egyéni",
     "clearAll": "Összes értesítés törlése",
     "cleared": "Értesítések törölve",
-    "autoDraft": "Értesítésekből — piszkozat magától",
+    "autoDraft": "Piszkozatok létrehozása értesítésekből",
     "autoDraftHint": "Egy összekapcsolt app értesítése piszkozat lesz."
   },
   "cashFlow": {
     "title": "Pénzáramlás",
-    "thisMonth": "Ebben a hónapban",
     "incoming": "Bejött",
     "outgoing": "Kiment",
     "net": "Egyenleg"

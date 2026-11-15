@@ -134,6 +134,14 @@ Tailwind numeric scale (4 px steps).
 | Focus    | Ring in `ring`                                                              |
 | Loading  | `ActivityIndicator` in `primary`; skeletons for lists once real data exists |
 
+## Form fields
+
+A field in a form names itself inside, never above. A text field is
+`quiet` (its label becomes the placeholder), a grid picker is `bare` with its
+label as the placeholder, a date field is `quiet short`. A label sits above a
+field only where the field can hold a value that does not say what it is and
+no placeholder could show — a toggle row keeps its own label.
+
 ---
 
 ## Motion

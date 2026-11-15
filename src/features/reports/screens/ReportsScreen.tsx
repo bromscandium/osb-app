@@ -91,6 +91,7 @@ const ReportsScreen = () => {
     tagged,
     budgetLines,
     flow,
+    moved,
     worth,
     fees,
   } = useReportData(range, grain, accountId);
@@ -178,6 +179,7 @@ const ReportsScreen = () => {
     flow: (
       <FlowPanel
         flow={flow}
+        moved={moved}
         width={chartWidth}
         baseCurrency={baseCurrency}
         locale={locale}
@@ -237,6 +239,7 @@ const ReportsScreen = () => {
           })}
           value={tab}
           onChange={setTab}
+          bottomInset={bottomSpace}
         />
 
         {loading ? (

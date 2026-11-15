@@ -47,6 +47,7 @@ export interface DetailRow {
   mark?: IconName;
   lead?: boolean;
   chips?: readonly DetailChip[];
+  paint?: readonly (string | null)[];
 }
 
 interface DetailSpec {

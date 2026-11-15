@@ -16,7 +16,6 @@ import type { RateTable } from '@/features/rates/domain/api';
 import { heldAmounts } from '@/lib/db/repositories/transactions';
 import {
   dueRuns,
-  followingRun,
   nextRunAfter,
   type Schedule,
 } from '@/features/recurring/domain/schedule';
@@ -150,6 +149,7 @@ const writeRuns = async (
     categoryId: template.categoryId,
     note: template.note,
     source: 'recurring' as const,
+    status: row.autoPost ? ('accepted' as const) : ('draft' as const),
     recurrenceId: row.id,
   }));
 
@@ -166,16 +166,6 @@ const moveNextRun = (id: string, next: Date | null): Promise<unknown> =>
     .set({ nextRunAt: next ? next.toISOString() : null })
     .where(eq(recurrences.id, id));
 
-const readRecurrence = async (id: string): Promise<RecurrenceRow | null> => {
-  const rows = await db
-    .select()
-    .from(recurrences)
-    .where(eq(recurrences.id, id))
-    .limit(1);
-
-  return rows[0] ?? null;
-};
-
 export const postDueRecurrences = (
   now = new Date(),
   table: RateTable | null = null,
@@ -187,8 +177,6 @@ export const postDueRecurrences = (
     let schedules = 0;
 
     for (const row of rows) {
-      if (!row.autoPost) continue;
-
       const runs = dueRuns(asSchedule(row), now);
       if (runs.length === 0) continue;
 
@@ -200,31 +188,6 @@ export const postDueRecurrences = (
     }
 
     return { posted, schedules };
-  });
-
-export const postNextRun = (
-  id: string,
-  now = new Date(),
-  table: RateTable | null = null,
-  baseCurrency = 'EUR',
-): Promise<number> =>
-  inOneCommit(async () => {
-    const row = await readRecurrence(id);
-    if (!row?.nextRunAt) return 0;
-
-    const run = new Date(row.nextRunAt);
-    await writeRuns(row, [run], now, { table, baseCurrency });
-    await moveNextRun(row.id, followingRun(asSchedule(row)));
-
-    return 1;
-  });
-
-export const skipNextRun = (id: string): Promise<void> =>
-  inOneCommit(async () => {
-    const row = await readRecurrence(id);
-    if (!row?.nextRunAt) return;
-
-    await moveNextRun(id, followingRun(asSchedule(row)));
   });
 
 export const defaultStart = (): string => todayIso();

@@ -14,7 +14,6 @@ import {
 import { EmptyState } from '@/components/states/EmptyState';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import {
-  duplicateTransaction,
   replaceSplitTransaction,
   splitGroupQuery,
   splitIntoGroup,
@@ -31,7 +30,13 @@ import {
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
 import { itemsForQuery } from '@/lib/db/repositories/items';
-import { heldRow } from '@/features/transactions/domain/held-row';
+import {
+  heldLines,
+  heldRow,
+  heldSiblings,
+  heldSummary,
+  heldTagIds,
+} from '@/features/transactions/domain/held-row';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
@@ -43,8 +48,6 @@ import type { ReceiptItem } from '@/features/ai/domain/receipt';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
-import { useSettled } from '@/hooks/useSettled';
-import { reasonFor } from '@/lib/errors';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
@@ -85,14 +88,11 @@ const stillLoading = (
   (groupId !== null && siblings === undefined);
 
 const useEditWaiting = (loading: boolean, held: readonly unknown[]) => {
-  const settled = useSettled();
   const { data: accountRows } = useLiveQuery(accountListQuery());
   const { data: categoryRows } = useLiveQuery(categoryListQuery());
 
   return (
-    loading ||
-    !settled ||
-    [...held, accountRows, categoryRows].some((one) => one == null)
+    loading || [...held, accountRows, categoryRows].some((one) => one == null)
   );
 };
 
@@ -107,6 +107,7 @@ const useEditedRows = (id: string) => {
     () => itemsForQuery([id]),
     ['transaction_items', 'items'],
     [id],
+    { seed: heldLines(id) },
   );
 
   const data = rows?.[0] ?? null;
@@ -116,7 +117,7 @@ const useEditedRows = (id: string) => {
     () => splitGroupQuery(groupId ?? ''),
     ['transactions'],
     [groupId],
-    { enabled: groupId !== null },
+    { enabled: groupId !== null, seed: heldSiblings(id) },
   );
 
   const loading = stillLoading([rows, lines], groupId, siblings);
@@ -177,10 +178,14 @@ const EditTransactionScreen = () => {
   );
   const context = useAssistantContext();
 
-  const [tagIds, setTagIds] = useState<string[] | null>(null);
+  const [tagIds, setTagIds] = useState<string[] | null>(
+    () => heldTagIds(id) ?? null,
+  );
   const { data: past } = useLiveData(
     () => transactionSummaryQuery(),
     ['transactions'],
+    [],
+    { seed: heldSummary() },
   );
 
   const { data, groupId, lines, held, loading } = useEditedRows(id);
@@ -223,25 +228,6 @@ const EditTransactionScreen = () => {
       title={t('transactions.edit')}
       action={
         <View className="flex-row items-center gap-2">
-          <IconButton
-            icon="Copy"
-            label={t('transactions.duplicate')}
-            tone={theme.mutedForeground}
-            onPress={() => {
-              void duplicateTransaction(
-                data.id,
-                t('transactions.duplicateMark'),
-              )
-                .then((copy) => {
-                  toast(t('transactions.duplicated'), 'success');
-                  router.replace(`/transaction/${copy}`);
-                })
-                .catch((failure: unknown) =>
-                  toast(reasonFor(failure) ?? String(failure), 'error'),
-                );
-            }}
-          />
-
           <IconButton
             icon="Check"
             label={t('common.save')}

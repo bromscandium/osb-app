@@ -28,7 +28,6 @@
     "now": "Agora",
     "archive": "Arquivar",
     "notImplemented": "Ainda por fazer",
-    "selectAll": "Selecionar tudo",
     "showAll": "Mostrar tudo",
     "clear": "Limpar"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Parte {{index}}",
     "splitRunning": "Total acumulado",
     "splitRemaining": "Faltam {{amount}} por atribuir",
+    "filterTransfersFrom": "Transferido de",
     "filterTransfers": "Transferido para",
     "time": "Hora",
     "tags": "Etiquetas",
@@ -162,7 +162,7 @@
     "assistantButton": "Botão do assistente na transação",
     "assistantVoiceFirst": "Começar a ouvir de imediato",
     "assistantAutoSave": "Guardar as alterações do assistente sem perguntar",
-    "bankDraftFirst": "De bancos ligados — como rascunhos",
+    "bankDraftFirst": "Guardar transações bancárias como rascunhos",
     "useAssistant": "Usar o assistente",
     "deleteChosen_one": "Apagar {{count}} transação?",
     "deleteChosen_many": "Apagar {{count}} transações?",
@@ -232,12 +232,12 @@
     "title": "Orçamentos",
     "empty": "Ainda não há orçamentos",
     "emptyHint": "Ponha um limite numa categoria para o ver aqui.",
-    "remaining": "Faltam {{amount}}",
-    "overspent": "{{amount}} a mais",
     "new": "Novo orçamento",
     "edit": "Editar orçamento",
     "category": "Categoria",
     "amount": "Valor",
+    "name": "Nome",
+    "limit": "Limite de gastos",
     "periods": {
       "weekly": "Semanal",
       "monthly": "Mensal",
@@ -245,11 +245,12 @@
       "yearly": "Anual"
     },
     "errors": {
-      "category": "Escolha uma categoria para orçamentar.",
+      "name": "Introduza um nome.",
       "amount": "O valor tem de ser maior que zero."
     },
     "account": "Conta",
     "allAccounts": "Todas as contas",
+    "allCategories": "Todas as categorias",
     "daysLeft_one": "Falta {{count}} dia",
     "daysLeft_many": "Faltam {{count}} dias",
     "daysLeft_other": "Faltam {{count}} dias",
@@ -257,10 +258,11 @@
     "nearTitle": "Orçamento quase esgotado",
     "overBody": "{{name}}: os gastos passaram do limite",
     "nearBody": "{{name}}: resta menos de um décimo",
-    "runsBetween": "Entre duas datas",
-    "runsBetweenHint": "Não se repete — vive apenas esse intervalo.",
+    "runsBetween": "Período personalizado",
     "startsOn": "De",
-    "endsOn": "Até"
+    "endsOn": "Até",
+    "leftToSpend": "disponível",
+    "overLimit": "acima do limite"
   },
   "reports": {
     "title": "Relatórios",
@@ -297,7 +299,6 @@
     "account": "Conta",
     "allAccounts": "Todas as contas",
     "grain": "Mostrar por",
-    "grainHint": "Escolhido para o período. Pode mudar.",
     "spanMonth": "Mês",
     "spanQuarter": "Trimestre",
     "spanYear": "Ano",
@@ -333,7 +334,6 @@
     "newParent": "Nova categoria superior",
     "other": "Outros",
     "otherHint": "É aqui que fica tudo o que não tem categoria. Não pode ser removida.",
-    "description": "Descrição",
     "topLevel": "Primeiro nível",
     "inside": "Em {{parent}}",
     "levelHint": "Adiciona uma categoria de nível {{level}}",
@@ -763,7 +763,6 @@
     "title": "Calendário",
     "empty": "Nada neste dia",
     "emptyHint": "Escolha outro dia, ou adicione um movimento.",
-    "monthTotal": "Total do mês",
     "byTime": "Por hora",
     "byCategory": "Por categoria"
   },
@@ -788,7 +787,8 @@
       "manual": "Manualmente",
       "daily": "Diariamente",
       "launch": "Ao abrir"
-    }
+    },
+    "frequent": "Mais usadas"
   },
   "errors": {
     "migrationFailed": "A migração da base de dados falhou"
@@ -842,7 +842,7 @@
       "background": {
         "title": "Sincronizar em segundo plano",
         "summary": "Os bancos ligados são lidos com a app fechada.",
-        "body": "Um banco ligado não espera que abra a app. Uma tarefa em segundo plano lê-o por conta própria, e puxar a lista de movimentos para baixo faz o mesmo quando quiser.\n\n---\n\n## Quando corre\n\nQuem decide é o Android. A app pede para ser acordada no máximo a cada quinze minutos, e a partir daí o sistema escolhe o momento, que pode ser bem mais tarde. A tarefa só está registada enquanto tem algo para fazer: uma ligação ativa, uma cópia automática, um pagamento recorrente que se regista sozinho.\n\n## O que faz cada execução\n\n1. A cada ligação ativa é pedido o que aconteceu desde a última sincronização bem-sucedida, até trinta e um dias para trás.\n2. As linhas novas são escritas como rascunhos, a menos que **De bancos ligados — como rascunhos** esteja desligado em **Definições › Transações › Transações recebidas**.\n3. Uma linha que o banco já enviou é reconhecida pelo seu identificador e não é escrita duas vezes.\n\nUma ligação acabada de adicionar começa nesse momento; não traz o passado.\n\n## Quando falha\n\nUm banco que recusa, que não responde ou que pede uma pausa é saltado, e as outras ligações continuam. Nada dele é escrito, e a sua última sincronização fica onde estava, por isso a próxima execução pede de novo o mesmo intervalo e nada se perde pelo meio. O motivo fica no registo de diagnóstico.\n\n> A mesma tarefa faz as cópias automáticas, regista os pagamentos recorrentes e atualiza as cotações. Cada uma dessas coisas segue a sua própria definição."
+        "body": "Um banco ligado não espera que abra a app. Uma tarefa em segundo plano lê-o por conta própria, e puxar a lista de movimentos para baixo faz o mesmo quando quiser.\n\n---\n\n## Quando corre\n\nQuem decide é o Android. A app pede para ser acordada no máximo a cada quinze minutos, e a partir daí o sistema escolhe o momento, que pode ser bem mais tarde. A tarefa só está registada enquanto tem algo para fazer: uma ligação ativa, uma cópia automática, um pagamento recorrente que se regista sozinho.\n\n## O que faz cada execução\n\n1. A cada ligação ativa é pedido o que aconteceu desde a última sincronização bem-sucedida, até trinta e um dias para trás.\n2. As linhas novas são escritas como rascunhos, a menos que **Guardar transações bancárias como rascunhos** esteja desligado em **Definições › Transações › Transações recebidas**.\n3. Uma linha que o banco já enviou é reconhecida pelo seu identificador e não é escrita duas vezes.\n\nUma ligação acabada de adicionar começa nesse momento; não traz o passado.\n\n## Quando falha\n\nUm banco que recusa, que não responde ou que pede uma pausa é saltado, e as outras ligações continuam. Nada dele é escrito, e a sua última sincronização fica onde estava, por isso a próxima execução pede de novo o mesmo intervalo e nada se perde pelo meio. O motivo fica no registo de diagnóstico.\n\n> A mesma tarefa faz as cópias automáticas, regista os pagamentos recorrentes e atualiza as cotações. Cada uma dessas coisas segue a sua própria definição."
       },
       "becomes": {
         "title": "O que uma notificação se torna",
@@ -889,7 +889,7 @@
       "sources": {
         "title": "De onde veio um lançamento",
         "summary": "Cada transação lembra-se de quem a escreveu.",
-        "body": "Um registo feito à mão e um registo feito por um banco não merecem a mesma confiança, por isso cada um guarda a sua origem.\n\n---\n\n## As origens\n\n- **À mão** — foi escrito por si.\n- **Voz** — ditado ao widget ou ao assistente.\n- **Assistente** — o assistente propôs e você aceitou.\n- **Recibo** — lido da fotografia de um recibo.\n- **Notificação** — construído a partir de uma notificação bancária que o telemóvel recebeu.\n- **Sincronização bancária** — trazido de um banco que ligou.\n- **Importação** — trazido de outra app.\n- **Agendamento** — criado por uma regra recorrente.\n\n## Onde aparece\n\nAbra um movimento e a origem está na lista de detalhes. Um registo trazido de um banco ligado mostra aí o nome dessa ligação, com o momento em que chegou. A origem nunca muda depois: editar um registo bancário, ou digitalizar um recibo para dentro dele, deixa-a como estava.\n\n---\n\n> Um registo de um banco ligado chega como rascunho, a menos que **De bancos ligados — como rascunhos** esteja desligado em **Definições › Transações › Transações recebidas**. Um rascunho é seu para aceitar, editar ou deitar fora, e fica fora dos relatórios até o fazer."
+        "body": "Um registo feito à mão e um registo feito por um banco não merecem a mesma confiança, por isso cada um guarda a sua origem.\n\n---\n\n## As origens\n\n- **À mão** — foi escrito por si.\n- **Voz** — ditado ao widget ou ao assistente.\n- **Assistente** — o assistente propôs e você aceitou.\n- **Recibo** — lido da fotografia de um recibo.\n- **Notificação** — construído a partir de uma notificação bancária que o telemóvel recebeu.\n- **Sincronização bancária** — trazido de um banco que ligou.\n- **Importação** — trazido de outra app.\n- **Agendamento** — criado por uma regra recorrente.\n\n## Onde aparece\n\nAbra um movimento e a origem está na lista de detalhes. Um registo trazido de um banco ligado mostra aí o nome dessa ligação, com o momento em que chegou. A origem nunca muda depois: editar um registo bancário, ou digitalizar um recibo para dentro dele, deixa-a como estava.\n\n---\n\n> Um registo de um banco ligado chega como rascunho, a menos que **Guardar transações bancárias como rascunhos** esteja desligado em **Definições › Transações › Transações recebidas**. Um rascunho é seu para aceitar, editar ou deitar fora, e fica fora dos relatórios até o fazer."
       }
     },
     "accounts": {
@@ -973,8 +973,8 @@
     "budgets": {
       "setting": {
         "title": "Definir um limite",
-        "summary": "Uma categoria, um valor e a frequência com que tudo recomeça.",
-        "body": "Um orçamento é um limite sobre uma categoria. Tem um valor, a moeda desse valor e um período: semanal, mensal, trimestral ou anual.\n\n---\n\n## O que significa um período\n\nO período não é um intervalo a que escolhe um início; é um ritmo. Um orçamento mensal recomeça no dia um de cada mês, um semanal no início de cada semana. O que foi gasto antes da viragem fica com o período a que pertencia.\n\n## Uma categoria, exatamente\n\nUm limite conta a categoria em que está definido, e nada abaixo dela. Um orçamento em Alimentação apanha o que foi escrito na própria Alimentação; o café escrito em Café precisa de um orçamento seu.\n\n## Ligar um orçamento a uma conta\n\nUm orçamento pode limitar-se a uma só conta. Sem isso, conta a categoria venha o dinheiro de onde vier.\n\n> Um limite é uma medida, não uma regra. Nada é bloqueado quando é ultrapassado; o valor simplesmente muda e avisa."
+        "summary": "Um nome, um valor, uma categoria e a frequência com que tudo recomeça.",
+        "body": "Um orçamento é um limite com nome próprio. Tem um valor, a moeda desse valor, uma categoria ou todas, e um período: semanal, mensal, trimestral ou anual.\n\n---\n\n## O que significa um período\n\nO período não é um intervalo a que escolhe um início; é um ritmo. Um orçamento mensal recomeça no dia um de cada mês, um semanal no início de cada semana. O que foi gasto antes da viragem fica com o período a que pertencia.\n\n## Um período personalizado\n\nAtive **Período personalizado** para dar antes ao orçamento um início e um fim. Não se repete; vive apenas entre essas duas datas.\n\n## Uma categoria, ou todas\n\nUm limite conta a categoria em que está definido, e nada abaixo dela. Um orçamento em Alimentação apanha o que foi escrito na própria Alimentação; o café escrito em Café precisa de um orçamento seu. **Todas as categorias** conta todas as despesas de uma vez.\n\n## Ligar um orçamento a uma conta\n\nUm orçamento pode limitar-se a uma só conta. Deixado em **Todas as contas**, conta a categoria venha o dinheiro de onde vier.\n\n> Um limite é uma medida, não uma regra. Nada é bloqueado quando é ultrapassado; o valor simplesmente muda e avisa."
       },
       "counting": {
         "title": "O que conta contra ele",
@@ -1003,7 +1003,7 @@
       "recurring": {
         "title": "Pagamentos recorrentes",
         "summary": "O que é criado, quando e o que o aguarda.",
-        "body": "Aluguel, uma assinatura, um salário — o dinheiro que se movimenta de forma programada pode ser registrado uma vez e se repetir.\n\n---\n\n## O que uma recorrência contém\n\nUma transação completa — valor, conta, categoria, beneficiário, observação — e uma frequência: diária, semanal, mensal ou anual, a partir de uma data escolhida.\n\n## Quando é executada\n\nO aplicativo verifica a cada inicialização, e um processo em segundo plano verifica enquanto ele está fechado. Cada execução que venceu desde a última verificação é criada, portanto, um telefone que ficou desligado por uma semana é atualizado em vez de perder os lançamentos.\n\n## Lembretes\n\nCada pagamento recorrente lançado manualmente tem o seu próprio lembrete: por padrão, um dia antes do vencimento, às 12:00. No editor dele você escolhe quantos dias antes e a que horas, ou desativa o lembrete. Um pagamento lançado automaticamente não precisa de lembrete e não recebe nenhum.\n\n## Como interromper\n\nUma recorrência pode ser pausada ou excluída, e nenhuma das ações afeta as transações que ela já criou. Agora elas são linhas comuns.\n\n> Nada é adivinhado. Uma recorrência cria exatamente o que você escreveu nela, na data de vencimento, e nunca ajusta um valor por conta própria."
+        "body": "Aluguel, uma assinatura, um salário — o dinheiro que se movimenta de forma programada pode ser registrado uma vez e se repetir.\n\n---\n\n## O que uma recorrência contém\n\nUma transação completa — nome, valor, moeda, conta, categoria — e uma frequência: diária, semanal, mensal ou anual.\n\n## Quando é executada\n\nO aplicativo verifica a cada inicialização, e um processo em segundo plano verifica enquanto ele está fechado. Cada execução que venceu desde a última verificação é criada, portanto, um telefone que ficou desligado por uma semana é atualizado em vez de perder os lançamentos.\n\n## Rascunho ou não\n\n**Registar como rascunho** decide como chega cada execução: como rascunho que espera que o aceite, ou já aceite.\n\n## Lembretes\n\nCada pagamento recorrente registado como rascunho tem o seu próprio lembrete: por padrão, um dia antes do vencimento, às 12:00. No editor dele você escolhe quantos dias antes e a que horas, ou desativa o lembrete. Um registado como aceite não precisa de lembrete e não recebe nenhum.\n\n## Como interromper\n\nUma recorrência pode ser excluída, e isso não afeta as transações que ela já criou. Agora elas são linhas comuns.\n\n> Nada é adivinhado. Uma recorrência cria exatamente o que você escreveu nela, na data de vencimento, e nunca ajusta um valor por conta própria."
       },
       "widget": {
         "title": "O widget e o criador",
@@ -1035,7 +1035,7 @@
       "appearance": {
         "title": "Como acertar o aspeto",
         "summary": "Tema, cor de destaque, saturação, superfície e cores que continuam legíveis.",
-        "body": "Tudo o que diz respeito ao visual está em **Aspeto**, e cada alteração vê-se na pré-visualização acima dos controlos.\n\n---\n\n## Tema\n\nClaro, escuro, ou o que o telemóvel estiver a fazer. Os três são desenhados de raiz: o escuro não é um filtro por cima do claro.\n\n## Destaque\n\nCatorze cores, ou o seu próprio tom tirado da roda. O destaque decide os botões, as marcas e o tom das superfícies.\n\n## Saturação e superfície\n\n- **Saturação** — viva, normal ou suave, conforme a força que quer nas cores.\n- **Superfície** — a tingida segue o tom do destaque; a monocromática fica em preto e cinzento e deixa a cor só onde ela significa algo: valores e controlos.\n\n## Visão das cores\n\nDeuteranopia, protanopia, tritanopia e acromatopsia substituem cada uma as cores de receita, despesa e transferência por um conjunto que continua distinguível. A acromatopsia retira a cor das superfícies por completo.\n\n## Tamanho do texto\n\nSegue o tamanho definido nas definições de acessibilidade do Android, ou é definido aqui à parte.\n\n## Os ecrãs que mantém\n\nA app começa só com **Movimentos**. Com um único ecrã não há faixa de separadores, e o ecrã chama-se simplesmente Movimentos. Em **Separadores** pode juntar o calendário, os orçamentos, os relatórios e os pagamentos recorrentes: até cinco ecrãs, na ordem em que os arrastar. Movimentos fica sempre. Com dois ou mais, a faixa aparece e o ecrã chama-se Painel.\n\n> Os relatórios também se organizam aqui: **Painéis de relatórios** decide quais deles a barra lateral mostra, e por que ordem."
+        "body": "Tudo o que diz respeito ao visual está em **Aspeto**, e cada alteração vê-se na pré-visualização acima dos controlos.\n\n---\n\n## Tema\n\nClaro, escuro, ou o que o telemóvel estiver a fazer. Os três são desenhados de raiz: o escuro não é um filtro por cima do claro.\n\n## Destaque\n\nCatorze cores, ou o seu próprio tom tirado da roda. O destaque decide os botões, as marcas e o tom das superfícies.\n\n## Saturação e superfície\n\n- **Saturação** — viva, normal ou suave, conforme a força que quer nas cores.\n- **Superfície** — a tingida segue o tom do destaque; a monocromática fica em preto e cinzento e deixa a cor só onde ela significa algo: valores e controlos.\n\n## Visão das cores\n\nDeuteranopia, protanopia, tritanopia e acromatopsia recolorem cada uma o ecrã inteiro para que as suas cores continuem distinguíveis. A acromatopsia torna-o cinzento.\n\n## Tamanho do texto\n\nSegue o tamanho definido nas definições de acessibilidade do Android, ou é definido aqui à parte.\n\n## Os ecrãs que mantém\n\nA app começa só com **Movimentos**. Com um único ecrã não há faixa de separadores, e o ecrã chama-se simplesmente Movimentos. Em **Separadores** pode juntar o calendário, os orçamentos, os relatórios e os pagamentos recorrentes: até cinco ecrãs, na ordem em que os arrastar. Movimentos fica sempre. Com dois ou mais, a faixa aparece e o ecrã chama-se Painel.\n\n> Os relatórios também se organizam aqui: **Painéis de relatórios** decide quais deles a barra lateral mostra, e por que ordem."
       },
       "sheets": {
         "title": "Painéis e confirmações",
@@ -1077,14 +1077,12 @@
     "edit": "Editar agendamento",
     "empty": "Ainda não há nada recorrente",
     "emptyHint": "Um agendamento escreve o movimento por si no dia devido.",
-    "untitled": "Pagamento recorrente",
-    "interval": "A cada",
-    "autoPost": "Registar automaticamente",
-    "autoPostHint": "Escrever o movimento no dia devido sem perguntar.",
+    "untitled": "Transação",
+    "name": "Nome",
+    "asDraft": "Registar como rascunho",
     "reminder": "Lembrete",
-    "skip": "Saltar o próximo",
-    "runNow": "Executar os que estão devidos",
     "finished": "Terminado",
+    "next": "Próximo: {{date}}",
     "frequencies": {
       "daily": "Diário",
       "weekly": "Semanal",
@@ -1092,6 +1090,7 @@
       "yearly": "Anual"
     },
     "errors": {
+      "name": "Introduza um nome.",
       "account": "Escolha a conta de onde é pago.",
       "amount": "O valor tem de ser maior que zero."
     },
@@ -1167,12 +1166,11 @@
     "custom": "Personalizado",
     "clearAll": "Limpar todas as notificações",
     "cleared": "Notificações limpas",
-    "autoDraft": "De notificações — criar rascunhos sozinho",
+    "autoDraft": "Criar rascunhos a partir de notificações",
     "autoDraftHint": "Um aviso de uma app ligada torna-se um rascunho."
   },
   "cashFlow": {
     "title": "Fluxo de caixa",
-    "thisMonth": "Este mês",
     "incoming": "Entrou",
     "outgoing": "Saiu",
     "net": "Líquido"

@@ -20,8 +20,8 @@ import { useTabsStore } from '@/store/tabs';
 
 const ISLAND_LIFT = 34;
 const GONE = 180;
-const CELL_BASE = 96;
-const LABEL_SIZE = 10;
+const CELL_BASE = 84;
+const LABEL_SIZE = 11;
 const SETTLE_MS = 320;
 const SWIPE = 48;
 const SHADE = 120;
@@ -206,7 +206,11 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
                         variant="caption"
                         numberOfLines={1}
                         className="text-center"
-                        style={{ color, fontSize: LABEL_SIZE * textScale }}
+                        style={{
+                          color,
+                          fontSize: LABEL_SIZE * textScale,
+                          fontWeight: '600',
+                        }}
                       >
                         {t(entry.labelKey)}
                       </Text>

@@ -8,8 +8,7 @@ import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Confirm } from '@/components/overlays/Confirm';
 import { Button } from '@/components/ui/Button';
-import { IconButton } from '@/components/ui/IconButton';
-import { useTheme } from '@/lib/theme';
+import { ArchiveActions } from '@/components/actions/ArchiveActions';
 import { EmptyState } from '@/components/states/EmptyState';
 import { AccountForm } from '@/features/accounts/components/AccountForm';
 import { CorrectionOverlay } from '@/features/accounts/components/CorrectionOverlay';
@@ -30,50 +29,6 @@ const openingOf = (standing: Standing): number => standing?.openingBalance ?? 0;
 
 const movementOf = (standing: Standing): number =>
   (standing?.movement ?? 0) + (standing?.counterMovement ?? 0);
-
-interface ActionsProps {
-  archived: boolean;
-  onSave: () => void;
-  onArchive: () => void;
-  onRemove: () => void;
-}
-
-const EditActions = ({
-  archived,
-  onSave,
-  onArchive,
-  onRemove,
-}: ActionsProps) => {
-  const { t } = useTranslation();
-  const theme = useTheme();
-
-  return (
-    <View className="flex-row items-center gap-1">
-      <IconButton
-        icon="Check"
-        label={t('common.save')}
-        tone={theme.primary}
-        onPress={onSave}
-      />
-
-      <IconButton
-        icon={archived ? 'ArchiveRestore' : 'Archive'}
-        label={archived ? t('common.restore') : t('accounts.archive')}
-        tone={theme.mutedForeground}
-        onPress={onArchive}
-      />
-
-      {archived ? (
-        <IconButton
-          icon="Trash2"
-          label={t('common.delete')}
-          tone={theme.destructive}
-          onPress={onRemove}
-        />
-      ) : null}
-    </View>
-  );
-};
 
 const EditAccountScreen = () => {
   const { t } = useTranslation();
@@ -123,7 +78,8 @@ const EditAccountScreen = () => {
       back
       title={t('accounts.edit')}
       action={
-        <EditActions
+        <ArchiveActions
+          archiveLabel={t('accounts.archive')}
           archived={archived}
           onSave={() => save.current?.()}
           onArchive={() => {

@@ -12,6 +12,7 @@ export interface TransactionFilter {
   statuses: TransactionStatus[];
   accountIds: string[];
   categoryIds: string[];
+  sourceAccountIds: string[];
   counterAccountIds: string[];
   tagIds: string[];
   period: DatePeriod;
@@ -28,6 +29,7 @@ export const emptyFilter = (): TransactionFilter => ({
   statuses: [],
   accountIds: [],
   categoryIds: [],
+  sourceAccountIds: [],
   counterAccountIds: [],
   tagIds: [],
   period: 'all',
@@ -127,6 +129,15 @@ const matchesTags = (row: SearchableRow, filter: TransactionFilter): boolean =>
   row.tagIds === undefined ||
   row.tagIds.some((id) => filter.tagIds.includes(id));
 
+const matchesTransfers = (
+  row: SearchableRow,
+  filter: TransactionFilter,
+): boolean =>
+  includesAny(filter.counterAccountIds, row.counterAccountId) &&
+  (filter.sourceAccountIds.length === 0 ||
+    (row.type === 'transfer' &&
+      filter.sourceAccountIds.includes(row.accountId)));
+
 const matchesFacets = (
   row: SearchableRow,
   filter: TransactionFilter,
@@ -136,8 +147,7 @@ const matchesFacets = (
   if (!matchesStatus(row, filter)) return false;
   if (!includesAny(filter.accountIds, row.accountId)) return false;
   if (!includesAny(filter.categoryIds, row.categoryId)) return false;
-  if (!includesAny(filter.counterAccountIds, row.counterAccountId))
-    return false;
+  if (!matchesTransfers(row, filter)) return false;
 
   return matchesTags(row, filter);
 };
@@ -189,6 +199,7 @@ export const activeFilterCount = (filter: TransactionFilter): number =>
     filter.statuses.length > 0,
     filter.accountIds.length > 0,
     filter.categoryIds.length > 0,
+    filter.sourceAccountIds.length > 0,
     filter.counterAccountIds.length > 0,
     filter.tagIds.length > 0,
     filter.period !== 'all',

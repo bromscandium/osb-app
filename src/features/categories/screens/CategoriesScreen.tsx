@@ -88,7 +88,6 @@ const CategoriesScreen = () => {
                   <CategoryTreeRow
                     heading
                     name={categoryLabel(section.key, section.title, t)}
-                    subtitle={section.description}
                     icon={section.icon}
                     color={section.color}
                     onPress={() => router.push(`/category/${section.key}`)}
@@ -101,7 +100,6 @@ const CategoriesScreen = () => {
                       item.category.name,
                       t,
                     )}
-                    subtitle={item.category.description}
                     icon={item.category.icon}
                     color={item.category.color}
                     depth={item.depth - 1}

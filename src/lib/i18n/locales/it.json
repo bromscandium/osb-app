@@ -28,7 +28,6 @@
     "now": "Adesso",
     "archive": "Archivia",
     "notImplemented": "Non ancora realizzato",
-    "selectAll": "Seleziona tutto",
     "showAll": "Mostra tutto",
     "clear": "Cancella"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Parte {{index}}",
     "splitRunning": "Totale corrente",
     "splitRemaining": "Restano {{amount}} da assegnare",
+    "filterTransfersFrom": "Girato da",
     "filterTransfers": "Girato su",
     "time": "Ora",
     "tags": "Etichette",
@@ -162,7 +162,7 @@
     "assistantButton": "Pulsante dell’assistente nella transazione",
     "assistantVoiceFirst": "Ascolta subito",
     "assistantAutoSave": "Salva le modifiche dell’assistente senza chiedere",
-    "bankDraftFirst": "Dalle banche collegate — come bozze",
+    "bankDraftFirst": "Salva le transazioni bancarie come bozze",
     "useAssistant": "Usa l’assistente",
     "deleteChosen_one": "Eliminare {{count}} transazione?",
     "deleteChosen_many": "Eliminare {{count}} transazioni?",
@@ -232,12 +232,12 @@
     "title": "Budget",
     "empty": "Ancora nessun budget",
     "emptyHint": "Metti un limite a una categoria per vederlo qui.",
-    "remaining": "Restano {{amount}}",
-    "overspent": "{{amount}} oltre",
     "new": "Nuovo budget",
     "edit": "Modifica budget",
     "category": "Categoria",
     "amount": "Importo",
+    "name": "Nome",
+    "limit": "Limite di spesa",
     "periods": {
       "weekly": "Settimanale",
       "monthly": "Mensile",
@@ -245,11 +245,12 @@
       "yearly": "Annuale"
     },
     "errors": {
-      "category": "Scegli una categoria da mettere a budget.",
+      "name": "Inserisci un nome.",
       "amount": "L’importo deve essere maggiore di zero."
     },
     "account": "Conto",
     "allAccounts": "Tutti i conti",
+    "allCategories": "Tutte le categorie",
     "daysLeft_one": "Resta {{count}} giorno",
     "daysLeft_many": "Restano {{count}} giorni",
     "daysLeft_other": "Restano {{count}} giorni",
@@ -257,10 +258,11 @@
     "nearTitle": "Budget quasi finito",
     "overBody": "{{name}}: la spesa ha superato il limite",
     "nearBody": "{{name}}: resta meno di un decimo",
-    "runsBetween": "Tra due date",
-    "runsBetweenHint": "Non si ripete: vive solo quel tratto.",
+    "runsBetween": "Periodo personalizzato",
     "startsOn": "Da",
-    "endsOn": "A"
+    "endsOn": "A",
+    "leftToSpend": "ancora da spendere",
+    "overLimit": "oltre il limite"
   },
   "reports": {
     "title": "Rapporti",
@@ -297,7 +299,6 @@
     "account": "Conto",
     "allAccounts": "Tutti i conti",
     "grain": "Mostra per",
-    "grainHint": "Scelto in base al periodo. Modificabile.",
     "spanMonth": "Mese",
     "spanQuarter": "Trimestre",
     "spanYear": "Anno",
@@ -333,7 +334,6 @@
     "newParent": "Nuova categoria superiore",
     "other": "Altro",
     "otherHint": "Qui finisce tutto ciò che non ha categoria. Non si può rimuovere.",
-    "description": "Descrizione",
     "topLevel": "Primo livello",
     "inside": "In {{parent}}",
     "levelHint": "Aggiunge una categoria di livello {{level}}",
@@ -763,7 +763,6 @@
     "title": "Calendario",
     "empty": "Niente in questo giorno",
     "emptyHint": "Scegli un altro giorno, o aggiungi un movimento.",
-    "monthTotal": "Totale del mese",
     "byTime": "Per ora",
     "byCategory": "Per categoria"
   },
@@ -788,7 +787,8 @@
       "manual": "Manuale",
       "daily": "Giornaliero",
       "launch": "All’apertura"
-    }
+    },
+    "frequent": "Più usate"
   },
   "errors": {
     "migrationFailed": "Migrazione del database non riuscita"
@@ -842,7 +842,7 @@
       "background": {
         "title": "Sincronizzazione in background",
         "summary": "Le banche collegate vengono lette ad app chiusa.",
-        "body": "Una banca collegata non aspetta che tu apra l'app. Un'attività in background la legge da sola, e trascinare verso il basso l'elenco dei movimenti fa lo stesso quando vuoi.\n\n---\n\n## Quando parte\n\nDecide Android. L'app chiede di essere svegliata non più spesso di ogni quindici minuti, e da lì il sistema sceglie il momento, che può arrivare molto più tardi. L'attività è registrata solo finché ha qualcosa da fare: un collegamento attivo, una copia automatica, un pagamento ricorrente che si registra da solo.\n\n## Cosa fa ogni esecuzione\n\n1. A ogni collegamento attivo viene chiesto ciò che è successo dall'ultima sincronizzazione riuscita, risalendo al massimo di trentun giorni.\n2. Le nuove righe vengono scritte come bozze, a meno che **Dalle banche collegate — come bozze** non sia disattivato in **Impostazioni › Transazioni › Transazioni in arrivo**.\n3. Una riga che la banca ha già inviato viene riconosciuta dal suo identificativo e non viene scritta due volte.\n\nUn collegamento appena aggiunto parte da quel momento; non porta dentro il passato.\n\n## Quando fallisce\n\nUna banca che rifiuta, non risponde o chiede una pausa viene saltata, e gli altri collegamenti proseguono. Da essa non viene scritto nulla, e la sua ultima sincronizzazione resta dov'era, quindi l'esecuzione successiva chiede di nuovo lo stesso tratto e nulla va perso nel mezzo. Il motivo finisce nel registro di diagnostica.\n\n> La stessa attività crea le copie automatiche, registra i pagamenti ricorrenti e aggiorna i tassi. Ognuna di queste cose segue la propria impostazione."
+        "body": "Una banca collegata non aspetta che tu apra l'app. Un'attività in background la legge da sola, e trascinare verso il basso l'elenco dei movimenti fa lo stesso quando vuoi.\n\n---\n\n## Quando parte\n\nDecide Android. L'app chiede di essere svegliata non più spesso di ogni quindici minuti, e da lì il sistema sceglie il momento, che può arrivare molto più tardi. L'attività è registrata solo finché ha qualcosa da fare: un collegamento attivo, una copia automatica, un pagamento ricorrente che si registra da solo.\n\n## Cosa fa ogni esecuzione\n\n1. A ogni collegamento attivo viene chiesto ciò che è successo dall'ultima sincronizzazione riuscita, risalendo al massimo di trentun giorni.\n2. Le nuove righe vengono scritte come bozze, a meno che **Salva le transazioni bancarie come bozze** non sia disattivato in **Impostazioni › Transazioni › Transazioni in arrivo**.\n3. Una riga che la banca ha già inviato viene riconosciuta dal suo identificativo e non viene scritta due volte.\n\nUn collegamento appena aggiunto parte da quel momento; non porta dentro il passato.\n\n## Quando fallisce\n\nUna banca che rifiuta, non risponde o chiede una pausa viene saltata, e gli altri collegamenti proseguono. Da essa non viene scritto nulla, e la sua ultima sincronizzazione resta dov'era, quindi l'esecuzione successiva chiede di nuovo lo stesso tratto e nulla va perso nel mezzo. Il motivo finisce nel registro di diagnostica.\n\n> La stessa attività crea le copie automatiche, registra i pagamenti ricorrenti e aggiorna i tassi. Ognuna di queste cose segue la propria impostazione."
       },
       "becomes": {
         "title": "Cosa diventa una notifica",
@@ -889,7 +889,7 @@
       "sources": {
         "title": "Da dove viene una scrittura",
         "summary": "Ogni transazione ricorda chi l'ha scritta.",
-        "body": "Un record scritto a mano e uno scritto da una banca non meritano la stessa fiducia, quindi ognuno porta con sé la sua origine.\n\n---\n\n## Le origini\n\n- **A mano** — l'hai scritto tu.\n- **Voce** — dettato al widget o all'assistente.\n- **Assistente** — l'assistente l'ha proposto e tu hai accettato.\n- **Scontrino** — letto dalla foto di uno scontrino.\n- **Notifica** — costruito da una notifica bancaria arrivata sul telefono.\n- **Sincronizzazione bancaria** — preso da una banca che hai collegato.\n- **Importazione** — portato da un'altra app.\n- **Pianificazione** — creato da una regola ricorrente.\n\n## Dove si vede\n\nApri un movimento e l'origine sta nell'elenco dei dettagli. Un record preso da una banca collegata mostra lì invece il nome di quel collegamento, con il momento in cui è arrivato. L'origine non cambia mai dopo: modificare un record bancario, o scansionarci dentro uno scontrino, la lascia com'era.\n\n---\n\n> Un record da una banca collegata arriva come bozza, a meno che **Dalle banche collegate — come bozze** non sia disattivato in **Impostazioni › Transazioni › Transazioni in arrivo**. Una bozza sta a te accettarla, modificarla o buttarla, e resta fuori dai report finché non lo fai."
+        "body": "Un record scritto a mano e uno scritto da una banca non meritano la stessa fiducia, quindi ognuno porta con sé la sua origine.\n\n---\n\n## Le origini\n\n- **A mano** — l'hai scritto tu.\n- **Voce** — dettato al widget o all'assistente.\n- **Assistente** — l'assistente l'ha proposto e tu hai accettato.\n- **Scontrino** — letto dalla foto di uno scontrino.\n- **Notifica** — costruito da una notifica bancaria arrivata sul telefono.\n- **Sincronizzazione bancaria** — preso da una banca che hai collegato.\n- **Importazione** — portato da un'altra app.\n- **Pianificazione** — creato da una regola ricorrente.\n\n## Dove si vede\n\nApri un movimento e l'origine sta nell'elenco dei dettagli. Un record preso da una banca collegata mostra lì invece il nome di quel collegamento, con il momento in cui è arrivato. L'origine non cambia mai dopo: modificare un record bancario, o scansionarci dentro uno scontrino, la lascia com'era.\n\n---\n\n> Un record da una banca collegata arriva come bozza, a meno che **Salva le transazioni bancarie come bozze** non sia disattivato in **Impostazioni › Transazioni › Transazioni in arrivo**. Una bozza sta a te accettarla, modificarla o buttarla, e resta fuori dai report finché non lo fai."
       }
     },
     "accounts": {
@@ -973,8 +973,8 @@
     "budgets": {
       "setting": {
         "title": "Impostare un limite",
-        "summary": "Una categoria, un importo e ogni quanto tutto ricomincia.",
-        "body": "Un budget è un limite su una categoria. Ha un importo, la valuta di quell'importo e un periodo: settimanale, mensile, trimestrale o annuale.\n\n---\n\n## Cosa significa un periodo\n\nIl periodo non è un intervallo di cui scegli l'inizio; è un ritmo. Un budget mensile ricomincia il primo di ogni mese, uno settimanale all'inizio di ogni settimana. Quanto speso prima del cambio resta con il periodo a cui apparteneva.\n\n## Una categoria, esattamente\n\nUn limite conta la categoria su cui è impostato, e nulla al di sotto. Un budget su Cibo raccoglie ciò che è stato scritto proprio in Cibo; il caffè scritto in Caffè ha bisogno di un budget suo.\n\n## Legare un budget a un conto\n\nUn budget può essere limitato a un solo conto. Se non lo è, conta la categoria da qualunque conto arrivi il denaro.\n\n> Un limite è una misura, non una regola. Nulla viene bloccato quando lo si supera; la cifra semplicemente cambia e te lo dice."
+        "summary": "Un nome, un importo, una categoria e ogni quanto tutto ricomincia.",
+        "body": "Un budget è un limite con un nome tutto suo. Ha un importo, la valuta di quell'importo, una categoria o tutte, e un periodo: settimanale, mensile, trimestrale o annuale.\n\n---\n\n## Cosa significa un periodo\n\nIl periodo non è un intervallo di cui scegli l'inizio; è un ritmo. Un budget mensile ricomincia il primo di ogni mese, uno settimanale all'inizio di ogni settimana. Quanto speso prima del cambio resta con il periodo a cui apparteneva.\n\n## Un periodo personalizzato\n\nAttiva **Periodo personalizzato** per dare invece al budget un inizio e una fine. Non si ripete; vive solo tra quelle due date.\n\n## Una categoria, o tutte\n\nUn limite conta la categoria su cui è impostato, e nulla al di sotto. Un budget su Cibo raccoglie ciò che è stato scritto proprio in Cibo; il caffè scritto in Caffè ha bisogno di un budget suo. **Tutte le categorie** conta ogni spesa insieme.\n\n## Legare un budget a un conto\n\nUn budget può essere limitato a un solo conto. Lasciato su **Tutti i conti**, conta la categoria da qualunque conto arrivi il denaro.\n\n> Un limite è una misura, non una regola. Nulla viene bloccato quando lo si supera; la cifra semplicemente cambia e te lo dice."
       },
       "counting": {
         "title": "Che cosa conta contro di esso",
@@ -1003,7 +1003,7 @@
       "recurring": {
         "title": "Pagamenti ricorrenti",
         "summary": "Cosa viene creato, quando e cosa ti attende.",
-        "body": "Affitto, abbonamento, stipendio: il denaro che si muove secondo una scadenza può essere inserito una volta sola e ripetersi.\n\n---\n\n## Cosa contiene una ricorrenza\n\nUna transazione completa (importo, conto, categoria, beneficiario, nota) e una frequenza: giornaliera, settimanale, mensile o annuale, a partire da una data a tua scelta.\n\n## Quando viene eseguita\n\nL'app controlla a ogni avvio e un'attività in background verifica mentre è chiusa. Viene creata ogni esecuzione scaduta dall'ultimo controllo, così un telefono spento per una settimana si aggiorna senza perdere le registrazioni.\n\n## Promemoria\n\nOgni pagamento ricorrente inserito a mano ha il proprio promemoria: per impostazione predefinita il giorno prima della scadenza, alle 12:00. Nel suo editor scegli quanti giorni prima e a che ora, oppure disattivi il promemoria. Un pagamento registrato automaticamente non ha bisogno di promemoria e non lo riceve.\n\n## Interrompere una ricorrenza\n\nUna ricorrenza può essere messa in pausa o eliminata, senza intaccare le transazioni già create. Ora sono normali righe.\n\n> Non viene indovinato nulla. Una ricorrenza crea esattamente ciò che vi hai inserito, alla data di scadenza, e non modifica mai un importo autonomamente."
+        "body": "Affitto, abbonamento, stipendio: il denaro che si muove secondo una scadenza può essere inserito una volta sola e ripetersi.\n\n---\n\n## Cosa contiene una ricorrenza\n\nUna transazione completa (nome, importo, valuta, conto, categoria) e una frequenza: giornaliera, settimanale, mensile o annuale.\n\n## Quando viene eseguita\n\nL'app controlla a ogni avvio e un'attività in background verifica mentre è chiusa. Viene creata ogni esecuzione scaduta dall'ultimo controllo, così un telefono spento per una settimana si aggiorna senza perdere le registrazioni.\n\n## Bozza o no\n\n**Registra come bozza** decide come arriva ogni esecuzione: come bozza che aspetta che tu la accetti, oppure già accettata.\n\n## Promemoria\n\nOgni pagamento ricorrente registrato come bozza ha il proprio promemoria: per impostazione predefinita il giorno prima della scadenza, alle 12:00. Nel suo editor scegli quanti giorni prima e a che ora, oppure disattivi il promemoria. Uno registrato come accettato non ha bisogno di promemoria e non lo riceve.\n\n## Interrompere una ricorrenza\n\nUna ricorrenza può essere eliminata, senza intaccare le transazioni già create. Ora sono normali righe.\n\n> Non viene indovinato nulla. Una ricorrenza crea esattamente ciò che vi hai inserito, alla data di scadenza, e non modifica mai un importo autonomamente."
       },
       "widget": {
         "title": "Il widget e il compositore",
@@ -1035,7 +1035,7 @@
       "appearance": {
         "title": "Come regolare l'aspetto",
         "summary": "Tema, accento, saturazione, superficie e colori che restano leggibili.",
-        "body": "Tutto ciò che riguarda l'aspetto sta in **Aspetto**, e ogni modifica si vede nell'anteprima sopra i controlli.\n\n---\n\n## Tema\n\nChiaro, scuro, o quello che fa il telefono. Tutti e tre sono disegnati per intero: lo scuro non è un filtro sopra il chiaro.\n\n## Accento\n\nQuattordici colori, o una tua tinta dalla ruota. L'accento decide i pulsanti, i segni e la sfumatura delle superfici.\n\n## Saturazione e superficie\n\n- **Saturazione** — vivace, normale o tenue, per quanto forti vuoi i colori.\n- **Superficie** — quella tinta segue la tonalità dell'accento; quella monocromatica resta su nero e grigio e lascia il colore solo dove significa qualcosa: importi e controlli.\n\n## Visione dei colori\n\nDeuteranopia, protanopia, tritanopia e acromatopsia sostituiscono ciascuna i colori di entrate, spese e trasferimenti con un insieme che resta distinguibile. L'acromatopsia toglie del tutto il colore dalle superfici.\n\n## Dimensione del testo\n\nSegue la dimensione impostata nelle impostazioni di accessibilità di Android, oppure si imposta qui a parte.\n\n## Le schermate che tieni\n\nL'app parte con **Movimenti** da sola. Con una sola schermata non c'è la striscia delle schede, e la schermata si chiama semplicemente Movimenti. In **Schede** puoi aggiungere calendario, budget, report e pagamenti ricorrenti: fino a cinque schermate, nell'ordine in cui le trascini. Movimenti resta sempre. Con due o più compare la striscia e la schermata si chiama Cruscotto.\n\n> Anche i report si sistemano qui: **Pannelli dei report** decide quali tiene la barra laterale, e in che ordine."
+        "body": "Tutto ciò che riguarda l'aspetto sta in **Aspetto**, e ogni modifica si vede nell'anteprima sopra i controlli.\n\n---\n\n## Tema\n\nChiaro, scuro, o quello che fa il telefono. Tutti e tre sono disegnati per intero: lo scuro non è un filtro sopra il chiaro.\n\n## Accento\n\nQuattordici colori, o una tua tinta dalla ruota. L'accento decide i pulsanti, i segni e la sfumatura delle superfici.\n\n## Saturazione e superficie\n\n- **Saturazione** — vivace, normale o tenue, per quanto forti vuoi i colori.\n- **Superficie** — quella tinta segue la tonalità dell'accento; quella monocromatica resta su nero e grigio e lascia il colore solo dove significa qualcosa: importi e controlli.\n\n## Visione dei colori\n\nDeuteranopia, protanopia, tritanopia e acromatopsia ricolorano ciascuna l'intero schermo perché i suoi colori restino distinguibili. L'acromatopsia lo rende grigio.\n\n## Dimensione del testo\n\nSegue la dimensione impostata nelle impostazioni di accessibilità di Android, oppure si imposta qui a parte.\n\n## Le schermate che tieni\n\nL'app parte con **Movimenti** da sola. Con una sola schermata non c'è la striscia delle schede, e la schermata si chiama semplicemente Movimenti. In **Schede** puoi aggiungere calendario, budget, report e pagamenti ricorrenti: fino a cinque schermate, nell'ordine in cui le trascini. Movimenti resta sempre. Con due o più compare la striscia e la schermata si chiama Cruscotto.\n\n> Anche i report si sistemano qui: **Pannelli dei report** decide quali tiene la barra laterale, e in che ordine."
       },
       "sheets": {
         "title": "Pannelli e conferme",
@@ -1077,14 +1077,12 @@
     "edit": "Modifica pianificazione",
     "empty": "Ancora nulla di ricorrente",
     "emptyHint": "Una pianificazione scrive il movimento al posto tuo il giorno previsto.",
-    "untitled": "Pagamento ricorrente",
-    "interval": "Ogni",
-    "autoPost": "Registra automaticamente",
-    "autoPostHint": "Scrivi il movimento il giorno previsto senza chiedere.",
+    "untitled": "Transazione",
+    "name": "Nome",
+    "asDraft": "Registra come bozza",
     "reminder": "Promemoria",
-    "skip": "Salta il prossimo",
-    "runNow": "Esegui quelli in scadenza",
     "finished": "Conclusa",
+    "next": "Prossimo: {{date}}",
     "frequencies": {
       "daily": "Giornaliera",
       "weekly": "Settimanale",
@@ -1092,6 +1090,7 @@
       "yearly": "Annuale"
     },
     "errors": {
+      "name": "Inserisci un nome.",
       "account": "Scegli il conto da cui si paga.",
       "amount": "L’importo deve essere maggiore di zero."
     },
@@ -1167,12 +1166,11 @@
     "custom": "Personalizzato",
     "clearAll": "Elimina tutte le notifiche",
     "cleared": "Notifiche eliminate",
-    "autoDraft": "Dalle notifiche — crea bozze da sole",
+    "autoDraft": "Crea bozze dalle notifiche",
     "autoDraftHint": "Un avviso da un'app collegata diventa una bozza."
   },
   "cashFlow": {
     "title": "Flusso di cassa",
-    "thisMonth": "Questo mese",
     "incoming": "Entrato",
     "outgoing": "Uscito",
     "net": "Netto"

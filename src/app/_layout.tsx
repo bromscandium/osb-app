@@ -12,6 +12,7 @@ import { Loader } from '@/components/feedback/Loader';
 import { LanguageSwap } from '@/components/overlays/LanguageSwap';
 import { Text } from '@/components/ui/Text';
 import { useAppBootstrap } from '@/hooks/useAppBootstrap';
+import { useVisionFilter } from '@/hooks/useVisionFilter';
 import { useResolvedScheme } from '@/lib/theme';
 import { AppProviders } from '@/providers/AppProviders';
 import { LAYOUT } from '@/config/spacing';
@@ -49,6 +50,7 @@ const RootLayout = () => {
   const { ready, error } = useAppBootstrap();
 
   useSystemBack();
+  useVisionFilter();
   useScreenLog();
 
   return (

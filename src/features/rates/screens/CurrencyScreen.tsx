@@ -9,27 +9,13 @@ import { SearchBar } from '@/components/choice/SearchBar';
 import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { useToast } from '@/components/overlays/Toast';
 import { LAYOUT } from '@/config/spacing';
-import {
-  assetKinds,
-  METALS,
-  TRACKED_CRYPTO,
-} from '@/features/rates/domain/assets';
+import { assetKinds, kindOf } from '@/features/rates/domain/assets';
 import type { AssetKind } from '@/features/rates/domain/assets';
 import { currencyName } from '@/features/rates/domain/currency-names';
 import { FIAT_CODES, fiatName } from '@/features/rates/domain/fiat';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import { CurrencyList } from '@/features/rates/components/CurrencyList';
-
-const CRYPTO_CODES = new Set(TRACKED_CRYPTO.map((asset) => asset.code));
-const METAL_CODES = new Set(METALS.map((metal) => metal.code));
-
-const kindOf = (code: string): AssetKind => {
-  if (CRYPTO_CODES.has(code)) return 'crypto';
-  if (METAL_CODES.has(code)) return 'metal';
-
-  return 'fiat';
-};
 
 const CurrencyScreen = () => {
   const { t, i18n } = useTranslation();
