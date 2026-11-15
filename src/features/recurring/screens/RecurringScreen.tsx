@@ -26,6 +26,7 @@ import {
 import { formatMoney, fromMicros, microsFromRaw } from '@/lib/money';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
+import { PairBadge } from '@/components/rows/PairBadge';
 import { LAYOUT } from '@/config/spacing';
 import { useClosable } from '@/hooks/useClosable';
 
@@ -57,12 +58,22 @@ const RecurringScreen = () => {
 
   const pieceOf = (
     list:
-      readonly { id: string; name: string; color: string | null }[] | undefined,
+      | readonly {
+          id: string;
+          name: string;
+          color: string | null;
+          icon: string | null;
+        }[]
+      | undefined,
     id: string | null,
   ) => {
     const found = (list ?? []).find((one) => one.id === id);
 
-    return found ? { text: found.name, color: found.color } : null;
+    return {
+      name: found?.name ?? '',
+      icon: found?.icon ?? null,
+      color: found?.color ?? null,
+    };
   };
   const [query, setQuery] = useState('');
 
@@ -109,6 +120,8 @@ const RecurringScreen = () => {
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => {
             const template = item.template as RecurrenceTemplate;
+            const category = pieceOf(categoryRows, template.categoryId);
+            const account = pieceOf(accountRows, template.accountId);
 
             return (
               <Pressable
@@ -138,37 +151,18 @@ const RecurringScreen = () => {
                 className="border-b border-border py-3 active:opacity-70"
               >
                 <View className={`flex-row items-center ${LAYOUT.inlineGap}`}>
+                  <PairBadge from={category} to={account} fallback="Repeat" />
+
                   <View className="flex-1">
                     <Text>{template.note ?? t('recurring.untitled')}</Text>
                     <Text variant="caption" numberOfLines={1}>
-                      {[
-                        pieceOf(categoryRows, template.categoryId),
-                        pieceOf(accountRows, template.accountId),
-                        {
-                          text: item.nextRunAt
-                            ? t('recurring.next', {
-                                date: new Intl.DateTimeFormat(i18n.language, {
-                                  dateStyle: 'medium',
-                                }).format(new Date(item.nextRunAt)),
-                              })
-                            : t('recurring.finished'),
-                          color: null,
-                        },
-                      ]
-                        .filter((piece) => piece !== null)
-                        .map((piece, at) => (
-                          <Text key={piece.text} variant="caption">
-                            {at > 0 ? ' · ' : ''}
-                            <Text
-                              variant="caption"
-                              style={
-                                piece.color ? { color: piece.color } : undefined
-                              }
-                            >
-                              {piece.text}
-                            </Text>
-                          </Text>
-                        ))}
+                      {item.nextRunAt
+                        ? t('recurring.next', {
+                            date: new Intl.DateTimeFormat(i18n.language, {
+                              dateStyle: 'medium',
+                            }).format(new Date(item.nextRunAt)),
+                          })
+                        : t('recurring.finished')}
                     </Text>
                   </View>
 
