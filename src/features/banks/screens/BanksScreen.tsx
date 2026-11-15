@@ -9,8 +9,8 @@ import { DrawerScreen } from '@/components/layout/DrawerScreen';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Stack } from '@/components/layout/Stack';
 import { LAYOUT } from '@/config/spacing';
-import { BankConnectRow } from '@/features/banks/components/BankConnectRow';
 import { ConnectionCard } from '@/features/banks/components/ConnectionCard';
+import { PendingBankCard } from '@/features/banks/components/PendingBankCard';
 import {
   apiInstitutions,
   NOTICES_TAB,
@@ -49,6 +49,35 @@ const BanksScreen = () => {
   );
   const loaded = ready && done;
 
+  const noticesPage = (
+    <ScrollArea key={NOTICES_TAB} contentContainerClassName={LAYOUT.screen}>
+      <Stack>
+        <BankLinks onReady={markLinks} />
+        <NoticeCatcher onReady={markNotices} />
+      </Stack>
+    </ScrollArea>
+  );
+
+  const bankPages = apiInstitutions.map((institution) => {
+    const connection = rows.find((row) => row.institutionId === institution.id);
+
+    return (
+      <ScrollArea
+        key={institution.id}
+        contentContainerClassName={LAYOUT.screen}
+      >
+        {connection ? (
+          <ConnectionCard connection={connection} onReady={markCard} />
+        ) : (
+          <PendingBankCard
+            institution={institution}
+            providerId={institution.providerId ?? ''}
+          />
+        )}
+      </ScrollArea>
+    );
+  });
+
   return (
     <DrawerScreen padded={false} title={t('tabs.banks')}>
       {loaded ? null : (
@@ -69,38 +98,7 @@ const BanksScreen = () => {
             })),
           ]}
         >
-          <ScrollArea
-            key={NOTICES_TAB}
-            contentContainerClassName={LAYOUT.screen}
-          >
-            <Stack>
-              <BankLinks onReady={markLinks} />
-              <NoticeCatcher onReady={markNotices} />
-            </Stack>
-          </ScrollArea>
-
-          {apiInstitutions.map((institution) => {
-            const connection = rows.find(
-              (row) => row.institutionId === institution.id,
-            );
-
-            return (
-              <ScrollArea
-                key={institution.id}
-                contentContainerClassName={LAYOUT.screen}
-              >
-                {connection ? (
-                  <ConnectionCard connection={connection} onReady={markCard} />
-                ) : (
-                  <BankConnectRow
-                    institution={institution}
-                    connected={false}
-                    onConnected={() => undefined}
-                  />
-                )}
-              </ScrollArea>
-            );
-          })}
+          {[noticesPage, ...bankPages]}
         </SlideTabs>
       </View>
     </DrawerScreen>

@@ -231,6 +231,7 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
 
       <ConnectionSheet
         connectionId={connection.id}
+        institutionId={connection.institutionId}
         providerId={connection.providerId}
         label={connection.label}
         visible={tuning}

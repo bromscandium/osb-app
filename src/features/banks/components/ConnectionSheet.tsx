@@ -13,10 +13,17 @@ import {
   writeCredentials,
 } from '@/features/banks/domain/credentials';
 import { FAILURE_LABELS, listAccounts } from '@/features/banks/domain/sync';
+import { syncBackgroundTask } from '@/features/background/register';
+import {
+  connectionForInstitution,
+  createConnection,
+} from '@/lib/db/repositories/connections';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { providerById } from '@/lib/providers/registry';
 
 interface Props {
-  connectionId: string;
+  connectionId: string | null;
+  institutionId: string;
   providerId: string;
   label: string;
   visible: boolean;
@@ -25,12 +32,14 @@ interface Props {
 
 export const ConnectionSheet = ({
   connectionId,
+  institutionId,
   providerId,
   label,
   visible,
   onClose,
 }: Props) => {
   const { t } = useTranslation();
+  const draftFirst = useTransactionPrefs((state) => state.bankDraftFirst);
   const toast = useToast();
   const [typed, setTyped] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -38,7 +47,7 @@ export const ConnectionSheet = ({
   const fields = providerById(providerId)?.fields ?? [];
 
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || !connectionId) return;
 
     void readCredentials(connectionId, providerId).then((state) =>
       setTyped(state.kind === 'open' ? { ...state.values } : {}),
@@ -55,7 +64,18 @@ export const ConnectionSheet = ({
   };
 
   const save = async () => {
-    await writeCredentials(connectionId, typed);
+    const id =
+      connectionId ??
+      (await connectionForInstitution(institutionId)) ??
+      (await createConnection({
+        providerId,
+        institutionId,
+        label,
+        writeAs: draftFirst ? 'draft' : 'accepted',
+      }));
+
+    await writeCredentials(id, typed);
+    await syncBackgroundTask();
     onClose();
   };
 
