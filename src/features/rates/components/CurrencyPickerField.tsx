@@ -81,6 +81,7 @@ const usePicks = (
       : frequentCodes(
           (used ?? []).map((row) => row.currency),
           codes,
+          kind,
         ).flatMap((code) => mine.filter((option) => option.value === code));
 
     return { frequent, matching, title: t('currency.frequent') };
