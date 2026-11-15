@@ -11,7 +11,6 @@ export const TRACKED_CRYPTO: CryptoAsset[] = [
   { id: 'bitcoin', code: 'BTC', name: 'Bitcoin' },
   { id: 'ethereum', code: 'ETH', name: 'Ethereum' },
   { id: 'tether', code: 'USDT', name: 'Tether' },
-  { id: 'usd-coin', code: 'USDC', name: 'USD Coin' },
   { id: 'solana', code: 'SOL', name: 'Solana' },
   { id: 'ripple', code: 'XRP', name: 'XRP' },
   { id: 'cardano', code: 'ADA', name: 'Cardano' },

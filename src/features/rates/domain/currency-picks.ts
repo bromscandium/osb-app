@@ -2,7 +2,7 @@ import type { AssetKind } from './assets';
 
 export const STARTER_CURRENCIES: Record<AssetKind, readonly string[]> = {
   fiat: ['USD', 'EUR', 'UAH'],
-  crypto: ['BTC', 'SOL', 'ETH', 'USDT', 'USDC'],
+  crypto: ['BTC', 'SOL', 'ETH', 'USDT'],
   metal: ['XAU', 'XAG', 'XPT', 'XPD'],
 };
 export const FREQUENT_SHOWN = 5;

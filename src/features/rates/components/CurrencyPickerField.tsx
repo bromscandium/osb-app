@@ -1,7 +1,7 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import { OptionList, type Option } from '@/components/choice/OptionList';
 import { SearchInput } from '@/components/choice/SearchInput';
@@ -88,6 +88,8 @@ const usePicks = (
   }, [offered, kind, query, used, t]);
 };
 
+const LIST_SHARE = 0.55;
+
 interface ChoicesProps {
   kind: AssetKind;
   query: string;
@@ -112,10 +114,11 @@ const Choices = ({
   onPick,
 }: ChoicesProps) => {
   const { t } = useTranslation();
+  const window = useWindowDimensions();
 
   return (
     <SheetScrollView
-      style={{ flexShrink: 1 }}
+      style={{ flexShrink: 1, maxHeight: window.height * LIST_SHARE }}
       showsVerticalScrollIndicator={false}
       scrollEventThrottle={64}
       onScroll={({ nativeEvent }) => {
