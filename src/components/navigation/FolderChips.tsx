@@ -114,7 +114,7 @@ export const FolderChips = ({ folders, active, position, onPick }: Props) => {
       <ScrollView
         horizontal
         pointerEvents="none"
-        style={{ position: 'absolute', opacity: 0, height: 0 }}
+        style={{ position: 'absolute', opacity: 0, left: 0, top: 0 }}
       >
         {shown.map((one, i) => (
           <View
