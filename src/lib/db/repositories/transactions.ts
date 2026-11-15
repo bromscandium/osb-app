@@ -785,6 +785,12 @@ export const draftCountQuery = () =>
     .from(transactions)
     .where(eq(transactions.status, 'draft'));
 
+export const draftIdsQuery = () =>
+  db
+    .select({ id: transactions.id })
+    .from(transactions)
+    .where(eq(transactions.status, 'draft'));
+
 export const carriedBeforeQuery = (
   before: string,
   baseCurrency: string,
