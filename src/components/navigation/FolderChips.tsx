@@ -18,6 +18,7 @@ import {
 } from '@/features/navigation/domain/chip-layout';
 import { useTheme } from '@/lib/theme';
 import { useUiScale } from '@/hooks/useSquare';
+import { useLaidOutStore } from '@/store/laid-out';
 import type { Position } from '@/store/tabs';
 
 export const FOLDER_CHIPS_HEIGHT = 48;
@@ -63,6 +64,11 @@ export const FolderChips = ({ folders, active, position, onPick }: Props) => {
     return definition ? [{ name, label: t(definition.labelKey) }] : [];
   });
   const { natural, measure, ready } = useNaturalWidths(shown.length);
+  const markLaidOut = useLaidOutStore((state) => state.markLaidOut);
+
+  useEffect(() => {
+    if (ready && span > 0) markLaidOut();
+  }, [ready, span, markLaidOut]);
 
   const layout = useMemo(
     () =>

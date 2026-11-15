@@ -1,7 +1,7 @@
 import { useMigrations } from 'drizzle-orm/op-sqlite/migrator';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { ensureLookupData } from '@/lib/db';
@@ -14,6 +14,7 @@ import { useChatStore } from '@/store/chat';
 import { useNoticeUi } from '@/store/notices';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useNavigationStore } from '@/store/navigation';
+import { useLaidOutStore } from '@/store/laid-out';
 import { refreshSettingsMirror } from '@/lib/db/repositories/settings';
 import { warmFirstPage } from '@/features/transactions/domain/warm-page';
 import { useDraftReminder } from '@/features/notifications/hooks/useDraftReminder';
@@ -31,6 +32,8 @@ export interface AppBootstrap {
   ready: boolean;
   error: Error | undefined;
 }
+
+const CHROME_WAIT_MS = 1500;
 
 export const useAppBootstrap = (): AppBootstrap => {
   const palette = useTheme();
@@ -100,10 +103,20 @@ export const useAppBootstrap = (): AppBootstrap => {
     void SystemUI.setBackgroundColorAsync(palette.background);
   }, [palette.background]);
 
+  const laidOut = useLaidOutStore((state) => state.laidOut);
+  const [waited, setWaited] = useState(false);
+
   useEffect(() => {
-    if (!ready && !error) return;
-    void SplashScreen.hideAsync();
-  }, [ready, error]);
+    if (!ready) return;
+
+    const timer = setTimeout(() => setWaited(true), CHROME_WAIT_MS);
+
+    return () => clearTimeout(timer);
+  }, [ready]);
+
+  useEffect(() => {
+    if (error || (ready && (laidOut || waited))) void SplashScreen.hideAsync();
+  }, [ready, error, laidOut, waited]);
 
   return { ready, error };
 };
