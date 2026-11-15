@@ -11,8 +11,9 @@ interface Props {
   onChange: (channel: NoticeChannel, value: boolean) => void;
 }
 
-const COLUMN = 'flex-1 items-center';
-const LEAD = { flex: 3 } as const;
+const COLUMN = 'items-center';
+const LEAD = { width: '50%' } as const;
+const SIDE = { width: '25%' } as const;
 
 export const NoticeHeadings = ({
   title,
@@ -21,18 +22,15 @@ export const NoticeHeadings = ({
   title: string;
   labels: string[];
 }) => (
-  <View className="flex-row items-end gap-2 pb-1">
+  <View className="flex-row items-end pb-1">
     <Text variant="label" style={LEAD}>
       {title}
     </Text>
 
     {labels.map((label) => (
-      <View key={label} className={COLUMN}>
+      <View key={label} className={COLUMN} style={SIDE}>
         <Text
           variant="caption"
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.7}
           className="w-full text-center"
         >
           {label}
@@ -48,7 +46,7 @@ export const NoticeRow = ({
   disabled = {},
   onChange,
 }: Props) => (
-  <View className="flex-row items-center gap-2 py-2">
+  <View className="flex-row items-center py-2">
     <View style={LEAD}>
       <Text variant="label">{label}</Text>
     </View>
@@ -64,6 +62,7 @@ export const NoticeRow = ({
           accessibilityState={{ checked: values[channel], disabled: off }}
           disabled={off}
           onPress={() => onChange(channel, !values[channel])}
+          style={SIDE}
           className={`${COLUMN} py-1 active:opacity-70`}
         >
           <Choice checked={values[channel]} disabled={off} />
