@@ -34,7 +34,7 @@ const BanksScreen = () => {
     (connections ?? []).every((connection) => cardsReady.has(connection.id));
 
   return (
-    <DrawerScreen scroll={loaded} title={t('tabs.banks')}>
+    <DrawerScreen scroll title={t('tabs.banks')}>
       {loaded ? null : (
         <View className="flex-1 items-center justify-center py-10">
           <Loader />
