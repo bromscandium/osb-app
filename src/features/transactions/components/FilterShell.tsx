@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
+
+const LIST_SHARE = 0.6;
 
 interface Props {
   visible: boolean;
@@ -24,6 +26,7 @@ export const FilterShell = ({
   children,
 }: Props) => {
   const { t } = useTranslation();
+  const window = useWindowDimensions();
 
   return (
     <Overlay visible={visible} onClose={onClose}>
@@ -40,7 +43,7 @@ export const FilterShell = ({
       </OverlayTitle>
 
       <SheetScrollView
-        style={{ flexShrink: 1 }}
+        style={{ flexShrink: 1, maxHeight: window.height * LIST_SHARE }}
         contentContainerStyle={{ paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
