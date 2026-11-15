@@ -245,11 +245,11 @@
     },
     "errors": {
       "name": "Hãy nhập tên.",
-      "category": "Hãy chọn hạng mục để lập ngân sách.",
       "amount": "Số tiền phải lớn hơn không."
     },
     "account": "Tài khoản",
     "allAccounts": "Mọi tài khoản",
+    "allCategories": "Tất cả danh mục",
     "daysLeft_other": "Còn {{count}} ngày",
     "overTitle": "Vượt ngân sách",
     "nearTitle": "Ngân sách sắp hết",

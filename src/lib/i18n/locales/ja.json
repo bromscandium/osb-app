@@ -245,11 +245,11 @@
     },
     "errors": {
       "name": "名前を入力してください。",
-      "category": "予算を組むカテゴリを選んでください。",
       "amount": "金額はゼロより大きくしてください。"
     },
     "account": "口座",
     "allAccounts": "すべての口座",
+    "allCategories": "すべてのカテゴリ",
     "daysLeft_other": "残り {{count}} 日",
     "overTitle": "予算超過",
     "nearTitle": "予算がもうすぐ尽きます",

@@ -8,6 +8,7 @@ import { Field } from '@/components/fields/Field';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import type { OptionSection } from '@/components/choice/OptionList';
 import { GridPickerField } from '@/components/fields/GridPickerField';
 import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
@@ -22,6 +23,17 @@ import { ToggleRow } from '@/components/rows/ToggleRow';
 import { todayIso } from '@/lib/time';
 
 const ALL_ACCOUNTS = '__all__';
+const ALL_CATEGORIES = '__every__';
+
+const withEvery = <T extends string>(
+  sections: readonly OptionSection<T>[],
+  value: string,
+  label: string,
+  icon: string,
+): OptionSection<string>[] => [
+  { key: value, title: label, icon, data: [{ value, label, icon }] },
+  ...sections,
+];
 
 export interface BudgetDraft {
   id: string | null;
@@ -75,11 +87,6 @@ export const BudgetEditor = ({
 
     if (!form.name.trim()) {
       setError(t('budgets.errors.name'));
-      return;
-    }
-
-    if (!form.categoryId) {
-      setError(t('budgets.errors.category'));
       return;
     }
 
@@ -157,10 +164,18 @@ export const BudgetEditor = ({
             placeholder={t('budgets.category')}
             bare
             fallbackIcon="Shapes"
-            sections={categorySections}
-            value={form.categoryId}
-            onChange={(categoryId) =>
-              setForm((current) => ({ ...current, categoryId }))
+            sections={withEvery(
+              categorySections,
+              ALL_CATEGORIES,
+              t('budgets.allCategories'),
+              'Shapes',
+            )}
+            value={form.categoryId ?? ALL_CATEGORIES}
+            onChange={(value) =>
+              setForm((current) => ({
+                ...current,
+                categoryId: value === ALL_CATEGORIES ? null : value,
+              }))
             }
           />
 
@@ -169,7 +184,12 @@ export const BudgetEditor = ({
             placeholder={t('budgets.allAccounts')}
             bare
             fallbackIcon="Wallet"
-            sections={accountSections}
+            sections={withEvery(
+              accountSections,
+              ALL_ACCOUNTS,
+              t('budgets.allAccounts'),
+              'Wallet',
+            )}
             value={form.accountId ?? ALL_ACCOUNTS}
             onChange={(value) => {
               const accountId = value === ALL_ACCOUNTS ? null : value;

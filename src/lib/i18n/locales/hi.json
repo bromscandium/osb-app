@@ -247,11 +247,11 @@
     },
     "errors": {
       "name": "एक नाम डालें।",
-      "category": "बजट के लिए एक श्रेणी चुनें।",
       "amount": "रकम शून्य से ऊपर होनी चाहिए।"
     },
     "account": "खाता",
     "allAccounts": "सभी खाते",
+    "allCategories": "सभी श्रेणियाँ",
     "daysLeft_one": "{{count}} दिन बचा",
     "daysLeft_other": "{{count}} दिन बचे",
     "overTitle": "बजट पार",

@@ -245,11 +245,11 @@
     },
     "errors": {
       "name": "请填写名称。",
-      "category": "请选择要做预算的分类。",
       "amount": "金额必须大于零。"
     },
     "account": "账户",
     "allAccounts": "所有账户",
+    "allCategories": "所有类别",
     "daysLeft_other": "还剩 {{count}} 天",
     "overTitle": "预算已超支",
     "nearTitle": "预算快用完了",

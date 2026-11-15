@@ -245,11 +245,11 @@
     },
     "errors": {
       "name": "Masukkan nama.",
-      "category": "Pilih kategori untuk dianggarkan.",
       "amount": "Jumlahnya harus di atas nol."
     },
     "account": "Akun",
     "allAccounts": "Semua akun",
+    "allCategories": "Semua kategori",
     "daysLeft_other": "Sisa {{count}} hari",
     "overTitle": "Anggaran terlampaui",
     "nearTitle": "Anggaran hampir habis",

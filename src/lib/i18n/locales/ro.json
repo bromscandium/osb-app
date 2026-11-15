@@ -249,11 +249,11 @@
     },
     "errors": {
       "name": "Introdu un nume.",
-      "category": "Alege o categorie de bugetat.",
       "amount": "Suma trebuie să fie peste zero."
     },
     "account": "Cont",
     "allAccounts": "Toate conturile",
+    "allCategories": "Toate categoriile",
     "daysLeft_one": "A mai rămas {{count}} zi",
     "daysLeft_few": "Au mai rămas {{count}} zile",
     "daysLeft_other": "Au mai rămas {{count}} de zile",

@@ -247,11 +247,11 @@
     },
     "errors": {
       "name": "Adj meg egy nevet.",
-      "category": "Válassz kategóriát a kerethez.",
       "amount": "Az összegnek nullánál nagyobbnak kell lennie."
     },
     "account": "Számla",
     "allAccounts": "Minden számla",
+    "allCategories": "Minden kategória",
     "daysLeft_one": "Még {{count}} nap",
     "daysLeft_other": "Még {{count}} nap",
     "overTitle": "A keret elfogyott",

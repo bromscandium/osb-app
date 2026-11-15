@@ -251,11 +251,11 @@
     },
     "errors": {
       "name": "Zadajte názov.",
-      "category": "Vyberte kategóriu pre rozpočet.",
       "amount": "Suma musí byť väčšia ako nula."
     },
     "account": "Účet",
     "allAccounts": "Všetky účty",
+    "allCategories": "Všetky kategórie",
     "daysLeft_one": "Zostáva {{count}} deň",
     "daysLeft_few": "Zostávajú {{count}} dni",
     "daysLeft_many": "Zostáva {{count}} dňa",

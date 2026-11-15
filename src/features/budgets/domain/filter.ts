@@ -13,7 +13,7 @@ export interface BudgetFilter {
 export interface BudgetFacts {
   period: BudgetPeriod;
   endsOn: string | null;
-  categoryId: string;
+  categoryId: string | null;
   accountId: string | null;
   baseLimit: number;
 }
@@ -41,7 +41,9 @@ export const matchesBudget = (
     filter.periods,
     facts.endsOn ? 'custom' : facts.period,
   ) &&
-  picked(filter.categoryIds, facts.categoryId) &&
+  (filter.categoryIds.length === 0 ||
+    (facts.categoryId !== null &&
+      filter.categoryIds.includes(facts.categoryId))) &&
   (filter.accountIds.length === 0 ||
     (facts.accountId !== null &&
       filter.accountIds.includes(facts.accountId))) &&

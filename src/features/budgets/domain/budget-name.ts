@@ -3,7 +3,7 @@ import type { TranslationKey } from '@/lib/i18n/keys';
 
 export interface NamedBudget {
   name?: string | null;
-  categoryId: string;
+  categoryId: string | null;
   categoryName?: string | null;
 }
 
@@ -12,4 +12,6 @@ export const budgetName = (
   translate: (key: TranslationKey) => string,
 ): string =>
   budget.name?.trim() ||
-  categoryLabel(budget.categoryId, budget.categoryName ?? '', translate);
+  (budget.categoryId === null
+    ? translate('budgets.allCategories')
+    : categoryLabel(budget.categoryId, budget.categoryName ?? '', translate));

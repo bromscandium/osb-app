@@ -247,11 +247,11 @@
     },
     "errors": {
       "name": "Enter a name.",
-      "category": "Choose a category to budget.",
       "amount": "The amount must be above zero."
     },
     "account": "Account",
     "allAccounts": "All accounts",
+    "allCategories": "All categories",
     "daysLeft_one": "{{count}} day left",
     "daysLeft_other": "{{count}} days left",
     "overTitle": "Budget spent",

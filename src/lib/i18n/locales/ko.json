@@ -245,11 +245,11 @@
     },
     "errors": {
       "name": "이름을 넣으세요.",
-      "category": "예산을 잡을 분류를 고르세요.",
       "amount": "금액은 0보다 커야 합니다."
     },
     "account": "계정",
     "allAccounts": "모든 계정",
+    "allCategories": "모든 카테고리",
     "daysLeft_other": "{{count}}일 남음",
     "overTitle": "예산 초과",
     "nearTitle": "예산이 거의 소진됨",

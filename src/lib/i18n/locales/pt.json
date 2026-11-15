@@ -249,11 +249,11 @@
     },
     "errors": {
       "name": "Introduza um nome.",
-      "category": "Escolha uma categoria para orçamentar.",
       "amount": "O valor tem de ser maior que zero."
     },
     "account": "Conta",
     "allAccounts": "Todas as contas",
+    "allCategories": "Todas as categorias",
     "daysLeft_one": "Falta {{count}} dia",
     "daysLeft_many": "Faltam {{count}} dias",
     "daysLeft_other": "Faltam {{count}} dias",

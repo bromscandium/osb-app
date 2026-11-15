@@ -26,6 +26,7 @@ import m0021 from './0021_naive_natasha_romanoff.sql';
 import m0022 from './0022_melodic_the_watchers.sql';
 import m0023 from './0023_sad_inertia.sql';
 import m0024 from './0024_abnormal_excalibur.sql';
+import m0025 from './0025_clumsy_rawhide_kid.sql';
 
   export default {
     journal,
@@ -54,7 +55,8 @@ m0020,
 m0021,
 m0022,
 m0023,
-m0024
+m0024,
+m0025
     }
   }
   

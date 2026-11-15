@@ -31,7 +31,7 @@ export const budgetListQuery = () =>
 
 export interface BudgetValues {
   name: string;
-  categoryId: string;
+  categoryId: string | null;
   accountId: string | null;
   amount: number;
   currency: string;

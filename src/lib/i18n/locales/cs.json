@@ -251,11 +251,11 @@
     },
     "errors": {
       "name": "Zadejte název.",
-      "category": "Vyberte kategorii pro rozpočet.",
       "amount": "Částka musí být větší než nula."
     },
     "account": "Účet",
     "allAccounts": "Všechny účty",
+    "allCategories": "Všechny kategorie",
     "daysLeft_one": "Zbývá {{count}} den",
     "daysLeft_few": "Zbývají {{count}} dny",
     "daysLeft_many": "Zbývá {{count}} dne",

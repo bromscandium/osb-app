@@ -18,9 +18,9 @@ export const budgets = sqliteTable(
   {
     id: primaryId(),
     name: text('name'),
-    categoryId: text('category_id')
-      .notNull()
-      .references(() => categories.id, { onDelete: 'cascade' }),
+    categoryId: text('category_id').references(() => categories.id, {
+      onDelete: 'cascade',
+    }),
     accountId: text('account_id').references(() => accounts.id, {
       onDelete: 'set null',
     }),

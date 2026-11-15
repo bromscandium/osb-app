@@ -247,11 +247,11 @@
     },
     "errors": {
       "name": "Voer een naam in.",
-      "category": "Kies een categorie om te budgetteren.",
       "amount": "Het bedrag moet boven nul liggen."
     },
     "account": "Rekening",
     "allAccounts": "Alle rekeningen",
+    "allCategories": "Alle categorieën",
     "daysLeft_one": "Nog {{count}} dag",
     "daysLeft_other": "Nog {{count}} dagen",
     "overTitle": "Budget overschreden",

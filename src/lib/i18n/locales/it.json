@@ -249,11 +249,11 @@
     },
     "errors": {
       "name": "Inserisci un nome.",
-      "category": "Scegli una categoria da mettere a budget.",
       "amount": "L’importo deve essere maggiore di zero."
     },
     "account": "Conto",
     "allAccounts": "Tutti i conti",
+    "allCategories": "Tutte le categorie",
     "daysLeft_one": "Resta {{count}} giorno",
     "daysLeft_many": "Restano {{count}} giorni",
     "daysLeft_other": "Restano {{count}} giorni",

@@ -251,11 +251,11 @@
     },
     "errors": {
       "name": "Podaj nazwę.",
-      "category": "Wybierz kategorię do budżetu.",
       "amount": "Kwota musi być większa od zera."
     },
     "account": "Konto",
     "allAccounts": "Wszystkie konta",
+    "allCategories": "Wszystkie kategorie",
     "daysLeft_one": "Został {{count}} dzień",
     "daysLeft_few": "Zostały {{count}} dni",
     "daysLeft_many": "Zostało {{count}} dni",

@@ -6,7 +6,7 @@ import type { BudgetSpan } from './window';
 
 export interface BudgetRecord extends BudgetSpan {
   id: string;
-  categoryId: string;
+  categoryId: string | null;
   accountId: string | null;
   amount: number;
   currency: string;
@@ -55,7 +55,10 @@ export const readBudgets = (
 
     const mine = rows
       .filter((row) => row.type === 'expense')
-      .filter((row) => row.categoryId === budget.categoryId)
+      .filter(
+        (row) =>
+          budget.categoryId === null || row.categoryId === budget.categoryId,
+      )
       .filter((row) =>
         budget.accountId ? row.accountId === budget.accountId : true,
       );

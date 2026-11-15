@@ -247,11 +247,11 @@
     },
     "errors": {
       "name": "Gib einen Namen ein.",
-      "category": "Wähle eine Kategorie für das Budget.",
       "amount": "Der Betrag muss über null liegen."
     },
     "account": "Konto",
     "allAccounts": "Alle Konten",
+    "allCategories": "Alle Kategorien",
     "daysLeft_one": "Noch {{count}} Tag",
     "daysLeft_other": "Noch {{count}} Tage",
     "overTitle": "Budget überschritten",

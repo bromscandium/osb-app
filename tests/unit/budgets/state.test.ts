@@ -42,6 +42,15 @@ const read = (budgets: BudgetRecord[], rows: SpendingRow[]) =>
   });
 
 describe('reading a budget', () => {
+  it('counts every expense category when it has none', () => {
+    const [reading] = read(
+      [budget({ categoryId: null })],
+      [row(), row({ categoryId: 'rent', amount: Number(toMicros(-900)) })],
+    );
+
+    expect(fromMicros(reading?.spent ?? toMicros(0))).toBe(-1000);
+  });
+
   it('counts only its own category', () => {
     const [reading] = read(
       [budget()],

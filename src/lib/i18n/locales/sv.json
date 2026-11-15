@@ -247,11 +247,11 @@
     },
     "errors": {
       "name": "Ange ett namn.",
-      "category": "Välj en kategori att budgetera.",
       "amount": "Beloppet måste vara över noll."
     },
     "account": "Konto",
     "allAccounts": "Alla konton",
+    "allCategories": "Alla kategorier",
     "daysLeft_one": "{{count}} dag kvar",
     "daysLeft_other": "{{count}} dagar kvar",
     "overTitle": "Budgeten överskriden",

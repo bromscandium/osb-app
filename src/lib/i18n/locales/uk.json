@@ -251,11 +251,11 @@
     },
     "errors": {
       "name": "Введіть назву.",
-      "category": "Оберіть категорію для бюджету.",
       "amount": "Сума має бути більшою за нуль."
     },
     "account": "Рахунок",
     "allAccounts": "Усі рахунки",
+    "allCategories": "Усі категорії",
     "daysLeft_one": "Залишився {{count}} день",
     "daysLeft_few": "Залишилось {{count}} дні",
     "daysLeft_many": "Залишилось {{count}} днів",

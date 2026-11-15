@@ -247,11 +247,11 @@
     },
     "errors": {
       "name": "Bir ad girin.",
-      "category": "Bütçelenecek kategoriyi seçin.",
       "amount": "Tutar sıfırdan büyük olmalı."
     },
     "account": "Hesap",
     "allAccounts": "Tüm hesaplar",
+    "allCategories": "Tüm kategoriler",
     "daysLeft_one": "{{count}} gün kaldı",
     "daysLeft_other": "{{count}} gün kaldı",
     "overTitle": "Bütçe aşıldı",

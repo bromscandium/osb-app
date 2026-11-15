@@ -249,11 +249,11 @@
     },
     "errors": {
       "name": "Escribe un nombre.",
-      "category": "Elige una categoría para presupuestar.",
       "amount": "El importe debe ser mayor que cero."
     },
     "account": "Cuenta",
     "allAccounts": "Todas las cuentas",
+    "allCategories": "Todas las categorías",
     "daysLeft_one": "Queda {{count}} día",
     "daysLeft_many": "Quedan {{count}} días",
     "daysLeft_other": "Quedan {{count}} días",

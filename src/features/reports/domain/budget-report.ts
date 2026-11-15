@@ -23,7 +23,7 @@ export interface BudgetSetting {
   period: BudgetPeriod;
   endsOn: string | null;
   id: string;
-  categoryId: string;
+  categoryId: string | null;
   categoryName: string | null;
   categoryIcon: string | null;
   categoryColor: string | null;
@@ -52,7 +52,11 @@ export const budgetLines = (
     .map((setting) => {
       const spent = rows
         .filter((row) => row.type === 'expense')
-        .filter((row) => row.categoryId === setting.categoryId)
+        .filter(
+          (row) =>
+            setting.categoryId === null ||
+            row.categoryId === setting.categoryId,
+        )
         .filter((row) =>
           setting.accountId ? row.accountId === setting.accountId : true,
         )

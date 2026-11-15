@@ -249,11 +249,11 @@
     },
     "errors": {
       "name": "Saisissez un nom.",
-      "category": "Choisissez une catégorie à budgéter.",
       "amount": "Le montant doit dépasser zéro."
     },
     "account": "Compte",
     "allAccounts": "Tous les comptes",
+    "allCategories": "Toutes les catégories",
     "daysLeft_one": "Il reste {{count}} jour",
     "daysLeft_many": "Il reste {{count}} jours",
     "daysLeft_other": "Il reste {{count}} jours",
