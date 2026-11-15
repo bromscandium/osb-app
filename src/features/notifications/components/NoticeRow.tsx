@@ -11,7 +11,8 @@ interface Props {
   onChange: (channel: NoticeChannel, value: boolean) => void;
 }
 
-const COLUMN = 'w-20 items-center';
+const COLUMN = 'flex-1 items-center';
+const LEAD = { flex: 3 } as const;
 
 export const NoticeHeadings = ({
   title,
@@ -21,7 +22,7 @@ export const NoticeHeadings = ({
   labels: string[];
 }) => (
   <View className="flex-row items-end gap-2 pb-1">
-    <Text variant="label" className="flex-1">
+    <Text variant="label" style={LEAD}>
       {title}
     </Text>
 
@@ -48,7 +49,7 @@ export const NoticeRow = ({
   onChange,
 }: Props) => (
   <View className="flex-row items-center gap-2 py-2">
-    <View className="flex-1">
+    <View style={LEAD}>
       <Text variant="label">{label}</Text>
     </View>
 
