@@ -114,6 +114,7 @@ const Choices = ({
 
   return (
     <SheetScrollView
+      style={{ flexShrink: 1 }}
       showsVerticalScrollIndicator={false}
       scrollEventThrottle={64}
       onScroll={({ nativeEvent }) => {

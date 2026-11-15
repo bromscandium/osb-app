@@ -1,4 +1,13 @@
-export const STARTER_CURRENCIES = ['USD', 'EUR', 'UAH'] as const;
+export const STARTER_CURRENCIES = [
+  'USD',
+  'EUR',
+  'UAH',
+  'BTC',
+  'ETH',
+  'USDT',
+  'XAU',
+  'XAG',
+] as const;
 export const FREQUENT_SHOWN = 5;
 export const CURRENCY_PAGE = 20;
 
@@ -6,7 +15,7 @@ export const frequentCodes = (
   used: readonly string[],
   available: ReadonlySet<string>,
 ): string[] =>
-  (used.length > 0 ? used : STARTER_CURRENCIES)
+  (used.some((code) => available.has(code)) ? used : STARTER_CURRENCIES)
     .filter((code) => available.has(code))
     .slice(0, FREQUENT_SHOWN);
 

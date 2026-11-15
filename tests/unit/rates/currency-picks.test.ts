@@ -15,6 +15,13 @@ describe('frequent currencies', () => {
     ).toEqual(['CZK', 'EUR', 'PLN', 'GBP', 'UAH']);
   });
 
+  it('falls back to the starters of a kind nothing was used in', () => {
+    expect(frequentCodes(['CZK'], new Set(['BTC', 'ETH', 'SOL']))).toEqual([
+      'BTC',
+      'ETH',
+    ]);
+  });
+
   it('skips a used code that is no longer offered', () => {
     expect(frequentCodes(['XYZ', 'CZK'], available)).toEqual(['CZK']);
   });
