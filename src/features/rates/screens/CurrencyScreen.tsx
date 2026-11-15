@@ -121,7 +121,7 @@ const CurrencyScreen = () => {
 
   return (
     <DrawerScreen padded={false} title={t('currency.title')}>
-      {table === null && refreshing ? (
+      {(table === null && refreshing) || used === undefined ? (
         <View className="flex-1 items-center justify-center">
           <Loader />
         </View>
