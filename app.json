@@ -258,7 +258,13 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#2DD4BF"
+          "color": "#2DD4BF",
+          "sounds": [
+            "./sounds/budget_near.wav",
+            "./sounds/budget_over.wav",
+            "./sounds/recurring_due.wav",
+            "./sounds/drafts_waiting.wav"
+          ]
         }
       ],
       "expo-background-task",

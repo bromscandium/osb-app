@@ -19,6 +19,7 @@ export const useNoticeChannels = (ready: boolean): void => {
       name: t(entry.labelKey),
       description: t(entry.hintKey),
       loudness: entry.loudness,
+      sound: entry.sound,
     }));
 
     let live = true;
