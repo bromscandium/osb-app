@@ -423,8 +423,6 @@
     "linked": "Conta associada",
     "linkFailed": "Não foi possível associar esta conta",
     "loadAccounts": "Carregar contas",
-    "banksTab": "Bancos",
-    "cryptosTab": "Cripto",
     "draftFirst": "Guardar como rascunho"
   },
   "appearance": {

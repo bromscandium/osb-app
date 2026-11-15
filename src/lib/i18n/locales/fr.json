@@ -423,8 +423,6 @@
     "linked": "Compte lié",
     "linkFailed": "Impossible de lier ce compte",
     "loadAccounts": "Charger les comptes",
-    "banksTab": "Banques",
-    "cryptosTab": "Cryptos",
     "draftFirst": "Enregistrer en brouillon"
   },
   "appearance": {

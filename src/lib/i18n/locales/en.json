@@ -418,8 +418,6 @@
     "linked": "Account linked",
     "linkFailed": "Could not link this account",
     "loadAccounts": "Load accounts",
-    "banksTab": "Banks",
-    "cryptosTab": "Cryptos",
     "draftFirst": "Save as draft"
   },
   "appearance": {

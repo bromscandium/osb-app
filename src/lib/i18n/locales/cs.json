@@ -428,8 +428,6 @@
     "linked": "Účet propojen",
     "linkFailed": "Účet se nepodařilo propojit",
     "loadAccounts": "Načíst účty",
-    "banksTab": "Banky",
-    "cryptosTab": "Kryptoměny",
     "draftFirst": "Ukládat jako koncept"
   },
   "appearance": {

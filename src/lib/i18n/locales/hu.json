@@ -418,8 +418,6 @@
     "linked": "Számla összekapcsolva",
     "linkFailed": "A számlát nem sikerült összekapcsolni",
     "loadAccounts": "Számlák betöltése",
-    "banksTab": "Bankok",
-    "cryptosTab": "Kriptók",
     "draftFirst": "Mentés piszkozatként"
   },
   "appearance": {

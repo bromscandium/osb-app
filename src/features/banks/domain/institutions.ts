@@ -205,3 +205,8 @@ export const connectableNow = (institution: Institution): boolean =>
 
 export const holdingOf = (institutionId: string | null): Holding =>
   institutions.find((entry) => entry.id === institutionId)?.holds ?? 'bank';
+
+export const NOTICES_TAB = 'notices';
+
+export const apiInstitutions: readonly Institution[] =
+  institutions.filter(connectableNow);

@@ -428,8 +428,6 @@
     "linked": "Účet prepojený",
     "linkFailed": "Účet sa nepodarilo prepojiť",
     "loadAccounts": "Načítať účty",
-    "banksTab": "Banky",
-    "cryptosTab": "Kryptomeny",
     "draftFirst": "Ukladať ako koncept"
   },
   "appearance": {

@@ -423,8 +423,6 @@
     "linked": "Conto collegato",
     "linkFailed": "Impossibile collegare questo conto",
     "loadAccounts": "Carica i conti",
-    "banksTab": "Banche",
-    "cryptosTab": "Cripto",
     "draftFirst": "Salva come bozza"
   },
   "appearance": {

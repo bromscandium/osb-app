@@ -418,8 +418,6 @@
     "linked": "Kontot kopplat",
     "linkFailed": "Det gick inte att koppla kontot",
     "loadAccounts": "Ladda konton",
-    "banksTab": "Banker",
-    "cryptosTab": "Kryptovalutor",
     "draftFirst": "Spara som utkast"
   },
   "appearance": {

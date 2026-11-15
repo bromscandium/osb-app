@@ -413,8 +413,6 @@
     "linked": "계좌를 연결했습니다",
     "linkFailed": "이 계좌를 연결할 수 없습니다",
     "loadAccounts": "계좌 불러오기",
-    "banksTab": "은행",
-    "cryptosTab": "가상자산",
     "draftFirst": "초안으로 저장"
   },
   "appearance": {
