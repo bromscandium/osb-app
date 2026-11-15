@@ -134,20 +134,21 @@ const RecurringScreen = () => {
                   <View className="flex-1">
                     <Text>{template.note ?? t('recurring.untitled')}</Text>
                     <Text variant="caption">
-                      {t(`recurring.frequencies.${item.frequency}`)}
                       {item.nextRunAt
-                        ? ` · ${t('recurring.next', {
+                        ? `${t('recurring.next', {
                             date: new Intl.DateTimeFormat(i18n.language, {
                               dateStyle: 'medium',
                             }).format(new Date(item.nextRunAt)),
                           })}`
-                        : ` · ${t('recurring.finished')}`}
+                        : t('recurring.finished')}
                     </Text>
                   </View>
 
-                  <Text>
+                  <Text
+                    tone={template.type === 'income' ? 'income' : 'expense'}
+                  >
                     {formatMoney(
-                      microsFromRaw(template.amount),
+                      microsFromRaw(Math.abs(Number(template.amount))),
                       template.currency,
                       { locale: i18n.language },
                     )}
