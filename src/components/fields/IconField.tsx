@@ -163,7 +163,7 @@ const IconPreview = ({
     {isPhoneIcon(value) ? (
       <Image
         source={{ uri: phoneIconUri(value ?? '') }}
-        style={PREVIEW}
+        style={[PREVIEW, { borderWidth: 2, borderColor: color }]}
         accessibilityIgnoresInvertColors
       />
     ) : (

@@ -1,4 +1,8 @@
+import { Image } from 'expo-image';
 import { View } from 'react-native';
+
+import { PHONE_RING } from '@/components/rows/EntityBadge';
+import { isPhoneIcon, phoneIconUri } from '@/lib/phone-icons';
 
 import { Icon } from '@/components/icons/Icon';
 import { asIconName, type IconName } from '@/components/icons/names';
@@ -49,12 +53,32 @@ export const PairBadge = ({ from, to, fallback, size: base = 32 }: Props) => {
             justifyContent: 'center',
           }}
         >
-          <Icon
-            name={asIconName(one.icon) ?? fallback}
-            size={glyph}
-            color="#FFFFFFE6"
-            strokeWidth={2}
-          />
+          {isPhoneIcon(one.icon) ? (
+            <>
+              <Image
+                source={{ uri: phoneIconUri(one.icon ?? '') }}
+                style={{ width: size, height: size }}
+                accessibilityIgnoresInvertColors
+              />
+              <View
+                pointerEvents="none"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  borderRadius: half,
+                  borderWidth: PHONE_RING,
+                  borderColor: tint,
+                }}
+              />
+            </>
+          ) : (
+            <Icon
+              name={asIconName(one.icon) ?? fallback}
+              size={glyph}
+              color="#FFFFFFE6"
+              strokeWidth={2}
+            />
+          )}
         </View>
       </View>
     );

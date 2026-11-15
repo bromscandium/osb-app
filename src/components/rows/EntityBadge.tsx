@@ -19,6 +19,8 @@ interface Props {
   size?: number;
 }
 
+export const PHONE_RING = 2;
+
 export const EntityBadge = ({
   name,
   icon,
@@ -31,11 +33,23 @@ export const EntityBadge = ({
 
   if (isPhoneIcon(icon))
     return (
-      <Image
-        source={{ uri: phoneIconUri(icon ?? '') }}
-        style={{ width: size, height: size, borderRadius: size / 2 }}
-        accessibilityIgnoresInvertColors
-      />
+      <View style={{ width: size, height: size }}>
+        <Image
+          source={{ uri: phoneIconUri(icon ?? '') }}
+          style={{ width: size, height: size, borderRadius: size / 2 }}
+          accessibilityIgnoresInvertColors
+        />
+        <View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            borderRadius: size / 2,
+            borderWidth: PHONE_RING,
+            borderColor: resolved,
+          }}
+        />
+      </View>
     );
 
   return (
