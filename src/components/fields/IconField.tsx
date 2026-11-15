@@ -31,6 +31,7 @@ import { useDebounced } from '@/hooks/useDebounced';
 
 const ICON_LIST_HEIGHT = 380;
 const PHONE = 'phone';
+const FIELD_SIDE = 52;
 const PREVIEW = { width: 28, height: 28, borderRadius: 14 } as const;
 
 const withPhone = <T extends { id: string }>(
@@ -40,15 +41,11 @@ const withPhone = <T extends { id: string }>(
   phone: boolean,
 ) => {
   if (!phone) return groups;
-  const [first, ...rest] = groups;
 
-  return first
-    ? [
-        first,
-        { id: PHONE, labelKey: 'icons.phone' as const, icons: [] },
-        ...rest,
-      ]
-    : groups;
+  return [
+    ...groups,
+    { id: PHONE, labelKey: 'icons.phone' as const, icons: [] },
+  ];
 };
 
 const cellFor = (room: number): number | undefined =>
@@ -98,6 +95,7 @@ const SearchRow = ({
     {rescan ? (
       <IconButton
         icon="RefreshCw"
+        side={FIELD_SIDE}
         label={rescanLabel}
         tone={tone}
         disabled={rescan.busy}
@@ -333,7 +331,7 @@ export const IconField = ({
           onChange={setQuery}
         />
 
-        <View className="pb-3">
+        <View className="-mx-4 pb-3">
           <TabStrip
             tabs={groups.map((one) => ({
               value: one.id,
