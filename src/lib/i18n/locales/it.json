@@ -200,7 +200,6 @@
     "currency": "Valuta",
     "openingBalance": "Saldo iniziale",
     "hidden": "Nascondi dagli elenchi",
-    "hiddenHint": "Continua a contare nei totali, semplicemente non si vede in automatico.",
     "notFound": "Questo conto non esiste più",
     "archive": "Archivia il conto",
     "errors": {

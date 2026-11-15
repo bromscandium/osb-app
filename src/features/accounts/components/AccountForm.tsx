@@ -236,7 +236,6 @@ export const AccountForm = ({
 
           <ToggleRow
             label={t('accounts.hidden')}
-            hint={t('accounts.hiddenHint')}
             value={form.hidden}
             onValueChange={(value) => update('hidden', value)}
           />

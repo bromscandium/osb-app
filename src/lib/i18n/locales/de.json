@@ -198,7 +198,6 @@
     "currency": "Währung",
     "openingBalance": "Anfangsbestand",
     "hidden": "In Listen ausblenden",
-    "hiddenHint": "Zählt weiter zu den Summen, wird nur nicht standardmäßig angezeigt.",
     "notFound": "Dieses Konto gibt es nicht mehr",
     "archive": "Konto archivieren",
     "errors": {

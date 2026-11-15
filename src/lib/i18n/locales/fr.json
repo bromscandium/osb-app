@@ -200,7 +200,6 @@
     "currency": "Devise",
     "openingBalance": "Solde initial",
     "hidden": "Masquer dans les listes",
-    "hiddenHint": "Toujours compté dans les totaux, simplement pas affiché par défaut.",
     "notFound": "Ce compte n’existe plus",
     "archive": "Archiver le compte",
     "errors": {

@@ -198,7 +198,6 @@
     "currency": "Currency",
     "openingBalance": "Opening balance",
     "hidden": "Hide from lists",
-    "hiddenHint": "Still counted in totals, just not shown by default.",
     "notFound": "This account no longer exists",
     "archive": "Archive account",
     "errors": {

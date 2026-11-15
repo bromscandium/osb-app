@@ -196,7 +196,6 @@
     "currency": "货币",
     "openingBalance": "期初余额",
     "hidden": "在列表中隐藏",
-    "hiddenHint": "仍会计入合计，只是默认不显示。",
     "notFound": "这个账户已不存在",
     "archive": "归档账户",
     "errors": {

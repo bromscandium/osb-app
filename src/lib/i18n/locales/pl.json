@@ -202,7 +202,6 @@
     "currency": "Waluta",
     "openingBalance": "Saldo początkowe",
     "hidden": "Ukryj na listach",
-    "hiddenHint": "Nadal liczy się do sum, tylko nie pokazuje się domyślnie.",
     "notFound": "To konto już nie istnieje",
     "archive": "Archiwizuj konto",
     "errors": {

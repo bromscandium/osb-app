@@ -200,7 +200,6 @@
     "currency": "Monedă",
     "openingBalance": "Sold inițial",
     "hidden": "Ascunde din liste",
-    "hiddenHint": "Se numără în continuare la totaluri, doar că nu apare implicit.",
     "notFound": "Acest cont nu mai există",
     "archive": "Arhivează contul",
     "errors": {

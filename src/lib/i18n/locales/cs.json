@@ -202,7 +202,6 @@
     "currency": "Měna",
     "openingBalance": "Počáteční zůstatek",
     "hidden": "Skrýt v seznamech",
-    "hiddenHint": "Do součtů se počítá dál, jen se standardně nezobrazuje.",
     "notFound": "Tento účet už neexistuje",
     "archive": "Archivovat účet",
     "errors": {

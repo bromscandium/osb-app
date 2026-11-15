@@ -198,7 +198,6 @@
     "currency": "Pénznem",
     "openingBalance": "Nyitó egyenleg",
     "hidden": "Elrejtés a listákból",
-    "hiddenHint": "Az összesítésekbe továbbra is beleszámít, csak alapból nem látszik.",
     "notFound": "Ez a számla már nem létezik",
     "archive": "Számla archiválása",
     "errors": {

@@ -196,7 +196,6 @@
     "currency": "Mata uang",
     "openingBalance": "Saldo awal",
     "hidden": "Sembunyikan dari daftar",
-    "hiddenHint": "Tetap dihitung dalam total, hanya tidak ditampilkan secara bawaan.",
     "notFound": "Akun ini sudah tidak ada",
     "archive": "Arsipkan akun",
     "errors": {

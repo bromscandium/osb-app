@@ -198,7 +198,6 @@
     "currency": "Para birimi",
     "openingBalance": "Açılış bakiyesi",
     "hidden": "Listelerde gizle",
-    "hiddenHint": "Toplamlara yine sayılır, yalnızca varsayılan olarak görünmez.",
     "notFound": "Bu hesap artık yok",
     "archive": "Hesabı arşivle",
     "errors": {

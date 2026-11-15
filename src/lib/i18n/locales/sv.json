@@ -198,7 +198,6 @@
     "currency": "Valuta",
     "openingBalance": "Ingående saldo",
     "hidden": "Dölj i listor",
-    "hiddenHint": "Räknas fortfarande i summorna, visas bara inte som standard.",
     "notFound": "Det här kontot finns inte längre",
     "archive": "Arkivera kontot",
     "errors": {

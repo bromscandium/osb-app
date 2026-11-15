@@ -196,7 +196,6 @@
     "currency": "通貨",
     "openingBalance": "期首残高",
     "hidden": "一覧から隠す",
-    "hiddenHint": "合計には引き続き含まれ、初期状態で表示されないだけです。",
     "notFound": "この口座はもうありません",
     "archive": "口座をアーカイブ",
     "errors": {

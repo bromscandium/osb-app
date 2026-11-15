@@ -196,7 +196,6 @@
     "currency": "Tiền tệ",
     "openingBalance": "Số dư đầu",
     "hidden": "Ẩn khỏi danh sách",
-    "hiddenHint": "Vẫn được tính vào tổng, chỉ là mặc định không hiện.",
     "notFound": "Tài khoản này không còn nữa",
     "archive": "Lưu trữ tài khoản",
     "errors": {
