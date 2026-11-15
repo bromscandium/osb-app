@@ -29,7 +29,10 @@ import {
 } from '@/lib/db/repositories/transactions';
 import { useTheme } from '@/lib/theme';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
-import { AssistantComposer } from '@/features/transactions/components/AssistantComposer';
+import {
+  AssistantSheet,
+  FormActionRow,
+} from '@/features/transactions/components/AssistantSheet';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { Confirm } from '@/components/overlays/Confirm';
@@ -62,9 +65,6 @@ const NewTransactionScreen = () => {
   const [leaving, setLeaving] = useState(false);
   const body = useRef<ScrollView | null>(null);
 
-  const reachComposer = useCallback(() => {
-    setTimeout(() => body.current?.scrollToEnd({ animated: true }), 260);
-  }, []);
   const fillRef = useRef<((draft: EntryReply) => void) | null>(null);
   const prefs = useTransactionPrefs();
   const { i18n } = useTranslation();
@@ -179,29 +179,32 @@ const NewTransactionScreen = () => {
         bindFill={(run) => {
           fillRef.current = run;
         }}
-        below={
-          prefs.assistantButton ? (
-            <AssistantComposer
-              onFocus={reachComposer}
-              context={context}
-              past={past ?? []}
-              listensFirst={prefs.assistantVoiceFirst}
-              onFilled={(draft) => {
-                fillRef.current?.(draft);
-
-                if (prefs.assistantAutoSave) void submitRef.current?.();
-              }}
-            />
-          ) : undefined
-        }
         after={
-          <PhotoButton
-            photos={waiting.map((uri) => ({ id: uri, uri }))}
-            onAdd={(uri) => setWaiting((held) => [...held, uri])}
-            onRemove={(photo) =>
-              setWaiting((held) => held.filter((uri) => uri !== photo.uri))
+          <FormActionRow
+            photo={
+              <PhotoButton
+                photos={waiting.map((uri) => ({ id: uri, uri }))}
+                onAdd={(uri) => setWaiting((held) => [...held, uri])}
+                onRemove={(photo) =>
+                  setWaiting((held) => held.filter((uri) => uri !== photo.uri))
+                }
+                onRead={(receipt) => fillRef.current?.(fromReceipt(receipt))}
+              />
             }
-            onRead={(receipt) => fillRef.current?.(fromReceipt(receipt))}
+            assistant={
+              prefs.assistantButton ? (
+                <AssistantSheet
+                  context={context}
+                  past={past ?? []}
+                  listensFirst={prefs.assistantVoiceFirst}
+                  onFilled={(draft) => {
+                    fillRef.current?.(draft);
+
+                    if (prefs.assistantAutoSave) void submitRef.current?.();
+                  }}
+                />
+              ) : null
+            }
           />
         }
         initial={formFromPrefill(prefill, baseCurrency, defaultOccurredAt)}
