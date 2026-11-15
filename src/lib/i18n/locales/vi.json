@@ -1114,14 +1114,10 @@
     "tabSystem": "Thông báo",
     "tabInApp": "Trong ứng dụng",
     "budgetNear": "Ngân hàng gần hết",
-    "budgetNearHint": "Khi ngân sách vượt quá chín phần mười giới hạn.",
     "budgetOver": "Vượt ngân sách",
-    "budgetOverHint": "Khi ngân sách vượt quá giới hạn.",
     "recurringDue": "Đến hạn thanh toán định kỳ",
-    "recurringDueHint": "Mỗi khoản thanh toán bạn nhập thủ công có lời nhắc riêng — trước một ngày lúc 12:00, trừ khi bạn đặt khác trong trình chỉnh sửa của nó.",
     "recurringDueBody": "{{name}} đã đến hạn",
     "draftsWaiting": "Bản nháp đang chờ",
-    "draftsWaitingHint": "Một số ghi chép vẫn là bản nháp.",
     "draftsCount_other": "{{count}} bản nháp đang chờ được điền.",
     "systemHint": "Gửi qua Android, xuất hiện khi ứng dụng đóng.",
     "inAppHint": "Hiển thị dạng thông báo nổi khi ứng dụng đang mở.",
@@ -1140,7 +1136,6 @@
     "channelSync": "Đồng bộ",
     "channelSyncHint": "Những gì ngân hàng tự ghi vào sổ.",
     "confirmations": "Hiện xác nhận trong ứng dụng",
-    "confirmationsHint": "Lỗi luôn được hiện.",
     "general": "Chung"
   },
   "notices": {

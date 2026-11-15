@@ -15,7 +15,6 @@ export type NoticeChannel = (typeof noticeChannels)[number];
 export interface NoticeEntry {
   key: NoticeKind;
   labelKey: TranslationKey;
-  hintKey: TranslationKey;
   scheduled: boolean;
 }
 
@@ -23,25 +22,21 @@ export const noticeList: NoticeEntry[] = [
   {
     key: 'budgetNear',
     labelKey: 'notifications.budgetNear',
-    hintKey: 'notifications.budgetNearHint',
     scheduled: false,
   },
   {
     key: 'budgetOver',
     labelKey: 'notifications.budgetOver',
-    hintKey: 'notifications.budgetOverHint',
     scheduled: false,
   },
   {
     key: 'recurringDue',
     labelKey: 'notifications.recurringDue',
-    hintKey: 'notifications.recurringDueHint',
     scheduled: true,
   },
   {
     key: 'draftsWaiting',
     labelKey: 'notifications.draftsWaiting',
-    hintKey: 'notifications.draftsWaitingHint',
     scheduled: true,
   },
 ];

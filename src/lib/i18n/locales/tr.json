@@ -1127,14 +1127,10 @@
     "tabSystem": "Bildirimler",
     "tabInApp": "Uygulama içinde",
     "budgetNear": "Bütçe tükenmek üzere",
-    "budgetNearHint": "Bir bütçe sınırının onda dokuzunu aştığında.",
     "budgetOver": "Bütçe aşıldı",
-    "budgetOverHint": "Bir bütçe sınırını aştığında.",
     "recurringDue": "Düzenli ödeme vakti",
-    "recurringDueHint": "El ile girdiğiniz her ödemenin kendi hatırlatıcısı vardır; düzenleyicisinde başka ayarlanmadıkça bir gün önce saat 12:00’de.",
     "recurringDueBody": "{{name}} ödemesinin vakti geldi",
     "draftsWaiting": "Taslaklar bekliyor",
-    "draftsWaitingHint": "Bazı kayıtlar hâlâ taslak.",
     "draftsCount_one": "{{count}} taslak doldurulmayı bekliyor.",
     "draftsCount_other": "{{count}} taslak doldurulmayı bekliyor.",
     "systemHint": "Android tarafından gönderilir, uygulama kapalıyken gelir.",
@@ -1154,7 +1150,6 @@
     "channelSync": "Eşitleme",
     "channelSyncHint": "Bankanın deftere kendi yazdıkları.",
     "confirmations": "Onayları uygulamada göster",
-    "confirmationsHint": "Hatalar her zaman gösterilir.",
     "general": "Genel"
   },
   "notices": {

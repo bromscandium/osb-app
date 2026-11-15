@@ -1153,14 +1153,10 @@
     "tabSystem": "Powiadomienia",
     "tabInApp": "W aplikacji",
     "budgetNear": "Budżet na wyczerpaniu",
-    "budgetNearHint": "Gdy wydatki przekroczą dziewięć dziesiątych limitu.",
     "budgetOver": "Budżet przekroczony",
-    "budgetOverHint": "Gdy wydatki przekroczą limit.",
     "recurringDue": "Nadchodząca płatność cykliczna",
-    "recurringDueHint": "Każda płatność dodawana ręcznie ma własne przypomnienie — dzień wcześniej o 12:00, chyba że w jej edytorze ustawisz inaczej.",
     "recurringDueBody": "Termin płatności: {{name}}",
     "draftsWaiting": "Szkice czekają",
-    "draftsWaitingHint": "Część wpisów wciąż jest szkicami.",
     "draftsCount_one": "{{count}} szkic czeka na uzupełnienie.",
     "draftsCount_few": "{{count}} szkice czekają na uzupełnienie.",
     "draftsCount_many": "{{count}} szkiców czeka na uzupełnienie.",
@@ -1182,7 +1178,6 @@
     "channelSync": "Synchronizacja",
     "channelSyncHint": "Co bank zapisał do księgi sam.",
     "confirmations": "Pokazuj potwierdzenia w aplikacji",
-    "confirmationsHint": "Błędy są pokazywane zawsze.",
     "general": "Ogólne"
   },
   "notices": {

@@ -1114,14 +1114,10 @@
     "tabSystem": "Notifikasi",
     "tabInApp": "Di dalam aplikasi",
     "budgetNear": "Anggaran hampir habis",
-    "budgetNearHint": "Ketika anggaran melewati sembilan persepuluh dari batasnya.",
     "budgetOver": "Anggaran terlampaui",
-    "budgetOverHint": "Ketika pengeluaran melebihi batas anggaran.",
     "recurringDue": "Jatuh tempo pembayaran berulang",
-    "recurringDueHint": "Setiap pembayaran yang Anda catat manual punya pengingat sendiri — sehari sebelumnya pukul 12:00, kecuali diatur lain di editornya.",
     "recurringDueBody": "{{name}} sudah jatuh tempo",
     "draftsWaiting": "Ada draf menunggu",
-    "draftsWaitingHint": "Sebagian catatan masih berupa draf.",
     "draftsCount_other": "{{count}} draf menunggu untuk dilengkapi.",
     "systemHint": "Dikirim oleh Android, diterima saat aplikasi ditutup.",
     "inAppHint": "Ditampilkan sebagai toast saat aplikasi terbuka.",
@@ -1140,7 +1136,6 @@
     "channelSync": "Sinkronisasi",
     "channelSyncHint": "Apa yang ditulis bank sendiri ke dalam buku.",
     "confirmations": "Tampilkan konfirmasi di aplikasi",
-    "confirmationsHint": "Kesalahan selalu ditampilkan.",
     "general": "Umum"
   },
   "notices": {

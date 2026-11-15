@@ -1140,14 +1140,10 @@
     "tabSystem": "Notificări",
     "tabInApp": "În aplicație",
     "budgetNear": "Buget aproape epuizat",
-    "budgetNearHint": "Când un buget depășește nouă zecimi din limită.",
     "budgetOver": "Buget depășit",
-    "budgetOverHint": "Când un buget depășește limita.",
     "recurringDue": "Plată recurentă scadentă",
-    "recurringDueHint": "Fiecare plată introdusă manual are propriul memento — cu o zi înainte, la 12:00, dacă nu setați altfel în editorul ei.",
     "recurringDueBody": "{{name}} are scadența",
     "draftsWaiting": "Ciornele așteaptă",
-    "draftsWaitingHint": "O parte dintre înregistrări sunt încă ciorne.",
     "draftsCount_one": "{{count}} ciornă așteaptă să fie completată.",
     "draftsCount_few": "{{count}} ciorne așteaptă să fie completate.",
     "draftsCount_other": "{{count}} de ciorne așteaptă să fie completate.",
@@ -1168,7 +1164,6 @@
     "channelSync": "Sincronizare",
     "channelSyncHint": "Ce a scris banca în registru singură.",
     "confirmations": "Arată confirmările în aplicație",
-    "confirmationsHint": "Erorile sunt arătate întotdeauna.",
     "general": "General"
   },
   "notices": {

@@ -1114,14 +1114,10 @@
     "tabSystem": "通知",
     "tabInApp": "应用内",
     "budgetNear": "预算即将用尽",
-    "budgetNearHint": "当预算使用达到十分之九时。",
     "budgetOver": "预算已超支",
-    "budgetOverHint": "当预算超出限额时。",
     "recurringDue": "定期付款到期",
-    "recurringDueHint": "每笔手动记账的付款都有自己的提醒——默认提前一天的 12:00，可在其编辑器中更改。",
     "recurringDueBody": "{{name}} 已到期",
     "draftsWaiting": "有草稿在等你",
-    "draftsWaitingHint": "有些记录仍是草稿。",
     "draftsCount_other": "有 {{count}} 条草稿等待填写。",
     "systemHint": "由 Android 发送，应用关闭时也会送达。",
     "inAppHint": "应用打开时以浮动提示显示。",
@@ -1140,7 +1136,6 @@
     "channelSync": "同步",
     "channelSyncHint": "银行自行写入账本的内容。",
     "confirmations": "在应用内显示确认",
-    "confirmationsHint": "错误始终显示。",
     "general": "通用"
   },
   "notices": {

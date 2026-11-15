@@ -1127,14 +1127,10 @@
     "tabSystem": "Aviseringar",
     "tabInApp": "I appen",
     "budgetNear": "Budget nästan slut",
-    "budgetNearHint": "När en budget passerar nio tiondelar av sin gräns.",
     "budgetOver": "Budget överskriden",
-    "budgetOverHint": "När en budget passerar sin gräns.",
     "recurringDue": "Återkommande betalning förfaller",
-    "recurringDueHint": "Varje betalning du bokför manuellt har en egen påminnelse – dagen före kl. 12:00, om inget annat anges i dess redigerare.",
     "recurringDueBody": "{{name}} förfaller",
     "draftsWaiting": "Utkast väntar",
-    "draftsWaitingHint": "Vissa poster är fortfarande utkast.",
     "draftsCount_one": "{{count}} utkast väntar på att fyllas i.",
     "draftsCount_other": "{{count}} utkast väntar på att fyllas i.",
     "systemHint": "Skickas av Android, kommer fram när appen är stängd.",
@@ -1154,7 +1150,6 @@
     "channelSync": "Synkronisering",
     "channelSyncHint": "Vad en bank skrev in i boken på egen hand.",
     "confirmations": "Visa bekräftelser i appen",
-    "confirmationsHint": "Fel visas alltid.",
     "general": "Allmänt"
   },
   "notices": {

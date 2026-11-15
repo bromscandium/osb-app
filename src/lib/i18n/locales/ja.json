@@ -1114,14 +1114,10 @@
     "tabSystem": "通知",
     "tabInApp": "アプリ内",
     "budgetNear": "予算残高わずか",
-    "budgetNearHint": "予算の9割を超えたとき。",
     "budgetOver": "予算超過",
-    "budgetOverHint": "予算の上限を超えたとき。",
     "recurringDue": "定期支払いの期限",
-    "recurringDueHint": "手動で記録する支払いにはそれぞれ専用のリマインダーがあります。編集画面で変更しない限り、前日の12:00です。",
     "recurringDueBody": "{{name}}の支払期限です",
     "draftsWaiting": "下書きが待っています",
-    "draftsWaitingHint": "いくつかの記録はまだ下書きです。",
     "draftsCount_other": "{{count}} 件の下書きが入力を待っています。",
     "systemHint": "Androidから送信され、アプリを閉じていても届きます。",
     "inAppHint": "アプリを開いている間にトースト通知として表示されます。",
@@ -1140,7 +1136,6 @@
     "channelSync": "同期",
     "channelSyncHint": "銀行が自分で帳簿に書いたもの。",
     "confirmations": "アプリ内の確認を表示",
-    "confirmationsHint": "エラーは常に表示されます。",
     "general": "一般"
   },
   "notices": {

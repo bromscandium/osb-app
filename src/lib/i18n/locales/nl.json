@@ -1127,14 +1127,10 @@
     "tabSystem": "Meldingen",
     "tabInApp": "In de app",
     "budgetNear": "Budget bijna bereikt",
-    "budgetNearHint": "Wanneer een budget negen tiende van zijn limiet overschrijdt.",
     "budgetOver": "Budget overschreden",
-    "budgetOverHint": "Wanneer een budget zijn limiet overschrijdt.",
     "recurringDue": "Terugkerende betaling verschuldigd",
-    "recurringDueHint": "Elke betaling die je handmatig plaatst heeft een eigen herinnering: een dag van tevoren om 12:00, tenzij anders ingesteld in de editor.",
     "recurringDueBody": "{{name}} is verschuldigd",
     "draftsWaiting": "Concepten wachten",
-    "draftsWaitingHint": "Sommige boekingen zijn nog concept.",
     "draftsCount_one": "{{count}} concept wacht om ingevuld te worden.",
     "draftsCount_other": "{{count}} concepten wachten om ingevuld te worden.",
     "systemHint": "Verzonden door Android, komt aan met de app gesloten.",
@@ -1154,7 +1150,6 @@
     "channelSync": "Synchronisatie",
     "channelSyncHint": "Wat een bank zelf in het boek schreef.",
     "confirmations": "Bevestigingen in de app tonen",
-    "confirmationsHint": "Fouten worden altijd getoond.",
     "general": "Algemeen"
   },
   "notices": {

@@ -1127,14 +1127,10 @@
     "tabSystem": "Benachrichtigungen",
     "tabInApp": "In der App",
     "budgetNear": "Budget fast aufgebraucht",
-    "budgetNearHint": "Wenn ein Budget neun Zehntel seines Limits erreicht.",
     "budgetOver": "Budget überschritten",
-    "budgetOverHint": "Wenn ein Budget sein Limit überschreitet.",
     "recurringDue": "Wiederkehrende Zahlung fällig",
-    "recurringDueHint": "Jede manuell gebuchte Zahlung hat ihre eigene Erinnerung – einen Tag vorher um 12:00, sofern in ihrem Editor nichts anderes eingestellt ist.",
     "recurringDueBody": "{{name}} ist fällig",
     "draftsWaiting": "Entwürfe warten",
-    "draftsWaitingHint": "Einige Einträge sind noch Entwürfe.",
     "draftsCount_one": "{{count}} Entwurf wartet darauf, ausgefüllt zu werden.",
     "draftsCount_other": "{{count}} Entwürfe warten darauf, ausgefüllt zu werden.",
     "systemHint": "Von Android gesendet, erscheint auch bei geschlossener App.",
@@ -1154,7 +1150,6 @@
     "channelSync": "Synchronisierung",
     "channelSyncHint": "Was eine Bank selbst ins Buch geschrieben hat.",
     "confirmations": "Bestätigungen in der App zeigen",
-    "confirmationsHint": "Fehler werden immer gezeigt.",
     "general": "Allgemein"
   },
   "notices": {

@@ -1153,14 +1153,10 @@
     "tabSystem": "Oznámení",
     "tabInApp": "V aplikaci",
     "budgetNear": "Rozpočet téměř vyčerpán",
-    "budgetNearHint": "Když rozpočet překročí devět desetin svého limitu.",
     "budgetOver": "Rozpočet překročen",
-    "budgetOverHint": "Když rozpočet překročí svůj limit.",
     "recurringDue": "Splatnost opakované platby",
-    "recurringDueHint": "Každá platba zadávaná ručně má vlastní připomínku – den předem ve 12:00, pokud v jejím editoru nenastavíte jinak.",
     "recurringDueBody": "Splatnost platby {{name}}",
     "draftsWaiting": "Koncepty čekají",
-    "draftsWaitingHint": "Část záznamů jsou stále koncepty.",
     "draftsCount_one": "{{count}} koncept čeká na doplnění.",
     "draftsCount_few": "{{count}} koncepty čekají na doplnění.",
     "draftsCount_many": "{{count}} konceptu čeká na doplnění.",
@@ -1182,7 +1178,6 @@
     "channelSync": "Synchronizace",
     "channelSyncHint": "Co banka zapsala do knihy sama.",
     "confirmations": "Zobrazovat potvrzení v aplikaci",
-    "confirmationsHint": "Chyby se zobrazují vždy.",
     "general": "Obecné"
   },
   "notices": {

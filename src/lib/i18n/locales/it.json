@@ -1140,14 +1140,10 @@
     "tabSystem": "Notifiche",
     "tabInApp": "Nell'app",
     "budgetNear": "Budget quasi esaurito",
-    "budgetNearHint": "Quando un budget supera nove decimi del suo limite.",
     "budgetOver": "Budget superato",
-    "budgetOverHint": "Quando un budget supera il suo limite.",
     "recurringDue": "Pagamento ricorrente in scadenza",
-    "recurringDueHint": "Ogni pagamento inserito a mano ha il proprio promemoria: il giorno prima alle 12:00, salvo diversa impostazione nel suo editor.",
     "recurringDueBody": "{{name}} in scadenza",
     "draftsWaiting": "Ci sono bozze in attesa",
-    "draftsWaitingHint": "Alcune voci sono ancora bozze.",
     "draftsCount_one": "{{count}} bozza attende di essere completata.",
     "draftsCount_many": "{{count}} di bozze attendono di essere completate.",
     "draftsCount_other": "{{count}} bozze attendono di essere completate.",
@@ -1168,7 +1164,6 @@
     "channelSync": "Sincronizzazione",
     "channelSyncHint": "Ciò che la banca ha scritto nel libro da sola.",
     "confirmations": "Mostrare le conferme nell'app",
-    "confirmationsHint": "Gli errori sono sempre mostrati.",
     "general": "Generali"
   },
   "notices": {

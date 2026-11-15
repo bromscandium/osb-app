@@ -1140,14 +1140,10 @@
     "tabSystem": "Notifications",
     "tabInApp": "Dans l'application",
     "budgetNear": "Budget presque épuisé",
-    "budgetNearHint": "Lorsqu'un budget dépasse les neuf dixièmes de sa limite.",
     "budgetOver": "Budget dépassé",
-    "budgetOverHint": "Lorsqu'un budget dépasse sa limite.",
     "recurringDue": "Paiement récurrent dû",
-    "recurringDueHint": "Chaque paiement saisi manuellement a son propre rappel : la veille à 12:00, sauf réglage contraire dans son éditeur.",
     "recurringDueBody": "{{name}} est dû",
     "draftsWaiting": "Des brouillons attendent",
-    "draftsWaitingHint": "Certaines écritures sont encore des brouillons.",
     "draftsCount_one": "{{count}} brouillon attend d’être complété.",
     "draftsCount_many": "{{count}} de brouillons attendent d’être complétés.",
     "draftsCount_other": "{{count}} brouillons attendent d’être complétés.",
@@ -1168,7 +1164,6 @@
     "channelSync": "Synchronisation",
     "channelSyncHint": "Ce que la banque a inscrit au livre elle-même.",
     "confirmations": "Afficher les confirmations dans l'app",
-    "confirmationsHint": "Les erreurs sont toujours affichées.",
     "general": "Général"
   },
   "notices": {

@@ -1127,14 +1127,10 @@
     "tabSystem": "Notifications",
     "tabInApp": "In the app",
     "budgetNear": "Budget nearly spent",
-    "budgetNearHint": "When a budget passes nine tenths of its limit.",
     "budgetOver": "Budget overspent",
-    "budgetOverHint": "When a budget passes its limit.",
     "recurringDue": "Recurring payment due",
-    "recurringDueHint": "Each payment you post by hand has its own reminder, a day before at 12:00 unless set otherwise in its editor.",
     "recurringDueBody": "{{name}} is due",
     "draftsWaiting": "Drafts are waiting",
-    "draftsWaitingHint": "Some entries are still drafts.",
     "draftsCount_one": "{{count}} draft is waiting to be filled in.",
     "draftsCount_other": "{{count}} drafts are waiting to be filled in.",
     "systemHint": "Sent by Android, arrives with the app closed.",
@@ -1154,7 +1150,6 @@
     "channelSync": "Sync",
     "channelSyncHint": "What a bank wrote into the ledger on its own.",
     "confirmations": "Show confirmations in the app",
-    "confirmationsHint": "Errors are always shown.",
     "general": "General"
   },
   "notices": {

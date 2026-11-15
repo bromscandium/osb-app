@@ -1127,14 +1127,10 @@
     "tabSystem": "Értesítések",
     "tabInApp": "Az alkalmazásban",
     "budgetNear": "A keret majdnem kimerült",
-    "budgetNearHint": "Amikor egy keret eléri a kilenc tizedét.",
     "budgetOver": "A keret túllépve",
-    "budgetOverHint": "Amikor egy keret túllépi a határát.",
     "recurringDue": "Ismétlődő fizetés esedékes",
-    "recurringDueHint": "Minden kézzel rögzített fizetésnek saját emlékeztetője van – egy nappal előtte 12:00-kor, hacsak a szerkesztőjében másként nem állítja be.",
     "recurringDueBody": "A(z) {{name}} esedékes",
     "draftsWaiting": "Piszkozatok várnak",
-    "draftsWaitingHint": "Néhány tétel még piszkozat.",
     "draftsCount_one": "{{count}} piszkozat vár kitöltésre.",
     "draftsCount_other": "{{count}} piszkozat vár kitöltésre.",
     "systemHint": "Az Android küldi, akkor is érkezik, ha az alkalmazás zárva van.",
@@ -1154,7 +1150,6 @@
     "channelSync": "Szinkronizálás",
     "channelSyncHint": "Amit a bank magától írt a könyvbe.",
     "confirmations": "Visszajelzések mutatása az appban",
-    "confirmationsHint": "A hibák mindig megjelennek.",
     "general": "Általános"
   },
   "notices": {

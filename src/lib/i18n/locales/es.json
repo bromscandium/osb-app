@@ -1140,14 +1140,10 @@
     "tabSystem": "Notificaciones",
     "tabInApp": "En la aplicación",
     "budgetNear": "Presupuesto casi agotado",
-    "budgetNearHint": "Cuando un presupuesto supera nueve décimos de su límite.",
     "budgetOver": "Presupuesto excedido",
-    "budgetOverHint": "Cuando un presupuesto supera su límite.",
     "recurringDue": "Pago recurrente por vencer",
-    "recurringDueHint": "Cada pago que registras manualmente tiene su propio recordatorio: un día antes a las 12:00, salvo que lo cambies en su editor.",
     "recurringDueBody": "Vence {{name}}",
     "draftsWaiting": "Hay borradores esperando",
-    "draftsWaitingHint": "Algunos apuntes siguen siendo borradores.",
     "draftsCount_one": "{{count}} borrador espera ser completado.",
     "draftsCount_many": "{{count}} de borradores esperan ser completados.",
     "draftsCount_other": "{{count}} borradores esperan ser completados.",
@@ -1168,7 +1164,6 @@
     "channelSync": "Sincronización",
     "channelSyncHint": "Lo que el banco escribió en el libro por su cuenta.",
     "confirmations": "Mostrar confirmaciones en la app",
-    "confirmationsHint": "Los errores siempre se muestran.",
     "general": "General"
   },
   "notices": {

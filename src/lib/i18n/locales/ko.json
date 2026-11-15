@@ -1114,14 +1114,10 @@
     "tabSystem": "알림",
     "tabInApp": "앱 내 알림",
     "budgetNear": "예산 소진 임박",
-    "budgetNearHint": "예산 한도의 90%를 초과했을 때 알려줍니다.",
     "budgetOver": "예산 초과",
-    "budgetOverHint": "예산 한도를 초과했을 때 알려줍니다.",
     "recurringDue": "반복 결제 예정",
-    "recurringDueHint": "수동으로 입력하는 결제마다 자체 알림이 있습니다. 편집 화면에서 바꾸지 않으면 하루 전 12:00에 알려줍니다.",
     "recurringDueBody": "{{name}} 결제일입니다",
     "draftsWaiting": "초안이 기다리고 있습니다",
-    "draftsWaitingHint": "일부 기록이 아직 초안입니다.",
     "draftsCount_other": "임시 거래 {{count}}건이 입력을 기다리고 있습니다.",
     "systemHint": "Android를 통해 전송되며 앱이 닫혀 있어도 수신됩니다.",
     "inAppHint": "앱이 열려 있는 동안 토스트 메시지로 표시됩니다.",
@@ -1140,7 +1136,6 @@
     "channelSync": "동기화",
     "channelSyncHint": "은행이 스스로 장부에 적은 것.",
     "confirmations": "앱 안에서 확인 표시",
-    "confirmationsHint": "오류는 항상 표시됩니다.",
     "general": "일반"
   },
   "notices": {
