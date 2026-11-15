@@ -37,6 +37,7 @@ const emptyDraft = (): RecurrenceDraft => ({
   id: null,
   type: 'expense',
   amount: '',
+  currency: '',
   accountId: null,
   categoryId: null,
   note: '',
@@ -113,6 +114,7 @@ const RecurringScreen = () => {
                     amount: String(
                       Math.abs(fromMicros(microsFromRaw(template.amount))),
                     ),
+                    currency: template.currency,
                     accountId: template.accountId,
                     categoryId: template.categoryId,
                     note: template.note ?? '',
