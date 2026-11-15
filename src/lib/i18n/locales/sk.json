@@ -423,6 +423,7 @@
     "errorRateLimited": "Banka žiada o prestávku. Skúste o minútu.",
     "errorMalformed": "Banka odpovedala niečím nečitateľným",
     "errorUnsupported": "Toto pripojenie to nevie",
+    "errorUnavailable": "Banka teraz neodpovedá. Skúste to neskôr.",
     "manageHint": "Pripojenie pridané tu sa objaví v sekcii Banky, kde sa prepoja jeho účty a synchronizuje.",
     "linked": "Účet prepojený",
     "linkFailed": "Účet sa nepodarilo prepojiť",
@@ -582,7 +583,16 @@
     "allowOnce": "Len teraz",
     "alwaysAuto": "Vždy",
     "missing": "Chýba: {{fields}}",
-    "allowed": "Povolené"
+    "allowed": "Povolené",
+    "errors": {
+      "credentials": "Poskytovateľ kľúč odmietol.",
+      "rateLimited": "Limit tohto kľúča je zatiaľ vyčerpaný. Skúste to neskôr.",
+      "unsupported": "Taký model neexistuje. Skontrolujte jeho názov.",
+      "network": "Poskytovateľa sa nepodarilo zastihnúť.",
+      "malformed": "Model odpovedal niečím nečitateľným.",
+      "unavailable": "Model je teraz preťažený. Skúste to neskôr.",
+      "noneAnswered": "Neodpovedal {{model}} ani {{fallback}}. Skúste to neskôr."
+    }
   },
   "security": {
     "appLock": "Zámok aplikácie",
@@ -1112,13 +1122,10 @@
   },
   "apiKeys": {
     "banking": "Bankovníctvo",
-    "ai": "Poskytovatelia AI",
     "rates": "Kurzy a krypto",
     "metals": "Kovy",
-    "aiHint": "Pridaj kľúč poskytovateľa, ktorého používaš. Model si vyberieš v asistentovi.",
     "ratesHint": "Kurzy fungujú aj bez kľúča. Vlastný zvyšuje limity.",
     "metalsHint": "Bez kľúča sa kovy nezobrazia.",
-    "providerHint": "Kľúč zostáva v úložisku zariadenia.",
     "fiatHint": "Kurzy mien.",
     "cryptoHint": "Kurzy kryptomien.",
     "check": "Overiť",
@@ -1127,7 +1134,6 @@
     "keyInvalid": "Kľúč bol odmietnutý",
     "keyUnknown": "Nepodarilo sa overiť",
     "currencies": "Meny",
-    "aiShort": "AI",
     "attempts": "Pokusov",
     "eraseAfter": "Zmazať po chybách"
   },

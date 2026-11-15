@@ -418,6 +418,7 @@
     "errorRateLimited": "Banca cere o pauză. Încearcă peste un minut.",
     "errorMalformed": "Banca a răspuns cu ceva ilizibil",
     "errorUnsupported": "Această conexiune nu poate face asta",
+    "errorUnavailable": "Banca nu răspunde acum. Încercați mai târziu.",
     "manageHint": "O conexiune adăugată aici apare în Bănci, unde conturile ei se leagă și se sincronizează.",
     "linked": "Cont conectat",
     "linkFailed": "Contul nu a putut fi conectat",
@@ -576,7 +577,16 @@
     "allowOnce": "Doar acum",
     "alwaysAuto": "Mereu",
     "missing": "Lipsesc: {{fields}}",
-    "allowed": "Permis"
+    "allowed": "Permis",
+    "errors": {
+      "credentials": "Furnizorul a refuzat cheia.",
+      "rateLimited": "Limita acestei chei s-a epuizat deocamdată. Încercați mai târziu.",
+      "unsupported": "Nu există un astfel de model. Verificați-i numele.",
+      "network": "Furnizorul nu a putut fi contactat.",
+      "malformed": "Modelul a răspuns ceva ilizibil.",
+      "unavailable": "Modelul este suprasolicitat acum. Încercați mai târziu.",
+      "noneAnswered": "Nici {{model}}, nici {{fallback}} nu a răspuns. Încercați mai târziu."
+    }
   },
   "security": {
     "appLock": "Blocarea aplicației",
@@ -1100,13 +1110,10 @@
   },
   "apiKeys": {
     "banking": "Bancar",
-    "ai": "Furnizori AI",
     "rates": "Cursuri și cripto",
     "metals": "Metale",
-    "aiHint": "Adaugă cheia furnizorului pe care îl folosești. Modelul se alege în asistent.",
     "ratesHint": "Cursurile merg și fără cheie. A ta ridică limitele.",
     "metalsHint": "Fără cheie nu se afișează metale.",
-    "providerHint": "Cheia rămâne în seiful dispozitivului.",
     "fiatHint": "Cursuri valutare.",
     "cryptoHint": "Cursuri cripto.",
     "check": "Verifică",
@@ -1115,7 +1122,6 @@
     "keyInvalid": "Cheia a fost refuzată",
     "keyUnknown": "Nu s-a putut verifica",
     "currencies": "Valute",
-    "aiShort": "AI",
     "attempts": "Încercări",
     "eraseAfter": "Șterge după încercări greșite"
   },

@@ -418,6 +418,7 @@
     "errorRateLimited": "O banco pede uma pausa. Tente daqui a um minuto.",
     "errorMalformed": "O banco respondeu com algo ilegível",
     "errorUnsupported": "Esta ligação não sabe fazer isso",
+    "errorUnavailable": "O banco não está respondendo agora. Tente novamente mais tarde.",
     "manageHint": "Uma ligação adicionada aqui aparece em Bancos, onde as suas contas são associadas e sincronizadas.",
     "linked": "Conta associada",
     "linkFailed": "Não foi possível associar esta conta",
@@ -576,7 +577,16 @@
     "allowOnce": "Só desta vez",
     "alwaysAuto": "Sempre",
     "missing": "Ainda falta: {{fields}}",
-    "allowed": "Permitido"
+    "allowed": "Permitido",
+    "errors": {
+      "credentials": "O provedor recusou a chave.",
+      "rateLimited": "O limite desta chave esgotou por enquanto. Tente novamente mais tarde.",
+      "unsupported": "Esse modelo não existe. Verifique o nome.",
+      "network": "Não foi possível contactar o provedor.",
+      "malformed": "O modelo respondeu algo ilegível.",
+      "unavailable": "O modelo está sobrecarregado agora. Tente novamente mais tarde.",
+      "noneAnswered": "Nem {{model}} nem {{fallback}} responderam. Tente novamente mais tarde."
+    }
   },
   "security": {
     "appLock": "Bloqueio da aplicação",
@@ -1100,13 +1110,10 @@
   },
   "apiKeys": {
     "banking": "Banca",
-    "ai": "Fornecedores de IA",
     "rates": "Taxas e cripto",
     "metals": "Metais",
-    "aiHint": "Adicione a chave do fornecedor que usa. O modelo escolhe-se no assistente.",
     "ratesHint": "As taxas funcionam sem chave. A sua aumenta os limites.",
     "metalsHint": "Sem chave não se mostram metais.",
-    "providerHint": "A chave fica no cofre do dispositivo.",
     "fiatHint": "Taxas de câmbio.",
     "cryptoHint": "Cotações de cripto.",
     "check": "Verificar",
@@ -1115,7 +1122,6 @@
     "keyInvalid": "A chave foi recusada",
     "keyUnknown": "Não foi possível verificar",
     "currencies": "Moedas",
-    "aiShort": "IA",
     "attempts": "Tentativas",
     "eraseAfter": "Apagar após tentativas erradas"
   },

@@ -30,7 +30,8 @@ describe('failureFor', () => {
     [429, 'rateLimited'],
     [404, 'unsupported'],
     [400, 'unsupported'],
-    [500, 'network'],
+    [500, 'unavailable'],
+    [503, 'unavailable'],
   ] as const)('maps %d to %s', (status, kind) => {
     expect(failureFor(status, 'why')).toEqual({
       ok: false,
@@ -39,9 +40,9 @@ describe('failureFor', () => {
   });
 
   it('names the status when a network failure has no reason', () => {
-    expect(failureFor(502)).toEqual({
+    expect(failureFor(418)).toEqual({
       ok: false,
-      error: { kind: 'network', detail: '502' },
+      error: { kind: 'network', detail: '418' },
     });
   });
 });

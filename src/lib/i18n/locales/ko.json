@@ -408,6 +408,7 @@
     "errorRateLimited": "은행이 잠시 기다리라고 합니다. 1분 뒤에 다시 시도하세요.",
     "errorMalformed": "은행이 읽을 수 없는 것을 응답했습니다",
     "errorUnsupported": "이 연결은 그것을 할 수 없습니다",
+    "errorUnavailable": "은행이 지금 응답하지 않습니다. 나중에 다시 시도하세요.",
     "manageHint": "여기서 추가한 연결은 ‘은행’에 나타나며, 거기서 계좌를 연결하고 동기화합니다.",
     "linked": "계좌를 연결했습니다",
     "linkFailed": "이 계좌를 연결할 수 없습니다",
@@ -564,7 +565,16 @@
     "allowOnce": "이번만",
     "alwaysAuto": "항상",
     "missing": "빠진 항목: {{fields}}",
-    "allowed": "허용됨"
+    "allowed": "허용됨",
+    "errors": {
+      "credentials": "제공자가 키를 거부했습니다.",
+      "rateLimited": "이 키의 한도를 지금은 모두 사용했습니다. 나중에 다시 시도하세요.",
+      "unsupported": "그런 모델이 없습니다. 이름을 확인하세요.",
+      "network": "제공자에 연결할 수 없습니다.",
+      "malformed": "모델이 읽을 수 없는 응답을 보냈습니다.",
+      "unavailable": "모델이 지금 과부하 상태입니다. 나중에 다시 시도하세요.",
+      "noneAnswered": "{{model}}와 {{fallback}} 모두 응답하지 않았습니다. 나중에 다시 시도하세요."
+    }
   },
   "security": {
     "appLock": "앱 잠금",
@@ -1076,13 +1086,10 @@
   },
   "apiKeys": {
     "banking": "뱅킹",
-    "ai": "AI 공급자",
     "rates": "환율과 암호화폐",
     "metals": "금속",
-    "aiHint": "사용하는 공급자의 키를 추가하세요. 모델은 어시스턴트에서 고릅니다.",
     "ratesHint": "환율은 키 없이도 동작합니다. 본인 키를 넣으면 한도가 올라갑니다.",
     "metalsHint": "키가 없으면 금속은 표시되지 않습니다.",
-    "providerHint": "키는 기기 키스토어에 남습니다.",
     "fiatHint": "통화 환율.",
     "cryptoHint": "암호화폐 시세.",
     "check": "확인",
@@ -1091,7 +1098,6 @@
     "keyInvalid": "키가 거부되었습니다",
     "keyUnknown": "확인하지 못했습니다",
     "currencies": "통화",
-    "aiShort": "AI",
     "attempts": "횟수",
     "eraseAfter": "틀리면 지우기"
   },

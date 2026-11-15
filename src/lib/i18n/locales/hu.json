@@ -413,6 +413,7 @@
     "errorRateLimited": "A bank szünetet kér. Próbáld egy perc múlva.",
     "errorMalformed": "A bank olvashatatlan választ adott",
     "errorUnsupported": "Ezt a kapcsolat nem tudja",
+    "errorUnavailable": "A bank most nem válaszol. Próbálja újra később.",
     "manageHint": "Az itt hozzáadott kapcsolat a Bankok alatt jelenik meg, ahol a számlái összekapcsolódnak és szinkronizálódnak.",
     "linked": "Számla összekapcsolva",
     "linkFailed": "A számlát nem sikerült összekapcsolni",
@@ -570,7 +571,16 @@
     "allowOnce": "Csak most",
     "alwaysAuto": "Mindig",
     "missing": "Hiányzik: {{fields}}",
-    "allowed": "Engedélyezve"
+    "allowed": "Engedélyezve",
+    "errors": {
+      "credentials": "A szolgáltató elutasította a kulcsot.",
+      "rateLimited": "Ennek a kulcsnak a kerete egyelőre elfogyott. Próbálja újra később.",
+      "unsupported": "Nincs ilyen modell. Ellenőrizze a nevét.",
+      "network": "Nem sikerült elérni a szolgáltatót.",
+      "malformed": "A modell olvashatatlan választ adott.",
+      "unavailable": "A modell most túlterhelt. Próbálja újra később.",
+      "noneAnswered": "Sem a {{model}}, sem a {{fallback}} nem válaszolt. Próbálja újra később."
+    }
   },
   "security": {
     "appLock": "Alkalmazászár",
@@ -1088,13 +1098,10 @@
   },
   "apiKeys": {
     "banking": "Bank",
-    "ai": "AI-szolgáltatók",
     "rates": "Árfolyamok és kripto",
     "metals": "Fémek",
-    "aiHint": "Add meg annak a szolgáltatónak a kulcsát, amelyiket használod. A modellt az asszisztensben választod.",
     "ratesHint": "Az árfolyamok kulcs nélkül is működnek. A sajátod megemeli a korlátokat.",
     "metalsHint": "Kulcs nélkül nem jelennek meg fémek.",
-    "providerHint": "A kulcs az eszköz tárolójában marad.",
     "fiatHint": "Devizaárfolyamok.",
     "cryptoHint": "Kriptoárfolyamok.",
     "check": "Ellenőrzés",
@@ -1103,7 +1110,6 @@
     "keyInvalid": "A kulcsot elutasították",
     "keyUnknown": "Nem sikerült ellenőrizni",
     "currencies": "Pénznemek",
-    "aiShort": "AI",
     "attempts": "Kísérlet",
     "eraseAfter": "Törlés hibás kísérletek után"
   },

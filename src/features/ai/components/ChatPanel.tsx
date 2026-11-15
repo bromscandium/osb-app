@@ -40,7 +40,10 @@ import { fillGaps } from '@/features/ai/domain/fill-gaps';
 import { writeWanted } from '@/features/ai/domain/permission';
 import { systemFor, userFor } from '@/features/ai/domain/prompt';
 import { TOOLS } from '@/features/ai/domain/tools';
-import { FAILURE_LABELS } from '@/features/banks/domain/sync';
+import {
+  AI_FAILURE_LABELS,
+  askSteadily,
+} from '@/features/ai/domain/steady-ask';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import {
@@ -415,22 +418,27 @@ export const ChatPanel = () => {
     const spoken = await converse(userFor(asking), {
       onStep: setStep,
       ask: async (user) => {
-        const result = await state.choice.vendor.ask(
-          state.key,
+        const { vendor } = state.choice;
+        const answered = await askSteadily(
+          (model) =>
+            vendor.ask(state.key, model, {
+              system: systemFor(asking),
+              user,
+              maxTokens: MAX_TOKENS,
+              ...(sendsDigest(asking.mode) ? { tools: TOOLS } : {}),
+            }),
           state.choice.model,
-          {
-            system: systemFor(asking),
-            user,
-            maxTokens: MAX_TOKENS,
-            ...(sendsDigest(asking.mode) ? { tools: TOOLS } : {}),
-          },
+          vendor.fallback,
         );
 
-        if (result.ok) return result.value;
+        if (answered.result.ok) return answered.result.value;
 
-        failure = [t(FAILURE_LABELS[result.error.kind]), result.error.detail]
-          .filter(Boolean)
-          .join(' · ');
+        failure = answered.fellBack
+          ? t('ai.errors.noneAnswered', {
+              model: state.choice.model,
+              fallback: answered.model,
+            })
+          : t(AI_FAILURE_LABELS[answered.result.error.kind]);
 
         return null;
       },

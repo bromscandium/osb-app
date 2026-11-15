@@ -408,6 +408,7 @@
     "errorRateLimited": "銀行が待つよう求めています。一分後にお試しください。",
     "errorMalformed": "銀行が読み取れない内容を返しました",
     "errorUnsupported": "この接続ではそれができません",
+    "errorUnavailable": "銀行が現在応答していません。しばらくしてからお試しください。",
     "manageHint": "ここで追加した接続は「銀行」に現れ、そこで口座を紐づけて同期します。",
     "linked": "口座をひもづけました",
     "linkFailed": "この口座をひもづけられませんでした",
@@ -564,7 +565,16 @@
     "allowOnce": "今回だけ",
     "alwaysAuto": "常に",
     "missing": "未入力: {{fields}}",
-    "allowed": "許可済み"
+    "allowed": "許可済み",
+    "errors": {
+      "credentials": "プロバイダーがキーを拒否しました",
+      "rateLimited": "このキーの上限に達しました。しばらくしてからお試しください。",
+      "unsupported": "そのモデルは存在しません。名前を確認してください。",
+      "network": "プロバイダーに接続できませんでした",
+      "malformed": "モデルが読み取れない内容を返しました",
+      "unavailable": "モデルが混み合っています。しばらくしてからお試しください。",
+      "noneAnswered": "{{model}} も {{fallback}} も応答しませんでした。しばらくしてからお試しください。"
+    }
   },
   "security": {
     "appLock": "アプリのロック",
@@ -1076,13 +1086,10 @@
   },
   "apiKeys": {
     "banking": "銀行",
-    "ai": "AI プロバイダ",
     "rates": "レートと暗号資産",
     "metals": "貴金属",
-    "aiHint": "利用するプロバイダの鍵を追加してください。モデルはアシスタントで選びます。",
     "ratesHint": "レートは鍵がなくても動きます。自分の鍵は上限を引き上げます。",
     "metalsHint": "鍵がないと貴金属は表示されません。",
-    "providerHint": "鍵は端末のキーストアに残ります。",
     "fiatHint": "通貨レート。",
     "cryptoHint": "暗号資産のレート。",
     "check": "確認",
@@ -1091,7 +1098,6 @@
     "keyInvalid": "鍵は拒否されました",
     "keyUnknown": "確認できませんでした",
     "currencies": "通貨",
-    "aiShort": "AI",
     "attempts": "回数",
     "eraseAfter": "間違えたら消去"
   },

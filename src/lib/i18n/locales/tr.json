@@ -413,6 +413,7 @@
     "errorRateLimited": "Banka bir mola istiyor. Bir dakika sonra deneyin.",
     "errorMalformed": "Banka okunamayan bir şeyle yanıt verdi",
     "errorUnsupported": "Bu bağlantı bunu yapamıyor",
+    "errorUnavailable": "Banka şu anda yanıt vermiyor. Daha sonra tekrar deneyin.",
     "manageHint": "Burada eklediğiniz bağlantı Bankalar bölümünde görünür; hesapları orada bağlanır ve eşitlenir.",
     "linked": "Hesap bağlandı",
     "linkFailed": "Bu hesap bağlanamadı",
@@ -570,7 +571,16 @@
     "allowOnce": "Sadece bu sefer",
     "alwaysAuto": "Her zaman",
     "missing": "Eksik: {{fields}}",
-    "allowed": "İzin verildi"
+    "allowed": "İzin verildi",
+    "errors": {
+      "credentials": "Sağlayıcı anahtarı reddetti.",
+      "rateLimited": "Bu anahtarın limiti şimdilik doldu. Daha sonra tekrar deneyin.",
+      "unsupported": "Böyle bir model yok. Adını kontrol edin.",
+      "network": "Sağlayıcıya ulaşılamadı.",
+      "malformed": "Model okunamayan bir yanıt verdi.",
+      "unavailable": "Model şu anda aşırı yüklü. Daha sonra tekrar deneyin.",
+      "noneAnswered": "Ne {{model}} ne de {{fallback}} yanıt verdi. Daha sonra tekrar deneyin."
+    }
   },
   "security": {
     "appLock": "Uygulama kilidi",
@@ -1088,13 +1098,10 @@
   },
   "apiKeys": {
     "banking": "Bankacılık",
-    "ai": "Yapay zekâ sağlayıcıları",
     "rates": "Kurlar ve kripto",
     "metals": "Metaller",
-    "aiHint": "Kullandığın sağlayıcının anahtarını ekle. Modeli asistanda seçersin.",
     "ratesHint": "Kurlar anahtarsız da çalışır. Kendi anahtarın limitleri yükseltir.",
     "metalsHint": "Anahtar olmadan metaller gösterilmez.",
-    "providerHint": "Anahtar cihazın anahtar deposunda kalır.",
     "fiatHint": "Döviz kurları.",
     "cryptoHint": "Kripto kurları.",
     "check": "Denetle",
@@ -1103,7 +1110,6 @@
     "keyInvalid": "Anahtar reddedildi",
     "keyUnknown": "Denetlenemedi",
     "currencies": "Para birimleri",
-    "aiShort": "AI",
     "attempts": "Deneme",
     "eraseAfter": "Yanlış denemelerden sonra sil"
   },

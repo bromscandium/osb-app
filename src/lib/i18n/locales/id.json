@@ -408,6 +408,7 @@
     "errorRateLimited": "Bank meminta jeda. Coba lagi semenit lagi.",
     "errorMalformed": "Bank menjawab dengan sesuatu yang tak terbaca",
     "errorUnsupported": "Koneksi ini tidak bisa melakukannya",
+    "errorUnavailable": "Bank sedang tidak merespons. Coba lagi nanti.",
     "manageHint": "Koneksi yang ditambahkan di sini muncul di bagian Bank, tempat rekeningnya dikaitkan dan disinkronkan.",
     "linked": "Akun ditautkan",
     "linkFailed": "Tidak dapat menautkan akun ini",
@@ -564,7 +565,16 @@
     "allowOnce": "Kali ini saja",
     "alwaysAuto": "Selalu",
     "missing": "Masih kurang: {{fields}}",
-    "allowed": "Diizinkan"
+    "allowed": "Diizinkan",
+    "errors": {
+      "credentials": "Penyedia menolak kunci ini.",
+      "rateLimited": "Batas kunci ini sudah habis untuk sementara. Coba lagi nanti.",
+      "unsupported": "Model itu tidak ada. Periksa namanya.",
+      "network": "Tidak dapat menghubungi penyedia.",
+      "malformed": "Model membalas dengan sesuatu yang tidak terbaca.",
+      "unavailable": "Model sedang kelebihan beban. Coba lagi nanti.",
+      "noneAnswered": "{{model}} maupun {{fallback}} tidak menjawab. Coba lagi nanti."
+    }
   },
   "security": {
     "appLock": "Kunci aplikasi",
@@ -1076,13 +1086,10 @@
   },
   "apiKeys": {
     "banking": "Perbankan",
-    "ai": "Penyedia AI",
     "rates": "Kurs dan kripto",
     "metals": "Logam",
-    "aiHint": "Tambahkan kunci penyedia yang kamu pakai. Model dipilih di asisten.",
     "ratesHint": "Kurs tetap jalan tanpa kunci. Kunci sendiri menaikkan batas.",
     "metalsHint": "Tanpa kunci, logam tidak ditampilkan.",
-    "providerHint": "Kunci tetap di penyimpanan perangkat.",
     "fiatHint": "Kurs mata uang.",
     "cryptoHint": "Kurs kripto.",
     "check": "Periksa",
@@ -1091,7 +1098,6 @@
     "keyInvalid": "Kunci ditolak",
     "keyUnknown": "Tidak bisa diperiksa",
     "currencies": "Mata uang",
-    "aiShort": "AI",
     "attempts": "Percobaan",
     "eraseAfter": "Hapus setelah percobaan salah"
   },

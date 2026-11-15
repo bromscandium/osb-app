@@ -413,6 +413,7 @@
     "errorRateLimited": "The bank is asking for a pause. Try again in a minute.",
     "errorMalformed": "The bank replied with something unreadable",
     "errorUnsupported": "This connection cannot do that",
+    "errorUnavailable": "The bank is not answering right now. Try again later.",
     "manageHint": "A connection you add here appears under Banks, where its accounts are linked and synced.",
     "linked": "Account linked",
     "linkFailed": "Could not link this account",
@@ -570,7 +571,16 @@
     "allowOnce": "Just this once",
     "alwaysAuto": "Always",
     "missing": "Still missing: {{fields}}",
-    "allowed": "Allowed"
+    "allowed": "Allowed",
+    "errors": {
+      "credentials": "The provider refused the key.",
+      "rateLimited": "The limit on this key is used up for now. Try again later.",
+      "unsupported": "There is no such model. Check its name.",
+      "network": "Could not reach the provider.",
+      "malformed": "The model replied with something unreadable.",
+      "unavailable": "The model is overloaded right now. Try again later.",
+      "noneAnswered": "Neither {{model}} nor {{fallback}} answered. Try again later."
+    }
   },
   "security": {
     "appLock": "App lock",
@@ -1088,13 +1098,10 @@
   },
   "apiKeys": {
     "banking": "Banking",
-    "ai": "AI providers",
     "rates": "Rates and crypto",
     "metals": "Metals",
-    "aiHint": "Add a key for whichever provider you use. The assistant is where you pick the model.",
     "ratesHint": "Rates work without a key. Your own raises the limits.",
     "metalsHint": "Without a key no metals are shown.",
-    "providerHint": "The key stays in the device keystore.",
     "fiatHint": "Currency rates.",
     "cryptoHint": "Cryptocurrency rates.",
     "check": "Check",
@@ -1103,7 +1110,6 @@
     "keyInvalid": "The key was refused",
     "keyUnknown": "Could not check",
     "currencies": "Currencies",
-    "aiShort": "AI",
     "attempts": "Attempts",
     "eraseAfter": "Erase after wrong attempts"
   },

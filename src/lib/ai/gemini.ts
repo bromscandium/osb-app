@@ -52,6 +52,7 @@ export const gemini: AiVendor = {
   id: 'gemini',
   displayName: 'Google Gemini',
   keySlot: 'ai.gemini',
+  fallback: 'gemini-3.8-flash',
   models: [
     'gemini-4-hydrogen',
     'gemini-4-argon',

@@ -418,6 +418,7 @@
     "errorRateLimited": "La banca chiede una pausa. Riprova tra un minuto.",
     "errorMalformed": "La banca ha risposto con qualcosa di illeggibile",
     "errorUnsupported": "Questa connessione non sa farlo",
+    "errorUnavailable": "La banca non risponde in questo momento. Riprova più tardi.",
     "manageHint": "Una connessione aggiunta qui compare in Banche, dove i suoi conti vengono collegati e sincronizzati.",
     "linked": "Conto collegato",
     "linkFailed": "Impossibile collegare questo conto",
@@ -576,7 +577,16 @@
     "allowOnce": "Solo stavolta",
     "alwaysAuto": "Sempre",
     "missing": "Mancano: {{fields}}",
-    "allowed": "Consentito"
+    "allowed": "Consentito",
+    "errors": {
+      "credentials": "Il fornitore ha rifiutato la chiave.",
+      "rateLimited": "Il limite di questa chiave è esaurito per ora. Riprova più tardi.",
+      "unsupported": "Questo modello non esiste. Controllane il nome.",
+      "network": "Impossibile raggiungere il fornitore.",
+      "malformed": "Il modello ha risposto con qualcosa di illeggibile.",
+      "unavailable": "Il modello è sovraccarico in questo momento. Riprova più tardi.",
+      "noneAnswered": "Né {{model}} né {{fallback}} hanno risposto. Riprova più tardi."
+    }
   },
   "security": {
     "appLock": "Blocco dell’app",
@@ -1100,13 +1110,10 @@
   },
   "apiKeys": {
     "banking": "Banca",
-    "ai": "Fornitori di IA",
     "rates": "Cambi e cripto",
     "metals": "Metalli",
-    "aiHint": "Aggiungi la chiave del fornitore che usi. Il modello si sceglie nell’assistente.",
     "ratesHint": "I cambi funzionano senza chiave. La tua alza i limiti.",
     "metalsHint": "Senza chiave non si vedono metalli.",
-    "providerHint": "La chiave resta nel portachiavi del dispositivo.",
     "fiatHint": "Cambi valutari.",
     "cryptoHint": "Quotazioni cripto.",
     "check": "Verifica",
@@ -1115,7 +1122,6 @@
     "keyInvalid": "La chiave è stata rifiutata",
     "keyUnknown": "Non è stato possibile verificare",
     "currencies": "Valute",
-    "aiShort": "IA",
     "attempts": "Tentativi",
     "eraseAfter": "Cancella dopo tentativi errati"
   },

@@ -423,6 +423,7 @@
     "errorRateLimited": "Bank prosi o przerwę. Spróbuj za minutę.",
     "errorMalformed": "Bank odpowiedział czymś nieczytelnym",
     "errorUnsupported": "To połączenie tego nie potrafi",
+    "errorUnavailable": "Bank teraz nie odpowiada. Spróbuj później.",
     "manageHint": "Połączenie dodane tutaj pojawia się w sekcji Banki, gdzie wiąże się jego konta i synchronizuje.",
     "linked": "Konto połączone",
     "linkFailed": "Nie udało się połączyć tego konta",
@@ -582,7 +583,16 @@
     "allowOnce": "Tylko teraz",
     "alwaysAuto": "Zawsze",
     "missing": "Brakuje: {{fields}}",
-    "allowed": "Dozwolone"
+    "allowed": "Dozwolone",
+    "errors": {
+      "credentials": "Dostawca odrzucił klucz.",
+      "rateLimited": "Limit tego klucza na razie się wyczerpał. Spróbuj później.",
+      "unsupported": "Nie ma takiego modelu. Sprawdź jego nazwę.",
+      "network": "Nie udało się połączyć z dostawcą.",
+      "malformed": "Model odpowiedział czymś nieczytelnym.",
+      "unavailable": "Model jest teraz przeciążony. Spróbuj później.",
+      "noneAnswered": "Ani {{model}}, ani {{fallback}} nie odpowiedział. Spróbuj później."
+    }
   },
   "security": {
     "appLock": "Blokada aplikacji",
@@ -1112,13 +1122,10 @@
   },
   "apiKeys": {
     "banking": "Bankowość",
-    "ai": "Dostawcy AI",
     "rates": "Kursy i krypto",
     "metals": "Metale",
-    "aiHint": "Dodaj klucz dostawcy, którego używasz. Model wybierasz w asystencie.",
     "ratesHint": "Kursy działają bez klucza. Własny podnosi limity.",
     "metalsHint": "Bez klucza metale się nie pokażą.",
-    "providerHint": "Klucz zostaje w magazynie urządzenia.",
     "fiatHint": "Kursy walut.",
     "cryptoHint": "Kursy kryptowalut.",
     "check": "Sprawdź",
@@ -1127,7 +1134,6 @@
     "keyInvalid": "Klucz odrzucony",
     "keyUnknown": "Nie udało się sprawdzić",
     "currencies": "Waluty",
-    "aiShort": "AI",
     "attempts": "Prób",
     "eraseAfter": "Skasuj po błędach"
   },

@@ -408,6 +408,7 @@
     "errorRateLimited": "银行要求稍候。请一分钟后再试。",
     "errorMalformed": "银行返回了无法读取的内容",
     "errorUnsupported": "这条连接做不到这一点",
+    "errorUnavailable": "银行目前没有回应。请稍后再试。",
     "manageHint": "在这里添加的连接会出现在“银行”中，在那里关联账户并进行同步。",
     "linked": "账户已关联",
     "linkFailed": "无法关联此账户",
@@ -564,7 +565,16 @@
     "allowOnce": "仅此一次",
     "alwaysAuto": "始终允许",
     "missing": "还缺: {{fields}}",
-    "allowed": "已允许"
+    "allowed": "已允许",
+    "errors": {
+      "credentials": "服务商拒绝了该密钥。",
+      "rateLimited": "此密钥的额度暂时已用完。请稍后再试。",
+      "unsupported": "没有这个模型。请检查名称。",
+      "network": "无法连接到服务商。",
+      "malformed": "模型返回了无法读取的内容。",
+      "unavailable": "模型当前负载过高。请稍后再试。",
+      "noneAnswered": "{{model}} 和 {{fallback}} 都没有回应。请稍后再试。"
+    }
   },
   "security": {
     "appLock": "应用锁",
@@ -1076,13 +1086,10 @@
   },
   "apiKeys": {
     "banking": "银行",
-    "ai": "AI 提供方",
     "rates": "汇率与加密货币",
     "metals": "贵金属",
-    "aiHint": "添加你所用提供方的密钥。模型在助手中选择。",
     "ratesHint": "没有密钥也能取汇率，自有密钥可提高额度。",
     "metalsHint": "没有密钥则不显示贵金属。",
-    "providerHint": "密钥保存在设备的密钥库中。",
     "fiatHint": "货币汇率。",
     "cryptoHint": "加密货币行情。",
     "check": "检查",
@@ -1091,7 +1098,6 @@
     "keyInvalid": "密钥被拒绝",
     "keyUnknown": "无法检查",
     "currencies": "货币",
-    "aiShort": "AI",
     "attempts": "次数",
     "eraseAfter": "输错后清除"
   },

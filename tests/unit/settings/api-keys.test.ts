@@ -42,8 +42,8 @@ describe('the keys a person can hold', () => {
     expect(KEY_SLOTS.map((slot) => slot.id)).toContain('rates.metalsApiKey');
   });
 
-  it('offers more than one AI provider, since the assistant chooses', () => {
-    expect(slotsIn('ai').length).toBeGreaterThan(1);
+  it('leaves AI keys to the assistant setup', () => {
+    expect(KEY_SLOTS.some((slot) => slot.id.startsWith('ai.'))).toBe(false);
   });
 
   it('can check every key it offers to hold', () => {

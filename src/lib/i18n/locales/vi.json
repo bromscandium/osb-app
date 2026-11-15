@@ -408,6 +408,7 @@
     "errorRateLimited": "Ngân hàng xin tạm dừng. Thử lại sau một phút.",
     "errorMalformed": "Ngân hàng trả lời bằng thứ không đọc được",
     "errorUnsupported": "Kết nối này không làm được điều đó",
+    "errorUnavailable": "Ngân hàng hiện không phản hồi. Hãy thử lại sau.",
     "manageHint": "Kết nối bạn thêm ở đây sẽ xuất hiện trong mục Ngân hàng, nơi các tài khoản của nó được liên kết và đồng bộ.",
     "linked": "Đã liên kết tài khoản",
     "linkFailed": "Không thể liên kết tài khoản này",
@@ -564,7 +565,16 @@
     "allowOnce": "Chỉ lần này",
     "alwaysAuto": "Luôn luôn",
     "missing": "Còn thiếu: {{fields}}",
-    "allowed": "Đã cho phép"
+    "allowed": "Đã cho phép",
+    "errors": {
+      "credentials": "Nhà cung cấp đã từ chối khóa.",
+      "rateLimited": "Hạn mức của khóa này tạm thời đã hết. Hãy thử lại sau.",
+      "unsupported": "Không có mô hình như vậy. Hãy kiểm tra tên của nó.",
+      "network": "Không thể kết nối với nhà cung cấp.",
+      "malformed": "Mô hình đã trả lời nội dung không đọc được.",
+      "unavailable": "Mô hình hiện đang quá tải. Hãy thử lại sau.",
+      "noneAnswered": "Cả {{model}} lẫn {{fallback}} đều không trả lời. Hãy thử lại sau."
+    }
   },
   "security": {
     "appLock": "Khoá ứng dụng",
@@ -1076,13 +1086,10 @@
   },
   "apiKeys": {
     "banking": "Ngân hàng",
-    "ai": "Nhà cung cấp AI",
     "rates": "Tỷ giá và tiền mã hóa",
     "metals": "Kim loại",
-    "aiHint": "Thêm khóa của nhà cung cấp bạn dùng. Chọn mô hình trong trợ lý.",
     "ratesHint": "Tỷ giá vẫn chạy khi không có khóa. Khóa riêng nâng hạn mức.",
     "metalsHint": "Không có khóa thì không hiển thị kim loại.",
-    "providerHint": "Khóa nằm trong kho khóa của thiết bị.",
     "fiatHint": "Tỷ giá tiền tệ.",
     "cryptoHint": "Tỷ giá tiền mã hóa.",
     "check": "Kiểm tra",
@@ -1091,7 +1098,6 @@
     "keyInvalid": "Khóa bị từ chối",
     "keyUnknown": "Không kiểm tra được",
     "currencies": "Tiền tệ",
-    "aiShort": "AI",
     "attempts": "Lần thử",
     "eraseAfter": "Xóa sau khi nhập sai"
   },

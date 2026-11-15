@@ -418,6 +418,7 @@
     "errorRateLimited": "El banco pide una pausa. Inténtalo en un minuto.",
     "errorMalformed": "El banco respondió con algo ilegible",
     "errorUnsupported": "Esta conexión no puede hacer eso",
+    "errorUnavailable": "El banco no responde ahora mismo. Inténtalo más tarde.",
     "manageHint": "Una conexión añadida aquí aparece en Bancos, donde se vinculan y sincronizan sus cuentas.",
     "linked": "Cuenta vinculada",
     "linkFailed": "No se pudo vincular esta cuenta",
@@ -576,7 +577,16 @@
     "allowOnce": "Solo esta vez",
     "alwaysAuto": "Siempre",
     "missing": "Faltan: {{fields}}",
-    "allowed": "Permitido"
+    "allowed": "Permitido",
+    "errors": {
+      "credentials": "El proveedor rechazó la clave.",
+      "rateLimited": "El límite de esta clave se ha agotado por ahora. Inténtalo más tarde.",
+      "unsupported": "Ese modelo no existe. Revisa su nombre.",
+      "network": "No se pudo contactar con el proveedor.",
+      "malformed": "El modelo respondió algo ilegible.",
+      "unavailable": "El modelo está saturado ahora mismo. Inténtalo más tarde.",
+      "noneAnswered": "Ni {{model}} ni {{fallback}} respondieron. Inténtalo más tarde."
+    }
   },
   "security": {
     "appLock": "Bloqueo de la aplicación",
@@ -1100,13 +1110,10 @@
   },
   "apiKeys": {
     "banking": "Banca",
-    "ai": "Proveedores de IA",
     "rates": "Tipos y cripto",
     "metals": "Metales",
-    "aiHint": "Añade la clave del proveedor que uses. El modelo se elige en el asistente.",
     "ratesHint": "Los tipos funcionan sin clave. La tuya sube los límites.",
     "metalsHint": "Sin clave no se muestran metales.",
-    "providerHint": "La clave permanece en el almacén del dispositivo.",
     "fiatHint": "Tipos de cambio.",
     "cryptoHint": "Tipos de criptomonedas.",
     "check": "Comprobar",
@@ -1115,7 +1122,6 @@
     "keyInvalid": "La clave fue rechazada",
     "keyUnknown": "No se pudo comprobar",
     "currencies": "Monedas",
-    "aiShort": "IA",
     "attempts": "Intentos",
     "eraseAfter": "Borrar tras intentos fallidos"
   },

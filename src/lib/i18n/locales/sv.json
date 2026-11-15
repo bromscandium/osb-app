@@ -413,6 +413,7 @@
     "errorRateLimited": "Banken ber om en paus. Försök om en minut.",
     "errorMalformed": "Banken svarade med något oläsligt",
     "errorUnsupported": "Den här anslutningen klarar inte det",
+    "errorUnavailable": "Banken svarar inte just nu. Försök igen senare.",
     "manageHint": "En anslutning du lägger till här dyker upp under Banker, där dess konton kopplas och synkas.",
     "linked": "Kontot kopplat",
     "linkFailed": "Det gick inte att koppla kontot",
@@ -570,7 +571,16 @@
     "allowOnce": "Bara den här gången",
     "alwaysAuto": "Alltid",
     "missing": "Saknas: {{fields}}",
-    "allowed": "Tillåtet"
+    "allowed": "Tillåtet",
+    "errors": {
+      "credentials": "Leverantören avvisade nyckeln.",
+      "rateLimited": "Gränsen för den här nyckeln är förbrukad just nu. Försök igen senare.",
+      "unsupported": "Den modellen finns inte. Kontrollera namnet.",
+      "network": "Det gick inte att nå leverantören.",
+      "malformed": "Modellen svarade med något oläsligt.",
+      "unavailable": "Modellen är överbelastad just nu. Försök igen senare.",
+      "noneAnswered": "Varken {{model}} eller {{fallback}} svarade. Försök igen senare."
+    }
   },
   "security": {
     "appLock": "Applås",
@@ -1088,13 +1098,10 @@
   },
   "apiKeys": {
     "banking": "Bank",
-    "ai": "AI-leverantörer",
     "rates": "Kurser och krypto",
     "metals": "Metaller",
-    "aiHint": "Lägg till nyckeln för den leverantör du använder. Modellen väljer du i assistenten.",
     "ratesHint": "Kurser fungerar utan nyckel. Din egen höjer gränserna.",
     "metalsHint": "Utan nyckel visas inga metaller.",
-    "providerHint": "Nyckeln stannar i enhetens nyckellager.",
     "fiatHint": "Valutakurser.",
     "cryptoHint": "Kryptokurser.",
     "check": "Kontrollera",
@@ -1103,7 +1110,6 @@
     "keyInvalid": "Nyckeln avvisades",
     "keyUnknown": "Kunde inte kontrollera",
     "currencies": "Valutor",
-    "aiShort": "AI",
     "attempts": "Försök",
     "eraseAfter": "Radera efter felförsök"
   },

@@ -28,6 +28,7 @@ export interface AiVendor {
   readonly displayName: string;
   readonly keySlot: string;
   readonly models: readonly string[];
+  readonly fallback?: string;
   ask(
     key: string,
     model: string,

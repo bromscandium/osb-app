@@ -1,5 +1,4 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -15,7 +14,6 @@ import { aiVendors } from '@/lib/ai/registry';
 
 export const VendorSection = () => {
   const { t } = useTranslation();
-  const router = useRouter();
   const queryClient = useQueryClient();
   const theme = useTheme();
   const [tuning, setTuning] = useState<string | null>(null);
@@ -66,8 +64,8 @@ export const VendorSection = () => {
         <Section title={t('ai.needsKey')}>
           <Button
             variant="outline"
-            label={t('settings.apiKeys')}
-            onPress={() => router.push('/api-keys')}
+            label={t('apiKeys.keyPlaceholder')}
+            onPress={() => setTuning(state.choice.vendor.id)}
           />
         </Section>
       ) : null}

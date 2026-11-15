@@ -26,9 +26,15 @@ import {
   type PanelCategory,
 } from '@/features/ai/domain/panel';
 import { TransactionCard } from '@/features/transactions/components/TransactionCard';
-import { cn } from '@/lib/cn';
 
 const REPLY_DELAY = 120;
+
+const BUBBLE_TONES: Partial<Record<string, string>> = {
+  you: 'border-primary/40 bg-secondary',
+  trouble: 'border-destructive/40 bg-destructive/10',
+};
+
+const bubbleTone = (from: string): string | undefined => BUBBLE_TONES[from];
 
 interface Lookups {
   categories: readonly PanelCategory[];
@@ -247,11 +253,7 @@ export const ChatBubble = ({
       }}
     >
       <View>
-        <Card
-          className={cn(
-            message.from === 'you' && 'border-primary/40 bg-secondary',
-          )}
-        >
+        <Card className={bubbleTone(message.from)}>
           {drafted ? null : (
             <Text
               selectable

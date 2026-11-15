@@ -418,6 +418,7 @@
     "errorRateLimited": "La banque demande une pause. Réessayez dans une minute.",
     "errorMalformed": "La banque a répondu quelque chose d’illisible",
     "errorUnsupported": "Cette connexion ne sait pas faire ça",
+    "errorUnavailable": "La banque ne répond pas pour le moment. Réessayez plus tard.",
     "manageHint": "Une connexion ajoutée ici apparaît dans Banques, où ses comptes sont liés et synchronisés.",
     "linked": "Compte lié",
     "linkFailed": "Impossible de lier ce compte",
@@ -576,7 +577,16 @@
     "allowOnce": "Juste cette fois",
     "alwaysAuto": "Toujours",
     "missing": "Il manque : {{fields}}",
-    "allowed": "Autorisé"
+    "allowed": "Autorisé",
+    "errors": {
+      "credentials": "Le fournisseur a refusé la clé.",
+      "rateLimited": "La limite de cette clé est atteinte pour le moment. Réessayez plus tard.",
+      "unsupported": "Ce modèle n’existe pas. Vérifiez son nom.",
+      "network": "Impossible de joindre le fournisseur.",
+      "malformed": "Le modèle a répondu quelque chose d’illisible.",
+      "unavailable": "Le modèle est surchargé en ce moment. Réessayez plus tard.",
+      "noneAnswered": "Ni {{model}} ni {{fallback}} n’ont répondu. Réessayez plus tard."
+    }
   },
   "security": {
     "appLock": "Verrouillage de l’application",
@@ -1100,13 +1110,10 @@
   },
   "apiKeys": {
     "banking": "Banque",
-    "ai": "Fournisseurs d’IA",
     "rates": "Taux et crypto",
     "metals": "Métaux",
-    "aiHint": "Ajoutez la clé du fournisseur que vous utilisez. Le modèle se choisit dans l’assistant.",
     "ratesHint": "Les taux fonctionnent sans clé. La vôtre relève les limites.",
     "metalsHint": "Sans clé, aucun métal n’est affiché.",
-    "providerHint": "La clé reste dans le magasin du téléphone.",
     "fiatHint": "Taux de change.",
     "cryptoHint": "Cours des cryptomonnaies.",
     "check": "Vérifier",
@@ -1115,7 +1122,6 @@
     "keyInvalid": "La clé a été refusée",
     "keyUnknown": "Vérification impossible",
     "currencies": "Devises",
-    "aiShort": "IA",
     "attempts": "Essais",
     "eraseAfter": "Effacer après des erreurs"
   },

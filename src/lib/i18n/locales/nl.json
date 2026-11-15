@@ -413,6 +413,7 @@
     "errorRateLimited": "De bank vraagt om een pauze. Probeer het over een minuut.",
     "errorMalformed": "De bank antwoordde met iets onleesbaars",
     "errorUnsupported": "Deze verbinding kan dat niet",
+    "errorUnavailable": "De bank reageert nu niet. Probeer het later opnieuw.",
     "manageHint": "Een hier toegevoegde verbinding verschijnt onder Banken, waar de rekeningen worden gekoppeld en gesynchroniseerd.",
     "linked": "Rekening gekoppeld",
     "linkFailed": "Kon deze rekening niet koppelen",
@@ -570,7 +571,16 @@
     "allowOnce": "Alleen nu",
     "alwaysAuto": "Altijd",
     "missing": "Ontbreekt nog: {{fields}}",
-    "allowed": "Toegestaan"
+    "allowed": "Toegestaan",
+    "errors": {
+      "credentials": "De aanbieder heeft de sleutel geweigerd.",
+      "rateLimited": "De limiet van deze sleutel is voorlopig op. Probeer het later opnieuw.",
+      "unsupported": "Dat model bestaat niet. Controleer de naam.",
+      "network": "De aanbieder was niet bereikbaar.",
+      "malformed": "Het model antwoordde iets onleesbaars.",
+      "unavailable": "Het model is nu overbelast. Probeer het later opnieuw.",
+      "noneAnswered": "Noch {{model}} noch {{fallback}} gaf antwoord. Probeer het later opnieuw."
+    }
   },
   "security": {
     "appLock": "Appvergrendeling",
@@ -1088,13 +1098,10 @@
   },
   "apiKeys": {
     "banking": "Bankieren",
-    "ai": "AI-aanbieders",
     "rates": "Koersen en crypto",
     "metals": "Metalen",
-    "aiHint": "Voeg de sleutel toe van de aanbieder die je gebruikt. Het model kies je in de assistent.",
     "ratesHint": "Koersen werken zonder sleutel. Je eigen sleutel verhoogt de limieten.",
     "metalsHint": "Zonder sleutel worden geen metalen getoond.",
-    "providerHint": "De sleutel blijft in de sleutelopslag van het toestel.",
     "fiatHint": "Valutakoersen.",
     "cryptoHint": "Cryptokoersen.",
     "check": "Controleren",
@@ -1103,7 +1110,6 @@
     "keyInvalid": "De sleutel werd geweigerd",
     "keyUnknown": "Kon niet controleren",
     "currencies": "Valuta",
-    "aiShort": "AI",
     "attempts": "Pogingen",
     "eraseAfter": "Wissen na foute pogingen"
   },
