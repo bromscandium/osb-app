@@ -1092,8 +1092,6 @@
     "autoPost": "Zapisovať automaticky",
     "autoPostHint": "Zapísať transakciu v deň splatnosti bez pýtania.",
     "reminder": "Pripomienka",
-    "skip": "Preskočiť ďalšiu",
-    "runNow": "Vykonať splatné",
     "finished": "Ukončené",
     "next": "Ďalší: {{date}}",
     "frequencies": {

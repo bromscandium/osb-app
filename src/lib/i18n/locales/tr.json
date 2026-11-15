@@ -1070,8 +1070,6 @@
     "autoPost": "Kendiliğinden kaydet",
     "autoPostHint": "İşlemi vade gününde sormadan yaz.",
     "reminder": "Hatırlatıcı",
-    "skip": "Sonrakini atla",
-    "runNow": "Vadesi gelenleri çalıştır",
     "finished": "Bitti",
     "next": "Sonraki: {{date}}",
     "frequencies": {

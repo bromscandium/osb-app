@@ -1059,8 +1059,6 @@
     "autoPost": "自动入账",
     "autoPostHint": "到期当天不询问，直接写下交易。",
     "reminder": "提醒",
-    "skip": "跳过下一次",
-    "runNow": "执行已到期的",
     "finished": "已结束",
     "next": "下次：{{date}}",
     "frequencies": {

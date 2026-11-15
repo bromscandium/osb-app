@@ -1070,8 +1070,6 @@
     "autoPost": "Automatisch buchen",
     "autoPostHint": "Die Buchung am Fälligkeitstag ohne Nachfrage schreiben.",
     "reminder": "Erinnerung",
-    "skip": "Nächste überspringen",
-    "runNow": "Fällige jetzt ausführen",
     "finished": "Beendet",
     "next": "Nächste: {{date}}",
     "frequencies": {

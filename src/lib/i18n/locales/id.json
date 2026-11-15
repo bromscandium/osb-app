@@ -1059,8 +1059,6 @@
     "autoPost": "Catat otomatis",
     "autoPostHint": "Tuliskan transaksinya pada hari jatuh tempo tanpa bertanya.",
     "reminder": "Pengingat",
-    "skip": "Lewati yang berikutnya",
-    "runNow": "Jalankan yang jatuh tempo",
     "finished": "Selesai",
     "next": "Berikutnya: {{date}}",
     "frequencies": {

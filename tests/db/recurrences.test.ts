@@ -6,7 +6,7 @@ import { seedMinimal, mockLedger } from './helpers';
 
 const { db } = mockLedger();
 
-const { postDueRecurrences, postNextRun, skipNextRun } =
+const { postDueRecurrences } =
   await import('@/lib/db/repositories/recurrences');
 
 const { accountId } = await seedMinimal(db);
@@ -46,14 +46,6 @@ const postedFor = async (id: string) =>
     .from(schema.transactions)
     .where(eq(schema.transactions.recurrenceId, id));
 
-const nextOf = async (id: string) =>
-  (
-    await db
-      .select()
-      .from(schema.recurrences)
-      .where(eq(schema.recurrences.id, id))
-  )[0]?.nextRunAt;
-
 describe('posting recurrences', () => {
   it('posts each due run once when two calls overlap', async () => {
     const id = await seedRecurrence('2026-01-15T09:00:00.000Z');
@@ -62,28 +54,5 @@ describe('posting recurrences', () => {
     await Promise.all([postDueRecurrences(now), postDueRecurrences(now)]);
 
     expect(await postedFor(id)).toHaveLength(3);
-  });
-
-  it('posts the next run of one schedule now, even when not due or automatic', async () => {
-    const id = await seedRecurrence('2099-05-10T09:00:00.000Z', false);
-
-    expect(await postNextRun(id)).toBe(1);
-
-    const posted = await postedFor(id);
-    expect(posted).toHaveLength(1);
-    expect(posted[0]?.occurredAt).toBe('2099-05-10T09:00:00.000Z');
-    expect(await nextOf(id)).not.toBe('2099-05-10T09:00:00.000Z');
-  });
-
-  it('skips a run that is still in the future', async () => {
-    const id = await seedRecurrence('2099-05-10T09:00:00.000Z');
-
-    await skipNextRun(id);
-
-    const next = await nextOf(id);
-    expect(next).not.toBe('2099-05-10T09:00:00.000Z');
-    expect(new Date(next ?? '').getTime()).toBeGreaterThan(
-      new Date('2099-05-10T09:00:00.000Z').getTime(),
-    );
   });
 });

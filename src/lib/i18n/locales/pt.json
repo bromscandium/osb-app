@@ -1081,8 +1081,6 @@
     "autoPost": "Registar automaticamente",
     "autoPostHint": "Escrever o movimento no dia devido sem perguntar.",
     "reminder": "Lembrete",
-    "skip": "Saltar o próximo",
-    "runNow": "Executar os que estão devidos",
     "finished": "Terminado",
     "next": "Próximo: {{date}}",
     "frequencies": {

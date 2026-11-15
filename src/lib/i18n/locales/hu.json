@@ -1070,8 +1070,6 @@
     "autoPost": "Rögzítse automatikusan",
     "autoPostHint": "Rögzítse a tételt az esedékesség napján, kérdés nélkül.",
     "reminder": "Emlékeztető",
-    "skip": "Következő kihagyása",
-    "runNow": "Esedékesek futtatása",
     "finished": "Befejeződött",
     "next": "Következő: {{date}}",
     "frequencies": {

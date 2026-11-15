@@ -1081,8 +1081,6 @@
     "autoPost": "Enregistrer automatiquement",
     "autoPostHint": "Écrire l’opération le jour prévu sans demander.",
     "reminder": "Rappel",
-    "skip": "Passer la prochaine",
-    "runNow": "Exécuter les échéances",
     "finished": "Terminée",
     "next": "Prochain : {{date}}",
     "frequencies": {

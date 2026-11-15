@@ -1070,8 +1070,6 @@
     "autoPost": "Post automatically",
     "autoPostHint": "Write the transaction on the due day without asking.",
     "reminder": "Reminder",
-    "skip": "Skip next",
-    "runNow": "Run due now",
     "finished": "Finished",
     "next": "Next: {{date}}",
     "frequencies": {

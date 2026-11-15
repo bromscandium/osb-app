@@ -5,15 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { SearchBar } from '@/components/choice/SearchBar';
-import { useRatesStore } from '@/store/rates';
-import { useFormattingStore } from '@/store/formatting';
-import { useToast } from '@/components/overlays/Toast';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { FolderBar } from '@/components/navigation/FolderBar';
 import { useFolderChrome } from '@/features/navigation/hooks/useFolderChrome';
 import { EmptyState } from '@/components/states/EmptyState';
-import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import {
   RecurrenceEditor,
@@ -23,9 +19,7 @@ import {
   createRecurrence,
   defaultStart,
   deleteRecurrence,
-  postNextRun,
   recurrenceListQuery,
-  skipNextRun,
   updateRecurrence,
   type RecurrenceTemplate,
 } from '@/lib/db/repositories/recurrences';
@@ -54,7 +48,6 @@ const emptyDraft = (): RecurrenceDraft => ({
 const RecurringScreen = () => {
   const bottomSpace = useBottomSpace() ?? 0;
   const { t, i18n } = useTranslation();
-  const toast = useToast();
 
   const { data } = useLiveQuery(recurrenceListQuery());
   const [query, setQuery] = useState('');
@@ -153,34 +146,6 @@ const RecurringScreen = () => {
                       { locale: i18n.language },
                     )}
                   </Text>
-                </View>
-
-                <View className="flex-row gap-2 pt-2">
-                  <View className="flex-1">
-                    <Button
-                      variant="outline"
-                      label={t('recurring.skip')}
-                      onPress={() => void skipNextRun(item.id)}
-                    />
-                  </View>
-                  <View className="flex-1">
-                    <Button
-                      label={t('recurring.runNow')}
-                      onPress={() => {
-                        void postNextRun(
-                          item.id,
-                          new Date(),
-                          useRatesStore.getState().table,
-                          useFormattingStore.getState().baseCurrency,
-                        ).then((posted) =>
-                          toast(
-                            t('recurring.posted', { count: posted }),
-                            'success',
-                          ),
-                        );
-                      }}
-                    />
-                  </View>
                 </View>
               </Pressable>
             );

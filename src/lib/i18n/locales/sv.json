@@ -1070,8 +1070,6 @@
     "autoPost": "Bokför automatiskt",
     "autoPostHint": "Skriv transaktionen på förfallodagen utan att fråga.",
     "reminder": "Påminnelse",
-    "skip": "Hoppa över nästa",
-    "runNow": "Kör de förfallna",
     "finished": "Avslutat",
     "next": "Nästa: {{date}}",
     "frequencies": {

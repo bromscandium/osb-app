@@ -1092,8 +1092,6 @@
     "autoPost": "Księguj automatycznie",
     "autoPostHint": "Zapisz transakcję w dniu, w którym przypada, bez pytania.",
     "reminder": "Przypomnienie",
-    "skip": "Pomiń następną",
-    "runNow": "Wykonaj zaległe",
     "finished": "Zakończony",
     "next": "Następny: {{date}}",
     "frequencies": {

@@ -1059,8 +1059,6 @@
     "autoPost": "自動で記帳する",
     "autoPostHint": "期日に確認なしで取引を書きます。",
     "reminder": "リマインダー",
-    "skip": "次を飛ばす",
-    "runNow": "期日のものを実行",
     "finished": "終了",
     "next": "次回: {{date}}",
     "frequencies": {
