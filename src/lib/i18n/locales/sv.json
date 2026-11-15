@@ -771,7 +771,11 @@
     "updated": "Växelkurserna uppdaterade",
     "unavailable": "Växelkurserna kunde inte uppdateras",
     "never": "Aldrig uppdaterade",
-    "lastUpdated": "Uppdaterade {{when}}"
+    "lastUpdated": "Uppdaterade {{when}}",
+    "ownSource": "Egen kursadress, med {base}",
+    "ownFound_one": "{{count}} kurs hittad",
+    "ownFound_other": "{{count}} kurser hittade",
+    "ownInvalid": "Den här adressen ger inga kurser."
   },
   "currency": {
     "title": "Valuta",
@@ -924,6 +928,11 @@
         "title": "Varför en transaktion behåller sin kurs",
         "summary": "Historiken flyttar sig inte när dagens kurs gör det.",
         "body": "När en transaktion i en annan valuta sparas, skrivs den dagens kurs in i den och stannar där.\n\n---\n\n## Vad det förhindrar\n\nUtan detta skulle en kaffe som köptes utomlands i mars kosta olika mycket varje gång du öppnade appen – inte för att något hände, utan för att en tabell flyttade sig. En rapport från förra året skulle vara en ny rapport varje morgon, och ingen siffra i den skulle kunna kontrolleras mot ett kvitto.\n\n## Vad som sparas\n\nTre saker följer med varje rad:\n\n1. Beloppet i den valuta det betalades i.\n2. Beloppet som faktiskt lämnade kontot, om kontot har en annan valuta.\n3. Kursen till basvalutan vid tidpunkten då den skapades.\n\n## När du behöver räkna om den\n\nRedigera transaktionen. Dess kurs är ett fält som vilket som helst, och båda riktningarna kan läsas – hur mycket av den ena valutan som den andra kostar, och vice versa.\n\n> En bank som slutför en kortbetalning dagar senare använder ofta en annan kurs än inköpsdagen. Det belopp som faktiskt lämnade kontot är det som ska anges."
+      },
+      "own": {
+        "title": "Egen kurskälla",
+        "summary": "Varje adress som svarar med en lista över kurser kan förse appen.",
+        "body": "Kurserna kommer som standard från en gratis offentlig källa. Under **Valutor**, längst ned på varje flik, kan du lägga till en nyckel för en bättre eller ange en egen adress.\n\n---\n\n## Nycklar\n\n- **Valutor** — en ExchangeRate-API-nyckel höjer gränserna och färskheten.\n- **Krypto** — en CoinGecko-nyckel.\n- **Metaller** — en Metals-API-nyckel. Metaller visas bara med den.\n\nAtt lägga till eller byta en nyckel behåller alla kurser du redan har. En uppdatering lägger till och uppdaterar; den tar inte bort något.\n\n## En egen adress\n\nSkriv adressen med `{base}` där basvalutan ska stå, till exempel `https://example.com/latest/{base}`. Appen byter `{base}` mot din basvaluta och läser svaret.\n\nSvaret godtas när det är JSON med en lista över kurser under `rates`, `conversion_rates` eller `data`: varje kod är två till tio bokstäver eller siffror och börjar med en bokstav, och varje kurs är ett positivt tal. Ett fält `base` eller `base_code` talar om vilken valuta kurserna anges i, och de räknas om till din.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nEn kod som inte finns någon annanstans, som `MYCOIN`, blir en egen valuta, redo att användas på ett konto.\n\n> **Kontrollera** hämtar adressen en gång och säger hur många kurser den hittade."
       }
     },
     "data": {

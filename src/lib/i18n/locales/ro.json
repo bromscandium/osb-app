@@ -781,7 +781,12 @@
     "updated": "Cursuri valutare actualizate",
     "unavailable": "Cursurile valutare nu au putut fi actualizate",
     "never": "Niciodată actualizate",
-    "lastUpdated": "Actualizate {{when}}"
+    "lastUpdated": "Actualizate {{when}}",
+    "ownSource": "Adresa ta de cursuri, cu {base}",
+    "ownFound_one": "{{count}} curs găsit",
+    "ownFound_few": "{{count}} cursuri găsite",
+    "ownFound_other": "{{count}} de cursuri găsite",
+    "ownInvalid": "Această adresă nu returnează cursuri."
   },
   "currency": {
     "title": "Monedă",
@@ -934,6 +939,11 @@
         "title": "De ce o tranzacție își păstrează cursul",
         "summary": "Istoricul nu se modifică atunci când cursul de astăzi o face.",
         "body": "Când este salvată o tranzacție în altă monedă, cursul din acea zi este înregistrat în ea și rămâne neschimbat.\n\n---\n\n## Ce previne acest lucru\n\nFără el, o cafea cumpărată în străinătate în martie ar costa o sumă diferită de fiecare dată când deschideți aplicația — nu pentru că s-a întâmplat ceva, ci pentru că s-a modificat un tabel. Un raport de anul trecut ar fi un raport diferit în fiecare dimineață, iar nicio cifră din el nu ar putea fi verificată pe baza unui bon.\n\n## Ce se stochează\n\nTrei elemente însoțesc fiecare înregistrare:\n\n1. suma, în moneda în care s-a efectuat plata;\n2. suma care a ieșit efectiv din cont, atunci când contul folosește o altă monedă;\n3. cursul de schimb raportat la moneda de bază de la momentul înregistrării.\n\n## Când este necesară recalcularea\n\nEditați tranzacția. Cursul său este un câmp ca oricare altul, iar ambele sensuri ale acestuia pot fi citite — cât costă o monedă în unități din cealaltă și invers.\n\n> O bancă ce decontează o plată cu cardul zile mai târziu folosește adesea un curs diferit față de ziua achiziției. Suma care a ieșit efectiv din cont este cea care trebuie introdusă."
+      },
+      "own": {
+        "title": "Sursa ta de cursuri",
+        "summary": "Orice adresă care răspunde cu o listă de cursuri poate alimenta aplicația.",
+        "body": "Implicit, cursurile vin dintr-o sursă publică gratuită. La **Monede**, în partea de jos a fiecărei file, poți adăuga o cheie pentru una mai bună sau poți da o adresă proprie.\n\n---\n\n## Chei\n\n- **Monede** — o cheie ExchangeRate-API mărește limitele și prospețimea.\n- **Cripto** — o cheie CoinGecko.\n- **Metale** — o cheie Metals-API. Metalele apar doar cu ea.\n\nAdăugarea sau schimbarea unei chei păstrează toate cursurile pe care le ai deja. O reîmprospătare adaugă și actualizează; nu ia nimic.\n\n## O adresă proprie\n\nScrie adresa cu `{base}` în locul monedei de bază, de exemplu `https://example.com/latest/{base}`. Aplicația înlocuiește `{base}` cu moneda ta de bază și citește răspunsul.\n\nRăspunsul e acceptat când este JSON cu o listă de cursuri sub `rates`, `conversion_rates` sau `data`: fiecare cod are între două și zece litere sau cifre și începe cu o literă, iar fiecare curs este un număr pozitiv. Un câmp `base` sau `base_code` spune aplicației în ce monedă sunt date cursurile, iar ele sunt convertite în a ta.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nUn cod care nu există altundeva, ca `MYCOIN`, devine o monedă de sine stătătoare, gata de folosit pe un cont.\n\n> **Verifică** accesează adresa o dată și spune câte cursuri a găsit."
       }
     },
     "data": {

@@ -16,6 +16,22 @@ import { FIAT_CODES, fiatName } from '@/features/rates/domain/fiat';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 import { CurrencyList } from '@/features/rates/components/CurrencyList';
+import { OwnRateField } from '@/features/rates/components/OwnRateField';
+import { ApiKeyField } from '@/features/settings/components/ApiKeyField';
+import { KEY_SLOTS, type KeySlot } from '@/features/settings/domain/api-keys';
+
+const slot = (id: string): KeySlot => {
+  const found = KEY_SLOTS.find((one) => one.id === id);
+  if (!found) throw new Error(`No key slot ${id}`);
+
+  return found;
+};
+
+const KEY_FOR: Record<AssetKind, KeySlot> = {
+  fiat: slot('rates.fiat'),
+  crypto: slot('rates.crypto'),
+  metal: slot('rates.metalsApiKey'),
+};
 
 const CurrencyScreen = () => {
   const { t, i18n } = useTranslation();
@@ -121,6 +137,11 @@ const CurrencyScreen = () => {
           />
         ))}
       </SlideTabs>
+
+      <View className={`gap-3 border-t border-border py-3 ${LAYOUT.screenX}`}>
+        <ApiKeyField slot={KEY_FOR[kind]} bare />
+        {kind === 'fiat' ? <OwnRateField /> : null}
+      </View>
     </DrawerScreen>
   );
 };

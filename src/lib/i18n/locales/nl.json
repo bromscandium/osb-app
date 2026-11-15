@@ -771,7 +771,11 @@
     "updated": "Wisselkoersen bijgewerkt",
     "unavailable": "Wisselkoersen konden niet worden bijgewerkt",
     "never": "Nooit bijgewerkt",
-    "lastUpdated": "Bijgewerkt {{when}}"
+    "lastUpdated": "Bijgewerkt {{when}}",
+    "ownSource": "Eigen koersadres, met {base}",
+    "ownFound_one": "{{count}} koers gevonden",
+    "ownFound_other": "{{count}} koersen gevonden",
+    "ownInvalid": "Dit adres geeft geen koersen terug."
   },
   "currency": {
     "title": "Valuta",
@@ -924,6 +928,11 @@
         "title": "Waarom een transactie haar koers behoudt",
         "summary": "De geschiedenis verandert niet wanneer de koers van vandaag dat wel doet.",
         "body": "Wanneer een transactie in een andere valuta wordt opgeslagen, wordt de koers van die dag erin vastgelegd en blijft daar staan.\n\n---\n\n## Wat dat voorkomt\n\nWaar dat niet het geval zou zijn, zou een in het buitenland gekochte koffie in maart elke keer dat je de app opende een ander bedrag kosten — niet omdat er iets gebeurde, maar omdat een tabel verschoof. Een rapport van vorig jaar zou elke ochtend een ander rapport zijn, en geen enkel cijfer daarin zou tegen een bon kunnen worden gecontroleerd.\n\n## Wat er wordt opgeslagen\n\nDrie dingen reizen met elke rij mee:\n\n1. Het bedrag, in de valuta waarin het is betaald.\n2. Het bedrag dat daadwerkelijk van de rekening is afgeschreven, wanneer de rekening een andere valuta aanhoudt.\n3. De koers naar de basisvaluta op het moment van vastleggen.\n\n## Wanneer je het moet herberekenen\n\nBewerk de transactie. De koers is een veld zoals elk ander, en beide richtingen ervan zijn afleesbaar — hoeveel van de ene valuta de andere kost, en vice versa.\n\n> Een bank die een betaling met een pinpas dagen later verwerkt, gebruikt vaak een andere koers dan op de dag van aankoop. Het bedrag dat daadwerkelijk van de rekening is gegaan, is het bedrag dat moet worden ingevoerd."
+      },
+      "own": {
+        "title": "Eigen koersbron",
+        "summary": "Elk adres dat antwoordt met een lijst koersen kan de app voeden.",
+        "body": "Koersen komen standaard uit een gratis openbare bron. Onder **Valuta**, onderaan elk tabblad, kun je een sleutel voor een betere toevoegen of een eigen adres opgeven.\n\n---\n\n## Sleutels\n\n- **Valuta** — een ExchangeRate-API-sleutel verhoogt de limieten en de versheid.\n- **Crypto** — een CoinGecko-sleutel.\n- **Metalen** — een Metals-API-sleutel. Metalen verschijnen alleen daarmee.\n\nEen sleutel toevoegen of wijzigen behoudt alle koersen die je al hebt. Vernieuwen voegt toe en werkt bij; het haalt niets weg.\n\n## Een eigen adres\n\nSchrijf het adres met `{base}` op de plek van de basisvaluta, bijvoorbeeld `https://example.com/latest/{base}`. De app vervangt `{base}` door je basisvaluta en leest het antwoord.\n\nHet antwoord wordt geaccepteerd als het JSON is met een lijst koersen onder `rates`, `conversion_rates` of `data`: elke code is twee tot tien letters of cijfers en begint met een letter, en elke koers is een positief getal. Een veld `base` of `base_code` vertelt de app in welke valuta de koersen staan, en ze worden omgerekend naar de jouwe.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nEen code die nergens anders bestaat, zoals `MYCOIN`, wordt een eigen valuta, klaar voor gebruik op een rekening.\n\n> **Controleren** haalt het adres één keer op en zegt hoeveel koersen er gevonden zijn."
       }
     },
     "data": {

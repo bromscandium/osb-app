@@ -781,7 +781,12 @@
     "updated": "Taxas de câmbio atualizadas",
     "unavailable": "Não foi possível atualizar as taxas de câmbio",
     "never": "Nunca atualizadas",
-    "lastUpdated": "Atualizadas {{when}}"
+    "lastUpdated": "Atualizadas {{when}}",
+    "ownSource": "O seu próprio endereço de cotações, com {base}",
+    "ownFound_one": "{{count}} cotação encontrada",
+    "ownFound_many": "{{count}} de cotações encontradas",
+    "ownFound_other": "{{count}} cotações encontradas",
+    "ownInvalid": "Este endereço não devolve cotações."
   },
   "currency": {
     "title": "Moeda",
@@ -934,6 +939,11 @@
         "title": "Por que uma transação mantém sua taxa",
         "summary": "O histórico não muda quando a taxa de hoje muda.",
         "body": "Quando uma transação em outra moeda é salva, a taxa daquele dia é gravada nela e permanece lá.\n\n---\n\n## O que isso evita\n\nSem isso, um café comprado no exterior em março custaria um valor diferente cada vez que você abrisse o aplicativo — não porque algo aconteceu, mas porque uma tabela mudou. Um relatório do ano passado seria um relatório diferente a cada manhã, e nenhum valor nele poderia ser conferido com um recibo.\n\n## O que é armazenado\n\nTrês coisas acompanham cada linha:\n\n1. O valor, na moeda em que foi pago.\n2. O valor que efetivamente saiu da conta, quando a conta possui outra moeda.\n3. A taxa para a moeda base no momento em que foi registrada.\n\n## Quando você precisa recalcular\n\nEdite a transação. A taxa dela é um campo como qualquer outro, e ambas as direções dela são legíveis — quanto uma moeda custa em relação à outra, e vice-versa.\n\n> Um banco que compensa o pagamento com cartão dias depois geralmente usa uma taxa diferente do dia da compra. O valor que realmente saiu da conta é o que deve ser inserido."
+      },
+      "own": {
+        "title": "A sua própria fonte de cotações",
+        "summary": "Qualquer endereço que responda com uma lista de cotações pode alimentar a app.",
+        "body": "Por omissão, as cotações vêm de uma fonte pública gratuita. Em **Moedas**, no fundo de cada separador, pode adicionar uma chave para uma melhor ou indicar um endereço seu.\n\n---\n\n## Chaves\n\n- **Moedas** — uma chave ExchangeRate-API aumenta os limites e a atualidade.\n- **Cripto** — uma chave CoinGecko.\n- **Metais** — uma chave Metals-API. Os metais só aparecem com ela.\n\nAdicionar ou mudar uma chave mantém todas as cotações que já tem. Uma atualização acrescenta e atualiza; não retira nada.\n\n## Um endereço seu\n\nEscreva o endereço com `{base}` no lugar da moeda base, por exemplo `https://example.com/latest/{base}`. A app substitui `{base}` pela sua moeda base e lê a resposta.\n\nA resposta é aceite quando é JSON com uma lista de cotações em `rates`, `conversion_rates` ou `data`: cada código tem de dois a dez letras ou dígitos e começa por uma letra, e cada cotação é um número positivo. Um campo `base` ou `base_code` diz à app em que moeda estão as cotações, que são convertidas para a sua.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nUm código que não existe em mais lado nenhum, como `MYCOIN`, torna-se uma moeda própria, pronta a usar numa conta.\n\n> **Verificar** consulta o endereço uma vez e diz quantas cotações encontrou."
       }
     },
     "data": {

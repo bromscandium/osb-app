@@ -761,7 +761,10 @@
     "updated": "Kurs sudah diperbarui",
     "unavailable": "Kurs tidak bisa diperbarui",
     "never": "Belum pernah diperbarui",
-    "lastUpdated": "Diperbarui {{when}}"
+    "lastUpdated": "Diperbarui {{when}}",
+    "ownSource": "Alamat kurs Anda sendiri, dengan {base}",
+    "ownFound_other": "{{count}} kurs ditemukan",
+    "ownInvalid": "Alamat ini tidak mengembalikan kurs."
   },
   "currency": {
     "title": "Mata uang",
@@ -914,6 +917,11 @@
         "title": "Alasan transaksi mempertahankan kursnya",
         "summary": "Riwayat tidak berubah saat kurs hari ini berubah.",
         "body": "Saat transaksi dalam mata uang lain disimpan, kurs pada hari tersebut dicatat ke dalamnya dan tetap berada di sana.\n\n---\n\n## Hal yang dicegah\n\nTanpa ini, secangkir kopi yang dibeli di luar negeri pada bulan Maret akan bernilai berbeda setiap kali Anda membuka aplikasi — bukan karena terjadi sesuatu, tetapi karena tabel berubah. Laporan dari tahun lalu akan menjadi laporan yang berbeda setiap paginya, dan tidak ada angka di dalamnya yang dapat dicocokkan dengan struk.\n\n## Hal yang disimpan\n\nTiga hal menyertai setiap baris:\n\n1. Jumlah, dalam mata uang saat pembayaran dilakukan.\n2. Jumlah yang benar-benar keluar dari akun, ketika akun memegang mata uang lain.\n3. Kurs ke mata uang dasar pada saat dicatat.\n\n## Saat Anda perlu menghitung ulang\n\nEdit transaksi tersebut. Kursnya adalah sebuah kolom seperti yang lain, dan kedua arahnya dapat dibaca — berapa biaya satu mata uang terhadap mata uang lainnya, dan sebaliknya.\n\n> Bank yang menyelesaikan pembayaran kartu beberapa hari kemudian sering kali menggunakan kurs yang berbeda dari hari pembelian. Angka yang benar-benar keluar dari akun adalah angka yang harus dimasukkan."
+      },
+      "own": {
+        "title": "Sumber kurs Anda sendiri",
+        "summary": "Alamat apa pun yang menjawab dengan daftar kurs bisa memasok aplikasi.",
+        "body": "Secara bawaan, kurs berasal dari sumber publik gratis. Di **Mata uang**, di bagian bawah setiap tab, Anda bisa menambahkan kunci untuk sumber yang lebih baik, atau memberi alamat sendiri.\n\n---\n\n## Kunci\n\n- **Mata uang** — kunci ExchangeRate-API menaikkan batas dan kesegaran.\n- **Kripto** — kunci CoinGecko.\n- **Logam** — kunci Metals-API. Logam hanya muncul dengannya.\n\nMenambah atau mengganti kunci mempertahankan semua kurs yang sudah ada. Penyegaran menambah dan memperbarui; tidak menghapus apa pun.\n\n## Alamat sendiri\n\nTulis alamat dengan `{base}` di tempat mata uang dasar, misalnya `https://example.com/latest/{base}`. Aplikasi mengganti `{base}` dengan mata uang dasar Anda dan membaca jawabannya.\n\nJawaban diterima bila berupa JSON dengan daftar kurs di bawah `rates`, `conversion_rates` atau `data`: setiap kode terdiri dari dua sampai sepuluh huruf atau angka dan diawali huruf, dan setiap kurs adalah bilangan positif. Kolom `base` atau `base_code` memberi tahu aplikasi dalam mata uang apa kurs dinyatakan, lalu kurs dikonversi ke milik Anda.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nKode yang tidak ada di tempat lain, seperti `MYCOIN`, menjadi mata uang tersendiri, siap dipakai di akun.\n\n> **Periksa** mengambil alamat sekali dan menyebutkan berapa kurs yang ditemukan."
       }
     },
     "data": {

@@ -771,7 +771,11 @@
     "updated": "Az árfolyamok frissültek",
     "unavailable": "Az árfolyamokat nem sikerült frissíteni",
     "never": "Sosem frissült",
-    "lastUpdated": "Frissítve {{when}}"
+    "lastUpdated": "Frissítve {{when}}",
+    "ownSource": "Saját árfolyamcím, {base} résszel",
+    "ownFound_one": "{{count}} árfolyam található",
+    "ownFound_other": "{{count}} árfolyam található",
+    "ownInvalid": "Ez a cím nem ad vissza árfolyamot."
   },
   "currency": {
     "title": "Pénznem",
@@ -924,6 +928,11 @@
         "title": "Miért őrzi meg egy tranzakció az árfolyamát",
         "summary": "A múltbeli adatok nem változnak meg a mai árfolyam változásával.",
         "body": "Amikor egy másik pénznemben végzett tranzakciót ment, aznapi árfolyama bekerül és úgy marad.\n\n---\n\n## Amit ez megelőz\n\nEnélkül a külföldön vásárolt kávé ára minden alkalommal más lenne, amikor megnyitja az alkalmazást – nem azért, mert bármi történt, hanem mert egy táblázat megváltozott. A tavalyi jelentés minden reggel más lenne, és egyetlen száma sem lenne összevethető a nyugtával.\n\n## Amit a rendszer tárol\n\nMinden tétellel három dolog utazik:\n\n1. Az összeg abban a pénznemben, amelyben fizetett.\n2. Az összeg, ami ténylegesen levonódott a számláról, ha a számla más pénznemű.\n3. Az alapvalutára vonatkozó árfolyam a rögzítés pillanatában.\n\n## Mikor kell újraszámolni\n\nSzerkessze a tranzakciót. Az árfolyama egy mező, mint bármelyik másik, és mindkét iránya olvasható – az egyik pénznem mennyibe kerül a másikban, és fordítva.\n\n> Egy kártyás fizetést napokkal később elszámoló bank gyakran más árfolyamot használ, mint a vásárlás napja. A számláról ténylegesen levont összeget kell megadni."
+      },
+      "own": {
+        "title": "Saját árfolyamforrás",
+        "summary": "Bármely cím, amely árfolyamlistával válaszol, táplálhatja az alkalmazást.",
+        "body": "Az árfolyamok alapból egy ingyenes nyilvános forrásból jönnek. A **Pénznemek** alatt, minden lap alján, megadhatsz kulcsot egy jobbhoz, vagy saját címet.\n\n---\n\n## Kulcsok\n\n- **Pénznemek** — egy ExchangeRate-API-kulcs megemeli a korlátokat és a frissességet.\n- **Kripto** — egy CoinGecko-kulcs.\n- **Fémek** — egy Metals-API-kulcs. Fémek csak ezzel jelennek meg.\n\nKulcs hozzáadása vagy cseréje megtartja az összes meglévő árfolyamot. A frissítés hozzáad és frissít, de semmit nem vesz el.\n\n## Saját cím\n\nÍrd be a címet úgy, hogy az alapdeviza helyén `{base}` álljon, például `https://example.com/latest/{base}`. Az alkalmazás `{base}` helyére az alapdevizádat írja, és beolvassa a választ.\n\nA válasz akkor elfogadott, ha JSON, és az árfolyamlista `rates`, `conversion_rates` vagy `data` alatt van: minden kód két–tíz betű vagy számjegy, betűvel kezdve, és minden árfolyam pozitív szám. Egy `base` vagy `base_code` mező megmondja, milyen devizában vannak az árfolyamok, és ezeket a tiédre számolja át.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nEgy máshol nem létező kód, mint a `MYCOIN`, önálló devizává válik, számlán használható.\n\n> Az **Ellenőrzés** egyszer lekéri a címet, és megmondja, hány árfolyamot talált."
       }
     },
     "data": {

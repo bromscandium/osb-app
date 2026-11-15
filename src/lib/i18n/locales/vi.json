@@ -761,7 +761,10 @@
     "updated": "Đã cập nhật tỷ giá",
     "unavailable": "Không cập nhật được tỷ giá",
     "never": "Chưa cập nhật lần nào",
-    "lastUpdated": "Cập nhật {{when}}"
+    "lastUpdated": "Cập nhật {{when}}",
+    "ownSource": "Địa chỉ tỷ giá của riêng bạn, có {base}",
+    "ownFound_other": "Tìm thấy {{count}} tỷ giá",
+    "ownInvalid": "Địa chỉ này không trả về tỷ giá nào."
   },
   "currency": {
     "title": "Tiền tệ",
@@ -914,6 +917,11 @@
         "title": "Lý do giao dịch giữ nguyên tỷ giá",
         "summary": "Lịch sử giao dịch không thay đổi theo tỷ giá trong ngày.",
         "body": "Khi một giao dịch bằng ngoại tệ được lưu lại, tỷ giá của ngày hôm đó sẽ được ghi nhận và giữ nguyên.\n\n---\n\n## Việc này ngăn chặn điều gì\n\nNếu không có điều này, một ly cà phê mua ở nước ngoài vào tháng Ba sẽ có giá trị khác nhau mỗi lần bạn mở ứng dụng — không phải vì có biến động gì, mà vì bảng tỷ giá thay đổi. Báo cáo của năm ngoái sẽ khác đi vào mỗi buổi sáng, và không có con số nào trong đó khớp được với biên lai.\n\n## Dữ liệu được lưu trữ\n\nCó ba thông tin đi kèm với mỗi dòng:\n\n1. Số tiền bằng loại tiền tệ đã thanh toán.\n2. Số tiền thực tế đã trừ khỏi tài khoản, khi tài khoản sử dụng một loại tiền tệ khác.\n3. Tỷ giá quy đổi sang đồng tiền cơ sở tại thời điểm ghi nhận.\n\n## Khi nào cần tính toán lại\n\nHãy chỉnh sửa giao dịch đó. Tỷ giá là một trường dữ liệu như bao trường khác, và bạn có thể xem được theo cả hai chiều — một đơn vị tiền tệ này đổi được bao nhiêu đơn vị tiền tệ kia và ngược lại.\n\n> Ngân hàng xử lý thanh toán thẻ sau vài ngày thường áp dụng tỷ giá khác với ngày mua hàng. Số tiền thực tế đã trừ khỏi tài khoản mới là con số cần nhập."
+      },
+      "own": {
+        "title": "Nguồn tỷ giá của riêng bạn",
+        "summary": "Bất kỳ địa chỉ nào trả về danh sách tỷ giá đều có thể cấp dữ liệu cho ứng dụng.",
+        "body": "Mặc định, tỷ giá lấy từ một nguồn công khai miễn phí. Trong **Tiền tệ**, ở cuối mỗi tab, bạn có thể thêm khoá cho nguồn tốt hơn hoặc nhập địa chỉ của riêng mình.\n\n---\n\n## Khoá\n\n- **Tiền tệ** — khoá ExchangeRate-API nâng giới hạn và độ mới.\n- **Tiền mã hoá** — khoá CoinGecko.\n- **Kim loại** — khoá Metals-API. Kim loại chỉ xuất hiện khi có khoá này.\n\nThêm hoặc đổi khoá vẫn giữ mọi tỷ giá bạn đang có. Làm mới chỉ thêm và cập nhật, không xoá gì.\n\n## Địa chỉ của riêng bạn\n\nViết địa chỉ với `{base}` ở chỗ đồng tiền gốc, ví dụ `https://example.com/latest/{base}`. Ứng dụng thay `{base}` bằng đồng tiền gốc của bạn và đọc phản hồi.\n\nPhản hồi được chấp nhận khi là JSON có danh sách tỷ giá trong `rates`, `conversion_rates` hoặc `data`: mỗi mã gồm hai đến mười chữ cái hoặc chữ số, bắt đầu bằng chữ cái, và mỗi tỷ giá là số dương. Trường `base` hoặc `base_code` cho ứng dụng biết tỷ giá tính theo đồng tiền nào, rồi chúng được quy đổi sang đồng tiền của bạn.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nMột mã không tồn tại ở đâu khác, như `MYCOIN`, trở thành một đồng tiền riêng, sẵn sàng dùng cho tài khoản.\n\n> **Kiểm tra** gọi địa chỉ một lần và cho biết tìm thấy bao nhiêu tỷ giá."
       }
     },
     "data": {

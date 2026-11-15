@@ -791,7 +791,13 @@
     "updated": "Kursy walut zaktualizowane",
     "unavailable": "Nie udało się zaktualizować kursów walut",
     "never": "Nigdy nieaktualizowane",
-    "lastUpdated": "Zaktualizowano {{when}}"
+    "lastUpdated": "Zaktualizowano {{when}}",
+    "ownSource": "Własny adres kursów, z {base}",
+    "ownFound_one": "Znaleziono {{count}} kurs",
+    "ownFound_few": "Znaleziono {{count}} kursy",
+    "ownFound_many": "Znaleziono {{count}} kursów",
+    "ownFound_other": "Znaleziono {{count}} kursu",
+    "ownInvalid": "Ten adres nie zwraca kursów."
   },
   "currency": {
     "title": "Waluta",
@@ -944,6 +950,11 @@
         "title": "Dlaczego transakcja zachowuje swój kurs",
         "summary": "Historia nie zmienia się wraz z dzisiejszym kursem.",
         "body": "Gdy zapisywana jest transakcja w innej walucie, kurs z tego dnia jest do niej wpisywany i pozostaje niezmieniony.\n\n---\n\n## Czego to zapobiega\n\nBez tego kawa kupiona za granicą w marcu kosztowałaby inną kwotę za każdym razem, gdy otwierasz aplikację — nie z powodu jakiegoś zdarzenia, ale dlatego, że tabela się zmieniła. Raport z zupelnie ubiegłego roku byłby każdego ranka innym raportem i żadna pozycja w nim nie mogłaby zostać zweryfikowana z paragonem.\n\n## Co jest przechowywane\n\nZ każdym wierszem powiązane są trzy rzeczy:\n\n1. Kwota w walucie, w której dokonano płatności.\n2. Kwota, która faktycznie opuściła konto, jeśli konto posiada inną walutę.\n3. Kurs do waluty bazowej w momencie zapisu.\n\n## Kiedy potrzebne jest przeliczenie\n\nEdytuj transakcję. Jej kurs jest polem jak każde inne, a oba kierunki są czytelne — ile jedna waluta kosztuje w drugiej i odwrotnie.\n\n> Bank, który rozlicza płatność kartą kilka dni później, często stosuje inny kurs niż w dniu zakupu. Kwotę, która faktycznie opuściła konto, należy wprowadzić."
+      },
+      "own": {
+        "title": "Własne źródło kursów",
+        "summary": "Każdy adres, który odpowiada listą kursów, może zasilać aplikację.",
+        "body": "Domyślnie kursy pochodzą z darmowego, publicznego źródła. W sekcji **Waluty**, na dole każdej karty, możesz dodać klucz do lepszego albo podać własny adres.\n\n---\n\n## Klucze\n\n- **Waluty** — klucz ExchangeRate-API podnosi limity i świeżość.\n- **Krypto** — klucz CoinGecko.\n- **Metale** — klucz Metals-API. Metale pojawiają się tylko z nim.\n\nDodanie lub zmiana klucza zachowuje wszystkie posiadane kursy. Odświeżenie dodaje i aktualizuje, niczego nie zabiera.\n\n## Własny adres\n\nWpisz adres z `{base}` w miejscu waluty bazowej, na przykład `https://example.com/latest/{base}`. Aplikacja wstawi za `{base}` twoją walutę bazową i odczyta odpowiedź.\n\nOdpowiedź jest przyjmowana, gdy to JSON z listą kursów w `rates`, `conversion_rates` lub `data`: każdy kod ma od dwóch do dziesięciu liter lub cyfr i zaczyna się literą, a każdy kurs jest liczbą dodatnią. Pole `base` lub `base_code` mówi aplikacji, w jakiej walucie podano kursy, i zostają one przeliczone na twoją.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nKod, którego nie ma nigdzie indziej, jak `MYCOIN`, staje się osobną walutą, gotową do użycia na koncie.\n\n> **Sprawdź** raz pobiera adres i mówi, ile kursów znalazł."
       }
     },
     "data": {

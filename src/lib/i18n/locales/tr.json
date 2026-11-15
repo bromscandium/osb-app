@@ -771,7 +771,11 @@
     "updated": "Döviz kurları güncellendi",
     "unavailable": "Döviz kurları güncellenemedi",
     "never": "Hiç güncellenmedi",
-    "lastUpdated": "Güncellendi {{when}}"
+    "lastUpdated": "Güncellendi {{when}}",
+    "ownSource": "Kendi kur adresiniz, {base} ile",
+    "ownFound_one": "{{count}} kur bulundu",
+    "ownFound_other": "{{count}} kur bulundu",
+    "ownInvalid": "Bu adres hiç kur döndürmüyor."
   },
   "currency": {
     "title": "Para birimi",
@@ -924,6 +928,11 @@
         "title": "Bir işlemin kurunu neden koruduğu",
         "summary": "Bugünün kuru değiştiğinde geçmiş değişmez.",
         "body": "Başka bir para birimindeki bir işlem kaydedildiğinde, o günün kuru içine yazılır ve orada kalır.\n\n---\n\n## Bunun engellediği durumlar\n\nBu olmasaydı, mart ayında yurt dışında alınan bir kahve, uygulamayı her açışınızda farklı bir fiyata mal olurdu — bu durum herhangi bir şey olduğundan değil, bir tablo değiştiğinden kaynaklanırdı. Geçen yıldan bir rapor her sabah farklı bir rapor olurdu ve içindeki hiçbir rakam bir fişle karşılaştırılamazdı.\n\n## Saklanan veriler\n\nHer satırla birlikte üç şey taşınır:\n\n1. Ödendiği para birimindeki tutar.\n2. Hesap başka bir para birimini tuttuğunda, hesaptan fiilen çıkan tutar.\n3. Yazıldığı andaki baz para birimine olan kur.\n\n## Yeniden hesaplamaya ihtiyaç duyduğunuz anlar\n\nİşlemi düzenleyin. Kuru diğer alanlar gibidir ve her iki yönü de okunabilir — bir para biriminin diğerine maliyeti ve bunun tersi.\n\n> Bir kart ödemesini günler sonra takas eden bir banka, genellikle satın alma gününden farklı bir kur kullanır. Hesaptan fiilen çıkan rakam girilmesi gereken rakamdır."
+      },
+      "own": {
+        "title": "Kendi kur kaynağınız",
+        "summary": "Kur listesiyle yanıt veren her adres uygulamayı besleyebilir.",
+        "body": "Kurlar varsayılan olarak ücretsiz, herkese açık bir kaynaktan gelir. **Para birimleri** altında, her sekmenin en altında, daha iyisi için bir anahtar ekleyebilir veya kendi adresinizi verebilirsiniz.\n\n---\n\n## Anahtarlar\n\n- **Para birimleri** — bir ExchangeRate-API anahtarı sınırları ve güncelliği artırır.\n- **Kripto** — bir CoinGecko anahtarı.\n- **Metaller** — bir Metals-API anahtarı. Metaller yalnızca onunla görünür.\n\nAnahtar eklemek veya değiştirmek mevcut tüm kurları korur. Yenileme ekler ve günceller; hiçbir şeyi silmez.\n\n## Kendi adresiniz\n\nAdresi, temel para biriminin yerine `{base}` gelecek şekilde yazın, örneğin `https://example.com/latest/{base}`. Uygulama `{base}` yerine temel para biriminizi koyar ve yanıtı okur.\n\nYanıt, `rates`, `conversion_rates` veya `data` altında bir kur listesi içeren JSON ise kabul edilir: her kod harfle başlayan iki ila on harf ya da rakamdır ve her kur pozitif bir sayıdır. `base` veya `base_code` alanı kurların hangi para biriminde verildiğini söyler ve kurlar sizinkine çevrilir.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nBaşka hiçbir yerde olmayan bir kod, örneğin `MYCOIN`, bir hesapta kullanılmaya hazır, kendi başına bir para birimi olur.\n\n> **Denetle** adresi bir kez çağırır ve kaç kur bulduğunu söyler."
       }
     },
     "data": {

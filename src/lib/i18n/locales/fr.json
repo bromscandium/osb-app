@@ -781,7 +781,12 @@
     "updated": "Taux de change mis à jour",
     "unavailable": "Impossible de mettre à jour les taux de change",
     "never": "Jamais mis à jour",
-    "lastUpdated": "Mis à jour {{when}}"
+    "lastUpdated": "Mis à jour {{when}}",
+    "ownSource": "Votre propre adresse de taux, avec {base}",
+    "ownFound_one": "{{count}} taux trouvé",
+    "ownFound_many": "{{count}} de taux trouvés",
+    "ownFound_other": "{{count}} taux trouvés",
+    "ownInvalid": "Cette adresse ne renvoie aucun taux."
   },
   "currency": {
     "title": "Devise",
@@ -934,6 +939,11 @@
         "title": "Pourquoi une transaction conserve son taux",
         "summary": "L'historique ne bouge pas lorsque le taux du jour change.",
         "body": "Lorsqu'une transaction dans une autre devise est enregistrée, le taux de ce jour-là y est inscrit et y reste.\n\n---\n\n## Ce que cela évite\n\nSans cela, un café acheté à l'étranger en mars coûterait un montant différent à chaque ouverture de l'application — non pas parce qu'il s'est passé quelque chose, mais parce qu'une table a changé. Un rapport de l'année dernière serait un rapport différent chaque matin, et aucun chiffre ne pourrait être vérifié par rapport à un reçu.\n\n## Ce qui est stocké\n\nTrois éléments accompagnent chaque ligne :\n\n1. Le montant, dans la devise dans laquelle il a été payé.\n2. Le montant réellement débité du compte, lorsque le compte utilise une autre devise.\n3. Le taux par rapport à la devise de base au moment de la saisie.\n\n## Quand vous devez le recalculer\n\nModifiez la transaction. Son taux est un champ comme un autre, et ses deux sens sont consultables : le coût d'une devise dans l'autre, et inversement.\n\n> Une banque qui règle un paiement par carte quelques jours plus tard utilise souvent un taux différent de celui du jour de l'achat. Le chiffre à saisir est celui qui a réellement quitté le compte."
+      },
+      "own": {
+        "title": "Votre propre source de taux",
+        "summary": "Toute adresse qui répond par une liste de taux peut alimenter l’app.",
+        "body": "Par défaut, les taux viennent d’une source publique gratuite. Sous **Devises**, en bas de chaque onglet, vous pouvez ajouter une clé pour une meilleure, ou donner votre propre adresse.\n\n---\n\n## Clés\n\n- **Devises** — une clé ExchangeRate-API relève les limites et la fraîcheur.\n- **Crypto** — une clé CoinGecko.\n- **Métaux** — une clé Metals-API. Les métaux n’apparaissent qu’avec elle.\n\nAjouter ou changer une clé conserve tous les taux que vous avez déjà. Une actualisation ajoute et met à jour ; elle ne retire rien.\n\n## Une adresse à vous\n\nÉcrivez l’adresse avec `{base}` à la place de la devise de base, par exemple `https://example.com/latest/{base}`. L’app remplace `{base}` par votre devise de base et lit la réponse.\n\nLa réponse est acceptée si c’est du JSON avec une liste de taux sous `rates`, `conversion_rates` ou `data` : chaque code compte deux à dix lettres ou chiffres et commence par une lettre, et chaque taux est un nombre positif. Un champ `base` ou `base_code` indique la devise dans laquelle les taux sont exprimés, et ils sont convertis dans la vôtre.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nUn code qui n’existe nulle part ailleurs, comme `MYCOIN`, devient une devise à part entière, prête pour un compte.\n\n> **Vérifier** interroge l’adresse une fois et indique combien de taux ont été trouvés."
       }
     },
     "data": {

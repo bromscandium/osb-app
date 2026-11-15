@@ -791,7 +791,13 @@
     "updated": "Kurzy měn aktualizovány",
     "unavailable": "Kurzy měn se nepodařilo aktualizovat",
     "never": "Nikdy neaktualizováno",
-    "lastUpdated": "Aktualizováno {{when}}"
+    "lastUpdated": "Aktualizováno {{when}}",
+    "ownSource": "Vlastní adresa kurzů, s {base}",
+    "ownFound_one": "Nalezen {{count}} kurz",
+    "ownFound_few": "Nalezeny {{count}} kurzy",
+    "ownFound_many": "Nalezeno {{count}} kurzu",
+    "ownFound_other": "Nalezeno {{count}} kurzů",
+    "ownInvalid": "Tato adresa nevrací žádné kurzy."
   },
   "currency": {
     "title": "Měna",
@@ -944,6 +950,11 @@
         "title": "Proč si transakce uchovává svůj kurz",
         "summary": "Historie se nemění, když se pohne dnešní kurz.",
         "body": "Když je uložena transakce v jiné měně, je do ní zapsán kurz platný pro daný den a ten v ní zůstane.\n\n---\n\n## Čemu to zabraňuje\n\nBez toho by káva zakoupená v březnu v zahraničí stála pokaždé, když aplikaci otevřete, jinou částku – ne proto, že by se něco stalo, ale protože se pohnula tabulka. Zpráva z loňského roku by byla každé ráno jiná a žádnou položku v ní by nebylo možné ověřit oproti účtence.\n\n## Co se ukládá\n\nS každým řádkem se ukládají tři věci:\n\n1. Částka v měně, ve které byla zaplacena.\n2. Částka, která skutečně odešla z účtu, pokud je veden v jiné měně.\n3. Kurz vůči základní měně v době zápisu.\n\n## Kdy je nutné přepočítání\n\nUpravte transakci. Její kurz je pole jako každé jiné a oba směry jsou čitelné – kolik jedna měna stojí v jiné a naopak.\n\n> Banka, která zúčtuje platbu kartou o několik dní později, často použije jiný kurz než v den nákupu. Zadat je třeba částku, která z účtu skutečně odešla."
+      },
+      "own": {
+        "title": "Vlastní zdroj kurzů",
+        "summary": "Aplikaci může zásobovat jakákoli adresa, která odpoví seznamem kurzů.",
+        "body": "Ve výchozím stavu přicházejí kurzy z bezplatného veřejného zdroje. V sekci **Měny**, dole na každé záložce, můžete přidat klíč k lepšímu nebo zadat vlastní adresu.\n\n---\n\n## Klíče\n\n- **Měny** — klíč ExchangeRate-API zvyšuje limity a čerstvost.\n- **Krypto** — klíč CoinGecko.\n- **Kovy** — klíč Metals-API. Kovy se objeví jen s ním.\n\nPřidání nebo změna klíče zachová všechny kurzy, které už máte. Obnovení přidává a aktualizuje, nic neubírá.\n\n## Vlastní adresa\n\nNapište adresu s `{base}` na místě základní měny, například `https://example.com/latest/{base}`. Aplikace za `{base}` dosadí vaši základní měnu a přečte odpověď.\n\nOdpověď je přijata, když jde o JSON se seznamem kurzů v `rates`, `conversion_rates` nebo `data`: každý kód má dvě až deset písmen či číslic a začíná písmenem, každý kurz je kladné číslo. Pole `base` nebo `base_code` říká, v jaké měně jsou kurzy uvedeny, a přepočtou se na vaši.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nKód, který jinde neexistuje, jako `MYCOIN`, se stane samostatnou měnou připravenou pro účet.\n\n> **Ověřit** adresu jednou načte a řekne, kolik kurzů našla."
       }
     },
     "data": {

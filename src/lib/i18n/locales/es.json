@@ -781,7 +781,12 @@
     "updated": "Tipos de cambio actualizados",
     "unavailable": "No se pudieron actualizar los tipos de cambio",
     "never": "Nunca actualizados",
-    "lastUpdated": "Actualizados {{when}}"
+    "lastUpdated": "Actualizados {{when}}",
+    "ownSource": "Tu propia dirección de tipos, con {base}",
+    "ownFound_one": "{{count}} tipo encontrado",
+    "ownFound_many": "{{count}} de tipos encontrados",
+    "ownFound_other": "{{count}} tipos encontrados",
+    "ownInvalid": "Esta dirección no devuelve tipos."
   },
   "currency": {
     "title": "Moneda",
@@ -934,6 +939,11 @@
         "title": "Por qué una transacción conserva su tasa",
         "summary": "El historial no se mueve cuando lo hace la tasa de hoy.",
         "body": "Cuando se guarda una transacción en otra moneda, la tasa de ese día se registra en ella y permanece allí.\n\n---\n\n## Lo que esto evita\n\nSin esto, un café comprado en el extranjero en marzo costaría una cantidad diferente cada vez que abrieras la aplicación, no porque haya ocurrido algo, sino porque se movió una tabla. Un informe del año pasado sería un informe distinto cada mañana y ninguna cifra en él podría comprobarse con un recibo.\n\n## Qué se almacena\n\nTres elementos acompañan a cada registro:\n\n1. El importe, en la moneda en que se pagó.\n2. El importe que salió realmente de la cuenta, cuando la cuenta tiene otra moneda.\n3. La tasa respecto a la moneda base en el momento en que se registró.\n\n## Cuándo necesitas recalcularla\n\nEdita la transacción. Su tasa es un campo como cualquier otro, y ambas direcciones de la misma se pueden leer: cuánto cuesta una moneda en la otra y viceversa.\n\n> Un banco que liquida el pago con tarjeta días después suele usar una tasa diferente a la del día de la compra. La cifra que salió realmente de la cuenta es la que se debe introducir."
+      },
+      "own": {
+        "title": "Tu propia fuente de tipos",
+        "summary": "Cualquier dirección que responda con una lista de tipos puede alimentar la app.",
+        "body": "Por defecto, los tipos vienen de una fuente pública gratuita. En **Monedas**, al final de cada pestaña, puedes añadir una clave para una mejor o indicar una dirección propia.\n\n---\n\n## Claves\n\n- **Monedas** — una clave de ExchangeRate-API sube los límites y la frescura.\n- **Cripto** — una clave de CoinGecko.\n- **Metales** — una clave de Metals-API. Los metales solo aparecen con ella.\n\nAñadir o cambiar una clave conserva todos los tipos que ya tienes. Una actualización añade y actualiza; no quita nada.\n\n## Una dirección propia\n\nEscribe la dirección con `{base}` donde va la moneda base, por ejemplo `https://example.com/latest/{base}`. La app sustituye `{base}` por tu moneda base y lee la respuesta.\n\nLa respuesta se acepta cuando es JSON con una lista de tipos bajo `rates`, `conversion_rates` o `data`: cada código tiene de dos a diez letras o dígitos y empieza por una letra, y cada tipo es un número positivo. Un campo `base` o `base_code` indica en qué moneda están los tipos, y se convierten a la tuya.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nUn código que no existe en ningún otro sitio, como `MYCOIN`, se convierte en una moneda propia, lista para usar en una cuenta.\n\n> **Comprobar** consulta la dirección una vez y dice cuántos tipos ha encontrado."
       }
     },
     "data": {

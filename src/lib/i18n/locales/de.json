@@ -771,7 +771,11 @@
     "updated": "Wechselkurse aktualisiert",
     "unavailable": "Wechselkurse ließen sich nicht aktualisieren",
     "never": "Nie aktualisiert",
-    "lastUpdated": "Aktualisiert {{when}}"
+    "lastUpdated": "Aktualisiert {{when}}",
+    "ownSource": "Eigene Kursadresse, mit {base}",
+    "ownFound_one": "{{count}} Kurs gefunden",
+    "ownFound_other": "{{count}} Kurse gefunden",
+    "ownInvalid": "Diese Adresse liefert keine Kurse."
   },
   "currency": {
     "title": "Währung",
@@ -924,6 +928,11 @@
         "title": "Warum eine Transaktion ihren Kurs behält",
         "summary": "Die Historie verändert sich nicht, wenn sich der heutige Kurs ändert.",
         "body": "Wenn eine Transaktion in einer anderen Währung gespeichert wird, wird der Kurs dieses Tages in der Transaktion hinterlegt und bleibt dort.\n\n---\n\n## Was dadurch verhindert wird\n\nOhne diese Funktion würde ein im März im Ausland gekaufter Kaffee bei jedem Öffnen der App einen anderen Betrag kosten – nicht weil etwas passiert ist, sondern weil sich eine Kurstabelle geändert hat. Ein Bericht aus dem letzten Jahr sähe jeden Morgen anders aus, und kein Betrag darin ließe sich mit einem Beleg abgleichen.\n\n## Was gespeichert wird\n\nZu jedem Datensatz gehören drei Angaben:\n\n1. Der Betrag in der Währung, in der bezahlt wurde.\n2. Der Betrag, der tatsächlich vom Konto abgebucht wurde, sofern das Konto eine andere Währung führt.\n3. Der Kurs zur Basiswährung zum Zeitpunkt der Erfassung.\n\n## Wann eine Neuberechnung erforderlich ist\n\nBearbeiten Sie die Transaktion. Ihr Kurs ist ein Feld wie jedes andere, und beide Richtungen sind einsehbar – wie viel eine Währung in der anderen kostet und umgekehrt.\n\n> Eine Bank, die eine Kartenzahlung erst Tage später abrechnet, verwendet oft einen anderen Kurs als am Tag des Kaufs. Der Betrag, der tatsächlich vom Konto abgegangen ist, sollte eingetragen werden."
+      },
+      "own": {
+        "title": "Eigene Kursquelle",
+        "summary": "Jede Adresse, die mit einer Liste von Kursen antwortet, kann die App versorgen.",
+        "body": "Kurse kommen standardmäßig aus einer kostenlosen öffentlichen Quelle. Unter **Währungen**, unten auf jedem Tab, können Sie einen Schlüssel für eine bessere hinzufügen oder eine eigene Adresse angeben.\n\n---\n\n## Schlüssel\n\n- **Währungen** — ein ExchangeRate-API-Schlüssel erhöht Limits und Aktualität.\n- **Krypto** — ein CoinGecko-Schlüssel.\n- **Metalle** — ein Metals-API-Schlüssel. Metalle erscheinen nur damit.\n\nEinen Schlüssel hinzuzufügen oder zu ändern behält alle vorhandenen Kurse. Eine Aktualisierung ergänzt und aktualisiert, entfernt aber nichts.\n\n## Eine eigene Adresse\n\nSchreiben Sie die Adresse mit `{base}` an der Stelle der Basiswährung, zum Beispiel `https://example.com/latest/{base}`. Die App ersetzt `{base}` durch Ihre Basiswährung und liest die Antwort.\n\nDie Antwort wird angenommen, wenn sie JSON mit einer Liste von Kursen unter `rates`, `conversion_rates` oder `data` ist: Jeder Code besteht aus zwei bis zehn Buchstaben oder Ziffern und beginnt mit einem Buchstaben, jeder Kurs ist eine positive Zahl. Ein Feld `base` oder `base_code` sagt der App, in welcher Währung die Kurse notiert sind; sie werden in Ihre umgerechnet.\n\n```json\n{ \"base\": \"EUR\", \"rates\": { \"USD\": 1.08, \"MYCOIN\": 0.5 } }\n```\n\nEin Code, den es sonst nirgends gibt, wie `MYCOIN`, wird zu einer eigenen Währung, bereit für ein Konto.\n\n> **Prüfen** ruft die Adresse einmal ab und sagt, wie viele Kurse gefunden wurden."
       }
     },
     "data": {
