@@ -85,7 +85,7 @@ export const LockGate = ({ children }: Props) => {
     const run = Animated.timing(open, {
       toValue: 1,
       duration: OPEN_MS,
-      easing: Easing.out(Easing.cubic),
+      easing: Easing.out((value) => Easing.cubic(value)),
       useNativeDriver: true,
     });
 
@@ -161,7 +161,7 @@ export const LockGate = ({ children }: Props) => {
                 Animated.timing(reveal, {
                   toValue: 1,
                   duration: 260,
-                  easing: Easing.out(Easing.cubic),
+                  easing: Easing.out((value) => Easing.cubic(value)),
                   useNativeDriver: true,
                 }).start()
               }

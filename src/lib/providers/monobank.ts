@@ -15,6 +15,11 @@ import {
 const BASE = 'https://api.monobank.ua';
 export const MONOBANK_ID = 'monobank';
 export const MONOBANK_WINDOW_DAYS = 31;
+export const MONOBANK_PAGE_ROWS = 500;
+export const MONOBANK_STATEMENT_GAP_MS = 60_000;
+export const MONOBANK_CLIENT_INFO_GAP_MS = 60_000;
+const MONOBANK_MAX_WAIT_MS = 10_000;
+const MONOBANK_MAX_REFUSALS = 2;
 
 const SECOND_MS = 1000;
 const DAY_MS = 86_400_000;
@@ -166,11 +171,11 @@ const detailExtras = (
   };
 };
 
+type StatementKeys = { id: string; seconds: number; charged: number };
+
 const statementTx = (
   entry: MonobankStatementRow,
-  id: string,
-  seconds: number,
-  charged: number,
+  { id, seconds, charged }: StatementKeys,
   account: string,
   accountCurrency: string,
 ): ExternalTx => {
@@ -207,7 +212,9 @@ export const readStatement = (
 
     if (!id || seconds === null || charged === null) return [];
 
-    return [statementTx(entry, id, seconds, charged, account, accountCurrency)];
+    return [
+      statementTx(entry, { id, seconds, charged }, account, accountCurrency),
+    ];
   });
 };
 
@@ -254,14 +261,49 @@ const described = async (response: Response): Promise<string | undefined> => {
   return undefined;
 };
 
+export interface MonobankDeps {
+  fetch: (url: string, init: RequestInit) => Promise<Response>;
+  now: () => number;
+  sleep: (ms: number) => Promise<void>;
+  maxWaitMs: number;
+}
+
+const MONOBANK_PATIENT_WAIT_MS = MONOBANK_STATEMENT_GAP_MS + 5_000;
+
+let patience = MONOBANK_MAX_WAIT_MS;
+
+export const withMonobankPatience = async <T>(
+  run: () => Promise<T>,
+): Promise<T> => {
+  patience = MONOBANK_PATIENT_WAIT_MS;
+
+  try {
+    return await run();
+  } finally {
+    patience = MONOBANK_MAX_WAIT_MS;
+  }
+};
+
+const realDeps: MonobankDeps = {
+  fetch: (url, init) => fetch(url, init),
+  now: () => Date.now(),
+  sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  get maxWaitMs() {
+    return patience;
+  },
+};
+
 const call = async (
+  deps: MonobankDeps,
   path: string,
   token: string,
 ): Promise<ProviderResult<unknown>> => {
   let response: Response;
 
   try {
-    response = await fetch(`${BASE}${path}`, { headers: { 'X-Token': token } });
+    response = await deps.fetch(`${BASE}${path}`, {
+      headers: { 'X-Token': token },
+    });
   } catch (error) {
     return failed(
       'network',
@@ -288,44 +330,192 @@ const call = async (
   }
 };
 
-export const monobank: AccountProvider = {
-  id: MONOBANK_ID,
-  displayName: 'Monobank',
-  fields: [{ id: 'token', labelKey: 'connections.fieldToken', secret: true }],
+interface Pacer {
+  take: (token: string) => Promise<boolean>;
+  refused: (token: string) => void;
+}
 
-  fetchAccounts: async (
-    credentials: Credentials,
-  ): Promise<ProviderResult<ExternalAccount[]>> => {
-    const token = credentials.token?.trim();
-    if (!token) return failed('credentials');
+const pacerOf = (deps: MonobankDeps): Pacer => {
+  const nextAt = new Map<string, number>();
 
-    const result = await call('/personal/client-info', token);
+  return {
+    take: async (token) => {
+      const wait = (nextAt.get(token) ?? 0) - deps.now();
+      if (wait > deps.maxWaitMs) return false;
+      if (wait > 0) await deps.sleep(wait);
 
-    return result.ok ? succeeded(readAccounts(result.value)) : result;
-  },
+      nextAt.set(token, deps.now() + MONOBANK_STATEMENT_GAP_MS);
 
-  fetchTransactions: async (
-    credentials: Credentials,
-    account: string,
-    range: DateRange,
-  ): Promise<ProviderResult<ExternalTx[]>> => {
-    const token = credentials.token?.trim();
-    if (!token) return failed('credentials');
+      return true;
+    },
+    refused: (token) => {
+      nextAt.set(token, deps.now() + MONOBANK_STATEMENT_GAP_MS);
+    },
+  };
+};
 
-    const currency = credentials.currency?.trim() ?? 'UAH';
-    const collected: ExternalTx[] = [];
+const oldestSecond = (payload: unknown): number | null => {
+  if (!Array.isArray(payload)) return null;
 
-    for (const window of statementWindows(range)) {
-      const result = await call(
-        `/personal/statement/${account}/${seconds(window.from)}/${seconds(window.to)}`,
-        token,
-      );
+  const times = payload
+    .map((entry: MonobankStatementRow) => number(entry.time))
+    .filter((time): time is number => time !== null);
 
-      if (!result.ok) return result;
+  return times.length > 0 ? Math.min(...times) : null;
+};
 
-      collected.push(...readStatement(result.value, account, currency));
+export const nextPage = (
+  window: DateRange,
+  payload: unknown,
+): DateRange | null => {
+  if (!Array.isArray(payload) || payload.length < MONOBANK_PAGE_ROWS) {
+    return null;
+  }
+
+  const oldest = oldestSecond(payload);
+  if (oldest === null) return null;
+
+  const to = (oldest - 1) * SECOND_MS;
+  if (to < Date.parse(window.from)) return null;
+
+  return { from: window.from, to: new Date(to).toISOString() };
+};
+
+const deferred = (
+  rows: ExternalTx[],
+  from: string,
+  to: string,
+): ProviderResult<ExternalTx[]> => ({
+  ok: false,
+  error: { kind: 'rateLimited', partial: { rows, remaining: { from, to } } },
+});
+
+interface Walk {
+  token: string;
+  account: string;
+  currency: string;
+  pending: DateRange[];
+  rows: ExternalTx[];
+  refusals: number;
+}
+
+type Step = 'next' | 'deferred' | ProviderResult<ExternalTx[]>;
+
+const step = async (
+  deps: MonobankDeps,
+  pacer: Pacer,
+  walk: Walk,
+  window: DateRange,
+): Promise<Step> => {
+  if (!(await pacer.take(walk.token))) return 'deferred';
+
+  const result = await call(
+    deps,
+    `/personal/statement/${walk.account}/${seconds(window.from)}/${seconds(window.to)}`,
+    walk.token,
+  );
+
+  if (!result.ok && result.error.kind === 'rateLimited') {
+    pacer.refused(walk.token);
+    walk.refusals += 1;
+
+    return walk.refusals > MONOBANK_MAX_REFUSALS ? 'deferred' : 'next';
+  }
+
+  if (!result.ok) return result;
+
+  walk.rows.push(...readStatement(result.value, walk.account, walk.currency));
+
+  const page = nextPage(window, result.value);
+  if (page) walk.pending[0] = page;
+  else walk.pending.shift();
+
+  return 'next';
+};
+
+const walkStatement = async (
+  deps: MonobankDeps,
+  pacer: Pacer,
+  walk: Walk,
+  range: DateRange,
+): Promise<ProviderResult<ExternalTx[]>> => {
+  for (;;) {
+    const window = walk.pending[0];
+    if (!window) return succeeded(walk.rows);
+
+    const outcome = await step(deps, pacer, walk, window);
+
+    if (outcome === 'deferred') {
+      return deferred(walk.rows, range.from, window.to);
     }
 
-    return succeeded(collected);
-  },
+    if (outcome !== 'next') return outcome;
+  }
 };
+
+interface Listed {
+  at: number;
+  accounts: ExternalAccount[];
+}
+
+const freshListing = (
+  deps: MonobankDeps,
+  held: Listed | undefined,
+): ExternalAccount[] | null =>
+  held && deps.now() - held.at < MONOBANK_CLIENT_INFO_GAP_MS
+    ? held.accounts
+    : null;
+
+export const monobankProvider = (deps: MonobankDeps): AccountProvider => {
+  const pacer = pacerOf(deps);
+  const listings = new Map<string, Listed>();
+
+  return {
+    id: MONOBANK_ID,
+    displayName: 'Monobank',
+    fields: [{ id: 'token', labelKey: 'connections.fieldToken', secret: true }],
+
+    fetchAccounts: async (
+      credentials: Credentials,
+    ): Promise<ProviderResult<ExternalAccount[]>> => {
+      const token = credentials.token?.trim();
+      if (!token) return failed('credentials');
+
+      const fresh = freshListing(deps, listings.get(token));
+      if (fresh) return succeeded(fresh);
+
+      const result = await call(deps, '/personal/client-info', token);
+      if (!result.ok) return result;
+
+      const accounts = readAccounts(result.value);
+      listings.set(token, { at: deps.now(), accounts });
+
+      return succeeded(accounts);
+    },
+
+    fetchTransactions: async (
+      credentials: Credentials,
+      account: string,
+      range: DateRange,
+    ): Promise<ProviderResult<ExternalTx[]>> => {
+      const token = credentials.token?.trim();
+      if (!token) return failed('credentials');
+
+      return walkStatement(
+        deps,
+        pacer,
+        {
+          token,
+          account,
+          currency: credentials.currency?.trim() ?? 'UAH',
+          pending: statementWindows(range).reverse(),
+          rows: [],
+          refusals: 0,
+        },
+        range,
+      );
+    },
+  };
+};
+
+export const monobank: AccountProvider = monobankProvider(realDeps);

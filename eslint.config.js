@@ -2,6 +2,7 @@ const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 const tseslint = require('typescript-eslint');
 const i18next = require('eslint-plugin-i18next');
+const sonarjs = require('eslint-plugin-sonarjs');
 
 module.exports = defineConfig([
   {
@@ -44,6 +45,7 @@ module.exports = defineConfig([
   {
     files: ['**/*.ts', '**/*.tsx'],
     extends: [tseslint.configs.recommendedTypeChecked],
+    plugins: { sonarjs },
     languageOptions: {
       parserOptions: {
         projectService: true,
@@ -53,6 +55,10 @@ module.exports = defineConfig([
     rules: {
       '@typescript-eslint/no-deprecated': 'error',
       complexity: ['error', 10],
+      'sonarjs/cognitive-complexity': ['error', 12],
+      'max-depth': ['error', 3],
+      'max-params': ['error', 4],
+      'max-nested-callbacks': ['error', 3],
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/consistent-type-imports': [
         'error',
@@ -80,6 +86,10 @@ module.exports = defineConfig([
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/lib/log/sink.ts'],
     rules: { 'no-console': 'error' },
+  },
+  {
+    files: ['tests/**/*.{ts,tsx}'],
+    rules: { 'max-nested-callbacks': ['error', 5] },
   },
   {
     files: ['tests/components/**/*.{ts,tsx}'],

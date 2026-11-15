@@ -22,13 +22,11 @@ export const useWidgetAccent = (ready: boolean): void => {
     if (!ready) return;
 
     const draw = () => {
-      const colour = accentPairFor(
-        accent,
-        'dark',
+      const colour = accentPairFor(accent, 'dark', {
         hue,
         saturation,
         lightness,
-      ).accent;
+      }).accent;
 
       void widgetPass().then((pass) =>
         requestWidgetUpdate({

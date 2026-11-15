@@ -5,6 +5,7 @@ import {
   darkAt,
   minutesOf,
   readMinutes,
+  schemeFor,
 } from '@/features/appearance/domain/theme-schedule';
 
 const at = (hour: number, minute = 0) => new Date(2026, 7, 28, hour, minute);
@@ -61,5 +62,36 @@ describe('reading a stored time', () => {
 
   it('counts a clock the same way it stores one', () => {
     expect(minutesOf(at(7, 30))).toBe(DEFAULT_LIGHT_WINDOW.from + 30);
+  });
+});
+
+describe('the scheme a theme mode resolves to', () => {
+  const window = { from: 7 * 60, to: 20 * 60 };
+
+  it('follows the clock on a schedule', () => {
+    expect(
+      schemeFor({ mode: 'schedule', system: 'light', window }, at(22)),
+    ).toBe('dark');
+    expect(
+      schemeFor({ mode: 'schedule', system: 'dark', window }, at(12)),
+    ).toBe('light');
+  });
+
+  it('follows the system, reading anything unknown as light', () => {
+    expect(schemeFor({ mode: 'system', system: 'dark', window }, at(12))).toBe(
+      'dark',
+    );
+    expect(schemeFor({ mode: 'system', system: null, window }, at(22))).toBe(
+      'light',
+    );
+  });
+
+  it('keeps a fixed choice whatever the hour', () => {
+    expect(schemeFor({ mode: 'dark', system: 'light', window }, at(12))).toBe(
+      'dark',
+    );
+    expect(schemeFor({ mode: 'light', system: 'dark', window }, at(22))).toBe(
+      'light',
+    );
   });
 });

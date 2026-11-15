@@ -26,6 +26,7 @@ import { useDueRecurrences } from '@/features/recurring/hooks/useDueRecurrences'
 import { FONT_SIZES, LINE_HEIGHT_RATIO } from '@/lib/theme/typography';
 import { useUiScale } from '@/hooks/useSquare';
 import { useTheme } from '@/lib/theme';
+import { useShownOnceLaidOut } from '@/hooks/useShownOnceLaidOut';
 import { warmQueries } from '@/lib/warm-queries';
 import { warmRoutes } from '@/lib/warm-routes';
 import { useNavigationStore } from '@/store/navigation';
@@ -35,19 +36,37 @@ export const unstable_settings = { initialRouteName: 'index' };
 
 interface ChromeProps {
   folders: readonly string[];
-  state: NodeState;
-  navigation: NodeNavigation;
+  state: MaterialTopTabBarProps['state'];
+  navigateToTab: MaterialTopTabBarProps['navigateToTab'];
   position: Position;
   onHeight: (height: number) => void;
 }
 
 const Chrome = ({
   folders,
-  state,
-  navigation,
+  state: tabs,
+  navigateToTab,
   position,
   onHeight,
 }: ChromeProps) => {
+  const state = useMemo<NodeState>(
+    () => ({
+      routeNames: tabs.routes.map((route) => route.name),
+      index: tabs.index,
+    }),
+    [tabs],
+  );
+
+  const navigation = useMemo<NodeNavigation>(
+    () => ({
+      jumpTo: (name) => {
+        const route = tabs.routes.find((each) => each.name === name);
+        if (route) navigateToTab(route.key);
+      },
+    }),
+    [tabs.routes, navigateToTab],
+  );
+
   useNodeBack(state, navigation, folders);
 
   return (
@@ -122,6 +141,8 @@ const TabsLayout = () => {
     [folders],
   );
 
+  const shown = useShownOnceLaidOut();
+
   const hidden = useMemo(
     () => ALL_TAB_NAMES.filter((name) => !folders.includes(name)),
     [folders],
@@ -137,7 +158,10 @@ const TabsLayout = () => {
           : insets.bottom
       }
     >
-      <View className="flex-1">
+      <View
+        className="flex-1"
+        style={{ opacity: folders.length > 1 && !shown ? 0 : 1 }}
+      >
         <TopTabs
           tabBarPosition="top"
           backBehavior="none"

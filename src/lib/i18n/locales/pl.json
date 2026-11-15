@@ -28,7 +28,6 @@
     "now": "Teraz",
     "archive": "Archiwizuj",
     "notImplemented": "Jeszcze niezrobione",
-    "selectAll": "Zaznacz wszystko",
     "showAll": "Pokaż wszystko",
     "clear": "Wyczyść"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Część {{index}}",
     "splitRunning": "Suma bieżąca",
     "splitRemaining": "Zostało {{amount}} do przypisania",
+    "filterTransfersFrom": "Przelane z",
     "filterTransfers": "Przelane na",
     "time": "Godzina",
     "tags": "Tagi",
@@ -162,7 +162,7 @@
     "assistantButton": "Przycisk asystenta w transakcji",
     "assistantVoiceFirst": "Od razu słuchaj",
     "assistantAutoSave": "Zapisuj zmiany asystenta bez pytania",
-    "bankDraftFirst": "Z połączonych banków — jako szkice",
+    "bankDraftFirst": "Zapisuj transakcje bankowe jako szkice",
     "useAssistant": "Użyj asystenta",
     "deleteChosen_one": "Usunąć {{count}} transakcję?",
     "deleteChosen_few": "Usunąć {{count}} transakcje?",
@@ -234,12 +234,12 @@
     "title": "Budżety",
     "empty": "Nie ma jeszcze budżetów",
     "emptyHint": "Ustaw limit na kategorii, żeby zobaczyć go tutaj.",
-    "remaining": "Zostało {{amount}}",
-    "overspent": "{{amount}} ponad",
     "new": "Nowy budżet",
     "edit": "Edytuj budżet",
     "category": "Kategoria",
     "amount": "Kwota",
+    "name": "Nazwa",
+    "limit": "Limit wydatków",
     "periods": {
       "weekly": "Tygodniowo",
       "monthly": "Miesięcznie",
@@ -247,11 +247,12 @@
       "yearly": "Rocznie"
     },
     "errors": {
-      "category": "Wybierz kategorię do budżetu.",
+      "name": "Podaj nazwę.",
       "amount": "Kwota musi być większa od zera."
     },
     "account": "Konto",
     "allAccounts": "Wszystkie konta",
+    "allCategories": "Wszystkie kategorie",
     "daysLeft_one": "Został {{count}} dzień",
     "daysLeft_few": "Zostały {{count}} dni",
     "daysLeft_many": "Zostało {{count}} dni",
@@ -260,10 +261,11 @@
     "nearTitle": "Budżet prawie wyczerpany",
     "overBody": "{{name}}: wydatki przekroczyły limit",
     "nearBody": "{{name}}: zostało mniej niż dziesiąta część",
-    "runsBetween": "Między dwiema datami",
-    "runsBetweenHint": "Nie powtarza się — żyje tylko ten odcinek.",
+    "runsBetween": "Własny okres",
     "startsOn": "Od",
-    "endsOn": "Do"
+    "endsOn": "Do",
+    "leftToSpend": "zostało do wydania",
+    "overLimit": "ponad limit"
   },
   "reports": {
     "title": "Raporty",
@@ -300,7 +302,6 @@
     "account": "Konto",
     "allAccounts": "Wszystkie konta",
     "grain": "Pokaż wg",
-    "grainHint": "Dobrane do okresu. Można zmienić.",
     "spanMonth": "Miesiąc",
     "spanQuarter": "Kwartał",
     "spanYear": "Rok",
@@ -337,7 +338,6 @@
     "newParent": "Nowa kategoria nadrzędna",
     "other": "Inne",
     "otherHint": "Tu trafia wszystko bez kategorii. Nie da się jej usunąć.",
-    "description": "Opis",
     "topLevel": "Najwyższy poziom",
     "inside": "W {{parent}}",
     "levelHint": "Dodaje kategorię poziomu {{level}}",
@@ -773,7 +773,6 @@
     "title": "Kalendarz",
     "empty": "Tego dnia nic nie ma",
     "emptyHint": "Wybierz inny dzień albo dodaj transakcję.",
-    "monthTotal": "Suma miesiąca",
     "byTime": "Według czasu",
     "byCategory": "Według kategorii"
   },
@@ -798,7 +797,8 @@
       "manual": "Ręcznie",
       "daily": "Codziennie",
       "launch": "Przy otwarciu"
-    }
+    },
+    "frequent": "Najczęstsze"
   },
   "errors": {
     "migrationFailed": "Migracja bazy danych nie powiodła się"
@@ -852,7 +852,7 @@
       "background": {
         "title": "Synchronizacja w tle",
         "summary": "Podłączone banki są czytane, gdy aplikacja jest zamknięta.",
-        "body": "Podłączony bank nie czeka, aż otworzysz aplikację. Zadanie w tle czyta go samo, a pociągnięcie listy transakcji w dół robi to samo na żądanie.\n\n---\n\n## Kiedy działa\n\nDecyduje Android. Aplikacja prosi o budzenie nie częściej niż co piętnaście minut, a dalej system sam wybiera chwilę, która może przyjść znacznie później. Zadanie jest zarejestrowane tylko wtedy, gdy ma co robić: jest włączone połączenie, kopia automatyczna albo płatność cykliczna, która księguje się sama.\n\n## Co robi jedno uruchomienie\n\n1. Każde włączone połączenie jest pytane o to, co wydarzyło się od jego ostatniej udanej synchronizacji, najdalej trzydzieści jeden dni wstecz.\n2. Nowe wiersze zapisywane są jako szkice, chyba że w **Ustawienia › Transakcje › Przychodzące transakcje** wyłączono **Z połączonych banków — jako szkice**.\n3. Wiersz, który bank już wysłał, jest rozpoznawany po identyfikatorze i nie zostaje zapisany drugi raz.\n\nWłaśnie dodane połączenie zaczyna od tej chwili; nie ściąga przeszłości.\n\n## Gdy coś się nie uda\n\nBank, który odmawia, jest nieosiągalny albo prosi o przerwę, zostaje pominięty, a pozostałe połączenia działają dalej. Nic z niego nie jest zapisywane, a jego ostatnia synchronizacja zostaje tam, gdzie była, więc następne uruchomienie poprosi o ten sam odcinek jeszcze raz i nic nie przepadnie. Przyczyna trafia do dziennika diagnostyki.\n\n> To samo zadanie robi kopie automatyczne, księguje płatności cykliczne i odświeża kursy. Każde z nich ma własne ustawienie."
+        "body": "Podłączony bank nie czeka, aż otworzysz aplikację. Zadanie w tle czyta go samo, a pociągnięcie listy transakcji w dół robi to samo na żądanie.\n\n---\n\n## Kiedy działa\n\nDecyduje Android. Aplikacja prosi o budzenie nie częściej niż co piętnaście minut, a dalej system sam wybiera chwilę, która może przyjść znacznie później. Zadanie jest zarejestrowane tylko wtedy, gdy ma co robić: jest włączone połączenie, kopia automatyczna albo płatność cykliczna, która księguje się sama.\n\n## Co robi jedno uruchomienie\n\n1. Każde włączone połączenie jest pytane o to, co wydarzyło się od jego ostatniej udanej synchronizacji, najdalej trzydzieści jeden dni wstecz.\n2. Nowe wiersze zapisywane są jako szkice, chyba że w **Ustawienia › Transakcje › Przychodzące transakcje** wyłączono **Zapisuj transakcje bankowe jako szkice**.\n3. Wiersz, który bank już wysłał, jest rozpoznawany po identyfikatorze i nie zostaje zapisany drugi raz.\n\nWłaśnie dodane połączenie zaczyna od tej chwili; nie ściąga przeszłości.\n\n## Gdy coś się nie uda\n\nBank, który odmawia, jest nieosiągalny albo prosi o przerwę, zostaje pominięty, a pozostałe połączenia działają dalej. Nic z niego nie jest zapisywane, a jego ostatnia synchronizacja zostaje tam, gdzie była, więc następne uruchomienie poprosi o ten sam odcinek jeszcze raz i nic nie przepadnie. Przyczyna trafia do dziennika diagnostyki.\n\n> To samo zadanie robi kopie automatyczne, księguje płatności cykliczne i odświeża kursy. Każde z nich ma własne ustawienie."
       },
       "becomes": {
         "title": "Czym staje się powiadomienie",
@@ -899,7 +899,7 @@
       "sources": {
         "title": "Skąd wziął się zapis",
         "summary": "Każda transakcja pamięta, kto ją stworzył.",
-        "body": "Zapis zrobiony ręką i zapis zrobiony przez bank są warte innego zaufania, więc każdy niesie swoje pochodzenie.\n\n---\n\n## Źródła\n\n- **Ręcznie** — wpisałeś sam.\n- **Głos** — podyktowane widżetowi albo asystentowi.\n- **Asystent** — asystent zaproponował, ty przyjąłeś.\n- **Paragon** — odczytane ze zdjęcia paragonu.\n- **Powiadomienie** — zbudowane z powiadomienia bankowego, które dostał telefon.\n- **Bank** — pobrane z podłączonego banku.\n- **Import** — przyniesione z innej aplikacji.\n- **Harmonogram** — utworzone przez regułę cykliczną.\n\n## Gdzie to widać\n\nOtwórz transakcję — źródło stoi na liście szczegółów. Zapis pobrany z podłączonego banku pokazuje tam zamiast niego nazwę połączenia i moment, w którym dotarł. Później pochodzenie się nie zmienia: edycja zapisu bankowego czy zeskanowanie do niego paragonu zostawia je takim, jakie było.\n\n---\n\n> Zapis z podłączonego banku przychodzi jako szkic, chyba że w **Ustawienia › Transakcje › Przychodzące transakcje** wyłączono **Z połączonych banków — jako szkice**. Szkic możesz przyjąć, poprawić albo wyrzucić, a do tego czasu nie trafia do raportów."
+        "body": "Zapis zrobiony ręką i zapis zrobiony przez bank są warte innego zaufania, więc każdy niesie swoje pochodzenie.\n\n---\n\n## Źródła\n\n- **Ręcznie** — wpisałeś sam.\n- **Głos** — podyktowane widżetowi albo asystentowi.\n- **Asystent** — asystent zaproponował, ty przyjąłeś.\n- **Paragon** — odczytane ze zdjęcia paragonu.\n- **Powiadomienie** — zbudowane z powiadomienia bankowego, które dostał telefon.\n- **Bank** — pobrane z podłączonego banku.\n- **Import** — przyniesione z innej aplikacji.\n- **Harmonogram** — utworzone przez regułę cykliczną.\n\n## Gdzie to widać\n\nOtwórz transakcję — źródło stoi na liście szczegółów. Zapis pobrany z podłączonego banku pokazuje tam zamiast niego nazwę połączenia i moment, w którym dotarł. Później pochodzenie się nie zmienia: edycja zapisu bankowego czy zeskanowanie do niego paragonu zostawia je takim, jakie było.\n\n---\n\n> Zapis z podłączonego banku przychodzi jako szkic, chyba że w **Ustawienia › Transakcje › Przychodzące transakcje** wyłączono **Zapisuj transakcje bankowe jako szkice**. Szkic możesz przyjąć, poprawić albo wyrzucić, a do tego czasu nie trafia do raportów."
       }
     },
     "accounts": {
@@ -983,8 +983,8 @@
     "budgets": {
       "setting": {
         "title": "Jak ustawić limit",
-        "summary": "Kategoria, kwota i to, jak często wszystko zaczyna się od nowa.",
-        "body": "Budżet to limit na jedną kategorię. Ma kwotę, walutę tej kwoty i okres — tydzień, miesiąc, kwartał albo rok.\n\n---\n\n## Co znaczy okres\n\nOkres to nie odcinek czasu, któremu wybierasz początek; to rytm. Budżet miesięczny zaczyna się od nowa pierwszego dnia każdego miesiąca, tygodniowy na początku każdego tygodnia. To, co wydano przed zmianą, zostaje z okresem, do którego należało.\n\n## Dokładnie jedna kategoria\n\nLimit liczy kategorię, na której go ustawiono, i nic pod nią. Budżet na Jedzenie obejmuje to, co wpisano bezpośrednio w Jedzenie; kawa wpisana w Kawę potrzebuje własnego budżetu.\n\n## Przypięcie budżetu do jednego konta\n\nBudżet można ograniczyć do jednego konta. Bez tego liczy kategorię niezależnie od tego, skąd przyszły pieniądze.\n\n> Limit to miara, a nie zakaz. Nic nie jest blokowane, gdy zostanie przekroczony; liczba po prostu się odwraca i ci o tym mówi."
+        "summary": "Nazwa, kwota, kategoria i to, jak często wszystko zaczyna się od nowa.",
+        "body": "Budżet to limit z własną nazwą. Ma kwotę, walutę tej kwoty, kategorię albo wszystkie kategorie i okres — tydzień, miesiąc, kwartał albo rok.\n\n---\n\n## Co znaczy okres\n\nOkres to nie odcinek czasu, któremu wybierasz początek; to rytm. Budżet miesięczny zaczyna się od nowa pierwszego dnia każdego miesiąca, tygodniowy na początku każdego tygodnia. To, co wydano przed zmianą, zostaje z okresem, do którego należało.\n\n## Własny okres\n\nWłącz **Własny okres**, by zamiast tego nadać budżetowi początek i koniec. Nie powtarza się; istnieje tylko między tymi dwiema datami.\n\n## Jedna kategoria albo wszystkie\n\nLimit liczy kategorię, na której go ustawiono, i nic pod nią. Budżet na Jedzenie obejmuje to, co wpisano bezpośrednio w Jedzenie; kawa wpisana w Kawę potrzebuje własnego budżetu. **Wszystkie kategorie** liczy wszystkie wydatki naraz.\n\n## Przypięcie budżetu do jednego konta\n\nBudżet można ograniczyć do jednego konta. Pozostawiony na **Wszystkie konta** liczy kategorię niezależnie od tego, skąd przyszły pieniądze.\n\n> Limit to miara, a nie zakaz. Nic nie jest blokowane, gdy zostanie przekroczony; liczba po prostu się odwraca i ci o tym mówi."
       },
       "counting": {
         "title": "Co się na niego składa",
@@ -1013,7 +1013,7 @@
       "recurring": {
         "title": "Płatności cykliczne",
         "summary": "Co jest tworzone, kiedy i co na Ciebie czeka.",
-        "body": "Czynsz, subskrypcja, wypłata — pieniądze, które krążą zgodnie z harmonogramem, można zapisać raz i powtarzać.\n\n---\n\n## Co zawiera płatność cykliczna\n\nTransakcję w całości — kwotę, konto, kategorię, odbiorcę, notatkę — oraz rytm: codzienny, tygodniowy, miesięczny lub roczny, od wybranej przez Ciebie daty.\n\n## Kiedy się uruchamia\n\nAplikacja sprawdza to przy każdym uruchomieniu, a zadanie w tle sprawdza, gdy jest zamknięta. Każde uruchomienie, które stało się należne od ostatniego sprawdzenia, jest tworzone, więc telefon, który był wyłączony przez tydzień, nadrobi zaległości zamiast tracić wpisy.\n\n## Przypomnienia\n\nKażda cykliczna płatność dodawana ręcznie ma własne przypomnienie: domyślnie dzień przed terminem, o 12:00. W jej edytorze ustawisz, ile dni wcześniej i o której, albo wyłączysz przypomnienie. Płatność zapisywana automatycznie nie potrzebuje przypomnienia i go nie dostaje.\n\n## Zatrzymanie\n\nCykliczność można wstrzymać lub usunąć, a żadne z tych działań nie dotyka transakcji, które zostały już utworzone. Są teraz zwykłymi wierszami.\n\n> Nic nie jest zgadywane. Płatność cykliczna tworzy dokładnie to, co w niej zapisano, w dniu, w którym jest należna, i nigdy sama nie koryguje kwoty."
+        "body": "Czynsz, subskrypcja, wypłata — pieniądze, które krążą zgodnie z harmonogramem, można zapisać raz i powtarzać.\n\n---\n\n## Co zawiera płatność cykliczna\n\nTransakcję w całości — nazwę, kwotę, walutę, konto, kategorię — oraz rytm: codzienny, tygodniowy, miesięczny lub roczny.\n\n## Kiedy się uruchamia\n\nAplikacja sprawdza to przy każdym uruchomieniu, a zadanie w tle sprawdza, gdy jest zamknięta. Każde uruchomienie, które stało się należne od ostatniego sprawdzenia, jest tworzone, więc telefon, który był wyłączony przez tydzień, nadrobi zaległości zamiast tracić wpisy.\n\n## Szkic czy nie\n\n**Zapisz jako szkic** decyduje, jak trafia każde wykonanie: jako szkic czekający, aż go zaakceptujesz, albo od razu zaakceptowane.\n\n## Przypomnienia\n\nKażda cykliczna płatność, zapisywana jako szkic, ma własne przypomnienie: domyślnie dzień przed terminem, o 12:00. W jej edytorze ustawisz, ile dni wcześniej i o której, albo wyłączysz przypomnienie. Płatność zapisywana jako zaakceptowana nie potrzebuje przypomnienia i go nie dostaje.\n\n## Zatrzymanie\n\nCykliczność można usunąć, a to nie dotyka transakcji, które zostały już utworzone. Są teraz zwykłymi wierszami.\n\n> Nic nie jest zgadywane. Płatność cykliczna tworzy dokładnie to, co w niej zapisano, w dniu, w którym jest należna, i nigdy sama nie koryguje kwoty."
       },
       "widget": {
         "title": "Widżet i edytor",
@@ -1045,7 +1045,7 @@
       "appearance": {
         "title": "Jak ustawić wygląd",
         "summary": "Motyw, akcent, nasycenie, powierzchnia i kolory, które pozostają czytelne.",
-        "body": "Wszystko, co dotyczy wyglądu, mieszka w **Wygląd**, a każda zmiana od razu widać na podglądzie nad ustawieniami.\n\n---\n\n## Motyw\n\nJasny, ciemny albo taki jak w telefonie. Wszystkie trzy są narysowane w pełni — ciemny nie jest filtrem nałożonym na jasny.\n\n## Akcent\n\nCzternaście kolorów albo własny odcień z koła. Akcent decyduje o przyciskach, znacznikach i odcieniu powierzchni.\n\n## Nasycenie i powierzchnia\n\n- **Nasycenie** — żywe, zwykłe albo stonowane: jak głośne są kolory.\n- **Powierzchnia** — barwiona idzie za odcieniem akcentu, monochromatyczna zostawia czerń i szarość, a kolor tylko tam, gdzie coś znaczy: przy kwotach i kontrolkach.\n\n## Widzenie barw\n\nDeuteranopia, protanopia, tritanopia i achromatopsja zastępują kolory przychodu, wydatku i przelewu zestawem, który da się odróżnić. Achromatopsja usuwa kolor także z powierzchni.\n\n## Rozmiar tekstu\n\nPodąża za rozmiarem z ustawień dostępności Androida albo ustawia się go tutaj osobno.\n\n## Ekrany, które trzymasz\n\nNa początku aplikacja ma tylko **Transakcje**. Przy jednym ekranie nie ma paska kart, a ekran nazywa się po prostu Transakcje. W **Karty** możesz dodać kalendarz, budżety, raporty i płatności cykliczne — do pięciu ekranów, w kolejności, w jakiej je przeciągniesz. Transakcje zostają zawsze. Przy dwóch lub więcej pojawia się pasek, a ekran nazywa się Pulpit.\n\n> Tutaj układa się też raporty: **Panele raportów** decydują, które z nich stoją na pasku bocznym i w jakiej kolejności."
+        "body": "Wszystko, co dotyczy wyglądu, mieszka w **Wygląd**, a każda zmiana od razu widać na podglądzie nad ustawieniami.\n\n---\n\n## Motyw\n\nJasny, ciemny albo taki jak w telefonie. Wszystkie trzy są narysowane w pełni — ciemny nie jest filtrem nałożonym na jasny.\n\n## Akcent\n\nCzternaście kolorów albo własny odcień z koła. Akcent decyduje o przyciskach, znacznikach i odcieniu powierzchni.\n\n## Nasycenie i powierzchnia\n\n- **Nasycenie** — żywe, zwykłe albo stonowane: jak głośne są kolory.\n- **Powierzchnia** — barwiona idzie za odcieniem akcentu, monochromatyczna zostawia czerń i szarość, a kolor tylko tam, gdzie coś znaczy: przy kwotach i kontrolkach.\n\n## Widzenie barw\n\nDeuteranopia, protanopia, tritanopia i achromatopsja przekolorowują cały ekran tak, by jego kolory dało się odróżnić. Achromatopsja barwi go na szaro.\n\n## Rozmiar tekstu\n\nPodąża za rozmiarem z ustawień dostępności Androida albo ustawia się go tutaj osobno.\n\n## Ekrany, które trzymasz\n\nNa początku aplikacja ma tylko **Transakcje**. Przy jednym ekranie nie ma paska kart, a ekran nazywa się po prostu Transakcje. W **Karty** możesz dodać kalendarz, budżety, raporty i płatności cykliczne — do pięciu ekranów, w kolejności, w jakiej je przeciągniesz. Transakcje zostają zawsze. Przy dwóch lub więcej pojawia się pasek, a ekran nazywa się Pulpit.\n\n> Tutaj układa się też raporty: **Panele raportów** decydują, które z nich stoją na pasku bocznym i w jakiej kolejności."
       },
       "sheets": {
         "title": "Arkusze i potwierdzenia",
@@ -1088,14 +1088,12 @@
     "edit": "Edytuj harmonogram",
     "empty": "Nie ma jeszcze nic cyklicznego",
     "emptyHint": "Harmonogram zapisze transakcję za ciebie w dniu, w którym przypada.",
-    "untitled": "Płatność cykliczna",
-    "interval": "Co",
-    "autoPost": "Księguj automatycznie",
-    "autoPostHint": "Zapisz transakcję w dniu, w którym przypada, bez pytania.",
+    "untitled": "Transakcja",
+    "name": "Nazwa",
+    "asDraft": "Zapisz jako szkic",
     "reminder": "Przypomnienie",
-    "skip": "Pomiń następną",
-    "runNow": "Wykonaj zaległe",
     "finished": "Zakończony",
+    "next": "Następny: {{date}}",
     "frequencies": {
       "daily": "Codziennie",
       "weekly": "Co tydzień",
@@ -1103,6 +1101,7 @@
       "yearly": "Co rok"
     },
     "errors": {
+      "name": "Podaj nazwę.",
       "account": "Wybierz konto, z którego jest płacone.",
       "amount": "Kwota musi być większa od zera."
     },
@@ -1184,12 +1183,11 @@
     "custom": "Własny",
     "clearAll": "Wyczyść wszystkie powiadomienia",
     "cleared": "Powiadomienia wyczyszczone",
-    "autoDraft": "Z powiadomień — szkice tworzone same",
+    "autoDraft": "Twórz szkice z powiadomień",
     "autoDraftHint": "Powiadomienie z połączonej aplikacji staje się wersją roboczą."
   },
   "cashFlow": {
     "title": "Przepływ gotówki",
-    "thisMonth": "Ten miesiąc",
     "incoming": "Wpłynęło",
     "outgoing": "Wypłynęło",
     "net": "Razem"

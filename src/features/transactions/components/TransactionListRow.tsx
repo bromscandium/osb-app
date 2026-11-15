@@ -22,6 +22,7 @@ import { baseAmount, isBaseCurrency } from '@/lib/money/base-amount';
 import { formatUnsigned, microsFromRaw } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
+import { logRow } from '@/lib/log/ui';
 import {
   pendingOf,
   rowBadgeName,
@@ -46,6 +47,8 @@ interface Props {
   chosen?: boolean;
   onPress: (id: string) => void;
   onLongPress?: (id: string) => void;
+  list?: string;
+  index?: number;
 }
 
 const RowBadge = ({
@@ -225,6 +228,8 @@ const TransactionRowView = ({
   chosen = false,
   onPress,
   onLongPress,
+  list = 'transactions',
+  index = -1,
 }: Props) => {
   const split = (row.splitParts ?? 1) > 1;
   const pending = pendingOf(row.status);
@@ -233,7 +238,10 @@ const TransactionRowView = ({
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: chosen }}
-      onPress={() => onPress(row.id)}
+      onPress={() => {
+        logRow(list, index);
+        onPress(row.id);
+      }}
       onLongPress={onLongPress ? () => onLongPress(row.id) : undefined}
       delayLongPress={SELECT_AFTER_MS}
       className={cn(

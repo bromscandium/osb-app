@@ -21,8 +21,7 @@ export const useLiveData = <T>(
   build: () => Runnable<T>,
   tables: readonly string[],
   deps: readonly unknown[] = [],
-  enabled = true,
-  seed?: T,
+  { enabled = true, seed }: { enabled?: boolean; seed?: T } = {},
 ): LiveResult<T> => {
   const [data, setData] = useState<T | undefined>(seed);
   const [error, setError] = useState<Error>();

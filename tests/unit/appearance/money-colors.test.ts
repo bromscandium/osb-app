@@ -38,17 +38,14 @@ describe('chosenColors', () => {
 
 describe('a palette given a chosen colour', () => {
   const palette = (chosen = {}) =>
-    buildPalette(
-      'dark',
-      'teal',
-      'normal',
-      'default',
-      'tinted',
-      undefined,
-      undefined,
-      undefined,
-      chosen,
-    );
+    buildPalette({
+      scheme: 'dark',
+      accent: 'teal',
+      saturation: 'normal',
+      colorVision: 'default',
+      surfaceMode: 'tinted',
+      chosen: chosen,
+    });
 
   it('uses the chosen colour as it was chosen', () => {
     expect(palette({ income: '#22C55E' }).income).toBe('#22C55E');
@@ -63,17 +60,14 @@ describe('a palette given a chosen colour', () => {
   });
 
   it('keeps a chosen colour through a colour vision mode', () => {
-    const chosen = buildPalette(
-      'dark',
-      'teal',
-      'normal',
-      'achromatopsia',
-      'tinted',
-      undefined,
-      undefined,
-      undefined,
-      { expense: '#EF4444' },
-    );
+    const chosen = buildPalette({
+      scheme: 'dark',
+      accent: 'teal',
+      saturation: 'normal',
+      colorVision: 'achromatopsia',
+      surfaceMode: 'tinted',
+      chosen: { expense: '#EF4444' },
+    });
 
     expect(chosen.expense).toBe('#EF4444');
   });

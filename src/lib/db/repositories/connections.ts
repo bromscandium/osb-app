@@ -365,13 +365,17 @@ const accountCached = async (
   return resolved.get(externalId) ?? null;
 };
 
+type RecordContext = {
+  connectionId: string;
+  table: RateTable | null;
+  baseCurrency: string;
+  writeAs: AutoStatus;
+};
+
 const writeExternal = async (
-  connectionId: string,
+  { connectionId, table, baseCurrency, writeAs }: RecordContext,
   accountId: string,
   entry: ExternalTx,
-  table: RateTable | null,
-  baseCurrency: string,
-  writeAs: AutoStatus,
 ): Promise<Tally> => {
   const kind = entry.amount < 0 ? ('expense' as const) : ('income' as const);
   const named = nameOfEntry(entry);
@@ -416,13 +420,11 @@ const writeExternal = async (
 };
 
 const recordOne = async (
-  connectionId: string,
+  context: RecordContext,
   accountId: string,
   entry: ExternalTx,
-  table: RateTable | null,
-  baseCurrency: string,
-  writeAs: AutoStatus,
 ): Promise<Tally> => {
+  const { connectionId, table, baseCurrency } = context;
   if (await settleHeld(connectionId, entry, table, baseCurrency)) {
     return 'settled';
   }
@@ -438,24 +440,21 @@ const recordOne = async (
     return 'adopted';
   }
 
-  return writeExternal(
-    connectionId,
-    accountId,
-    entry,
-    table,
-    baseCurrency,
-    writeAs,
-  );
+  return writeExternal(context, accountId, entry);
 };
 
 export const recordExternal = async (
-  connectionId: string,
+  {
+    writeAs = 'draft',
+    ...rest
+  }: Omit<RecordContext, 'writeAs'> & {
+    writeAs?: AutoStatus;
+  },
   incoming: readonly ExternalTx[],
-  table: RateTable | null,
-  baseCurrency: string,
-  writeAs: AutoStatus = 'draft',
 ): Promise<RecordOutcome> =>
   inOneCommit(async () => {
+    const context: RecordContext = { ...rest, writeAs };
+    const { connectionId } = context;
     const outcome: RecordOutcome = {
       written: 0,
       skipped: 0,
@@ -472,14 +471,7 @@ export const recordExternal = async (
         entry.accountExternalId,
       );
       const tally = accountId
-        ? await recordOne(
-            connectionId,
-            accountId,
-            entry,
-            table,
-            baseCurrency,
-            writeAs,
-          )
+        ? await recordOne(context, accountId, entry)
         : 'unlinked';
 
       outcome[tally] += 1;

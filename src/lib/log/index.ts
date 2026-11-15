@@ -11,6 +11,7 @@ export const logNamespaces = [
   'import',
   'notify',
   'perf',
+  'ui',
 ] as const;
 export type LogNamespace = (typeof logNamespaces)[number];
 

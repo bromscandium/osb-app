@@ -8,10 +8,11 @@ import {
   FlatList,
   ScrollView,
   type FlatListProps,
+  type ScrollViewInstance,
   type ScrollViewProps,
 } from 'react-native';
 
-type Scrollable = ScrollView | FlatList<unknown>;
+type Scrollable = ScrollViewInstance | FlatList<unknown>;
 
 export const SheetScrollContext =
   createContext<RefObject<Scrollable | null> | null>(null);
@@ -19,7 +20,7 @@ export const SheetScrollContext =
 export const SheetScrollView = (props: ScrollViewProps) => {
   const ref = useContext(
     SheetScrollContext,
-  ) as RefObject<ScrollView | null> | null;
+  ) as RefObject<ScrollViewInstance | null> | null;
 
   return <ScrollView ref={ref} nestedScrollEnabled {...props} />;
 };

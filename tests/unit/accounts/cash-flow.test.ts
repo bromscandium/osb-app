@@ -9,6 +9,7 @@ const WALLET = new Set(['cash', 'bank']);
 const row = (over: Partial<FlowRow> = {}): FlowRow => ({
   type: 'expense',
   amount: -100_000_000,
+  currency: 'UAH',
   fxRate: 1,
   accountTypeId: 'bank',
   accountSpendable: null,
@@ -19,7 +20,7 @@ const row = (over: Partial<FlowRow> = {}): FlowRow => ({
 
 describe('cash flow', () => {
   it('counts a spend from the wallet as going out', () => {
-    const flow = flowOf([row()], WALLET);
+    const flow = flowOf([row()], WALLET, 'UAH');
 
     expect(fromMicros(flow.outgoing)).toBe(100);
     expect(fromMicros(flow.incoming)).toBe(0);
@@ -27,15 +28,19 @@ describe('cash flow', () => {
   });
 
   it('counts money arriving in the wallet as coming in', () => {
-    const flow = flowOf([row({ type: 'income', amount: 250_000_000 })], WALLET);
+    const flow = flowOf(
+      [row({ type: 'income', amount: 250_000_000 })],
+      WALLET,
+      'UAH',
+    );
 
     expect(fromMicros(flow.incoming)).toBe(250);
     expect(fromMicros(flow.net)).toBe(250);
   });
 
   it('ignores what happens outside the wallet', () => {
-    expect(flowOf([row({ accountTypeId: 'crypto' })], WALLET)).toEqual(
-      flowOf([], WALLET),
+    expect(flowOf([row({ accountTypeId: 'crypto' })], WALLET, 'UAH')).toEqual(
+      flowOf([], WALLET, 'UAH'),
     );
   });
 
@@ -49,6 +54,7 @@ describe('cash flow', () => {
         }),
       ],
       WALLET,
+      'UAH',
     );
 
     expect(fromMicros(flow.net)).toBe(0);
@@ -64,6 +70,7 @@ describe('cash flow', () => {
         }),
       ],
       WALLET,
+      'UAH',
     );
 
     expect(fromMicros(flow.outgoing)).toBe(100);
@@ -80,13 +87,18 @@ describe('cash flow', () => {
         }),
       ],
       WALLET,
+      'UAH',
     );
 
     expect(fromMicros(flow.incoming)).toBe(100);
   });
 
   it('counts in the base currency, not the account one', () => {
-    const flow = flowOf([row({ amount: -100_000_000, fxRate: 0.5 })], WALLET);
+    const flow = flowOf(
+      [row({ amount: -100_000_000, currency: 'USD', fxRate: 0.5 })],
+      WALLET,
+      'UAH',
+    );
 
     expect(fromMicros(flow.outgoing)).toBe(50);
   });
@@ -113,7 +125,7 @@ describe('what starts inside the wallet', () => {
 
 describe('a fee in the cash flow', () => {
   it('sends the fee out of the wallet on top of the spend', () => {
-    const flow = flowOf([row({ fee: 2_000_000, feeFxRate: 1 })], WALLET);
+    const flow = flowOf([row({ fee: 2_000_000, feeFxRate: 1 })], WALLET, 'UAH');
 
     expect(fromMicros(flow.outgoing)).toBe(102);
   });
@@ -125,13 +137,37 @@ describe('a fee in the cash flow', () => {
           type: 'transfer',
           counterAccountTypeId: 'cash',
           fee: 1_000_000,
+          feeCurrency: 'USD',
           feeFxRate: 40,
         }),
       ],
       WALLET,
+      'UAH',
     );
 
     expect(fromMicros(flow.outgoing)).toBe(40);
     expect(fromMicros(flow.net)).toBe(-40);
+  });
+});
+
+describe('an account paying in another currency', () => {
+  it('counts the transaction amount in base, not the account amount', () => {
+    const flow = flowOf(
+      [row({ amount: -1_000_000_000, currency: 'UAH', fxRate: 1 })],
+      WALLET,
+      'UAH',
+    );
+
+    expect(fromMicros(flow.outgoing)).toBe(1000);
+  });
+
+  it('converts a fee held in another currency into base', () => {
+    const flow = flowOf(
+      [row({ fee: 1_000_000, feeCurrency: 'USD', feeFxRate: 41 })],
+      WALLET,
+      'UAH',
+    );
+
+    expect(fromMicros(flow.outgoing)).toBe(141);
   });
 });

@@ -34,12 +34,6 @@ export const AccountTypeForm = ({ draft, onSave, onDelete }: Props) => {
     <View className="gap-3">
       <OverlayTitle>{t('accounts.type')}</OverlayTitle>
 
-      <Field
-        label={t('accounts.type')}
-        value={form.name}
-        onChangeText={(name) => setForm({ ...form, name })}
-      />
-
       <Segmented
         value={form.group}
         onChange={(group) => setForm({ ...form, group })}
@@ -49,7 +43,15 @@ export const AccountTypeForm = ({ draft, onSave, onDelete }: Props) => {
         }))}
       />
 
+      <Field
+        quiet
+        label={t('accounts.name')}
+        value={form.name}
+        onChangeText={(name) => setForm({ ...form, name })}
+      />
+
       <IconField
+        quiet
         label={t('common.icon')}
         searchPlaceholder={t('common.search')}
         options={iconChoices(ACCOUNT_ICON_NAMES)}
@@ -64,19 +66,24 @@ export const AccountTypeForm = ({ draft, onSave, onDelete }: Props) => {
         onValueChange={(spendable) => setForm({ ...form, spendable })}
       />
 
-      <Button
-        label={t('common.save')}
-        disabled={form.name.trim().length === 0}
-        onPress={() => onSave(form)}
-      />
-
-      {form.id ? (
-        <Button
-          variant="destructive"
-          label={t('common.delete')}
-          onPress={() => onDelete(form)}
-        />
-      ) : null}
+      <View className="flex-row gap-2">
+        {form.id ? (
+          <View className="flex-1">
+            <Button
+              variant="destructive"
+              label={t('common.delete')}
+              onPress={() => onDelete(form)}
+            />
+          </View>
+        ) : null}
+        <View className="flex-1">
+          <Button
+            label={t('common.save')}
+            disabled={form.name.trim().length === 0}
+            onPress={() => onSave(form)}
+          />
+        </View>
+      </View>
     </View>
   );
 };

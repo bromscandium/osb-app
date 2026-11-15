@@ -118,7 +118,7 @@ export const exportJson = async (
   const file = new File(Paths.cache, `osb-${stamp()}.json`);
 
   file.create({ overwrite: true });
-  file.write(JSON.stringify(bundle, null, 2));
+  file.writeSync(JSON.stringify(bundle, null, 2));
 
   return deliver(file, 'application/json', destination);
 };
@@ -168,7 +168,7 @@ export const exportCsv = async (
 
   const file = new File(Paths.cache, `osb-${stamp()}.csv`);
   file.create({ overwrite: true });
-  file.write(toCsv(csvRows));
+  file.writeSync(toCsv(csvRows));
 
   return deliver(file, 'text/csv', destination);
 };

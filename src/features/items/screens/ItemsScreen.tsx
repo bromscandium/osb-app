@@ -25,7 +25,7 @@ const ItemsScreen = () => {
     () => itemPageQuery(query, shown + 1),
     ['items', 'transaction_items', 'transactions', 'categories', 'accounts'],
     [query, shown],
-    settled,
+    { enabled: settled },
   );
 
   const held = data ?? [];
@@ -59,10 +59,12 @@ const ItemsScreen = () => {
           data={rows}
           keyExtractor={(item) => item.id}
           onEndReachedThreshold={0.4}
-          onEndReached={showMore}
+          onEndReached={more ? showMore : undefined}
           ListFooterComponent={<ListFooterLoader visible={more} />}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <EntityRow
+              list="items"
+              index={index}
               name={item.name}
               fallback="Users"
               leading={

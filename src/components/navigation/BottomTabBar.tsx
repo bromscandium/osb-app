@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Animated, Easing, View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import {
+  GestureDetector,
+  usePanGesture,
+  useTapGesture,
+} from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -16,11 +20,27 @@ import { useTabsStore } from '@/store/tabs';
 
 const ISLAND_LIFT = 34;
 const GONE = 180;
-const CELL_BASE = 96;
-const LABEL_SIZE = 10;
+const CELL_BASE = 84;
+const LABEL_SIZE = 11;
 const SETTLE_MS = 320;
 const SWIPE = 48;
 const SHADE = 120;
+
+interface TapTargetProps {
+  onTap: () => void;
+  children: React.ReactElement;
+}
+
+const TapTarget = ({ onTap, children }: TapTargetProps) => {
+  const tap = useTapGesture({
+    onActivate: () => {
+      'worklet';
+      scheduleOnRN(onTap);
+    },
+  });
+
+  return <GestureDetector gesture={tap}>{children}</GestureDetector>;
+};
 
 interface Props {
   entries: readonly NodeDefinition[];
@@ -46,13 +66,13 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
         outputRange: [0, 1],
         extrapolate: 'clamp',
       })
-    : shown;
+    : shown.interpolate({ inputRange: [0, 1], outputRange: [0, 1] });
 
   useEffect(() => {
     const run = Animated.timing(shown, {
       toValue: away ? 0 : 1,
       duration: SETTLE_MS,
-      easing: Easing.out(Easing.cubic),
+      easing: Easing.out(Easing.poly(3)),
       useNativeDriver: false,
     });
 
@@ -86,7 +106,7 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
     const run = Animated.timing(slid, {
       toValue: at,
       duration: SETTLE_MS,
-      easing: Easing.out(Easing.cubic),
+      easing: Easing.out(Easing.poly(3)),
       useNativeDriver: false,
     });
 
@@ -106,15 +126,16 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
     if (next) onPick(next.name);
   };
 
-  const swipe = Gesture.Pan()
-    .activeOffsetX([-SWIPE / 3, SWIPE / 3])
-    .failOffsetY([-SWIPE, SWIPE])
-    .onEnd((event) => {
+  const swipe = usePanGesture({
+    activeOffsetX: [-SWIPE / 3, SWIPE / 3],
+    failOffsetY: [-SWIPE, SWIPE],
+    onDeactivate: (event) => {
       'worklet';
       if (Math.abs(event.translationX) < SWIPE) return;
 
       scheduleOnRN(step, event.translationX < 0 ? 1 : -1);
-    });
+    },
+  });
 
   return (
     <>
@@ -164,13 +185,7 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
                 const color = chosen ? theme.primary : theme.mutedForeground;
 
                 return (
-                  <GestureDetector
-                    key={entry.name}
-                    gesture={Gesture.Tap().onEnd((_, done) => {
-                      'worklet';
-                      if (done) scheduleOnRN(onPick, entry.name);
-                    })}
-                  >
+                  <TapTarget key={entry.name} onTap={() => onPick(entry.name)}>
                     <View
                       accessible
                       accessibilityRole="tab"
@@ -191,12 +206,16 @@ export const BottomTabBar = ({ entries, active, away, onPick }: Props) => {
                         variant="caption"
                         numberOfLines={1}
                         className="text-center"
-                        style={{ color, fontSize: LABEL_SIZE * textScale }}
+                        style={{
+                          color,
+                          fontSize: LABEL_SIZE * textScale,
+                          fontWeight: '600',
+                        }}
                       >
                         {t(entry.labelKey)}
                       </Text>
                     </View>
-                  </GestureDetector>
+                  </TapTarget>
                 );
               })}
             </View>

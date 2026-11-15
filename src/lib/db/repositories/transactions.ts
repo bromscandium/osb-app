@@ -1,4 +1,14 @@
-import { and, asc, between, desc, eq, gte, inArray, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  between,
+  desc,
+  eq,
+  gte,
+  inArray,
+  sql,
+  type SQL,
+} from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 
 import {
@@ -8,8 +18,10 @@ import {
   db,
   inOneCommit,
   recurrences,
+  transactionItems,
   transactions,
   type NewTransaction,
+  type Transaction,
 } from '@/lib/db';
 import type {
   TransactionSource,
@@ -269,9 +281,11 @@ export const flowBetweenQuery = (from: string, to: string) =>
   db
     .select({
       type: transactions.type,
-      amount: transactions.accountAmount,
+      amount: transactions.amount,
+      currency: transactions.currency,
       fxRate: transactions.fxRate,
       fee: transactions.fee,
+      feeCurrency: transactions.feeCurrency,
       feeFxRate: transactions.feeFxRate,
       accountTypeId: accounts.typeId,
       accountSpendable: accounts.spendable,
@@ -329,14 +343,24 @@ export const transactionQuery = (id: string) =>
     .where(eq(transactions.id, id))
     .limit(1);
 
-export const createTransaction = async (
-  values: TransactionValues,
-  itemsLine: string | null,
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus = 'accepted',
-  source: TransactionSource = 'manual',
-): Promise<string> =>
+type TransactionWrite = {
+  values: TransactionValues;
+  itemsLine: string | null;
+  table: RateTable | null;
+  baseCurrency: string;
+  status?: TransactionStatus;
+};
+
+type SplitWrite = TransactionWrite & { parts: readonly SplitRow[] };
+
+export const createTransaction = async ({
+  values,
+  itemsLine,
+  table,
+  baseCurrency,
+  status = 'accepted',
+  source = 'manual',
+}: TransactionWrite & { source?: TransactionSource }): Promise<string> =>
   inOneCommit(async () => {
     const id = newId();
 
@@ -363,10 +387,40 @@ export const createTransaction = async (
     return id;
   });
 
-export const duplicateTransaction = async (
-  id: string,
-  mark: string | null = null,
-): Promise<string> => {
+const copyLinks = async (from: string, to: string): Promise<void> => {
+  const tagged = await db
+    .select({ tagId: transactionTags.tagId })
+    .from(transactionTags)
+    .where(eq(transactionTags.transactionId, from));
+
+  if (tagged.length > 0) {
+    await db
+      .insert(transactionTags)
+      .values(tagged.map((tag) => ({ transactionId: to, tagId: tag.tagId })));
+  }
+
+  const linked = await db
+    .select({
+      itemId: transactionItems.itemId,
+      amount: transactionItems.amount,
+      position: transactionItems.position,
+    })
+    .from(transactionItems)
+    .where(eq(transactionItems.transactionId, from));
+
+  if (linked.length > 0) {
+    await db
+      .insert(transactionItems)
+      .values(
+        linked.map((link) => ({ ...link, id: newId(), transactionId: to })),
+      );
+  }
+};
+
+const markedNote = (note: string | null, mark: string | null): string | null =>
+  mark === null ? note : `${note ?? ''} ${mark}`.trim();
+
+const rowsToCopy = async (id: string): Promise<Transaction[]> => {
   const [row] = await db
     .select()
     .from(transactions)
@@ -374,30 +428,48 @@ export const duplicateTransaction = async (
     .limit(1);
 
   if (!row) throw new Error('transaction');
+  if (row.splitGroupId === null) return [row];
 
-  const copy = newId();
-
-  await db.insert(transactions).values({
-    ...row,
-    id: copy,
-    createdAt: nowIso(),
-    note: mark === null ? row.note : `${row.note ?? ''} ${mark}`.trim(),
-    transferGroupId: row.transferGroupId === null ? null : newId(),
-  });
-
-  const tags = await db
-    .select({ tagId: transactionTags.tagId })
-    .from(transactionTags)
-    .where(eq(transactionTags.transactionId, id));
-
-  if (tags.length > 0) {
-    await db
-      .insert(transactionTags)
-      .values(tags.map((tag) => ({ transactionId: copy, tagId: tag.tagId })));
-  }
-
-  return copy;
+  return db
+    .select()
+    .from(transactions)
+    .where(eq(transactions.splitGroupId, row.splitGroupId))
+    .orderBy(asc(transactions.createdAt));
 };
+
+export const duplicateTransaction = async (
+  id: string,
+  mark: string | null = null,
+): Promise<string> =>
+  inOneCommit(async () => {
+    const originals = await rowsToCopy(id);
+    const splitGroupId = originals.length > 1 ? newId() : null;
+    const createdAt = nowIso();
+    let chosen = id;
+
+    for (const row of originals) {
+      const copy = newId();
+
+      await db.insert(transactions).values({
+        ...row,
+        id: copy,
+        createdAt,
+        note: markedNote(row.note, mark),
+        transferGroupId: row.transferGroupId === null ? null : newId(),
+        splitGroupId,
+        source: 'manual',
+        externalId: null,
+        connectionId: null,
+        recurrenceId: null,
+        pending: false,
+      });
+      await copyLinks(row.id, copy);
+
+      if (row.id === id) chosen = copy;
+    }
+
+    return chosen;
+  });
 
 export interface SplitRow {
   categoryId: string | null;
@@ -406,6 +478,66 @@ export interface SplitRow {
   note: string;
   income: boolean;
 }
+
+interface Provenance {
+  source: TransactionSource;
+  externalId: string | null;
+  connectionId: string | null;
+  tagIds: readonly string[];
+}
+
+const MANUAL: Provenance = {
+  source: 'manual',
+  externalId: null,
+  connectionId: null,
+  tagIds: [],
+};
+
+const provenanceOf = async (where: SQL): Promise<Provenance> => {
+  const held = await db
+    .select({
+      id: transactions.id,
+      source: transactions.source,
+      externalId: transactions.externalId,
+      connectionId: transactions.connectionId,
+    })
+    .from(transactions)
+    .where(where)
+    .orderBy(asc(transactions.createdAt));
+
+  const synced = held.find((row) => row.externalId !== null) ?? held[0];
+  if (!synced) return MANUAL;
+
+  const tagged = await db
+    .selectDistinct({ tagId: transactionTags.tagId })
+    .from(transactionTags)
+    .where(
+      inArray(
+        transactionTags.transactionId,
+        held.map((row) => row.id),
+      ),
+    );
+
+  return {
+    source: synced.source,
+    externalId: synced.externalId,
+    connectionId: synced.connectionId,
+    tagIds: tagged.map((row) => row.tagId),
+  };
+};
+
+const tagAll = async (
+  ids: readonly (string | undefined)[],
+  tagIds: readonly string[],
+): Promise<void> => {
+  const links = ids
+    .filter((id): id is string => id !== undefined)
+    .flatMap((transactionId) =>
+      tagIds.map((tagId) => ({ transactionId, tagId })),
+    );
+
+  if (links.length > 0) await db.insert(transactionTags).values(links);
+};
 
 const splitRow = (
   values: TransactionValues,
@@ -417,6 +549,7 @@ const splitRow = (
     baseCurrency: string;
     status: TransactionStatus;
     splitGroupId: string;
+    kept: Provenance;
   },
 ): NewTransaction => {
   const amount = microsFromRaw(
@@ -447,19 +580,28 @@ const splitRow = (
     note: part.note || values.note,
     counted: values.counted,
     status: held.status,
-    source: 'manual',
     splitGroupId: held.splitGroupId,
+    ...(first
+      ? {
+          source: held.kept.source,
+          externalId: held.kept.externalId,
+          connectionId: held.kept.connectionId,
+        }
+      : { source: 'manual' as const }),
   };
 };
 
 const writeSplit = async (
-  values: TransactionValues,
-  itemsLine: string | null,
-  parts: readonly SplitRow[],
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus,
+  {
+    values,
+    itemsLine,
+    parts,
+    table,
+    baseCurrency,
+    status = 'accepted',
+  }: SplitWrite,
   group?: string,
+  kept: Provenance = MANUAL,
 ): Promise<string> => {
   const splitGroupId = group ?? newId();
   const currencyOf = await accountCurrencies([
@@ -468,7 +610,7 @@ const writeSplit = async (
     ...parts.map((part) => part.accountId),
   ]);
 
-  const held = { currencyOf, table, baseCurrency, status, splitGroupId };
+  const held = { currencyOf, table, baseCurrency, status, splitGroupId, kept };
   const rows: NewTransaction[] = parts.map((part, index) =>
     splitRow(values, part, index === 0, held),
   );
@@ -481,20 +623,16 @@ const writeSplit = async (
     await setTransactionItems(first, itemsLine, values.itemPrices);
   }
 
+  await tagAll(
+    rows.map((row) => row.id),
+    kept.tagIds,
+  );
+
   return splitGroupId;
 };
 
-export const createSplitTransaction = (
-  values: TransactionValues,
-  itemsLine: string | null,
-  parts: readonly SplitRow[],
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus = 'accepted',
-): Promise<string> =>
-  inOneCommit(() =>
-    writeSplit(values, itemsLine, parts, table, baseCurrency, status),
-  );
+export const createSplitTransaction = (write: SplitWrite): Promise<string> =>
+  inOneCommit(() => writeSplit(write));
 
 export const splitGroupQuery = (groupId: string) =>
   db
@@ -522,55 +660,39 @@ export const splitGroupQuery = (groupId: string) =>
 
 export const replaceSplitTransaction = async (
   groupId: string,
-  values: TransactionValues,
-  itemsLine: string | null,
-  parts: readonly SplitRow[],
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus = 'accepted',
+  write: SplitWrite,
 ): Promise<string> =>
   inOneCommit(async () => {
-    await db.delete(transactions).where(eq(transactions.splitGroupId, groupId));
+    const inGroup = eq(transactions.splitGroupId, groupId);
+    const kept = await provenanceOf(inGroup);
 
-    return writeSplit(
-      values,
-      itemsLine,
-      parts,
-      table,
-      baseCurrency,
-      status,
-      groupId,
-    );
+    await db.delete(transactions).where(inGroup);
+
+    return writeSplit(write, groupId, kept);
   });
 
 export const splitIntoGroup = async (
   id: string,
-  values: TransactionValues,
-  itemsLine: string | null,
-  parts: readonly SplitRow[],
-  table: RateTable | null,
-  baseCurrency: string,
+  write: SplitWrite,
 ): Promise<string> =>
   inOneCommit(async () => {
-    await db.delete(transactions).where(eq(transactions.id, id));
+    const original = eq(transactions.id, id);
+    const kept = await provenanceOf(original);
 
-    return writeSplit(
-      values,
-      itemsLine,
-      parts,
-      table,
-      baseCurrency,
-      'accepted',
-    );
+    await db.delete(transactions).where(original);
+
+    return writeSplit(write, undefined, kept);
   });
 
 export const updateTransaction = async (
   id: string,
-  values: TransactionValues,
-  itemsLine: string | null,
-  table: RateTable | null,
-  baseCurrency: string,
-  status: TransactionStatus = 'accepted',
+  {
+    values,
+    itemsLine,
+    table,
+    baseCurrency,
+    status = 'accepted',
+  }: TransactionWrite,
 ): Promise<void> =>
   inOneCommit(async () => {
     await db
@@ -660,6 +782,20 @@ export const draftsSinceQuery = (since: string) =>
 export const draftCountQuery = () =>
   db
     .select({ total: sql<number>`count(*)` })
+    .from(transactions)
+    .where(eq(transactions.status, 'draft'));
+
+export const currencyUseQuery = () =>
+  db
+    .select({ currency: transactions.currency })
+    .from(transactions)
+    .groupBy(transactions.currency)
+    .orderBy(desc(sql`count(*)`))
+    .limit(5);
+
+export const draftIdsQuery = () =>
+  db
+    .select({ id: transactions.id })
     .from(transactions)
     .where(eq(transactions.status, 'draft'));
 

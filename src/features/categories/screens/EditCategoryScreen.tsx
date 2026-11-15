@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -9,6 +9,8 @@ import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
 import { Confirm } from '@/components/overlays/Confirm';
 import { EmptyState } from '@/components/states/EmptyState';
+import { ArchiveActions } from '@/components/actions/ArchiveActions';
+import { isSystemCategory } from '@/features/categories/domain/system';
 import { CategoryForm } from '@/features/categories/components/CategoryForm';
 import { useLiveData } from '@/hooks/useLiveData';
 import {
@@ -23,6 +25,7 @@ const EditCategoryScreen = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const [removing, setRemoving] = useState(false);
+  const save = useRef<(() => void) | null>(null);
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const { data: rows } = useLiveData(
@@ -50,11 +53,37 @@ const EditCategoryScreen = () => {
     );
   }
 
+  const system = isSystemCategory(data.id);
+
   return (
-    <Screen scroll back title={t('categories.edit')}>
+    <Screen
+      scroll
+      back
+      title={t('categories.edit')}
+      action={
+        <ArchiveActions
+          archived={Boolean(data.archived)}
+          archiveLabel={t('categories.archive')}
+          onSave={() => save.current?.()}
+          onArchive={
+            system
+              ? undefined
+              : () =>
+                  void (
+                    data.archived
+                      ? restoreCategory(data.id)
+                      : archiveCategory(data.id)
+                  ).then(() => router.back())
+          }
+          onRemove={system ? undefined : () => setRemoving(true)}
+        />
+      }
+    >
       <Stack>
         <CategoryForm
-          submitLabel={t('common.save')}
+          bindSubmit={(run) => {
+            save.current = run;
+          }}
           excludeId={data.id}
           initial={{
             archived: Boolean(data.archived),
@@ -69,15 +98,6 @@ const EditCategoryScreen = () => {
             await updateCategory(data.id, values);
             router.back();
           }}
-          onRestore={async () => {
-            await restoreCategory(data.id);
-            router.back();
-          }}
-          onArchive={async () => {
-            await archiveCategory(data.id);
-            router.back();
-          }}
-          onDelete={() => setRemoving(true)}
         />
       </Stack>
 

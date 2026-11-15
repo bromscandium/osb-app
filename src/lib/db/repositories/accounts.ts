@@ -89,18 +89,6 @@ export const deleteAccountType = async (
   await db.delete(accountTypes).where(eq(accountTypes.id, id));
 };
 
-export const setAccountSpendable = (
-  id: string,
-  spendable: boolean,
-): Promise<unknown> =>
-  db.update(accounts).set({ spendable }).where(eq(accounts.id, id));
-
-export const setTypeSpendable = (
-  id: string,
-  spendable: boolean,
-): Promise<unknown> =>
-  db.update(accountTypes).set({ spendable }).where(eq(accountTypes.id, id));
-
 export interface AccountValues {
   name: string;
   typeId: string;

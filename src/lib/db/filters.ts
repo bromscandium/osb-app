@@ -1,5 +1,5 @@
-import { and, between, gte, inArray, like, lte, or, sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
+import { and, between, gte, inArray, lte, or, sql } from 'drizzle-orm';
+import type { Column, SQL, SQLWrapper } from 'drizzle-orm';
 
 export const oneOf = <T extends string>(
   column: Column,
@@ -7,21 +7,34 @@ export const oneOf = <T extends string>(
 ): SQL | undefined =>
   values.length > 0 ? inArray(column, [...values]) : undefined;
 
+// Stryker disable next-line Regex: empty pieces from a single-space split are dropped by the filter below, so \s and \s+ give the same words
+const GAP = /\s+/;
+
 export const words = (query: string): string[] =>
-  query
-    .toLocaleLowerCase()
-    .normalize('NFKD')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
+  query.toLocaleLowerCase().normalize('NFC').split(GAP).filter(Boolean);
+
+const caseFolds = (word: string): [string, string][] =>
+  [...new Set(word)]
+    .map((letter): [string, string] => [letter.toLocaleUpperCase(), letter])
+    .filter(
+      ([upper, lower]) =>
+        // Stryker disable next-line EqualityOperator: code point 127 is DEL, which has no case, so > and >= agree
+        upper !== lower && [...upper].length === 1 && upper.charCodeAt(0) > 127,
+    );
+
+export const foldedLike = (column: SQLWrapper, word: string): SQL => {
+  const folded = caseFolds(word).reduce<SQL>(
+    (text, [upper, lower]) => sql`replace(${text}, ${upper}, ${lower})`,
+    sql`lower(${column})`,
+  );
+
+  return sql`${folded} like ${`%${word}%`}`;
+};
 
 export const contains = (
   columns: readonly Column[],
   word: string,
-): SQL | undefined =>
-  columns.length > 0
-    ? or(...columns.map((column) => like(sql`lower(${column})`, `%${word}%`)))
-    : undefined;
+): SQL | undefined => or(...columns.map((column) => foldedLike(column, word)));
 
 export const search = (columns: readonly Column[], query: string): SQL[] =>
   words(query)
@@ -55,10 +68,4 @@ export const amountBetween = (
 
 export const every = (
   conditions: readonly (SQL | undefined)[],
-): SQL | undefined => {
-  const present = conditions.filter(
-    (condition): condition is SQL => condition !== undefined,
-  );
-
-  return present.length > 0 ? and(...present) : undefined;
-};
+): SQL | undefined => and(...conditions);

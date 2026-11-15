@@ -4,7 +4,7 @@ import { tagsIn, type RowTag } from '../domain/tag-line';
 import { useAfterInteractions } from '@/hooks/useAfterInteractions';
 import { useDebounced } from '@/hooks/useDebounced';
 import { useLiveData } from '@/hooks/useLiveData';
-import { accountListQuery } from '@/lib/db/repositories/accounts';
+import { useAccountFaces, type AccountFace } from './useAccountFaces';
 import {
   transactionCountQuery,
   transactionPageQuery,
@@ -16,11 +16,7 @@ import {
 } from '../domain/filter';
 import { restingFilter, warmedPage } from '../domain/warm-page';
 
-export interface AccountFace {
-  name: string;
-  icon: string | null;
-  color: string | null;
-}
+export type { AccountFace };
 
 const NAMED_TABLES = [
   'transactions',
@@ -75,12 +71,7 @@ export const useTransactionPage = (
     () => transactionCountQuery(settled),
     searchesByName(settled) ? NAMED_TABLES : COUNTED_TABLES,
     [filterKey],
-    settledIn,
-  );
-
-  const { data: accountRows } = useLiveData(
-    () => accountListQuery(),
-    ['accounts'],
+    { enabled: settledIn },
   );
 
   const rows = useMemo<(SearchableRow & { tags: RowTag[] })[]>(
@@ -93,21 +84,7 @@ export const useTransactionPage = (
     [data],
   );
 
-  const accountNames = useMemo(
-    () => new Map((accountRows ?? []).map((row) => [row.id, row.name])),
-    [accountRows],
-  );
-
-  const accountsById = useMemo(
-    () =>
-      new Map(
-        (accountRows ?? []).map((row) => [
-          row.id,
-          { name: row.name, icon: row.icon, color: row.color },
-        ]),
-      ),
-    [accountRows],
-  );
+  const { accountNames, accountsById } = useAccountFaces();
 
   return {
     rows,

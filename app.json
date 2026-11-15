@@ -63,7 +63,10 @@
                     "path": "./assets/fonts/FixelText-SemiBold.ttf",
                     "weight": 600
                   },
-                  { "path": "./assets/fonts/FixelText-Bold.ttf", "weight": 700 }
+                  {
+                    "path": "./assets/fonts/FixelText-Bold.ttf",
+                    "weight": 700
+                  }
                 ]
               }
             ]
@@ -254,6 +257,8 @@
       "./plugins/with-build-memory",
       "./plugins/with-headless-tasks",
       "./plugins/with-release-size",
+      "./plugins/with-keep-rules",
+      "./plugins/with-build-number",
       [
         "expo-notifications",
         {
@@ -270,7 +275,9 @@
       "expo-background-task",
       "expo-audio",
       "expo-image",
-      "expo-mail-composer"
+      "expo-mail-composer",
+      "expo-status-bar",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,

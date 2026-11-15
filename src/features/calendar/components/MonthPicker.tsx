@@ -4,12 +4,14 @@ import { View } from 'react-native';
 
 import { SquareButton } from '@/components/ui/SquareButton';
 import { Text } from '@/components/ui/Text';
+import type { BalanceTone } from '@/features/accounts/domain/balance-tone';
 import { addMonths, monthTitle } from '@/features/calendar/domain/month';
 
 interface Props {
   month: Date;
   locale: string;
   subtitle?: string;
+  subtitleTone?: BalanceTone;
   onMonthChange: (month: Date) => void;
 }
 
@@ -17,6 +19,7 @@ export const MonthPicker = ({
   month,
   locale,
   subtitle,
+  subtitleTone,
   onMonthChange,
 }: Props) => {
   const { t } = useTranslation();
@@ -37,7 +40,7 @@ export const MonthPicker = ({
           {title}
         </Text>
         {subtitle ? (
-          <Text variant="caption" numberOfLines={1}>
+          <Text variant="caption" numberOfLines={1} tone={subtitleTone}>
             {subtitle}
           </Text>
         ) : null}

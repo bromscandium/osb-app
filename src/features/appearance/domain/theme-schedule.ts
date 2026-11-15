@@ -36,3 +36,19 @@ export const asClock = (minutes: number): string => {
 
   return held.toISOString();
 };
+
+export interface SchemeChoice {
+  mode: 'system' | 'light' | 'dark' | 'schedule';
+  system: string | null | undefined;
+  window: LightWindow;
+}
+
+export const schemeFor = (
+  { mode, system, window }: SchemeChoice,
+  at: Date,
+): 'light' | 'dark' => {
+  if (mode === 'schedule') return darkAt(at, window) ? 'dark' : 'light';
+  if (mode === 'system') return system === 'dark' ? 'dark' : 'light';
+
+  return mode;
+};

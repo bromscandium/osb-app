@@ -35,7 +35,7 @@ export const MicButton = ({
     const sliding = Animated.timing(room, {
       toValue: shown ? 1 : 0,
       duration: SLIDE,
-      easing: Easing.out(Easing.cubic),
+      easing: Easing.out(Easing.poly(3)),
       useNativeDriver: false,
     });
 
@@ -55,13 +55,13 @@ export const MicButton = ({
         Animated.timing(pulse, {
           toValue: 1,
           duration: BEAT,
-          easing: Easing.inOut(Easing.quad),
+          easing: Easing.inOut(Easing.poly(2)),
           useNativeDriver: true,
         }),
         Animated.timing(pulse, {
           toValue: 0,
           duration: BEAT,
-          easing: Easing.inOut(Easing.quad),
+          easing: Easing.inOut(Easing.poly(2)),
           useNativeDriver: true,
         }),
       ]),

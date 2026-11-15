@@ -78,6 +78,22 @@ const SheetBody = ({
   return (
     <OverlayBody>
       <Stack>
+        <PickerField
+          quiet
+          sections={accountSections}
+          label={t('reports.account')}
+          placeholder={t('reports.allAccounts')}
+          searchPlaceholder={t('common.search')}
+          options={[
+            { value: ALL_ACCOUNTS, label: t('reports.allAccounts') },
+            ...accountOptions,
+          ]}
+          value={accountId ?? ALL_ACCOUNTS}
+          onChange={(value) =>
+            onAccountChange(value === ALL_ACCOUNTS ? null : value)
+          }
+        />
+
         <Text variant="label" tone="muted">
           {t('reports.period')}
         </Text>
@@ -117,21 +133,6 @@ const SheetBody = ({
           </View>
         ) : null}
 
-        <PickerField
-          sections={accountSections}
-          label={t('reports.account')}
-          placeholder={t('reports.allAccounts')}
-          searchPlaceholder={t('common.search')}
-          options={[
-            { value: ALL_ACCOUNTS, label: t('reports.allAccounts') },
-            ...accountOptions,
-          ]}
-          value={accountId ?? ALL_ACCOUNTS}
-          onChange={(value) =>
-            onAccountChange(value === ALL_ACCOUNTS ? null : value)
-          }
-        />
-
         {showGrain ? (
           <Stack gap="inline">
             <Text variant="label" tone="muted">
@@ -146,8 +147,6 @@ const SheetBody = ({
                 label: t(GRAIN_LABELS[value]),
               }))}
             />
-
-            <Text variant="caption">{t('reports.grainHint')}</Text>
           </Stack>
         ) : null}
 

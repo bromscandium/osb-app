@@ -28,7 +28,6 @@
     "now": "Şimdi",
     "archive": "Arşivle",
     "notImplemented": "Henüz yapılmadı",
-    "selectAll": "Tümünü seç",
     "showAll": "Tümünü göster",
     "clear": "Temizle"
   },
@@ -111,6 +110,7 @@
     "splitPart": "{{index}}. parça",
     "splitRunning": "Yürüyen toplam",
     "splitRemaining": "Dağıtılacak {{amount}} kaldı",
+    "filterTransfersFrom": "Şuradan aktarıldı",
     "filterTransfers": "Şuraya aktarıldı",
     "time": "Saat",
     "tags": "Etiketler",
@@ -162,7 +162,7 @@
     "assistantButton": "İşlemde asistan düğmesi",
     "assistantVoiceFirst": "Hemen dinlemeye başla",
     "assistantAutoSave": "Asistanın değişikliklerini sormadan kaydet",
-    "bankDraftFirst": "Bağlı bankalardan — taslak olarak",
+    "bankDraftFirst": "Banka işlemlerini taslak olarak kaydet",
     "useAssistant": "Asistanı kullan",
     "deleteChosen_one": "{{count}} işlem silinsin mi?",
     "deleteChosen_other": "{{count}} işlem silinsin mi?",
@@ -230,12 +230,12 @@
     "title": "Bütçeler",
     "empty": "Henüz bütçe yok",
     "emptyHint": "Bir kategoriye sınır koyun, burada görünsün.",
-    "remaining": "{{amount}} kaldı",
-    "overspent": "{{amount}} aşım",
     "new": "Yeni bütçe",
     "edit": "Bütçeyi düzenle",
     "category": "Kategori",
     "amount": "Tutar",
+    "name": "Ad",
+    "limit": "Harcama limiti",
     "periods": {
       "weekly": "Haftalık",
       "monthly": "Aylık",
@@ -243,21 +243,23 @@
       "yearly": "Yıllık"
     },
     "errors": {
-      "category": "Bütçelenecek kategoriyi seçin.",
+      "name": "Bir ad girin.",
       "amount": "Tutar sıfırdan büyük olmalı."
     },
     "account": "Hesap",
     "allAccounts": "Tüm hesaplar",
+    "allCategories": "Tüm kategoriler",
     "daysLeft_one": "{{count}} gün kaldı",
     "daysLeft_other": "{{count}} gün kaldı",
     "overTitle": "Bütçe aşıldı",
     "nearTitle": "Bütçe bitmek üzere",
     "overBody": "{{name}}: harcama sınırı aştı",
     "nearBody": "{{name}}: onda birinden azı kaldı",
-    "runsBetween": "İki tarih arasında",
-    "runsBetweenHint": "Tekrarlamaz — yalnızca o aralıkta yaşar.",
+    "runsBetween": "Özel dönem",
     "startsOn": "Başlangıç",
-    "endsOn": "Bitiş"
+    "endsOn": "Bitiş",
+    "leftToSpend": "harcanabilir",
+    "overLimit": "limitin üzerinde"
   },
   "reports": {
     "title": "Raporlar",
@@ -294,7 +296,6 @@
     "account": "Hesap",
     "allAccounts": "Tüm hesaplar",
     "grain": "Şuna göre göster",
-    "grainHint": "Döneme göre seçildi. Değiştirilebilir.",
     "spanMonth": "Ay",
     "spanQuarter": "Çeyrek",
     "spanYear": "Yıl",
@@ -329,7 +330,6 @@
     "newParent": "Yeni üst kategori",
     "other": "Diğer",
     "otherHint": "Kategorisi olmayan her şey buraya düşer. Kaldırılamaz.",
-    "description": "Açıklama",
     "topLevel": "En üst düzey",
     "inside": "{{parent}} içinde",
     "levelHint": "{{level}}. düzey bir kategori ekler",
@@ -753,7 +753,6 @@
     "title": "Takvim",
     "empty": "Bu günde bir şey yok",
     "emptyHint": "Başka bir gün seçin ya da bir işlem ekleyin.",
-    "monthTotal": "Ay toplamı",
     "byTime": "Saate göre",
     "byCategory": "Kategoriye göre"
   },
@@ -778,7 +777,8 @@
       "manual": "El ile",
       "daily": "Günlük",
       "launch": "Açılışta"
-    }
+    },
+    "frequent": "En çok kullanılan"
   },
   "errors": {
     "migrationFailed": "Veritabanı taşıması başarısız oldu"
@@ -832,7 +832,7 @@
       "background": {
         "title": "Arka planda eşitleme",
         "summary": "Bağlı bankalar uygulama kapalıyken okunur.",
-        "body": "Bağlı bir banka uygulamayı açmanı beklemez. Bir arka plan işi onu kendi başına okur; işlem listesini aşağı çekmek de aynısını istediğin anda yapar.\n\n---\n\n## Ne zaman çalışır\n\nAndroid karar verir. Uygulama on beş dakikada birden sık uyandırılmamayı ister, sistem de anı oradan kendisi seçer; bu çok daha sonra olabilir. İş yalnızca yapacak bir şeyi varken kayıtlıdır: etkin bir bağlantı, otomatik bir kopya, kendini kaydeden tekrarlayan bir ödeme.\n\n## Bir çalışma ne yapar\n\n1. Her etkin bağlantıya son başarılı eşitlemeden bu yana ne olduğu sorulur; en fazla otuz bir gün geriye gidilir.\n2. Yeni satırlar, **Ayarlar › İşlemler › Gelen işlemler** içinde **Bağlı bankalardan — taslak olarak** kapatılmadıkça taslak olarak yazılır.\n3. Bankanın zaten gönderdiği bir satır kimliğinden tanınır ve iki kez yazılmaz.\n\nAz önce eklenen bir bağlantı o andan başlar; geçmişi getirmez.\n\n## Başarısız olduğunda\n\nReddeden, ulaşılamayan ya da ara isteyen bir banka atlanır, diğer bağlantılar devam eder. Ondan hiçbir şey yazılmaz ve son eşitlemesi olduğu yerde kalır; böylece sonraki çalışma aynı aralığı yeniden ister ve arada hiçbir şey kaybolmaz. Nedeni tanılama kaydına yazılır.\n\n> Aynı iş otomatik kopyaları alır, tekrarlayan ödemeleri kaydeder ve kurları yeniler. Bunların her biri kendi ayarıyla çalışır."
+        "body": "Bağlı bir banka uygulamayı açmanı beklemez. Bir arka plan işi onu kendi başına okur; işlem listesini aşağı çekmek de aynısını istediğin anda yapar.\n\n---\n\n## Ne zaman çalışır\n\nAndroid karar verir. Uygulama on beş dakikada birden sık uyandırılmamayı ister, sistem de anı oradan kendisi seçer; bu çok daha sonra olabilir. İş yalnızca yapacak bir şeyi varken kayıtlıdır: etkin bir bağlantı, otomatik bir kopya, kendini kaydeden tekrarlayan bir ödeme.\n\n## Bir çalışma ne yapar\n\n1. Her etkin bağlantıya son başarılı eşitlemeden bu yana ne olduğu sorulur; en fazla otuz bir gün geriye gidilir.\n2. Yeni satırlar, **Ayarlar › İşlemler › Gelen işlemler** içinde **Banka işlemlerini taslak olarak kaydet** kapatılmadıkça taslak olarak yazılır.\n3. Bankanın zaten gönderdiği bir satır kimliğinden tanınır ve iki kez yazılmaz.\n\nAz önce eklenen bir bağlantı o andan başlar; geçmişi getirmez.\n\n## Başarısız olduğunda\n\nReddeden, ulaşılamayan ya da ara isteyen bir banka atlanır, diğer bağlantılar devam eder. Ondan hiçbir şey yazılmaz ve son eşitlemesi olduğu yerde kalır; böylece sonraki çalışma aynı aralığı yeniden ister ve arada hiçbir şey kaybolmaz. Nedeni tanılama kaydına yazılır.\n\n> Aynı iş otomatik kopyaları alır, tekrarlayan ödemeleri kaydeder ve kurları yeniler. Bunların her biri kendi ayarıyla çalışır."
       },
       "becomes": {
         "title": "Bir bildirim neye dönüşür",
@@ -879,7 +879,7 @@
       "sources": {
         "title": "Bir kayıt nereden geldi",
         "summary": "Her işlem kendisini kimin yazdığını hatırlar.",
-        "body": "Elle yazılmış bir kayıtla bankanın yazdığı bir kayıt aynı güveni hak etmez, bu yüzden her biri kökenini taşır.\n\n---\n\n## Kökenler\n\n- **Elle** — sen yazdın.\n- **Ses** — widget'a ya da asistana söylendi.\n- **Asistan** — asistan önerdi, sen kabul ettin.\n- **Fiş** — bir fiş fotoğrafından okundu.\n- **Bildirim** — telefonuna gelen bir banka bildiriminden oluşturuldu.\n- **Banka eşitleme** — bağladığın bir bankadan çekildi.\n- **İçe aktarma** — başka bir uygulamadan getirildi.\n- **Zamanlama** — tekrarlayan bir kural tarafından oluşturuldu.\n\n## Nerede görünür\n\nBir işlemi aç, köken ayrıntılar listesinde durur. Bağlı bir bankadan çekilen bir kayıt bunun yerine o bağlantının adını ve geldiği anı gösterir. Köken sonradan hiç değişmez: bir banka kaydını düzenlemek ya da içine fiş taramak onu olduğu gibi bırakır.\n\n---\n\n> Bağlı bir bankadan gelen kayıt, **Ayarlar › İşlemler › Gelen işlemler** içinde **Bağlı bankalardan — taslak olarak** kapatılmadıkça taslak olarak gelir. Taslak kabul etmen, düzenlemen ya da atman içindir ve sen karar verene kadar raporların dışında kalır."
+        "body": "Elle yazılmış bir kayıtla bankanın yazdığı bir kayıt aynı güveni hak etmez, bu yüzden her biri kökenini taşır.\n\n---\n\n## Kökenler\n\n- **Elle** — sen yazdın.\n- **Ses** — widget'a ya da asistana söylendi.\n- **Asistan** — asistan önerdi, sen kabul ettin.\n- **Fiş** — bir fiş fotoğrafından okundu.\n- **Bildirim** — telefonuna gelen bir banka bildiriminden oluşturuldu.\n- **Banka eşitleme** — bağladığın bir bankadan çekildi.\n- **İçe aktarma** — başka bir uygulamadan getirildi.\n- **Zamanlama** — tekrarlayan bir kural tarafından oluşturuldu.\n\n## Nerede görünür\n\nBir işlemi aç, köken ayrıntılar listesinde durur. Bağlı bir bankadan çekilen bir kayıt bunun yerine o bağlantının adını ve geldiği anı gösterir. Köken sonradan hiç değişmez: bir banka kaydını düzenlemek ya da içine fiş taramak onu olduğu gibi bırakır.\n\n---\n\n> Bağlı bir bankadan gelen kayıt, **Ayarlar › İşlemler › Gelen işlemler** içinde **Banka işlemlerini taslak olarak kaydet** kapatılmadıkça taslak olarak gelir. Taslak kabul etmen, düzenlemen ya da atman içindir ve sen karar verene kadar raporların dışında kalır."
       }
     },
     "accounts": {
@@ -963,8 +963,8 @@
     "budgets": {
       "setting": {
         "title": "Sınır koymak",
-        "summary": "Bir kategori, bir tutar ve her şeyin ne sıklıkla yeniden başladığı.",
-        "body": "Bütçe tek bir kategoriye konan bir sınırdır. Bir tutar, o tutarın para birimi ve bir dönem taşır — haftalık, aylık, üç aylık ya da yıllık.\n\n---\n\n## Dönem ne demek\n\nDönem, başlangıcını seçtiğin bir süre değil, bir ritimdir. Aylık bütçe her ayın birinde, haftalık bütçe her haftanın başında yeniden başlar. Dönüşten önce harcanan, ait olduğu dönemle geride kalır.\n\n## Tam olarak tek kategori\n\nBir sınır yalnızca konduğu kategoriyi sayar, altındakileri değil. Yiyecek üzerindeki bir bütçe yalnızca doğrudan Yiyecek altına yazılanı tutar; Kahve altına yazılan kahve kendi bütçesini ister.\n\n## Bütçeyi tek hesaba bağlamak\n\nBütçe tek bir hesapla sınırlanabilir. Belirtilmezse, para nereden gelirse gelsin kategoriyi sayar.\n\n> Sınır bir ölçüdür, kural değil. Aşıldığında hiçbir şey engellenmez; rakam sadece döner ve sana söyler."
+        "summary": "Bir ad, bir tutar, bir kategori ve her şeyin ne sıklıkla yeniden başladığı.",
+        "body": "Bütçe, kendi adı olan bir sınırdır. Bir tutar, o tutarın para birimi, bir kategori ya da tümü ve bir dönem taşır — haftalık, aylık, üç aylık ya da yıllık.\n\n---\n\n## Dönem ne demek\n\nDönem, başlangıcını seçtiğin bir süre değil, bir ritimdir. Aylık bütçe her ayın birinde, haftalık bütçe her haftanın başında yeniden başlar. Dönüşten önce harcanan, ait olduğu dönemle geride kalır.\n\n## Özel dönem\n\nBütçeye bunun yerine bir başlangıç ve bir bitiş vermek için **Özel dönem** seçeneğini aç. Tekrarlanmaz; yalnızca bu iki tarih arasında yaşar.\n\n## Tek kategori ya da hepsi\n\nBir sınır yalnızca konduğu kategoriyi sayar, altındakileri değil. Yiyecek üzerindeki bir bütçe yalnızca doğrudan Yiyecek altına yazılanı tutar; Kahve altına yazılan kahve kendi bütçesini ister. **Tüm kategoriler** her gideri bir arada sayar.\n\n## Bütçeyi tek hesaba bağlamak\n\nBütçe tek bir hesapla sınırlanabilir. **Tüm hesaplar** seçili bırakılırsa, para nereden gelirse gelsin kategoriyi sayar.\n\n> Sınır bir ölçüdür, kural değil. Aşıldığında hiçbir şey engellenmez; rakam sadece döner ve sana söyler."
       },
       "counting": {
         "title": "Ona ne sayılır",
@@ -993,7 +993,7 @@
       "recurring": {
         "title": "Düzenli ödemeler",
         "summary": "Nelerin oluşturulduğu, ne zaman ve sizi neyin beklediği.",
-        "body": "Kira, abonelik, maaş — belirli bir takvime göre hareket eden para bir kez yazılabilir ve tekrarlanabilir.\n\n---\n\n## Yinelenen bir işlemin içerikleri\n\nEksiksiz bir işlem — tutar, hesap, kategori, alacaklı, not — ve seçtiğiniz bir tarihten itibaren günlük, haftalık, aylık veya yıllık bir düzen.\n\n## Ne zaman çalışır\n\nUygulama her açılışta kontrol eder ve kapalıyken arka plan görevi kontrol eder. Son kontrolden bu yana vadesi gelen her çalışma oluşturulur, böylece bir hafta boyunca kapalı kalmış bir telefon girişleri kaybetmek yerine arayı kapatır.\n\n## Hatırlatıcılar\n\nEl ile girdiğiniz her tekrarlayan ödemenin kendi hatırlatıcısı vardır: varsayılan olarak vadeden bir gün önce, saat 12:00’de. Düzenleyicisinde kaç gün önce ve saat kaçta olacağını seçebilir ya da hatırlatıcıyı kapatabilirsiniz. Otomatik kaydedilen bir ödemenin hatırlatıcıya ihtiyacı yoktur ve hatırlatıcı almaz.\n\n## Durdurma\n\nYinelenen bir işlem duraklatılabilir veya silinebilir ve bunların hiçbiri önceden oluşturduğu işlemlere dokunmaz. Artık onlar sıradan satırlardır.\n\n> Hiçbir şey tahmin edilmez. Yinelenen bir işlem, içine yazdığınız şeyi tam olarak vadesi geldiği tarihte oluşturur ve asla kendi başına bir tutarı ayarlamaz."
+        "body": "Kira, abonelik, maaş — belirli bir takvime göre hareket eden para bir kez yazılabilir ve tekrarlanabilir.\n\n---\n\n## Yinelenen bir işlemin içerikleri\n\nEksiksiz bir işlem — ad, tutar, para birimi, hesap, kategori — ve günlük, haftalık, aylık veya yıllık bir düzen.\n\n## Ne zaman çalışır\n\nUygulama her açılışta kontrol eder ve kapalıyken arka plan görevi kontrol eder. Son kontrolden bu yana vadesi gelen her çalışma oluşturulur, böylece bir hafta boyunca kapalı kalmış bir telefon girişleri kaybetmek yerine arayı kapatır.\n\n## Taslak mı, değil mi\n\n**Taslak olarak yaz**, her çalışmanın nasıl geleceğini belirler: onaylamanızı bekleyen bir taslak olarak ya da doğrudan onaylanmış olarak.\n\n## Hatırlatıcılar\n\nTaslak olarak yazılan her tekrarlayan ödemenin kendi hatırlatıcısı vardır: varsayılan olarak vadeden bir gün önce, saat 12:00’de. Düzenleyicisinde kaç gün önce ve saat kaçta olacağını seçebilir ya da hatırlatıcıyı kapatabilirsiniz. Onaylanmış olarak yazılan bir ödemenin hatırlatıcıya ihtiyacı yoktur ve hatırlatıcı almaz.\n\n## Durdurma\n\nYinelenen bir işlem silinebilir ve bu, önceden oluşturduğu işlemlere dokunmaz. Artık onlar sıradan satırlardır.\n\n> Hiçbir şey tahmin edilmez. Yinelenen bir işlem, içine yazdığınız şeyi tam olarak vadesi geldiği tarihte oluşturur ve asla kendi başına bir tutarı ayarlamaz."
       },
       "widget": {
         "title": "Widget ve besteci",
@@ -1025,7 +1025,7 @@
       "appearance": {
         "title": "Görünüm nasıl ayarlanır",
         "summary": "Tema, vurgu, doygunluk, yüzey ve okunur kalan renkler.",
-        "body": "Görünümle ilgili her şey **Görünüm** altında durur ve her değişiklik kontrollerin üstündeki önizlemede görünür.\n\n---\n\n## Tema\n\nAçık, koyu ya da telefon ne yapıyorsa o. Üçü de baştan sona çizilmiştir — koyu, açığın üstüne konmuş bir filtre değildir.\n\n## Vurgu rengi\n\nOn dört renk ya da çarktan kendi tonun. Vurgu rengi düğmeleri, işaretleri ve yüzeylerin tonunu belirler.\n\n## Doygunluk ve yüzey\n\n- **Doygunluk** — canlı, normal ya da sönük; renklerin ne kadar yüksek sesle konuştuğu.\n- **Yüzey** — tonlu olan vurgu rengini izler, tek renkli olan siyah ve griyi korur ve rengi yalnızca bir anlam taşıdığı yerde bırakır: tutarlarda ve kontrollerde.\n\n## Renk görme\n\nDöteranopi, protanopi, tritanopi ve akromatopsi; gelir, gider ve transfer renklerini birbirinden ayırt edilebilen bir takımla değiştirir. Akromatopsi yüzeylerden rengi tamamen kaldırır.\n\n## Yazı boyutu\n\nAndroid erişilebilirlik ayarlarındaki boyutu izler ya da burada ayrıca ayarlanır.\n\n## Tuttuğun ekranlar\n\nUygulama yalnızca **İşlemler** ile başlar. Tek ekran varken sekme şeridi yoktur ve ekranın adı düpedüz İşlemler'dir. **Sekmeler** altında takvim, bütçeler, raporlar ve tekrarlayan ödemeleri ekleyebilirsin — en çok beş ekran, sürükleyip koyduğun sırayla. İşlemler her zaman kalır. İki ya da daha fazla ekranla şerit belirir ve ekranın adı Panel olur.\n\n> Raporlar da burada düzenlenir: **Rapor panelleri**, şeritte hangilerinin ve hangi sırayla duracağına karar verir."
+        "body": "Görünümle ilgili her şey **Görünüm** altında durur ve her değişiklik kontrollerin üstündeki önizlemede görünür.\n\n---\n\n## Tema\n\nAçık, koyu ya da telefon ne yapıyorsa o. Üçü de baştan sona çizilmiştir — koyu, açığın üstüne konmuş bir filtre değildir.\n\n## Vurgu rengi\n\nOn dört renk ya da çarktan kendi tonun. Vurgu rengi düğmeleri, işaretleri ve yüzeylerin tonunu belirler.\n\n## Doygunluk ve yüzey\n\n- **Doygunluk** — canlı, normal ya da sönük; renklerin ne kadar yüksek sesle konuştuğu.\n- **Yüzey** — tonlu olan vurgu rengini izler, tek renkli olan siyah ve griyi korur ve rengi yalnızca bir anlam taşıdığı yerde bırakır: tutarlarda ve kontrollerde.\n\n## Renk görme\n\nDöteranopi, protanopi, tritanopi ve akromatopsi, renkleri ayırt edilebilir kalsın diye tüm ekranı yeniden renklendirir. Akromatopsi onu griye çevirir.\n\n## Yazı boyutu\n\nAndroid erişilebilirlik ayarlarındaki boyutu izler ya da burada ayrıca ayarlanır.\n\n## Tuttuğun ekranlar\n\nUygulama yalnızca **İşlemler** ile başlar. Tek ekran varken sekme şeridi yoktur ve ekranın adı düpedüz İşlemler'dir. **Sekmeler** altında takvim, bütçeler, raporlar ve tekrarlayan ödemeleri ekleyebilirsin — en çok beş ekran, sürükleyip koyduğun sırayla. İşlemler her zaman kalır. İki ya da daha fazla ekranla şerit belirir ve ekranın adı Panel olur.\n\n> Raporlar da burada düzenlenir: **Rapor panelleri**, şeritte hangilerinin ve hangi sırayla duracağına karar verir."
       },
       "sheets": {
         "title": "Sayfalar ve onaylar",
@@ -1066,14 +1066,12 @@
     "edit": "Programı düzenle",
     "empty": "Henüz yinelenen bir şey yok",
     "emptyHint": "Bir program, vadesi geldiği gün işlemi sizin yerinize yazar.",
-    "untitled": "Yinelenen ödeme",
-    "interval": "Her",
-    "autoPost": "Kendiliğinden kaydet",
-    "autoPostHint": "İşlemi vade gününde sormadan yaz.",
+    "untitled": "İşlem",
+    "name": "Ad",
+    "asDraft": "Taslak olarak yaz",
     "reminder": "Hatırlatıcı",
-    "skip": "Sonrakini atla",
-    "runNow": "Vadesi gelenleri çalıştır",
     "finished": "Bitti",
+    "next": "Sonraki: {{date}}",
     "frequencies": {
       "daily": "Günlük",
       "weekly": "Haftalık",
@@ -1081,6 +1079,7 @@
       "yearly": "Yıllık"
     },
     "errors": {
+      "name": "Bir ad girin.",
       "account": "Ödemenin yapıldığı hesabı seçin.",
       "amount": "Tutar sıfırdan büyük olmalı."
     },
@@ -1158,12 +1157,11 @@
     "custom": "Özel",
     "clearAll": "Tüm bildirimleri temizle",
     "cleared": "Bildirimler temizlendi",
-    "autoDraft": "Bildirimlerden — taslakları kendisi oluştur",
+    "autoDraft": "Bildirimlerden taslak oluştur",
     "autoDraftHint": "Bağlı bir uygulamanın bildirimi taslak işleme dönüşür."
   },
   "cashFlow": {
     "title": "Nakit akışı",
-    "thisMonth": "Bu ay",
     "incoming": "Giren",
     "outgoing": "Çıkan",
     "net": "Net"

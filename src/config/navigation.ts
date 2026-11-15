@@ -1,7 +1,7 @@
 import type {
   StackCardInterpolatedStyle,
   StackCardInterpolationProps,
-} from 'expo-router/build/react-navigation/stack';
+} from 'expo-router/js-stack';
 
 export const SCREEN_ANIMATION_MS = 180;
 

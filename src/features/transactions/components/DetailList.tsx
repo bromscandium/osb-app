@@ -14,7 +14,30 @@ interface Props {
 const tintStyle = (tint: string | undefined) =>
   tint ? { color: tint } : undefined;
 
+const PAINT_JOIN = /( → | \/ )/;
+
 const DetailValue = ({ row, muted }: { row: DetailRow; muted: string }) => {
+  if (row.paint) {
+    const paint = row.paint;
+
+    return (
+      <Text className="flex-1 text-right">
+        {row.value.split(PAINT_JOIN).map((piece, at) => (
+          <Text
+            key={piece + String(at)}
+            style={
+              at % 2 === 1
+                ? { color: muted }
+                : tintStyle(paint[at / 2] ?? undefined)
+            }
+          >
+            {piece}
+          </Text>
+        ))}
+      </Text>
+    );
+  }
+
   if (row.chips) {
     return (
       <Text className="flex-1 text-right">

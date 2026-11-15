@@ -42,9 +42,15 @@ export interface DateRange {
 export type ProviderFailure =
   'credentials' | 'network' | 'rateLimited' | 'unsupported' | 'malformed';
 
+export interface PartialStatement {
+  rows: ExternalTx[];
+  remaining: DateRange;
+}
+
 export interface ProviderError {
   kind: ProviderFailure;
   detail?: string;
+  partial?: PartialStatement;
 }
 
 export type ProviderResult<T> =

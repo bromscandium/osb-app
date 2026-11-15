@@ -28,7 +28,6 @@
     "now": "Sekarang",
     "archive": "Arsipkan",
     "notImplemented": "Belum dibuat",
-    "selectAll": "Pilih semua",
     "showAll": "Tampilkan semua",
     "clear": "Hapus"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Bagian {{index}}",
     "splitRunning": "Total berjalan",
     "splitRemaining": "Sisa {{amount}} belum dibagikan",
+    "filterTransfersFrom": "Ditransfer dari",
     "filterTransfers": "Ditransfer ke",
     "time": "Waktu",
     "tags": "Tag",
@@ -162,7 +162,7 @@
     "assistantButton": "Tombol asisten di transaksi",
     "assistantVoiceFirst": "Langsung mendengarkan",
     "assistantAutoSave": "Simpan perubahan asisten tanpa konfirmasi",
-    "bankDraftFirst": "Dari bank terhubung — sebagai draf",
+    "bankDraftFirst": "Simpan transaksi bank sebagai draf",
     "useAssistant": "Gunakan asisten",
     "deleteChosen_other": "Hapus {{count}} transaksi?",
     "splitParts_other": "{{count}} bagian",
@@ -228,12 +228,12 @@
     "title": "Anggaran",
     "empty": "Belum ada anggaran",
     "emptyHint": "Beri batas pada sebuah kategori agar muncul di sini.",
-    "remaining": "Sisa {{amount}}",
-    "overspent": "Lebih {{amount}}",
     "new": "Anggaran baru",
     "edit": "Ubah anggaran",
     "category": "Kategori",
     "amount": "Jumlah",
+    "name": "Nama",
+    "limit": "Batas pengeluaran",
     "periods": {
       "weekly": "Mingguan",
       "monthly": "Bulanan",
@@ -241,20 +241,22 @@
       "yearly": "Tahunan"
     },
     "errors": {
-      "category": "Pilih kategori untuk dianggarkan.",
+      "name": "Masukkan nama.",
       "amount": "Jumlahnya harus di atas nol."
     },
     "account": "Akun",
     "allAccounts": "Semua akun",
+    "allCategories": "Semua kategori",
     "daysLeft_other": "Sisa {{count}} hari",
     "overTitle": "Anggaran terlampaui",
     "nearTitle": "Anggaran hampir habis",
     "overBody": "{{name}}: pengeluaran melewati batas",
     "nearBody": "{{name}}: tersisa kurang dari sepersepuluh",
-    "runsBetween": "Di antara dua tanggal",
-    "runsBetweenHint": "Tidak berulang — hanya berlaku untuk rentang itu.",
+    "runsBetween": "Periode khusus",
     "startsOn": "Dari",
-    "endsOn": "Sampai"
+    "endsOn": "Sampai",
+    "leftToSpend": "sisa anggaran",
+    "overLimit": "melebihi batas"
   },
   "reports": {
     "title": "Laporan",
@@ -291,7 +293,6 @@
     "account": "Akun",
     "allAccounts": "Semua akun",
     "grain": "Tampilkan per",
-    "grainHint": "Dipilih sesuai periode. Bisa diubah.",
     "spanMonth": "Bulan",
     "spanQuarter": "Kuartal",
     "spanYear": "Tahun",
@@ -325,7 +326,6 @@
     "newParent": "Kategori induk baru",
     "other": "Lainnya",
     "otherHint": "Segala yang tak berkategori jatuh ke sini. Tidak bisa dihapus.",
-    "description": "Keterangan",
     "topLevel": "Tingkat teratas",
     "inside": "Di {{parent}}",
     "levelHint": "Menambahkan kategori tingkat {{level}}",
@@ -743,7 +743,6 @@
     "title": "Kalender",
     "empty": "Tidak ada apa-apa pada hari ini",
     "emptyHint": "Pilih hari lain, atau tambahkan transaksi.",
-    "monthTotal": "Total bulan",
     "byTime": "Menurut waktu",
     "byCategory": "Menurut kategori"
   },
@@ -768,7 +767,8 @@
       "manual": "Manual",
       "daily": "Harian",
       "launch": "Saat dibuka"
-    }
+    },
+    "frequent": "Paling sering"
   },
   "errors": {
     "migrationFailed": "Migrasi basis data gagal"
@@ -822,7 +822,7 @@
       "background": {
         "title": "Sinkronisasi di latar belakang",
         "summary": "Bank yang terhubung dibaca saat aplikasi tertutup.",
-        "body": "Bank yang terhubung tidak menunggu kamu membuka aplikasi. Sebuah tugas latar belakang membacanya sendiri, dan menarik daftar transaksi ke bawah melakukan hal yang sama kapan pun kamu mau.\n\n---\n\n## Kapan berjalan\n\nAndroid yang memutuskan. Aplikasi meminta dibangunkan paling sering setiap lima belas menit, lalu sistem memilih saatnya sendiri, yang bisa jauh lebih lambat. Tugas ini hanya terdaftar selama ada yang dikerjakan: koneksi yang aktif, salinan otomatis, pembayaran berulang yang mencatat dirinya sendiri.\n\n## Apa yang dilakukan satu putaran\n\n1. Setiap koneksi aktif ditanya apa yang terjadi sejak sinkronisasi berhasil terakhirnya, paling jauh tiga puluh satu hari ke belakang.\n2. Baris baru ditulis sebagai draf, kecuali **Dari bank terhubung — sebagai draf** dimatikan di **Pengaturan › Transaksi › Transaksi masuk**.\n3. Baris yang sudah pernah dikirim bank dikenali dari pengenalnya dan tidak ditulis dua kali.\n\nKoneksi yang baru ditambahkan mulai dari saat itu; ia tidak membawa masa lalu.\n\n## Saat gagal\n\nBank yang menolak, tidak terjangkau, atau meminta jeda dilewati, dan koneksi lain tetap berjalan. Tidak ada yang ditulis darinya, dan sinkronisasi terakhirnya tetap di tempatnya, jadi putaran berikutnya meminta rentang yang sama lagi dan tidak ada yang hilang di antaranya. Alasannya masuk ke log diagnostik.\n\n> Tugas yang sama membuat salinan otomatis, mencatat pembayaran berulang, dan memperbarui kurs. Masing-masing berjalan menurut pengaturannya sendiri."
+        "body": "Bank yang terhubung tidak menunggu kamu membuka aplikasi. Sebuah tugas latar belakang membacanya sendiri, dan menarik daftar transaksi ke bawah melakukan hal yang sama kapan pun kamu mau.\n\n---\n\n## Kapan berjalan\n\nAndroid yang memutuskan. Aplikasi meminta dibangunkan paling sering setiap lima belas menit, lalu sistem memilih saatnya sendiri, yang bisa jauh lebih lambat. Tugas ini hanya terdaftar selama ada yang dikerjakan: koneksi yang aktif, salinan otomatis, pembayaran berulang yang mencatat dirinya sendiri.\n\n## Apa yang dilakukan satu putaran\n\n1. Setiap koneksi aktif ditanya apa yang terjadi sejak sinkronisasi berhasil terakhirnya, paling jauh tiga puluh satu hari ke belakang.\n2. Baris baru ditulis sebagai draf, kecuali **Simpan transaksi bank sebagai draf** dimatikan di **Pengaturan › Transaksi › Transaksi masuk**.\n3. Baris yang sudah pernah dikirim bank dikenali dari pengenalnya dan tidak ditulis dua kali.\n\nKoneksi yang baru ditambahkan mulai dari saat itu; ia tidak membawa masa lalu.\n\n## Saat gagal\n\nBank yang menolak, tidak terjangkau, atau meminta jeda dilewati, dan koneksi lain tetap berjalan. Tidak ada yang ditulis darinya, dan sinkronisasi terakhirnya tetap di tempatnya, jadi putaran berikutnya meminta rentang yang sama lagi dan tidak ada yang hilang di antaranya. Alasannya masuk ke log diagnostik.\n\n> Tugas yang sama membuat salinan otomatis, mencatat pembayaran berulang, dan memperbarui kurs. Masing-masing berjalan menurut pengaturannya sendiri."
       },
       "becomes": {
         "title": "Apa wujud sebuah notifikasi",
@@ -869,7 +869,7 @@
       "sources": {
         "title": "Dari mana catatan datang",
         "summary": "Tiap transaksi mengingat siapa yang menulisnya.",
-        "body": "Catatan yang dibuat dengan tangan dan catatan yang dibuat bank tidak layak dipercaya dengan kadar yang sama, jadi masing-masing membawa asalnya.\n\n---\n\n## Asal-asalnya\n\n- **Manual** — kamu mengetiknya.\n- **Suara** — didiktekan ke widget atau asisten.\n- **Asisten** — asisten mengusulkannya dan kamu menerimanya.\n- **Struk** — dibaca dari foto struk.\n- **Notifikasi** — dibuat dari notifikasi bank yang diterima ponselmu.\n- **Sinkronisasi bank** — ditarik dari bank yang kamu hubungkan.\n- **Impor** — dibawa dari aplikasi lain.\n- **Jadwal** — dibuat oleh aturan berulang.\n\n## Di mana terlihat\n\nBuka transaksi dan asalnya ada di daftar detail. Catatan yang ditarik dari bank terhubung menampilkan nama koneksi itu sebagai gantinya, beserta saat ia tiba. Asalnya tidak pernah berubah sesudahnya: mengedit catatan bank, atau memindai struk ke dalamnya, membiarkannya seperti semula.\n\n---\n\n> Catatan dari bank terhubung tiba sebagai draf kecuali **Dari bank terhubung — sebagai draf** dimatikan di **Pengaturan › Transaksi › Transaksi masuk**. Draf milikmu untuk diterima, diedit, atau dibuang, dan tetap di luar laporan sampai kamu melakukannya."
+        "body": "Catatan yang dibuat dengan tangan dan catatan yang dibuat bank tidak layak dipercaya dengan kadar yang sama, jadi masing-masing membawa asalnya.\n\n---\n\n## Asal-asalnya\n\n- **Manual** — kamu mengetiknya.\n- **Suara** — didiktekan ke widget atau asisten.\n- **Asisten** — asisten mengusulkannya dan kamu menerimanya.\n- **Struk** — dibaca dari foto struk.\n- **Notifikasi** — dibuat dari notifikasi bank yang diterima ponselmu.\n- **Sinkronisasi bank** — ditarik dari bank yang kamu hubungkan.\n- **Impor** — dibawa dari aplikasi lain.\n- **Jadwal** — dibuat oleh aturan berulang.\n\n## Di mana terlihat\n\nBuka transaksi dan asalnya ada di daftar detail. Catatan yang ditarik dari bank terhubung menampilkan nama koneksi itu sebagai gantinya, beserta saat ia tiba. Asalnya tidak pernah berubah sesudahnya: mengedit catatan bank, atau memindai struk ke dalamnya, membiarkannya seperti semula.\n\n---\n\n> Catatan dari bank terhubung tiba sebagai draf kecuali **Simpan transaksi bank sebagai draf** dimatikan di **Pengaturan › Transaksi › Transaksi masuk**. Draf milikmu untuk diterima, diedit, atau dibuang, dan tetap di luar laporan sampai kamu melakukannya."
       }
     },
     "accounts": {
@@ -953,8 +953,8 @@
     "budgets": {
       "setting": {
         "title": "Menetapkan batas",
-        "summary": "Sebuah kategori, sebuah jumlah, dan seberapa sering semuanya dimulai lagi.",
-        "body": "Anggaran adalah batas untuk satu kategori. Ia membawa jumlah, mata uang jumlah itu, dan periode — mingguan, bulanan, triwulanan, atau tahunan.\n\n---\n\n## Arti periode\n\nPeriode bukan rentang waktu yang awalnya kamu pilih; ia adalah irama. Anggaran bulanan mulai lagi setiap tanggal satu, yang mingguan di awal setiap minggu. Apa pun yang dibelanjakan sebelum pergantian tetap tinggal bersama periodenya.\n\n## Tepat satu kategori\n\nBatas menghitung kategori tempat ia dipasang, dan tidak ada yang di bawahnya. Anggaran untuk Makanan hanya menampung yang ditulis langsung di Makanan; kopi yang ditulis di Kopi butuh anggarannya sendiri.\n\n## Mengikat anggaran ke satu akun\n\nAnggaran bisa dibatasi ke satu akun. Bila tidak diatur, ia menghitung kategori itu dari mana pun uangnya berasal.\n\n> Batas adalah ukuran, bukan aturan. Tidak ada yang diblokir saat dilewati; angkanya hanya berubah dan memberi tahu kamu."
+        "summary": "Sebuah nama, sebuah jumlah, sebuah kategori, dan seberapa sering semuanya dimulai lagi.",
+        "body": "Anggaran adalah batas dengan namanya sendiri. Ia membawa jumlah, mata uang jumlah itu, satu kategori atau semuanya, dan periode — mingguan, bulanan, triwulanan, atau tahunan.\n\n---\n\n## Arti periode\n\nPeriode bukan rentang waktu yang awalnya kamu pilih; ia adalah irama. Anggaran bulanan mulai lagi setiap tanggal satu, yang mingguan di awal setiap minggu. Apa pun yang dibelanjakan sebelum pergantian tetap tinggal bersama periodenya.\n\n## Periode khusus\n\nNyalakan **Periode khusus** untuk memberi anggaran tanggal mulai dan tanggal akhir. Ia tidak berulang; ia hanya berlaku di antara dua tanggal itu.\n\n## Satu kategori, atau semuanya\n\nBatas menghitung kategori tempat ia dipasang, dan tidak ada yang di bawahnya. Anggaran untuk Makanan hanya menampung yang ditulis langsung di Makanan; kopi yang ditulis di Kopi butuh anggarannya sendiri. **Semua kategori** menghitung setiap pengeluaran sekaligus.\n\n## Mengikat anggaran ke satu akun\n\nAnggaran bisa dibatasi ke satu akun. Bila dibiarkan pada **Semua akun**, ia menghitung kategori itu dari mana pun uangnya berasal.\n\n> Batas adalah ukuran, bukan aturan. Tidak ada yang diblokir saat dilewati; angkanya hanya berubah dan memberi tahu kamu."
       },
       "counting": {
         "title": "Apa yang mengurangi anggaran",
@@ -983,7 +983,7 @@
       "recurring": {
         "title": "Pembayaran berulang",
         "summary": "Apa yang dibuat, kapan, dan apa yang menunggu Anda.",
-        "body": "Sewa, langganan, gaji — uang yang berpindah sesuai jadwal dapat ditulis sekali dan berulang.\n\n---\n\n## Apa yang terkandung dalam pengulangan\n\nTransaksi secara lengkap — jumlah, akun, kategori, penerima pembayaran, catatan — dan jadwal: harian, mingguan, bulanan, atau tahunan, dari tanggal yang Anda pilih.\n\n## Kapan itu berjalan\n\nAplikasi memeriksanya pada setiap awal, dan tugas latar belakang memeriksanya saat aplikasi ditutup. Setiap eksekusi yang sudah jatuh tempo sejak pemeriksaan terakhir akan dibuat, sehingga ponsel yang mati selama seminggu akan mengejar ketertinggalan alih-alih kehilangan entri tersebut.\n\n## Pengingat\n\nSetiap pembayaran berulang yang Anda catat manual punya pengingat sendiri: secara default sehari sebelum jatuh tempo, pukul 12:00. Di editornya Anda bisa memilih berapa hari sebelumnya dan jam berapa, atau mematikan pengingat. Pembayaran yang tercatat otomatis tidak memerlukan pengingat dan tidak mendapatkannya.\n\n## Menghentikannya\n\nPengulangan dapat dijeda atau dihapus, dan keduanya tidak menyentuh transaksi yang sudah dibuatnya. Semuanya kini menjadi baris biasa.\n\n> Tidak ada yang ditebak. Pengulangan membuat persis seperti yang Anda tulis di dalamnya, pada tanggal jatuh temponya, dan tidak pernah menyesuaikan jumlah dengan sendirinya."
+        "body": "Sewa, langganan, gaji — uang yang berpindah sesuai jadwal dapat ditulis sekali dan berulang.\n\n---\n\n## Apa yang terkandung dalam pengulangan\n\nTransaksi secara lengkap — nama, jumlah, mata uang, akun, kategori — dan jadwal: harian, mingguan, bulanan, atau tahunan.\n\n## Kapan itu berjalan\n\nAplikasi memeriksanya pada setiap awal, dan tugas latar belakang memeriksanya saat aplikasi ditutup. Setiap eksekusi yang sudah jatuh tempo sejak pemeriksaan terakhir akan dibuat, sehingga ponsel yang mati selama seminggu akan mengejar ketertinggalan alih-alih kehilangan entri tersebut.\n\n## Draf atau bukan\n\n**Tulis sebagai draf** menentukan bagaimana setiap jalannya tiba: sebagai draf yang menunggu Anda menerimanya, atau langsung diterima.\n\n## Pengingat\n\nSetiap pembayaran berulang yang ditulis sebagai draf punya pengingat sendiri: secara default sehari sebelum jatuh tempo, pukul 12:00. Di editornya Anda bisa memilih berapa hari sebelumnya dan jam berapa, atau mematikan pengingat. Pembayaran yang ditulis sebagai diterima tidak memerlukan pengingat dan tidak mendapatkannya.\n\n## Menghentikannya\n\nPengulangan dapat dihapus, dan itu tidak menyentuh transaksi yang sudah dibuatnya. Semuanya kini menjadi baris biasa.\n\n> Tidak ada yang ditebak. Pengulangan membuat persis seperti yang Anda tulis di dalamnya, pada tanggal jatuh temponya, dan tidak pernah menyesuaikan jumlah dengan sendirinya."
       },
       "widget": {
         "title": "Widget dan komposer",
@@ -1015,7 +1015,7 @@
       "appearance": {
         "title": "Cara mengatur tampilan",
         "summary": "Tema, aksen, kejenuhan, permukaan, dan warna yang tetap terbaca.",
-        "body": "Semua soal tampilan ada di **Tampilan**, dan setiap perubahan terlihat pada pratinjau di atas kontrolnya.\n\n---\n\n## Tema\n\nTerang, gelap, atau mengikuti ponsel. Ketiganya digambar utuh — gelap bukan filter di atas terang.\n\n## Warna aksen\n\nEmpat belas warna, atau rona pilihanmu sendiri dari roda. Aksen menentukan tombol, tanda, dan rona permukaan.\n\n## Saturasi dan permukaan\n\n- **Saturasi** — cerah, normal, atau redup, untuk seberapa mencolok warnanya.\n- **Permukaan** — berona mengikuti rona aksen, monokrom mempertahankan hitam dan abu-abu dan menyisakan warna hanya di tempat yang bermakna: jumlah dan kontrol.\n\n## Penglihatan warna\n\nDeuteranopia, protanopia, tritanopia, dan akromatopsia masing-masing mengganti warna pemasukan, pengeluaran, dan transfer dengan set yang tetap bisa dibedakan. Akromatopsia menghapus warna dari permukaan sepenuhnya.\n\n## Ukuran teks\n\nMengikuti ukuran di pengaturan aksesibilitas Android, atau diatur di sini secara terpisah.\n\n## Layar yang kamu simpan\n\nAplikasi dimulai dengan **Transaksi** saja. Dengan satu layar tidak ada deretan tab, dan layarnya cukup bernama Transaksi. Di **Tab** kamu bisa menambahkan kalender, anggaran, laporan, dan pembayaran berulang — hingga lima layar, dalam urutan yang kamu seret. Transaksi selalu tetap ada. Dengan dua layar atau lebih, deretan tab muncul dan layarnya bernama Dasbor.\n\n> Laporan juga diatur di sini: **Panel laporan** menentukan laporan mana yang ada di rel, dan dalam urutan apa."
+        "body": "Semua soal tampilan ada di **Tampilan**, dan setiap perubahan terlihat pada pratinjau di atas kontrolnya.\n\n---\n\n## Tema\n\nTerang, gelap, atau mengikuti ponsel. Ketiganya digambar utuh — gelap bukan filter di atas terang.\n\n## Warna aksen\n\nEmpat belas warna, atau rona pilihanmu sendiri dari roda. Aksen menentukan tombol, tanda, dan rona permukaan.\n\n## Saturasi dan permukaan\n\n- **Saturasi** — cerah, normal, atau redup, untuk seberapa mencolok warnanya.\n- **Permukaan** — berona mengikuti rona aksen, monokrom mempertahankan hitam dan abu-abu dan menyisakan warna hanya di tempat yang bermakna: jumlah dan kontrol.\n\n## Penglihatan warna\n\nDeuteranopia, protanopia, tritanopia, dan akromatopsia masing-masing mewarnai ulang seluruh layar agar warnanya tetap bisa dibedakan. Akromatopsia membuatnya abu-abu.\n\n## Ukuran teks\n\nMengikuti ukuran di pengaturan aksesibilitas Android, atau diatur di sini secara terpisah.\n\n## Layar yang kamu simpan\n\nAplikasi dimulai dengan **Transaksi** saja. Dengan satu layar tidak ada deretan tab, dan layarnya cukup bernama Transaksi. Di **Tab** kamu bisa menambahkan kalender, anggaran, laporan, dan pembayaran berulang — hingga lima layar, dalam urutan yang kamu seret. Transaksi selalu tetap ada. Dengan dua layar atau lebih, deretan tab muncul dan layarnya bernama Dasbor.\n\n> Laporan juga diatur di sini: **Panel laporan** menentukan laporan mana yang ada di rel, dan dalam urutan apa."
       },
       "sheets": {
         "title": "Lembar dan konfirmasi",
@@ -1055,14 +1055,12 @@
     "edit": "Ubah jadwal",
     "empty": "Belum ada yang berulang",
     "emptyHint": "Sebuah jadwal menuliskan transaksinya untuk Anda pada hari jatuh temponya.",
-    "untitled": "Pembayaran berulang",
-    "interval": "Setiap",
-    "autoPost": "Catat otomatis",
-    "autoPostHint": "Tuliskan transaksinya pada hari jatuh tempo tanpa bertanya.",
+    "untitled": "Transaksi",
+    "name": "Nama",
+    "asDraft": "Tulis sebagai draf",
     "reminder": "Pengingat",
-    "skip": "Lewati yang berikutnya",
-    "runNow": "Jalankan yang jatuh tempo",
     "finished": "Selesai",
+    "next": "Berikutnya: {{date}}",
     "frequencies": {
       "daily": "Harian",
       "weekly": "Mingguan",
@@ -1070,6 +1068,7 @@
       "yearly": "Tahunan"
     },
     "errors": {
+      "name": "Masukkan nama.",
       "account": "Pilih akun tempat pembayarannya diambil.",
       "amount": "Jumlahnya harus di atas nol."
     },
@@ -1145,12 +1144,11 @@
     "custom": "Kustom",
     "clearAll": "Hapus semua notifikasi",
     "cleared": "Notifikasi dihapus",
-    "autoDraft": "Dari notifikasi — buat draf otomatis",
+    "autoDraft": "Buat draf dari notifikasi",
     "autoDraftHint": "Notifikasi dari aplikasi tertaut menjadi draf transaksi."
   },
   "cashFlow": {
     "title": "Arus kas",
-    "thisMonth": "Bulan ini",
     "incoming": "Masuk",
     "outgoing": "Keluar",
     "net": "Bersih"

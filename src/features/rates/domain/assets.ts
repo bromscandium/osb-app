@@ -52,3 +52,13 @@ export const fetchCryptoRates = async (
 
   return rates;
 };
+
+const CRYPTO_CODES = new Set(TRACKED_CRYPTO.map((asset) => asset.code));
+const METAL_CODES = new Set(METALS.map((metal) => metal.code));
+
+export const kindOf = (code: string): AssetKind => {
+  if (CRYPTO_CODES.has(code)) return 'crypto';
+  if (METAL_CODES.has(code)) return 'metal';
+
+  return 'fiat';
+};

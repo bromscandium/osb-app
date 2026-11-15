@@ -23,7 +23,14 @@ class OsbBuildModule : Module() {
         }
       }.getOrDefault(emptyList())
 
+      val version = runCatching {
+        appContext.reactContext?.packageManager
+          ?.getPackageInfo(info.packageName, 0)
+          ?.versionName
+      }.getOrNull()
+
       mapOf(
+        "version" to version,
         "debuggable" to ((info.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0),
         "abis" to abis,
         "split" to (info.splitSourceDirs?.isNotEmpty() == true),

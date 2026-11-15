@@ -28,7 +28,6 @@
     "now": "Acum",
     "archive": "Arhivează",
     "notImplemented": "Încă nefăcut",
-    "selectAll": "Selectează tot",
     "showAll": "Arată tot",
     "clear": "Șterge"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Partea {{index}}",
     "splitRunning": "Total curent",
     "splitRemaining": "Mai sunt {{amount}} de repartizat",
+    "filterTransfersFrom": "Transferat din",
     "filterTransfers": "Transferat către",
     "time": "Oră",
     "tags": "Etichete",
@@ -162,7 +162,7 @@
     "assistantButton": "Buton de asistent la tranzacție",
     "assistantVoiceFirst": "Începe să asculte imediat",
     "assistantAutoSave": "Salvează modificările asistentului fără confirmare",
-    "bankDraftFirst": "De la băncile conectate — ca ciorne",
+    "bankDraftFirst": "Salvează tranzacțiile bancare ca ciorne",
     "useAssistant": "Folosește asistentul",
     "deleteChosen_one": "Ștergi {{count}} tranzacție?",
     "deleteChosen_few": "Ștergi {{count}} tranzacții?",
@@ -232,12 +232,12 @@
     "title": "Bugete",
     "empty": "Încă nu există bugete",
     "emptyHint": "Pune o limită pe o categorie ca să o vezi aici.",
-    "remaining": "Au rămas {{amount}}",
-    "overspent": "{{amount}} peste",
     "new": "Buget nou",
     "edit": "Editează bugetul",
     "category": "Categorie",
     "amount": "Sumă",
+    "name": "Nume",
+    "limit": "Limită de cheltuieli",
     "periods": {
       "weekly": "Săptămânal",
       "monthly": "Lunar",
@@ -245,11 +245,12 @@
       "yearly": "Anual"
     },
     "errors": {
-      "category": "Alege o categorie de bugetat.",
+      "name": "Introdu un nume.",
       "amount": "Suma trebuie să fie peste zero."
     },
     "account": "Cont",
     "allAccounts": "Toate conturile",
+    "allCategories": "Toate categoriile",
     "daysLeft_one": "A mai rămas {{count}} zi",
     "daysLeft_few": "Au mai rămas {{count}} zile",
     "daysLeft_other": "Au mai rămas {{count}} de zile",
@@ -257,10 +258,11 @@
     "nearTitle": "Bugetul aproape epuizat",
     "overBody": "{{name}}: cheltuielile au depășit limita",
     "nearBody": "{{name}}: a rămas mai puțin de o zecime",
-    "runsBetween": "Între două date",
-    "runsBetweenHint": "Nu se repetă — trăiește doar acel interval.",
+    "runsBetween": "Perioadă personalizată",
     "startsOn": "De la",
-    "endsOn": "Până la"
+    "endsOn": "Până la",
+    "leftToSpend": "rămas de cheltuit",
+    "overLimit": "peste limită"
   },
   "reports": {
     "title": "Rapoarte",
@@ -297,7 +299,6 @@
     "account": "Cont",
     "allAccounts": "Toate conturile",
     "grain": "Afișează pe",
-    "grainHint": "Ales după perioadă. Se poate schimba.",
     "spanMonth": "Lună",
     "spanQuarter": "Trimestru",
     "spanYear": "An",
@@ -333,7 +334,6 @@
     "newParent": "Categorie superioară nouă",
     "other": "Altele",
     "otherHint": "Aici ajunge tot ce nu are categorie. Nu poate fi ștearsă.",
-    "description": "Descriere",
     "topLevel": "Primul nivel",
     "inside": "În {{parent}}",
     "levelHint": "Adaugă o categorie de nivel {{level}}",
@@ -763,7 +763,6 @@
     "title": "Calendar",
     "empty": "Nimic în această zi",
     "emptyHint": "Alege altă zi sau adaugă o tranzacție.",
-    "monthTotal": "Totalul lunii",
     "byTime": "După oră",
     "byCategory": "După categorie"
   },
@@ -788,7 +787,8 @@
       "manual": "Manual",
       "daily": "Zilnic",
       "launch": "La deschidere"
-    }
+    },
+    "frequent": "Cele mai folosite"
   },
   "errors": {
     "migrationFailed": "Migrarea bazei de date a eșuat"
@@ -842,7 +842,7 @@
       "background": {
         "title": "Sincronizarea în fundal",
         "summary": "Băncile conectate sunt citite cât timp aplicația e închisă.",
-        "body": "O bancă conectată nu așteaptă să deschizi aplicația. O sarcină în fundal o citește singură, iar tragerea în jos a listei de tranzacții face același lucru la cerere.\n\n---\n\n## Când rulează\n\nDecide Android. Aplicația cere să fie trezită cel mult o dată la cincisprezece minute, iar sistemul alege momentul de acolo, care poate fi mult mai târziu. Sarcina e înregistrată doar cât timp are ceva de făcut: o conexiune activă, o copie automată, o plată recurentă care se înregistrează singură.\n\n## Ce face o rulare\n\n1. Fiecare conexiune activă e întrebată ce s-a întâmplat de la ultima sincronizare reușită, cel mult treizeci și una de zile înapoi.\n2. Rândurile noi sunt scrise ca ciorne, dacă **De la băncile conectate — ca ciorne** nu e dezactivat în **Setări › Tranzacții › Tranzacții primite**.\n3. Un rând pe care banca l-a trimis deja e recunoscut după identificator și nu e scris de două ori.\n\nO conexiune adăugată chiar acum pornește din acel moment; nu aduce trecutul.\n\n## Când eșuează\n\nO bancă ce refuză, nu poate fi contactată sau cere o pauză e sărită, iar celelalte conexiuni continuă. Nimic de la ea nu e scris, iar ultima ei sincronizare rămâne unde era, așa că următoarea rulare cere din nou aceeași porțiune și nu se pierde nimic între timp. Motivul ajunge în jurnalul de diagnosticare.\n\n> Aceeași sarcină face copiile automate, înregistrează plățile recurente și reîmprospătează cursurile. Fiecare dintre ele urmează propria setare."
+        "body": "O bancă conectată nu așteaptă să deschizi aplicația. O sarcină în fundal o citește singură, iar tragerea în jos a listei de tranzacții face același lucru la cerere.\n\n---\n\n## Când rulează\n\nDecide Android. Aplicația cere să fie trezită cel mult o dată la cincisprezece minute, iar sistemul alege momentul de acolo, care poate fi mult mai târziu. Sarcina e înregistrată doar cât timp are ceva de făcut: o conexiune activă, o copie automată, o plată recurentă care se înregistrează singură.\n\n## Ce face o rulare\n\n1. Fiecare conexiune activă e întrebată ce s-a întâmplat de la ultima sincronizare reușită, cel mult treizeci și una de zile înapoi.\n2. Rândurile noi sunt scrise ca ciorne, dacă **Salvează tranzacțiile bancare ca ciorne** nu e dezactivat în **Setări › Tranzacții › Tranzacții primite**.\n3. Un rând pe care banca l-a trimis deja e recunoscut după identificator și nu e scris de două ori.\n\nO conexiune adăugată chiar acum pornește din acel moment; nu aduce trecutul.\n\n## Când eșuează\n\nO bancă ce refuză, nu poate fi contactată sau cere o pauză e sărită, iar celelalte conexiuni continuă. Nimic de la ea nu e scris, iar ultima ei sincronizare rămâne unde era, așa că următoarea rulare cere din nou aceeași porțiune și nu se pierde nimic între timp. Motivul ajunge în jurnalul de diagnosticare.\n\n> Aceeași sarcină face copiile automate, înregistrează plățile recurente și reîmprospătează cursurile. Fiecare dintre ele urmează propria setare."
       },
       "becomes": {
         "title": "Ce devine o notificare",
@@ -889,7 +889,7 @@
       "sources": {
         "title": "De unde a venit o înregistrare",
         "summary": "Fiecare tranzacție ține minte cine a scris-o.",
-        "body": "O înregistrare făcută de mână și una făcută de o bancă nu merită aceeași încredere, așa că fiecare își poartă originea.\n\n---\n\n## Originile\n\n- **Manual** — ai scris-o tu.\n- **Voce** — dictată widgetului sau asistentului.\n- **Asistent** — asistentul a propus-o și tu ai acceptat.\n- **Bon** — citită din fotografia unui bon.\n- **Notificare** — construită dintr-o notificare bancară primită de telefon.\n- **Sincronizare bancară** — preluată de la o bancă conectată.\n- **Import** — adusă din altă aplicație.\n- **Programare** — creată de o regulă recurentă.\n\n## Unde se vede\n\nDeschide o tranzacție și originea stă în lista de detalii. O înregistrare preluată de la o bancă conectată arată acolo în schimb numele acelei conexiuni, împreună cu momentul în care a sosit. Originea nu se mai schimbă apoi: editarea unei înregistrări bancare sau scanarea unui bon în ea o lasă cum era.\n\n---\n\n> O înregistrare de la o bancă conectată sosește ca ciornă, dacă **De la băncile conectate — ca ciorne** nu e dezactivat în **Setări › Tranzacții › Tranzacții primite**. O ciornă e a ta de acceptat, editat sau aruncat și rămâne în afara rapoartelor până o faci."
+        "body": "O înregistrare făcută de mână și una făcută de o bancă nu merită aceeași încredere, așa că fiecare își poartă originea.\n\n---\n\n## Originile\n\n- **Manual** — ai scris-o tu.\n- **Voce** — dictată widgetului sau asistentului.\n- **Asistent** — asistentul a propus-o și tu ai acceptat.\n- **Bon** — citită din fotografia unui bon.\n- **Notificare** — construită dintr-o notificare bancară primită de telefon.\n- **Sincronizare bancară** — preluată de la o bancă conectată.\n- **Import** — adusă din altă aplicație.\n- **Programare** — creată de o regulă recurentă.\n\n## Unde se vede\n\nDeschide o tranzacție și originea stă în lista de detalii. O înregistrare preluată de la o bancă conectată arată acolo în schimb numele acelei conexiuni, împreună cu momentul în care a sosit. Originea nu se mai schimbă apoi: editarea unei înregistrări bancare sau scanarea unui bon în ea o lasă cum era.\n\n---\n\n> O înregistrare de la o bancă conectată sosește ca ciornă, dacă **Salvează tranzacțiile bancare ca ciorne** nu e dezactivat în **Setări › Tranzacții › Tranzacții primite**. O ciornă e a ta de acceptat, editat sau aruncat și rămâne în afara rapoartelor până o faci."
       }
     },
     "accounts": {
@@ -973,8 +973,8 @@
     "budgets": {
       "setting": {
         "title": "Cum se pune o limită",
-        "summary": "O categorie, o sumă și cât de des o ia totul de la capăt.",
-        "body": "Un buget e o limită pe o categorie. Are o sumă, moneda în care e acea sumă și o perioadă — săptămânală, lunară, trimestrială sau anuală.\n\n---\n\n## Ce înseamnă perioada\n\nPerioada nu e o durată căreia îi alegi începutul; e un ritm. Un buget lunar reîncepe pe întâi ale fiecărei luni, unul săptămânal la începutul fiecărei săptămâni. Ce s-a cheltuit înainte de schimbare rămâne la perioada căreia i-a aparținut.\n\n## Exact o categorie\n\nO limită socotește categoria pe care e setată și nimic de sub ea. Un buget pe Mâncare cuprinde ce a fost scris direct sub Mâncare; cafeaua scrisă sub Cafea are nevoie de un buget propriu.\n\n## Legarea unui buget de un cont\n\nUn buget poate fi limitat la un singur cont. Nesetat, socotește categoria indiferent de unde au venit banii.\n\n> O limită e o măsură, nu o regulă. Nimic nu e blocat când e depășită; cifra pur și simplu se întoarce și îți spune."
+        "summary": "Un nume, o sumă, o categorie și cât de des o ia totul de la capăt.",
+        "body": "Un buget e o limită cu un nume propriu. Are o sumă, moneda în care e acea sumă, o categorie sau pe toate și o perioadă — săptămânală, lunară, trimestrială sau anuală.\n\n---\n\n## Ce înseamnă perioada\n\nPerioada nu e o durată căreia îi alegi începutul; e un ritm. Un buget lunar reîncepe pe întâi ale fiecărei luni, unul săptămânal la începutul fiecărei săptămâni. Ce s-a cheltuit înainte de schimbare rămâne la perioada căreia i-a aparținut.\n\n## O perioadă personalizată\n\nActivează **Perioadă personalizată** ca să-i dai bugetului, în schimb, un început și un sfârșit. Nu se repetă; trăiește doar între cele două date.\n\n## O categorie sau toate\n\nO limită socotește categoria pe care e setată și nimic de sub ea. Un buget pe Mâncare cuprinde ce a fost scris direct sub Mâncare; cafeaua scrisă sub Cafea are nevoie de un buget propriu. **Toate categoriile** socotește toate cheltuielile deodată.\n\n## Legarea unui buget de un cont\n\nUn buget poate fi limitat la un singur cont. Lăsat pe **Toate conturile**, socotește categoria indiferent de unde au venit banii.\n\n> O limită e o măsură, nu o regulă. Nimic nu e blocat când e depășită; cifra pur și simplu se întoarce și îți spune."
       },
       "counting": {
         "title": "Ce se scade din el",
@@ -1003,7 +1003,7 @@
       "recurring": {
         "title": "Plăți recurente",
         "summary": "Ce se creează, când și ce te așteaptă.",
-        "body": "Chirija, un abonament, un salariu — banii care se mișcă după un program pot fi notați o singură dată și se pot repeta.\n\n---\n\n## Ce conține o recurență\n\nO tranzacție completă — sumă, cont, categorie, beneficiar, notă — și un ritm: zilnic, săptămânal, lunar sau anual, începând de la o dată aleasă de tine.\n\n## Când rulează\n\nAplicația verifică la fiecare pornire, iar un proces în fundal verifică în timp ce este închisă. Fiecare rulare care a devenit scadentă de la ultima verificare este creată, astfel încât un telefon care a fost închis timp de o săptămână se pune la zi în loc să piardă înregistrările.\n\n## Notificări\n\nFiecare plată recurentă introdusă manual are propriul memento: implicit cu o zi înainte de scadență, la 12:00. În editorul ei alegeți cu câte zile înainte și la ce oră, sau dezactivați mementoul. O plată înregistrată automat nu are nevoie de memento și nu primește.\n\n## Oprirea unei recurențe\n\nO recurență poate fi pusă pe pauză sauștearsă, iar niciuna dintre acțiuni nu afectează tranzacțiile pe care le-a creat deja. Acestea sunt acum rânduri obișnuite.\n\n> Nimic nu este ghicit. O recurență creează exact ceea ce ai scris în ea, la data scadentă, și nu ajustează niciodată o sumă de la sine."
+        "body": "Chirija, un abonament, un salariu — banii care se mișcă după un program pot fi notați o singură dată și se pot repeta.\n\n---\n\n## Ce conține o recurență\n\nO tranzacție completă — nume, sumă, monedă, cont, categorie — și un ritm: zilnic, săptămânal, lunar sau anual.\n\n## Când rulează\n\nAplicația verifică la fiecare pornire, iar un proces în fundal verifică în timp ce este închisă. Fiecare rulare care a devenit scadentă de la ultima verificare este creată, astfel încât un telefon care a fost închis timp de o săptămână se pune la zi în loc să piardă înregistrările.\n\n## Ciornă sau nu\n\n**Înregistrează ca ciornă** decide cum ajunge fiecare rulare: ca ciornă care așteaptă să o accepți sau acceptată direct.\n\n## Notificări\n\nFiecare plată recurentă înregistrată ca ciornă are propriul memento: implicit cu o zi înainte de scadență, la 12:00. În editorul ei alegeți cu câte zile înainte și la ce oră, sau dezactivați mementoul. Una înregistrată ca acceptată nu are nevoie de memento și nu primește.\n\n## Oprirea unei recurențe\n\nO recurență poate fi ștearsă, iar asta nu afectează tranzacțiile pe care le-a creat deja. Acestea sunt acum rânduri obișnuite.\n\n> Nimic nu este ghicit. O recurență creează exact ceea ce ai scris în ea, la data scadentă, și nu ajustează niciodată o sumă de la sine."
       },
       "widget": {
         "title": "Widgetul și compunerea",
@@ -1035,7 +1035,7 @@
       "appearance": {
         "title": "Cum potrivești aspectul",
         "summary": "Temă, accent, saturație, suprafață și culori care rămân lizibile.",
-        "body": "Tot ce ține de aspect se află în **Aspect**, iar fiecare schimbare se vede în previzualizarea de deasupra comenzilor.\n\n---\n\n## Tema\n\nLuminoasă, întunecată sau ce face telefonul. Toate trei sunt desenate complet — întunecata nu e un filtru peste cea luminoasă.\n\n## Accentul\n\nPaisprezece culori sau propria nuanță de pe roată. Accentul decide butoanele, marcajele și tenta suprafețelor.\n\n## Saturație și suprafață\n\n- **Saturație** — vie, normală sau stinsă, după cât de puternice să fie culorile.\n- **Suprafață** — nuanțată urmează nuanța accentului, monocromă păstrează negru și gri și lasă culoare doar unde înseamnă ceva: la sume și comenzi.\n\n## Vederea culorilor\n\nDeuteranopia, protanopia, tritanopia și acromatopsia înlocuiesc fiecare culorile pentru venit, cheltuială și transfer cu un set care rămâne distinct. Acromatopsia elimină complet culoarea de pe suprafețe.\n\n## Mărimea textului\n\nUrmează mărimea setată în accesibilitatea Android sau se setează aici separat.\n\n## Ecranele pe care le păstrezi\n\nAplicația pornește doar cu **Tranzacții**. Cu un singur ecran nu există bandă de file, iar ecranul se numește simplu Tranzacții. În **File** poți adăuga calendarul, bugetele, rapoartele și plățile recurente — până la cinci ecrane, în ordinea în care le tragi. Tranzacțiile rămân mereu. Cu două sau mai multe, banda apare și ecranul se numește Panou.\n\n> Tot aici se aranjează și rapoartele: **Panouri de rapoarte** decide care dintre ele stau în bara laterală și în ce ordine."
+        "body": "Tot ce ține de aspect se află în **Aspect**, iar fiecare schimbare se vede în previzualizarea de deasupra comenzilor.\n\n---\n\n## Tema\n\nLuminoasă, întunecată sau ce face telefonul. Toate trei sunt desenate complet — întunecata nu e un filtru peste cea luminoasă.\n\n## Accentul\n\nPaisprezece culori sau propria nuanță de pe roată. Accentul decide butoanele, marcajele și tenta suprafețelor.\n\n## Saturație și suprafață\n\n- **Saturație** — vie, normală sau stinsă, după cât de puternice să fie culorile.\n- **Suprafață** — nuanțată urmează nuanța accentului, monocromă păstrează negru și gri și lasă culoare doar unde înseamnă ceva: la sume și comenzi.\n\n## Vederea culorilor\n\nDeuteranopia, protanopia, tritanopia și acromatopsia recolorează fiecare întregul ecran astfel încât culorile lui să rămână distincte. Acromatopsia îl face gri.\n\n## Mărimea textului\n\nUrmează mărimea setată în accesibilitatea Android sau se setează aici separat.\n\n## Ecranele pe care le păstrezi\n\nAplicația pornește doar cu **Tranzacții**. Cu un singur ecran nu există bandă de file, iar ecranul se numește simplu Tranzacții. În **File** poți adăuga calendarul, bugetele, rapoartele și plățile recurente — până la cinci ecrane, în ordinea în care le tragi. Tranzacțiile rămân mereu. Cu două sau mai multe, banda apare și ecranul se numește Panou.\n\n> Tot aici se aranjează și rapoartele: **Panouri de rapoarte** decide care dintre ele stau în bara laterală și în ce ordine."
       },
       "sheets": {
         "title": "Panouri și confirmări",
@@ -1077,14 +1077,12 @@
     "edit": "Editează programarea",
     "empty": "Încă nimic recurent",
     "emptyHint": "O programare scrie tranzacția în locul tău în ziua scadentă.",
-    "untitled": "Plată recurentă",
-    "interval": "La fiecare",
-    "autoPost": "Înregistrează automat",
-    "autoPostHint": "Scrie tranzacția în ziua scadentă fără să întrebe.",
+    "untitled": "Tranzacție",
+    "name": "Nume",
+    "asDraft": "Înregistrează ca ciornă",
     "reminder": "Memento",
-    "skip": "Sari peste următoarea",
-    "runNow": "Rulează scadentele",
     "finished": "Încheiată",
+    "next": "Următorul: {{date}}",
     "frequencies": {
       "daily": "Zilnic",
       "weekly": "Săptămânal",
@@ -1092,6 +1090,7 @@
       "yearly": "Anual"
     },
     "errors": {
+      "name": "Introdu un nume.",
       "account": "Alege contul din care se plătește.",
       "amount": "Suma trebuie să fie peste zero."
     },
@@ -1171,12 +1170,11 @@
     "custom": "Personalizat",
     "clearAll": "Șterge toate notificările",
     "cleared": "Notificări șterse",
-    "autoDraft": "Din notificări — ciorne create singure",
+    "autoDraft": "Creează ciorne din notificări",
     "autoDraftHint": "O notificare dintr-o aplicație legată devine o ciornă."
   },
   "cashFlow": {
     "title": "Flux de numerar",
-    "thisMonth": "Luna aceasta",
     "incoming": "A intrat",
     "outgoing": "A ieșit",
     "net": "Net"

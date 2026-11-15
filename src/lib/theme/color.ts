@@ -30,6 +30,22 @@ export const hexToHsl = (hex: string): Hsl => {
   return { h: (h * 60 + 360) % 360, s: s * 100, l: l * 100 };
 };
 
+type Rgb = readonly [number, number, number];
+
+const SECTORS: readonly ((c: number, x: number) => Rgb)[] = [
+  (c, x) => [c, x, 0],
+  (c, x) => [x, c, 0],
+  (c, x) => [0, c, x],
+  (c, x) => [0, x, c],
+  (c, x) => [x, 0, c],
+  (c, x) => [c, 0, x],
+];
+
+const LAST_SECTOR = 5;
+
+const sectorOf = (h: number): number =>
+  h < 360 ? Math.max(0, Math.floor(h / 60)) : LAST_SECTOR;
+
 export const hslToHex = ({ h, s, l }: Hsl): string => {
   const saturation = clamp(s, 0, 100) / 100;
   const lightness = clamp(l, 0, 100) / 100;
@@ -38,18 +54,8 @@ export const hslToHex = ({ h, s, l }: Hsl): string => {
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
   const m = lightness - c / 2;
 
-  const [r, g, b] =
-    h < 60
-      ? [c, x, 0]
-      : h < 120
-        ? [x, c, 0]
-        : h < 180
-          ? [0, c, x]
-          : h < 240
-            ? [0, x, c]
-            : h < 300
-              ? [x, 0, c]
-              : [c, 0, x];
+  const toRgb = SECTORS[sectorOf(h)];
+  const [r, g, b]: Rgb = toRgb ? toRgb(c, x) : [c, 0, x];
 
   const toHex = (value: number) =>
     Math.round((value + m) * 255)

@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { ScrollView } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
 import { Screen } from '@/components/layout/Screen';
@@ -63,7 +63,7 @@ const NewTransactionScreen = () => {
   >(null);
   const [filled, setFilled] = useState(false);
   const [leaving, setLeaving] = useState(false);
-  const body = useRef<ScrollView | null>(null);
+  const body = useRef<ScrollViewInstance | null>(null);
 
   const fillRef = useRef<((draft: EntryReply) => void) | null>(null);
   const prefs = useTransactionPrefs();
@@ -209,20 +209,20 @@ const NewTransactionScreen = () => {
         }
         initial={formFromPrefill(prefill, baseCurrency, defaultOccurredAt)}
         onSubmitSplit={async (values, itemsLine, parts, status) => {
-          const groupId = await createSplitTransaction(
+          const groupId = await createSplitTransaction({
             values,
             itemsLine,
-            parts.map((part) => ({
+            parts: parts.map((part) => ({
               categoryId: part.categoryId,
               accountId: part.accountId,
               amount: partAmount(part),
               note: part.note,
               income: part.income,
             })),
-            useRatesStore.getState().table,
+            table: useRatesStore.getState().table,
             baseCurrency,
             status,
-          );
+          });
 
           const [first] = await splitGroupQuery(groupId);
           if (first) await keepWaiting(first.id);
@@ -233,13 +233,13 @@ const NewTransactionScreen = () => {
         tagIds={tagIds}
         onTagsChange={setTagIds}
         onSubmit={async (values, itemsLine, status) => {
-          const id = await createTransaction(
+          const id = await createTransaction({
             values,
             itemsLine,
-            useRatesStore.getState().table,
+            table: useRatesStore.getState().table,
             baseCurrency,
             status,
-          );
+          });
           await setTransactionTags(id, tagIds);
           await keepWaiting(id);
           await watchBudgets();

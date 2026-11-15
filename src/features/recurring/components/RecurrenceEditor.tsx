@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
+import { CurrencyPickerField } from '@/features/rates/components/CurrencyPickerField';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +13,7 @@ import { clockAt, daysBeforeFrom } from '../domain/reminders';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
+import { useFormattingStore } from '@/store/formatting';
 import { GridPickerField } from '@/components/fields/GridPickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { ToggleRow } from '@/components/rows/ToggleRow';
@@ -29,6 +31,7 @@ export interface RecurrenceDraft {
   id: string | null;
   type: TransactionType;
   amount: string;
+  currency: string;
   accountId: string | null;
   categoryId: string | null;
   note: string;
@@ -61,6 +64,7 @@ export const RecurrenceEditor = ({
 }: Props) => {
   const { t, i18n } = useTranslation();
 
+  const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const [form, setForm] = useState<RecurrenceDraft>(draft);
   const [error, setError] = useState('');
 
@@ -71,7 +75,7 @@ export const RecurrenceEditor = ({
     setError('');
   }
 
-  const { accountOptions, accountSections, categorySections } =
+  const { accountOptions, accountSections, categorySections, currencyOptions } =
     useLedgerOptions({
       kind: form.type === 'income' ? 'income' : 'expense',
     });
@@ -81,6 +85,11 @@ export const RecurrenceEditor = ({
     const account = accountOptions.find(
       (option) => option.value === form.accountId,
     );
+
+    if (!form.note.trim()) {
+      setError(t('recurring.errors.name'));
+      return;
+    }
 
     if (!account) {
       setError(t('recurring.errors.account'));
@@ -104,12 +113,12 @@ export const RecurrenceEditor = ({
       template: {
         type: form.type,
         amount: templateAmount(amount, form.type),
-        currency: account.hint ?? '',
+        currency: form.currency || (account.hint ?? baseCurrency),
         accountId: account.value,
         counterAccountId: null,
         categoryId: form.categoryId,
         itemsLine: null,
-        note: form.note || null,
+        note: form.note.trim(),
       },
     });
 
@@ -136,28 +145,62 @@ export const RecurrenceEditor = ({
           />
 
           <Field
-            label={t('transactions.amount')}
-            value={form.amount}
-            keyboardType="decimal-pad"
-            onChangeText={(amount) =>
-              setForm((current) => ({ ...current, amount }))
+            quiet
+            label={t('recurring.name')}
+            value={form.note}
+            onChangeText={(note) =>
+              setForm((current) => ({ ...current, note }))
             }
           />
 
+          <View className="flex-row gap-2">
+            <View style={{ flex: 2 }}>
+              <Field
+                quiet
+                label={t('transactions.amount')}
+                value={form.amount}
+                keyboardType="decimal-pad"
+                onChangeText={(amount) =>
+                  setForm((current) => ({ ...current, amount }))
+                }
+              />
+            </View>
+
+            <View className="flex-1">
+              <CurrencyPickerField
+                quiet
+                label={t('transactions.currency')}
+                options={currencyOptions}
+                value={form.currency || baseCurrency}
+                onChange={(currency) =>
+                  setForm((current) => ({ ...current, currency }))
+                }
+              />
+            </View>
+          </View>
+
           <GridPickerField
             label={t('transactions.account')}
-            placeholder={t('transactions.selectAccount')}
+            placeholder={t('transactions.account')}
+            bare
             fallbackIcon="Wallet"
             sections={accountSections}
             value={form.accountId}
             onChange={(accountId) =>
-              setForm((current) => ({ ...current, accountId }))
+              setForm((current) => ({
+                ...current,
+                accountId,
+                currency:
+                  accountOptions.find((option) => option.value === accountId)
+                    ?.hint ?? current.currency,
+              }))
             }
           />
 
           <GridPickerField
             label={t('transactions.category')}
-            placeholder={t('transactions.selectCategory')}
+            placeholder={t('transactions.category')}
+            bare
             fallbackIcon="Shapes"
             sections={categorySections}
             value={form.categoryId}
@@ -177,29 +220,11 @@ export const RecurrenceEditor = ({
             }))}
           />
 
-          <Field
-            label={t('recurring.interval')}
-            value={form.interval}
-            keyboardType="number-pad"
-            onChangeText={(interval) =>
-              setForm((current) => ({ ...current, interval }))
-            }
-          />
-
-          <Field
-            label={t('transactions.note')}
-            value={form.note}
-            onChangeText={(note) =>
-              setForm((current) => ({ ...current, note }))
-            }
-          />
-
           <ToggleRow
-            label={t('recurring.autoPost')}
-            hint={t('recurring.autoPostHint')}
-            value={form.autoPost}
-            onValueChange={(autoPost) =>
-              setForm((current) => ({ ...current, autoPost }))
+            label={t('recurring.asDraft')}
+            value={!form.autoPost}
+            onValueChange={(draft) =>
+              setForm((current) => ({ ...current, autoPost: !draft }))
             }
           />
 

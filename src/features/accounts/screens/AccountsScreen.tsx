@@ -48,7 +48,7 @@ const AccountsScreen = () => {
     () => accountListQuery(),
     ['accounts', 'account_types', 'transactions'],
     [],
-    settled,
+    { enabled: settled },
   );
 
   const rows = useMemo(
@@ -107,13 +107,6 @@ const AccountsScreen = () => {
             label={t('accounts.typeTitle')}
             tone={theme.mutedForeground}
             onPress={() => router.push('/account-types')}
-          />
-
-          <IconButton
-            icon="ArrowLeftRight"
-            label={t('cashFlow.title')}
-            tone={theme.mutedForeground}
-            onPress={() => router.push('/cash-flow')}
           />
 
           <IconButton

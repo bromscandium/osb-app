@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
-import type { ScrollView } from 'react-native';
+import type { ScrollViewInstance } from 'react-native';
 
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
@@ -14,7 +14,6 @@ import {
 import { EmptyState } from '@/components/states/EmptyState';
 import { TransactionForm } from '@/features/transactions/components/TransactionForm';
 import {
-  duplicateTransaction,
   replaceSplitTransaction,
   splitGroupQuery,
   splitIntoGroup,
@@ -31,7 +30,13 @@ import {
 import { useRatesStore } from '@/store/rates';
 import { useLiveData } from '@/hooks/useLiveData';
 import { itemsForQuery } from '@/lib/db/repositories/items';
-import { heldRow } from '@/features/transactions/domain/held-row';
+import {
+  heldLines,
+  heldRow,
+  heldSiblings,
+  heldSummary,
+  heldTagIds,
+} from '@/features/transactions/domain/held-row';
 import { useTheme } from '@/lib/theme';
 import { useFormattingStore } from '@/store/formatting';
 import { useBudgetWatch } from '@/features/budgets/hooks/useBudgetWatch';
@@ -46,7 +51,6 @@ import type { ReceiptItem } from '@/features/ai/domain/receipt';
 import type { EntryReply } from '@/features/ai/domain/entry';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useLiveQuery } from '@/lib/db/live';
-import { useSettled } from '@/hooks/useSettled';
 import { accountListQuery } from '@/lib/db/repositories/accounts';
 import { categoryListQuery } from '@/lib/db/repositories/categories';
 import { useBackPress } from '@/features/navigation/hooks/useBackPress';
@@ -87,14 +91,11 @@ const stillLoading = (
   (groupId !== null && siblings === undefined);
 
 const useEditWaiting = (loading: boolean, held: readonly unknown[]) => {
-  const settled = useSettled();
   const { data: accountRows } = useLiveQuery(accountListQuery());
   const { data: categoryRows } = useLiveQuery(categoryListQuery());
 
   return (
-    loading ||
-    !settled ||
-    [...held, accountRows, categoryRows].some((one) => one == null)
+    loading || [...held, accountRows, categoryRows].some((one) => one == null)
   );
 };
 
@@ -103,13 +104,13 @@ const useEditedRows = (id: string) => {
     () => transactionQuery(id),
     ['transactions'],
     [id],
-    true,
-    heldRow(id),
+    { seed: heldRow(id) },
   );
   const { data: lines } = useLiveData(
     () => itemsForQuery([id]),
     ['transaction_items', 'items'],
     [id],
+    { seed: heldLines(id) },
   );
 
   const data = rows?.[0] ?? null;
@@ -119,7 +120,7 @@ const useEditedRows = (id: string) => {
     () => splitGroupQuery(groupId ?? ''),
     ['transactions'],
     [groupId],
-    groupId !== null,
+    { enabled: groupId !== null, seed: heldSiblings(id) },
   );
 
   const loading = stillLoading([rows, lines], groupId, siblings);
@@ -147,7 +148,7 @@ const EditTransactionScreen = () => {
   const appendRef = useRef<((items: readonly ReceiptItem[]) => void) | null>(
     null,
   );
-  const body = useRef<ScrollView | null>(null);
+  const body = useRef<ScrollViewInstance | null>(null);
 
   const [dirty, setDirty] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -168,10 +169,14 @@ const EditTransactionScreen = () => {
   );
   const context = useAssistantContext();
 
-  const [tagIds, setTagIds] = useState<string[] | null>(null);
+  const [tagIds, setTagIds] = useState<string[] | null>(
+    () => heldTagIds(id) ?? null,
+  );
   const { data: past } = useLiveData(
     () => transactionSummaryQuery(),
     ['transactions'],
+    [],
+    { seed: heldSummary() },
   );
 
   const { data, groupId, lines, held, loading } = useEditedRows(id);
@@ -215,21 +220,6 @@ const EditTransactionScreen = () => {
       action={
         <View className="flex-row items-center gap-2">
           <IconButton
-            icon="Copy"
-            label={t('transactions.duplicate')}
-            tone={theme.mutedForeground}
-            onPress={() => {
-              void duplicateTransaction(
-                data.id,
-                t('transactions.duplicateMark'),
-              ).then((copy) => {
-                toast(t('transactions.duplicated'), 'success');
-                router.replace(`/transaction/${copy}`);
-              });
-            }}
-          />
-
-          <IconButton
             icon="Check"
             label={t('common.save')}
             tone={theme.income}
@@ -264,8 +254,7 @@ const EditTransactionScreen = () => {
         initial={editInitial(
           data,
           lines,
-          splitting,
-          groupTotalOf(held),
+          { split: splitting, groupTotal: groupTotalOf(held) },
           charged,
         )}
         tagIds={tagIds ?? []}
@@ -312,36 +301,34 @@ const EditTransactionScreen = () => {
           }));
 
           if (groupId)
-            await replaceSplitTransaction(
-              groupId,
+            await replaceSplitTransaction(groupId, {
               values,
               itemsLine,
-              rows,
-              useRatesStore.getState().table,
+              parts: rows,
+              table: useRatesStore.getState().table,
               baseCurrency,
               status,
-            );
+            });
           else
-            await splitIntoGroup(
-              data.id,
+            await splitIntoGroup(data.id, {
               values,
               itemsLine,
-              rows,
-              useRatesStore.getState().table,
+              parts: rows,
+              table: useRatesStore.getState().table,
               baseCurrency,
-            );
+              status,
+            });
 
           await watchBudgets();
         }}
         onSubmit={async (values, itemsLine, status) => {
-          await updateTransaction(
-            data.id,
+          await updateTransaction(data.id, {
             values,
             itemsLine,
-            useRatesStore.getState().table,
+            table: useRatesStore.getState().table,
             baseCurrency,
             status,
-          );
+          });
           await watchBudgets();
           await setTransactionTags(data.id, tagIds ?? []);
         }}

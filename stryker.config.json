@@ -2,12 +2,19 @@
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
   "testRunner": "command",
   "commandRunner": {
-    "command": "bun test --bail tests/unit/money tests/unit/time tests/db"
+    "command": "bun test --bail tests/unit/money tests/unit/time tests/db tests/unit/db/filters.test.ts tests/unit/recurring tests/unit/budgets tests/unit/data/zip-magic.test.ts tests/unit/data/fydb-base-currency.test.ts tests/unit/banks/backlog.test.ts tests/unit/accounts/cash-flow.test.ts tests/unit/notifications/notices.test.ts"
   },
   "mutate": [
     "src/lib/money/**/*.ts",
     "src/lib/time/**/*.ts",
     "src/lib/db/ledger-sql.ts",
+    "src/lib/db/filters.ts",
+    "src/features/recurring/domain/**/*.ts",
+    "src/features/budgets/domain/window.ts",
+    "src/features/data/domain/zip-magic.ts",
+    "src/features/banks/domain/backlog.ts",
+    "src/features/accounts/domain/cash-flow.ts",
+    "src/features/data/domain/fydb-base-currency.ts",
     "!src/**/index.ts"
   ],
   "coverageAnalysis": "off",

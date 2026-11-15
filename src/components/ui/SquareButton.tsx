@@ -61,6 +61,7 @@ export const SquareButton = ({
       accessibilityState={{ disabled, selected }}
       disabled={disabled}
       onPress={onPress}
+      tap={{ kind: 'square', label, icon }}
       style={{
         height: box.height,
         width: wide ? square(wide).width : box.width,

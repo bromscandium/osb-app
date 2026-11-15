@@ -28,7 +28,6 @@
     "now": "Now",
     "archive": "Archive",
     "notImplemented": "Not built yet",
-    "selectAll": "Select all",
     "showAll": "Show all",
     "clear": "Clear"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Part {{index}}",
     "splitRunning": "Running total",
     "splitRemaining": "{{amount}} left to assign",
+    "filterTransfersFrom": "Transferred from",
     "filterTransfers": "Transferred to",
     "time": "Time",
     "tags": "Tags",
@@ -162,7 +162,7 @@
     "assistantButton": "Assistant button on a transaction",
     "assistantVoiceFirst": "Start listening straight away",
     "assistantAutoSave": "Save the assistant’s changes without asking",
-    "bankDraftFirst": "From connected banks — as drafts",
+    "bankDraftFirst": "Save bank transactions as drafts",
     "useAssistant": "Use assistant",
     "deleteChosen_one": "Delete {{count}} transaction?",
     "deleteChosen_other": "Delete {{count}} transactions?",
@@ -230,12 +230,12 @@
     "title": "Budgets",
     "empty": "No budgets yet",
     "emptyHint": "Set a limit on a category to see it here.",
-    "remaining": "{{amount}} left",
-    "overspent": "{{amount}} over",
     "new": "New budget",
     "edit": "Edit budget",
     "category": "Category",
     "amount": "Amount",
+    "name": "Name",
+    "limit": "Spending limit",
     "periods": {
       "weekly": "Weekly",
       "monthly": "Monthly",
@@ -243,21 +243,23 @@
       "yearly": "Yearly"
     },
     "errors": {
-      "category": "Choose a category to budget.",
+      "name": "Enter a name.",
       "amount": "The amount must be above zero."
     },
     "account": "Account",
     "allAccounts": "All accounts",
+    "allCategories": "All categories",
     "daysLeft_one": "{{count}} day left",
     "daysLeft_other": "{{count}} days left",
     "overTitle": "Budget spent",
     "nearTitle": "Budget nearly gone",
     "overBody": "{{name}}: spending is past the limit",
     "nearBody": "{{name}}: less than a tenth is left",
-    "runsBetween": "Between two dates",
-    "runsBetweenHint": "It does not repeat — it lives only for that stretch.",
+    "runsBetween": "Custom period",
     "startsOn": "From",
-    "endsOn": "To"
+    "endsOn": "To",
+    "leftToSpend": "left to spend",
+    "overLimit": "over the limit"
   },
   "reports": {
     "title": "Reports",
@@ -294,7 +296,6 @@
     "account": "Account",
     "allAccounts": "All accounts",
     "grain": "Show by",
-    "grainHint": "Chosen to fit the period. Change it if you want.",
     "spanMonth": "Month",
     "spanQuarter": "Quarter",
     "spanYear": "Year",
@@ -329,7 +330,6 @@
     "newParent": "New parent category",
     "other": "Other",
     "otherHint": "Where anything uncategorised goes. It cannot be removed.",
-    "description": "Description",
     "topLevel": "Top level",
     "inside": "In {{parent}}",
     "levelHint": "Adds a level {{level}} category",
@@ -753,7 +753,6 @@
     "title": "Calendar",
     "empty": "Nothing on this day",
     "emptyHint": "Pick another day, or add a transaction.",
-    "monthTotal": "Month total",
     "byTime": "By time",
     "byCategory": "By category"
   },
@@ -778,7 +777,8 @@
       "manual": "By hand",
       "daily": "Daily",
       "launch": "On opening"
-    }
+    },
+    "frequent": "Most used"
   },
   "errors": {
     "migrationFailed": "Database migration failed"
@@ -832,7 +832,7 @@
       "background": {
         "title": "Syncing in the background",
         "summary": "Connected banks are read while the app is closed.",
-        "body": "A connected bank does not wait for you to open the app. A background job reads it on its own, and pulling the transaction list down does the same on demand.\n\n---\n\n## When it runs\n\nAndroid decides. The app asks to be woken no more often than every fifteen minutes, and the system picks the moment from there, which may be much later. The job is registered only while it has something to do: an enabled connection, an automatic copy, a recurring payment that posts itself.\n\n## What one run does\n\n1. Each enabled connection is asked for what happened since its last successful sync, going back at most thirty-one days.\n2. New rows are written as drafts, unless **From connected banks — as drafts** is turned off in **Settings › Transactions › Incoming transactions**.\n3. A row the bank already sent is recognised by its identifier and not written twice.\n\nA connection added just now starts from that moment; it does not bring in the past.\n\n## When it fails\n\nA bank that refuses, cannot be reached or asks for a pause is skipped, and the other connections carry on. Nothing from it is written, and its last sync stays where it was, so the next run asks for the same stretch again and nothing is lost in between. The reason goes into the diagnostics log.\n\n> The same job makes automatic copies, posts recurring payments and refreshes rates. Each of those runs on its own setting."
+        "body": "A connected bank does not wait for you to open the app. A background job reads it on its own, and pulling the transaction list down does the same on demand.\n\n---\n\n## When it runs\n\nAndroid decides. The app asks to be woken no more often than every fifteen minutes, and the system picks the moment from there, which may be much later. The job is registered only while it has something to do: an enabled connection, an automatic copy, a recurring payment that posts itself.\n\n## What one run does\n\n1. Each enabled connection is asked for what happened since its last successful sync, going back at most thirty-one days.\n2. New rows are written as drafts, unless **Save bank transactions as drafts** is turned off in **Settings › Transactions › Incoming transactions**.\n3. A row the bank already sent is recognised by its identifier and not written twice.\n\nA connection added just now starts from that moment; it does not bring in the past.\n\n## When it fails\n\nA bank that refuses, cannot be reached or asks for a pause is skipped, and the other connections carry on. Nothing from it is written, and its last sync stays where it was, so the next run asks for the same stretch again and nothing is lost in between. The reason goes into the diagnostics log.\n\n> The same job makes automatic copies, posts recurring payments and refreshes rates. Each of those runs on its own setting."
       },
       "becomes": {
         "title": "What a notification becomes",
@@ -879,7 +879,7 @@
       "sources": {
         "title": "Where a record came from",
         "summary": "Every transaction remembers who wrote it.",
-        "body": "A record made by hand and a record made by a bank are not worth the same trust, so each one carries its origin.\n\n---\n\n## The origins\n\n- **By hand** — you typed it.\n- **Voice** — dictated to the widget or the assistant.\n- **Assistant** — the assistant proposed it and you accepted.\n- **Receipt** — read from a photograph of a receipt.\n- **Notification** — built from a bank notification your phone received.\n- **Bank sync** — pulled from a bank you connected.\n- **Import** — brought in from another app.\n- **Schedule** — created by a recurring rule.\n\n## Where it shows\n\nOpen a transaction and the origin sits in the list of details. A record pulled from a connected bank shows the name of that connection there instead, with the moment it arrived. The origin never changes afterwards: editing a bank record, or scanning a receipt into it, leaves it as it was.\n\n---\n\n> A record from a connected bank arrives as a draft unless **From connected banks — as drafts** is turned off in **Settings › Transactions › Incoming transactions**. A draft is yours to accept, edit or throw away, and it stays out of the reports until you do."
+        "body": "A record made by hand and a record made by a bank are not worth the same trust, so each one carries its origin.\n\n---\n\n## The origins\n\n- **By hand** — you typed it.\n- **Voice** — dictated to the widget or the assistant.\n- **Assistant** — the assistant proposed it and you accepted.\n- **Receipt** — read from a photograph of a receipt.\n- **Notification** — built from a bank notification your phone received.\n- **Bank sync** — pulled from a bank you connected.\n- **Import** — brought in from another app.\n- **Schedule** — created by a recurring rule.\n\n## Where it shows\n\nOpen a transaction and the origin sits in the list of details. A record pulled from a connected bank shows the name of that connection there instead, with the moment it arrived. The origin never changes afterwards: editing a bank record, or scanning a receipt into it, leaves it as it was.\n\n---\n\n> A record from a connected bank arrives as a draft unless **Save bank transactions as drafts** is turned off in **Settings › Transactions › Incoming transactions**. A draft is yours to accept, edit or throw away, and it stays out of the reports until you do."
       }
     },
     "accounts": {
@@ -963,8 +963,8 @@
     "budgets": {
       "setting": {
         "title": "Setting a limit",
-        "summary": "A category, an amount, and how often it starts again.",
-        "body": "A budget is a limit on one category. It carries an amount, the currency that amount is in, and a period — weekly, monthly, quarterly or yearly.\n\n---\n\n## What a period means\n\nThe period is not a length of time you pick a start for; it is a rhythm. A monthly budget begins again on the first of every month, a weekly one at the start of every week. Whatever was spent before the turn stays behind with the period it belonged to.\n\n## One category, exactly\n\nA limit counts the category it is set on, and nothing beneath it. A budget on Food holds what was written under Food itself; the coffee written under Coffee needs a budget of its own.\n\n## Tying a budget to one account\n\nA budget may be limited to a single account. Left unset, it counts the category wherever the money came from.\n\n> A limit is a measure, not a rule. Nothing is blocked when it is passed; the figure simply turns and tells you."
+        "summary": "A name, an amount, a category, and how often it starts again.",
+        "body": "A budget is a limit with a name of its own. It carries an amount, the currency that amount is in, a category or all of them, and a period — weekly, monthly, quarterly or yearly.\n\n---\n\n## What a period means\n\nThe period is not a length of time you pick a start for; it is a rhythm. A monthly budget begins again on the first of every month, a weekly one at the start of every week. Whatever was spent before the turn stays behind with the period it belonged to.\n\n## A custom period\n\nTurn on **Custom period** to give a budget a start and an end instead. It does not repeat; it lives only between those two dates.\n\n## One category, or every one\n\nA limit counts the category it is set on, and nothing beneath it. A budget on Food holds what was written under Food itself; the coffee written under Coffee needs a budget of its own. **All categories** counts every expense at once.\n\n## Tying a budget to one account\n\nA budget may be limited to a single account. Left on **All accounts**, it counts the category wherever the money came from.\n\n> A limit is a measure, not a rule. Nothing is blocked when it is passed; the figure simply turns and tells you."
       },
       "counting": {
         "title": "What counts against it",
@@ -993,7 +993,7 @@
       "recurring": {
         "title": "Recurring payments",
         "summary": "What is created, when, and what waits for you.",
-        "body": "Rent, a subscription, a salary — money that moves on a schedule can be written once and repeat.\n\n---\n\n## What a recurrence holds\n\nA transaction in full — amount, account, category, payee, note — and a rhythm: daily, weekly, monthly or yearly, from a date you choose.\n\n## When it runs\n\nThe app checks on each start, and a background job checks while it is closed. Every run that has come due since the last check is created, so a phone that was off for a week catches up rather than losing the entries.\n\n## Reminders\n\nEach recurring payment you post by hand has its own reminder: by default a day before it is due, at 12:00. Its editor sets how many days ahead and at what time, or turns the reminder off. A payment that posts automatically needs no reminder and gets none.\n\n## Stopping one\n\nA recurrence can be paused or deleted, and neither touches the transactions it already created. They are ordinary rows now.\n\n> Nothing is guessed. A recurrence creates exactly what you wrote into it, on the date it is due, and never adjusts an amount on its own."
+        "body": "Rent, a subscription, a salary — money that moves on a schedule can be written once and repeat.\n\n---\n\n## What a recurrence holds\n\nA transaction in full — name, amount, currency, account, category — and a rhythm: daily, weekly, monthly or yearly.\n\n## When it runs\n\nThe app checks on each start, and a background job checks while it is closed. Every run that has come due since the last check is created, so a phone that was off for a week catches up rather than losing the entries.\n\n## Draft or not\n\n**Write as a draft** decides how each run lands: as a draft that waits for you to accept it, or accepted straight away.\n\n## Reminders\n\nEach recurring payment written as a draft has its own reminder: by default a day before it is due, at 12:00. Its editor sets how many days ahead and at what time, or turns the reminder off. One written as accepted needs no reminder and gets none.\n\n## Stopping one\n\nA recurrence can be deleted, and that does not touch the transactions it already created. They are ordinary rows now.\n\n> Nothing is guessed. A recurrence creates exactly what you wrote into it, on the date it is due, and never adjusts an amount on its own."
       },
       "widget": {
         "title": "The widget and the composer",
@@ -1025,7 +1025,7 @@
       "appearance": {
         "title": "Making it look right",
         "summary": "Theme, accent, saturation, surface, and colours that stay readable.",
-        "body": "Everything about the look lives under **Appearance**, and every change is visible on the preview above the controls.\n\n---\n\n## Theme\n\nLight, dark, or whatever the phone is doing. All three are fully drawn — dark is not a filter over light.\n\n## Accent\n\nFourteen colours, or your own hue from the wheel. The accent decides the buttons, the marks and the tint of the surfaces.\n\n## Saturation and surface\n\n- **Saturation** — vivid, normal or muted, for how loud the colours are.\n- **Surface** — tinted follows the accent hue, monochrome keeps black and grey and leaves colour only where it means something: amounts and controls.\n\n## Colour vision\n\nDeuteranopia, protanopia, tritanopia and achromatopsia each replace the income, expense and transfer colours with a set that stays distinguishable. Achromatopsia drops colour from the surfaces entirely.\n\n## Text size\n\nFollows the size set in Android's accessibility settings, or is set here on its own.\n\n## The screens you keep\n\nThe app starts with **Transactions** alone. With a single screen there is no strip of tabs, and the screen is simply called Transactions. Under **Tabs** you can add the calendar, budgets, reports and recurring payments — up to five screens, in the order you drag them into. Transactions always stays. With two or more, the strip appears and the screen is called Dashboard.\n\n> The reports are arranged here too: **Report panels** decides which of them the rail holds, and in what order."
+        "body": "Everything about the look lives under **Appearance**, and every change is visible on the preview above the controls.\n\n---\n\n## Theme\n\nLight, dark, or whatever the phone is doing. All three are fully drawn — dark is not a filter over light.\n\n## Accent\n\nFourteen colours, or your own hue from the wheel. The accent decides the buttons, the marks and the tint of the surfaces.\n\n## Saturation and surface\n\n- **Saturation** — vivid, normal or muted, for how loud the colours are.\n- **Surface** — tinted follows the accent hue, monochrome keeps black and grey and leaves colour only where it means something: amounts and controls.\n\n## Colour vision\n\nDeuteranopia, protanopia, tritanopia and achromatopsia each recolour the whole screen so its colours stay distinguishable. Achromatopsia turns it grey.\n\n## Text size\n\nFollows the size set in Android's accessibility settings, or is set here on its own.\n\n## The screens you keep\n\nThe app starts with **Transactions** alone. With a single screen there is no strip of tabs, and the screen is simply called Transactions. Under **Tabs** you can add the calendar, budgets, reports and recurring payments — up to five screens, in the order you drag them into. Transactions always stays. With two or more, the strip appears and the screen is called Dashboard.\n\n> The reports are arranged here too: **Report panels** decides which of them the rail holds, and in what order."
       },
       "sheets": {
         "title": "Sheets and confirmations",
@@ -1066,14 +1066,12 @@
     "edit": "Edit schedule",
     "empty": "Nothing recurring yet",
     "emptyHint": "A schedule writes a transaction for you on the day it is due.",
-    "untitled": "Recurring payment",
-    "interval": "Every",
-    "autoPost": "Post automatically",
-    "autoPostHint": "Write the transaction on the due day without asking.",
+    "untitled": "Transaction",
+    "name": "Name",
+    "asDraft": "Write as a draft",
     "reminder": "Reminder",
-    "skip": "Skip next",
-    "runNow": "Run due now",
     "finished": "Finished",
+    "next": "Next: {{date}}",
     "frequencies": {
       "daily": "Daily",
       "weekly": "Weekly",
@@ -1081,6 +1079,7 @@
       "yearly": "Yearly"
     },
     "errors": {
+      "name": "Enter a name.",
       "account": "Choose the account it is paid from.",
       "amount": "The amount must be above zero."
     },
@@ -1158,12 +1157,11 @@
     "custom": "Custom",
     "clearAll": "Clear all notifications",
     "cleared": "Notifications cleared",
-    "autoDraft": "From notifications — create drafts automatically",
+    "autoDraft": "Make drafts from notifications",
     "autoDraftHint": "A notice from a linked app becomes a draft transaction."
   },
   "cashFlow": {
     "title": "Cash flow",
-    "thisMonth": "This month",
     "incoming": "Came in",
     "outgoing": "Went out",
     "net": "Net"

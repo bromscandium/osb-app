@@ -334,10 +334,6 @@ const rate = (
     : `1 ${settings.baseCurrency} = ${value.toFixed(4)} ${wanted}`;
 };
 
-/**
- * A change is never made by a tool. It is described back, so the model can
- * say what it intends and the person can refuse it before anything is written.
- */
 const proposed = (
   call: ToolCall,
   ledger: Ledger,
@@ -362,11 +358,6 @@ const proposed = (
   return `${touched} transactions match "${call.text}". Moving them to ${call.category} will be proposed for confirmation.`;
 };
 
-/**
- * The answer a tool gives back, written for a model to read. Every figure here
- * came out of the ledger, which is the point: the model is told what is true
- * rather than asked to work it out from a heap of rows.
- */
 export const runTool = (
   call: ToolCall,
   ledger: Ledger,

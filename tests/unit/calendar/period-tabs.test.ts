@@ -20,7 +20,7 @@ import {
 import {
   rowsInRange,
   summariseByDay,
-  monthTotal,
+  periodTotal,
 } from '@/features/calendar/domain/summary';
 import { fromMicros, toMicros } from '@/lib/money';
 import type { SearchableRow } from '@/features/transactions/domain/filter';
@@ -218,9 +218,16 @@ describe('calendar summaries', () => {
     expect(summaries.has('2026-08-05')).toBe(false);
   });
 
-  it('sums only the month asked for', () => {
-    expect(fromMicros(monthTotal(summaries, new Date(2026, 7, 1)))).toBe(5);
-    expect(fromMicros(monthTotal(summaries, new Date(2026, 8, 1)))).toBe(0);
+  it('sums only the days of the chosen period', () => {
+    expect(fromMicros(periodTotal(summaries, '2026-08-01', '2026-08-31'))).toBe(
+      5,
+    );
+    expect(fromMicros(periodTotal(summaries, '2026-08-03', '2026-08-03'))).toBe(
+      -15,
+    );
+    expect(fromMicros(periodTotal(summaries, '2026-09-01', '2026-09-30'))).toBe(
+      0,
+    );
   });
 
   it('returns a day newest first', () => {

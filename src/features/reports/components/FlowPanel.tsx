@@ -10,7 +10,37 @@ import { balanceTone } from '@/features/accounts/domain/balance-tone';
 import { formatMoney, microsFromRaw } from '@/lib/money';
 import { useTheme } from '@/lib/theme';
 import type { MonthFlow } from '../domain/cash-flow';
+import type { Flow } from '@/features/accounts/domain/cash-flow';
 import { MonthBars } from './MonthBars';
+
+const WalletFlow = ({
+  moved,
+  money,
+}: {
+  moved: Flow;
+  money: (amount: number) => string;
+}) => {
+  const { t } = useTranslation();
+
+  return (
+    <Section title={t('cashFlow.title')}>
+      <View className="flex-row items-center justify-between">
+        <Text variant="caption">{t('cashFlow.incoming')}</Text>
+        <Text tone="income">{money(Number(moved.incoming))}</Text>
+      </View>
+      <View className="flex-row items-center justify-between">
+        <Text variant="caption">{t('cashFlow.outgoing')}</Text>
+        <Text tone="expense">{money(-Number(moved.outgoing))}</Text>
+      </View>
+      <View className="flex-row items-center justify-between">
+        <Text variant="label">{t('cashFlow.net')}</Text>
+        <Text variant="label" tone={balanceTone(moved.net)}>
+          {money(Number(moved.net))}
+        </Text>
+      </View>
+    </Section>
+  );
+};
 
 interface Props {
   flow: readonly MonthFlow[];
@@ -18,6 +48,7 @@ interface Props {
   baseCurrency: string;
   locale: string;
   onBucket: (bucket: string) => void;
+  moved: Flow | null;
 }
 
 export const FlowPanel = ({
@@ -26,6 +57,7 @@ export const FlowPanel = ({
   baseCurrency,
   locale,
   onBucket,
+  moved,
 }: Props) => {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -73,7 +105,7 @@ export const FlowPanel = ({
         ))}
       </Section>
 
-      <View />
+      {moved ? <WalletFlow moved={moved} money={money} /> : null}
     </Stack>
   );
 };

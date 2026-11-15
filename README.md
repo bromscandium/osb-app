@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-14B8A6.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84.svg)](https://github.com/bromscandium/osb-app)
-[![Expo SDK](https://img.shields.io/badge/Expo-SDK%2057-000020.svg)](https://expo.dev)
+[![Expo SDK](https://img.shields.io/badge/Expo-SDK%2058-000020.svg)](https://expo.dev)
 
 A personal finance tracker for Android, built with React Native and Expo.
 Maintained by [bromscandium](https://github.com/bromscandium).

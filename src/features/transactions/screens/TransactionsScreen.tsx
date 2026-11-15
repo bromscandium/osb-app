@@ -2,12 +2,14 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '@/components/overlays/Toast';
+import { reasonFor } from '@/lib/errors';
 import { Confirm } from '@/components/overlays/Confirm';
 import { RefreshControl, View } from 'react-native';
 
 import { ListFooterLoader } from '@/components/feedback/ListFooterLoader';
 import { useManualSweep } from '@/features/banks/hooks/useManualSweep';
 import { useTheme } from '@/lib/theme';
+import { IconButton } from '@/components/ui/IconButton';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { TransactionAmount } from '@/features/transactions/components/TransactionAmount';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
@@ -31,10 +33,11 @@ import { asOneChange } from '@/lib/db/changes';
 import { useTransactionPage } from '../hooks/useTransactionPage';
 import { useTopSnap } from '../hooks/useTopSnap';
 import { SelectionActions } from '../components/Selection';
-import { choosing, isChosen, toggled, withAll } from '../domain/selection';
+import { choosing, isChosen, toggled } from '../domain/selection';
 import {
   deleteTransaction,
   draftCountQuery,
+  draftIdsQuery,
   duplicateTransaction,
   setTransactionStatus,
 } from '@/lib/db/repositories/transactions';
@@ -48,22 +51,63 @@ import {
 import { mergeSplits } from '@/features/transactions/domain/merge-splits';
 
 const PAGE_SIZE = 100;
+const OPEN_WAIT_MS = 400;
+
+const settleWithin = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 interface DraftFilterProps {
   drafts: readonly { total: number }[] | undefined;
   statuses: TransactionFilter['statuses'];
   onStatuses: (statuses: TransactionFilter['statuses']) => void;
+  onAcceptAll: () => void;
 }
 
-const DraftFilter = ({ drafts, statuses, onStatuses }: DraftFilterProps) => (
-  <View className="flex-row items-center gap-2">
-    <DraftChip
-      count={drafts?.[0]?.total ?? 0}
-      showing={statuses.includes('draft')}
-      onPress={() => onStatuses(statuses.includes('draft') ? [] : ['draft'])}
+const DraftFilter = ({
+  drafts,
+  statuses,
+  onStatuses,
+  onAcceptAll,
+}: DraftFilterProps) => {
+  const { t } = useTranslation();
+  const theme = useTheme();
+  const showing = statuses.includes('draft');
+  const count = drafts?.[0]?.total ?? 0;
+
+  return (
+    <View className="flex-row items-center gap-2">
+      {showing && count > 0 ? (
+        <IconButton
+          icon="BadgeCheck"
+          label={t('transactions.acceptChosen')}
+          tone={theme.income}
+          onPress={onAcceptAll}
+        />
+      ) : null}
+      <DraftChip
+        count={count}
+        showing={showing}
+        onPress={() => onStatuses(showing ? [] : ['draft'])}
+      />
+    </View>
+  );
+};
+
+const NoTransactions = ({ searching }: { searching: boolean }) => {
+  const { t } = useTranslation();
+
+  return (
+    <EmptyState
+      icon="Receipt"
+      title={searching ? t('transactions.noMatches') : t('transactions.empty')}
+      hint={
+        searching
+          ? t('transactions.noMatchesHint')
+          : t('transactions.emptyHint')
+      }
     />
-  </View>
-);
+  );
+};
 
 const TransactionsScreen = () => {
   const { t, i18n } = useTranslation();
@@ -81,7 +125,9 @@ const TransactionsScreen = () => {
   const toast = useToast();
   const [picked, setChosen] = useState<string[]>([]);
   const [working, setWorking] = useState(false);
-  const [removing, setRemoving] = useState(false);
+  const [confirming, setConfirming] = useState<
+    'delete' | 'duplicate' | 'acceptDrafts' | null
+  >(null);
 
   const { data: drafts } = useLiveData(
     () => draftCountQuery(),
@@ -102,12 +148,15 @@ const TransactionsScreen = () => {
 
       toast(done, 'success');
       setChosen([]);
+    } catch (failure: unknown) {
+      toast(reasonFor(failure) ?? String(failure), 'error');
     } finally {
       setWorking(false);
     }
   };
   const canLoadMore = useRef(false);
   const chosenRef = useRef(picked);
+  const opening = useRef(false);
 
   useEffect(() => {
     chosenRef.current = picked;
@@ -120,8 +169,15 @@ const TransactionsScreen = () => {
         return;
       }
 
-      prefetchRow(id);
-      router.push(`/transaction/${id}`);
+      if (opening.current) return;
+      opening.current = true;
+
+      void Promise.race([prefetchRow(id), settleWithin(OPEN_WAIT_MS)]).then(
+        () => {
+          opening.current = false;
+          router.push(`/transaction/${id}`);
+        },
+      );
     },
     [router],
   );
@@ -150,10 +206,6 @@ const TransactionsScreen = () => {
 
   const chosen = picked.filter((id) => visible.some((row) => row.id === id));
 
-  const chosenDrafts = visible
-    .filter((row) => row.status === 'draft' && chosen.includes(row.id))
-    .map((row) => row.id);
-
   const rows = useMemo(
     () =>
       mergeSplits(visible).map((held) => ({
@@ -180,31 +232,8 @@ const TransactionsScreen = () => {
     choosing(chosen) ? (
       <SelectionActions
         busy={working}
-        onSelectAll={() =>
-          setChosen(
-            withAll(
-              chosen,
-              visible.map((row) => row.id),
-            ),
-          )
-        }
-        onAccept={
-          chosenDrafts.length === 0
-            ? null
-            : () =>
-                void act(
-                  (id) => setTransactionStatus(id, 'accepted'),
-                  t('transactions.acceptedChosen'),
-                  chosenDrafts,
-                )
-        }
-        onDuplicate={() =>
-          void act(
-            (id) => duplicateTransaction(id, t('transactions.duplicateMark')),
-            t('transactions.duplicated'),
-          )
-        }
-        onDelete={() => setRemoving(true)}
+        onDuplicate={() => setConfirming('duplicate')}
+        onDelete={() => setConfirming('delete')}
         onClear={() => setChosen([])}
       />
     ) : (
@@ -212,6 +241,7 @@ const TransactionsScreen = () => {
         drafts={drafts}
         statuses={filter.statuses}
         onStatuses={(statuses) => patchFilter({ statuses })}
+        onAcceptAll={() => setConfirming('acceptDrafts')}
       />
     ),
   );
@@ -219,20 +249,18 @@ const TransactionsScreen = () => {
   return (
     <Screen padded={false} edges={{ top: false, bottom: false }}>
       <FolderBar>
-        {choosing(chosen) ? null : (
-          <SearchBar
-            inline
-            value={filter.query}
-            placeholder={t('transactions.search')}
-            clearLabel={t('common.close')}
-            filterCount={filterCount}
-            filterLabel={t('transactions.filters')}
-            createLabel={t('transactions.new')}
-            onChange={(query) => patchFilter({ query })}
-            onOpenFilters={() => setFiltersOpen(true)}
-            onCreate={() => router.push('/transaction/new')}
-          />
-        )}
+        <SearchBar
+          inline
+          value={filter.query}
+          placeholder={t('transactions.search')}
+          clearLabel={t('common.close')}
+          filterCount={filterCount}
+          filterLabel={t('transactions.filters')}
+          createLabel={t('transactions.new')}
+          onChange={(query) => patchFilter({ query })}
+          onOpenFilters={() => setFiltersOpen(true)}
+          onCreate={() => router.push('/transaction/new')}
+        />
       </FolderBar>
 
       {loading ? (
@@ -240,17 +268,7 @@ const TransactionsScreen = () => {
           <Loader />
         </View>
       ) : sections.length === 0 ? (
-        <EmptyState
-          icon="Receipt"
-          title={
-            searching ? t('transactions.noMatches') : t('transactions.empty')
-          }
-          hint={
-            searching
-              ? t('transactions.noMatchesHint')
-              : t('transactions.emptyHint')
-          }
-        />
+        <NoTransactions searching={searching} />
       ) : (
         <ScreenSectionList
           sections={sections}
@@ -305,8 +323,9 @@ const TransactionsScreen = () => {
               </View>
             );
           }}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <TransactionListRow
+              index={index}
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}
@@ -330,12 +349,26 @@ const TransactionsScreen = () => {
       />
 
       <Confirm
-        visible={removing}
-        destructive
-        onCancel={() => setRemoving(false)}
+        visible={confirming !== null}
+        destructive={confirming === 'delete'}
+        onCancel={() => setConfirming(null)}
         onConfirm={async () => {
-          setRemoving(false);
-          await act(deleteTransaction, t('transactions.deleted'));
+          const doing = confirming;
+          setConfirming(null);
+
+          if (doing === 'delete')
+            await act(deleteTransaction, t('transactions.deleted'));
+          if (doing === 'duplicate')
+            await act(
+              (id) => duplicateTransaction(id, t('transactions.duplicateMark')),
+              t('transactions.duplicated'),
+            );
+          if (doing === 'acceptDrafts')
+            await act(
+              (id) => setTransactionStatus(id, 'accepted'),
+              t('transactions.acceptedChosen'),
+              (await draftIdsQuery()).map((row) => row.id),
+            );
         }}
       />
     </Screen>

@@ -10,7 +10,16 @@ import {
   tagNamesForQuery,
   transactionQuery,
 } from '@/lib/db/repositories/transactions';
-import { heldRow, heldTags } from '@/features/transactions/domain/held-row';
+import {
+  heldBalances,
+  heldFaces,
+  heldLines,
+  heldRow,
+  heldSiblings,
+  heldTags,
+  prefetchEdit,
+} from '@/features/transactions/domain/held-row';
+import { useEffect } from 'react';
 import {
   ledgerPointOf,
   ownAccountIds,
@@ -28,19 +37,22 @@ const useViewedAccounts = (held: ViewedRow | null) => {
     () => accountFacesQuery(ownIds),
     ['accounts'],
     [idsKey],
-    held !== null,
+    { enabled: held !== null, seed: held ? heldFaces(held.id) : undefined },
   );
   const { data: balances } = useLiveData(
     () => balancesAfterQuery(ownIds, point),
     ['transactions', 'accounts'],
     [idsKey, point.occurredAt, point.createdAt, point.id],
-    held?.status === 'accepted',
+    {
+      enabled: held?.status === 'accepted',
+      seed: held ? heldBalances(held.id) : undefined,
+    },
   );
   const { data: accounts } = useLiveData(
     () => accountListQuery(),
     ['transactions', 'accounts'],
     [],
-    held?.type === 'correction',
+    { enabled: held?.type === 'correction' },
   );
 
   return { faces, balances, accounts };
@@ -51,8 +63,7 @@ export const useViewedTransaction = (id: string) => {
     () => transactionQuery(id),
     ['transactions'],
     [id],
-    true,
-    heldRow(id),
+    { seed: heldRow(id) },
   );
   const row = rows?.[0] ?? null;
   const { faces, balances, accounts } = useViewedAccounts(row);
@@ -61,13 +72,13 @@ export const useViewedTransaction = (id: string) => {
     () => itemsForQuery([id]),
     ['transaction_items', 'items'],
     [id],
+    { seed: heldLines(id) },
   );
   const { data: tagRows } = useLiveData(
     () => tagNamesForQuery([id]),
     ['transaction_tags'],
     [id],
-    true,
-    heldTags(id),
+    { seed: heldTags(id) },
   );
 
   const groupId = row?.splitGroupId ?? null;
@@ -76,8 +87,14 @@ export const useViewedTransaction = (id: string) => {
     () => splitGroupQuery(groupId ?? ''),
     ['transactions'],
     [groupId],
-    groupId !== null,
+    { enabled: groupId !== null, seed: heldSiblings(id) },
   );
+
+  const found = row !== null;
+
+  useEffect(() => {
+    if (found) void prefetchEdit(id);
+  }, [found, id]);
 
   useOpenedIn(
     'view-transaction',

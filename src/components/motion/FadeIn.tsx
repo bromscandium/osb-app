@@ -26,7 +26,7 @@ export const FadeIn = ({
     style={style}
     entering={FadeInDown.withInitialValues({
       opacity: 0,
-      transform: [{ translateY: from }],
+      translateY: from,
     })
       .duration(duration)
       .delay(delay)

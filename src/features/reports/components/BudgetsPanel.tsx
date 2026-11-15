@@ -5,6 +5,7 @@ import { Stack } from '@/components/layout/Stack';
 import { Section } from '@/components/rows/Section';
 import { EmptyState } from '@/components/states/EmptyState';
 import { BudgetRow } from '@/features/budgets/components/BudgetRow';
+import { accountSide, periodKey } from '@/features/budgets/domain/account-side';
 import type { BudgetLine } from '../domain/budget-report';
 
 interface Props {
@@ -49,7 +50,8 @@ export const BudgetsPanel = ({
             currency={baseCurrency}
             locale={locale}
             daysLeft={days}
-            accountName={line.accountName}
+            period={t(periodKey(line.period, line.endsOn))}
+            account={accountSide(line, t('budgets.allAccounts'))}
             onPress={() => onLine(line)}
           />
         ))}

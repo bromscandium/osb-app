@@ -18,7 +18,9 @@ const TagsScreen = () => {
   const [query, setQuery] = useState('');
   const settled = useSettled();
 
-  const { data } = useLiveData(() => tagListQuery(), ['tags'], [], settled);
+  const { data } = useLiveData(() => tagListQuery(), ['tags'], [], {
+    enabled: settled,
+  });
 
   const needle = query.trim().toLowerCase();
   const rows = (data ?? []).filter((row) =>
@@ -53,8 +55,10 @@ const TagsScreen = () => {
         <ScreenList
           data={rows}
           keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <EntityRow
+              list="tags"
+              index={index}
               name={item.name}
               icon={item.icon}
               color={item.color}

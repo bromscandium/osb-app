@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, View, type ScrollViewInstance } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useIsFocused } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -24,7 +24,7 @@ interface Props {
   leading?: React.ReactNode;
   back?: boolean;
   onBack?: () => void;
-  bodyRef?: React.RefObject<ScrollView | null>;
+  bodyRef?: React.RefObject<ScrollViewInstance | null>;
   title?: string;
   action?: React.ReactNode;
   headerBelow?: React.ReactNode;

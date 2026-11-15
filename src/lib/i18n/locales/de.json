@@ -28,7 +28,6 @@
     "now": "Jetzt",
     "archive": "Archivieren",
     "notImplemented": "Noch nicht gebaut",
-    "selectAll": "Alle auswählen",
     "showAll": "Alle anzeigen",
     "clear": "Löschen"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Teil {{index}}",
     "splitRunning": "Laufende Summe",
     "splitRemaining": "{{amount}} noch zuzuordnen",
+    "filterTransfersFrom": "Umgebucht von",
     "filterTransfers": "Umgebucht auf",
     "time": "Uhrzeit",
     "tags": "Schlagwörter",
@@ -162,7 +162,7 @@
     "assistantButton": "Assistentenknopf in der Buchung",
     "assistantVoiceFirst": "Sofort zuhören",
     "assistantAutoSave": "Änderungen des Assistenten ohne Rückfrage speichern",
-    "bankDraftFirst": "Von verbundenen Banken — als Entwurf",
+    "bankDraftFirst": "Banktransaktionen als Entwurf speichern",
     "useAssistant": "Assistent nutzen",
     "deleteChosen_one": "{{count}} Buchung löschen?",
     "deleteChosen_other": "{{count}} Buchungen löschen?",
@@ -230,12 +230,12 @@
     "title": "Budgets",
     "empty": "Noch keine Budgets",
     "emptyHint": "Setze ein Limit für eine Kategorie, damit es hier erscheint.",
-    "remaining": "{{amount}} übrig",
-    "overspent": "{{amount}} darüber",
     "new": "Neues Budget",
     "edit": "Budget bearbeiten",
     "category": "Kategorie",
     "amount": "Betrag",
+    "name": "Name",
+    "limit": "Ausgabenlimit",
     "periods": {
       "weekly": "Wöchentlich",
       "monthly": "Monatlich",
@@ -243,21 +243,23 @@
       "yearly": "Jährlich"
     },
     "errors": {
-      "category": "Wähle eine Kategorie für das Budget.",
+      "name": "Gib einen Namen ein.",
       "amount": "Der Betrag muss über null liegen."
     },
     "account": "Konto",
     "allAccounts": "Alle Konten",
+    "allCategories": "Alle Kategorien",
     "daysLeft_one": "Noch {{count}} Tag",
     "daysLeft_other": "Noch {{count}} Tage",
     "overTitle": "Budget überschritten",
     "nearTitle": "Budget fast aufgebraucht",
     "overBody": "{{name}}: Die Ausgaben liegen über der Grenze",
     "nearBody": "{{name}}: Weniger als ein Zehntel übrig",
-    "runsBetween": "Zwischen zwei Daten",
-    "runsBetweenHint": "Wiederholt sich nicht — gilt nur für diesen Abschnitt.",
+    "runsBetween": "Eigener Zeitraum",
     "startsOn": "Von",
-    "endsOn": "Bis"
+    "endsOn": "Bis",
+    "leftToSpend": "noch verfügbar",
+    "overLimit": "über dem Limit"
   },
   "reports": {
     "title": "Berichte",
@@ -294,7 +296,6 @@
     "account": "Konto",
     "allAccounts": "Alle Konten",
     "grain": "Anzeigen nach",
-    "grainHint": "Passend zum Zeitraum gewählt. Änderbar.",
     "spanMonth": "Monat",
     "spanQuarter": "Quartal",
     "spanYear": "Jahr",
@@ -329,7 +330,6 @@
     "newParent": "Neue übergeordnete Kategorie",
     "other": "Sonstiges",
     "otherHint": "Hierher kommt alles ohne Kategorie. Sie lässt sich nicht entfernen.",
-    "description": "Beschreibung",
     "topLevel": "Oberste Ebene",
     "inside": "In {{parent}}",
     "levelHint": "Legt eine Kategorie der Ebene {{level}} an",
@@ -753,7 +753,6 @@
     "title": "Kalender",
     "empty": "An diesem Tag nichts",
     "emptyHint": "Wähle einen anderen Tag oder lege eine Buchung an.",
-    "monthTotal": "Monatssumme",
     "byTime": "Nach Zeit",
     "byCategory": "Nach Kategorien"
   },
@@ -778,7 +777,8 @@
       "manual": "Manuell",
       "daily": "Täglich",
       "launch": "Beim Öffnen"
-    }
+    },
+    "frequent": "Am häufigsten"
   },
   "errors": {
     "migrationFailed": "Datenbankmigration fehlgeschlagen"
@@ -832,7 +832,7 @@
       "background": {
         "title": "Synchronisieren im Hintergrund",
         "summary": "Verbundene Banken werden gelesen, während die App geschlossen ist.",
-        "body": "Eine verbundene Bank wartet nicht darauf, dass du die App öffnest. Ein Hintergrundjob liest sie von selbst, und die Buchungsliste nach unten zu ziehen, tut dasselbe auf Abruf.\n\n---\n\n## Wann er läuft\n\nAndroid entscheidet. Die App bittet darum, höchstens alle fünfzehn Minuten geweckt zu werden, und das System wählt den Moment selbst, der auch viel später sein kann. Der Job ist nur registriert, solange er etwas zu tun hat: eine aktive Verbindung, eine automatische Kopie, eine wiederkehrende Zahlung, die sich selbst bucht.\n\n## Was ein Lauf tut\n\n1. Jede aktive Verbindung wird gefragt, was seit ihrem letzten erfolgreichen Sync passiert ist, höchstens einunddreißig Tage zurück.\n2. Neue Zeilen werden als Entwürfe geschrieben, außer **Von verbundenen Banken — als Entwurf** ist unter **Einstellungen › Transaktionen › Eingehende Buchungen** ausgeschaltet.\n3. Eine Zeile, die die Bank schon geschickt hat, wird an ihrer Kennung erkannt und nicht doppelt geschrieben.\n\nEine gerade hinzugefügte Verbindung beginnt in diesem Moment; die Vergangenheit holt sie nicht.\n\n## Wenn es scheitert\n\nEine Bank, die ablehnt, nicht erreichbar ist oder um eine Pause bittet, wird übersprungen, und die anderen Verbindungen machen weiter. Von ihr wird nichts geschrieben, und ihr letzter Sync bleibt, wo er war, sodass der nächste Lauf dieselbe Strecke erneut abfragt und dazwischen nichts verloren geht. Der Grund landet im Diagnoseprotokoll.\n\n> Derselbe Job legt automatische Kopien an, bucht wiederkehrende Zahlungen und aktualisiert Kurse. Jedes davon folgt seiner eigenen Einstellung."
+        "body": "Eine verbundene Bank wartet nicht darauf, dass du die App öffnest. Ein Hintergrundjob liest sie von selbst, und die Buchungsliste nach unten zu ziehen, tut dasselbe auf Abruf.\n\n---\n\n## Wann er läuft\n\nAndroid entscheidet. Die App bittet darum, höchstens alle fünfzehn Minuten geweckt zu werden, und das System wählt den Moment selbst, der auch viel später sein kann. Der Job ist nur registriert, solange er etwas zu tun hat: eine aktive Verbindung, eine automatische Kopie, eine wiederkehrende Zahlung, die sich selbst bucht.\n\n## Was ein Lauf tut\n\n1. Jede aktive Verbindung wird gefragt, was seit ihrem letzten erfolgreichen Sync passiert ist, höchstens einunddreißig Tage zurück.\n2. Neue Zeilen werden als Entwürfe geschrieben, außer **Banktransaktionen als Entwurf speichern** ist unter **Einstellungen › Transaktionen › Eingehende Buchungen** ausgeschaltet.\n3. Eine Zeile, die die Bank schon geschickt hat, wird an ihrer Kennung erkannt und nicht doppelt geschrieben.\n\nEine gerade hinzugefügte Verbindung beginnt in diesem Moment; die Vergangenheit holt sie nicht.\n\n## Wenn es scheitert\n\nEine Bank, die ablehnt, nicht erreichbar ist oder um eine Pause bittet, wird übersprungen, und die anderen Verbindungen machen weiter. Von ihr wird nichts geschrieben, und ihr letzter Sync bleibt, wo er war, sodass der nächste Lauf dieselbe Strecke erneut abfragt und dazwischen nichts verloren geht. Der Grund landet im Diagnoseprotokoll.\n\n> Derselbe Job legt automatische Kopien an, bucht wiederkehrende Zahlungen und aktualisiert Kurse. Jedes davon folgt seiner eigenen Einstellung."
       },
       "becomes": {
         "title": "Was aus einer Benachrichtigung wird",
@@ -879,7 +879,7 @@
       "sources": {
         "title": "Woher ein Eintrag kam",
         "summary": "Jede Buchung merkt sich, wer sie geschrieben hat.",
-        "body": "Eine Buchung von Hand und eine von der Bank verdienen nicht dasselbe Vertrauen, also trägt jede ihre Herkunft.\n\n---\n\n## Die Herkünfte\n\n- **Von Hand** — du hast sie getippt.\n- **Sprache** — dem Widget oder dem Assistenten diktiert.\n- **Assistent** — der Assistent hat sie vorgeschlagen, und du hast angenommen.\n- **Beleg** — aus dem Foto eines Belegs gelesen.\n- **Benachrichtigung** — aus einer Bankbenachrichtigung auf deinem Telefon gebaut.\n- **Bank-Sync** — von einer verbundenen Bank geholt.\n- **Import** — aus einer anderen App übernommen.\n- **Zeitplan** — von einer wiederkehrenden Regel angelegt.\n\n## Wo sie steht\n\nÖffne eine Buchung, und die Herkunft steht in der Liste der Details. Eine von einer verbundenen Bank geholte Buchung zeigt dort stattdessen den Namen dieser Verbindung, mit dem Moment ihrer Ankunft. Die Herkunft ändert sich danach nie: Eine Bankbuchung zu bearbeiten oder einen Beleg hineinzuscannen, lässt sie, wie sie war.\n\n---\n\n> Eine Buchung von einer verbundenen Bank kommt als Entwurf an, außer **Von verbundenen Banken — als Entwurf** ist unter **Einstellungen › Transaktionen › Eingehende Buchungen** ausgeschaltet. Ein Entwurf ist deiner zum Annehmen, Bearbeiten oder Verwerfen, und er bleibt bis dahin aus den Berichten heraus."
+        "body": "Eine Buchung von Hand und eine von der Bank verdienen nicht dasselbe Vertrauen, also trägt jede ihre Herkunft.\n\n---\n\n## Die Herkünfte\n\n- **Von Hand** — du hast sie getippt.\n- **Sprache** — dem Widget oder dem Assistenten diktiert.\n- **Assistent** — der Assistent hat sie vorgeschlagen, und du hast angenommen.\n- **Beleg** — aus dem Foto eines Belegs gelesen.\n- **Benachrichtigung** — aus einer Bankbenachrichtigung auf deinem Telefon gebaut.\n- **Bank-Sync** — von einer verbundenen Bank geholt.\n- **Import** — aus einer anderen App übernommen.\n- **Zeitplan** — von einer wiederkehrenden Regel angelegt.\n\n## Wo sie steht\n\nÖffne eine Buchung, und die Herkunft steht in der Liste der Details. Eine von einer verbundenen Bank geholte Buchung zeigt dort stattdessen den Namen dieser Verbindung, mit dem Moment ihrer Ankunft. Die Herkunft ändert sich danach nie: Eine Bankbuchung zu bearbeiten oder einen Beleg hineinzuscannen, lässt sie, wie sie war.\n\n---\n\n> Eine Buchung von einer verbundenen Bank kommt als Entwurf an, außer **Banktransaktionen als Entwurf speichern** ist unter **Einstellungen › Transaktionen › Eingehende Buchungen** ausgeschaltet. Ein Entwurf ist deiner zum Annehmen, Bearbeiten oder Verwerfen, und er bleibt bis dahin aus den Berichten heraus."
       }
     },
     "accounts": {
@@ -963,8 +963,8 @@
     "budgets": {
       "setting": {
         "title": "Ein Limit setzen",
-        "summary": "Eine Kategorie, ein Betrag und wie oft alles neu beginnt.",
-        "body": "Ein Budget ist ein Limit für eine Kategorie. Es trägt einen Betrag, die Währung dieses Betrags und einen Zeitraum — wöchentlich, monatlich, vierteljährlich oder jährlich.\n\n---\n\n## Was ein Zeitraum bedeutet\n\nDer Zeitraum ist keine Zeitspanne, deren Beginn du wählst; er ist ein Rhythmus. Ein Monatsbudget beginnt am Ersten jedes Monats neu, ein Wochenbudget zu Beginn jeder Woche. Was vor dem Wechsel ausgegeben wurde, bleibt beim Zeitraum, zu dem es gehörte.\n\n## Genau eine Kategorie\n\nEin Limit zählt die Kategorie, auf der es gesetzt ist, und nichts darunter. Ein Budget auf Essen hält, was unter Essen selbst geschrieben wurde; der Kaffee unter Kaffee braucht ein eigenes Budget.\n\n## Ein Budget an ein Konto binden\n\nEin Budget kann auf ein einziges Konto beschränkt werden. Ohne diese Angabe zählt es die Kategorie, egal woher das Geld kam.\n\n> Ein Limit ist ein Maß, keine Regel. Nichts wird blockiert, wenn es überschritten ist; die Zahl schlägt einfach um und sagt es dir."
+        "summary": "Ein Name, ein Betrag, eine Kategorie und wie oft alles neu beginnt.",
+        "body": "Ein Budget ist ein Limit mit eigenem Namen. Es trägt einen Betrag, die Währung dieses Betrags, eine Kategorie oder alle und einen Zeitraum — wöchentlich, monatlich, vierteljährlich oder jährlich.\n\n---\n\n## Was ein Zeitraum bedeutet\n\nDer Zeitraum ist keine Zeitspanne, deren Beginn du wählst; er ist ein Rhythmus. Ein Monatsbudget beginnt am Ersten jedes Monats neu, ein Wochenbudget zu Beginn jeder Woche. Was vor dem Wechsel ausgegeben wurde, bleibt beim Zeitraum, zu dem es gehörte.\n\n## Ein eigener Zeitraum\n\nSchalte **Eigener Zeitraum** ein, um einem Budget stattdessen einen Anfang und ein Ende zu geben. Es wiederholt sich nicht; es gilt nur zwischen diesen beiden Daten.\n\n## Eine Kategorie oder alle\n\nEin Limit zählt die Kategorie, auf der es gesetzt ist, und nichts darunter. Ein Budget auf Essen hält, was unter Essen selbst geschrieben wurde; der Kaffee unter Kaffee braucht ein eigenes Budget. **Alle Kategorien** zählt jede Ausgabe auf einmal.\n\n## Ein Budget an ein Konto binden\n\nEin Budget kann auf ein einziges Konto beschränkt werden. Bleibt es bei **Alle Konten**, zählt es die Kategorie, egal woher das Geld kam.\n\n> Ein Limit ist ein Maß, keine Regel. Nichts wird blockiert, wenn es überschritten ist; die Zahl schlägt einfach um und sagt es dir."
       },
       "counting": {
         "title": "Was dagegen zählt",
@@ -993,7 +993,7 @@
       "recurring": {
         "title": "Wiederkehrende Zahlungen",
         "summary": "Was erstellt wird, wann und was auf Sie wartet.",
-        "body": "Miete, ein Abonnement, ein Gehalt — Geld, das sich nach einem Zeitplan bewegt, kann einmal geschrieben werden und sich wiederholen.\n\n---\n\n## Was eine Wiederholung enthält\n\nEine vollständige Transaktion — Betrag, Konto, Kategorie, Zahlungsempfänger, Notiz — und ein Rhythmus: täglich, wöchentlich, monatlich oder jährlich, ab einem Datum Ihrer Wahl.\n\n## Wann sie ausgeführt wird\n\nDie App prüft dies bei jedem Start, und ein Hintergrundprozess prüft es, während sie geschlossen ist. Jeder fällig gewordene Lauf seit der letzten Prüfung wird erstellt, sodass ein Telefon, das eine Woche lang ausgeschaltet war, die Einträge nachholt, anstatt sie zu verlieren.\n\n## Erinnerungen\n\nJede wiederkehrende Zahlung, die Sie manuell buchen, hat ihre eigene Erinnerung: standardmäßig einen Tag vor Fälligkeit um 12:00. In ihrem Editor legen Sie fest, wie viele Tage vorher und um welche Uhrzeit, oder schalten die Erinnerung aus. Eine Zahlung, die automatisch gebucht wird, braucht keine Erinnerung und bekommt keine.\n\n## Sie anhalten\n\nEine Wiederholung kann angehalten oder gelöscht werden, ohne dass dies die bereits erstellten Transaktionen berührt. Sie sind jetzt gewöhnliche Zeilen.\n\n> Es wird nichts erraten. Eine Wiederholung erstellt genau das, was Sie hineingeschrieben haben, an dem Tag, an dem sie fällig ist, und passt niemals einen Betrag von sich aus an."
+        "body": "Miete, ein Abonnement, ein Gehalt — Geld, das sich nach einem Zeitplan bewegt, kann einmal geschrieben werden und sich wiederholen.\n\n---\n\n## Was eine Wiederholung enthält\n\nEine vollständige Transaktion — Name, Betrag, Währung, Konto, Kategorie — und ein Rhythmus: täglich, wöchentlich, monatlich oder jährlich.\n\n## Wann sie ausgeführt wird\n\nDie App prüft dies bei jedem Start, und ein Hintergrundprozess prüft es, während sie geschlossen ist. Jeder fällig gewordene Lauf seit der letzten Prüfung wird erstellt, sodass ein Telefon, das eine Woche lang ausgeschaltet war, die Einträge nachholt, anstatt sie zu verlieren.\n\n## Entwurf oder nicht\n\n**Als Entwurf anlegen** entscheidet, wie jeder Lauf ankommt: als Entwurf, der darauf wartet, dass Sie ihn annehmen, oder gleich angenommen.\n\n## Erinnerungen\n\nJede wiederkehrende Zahlung, die als Entwurf angelegt wird, hat ihre eigene Erinnerung: standardmäßig einen Tag vor Fälligkeit um 12:00. In ihrem Editor legen Sie fest, wie viele Tage vorher und um welche Uhrzeit, oder schalten die Erinnerung aus. Eine Zahlung, die als angenommen angelegt wird, braucht keine Erinnerung und bekommt keine.\n\n## Sie anhalten\n\nEine Wiederholung kann gelöscht werden, ohne dass dies die bereits erstellten Transaktionen berührt. Sie sind jetzt gewöhnliche Zeilen.\n\n> Es wird nichts erraten. Eine Wiederholung erstellt genau das, was Sie hineingeschrieben haben, an dem Tag, an dem sie fällig ist, und passt niemals einen Betrag von sich aus an."
       },
       "widget": {
         "title": "Das Widget und der Komposer",
@@ -1025,7 +1025,7 @@
       "appearance": {
         "title": "Das Aussehen einstellen",
         "summary": "Thema, Akzent, Sättigung, Fläche und Farben, die lesbar bleiben.",
-        "body": "Alles am Aussehen liegt unter **Erscheinungsbild**, und jede Änderung ist in der Vorschau über den Reglern zu sehen.\n\n---\n\n## Design\n\nHell, dunkel oder wie das Telefon gerade eingestellt ist. Alle drei sind vollständig gezeichnet — dunkel ist kein Filter über hell.\n\n## Akzent\n\nVierzehn Farben oder dein eigener Farbton vom Rad. Der Akzent bestimmt Schaltflächen, Markierungen und die Tönung der Flächen.\n\n## Sättigung und Flächen\n\n- **Sättigung** — kräftig, normal oder gedämpft, je nachdem, wie laut die Farben sein sollen.\n- **Flächen** — getönt folgt dem Akzentton, monochrom bleibt bei Schwarz und Grau und lässt Farbe nur dort, wo sie etwas bedeutet: bei Beträgen und Bedienelementen.\n\n## Farbsehen\n\nDeuteranopie, Protanopie, Tritanopie und Achromatopsie ersetzen die Farben für Einnahmen, Ausgaben und Umbuchungen jeweils durch einen Satz, der unterscheidbar bleibt. Achromatopsie nimmt den Flächen die Farbe ganz.\n\n## Textgröße\n\nFolgt der Größe aus Androids Bedienungshilfen oder wird hier eigenständig gesetzt.\n\n## Die Bildschirme, die du behältst\n\nDie App beginnt mit **Buchungen** allein. Mit nur einem Bildschirm gibt es keine Reiterleiste, und der Bildschirm heißt einfach Buchungen. Unter **Reiter** kannst du Kalender, Budgets, Berichte und wiederkehrende Zahlungen hinzufügen — bis zu fünf Bildschirme, in der Reihenfolge, in die du sie ziehst. Buchungen bleibt immer. Ab zwei erscheint die Leiste, und der Bildschirm heißt Übersicht.\n\n> Auch die Berichte werden hier geordnet: **Berichtsbereiche** legt fest, welche davon die Leiste hält und in welcher Reihenfolge."
+        "body": "Alles am Aussehen liegt unter **Erscheinungsbild**, und jede Änderung ist in der Vorschau über den Reglern zu sehen.\n\n---\n\n## Design\n\nHell, dunkel oder wie das Telefon gerade eingestellt ist. Alle drei sind vollständig gezeichnet — dunkel ist kein Filter über hell.\n\n## Akzent\n\nVierzehn Farben oder dein eigener Farbton vom Rad. Der Akzent bestimmt Schaltflächen, Markierungen und die Tönung der Flächen.\n\n## Sättigung und Flächen\n\n- **Sättigung** — kräftig, normal oder gedämpft, je nachdem, wie laut die Farben sein sollen.\n- **Flächen** — getönt folgt dem Akzentton, monochrom bleibt bei Schwarz und Grau und lässt Farbe nur dort, wo sie etwas bedeutet: bei Beträgen und Bedienelementen.\n\n## Farbsehen\n\nDeuteranopie, Protanopie, Tritanopie und Achromatopsie färben jeweils den ganzen Bildschirm so um, dass seine Farben unterscheidbar bleiben. Achromatopsie macht ihn grau.\n\n## Textgröße\n\nFolgt der Größe aus Androids Bedienungshilfen oder wird hier eigenständig gesetzt.\n\n## Die Bildschirme, die du behältst\n\nDie App beginnt mit **Buchungen** allein. Mit nur einem Bildschirm gibt es keine Reiterleiste, und der Bildschirm heißt einfach Buchungen. Unter **Reiter** kannst du Kalender, Budgets, Berichte und wiederkehrende Zahlungen hinzufügen — bis zu fünf Bildschirme, in der Reihenfolge, in die du sie ziehst. Buchungen bleibt immer. Ab zwei erscheint die Leiste, und der Bildschirm heißt Übersicht.\n\n> Auch die Berichte werden hier geordnet: **Berichtsbereiche** legt fest, welche davon die Leiste hält und in welcher Reihenfolge."
       },
       "sheets": {
         "title": "Blätter und Rückfragen",
@@ -1066,14 +1066,12 @@
     "edit": "Zeitplan bearbeiten",
     "empty": "Noch nichts Wiederkehrendes",
     "emptyHint": "Ein Zeitplan schreibt die Buchung am Fälligkeitstag für dich.",
-    "untitled": "Wiederkehrende Zahlung",
-    "interval": "Alle",
-    "autoPost": "Automatisch buchen",
-    "autoPostHint": "Die Buchung am Fälligkeitstag ohne Nachfrage schreiben.",
+    "untitled": "Transaktion",
+    "name": "Name",
+    "asDraft": "Als Entwurf anlegen",
     "reminder": "Erinnerung",
-    "skip": "Nächste überspringen",
-    "runNow": "Fällige jetzt ausführen",
     "finished": "Beendet",
+    "next": "Nächste: {{date}}",
     "frequencies": {
       "daily": "Täglich",
       "weekly": "Wöchentlich",
@@ -1081,6 +1079,7 @@
       "yearly": "Jährlich"
     },
     "errors": {
+      "name": "Gib einen Namen ein.",
       "account": "Wähle das Konto, von dem gezahlt wird.",
       "amount": "Der Betrag muss über null liegen."
     },
@@ -1158,12 +1157,11 @@
     "custom": "Eigene",
     "clearAll": "Alle Benachrichtigungen löschen",
     "cleared": "Benachrichtigungen gelöscht",
-    "autoDraft": "Aus Benachrichtigungen — Entwürfe selbst anlegen",
+    "autoDraft": "Entwürfe aus Benachrichtigungen erstellen",
     "autoDraftHint": "Eine Meldung aus einer verknüpften App wird zum Buchungsentwurf."
   },
   "cashFlow": {
     "title": "Geldfluss",
-    "thisMonth": "Dieser Monat",
     "incoming": "Eingegangen",
     "outgoing": "Abgeflossen",
     "net": "Gesamt"

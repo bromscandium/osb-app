@@ -57,3 +57,5 @@ modules/*/android/build/
 # --- mutation testing output ---
 /reports/
 /.stryker-tmp/
+/coverage/
+/.build-number

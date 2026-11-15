@@ -17,6 +17,7 @@ import {
   type CalendarView,
 } from '@/features/calendar/domain/by-category';
 import { TransactionListRow } from '@/features/transactions/components/TransactionListRow';
+import { useAccountFaces } from '@/features/transactions/hooks/useAccountFaces';
 import { ScreenList, ScreenSectionList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
 import { ScrollArea } from '@/components/layout/ScrollArea';
@@ -30,7 +31,7 @@ import {
   startOfMonth,
 } from '@/features/calendar/domain/month';
 import {
-  monthTotal,
+  periodTotal,
   rowsInRange,
   summariseByDay,
 } from '@/features/calendar/domain/summary';
@@ -72,6 +73,7 @@ const CalendarScreen = () => {
     [bounds.from, bounds.to],
   );
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
+  const { accountNames, accountsById } = useAccountFaces();
 
   const pickDay = (key: string) => {
     if (rangeEnd !== null || key <= selected) {
@@ -101,6 +103,8 @@ const CalendarScreen = () => {
     [rows, selected, rangeEnd],
   );
 
+  const shownTotal = periodTotal(summaries, selected, rangeEnd ?? selected);
+
   const sections = useMemo(
     () => summariseByCategory(dayRows, baseCurrency, t('categories.other')),
     [dayRows, baseCurrency, t],
@@ -108,25 +112,9 @@ const CalendarScreen = () => {
 
   useFolderChrome(null);
 
-  return (
-    <Screen padded={false} edges={{ top: false }}>
-      <FolderBar>
-        <MonthPicker
-          month={month}
-          locale={locale}
-          subtitle={`${t('calendar.monthTotal')}: ${formatMoney(
-            monthTotal(summaries, month),
-            baseCurrency,
-            { locale },
-          )}`}
-          onMonthChange={setMonth}
-        />
-        <Text variant="caption" className="pt-1 text-center" numberOfLines={1}>
-          {periodTitle(selected, rangeEnd, locale)}
-        </Text>
-      </FolderBar>
-
-      <View className={`border-b border-border py-3 ${LAYOUT.screenX}`}>
+  const header = (
+    <View>
+      <View className="-mx-4 border-b border-border px-4 py-3">
         <MonthGrid
           month={month}
           locale={locale}
@@ -150,7 +138,7 @@ const CalendarScreen = () => {
         />
       </View>
 
-      <View className={`pt-3 ${LAYOUT.screenX}`}>
+      <View className="pt-3">
         <Segmented
           value={view}
           onChange={setView}
@@ -162,9 +150,27 @@ const CalendarScreen = () => {
           }))}
         />
       </View>
+    </View>
+  );
+
+  return (
+    <Screen padded={false} edges={{ top: false }}>
+      <FolderBar>
+        <MonthPicker
+          month={month}
+          locale={locale}
+          subtitle={formatMoney(shownTotal, baseCurrency, { locale })}
+          subtitleTone={balanceTone(shownTotal)}
+          onMonthChange={setMonth}
+        />
+        <Text variant="caption" className="pt-1 text-center" numberOfLines={1}>
+          {periodTitle(selected, rangeEnd, locale)}
+        </Text>
+      </FolderBar>
 
       {dayRows.length === 0 ? (
         <ScrollArea className="flex-1">
+          <View className={`pb-8 ${LAYOUT.screenX}`}>{header}</View>
           <EmptyState
             icon="CalendarDays"
             title={t('calendar.empty')}
@@ -173,19 +179,28 @@ const CalendarScreen = () => {
         </ScrollArea>
       ) : view === 'time' ? (
         <ScreenList
+          ListHeaderComponent={header}
+          maintainVisibleContentPosition={{ disabled: true }}
           data={dayRows}
           keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
             <TransactionListRow
+              list="day"
+              index={index}
               row={item}
               locale={locale}
               baseCurrency={baseCurrency}
+              counterAccountName={accountNames.get(item.counterAccountId ?? '')}
+              fromAccount={accountsById.get(item.accountId ?? '') ?? null}
+              toAccount={accountsById.get(item.counterAccountId ?? '') ?? null}
               onPress={openRow}
             />
           )}
         />
       ) : (
         <ScreenSectionList
+          ListHeaderComponent={header}
+          maintainVisibleContentPosition={{ disabled: true }}
           sections={sections}
           keyExtractor={(item) => item.key}
           stickySectionHeadersEnabled
@@ -231,12 +246,23 @@ const CalendarScreen = () => {
 
               {openCategory === item.key ? (
                 <View className="pl-4">
-                  {item.rows.map((row) => (
+                  {item.rows.map((row, at) => (
                     <TransactionListRow
+                      list="category"
+                      index={at}
                       key={row.id}
                       row={row}
                       locale={locale}
                       baseCurrency={baseCurrency}
+                      counterAccountName={accountNames.get(
+                        row.counterAccountId ?? '',
+                      )}
+                      fromAccount={
+                        accountsById.get(row.accountId ?? '') ?? null
+                      }
+                      toAccount={
+                        accountsById.get(row.counterAccountId ?? '') ?? null
+                      }
                       onPress={openRow}
                     />
                   ))}

@@ -31,6 +31,7 @@ export const reminderTiming = (row: DueRecurrence): NoticeTiming | null =>
     : null;
 
 export const daysBeforeFrom = (typed: string): number => {
+  // Stryker disable next-line MethodExpression: Number() ignores surrounding whitespace, so trimming before it changes nothing
   const held = Math.trunc(Number(typed.trim().replace(',', '.')));
 
   if (typed.trim() === '' || !Number.isFinite(held) || held < 0) {
@@ -42,6 +43,7 @@ export const daysBeforeFrom = (typed: string): number => {
 
 const reminderOf = (row: DueRecurrence): Reminder | null => {
   const timing = reminderTiming(row);
+  // Stryker disable next-line ConditionalExpression: a null next run already fails Date.parse inside aheadOf, which returns no reminder
   if (row.autoPost || row.nextRunAt === null || !timing) return null;
 
   const at = aheadOf(row.nextRunAt, timing);
@@ -60,6 +62,7 @@ export const remindersFor = (
     .sort((left, right) => left.at.localeCompare(right.at));
 
 export const heldIds = (stored: string | null): Record<string, string> => {
+  // Stryker disable next-line ConditionalExpression: JSON.parse of null gives null and of an empty string throws, and both already end in an empty record
   if (!stored) return {};
 
   try {

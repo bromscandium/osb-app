@@ -22,11 +22,9 @@ export const widgetAccent = async (): Promise<string> => {
     readSetting('preferences.customLightness'),
   ]);
 
-  return accentPairFor(
-    known(accent),
-    'dark',
-    hue ? normaliseHue(Number(hue)) : DEFAULT_CUSTOM_HUE,
-    saturation ? Number(saturation) : undefined,
-    lightness ? Number(lightness) : undefined,
-  ).accent;
+  return accentPairFor(known(accent), 'dark', {
+    hue: hue ? normaliseHue(Number(hue)) : DEFAULT_CUSTOM_HUE,
+    saturation: saturation ? Number(saturation) : undefined,
+    lightness: lightness ? Number(lightness) : undefined,
+  }).accent;
 };

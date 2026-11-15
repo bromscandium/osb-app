@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { EntityBadge } from '@/components/rows/EntityBadge';
+import { PairBadge, type BadgeSide } from '@/components/rows/PairBadge';
 import { Text } from '@/components/ui/Text';
 import { formatMoney, microsFromRaw, type Micros } from '@/lib/money';
 import { LAYOUT } from '@/config/spacing';
-import { useTheme } from '@/lib/theme';
 import { budgetProgress, remainingAmount } from '../domain/window';
 
 interface Props {
@@ -17,7 +16,8 @@ interface Props {
   currency: string;
   locale: string;
   daysLeft: number;
-  accountName?: string | null;
+  period: string;
+  account: BadgeSide;
   onPress: () => void;
 }
 
@@ -30,11 +30,11 @@ export const BudgetRow = ({
   currency,
   locale,
   daysLeft,
-  accountName,
+  period,
+  account,
   onPress,
 }: Props) => {
   const { t } = useTranslation();
-  const theme = useTheme();
 
   const progress = budgetProgress(spent, amount);
   const left = microsFromRaw(remainingAmount(spent, amount));
@@ -45,47 +45,30 @@ export const BudgetRow = ({
       accessibilityRole="button"
       accessibilityLabel={name}
       onPress={onPress}
-      className="border-b border-border py-3 active:opacity-70"
+      className="py-3 active:opacity-70"
     >
       <View className={`flex-row items-center ${LAYOUT.inlineGap}`}>
-        <EntityBadge
-          name={name}
-          icon={icon}
-          color={color}
+        <PairBadge
+          from={{ name, icon, color }}
+          to={account}
           fallback="Target"
-          size={32}
         />
 
         <View className="flex-1">
           <Text variant="label">{name}</Text>
           <Text variant="caption">
-            {[accountName, t('budgets.daysLeft', { count: daysLeft })]
-              .filter(Boolean)
-              .join(' · ')}
+            {`${period} · ${t('budgets.daysLeft', { count: daysLeft })}`}
           </Text>
         </View>
 
         <View className="items-end">
-          <Text tone={over ? 'expense' : 'default'}>
-            {formatMoney(left, currency, { locale })}
+          <Text tone={over ? 'expense' : 'income'}>
+            {formatMoney(microsFromRaw(Math.abs(left)), currency, { locale })}
           </Text>
           <Text variant="caption">
-            {formatMoney(amount, currency, { locale })}
+            {over ? t('budgets.overLimit') : t('budgets.leftToSpend')}
           </Text>
         </View>
-      </View>
-
-      <View
-        className="mt-3 h-2 overflow-hidden rounded-full"
-        style={{ backgroundColor: theme.muted }}
-      >
-        <View
-          style={{
-            width: `${Math.min(100, progress * 100)}%`,
-            height: '100%',
-            backgroundColor: over ? theme.expense : theme.primary,
-          }}
-        />
       </View>
     </Pressable>
   );

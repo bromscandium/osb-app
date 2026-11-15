@@ -156,7 +156,7 @@ const useSuggestions = (enabled: boolean, typed: string) => {
     () => itemHistoryQuery(),
     ['transactions', 'transaction_items'],
     [],
-    typing,
+    { enabled: typing },
   );
 
   return useMemo(

@@ -3,7 +3,7 @@ import * as Linking from 'expo-linking';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Stack } from '@/components/layout/Stack';
-import { buildLine } from '@/features/settings/domain/build-line';
+import { buildLine, shownVersion } from '@/features/settings/domain/build-line';
 import { DiagnosticsSection } from '@/features/settings/components/DiagnosticsSection';
 import { readBuild } from '@modules/osb-build';
 
@@ -39,7 +39,7 @@ const AboutScreen = () => {
           <View className="flex-row items-center pt-3">
             <Text className="flex-1">{t('settings.version')}</Text>
             <Text variant="caption">
-              {Constants.expoConfig?.version ?? '1.0.0'}
+              {shownVersion(readBuild(), Constants.expoConfig?.version)}
             </Text>
           </View>
           {BUILD ? (

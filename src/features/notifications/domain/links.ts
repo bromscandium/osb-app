@@ -126,8 +126,10 @@ export const accountFor = (
   links: readonly NoticeLink[],
   packageName: string,
   card: string | null,
-  currency: string | null = null,
-  accounts: readonly LinkedAccount[] = [],
+  {
+    currency = null,
+    accounts = [],
+  }: { currency?: string | null; accounts?: readonly LinkedAccount[] } = {},
 ): string | null => {
   const wanted = clean(card);
   const mine = linksFor(links, packageName);

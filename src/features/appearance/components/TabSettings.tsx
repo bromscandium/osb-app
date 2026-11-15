@@ -2,11 +2,12 @@ import GripVertical from 'lucide-react-native/icons/grip-vertical';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Reanimated, {
   useAnimatedStyle,
   useSharedValue,
   withTiming,
+  type SharedValue,
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
@@ -76,33 +77,14 @@ export const TabSettings = ({
     ...entries.map((tab) => tab.name).filter((name) => !live.includes(name)),
   ];
 
-  const dragOf = (name: string, order: readonly string[]) =>
-    Gesture.Pan()
-      .activateAfterLongPress(HOLD_MS)
-      .onStart(() => {
-        slid.value = 0;
-        lift.value = 0;
-        base.value = [...order];
-        scheduleOnRN(setHeld, name);
-      })
-      .onUpdate((event) => {
-        const room = event.translationY - slid.value * ROW;
-        const at = base.value.indexOf(name) + slid.value;
-
-        if (room > ROW / 2 && at < order.length - 1) {
-          slid.value += 1;
-          scheduleOnRN(place, name, slid.value);
-        } else if (room < -ROW / 2 && at > 0) {
-          slid.value -= 1;
-          scheduleOnRN(place, name, slid.value);
-        }
-
-        lift.value = event.translationY - slid.value * ROW;
-      })
-      .onFinalize(() => {
-        lift.value = withTiming(0, { duration: 120 });
-        scheduleOnRN(settle);
-      });
+  const drag: DragShared = {
+    slid,
+    lift,
+    base,
+    hold: setHeld,
+    place,
+    settle,
+  };
 
   return (
     <View>
@@ -121,7 +103,9 @@ export const TabSettings = ({
             shown={on}
             dragging={held === name}
             lift={lift}
-            gesture={on ? dragOf(name, live) : Gesture.Pan()}
+            name={name}
+            order={live}
+            drag={drag}
             draggable={on && live.length > 1}
             dragLabel={t('appearance.reorder')}
             checkable={switchEnabled}
@@ -138,13 +122,80 @@ export const TabSettings = ({
   );
 };
 
+interface DragShared {
+  slid: SharedValue<number>;
+  lift: SharedValue<number>;
+  base: SharedValue<string[]>;
+  hold: (name: string) => void;
+  place: (name: string, delta: number) => void;
+  settle: () => void;
+}
+
+interface GripProps {
+  name: string;
+  order: readonly string[];
+  drag: DragShared;
+  label: string;
+  color: string;
+}
+
+const DragGrip = ({ name, order, drag, label, color }: GripProps) => {
+  const { slid, lift, base, hold, place, settle } = drag;
+
+  const gesture = usePanGesture({
+    activateAfterLongPress: HOLD_MS,
+    onActivate: () => {
+      'worklet';
+      slid.set(0);
+      lift.set(0);
+      base.set([...order]);
+      scheduleOnRN(hold, name);
+    },
+    onUpdate: (event) => {
+      'worklet';
+      const room = event.translationY - slid.get() * ROW;
+      const at = base.get().indexOf(name) + slid.get();
+
+      if (room > ROW / 2 && at < order.length - 1) {
+        slid.set(slid.get() + 1);
+        scheduleOnRN(place, name, slid.get());
+      } else if (room < -ROW / 2 && at > 0) {
+        slid.set(slid.get() - 1);
+        scheduleOnRN(place, name, slid.get());
+      }
+
+      lift.set(event.translationY - slid.get() * ROW);
+    },
+    onFinalize: () => {
+      'worklet';
+      lift.set(withTiming(0, { duration: 120 }));
+      scheduleOnRN(settle);
+    },
+  });
+
+  return (
+    <GestureDetector gesture={gesture}>
+      <View
+        accessible
+        accessibilityRole="adjustable"
+        accessibilityLabel={label}
+        className="h-9 w-7 items-center justify-center"
+      >
+        <GripVertical size={18} color={color} />
+      </View>
+    </GestureDetector>
+  );
+};
+
 interface RowProps {
   label: string;
   icon: IconName;
   shown: boolean;
   dragging: boolean;
-  lift: ReturnType<typeof useSharedValue<number>>;
-  gesture: ReturnType<typeof Gesture.Pan>;
+  lift: SharedValue<number>;
+  name: string;
+  order: readonly string[];
+  drag: DragShared;
   draggable: boolean;
   dragLabel: string;
   checkable: boolean;
@@ -158,7 +209,9 @@ const TabRow = ({
   shown,
   dragging,
   lift,
-  gesture,
+  name,
+  order,
+  drag,
   draggable,
   dragLabel,
   checkable,
@@ -175,16 +228,13 @@ const TabRow = ({
     <Reanimated.View style={float}>
       <View className="flex-row items-center gap-3" style={{ height: ROW }}>
         {draggable ? (
-          <GestureDetector gesture={gesture}>
-            <View
-              accessible
-              accessibilityRole="adjustable"
-              accessibilityLabel={dragLabel}
-              className="h-9 w-7 items-center justify-center"
-            >
-              <GripVertical size={18} color={theme.mutedForeground} />
-            </View>
-          </GestureDetector>
+          <DragGrip
+            name={name}
+            order={order}
+            drag={drag}
+            label={dragLabel}
+            color={theme.mutedForeground}
+          />
         ) : (
           <View className="h-9 w-7" />
         )}

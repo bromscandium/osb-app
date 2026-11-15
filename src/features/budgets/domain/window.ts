@@ -102,5 +102,16 @@ export const windowFor = (span: BudgetSpan, today: Date): Window => {
   return { from: startOfDay(from), to: endOfDay(to) };
 };
 
+const windowBefore = (current: Window): Window => {
+  const to = new Date(current.from.getTime() - 1);
+  const from = new Date(
+    to.getTime() - (current.to.getTime() - current.from.getTime()),
+  );
+
+  return { from: startOfDay(from), to };
+};
+
 export const previousWindowFor = (span: BudgetSpan, today: Date): Window =>
-  span.endsOn ? windowFor(span, today) : previousWindow(span.period, today);
+  span.endsOn
+    ? windowBefore(windowFor(span, today))
+    : previousWindow(span.period, today);

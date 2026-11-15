@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 
 import { sweepConnections } from '@/features/banks/domain/sweep';
+import { withMonobankPatience } from '@/lib/providers/monobank';
 import { useFormattingStore } from '@/store/formatting';
 import { useRatesStore } from '@/store/rates';
 
@@ -19,9 +20,9 @@ export const useManualSweep = (): ManualSweep => {
 
     setSyncing(true);
 
-    await sweepConnections(new Date(), table, baseCurrency).catch(
-      () => undefined,
-    );
+    await withMonobankPatience(() =>
+      sweepConnections(new Date(), table, baseCurrency),
+    ).catch(() => undefined);
 
     setSyncing(false);
   }, [syncing, table, baseCurrency]);

@@ -1,10 +1,11 @@
 import { connectionListQuery } from '@/lib/db/repositories/connections';
-import { readSetting } from '@/lib/db/repositories/settings';
+import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 import { draftFirst, DRAFT_FIRST_KEY } from './draft-first';
 import type { RateTable } from '@/features/rates/domain/api';
 import { readCredentials } from './credentials';
 import { syncConnection } from './sync';
 import { logger } from '@/lib/log';
+import { oneAtATime } from './serial';
 
 const log = logger('bank');
 
@@ -17,11 +18,15 @@ export interface SweepReport {
 export const anythingToSync = async (): Promise<boolean> =>
   (await connectionListQuery()).some((row) => row.enabled);
 
-export const sweepConnections = async (
+export const LAST_SWEEP_KEY = 'bank.lastSweepAt';
+
+const sweepEvery = async (
   now: Date,
   table: RateTable | null,
   baseCurrency: string,
 ): Promise<SweepReport> => {
+  await writeSetting(LAST_SWEEP_KEY, now.toISOString());
+
   const report: SweepReport = { synced: 0, written: 0, failed: 0 };
   const writeAs = draftFirst(await readSetting(DRAFT_FIRST_KEY))
     ? 'draft'
@@ -72,3 +77,4 @@ export const sweepConnections = async (
 
   return report;
 };
+export const sweepConnections = oneAtATime(sweepEvery);

@@ -28,7 +28,6 @@
     "now": "Bây giờ",
     "archive": "Lưu trữ",
     "notImplemented": "Chưa làm",
-    "selectAll": "Chọn tất cả",
     "showAll": "Hiện tất cả",
     "clear": "Xoá"
   },
@@ -111,6 +110,7 @@
     "splitPart": "Phần {{index}}",
     "splitRunning": "Tổng đang tính",
     "splitRemaining": "Còn {{amount}} chưa phân bổ",
+    "filterTransfersFrom": "Chuyển từ",
     "filterTransfers": "Chuyển sang",
     "time": "Giờ",
     "tags": "Thẻ",
@@ -162,7 +162,7 @@
     "assistantButton": "Nút trợ lý trong giao dịch",
     "assistantVoiceFirst": "Nghe ngay lập tức",
     "assistantAutoSave": "Lưu thay đổi của trợ lý mà không hỏi",
-    "bankDraftFirst": "Từ ngân hàng đã kết nối — dạng nháp",
+    "bankDraftFirst": "Lưu giao dịch ngân hàng dưới dạng nháp",
     "useAssistant": "Dùng trợ lý",
     "deleteChosen_other": "Xoá {{count}} giao dịch?",
     "splitParts_other": "{{count}} phần",
@@ -228,12 +228,12 @@
     "title": "Ngân sách",
     "empty": "Chưa có ngân sách nào",
     "emptyHint": "Đặt hạn mức cho một hạng mục để thấy nó ở đây.",
-    "remaining": "Còn {{amount}}",
-    "overspent": "Vượt {{amount}}",
     "new": "Ngân sách mới",
     "edit": "Sửa ngân sách",
     "category": "Hạng mục",
     "amount": "Số tiền",
+    "name": "Tên",
+    "limit": "Hạn mức chi tiêu",
     "periods": {
       "weekly": "Hằng tuần",
       "monthly": "Hằng tháng",
@@ -241,20 +241,22 @@
       "yearly": "Hằng năm"
     },
     "errors": {
-      "category": "Hãy chọn hạng mục để lập ngân sách.",
+      "name": "Hãy nhập tên.",
       "amount": "Số tiền phải lớn hơn không."
     },
     "account": "Tài khoản",
     "allAccounts": "Mọi tài khoản",
+    "allCategories": "Tất cả danh mục",
     "daysLeft_other": "Còn {{count}} ngày",
     "overTitle": "Vượt ngân sách",
     "nearTitle": "Ngân sách sắp hết",
     "overBody": "{{name}}: chi tiêu đã vượt hạn mức",
     "nearBody": "{{name}}: còn chưa tới một phần mười",
-    "runsBetween": "Giữa hai ngày",
-    "runsBetweenHint": "Không lặp lại — chỉ tồn tại trong khoảng đó.",
+    "runsBetween": "Khoảng thời gian tùy chọn",
     "startsOn": "Từ",
-    "endsOn": "Đến"
+    "endsOn": "Đến",
+    "leftToSpend": "còn lại",
+    "overLimit": "vượt hạn mức"
   },
   "reports": {
     "title": "Báo cáo",
@@ -291,7 +293,6 @@
     "account": "Tài khoản",
     "allAccounts": "Tất cả tài khoản",
     "grain": "Hiển thị theo",
-    "grainHint": "Chọn theo kỳ. Có thể đổi.",
     "spanMonth": "Tháng",
     "spanQuarter": "Quý",
     "spanYear": "Năm",
@@ -325,7 +326,6 @@
     "newParent": "Hạng mục cha mới",
     "other": "Khác",
     "otherHint": "Mọi thứ không có hạng mục sẽ rơi vào đây. Không thể xoá nó.",
-    "description": "Mô tả",
     "topLevel": "Cấp cao nhất",
     "inside": "Trong {{parent}}",
     "levelHint": "Thêm hạng mục cấp {{level}}",
@@ -743,7 +743,6 @@
     "title": "Lịch",
     "empty": "Ngày này không có gì",
     "emptyHint": "Chọn ngày khác, hoặc thêm một giao dịch.",
-    "monthTotal": "Tổng tháng",
     "byTime": "Theo thời gian",
     "byCategory": "Theo danh mục"
   },
@@ -768,7 +767,8 @@
       "manual": "Thủ công",
       "daily": "Hàng ngày",
       "launch": "Khi mở ứng dụng"
-    }
+    },
+    "frequent": "Dùng nhiều nhất"
   },
   "errors": {
     "migrationFailed": "Chuyển đổi cơ sở dữ liệu thất bại"
@@ -822,7 +822,7 @@
       "background": {
         "title": "Đồng bộ trong nền",
         "summary": "Ngân hàng đã kết nối được đọc khi ứng dụng đang đóng.",
-        "body": "Ngân hàng đã kết nối không chờ bạn mở ứng dụng. Một tác vụ nền tự đọc nó, và kéo danh sách giao dịch xuống cũng làm điều tương tự bất cứ khi nào bạn muốn.\n\n---\n\n## Khi nào chạy\n\nAndroid quyết định. Ứng dụng xin được đánh thức không dày hơn mười lăm phút một lần, rồi hệ thống tự chọn thời điểm, có thể muộn hơn nhiều. Tác vụ chỉ được đăng ký khi có việc để làm: một kết nối đang bật, một bản sao tự động, một khoản định kỳ tự ghi.\n\n## Một lượt chạy làm gì\n\n1. Mỗi kết nối đang bật được hỏi những gì đã xảy ra kể từ lần đồng bộ thành công gần nhất, lùi lại tối đa ba mươi mốt ngày.\n2. Các dòng mới được ghi dưới dạng bản nháp, trừ khi **Từ ngân hàng đã kết nối — dạng nháp** bị tắt trong **Cài đặt › Giao dịch › Giao dịch đến**.\n3. Dòng mà ngân hàng đã gửi trước đó được nhận ra qua mã định danh và không bị ghi hai lần.\n\nKết nối vừa được thêm bắt đầu từ thời điểm đó; nó không mang quá khứ vào.\n\n## Khi thất bại\n\nNgân hàng từ chối, không liên lạc được hoặc yêu cầu tạm dừng sẽ bị bỏ qua, và các kết nối khác vẫn tiếp tục. Không có gì từ nó được ghi, và lần đồng bộ gần nhất của nó giữ nguyên, nên lượt sau sẽ hỏi lại đúng khoảng đó và không mất gì ở giữa. Lý do được ghi vào nhật ký chẩn đoán.\n\n> Cùng tác vụ đó tạo bản sao tự động, ghi các khoản định kỳ và làm mới tỷ giá. Mỗi việc chạy theo cài đặt riêng của nó."
+        "body": "Ngân hàng đã kết nối không chờ bạn mở ứng dụng. Một tác vụ nền tự đọc nó, và kéo danh sách giao dịch xuống cũng làm điều tương tự bất cứ khi nào bạn muốn.\n\n---\n\n## Khi nào chạy\n\nAndroid quyết định. Ứng dụng xin được đánh thức không dày hơn mười lăm phút một lần, rồi hệ thống tự chọn thời điểm, có thể muộn hơn nhiều. Tác vụ chỉ được đăng ký khi có việc để làm: một kết nối đang bật, một bản sao tự động, một khoản định kỳ tự ghi.\n\n## Một lượt chạy làm gì\n\n1. Mỗi kết nối đang bật được hỏi những gì đã xảy ra kể từ lần đồng bộ thành công gần nhất, lùi lại tối đa ba mươi mốt ngày.\n2. Các dòng mới được ghi dưới dạng bản nháp, trừ khi **Lưu giao dịch ngân hàng dưới dạng nháp** bị tắt trong **Cài đặt › Giao dịch › Giao dịch đến**.\n3. Dòng mà ngân hàng đã gửi trước đó được nhận ra qua mã định danh và không bị ghi hai lần.\n\nKết nối vừa được thêm bắt đầu từ thời điểm đó; nó không mang quá khứ vào.\n\n## Khi thất bại\n\nNgân hàng từ chối, không liên lạc được hoặc yêu cầu tạm dừng sẽ bị bỏ qua, và các kết nối khác vẫn tiếp tục. Không có gì từ nó được ghi, và lần đồng bộ gần nhất của nó giữ nguyên, nên lượt sau sẽ hỏi lại đúng khoảng đó và không mất gì ở giữa. Lý do được ghi vào nhật ký chẩn đoán.\n\n> Cùng tác vụ đó tạo bản sao tự động, ghi các khoản định kỳ và làm mới tỷ giá. Mỗi việc chạy theo cài đặt riêng của nó."
       },
       "becomes": {
         "title": "Thông báo trở thành gì",
@@ -869,7 +869,7 @@
       "sources": {
         "title": "Một bản ghi đến từ đâu",
         "summary": "Mỗi giao dịch nhớ ai đã viết ra nó.",
-        "body": "Một bản ghi do tay viết và một bản ghi do ngân hàng tạo không đáng tin như nhau, nên mỗi bản ghi mang theo nguồn gốc của nó.\n\n---\n\n## Các nguồn gốc\n\n- **Thủ công** — bạn đã gõ.\n- **Giọng nói** — đọc cho tiện ích hoặc trợ lý.\n- **Trợ lý** — trợ lý đề xuất và bạn chấp nhận.\n- **Hóa đơn** — đọc từ ảnh chụp hóa đơn.\n- **Thông báo** — dựng từ thông báo ngân hàng điện thoại nhận được.\n- **Đồng bộ ngân hàng** — lấy từ ngân hàng bạn đã kết nối.\n- **Nhập** — mang vào từ ứng dụng khác.\n- **Lịch** — tạo bởi một quy tắc định kỳ.\n\n## Hiện ở đâu\n\nMở một giao dịch và nguồn gốc nằm trong danh sách chi tiết. Bản ghi lấy từ ngân hàng đã kết nối thì thay vào đó hiển thị tên của kết nối, cùng thời điểm nó đến. Nguồn gốc không bao giờ thay đổi về sau: sửa một bản ghi ngân hàng, hay quét hóa đơn vào đó, vẫn giữ nguyên nó.\n\n---\n\n> Bản ghi từ ngân hàng đã kết nối đến dưới dạng bản nháp trừ khi **Từ ngân hàng đã kết nối — dạng nháp** bị tắt trong **Cài đặt › Giao dịch › Giao dịch đến**. Bản nháp là của bạn để chấp nhận, sửa hay bỏ đi, và nó nằm ngoài báo cáo cho đến khi bạn làm vậy."
+        "body": "Một bản ghi do tay viết và một bản ghi do ngân hàng tạo không đáng tin như nhau, nên mỗi bản ghi mang theo nguồn gốc của nó.\n\n---\n\n## Các nguồn gốc\n\n- **Thủ công** — bạn đã gõ.\n- **Giọng nói** — đọc cho tiện ích hoặc trợ lý.\n- **Trợ lý** — trợ lý đề xuất và bạn chấp nhận.\n- **Hóa đơn** — đọc từ ảnh chụp hóa đơn.\n- **Thông báo** — dựng từ thông báo ngân hàng điện thoại nhận được.\n- **Đồng bộ ngân hàng** — lấy từ ngân hàng bạn đã kết nối.\n- **Nhập** — mang vào từ ứng dụng khác.\n- **Lịch** — tạo bởi một quy tắc định kỳ.\n\n## Hiện ở đâu\n\nMở một giao dịch và nguồn gốc nằm trong danh sách chi tiết. Bản ghi lấy từ ngân hàng đã kết nối thì thay vào đó hiển thị tên của kết nối, cùng thời điểm nó đến. Nguồn gốc không bao giờ thay đổi về sau: sửa một bản ghi ngân hàng, hay quét hóa đơn vào đó, vẫn giữ nguyên nó.\n\n---\n\n> Bản ghi từ ngân hàng đã kết nối đến dưới dạng bản nháp trừ khi **Lưu giao dịch ngân hàng dưới dạng nháp** bị tắt trong **Cài đặt › Giao dịch › Giao dịch đến**. Bản nháp là của bạn để chấp nhận, sửa hay bỏ đi, và nó nằm ngoài báo cáo cho đến khi bạn làm vậy."
       }
     },
     "accounts": {
@@ -953,8 +953,8 @@
     "budgets": {
       "setting": {
         "title": "Đặt một hạn mức",
-        "summary": "Một danh mục, một số tiền, và mọi thứ bắt đầu lại bao lâu một lần.",
-        "body": "Ngân sách là một giới hạn cho một danh mục. Nó mang một số tiền, tiền tệ của số tiền đó, và một kỳ — hằng tuần, hằng tháng, hằng quý hoặc hằng năm.\n\n---\n\n## Kỳ nghĩa là gì\n\nKỳ không phải một khoảng thời gian bạn chọn điểm bắt đầu; nó là một nhịp. Ngân sách hằng tháng bắt đầu lại vào ngày đầu mỗi tháng, hằng tuần thì vào đầu mỗi tuần. Những gì đã tiêu trước lúc chuyển kỳ ở lại với kỳ của nó.\n\n## Đúng một danh mục\n\nGiới hạn tính danh mục mà nó được đặt vào, và không tính gì bên dưới. Ngân sách cho Ăn uống chỉ giữ những gì ghi trực tiếp vào Ăn uống; cà phê ghi vào Cà phê cần ngân sách riêng.\n\n## Gắn ngân sách với một tài khoản\n\nNgân sách có thể giới hạn trong một tài khoản. Nếu không đặt, nó tính danh mục bất kể tiền đến từ đâu.\n\n> Giới hạn là thước đo, không phải luật. Không gì bị chặn khi vượt qua; con số chỉ đổi màu và báo cho bạn."
+        "summary": "Một cái tên, một số tiền, một danh mục, và mọi thứ bắt đầu lại bao lâu một lần.",
+        "body": "Ngân sách là một giới hạn có tên riêng. Nó mang một số tiền, tiền tệ của số tiền đó, một danh mục hoặc tất cả, và một kỳ — hằng tuần, hằng tháng, hằng quý hoặc hằng năm.\n\n---\n\n## Kỳ nghĩa là gì\n\nKỳ không phải một khoảng thời gian bạn chọn điểm bắt đầu; nó là một nhịp. Ngân sách hằng tháng bắt đầu lại vào ngày đầu mỗi tháng, hằng tuần thì vào đầu mỗi tuần. Những gì đã tiêu trước lúc chuyển kỳ ở lại với kỳ của nó.\n\n## Khoảng thời gian tùy chọn\n\nBật **Khoảng thời gian tùy chọn** để thay vào đó đặt cho ngân sách một ngày bắt đầu và một ngày kết thúc. Nó không lặp lại; nó chỉ tồn tại giữa hai ngày đó.\n\n## Một danh mục, hoặc tất cả\n\nGiới hạn tính danh mục mà nó được đặt vào, và không tính gì bên dưới. Ngân sách cho Ăn uống chỉ giữ những gì ghi trực tiếp vào Ăn uống; cà phê ghi vào Cà phê cần ngân sách riêng. **Tất cả danh mục** tính mọi khoản chi cùng lúc.\n\n## Gắn ngân sách với một tài khoản\n\nNgân sách có thể giới hạn trong một tài khoản. Nếu để ở **Mọi tài khoản**, nó tính danh mục bất kể tiền đến từ đâu.\n\n> Giới hạn là thước đo, không phải luật. Không gì bị chặn khi vượt qua; con số chỉ đổi màu và báo cho bạn."
       },
       "counting": {
         "title": "Những gì bị trừ vào nó",
@@ -983,7 +983,7 @@
       "recurring": {
         "title": "Khoản thanh toán định kỳ",
         "summary": "Những gì được tạo, khi nào và những gì đang chờ bạn.",
-        "body": "Tiền thuê nhà, tiền thuê bao, tiền lương — tiền di chuyển theo lịch trình có thể được nhập một lần và lặp lại.\n\n---\n\n## Khoản định kỳ gồm những gì\n\nMột giao dịch hoàn chỉnh — số tiền, tài khoản, danh mục, người nhận, ghi chú — và lịch trình: hàng ngày, hàng tuần, hàng tháng hoặc hàng năm, bắt đầu từ ngày bạn chọn.\n\n## Khi nào giao dịch chạy\n\nỨng dụng kiểm tra mỗi khi khởi động và một tiến trình nền kiểm tra khi ứng dụng đóng. Mọi lượt chạy đến hạn kể từ lần kiểm tra trước đều được tạo, do đó điện thoại tắt nguồn trong một tuần vẫn cập nhật lại thay vì mất các mục nhập.\n\n## Nhắc nhở\n\nMỗi khoản thanh toán định kỳ bạn nhập thủ công có lời nhắc riêng: mặc định trước ngày đến hạn một ngày, lúc 12:00. Trong trình chỉnh sửa của nó, bạn chọn nhắc trước bao nhiêu ngày và lúc mấy giờ, hoặc tắt lời nhắc. Khoản thanh toán tự động ghi không cần lời nhắc và sẽ không nhận lời nhắc.\n\n## Dừng khoản định kỳ\n\nMột khoản định kỳ có thể bị tạm dừng hoặc xóa, và không thao tác nào ảnh hưởng đến các giao dịch đã được tạo trước đó. Chúng giờ là các dòng thông thường.\n\n> Không có sự phỏng đoán nào. Khoản định kỳ tạo chính xác những gì bạn đã nhập vào đó, vào ngày đến hạn và không bao giờ tự động điều chỉnh số tiền."
+        "body": "Tiền thuê nhà, tiền thuê bao, tiền lương — tiền di chuyển theo lịch trình có thể được nhập một lần và lặp lại.\n\n---\n\n## Khoản định kỳ gồm những gì\n\nMột giao dịch hoàn chỉnh — tên, số tiền, tiền tệ, tài khoản, danh mục — và lịch trình: hàng ngày, hàng tuần, hàng tháng hoặc hàng năm.\n\n## Khi nào giao dịch chạy\n\nỨng dụng kiểm tra mỗi khi khởi động và một tiến trình nền kiểm tra khi ứng dụng đóng. Mọi lượt chạy đến hạn kể từ lần kiểm tra trước đều được tạo, do đó điện thoại tắt nguồn trong một tuần vẫn cập nhật lại thay vì mất các mục nhập.\n\n## Nháp hay không\n\n**Ghi dưới dạng nháp** quyết định mỗi lần chạy xuất hiện thế nào: dưới dạng nháp chờ bạn chấp nhận, hoặc được chấp nhận ngay.\n\n## Nhắc nhở\n\nMỗi khoản thanh toán định kỳ được ghi dưới dạng nháp có lời nhắc riêng: mặc định trước ngày đến hạn một ngày, lúc 12:00. Trong trình chỉnh sửa của nó, bạn chọn nhắc trước bao nhiêu ngày và lúc mấy giờ, hoặc tắt lời nhắc. Khoản được ghi là đã chấp nhận không cần lời nhắc và sẽ không nhận lời nhắc.\n\n## Dừng khoản định kỳ\n\nMột khoản định kỳ có thể bị xóa, và điều đó không ảnh hưởng đến các giao dịch đã được tạo trước đó. Chúng giờ là các dòng thông thường.\n\n> Không có sự phỏng đoán nào. Khoản định kỳ tạo chính xác những gì bạn đã nhập vào đó, vào ngày đến hạn và không bao giờ tự động điều chỉnh số tiền."
       },
       "widget": {
         "title": "Tiện ích và công cụ nhập",
@@ -1015,7 +1015,7 @@
       "appearance": {
         "title": "Cách chỉnh giao diện",
         "summary": "Chủ đề, màu nhấn, độ bão hòa, bề mặt và những màu vẫn dễ đọc.",
-        "body": "Mọi thứ về vẻ ngoài nằm trong **Giao diện**, và mọi thay đổi hiện ngay trên bản xem trước phía trên các nút điều khiển.\n\n---\n\n## Chủ đề\n\nSáng, tối, hoặc theo điện thoại. Cả ba đều được vẽ trọn vẹn — tối không phải một bộ lọc phủ lên sáng.\n\n## Màu nhấn\n\nMười bốn màu, hoặc sắc độ riêng của bạn từ vòng màu. Màu nhấn quyết định nút, dấu và sắc của bề mặt.\n\n## Độ bão hòa và bề mặt\n\n- **Độ bão hòa** — rực, bình thường hoặc dịu, cho biết màu sắc nổi bật đến đâu.\n- **Bề mặt** — có sắc thì theo màu nhấn, đơn sắc giữ đen và xám và chỉ để màu ở nơi nó mang ý nghĩa: số tiền và nút điều khiển.\n\n## Thị giác màu\n\nDeuteranopia, protanopia, tritanopia và achromatopsia đều thay màu thu, chi và chuyển khoản bằng một bộ vẫn phân biệt được. Achromatopsia bỏ hoàn toàn màu khỏi bề mặt.\n\n## Cỡ chữ\n\nTheo cỡ chữ trong cài đặt trợ năng của Android, hoặc được đặt riêng ở đây.\n\n## Những màn hình bạn giữ\n\nỨng dụng bắt đầu chỉ với **Giao dịch**. Khi chỉ có một màn hình thì không có dải thẻ, và màn hình đơn giản mang tên Giao dịch. Trong **Thẻ** bạn có thể thêm lịch, ngân sách, báo cáo và khoản định kỳ — tối đa năm màn hình, theo thứ tự bạn kéo. Giao dịch luôn ở lại. Từ hai màn hình trở lên, dải thẻ xuất hiện và màn hình mang tên Tổng quan.\n\n> Báo cáo cũng được sắp xếp ở đây: **Bảng báo cáo** quyết định thanh bên giữ những báo cáo nào, và theo thứ tự nào."
+        "body": "Mọi thứ về vẻ ngoài nằm trong **Giao diện**, và mọi thay đổi hiện ngay trên bản xem trước phía trên các nút điều khiển.\n\n---\n\n## Chủ đề\n\nSáng, tối, hoặc theo điện thoại. Cả ba đều được vẽ trọn vẹn — tối không phải một bộ lọc phủ lên sáng.\n\n## Màu nhấn\n\nMười bốn màu, hoặc sắc độ riêng của bạn từ vòng màu. Màu nhấn quyết định nút, dấu và sắc của bề mặt.\n\n## Độ bão hòa và bề mặt\n\n- **Độ bão hòa** — rực, bình thường hoặc dịu, cho biết màu sắc nổi bật đến đâu.\n- **Bề mặt** — có sắc thì theo màu nhấn, đơn sắc giữ đen và xám và chỉ để màu ở nơi nó mang ý nghĩa: số tiền và nút điều khiển.\n\n## Thị giác màu\n\nDeuteranopia, protanopia, tritanopia và achromatopsia đều tô lại toàn bộ màn hình để các màu vẫn phân biệt được. Achromatopsia làm nó thành màu xám.\n\n## Cỡ chữ\n\nTheo cỡ chữ trong cài đặt trợ năng của Android, hoặc được đặt riêng ở đây.\n\n## Những màn hình bạn giữ\n\nỨng dụng bắt đầu chỉ với **Giao dịch**. Khi chỉ có một màn hình thì không có dải thẻ, và màn hình đơn giản mang tên Giao dịch. Trong **Thẻ** bạn có thể thêm lịch, ngân sách, báo cáo và khoản định kỳ — tối đa năm màn hình, theo thứ tự bạn kéo. Giao dịch luôn ở lại. Từ hai màn hình trở lên, dải thẻ xuất hiện và màn hình mang tên Tổng quan.\n\n> Báo cáo cũng được sắp xếp ở đây: **Bảng báo cáo** quyết định thanh bên giữ những báo cáo nào, và theo thứ tự nào."
       },
       "sheets": {
         "title": "Bảng trượt và xác nhận",
@@ -1055,14 +1055,12 @@
     "edit": "Sửa lịch",
     "empty": "Chưa có gì lặp lại",
     "emptyHint": "Lịch sẽ ghi giao dịch thay bạn vào đúng ngày đến hạn.",
-    "untitled": "Khoản trả định kỳ",
-    "interval": "Mỗi",
-    "autoPost": "Ghi sổ tự động",
-    "autoPostHint": "Ghi giao dịch vào ngày đến hạn mà không hỏi.",
+    "untitled": "Giao dịch",
+    "name": "Tên",
+    "asDraft": "Ghi dưới dạng nháp",
     "reminder": "Nhắc nhở",
-    "skip": "Bỏ qua lần tới",
-    "runNow": "Chạy những khoản đến hạn",
     "finished": "Đã xong",
+    "next": "Lần tới: {{date}}",
     "frequencies": {
       "daily": "Hằng ngày",
       "weekly": "Hằng tuần",
@@ -1070,6 +1068,7 @@
       "yearly": "Hằng năm"
     },
     "errors": {
+      "name": "Hãy nhập tên.",
       "account": "Hãy chọn tài khoản trả khoản này.",
       "amount": "Số tiền phải lớn hơn không."
     },
@@ -1145,12 +1144,11 @@
     "custom": "Tùy chỉnh",
     "clearAll": "Xóa tất cả thông báo",
     "cleared": "Đã xóa thông báo",
-    "autoDraft": "Từ thông báo — tự tạo bản nháp",
+    "autoDraft": "Tạo nháp từ thông báo",
     "autoDraftHint": "Thông báo từ ứng dụng đã liên kết trở thành bản nháp."
   },
   "cashFlow": {
     "title": "Dòng tiền",
-    "thisMonth": "Tháng này",
     "incoming": "Vào",
     "outgoing": "Ra",
     "net": "Ròng"

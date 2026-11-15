@@ -1,5 +1,12 @@
-import { useRef, useState } from 'react';
-import { PanResponder, View } from 'react-native';
+import { useState } from 'react';
+import { View } from 'react-native';
+import {
+  GestureDetector,
+  usePanGesture,
+  useSimultaneousGestures,
+  useTapGesture,
+} from 'react-native-gesture-handler';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { useTheme } from '@/lib/theme';
 
@@ -15,6 +22,7 @@ interface Props {
 
 const TRACK = 6;
 const KNOB = 24;
+const SLOP = 8;
 
 const snapped = (value: number, min: number, max: number, step: number) => {
   const steps = Math.round((value - min) / step);
@@ -33,8 +41,6 @@ export const Slider = ({
 }: Props) => {
   const theme = useTheme();
   const [room, setRoom] = useState(0);
-  const box = useRef<View>(null);
-  const [originX, setOriginX] = useState(0);
   const [dragged, setDragged] = useState<number | null>(null);
 
   const shown = dragged ?? value;
@@ -49,65 +55,76 @@ export const Slider = ({
     return snapped(min + along * (max - min), min, max, step);
   };
 
-  const responder = PanResponder.create({
-    onStartShouldSetPanResponder: () => true,
-    onStartShouldSetPanResponderCapture: () => true,
-    onMoveShouldSetPanResponder: () => true,
-    onMoveShouldSetPanResponderCapture: () => true,
-    onPanResponderTerminationRequest: () => false,
-    onShouldBlockNativeResponder: () => true,
-    onPanResponderGrant: (_event, gesture) =>
-      setDragged(at(gesture.x0 - originX)),
-    onPanResponderMove: (_event, gesture) =>
-      setDragged(at(gesture.moveX - originX)),
-    onPanResponderRelease: () => {
-      if (dragged !== null && dragged !== value) onChange(dragged);
-      setDragged(null);
+  const follow = (x: number) => setDragged(at(x));
+  const settle = (x: number) => {
+    const next = at(x);
+
+    setDragged(null);
+    if (next !== null && next !== value) onChange(next);
+  };
+
+  const pan = usePanGesture({
+    enabled: !disabled,
+    activeOffsetX: [-SLOP, SLOP],
+    failOffsetY: [-SLOP, SLOP],
+    onUpdate: (event) => {
+      'worklet';
+      scheduleOnRN(follow, event.x);
     },
-    onPanResponderTerminate: () => setDragged(null),
+    onDeactivate: (event) => {
+      'worklet';
+      scheduleOnRN(settle, event.x);
+    },
   });
 
+  const tap = useTapGesture({
+    enabled: !disabled,
+    onActivate: (event) => {
+      'worklet';
+      scheduleOnRN(settle, event.x);
+    },
+  });
+
+  const gesture = useSimultaneousGestures(pan, tap);
+
   return (
-    <View
-      accessibilityRole="adjustable"
-      accessibilityLabel={label}
-      accessibilityValue={{ min, max, now: shown }}
-      accessibilityState={{ disabled }}
-      ref={box}
-      onLayout={(event) => {
-        setRoom(event.nativeEvent.layout.width);
-        box.current?.measureInWindow(setOriginX);
-      }}
-      style={{ height: KNOB, opacity: disabled ? 0.5 : 1 }}
-      className="justify-center"
-      {...responder.panHandlers}
-    >
+    <GestureDetector gesture={gesture}>
       <View
-        style={{ height: TRACK, backgroundColor: `${theme.primary}26` }}
-        className="w-full rounded-full"
-      />
+        accessibilityRole="adjustable"
+        accessibilityLabel={label}
+        accessibilityValue={{ min, max, now: shown }}
+        accessibilityState={{ disabled }}
+        onLayout={(event) => setRoom(event.nativeEvent.layout.width)}
+        style={{ height: KNOB + SLOP * 2, opacity: disabled ? 0.5 : 1 }}
+        className="justify-center"
+      >
+        <View
+          style={{ height: TRACK, backgroundColor: `${theme.primary}26` }}
+          className="w-full rounded-full"
+        />
 
-      <View
-        style={{
-          position: 'absolute',
-          left: 0,
-          width: KNOB / 2 + share * travel,
-          height: TRACK,
-          backgroundColor: theme.primary,
-        }}
-        className="rounded-full"
-      />
+        <View
+          style={{
+            position: 'absolute',
+            left: 0,
+            width: KNOB / 2 + share * travel,
+            height: TRACK,
+            backgroundColor: theme.primary,
+          }}
+          className="rounded-full"
+        />
 
-      <View
-        style={{
-          position: 'absolute',
-          left: share * travel,
-          height: KNOB,
-          width: KNOB,
-          backgroundColor: theme.primary,
-        }}
-        className="rounded-full"
-      />
-    </View>
+        <View
+          style={{
+            position: 'absolute',
+            left: share * travel,
+            height: KNOB,
+            width: KNOB,
+            backgroundColor: theme.primary,
+          }}
+          className="rounded-full"
+        />
+      </View>
+    </GestureDetector>
   );
 };

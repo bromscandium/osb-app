@@ -1,7 +1,7 @@
 import { microsFromRaw, type Micros } from '@/lib/money';
 import { baseAmount } from '@/lib/money/base-amount';
 import type { SearchableRow } from '@/features/transactions/domain/filter';
-import { dayOf, localDay } from '@/lib/time';
+import { dayOf } from '@/lib/time';
 
 export interface DaySummary {
   total: Micros;
@@ -40,15 +40,15 @@ export const summariseByDay = (
   return byDay;
 };
 
-export const monthTotal = (
+export const periodTotal = (
   summaries: ReadonlyMap<string, DaySummary>,
-  month: Date,
+  fromKey: string,
+  toKey: string,
 ): Micros => {
-  const prefix = localDay(month).slice(0, 7);
   let total = 0;
 
   for (const [day, summary] of summaries) {
-    if (day.startsWith(prefix)) total += summary.total;
+    if (day >= fromKey && day <= toKey) total += summary.total;
   }
 
   return microsFromRaw(total);

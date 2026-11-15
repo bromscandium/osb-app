@@ -1,4 +1,4 @@
-const { withGradleProperties } = require('@expo/config-plugins');
+const { withGradleProperties } = require('expo/config-plugins');
 
 const LIMITS = {
   'org.gradle.jvmargs': '-Xmx4096m -XX:MaxMetaspaceSize=1024m',

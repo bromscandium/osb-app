@@ -34,16 +34,23 @@ const row = (overrides: Partial<SpendingRow> = {}): SpendingRow => ({
 });
 
 const read = (budgets: BudgetRecord[], rows: SpendingRow[]) =>
-  readBudgets(
-    budgets,
-    rows,
-    () => 'Food',
-    'EUR',
-    () => 1,
+  readBudgets(budgets, rows, {
+    names: () => 'Food',
+    baseCurrency: 'EUR',
+    rateTo: () => 1,
     today,
-  );
+  });
 
 describe('reading a budget', () => {
+  it('counts every expense category when it has none', () => {
+    const [reading] = read(
+      [budget({ categoryId: null })],
+      [row(), row({ categoryId: 'rent', amount: Number(toMicros(-900)) })],
+    );
+
+    expect(fromMicros(reading?.spent ?? toMicros(0))).toBe(-1000);
+  });
+
   it('counts only its own category', () => {
     const [reading] = read(
       [budget()],
