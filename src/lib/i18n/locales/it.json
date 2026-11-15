@@ -1078,7 +1078,6 @@
     "emptyHint": "Una pianificazione scrive il movimento al posto tuo il giorno previsto.",
     "untitled": "Transazione",
     "name": "Nome",
-    "interval": "Ogni",
     "autoPost": "Registra automaticamente",
     "autoPostHint": "Scrivi il movimento il giorno previsto senza chiedere.",
     "reminder": "Promemoria",

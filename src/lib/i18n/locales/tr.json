@@ -1067,7 +1067,6 @@
     "emptyHint": "Bir program, vadesi geldiği gün işlemi sizin yerinize yazar.",
     "untitled": "İşlem",
     "name": "Ad",
-    "interval": "Her",
     "autoPost": "Kendiliğinden kaydet",
     "autoPostHint": "İşlemi vade gününde sormadan yaz.",
     "reminder": "Hatırlatıcı",

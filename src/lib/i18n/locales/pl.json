@@ -1089,7 +1089,6 @@
     "emptyHint": "Harmonogram zapisze transakcję za ciebie w dniu, w którym przypada.",
     "untitled": "Transakcja",
     "name": "Nazwa",
-    "interval": "Co",
     "autoPost": "Księguj automatycznie",
     "autoPostHint": "Zapisz transakcję w dniu, w którym przypada, bez pytania.",
     "reminder": "Przypomnienie",

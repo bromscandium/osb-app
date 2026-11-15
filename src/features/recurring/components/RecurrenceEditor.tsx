@@ -140,24 +140,30 @@ export const RecurrenceEditor = ({
             }))}
           />
 
-          <Field
-            quiet
-            label={t('recurring.name')}
-            value={form.note}
-            onChangeText={(note) =>
-              setForm((current) => ({ ...current, note }))
-            }
-          />
+          <View className="flex-row gap-2">
+            <View style={{ flex: 2 }}>
+              <Field
+                quiet
+                label={t('recurring.name')}
+                value={form.note}
+                onChangeText={(note) =>
+                  setForm((current) => ({ ...current, note }))
+                }
+              />
+            </View>
 
-          <Field
-            quiet
-            label={t('transactions.amount')}
-            value={form.amount}
-            keyboardType="decimal-pad"
-            onChangeText={(amount) =>
-              setForm((current) => ({ ...current, amount }))
-            }
-          />
+            <View className="flex-1">
+              <Field
+                quiet
+                label={t('transactions.amount')}
+                value={form.amount}
+                keyboardType="decimal-pad"
+                onChangeText={(amount) =>
+                  setForm((current) => ({ ...current, amount }))
+                }
+              />
+            </View>
+          </View>
 
           <GridPickerField
             label={t('transactions.account')}
@@ -192,16 +198,6 @@ export const RecurrenceEditor = ({
               value: frequency,
               label: t(`recurring.frequencies.${frequency}`),
             }))}
-          />
-
-          <Field
-            quiet
-            label={t('recurring.interval')}
-            value={form.interval}
-            keyboardType="number-pad"
-            onChangeText={(interval) =>
-              setForm((current) => ({ ...current, interval }))
-            }
           />
 
           <ToggleRow

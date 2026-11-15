@@ -1067,7 +1067,6 @@
     "emptyHint": "Ein Zeitplan schreibt die Buchung am Fälligkeitstag für dich.",
     "untitled": "Transaktion",
     "name": "Name",
-    "interval": "Alle",
     "autoPost": "Automatisch buchen",
     "autoPostHint": "Die Buchung am Fälligkeitstag ohne Nachfrage schreiben.",
     "reminder": "Erinnerung",

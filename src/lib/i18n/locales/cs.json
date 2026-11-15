@@ -1089,7 +1089,6 @@
     "emptyHint": "Rozvrh za vás zapíše transakci v den, kdy má přijít.",
     "untitled": "Transakce",
     "name": "Název",
-    "interval": "Každých",
     "autoPost": "Zapisovat automaticky",
     "autoPostHint": "Zapsat transakci v den splatnosti bez ptaní.",
     "reminder": "Připomínka",

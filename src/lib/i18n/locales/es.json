@@ -1078,7 +1078,6 @@
     "emptyHint": "Una programación escribe el movimiento por ti el día que toca.",
     "untitled": "Transacción",
     "name": "Nombre",
-    "interval": "Cada",
     "autoPost": "Registrar automáticamente",
     "autoPostHint": "Escribir el movimiento el día previsto sin preguntar.",
     "reminder": "Recordatorio",

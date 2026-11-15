@@ -1078,7 +1078,6 @@
     "emptyHint": "Une planification écrit l’opération à votre place le jour prévu.",
     "untitled": "Transaction",
     "name": "Nom",
-    "interval": "Tous les",
     "autoPost": "Enregistrer automatiquement",
     "autoPostHint": "Écrire l’opération le jour prévu sans demander.",
     "reminder": "Rappel",

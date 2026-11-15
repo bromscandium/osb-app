@@ -1078,7 +1078,6 @@
     "emptyHint": "Um agendamento escreve o movimento por si no dia devido.",
     "untitled": "Transação",
     "name": "Nome",
-    "interval": "A cada",
     "autoPost": "Registar automaticamente",
     "autoPostHint": "Escrever o movimento no dia devido sem perguntar.",
     "reminder": "Lembrete",

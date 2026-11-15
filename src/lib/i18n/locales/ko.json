@@ -1056,7 +1056,6 @@
     "emptyHint": "일정은 정해진 날에 거래를 대신 적어 줍니다.",
     "untitled": "거래",
     "name": "이름",
-    "interval": "간격",
     "autoPost": "자동으로 기록",
     "autoPostHint": "정해진 날에 묻지 않고 거래를 적습니다.",
     "reminder": "알림",

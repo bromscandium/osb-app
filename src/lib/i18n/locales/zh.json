@@ -1056,7 +1056,6 @@
     "emptyHint": "计划会在到期那天替你写下这笔交易。",
     "untitled": "交易",
     "name": "名称",
-    "interval": "每",
     "autoPost": "自动入账",
     "autoPostHint": "到期当天不询问，直接写下交易。",
     "reminder": "提醒",

@@ -1067,7 +1067,6 @@
     "emptyHint": "Az ütemezés helyetted rögzíti a tételt az esedékesség napján.",
     "untitled": "Tranzakció",
     "name": "Név",
-    "interval": "Minden",
     "autoPost": "Rögzítse automatikusan",
     "autoPostHint": "Rögzítse a tételt az esedékesség napján, kérdés nélkül.",
     "reminder": "Emlékeztető",

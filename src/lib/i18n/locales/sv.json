@@ -1067,7 +1067,6 @@
     "emptyHint": "Ett schema bokför transaktionen åt dig den dag den förfaller.",
     "untitled": "Transaktion",
     "name": "Namn",
-    "interval": "Var",
     "autoPost": "Bokför automatiskt",
     "autoPostHint": "Skriv transaktionen på förfallodagen utan att fråga.",
     "reminder": "Påminnelse",

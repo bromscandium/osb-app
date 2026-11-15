@@ -1056,7 +1056,6 @@
     "emptyHint": "Lịch sẽ ghi giao dịch thay bạn vào đúng ngày đến hạn.",
     "untitled": "Giao dịch",
     "name": "Tên",
-    "interval": "Mỗi",
     "autoPost": "Ghi sổ tự động",
     "autoPostHint": "Ghi giao dịch vào ngày đến hạn mà không hỏi.",
     "reminder": "Nhắc nhở",

@@ -1056,7 +1056,6 @@
     "emptyHint": "Sebuah jadwal menuliskan transaksinya untuk Anda pada hari jatuh temponya.",
     "untitled": "Transaksi",
     "name": "Nama",
-    "interval": "Setiap",
     "autoPost": "Catat otomatis",
     "autoPostHint": "Tuliskan transaksinya pada hari jatuh tempo tanpa bertanya.",
     "reminder": "Pengingat",
