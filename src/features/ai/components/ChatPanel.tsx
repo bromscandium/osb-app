@@ -1,3 +1,4 @@
+import { budgetName } from '@/features/budgets/domain/budget-name';
 import { useQuery } from '@tanstack/react-query';
 import { useLiveData } from '@/hooks/useLiveData';
 import { useIsFocused } from 'expo-router';
@@ -62,7 +63,6 @@ import { runTool } from '../domain/tool-answers';
 import { budgetListQuery } from '@/lib/db/repositories/budgets';
 import { recurrenceListQuery } from '@/lib/db/repositories/recurrences';
 import { readBudgets } from '@/features/budgets/domain/state';
-import { categoryLabel } from '@/features/categories/domain/system';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
 import { type CitedFace } from '@/features/ai/components/CitedTransactions';
@@ -273,8 +273,7 @@ export const ChatPanel = () => {
 
   const budgetRowsOf = (now: Date) =>
     readBudgets(budgets ?? [], rows ?? [], {
-      names: (budget) =>
-        categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
+      names: (budget) => budgetName(budget, t),
       baseCurrency,
       rateTo: (currency) => rateBetween(currency, baseCurrency, table),
       today: now,

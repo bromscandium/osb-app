@@ -241,6 +241,7 @@
     "edit": "Edytuj budżet",
     "category": "Kategoria",
     "amount": "Kwota",
+    "name": "Nazwa",
     "limit": "Limit wydatków",
     "periods": {
       "weekly": "Tygodniowo",
@@ -249,6 +250,7 @@
       "yearly": "Rocznie"
     },
     "errors": {
+      "name": "Podaj nazwę.",
       "category": "Wybierz kategorię do budżetu.",
       "amount": "Kwota musi być większa od zera."
     },

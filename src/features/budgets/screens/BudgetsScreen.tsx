@@ -1,3 +1,4 @@
+import { budgetName } from '@/features/budgets/domain/budget-name';
 import { useLiveQuery } from '@/lib/db/live';
 import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useMemo, useState } from 'react';
@@ -21,7 +22,6 @@ import {
   deleteBudget,
   updateBudget,
 } from '@/lib/db/repositories/budgets';
-import { categoryLabel } from '@/features/categories/domain/system';
 import { spendingRowsQuery } from '@/lib/db/repositories/transactions';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 import { useFormattingStore } from '@/store/formatting';
@@ -34,6 +34,7 @@ import { readBudgets } from '@/features/budgets/domain/state';
 
 const emptyDraft = (currency: string): BudgetDraft => ({
   id: null,
+  name: '',
   categoryId: null,
   accountId: null,
   amount: '',
@@ -60,8 +61,7 @@ const BudgetsScreen = () => {
     const list = budgets ?? [];
     const readings = new Map(
       readBudgets(list, transactions ?? [], {
-        names: (budget) =>
-          categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
+        names: (budget) => budgetName(budget, t),
         baseCurrency,
         rateTo: (currency) => rateBetween(currency, baseCurrency, table),
         today: new Date(),
@@ -73,6 +73,7 @@ const BudgetsScreen = () => {
 
       return {
         ...budget,
+        given: budget.name,
         name: reading?.name ?? '',
         spent: reading?.spent ?? microsFromRaw(0),
         limit: reading?.limit ?? budget.amount,
@@ -88,7 +89,7 @@ const BudgetsScreen = () => {
     if (!needle) return rows;
 
     return rows.filter((row) =>
-      `${row.categoryName ?? ''} ${row.accountName ?? ''}`
+      `${row.name} ${row.categoryName ?? ''} ${row.accountName ?? ''}`
         .toLowerCase()
         .includes(needle),
     );
@@ -136,6 +137,7 @@ const BudgetsScreen = () => {
               onPress={() =>
                 editor.open({
                   id: item.id,
+                  name: item.given ?? '',
                   categoryId: item.categoryId,
                   accountId: item.accountId,
                   amount: String(fromMicros(microsFromRaw(item.amount))),

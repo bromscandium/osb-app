@@ -1,7 +1,7 @@
+import { budgetName } from '@/features/budgets/domain/budget-name';
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { categoryLabel } from '@/features/categories/domain/system';
 import { rateBetween } from '@/features/rates/domain/api';
 import {
   freshAlerts,
@@ -44,8 +44,7 @@ export const useBudgetWatch = (): (() => Promise<void>) => {
     const table = useRatesStore.getState().table;
 
     const states = readBudgets(budgets, rows, {
-      names: (budget) =>
-        categoryLabel(budget.categoryId, budget.categoryName ?? '', t),
+      names: (budget) => budgetName(budget, t),
       baseCurrency,
       rateTo: (currency) => rateBetween(currency, baseCurrency, table),
       today: new Date(),

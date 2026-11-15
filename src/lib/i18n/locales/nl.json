@@ -237,6 +237,7 @@
     "edit": "Budget bewerken",
     "category": "Categorie",
     "amount": "Bedrag",
+    "name": "Naam",
     "limit": "Bestedingslimiet",
     "periods": {
       "weekly": "Wekelijks",
@@ -245,6 +246,7 @@
       "yearly": "Jaarlijks"
     },
     "errors": {
+      "name": "Voer een naam in.",
       "category": "Kies een categorie om te budgetteren.",
       "amount": "Het bedrag moet boven nul liggen."
     },

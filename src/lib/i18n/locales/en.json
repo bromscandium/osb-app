@@ -237,6 +237,7 @@
     "edit": "Edit budget",
     "category": "Category",
     "amount": "Amount",
+    "name": "Name",
     "limit": "Spending limit",
     "periods": {
       "weekly": "Weekly",
@@ -245,6 +246,7 @@
       "yearly": "Yearly"
     },
     "errors": {
+      "name": "Enter a name.",
       "category": "Choose a category to budget.",
       "amount": "The amount must be above zero."
     },

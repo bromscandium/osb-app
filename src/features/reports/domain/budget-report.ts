@@ -19,6 +19,7 @@ export interface BudgetLine {
 }
 
 export interface BudgetSetting {
+  name?: string | null;
   period: BudgetPeriod;
   endsOn: string | null;
   id: string;
@@ -62,7 +63,7 @@ export const budgetLines = (
 
       return {
         id: setting.id,
-        name: setting.categoryName ?? unnamed,
+        name: setting.name?.trim() || (setting.categoryName ?? unnamed),
         icon: setting.categoryIcon,
         color: setting.categoryColor,
         accountId: setting.accountId,

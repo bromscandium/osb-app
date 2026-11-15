@@ -241,6 +241,7 @@
     "edit": "Upravit rozpočet",
     "category": "Kategorie",
     "amount": "Částka",
+    "name": "Název",
     "limit": "Limit výdajů",
     "periods": {
       "weekly": "Týdně",
@@ -249,6 +250,7 @@
       "yearly": "Ročně"
     },
     "errors": {
+      "name": "Zadejte název.",
       "category": "Vyberte kategorii pro rozpočet.",
       "amount": "Částka musí být větší než nula."
     },

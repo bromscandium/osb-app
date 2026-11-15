@@ -237,6 +237,7 @@
     "edit": "Redigera budget",
     "category": "Kategori",
     "amount": "Belopp",
+    "name": "Namn",
     "limit": "Utgiftsgräns",
     "periods": {
       "weekly": "Varje vecka",
@@ -245,6 +246,7 @@
       "yearly": "Varje år"
     },
     "errors": {
+      "name": "Ange ett namn.",
       "category": "Välj en kategori att budgetera.",
       "amount": "Beloppet måste vara över noll."
     },

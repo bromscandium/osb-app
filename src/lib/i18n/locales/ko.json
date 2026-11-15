@@ -235,6 +235,7 @@
     "edit": "예산 수정",
     "category": "분류",
     "amount": "금액",
+    "name": "이름",
     "limit": "지출 한도",
     "periods": {
       "weekly": "매주",
@@ -243,6 +244,7 @@
       "yearly": "매해"
     },
     "errors": {
+      "name": "이름을 넣으세요.",
       "category": "예산을 잡을 분류를 고르세요.",
       "amount": "금액은 0보다 커야 합니다."
     },

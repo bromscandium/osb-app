@@ -235,6 +235,7 @@
     "edit": "编辑预算",
     "category": "分类",
     "amount": "金额",
+    "name": "名称",
     "limit": "支出上限",
     "periods": {
       "weekly": "每周",
@@ -243,6 +244,7 @@
       "yearly": "每年"
     },
     "errors": {
+      "name": "请填写名称。",
       "category": "请选择要做预算的分类。",
       "amount": "金额必须大于零。"
     },

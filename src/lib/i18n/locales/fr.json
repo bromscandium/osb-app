@@ -239,6 +239,7 @@
     "edit": "Modifier le budget",
     "category": "Catégorie",
     "amount": "Montant",
+    "name": "Nom",
     "limit": "Plafond de dépenses",
     "periods": {
       "weekly": "Hebdomadaire",
@@ -247,6 +248,7 @@
       "yearly": "Annuel"
     },
     "errors": {
+      "name": "Saisissez un nom.",
       "category": "Choisissez une catégorie à budgéter.",
       "amount": "Le montant doit dépasser zéro."
     },

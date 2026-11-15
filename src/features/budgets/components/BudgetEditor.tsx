@@ -25,6 +25,7 @@ const ALL_ACCOUNTS = '__all__';
 
 export interface BudgetDraft {
   id: string | null;
+  name: string;
   categoryId: string | null;
   accountId: string | null;
   amount: string;
@@ -72,6 +73,11 @@ export const BudgetEditor = ({
   const submit = async () => {
     const amount = Number(form.amount.replace(',', '.'));
 
+    if (!form.name.trim()) {
+      setError(t('budgets.errors.name'));
+      return;
+    }
+
     if (!form.categoryId) {
       setError(t('budgets.errors.category'));
       return;
@@ -83,6 +89,7 @@ export const BudgetEditor = ({
     }
 
     await onSubmit({
+      name: form.name.trim(),
       categoryId: form.categoryId,
       accountId: form.accountId,
       amount,
@@ -103,6 +110,15 @@ export const BudgetEditor = ({
 
       <OverlayBody>
         <Stack gap="field">
+          <Field
+            quiet
+            label={t('budgets.name')}
+            value={form.name}
+            onChangeText={(name) =>
+              setForm((current) => ({ ...current, name }))
+            }
+          />
+
           <Stack gap="inline">
             <Text variant="label" tone="muted">
               {t('budgets.limit')}

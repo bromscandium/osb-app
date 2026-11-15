@@ -237,6 +237,7 @@
     "edit": "Budget bearbeiten",
     "category": "Kategorie",
     "amount": "Betrag",
+    "name": "Name",
     "limit": "Ausgabenlimit",
     "periods": {
       "weekly": "Wöchentlich",
@@ -245,6 +246,7 @@
       "yearly": "Jährlich"
     },
     "errors": {
+      "name": "Gib einen Namen ein.",
       "category": "Wähle eine Kategorie für das Budget.",
       "amount": "Der Betrag muss über null liegen."
     },

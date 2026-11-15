@@ -239,6 +239,7 @@
     "edit": "Editar presupuesto",
     "category": "Categoría",
     "amount": "Importe",
+    "name": "Nombre",
     "limit": "Límite de gasto",
     "periods": {
       "weekly": "Semanal",
@@ -247,6 +248,7 @@
       "yearly": "Anual"
     },
     "errors": {
+      "name": "Escribe un nombre.",
       "category": "Elige una categoría para presupuestar.",
       "amount": "El importe debe ser mayor que cero."
     },

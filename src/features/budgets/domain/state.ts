@@ -12,6 +12,7 @@ export interface BudgetRecord extends BudgetSpan {
   currency: string;
   rollover: boolean;
   categoryName?: string | null;
+  name?: string | null;
 }
 
 export interface SpendingRow {

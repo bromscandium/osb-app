@@ -235,6 +235,7 @@
     "edit": "Ubah anggaran",
     "category": "Kategori",
     "amount": "Jumlah",
+    "name": "Nama",
     "limit": "Batas pengeluaran",
     "periods": {
       "weekly": "Mingguan",
@@ -243,6 +244,7 @@
       "yearly": "Tahunan"
     },
     "errors": {
+      "name": "Masukkan nama.",
       "category": "Pilih kategori untuk dianggarkan.",
       "amount": "Jumlahnya harus di atas nol."
     },

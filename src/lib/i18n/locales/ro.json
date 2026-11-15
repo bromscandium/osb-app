@@ -239,6 +239,7 @@
     "edit": "Editează bugetul",
     "category": "Categorie",
     "amount": "Sumă",
+    "name": "Nume",
     "limit": "Limită de cheltuieli",
     "periods": {
       "weekly": "Săptămânal",
@@ -247,6 +248,7 @@
       "yearly": "Anual"
     },
     "errors": {
+      "name": "Introdu un nume.",
       "category": "Alege o categorie de bugetat.",
       "amount": "Suma trebuie să fie peste zero."
     },

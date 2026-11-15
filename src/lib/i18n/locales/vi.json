@@ -235,6 +235,7 @@
     "edit": "Sửa ngân sách",
     "category": "Hạng mục",
     "amount": "Số tiền",
+    "name": "Tên",
     "limit": "Hạn mức chi tiêu",
     "periods": {
       "weekly": "Hằng tuần",
@@ -243,6 +244,7 @@
       "yearly": "Hằng năm"
     },
     "errors": {
+      "name": "Hãy nhập tên.",
       "category": "Hãy chọn hạng mục để lập ngân sách.",
       "amount": "Số tiền phải lớn hơn không."
     },

@@ -241,6 +241,7 @@
     "edit": "Upraviť rozpočet",
     "category": "Kategória",
     "amount": "Suma",
+    "name": "Názov",
     "limit": "Limit výdavkov",
     "periods": {
       "weekly": "Týždenne",
@@ -249,6 +250,7 @@
       "yearly": "Ročne"
     },
     "errors": {
+      "name": "Zadajte názov.",
       "category": "Vyberte kategóriu pre rozpočet.",
       "amount": "Suma musí byť väčšia ako nula."
     },

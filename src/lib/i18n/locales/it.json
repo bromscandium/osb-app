@@ -239,6 +239,7 @@
     "edit": "Modifica budget",
     "category": "Categoria",
     "amount": "Importo",
+    "name": "Nome",
     "limit": "Limite di spesa",
     "periods": {
       "weekly": "Settimanale",
@@ -247,6 +248,7 @@
       "yearly": "Annuale"
     },
     "errors": {
+      "name": "Inserisci un nome.",
       "category": "Scegli una categoria da mettere a budget.",
       "amount": "L’importo deve essere maggiore di zero."
     },
