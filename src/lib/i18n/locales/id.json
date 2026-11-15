@@ -1146,7 +1146,6 @@
   },
   "cashFlow": {
     "title": "Arus kas",
-    "thisMonth": "Bulan ini",
     "incoming": "Masuk",
     "outgoing": "Keluar",
     "net": "Bersih"

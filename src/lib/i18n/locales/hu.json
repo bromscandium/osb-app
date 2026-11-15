@@ -1159,7 +1159,6 @@
   },
   "cashFlow": {
     "title": "Pénzáramlás",
-    "thisMonth": "Ebben a hónapban",
     "incoming": "Bejött",
     "outgoing": "Kiment",
     "net": "Egyenleg"

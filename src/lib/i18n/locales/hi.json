@@ -1159,7 +1159,6 @@
   },
   "cashFlow": {
     "title": "नकदी प्रवाह",
-    "thisMonth": "इस महीने",
     "incoming": "आया",
     "outgoing": "गया",
     "net": "शुद्ध"

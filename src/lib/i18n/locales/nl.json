@@ -1159,7 +1159,6 @@
   },
   "cashFlow": {
     "title": "Kasstroom",
-    "thisMonth": "Deze maand",
     "incoming": "Binnen",
     "outgoing": "Uit",
     "net": "Netto"

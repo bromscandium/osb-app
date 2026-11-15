@@ -1172,7 +1172,6 @@
   },
   "cashFlow": {
     "title": "Flujo de caja",
-    "thisMonth": "Este mes",
     "incoming": "Entró",
     "outgoing": "Salió",
     "net": "Neto"

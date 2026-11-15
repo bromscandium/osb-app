@@ -1172,7 +1172,6 @@
   },
   "cashFlow": {
     "title": "Flux de trésorerie",
-    "thisMonth": "Ce mois-ci",
     "incoming": "Entré",
     "outgoing": "Sorti",
     "net": "Net"

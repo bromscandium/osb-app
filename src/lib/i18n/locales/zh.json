@@ -1146,7 +1146,6 @@
   },
   "cashFlow": {
     "title": "现金流",
-    "thisMonth": "本月",
     "incoming": "流入",
     "outgoing": "流出",
     "net": "净额"

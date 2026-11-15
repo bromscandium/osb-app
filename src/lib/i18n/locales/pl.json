@@ -1185,7 +1185,6 @@
   },
   "cashFlow": {
     "title": "Przepływ gotówki",
-    "thisMonth": "Ten miesiąc",
     "incoming": "Wpłynęło",
     "outgoing": "Wypłynęło",
     "net": "Razem"

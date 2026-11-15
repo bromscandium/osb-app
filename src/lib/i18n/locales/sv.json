@@ -1159,7 +1159,6 @@
   },
   "cashFlow": {
     "title": "Kassaflöde",
-    "thisMonth": "Den här månaden",
     "incoming": "In",
     "outgoing": "Ut",
     "net": "Netto"

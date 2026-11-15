@@ -1159,7 +1159,6 @@
   },
   "cashFlow": {
     "title": "Nakit akışı",
-    "thisMonth": "Bu ay",
     "incoming": "Giren",
     "outgoing": "Çıkan",
     "net": "Net"

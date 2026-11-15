@@ -1146,7 +1146,6 @@
   },
   "cashFlow": {
     "title": "Dòng tiền",
-    "thisMonth": "Tháng này",
     "incoming": "Vào",
     "outgoing": "Ra",
     "net": "Ròng"

@@ -110,13 +110,6 @@ const AccountsScreen = () => {
           />
 
           <IconButton
-            icon="ArrowLeftRight"
-            label={t('cashFlow.title')}
-            tone={theme.mutedForeground}
-            onPress={() => router.push('/cash-flow')}
-          />
-
-          <IconButton
             icon="Archive"
             label={t('common.archived')}
             tone={showArchived ? theme.primary : theme.mutedForeground}

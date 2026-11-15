@@ -1159,7 +1159,6 @@
   },
   "cashFlow": {
     "title": "Cash flow",
-    "thisMonth": "This month",
     "incoming": "Came in",
     "outgoing": "Went out",
     "net": "Net"

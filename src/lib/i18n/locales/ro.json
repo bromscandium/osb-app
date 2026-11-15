@@ -1172,7 +1172,6 @@
   },
   "cashFlow": {
     "title": "Flux de numerar",
-    "thisMonth": "Luna aceasta",
     "incoming": "A intrat",
     "outgoing": "A ieșit",
     "net": "Net"

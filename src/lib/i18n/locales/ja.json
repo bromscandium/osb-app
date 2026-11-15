@@ -1146,7 +1146,6 @@
   },
   "cashFlow": {
     "title": "資金の流れ",
-    "thisMonth": "今月",
     "incoming": "入った",
     "outgoing": "出た",
     "net": "差引"

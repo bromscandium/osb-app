@@ -1159,7 +1159,6 @@
   },
   "cashFlow": {
     "title": "ფულის ნაკადი",
-    "thisMonth": "ამ თვეში",
     "incoming": "შემოვიდა",
     "outgoing": "გავიდა",
     "net": "სულ"

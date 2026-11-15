@@ -1185,7 +1185,6 @@
   },
   "cashFlow": {
     "title": "Грошовий потік",
-    "thisMonth": "Цей місяць",
     "incoming": "Прийшло",
     "outgoing": "Пішло",
     "net": "Разом"

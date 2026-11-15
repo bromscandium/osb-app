@@ -1185,7 +1185,6 @@
   },
   "cashFlow": {
     "title": "Peňažný tok",
-    "thisMonth": "Tento mesiac",
     "incoming": "Prišlo",
     "outgoing": "Odišlo",
     "net": "Spolu"
