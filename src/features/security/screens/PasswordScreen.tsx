@@ -109,7 +109,7 @@ const PasswordScreen = () => {
         onConfirm={(entered) => void remove(entered)}
       />
 
-      <View className={`flex-1 ${LAYOUT.sectionGap} ${LAYOUT.screenX}`}>
+      <View className={`flex-1 ${LAYOUT.sectionGap}`}>
         <Section title={t('security.method')}>
           <OptionList
             selected={kind}
