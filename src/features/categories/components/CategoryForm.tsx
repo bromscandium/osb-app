@@ -8,7 +8,6 @@ import { Field } from '@/components/fields/Field';
 import { IconField } from '@/components/fields/IconField';
 import { Segmented } from '@/components/choice/Segmented';
 import { PickerField } from '@/components/fields/PickerField';
-import { View } from 'react-native';
 import { Section } from '@/components/rows/Section';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { newId } from '@/lib/id';
