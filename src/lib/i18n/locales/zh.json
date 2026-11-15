@@ -29,7 +29,8 @@
     "archive": "归档",
     "notImplemented": "还没做",
     "showAll": "显示全部",
-    "clear": "清除"
+    "clear": "清除",
+    "loadFailed": "无法加载"
   },
   "tabs": {
     "transactions": "交易",

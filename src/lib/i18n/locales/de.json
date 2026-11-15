@@ -29,7 +29,8 @@
     "archive": "Archivieren",
     "notImplemented": "Noch nicht gebaut",
     "showAll": "Alle anzeigen",
-    "clear": "Löschen"
+    "clear": "Löschen",
+    "loadFailed": "Konnte nicht geladen werden"
   },
   "tabs": {
     "transactions": "Buchungen",

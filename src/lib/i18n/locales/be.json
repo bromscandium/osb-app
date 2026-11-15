@@ -29,7 +29,8 @@
     "archive": "Заархіваваць",
     "notImplemented": "Яшчэ не зроблена",
     "showAll": "Паказаць усе",
-    "clear": "Ачысціць"
+    "clear": "Ачысціць",
+    "loadFailed": "Не атрымалася загрузіць"
   },
   "tabs": {
     "transactions": "Транзакцыі",

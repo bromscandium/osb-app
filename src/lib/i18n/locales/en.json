@@ -29,7 +29,8 @@
     "archive": "Archive",
     "notImplemented": "Not built yet",
     "showAll": "Show all",
-    "clear": "Clear"
+    "clear": "Clear",
+    "loadFailed": "Could not load this"
   },
   "tabs": {
     "transactions": "Transactions",

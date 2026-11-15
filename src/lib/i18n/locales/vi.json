@@ -29,7 +29,8 @@
     "archive": "Lưu trữ",
     "notImplemented": "Chưa làm",
     "showAll": "Hiện tất cả",
-    "clear": "Xoá"
+    "clear": "Xoá",
+    "loadFailed": "Không tải được"
   },
   "tabs": {
     "transactions": "Giao dịch",

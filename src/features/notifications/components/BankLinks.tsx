@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { withTries } from '@/lib/async/tries';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -118,13 +119,26 @@ export const BankLinks = ({ onReady }: Props) => {
   const [holds, setHolds] = useState<Holding>('bank');
   const { data: accounts } = useLiveQuery(accountListQuery());
 
-  const look = useCallback(() => {
-    void ownPackages().then((own) => {
-      setOwn(own);
-      setApps([...new Set([...installedBanks(), ...own])]);
-    });
+  const [failed, setFailed] = useState(false);
 
-    void noticeLinks().then(setLinks);
+  const look = useCallback(() => {
+    void withTries(async () => {
+      const mine = await ownPackages();
+
+      return {
+        mine,
+        found: [...new Set([...installedBanks(), ...mine])],
+        linked: await noticeLinks(),
+      };
+    }).then(
+      ({ mine, found, linked }) => {
+        setOwn(mine);
+        setApps(found);
+        setLinks(linked);
+        setFailed(false);
+      },
+      () => setFailed(true),
+    );
   }, []);
 
   useEffect(() => {
@@ -134,8 +148,15 @@ export const BankLinks = ({ onReady }: Props) => {
   }, [look]);
 
   useEffect(() => {
-    if (apps !== null && links !== null && accounts) onReady();
-  }, [apps, links, accounts, onReady]);
+    if (failed || (apps !== null && links !== null && accounts)) onReady();
+  }, [failed, apps, links, accounts, onReady]);
+
+  if (failed && apps === null)
+    return (
+      <Section title={t('notices.apps')}>
+        <Text variant="caption">{t('common.loadFailed')}</Text>
+      </Section>
+    );
 
   const held = (kind: Holding): string[] =>
     (apps ?? []).filter(

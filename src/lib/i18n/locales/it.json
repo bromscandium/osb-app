@@ -29,7 +29,8 @@
     "archive": "Archivia",
     "notImplemented": "Non ancora realizzato",
     "showAll": "Mostra tutto",
-    "clear": "Cancella"
+    "clear": "Cancella",
+    "loadFailed": "Impossibile caricare"
   },
   "tabs": {
     "transactions": "Movimenti",

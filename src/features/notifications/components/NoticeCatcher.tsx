@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { withTries } from '@/lib/async/tries';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, Pressable, View } from 'react-native';
@@ -61,6 +62,17 @@ const settled = (
 ): boolean =>
   !catcherReady() || (caughtReady && known !== null && links !== null);
 
+const LoadFailed = ({ shown }: { shown: boolean }) => {
+  const { t } = useTranslation();
+  if (!shown) return null;
+
+  return (
+    <Section title={t('notices.title')}>
+      <Text variant="caption">{t('common.loadFailed')}</Text>
+    </Section>
+  );
+};
+
 const loadedLists = (
   known: string[] | null,
   links: NoticeLink[] | null,
@@ -77,12 +89,13 @@ export const NoticeCatcher = ({ onReady }: Props) => {
   const [granted, setGranted] = useState(false);
   const [teaching, setTeaching] = useState(false);
   const [heldKnown, setKnown] = useState<string[] | null>(null);
+  const [failed, setFailed] = useState(false);
   const [heldLinks, setLinks] = useState<NoticeLink[] | null>(null);
   const { data: caught, ready: caughtReady } = useLiveQuery(noticeListQuery());
 
   useEffect(() => {
-    if (settled(caughtReady, heldKnown, heldLinks)) onReady();
-  }, [caughtReady, heldKnown, heldLinks, onReady]);
+    if (failed || settled(caughtReady, heldKnown, heldLinks)) onReady();
+  }, [failed, caughtReady, heldKnown, heldLinks, onReady]);
   const [since, setSince] = useState('');
   const baseCurrency = useFormattingStore((state) => state.baseCurrency);
   const { data: synced } = useLiveQuery(syncedSinceQuery(since));
@@ -93,8 +106,14 @@ export const NoticeCatcher = ({ onReady }: Props) => {
     setTeaching(learning());
 
     void armCatcher();
-    void noticePackages().then(setKnown);
-    void noticeLinks().then(setLinks);
+    void withTries(() => Promise.all([noticePackages(), noticeLinks()])).then(
+      ([packages, linked]) => {
+        setKnown(packages);
+        setLinks(linked);
+        setFailed(false);
+      },
+      () => setFailed(true),
+    );
     void collectNotices();
   }, []);
 
@@ -114,7 +133,7 @@ export const NoticeCatcher = ({ onReady }: Props) => {
   }, [look]);
 
   const lists = loadedLists(heldKnown, heldLinks);
-  if (!lists) return null;
+  if (!lists) return <LoadFailed shown={failed} />;
   const [known, links] = lists;
 
   const rows = caught ?? [];

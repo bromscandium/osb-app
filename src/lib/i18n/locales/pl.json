@@ -29,7 +29,8 @@
     "archive": "Archiwizuj",
     "notImplemented": "Jeszcze niezrobione",
     "showAll": "Pokaż wszystko",
-    "clear": "Wyczyść"
+    "clear": "Wyczyść",
+    "loadFailed": "Nie udało się wczytać"
   },
   "tabs": {
     "transactions": "Transakcje",

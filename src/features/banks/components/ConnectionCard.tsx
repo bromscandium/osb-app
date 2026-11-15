@@ -1,4 +1,6 @@
+import { Text } from '@/components/ui/Text';
 import { syncBackgroundTask } from '@/features/background/register';
+import { withTries } from '@/lib/async/tries';
 import { useLiveQuery } from '@/lib/db/live';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -62,6 +64,7 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
   const [linking, setLinking] = useState<ExternalAccount | null>(null);
   const [removing, setRemoving] = useState(false);
   const [tried, setTried] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (tried && linked && own) onReady(connection.id);
@@ -98,24 +101,41 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
     }
 
     setReported(found.value);
+    setFailed(false);
     await rememberReported(connection.id, found.value);
 
     if (found.value.length === 0) toast(t('connections.noAccountsReported'));
   };
 
+  const fetchReported = async (): Promise<ExternalAccount[]> => {
+    const state = await readCredentials(connection.id, connection.providerId);
+    if (state.kind !== 'open') throw new Error('credentials');
+
+    const found = await listAccounts(connection.providerId, {
+      ...state.values,
+    });
+    if (!found.ok) throw new Error(found.error.kind);
+
+    await rememberReported(connection.id, found.value);
+
+    return found.value;
+  };
+
   useEffect(() => {
     let alive = true;
 
-    void readReported(connection.id).then((held) => {
+    const settle = (held: ExternalAccount[] | null) => {
       if (!alive) return;
-      if (held && held.length > 0) {
-        setReported(held);
-        setTried(true);
-        return;
-      }
+      if (held) setReported(held);
+      else setFailed(true);
+      setTried(true);
+    };
 
-      void load().finally(() => setTried(true));
-    });
+    void withTries(async () => {
+      const held = await readReported(connection.id);
+
+      return held && held.length > 0 ? held : fetchReported();
+    }, 2).then(settle, () => settle(null));
 
     return () => {
       alive = false;
@@ -163,6 +183,12 @@ export const ConnectionCard = ({ connection, onReady }: Props) => {
         </View>
       }
     >
+      {reported === null && failed ? (
+        <Text variant="caption" className="pt-2">
+          {t('common.loadFailed')}
+        </Text>
+      ) : null}
+
       {reported === null ? null : (
         <View className="pt-2">
           {reported.map((account, at) => {

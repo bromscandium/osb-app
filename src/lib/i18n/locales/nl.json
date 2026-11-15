@@ -29,7 +29,8 @@
     "archive": "Archiveren",
     "notImplemented": "Nog niet gebouwd",
     "showAll": "Alles tonen",
-    "clear": "Wissen"
+    "clear": "Wissen",
+    "loadFailed": "Kon niet worden geladen"
   },
   "tabs": {
     "transactions": "Boekingen",

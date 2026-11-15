@@ -29,7 +29,8 @@
     "archive": "Arşivle",
     "notImplemented": "Henüz yapılmadı",
     "showAll": "Tümünü göster",
-    "clear": "Temizle"
+    "clear": "Temizle",
+    "loadFailed": "Yüklenemedi"
   },
   "tabs": {
     "transactions": "İşlemler",

@@ -29,7 +29,8 @@
     "archive": "Arsipkan",
     "notImplemented": "Belum dibuat",
     "showAll": "Tampilkan semua",
-    "clear": "Hapus"
+    "clear": "Hapus",
+    "loadFailed": "Gagal memuat"
   },
   "tabs": {
     "transactions": "Transaksi",

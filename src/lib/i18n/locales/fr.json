@@ -29,7 +29,8 @@
     "archive": "Archiver",
     "notImplemented": "Pas encore fait",
     "showAll": "Tout afficher",
-    "clear": "Effacer"
+    "clear": "Effacer",
+    "loadFailed": "Impossible de charger"
   },
   "tabs": {
     "transactions": "Opérations",

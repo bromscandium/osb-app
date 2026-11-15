@@ -29,7 +29,8 @@
     "archive": "Arquivar",
     "notImplemented": "Ainda por fazer",
     "showAll": "Mostrar tudo",
-    "clear": "Limpar"
+    "clear": "Limpar",
+    "loadFailed": "Não foi possível carregar"
   },
   "tabs": {
     "transactions": "Movimentos",

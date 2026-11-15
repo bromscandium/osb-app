@@ -29,7 +29,8 @@
     "archive": "Archivovat",
     "notImplemented": "Zatím neuděláno",
     "showAll": "Zobrazit vše",
-    "clear": "Smazat"
+    "clear": "Smazat",
+    "loadFailed": "Nepodařilo se načíst"
   },
   "tabs": {
     "transactions": "Transakce",

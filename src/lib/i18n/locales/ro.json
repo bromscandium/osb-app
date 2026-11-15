@@ -29,7 +29,8 @@
     "archive": "Arhivează",
     "notImplemented": "Încă nefăcut",
     "showAll": "Arată tot",
-    "clear": "Șterge"
+    "clear": "Șterge",
+    "loadFailed": "Nu s-a putut încărca"
   },
   "tabs": {
     "transactions": "Tranzacții",

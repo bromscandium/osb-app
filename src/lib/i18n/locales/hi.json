@@ -29,7 +29,8 @@
     "archive": "संग्रह करें",
     "notImplemented": "अभी बना नहीं",
     "showAll": "सभी दिखाएँ",
-    "clear": "साफ़ करें"
+    "clear": "साफ़ करें",
+    "loadFailed": "लोड नहीं हो सका"
   },
   "tabs": {
     "transactions": "लेन-देन",

@@ -29,7 +29,8 @@
     "archive": "Archivar",
     "notImplemented": "Aún sin construir",
     "showAll": "Mostrar todo",
-    "clear": "Borrar"
+    "clear": "Borrar",
+    "loadFailed": "No se pudo cargar"
   },
   "tabs": {
     "transactions": "Movimientos",

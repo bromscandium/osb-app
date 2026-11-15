@@ -29,7 +29,8 @@
     "archive": "보관",
     "notImplemented": "아직 만들지 않았습니다",
     "showAll": "모두 보기",
-    "clear": "지우기"
+    "clear": "지우기",
+    "loadFailed": "불러오지 못했습니다"
   },
   "tabs": {
     "transactions": "거래",

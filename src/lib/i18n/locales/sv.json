@@ -29,7 +29,8 @@
     "archive": "Arkivera",
     "notImplemented": "Inte byggt ännu",
     "showAll": "Visa alla",
-    "clear": "Rensa"
+    "clear": "Rensa",
+    "loadFailed": "Kunde inte läsas in"
   },
   "tabs": {
     "transactions": "Transaktioner",

@@ -29,7 +29,8 @@
     "archive": "アーカイブ",
     "notImplemented": "まだ未実装",
     "showAll": "すべて表示",
-    "clear": "クリア"
+    "clear": "クリア",
+    "loadFailed": "読み込めませんでした"
   },
   "tabs": {
     "transactions": "取引",

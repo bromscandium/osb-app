@@ -29,7 +29,8 @@
     "archive": "Archiválás",
     "notImplemented": "Még nincs kész",
     "showAll": "Összes megjelenítése",
-    "clear": "Törlés"
+    "clear": "Törlés",
+    "loadFailed": "Nem sikerült betölteni"
   },
   "tabs": {
     "transactions": "Tranzakciók",
