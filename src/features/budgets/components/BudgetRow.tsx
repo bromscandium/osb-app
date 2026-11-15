@@ -45,7 +45,7 @@ export const BudgetRow = ({
       accessibilityRole="button"
       accessibilityLabel={name}
       onPress={onPress}
-      className="border-b border-border py-3 active:opacity-70"
+      className="py-3 active:opacity-70"
     >
       <View className={`flex-row items-center ${LAYOUT.inlineGap}`}>
         <PairBadge
