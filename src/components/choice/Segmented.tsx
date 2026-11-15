@@ -5,6 +5,8 @@ import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
+import { TAB_HEIGHT } from '@/config/spacing';
+import { useUiScale } from '@/hooks/useSquare';
 import { logTap } from '@/lib/log/ui';
 
 interface Option<T extends string> {
@@ -28,6 +30,7 @@ export const Segmented = <T extends string>({
   onChange,
 }: Props<T>) => {
   const theme = useTheme();
+  const height = Math.round(TAB_HEIGHT * useUiScale());
 
   const [width, setWidth] = useState(0);
   const [position] = useState(() => new Animated.Value(0));
@@ -55,7 +58,7 @@ export const Segmented = <T extends string>({
   return (
     <View
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
-      style={{ padding: PADDING }}
+      style={{ padding: PADDING, height }}
       className="flex-row rounded-lg border border-border"
     >
       {step > 0 ? (
@@ -98,7 +101,7 @@ export const Segmented = <T extends string>({
               });
               onChange(option.value);
             }}
-            className="flex-1 items-center justify-center rounded-md px-1 py-2 active:opacity-70"
+            className="flex-1 items-center justify-center rounded-md px-1 active:opacity-70"
           >
             {option.icon ? (
               <Icon
