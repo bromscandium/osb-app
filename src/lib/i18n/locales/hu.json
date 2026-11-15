@@ -772,7 +772,7 @@
     "unavailable": "Az árfolyamokat nem sikerült frissíteni",
     "never": "Sosem frissült",
     "lastUpdated": "Frissítve {{when}}",
-    "ownSource": "Saját árfolyamcím, {base} résszel",
+    "ownSource": "Árfolyam-URL",
     "ownFound_one": "{{count}} árfolyam található",
     "ownFound_other": "{{count}} árfolyam található",
     "ownInvalid": "Ez a cím nem ad vissza árfolyamot."

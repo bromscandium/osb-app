@@ -772,7 +772,7 @@
     "unavailable": "Döviz kurları güncellenemedi",
     "never": "Hiç güncellenmedi",
     "lastUpdated": "Güncellendi {{when}}",
-    "ownSource": "Kendi kur adresiniz, {base} ile",
+    "ownSource": "Kur URL'si",
     "ownFound_one": "{{count}} kur bulundu",
     "ownFound_other": "{{count}} kur bulundu",
     "ownInvalid": "Bu adres hiç kur döndürmüyor."

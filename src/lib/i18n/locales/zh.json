@@ -762,7 +762,7 @@
     "unavailable": "无法更新汇率",
     "never": "从未更新",
     "lastUpdated": "更新于 {{when}}",
-    "ownSource": "自定义汇率地址，含 {base}",
+    "ownSource": "汇率 URL",
     "ownFound_other": "找到 {{count}} 个汇率",
     "ownInvalid": "此地址未返回任何汇率。"
   },

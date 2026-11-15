@@ -782,7 +782,7 @@
     "unavailable": "Não foi possível atualizar as taxas de câmbio",
     "never": "Nunca atualizadas",
     "lastUpdated": "Atualizadas {{when}}",
-    "ownSource": "O seu próprio endereço de cotações, com {base}",
+    "ownSource": "URL das taxas",
     "ownFound_one": "{{count}} cotação encontrada",
     "ownFound_many": "{{count}} de cotações encontradas",
     "ownFound_other": "{{count}} cotações encontradas",

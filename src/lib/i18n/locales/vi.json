@@ -762,7 +762,7 @@
     "unavailable": "Không cập nhật được tỷ giá",
     "never": "Chưa cập nhật lần nào",
     "lastUpdated": "Cập nhật {{when}}",
-    "ownSource": "Địa chỉ tỷ giá của riêng bạn, có {base}",
+    "ownSource": "URL tỷ giá",
     "ownFound_other": "Tìm thấy {{count}} tỷ giá",
     "ownInvalid": "Địa chỉ này không trả về tỷ giá nào."
   },

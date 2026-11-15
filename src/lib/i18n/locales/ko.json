@@ -762,7 +762,7 @@
     "unavailable": "환율을 갱신하지 못했습니다",
     "never": "한 번도 갱신하지 않았습니다",
     "lastUpdated": "갱신 {{when}}",
-    "ownSource": "직접 지정한 환율 주소 ({base} 포함)",
+    "ownSource": "환율 URL",
     "ownFound_other": "환율 {{count}}개를 찾았습니다",
     "ownInvalid": "이 주소는 환율을 반환하지 않습니다."
   },

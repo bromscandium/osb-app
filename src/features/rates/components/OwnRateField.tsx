@@ -7,9 +7,14 @@ import { useToast } from '@/components/overlays/Toast';
 import { Button } from '@/components/ui/Button';
 import { readKey, writeApiKey } from '@/features/settings/domain/key-store';
 import { useFormattingStore } from '@/store/formatting';
-import { fetchOwnRates, OWN_SOURCE_SLOT } from '../domain/rate-source';
+import {
+  fetchOwnRates,
+  OWN_SOURCE_SLOTS,
+  type OwnSourceKind,
+} from '../domain/rate-source';
 
-export const OwnRateField = () => {
+export const OwnRateField = ({ kind }: { kind: OwnSourceKind }) => {
+  const slot = OWN_SOURCE_SLOTS[kind];
   const { t } = useTranslation();
   const toast = useToast();
   const base = useFormattingStore((state) => state.baseCurrency);
@@ -17,14 +22,14 @@ export const OwnRateField = () => {
   const [checking, setChecking] = useState(false);
 
   useEffect(() => {
-    void readKey(OWN_SOURCE_SLOT).then((state) =>
+    void readKey(slot).then((state) =>
       setTemplate(state.kind === 'open' ? state.value : ''),
     );
-  }, []);
+  }, [slot]);
 
   const check = async () => {
     setChecking(true);
-    await writeApiKey(OWN_SOURCE_SLOT, template);
+    await writeApiKey(slot, template);
 
     try {
       const rates = await fetchOwnRates(template, base);
@@ -50,7 +55,7 @@ export const OwnRateField = () => {
           autoCorrect={false}
           keyboardType="url"
           onChangeText={setTemplate}
-          onBlur={() => void writeApiKey(OWN_SOURCE_SLOT, template)}
+          onBlur={() => void writeApiKey(slot, template)}
         />
       </View>
       <Button

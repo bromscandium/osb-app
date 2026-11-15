@@ -772,7 +772,7 @@
     "unavailable": "विनिमय दरें अपडेट नहीं हो सकीं",
     "never": "कभी अपडेट नहीं हुईं",
     "lastUpdated": "अपडेट {{when}}",
-    "ownSource": "दरों का आपका अपना पता, {base} के साथ",
+    "ownSource": "दरों का URL",
     "ownFound_one": "{{count}} दर मिली",
     "ownFound_other": "{{count}} दरें मिलीं",
     "ownInvalid": "यह पता कोई दर नहीं लौटाता।"

@@ -772,7 +772,7 @@
     "unavailable": "Could not update exchange rates",
     "never": "Never updated",
     "lastUpdated": "Updated {{when}}",
-    "ownSource": "Your own rates address, with {base}",
+    "ownSource": "Rates URL",
     "ownFound_one": "{{count}} rate found",
     "ownFound_other": "{{count}} rates found",
     "ownInvalid": "This address returns no rates."

@@ -772,7 +772,7 @@
     "unavailable": "Växelkurserna kunde inte uppdateras",
     "never": "Aldrig uppdaterade",
     "lastUpdated": "Uppdaterade {{when}}",
-    "ownSource": "Egen kursadress, med {base}",
+    "ownSource": "Kurs-URL",
     "ownFound_one": "{{count}} kurs hittad",
     "ownFound_other": "{{count}} kurser hittade",
     "ownInvalid": "Den här adressen ger inga kurser."

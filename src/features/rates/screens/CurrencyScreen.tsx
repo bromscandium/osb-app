@@ -139,8 +139,8 @@ const CurrencyScreen = () => {
       </SlideTabs>
 
       <View className={`gap-3 border-t border-border py-3 ${LAYOUT.screenX}`}>
+        <OwnRateField kind={kind} />
         <ApiKeyField slot={KEY_FOR[kind]} bare />
-        {kind === 'fiat' ? <OwnRateField /> : null}
       </View>
     </DrawerScreen>
   );

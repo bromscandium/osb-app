@@ -772,7 +772,7 @@
     "unavailable": "Wechselkurse ließen sich nicht aktualisieren",
     "never": "Nie aktualisiert",
     "lastUpdated": "Aktualisiert {{when}}",
-    "ownSource": "Eigene Kursadresse, mit {base}",
+    "ownSource": "Kurs-URL",
     "ownFound_one": "{{count}} Kurs gefunden",
     "ownFound_other": "{{count}} Kurse gefunden",
     "ownInvalid": "Diese Adresse liefert keine Kurse."

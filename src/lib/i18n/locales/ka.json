@@ -772,7 +772,7 @@
     "unavailable": "კურსების განახლება ვერ მოხერხდა",
     "never": "არასდროს განახლებულა",
     "lastUpdated": "განახლდა {{when}}",
-    "ownSource": "კურსების საკუთარი მისამართი, {base}-ით",
+    "ownSource": "კურსების URL",
     "ownFound_one": "ნაპოვნია {{count}} კურსი",
     "ownFound_other": "ნაპოვნია {{count}} კურსი",
     "ownInvalid": "ეს მისამართი კურსებს არ აბრუნებს."

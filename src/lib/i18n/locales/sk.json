@@ -792,7 +792,7 @@
     "unavailable": "Kurzy mien sa nepodarilo aktualizovať",
     "never": "Nikdy neaktualizované",
     "lastUpdated": "Aktualizované {{when}}",
-    "ownSource": "Vlastná adresa kurzov, s {base}",
+    "ownSource": "URL kurzov",
     "ownFound_one": "Nájdený {{count}} kurz",
     "ownFound_few": "Nájdené {{count}} kurzy",
     "ownFound_many": "Nájdených {{count}} kurzu",

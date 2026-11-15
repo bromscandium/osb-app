@@ -782,7 +782,7 @@
     "unavailable": "Impossible de mettre à jour les taux de change",
     "never": "Jamais mis à jour",
     "lastUpdated": "Mis à jour {{when}}",
-    "ownSource": "Votre propre adresse de taux, avec {base}",
+    "ownSource": "URL des cours",
     "ownFound_one": "{{count}} taux trouvé",
     "ownFound_many": "{{count}} de taux trouvés",
     "ownFound_other": "{{count}} taux trouvés",

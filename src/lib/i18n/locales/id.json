@@ -762,7 +762,7 @@
     "unavailable": "Kurs tidak bisa diperbarui",
     "never": "Belum pernah diperbarui",
     "lastUpdated": "Diperbarui {{when}}",
-    "ownSource": "Alamat kurs Anda sendiri, dengan {base}",
+    "ownSource": "URL kurs",
     "ownFound_other": "{{count}} kurs ditemukan",
     "ownInvalid": "Alamat ini tidak mengembalikan kurs."
   },

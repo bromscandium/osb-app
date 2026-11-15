@@ -772,7 +772,7 @@
     "unavailable": "Wisselkoersen konden niet worden bijgewerkt",
     "never": "Nooit bijgewerkt",
     "lastUpdated": "Bijgewerkt {{when}}",
-    "ownSource": "Eigen koersadres, met {base}",
+    "ownSource": "Koers-URL",
     "ownFound_one": "{{count}} koers gevonden",
     "ownFound_other": "{{count}} koersen gevonden",
     "ownInvalid": "Dit adres geeft geen koersen terug."

@@ -782,7 +782,7 @@
     "unavailable": "Non è stato possibile aggiornare i tassi di cambio",
     "never": "Mai aggiornati",
     "lastUpdated": "Aggiornati {{when}}",
-    "ownSource": "Il tuo indirizzo dei tassi, con {base}",
+    "ownSource": "URL dei cambi",
     "ownFound_one": "{{count}} tasso trovato",
     "ownFound_many": "{{count}} di tassi trovati",
     "ownFound_other": "{{count}} tassi trovati",

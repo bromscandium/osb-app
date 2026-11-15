@@ -782,7 +782,7 @@
     "unavailable": "No se pudieron actualizar los tipos de cambio",
     "never": "Nunca actualizados",
     "lastUpdated": "Actualizados {{when}}",
-    "ownSource": "Tu propia dirección de tipos, con {base}",
+    "ownSource": "URL de tipos",
     "ownFound_one": "{{count}} tipo encontrado",
     "ownFound_many": "{{count}} de tipos encontrados",
     "ownFound_other": "{{count}} tipos encontrados",

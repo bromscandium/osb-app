@@ -762,7 +762,7 @@
     "unavailable": "為替レートを更新できませんでした",
     "never": "一度も更新していません",
     "lastUpdated": "更新 {{when}}",
-    "ownSource": "独自のレート取得先（{base} を含む）",
+    "ownSource": "レートのURL",
     "ownFound_other": "{{count}} 件のレートが見つかりました",
     "ownInvalid": "このアドレスはレートを返しません。"
   },

@@ -792,7 +792,7 @@
     "unavailable": "Не ўдалося абнавіць курсы валют",
     "never": "Ніколі не абнаўляліся",
     "lastUpdated": "Абноўлена {{when}}",
-    "ownSource": "Уласны адрас курсаў, з {base}",
+    "ownSource": "URL курсаў",
     "ownFound_one": "Знойдзены {{count}} курс",
     "ownFound_few": "Знойдзена {{count}} курсы",
     "ownFound_many": "Знойдзена {{count}} курсаў",

@@ -792,7 +792,7 @@
     "unavailable": "Kurzy měn se nepodařilo aktualizovat",
     "never": "Nikdy neaktualizováno",
     "lastUpdated": "Aktualizováno {{when}}",
-    "ownSource": "Vlastní adresa kurzů, s {base}",
+    "ownSource": "URL kurzů",
     "ownFound_one": "Nalezen {{count}} kurz",
     "ownFound_few": "Nalezeny {{count}} kurzy",
     "ownFound_many": "Nalezeno {{count}} kurzu",

@@ -68,7 +68,13 @@ export const ratesFor = (
   );
 };
 
-export const OWN_SOURCE_SLOT = 'rates.own';
+export const OWN_SOURCE_SLOTS = {
+  fiat: 'rates.own.fiat',
+  crypto: 'rates.own.crypto',
+  metal: 'rates.own.metal',
+} as const;
+
+export type OwnSourceKind = keyof typeof OWN_SOURCE_SLOTS;
 
 export const fetchOwnRates = async (
   template: string,

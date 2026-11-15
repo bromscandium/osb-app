@@ -782,7 +782,7 @@
     "unavailable": "Cursurile valutare nu au putut fi actualizate",
     "never": "Niciodată actualizate",
     "lastUpdated": "Actualizate {{when}}",
-    "ownSource": "Adresa ta de cursuri, cu {base}",
+    "ownSource": "URL cursuri",
     "ownFound_one": "{{count}} curs găsit",
     "ownFound_few": "{{count}} cursuri găsite",
     "ownFound_other": "{{count}} de cursuri găsite",

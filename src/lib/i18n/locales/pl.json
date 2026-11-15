@@ -792,7 +792,7 @@
     "unavailable": "Nie udało się zaktualizować kursów walut",
     "never": "Nigdy nieaktualizowane",
     "lastUpdated": "Zaktualizowano {{when}}",
-    "ownSource": "Własny adres kursów, z {base}",
+    "ownSource": "URL kursów",
     "ownFound_one": "Znaleziono {{count}} kurs",
     "ownFound_few": "Znaleziono {{count}} kursy",
     "ownFound_many": "Znaleziono {{count}} kursów",
