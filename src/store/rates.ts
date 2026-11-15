@@ -76,7 +76,9 @@ export const useRatesStore = create<RatesState>((set, get) => ({
       const fiat = await fetchRates(base, await readApiKey('rates.fiat'));
 
       const [crypto, metals, own] = await Promise.all([
-        fetchCryptoRates(base).catch(() => ({})),
+        fetchCryptoRates(base, await readApiKey('rates.crypto')).catch(
+          () => ({}),
+        ),
         fetchMetalRates(base).catch(() => ({})),
         ownRates(base),
       ]);
