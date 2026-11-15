@@ -151,18 +151,11 @@ const searched = (
 ): ToolAnswer => {
   const needle = (call.text ?? '').toLocaleLowerCase();
 
-  if (!needle) {
-    return {
-      text: 'searchTransactions needs a text to look for.',
-      cited: [],
-    };
-  }
-
   const matching = ledger.rows.filter(
     (row) =>
       within(row, call) &&
       onAccount(row, call) &&
-      haystack(row).includes(needle),
+      (!needle || haystack(row).includes(needle)),
   );
 
   const found = matching.map((row) => ({
@@ -175,7 +168,7 @@ const searched = (
 
   return {
     text: [
-      `Found ${found.length} matching "${call.text}", totalling ${money(total, settings.baseCurrency)}.`,
+      `Found ${found.length} ${needle ? `matching "${call.text}"` : 'transactions'}, totalling ${money(total, settings.baseCurrency)}.`,
       ...(ledger.capped ? [CAPPED] : []),
       ...found
         .slice(0, MOST_ROWS)

@@ -28,7 +28,7 @@ export const TOOLS: readonly ToolSpec[] = [
   {
     name: 'searchTransactions',
     purpose:
-      'Find transactions whose payee, note or category contains a word. Returns each one and their total.',
+      'Find transactions whose payee, note or category contains a word, or every transaction in the period when no word is given. Returns how many, each one and their total.',
     params:
       '{"text": "pizza", "from": "2026-01-01", "to": "2026-12-31", "account": "Monobank"}',
   },
@@ -118,6 +118,11 @@ const isName = (value: unknown): value is ToolName =>
 const asText = (value: unknown): string | null =>
   typeof value === 'string' && value.trim().length > 0 ? value.trim() : null;
 
+const asAnswer = (value: unknown): string | null =>
+  typeof value === 'number' && Number.isFinite(value)
+    ? String(value)
+    : asText(value);
+
 const asGrouping = (value: unknown): Grouping =>
   typeof value === 'string' && (groupings as readonly string[]).includes(value)
     ? (value as Grouping)
@@ -160,7 +165,7 @@ export const readReply = (reply: string): Reply => {
   }
 
   const record = held as Record<string, unknown>;
-  const answer = asText(record.answer);
+  const answer = asAnswer(record.answer);
 
   if (answer) return { kind: 'answer', text: answer };
 

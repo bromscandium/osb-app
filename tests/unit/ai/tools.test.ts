@@ -19,6 +19,10 @@ describe('reading what the model replied', () => {
     });
   });
 
+  it('takes a bare zero as an answer, not as nothing said', () => {
+    expect(readReply('{"answer": 0}')).toEqual({ kind: 'answer', text: '0' });
+  });
+
   it('hears a request for data', () => {
     const reply = readReply('{"tool": "searchTransactions", "text": "pizza"}');
 
