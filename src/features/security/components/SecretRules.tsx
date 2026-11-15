@@ -1,35 +1,36 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { Card } from '@/components/ui/Card';
+import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
+import { secretRules } from '@/features/security/domain/secret-rules';
 import type { SecretKind } from '@/features/security/domain/policy';
+import { useTheme } from '@/lib/theme';
 
 interface Props {
   kind: SecretKind;
   minimum: number;
+  secret: string;
 }
 
-export const SecretRules = ({ kind, minimum }: Props) => {
+export const SecretRules = ({ kind, minimum, secret }: Props) => {
   const { t } = useTranslation();
-
-  const rules = [
-    t(kind === 'pin' ? 'security.rules.digits' : 'security.rules.anything'),
-    t('security.errors.tooShort', { count: minimum }),
-  ];
+  const theme = useTheme();
 
   return (
-    <Card>
-      <View className="gap-1">
-        {rules.map((rule) => (
-          <View key={rule} className="flex-row gap-2">
-            <Text variant="caption">•</Text>
-            <Text variant="caption" className="flex-1">
-              {rule}
-            </Text>
-          </View>
-        ))}
-      </View>
-    </Card>
+    <View className="gap-1">
+      {secretRules(kind, minimum, secret).map((rule) => (
+        <View key={rule.key} className="flex-row items-center gap-2">
+          <Icon
+            name={rule.met ? 'CircleCheck' : 'Circle'}
+            size={16}
+            color={rule.met ? theme.income : theme.mutedForeground}
+          />
+          <Text variant="caption" className="flex-1">
+            {t(rule.key, { count: minimum })}
+          </Text>
+        </View>
+      ))}
+    </View>
   );
 };

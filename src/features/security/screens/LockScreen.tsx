@@ -165,13 +165,11 @@ const LockScreen = () => {
           />
         </Section>
 
-        <SecretRules kind={kind} minimum={minimumLength(kind)} />
-
         <Section>
           <Stack gap="field">
             {changing && !byFinger ? (
               <SecretField
-                label={t('security.enterCurrent')}
+                placeholder={t('security.enterCurrent')}
                 revealLabel={t('security.reveal')}
                 hideLabel={t('security.hide')}
                 value={current}
@@ -186,7 +184,7 @@ const LockScreen = () => {
             ) : null}
 
             <SecretField
-              label={t('security.enterNew')}
+              placeholder={t('security.enterNew')}
               revealLabel={t('security.reveal')}
               hideLabel={t('security.hide')}
               value={secret}
@@ -199,7 +197,7 @@ const LockScreen = () => {
             />
 
             <SecretField
-              label={t('security.confirmNew')}
+              placeholder={t('security.confirmNew')}
               revealLabel={t('security.reveal')}
               hideLabel={t('security.hide')}
               value={confirmation}
@@ -208,6 +206,12 @@ const LockScreen = () => {
                 setError(null);
               }}
               {...pinKeyboard(kind)}
+            />
+
+            <SecretRules
+              kind={kind}
+              minimum={minimumLength(kind)}
+              secret={secret}
             />
 
             <FormErrors
