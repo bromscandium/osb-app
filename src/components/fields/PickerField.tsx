@@ -82,7 +82,10 @@ export const PickerField = <T extends string>({
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
-        <SheetScrollView showsVerticalScrollIndicator={false}>
+        <SheetScrollView
+          style={{ flexShrink: 1 }}
+          showsVerticalScrollIndicator={false}
+        >
           <OptionList
             sections={sections}
             options={matching}
