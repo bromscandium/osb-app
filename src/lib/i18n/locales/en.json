@@ -162,7 +162,7 @@
     "assistantButton": "Assistant button on a transaction",
     "assistantVoiceFirst": "Start listening straight away",
     "assistantAutoSave": "Save the assistant’s changes without asking",
-    "bankDraftFirst": "From connected banks — as drafts",
+    "bankDraftFirst": "Save bank transactions as drafts",
     "useAssistant": "Use assistant",
     "deleteChosen_one": "Delete {{count}} transaction?",
     "deleteChosen_other": "Delete {{count}} transactions?",
@@ -833,7 +833,7 @@
       "background": {
         "title": "Syncing in the background",
         "summary": "Connected banks are read while the app is closed.",
-        "body": "A connected bank does not wait for you to open the app. A background job reads it on its own, and pulling the transaction list down does the same on demand.\n\n---\n\n## When it runs\n\nAndroid decides. The app asks to be woken no more often than every fifteen minutes, and the system picks the moment from there, which may be much later. The job is registered only while it has something to do: an enabled connection, an automatic copy, a recurring payment that posts itself.\n\n## What one run does\n\n1. Each enabled connection is asked for what happened since its last successful sync, going back at most thirty-one days.\n2. New rows are written as drafts, unless **From connected banks — as drafts** is turned off in **Settings › Transactions › Incoming transactions**.\n3. A row the bank already sent is recognised by its identifier and not written twice.\n\nA connection added just now starts from that moment; it does not bring in the past.\n\n## When it fails\n\nA bank that refuses, cannot be reached or asks for a pause is skipped, and the other connections carry on. Nothing from it is written, and its last sync stays where it was, so the next run asks for the same stretch again and nothing is lost in between. The reason goes into the diagnostics log.\n\n> The same job makes automatic copies, posts recurring payments and refreshes rates. Each of those runs on its own setting."
+        "body": "A connected bank does not wait for you to open the app. A background job reads it on its own, and pulling the transaction list down does the same on demand.\n\n---\n\n## When it runs\n\nAndroid decides. The app asks to be woken no more often than every fifteen minutes, and the system picks the moment from there, which may be much later. The job is registered only while it has something to do: an enabled connection, an automatic copy, a recurring payment that posts itself.\n\n## What one run does\n\n1. Each enabled connection is asked for what happened since its last successful sync, going back at most thirty-one days.\n2. New rows are written as drafts, unless **Save bank transactions as drafts** is turned off in **Settings › Transactions › Incoming transactions**.\n3. A row the bank already sent is recognised by its identifier and not written twice.\n\nA connection added just now starts from that moment; it does not bring in the past.\n\n## When it fails\n\nA bank that refuses, cannot be reached or asks for a pause is skipped, and the other connections carry on. Nothing from it is written, and its last sync stays where it was, so the next run asks for the same stretch again and nothing is lost in between. The reason goes into the diagnostics log.\n\n> The same job makes automatic copies, posts recurring payments and refreshes rates. Each of those runs on its own setting."
       },
       "becomes": {
         "title": "What a notification becomes",
@@ -880,7 +880,7 @@
       "sources": {
         "title": "Where a record came from",
         "summary": "Every transaction remembers who wrote it.",
-        "body": "A record made by hand and a record made by a bank are not worth the same trust, so each one carries its origin.\n\n---\n\n## The origins\n\n- **By hand** — you typed it.\n- **Voice** — dictated to the widget or the assistant.\n- **Assistant** — the assistant proposed it and you accepted.\n- **Receipt** — read from a photograph of a receipt.\n- **Notification** — built from a bank notification your phone received.\n- **Bank sync** — pulled from a bank you connected.\n- **Import** — brought in from another app.\n- **Schedule** — created by a recurring rule.\n\n## Where it shows\n\nOpen a transaction and the origin sits in the list of details. A record pulled from a connected bank shows the name of that connection there instead, with the moment it arrived. The origin never changes afterwards: editing a bank record, or scanning a receipt into it, leaves it as it was.\n\n---\n\n> A record from a connected bank arrives as a draft unless **From connected banks — as drafts** is turned off in **Settings › Transactions › Incoming transactions**. A draft is yours to accept, edit or throw away, and it stays out of the reports until you do."
+        "body": "A record made by hand and a record made by a bank are not worth the same trust, so each one carries its origin.\n\n---\n\n## The origins\n\n- **By hand** — you typed it.\n- **Voice** — dictated to the widget or the assistant.\n- **Assistant** — the assistant proposed it and you accepted.\n- **Receipt** — read from a photograph of a receipt.\n- **Notification** — built from a bank notification your phone received.\n- **Bank sync** — pulled from a bank you connected.\n- **Import** — brought in from another app.\n- **Schedule** — created by a recurring rule.\n\n## Where it shows\n\nOpen a transaction and the origin sits in the list of details. A record pulled from a connected bank shows the name of that connection there instead, with the moment it arrived. The origin never changes afterwards: editing a bank record, or scanning a receipt into it, leaves it as it was.\n\n---\n\n> A record from a connected bank arrives as a draft unless **Save bank transactions as drafts** is turned off in **Settings › Transactions › Incoming transactions**. A draft is yours to accept, edit or throw away, and it stays out of the reports until you do."
       }
     },
     "accounts": {
@@ -1154,7 +1154,7 @@
     "custom": "Custom",
     "clearAll": "Clear all notifications",
     "cleared": "Notifications cleared",
-    "autoDraft": "From notifications — create drafts automatically",
+    "autoDraft": "Make drafts from notifications",
     "autoDraftHint": "A notice from a linked app becomes a draft transaction."
   },
   "cashFlow": {

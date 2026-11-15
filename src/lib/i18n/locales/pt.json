@@ -162,7 +162,7 @@
     "assistantButton": "Botão do assistente na transação",
     "assistantVoiceFirst": "Começar a ouvir de imediato",
     "assistantAutoSave": "Guardar as alterações do assistente sem perguntar",
-    "bankDraftFirst": "De bancos ligados — como rascunhos",
+    "bankDraftFirst": "Guardar transações bancárias como rascunhos",
     "useAssistant": "Usar o assistente",
     "deleteChosen_one": "Apagar {{count}} transação?",
     "deleteChosen_many": "Apagar {{count}} transações?",
@@ -843,7 +843,7 @@
       "background": {
         "title": "Sincronizar em segundo plano",
         "summary": "Os bancos ligados são lidos com a app fechada.",
-        "body": "Um banco ligado não espera que abra a app. Uma tarefa em segundo plano lê-o por conta própria, e puxar a lista de movimentos para baixo faz o mesmo quando quiser.\n\n---\n\n## Quando corre\n\nQuem decide é o Android. A app pede para ser acordada no máximo a cada quinze minutos, e a partir daí o sistema escolhe o momento, que pode ser bem mais tarde. A tarefa só está registada enquanto tem algo para fazer: uma ligação ativa, uma cópia automática, um pagamento recorrente que se regista sozinho.\n\n## O que faz cada execução\n\n1. A cada ligação ativa é pedido o que aconteceu desde a última sincronização bem-sucedida, até trinta e um dias para trás.\n2. As linhas novas são escritas como rascunhos, a menos que **De bancos ligados — como rascunhos** esteja desligado em **Definições › Transações › Transações recebidas**.\n3. Uma linha que o banco já enviou é reconhecida pelo seu identificador e não é escrita duas vezes.\n\nUma ligação acabada de adicionar começa nesse momento; não traz o passado.\n\n## Quando falha\n\nUm banco que recusa, que não responde ou que pede uma pausa é saltado, e as outras ligações continuam. Nada dele é escrito, e a sua última sincronização fica onde estava, por isso a próxima execução pede de novo o mesmo intervalo e nada se perde pelo meio. O motivo fica no registo de diagnóstico.\n\n> A mesma tarefa faz as cópias automáticas, regista os pagamentos recorrentes e atualiza as cotações. Cada uma dessas coisas segue a sua própria definição."
+        "body": "Um banco ligado não espera que abra a app. Uma tarefa em segundo plano lê-o por conta própria, e puxar a lista de movimentos para baixo faz o mesmo quando quiser.\n\n---\n\n## Quando corre\n\nQuem decide é o Android. A app pede para ser acordada no máximo a cada quinze minutos, e a partir daí o sistema escolhe o momento, que pode ser bem mais tarde. A tarefa só está registada enquanto tem algo para fazer: uma ligação ativa, uma cópia automática, um pagamento recorrente que se regista sozinho.\n\n## O que faz cada execução\n\n1. A cada ligação ativa é pedido o que aconteceu desde a última sincronização bem-sucedida, até trinta e um dias para trás.\n2. As linhas novas são escritas como rascunhos, a menos que **Guardar transações bancárias como rascunhos** esteja desligado em **Definições › Transações › Transações recebidas**.\n3. Uma linha que o banco já enviou é reconhecida pelo seu identificador e não é escrita duas vezes.\n\nUma ligação acabada de adicionar começa nesse momento; não traz o passado.\n\n## Quando falha\n\nUm banco que recusa, que não responde ou que pede uma pausa é saltado, e as outras ligações continuam. Nada dele é escrito, e a sua última sincronização fica onde estava, por isso a próxima execução pede de novo o mesmo intervalo e nada se perde pelo meio. O motivo fica no registo de diagnóstico.\n\n> A mesma tarefa faz as cópias automáticas, regista os pagamentos recorrentes e atualiza as cotações. Cada uma dessas coisas segue a sua própria definição."
       },
       "becomes": {
         "title": "O que uma notificação se torna",
@@ -890,7 +890,7 @@
       "sources": {
         "title": "De onde veio um lançamento",
         "summary": "Cada transação lembra-se de quem a escreveu.",
-        "body": "Um registo feito à mão e um registo feito por um banco não merecem a mesma confiança, por isso cada um guarda a sua origem.\n\n---\n\n## As origens\n\n- **À mão** — foi escrito por si.\n- **Voz** — ditado ao widget ou ao assistente.\n- **Assistente** — o assistente propôs e você aceitou.\n- **Recibo** — lido da fotografia de um recibo.\n- **Notificação** — construído a partir de uma notificação bancária que o telemóvel recebeu.\n- **Sincronização bancária** — trazido de um banco que ligou.\n- **Importação** — trazido de outra app.\n- **Agendamento** — criado por uma regra recorrente.\n\n## Onde aparece\n\nAbra um movimento e a origem está na lista de detalhes. Um registo trazido de um banco ligado mostra aí o nome dessa ligação, com o momento em que chegou. A origem nunca muda depois: editar um registo bancário, ou digitalizar um recibo para dentro dele, deixa-a como estava.\n\n---\n\n> Um registo de um banco ligado chega como rascunho, a menos que **De bancos ligados — como rascunhos** esteja desligado em **Definições › Transações › Transações recebidas**. Um rascunho é seu para aceitar, editar ou deitar fora, e fica fora dos relatórios até o fazer."
+        "body": "Um registo feito à mão e um registo feito por um banco não merecem a mesma confiança, por isso cada um guarda a sua origem.\n\n---\n\n## As origens\n\n- **À mão** — foi escrito por si.\n- **Voz** — ditado ao widget ou ao assistente.\n- **Assistente** — o assistente propôs e você aceitou.\n- **Recibo** — lido da fotografia de um recibo.\n- **Notificação** — construído a partir de uma notificação bancária que o telemóvel recebeu.\n- **Sincronização bancária** — trazido de um banco que ligou.\n- **Importação** — trazido de outra app.\n- **Agendamento** — criado por uma regra recorrente.\n\n## Onde aparece\n\nAbra um movimento e a origem está na lista de detalhes. Um registo trazido de um banco ligado mostra aí o nome dessa ligação, com o momento em que chegou. A origem nunca muda depois: editar um registo bancário, ou digitalizar um recibo para dentro dele, deixa-a como estava.\n\n---\n\n> Um registo de um banco ligado chega como rascunho, a menos que **Guardar transações bancárias como rascunhos** esteja desligado em **Definições › Transações › Transações recebidas**. Um rascunho é seu para aceitar, editar ou deitar fora, e fica fora dos relatórios até o fazer."
       }
     },
     "accounts": {
@@ -1167,7 +1167,7 @@
     "custom": "Personalizado",
     "clearAll": "Limpar todas as notificações",
     "cleared": "Notificações limpas",
-    "autoDraft": "De notificações — criar rascunhos sozinho",
+    "autoDraft": "Criar rascunhos a partir de notificações",
     "autoDraftHint": "Um aviso de uma app ligada torna-se um rascunho."
   },
   "cashFlow": {

@@ -162,7 +162,7 @@
     "assistantButton": "Przycisk asystenta w transakcji",
     "assistantVoiceFirst": "Od razu słuchaj",
     "assistantAutoSave": "Zapisuj zmiany asystenta bez pytania",
-    "bankDraftFirst": "Z połączonych banków — jako szkice",
+    "bankDraftFirst": "Zapisuj transakcje bankowe jako szkice",
     "useAssistant": "Użyj asystenta",
     "deleteChosen_one": "Usunąć {{count}} transakcję?",
     "deleteChosen_few": "Usunąć {{count}} transakcje?",
@@ -853,7 +853,7 @@
       "background": {
         "title": "Synchronizacja w tle",
         "summary": "Podłączone banki są czytane, gdy aplikacja jest zamknięta.",
-        "body": "Podłączony bank nie czeka, aż otworzysz aplikację. Zadanie w tle czyta go samo, a pociągnięcie listy transakcji w dół robi to samo na żądanie.\n\n---\n\n## Kiedy działa\n\nDecyduje Android. Aplikacja prosi o budzenie nie częściej niż co piętnaście minut, a dalej system sam wybiera chwilę, która może przyjść znacznie później. Zadanie jest zarejestrowane tylko wtedy, gdy ma co robić: jest włączone połączenie, kopia automatyczna albo płatność cykliczna, która księguje się sama.\n\n## Co robi jedno uruchomienie\n\n1. Każde włączone połączenie jest pytane o to, co wydarzyło się od jego ostatniej udanej synchronizacji, najdalej trzydzieści jeden dni wstecz.\n2. Nowe wiersze zapisywane są jako szkice, chyba że w **Ustawienia › Transakcje › Przychodzące transakcje** wyłączono **Z połączonych banków — jako szkice**.\n3. Wiersz, który bank już wysłał, jest rozpoznawany po identyfikatorze i nie zostaje zapisany drugi raz.\n\nWłaśnie dodane połączenie zaczyna od tej chwili; nie ściąga przeszłości.\n\n## Gdy coś się nie uda\n\nBank, który odmawia, jest nieosiągalny albo prosi o przerwę, zostaje pominięty, a pozostałe połączenia działają dalej. Nic z niego nie jest zapisywane, a jego ostatnia synchronizacja zostaje tam, gdzie była, więc następne uruchomienie poprosi o ten sam odcinek jeszcze raz i nic nie przepadnie. Przyczyna trafia do dziennika diagnostyki.\n\n> To samo zadanie robi kopie automatyczne, księguje płatności cykliczne i odświeża kursy. Każde z nich ma własne ustawienie."
+        "body": "Podłączony bank nie czeka, aż otworzysz aplikację. Zadanie w tle czyta go samo, a pociągnięcie listy transakcji w dół robi to samo na żądanie.\n\n---\n\n## Kiedy działa\n\nDecyduje Android. Aplikacja prosi o budzenie nie częściej niż co piętnaście minut, a dalej system sam wybiera chwilę, która może przyjść znacznie później. Zadanie jest zarejestrowane tylko wtedy, gdy ma co robić: jest włączone połączenie, kopia automatyczna albo płatność cykliczna, która księguje się sama.\n\n## Co robi jedno uruchomienie\n\n1. Każde włączone połączenie jest pytane o to, co wydarzyło się od jego ostatniej udanej synchronizacji, najdalej trzydzieści jeden dni wstecz.\n2. Nowe wiersze zapisywane są jako szkice, chyba że w **Ustawienia › Transakcje › Przychodzące transakcje** wyłączono **Zapisuj transakcje bankowe jako szkice**.\n3. Wiersz, który bank już wysłał, jest rozpoznawany po identyfikatorze i nie zostaje zapisany drugi raz.\n\nWłaśnie dodane połączenie zaczyna od tej chwili; nie ściąga przeszłości.\n\n## Gdy coś się nie uda\n\nBank, który odmawia, jest nieosiągalny albo prosi o przerwę, zostaje pominięty, a pozostałe połączenia działają dalej. Nic z niego nie jest zapisywane, a jego ostatnia synchronizacja zostaje tam, gdzie była, więc następne uruchomienie poprosi o ten sam odcinek jeszcze raz i nic nie przepadnie. Przyczyna trafia do dziennika diagnostyki.\n\n> To samo zadanie robi kopie automatyczne, księguje płatności cykliczne i odświeża kursy. Każde z nich ma własne ustawienie."
       },
       "becomes": {
         "title": "Czym staje się powiadomienie",
@@ -900,7 +900,7 @@
       "sources": {
         "title": "Skąd wziął się zapis",
         "summary": "Każda transakcja pamięta, kto ją stworzył.",
-        "body": "Zapis zrobiony ręką i zapis zrobiony przez bank są warte innego zaufania, więc każdy niesie swoje pochodzenie.\n\n---\n\n## Źródła\n\n- **Ręcznie** — wpisałeś sam.\n- **Głos** — podyktowane widżetowi albo asystentowi.\n- **Asystent** — asystent zaproponował, ty przyjąłeś.\n- **Paragon** — odczytane ze zdjęcia paragonu.\n- **Powiadomienie** — zbudowane z powiadomienia bankowego, które dostał telefon.\n- **Bank** — pobrane z podłączonego banku.\n- **Import** — przyniesione z innej aplikacji.\n- **Harmonogram** — utworzone przez regułę cykliczną.\n\n## Gdzie to widać\n\nOtwórz transakcję — źródło stoi na liście szczegółów. Zapis pobrany z podłączonego banku pokazuje tam zamiast niego nazwę połączenia i moment, w którym dotarł. Później pochodzenie się nie zmienia: edycja zapisu bankowego czy zeskanowanie do niego paragonu zostawia je takim, jakie było.\n\n---\n\n> Zapis z podłączonego banku przychodzi jako szkic, chyba że w **Ustawienia › Transakcje › Przychodzące transakcje** wyłączono **Z połączonych banków — jako szkice**. Szkic możesz przyjąć, poprawić albo wyrzucić, a do tego czasu nie trafia do raportów."
+        "body": "Zapis zrobiony ręką i zapis zrobiony przez bank są warte innego zaufania, więc każdy niesie swoje pochodzenie.\n\n---\n\n## Źródła\n\n- **Ręcznie** — wpisałeś sam.\n- **Głos** — podyktowane widżetowi albo asystentowi.\n- **Asystent** — asystent zaproponował, ty przyjąłeś.\n- **Paragon** — odczytane ze zdjęcia paragonu.\n- **Powiadomienie** — zbudowane z powiadomienia bankowego, które dostał telefon.\n- **Bank** — pobrane z podłączonego banku.\n- **Import** — przyniesione z innej aplikacji.\n- **Harmonogram** — utworzone przez regułę cykliczną.\n\n## Gdzie to widać\n\nOtwórz transakcję — źródło stoi na liście szczegółów. Zapis pobrany z podłączonego banku pokazuje tam zamiast niego nazwę połączenia i moment, w którym dotarł. Później pochodzenie się nie zmienia: edycja zapisu bankowego czy zeskanowanie do niego paragonu zostawia je takim, jakie było.\n\n---\n\n> Zapis z podłączonego banku przychodzi jako szkic, chyba że w **Ustawienia › Transakcje › Przychodzące transakcje** wyłączono **Zapisuj transakcje bankowe jako szkice**. Szkic możesz przyjąć, poprawić albo wyrzucić, a do tego czasu nie trafia do raportów."
       }
     },
     "accounts": {
@@ -1180,7 +1180,7 @@
     "custom": "Własny",
     "clearAll": "Wyczyść wszystkie powiadomienia",
     "cleared": "Powiadomienia wyczyszczone",
-    "autoDraft": "Z powiadomień — szkice tworzone same",
+    "autoDraft": "Twórz szkice z powiadomień",
     "autoDraftHint": "Powiadomienie z połączonej aplikacji staje się wersją roboczą."
   },
   "cashFlow": {

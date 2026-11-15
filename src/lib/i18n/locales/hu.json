@@ -162,7 +162,7 @@
     "assistantButton": "Asszisztens gomb a tételen",
     "assistantVoiceFirst": "Azonnal hallgasson",
     "assistantAutoSave": "Az asszisztens változtatásainak mentése kérdés nélkül",
-    "bankDraftFirst": "Csatolt bankokból — piszkozatként",
+    "bankDraftFirst": "Banki tranzakciók mentése piszkozatként",
     "useAssistant": "Asszisztens használata",
     "deleteChosen_one": "Törli a(z) {{count}} tételt?",
     "deleteChosen_other": "Törli a(z) {{count}} tételt?",
@@ -833,7 +833,7 @@
       "background": {
         "title": "Szinkron a háttérben",
         "summary": "A csatlakoztatott bankokat akkor is olvassa, amikor az alkalmazás be van zárva.",
-        "body": "Egy csatlakoztatott bank nem vár arra, hogy megnyisd az alkalmazást. Egy háttérfeladat magától olvassa, és a tranzakciólista lehúzása kérésre ugyanezt teszi.\n\n---\n\n## Mikor fut\n\nAz Android dönt. Az alkalmazás legfeljebb tizenöt percenként kér ébresztést, és a rendszer onnan választja ki a pillanatot, ami jóval később is lehet. A feladat csak addig van regisztrálva, amíg van dolga: egy bekapcsolt kapcsolat, egy automatikus másolat, egy magától rögzülő ismétlődő fizetés.\n\n## Mit tesz egy futás\n\n1. Minden bekapcsolt kapcsolattól lekéri, mi történt az utolsó sikeres szinkron óta, legfeljebb harmincegy napra visszamenőleg.\n2. Az új sorok piszkozatként íródnak be, hacsak a **Csatolt bankokból — piszkozatként** nincs kikapcsolva a **Beállítások › Tranzakciók › Bejövő tranzakciók** alatt.\n3. Egy sort, amelyet a bank már elküldött, az azonosítója alapján felismer, és nem ír be kétszer.\n\nEgy most hozzáadott kapcsolat ettől a pillanattól indul; a múltat nem hozza be.\n\n## Ha nem sikerül\n\nEgy bank, amely elutasít, nem érhető el vagy szünetet kér, kimarad, a többi kapcsolat pedig folytatja. Belőle semmi sem íródik be, és az utolsó szinkronja ott marad, ahol volt, így a következő futás ugyanazt a szakaszt kéri le újra, és közben semmi sem vész el. Az ok a diagnosztikai naplóba kerül.\n\n> Ugyanez a feladat készíti az automatikus másolatokat, rögzíti az ismétlődő fizetéseket és frissíti az árfolyamokat. Mindegyik a saját beállítása szerint fut."
+        "body": "Egy csatlakoztatott bank nem vár arra, hogy megnyisd az alkalmazást. Egy háttérfeladat magától olvassa, és a tranzakciólista lehúzása kérésre ugyanezt teszi.\n\n---\n\n## Mikor fut\n\nAz Android dönt. Az alkalmazás legfeljebb tizenöt percenként kér ébresztést, és a rendszer onnan választja ki a pillanatot, ami jóval később is lehet. A feladat csak addig van regisztrálva, amíg van dolga: egy bekapcsolt kapcsolat, egy automatikus másolat, egy magától rögzülő ismétlődő fizetés.\n\n## Mit tesz egy futás\n\n1. Minden bekapcsolt kapcsolattól lekéri, mi történt az utolsó sikeres szinkron óta, legfeljebb harmincegy napra visszamenőleg.\n2. Az új sorok piszkozatként íródnak be, hacsak a **Banki tranzakciók mentése piszkozatként** nincs kikapcsolva a **Beállítások › Tranzakciók › Bejövő tranzakciók** alatt.\n3. Egy sort, amelyet a bank már elküldött, az azonosítója alapján felismer, és nem ír be kétszer.\n\nEgy most hozzáadott kapcsolat ettől a pillanattól indul; a múltat nem hozza be.\n\n## Ha nem sikerül\n\nEgy bank, amely elutasít, nem érhető el vagy szünetet kér, kimarad, a többi kapcsolat pedig folytatja. Belőle semmi sem íródik be, és az utolsó szinkronja ott marad, ahol volt, így a következő futás ugyanazt a szakaszt kéri le újra, és közben semmi sem vész el. Az ok a diagnosztikai naplóba kerül.\n\n> Ugyanez a feladat készíti az automatikus másolatokat, rögzíti az ismétlődő fizetéseket és frissíti az árfolyamokat. Mindegyik a saját beállítása szerint fut."
       },
       "becomes": {
         "title": "Mi lesz az értesítésből",
@@ -880,7 +880,7 @@
       "sources": {
         "title": "Honnan jött a tétel",
         "summary": "Minden tranzakció emlékszik arra, ki írta.",
-        "body": "A kézzel írt és a bank által készített bejegyzés nem érdemel ugyanannyi bizalmat, ezért mindegyik hordozza az eredetét.\n\n---\n\n## Az eredetek\n\n- **Kézzel** — te írtad be.\n- **Hang** — a widgetnek vagy az asszisztensnek diktáltad.\n- **Asszisztens** — az asszisztens javasolta, te elfogadtad.\n- **Nyugta** — egy nyugta fotójáról olvasta ki.\n- **Értesítés** — a telefonod által kapott banki értesítésből készült.\n- **Banki szinkron** — egy csatlakoztatott bankból jött.\n- **Importálás** — egy másik alkalmazásból hozták át.\n- **Ütemezés** — ismétlődő szabály hozta létre.\n\n## Hol látszik\n\nNyiss meg egy tranzakciót, és az eredet ott van a részletek listájában. A csatlakoztatott bankból jött bejegyzés ott inkább a kapcsolat nevét mutatja, azzal a pillanattal együtt, amikor megérkezett. Az eredet utána soha nem változik: egy banki bejegyzés szerkesztése vagy egy nyugta beolvasása bele változatlanul hagyja.\n\n---\n\n> A csatlakoztatott bankból jött bejegyzés piszkozatként érkezik, hacsak a **Csatolt bankokból — piszkozatként** nincs kikapcsolva a **Beállítások › Tranzakciók › Bejövő tranzakciók** alatt. A piszkozatot elfogadhatod, szerkesztheted vagy eldobhatod, és amíg ezt nem teszed, kimarad a jelentésekből."
+        "body": "A kézzel írt és a bank által készített bejegyzés nem érdemel ugyanannyi bizalmat, ezért mindegyik hordozza az eredetét.\n\n---\n\n## Az eredetek\n\n- **Kézzel** — te írtad be.\n- **Hang** — a widgetnek vagy az asszisztensnek diktáltad.\n- **Asszisztens** — az asszisztens javasolta, te elfogadtad.\n- **Nyugta** — egy nyugta fotójáról olvasta ki.\n- **Értesítés** — a telefonod által kapott banki értesítésből készült.\n- **Banki szinkron** — egy csatlakoztatott bankból jött.\n- **Importálás** — egy másik alkalmazásból hozták át.\n- **Ütemezés** — ismétlődő szabály hozta létre.\n\n## Hol látszik\n\nNyiss meg egy tranzakciót, és az eredet ott van a részletek listájában. A csatlakoztatott bankból jött bejegyzés ott inkább a kapcsolat nevét mutatja, azzal a pillanattal együtt, amikor megérkezett. Az eredet utána soha nem változik: egy banki bejegyzés szerkesztése vagy egy nyugta beolvasása bele változatlanul hagyja.\n\n---\n\n> A csatlakoztatott bankból jött bejegyzés piszkozatként érkezik, hacsak a **Banki tranzakciók mentése piszkozatként** nincs kikapcsolva a **Beállítások › Tranzakciók › Bejövő tranzakciók** alatt. A piszkozatot elfogadhatod, szerkesztheted vagy eldobhatod, és amíg ezt nem teszed, kimarad a jelentésekből."
       }
     },
     "accounts": {
@@ -1154,7 +1154,7 @@
     "custom": "Egyéni",
     "clearAll": "Összes értesítés törlése",
     "cleared": "Értesítések törölve",
-    "autoDraft": "Értesítésekből — piszkozat magától",
+    "autoDraft": "Piszkozatok létrehozása értesítésekből",
     "autoDraftHint": "Egy összekapcsolt app értesítése piszkozat lesz."
   },
   "cashFlow": {

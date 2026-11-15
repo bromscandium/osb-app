@@ -162,7 +162,7 @@
     "assistantButton": "Nút trợ lý trong giao dịch",
     "assistantVoiceFirst": "Nghe ngay lập tức",
     "assistantAutoSave": "Lưu thay đổi của trợ lý mà không hỏi",
-    "bankDraftFirst": "Từ ngân hàng đã kết nối — dạng nháp",
+    "bankDraftFirst": "Lưu giao dịch ngân hàng dưới dạng nháp",
     "useAssistant": "Dùng trợ lý",
     "deleteChosen_other": "Xoá {{count}} giao dịch?",
     "splitParts_other": "{{count}} phần",
@@ -823,7 +823,7 @@
       "background": {
         "title": "Đồng bộ trong nền",
         "summary": "Ngân hàng đã kết nối được đọc khi ứng dụng đang đóng.",
-        "body": "Ngân hàng đã kết nối không chờ bạn mở ứng dụng. Một tác vụ nền tự đọc nó, và kéo danh sách giao dịch xuống cũng làm điều tương tự bất cứ khi nào bạn muốn.\n\n---\n\n## Khi nào chạy\n\nAndroid quyết định. Ứng dụng xin được đánh thức không dày hơn mười lăm phút một lần, rồi hệ thống tự chọn thời điểm, có thể muộn hơn nhiều. Tác vụ chỉ được đăng ký khi có việc để làm: một kết nối đang bật, một bản sao tự động, một khoản định kỳ tự ghi.\n\n## Một lượt chạy làm gì\n\n1. Mỗi kết nối đang bật được hỏi những gì đã xảy ra kể từ lần đồng bộ thành công gần nhất, lùi lại tối đa ba mươi mốt ngày.\n2. Các dòng mới được ghi dưới dạng bản nháp, trừ khi **Từ ngân hàng đã kết nối — dạng nháp** bị tắt trong **Cài đặt › Giao dịch › Giao dịch đến**.\n3. Dòng mà ngân hàng đã gửi trước đó được nhận ra qua mã định danh và không bị ghi hai lần.\n\nKết nối vừa được thêm bắt đầu từ thời điểm đó; nó không mang quá khứ vào.\n\n## Khi thất bại\n\nNgân hàng từ chối, không liên lạc được hoặc yêu cầu tạm dừng sẽ bị bỏ qua, và các kết nối khác vẫn tiếp tục. Không có gì từ nó được ghi, và lần đồng bộ gần nhất của nó giữ nguyên, nên lượt sau sẽ hỏi lại đúng khoảng đó và không mất gì ở giữa. Lý do được ghi vào nhật ký chẩn đoán.\n\n> Cùng tác vụ đó tạo bản sao tự động, ghi các khoản định kỳ và làm mới tỷ giá. Mỗi việc chạy theo cài đặt riêng của nó."
+        "body": "Ngân hàng đã kết nối không chờ bạn mở ứng dụng. Một tác vụ nền tự đọc nó, và kéo danh sách giao dịch xuống cũng làm điều tương tự bất cứ khi nào bạn muốn.\n\n---\n\n## Khi nào chạy\n\nAndroid quyết định. Ứng dụng xin được đánh thức không dày hơn mười lăm phút một lần, rồi hệ thống tự chọn thời điểm, có thể muộn hơn nhiều. Tác vụ chỉ được đăng ký khi có việc để làm: một kết nối đang bật, một bản sao tự động, một khoản định kỳ tự ghi.\n\n## Một lượt chạy làm gì\n\n1. Mỗi kết nối đang bật được hỏi những gì đã xảy ra kể từ lần đồng bộ thành công gần nhất, lùi lại tối đa ba mươi mốt ngày.\n2. Các dòng mới được ghi dưới dạng bản nháp, trừ khi **Lưu giao dịch ngân hàng dưới dạng nháp** bị tắt trong **Cài đặt › Giao dịch › Giao dịch đến**.\n3. Dòng mà ngân hàng đã gửi trước đó được nhận ra qua mã định danh và không bị ghi hai lần.\n\nKết nối vừa được thêm bắt đầu từ thời điểm đó; nó không mang quá khứ vào.\n\n## Khi thất bại\n\nNgân hàng từ chối, không liên lạc được hoặc yêu cầu tạm dừng sẽ bị bỏ qua, và các kết nối khác vẫn tiếp tục. Không có gì từ nó được ghi, và lần đồng bộ gần nhất của nó giữ nguyên, nên lượt sau sẽ hỏi lại đúng khoảng đó và không mất gì ở giữa. Lý do được ghi vào nhật ký chẩn đoán.\n\n> Cùng tác vụ đó tạo bản sao tự động, ghi các khoản định kỳ và làm mới tỷ giá. Mỗi việc chạy theo cài đặt riêng của nó."
       },
       "becomes": {
         "title": "Thông báo trở thành gì",
@@ -870,7 +870,7 @@
       "sources": {
         "title": "Một bản ghi đến từ đâu",
         "summary": "Mỗi giao dịch nhớ ai đã viết ra nó.",
-        "body": "Một bản ghi do tay viết và một bản ghi do ngân hàng tạo không đáng tin như nhau, nên mỗi bản ghi mang theo nguồn gốc của nó.\n\n---\n\n## Các nguồn gốc\n\n- **Thủ công** — bạn đã gõ.\n- **Giọng nói** — đọc cho tiện ích hoặc trợ lý.\n- **Trợ lý** — trợ lý đề xuất và bạn chấp nhận.\n- **Hóa đơn** — đọc từ ảnh chụp hóa đơn.\n- **Thông báo** — dựng từ thông báo ngân hàng điện thoại nhận được.\n- **Đồng bộ ngân hàng** — lấy từ ngân hàng bạn đã kết nối.\n- **Nhập** — mang vào từ ứng dụng khác.\n- **Lịch** — tạo bởi một quy tắc định kỳ.\n\n## Hiện ở đâu\n\nMở một giao dịch và nguồn gốc nằm trong danh sách chi tiết. Bản ghi lấy từ ngân hàng đã kết nối thì thay vào đó hiển thị tên của kết nối, cùng thời điểm nó đến. Nguồn gốc không bao giờ thay đổi về sau: sửa một bản ghi ngân hàng, hay quét hóa đơn vào đó, vẫn giữ nguyên nó.\n\n---\n\n> Bản ghi từ ngân hàng đã kết nối đến dưới dạng bản nháp trừ khi **Từ ngân hàng đã kết nối — dạng nháp** bị tắt trong **Cài đặt › Giao dịch › Giao dịch đến**. Bản nháp là của bạn để chấp nhận, sửa hay bỏ đi, và nó nằm ngoài báo cáo cho đến khi bạn làm vậy."
+        "body": "Một bản ghi do tay viết và một bản ghi do ngân hàng tạo không đáng tin như nhau, nên mỗi bản ghi mang theo nguồn gốc của nó.\n\n---\n\n## Các nguồn gốc\n\n- **Thủ công** — bạn đã gõ.\n- **Giọng nói** — đọc cho tiện ích hoặc trợ lý.\n- **Trợ lý** — trợ lý đề xuất và bạn chấp nhận.\n- **Hóa đơn** — đọc từ ảnh chụp hóa đơn.\n- **Thông báo** — dựng từ thông báo ngân hàng điện thoại nhận được.\n- **Đồng bộ ngân hàng** — lấy từ ngân hàng bạn đã kết nối.\n- **Nhập** — mang vào từ ứng dụng khác.\n- **Lịch** — tạo bởi một quy tắc định kỳ.\n\n## Hiện ở đâu\n\nMở một giao dịch và nguồn gốc nằm trong danh sách chi tiết. Bản ghi lấy từ ngân hàng đã kết nối thì thay vào đó hiển thị tên của kết nối, cùng thời điểm nó đến. Nguồn gốc không bao giờ thay đổi về sau: sửa một bản ghi ngân hàng, hay quét hóa đơn vào đó, vẫn giữ nguyên nó.\n\n---\n\n> Bản ghi từ ngân hàng đã kết nối đến dưới dạng bản nháp trừ khi **Lưu giao dịch ngân hàng dưới dạng nháp** bị tắt trong **Cài đặt › Giao dịch › Giao dịch đến**. Bản nháp là của bạn để chấp nhận, sửa hay bỏ đi, và nó nằm ngoài báo cáo cho đến khi bạn làm vậy."
       }
     },
     "accounts": {
@@ -1141,7 +1141,7 @@
     "custom": "Tùy chỉnh",
     "clearAll": "Xóa tất cả thông báo",
     "cleared": "Đã xóa thông báo",
-    "autoDraft": "Từ thông báo — tự tạo bản nháp",
+    "autoDraft": "Tạo nháp từ thông báo",
     "autoDraftHint": "Thông báo từ ứng dụng đã liên kết trở thành bản nháp."
   },
   "cashFlow": {

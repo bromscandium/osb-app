@@ -162,7 +162,7 @@
     "assistantButton": "Assistentenknopf in der Buchung",
     "assistantVoiceFirst": "Sofort zuhören",
     "assistantAutoSave": "Änderungen des Assistenten ohne Rückfrage speichern",
-    "bankDraftFirst": "Von verbundenen Banken — als Entwurf",
+    "bankDraftFirst": "Banktransaktionen als Entwurf speichern",
     "useAssistant": "Assistent nutzen",
     "deleteChosen_one": "{{count}} Buchung löschen?",
     "deleteChosen_other": "{{count}} Buchungen löschen?",
@@ -833,7 +833,7 @@
       "background": {
         "title": "Synchronisieren im Hintergrund",
         "summary": "Verbundene Banken werden gelesen, während die App geschlossen ist.",
-        "body": "Eine verbundene Bank wartet nicht darauf, dass du die App öffnest. Ein Hintergrundjob liest sie von selbst, und die Buchungsliste nach unten zu ziehen, tut dasselbe auf Abruf.\n\n---\n\n## Wann er läuft\n\nAndroid entscheidet. Die App bittet darum, höchstens alle fünfzehn Minuten geweckt zu werden, und das System wählt den Moment selbst, der auch viel später sein kann. Der Job ist nur registriert, solange er etwas zu tun hat: eine aktive Verbindung, eine automatische Kopie, eine wiederkehrende Zahlung, die sich selbst bucht.\n\n## Was ein Lauf tut\n\n1. Jede aktive Verbindung wird gefragt, was seit ihrem letzten erfolgreichen Sync passiert ist, höchstens einunddreißig Tage zurück.\n2. Neue Zeilen werden als Entwürfe geschrieben, außer **Von verbundenen Banken — als Entwurf** ist unter **Einstellungen › Transaktionen › Eingehende Buchungen** ausgeschaltet.\n3. Eine Zeile, die die Bank schon geschickt hat, wird an ihrer Kennung erkannt und nicht doppelt geschrieben.\n\nEine gerade hinzugefügte Verbindung beginnt in diesem Moment; die Vergangenheit holt sie nicht.\n\n## Wenn es scheitert\n\nEine Bank, die ablehnt, nicht erreichbar ist oder um eine Pause bittet, wird übersprungen, und die anderen Verbindungen machen weiter. Von ihr wird nichts geschrieben, und ihr letzter Sync bleibt, wo er war, sodass der nächste Lauf dieselbe Strecke erneut abfragt und dazwischen nichts verloren geht. Der Grund landet im Diagnoseprotokoll.\n\n> Derselbe Job legt automatische Kopien an, bucht wiederkehrende Zahlungen und aktualisiert Kurse. Jedes davon folgt seiner eigenen Einstellung."
+        "body": "Eine verbundene Bank wartet nicht darauf, dass du die App öffnest. Ein Hintergrundjob liest sie von selbst, und die Buchungsliste nach unten zu ziehen, tut dasselbe auf Abruf.\n\n---\n\n## Wann er läuft\n\nAndroid entscheidet. Die App bittet darum, höchstens alle fünfzehn Minuten geweckt zu werden, und das System wählt den Moment selbst, der auch viel später sein kann. Der Job ist nur registriert, solange er etwas zu tun hat: eine aktive Verbindung, eine automatische Kopie, eine wiederkehrende Zahlung, die sich selbst bucht.\n\n## Was ein Lauf tut\n\n1. Jede aktive Verbindung wird gefragt, was seit ihrem letzten erfolgreichen Sync passiert ist, höchstens einunddreißig Tage zurück.\n2. Neue Zeilen werden als Entwürfe geschrieben, außer **Banktransaktionen als Entwurf speichern** ist unter **Einstellungen › Transaktionen › Eingehende Buchungen** ausgeschaltet.\n3. Eine Zeile, die die Bank schon geschickt hat, wird an ihrer Kennung erkannt und nicht doppelt geschrieben.\n\nEine gerade hinzugefügte Verbindung beginnt in diesem Moment; die Vergangenheit holt sie nicht.\n\n## Wenn es scheitert\n\nEine Bank, die ablehnt, nicht erreichbar ist oder um eine Pause bittet, wird übersprungen, und die anderen Verbindungen machen weiter. Von ihr wird nichts geschrieben, und ihr letzter Sync bleibt, wo er war, sodass der nächste Lauf dieselbe Strecke erneut abfragt und dazwischen nichts verloren geht. Der Grund landet im Diagnoseprotokoll.\n\n> Derselbe Job legt automatische Kopien an, bucht wiederkehrende Zahlungen und aktualisiert Kurse. Jedes davon folgt seiner eigenen Einstellung."
       },
       "becomes": {
         "title": "Was aus einer Benachrichtigung wird",
@@ -880,7 +880,7 @@
       "sources": {
         "title": "Woher ein Eintrag kam",
         "summary": "Jede Buchung merkt sich, wer sie geschrieben hat.",
-        "body": "Eine Buchung von Hand und eine von der Bank verdienen nicht dasselbe Vertrauen, also trägt jede ihre Herkunft.\n\n---\n\n## Die Herkünfte\n\n- **Von Hand** — du hast sie getippt.\n- **Sprache** — dem Widget oder dem Assistenten diktiert.\n- **Assistent** — der Assistent hat sie vorgeschlagen, und du hast angenommen.\n- **Beleg** — aus dem Foto eines Belegs gelesen.\n- **Benachrichtigung** — aus einer Bankbenachrichtigung auf deinem Telefon gebaut.\n- **Bank-Sync** — von einer verbundenen Bank geholt.\n- **Import** — aus einer anderen App übernommen.\n- **Zeitplan** — von einer wiederkehrenden Regel angelegt.\n\n## Wo sie steht\n\nÖffne eine Buchung, und die Herkunft steht in der Liste der Details. Eine von einer verbundenen Bank geholte Buchung zeigt dort stattdessen den Namen dieser Verbindung, mit dem Moment ihrer Ankunft. Die Herkunft ändert sich danach nie: Eine Bankbuchung zu bearbeiten oder einen Beleg hineinzuscannen, lässt sie, wie sie war.\n\n---\n\n> Eine Buchung von einer verbundenen Bank kommt als Entwurf an, außer **Von verbundenen Banken — als Entwurf** ist unter **Einstellungen › Transaktionen › Eingehende Buchungen** ausgeschaltet. Ein Entwurf ist deiner zum Annehmen, Bearbeiten oder Verwerfen, und er bleibt bis dahin aus den Berichten heraus."
+        "body": "Eine Buchung von Hand und eine von der Bank verdienen nicht dasselbe Vertrauen, also trägt jede ihre Herkunft.\n\n---\n\n## Die Herkünfte\n\n- **Von Hand** — du hast sie getippt.\n- **Sprache** — dem Widget oder dem Assistenten diktiert.\n- **Assistent** — der Assistent hat sie vorgeschlagen, und du hast angenommen.\n- **Beleg** — aus dem Foto eines Belegs gelesen.\n- **Benachrichtigung** — aus einer Bankbenachrichtigung auf deinem Telefon gebaut.\n- **Bank-Sync** — von einer verbundenen Bank geholt.\n- **Import** — aus einer anderen App übernommen.\n- **Zeitplan** — von einer wiederkehrenden Regel angelegt.\n\n## Wo sie steht\n\nÖffne eine Buchung, und die Herkunft steht in der Liste der Details. Eine von einer verbundenen Bank geholte Buchung zeigt dort stattdessen den Namen dieser Verbindung, mit dem Moment ihrer Ankunft. Die Herkunft ändert sich danach nie: Eine Bankbuchung zu bearbeiten oder einen Beleg hineinzuscannen, lässt sie, wie sie war.\n\n---\n\n> Eine Buchung von einer verbundenen Bank kommt als Entwurf an, außer **Banktransaktionen als Entwurf speichern** ist unter **Einstellungen › Transaktionen › Eingehende Buchungen** ausgeschaltet. Ein Entwurf ist deiner zum Annehmen, Bearbeiten oder Verwerfen, und er bleibt bis dahin aus den Berichten heraus."
       }
     },
     "accounts": {
@@ -1154,7 +1154,7 @@
     "custom": "Eigene",
     "clearAll": "Alle Benachrichtigungen löschen",
     "cleared": "Benachrichtigungen gelöscht",
-    "autoDraft": "Aus Benachrichtigungen — Entwürfe selbst anlegen",
+    "autoDraft": "Entwürfe aus Benachrichtigungen erstellen",
     "autoDraftHint": "Eine Meldung aus einer verknüpften App wird zum Buchungsentwurf."
   },
   "cashFlow": {

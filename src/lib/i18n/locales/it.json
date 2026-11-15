@@ -162,7 +162,7 @@
     "assistantButton": "Pulsante dell’assistente nella transazione",
     "assistantVoiceFirst": "Ascolta subito",
     "assistantAutoSave": "Salva le modifiche dell’assistente senza chiedere",
-    "bankDraftFirst": "Dalle banche collegate — come bozze",
+    "bankDraftFirst": "Salva le transazioni bancarie come bozze",
     "useAssistant": "Usa l’assistente",
     "deleteChosen_one": "Eliminare {{count}} transazione?",
     "deleteChosen_many": "Eliminare {{count}} transazioni?",
@@ -843,7 +843,7 @@
       "background": {
         "title": "Sincronizzazione in background",
         "summary": "Le banche collegate vengono lette ad app chiusa.",
-        "body": "Una banca collegata non aspetta che tu apra l'app. Un'attività in background la legge da sola, e trascinare verso il basso l'elenco dei movimenti fa lo stesso quando vuoi.\n\n---\n\n## Quando parte\n\nDecide Android. L'app chiede di essere svegliata non più spesso di ogni quindici minuti, e da lì il sistema sceglie il momento, che può arrivare molto più tardi. L'attività è registrata solo finché ha qualcosa da fare: un collegamento attivo, una copia automatica, un pagamento ricorrente che si registra da solo.\n\n## Cosa fa ogni esecuzione\n\n1. A ogni collegamento attivo viene chiesto ciò che è successo dall'ultima sincronizzazione riuscita, risalendo al massimo di trentun giorni.\n2. Le nuove righe vengono scritte come bozze, a meno che **Dalle banche collegate — come bozze** non sia disattivato in **Impostazioni › Transazioni › Transazioni in arrivo**.\n3. Una riga che la banca ha già inviato viene riconosciuta dal suo identificativo e non viene scritta due volte.\n\nUn collegamento appena aggiunto parte da quel momento; non porta dentro il passato.\n\n## Quando fallisce\n\nUna banca che rifiuta, non risponde o chiede una pausa viene saltata, e gli altri collegamenti proseguono. Da essa non viene scritto nulla, e la sua ultima sincronizzazione resta dov'era, quindi l'esecuzione successiva chiede di nuovo lo stesso tratto e nulla va perso nel mezzo. Il motivo finisce nel registro di diagnostica.\n\n> La stessa attività crea le copie automatiche, registra i pagamenti ricorrenti e aggiorna i tassi. Ognuna di queste cose segue la propria impostazione."
+        "body": "Una banca collegata non aspetta che tu apra l'app. Un'attività in background la legge da sola, e trascinare verso il basso l'elenco dei movimenti fa lo stesso quando vuoi.\n\n---\n\n## Quando parte\n\nDecide Android. L'app chiede di essere svegliata non più spesso di ogni quindici minuti, e da lì il sistema sceglie il momento, che può arrivare molto più tardi. L'attività è registrata solo finché ha qualcosa da fare: un collegamento attivo, una copia automatica, un pagamento ricorrente che si registra da solo.\n\n## Cosa fa ogni esecuzione\n\n1. A ogni collegamento attivo viene chiesto ciò che è successo dall'ultima sincronizzazione riuscita, risalendo al massimo di trentun giorni.\n2. Le nuove righe vengono scritte come bozze, a meno che **Salva le transazioni bancarie come bozze** non sia disattivato in **Impostazioni › Transazioni › Transazioni in arrivo**.\n3. Una riga che la banca ha già inviato viene riconosciuta dal suo identificativo e non viene scritta due volte.\n\nUn collegamento appena aggiunto parte da quel momento; non porta dentro il passato.\n\n## Quando fallisce\n\nUna banca che rifiuta, non risponde o chiede una pausa viene saltata, e gli altri collegamenti proseguono. Da essa non viene scritto nulla, e la sua ultima sincronizzazione resta dov'era, quindi l'esecuzione successiva chiede di nuovo lo stesso tratto e nulla va perso nel mezzo. Il motivo finisce nel registro di diagnostica.\n\n> La stessa attività crea le copie automatiche, registra i pagamenti ricorrenti e aggiorna i tassi. Ognuna di queste cose segue la propria impostazione."
       },
       "becomes": {
         "title": "Cosa diventa una notifica",
@@ -890,7 +890,7 @@
       "sources": {
         "title": "Da dove viene una scrittura",
         "summary": "Ogni transazione ricorda chi l'ha scritta.",
-        "body": "Un record scritto a mano e uno scritto da una banca non meritano la stessa fiducia, quindi ognuno porta con sé la sua origine.\n\n---\n\n## Le origini\n\n- **A mano** — l'hai scritto tu.\n- **Voce** — dettato al widget o all'assistente.\n- **Assistente** — l'assistente l'ha proposto e tu hai accettato.\n- **Scontrino** — letto dalla foto di uno scontrino.\n- **Notifica** — costruito da una notifica bancaria arrivata sul telefono.\n- **Sincronizzazione bancaria** — preso da una banca che hai collegato.\n- **Importazione** — portato da un'altra app.\n- **Pianificazione** — creato da una regola ricorrente.\n\n## Dove si vede\n\nApri un movimento e l'origine sta nell'elenco dei dettagli. Un record preso da una banca collegata mostra lì invece il nome di quel collegamento, con il momento in cui è arrivato. L'origine non cambia mai dopo: modificare un record bancario, o scansionarci dentro uno scontrino, la lascia com'era.\n\n---\n\n> Un record da una banca collegata arriva come bozza, a meno che **Dalle banche collegate — come bozze** non sia disattivato in **Impostazioni › Transazioni › Transazioni in arrivo**. Una bozza sta a te accettarla, modificarla o buttarla, e resta fuori dai report finché non lo fai."
+        "body": "Un record scritto a mano e uno scritto da una banca non meritano la stessa fiducia, quindi ognuno porta con sé la sua origine.\n\n---\n\n## Le origini\n\n- **A mano** — l'hai scritto tu.\n- **Voce** — dettato al widget o all'assistente.\n- **Assistente** — l'assistente l'ha proposto e tu hai accettato.\n- **Scontrino** — letto dalla foto di uno scontrino.\n- **Notifica** — costruito da una notifica bancaria arrivata sul telefono.\n- **Sincronizzazione bancaria** — preso da una banca che hai collegato.\n- **Importazione** — portato da un'altra app.\n- **Pianificazione** — creato da una regola ricorrente.\n\n## Dove si vede\n\nApri un movimento e l'origine sta nell'elenco dei dettagli. Un record preso da una banca collegata mostra lì invece il nome di quel collegamento, con il momento in cui è arrivato. L'origine non cambia mai dopo: modificare un record bancario, o scansionarci dentro uno scontrino, la lascia com'era.\n\n---\n\n> Un record da una banca collegata arriva come bozza, a meno che **Salva le transazioni bancarie come bozze** non sia disattivato in **Impostazioni › Transazioni › Transazioni in arrivo**. Una bozza sta a te accettarla, modificarla o buttarla, e resta fuori dai report finché non lo fai."
       }
     },
     "accounts": {
@@ -1167,7 +1167,7 @@
     "custom": "Personalizzato",
     "clearAll": "Elimina tutte le notifiche",
     "cleared": "Notifiche eliminate",
-    "autoDraft": "Dalle notifiche — crea bozze da sole",
+    "autoDraft": "Crea bozze dalle notifiche",
     "autoDraftHint": "Un avviso da un'app collegata diventa una bozza."
   },
   "cashFlow": {

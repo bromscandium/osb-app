@@ -162,7 +162,7 @@
     "assistantButton": "İşlemde asistan düğmesi",
     "assistantVoiceFirst": "Hemen dinlemeye başla",
     "assistantAutoSave": "Asistanın değişikliklerini sormadan kaydet",
-    "bankDraftFirst": "Bağlı bankalardan — taslak olarak",
+    "bankDraftFirst": "Banka işlemlerini taslak olarak kaydet",
     "useAssistant": "Asistanı kullan",
     "deleteChosen_one": "{{count}} işlem silinsin mi?",
     "deleteChosen_other": "{{count}} işlem silinsin mi?",
@@ -833,7 +833,7 @@
       "background": {
         "title": "Arka planda eşitleme",
         "summary": "Bağlı bankalar uygulama kapalıyken okunur.",
-        "body": "Bağlı bir banka uygulamayı açmanı beklemez. Bir arka plan işi onu kendi başına okur; işlem listesini aşağı çekmek de aynısını istediğin anda yapar.\n\n---\n\n## Ne zaman çalışır\n\nAndroid karar verir. Uygulama on beş dakikada birden sık uyandırılmamayı ister, sistem de anı oradan kendisi seçer; bu çok daha sonra olabilir. İş yalnızca yapacak bir şeyi varken kayıtlıdır: etkin bir bağlantı, otomatik bir kopya, kendini kaydeden tekrarlayan bir ödeme.\n\n## Bir çalışma ne yapar\n\n1. Her etkin bağlantıya son başarılı eşitlemeden bu yana ne olduğu sorulur; en fazla otuz bir gün geriye gidilir.\n2. Yeni satırlar, **Ayarlar › İşlemler › Gelen işlemler** içinde **Bağlı bankalardan — taslak olarak** kapatılmadıkça taslak olarak yazılır.\n3. Bankanın zaten gönderdiği bir satır kimliğinden tanınır ve iki kez yazılmaz.\n\nAz önce eklenen bir bağlantı o andan başlar; geçmişi getirmez.\n\n## Başarısız olduğunda\n\nReddeden, ulaşılamayan ya da ara isteyen bir banka atlanır, diğer bağlantılar devam eder. Ondan hiçbir şey yazılmaz ve son eşitlemesi olduğu yerde kalır; böylece sonraki çalışma aynı aralığı yeniden ister ve arada hiçbir şey kaybolmaz. Nedeni tanılama kaydına yazılır.\n\n> Aynı iş otomatik kopyaları alır, tekrarlayan ödemeleri kaydeder ve kurları yeniler. Bunların her biri kendi ayarıyla çalışır."
+        "body": "Bağlı bir banka uygulamayı açmanı beklemez. Bir arka plan işi onu kendi başına okur; işlem listesini aşağı çekmek de aynısını istediğin anda yapar.\n\n---\n\n## Ne zaman çalışır\n\nAndroid karar verir. Uygulama on beş dakikada birden sık uyandırılmamayı ister, sistem de anı oradan kendisi seçer; bu çok daha sonra olabilir. İş yalnızca yapacak bir şeyi varken kayıtlıdır: etkin bir bağlantı, otomatik bir kopya, kendini kaydeden tekrarlayan bir ödeme.\n\n## Bir çalışma ne yapar\n\n1. Her etkin bağlantıya son başarılı eşitlemeden bu yana ne olduğu sorulur; en fazla otuz bir gün geriye gidilir.\n2. Yeni satırlar, **Ayarlar › İşlemler › Gelen işlemler** içinde **Banka işlemlerini taslak olarak kaydet** kapatılmadıkça taslak olarak yazılır.\n3. Bankanın zaten gönderdiği bir satır kimliğinden tanınır ve iki kez yazılmaz.\n\nAz önce eklenen bir bağlantı o andan başlar; geçmişi getirmez.\n\n## Başarısız olduğunda\n\nReddeden, ulaşılamayan ya da ara isteyen bir banka atlanır, diğer bağlantılar devam eder. Ondan hiçbir şey yazılmaz ve son eşitlemesi olduğu yerde kalır; böylece sonraki çalışma aynı aralığı yeniden ister ve arada hiçbir şey kaybolmaz. Nedeni tanılama kaydına yazılır.\n\n> Aynı iş otomatik kopyaları alır, tekrarlayan ödemeleri kaydeder ve kurları yeniler. Bunların her biri kendi ayarıyla çalışır."
       },
       "becomes": {
         "title": "Bir bildirim neye dönüşür",
@@ -880,7 +880,7 @@
       "sources": {
         "title": "Bir kayıt nereden geldi",
         "summary": "Her işlem kendisini kimin yazdığını hatırlar.",
-        "body": "Elle yazılmış bir kayıtla bankanın yazdığı bir kayıt aynı güveni hak etmez, bu yüzden her biri kökenini taşır.\n\n---\n\n## Kökenler\n\n- **Elle** — sen yazdın.\n- **Ses** — widget'a ya da asistana söylendi.\n- **Asistan** — asistan önerdi, sen kabul ettin.\n- **Fiş** — bir fiş fotoğrafından okundu.\n- **Bildirim** — telefonuna gelen bir banka bildiriminden oluşturuldu.\n- **Banka eşitleme** — bağladığın bir bankadan çekildi.\n- **İçe aktarma** — başka bir uygulamadan getirildi.\n- **Zamanlama** — tekrarlayan bir kural tarafından oluşturuldu.\n\n## Nerede görünür\n\nBir işlemi aç, köken ayrıntılar listesinde durur. Bağlı bir bankadan çekilen bir kayıt bunun yerine o bağlantının adını ve geldiği anı gösterir. Köken sonradan hiç değişmez: bir banka kaydını düzenlemek ya da içine fiş taramak onu olduğu gibi bırakır.\n\n---\n\n> Bağlı bir bankadan gelen kayıt, **Ayarlar › İşlemler › Gelen işlemler** içinde **Bağlı bankalardan — taslak olarak** kapatılmadıkça taslak olarak gelir. Taslak kabul etmen, düzenlemen ya da atman içindir ve sen karar verene kadar raporların dışında kalır."
+        "body": "Elle yazılmış bir kayıtla bankanın yazdığı bir kayıt aynı güveni hak etmez, bu yüzden her biri kökenini taşır.\n\n---\n\n## Kökenler\n\n- **Elle** — sen yazdın.\n- **Ses** — widget'a ya da asistana söylendi.\n- **Asistan** — asistan önerdi, sen kabul ettin.\n- **Fiş** — bir fiş fotoğrafından okundu.\n- **Bildirim** — telefonuna gelen bir banka bildiriminden oluşturuldu.\n- **Banka eşitleme** — bağladığın bir bankadan çekildi.\n- **İçe aktarma** — başka bir uygulamadan getirildi.\n- **Zamanlama** — tekrarlayan bir kural tarafından oluşturuldu.\n\n## Nerede görünür\n\nBir işlemi aç, köken ayrıntılar listesinde durur. Bağlı bir bankadan çekilen bir kayıt bunun yerine o bağlantının adını ve geldiği anı gösterir. Köken sonradan hiç değişmez: bir banka kaydını düzenlemek ya da içine fiş taramak onu olduğu gibi bırakır.\n\n---\n\n> Bağlı bir bankadan gelen kayıt, **Ayarlar › İşlemler › Gelen işlemler** içinde **Banka işlemlerini taslak olarak kaydet** kapatılmadıkça taslak olarak gelir. Taslak kabul etmen, düzenlemen ya da atman içindir ve sen karar verene kadar raporların dışında kalır."
       }
     },
     "accounts": {
@@ -1154,7 +1154,7 @@
     "custom": "Özel",
     "clearAll": "Tüm bildirimleri temizle",
     "cleared": "Bildirimler temizlendi",
-    "autoDraft": "Bildirimlerden — taslakları kendisi oluştur",
+    "autoDraft": "Bildirimlerden taslak oluştur",
     "autoDraftHint": "Bağlı bir uygulamanın bildirimi taslak işleme dönüşür."
   },
   "cashFlow": {

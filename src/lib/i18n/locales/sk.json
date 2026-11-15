@@ -162,7 +162,7 @@
     "assistantButton": "Tlačidlo asistenta v transakcii",
     "assistantVoiceFirst": "Hneď počúvať",
     "assistantAutoSave": "Ukladať zmeny asistenta bez potvrdenia",
-    "bankDraftFirst": "Z pripojených bánk — ako koncepty",
+    "bankDraftFirst": "Ukladať bankové transakcie ako koncepty",
     "useAssistant": "Použiť asistenta",
     "deleteChosen_one": "Zmazať {{count}} záznam?",
     "deleteChosen_few": "Zmazať {{count}} záznamy?",
@@ -853,7 +853,7 @@
       "background": {
         "title": "Synchronizácia na pozadí",
         "summary": "Pripojené banky sa čítajú, aj keď je aplikácia zavretá.",
-        "body": "Pripojená banka nečaká, kým otvoríte aplikáciu. Úloha na pozadí ju číta sama a potiahnutie zoznamu transakcií nadol urobí to isté na požiadanie.\n\n---\n\n## Kedy beží\n\nRozhoduje Android. Aplikácia žiada o prebudenie nie častejšie než raz za pätnásť minút a systém si odtiaľ vyberie okamih, ktorý môže byť aj oveľa neskôr. Úloha je zaregistrovaná, len kým má čo robiť: zapnuté pripojenie, automatickú kópiu, opakovanú platbu, ktorá sa zapisuje sama.\n\n## Čo urobí jeden beh\n\n1. Každé zapnuté pripojenie sa spýta, čo sa stalo od poslednej úspešnej synchronizácie, najviac tridsaťjeden dní dozadu.\n2. Nové riadky sa zapíšu ako koncepty, pokiaľ nie je **Z pripojených bánk — ako koncepty** vypnuté v **Nastavenia › Transakcie › Prichádzajúce transakcie**.\n3. Riadok, ktorý banka už poslala, sa rozpozná podľa identifikátora a dvakrát sa nezapíše.\n\nPráve pridané pripojenie začína od toho okamihu; minulosť neprinesie.\n\n## Keď zlyhá\n\nBanka, ktorá odmietne, je nedostupná alebo žiada o pauzu, sa preskočí a ostatné pripojenia pokračujú. Nič z nej sa nezapíše a jej posledná synchronizácia zostane, kde bola, takže ďalší beh sa spýta na ten istý úsek znova a medzitým sa nič nestratí. Dôvod sa zapíše do diagnostického záznamu.\n\n> Tá istá úloha vytvára automatické kópie, zapisuje opakované platby a obnovuje kurzy. Každá z týchto vecí sa riadi vlastným nastavením."
+        "body": "Pripojená banka nečaká, kým otvoríte aplikáciu. Úloha na pozadí ju číta sama a potiahnutie zoznamu transakcií nadol urobí to isté na požiadanie.\n\n---\n\n## Kedy beží\n\nRozhoduje Android. Aplikácia žiada o prebudenie nie častejšie než raz za pätnásť minút a systém si odtiaľ vyberie okamih, ktorý môže byť aj oveľa neskôr. Úloha je zaregistrovaná, len kým má čo robiť: zapnuté pripojenie, automatickú kópiu, opakovanú platbu, ktorá sa zapisuje sama.\n\n## Čo urobí jeden beh\n\n1. Každé zapnuté pripojenie sa spýta, čo sa stalo od poslednej úspešnej synchronizácie, najviac tridsaťjeden dní dozadu.\n2. Nové riadky sa zapíšu ako koncepty, pokiaľ nie je **Ukladať bankové transakcie ako koncepty** vypnuté v **Nastavenia › Transakcie › Prichádzajúce transakcie**.\n3. Riadok, ktorý banka už poslala, sa rozpozná podľa identifikátora a dvakrát sa nezapíše.\n\nPráve pridané pripojenie začína od toho okamihu; minulosť neprinesie.\n\n## Keď zlyhá\n\nBanka, ktorá odmietne, je nedostupná alebo žiada o pauzu, sa preskočí a ostatné pripojenia pokračujú. Nič z nej sa nezapíše a jej posledná synchronizácia zostane, kde bola, takže ďalší beh sa spýta na ten istý úsek znova a medzitým sa nič nestratí. Dôvod sa zapíše do diagnostického záznamu.\n\n> Tá istá úloha vytvára automatické kópie, zapisuje opakované platby a obnovuje kurzy. Každá z týchto vecí sa riadi vlastným nastavením."
       },
       "becomes": {
         "title": "Čo sa stane s oznámením",
@@ -900,7 +900,7 @@
       "sources": {
         "title": "Odkiaľ záznam prišiel",
         "summary": "Každá transakcia si pamätá, kto ju napísal.",
-        "body": "Záznam napísaný rukou a záznam vytvorený bankou si nezaslúžia rovnakú dôveru, preto každý nesie svoj pôvod.\n\n---\n\n## Pôvody\n\n- **Ručne** — napísali ste ho vy.\n- **Hlas** — nadiktovaný widgetu alebo asistentovi.\n- **Asistent** — asistent ho navrhol a vy ste ho prijali.\n- **Účtenka** — prečítaný z fotky účtenky.\n- **Upozornenie** — zostavený z bankovej notifikácie, ktorú telefón dostal.\n- **Synchronizácia banky** — stiahnutý z banky, ktorú ste pripojili.\n- **Importovať** — prenesený z inej aplikácie.\n- **Plán** — vytvorený opakovaným pravidlom.\n\n## Kde ho vidno\n\nOtvorte transakciu a pôvod je v zozname podrobností. Záznam stiahnutý z pripojenej banky tam namiesto toho ukazuje názov toho pripojenia spolu s okamihom, keď prišiel. Pôvod sa potom už nikdy nemení: úprava bankového záznamu alebo naskenovanie účtenky doň ho nechá, aký bol.\n\n---\n\n> Záznam z pripojenej banky príde ako koncept, pokiaľ nie je **Z pripojených bánk — ako koncepty** vypnuté v **Nastavenia › Transakcie › Prichádzajúce transakcie**. Koncept môžete prijať, upraviť alebo zahodiť a kým tak neurobíte, do prehľadov sa nezapočíta."
+        "body": "Záznam napísaný rukou a záznam vytvorený bankou si nezaslúžia rovnakú dôveru, preto každý nesie svoj pôvod.\n\n---\n\n## Pôvody\n\n- **Ručne** — napísali ste ho vy.\n- **Hlas** — nadiktovaný widgetu alebo asistentovi.\n- **Asistent** — asistent ho navrhol a vy ste ho prijali.\n- **Účtenka** — prečítaný z fotky účtenky.\n- **Upozornenie** — zostavený z bankovej notifikácie, ktorú telefón dostal.\n- **Synchronizácia banky** — stiahnutý z banky, ktorú ste pripojili.\n- **Importovať** — prenesený z inej aplikácie.\n- **Plán** — vytvorený opakovaným pravidlom.\n\n## Kde ho vidno\n\nOtvorte transakciu a pôvod je v zozname podrobností. Záznam stiahnutý z pripojenej banky tam namiesto toho ukazuje názov toho pripojenia spolu s okamihom, keď prišiel. Pôvod sa potom už nikdy nemení: úprava bankového záznamu alebo naskenovanie účtenky doň ho nechá, aký bol.\n\n---\n\n> Záznam z pripojenej banky príde ako koncept, pokiaľ nie je **Ukladať bankové transakcie ako koncepty** vypnuté v **Nastavenia › Transakcie › Prichádzajúce transakcie**. Koncept môžete prijať, upraviť alebo zahodiť a kým tak neurobíte, do prehľadov sa nezapočíta."
       }
     },
     "accounts": {
@@ -1180,7 +1180,7 @@
     "custom": "Vlastné",
     "clearAll": "Vymazať všetky upozornenia",
     "cleared": "Upozornenia vymazané",
-    "autoDraft": "Z oznámení — koncepty vytvárať samy",
+    "autoDraft": "Vytvárať koncepty z upozornení",
     "autoDraftHint": "Oznámenie z prepojenej aplikácie sa stane konceptom transakcie."
   },
   "cashFlow": {

@@ -162,7 +162,7 @@
     "assistantButton": "Botón del asistente en la transacción",
     "assistantVoiceFirst": "Empezar a escuchar de inmediato",
     "assistantAutoSave": "Guardar los cambios del asistente sin preguntar",
-    "bankDraftFirst": "De bancos conectados — como borradores",
+    "bankDraftFirst": "Guardar las transacciones bancarias como borradores",
     "useAssistant": "Usar el asistente",
     "deleteChosen_one": "¿Borrar {{count}} transacción?",
     "deleteChosen_many": "¿Borrar {{count}} transacciones?",
@@ -843,7 +843,7 @@
       "background": {
         "title": "Sincronizar en segundo plano",
         "summary": "Los bancos conectados se leen con la app cerrada.",
-        "body": "Un banco conectado no espera a que abras la app. Una tarea en segundo plano lo lee por su cuenta, y deslizar hacia abajo la lista de movimientos hace lo mismo cuando quieras.\n\n---\n\n## Cuándo se ejecuta\n\nDecide Android. La app pide que la despierten como mucho cada quince minutos, y a partir de ahí el sistema elige el momento, que puede ser bastante más tarde. La tarea solo está registrada mientras tiene algo que hacer: una conexión activa, una copia automática, un pago recurrente que se anota solo.\n\n## Qué hace cada pasada\n\n1. A cada conexión activa se le pide lo ocurrido desde su última sincronización correcta, con un máximo de treinta y un días hacia atrás.\n2. Las filas nuevas se escriben como borradores, salvo que desactives **De bancos conectados — como borradores** en **Ajustes › Transacciones › Transacciones entrantes**.\n3. Una fila que el banco ya envió se reconoce por su identificador y no se escribe dos veces.\n\nUna conexión recién añadida empieza en ese momento; no trae el pasado.\n\n## Cuando falla\n\nUn banco que se niega, que no responde o que pide una pausa se salta, y las demás conexiones siguen. No se escribe nada de él, y su última sincronización se queda donde estaba, así que la siguiente pasada pide de nuevo el mismo tramo y no se pierde nada entre medias. El motivo queda en el registro de diagnóstico.\n\n> La misma tarea hace las copias automáticas, anota los pagos recurrentes y actualiza los tipos de cambio. Cada una de esas cosas depende de su propio ajuste."
+        "body": "Un banco conectado no espera a que abras la app. Una tarea en segundo plano lo lee por su cuenta, y deslizar hacia abajo la lista de movimientos hace lo mismo cuando quieras.\n\n---\n\n## Cuándo se ejecuta\n\nDecide Android. La app pide que la despierten como mucho cada quince minutos, y a partir de ahí el sistema elige el momento, que puede ser bastante más tarde. La tarea solo está registrada mientras tiene algo que hacer: una conexión activa, una copia automática, un pago recurrente que se anota solo.\n\n## Qué hace cada pasada\n\n1. A cada conexión activa se le pide lo ocurrido desde su última sincronización correcta, con un máximo de treinta y un días hacia atrás.\n2. Las filas nuevas se escriben como borradores, salvo que desactives **Guardar las transacciones bancarias como borradores** en **Ajustes › Transacciones › Transacciones entrantes**.\n3. Una fila que el banco ya envió se reconoce por su identificador y no se escribe dos veces.\n\nUna conexión recién añadida empieza en ese momento; no trae el pasado.\n\n## Cuando falla\n\nUn banco que se niega, que no responde o que pide una pausa se salta, y las demás conexiones siguen. No se escribe nada de él, y su última sincronización se queda donde estaba, así que la siguiente pasada pide de nuevo el mismo tramo y no se pierde nada entre medias. El motivo queda en el registro de diagnóstico.\n\n> La misma tarea hace las copias automáticas, anota los pagos recurrentes y actualiza los tipos de cambio. Cada una de esas cosas depende de su propio ajuste."
       },
       "becomes": {
         "title": "En qué se convierte una notificación",
@@ -890,7 +890,7 @@
       "sources": {
         "title": "De dónde vino un apunte",
         "summary": "Cada transacción recuerda quién la escribió.",
-        "body": "Un registro hecho a mano y uno hecho por un banco no merecen la misma confianza, así que cada uno lleva su origen.\n\n---\n\n## Los orígenes\n\n- **A mano** — lo escribiste tú.\n- **Voz** — dictado al widget o al asistente.\n- **Asistente** — el asistente lo propuso y tú lo aceptaste.\n- **Recibo** — leído de la foto de un recibo.\n- **Notificación** — construido a partir de una notificación bancaria que recibió tu teléfono.\n- **Sincronización bancaria** — traído de un banco que conectaste.\n- **Importación** — traído de otra app.\n- **Programación** — creado por una regla recurrente.\n\n## Dónde se ve\n\nAbre un movimiento y el origen aparece en la lista de detalles. Un registro traído de un banco conectado muestra ahí el nombre de esa conexión, junto con el momento en que llegó. El origen no cambia después: editar un registro bancario, o escanear un recibo dentro, lo deja como estaba.\n\n---\n\n> Un registro de un banco conectado llega como borrador salvo que desactives **De bancos conectados — como borradores** en **Ajustes › Transacciones › Transacciones entrantes**. Un borrador es tuyo para aceptarlo, editarlo o tirarlo, y se queda fuera de los informes hasta que lo hagas."
+        "body": "Un registro hecho a mano y uno hecho por un banco no merecen la misma confianza, así que cada uno lleva su origen.\n\n---\n\n## Los orígenes\n\n- **A mano** — lo escribiste tú.\n- **Voz** — dictado al widget o al asistente.\n- **Asistente** — el asistente lo propuso y tú lo aceptaste.\n- **Recibo** — leído de la foto de un recibo.\n- **Notificación** — construido a partir de una notificación bancaria que recibió tu teléfono.\n- **Sincronización bancaria** — traído de un banco que conectaste.\n- **Importación** — traído de otra app.\n- **Programación** — creado por una regla recurrente.\n\n## Dónde se ve\n\nAbre un movimiento y el origen aparece en la lista de detalles. Un registro traído de un banco conectado muestra ahí el nombre de esa conexión, junto con el momento en que llegó. El origen no cambia después: editar un registro bancario, o escanear un recibo dentro, lo deja como estaba.\n\n---\n\n> Un registro de un banco conectado llega como borrador salvo que desactives **Guardar las transacciones bancarias como borradores** en **Ajustes › Transacciones › Transacciones entrantes**. Un borrador es tuyo para aceptarlo, editarlo o tirarlo, y se queda fuera de los informes hasta que lo hagas."
       }
     },
     "accounts": {
@@ -1167,7 +1167,7 @@
     "custom": "Personalizado",
     "clearAll": "Borrar todas las notificaciones",
     "cleared": "Notificaciones borradas",
-    "autoDraft": "De notificaciones — crear borradores solos",
+    "autoDraft": "Crear borradores a partir de notificaciones",
     "autoDraftHint": "Un aviso de una app vinculada se vuelve un borrador."
   },
   "cashFlow": {

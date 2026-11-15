@@ -162,7 +162,7 @@
     "assistantButton": "Tlačítko asistenta v transakci",
     "assistantVoiceFirst": "Rovnou poslouchat hlas",
     "assistantAutoSave": "Ukládat změny asistenta bez potvrzení",
-    "bankDraftFirst": "Z připojených bank — jako koncepty",
+    "bankDraftFirst": "Ukládat bankovní transakce jako koncepty",
     "useAssistant": "Použít asistenta",
     "deleteChosen_one": "Smazat {{count}} záznam?",
     "deleteChosen_few": "Smazat {{count}} záznamy?",
@@ -853,7 +853,7 @@
       "background": {
         "title": "Synchronizace na pozadí",
         "summary": "Připojené banky se čtou, i když je aplikace zavřená.",
-        "body": "Připojená banka nečeká, až aplikaci otevřete. Úloha na pozadí ji čte sama a stažení seznamu transakcí dolů udělá totéž na požádání.\n\n---\n\n## Kdy běží\n\nRozhoduje Android. Aplikace žádá o probuzení nejvýš jednou za patnáct minut a okamžik pak vybírá systém sám, což může být mnohem později. Úloha je zaregistrovaná, jen když má co dělat: zapnuté připojení, automatickou kopii nebo opakovanou platbu, která se zaúčtuje sama.\n\n## Co udělá jeden běh\n\n1. Každé zapnuté připojení se zeptá na to, co se stalo od jeho poslední úspěšné synchronizace, nejdál třicet jedna dní zpět.\n2. Nové řádky se zapíšou jako koncepty, pokud v **Nastavení › Transakce › Příchozí transakce** není vypnuté **Z připojených bank — jako koncepty**.\n3. Řádek, který banka už poslala, se pozná podle identifikátoru a podruhé se nezapíše.\n\nPrávě přidané připojení začíná od té chvíle; minulost nestahuje.\n\n## Když něco selže\n\nBanka, která odmítne, není dostupná nebo žádá o pauzu, se přeskočí a ostatní připojení pokračují. Nic z ní se nezapíše a její poslední synchronizace zůstane, kde byla, takže další běh si řekne o stejný úsek znovu a nic se mezitím neztratí. Důvod se zapíše do diagnostického záznamu.\n\n> Táž úloha vytváří automatické kopie, zaúčtovává opakované platby a obnovuje kurzy. Každé z toho má vlastní nastavení."
+        "body": "Připojená banka nečeká, až aplikaci otevřete. Úloha na pozadí ji čte sama a stažení seznamu transakcí dolů udělá totéž na požádání.\n\n---\n\n## Kdy běží\n\nRozhoduje Android. Aplikace žádá o probuzení nejvýš jednou za patnáct minut a okamžik pak vybírá systém sám, což může být mnohem později. Úloha je zaregistrovaná, jen když má co dělat: zapnuté připojení, automatickou kopii nebo opakovanou platbu, která se zaúčtuje sama.\n\n## Co udělá jeden běh\n\n1. Každé zapnuté připojení se zeptá na to, co se stalo od jeho poslední úspěšné synchronizace, nejdál třicet jedna dní zpět.\n2. Nové řádky se zapíšou jako koncepty, pokud v **Nastavení › Transakce › Příchozí transakce** není vypnuté **Ukládat bankovní transakce jako koncepty**.\n3. Řádek, který banka už poslala, se pozná podle identifikátoru a podruhé se nezapíše.\n\nPrávě přidané připojení začíná od té chvíle; minulost nestahuje.\n\n## Když něco selže\n\nBanka, která odmítne, není dostupná nebo žádá o pauzu, se přeskočí a ostatní připojení pokračují. Nic z ní se nezapíše a její poslední synchronizace zůstane, kde byla, takže další běh si řekne o stejný úsek znovu a nic se mezitím neztratí. Důvod se zapíše do diagnostického záznamu.\n\n> Táž úloha vytváří automatické kopie, zaúčtovává opakované platby a obnovuje kurzy. Každé z toho má vlastní nastavení."
       },
       "becomes": {
         "title": "Čím se stává oznámení",
@@ -900,7 +900,7 @@
       "sources": {
         "title": "Odkud záznam přišel",
         "summary": "Každá transakce si pamatuje, kdo ji napsal.",
-        "body": "Záznam psaný rukou a záznam od banky si nezaslouží stejnou důvěru, proto každý nese svůj původ.\n\n---\n\n## Původy\n\n- **Ručně** — napsali jste sami.\n- **Hlas** — nadiktováno widgetu nebo asistentovi.\n- **Asistent** — asistent navrhl, vy jste přijali.\n- **Účtenka** — přečteno z fotografie účtenky.\n- **Oznámení** — sestaveno z bankovního oznámení, které telefon dostal.\n- **Banka** — staženo z připojené banky.\n- **Import** — přineseno z jiné aplikace.\n- **Rozvrh** — vytvořeno opakovaným pravidlem.\n\n## Kde je to vidět\n\nOtevřete transakci a původ stojí v seznamu podrobností. Záznam stažený z připojené banky tam místo něj ukazuje název připojení a okamžik, kdy dorazil. Původ se pak už nemění: úprava bankovního záznamu ani naskenování účtenky do něj ho nezmění.\n\n---\n\n> Záznam z připojené banky přijde jako koncept, pokud v **Nastavení › Transakce › Příchozí transakce** není vypnuté **Z připojených bank — jako koncepty**. Koncept můžete přijmout, upravit nebo zahodit a do té doby zůstává mimo přehledy."
+        "body": "Záznam psaný rukou a záznam od banky si nezaslouží stejnou důvěru, proto každý nese svůj původ.\n\n---\n\n## Původy\n\n- **Ručně** — napsali jste sami.\n- **Hlas** — nadiktováno widgetu nebo asistentovi.\n- **Asistent** — asistent navrhl, vy jste přijali.\n- **Účtenka** — přečteno z fotografie účtenky.\n- **Oznámení** — sestaveno z bankovního oznámení, které telefon dostal.\n- **Banka** — staženo z připojené banky.\n- **Import** — přineseno z jiné aplikace.\n- **Rozvrh** — vytvořeno opakovaným pravidlem.\n\n## Kde je to vidět\n\nOtevřete transakci a původ stojí v seznamu podrobností. Záznam stažený z připojené banky tam místo něj ukazuje název připojení a okamžik, kdy dorazil. Původ se pak už nemění: úprava bankovního záznamu ani naskenování účtenky do něj ho nezmění.\n\n---\n\n> Záznam z připojené banky přijde jako koncept, pokud v **Nastavení › Transakce › Příchozí transakce** není vypnuté **Ukládat bankovní transakce jako koncepty**. Koncept můžete přijmout, upravit nebo zahodit a do té doby zůstává mimo přehledy."
       }
     },
     "accounts": {
@@ -1180,7 +1180,7 @@
     "custom": "Vlastní",
     "clearAll": "Vymazat všechna oznámení",
     "cleared": "Oznámení vymazána",
-    "autoDraft": "Z oznámení — koncepty vytvářet samy",
+    "autoDraft": "Vytvářet koncepty z oznámení",
     "autoDraftHint": "Oznámení z propojené aplikace se stane konceptem transakce."
   },
   "cashFlow": {

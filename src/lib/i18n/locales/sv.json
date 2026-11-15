@@ -162,7 +162,7 @@
     "assistantButton": "Assistentknapp på en transaktion",
     "assistantVoiceFirst": "Börja lyssna direkt",
     "assistantAutoSave": "Spara assistentens ändringar utan att fråga",
-    "bankDraftFirst": "Från anslutna banker — som utkast",
+    "bankDraftFirst": "Spara banktransaktioner som utkast",
     "useAssistant": "Använd assistenten",
     "deleteChosen_one": "Radera {{count}} transaktion?",
     "deleteChosen_other": "Radera {{count}} transaktioner?",
@@ -833,7 +833,7 @@
       "background": {
         "title": "Synk i bakgrunden",
         "summary": "Kopplade banker läses medan appen är stängd.",
-        "body": "En kopplad bank väntar inte på att du öppnar appen. Ett bakgrundsjobb läser den på egen hand, och att dra ner transaktionslistan gör samma sak på begäran.\n\n---\n\n## När det körs\n\nAndroid bestämmer. Appen ber om att väckas högst var femtonde minut, och systemet väljer ögonblicket därifrån, vilket kan bli mycket senare. Jobbet är registrerat bara så länge det har något att göra: en aktiv koppling, en automatisk kopia, en återkommande betalning som bokför sig själv.\n\n## Vad en körning gör\n\n1. Varje aktiv koppling tillfrågas om vad som hänt sedan dess senaste lyckade synk, högst trettioen dagar bakåt.\n2. Nya rader skrivs som utkast, om inte **Från anslutna banker — som utkast** är avstängt under **Inställningar › Transaktioner › Inkommande transaktioner**.\n3. En rad som banken redan skickat känns igen på sin identifierare och skrivs inte två gånger.\n\nEn koppling som just lagts till börjar i det ögonblicket; den hämtar inte in det förflutna.\n\n## När det misslyckas\n\nEn bank som vägrar, inte går att nå eller ber om en paus hoppas över, och de andra kopplingarna fortsätter. Inget från den skrivs, och dess senaste synk står kvar där den var, så nästa körning frågar efter samma sträcka igen och inget går förlorat däremellan. Orsaken hamnar i diagnostikloggen.\n\n> Samma jobb gör automatiska kopior, bokför återkommande betalningar och uppdaterar kurser. Var och en av dem följer sin egen inställning."
+        "body": "En kopplad bank väntar inte på att du öppnar appen. Ett bakgrundsjobb läser den på egen hand, och att dra ner transaktionslistan gör samma sak på begäran.\n\n---\n\n## När det körs\n\nAndroid bestämmer. Appen ber om att väckas högst var femtonde minut, och systemet väljer ögonblicket därifrån, vilket kan bli mycket senare. Jobbet är registrerat bara så länge det har något att göra: en aktiv koppling, en automatisk kopia, en återkommande betalning som bokför sig själv.\n\n## Vad en körning gör\n\n1. Varje aktiv koppling tillfrågas om vad som hänt sedan dess senaste lyckade synk, högst trettioen dagar bakåt.\n2. Nya rader skrivs som utkast, om inte **Spara banktransaktioner som utkast** är avstängt under **Inställningar › Transaktioner › Inkommande transaktioner**.\n3. En rad som banken redan skickat känns igen på sin identifierare och skrivs inte två gånger.\n\nEn koppling som just lagts till börjar i det ögonblicket; den hämtar inte in det förflutna.\n\n## När det misslyckas\n\nEn bank som vägrar, inte går att nå eller ber om en paus hoppas över, och de andra kopplingarna fortsätter. Inget från den skrivs, och dess senaste synk står kvar där den var, så nästa körning frågar efter samma sträcka igen och inget går förlorat däremellan. Orsaken hamnar i diagnostikloggen.\n\n> Samma jobb gör automatiska kopior, bokför återkommande betalningar och uppdaterar kurser. Var och en av dem följer sin egen inställning."
       },
       "becomes": {
         "title": "Vad en avisering blir",
@@ -880,7 +880,7 @@
       "sources": {
         "title": "Varifrån en post kom",
         "summary": "Varje transaktion minns vem som skrev den.",
-        "body": "En post gjord för hand och en post gjord av en bank förtjänar inte samma förtroende, så varje bär sitt ursprung.\n\n---\n\n## Ursprungen\n\n- **För hand** — du skrev den.\n- **Röst** — dikterad till widgeten eller assistenten.\n- **Assistent** — assistenten föreslog den och du godtog.\n- **Kvitto** — läst från ett foto av ett kvitto.\n- **Avisering** — byggd från en bankavisering din telefon fick.\n- **Banksynk** — hämtad från en bank du kopplat.\n- **Import** — inhämtad från en annan app.\n- **Schema** — skapad av en återkommande regel.\n\n## Var det syns\n\nÖppna en transaktion så står ursprunget i listan med detaljer. En post hämtad från en kopplad bank visar i stället namnet på den kopplingen där, med tidpunkten då den kom in. Ursprunget ändras aldrig efteråt: att redigera en bankpost, eller skanna in ett kvitto i den, lämnar det som det var.\n\n---\n\n> En post från en kopplad bank kommer in som utkast om inte **Från anslutna banker — som utkast** är avstängt under **Inställningar › Transaktioner › Inkommande transaktioner**. Ett utkast är ditt att godta, redigera eller kasta, och det hålls utanför rapporterna tills du gör det."
+        "body": "En post gjord för hand och en post gjord av en bank förtjänar inte samma förtroende, så varje bär sitt ursprung.\n\n---\n\n## Ursprungen\n\n- **För hand** — du skrev den.\n- **Röst** — dikterad till widgeten eller assistenten.\n- **Assistent** — assistenten föreslog den och du godtog.\n- **Kvitto** — läst från ett foto av ett kvitto.\n- **Avisering** — byggd från en bankavisering din telefon fick.\n- **Banksynk** — hämtad från en bank du kopplat.\n- **Import** — inhämtad från en annan app.\n- **Schema** — skapad av en återkommande regel.\n\n## Var det syns\n\nÖppna en transaktion så står ursprunget i listan med detaljer. En post hämtad från en kopplad bank visar i stället namnet på den kopplingen där, med tidpunkten då den kom in. Ursprunget ändras aldrig efteråt: att redigera en bankpost, eller skanna in ett kvitto i den, lämnar det som det var.\n\n---\n\n> En post från en kopplad bank kommer in som utkast om inte **Spara banktransaktioner som utkast** är avstängt under **Inställningar › Transaktioner › Inkommande transaktioner**. Ett utkast är ditt att godta, redigera eller kasta, och det hålls utanför rapporterna tills du gör det."
       }
     },
     "accounts": {
@@ -1154,7 +1154,7 @@
     "custom": "Anpassad",
     "clearAll": "Rensa alla aviseringar",
     "cleared": "Aviseringar rensade",
-    "autoDraft": "Från aviseringar — skapa utkast automatiskt",
+    "autoDraft": "Skapa utkast från aviseringar",
     "autoDraftHint": "En avisering från en länkad app blir ett utkast."
   },
   "cashFlow": {

@@ -162,7 +162,7 @@
     "assistantButton": "Assistentknop bij een transactie",
     "assistantVoiceFirst": "Meteen luisteren",
     "assistantAutoSave": "Wijzigingen van de assistent zonder vragen opslaan",
-    "bankDraftFirst": "Van gekoppelde banken — als concept",
+    "bankDraftFirst": "Banktransacties als concept opslaan",
     "useAssistant": "Assistent gebruiken",
     "deleteChosen_one": "{{count}} transactie verwijderen?",
     "deleteChosen_other": "{{count}} transacties verwijderen?",
@@ -833,7 +833,7 @@
       "background": {
         "title": "Synchroniseren op de achtergrond",
         "summary": "Gekoppelde banken worden gelezen terwijl de app dicht is.",
-        "body": "Een gekoppelde bank wacht niet tot jij de app opent. Een achtergrondtaak leest hem uit zichzelf, en de lijst met boekingen omlaag trekken doet hetzelfde op verzoek.\n\n---\n\n## Wanneer hij draait\n\nAndroid beslist. De app vraagt om hoogstens elke vijftien minuten gewekt te worden, en het systeem kiest vanaf daar het moment, dat ook veel later kan zijn. De taak is alleen geregistreerd zolang hij iets te doen heeft: een actieve koppeling, een automatische kopie, een terugkerende betaling die zichzelf boekt.\n\n## Wat één run doet\n\n1. Elke actieve koppeling wordt gevraagd wat er gebeurde sinds haar laatste geslaagde sync, hoogstens eenendertig dagen terug.\n2. Nieuwe regels worden als concept geschreven, tenzij **Van gekoppelde banken — als concept** uit staat in **Instellingen › Transacties › Binnenkomende transacties**.\n3. Een regel die de bank al stuurde wordt herkend aan zijn kenmerk en niet twee keer geschreven.\n\nEen net toegevoegde koppeling begint op dat moment; het verleden haalt ze niet binnen.\n\n## Als het mislukt\n\nEen bank die weigert, onbereikbaar is of om een pauze vraagt, wordt overgeslagen, en de andere koppelingen gaan door. Er wordt niets van geschreven, en haar laatste sync blijft waar hij was, zodat de volgende run hetzelfde stuk opnieuw vraagt en er tussendoor niets verloren gaat. De reden komt in het diagnoselogboek.\n\n> Dezelfde taak maakt automatische kopieën, boekt terugkerende betalingen en ververst koersen. Elk daarvan volgt zijn eigen instelling."
+        "body": "Een gekoppelde bank wacht niet tot jij de app opent. Een achtergrondtaak leest hem uit zichzelf, en de lijst met boekingen omlaag trekken doet hetzelfde op verzoek.\n\n---\n\n## Wanneer hij draait\n\nAndroid beslist. De app vraagt om hoogstens elke vijftien minuten gewekt te worden, en het systeem kiest vanaf daar het moment, dat ook veel later kan zijn. De taak is alleen geregistreerd zolang hij iets te doen heeft: een actieve koppeling, een automatische kopie, een terugkerende betaling die zichzelf boekt.\n\n## Wat één run doet\n\n1. Elke actieve koppeling wordt gevraagd wat er gebeurde sinds haar laatste geslaagde sync, hoogstens eenendertig dagen terug.\n2. Nieuwe regels worden als concept geschreven, tenzij **Banktransacties als concept opslaan** uit staat in **Instellingen › Transacties › Binnenkomende transacties**.\n3. Een regel die de bank al stuurde wordt herkend aan zijn kenmerk en niet twee keer geschreven.\n\nEen net toegevoegde koppeling begint op dat moment; het verleden haalt ze niet binnen.\n\n## Als het mislukt\n\nEen bank die weigert, onbereikbaar is of om een pauze vraagt, wordt overgeslagen, en de andere koppelingen gaan door. Er wordt niets van geschreven, en haar laatste sync blijft waar hij was, zodat de volgende run hetzelfde stuk opnieuw vraagt en er tussendoor niets verloren gaat. De reden komt in het diagnoselogboek.\n\n> Dezelfde taak maakt automatische kopieën, boekt terugkerende betalingen en ververst koersen. Elk daarvan volgt zijn eigen instelling."
       },
       "becomes": {
         "title": "Wat een melding wordt",
@@ -880,7 +880,7 @@
       "sources": {
         "title": "Waar een boeking vandaan kwam",
         "summary": "Elke transactie onthoudt wie haar schreef.",
-        "body": "Een boeking met de hand en een boeking van een bank verdienen niet hetzelfde vertrouwen, dus elke draagt haar herkomst.\n\n---\n\n## De herkomsten\n\n- **Met de hand** — je typte haar.\n- **Spraak** — ingesproken bij de widget of de assistent.\n- **Assistent** — de assistent stelde haar voor en jij nam haar aan.\n- **Bon** — gelezen van een foto van een bon.\n- **Melding** — gebouwd uit een bankmelding op je telefoon.\n- **Banksync** — opgehaald bij een gekoppelde bank.\n- **Import** — binnengehaald uit een andere app.\n- **Schema** — aangemaakt door een terugkerende regel.\n\n## Waar het staat\n\nOpen een boeking en de herkomst staat in de lijst met details. Een boeking van een gekoppelde bank toont daar in plaats daarvan de naam van die koppeling, met het moment waarop ze binnenkwam. De herkomst verandert daarna nooit: een bankboeking bewerken, of er een bon in scannen, laat haar zoals ze was.\n\n---\n\n> Een boeking van een gekoppelde bank komt binnen als concept, tenzij **Van gekoppelde banken — als concept** uit staat in **Instellingen › Transacties › Binnenkomende transacties**. Een concept is aan jou om aan te nemen, te bewerken of weg te gooien, en het blijft tot dan buiten de rapporten."
+        "body": "Een boeking met de hand en een boeking van een bank verdienen niet hetzelfde vertrouwen, dus elke draagt haar herkomst.\n\n---\n\n## De herkomsten\n\n- **Met de hand** — je typte haar.\n- **Spraak** — ingesproken bij de widget of de assistent.\n- **Assistent** — de assistent stelde haar voor en jij nam haar aan.\n- **Bon** — gelezen van een foto van een bon.\n- **Melding** — gebouwd uit een bankmelding op je telefoon.\n- **Banksync** — opgehaald bij een gekoppelde bank.\n- **Import** — binnengehaald uit een andere app.\n- **Schema** — aangemaakt door een terugkerende regel.\n\n## Waar het staat\n\nOpen een boeking en de herkomst staat in de lijst met details. Een boeking van een gekoppelde bank toont daar in plaats daarvan de naam van die koppeling, met het moment waarop ze binnenkwam. De herkomst verandert daarna nooit: een bankboeking bewerken, of er een bon in scannen, laat haar zoals ze was.\n\n---\n\n> Een boeking van een gekoppelde bank komt binnen als concept, tenzij **Banktransacties als concept opslaan** uit staat in **Instellingen › Transacties › Binnenkomende transacties**. Een concept is aan jou om aan te nemen, te bewerken of weg te gooien, en het blijft tot dan buiten de rapporten."
       }
     },
     "accounts": {
@@ -1154,7 +1154,7 @@
     "custom": "Aangepast",
     "clearAll": "Alle meldingen wissen",
     "cleared": "Meldingen gewist",
-    "autoDraft": "Uit meldingen — concepten zelf maken",
+    "autoDraft": "Concepten maken van meldingen",
     "autoDraftHint": "Een melding van een gekoppelde app wordt een concept."
   },
   "cashFlow": {
