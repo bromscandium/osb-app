@@ -86,7 +86,7 @@ import {
   splitPartsOf,
 } from '@/features/ai/domain/keep';
 
-const MAX_TOKENS = 600;
+const MAX_TOKENS = 4096;
 const SHOWN_MESSAGES = 24;
 
 const TROUBLE_LABELS = {
@@ -438,7 +438,12 @@ export const ChatPanel = () => {
               model: state.choice.model,
               fallback: answered.model,
             })
-          : t(AI_FAILURE_LABELS[answered.result.error.kind]);
+          : [
+              t(AI_FAILURE_LABELS[answered.result.error.kind]),
+              answered.result.error.detail,
+            ]
+              .filter(Boolean)
+              .join(' · ');
 
         return null;
       },

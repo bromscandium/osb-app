@@ -1,5 +1,5 @@
-import { firstTextIn, postJson } from './call';
-import { succeeded } from '@/lib/providers/types';
+import { dig, firstTextIn, postJson } from './call';
+import { failed, succeeded } from '@/lib/providers/types';
 import type { AiVendor } from './types';
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
@@ -25,6 +25,9 @@ const at = (value: unknown, key: string): unknown =>
   typeof value === 'object' && value !== null && key in value
     ? (value as Record<string, unknown>)[key]
     : undefined;
+
+const reasonOf = (value: unknown): string | undefined =>
+  typeof value === 'string' ? value : undefined;
 
 const callIn = (payload: unknown): string | null => {
   const parts = at(at(at(at(payload, 'candidates'), '0'), 'content'), 'parts');
@@ -104,7 +107,18 @@ export const gemini: AiVendor = {
     const called = callIn(result.value);
     if (called !== null) return succeeded(called);
 
-    return firstTextIn(result.value, ['candidates', 0, 'content', 'parts']);
+    const text = firstTextIn(result.value, [
+      'candidates',
+      0,
+      'content',
+      'parts',
+    ]);
+    if (text.ok) return text;
+
+    return failed(
+      'malformed',
+      reasonOf(dig(result.value, ['candidates', 0, 'finishReason'])),
+    );
   },
 
   hear: async (key, model, sound) => {
