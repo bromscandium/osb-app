@@ -1123,8 +1123,8 @@
   },
   "notifications": {
     "title": "सूचनाएं",
-    "tabSystem": "सूचनाएं",
-    "tabInApp": "ऐप में",
+    "tabSystem": "फ़ोन",
+    "tabInApp": "ऐप",
     "budgetNear": "बजट लगभग समाप्त",
     "budgetOver": "बजट से अधिक खर्च",
     "recurringDue": "आवर्ती भुगतान देय",

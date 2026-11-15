@@ -1149,8 +1149,8 @@
   },
   "notifications": {
     "title": "Апавяшчэнні",
-    "tabSystem": "Апавяшчэнні",
-    "tabInApp": "У праграме",
+    "tabSystem": "Тэлефон",
+    "tabInApp": "Праграма",
     "budgetNear": "Бюджэт амаль вычарпаны",
     "budgetOver": "Бюджэт перавышаны",
     "recurringDue": "Тэрмін рэгулярнага плацяжу",

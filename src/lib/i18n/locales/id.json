@@ -1110,8 +1110,8 @@
   },
   "notifications": {
     "title": "Notifikasi",
-    "tabSystem": "Notifikasi",
-    "tabInApp": "Di dalam aplikasi",
+    "tabSystem": "Ponsel",
+    "tabInApp": "Aplikasi",
     "budgetNear": "Anggaran hampir habis",
     "budgetOver": "Anggaran terlampaui",
     "recurringDue": "Jatuh tempo pembayaran berulang",

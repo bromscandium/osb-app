@@ -1110,8 +1110,8 @@
   },
   "notifications": {
     "title": "Thông báo",
-    "tabSystem": "Thông báo",
-    "tabInApp": "Trong ứng dụng",
+    "tabSystem": "Điện thoại",
+    "tabInApp": "Ứng dụng",
     "budgetNear": "Ngân hàng gần hết",
     "budgetOver": "Vượt ngân sách",
     "recurringDue": "Đến hạn thanh toán định kỳ",

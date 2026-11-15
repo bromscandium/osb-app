@@ -1123,8 +1123,8 @@
   },
   "notifications": {
     "title": "Notifications",
-    "tabSystem": "Notifications",
-    "tabInApp": "In the app",
+    "tabSystem": "Phone",
+    "tabInApp": "App",
     "budgetNear": "Budget nearly spent",
     "budgetOver": "Budget overspent",
     "recurringDue": "Recurring payment due",

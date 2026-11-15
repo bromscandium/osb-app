@@ -1123,8 +1123,8 @@
   },
   "notifications": {
     "title": "Értesítések",
-    "tabSystem": "Értesítések",
-    "tabInApp": "Az alkalmazásban",
+    "tabSystem": "Telefon",
+    "tabInApp": "Alkalmazás",
     "budgetNear": "A keret majdnem kimerült",
     "budgetOver": "A keret túllépve",
     "recurringDue": "Ismétlődő fizetés esedékes",

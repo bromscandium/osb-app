@@ -1110,8 +1110,8 @@
   },
   "notifications": {
     "title": "通知",
-    "tabSystem": "通知",
-    "tabInApp": "アプリ内",
+    "tabSystem": "端末",
+    "tabInApp": "アプリ",
     "budgetNear": "予算残高わずか",
     "budgetOver": "予算超過",
     "recurringDue": "定期支払いの期限",

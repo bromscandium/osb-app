@@ -1123,8 +1123,8 @@
   },
   "notifications": {
     "title": "Meldingen",
-    "tabSystem": "Meldingen",
-    "tabInApp": "In de app",
+    "tabSystem": "Telefoon",
+    "tabInApp": "Applicatie",
     "budgetNear": "Budget bijna bereikt",
     "budgetOver": "Budget overschreden",
     "recurringDue": "Terugkerende betaling verschuldigd",

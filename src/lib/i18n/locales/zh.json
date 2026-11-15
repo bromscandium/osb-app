@@ -1110,8 +1110,8 @@
   },
   "notifications": {
     "title": "通知",
-    "tabSystem": "通知",
-    "tabInApp": "应用内",
+    "tabSystem": "手机",
+    "tabInApp": "应用",
     "budgetNear": "预算即将用尽",
     "budgetOver": "预算已超支",
     "recurringDue": "定期付款到期",

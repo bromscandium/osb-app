@@ -1149,8 +1149,8 @@
   },
   "notifications": {
     "title": "Upozornenia",
-    "tabSystem": "Oznámenia",
-    "tabInApp": "V aplikácii",
+    "tabSystem": "Telefón",
+    "tabInApp": "Aplikácia",
     "budgetNear": "Rozpočet takmer vyčerpaný",
     "budgetOver": "Rozpočet prekročený",
     "recurringDue": "Splatnosť opakovanej platby",

@@ -1136,8 +1136,8 @@
   },
   "notifications": {
     "title": "Notificări",
-    "tabSystem": "Notificări",
-    "tabInApp": "În aplicație",
+    "tabSystem": "Telefon",
+    "tabInApp": "Aplicație",
     "budgetNear": "Buget aproape epuizat",
     "budgetOver": "Buget depășit",
     "recurringDue": "Plată recurentă scadentă",

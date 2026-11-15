@@ -1123,8 +1123,8 @@
   },
   "notifications": {
     "title": "Aviseringar",
-    "tabSystem": "Aviseringar",
-    "tabInApp": "I appen",
+    "tabSystem": "Telefon",
+    "tabInApp": "Appen",
     "budgetNear": "Budget nästan slut",
     "budgetOver": "Budget överskriden",
     "recurringDue": "Återkommande betalning förfaller",

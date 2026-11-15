@@ -1123,8 +1123,8 @@
   },
   "notifications": {
     "title": "შეტყობინებები",
-    "tabSystem": "შეტყობინებები",
-    "tabInApp": "აპში",
+    "tabSystem": "ტელეფონი",
+    "tabInApp": "აპი",
     "budgetNear": "ბიუჯეტი თითქმის დაიხარჯა",
     "budgetOver": "ბიუჯეტი გადაჭარბებულია",
     "recurringDue": "განმეორებადი გადახდის ვადა",

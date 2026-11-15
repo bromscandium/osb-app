@@ -1149,8 +1149,8 @@
   },
   "notifications": {
     "title": "Сповіщення",
-    "tabSystem": "Сповіщення",
-    "tabInApp": "У застосунку",
+    "tabSystem": "Телефон",
+    "tabInApp": "Застосунок",
     "budgetNear": "Бюджет майже витрачено",
     "budgetOver": "Бюджет перевищено",
     "recurringDue": "Настає регулярний платіж",
