@@ -160,7 +160,6 @@ const RecurringScreen = () => {
                   </View>
                   <View className="flex-1">
                     <Button
-                      variant="ghost"
                       label={t('recurring.runNow')}
                       onPress={() => {
                         void postNextRun(
