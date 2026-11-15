@@ -771,7 +771,8 @@
       "manual": "Manual",
       "daily": "Harian",
       "launch": "Saat dibuka"
-    }
+    },
+    "frequent": "Paling sering"
   },
   "errors": {
     "migrationFailed": "Migrasi basis data gagal"

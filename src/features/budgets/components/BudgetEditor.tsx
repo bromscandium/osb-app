@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
+import { CurrencyPickerField } from '@/features/rates/components/CurrencyPickerField';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
 
@@ -10,7 +11,6 @@ import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import type { OptionSection } from '@/components/choice/OptionList';
 import { GridPickerField } from '@/components/fields/GridPickerField';
-import { PickerField } from '@/components/fields/PickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -145,10 +145,9 @@ export const BudgetEditor = ({
               </View>
 
               <View className="flex-1">
-                <PickerField
+                <CurrencyPickerField
                   quiet
                   label={t('transactions.currency')}
-                  placeholder={t('transactions.currency')}
                   options={currencyOptions}
                   value={form.currency}
                   onChange={(currency) =>

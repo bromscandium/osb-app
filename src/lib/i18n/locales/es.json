@@ -791,7 +791,8 @@
       "manual": "Manual",
       "daily": "Diario",
       "launch": "Al abrir"
-    }
+    },
+    "frequent": "Más usadas"
   },
   "errors": {
     "migrationFailed": "Falló la migración de la base de datos"

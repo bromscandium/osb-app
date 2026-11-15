@@ -771,7 +771,8 @@
       "manual": "手動",
       "daily": "毎日",
       "launch": "起動のたび"
-    }
+    },
+    "frequent": "よく使う"
   },
   "errors": {
     "migrationFailed": "データベースの移行に失敗しました"

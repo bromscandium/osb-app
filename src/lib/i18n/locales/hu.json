@@ -781,7 +781,8 @@
       "manual": "Kézi",
       "daily": "Napi",
       "launch": "Megnyitáskor"
-    }
+    },
+    "frequent": "Leggyakoribb"
   },
   "errors": {
     "migrationFailed": "Az adatbázis átalakítása nem sikerült"

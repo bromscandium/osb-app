@@ -771,7 +771,8 @@
       "manual": "手动",
       "daily": "每天",
       "launch": "每次打开时"
-    }
+    },
+    "frequent": "常用"
   },
   "errors": {
     "migrationFailed": "数据库迁移失败"

@@ -771,7 +771,8 @@
       "manual": "Thủ công",
       "daily": "Hàng ngày",
       "launch": "Khi mở ứng dụng"
-    }
+    },
+    "frequent": "Dùng nhiều nhất"
   },
   "errors": {
     "migrationFailed": "Chuyển đổi cơ sở dữ liệu thất bại"

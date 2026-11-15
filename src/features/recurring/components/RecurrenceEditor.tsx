@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
+import { CurrencyPickerField } from '@/features/rates/components/CurrencyPickerField';
 
 import { useLedgerOptions } from '@/hooks/useLedgerOptions';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +14,6 @@ import { OverlayBody } from '@/components/overlays/OverlayBody';
 import { Overlay } from '@/components/overlays/Overlay';
 import { OverlayTitle } from '@/components/overlays/OverlayTitle';
 import { useFormattingStore } from '@/store/formatting';
-import { PickerField } from '@/components/fields/PickerField';
 import { GridPickerField } from '@/components/fields/GridPickerField';
 import { Segmented } from '@/components/choice/Segmented';
 import { ToggleRow } from '@/components/rows/ToggleRow';
@@ -167,10 +167,9 @@ export const RecurrenceEditor = ({
             </View>
 
             <View className="flex-1">
-              <PickerField
+              <CurrencyPickerField
                 quiet
                 label={t('transactions.currency')}
-                placeholder={t('transactions.currency')}
                 options={currencyOptions}
                 value={form.currency || baseCurrency}
                 onChange={(currency) =>

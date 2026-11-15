@@ -20,6 +20,7 @@ export const currencyOptions = (
       return {
         value: row.code,
         label: row.code,
+        hint: row.name,
         mark: row.code,
         trailing: rate === undefined ? undefined : readable(rate),
       };

@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'bun:test';
+
+import { frequentCodes, nearEnd } from '@/features/rates/domain/currency-picks';
+
+const available = new Set(['USD', 'EUR', 'UAH', 'CZK', 'PLN', 'GBP', 'JPY']);
+
+describe('frequent currencies', () => {
+  it('starts with dollar, euro and hryvnia before anything is used', () => {
+    expect(frequentCodes([], available)).toEqual(['USD', 'EUR', 'UAH']);
+  });
+
+  it('shows at most five of the most used, in their order', () => {
+    expect(
+      frequentCodes(['CZK', 'EUR', 'PLN', 'GBP', 'UAH', 'JPY'], available),
+    ).toEqual(['CZK', 'EUR', 'PLN', 'GBP', 'UAH']);
+  });
+
+  it('skips a used code that is no longer offered', () => {
+    expect(frequentCodes(['XYZ', 'CZK'], available)).toEqual(['CZK']);
+  });
+});
+
+describe('loading more', () => {
+  it('asks for the next page near the bottom only', () => {
+    expect(nearEnd(0, 400, 2000)).toBe(false);
+    expect(nearEnd(1500, 400, 2000)).toBe(true);
+  });
+});

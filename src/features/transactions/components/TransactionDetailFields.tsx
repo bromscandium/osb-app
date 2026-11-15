@@ -1,10 +1,10 @@
 import { View } from 'react-native';
 import { useToast } from '@/components/overlays/Toast';
+import { CurrencyPickerField } from '@/features/rates/components/CurrencyPickerField';
 import { useTranslation } from 'react-i18next';
 
 import type { Option, OptionSection } from '@/components/choice/OptionList';
 import { AmountField } from '@/components/fields/AmountField';
-import { PickerField } from '@/components/fields/PickerField';
 import { LAYOUT } from '@/config/spacing';
 import { cn } from '@/lib/cn';
 import { Input } from '@/components/ui/Input';
@@ -288,11 +288,9 @@ const FeeRow = ({
       </View>
 
       <View className="w-28">
-        <PickerField
+        <CurrencyPickerField
           label={t('transactions.currency')}
           quiet
-          placeholder={t('transactions.currency')}
-          searchPlaceholder={t('common.search')}
           options={currencyOptions}
           value={form.feeCurrency || accountCurrency || form.currency}
           onChange={(value) => onChange('feeCurrency', value)}

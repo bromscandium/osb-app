@@ -785,6 +785,14 @@ export const draftCountQuery = () =>
     .from(transactions)
     .where(eq(transactions.status, 'draft'));
 
+export const currencyUseQuery = () =>
+  db
+    .select({ currency: transactions.currency })
+    .from(transactions)
+    .groupBy(transactions.currency)
+    .orderBy(desc(sql`count(*)`))
+    .limit(5);
+
 export const draftIdsQuery = () =>
   db
     .select({ id: transactions.id })

@@ -771,7 +771,8 @@
       "manual": "수동",
       "daily": "매일",
       "launch": "열 때마다"
-    }
+    },
+    "frequent": "자주 사용"
   },
   "errors": {
     "migrationFailed": "데이터베이스 이전에 실패했습니다"

@@ -801,7 +801,8 @@
       "manual": "Ručne",
       "daily": "Denný",
       "launch": "Pri otvorení"
-    }
+    },
+    "frequent": "Najčastejšie"
   },
   "errors": {
     "migrationFailed": "Migrácia databázy zlyhala"

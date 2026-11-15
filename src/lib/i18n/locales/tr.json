@@ -781,7 +781,8 @@
       "manual": "El ile",
       "daily": "Günlük",
       "launch": "Açılışta"
-    }
+    },
+    "frequent": "En çok kullanılan"
   },
   "errors": {
     "migrationFailed": "Veritabanı taşıması başarısız oldu"

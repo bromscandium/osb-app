@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { CurrencyPickerField } from '@/features/rates/components/CurrencyPickerField';
 
 import { AmountField } from '@/components/fields/AmountField';
 import { CalendarField } from '@/components/fields/CalendarField';
-import { PickerField } from '@/components/fields/PickerField';
 import type { Option } from '@/components/choice/OptionList';
 import { TimeField } from '@/components/fields/TimeField';
 import { LAYOUT } from '@/config/spacing';
@@ -54,11 +54,9 @@ export const TransactionAmountFields = ({
         </View>
 
         <View className="w-28">
-          <PickerField
+          <CurrencyPickerField
             label={t('transactions.currency')}
             quiet
-            placeholder={t('transactions.currency')}
-            searchPlaceholder={t('common.search')}
             options={currencyOptions}
             value={form.currency}
             onChange={onCurrencyChange}
