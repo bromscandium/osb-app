@@ -52,12 +52,14 @@ jobs:
 
       - name: Package
         run: |
+          version=$(bun -e 'console.log(require("./app.json").expo.version)')
+          echo "IPA=osb-app-${version}-ios-unsigned.ipa" >> "$GITHUB_ENV"
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/OSB.app Payload/
-          zip -qr OSB-unsigned.ipa Payload
+          zip -qr "osb-app-${version}-ios-unsigned.ipa" Payload
 
       - uses: actions/upload-artifact@v4
         with:
-          name: OSB-unsigned-ipa
-          path: OSB-unsigned.ipa
+          name: ios-unsigned
+          path: ${{ env.IPA }}
           retention-days: 14
