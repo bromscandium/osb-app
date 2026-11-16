@@ -4,7 +4,6 @@ import type { RowTag } from '../domain/tag-line';
 import { paintOf } from '@/features/appearance/domain/entity-colors';
 import { Pressable, View } from 'react-native';
 
-import { asIconName } from '@/components/icons/names';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { PairBadge, type BadgeSide } from '@/components/rows/PairBadge';
 import { Icon } from '@/components/icons/Icon';
@@ -95,7 +94,7 @@ const RowBadge = ({
   return (
     <EntityBadge
       name={rowBadgeName(row)}
-      icon={asIconName(row.categoryIcon ?? null)}
+      icon={row.categoryIcon ?? null}
       color={
         pending === 'draft'
           ? theme.mutedForeground

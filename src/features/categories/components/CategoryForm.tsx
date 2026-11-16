@@ -11,10 +11,7 @@ import { PickerField } from '@/components/fields/PickerField';
 import { Section } from '@/components/rows/Section';
 import { categoryKinds, type CategoryKind } from '@/lib/db';
 import { newId } from '@/lib/id';
-import {
-  iconChoices,
-  CATEGORY_ICON_NAMES,
-} from '@/components/icons/names';
+import { iconChoices, CATEGORY_ICON_NAMES } from '@/components/icons/names';
 import {
   colorForName,
   isEntityColor,
