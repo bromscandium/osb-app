@@ -13,6 +13,10 @@ export const isPhoneIcon = (value: string | null | undefined): boolean =>
 export const phoneIconValue = (packageName: string): string =>
   `${PREFIX}${packageName}`;
 
+export const PHONE_ICON_FOLDER = FOLDER;
+
+export const phoneIconFolder = (): Directory => folder();
+
 const folder = (): Directory => {
   const directory = new Directory(Paths.document, FOLDER);
   if (!directory.exists) directory.create({ intermediates: true });
@@ -22,6 +26,9 @@ const folder = (): Directory => {
 
 const fileFor = (packageName: string): File =>
   new File(folder(), `${packageName}.png`);
+
+export const phoneIconReady = (value: string | null | undefined): boolean =>
+  isPhoneIcon(value) && fileFor((value ?? '').slice(PREFIX.length)).exists;
 
 export const phoneIconUri = (value: string): string =>
   fileFor(value.slice(PREFIX.length)).uri;

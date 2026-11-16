@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { View } from 'react-native';
 
-import { isPhoneIcon, phoneIconUri } from '@/lib/phone-icons';
+import { phoneIconReady, phoneIconUri } from '@/lib/phone-icons';
 
 import { Icon } from '@/components/icons/Icon';
 import { asIconName, type IconName } from '@/components/icons/names';
@@ -31,7 +31,7 @@ export const EntityBadge = ({
   const size = Math.round(base * useUiScale());
   const resolved = isEntityColor(color) ? color : colorForName(name);
 
-  if (isPhoneIcon(icon))
+  if (phoneIconReady(icon))
     return (
       <View style={{ width: size, height: size }}>
         <Image

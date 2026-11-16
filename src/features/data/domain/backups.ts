@@ -3,6 +3,7 @@ import { zipSync } from 'fflate';
 
 import { attachmentDirectory } from '@/features/attachments/domain/store';
 import { isPhoto } from '@/features/attachments/domain/names';
+import { PHONE_ICON_FOLDER, phoneIconFolder } from '@/lib/phone-icons';
 import { snapshotLedger } from '@/lib/db';
 import { nowIso } from '@/lib/time';
 import {
@@ -75,12 +76,18 @@ const photoArchive = async (): Promise<Uint8Array | null> => {
     isPhoto(file.name),
   );
 
-  if (photos.length === 0) return null;
+  const icons = filesIn(phoneIconFolder());
+
+  if (photos.length === 0 && icons.length === 0) return null;
 
   const packed: Record<string, Uint8Array> = {};
 
   for (const photo of photos) {
     packed[photo.name] = await photo.bytes();
+  }
+
+  for (const icon of icons) {
+    packed[`${PHONE_ICON_FOLDER}/${icon.name}`] = await icon.bytes();
   }
 
   return zipSync(packed, { level: 6 });

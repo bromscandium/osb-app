@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { View } from 'react-native';
 
 import { PHONE_RING } from '@/components/rows/EntityBadge';
-import { isPhoneIcon, phoneIconUri } from '@/lib/phone-icons';
+import { phoneIconReady, phoneIconUri } from '@/lib/phone-icons';
 
 import { Icon } from '@/components/icons/Icon';
 import { asIconName, type IconName } from '@/components/icons/names';
@@ -53,7 +53,7 @@ export const PairBadge = ({ from, to, fallback, size: base = 32 }: Props) => {
             justifyContent: 'center',
           }}
         >
-          {isPhoneIcon(one.icon) ? (
+          {phoneIconReady(one.icon) ? (
             <>
               <Image
                 source={{ uri: phoneIconUri(one.icon ?? '') }}
