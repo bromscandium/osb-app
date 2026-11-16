@@ -1,4 +1,7 @@
+import { useState } from 'react';
+
 import { Stack } from '@/components/layout/Stack';
+import { Confirm } from '@/components/overlays/Confirm';
 
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
@@ -32,8 +35,37 @@ const ArchiveAction = ({
   }
 
   return archiveLabel && onArchive ? (
-    <Button variant="destructive" label={archiveLabel} onPress={onArchive} />
+    <ConfirmedArchive label={archiveLabel} onArchive={onArchive} />
   ) : null;
+};
+
+const ConfirmedArchive = ({
+  label,
+  onArchive,
+}: {
+  label: string;
+  onArchive: () => void;
+}) => {
+  const [asking, setAsking] = useState(false);
+
+  return (
+    <>
+      <Button
+        variant="destructive"
+        label={label}
+        onPress={() => setAsking(true)}
+      />
+      <Confirm
+        visible={asking}
+        destructive
+        onCancel={() => setAsking(false)}
+        onConfirm={() => {
+          setAsking(false);
+          onArchive();
+        }}
+      />
+    </>
+  );
 };
 
 export const FormActions = ({
