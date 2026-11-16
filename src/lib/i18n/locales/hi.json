@@ -182,7 +182,8 @@
     "receiptShoot": "फ़ोटो लें",
     "receiptPick": "फ़ोटो चुनें",
     "itemsTotal": "वस्तुओं का कुल",
-    "fee": "शुल्क"
+    "fee": "शुल्क",
+    "scanReceipts": "फ़ोटो को रसीद की तरह पढ़ें"
   },
   "accounts": {
     "title": "खाते",

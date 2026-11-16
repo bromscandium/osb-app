@@ -186,7 +186,8 @@
     "receiptShoot": "Zrób zdjęcie",
     "receiptPick": "Wybierz zdjęcie",
     "itemsTotal": "Razem pozycje",
-    "fee": "Prowizja"
+    "fee": "Prowizja",
+    "scanReceipts": "Odczytuj zdjęcia jako paragony"
   },
   "accounts": {
     "title": "Konta",

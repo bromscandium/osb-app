@@ -184,7 +184,8 @@
     "receiptShoot": "Scatta una foto",
     "receiptPick": "Scegli una foto",
     "itemsTotal": "Totale voci",
-    "fee": "Commissione"
+    "fee": "Commissione",
+    "scanReceipts": "Leggi le foto come scontrini"
   },
   "accounts": {
     "title": "Conti",

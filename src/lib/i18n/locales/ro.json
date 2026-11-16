@@ -184,7 +184,8 @@
     "receiptShoot": "Fă o poză",
     "receiptPick": "Alege o poză",
     "itemsTotal": "Total articole",
-    "fee": "Comision"
+    "fee": "Comision",
+    "scanReceipts": "Citește fotografiile ca bonuri"
   },
   "accounts": {
     "title": "Conturi",

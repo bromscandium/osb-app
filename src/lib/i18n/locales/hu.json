@@ -182,7 +182,8 @@
     "receiptShoot": "Fotó készítése",
     "receiptPick": "Fotó kiválasztása",
     "itemsTotal": "Tételek összesen",
-    "fee": "Díj"
+    "fee": "Díj",
+    "scanReceipts": "Fotók beolvasása blokkként"
   },
   "accounts": {
     "title": "Számlák",

@@ -180,7 +180,8 @@
     "receiptShoot": "Chụp ảnh",
     "receiptPick": "Chọn ảnh",
     "itemsTotal": "Tổng các mục",
-    "fee": "Phí"
+    "fee": "Phí",
+    "scanReceipts": "Đọc ảnh như hóa đơn"
   },
   "accounts": {
     "title": "Tài khoản",

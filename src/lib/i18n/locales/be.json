@@ -186,7 +186,8 @@
     "receiptShoot": "Зрабіць фота",
     "receiptPick": "Выбраць з галерэі",
     "itemsTotal": "Разам за пазіцыямі",
-    "fee": "Камісія"
+    "fee": "Камісія",
+    "scanReceipts": "Сканаваць фота як чэкі"
   },
   "accounts": {
     "title": "Рахункі",

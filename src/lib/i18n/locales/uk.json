@@ -186,7 +186,8 @@
     "receiptShoot": "Зняти",
     "receiptPick": "Обрати з галереї",
     "itemsTotal": "Разом за позиціями",
-    "fee": "Комісія"
+    "fee": "Комісія",
+    "scanReceipts": "Сканувати фото як чеки"
   },
   "accounts": {
     "title": "Рахунки",

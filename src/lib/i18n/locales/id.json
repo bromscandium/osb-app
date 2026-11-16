@@ -180,7 +180,8 @@
     "receiptShoot": "Ambil foto",
     "receiptPick": "Pilih foto",
     "itemsTotal": "Total item",
-    "fee": "Biaya"
+    "fee": "Biaya",
+    "scanReceipts": "Baca foto sebagai struk"
   },
   "accounts": {
     "title": "Akun",

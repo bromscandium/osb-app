@@ -184,7 +184,8 @@
     "receiptShoot": "Tirar uma foto",
     "receiptPick": "Escolher uma foto",
     "itemsTotal": "Total dos itens",
-    "fee": "Taxa"
+    "fee": "Taxa",
+    "scanReceipts": "Ler fotos como recibos"
   },
   "accounts": {
     "title": "Contas",

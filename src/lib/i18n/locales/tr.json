@@ -182,7 +182,8 @@
     "receiptShoot": "Fotoğraf çek",
     "receiptPick": "Fotoğraf seç",
     "itemsTotal": "Kalemler toplamı",
-    "fee": "Ücret"
+    "fee": "Ücret",
+    "scanReceipts": "Fotoğrafları fiş olarak oku"
   },
   "accounts": {
     "title": "Hesaplar",

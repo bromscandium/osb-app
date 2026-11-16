@@ -182,7 +182,8 @@
     "receiptShoot": "Take a photo",
     "receiptPick": "Choose a photo",
     "itemsTotal": "Items total",
-    "fee": "Fee"
+    "fee": "Fee",
+    "scanReceipts": "Scan photos as receipts"
   },
   "accounts": {
     "title": "Accounts",

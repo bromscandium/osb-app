@@ -180,7 +180,8 @@
     "receiptShoot": "写真を撮る",
     "receiptPick": "写真を選ぶ",
     "itemsTotal": "品目の合計",
-    "fee": "手数料"
+    "fee": "手数料",
+    "scanReceipts": "写真をレシートとして読み取る"
   },
   "accounts": {
     "title": "口座",

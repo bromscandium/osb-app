@@ -14,6 +14,7 @@ import { AttachmentStrip } from '@/features/attachments/components/AttachmentStr
 import type { Photo } from '@/features/attachments/components/AttachmentStrip';
 import { pickPhoto, takePhoto } from '@/features/attachments/domain/store';
 import { useTheme } from '@/lib/theme';
+import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { useSquare } from '@/hooks/useSquare';
 import { View } from 'react-native';
 
@@ -56,7 +57,8 @@ export const PhotoButton = ({ photos, onAdd, onRemove, onRead }: Props) => {
   const { reading, read } = useReceiptRead();
 
   const [open, setOpen] = useState(false);
-  const [scan, setScan] = useState(false);
+  const scanFirst = useTransactionPrefs((state) => state.scanReceipts);
+  const [scan, setScan] = useState(scanFirst);
 
   const add = async (shot: boolean) => {
     const uri = shot ? await takePhoto() : await pickPhoto();
@@ -81,7 +83,10 @@ export const PhotoButton = ({ photos, onAdd, onRemove, onRead }: Props) => {
         <Button
           variant="outline"
           disabled={reading}
-          onPress={() => setOpen(true)}
+          onPress={() => {
+            setScan(scanFirst);
+            setOpen(true);
+          }}
         >
           {reading ? (
             <Loader size={18} />

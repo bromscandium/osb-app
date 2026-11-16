@@ -182,7 +182,8 @@
     "receiptShoot": "Foto maken",
     "receiptPick": "Foto kiezen",
     "itemsTotal": "Totaal artikelen",
-    "fee": "Kosten"
+    "fee": "Kosten",
+    "scanReceipts": "Foto’s als bonnetjes lezen"
   },
   "accounts": {
     "title": "Rekeningen",

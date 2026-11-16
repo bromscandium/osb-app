@@ -186,7 +186,8 @@
     "receiptShoot": "Vyfotit",
     "receiptPick": "Vybrat fotku",
     "itemsTotal": "Celkem za položky",
-    "fee": "Poplatek"
+    "fee": "Poplatek",
+    "scanReceipts": "Číst fotky jako účtenky"
   },
   "accounts": {
     "title": "Účty",

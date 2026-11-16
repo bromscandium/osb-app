@@ -180,7 +180,8 @@
     "receiptShoot": "사진 찍기",
     "receiptPick": "사진 선택",
     "itemsTotal": "항목 합계",
-    "fee": "수수료"
+    "fee": "수수료",
+    "scanReceipts": "사진을 영수증으로 읽기"
   },
   "accounts": {
     "title": "계정",

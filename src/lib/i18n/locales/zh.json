@@ -180,7 +180,8 @@
     "receiptShoot": "拍照",
     "receiptPick": "选择照片",
     "itemsTotal": "项目合计",
-    "fee": "手续费"
+    "fee": "手续费",
+    "scanReceipts": "将照片识别为小票"
   },
   "accounts": {
     "title": "账户",

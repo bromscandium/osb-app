@@ -182,7 +182,8 @@
     "receiptShoot": "Ta ett foto",
     "receiptPick": "Välj ett foto",
     "itemsTotal": "Summa poster",
-    "fee": "Avgift"
+    "fee": "Avgift",
+    "scanReceipts": "Läs foton som kvitton"
   },
   "accounts": {
     "title": "Konton",
