@@ -180,5 +180,8 @@
         "react-native-pager-view"
       ]
     }
+  },
+  "patchedDependencies": {
+    "@op-engineering/op-sqlite@16.2.2": "patches/@op-engineering%2Fop-sqlite@16.2.2.patch"
   }
 }
