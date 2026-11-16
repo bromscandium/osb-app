@@ -3,7 +3,6 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { asIconName } from '@/components/icons/names';
 import { Loader } from '@/components/feedback/Loader';
 import { Screen } from '@/components/layout/Screen';
 import { Stack } from '@/components/layout/Stack';
@@ -91,7 +90,7 @@ const EditCategoryScreen = () => {
             description: data.description ?? '',
             kind: data.kind,
             parentId: data.parentId,
-            icon: asIconName(data.icon),
+            icon: data.icon,
             color: data.color,
           }}
           onSubmit={async (values) => {
