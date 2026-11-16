@@ -29,6 +29,26 @@ import { itemEntry } from '../domain/item-entry';
 
 const SUGGESTION_BOX_HEIGHT = 200;
 
+const HeldInput = ({
+  value,
+  onChangeText,
+  ...rest
+}: React.ComponentProps<typeof Input> & { value: string }) => {
+  const [text, setText] = useState(value);
+  const shown = text.trim() === value.trim() ? text : value;
+
+  return (
+    <Input
+      {...rest}
+      value={shown}
+      onChangeText={(next) => {
+        setText(next);
+        onChangeText?.(next);
+      }}
+    />
+  );
+};
+
 interface Props {
   value: string;
   error?: string;
@@ -167,7 +187,7 @@ export const TransactionItemField = ({
           className="flex-row items-center gap-2"
         >
           <View className="flex-1">
-            <Input
+            <HeldInput
               value={item}
               style={
                 scanned.includes(at)
