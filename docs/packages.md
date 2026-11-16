@@ -139,6 +139,12 @@ Wraps Android `SpeechRecognizer` / iOS `SFSpeechRecognizer`, New Architecture
 compatible. Chosen over `@react-native-voice/voice`, which depends on the old
 bridge and fails silently on RN 0.73+.
 
+### expo-image-manipulator `~58.0.16`
+
+Shrinks a receipt photo to 1200 px wide, JPEG at 0.7, before it is sent to the
+model. A camera photo is several megabytes; the shrunk one reads just as well
+and uploads in a fraction of the time. If shrinking fails the original is sent.
+
 ---
 
 ## Tooling
