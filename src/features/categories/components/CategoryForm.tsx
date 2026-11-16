@@ -1,4 +1,5 @@
 import { useCategoryOptions } from '@/hooks/useLedgerOptions';
+import { readsOtherApps } from '@/lib/platform';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Stack } from '@/components/layout/Stack';
@@ -114,7 +115,7 @@ export const CategoryForm = ({
           />
 
           <IconField
-            phone
+            phone={readsOtherApps}
             searchPlaceholder={t('common.search')}
             label={t('common.icon')}
             quiet
