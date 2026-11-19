@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 
@@ -18,7 +19,7 @@ export const ToggleRow = ({
   disabled,
   onValueChange,
 }: Props) => (
-  <Pressable
+  <Press
     accessibilityRole="switch"
     accessibilityLabel={label}
     accessibilityState={{ checked: value, disabled }}
@@ -38,5 +39,5 @@ export const ToggleRow = ({
     >
       <Choice checked={value} disabled={disabled} />
     </View>
-  </Pressable>
+  </Press>
 );

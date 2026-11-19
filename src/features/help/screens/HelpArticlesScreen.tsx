@@ -1,7 +1,8 @@
 import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { Screen } from '@/components/layout/Screen';
 import { EmptyState } from '@/components/states/EmptyState';
@@ -32,7 +33,7 @@ const HelpArticlesScreen = () => {
     <Screen scroll back title={t(section.title)}>
       <View>
         {section.articles.map((article) => (
-          <Pressable
+          <Press
             key={article.id}
             accessibilityRole="button"
             onPress={() =>
@@ -52,7 +53,7 @@ const HelpArticlesScreen = () => {
             </View>
 
             <Icon name="ChevronRight" size={18} color={theme.mutedForeground} />
-          </Pressable>
+          </Press>
         ))}
       </View>
     </Screen>

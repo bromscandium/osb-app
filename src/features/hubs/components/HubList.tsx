@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import type { HubEntry } from '@/config/hub-config';
@@ -21,7 +22,7 @@ export const HubList = ({ entries }: Props) => {
     <View className="overflow-hidden rounded-2xl bg-card">
       {entries.map((entry, at) => {
         return (
-          <Pressable
+          <Press
             key={entry.labelKey}
             accessibilityRole="button"
             accessibilityLabel={t(entry.labelKey)}
@@ -61,7 +62,7 @@ export const HubList = ({ entries }: Props) => {
                 style={{ left: TILE + 24 }}
               />
             ) : null}
-          </Pressable>
+          </Press>
         );
       })}
     </View>

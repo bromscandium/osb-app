@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Pressable, View } from 'react-native';
+import { Animated, Easing, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
@@ -88,7 +89,7 @@ export const Segmented = <T extends string>({
         const active = option.value === value;
 
         return (
-          <Pressable
+          <Press
             key={option.value}
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
@@ -126,7 +127,7 @@ export const Segmented = <T extends string>({
                 {option.label}
               </Text>
             )}
-          </Pressable>
+          </Press>
         );
       })}
     </View>

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { useUiScale } from '@/hooks/useSquare';
 import { useTheme } from '@/lib/theme';
@@ -17,7 +17,7 @@ export const SignButton = ({ income, size: base = 28, onPress }: Props) => {
   const theme = useTheme();
 
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       onPress={onPress}
       accessibilityLabel={t(
@@ -35,6 +35,6 @@ export const SignButton = ({ income, size: base = 28, onPress }: Props) => {
         size={Math.round(base / 2)}
         color={income ? theme.income : theme.expense}
       />
-    </Pressable>
+    </Press>
   );
 };

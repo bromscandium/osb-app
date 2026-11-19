@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
@@ -32,7 +33,7 @@ export const PinPad = ({
     const glyph = value === 'erase' || value === 'biometrics';
 
     return (
-      <Pressable
+      <Press
         key={value}
         accessibilityRole="button"
         accessibilityLabel={glyph ? label : value}
@@ -46,7 +47,7 @@ export const PinPad = ({
         ) : (
           <Text variant="heading">{value}</Text>
         )}
-      </Pressable>
+      </Press>
     );
   };
 

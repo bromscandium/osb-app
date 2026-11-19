@@ -1,8 +1,9 @@
 import Plus from 'lucide-react-native/icons/plus';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Keyboard, Pressable, View } from 'react-native';
+import { Keyboard, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Field } from '@/components/fields/Field';
 import { ScrollArea } from '@/components/layout/ScrollArea';
 import { Button } from '@/components/ui/Button';
@@ -83,7 +84,7 @@ const SuggestionBox = ({ suggestions, locale, onTake }: BoxProps) => (
       className="overflow-hidden rounded-lg border border-border bg-card"
     >
       {suggestions.map((suggestion, at) => (
-        <Pressable
+        <Press
           key={suggestion.name}
           accessibilityRole="button"
           onPress={() => onTake(suggestion)}
@@ -102,7 +103,7 @@ const SuggestionBox = ({ suggestions, locale, onTake }: BoxProps) => (
               { locale },
             )}
           </Text>
-        </Pressable>
+        </Press>
       ))}
     </ScrollArea>
   </View>

@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 import { noticeChannels, type NoticeChannel } from '../domain/kinds';
@@ -52,7 +53,7 @@ export const NoticeRow = ({
       const off = disabled[channel] ?? false;
 
       return (
-        <Pressable
+        <Press
           key={channel}
           accessibilityRole="checkbox"
           accessibilityLabel={label}
@@ -63,7 +64,7 @@ export const NoticeRow = ({
           className={`${COLUMN} py-1 active:opacity-70`}
         >
           <Choice checked={values[channel]} disabled={off} />
-        </Pressable>
+        </Press>
       );
     })}
   </View>

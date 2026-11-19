@@ -2,8 +2,9 @@ import { useLiveQuery } from '@/lib/db/live';
 import { useBottomSpace } from '@/components/navigation/BottomSpace';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { SearchBar } from '@/components/choice/SearchBar';
 import { ScreenList } from '@/components/layout/ScreenList';
 import { Screen } from '@/components/layout/Screen';
@@ -154,7 +155,7 @@ const RecurringScreen = () => {
             const account = pieceOf(accountRows, template.accountId);
 
             return (
-              <Pressable
+              <Press
                 accessibilityRole="button"
                 accessibilityLabel={template.note ?? item.frequency}
                 onPress={() =>
@@ -206,7 +207,7 @@ const RecurringScreen = () => {
                     )}
                   </Text>
                 </View>
-              </Pressable>
+              </Press>
             );
           }}
         />

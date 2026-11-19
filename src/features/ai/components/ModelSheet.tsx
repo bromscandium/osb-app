@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Field } from '@/components/fields/Field';
 import { SecretField } from '@/components/fields/SecretField';
 import { Stack } from '@/components/layout/Stack';
@@ -93,14 +94,14 @@ export const ModelSheet = ({ vendor, visible, onClose, onSaved }: Props) => {
 
         <View className="gap-2 py-1">
           {vendor.models.map((name) => (
-            <Pressable
+            <Press
               key={name}
               accessibilityRole="text"
               hitSlop={6}
               onPress={() => setModel(name)}
             >
               <Text tone={name === model ? 'primary' : 'muted'}>{name}</Text>
-            </Pressable>
+            </Press>
           ))}
         </View>
 
