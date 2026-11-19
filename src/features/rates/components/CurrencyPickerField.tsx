@@ -1,8 +1,9 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { OptionList, type Option } from '@/components/choice/OptionList';
 import { SearchInput } from '@/components/choice/SearchInput';
 import { Segmented } from '@/components/choice/Segmented';
@@ -188,7 +189,7 @@ export const CurrencyPickerField = ({
     <View className="gap-1">
       <FieldLabel label={label} quiet={quiet} />
 
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={() => {
@@ -204,7 +205,7 @@ export const CurrencyPickerField = ({
           {selected?.label ?? label}
         </Text>
         <ChevronDown color={theme.mutedForeground} size={18} />
-      </Pressable>
+      </Press>
 
       {error ? (
         <Text variant="caption" tone="destructive">

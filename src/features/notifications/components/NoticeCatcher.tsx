@@ -2,8 +2,9 @@ import { useRouter } from 'expo-router';
 import { withTries } from '@/lib/async/tries';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, Pressable, View } from 'react-native';
+import { AppState, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { useLiveQuery } from '@/lib/db/live';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
@@ -237,14 +238,14 @@ export const NoticeCatcher = ({ onReady }: Props) => {
                 }
                 trailing={twin ? t('notices.synced') : null}
                 action={
-                  <Pressable
+                  <Press
                     accessibilityRole="button"
                     accessibilityLabel={t('common.delete')}
                     onPress={() => void forgetNotice(notice.id)}
                     className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
                   >
                     <Icon name="Trash2" size={18} color={theme.destructive} />
-                  </Pressable>
+                  </Press>
                 }
                 onPress={() => {
                   if (twin) {

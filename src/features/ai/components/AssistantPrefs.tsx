@@ -30,6 +30,12 @@ export const AssistantPrefs = () => {
         value={prefs.assistantAutoSave}
         onValueChange={(value) => void change('assistantAutoSave', value)}
       />
+
+      <ToggleRow
+        label={t('transactions.assistantDigest')}
+        value={prefs.assistantDigest}
+        onValueChange={(value) => void change('assistantDigest', value)}
+      />
     </Section>
   );
 };

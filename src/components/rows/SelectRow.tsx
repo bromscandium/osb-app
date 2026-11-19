@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Choice } from '@/components/ui/Choice';
 import { Text } from '@/components/ui/Text';
 import { LAYOUT } from '@/config/spacing';
@@ -29,7 +30,7 @@ export const SelectRow = ({
   onPress,
 }: Props) => {
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityLabel={name}
       accessibilityState={{ selected }}
@@ -69,6 +70,6 @@ export const SelectRow = ({
       {action}
 
       {selected === undefined ? null : <Choice checked={selected} />}
-    </Pressable>
+    </Press>
   );
 };

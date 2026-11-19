@@ -187,7 +187,8 @@
     "receiptPick": "Vybrat fotku",
     "itemsTotal": "Celkem za položky",
     "fee": "Poplatek",
-    "scanReceipts": "Číst fotky jako účtenky"
+    "scanReceipts": "Číst fotky jako účtenky",
+    "assistantDigest": "Denní přehled v chatu"
   },
   "accounts": {
     "title": "Účty",
@@ -1177,7 +1178,10 @@
     "channelSync": "Synchronizace",
     "channelSyncHint": "Co banka zapsala do knihy sama.",
     "confirmations": "Zobrazovat potvrzení v aplikaci",
-    "general": "Obecné"
+    "general": "Obecné",
+    "dailyDigest": "Denní přehled",
+    "channelDailyDigest": "Denní přehled",
+    "channelDailyDigestHint": "Včera, zítra a koncepty v 9:00."
   },
   "notices": {
     "title": "Bankovní oznámení",
@@ -1214,5 +1218,9 @@
     "things": "Ostatní",
     "phone": "V telefonu",
     "rescan": "Znovu prohledat telefon"
+  },
+  "digest": {
+    "yesterday": "Včera",
+    "tomorrow": "Zítra"
   }
 }

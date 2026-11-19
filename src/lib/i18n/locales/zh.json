@@ -181,7 +181,8 @@
     "receiptPick": "选择照片",
     "itemsTotal": "项目合计",
     "fee": "手续费",
-    "scanReceipts": "将照片识别为小票"
+    "scanReceipts": "将照片识别为小票",
+    "assistantDigest": "聊天中的每日摘要"
   },
   "accounts": {
     "title": "账户",
@@ -1135,7 +1136,10 @@
     "channelSync": "同步",
     "channelSyncHint": "银行自行写入账本的内容。",
     "confirmations": "在应用内显示确认",
-    "general": "通用"
+    "general": "通用",
+    "dailyDigest": "每日摘要",
+    "channelDailyDigest": "每日摘要",
+    "channelDailyDigestHint": "9:00 推送昨天、明天和草稿。"
   },
   "notices": {
     "title": "银行通知",
@@ -1172,5 +1176,9 @@
     "things": "其他",
     "phone": "手机上",
     "rescan": "重新扫描手机"
+  },
+  "digest": {
+    "yesterday": "昨天",
+    "tomorrow": "明天"
   }
 }

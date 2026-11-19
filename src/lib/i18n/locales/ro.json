@@ -185,7 +185,8 @@
     "receiptPick": "Alege o poză",
     "itemsTotal": "Total articole",
     "fee": "Comision",
-    "scanReceipts": "Citește fotografiile ca bonuri"
+    "scanReceipts": "Citește fotografiile ca bonuri",
+    "assistantDigest": "Rezumat zilnic în chat"
   },
   "accounts": {
     "title": "Conturi",
@@ -1163,7 +1164,10 @@
     "channelSync": "Sincronizare",
     "channelSyncHint": "Ce a scris banca în registru singură.",
     "confirmations": "Arată confirmările în aplicație",
-    "general": "General"
+    "general": "General",
+    "dailyDigest": "Rezumat zilnic",
+    "channelDailyDigest": "Rezumat zilnic",
+    "channelDailyDigestHint": "Ieri, mâine și ciorne la 9:00."
   },
   "notices": {
     "title": "Notificări bancare",
@@ -1200,5 +1204,9 @@
     "things": "Altele",
     "phone": "Pe telefon",
     "rescan": "Scanează din nou telefonul"
+  },
+  "digest": {
+    "yesterday": "Ieri",
+    "tomorrow": "Mâine"
   }
 }

@@ -3,11 +3,12 @@ import { useSettled } from '@/hooks/useSettled';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Press } from '@/components/ui/Press';
 import { groupByType, withTotals } from '../domain/grouping';
 import { rateBetween } from '@/features/rates/domain/api';
 import { useRatesStore } from '@/store/rates';
 import { useFormattingStore } from '@/store/formatting';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { IconButton } from '@/components/ui/IconButton';
 import { FadeIn } from '@/components/motion/FadeIn';
@@ -200,7 +201,7 @@ const AccountsScreen = () => {
               </View>
             )}
             renderItem={({ item }) => (
-              <Pressable
+              <Press
                 accessibilityRole="button"
                 onPress={() => router.push(`/account/${item.id}`)}
                 className="flex-row items-center gap-3 border-b border-border py-3 pl-4 active:opacity-70"
@@ -217,7 +218,7 @@ const AccountsScreen = () => {
                 <Text tone={balanceTone(item.balance)}>
                   {formatUnsigned(item.balance, item.currency, { locale })}
                 </Text>
-              </Pressable>
+              </Press>
             )}
           />
         )}

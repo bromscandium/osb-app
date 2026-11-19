@@ -183,7 +183,8 @@
     "receiptPick": "Välj ett foto",
     "itemsTotal": "Summa poster",
     "fee": "Avgift",
-    "scanReceipts": "Läs foton som kvitton"
+    "scanReceipts": "Läs foton som kvitton",
+    "assistantDigest": "Daglig sammanfattning i chatten"
   },
   "accounts": {
     "title": "Konton",
@@ -1149,7 +1150,10 @@
     "channelSync": "Synkronisering",
     "channelSyncHint": "Vad en bank skrev in i boken på egen hand.",
     "confirmations": "Visa bekräftelser i appen",
-    "general": "Allmänt"
+    "general": "Allmänt",
+    "dailyDigest": "Daglig sammanfattning",
+    "channelDailyDigest": "Daglig sammanfattning",
+    "channelDailyDigestHint": "Igår, imorgon och utkast kl. 9:00."
   },
   "notices": {
     "title": "Bankaviseringar",
@@ -1186,5 +1190,9 @@
     "things": "Övrigt",
     "phone": "På telefonen",
     "rescan": "Sök igenom telefonen igen"
+  },
+  "digest": {
+    "yesterday": "Igår",
+    "tomorrow": "Imorgon"
   }
 }

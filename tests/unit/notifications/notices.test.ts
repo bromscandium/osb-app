@@ -16,12 +16,14 @@ import {
 } from '@/features/recurring/domain/reminders';
 
 describe('notice preferences', () => {
-  it('says yes to everything until told otherwise', () => {
+  it('says yes to everything but the daily digest until told otherwise', () => {
     const prefs = allowedByDefault();
 
     for (const kind of noticeKinds) {
-      expect(wanted(prefs, kind, 'system')).toBe(true);
-      expect(wanted(prefs, kind, 'inApp')).toBe(true);
+      const on = kind !== 'dailyDigest';
+
+      expect(wanted(prefs, kind, 'system')).toBe(on);
+      expect(wanted(prefs, kind, 'inApp')).toBe(on);
     }
   });
 

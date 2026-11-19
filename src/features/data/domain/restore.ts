@@ -162,6 +162,8 @@ const deleteCachedCopies = (): void => {
 export const eraseEverything = async (): Promise<void> => {
   const directory = sqliteDirectory();
 
+  await wipeKeys();
+
   const statements = erasableTables()
     .map((table) => `DELETE FROM "${table}";`)
     .join(' ');
@@ -178,7 +180,6 @@ export const eraseEverything = async (): Promise<void> => {
 
   await clearSecret();
   await clearAttempts();
-  await wipeKeys();
   await ensureLookupData();
   await refreshSettingsMirror();
 };

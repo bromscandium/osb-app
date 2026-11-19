@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import type { IconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
@@ -31,7 +32,7 @@ export const EntityRow = ({
   list = 'entities',
   index = -1,
 }: Props) => (
-  <Pressable
+  <Press
     accessibilityRole={onPress ? 'button' : undefined}
     accessibilityLabel={name}
     disabled={!onPress}
@@ -65,5 +66,5 @@ export const EntityRow = ({
     </View>
 
     {trailing ? <Text variant="caption">{trailing}</Text> : null}
-  </Pressable>
+  </Press>
 );

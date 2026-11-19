@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Loader } from '@/components/feedback/Loader';
 import { Icon } from '@/components/icons/Icon';
 import { useToast } from '@/components/overlays/Toast';
@@ -143,7 +144,7 @@ export const AssistantComposer = ({
         }}
       />
 
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel={t('ai.send')}
         disabled={busy || empty}
@@ -163,7 +164,7 @@ export const AssistantComposer = ({
             color={empty ? theme.mutedForeground : theme.background}
           />
         )}
-      </Pressable>
+      </Press>
     </View>
   );
 };

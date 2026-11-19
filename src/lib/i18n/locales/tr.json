@@ -183,7 +183,8 @@
     "receiptPick": "Fotoğraf seç",
     "itemsTotal": "Kalemler toplamı",
     "fee": "Ücret",
-    "scanReceipts": "Fotoğrafları fiş olarak oku"
+    "scanReceipts": "Fotoğrafları fiş olarak oku",
+    "assistantDigest": "Sohbette günlük özet"
   },
   "accounts": {
     "title": "Hesaplar",
@@ -1149,7 +1150,10 @@
     "channelSync": "Eşitleme",
     "channelSyncHint": "Bankanın deftere kendi yazdıkları.",
     "confirmations": "Onayları uygulamada göster",
-    "general": "Genel"
+    "general": "Genel",
+    "dailyDigest": "Günlük özet",
+    "channelDailyDigest": "Günlük özet",
+    "channelDailyDigestHint": "Dün, yarın ve taslaklar 9:00'da."
   },
   "notices": {
     "title": "Banka bildirimleri",
@@ -1186,5 +1190,9 @@
     "things": "Diğer",
     "phone": "Telefonda",
     "rescan": "Telefonu yeniden tara"
+  },
+  "digest": {
+    "yesterday": "Dün",
+    "tomorrow": "Yarın"
   }
 }

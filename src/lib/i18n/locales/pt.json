@@ -185,7 +185,8 @@
     "receiptPick": "Escolher uma foto",
     "itemsTotal": "Total dos itens",
     "fee": "Taxa",
-    "scanReceipts": "Ler fotos como recibos"
+    "scanReceipts": "Ler fotos como recibos",
+    "assistantDigest": "Resumo diário no chat"
   },
   "accounts": {
     "title": "Contas",
@@ -1163,7 +1164,10 @@
     "channelSync": "Sincronização",
     "channelSyncHint": "O que o banco escreveu no livro sozinho.",
     "confirmations": "Mostrar confirmações na aplicação",
-    "general": "Geral"
+    "general": "Geral",
+    "dailyDigest": "Resumo diário",
+    "channelDailyDigest": "Resumo diário",
+    "channelDailyDigestHint": "Ontem, amanhã e rascunhos às 9:00."
   },
   "notices": {
     "title": "Notificações do banco",
@@ -1200,5 +1204,9 @@
     "things": "Outros",
     "phone": "No telefone",
     "rescan": "Procurar no telefone de novo"
+  },
+  "digest": {
+    "yesterday": "Ontem",
+    "tomorrow": "Amanhã"
   }
 }

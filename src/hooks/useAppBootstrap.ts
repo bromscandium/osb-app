@@ -26,6 +26,7 @@ import { useWidgetAccent } from './useWidgetAccent';
 import { errorName, logger } from '@/lib/log';
 import { flushLog } from '@/lib/log/sink';
 import { readsOtherApps } from '@/lib/platform';
+import { useDailyDigestNotice } from '@/features/digest/hooks/useDailyDigestNotice';
 import migrations from '../../drizzle/migrations';
 
 const log = logger('db');
@@ -53,6 +54,8 @@ export const useAppBootstrap = (): AppBootstrap => {
 
   const appearanceReady = useAppearanceStore((state) => state.hydrated);
   const formattingReady = useFormattingStore((state) => state.hydrated);
+
+  useDailyDigestNotice(success && formattingReady);
   const navigationReady = useNavigationStore((state) => state.hydrated);
 
   const hydrated = appearanceReady && formattingReady && navigationReady;

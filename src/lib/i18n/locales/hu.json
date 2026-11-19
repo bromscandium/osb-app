@@ -183,7 +183,8 @@
     "receiptPick": "Fotó kiválasztása",
     "itemsTotal": "Tételek összesen",
     "fee": "Díj",
-    "scanReceipts": "Fotók beolvasása blokkként"
+    "scanReceipts": "Fotók beolvasása blokkként",
+    "assistantDigest": "Napi összefoglaló a csevegésben"
   },
   "accounts": {
     "title": "Számlák",
@@ -1149,7 +1150,10 @@
     "channelSync": "Szinkronizálás",
     "channelSyncHint": "Amit a bank magától írt a könyvbe.",
     "confirmations": "Visszajelzések mutatása az appban",
-    "general": "Általános"
+    "general": "Általános",
+    "dailyDigest": "Napi összefoglaló",
+    "channelDailyDigest": "Napi összefoglaló",
+    "channelDailyDigestHint": "Tegnap, holnap és piszkozatok 9:00-kor."
   },
   "notices": {
     "title": "Banki értesítések",
@@ -1186,5 +1190,9 @@
     "things": "Egyéb",
     "phone": "A telefonon",
     "rescan": "Telefon újraolvasása"
+  },
+  "digest": {
+    "yesterday": "Tegnap",
+    "tomorrow": "Holnap"
   }
 }

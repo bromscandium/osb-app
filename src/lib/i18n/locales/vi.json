@@ -181,7 +181,8 @@
     "receiptPick": "Chọn ảnh",
     "itemsTotal": "Tổng các mục",
     "fee": "Phí",
-    "scanReceipts": "Đọc ảnh như hóa đơn"
+    "scanReceipts": "Đọc ảnh như hóa đơn",
+    "assistantDigest": "Tóm tắt hằng ngày trong trò chuyện"
   },
   "accounts": {
     "title": "Tài khoản",
@@ -1135,7 +1136,10 @@
     "channelSync": "Đồng bộ",
     "channelSyncHint": "Những gì ngân hàng tự ghi vào sổ.",
     "confirmations": "Hiện xác nhận trong ứng dụng",
-    "general": "Chung"
+    "general": "Chung",
+    "dailyDigest": "Tóm tắt hằng ngày",
+    "channelDailyDigest": "Tóm tắt hằng ngày",
+    "channelDailyDigestHint": "Hôm qua, ngày mai và bản nháp lúc 9:00."
   },
   "notices": {
     "title": "Thông báo ngân hàng",
@@ -1172,5 +1176,9 @@
     "things": "Khác",
     "phone": "Trên điện thoại",
     "rescan": "Quét lại điện thoại"
+  },
+  "digest": {
+    "yesterday": "Hôm qua",
+    "tomorrow": "Ngày mai"
   }
 }

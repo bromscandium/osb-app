@@ -185,7 +185,8 @@
     "receiptPick": "Scegli una foto",
     "itemsTotal": "Totale voci",
     "fee": "Commissione",
-    "scanReceipts": "Leggi le foto come scontrini"
+    "scanReceipts": "Leggi le foto come scontrini",
+    "assistantDigest": "Riepilogo giornaliero in chat"
   },
   "accounts": {
     "title": "Conti",
@@ -1163,7 +1164,10 @@
     "channelSync": "Sincronizzazione",
     "channelSyncHint": "Ciò che la banca ha scritto nel libro da sola.",
     "confirmations": "Mostrare le conferme nell'app",
-    "general": "Generali"
+    "general": "Generali",
+    "dailyDigest": "Riepilogo giornaliero",
+    "channelDailyDigest": "Riepilogo giornaliero",
+    "channelDailyDigestHint": "Ieri, domani e bozze alle 9:00."
   },
   "notices": {
     "title": "Notifiche bancarie",
@@ -1200,5 +1204,9 @@
     "things": "Altro",
     "phone": "Sul telefono",
     "rescan": "Analizza di nuovo il telefono"
+  },
+  "digest": {
+    "yesterday": "Ieri",
+    "tomorrow": "Domani"
   }
 }

@@ -183,7 +183,8 @@
     "receiptPick": "ფოტოს არჩევა",
     "itemsTotal": "ერთეულების ჯამი",
     "fee": "საკომისიო",
-    "scanReceipts": "ფოტოების წაკითხვა ჩეკებად"
+    "scanReceipts": "ფოტოების წაკითხვა ჩეკებად",
+    "assistantDigest": "დღიური დაიჯესტი ჩატში"
   },
   "accounts": {
     "title": "ანგარიშები",
@@ -1149,7 +1150,10 @@
     "channelSync": "სინქრონიზაცია",
     "channelSyncHint": "რაც ბანკმა თავად ჩაწერა წიგნში.",
     "confirmations": "დადასტურებების ჩვენება აპლიკაციაში",
-    "general": "ზოგადი"
+    "general": "ზოგადი",
+    "dailyDigest": "დღიური დაიჯესტი",
+    "channelDailyDigest": "დღიური დაიჯესტი",
+    "channelDailyDigestHint": "გუშინ, ხვალ და მონახაზები 9:00-ზე."
   },
   "notices": {
     "title": "ბანკის შეტყობინებები",
@@ -1186,5 +1190,9 @@
     "things": "სხვა",
     "phone": "ტელეფონზე",
     "rescan": "ტელეფონის ხელახლა სკანირება"
+  },
+  "digest": {
+    "yesterday": "გუშინ",
+    "tomorrow": "ხვალ"
   }
 }

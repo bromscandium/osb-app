@@ -1,12 +1,18 @@
 import { useMemo, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image } from 'expo-image';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import type { PhoneApp } from '@modules/osb-notices';
 
+import { Press } from '@/components/ui/Press';
 import { TabStrip } from '@/components/choice/TabStrip';
 import { IconButton } from '@/components/ui/IconButton';
-import { isPhoneIcon, phoneIconUri, phoneIconValue } from '@/lib/phone-icons';
+import {
+  isPhoneIcon,
+  phoneIconReady,
+  phoneIconUri,
+  phoneIconValue,
+} from '@/lib/phone-icons';
 import { usePhoneApps } from '@/hooks/usePhoneApps';
 
 import { Icon } from '@/components/icons/Icon';
@@ -160,7 +166,7 @@ const IconPreview = ({
   label: string;
 }) => (
   <>
-    {isPhoneIcon(value) ? (
+    {phoneIconReady(value) ? (
       <Image
         source={{ uri: phoneIconUri(value ?? '') }}
         style={[PREVIEW, { borderWidth: 2, borderColor: color }]}
@@ -212,7 +218,7 @@ const PhoneGrid = ({
       const active = picked === value;
 
       return (
-        <Pressable
+        <Press
           accessibilityRole="button"
           accessibilityLabel={item.label}
           accessibilityState={{ selected: active }}
@@ -228,7 +234,7 @@ const PhoneGrid = ({
             style={{ width: cell * 0.6, height: cell * 0.6, borderRadius: 8 }}
             accessibilityIgnoresInvertColors
           />
-        </Pressable>
+        </Press>
       );
     }}
   />
@@ -301,7 +307,7 @@ export const IconField = ({
     <View className="gap-1">
       <FieldLabel label={label} quiet={quiet} />
 
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={() => {
@@ -317,7 +323,7 @@ export const IconField = ({
           color={color}
           label={label}
         />
-      </Pressable>
+      </Press>
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
@@ -380,7 +386,7 @@ export const IconField = ({
                 const active = item === value;
 
                 return (
-                  <Pressable
+                  <Press
                     accessibilityRole="button"
                     accessibilityLabel={readableIconName(item)}
                     accessibilityState={{ selected: active }}
@@ -395,7 +401,7 @@ export const IconField = ({
                     )}
                   >
                     <Icon name={item} size={26} color={color} />
-                  </Pressable>
+                  </Press>
                 );
               }}
             />

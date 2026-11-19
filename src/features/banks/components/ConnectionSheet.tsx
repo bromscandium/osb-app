@@ -3,19 +3,23 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { SecretField } from '@/components/fields/SecretField';
+import { Confirm } from '@/components/overlays/Confirm';
 import { Overlay } from '@/components/overlays/Overlay';
 import { useToast } from '@/components/overlays/Toast';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import {
+  forgetCredentials,
   readCredentials,
   writeCredentials,
 } from '@/features/banks/domain/credentials';
+import { forgetReported } from '@/features/banks/domain/reported';
 import { FAILURE_LABELS, listAccounts } from '@/features/banks/domain/sync';
 import { syncBackgroundTask } from '@/features/background/register';
 import {
   connectionForInstitution,
   createConnection,
+  deleteConnection,
 } from '@/lib/db/repositories/connections';
 import { useTransactionPrefs } from '@/store/transaction-prefs';
 import { providerById } from '@/lib/providers/registry';
@@ -42,6 +46,7 @@ export const ConnectionSheet = ({
   const toast = useToast();
   const [typed, setTyped] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const [removing, setRemoving] = useState(false);
 
   const fields = providerById(providerId)?.fields ?? [];
 
@@ -63,6 +68,9 @@ export const ConnectionSheet = ({
   };
 
   const save = async () => {
+    if (busy) return;
+    setBusy(true);
+
     const id =
       connectionId ??
       (await connectionForInstitution(institutionId)) ??
@@ -74,6 +82,18 @@ export const ConnectionSheet = ({
       }));
 
     await writeCredentials(id, typed);
+    await syncBackgroundTask();
+    setBusy(false);
+    onClose();
+  };
+
+  const disconnect = async () => {
+    setRemoving(false);
+    if (!connectionId) return;
+
+    await forgetCredentials(connectionId);
+    await forgetReported(connectionId);
+    await deleteConnection(connectionId);
     await syncBackgroundTask();
     onClose();
   };
@@ -116,10 +136,29 @@ export const ConnectionSheet = ({
             />
           </View>
           <View className="flex-1">
-            <Button label={t('common.save')} onPress={() => void save()} />
+            <Button
+              label={t('common.save')}
+              disabled={busy}
+              onPress={() => void save()}
+            />
           </View>
         </View>
+
+        {connectionId ? (
+          <Button
+            variant="outline"
+            label={t('connections.disconnect')}
+            onPress={() => setRemoving(true)}
+          />
+        ) : null}
       </View>
+
+      <Confirm
+        visible={removing}
+        destructive
+        onCancel={() => setRemoving(false)}
+        onConfirm={disconnect}
+      />
     </Overlay>
   );
 };

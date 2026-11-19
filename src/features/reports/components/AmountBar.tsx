@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
 import { Text } from '@/components/ui/Text';
@@ -33,7 +34,7 @@ export const AmountBar = ({
   const theme = useTheme();
 
   return (
-    <Pressable
+    <Press
       accessibilityRole={onPress ? 'button' : undefined}
       disabled={!onPress}
       onPress={onPress}
@@ -68,6 +69,6 @@ export const AmountBar = ({
           style={{ width: `${Math.max(2, Math.min(100, share * 100))}%` }}
         />
       </View>
-    </Pressable>
+    </Press>
   );
 };

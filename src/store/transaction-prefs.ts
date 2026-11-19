@@ -20,6 +20,7 @@ const KEYS = {
   assistantButton: 'transactions.assistantButton',
   assistantVoiceFirst: 'transactions.assistantVoiceFirst',
   assistantAutoSave: 'transactions.assistantAutoSave',
+  assistantDigest: 'transactions.assistantDigest',
   bankDraftFirst: DRAFT_FIRST_KEY,
   scanReceipts: 'transactions.scanReceipts',
 } as const;
@@ -39,6 +40,7 @@ const DEFAULTS: Record<TransactionPref, boolean> = {
   assistantButton: true,
   assistantVoiceFirst: false,
   assistantAutoSave: false,
+  assistantDigest: true,
   bankDraftFirst: draftFirst(null),
   scanReceipts: false,
 };

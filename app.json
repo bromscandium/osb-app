@@ -277,7 +277,8 @@
             "./sounds/budget_near.wav",
             "./sounds/budget_over.wav",
             "./sounds/recurring_due.wav",
-            "./sounds/drafts_waiting.wav"
+            "./sounds/drafts_waiting.wav",
+            "./sounds/daily_digest.wav"
           ]
         }
       ],

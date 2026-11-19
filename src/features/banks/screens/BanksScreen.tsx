@@ -47,9 +47,12 @@ const BanksScreen = () => {
 
   const { data: connections, ready } = useLiveQuery(connectionListQuery());
   const rows = connections ?? [];
-  const { done, markLinks, markNotices, markCard } = useReadiness(
-    rows.map((connection) => connection.id),
-  );
+  const drawn = apiInstitutions.flatMap((institution) => {
+    const first = rows.find((row) => row.institutionId === institution.id);
+
+    return first ? [first.id] : [];
+  });
+  const { done, markLinks, markNotices, markCard } = useReadiness(drawn);
   const loaded = ready && done;
 
   const noticesPage = (

@@ -80,7 +80,9 @@ export const gemini: AiVendor = {
                   functionDeclarations: request.tools.map((tool) => ({
                     name: tool.name,
                     description: tool.purpose,
-                    parameters: tool.parameters,
+                    ...(Object.keys(tool.parameters.properties).length > 0
+                      ? { parameters: tool.parameters }
+                      : {}),
                   })),
                 },
               ],

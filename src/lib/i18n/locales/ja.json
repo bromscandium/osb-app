@@ -181,7 +181,8 @@
     "receiptPick": "写真を選ぶ",
     "itemsTotal": "品目の合計",
     "fee": "手数料",
-    "scanReceipts": "写真をレシートとして読み取る"
+    "scanReceipts": "写真をレシートとして読み取る",
+    "assistantDigest": "チャットにデイリーダイジェスト"
   },
   "accounts": {
     "title": "口座",
@@ -1135,7 +1136,10 @@
     "channelSync": "同期",
     "channelSyncHint": "銀行が自分で帳簿に書いたもの。",
     "confirmations": "アプリ内の確認を表示",
-    "general": "一般"
+    "general": "一般",
+    "dailyDigest": "デイリーダイジェスト",
+    "channelDailyDigest": "デイリーダイジェスト",
+    "channelDailyDigestHint": "昨日・明日・下書きを9:00に。"
   },
   "notices": {
     "title": "銀行の通知",
@@ -1172,5 +1176,9 @@
     "things": "その他",
     "phone": "端末内",
     "rescan": "端末を再スキャン"
+  },
+  "digest": {
+    "yesterday": "昨日",
+    "tomorrow": "明日"
   }
 }

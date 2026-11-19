@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { useSquare } from '@/hooks/useSquare';
 
+import { Press } from '@/components/ui/Press';
 import { MonthGrid } from '@/features/calendar/components/MonthGrid';
 import { MonthPicker } from '@/features/calendar/components/MonthPicker';
 import { Overlay } from '@/components/overlays/Overlay';
@@ -48,7 +49,7 @@ export const CalendarField = ({
     <View className="gap-1">
       <FieldLabel label={label} quiet={quiet} />
 
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={() => {
@@ -63,7 +64,7 @@ export const CalendarField = ({
             dateStyle: short ? 'medium' : 'full',
           }).format(selected)}
         </Text>
-      </Pressable>
+      </Press>
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <MonthPicker month={month} locale={locale} onMonthChange={setMonth} />
