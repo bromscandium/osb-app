@@ -36,11 +36,13 @@ export const phoneIconUri = (value: string): string =>
 const bytesOf = (base64: string): Uint8Array =>
   Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
 
-const keep = async (app: PhoneApp): Promise<boolean> => {
+const keep = async (app: PhoneApp, redraw: boolean): Promise<boolean> => {
+  const file = fileFor(app.packageName);
+  if (file.exists && !redraw) return true;
+
   const picture = await appIcon(app.packageName);
   if (!picture) return false;
 
-  const file = fileFor(app.packageName);
   if (file.exists) file.delete();
   file.create();
   await file.write(bytesOf(picture));
@@ -61,12 +63,12 @@ export const storedPhoneIcons = async (): Promise<PhoneApp[]> => {
   }
 };
 
-export const scanPhoneIcons = async (): Promise<PhoneApp[]> => {
+export const scanPhoneIcons = async (redraw = false): Promise<PhoneApp[]> => {
   const apps = await launchableApps();
   const kept: PhoneApp[] = [];
 
   for (const app of apps) {
-    if (await keep(app).catch(() => false)) kept.push(app);
+    if (await keep(app, redraw).catch(() => false)) kept.push(app);
   }
 
   await writeSetting(LIST, JSON.stringify(kept));
