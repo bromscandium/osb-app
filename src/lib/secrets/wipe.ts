@@ -1,7 +1,6 @@
 import { OWN_SOURCE_SLOTS } from '@/features/rates/domain/rate-source';
 import { KEY_SLOTS } from '@/features/settings/domain/api-keys';
 import { aiVendors } from '@/lib/ai/registry';
-import { connectionListQuery } from '@/lib/db/repositories/connections';
 import { dropSecret } from './store';
 
 const LEGACY_VAULT = [
@@ -14,6 +13,8 @@ const LEGACY_VAULT = [
 
 const bankSlots = async (): Promise<string[]> => {
   try {
+    const { connectionListQuery } =
+      await import('@/lib/db/repositories/connections');
     const rows = await connectionListQuery();
 
     return rows.flatMap((row) => [
