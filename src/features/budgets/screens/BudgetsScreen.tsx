@@ -60,8 +60,10 @@ const BudgetsScreen = () => {
   const [query, setQuery] = useState('');
 
   const table = useRatesStore((state) => state.table);
-  const { data: budgets } = useLiveQuery(budgetListQuery());
-  const { data: transactions } = useLiveQuery(spendingRowsQuery());
+  const { data: budgets, ready: budgetsReady } =
+    useLiveQuery(budgetListQuery());
+  const { data: transactions, ready: spendingReady } =
+    useLiveQuery(spendingRowsQuery());
 
   const rows = useMemo(() => {
     const list = budgets ?? [];
@@ -91,7 +93,7 @@ const BudgetsScreen = () => {
   const [filter, setFilter] = useState(emptyBudgetFilter);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  useBudgetAlerts(rows);
+  useBudgetAlerts(rows, budgetsReady && spendingReady);
 
   const shown = useMemo(() => {
     const needle = query.trim().toLowerCase();
