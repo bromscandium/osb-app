@@ -29,6 +29,11 @@ void mock.module('@/lib/db/client', () => ({
 
 mockSettingsMirror();
 
+void mock.module('@modules/osb-notices', () => ({
+  appIcon: () => Promise.resolve(null),
+  launchableApps: () => Promise.resolve([]),
+}));
+
 void mock.module('expo-file-system', fakeFileSystem);
 void mock.module('expo-image-picker', () => ({}));
 
