@@ -287,7 +287,13 @@
       "expo-image",
       "expo-mail-composer",
       "expo-status-bar",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "OSB uses Face ID to unlock your ledger."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
