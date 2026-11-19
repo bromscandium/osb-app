@@ -1,7 +1,7 @@
 import { posted, budgetChange, recategorised } from './propose-ledger';
 import { editedCategory, editedTag, renamedAccount } from './propose-labels';
 import { editedSchedule, newSchedule } from './propose-recurring';
-import { split } from './propose-split';
+import { noted, split } from './propose-split';
 import { transferred } from './propose-transfer';
 import type { Builder, Proposal, ProposalState } from './proposal-kit';
 import type { Ledger, ToolSettings } from './tool-answers';
@@ -25,6 +25,7 @@ const BUILDERS: Partial<Record<ToolName, Builder>> = {
   editTag: editedTag,
   addTransfer: transferred,
   splitItems: split,
+  addNote: noted,
 };
 
 export const proposes = (tool: ToolName): boolean => tool in BUILDERS;

@@ -22,6 +22,7 @@ export const toolNames = [
   'editTag',
   'addTransfer',
   'splitItems',
+  'addNote',
 ] as const;
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
@@ -323,6 +324,19 @@ export const TOOLS: readonly ToolSpec[] = [
         },
       },
       ['text', 'parts'],
+    ),
+  },
+  {
+    name: 'addNote',
+    purpose:
+      'Write a note on the newest transaction matching a word. The person confirms it on a card.',
+    params: '{"text": "rozetka", "note": "a present for mum"}',
+    parameters: shape(
+      {
+        text: { type: 'string', description: 'A word from the transaction.' },
+        note: { type: 'string' },
+      },
+      ['text', 'note'],
     ),
   },
 ];

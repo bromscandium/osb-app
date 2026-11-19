@@ -751,6 +751,12 @@ export const setTransactionStatus = async (
     );
 };
 
+export const setTransactionNote = (
+  id: string,
+  note: string,
+): Promise<unknown> =>
+  db.update(transactions).set({ note }).where(eq(transactions.id, id));
+
 export const recategorise = async (
   ids: readonly string[],
   categoryId: string,

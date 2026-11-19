@@ -1,7 +1,7 @@
 import type { CategoryRow } from '@/features/calendar/domain/by-category';
 import { fromMicros, microsFromRaw } from '@/lib/money';
 
-import { money, type Builder } from './proposal-kit';
+import { argText, changed, money, type Builder } from './proposal-kit';
 import { haystack } from './tool-answers';
 import type { ToolCall } from './tools';
 
@@ -63,5 +63,19 @@ export const split: Builder = (call, ledger) => {
       after: `${part.category} · ${money(part.amount, target.currency)}`,
       tone,
     })),
+  };
+};
+
+export const noted: Builder = (call, ledger) => {
+  const target = splitTarget(call, ledger.rows);
+  const note = argText(call, 'note');
+  if (!target || !note) return null;
+
+  const total = Math.abs(fromMicros(microsFromRaw(target.amount)));
+
+  return {
+    title: `${target.itemsLine ?? target.categoryName ?? ''} · ${money(total, target.currency)}`,
+    targets: [target.id],
+    changes: changed('transactions.note', target.note, note),
   };
 };

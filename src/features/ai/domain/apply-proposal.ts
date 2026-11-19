@@ -1,7 +1,9 @@
 import {
   recategorise,
+  setTransactionNote,
   setTransactionStatus,
 } from '@/lib/db/repositories/transactions';
+import { argText } from './proposal-kit';
 
 import { applyBudget } from './apply-budget';
 import { applySplit } from './apply-split';
@@ -54,7 +56,18 @@ const applyPosting: Applier = async ({ targets }) => {
   return true;
 };
 
+const applyNote: Applier = async ({ call, targets }) => {
+  const id = targets?.[0];
+  const note = argText(call, 'note');
+  if (!id || !note) return false;
+
+  await setTransactionNote(id, note);
+
+  return true;
+};
+
 const APPLIERS: Partial<Record<Proposal['tool'], Applier>> = {
+  addNote: applyNote,
   postDrafts: applyPosting,
   editAccount: applyAccountName,
   editCategory: applyCategoryEdit,

@@ -212,6 +212,20 @@ describe('proposals', () => {
     ).toBeNull();
   });
 
+  it('a note lands on the newest matching transaction', () => {
+    const made = proposalFor(
+      call({ tool: 'addNote', text: 'rozetka', args: { note: 'for mum' } }),
+      ledger({ rows: [row({ id: 'n', itemsLine: 'Rozetka' })] }),
+      settings,
+      'p',
+    );
+
+    expect(made?.targets).toEqual(['n']);
+    expect(made?.changes).toEqual([
+      { label: 'transactions.note', before: null, after: 'for mum' },
+    ]);
+  });
+
   it('categorise targets every matching transaction', () => {
     const made = proposalFor(
       call({ tool: 'categorise', text: 'silpo', category: 'Food' }),
