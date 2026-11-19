@@ -61,8 +61,8 @@ export const ProposalCard = ({
         <Text variant="subheading">{proposal.title}</Text>
       ) : null}
 
-      {proposal.changes.map((change) => (
-        <ChangeRow key={change.label} change={change} />
+      {proposal.changes.map((change, index) => (
+        <ChangeRow key={`${change.label}-${index}`} change={change} />
       ))}
 
       {proposal.state === 'open' ? (

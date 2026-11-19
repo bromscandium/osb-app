@@ -169,6 +169,49 @@ describe('proposals', () => {
     ).toBeNull();
   });
 
+  it('a split shows each part and must add up to the whole', () => {
+    const rows = [row({ id: 's', itemsLine: 'Silpo', amount: toMicros(-612) })];
+    const made = proposalFor(
+      call({
+        tool: 'splitItems',
+        text: 'silpo',
+        args: {
+          parts: [
+            { category: 'Food', amount: 400 },
+            { category: 'Home', amount: 212 },
+          ],
+        },
+      }),
+      ledger({ rows }),
+      settings,
+      'p',
+    );
+
+    expect(made?.targets).toEqual(['s']);
+    expect(made?.changes.map((change) => change.after)).toEqual([
+      'Food · 400.00 EUR',
+      'Home · 212.00 EUR',
+    ]);
+
+    expect(
+      proposalFor(
+        call({
+          tool: 'splitItems',
+          text: 'silpo',
+          args: {
+            parts: [
+              { category: 'Food', amount: 400 },
+              { category: 'Home', amount: 100 },
+            ],
+          },
+        }),
+        ledger({ rows }),
+        settings,
+        'p',
+      ),
+    ).toBeNull();
+  });
+
   it('categorise targets every matching transaction', () => {
     const made = proposalFor(
       call({ tool: 'categorise', text: 'silpo', category: 'Food' }),

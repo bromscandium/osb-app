@@ -21,6 +21,7 @@ export const toolNames = [
   'editCategory',
   'editTag',
   'addTransfer',
+  'splitItems',
 ] as const;
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
@@ -298,6 +299,30 @@ export const TOOLS: readonly ToolSpec[] = [
         feeCurrency: { type: 'string' },
       },
       ['from', 'to', 'amount'],
+    ),
+  },
+  {
+    name: 'splitItems',
+    purpose:
+      'Split the newest transaction matching a word into parts by category. The parts must add up to its amount. The person confirms it on a card.',
+    params:
+      '{"text": "silpo", "parts": [{"category": "Food", "amount": 400}, {"category": "Home", "amount": 212}]}',
+    parameters: shape(
+      {
+        text: { type: 'string', description: 'A word from the transaction.' },
+        parts: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              category: { type: 'string' },
+              amount: { type: 'number' },
+            },
+            required: ['category', 'amount'],
+          },
+        },
+      },
+      ['text', 'parts'],
     ),
   },
 ];
