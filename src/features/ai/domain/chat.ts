@@ -63,7 +63,7 @@ export type ChatMessage =
   SaidMessage | AnsweredMessage | TroubleMessage | PermissionMessage;
 
 export const draftSummary = (draft: EntryReply): string =>
-  `${draft.type === 'income' ? '+' : draft.type === 'transfer' ? '→' : '−'}${draft.amount} ${draft.currency}`;
+  `${Math.abs(draft.amount)} ${draft.currency}`;
 
 export const AUTO_RULE = [
   'The person may be telling you about money they spent or received, or',
