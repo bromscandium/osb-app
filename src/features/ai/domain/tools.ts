@@ -23,6 +23,7 @@ export const toolNames = [
   'addTransfer',
   'splitItems',
   'addNote',
+  'editTransaction',
 ] as const;
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
@@ -337,6 +338,22 @@ export const TOOLS: readonly ToolSpec[] = [
         note: { type: 'string' },
       },
       ['text', 'note'],
+    ),
+  },
+  {
+    name: 'editTransaction',
+    purpose:
+      'Change the amount, account, category or day of the newest transaction matching a word. Pass only what changes. The person confirms it on a card.',
+    params: '{"text": "atb", "amount": 260, "account": "Cash"}',
+    parameters: shape(
+      {
+        text: { type: 'string', description: 'A word from the transaction.' },
+        amount: { type: 'number' },
+        account: ACCOUNT,
+        category: { type: 'string' },
+        date: DAY,
+      },
+      ['text'],
     ),
   },
 ];

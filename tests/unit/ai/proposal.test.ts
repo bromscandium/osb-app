@@ -226,6 +226,29 @@ describe('proposals', () => {
     ]);
   });
 
+  it('an edit shows only the fields that change', () => {
+    const made = proposalFor(
+      call({
+        tool: 'editTransaction',
+        text: 'atb',
+        args: { amount: 26, account: 'Mono' },
+      }),
+      ledger({ rows: [row({ id: 'e', itemsLine: 'ATB' })] }),
+      settings,
+      'p',
+    );
+
+    expect(made?.changes).toEqual([
+      {
+        label: 'transactions.amount',
+        before: '10.00 EUR',
+        after: '26.00 EUR',
+        tone: 'expense',
+      },
+      { label: 'transactions.account', before: 'Cash', after: 'Mono' },
+    ]);
+  });
+
   it('categorise targets every matching transaction', () => {
     const made = proposalFor(
       call({ tool: 'categorise', text: 'silpo', category: 'Food' }),

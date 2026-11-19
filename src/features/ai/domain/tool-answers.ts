@@ -455,6 +455,7 @@ const SPEAKERS: Record<ToolCall['tool'], Speaker> = {
   addTransfer: onCard,
   splitItems: onCard,
   addNote: onCard,
+  editTransaction: onCard,
 };
 
 const spoken = (
