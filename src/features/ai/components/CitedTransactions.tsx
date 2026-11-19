@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Overlay } from '@/components/overlays/Overlay';
 import { SheetScrollView } from '@/components/overlays/SheetScroll';
 import { OverlayBody } from '@/components/overlays/OverlayBody';
@@ -33,7 +34,7 @@ export const CitedTransactions = ({ faces, locale, onOpen }: Props) => {
   const rest = faces.length - shown.length;
 
   const one = (face: CitedFace) => (
-    <Pressable
+    <Press
       key={face.id}
       accessibilityRole="button"
       onPress={() => onOpen(face.id)}
@@ -42,7 +43,7 @@ export const CitedTransactions = ({ faces, locale, onOpen }: Props) => {
       <Card>
         <TransactionCard face={face} locale={locale} />
       </Card>
-    </Pressable>
+    </Press>
   );
 
   return (
@@ -50,7 +51,7 @@ export const CitedTransactions = ({ faces, locale, onOpen }: Props) => {
       {shown.map(one)}
 
       {rest > 0 ? (
-        <Pressable
+        <Press
           accessibilityRole="button"
           onPress={() => setShowingAll(true)}
           className="py-2 active:opacity-70"
@@ -58,7 +59,7 @@ export const CitedTransactions = ({ faces, locale, onOpen }: Props) => {
           <Text variant="label" tone="primary">
             {t('ai.showAllCited', { count: faces.length })}
           </Text>
-        </Pressable>
+        </Press>
       ) : null}
 
       <Overlay visible={showingAll} onClose={() => setShowingAll(false)}>
@@ -68,7 +69,7 @@ export const CitedTransactions = ({ faces, locale, onOpen }: Props) => {
           <SheetScrollView>
             <View className="gap-2">
               {faces.map((face) => (
-                <Pressable
+                <Press
                   key={face.id}
                   accessibilityRole="button"
                   onPress={() => onOpen(face.id)}
@@ -77,7 +78,7 @@ export const CitedTransactions = ({ faces, locale, onOpen }: Props) => {
                   <Card>
                     <TransactionCard face={face} locale={locale} />
                   </Card>
-                </Pressable>
+                </Press>
               ))}
             </View>
           </SheetScrollView>

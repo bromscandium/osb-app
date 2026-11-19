@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import { chatModes, MODE_ICONS, MODE_LABELS } from '@/features/ai/domain/chat';
@@ -19,7 +20,7 @@ export const ChatModeButton = ({ ready }: { ready: boolean }) => {
   const scale = useUiScale();
 
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityLabel={t(MODE_LABELS[mode])}
       disabled={!ready}
@@ -41,7 +42,7 @@ export const ChatModeButton = ({ ready }: { ready: boolean }) => {
         size={16}
         color={theme.mutedForeground}
       />
-    </Pressable>
+    </Press>
   );
 };
 
@@ -55,7 +56,7 @@ export const ChatModeMenu = () => {
   return (
     <View className="overflow-hidden rounded-lg border border-border bg-card">
       {chatModes.map((value) => (
-        <Pressable
+        <Press
           key={value}
           accessibilityRole="button"
           accessibilityState={{ selected: value === mode }}
@@ -70,7 +71,7 @@ export const ChatModeMenu = () => {
           <Text variant="label" tone={value === mode ? 'primary' : undefined}>
             {t(MODE_LABELS[value])}
           </Text>
-        </Pressable>
+        </Press>
       ))}
     </View>
   );

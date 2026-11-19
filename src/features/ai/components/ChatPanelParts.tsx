@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Animated, Pressable, View } from 'react-native';
+import { Animated, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Loader } from '@/components/feedback/Loader';
 import { Icon } from '@/components/icons/Icon';
 import { FadeIn } from '@/components/motion/FadeIn';
@@ -67,10 +68,12 @@ export const ModeMenu = ({ fade, picking, onClose }: ModeMenuProps) => {
         className="absolute inset-0"
         style={{ zIndex: 10, opacity: fade }}
       >
-        <Pressable
+        <Press
           accessibilityRole="button"
           accessibilityLabel={t('common.close')}
           onPress={onClose}
+          scale={1}
+          dim={1}
           className="flex-1"
         />
       </Animated.View>
@@ -116,7 +119,7 @@ const SendButton = ({ ready, busy, empty, onSend }: SendButtonProps) => {
   const square = useSquare();
 
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityLabel={t('ai.send')}
       disabled={!ready || busy || empty}
@@ -137,7 +140,7 @@ const SendButton = ({ ready, busy, empty, onSend }: SendButtonProps) => {
           color={!ready || empty ? theme.mutedForeground : theme.background}
         />
       )}
-    </Pressable>
+    </Press>
   );
 };
 

@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { asIconName } from '@/components/icons/names';
 import { Icon } from '@/components/icons/Icon';
 import { EntityBadge } from '@/components/rows/EntityBadge';
@@ -109,7 +110,7 @@ export const OptionList = <T extends string>({
           ) : null}
 
           {group.data.map((option, at) => (
-            <Pressable
+            <Press
               key={option.value}
               accessibilityRole="button"
               accessibilityState={{ selected: option.value === selected }}
@@ -124,7 +125,7 @@ export const OptionList = <T extends string>({
               <OptionLabel option={option} />
 
               <Choice checked={option.value === selected} />
-            </Pressable>
+            </Press>
           ))}
         </View>
       ))}

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Stack } from '@/components/layout/Stack';
 
 import { EntityBadge } from '@/components/rows/EntityBadge';
@@ -69,7 +70,7 @@ export const ChipGroup = <T extends string>({
           const active = selected.includes(option.value);
 
           return (
-            <Pressable
+            <Press
               key={option.value}
               accessibilityRole="button"
               accessibilityState={{ selected: active }}
@@ -102,12 +103,12 @@ export const ChipGroup = <T extends string>({
               >
                 {option.label}
               </Text>
-            </Pressable>
+            </Press>
           );
         })}
 
         {options.length > shown.length ? (
-          <Pressable
+          <Press
             accessibilityRole="button"
             onPress={() => {
               logTap({ kind: 'chip', label: t('common.showAll') });
@@ -118,7 +119,7 @@ export const ChipGroup = <T extends string>({
             <Text variant="label" tone="primary">
               {t('common.showAll')}
             </Text>
-          </Pressable>
+          </Press>
         ) : null}
       </View>
     </Stack>

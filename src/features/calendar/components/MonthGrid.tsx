@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Text } from '@/components/ui/Text';
 import {
   buildMonth,
@@ -65,7 +66,7 @@ const DayCell = ({
   const { isSelected, inRange } = dayState(day, selectedKey, rangeEndKey);
 
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityLabel={day.key}
       accessibilityState={{ selected: isSelected }}
@@ -96,7 +97,7 @@ const DayCell = ({
           />
         ))}
       </View>
-    </Pressable>
+    </Press>
   );
 };
 

@@ -1,6 +1,7 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
@@ -84,7 +85,7 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
   return (
     <View>
       {rows.map((row, index) => (
-        <Pressable
+        <Press
           key={row.id}
           disabled={!onPressRow}
           accessibilityRole={onPressRow ? 'button' : undefined}
@@ -104,7 +105,7 @@ export const DetailList = ({ rows, onPressRow }: Props) => {
           </Text>
 
           <DetailValue row={row} muted={theme.mutedForeground} />
-        </Pressable>
+        </Press>
       ))}
     </View>
   );

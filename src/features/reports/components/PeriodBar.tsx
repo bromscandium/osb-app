@@ -1,5 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import { Text } from '@/components/ui/Text';
 import { SquareButton } from '@/components/ui/SquareButton';
@@ -34,14 +35,14 @@ export const PeriodBar = ({
         onPress={() => onStep(-1)}
       />
 
-      <Pressable
+      <Press
         accessibilityRole="button"
         onPress={onPress}
         className="min-h-10 flex-1 flex-row items-center justify-center gap-2 rounded-full border border-border active:opacity-70"
       >
         <Text variant="label">{label}</Text>
         <Icon name="ChevronDown" color={theme.mutedForeground} size={16} />
-      </Pressable>
+      </Press>
 
       <SquareButton
         icon="ChevronRight"

@@ -15,7 +15,7 @@ export const usePhoneApps = (active: boolean) => {
 
   const rescan = useCallback(() => {
     setBusy(true);
-    void scanPhoneIcons()
+    void scanPhoneIcons(true)
       .then(setList)
       .finally(() => setBusy(false));
   }, []);

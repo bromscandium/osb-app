@@ -5,9 +5,10 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { Animated, Easing, Pressable, View } from 'react-native';
+import { Animated, Easing, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Press } from '@/components/ui/Press';
 import { Icon } from '@/components/icons/Icon';
 import type { IconName } from '@/components/icons/names';
 import { Text } from '@/components/ui/Text';
@@ -123,7 +124,7 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
           }}
           className={cn('items-center', LAYOUT.screenX)}
         >
-          <Pressable
+          <Press
             accessibilityRole="alert"
             accessibilityLabel={toast.message}
             onPress={leave}
@@ -152,7 +153,7 @@ export const ToastProvider = ({ children }: { children: React.ReactNode }) => {
                 {toast.message}
               </Text>
             </View>
-          </Pressable>
+          </Press>
         </Animated.View>
       ) : null}
     </ToastContext.Provider>

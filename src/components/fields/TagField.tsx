@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Overlay } from '@/components/overlays/Overlay';
 import { useTranslation } from 'react-i18next';
 import { SearchInput } from '@/components/choice/SearchInput';
@@ -64,7 +65,7 @@ export const TagField = ({
 
   return (
     <View className="gap-1">
-      <Pressable
+      <Press
         accessibilityRole="button"
         accessibilityLabel={label}
         onPress={() => {
@@ -92,7 +93,7 @@ export const TagField = ({
             </View>
           ))
         )}
-      </Pressable>
+      </Press>
 
       <Overlay visible={open} onClose={() => setOpen(false)}>
         <OverlayTitle>{label}</OverlayTitle>
@@ -106,7 +107,7 @@ export const TagField = ({
               const active = selected.includes(option.id);
 
               return (
-                <Pressable
+                <Press
                   key={option.id}
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
@@ -122,7 +123,7 @@ export const TagField = ({
                   <Text variant="label" style={{ color: paintOf(option) }}>
                     {option.name}
                   </Text>
-                </Pressable>
+                </Press>
               );
             })}
           </View>

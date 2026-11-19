@@ -4,8 +4,9 @@ import { Image } from 'expo-image';
 import { appIcon } from '@modules/osb-notices';
 import { withTries } from '@/lib/async/tries';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { PickerSheet } from '@/components/choice/PickerSheet';
 import { Section } from '@/components/rows/Section';
 import { SelectRow } from '@/components/rows/SelectRow';
@@ -98,14 +99,14 @@ const BankRow = ({
       divided={divided}
       action={
         own ? (
-          <Pressable
+          <Press
             accessibilityRole="button"
             accessibilityLabel={t('common.delete')}
             onPress={onDrop}
             className="h-9 w-9 items-center justify-center rounded-lg active:opacity-70"
           >
             <Icon name="Trash2" size={18} color={theme.destructive} />
-          </Pressable>
+          </Press>
         ) : null
       }
       onPress={onPick}

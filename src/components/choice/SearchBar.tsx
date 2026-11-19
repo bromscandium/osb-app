@@ -1,7 +1,8 @@
 import Search from 'lucide-react-native/icons/search';
 import X from 'lucide-react-native/icons/x';
-import { Animated, Pressable, View } from 'react-native';
+import { Animated, View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Input } from '@/components/ui/Input';
@@ -89,14 +90,14 @@ const ClearButton = ({
   if (!shown) return null;
 
   return (
-    <Pressable
+    <Press
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
       className="active:opacity-70"
     >
       <X color={theme.mutedForeground} size={18} />
-    </Pressable>
+    </Press>
   );
 };
 

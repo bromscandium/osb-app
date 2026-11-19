@@ -1,8 +1,9 @@
 import Eye from 'lucide-react-native/icons/eye';
 import EyeOff from 'lucide-react-native/icons/eye-off';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
+import { Press } from '@/components/ui/Press';
 import { Input } from '@/components/ui/Input';
 import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/lib/theme';
@@ -37,7 +38,7 @@ export const SecretField = ({
           className="pr-12"
         />
 
-        <Pressable
+        <Press
           accessibilityRole="button"
           accessibilityLabel={revealed ? hideLabel : revealLabel}
           onPress={() => setRevealed((current) => !current)}
@@ -49,7 +50,7 @@ export const SecretField = ({
           ) : (
             <Eye color={theme.mutedForeground} size={18} />
           )}
-        </Pressable>
+        </Press>
       </View>
     </View>
   );
