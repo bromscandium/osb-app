@@ -122,7 +122,7 @@ describe('readChoice', () => {
     await setChoice('gemini');
     const choice = await readChoice();
     expect(choice?.vendor.id).toBe('gemini');
-    expect(choice?.model).toBe('gemini-4-hydrogen');
+    expect(choice?.model).toBe('gemini-3.5-flash-lite');
   });
 });
 
