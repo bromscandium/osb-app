@@ -589,7 +589,8 @@
       "newTag": "新标签",
       "tag": "标签",
       "theme": "主题"
-    }
+    },
+    "proposedCard": "检查更改并应用。"
   },
   "security": {
     "appLock": "应用锁",

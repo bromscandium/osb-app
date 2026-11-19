@@ -601,7 +601,8 @@
       "newTag": "Nouveau libellé",
       "tag": "Libellé",
       "theme": "Thème"
-    }
+    },
+    "proposedCard": "Vérifie le changement et applique-le."
   },
   "security": {
     "appLock": "Verrouillage de l’application",

@@ -601,7 +601,8 @@
       "newTag": "Nova etiqueta",
       "tag": "Etiqueta",
       "theme": "Tema"
-    }
+    },
+    "proposedCard": "Verifica a alteração e aplica-a."
   },
   "security": {
     "appLock": "Bloqueio da aplicação",

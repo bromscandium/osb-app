@@ -601,7 +601,8 @@
       "newTag": "Nuova etichetta",
       "tag": "Etichetta",
       "theme": "Tema"
-    }
+    },
+    "proposedCard": "Controlla la modifica e applicala."
   },
   "security": {
     "appLock": "Blocco dell’app",

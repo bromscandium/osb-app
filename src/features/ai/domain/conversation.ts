@@ -7,6 +7,7 @@ export interface Asker {
   ask: (user: string) => Promise<string | null>;
   run: (reply: Reply) => string;
   onStep?: (step: 'thinking' | 'looking') => void;
+  settled?: () => string | null;
 }
 
 export const converse = async (
@@ -26,6 +27,9 @@ export const converse = async (
     if (reply.kind === 'answer') return reply.text;
 
     user = [user, '', `Tool result:`, asker.run(reply)].join('\n');
+
+    const settled = asker.settled?.();
+    if (settled) return settled;
     step = 'looking';
   }
 
@@ -36,6 +40,7 @@ export interface TurnAsker {
   step: (turns: readonly AiTurn[]) => Promise<AiStep | null>;
   run: (reply: Reply) => string;
   onStep?: (step: 'thinking' | 'looking') => void;
+  settled?: () => string | null;
 }
 
 const asReply = (call: AiCall): Reply =>
@@ -64,6 +69,9 @@ export const converseInTurns = async (
         })),
       },
     );
+
+    const settled = asker.settled?.();
+    if (settled) return settled;
   }
 
   return null;

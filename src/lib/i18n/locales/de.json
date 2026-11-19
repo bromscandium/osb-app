@@ -595,7 +595,8 @@
       "newTag": "Neues Schlagwort",
       "tag": "Schlagwort",
       "theme": "Design"
-    }
+    },
+    "proposedCard": "Prüfe die Änderung und übernimm sie."
   },
   "security": {
     "appLock": "App-Sperre",

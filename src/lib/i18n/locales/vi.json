@@ -589,7 +589,8 @@
       "newTag": "Thẻ mới",
       "tag": "Thẻ",
       "theme": "Giao diện"
-    }
+    },
+    "proposedCard": "Kiểm tra thay đổi rồi áp dụng."
   },
   "security": {
     "appLock": "Khoá ứng dụng",

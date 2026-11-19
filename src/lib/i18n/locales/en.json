@@ -595,7 +595,8 @@
       "newTag": "New tag",
       "tag": "Tag",
       "theme": "Theme"
-    }
+    },
+    "proposedCard": "Check the change and apply it."
   },
   "security": {
     "appLock": "App lock",

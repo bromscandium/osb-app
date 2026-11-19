@@ -601,7 +601,8 @@
       "newTag": "Etichetă nouă",
       "tag": "Etichetă",
       "theme": "Temă"
-    }
+    },
+    "proposedCard": "Verifică modificarea și aplic-o."
   },
   "security": {
     "appLock": "Blocarea aplicației",

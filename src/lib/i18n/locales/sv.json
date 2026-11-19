@@ -595,7 +595,8 @@
       "newTag": "Ny etikett",
       "tag": "Etikett",
       "theme": "Tema"
-    }
+    },
+    "proposedCard": "Kontrollera ändringen och verkställ den."
   },
   "security": {
     "appLock": "Applås",

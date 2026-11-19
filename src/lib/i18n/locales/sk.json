@@ -607,7 +607,8 @@
       "newTag": "Nový štítok",
       "tag": "Štítok",
       "theme": "Motív"
-    }
+    },
+    "proposedCard": "Skontroluj zmenu a použi ju."
   },
   "security": {
     "appLock": "Zámok aplikácie",

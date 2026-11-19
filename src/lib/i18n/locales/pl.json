@@ -607,7 +607,8 @@
       "newTag": "Nowy tag",
       "tag": "Znacznik",
       "theme": "Motyw"
-    }
+    },
+    "proposedCard": "Sprawdź zmianę i ją zastosuj."
   },
   "security": {
     "appLock": "Blokada aplikacji",

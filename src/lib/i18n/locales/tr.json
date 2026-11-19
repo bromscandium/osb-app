@@ -595,7 +595,8 @@
       "newTag": "Yeni etiket",
       "tag": "Etiket",
       "theme": "Tema"
-    }
+    },
+    "proposedCard": "Değişikliği kontrol et ve uygula."
   },
   "security": {
     "appLock": "Uygulama kilidi",

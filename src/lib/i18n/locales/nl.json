@@ -595,7 +595,8 @@
       "newTag": "Nieuw label",
       "tag": "Label",
       "theme": "Thema"
-    }
+    },
+    "proposedCard": "Controleer de wijziging en pas haar toe."
   },
   "security": {
     "appLock": "Appvergrendeling",

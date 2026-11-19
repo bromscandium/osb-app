@@ -595,7 +595,8 @@
       "newTag": "Új címke",
       "tag": "Címke",
       "theme": "Téma"
-    }
+    },
+    "proposedCard": "Nézd át a módosítást, és alkalmazd."
   },
   "security": {
     "appLock": "Alkalmazászár",

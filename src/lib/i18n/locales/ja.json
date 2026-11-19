@@ -589,7 +589,8 @@
       "newTag": "新しいタグ",
       "tag": "タグ",
       "theme": "テーマ"
-    }
+    },
+    "proposedCard": "変更を確認して適用してください。"
   },
   "security": {
     "appLock": "アプリのロック",

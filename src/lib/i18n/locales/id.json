@@ -589,7 +589,8 @@
       "newTag": "Label baru",
       "tag": "Label",
       "theme": "Tema"
-    }
+    },
+    "proposedCard": "Periksa perubahannya lalu terapkan."
   },
   "security": {
     "appLock": "Kunci aplikasi",

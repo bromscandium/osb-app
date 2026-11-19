@@ -536,11 +536,14 @@ export const ChatPanel = () => {
       return answer.text;
     };
 
+    const settled = () => (proposals.length > 0 ? t('ai.proposedCard') : null);
+
     const spoken =
       native && talk
         ? await converseInTurns(userFor(prompt), {
             onStep: setStep,
             run,
+            settled,
             step: (turns) =>
               steady((model) =>
                 talk(state.key, model, {
@@ -554,6 +557,7 @@ export const ChatPanel = () => {
         : await converse(userFor(prompt), {
             onStep: setStep,
             run,
+            settled,
             ask: (user) =>
               steady((model) =>
                 vendor.ask(state.key, model, {
