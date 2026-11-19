@@ -3,7 +3,7 @@ name: ios-ipa
 on:
   workflow_dispatch:
   push:
-    branches: [feature/ios-port]
+    branches: [develop, feature/ios-port]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
