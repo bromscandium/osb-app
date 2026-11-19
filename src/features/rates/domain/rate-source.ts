@@ -61,7 +61,8 @@ export const ratesFor = (
   const target = base.toUpperCase();
   const pivot = map[target];
 
-  if (!from || from === target || pivot === undefined) return map;
+  if (!from || from === target) return map;
+  if (pivot === undefined) return null;
 
   return Object.fromEntries(
     Object.entries(map).map(([code, rate]) => [code, rate / pivot]),
