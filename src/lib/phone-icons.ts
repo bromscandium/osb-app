@@ -1,11 +1,12 @@
 import { appIcon, launchableApps, type PhoneApp } from '@modules/osb-notices';
 import { Directory, File, Paths } from 'expo-file-system';
 
+import { PHONE_ICON_PREFIX } from '@/lib/db/repositories/phone-icon-use';
 import { readSetting, writeSetting } from '@/lib/db/repositories/settings';
 
 const FOLDER = 'phone-icons';
 const LIST = 'phoneIcons.list';
-const PREFIX = 'app:';
+const PREFIX = PHONE_ICON_PREFIX;
 
 export const isPhoneIcon = (value: string | null | undefined): boolean =>
   typeof value === 'string' && value.startsWith(PREFIX);
