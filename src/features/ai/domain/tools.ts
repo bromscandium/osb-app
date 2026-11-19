@@ -381,6 +381,25 @@ export const TOOLS: readonly ToolSpec[] = [
   },
 ];
 
+const CHANGES: readonly ToolName[] = [
+  'categorise',
+  'setBudget',
+  'postDrafts',
+  'newRecurring',
+  'editRecurring',
+  'editAccount',
+  'editCategory',
+  'editTag',
+  'addTransfer',
+  'splitItems',
+  'addNote',
+  'editTransaction',
+  'setAppearance',
+];
+
+export const toolsFor = (onlyReading: boolean): readonly ToolSpec[] =>
+  onlyReading ? TOOLS.filter((tool) => !CHANGES.includes(tool.name)) : TOOLS;
+
 export interface ToolCall {
   tool: ToolName;
   text: string | null;
@@ -481,7 +500,7 @@ export const readReply = (reply: string): Reply => {
   };
 };
 
-export const toolRules = (): string =>
+export const toolRules = (onlyReading = false): string =>
   [
     'To call a tool, reply with only this JSON: {"ask": "<name>", ...arguments}.',
     'When you have the figures, reply with only this JSON: {"answer": "<your answer>"}.',
@@ -489,5 +508,7 @@ export const toolRules = (): string =>
     'Take the search word from the question in front of you. When the question points back to an earlier one ("and of those", "that purchase"), keep the earlier word.',
     '',
     'Tools:',
-    ...TOOLS.map((tool) => `${tool.name} ${tool.params}: ${tool.purpose}`),
+    ...toolsFor(onlyReading).map(
+      (tool) => `${tool.name} ${tool.params}: ${tool.purpose}`,
+    ),
   ].join('\n');

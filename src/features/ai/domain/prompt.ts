@@ -24,7 +24,7 @@ export const systemFor = (asking: AskingFor): string => {
   if (sendsLedgerNames(asking.mode)) parts.push(entrySystem(asking.context));
   if (sendsDigest(asking.mode)) {
     parts.push(answerSystem(asking.context));
-    if (!asking.native) parts.push(toolRules());
+    if (!asking.native) parts.push(toolRules(asking.mode === 'read'));
   }
   if (asking.mode === 'auto') parts.push(AUTO_RULE);
   if (asking.mode === 'read') parts.push(writeRule());

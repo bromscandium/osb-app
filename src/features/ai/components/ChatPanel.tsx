@@ -42,7 +42,7 @@ import {
 import { fillGaps } from '@/features/ai/domain/fill-gaps';
 import { writeWanted } from '@/features/ai/domain/permission';
 import { systemFor, userFor } from '@/features/ai/domain/prompt';
-import { TOOLS } from '@/features/ai/domain/tools';
+import { toolsFor } from '@/features/ai/domain/tools';
 import {
   AI_FAILURE_LABELS,
   askSteadily,
@@ -547,7 +547,7 @@ export const ChatPanel = () => {
                   system: systemFor(prompt),
                   turns,
                   maxTokens: MAX_TOKENS,
-                  tools: TOOLS,
+                  tools: toolsFor(asking.mode === 'read'),
                 }),
               ),
           })
@@ -560,7 +560,9 @@ export const ChatPanel = () => {
                   system: systemFor(prompt),
                   user,
                   maxTokens: MAX_TOKENS,
-                  ...(sendsDigest(asking.mode) ? { tools: TOOLS } : {}),
+                  ...(sendsDigest(asking.mode)
+                    ? { tools: toolsFor(asking.mode === 'read') }
+                    : {}),
                 }),
               ),
           });
