@@ -584,7 +584,10 @@
       "period": "Periode",
       "leftover": "Sisa",
       "carried": "Dibawa ke berikutnya",
-      "notCarried": "Tidak dibawa"
+      "notCarried": "Tidak dibawa",
+      "newCategory": "Kategori baru",
+      "newTag": "Label baru",
+      "tag": "Label"
     }
   },
   "security": {

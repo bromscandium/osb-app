@@ -34,6 +34,7 @@ const ledger = (over: Partial<Ledger>): Ledger => ({
   budgets: [],
   due: [],
   schedules: [],
+  labels: { categories: [], tags: [] },
   rates: {},
   tags: {},
   ...over,
@@ -93,6 +94,37 @@ describe('proposals', () => {
     expect(made?.changes.map((change) => change.after)).toEqual([
       'budgets.periods.weekly',
       'ai.changes.carried',
+    ]);
+  });
+
+  it('a new tag goes onto every matching transaction', () => {
+    const made = proposalFor(
+      call({ tool: 'editTag', text: 'booking', args: { name: 'Vacation' } }),
+      ledger({ rows: [row({ id: 'b', itemsLine: 'Booking.com' })] }),
+      settings,
+      'p',
+    );
+
+    expect(made?.targets).toEqual(['b']);
+    expect(made?.changes[0]).toMatchObject({
+      label: 'ai.changes.newTag',
+      after: 'Vacation',
+    });
+  });
+
+  it('renaming a category shows the old name and the new one', () => {
+    const made = proposalFor(
+      call({
+        tool: 'editCategory',
+        args: { name: 'food', newName: 'Groceries' },
+      }),
+      ledger({ labels: { categories: ['Food'], tags: [] } }),
+      settings,
+      'p',
+    );
+
+    expect(made?.changes).toEqual([
+      { label: 'budgets.category', before: 'Food', after: 'Groceries' },
     ]);
   });
 

@@ -602,7 +602,10 @@
       "period": "Перыяд",
       "leftover": "Рэшта",
       "carried": "Пераносіцца",
-      "notCarried": "Не пераносіцца"
+      "notCarried": "Не пераносіцца",
+      "newCategory": "Новая катэгорыя",
+      "newTag": "Новы тэг",
+      "tag": "Тэг"
     }
   },
   "security": {

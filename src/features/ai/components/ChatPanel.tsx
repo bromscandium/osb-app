@@ -84,6 +84,7 @@ import { useRatesStore } from '@/store/rates';
 import { type CitedFace } from '@/features/ai/components/CitedTransactions';
 import { microsFromRaw } from '@/lib/money';
 import { tagLinkQuery } from '@/lib/db/repositories/tag-links';
+import { tagListQuery } from '@/lib/db/repositories/tags';
 import { useDictation } from '@/features/ai/hooks/useDictation';
 import {
   Composer,
@@ -163,6 +164,7 @@ export const ChatPanel = () => {
     () => recurrenceListQuery(),
     ['recurrences'],
   );
+  const { data: tagRows } = useLiveData(() => tagListQuery(), ['tags']);
   const { data: tagLinks } = useLiveData(
     () => tagLinkQuery(),
     ['transaction_tags', 'tags'],
@@ -337,6 +339,10 @@ export const ChatPanel = () => {
       categories: listed(categories),
       baseCurrency,
     }),
+    labels: {
+      categories: listed(categories).map((row) => row.name),
+      tags: listed(tagRows).map((row) => row.name),
+    },
     rates: table?.rates ?? {},
     tags: tagsOf(listed(tagLinks)),
   });
@@ -569,6 +575,7 @@ export const ChatPanel = () => {
   const proposing = useProposals(
     categories ?? [],
     accounts ?? [],
+    listed(tagRows),
     baseCurrency,
   );
 

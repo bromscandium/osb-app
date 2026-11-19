@@ -17,6 +17,9 @@ export const toolNames = [
   'postDrafts',
   'newRecurring',
   'editRecurring',
+  'editAccount',
+  'editCategory',
+  'editTag',
 ] as const;
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
@@ -236,6 +239,46 @@ export const TOOLS: readonly ToolSpec[] = [
       'Change a recurring payment found by its name. Call it only when the person says they are changing a recurring payment (for example "зміни регулярку"). Pass only what changes. The person confirms it on a card.',
     params: '{"name": "Spotify", "amount": 229}',
     parameters: shape(SCHEDULE, ['name']),
+  },
+  {
+    name: 'editAccount',
+    purpose: 'Rename an account. The person confirms it on a card.',
+    params: '{"name": "Кеш", "newName": "Готівка"}',
+    parameters: shape({ name: ACCOUNT, newName: { type: 'string' } }, [
+      'name',
+      'newName',
+    ]),
+  },
+  {
+    name: 'editCategory',
+    purpose:
+      'Create a category, or rename one that exists. The person confirms it on a card.',
+    params: '{"name": "Pets", "kind": "expense"}',
+    parameters: shape(
+      {
+        name: { type: 'string' },
+        newName: { type: 'string' },
+        kind: { type: 'string', enum: ['expense', 'income'] },
+      },
+      ['name'],
+    ),
+  },
+  {
+    name: 'editTag',
+    purpose:
+      'Create a tag or rename one, and optionally put it on every transaction matching a word. The person confirms it on a card.',
+    params: '{"name": "Vacation", "text": "booking"}',
+    parameters: shape(
+      {
+        name: { type: 'string' },
+        newName: { type: 'string' },
+        text: {
+          type: 'string',
+          description: 'A word from the transactions to tag.',
+        },
+      },
+      ['name'],
+    ),
   },
 ];
 

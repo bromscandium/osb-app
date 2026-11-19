@@ -77,6 +77,21 @@ export const setTransactionTags = async (
     .onConflictDoNothing();
 };
 
+export const renameTag = (id: string, name: string): Promise<unknown> =>
+  db.update(tags).set({ name: name.trim() }).where(eq(tags.id, id));
+
+export const tagTransactions = async (
+  transactionIds: readonly string[],
+  tagId: string,
+): Promise<void> => {
+  if (transactionIds.length === 0) return;
+
+  await db
+    .insert(transactionTags)
+    .values(transactionIds.map((transactionId) => ({ transactionId, tagId })))
+    .onConflictDoNothing();
+};
+
 export const archiveTag = (id: string): Promise<unknown> =>
   db.update(tags).set({ archived: true }).where(eq(tags.id, id));
 

@@ -590,7 +590,10 @@
       "period": "Period",
       "leftover": "Överskott",
       "carried": "Förs över",
-      "notCarried": "Förs inte över"
+      "notCarried": "Förs inte över",
+      "newCategory": "Ny kategori",
+      "newTag": "Ny etikett",
+      "tag": "Etikett"
     }
   },
   "security": {

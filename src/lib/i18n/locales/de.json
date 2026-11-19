@@ -590,7 +590,10 @@
       "period": "Zeitraum",
       "leftover": "Rest",
       "carried": "Wird übertragen",
-      "notCarried": "Wird nicht übertragen"
+      "notCarried": "Wird nicht übertragen",
+      "newCategory": "Neue Kategorie",
+      "newTag": "Neues Schlagwort",
+      "tag": "Schlagwort"
     }
   },
   "security": {

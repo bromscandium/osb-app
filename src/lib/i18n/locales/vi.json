@@ -584,7 +584,10 @@
       "period": "Kỳ",
       "leftover": "Phần dư",
       "carried": "Chuyển sang kỳ sau",
-      "notCarried": "Không chuyển"
+      "notCarried": "Không chuyển",
+      "newCategory": "Danh mục mới",
+      "newTag": "Thẻ mới",
+      "tag": "Thẻ"
     }
   },
   "security": {

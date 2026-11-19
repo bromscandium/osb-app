@@ -15,6 +15,7 @@ import { FREQUENCIES } from './propose-recurring';
 export interface NamedLookups {
   categories: readonly { id: string; name: string }[];
   accounts: readonly { id: string; name: string; currency: string }[];
+  tags: readonly { id: string; name: string }[];
   baseCurrency: string;
   today: string;
 }

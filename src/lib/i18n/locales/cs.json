@@ -602,7 +602,10 @@
       "period": "Období",
       "leftover": "Zbytek",
       "carried": "Převádí se",
-      "notCarried": "Nepřevádí se"
+      "notCarried": "Nepřevádí se",
+      "newCategory": "Nová kategorie",
+      "newTag": "Nový štítek",
+      "tag": "Štítek"
     }
   },
   "security": {

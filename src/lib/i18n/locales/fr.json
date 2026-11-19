@@ -596,7 +596,10 @@
       "period": "Période",
       "leftover": "Reste",
       "carried": "Reporté",
-      "notCarried": "Non reporté"
+      "notCarried": "Non reporté",
+      "newCategory": "Nouvelle catégorie",
+      "newTag": "Nouveau libellé",
+      "tag": "Libellé"
     }
   },
   "security": {

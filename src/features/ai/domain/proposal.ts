@@ -1,4 +1,5 @@
 import { posted, budgetChange, recategorised } from './propose-ledger';
+import { editedCategory, editedTag, renamedAccount } from './propose-labels';
 import { editedSchedule, newSchedule } from './propose-recurring';
 import type { Builder, Proposal, ProposalState } from './proposal-kit';
 import type { Ledger, ToolSettings } from './tool-answers';
@@ -17,6 +18,9 @@ const BUILDERS: Partial<Record<ToolName, Builder>> = {
   categorise: recategorised,
   newRecurring: newSchedule,
   editRecurring: editedSchedule,
+  editAccount: renamedAccount,
+  editCategory: editedCategory,
+  editTag: editedTag,
 };
 
 export const proposes = (tool: ToolName): boolean => tool in BUILDERS;

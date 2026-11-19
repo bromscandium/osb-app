@@ -590,7 +590,10 @@
       "period": "Period",
       "leftover": "Leftover",
       "carried": "Carried over",
-      "notCarried": "Not carried over"
+      "notCarried": "Not carried over",
+      "newCategory": "New category",
+      "newTag": "New tag",
+      "tag": "Tag"
     }
   },
   "security": {

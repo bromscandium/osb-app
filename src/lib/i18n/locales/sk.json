@@ -602,7 +602,10 @@
       "period": "Obdobie",
       "leftover": "Zvyšok",
       "carried": "Prenáša sa",
-      "notCarried": "Neprenáša sa"
+      "notCarried": "Neprenáša sa",
+      "newCategory": "Nová kategória",
+      "newTag": "Nový štítok",
+      "tag": "Štítok"
     }
   },
   "security": {

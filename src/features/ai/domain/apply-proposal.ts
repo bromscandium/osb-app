@@ -5,6 +5,11 @@ import {
 
 import { applyBudget } from './apply-budget';
 import {
+  applyAccountName,
+  applyCategory as applyCategoryEdit,
+  applyTag,
+} from './apply-labels';
+import {
   applyEditedSchedule,
   applyNewSchedule,
   type NamedLookups,
@@ -49,6 +54,9 @@ const applyPosting: Applier = async ({ targets }) => {
 
 const APPLIERS: Partial<Record<Proposal['tool'], Applier>> = {
   postDrafts: applyPosting,
+  editAccount: applyAccountName,
+  editCategory: applyCategoryEdit,
+  editTag: applyTag,
   newRecurring: applyNewSchedule,
   editRecurring: applyEditedSchedule,
   setBudget: applyBudget,

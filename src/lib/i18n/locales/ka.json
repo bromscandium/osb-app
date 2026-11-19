@@ -590,7 +590,10 @@
       "period": "პერიოდი",
       "leftover": "ნაშთი",
       "carried": "გადადის",
-      "notCarried": "არ გადადის"
+      "notCarried": "არ გადადის",
+      "newCategory": "ახალი კატეგორია",
+      "newTag": "ახალი თეგი",
+      "tag": "თეგი"
     }
   },
   "security": {

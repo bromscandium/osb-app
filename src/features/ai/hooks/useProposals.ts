@@ -27,6 +27,7 @@ const mark = (messageId: string, proposalId: string, state: ProposalState) => {
 export const useProposals = (
   categories: readonly PanelCategory[],
   accounts: readonly PanelAccount[],
+  tags: readonly { id: string; name: string }[],
   baseCurrency: string,
 ) => {
   const apply = useCallback(
@@ -34,13 +35,14 @@ export const useProposals = (
       const applied = await applyProposal(proposal, {
         categories,
         accounts: accounts.filter((account) => !account.archived),
+        tags,
         baseCurrency,
         today: new Date().toISOString().slice(0, 10),
       });
 
       mark(messageId, proposal.id, applied ? 'applied' : 'failed');
     },
-    [categories, accounts, baseCurrency],
+    [categories, accounts, tags, baseCurrency],
   );
 
   const cancel = useCallback((proposal: Proposal, messageId: string) => {

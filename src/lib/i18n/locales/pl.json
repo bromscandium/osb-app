@@ -602,7 +602,10 @@
       "period": "Okres",
       "leftover": "Reszta",
       "carried": "Przechodzi dalej",
-      "notCarried": "Nie przechodzi"
+      "notCarried": "Nie przechodzi",
+      "newCategory": "Nowa kategoria",
+      "newTag": "Nowy tag",
+      "tag": "Znacznik"
     }
   },
   "security": {

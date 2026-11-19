@@ -590,7 +590,10 @@
       "period": "Periode",
       "leftover": "Restant",
       "carried": "Wordt overgedragen",
-      "notCarried": "Wordt niet overgedragen"
+      "notCarried": "Wordt niet overgedragen",
+      "newCategory": "Nieuwe categorie",
+      "newTag": "Nieuw label",
+      "tag": "Label"
     }
   },
   "security": {

@@ -590,7 +590,10 @@
       "period": "Περίοδος",
       "leftover": "Υπόλοιπο",
       "carried": "Μεταφέρεται",
-      "notCarried": "Δεν μεταφέρεται"
+      "notCarried": "Δεν μεταφέρεται",
+      "newCategory": "Νέα κατηγορία",
+      "newTag": "Νέα ετικέτα",
+      "tag": "Ετικέτα"
     }
   },
   "security": {

@@ -584,7 +584,10 @@
       "period": "周期",
       "leftover": "结余",
       "carried": "结转",
-      "notCarried": "不结转"
+      "notCarried": "不结转",
+      "newCategory": "新类别",
+      "newTag": "新标签",
+      "tag": "标签"
     }
   },
   "security": {

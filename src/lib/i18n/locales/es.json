@@ -596,7 +596,10 @@
       "period": "Periodo",
       "leftover": "Sobrante",
       "carried": "Se traslada",
-      "notCarried": "No se traslada"
+      "notCarried": "No se traslada",
+      "newCategory": "Nueva categoría",
+      "newTag": "Nueva etiqueta",
+      "tag": "Etiqueta"
     }
   },
   "security": {

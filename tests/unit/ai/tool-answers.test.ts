@@ -44,6 +44,7 @@ const ledger = (over: Partial<Ledger> = {}): Ledger => ({
   budgets: [],
   due: [],
   schedules: [],
+  labels: { categories: [], tags: [] },
   rates: {},
   tags: {},
   ...over,

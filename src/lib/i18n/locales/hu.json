@@ -590,7 +590,10 @@
       "period": "Időszak",
       "leftover": "Maradék",
       "carried": "Átvihető",
-      "notCarried": "Nem vihető át"
+      "notCarried": "Nem vihető át",
+      "newCategory": "Új kategória",
+      "newTag": "Új címke",
+      "tag": "Címke"
     }
   },
   "security": {

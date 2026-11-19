@@ -596,7 +596,10 @@
       "period": "Perioadă",
       "leftover": "Rest",
       "carried": "Se reportează",
-      "notCarried": "Nu se reportează"
+      "notCarried": "Nu se reportează",
+      "newCategory": "Categorie nouă",
+      "newTag": "Etichetă nouă",
+      "tag": "Etichetă"
     }
   },
   "security": {

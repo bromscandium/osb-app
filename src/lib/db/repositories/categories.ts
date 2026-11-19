@@ -48,6 +48,9 @@ export const updateCategory = (
     })
     .where(eq(categories.id, id));
 
+export const renameCategory = (id: string, name: string): Promise<unknown> =>
+  db.update(categories).set({ name: name.trim() }).where(eq(categories.id, id));
+
 export const archiveCategory = (id: string): Promise<unknown> =>
   db.update(categories).set({ archived: true }).where(eq(categories.id, id));
 

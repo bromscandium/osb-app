@@ -584,7 +584,10 @@
       "period": "기간",
       "leftover": "잔액",
       "carried": "이월됨",
-      "notCarried": "이월 안 됨"
+      "notCarried": "이월 안 됨",
+      "newCategory": "새 카테고리",
+      "newTag": "새 태그",
+      "tag": "태그"
     }
   },
   "security": {
