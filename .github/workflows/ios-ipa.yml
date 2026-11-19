@@ -29,6 +29,17 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
+      - name: Number the build
+        run: |
+          bun -e '
+            const file = "app.json";
+            const json = JSON.parse(await Bun.file(file).text());
+            const run = process.env.GITHUB_RUN_NUMBER;
+            json.expo.extra.build = run;
+            json.expo.ios = { ...json.expo.ios, buildNumber: run };
+            await Bun.write(file, JSON.stringify(json, null, 2));
+          '
+
       - name: Prebuild
         run: bunx expo prebuild --platform ios --no-install
 
@@ -52,11 +63,15 @@ jobs:
 
       - name: Package
         run: |
-          version=$(bun -e 'console.log(require("./app.json").expo.version)')
-          echo "IPA=osb-app-${version}-ios-unsigned.ipa" >> "$GITHUB_ENV"
+          name=$(bun -e '
+            const e = require("./app.json").expo;
+            const [, base, tail] = /^(\d+\.\d+\.\d+)(.*)$/.exec(e.version);
+            console.log("osb-app-" + base + "." + e.extra.build + tail + "-" + e.extra.codename + "-ios-unsigned.ipa");
+          ')
+          echo "IPA=$name" >> "$GITHUB_ENV"
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/OSB.app Payload/
-          zip -qr "osb-app-${version}-ios-unsigned.ipa" Payload
+          zip -qr "$name" Payload
 
       - uses: actions/upload-artifact@v4
         with:
