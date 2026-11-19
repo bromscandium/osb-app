@@ -7,6 +7,7 @@ import {
 } from '@/features/reports/domain/cash-flow';
 import { highlightsOf } from '@/features/reports/domain/highlights';
 import type { Grouping, ToolCall } from './tools';
+import { walletFlow } from './wallet-flow';
 
 export interface ToolSettings {
   baseCurrency: string;
@@ -15,6 +16,7 @@ export interface ToolSettings {
 }
 
 export interface BalanceRow {
+  id?: string;
   name: string;
   currency: string;
   balance: number;
@@ -458,6 +460,7 @@ const SPEAKERS: Record<ToolCall['tool'], Speaker> = {
   addNote: onCard,
   editTransaction: onCard,
   setAppearance: onCard,
+  walletFlow,
 };
 
 const spoken = (

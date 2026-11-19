@@ -27,6 +27,7 @@ export const toolNames = [
   'addNote',
   'editTransaction',
   'setAppearance',
+  'walletFlow',
 ] as const;
 
 export const groupings = ['category', 'account', 'payee', 'tag'] as const;
@@ -370,6 +371,13 @@ export const TOOLS: readonly ToolSpec[] = [
       saturation: { type: 'string', enum: ['vivid', 'normal', 'muted'] },
       surface: { type: 'string', enum: ['tinted', 'monochrome'] },
     }),
+  },
+  {
+    name: 'walletFlow',
+    purpose:
+      'What one account held at the start and end of a period, what came in, what went out and what was moved by transfers.',
+    params: '{"account": "Cash", "from": "2026-10-01", "to": "2026-10-31"}',
+    parameters: shape({ account: ACCOUNT, ...PERIOD }, ['account']),
   },
 ];
 

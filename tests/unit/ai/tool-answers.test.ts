@@ -492,3 +492,36 @@ describe('listDrafts', () => {
     );
   });
 });
+
+describe('walletFlow', () => {
+  it('walks the balance back from today to the start of the period', () => {
+    const text = toolText(
+      call({
+        tool: 'walletFlow',
+        account: 'cash',
+        from: '2026-08-01',
+        to: '2026-08-31',
+      }),
+      ledger({
+        accounts: [
+          { id: 'a', name: 'Cash', currency: 'EUR', balance: toMicros(100) },
+        ],
+        rows: [
+          row({ amount: toMicros(-20), occurredAt: '2026-09-02T10:00:00Z' }),
+          row({ amount: toMicros(-30), occurredAt: '2026-08-10T10:00:00Z' }),
+          row({
+            type: 'income',
+            amount: toMicros(50),
+            occurredAt: '2026-08-05T10:00:00Z',
+          }),
+        ],
+      }),
+      settings,
+    );
+
+    expect(text).toContain('at the start 100.00 EUR');
+    expect(text).toContain('came in 50.00 EUR');
+    expect(text).toContain('went out 30.00 EUR');
+    expect(text).toContain('at the end 120.00 EUR');
+  });
+});

@@ -99,6 +99,7 @@ export const balancesOf = (accounts: readonly PanelAccount[]): BalanceRow[] =>
   accounts
     .filter((account) => !account.archived)
     .map((account) => ({
+      id: account.id,
       name: account.name,
       currency: account.currency,
       balance: Number(
